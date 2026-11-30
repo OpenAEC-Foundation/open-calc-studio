@@ -300,12 +300,17 @@ function StaartFullScreen() {
     return { staartRows: [{ id: '', label: t('grid:staart.noTailCosts'), percentage: null, total: 0, rowType: '', isBold: false }], kostprijs: kp, aanneemsom: kp };
   }, [scopedItems, schedule, t]);
 
-  const handlePercentageChange = (id: string, value: string, current: number | null) => {
-    const num = parseLocaleNumber(value) ?? NaN;
+  const handlePercentageChange = (id: string, input: HTMLInputElement, current: number | null) => {
+    // "5%" en "5 %" zijn hier gewoon 5: sinds de strikte getallezer (knownbug 18)
+    // telt een procentteken anders als ongeldig.
+    const num = parseLocaleNumber(input.value.trim().replace(/\s*%$/, '')) ?? NaN;
     // Ongewijzigd (klik-in/klik-uit): niets opslaan en geen undo-stap. Een
     // leeg percentage staat als "0" in het veld en telt dus als 0 (knownbug 37).
     if (Math.abs(num - (current ?? 0)) < 1e-9) return;
-    if (!isNaN(num) && id) {
+    // Onleesbaar: de oude waarde terug in het veld, anders toont het iets
+    // anders dan er gerekend wordt.
+    if (isNaN(num)) { input.value = formatNumberForEdit(current ?? 0) || '0'; return; }
+    if (id) {
       pushHistory(items, t('grid:undo.tailPercentage'));
       updateItem(id, 'staartPercentage', num);
       updateItem(id, 'quantity', num);
@@ -388,8 +393,8 @@ function StaartFullScreen() {
                     key={`pct-${r.id}-${r.percentage}-${getNumberLocale()}`}
                     type="text"
                     defaultValue={formatNumberForEdit(r.percentage) || '0'}
-                    onBlur={e => handlePercentageChange(r.id, e.target.value, r.percentage)}
-                    onKeyDown={e => { if (e.key === 'Enter') { handlePercentageChange(r.id, (e.target as HTMLInputElement).value, r.percentage); (e.target as HTMLInputElement).blur(); } }}
+                    onBlur={e => handlePercentageChange(r.id, e.target, r.percentage)}
+                    onKeyDown={e => { if (e.key === 'Enter') { handlePercentageChange(r.id, e.target as HTMLInputElement, r.percentage); (e.target as HTMLInputElement).blur(); } }}
                     style={{ width: 50, textAlign: 'right', border: '1px solid var(--theme-border)', borderRadius: 3, padding: '1px 4px', background: 'var(--theme-bg)', color: 'var(--theme-editable-text, var(--theme-text))', fontSize: 'inherit', fontFamily: 'inherit' }}
                   />
                 ) : (
