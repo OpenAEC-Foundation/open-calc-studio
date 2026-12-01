@@ -10,6 +10,7 @@
     "directie": "İşveren keşfi",
     "directieTitle": "İşveren keşfi (yapı işleri)",
     "offerte": "Teklif",
+    "afmetingenstaat": "Metraj cetveli",
     "report": "Rapor",
     "budget": "Keşif",
     "budgetReport": "Keşif raporu"
@@ -56,6 +57,17 @@
     "post": "Poz",
     "component": "Yapı elemanı",
     "image": "Görsel"
+  },
+  "measurements": {
+    "count": "Adet",
+    "length": "Uzunluk",
+    "width": "Genişlik",
+    "height": "Yükseklik",
+    "result": "Kısmi",
+    "subtotal": "Ara toplam",
+    "total": "Toplam",
+    "quantityDiffers": "Keşifteki miktar: {{quantity}} {{unit}}; ölçü satırlarının toplamından farklı.",
+    "none": "Bu keşifte ölçü satırı yok."
   },
   "meta": {
     "date": "Tarih",

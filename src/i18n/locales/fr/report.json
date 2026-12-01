@@ -10,6 +10,7 @@
     "directie": "Estimation maître d'ouvrage",
     "directieTitle": "Estimation du maître d'ouvrage (bâtiment)",
     "offerte": "Devis commercial",
+    "afmetingenstaat": "Métré",
     "report": "Rapport",
     "budget": "Devis",
     "budgetReport": "Rapport du devis"
@@ -56,6 +57,17 @@
     "post": "Ouvrage",
     "component": "Ouvrage",
     "image": "Image"
+  },
+  "measurements": {
+    "count": "Nb",
+    "length": "Longueur",
+    "width": "Largeur",
+    "height": "Hauteur",
+    "result": "Partiel",
+    "subtotal": "Sous-total",
+    "total": "Total",
+    "quantityDiffers": "Quantité dans le devis : {{quantity}} {{unit}} ; elle diffère du total des lignes de métré.",
+    "none": "Ce devis n'a pas de lignes de métré."
   },
   "meta": {
     "date": "Date",

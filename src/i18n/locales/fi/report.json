@@ -10,6 +10,7 @@
     "directie": "Tilaajan kustannusarvio",
     "directieTitle": "Tilaajan kustannusarvio (rakennustyöt)",
     "offerte": "Tarjous",
+    "afmetingenstaat": "Määräluettelo",
     "report": "Raportti",
     "budget": "Kustannusarvio",
     "budgetReport": "Kustannusarvioraportti"
@@ -56,6 +57,17 @@
     "post": "Nimike",
     "component": "Rakennusosa",
     "image": "Kuva"
+  },
+  "measurements": {
+    "count": "Kpl",
+    "length": "Pituus",
+    "width": "Leveys",
+    "height": "Korkeus",
+    "result": "Osatulos",
+    "subtotal": "Välisumma",
+    "total": "Summa",
+    "quantityDiffers": "Määrä kustannusarviossa: {{quantity}} {{unit}}; se poikkeaa mittarivien summasta.",
+    "none": "Tässä kustannusarviossa ei ole mittarivejä."
   },
   "meta": {
     "date": "Päivämäärä",

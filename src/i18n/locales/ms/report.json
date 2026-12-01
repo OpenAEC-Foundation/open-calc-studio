@@ -10,6 +10,7 @@
     "directie": "Anggaran klien",
     "directieTitle": "Anggaran klien (kerja bangunan)",
     "offerte": "Sebut harga",
+    "afmetingenstaat": "Buku ukuran",
     "report": "Laporan",
     "budget": "Anggaran",
     "budgetReport": "Laporan anggaran"
@@ -56,6 +57,17 @@
     "post": "Butiran",
     "component": "Komponen",
     "image": "Imej"
+  },
+  "measurements": {
+    "count": "Bil.",
+    "length": "Panjang",
+    "width": "Lebar",
+    "height": "Tinggi",
+    "result": "Separa",
+    "subtotal": "Subjumlah",
+    "total": "Jumlah",
+    "quantityDiffers": "Kuantiti dalam anggaran: {{quantity}} {{unit}}; ia berbeza daripada jumlah baris pengukuran.",
+    "none": "Anggaran ini tiada baris pengukuran."
   },
   "meta": {
     "date": "Tarikh",

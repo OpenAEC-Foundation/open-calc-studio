@@ -10,6 +10,7 @@
     "directie": "Estimativa do dono de obra",
     "directieTitle": "Estimativa orçamental do dono de obra (edificação)",
     "offerte": "Proposta",
+    "afmetingenstaat": "Mapa de medições",
     "report": "Relatório",
     "budget": "Orçamento",
     "budgetReport": "Relatório do orçamento"
@@ -56,6 +57,17 @@
     "post": "Artigo",
     "component": "Elemento",
     "image": "Imagem"
+  },
+  "measurements": {
+    "count": "N.º",
+    "length": "Comprimento",
+    "width": "Largura",
+    "height": "Altura",
+    "result": "Parcial",
+    "subtotal": "Subtotal",
+    "total": "Total",
+    "quantityDiffers": "Quantidade no orçamento: {{quantity}} {{unit}}; difere do total das linhas de medição.",
+    "none": "Este orçamento não tem linhas de medição."
   },
   "meta": {
     "date": "Data",

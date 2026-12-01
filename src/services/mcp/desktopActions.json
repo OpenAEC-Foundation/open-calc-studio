@@ -2889,6 +2889,11 @@
                 "enum": [
                   "directie"
                 ]
+              },
+              {
+                "enum": [
+                  "afmetingenstaat"
+                ]
               }
             ]
           }

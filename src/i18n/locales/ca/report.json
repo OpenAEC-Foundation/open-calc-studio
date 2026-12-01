@@ -10,6 +10,7 @@
     "directie": "Pressupost per al client",
     "directieTitle": "Pressupost per al client (obres d'edificació)",
     "offerte": "Oferta",
+    "afmetingenstaat": "Amidaments",
     "report": "Informe",
     "budget": "Pressupost",
     "budgetReport": "Informe del pressupost"
@@ -56,6 +57,17 @@
     "post": "Partida",
     "component": "Element",
     "image": "Imatge"
+  },
+  "measurements": {
+    "count": "Uts.",
+    "length": "Longitud",
+    "width": "Amplada",
+    "height": "Alçada",
+    "result": "Parcial",
+    "subtotal": "Subtotal",
+    "total": "Total",
+    "quantityDiffers": "Quantitat al pressupost: {{quantity}} {{unit}}; difereix del total de les línies d'amidament.",
+    "none": "Aquest pressupost no té línies d'amidament."
   },
   "meta": {
     "date": "Data",

@@ -2,7 +2,7 @@ import './report.css';
 import React, { useRef, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
-import { reportRequestItems, reportRequestSchedule } from '@/services/print/reportRequest';
+import { measurementSheetFor, reportRequestItems, reportRequestSchedule } from '@/services/print/reportRequest';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { getReportRequestLocale } from '@/i18n/reportI18n';
 import ProgressModal from '@/components/common/ProgressModal';
@@ -72,13 +72,15 @@ export const ReportPreview: React.FC = () => {
           return;
         }
 
+        // Alle regels van de gekozen variant, met totalen over die variant
+        // (zoals grid en statusbalk). Rust toont bij "alleen hoofdstuktotalen"
+        // alleen de hoofdstukken, maar rekent de staart over alle regels.
+        const reportItems = variantCalculatedItems(items, schedule);
         const request = {
           schedule: reportRequestSchedule(schedule),
-          // Alle regels van de gekozen variant, met totalen over die variant
-          // (zoals grid en statusbalk). Rust toont bij "alleen hoofdstuktotalen"
-          // alleen de hoofdstukken, maar rekent de staart over alle regels.
-          items: reportRequestItems(variantCalculatedItems(items, schedule)),
+          items: reportRequestItems(reportItems),
           reportView,
+          measurementSheet: measurementSheetFor(reportView, reportItems),
           pageSize,
           pageOrientation,
           showHoeveelheid: reportShowQuantities,

@@ -10,6 +10,7 @@
     "directie": "Makadirio ya mteja",
     "directieTitle": "Makadirio ya mteja (kazi za ujenzi)",
     "offerte": "Nukuu ya bei",
+    "afmetingenstaat": "Kitabu cha vipimo",
     "report": "Ripoti",
     "budget": "Makadirio",
     "budgetReport": "Ripoti ya makadirio"
@@ -56,6 +57,17 @@
     "post": "Kipengele",
     "component": "Kipengele cha jengo",
     "image": "Picha"
+  },
+  "measurements": {
+    "count": "Idadi",
+    "length": "Urefu",
+    "width": "Upana",
+    "height": "Kimo",
+    "result": "Sehemu",
+    "subtotal": "Jumla ndogo",
+    "total": "Jumla",
+    "quantityDiffers": "Kiasi katika makadirio: {{quantity}} {{unit}}; kinatofautiana na jumla ya mistari ya vipimo.",
+    "none": "Makadirio haya hayana mistari ya vipimo."
   },
   "meta": {
     "date": "Tarehe",

@@ -143,6 +143,8 @@
     "viewBouw2Title": "Bouw 2 — mise en page de sortie fixe",
     "viewDirectie": "Estimation MOA",
     "viewDirectieTitle": "Estimation pour le maître d'ouvrage — vue d'ensemble pour sa direction",
+    "viewAfmetingenstaat": "Métré",
+    "viewAfmetingenstaatTitle": "Métré — les lignes de métré de chaque poste, en annexe du devis",
     "properties": "Propriétés",
     "propertiesTitle": "Propriétés du rapport : quantités oui/non, mise en évidence des modifications",
     "logos": "Logos",

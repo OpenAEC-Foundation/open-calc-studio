@@ -145,6 +145,8 @@
     "viewBouw2Title": "Bouw 2 — stały układ wydruku",
     "viewDirectie": "Kosztorys inwestorski",
     "viewDirectieTitle": "Kosztorys inwestorski — zestawienie dla kierownictwa zamawiającego",
+    "viewAfmetingenstaat": "Przedmiar",
+    "viewAfmetingenstaatTitle": "Przedmiar — wiersze przedmiaru każdej pozycji, jako załącznik do kosztorysu",
     "properties": "Właściwości",
     "propertiesTitle": "Właściwości raportu: ilości wł./wył., wyróżnianie zmian",
     "logos": "Logo",

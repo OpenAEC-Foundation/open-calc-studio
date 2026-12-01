@@ -10,6 +10,7 @@
     "directie": "Beställarkalkyl",
     "directieTitle": "Beställarkalkyl (byggnadsarbeten)",
     "offerte": "Offert",
+    "afmetingenstaat": "Mängdförteckning",
     "report": "Rapport",
     "budget": "Kalkyl",
     "budgetReport": "Kalkylrapport"
@@ -56,6 +57,17 @@
     "post": "Post",
     "component": "Byggdel",
     "image": "Bild"
+  },
+  "measurements": {
+    "count": "Antal",
+    "length": "Längd",
+    "width": "Bredd",
+    "height": "Höjd",
+    "result": "Delresultat",
+    "subtotal": "Delsumma",
+    "total": "Summa",
+    "quantityDiffers": "Mängd i kalkylen: {{quantity}} {{unit}}; den avviker från summan av mängdraderna.",
+    "none": "Den här kalkylen har inga mängdrader."
   },
   "meta": {
     "date": "Datum",

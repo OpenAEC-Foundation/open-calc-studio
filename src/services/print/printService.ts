@@ -6,6 +6,8 @@ import { buildBouw1Html } from './bouw1PrintService';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { getReportContext, type ReportContext } from '@/i18n/reportI18n';
 import { formatReportDate } from '@/utils/localDate';
+import { buildMeasurementSheet } from '@/services/measurement/measurementSheet';
+import { MEASUREMENT_SHEET_COLUMNS, MEASUREMENT_SHEET_CSS, measurementSheetRowsHtml } from './measurementSheetHtml';
 
 function escapeHtml(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -102,6 +104,8 @@ function getColumnsForView(view: ReportView, t: ReportContext['t'], showHoeveelh
         { key: 'unitPrice', label: t('columns.unitPrice'), cssClass: 'number' },
         { key: 'total', label: t('columns.amount'), cssClass: 'number' },
       ]);
+    case 'afmetingenstaat':
+      return MEASUREMENT_SHEET_COLUMNS.map(c => ({ key: c.key, label: t(c.labelKey), cssClass: c.cssClass }));
     case 'bouw1':
     case 'ibis':
     case 'directie':
@@ -125,11 +129,14 @@ function getViewTitle(view: ReportView, t: ReportContext['t']): string {
     case 'ibis': return t('views.bouw2');
     case 'directie': return t('views.directie');
     case 'offerte': return t('views.offerte');
+    case 'afmetingenstaat': return t('views.afmetingenstaat');
   }
 }
 
 /** Determine which items are visible for a given view */
 function filterItems(items: CostItem[], view: ReportView): CostItem[] {
+  // De afmetingenstaat heeft eigen rijen (measurementSheetRowsHtml).
+  if (view === 'afmetingenstaat') return [];
   let filtered = items.filter(item => !item.rowType.startsWith('staart_') && item.rowType !== 'witregel');
 
   if (view === 'werkbeschrijving') {
@@ -198,7 +205,9 @@ function buildHtml(
   const fmtPercentage = fmt.percentage;
   // Alleen de gekozen variant, met totalen over die variant (zoals grid en
   // statusbalk); zonder gekozen variant blijven de regels ongewijzigd.
-  const items = itemsForReport(schedule, variantCalculatedItems(itemsIn, schedule));
+  // De afmetingenstaat negeert "alleen hoofdstuktotalen": hij gaat over de posten.
+  const variantItems = variantCalculatedItems(itemsIn, schedule);
+  const items = view === 'afmetingenstaat' ? variantItems : itemsForReport(schedule, variantItems);
   // Bouw 1 view uses its own dedicated builder (always landscape).
   // IBIS-stijl en directiebegroting renderen als PDF via de Rust/Typst-
   // template; de browser-print (zonder Tauri) valt terug op de Bouw 1
@@ -333,6 +342,8 @@ function buildHtml(
   // Subtotaal van de laatste paragraaf
   tableRows += flushSubtotal();
 
+  if (view === 'afmetingenstaat') tableRows = measurementSheetRowsHtml(buildMeasurementSheet(items), ctx);
+
   // Staartkosten section (only for views with total column)
   if (hasTotalCol && hasStaart && breakdown) {
     const totalLabelColspan = colCount - 1;
@@ -464,6 +475,7 @@ tr.even td { background: transparent; }
 .subtotal-row .total-label { text-align: left; padding-left: 22px; }
 .total-row td { background: transparent; border-top: 1px solid #36363E; }
 ` : ''}
+${view === 'afmetingenstaat' ? MEASUREMENT_SHEET_CSS : ''}
 /* Page break indicator (preview only) */
 .page-break-line { display: none; }
 ${!includeActions ? `

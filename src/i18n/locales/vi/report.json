@@ -10,6 +10,7 @@
     "directie": "Dự toán cho chủ đầu tư",
     "directieTitle": "Dự toán cho chủ đầu tư (phần xây dựng)",
     "offerte": "Báo giá",
+    "afmetingenstaat": "Bảng đo bóc khối lượng",
     "report": "Báo cáo",
     "budget": "Dự toán",
     "budgetReport": "Báo cáo dự toán"
@@ -56,6 +57,17 @@
     "post": "Công tác",
     "component": "Cấu kiện",
     "image": "Hình ảnh"
+  },
+  "measurements": {
+    "count": "SL",
+    "length": "Dài",
+    "width": "Rộng",
+    "height": "Cao",
+    "result": "Từng phần",
+    "subtotal": "Tổng phụ",
+    "total": "Tổng",
+    "quantityDiffers": "Khối lượng trong dự toán: {{quantity}} {{unit}}; khác với tổng các dòng đo bóc.",
+    "none": "Dự toán này không có dòng đo bóc nào."
   },
   "meta": {
     "date": "Ngày",

@@ -10,6 +10,7 @@
     "directie": "発注者向け積算",
     "directieTitle": "発注者向け積算（建築工事）",
     "offerte": "見積書",
+    "afmetingenstaat": "数量明細書",
     "report": "帳票",
     "budget": "積算",
     "budgetReport": "積算帳票"
@@ -56,6 +57,17 @@
     "post": "内訳項目",
     "component": "部位",
     "image": "画像"
+  },
+  "measurements": {
+    "count": "個数",
+    "length": "長さ",
+    "width": "幅",
+    "height": "高さ",
+    "result": "明細値",
+    "subtotal": "小計",
+    "total": "合計",
+    "quantityDiffers": "積算の数量: {{quantity}} {{unit}}。数量明細行の合計と一致しません。",
+    "none": "この積算には数量明細行がありません。"
   },
   "meta": {
     "date": "日付",

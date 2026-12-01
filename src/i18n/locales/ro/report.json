@@ -10,6 +10,7 @@
     "directie": "Deviz pentru beneficiar",
     "directieTitle": "Deviz estimativ pentru beneficiar (lucrări de construcții)",
     "offerte": "Ofertă",
+    "afmetingenstaat": "Antemăsurătoare",
     "report": "Raport",
     "budget": "Deviz",
     "budgetReport": "Raport deviz"
@@ -56,6 +57,17 @@
     "post": "Articol",
     "component": "Element de construcție",
     "image": "Imagine"
+  },
+  "measurements": {
+    "count": "Nr.",
+    "length": "Lungime",
+    "width": "Lățime",
+    "height": "Înălțime",
+    "result": "Parțial",
+    "subtotal": "Subtotal",
+    "total": "Total",
+    "quantityDiffers": "Cantitatea din deviz: {{quantity}} {{unit}}; diferă de totalul liniilor de măsurătoare.",
+    "none": "Acest deviz nu are linii de măsurătoare."
   },
   "meta": {
     "date": "Data",

@@ -10,6 +10,7 @@
     "directie": "Client budget",
     "directieTitle": "Client budget estimate (building works)",
     "offerte": "Quotation",
+    "afmetingenstaat": "Measurement sheet",
     "report": "Report",
     "budget": "Budget",
     "budgetReport": "Budget report"
@@ -56,6 +57,17 @@
     "post": "Item",
     "component": "Component",
     "image": "Image"
+  },
+  "measurements": {
+    "count": "Count",
+    "length": "Length",
+    "width": "Width",
+    "height": "Height",
+    "result": "Partial",
+    "subtotal": "Subtotal",
+    "total": "Total",
+    "quantityDiffers": "Quantity in the budget: {{quantity}} {{unit}}; this differs from the total of the measurement lines.",
+    "none": "This budget has no measurement lines."
   },
   "meta": {
     "date": "Date",

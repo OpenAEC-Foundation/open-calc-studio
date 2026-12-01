@@ -9,6 +9,15 @@
  * de app.
  */
 import type { CostItem, CostSchedule } from '@/types/costModel';
+import { buildMeasurementSheet, type MeasurementSheetEntry } from '@/services/measurement/measurementSheet';
+
+/**
+ * De afmetingenstaat (#45) voor de PDF-request: alleen bij dat rapport, de
+ * andere rapporten krijgen null. Rust rekent de meetregels niet zelf uit.
+ */
+export function measurementSheetFor(reportView: string, items: CostItem[]): MeasurementSheetEntry[] | null {
+  return reportView === 'afmetingenstaat' ? buildMeasurementSheet(items) : null;
+}
 
 export function reportRequestSchedule(schedule: CostSchedule) {
   return {

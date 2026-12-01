@@ -10,6 +10,7 @@
     "directie": "Megrendelői költségvetés",
     "directieTitle": "Megrendelői költségbecslés (építési munkák)",
     "offerte": "Árajánlat",
+    "afmetingenstaat": "Felmérési napló",
     "report": "Jelentés",
     "budget": "Költségvetés",
     "budgetReport": "Költségvetési jelentés"
@@ -56,6 +57,17 @@
     "post": "Tétel",
     "component": "Szerkezeti elem",
     "image": "Kép"
+  },
+  "measurements": {
+    "count": "Db",
+    "length": "Hossz",
+    "width": "Szélesség",
+    "height": "Magasság",
+    "result": "Részeredmény",
+    "subtotal": "Részösszeg",
+    "total": "Összeg",
+    "quantityDiffers": "Mennyiség a költségvetésben: {{quantity}} {{unit}}; eltér a felmérési sorok összegétől.",
+    "none": "Ebben a költségvetésben nincsenek felmérési sorok."
   },
   "meta": {
     "date": "Dátum",

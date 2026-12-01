@@ -10,6 +10,7 @@
     "directie": "کلائنٹ کا تخمینہ",
     "directieTitle": "کلائنٹ کا تخمینہ (تعمیراتی کام)",
     "offerte": "قیمت کی پیشکش",
+    "afmetingenstaat": "پیمائش بک",
     "report": "رپورٹ",
     "budget": "تخمینہ",
     "budgetReport": "تخمینے کی رپورٹ"
@@ -56,6 +57,17 @@
     "post": "مد",
     "component": "جزو",
     "image": "تصویر"
+  },
+  "measurements": {
+    "count": "تعداد",
+    "length": "لمبائی",
+    "width": "چوڑائی",
+    "height": "اونچائی",
+    "result": "جزوی",
+    "subtotal": "ذیلی میزان",
+    "total": "میزان",
+    "quantityDiffers": "تخمینے میں مقدار: {{quantity}} {{unit}}؛ یہ پیمائش کی سطروں کے میزان سے مختلف ہے۔",
+    "none": "اس تخمینے میں پیمائش کی کوئی سطر نہیں ہے۔"
   },
   "meta": {
     "date": "تاریخ",

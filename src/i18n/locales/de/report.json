@@ -10,6 +10,7 @@
     "directie": "Bauherrenkalkulation",
     "directieTitle": "Bauherrenkalkulation (Hochbau)",
     "offerte": "Angebot",
+    "afmetingenstaat": "Aufmaß",
     "report": "Bericht",
     "budget": "Kalkulation",
     "budgetReport": "Kalkulationsbericht"
@@ -56,6 +57,17 @@
     "post": "Position",
     "component": "Bauteil",
     "image": "Bild"
+  },
+  "measurements": {
+    "count": "Anz.",
+    "length": "Länge",
+    "width": "Breite",
+    "height": "Höhe",
+    "result": "Ergebnis",
+    "subtotal": "Zwischensumme",
+    "total": "Summe",
+    "quantityDiffers": "Menge in der Kalkulation: {{quantity}} {{unit}}; sie weicht von der Summe der Aufmaßzeilen ab.",
+    "none": "Diese Kalkulation hat keine Aufmaßzeilen."
   },
   "meta": {
     "date": "Datum",

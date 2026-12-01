@@ -10,6 +10,7 @@
     "directie": "발주처용 내역서",
     "directieTitle": "발주처용 내역서(건축 공사)",
     "offerte": "견적서",
+    "afmetingenstaat": "물량 산출서",
     "report": "보고서",
     "budget": "내역서",
     "budgetReport": "내역서 보고서"
@@ -56,6 +57,17 @@
     "post": "내역 항목",
     "component": "부재",
     "image": "이미지"
+  },
+  "measurements": {
+    "count": "개수",
+    "length": "길이",
+    "width": "너비",
+    "height": "높이",
+    "result": "부분값",
+    "subtotal": "소계",
+    "total": "합계",
+    "quantityDiffers": "내역서의 수량: {{quantity}} {{unit}}. 물량 산출 행의 합계와 다릅니다.",
+    "none": "이 내역서에는 물량 산출 행이 없습니다."
   },
   "meta": {
     "date": "일자",

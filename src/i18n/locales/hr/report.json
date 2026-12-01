@@ -10,6 +10,7 @@
     "directie": "Troškovnik za naručitelja",
     "directieTitle": "Troškovnik za naručitelja (građevinski radovi)",
     "offerte": "Ponuda",
+    "afmetingenstaat": "Izmjera",
     "report": "Izvještaj",
     "budget": "Troškovnik",
     "budgetReport": "Izvještaj troškovnika"
@@ -56,6 +57,17 @@
     "post": "Stavka",
     "component": "Građevni element",
     "image": "Slika"
+  },
+  "measurements": {
+    "count": "Kom.",
+    "length": "Duljina",
+    "width": "Širina",
+    "height": "Visina",
+    "result": "Djelomično",
+    "subtotal": "Međuzbroj",
+    "total": "Zbroj",
+    "quantityDiffers": "Količina u troškovniku: {{quantity}} {{unit}}; razlikuje se od zbroja redaka izmjere.",
+    "none": "Ovaj troškovnik nema redaka izmjere."
   },
   "meta": {
     "date": "Datum",
