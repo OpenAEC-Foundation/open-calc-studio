@@ -267,6 +267,26 @@
     "expression": "سطر کا فارمولا",
     "expressionHint": "سطر کے فارمولے کے لیے =a*b*c/2 لکھیں: a = {{units}}، b = {{length}}، c = {{width}}، d = {{height}}، p = π",
     "expressionEdit": "سطر کا فارمولا {{expression}}، نیچے کی سطروں پر بھی لاگو ہے۔ تبدیل کرنے کے لیے کلک کریں؛ ہٹانے کے لیے خالی کریں۔",
-    "expressionContinued": "اوپر والا وہی سطر کا فارمولا: {{expression}}۔ اس سطر سے تبدیل کرنے کے لیے کلک کریں۔"
+    "expressionContinued": "اوپر والا وہی سطر کا فارمولا: {{expression}}۔ اس سطر سے تبدیل کرنے کے لیے کلک کریں۔",
+    "shape": "شکل",
+    "shapeChoose": "شکل منتخب کریں",
+    "shapeStandard": "معیاری",
+    "shapeNote": "ہر شکل تعداد سے ضرب ہوتی ہے۔ ø قطر ہے: اسے {{length}} میں درج کریں۔",
+    "shapeWrongUnit": "{{unit}} دیتا ہے؛ یہ آئٹم {{postUnit}} میں ہے",
+    "shapeUnitConfirm": "یہ آئٹم {{from}} میں ہے۔ {{shape}} {{to}} دیتا ہے۔ اکائی {{to}} کر دیں؟ اس کے بعد قیمت چیک کریں۔",
+    "shapeUnitChanged": "آئٹم کی اکائی: {{from}} ← {{to}}",
+    "standardWrongUnit": "{{count}} پیمائشیں {{unit}} دیتی ہیں؛ یہ آئٹم {{postUnit}} میں ہے",
+    "fieldUnused": "{{shape}} کے لیے شمار نہیں ہوتا",
+    "diameter": "قطر",
+    "shapes": {
+      "triangle": "مثلث",
+      "trapezium": "ذوزنقہ",
+      "circle": "دائرہ",
+      "halfCircle": "نصف دائرہ",
+      "cylinder": "سلنڈر",
+      "cylinderMantle": "سلنڈر کی سطح",
+      "cone": "مخروط",
+      "sphere": "کرہ"
+    }
   }
 }

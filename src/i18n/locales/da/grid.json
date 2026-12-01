@@ -267,6 +267,26 @@
     "expression": "Linjeformel",
     "expressionHint": "Skriv =a*b*c/2 for en linjeformel: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Linjeformel {{expression}}, gælder også for linjerne nedenunder. Klik for at ændre; tøm den for at fjerne den.",
-    "expressionContinued": "Samme linjeformel som ovenfor: {{expression}}. Klik for at ændre den fra denne linje."
+    "expressionContinued": "Samme linjeformel som ovenfor: {{expression}}. Klik for at ændre den fra denne linje.",
+    "shape": "Form",
+    "shapeChoose": "Vælg form",
+    "shapeStandard": "Standard",
+    "shapeNote": "Hver form ganges med antallet. ø er diameteren: indtast den under {{length}}.",
+    "shapeWrongUnit": "Giver {{unit}}; denne post er i {{postUnit}}",
+    "shapeUnitConfirm": "Denne post er i {{from}}. {{shape}} giver {{to}}. Skift enheden til {{to}}? Kontrollér derefter prisen.",
+    "shapeUnitChanged": "Postens enhed: {{from}} → {{to}}",
+    "standardWrongUnit": "{{count}} mål giver {{unit}}; denne post er i {{postUnit}}",
+    "fieldUnused": "Tæller ikke for {{shape}}",
+    "diameter": "Diameter",
+    "shapes": {
+      "triangle": "Trekant",
+      "trapezium": "Trapez",
+      "circle": "Cirkel",
+      "halfCircle": "Halvcirkel",
+      "cylinder": "Cylinder",
+      "cylinderMantle": "Cylinderflade",
+      "cone": "Kegle",
+      "sphere": "Kugle"
+    }
   }
 }

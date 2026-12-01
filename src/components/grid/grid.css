@@ -871,6 +871,84 @@ th.split-col-unit { text-align: center; }
 .measurement-desc > .measurement-expr-input { flex: 0 1 60%; font-variant-numeric: tabular-nums; }
 .measurement-expr-input[aria-invalid="true"],
 .measurement-expr-input[aria-invalid="true"]:focus { border-color: var(--theme-danger-color, #c62828); }
+/* Vorm van de regel (#132): icoon, op de eerste regel van een reeks met de naam. */
+.measurement-shape {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  max-width: 50%;
+  height: 18px;
+  padding: 0 3px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--theme-text-secondary);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0.35;
+}
+.measurement-shape svg { flex: none; }
+.measurement-row:hover .measurement-shape,
+.measurement-shape:focus-visible,
+.measurement-shape[aria-expanded="true"],
+.measurement-shape-set,
+.measurement-shape-warn { opacity: 1; }
+.measurement-shape-set { color: var(--theme-accent); }
+.measurement-shape:hover,
+.measurement-shape:focus-visible { border-color: var(--theme-accent); outline: none; }
+.measurement-shape-name { overflow: hidden; text-overflow: ellipsis; }
+.measurement-unused { opacity: 0.35; }
+.measurement-shape-menu {
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  width: 280px;
+  max-width: calc(100vw - 16px);
+  box-sizing: border-box;
+  padding: 4px 0;
+  overflow-y: auto;
+  border: 1px solid var(--theme-border);
+  border-radius: 8px;
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  font-size: 12px;
+}
+.measurement-shape-option {
+  /* Twee regels: naam en eenheid, daaronder de formule. Zo staat de eenheid
+     altijd rechts uitgelijnd, ook bij een lange formule of vertaling. */
+  display: grid;
+  grid-template-columns: 16px 1fr auto;
+  grid-template-areas: "icon name unit" "icon formula formula";
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 1px;
+  padding: 4px 10px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.measurement-shape-option:hover,
+.measurement-shape-option:focus { outline: none; background: var(--theme-hover); }
+.measurement-shape-current { font-weight: 600; color: var(--theme-accent); }
+.measurement-shape-option svg { grid-area: icon; }
+.measurement-shape-option-name { grid-area: name; }
+.measurement-shape-option-formula { grid-area: formula; color: var(--theme-text-secondary); font-size: 11px; font-weight: 400; }
+.measurement-shape-option-unit { grid-area: unit; color: var(--theme-text-secondary); font-weight: 400; text-align: end; }
+.measurement-shape-warn { color: var(--oa-warning); }
+.measurement-shape-menu-note {
+  max-width: 320px;
+  margin-top: 4px;
+  padding: 4px 10px 2px;
+  border-top: 1px solid var(--theme-border);
+  color: var(--theme-text-secondary);
+  font-size: 11px;
+}
 .measurement-subtotal {
   font-weight: 600;
   border-top: 1px solid var(--theme-border);

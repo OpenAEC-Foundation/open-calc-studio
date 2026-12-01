@@ -67,7 +67,17 @@
     "subtotal": "Jumla ndogo",
     "total": "Jumla",
     "quantityDiffers": "Kiasi katika makadirio: {{quantity}} {{unit}}; kinatofautiana na jumla ya mistari ya vipimo.",
-    "none": "Makadirio haya hayana mistari ya vipimo."
+    "none": "Makadirio haya hayana mistari ya vipimo.",
+    "shapes": {
+      "triangle": "Pembetatu",
+      "trapezium": "Trapeza",
+      "circle": "Duara",
+      "halfCircle": "Nusu duara",
+      "cylinder": "Silinda",
+      "cylinderMantle": "Uso wa silinda",
+      "cone": "Koni",
+      "sphere": "Tufe"
+    }
   },
   "meta": {
     "date": "Tarehe",

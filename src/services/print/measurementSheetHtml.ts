@@ -48,9 +48,14 @@ export function measurementSheetRowsHtml(entries: readonly MeasurementSheetEntry
       return `<tr class="measure-subtotal"><td></td><td class="desc"${ind}>${escapeHtml(label)}</td>`
         + `<td colspan="5"></td><td class="number">${fmt.measure(line.value)}</td><td></td></tr>`;
     }
-    const formula = line.expression ? ` <span class="measure-formula">[= ${escapeHtml(line.expression)}]</span>` : '';
+    // Een standaardvorm (#132) toont zijn naam, een eigen formule de formule zelf.
+    const shapeName = line.shape ? t(`measurements.shapes.${line.shape}`) : '';
+    const desc = line.shape
+      ? (line.description ? `${escapeHtml(line.description)} <span class="measure-formula">(${escapeHtml(shapeName)})</span>` : escapeHtml(shapeName))
+      : escapeHtml(line.description)
+        + (line.expression ? ` <span class="measure-formula">[= ${escapeHtml(line.expression)}]</span>` : '');
     return `<tr class="measure-line${line.value < 0 ? ' measure-negative' : ''}"><td></td>`
-      + `<td class="desc"${ind}>${escapeHtml(line.description)}${formula}</td>`
+      + `<td class="desc"${ind}>${desc}</td>`
       + `<td class="number">${fmt.count(line.count)}</td>`
       + `<td class="number">${fmt.measure(line.length)}</td>`
       + `<td class="number">${fmt.measure(line.width)}</td>`

@@ -67,7 +67,17 @@
     "subtotal": "Međuzbroj",
     "total": "Zbroj",
     "quantityDiffers": "Količina u troškovniku: {{quantity}} {{unit}}; razlikuje se od zbroja redaka izmjere.",
-    "none": "Ovaj troškovnik nema redaka izmjere."
+    "none": "Ovaj troškovnik nema redaka izmjere.",
+    "shapes": {
+      "triangle": "Trokut",
+      "trapezium": "Trapez",
+      "circle": "Krug",
+      "halfCircle": "Polukrug",
+      "cylinder": "Valjak",
+      "cylinderMantle": "Plašt valjka",
+      "cone": "Stožac",
+      "sphere": "Kugla"
+    }
   },
   "meta": {
     "date": "Datum",

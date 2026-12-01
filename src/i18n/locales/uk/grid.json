@@ -267,6 +267,26 @@
     "expression": "Формула рядка",
     "expressionHint": "Введіть =a*b*c/2 для формули рядка: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Формула рядка {{expression}}, діє і для рядків нижче. Натисніть, щоб змінити; очистіть, щоб вилучити.",
-    "expressionContinued": "Та сама формула рядка, що вище: {{expression}}. Натисніть, щоб змінити її починаючи з цього рядка."
+    "expressionContinued": "Та сама формула рядка, що вище: {{expression}}. Натисніть, щоб змінити її починаючи з цього рядка.",
+    "shape": "Форма",
+    "shapeChoose": "Вибрати форму",
+    "shapeStandard": "Стандартна",
+    "shapeNote": "Кожна форма множиться на кількість. ø — діаметр: вкажіть його в стовпці {{length}}.",
+    "shapeWrongUnit": "Дає {{unit}}; ця позиція в {{postUnit}}",
+    "shapeUnitConfirm": "Ця позиція в {{from}}. {{shape}} дає {{to}}. Змінити одиницю на {{to}}? Потім перевірте ціну.",
+    "shapeUnitChanged": "Одиниця позиції: {{from}} → {{to}}",
+    "standardWrongUnit": "{{count}} розміри дають {{unit}}; ця позиція в {{postUnit}}",
+    "fieldUnused": "Не враховується для: {{shape}}",
+    "diameter": "Діаметр",
+    "shapes": {
+      "triangle": "Трикутник",
+      "trapezium": "Трапеція",
+      "circle": "Коло",
+      "halfCircle": "Півколо",
+      "cylinder": "Циліндр",
+      "cylinderMantle": "Бічна поверхня циліндра",
+      "cone": "Конус",
+      "sphere": "Куля"
+    }
   }
 }

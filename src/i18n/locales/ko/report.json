@@ -67,7 +67,17 @@
     "subtotal": "소계",
     "total": "합계",
     "quantityDiffers": "내역서의 수량: {{quantity}} {{unit}}. 물량 산출 행의 합계와 다릅니다.",
-    "none": "이 내역서에는 물량 산출 행이 없습니다."
+    "none": "이 내역서에는 물량 산출 행이 없습니다.",
+    "shapes": {
+      "triangle": "삼각형",
+      "trapezium": "사다리꼴",
+      "circle": "원",
+      "halfCircle": "반원",
+      "cylinder": "원기둥",
+      "cylinderMantle": "원기둥 옆면",
+      "cone": "원뿔",
+      "sphere": "구"
+    }
   },
   "meta": {
     "date": "일자",

@@ -67,7 +67,17 @@
     "subtotal": "Subtotal",
     "total": "Total",
     "quantityDiffers": "Quantitat al pressupost: {{quantity}} {{unit}}; difereix del total de les línies d'amidament.",
-    "none": "Aquest pressupost no té línies d'amidament."
+    "none": "Aquest pressupost no té línies d'amidament.",
+    "shapes": {
+      "triangle": "Triangle",
+      "trapezium": "Trapezi",
+      "circle": "Cercle",
+      "halfCircle": "Semicercle",
+      "cylinder": "Cilindre",
+      "cylinderMantle": "Superfície de cilindre",
+      "cone": "Con",
+      "sphere": "Esfera"
+    }
   },
   "meta": {
     "date": "Data",

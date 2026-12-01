@@ -267,6 +267,26 @@
     "expression": "Formulă de rând",
     "expressionHint": "Tastați =a*b*c/2 pentru o formulă de rând: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Formulă de rând {{expression}}, se aplică și rândurilor de dedesubt. Faceți clic pentru a o modifica; goliți-o pentru a o elimina.",
-    "expressionContinued": "Aceeași formulă de rând ca mai sus: {{expression}}. Faceți clic pentru a o modifica de la acest rând."
+    "expressionContinued": "Aceeași formulă de rând ca mai sus: {{expression}}. Faceți clic pentru a o modifica de la acest rând.",
+    "shape": "Formă",
+    "shapeChoose": "Alege forma",
+    "shapeStandard": "Standard",
+    "shapeNote": "Fiecare formă se înmulțește cu cantitatea. ø este diametrul: introduceți-l la {{length}}.",
+    "shapeWrongUnit": "Dă {{unit}}; acest articol este în {{postUnit}}",
+    "shapeUnitConfirm": "Acest articol este în {{from}}. {{shape}} dă {{to}}. Schimbați unitatea în {{to}}? Verificați apoi prețul.",
+    "shapeUnitChanged": "Unitatea articolului: {{from}} → {{to}}",
+    "standardWrongUnit": "{{count}} dimensiuni dau {{unit}}; acest articol este în {{postUnit}}",
+    "fieldUnused": "Nu contează pentru {{shape}}",
+    "diameter": "Diametru",
+    "shapes": {
+      "triangle": "Triunghi",
+      "trapezium": "Trapez",
+      "circle": "Cerc",
+      "halfCircle": "Semicerc",
+      "cylinder": "Cilindru",
+      "cylinderMantle": "Suprafață laterală cilindru",
+      "cone": "Con",
+      "sphere": "Sferă"
+    }
   }
 }

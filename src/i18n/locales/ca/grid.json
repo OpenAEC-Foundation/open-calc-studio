@@ -267,6 +267,26 @@
     "expression": "Fórmula de línia",
     "expressionHint": "Escriviu =a*b*c/2 per a una fórmula de línia: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Fórmula de línia {{expression}}, també per a les línies de sota. Feu clic per canviar-la; deixeu-la buida per treure-la.",
-    "expressionContinued": "Mateixa fórmula de línia que a dalt: {{expression}}. Feu clic per canviar-la des d’aquesta línia."
+    "expressionContinued": "Mateixa fórmula de línia que a dalt: {{expression}}. Feu clic per canviar-la des d’aquesta línia.",
+    "shape": "Forma",
+    "shapeChoose": "Tria una forma",
+    "shapeStandard": "Estàndard",
+    "shapeNote": "Cada forma es multiplica per la quantitat. ø és el diàmetre: introduïu-lo a {{length}}.",
+    "shapeWrongUnit": "Dona {{unit}}; aquesta partida és en {{postUnit}}",
+    "shapeUnitConfirm": "Aquesta partida és en {{from}}. {{shape}} dona {{to}}. Voleu canviar la unitat a {{to}}? Reviseu després el preu.",
+    "shapeUnitChanged": "Unitat de la partida: {{from}} → {{to}}",
+    "standardWrongUnit": "{{count}} mides donen {{unit}}; aquesta partida és en {{postUnit}}",
+    "fieldUnused": "No compta per a {{shape}}",
+    "diameter": "Diàmetre",
+    "shapes": {
+      "triangle": "Triangle",
+      "trapezium": "Trapezi",
+      "circle": "Cercle",
+      "halfCircle": "Semicercle",
+      "cylinder": "Cilindre",
+      "cylinderMantle": "Superfície de cilindre",
+      "cone": "Con",
+      "sphere": "Esfera"
+    }
   }
 }

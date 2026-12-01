@@ -267,6 +267,26 @@
     "expression": "행 수식",
     "expressionHint": "행 수식은 =a*b*c/2처럼 입력하세요: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "행 수식 {{expression}}, 아래 행에도 적용됩니다. 클릭하여 변경하고, 비우면 제거됩니다.",
-    "expressionContinued": "위와 같은 행 수식: {{expression}}. 클릭하면 이 행부터 변경합니다."
+    "expressionContinued": "위와 같은 행 수식: {{expression}}. 클릭하면 이 행부터 변경합니다.",
+    "shape": "형태",
+    "shapeChoose": "형태 선택",
+    "shapeStandard": "표준",
+    "shapeNote": "모든 형태에 수량이 곱해집니다. ø는 지름입니다: {{length}}에 입력하세요.",
+    "shapeWrongUnit": "{{unit}}이(가) 나옵니다. 이 항목은 {{postUnit}}입니다",
+    "shapeUnitConfirm": "이 항목은 {{from}}입니다. {{shape}}은(는) {{to}}이(가) 나옵니다. 단위를 {{to}}(으)로 바꿀까요? 그런 다음 가격을 확인하세요.",
+    "shapeUnitChanged": "항목 단위: {{from}} → {{to}}",
+    "standardWrongUnit": "치수 {{count}}개는 {{unit}}이(가) 됩니다. 이 항목은 {{postUnit}}입니다",
+    "fieldUnused": "{{shape}}에는 사용되지 않음",
+    "diameter": "지름",
+    "shapes": {
+      "triangle": "삼각형",
+      "trapezium": "사다리꼴",
+      "circle": "원",
+      "halfCircle": "반원",
+      "cylinder": "원기둥",
+      "cylinderMantle": "원기둥 옆면",
+      "cone": "원뿔",
+      "sphere": "구"
+    }
   }
 }

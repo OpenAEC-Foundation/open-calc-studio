@@ -67,7 +67,17 @@
     "subtotal": "Tổng phụ",
     "total": "Tổng",
     "quantityDiffers": "Khối lượng trong dự toán: {{quantity}} {{unit}}; khác với tổng các dòng đo bóc.",
-    "none": "Dự toán này không có dòng đo bóc nào."
+    "none": "Dự toán này không có dòng đo bóc nào.",
+    "shapes": {
+      "triangle": "Tam giác",
+      "trapezium": "Hình thang",
+      "circle": "Hình tròn",
+      "halfCircle": "Nửa hình tròn",
+      "cylinder": "Hình trụ",
+      "cylinderMantle": "Mặt xung quanh hình trụ",
+      "cone": "Hình nón",
+      "sphere": "Hình cầu"
+    }
   },
   "meta": {
     "date": "Ngày",

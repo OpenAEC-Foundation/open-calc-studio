@@ -267,6 +267,26 @@
     "expression": "สูตรบรรทัด",
     "expressionHint": "พิมพ์ =a*b*c/2 สำหรับสูตรบรรทัด: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "สูตรบรรทัด {{expression}} ใช้กับบรรทัดด้านล่างด้วย คลิกเพื่อแก้ไข ล้างค่าเพื่อลบ",
-    "expressionContinued": "สูตรบรรทัดเดียวกับด้านบน: {{expression}} คลิกเพื่อแก้ไขตั้งแต่บรรทัดนี้"
+    "expressionContinued": "สูตรบรรทัดเดียวกับด้านบน: {{expression}} คลิกเพื่อแก้ไขตั้งแต่บรรทัดนี้",
+    "shape": "รูปทรง",
+    "shapeChoose": "เลือกรูปทรง",
+    "shapeStandard": "มาตรฐาน",
+    "shapeNote": "ทุกรูปทรงคูณด้วยจำนวน ø คือเส้นผ่านศูนย์กลาง: กรอกในช่อง {{length}}",
+    "shapeWrongUnit": "ได้ {{unit}}; รายการนี้เป็น {{postUnit}}",
+    "shapeUnitConfirm": "รายการนี้เป็น {{from}} {{shape}} ได้ {{to}} เปลี่ยนหน่วยเป็น {{to}} หรือไม่ จากนั้นตรวจสอบราคา",
+    "shapeUnitChanged": "หน่วยของรายการ: {{from}} → {{to}}",
+    "standardWrongUnit": "{{count}} ขนาดได้ {{unit}}; รายการนี้เป็น {{postUnit}}",
+    "fieldUnused": "ไม่นับสำหรับ{{shape}}",
+    "diameter": "เส้นผ่านศูนย์กลาง",
+    "shapes": {
+      "triangle": "สามเหลี่ยม",
+      "trapezium": "สี่เหลี่ยมคางหมู",
+      "circle": "วงกลม",
+      "halfCircle": "ครึ่งวงกลม",
+      "cylinder": "ทรงกระบอก",
+      "cylinderMantle": "ผิวข้างทรงกระบอก",
+      "cone": "กรวย",
+      "sphere": "ทรงกลม"
+    }
   }
 }

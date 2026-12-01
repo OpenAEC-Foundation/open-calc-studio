@@ -267,6 +267,26 @@
     "expression": "Formula retka",
     "expressionHint": "Upišite =a*b*c/2 za formulu retka: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Formula retka {{expression}}, vrijedi i za retke ispod. Kliknite za promjenu; ispraznite je za uklanjanje.",
-    "expressionContinued": "Ista formula retka kao gore: {{expression}}. Kliknite za promjenu od ovog retka."
+    "expressionContinued": "Ista formula retka kao gore: {{expression}}. Kliknite za promjenu od ovog retka.",
+    "shape": "Oblik",
+    "shapeChoose": "Odaberi oblik",
+    "shapeStandard": "Standardno",
+    "shapeNote": "Svaki oblik množi se količinom. ø je promjer: upišite ga pod {{length}}.",
+    "shapeWrongUnit": "Daje {{unit}}; ova stavka je u {{postUnit}}",
+    "shapeUnitConfirm": "Ova stavka je u {{from}}. {{shape}} daje {{to}}. Promijeniti jedinicu u {{to}}? Zatim provjerite cijenu.",
+    "shapeUnitChanged": "Jedinica stavke: {{from}} → {{to}}",
+    "standardWrongUnit": "{{count}} mjere daju {{unit}}; ova stavka je u {{postUnit}}",
+    "fieldUnused": "Ne računa se za: {{shape}}",
+    "diameter": "Promjer",
+    "shapes": {
+      "triangle": "Trokut",
+      "trapezium": "Trapez",
+      "circle": "Krug",
+      "halfCircle": "Polukrug",
+      "cylinder": "Valjak",
+      "cylinderMantle": "Plašt valjka",
+      "cone": "Stožac",
+      "sphere": "Kugla"
+    }
   }
 }

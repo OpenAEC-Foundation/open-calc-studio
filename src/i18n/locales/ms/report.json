@@ -67,7 +67,17 @@
     "subtotal": "Subjumlah",
     "total": "Jumlah",
     "quantityDiffers": "Kuantiti dalam anggaran: {{quantity}} {{unit}}; ia berbeza daripada jumlah baris pengukuran.",
-    "none": "Anggaran ini tiada baris pengukuran."
+    "none": "Anggaran ini tiada baris pengukuran.",
+    "shapes": {
+      "triangle": "Segi tiga",
+      "trapezium": "Trapezium",
+      "circle": "Bulatan",
+      "halfCircle": "Separuh bulatan",
+      "cylinder": "Silinder",
+      "cylinderMantle": "Permukaan silinder",
+      "cone": "Kon",
+      "sphere": "Sfera"
+    }
   },
   "meta": {
     "date": "Tarikh",

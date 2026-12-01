@@ -67,7 +67,17 @@
     "subtotal": "Zwischensumme",
     "total": "Summe",
     "quantityDiffers": "Menge in der Kalkulation: {{quantity}} {{unit}}; sie weicht von der Summe der Aufmaßzeilen ab.",
-    "none": "Diese Kalkulation hat keine Aufmaßzeilen."
+    "none": "Diese Kalkulation hat keine Aufmaßzeilen.",
+    "shapes": {
+      "triangle": "Dreieck",
+      "trapezium": "Trapez",
+      "circle": "Kreis",
+      "halfCircle": "Halbkreis",
+      "cylinder": "Zylinder",
+      "cylinderMantle": "Zylindermantel",
+      "cone": "Kegel",
+      "sphere": "Kugel"
+    }
   },
   "meta": {
     "date": "Datum",

@@ -131,7 +131,8 @@ describe('afmetingenstaat als rapport', () => {
     const html = await generatePrintHtml(s().schedule, s().items, 'afmetingenstaat');
     expect(html).toContain('Afmetingenstaat');
     expect(html).toContain('as A');
-    expect(html).toContain('[= a*b*c/2]');
+    // a*b*c/2 is de standaardvorm driehoek (#132): de naam, niet de formule.
+    expect(html).toContain('driehoek <span class="measure-formula">(Driehoek)</span>');
     expect(html).toContain('-1,25');
     expect(html).toContain('13,75');
     expect(html).toContain('15,00');
@@ -159,6 +160,21 @@ describe('afmetingenstaat als rapport', () => {
     expect(html).toContain('&lt;b&gt;x&lt;/b&gt; &amp; y');
     expect(html).toContain('[= a&lt;b]');
     expect(html).not.toContain('<b>x</b>');
+  });
+
+  it('een standaardvorm (#132) toont zijn naam, een eigen formule de formule', async () => {
+    const items = sampleItems();
+    items[2] = { ...items[2], measurementLines: [
+      line({ description: 'Ronde kolom', count: 2, length: 0.4, height: 3, expression: 'a*p*b*b/4*d' }),
+      line({ description: '', count: 1, length: 0.4, height: 3, expression: 'a*p*b*b/4*d' }),
+      line({ description: 'Eigen', count: 1, length: 2, expression: 'a*b^2' }),
+    ] };
+    const post = buildMeasurementSheet(items)[2] as Extract<MeasurementSheetEntry, { kind: 'post' }>;
+    expect(post.lines.map((l) => l.shape)).toEqual(['cylinder', 'cylinder', null]);
+    const html = await generatePrintHtml(s().schedule, items, 'afmetingenstaat');
+    expect(html).toContain('Ronde kolom <span class="measure-formula">(Cilinder)</span>');
+    expect(html).not.toContain('[= a*p*b*b/4*d]');
+    expect(html).toContain('[= a*b^2]');
   });
 
   it('"alleen hoofdstuktotalen" laat de posten in de afmetingenstaat staan', async () => {

@@ -67,7 +67,17 @@
     "subtotal": "Subtotaal",
     "total": "Som",
     "quantityDiffers": "Hoeveelheid in de begroting: {{quantity}} {{unit}}; die wijkt af van het totaal van de meetregels.",
-    "none": "Deze begroting heeft geen meetregels."
+    "none": "Deze begroting heeft geen meetregels.",
+    "shapes": {
+      "triangle": "Driehoek",
+      "trapezium": "Trapezium",
+      "circle": "Cirkel",
+      "halfCircle": "Halve cirkel",
+      "cylinder": "Cilinder",
+      "cylinderMantle": "Cilindermantel",
+      "cone": "Kegel",
+      "sphere": "Bol"
+    }
   },
   "meta": {
     "date": "Datum",

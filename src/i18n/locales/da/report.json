@@ -67,7 +67,17 @@
     "subtotal": "Subtotal",
     "total": "Sum",
     "quantityDiffers": "Mængde i budgettet: {{quantity}} {{unit}}; den afviger fra summen af opmålingslinjerne.",
-    "none": "Dette budget har ingen opmålingslinjer."
+    "none": "Dette budget har ingen opmålingslinjer.",
+    "shapes": {
+      "triangle": "Trekant",
+      "trapezium": "Trapez",
+      "circle": "Cirkel",
+      "halfCircle": "Halvcirkel",
+      "cylinder": "Cylinder",
+      "cylinderMantle": "Cylinderflade",
+      "cone": "Kegle",
+      "sphere": "Kugle"
+    }
   },
   "meta": {
     "date": "Dato",

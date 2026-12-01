@@ -267,6 +267,26 @@
     "expression": "行の式",
     "expressionHint": "行の式は =a*b*c/2 のように入力します: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "行の式 {{expression}}。下の行にも適用されます。クリックで変更、空にすると削除します。",
-    "expressionContinued": "上と同じ行の式: {{expression}}。クリックするとこの行から変更します。"
+    "expressionContinued": "上と同じ行の式: {{expression}}。クリックするとこの行から変更します。",
+    "shape": "形状",
+    "shapeChoose": "形状を選択",
+    "shapeStandard": "標準",
+    "shapeNote": "どの形状も数量が掛けられます。ø は直径です：{{length}} に入力してください。",
+    "shapeWrongUnit": "{{unit}} になります。この項目は {{postUnit}} です",
+    "shapeUnitConfirm": "この項目は {{from}} です。{{shape}} は {{to}} になります。単位を {{to}} に変更しますか？変更後は単価を確認してください。",
+    "shapeUnitChanged": "項目の単位: {{from}} → {{to}}",
+    "standardWrongUnit": "{{count}} つの寸法で {{unit}} になります。この項目は {{postUnit}} です",
+    "fieldUnused": "{{shape}}では使用しません",
+    "diameter": "直径",
+    "shapes": {
+      "triangle": "三角形",
+      "trapezium": "台形",
+      "circle": "円",
+      "halfCircle": "半円",
+      "cylinder": "円柱",
+      "cylinderMantle": "円柱の側面",
+      "cone": "円錐",
+      "sphere": "球"
+    }
   }
 }

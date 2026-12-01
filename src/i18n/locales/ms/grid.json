@@ -267,6 +267,26 @@
     "expression": "Formula baris",
     "expressionHint": "Taip =a*b*c/2 untuk formula baris: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Formula baris {{expression}}, juga terpakai pada baris di bawah. Klik untuk menukar; kosongkan untuk membuang.",
-    "expressionContinued": "Formula baris yang sama seperti di atas: {{expression}}. Klik untuk menukarnya mulai baris ini."
+    "expressionContinued": "Formula baris yang sama seperti di atas: {{expression}}. Klik untuk menukarnya mulai baris ini.",
+    "shape": "Bentuk",
+    "shapeChoose": "Pilih bentuk",
+    "shapeStandard": "Standard",
+    "shapeNote": "Setiap bentuk didarab dengan bilangan. ø ialah diameter: masukkan di {{length}}.",
+    "shapeWrongUnit": "Memberi {{unit}}; item ini dalam {{postUnit}}",
+    "shapeUnitConfirm": "Item ini dalam {{from}}. {{shape}} memberi {{to}}. Tukar unit kepada {{to}}? Semak harga selepas itu.",
+    "shapeUnitChanged": "Unit item: {{from}} → {{to}}",
+    "standardWrongUnit": "{{count}} ukuran memberi {{unit}}; item ini dalam {{postUnit}}",
+    "fieldUnused": "Tidak dikira untuk {{shape}}",
+    "diameter": "Diameter",
+    "shapes": {
+      "triangle": "Segi tiga",
+      "trapezium": "Trapezium",
+      "circle": "Bulatan",
+      "halfCircle": "Separuh bulatan",
+      "cylinder": "Silinder",
+      "cylinderMantle": "Permukaan silinder",
+      "cone": "Kon",
+      "sphere": "Sfera"
+    }
   }
 }

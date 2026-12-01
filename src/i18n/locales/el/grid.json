@@ -267,6 +267,26 @@
     "expression": "Τύπος γραμμής",
     "expressionHint": "Πληκτρολογήστε =a*b*c/2 για τύπο γραμμής: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Τύπος γραμμής {{expression}}, ισχύει και για τις γραμμές από κάτω. Κάντε κλικ για αλλαγή· αδειάστε τον για αφαίρεση.",
-    "expressionContinued": "Ίδιος τύπος γραμμής με επάνω: {{expression}}. Κάντε κλικ για αλλαγή από αυτή τη γραμμή."
+    "expressionContinued": "Ίδιος τύπος γραμμής με επάνω: {{expression}}. Κάντε κλικ για αλλαγή από αυτή τη γραμμή.",
+    "shape": "Σχήμα",
+    "shapeChoose": "Επιλογή σχήματος",
+    "shapeStandard": "Τυπικό",
+    "shapeNote": "Κάθε σχήμα πολλαπλασιάζεται με την ποσότητα. ø είναι η διάμετρος: συμπληρώστε τη στο {{length}}.",
+    "shapeWrongUnit": "Δίνει {{unit}}· αυτό το άρθρο είναι σε {{postUnit}}",
+    "shapeUnitConfirm": "Αυτό το άρθρο είναι σε {{from}}. {{shape}} δίνει {{to}}. Αλλαγή μονάδας σε {{to}}; Ελέγξτε μετά την τιμή.",
+    "shapeUnitChanged": "Μονάδα άρθρου: {{from}} → {{to}}",
+    "standardWrongUnit": "{{count}} διαστάσεις δίνουν {{unit}}· αυτό το άρθρο είναι σε {{postUnit}}",
+    "fieldUnused": "Δεν μετράει για: {{shape}}",
+    "diameter": "Διάμετρος",
+    "shapes": {
+      "triangle": "Τρίγωνο",
+      "trapezium": "Τραπέζιο",
+      "circle": "Κύκλος",
+      "halfCircle": "Ημικύκλιο",
+      "cylinder": "Κύλινδρος",
+      "cylinderMantle": "Παράπλευρη επιφάνεια κυλίνδρου",
+      "cone": "Κώνος",
+      "sphere": "Σφαίρα"
+    }
   }
 }

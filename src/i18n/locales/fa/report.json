@@ -67,7 +67,17 @@
     "subtotal": "جمع جزء",
     "total": "جمع",
     "quantityDiffers": "مقدار در برآورد: {{quantity}} {{unit}}؛ با جمع ردیف‌های متره متفاوت است.",
-    "none": "این برآورد ردیف متره ندارد."
+    "none": "این برآورد ردیف متره ندارد.",
+    "shapes": {
+      "triangle": "مثلث",
+      "trapezium": "ذوزنقه",
+      "circle": "دایره",
+      "halfCircle": "نیم‌دایره",
+      "cylinder": "استوانه",
+      "cylinderMantle": "سطح جانبی استوانه",
+      "cone": "مخروط",
+      "sphere": "کره"
+    }
   },
   "meta": {
     "date": "تاریخ",

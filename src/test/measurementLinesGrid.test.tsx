@@ -521,3 +521,157 @@ describe('regelformule (#45)', () => {
     expect(exprs()).toEqual(['a*b/2', 'a*b/2']);
   });
 });
+
+describe('standaardvormen (#132)', () => {
+  const shapeButton = (line: string) => node.querySelector<HTMLButtonElement>(`[data-ml="p:${line}:shape"]`)!;
+  const option = (name: string) => [...document.querySelectorAll<HTMLButtonElement>('.measurement-shape-option')]
+    .find((b) => b.querySelector('.measurement-shape-option-name')!.textContent === name)!;
+  const lines = (...ls: Parameters<typeof newMeasurementLine>[0][]) => act(async () => {
+    s().setMeasurementLines('p', ls.map((l) => newMeasurementLine(l)));
+  });
+  const unit = (u: CostItem['unit']) => act(async () => {
+    useAppStore.setState({ items: s().items.map((i) => (i.id === 'p' ? { ...i, unit: u } : i)) });
+  });
+
+  it('een vorm kiezen zet de formule op die regel; een leeg aantal wordt 1', async () => {
+    await unit('m³');
+    await lines(
+      { id: 'l1', description: 'Kolom', length: 0.4, height: 3 },
+      { id: 'l2', count: 2, length: 0.4, height: 3 },
+    );
+    await act(async () => { shapeButton('l1').click(); });
+    expect(shapeButton('l1').getAttribute('aria-expanded')).toBe('true');
+    await act(async () => { option('Cylinder').click(); });
+    const [l1, l2] = post().measurementLines!;
+    expect(l1).toMatchObject({ expression: 'a*p*b*b/4*d', count: 1 });
+    // Had de regel geen formule, dan blijft de regel eronder zoals hij was (zoals bij een regelformule).
+    expect(l2.expression).toBeUndefined();
+    expect(post().quantity).toBeCloseTo(0.377 + 2.4, 3);
+    expect(shapeButton('l1').textContent).toBe('Cylinder');
+    // Breedte telt niet mee voor een cilinder; de lengte is de diameter.
+    expect(cell('l1', 'width').classList.contains('measurement-unused')).toBe(true);
+    expect(cell('l1', 'length').placeholder).toBe('ø');
+  });
+
+  it('een andere vorm kiezen geldt ook voor de regels eronder met dezelfde vorm', async () => {
+    await lines(
+      { id: 'l1', count: 1, length: 2, width: 3, expression: 'a*b*c/2' },
+      { id: 'l2', count: 2, length: 2, width: 3, expression: 'a*b*c/2' },
+      { id: 'l3', count: 1, length: 2, width: 1, expression: 'a*b^2' },
+    );
+    // Eerste regel van de reeks: icoon met naam; de regel eronder alleen het icoon.
+    expect(shapeButton('l1').textContent).toBe('Triangle');
+    expect(shapeButton('l2').textContent).toBe('');
+    await act(async () => { shapeButton('l1').click(); });
+    await act(async () => { option('Circle').click(); });
+    expect(post().measurementLines!.map((l) => l.expression)).toEqual(['a*p*b*b/4', 'a*p*b*b/4', 'a*b^2']);
+  });
+
+  it('een vorm met een andere eenheid zet de eenheid van een lege post mee, in één undo-stap', async () => {
+    const confirm = vi.spyOn(window, 'confirm');
+    await unit('st');
+    await lines({ id: 'l1', count: 10, length: 0.3 });
+    await act(async () => { shapeButton('l1').click(); });
+    await act(async () => { option('Sphere').click(); });
+    expect(confirm).not.toHaveBeenCalled();
+    expect(post().unit).toBe('m³');
+    expect(post().measurementLines![0].expression).toBe('a*p*b*b*b/6');
+    expect(block()!.querySelector('.measurement-notice-text')!.textContent).toContain('st → m³');
+    const restored = s().undo();
+    await act(async () => { if (restored) s().setItems(restored); });
+    expect(post().unit).toBe('st');
+    expect(post().measurementLines![0].expression).toBeUndefined();
+  });
+
+  it('heeft de post al andere meetregels, dan eerst vragen; nee laat alles staan', async () => {
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    await lines({ id: 'l1', count: 1, length: 2, width: 3 }, { id: 'l2', count: 1, length: 4, width: 3 });
+    await act(async () => { shapeButton('l1').click(); });
+    await act(async () => { option('Cylinder').click(); });
+    expect(confirm).toHaveBeenCalledTimes(1);
+    expect(post().unit).toBe('m²');
+    expect(post().measurementLines![0].expression).toBeUndefined();
+    confirm.mockReturnValue(true);
+    await act(async () => { shapeButton('l1').click(); });
+    await act(async () => { option('Cylinder').click(); });
+    expect(post().unit).toBe('m³');
+    expect(post().measurementLines![0].expression).toBe('a*p*b*b/4*d');
+  });
+
+  it('heeft de post al een prijs, dan ook eerst vragen', async () => {
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    await lines({ id: 'l1', count: 1, length: 2, width: 3 });
+    await act(async () => {
+      useAppStore.setState({ items: s().items.map((i) => (i.id === 'p' ? { ...i, unitPrice: 50 } : i)) });
+    });
+    await act(async () => { shapeButton('l1').click(); });
+    await act(async () => { option('Sphere').click(); });
+    expect(confirm).toHaveBeenCalledTimes(1);
+    expect(post().unit).toBe('m²');
+  });
+
+  it('openen met het toetsenbord zet de focus in de lijst; pijltjes en Enter kiezen', async () => {
+    await lines({ id: 'l1', count: 1, length: 2, width: 3 });
+    const btn = shapeButton('l1');
+    await act(async () => { btn.focus(); btn.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })); });
+    const focused = () => document.activeElement as HTMLElement;
+    expect(focused().classList.contains('measurement-shape-option')).toBe(true);
+    // Standaard staat bovenaan; één omlaag is de driehoek.
+    await act(async () => { focused().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })); });
+    expect(focused().textContent).toContain('Triangle');
+    await act(async () => { focused().click(); });
+    expect(post().measurementLines![0].expression).toBe('a*b*c/2');
+  });
+
+  it('een nieuwe regel onder een vorm neemt de vorm over, met aantal 1', async () => {
+    await lines({ id: 'l1', count: 3, length: 4, width: 3, expression: 'a*b*c/2' });
+    await act(async () => { block()!.querySelector<HTMLButtonElement>('.measurement-add')!.click(); });
+    const added = post().measurementLines![1];
+    expect(added).toMatchObject({ expression: 'a*b*c/2', count: 1 });
+  });
+
+  it('een vorm die niet bij de eenheid past (bestand van buiten) krijgt een waarschuwing, niets verandert vanzelf', async () => {
+    await lines({ id: 'l1', count: 1, length: 0.4, height: 3, expression: 'a*p*b*b/4*d' });
+    expect(post().unit).toBe('m²');
+    expect(shapeButton('l1').classList.contains('measurement-shape-warn')).toBe(true);
+    expect(shapeButton('l1').title).toContain('Gives m³; this item is in m²');
+  });
+
+  it('een gewone regel met 3 maten in een post in m² krijgt een waarschuwing; 2 maten niet', async () => {
+    await lines({ id: 'l1', count: 1, length: 4, width: 0.2, height: 3 }, { id: 'l2', count: 1, length: 4, height: 3 });
+    expect(shapeButton('l1').classList.contains('measurement-shape-warn')).toBe(true);
+    expect(shapeButton('l1').title).toContain('3 measurements give m³; this item is in m²');
+    expect(shapeButton('l2').classList.contains('measurement-shape-warn')).toBe(false);
+    expect(post().unit).toBe('m²');
+  });
+
+  it('het menu legt de vorm uit met de kolomnamen, zonder a, b, c en d', async () => {
+    await lines({ id: 'l1', count: 1, length: 2 });
+    await unit('m³');
+    await act(async () => { shapeButton('l1').click(); });
+    const formula = option('Cylinder').querySelector('.measurement-shape-option-formula')!.textContent;
+    expect(formula).toBe('π × ø² ÷ 4 × Height');
+    expect(option('Standard').querySelector('.measurement-shape-option-formula')!.textContent).toBe('Length × Width × Height');
+  });
+
+  it('een eigen formule houdt het formuleknopje; een getypte vormformule wordt de vorm', async () => {
+    await lines({ id: 'l1', count: 1, length: 2, width: 1, expression: 'a*b^2' }, { id: 'l2', count: 1, length: 2, width: 3, expression: 'a*b*c/2' });
+    expect(node.querySelector('[data-ml="p:l1:shape"]')).toBeNull();
+    expect(node.querySelector('[data-ml="p:l1:expression"]')).not.toBeNull();
+    expect(shapeButton('l2').textContent).toBe('Triangle');
+    expect(node.querySelector('[data-ml="p:l2:expression"]')).toBeNull();
+  });
+
+  it('Standaard haalt de vorm weg; Esc sluit de lijst zonder te kiezen', async () => {
+    await lines({ id: 'l1', count: 1, length: 2, width: 3, expression: 'a*b*c/2' });
+    await act(async () => { shapeButton('l1').click(); });
+    const menu = document.querySelector<HTMLElement>('.measurement-shape-menu')!;
+    await act(async () => { menu.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); });
+    expect(document.querySelector('.measurement-shape-menu')).toBeNull();
+    expect(post().measurementLines![0].expression).toBe('a*b*c/2');
+    await act(async () => { shapeButton('l1').click(); });
+    await act(async () => { option('Standard').click(); });
+    expect(post().measurementLines![0].expression).toBeUndefined();
+    expect(post().quantity).toBe(6);
+  });
+});

@@ -267,6 +267,26 @@
     "expression": "صيغة السطر",
     "expressionHint": "اكتب =a*b*c/2 لصيغة سطر: a = {{units}}، b = {{length}}، c = {{width}}، d = {{height}}، p = π",
     "expressionEdit": "صيغة السطر {{expression}}، تنطبق أيضًا على الأسطر التالية. انقر للتغيير؛ أفرغها لإزالتها.",
-    "expressionContinued": "نفس صيغة السطر أعلاه: {{expression}}. انقر لتغييرها بدءًا من هذا السطر."
+    "expressionContinued": "نفس صيغة السطر أعلاه: {{expression}}. انقر لتغييرها بدءًا من هذا السطر.",
+    "shape": "الشكل",
+    "shapeChoose": "اختر شكلاً",
+    "shapeStandard": "قياسي",
+    "shapeNote": "يُضرب كل شكل في العدد. ø هو القطر: أدخله في {{length}}.",
+    "shapeWrongUnit": "يعطي {{unit}}؛ هذا البند بوحدة {{postUnit}}",
+    "shapeUnitConfirm": "هذا البند بوحدة {{from}}. {{shape}} يعطي {{to}}. تغيير الوحدة إلى {{to}}؟ تحقّق من السعر بعد ذلك.",
+    "shapeUnitChanged": "وحدة البند: {{from}} ← {{to}}",
+    "standardWrongUnit": "{{count}} أبعاد تعطي {{unit}}؛ هذا البند بوحدة {{postUnit}}",
+    "fieldUnused": "لا يُحتسب في {{shape}}",
+    "diameter": "القطر",
+    "shapes": {
+      "triangle": "مثلث",
+      "trapezium": "شبه منحرف",
+      "circle": "دائرة",
+      "halfCircle": "نصف دائرة",
+      "cylinder": "أسطوانة",
+      "cylinderMantle": "السطح الجانبي للأسطوانة",
+      "cone": "مخروط",
+      "sphere": "كرة"
+    }
   }
 }

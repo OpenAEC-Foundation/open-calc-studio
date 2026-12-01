@@ -267,6 +267,26 @@
     "expression": "Fórmula de línea",
     "expressionHint": "Escriba =a*b*c/2 para una fórmula de línea: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Fórmula de línea {{expression}}, también para las líneas siguientes. Haga clic para cambiarla; déjela vacía para quitarla.",
-    "expressionContinued": "Misma fórmula de línea que arriba: {{expression}}. Haga clic para cambiarla desde esta línea."
+    "expressionContinued": "Misma fórmula de línea que arriba: {{expression}}. Haga clic para cambiarla desde esta línea.",
+    "shape": "Forma",
+    "shapeChoose": "Elegir forma",
+    "shapeStandard": "Estándar",
+    "shapeNote": "Cada forma se multiplica por la cantidad. ø es el diámetro: introdúcelo en {{length}}.",
+    "shapeWrongUnit": "Da {{unit}}; esta partida está en {{postUnit}}",
+    "shapeUnitConfirm": "Esta partida está en {{from}}. {{shape}} da {{to}}. ¿Cambiar la unidad a {{to}}? Revisa después el precio.",
+    "shapeUnitChanged": "Unidad de la partida: {{from}} → {{to}}",
+    "standardWrongUnit": "{{count}} medidas dan {{unit}}; esta partida está en {{postUnit}}",
+    "fieldUnused": "No cuenta para {{shape}}",
+    "diameter": "Diámetro",
+    "shapes": {
+      "triangle": "Triángulo",
+      "trapezium": "Trapecio",
+      "circle": "Círculo",
+      "halfCircle": "Semicírculo",
+      "cylinder": "Cilindro",
+      "cylinderMantle": "Superficie de cilindro",
+      "cone": "Cono",
+      "sphere": "Esfera"
+    }
   }
 }

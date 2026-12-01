@@ -267,6 +267,26 @@
     "expression": "Công thức dòng",
     "expressionHint": "Nhập =a*b*c/2 để tạo công thức dòng: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Công thức dòng {{expression}}, áp dụng cả cho các dòng bên dưới. Bấm để sửa; xóa trống để bỏ.",
-    "expressionContinued": "Cùng công thức dòng như bên trên: {{expression}}. Bấm để sửa từ dòng này."
+    "expressionContinued": "Cùng công thức dòng như bên trên: {{expression}}. Bấm để sửa từ dòng này.",
+    "shape": "Hình dạng",
+    "shapeChoose": "Chọn hình dạng",
+    "shapeStandard": "Chuẩn",
+    "shapeNote": "Mỗi hình được nhân với số lượng. ø là đường kính: nhập vào cột {{length}}.",
+    "shapeWrongUnit": "Cho ra {{unit}}; hạng mục này tính bằng {{postUnit}}",
+    "shapeUnitConfirm": "Hạng mục này tính bằng {{from}}. {{shape}} cho ra {{to}}. Đổi đơn vị sang {{to}}? Sau đó hãy kiểm tra lại giá.",
+    "shapeUnitChanged": "Đơn vị hạng mục: {{from}} → {{to}}",
+    "standardWrongUnit": "{{count}} kích thước cho ra {{unit}}; hạng mục này tính bằng {{postUnit}}",
+    "fieldUnused": "Không tính cho {{shape}}",
+    "diameter": "Đường kính",
+    "shapes": {
+      "triangle": "Tam giác",
+      "trapezium": "Hình thang",
+      "circle": "Hình tròn",
+      "halfCircle": "Nửa hình tròn",
+      "cylinder": "Hình trụ",
+      "cylinderMantle": "Mặt xung quanh hình trụ",
+      "cone": "Hình nón",
+      "sphere": "Hình cầu"
+    }
   }
 }

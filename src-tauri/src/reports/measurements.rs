@@ -64,11 +64,30 @@ pub struct MeasurementSheetLine {
     pub height: Option<f64>,
     #[serde(default)]
     pub expression: Option<String>,
+    /// Standaardvorm (#132) als de regelformule er een is: dan staat de naam
+    /// van de vorm in het rapport in plaats van de formule.
+    #[serde(default)]
+    pub shape: Option<String>,
     /// 'partial' of 'cumulative' bij een tussentotaalregel.
     #[serde(default)]
     pub subtotal: Option<String>,
     #[serde(default, deserialize_with = "null_as_zero")]
     pub value: f64,
+}
+
+/// Nederlandse naam van een standaardvorm (#132), als het label ontbreekt.
+fn shape_default(key: &str) -> &'static str {
+    match key {
+        "triangle" => "Driehoek",
+        "trapezium" => "Trapezium",
+        "circle" => "Cirkel",
+        "halfCircle" => "Halve cirkel",
+        "cylinder" => "Cilinder",
+        "cylinderMantle" => "Cilindermantel",
+        "cone" => "Kegel",
+        "sphere" => "Bol",
+        _ => "",
+    }
 }
 
 /// JSON maakt van NaN/oneindig `null`; dat mag de hele PDF niet laten mislukken.
@@ -164,13 +183,24 @@ pub(crate) fn table_rows(request: &ReportRequest) -> (Vec<Vec<String>>, Vec<Opti
                         overrides.push(italic());
                         continue;
                     }
-                    let formula = line
-                        .expression
-                        .as_deref()
-                        .filter(|e| !e.is_empty())
-                        .map(|e| format!("  [= {e}]"))
-                        .unwrap_or_default();
-                    r[DESC] = format!("{line_indent}{}{formula}", line.description);
+                    let shape = line.shape.as_deref().filter(|s| !shape_default(s).is_empty());
+                    r[DESC] = if let Some(shape) = shape {
+                        // Standaardvorm: de naam, achter de omschrijving tussen haakjes.
+                        let name = request.lbl(&format!("measurements.shapes.{shape}"), shape_default(shape));
+                        if line.description.is_empty() {
+                            format!("{line_indent}{name}")
+                        } else {
+                            format!("{line_indent}{}  ({name})", line.description)
+                        }
+                    } else {
+                        let formula = line
+                            .expression
+                            .as_deref()
+                            .filter(|e| !e.is_empty())
+                            .map(|e| format!("  [= {e}]"))
+                            .unwrap_or_default();
+                        format!("{line_indent}{}{formula}", line.description)
+                    };
                     r[2] = fmt_measure(nf, line.count, 0);
                     r[3] = fmt_measure(nf, line.length, 2);
                     r[4] = fmt_measure(nf, line.width, 2);
@@ -322,6 +352,26 @@ mod tests {
         assert_eq!(fmt_measure(&nf, Some(1.5), 0), "1,5");
         assert_eq!(fmt_measure(&nf, Some(1.23456), 2), "1,235");
         assert_eq!(fmt_measure(&nf, None, 2), "");
+    }
+
+    #[test]
+    fn standaardvorm_toont_naam_in_plaats_van_formule() {
+        let req = request(serde_json::json!([
+            { "kind": "post", "depth": 0, "code": "1", "description": "Kolommen", "unit": "m³",
+              "quantity": 1.0, "sum": 1.0, "quantityMatches": true, "lines": [
+                { "description": "Ronde kolom", "count": 2, "length": 0.4, "height": 3,
+                  "expression": "a*p*b*b/4*d", "shape": "cylinder", "value": 0.754 },
+                { "description": "", "count": 1, "length": 0.4, "height": 3,
+                  "expression": "a*p*b*b/4*d", "shape": "cylinder", "value": 0.377 },
+                { "description": "Eigen", "count": 1, "length": 2,
+                  "expression": "a*b^2", "shape": null, "value": 4 }
+            ]}
+        ]));
+        let (rows, _) = table_rows(&req);
+        assert!(rows[1][DESC].ends_with("Ronde kolom  (Cilinder)"), "{}", rows[1][DESC]);
+        assert!(rows[2][DESC].ends_with("Cilinder"), "{}", rows[2][DESC]);
+        assert!(!rows[1][DESC].contains("[="));
+        assert!(rows[3][DESC].ends_with("Eigen  [= a*b^2]"), "{}", rows[3][DESC]);
     }
 
     #[test]

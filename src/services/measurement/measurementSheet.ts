@@ -9,6 +9,7 @@
  */
 import type { CostItem, MeasurementLine } from '@/types/costModel';
 import { lineValue, measurementSum, quantityMatchesLines, subtotalValue } from './measurementLines';
+import { shapeOfLine, type MeasurementShapeKey } from './measurementShapes';
 
 export interface MeasurementSheetLine {
   description: string;
@@ -18,6 +19,8 @@ export interface MeasurementSheetLine {
   height: number | null;
   /** Regelformule ("a*b*c/2"), anders null. */
   expression: string | null;
+  /** Standaardvorm (#132) als de regelformule er een is; het rapport toont dan de naam in plaats van de formule. */
+  shape: MeasurementShapeKey | null;
   /** Tussentotaalregel: 'partial' of 'cumulative'; gewone regel: null. */
   subtotal: 'partial' | 'cumulative' | null;
   /** Uitkomst van de regel, of bij een tussentotaal de som die hij toont. */
@@ -50,6 +53,7 @@ function sheetLine(lines: readonly MeasurementLine[], index: number): Measuremen
     width: line.width ?? null,
     height: line.height ?? null,
     expression: !line.subtotal && line.expression ? line.expression : null,
+    shape: shapeOfLine(line)?.key ?? null,
     subtotal: line.subtotal ?? null,
     value: line.subtotal ? subtotalValue(lines, index) : lineValue(line),
   };

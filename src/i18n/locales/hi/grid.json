@@ -267,6 +267,26 @@
     "expression": "पंक्ति सूत्र",
     "expressionHint": "पंक्ति सूत्र के लिए =a*b*c/2 लिखें: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "पंक्ति सूत्र {{expression}}, नीचे की पंक्तियों पर भी लागू। बदलने के लिए क्लिक करें; हटाने के लिए खाली करें।",
-    "expressionContinued": "ऊपर जैसा ही पंक्ति सूत्र: {{expression}}। इस पंक्ति से बदलने के लिए क्लिक करें।"
+    "expressionContinued": "ऊपर जैसा ही पंक्ति सूत्र: {{expression}}। इस पंक्ति से बदलने के लिए क्लिक करें।",
+    "shape": "आकार",
+    "shapeChoose": "आकार चुनें",
+    "shapeStandard": "मानक",
+    "shapeNote": "हर आकार को संख्या से गुणा किया जाता है। ø व्यास है: इसे {{length}} में भरें।",
+    "shapeWrongUnit": "{{unit}} देता है; यह मद {{postUnit}} में है",
+    "shapeUnitConfirm": "यह मद {{from}} में है। {{shape}} {{to}} देता है। इकाई {{to}} करें? उसके बाद कीमत जाँचें।",
+    "shapeUnitChanged": "मद की इकाई: {{from}} → {{to}}",
+    "standardWrongUnit": "{{count}} माप {{unit}} देते हैं; यह मद {{postUnit}} में है",
+    "fieldUnused": "{{shape}} के लिए नहीं गिना जाता",
+    "diameter": "व्यास",
+    "shapes": {
+      "triangle": "त्रिभुज",
+      "trapezium": "समलंब",
+      "circle": "वृत्त",
+      "halfCircle": "अर्धवृत्त",
+      "cylinder": "बेलन",
+      "cylinderMantle": "बेलन की वक्र सतह",
+      "cone": "शंकु",
+      "sphere": "गोला"
+    }
   }
 }

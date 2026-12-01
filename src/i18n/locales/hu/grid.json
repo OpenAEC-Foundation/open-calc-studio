@@ -267,6 +267,26 @@
     "expression": "Sorképlet",
     "expressionHint": "Sorképlethez írja be: =a*b*c/2. a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Sorképlet: {{expression}}, az alatta lévő sorokra is érvényes. Kattintson a módosításhoz; ürítse ki az eltávolításhoz.",
-    "expressionContinued": "Ugyanaz a sorképlet, mint fent: {{expression}}. Kattintson, hogy ettől a sortól módosítsa."
+    "expressionContinued": "Ugyanaz a sorképlet, mint fent: {{expression}}. Kattintson, hogy ettől a sortól módosítsa.",
+    "shape": "Forma",
+    "shapeChoose": "Forma választása",
+    "shapeStandard": "Normál",
+    "shapeNote": "Minden forma szorzódik a darabszámmal. ø az átmérő: a(z) {{length}} oszlopba írja.",
+    "shapeWrongUnit": "{{unit}} az eredmény; ez a tétel {{postUnit}} egységben van",
+    "shapeUnitConfirm": "Ez a tétel {{from}} egységben van. {{shape}}: {{to}} az eredmény. Módosítja az egységet {{to}}-ra? Utána ellenőrizze az árat.",
+    "shapeUnitChanged": "A tétel egysége: {{from}} → {{to}}",
+    "standardWrongUnit": "{{count}} méret {{unit}} eredményt ad; ez a tétel {{postUnit}} egységben van",
+    "fieldUnused": "Nem számít ennél: {{shape}}",
+    "diameter": "Átmérő",
+    "shapes": {
+      "triangle": "Háromszög",
+      "trapezium": "Trapéz",
+      "circle": "Kör",
+      "halfCircle": "Félkör",
+      "cylinder": "Henger",
+      "cylinderMantle": "Hengerpalást",
+      "cone": "Kúp",
+      "sphere": "Gömb"
+    }
   }
 }

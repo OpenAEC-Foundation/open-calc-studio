@@ -267,6 +267,26 @@
     "expression": "Formula di riga",
     "expressionHint": "Digita =a*b*c/2 per una formula di riga: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Formula di riga {{expression}}, vale anche per le righe sottostanti. Clicca per modificarla; svuotala per rimuoverla.",
-    "expressionContinued": "Stessa formula di riga di sopra: {{expression}}. Clicca per modificarla da questa riga in poi."
+    "expressionContinued": "Stessa formula di riga di sopra: {{expression}}. Clicca per modificarla da questa riga in poi.",
+    "shape": "Forma",
+    "shapeChoose": "Scegli forma",
+    "shapeStandard": "Standard",
+    "shapeNote": "Ogni forma è moltiplicata per la quantità. ø è il diametro: inseriscilo in {{length}}.",
+    "shapeWrongUnit": "Dà {{unit}}; questa voce è in {{postUnit}}",
+    "shapeUnitConfirm": "Questa voce è in {{from}}. {{shape}} dà {{to}}. Cambiare l’unità in {{to}}? Controlla poi il prezzo.",
+    "shapeUnitChanged": "Unità della voce: {{from}} → {{to}}",
+    "standardWrongUnit": "{{count}} misure danno {{unit}}; questa voce è in {{postUnit}}",
+    "fieldUnused": "Non conta per {{shape}}",
+    "diameter": "Diametro",
+    "shapes": {
+      "triangle": "Triangolo",
+      "trapezium": "Trapezio",
+      "circle": "Cerchio",
+      "halfCircle": "Semicerchio",
+      "cylinder": "Cilindro",
+      "cylinderMantle": "Superficie del cilindro",
+      "cone": "Cono",
+      "sphere": "Sfera"
+    }
   }
 }

@@ -67,7 +67,17 @@
     "subtotal": "Subtotal",
     "total": "Total",
     "quantityDiffers": "Cantitatea din deviz: {{quantity}} {{unit}}; diferă de totalul liniilor de măsurătoare.",
-    "none": "Acest deviz nu are linii de măsurătoare."
+    "none": "Acest deviz nu are linii de măsurătoare.",
+    "shapes": {
+      "triangle": "Triunghi",
+      "trapezium": "Trapez",
+      "circle": "Cerc",
+      "halfCircle": "Semicerc",
+      "cylinder": "Cilindru",
+      "cylinderMantle": "Suprafață laterală cilindru",
+      "cone": "Con",
+      "sphere": "Sferă"
+    }
   },
   "meta": {
     "date": "Data",

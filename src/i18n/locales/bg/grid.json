@@ -267,6 +267,26 @@
     "expression": "Формула на реда",
     "expressionHint": "Въведете =a*b*c/2 за формула на реда: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Формула на реда {{expression}}, важи и за редовете под него. Щракнете, за да я промените; изчистете я, за да я премахнете.",
-    "expressionContinued": "Същата формула на реда като горе: {{expression}}. Щракнете, за да я промените от този ред нататък."
+    "expressionContinued": "Същата формула на реда като горе: {{expression}}. Щракнете, за да я промените от този ред нататък.",
+    "shape": "Форма",
+    "shapeChoose": "Избор на форма",
+    "shapeStandard": "Стандартна",
+    "shapeNote": "Всяка форма се умножава по количеството. ø е диаметърът: въведете го в {{length}}.",
+    "shapeWrongUnit": "Дава {{unit}}; тази позиция е в {{postUnit}}",
+    "shapeUnitConfirm": "Тази позиция е в {{from}}. {{shape}} дава {{to}}. Да се смени ли мерната единица на {{to}}? След това проверете цената.",
+    "shapeUnitChanged": "Мерна единица на позицията: {{from}} → {{to}}",
+    "standardWrongUnit": "{{count}} размера дават {{unit}}; тази позиция е в {{postUnit}}",
+    "fieldUnused": "Не се отчита за: {{shape}}",
+    "diameter": "Диаметър",
+    "shapes": {
+      "triangle": "Триъгълник",
+      "trapezium": "Трапец",
+      "circle": "Кръг",
+      "halfCircle": "Полукръг",
+      "cylinder": "Цилиндър",
+      "cylinderMantle": "Околна повърхнина на цилиндър",
+      "cone": "Конус",
+      "sphere": "Сфера"
+    }
   }
 }

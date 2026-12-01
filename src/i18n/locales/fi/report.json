@@ -67,7 +67,17 @@
     "subtotal": "Välisumma",
     "total": "Summa",
     "quantityDiffers": "Määrä kustannusarviossa: {{quantity}} {{unit}}; se poikkeaa mittarivien summasta.",
-    "none": "Tässä kustannusarviossa ei ole mittarivejä."
+    "none": "Tässä kustannusarviossa ei ole mittarivejä.",
+    "shapes": {
+      "triangle": "Kolmio",
+      "trapezium": "Puolisuunnikas",
+      "circle": "Ympyrä",
+      "halfCircle": "Puoliympyrä",
+      "cylinder": "Lieriö",
+      "cylinderMantle": "Lieriön vaippa",
+      "cone": "Kartio",
+      "sphere": "Pallo"
+    }
   },
   "meta": {
     "date": "Päivämäärä",

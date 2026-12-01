@@ -15,6 +15,8 @@ import {
   subtotalValue,
 } from '@/services/measurement/measurementLines';
 import { isValidLineExpression, normalizeLineExpression } from '@/services/measurement/lineExpression';
+import { applyShape, shapeFitsUnit, shapeForExpression, shapeOfLine, standardLineExcessUnit, standardLineMeasureCount, type MeasurementShape } from '@/services/measurement/measurementShapes';
+import { MeasurementShapeMenu } from './MeasurementShapeMenu';
 import type { CostItem, MeasurementField, MeasurementLine } from '@/types/costModel';
 
 /**
@@ -83,6 +85,7 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width }) =>
   const setMeasurementLines = useAppStore((s) => s.setMeasurementLines);
   const pushHistory = useAppStore((s) => s.pushHistory);
   const toggleMeasurementLines = useAppStore((s) => s.toggleMeasurementLines);
+  const updateItem = useAppStore((s) => s.updateItem);
   const lines = item.measurementLines ?? [];
   // Na een vastlegging (blur) en vóór de volgende render is `lines` verouderd;
   // wijzigingen lezen daarom de actuele regels uit de store.
@@ -93,8 +96,10 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width }) =>
   // die het werk onderbreekt. Hij hoort bij de regels die het plakken
   // opleverde; veranderen die op welke manier ook (een volgende wijziging,
   // Ctrl+Z, ongedaan maken in het lint), dan verdwijnt hij. Of met ×.
-  const [pasteNotice, setPasteNotice] = useState<{ text: string; lines: readonly MeasurementLine[] } | null>(null);
-  const notice = pasteNotice && pasteNotice.lines === item.measurementLines ? pasteNotice.text : null;
+  // Een melding over de eenheid (#132) vervalt ook als de eenheid daarna weer verandert.
+  const [pasteNotice, setPasteNotice] = useState<{ text: string; lines: readonly MeasurementLine[]; unit?: string } | null>(null);
+  const notice = pasteNotice && pasteNotice.lines === item.measurementLines
+    && (pasteNotice.unit === undefined || pasteNotice.unit === item.unit) ? pasteNotice.text : null;
 
   const commit = useCallback((next: MeasurementLine[], label: string = t('grid:undo.measurementLines')) => {
     pushHistory(useAppStore.getState().items, label);
@@ -118,7 +123,11 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width }) =>
   const addLine = (focusField: string = 'description') => {
     // Een regelformule geldt door, zoals in BC3: de nieuwe regel neemt die van de laatste regel over.
     const last = current()[current().length - 1];
-    const line = newMeasurementLine(last?.expression && !last.subtotal ? { expression: last.expression } : {});
+    // Bij een vorm (#132) begint het aantal op 1: in een formule telt een leeg vak als 0.
+    const inherited = last?.expression && !last.subtotal ? last.expression : undefined;
+    const line = newMeasurementLine(inherited
+      ? { expression: inherited, ...(shapeForExpression(inherited) ? { count: 1 } : {}) }
+      : {});
     commit([...current(), line]);
     focusCell(line.id, focusField);
   };
@@ -145,6 +154,41 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width }) =>
       };
     }
     commit(next);
+  };
+
+  /**
+   * Vorm kiezen (#132): net als een regelformule op deze regel en de regels
+   * eronder met dezelfde formule. `undefined` maakt er gewone regels van.
+   * Een vorm geeft m² of m³; past de eenheid van de post niet, dan gaat die
+   * mee (één undo-stap). Heeft de post al andere meetregels of een prijs, dan
+   * eerst vragen: de prijs en de normen horen bij de oude eenheid.
+   */
+  const setShape = (index: number, shape: MeasurementShape | undefined) => {
+    const lines = current();
+    const old = lines[index]?.expression;
+    const next = [...lines];
+    const touched = new Set<number>();
+    for (let i = index; i < lines.length; i++) {
+      const l = lines[i];
+      if (l.subtotal) continue;
+      if (i > index && (old === undefined || l.expression !== old)) break;
+      next[i] = applyShape(l, shape);
+      touched.add(i);
+    }
+    const live = useAppStore.getState().items.find((i) => i.id === item.id);
+    const from = live?.unit || '–';
+    const to = shape && shape.unit !== live?.unit ? shape.unit : undefined;
+    if (to) {
+      const otherLines = lines.some((l, i) => !touched.has(i) && !l.subtotal && lineValue(l) !== 0);
+      const priced = (live?.unitPrice ?? 0) !== 0;
+      const shapeName = t(`grid:measurement.shapes.${shape!.key}`);
+      if ((otherLines || priced) && !window.confirm(t('grid:measurement.shapeUnitConfirm', { from, to, shape: shapeName }))) return;
+    }
+    commit(next);
+    if (to) {
+      updateItem(item.id, 'unit', to);
+      setPasteNotice({ text: t('grid:measurement.shapeUnitChanged', { from, to }), lines: current(), unit: to });
+    }
   };
 
   const removeLine = (index: number) => {
@@ -212,6 +256,22 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width }) =>
     }
     if (ctrl && APP_SHORTCUTS.has(key)) return;
     e.stopPropagation();
+  };
+
+  /**
+   * Waarschuwing als de regel waarschijnlijk niet bij de eenheid van de post
+   * past (#132): een vorm met m³ in een post in m², of een gewone regel met
+   * te veel maten. Alleen een oranje icoon; er verandert niets vanzelf.
+   */
+  const unitWarning = (line: MeasurementLine): string | undefined => {
+    const shape = shapeOfLine(line);
+    if (shape) {
+      return shapeFitsUnit(shape, item.unit) ? undefined : t('grid:measurement.shapeWrongUnit', { unit: shape.unit, postUnit: item.unit || '–' });
+    }
+    const excess = standardLineExcessUnit(line, item.unit);
+    if (!excess) return undefined;
+    const count = standardLineMeasureCount(line);
+    return t('grid:measurement.standardWrongUnit', { count, unit: excess, postUnit: item.unit || '–' });
   };
 
   /** Uitleg bij de regelformule, met de kolomnamen in de taal van de app. */
@@ -289,7 +349,17 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width }) =>
           style={{ gridTemplateColumns: columnsTemplate }}
         >
           <span className="measurement-desc">
-            {!line.subtotal && line.expression && (
+            {/* Vorm (#132) of, bij een eigen formule, de formule als knopje. */}
+            {!line.subtotal && (!line.expression || shapeOfLine(line)) && (
+              <MeasurementShapeMenu
+                dataKey={`${item.id}:${line.id}:shape`}
+                shape={shapeOfLine(line)}
+                warning={unitWarning(line)}
+                showName={previousExpression(lines, index) !== line.expression}
+                onPick={(shape) => setShape(index, shape)}
+              />
+            )}
+            {!line.subtotal && line.expression && !shapeOfLine(line) && (
               <ExpressionCell
                 dataKey={`${item.id}:${line.id}:expression`}
                 expression={line.expression}
@@ -316,16 +386,25 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width }) =>
               onPasteBlock={(text) => pasteBlock(line.id, 'description', text)}
             />
           </span>
-          {MEASUREMENT_FIELDS.map((field) => (line.subtotal
-            ? <span key={field} />
-            : (
+          {MEASUREMENT_FIELDS.map((field) => {
+            if (line.subtotal) return <span key={field} />;
+            // Bij een vorm: vakken die niet meetellen zijn vaag, bij ronde vormen is de lengte de diameter.
+            const shape = shapeOfLine(line);
+            const unused = !!shape && !shape.fields.includes(field);
+            const diameter = !!shape?.diameter && field === 'length';
+            return (
               <NumberCell
                 key={field}
                 dataKey={`${item.id}:${line.id}:${field}`}
                 value={line[field]}
                 format={field === 'count' ? fmtCount : fmt}
                 formula={line.formulas?.[field]}
-                ariaLabel={t(`grid:measurement.${field}`)}
+                unused={unused}
+                placeholder={diameter ? 'ø' : undefined}
+                hint={unused
+                  ? t('grid:measurement.fieldUnused', { shape: t(`grid:measurement.shapes.${shape!.key}`) })
+                  : diameter ? t('grid:measurement.diameter') : undefined}
+                ariaLabel={diameter ? t('grid:measurement.diameter') : t(`grid:measurement.${field}`)}
                 onCommit={(value, formula) => {
                   if (value === line[field] && formula === line.formulas?.[field]) return;
                   const formulas = { ...(line.formulas ?? {}) };
@@ -338,7 +417,8 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width }) =>
                 onEnter={() => nextLine(index, field)}
                 onPasteBlock={(text) => pasteBlock(line.id, field, text)}
               />
-            )))}
+            );
+          })}
           {/* Parcial: wat de regel oplevert; Subtotal: alleen op een tussentotaalregel. */}
           <span className="num measurement-value">{line.subtotal ? '' : fmt(lineValue(line))}</span>
           <span className="num measurement-value">{line.subtotal ? fmt(subtotalValue(lines, index)) : ''}</span>
@@ -512,8 +592,12 @@ const NumberCell: React.FC<CellProps & {
   value: number | null;
   format: (v: number | null | undefined) => string;
   formula?: string;
+  /** Telt niet mee voor de vorm van de regel (#132). */
+  unused?: boolean;
+  placeholder?: string;
+  hint?: string;
   onCommit: (value: number | null, formula: string | undefined) => void;
-}> = ({ dataKey, ariaLabel, value, format, formula, onCommit, onEnter, onPasteBlock }) => {
+}> = ({ dataKey, ariaLabel, value, format, formula, unused, placeholder, hint, onCommit, onEnter, onPasteBlock }) => {
   const [draft, setDraft] = useState<string | null>(null);
   const cancelled = useRef(false);
   const editText = formula ?? formatNumberForEdit(value);
@@ -529,11 +613,12 @@ const NumberCell: React.FC<CellProps & {
   };
   return (
     <input
-      className="measurement-input num"
+      className={`measurement-input num${unused ? ' measurement-unused' : ''}`}
       data-ml={dataKey}
       aria-label={ariaLabel}
       inputMode="decimal"
-      title={formula}
+      placeholder={placeholder}
+      title={[formula, hint].filter(Boolean).join(' · ') || undefined}
       value={draft ?? (value == null ? '' : format(value))}
       onFocus={() => { cancelled.current = false; setDraft(editText); }}
       onChange={(e) => setDraft(e.target.value)}

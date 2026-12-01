@@ -67,7 +67,17 @@
     "subtotal": "小计",
     "total": "合计",
     "quantityDiffers": "预算中的数量：{{quantity}} {{unit}}；与计量明细行的合计不一致。",
-    "none": "此预算没有计量明细行。"
+    "none": "此预算没有计量明细行。",
+    "shapes": {
+      "triangle": "三角形",
+      "trapezium": "梯形",
+      "circle": "圆",
+      "halfCircle": "半圆",
+      "cylinder": "圆柱",
+      "cylinderMantle": "圆柱侧面",
+      "cone": "圆锥",
+      "sphere": "球"
+    }
   },
   "meta": {
     "date": "日期",
