@@ -3,6 +3,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { ProjectInfoSettings } from '@/components/report/ProjectInfoSettings';
 import { useAppStore } from '@/state/appStore';
+import { useDialogFocus } from '@/hooks/useDialogFocus';
 import i18next from '@/i18n/config';
 import { effectiveContractSum, hasContractInfo, readContractInfo } from '@/services/contract/contractInfo';
 import { serializeProject, deserializeProject } from '@/services/file/fileService';
@@ -94,8 +95,10 @@ describe('contract block in the project data dialog', () => {
     await type('contract-retention', '150');
     expect(contract().retentionPercent).toBe(100);
     expect(input('contract-retention').value).toBe('100');
+    await type('contract-sum', '5000');
     await type('contract-sum', '12 euro');
-    expect(contract().contractSum).toBeNull();
+    expect(contract().contractSum).toBe(5000);
+    expect(input('contract-sum').value).toBe('5000');
   });
 
   it('clearing the contract sum follows the estimate again', async () => {
@@ -109,6 +112,38 @@ describe('contract block in the project data dialog', () => {
     await type('contract-sum', '', 'blur');
     expect(modified()).toBe(false);
     expect(useAppStore.getState().schedule.contract).toBeUndefined();
+    // Also a field that holds a value: leaving it untouched changes nothing.
+    await type('contract-retention', '5');
+    useAppStore.getState().updateDocument('c46', { isModified: false });
+    await type('contract-retention', '5', 'blur');
+    expect(modified()).toBe(false);
+  });
+
+  it('keyboard: Tab moves on from a section header and skips collapsed sections', async () => {
+    await act(async () => root.unmount());
+    root = createRoot(node);
+    const dialogRef = { current: null as HTMLDivElement | null };
+    const Host = () => {
+      useDialogFocus(dialogRef, true, () => {});
+      return <div ref={dialogRef} tabIndex={-1}><button id="first">x</button><ProjectInfoSettings /></div>;
+    };
+    await act(async () => root.render(<Host />));
+    const summaries = [...node.querySelectorAll<HTMLElement>('summary')];
+    const tab = (shiftKey = false) => {
+      const event = new KeyboardEvent('keydown', { key: 'Tab', shiftKey, bubbles: true, cancelable: true });
+      document.activeElement!.dispatchEvent(event);
+      return event.defaultPrevented;
+    };
+    // On a header in the middle: the browser moves focus itself (no jump back to the start).
+    summaries[0].focus();
+    expect(tab()).toBe(false);
+    // The last header belongs to a collapsed section: Tab wraps to the first control,
+    // not to a field hidden inside that section.
+    summaries[2].focus();
+    expect(tab()).toBe(true);
+    expect(document.activeElement!.id).toBe('first');
+    expect(tab(true)).toBe(true);
+    expect(document.activeElement).toBe(summaries[2]);
   });
 
   it('survives saving and opening the project file', async () => {

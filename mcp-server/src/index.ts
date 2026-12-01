@@ -2304,7 +2304,8 @@ server.tool("update_project_info", "Update project metadata (projectName, projec
   contract: z.object({
     contractor: z.string(),
     contractNumber: z.string(),
-    contractDate: z.string().describe("ISO YYYY-MM-DD; empty string clears it"),
+    // Refused here: readContractInfo drops an unreadable date, which would silently clear the stored one.
+    contractDate: z.string().regex(/^(\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01]))?$/, "Use YYYY-MM-DD, or an empty string to clear the date").describe("ISO YYYY-MM-DD; empty string clears it"),
     contractSum: z.number().nullable().describe("Agreed contract sum excl. VAT; null = follow the estimate total"),
     retentionPercent: z.number().describe("Retention per payment certificate, 0-100"),
     advancePayment: z.number().describe("Advance payment excl. VAT; 0 = none"),

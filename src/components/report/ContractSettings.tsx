@@ -51,10 +51,7 @@ const NumberField: React.FC<{
       aria-describedby={describedBy}
       onChange={(e) => setText(e.target.value)}
       onBlur={commit}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter') commit();
-        if (e.key === 'Escape') setText(formatNumberForEdit(value));
-      }}
+      onKeyDown={(e) => { if (e.key === 'Enter') commit(); }}
     />
   );
 };
