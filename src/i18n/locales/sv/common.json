@@ -434,6 +434,25 @@
     "retention": "Innehållet belopp per delbetalning (%)",
     "advance": "Förskott exkl. moms ({{symbol}})"
   },
+  "execution": {
+    "intro": "Registrera per delbetalning vilka mängder som har utförts, bredvid kalkylen. Själva kalkylen ändras inte.",
+    "addTerm": "Ny delbetalning",
+    "term": "Delbetalning {{number}}",
+    "removeTerm": "Ta bort delbetalning",
+    "removeTermConfirm": "Ta bort delbetalning {{number}}? Mängderna i denna delbetalning går förlorade.",
+    "surveyDate": "Mätningsdatum",
+    "budgeted": "Kalkylerat",
+    "executed": "Utfört",
+    "previous": "Tidigare delbetalningar",
+    "thisTerm": "Denna delbetalning",
+    "toDate": "Totalt till och med denna delbetalning",
+    "progress": "Färdigt",
+    "valueOfWork": "Värde av utfört arbete",
+    "valueOfWorkHelp": "Den utförda andelen av kontraktssumman på {{amount}}",
+    "hint": "Skriv en mängd eller en procentandel av den kalkylerade mängden, till exempel 50%. Beloppen i tabellen är direkta kostnader, utan påslag.",
+    "overrun": "Mer utfört än kalkylerat",
+    "noPosts": "Den här kalkylen har inga poster ännu."
+  },
   "reportLogo": {
     "title": "Rapportlogotyp",
     "standard": "Standard",
@@ -1101,6 +1120,7 @@
       "wizard": "Guidad kalkyl",
       "hours": "Timmar och påslag",
       "report": "Rapporter",
+      "execution": "Utförande",
       "model": "3D och mängder",
       "pdf": "PDF och mätningar",
       "sheets": "Kalkylblad",

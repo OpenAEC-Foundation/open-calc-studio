@@ -47,6 +47,7 @@ const PdfViewer = lazy(() => import("./components/viewers/PdfViewer").then(m => 
 import { StartSidebar } from "./components/welcome/StartSidebar";
 import "./components/welcome/StartSidebar.css";
 import { UrenStaartView } from "./components/grid/WpCalcBottomPanel";
+import { ExecutionView } from "./components/execution/ExecutionView";
 import { useQuantityLinkSync } from "./hooks/useQuantityLinkSync";
 import { useAppStore } from "./state/appStore";
 import { deserializeProject } from "./services/file/fileService";
@@ -575,6 +576,7 @@ function App() {
               {activeContentTab === 'wizard' && <CalculationWizard />}
               {activeContentTab === 'urenstaart' && <UrenStaartView />}
               {activeContentTab === 'rapport' && <ReportPreview />}
+              {activeContentTab === 'uitvoering' && <ExecutionView />}
               {activeContentTab === 'samenvatting' && <SummaryPanel />}
               {activeContentTab === 'ifc' && <IfcPreview />}
               {activeContentTab === 'offerte' && <OfferteView />}

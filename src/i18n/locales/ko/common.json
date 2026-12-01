@@ -434,6 +434,25 @@
     "retention": "기성당 유보금(%)",
     "advance": "선급금(부가세 별도, {{symbol}})"
   },
+  "execution": {
+    "intro": "기성 회차별로 시공한 수량을 견적 옆에 기록합니다. 견적 자체는 바뀌지 않습니다.",
+    "addTerm": "새 기성",
+    "term": "기성 {{number}}회",
+    "removeTerm": "기성 삭제",
+    "removeTermConfirm": "기성 {{number}}회를 삭제할까요? 이 기성의 수량이 사라집니다.",
+    "surveyDate": "검측일",
+    "budgeted": "견적",
+    "executed": "시공",
+    "previous": "이전 기성",
+    "thisTerm": "이번 기성",
+    "toDate": "이번 기성까지 누계",
+    "progress": "진척",
+    "valueOfWork": "시공한 공사의 가치",
+    "valueOfWorkHelp": "계약 금액 {{amount}} 중 시공한 부분",
+    "hint": "수량 또는 견적 수량의 백분율(예: 50%)을 입력하세요. 표의 금액은 직접비이며 할증은 포함하지 않습니다.",
+    "overrun": "견적보다 많이 시공됨",
+    "noPosts": "이 견적에는 아직 항목이 없습니다."
+  },
   "reportLogo": {
     "title": "보고서 로고",
     "standard": "표준",
@@ -1101,6 +1120,7 @@
       "wizard": "단계별 내역서",
       "hours": "공수 및 간접비",
       "report": "보고서",
+      "execution": "시공",
       "model": "3D 및 수량",
       "pdf": "PDF 및 측정",
       "sheets": "스프레드시트",

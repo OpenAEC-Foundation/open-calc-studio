@@ -434,6 +434,25 @@
     "retention": "Wang tahanan setiap sijil (%)",
     "advance": "Bayaran pendahuluan tidak termasuk cukai ({{symbol}})"
   },
+  "execution": {
+    "intro": "Rekodkan bagi setiap bayaran kuantiti yang telah dilaksanakan, di sebelah anggaran. Anggaran itu sendiri tidak berubah.",
+    "addTerm": "Bayaran baharu",
+    "term": "Bayaran {{number}}",
+    "removeTerm": "Padam bayaran",
+    "removeTermConfirm": "Padam bayaran {{number}}? Kuantiti bayaran ini akan hilang.",
+    "surveyDate": "Tarikh ukuran",
+    "budgeted": "Anggaran",
+    "executed": "Dilaksanakan",
+    "previous": "Bayaran terdahulu",
+    "thisTerm": "Bayaran ini",
+    "toDate": "Jumlah hingga bayaran ini",
+    "progress": "Kemajuan",
+    "valueOfWork": "Nilai kerja yang dilaksanakan",
+    "valueOfWorkHelp": "Bahagian yang dilaksanakan daripada jumlah kontrak {{amount}}",
+    "hint": "Taip kuantiti atau peratusan daripada kuantiti anggaran, contohnya 50%. Amaun dalam jadual ialah kos langsung, tanpa tambahan.",
+    "overrun": "Dilaksanakan lebih daripada anggaran",
+    "noPosts": "Anggaran ini belum mempunyai item."
+  },
   "reportLogo": {
     "title": "Logo laporan",
     "standard": "Standard",
@@ -1101,6 +1120,7 @@
       "wizard": "Anggaran berpandu",
       "hours": "Jam & tambahan",
       "report": "Laporan",
+      "execution": "Pelaksanaan",
       "model": "3D & kuantiti",
       "pdf": "PDF & ukuran",
       "sheets": "Hamparan",

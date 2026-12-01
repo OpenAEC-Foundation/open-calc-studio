@@ -468,6 +468,25 @@
     "retention": "Inhouding per termijn (%)",
     "advance": "Voorschot excl. btw ({{symbol}})"
   },
+  "execution": {
+    "intro": "Leg per termijn vast welke hoeveelheden zijn uitgevoerd, naast de begroting. De begroting zelf verandert niet.",
+    "addTerm": "Nieuwe termijn",
+    "term": "Termijn {{number}}",
+    "removeTerm": "Termijn verwijderen",
+    "removeTermConfirm": "Termijn {{number}} verwijderen? De hoeveelheden van deze termijn gaan verloren.",
+    "surveyDate": "Datum opname",
+    "budgeted": "Begroot",
+    "executed": "Uitgevoerd",
+    "previous": "Vorige termijnen",
+    "thisTerm": "Deze termijn",
+    "toDate": "Totaal t/m deze termijn",
+    "progress": "Gereed",
+    "valueOfWork": "Waarde van het werk",
+    "valueOfWorkHelp": "Het uitgevoerde deel van de aanneemsom van {{amount}}",
+    "hint": "Typ een hoeveelheid of een percentage van de begrote hoeveelheid, bijvoorbeeld 50%. De bedragen in de tabel zijn directe kosten, zonder opslagen.",
+    "overrun": "Meer uitgevoerd dan begroot",
+    "noPosts": "Deze begroting heeft nog geen posten."
+  },
   "reportLogo": {
     "title": "Rapport-logo",
     "standard": "Standaard",
@@ -1101,6 +1120,7 @@
       "wizard": "Begeleid begroten",
       "hours": "Uren & opslagen",
       "report": "Rapporten",
+      "execution": "Uitvoering",
       "model": "3D & hoeveelheden",
       "pdf": "PDF & metingen",
       "sheets": "Rekenbladen",

@@ -274,6 +274,8 @@ export interface CostSchedule {
   projectInfo?: ProjectInfo;               // v2: project metadata for offerte
   /** Contract for settlement during construction (issue #46). Unset: no contract entered. */
   contract?: ContractInfo;
+  /** Work carried out per term during construction (issue #46). Unset: no terms yet. */
+  execution?: ExecutionData;
   branches?: Branch[];                     // Budget variants (git-like tree)
   branchesEnabled?: boolean;               // Toggle to show Branch column in grid
   activeBranchId?: string;                 // Currently selected branch for filtering
@@ -666,6 +668,30 @@ export interface ContractInfo {
   retentionPercent: number;
   /** Advance payment excl. VAT, recovered over the payment certificates; 0 = none. */
   advancePayment: number;
+}
+
+/**
+ * Work carried out during construction (issue #46, execution statement): per
+ * term the quantity executed in that term, per post. The estimate itself stays
+ * untouched; a later payment certificate reads these quantities.
+ */
+export interface ExecutionData {
+  /** In order: the first is term 1. */
+  terms: ExecutionTerm[];
+}
+
+export interface ExecutionTerm {
+  id: string;
+  /** Free text, e.g. "ruwbouw gereed". */
+  description: string;
+  /** Date of the survey, ISO YYYY-MM-DD. */
+  date?: string;
+  /**
+   * Quantity executed in this term only (not cumulative), by item id. A post
+   * without an entry has nothing executed in this term. A negative quantity
+   * corrects an earlier term.
+   */
+  quantities: Record<string, number>;
 }
 
 export interface ProjectInfo {

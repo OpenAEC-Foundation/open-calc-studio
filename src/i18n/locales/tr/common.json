@@ -434,6 +434,25 @@
     "retention": "Hakediş başına teminat kesintisi (%)",
     "advance": "Avans KDV hariç ({{symbol}})"
   },
+  "execution": {
+    "intro": "Her hakediş için yapılan miktarları keşfin yanında kaydedin. Keşfin kendisi değişmez.",
+    "addTerm": "Yeni hakediş",
+    "term": "Hakediş {{number}}",
+    "removeTerm": "Hakedişi sil",
+    "removeTermConfirm": "Hakediş {{number}} silinsin mi? Bu hakedişin miktarları kaybolur.",
+    "surveyDate": "Ölçüm tarihi",
+    "budgeted": "Keşif",
+    "executed": "Yapılan",
+    "previous": "Önceki hakedişler",
+    "thisTerm": "Bu hakediş",
+    "toDate": "Bu hakedişe kadar toplam",
+    "progress": "Tamamlanan",
+    "valueOfWork": "Yapılan işin değeri",
+    "valueOfWorkHelp": "{{amount}} sözleşme bedelinin yapılan kısmı",
+    "hint": "Bir miktar veya keşif miktarının yüzdesini yazın, örneğin 50%. Tablodaki tutarlar doğrudan maliyetlerdir, eklemeler hariç.",
+    "overrun": "Keşiften fazla yapıldı",
+    "noPosts": "Bu keşifte henüz kalem yok."
+  },
   "reportLogo": {
     "title": "Rapor logosu",
     "standard": "Standart",
@@ -1101,6 +1120,7 @@
       "wizard": "Adım adım keşif",
       "hours": "Saatler ve genel giderler",
       "report": "Raporlar",
+      "execution": "Uygulama",
       "model": "3B ve miktarlar",
       "pdf": "PDF ve ölçümler",
       "sheets": "Hesap tabloları",

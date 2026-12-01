@@ -434,6 +434,25 @@
     "retention": "Retensi per termin (%)",
     "advance": "Uang muka belum termasuk PPN ({{symbol}})"
   },
+  "execution": {
+    "intro": "Catat per termin kuantitas yang telah dikerjakan, di samping estimasi. Estimasi itu sendiri tidak berubah.",
+    "addTerm": "Termin baru",
+    "term": "Termin {{number}}",
+    "removeTerm": "Hapus termin",
+    "removeTermConfirm": "Hapus termin {{number}}? Kuantitas termin ini akan hilang.",
+    "surveyDate": "Tanggal opname",
+    "budgeted": "Estimasi",
+    "executed": "Dikerjakan",
+    "previous": "Termin sebelumnya",
+    "thisTerm": "Termin ini",
+    "toDate": "Total sampai termin ini",
+    "progress": "Progres",
+    "valueOfWork": "Nilai pekerjaan terlaksana",
+    "valueOfWorkHelp": "Bagian terlaksana dari nilai kontrak {{amount}}",
+    "hint": "Ketik kuantitas atau persentase dari kuantitas estimasi, misalnya 50%. Jumlah dalam tabel adalah biaya langsung, tanpa tambahan.",
+    "overrun": "Dikerjakan lebih dari estimasi",
+    "noPosts": "Estimasi ini belum memiliki item."
+  },
   "reportLogo": {
     "title": "Logo laporan",
     "standard": "Standar",
@@ -1101,6 +1120,7 @@
       "wizard": "Anggaran terpandu",
       "hours": "Jam & biaya tambahan",
       "report": "Laporan",
+      "execution": "Pelaksanaan",
       "model": "3D & volume",
       "pdf": "PDF & pengukuran",
       "sheets": "Lembar kerja",

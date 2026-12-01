@@ -434,6 +434,25 @@
     "retention": "每期保留金（%）",
     "advance": "预付款（不含增值税，{{symbol}}）"
   },
+  "execution": {
+    "intro": "按期记录已完成的工程量，与估算并列。估算本身不会改变。",
+    "addTerm": "新建一期",
+    "term": "第 {{number}} 期",
+    "removeTerm": "删除本期",
+    "removeTermConfirm": "删除第 {{number}} 期？本期的工程量将丢失。",
+    "surveyDate": "计量日期",
+    "budgeted": "估算",
+    "executed": "已完成",
+    "previous": "以前各期",
+    "thisTerm": "本期",
+    "toDate": "截至本期累计",
+    "progress": "完成度",
+    "valueOfWork": "已完成工程价值",
+    "valueOfWorkHelp": "合同金额 {{amount}} 中已完成的部分",
+    "hint": "输入工程量或估算工程量的百分比，例如 50%。表中金额为直接费，不含附加费用。",
+    "overrun": "完成量超过估算",
+    "noPosts": "此估算还没有项目。"
+  },
   "reportLogo": {
     "title": "报表标识",
     "standard": "标准",
@@ -1101,6 +1120,7 @@
       "wizard": "引导式预算",
       "hours": "工时与取费",
       "report": "报表",
+      "execution": "施工",
       "model": "3D 与工程量",
       "pdf": "PDF 与测量",
       "sheets": "电子表格",

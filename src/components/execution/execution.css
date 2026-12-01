@@ -1,0 +1,103 @@
+/* Execution statement (issue #46): a quiet full-height view in the OpenAEC
+   Blueprint tokens. Toolbar and figures stay in place; only the table scrolls. */
+.exec-view {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+  min-width: 0;
+  min-height: 0;
+  padding: 12px 16px;
+  background: var(--oa-workspace);
+  color: var(--oa-text);
+  font: var(--oa-weight-regular) var(--oa-size-body) / 1.4 var(--oa-font-body);
+}
+
+/* No terms yet: what this is for, and one button. */
+.exec-empty {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  max-width: 440px;
+  margin: 48px auto 0;
+  text-align: center;
+  color: var(--oa-text-secondary);
+}
+.exec-empty p { margin: 0; }
+
+.exec-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+.exec-toolbar-field { display: grid; gap: 2px; min-width: 0; }
+.exec-toolbar-field > span { font-size: var(--oa-size-label); color: var(--oa-text-secondary); }
+.exec-toolbar-description { flex: 1 1 200px; max-width: 360px; }
+.exec-term-select { min-width: 180px; max-width: 320px; }
+.exec-toolbar-spacer { flex: 1; }
+
+/* Figures of the chosen term: one strip, hairlines between the cells. */
+.exec-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 1px solid var(--oa-border);
+  border-radius: var(--oa-radius-medium);
+  background: var(--oa-raised);
+}
+.exec-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 8px 12px;
+  /* Lines to the right and below; the outer ones fall outside the strip. */
+  box-shadow: 1px 1px 0 0 var(--oa-border);
+}
+.exec-figure > span { font-size: var(--oa-size-label); color: var(--oa-text-secondary); }
+.exec-figure > strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--oa-weight-semibold) 14px / 1.3 var(--oa-font-numbers);
+  font-variant-numeric: tabular-nums;
+}
+
+.exec-table-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid var(--oa-border);
+  border-radius: var(--oa-radius-medium);
+  background: var(--oa-raised);
+}
+/* Separate borders, so the lines travel with the sticky cells. */
+.oa-table.exec-table { border-collapse: separate; border-spacing: 0; }
+.exec-table th, .exec-table td { white-space: nowrap; }
+.exec-table th.oa-number { text-align: right; }
+/* Both header rows and the total row stay in view while the posts scroll. */
+.exec-table thead th { position: sticky; top: 28px; z-index: 1; box-sizing: border-box; height: 28px; background: var(--oa-raised); }
+.exec-table thead .exec-groups th { top: 0; border-bottom-color: var(--oa-border); }
+.exec-table tfoot td {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  border-top: 1px solid var(--oa-border-strong);
+  border-bottom: 0;
+  background: var(--oa-raised);
+  font-weight: var(--oa-weight-semibold);
+}
+.exec-table .exec-group-end { border-inline-end: 1px solid var(--oa-border); }
+
+.exec-code { color: var(--oa-text-secondary); font-family: var(--oa-font-numbers); }
+.exec-unit { color: var(--oa-text-secondary); }
+.exec-table td.exec-description {
+  min-width: 220px;
+  max-width: 420px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.exec-chapter td { font-weight: var(--oa-weight-semibold); }
+.exec-table td.exec-input { width: 104px; padding: 0 4px; }
+.oa-field.exec-quantity { width: 100%; min-width: 84px; }
+.oa-field.exec-quantity:not(:hover):not(:focus) { border-color: var(--oa-border); }
+.exec-over { color: var(--oa-warning); font-weight: var(--oa-weight-semibold); }
+
+.exec-note { flex-shrink: 0; margin: 0; font-size: var(--oa-size-label); color: var(--oa-text-secondary); }

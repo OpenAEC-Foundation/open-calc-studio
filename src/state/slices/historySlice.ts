@@ -1,5 +1,5 @@
 import type { StateCreator } from 'zustand';
-import type { CostItem } from '@/types/costModel';
+import type { CostItem, ExecutionData } from '@/types/costModel';
 import { effectiveTarieven } from '@/services/calculation/calculator';
 import { activeLibrariesOf, priceCountryOf } from '@/services/pricing/priceLibraries';
 
@@ -18,9 +18,11 @@ interface HistoryEntry {
   priceCountry?: string;
   /** Actieve prijsbibliotheken vóór deze stap; alleen gezet als de stap ze wijzigt (issue #104). */
   priceLibraries?: string[];
+  /** Uitvoeringsstaat vóór deze stap (null = nog geen termijnen); alleen gezet als de stap hem wijzigt (issue #46). */
+  execution?: ExecutionData | null;
 }
 
-type ScheduleExtra = Pick<HistoryEntry, 'currency' | 'priceCountry' | 'priceLibraries'>;
+type ScheduleExtra = Pick<HistoryEntry, 'currency' | 'priceCountry' | 'priceLibraries' | 'execution'>;
 
 /**
  * Zet valuta en land van de prijsbibliotheek terug en geeft de huidige terug
@@ -32,7 +34,9 @@ function swapScheduleExtra(state: any, entry: HistoryEntry): ScheduleExtra {
   if (entry.currency !== undefined) { back.currency = state.schedule?.currency; restore.currency = entry.currency; }
   if (entry.priceCountry !== undefined) { back.priceCountry = priceCountryOf(state.schedule); restore.priceCountry = entry.priceCountry; }
   if (entry.priceLibraries !== undefined) { back.priceLibraries = activeLibrariesOf(state.schedule); restore.priceLibraries = [...entry.priceLibraries]; }
-  if (Object.keys(restore).length > 0) state.setSchedule?.(restore);
+  if (entry.execution !== undefined) { back.execution = state.schedule?.execution ?? null; restore.execution = entry.execution; }
+  // In het schema is "geen termijnen" een ontbrekend veld, niet null.
+  if (Object.keys(restore).length > 0) state.setSchedule?.('execution' in restore ? { ...restore, execution: restore.execution ?? undefined } : restore);
   return back;
 }
 
@@ -42,6 +46,7 @@ function definedExtra(extra: ScheduleExtra | undefined): ScheduleExtra {
   if (extra?.currency !== undefined) out.currency = extra.currency;
   if (extra?.priceCountry !== undefined) out.priceCountry = extra.priceCountry;
   if (extra?.priceLibraries !== undefined) out.priceLibraries = [...extra.priceLibraries];
+  if (extra?.execution !== undefined) out.execution = extra.execution;
   return out;
 }
 
@@ -53,6 +58,7 @@ export interface HistorySlice {
    * `extra.currency`: de valuta vóór deze stap, als de stap de valuta wijzigt.
    * `extra.priceCountry`: het land van de prijsbibliotheek vóór deze stap, als de stap het land wijzigt.
    * `extra.priceLibraries`: de actieve prijsbibliotheken vóór deze stap, als de stap ze wijzigt.
+   * `extra.execution`: de uitvoeringsstaat vóór deze stap (null = geen), als de stap hem wijzigt.
    */
   pushHistory: (items: CostItem[], description: string, tarieven?: Record<string, number>, extra?: ScheduleExtra) => void;
   undo: () => CostItem[] | null;

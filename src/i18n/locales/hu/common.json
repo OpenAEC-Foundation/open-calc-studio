@@ -434,6 +434,25 @@
     "retention": "Visszatartás részszámlánként (%)",
     "advance": "Előleg nettó ({{symbol}})"
   },
+  "execution": {
+    "intro": "Rögzítse részszámlánként az elvégzett mennyiségeket a költségvetés mellett. Maga a költségvetés nem változik.",
+    "addTerm": "Új részszámla",
+    "term": "{{number}}. részszámla",
+    "removeTerm": "Részszámla törlése",
+    "removeTermConfirm": "Törli a(z) {{number}}. részszámlát? A részszámla mennyiségei elvesznek.",
+    "surveyDate": "Felmérés dátuma",
+    "budgeted": "Költségvetés",
+    "executed": "Elvégezve",
+    "previous": "Korábbi részszámlák",
+    "thisTerm": "Ez a részszámla",
+    "toDate": "Összesen eddig a részszámláig",
+    "progress": "Készültség",
+    "valueOfWork": "Az elvégzett munka értéke",
+    "valueOfWorkHelp": "A(z) {{amount}} vállalkozói díj elvégzett része",
+    "hint": "Írjon be egy mennyiséget vagy a költségvetési mennyiség százalékát, például 50%. A táblázat összegei közvetlen költségek, felárak nélkül.",
+    "overrun": "Több készült el, mint a költségvetésben",
+    "noPosts": "Ebben a költségvetésben még nincsenek tételek."
+  },
   "reportLogo": {
     "title": "Jelentés logója",
     "standard": "Alapértelmezett",
@@ -1101,6 +1120,7 @@
       "wizard": "Vezetett költségvetés",
       "hours": "Órák és felárak",
       "report": "Jelentések",
+      "execution": "Kivitelezés",
       "model": "3D és mennyiségek",
       "pdf": "PDF és mérések",
       "sheets": "Táblázatok",

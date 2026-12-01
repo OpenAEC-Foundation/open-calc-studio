@@ -434,6 +434,25 @@
     "retention": "Giữ lại mỗi đợt thanh toán (%)",
     "advance": "Tạm ứng chưa gồm VAT ({{symbol}})"
   },
+  "execution": {
+    "intro": "Ghi lại theo từng đợt các khối lượng đã thực hiện, bên cạnh dự toán. Bản thân dự toán không thay đổi.",
+    "addTerm": "Đợt mới",
+    "term": "Đợt {{number}}",
+    "removeTerm": "Xóa đợt",
+    "removeTermConfirm": "Xóa đợt {{number}}? Khối lượng của đợt này sẽ bị mất.",
+    "surveyDate": "Ngày nghiệm thu",
+    "budgeted": "Dự toán",
+    "executed": "Đã thực hiện",
+    "previous": "Các đợt trước",
+    "thisTerm": "Đợt này",
+    "toDate": "Lũy kế đến đợt này",
+    "progress": "Hoàn thành",
+    "valueOfWork": "Giá trị công việc đã thực hiện",
+    "valueOfWorkHelp": "Phần đã thực hiện của giá trị hợp đồng {{amount}}",
+    "hint": "Nhập khối lượng hoặc phần trăm của khối lượng dự toán, ví dụ 50%. Số tiền trong bảng là chi phí trực tiếp, chưa gồm phụ phí.",
+    "overrun": "Thực hiện nhiều hơn dự toán",
+    "noPosts": "Dự toán này chưa có hạng mục nào."
+  },
   "reportLogo": {
     "title": "Logo trong báo cáo",
     "standard": "Chuẩn",
@@ -1101,6 +1120,7 @@
       "wizard": "Dự toán có hướng dẫn",
       "hours": "Giờ công & chi phí cộng thêm",
       "report": "Báo cáo",
+      "execution": "Thi công",
       "model": "3D & khối lượng",
       "pdf": "PDF & phép đo",
       "sheets": "Trang tính",

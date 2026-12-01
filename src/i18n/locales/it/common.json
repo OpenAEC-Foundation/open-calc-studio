@@ -434,6 +434,25 @@
     "retention": "Ritenuta per stato di avanzamento (%)",
     "advance": "Anticipazione IVA esclusa ({{symbol}})"
   },
+  "execution": {
+    "intro": "Registra per ogni stato di avanzamento le quantità eseguite, accanto al preventivo. Il preventivo stesso non cambia.",
+    "addTerm": "Nuovo stato di avanzamento",
+    "term": "Stato di avanzamento {{number}}",
+    "removeTerm": "Elimina stato di avanzamento",
+    "removeTermConfirm": "Eliminare lo stato di avanzamento {{number}}? Le quantità di questo stato andranno perse.",
+    "surveyDate": "Data del rilievo",
+    "budgeted": "Preventivato",
+    "executed": "Eseguito",
+    "previous": "Stati precedenti",
+    "thisTerm": "Questo stato",
+    "toDate": "Totale progressivo",
+    "progress": "Avanzamento",
+    "valueOfWork": "Valore dei lavori",
+    "valueOfWorkHelp": "La quota eseguita dell'importo contrattuale di {{amount}}",
+    "hint": "Digita una quantità o una percentuale della quantità preventivata, ad esempio 50%. Gli importi in tabella sono costi diretti, senza maggiorazioni.",
+    "overrun": "Eseguito più del preventivato",
+    "noPosts": "Questo preventivo non ha ancora voci."
+  },
   "reportLogo": {
     "title": "Logo del report",
     "standard": "Standard",
@@ -1101,6 +1120,7 @@
       "wizard": "Computo guidato",
       "hours": "Ore e maggiorazioni",
       "report": "Report",
+      "execution": "Esecuzione",
       "model": "3D e quantità",
       "pdf": "PDF e misurazioni",
       "sheets": "Fogli di calcolo",

@@ -434,6 +434,25 @@
     "retention": "Pidätys maksuerää kohden (%)",
     "advance": "Ennakkomaksu ilman alv:tä ({{symbol}})"
   },
+  "execution": {
+    "intro": "Kirjaa maksuerittäin toteutuneet määrät kustannusarvion rinnalle. Itse kustannusarvio ei muutu.",
+    "addTerm": "Uusi maksuerä",
+    "term": "Maksuerä {{number}}",
+    "removeTerm": "Poista maksuerä",
+    "removeTermConfirm": "Poistetaanko maksuerä {{number}}? Tämän maksuerän määrät menetetään.",
+    "surveyDate": "Mittauspäivä",
+    "budgeted": "Arvioitu",
+    "executed": "Toteutunut",
+    "previous": "Aiemmat maksuerät",
+    "thisTerm": "Tämä maksuerä",
+    "toDate": "Yhteensä tähän maksuerään asti",
+    "progress": "Valmis",
+    "valueOfWork": "Tehdyn työn arvo",
+    "valueOfWorkHelp": "Toteutunut osuus urakkahinnasta {{amount}}",
+    "hint": "Kirjoita määrä tai prosenttiosuus arvioidusta määrästä, esimerkiksi 50%. Taulukon summat ovat välittömiä kustannuksia ilman lisiä.",
+    "overrun": "Toteutunut enemmän kuin arvioitu",
+    "noPosts": "Tässä kustannusarviossa ei ole vielä nimikkeitä."
+  },
   "reportLogo": {
     "title": "Raportin logo",
     "standard": "Vakio",
@@ -1101,6 +1120,7 @@
       "wizard": "Ohjattu kustannusarvio",
       "hours": "Tunnit ja lisät",
       "report": "Raportit",
+      "execution": "Toteutus",
       "model": "3D ja määrät",
       "pdf": "PDF ja mittaukset",
       "sheets": "Taulukkolaskenta",

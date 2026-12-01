@@ -2183,6 +2183,46 @@
                 ],
                 "additionalProperties": false
               },
+              "execution": {
+                "type": "object",
+                "properties": {
+                  "terms": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "date": {
+                          "type": "string"
+                        },
+                        "quantities": {
+                          "type": "object",
+                          "properties": {},
+                          "required": [],
+                          "additionalProperties": {
+                            "type": "number"
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "description",
+                        "quantities"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "terms"
+                ],
+                "additionalProperties": false
+              },
               "branches": {
                 "type": "array",
                 "items": {
@@ -2828,6 +2868,11 @@
               {
                 "enum": [
                   "rapport"
+                ]
+              },
+              {
+                "enum": [
+                  "uitvoering"
                 ]
               },
               {
@@ -6784,6 +6829,53 @@
                 "items": {
                   "type": "string"
                 }
+              },
+              "execution": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "terms": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "date": {
+                              "type": "string"
+                            },
+                            "quantities": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "description",
+                            "quantities"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "terms"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
               }
             },
             "required": [],
@@ -6946,6 +7038,11 @@
                         {
                           "enum": [
                             "rapport"
+                          ]
+                        },
+                        {
+                          "enum": [
+                            "uitvoering"
                           ]
                         },
                         {
@@ -7245,6 +7342,11 @@
                         {
                           "enum": [
                             "rapport"
+                          ]
+                        },
+                        {
+                          "enum": [
+                            "uitvoering"
                           ]
                         },
                         {
@@ -16073,6 +16175,46 @@
                     ],
                     "additionalProperties": false
                   },
+                  "execution": {
+                    "type": "object",
+                    "properties": {
+                      "terms": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "date": {
+                              "type": "string"
+                            },
+                            "quantities": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "description",
+                            "quantities"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "terms"
+                    ],
+                    "additionalProperties": false
+                  },
                   "branches": {
                     "type": "array",
                     "items": {
@@ -19669,6 +19811,46 @@
                       "contractSum",
                       "retentionPercent",
                       "advancePayment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "execution": {
+                    "type": "object",
+                    "properties": {
+                      "terms": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "date": {
+                              "type": "string"
+                            },
+                            "quantities": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "description",
+                            "quantities"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "terms"
                     ],
                     "additionalProperties": false
                   },
@@ -24181,6 +24363,46 @@
                         "contractSum",
                         "retentionPercent",
                         "advancePayment"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "execution": {
+                      "type": "object",
+                      "properties": {
+                        "terms": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "date": {
+                                "type": "string"
+                              },
+                              "quantities": {
+                                "type": "object",
+                                "properties": {},
+                                "required": [],
+                                "additionalProperties": {
+                                  "type": "number"
+                                }
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "description",
+                              "quantities"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "terms"
                       ],
                       "additionalProperties": false
                     },
@@ -30039,6 +30261,46 @@
                       "contractSum",
                       "retentionPercent",
                       "advancePayment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "execution": {
+                    "type": "object",
+                    "properties": {
+                      "terms": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "date": {
+                              "type": "string"
+                            },
+                            "quantities": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "description",
+                            "quantities"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "terms"
                     ],
                     "additionalProperties": false
                   },
@@ -36306,6 +36568,46 @@
                       "contractSum",
                       "retentionPercent",
                       "advancePayment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "execution": {
+                    "type": "object",
+                    "properties": {
+                      "terms": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "date": {
+                              "type": "string"
+                            },
+                            "quantities": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "description",
+                            "quantities"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "terms"
                     ],
                     "additionalProperties": false
                   },

@@ -498,6 +498,25 @@
     "retention": "Retention per certificate (%)",
     "advance": "Advance payment excl. VAT ({{symbol}})"
   },
+  "execution": {
+    "intro": "Record per term which quantities have been carried out, next to the estimate. The estimate itself does not change.",
+    "addTerm": "New term",
+    "term": "Term {{number}}",
+    "removeTerm": "Delete term",
+    "removeTermConfirm": "Delete term {{number}}? The quantities of this term will be lost.",
+    "surveyDate": "Survey date",
+    "budgeted": "Estimated",
+    "executed": "Executed",
+    "previous": "Previous terms",
+    "thisTerm": "This term",
+    "toDate": "Total to date",
+    "progress": "Complete",
+    "valueOfWork": "Value of work done",
+    "valueOfWorkHelp": "The executed share of the contract sum of {{amount}}",
+    "hint": "Type a quantity or a percentage of the estimated quantity, for example 50%. The amounts in the table are direct costs, without markups.",
+    "overrun": "More executed than estimated",
+    "noPosts": "This estimate has no items yet."
+  },
   "reportLogo": {
     "title": "Report logo",
     "standard": "Standard",
@@ -1127,6 +1146,7 @@
       "wizard": "Guided estimate",
       "hours": "Hours & markups",
       "report": "Reports",
+      "execution": "Execution",
       "model": "3D & quantities",
       "pdf": "PDF & measurements",
       "sheets": "Spreadsheets",

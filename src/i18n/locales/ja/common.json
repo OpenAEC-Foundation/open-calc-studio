@@ -434,6 +434,25 @@
     "retention": "請求ごとの保留金（%）",
     "advance": "前払金（税抜、{{symbol}}）"
   },
+  "execution": {
+    "intro": "出来高ごとに施工済みの数量を見積の横に記録します。見積そのものは変わりません。",
+    "addTerm": "新しい出来高",
+    "term": "出来高 {{number}}",
+    "removeTerm": "出来高を削除",
+    "removeTermConfirm": "出来高 {{number}} を削除しますか？この出来高の数量は失われます。",
+    "surveyDate": "検測日",
+    "budgeted": "見積",
+    "executed": "施工済み",
+    "previous": "前回までの出来高",
+    "thisTerm": "今回の出来高",
+    "toDate": "今回までの累計",
+    "progress": "進捗",
+    "valueOfWork": "出来高金額",
+    "valueOfWorkHelp": "請負金額 {{amount}} のうち施工済みの分",
+    "hint": "数量、または見積数量に対する割合（例: 50%）を入力します。表の金額は直接費で、諸経費は含みません。",
+    "overrun": "見積より多く施工されています",
+    "noPosts": "この見積にはまだ項目がありません。"
+  },
   "reportLogo": {
     "title": "帳票ロゴ",
     "standard": "標準",
@@ -1101,6 +1120,7 @@
       "wizard": "ガイド付き積算",
       "hours": "工数・諸経費",
       "report": "帳票",
+      "execution": "施工",
       "model": "3D・数量",
       "pdf": "PDF & 計測",
       "sheets": "スプレッドシート",

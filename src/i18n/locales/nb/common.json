@@ -434,6 +434,25 @@
     "retention": "Tilbakeholdt beløp per avdrag (%)",
     "advance": "Forskudd ekskl. mva. ({{symbol}})"
   },
+  "execution": {
+    "intro": "Registrer per avdrag hvilke mengder som er utført, ved siden av kalkylen. Selve kalkylen endres ikke.",
+    "addTerm": "Nytt avdrag",
+    "term": "Avdrag {{number}}",
+    "removeTerm": "Slett avdrag",
+    "removeTermConfirm": "Slette avdrag {{number}}? Mengdene i dette avdraget går tapt.",
+    "surveyDate": "Oppmålingsdato",
+    "budgeted": "Kalkulert",
+    "executed": "Utført",
+    "previous": "Tidligere avdrag",
+    "thisTerm": "Dette avdraget",
+    "toDate": "Totalt til og med dette avdraget",
+    "progress": "Ferdig",
+    "valueOfWork": "Verdi av utført arbeid",
+    "valueOfWorkHelp": "Den utførte andelen av kontraktssummen på {{amount}}",
+    "hint": "Skriv en mengde eller en prosentandel av den kalkulerte mengden, for eksempel 50%. Beløpene i tabellen er direkte kostnader, uten påslag.",
+    "overrun": "Mer utført enn kalkulert",
+    "noPosts": "Denne kalkylen har ingen poster ennå."
+  },
   "reportLogo": {
     "title": "Rapportlogo",
     "standard": "Standard",
@@ -1101,6 +1120,7 @@
       "wizard": "Veiledet kalkyle",
       "hours": "Timer og påslag",
       "report": "Rapporter",
+      "execution": "Utførelse",
       "model": "3D og mengder",
       "pdf": "PDF og målinger",
       "sheets": "Regneark",
