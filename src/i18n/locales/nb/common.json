@@ -423,6 +423,17 @@
     "currencyShowAll": "Vis alle valutaer",
     "currencyExchangeWarning": "Dette overslaget er importert fra {{format}} i {{currency}}. Med en annen valuta kan det ikke lenger eksporteres tilbake til den filen."
   },
+  "contract": {
+    "title": "Kontrakt",
+    "intro": "Grunnlag for avdragsoppgjør under utførelsen. Beløp ekskl. mva.",
+    "contractor": "Entreprenør",
+    "contractNumber": "Kontraktsnummer",
+    "contractDate": "Kontraktsdato",
+    "contractSum": "Kontraktssum ekskl. mva. ({{symbol}})",
+    "contractSumHelp": "La feltet stå tomt for å følge kalkylens totalsum: {{amount}}",
+    "retention": "Tilbakeholdt beløp per avdrag (%)",
+    "advance": "Forskudd ekskl. mva. ({{symbol}})"
+  },
   "reportLogo": {
     "title": "Rapportlogo",
     "standard": "Standard",

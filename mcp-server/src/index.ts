@@ -23,6 +23,7 @@ import { isIfcxExchangeJson } from '../../src/services/importers/ifcxDetection';
  */
 import { effectiveTarieven, recalculateItems, getStaartBreakdown } from '../../src/services/calculation/calculator';
 import { variantCalculatedItems } from '../../src/services/grid/variantTotals';
+import { hasContractInfo, readContractInfo } from '../../src/services/contract/contractInfo';
 import { deserializeProject, FILE_FORMAT_VERSION } from '../../src/services/file/fileService';
 import { importBc3File } from '../../src/services/importers/bc3Importer';
 import { importOnlvFile } from '../../src/services/importers/onlvImporter';
@@ -2290,7 +2291,7 @@ server.tool("get_company_info", "Read the current company info.", {}, async () =
   } catch (e: unknown) { return err((e as Error).message); }
 });
 
-server.tool("update_project_info", "Update project metadata (projectName, projectNumber, client, author, reportDate, description).", {
+server.tool("update_project_info", "Update project metadata (projectName, projectNumber, client, author, reportDate, description) and the contract for settlement during construction.", {
   projectName: z.string().optional(),
   projectNumber: z.string().optional(),
   client: z.string().optional(),
@@ -2300,10 +2301,25 @@ server.tool("update_project_info", "Update project metadata (projectName, projec
   name: z.string().optional().describe("Schedule name"),
   status: z.enum(['DRAFT', 'FINAL', 'REVISED']).optional(),
   predefinedType: z.enum(['BUDGET', 'ESTIMATE', 'TENDER']).optional(),
-}, async (changes) => {
+  contract: z.object({
+    contractor: z.string(),
+    contractNumber: z.string(),
+    contractDate: z.string().describe("ISO YYYY-MM-DD; empty string clears it"),
+    contractSum: z.number().nullable().describe("Agreed contract sum excl. VAT; null = follow the estimate total"),
+    retentionPercent: z.number().describe("Retention per payment certificate, 0-100"),
+    advancePayment: z.number().describe("Advance payment excl. VAT; 0 = none"),
+  }).partial().optional().describe("Contract data (issue #46). Only the given fields change."),
+}, async ({ contract, ...rest }) => {
   try {
     const b = req();
     const s = b.schedule as any;
+    const changes: Record<string, unknown> = { ...rest };
+    if (contract) {
+      // Merge with the stored contract, so a partial update keeps the other fields.
+      const patch: Record<string, unknown> = { ...contract };
+      if (contract.contractDate === '') patch.contractDate = undefined;
+      changes.contract = readContractInfo({ ...readContractInfo(s.contract), ...patch });
+    }
     for (const [k, v] of Object.entries(changes)) {
       if (v !== undefined) s[k] = v;
     }
@@ -2314,6 +2330,7 @@ server.tool("update_project_info", "Update project metadata (projectName, projec
         name: s.name, projectName: s.projectName, projectNumber: s.projectNumber,
         client: s.client, author: s.author, reportDate: s.reportDate,
         description: s.description, status: s.status, predefinedType: s.predefinedType,
+        ...(changes.contract ? { contract: changes.contract } : {}),
       },
     });
   } catch (e: unknown) { return err((e as Error).message); }
@@ -2331,6 +2348,7 @@ server.tool("get_project_info", "Read project metadata.", {}, async () => {
         currency: s.currency, ifcGuid: s.ifcGuid,
         algemeneKosten: s.algemeneKosten, winstRisico: s.winstRisico, uitvoeringskosten: s.uitvoeringskosten,
         tarieven: s.tarieven, projectProperties: s.projectProperties, projectInfo: s.projectInfo,
+        contract: hasContractInfo(s.contract) ? readContractInfo(s.contract) : null,
       },
     });
   } catch (e: unknown) { return err((e as Error).message); }

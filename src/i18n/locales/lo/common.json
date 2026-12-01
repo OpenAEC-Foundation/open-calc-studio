@@ -424,6 +424,17 @@
     "currencyShowAll": "ສະແດງສະກຸນເງິນທັງໝົດ",
     "currencyExchangeWarning": "ການຄາດຄະເນນີ້ນຳເຂົ້າຈາກ {{format}} ເປັນ {{currency}}. ຖ້າໃຊ້ສະກຸນເງິນອື່ນ ຈະສົ່ງອອກກັບໄປຫາໄຟລ໌ນັ້ນບໍ່ໄດ້ອີກ."
   },
+  "contract": {
+    "title": "ສັນຍາ",
+    "intro": "ພື້ນຖານສຳລັບການເບີກງວດງານລະຫວ່າງກໍ່ສ້າງ. ຈຳນວນເງິນບໍ່ລວມ VAT.",
+    "contractor": "ຜູ້ຮັບເໝົາ",
+    "contractNumber": "ເລກທີສັນຍາ",
+    "contractDate": "ວັນທີເຊັນສັນຍາ",
+    "contractSum": "ມູນຄ່າສັນຍາບໍ່ລວມ VAT ({{symbol}})",
+    "contractSumHelp": "ປະຫວ່າງໄວ້ເພື່ອໃຊ້ຍອດລວມຂອງການຄາດຄະເນ: {{amount}}",
+    "retention": "ເງິນຄ້ຳປະກັນຕໍ່ງວດ (%)",
+    "advance": "ເງິນລ່ວງໜ້າບໍ່ລວມ VAT ({{symbol}})"
+  },
   "reportLogo": {
     "title": "ໂລໂກ້ບົດລາຍງານ",
     "standard": "ມາດຕະຖານ",

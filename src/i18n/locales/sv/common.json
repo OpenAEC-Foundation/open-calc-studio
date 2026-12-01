@@ -423,6 +423,17 @@
     "currencyShowAll": "Visa alla valutor",
     "currencyExchangeWarning": "Den här kalkylen importerades från {{format}} i {{currency}}. Med en annan valuta kan den inte längre exporteras tillbaka till den filen."
   },
+  "contract": {
+    "title": "Kontrakt",
+    "intro": "Underlag för delbetalningar under utförandet. Belopp exkl. moms.",
+    "contractor": "Entreprenör",
+    "contractNumber": "Kontraktsnummer",
+    "contractDate": "Kontraktsdatum",
+    "contractSum": "Kontraktssumma exkl. moms ({{symbol}})",
+    "contractSumHelp": "Lämna tomt för att följa kalkylens totalsumma: {{amount}}",
+    "retention": "Innehållet belopp per delbetalning (%)",
+    "advance": "Förskott exkl. moms ({{symbol}})"
+  },
   "reportLogo": {
     "title": "Rapportlogotyp",
     "standard": "Standard",

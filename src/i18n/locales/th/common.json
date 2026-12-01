@@ -423,6 +423,17 @@
     "currencyShowAll": "แสดงสกุลเงินทั้งหมด",
     "currencyExchangeWarning": "ประมาณการนี้นำเข้าจาก {{format}} ในสกุลเงิน {{currency}} หากใช้สกุลเงินอื่นจะส่งออกกลับไปยังไฟล์นั้นไม่ได้อีก"
   },
+  "contract": {
+    "title": "สัญญา",
+    "intro": "ฐานสำหรับการเบิกงวดงานระหว่างก่อสร้าง จำนวนเงินไม่รวม VAT",
+    "contractor": "ผู้รับเหมา",
+    "contractNumber": "เลขที่สัญญา",
+    "contractDate": "วันที่ทำสัญญา",
+    "contractSum": "มูลค่าสัญญาไม่รวม VAT ({{symbol}})",
+    "contractSumHelp": "เว้นว่างไว้เพื่อใช้ยอดรวมของประมาณการ: {{amount}}",
+    "retention": "เงินประกันผลงานต่องวด (%)",
+    "advance": "เงินล่วงหน้าไม่รวม VAT ({{symbol}})"
+  },
   "reportLogo": {
     "title": "โลโก้ในรายงาน",
     "standard": "มาตรฐาน",

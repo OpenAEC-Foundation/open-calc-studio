@@ -423,6 +423,17 @@
     "currencyShowAll": "Összes pénznem megjelenítése",
     "currencyExchangeWarning": "Ezt a költségvetést {{format}} formátumból importálták {{currency}} pénznemben. Más pénznemmel már nem exportálható vissza abba a fájlba."
   },
+  "contract": {
+    "title": "Szerződés",
+    "intro": "A kivitelezés alatti részszámlák alapja. Összegek nettóban.",
+    "contractor": "Vállalkozó",
+    "contractNumber": "Szerződésszám",
+    "contractDate": "Szerződéskötés dátuma",
+    "contractSum": "Vállalkozói díj nettó ({{symbol}})",
+    "contractSumHelp": "Hagyja üresen a költségvetés végösszegének használatához: {{amount}}",
+    "retention": "Visszatartás részszámlánként (%)",
+    "advance": "Előleg nettó ({{symbol}})"
+  },
   "reportLogo": {
     "title": "Jelentés logója",
     "standard": "Alapértelmezett",

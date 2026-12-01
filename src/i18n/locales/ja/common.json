@@ -423,6 +423,17 @@
     "currencyShowAll": "すべての通貨を表示",
     "currencyExchangeWarning": "この見積は {{format}} から {{currency}} でインポートされました。別の通貨にすると、そのファイルへ書き戻せなくなります。"
   },
+  "contract": {
+    "title": "契約",
+    "intro": "施工中の出来高請求の基礎となります。金額は税抜です。",
+    "contractor": "施工業者",
+    "contractNumber": "契約番号",
+    "contractDate": "契約日",
+    "contractSum": "請負金額（税抜、{{symbol}}）",
+    "contractSumHelp": "空欄にすると見積合計を使用します: {{amount}}",
+    "retention": "請求ごとの保留金（%）",
+    "advance": "前払金（税抜、{{symbol}}）"
+  },
   "reportLogo": {
     "title": "帳票ロゴ",
     "standard": "標準",

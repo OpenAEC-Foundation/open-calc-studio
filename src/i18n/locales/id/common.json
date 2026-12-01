@@ -423,6 +423,17 @@
     "currencyShowAll": "Tampilkan semua mata uang",
     "currencyExchangeWarning": "Estimasi ini diimpor dari {{format}} dalam {{currency}}. Dengan mata uang lain, estimasi ini tidak dapat diekspor kembali ke file tersebut."
   },
+  "contract": {
+    "title": "Kontrak",
+    "intro": "Dasar untuk termin pembayaran selama pelaksanaan. Jumlah belum termasuk PPN.",
+    "contractor": "Kontraktor",
+    "contractNumber": "Nomor kontrak",
+    "contractDate": "Tanggal kontrak",
+    "contractSum": "Nilai kontrak belum termasuk PPN ({{symbol}})",
+    "contractSumHelp": "Kosongkan untuk mengikuti total estimasi: {{amount}}",
+    "retention": "Retensi per termin (%)",
+    "advance": "Uang muka belum termasuk PPN ({{symbol}})"
+  },
   "reportLogo": {
     "title": "Logo laporan",
     "standard": "Standar",

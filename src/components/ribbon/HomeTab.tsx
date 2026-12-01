@@ -560,7 +560,7 @@ export default function HomeTab() {
 
       </div>
 
-      <Modal open={showProject} onClose={() => setShowProject(false)} title={t('home.projectData')}>
+      <Modal open={showProject} onClose={() => setShowProject(false)} title={t('home.projectData')} className="project-data-dialog">
         <ProjectInfoSettings />
       </Modal>
 

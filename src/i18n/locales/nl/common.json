@@ -457,6 +457,17 @@
     "currencyShowAll": "Alle valuta's tonen",
     "currencyExchangeWarning": "Deze begroting is geïmporteerd uit {{format}} in {{currency}}. Met een andere valuta kan hij niet meer terug-geëxporteerd worden naar dat bestand."
   },
+  "contract": {
+    "title": "Contract",
+    "intro": "Basis voor termijnstaten tijdens de uitvoering. Bedragen excl. btw.",
+    "contractor": "Aannemer",
+    "contractNumber": "Contractnummer",
+    "contractDate": "Datum opdracht",
+    "contractSum": "Aanneemsom excl. btw ({{symbol}})",
+    "contractSumHelp": "Leeg laten volgt het totaal van de begroting: {{amount}}",
+    "retention": "Inhouding per termijn (%)",
+    "advance": "Voorschot excl. btw ({{symbol}})"
+  },
   "reportLogo": {
     "title": "Rapport-logo",
     "standard": "Standaard",

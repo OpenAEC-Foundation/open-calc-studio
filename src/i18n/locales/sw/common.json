@@ -423,6 +423,17 @@
     "currencyShowAll": "Onyesha sarafu zote",
     "currencyExchangeWarning": "Makadirio haya yaliingizwa kutoka {{format}} kwa {{currency}}. Kwa sarafu nyingine hayawezi tena kuhamishwa kurudi kwenye faili hilo."
   },
+  "contract": {
+    "title": "Mkataba",
+    "intro": "Msingi wa hati za malipo wakati wa ujenzi. Kiasi bila VAT.",
+    "contractor": "Mkandarasi",
+    "contractNumber": "Namba ya mkataba",
+    "contractDate": "Tarehe ya mkataba",
+    "contractSum": "Bei ya mkataba bila VAT ({{symbol}})",
+    "contractSumHelp": "Acha wazi ili kufuata jumla ya makadirio: {{amount}}",
+    "retention": "Kiasi kinachozuiliwa kwa kila hati (%)",
+    "advance": "Malipo ya awali bila VAT ({{symbol}})"
+  },
   "reportLogo": {
     "title": "Nembo ya ripoti",
     "standard": "Ya kawaida",

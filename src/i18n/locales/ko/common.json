@@ -423,6 +423,17 @@
     "currencyShowAll": "모든 통화 표시",
     "currencyExchangeWarning": "이 견적은 {{format}}에서 {{currency}}(으)로 가져왔습니다. 다른 통화로 바꾸면 해당 파일로 다시 내보낼 수 없습니다."
   },
+  "contract": {
+    "title": "계약",
+    "intro": "시공 중 기성 청구의 기준입니다. 금액은 부가세 별도입니다.",
+    "contractor": "시공사",
+    "contractNumber": "계약 번호",
+    "contractDate": "계약일",
+    "contractSum": "계약 금액(부가세 별도, {{symbol}})",
+    "contractSumHelp": "비워 두면 견적 합계를 사용합니다: {{amount}}",
+    "retention": "기성당 유보금(%)",
+    "advance": "선급금(부가세 별도, {{symbol}})"
+  },
   "reportLogo": {
     "title": "보고서 로고",
     "standard": "표준",

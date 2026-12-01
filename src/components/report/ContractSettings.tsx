@@ -1,0 +1,110 @@
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useAppStore } from '@/state/appStore';
+import { currencySymbol, formatCurrency, formatNumberForEdit, parseLocaleNumber, safeCurrency } from '@/utils/formatting';
+import { getStaartBreakdown } from '@/services/calculation/calculator';
+import { variantCalculatedItems } from '@/services/grid/variantTotals';
+import { hasContractInfo, readContractInfo } from '@/services/contract/contractInfo';
+import type { ContractInfo } from '@/types/costModel';
+import { ProjectDataCard, contractIcon } from './ProjectDataCard';
+
+/**
+ * Contract block in the project data dialog (issue #46, step 1): contractor,
+ * contract sum, retention and advance payment. Later payment certificates
+ * build on these values.
+ */
+
+/** Number field that only commits on blur/Enter; unreadable input keeps the old value. */
+const NumberField: React.FC<{
+  id: string;
+  value: number | null;
+  onCommit: (v: number | null) => void;
+  placeholder?: string;
+  describedBy?: string;
+  min?: number;
+  max?: number;
+  /** Value stored when the field is cleared. */
+  emptyAs?: number | null;
+}> = ({ id, value, onCommit, placeholder, describedBy, min, max, emptyAs = null }) => {
+  const [text, setText] = useState(() => formatNumberForEdit(value));
+  // Follow changes from elsewhere (MCP, opening another file).
+  useEffect(() => { setText(formatNumberForEdit(value)); }, [value]);
+  const commit = () => {
+    // Tabbing through the dialog must not mark the document as modified.
+    const apply = (next: number | null) => { if (next !== value) onCommit(next); };
+    if (!text.trim()) { setText(formatNumberForEdit(emptyAs)); apply(emptyAs); return; }
+    const n = parseLocaleNumber(text);
+    if (n === null) { setText(formatNumberForEdit(value)); return; }
+    const clamped = Math.min(max ?? Infinity, Math.max(min ?? -Infinity, n));
+    // Show what is stored, also when clamping leaves the value unchanged.
+    setText(formatNumberForEdit(clamped));
+    // Zero shows as an empty field, so it is stored as one too.
+    apply(clamped === 0 ? emptyAs : clamped);
+  };
+  return (
+    <input
+      id={id}
+      className="prop-input"
+      inputMode="decimal"
+      value={text}
+      placeholder={placeholder}
+      aria-describedby={describedBy}
+      onChange={(e) => setText(e.target.value)}
+      onBlur={commit}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter') commit();
+        if (e.key === 'Escape') setText(formatNumberForEdit(value));
+      }}
+    />
+  );
+};
+
+export const ContractSettings: React.FC = () => {
+  const { t } = useTranslation();
+  const schedule = useAppStore(s => s.schedule);
+  const items = useAppStore(s => s.items);
+  const contract = readContractInfo(schedule.contract);
+  const currency = safeCurrency(schedule.currency);
+  const symbol = currencySymbol(currency);
+  // The chosen variant only, like the grid and the reports.
+  const estimateExcl = getStaartBreakdown(variantCalculatedItems(items, schedule)).aanneemsomExcl;
+
+  const update = (patch: Partial<ContractInfo>) => {
+    const state = useAppStore.getState();
+    const next = readContractInfo({ ...readContractInfo(state.schedule.contract), ...patch });
+    state.setSchedule({ contract: next });
+    state.updateDocument(state.activeDocumentId, { isModified: true });
+  };
+
+  const filledIn = [contract.contractor, contract.contractNumber].filter(v => v.trim()).join(' · ');
+  const field = (id: string, label: string, control: React.ReactNode) => (
+    <div>
+      <label className="prop-label" htmlFor={id}>{label}</label>
+      {control}
+    </div>
+  );
+
+  return (
+    // Collapsed until something is entered: most estimates have no contract (yet).
+    <ProjectDataCard id="contract" className="contract-settings" icon={contractIcon} title={t('contract.title')} summary={filledIn} defaultOpen={hasContractInfo(schedule.contract)}>
+      <p className="contract-settings__intro">{t('contract.intro')}</p>
+      <div className="contract-settings__grid">
+        {field('contract-contractor', t('contract.contractor'),
+          <input id="contract-contractor" className="prop-input" value={contract.contractor} onChange={(e) => update({ contractor: e.target.value })} />)}
+        {field('contract-number', t('contract.contractNumber'),
+          <input id="contract-number" className="prop-input" value={contract.contractNumber} onChange={(e) => update({ contractNumber: e.target.value })} />)}
+        {field('contract-date', t('contract.contractDate'),
+          <input id="contract-date" className="prop-input" type="date" value={contract.contractDate ?? ''} onChange={(e) => update({ contractDate: e.target.value || undefined })} />)}
+        {field('contract-retention', t('contract.retention'),
+          <NumberField id="contract-retention" value={contract.retentionPercent} placeholder="0" min={0} max={100} emptyAs={0} onCommit={(v) => update({ retentionPercent: v ?? 0 })} />)}
+        {field('contract-sum', t('contract.contractSum', { symbol }),
+          <NumberField id="contract-sum" value={contract.contractSum} placeholder={formatCurrency(estimateExcl, currency)} describedBy="contract-sum-help" min={0} onCommit={(v) => update({ contractSum: v })} />)}
+        {field('contract-advance', t('contract.advance', { symbol }),
+          <NumberField id="contract-advance" value={contract.advancePayment} placeholder="0" min={0} emptyAs={0} onCommit={(v) => update({ advancePayment: v ?? 0 })} />)}
+        <div id="contract-sum-help" className="contract-settings__note">
+          {t('contract.contractSumHelp', { amount: `${symbol} ${formatCurrency(estimateExcl, currency)}` })}
+        </div>
+      </div>
+    </ProjectDataCard>
+  );
+};
