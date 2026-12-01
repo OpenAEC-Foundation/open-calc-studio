@@ -15,7 +15,7 @@ import {
   subtotalValue,
 } from '@/services/measurement/measurementLines';
 import { isValidLineExpression, normalizeLineExpression } from '@/services/measurement/lineExpression';
-import { applyShape, shapeFitsUnit, shapeOfLine, standardLineExcessUnit, type MeasurementShape } from '@/services/measurement/measurementShapes';
+import { applyShape, shapeFitsUnit, shapeForExpression, shapeOfLine, standardLineExcessUnit, standardLineMeasureCount, type MeasurementShape } from '@/services/measurement/measurementShapes';
 import { MeasurementShapeMenu } from './MeasurementShapeMenu';
 import type { CostItem, MeasurementField, MeasurementLine } from '@/types/costModel';
 
@@ -96,8 +96,10 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width }) =>
   // die het werk onderbreekt. Hij hoort bij de regels die het plakken
   // opleverde; veranderen die op welke manier ook (een volgende wijziging,
   // Ctrl+Z, ongedaan maken in het lint), dan verdwijnt hij. Of met ×.
-  const [pasteNotice, setPasteNotice] = useState<{ text: string; lines: readonly MeasurementLine[] } | null>(null);
-  const notice = pasteNotice && pasteNotice.lines === item.measurementLines ? pasteNotice.text : null;
+  // Een melding over de eenheid (#132) vervalt ook als de eenheid daarna weer verandert.
+  const [pasteNotice, setPasteNotice] = useState<{ text: string; lines: readonly MeasurementLine[]; unit?: string } | null>(null);
+  const notice = pasteNotice && pasteNotice.lines === item.measurementLines
+    && (pasteNotice.unit === undefined || pasteNotice.unit === item.unit) ? pasteNotice.text : null;
 
   const commit = useCallback((next: MeasurementLine[], label: string = t('grid:undo.measurementLines')) => {
     pushHistory(useAppStore.getState().items, label);
@@ -121,7 +123,11 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width }) =>
   const addLine = (focusField: string = 'description') => {
     // Een regelformule geldt door, zoals in BC3: de nieuwe regel neemt die van de laatste regel over.
     const last = current()[current().length - 1];
-    const line = newMeasurementLine(last?.expression && !last.subtotal ? { expression: last.expression } : {});
+    // Bij een vorm (#132) begint het aantal op 1: in een formule telt een leeg vak als 0.
+    const inherited = last?.expression && !last.subtotal ? last.expression : undefined;
+    const line = newMeasurementLine(inherited
+      ? { expression: inherited, ...(shapeForExpression(inherited) ? { count: 1 } : {}) }
+      : {});
     commit([...current(), line]);
     focusCell(line.id, focusField);
   };
@@ -170,8 +176,8 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width }) =>
       touched.add(i);
     }
     const live = useAppStore.getState().items.find((i) => i.id === item.id);
-    const from = live?.unit ?? '';
-    const to = shape && shape.unit !== from ? shape.unit : undefined;
+    const from = live?.unit || '–';
+    const to = shape && shape.unit !== live?.unit ? shape.unit : undefined;
     if (to) {
       const otherLines = lines.some((l, i) => !touched.has(i) && !l.subtotal && lineValue(l) !== 0);
       const priced = (live?.unitPrice ?? 0) !== 0;
@@ -181,7 +187,7 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width }) =>
     commit(next);
     if (to) {
       updateItem(item.id, 'unit', to);
-      setPasteNotice({ text: t('grid:measurement.shapeUnitChanged', { from, to }), lines: current() });
+      setPasteNotice({ text: t('grid:measurement.shapeUnitChanged', { from, to }), lines: current(), unit: to });
     }
   };
 
@@ -260,12 +266,12 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width }) =>
   const unitWarning = (line: MeasurementLine): string | undefined => {
     const shape = shapeOfLine(line);
     if (shape) {
-      return shapeFitsUnit(shape, item.unit) ? undefined : t('grid:measurement.shapeWrongUnit', { unit: shape.unit, postUnit: item.unit });
+      return shapeFitsUnit(shape, item.unit) ? undefined : t('grid:measurement.shapeWrongUnit', { unit: shape.unit, postUnit: item.unit || '–' });
     }
     const excess = standardLineExcessUnit(line, item.unit);
     if (!excess) return undefined;
-    const count = [line.length, line.width, line.height].filter((v) => v != null).length;
-    return t('grid:measurement.standardWrongUnit', { count, unit: excess, postUnit: item.unit });
+    const count = standardLineMeasureCount(line);
+    return t('grid:measurement.standardWrongUnit', { count, unit: excess, postUnit: item.unit || '–' });
   };
 
   /** Uitleg bij de regelformule, met de kolomnamen in de taal van de app. */

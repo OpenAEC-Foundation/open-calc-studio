@@ -57,6 +57,8 @@ describe('standaardvormen', () => {
     expect(standardLineExcessUnit(l(4, 0.2, 3), 'm²')).toBe('m³');
     expect(standardLineExcessUnit(l(4, null, 3), 'm²')).toBeUndefined();
     expect(standardLineExcessUnit(l(null, null, null), 'm²')).toBeUndefined();
+    // Een maat van 0 telt niet als maat.
+    expect(standardLineExcessUnit(l(5, 0, null), 'm')).toBeUndefined();
     expect(standardLineExcessUnit(l(4, 3, null), 'm')).toBe('m²');
     expect(standardLineExcessUnit(l(4, 0.2, 3), 'm³')).toBeUndefined();
     expect(standardLineExcessUnit(l(4, 0.2, 3), 'st')).toBeUndefined();

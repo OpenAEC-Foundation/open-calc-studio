@@ -75,9 +75,14 @@ export function standardLineExcessUnit(
   if (line.subtotal || line.expression) return undefined;
   const allowed = unit === 'm' ? 1 : unit === 'm²' ? 2 : undefined;
   if (allowed === undefined) return undefined;
-  const measures = [line.length, line.width, line.height].filter((v) => v != null && Number.isFinite(v)).length;
+  const measures = standardLineMeasureCount(line);
   if (measures <= allowed) return undefined;
   return measures === 2 ? 'm²' : 'm³';
+}
+
+/** Aantal ingevulde maten (lengte, breedte, hoogte) van een regel; een 0 telt niet als maat. */
+export function standardLineMeasureCount(line: Pick<MeasurementLine, 'length' | 'width' | 'height'>): number {
+  return [line.length, line.width, line.height].filter((v) => v != null && Number.isFinite(v) && v !== 0).length;
 }
 
 const BY_EXPRESSION = new Map(MEASUREMENT_SHAPES.map((s) => [s.expression, s]));

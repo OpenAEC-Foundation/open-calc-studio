@@ -6,6 +6,8 @@ import { MEASUREMENT_SHAPES, STANDARD_READABLE, type MeasurementShape } from '@/
 import { MeasurementShapeIcon } from './MeasurementShapeIcon';
 
 const EDGE = 8;
+/** Breedte van de lijst (zie .measurement-shape-menu), om hem binnen het venster te houden. */
+const MENU_WIDTH = 320;
 
 /** De formule in woorden: L, B en H worden de kolomnamen ("π × ø² ÷ 4 × Hoogte"). */
 function readableFormula(text: string, names: Record<'L' | 'B' | 'H', string>): string {
@@ -57,14 +59,32 @@ export const MeasurementShapeMenu: React.FC<{
     const r = buttonRef.current.getBoundingClientRect();
     const below = window.innerHeight - r.bottom - EDGE;
     const above = r.top - EDGE;
+    // Binnen het venster houden, ook rechts (smal venster, of rechts-naar-links).
+    const left = Math.max(EDGE, Math.min(r.left, window.innerWidth - MENU_WIDTH - EDGE));
     setPosition(below >= 260 || below >= above
-      ? { position: 'fixed', left: r.left, top: r.bottom + 2, maxHeight: below }
-      : { position: 'fixed', left: r.left, bottom: window.innerHeight - r.top + 2, maxHeight: above });
+      ? { position: 'fixed', left, top: r.bottom + 2, maxHeight: below }
+      : { position: 'fixed', left, bottom: window.innerHeight - r.top + 2, maxHeight: above });
+  }, [open]);
+
+  // Scrollt het grid of verandert het venster, dan klopt de plek niet meer: sluiten.
+  useEffect(() => {
+    if (!open) return;
+    const onScroll = (e: Event) => {
+      if (!menuRef.current?.contains(e.target as Node)) close(false);
+    };
+    const onResize = () => close(false);
+    window.addEventListener('scroll', onScroll, true);
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('scroll', onScroll, true);
+      window.removeEventListener('resize', onResize);
+    };
   }, [open]);
 
   useEffect(() => {
-    if (open) menuRef.current?.querySelector<HTMLElement>(`[data-index="${active}"]`)?.focus();
-  }, [open, active]);
+    // Pas na het plaatsen staat de lijst er (position); dan de focus erin, zodat de toetsen werken.
+    if (open && position) menuRef.current?.querySelector<HTMLElement>(`[data-index="${active}"]`)?.focus();
+  }, [open, active, position]);
 
   // Klik buiten de lijst sluit hem, zonder de focus terug te zetten.
   useEffect(() => {
@@ -78,6 +98,8 @@ export const MeasurementShapeMenu: React.FC<{
   }, [open]);
 
   const onMenuKey = (e: React.KeyboardEvent) => {
+    // Ctrl+Z en andere sneltoetsen: de lijst dicht; het tabelletje handelt de toets af.
+    if (e.ctrlKey || e.metaKey) { close(false); return; }
     const step = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
     if (step) {
       e.preventDefault();

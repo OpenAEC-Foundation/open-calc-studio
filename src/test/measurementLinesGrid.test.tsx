@@ -598,6 +598,38 @@ describe('standaardvormen (#132)', () => {
     expect(post().measurementLines![0].expression).toBe('a*p*b*b/4*d');
   });
 
+  it('heeft de post al een prijs, dan ook eerst vragen', async () => {
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    await lines({ id: 'l1', count: 1, length: 2, width: 3 });
+    await act(async () => {
+      useAppStore.setState({ items: s().items.map((i) => (i.id === 'p' ? { ...i, unitPrice: 50 } : i)) });
+    });
+    await act(async () => { shapeButton('l1').click(); });
+    await act(async () => { option('Sphere').click(); });
+    expect(confirm).toHaveBeenCalledTimes(1);
+    expect(post().unit).toBe('m²');
+  });
+
+  it('openen met het toetsenbord zet de focus in de lijst; pijltjes en Enter kiezen', async () => {
+    await lines({ id: 'l1', count: 1, length: 2, width: 3 });
+    const btn = shapeButton('l1');
+    await act(async () => { btn.focus(); btn.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })); });
+    const focused = () => document.activeElement as HTMLElement;
+    expect(focused().classList.contains('measurement-shape-option')).toBe(true);
+    // Standaard staat bovenaan; één omlaag is de driehoek.
+    await act(async () => { focused().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })); });
+    expect(focused().textContent).toContain('Triangle');
+    await act(async () => { focused().click(); });
+    expect(post().measurementLines![0].expression).toBe('a*b*c/2');
+  });
+
+  it('een nieuwe regel onder een vorm neemt de vorm over, met aantal 1', async () => {
+    await lines({ id: 'l1', count: 3, length: 4, width: 3, expression: 'a*b*c/2' });
+    await act(async () => { block()!.querySelector<HTMLButtonElement>('.measurement-add')!.click(); });
+    const added = post().measurementLines![1];
+    expect(added).toMatchObject({ expression: 'a*b*c/2', count: 1 });
+  });
+
   it('een vorm die niet bij de eenheid past (bestand van buiten) krijgt een waarschuwing, niets verandert vanzelf', async () => {
     await lines({ id: 'l1', count: 1, length: 0.4, height: 3, expression: 'a*p*b*b/4*d' });
     expect(post().unit).toBe('m²');
