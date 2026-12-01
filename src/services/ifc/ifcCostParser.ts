@@ -157,8 +157,10 @@ export function parseIfcCostFile(content: string): { schedule: CostSchedule; ite
   }
 
   // Property sets per object (IfcRelDefinesByProperties): setnaam → eigenschap → waarde.
-  // Samengestelde eigenschappen (IfcComplexProperty) staan apart: setnaam → naam → leden.
+  // Samengestelde eigenschappen (IfcComplexProperty) staan apart: setnaam → lijst in
+  // bestandsvolgorde (namen kunnen in een vreemd bestand dubbel voorkomen).
   type PropValues = Map<string, string | number | null>;
+  interface ComplexProp { name: string; usageName: string; members: PropValues }
   const singleValues = (refs: number[]): PropValues => {
     const props: PropValues = new Map();
     for (const ref of refs) {
@@ -170,7 +172,7 @@ export function parseIfcCostFile(content: string): { schedule: CostSchedule; ite
     return props;
   };
   const psetsByObject = new Map<number, Map<string, PropValues>>();
-  const complexByObject = new Map<number, Map<string, Map<string, PropValues>>>();
+  const complexByObject = new Map<number, Map<string, ComplexProp[]>>();
   for (const rel of entities.filter((e) => e.type === 'IFCRELDEFINESBYPROPERTIES')) {
     const rArgs = splitStepArgs(rel.args);
     const pset = entityMap.get(extractRef(rArgs[5] ?? '$') ?? -1);
@@ -178,19 +180,23 @@ export function parseIfcCostFile(content: string): { schedule: CostSchedule; ite
     const psArgs = splitStepArgs(pset.args);
     const propRefs = extractRefs(psArgs[4] ?? '()');
     const props = singleValues(propRefs);
-    const complex = new Map<string, PropValues>();
+    const complex: ComplexProp[] = [];
     for (const ref of propRefs) {
       const prop = entityMap.get(ref);
       if (prop?.type !== 'IFCCOMPLEXPROPERTY') continue;
       const propArgs = splitStepArgs(prop.args);
-      complex.set(extractString(propArgs[0] ?? '$'), singleValues(extractRefs(propArgs[3] ?? '()')));
+      complex.push({
+        name: extractString(propArgs[0] ?? '$'),
+        usageName: extractString(propArgs[2] ?? '$'),
+        members: singleValues(extractRefs(propArgs[3] ?? '()')),
+      });
     }
     const psetName = extractString(psArgs[2] ?? '$');
     for (const objectRef of extractRefs(rArgs[4] ?? '()')) {
       const sets = psetsByObject.get(objectRef) ?? new Map();
       sets.set(psetName, props);
       psetsByObject.set(objectRef, sets);
-      if (complex.size > 0) {
+      if (complex.length > 0) {
         const complexSets = complexByObject.get(objectRef) ?? new Map();
         complexSets.set(psetName, complex);
         complexByObject.set(objectRef, complexSets);
@@ -290,15 +296,17 @@ export function parseIfcCostFile(content: string): { schedule: CostSchedule; ite
       if (typeof pct === 'number' && item.rowType.startsWith('staart_')) item.staartPercentage = pct;
     }
 
-    // Meetregels uit OCS_MeasurementLines (#45): 'Line 1', 'Line 2', ... in die volgorde.
+    // Meetregels uit OCS_MeasurementLines (#45). De eigenschappen van een set hebben in
+    // IFC geen vaste volgorde, dus de naam 'Line <n>' bepaalt die. Een regel zonder
+    // nummer (wel UsageName 'MeasurementLine') komt daarna, in bestandsvolgorde.
     // De hoeveelheid blijft die uit CostQuantities.
     const measured = complexByObject.get(entity.id)?.get('OCS_MeasurementLines');
     if (measured && canHaveMeasurementLines(item)) {
-      const numbered = [...measured]
-        .map(([name, members]) => ({ n: Number(name.match(/^Line (\d+)$/)?.[1]), members }))
-        .filter(({ n }) => Number.isInteger(n))
-        .sort((a, b) => a.n - b.n);
-      const raw = numbered.map(({ members }) => {
+      const ordered = measured
+        .map((prop, index) => ({ ...prop, index, n: Number(prop.name.match(/^Line (\d+)$/)?.[1] ?? NaN) }))
+        .filter((p) => Number.isInteger(p.n) || p.usageName === 'MeasurementLine')
+        .sort((a, b) => (Number.isInteger(a.n) ? a.n : Infinity) - (Number.isInteger(b.n) ? b.n : Infinity) || a.index - b.index);
+      const raw = ordered.map(({ members }) => {
         const text = (name: string) => { const v = members.get(name); return typeof v === 'string' ? v : undefined; };
         const number = (name: string) => { const v = members.get(name); return typeof v === 'number' ? v : null; };
         const formulas = Object.fromEntries(
@@ -307,7 +315,7 @@ export function parseIfcCostFile(content: string): { schedule: CostSchedule; ite
             .filter(([, v]) => v !== undefined),
         );
         return {
-          id: text('Id'), description: text('Description') ?? '',
+          description: text('Description') ?? '',
           count: number('Count'), length: number('Length'), width: number('Width'), height: number('Height'),
           formulas, expression: text('Expression'), subtotal: text('Subtotal'),
         };

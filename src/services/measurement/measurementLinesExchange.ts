@@ -7,19 +7,22 @@ import { MEASUREMENT_FIELDS, lineValue, subtotalValue } from './measurementLines
  * export → import dezelfde regels (volgorde, regelformule, tussentotalen,
  * formules per vak) en dezelfde hoeveelheid oplevert.
  *
- * Bij het lezen komt alles van buiten: alleen geldige velden gaan mee, een
- * ingang die geen object is valt weg en ontbrekende of dubbele id's krijgen
- * een nieuwe.
+ * Bij het lezen komt alles van buiten: alleen geldige velden gaan mee en een
+ * ingang die geen object is valt weg. Regel-id's staan niet in het bestand:
+ * ze dienen alleen binnen de app (focus, plakken) en worden bij het lezen
+ * nieuw gemaakt, net als bij de BC3-import.
  */
 
-/** Regel zoals hij in een bestand staat. `value` is ter informatie voor andere programma's. */
+/**
+ * Regel zoals hij in een bestand staat. Lege vakken worden weggelaten.
+ * `value` is ter informatie voor andere programma's.
+ */
 export interface ExchangedMeasurementLine {
-  id: string;
   description: string;
-  count: number | null;
-  length: number | null;
-  width: number | null;
-  height: number | null;
+  count?: number;
+  length?: number;
+  width?: number;
+  height?: number;
   formulas?: Partial<Record<MeasurementField, string>>;
   expression?: string;
   subtotal?: 'partial' | 'cumulative';
@@ -32,23 +35,53 @@ const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFi
 /** De regels zoals ze naar een bestand gaan, in volgorde. */
 export function exportMeasurementLines(lines: readonly MeasurementLine[]): ExchangedMeasurementLine[] {
   return lines.map((line, index) => {
+    const out: ExchangedMeasurementLine = { description: line.description ?? '', value: 0 };
+    for (const field of MEASUREMENT_FIELDS) {
+      const v = num(line[field]);
+      if (v !== null) out[field] = v;
+    }
     const formulas = Object.fromEntries(
       MEASUREMENT_FIELDS.filter((f) => typeof line.formulas?.[f] === 'string' && line.formulas[f] !== '').map((f) => [f, line.formulas![f]!]),
     ) as Partial<Record<MeasurementField, string>>;
-    return {
-      id: line.id,
-      description: line.description ?? '',
-      count: num(line.count),
-      length: num(line.length),
-      width: num(line.width),
-      height: num(line.height),
-      ...(Object.keys(formulas).length > 0 ? { formulas } : {}),
-      ...(line.expression ? { expression: line.expression } : {}),
-      ...(line.subtotal ? { subtotal: line.subtotal } : {}),
-      value: line.subtotal ? subtotalValue(lines, index) : lineValue(line),
-    };
+    if (Object.keys(formulas).length > 0) out.formulas = formulas;
+    if (line.expression) out.expression = line.expression;
+    if (line.subtotal) out.subtotal = line.subtotal;
+    out.value = line.subtotal ? subtotalValue(lines, index) : lineValue(line);
+    return out;
   });
 }
+
+/**
+ * Beschrijving van {@link ExchangedMeasurementLine} voor de `schemas`-sectie
+ * van een IfcX-bestand, zodat andere programma's weten wat er staat.
+ */
+export const IFCX_MEASUREMENT_SCHEMAS = {
+  'ifcx::ocs::measurementLines': {
+    value: {
+      dataType: 'Array',
+      arrayRestrictions: {
+        value: {
+          dataType: 'Object',
+          objectRestrictions: {
+            values: {
+              description: { dataType: 'String' },
+              ...Object.fromEntries(MEASUREMENT_FIELDS.map((f) => [f, { dataType: 'Real', optional: true }])),
+              formulas: {
+                dataType: 'Object',
+                optional: true,
+                objectRestrictions: { values: Object.fromEntries(MEASUREMENT_FIELDS.map((f) => [f, { dataType: 'String', optional: true }])) },
+              },
+              expression: { dataType: 'String', optional: true },
+              subtotal: { dataType: 'Enum', optional: true, enumRestrictions: { options: ['partial', 'cumulative'] } },
+              value: { dataType: 'Real' },
+            },
+          },
+        },
+      },
+    },
+  },
+  'ifcx::ocs::measurementLinesCollapsed': { value: { dataType: 'Boolean' } },
+} as const;
 
 /**
  * Regels uit een bestand terug naar meetregels. Geeft `undefined` als er
@@ -56,13 +89,12 @@ export function exportMeasurementLines(lines: readonly MeasurementLine[]): Excha
  */
 export function importMeasurementLines(raw: unknown): MeasurementLine[] | undefined {
   if (!Array.isArray(raw)) return undefined;
-  const usedIds = new Set<string>();
   const lines: MeasurementLine[] = [];
   for (const entry of raw) {
     if (!entry || typeof entry !== 'object' || Array.isArray(entry)) continue;
     const r = entry as Record<string, unknown>;
     const line: MeasurementLine = {
-      id: '',
+      id: crypto.randomUUID(),
       description: typeof r.description === 'string' ? r.description : '',
       count: num(r.count),
       length: num(r.length),
@@ -79,9 +111,6 @@ export function importMeasurementLines(raw: unknown): MeasurementLine[] | undefi
     }
     if (typeof r.expression === 'string' && r.expression.trim() !== '') line.expression = r.expression.trim();
     if (r.subtotal === 'partial' || r.subtotal === 'cumulative') line.subtotal = r.subtotal;
-    const id = typeof r.id === 'string' ? r.id.trim() : '';
-    line.id = id && !usedIds.has(id) ? id : crypto.randomUUID();
-    usedIds.add(line.id);
     lines.push(line);
   }
   return lines.length > 0 ? lines : undefined;

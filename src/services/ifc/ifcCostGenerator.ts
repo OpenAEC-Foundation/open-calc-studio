@@ -385,8 +385,9 @@ export function generateIfcCostFile(schedule: CostSchedule, items: CostItem[], o
     });
 
     // ── IfcPropertySet "OCS_MeasurementLines": de meetregels van de post (#45) ──
-    // Per regel een IfcComplexProperty 'Line <n>' (n = volgorde, vanaf 1) met
-    // gewone eigenschappen, zodat andere programma's ze ook kunnen lezen.
+    // Per regel een IfcComplexProperty 'Line <n>' met gewone eigenschappen, zodat
+    // andere programma's ze ook kunnen lezen. De eigenschappen van een set zijn
+    // in IFC een SET zonder vaste volgorde: n (vanaf 1) draagt de volgorde.
     if (item.measurementLines?.length) {
       const single = (name: string, value: string) => {
         const id = getId();
@@ -395,7 +396,7 @@ export function generateIfcCostFile(schedule: CostSchedule, items: CostItem[], o
       };
       const text = (v: string) => `IFCTEXT('${encodeStepString(v)}')`;
       const lineIds = exportMeasurementLines(item.measurementLines).map((line, index) => {
-        const members = [single('Id', `IFCIDENTIFIER('${encodeStepString(line.id)}')`), single('Description', text(line.description))];
+        const members = [single('Description', text(line.description))];
         for (const [name, value] of [['Count', line.count], ['Length', line.length], ['Width', line.width], ['Height', line.height]] as const) {
           if (value != null) members.push(single(name, `IFCREAL(${formatStepFloat(value)})`));
         }

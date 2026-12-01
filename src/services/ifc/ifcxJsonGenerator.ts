@@ -1,7 +1,7 @@
 import type { CostItem, CostSchedule, OfferteDocument } from '@/types/costModel';
 import { createDefaultProjectProperties } from '@/types/costModel';
 import { getGrandTotal } from '@/services/calculation/calculator';
-import { exportMeasurementLines } from '@/services/measurement/measurementLinesExchange';
+import { IFCX_MEASUREMENT_SCHEMAS, exportMeasurementLines } from '@/services/measurement/measurementLinesExchange';
 
 /**
  * IfcX JSON generator — IFC5-development (IfcX alpha) format
@@ -472,7 +472,8 @@ export function generateIfcxJson(
     imports: [
       { uri: 'https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx' },
     ],
-    schemas: {},
+    // Alleen de meetregels hebben (nog) een beschrijving; de overige ocs-attributen niet.
+    schemas: items.some((i) => i.measurementLines?.length) ? { ...IFCX_MEASUREMENT_SCHEMAS } : {},
     data: [projectNode],
   };
 

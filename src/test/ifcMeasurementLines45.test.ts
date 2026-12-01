@@ -37,13 +37,21 @@ function budget(): { schedule: CostSchedule; items: CostItem[] } {
 }
 
 const byCode = (items: CostItem[], code: string) => items.find((i) => i.code === code)!;
+/** Regels zonder id: id's staan niet in het bestand en worden bij inlezen nieuw gemaakt. */
+const withoutIds = (lines: MeasurementLine[] | undefined) => lines?.map(({ id: _id, ...rest }) => rest);
+const freshIds = (lines: MeasurementLine[] | undefined) => {
+  const ids = (lines ?? []).map((l) => l.id);
+  expect(new Set(ids).size).toBe(ids.length);
+  for (const id of ids) expect(id).toMatch(/^[0-9a-f-]{36}$/);
+};
 
 describe('#45: meetregels door IfcX', () => {
   it('export → import geeft dezelfde regels, volgorde en hoeveelheid', () => {
     const { schedule, items } = budget();
     const res = importIfcx(generateIfcxJson(schedule, items));
     const post = byCode(res.items, '01.01');
-    expect(post.measurementLines).toEqual(LINES);
+    expect(withoutIds(post.measurementLines)).toEqual(withoutIds(LINES));
+    freshIds(post.measurementLines);
     expect(post.measurementLinesCollapsed).toBe(true);
     expect(post.quantity).toBe(byCode(items, '01.01').quantity);
     expect(quantityMatchesLines(post)).toBe(true);
@@ -58,6 +66,31 @@ describe('#45: meetregels door IfcX', () => {
     const lines = post.attributes['ifcx::ocs::measurementLines'];
     expect(lines.map((l: { value: number }) => l.value)).toEqual([27.3, -2.52, 24.78, 15, 0.848, 39.78 + 0.848, 0, 0.0000001].map((v) => expect.closeTo(v, 9)));
     expect(post.attributes['bsi::ifc::prop::Quantity'].value).toBe(measurementSum(LINES));
+    // Lege vakken en id's staan niet in het bestand.
+    expect(lines[2]).toEqual({ description: 'Subtotaal', subtotal: 'partial', value: expect.closeTo(24.78, 9) });
+    expect(lines.some((l: object) => 'id' in l)).toBe(false);
+  });
+
+  it('beschrijft de meetregel-attributen in de schemas-sectie', () => {
+    const { schedule, items } = budget();
+    const doc = JSON.parse(generateIfcxJson(schedule, items));
+    const schema = doc.schemas['ifcx::ocs::measurementLines'].value;
+    expect(schema.dataType).toBe('Array');
+    const fields = schema.arrayRestrictions.value.objectRestrictions.values;
+    expect(Object.keys(fields).sort()).toEqual(['count', 'description', 'expression', 'formulas', 'height', 'length', 'subtotal', 'value', 'width']);
+    expect(doc.schemas['ifcx::ocs::measurementLinesCollapsed'].value.dataType).toBe('Boolean');
+    // Elk attribuut van elke regel past in het schema.
+    const post = doc.data[0].children.CostSchedules.children['01'].children['01.01'];
+    for (const line of post.attributes['ifcx::ocs::measurementLines']) {
+      for (const [key, value] of Object.entries(line)) {
+        const type = fields[key].dataType;
+        if (type === 'Real') expect(typeof value).toBe('number');
+        if (type === 'String') expect(typeof value).toBe('string');
+        if (type === 'Enum') expect(fields[key].enumRestrictions.options).toContain(value);
+      }
+    }
+    const plain = items.map((i) => ({ ...i, measurementLines: undefined }));
+    expect(JSON.parse(generateIfcxJson(schedule, plain)).schemas).toEqual({});
   });
 
   it('een post zonder meetregels blijft zoals hij was', () => {
@@ -90,9 +123,11 @@ describe('#45: meetregels door IFC STEP', () => {
     expect(ifc).toContain("'OCS_MeasurementLines'");
     expect(ifc).toMatch(/IFCCOMPLEXPROPERTY\('Line 1',\$,'MeasurementLine',\(#\d+(,#\d+)*\)\)/);
     expect(ifc).toContain('IFCREAL(1.E-7)');
+    expect(ifc).not.toContain("'Id'");
     const res = parseIfcCostFile(ifc);
     const post = byCode(res.items, '01.01');
-    expect(post.measurementLines).toEqual(LINES);
+    expect(withoutIds(post.measurementLines)).toEqual(withoutIds(LINES));
+    freshIds(post.measurementLines);
     expect(post.measurementLinesCollapsed).toBe(true);
     expect(post.quantity).toBeCloseTo(measurementSum(LINES), 9);
     expect(quantityMatchesLines(post)).toBe(true);
@@ -104,8 +139,29 @@ describe('#45: meetregels door IFC STEP', () => {
     const post = byCode(items, '01.01');
     post.measurementLines = many; post.quantity = measurementSum(many); post.measurementLinesCollapsed = undefined;
     const back = byCode(parseIfcCostFile(generateIfcCostFile(schedule, items)).items, '01.01');
-    expect(back.measurementLines).toEqual(many);
+    expect(withoutIds(back.measurementLines)).toEqual(withoutIds(many));
     expect(back.measurementLinesCollapsed).toBeUndefined();
+  });
+
+  it('volgorde komt uit het nummer, niet uit de plek in het bestand; dubbele of losse namen gaan niet verloren', () => {
+    const { schedule, items } = budget();
+    const three = ['A', 'B', 'C'].map((d, i) => ({ id: d, description: d, count: i + 1, length: null, width: null, height: null }));
+    const post = byCode(items, '01.01');
+    post.measurementLines = three; post.quantity = measurementSum(three);
+    let ifc = generateIfcCostFile(schedule, items);
+    // Draai de leden van de set om, zoals een ander programma mag doen (IFC: SET zonder volgorde).
+    ifc = ifc.replace(/(IFCPROPERTYSET\('[^']*',#\d+,'OCS_MeasurementLines','[^']*',\()([^)]*)\)/, (_m, head: string, refs: string) => `${head}${refs.split(',').reverse().join(',')})`);
+    const descriptions = (text: string) => byCode(parseIfcCostFile(text).items, '01.01').measurementLines?.map((l) => l.description);
+    expect(descriptions(ifc)).toEqual(['A', 'B', 'C']);
+    // Twee keer 'Line 2': beide blijven, in hun volgorde in het bestand.
+    const doubled = generateIfcCostFile(schedule, items).replace("IFCCOMPLEXPROPERTY('Line 3'", "IFCCOMPLEXPROPERTY('Line 2'");
+    expect(descriptions(doubled)).toEqual(['A', 'B', 'C']);
+    // Een regel met een andere naam (wel UsageName 'MeasurementLine') komt achteraan.
+    const loose = ifc.replace("IFCCOMPLEXPROPERTY('Line 1'", "IFCCOMPLEXPROPERTY('Eerste'");
+    expect(descriptions(loose)).toEqual(['B', 'C', 'A']);
+    // Een andere samengestelde eigenschap in dezelfde set is geen meetregel.
+    const foreign = ifc.replace("IFCCOMPLEXPROPERTY('Line 1',$,'MeasurementLine'", "IFCCOMPLEXPROPERTY('Iets',$,'Anders'");
+    expect(descriptions(foreign)).toEqual(['B', 'C']);
   });
 
   it('een post zonder meetregels krijgt geen set en komt terug zonder regels', () => {
@@ -119,7 +175,7 @@ describe('#45: meetregels door IFC STEP', () => {
 });
 
 describe('#45: inlezen van meetregels', () => {
-  it('dubbele of ontbrekende id\'s worden nieuw, ongeldige velden vallen weg', () => {
+  it('id\'s worden altijd nieuw gemaakt, ongeldige velden vallen weg', () => {
     const lines = importMeasurementLines([
       { id: 'a', description: 'een', count: 2, length: 'x', formulas: { count: '=1+1', foo: '=3', width: 5 }, subtotal: 'nope', expression: '  ' },
       { id: 'a', count: Infinity },
@@ -127,10 +183,11 @@ describe('#45: inlezen van meetregels', () => {
       null, 'tekst', [1],
     ])!;
     expect(lines).toHaveLength(3);
-    expect(lines[0]).toEqual({ id: 'a', description: 'een', count: 2, length: null, width: null, height: null, formulas: { count: '=1+1' } });
-    expect(lines[1].id).not.toBe('a');
+    expect(withoutIds([lines[0]])).toEqual([{ description: 'een', count: 2, length: null, width: null, height: null, formulas: { count: '=1+1' } }]);
     expect(lines[1].count).toBeNull();
-    expect(lines[2].id).toBeTruthy();
+    freshIds(lines);
+    // Een id uit het bestand met tekens die een CSS-selector breken, komt niet binnen.
+    expect(importMeasurementLines([{ id: '"]x[', description: 'd' }])![0].id).not.toContain('"');
     expect(importMeasurementLines([])).toBeUndefined();
     expect(importMeasurementLines({})).toBeUndefined();
   });
