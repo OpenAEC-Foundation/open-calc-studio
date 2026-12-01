@@ -29,7 +29,9 @@
 .exec-toolbar-field { display: grid; gap: 2px; min-width: 0; }
 .exec-toolbar-field > span { font-size: var(--oa-size-label); color: var(--oa-text-secondary); }
 .exec-toolbar-description { flex: 1 1 200px; max-width: 360px; }
-.exec-term-select { min-width: 180px; max-width: 320px; }
+.exec-term-select { min-width: 180px; max-width: 320px; text-overflow: ellipsis; }
+/* The shared focus rule resets the padding, which let the text run under the arrow. */
+select.oa-field.exec-term-select:focus { padding-right: 23px; }
 .exec-toolbar-spacer { flex: 1; }
 
 /* Figures of the chosen term: one strip, hairlines between the cells. */
