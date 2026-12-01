@@ -98,6 +98,8 @@ select.oa-field.exec-term-select:focus { padding-right: 23px; }
 }
 .exec-chapter td { font-weight: var(--oa-weight-semibold); }
 .exec-table td.exec-input { width: 104px; padding: 0 4px; }
+/* The unit or currency sign in an empty field tells what goes in it. */
+.oa-field.exec-quantity::placeholder { color: var(--oa-text-disabled); }
 .oa-field.exec-quantity { width: 100%; min-width: 84px; }
 .oa-field.exec-quantity:not(:hover):not(:focus) { border-color: var(--oa-border); }
 .exec-over { color: var(--oa-warning); font-weight: var(--oa-weight-semibold); }

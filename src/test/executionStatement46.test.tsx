@@ -206,6 +206,24 @@ describe('execution view', () => {
     expect(fields('toDate')[0].value).toBe('65');
   });
 
+  it('an amount typed for this term is stored as the quantity it buys', async () => {
+    await act(async () => button('Nieuwe termijn').click());
+    const amounts = () => [...node.querySelectorAll<HTMLInputElement>('input[data-column="amount"]')];
+    // Post a: 100 m² at 50 per m², so 1000 is 20 m².
+    await type(amounts()[0], '1000');
+    expect(execution().terms[0].quantities).toEqual({ a: 20 });
+    expect(fields('term')[0].value).toBe('20');
+    expect(amounts()[0].value).toBe('1000');
+    // Leaving the amount as it is stores nothing new.
+    const steps = s().undoStack.length;
+    await type(amounts()[0], '1000');
+    expect(s().undoStack.length).toBe(steps);
+    // An empty field shows what goes in it: the unit, or the currency sign.
+    expect(fields('term')[1].placeholder).toBe('m²');
+    expect(amounts()[1].placeholder).toBe('€');
+    expect([...node.querySelectorAll('.exec-groups th')].map(th => th.textContent)).toEqual(['', 'Begroot', 'Uitgevoerd · Hoeveelheid', 'Uitgevoerd · Bedrag']);
+  });
+
   it('unreadable input keeps the old value; clearing the field removes the quantity', async () => {
     await act(async () => button('Nieuwe termijn').click());
     await type(fields('term')[0], '40');

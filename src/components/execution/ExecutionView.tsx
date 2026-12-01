@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
 import { useMoney } from '@/hooks/useMoney';
 import { useVariantItems } from '@/hooks/useVariantItems';
-import { formatDecimals, formatNumberForEdit, parseLocaleNumber } from '@/utils/formatting';
+import { currencyDigits, currencySymbol, formatDecimals, formatNumberForEdit, parseLocaleNumber } from '@/utils/formatting';
 import { getStaartBreakdown } from '@/services/calculation/calculator';
 import { effectiveContractSum } from '@/services/contract/contractInfo';
 import {
@@ -42,20 +42,26 @@ const tidy = (value: number) => Math.round(value * 1e6) / 1e6;
 
 type QuantityColumn = 'term' | 'toDate';
 
-/** Quantity field: commits on blur or Enter; Enter and the arrow keys move to the row below or above. */
-const QuantityField: React.FC<{
+/**
+ * Entry field for a quantity or an amount: commits on blur or Enter; Enter and
+ * the arrow keys move to the row below or above. `budget` is what a typed
+ * percentage is taken of.
+ */
+const EntryField: React.FC<{
   value: number;
-  budgetQuantity: number;
-  column: QuantityColumn;
+  budget: number;
+  column: QuantityColumn | 'amount';
   label: string;
-  onCommit: (quantity: number) => void;
-}> = ({ value, budgetQuantity, column, label, onCommit }) => {
+  placeholder?: string;
+  disabled?: boolean;
+  onCommit: (value: number) => void;
+}> = ({ value, budget, column, label, placeholder, disabled, onCommit }) => {
   const [text, setText] = useState(() => formatNumberForEdit(value));
   // Follow changes from elsewhere: the other column, undo, another term.
   useEffect(() => { setText(formatNumberForEdit(value)); }, [value]);
   const commit = () => {
     if (!text.trim()) { if (value !== 0) onCommit(0); return; }
-    const typed = parseExecutedInput(text, budgetQuantity, parseLocaleNumber);
+    const typed = parseExecutedInput(text, budget, parseLocaleNumber);
     if (typed === null) { setText(formatNumberForEdit(value)); return; }
     const quantity = tidy(typed);
     setText(formatNumberForEdit(quantity));
@@ -74,6 +80,8 @@ const QuantityField: React.FC<{
       inputMode="decimal"
       data-column={column}
       aria-label={label}
+      placeholder={placeholder}
+      disabled={disabled}
       value={text}
       onChange={(e) => setText(e.target.value)}
       onFocus={(e) => e.target.select()}
@@ -87,7 +95,7 @@ const QuantityField: React.FC<{
   );
 };
 
-interface RowLabels { thisTerm: string; toDate: string; overrun: string }
+interface RowLabels { thisTerm: string; toDate: string; amount: string; overrun: string; symbol: string; digits: number }
 
 const PostRow = React.memo(function PostRow({ row, money, labels, onQuantity }: {
   row: ExecutionPostRow;
@@ -98,6 +106,9 @@ const PostRow = React.memo(function PostRow({ row, money, labels, onQuantity }: 
   const share = progressOf(row);
   // More than budgeted (or anything at all on a post without a budgeted quantity).
   const over = row.budgetQuantity !== 0 ? row.toDate / row.budgetQuantity > 1 + 1e-9 : row.toDate !== 0;
+  // The amount of this term as you would type it: rounded to the currency.
+  const scale = 10 ** labels.digits;
+  const termAmount = Math.round(row.termAmount * scale) / scale;
   return (
     <tr>
       <td className="exec-code">{row.code}</td>
@@ -108,13 +119,18 @@ const PostRow = React.memo(function PostRow({ row, money, labels, onQuantity }: 
       <td className="oa-number exec-group-end">{money(row.budgetAmount)}</td>
       <td className="oa-number">{quantityText(row.previous)}</td>
       <td className="exec-input">
-        <QuantityField value={row.term} budgetQuantity={row.budgetQuantity} column="term" label={`${labels.thisTerm}: ${row.description}`} onCommit={(q) => onQuantity(row.id, 'term', q)} />
+        <EntryField value={row.term} budget={row.budgetQuantity} column="term" placeholder={row.unit} label={`${labels.thisTerm}: ${row.description}`} onCommit={(q) => onQuantity(row.id, 'term', q)} />
+      </td>
+      <td className="exec-input exec-group-end">
+        <EntryField value={tidy(row.toDate)} budget={row.budgetQuantity} column="toDate" placeholder={row.unit} label={`${labels.toDate}: ${row.description}`} onCommit={(q) => onQuantity(row.id, 'toDate', q)} />
       </td>
       <td className="exec-input">
-        <QuantityField value={tidy(row.toDate)} budgetQuantity={row.budgetQuantity} column="toDate" label={`${labels.toDate}: ${row.description}`} onCommit={(q) => onQuantity(row.id, 'toDate', q)} />
+        {/* An amount is stored as the quantity it buys; without a price there is nothing to convert. */}
+        <EntryField value={termAmount} budget={row.budgetAmount} column="amount" placeholder={labels.symbol} disabled={row.unitPrice === 0}
+          label={`${labels.amount}: ${row.description}`} onCommit={(amount) => onQuantity(row.id, 'term', amount / row.unitPrice)} />
       </td>
-      <td className={`oa-number${over ? ' exec-over' : ''}`} title={over ? labels.overrun : undefined}>{percentText(share)}</td>
       <td className="oa-number">{money(row.toDateAmount)}</td>
+      <td className={`oa-number${over ? ' exec-over' : ''}`} title={over ? labels.overrun : undefined}>{percentText(share)}</td>
     </tr>
   );
 // The statement is rebuilt after every entry; only the rows whose figures changed redraw.
@@ -127,9 +143,10 @@ const SumRow: React.FC<{ row: ExecutionAmounts & { code?: string; description: s
     <td className="exec-code">{row.code}</td>
     <td className="exec-description" style={{ paddingInlineStart: 8 + (row.depth ?? 0) * 12 }} colSpan={4}>{row.description}</td>
     <td className="oa-number exec-group-end">{money(row.budgetAmount)}</td>
-    <td colSpan={3} />
-    <td className="oa-number">{percentText(row.budgetAmount !== 0 ? row.toDateAmount / row.budgetAmount : null)}</td>
+    <td colSpan={3} className="exec-group-end" />
+    <td className="oa-number exec-sum-term">{money(row.termAmount)}</td>
     <td className="oa-number">{money(row.toDateAmount)}</td>
+    <td className="oa-number">{percentText(row.budgetAmount !== 0 ? row.toDateAmount / row.budgetAmount : null)}</td>
   </tr>
 );
 
@@ -185,9 +202,16 @@ export const ExecutionView: React.FC = () => {
     if (term && description !== term.description) commitExecution(updateTerm(storedExecution(), term.id, { description }));
   };
 
+  // Two groups of columns, so a quantity (in the unit of the post) is never mistaken for an amount.
+  const quantityGroup = `${t('execution.executed')} · ${tr('columns.quantity')}`;
+  const amountGroup = `${t('execution.executed')} · ${tr('columns.amount')}`;
   const labels = useMemo<RowLabels>(
-    () => ({ thisTerm: t('execution.thisTerm'), toDate: t('execution.toDate'), overrun: t('execution.overrun') }),
-    [t],
+    () => ({
+      thisTerm: `${quantityGroup}, ${t('execution.thisTerm')}`, toDate: `${quantityGroup}, ${t('execution.toDate')}`,
+      amount: `${amountGroup}, ${t('execution.thisTerm')}`, overrun: t('execution.overrun'),
+      symbol: currencySymbol(schedule.currency), digits: currencyDigits(schedule.currency),
+    }),
+    [t, quantityGroup, amountGroup, schedule.currency],
   );
   const termLabel = (number: number, text: string) => `${t('execution.term', { number })}${text.trim() ? ` · ${text.trim()}` : ''}`;
   const posts = statement.rows.some(row => row.kind === 'post');
@@ -240,7 +264,8 @@ export const ExecutionView: React.FC = () => {
               <tr className="exec-groups">
                 <th colSpan={2} />
                 <th colSpan={4} className="exec-group-end">{t('execution.budgeted')}</th>
-                <th colSpan={5}>{t('execution.executed')}</th>
+                <th colSpan={3} className="exec-group-end">{quantityGroup}</th>
+                <th colSpan={3}>{amountGroup}</th>
               </tr>
               <tr>
                 <th>{tr('columns.code')}</th>
@@ -251,9 +276,10 @@ export const ExecutionView: React.FC = () => {
                 <th className="oa-number exec-group-end">{tr('columns.amount')}</th>
                 <th className="oa-number">{t('execution.previous')}</th>
                 <th className="oa-number">{t('execution.thisTerm')}</th>
+                <th className="oa-number exec-group-end">{t('execution.toDate')}</th>
+                <th className="oa-number">{t('execution.thisTerm')}</th>
                 <th className="oa-number">{t('execution.toDate')}</th>
                 <th className="oa-number">{t('execution.progress')}</th>
-                <th className="oa-number">{tr('columns.amount')}</th>
               </tr>
             </thead>
             <tbody>
