@@ -439,6 +439,25 @@
     "retention": "Retenció per certificació (%)",
     "advance": "Bestreta sense IVA ({{symbol}})"
   },
+  "execution": {
+    "intro": "Registreu per certificació les quantitats executades, al costat del pressupost. El pressupost en si no canvia.",
+    "addTerm": "Nova certificació",
+    "term": "Certificació {{number}}",
+    "removeTerm": "Elimina la certificació",
+    "removeTermConfirm": "Voleu eliminar la certificació {{number}}? Es perdran les quantitats d'aquesta certificació.",
+    "surveyDate": "Data de l'amidament",
+    "budgeted": "Pressupostat",
+    "executed": "Executat",
+    "previous": "Certificacions anteriors",
+    "thisTerm": "Aquesta certificació",
+    "toDate": "Total a origen",
+    "progress": "Avanç",
+    "valueOfWork": "Valor de l'obra executada",
+    "valueOfWorkHelp": "La part executada de l'import del contracte de {{amount}}",
+    "hint": "Escriviu una quantitat o un percentatge de la quantitat pressupostada, per exemple 50%. Els imports de la taula són costos directes, sense recàrrecs.",
+    "overrun": "Més executat que pressupostat",
+    "noPosts": "Aquest pressupost encara no té partides."
+  },
   "reportLogo": {
     "title": "Logotip de l'informe",
     "standard": "Estàndard",
@@ -1111,6 +1130,7 @@
       "wizard": "Pressupost guiat",
       "hours": "Hores i recàrrecs",
       "report": "Informes",
+      "execution": "Execució",
       "model": "3D i amidaments",
       "pdf": "PDF i amidaments",
       "sheets": "Fulls de càlcul",

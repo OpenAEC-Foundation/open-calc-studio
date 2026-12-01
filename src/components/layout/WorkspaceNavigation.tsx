@@ -15,6 +15,7 @@ export const WORKSPACE_VIEWS: readonly { tab: ContentTab; key: string; label: st
   { tab: 'wizard', key: 'wizard', label: 'Guided estimate', path: 'M4 6h16M4 12h16M4 18h16M8 3v6M16 9v6M10 15v6', group: 'estimate' },
   { tab: 'urenstaart', key: 'hours', label: 'Hours & markups', path: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2', group: 'estimate' },
   { tab: 'rapport', key: 'report', label: 'Reports', path: 'M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h8', group: 'estimate' },
+  { tab: 'uitvoering', key: 'execution', label: 'Execution', path: 'M4 20V10M10 20V4M16 20v-8M3 20h18M20 20v-5', group: 'estimate' },
   { tab: 'viewer3d', key: 'model', label: '3D & quantities', path: 'm12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10', group: 'sources' },
   { tab: 'pdf', key: 'pdf', label: 'PDF & measurements', path: 'M4 3h11l5 5v13H4zM14 3v6h6M7 14h10M7 14v3M12 14v2M17 14v3', group: 'sources' },
   { tab: 'spreadsheet', key: 'sheets', label: 'Spreadsheets', path: 'M3 4h18v16H3zM3 9h18M3 14h18M9 4v16M15 9v11', group: 'sources' },

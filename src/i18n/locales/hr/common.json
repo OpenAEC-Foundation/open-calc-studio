@@ -439,6 +439,25 @@
     "retention": "Zadržano po situaciji (%)",
     "advance": "Predujam bez PDV-a ({{symbol}})"
   },
+  "execution": {
+    "intro": "Bilježite po situaciji izvedene količine, uz troškovnik. Sam troškovnik se ne mijenja.",
+    "addTerm": "Nova situacija",
+    "term": "Situacija {{number}}",
+    "removeTerm": "Obriši situaciju",
+    "removeTermConfirm": "Obrisati situaciju {{number}}? Količine ove situacije bit će izgubljene.",
+    "surveyDate": "Datum izmjere",
+    "budgeted": "Po troškovniku",
+    "executed": "Izvedeno",
+    "previous": "Prethodne situacije",
+    "thisTerm": "Ova situacija",
+    "toDate": "Ukupno do ove situacije",
+    "progress": "Gotovo",
+    "valueOfWork": "Vrijednost izvedenih radova",
+    "valueOfWorkHelp": "Izvedeni dio ugovorene cijene od {{amount}}",
+    "hint": "Upišite količinu ili postotak količine iz troškovnika, na primjer 50%. Iznosi u tablici su izravni troškovi, bez dodataka.",
+    "overrun": "Izvedeno više nego po troškovniku",
+    "noPosts": "Ovaj troškovnik još nema stavke."
+  },
   "reportLogo": {
     "title": "Logotip izvještaja",
     "standard": "Standardni",
@@ -1112,6 +1131,7 @@
       "wizard": "Vođeni troškovnik",
       "hours": "Sati i dodaci",
       "report": "Izvještaji",
+      "execution": "Izvođenje",
       "model": "3D i količine",
       "pdf": "PDF i mjerenja",
       "sheets": "Proračunske tablice",

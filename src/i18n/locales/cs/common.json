@@ -441,6 +441,25 @@
     "retention": "Zádržné z každé fakturace (%)",
     "advance": "Záloha bez DPH ({{symbol}})"
   },
+  "execution": {
+    "intro": "Zaznamenejte pro každou fakturaci provedená množství vedle rozpočtu. Samotný rozpočet se nemění.",
+    "addTerm": "Nová fakturace",
+    "term": "Fakturace {{number}}",
+    "removeTerm": "Smazat fakturaci",
+    "removeTermConfirm": "Smazat fakturaci {{number}}? Množství této fakturace budou ztracena.",
+    "surveyDate": "Datum zaměření",
+    "budgeted": "Rozpočet",
+    "executed": "Provedeno",
+    "previous": "Předchozí fakturace",
+    "thisTerm": "Tato fakturace",
+    "toDate": "Celkem do této fakturace",
+    "progress": "Hotovo",
+    "valueOfWork": "Hodnota provedených prací",
+    "valueOfWorkHelp": "Provedená část smluvní ceny {{amount}}",
+    "hint": "Zadejte množství nebo procento rozpočtovaného množství, například 50%. Částky v tabulce jsou přímé náklady, bez přirážek.",
+    "overrun": "Provedeno více než v rozpočtu",
+    "noPosts": "Tento rozpočet zatím nemá žádné položky."
+  },
   "reportLogo": {
     "title": "Logo v sestavě",
     "standard": "Standardní",
@@ -1115,6 +1134,7 @@
       "wizard": "Rozpočet s průvodcem",
       "hours": "Hodiny a přirážky",
       "report": "Sestavy",
+      "execution": "Realizace",
       "model": "3D a množství",
       "pdf": "PDF a měření",
       "sheets": "Tabulky",

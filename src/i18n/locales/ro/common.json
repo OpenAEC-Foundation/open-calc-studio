@@ -440,6 +440,25 @@
     "retention": "Reținere pe situație de plată (%)",
     "advance": "Avans fără TVA ({{symbol}})"
   },
+  "execution": {
+    "intro": "Înregistrați pe fiecare situație de plată cantitățile executate, alături de deviz. Devizul în sine nu se schimbă.",
+    "addTerm": "Situație nouă",
+    "term": "Situația {{number}}",
+    "removeTerm": "Șterge situația",
+    "removeTermConfirm": "Ștergeți situația {{number}}? Cantitățile acestei situații se vor pierde.",
+    "surveyDate": "Data măsurătorii",
+    "budgeted": "Deviz",
+    "executed": "Executat",
+    "previous": "Situații anterioare",
+    "thisTerm": "Această situație",
+    "toDate": "Total până la această situație",
+    "progress": "Realizat",
+    "valueOfWork": "Valoarea lucrărilor executate",
+    "valueOfWorkHelp": "Partea executată din valoarea contractului de {{amount}}",
+    "hint": "Introduceți o cantitate sau un procent din cantitatea din deviz, de exemplu 50%. Sumele din tabel sunt costuri directe, fără adaosuri.",
+    "overrun": "Executat mai mult decât în deviz",
+    "noPosts": "Acest deviz nu are încă articole."
+  },
   "reportLogo": {
     "title": "Logo raport",
     "standard": "Standard",
@@ -1113,6 +1132,7 @@
       "wizard": "Deviz ghidat",
       "hours": "Ore și adaosuri",
       "report": "Rapoarte",
+      "execution": "Execuție",
       "model": "3D și cantități",
       "pdf": "PDF și măsurători",
       "sheets": "Foi de calcul",

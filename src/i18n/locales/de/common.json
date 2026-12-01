@@ -439,6 +439,25 @@
     "retention": "Sicherheitseinbehalt je Abschlag (%)",
     "advance": "Vorauszahlung netto ({{symbol}})"
   },
+  "execution": {
+    "intro": "Halten Sie je Abschlag fest, welche Mengen ausgeführt wurden, neben der Kalkulation. Die Kalkulation selbst ändert sich nicht.",
+    "addTerm": "Neuer Abschlag",
+    "term": "Abschlag {{number}}",
+    "removeTerm": "Abschlag löschen",
+    "removeTermConfirm": "Abschlag {{number}} löschen? Die Mengen dieses Abschlags gehen verloren.",
+    "surveyDate": "Aufmaßdatum",
+    "budgeted": "Kalkuliert",
+    "executed": "Ausgeführt",
+    "previous": "Frühere Abschläge",
+    "thisTerm": "Dieser Abschlag",
+    "toDate": "Gesamt bis zu diesem Abschlag",
+    "progress": "Fertig",
+    "valueOfWork": "Wert der Leistung",
+    "valueOfWorkHelp": "Der ausgeführte Anteil der Auftragssumme von {{amount}}",
+    "hint": "Geben Sie eine Menge oder einen Prozentsatz der kalkulierten Menge ein, zum Beispiel 50%. Die Beträge in der Tabelle sind Einzelkosten, ohne Zuschläge.",
+    "overrun": "Mehr ausgeführt als kalkuliert",
+    "noPosts": "Diese Kalkulation hat noch keine Positionen."
+  },
   "reportLogo": {
     "title": "Berichtslogo",
     "standard": "Standard",
@@ -758,6 +777,7 @@
       "wizard": "Geführte Kalkulation",
       "hours": "Stunden & Zuschläge",
       "report": "Berichte",
+      "execution": "Ausführung",
       "model": "3D & Mengen",
       "pdf": "PDF & Aufmaß",
       "sheets": "Tabellen",

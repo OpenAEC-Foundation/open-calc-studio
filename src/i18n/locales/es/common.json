@@ -439,6 +439,25 @@
     "retention": "Retención por certificación (%)",
     "advance": "Anticipo sin IVA ({{symbol}})"
   },
+  "execution": {
+    "intro": "Registre por certificación las cantidades ejecutadas, junto al presupuesto. El presupuesto en sí no cambia.",
+    "addTerm": "Nueva certificación",
+    "term": "Certificación {{number}}",
+    "removeTerm": "Eliminar certificación",
+    "removeTermConfirm": "¿Eliminar la certificación {{number}}? Se perderán las cantidades de esta certificación.",
+    "surveyDate": "Fecha de medición",
+    "budgeted": "Presupuestado",
+    "executed": "Ejecutado",
+    "previous": "Certificaciones anteriores",
+    "thisTerm": "Esta certificación",
+    "toDate": "Total a origen",
+    "progress": "Avance",
+    "valueOfWork": "Valor de la obra ejecutada",
+    "valueOfWorkHelp": "La parte ejecutada del importe del contrato de {{amount}}",
+    "hint": "Escriba una cantidad o un porcentaje de la cantidad presupuestada, por ejemplo 50%. Los importes de la tabla son costes directos, sin recargos.",
+    "overrun": "Más ejecutado que presupuestado",
+    "noPosts": "Este presupuesto aún no tiene partidas."
+  },
   "reportLogo": {
     "title": "Logotipo del informe",
     "standard": "Estándar",
@@ -1031,6 +1050,7 @@
       "wizard": "Presupuesto guiado",
       "hours": "Horas e indirectos",
       "report": "Informes",
+      "execution": "Ejecución",
       "model": "3D y mediciones",
       "pdf": "PDF y mediciones",
       "sheets": "Hojas de cálculo",

@@ -441,6 +441,25 @@
     "retention": "Kaucja zatrzymana na płatność (%)",
     "advance": "Zaliczka netto ({{symbol}})"
   },
+  "execution": {
+    "intro": "Zapisuj dla każdego etapu wykonane ilości, obok kosztorysu. Sam kosztorys się nie zmienia.",
+    "addTerm": "Nowy etap",
+    "term": "Etap {{number}}",
+    "removeTerm": "Usuń etap",
+    "removeTermConfirm": "Usunąć etap {{number}}? Ilości z tego etapu zostaną utracone.",
+    "surveyDate": "Data obmiaru",
+    "budgeted": "Kosztorys",
+    "executed": "Wykonano",
+    "previous": "Poprzednie etapy",
+    "thisTerm": "Ten etap",
+    "toDate": "Razem do tego etapu",
+    "progress": "Zaawansowanie",
+    "valueOfWork": "Wartość wykonanych robót",
+    "valueOfWorkHelp": "Wykonana część wynagrodzenia umownego {{amount}}",
+    "hint": "Wpisz ilość lub procent ilości kosztorysowej, na przykład 50%. Kwoty w tabeli to koszty bezpośrednie, bez narzutów.",
+    "overrun": "Wykonano więcej niż w kosztorysie",
+    "noPosts": "Ten kosztorys nie ma jeszcze pozycji."
+  },
   "reportLogo": {
     "title": "Logo w raporcie",
     "standard": "Standardowe",
@@ -1115,6 +1134,7 @@
       "wizard": "Kosztorys krok po kroku",
       "hours": "Godziny i narzuty",
       "report": "Raporty",
+      "execution": "Realizacja",
       "model": "3D i ilości",
       "pdf": "PDF i pomiary",
       "sheets": "Arkusze kalkulacyjne",

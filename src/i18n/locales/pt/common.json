@@ -439,6 +439,25 @@
     "retention": "Retenção por auto (%)",
     "advance": "Adiantamento sem IVA ({{symbol}})"
   },
+  "execution": {
+    "intro": "Registe por auto as quantidades executadas, ao lado do orçamento. O orçamento em si não muda.",
+    "addTerm": "Novo auto",
+    "term": "Auto {{number}}",
+    "removeTerm": "Eliminar auto",
+    "removeTermConfirm": "Eliminar o auto {{number}}? As quantidades deste auto serão perdidas.",
+    "surveyDate": "Data da medição",
+    "budgeted": "Orçamentado",
+    "executed": "Executado",
+    "previous": "Autos anteriores",
+    "thisTerm": "Este auto",
+    "toDate": "Total acumulado",
+    "progress": "Concluído",
+    "valueOfWork": "Valor dos trabalhos",
+    "valueOfWorkHelp": "A parte executada do valor da empreitada de {{amount}}",
+    "hint": "Escreva uma quantidade ou uma percentagem da quantidade orçamentada, por exemplo 50%. Os valores da tabela são custos diretos, sem acréscimos.",
+    "overrun": "Mais executado do que orçamentado",
+    "noPosts": "Este orçamento ainda não tem artigos."
+  },
   "reportLogo": {
     "title": "Logótipo do relatório",
     "standard": "Padrão",
@@ -1111,6 +1130,7 @@
       "wizard": "Orçamento guiado",
       "hours": "Horas e majorações",
       "report": "Relatórios",
+      "execution": "Execução",
       "model": "3D e quantidades",
       "pdf": "PDF e medições",
       "sheets": "Folhas de cálculo",

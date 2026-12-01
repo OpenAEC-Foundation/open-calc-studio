@@ -439,6 +439,25 @@
     "retention": "Kiasi kinachozuiliwa kwa kila hati (%)",
     "advance": "Malipo ya awali bila VAT ({{symbol}})"
   },
+  "execution": {
+    "intro": "Rekodi kwa kila awamu kiasi kilichotekelezwa, kando ya makadirio. Makadirio yenyewe hayabadiliki.",
+    "addTerm": "Awamu mpya",
+    "term": "Awamu {{number}}",
+    "removeTerm": "Futa awamu",
+    "removeTermConfirm": "Futa awamu {{number}}? Kiasi cha awamu hii kitapotea.",
+    "surveyDate": "Tarehe ya upimaji",
+    "budgeted": "Makadirio",
+    "executed": "Kilichotekelezwa",
+    "previous": "Awamu zilizopita",
+    "thisTerm": "Awamu hii",
+    "toDate": "Jumla hadi awamu hii",
+    "progress": "Maendeleo",
+    "valueOfWork": "Thamani ya kazi iliyofanyika",
+    "valueOfWorkHelp": "Sehemu iliyotekelezwa ya bei ya mkataba ya {{amount}}",
+    "hint": "Andika kiasi au asilimia ya kiasi kilichokadiriwa, kwa mfano 50%. Kiasi kwenye jedwali ni gharama za moja kwa moja, bila nyongeza.",
+    "overrun": "Kimetekelezwa zaidi ya makadirio",
+    "noPosts": "Makadirio haya bado hayana vipengele."
+  },
   "reportLogo": {
     "title": "Nembo ya ripoti",
     "standard": "Ya kawaida",
@@ -1111,6 +1130,7 @@
       "wizard": "Makadirio yanayoongozwa",
       "hours": "Saa na nyongeza",
       "report": "Ripoti",
+      "execution": "Utekelezaji",
       "model": "3D na viasi",
       "pdf": "PDF na vipimo",
       "sheets": "Lahajedwali",

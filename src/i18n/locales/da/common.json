@@ -439,6 +439,25 @@
     "retention": "Tilbageholdelse pr. acontoopgørelse (%)",
     "advance": "Forskud ekskl. moms ({{symbol}})"
   },
+  "execution": {
+    "intro": "Registrér pr. rate, hvilke mængder der er udført, ved siden af overslaget. Selve overslaget ændres ikke.",
+    "addTerm": "Ny rate",
+    "term": "Rate {{number}}",
+    "removeTerm": "Slet rate",
+    "removeTermConfirm": "Slet rate {{number}}? Mængderne i denne rate går tabt.",
+    "surveyDate": "Opmålingsdato",
+    "budgeted": "Kalkuleret",
+    "executed": "Udført",
+    "previous": "Tidligere rater",
+    "thisTerm": "Denne rate",
+    "toDate": "I alt til og med denne rate",
+    "progress": "Færdig",
+    "valueOfWork": "Værdi af udført arbejde",
+    "valueOfWorkHelp": "Den udførte andel af entreprisesummen på {{amount}}",
+    "hint": "Skriv en mængde eller en procentdel af den kalkulerede mængde, for eksempel 50%. Beløbene i tabellen er direkte omkostninger uden tillæg.",
+    "overrun": "Mere udført end kalkuleret",
+    "noPosts": "Dette overslag har endnu ingen poster."
+  },
   "reportLogo": {
     "title": "Rapportlogo",
     "standard": "Standard",
@@ -1111,6 +1130,7 @@
       "wizard": "Trinvis budgettering",
       "hours": "Timer & tillæg",
       "report": "Rapporter",
+      "execution": "Udførelse",
       "model": "3D & mængder",
       "pdf": "PDF & målinger",
       "sheets": "Regneark",

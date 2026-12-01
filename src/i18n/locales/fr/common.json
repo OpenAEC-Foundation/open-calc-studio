@@ -439,6 +439,25 @@
     "retention": "Retenue de garantie par situation (%)",
     "advance": "Avance HT ({{symbol}})"
   },
+  "execution": {
+    "intro": "Enregistrez par situation les quantités exécutées, à côté de l'estimation. L'estimation elle-même ne change pas.",
+    "addTerm": "Nouvelle situation",
+    "term": "Situation {{number}}",
+    "removeTerm": "Supprimer la situation",
+    "removeTermConfirm": "Supprimer la situation {{number}} ? Les quantités de cette situation seront perdues.",
+    "surveyDate": "Date du relevé",
+    "budgeted": "Estimé",
+    "executed": "Exécuté",
+    "previous": "Situations précédentes",
+    "thisTerm": "Cette situation",
+    "toDate": "Cumul à cette situation",
+    "progress": "Avancement",
+    "valueOfWork": "Valeur des travaux",
+    "valueOfWorkHelp": "La part exécutée du montant du marché de {{amount}}",
+    "hint": "Saisissez une quantité ou un pourcentage de la quantité estimée, par exemple 50%. Les montants du tableau sont des coûts directs, sans majorations.",
+    "overrun": "Plus exécuté qu'estimé",
+    "noPosts": "Cette estimation n'a pas encore de postes."
+  },
   "reportLogo": {
     "title": "Logo du rapport",
     "standard": "Standard",
@@ -1111,6 +1130,7 @@
       "wizard": "Devis guidé",
       "hours": "Heures et majorations",
       "report": "Rapports",
+      "execution": "Exécution",
       "model": "3D & quantités",
       "pdf": "PDF & mesures",
       "sheets": "Feuilles de calcul",
