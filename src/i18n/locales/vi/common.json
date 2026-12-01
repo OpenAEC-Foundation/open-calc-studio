@@ -423,6 +423,17 @@
     "currencyShowAll": "Hiển thị tất cả loại tiền tệ",
     "currencyExchangeWarning": "Dự toán này được nhập từ {{format}} bằng {{currency}}. Với tiền tệ khác, không thể xuất ngược lại vào tệp đó nữa."
   },
+  "contract": {
+    "title": "Hợp đồng",
+    "intro": "Cơ sở cho các đợt thanh toán trong quá trình thi công. Số tiền chưa gồm VAT.",
+    "contractor": "Nhà thầu",
+    "contractNumber": "Số hợp đồng",
+    "contractDate": "Ngày ký hợp đồng",
+    "contractSum": "Giá trị hợp đồng chưa gồm VAT ({{symbol}})",
+    "contractSumHelp": "Để trống để dùng tổng dự toán: {{amount}}",
+    "retention": "Giữ lại mỗi đợt thanh toán (%)",
+    "advance": "Tạm ứng chưa gồm VAT ({{symbol}})"
+  },
   "reportLogo": {
     "title": "Logo trong báo cáo",
     "standard": "Chuẩn",

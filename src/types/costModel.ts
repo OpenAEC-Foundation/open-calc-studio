@@ -272,6 +272,8 @@ export interface CostSchedule {
   staartRows?: StagartRow[];          // imported staart breakdown
   projectProperties?: ProjectProperty[];  // building metrics (Bruto inhoud, BVO, etc.)
   projectInfo?: ProjectInfo;               // v2: project metadata for offerte
+  /** Contract for settlement during construction (issue #46). Unset: no contract entered. */
+  contract?: ContractInfo;
   branches?: Branch[];                     // Budget variants (git-like tree)
   branchesEnabled?: boolean;               // Toggle to show Branch column in grid
   activeBranchId?: string;                 // Currently selected branch for filtering
@@ -644,6 +646,26 @@ export interface OfferteImage {
   thumbnail: string;  // base64 encoded
   caption?: string;
   widthMm?: number;
+}
+
+/**
+ * Contract data for settlement during construction (issue #46): the basis for
+ * later payment certificates (retention, advance recovery) and variations.
+ * Amounts are excluding VAT, in the project currency.
+ */
+export interface ContractInfo {
+  /** Contractor carrying out the work. */
+  contractor: string;
+  /** Contract or tender reference. */
+  contractNumber: string;
+  /** Date of the contract award, ISO YYYY-MM-DD. */
+  contractDate?: string;
+  /** Agreed contract sum excl. VAT; null = follow the estimate total. */
+  contractSum: number | null;
+  /** Retention withheld from each payment certificate, in percent (0–100). */
+  retentionPercent: number;
+  /** Advance payment excl. VAT, recovered over the payment certificates; 0 = none. */
+  advancePayment: number;
 }
 
 export interface ProjectInfo {

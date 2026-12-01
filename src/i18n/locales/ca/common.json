@@ -423,6 +423,17 @@
     "currencyShowAll": "Mostra totes les monedes",
     "currencyExchangeWarning": "Aquest pressupost es va importar de {{format}} en {{currency}}. Amb una altra moneda ja no es pot tornar a exportar a aquell fitxer."
   },
+  "contract": {
+    "title": "Contracte",
+    "intro": "Base per a les certificacions durant l'execució. Imports sense IVA.",
+    "contractor": "Contractista",
+    "contractNumber": "Número de contracte",
+    "contractDate": "Data d'adjudicació",
+    "contractSum": "Import del contracte sense IVA ({{symbol}})",
+    "contractSumHelp": "Deixeu-ho buit per seguir el total del pressupost: {{amount}}",
+    "retention": "Retenció per certificació (%)",
+    "advance": "Bestreta sense IVA ({{symbol}})"
+  },
   "reportLogo": {
     "title": "Logotip de l'informe",
     "standard": "Estàndard",

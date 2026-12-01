@@ -4,6 +4,9 @@ import { useAppStore } from '@/state/appStore';
 import { currencySymbol, formatCurrency, formatNumber, formatNumberForEdit, parseLocaleNumber, safeCurrency } from '@/utils/formatting';
 import { currencyOptions } from '@/utils/currencies';
 import { CurrencyPicker } from './CurrencyPicker';
+import { variantCalculatedItems } from '@/services/grid/variantTotals';
+import { ContractSettings } from './ContractSettings';
+import { ProjectDataCard, figuresIcon, projectIcon } from './ProjectDataCard';
 import { getStaartBreakdown } from '@/services/calculation/calculator';
 import { createDefaultProjectProperties } from '@/types/costModel';
 
@@ -79,23 +82,33 @@ export const ProjectInfoSettings: React.FC = () => {
   const removeProjectProperty = useAppStore(s => s.removeProjectProperty);
 
   const projectProperties = schedule.projectProperties ?? createDefaultProjectProperties();
-  const staart = getStaartBreakdown(items);
+  // The chosen variant only, like the grid and the reports (not the sum of all variants).
+  const staart = getStaartBreakdown(variantCalculatedItems(items, schedule));
   const totalExcl = staart.aanneemsomExcl;
   const totalIncl = staart.aanneemsomAfgerond;
 
-  const sectieKader: React.CSSProperties = {
-    border: '1px solid var(--theme-border)',
-    borderRadius: 6,
-    padding: '10px 12px',
-    marginBottom: 12,
-  };
+  const currency = safeCurrency(schedule.currency);
+  const money = (v: number) => `${currencySymbol(currency)} ${formatCurrency(v, currency)}`;
+  const projectSummary = [schedule.projectName, schedule.projectNumber, schedule.client].filter(v => v?.trim()).join(' · ');
+  const figuresSummary = projectProperties.filter(p => p.value != null && p.value > 0).map(p => `${p.name} ${formatNumber(p.value)} ${p.unit}`.trim()).join(' · ');
 
   return (
-    <div style={{ fontSize: 12 }}>
-      <div style={sectieKader}>
+    <div className="project-data">
+      <div className="pd-totals">
+        <div className="pd-total">
+          <span className="pd-total__label">{t('totalExclVat')}</span>
+          <span className="pd-total__amount">{money(totalExcl)}</span>
+        </div>
+        <div className="pd-total">
+          <span className="pd-total__label">{t('totalInclVat')}</span>
+          <span className="pd-total__amount">{money(totalIncl)}</span>
+        </div>
+      </div>
+
+      <ProjectDataCard id="project" icon={projectIcon} title={t('project')} summary={projectSummary} defaultOpen>
         <div style={{ marginBottom: 10 }}>
-          <div className="prop-label">{t('project')}</div>
-          <input className="prop-input" value={schedule.projectName} onChange={(e) => setSchedule({ projectName: e.target.value })} placeholder={t('projectName')} />
+          <label className="prop-label" htmlFor="pd-project-name">{t('projectName')}</label>
+          <input id="pd-project-name" className="prop-input" value={schedule.projectName} onChange={(e) => setSchedule({ projectName: e.target.value })} placeholder={t('projectName')} />
         </div>
         <div style={{ display: 'flex', gap: 10, marginBottom: 10 }}>
           <div style={{ flex: 1 }}>
@@ -122,10 +135,11 @@ export const ProjectInfoSettings: React.FC = () => {
             </div>
           )}
         </div>
-      </div>
+      </ProjectDataCard>
 
-      <div style={sectieKader}>
-        <div className="prop-label" style={{ fontWeight: 600, marginBottom: 6 }}>{t('projectInfo.keyFigures')}</div>
+      <ContractSettings />
+
+      <ProjectDataCard id="figures" icon={figuresIcon} title={t('projectInfo.keyFigures')} summary={figuresSummary} defaultOpen={!!figuresSummary}>
         <table className="project-metrics-table">
           <thead>
             <tr>
@@ -162,7 +176,7 @@ export const ProjectInfoSettings: React.FC = () => {
           </tbody>
         </table>
         <button className="metrics-add-btn" onClick={addProjectProperty} title={t('projectInfo.addKeyFigure')}>+ {t('projectInfo.addKeyFigure')}</button>
-      </div>
+      </ProjectDataCard>
     </div>
   );
 };

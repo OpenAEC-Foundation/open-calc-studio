@@ -423,6 +423,17 @@
     "currencyShowAll": "Tüm para birimlerini göster",
     "currencyExchangeWarning": "Bu keşif {{format}} dosyasından {{currency}} olarak içe aktarıldı. Farklı bir para birimiyle artık o dosyaya geri aktarılamaz."
   },
+  "contract": {
+    "title": "Sözleşme",
+    "intro": "Uygulama sırasındaki hakedişlerin temeli. Tutarlar KDV hariç.",
+    "contractor": "Yüklenici",
+    "contractNumber": "Sözleşme numarası",
+    "contractDate": "Sözleşme tarihi",
+    "contractSum": "Sözleşme bedeli KDV hariç ({{symbol}})",
+    "contractSumHelp": "Keşif toplamını kullanmak için boş bırakın: {{amount}}",
+    "retention": "Hakediş başına teminat kesintisi (%)",
+    "advance": "Avans KDV hariç ({{symbol}})"
+  },
   "reportLogo": {
     "title": "Rapor logosu",
     "standard": "Standart",

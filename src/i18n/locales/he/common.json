@@ -425,6 +425,17 @@
     "currencyShowAll": "הצג את כל המטבעות",
     "currencyExchangeWarning": "אומדן זה יובא מ-{{format}} במטבע {{currency}}. עם מטבע אחר לא ניתן עוד לייצא אותו בחזרה לקובץ זה."
   },
+  "contract": {
+    "title": "חוזה",
+    "intro": "בסיס לחשבונות ביניים במהלך הביצוע. סכומים ללא מע״מ.",
+    "contractor": "קבלן",
+    "contractNumber": "מספר חוזה",
+    "contractDate": "תאריך הזמנה",
+    "contractSum": "סכום החוזה ללא מע״מ ({{symbol}})",
+    "contractSumHelp": "השאירו ריק כדי להשתמש בסך האומדן: {{amount}}",
+    "retention": "עיכבון לכל חשבון (%)",
+    "advance": "מקדמה ללא מע״מ ({{symbol}})"
+  },
   "reportLogo": {
     "title": "לוגו הדוח",
     "standard": "סטנדרטי",

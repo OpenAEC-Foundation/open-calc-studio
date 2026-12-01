@@ -423,6 +423,17 @@
     "currencyShowAll": "Alle Währungen anzeigen",
     "currencyExchangeWarning": "Diese Kalkulation wurde aus {{format}} in {{currency}} importiert. Mit einer anderen Währung kann sie nicht mehr in diese Datei zurückexportiert werden."
   },
+  "contract": {
+    "title": "Vertrag",
+    "intro": "Grundlage für Abschlagsrechnungen während der Ausführung. Beträge netto.",
+    "contractor": "Auftragnehmer",
+    "contractNumber": "Vertragsnummer",
+    "contractDate": "Auftragsdatum",
+    "contractSum": "Auftragssumme netto ({{symbol}})",
+    "contractSumHelp": "Leer lassen, um der Kalkulationssumme zu folgen: {{amount}}",
+    "retention": "Sicherheitseinbehalt je Abschlag (%)",
+    "advance": "Vorauszahlung netto ({{symbol}})"
+  },
   "reportLogo": {
     "title": "Berichtslogo",
     "standard": "Standard",

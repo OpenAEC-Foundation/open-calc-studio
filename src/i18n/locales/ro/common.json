@@ -424,6 +424,17 @@
     "currencyShowAll": "Afișează toate monedele",
     "currencyExchangeWarning": "Acest deviz a fost importat din {{format}} în {{currency}}. Cu altă monedă nu mai poate fi exportat înapoi în acel fișier."
   },
+  "contract": {
+    "title": "Contract",
+    "intro": "Baza pentru situațiile de plată în timpul execuției. Sume fără TVA.",
+    "contractor": "Antreprenor",
+    "contractNumber": "Număr contract",
+    "contractDate": "Data atribuirii",
+    "contractSum": "Valoarea contractului fără TVA ({{symbol}})",
+    "contractSumHelp": "Lăsați gol pentru a urma totalul devizului: {{amount}}",
+    "retention": "Reținere pe situație de plată (%)",
+    "advance": "Avans fără TVA ({{symbol}})"
+  },
   "reportLogo": {
     "title": "Logo raport",
     "standard": "Standard",

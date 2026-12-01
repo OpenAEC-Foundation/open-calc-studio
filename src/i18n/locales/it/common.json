@@ -423,6 +423,17 @@
     "currencyShowAll": "Mostra tutte le valute",
     "currencyExchangeWarning": "Questo preventivo è stato importato da {{format}} in {{currency}}. Con un'altra valuta non può più essere riesportato in quel file."
   },
+  "contract": {
+    "title": "Contratto",
+    "intro": "Base per gli stati di avanzamento durante l'esecuzione. Importi IVA esclusa.",
+    "contractor": "Impresa appaltatrice",
+    "contractNumber": "Numero di contratto",
+    "contractDate": "Data di aggiudicazione",
+    "contractSum": "Importo contrattuale IVA esclusa ({{symbol}})",
+    "contractSumHelp": "Lasciare vuoto per seguire il totale del preventivo: {{amount}}",
+    "retention": "Ritenuta per stato di avanzamento (%)",
+    "advance": "Anticipazione IVA esclusa ({{symbol}})"
+  },
   "reportLogo": {
     "title": "Logo del report",
     "standard": "Standard",

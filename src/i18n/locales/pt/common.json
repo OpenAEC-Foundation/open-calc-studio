@@ -423,6 +423,17 @@
     "currencyShowAll": "Mostrar todas as moedas",
     "currencyExchangeWarning": "Este orçamento foi importado de {{format}} em {{currency}}. Com outra moeda, já não pode ser exportado de volta para esse ficheiro."
   },
+  "contract": {
+    "title": "Contrato",
+    "intro": "Base para os autos de medição durante a execução. Valores sem IVA.",
+    "contractor": "Empreiteiro",
+    "contractNumber": "Número do contrato",
+    "contractDate": "Data de adjudicação",
+    "contractSum": "Valor da empreitada sem IVA ({{symbol}})",
+    "contractSumHelp": "Deixe vazio para seguir o total do orçamento: {{amount}}",
+    "retention": "Retenção por auto (%)",
+    "advance": "Adiantamento sem IVA ({{symbol}})"
+  },
   "reportLogo": {
     "title": "Logótipo do relatório",
     "standard": "Padrão",

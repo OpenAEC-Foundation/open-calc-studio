@@ -423,6 +423,17 @@
     "currencyShowAll": "Mostrar todas las monedas",
     "currencyExchangeWarning": "Este presupuesto se importó de {{format}} en {{currency}}. Con otra moneda ya no se puede volver a exportar a ese archivo."
   },
+  "contract": {
+    "title": "Contrato",
+    "intro": "Base para las certificaciones durante la ejecución. Importes sin IVA.",
+    "contractor": "Contratista",
+    "contractNumber": "Número de contrato",
+    "contractDate": "Fecha de adjudicación",
+    "contractSum": "Importe del contrato sin IVA ({{symbol}})",
+    "contractSumHelp": "Déjelo vacío para seguir el total del presupuesto: {{amount}}",
+    "retention": "Retención por certificación (%)",
+    "advance": "Anticipo sin IVA ({{symbol}})"
+  },
   "reportLogo": {
     "title": "Logotipo del informe",
     "standard": "Estándar",

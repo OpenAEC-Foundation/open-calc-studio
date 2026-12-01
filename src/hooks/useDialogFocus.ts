@@ -1,7 +1,9 @@
 import { useEffect, useRef, type RefObject } from 'react';
 
 const dialogs: HTMLElement[] = [];
-const selector = 'button:not(:disabled), input:not(:disabled):not([type="hidden"]), textarea:not(:disabled), select:not(:disabled), a[href], [tabindex]:not([tabindex="-1"])';
+const selector = 'button:not(:disabled), input:not(:disabled):not([type="hidden"]), textarea:not(:disabled), select:not(:disabled), a[href], summary, [tabindex]:not([tabindex="-1"])';
+// Content of a collapsed <details> is not rendered, but keeps its own display value.
+const collapsed = 'details:not([open]) > :not(summary)';
 
 /** One keyboard scope for both shared desktop dialogs and mobile sheets. */
 export function useDialogFocus(ref: RefObject<HTMLElement | null>, open: boolean, onClose: () => void) {
@@ -16,7 +18,7 @@ export function useDialogFocus(ref: RefObject<HTMLElement | null>, open: boolean
     const previous = opener.current;
     dialogs.push(dialog);
     const top = () => dialogs[dialogs.length - 1] === dialog;
-    const focusables = () => [...dialog.querySelectorAll<HTMLElement>('*')].filter(el => el.matches(selector) && el.tabIndex >= 0 && !el.closest('[hidden], [inert], [aria-hidden="true"]') && getComputedStyle(el).display !== 'none' && getComputedStyle(el).visibility !== 'hidden').sort((a, b) => (a.tabIndex > 0 ? a.tabIndex : Number.MAX_SAFE_INTEGER) - (b.tabIndex > 0 ? b.tabIndex : Number.MAX_SAFE_INTEGER));
+    const focusables = () => [...dialog.querySelectorAll<HTMLElement>('*')].filter(el => el.matches(selector) && el.tabIndex >= 0 && !el.closest('[hidden], [inert], [aria-hidden="true"]') && !el.closest(collapsed) && getComputedStyle(el).display !== 'none' && getComputedStyle(el).visibility !== 'hidden').sort((a, b) => (a.tabIndex > 0 ? a.tabIndex : Number.MAX_SAFE_INTEGER) - (b.tabIndex > 0 ? b.tabIndex : Number.MAX_SAFE_INTEGER));
     const focusFirst = () => (dialog.querySelector<HTMLElement>('[autofocus]') ?? focusables()[0] ?? dialog).focus();
     if (!dialog.contains(document.activeElement)) focusFirst();
     const keydown = (event: KeyboardEvent) => {

@@ -425,6 +425,17 @@
     "currencyShowAll": "Zobrazit všechny měny",
     "currencyExchangeWarning": "Tento rozpočet byl importován z {{format}} v měně {{currency}}. S jinou měnou jej již nelze exportovat zpět do tohoto souboru."
   },
+  "contract": {
+    "title": "Smlouva",
+    "intro": "Podklad pro dílčí fakturace během realizace. Částky bez DPH.",
+    "contractor": "Zhotovitel",
+    "contractNumber": "Číslo smlouvy",
+    "contractDate": "Datum uzavření smlouvy",
+    "contractSum": "Smluvní cena bez DPH ({{symbol}})",
+    "contractSumHelp": "Ponechte prázdné, aby platil součet rozpočtu: {{amount}}",
+    "retention": "Zádržné z každé fakturace (%)",
+    "advance": "Záloha bez DPH ({{symbol}})"
+  },
   "reportLogo": {
     "title": "Logo v sestavě",
     "standard": "Standardní",

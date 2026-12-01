@@ -423,6 +423,17 @@
     "currencyShowAll": "Näytä kaikki valuutat",
     "currencyExchangeWarning": "Tämä arvio tuotiin muodosta {{format}} valuutassa {{currency}}. Eri valuutalla sitä ei voi enää viedä takaisin kyseiseen tiedostoon."
   },
+  "contract": {
+    "title": "Sopimus",
+    "intro": "Pohja maksuerille toteutuksen aikana. Summat ilman arvonlisäveroa.",
+    "contractor": "Urakoitsija",
+    "contractNumber": "Sopimusnumero",
+    "contractDate": "Sopimuspäivä",
+    "contractSum": "Urakkahinta ilman alv:tä ({{symbol}})",
+    "contractSumHelp": "Jätä tyhjäksi, niin käytetään kustannusarvion loppusummaa: {{amount}}",
+    "retention": "Pidätys maksuerää kohden (%)",
+    "advance": "Ennakkomaksu ilman alv:tä ({{symbol}})"
+  },
   "reportLogo": {
     "title": "Raportin logo",
     "standard": "Vakio",

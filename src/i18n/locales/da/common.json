@@ -423,6 +423,17 @@
     "currencyShowAll": "Vis alle valutaer",
     "currencyExchangeWarning": "Dette overslag er importeret fra {{format}} i {{currency}}. Med en anden valuta kan det ikke længere eksporteres tilbage til den fil."
   },
+  "contract": {
+    "title": "Kontrakt",
+    "intro": "Grundlag for acontoopgørelser under udførelsen. Beløb ekskl. moms.",
+    "contractor": "Entreprenør",
+    "contractNumber": "Kontraktnummer",
+    "contractDate": "Kontraktdato",
+    "contractSum": "Entreprisesum ekskl. moms ({{symbol}})",
+    "contractSumHelp": "Lad feltet stå tomt for at følge overslagets total: {{amount}}",
+    "retention": "Tilbageholdelse pr. acontoopgørelse (%)",
+    "advance": "Forskud ekskl. moms ({{symbol}})"
+  },
   "reportLogo": {
     "title": "Rapportlogo",
     "standard": "Standard",

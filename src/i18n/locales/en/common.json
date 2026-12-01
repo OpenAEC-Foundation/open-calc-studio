@@ -487,6 +487,17 @@
     "currencyShowAll": "Show all currencies",
     "currencyExchangeWarning": "This estimate was imported from {{format}} in {{currency}}. With a different currency it can no longer be exported back to that file."
   },
+  "contract": {
+    "title": "Contract",
+    "intro": "Basis for payment certificates during construction. Amounts excl. VAT.",
+    "contractor": "Contractor",
+    "contractNumber": "Contract number",
+    "contractDate": "Contract date",
+    "contractSum": "Contract sum excl. VAT ({{symbol}})",
+    "contractSumHelp": "Leave empty to follow the estimate total: {{amount}}",
+    "retention": "Retention per certificate (%)",
+    "advance": "Advance payment excl. VAT ({{symbol}})"
+  },
   "reportLogo": {
     "title": "Report logo",
     "standard": "Standard",

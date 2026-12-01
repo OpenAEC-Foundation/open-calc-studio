@@ -425,6 +425,17 @@
     "currencyShowAll": "Pokaż wszystkie waluty",
     "currencyExchangeWarning": "Ten kosztorys zaimportowano z {{format}} w walucie {{currency}}. Przy innej walucie nie można go już wyeksportować z powrotem do tego pliku."
   },
+  "contract": {
+    "title": "Umowa",
+    "intro": "Podstawa świadectw płatności w trakcie realizacji. Kwoty netto.",
+    "contractor": "Wykonawca",
+    "contractNumber": "Numer umowy",
+    "contractDate": "Data zawarcia umowy",
+    "contractSum": "Wynagrodzenie umowne netto ({{symbol}})",
+    "contractSumHelp": "Pozostaw puste, aby przyjąć sumę kosztorysu: {{amount}}",
+    "retention": "Kaucja zatrzymana na płatność (%)",
+    "advance": "Zaliczka netto ({{symbol}})"
+  },
   "reportLogo": {
     "title": "Logo w raporcie",
     "standard": "Standardowe",

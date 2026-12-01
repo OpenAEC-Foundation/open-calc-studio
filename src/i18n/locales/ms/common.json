@@ -423,6 +423,17 @@
     "currencyShowAll": "Tunjukkan semua mata wang",
     "currencyExchangeWarning": "Anggaran ini diimport daripada {{format}} dalam {{currency}}. Dengan mata wang lain, ia tidak lagi boleh dieksport semula ke fail itu."
   },
+  "contract": {
+    "title": "Kontrak",
+    "intro": "Asas bagi sijil bayaran semasa pelaksanaan. Amaun tidak termasuk cukai.",
+    "contractor": "Kontraktor",
+    "contractNumber": "Nombor kontrak",
+    "contractDate": "Tarikh kontrak",
+    "contractSum": "Jumlah kontrak tidak termasuk cukai ({{symbol}})",
+    "contractSumHelp": "Biarkan kosong untuk mengikut jumlah anggaran: {{amount}}",
+    "retention": "Wang tahanan setiap sijil (%)",
+    "advance": "Bayaran pendahuluan tidak termasuk cukai ({{symbol}})"
+  },
   "reportLogo": {
     "title": "Logo laporan",
     "standard": "Standard",

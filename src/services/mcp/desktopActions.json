@@ -2145,6 +2145,44 @@
                 ],
                 "additionalProperties": false
               },
+              "contract": {
+                "type": "object",
+                "properties": {
+                  "contractor": {
+                    "type": "string"
+                  },
+                  "contractNumber": {
+                    "type": "string"
+                  },
+                  "contractDate": {
+                    "type": "string"
+                  },
+                  "contractSum": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ]
+                  },
+                  "retentionPercent": {
+                    "type": "number"
+                  },
+                  "advancePayment": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "contractor",
+                  "contractNumber",
+                  "contractSum",
+                  "retentionPercent",
+                  "advancePayment"
+                ],
+                "additionalProperties": false
+              },
               "branches": {
                 "type": "array",
                 "items": {
@@ -15997,6 +16035,44 @@
                     ],
                     "additionalProperties": false
                   },
+                  "contract": {
+                    "type": "object",
+                    "properties": {
+                      "contractor": {
+                        "type": "string"
+                      },
+                      "contractNumber": {
+                        "type": "string"
+                      },
+                      "contractDate": {
+                        "type": "string"
+                      },
+                      "contractSum": {
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ]
+                      },
+                      "retentionPercent": {
+                        "type": "number"
+                      },
+                      "advancePayment": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "contractor",
+                      "contractNumber",
+                      "contractSum",
+                      "retentionPercent",
+                      "advancePayment"
+                    ],
+                    "additionalProperties": false
+                  },
                   "branches": {
                     "type": "array",
                     "items": {
@@ -19555,6 +19631,44 @@
                       "projectFotos",
                       "aanhefType",
                       "aanhefNaam"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "contract": {
+                    "type": "object",
+                    "properties": {
+                      "contractor": {
+                        "type": "string"
+                      },
+                      "contractNumber": {
+                        "type": "string"
+                      },
+                      "contractDate": {
+                        "type": "string"
+                      },
+                      "contractSum": {
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ]
+                      },
+                      "retentionPercent": {
+                        "type": "number"
+                      },
+                      "advancePayment": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "contractor",
+                      "contractNumber",
+                      "contractSum",
+                      "retentionPercent",
+                      "advancePayment"
                     ],
                     "additionalProperties": false
                   },
@@ -24029,6 +24143,44 @@
                         "projectFotos",
                         "aanhefType",
                         "aanhefNaam"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "contract": {
+                      "type": "object",
+                      "properties": {
+                        "contractor": {
+                          "type": "string"
+                        },
+                        "contractNumber": {
+                          "type": "string"
+                        },
+                        "contractDate": {
+                          "type": "string"
+                        },
+                        "contractSum": {
+                          "anyOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "type": "number"
+                            }
+                          ]
+                        },
+                        "retentionPercent": {
+                          "type": "number"
+                        },
+                        "advancePayment": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "contractor",
+                        "contractNumber",
+                        "contractSum",
+                        "retentionPercent",
+                        "advancePayment"
                       ],
                       "additionalProperties": false
                     },
@@ -29849,6 +30001,44 @@
                       "projectFotos",
                       "aanhefType",
                       "aanhefNaam"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "contract": {
+                    "type": "object",
+                    "properties": {
+                      "contractor": {
+                        "type": "string"
+                      },
+                      "contractNumber": {
+                        "type": "string"
+                      },
+                      "contractDate": {
+                        "type": "string"
+                      },
+                      "contractSum": {
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ]
+                      },
+                      "retentionPercent": {
+                        "type": "number"
+                      },
+                      "advancePayment": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "contractor",
+                      "contractNumber",
+                      "contractSum",
+                      "retentionPercent",
+                      "advancePayment"
                     ],
                     "additionalProperties": false
                   },
@@ -36078,6 +36268,44 @@
                       "projectFotos",
                       "aanhefType",
                       "aanhefNaam"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "contract": {
+                    "type": "object",
+                    "properties": {
+                      "contractor": {
+                        "type": "string"
+                      },
+                      "contractNumber": {
+                        "type": "string"
+                      },
+                      "contractDate": {
+                        "type": "string"
+                      },
+                      "contractSum": {
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ]
+                      },
+                      "retentionPercent": {
+                        "type": "number"
+                      },
+                      "advancePayment": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "contractor",
+                      "contractNumber",
+                      "contractSum",
+                      "retentionPercent",
+                      "advancePayment"
                     ],
                     "additionalProperties": false
                   },

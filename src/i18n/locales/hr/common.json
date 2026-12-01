@@ -423,6 +423,17 @@
     "currencyShowAll": "Prikaži sve valute",
     "currencyExchangeWarning": "Ovaj troškovnik uvezen je iz {{format}} u valuti {{currency}}. S drugom valutom više se ne može izvesti natrag u tu datoteku."
   },
+  "contract": {
+    "title": "Ugovor",
+    "intro": "Osnova za privremene situacije tijekom izvođenja. Iznosi bez PDV-a.",
+    "contractor": "Izvođač",
+    "contractNumber": "Broj ugovora",
+    "contractDate": "Datum sklapanja ugovora",
+    "contractSum": "Ugovorena cijena bez PDV-a ({{symbol}})",
+    "contractSumHelp": "Ostavite prazno za ukupni iznos troškovnika: {{amount}}",
+    "retention": "Zadržano po situaciji (%)",
+    "advance": "Predujam bez PDV-a ({{symbol}})"
+  },
   "reportLogo": {
     "title": "Logotip izvještaja",
     "standard": "Standardni",
