@@ -15,6 +15,7 @@ import {
   reportOnderaannemingIcon,
   reportInschrijfstaatIcon,
   reportNacalculatieIcon,
+  reportAfmetingenstaatIcon,
   reportBouw1Icon,
   reportBouw2Icon,
   reportDirectieIcon,
@@ -38,6 +39,7 @@ const REPORT_VIEWS: { value: ReportView; labelKey: string; icon: string; titleKe
   { value: 'bouw1', labelKey: 'rapportage.viewBouw1', icon: reportBouw1Icon, titleKey: 'rapportage.viewBouw1Title' },
   { value: 'ibis', labelKey: 'rapportage.viewBouw2', icon: reportBouw2Icon, titleKey: 'rapportage.viewBouw2Title' },
   { value: 'directie', labelKey: 'rapportage.viewDirectie', icon: reportDirectieIcon, titleKey: 'rapportage.viewDirectieTitle' },
+  { value: 'afmetingenstaat', labelKey: 'rapportage.viewAfmetingenstaat', icon: reportAfmetingenstaatIcon, titleKey: 'rapportage.viewAfmetingenstaatTitle' },
 ];
 
 export default function RapportageTab() {

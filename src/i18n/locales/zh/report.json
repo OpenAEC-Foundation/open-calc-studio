@@ -10,6 +10,7 @@
     "directie": "业主预算",
     "directieTitle": "业主预算（建筑工程）",
     "offerte": "报价单",
+    "afmetingenstaat": "工程量计算书",
     "report": "报表",
     "budget": "预算",
     "budgetReport": "预算报表"
@@ -56,6 +57,17 @@
     "post": "清单项",
     "component": "构件",
     "image": "图片"
+  },
+  "measurements": {
+    "count": "数量",
+    "length": "长度",
+    "width": "宽度",
+    "height": "高度",
+    "result": "分项",
+    "subtotal": "小计",
+    "total": "合计",
+    "quantityDiffers": "预算中的数量：{{quantity}} {{unit}}；与计量明细行的合计不一致。",
+    "none": "此预算没有计量明细行。"
   },
   "meta": {
     "date": "日期",

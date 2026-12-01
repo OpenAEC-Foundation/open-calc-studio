@@ -10,6 +10,7 @@
     "directie": "برآورد کارفرما",
     "directieTitle": "برآورد کارفرما (کارهای ساختمانی)",
     "offerte": "پیشنهاد قیمت",
+    "afmetingenstaat": "دفترچه متره",
     "report": "گزارش",
     "budget": "برآورد",
     "budgetReport": "گزارش برآورد"
@@ -56,6 +57,17 @@
     "post": "ردیف",
     "component": "جزء",
     "image": "تصویر"
+  },
+  "measurements": {
+    "count": "تعداد",
+    "length": "طول",
+    "width": "عرض",
+    "height": "ارتفاع",
+    "result": "جزئی",
+    "subtotal": "جمع جزء",
+    "total": "جمع",
+    "quantityDiffers": "مقدار در برآورد: {{quantity}} {{unit}}؛ با جمع ردیف‌های متره متفاوت است.",
+    "none": "این برآورد ردیف متره ندارد."
   },
   "meta": {
     "date": "تاریخ",

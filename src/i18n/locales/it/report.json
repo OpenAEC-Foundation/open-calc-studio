@@ -10,6 +10,7 @@
     "directie": "Stima per il committente",
     "directieTitle": "Stima dei costi per il committente (opere edili)",
     "offerte": "Offerta",
+    "afmetingenstaat": "Libretto delle misure",
     "report": "Report",
     "budget": "Computo",
     "budgetReport": "Report del computo"
@@ -56,6 +57,17 @@
     "post": "Voce",
     "component": "Elemento",
     "image": "Immagine"
+  },
+  "measurements": {
+    "count": "N.",
+    "length": "Lunghezza",
+    "width": "Larghezza",
+    "height": "Altezza",
+    "result": "Parziale",
+    "subtotal": "Subtotale",
+    "total": "Totale",
+    "quantityDiffers": "Quantità nel computo: {{quantity}} {{unit}}; differisce dal totale delle righe di misura.",
+    "none": "Questo computo non ha righe di misura."
   },
   "meta": {
     "date": "Data",

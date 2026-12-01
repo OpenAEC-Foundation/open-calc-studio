@@ -10,6 +10,7 @@
     "directie": "Anggaran pemberi tugas",
     "directieTitle": "Anggaran pemberi tugas (pekerjaan bangunan)",
     "offerte": "Penawaran",
+    "afmetingenstaat": "Daftar pengukuran",
     "report": "Laporan",
     "budget": "Anggaran",
     "budgetReport": "Laporan anggaran"
@@ -56,6 +57,17 @@
     "post": "Pos",
     "component": "Komponen",
     "image": "Gambar"
+  },
+  "measurements": {
+    "count": "Jml",
+    "length": "Panjang",
+    "width": "Lebar",
+    "height": "Tinggi",
+    "result": "Parsial",
+    "subtotal": "Subtotal",
+    "total": "Jumlah",
+    "quantityDiffers": "Kuantitas dalam anggaran: {{quantity}} {{unit}}; berbeda dari jumlah baris pengukuran.",
+    "none": "Anggaran ini tidak memiliki baris pengukuran."
   },
   "meta": {
     "date": "Tanggal",

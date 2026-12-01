@@ -143,6 +143,8 @@
     "viewBouw2Title": "Bouw 2 — formato de salida fijo",
     "viewDirectie": "Presupuesto para el cliente",
     "viewDirectieTitle": "Presupuesto para el cliente — resumen para la dirección facultativa",
+    "viewAfmetingenstaat": "Mediciones",
+    "viewAfmetingenstaatTitle": "Mediciones — las líneas de medición de cada partida, como anexo al presupuesto",
     "properties": "Propiedades",
     "propertiesTitle": "Propiedades del informe: mediciones sí/no, resaltado de cambios",
     "logos": "Logotipos",

@@ -143,6 +143,8 @@
     "viewBouw2Title": "Bouw 2 — fixed output layout",
     "viewDirectie": "Client budget",
     "viewDirectieTitle": "Client budget estimate — overview for the client's management",
+    "viewAfmetingenstaat": "Measurements",
+    "viewAfmetingenstaatTitle": "Measurement sheet — the measurement lines of each item, as an appendix to the budget",
     "properties": "Properties",
     "propertiesTitle": "Report properties: quantities on/off, change highlights",
     "logos": "Logos",

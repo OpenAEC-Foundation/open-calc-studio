@@ -10,6 +10,7 @@
     "directie": "Presupuesto para el cliente",
     "directieTitle": "Presupuesto para el cliente (obras de edificación)",
     "offerte": "Oferta",
+    "afmetingenstaat": "Mediciones",
     "report": "Informe",
     "budget": "Presupuesto",
     "budgetReport": "Informe del presupuesto"
@@ -56,6 +57,17 @@
     "post": "Partida",
     "component": "Elemento",
     "image": "Imagen"
+  },
+  "measurements": {
+    "count": "Uds.",
+    "length": "Largo",
+    "width": "Ancho",
+    "height": "Alto",
+    "result": "Parcial",
+    "subtotal": "Subtotal",
+    "total": "Total",
+    "quantityDiffers": "Cantidad en el presupuesto: {{quantity}} {{unit}}; difiere del total de las líneas de medición.",
+    "none": "Este presupuesto no tiene líneas de medición."
   },
   "meta": {
     "date": "Fecha",

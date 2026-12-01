@@ -10,6 +10,7 @@
     "directie": "ग्राहक अनुमान",
     "directieTitle": "ग्राहक अनुमान (भवन निर्माण कार्य)",
     "offerte": "कोटेशन",
+    "afmetingenstaat": "माप पुस्तिका",
     "report": "रिपोर्ट",
     "budget": "अनुमान",
     "budgetReport": "अनुमान रिपोर्ट"
@@ -56,6 +57,17 @@
     "post": "मद",
     "component": "घटक",
     "image": "छवि"
+  },
+  "measurements": {
+    "count": "संख्या",
+    "length": "लंबाई",
+    "width": "चौड़ाई",
+    "height": "ऊँचाई",
+    "result": "आंशिक",
+    "subtotal": "उप-योग",
+    "total": "योग",
+    "quantityDiffers": "अनुमान में मात्रा: {{quantity}} {{unit}}; यह माप पंक्तियों के योग से अलग है।",
+    "none": "इस अनुमान में कोई माप पंक्ति नहीं है।"
   },
   "meta": {
     "date": "दिनांक",

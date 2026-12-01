@@ -10,6 +10,7 @@
     "directie": "Bygherrebudget",
     "directieTitle": "Bygherrebudget (bygningsarbejder)",
     "offerte": "Tilbud",
+    "afmetingenstaat": "Opmåling",
     "report": "Rapport",
     "budget": "Budget",
     "budgetReport": "Budgetrapport"
@@ -56,6 +57,17 @@
     "post": "Post",
     "component": "Bygningsdel",
     "image": "Billede"
+  },
+  "measurements": {
+    "count": "Antal",
+    "length": "Længde",
+    "width": "Bredde",
+    "height": "Højde",
+    "result": "Delresultat",
+    "subtotal": "Subtotal",
+    "total": "Sum",
+    "quantityDiffers": "Mængde i budgettet: {{quantity}} {{unit}}; den afviger fra summen af opmålingslinjerne.",
+    "none": "Dette budget har ingen opmålingslinjer."
   },
   "meta": {
     "date": "Dato",

@@ -10,6 +10,7 @@
     "directie": "Byggherrekalkyle",
     "directieTitle": "Byggherrekalkyle (bygningsarbeider)",
     "offerte": "Tilbud",
+    "afmetingenstaat": "Målebok",
     "report": "Rapport",
     "budget": "Kalkyle",
     "budgetReport": "Kalkylerapport"
@@ -56,6 +57,17 @@
     "post": "Post",
     "component": "Bygningsdel",
     "image": "Bilde"
+  },
+  "measurements": {
+    "count": "Antall",
+    "length": "Lengde",
+    "width": "Bredde",
+    "height": "Høyde",
+    "result": "Delresultat",
+    "subtotal": "Delsum",
+    "total": "Sum",
+    "quantityDiffers": "Mengde i kalkylen: {{quantity}} {{unit}}; den avviker fra summen av målelinjene.",
+    "none": "Denne kalkylen har ingen målelinjer."
   },
   "meta": {
     "date": "Dato",

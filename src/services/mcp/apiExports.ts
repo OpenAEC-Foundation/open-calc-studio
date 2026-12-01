@@ -13,12 +13,13 @@ import { getReportRequestLocale } from '@/i18n/reportI18n';
 import { generateIfcCostFile } from '@/services/ifc/ifcCostGenerator';
 import { buildOfferteRequest } from '@/services/offerte/offerteRequest';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
+import { measurementSheetFor } from '@/services/print/reportRequest';
 
 export type ApiExportAction = 'export_pdf_request' | 'export_ifc_request';
 
 const PDF_VIEWS = new Set([
   'werkbeschrijving', 'hoofdaanneming', 'onderaanneming', 'inschrijfstaat',
-  'nacalculatie', 'bouw1', 'ibis', 'directie', 'offerte',
+  'nacalculatie', 'bouw1', 'ibis', 'directie', 'offerte', 'afmetingenstaat',
 ]);
 
 /** Uitvoerpad: opgegeven pad, anders naast de geopende begroting, anders de tijdelijke map. */
@@ -51,14 +52,16 @@ export async function exportPdf(data: Record<string, unknown>): Promise<string> 
     await invoke('generate_offerte_pdf', { request: { ...buildOfferteRequest(store), ...locale }, outputPath });
     return outputPath;
   }
+  // Alle regels van de gekozen variant, met totalen over die variant (zoals
+  // grid en statusbalk). Rust toont bij "alleen hoofdstuktotalen" (schedule.
+  // reportChapterTotalsOnly) alleen de hoofdstukken, maar rekent de staart
+  // over alle regels, zoals de app.
+  const reportItems = variantCalculatedItems(items, schedule);
   const request = {
     schedule,
-    // Alle regels van de gekozen variant, met totalen over die variant (zoals
-    // grid en statusbalk). Rust toont bij "alleen hoofdstuktotalen" (schedule.
-    // reportChapterTotalsOnly) alleen de hoofdstukken, maar rekent de staart
-    // over alle regels, zoals de app.
-    items: variantCalculatedItems(items, schedule),
+    items: reportItems,
     reportView,
+    measurementSheet: measurementSheetFor(reportView, reportItems),
     pageSize: (data.pageSize as string) || store.pageSize,
     pageOrientation: (data.pageOrientation as string) || store.pageOrientation,
     showHoeveelheid: reportShowQuantities,

@@ -10,6 +10,7 @@
     "directie": "Directiebegroting",
     "directieTitle": "Bouwkundige directiebegroting",
     "offerte": "Offerte",
+    "afmetingenstaat": "Afmetingenstaat",
     "report": "Rapport",
     "budget": "Begroting",
     "budgetReport": "Begrotingsrapport"
@@ -56,6 +57,17 @@
     "post": "Post",
     "component": "Onderdeel",
     "image": "Afbeelding"
+  },
+  "measurements": {
+    "count": "Aant.",
+    "length": "Lengte",
+    "width": "Breedte",
+    "height": "Hoogte",
+    "result": "Uitkomst",
+    "subtotal": "Subtotaal",
+    "total": "Som",
+    "quantityDiffers": "Hoeveelheid in de begroting: {{quantity}} {{unit}}; die wijkt af van het totaal van de meetregels.",
+    "none": "Deze begroting heeft geen meetregels."
   },
   "meta": {
     "date": "Datum",

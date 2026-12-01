@@ -10,6 +10,7 @@
     "directie": "Rozpočet pre investora",
     "directieTitle": "Rozpočet pre investora (stavebné práce)",
     "offerte": "Ponuka",
+    "afmetingenstaat": "Výkaz výmer",
     "report": "Zostava",
     "budget": "Rozpočet",
     "budgetReport": "Zostava rozpočtu"
@@ -56,6 +57,17 @@
     "post": "Položka",
     "component": "Konštrukcia",
     "image": "Obrázok"
+  },
+  "measurements": {
+    "count": "Poč.",
+    "length": "Dĺžka",
+    "width": "Šírka",
+    "height": "Výška",
+    "result": "Čiastkový výsledok",
+    "subtotal": "Medzisúčet",
+    "total": "Súčet",
+    "quantityDiffers": "Množstvo v rozpočte: {{quantity}} {{unit}}; líši sa od súčtu riadkov výmery.",
+    "none": "Tento rozpočet nemá žiadne riadky výmery."
   },
   "meta": {
     "date": "Dátum",

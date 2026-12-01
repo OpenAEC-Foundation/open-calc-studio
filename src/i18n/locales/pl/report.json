@@ -10,6 +10,7 @@
     "directie": "Kosztorys inwestorski",
     "directieTitle": "Kosztorys inwestorski (roboty budowlane)",
     "offerte": "Oferta",
+    "afmetingenstaat": "Przedmiar",
     "report": "Raport",
     "budget": "Kosztorys",
     "budgetReport": "Raport kosztorysu"
@@ -56,6 +57,17 @@
     "post": "Pozycja",
     "component": "Element",
     "image": "Obraz"
+  },
+  "measurements": {
+    "count": "Szt.",
+    "length": "Długość",
+    "width": "Szerokość",
+    "height": "Wysokość",
+    "result": "Wynik",
+    "subtotal": "Suma częściowa",
+    "total": "Suma",
+    "quantityDiffers": "Ilość w kosztorysie: {{quantity}} {{unit}}; różni się od sumy wierszy przedmiaru.",
+    "none": "Ten kosztorys nie ma wierszy przedmiaru."
   },
   "meta": {
     "date": "Data",

@@ -5,6 +5,7 @@ mod fonts;
 mod bouw1;
 mod ibis;
 mod staart;
+pub mod measurements;
 
 use serde::Deserialize;
 use std::collections::HashMap;
@@ -37,6 +38,10 @@ pub struct ReportRequest {
     /// (€ 1.234,56 en DD-MM-JJJJ).
     #[serde(default)]
     pub number_format: NumberFormat,
+    /// Afmetingenstaat (#45), door de app uitgerekend; alleen bij
+    /// `report_view == "afmetingenstaat"`. Zie measurements.rs.
+    #[serde(default)]
+    pub measurement_sheet: Option<Vec<measurements::MeasurementSheetEntry>>,
 }
 
 impl ReportRequest {

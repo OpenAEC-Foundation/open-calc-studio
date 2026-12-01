@@ -10,6 +10,7 @@
     "directie": "אומדן ללקוח",
     "directieTitle": "אומדן ללקוח (עבודות בנייה)",
     "offerte": "הצעת מחיר",
+    "afmetingenstaat": "דף מדידות",
     "report": "דוח",
     "budget": "אומדן",
     "budgetReport": "דוח אומדן"
@@ -56,6 +57,17 @@
     "post": "סעיף",
     "component": "רכיב",
     "image": "תמונה"
+  },
+  "measurements": {
+    "count": "מס׳",
+    "length": "אורך",
+    "width": "רוחב",
+    "height": "גובה",
+    "result": "חלקי",
+    "subtotal": "סכום ביניים",
+    "total": "סה״כ",
+    "quantityDiffers": "הכמות באומדן: {{quantity}} {{unit}}; היא שונה מסך שורות המדידה.",
+    "none": "באומדן זה אין שורות מדידה."
   },
   "meta": {
     "date": "תאריך",

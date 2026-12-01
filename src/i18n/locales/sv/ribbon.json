@@ -143,6 +143,8 @@
     "viewBouw2Title": "Bouw 2 — fast utskriftslayout",
     "viewDirectie": "Beställarkalkyl",
     "viewDirectieTitle": "Beställarkalkyl — översikt för beställarens ledning",
+    "viewAfmetingenstaat": "Mängder",
+    "viewAfmetingenstaatTitle": "Mängdförteckning — mängdraderna för varje post, som bilaga till kalkylen",
     "properties": "Egenskaper",
     "propertiesTitle": "Rapportegenskaper: mängder på/av, markering av ändringar",
     "logos": "Logotyper",

@@ -143,6 +143,8 @@
     "viewBouw2Title": "Bouw 2 — 고정 출력 양식",
     "viewDirectie": "발주처용 내역서",
     "viewDirectieTitle": "발주처용 내역서 — 발주처 경영진을 위한 개요",
+    "viewAfmetingenstaat": "물량 산출",
+    "viewAfmetingenstaatTitle": "물량 산출서 — 항목별 물량 산출 행, 내역서 첨부 자료",
     "properties": "속성",
     "propertiesTitle": "보고서 속성: 수량 표시 여부, 변경 강조",
     "logos": "로고",

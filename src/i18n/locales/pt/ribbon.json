@@ -143,6 +143,8 @@
     "viewBouw2Title": "Bouw 2 — esquema de saída fixo",
     "viewDirectie": "Estimativa do dono de obra",
     "viewDirectieTitle": "Estimativa para o dono de obra — resumo para a sua direção",
+    "viewAfmetingenstaat": "Medições",
+    "viewAfmetingenstaatTitle": "Mapa de medições — as linhas de medição de cada artigo, como anexo ao orçamento",
     "properties": "Propriedades",
     "propertiesTitle": "Propriedades do relatório: quantidades sim/não, realce de alterações",
     "logos": "Logótipos",

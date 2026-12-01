@@ -28,7 +28,7 @@ export const workspaceActions = {
   'assistant.apply': { parameters: { proposalId: 'ID returned by assistant.preview' }, description: 'Explicitly approve a prepared proposal as one undoable transaction; rejects changed documents and stale inputs.' },
   'assistant.discard': { parameters: { proposalId: 'prepared proposal ID' }, description: 'Discard a proposal without changing the estimate.' },
   'assistant.undo': { parameters: { proposalId: 'applied proposal ID' }, description: 'Undo the complete proposal only when it is the latest unchanged edit in its original document.' },
-  'export.pdf': { parameters: {outputPath:'absolute PDF output path',reportView:'optional: bouw1, ibis, directie, offerte, werkbeschrijving, hoofdaanneming, onderaanneming, inschrijfstaat, nacalculatie'}, description:'Generate a PDF from the active desktop budget.' },
+  'export.pdf': { parameters: {outputPath:'absolute PDF output path',reportView:'optional: bouw1, ibis, directie, offerte, werkbeschrijving, hoofdaanneming, onderaanneming, inschrijfstaat, nacalculatie, afmetingenstaat'}, description:'Generate a PDF from the active desktop budget.' },
   'export.ifc': { parameters: {outputPath:'absolute IFC output path'}, description:'Export the active budget as IFC cost structure.' },
   'file.import': {parameters:{fileName:'string',dataBase64:'file bytes as base64',format:'optional XML format: cuf,tradxml,rsx,s01,sufx,rsu,zsx,nsx,bmecat'},description:'Use the desktop importers; open budget or merge resource library.'},
   'file.export': {parameters:{format:'native,bc3,onlv,cuf,tradxml,rsx,inschrijfstaat,wpcalc',outputPath:'absolute file path',overwrite:'optional boolean, default false'},description:'Export the current desktop project. WpCalc requires Windows Access driver.'},

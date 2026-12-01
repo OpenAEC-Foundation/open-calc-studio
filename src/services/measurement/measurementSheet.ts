@@ -1,0 +1,111 @@
+/**
+ * Afmetingenstaat als rapport (#45): per post met meetregels de regels met
+ * hun uitkomst, onder de hoofdstukken waarin de post staat.
+ *
+ * De uitkomsten worden hier berekend (regelformules, tussentotalen) en zo naar
+ * beide uitvoerwegen gestuurd: de PDF-generator in Rust
+ * (`ReportRequest.measurement_sheet`) en de HTML-print in de browser. Zo
+ * rekent het rapport precies zoals het grid, zonder tweede rekenkern in Rust.
+ */
+import type { CostItem, MeasurementLine } from '@/types/costModel';
+import { lineValue, measurementSum, quantityMatchesLines, subtotalValue } from './measurementLines';
+
+export interface MeasurementSheetLine {
+  description: string;
+  count: number | null;
+  length: number | null;
+  width: number | null;
+  height: number | null;
+  /** Regelformule ("a*b*c/2"), anders null. */
+  expression: string | null;
+  /** Tussentotaalregel: 'partial' of 'cumulative'; gewone regel: null. */
+  subtotal: 'partial' | 'cumulative' | null;
+  /** Uitkomst van de regel, of bij een tussentotaal de som die hij toont. */
+  value: number;
+}
+
+export type MeasurementSheetEntry =
+  | { kind: 'chapter'; depth: number; code: string; description: string }
+  | {
+    kind: 'post';
+    depth: number;
+    code: string;
+    description: string;
+    unit: string;
+    /** De hoeveelheid zoals die in de begroting staat. */
+    quantity: number | null;
+    /** Som van de meetregels. */
+    sum: number;
+    /** Of de hoeveelheid de som is (zie quantityMatchesLines); zo niet, dan meldt het rapport dat. */
+    quantityMatches: boolean;
+    lines: MeasurementSheetLine[];
+  };
+
+function sheetLine(lines: readonly MeasurementLine[], index: number): MeasurementSheetLine {
+  const line = lines[index];
+  return {
+    description: line.description ?? '',
+    count: line.count ?? null,
+    length: line.length ?? null,
+    width: line.width ?? null,
+    height: line.height ?? null,
+    expression: !line.subtotal && line.expression ? line.expression : null,
+    subtotal: line.subtotal ?? null,
+    value: line.subtotal ? subtotalValue(lines, index) : lineValue(line),
+  };
+}
+
+/**
+ * De afmetingenstaat van `items` (in documentvolgorde, al gefilterd op de
+ * gekozen variant): alleen posten met meetregels, elk voorafgegaan door de
+ * hoofdstukken erboven die nog niet getoond zijn.
+ */
+export function buildMeasurementSheet(items: readonly CostItem[]): MeasurementSheetEntry[] {
+  const byId = new Map(items.map((item) => [item.id, item]));
+  const shownChapters = new Set<string>();
+  const entries: MeasurementSheetEntry[] = [];
+  let lastChapterId: string | null = null;
+  const pushChapter = (chapter: CostItem) => {
+    entries.push({ kind: 'chapter', depth: chapter.depth, code: chapter.code ?? '', description: chapter.description ?? '' });
+    lastChapterId = chapter.id;
+  };
+
+  for (const item of items) {
+    const lines = item.measurementLines;
+    if (!lines?.length) continue;
+
+    // Hoofdstukken boven de post, van boven naar beneden.
+    const chapters: CostItem[] = [];
+    const seen = new Set<string>();
+    let parentId = item.parentId;
+    while (parentId && !seen.has(parentId)) {
+      seen.add(parentId);
+      const parent = byId.get(parentId);
+      if (!parent) break;
+      if (parent.rowType === 'chapter') chapters.unshift(parent);
+      parentId = parent.parentId;
+    }
+    for (const chapter of chapters) {
+      if (shownChapters.has(chapter.id)) continue;
+      shownChapters.add(chapter.id);
+      pushChapter(chapter);
+    }
+    // Kwam er sinds het eigen hoofdstuk een subhoofdstuk, dan herhaalt de kop;
+    // anders lijkt de post bij dat subhoofdstuk te horen.
+    const own = chapters[chapters.length - 1];
+    if (own && own.id !== lastChapterId) pushChapter(own);
+
+    entries.push({
+      kind: 'post',
+      depth: item.depth,
+      code: item.code ?? '',
+      description: item.description ?? '',
+      unit: item.unit ?? '',
+      quantity: item.quantity ?? null,
+      sum: measurementSum(lines),
+      quantityMatches: quantityMatchesLines(item),
+      lines: lines.map((_, index) => sheetLine(lines, index)),
+    });
+  }
+  return entries;
+}
