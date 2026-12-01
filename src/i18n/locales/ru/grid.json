@@ -267,6 +267,26 @@
     "expression": "Формула строки",
     "expressionHint": "Введите =a*b*c/2 для формулы строки: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Формула строки {{expression}}, действует и для строк ниже. Нажмите, чтобы изменить; очистите, чтобы удалить.",
-    "expressionContinued": "Та же формула строки, что выше: {{expression}}. Нажмите, чтобы изменить её начиная с этой строки."
+    "expressionContinued": "Та же формула строки, что выше: {{expression}}. Нажмите, чтобы изменить её начиная с этой строки.",
+    "shape": "Форма",
+    "shapeChoose": "Выбрать форму",
+    "shapeStandard": "Стандартная",
+    "shapeNote": "Каждая форма умножается на количество. ø — диаметр: укажите его в столбце {{length}}.",
+    "shapeWrongUnit": "Даёт {{unit}}; эта позиция в {{postUnit}}",
+    "shapeUnitConfirm": "Эта позиция в {{from}}. {{shape}} даёт {{to}}. Изменить единицу на {{to}}? Затем проверьте цену.",
+    "shapeUnitChanged": "Единица позиции: {{from}} → {{to}}",
+    "standardWrongUnit": "{{count}} размера дают {{unit}}; эта позиция в {{postUnit}}",
+    "fieldUnused": "Не учитывается для: {{shape}}",
+    "diameter": "Диаметр",
+    "shapes": {
+      "triangle": "Треугольник",
+      "trapezium": "Трапеция",
+      "circle": "Круг",
+      "halfCircle": "Полукруг",
+      "cylinder": "Цилиндр",
+      "cylinderMantle": "Боковая поверхность цилиндра",
+      "cone": "Конус",
+      "sphere": "Шар"
+    }
   }
 }

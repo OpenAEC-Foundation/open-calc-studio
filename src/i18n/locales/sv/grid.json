@@ -267,6 +267,26 @@
     "expression": "Radformel",
     "expressionHint": "Skriv =a*b*c/2 för en radformel: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Radformel {{expression}}, gäller även raderna nedanför. Klicka för att ändra; töm den för att ta bort den.",
-    "expressionContinued": "Samma radformel som ovan: {{expression}}. Klicka för att ändra den från den här raden."
+    "expressionContinued": "Samma radformel som ovan: {{expression}}. Klicka för att ändra den från den här raden.",
+    "shape": "Form",
+    "shapeChoose": "Välj form",
+    "shapeStandard": "Standard",
+    "shapeNote": "Varje form multipliceras med antalet. ø är diametern: ange den under {{length}}.",
+    "shapeWrongUnit": "Ger {{unit}}; denna post är i {{postUnit}}",
+    "shapeUnitConfirm": "Denna post är i {{from}}. {{shape}} ger {{to}}. Byta enhet till {{to}}? Kontrollera sedan priset.",
+    "shapeUnitChanged": "Postens enhet: {{from}} → {{to}}",
+    "standardWrongUnit": "{{count}} mått ger {{unit}}; denna post är i {{postUnit}}",
+    "fieldUnused": "Räknas inte för {{shape}}",
+    "diameter": "Diameter",
+    "shapes": {
+      "triangle": "Triangel",
+      "trapezium": "Parallelltrapets",
+      "circle": "Cirkel",
+      "halfCircle": "Halvcirkel",
+      "cylinder": "Cylinder",
+      "cylinderMantle": "Cylindermantel",
+      "cone": "Kon",
+      "sphere": "Klot"
+    }
   }
 }

@@ -67,7 +67,17 @@
     "subtotal": "Mezisoučet",
     "total": "Součet",
     "quantityDiffers": "Množství v rozpočtu: {{quantity}} {{unit}}; liší se od součtu řádků výměry.",
-    "none": "Tento rozpočet nemá žádné řádky výměry."
+    "none": "Tento rozpočet nemá žádné řádky výměry.",
+    "shapes": {
+      "triangle": "Trojúhelník",
+      "trapezium": "Lichoběžník",
+      "circle": "Kruh",
+      "halfCircle": "Půlkruh",
+      "cylinder": "Válec",
+      "cylinderMantle": "Plášť válce",
+      "cone": "Kužel",
+      "sphere": "Koule"
+    }
   },
   "meta": {
     "date": "Datum",

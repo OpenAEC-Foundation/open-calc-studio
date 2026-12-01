@@ -67,7 +67,17 @@
     "subtotal": "Ara toplam",
     "total": "Toplam",
     "quantityDiffers": "Keşifteki miktar: {{quantity}} {{unit}}; ölçü satırlarının toplamından farklı.",
-    "none": "Bu keşifte ölçü satırı yok."
+    "none": "Bu keşifte ölçü satırı yok.",
+    "shapes": {
+      "triangle": "Üçgen",
+      "trapezium": "Yamuk",
+      "circle": "Daire",
+      "halfCircle": "Yarım daire",
+      "cylinder": "Silindir",
+      "cylinderMantle": "Silindir yüzeyi",
+      "cone": "Koni",
+      "sphere": "Küre"
+    }
   },
   "meta": {
     "date": "Tarih",

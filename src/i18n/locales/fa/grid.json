@@ -267,6 +267,26 @@
     "expression": "فرمول سطر",
     "expressionHint": "برای فرمول سطر =a*b*c/2 را تایپ کنید: a = {{units}}، b = {{length}}، c = {{width}}، d = {{height}}، p = π",
     "expressionEdit": "فرمول سطر {{expression}}، برای سطرهای زیرین هم اعمال می‌شود. برای تغییر کلیک کنید؛ برای حذف خالی‌اش کنید.",
-    "expressionContinued": "همان فرمول سطر بالا: {{expression}}. برای تغییر آن از این سطر کلیک کنید."
+    "expressionContinued": "همان فرمول سطر بالا: {{expression}}. برای تغییر آن از این سطر کلیک کنید.",
+    "shape": "شکل",
+    "shapeChoose": "انتخاب شکل",
+    "shapeStandard": "استاندارد",
+    "shapeNote": "هر شکل در تعداد ضرب می‌شود. ø قطر است: آن را در {{length}} وارد کنید.",
+    "shapeWrongUnit": "{{unit}} می‌دهد؛ این ردیف به {{postUnit}} است",
+    "shapeUnitConfirm": "این ردیف به {{from}} است. {{shape}} {{to}} می‌دهد. واحد به {{to}} تغییر کند؟ سپس قیمت را بررسی کنید.",
+    "shapeUnitChanged": "واحد ردیف: {{from}} ← {{to}}",
+    "standardWrongUnit": "{{count}} اندازه {{unit}} می‌دهد؛ این ردیف به {{postUnit}} است",
+    "fieldUnused": "برای {{shape}} حساب نمی‌شود",
+    "diameter": "قطر",
+    "shapes": {
+      "triangle": "مثلث",
+      "trapezium": "ذوزنقه",
+      "circle": "دایره",
+      "halfCircle": "نیم‌دایره",
+      "cylinder": "استوانه",
+      "cylinderMantle": "سطح جانبی استوانه",
+      "cone": "مخروط",
+      "sphere": "کره"
+    }
   }
 }

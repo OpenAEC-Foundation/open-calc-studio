@@ -267,6 +267,26 @@
     "expression": "Rumus baris",
     "expressionHint": "Ketik =a*b*c/2 untuk rumus baris: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Rumus baris {{expression}}, berlaku juga untuk baris di bawahnya. Klik untuk mengubah; kosongkan untuk menghapus.",
-    "expressionContinued": "Rumus baris sama seperti di atas: {{expression}}. Klik untuk mengubahnya mulai baris ini."
+    "expressionContinued": "Rumus baris sama seperti di atas: {{expression}}. Klik untuk mengubahnya mulai baris ini.",
+    "shape": "Bentuk",
+    "shapeChoose": "Pilih bentuk",
+    "shapeStandard": "Standar",
+    "shapeNote": "Setiap bentuk dikalikan dengan jumlah. ø adalah diameter: isi di {{length}}.",
+    "shapeWrongUnit": "Menghasilkan {{unit}}; item ini dalam {{postUnit}}",
+    "shapeUnitConfirm": "Item ini dalam {{from}}. {{shape}} menghasilkan {{to}}. Ubah satuan menjadi {{to}}? Periksa harganya setelah itu.",
+    "shapeUnitChanged": "Satuan item: {{from}} → {{to}}",
+    "standardWrongUnit": "{{count}} ukuran menghasilkan {{unit}}; item ini dalam {{postUnit}}",
+    "fieldUnused": "Tidak dihitung untuk {{shape}}",
+    "diameter": "Diameter",
+    "shapes": {
+      "triangle": "Segitiga",
+      "trapezium": "Trapesium",
+      "circle": "Lingkaran",
+      "halfCircle": "Setengah lingkaran",
+      "cylinder": "Silinder",
+      "cylinderMantle": "Selimut silinder",
+      "cone": "Kerucut",
+      "sphere": "Bola"
+    }
   }
 }

@@ -267,6 +267,26 @@
     "expression": "ສູດແຖວ",
     "expressionHint": "ພິມ =a*b*c/2 ສຳລັບສູດແຖວ: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "ສູດແຖວ {{expression}} ໃຊ້ກັບແຖວລຸ່ມນຳ. ຄລິກເພື່ອປ່ຽນ; ລຶບໃຫ້ຫວ່າງເພື່ອເອົາອອກ.",
-    "expressionContinued": "ສູດແຖວດຽວກັບຂ້າງເທິງ: {{expression}}. ຄລິກເພື່ອປ່ຽນຕັ້ງແຕ່ແຖວນີ້."
+    "expressionContinued": "ສູດແຖວດຽວກັບຂ້າງເທິງ: {{expression}}. ຄລິກເພື່ອປ່ຽນຕັ້ງແຕ່ແຖວນີ້.",
+    "shape": "ຮູບຮ່າງ",
+    "shapeChoose": "ເລືອກຮູບຮ່າງ",
+    "shapeStandard": "ມາດຕະຖານ",
+    "shapeNote": "ທຸກຮູບຮ່າງຄູນດ້ວຍຈຳນວນ. ø ແມ່ນເສັ້ນຜ່ານສູນກາງ: ໃສ່ໃນ {{length}}.",
+    "shapeWrongUnit": "ໃຫ້ {{unit}}; ລາຍການນີ້ເປັນ {{postUnit}}",
+    "shapeUnitConfirm": "ລາຍການນີ້ເປັນ {{from}}. {{shape}} ໃຫ້ {{to}}. ປ່ຽນຫົວໜ່ວຍເປັນ {{to}} ບໍ? ຈາກນັ້ນກວດລາຄາ.",
+    "shapeUnitChanged": "ຫົວໜ່ວຍຂອງລາຍການ: {{from}} → {{to}}",
+    "standardWrongUnit": "{{count}} ຂະໜາດໃຫ້ {{unit}}; ລາຍການນີ້ເປັນ {{postUnit}}",
+    "fieldUnused": "ບໍ່ນັບສຳລັບ {{shape}}",
+    "diameter": "ເສັ້ນຜ່ານສູນກາງ",
+    "shapes": {
+      "triangle": "ສາມແຈ",
+      "trapezium": "ສີ່ແຈຄາງໝູ",
+      "circle": "ວົງມົນ",
+      "halfCircle": "ເຄິ່ງວົງມົນ",
+      "cylinder": "ທໍ່ກະບອກ",
+      "cylinderMantle": "ພື້ນຜິວຂ້າງທໍ່ກະບອກ",
+      "cone": "ໂກນ",
+      "sphere": "ໜ່ວຍກົມ"
+    }
   }
 }

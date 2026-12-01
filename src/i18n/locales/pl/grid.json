@@ -267,6 +267,26 @@
     "expression": "Formuła wiersza",
     "expressionHint": "Wpisz =a*b*c/2, aby dodać formułę wiersza: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Formuła wiersza {{expression}}, dotyczy też wierszy poniżej. Kliknij, aby zmienić; wyczyść, aby usunąć.",
-    "expressionContinued": "Ta sama formuła wiersza co wyżej: {{expression}}. Kliknij, aby zmienić ją od tego wiersza."
+    "expressionContinued": "Ta sama formuła wiersza co wyżej: {{expression}}. Kliknij, aby zmienić ją od tego wiersza.",
+    "shape": "Kształt",
+    "shapeChoose": "Wybierz kształt",
+    "shapeStandard": "Standardowy",
+    "shapeNote": "Każdy kształt jest mnożony przez ilość. ø to średnica: wpisz ją w kolumnie {{length}}.",
+    "shapeWrongUnit": "Daje {{unit}}; ta pozycja jest w {{postUnit}}",
+    "shapeUnitConfirm": "Ta pozycja jest w {{from}}. {{shape}} daje {{to}}. Zmienić jednostkę na {{to}}? Sprawdź potem cenę.",
+    "shapeUnitChanged": "Jednostka pozycji: {{from}} → {{to}}",
+    "standardWrongUnit": "{{count}} wymiary dają {{unit}}; ta pozycja jest w {{postUnit}}",
+    "fieldUnused": "Nie liczy się dla: {{shape}}",
+    "diameter": "Średnica",
+    "shapes": {
+      "triangle": "Trójkąt",
+      "trapezium": "Trapez",
+      "circle": "Koło",
+      "halfCircle": "Półkole",
+      "cylinder": "Walec",
+      "cylinderMantle": "Powierzchnia boczna walca",
+      "cone": "Stożek",
+      "sphere": "Kula"
+    }
   }
 }

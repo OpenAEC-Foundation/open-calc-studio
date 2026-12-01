@@ -267,6 +267,26 @@
     "expression": "লাইন সূত্র",
     "expressionHint": "লাইন সূত্রের জন্য =a*b*c/2 লিখুন: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "লাইন সূত্র {{expression}}, নিচের লাইনগুলোতেও প্রযোজ্য। পরিবর্তন করতে ক্লিক করুন; সরাতে খালি করুন।",
-    "expressionContinued": "উপরের মতো একই লাইন সূত্র: {{expression}}। এই লাইন থেকে পরিবর্তন করতে ক্লিক করুন।"
+    "expressionContinued": "উপরের মতো একই লাইন সূত্র: {{expression}}। এই লাইন থেকে পরিবর্তন করতে ক্লিক করুন।",
+    "shape": "আকার",
+    "shapeChoose": "আকার বাছুন",
+    "shapeStandard": "সাধারণ",
+    "shapeNote": "প্রতিটি আকার সংখ্যা দিয়ে গুণ হয়। ø হলো ব্যাস: এটি {{length}}-এ লিখুন।",
+    "shapeWrongUnit": "{{unit}} দেয়; এই আইটেমটি {{postUnit}}-এ",
+    "shapeUnitConfirm": "এই আইটেমটি {{from}}-এ। {{shape}} {{to}} দেয়। একক {{to}}-এ বদলাবেন? এরপর দাম যাচাই করুন।",
+    "shapeUnitChanged": "আইটেমের একক: {{from}} → {{to}}",
+    "standardWrongUnit": "{{count}}টি মাপ {{unit}} দেয়; এই আইটেমটি {{postUnit}}-এ",
+    "fieldUnused": "{{shape}}-এর জন্য গণনা হয় না",
+    "diameter": "ব্যাস",
+    "shapes": {
+      "triangle": "ত্রিভুজ",
+      "trapezium": "ট্রাপিজিয়াম",
+      "circle": "বৃত্ত",
+      "halfCircle": "অর্ধবৃত্ত",
+      "cylinder": "সিলিন্ডার",
+      "cylinderMantle": "সিলিন্ডারের বক্রতল",
+      "cone": "কোণক",
+      "sphere": "গোলক"
+    }
   }
 }

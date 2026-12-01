@@ -267,6 +267,26 @@
     "expression": "נוסחת שורה",
     "expressionHint": "הקלידו =a*b*c/2 לנוסחת שורה: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "נוסחת שורה {{expression}}, חלה גם על השורות שמתחת. לחצו לשינוי; רוקנו כדי להסיר.",
-    "expressionContinued": "אותה נוסחת שורה כמו למעלה: {{expression}}. לחצו כדי לשנות אותה החל משורה זו."
+    "expressionContinued": "אותה נוסחת שורה כמו למעלה: {{expression}}. לחצו כדי לשנות אותה החל משורה זו.",
+    "shape": "צורה",
+    "shapeChoose": "בחירת צורה",
+    "shapeStandard": "רגיל",
+    "shapeNote": "כל צורה מוכפלת בכמות. ø הוא הקוטר: הזינו אותו תחת {{length}}.",
+    "shapeWrongUnit": "נותן {{unit}}; סעיף זה ב־{{postUnit}}",
+    "shapeUnitConfirm": "סעיף זה ב־{{from}}. {{shape}} נותן {{to}}. לשנות את היחידה ל־{{to}}? בדקו אחר כך את המחיר.",
+    "shapeUnitChanged": "יחידת הסעיף: {{from}} ← {{to}}",
+    "standardWrongUnit": "{{count}} מידות נותנות {{unit}}; סעיף זה ב־{{postUnit}}",
+    "fieldUnused": "לא נספר עבור {{shape}}",
+    "diameter": "קוטר",
+    "shapes": {
+      "triangle": "משולש",
+      "trapezium": "טרפז",
+      "circle": "עיגול",
+      "halfCircle": "חצי עיגול",
+      "cylinder": "גליל",
+      "cylinderMantle": "מעטפת גליל",
+      "cone": "חרוט",
+      "sphere": "כדור"
+    }
   }
 }

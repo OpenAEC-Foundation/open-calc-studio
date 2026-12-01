@@ -67,7 +67,17 @@
     "subtotal": "סכום ביניים",
     "total": "סה״כ",
     "quantityDiffers": "הכמות באומדן: {{quantity}} {{unit}}; היא שונה מסך שורות המדידה.",
-    "none": "באומדן זה אין שורות מדידה."
+    "none": "באומדן זה אין שורות מדידה.",
+    "shapes": {
+      "triangle": "משולש",
+      "trapezium": "טרפז",
+      "circle": "עיגול",
+      "halfCircle": "חצי עיגול",
+      "cylinder": "גליל",
+      "cylinderMantle": "מעטפת גליל",
+      "cone": "חרוט",
+      "sphere": "כדור"
+    }
   },
   "meta": {
     "date": "תאריך",

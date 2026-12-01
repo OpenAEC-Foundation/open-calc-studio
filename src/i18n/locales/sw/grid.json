@@ -267,6 +267,26 @@
     "expression": "Fomula ya mstari",
     "expressionHint": "Andika =a*b*c/2 kwa fomula ya mstari: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Fomula ya mstari {{expression}}, inatumika pia kwa mistari iliyo chini. Bofya kubadilisha; iache tupu kuiondoa.",
-    "expressionContinued": "Fomula ile ile ya mstari kama hapo juu: {{expression}}. Bofya kuibadilisha kuanzia mstari huu."
+    "expressionContinued": "Fomula ile ile ya mstari kama hapo juu: {{expression}}. Bofya kuibadilisha kuanzia mstari huu.",
+    "shape": "Umbo",
+    "shapeChoose": "Chagua umbo",
+    "shapeStandard": "Kawaida",
+    "shapeNote": "Kila umbo huzidishwa kwa idadi. ø ni kipenyo: kiweke chini ya {{length}}.",
+    "shapeWrongUnit": "Inatoa {{unit}}; kipengee hiki kiko katika {{postUnit}}",
+    "shapeUnitConfirm": "Kipengee hiki kiko katika {{from}}. {{shape}} inatoa {{to}}. Badilisha kipimo kuwa {{to}}? Kisha kagua bei.",
+    "shapeUnitChanged": "Kipimo cha kipengee: {{from}} → {{to}}",
+    "standardWrongUnit": "Vipimo {{count}} vinatoa {{unit}}; kipengee hiki kiko katika {{postUnit}}",
+    "fieldUnused": "Haihesabiwi kwa {{shape}}",
+    "diameter": "Kipenyo",
+    "shapes": {
+      "triangle": "Pembetatu",
+      "trapezium": "Trapeza",
+      "circle": "Duara",
+      "halfCircle": "Nusu duara",
+      "cylinder": "Silinda",
+      "cylinderMantle": "Uso wa silinda",
+      "cone": "Koni",
+      "sphere": "Tufe"
+    }
   }
 }

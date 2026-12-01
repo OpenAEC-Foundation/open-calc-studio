@@ -267,6 +267,26 @@
     "expression": "行公式",
     "expressionHint": "输入 =a*b*c/2 作为行公式：a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "行公式 {{expression}}，也适用于下方各行。点击修改；清空即删除。",
-    "expressionContinued": "与上方相同的行公式：{{expression}}。点击可从此行起修改。"
+    "expressionContinued": "与上方相同的行公式：{{expression}}。点击可从此行起修改。",
+    "shape": "形状",
+    "shapeChoose": "选择形状",
+    "shapeStandard": "标准",
+    "shapeNote": "每种形状都会乘以数量。ø 为直径：请填写在 {{length}} 中。",
+    "shapeWrongUnit": "结果为 {{unit}}；此项单位为 {{postUnit}}",
+    "shapeUnitConfirm": "此项单位为 {{from}}。{{shape}} 的结果为 {{to}}。是否将单位改为 {{to}}？之后请检查价格。",
+    "shapeUnitChanged": "项目单位：{{from}} → {{to}}",
+    "standardWrongUnit": "{{count}} 个尺寸得出 {{unit}}；此项单位为 {{postUnit}}",
+    "fieldUnused": "不用于{{shape}}",
+    "diameter": "直径",
+    "shapes": {
+      "triangle": "三角形",
+      "trapezium": "梯形",
+      "circle": "圆",
+      "halfCircle": "半圆",
+      "cylinder": "圆柱",
+      "cylinderMantle": "圆柱侧面",
+      "cone": "圆锥",
+      "sphere": "球"
+    }
   }
 }

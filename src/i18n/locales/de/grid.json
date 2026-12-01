@@ -267,6 +267,26 @@
     "expression": "Zeilenformel",
     "expressionHint": "Geben Sie =a*b*c/2 für eine Zeilenformel ein: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Zeilenformel {{expression}}, gilt auch für die Zeilen darunter. Klicken zum Ändern; leeren zum Entfernen.",
-    "expressionContinued": "Gleiche Zeilenformel wie oben: {{expression}}. Klicken, um sie ab dieser Zeile zu ändern."
+    "expressionContinued": "Gleiche Zeilenformel wie oben: {{expression}}. Klicken, um sie ab dieser Zeile zu ändern.",
+    "shape": "Form",
+    "shapeChoose": "Form wählen",
+    "shapeStandard": "Standard",
+    "shapeNote": "Jede Form wird mit der Anzahl multipliziert. ø ist der Durchmesser: unter {{length}} eintragen.",
+    "shapeWrongUnit": "Ergibt {{unit}}; diese Position ist in {{postUnit}}",
+    "shapeUnitConfirm": "Diese Position ist in {{from}}. {{shape}} ergibt {{to}}. Einheit auf {{to}} ändern? Prüfen Sie danach den Preis.",
+    "shapeUnitChanged": "Einheit der Position: {{from}} → {{to}}",
+    "standardWrongUnit": "{{count}} Maße ergeben {{unit}}; diese Position ist in {{postUnit}}",
+    "fieldUnused": "Zählt nicht für {{shape}}",
+    "diameter": "Durchmesser",
+    "shapes": {
+      "triangle": "Dreieck",
+      "trapezium": "Trapez",
+      "circle": "Kreis",
+      "halfCircle": "Halbkreis",
+      "cylinder": "Zylinder",
+      "cylinderMantle": "Zylindermantel",
+      "cone": "Kegel",
+      "sphere": "Kugel"
+    }
   }
 }

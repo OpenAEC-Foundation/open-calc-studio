@@ -67,7 +67,17 @@
     "subtotal": "Delsumma",
     "total": "Summa",
     "quantityDiffers": "Mängd i kalkylen: {{quantity}} {{unit}}; den avviker från summan av mängdraderna.",
-    "none": "Den här kalkylen har inga mängdrader."
+    "none": "Den här kalkylen har inga mängdrader.",
+    "shapes": {
+      "triangle": "Triangel",
+      "trapezium": "Parallelltrapets",
+      "circle": "Cirkel",
+      "halfCircle": "Halvcirkel",
+      "cylinder": "Cylinder",
+      "cylinderMantle": "Cylindermantel",
+      "cone": "Kon",
+      "sphere": "Klot"
+    }
   },
   "meta": {
     "date": "Datum",

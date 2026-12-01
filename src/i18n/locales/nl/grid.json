@@ -267,6 +267,26 @@
     "expression": "Regelformule",
     "expressionHint": "Typ =a*b*c/2 voor een regelformule: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Regelformule {{expression}}, geldt ook voor de regels eronder. Klik om te wijzigen; leegmaken haalt hem weg.",
-    "expressionContinued": "Zelfde regelformule als erboven: {{expression}}. Klik om hem vanaf deze regel te wijzigen."
+    "expressionContinued": "Zelfde regelformule als erboven: {{expression}}. Klik om hem vanaf deze regel te wijzigen.",
+    "shape": "Vorm",
+    "shapeChoose": "Vorm kiezen",
+    "shapeStandard": "Standaard",
+    "shapeNote": "Elke vorm telt maal het aantal. ø is de diameter: vul die in bij {{length}}.",
+    "shapeWrongUnit": "Geeft {{unit}}; deze post is in {{postUnit}}",
+    "shapeUnitConfirm": "Deze post is in {{from}}. {{shape}} geeft {{to}}. Eenheid veranderen naar {{to}}? Controleer daarna de prijs.",
+    "shapeUnitChanged": "Eenheid van de post: {{from}} → {{to}}",
+    "standardWrongUnit": "{{count}} maten geven {{unit}}; deze post is in {{postUnit}}",
+    "fieldUnused": "Telt niet mee voor {{shape}}",
+    "diameter": "Diameter",
+    "shapes": {
+      "triangle": "Driehoek",
+      "trapezium": "Trapezium",
+      "circle": "Cirkel",
+      "halfCircle": "Halve cirkel",
+      "cylinder": "Cilinder",
+      "cylinderMantle": "Cilindermantel",
+      "cone": "Kegel",
+      "sphere": "Bol"
+    }
   }
 }

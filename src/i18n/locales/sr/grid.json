@@ -267,6 +267,26 @@
     "expression": "Formula reda",
     "expressionHint": "Upišite =a*b*c/2 za formulu reda: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Formula reda {{expression}}, važi i za redove ispod. Kliknite da je promenite; ispraznite je da je uklonite.",
-    "expressionContinued": "Ista formula reda kao gore: {{expression}}. Kliknite da je promenite od ovog reda."
+    "expressionContinued": "Ista formula reda kao gore: {{expression}}. Kliknite da je promenite od ovog reda.",
+    "shape": "Облик",
+    "shapeChoose": "Изабери облик",
+    "shapeStandard": "Стандардно",
+    "shapeNote": "Сваки облик се множи бројем. ø је пречник: унесите га под {{length}}.",
+    "shapeWrongUnit": "Даје {{unit}}; ова ставка је у {{postUnit}}",
+    "shapeUnitConfirm": "Ова ставка је у {{from}}. {{shape}} даје {{to}}. Променити јединицу у {{to}}? Затим проверите цену.",
+    "shapeUnitChanged": "Јединица ставке: {{from}} → {{to}}",
+    "standardWrongUnit": "{{count}} мере дају {{unit}}; ова ставка је у {{postUnit}}",
+    "fieldUnused": "Не рачуна се за: {{shape}}",
+    "diameter": "Пречник",
+    "shapes": {
+      "triangle": "Троугао",
+      "trapezium": "Трапез",
+      "circle": "Круг",
+      "halfCircle": "Полукруг",
+      "cylinder": "Ваљак",
+      "cylinderMantle": "Омотач ваљка",
+      "cone": "Купа",
+      "sphere": "Лопта"
+    }
   }
 }

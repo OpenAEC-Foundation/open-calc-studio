@@ -267,6 +267,26 @@
     "expression": "Vzorec řádku",
     "expressionHint": "Napište =a*b*c/2 pro vzorec řádku: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Vzorec řádku {{expression}}, platí i pro řádky pod ním. Klikněte pro změnu; vymazáním jej odstraníte.",
-    "expressionContinued": "Stejný vzorec řádku jako výše: {{expression}}. Klikněte pro změnu od tohoto řádku."
+    "expressionContinued": "Stejný vzorec řádku jako výše: {{expression}}. Klikněte pro změnu od tohoto řádku.",
+    "shape": "Tvar",
+    "shapeChoose": "Zvolit tvar",
+    "shapeStandard": "Standardní",
+    "shapeNote": "Každý tvar se násobí počtem. ø je průměr: zadejte ho do sloupce {{length}}.",
+    "shapeWrongUnit": "Dává {{unit}}; tato položka je v {{postUnit}}",
+    "shapeUnitConfirm": "Tato položka je v {{from}}. {{shape}} dává {{to}}. Změnit jednotku na {{to}}? Poté zkontrolujte cenu.",
+    "shapeUnitChanged": "Jednotka položky: {{from}} → {{to}}",
+    "standardWrongUnit": "{{count}} rozměry dávají {{unit}}; tato položka je v {{postUnit}}",
+    "fieldUnused": "Nepočítá se pro: {{shape}}",
+    "diameter": "Průměr",
+    "shapes": {
+      "triangle": "Trojúhelník",
+      "trapezium": "Lichoběžník",
+      "circle": "Kruh",
+      "halfCircle": "Půlkruh",
+      "cylinder": "Válec",
+      "cylinderMantle": "Plášť válce",
+      "cone": "Kužel",
+      "sphere": "Koule"
+    }
   }
 }

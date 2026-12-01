@@ -67,7 +67,17 @@
     "subtotal": "Suma częściowa",
     "total": "Suma",
     "quantityDiffers": "Ilość w kosztorysie: {{quantity}} {{unit}}; różni się od sumy wierszy przedmiaru.",
-    "none": "Ten kosztorys nie ma wierszy przedmiaru."
+    "none": "Ten kosztorys nie ma wierszy przedmiaru.",
+    "shapes": {
+      "triangle": "Trójkąt",
+      "trapezium": "Trapez",
+      "circle": "Koło",
+      "halfCircle": "Półkole",
+      "cylinder": "Walec",
+      "cylinderMantle": "Powierzchnia boczna walca",
+      "cone": "Stożek",
+      "sphere": "Kula"
+    }
   },
   "meta": {
     "date": "Data",

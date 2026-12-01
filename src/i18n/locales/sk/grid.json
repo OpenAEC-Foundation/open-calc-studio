@@ -267,6 +267,26 @@
     "expression": "Vzorec riadku",
     "expressionHint": "Napíšte =a*b*c/2 pre vzorec riadku: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Vzorec riadku {{expression}}, platí aj pre riadky pod ním. Kliknutím ho zmeníte; vymazaním ho odstránite.",
-    "expressionContinued": "Rovnaký vzorec riadku ako vyššie: {{expression}}. Kliknutím ho zmeníte od tohto riadku."
+    "expressionContinued": "Rovnaký vzorec riadku ako vyššie: {{expression}}. Kliknutím ho zmeníte od tohto riadku.",
+    "shape": "Tvar",
+    "shapeChoose": "Zvoliť tvar",
+    "shapeStandard": "Štandardný",
+    "shapeNote": "Každý tvar sa násobí počtom. ø je priemer: zadajte ho do stĺpca {{length}}.",
+    "shapeWrongUnit": "Dáva {{unit}}; táto položka je v {{postUnit}}",
+    "shapeUnitConfirm": "Táto položka je v {{from}}. {{shape}} dáva {{to}}. Zmeniť jednotku na {{to}}? Potom skontrolujte cenu.",
+    "shapeUnitChanged": "Jednotka položky: {{from}} → {{to}}",
+    "standardWrongUnit": "{{count}} rozmery dávajú {{unit}}; táto položka je v {{postUnit}}",
+    "fieldUnused": "Nepočíta sa pre: {{shape}}",
+    "diameter": "Priemer",
+    "shapes": {
+      "triangle": "Trojuholník",
+      "trapezium": "Lichobežník",
+      "circle": "Kruh",
+      "halfCircle": "Polkruh",
+      "cylinder": "Valec",
+      "cylinderMantle": "Plášť valca",
+      "cone": "Kužeľ",
+      "sphere": "Guľa"
+    }
   }
 }

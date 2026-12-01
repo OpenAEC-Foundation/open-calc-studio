@@ -67,7 +67,17 @@
     "subtotal": "Részösszeg",
     "total": "Összeg",
     "quantityDiffers": "Mennyiség a költségvetésben: {{quantity}} {{unit}}; eltér a felmérési sorok összegétől.",
-    "none": "Ebben a költségvetésben nincsenek felmérési sorok."
+    "none": "Ebben a költségvetésben nincsenek felmérési sorok.",
+    "shapes": {
+      "triangle": "Háromszög",
+      "trapezium": "Trapéz",
+      "circle": "Kör",
+      "halfCircle": "Félkör",
+      "cylinder": "Henger",
+      "cylinderMantle": "Hengerpalást",
+      "cone": "Kúp",
+      "sphere": "Gömb"
+    }
   },
   "meta": {
     "date": "Dátum",

@@ -67,7 +67,17 @@
     "subtotal": "Sous-total",
     "total": "Total",
     "quantityDiffers": "Quantité dans le devis : {{quantity}} {{unit}} ; elle diffère du total des lignes de métré.",
-    "none": "Ce devis n'a pas de lignes de métré."
+    "none": "Ce devis n'a pas de lignes de métré.",
+    "shapes": {
+      "triangle": "Triangle",
+      "trapezium": "Trapèze",
+      "circle": "Cercle",
+      "halfCircle": "Demi-cercle",
+      "cylinder": "Cylindre",
+      "cylinderMantle": "Surface de cylindre",
+      "cone": "Cône",
+      "sphere": "Sphère"
+    }
   },
   "meta": {
     "date": "Date",

@@ -67,7 +67,17 @@
     "subtotal": "Subtotale",
     "total": "Totale",
     "quantityDiffers": "Quantità nel computo: {{quantity}} {{unit}}; differisce dal totale delle righe di misura.",
-    "none": "Questo computo non ha righe di misura."
+    "none": "Questo computo non ha righe di misura.",
+    "shapes": {
+      "triangle": "Triangolo",
+      "trapezium": "Trapezio",
+      "circle": "Cerchio",
+      "halfCircle": "Semicerchio",
+      "cylinder": "Cilindro",
+      "cylinderMantle": "Superficie del cilindro",
+      "cone": "Cono",
+      "sphere": "Sfera"
+    }
   },
   "meta": {
     "date": "Data",

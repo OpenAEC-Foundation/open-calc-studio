@@ -267,6 +267,26 @@
     "expression": "Rivikaava",
     "expressionHint": "Kirjoita =a*b*c/2 rivikaavaksi: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Rivikaava {{expression}}, koskee myös alla olevia rivejä. Muuta napsauttamalla; tyhjennä poistaaksesi.",
-    "expressionContinued": "Sama rivikaava kuin yllä: {{expression}}. Napsauta muuttaaksesi sitä tästä rivistä alkaen."
+    "expressionContinued": "Sama rivikaava kuin yllä: {{expression}}. Napsauta muuttaaksesi sitä tästä rivistä alkaen.",
+    "shape": "Muoto",
+    "shapeChoose": "Valitse muoto",
+    "shapeStandard": "Vakio",
+    "shapeNote": "Jokainen muoto kerrotaan määrällä. ø on halkaisija: syötä se sarakkeeseen {{length}}.",
+    "shapeWrongUnit": "Antaa {{unit}}; tämä nimike on yksikössä {{postUnit}}",
+    "shapeUnitConfirm": "Tämä nimike on yksikössä {{from}}. {{shape}} antaa {{to}}. Vaihdetaanko yksiköksi {{to}}? Tarkista sen jälkeen hinta.",
+    "shapeUnitChanged": "Nimikkeen yksikkö: {{from}} → {{to}}",
+    "standardWrongUnit": "{{count}} mittaa antaa {{unit}}; tämä nimike on yksikössä {{postUnit}}",
+    "fieldUnused": "Ei käytetä muodossa {{shape}}",
+    "diameter": "Halkaisija",
+    "shapes": {
+      "triangle": "Kolmio",
+      "trapezium": "Puolisuunnikas",
+      "circle": "Ympyrä",
+      "halfCircle": "Puoliympyrä",
+      "cylinder": "Lieriö",
+      "cylinderMantle": "Lieriön vaippa",
+      "cone": "Kartio",
+      "sphere": "Pallo"
+    }
   }
 }

@@ -267,6 +267,26 @@
     "expression": "Satır formülü",
     "expressionHint": "Satır formülü için =a*b*c/2 yazın: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Satır formülü {{expression}}, alttaki satırlar için de geçerli. Değiştirmek için tıklayın; kaldırmak için boşaltın.",
-    "expressionContinued": "Yukarıdakiyle aynı satır formülü: {{expression}}. Bu satırdan itibaren değiştirmek için tıklayın."
+    "expressionContinued": "Yukarıdakiyle aynı satır formülü: {{expression}}. Bu satırdan itibaren değiştirmek için tıklayın.",
+    "shape": "Şekil",
+    "shapeChoose": "Şekil seç",
+    "shapeStandard": "Standart",
+    "shapeNote": "Her şekil adetle çarpılır. ø çaptır: {{length}} sütununa girin.",
+    "shapeWrongUnit": "{{unit}} verir; bu kalem {{postUnit}} cinsinden",
+    "shapeUnitConfirm": "Bu kalem {{from}} cinsinden. {{shape}} {{to}} verir. Birim {{to}} olarak değiştirilsin mi? Ardından fiyatı kontrol edin.",
+    "shapeUnitChanged": "Kalem birimi: {{from}} → {{to}}",
+    "standardWrongUnit": "{{count}} ölçü {{unit}} verir; bu kalem {{postUnit}} cinsinden",
+    "fieldUnused": "{{shape}} için kullanılmaz",
+    "diameter": "Çap",
+    "shapes": {
+      "triangle": "Üçgen",
+      "trapezium": "Yamuk",
+      "circle": "Daire",
+      "halfCircle": "Yarım daire",
+      "cylinder": "Silindir",
+      "cylinderMantle": "Silindir yüzeyi",
+      "cone": "Koni",
+      "sphere": "Küre"
+    }
   }
 }

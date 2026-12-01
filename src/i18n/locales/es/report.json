@@ -67,7 +67,17 @@
     "subtotal": "Subtotal",
     "total": "Total",
     "quantityDiffers": "Cantidad en el presupuesto: {{quantity}} {{unit}}; difiere del total de las líneas de medición.",
-    "none": "Este presupuesto no tiene líneas de medición."
+    "none": "Este presupuesto no tiene líneas de medición.",
+    "shapes": {
+      "triangle": "Triángulo",
+      "trapezium": "Trapecio",
+      "circle": "Círculo",
+      "halfCircle": "Semicírculo",
+      "cylinder": "Cilindro",
+      "cylinderMantle": "Superficie de cilindro",
+      "cone": "Cono",
+      "sphere": "Esfera"
+    }
   },
   "meta": {
     "date": "Fecha",

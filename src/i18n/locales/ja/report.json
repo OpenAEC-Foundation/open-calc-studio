@@ -67,7 +67,17 @@
     "subtotal": "小計",
     "total": "合計",
     "quantityDiffers": "積算の数量: {{quantity}} {{unit}}。数量明細行の合計と一致しません。",
-    "none": "この積算には数量明細行がありません。"
+    "none": "この積算には数量明細行がありません。",
+    "shapes": {
+      "triangle": "三角形",
+      "trapezium": "台形",
+      "circle": "円",
+      "halfCircle": "半円",
+      "cylinder": "円柱",
+      "cylinderMantle": "円柱の側面",
+      "cone": "円錐",
+      "sphere": "球"
+    }
   },
   "meta": {
     "date": "日付",
