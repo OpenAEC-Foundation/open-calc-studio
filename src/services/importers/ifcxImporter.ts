@@ -3,6 +3,8 @@ import { makeCostItem, normalizeUnit } from './core';
 import type { ImportResult } from './types';
 import type { Branch, CostItem, CostSchedule, ResourceType, RowType } from '@/types/costModel';
 import { importOpenaecIfcx } from './openaecIfcxImporter';
+import { canHaveMeasurementLines } from '@/services/measurement/measurementLines';
+import { importMeasurementLines } from '@/services/measurement/measurementLinesExchange';
 
 /**
  * IfcX-JSON importer (IFC5-development / IfcX-alpha).
@@ -143,6 +145,13 @@ export function importIfcx(jsonText: string): ImportResult {
     if (guid) partial.ifcGuid = guid;
 
     const item = makeCostItem(partial);
+    // Meetregels (#45). De hoeveelheid blijft die uit het bestand; wijkt ze af van de som,
+    // dan toont het tabelletje dat, net als bij een ander bestand van buiten.
+    const measurementLines = canHaveMeasurementLines(item) ? importMeasurementLines(a['ifcx::ocs::measurementLines']) : undefined;
+    if (measurementLines) {
+      item.measurementLines = measurementLines;
+      if (a['ifcx::ocs::measurementLinesCollapsed'] === true) item.measurementLinesCollapsed = true;
+    }
     items.push(item);
 
     for (const child of orderedChildren(node)) walk(child, item.id, depth + 1);

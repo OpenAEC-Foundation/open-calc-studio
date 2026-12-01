@@ -1,6 +1,8 @@
 import { COST_ROW_TYPES } from '@/types/costModel';
 import type { CostItem, CostSchedule, CostUnit, ResourceType, RowType } from '@/types/costModel';
 import { decodeStepString, generateIfcGuid } from './ifcHelpers';
+import { canHaveMeasurementLines } from '@/services/measurement/measurementLines';
+import { importMeasurementLines } from '@/services/measurement/measurementLinesExchange';
 
 interface StepEntity {
   id: number;
@@ -155,23 +157,44 @@ export function parseIfcCostFile(content: string): { schedule: CostSchedule; ite
   }
 
   // Property sets per object (IfcRelDefinesByProperties): setnaam → eigenschap → waarde.
-  const psetsByObject = new Map<number, Map<string, Map<string, string | number | null>>>();
-  for (const rel of entities.filter((e) => e.type === 'IFCRELDEFINESBYPROPERTIES')) {
-    const rArgs = splitStepArgs(rel.args);
-    const pset = entityMap.get(extractRef(rArgs[5] ?? '$') ?? -1);
-    if (!pset || pset.type !== 'IFCPROPERTYSET') continue;
-    const psArgs = splitStepArgs(pset.args);
-    const props = new Map<string, string | number | null>();
-    for (const ref of extractRefs(psArgs[4] ?? '()')) {
+  // Samengestelde eigenschappen (IfcComplexProperty) staan apart: setnaam → naam → leden.
+  type PropValues = Map<string, string | number | null>;
+  const singleValues = (refs: number[]): PropValues => {
+    const props: PropValues = new Map();
+    for (const ref of refs) {
       const prop = entityMap.get(ref);
       if (prop?.type !== 'IFCPROPERTYSINGLEVALUE') continue;
       const propArgs = splitStepArgs(prop.args);
       props.set(extractString(propArgs[0] ?? '$'), extractTypedValue(propArgs[2] ?? '$'));
     }
+    return props;
+  };
+  const psetsByObject = new Map<number, Map<string, PropValues>>();
+  const complexByObject = new Map<number, Map<string, Map<string, PropValues>>>();
+  for (const rel of entities.filter((e) => e.type === 'IFCRELDEFINESBYPROPERTIES')) {
+    const rArgs = splitStepArgs(rel.args);
+    const pset = entityMap.get(extractRef(rArgs[5] ?? '$') ?? -1);
+    if (!pset || pset.type !== 'IFCPROPERTYSET') continue;
+    const psArgs = splitStepArgs(pset.args);
+    const propRefs = extractRefs(psArgs[4] ?? '()');
+    const props = singleValues(propRefs);
+    const complex = new Map<string, PropValues>();
+    for (const ref of propRefs) {
+      const prop = entityMap.get(ref);
+      if (prop?.type !== 'IFCCOMPLEXPROPERTY') continue;
+      const propArgs = splitStepArgs(prop.args);
+      complex.set(extractString(propArgs[0] ?? '$'), singleValues(extractRefs(propArgs[3] ?? '()')));
+    }
+    const psetName = extractString(psArgs[2] ?? '$');
     for (const objectRef of extractRefs(rArgs[4] ?? '()')) {
       const sets = psetsByObject.get(objectRef) ?? new Map();
-      sets.set(extractString(psArgs[2] ?? '$'), props);
+      sets.set(psetName, props);
       psetsByObject.set(objectRef, sets);
+      if (complex.size > 0) {
+        const complexSets = complexByObject.get(objectRef) ?? new Map();
+        complexSets.set(psetName, complex);
+        complexByObject.set(objectRef, complexSets);
+      }
     }
   }
 
@@ -265,6 +288,35 @@ export function parseIfcCostFile(content: string): { schedule: CostSchedule; ite
       if (text('unit')) item.unit = text('unit') as CostUnit;
       const pct = own.get('staartPercentage');
       if (typeof pct === 'number' && item.rowType.startsWith('staart_')) item.staartPercentage = pct;
+    }
+
+    // Meetregels uit OCS_MeasurementLines (#45): 'Line 1', 'Line 2', ... in die volgorde.
+    // De hoeveelheid blijft die uit CostQuantities.
+    const measured = complexByObject.get(entity.id)?.get('OCS_MeasurementLines');
+    if (measured && canHaveMeasurementLines(item)) {
+      const numbered = [...measured]
+        .map(([name, members]) => ({ n: Number(name.match(/^Line (\d+)$/)?.[1]), members }))
+        .filter(({ n }) => Number.isInteger(n))
+        .sort((a, b) => a.n - b.n);
+      const raw = numbered.map(({ members }) => {
+        const text = (name: string) => { const v = members.get(name); return typeof v === 'string' ? v : undefined; };
+        const number = (name: string) => { const v = members.get(name); return typeof v === 'number' ? v : null; };
+        const formulas = Object.fromEntries(
+          (['count', 'length', 'width', 'height'] as const)
+            .map((f) => [f, text(`${f[0].toUpperCase()}${f.slice(1)}Formula`)] as const)
+            .filter(([, v]) => v !== undefined),
+        );
+        return {
+          id: text('Id'), description: text('Description') ?? '',
+          count: number('Count'), length: number('Length'), width: number('Width'), height: number('Height'),
+          formulas, expression: text('Expression'), subtotal: text('Subtotal'),
+        };
+      });
+      const lines = importMeasurementLines(raw);
+      if (lines) {
+        item.measurementLines = lines;
+        if (psetsByObject.get(entity.id)?.get('OCS_MeasurementLines')?.get('Collapsed') === 1) item.measurementLinesCollapsed = true;
+      }
     }
   }
 

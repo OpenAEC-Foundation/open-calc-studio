@@ -2,6 +2,7 @@ import type { CostItem, CostSchedule, OfferteDocument, OfferteSectionItem } from
 import { createDefaultProjectProperties } from '@/types/costModel';
 import { getGrandTotal } from '@/services/calculation/calculator';
 import { encodeStepString, formatStepFloat, generateIfcGuid, isoTimestamp, toIfcGlobalId } from './ifcHelpers';
+import { exportMeasurementLines } from '@/services/measurement/measurementLinesExchange';
 
 interface StepLine {
   id: number;
@@ -382,6 +383,41 @@ export function generateIfcCostFile(schedule: CostSchedule, items: CostItem[], o
       id: relDefId,
       entity: `IFCRELDEFINESBYPROPERTIES('${guid()}',#${ownerHistId},$,$,(#${costItemId}),#${psetId})`,
     });
+
+    // ── IfcPropertySet "OCS_MeasurementLines": de meetregels van de post (#45) ──
+    // Per regel een IfcComplexProperty 'Line <n>' (n = volgorde, vanaf 1) met
+    // gewone eigenschappen, zodat andere programma's ze ook kunnen lezen.
+    if (item.measurementLines?.length) {
+      const single = (name: string, value: string) => {
+        const id = getId();
+        lines.push({ id, entity: `IFCPROPERTYSINGLEVALUE('${name}',$,${value},$)` });
+        return id;
+      };
+      const text = (v: string) => `IFCTEXT('${encodeStepString(v)}')`;
+      const lineIds = exportMeasurementLines(item.measurementLines).map((line, index) => {
+        const members = [single('Id', `IFCIDENTIFIER('${encodeStepString(line.id)}')`), single('Description', text(line.description))];
+        for (const [name, value] of [['Count', line.count], ['Length', line.length], ['Width', line.width], ['Height', line.height]] as const) {
+          if (value != null) members.push(single(name, `IFCREAL(${formatStepFloat(value)})`));
+        }
+        for (const [field, formula] of Object.entries(line.formulas ?? {})) {
+          members.push(single(`${field[0].toUpperCase()}${field.slice(1)}Formula`, text(formula)));
+        }
+        if (line.expression) members.push(single('Expression', text(line.expression)));
+        if (line.subtotal) members.push(single('Subtotal', `IFCLABEL('${line.subtotal}')`));
+        members.push(single('Value', `IFCREAL(${formatStepFloat(line.value)})`));
+        const id = getId();
+        lines.push({ id, entity: `IFCCOMPLEXPROPERTY('Line ${index + 1}',$,'MeasurementLine',(${members.map(m => `#${m}`).join(',')}))` });
+        return id;
+      });
+      if (item.measurementLinesCollapsed) lineIds.push(single('Collapsed', 'IFCBOOLEAN(.T.)'));
+      const mlPsetId = getId();
+      lines.push({
+        id: mlPsetId,
+        entity: `IFCPROPERTYSET('${guid()}',#${ownerHistId},'OCS_MeasurementLines','Open Calc Studio measurement lines; the quantity is their sum',(${lineIds.map(p => `#${p}`).join(',')}))`,
+      });
+      const mlRelId = getId();
+      lines.push({ id: mlRelId, entity: `IFCRELDEFINESBYPROPERTIES('${guid()}',#${ownerHistId},$,$,(#${costItemId}),#${mlPsetId})` });
+    }
 
     // ── Offerte-linked data per cost item ──
     if (offerte) {

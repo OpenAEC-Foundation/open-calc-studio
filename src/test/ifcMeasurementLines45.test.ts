@@ -1,0 +1,145 @@
+import { describe, it, expect } from 'vitest';
+import { generateIfcxJson } from '@/services/ifc/ifcxJsonGenerator';
+import { importIfcx } from '@/services/importers/ifcxImporter';
+import { generateIfcCostFile } from '@/services/ifc/ifcCostGenerator';
+import { parseIfcCostFile } from '@/services/ifc/ifcCostParser';
+import { formatStepFloat } from '@/services/ifc/ifcHelpers';
+import { recalculateItems } from '@/services/calculation/calculator';
+import { makeCostItem } from '@/services/importers/core';
+import { createDefaultItems, createDefaultSchedule } from '@/data/defaultBudget';
+import { measurementSum, quantityMatchesLines } from '@/services/measurement/measurementLines';
+import { importMeasurementLines } from '@/services/measurement/measurementLinesExchange';
+import type { CostItem, CostSchedule, MeasurementLine } from '@/types/costModel';
+
+/** #45: meetregels gaan mee in IfcX en IFC STEP. */
+
+const LINES: MeasurementLine[] = [
+  { id: 'l1', description: "Wand 'noord'\nmet ü", count: 2, length: 5.25, width: null, height: 2.6, formulas: { length: '=5+0.25' } },
+  { id: 'l2', description: 'Sparing', count: -1, length: 1.2, width: null, height: 2.1 },
+  { id: 'l3', description: 'Subtotaal', count: null, length: null, width: null, height: null, subtotal: 'partial' },
+  { id: 'l4', description: 'Driehoek', count: 3, length: 4, width: 2.5, height: null, expression: 'a*b*c/2' },
+  { id: 'l5', description: 'Ronde kolom', count: 0.3, length: 3, width: null, height: null, expression: 'p*a^2*b' },
+  { id: 'l6', description: 'Totaal', count: null, length: null, width: null, height: null, subtotal: 'cumulative' },
+  { id: 'l7', description: 'Opmerking', count: null, length: null, width: null, height: null },
+  { id: 'l8', description: 'Klein', count: 0.0000001, length: null, width: null, height: null },
+];
+
+function budget(): { schedule: CostSchedule; items: CostItem[] } {
+  const schedule: CostSchedule = { ...createDefaultSchedule(), name: 'Meetstaat', projectName: 'Project' };
+  const chapter = makeCostItem({ parentId: null, sortOrder: 0, depth: 0, rowType: 'chapter', code: '01', description: 'Ruwbouw' });
+  const measured = makeCostItem({
+    parentId: chapter.id, sortOrder: 1, depth: 1, rowType: 'begrotingspost', code: '01.01', description: 'Metselwerk',
+    unit: 'm²', quantity: measurementSum(LINES), materialPrice: 25, measurementLines: LINES, measurementLinesCollapsed: true,
+  });
+  const plain = makeCostItem({ parentId: chapter.id, sortOrder: 2, depth: 1, rowType: 'begrotingspost', code: '01.02', description: 'Wapening', unit: 'kg', quantity: 500, materialPrice: 1.5 });
+  const items = recalculateItems([chapter, measured, plain, ...createDefaultItems().map((s, i) => ({ ...s, sortOrder: 10 + i }))]);
+  return { schedule, items };
+}
+
+const byCode = (items: CostItem[], code: string) => items.find((i) => i.code === code)!;
+
+describe('#45: meetregels door IfcX', () => {
+  it('export → import geeft dezelfde regels, volgorde en hoeveelheid', () => {
+    const { schedule, items } = budget();
+    const res = importIfcx(generateIfcxJson(schedule, items));
+    const post = byCode(res.items, '01.01');
+    expect(post.measurementLines).toEqual(LINES);
+    expect(post.measurementLinesCollapsed).toBe(true);
+    expect(post.quantity).toBe(byCode(items, '01.01').quantity);
+    expect(quantityMatchesLines(post)).toBe(true);
+    const recalculated = byCode(recalculateItems(res.items), '01.01');
+    expect(recalculated.total).toBeCloseTo(byCode(items, '01.01').total, 6);
+  });
+
+  it('schrijft een leesbare waarde per regel voor andere programma\'s', () => {
+    const { schedule, items } = budget();
+    const doc = JSON.parse(generateIfcxJson(schedule, items));
+    const post = doc.data[0].children.CostSchedules.children['01'].children['01.01'];
+    const lines = post.attributes['ifcx::ocs::measurementLines'];
+    expect(lines.map((l: { value: number }) => l.value)).toEqual([27.3, -2.52, 24.78, 15, 0.848, 39.78 + 0.848, 0, 0.0000001].map((v) => expect.closeTo(v, 9)));
+    expect(post.attributes['bsi::ifc::prop::Quantity'].value).toBe(measurementSum(LINES));
+  });
+
+  it('een post zonder meetregels blijft zoals hij was', () => {
+    const { schedule, items } = budget();
+    const json = generateIfcxJson(schedule, items);
+    const plainNode = JSON.parse(json).data[0].children.CostSchedules.children['01'].children['01.02'];
+    expect(Object.keys(plainNode.attributes).some((k) => k.includes('measurement'))).toBe(false);
+    const post = byCode(importIfcx(json).items, '01.02');
+    expect(post.measurementLines).toBeUndefined();
+    expect(post.measurementLinesCollapsed).toBeUndefined();
+    expect(post.quantity).toBe(500);
+  });
+
+  it('meetregels op een hoofdstuk of rommel in het bestand worden genegeerd', () => {
+    const { schedule, items } = budget();
+    const doc = JSON.parse(generateIfcxJson(schedule, items));
+    const chapter = doc.data[0].children.CostSchedules.children['01'];
+    chapter.attributes['ifcx::ocs::measurementLines'] = [{ id: 'x', description: 'hoort hier niet', count: 1 }];
+    chapter.children['01.02'].attributes['ifcx::ocs::measurementLines'] = 'geen lijst';
+    const res = importIfcx(JSON.stringify(doc));
+    expect(byCode(res.items, '01').measurementLines).toBeUndefined();
+    expect(byCode(res.items, '01.02').measurementLines).toBeUndefined();
+  });
+});
+
+describe('#45: meetregels door IFC STEP', () => {
+  it('export → import geeft dezelfde regels, volgorde en hoeveelheid', () => {
+    const { schedule, items } = budget();
+    const ifc = generateIfcCostFile(schedule, items);
+    expect(ifc).toContain("'OCS_MeasurementLines'");
+    expect(ifc).toMatch(/IFCCOMPLEXPROPERTY\('Line 1',\$,'MeasurementLine',\(#\d+(,#\d+)*\)\)/);
+    expect(ifc).toContain('IFCREAL(1.E-7)');
+    const res = parseIfcCostFile(ifc);
+    const post = byCode(res.items, '01.01');
+    expect(post.measurementLines).toEqual(LINES);
+    expect(post.measurementLinesCollapsed).toBe(true);
+    expect(post.quantity).toBeCloseTo(measurementSum(LINES), 9);
+    expect(quantityMatchesLines(post)).toBe(true);
+  });
+
+  it('meer dan negen regels blijven op volgorde (Line 10 na Line 9)', () => {
+    const { schedule, items } = budget();
+    const many = Array.from({ length: 12 }, (_, i) => ({ id: `m${i}`, description: `Regel ${i}`, count: i + 1, length: null, width: null, height: null }));
+    const post = byCode(items, '01.01');
+    post.measurementLines = many; post.quantity = measurementSum(many); post.measurementLinesCollapsed = undefined;
+    const back = byCode(parseIfcCostFile(generateIfcCostFile(schedule, items)).items, '01.01');
+    expect(back.measurementLines).toEqual(many);
+    expect(back.measurementLinesCollapsed).toBeUndefined();
+  });
+
+  it('een post zonder meetregels krijgt geen set en komt terug zonder regels', () => {
+    const { schedule, items } = budget();
+    const plainOnly = items.map((i) => (i.code === '01.01' ? { ...i, measurementLines: undefined, measurementLinesCollapsed: undefined } : i));
+    const ifc = generateIfcCostFile(schedule, plainOnly);
+    expect(ifc).not.toContain('OCS_MeasurementLines');
+    expect(ifc).not.toContain('IFCCOMPLEXPROPERTY');
+    for (const item of parseIfcCostFile(ifc).items) expect(item.measurementLines).toBeUndefined();
+  });
+});
+
+describe('#45: inlezen van meetregels', () => {
+  it('dubbele of ontbrekende id\'s worden nieuw, ongeldige velden vallen weg', () => {
+    const lines = importMeasurementLines([
+      { id: 'a', description: 'een', count: 2, length: 'x', formulas: { count: '=1+1', foo: '=3', width: 5 }, subtotal: 'nope', expression: '  ' },
+      { id: 'a', count: Infinity },
+      { description: 'zonder id' },
+      null, 'tekst', [1],
+    ])!;
+    expect(lines).toHaveLength(3);
+    expect(lines[0]).toEqual({ id: 'a', description: 'een', count: 2, length: null, width: null, height: null, formulas: { count: '=1+1' } });
+    expect(lines[1].id).not.toBe('a');
+    expect(lines[1].count).toBeNull();
+    expect(lines[2].id).toBeTruthy();
+    expect(importMeasurementLines([])).toBeUndefined();
+    expect(importMeasurementLines({})).toBeUndefined();
+  });
+
+  it('formatStepFloat schrijft exponenten als geldige STEP-getallen', () => {
+    expect(formatStepFloat(1e-7)).toBe('1.E-7');
+    expect(formatStepFloat(-2.5e-8)).toBe('-2.5E-8');
+    expect(formatStepFloat(1e21)).toBe('1.E+21');
+    expect(formatStepFloat(3)).toBe('3.');
+    expect(formatStepFloat(0.25)).toBe('0.25');
+  });
+});
