@@ -7,7 +7,7 @@ import { MeasurementShapeIcon } from './MeasurementShapeIcon';
 
 const EDGE = 8;
 /** Breedte van de lijst (zie .measurement-shape-menu), om hem binnen het venster te houden. */
-const MENU_WIDTH = 320;
+const MENU_WIDTH = 280;
 
 /** De formule in woorden: L, B en H worden de kolomnamen ("π × ø² ÷ 4 × Hoogte"). */
 function readableFormula(text: string, names: Record<'L' | 'B' | 'H', string>): string {

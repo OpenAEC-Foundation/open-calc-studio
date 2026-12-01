@@ -904,7 +904,7 @@ th.split-col-unit { text-align: center; }
   z-index: 10000;
   display: flex;
   flex-direction: column;
-  width: 320px;
+  width: 280px;
   max-width: calc(100vw - 16px);
   box-sizing: border-box;
   padding: 4px 0;
@@ -917,10 +917,14 @@ th.split-col-unit { text-align: center; }
   font-size: 12px;
 }
 .measurement-shape-option {
+  /* Twee regels: naam en eenheid, daaronder de formule. Zo staat de eenheid
+     altijd rechts uitgelijnd, ook bij een lange formule of vertaling. */
   display: grid;
-  grid-template-columns: 16px auto 1fr auto;
+  grid-template-columns: 16px 1fr auto;
+  grid-template-areas: "icon name unit" "icon formula formula";
   align-items: center;
   column-gap: 8px;
+  row-gap: 1px;
   padding: 4px 10px;
   border: none;
   background: transparent;
@@ -932,8 +936,10 @@ th.split-col-unit { text-align: center; }
 .measurement-shape-option:hover,
 .measurement-shape-option:focus { outline: none; background: var(--theme-hover); }
 .measurement-shape-current { font-weight: 600; color: var(--theme-accent); }
-.measurement-shape-option-formula { color: var(--theme-text-secondary); white-space: nowrap; }
-.measurement-shape-option-unit { min-width: 2em; color: var(--theme-text-secondary); text-align: right; }
+.measurement-shape-option svg { grid-area: icon; }
+.measurement-shape-option-name { grid-area: name; }
+.measurement-shape-option-formula { grid-area: formula; color: var(--theme-text-secondary); font-size: 11px; font-weight: 400; }
+.measurement-shape-option-unit { grid-area: unit; color: var(--theme-text-secondary); font-weight: 400; text-align: end; }
 .measurement-shape-warn { color: var(--oa-warning); }
 .measurement-shape-menu-note {
   max-width: 320px;
