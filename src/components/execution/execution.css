@@ -54,6 +54,7 @@ select.oa-field.exec-term-select:focus { padding-right: 23px; }
   box-shadow: 1px 1px 0 0 var(--oa-border);
 }
 .exec-figure > span { font-size: var(--oa-size-label); color: var(--oa-text-secondary); }
+.exec-figure > small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--oa-size-label); color: var(--oa-text-secondary); }
 .exec-figure > strong {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -66,6 +67,8 @@ select.oa-field.exec-term-select:focus { padding-right: 23px; }
   flex: 1;
   min-height: 0;
   overflow: auto;
+  /* A field that gets focus scrolls clear of the sticky header rows and the total row. */
+  scroll-padding-block: 56px 29px;
   border: 1px solid var(--oa-border);
   border-radius: var(--oa-radius-medium);
   background: var(--oa-raised);
@@ -77,6 +80,8 @@ select.oa-field.exec-term-select:focus { padding-right: 23px; }
 /* Both header rows and the total row stay in view while the posts scroll. */
 .exec-table thead th { position: sticky; top: 28px; z-index: 1; box-sizing: border-box; height: 28px; background: var(--oa-raised); }
 .exec-table thead .exec-groups th { top: 0; border-bottom-color: var(--oa-border); }
+/* The empty corner above code and description. */
+.exec-table thead .exec-groups td { position: sticky; top: 0; z-index: 1; background: var(--oa-raised); }
 .exec-table tfoot td {
   position: sticky;
   bottom: 0;
@@ -105,3 +110,5 @@ select.oa-field.exec-term-select:focus { padding-right: 23px; }
 .exec-over { color: var(--oa-warning); font-weight: var(--oa-weight-semibold); }
 
 .exec-note { flex-shrink: 0; margin: 0; font-size: var(--oa-size-label); color: var(--oa-text-secondary); }
+.exec-warnings { flex-shrink: 0; display: grid; gap: 2px; font-size: var(--oa-size-label); color: var(--oa-warning); }
+.exec-warnings p { margin: 0; }
