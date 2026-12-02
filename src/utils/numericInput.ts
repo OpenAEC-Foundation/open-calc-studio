@@ -73,7 +73,7 @@ function tokenize(expr: string, decimal?: ',' | '.'): Token[] | null {
 // Uitzondering voor talen met een punt als decimaalteken (`decimal` = '.'):
 // daar is een komma met precies 3 cijfers erna een duizendtal ("=1,234*2" →
 // 2468, "=1,234,567" → 1234567), net als bij een gewoon getal in die taal.
-function parseFormulaNumber(token: string, decimal?: ',' | '.'): number | null {
+export function parseFormulaNumber(token: string, decimal?: ',' | '.'): number | null {
   const lastComma = token.lastIndexOf(',');
   const lastDot = token.lastIndexOf('.');
   let normalized = token;

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
 import { parseNumericInput } from '@/utils/numericInput';
@@ -88,6 +88,9 @@ function leaveToGrid(el: HTMLInputElement): void {
 /** Getallen: maten op 2 tot 3 decimalen, een aantal zonder decimalen als het heel is. */
 const fmt = (v: number | null | undefined): string => (v == null ? '' : formatDecimals(v, 2, 3) || '0');
 const fmtCount = (v: number | null | undefined): string => (v == null ? '' : formatDecimals(v, 0, 3) || '0');
+
+/** Uitkomst van een getypte formule met verwijzing. */
+type CommitResult = 'none' | 'ok' | 'refused';
 
 const NO_ITEMS: CostItem[] = [];
 const EMPTY_SET: ReadonlySet<string> = new Set();
@@ -331,35 +334,38 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width }) =>
     decimal: decimalSeparator(),
   });
   const displayContext: ReferenceContext = { post: item, items: allItems, codes, decimal: decimalSeparator() };
-  const problems = hasRefs ? referenceProblems(item, allItems) : undefined;
+  // Alleen opnieuw als de post of de begroting verandert, niet bij elke render (scrollen).
+  const problems = useMemo(() => (hasRefs ? referenceProblems(item, allItems) : undefined), [hasRefs, item, allItems]);
+
+  /** Een formule die niet te lezen is: het vak blijft zoals het was, de melding zegt waarom. */
+  const refuseInput = (message: string = t('grid:measurement.refInvalid')) => setPasteNotice({ text: message, lines: current() });
 
   /**
-   * Een formule met verwijzing vastleggen. `false` als er geen verwijzing in
-   * staat (dan is het een gewone formule). Klopt hij niet, dan blijft het vak
-   * zoals het was en zegt een melding onder het tabelletje waarom.
+   * Een formule met verwijzing vastleggen. 'none' als er geen verwijzing in
+   * staat (dan is het een gewone formule). Klopt hij niet ('refused'), dan
+   * blijft het vak zoals het was en zegt een melding onder het tabelletje waarom.
    */
-  const commitReference = (index: number, field: MeasurementField, text: string): boolean => {
+  const commitReference = (index: number, field: MeasurementField, text: string): CommitResult => {
     const lines = current();
     const line = lines[index];
-    if (!line) return true;
-    const parsed = displayToFormula(text, refContext(lines), { lineId: line.id, field });
-    if (!parsed) return false;
-    const refuse = (message: string) => setPasteNotice({ text: message, lines });
+    if (!line) return 'ok';
+    const parsed = displayToFormula(text, refContext(lines), { lineId: line.id, field }, line.formulas?.[field]);
+    if (!parsed) return 'none';
     if ('error' in parsed) {
-      if (parsed.error === 'unknown') refuse(t('grid:measurement.refUnknown', { ref: parsed.ref ?? '' }));
-      else if (parsed.error === 'self') refuse(t('grid:measurement.refSelf'));
-      else refuse(t('grid:measurement.refInvalid'));
-      return true;
+      if (parsed.error === 'unknown') refuseInput(t('grid:measurement.refUnknown', { ref: parsed.ref ?? '' }));
+      else if (parsed.error === 'self') refuseInput(t('grid:measurement.refSelf'));
+      else refuseInput();
+      return 'refused';
     }
-    if (parsed.formula === line.formulas?.[field]) return true;
+    if (parsed.formula === line.formulas?.[field]) return 'ok';
     const next = lines.map((l, i) => (i === index ? { ...l, formulas: { ...(l.formulas ?? {}), [field]: parsed.formula } } : l));
     if (wouldCreateCycle(useAppStore.getState().items, item.id, next, line.id, field)) {
-      refuse(t('grid:measurement.refCycle'));
-      return true;
+      refuseInput(t('grid:measurement.refCycle'));
+      return 'refused';
     }
     // De waarde rekent setMeasurementLines uit.
     commit(next);
-    return true;
+    return 'ok';
   };
 
   /** Klik tijdens het typen van een formule: de verwijzing naar wat er aangeklikt is, of niets. */
@@ -376,13 +382,19 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width }) =>
       return lineReferenceLabel(lines, targetLine, targetField, codes);
     }
     // Een andere post: zijn rij in het grid, of het totaal onder zijn meetregels.
-    const row = el.closest<HTMLElement>('[data-item-id]');
+    const row = el.closest<HTMLElement>('[data-grid-item-id]');
     const sumOf = el.closest('.measurement-sum') ? el.closest<HTMLElement>('[data-measurement-for]') : null;
-    const targetId = row?.dataset.itemId ?? sumOf?.dataset.measurementFor;
+    const targetId = row?.dataset.gridItemId ?? sumOf?.dataset.measurementFor;
     if (!targetId || targetId === item.id) return undefined;
     const target = useAppStore.getState().items.find((i) => i.id === targetId);
     if (!target || (target.rowType !== 'begrotingspost' && target.rowType !== 'bewakingspost')) return undefined;
-    return postReferenceLabel(target);
+    // Alleen een nummer dat precies één post aanwijst; anders kan de formule hem niet terugvinden.
+    const label = postReferenceLabel(target);
+    const posts = useAppStore.getState().items.filter((i) => i.rowType === 'begrotingspost' || i.rowType === 'bewakingspost');
+    const same = target.nr
+      ? posts.filter((p) => p.nr === target.nr)
+      : posts.filter((p) => !!target.code && p.code === target.code);
+    return same.length === 1 ? label : undefined;
   };
 
   // Vakken waar de formule die nu getypt wordt naar verwijst: omlijnd, zoals in Excel.
@@ -557,6 +569,7 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width }) =>
                 pointTarget={pointTarget(line.id, field)}
                 onDraft={onDraft}
                 onCommitText={(text) => commitReference(index, field, text)}
+                onInvalid={() => refuseInput()}
                 ariaLabel={diameter ? t('grid:measurement.diameter') : t(`grid:measurement.${field}`)}
                 onCommit={(value, formula) => {
                   if (value === line[field] && formula === line.formulas?.[field]) return;
@@ -757,25 +770,46 @@ const NumberCell: React.FC<CellProps & {
   pointTarget?: (el: HTMLElement) => string | undefined;
   /** De tekst tijdens bewerken (`null` = klaar), voor het omlijnen van de vakken waarnaar verwezen wordt. */
   onDraft?: (text: string | null) => void;
-  /** Getypte formule met verwijzing; `false` = er staat geen verwijzing in. */
-  onCommitText?: (text: string) => boolean;
+  /** Getypte formule met verwijzing; 'none' = er staat geen verwijzing in. */
+  onCommitText?: (text: string) => CommitResult;
+  /** Een formule (met `=`) die niet te lezen is: de melding onder het tabelletje. */
+  onInvalid?: () => void;
   onCommit: (value: number | null, formula: string | undefined) => void;
-}> = ({ dataKey, ariaLabel, value, format, formula, unused, placeholder, hint, reference, pointed, pointTarget, onDraft, onCommitText, onCommit, onEnter, onPasteBlock }) => {
+}> = ({ dataKey, ariaLabel, value, format, formula, unused, placeholder, hint, reference, pointed, pointTarget, onDraft, onCommitText, onInvalid, onCommit, onEnter, onPasteBlock }) => {
   const [draft, setDraftState] = useState<string | null>(null);
   const cancelled = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  const setDraft = (text: string | null) => { setDraftState(text); onDraft?.(text); };
+  // Via een ref, zodat de vensterluisteraars altijd de actuele versie aanroepen.
+  const onDraftRef = useRef(onDraft);
+  onDraftRef.current = onDraft;
+  const setDraft = (text: string | null) => { setDraftState(text); onDraftRef.current?.(text); };
   const editText = formula ?? formatNumberForEdit(value);
+  /** Na Enter op een geweigerde formule: terug in het vak met deze tekst. */
+  const keepText = useRef<string | null>(null);
+  const viaEnter = useRef(false);
+  /** Of de laatste keer vastleggen geweigerd werd (verwijzing of formule klopt niet). */
+  const refused = useRef(false);
   const finish = () => {
+    const enter = viaEnter.current;
+    viaEnter.current = false;
+    refused.current = false;
     if (draft === null || cancelled.current) { setDraft(null); return; }
     const text = draft.trim();
     setDraft(null);
     if (text === editText.trim()) return;
     if (text === '') { onCommit(null, undefined); return; }
-    if (text.startsWith('=') && onCommitText?.(text)) return;
-    const parsed = parseNumericInput(text);
-    if (parsed === null || !Number.isFinite(parsed)) return;
-    onCommit(parsed, text.startsWith('=') ? text : undefined);
+    const result = text.startsWith('=') ? onCommitText?.(text) ?? 'none' : 'none';
+    if (result === 'refused') refused.current = true;
+    else if (result === 'none') {
+      const parsed = parseNumericInput(text);
+      if (parsed !== null && Number.isFinite(parsed)) onCommit(parsed, text.startsWith('=') ? text : undefined);
+      else if (text.startsWith('=')) { onInvalid?.(); refused.current = true; }
+    }
+    // Enter op een geweigerde formule: in het vak blijven, met de getypte tekst, zodat hij te verbeteren is.
+    if (refused.current && enter) {
+      keepText.current = draft;
+      requestAnimationFrame(() => inputRef.current?.focus());
+    }
   };
 
   // Klikken tijdens een formule zet een verwijzing in de formule, zoals in
@@ -784,7 +818,7 @@ const NumberCell: React.FC<CellProps & {
   const pointRef = useRef(pointTarget);
   pointRef.current = pointTarget;
   /** De laatst aangeklikte verwijzing (plek in de tekst); typen of verlaten maakt hem leeg. */
-  const lastInsert = useRef<{ start: number; end: number; label: string } | null>(null);
+  const lastInsert = useRef<{ start: number; end: number; label: string; before: string } | null>(null);
   const editing = draft !== null;
   useEffect(() => { if (!editing) lastInsert.current = null; }, [editing]);
   useEffect(() => {
@@ -809,20 +843,24 @@ const NumberCell: React.FC<CellProps & {
       const text = input.value;
       const start = input.selectionStart ?? text.length;
       if (!text.trim().startsWith('=')) return undefined;
-      if (!replaceable(input) && !/[=+\-*/(^×]\s*$/.test(text.slice(0, start))) return undefined;
+      if (!replaceable(input) && !/[=+\-*/(^×;,]\s*$/.test(text.slice(0, start))) return undefined;
       return pointRef.current?.(target);
     };
     // Het grid mag deze klik niet zien: geen rij slepen, geen cel actief
     // maken of bewerken (dan verloor het vak de focus en was de formule half).
+    // Ook een dubbelklik: anders ging het grid de aangeklikte cel bewerken.
     let swallowClick = false;
+    let swallowDoubleUntil = 0;
     const onPointerDown = (e: PointerEvent) => { if (labelFor(e)) e.stopPropagation(); };
     const onDown = (e: MouseEvent) => {
+      swallowClick = false;
       const label = labelFor(e);
       const input = inputRef.current;
       if (!label || !input) return;
       e.preventDefault();
       e.stopPropagation();
       swallowClick = true;
+      swallowDoubleUntil = performance.now() + 800;
       const text = input.value;
       const replace = replaceable(input);
       const start = replace?.start ?? input.selectionStart ?? text.length;
@@ -830,11 +868,16 @@ const NumberCell: React.FC<CellProps & {
       const next = text.slice(0, start) + label + text.slice(end);
       setDraft(next);
       const caret = start + label.length;
-      lastInsert.current = { start, end: caret, label };
+      lastInsert.current = { start, end: caret, label, before: text };
       // Cursor nu al achter de verwijzing (de waarde volgt bij de render), en na de render nog eens.
       input.value = next;
       input.setSelectionRange(caret, caret);
-      requestAnimationFrame(() => { input.focus(); input.setSelectionRange(caret, caret); });
+      requestAnimationFrame(() => { if (document.activeElement === input) input.setSelectionRange(caret, caret); });
+    };
+    const onDouble = (e: MouseEvent) => {
+      if (performance.now() > swallowDoubleUntil) return;
+      e.preventDefault();
+      e.stopPropagation();
     };
     const onClick = (e: MouseEvent) => {
       if (!swallowClick) return;
@@ -847,7 +890,9 @@ const NumberCell: React.FC<CellProps & {
     window.addEventListener('mousedown', onDown, true);
     window.addEventListener('click', onClick, true);
     window.addEventListener('mouseup', onUp, true);
+    window.addEventListener('dblclick', onDouble, true);
     return () => {
+      window.removeEventListener('dblclick', onDouble, true);
       window.removeEventListener('pointerdown', onPointerDown, true);
       window.removeEventListener('mousedown', onDown, true);
       window.removeEventListener('click', onClick, true);
@@ -864,17 +909,43 @@ const NumberCell: React.FC<CellProps & {
       data-ml={dataKey}
       aria-label={ariaLabel}
       aria-invalid={reference === 'problem' || undefined}
-      inputMode="decimal"
+      aria-description={reference === 'problem' ? hint : undefined}
+      // Een formule heeft = en letters nodig; het cijfertoetsenbord heeft die niet.
+      inputMode={draft?.trimStart().startsWith('=') ? 'text' : 'decimal'}
+      dir="ltr"
       placeholder={placeholder}
       title={[formula, hint].filter(Boolean).join('\n') || undefined}
       value={draft ?? (value == null ? '' : format(value))}
-      onFocus={() => { cancelled.current = false; setDraft(editText); }}
+      onFocus={() => {
+        cancelled.current = false;
+        setDraft(keepText.current ?? editText);
+        keepText.current = null;
+      }}
       onChange={(e) => { lastInsert.current = null; setDraft(e.target.value); }}
       onPaste={pasteHandler(cancelled, onPasteBlock)}
       onBlur={finish}
       onKeyDown={(e) => {
-        if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); onEnter(); }
-        else if (e.key === 'Escape') { cancelled.current = true; leaveToGrid(e.currentTarget); }
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          viaEnter.current = true;
+          e.currentTarget.blur();
+          // Geweigerd: niet naar de volgende regel (dan verdween ook de melding).
+          if (!refused.current) onEnter();
+        } else if (e.key === 'Escape') { cancelled.current = true; leaveToGrid(e.currentTarget); }
+        else if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && draft?.trimStart().startsWith('=')) {
+          // Ctrl+Z in een formule: alleen de laatst aangeklikte verwijzing terug, of de gewone
+          // tekst-undo van het vak; nooit een eerdere wijziging in de begroting.
+          e.stopPropagation();
+          const last = lastInsert.current;
+          if (last) {
+            e.preventDefault();
+            lastInsert.current = null;
+            setDraft(last.before);
+            const el = e.currentTarget;
+            el.value = last.before;
+            el.setSelectionRange(last.start, last.start);
+          }
+        }
       }}
     />
   );

@@ -845,14 +845,19 @@ th.split-col-unit { text-align: center; }
   background: var(--theme-editable-bg, var(--theme-surface));
 }
 .measurement-negative .measurement-value { color: var(--theme-text-secondary); }
-/* Vak met verwijzing (#45): het getal in de accentkleur; bron weg of kring: oranje met stippellijn. */
-.measurement-input.measurement-ref:not(:focus) { color: var(--theme-accent); }
-.measurement-input.measurement-ref-problem:not(:focus) {
-  color: var(--oa-warning, #d97706);
-  border: 1px dashed var(--oa-warning, #d97706);
+/* Vak met verwijzing (#45): gewone tekstkleur (leesbaar), met een stippellijn eronder.
+   Bron weg of kring: waarschuwingskleur met een gestippelde rand. */
+.measurement-input.measurement-ref:not(:focus) {
+  text-decoration: underline dotted var(--theme-text-secondary);
+  text-underline-offset: 2px;
 }
-/* Waar de formule die nu getypt wordt naar verwijst, zoals in Excel. */
-.measurement-input.measurement-pointed { border: 1px dashed var(--theme-accent); }
+.measurement-input.measurement-ref-problem:not(:focus) {
+  color: var(--oa-warning, #b45309);
+  border: 1px dashed var(--oa-warning, #b45309);
+  text-decoration: none;
+}
+/* Waar de formule die nu getypt wordt naar verwijst, zoals in Excel: een doorgetrokken rand. */
+.measurement-input.measurement-pointed { border: 1px solid var(--theme-accent); }
 /* Omschrijving met regelformule (#45): de formule als knopje vóór de tekst. */
 .measurement-desc { display: flex; align-items: center; gap: 3px; min-width: 0; }
 .measurement-desc > .measurement-input { flex: 1 1 auto; }

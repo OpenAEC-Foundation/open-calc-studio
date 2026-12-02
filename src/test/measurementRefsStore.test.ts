@@ -75,6 +75,21 @@ describe('verwijzingen in de store', () => {
     for (const copy of s().items.filter((i) => i.description === 'Verfwerk')) expect(copy.quantity).toBe(12);
   });
 
+  it('stucwerk en verfwerk samen gekopieerd: de kopie van verfwerk volgt de kopie van stucwerk', () => {
+    s().copyItems([byId('plaster'), byId('paint')]);
+    s().setActiveCell(0, 0, 'paint');
+    s().pasteItems();
+    const plasters = s().items.filter((i) => i.description === 'Stucwerk');
+    const paints = s().items.filter((i) => i.description === 'Verfwerk');
+    expect(plasters).toHaveLength(2);
+    const plasterCopy = plasters.find((i) => i.id !== 'plaster')!;
+    const paintCopy = paints.find((i) => i.id !== 'paint')!;
+    expect(paintCopy.measurementLines![0].formulas).toEqual({ count: `={p:${plasterCopy.id}}` });
+    s().updateItem(plasterCopy.id, 'quantity', 7);
+    expect(byId(paintCopy.id).quantity).toBe(7);
+    expect(byId('paint').quantity).toBe(20);
+  });
+
   it('opslaan en weer openen houdt de verwijzing en rekent verder', () => {
     const file = deserializeProject(serializeProject(s().schedule, s().items));
     const paint = file.items.find((i) => i.id === 'paint')!;

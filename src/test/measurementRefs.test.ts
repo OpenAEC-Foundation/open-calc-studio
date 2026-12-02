@@ -7,6 +7,7 @@ import {
   displayToFormula,
   formulaToDisplay,
   referenceProblems,
+  remapPostReferences,
   resolveMeasurementReferences,
   wouldCreateCycle,
   type ReferenceContext,
@@ -202,5 +203,52 @@ describe('uitwisselbestanden', () => {
     const [line] = exportMeasurementLines([newMeasurementLine({ id: 'a', count: 20, length: 2, formulas: { count: '={p:plaster}', length: '=1+1' } })]);
     expect(line.count).toBe(20);
     expect(line.formulas).toEqual({ length: '=1+1' });
+  });
+});
+
+describe('na de review', () => {
+  it('een verwijzing die 0 geeft, in een leeg vak, telt mee als 0', () => {
+    const items = budget([
+      newMeasurementLine({ id: 'a', length: 3 }),
+      newMeasurementLine({ id: 'b', length: 5, formulas: { count: '={r:a:count}' } }),
+    ]);
+    const paint = resolveMeasurementReferences(items).find((i) => i.id === 'paint')!;
+    expect(paint.measurementLines![1].count).toBe(0);
+    expect(paint.quantity).toBe(3);
+  });
+
+  it('een kring uit een bestand blijft staan en loopt niet op', () => {
+    let items = budget([
+      newMeasurementLine({ id: 'a', count: 1, length: 1, formulas: { length: '={r:b:length}+1' } }),
+      newMeasurementLine({ id: 'b', count: 1, length: 1, formulas: { length: '={r:a:length}' } }),
+    ]).map((i) => (i.id === 'paint' ? { ...i, quantity: 2 } : i));
+    for (let n = 0; n < 3; n++) items = resolveMeasurementReferences(items);
+    const paint = items.find((i) => i.id === 'paint')!;
+    expect(paint.measurementLines!.map((l) => l.length)).toEqual([1, 1]);
+    expect(paint.quantity).toBe(2);
+  });
+
+  it('een punt is ook met een komma als decimaalteken een decimaalteken (numpad), zoals in een gewone formule', () => {
+    const items = budget([newMeasurementLine({ id: 'a', count: 1, length: 4 }), newMeasurementLine({ id: 'b', count: 1 })]);
+    expect(displayToFormula('=[R1.L]*2.125', ctx(items), { lineId: 'b', field: 'length' })).toEqual({ formula: '={r:a:length}*2.125' });
+  });
+
+  it('bewerken van een bestaande formule houdt de bron, ook bij een dubbel nummer of een bron die weg is', () => {
+    const items = budget([newMeasurementLine({ id: 'a', count: 1 })], [
+      mkItem({ id: 'x', parentId: 'h', depth: 1, nr: '21.05', quantity: 3 }),
+      mkItem({ id: 'y', parentId: 'h', depth: 1, nr: '21.05', quantity: 4 }),
+    ]);
+    const cell = { lineId: 'a', field: 'count' as const };
+    expect(displayToFormula('=[21.05]*2', ctx(items), cell)).toMatchObject({ error: 'unknown' });
+    expect(displayToFormula('=[21.05]*2', ctx(items), cell, '={p:y}')).toEqual({ formula: '={p:y}*2' });
+    expect(displayToFormula('=[?]+2', ctx(items), cell, '={p:gone}+1')).toEqual({ formula: '={p:gone}+2' });
+  });
+
+  it('remapPostReferences laat verwijzingen naar mee gekopieerde posten naar de kopie wijzen', () => {
+    const lines = [newMeasurementLine({ id: 'a', formulas: { count: '={p:A}*{p:B}', length: '=2' } })];
+    const out = remapPostReferences(lines, new Map([['A', 'A2']]))!;
+    expect(out[0].formulas).toEqual({ count: '={p:A2}*{p:B}', length: '=2' });
+    const plain = [newMeasurementLine({ id: 'a', count: 1 })];
+    expect(remapPostReferences(plain, new Map([['A', 'A2']]))).toBe(plain);
   });
 });

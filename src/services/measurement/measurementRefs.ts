@@ -17,8 +17,7 @@
  * regels van de kopie.
  */
 import type { CostItem, MeasurementField, MeasurementLine } from '@/types/costModel';
-import { parseNumericInput } from '@/utils/numericInput';
-import { parseLocaleNumber } from '@/utils/formatting';
+import { parseFormulaNumber, parseNumericInput } from '@/utils/numericInput';
 import { MEASUREMENT_FIELDS, measurementSum, sameQuantity } from './measurementLines';
 
 export type ReferenceTarget =
@@ -154,9 +153,15 @@ export function displayToFormula(
   text: string,
   ctx: ReferenceContext,
   cell: { lineId: string; field: MeasurementField },
+  previous?: string,
 ): ParsedReferenceFormula | null {
   const trimmed = text.trim();
   if (!trimmed.startsWith('=') || !/\[[^\]]*\]/.test(trimmed)) return null;
+  // Wat er al stond blijft wijzen waar het wees: ook bij twee posten met
+  // hetzelfde nummer, of een bron die weg is ([?]), kan de rest van de
+  // formule dan nog bewerkt worden.
+  const kept = new Map<string, string>();
+  for (const m of (previous ?? '').matchAll(TOKEN)) kept.set(formulaToDisplay(m[0], ctx).replace(/\s+/g, ''), m[0]);
   const lines = ctx.post.measurementLines ?? [];
   const fieldByCode = new Map<string, MeasurementField>(
     MEASUREMENT_FIELDS.map((f) => [ctx.codes[f].toLocaleUpperCase(), f]),
@@ -172,6 +177,8 @@ export function displayToFormula(
     out += plain;
     last = m.index! + m[0].length;
     const ref = m[1].trim();
+    const keptToken = kept.get(`[${ref.replace(/\s+/g, '')}]`);
+    if (keptToken) { out += keptToken; continue; }
     const lineMatch = linePattern.exec(ref);
     const field = lineMatch ? fieldByCode.get(lineMatch[2].toLocaleUpperCase()) : undefined;
     if (lineMatch && field) {
@@ -201,7 +208,8 @@ export function displayToFormula(
 function canonicalNumbers(text: string, decimal: ',' | '.'): string | null {
   let bad = false;
   const out = text.replace(/\d[\d.,]*/g, (tok) => {
-    const n = parseLocaleNumber(tok, decimal);
+    // Zoals in een gewone formule: "2.125" is ook met een komma als decimaalteken 2,125.
+    const n = parseFormulaNumber(tok, decimal);
     if (n === null || !Number.isFinite(n)) { bad = true; return tok; }
     return plainNumber(n);
   });
@@ -227,6 +235,18 @@ export function resolveMeasurementReferences(items: CostItem[]): CostItem[] {
   const fieldValues = new Map<string, number>();
   const postQuantities = new Map<string, number>();
   const visiting = new Set<string>();
+  // Vakken in een kring (alleen uit een bestand van buiten) staan vast op hun
+  // laatste waarde; anders liep de waarde bij elke herberekening verder op.
+  const cyclic = new Set<string>();
+  for (const post of items) {
+    if (!isPost(post) || !postHasReferences(post)) continue;
+    for (const line of post.measurementLines!) {
+      if (line.subtotal) continue;
+      for (const field of MEASUREMENT_FIELDS) {
+        if (hasReferences(line.formulas?.[field]) && reachesItself(byId, post.id, line.id, field)) cyclic.add(fieldKey(post.id, line.id, field));
+      }
+    }
+  }
 
   const quantityOf = (postId: string): number | undefined => {
     const post = byId.get(postId);
@@ -252,7 +272,7 @@ export function resolveMeasurementReferences(items: CostItem[]): CostItem[] {
     const key = fieldKey(post.id, lineId, field);
     const memo = fieldValues.get(key);
     if (memo !== undefined) return memo;
-    if (visiting.has(key)) return line[field] ?? 0;
+    if (cyclic.has(key) || visiting.has(key)) return line[field] ?? 0;
     visiting.add(key);
     const v = evaluateReferenceFormula(formula!, (t) =>
       t.kind === 'post' ? (t.itemId === post.id ? undefined : quantityOf(t.itemId)) : fieldOf(post, t.lineId, t.field));
@@ -270,7 +290,7 @@ export function resolveMeasurementReferences(items: CostItem[]): CostItem[] {
     for (const field of MEASUREMENT_FIELDS) {
       if (!hasReferences(line.formulas?.[field])) continue;
       const v = fieldOf(post, line.id, field);
-      if (v !== undefined && !sameQuantity(v, line[field]) ) {
+      if (v !== undefined && (line[field] == null || !sameQuantity(v, line[field]))) {
         if (next === line) next = { ...line };
         next[field] = v;
       }
@@ -388,4 +408,22 @@ export function wouldCreateCycle(
   if (!post) return false;
   byId.set(postId, { ...post, measurementLines: lines });
   return reachesItself(byId, postId, lineId, field);
+}
+
+/**
+ * Verwijzingen naar posten die mee gekopieerd zijn, naar hun kopie laten
+ * wijzen: twee posten samen kopiëren geeft een kopie die naar de andere
+ * kopie verwijst, niet naar het origineel. Regelverwijzingen blijven goed,
+ * want een kopie houdt de regel-ids.
+ */
+export function remapPostReferences(lines: MeasurementLine[] | undefined, idMap: ReadonlyMap<string, string>): MeasurementLine[] | undefined {
+  if (!lines?.some((l) => MEASUREMENT_FIELDS.some((f) => hasReferences(l.formulas?.[f])))) return lines;
+  return lines.map((line) => {
+    if (!line.formulas) return line;
+    const formulas = Object.fromEntries(Object.entries(line.formulas).map(([field, formula]) => [
+      field,
+      formula?.replace(/\{p:([^{}]+)\}/g, (token, id: string) => (idMap.has(id) ? `{p:${idMap.get(id)}}` : token)),
+    ])) as MeasurementLine['formulas'];
+    return { ...line, formulas };
+  });
 }

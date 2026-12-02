@@ -746,7 +746,7 @@ describe('verwijzingen (#45)', () => {
     await act(async () => { setter.call(el, '=[R1.L]*'); el.setSelectionRange(8, 8); el.dispatchEvent(new Event('input', { bubbles: true })); });
     // Op een cel van die rij, met de klik erna: het grid ziet hem niet (geen actieve cel, geen bewerken).
     const activeBefore = s().activeItemId;
-    const rowCell = node.querySelector<HTMLElement>('[data-item-id="q"] > div[style*="cursor: default"]')!;
+    const rowCell = node.querySelector<HTMLElement>('[data-grid-item-id="q"] > div[style*="cursor: default"]')!;
     await act(async () => {
       rowCell.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, button: 0 }));
       rowCell.dispatchEvent(new MouseEvent('mouseup', { bubbles: true, cancelable: true, button: 0 }));
@@ -794,5 +794,72 @@ describe('verwijzingen (#45)', () => {
     await act(async () => { s().deleteItem('q'); });
     expect(post().measurementLines![1].count).toBe(20);
     expect(cell('l2', 'count').classList.contains('measurement-ref-problem')).toBe(true);
+  });
+  /** Een vak bewerken met een tekst en de cursor aan het eind, zonder vast te leggen. */
+  async function draft(el: HTMLInputElement, text: string) {
+    await act(async () => { el.focus(); });
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!;
+    await act(async () => { setter.call(el, text); el.setSelectionRange(text.length, text.length); el.dispatchEvent(new Event('input', { bubbles: true })); });
+  }
+  const mouse = (type: string) => new MouseEvent(type, { bubbles: true, cancelable: true, button: 0 });
+
+  it('een dubbelklik op een andere post tijdens een formule laat het grid niet bewerken', async () => {
+    await setup();
+    const el = cell('l2', 'length');
+    await draft(el, '=');
+    const rowCell = node.querySelector<HTMLElement>('[data-grid-item-id="q"] > div[style*="cursor: default"]')!;
+    await act(async () => {
+      for (const type of ['mousedown', 'mouseup', 'click', 'mousedown', 'mouseup', 'click', 'dblclick']) rowCell.dispatchEvent(mouse(type));
+    });
+    expect(el.value).toBe('=[01.02]');
+    expect(s().isEditing).toBe(false);
+    expect(document.activeElement).toBe(el);
+  });
+
+  it('Enter op een foute verwijzing: in het vak blijven met de tekst, melding blijft, geen nieuwe regel', async () => {
+    await setup();
+    const el = cell('l2', 'length');
+    await draft(el, '=[R9.L]');
+    await act(async () => { el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); });
+    await act(async () => { await new Promise((r) => requestAnimationFrame(() => r(null))); });
+    expect(post().measurementLines).toHaveLength(2);
+    expect(block()!.querySelector('.measurement-notice')!.textContent).toContain('[R9.L]');
+    expect(document.activeElement).toBe(cell('l2', 'length'));
+    expect(cell('l2', 'length').value).toBe('=[R9.L]');
+  });
+
+  it('een formule die niet te lezen is (open haak) geeft een melding', async () => {
+    await setup();
+    await type(cell('l2', 'length'), '=[R1.L');
+    expect(post().measurementLines![1].formulas).toBeUndefined();
+    expect(block()!.querySelector('.measurement-notice')).not.toBeNull();
+  });
+
+  it('Ctrl+Z na een aangeklikte verwijzing haalt alleen die verwijzing weg, niet een eerdere wijziging', async () => {
+    await setup();
+    const undo = vi.spyOn(s(), 'undo');
+    const el = cell('l2', 'length');
+    await draft(el, '=2*');
+    await act(async () => { cell('l1', 'length').dispatchEvent(mouse('mousedown')); });
+    expect(el.value).toBe('=2*[R1.L]');
+    await act(async () => { el.dispatchEvent(new KeyboardEvent('keydown', { key: 'z', ctrlKey: true, bubbles: true, cancelable: true })); });
+    expect(el.value).toBe('=2*');
+    expect(undo).not.toHaveBeenCalled();
+    expect(document.activeElement).toBe(el);
+  });
+
+  it('een post met een dubbel nummer is niet aan te klikken (de formule kan hem niet terugvinden)', async () => {
+    await setup();
+    await act(async () => {
+      useAppStore.setState({
+        items: [...s().items, mkItem({ id: 'q2', parentId: 'h1', depth: 1, rowType: 'begrotingspost', description: 'Kopie', unit: 'm²', quantity: 5, nr: '01.02', sortOrder: 2 })],
+      } as never);
+    });
+    const el = cell('l2', 'length');
+    await draft(el, '=');
+    const down = mouse('mousedown');
+    const rowCell = node.querySelector<HTMLElement>('[data-grid-item-id="q"] > div[style*="cursor: default"]')!;
+    await act(async () => { rowCell.dispatchEvent(down); });
+    expect(down.defaultPrevented).toBe(false);
   });
 });

@@ -4,6 +4,7 @@ import type { CostItem, DocumentTab } from '@/types/costModel';
 import { effectiveTarieven, recalculateItems } from '@/services/calculation/calculator';
 import { isFooterRow } from '@/services/grid/gridRows';
 import { generateIfcGuid } from '@/services/ifc/ifcHelpers';
+import { remapPostReferences } from '@/services/measurement/measurementRefs';
 
 export interface ClipboardSlice {
   clipboardItems: CostItem[];
@@ -167,6 +168,10 @@ export const createClipboardSlice: StateCreator<ClipboardSlice> = (set, get) => 
       idMap.set(item.id, newId);
       return { ...item, id: newId, ifcGuid: keep || !item.ifcGuid ? item.ifcGuid : generateIfcGuid() };
     });
+    // Meetregels die naar een mee gekopieerde post verwijzen (#45): naar de kopie.
+    for (const item of cloned) {
+      if (item.measurementLines) item.measurementLines = remapPostReferences(item.measurementLines, idMap);
+    }
 
     // Children travel along under their cloned parent; each top row gets the
     // nearest valid place at the paste target.
