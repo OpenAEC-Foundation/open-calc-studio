@@ -65,6 +65,9 @@ export function decodeStepString(str: string): string {
 
 export function formatStepFloat(value: number): string {
   const s = value.toString();
+  // Exponent ("1e-7", "1.5e+21"): STEP wil een punt in de mantisse en een hoofdletter E.
+  const exp = s.match(/^(-?[\d.]+)e([+-]?\d+)$/i);
+  if (exp) return `${exp[1].includes('.') ? exp[1] : exp[1] + '.'}E${exp[2]}`;
   if (!s.includes('.')) return s + '.';
   return s;
 }
