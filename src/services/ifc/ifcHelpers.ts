@@ -36,8 +36,13 @@ export function encodeStepString(str: string): string {
   return str
     .replace(/\\/g, '\\\\')
     .replace(/'/g, "''")
-    .replace(/[^\x20-\x7E]/g, (ch) => {
-      const code = ch.charCodeAt(0);
+    // Per teken (code point, vlag u): buiten het basisvlak (emoji) is \X4\ met 8 hex-cijfers,
+    // niet twee helften in \X2\ (ISO 10303-21).
+    .replace(/[^\x20-\x7E]/gu, (ch) => {
+      const code = ch.codePointAt(0)!;
+      if (code > 0xFFFF) {
+        return '\\X4\\' + code.toString(16).toUpperCase().padStart(8, '0') + '\\X0\\';
+      }
       if (code > 0xFF) {
         return '\\X2\\' + code.toString(16).toUpperCase().padStart(4, '0') + '\\X0\\';
       }
@@ -52,6 +57,15 @@ export function decodeStepString(str: string): string {
     let decoded = '';
     for (let i = 0; i < hex.length; i += 4) {
       decoded += String.fromCharCode(parseInt(hex.substring(i, i + 4), 16));
+    }
+    return decoded;
+  });
+  // Decode \X4\ hex \X0\ sequences (8 hex-cijfers per teken)
+  result = result.replace(/\\X4\\((?:[0-9A-Fa-f]{8})+)\\X0\\/g, (_match, hex: string) => {
+    let decoded = '';
+    for (let i = 0; i < hex.length; i += 8) {
+      const code = parseInt(hex.substring(i, i + 8), 16);
+      decoded += code <= 0x10FFFF ? String.fromCodePoint(code) : String.fromCharCode(0xFFFD);
     }
     return decoded;
   });
