@@ -41,7 +41,8 @@ export function generateIfcCostFile(schedule: CostSchedule, items: CostItem[], o
     "HEADER;",
     `FILE_DESCRIPTION(('ViewDefinition [CostView]'),'2;1');`,
     `FILE_NAME('${encodeStepString(schedule.name)}.ifc','${ts}',('${encodeStepString(schedule.author)}'),(''),'',' ','');`,
-    "FILE_SCHEMA(('IFC4X3'));",
+    // Officiële naam van IFC 4.3 (ADD2). Met alleen 'IFC4X3' weigert IfcOpenShell het bestand.
+    "FILE_SCHEMA(('IFC4X3_ADD2'));",
     "ENDSEC;",
     "DATA;",
   ].join('\n');
@@ -62,7 +63,9 @@ export function generateIfcCostFile(schedule: CostSchedule, items: CostItem[], o
   lines.push({ id: pOrgId, entity: `IFCPERSONANDORGANIZATION(#${personId},#${orgId},$)` });
 
   const ownerHistId = getId();
-  lines.push({ id: ownerHistId, entity: `IFCOWNERHISTORY(#${pOrgId},#${appId},$,.ADDED.,$,$,$,${Math.floor(Date.now() / 1000)})` });
+  // ChangeAction .ADDED. vraagt een LastModifiedDate (regel CorrectChangeAction): gelijk aan de aanmaakdatum.
+  const createdAt = Math.floor(Date.now() / 1000);
+  lines.push({ id: ownerHistId, entity: `IFCOWNERHISTORY(#${pOrgId},#${appId},$,.ADDED.,${createdAt},$,$,${createdAt})` });
 
   // ── IfcSIUnit entries ──
   const unitLengthId = getId();
@@ -502,6 +505,10 @@ function getQuantityEntity(unit: string, quantity: number, name: string): string
     case 'uur':
       return `IFCQUANTITYTIME('${desc}',$,$,${val},$)`;
     default:
-      return `IFCQUANTITYCOUNT('${desc}',$,$,${val},$)`;
+      // IfcCountMeasure is een geheel getal (zonder punt); een kommagetal (2,5 st, een
+      // staartpercentage) gaat als IfcQuantityNumber.
+      return Number.isSafeInteger(quantity)
+        ? `IFCQUANTITYCOUNT('${desc}',$,$,${quantity},$)`
+        : `IFCQUANTITYNUMBER('${desc}',$,$,${val},$)`;
   }
 }

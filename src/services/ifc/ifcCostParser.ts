@@ -8,14 +8,42 @@ interface StepEntity {
   args: string;
 }
 
+/**
+ * Entiteiten uit de DATA-sectie. Een entiteit loopt tot de puntkomma buiten een
+ * tekst, dus ook over meerdere regels (zoals andere programma's lange entiteiten
+ * afbreken), en commentaar tussen /* en *\/ telt niet mee.
+ */
 function parseStepFile(content: string): StepEntity[] {
   const entities: StepEntity[] = [];
-  const dataMatch = content.match(/DATA;([\s\S]*?)ENDSEC;/);
-  if (!dataMatch) return entities;
+  const start = content.search(/\bDATA\s*;/);
+  if (start < 0) return entities;
+  const data = content.slice(content.indexOf(';', start) + 1);
 
-  const lines = dataMatch[1].split('\n');
-  for (const line of lines) {
-    const match = line.trim().match(/^#(\d+)\s*=\s*(\w+)\s*\((.*)\)\s*;$/);
+  let statement = '';
+  let inString = false;
+  for (let i = 0; i < data.length; i++) {
+    const ch = data[i];
+    // Regeleinden tellen in STEP nergens mee, ook niet midden in een tekst.
+    if (ch === '\r' || ch === '\n') continue;
+    if (inString) {
+      statement += ch;
+      if (ch === "'") {
+        if (data[i + 1] === "'") { statement += "'"; i++; } else inString = false;
+      }
+      continue;
+    }
+    if (ch === "'") { inString = true; statement += ch; continue; }
+    if (ch === '/' && data[i + 1] === '*') {
+      const end = data.indexOf('*/', i + 2);
+      i = end < 0 ? data.length : end + 1;
+      continue;
+    }
+    if (ch !== ';') { statement += ch; continue; }
+
+    const text = statement.trim();
+    statement = '';
+    if (/^ENDSEC$/i.test(text)) break;
+    const match = text.match(/^#(\d+)\s*=\s*(\w+)\s*\(([\s\S]*)\)$/);
     if (match) {
       entities.push({
         id: parseInt(match[1]),
@@ -109,6 +137,8 @@ function extractTypedValue(val: string): string | number | null {
 const QUANTITY_UNITS: Record<string, CostUnit> = {
   IFCQUANTITYLENGTH: 'm', IFCQUANTITYAREA: 'm²', IFCQUANTITYVOLUME: 'm³',
   IFCQUANTITYWEIGHT: 'kg', IFCQUANTITYTIME: 'uur', IFCQUANTITYCOUNT: 'st',
+  // Kommagetal zonder eigen eenheid; de echte eenheid staat in OCS_ItemProperties.
+  IFCQUANTITYNUMBER: 'st',
 };
 
 export function parseIfcCostFile(content: string): { schedule: CostSchedule; items: CostItem[] } {
