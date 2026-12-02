@@ -278,6 +278,21 @@
     "standardWrongUnit": "{{count}} kích thước cho ra {{unit}}; hạng mục này tính bằng {{postUnit}}",
     "fieldUnused": "Không tính cho {{shape}}",
     "diameter": "Đường kính",
+    "refCodes": {
+      "line": "R",
+      "count": "C",
+      "length": "L",
+      "width": "W",
+      "height": "H"
+    },
+    "refHint": "Gõ = rồi bấm vào một ô của hạng mục này hoặc một hạng mục khác để tham chiếu",
+    "refLineHint": "{{ref}}: dòng {{line}}, {{field}}",
+    "refUnknown": "{{ref}} không tồn tại; ô không bị thay đổi",
+    "refSelf": "Một ô không thể tham chiếu đến chính nó hoặc hạng mục của nó",
+    "refInvalid": "Không đọc được công thức này; ô không bị thay đổi",
+    "refCycle": "Việc này sẽ tạo tham chiếu vòng; ô không bị thay đổi",
+    "refMissing": "Nguồn của tham chiếu này không còn; ô giữ giá trị cuối cùng",
+    "refLoop": "Tham chiếu vòng; ô giữ giá trị cuối cùng",
     "shapes": {
       "triangle": "Tam giác",
       "trapezium": "Hình thang",

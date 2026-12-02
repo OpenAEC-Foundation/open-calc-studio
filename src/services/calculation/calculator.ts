@@ -1,6 +1,7 @@
 import type { CostItem, PriceRounding } from '../../types/costModel';
 import { isStagartRowType } from '../../types/costModel';
 import { normalizePriceRounding, roundHalfUp } from './priceRounding';
+import { resolveMeasurementReferences } from '../measurement/measurementRefs';
 
 /**
  * Canonieke item-volgorde: depth-first per parentId, zodat kinderen altijd
@@ -86,7 +87,8 @@ export function recalculateItems(
   priceRounding?: PriceRounding | null,
 ): CostItem[] {
   const rounding = normalizePriceRounding(priceRounding);
-  const result = normalizeItemOrder(items.map(item => ({ ...item })));
+  // Meetregels met verwijzingen (#45) eerst: die kunnen hoeveelheden veranderen.
+  const result = normalizeItemOrder(resolveMeasurementReferences(items).map(item => ({ ...item })));
 
   // Recompute laborPrice from tariefGroep + tarieven when tarieven are provided.
   // Alleen voor regels mét een productienorm: laborPrice = norm ÷ capaciteit ×

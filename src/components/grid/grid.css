@@ -845,6 +845,14 @@ th.split-col-unit { text-align: center; }
   background: var(--theme-editable-bg, var(--theme-surface));
 }
 .measurement-negative .measurement-value { color: var(--theme-text-secondary); }
+/* Vak met verwijzing (#45): het getal in de accentkleur; bron weg of kring: oranje met stippellijn. */
+.measurement-input.measurement-ref:not(:focus) { color: var(--theme-accent); }
+.measurement-input.measurement-ref-problem:not(:focus) {
+  color: var(--oa-warning, #d97706);
+  border: 1px dashed var(--oa-warning, #d97706);
+}
+/* Waar de formule die nu getypt wordt naar verwijst, zoals in Excel. */
+.measurement-input.measurement-pointed { border: 1px dashed var(--theme-accent); }
 /* Omschrijving met regelformule (#45): de formule als knopje vóór de tekst. */
 .measurement-desc { display: flex; align-items: center; gap: 3px; min-width: 0; }
 .measurement-desc > .measurement-input { flex: 1 1 auto; }

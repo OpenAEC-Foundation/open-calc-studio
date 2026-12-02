@@ -10,6 +10,7 @@ import { getCachedOsUsername } from '@/services/system/osUser';
 import { buildGridRows } from '@/services/grid/gridRows';
 import { captureQuantityOrigin } from '@/services/quantity/quantityOrigin';
 import { measurementSum, quantityMatchesLines, sameQuantity } from '@/services/measurement/measurementLines';
+import { resolveLinesForPost } from '@/services/measurement/measurementRefs';
 // Eén generator voor GlobalIds: eerste teken 0-3, zoals IFC vraagt (knownbug 153).
 import { generateIfcGuid } from '@/services/ifc/ifcHelpers';
 
@@ -491,6 +492,9 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     const state = get() as any;
     const post = state.items.find((i: CostItem) => i.id === id) as CostItem | undefined;
     if (!post || (post.rowType !== 'begrotingspost' && post.rowType !== 'bewakingspost')) return;
+    // Vakken met een verwijzing (#45) meteen doorrekenen, zodat de hoeveelheid,
+    // de historie en de middelen de goede waarde krijgen.
+    if (lines?.length) lines = resolveLinesForPost(state.items, id, lines);
     const historyUser = getCachedOsUsername();
     const historyNow = Date.now();
     if (!lines || lines.length === 0) {

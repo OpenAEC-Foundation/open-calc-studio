@@ -278,6 +278,21 @@
     "standardWrongUnit": "{{count}} 个尺寸得出 {{unit}}；此项单位为 {{postUnit}}",
     "fieldUnused": "不用于{{shape}}",
     "diameter": "直径",
+    "refCodes": {
+      "line": "R",
+      "count": "C",
+      "length": "L",
+      "width": "W",
+      "height": "H"
+    },
+    "refHint": "输入 = 后单击本项的某个字段或其他项即可引用",
+    "refLineHint": "{{ref}}：第 {{line}} 行，{{field}}",
+    "refUnknown": "{{ref}} 不存在；字段未更改",
+    "refSelf": "字段不能引用自身或所在的项",
+    "refInvalid": "无法读取此公式；字段未更改",
+    "refCycle": "这会产生循环引用；字段未更改",
+    "refMissing": "此引用的来源已不存在；字段保留最后的值",
+    "refLoop": "循环引用；字段保留最后的值",
     "shapes": {
       "triangle": "三角形",
       "trapezium": "梯形",

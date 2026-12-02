@@ -278,6 +278,21 @@
     "standardWrongUnit": "{{count}} מידות נותנות {{unit}}; סעיף זה ב־{{postUnit}}",
     "fieldUnused": "לא נספר עבור {{shape}}",
     "diameter": "קוטר",
+    "refCodes": {
+      "line": "R",
+      "count": "C",
+      "length": "L",
+      "width": "W",
+      "height": "H"
+    },
+    "refHint": "הקלידו = ולחצו על שדה בסעיף זה או על סעיף אחר כדי להפנות אליו",
+    "refLineHint": "{{ref}}: שורה {{line}}, {{field}}",
+    "refUnknown": "{{ref}} לא קיים; השדה לא שונה",
+    "refSelf": "שדה אינו יכול להפנות לעצמו או לסעיף שלו",
+    "refInvalid": "לא ניתן לקרוא את הנוסחה; השדה לא שונה",
+    "refCycle": "זה ייצור הפניה מעגלית; השדה לא שונה",
+    "refMissing": "המקור של הפניה זו כבר לא קיים; השדה שומר על ערכו האחרון",
+    "refLoop": "הפניה מעגלית; השדה שומר על ערכו האחרון",
     "shapes": {
       "triangle": "משולש",
       "trapezium": "טרפז",

@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
 import { parseNumericInput } from '@/utils/numericInput';
@@ -17,6 +17,21 @@ import {
 import { isValidLineExpression, normalizeLineExpression } from '@/services/measurement/lineExpression';
 import { applyShape, shapeFitsUnit, shapeForExpression, shapeOfLine, standardLineExcessUnit, standardLineMeasureCount, type MeasurementShape } from '@/services/measurement/measurementShapes';
 import { MeasurementShapeMenu } from './MeasurementShapeMenu';
+import {
+  DEFAULT_REFERENCE_CODES,
+  displayToFormula,
+  formulaReferences,
+  formulaToDisplay,
+  hasReferences,
+  lineReferenceLabel,
+  postHasReferences,
+  postReferenceLabel,
+  referenceProblems,
+  wouldCreateCycle,
+  type ReferenceCodes,
+  type ReferenceContext,
+} from '@/services/measurement/measurementRefs';
+import type { TFunction } from 'i18next';
 import type { CostItem, MeasurementField, MeasurementLine } from '@/types/costModel';
 
 /**
@@ -74,6 +89,36 @@ function leaveToGrid(el: HTMLInputElement): void {
 const fmt = (v: number | null | undefined): string => (v == null ? '' : formatDecimals(v, 2, 3) || '0');
 const fmtCount = (v: number | null | undefined): string => (v == null ? '' : formatDecimals(v, 0, 3) || '0');
 
+const NO_ITEMS: CostItem[] = [];
+const EMPTY_SET: ReadonlySet<string> = new Set();
+const sameSet = (a: ReadonlySet<string>, b: ReadonlySet<string>) => a.size === b.size && [...a].every((k) => b.has(k));
+
+/** Korte codes voor verwijzingen in de taal van de app (`R1.L`), met de Engelse als die ontbreken. */
+function referenceCodes(t: TFunction): ReferenceCodes {
+  const raw = t('grid:measurement.refCodes', { returnObjects: true }) as unknown;
+  if (!raw || typeof raw !== 'object') return DEFAULT_REFERENCE_CODES;
+  const codes = { ...DEFAULT_REFERENCE_CODES };
+  for (const key of Object.keys(codes) as (keyof ReferenceCodes)[]) {
+    const v = (raw as Record<string, unknown>)[key];
+    if (typeof v === 'string' && v.trim()) codes[key] = v.trim();
+  }
+  return codes;
+}
+
+/** De vakken van deze post (`regel-id:vak`) waar een getypte formule naar verwijst. */
+function referencedCells(text: string, lines: readonly MeasurementLine[], codes: ReferenceCodes): ReadonlySet<string> {
+  const cells = new Set<string>();
+  const fieldByCode = new Map(MEASUREMENT_FIELDS.map((f) => [codes[f].toLocaleUpperCase(), f]));
+  const escaped = codes.line.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const pattern = new RegExp(`\\[\\s*${escaped}\\s*(\\d+)\\s*[.:]\\s*(\\p{L}+)\\s*\\]`, 'giu');
+  for (const m of text.matchAll(pattern)) {
+    const line = lines[Number(m[1]) - 1];
+    const field = fieldByCode.get(m[2].toLocaleUpperCase());
+    if (line && field) cells.add(`${line.id}:${field}`);
+  }
+  return cells;
+}
+
 interface Props {
   item: CostItem;
   left: number;
@@ -87,6 +132,9 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width }) =>
   const toggleMeasurementLines = useAppStore((s) => s.toggleMeasurementLines);
   const updateItem = useAppStore((s) => s.updateItem);
   const lines = item.measurementLines ?? [];
+  // Met verwijzingen (#45) hangt de weergave af van andere posten (nummer, hoeveelheid).
+  const hasRefs = postHasReferences(item);
+  const allItems = useAppStore((s) => (hasRefs ? s.items : NO_ITEMS));
   // Na een vastlegging (blur) en vóór de volgende render is `lines` verouderd;
   // wijzigingen lezen daarom de actuele regels uit de store.
   const current = (): MeasurementLine[] =>
@@ -274,6 +322,101 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width }) =>
     return t('grid:measurement.standardWrongUnit', { count, unit: excess, postUnit: item.unit || '–' });
   };
 
+  // --- Verwijzingen (#45): `=[R1.L]*2` naar een vak van deze post, `=[21.01.003]` naar een andere post.
+  const codes = referenceCodes(t);
+  const refContext = (lines: MeasurementLine[] = current()): ReferenceContext => ({
+    post: { id: item.id, measurementLines: lines },
+    items: useAppStore.getState().items,
+    codes,
+    decimal: decimalSeparator(),
+  });
+  const displayContext: ReferenceContext = { post: item, items: allItems, codes, decimal: decimalSeparator() };
+  const problems = hasRefs ? referenceProblems(item, allItems) : undefined;
+
+  /**
+   * Een formule met verwijzing vastleggen. `false` als er geen verwijzing in
+   * staat (dan is het een gewone formule). Klopt hij niet, dan blijft het vak
+   * zoals het was en zegt een melding onder het tabelletje waarom.
+   */
+  const commitReference = (index: number, field: MeasurementField, text: string): boolean => {
+    const lines = current();
+    const line = lines[index];
+    if (!line) return true;
+    const parsed = displayToFormula(text, refContext(lines), { lineId: line.id, field });
+    if (!parsed) return false;
+    const refuse = (message: string) => setPasteNotice({ text: message, lines });
+    if ('error' in parsed) {
+      if (parsed.error === 'unknown') refuse(t('grid:measurement.refUnknown', { ref: parsed.ref ?? '' }));
+      else if (parsed.error === 'self') refuse(t('grid:measurement.refSelf'));
+      else refuse(t('grid:measurement.refInvalid'));
+      return true;
+    }
+    if (parsed.formula === line.formulas?.[field]) return true;
+    const next = lines.map((l, i) => (i === index ? { ...l, formulas: { ...(l.formulas ?? {}), [field]: parsed.formula } } : l));
+    if (wouldCreateCycle(useAppStore.getState().items, item.id, next, line.id, field)) {
+      refuse(t('grid:measurement.refCycle'));
+      return true;
+    }
+    // De waarde rekent setMeasurementLines uit.
+    commit(next);
+    return true;
+  };
+
+  /** Klik tijdens het typen van een formule: de verwijzing naar wat er aangeklikt is, of niets. */
+  const pointTarget = (lineId: string, field: MeasurementField) => (el: HTMLElement): string | undefined => {
+    const cell = el.closest<HTMLElement>('[data-ml]');
+    if (cell) {
+      const parts = (cell.dataset.ml ?? '').split(':');
+      const targetField = parts.pop() as MeasurementField;
+      const targetLine = parts.pop();
+      if (parts.join(':') !== item.id || !targetLine || !MEASUREMENT_FIELDS.includes(targetField)) return undefined;
+      if (targetLine === lineId && targetField === field) return undefined;
+      const lines = current();
+      if (lines.find((l) => l.id === targetLine)?.subtotal) return undefined;
+      return lineReferenceLabel(lines, targetLine, targetField, codes);
+    }
+    // Een andere post: zijn rij in het grid, of het totaal onder zijn meetregels.
+    const row = el.closest<HTMLElement>('[data-item-id]');
+    const sumOf = el.closest('.measurement-sum') ? el.closest<HTMLElement>('[data-measurement-for]') : null;
+    const targetId = row?.dataset.itemId ?? sumOf?.dataset.measurementFor;
+    if (!targetId || targetId === item.id) return undefined;
+    const target = useAppStore.getState().items.find((i) => i.id === targetId);
+    if (!target || (target.rowType !== 'begrotingspost' && target.rowType !== 'bewakingspost')) return undefined;
+    return postReferenceLabel(target);
+  };
+
+  // Vakken waar de formule die nu getypt wordt naar verwijst: omlijnd, zoals in Excel.
+  const [pointed, setPointed] = useState<ReadonlySet<string>>(EMPTY_SET);
+  const onDraft = (text: string | null) => {
+    const next = text ? referencedCells(text, lines, codes) : EMPTY_SET;
+    setPointed((prev) => (sameSet(prev, next) ? prev : next));
+  };
+
+  /** Uitleg in woorden bij een vak met verwijzing, en wat er mis is. */
+  const referenceHint = (line: MeasurementLine, field: MeasurementField): string | undefined => {
+    const formula = line.formulas?.[field];
+    if (!hasReferences(formula)) return undefined;
+    const parts = formulaReferences(formula).map((target) => {
+      if (target.kind === 'line') {
+        const index = lines.findIndex((l) => l.id === target.lineId);
+        const label = lineReferenceLabel(lines, target.lineId, target.field, codes);
+        if (!label) return undefined;
+        const desc = lines[index].description.trim();
+        return t('grid:measurement.refLineHint', {
+          ref: label,
+          line: index + 1,
+          field: t(`grid:measurement.${target.field}`),
+        }) + (desc ? ` (${desc})` : '');
+      }
+      const post = allItems.find((i) => i.id === target.itemId);
+      if (!post) return undefined;
+      return `${postReferenceLabel(post)} ${post.description} = ${fmt(post.quantity ?? 0)} ${post.unit ?? ''}`.trim();
+    }).filter((p): p is string => !!p);
+    const problem = problems?.get(`${line.id}:${field}`);
+    if (problem) parts.push(t(problem === 'missing' ? 'grid:measurement.refMissing' : 'grid:measurement.refLoop'));
+    return parts.join('\n');
+  };
+
   /** Uitleg bij de regelformule, met de kolomnamen in de taal van de app. */
   const expressionHint = t('grid:measurement.expressionHint', {
     units: t('grid:measurement.count'),
@@ -334,10 +477,9 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width }) =>
       ) : (<>
       <div className="measurement-row measurement-head" style={{ gridTemplateColumns: columnsTemplate }}>
         <span className="measurement-title">{toggle}{t('grid:measurement.description')}</span>
-        <span className="num">{t('grid:measurement.count')}</span>
-        <span className="num">{t('grid:measurement.length')}</span>
-        <span className="num">{t('grid:measurement.width')}</span>
-        <span className="num">{t('grid:measurement.height')}</span>
+        {MEASUREMENT_FIELDS.map((field) => (
+          <span key={field} className="num" title={t('grid:measurement.refHint')}>{t(`grid:measurement.${field}`)}</span>
+        ))}
         <span className="num">{t('grid:measurement.partial')}</span>
         <span className="num">{t('grid:measurement.subtotal')}</span>
         <span />
@@ -392,18 +534,29 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width }) =>
             const shape = shapeOfLine(line);
             const unused = !!shape && !shape.fields.includes(field);
             const diameter = !!shape?.diameter && field === 'length';
+            const stored = line.formulas?.[field];
+            const isRef = hasReferences(stored);
+            const problem = problems?.get(`${line.id}:${field}`);
             return (
               <NumberCell
                 key={field}
                 dataKey={`${item.id}:${line.id}:${field}`}
                 value={line[field]}
                 format={field === 'count' ? fmtCount : fmt}
-                formula={line.formulas?.[field]}
+                formula={stored && isRef ? formulaToDisplay(stored, displayContext) : stored}
                 unused={unused}
                 placeholder={diameter ? 'ø' : undefined}
-                hint={unused
-                  ? t('grid:measurement.fieldUnused', { shape: t(`grid:measurement.shapes.${shape!.key}`) })
-                  : diameter ? t('grid:measurement.diameter') : undefined}
+                hint={[
+                  isRef ? referenceHint(line, field) : undefined,
+                  unused
+                    ? t('grid:measurement.fieldUnused', { shape: t(`grid:measurement.shapes.${shape!.key}`) })
+                    : diameter ? t('grid:measurement.diameter') : undefined,
+                ].filter(Boolean).join('\n') || undefined}
+                reference={problem ? 'problem' : isRef ? 'ok' : undefined}
+                pointed={pointed.has(`${line.id}:${field}`)}
+                pointTarget={pointTarget(line.id, field)}
+                onDraft={onDraft}
+                onCommitText={(text) => commitReference(index, field, text)}
                 ariaLabel={diameter ? t('grid:measurement.diameter') : t(`grid:measurement.${field}`)}
                 onCommit={(value, formula) => {
                   if (value === line[field] && formula === line.formulas?.[field]) return;
@@ -596,10 +749,22 @@ const NumberCell: React.FC<CellProps & {
   unused?: boolean;
   placeholder?: string;
   hint?: string;
+  /** Het vak heeft een verwijzing (#45): 'ok', of 'problem' als de bron weg is of er een kring is. */
+  reference?: 'ok' | 'problem';
+  /** De formule die nu getypt wordt verwijst naar dit vak. */
+  pointed?: boolean;
+  /** Klik tijdens een formule: de verwijzing die erbij hoort, of `undefined` voor een gewone klik. */
+  pointTarget?: (el: HTMLElement) => string | undefined;
+  /** De tekst tijdens bewerken (`null` = klaar), voor het omlijnen van de vakken waarnaar verwezen wordt. */
+  onDraft?: (text: string | null) => void;
+  /** Getypte formule met verwijzing; `false` = er staat geen verwijzing in. */
+  onCommitText?: (text: string) => boolean;
   onCommit: (value: number | null, formula: string | undefined) => void;
-}> = ({ dataKey, ariaLabel, value, format, formula, unused, placeholder, hint, onCommit, onEnter, onPasteBlock }) => {
-  const [draft, setDraft] = useState<string | null>(null);
+}> = ({ dataKey, ariaLabel, value, format, formula, unused, placeholder, hint, reference, pointed, pointTarget, onDraft, onCommitText, onCommit, onEnter, onPasteBlock }) => {
+  const [draft, setDraftState] = useState<string | null>(null);
   const cancelled = useRef(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const setDraft = (text: string | null) => { setDraftState(text); onDraft?.(text); };
   const editText = formula ?? formatNumberForEdit(value);
   const finish = () => {
     if (draft === null || cancelled.current) { setDraft(null); return; }
@@ -607,21 +772,104 @@ const NumberCell: React.FC<CellProps & {
     setDraft(null);
     if (text === editText.trim()) return;
     if (text === '') { onCommit(null, undefined); return; }
+    if (text.startsWith('=') && onCommitText?.(text)) return;
     const parsed = parseNumericInput(text);
     if (parsed === null || !Number.isFinite(parsed)) return;
     onCommit(parsed, text.startsWith('=') ? text : undefined);
   };
+
+  // Klikken tijdens een formule zet een verwijzing in de formule, zoals in
+  // Excel: alleen direct na `=`, een rekenteken of een haakje. Anders is het
+  // een gewone klik en wordt het vak vastgelegd.
+  const pointRef = useRef(pointTarget);
+  pointRef.current = pointTarget;
+  /** De laatst aangeklikte verwijzing (plek in de tekst); typen of verlaten maakt hem leeg. */
+  const lastInsert = useRef<{ start: number; end: number; label: string } | null>(null);
+  const editing = draft !== null;
+  useEffect(() => { if (!editing) lastInsert.current = null; }, [editing]);
+  useEffect(() => {
+    if (!editing) return;
+    /**
+     * De verwijzing die net met een klik is ingevoegd, als de cursor er nog
+     * direct achter staat: een volgende klik vervangt hem dan, zoals in Excel
+     * (lengte aangeklikt, toch de breedte bedoeld).
+     */
+    const replaceable = (input: HTMLInputElement): { start: number; end: number } | undefined => {
+      const last = lastInsert.current;
+      const caret = input.selectionStart ?? input.value.length;
+      return last && caret === last.end && input.selectionEnd === caret && input.value.slice(last.start, last.end) === last.label
+        ? { start: last.start, end: last.end }
+        : undefined;
+    };
+    /** De verwijzing voor deze klik, of `undefined` als het een gewone klik is. */
+    const labelFor = (e: MouseEvent): string | undefined => {
+      const input = inputRef.current;
+      const target = e.target as HTMLElement | null;
+      if (!input || e.button !== 0 || !target || input.contains(target)) return undefined;
+      const text = input.value;
+      const start = input.selectionStart ?? text.length;
+      if (!text.trim().startsWith('=')) return undefined;
+      if (!replaceable(input) && !/[=+\-*/(^×]\s*$/.test(text.slice(0, start))) return undefined;
+      return pointRef.current?.(target);
+    };
+    // Het grid mag deze klik niet zien: geen rij slepen, geen cel actief
+    // maken of bewerken (dan verloor het vak de focus en was de formule half).
+    let swallowClick = false;
+    const onPointerDown = (e: PointerEvent) => { if (labelFor(e)) e.stopPropagation(); };
+    const onDown = (e: MouseEvent) => {
+      const label = labelFor(e);
+      const input = inputRef.current;
+      if (!label || !input) return;
+      e.preventDefault();
+      e.stopPropagation();
+      swallowClick = true;
+      const text = input.value;
+      const replace = replaceable(input);
+      const start = replace?.start ?? input.selectionStart ?? text.length;
+      const end = replace?.end ?? input.selectionEnd ?? start;
+      const next = text.slice(0, start) + label + text.slice(end);
+      setDraft(next);
+      const caret = start + label.length;
+      lastInsert.current = { start, end: caret, label };
+      // Cursor nu al achter de verwijzing (de waarde volgt bij de render), en na de render nog eens.
+      input.value = next;
+      input.setSelectionRange(caret, caret);
+      requestAnimationFrame(() => { input.focus(); input.setSelectionRange(caret, caret); });
+    };
+    const onClick = (e: MouseEvent) => {
+      if (!swallowClick) return;
+      swallowClick = false;
+      e.preventDefault();
+      e.stopPropagation();
+    };
+    const onUp = () => { setTimeout(() => { swallowClick = false; }, 0); };
+    window.addEventListener('pointerdown', onPointerDown, true);
+    window.addEventListener('mousedown', onDown, true);
+    window.addEventListener('click', onClick, true);
+    window.addEventListener('mouseup', onUp, true);
+    return () => {
+      window.removeEventListener('pointerdown', onPointerDown, true);
+      window.removeEventListener('mousedown', onDown, true);
+      window.removeEventListener('click', onClick, true);
+      window.removeEventListener('mouseup', onUp, true);
+    };
+    // setDraft is stabiel genoeg: hij zet alleen state en meldt de tekst.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [editing]);
+
   return (
     <input
-      className={`measurement-input num${unused ? ' measurement-unused' : ''}`}
+      ref={inputRef}
+      className={`measurement-input num${unused ? ' measurement-unused' : ''}${reference === 'ok' ? ' measurement-ref' : ''}${reference === 'problem' ? ' measurement-ref-problem' : ''}${pointed ? ' measurement-pointed' : ''}`}
       data-ml={dataKey}
       aria-label={ariaLabel}
+      aria-invalid={reference === 'problem' || undefined}
       inputMode="decimal"
       placeholder={placeholder}
-      title={[formula, hint].filter(Boolean).join(' · ') || undefined}
+      title={[formula, hint].filter(Boolean).join('\n') || undefined}
       value={draft ?? (value == null ? '' : format(value))}
       onFocus={() => { cancelled.current = false; setDraft(editText); }}
-      onChange={(e) => setDraft(e.target.value)}
+      onChange={(e) => { lastInsert.current = null; setDraft(e.target.value); }}
       onPaste={pasteHandler(cancelled, onPasteBlock)}
       onBlur={finish}
       onKeyDown={(e) => {

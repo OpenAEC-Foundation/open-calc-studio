@@ -1,6 +1,7 @@
 import type { MeasurementField, MeasurementLine } from '@/types/costModel';
 import { MEASUREMENT_FIELDS, lineValue, subtotalValue } from './measurementLines';
 import { normalizeLineExpression } from './lineExpression';
+import { hasReferences } from './measurementRefs';
 
 /**
  * Meetregels in uitwisselbestanden (IfcX en IFC STEP, #45). Eén vorm voor
@@ -45,8 +46,12 @@ export function exportMeasurementLines(lines: readonly MeasurementLine[]): Excha
       const v = num(line[field]);
       if (v !== null) out[field] = v;
     }
+    // Een formule met verwijzing (#45) wijst naar regel- en post-id's die niet
+    // in het bestand staan: alleen het getal gaat mee.
     const formulas = Object.fromEntries(
-      MEASUREMENT_FIELDS.filter((f) => typeof line.formulas?.[f] === 'string' && line.formulas[f] !== '').map((f) => [f, line.formulas![f]!]),
+      MEASUREMENT_FIELDS
+        .filter((f) => typeof line.formulas?.[f] === 'string' && line.formulas[f] !== '' && !hasReferences(line.formulas[f]))
+        .map((f) => [f, line.formulas![f]!]),
     ) as Partial<Record<MeasurementField, string>>;
     if (Object.keys(formulas).length > 0) out.formulas = formulas;
     if (line.expression) out.expression = line.expression;

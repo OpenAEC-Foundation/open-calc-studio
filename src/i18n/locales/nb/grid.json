@@ -278,6 +278,21 @@
     "standardWrongUnit": "{{count}} mål gir {{unit}}; denne posten er i {{postUnit}}",
     "fieldUnused": "Teller ikke for {{shape}}",
     "diameter": "Diameter",
+    "refCodes": {
+      "line": "R",
+      "count": "A",
+      "length": "L",
+      "width": "B",
+      "height": "H"
+    },
+    "refHint": "Skriv = og klikk på et felt i denne posten eller på en annen post for å henvise til det",
+    "refLineHint": "{{ref}}: linje {{line}}, {{field}}",
+    "refUnknown": "{{ref}} finnes ikke; feltet er ikke endret",
+    "refSelf": "Et felt kan ikke henvise til seg selv eller til sin egen post",
+    "refInvalid": "Denne formelen kan ikke leses; feltet er ikke endret",
+    "refCycle": "Det ville gi en sirkulær referanse; feltet er ikke endret",
+    "refMissing": "Kilden til denne henvisningen finnes ikke lenger; feltet beholder sin siste verdi",
+    "refLoop": "Sirkulær referanse; feltet beholder sin siste verdi",
     "shapes": {
       "triangle": "Trekant",
       "trapezium": "Trapes",

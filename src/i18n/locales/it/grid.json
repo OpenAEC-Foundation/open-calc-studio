@@ -278,6 +278,21 @@
     "standardWrongUnit": "{{count}} misure danno {{unit}}; questa voce è in {{postUnit}}",
     "fieldUnused": "Non conta per {{shape}}",
     "diameter": "Diametro",
+    "refCodes": {
+      "line": "R",
+      "count": "C",
+      "length": "L",
+      "width": "W",
+      "height": "H"
+    },
+    "refHint": "Digita = e fai clic su un campo di questa voce, o su un'altra voce, per farvi riferimento",
+    "refLineHint": "{{ref}}: riga {{line}}, {{field}}",
+    "refUnknown": "{{ref}} non esiste; il campo non è stato modificato",
+    "refSelf": "Un campo non può fare riferimento a sé stesso o alla propria voce",
+    "refInvalid": "Questa formula non è leggibile; il campo non è stato modificato",
+    "refCycle": "Si creerebbe un riferimento circolare; il campo non è stato modificato",
+    "refMissing": "L'origine di questo riferimento non esiste più; il campo mantiene l'ultimo valore",
+    "refLoop": "Riferimento circolare; il campo mantiene l'ultimo valore",
     "shapes": {
       "triangle": "Triangolo",
       "trapezium": "Trapezio",

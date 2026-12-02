@@ -278,6 +278,21 @@
     "standardWrongUnit": "{{count}} dimensions donnent des {{unit}} ; ce poste est en {{postUnit}}",
     "fieldUnused": "Non utilisé pour {{shape}}",
     "diameter": "Diamètre",
+    "refCodes": {
+      "line": "R",
+      "count": "C",
+      "length": "L",
+      "width": "W",
+      "height": "H"
+    },
+    "refHint": "Tapez = puis cliquez sur un champ de ce poste, ou sur un autre poste, pour y faire référence",
+    "refLineHint": "{{ref}} : ligne {{line}}, {{field}}",
+    "refUnknown": "{{ref}} n'existe pas ; le champ n'a pas été modifié",
+    "refSelf": "Un champ ne peut pas faire référence à lui-même ni à son propre poste",
+    "refInvalid": "Cette formule est illisible ; le champ n'a pas été modifié",
+    "refCycle": "Cela créerait une référence circulaire ; le champ n'a pas été modifié",
+    "refMissing": "La source de cette référence n'existe plus ; le champ garde sa dernière valeur",
+    "refLoop": "Référence circulaire ; le champ garde sa dernière valeur",
     "shapes": {
       "triangle": "Triangle",
       "trapezium": "Trapèze",

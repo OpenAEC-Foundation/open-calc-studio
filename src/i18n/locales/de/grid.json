@@ -278,6 +278,21 @@
     "standardWrongUnit": "{{count}} Maße ergeben {{unit}}; diese Position ist in {{postUnit}}",
     "fieldUnused": "Zählt nicht für {{shape}}",
     "diameter": "Durchmesser",
+    "refCodes": {
+      "line": "Z",
+      "count": "A",
+      "length": "L",
+      "width": "B",
+      "height": "H"
+    },
+    "refHint": "= eingeben und auf ein Feld dieser Position oder auf eine andere Position klicken, um darauf zu verweisen",
+    "refLineHint": "{{ref}}: Zeile {{line}}, {{field}}",
+    "refUnknown": "{{ref}} existiert nicht; das Feld wurde nicht geändert",
+    "refSelf": "Ein Feld kann nicht auf sich selbst oder auf die eigene Position verweisen",
+    "refInvalid": "Diese Formel ist nicht lesbar; das Feld wurde nicht geändert",
+    "refCycle": "Das ergäbe einen Zirkelbezug; das Feld wurde nicht geändert",
+    "refMissing": "Die Quelle dieses Verweises existiert nicht mehr; das Feld behält seinen letzten Wert",
+    "refLoop": "Zirkelbezug; das Feld behält seinen letzten Wert",
     "shapes": {
       "triangle": "Dreieck",
       "trapezium": "Trapez",

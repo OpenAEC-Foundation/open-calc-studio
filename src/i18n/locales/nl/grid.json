@@ -278,6 +278,21 @@
     "standardWrongUnit": "{{count}} maten geven {{unit}}; deze post is in {{postUnit}}",
     "fieldUnused": "Telt niet mee voor {{shape}}",
     "diameter": "Diameter",
+    "refCodes": {
+      "line": "R",
+      "count": "A",
+      "length": "L",
+      "width": "B",
+      "height": "H"
+    },
+    "refHint": "Typ = en klik op een vak van deze post of op een andere post om ernaar te verwijzen",
+    "refLineHint": "{{ref}}: regel {{line}}, {{field}}",
+    "refUnknown": "{{ref}} bestaat niet; het vak is niet gewijzigd",
+    "refSelf": "Een vak kan niet naar zichzelf of naar de eigen post verwijzen",
+    "refInvalid": "Deze formule is niet te lezen; het vak is niet gewijzigd",
+    "refCycle": "Dat geeft een kringverwijzing; het vak is niet gewijzigd",
+    "refMissing": "De bron van deze verwijzing bestaat niet meer; het vak houdt zijn laatste waarde",
+    "refLoop": "Kringverwijzing; het vak houdt zijn laatste waarde",
     "shapes": {
       "triangle": "Driehoek",
       "trapezium": "Trapezium",

@@ -278,6 +278,21 @@
     "standardWrongUnit": "{{count}} ölçü {{unit}} verir; bu kalem {{postUnit}} cinsinden",
     "fieldUnused": "{{shape}} için kullanılmaz",
     "diameter": "Çap",
+    "refCodes": {
+      "line": "R",
+      "count": "C",
+      "length": "L",
+      "width": "W",
+      "height": "H"
+    },
+    "refHint": "Başvurmak için = yazın ve bu kalemin bir alanına ya da başka bir kaleme tıklayın",
+    "refLineHint": "{{ref}}: satır {{line}}, {{field}}",
+    "refUnknown": "{{ref}} yok; alan değiştirilmedi",
+    "refSelf": "Bir alan kendisine veya kendi kalemine başvuramaz",
+    "refInvalid": "Bu formül okunamıyor; alan değiştirilmedi",
+    "refCycle": "Bu döngüsel bir başvuru oluşturur; alan değiştirilmedi",
+    "refMissing": "Bu başvurunun kaynağı artık yok; alan son değerini korur",
+    "refLoop": "Döngüsel başvuru; alan son değerini korur",
     "shapes": {
       "triangle": "Üçgen",
       "trapezium": "Yamuk",
