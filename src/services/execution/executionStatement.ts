@@ -7,9 +7,47 @@
  * it (always a new object) and builds the statement the screen shows.
  */
 import type { CostItem, ExecutionData, ExecutionTerm } from '@/types/costModel';
+import { localIsoDate, parseLocalIsoDate } from '@/utils/localDate';
 
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const NONE: ExecutionData = { terms: [] };
+
+/** A real calendar day written as YYYY-MM-DD ("2026-02-30" is not one). */
+const isIsoDate = (value: unknown): value is string => typeof value === 'string' && parseLocalIsoDate(value) !== null;
+
+/** The day after an ISO date. */
+export function dayAfter(date: string): string {
+  const next = parseLocalIsoDate(date);
+  if (!next) return date;
+  next.setDate(next.getDate() + 1);
+  return localIsoDate(next);
+}
+
+/** A period that starts after it ends; an open side is never wrong. */
+export function periodReversed(term: Pick<ExecutionTerm, 'periodStart' | 'periodEnd'>): boolean {
+  return !!term.periodStart && !!term.periodEnd && term.periodStart > term.periodEnd;
+}
+
+/**
+ * A term whose period begins on or before the day an earlier term ended: the
+ * same days would be settled twice. Terms without dates are left alone.
+ */
+export function periodOverlapsEarlier(data: ExecutionData, termId: string): boolean {
+  const index = data.terms.findIndex(term => term.id === termId);
+  const start = index < 0 ? undefined : data.terms[index].periodStart ?? data.terms[index].periodEnd;
+  if (!start) return false;
+  return data.terms.slice(0, index).some(earlier => { const end = earlier.periodEnd ?? earlier.periodStart; return !!end && end >= start; });
+}
+
+/**
+ * The period a new term starts with: from the day after the latest term ended
+ * up to today. Without an earlier end date the start stays open; when that
+ * start lies after today (two terms on one day) the end stays open.
+ */
+export function nextPeriod(data: ExecutionData, today: string): { periodStart?: string; periodEnd?: string } {
+  const lastEnd = [...data.terms].reverse().find(term => term.periodEnd)?.periodEnd;
+  const periodStart = lastEnd ? dayAfter(lastEnd) : undefined;
+  return periodStart && periodStart > today ? { periodStart } : { periodStart, periodEnd: today };
+}
 
 function readTerm(raw: unknown, seen: Set<string>): ExecutionTerm | null {
   if (!raw || typeof raw !== 'object') return null;
@@ -23,7 +61,8 @@ function readTerm(raw: unknown, seen: Set<string>): ExecutionTerm | null {
     }
   }
   const term: ExecutionTerm = { id: r.id, description: typeof r.description === 'string' ? r.description : '', quantities };
-  if (typeof r.date === 'string' && ISO_DATE.test(r.date)) term.date = r.date;
+  if (isIsoDate(r.periodStart)) term.periodStart = r.periodStart;
+  if (isIsoDate(r.periodEnd)) term.periodEnd = r.periodEnd;
   return term;
 }
 
@@ -35,23 +74,26 @@ export function readExecution(raw: unknown): ExecutionData {
   return { terms: terms.map(term => readTerm(term, seen)).filter((term): term is ExecutionTerm => term !== null) };
 }
 
-/** Adds a term at the end. */
-export function addTerm(data: ExecutionData, id: string, date?: string): ExecutionData {
+/** Adds a term at the end, with the period it covers when given. */
+export function addTerm(data: ExecutionData, id: string, period: { periodStart?: string; periodEnd?: string } = {}): ExecutionData {
   const term: ExecutionTerm = { id, description: '', quantities: {} };
-  if (date && ISO_DATE.test(date)) term.date = date;
+  if (isIsoDate(period.periodStart)) term.periodStart = period.periodStart;
+  if (isIsoDate(period.periodEnd)) term.periodEnd = period.periodEnd;
   return { terms: [...data.terms, term] };
 }
 
-/** Changes the description or date of a term; an empty date clears it. */
-export function updateTerm(data: ExecutionData, termId: string, patch: { description?: string; date?: string }): ExecutionData {
+/** Changes the description or the period of a term; an empty date clears it. */
+export function updateTerm(data: ExecutionData, termId: string, patch: { description?: string; periodStart?: string; periodEnd?: string }): ExecutionData {
   return {
     terms: data.terms.map(term => {
       if (term.id !== termId) return term;
       const next: ExecutionTerm = { ...term };
       if (patch.description !== undefined) next.description = patch.description;
-      if (patch.date !== undefined) {
-        if (ISO_DATE.test(patch.date)) next.date = patch.date;
-        else delete next.date;
+      for (const key of ['periodStart', 'periodEnd'] as const) {
+        const value = patch[key];
+        if (value === undefined) continue;
+        if (isIsoDate(value)) next[key] = value;
+        else delete next[key];
       }
       return next;
     }),
@@ -63,17 +105,24 @@ export function removeTerm(data: ExecutionData, termId: string): ExecutionData {
   return { terms: data.terms.filter(term => term.id !== termId) };
 }
 
-/** Sets what one post got executed in one term; zero removes the entry. */
-export function setTermQuantity(data: ExecutionData, termId: string, itemId: string, quantity: number): ExecutionData {
+/** Sets what posts got executed in one term, by item id; zero removes an entry. */
+export function setTermQuantities(data: ExecutionData, termId: string, entries: Record<string, number>): ExecutionData {
   return {
     terms: data.terms.map(term => {
       if (term.id !== termId) return term;
       const quantities = { ...term.quantities };
-      if (Number.isFinite(quantity) && quantity !== 0) quantities[itemId] = quantity;
-      else delete quantities[itemId];
+      for (const [itemId, quantity] of Object.entries(entries)) {
+        if (Number.isFinite(quantity) && quantity !== 0) quantities[itemId] = quantity;
+        else delete quantities[itemId];
+      }
       return { ...term, quantities };
     }),
   };
+}
+
+/** Sets what one post got executed in one term; zero removes the entry. */
+export function setTermQuantity(data: ExecutionData, termId: string, itemId: string, quantity: number): ExecutionData {
+  return setTermQuantities(data, termId, { [itemId]: quantity });
 }
 
 /** Amounts are direct costs, as in the estimate rows (markups come on top). */
@@ -115,6 +164,12 @@ export type ExecutionRow = ExecutionChapterRow | ExecutionPostRow;
 export interface ExecutionStatement {
   rows: ExecutionRow[];
   totals: ExecutionAmounts;
+  /**
+   * Posts with a quantity booked up to this term that are no row here any
+   * more (deleted, moved under another post, or not in this variant). Their
+   * price is gone with them, so they are in none of the amounts.
+   */
+  missing: number;
 }
 
 const isPost = (item: CostItem) => item.rowType === 'begrotingspost' || item.rowType === 'bewakingspost';
@@ -126,7 +181,8 @@ const isPost = (item: CostItem) => item.rowType === 'begrotingspost' || item.row
  * A row to measure is the top-most post: a post under another post is part of
  * that post's price. A loose resource line directly under a chapter counts as
  * a row too. Chapters above them carry the sums; a chapter without such rows
- * is left out.
+ * is left out. So is a row whose parent is not among `items` (it belongs to
+ * another variant, or the file is damaged): the estimate total leaves it out too.
  *
  * With an unknown `termId` nothing is executed in "this term" and every term
  * counts as previous.
@@ -163,22 +219,22 @@ export function buildExecutionStatement(items: readonly CostItem[], data: Execut
 
     // Chapters above the row; a post above it means the row is part of that post.
     const chapters: ExecutionChapterRow[] = [];
-    let underPost = false;
+    let skip = false;
     const seen = new Set<string>();
     for (let parentId = item.parentId; parentId && !seen.has(parentId);) {
       seen.add(parentId);
       const parent = byId.get(parentId);
-      if (!parent) break;
-      if (isPost(parent)) { underPost = true; break; }
+      if (!parent || isPost(parent)) { skip = true; break; }
       const chapter = chapterRows.get(parent.id);
       if (chapter) chapters.push(chapter);
       parentId = parent.parentId;
     }
-    if (underPost) continue;
+    if (skip) continue;
 
-    const budgetQuantity = item.quantity ?? 0;
     const total = item.total ?? 0;
-    // Without a budgeted quantity there is nothing to take a share of; then the price per unit counts.
+    // A post with a total but no quantity is a lump sum: one of it.
+    const budgetQuantity = item.quantity || (total !== 0 ? 1 : 0);
+    // Without a budget at all there is nothing to take a share of; then the price per unit counts.
     const unitPrice = budgetQuantity !== 0 ? total / budgetQuantity : (item.unitPrice ?? 0);
     const previous = earlier.reduce((sum, term) => sum + (term.quantities[item.id] ?? 0), 0);
     const term = current?.quantities[item.id] ?? 0;
@@ -193,8 +249,29 @@ export function buildExecutionStatement(items: readonly CostItem[], data: Execut
     for (const chapter of chapters) { add(chapter, row); used.add(chapter.id); }
   }
 
+  const shown = new Set(rows.map(row => row.id));
+  const booked = new Map<string, number>();
+  for (const term of current ? [...earlier, current] : earlier) {
+    for (const [itemId, quantity] of Object.entries(term.quantities)) {
+      if (!shown.has(itemId) || chapterRows.has(itemId)) booked.set(itemId, (booked.get(itemId) ?? 0) + quantity);
+    }
+  }
+  const missing = [...booked.values()].filter(quantity => Math.abs(quantity) > 1e-9).length;
+
   // A chapter with nothing to measure under it (only text, or empty) adds nothing here.
-  return { rows: rows.filter(row => row.kind === 'post' || used.has(row.id)), totals };
+  return { rows: rows.filter(row => row.kind === 'post' || used.has(row.id)), totals, missing };
+}
+
+/** The posts below a chapter row, at any depth, in the order of the statement. */
+export function postsUnder(rows: readonly ExecutionRow[], chapterId: string): ExecutionPostRow[] {
+  const start = rows.findIndex(row => row.kind === 'chapter' && row.id === chapterId);
+  if (start < 0) return [];
+  const below: ExecutionPostRow[] = [];
+  for (const row of rows.slice(start + 1)) {
+    if (row.depth <= rows[start].depth) break;
+    if (row.kind === 'post') below.push(row);
+  }
+  return below;
 }
 
 /** Share executed up to this term, 1 = complete; null when nothing is budgeted. */
@@ -209,6 +286,11 @@ export function progressOf(row: ExecutionRow | ExecutionAmounts): number | null 
  */
 export function valueOfWork(totals: ExecutionAmounts, contractSum: number): number {
   return totals.budgetAmount !== 0 ? contractSum * totals.toDateAmount / totals.budgetAmount : 0;
+}
+
+/** What the chosen term adds to the value of the work, at contract level. */
+export function valueOfTerm(totals: ExecutionAmounts, contractSum: number): number {
+  return totals.budgetAmount !== 0 ? contractSum * totals.termAmount / totals.budgetAmount : 0;
 }
 
 /**

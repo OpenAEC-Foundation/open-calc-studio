@@ -2197,7 +2197,10 @@
                         "description": {
                           "type": "string"
                         },
-                        "date": {
+                        "periodStart": {
+                          "type": "string"
+                        },
+                        "periodEnd": {
                           "type": "string"
                         },
                         "quantities": {
@@ -6849,7 +6852,10 @@
                             "description": {
                               "type": "string"
                             },
-                            "date": {
+                            "periodStart": {
+                              "type": "string"
+                            },
+                            "periodEnd": {
                               "type": "string"
                             },
                             "quantities": {
@@ -16189,7 +16195,10 @@
                             "description": {
                               "type": "string"
                             },
-                            "date": {
+                            "periodStart": {
+                              "type": "string"
+                            },
+                            "periodEnd": {
                               "type": "string"
                             },
                             "quantities": {
@@ -19828,7 +19837,10 @@
                             "description": {
                               "type": "string"
                             },
-                            "date": {
+                            "periodStart": {
+                              "type": "string"
+                            },
+                            "periodEnd": {
                               "type": "string"
                             },
                             "quantities": {
@@ -24380,7 +24392,10 @@
                               "description": {
                                 "type": "string"
                               },
-                              "date": {
+                              "periodStart": {
+                                "type": "string"
+                              },
+                              "periodEnd": {
                                 "type": "string"
                               },
                               "quantities": {
@@ -30278,7 +30293,10 @@
                             "description": {
                               "type": "string"
                             },
-                            "date": {
+                            "periodStart": {
+                              "type": "string"
+                            },
+                            "periodEnd": {
                               "type": "string"
                             },
                             "quantities": {
@@ -36585,7 +36603,10 @@
                             "description": {
                               "type": "string"
                             },
-                            "date": {
+                            "periodStart": {
+                              "type": "string"
+                            },
+                            "periodEnd": {
                               "type": "string"
                             },
                             "quantities": {

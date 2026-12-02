@@ -684,8 +684,10 @@ export interface ExecutionTerm {
   id: string;
   /** Free text, e.g. "ruwbouw gereed". */
   description: string;
-  /** Date of the survey, ISO YYYY-MM-DD. */
-  date?: string;
+  /** First day of the period this term covers, ISO YYYY-MM-DD. */
+  periodStart?: string;
+  /** Last day of the period, which is the day the work was surveyed; ISO YYYY-MM-DD. */
+  periodEnd?: string;
   /**
    * Quantity executed in this term only (not cumulative), by item id. A post
    * without an entry has nothing executed in this term. A negative quantity
