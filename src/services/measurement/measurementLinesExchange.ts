@@ -1,5 +1,6 @@
 import type { MeasurementField, MeasurementLine } from '@/types/costModel';
 import { MEASUREMENT_FIELDS, lineValue, subtotalValue } from './measurementLines';
+import { normalizeLineExpression } from './lineExpression';
 
 /**
  * Meetregels in uitwisselbestanden (IfcX en IFC STEP, #45). Eén vorm voor
@@ -8,7 +9,8 @@ import { MEASUREMENT_FIELDS, lineValue, subtotalValue } from './measurementLines
  * formules per vak) en dezelfde hoeveelheid oplevert.
  *
  * Bij het lezen komt alles van buiten: alleen geldige velden gaan mee en een
- * ingang die geen object is valt weg. Regel-id's staan niet in het bestand:
+ * ingang die geen object is valt weg; een regelformule wordt genormaliseerd
+ * en valt weg als hij niet te lezen is. Regel-id's staan niet in het bestand:
  * ze dienen alleen binnen de app (focus, plakken) en worden bij het lezen
  * nieuw gemaakt, net als bij de BC3-import.
  */
@@ -26,8 +28,11 @@ export interface ExchangedMeasurementLine {
   formulas?: Partial<Record<MeasurementField, string>>;
   expression?: string;
   subtotal?: 'partial' | 'cumulative';
-  /** Uitkomst van de regel (bij een tussentotaal: wat het toont). Wordt bij lezen genegeerd. */
-  value: number;
+  /**
+   * Uitkomst van de regel (bij een tussentotaal: wat het toont). Ontbreekt als
+   * die niet eindig is (overloop bij absurde maten). Wordt bij lezen genegeerd.
+   */
+  value?: number;
 }
 
 const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
@@ -35,7 +40,7 @@ const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFi
 /** De regels zoals ze naar een bestand gaan, in volgorde. */
 export function exportMeasurementLines(lines: readonly MeasurementLine[]): ExchangedMeasurementLine[] {
   return lines.map((line, index) => {
-    const out: ExchangedMeasurementLine = { description: line.description ?? '', value: 0 };
+    const out: ExchangedMeasurementLine = { description: line.description ?? '' };
     for (const field of MEASUREMENT_FIELDS) {
       const v = num(line[field]);
       if (v !== null) out[field] = v;
@@ -46,7 +51,8 @@ export function exportMeasurementLines(lines: readonly MeasurementLine[]): Excha
     if (Object.keys(formulas).length > 0) out.formulas = formulas;
     if (line.expression) out.expression = line.expression;
     if (line.subtotal) out.subtotal = line.subtotal;
-    out.value = line.subtotal ? subtotalValue(lines, index) : lineValue(line);
+    const value = line.subtotal ? subtotalValue(lines, index) : lineValue(line);
+    if (Number.isFinite(value)) out.value = value;
     return out;
   });
 }
@@ -73,7 +79,7 @@ export const IFCX_MEASUREMENT_SCHEMAS = {
               },
               expression: { dataType: 'String', optional: true },
               subtotal: { dataType: 'Enum', optional: true, enumRestrictions: { options: ['partial', 'cumulative'] } },
-              value: { dataType: 'Real' },
+              value: { dataType: 'Real', optional: true },
             },
           },
         },
@@ -109,7 +115,9 @@ export function importMeasurementLines(raw: unknown): MeasurementLine[] | undefi
       }
       if (Object.keys(formulas).length > 0) line.formulas = formulas;
     }
-    if (typeof r.expression === 'string' && r.expression.trim() !== '') line.expression = r.expression.trim();
+    // Regelformule zoals de app hem bewaart (punt als decimaalteken); onleesbaar valt weg.
+    const expression = typeof r.expression === 'string' ? normalizeLineExpression(r.expression) : null;
+    if (expression) line.expression = expression;
     if (r.subtotal === 'partial' || r.subtotal === 'cumulative') line.subtotal = r.subtotal;
     lines.push(line);
   }

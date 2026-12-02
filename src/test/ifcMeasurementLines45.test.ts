@@ -143,6 +143,18 @@ describe('#45: meetregels door IFC STEP', () => {
     expect(back.measurementLinesCollapsed).toBeUndefined();
   });
 
+  it('een regel die overloopt schrijft geen ongeldig getal', () => {
+    const { schedule, items } = budget();
+    const huge = [{ id: 'h', description: 'Te groot', count: 1e200, length: 1e200, width: null, height: null }];
+    const post = byCode(items, '01.01');
+    post.measurementLines = huge; post.measurementLinesCollapsed = undefined;
+    const ifc = generateIfcCostFile(schedule, items);
+    expect(ifc).not.toMatch(/Infinity|NaN/);
+    expect(byCode(parseIfcCostFile(ifc).items, '01.01').measurementLines?.[0]).toMatchObject({ count: 1e200, length: 1e200 });
+    const doc = JSON.parse(generateIfcxJson(schedule, items));
+    expect('value' in doc.data[0].children.CostSchedules.children['01'].children['01.01'].attributes['ifcx::ocs::measurementLines'][0]).toBe(false);
+  });
+
   it('volgorde komt uit het nummer, niet uit de plek in het bestand; dubbele of losse namen gaan niet verloren', () => {
     const { schedule, items } = budget();
     const three = ['A', 'B', 'C'].map((d, i) => ({ id: d, description: d, count: i + 1, length: null, width: null, height: null }));
@@ -188,6 +200,10 @@ describe('#45: inlezen van meetregels', () => {
     freshIds(lines);
     // Een id uit het bestand met tekens die een CSS-selector breken, komt niet binnen.
     expect(importMeasurementLines([{ id: '"]x[', description: 'd' }])![0].id).not.toContain('"');
+    // Regelformule: genormaliseerd zoals in de app, onleesbaar valt weg.
+    const [comma, broken] = importMeasurementLines([{ expression: ' 1,5 * a ' }, { expression: 'a*b)' }])!;
+    expect(comma.expression).toBe('1.5*a');
+    expect(broken.expression).toBeUndefined();
     expect(importMeasurementLines([])).toBeUndefined();
     expect(importMeasurementLines({})).toBeUndefined();
   });

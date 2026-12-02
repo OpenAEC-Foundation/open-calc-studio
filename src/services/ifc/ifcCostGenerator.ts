@@ -405,7 +405,7 @@ export function generateIfcCostFile(schedule: CostSchedule, items: CostItem[], o
         }
         if (line.expression) members.push(single('Expression', text(line.expression)));
         if (line.subtotal) members.push(single('Subtotal', `IFCLABEL('${line.subtotal}')`));
-        members.push(single('Value', `IFCREAL(${formatStepFloat(line.value)})`));
+        if (line.value !== undefined) members.push(single('Value', `IFCREAL(${formatStepFloat(line.value)})`));
         const id = getId();
         lines.push({ id, entity: `IFCCOMPLEXPROPERTY('Line ${index + 1}',$,'MeasurementLine',(${members.map(m => `#${m}`).join(',')}))` });
         return id;
