@@ -3,22 +3,26 @@ import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
 import { useMoney } from '@/hooks/useMoney';
 import { useVariantItems } from '@/hooks/useVariantItems';
-import { currencyDigits, currencySymbol, decimalSeparator, formatDecimals, formatNumberForEdit, parseLocaleNumber } from '@/utils/formatting';
+import { currencyDigits, currencySymbol, decimalSeparator, formatDecimals, formatNumberForEdit, getNumberLocale, parseLocaleNumber } from '@/utils/formatting';
 import { getStaartBreakdown } from '@/services/calculation/calculator';
 import { effectiveContractSum } from '@/services/contract/contractInfo';
 import {
-  addTerm, buildExecutionStatement, nextPeriod, parseExecutedInput, periodOverlapsEarlier, periodReversed, postsUnder, progressOf, readExecution,
-  removeTerm, setTermQuantities, updateTerm, valueOfTerm, valueOfWork,
-  type ExecutionAmounts, type ExecutionPostRow, type ExecutionStatement,
+  addTerm, buildExecutionStatement, buildTermsOverview, contractFactor, filterCounts, nextPeriod, parsePercent, periodOverlapsEarlier, periodReversed,
+  postsUnder, previousShareOf, progressOf, readExecution, removeTerm, setTermQuantities, shareEntries, termNumbers, updateTerm, visibleRows,
+  type ExecutionAmounts, type ExecutionChapterRow, type ExecutionPostRow, type ExecutionStatement, type PostFilter, type TermsOverview,
 } from '@/services/execution/executionStatement';
-import { localIsoDate } from '@/utils/localDate';
-import type { ExecutionData } from '@/types/costModel';
+import { localIsoDate, parseLocalIsoDate } from '@/utils/localDate';
+import type { ExecutionData, ExecutionTerm } from '@/types/costModel';
 import { uiText } from '@/i18n/uiText';
 import './execution.css';
 
 /**
- * Execution statement (issue #46, step 2): per term the quantities carried
- * out, per post, next to the estimate. The estimate itself does not change.
+ * Execution statement (issue #46, step 2): per term how far each post is,
+ * next to the estimate. The estimate itself does not change.
+ *
+ * Per post you say where it stands up to this term, as a percentage or as a
+ * quantity; what the term adds follows from that. The amount of the term can
+ * be typed too, for work that is settled by amount.
  */
 
 /** Stores the terms as one undoable step and marks the document modified. */
@@ -33,6 +37,8 @@ const storedExecution = () => readExecution(useAppStore.getState().schedule.exec
 
 const quantityText = (value: number) => formatDecimals(value, 2, 3);
 const percentText = (share: number | null) => (share === null || share === 0 ? '' : `${formatDecimals(share * 100, 0, 1) || '0'}%`);
+/** A share as the number of percents you would type: two decimals at most. */
+const percentValue = (share: number | null) => (share === null ? 0 : Number((share * 100).toFixed(2)));
 /**
  * Floating-point noise ("0,30000000000000004") must not end up in a field or
  * the file. Twelve digits leave a typed amount exact, also on a post of
@@ -58,7 +64,10 @@ function stepHistory(step: 'undo' | 'redo') {
 /** Ctrl+S saves what is stored, so a field stores its text first. */
 const isSaveKey = (e: React.KeyboardEvent) => (e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 's';
 
-type QuantityColumn = 'term' | 'toDate';
+/** How a quantity reaches the store: as what this term adds, or as the stand up to this term. */
+type QuantityKind = 'term' | 'toDate';
+/** The entry columns. Chapters have their own, so Enter in a post never lands on a field that sets a whole chapter. */
+type Column = 'share' | 'toDate' | 'amount' | 'chapterShare';
 
 /** Focus on the field above or below in the same column; fields that are switched off are passed over. */
 function moveInColumn(from: HTMLInputElement, step: 1 | -1) {
@@ -69,28 +78,29 @@ function moveInColumn(from: HTMLInputElement, step: 1 | -1) {
 }
 
 /**
- * Entry field for a quantity or an amount: commits on blur or Enter; Enter and
- * the arrow keys move to the row below or above. `budget` is what a typed
- * percentage is taken of. Text that cannot be read stays in the field, marked.
+ * Entry field for a percentage, a quantity or an amount: commits on blur or
+ * Enter; Enter and the arrow keys move to the row below or above. Text that
+ * cannot be read stays in the field, marked.
  */
 const EntryField: React.FC<{
   value: number;
-  budget: number;
-  column: QuantityColumn | 'amount';
+  column: Column;
   label: string;
+  title?: string;
   placeholder?: string;
   disabled?: boolean;
   onCommit: (value: number) => void;
   /** For an emptied field; without it an empty field commits zero. */
   onClear?: () => void;
-}> = ({ value, budget, column, label, placeholder, disabled, onCommit, onClear }) => {
+}> = ({ value, column, label, title, placeholder, disabled, onCommit, onClear }) => {
   const shown = formatNumberForEdit(value);
   const [text, setText] = useState(shown);
   const [invalid, setInvalid] = useState(false);
   // After a commit the field shows what is stored, which may be nothing new or
-  // not exactly what was typed. Also follows the other column, undo, another term.
+  // not exactly what was typed. Also follows the other columns, undo, another term.
   const [commits, setCommits] = useState(0);
   useEffect(() => { setText(formatNumberForEdit(value)); setInvalid(false); }, [value, commits]);
+  const percent = column === 'share' || column === 'chapterShare';
 
   /** False when the text cannot be read. */
   const commit = (): boolean => {
@@ -98,7 +108,7 @@ const EntryField: React.FC<{
     if (!text.trim()) {
       if (onClear) onClear(); else onCommit(0);
     } else {
-      const typed = parseExecutedInput(text, budget, parseLocaleNumber);
+      const typed = percent ? parsePercent(text, parseLocaleNumber) : parseLocaleNumber(text.trim());
       if (typed === null) { setInvalid(true); return false; }
       onCommit(tidy(typed));
     }
@@ -107,9 +117,10 @@ const EntryField: React.FC<{
   };
   return (
     <input
-      className="oa-field oa-field--compact oa-number exec-quantity"
+      className="exec-quantity"
       data-column={column}
       aria-label={label}
+      title={title}
       aria-invalid={invalid || undefined}
       placeholder={placeholder}
       disabled={disabled}
@@ -129,46 +140,6 @@ const EntryField: React.FC<{
   );
 };
 
-/**
- * On a chapter or the total: one percentage for every post below it, as the
- * share complete up to this term. It is a command, so the field empties again;
- * the result shows in the rows.
- */
-const ShareField: React.FC<{ label: string; onCommit: (share: number) => void }> = ({ label, onCommit }) => {
-  const [text, setText] = useState('');
-  const [invalid, setInvalid] = useState(false);
-  const commit = (): boolean => {
-    const typed = text.trim().replace(/%$/, '');
-    if (!typed) return true;
-    const percent = parseLocaleNumber(typed);
-    if (percent === null) { setInvalid(true); return false; }
-    onCommit(percent / 100);
-    setText('');
-    return true;
-  };
-  return (
-    <input
-      className="oa-field oa-field--compact oa-number exec-quantity"
-      data-column="share"
-      aria-label={label}
-      title={label}
-      aria-invalid={invalid || undefined}
-      placeholder="%"
-      value={text}
-      onChange={(e) => { setText(e.target.value); setInvalid(false); }}
-      onBlur={commit}
-      onKeyDown={(e) => {
-        const history = historyKey(e);
-        if (e.key === 'Enter') { e.preventDefault(); commit(); }
-        else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (commit()) moveInColumn(e.currentTarget, e.key === 'ArrowDown' ? 1 : -1); }
-        else if (e.key === 'Escape') { setText(''); setInvalid(false); }
-        else if (isSaveKey(e)) commit();
-        else if (history && !text) { e.preventDefault(); stepHistory(history); }
-      }}
-    />
-  );
-};
-
 /** A date of the period: stored when you leave the field, so typing a date is one undo step. */
 const DateField: React.FC<{ label: string; value: string | undefined; min?: string; max?: string; invalid: boolean; onCommit: (value: string) => void }> = ({ label, value, min, max, invalid, onCommit }) => {
   const [text, setText] = useState(value ?? '');
@@ -178,82 +149,216 @@ const DateField: React.FC<{ label: string; value: string | undefined; min?: stri
     <label className="exec-toolbar-field">
       <span>{label}</span>
       {/* Without an upper limit a fifth digit in the year makes a date nothing can read. */}
-      <input className="oa-field" type="date" value={text} min={min} max={max ?? '9999-12-31'} aria-invalid={invalid || undefined}
+      <input className="oa-field oa-field--compact" type="date" value={text} min={min} max={max ?? '9999-12-31'} aria-invalid={invalid || undefined}
         onChange={(e) => setText(e.target.value)} onBlur={commit}
         onKeyDown={(e) => { if (e.key === 'Enter' || isSaveKey(e)) commit(); }} />
     </label>
   );
 };
 
-interface RowLabels { thisTerm: string; toDate: string; amount: string; overrun: string; symbol: string; digits: number }
+interface RowLabels { share: string; quantity: string; amount: string; overrun: string; symbol: string; digits: number }
+type Money = (value: number) => string;
 
-const PostRow = React.memo(function PostRow({ row, money, labels, onQuantity }: {
+/** What is left of the budget; below zero is work beyond the budget. */
+const Remaining: React.FC<{ row: ExecutionAmounts; money: Money; overrun: string }> = ({ row, money, overrun }) => {
+  const left = row.budgetAmount - row.toDateAmount;
+  // Half a cent of rounding is no overrun.
+  const over = left < -0.005;
+  return <td className={`oa-number${over ? ' exec-over' : ''}`} title={over ? overrun : undefined}>{money(Math.abs(left) < 0.005 ? 0 : left)}</td>;
+};
+
+const PostRow = React.memo(function PostRow({ row, money, moneyKeepZero, labels, onQuantity }: {
   row: ExecutionPostRow;
-  money: (value: number) => string;
+  money: Money;
+  moneyKeepZero: Money;
   labels: RowLabels;
-  onQuantity: (itemId: string, column: QuantityColumn, quantity: number) => void;
+  onQuantity: (itemId: string, kind: QuantityKind, quantity: number) => void;
 }) {
-  const share = progressOf(row);
-  // More than budgeted (or anything at all on a post without a budget).
-  const over = row.budgetQuantity !== 0 ? row.toDate / row.budgetQuantity > 1 + 1e-9 : row.toDate !== 0;
   // The amount of this term as you would type it: rounded to the currency.
   const scale = 10 ** labels.digits;
   const termAmount = Math.round(row.termAmount * scale) / scale;
   // Two posts may share a description; the code tells them apart for a screen reader.
   const name = [row.code, row.description].filter(Boolean).join(' ');
+  const previous = previousShareOf(row);
+  const previousQuantity = row.previous !== 0 ? `${quantityText(row.previous)} ${row.unit}`.trim() : undefined;
+  // Emptied means nothing in this term; a zero would book back everything from the earlier terms.
+  const clear = () => onQuantity(row.id, 'term', 0);
   return (
     <tr>
-      <td className="exec-code">{row.code}</td>
-      <td className="exec-description" style={{ paddingInlineStart: 8 + row.depth * 12 }} title={row.description}>{row.description}</td>
+      <PostName row={row} />
       <td className="oa-number">{quantityText(row.budgetQuantity)}</td>
       <td className="exec-unit">{row.unit}</td>
       <td className="oa-number">{money(row.unitPrice)}</td>
-      <td className="oa-number exec-group-end">{money(row.budgetAmount)}</td>
-      <td className="oa-number">{quantityText(row.previous)}</td>
-      <td className="exec-input">
-        <EntryField value={row.term} budget={row.budgetQuantity} column="term" placeholder={row.unit} label={`${labels.thisTerm}: ${name}`} onCommit={(q) => onQuantity(row.id, 'term', q)} />
-      </td>
-      <td className="exec-input exec-group-end">
-        {/* Emptied means nothing in this term; a zero would book back everything from the earlier terms. */}
-        <EntryField value={tidy(row.toDate)} budget={row.budgetQuantity} column="toDate" placeholder={row.unit} label={`${labels.toDate}: ${name}`}
-          onCommit={(q) => onQuantity(row.id, 'toDate', q)} onClear={() => onQuantity(row.id, 'term', 0)} />
+      <td className="oa-number">{money(row.budgetAmount)}</td>
+      {/* Without a budgeted quantity there is no share; then the quantity itself tells where the post stood. */}
+      <td className="oa-number" title={previousQuantity}>{previous === null ? previousQuantity : percentText(previous)}</td>
+      <td className="exec-input exec-input--share">
+        <EntryField value={percentValue(progressOf(row))} column="share" placeholder="%" disabled={row.budgetQuantity === 0} label={`${labels.share}: ${name}`}
+          onCommit={(percent) => onQuantity(row.id, 'toDate', row.budgetQuantity * percent / 100)} onClear={clear} />
       </td>
       <td className="exec-input">
-        {/* An amount is stored as the quantity it buys; without a price there is nothing to convert. */}
-        <EntryField value={termAmount} budget={row.budgetAmount} column="amount" placeholder={labels.symbol} disabled={row.unitPrice === 0}
-          label={`${labels.amount}: ${name}`} onCommit={(amount) => onQuantity(row.id, 'term', amount / row.unitPrice)} />
+        <EntryField value={tidy(row.toDate)} column="toDate" placeholder={row.unit} label={`${labels.quantity}: ${name}`}
+          onCommit={(quantity) => onQuantity(row.id, 'toDate', quantity)} onClear={clear} />
       </td>
       <td className="oa-number">{money(row.toDateAmount)}</td>
-      <td className={`oa-number${over ? ' exec-over' : ''}`} title={over ? labels.overrun : undefined}>{percentText(share) || (over ? '–' : '')}</td>
+      <td className="exec-input">
+        {/* An amount is stored as the quantity it buys; without a price there is nothing to convert. */}
+        <EntryField value={termAmount} column="amount" placeholder={labels.symbol} disabled={row.unitPrice === 0}
+          label={`${labels.amount}: ${name}`} onCommit={(amount) => onQuantity(row.id, 'term', amount / row.unitPrice)} />
+      </td>
+      <Remaining row={row} money={moneyKeepZero} overrun={labels.overrun} />
     </tr>
   );
 // The statement is rebuilt after every entry; only the rows whose figures changed redraw.
-}, (a, b) => a.money === b.money && a.labels === b.labels && a.onQuantity === b.onQuantity
+}, (a, b) => a.money === b.money && a.moneyKeepZero === b.moneyKeepZero && a.labels === b.labels && a.onQuantity === b.onQuantity
   && (Object.keys(a.row) as (keyof ExecutionPostRow)[]).every(key => a.row[key] === b.row[key]));
 
-/** Chapter or grand total: amounts only, since quantities of different posts do not add up. */
-const SumRow: React.FC<{
-  row: ExecutionAmounts & { code?: string; description: string; depth?: number };
-  money: (value: number) => string;
-  className: string;
-  shareLabel: string;
-  onShare: (share: number) => void;
-}> = ({ row, money, className, shareLabel, onShare }) => (
-  <tr className={className}>
-    <td className="exec-code">{row.code}</td>
-    <td className="exec-description" style={{ paddingInlineStart: 8 + (row.depth ?? 0) * 12 }} colSpan={4} title={row.description}>{row.description}</td>
-    <td className="oa-number exec-group-end">{money(row.budgetAmount)}</td>
-    <td colSpan={2} />
-    <td className="exec-input exec-group-end"><ShareField label={`${shareLabel}: ${[row.code, row.description].filter(Boolean).join(' ')}`} onCommit={onShare} /></td>
-    <td className="oa-number exec-sum-term">{money(row.termAmount)}</td>
-    <td className="oa-number">{money(row.toDateAmount)}</td>
-    <td className="oa-number">{percentText(row.budgetAmount !== 0 ? row.toDateAmount / row.budgetAmount : null)}</td>
-  </tr>
+/** The chevron of the grid: one arrow that turns when the chapter is folded. */
+const Chevron: React.FC = () => (
+  <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <polyline points="2,3 5,7 8,3" />
+  </svg>
 );
 
-const Figure: React.FC<{ label: string; value: string; basis: string; title?: string }> = ({ label, value, basis, title }) => (
-  <div className="exec-figure" title={title}><span>{label}</span><strong>{value}</strong><small>{basis}</small></div>
+/** Code and description of a post; the empty slot keeps its text in line with the chapter above it. */
+const PostName: React.FC<{ row: ExecutionPostRow }> = ({ row }) => (
+  <>
+    <td className="exec-code">{row.code}</td>
+    <td className="exec-description" style={{ paddingInlineStart: 4 + row.depth * 16 }} title={row.description}>
+      <span className="grid-collapse-spacer" aria-hidden="true" />{row.description}
+    </td>
+  </>
 );
+
+/** Code and description of a chapter, with the button that folds its posts away. */
+const ChapterName: React.FC<{ row: ExecutionChapterRow; colSpan?: number; collapsed: boolean; onToggle: (id: string) => void }> = ({ row, colSpan, collapsed, onToggle }) => (
+  <>
+    <td className="exec-code">{row.code}</td>
+    <td className="exec-description" style={{ paddingInlineStart: 4 + row.depth * 16 }} colSpan={colSpan} title={row.description}>
+      <button type="button" className={`grid-collapse-btn${collapsed ? ' is-collapsed' : ''}`} aria-expanded={!collapsed}
+        aria-label={[row.code, row.description].filter(Boolean).join(' ')} onClick={() => onToggle(row.id)}>
+        <Chevron />
+      </button>
+      {row.description}
+    </td>
+  </>
+);
+
+/** Chapter: amounts only, since quantities of different posts do not add up; one percentage sets every post below it. */
+const ChapterRow: React.FC<{
+  row: ExecutionChapterRow;
+  money: Money;
+  moneyKeepZero: Money;
+  collapsed: boolean;
+  shareLabel: string;
+  overrun: string;
+  onToggle: (id: string) => void;
+  onShare: (chapterId: string, share: number) => void;
+}> = ({ row, money, moneyKeepZero, collapsed, shareLabel, overrun, onToggle, onShare }) => {
+  const label = `${shareLabel}: ${[row.code, row.description].filter(Boolean).join(' ')}`;
+  return (
+    <tr className="exec-chapter">
+      <ChapterName row={row} colSpan={4} collapsed={collapsed} onToggle={onToggle} />
+      <td className="oa-number">{money(row.budgetAmount)}</td>
+      <td className="oa-number">{percentText(previousShareOf(row))}</td>
+      <td className="exec-input exec-input--share">
+        <EntryField value={percentValue(progressOf(row))} column="chapterShare" placeholder="%" disabled={row.budgetAmount === 0} label={label} title={shareLabel}
+          onCommit={(percent) => onShare(row.id, percent / 100)} onClear={() => undefined} />
+      </td>
+      <td />
+      <td className="oa-number">{money(row.toDateAmount)}</td>
+      <td className="oa-number">{money(row.termAmount)}</td>
+      <Remaining row={row} money={moneyKeepZero} overrun={overrun} />
+    </tr>
+  );
+};
+
+/** Every term next to the others, to read: who did what when, and where a figure came from. */
+const TermsTable: React.FC<{
+  overview: TermsOverview;
+  terms: readonly ExecutionTerm[];
+  numbers: readonly number[];
+  collapsed: ReadonlySet<string>;
+  contractSum: number;
+  money: Money;
+  moneyKeepZero: Money;
+  termTitle: (term: ExecutionTerm, number: number) => string;
+  onToggle: (id: string) => void;
+  onPick: (termId: string) => void;
+}> = ({ overview, terms, numbers, collapsed, contractSum, money, moneyKeepZero, termTitle, onToggle, onPick }) => {
+  const { t } = useTranslation();
+  const { t: tr } = useTranslation('report');
+  const rows = useMemo(() => visibleRows(overview.rows, 'all', collapsed), [overview.rows, collapsed]);
+  const factor = contractFactor(overview.totals, contractSum);
+  const overrun = t('execution.overrun');
+  const amounts = (id: string) => terms.map((term, index) => <td key={term.id} className="oa-number">{money(overview.termAmounts.get(id)?.[index] ?? 0)}</td>);
+  const tail = (row: ExecutionAmounts) => (
+    <>
+      <td className="oa-number">{money(row.toDateAmount)}</td>
+      <td className="oa-number">{percentText(progressOf(row))}</td>
+      <Remaining row={row} money={moneyKeepZero} overrun={overrun} />
+    </>
+  );
+  return (
+    <div className="exec-table-wrap">
+      <table className="oa-table exec-table exec-terms">
+        <thead>
+          <tr>
+            <th scope="col">{tr('columns.code')}</th>
+            <th scope="col">{tr('columns.description')}</th>
+            <th scope="col" className="oa-number">{t('execution.budgeted')}</th>
+            {terms.map((term, index) => (
+              <th key={term.id} scope="col" className="oa-number">
+                <button type="button" className="exec-term-link" title={termTitle(term, numbers[index])} onClick={() => onPick(term.id)}>{t('execution.term', { number: numbers[index] })}</button>
+              </th>
+            ))}
+            <th scope="col" className="oa-number">{t('execution.doneToDate')}</th>
+            <th scope="col" className="oa-number">%</th>
+            <th scope="col" className="oa-number">{t('execution.remaining')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(row => (
+            <tr key={row.id} className={row.kind === 'chapter' ? 'exec-chapter' : undefined}>
+              {row.kind === 'chapter'
+                ? <ChapterName row={row} collapsed={collapsed.has(row.id)} onToggle={onToggle} />
+                : <PostName row={row} />}
+              <td className="oa-number">{money(row.budgetAmount)}</td>
+              {amounts(row.id)}
+              {tail(row)}
+            </tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr className="exec-total">
+            <td />
+            <td title={t('execution.tableBasis')}>{`${tr('columns.total')} · ${t('workspace.proposal.direct')}`}</td>
+            <td className="oa-number">{moneyKeepZero(overview.totals.budgetAmount)}</td>
+            {terms.map((term, index) => <td key={term.id} className="oa-number">{moneyKeepZero(overview.termTotals[index])}</td>)}
+            {tail(overview.totals)}
+          </tr>
+          {/* The same line at the level the client pays at. */}
+          <tr className="exec-total exec-total--contract">
+            <td />
+            <td>{t('contractSumExclVat')}</td>
+            <td className="oa-number">{moneyKeepZero(contractSum)}</td>
+            {terms.map((term, index) => <td key={term.id} className="oa-number">{moneyKeepZero(overview.termTotals[index] * factor)}</td>)}
+            <td className="oa-number">{moneyKeepZero(overview.totals.toDateAmount * factor)}</td>
+            <td className="oa-number">{percentText(progressOf(overview.totals))}</td>
+            <td className="oa-number">{moneyKeepZero(contractSum - overview.totals.toDateAmount * factor)}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  );
+};
+
+const FILTERS: readonly PostFilter[] = ['all', 'notStarted', 'busy', 'done', 'over', 'thisTerm'];
+const FILTER_KEYS: Record<PostFilter, string> = {
+  all: 'execution.filterAll', notStarted: 'execution.filterNotStarted', busy: 'execution.filterBusy',
+  done: 'execution.filterDone', over: 'execution.filterOver', thisTerm: 'execution.filterThisTerm',
+};
+const NO_IDS: ReadonlySet<string> = new Set();
 
 export const ExecutionView: React.FC = () => {
   const { t } = useTranslation();
@@ -263,52 +368,73 @@ export const ExecutionView: React.FC = () => {
   const money = useMoney();
   const moneyKeepZero = useMoney({ keepZero: true });
   const execution = useMemo(() => readExecution(schedule.execution), [schedule.execution]);
+  const numbers = useMemo(() => termNumbers(execution), [execution]);
 
   // The term on screen; the latest one unless the user picked another.
   const [pickedId, setPickedId] = useState<string | null>(null);
-  const term = execution.terms.find(candidate => candidate.id === pickedId) ?? execution.terms[execution.terms.length - 1] ?? null;
+  const latest = execution.terms[execution.terms.length - 1] ?? null;
+  const term = execution.terms.find(candidate => candidate.id === pickedId) ?? latest;
   const termId = term?.id ?? null;
-  const termNumber = term ? execution.terms.indexOf(term) + 1 : 0;
+  const termNumber = term ? numbers[execution.terms.indexOf(term)] : 0;
+
+  /** One term to fill in, or all terms next to each other to read. */
+  const [mode, setMode] = useState<'entry' | 'terms'>('entry');
+  // Name and period of a term are set once; they stay out of the way until asked for.
+  const [editing, setEditing] = useState(false);
+  const [filter, setFilter] = useState<PostFilter>('all');
+  const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(NO_IDS);
+  // Posts filled in under the current filter stay on screen, also when they no longer pass it.
+  const [kept, setKept] = useState<ReadonlySet<string>>(NO_IDS);
+  useEffect(() => { setKept(NO_IDS); }, [filter, termId]);
 
   const statement = useMemo(() => buildExecutionStatement(items, execution, termId), [items, execution, termId]);
+  const overview = useMemo(() => (mode === 'terms' ? buildTermsOverview(items, execution) : null), [mode, items, execution]);
   const contractSum = effectiveContractSum(schedule.contract, getStaartBreakdown(items).aanneemsomExcl);
+  const rows = useMemo(() => visibleRows(statement.rows, filter, collapsed, kept), [statement.rows, filter, collapsed, kept]);
+  const counts = useMemo(() => filterCounts(statement.rows), [statement.rows]);
+  const chapterIds = useMemo(() => statement.rows.filter(row => row.kind === 'chapter').map(row => row.id), [statement.rows]);
+  const allCollapsed = chapterIds.length > 0 && chapterIds.every(id => collapsed.has(id));
 
   // The entry handlers keep one identity (rows redraw only when their figures change), so they read the latest through refs.
   const termIdRef = useRef(termId);
   termIdRef.current = termId;
   const statementRef = useRef<ExecutionStatement>(statement);
   statementRef.current = statement;
+  const filterRef = useRef(filter);
+  filterRef.current = filter;
+  const keep = useCallback((ids: string[]) => {
+    if (filterRef.current !== 'all') setKept(before => new Set([...before, ...ids]));
+  }, []);
 
-  const onQuantity = useCallback((itemId: string, column: QuantityColumn, quantity: number) => {
+  const onQuantity = useCallback((itemId: string, kind: QuantityKind, quantity: number) => {
     const currentTermId = termIdRef.current;
     if (!currentTermId) return;
     const data = storedExecution();
     const index = data.terms.findIndex(candidate => candidate.id === currentTermId);
     if (index < 0) return;
-    // A total up to this term is stored as what this term adds to the earlier ones.
+    // A stand up to this term is stored as what this term adds to the earlier ones.
     const previous = data.terms.slice(0, index).reduce((sum, earlier) => sum + (earlier.quantities[itemId] ?? 0), 0);
-    const next = tidy(column === 'toDate' ? quantity - previous : quantity);
+    const next = tidy(kind === 'toDate' ? quantity - previous : quantity);
     // Enter commits and then moves focus, which commits once more: one step, not two.
     if (next === (data.terms[index].quantities[itemId] ?? 0)) return;
+    keep([itemId]);
     commitExecution(setTermQuantities(data, currentTermId, { [itemId]: next }));
-  }, []);
+  }, [keep]);
 
-  /** Every post below a chapter (or all posts) to one share complete, as one step. */
-  const onShare = useCallback((chapterId: string | null, share: number) => {
+  /** Every post below a chapter to one share complete, as one step. */
+  const onShare = useCallback((chapterId: string, share: number) => {
     const currentTermId = termIdRef.current;
     const data = storedExecution();
     const current = data.terms.find(candidate => candidate.id === currentTermId);
     if (!currentTermId || !current) return;
-    const rows = statementRef.current.rows;
-    const posts = chapterId ? postsUnder(rows, chapterId) : rows.filter((row): row is ExecutionPostRow => row.kind === 'post');
-    const entries: Record<string, number> = {};
-    for (const post of posts) {
-      // A share needs a budgeted quantity to be taken of.
-      if (post.budgetQuantity === 0) continue;
-      const next = tidy(post.budgetQuantity * share - post.previous);
-      if (next !== (current.quantities[post.id] ?? 0)) entries[post.id] = next;
-    }
-    if (Object.keys(entries).length > 0) commitExecution(setTermQuantities(data, currentTermId, entries));
+    const entries = shareEntries(postsUnder(statementRef.current.rows, chapterId), share, current.quantities, tidy);
+    if (Object.keys(entries).length === 0) return;
+    keep(Object.keys(entries));
+    commitExecution(setTermQuantities(data, currentTermId, entries));
+  }, [keep]);
+
+  const onToggle = useCallback((id: string) => {
+    setCollapsed(before => { const next = new Set(before); if (!next.delete(id)) next.add(id); return next; });
   }, []);
 
   const newTerm = () => {
@@ -316,6 +442,7 @@ export const ExecutionView: React.FC = () => {
     const data = storedExecution();
     commitExecution(addTerm(data, id, nextPeriod(data, localIsoDate())));
     setPickedId(id);
+    setMode('entry');
   };
   const deleteTerm = () => {
     if (!term || !window.confirm(t('execution.removeTermConfirm', { number: termNumber }))) return;
@@ -323,31 +450,45 @@ export const ExecutionView: React.FC = () => {
     setPickedId(null);
   };
 
-  // The description is stored when you leave the field, so typing is one undo step.
+  // The name is stored when you leave the field, so typing is one undo step.
   const [description, setDescription] = useState(term?.description ?? '');
   useEffect(() => { setDescription(term?.description ?? ''); }, [term?.id, term?.description]);
   const commitDescription = () => {
     if (term && description !== term.description) commitExecution(updateTerm(storedExecution(), term.id, { description }));
   };
 
-  // Two groups of columns, so a quantity (in the unit of the post) is never mistaken for an amount.
-  const quantityGroup = `${t('execution.executed')} · ${tr('columns.quantity')}`;
-  const amountGroup = `${t('execution.executed')} · ${tr('columns.amount')}`;
+  const doneGroup = t('execution.doneToDate');
   const labels = useMemo<RowLabels>(
     () => ({
-      thisTerm: `${quantityGroup}, ${t('execution.thisTerm')}`, toDate: `${quantityGroup}, ${t('execution.toDate')}`,
-      amount: `${amountGroup}, ${t('execution.thisTerm')}`, overrun: t('execution.overrun'),
+      share: `${doneGroup}, %`, quantity: `${doneGroup}, ${tr('columns.quantity')}`,
+      amount: `${t('execution.thisTerm')}, ${tr('columns.amount')}`, overrun: t('execution.overrun'),
       symbol: currencySymbol(schedule.currency), digits: currencyDigits(schedule.currency),
     }),
-    [t, quantityGroup, amountGroup, schedule.currency],
+    [t, tr, doneGroup, schedule.currency],
   );
-  const termLabel = (number: number, text: string) => `${t('execution.term', { number })}${text.trim() ? ` · ${text.trim()}` : ''}`;
-  const posts = statement.rows.some(row => row.kind === 'post');
+
+  // "Termijn 2 · 1 okt 2026 – 31 okt 2026 · ruwbouw": the number alone does not say which month it is.
+  const locale = getNumberLocale();
+  const dateFormat = useMemo(() => new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }), [locale]);
+  const periodText = (candidate: ExecutionTerm) => {
+    const start = parseLocalIsoDate(candidate.periodStart);
+    const end = parseLocalIsoDate(candidate.periodEnd);
+    if (start && end) return `${dateFormat.format(start)} – ${dateFormat.format(end)}`;
+    if (end) return t('execution.periodUpTo', { date: dateFormat.format(end) });
+    return start ? t('execution.periodFromOnly', { date: dateFormat.format(start) }) : '';
+  };
+  const termLabel = (candidate: ExecutionTerm, number: number) =>
+    [t('execution.term', { number }), periodText(candidate), candidate.description.trim()].filter(Boolean).join(' · ');
+
+  const reversed = !!term && periodReversed(term);
+  const overlaps = !!term && !reversed && periodOverlapsEarlier(execution, term.id);
+  // A period that is wrong brings its fields on screen, so the warning has something to point at.
+  useEffect(() => { if (reversed || overlaps) setEditing(true); }, [reversed, overlaps]);
 
   if (!term) {
     return (
       <div className="exec-view">
-        <div className="exec-empty">
+        <div className="oa-empty exec-empty">
           <p>{t('execution.intro')}</p>
           <button className="oa-button oa-button--primary" onClick={newTerm}>{t('execution.addTerm')}</button>
         </div>
@@ -355,63 +496,92 @@ export const ExecutionView: React.FC = () => {
     );
   }
 
-  const reversed = periodReversed(term);
-  const overlaps = !reversed && periodOverlapsEarlier(execution, term.id);
-  const earlier = termNumber < execution.terms.length;
-  const directCosts = t('workspace.proposal.direct');
-  const contractBasis = `${t('contractSumExclVat')} ${moneyKeepZero(contractSum)}`;
+  const posts = counts.all > 0;
+  const earlier = term !== latest;
+  const factor = contractFactor(statement.totals, contractSum);
   const contractHelp = t('execution.valueOfWorkHelp', { amount: moneyKeepZero(contractSum) });
   const shareLabel = t('execution.shareBelow');
+  const totalLabel = `${tr('columns.total')} · ${t('workspace.proposal.direct')}`;
+  const viewSwitch = (
+    <div className="exec-switch" role="group" aria-label={uiText('shell.execution', 'Execution')}>
+      <button type="button" className="oa-button oa-button--quiet oa-button--compact" aria-pressed={mode === 'entry'} onClick={() => setMode('entry')}>{t('execution.viewEntry')}</button>
+      <button type="button" className="oa-button oa-button--quiet oa-button--compact" aria-pressed={mode === 'terms'} onClick={() => setMode('terms')}>{t('execution.viewAllTerms')}</button>
+    </div>
+  );
+  const collapseButton = chapterIds.length > 0 && (
+    <button className="oa-button oa-button--quiet oa-button--compact" onClick={() => setCollapsed(allCollapsed ? NO_IDS : new Set(chapterIds))}>
+      {t(allCollapsed ? 'execution.expandAll' : 'execution.collapseAll')}
+    </button>
+  );
 
   return (
     <div className="exec-view">
       <div className="exec-toolbar">
-        <select className="oa-field exec-term-select" aria-label={t('execution.thisTerm')} value={term.id} onChange={(e) => setPickedId(e.target.value)}>
-          {execution.terms.map((candidate, index) => <option key={candidate.id} value={candidate.id}>{termLabel(index + 1, candidate.description)}</option>)}
-        </select>
-        <label className="exec-toolbar-field exec-toolbar-description">
-          <span>{tr('columns.description')}</span>
-          <input className="oa-field" value={description} onChange={(e) => setDescription(e.target.value)} onBlur={commitDescription}
-            onKeyDown={(e) => { if (e.key === 'Enter' || isSaveKey(e)) commitDescription(); }} />
-        </label>
-        {/* The period the term covers; its last day is the day the work was surveyed. */}
-        <DateField key={`${term.id}-from`} label={t('execution.periodFrom')} value={term.periodStart} max={term.periodEnd} invalid={reversed || overlaps}
-          onCommit={(value) => commitExecution(updateTerm(storedExecution(), term.id, { periodStart: value }))} />
-        <DateField key={`${term.id}-to`} label={t('execution.periodTo')} value={term.periodEnd} min={term.periodStart} invalid={reversed}
-          onCommit={(value) => commitExecution(updateTerm(storedExecution(), term.id, { periodEnd: value }))} />
+        {viewSwitch}
+        {mode === 'entry' && (
+          <>
+            <select className="oa-field oa-field--compact exec-term-select" aria-label={t('execution.termPicker')} value={term.id} onChange={(e) => setPickedId(e.target.value)}>
+              {execution.terms.map((candidate, index) => <option key={candidate.id} value={candidate.id}>{termLabel(candidate, numbers[index])}</option>)}
+            </select>
+            <button type="button" className="oa-button oa-button--quiet oa-button--compact" aria-pressed={editing} onClick={() => setEditing(!editing)}>{t('edit')}</button>
+          </>
+        )}
+        <button className="oa-button oa-button--compact" onClick={newTerm}>{t('execution.addTerm')}</button>
         <span className="exec-toolbar-spacer" />
-        <button className="oa-button oa-button--quiet" onClick={deleteTerm}>{t('execution.removeTerm')}</button>
-        <button className="oa-button" onClick={newTerm}>{t('execution.addTerm')}</button>
+        {mode === 'entry' && posts && (
+          <select className="oa-field oa-field--compact exec-filter" aria-label={t('execution.show')} value={filter} onChange={(e) => setFilter(e.target.value as PostFilter)}>
+            {FILTERS.map(choice => <option key={choice} value={choice}>{`${t(FILTER_KEYS[choice])} (${counts[choice]})`}</option>)}
+          </select>
+        )}
+        {posts && collapseButton}
       </div>
 
-      {(reversed || overlaps || statement.missing > 0) && (
+      {mode === 'entry' && editing && (
+        <div className="exec-toolbar">
+          <label className="exec-toolbar-field exec-toolbar-description">
+            <span>{t('execution.termName')}</span>
+            <input className="oa-field oa-field--compact" value={description} onChange={(e) => setDescription(e.target.value)} onBlur={commitDescription}
+              onKeyDown={(e) => { if (e.key === 'Enter' || isSaveKey(e)) commitDescription(); }} />
+          </label>
+          {/* The period the term covers; its last day is the day the work was surveyed. */}
+          <DateField key={`${term.id}-from`} label={t('execution.periodFrom')} value={term.periodStart} max={term.periodEnd} invalid={reversed || overlaps}
+            onCommit={(value) => commitExecution(updateTerm(storedExecution(), term.id, { periodStart: value }))} />
+          <DateField key={`${term.id}-to`} label={t('execution.periodTo')} value={term.periodEnd} min={term.periodStart} invalid={reversed}
+            onCommit={(value) => commitExecution(updateTerm(storedExecution(), term.id, { periodEnd: value }))} />
+          <span className="exec-toolbar-spacer" />
+          <button className="oa-button oa-button--quiet oa-button--compact" onClick={deleteTerm}>{t('execution.removeTerm')}</button>
+        </div>
+      )}
+
+      {mode === 'entry' && (earlier || reversed || overlaps || statement.missing > 0) && (
         <div className="exec-warnings" role="status">
+          {earlier && (
+            <p>
+              {t('execution.earlierTerm')}
+              <button type="button" className="oa-button oa-button--quiet oa-button--compact" onClick={() => setPickedId(null)}>{t('execution.toLatestTerm')}</button>
+            </p>
+          )}
           {reversed && <p>{t('execution.periodReversed')}</p>}
           {overlaps && <p>{t('execution.periodOverlap')}</p>}
           {statement.missing > 0 && <p>{t('execution.missingPosts', { number: statement.missing })}</p>}
         </div>
       )}
 
-      <div className="exec-summary">
-        <Figure label={t('execution.budgeted')} value={moneyKeepZero(statement.totals.budgetAmount)} basis={directCosts} />
-        <Figure label={t('execution.thisTerm')} value={moneyKeepZero(statement.totals.termAmount)} basis={directCosts} />
-        <Figure label={t('execution.toDate')} value={moneyKeepZero(statement.totals.toDateAmount)} basis={directCosts} />
-        <Figure label={t('execution.progress')} value={percentText(progressOf(statement.totals)) || '0%'} basis={directCosts} />
-        <Figure label={t('execution.valueOfWork')} value={moneyKeepZero(valueOfWork(statement.totals, contractSum))} basis={contractBasis} title={contractHelp} />
-        <Figure label={t('execution.valueOfTerm')} value={moneyKeepZero(valueOfTerm(statement.totals, contractSum))} basis={contractBasis} title={contractHelp} />
-      </div>
-
-      <p className="exec-note">{t('execution.hint')}{earlier ? ` ${t('execution.earlierTerm')}` : ''}</p>
-
-      {!posts ? <p className="exec-note">{t('execution.noPosts')}</p> : (
+      {!posts ? <p className="oa-empty exec-empty">{t('execution.noPosts')}</p> : mode === 'terms' && overview ? (
+        <TermsTable overview={overview} terms={execution.terms} numbers={numbers} collapsed={collapsed} contractSum={contractSum}
+          money={money} moneyKeepZero={moneyKeepZero} termTitle={termLabel} onToggle={onToggle}
+          onPick={(id) => { setPickedId(id); setMode('entry'); }} />
+      ) : (
         <div className="exec-table-wrap">
           <table className="oa-table exec-table">
             <thead>
               <tr className="exec-groups">
                 <td colSpan={2} />
-                <th colSpan={4} scope="colgroup" className="exec-group-end">{t('execution.budgeted')}</th>
-                <th colSpan={3} scope="colgroup" className="exec-group-end">{quantityGroup}</th>
-                <th colSpan={3} scope="colgroup">{amountGroup}</th>
+                <th colSpan={4} scope="colgroup">{t('execution.budgeted')}</th>
+                <th scope="colgroup">{t('execution.previous')}</th>
+                <th colSpan={3} scope="colgroup">{doneGroup}</th>
+                <th scope="colgroup">{t('execution.thisTerm')}</th>
+                <th scope="colgroup">{t('execution.remaining')}</th>
               </tr>
               <tr>
                 <th scope="col">{tr('columns.code')}</th>
@@ -419,23 +589,47 @@ export const ExecutionView: React.FC = () => {
                 <th scope="col" className="oa-number" title={tr('columns.quantity')}>{tr('columns.quantityShort')}</th>
                 <th scope="col" title={tr('columns.unit')}>{tr('columns.unitShort')}</th>
                 <th scope="col" className="oa-number" title={tr('columns.unitPrice')}>{tr('columns.unitPriceShort')}</th>
-                <th scope="col" className="oa-number exec-group-end">{tr('columns.amount')}</th>
-                <th scope="col" className="oa-number">{t('execution.previous')}</th>
-                <th scope="col" className="oa-number">{t('execution.thisTerm')}</th>
-                <th scope="col" className="oa-number exec-group-end">{t('execution.toDate')}</th>
-                <th scope="col" className="oa-number">{t('execution.thisTerm')}</th>
-                <th scope="col" className="oa-number">{t('execution.toDate')}</th>
-                <th scope="col" className="oa-number">{t('execution.progress')}</th>
+                <th scope="col" className="oa-number">{tr('columns.amount')}</th>
+                <th scope="col" className="oa-number">%</th>
+                <th scope="col" className="oa-number">%</th>
+                <th scope="col" className="oa-number" title={tr('columns.quantity')}>{tr('columns.quantityShort')}</th>
+                <th scope="col" className="oa-number">{tr('columns.amount')}</th>
+                <th scope="col" className="oa-number">{tr('columns.amount')}</th>
+                <th scope="col" className="oa-number">{tr('columns.amount')}</th>
               </tr>
             </thead>
             {/* A fresh body per term and per number notation: no field keeps text typed for another one. */}
             <tbody key={`${term.id}${decimalSeparator()}`}>
-              {statement.rows.map(row => row.kind === 'chapter'
-                ? <SumRow key={row.id} row={row} money={money} className="exec-chapter" shareLabel={shareLabel} onShare={(share) => onShare(row.id, share)} />
-                : <PostRow key={row.id} row={row} money={money} labels={labels} onQuantity={onQuantity} />)}
+              {rows.length === 0 && <tr><td colSpan={12} className="exec-nothing">{t('execution.noMatches')}</td></tr>}
+              {rows.map(row => row.kind === 'chapter'
+                ? <ChapterRow key={row.id} row={row} money={money} moneyKeepZero={moneyKeepZero} collapsed={collapsed.has(row.id)} shareLabel={shareLabel}
+                    overrun={labels.overrun} onToggle={onToggle} onShare={onShare} />
+                : <PostRow key={row.id} row={row} money={money} moneyKeepZero={moneyKeepZero} labels={labels} onQuantity={onQuantity} />)}
             </tbody>
             <tfoot>
-              <SumRow row={{ ...statement.totals, description: tr('columns.total') }} money={moneyKeepZero} className="exec-total" shareLabel={shareLabel} onShare={(share) => onShare(null, share)} />
+              <tr className="exec-total">
+                <td />
+                <td colSpan={4} title={t('execution.tableBasis')}>{totalLabel}</td>
+                <td className="oa-number">{moneyKeepZero(statement.totals.budgetAmount)}</td>
+                <td className="oa-number">{percentText(previousShareOf(statement.totals))}</td>
+                <td className="oa-number">{percentText(progressOf(statement.totals)) || '0%'}</td>
+                <td />
+                <td className="oa-number">{moneyKeepZero(statement.totals.toDateAmount)}</td>
+                <td className="oa-number">{moneyKeepZero(statement.totals.termAmount)}</td>
+                <Remaining row={statement.totals} money={moneyKeepZero} overrun={labels.overrun} />
+              </tr>
+              {/* The same line at the level the client pays at: the contract sum holds the markups. */}
+              <tr className="exec-total exec-total--contract">
+                <td />
+                <td colSpan={4} title={contractHelp}>{t('contractSumExclVat')}</td>
+                <td className="oa-number">{moneyKeepZero(contractSum)}</td>
+                <td className="oa-number">{percentText(previousShareOf(statement.totals))}</td>
+                <td className="oa-number">{percentText(progressOf(statement.totals)) || '0%'}</td>
+                <td />
+                <td className="oa-number">{moneyKeepZero(statement.totals.toDateAmount * factor)}</td>
+                <td className="oa-number">{moneyKeepZero(statement.totals.termAmount * factor)}</td>
+                <td className="oa-number">{moneyKeepZero(contractSum - statement.totals.toDateAmount * factor)}</td>
+              </tr>
             </tfoot>
           </table>
         </div>

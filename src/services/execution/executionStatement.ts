@@ -61,6 +61,7 @@ function readTerm(raw: unknown, seen: Set<string>): ExecutionTerm | null {
     }
   }
   const term: ExecutionTerm = { id: r.id, description: typeof r.description === 'string' ? r.description : '', quantities };
+  if (typeof r.number === 'number' && Number.isInteger(r.number) && r.number > 0) term.number = r.number;
   if (isIsoDate(r.periodStart)) term.periodStart = r.periodStart;
   if (isIsoDate(r.periodEnd)) term.periodEnd = r.periodEnd;
   return term;
@@ -74,9 +75,19 @@ export function readExecution(raw: unknown): ExecutionData {
   return { terms: terms.map(term => readTerm(term, seen)).filter((term): term is ExecutionTerm => term !== null) };
 }
 
-/** Adds a term at the end, with the period it covers when given. */
+/**
+ * The number each term goes by, in the order of the list. A stored number
+ * counts when it is higher than the one before it; otherwise the term gets the
+ * next number. So the numbers always go up, also in a file without them.
+ */
+export function termNumbers(data: ExecutionData): number[] {
+  let last = 0;
+  return data.terms.map(term => (last = term.number !== undefined && term.number > last ? term.number : last + 1));
+}
+
+/** Adds a term at the end, with the next number and the period it covers when given. */
 export function addTerm(data: ExecutionData, id: string, period: { periodStart?: string; periodEnd?: string } = {}): ExecutionData {
-  const term: ExecutionTerm = { id, description: '', quantities: {} };
+  const term: ExecutionTerm = { id, number: (termNumbers(data).pop() ?? 0) + 1, description: '', quantities: {} };
   if (isIsoDate(period.periodStart)) term.periodStart = period.periodStart;
   if (isIsoDate(period.periodEnd)) term.periodEnd = period.periodEnd;
   return { terms: [...data.terms, term] };
@@ -100,9 +111,11 @@ export function updateTerm(data: ExecutionData, termId: string, patch: { descrip
   };
 }
 
-/** Removes a term with its quantities; later terms move up one number. */
+/** Removes a term with its quantities; the other terms keep their number. */
 export function removeTerm(data: ExecutionData, termId: string): ExecutionData {
-  return { terms: data.terms.filter(term => term.id !== termId) };
+  if (!data.terms.some(term => term.id === termId)) return data;
+  const numbers = termNumbers(data);
+  return { terms: data.terms.map((term, index) => ({ ...term, number: numbers[index] })).filter(term => term.id !== termId) };
 }
 
 /** Sets what posts got executed in one term, by item id; zero removes an entry. */
@@ -274,6 +287,86 @@ export function postsUnder(rows: readonly ExecutionRow[], chapterId: string): Ex
   return below;
 }
 
+/**
+ * What one percentage on a chapter books in this term for the posts below it:
+ * each post goes to that share of its budgeted quantity. A post that was
+ * already further in the earlier terms stays where it was (nothing in this
+ * term) instead of being booked back. Posts without a budgeted quantity are
+ * left alone. Only entries that differ from `current` come back.
+ */
+export function shareEntries(posts: readonly ExecutionPostRow[], share: number, current: Record<string, number>, round: (value: number) => number = value => value): Record<string, number> {
+  const entries: Record<string, number> = {};
+  for (const post of posts) {
+    if (post.budgetQuantity === 0) continue;
+    const wanted = round(post.budgetQuantity * share - post.previous);
+    const next = wanted * Math.sign(post.budgetQuantity) < 0 ? 0 : wanted;
+    if (next !== (current[post.id] ?? 0)) entries[post.id] = next;
+  }
+  return entries;
+}
+
+export type PostStatus = 'notStarted' | 'busy' | 'done' | 'over';
+
+/** Where a post stands up to this term. More than budgeted is "over", also on a post without a budget. */
+export function postStatus(row: ExecutionPostRow): PostStatus {
+  if (Math.abs(row.toDate) < 1e-9) return 'notStarted';
+  if (row.budgetQuantity === 0) return 'over';
+  const share = row.toDate / row.budgetQuantity;
+  if (share > 1 + 1e-9) return 'over';
+  return share > 1 - 1e-9 ? 'done' : 'busy';
+}
+
+export type PostFilter = 'all' | PostStatus | 'thisTerm';
+
+export const matchesFilter = (row: ExecutionPostRow, filter: PostFilter) =>
+  filter === 'all' || (filter === 'thisTerm' ? Math.abs(row.term) > 1e-9 : postStatus(row) === filter);
+
+/**
+ * The rows to draw: posts that pass the filter (or are in `keep`, so a post
+ * does not vanish while you fill it in), the chapters above them, and nothing
+ * below a collapsed chapter. Chapter sums stay those of all their posts.
+ */
+export function visibleRows(rows: readonly ExecutionRow[], filter: PostFilter, collapsed: ReadonlySet<string>, keep: ReadonlySet<string> = new Set()): ExecutionRow[] {
+  // Chapters with a post to show somewhere below them.
+  const wanted = new Set<string>();
+  const above: ExecutionRow[] = [];
+  for (const row of rows) {
+    while (above.length > 0 && above[above.length - 1].depth >= row.depth) above.pop();
+    if (row.kind === 'chapter') above.push(row);
+    else if (matchesFilter(row, filter) || keep.has(row.id)) for (const chapter of above) wanted.add(chapter.id);
+  }
+  const out: ExecutionRow[] = [];
+  let hiddenBelow: number | null = null;
+  for (const row of rows) {
+    if (hiddenBelow !== null && row.depth > hiddenBelow) continue;
+    hiddenBelow = null;
+    if (row.kind === 'chapter') {
+      if (!wanted.has(row.id)) continue;
+      if (collapsed.has(row.id)) hiddenBelow = row.depth;
+      out.push(row);
+    } else if (matchesFilter(row, filter) || keep.has(row.id)) out.push(row);
+  }
+  return out;
+}
+
+/** How many posts each choice of the filter shows. */
+export function filterCounts(rows: readonly ExecutionRow[]): Record<PostFilter, number> {
+  const counts: Record<PostFilter, number> = { all: 0, notStarted: 0, busy: 0, done: 0, over: 0, thisTerm: 0 };
+  for (const row of rows) {
+    if (row.kind !== 'post') continue;
+    counts.all++;
+    counts[postStatus(row)]++;
+    if (Math.abs(row.term) > 1e-9) counts.thisTerm++;
+  }
+  return counts;
+}
+
+/** Share executed in the terms before this one; null when nothing is budgeted. */
+export function previousShareOf(row: ExecutionRow | ExecutionAmounts): number | null {
+  if ('kind' in row && row.kind === 'post' && row.budgetQuantity !== 0) return row.previous / row.budgetQuantity;
+  return row.budgetAmount !== 0 ? row.previousAmount / row.budgetAmount : null;
+}
+
 /** Share executed up to this term, 1 = complete; null when nothing is budgeted. */
 export function progressOf(row: ExecutionRow | ExecutionAmounts): number | null {
   if ('kind' in row && row.kind === 'post' && row.budgetQuantity !== 0) return row.toDate / row.budgetQuantity;
@@ -294,14 +387,33 @@ export function valueOfTerm(totals: ExecutionAmounts, contractSum: number): numb
 }
 
 /**
- * What the user typed in a quantity field: a number, or a percentage of the
- * budgeted quantity ("50%"). Null when unreadable, or a percentage without a
- * budgeted quantity to take it of.
+ * By what to multiply an amount of the statement (direct costs) to get it at
+ * contract level: the contract sum holds the markups, spread evenly over the posts.
  */
-export function parseExecutedInput(text: string, budgetQuantity: number, parseNumber: (text: string) => number | null): number | null {
-  const trimmed = text.trim();
-  if (!trimmed.endsWith('%')) return parseNumber(trimmed);
-  const percent = parseNumber(trimmed.slice(0, -1));
-  if (percent === null || budgetQuantity === 0) return null;
-  return budgetQuantity * percent / 100;
+export function contractFactor(totals: ExecutionAmounts, contractSum: number): number {
+  return totals.budgetAmount !== 0 ? contractSum / totals.budgetAmount : 0;
+}
+
+/** A typed percentage ("40", "40%", "12,5 %") as a number of percents; null when unreadable. */
+export function parsePercent(text: string, parseNumber: (text: string) => number | null): number | null {
+  return parseNumber(text.trim().replace(/\s*%$/, ''));
+}
+
+export interface TermsOverview {
+  /** The rows as they stand after the latest term. */
+  rows: ExecutionRow[];
+  totals: ExecutionAmounts;
+  /** Per row id the amount of each term, in the order of the terms. */
+  termAmounts: Map<string, number[]>;
+  /** The amount of each term over all posts. */
+  termTotals: number[];
+}
+
+/** Every term next to the others: what each one added per row. */
+export function buildTermsOverview(items: readonly CostItem[], data: ExecutionData): TermsOverview {
+  const statements = data.terms.map(term => buildExecutionStatement(items, data, term.id));
+  const latest = statements[statements.length - 1] ?? buildExecutionStatement(items, data, null);
+  const termAmounts = new Map<string, number[]>(latest.rows.map(row => [row.id, []]));
+  for (const statement of statements) for (const row of statement.rows) termAmounts.get(row.id)?.push(row.termAmount);
+  return { rows: latest.rows, totals: latest.totals, termAmounts, termTotals: statements.map(statement => statement.totals.termAmount) };
 }

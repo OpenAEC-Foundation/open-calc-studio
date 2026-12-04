@@ -682,6 +682,12 @@ export interface ExecutionData {
 
 export interface ExecutionTerm {
   id: string;
+  /**
+   * The number the term goes by. It stays when another term is deleted, so
+   * "term 3" on paper is term 3 here too. Files from before this field have
+   * none; then the place in the list counts (see `termNumbers`).
+   */
+  number?: number;
   /** Free text, e.g. "ruwbouw gereed". */
   description: string;
   /** First day of the period this term covers, ISO YYYY-MM-DD. */
