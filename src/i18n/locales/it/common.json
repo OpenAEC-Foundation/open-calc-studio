@@ -1367,5 +1367,13 @@
     "placeAfter": "Posiziona dopo",
     "whyFirst": "È già in cima.",
     "whyLast": "È già in fondo."
+  },
+  "measurementSettings": {
+    "title": "Libretto delle misure",
+    "decimals": "Decimali",
+    "default": "predefinito",
+    "summary": "Decimali: {{decimals}}",
+    "help": "I risultati delle righe e il totale vengono arrotondati a questo numero di decimali. I numeri che digiti restano come li hai scritti. Vale anche per la stampa e il BC3.",
+    "undo": "Libretto delle misure: decimali"
   }
 }

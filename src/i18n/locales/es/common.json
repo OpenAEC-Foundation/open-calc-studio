@@ -1367,5 +1367,13 @@
     "placeAfter": "Colocar después de",
     "whyFirst": "Ya está arriba del todo.",
     "whyLast": "Ya está abajo del todo."
+  },
+  "measurementSettings": {
+    "title": "Mediciones",
+    "decimals": "Decimales",
+    "default": "predeterminado",
+    "summary": "Decimales: {{decimals}}",
+    "help": "Los resultados de las líneas y el total se redondean a estos decimales. Los números que escribe se quedan tal como los escribió. También se aplica a la impresión y al BC3.",
+    "undo": "Mediciones: decimales"
   }
 }

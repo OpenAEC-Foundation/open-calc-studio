@@ -23,6 +23,7 @@ import type { CostItem, CostSchedule, MeasurementLine, PriceRounding } from '@/t
 import { encodeWindows1252, fitsWindows1252 } from '@/services/importers/windows1252';
 import { normalizePriceRounding, roundHalfUp } from '@/services/calculation/priceRounding';
 import { evaluateLineExpression, normalizeLineExpression } from '@/services/measurement/lineExpression';
+import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
 
 /**
  * Getal als BC3-tekst: punt als decimaalteken, geen exponentnotatie, geen
@@ -136,9 +137,14 @@ export type Bc3Charset = 'ANSI' | 'UTF-8';
  * een lezer 93,732 laten afronden tot 93,73, of een rendement 0,0125 tot
  * 0,013. Een negatief getal betekent volgens de specificatie "ten hoogste
  * zoveel decimalen"; -9 is wat CYPE zelf voor DN schrijft.
+ *
+ * DS (decimalen van een meetregel en de som van de meting) is de
+ * uitzondering: met een eigen instelling voor de afmetingenstaat (#139) komt
+ * die erin, zodat Presto en CYPE de meetregels net zo afronden als wij.
+ * Zonder instelling blijft het -9, zoals voorheen.
  */
-const kRecordFor = (r: PriceRounding, currency: string): string =>
-  `~K|-9\\-9\\-9\\-9\\${r.line}\\${r.unitPrice}\\${r.unitPrice}\\${r.total}\\${currency}\\|`;
+const kRecordFor = (r: PriceRounding, currency: string, ds: number | undefined): string =>
+  `~K|-9\\-9\\${ds ?? -9}\\-9\\${r.line}\\${r.unitPrice}\\${r.unitPrice}\\${r.total}\\${currency}\\|`;
 
 export function buildBc3(schedule: CostSchedule, items: CostItem[], charset: Bc3Charset = 'ANSI'): string {
   /**
@@ -473,8 +479,16 @@ export function buildBc3(schedule: CostSchedule, items: CostItem[], charset: Bc3
   // ook, zodat alleen de valuta verandert. Een begroting in euro's zonder
   // regel krijgt geen ~K (zelfde bestand als voorheen). Bedragen worden niet
   // omgerekend.
+  //
+  // Met een instelling voor de afmetingenstaat (#139) altijd een ~K, met die
+  // decimalen als DS. Zonder afrondingsregel staan de prijsdecimalen dan op
+  // de standaard van de specificatie (2), en dat is wat een lezer zonder ~K
+  // ook al aanneemt; getypte aantallen, maten en rendementen (DN, DD, DR)
+  // krijgen -9: die ronden wij niet af, dus een lezer ook niet.
   const currency = /^[A-Z]{3}$/.test(schedule.currency ?? '') ? schedule.currency! : 'EUR';
-  const kRecord = rounding ? [kRecordFor(rounding, currency)]
+  const ds = schedule.measurementDecimals === undefined ? undefined : measurementDecimalsOf(schedule);
+  const kRecord = rounding ? [kRecordFor(rounding, currency, ds)]
+    : ds !== undefined ? [`~K|-9\\-9\\${ds}\\-9\\2\\2\\2\\2\\${currency}\\|`]
     : currency === 'EUR' ? [] : [`~K|2\\2\\2\\3\\2\\2\\2\\2\\${currency}\\|`];
   return [header, ...kRecord, ...cLines, ...dRecords, ...mRecords, ...tRecords].join('\r\n') + '\r\n';
 }

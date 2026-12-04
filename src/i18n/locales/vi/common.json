@@ -1366,5 +1366,13 @@
     "placeAfter": "Đặt sau",
     "whyFirst": "Đã ở trên cùng.",
     "whyLast": "Đã ở dưới cùng."
+  },
+  "measurementSettings": {
+    "title": "Bảng đo bóc khối lượng",
+    "decimals": "Số chữ số thập phân",
+    "default": "mặc định",
+    "summary": "Số chữ số thập phân: {{decimals}}",
+    "help": "Kết quả từng dòng và tổng được làm tròn đến số chữ số thập phân này. Số bạn tự nhập giữ nguyên như đã nhập. Áp dụng cả cho bản in và BC3.",
+    "undo": "Bảng đo bóc khối lượng: số chữ số thập phân"
   }
 }

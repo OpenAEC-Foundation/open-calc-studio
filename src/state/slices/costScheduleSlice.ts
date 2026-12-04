@@ -4,6 +4,9 @@ import { createDefaultProjectProperties } from '@/types/costModel';
 import { createDefaultSchedule } from '@/data/defaultBudget';
 import { effectiveTarieven, recalculateItems } from '@/services/calculation/calculator';
 import { normalizePriceRounding } from '@/services/calculation/priceRounding';
+import { applyMeasurementDecimals, hasMeasurementLines, measurementDecimalsOf } from '@/services/measurement/measurementLines';
+import { withReferenceHistory } from '@/services/measurement/measurementRefs';
+import { getCachedOsUsername } from '@/services/system/osUser';
 
 export interface CostScheduleSlice {
   schedule: CostSchedule;
@@ -54,8 +57,20 @@ export const createCostScheduleSlice: StateCreator<CostScheduleSlice> = (set, ge
     // allebei onafgerond. Andere velden gedragen
     // zich als voorheen (geen herberekening, niet als gewijzigd markeren).
     const rekenregel = (r: CostSchedule['priceRounding']) => JSON.stringify(normalizePriceRounding(r));
-    if ('priceRounding' in partial && rekenregel(partial.priceRounding) !== rekenregel(state.schedule.priceRounding)) {
-      set({ schedule, items: recalculateItems(state.items, effectiveTarieven(schedule), schedule.priceRounding) } as any);
+    const priceRoundingChanged = 'priceRounding' in partial && rekenregel(partial.priceRounding) !== rekenregel(state.schedule.priceRounding);
+    // Andere decimalen voor de afmetingenstaat (#139): elke post met meetregels
+    // krijgt meteen de som op de nieuwe decimalen, met een regel in zijn
+    // historie. Bij het openen van een bestand komt de begroting pas daarna
+    // (setItems): de nieuwe tab heeft dan nog geen meetregels, er gebeurt niets.
+    const fromDecimals = measurementDecimalsOf(state.schedule);
+    const toDecimals = measurementDecimalsOf(schedule);
+    if (priceRoundingChanged || fromDecimals !== toDecimals) {
+      const items = recalculateItems(applyMeasurementDecimals(state.items, fromDecimals, toDecimals),
+        effectiveTarieven(schedule), schedule.priceRounding, schedule.measurementDecimals);
+      // De historie pas na het doorrekenen: een post met een verwijzing krijgt
+      // zo zijn eindwaarde, niet een tussenstand.
+      set({ schedule, items: fromDecimals === toDecimals ? items
+        : withReferenceHistory(state.items, items, null, getCachedOsUsername(), Date.now(), hasMeasurementLines) } as any);
       return;
     }
     set({ schedule });
@@ -184,7 +199,7 @@ export const createCostScheduleSlice: StateCreator<CostScheduleSlice> = (set, ge
   updateTarieven: (tarieven) => {
     const state = get() as any;
     const newSchedule = { ...state.schedule, tarieven };
-    const newItems = recalculateItems(state.items, effectiveTarieven(newSchedule), newSchedule.priceRounding);
+    const newItems = recalculateItems(state.items, effectiveTarieven(newSchedule), newSchedule.priceRounding, newSchedule.measurementDecimals);
     set({ schedule: newSchedule, items: newItems } as any);
     // Markeer het actieve document als gewijzigd (documents is een array
     // met isModified; de oude Map/activeDocId-variant was dode code).

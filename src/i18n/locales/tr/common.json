@@ -1366,5 +1366,13 @@
     "placeAfter": "Şunun arkasına yerleştir",
     "whyFirst": "Zaten en üstte.",
     "whyLast": "Zaten en altta."
+  },
+  "measurementSettings": {
+    "title": "Metraj cetveli",
+    "decimals": "Ondalık basamak",
+    "default": "varsayılan",
+    "summary": "Ondalık basamak: {{decimals}}",
+    "help": "Satır sonuçları ve toplam bu kadar ondalık basamağa yuvarlanır. Kendi yazdığınız sayılar yazdığınız gibi kalır. Çıktı ve BC3 için de geçerlidir.",
+    "undo": "Metraj cetveli: ondalık basamak"
   }
 }

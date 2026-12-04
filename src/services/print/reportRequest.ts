@@ -10,13 +10,18 @@
  */
 import type { CostItem, CostSchedule } from '@/types/costModel';
 import { buildMeasurementSheet, type MeasurementSheetEntry } from '@/services/measurement/measurementSheet';
+import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
 
 /**
  * De afmetingenstaat (#45) voor de PDF-request: alleen bij dat rapport, de
  * andere rapporten krijgen null. Rust rekent de meetregels niet zelf uit.
  */
-export function measurementSheetFor(reportView: string, items: CostItem[]): MeasurementSheetEntry[] | null {
-  return reportView === 'afmetingenstaat' ? buildMeasurementSheet(items) : null;
+export function measurementSheetFor(
+  reportView: string,
+  items: CostItem[],
+  schedule: Pick<CostSchedule, 'measurementDecimals'>,
+): MeasurementSheetEntry[] | null {
+  return reportView === 'afmetingenstaat' ? buildMeasurementSheet(items, measurementDecimalsOf(schedule)) : null;
 }
 
 export function reportRequestSchedule(schedule: CostSchedule) {

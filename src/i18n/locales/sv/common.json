@@ -1366,5 +1366,13 @@
     "placeAfter": "Placera efter",
     "whyFirst": "Står redan överst.",
     "whyLast": "Står redan nederst."
+  },
+  "measurementSettings": {
+    "title": "Mängdförteckning",
+    "decimals": "Decimaler",
+    "default": "standard",
+    "summary": "Decimaler: {{decimals}}",
+    "help": "Radresultat och summan avrundas till så många decimaler. Tal du själv skriver blir kvar som du skrev dem. Gäller även utskriften och BC3.",
+    "undo": "Mängdförteckning: decimaler"
   }
 }

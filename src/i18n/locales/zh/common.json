@@ -1366,5 +1366,13 @@
     "placeAfter": "放在以下项之后",
     "whyFirst": "已在最上方。",
     "whyLast": "已在最下方。"
+  },
+  "measurementSettings": {
+    "title": "工程量计算书",
+    "decimals": "小数位数",
+    "default": "默认",
+    "summary": "小数位数: {{decimals}}",
+    "help": "各行结果和合计按此小数位数四舍五入。您输入的数字保持原样。也适用于打印和 BC3。",
+    "undo": "工程量计算书: 小数位数"
   }
 }

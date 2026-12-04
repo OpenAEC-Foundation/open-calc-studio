@@ -8,7 +8,7 @@
  * rekent het rapport precies zoals het grid, zonder tweede rekenkern in Rust.
  */
 import type { CostItem, MeasurementLine } from '@/types/costModel';
-import { lineValue, measurementSum, quantityMatchesLines, subtotalValue } from './measurementLines';
+import { MEASUREMENT_DECIMALS, lineValue, measurementSum, quantityMatchesLines, subtotalValue } from './measurementLines';
 import { shapeOfLine, type MeasurementShapeKey } from './measurementShapes';
 
 export interface MeasurementSheetLine {
@@ -41,10 +41,12 @@ export type MeasurementSheetEntry =
     sum: number;
     /** Of de hoeveelheid de som is (zie quantityMatchesLines); zo niet, dan meldt het rapport dat. */
     quantityMatches: boolean;
+    /** Decimalen van de afmetingenstaat (#139): de afdruk toont tot zoveel decimalen (minstens 3). */
+    decimals: number;
     lines: MeasurementSheetLine[];
   };
 
-function sheetLine(lines: readonly MeasurementLine[], index: number): MeasurementSheetLine {
+function sheetLine(lines: readonly MeasurementLine[], index: number, decimals: number): MeasurementSheetLine {
   const line = lines[index];
   return {
     description: line.description ?? '',
@@ -55,7 +57,7 @@ function sheetLine(lines: readonly MeasurementLine[], index: number): Measuremen
     expression: !line.subtotal && line.expression ? line.expression : null,
     shape: shapeOfLine(line)?.key ?? null,
     subtotal: line.subtotal ?? null,
-    value: line.subtotal ? subtotalValue(lines, index) : lineValue(line),
+    value: line.subtotal ? subtotalValue(lines, index, decimals) : lineValue(line, decimals),
   };
 }
 
@@ -64,7 +66,7 @@ function sheetLine(lines: readonly MeasurementLine[], index: number): Measuremen
  * gekozen variant): alleen posten met meetregels, elk voorafgegaan door de
  * hoofdstukken erboven die nog niet getoond zijn.
  */
-export function buildMeasurementSheet(items: readonly CostItem[]): MeasurementSheetEntry[] {
+export function buildMeasurementSheet(items: readonly CostItem[], decimals: number = MEASUREMENT_DECIMALS): MeasurementSheetEntry[] {
   const byId = new Map(items.map((item) => [item.id, item]));
   const shownChapters = new Set<string>();
   const entries: MeasurementSheetEntry[] = [];
@@ -106,9 +108,10 @@ export function buildMeasurementSheet(items: readonly CostItem[]): MeasurementSh
       description: item.description ?? '',
       unit: item.unit ?? '',
       quantity: item.quantity ?? null,
-      sum: measurementSum(lines),
-      quantityMatches: quantityMatchesLines(item),
-      lines: lines.map((_, index) => sheetLine(lines, index)),
+      sum: measurementSum(lines, decimals),
+      quantityMatches: quantityMatchesLines(item, decimals),
+      decimals,
+      lines: lines.map((_, index) => sheetLine(lines, index, decimals)),
     });
   }
   return entries;

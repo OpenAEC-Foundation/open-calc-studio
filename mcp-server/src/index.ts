@@ -145,6 +145,8 @@ interface CostSchedule {
   tarieven?: Record<string, number>;
   /** Afrondingsregel van de begroting (FIEBDC-3 ~K, #83); zie src/types/costModel.ts. */
   priceRounding?: PriceRounding | null;
+  /** Decimalen van de afmetingenstaat (#139); zie src/types/costModel.ts. */
+  measurementDecimals?: number;
   projectProperties?: Array<{ id: string; name: string; value: number | null; unit: string }>;
 }
 
@@ -854,7 +856,7 @@ function req() {
 
 function doRecalc() {
   const b = req();
-  b.items = recalculateItems(b.items, effectiveTarieven(b.schedule), b.schedule?.priceRounding);
+  b.items = recalculateItems(b.items, effectiveTarieven(b.schedule), b.schedule?.priceRounding, b.schedule?.measurementDecimals);
   return b.items;
 }
 
@@ -1002,7 +1004,7 @@ server.tool("open_budget", "Open a budget file and load it into memory. Supports
   try {
     const p = resolve(filePath);
     const { project, warnings, imported } = await loadProjectFile(p);
-    const items = recalculateItems(project.items, effectiveTarieven(project.schedule), project.schedule?.priceRounding);
+    const items = recalculateItems(project.items, effectiveTarieven(project.schedule), project.schedule?.priceRounding, project.schedule?.measurementDecimals);
     const nativePath = !imported && NATIVE_BUDGET_EXTENSIONS.has(extname(p).toLowerCase()) ? p : '';
     currentBudget = { filePath: nativePath, project, items, schedule: project.schedule };
 
@@ -1028,7 +1030,7 @@ server.tool("apply_gaeb_x84", "Apply prices from a GAEB X84 offer to the matchin
   try {
     const b = req();
     const merged = applyGaebX84(readFileSync(resolve(filePath), 'utf-8'), b.items);
-    b.items = recalculateItems(merged.items, effectiveTarieven(b.schedule), b.schedule?.priceRounding);
+    b.items = recalculateItems(merged.items, effectiveTarieven(b.schedule), b.schedule?.priceRounding, b.schedule?.measurementDecimals);
     sendBridgeMutation('set_items', { items: b.items });
     return ok({ success: true, pricedCount: merged.pricedCount, warnings: merged.warnings });
   } catch (e: unknown) { return err((e as Error).message); }
@@ -1445,6 +1447,7 @@ function pdfVariantScope() {
   return {
     branchesEnabled: shadow.branchesEnabled, activeBranchId: shadow.activeBranchId ?? undefined, branches: shadow.branches as never,
     priceRounding: currentBudget?.schedule?.priceRounding,
+    measurementDecimals: currentBudget?.schedule?.measurementDecimals,
   };
 }
 
@@ -1785,7 +1788,7 @@ server.tool("lookup_reference_project", "Open a reference project (.ifcx OR .cal
     } else {
       // â”€â”€ JSON (.ifcx) â”€â”€
       const project = deserializeProject(readFileSync(p, 'utf-8'));
-      const items = recalculateItems(project.items, effectiveTarieven(project.schedule), project.schedule?.priceRounding);
+      const items = recalculateItems(project.items, effectiveTarieven(project.schedule), project.schedule?.priceRounding, project.schedule?.measurementDecimals);
       projectName = project.schedule.projectName;
       allItems = items.filter(i => !isStagart(i.rowType)).map(i => ({
         code: i.code, description: i.description, rowType: i.rowType,

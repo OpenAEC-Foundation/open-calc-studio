@@ -15,7 +15,7 @@ export async function pdfCommand(action:string,p:Record<string,unknown>) {
     const items=current.items.map(item=>{const link=item.quantityLink;if(link?.source!=='pdf')return item;
       const value=pdf.resolve(link);
       return value===null?item:{...item,quantity:value};});
-    useAppStore.setState({items:recalculateItems(items,effectiveTarieven(current.schedule),current.schedule.priceRounding)});
+    useAppStore.setState({items:recalculateItems(items,effectiveTarieven(current.schedule),current.schedule.priceRounding, current.schedule.measurementDecimals)});
     current.updateDocument(docId,{isModified:true});};
   if(action==='list')return w.sources.map(({dataBase64,...source})=>source);
   if(action==='add') {
@@ -35,7 +35,7 @@ export async function pdfCommand(action:string,p:Record<string,unknown>) {
     s.pushHistory(s.items,'PDF-hoeveelheid koppelen');
     const link = {source:'pdf' as const,measurementId:measurement.id,kind:measurement.type};
     // Een koppeling vervangt meetregels (#96), net als via updateItem.
-    useAppStore.setState({items:recalculateItems(s.items.map(i=>i.id===p.itemId?{...withoutMeasurementLines(i),quantity:measurement.value,unit:pdfLinkUnit(measurement.type),quantityLink:link,quantityOrigin:captureQuantityOrigin(link,s)}:i),effectiveTarieven(s.schedule),s.schedule.priceRounding)});
+    useAppStore.setState({items:recalculateItems(s.items.map(i=>i.id===p.itemId?{...withoutMeasurementLines(i),quantity:measurement.value,unit:pdfLinkUnit(measurement.type),quantityLink:link,quantityOrigin:captureQuantityOrigin(link,s)}:i),effectiveTarieven(s.schedule),s.schedule.priceRounding, s.schedule.measurementDecimals)});
     s.updateDocument(docId,{isModified:true});return {quantity:measurement.value};
   }
   const pdfjs=await import('pdfjs-dist');pdfjs.GlobalWorkerOptions.workerSrc=workerUrl;

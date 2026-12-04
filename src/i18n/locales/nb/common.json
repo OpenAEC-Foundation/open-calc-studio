@@ -1366,5 +1366,13 @@
     "placeAfter": "Plasser etter",
     "whyFirst": "Står allerede øverst.",
     "whyLast": "Står allerede nederst."
+  },
+  "measurementSettings": {
+    "title": "Målebok",
+    "decimals": "Desimaler",
+    "default": "standard",
+    "summary": "Desimaler: {{decimals}}",
+    "help": "Linjeresultater og summen avrundes til så mange desimaler. Tall du skriver selv, blir stående slik du skrev dem. Gjelder også utskriften og BC3.",
+    "undo": "Målebok: desimaler"
   }
 }

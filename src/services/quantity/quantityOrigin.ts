@@ -1,7 +1,7 @@
 import type { CostItem, CostSchedule, QuantityLink, SubSheet } from '@/types/costModel';
 import type { IfcQuantity } from '@/state/slices/linkableSourcesSlice';
 import { createPdfQuantityResolver, type PdfQuantityResolver } from '@/services/pdf/pdfWorkspace';
-import { measurementSum, quantityMatchesLines } from '@/services/measurement/measurementLines';
+import { measurementDecimalsOf, measurementSum, quantityMatchesLines } from '@/services/measurement/measurementLines';
 
 export interface QuantityOrigin {
   source: 'manual' | 'spreadsheet' | 'pdf' | 'ifc' | 'excel' | 'measurement';
@@ -69,7 +69,7 @@ export function getQuantityOrigin(item: CostItem, context: QuantityOriginContext
     // Meetregels onder de post (#96): de hoeveelheid is hun som. Wijkt hij
     // af (bestand van buiten), dan 'different', net als bij een koppeling.
     if (item.measurementLines?.length) {
-      return { source: 'measurement', label: '', sources: [], formula: '', value: measurementSum(item.measurementLines), unit: item.unit, status: quantityMatchesLines(item) ? 'linked' : 'different', currentValue: item.quantity, unitMismatch: false };
+      return { source: 'measurement', label: '', sources: [], formula: '', value: measurementSum(item.measurementLines, measurementDecimalsOf(context.schedule)), unit: item.unit, status: quantityMatchesLines(item, measurementDecimalsOf(context.schedule)) ? 'linked' : 'different', currentValue: item.quantity, unitMismatch: false };
     }
     return { source: 'manual', label: '', sources: [], formula: '', value: item.quantity, unit: item.unit, status: 'manual', currentValue: item.quantity, unitMismatch: false };
   }

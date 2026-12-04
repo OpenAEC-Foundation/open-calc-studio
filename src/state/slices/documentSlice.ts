@@ -79,7 +79,7 @@ export const createDocumentSlice: StateCreator<DocumentSlice> = (set, get) => ({
     const updatedDocs = state.documents.map((d: DocumentTab) => captureDocument(state, d));
     const newDoc = makeEmptyDoc(tab, { lastCountry: state.settings?.lastCountry });
     // Recalculate so staart breakdowns are populated for live reporting
-    const recalculated = recalculateItems(newDoc.items, effectiveTarieven(newDoc.schedule), newDoc.schedule?.priceRounding);
+    const recalculated = recalculateItems(newDoc.items, effectiveTarieven(newDoc.schedule), newDoc.schedule?.priceRounding, newDoc.schedule?.measurementDecimals);
     newDoc.items = recalculated;
     set({
       documents: [...updatedDocs, newDoc],

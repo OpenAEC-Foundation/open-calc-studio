@@ -6,6 +6,7 @@ import { currencyOptions } from '@/utils/currencies';
 import { CurrencyPicker } from './CurrencyPicker';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { ContractSettings } from './ContractSettings';
+import { MeasurementSettings } from './MeasurementSettings';
 import { ProjectDataCard, figuresIcon, projectIcon } from './ProjectDataCard';
 import { getStaartBreakdown } from '@/services/calculation/calculator';
 import { createDefaultProjectProperties } from '@/types/costModel';
@@ -156,6 +157,8 @@ export const ProjectInfoSettings: React.FC = () => {
       </ProjectDataCard>
 
       <ContractSettings />
+
+      <MeasurementSettings />
 
       <ProjectDataCard id="figures" icon={figuresIcon} title={t('projectInfo.keyFigures')} summary={figuresSummary} defaultOpen={!!figuresSummary}>
         <table className="project-metrics-table">

@@ -1368,5 +1368,13 @@
     "placeAfter": "Smjesti iza",
     "whyFirst": "Već je na vrhu.",
     "whyLast": "Već je na dnu."
+  },
+  "measurementSettings": {
+    "title": "Izmjera",
+    "decimals": "Decimale",
+    "default": "zadano",
+    "summary": "Decimale: {{decimals}}",
+    "help": "Rezultati redaka i zbroj zaokružuju se na ovoliko decimala. Brojevi koje sami upišete ostaju kakvi jesu. Vrijedi i za ispis i BC3.",
+    "undo": "Izmjera: decimale"
   }
 }

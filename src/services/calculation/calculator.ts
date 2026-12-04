@@ -2,6 +2,7 @@ import type { CostItem, PriceRounding } from '../../types/costModel';
 import { isStagartRowType } from '../../types/costModel';
 import { normalizePriceRounding, roundHalfUp } from './priceRounding';
 import { resolveMeasurementReferences } from '../measurement/measurementRefs';
+import { normalizeMeasurementDecimals } from '../measurement/measurementLines';
 
 /**
  * Canonieke item-volgorde: depth-first per parentId, zodat kinderen altijd
@@ -80,15 +81,21 @@ export function effectiveTarieven(schedule?: { tarieven?: Record<string, number>
  * begroting (`schedule.priceRounding`, #83): geef hem altijd mee, ook waar
  * geen tarieven meegaan — een aanroep zonder regel rekent onafgerond en zet
  * de afronding van een BC3-begroting dus stil terug.
+ *
+ * `measurementDecimals` (`schedule.measurementDecimals`, #139) idem: posten
+ * met verwijzingen in hun meetregels tellen hun som opnieuw op, en zonder
+ * zouden ze bij elke bewerking terugvallen op 3 decimalen.
  */
 export function recalculateItems(
   items: CostItem[],
   tarieven?: Record<string, number>,
   priceRounding?: PriceRounding | null,
+  measurementDecimals?: number,
 ): CostItem[] {
   const rounding = normalizePriceRounding(priceRounding);
   // Meetregels met verwijzingen (#45) eerst: die kunnen hoeveelheden veranderen.
-  const result = normalizeItemOrder(resolveMeasurementReferences(items).map(item => ({ ...item })));
+  const resolved = resolveMeasurementReferences(items, normalizeMeasurementDecimals(measurementDecimals));
+  const result = normalizeItemOrder(resolved.map(item => ({ ...item })));
 
   // Recompute laborPrice from tariefGroep + tarieven when tarieven are provided.
   // Alleen voor regels mét een productienorm: laborPrice = norm ÷ capaciteit ×

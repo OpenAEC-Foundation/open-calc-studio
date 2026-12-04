@@ -1366,5 +1366,13 @@
     "placeAfter": "Tempatkan setelah",
     "whyFirst": "Sudah berada paling atas.",
     "whyLast": "Sudah berada paling bawah."
+  },
+  "measurementSettings": {
+    "title": "Daftar pengukuran",
+    "decimals": "Angka desimal",
+    "default": "bawaan",
+    "summary": "Angka desimal: {{decimals}}",
+    "help": "Hasil baris dan totalnya dibulatkan ke jumlah angka desimal ini. Angka yang Anda ketik tetap seperti yang diketik. Juga berlaku untuk cetakan dan BC3.",
+    "undo": "Daftar pengukuran: angka desimal"
   }
 }

@@ -7,6 +7,8 @@ import {
   MEASUREMENT_FIELDS,
   isClipboardBlock,
   lineValue,
+  measurementDecimalsOf,
+  measurementDisplayDecimals,
   measurementSum,
   newMeasurementLine,
   parseClipboardBlock,
@@ -89,9 +91,18 @@ function leaveToGrid(el: HTMLInputElement): void {
   grid?.focus({ preventScroll: true });
 }
 
-/** Getallen: maten op 2 tot 3 decimalen, een aantal zonder decimalen als het heel is. */
-const fmt = (v: number | null | undefined): string => (v == null ? '' : formatDecimals(v, 2, 3) || '0');
-const fmtCount = (v: number | null | undefined): string => (v == null ? '' : formatDecimals(v, 0, 3) || '0');
+/**
+ * Getallen: maten op 2 tot 3 decimalen, een aantal zonder decimalen als het
+ * heel is. Met een andere instelling van de afmetingenstaat (#139) schuift
+ * dat mee; zie `measurementDisplayDecimals`.
+ */
+function numberFormats(decimals: number) {
+  const { min, max } = measurementDisplayDecimals(decimals);
+  return {
+    fmt: (v: number | null | undefined): string => (v == null ? '' : formatDecimals(v, min, max) || '0'),
+    fmtCount: (v: number | null | undefined): string => (v == null ? '' : formatDecimals(v, 0, max) || '0'),
+  };
+}
 
 /** Uitkomst van een getypte formule met verwijzing. */
 type CommitResult = 'none' | 'ok' | 'refused';
@@ -131,6 +142,9 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
   const toggleMeasurementLines = useAppStore((s) => s.toggleMeasurementLines);
   const updateItem = useAppStore((s) => s.updateItem);
   const lines = item.measurementLines ?? [];
+  // Decimalen van de afmetingenstaat van deze begroting (#139).
+  const decimals = useAppStore((s) => measurementDecimalsOf(s.schedule));
+  const { fmt, fmtCount } = useMemo(() => numberFormats(decimals), [decimals]);
   // Met verwijzingen (#45) hangt de weergave af van andere posten (nummer, hoeveelheid).
   const hasRefs = postHasReferences(item);
   const allItems = useAppStore((s) => (hasRefs ? s.items : NO_ITEMS));
@@ -229,7 +243,7 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
     const from = live?.unit || '–';
     const to = shape && shape.unit !== live?.unit ? shape.unit : undefined;
     if (to) {
-      const otherLines = lines.some((l, i) => !touched.has(i) && !l.subtotal && lineValue(l) !== 0);
+      const otherLines = lines.some((l, i) => !touched.has(i) && !l.subtotal && lineValue(l, decimals) !== 0);
       const priced = (live?.unitPrice ?? 0) !== 0;
       const shapeName = t(`grid:measurement.shapes.${shape!.key}`);
       if ((otherLines || priced) && !window.confirm(t('grid:measurement.shapeUnitConfirm', { from, to, shape: shapeName }))) return;
@@ -464,11 +478,11 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
   });
 
   const columnsTemplate = `minmax(${DESCRIPTION_MIN}px, 1fr) repeat(4, ${FIELD_WIDTH}px) ${VALUE_WIDTH}px ${VALUE_WIDTH}px ${ACTION_WIDTH}px`;
-  const sum = measurementSum(lines);
+  const sum = measurementSum(lines, decimals);
   const collapsed = !!item.measurementLinesCollapsed;
   // Hoeveelheid ≠ som (een bestand van buiten, een oudere versie): niet stil
   // aanpassen, wel laten zien met beide getallen, en één klik neemt de som over.
-  const mismatch = !quantityMatchesLines(item) ? (
+  const mismatch = !quantityMatchesLines(item, decimals) ? (
     <button
       type="button"
       className="measurement-mismatch"
@@ -540,7 +554,7 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
       {lines.map((line, index) => (
         <div
           key={line.id}
-          className={`measurement-row${line.subtotal ? ' measurement-subtotal' : ''}${lineValue(line) < 0 ? ' measurement-negative' : ''}`}
+          className={`measurement-row${line.subtotal ? ' measurement-subtotal' : ''}${lineValue(line, decimals) < 0 ? ' measurement-negative' : ''}`}
           style={{ gridTemplateColumns: columnsTemplate }}
         >
           <span className="measurement-desc">
@@ -628,8 +642,8 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
             );
           })}
           {/* Parcial: wat de regel oplevert; Subtotal: alleen op een tussentotaalregel. */}
-          <span className="num measurement-value">{line.subtotal ? '' : fmt(lineValue(line))}</span>
-          <span className="num measurement-value">{line.subtotal ? fmt(subtotalValue(lines, index)) : ''}</span>
+          <span className="num measurement-value">{line.subtotal ? '' : fmt(lineValue(line, decimals))}</span>
+          <span className="num measurement-value">{line.subtotal ? fmt(subtotalValue(lines, index, decimals)) : ''}</span>
           <button
             type="button"
             className="measurement-delete"

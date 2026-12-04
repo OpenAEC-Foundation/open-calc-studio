@@ -40,9 +40,16 @@ pub enum MeasurementSheetEntry {
         sum: f64,
         #[serde(default = "default_true")]
         quantity_matches: bool,
+        /// Decimalen van de afmetingenstaat (#139); ontbreekt hij, dan 3.
+        #[serde(default = "default_decimals")]
+        decimals: u32,
         #[serde(default)]
         lines: Vec<MeasurementSheetLine>,
     },
+}
+
+fn default_decimals() -> u32 {
+    3
 }
 
 fn default_true() -> bool {
@@ -112,17 +119,25 @@ const RESULT: usize = 6;
 const SUBTOTAL: usize = 7;
 const UNIT: usize = 8;
 
-/// Getal met `min`..=3 decimalen, zoals het grid: zo weinig als het getal
-/// nodig heeft, maar minstens `min`. Leeg bij `None`.
-fn fmt_measure(nf: &NumberFormat, value: Option<f64>, min: usize) -> String {
+/// Getal met `min`..=`max` decimalen, zoals het grid: zo weinig als het
+/// getal nodig heeft, maar minstens `min`. Leeg bij `None`.
+fn fmt_measure(nf: &NumberFormat, value: Option<f64>, min: usize, max: usize) -> String {
     let Some(v) = value else { return String::new() };
-    let decimals = (min..=3)
+    let decimals = (min..=max)
         .find(|&d| {
             let f = 10f64.powi(d as i32);
             ((v * f).round() / f - v).abs() < 1e-9
         })
-        .unwrap_or(3);
+        .unwrap_or(max);
     nf.number(v, decimals)
+}
+
+/// Decimalen die de afdruk toont (zoals `measurementDisplayDecimals` in
+/// measurementLines.ts): maten minstens 2 (minder bij een instelling van 0
+/// of 1), hoogstens 3 of het ingestelde aantal als dat meer is.
+fn display_decimals(decimals: u32) -> (usize, usize) {
+    let d = decimals.min(6) as usize;
+    (d.min(2), d.max(3))
 }
 
 fn bold() -> Option<RowOverride> {
@@ -159,8 +174,10 @@ pub(crate) fn table_rows(request: &ReportRequest) -> (Vec<Vec<String>>, Vec<Opti
                     ..Default::default()
                 }));
             }
-            MeasurementSheetEntry::Post { depth, code, description, unit, quantity, sum, quantity_matches, lines } => {
+            MeasurementSheetEntry::Post { depth, code, description, unit, quantity, sum, quantity_matches, decimals, lines } => {
                 let unit = request.unit(unit);
+                let (min, max) = display_decimals(*decimals);
+                let measure = |v: Option<f64>| fmt_measure(nf, v, min, max);
                 let line_indent = indent(depth + 1);
                 let mut r = empty();
                 r[0] = code.clone();
@@ -178,7 +195,7 @@ pub(crate) fn table_rows(request: &ReportRequest) -> (Vec<Vec<String>>, Vec<Opti
                             line.description.clone()
                         };
                         r[DESC] = format!("{line_indent}{label}");
-                        r[SUBTOTAL] = fmt_measure(nf, Some(line.value), 2);
+                        r[SUBTOTAL] = measure(Some(line.value));
                         rows.push(r);
                         overrides.push(italic());
                         continue;
@@ -201,18 +218,18 @@ pub(crate) fn table_rows(request: &ReportRequest) -> (Vec<Vec<String>>, Vec<Opti
                             .unwrap_or_default();
                         format!("{line_indent}{}{formula}", line.description)
                     };
-                    r[2] = fmt_measure(nf, line.count, 0);
-                    r[3] = fmt_measure(nf, line.length, 2);
-                    r[4] = fmt_measure(nf, line.width, 2);
-                    r[5] = fmt_measure(nf, line.height, 2);
-                    r[RESULT] = fmt_measure(nf, Some(line.value), 2);
+                    r[2] = fmt_measure(nf, line.count, 0, max);
+                    r[3] = measure(line.length);
+                    r[4] = measure(line.width);
+                    r[5] = measure(line.height);
+                    r[RESULT] = measure(Some(line.value));
                     rows.push(r);
                     overrides.push(None);
                 }
 
                 let mut r = empty();
                 r[DESC] = format!("{line_indent}{}", request.lbl("measurements.total", "Som"));
-                r[SUBTOTAL] = fmt_measure(nf, Some(*sum), 2);
+                r[SUBTOTAL] = measure(Some(*sum));
                 r[UNIT] = unit.clone();
                 rows.push(r);
                 overrides.push(Some(RowOverride {
@@ -222,7 +239,7 @@ pub(crate) fn table_rows(request: &ReportRequest) -> (Vec<Vec<String>>, Vec<Opti
                 }));
 
                 if !quantity_matches {
-                    let q = fmt_measure(nf, Some(quantity.unwrap_or(0.0)), 2);
+                    let q = measure(Some(quantity.unwrap_or(0.0)));
                     let mut r = empty();
                     r[DESC] = format!(
                         "{line_indent}{}",
@@ -347,11 +364,31 @@ mod tests {
     #[test]
     fn drie_decimalen_blijven_staan() {
         let nf = NumberFormat::default();
-        assert_eq!(fmt_measure(&nf, Some(1.234), 2), "1,234");
-        assert_eq!(fmt_measure(&nf, Some(1.5), 2), "1,50");
-        assert_eq!(fmt_measure(&nf, Some(1.5), 0), "1,5");
-        assert_eq!(fmt_measure(&nf, Some(1.23456), 2), "1,235");
-        assert_eq!(fmt_measure(&nf, None, 2), "");
+        assert_eq!(fmt_measure(&nf, Some(1.234), 2, 3), "1,234");
+        assert_eq!(fmt_measure(&nf, Some(1.5), 2, 3), "1,50");
+        assert_eq!(fmt_measure(&nf, Some(1.5), 0, 3), "1,5");
+        assert_eq!(fmt_measure(&nf, Some(1.23456), 2, 3), "1,235");
+        assert_eq!(fmt_measure(&nf, None, 2, 3), "");
+    }
+
+    #[test]
+    fn decimalen_van_de_afmetingenstaat() {
+        // #139: ontbreekt "decimals", dan 3 (zoals hierboven); 5 toont tot 5, 0 toont hele getallen zonder ",00".
+        assert_eq!(display_decimals(3), (2, 3));
+        assert_eq!(display_decimals(5), (2, 5));
+        assert_eq!(display_decimals(0), (0, 3));
+        let post = |decimals: u32, value: f64| {
+            serde_json::json!([{ "kind": "post", "depth": 0, "code": "1", "description": "p", "unit": "m",
+              "quantity": value, "sum": value, "quantityMatches": true, "decimals": decimals, "lines": [
+                { "description": "x", "count": 1, "length": value, "value": value }
+              ]}])
+        };
+        let (rows, _) = table_rows(&request(post(5, 1.23456)));
+        assert_eq!(rows[1][RESULT], "1,23456");
+        assert_eq!(rows[2][SUBTOTAL], "1,23456");
+        let (rows, _) = table_rows(&request(post(0, 12.0)));
+        assert_eq!(rows[1][RESULT], "12");
+        assert_eq!(rows[2][SUBTOTAL], "12");
     }
 
     #[test]

@@ -3,7 +3,7 @@ import i18next from 'i18next';
 import { useAppStore } from '@/state/appStore';
 import { isHoursColumn, getColumnsForView, columnFieldKey } from './gridConstants';
 import { parseNumericInput } from '@/utils/numericInput';
-import { quantityMatchesLines, sameQuantity } from '@/services/measurement/measurementLines';
+import { measurementDecimalsOf, quantityMatchesLines, sameQuantity } from '@/services/measurement/measurementLines';
 import type { CostItem, CostUnit } from '@/types/costModel';
 
 export function useGridEditing() {
@@ -50,7 +50,7 @@ export function useGridEditing() {
         if (typed === null && value.trim() !== '') return;
         if (sameQuantity(typed, item.quantity)) return;
         // De som van de regels intypen past de hoeveelheid aan en houdt de regels.
-        if (!quantityMatchesLines({ quantity: typed, measurementLines: item.measurementLines })
+        if (!quantityMatchesLines({ quantity: typed, measurementLines: item.measurementLines }, measurementDecimalsOf(schedule))
           && !window.confirm(i18next.t('grid:measurement.replaceConfirm'))) return;
       }
 
@@ -101,7 +101,7 @@ export function useGridEditing() {
           break;
       }
     },
-    [columns, updateItem, pushHistory, items, gridView, prorateUrenForChapter]
+    [columns, updateItem, pushHistory, items, gridView, prorateUrenForChapter, schedule]
   );
 
   return { commitEdit };
