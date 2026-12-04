@@ -287,6 +287,8 @@
     },
     "refHint": "Kirjoita = ja napsauta tämän nimikkeen kenttää tai toista nimikettä viitataksesi siihen",
     "refLineHint": "{{ref}}: rivi {{line}}, {{field}}",
+    "refRangeHint": "{{range}}: rivit {{first}}–{{last}}",
+    "refFunctionsHint": "Kirjoita = ja vedä kenttien yli laskeaksesi ne yhteen: {{example}}. Myös Vaihto-napsautus toimii. MIN ja MAX kirjoitetaan itse.",
     "refUnknown": "{{ref}} ei ole olemassa; kenttää ei muutettu",
     "refSelf": "Kenttä ei voi viitata itseensä eikä omaan nimikkeeseensä",
     "refInvalid": "Tätä kaavaa ei voi lukea; kenttää ei muutettu",

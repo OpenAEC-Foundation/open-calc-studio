@@ -287,6 +287,8 @@
     },
     "refHint": "Skriv = og klikk på et felt i denne posten eller på en annen post for å henvise til det",
     "refLineHint": "{{ref}}: linje {{line}}, {{field}}",
+    "refRangeHint": "{{range}}: linje {{first}} til {{last}}",
+    "refFunctionsHint": "Skriv = og dra over feltene for å legge dem sammen: {{example}}. Shift-klikk virker også. MIN og MAX skriver du selv.",
     "refUnknown": "{{ref}} finnes ikke; feltet er ikke endret",
     "refSelf": "Et felt kan ikke henvise til seg selv eller til sin egen post",
     "refInvalid": "Denne formelen kan ikke leses; feltet er ikke endret",

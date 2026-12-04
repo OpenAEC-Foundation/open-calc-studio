@@ -287,6 +287,8 @@
     },
     "refHint": "Upišite = i kliknite polje ove stavke ili drugu stavku da biste se na nju pozvali",
     "refLineHint": "{{ref}}: redak {{line}}, {{field}}",
+    "refRangeHint": "{{range}}: retci {{first}} do {{last}}",
+    "refFunctionsHint": "Upišite = i povucite preko polja da ih zbrojite: {{example}}. Radi i Shift-klik. MIN i MAX upisujete sami.",
     "refUnknown": "{{ref}} ne postoji; polje nije promijenjeno",
     "refSelf": "Polje se ne može pozivati na sebe ni na vlastitu stavku",
     "refInvalid": "Ova se formula ne može pročitati; polje nije promijenjeno",

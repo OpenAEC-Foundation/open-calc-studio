@@ -287,6 +287,8 @@
     },
     "refHint": "Digita = e fai clic su un campo di questa voce, o su un'altra voce, per farvi riferimento",
     "refLineHint": "{{ref}}: riga {{line}}, {{field}}",
+    "refRangeHint": "{{range}}: righe da {{first}} a {{last}}",
+    "refFunctionsHint": "Digita = e trascina sui campi per sommarli: {{example}}. Funziona anche Maiusc+clic. MIN e MAX si digitano a mano.",
     "refUnknown": "{{ref}} non esiste; il campo non è stato modificato",
     "refSelf": "Un campo non può fare riferimento a sé stesso o alla propria voce",
     "refInvalid": "Questa formula non è leggibile; il campo non è stato modificato",

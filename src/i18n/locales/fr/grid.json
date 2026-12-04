@@ -287,6 +287,8 @@
     },
     "refHint": "Tapez = puis cliquez sur un champ de ce poste, ou sur un autre poste, pour y faire référence",
     "refLineHint": "{{ref}} : ligne {{line}}, {{field}}",
+    "refRangeHint": "{{range}} : lignes {{first}} à {{last}}",
+    "refFunctionsHint": "Tapez = et faites glisser sur les champs pour les additionner : {{example}}. Maj+clic fonctionne aussi. MIN et MAX se tapent à la main.",
     "refUnknown": "{{ref}} n'existe pas ; le champ n'a pas été modifié",
     "refSelf": "Un champ ne peut pas faire référence à lui-même ni à son propre poste",
     "refInvalid": "Cette formule est illisible ; le champ n'a pas été modifié",

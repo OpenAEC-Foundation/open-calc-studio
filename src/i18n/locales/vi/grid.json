@@ -287,6 +287,8 @@
     },
     "refHint": "Gõ = rồi bấm vào một ô của hạng mục này hoặc một hạng mục khác để tham chiếu",
     "refLineHint": "{{ref}}: dòng {{line}}, {{field}}",
+    "refRangeHint": "{{range}}: dòng {{first}} đến {{last}}",
+    "refFunctionsHint": "Gõ = rồi kéo qua các ô để cộng: {{example}}. Shift+nhấp cũng được. MIN và MAX bạn tự gõ.",
     "refUnknown": "{{ref}} không tồn tại; ô không bị thay đổi",
     "refSelf": "Một ô không thể tham chiếu đến chính nó hoặc hạng mục của nó",
     "refInvalid": "Không đọc được công thức này; ô không bị thay đổi",

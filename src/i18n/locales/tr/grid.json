@@ -287,6 +287,8 @@
     },
     "refHint": "Başvurmak için = yazın ve bu kalemin bir alanına ya da başka bir kaleme tıklayın",
     "refLineHint": "{{ref}}: satır {{line}}, {{field}}",
+    "refRangeHint": "{{range}}: {{first}}–{{last}}. satırlar",
+    "refFunctionsHint": "Toplamak için = yazın ve alanların üzerinden sürükleyin: {{example}}. Shift ile tıklama da olur. MIN ve MAX'ı kendiniz yazın.",
     "refUnknown": "{{ref}} yok; alan değiştirilmedi",
     "refSelf": "Bir alan kendisine veya kendi kalemine başvuramaz",
     "refInvalid": "Bu formül okunamıyor; alan değiştirilmedi",

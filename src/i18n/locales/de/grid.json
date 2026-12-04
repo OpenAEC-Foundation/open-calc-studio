@@ -287,6 +287,8 @@
     },
     "refHint": "= eingeben und auf ein Feld dieser Position oder auf eine andere Position klicken, um darauf zu verweisen",
     "refLineHint": "{{ref}}: Zeile {{line}}, {{field}}",
+    "refRangeHint": "{{range}}: Zeile {{first}} bis {{last}}",
+    "refFunctionsHint": "Tippen Sie = und ziehen Sie über die Felder, um sie zu addieren: {{example}}. Umschalt-Klick geht auch. MIN und MAX tippen Sie selbst.",
     "refUnknown": "{{ref}} existiert nicht; das Feld wurde nicht geändert",
     "refSelf": "Ein Feld kann nicht auf sich selbst oder auf die eigene Position verweisen",
     "refInvalid": "Diese Formel ist nicht lesbar; das Feld wurde nicht geändert",

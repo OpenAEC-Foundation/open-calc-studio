@@ -287,6 +287,8 @@
     },
     "refHint": "Typ = en klik op een vak van deze post of op een andere post om ernaar te verwijzen",
     "refLineHint": "{{ref}}: regel {{line}}, {{field}}",
+    "refRangeHint": "{{range}}: regel {{first}} t/m {{last}}",
+    "refFunctionsHint": "Typ = en sleep over vakken om op te tellen: {{example}}. Shift-klik werkt ook. MIN en MAX typ je zelf.",
     "refUnknown": "{{ref}} bestaat niet; het vak is niet gewijzigd",
     "refSelf": "Een vak kan niet naar zichzelf of naar de eigen post verwijzen",
     "refInvalid": "Deze formule is niet te lezen; het vak is niet gewijzigd",
