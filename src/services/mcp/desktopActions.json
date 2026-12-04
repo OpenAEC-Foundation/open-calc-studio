@@ -2838,11 +2838,6 @@
               },
               {
                 "enum": [
-                  "samenvatting"
-                ]
-              },
-              {
-                "enum": [
                   "offerte"
                 ]
               },
@@ -6969,11 +6964,6 @@
                         },
                         {
                           "enum": [
-                            "samenvatting"
-                          ]
-                        },
-                        {
-                          "enum": [
                             "offerte"
                           ]
                         },
@@ -7267,11 +7257,6 @@
                         {
                           "enum": [
                             "rapport"
-                          ]
-                        },
-                        {
-                          "enum": [
-                            "samenvatting"
                           ]
                         },
                         {

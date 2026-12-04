@@ -835,7 +835,7 @@ useAppStore.getState().recalculate();
 |-------|------|-------------|
 | `theme` | `ThemeName` | Thema (`default`, `light`, `dark`, `blue`, `amber-navy`, `warm-ember`, `highContrast`) |
 | `activeDialog` | `DialogType` | Open dialoog (`settings`, `about`, `company`, `wizard`, `null`) |
-| `activeContentTab` | `ContentTab` | Actief tabblad (`grid`, `rapport`, `samenvatting`, `ifc`, `offerte`) |
+| `activeContentTab` | `ContentTab` | Actief tabblad (`grid`, `rapport`, `ifc`, `offerte`, …). `samenvatting` is vervallen: de MCP-actie `setActiveContentTab` en bewaarde indelingen openen dan `rapport` |
 | `reportMode` | `ReportMode` | Rapportmodus (`client`, `internal`) |
 | `reportView` | `ReportView` | Rapporttype |
 | `showHoeveelheid` | `boolean` | Toon de kolom Hoeveelheid in de begrotingsgrid (UI-1/UI-3) |
