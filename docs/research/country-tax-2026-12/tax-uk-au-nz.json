@@ -1,0 +1,97 @@
+[
+  {
+    "country": "GB",
+    "taxName": "VAT",
+    "taxNameEn": "Value Added Tax",
+    "standardRate": 20,
+    "reducedRate": 5,
+    "reducedRateScope": "Renovation/alteration of residential premises that have been empty for at least 2 years when work starts; conversion of non-residential buildings into dwellings and changes in the number of dwellings / to a different residential use (e.g. house to flats, house to HMO). Covers the builder's labour and the building materials they supply and fit, not materials sold on their own. Professional fees (architects, surveyors), scaffolding hire, carpets, fitted furniture and landscaping stay at 20%.",
+    "otherRates": [
+      { "rate": 0, "scope": "Construction of new dwellings, new relevant residential or relevant charitable buildings, and the materials the builder fits in them (VAT Notice 708 zero-rating)." },
+      { "rate": 0, "scope": "Installation of energy-saving materials (insulation, solar panels, heat pumps, etc.) in residential buildings, 1 April 2022 to 31 March 2027 in Great Britain; reverts to 5% from 1 April 2027 (VAT Notice 708/6). Northern Ireland zero-rated since 1 May 2023." },
+      { "rate": 5, "scope": "Installation of mobility aids for people aged 60+ in their homes, and some grant-funded heating/security work." }
+    ],
+    "validFrom": "2011-01-04",
+    "source": "https://www.gov.uk/guidance/buildings-and-construction-vat-notice-708",
+    "sourceTitle": "Buildings and construction (VAT Notice 708) - GOV.UK / HMRC",
+    "crossCheck": "https://www.gov.uk/guidance/rates-of-vat-on-different-goods-and-services ; https://www.gov.uk/hmrc-internal-manuals/vat-construction/vconst07100 ; https://commonslibrary.parliament.uk/research-briefings/cbp-8602/",
+    "upcomingChanges": "Energy-saving materials zero rate ends 31 March 2027 and returns to 5% (no extension announced as of Sept 2026 per Commons Library; Budget 2026 summaries also show none). Budget 2026 (secondary sources, not yet law): new zero rate for land sold to social housing providers from 1 April 2027; reverse-charge and marketplace changes from 2027; mandatory e-invoicing from April 2029. No change to the 20% / 5% rates announced.",
+    "confidence": "high",
+    "notes": "20% standard and 5% reduced are certain. Whether 5% or 0% is the 'construction' rate depends on the job: new-build homes are 0%, while renovation of long-empty homes and conversions are 5%; ordinary repairs/extensions on occupied homes and all commercial work are 20%. 5% is put in reducedRate as the main reduced rate a builder charges on renovation/conversion; 0% new-build is in otherRates. The Budget 2026 items come from adviser summaries (ICAEW, Bishop Fleming, Saffery), not checked against the Finance Bill text."
+  },
+  {
+    "country": "AU",
+    "taxName": "GST",
+    "taxNameEn": "Goods and Services Tax",
+    "standardRate": 10,
+    "reducedRate": null,
+    "reducedRateScope": "None: Australia has a single GST rate of 10%. Construction work, including building new residential premises, is taxable at 10%.",
+    "otherRates": [
+      { "rate": 0, "scope": "GST-free supplies (e.g. exports, some health/education, basic food, going concerns, some farmland). Not construction-specific. Sales of existing (non-new) residential premises are input-taxed (no GST), but building work itself is at 10%." }
+    ],
+    "validFrom": "2000-07-01",
+    "source": "https://www.ato.gov.au/businesses-and-organisations/international-tax-for-business/gst-for-non-resident-businesses/how-australian-gst-works",
+    "sourceTitle": "How Australian GST works - Australian Taxation Office",
+    "crossCheck": "https://www.ato.gov.au/about-ato/research-and-statistics/in-detail/tax-gap/a-h-tax-gaps/goods-and-services-tax-gap/overview",
+    "upcomingChanges": null,
+    "confidence": "high",
+    "notes": "The ATO states the rate has not changed since GST began on 1 July 2000 (overview page updated 28 Oct 2026). GST = 1/11 of a GST-inclusive price. No rate change announced for 2027."
+  },
+  {
+    "country": "NZ",
+    "taxName": "GST",
+    "taxNameEn": "Goods and Services Tax",
+    "standardRate": 15,
+    "reducedRate": null,
+    "reducedRateScope": "None: New Zealand has a single GST rate of 15%. Construction work is taxable at 15%.",
+    "otherRates": [
+      { "rate": 0, "scope": "Zero-rated supplies (exports, going concerns, land between registered persons). Not construction-specific; the land zero-rating can affect property deals, not building work." }
+    ],
+    "validFrom": "2010-10-01",
+    "source": "https://www.ird.govt.nz/gst",
+    "sourceTitle": "GST (goods and services tax) - Inland Revenue (IRD)",
+    "crossCheck": "https://www.taxpolicy.ird.govt.nz/consultation/2026/current-gst-issues",
+    "upcomingChanges": "No rate change announced. Proposed (not law): zero-rating of residential electricity sold to retailers from 1 April 2027, and GST registration/filing changes from April 2027. General election held 7 November 2026; GST was a campaign topic (Labour pledged not to raise GST, National did not rule out a rise). No new government policy on the rate seen yet.",
+    "confidence": "high",
+    "notes": "Rate 15% since 1 October 2010 (was 12.5%). The 2026 election result and coalition deal were not confirmed in the sources I found; worth checking again in early 2027 if a GST rate change comes up."
+  },
+  {
+    "country": "NO",
+    "taxName": "mva",
+    "taxNameEn": "Value Added Tax (merverdiavgift)",
+    "standardRate": 25,
+    "reducedRate": null,
+    "reducedRateScope": "None: construction and building services are at the general 25% rate. Norway's reduced rates (15% food, 12% passenger transport/cinema/some culture, 11.11% raw fish) do not apply to construction.",
+    "otherRates": [
+      { "rate": 15, "scope": "Food (næringsmidler). Not construction." },
+      { "rate": 12, "scope": "Passenger transport, cinema, some cultural/sports events, hotel accommodation. Not construction." },
+      { "rate": 0, "scope": "Zero-rated supplies (e.g. exports, books/newspapers, electric cars up to a limit). Not construction. Svalbard and Jan Mayen are outside the VAT area." }
+    ],
+    "validFrom": "2005-01-01",
+    "source": "https://www.skatteetaten.no/en/rettskilder/type/handboker/merverdiavgiftshandboken/gjeldende/M-1/M-1-1/M-1-1.3/",
+    "sourceTitle": "Merverdiavgiftshåndboken (VAT handbook) - Skatteetaten",
+    "crossCheck": "https://kpmg.com/no/nb/innsikt/skatt-regulatorisk/statsbudsjettet-2027.html",
+    "upcomingChanges": "The 2027 state budget proposal keeps 25% / 15% / 12% unchanged. The electric-car exemption limit drops from NOK 300,000 to 150,000 on 1 Jan 2027 and is removed from 2028 (not construction). Opposition proposal to halve food VAT to 7.5% is not government policy.",
+    "confidence": "high",
+    "notes": "The standard rate is written on invoices as 'mva' (merverdiavgift); 'MVA' in capitals is also common. The handbook (edition 1 Jan 2026) says the general rate has been 25% since 1 Jan 2005. The source URL is a handbook page; Skatteetaten's rate summary page (skatteetaten.no/satser/merverdiavgift) was not opened directly. A two-line high/low setup does not fit Norway well: for a construction estimate only 25% is relevant."
+  },
+  {
+    "country": "CH",
+    "taxName": "MWST",
+    "taxNameEn": "Value Added Tax (MWST / TVA / IVA)",
+    "standardRate": 8.1,
+    "reducedRate": null,
+    "reducedRateScope": "None: construction work is at the standard rate of 8.1%. The 2.6% reduced rate (food, medicines, books, newspapers, agricultural inputs) and the 3.8% special rate for accommodation do not cover construction.",
+    "otherRates": [
+      { "rate": 2.6, "scope": "Reduced rate: food, non-alcoholic drinks, medicines, books/newspapers, agricultural supplies. Not construction." },
+      { "rate": 3.8, "scope": "Special rate for accommodation (overnight stays incl. breakfast). Not construction." }
+    ],
+    "validFrom": "2024-01-01",
+    "source": "https://www.estv.admin.ch/estv/en/home/value-added-tax/vat-rates-switzerland.html",
+    "sourceTitle": "Swiss VAT rates - Federal Tax Administration (ESTV/AFC)",
+    "crossCheck": "https://www.estv.admin.ch/de/mwst-steuersaetze-schweiz",
+    "upcomingChanges": "The VAT rise to finance the 13th AHV pension (8.1% -> 8.5%, from 2028 at the earliest) was REJECTED by vote on 29 Nov 2026 (about 55% no, per SRF projections; official final result not seen). Still pending: Federal Council bill 26.051 (message 12 Aug 2026) for a temporary 12-year rise of 0.5 points in the standard rate (to 8.6%) for defence; needs parliament and a referendum. Nothing in force for 2027.",
+    "confidence": "high",
+    "notes": "Tax name depends on language: MWST (German, Mehrwertsteuer), TVA (French), IVA (Italian). Liechtenstein uses the same rates. Many small businesses settle with ESTV using net tax rates (Saldosteuersätze), but invoices must show the legal rate (8.1%). Like Norway, a construction estimate in Switzerland only needs the 8.1% line."
+  }
+]

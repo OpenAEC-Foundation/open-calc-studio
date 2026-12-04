@@ -1,0 +1,264 @@
+[
+  {
+    "country": "NL",
+    "taxName": "btw",
+    "taxNameEn": "VAT",
+    "standardRate": 21,
+    "reducedRate": 9,
+    "reducedRateScope": "Insulating, painting, plastering and wallpapering of dwellings more than 2 years old (counted from first use as a dwelling). For insulation only the labour is at 9%; the insulation materials are at 21%. All other work on dwellings, all new-build and all non-residential work is at 21%.",
+    "otherRates": [
+      { "rate": 0, "scope": "Supply and installation of solar panels on or near a dwelling (since 2023-01-01). Integrated panels on a new-build home bought as a whole: 21%. Heat pumps: 21%." },
+      { "rate": 9, "scope": "Cleaning of dwellings (no age condition)." }
+    ],
+    "validFrom": "2019-01-01",
+    "source": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/tarieven_en_vrijstellingen/diensten_9_btw/werkzaamheden_aan_woningen",
+    "sourceTitle": "Belastingdienst – Werkzaamheden aan woningen (9% btw)",
+    "crossCheck": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/tarieven_en_vrijstellingen/goederen_0_btw/btw-tarief-zonnepanelen",
+    "upcomingChanges": "Nothing for construction. The Belastingplan 2027 raises balloon flights from 9% to 21% from 2028-01-01; the proposed increase for floriculture was withdrawn and moved to the Belastingplan 2028.",
+    "confidence": "high",
+    "notes": "The official page says: 'Het isoleren, schilderen, stukadoren en behangen van woningen die ouder zijn dan 2 jaar valt onder het 9%-tarief.' Whether materials used in painting and plastering also fall under 9% was not checked on the official page; secondary sources say they do for plastering but in practice invoices often show materials at 21%. In an estimate the 9% applies only to the qualifying rows, so a per-row 'low' marker fits well. One secondary source (Taxence) still mentions an old 6% rate; that is outdated (6% became 9% on 2019-01-01)."
+  },
+  {
+    "country": "BE",
+    "taxName": "btw",
+    "taxNameEn": "VAT",
+    "standardRate": 21,
+    "reducedRate": 6,
+    "reducedRateScope": "Renovation, conversion, repair and maintenance of private dwellings whose first occupation was at least 10 calendar years before the first invoice, provided the dwelling is mainly used as a private dwelling after the work and the work is invoiced directly to the end user. The contractor must state this on the invoice; a separate signed certificate has not been needed since 2022. Since July 2025 fossil-fuel heating (gas, oil, coal) is at 21% even in older dwellings.",
+    "otherRates": [
+      { "rate": 6, "scope": "Demolition and reconstruction of dwellings (owner-occupied main residence, social rental, private long-term rental; permanent regime from 2025-07-01, Programme Law of 18 July 2025)." },
+      { "rate": 6, "scope": "Supply and installation of heat pumps (reinstated from January 2026 by royal decree of 18 December 2025, reportedly for 5 years)." },
+      { "rate": 12, "scope": "Social housing (supplies and works for public social housing bodies)." },
+      { "rate": 12, "scope": "Since March 2026 also sport, culture and leisure (previously 6%); not construction." }
+    ],
+    "validFrom": "1996-01-01",
+    "source": "https://fin.belgium.be/nl/particulieren/woning/bouwen-verbouwen/verbouwen/verbouwen-btw-tarief",
+    "sourceTitle": "FOD Financiën – Verbouwen: btw-tarief",
+    "crossCheck": "https://www.bdo.global/en-gb/insights/tax/indirect-tax/belgium-vat-rate-adjustments-on-dwelling-renovations-reconstruction%2C-heating-systems-and-purchases",
+    "upcomingChanges": "No construction VAT changes found for 2027.",
+    "confidence": "high",
+    "notes": "The local name is 'btw' in Dutch, 'TVA' in French and 'MwSt' in German; pick by UI language. The FOD Financiën page was behind a CAPTCHA for the automated reader; its search snippet ('woning (van minstens 10 jaar oud) ... btw-tarief van 6%') plus KPMG, Baker Tilly and Test-Aankoop agree on the conditions. The heat pump date (royal decree of 18-12-2025, retroactive to January 2026) comes from a secondary source and was not checked on an official page. Older pages that mention a 5-year rule or the attest form are outdated."
+  },
+  {
+    "country": "LU",
+    "taxName": "TVA",
+    "taxNameEn": "VAT",
+    "standardRate": 17,
+    "reducedRate": 3,
+    "reducedRateScope": "Creation and renovation of housing used as the main residence: renovation of a dwelling built at least 10 years before the work starts (work done within 2 years), or substantial renovation within 5 years of acquisition. The total benefit is capped at EUR 50,000 per dwelling. The contractor applies 3% directly only after AED approval (requested before work starts); otherwise the client pays 17% and claims a refund afterwards. Renovation of rented dwellings also qualifies.",
+    "otherRates": [
+      { "rate": 14, "scope": "Intermediate rate (e.g. certain wines, fuels, securities management); not construction." },
+      { "rate": 8, "scope": "Reduced rate (e.g. gas, electricity, some services such as small repairs of bicycles/shoes/clothing, hairdressing); not building work." },
+      { "rate": 3, "scope": "Supply and installation of solar panels: invoiced directly at 3% (outside the housing scheme)." }
+    ],
+    "validFrom": "2024-01-01",
+    "source": "https://guichet.public.lu/fr/citoyens/logement/aides/aides-indirectes-avantages-fiscaux/remboursement-tva-taux-reduit.html",
+    "sourceTitle": "Guichet.lu – Remboursement de la TVA ou application directe du taux super-réduit (logement)",
+    "crossCheck": "https://pfi.public.lu/dam-assets/pdf/TVA-logement/brochures/brochure-tva-logement-fr-2025.pdf",
+    "upcomingChanges": null,
+    "confidence": "high",
+    "notes": "Rates 17/14/8/3 were temporarily lowered by 1 point to 16/13/7/3 for all of 2023 and restored on 2024-01-01, which is why some tables show 16%. The 3% is tied to a per-project approval and the EUR 50,000 cap, so it is not automatic like the NL or BE rate; it is still the rate contractors use for qualifying housing work. The guichet page (last modified 10-11-2025) did not list 17/14/8 itself; those come from the EU Your Europe table (checked 13-07-2026)."
+  },
+  {
+    "country": "FR",
+    "taxName": "TVA",
+    "taxNameEn": "VAT",
+    "standardRate": 20,
+    "reducedRate": 10,
+    "reducedRateScope": "Improvement, conversion, fitting-out and maintenance work on residential premises completed more than 2 years before the work starts. Excludes work that amounts to new construction (e.g. adds more than 10% floor area or renews most of the structure). Since 2025 the client certifies the conditions with a statement on the quote or invoice instead of a separate certificate.",
+    "otherRates": [
+      { "rate": 5.5, "scope": "Energy-efficiency renovation work (and directly linked works) on dwellings more than 2 years old; also certain social housing supplies and works." },
+      { "rate": 5.5, "scope": "Small solar PV installations (≤ 9 kWc) on homes, under conditions, since 2025-10-01." },
+      { "rate": 2.1, "scope": "Super-reduced rate (some medicines, press); not construction." }
+    ],
+    "validFrom": "2014-01-01",
+    "source": "https://www.economie.gouv.fr/particuliers/tva-taux-reduits-travaux",
+    "sourceTitle": "economie.gouv.fr – TVA : taux réduits pour quels travaux ? (updated 11-12-2025)",
+    "crossCheck": "https://www.impots.gouv.fr/professionnel/questions/quel-taux-de-tva-appliquer-pour-les-travaux-realises-dans-les-logements",
+    "upcomingChanges": "PLF 2027 (still in Parliament on 2026-12-04) proposes 10% instead of 20% on new-build off-plan (VEFA) homes bought as a rental investment; the Senate voted 5.5% on 2026-11-26. This concerns property sales, not renovation, and is not law yet.",
+    "confidence": "high",
+    "notes": "Two reduced rates apply to construction: 10% (general renovation, most common) and 5.5% (energy renovation). With only one 'low' line, 10% is the right default; projects with energy work may need a 5.5% override. The official economie.gouv.fr page blocked the automated reader (HTTP 403); its content comes from search excerpts. Overseas: Guadeloupe, Martinique and Réunion use 8.5% / 2.1%; Guyane and Mayotte have no VAT; Corsica has its own rates. No change to 10% / 5.5% for renovation was found in the 2026 finance law."
+  },
+  {
+    "country": "DE",
+    "taxName": "USt",
+    "taxNameEn": "VAT",
+    "standardRate": 19,
+    "reducedRate": null,
+    "reducedRateScope": "No reduced rate for construction or renovation work; building work is at 19%.",
+    "otherRates": [
+      { "rate": 0, "scope": "Supply and installation of PV systems (≤ 30 kWp) and storage on or near dwellings and public buildings, § 12(3) UStG, since 2023-01-01." },
+      { "rate": 7, "scope": "General reduced rate (food, books, etc.); since 2026-01-01 also restaurant meals (excluding drinks). Not construction." }
+    ],
+    "validFrom": "2007-01-01",
+    "source": "https://www.gesetze-im-internet.de/ustg_1980/__12.html",
+    "sourceTitle": "§ 12 UStG – Steuersätze (Bundesministerium der Justiz)",
+    "crossCheck": "https://www.bundesfinanzministerium.de/Web/DE/Themen/Steuern/Steuerarten/Umsatzsteuer/umsatzsteuer.html",
+    "upcomingChanges": null,
+    "confidence": "high",
+    "notes": "Invoices usually say 'MwSt.' (Mehrwertsteuer) or 'USt.' (Umsatzsteuer); both are common, and USt. is the legal term. The temporary 16%/5% in the second half of 2020 is history. The automated reader did not find the rate list on the BMF pages; § 12 UStG is the legal basis. The 0% PV rate is only useful as a row-level exception, not as a 'low' line."
+  },
+  {
+    "country": "AT",
+    "taxName": "USt",
+    "taxNameEn": "VAT",
+    "standardRate": 20,
+    "reducedRate": null,
+    "reducedRateScope": "No reduced rate for construction or renovation work; building work is at 20%.",
+    "otherRates": [
+      { "rate": 10, "scope": "General reduced rate (food, residential rent, passenger transport, etc.); not construction." },
+      { "rate": 13, "scope": "Second reduced rate (e.g. culture, plants, domestic flights); not construction." },
+      { "rate": 4.9, "scope": "Selected basic foods (Annex 3 UStG), since 2026-07-01 (BGBl. I Nr. 37/2026)." },
+      { "rate": 0, "scope": "PV modules ≤ 35 kWp: 0% from 2024-01-01, abolished from 2025-04-01 (BSMG 2025, BGBl. I Nr. 7/2025), with transition for contracts signed before 2025-03-07. No longer applicable for new work." }
+    ],
+    "validFrom": "1984-01-01",
+    "source": "https://www.usp.gv.at/steuern-finanzen/umsatzsteuer-ueberblick/steuersaetze-und-steuerbefreiungen-der-umsatzsteuer.html",
+    "sourceTitle": "Unternehmensserviceportal (BMF) – Steuersätze und Steuerbefreiungen der Umsatzsteuer",
+    "crossCheck": "https://www.usp.gv.at/aktuelles/newsliste/neuer_ustsatz.html",
+    "upcomingChanges": null,
+    "confidence": "high",
+    "notes": "Third-party 2026 tables disagree: Tax Foundation (January 2026) lists 10/13, Eurofiscalis lists 4.9/13. Both are incomplete: since 2026-07-01 Austria has 20 / 13 / 10 / 4.9. None of these applies to construction. The exclaves Jungholz and Mittelberg use 19%. The usp.gv.at rate page itself was not read by the automated reader (only linked from the BMF page); the 4.9% and PV dates come from usp.gv.at, BMF and WKO news pages."
+  },
+  {
+    "country": "IT",
+    "taxName": "IVA",
+    "taxNameEn": "VAT",
+    "standardRate": 22,
+    "reducedRate": 10,
+    "reducedRateScope": "Building recovery work on residential buildings: ordinary and extraordinary maintenance, restoration, conservation and renovation (DPR 633/1972, Table A, part III, no. 127-quaterdecies; for maintenance art. 7(1)(b) L. 488/1999). For 'significant goods' (beni significativi: boilers, windows, sanitary fittings, etc., DM 29-12-1999) the 10% applies only up to the value of the labour; the excess is at 22%. Also 10% for contracts to build non-luxury homes that are not the buyer's first home.",
+    "otherRates": [
+      { "rate": 4, "scope": "Contracts (appalti) to build a non-luxury 'prima casa' (main home) for a buyer who meets the first-home conditions; also purchase of a first home from a company." },
+      { "rate": 5, "scope": "Reduced rate for some social and health services; not construction." }
+    ],
+    "validFrom": "2013-10-01",
+    "source": "https://www.agenziaentrate.gov.it/portale/agevolazioni-iva-strutturazioni-edilizie-2025",
+    "sourceTitle": "Agenzia delle Entrate – L'agevolazione IVA (ristrutturazioni edilizie)",
+    "crossCheck": "https://www.agenziaentrate.gov.it/portale/web/guest/aree-tematiche/casa/agevolazioni/agevolazioni-per-acquisto-della-prima-casa",
+    "upcomingChanges": "The new VAT Consolidated Act (Testo unico IVA, D.Lgs. 10/2026) applies from 2027-01-01. It renumbers the legal references and rate tables; commentators report no substantive change to the 4/5/10/22 rates. Legal references on invoices and in software change from 2027.",
+    "confidence": "high",
+    "notes": "The Agenzia page read confirms that a reduced rate applies to building recovery work but puts the 10% figure on sub-pages that were not read; 10% is confirmed by AdE ruling no. 150/2026 (as reported) and many secondary sources. The 'beni significativi' rule means the effective rate on a row can be a mix of 10% and 22%; an estimate with one 'low' line will approximate this."
+  },
+  {
+    "country": "ES",
+    "taxName": "IVA",
+    "taxNameEn": "VAT",
+    "standardRate": 21,
+    "reducedRate": 10,
+    "reducedRateScope": "Renovation and repair work on dwellings (art. 91.Uno.2.10º LIVA) when: (a) the customer is an individual using the dwelling privately, or a community of owners; (b) construction or rehabilitation was completed at least 2 years before the work starts; (c) materials supplied by the contractor do not exceed 40% of the taxable base. Also 10% for construction or rehabilitation of buildings mainly (≥50% of floor area) for housing, contracted directly between developer (promotor) and contractor.",
+    "otherRates": [
+      { "rate": 10, "scope": "Construction or rehabilitation of buildings mainly used as dwellings, under a direct contract between developer and contractor (art. 91.Uno.3.1º); also fitted kitchen/bath cabinets and built-in wardrobes under such contracts." },
+      { "rate": 4, "scope": "Supply of special-regime or publicly promoted social housing (VPO) by the developer, and related leases with an option to buy." }
+    ],
+    "validFrom": "2012-09-01",
+    "source": "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/IVA_reperc/Tipos_IVA_2026_26_02_2026.pdf",
+    "sourceTitle": "Agencia Tributaria – Tipos impositivos en el IVA 2026 (26-02-2026)",
+    "crossCheck": "https://sede.agenciatributaria.gob.es/Sede/iva/iva-operaciones-inmobiliarias/preguntas-frecuentes-sobre-obras-reparaciones-inmuebles.html",
+    "upcomingChanges": "None found for IVA rates in 2027. The AEAT 2026 news page (updated 26-11-2026) lists RDL 43/2026 (new small-business regime REDA from 2027-01-01) and RDL 29/2026 of 6 October 2026 on housing, which was not checked and could touch housing VAT.",
+    "confidence": "high",
+    "notes": "Conditions quoted from the AEAT 2026 rate table. One search summary claimed that AEAT extends the 10% to rented dwellings from 2026-12-01; this was NOT found on the AEAT 2026 news page and is treated as unverified (possibly linked to RDL 29/2026, not checked). Canary Islands (IGIC, general rate 7%), Ceuta and Melilla (IPSI) are outside Spanish IVA; a country default 'ES' covers mainland Spain and the Balearic Islands only."
+  },
+  {
+    "country": "PT",
+    "taxName": "IVA",
+    "taxNameEn": "VAT",
+    "standardRate": 23,
+    "reducedRate": 6,
+    "reducedRateScope": "Mainland Portugal. (1) Improvement, remodelling, renovation, restoration, repair or maintenance contracts (empreitadas) on residential property (CIVA List I, item 2.27); incorporated materials are at 6% only if they do not exceed 20% of the total value, otherwise the materials are at 23%. (2) Since 2026-07-01, construction and rehabilitation contracts for housing (item 2.42/2.42.1, DL 97/2026) for urban operations started between 2025-09-25 and 2029-12-31, within a moderate-price cap (EUR 660,982 in 2026) or rent ≤ EUR 2,300/month; reverse charge applies between registered contractors. (3) Urban rehabilitation works in designated areas (ARU, item 2.23).",
+    "otherRates": [
+      { "rate": 13, "scope": "Intermediate rate (mainland), e.g. restaurant services; not construction." },
+      { "rate": 6, "scope": "Housing construction/rehabilitation under DL 97/2026 (item 2.42.1), see scope." },
+      { "rate": 6, "scope": "Urban rehabilitation contracts in an ARU (item 2.23), clarified by Lei 48/2026 of 17 August 2026." }
+    ],
+    "validFrom": "2011-01-01",
+    "source": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/decreto-lei-97-2026.pdf",
+    "sourceTitle": "Portal das Finanças – Decreto-Lei n.º 97/2026, de 20 de maio",
+    "crossCheck": "https://www.cuatrecasas.com/pt/latam/art/iva-6-habitacao-at-clarifica-verba-2-42-1-e-inversao-sujeito-passivo-1",
+    "upcomingChanges": "The OE2027 budget proposal includes housing measures with the 6% construction VAT; an extension of 6% to contracts for buildings sold to investors was expected but is not confirmed. Item 2.42 ends on 2032-12-31 (invoices after that date at 23%).",
+    "confidence": "medium",
+    "notes": "Standard 23% and the 6% renovation rate (item 2.27, long-standing) are certain. The DL 97/2026 details come from a law-firm summary (Cuatrecasas) of AT circulars 25116/2026 and 25117/2026; the decree PDF and the CIVA List I page could not be read by the automated reader (compressed PDF / HTTP 404). Regional rates are NOT verified in this research: Madeira 22/12/5 and Azores 16/9/4 (from prior knowledge). If the app has one PT default, it should be mainland (23/6); consider PT-20 (Azores) and PT-30 (Madeira) as separate entries. 6% is the right 'low' default; items 2.27/2.42/2.23 all use 6%, but whether a given job qualifies depends heavily on conditions."
+  },
+  {
+    "country": "IE",
+    "taxName": "VAT",
+    "taxNameEn": "VAT",
+    "standardRate": 23,
+    "reducedRate": 13.5,
+    "reducedRateScope": "Construction services generally: construction, extension, alteration, repair, demolition and related trades (plumbing, roofing, painting, etc.) on all buildings, residential and non-residential. Goods supplied with the service follow the 'two-thirds rule' (if goods exceed two-thirds of the price, the whole supply is at the goods rate, usually 23%).",
+    "otherRates": [
+      { "rate": 9, "scope": "Construction and sale of qualifying apartments (second reduced rate), sale from 2025-10-08 and construction services from 2025-11-26, until 2030-12-31." },
+      { "rate": 9, "scope": "Restaurant/catering food, hot takeaway food and hairdressing, from 2026-07-01; not construction." },
+      { "rate": 4.8, "scope": "Livestock; not construction." },
+      { "rate": 0, "scope": "Certain food, children's clothing, etc.; not construction." }
+    ],
+    "validFrom": "2021-03-01",
+    "source": "https://www.revenue.ie/en/vat/vat-on-property-and-construction/construction-fixtures-fittings-solar-panels/construction-services.aspx",
+    "sourceTitle": "Revenue – Construction services (VAT)",
+    "crossCheck": "https://www.revenue.ie/en/vat/vat-rates/search-vat-rates/current-vat-rates.aspx",
+    "upcomingChanges": "The 9% apartment rate is scheduled to end on 2030-12-31. Nothing announced for 2027 for general construction.",
+    "confidence": "high",
+    "notes": "Revenue: 'Generally, the reduced rate of Value-Added Tax (VAT) applies to construction services.' Revenue's current-rates table (effective 2026-01-01): 23 / 13.5 / 9 / 4.8 / 4.5 (flat-rate farmer). The Irish name is 'CBL' (cáin bhreisluacha) but invoices use 'VAT'. Sources disagree on the apartment rate's start date: RSM says 2026-07-01, the Minister's budget speech, Taylor Wessing and KPMG say Budget night 2025-10-08 (extended to sites and construction from 2025-11-26). Revenue's page (dated 10-08-2026) confirms the construction date of 2025-11-26, so RSM is treated as wrong. 23% has been the standard rate since 2021-03-01 after a temporary 21% (Sept 2020 – Feb 2021)."
+  },
+  {
+    "country": "MT",
+    "taxName": "VAT",
+    "taxNameEn": "VAT",
+    "standardRate": 18,
+    "reducedRate": null,
+    "reducedRateScope": "No reduced rate for construction, renovation or repair of buildings; building work is at 18%.",
+    "otherRates": [
+      { "rate": 5, "scope": "Minor repairs of bicycles, shoes and leather goods, clothing and household linen only (Eighth Schedule item 8), not buildings; also electricity, printed matter, domestic care." },
+      { "rate": 7, "scope": "Licensed accommodation and use of sporting facilities." },
+      { "rate": 12, "scope": "Custody of securities, credit management, short-term pleasure-boat hire, certain body-care services." }
+    ],
+    "validFrom": "2004-01-01",
+    "source": "https://legislation.mt/eli/cap/406/eng",
+    "sourceTitle": "Value Added Tax Act, Cap. 406, Eighth Schedule (point in time 01-10-2026)",
+    "crossCheck": null,
+    "upcomingChanges": null,
+    "confidence": "high",
+    "notes": "Checked against the full text of the Eighth Schedule (amended up to Act III of 2026): it lists every 5/7/12% item and none concerns construction or dwellings. The Maltese name is 'Taxxa fuq il-Valur Miżjud' (TVM), but invoices normally say 'VAT'. The tax authority site (mtca.gov.mt, Commissioner for Tax and Customs) blocked the automated reader. Some third-party guides list 'repairs' under 5% without saying that it means only bicycles, shoes and clothing; that wording is misleading for construction."
+  },
+  {
+    "country": "CY",
+    "taxName": "ΦΠΑ",
+    "taxNameEn": "VAT",
+    "standardRate": 19,
+    "reducedRate": 5,
+    "reducedRateScope": "Renovation and repair of private dwellings (Fifth Schedule, Table B), including work to improve energy performance or structural adequacy. The dwelling must be 'old': at least 3 years since first occupation, and from 2026-09-01 also at least 18 months of first use (running concurrently with the 3 years). Materials-limit rules were not confirmed in this research.",
+    "otherRates": [
+      { "rate": 5, "scope": "Supply or construction of a new dwelling as the buyer's primary residence (Table C), subject to size, value and buyer-status conditions." },
+      { "rate": 5, "scope": "Construction and renovation of public or private educational buildings (Decree 364/2025, December 2025)." },
+      { "rate": 9, "scope": "Reduced rate, e.g. restaurant services and accommodation; not construction." },
+      { "rate": 3, "scope": "Super-reduced rate (e.g. books, some medicines); not construction." },
+      { "rate": 0, "scope": "Zero rate for certain essential goods (extended); not construction." }
+    ],
+    "validFrom": "2014-01-13",
+    "source": "https://kpmg.com/cy/en/home/insights/2026/03/indirect-tax-update.html",
+    "sourceTitle": "KPMG Cyprus – Amendments to Schedules 5 and 8 of the VAT Law (Decrees 102/2026 and 103/2026)",
+    "crossCheck": "https://www.grantthornton.com.cy/insights/vat-updates/New-rules-on-supply-of-buildings-and-renovation-services/",
+    "upcomingChanges": "None found for 2027. Further Tax Department guidance on the 2026-09-01 rules is expected.",
+    "confidence": "medium",
+    "notes": "No official Cyprus Tax Department page was read; the renovation conditions come from KPMG and Grant Thornton (they agree), with Deloitte as a further cross-check. The 19/9/5/3 rates come from the EU Your Europe table (checked 13-07-2026). Decrees 102/2026 (Fifth Schedule) and 103/2026 (Eighth Schedule) were published on 2026-02-27 and apply from 2026-09-01. Since 2026-09-01 the sale of new buildings is subject to VAT only before 'first occupation' (the old five-year rule ended). Local abbreviation is ΦΠΑ (Φόρος Προστιθέμενης Αξίας); Latin-script invoices use 'VAT'."
+  },
+  {
+    "country": "GR",
+    "taxName": "ΦΠΑ",
+    "taxNameEn": "VAT",
+    "standardRate": 24,
+    "reducedRate": null,
+    "reducedRateScope": "No reduced rate for construction or renovation of buildings; building work, additions, extensions, alterations and repairs are taxable at 24% (17% on qualifying islands).",
+    "otherRates": [
+      { "rate": 13, "scope": "Reduced rate (food, catering, hotels, transport, etc.); not construction." },
+      { "rate": 6, "scope": "Super-reduced rate (medicines, books, electricity, natural gas, etc.); not construction." },
+      { "rate": 4, "scope": "Specific cases, including works removing architectural obstacles for disabled persons (per Ministry of Finance)." },
+      { "rate": 17, "scope": "Island rates: 30% lower (17 / 9 / 4) on Leros, Lesvos, Kos, Samos, Chios and, from 2026-01-01, small islands (≤ 20,000 inhabitants) of the North Aegean, Dodecanese and Samothrace." }
+    ],
+    "validFrom": "2016-06-01",
+    "source": "https://minfin.gov.gr/en/tax-policy/tax-guide/value-added-tax-vat/",
+    "sourceTitle": "Hellenic Ministry of National Economy and Finance – Value Added Tax (VAT)",
+    "crossCheck": "https://kpmg.com/us/en/taxnewsflash/news/2025/11/tnf-greece-vat-suspension-on-real-estate-extended-to-december-31-2026.html",
+    "upcomingChanges": "VAT suspension on the sale of new buildings (developer may opt for transfer tax instead): the Ministry page says 'until 31.12.2027'; KPMG (Nov 2025, Law 5246/2025) and other sources say 31.12.2026. The Ministry page is trusted, but the extending law number was not found.",
+    "confidence": "high",
+    "notes": "The Ministry page lists no reduced rate for construction work; the full Annex III list was not on the page, so a niche case cannot be fully ruled out. Island rates (17/9/4) may matter for projects on those islands; a GR default should use mainland 24%. Local abbreviation ΦΠΑ (Φόρος Προστιθέμενης Αξίας); EU VAT numbers use the prefix 'EL', not 'GR'."
+  }
+]

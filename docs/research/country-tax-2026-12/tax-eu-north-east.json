@@ -1,0 +1,268 @@
+[
+  {
+    "country": "DK",
+    "taxName": "moms",
+    "taxNameEn": "VAT",
+    "standardRate": 25,
+    "reducedRate": null,
+    "reducedRateScope": "Denmark has no reduced VAT rate; construction and renovation work is always 25%.",
+    "otherRates": [
+      { "rate": 0, "scope": "Newspapers (zero rate with input deduction); exports/intra-EU supplies" }
+    ],
+    "validFrom": "1992-01-01",
+    "source": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "sourceTitle": "Your Europe (European Commission) - VAT rules and rates, country table (DK: 25%, no reduced rates)",
+    "crossCheck": "https://lookuptax.com/tax-changes/denmark/lov-1001-2026-zero-vat-books",
+    "upcomingChanges": "Books and e-books zero-rated (0%) from 2027-07-01 under Lov nr. 1001 of 17 November 2026 (bill L 36 B, passed 12 Nov 2026). Only seen on third-party sites; primary text at retsinformation.dk/eli/lta/2026/1001 not fetched. Not relevant for construction.",
+    "confidence": "high",
+    "notes": "skat.dk pages fetched (skat.dk/erhverv/moms, skat.dk/en-us/businesses/vat) loaded but showed no rate text, so the official confirmation is the EC Your Europe table. 25% standard and the absence of any reduced rate are long-standing and uncontested. validFrom = date the 25% rate started (1992), from memory, not re-verified."
+  },
+  {
+    "country": "SE",
+    "taxName": "moms",
+    "taxNameEn": "VAT",
+    "standardRate": 25,
+    "reducedRate": null,
+    "reducedRateScope": "No reduced rate for construction, building or renovation work; construction services (and construction drawings) are 25%. The 12% 'repair' rate only covers repair of bicycles, shoes, leather goods, clothing and household linen.",
+    "otherRates": [
+      { "rate": 12, "scope": "Restaurant and catering services, hotel accommodation, campsite pitches, small-item repairs (bicycles, shoes, clothing), sale of art" },
+      { "rate": 6, "scope": "Food and bottled water (temporarily, from 2026-04-01, previously 12%); books, periodicals, passenger transport, culture and sports admission" }
+    ],
+    "validFrom": "1990-07-01",
+    "source": "https://www.skatteverket.se/servicelankar/otherlanguages/inenglish/businessesandemployers/declaringtaxesbusinesses/vat/vatratesongoodsandservices.4.676f4884175c97df419255d.html",
+    "sourceTitle": "Skatteverket - VAT rates and VAT exemption",
+    "crossCheck": "https://www.riksdagen.se/en/news/articles/2026/feb/25/temporarily-reduced-vat-on-food_cmsd274f5ec-c794-4c1f-8eaf-7811a27dfcb5en/",
+    "upcomingChanges": "The temporary 6% rate on food runs until 2027-12-31 (Riksdag decision 25 Feb 2026, SFS 2026:118/119); food would return to 12% from 2028-01-01 unless extended. Skatteverket's page shows 6% from 1 April 2026 without stating the end date. No change to 25%.",
+    "confidence": "high",
+    "notes": "One third-party site (marosavat) gave 1 July 2026 as the food-cut start date; the Riksdag and Skatteverket say 1 April 2026, trust those. Sweden has a ROT tax deduction for household renovation labour, but that is an income-tax credit for the customer, not a reduced VAT rate. validFrom (25% since 1990) is from memory, not re-verified."
+  },
+  {
+    "country": "FI",
+    "taxName": "ALV",
+    "taxNameEn": "VAT",
+    "standardRate": 25.5,
+    "reducedRate": null,
+    "reducedRateScope": "No reduced rate for construction; vero.fi lists construction services and building supplies under the general 25.5% rate.",
+    "otherRates": [
+      { "rate": 13.5, "scope": "Food, restaurant and catering, books, medicines, accommodation, passenger transport, sports and culture admission, public broadcasting (from 2026-01-01, was 14%)" },
+      { "rate": 10, "scope": "Newspapers and magazines" }
+    ],
+    "validFrom": "2024-09-01",
+    "source": "https://vero.fi/en/businesses-and-corporations/taxes-and-charges/vat/rates-of-vat/",
+    "sourceTitle": "Finnish Tax Administration (Vero) - Rates of VAT (updated 2026-01-01)",
+    "crossCheck": "https://vero.fi/en/About-us/newsroom/news/uutiset/2025/what-will-change-in-taxation-in-2026/",
+    "upcomingChanges": null,
+    "confidence": "high",
+    "notes": "Standard rate 24% to 25.5% on 2024-09-01. Reduced 14% to 13.5% on 2026-01-01 (Act 1358/2025). Some third-party tables still list 24% or 14%; they are outdated. Swedish name: moms (mervärdesskatt); Finnish: arvonlisävero (ALV)."
+  },
+  {
+    "country": "EE",
+    "taxName": "KM",
+    "taxNameEn": "VAT",
+    "standardRate": 24,
+    "reducedRate": null,
+    "reducedRateScope": "No reduced rate for construction or renovation work in Estonia; it is taxed at the standard rate.",
+    "otherRates": [
+      { "rate": 13, "scope": "Accommodation services (from 2025-01-01, was 9%)" },
+      { "rate": 9, "scope": "Books, medicines and medical devices, press publications (press 5% to 9% on 2025-01-01)" },
+      { "rate": 0, "scope": "Exports, intra-EU supplies" }
+    ],
+    "validFrom": "2025-07-01",
+    "source": "https://emta.ee/en/business-client/taxes-and-payment/value-added-tax/vat-rates-and-supply-exempt-tax",
+    "sourceTitle": "Estonian Tax and Customs Board (EMTA) - VAT rates and supply exempt from tax (updated 2025-11-05)",
+    "crossCheck": "https://www.ey.com/en_gl/technical/tax-alerts/estonia-abolishes-temporary-defense-tax-increases-several-tax-rates",
+    "upcomingChanges": null,
+    "confidence": "high",
+    "notes": "Local name käibemaks; 'KM' is the usual abbreviation on invoices (e.g. 'KM 24%'). 22% to 24% on 2025-07-01. It was first announced as temporary (to 2028), then made permanent when the security tax was dropped (EY, July 2025). EMTA confirms 24/13/9/0. The coverage of the 13% and 9% rates comes from KPMG/EY 2026 tax cards; the EMTA subpages were not opened. No construction rate was found in any source."
+  },
+  {
+    "country": "LV",
+    "taxName": "PVN",
+    "taxNameEn": "VAT",
+    "standardRate": 21,
+    "reducedRate": null,
+    "reducedRateScope": "No reduced rate for construction; construction services are 21% (domestic reverse charge between VAT-registered businesses).",
+    "otherRates": [
+      { "rate": 12, "scope": "Medicines, baby food, domestic passenger transport, tourist accommodation, firewood and heat for households, local fresh fruit/berries/vegetables, and (pilot 2026-07-01 to 2027-06-30) bread, fresh milk, fresh poultry, fresh eggs" },
+      { "rate": 5, "scope": "Books and press (from 2026-01-01 only in Latvian/Latgalian/Livonian and official EU languages)" }
+    ],
+    "validFrom": "2012-07-01",
+    "source": "https://www.vid.gov.lv/lv/pievienotas-vertibas-nodokla-likmes",
+    "sourceTitle": "Valsts ieņēmumu dienests (VID) - Pievienotās vērtības nodokļa likmes",
+    "crossCheck": "https://kpmg.com/us/en/taxnewsflash/news/2026/02/latvia-tax-measures-2026-budget.html",
+    "upcomingChanges": "The 12% food pilot (bread, milk, poultry, eggs) ends 2027-06-30; continuation will be decided after a 2027 evaluation. No change to 21% announced.",
+    "confidence": "high",
+    "notes": "Local name pievienotās vērtības nodoklis. The 21% figure came from a summary of the VID page (the reduced-rate tables were read verbatim); it is undisputed. Reverse charge for construction is on the VID English VAT page."
+  },
+  {
+    "country": "LT",
+    "taxName": "PVM",
+    "taxNameEn": "VAT",
+    "standardRate": 21,
+    "reducedRate": null,
+    "reducedRateScope": "No reduced rate for construction or renovation; construction works are 21% (domestic reverse charge between VAT payers).",
+    "otherRates": [
+      { "rate": 12, "scope": "From 2026-01-01: accommodation, regular passenger transport, cultural event admission (replaces the old 9% rate)" },
+      { "rate": 5, "scope": "Reimbursed/prescription medicines, aids for the disabled, books (from 2026-01-01, was 9%), newspapers and periodicals" }
+    ],
+    "validFrom": "2009-09-01",
+    "source": "https://www.vmi.lt/evmi/en/pridetines-vertes-mokestis",
+    "sourceTitle": "State Tax Inspectorate (VMI) - Value added tax (page returned HTTP 403 to the fetch, not read)",
+    "crossCheck": "https://www.fiscal-requirements.com/news/4772-lithuanias-2026-budget-raises-reduced-vat-to-12-and-reforms-multiple-sector-rates-from-january-1-2026",
+    "upcomingChanges": "Bill XVP-1853 (registered 2026-09-17) would restore 9% for residential heating and hot water from 2027-01-01; as of the last check it was at registration stage, not law. No change to 21%.",
+    "confidence": "medium",
+    "notes": "The official VMI page could not be read (403). The 2026 changes come from consistent third-party sources (KPMG, Sovos, fiscal-requirements, lookuptax): 9% abolished, 12% introduced, residential heating moved to 21%. The 21% standard rate and the absence of a construction rate are high confidence; the exact coverage of 12% and 5% is medium. Local name pridėtinės vertės mokestis."
+  },
+  {
+    "country": "PL",
+    "taxName": "VAT",
+    "taxNameEn": "VAT",
+    "standardRate": 23,
+    "reducedRate": 8,
+    "reducedRateScope": "Supply, construction, renovation, modernisation, thermo-modernisation or reconstruction of buildings in the 'social housing programme' (budownictwo objęte społecznym programem mieszkaniowym): residential buildings, flats up to 150 m², single-family houses up to 300 m², care homes. Above the limit, 8% applies pro rata to the qualifying area and 23% to the rest. Commercial premises are excluded.",
+    "otherRates": [
+      { "rate": 5, "scope": "Basic foods, books, some periodicals" },
+      { "rate": 8, "scope": "Also: some foods, passenger transport, accommodation, catering, medicines" }
+    ],
+    "validFrom": "2011-01-01",
+    "source": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20040540535",
+    "sourceTitle": "Ustawa o podatku od towarów i usług (VAT Act), art. 41 ust. 12-12c and art. 146ef - statute citation; text not fetched here",
+    "crossCheck": "https://ksiegowosc.infor.pl/podatki/vat/stawki-vat/766347,Kiedy-mozna-zastosowac-stawke-8-do-uslug-budowlanych.html",
+    "upcomingChanges": "No change to 23%/8% found for 2027. A law moving some non-alcoholic drinks (juice ≥20%, beer/wine substitutes) from 5%/8% to 23% from 2027-01-01 passed the Sejm and Senate; President's signature unconfirmed. A temporary 8% rate on motor fuels applied for parts of 2026 (not construction).",
+    "confidence": "high",
+    "notes": "23% and 8% are formally 'temporary' rates (art. 146ef, in place of 22%/7%) that keep being extended; they are in force. podatki.gov.pl only redirected and was not read. The 8% conditions were read from infor.pl (an older 2017 article, but the rule is unchanged). Polish invoices show 'VAT'; local name podatek od towarów i usług (PTU)."
+  },
+  {
+    "country": "CZ",
+    "taxName": "DPH",
+    "taxNameEn": "VAT",
+    "standardRate": 21,
+    "reducedRate": 12,
+    "reducedRateScope": "Construction and assembly work on completed housing (repairs, renovation, technical improvement of buildings for housing, § 48 ZDPH), and new construction of 'social housing' (§ 49: family house up to 350 m², flat up to 120 m²). Other new construction is 21%. From 2025-07-01, a family/apartment house counts as housing only if registered as such in RÚIAN.",
+    "otherRates": [
+      { "rate": 12, "scope": "Also: food, accommodation, medicines, books, water and sewerage, etc. (single reduced rate since 2024-01-01)" }
+    ],
+    "validFrom": "2024-01-01",
+    "source": "https://financnisprava.gov.cz/assets/cs/prilohy/d-seznam-dani/120126__Informace_k_uplatnovani_DPH_u_nemovitych_veci_od_010.pdf",
+    "sourceTitle": "Generální finanční ředitelství - Informace k uplatňování DPH u nemovitých věcí (GFŘ guidance on VAT on real estate)",
+    "crossCheck": "https://money.cz/dane/sazby-dane-z-pridane-hodnoty-u-stavebnich-praci",
+    "upcomingChanges": "From 2027-01-01 non-alcoholic drinks served in catering go to 12% (attributed to Act 180/2026 Sb. by finance.cz; single source). A May 2026 amendment proposal (Jurečka) for a new 5% rate on housing renovation and social housing from 2027 was NOT found in any enacted law. Treat 12% as still valid for 2027.",
+    "confidence": "high",
+    "notes": "The 2024 reform merged 10% and 15% into 12%; the housing construction rate went from 15% to 12%. Caution: 12% for new construction applies only to social housing within the area limits (most ordinary family houses ≤350 m² qualify). Unfinished buildings must result in social housing. VAT-registered customers in CZ-CPA 41-43 use reverse charge. The GFŘ PDF was seen via search excerpts, not read in full."
+  },
+  {
+    "country": "SK",
+    "taxName": "DPH",
+    "taxNameEn": "VAT",
+    "standardRate": 23,
+    "reducedRate": 5,
+    "reducedRateScope": "NARROW: supply of buildings (incl. plot) for state-supported rental housing under Act 222/2022, when the buyer is the landlord with an operating contract; renovation/reconstruction of such buildings also 5%. Non-residential space excluded. Ordinary housing construction and renovation is 23%.",
+    "otherRates": [
+      { "rate": 19, "scope": "Some foods, restaurant/catering, electricity/heat/gas for households, sports and culture admission (sugary/salty foods moved to 23% from 2026-01-01)" },
+      { "rate": 5, "scope": "Also: basic foods, medicines, books, accommodation" }
+    ],
+    "validFrom": "2025-01-01",
+    "source": "https://www.slovensko.sk/sk/agendy/agenda/_dan-z-pridanej-hodnoty1",
+    "sourceTitle": "Ústredný portál verejnej správy (slovensko.sk) - Daň z pridanej hodnoty",
+    "crossCheck": "https://www.podnikajte.sk/dan-z-pridanej-hodnoty/sadzby-dph-od-1-1-2026",
+    "upcomingChanges": "No rate change found for 2027; 2027 changes are mandatory e-invoicing and VAT guarantees (Act 385/2025).",
+    "confidence": "medium",
+    "notes": "20% to 23% on 2025-01-01 (consolidation package); 10% merged into 5%/19%. 5% is the only construction-related reduced rate, but typical contractors will almost never use it. Consider treating SK as 'no reduced rate' in the UI default, or show the 5% with a warning. Confidence is medium because the 5% scope was confirmed on the government portal (via search excerpt) and podnikajte.sk, not in the statute text."
+  },
+  {
+    "country": "HU",
+    "taxName": "ÁFA",
+    "taxNameEn": "VAT",
+    "standardRate": 27,
+    "reducedRate": 5,
+    "reducedRateScope": "Supply of NEW residential property: flat in a multi-unit building up to 150 m² usable area, or a single-dwelling house up to 300 m². Separately ordered construction or renovation works are 27%. Per jogihirek, a turnkey builder delivering a new house on the owner's plot may still apply 5%; verify per case.",
+    "otherRates": [
+      { "rate": 18, "scope": "Some dairy and bakery products, commercial accommodation" },
+      { "rate": 5, "scope": "Also: many basic foods, medicines, books, district heating, restaurant meals" }
+    ],
+    "validFrom": "2016-01-01",
+    "source": "https://ogykarzat.hu/ckl43/iromany/927.html",
+    "sourceTitle": "Bill T/927 'Egyes adózási tárgyú és más kapcsolódó törvények módosításáról' - record mirrored from Országgyűlés data (adopted 2026-11-24, 134 yes / 50 no / 6 abstain)",
+    "crossCheck": "https://jogihirek.hu/ingatlan/marad-az-5-szazalekos-lakasafa-mit-mond-ma-a-torveny-es-mit-jelent-a-kormany-bejelentese",
+    "upcomingChanges": "Under current law the 5% for new homes ends 2026-12-31 (transitional § 371 keeps it to 2030-12-31 for projects with a building permit final by end-2026). Bill T/927, adopted 2026-11-24, would keep the 5% with NO end date from 2027 (per Adozona 29 Oct and jogihirek 5 Nov 2026, describing the bill as submitted). Promulgation in Magyar Közlöny and the final adopted text were not verified. Mandatory eÁFA from mid-2027.",
+    "confidence": "medium",
+    "notes": "27% has been standard since 2012-01-01 and is undisputed. 5% on new homes has applied since 2016 (in force continuously since 2020 after the 2020-2023 reintroduction). Older third-party sources cite end dates of 2023, 2024, 2026 or 2028; all are superseded. Re-check Magyar Közlöny / NAV before release. The 5% is a developer/home-seller rate rather than a general contractor rate."
+  },
+  {
+    "country": "SI",
+    "taxName": "DDV",
+    "taxNameEn": "VAT",
+    "standardRate": 22,
+    "reducedRate": 9.5,
+    "reducedRateScope": "Construction, renovation and repair of housing that is 'part of social policy' and used for permanent residence: flat up to 120 m², house up to 250 m² usable area. Works must be invoiced directly to the client/investor and classified as construction. Exceptions: kitchens and built-in wardrobes 22% unless built in; sanitary fittings 9.5% when installed; ancillary works with materials over 50% of value 22%.",
+    "otherRates": [
+      { "rate": 9.5, "scope": "Also: food, water supply, medicines, passenger transport, accommodation, restaurant food (not drinks)" },
+      { "rate": 5, "scope": "Books, newspapers, periodicals (since 2020)" }
+    ],
+    "validFrom": "2013-07-01",
+    "source": "https://www.fu.gov.si/fileadmin/Internet/Davki_in_druge_dajatve/Podrocja/Davek_na_dodano_vrednost/Opis/Stopnje_DDV.docx",
+    "sourceTitle": "FURS (Financial Administration) - Stopnje DDV guidance (12th ed., July 2025), sections on housing and renovation - table of contents seen, full text not read",
+    "crossCheck": "https://www.zurnal24.si/pod-streho/gradimo-obnavljamo/za-pipo-in-umivalnik-95-za-kuhinjo-in-vgradno-omaro-pa-22-odstotni-ddv-455379",
+    "upcomingChanges": "Development law ZIURS (adopted 2026-05-11) cuts VAT on selected basic foods from 9.5% to 5% and allows temporary energy rate cuts, but a referendum on the law is scheduled for 2026-12-06. If it is confirmed, the food rate applies from the first day of the second month after entry into force (earliest about February 2027). No change to the 22%/9.5% housing rates.",
+    "confidence": "high",
+    "notes": "The 9.5% housing conditions come from FURS guidance as reported by Žurnal24 (9 Mar 2026) and PwC (reviewed 15 Jul 2026). One third-party site (accounts-os) claims the 5% food rate started 2026-07-01; this conflicts with government news from Nov 2026 and the referendum, so it is wrong. Domestic reverse charge applies to construction between VAT payers."
+  },
+  {
+    "country": "HR",
+    "taxName": "PDV",
+    "taxNameEn": "VAT",
+    "standardRate": 25,
+    "reducedRate": null,
+    "reducedRateScope": "No reduced VAT rate for construction or housing. Housing support exists as subsidies instead (e.g. refund of half the VAT for buyers/builders of a first home under 45, county support for affordable housing), not as a lower invoice rate.",
+    "otherRates": [
+      { "rate": 13, "scope": "Accommodation, catering, water supply, electricity, some foods, concert tickets, etc." },
+      { "rate": 5, "scope": "Bread, milk, some basic foods, books, medicines, baby food; temporarily gas, district heating and firewood until 2027-03-31" },
+      { "rate": 0, "scope": "Limited cases (e.g. exports)" }
+    ],
+    "validFrom": "2012-03-01",
+    "source": "https://porezna-uprava.gov.hr/en/jdppdveng/7313",
+    "sourceTitle": "Porezna uprava (Croatian Tax Administration) - VAT: general rules, rates and exemptions (updated 2026-05-15; rates 0%, 5%, 13%, 25%, Art. 38)",
+    "crossCheck": "https://mfin.gov.hr/UserDocsImages/slike/Vijesti2026/2dio/PDV%20-%20PPT%20predstavljanje%20energenti%20i%205%20posto.pdf",
+    "upcomingChanges": "5% on energy products (gas, heating, firewood) extended to 2027-03-31 (NN 32/2026); afterwards back to 13% unless extended again. No construction change announced.",
+    "confidence": "medium",
+    "notes": "The official page confirms the rate set (25/13/5/0), but the Art. 38 lists were not read in full. The absence of a construction/housing rate rests on: no rate found in any source, the government documents describing housing support via VAT refunds instead, and my prior knowledge. Construction between VAT payers is domestic reverse charge."
+  },
+  {
+    "country": "RO",
+    "taxName": "TVA",
+    "taxNameEn": "VAT",
+    "standardRate": 21,
+    "reducedRate": 11,
+    "reducedRateScope": "NARROW: delivery of housing 'as part of social policy' (incl. the land), and certain social buildings (homes for the elderly and pensioners, children's homes, recovery/rehabilitation centres), under art. 291 Codul fiscal. Ordinary new homes and normal construction/renovation work are 21%.",
+    "otherRates": [
+      { "rate": 11, "scope": "Single reduced rate since 2025-08-01 (replaced 9% and 5%): food, medicines, water, some agricultural inputs, accommodation, restaurants, etc." },
+      { "rate": 9, "scope": "EXPIRED transitional rate for new homes to individuals (≤120 m², ≤600,000 lei excl. VAT) under pre-August-2025 contracts; extended by Law 161/2026 to 2026-09-30 and no longer available since 2026-10-01" }
+    ],
+    "validFrom": "2025-08-01",
+    "source": "https://static.anaf.ro/static/10/Anaf/legislatie/L_161_2026.pdf",
+    "sourceTitle": "ANAF - Legea nr. 161/2026 (extension of the 9% transitional housing rate to 2026-09-30); standard 21% / reduced 11% under Legea 141/2025",
+    "crossCheck": "https://financiarul.ro/economie/tva-de-21-pentru-locuintele-noi-fara-regim-tranzitoriu-diferenta/",
+    "upcomingChanges": "No enacted change for 2027. Pending parliamentary proposals (11% for first homes bought by under-35s; AUR proposal to restore 9% for first homes) are not law. Earlier press suggested the 21% might be temporary 'until 2027', but nothing enacted.",
+    "confidence": "medium",
+    "notes": "19% to 21% and 5%/9% to a single 11% on 2025-08-01 (Law 141/2025). Sources disagree on when the 9% housing transition ended (2026-07-31 vs 2026-09-30); Law 161/2026 (ANAF) says 2026-09-30, trust that. The exact paragraph letter for social-policy housing at 11% (art. 291(2) lit. l per one source) was not checked against the consolidated Tax Code. Treat 11% as a rare social-housing case; most contractor work in RO is 21%."
+  },
+  {
+    "country": "BG",
+    "taxName": "ДДС",
+    "taxNameEn": "VAT",
+    "standardRate": 20,
+    "reducedRate": null,
+    "reducedRateScope": "No reduced VAT rate for construction or housing in Bulgaria (supply of new buildings and construction works are 20%).",
+    "otherRates": [
+      { "rate": 9, "scope": "Hotel accommodation, books and periodicals, baby food and baby hygiene products (restaurant/catering back to 20% since 2025-01-01)" },
+      { "rate": 0, "scope": "Exports, intra-EU supplies, international transport" }
+    ],
+    "validFrom": null,
+    "source": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "sourceTitle": "Your Europe (European Commission) - VAT rules and rates, country table",
+    "crossCheck": "https://taxsummaries.pwc.com/bulgaria/corporate/other-taxes",
+    "upcomingChanges": null,
+    "confidence": "high",
+    "notes": "Local name данък върху добавената стойност (ДДС); Latin transliteration 'DDS'. The NAP (National Revenue Agency) page was not read. 20%/9% is undisputed across PwC (reviewed 2026-08-02) and other sources. Sources disagree on whether hotel accommodation is still 9%: PwC lists only baby products, books and periodicals, while other guides include accommodation. Not relevant to construction. Bulgaria uses the euro since 2026-01-01 (relevant for the currency default). The 20% rate dates from the 1990s; exact start date not verified, so validFrom is null."
+  }
+]

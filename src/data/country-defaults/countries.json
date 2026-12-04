@@ -1,0 +1,487 @@
+{
+  "version": 1,
+  "description": "Currency and tax defaults per country (issue #115). The low rate is the reduced rate that applies to construction work; null when there is none. See docs/country-defaults.md.",
+  "countries": {
+    "AT": {
+      "currency": "EUR",
+      "tax": {
+        "name": "USt.",
+        "nameEn": "VAT",
+        "standard": 20,
+        "reduced": null,
+        "reducedScope": null,
+        "note": null,
+        "validFrom": "1984-01-01",
+        "source": "https://www.usp.gv.at/steuern-finanzen/umsatzsteuer-ueberblick/steuersaetze-und-steuerbefreiungen-der-umsatzsteuer.html",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "BE": {
+      "currency": "EUR",
+      "tax": {
+        "name": "btw",
+        "names": {
+          "nl": "btw",
+          "fr": "TVA",
+          "de": "MwSt."
+        },
+        "nameEn": "VAT",
+        "standard": 21,
+        "reduced": 6,
+        "reducedScope": "Renovation, conversion, repair and maintenance of private dwellings whose first occupation was at least 10 calendar years before the first invoice, provided the dwelling is mainly used as a private dwelling after the work and the work is invoiced directly to the end user. The contractor must state this on the invoice; a separate signed certificate has not been needed since 2022. Since July 2025 fossil-fuel heating (gas, oil, coal) is at 21% even in older dwellings.",
+        "note": "Only for dwellings at least 10 years old, invoiced to the end user. Fossil-fuel heating is at 21%.",
+        "validFrom": "1996-01-01",
+        "source": "https://fin.belgium.be/nl/particulieren/woning/bouwen-verbouwen/verbouwen/verbouwen-btw-tarief",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "BG": {
+      "currency": "EUR",
+      "tax": {
+        "name": "ДДС",
+        "nameEn": "VAT",
+        "standard": 20,
+        "reduced": null,
+        "reducedScope": null,
+        "note": null,
+        "validFrom": null,
+        "source": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "CY": {
+      "currency": "EUR",
+      "tax": {
+        "name": "ΦΠΑ",
+        "nameEn": "VAT",
+        "standard": 19,
+        "reduced": 5,
+        "reducedScope": "Renovation and repair of private dwellings (Fifth Schedule, Table B), including work to improve energy performance or structural adequacy. The dwelling must be 'old': at least 3 years since first occupation, and from 2026-09-01 also at least 18 months of first use (running concurrently with the 3 years). Materials-limit rules were not confirmed in this research.",
+        "note": "The scope of the materials in the 5% rate was not confirmed.",
+        "validFrom": "2014-01-13",
+        "source": "https://kpmg.com/cy/en/home/insights/2026/03/indirect-tax-update.html",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "CZ": {
+      "currency": "CZK",
+      "tax": {
+        "name": "DPH",
+        "nameEn": "VAT",
+        "standard": 21,
+        "reduced": 12,
+        "reducedScope": "Construction and assembly work on completed housing (repairs, renovation, technical improvement of buildings for housing, § 48 ZDPH), and new construction of 'social housing' (§ 49: family house up to 350 m², flat up to 120 m²). Other new construction is 21%. From 2025-07-01, a family/apartment house counts as housing only if registered as such in RÚIAN.",
+        "note": "New construction is at 12% only for social housing within the area limits.",
+        "validFrom": "2024-01-01",
+        "source": "https://financnisprava.gov.cz/assets/cs/prilohy/d-seznam-dani/120126__Informace_k_uplatnovani_DPH_u_nemovitych_veci_od_010.pdf",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "DE": {
+      "currency": "EUR",
+      "tax": {
+        "name": "USt.",
+        "nameEn": "VAT",
+        "standard": 19,
+        "reduced": null,
+        "reducedScope": null,
+        "note": null,
+        "validFrom": "2007-01-01",
+        "source": "https://www.gesetze-im-internet.de/ustg_1980/__12.html",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "DK": {
+      "currency": "DKK",
+      "tax": {
+        "name": "moms",
+        "nameEn": "VAT",
+        "standard": 25,
+        "reduced": null,
+        "reducedScope": null,
+        "note": null,
+        "validFrom": null,
+        "source": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "EE": {
+      "currency": "EUR",
+      "tax": {
+        "name": "KM",
+        "nameEn": "VAT",
+        "standard": 24,
+        "reduced": null,
+        "reducedScope": null,
+        "note": null,
+        "validFrom": "2025-07-01",
+        "source": "https://emta.ee/en/business-client/taxes-and-payment/value-added-tax/vat-rates-and-supply-exempt-tax",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "ES": {
+      "currency": "EUR",
+      "tax": {
+        "name": "IVA",
+        "nameEn": "VAT",
+        "standard": 21,
+        "reduced": 10,
+        "reducedScope": "Renovation and repair work on dwellings (art. 91.Uno.2.10º LIVA) when: (a) the customer is an individual using the dwelling privately, or a community of owners; (b) construction or rehabilitation was completed at least 2 years before the work starts; (c) materials supplied by the contractor do not exceed 40% of the taxable base. Also 10% for construction or rehabilitation of buildings mainly (≥50% of floor area) for housing, contracted directly between developer (promotor) and contractor.",
+        "note": "Mainland Spain and the Balearic Islands; the Canary Islands, Ceuta and Melilla have no VAT.",
+        "validFrom": "2012-09-01",
+        "source": "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/IVA_reperc/Tipos_IVA_2026_26_02_2026.pdf",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "FI": {
+      "currency": "EUR",
+      "tax": {
+        "name": "ALV",
+        "names": {
+          "fi": "ALV",
+          "sv": "moms"
+        },
+        "nameEn": "VAT",
+        "standard": 25.5,
+        "reduced": null,
+        "reducedScope": null,
+        "note": null,
+        "validFrom": "2024-09-01",
+        "source": "https://vero.fi/en/businesses-and-corporations/taxes-and-charges/vat/rates-of-vat/",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "FR": {
+      "currency": "EUR",
+      "tax": {
+        "name": "TVA",
+        "nameEn": "VAT",
+        "standard": 20,
+        "reduced": 10,
+        "reducedScope": "Improvement, conversion, fitting-out and maintenance work on residential premises completed more than 2 years before the work starts. Excludes work that amounts to new construction (e.g. adds more than 10% floor area or renews most of the structure). Since 2025 the client certifies the conditions with a statement on the quote or invoice instead of a separate certificate.",
+        "note": "Energy-saving renovation is at 5.5%: change the low rate by hand for such a job.",
+        "validFrom": "2014-01-01",
+        "source": "https://www.economie.gouv.fr/particuliers/tva-taux-reduits-travaux",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "GR": {
+      "currency": "EUR",
+      "tax": {
+        "name": "ΦΠΑ",
+        "nameEn": "VAT",
+        "standard": 24,
+        "reduced": null,
+        "reducedScope": null,
+        "note": "Some islands have lower rates (17% standard).",
+        "validFrom": "2016-06-01",
+        "source": "https://minfin.gov.gr/en/tax-policy/tax-guide/value-added-tax-vat/",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "HR": {
+      "currency": "EUR",
+      "tax": {
+        "name": "PDV",
+        "nameEn": "VAT",
+        "standard": 25,
+        "reduced": null,
+        "reducedScope": null,
+        "note": null,
+        "validFrom": "2012-03-01",
+        "source": "https://porezna-uprava.gov.hr/en/jdppdveng/7313",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "HU": {
+      "currency": "HUF",
+      "tax": {
+        "name": "ÁFA",
+        "nameEn": "VAT",
+        "standard": 27,
+        "reduced": 5,
+        "reducedScope": "Supply of NEW residential property: flat in a multi-unit building up to 150 m² usable area, or a single-dwelling house up to 300 m². Separately ordered construction or renovation works are 27%. Per jogihirek, a turnkey builder delivering a new house on the owner's plot may still apply 5%; verify per case.",
+        "note": "Sale of new homes, not separately ordered construction work. The 5% runs to 2026-12-31 unless the extension (bill T/927) is promulgated: check before use in 2027.",
+        "validFrom": "2016-01-01",
+        "source": "https://ogykarzat.hu/ckl43/iromany/927.html",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "IE": {
+      "currency": "EUR",
+      "tax": {
+        "name": "VAT",
+        "nameEn": "VAT",
+        "standard": 23,
+        "reduced": 13.5,
+        "reducedScope": "Construction services generally: construction, extension, alteration, repair, demolition and related trades (plumbing, roofing, painting, etc.) on all buildings, residential and non-residential. Goods supplied with the service follow the 'two-thirds rule' (if goods exceed two-thirds of the price, the whole supply is at the goods rate, usually 23%).",
+        "note": "If goods exceed two-thirds of the price, the whole supply is at 23%.",
+        "validFrom": "2021-03-01",
+        "source": "https://www.revenue.ie/en/vat/vat-on-property-and-construction/construction-fixtures-fittings-solar-panels/construction-services.aspx",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "IT": {
+      "currency": "EUR",
+      "tax": {
+        "name": "IVA",
+        "nameEn": "VAT",
+        "standard": 22,
+        "reduced": 10,
+        "reducedScope": "Building recovery work on residential buildings: ordinary and extraordinary maintenance, restoration, conservation and renovation (DPR 633/1972, Table A, part III, no. 127-quaterdecies; for maintenance art. 7(1)(b) L. 488/1999). For 'significant goods' (beni significativi: boilers, windows, sanitary fittings, etc., DM 29-12-1999) the 10% applies only up to the value of the labour; the excess is at 22%. Also 10% for contracts to build non-luxury homes that are not the buyer's first home.",
+        "note": "For significant goods (boilers, windows, sanitary fittings) 10% only up to the value of the labour.",
+        "validFrom": "2013-10-01",
+        "source": "https://www.agenziaentrate.gov.it/portale/agevolazioni-iva-strutturazioni-edilizie-2025",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "LT": {
+      "currency": "EUR",
+      "tax": {
+        "name": "PVM",
+        "nameEn": "VAT",
+        "standard": 21,
+        "reduced": null,
+        "reducedScope": null,
+        "note": null,
+        "validFrom": "2009-09-01",
+        "source": "https://www.vmi.lt/evmi/en/pridetines-vertes-mokestis",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "LU": {
+      "currency": "EUR",
+      "tax": {
+        "name": "TVA",
+        "names": {
+          "fr": "TVA",
+          "de": "MwSt."
+        },
+        "nameEn": "VAT",
+        "standard": 17,
+        "reduced": 3,
+        "reducedScope": "Creation and renovation of housing used as the main residence: renovation of a dwelling built at least 10 years before the work starts (work done within 2 years), or substantial renovation within 5 years of acquisition. The total benefit is capped at EUR 50,000 per dwelling. The contractor applies 3% directly only after AED approval (requested before work starts); otherwise the client pays 17% and claims a refund afterwards. Renovation of rented dwellings also qualifies.",
+        "note": "The contractor may apply 3% only after approval by the AED; the benefit is capped at EUR 50,000 per dwelling.",
+        "validFrom": "2024-01-01",
+        "source": "https://guichet.public.lu/fr/citoyens/logement/aides/aides-indirectes-avantages-fiscaux/remboursement-tva-taux-reduit.html",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "LV": {
+      "currency": "EUR",
+      "tax": {
+        "name": "PVN",
+        "nameEn": "VAT",
+        "standard": 21,
+        "reduced": null,
+        "reducedScope": null,
+        "note": null,
+        "validFrom": "2012-07-01",
+        "source": "https://www.vid.gov.lv/lv/pievienotas-vertibas-nodokla-likmes",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "MT": {
+      "currency": "EUR",
+      "tax": {
+        "name": "VAT",
+        "nameEn": "VAT",
+        "standard": 18,
+        "reduced": null,
+        "reducedScope": null,
+        "note": null,
+        "validFrom": "2004-01-01",
+        "source": "https://legislation.mt/eli/cap/406/eng",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "NL": {
+      "currency": "EUR",
+      "tax": {
+        "name": "btw",
+        "nameEn": "VAT",
+        "standard": 21,
+        "reduced": 9,
+        "reducedScope": "Insulating, painting, plastering and wallpapering of dwellings more than 2 years old (counted from first use as a dwelling). For insulation only the labour is at 9%; the insulation materials are at 21%. All other work on dwellings, all new-build and all non-residential work is at 21%.",
+        "note": "Labour only for insulation; the insulation material is at 21%.",
+        "validFrom": "2019-01-01",
+        "source": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/tarieven_en_vrijstellingen/diensten_9_btw/werkzaamheden_aan_woningen",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "PL": {
+      "currency": "PLN",
+      "tax": {
+        "name": "VAT",
+        "nameEn": "VAT",
+        "standard": 23,
+        "reduced": 8,
+        "reducedScope": "Supply, construction, renovation, modernisation, thermo-modernisation or reconstruction of buildings in the 'social housing programme' (budownictwo objęte społecznym programem mieszkaniowym): residential buildings, flats up to 150 m², single-family houses up to 300 m², care homes. Above the limit, 8% applies pro rata to the qualifying area and 23% to the rest. Commercial premises are excluded.",
+        "note": "Above the area limits 8% applies pro rata; commercial premises are at 23%.",
+        "validFrom": "2011-01-01",
+        "source": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20040540535",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "PT": {
+      "currency": "EUR",
+      "tax": {
+        "name": "IVA",
+        "nameEn": "VAT",
+        "standard": 23,
+        "reduced": 6,
+        "reducedScope": "Mainland Portugal. (1) Improvement, remodelling, renovation, restoration, repair or maintenance contracts (empreitadas) on residential property (CIVA List I, item 2.27); incorporated materials are at 6% only if they do not exceed 20% of the total value, otherwise the materials are at 23%. (2) Since 2026-07-01, construction and rehabilitation contracts for housing (item 2.42/2.42.1, DL 97/2026) for urban operations started between 2025-09-25 and 2029-12-31, within a moderate-price cap (EUR 660,982 in 2026) or rent ≤ EUR 2,300/month; reverse charge applies between registered contractors. (3) Urban rehabilitation works in designated areas (ARU, item 2.23).",
+        "note": "Mainland Portugal; Madeira and the Azores have their own rates.",
+        "validFrom": "2011-01-01",
+        "source": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/decreto-lei-97-2026.pdf",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "RO": {
+      "currency": "RON",
+      "tax": {
+        "name": "TVA",
+        "nameEn": "VAT",
+        "standard": 21,
+        "reduced": 11,
+        "reducedScope": "NARROW: delivery of housing 'as part of social policy' (incl. the land), and certain social buildings (homes for the elderly and pensioners, children's homes, recovery/rehabilitation centres), under art. 291 Codul fiscal. Ordinary new homes and normal construction/renovation work are 21%.",
+        "note": "Narrow: social housing and certain social buildings only. Ordinary work is at 21%.",
+        "validFrom": "2025-08-01",
+        "source": "https://static.anaf.ro/static/10/Anaf/legislatie/L_161_2026.pdf",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "SE": {
+      "currency": "SEK",
+      "tax": {
+        "name": "moms",
+        "nameEn": "VAT",
+        "standard": 25,
+        "reduced": null,
+        "reducedScope": null,
+        "note": null,
+        "validFrom": null,
+        "source": "https://www.skatteverket.se/servicelankar/otherlanguages/inenglish/businessesandemployers/declaringtaxesbusinesses/vat/vatratesongoodsandservices.4.676f4884175c97df419255d.html",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "SI": {
+      "currency": "EUR",
+      "tax": {
+        "name": "DDV",
+        "nameEn": "VAT",
+        "standard": 22,
+        "reduced": 9.5,
+        "reducedScope": "Construction, renovation and repair of housing that is 'part of social policy' and used for permanent residence: flat up to 120 m², house up to 250 m² usable area. Works must be invoiced directly to the client/investor and classified as construction. Exceptions: kitchens and built-in wardrobes 22% unless built in; sanitary fittings 9.5% when installed; ancillary works with materials over 50% of value 22%.",
+        "note": "Housing up to 120 m² (flat) or 250 m² (house), invoiced directly to the client.",
+        "validFrom": "2013-07-01",
+        "source": "https://www.fu.gov.si/fileadmin/Internet/Davki_in_druge_dajatve/Podrocja/Davek_na_dodano_vrednost/Opis/Stopnje_DDV.docx",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "SK": {
+      "currency": "EUR",
+      "tax": {
+        "name": "DPH",
+        "nameEn": "VAT",
+        "standard": 23,
+        "reduced": 5,
+        "reducedScope": "NARROW: supply of buildings (incl. plot) for state-supported rental housing under Act 222/2022, when the buyer is the landlord with an operating contract; renovation/reconstruction of such buildings also 5%. Non-residential space excluded. Ordinary housing construction and renovation is 23%.",
+        "note": "Narrow: state-supported rental housing only. Ordinary construction and renovation are at 23%.",
+        "validFrom": "2025-01-01",
+        "source": "https://www.slovensko.sk/sk/agendy/agenda/_dan-z-pridanej-hodnoty1",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "GB": {
+      "currency": "GBP",
+      "tax": {
+        "name": "VAT",
+        "nameEn": "VAT",
+        "standard": 20,
+        "reduced": 5,
+        "reducedScope": "Renovation/alteration of residential premises that have been empty for at least 2 years when work starts; conversion of non-residential buildings into dwellings and changes in the number of dwellings / to a different residential use (e.g. house to flats, house to HMO). Covers the builder's labour and the building materials they supply and fit, not materials sold on their own. Professional fees (architects, surveyors), scaffolding hire, carpets, fitted furniture and landscaping stay at 20%.",
+        "note": "New-build dwellings are zero-rated (0%); ordinary repairs and all commercial work are at 20%.",
+        "validFrom": "2011-01-04",
+        "source": "https://www.gov.uk/guidance/buildings-and-construction-vat-notice-708",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "NO": {
+      "currency": "NOK",
+      "tax": {
+        "name": "mva",
+        "nameEn": "VAT",
+        "standard": 25,
+        "reduced": null,
+        "reducedScope": null,
+        "note": null,
+        "validFrom": "2005-01-01",
+        "source": "https://www.skatteetaten.no/en/rettskilder/type/handboker/merverdiavgiftshandboken/gjeldende/M-1/M-1-1/M-1-1.3/",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "CH": {
+      "currency": "CHF",
+      "tax": {
+        "name": "MWST",
+        "names": {
+          "de": "MWST",
+          "fr": "TVA",
+          "it": "IVA"
+        },
+        "nameEn": "VAT",
+        "standard": 8.1,
+        "reduced": null,
+        "reducedScope": null,
+        "note": null,
+        "validFrom": "2024-01-01",
+        "source": "https://www.estv.admin.ch/estv/en/home/value-added-tax/vat-rates-switzerland.html",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "AU": {
+      "currency": "AUD",
+      "tax": {
+        "name": "GST",
+        "nameEn": "GST",
+        "standard": 10,
+        "reduced": null,
+        "reducedScope": null,
+        "note": null,
+        "validFrom": "2000-07-01",
+        "source": "https://www.ato.gov.au/businesses-and-organisations/international-tax-for-business/gst-for-non-resident-businesses/how-australian-gst-works",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "NZ": {
+      "currency": "NZD",
+      "tax": {
+        "name": "GST",
+        "nameEn": "GST",
+        "standard": 15,
+        "reduced": null,
+        "reducedScope": null,
+        "note": null,
+        "validFrom": "2010-10-01",
+        "source": "https://www.ird.govt.nz/gst",
+        "checkedOn": "2026-12-04"
+      }
+    },
+    "US": {
+      "currency": "USD",
+      "tax": null,
+      "taxNote": "No national sales tax: the rate is set per state, plus local taxes, and whether construction work is taxed differs per state."
+    },
+    "CA": {
+      "currency": "CAD",
+      "tax": null,
+      "taxNote": "The rate depends on the province: GST 5% alone, GST plus a provincial sales tax, or HST of 13 to 15%."
+    },
+    "IN": {
+      "currency": "INR",
+      "tax": null,
+      "taxNote": "GST has several slabs (0, 5, 18, 40%) and separate rules for works contracts and housing."
+    }
+  }
+}
