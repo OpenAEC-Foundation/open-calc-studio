@@ -287,6 +287,8 @@
     },
     "refHint": "Andika = kisha bofya sehemu ya kipengee hiki au kipengee kingine ili kukirejelea",
     "refLineHint": "{{ref}}: mstari {{line}}, {{field}}",
+    "refRangeHint": "{{range}}: mistari {{first}} hadi {{last}}",
+    "refFunctionsHint": "Buruta au bofya ukishikilia Shift kwa masafa, k.m. {{example}}. Pia MIN na MAX.",
     "refUnknown": "{{ref}} haipo; sehemu haijabadilishwa",
     "refSelf": "Sehemu haiwezi kujirejelea yenyewe wala kipengee chake",
     "refInvalid": "Fomula hii haisomeki; sehemu haijabadilishwa",

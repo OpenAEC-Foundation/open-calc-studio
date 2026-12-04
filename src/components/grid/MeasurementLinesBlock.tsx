@@ -17,16 +17,18 @@ import {
 import { isValidLineExpression, normalizeLineExpression } from '@/services/measurement/lineExpression';
 import { applyShape, shapeFitsUnit, shapeForExpression, shapeOfLine, standardLineExcessUnit, standardLineMeasureCount, type MeasurementShape } from '@/services/measurement/measurementShapes';
 import { MeasurementShapeMenu } from './MeasurementShapeMenu';
+import { releaseEditingMeasurementPost, setEditingMeasurementPost } from './measurementEditing';
 import {
   DEFAULT_REFERENCE_CODES,
   displayToFormula,
-  formulaReferences,
+  formulaParts,
   formulaToDisplay,
   hasReferences,
   lineReferenceLabel,
   postHasReferences,
   postReferenceLabel,
   referenceProblems,
+  referencedCellsInText,
   wouldCreateCycle,
   type ReferenceCodes,
   type ReferenceContext,
@@ -108,27 +110,19 @@ function referenceCodes(t: TFunction): ReferenceCodes {
   return codes;
 }
 
-/** De vakken van deze post (`regel-id:vak`) waar een getypte formule naar verwijst. */
-function referencedCells(text: string, lines: readonly MeasurementLine[], codes: ReferenceCodes): ReadonlySet<string> {
-  const cells = new Set<string>();
-  const fieldByCode = new Map(MEASUREMENT_FIELDS.map((f) => [codes[f].toLocaleUpperCase(), f]));
-  const escaped = codes.line.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const pattern = new RegExp(`\\[\\s*${escaped}\\s*(\\d+)\\s*[.:]\\s*(\\p{L}+)\\s*\\]`, 'giu');
-  for (const m of text.matchAll(pattern)) {
-    const line = lines[Number(m[1]) - 1];
-    const field = fieldByCode.get(m[2].toLocaleUpperCase());
-    if (line && field) cells.add(`${line.id}:${field}`);
-  }
-  return cells;
-}
-
 interface Props {
   item: CostItem;
   left: number;
   width: number;
+  /**
+   * De post is uit beeld gescrold terwijl er in zijn meetregels getypt wordt
+   * (#139): het tabelletje blijft staan, hier (vanaf de bovenkant van de
+   * zichtbare rijen), zodat een half getypte formule niet verloren gaat.
+   */
+  pinnedTop?: number;
 }
 
-export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width }) => {
+export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinnedTop }) => {
   const { t } = useTranslation();
   const setMeasurementLines = useAppStore((s) => s.setMeasurementLines);
   const pushHistory = useAppStore((s) => s.pushHistory);
@@ -157,6 +151,9 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width }) =>
     setMeasurementLines(item.id, next);
     setPasteNotice(null);
   }, [item.id, pushHistory, setMeasurementLines, t]);
+
+  // Verdwijnt het tabelletje toch (hoofdstuk ingeklapt, andere weergave), dan houdt het grid het niet meer vast.
+  useEffect(() => () => releaseEditingMeasurementPost(item.id), [item.id]);
 
   const focusCell = (lineId: string, field: string) => {
     requestAnimationFrame(() => {
@@ -397,10 +394,22 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width }) =>
     return same.length === 1 ? label : undefined;
   };
 
+  /**
+   * Slepen of shift-klik tijdens een formule (#139): de reeks van het eerst
+   * aangeklikte vak tot dit vak, als beide vakken van deze post zijn.
+   */
+  const pointRange = (lineId: string, field: MeasurementField) => (anchor: HTMLElement, el: HTMLElement): string | undefined => {
+    const from = pointTarget(lineId, field)(anchor);
+    const to = pointTarget(lineId, field)(el);
+    const isCell = (node: HTMLElement) => !!node.closest('[data-ml]');
+    if (!from || !to || !isCell(anchor) || !isCell(el)) return undefined;
+    return from === to ? from : `${from}:${to}`;
+  };
+
   // Vakken waar de formule die nu getypt wordt naar verwijst: omlijnd, zoals in Excel.
   const [pointed, setPointed] = useState<ReadonlySet<string>>(EMPTY_SET);
   const onDraft = (text: string | null) => {
-    const next = text ? referencedCells(text, lines, codes) : EMPTY_SET;
+    const next = text ? referencedCellsInText(text, lines, codes) : EMPTY_SET;
     setPointed((prev) => (sameSet(prev, next) ? prev : next));
   };
 
@@ -408,7 +417,16 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width }) =>
   const referenceHint = (line: MeasurementLine, field: MeasurementField): string | undefined => {
     const formula = line.formulas?.[field];
     if (!hasReferences(formula)) return undefined;
-    const parts = formulaReferences(formula).map((target) => {
+    const parts = formulaParts(formula).map((part) => {
+      if (part.kind === 'range') {
+        const from = lineReferenceLabel(lines, part.range.from.lineId, part.range.from.field, codes);
+        const to = lineReferenceLabel(lines, part.range.to.lineId, part.range.to.field, codes);
+        if (!from || !to) return undefined;
+        const a = lines.findIndex((l) => l.id === part.range.from.lineId) + 1;
+        const b = lines.findIndex((l) => l.id === part.range.to.lineId) + 1;
+        return t('grid:measurement.refRangeHint', { range: `${from}:${to}`, first: Math.min(a, b), last: Math.max(a, b) });
+      }
+      const target = part.target;
       if (target.kind === 'line') {
         const index = lines.findIndex((l) => l.id === target.lineId);
         const label = lineReferenceLabel(lines, target.lineId, target.field, codes);
@@ -428,6 +446,12 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width }) =>
     if (problem) parts.push(t(problem === 'missing' ? 'grid:measurement.refMissing' : 'grid:measurement.refLoop'));
     return parts.join('\n');
   };
+
+  /** Uitleg in de kop van de getalkolommen: verwijzen, en reeksen met SUM, MIN en MAX (#139). */
+  const refHeaderHint = [
+    t('grid:measurement.refHint'),
+    t('grid:measurement.refFunctionsHint', { example: `=SUM([${codes.line}1.${codes.length}]:[${codes.line}3.${codes.length}])` }),
+  ].join('\n');
 
   /** Uitleg bij de regelformule, met de kolomnamen in de taal van de app. */
   const expressionHint = t('grid:measurement.expressionHint', {
@@ -475,10 +499,25 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width }) =>
   return (
     <div
       className={`measurement-block${collapsed ? ' measurement-collapsed' : ''}`}
-      style={{ marginLeft: left, width, height: measurementBlockHeight(item) }}
+      style={{
+        marginLeft: left,
+        width,
+        height: measurementBlockHeight(item),
+        // Buiten beeld maar nog in bewerking (#139): op zijn eigen plek, los van de zichtbare rijen.
+        ...(pinnedTop !== undefined ? { position: 'absolute', top: pinnedTop, left: 0 } : {}),
+      }}
       onKeyDown={onKeyDown}
       onContextMenu={(e) => e.stopPropagation()}
       onPaste={(e) => e.stopPropagation()}
+      onFocus={() => setEditingMeasurementPost(item.id)}
+      onBlur={(e) => {
+        const root = e.currentTarget;
+        if (e.relatedTarget instanceof Node && root.contains(e.relatedTarget)) return;
+        // Twee frames wachten: Enter zet de focus pas in het volgende frame op de regel eronder.
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          if (!root.isConnected || !root.contains(document.activeElement)) releaseEditingMeasurementPost(item.id);
+        }));
+      }}
       data-measurement-for={item.id}
     >
       {collapsed ? (
@@ -490,7 +529,7 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width }) =>
       <div className="measurement-row measurement-head" style={{ gridTemplateColumns: columnsTemplate }}>
         <span className="measurement-title">{toggle}{t('grid:measurement.description')}</span>
         {MEASUREMENT_FIELDS.map((field) => (
-          <span key={field} className="num" title={t('grid:measurement.refHint')}>{t(`grid:measurement.${field}`)}</span>
+          <span key={field} className="num" title={refHeaderHint}>{t(`grid:measurement.${field}`)}</span>
         ))}
         <span className="num">{t('grid:measurement.partial')}</span>
         <span className="num">{t('grid:measurement.subtotal')}</span>
@@ -567,6 +606,7 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width }) =>
                 reference={problem ? 'problem' : isRef ? 'ok' : undefined}
                 pointed={pointed.has(`${line.id}:${field}`)}
                 pointTarget={pointTarget(line.id, field)}
+                pointRange={pointRange(line.id, field)}
                 onDraft={onDraft}
                 onCommitText={(text) => commitReference(index, field, text)}
                 onInvalid={() => refuseInput()}
@@ -768,6 +808,8 @@ const NumberCell: React.FC<CellProps & {
   pointed?: boolean;
   /** Klik tijdens een formule: de verwijzing die erbij hoort, of `undefined` voor een gewone klik. */
   pointTarget?: (el: HTMLElement) => string | undefined;
+  /** Slepen of shift-klik tijdens een formule (#139): de reeks van `anchor` tot `el`, of `undefined`. */
+  pointRange?: (anchor: HTMLElement, el: HTMLElement) => string | undefined;
   /** De tekst tijdens bewerken (`null` = klaar), voor het omlijnen van de vakken waarnaar verwezen wordt. */
   onDraft?: (text: string | null) => void;
   /** Getypte formule met verwijzing; 'none' = er staat geen verwijzing in. */
@@ -775,7 +817,7 @@ const NumberCell: React.FC<CellProps & {
   /** Een formule (met `=`) die niet te lezen is: de melding onder het tabelletje. */
   onInvalid?: () => void;
   onCommit: (value: number | null, formula: string | undefined) => void;
-}> = ({ dataKey, ariaLabel, value, format, formula, unused, placeholder, hint, reference, pointed, pointTarget, onDraft, onCommitText, onInvalid, onCommit, onEnter, onPasteBlock }) => {
+}> = ({ dataKey, ariaLabel, value, format, formula, unused, placeholder, hint, reference, pointed, pointTarget, pointRange, onDraft, onCommitText, onInvalid, onCommit, onEnter, onPasteBlock }) => {
   const [draft, setDraftState] = useState<string | null>(null);
   const cancelled = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -812,13 +854,30 @@ const NumberCell: React.FC<CellProps & {
     }
   };
 
+  // Verdwijnt het vak tijdens het typen toch (hoofdstuk ingeklapt, andere
+  // weergave; bij scrollen blijft het tabelletje staan), dan geldt het als
+  // verlaten: een kloppende formule wordt vastgelegd (#139).
+  const finishRef = useRef(finish);
+  finishRef.current = finish;
+  const draftRef = useRef(draft);
+  draftRef.current = draft;
+  useEffect(() => () => {
+    if (draftRef.current !== null && !cancelled.current) finishRef.current();
+  }, []);
+
   // Klikken tijdens een formule zet een verwijzing in de formule, zoals in
   // Excel: alleen direct na `=`, een rekenteken of een haakje. Anders is het
   // een gewone klik en wordt het vak vastgelegd.
   const pointRef = useRef(pointTarget);
   pointRef.current = pointTarget;
-  /** De laatst aangeklikte verwijzing (plek in de tekst); typen of verlaten maakt hem leeg. */
-  const lastInsert = useRef<{ start: number; end: number; label: string; before: string } | null>(null);
+  const rangeRef = useRef(pointRange);
+  rangeRef.current = pointRange;
+  /**
+   * De laatst aangeklikte verwijzing (plek in de tekst); typen of verlaten
+   * maakt hem leeg. `anchor` is het vak dat als eerste werd aangeklikt: het
+   * begin van een reeks bij slepen of shift-klik.
+   */
+  const lastInsert = useRef<{ start: number; end: number; label: string; before: string; anchor?: HTMLElement } | null>(null);
   const editing = draft !== null;
   useEffect(() => { if (!editing) lastInsert.current = null; }, [editing]);
   useEffect(() => {
@@ -835,7 +894,7 @@ const NumberCell: React.FC<CellProps & {
         ? { start: last.start, end: last.end }
         : undefined;
     };
-    /** De verwijzing voor deze klik, of `undefined` als het een gewone klik is. */
+    /** De verwijzing voor deze klik, of `undefined` als het een gewone klik is. Shift-klik: de reeks vanaf het vorige vak. */
     const labelFor = (e: MouseEvent): string | undefined => {
       const input = inputRef.current;
       const target = e.target as HTMLElement | null;
@@ -843,9 +902,31 @@ const NumberCell: React.FC<CellProps & {
       const text = input.value;
       const start = input.selectionStart ?? text.length;
       if (!text.trim().startsWith('=')) return undefined;
-      if (!replaceable(input) && !/[=+\-*/(^×;,]\s*$/.test(text.slice(0, start))) return undefined;
+      const replace = replaceable(input);
+      if (!replace && !/[=+\-*/(^×;:,]\s*$/.test(text.slice(0, start))) return undefined;
+      const anchor = lastInsert.current?.anchor;
+      if (e.shiftKey && replace && anchor) {
+        const range = rangeRef.current?.(anchor, target);
+        if (range) return range;
+      }
       return pointRef.current?.(target);
     };
+    /** Zet `label` op de plek van de vorige verwijzing (of bij de cursor) en onthoud hem. */
+    const insert = (input: HTMLInputElement, label: string, keep?: { before: string; anchor?: HTMLElement }, at?: { start: number; end: number }) => {
+      const text = input.value;
+      const start = at?.start ?? input.selectionStart ?? text.length;
+      const end = at?.end ?? input.selectionEnd ?? start;
+      const next = text.slice(0, start) + label + text.slice(end);
+      setDraft(next);
+      const caret = start + label.length;
+      lastInsert.current = { start, end: caret, label, before: keep?.before ?? text, anchor: keep?.anchor };
+      // Cursor nu al achter de verwijzing (de waarde volgt bij de render), en na de render nog eens.
+      input.value = next;
+      input.setSelectionRange(caret, caret);
+      requestAnimationFrame(() => { if (document.activeElement === input) input.setSelectionRange(caret, caret); });
+    };
+    /** Slepen na een klik op een vak: de reeks groeit mee met het vak onder de muis. */
+    let drag: { anchor: HTMLElement; over: HTMLElement; before: string } | null = null;
     // Het grid mag deze klik niet zien: geen rij slepen, geen cel actief
     // maken of bewerken (dan verloor het vak de focus en was de formule half).
     // Ook een dubbelklik: anders ging het grid de aangeklikte cel bewerken.
@@ -861,18 +942,27 @@ const NumberCell: React.FC<CellProps & {
       e.stopPropagation();
       swallowClick = true;
       swallowDoubleUntil = performance.now() + 800;
-      const text = input.value;
-      const replace = replaceable(input);
-      const start = replace?.start ?? input.selectionStart ?? text.length;
-      const end = replace?.end ?? input.selectionEnd ?? start;
-      const next = text.slice(0, start) + label + text.slice(end);
-      setDraft(next);
-      const caret = start + label.length;
-      lastInsert.current = { start, end: caret, label, before: text };
-      // Cursor nu al achter de verwijzing (de waarde volgt bij de render), en na de render nog eens.
-      input.value = next;
-      input.setSelectionRange(caret, caret);
-      requestAnimationFrame(() => { if (document.activeElement === input) input.setSelectionRange(caret, caret); });
+      const target = e.target as HTMLElement;
+      const cell = target.closest<HTMLElement>('[data-ml]') ?? undefined;
+      const previous = lastInsert.current;
+      // Shift-klik houdt het begin van de reeks; een gewone klik begint opnieuw.
+      const anchor = e.shiftKey && previous?.anchor && label.includes(':') ? previous.anchor : cell;
+      insert(input, label, { before: input.value, anchor }, replaceable(input));
+      drag = cell && !e.shiftKey ? { anchor: cell, over: cell, before: lastInsert.current!.before } : null;
+    };
+    const onMove = (e: MouseEvent) => {
+      const input = inputRef.current;
+      const last = lastInsert.current;
+      if (!drag || !input || !last) return;
+      if ((e.buttons & 1) === 0) { drag = null; return; }
+      e.preventDefault();
+      e.stopPropagation();
+      const cell = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-ml]');
+      if (!cell || cell === drag.over) return;
+      const label = rangeRef.current?.(drag.anchor, cell);
+      if (!label) return;
+      drag.over = cell;
+      insert(input, label, { before: drag.before, anchor: drag.anchor }, { start: last.start, end: last.end });
     };
     const onDouble = (e: MouseEvent) => {
       if (performance.now() > swallowDoubleUntil) return;
@@ -885,13 +975,15 @@ const NumberCell: React.FC<CellProps & {
       e.preventDefault();
       e.stopPropagation();
     };
-    const onUp = () => { setTimeout(() => { swallowClick = false; }, 0); };
+    const onUp = () => { drag = null; setTimeout(() => { swallowClick = false; }, 0); };
     window.addEventListener('pointerdown', onPointerDown, true);
     window.addEventListener('mousedown', onDown, true);
     window.addEventListener('click', onClick, true);
     window.addEventListener('mouseup', onUp, true);
     window.addEventListener('dblclick', onDouble, true);
+    window.addEventListener('mousemove', onMove, true);
     return () => {
+      window.removeEventListener('mousemove', onMove, true);
       window.removeEventListener('dblclick', onDouble, true);
       window.removeEventListener('pointerdown', onPointerDown, true);
       window.removeEventListener('mousedown', onDown, true);

@@ -287,6 +287,8 @@
     },
     "refHint": "= を入力し、この項目のフィールドまたは別の項目をクリックすると参照できます",
     "refLineHint": "{{ref}}: {{line}} 行目、{{field}}",
+    "refRangeHint": "{{range}}: {{first}} 行目～{{last}} 行目",
+    "refFunctionsHint": "ドラッグまたは Shift+クリックで範囲を指定（例: {{example}}）。MIN と MAX も使えます。",
     "refUnknown": "{{ref}} は存在しません。フィールドは変更されていません",
     "refSelf": "フィールドは自分自身や自分の項目を参照できません",
     "refInvalid": "この式は読み取れません。フィールドは変更されていません",

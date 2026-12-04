@@ -287,6 +287,8 @@
     },
     "refHint": "Írjon = jelet, és kattintson ennek a tételnek egy mezőjére vagy egy másik tételre a hivatkozáshoz",
     "refLineHint": "{{ref}}: {{line}}. sor, {{field}}",
+    "refRangeHint": "{{range}}: {{first}}–{{last}}. sor",
+    "refFunctionsHint": "Tartományhoz húzzon vagy Shift+kattintson, pl. {{example}}. MIN és MAX is van.",
     "refUnknown": "{{ref}} nem létezik; a mező nem változott",
     "refSelf": "Egy mező nem hivatkozhat önmagára vagy a saját tételére",
     "refInvalid": "Ez a képlet nem olvasható; a mező nem változott",

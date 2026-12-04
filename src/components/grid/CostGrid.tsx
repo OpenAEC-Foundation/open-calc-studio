@@ -30,6 +30,7 @@ import { applyQuantityLink } from '@/services/quantity/quantitySourceActions';
 import { CodePickerModal } from './CodePickerModal';
 import type { CodeEntry } from '@/data/codeLibrary';
 import { useVariantItems } from '@/hooks/useVariantItems';
+import { useEditingMeasurementPost } from './measurementEditing';
 import { MeasurementLinesBlock, MEASUREMENT_MIN_WIDTH, MEASUREMENT_TRAILING, MEASUREMENT_VIEWS, measurementBlockHeight } from './MeasurementLinesBlock';
 import { hasMeasurementLines } from '@/services/measurement/measurementLines';
 
@@ -405,6 +406,20 @@ export const CostGrid: React.FC = () => {
     [visibleItems, startIndex, endIndex]
   );
 
+  // Een post waarin nog getypt wordt en die uit beeld is gescrold, blijft
+  // met zijn meetregels staan (#139): anders ging een half getypte formule
+  // verloren. Hij staat vóór of ná de zichtbare rijen in dezelfde lijst, met
+  // dezelfde sleutel, zodat React het tabelletje (en de focus) houdt.
+  const editingMeasurementPost = useEditingMeasurementPost();
+  const renderedRows = useMemo(() => {
+    const rows = visibleSlice.map((item, i) => ({ item, rowIndex: startIndex + i, pinned: false }));
+    if (!editingMeasurementPost) return rows;
+    const index = visibleItems.findIndex((i) => i.id === editingMeasurementPost);
+    if (index < 0 || (index >= startIndex && index <= endIndex) || !showsMeasurements(visibleItems[index])) return rows;
+    const pinned = { item: visibleItems[index], rowIndex: index, pinned: true };
+    return index < startIndex ? [pinned, ...rows] : [...rows, pinned];
+  }, [visibleSlice, visibleItems, startIndex, endIndex, editingMeasurementPost, showsMeasurements]);
+
   const hideTotalSet = useMemo(() => computeHideTotalSet(items), [items]);
   // Welke rijen hebben daadwerkelijk iets onder zich? Alleen die krijgen een
   // klikbare chevron; lege posten houden de plek vrij zodat de omschrijving
@@ -579,13 +594,12 @@ export const CostGrid: React.FC = () => {
         <GridHeader />
         <div style={{ height: totalHeight, position: 'relative', width: effectiveColumnWidths.reduce((s, w) => s + (w ?? 0), 0) }}>
           <div style={{ transform: `translateY(${offsetY}px)` }}>
-            {visibleSlice.map((item, i) => {
-              const rowIndex = startIndex + i;
+            {renderedRows.map(({ item, rowIndex, pinned }) => {
               const block = showsMeasurements(item);
               const indent = descriptionLeft + item.depth * 16 + 22;
               return (
                 <React.Fragment key={item.id}>
-                <GridRow
+                {!pinned && <GridRow
                   item={item}
                   rowIndex={rowIndex}
                   activeRow={activeRow}
@@ -620,12 +634,13 @@ export const CostGrid: React.FC = () => {
                   onToggleCollapse={toggleCollapse}
                   onAddRow={handleAddRow}
                   onPointerDownRow={handleRowPointerDown}
-                />
+                />}
                 {block && (
                   <MeasurementLinesBlock
                     item={item}
                     left={indent}
                     width={measurementWidth(indent)}
+                    pinnedTop={pinned ? (rowOffsets[rowIndex] ?? 0) + getMainRowHeight(rowIndex) - offsetY : undefined}
                   />
                 )}
                 </React.Fragment>

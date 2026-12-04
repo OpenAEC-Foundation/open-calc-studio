@@ -287,6 +287,8 @@
     },
     "refHint": "Ketik = lalu klik kolom item ini atau item lain untuk merujuknya",
     "refLineHint": "{{ref}}: baris {{line}}, {{field}}",
+    "refRangeHint": "{{range}}: baris {{first}} sampai {{last}}",
+    "refFunctionsHint": "Seret atau Shift-klik untuk rentang, mis. {{example}}. Juga MIN dan MAX.",
     "refUnknown": "{{ref}} tidak ada; kolom tidak diubah",
     "refSelf": "Kolom tidak dapat merujuk ke dirinya sendiri atau ke itemnya sendiri",
     "refInvalid": "Rumus ini tidak dapat dibaca; kolom tidak diubah",

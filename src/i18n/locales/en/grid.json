@@ -287,6 +287,8 @@
     },
     "refHint": "Type = and click a field of this item, or another item, to refer to it",
     "refLineHint": "{{ref}}: line {{line}}, {{field}}",
+    "refRangeHint": "{{range}}: lines {{first}} to {{last}}",
+    "refFunctionsHint": "Drag or Shift-click for a range, e.g. {{example}}. MIN and MAX work too.",
     "refUnknown": "{{ref}} does not exist; the field has not been changed",
     "refSelf": "A field cannot refer to itself or to its own item",
     "refInvalid": "This formula cannot be read; the field has not been changed",

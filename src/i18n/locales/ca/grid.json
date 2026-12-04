@@ -287,6 +287,8 @@
     },
     "refHint": "Escriviu = i feu clic en un camp d'aquesta partida, o en una altra partida, per fer-hi referència",
     "refLineHint": "{{ref}}: línia {{line}}, {{field}}",
+    "refRangeHint": "{{range}}: línies {{first}} a {{last}}",
+    "refFunctionsHint": "Arrossegueu o feu Maj+clic per a un interval, per exemple {{example}}. També MIN i MAX.",
     "refUnknown": "{{ref}} no existeix; el camp no s'ha modificat",
     "refSelf": "Un camp no pot fer referència a si mateix ni a la seva pròpia partida",
     "refInvalid": "Aquesta fórmula no es pot llegir; el camp no s'ha modificat",

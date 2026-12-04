@@ -15,14 +15,39 @@
  * Een verwijzing naar een regel geldt binnen de post zelf. Een gekopieerde
  * post houdt dezelfde regel-ids, dus zijn verwijzingen wijzen naar de eigen
  * regels van de kopie.
+ *
+ * Reeksen en functies (#139): `=SUM([R1.L]:[R3.L])`, ook `MIN` en `MAX`.
+ * Een reeks wordt bewaard als begin en eind (`{r:a:length}:{r:c:length}`),
+ * zoals in Excel: alles wat er tussen staat telt mee, ook een regel die er
+ * later tussen komt. Tussentotaalregels en lege vakken tellen niet mee.
+ * Verdwijnt het begin of het eind, dan krimpt de reeks naar de regel ernaast
+ * (`shrinkRanges`). De functienamen zijn in elke taal Engels; tussen de
+ * delen staat een `;` (een `,` mag ook getypt worden).
  */
 import type { CostItem, MeasurementField, MeasurementLine } from '@/types/costModel';
-import { parseFormulaNumber, parseNumericInput } from '@/utils/numericInput';
+import { parseFormulaNumber } from '@/utils/numericInput';
 import { MEASUREMENT_FIELDS, measurementSum, sameQuantity } from './measurementLines';
 
 export type ReferenceTarget =
   | { kind: 'line'; lineId: string; field: MeasurementField }
   | { kind: 'post'; itemId: string };
+
+/** Eén vak van een meetregel. */
+export interface LineCell {
+  lineId: string;
+  field: MeasurementField;
+}
+
+/** Een reeks vakken van dezelfde post: van `from` tot en met `to`. */
+export interface ReferenceRange {
+  from: LineCell;
+  to: LineCell;
+}
+
+/** Functies in een vakformule; de naam is in elke taal dezelfde. */
+export const MEASUREMENT_FUNCTIONS = ['SUM', 'MIN', 'MAX'] as const;
+type MeasurementFunction = typeof MEASUREMENT_FUNCTIONS[number];
+const isFunction = (name: string): name is MeasurementFunction => (MEASUREMENT_FUNCTIONS as readonly string[]).includes(name);
 
 /** Korte codes in de weergave: `R1.L` = regel 1, lengte. Per taal (grid:measurement.refCodes). */
 export interface ReferenceCodes {
@@ -48,10 +73,77 @@ export function hasReferences(formula: string | undefined): boolean {
   return !!formula && /\{[rp]:/.test(formula);
 }
 
-/** De verwijzingen in een vakformule, in volgorde. */
+/** De verwijzingen in een vakformule, in volgorde; van een reeks het begin en het eind. */
 export function formulaReferences(formula: string | undefined): ReferenceTarget[] {
   if (!hasReferences(formula)) return [];
   return [...formula!.matchAll(TOKEN)].map(targetOf);
+}
+
+const RANGE = /\{r:([^{}]+):(count|length|width|height)\}\s*:\s*\{r:([^{}]+):(count|length|width|height)\}/g;
+
+/** De reeksen in een vakformule, in volgorde. */
+export function formulaRanges(formula: string | undefined): ReferenceRange[] {
+  if (!hasReferences(formula) || !formula!.includes(':{')) return [];
+  return [...formula!.matchAll(RANGE)].map((m) => ({
+    from: { lineId: m[1], field: m[2] as MeasurementField },
+    to: { lineId: m[3], field: m[4] as MeasurementField },
+  }));
+}
+
+/** Wat een vakformule aanwijst, in volgorde: losse verwijzingen en reeksen. */
+export type FormulaPart = { kind: 'single'; target: ReferenceTarget } | { kind: 'range'; range: ReferenceRange };
+
+export function formulaParts(formula: string | undefined): FormulaPart[] {
+  if (!hasReferences(formula)) return [];
+  const parts: FormulaPart[] = [];
+  const ranges = [...formula!.matchAll(RANGE)];
+  let r = 0;
+  for (const m of formula!.matchAll(TOKEN)) {
+    const range = ranges[r];
+    if (range && m.index! >= range.index! && m.index! < range.index! + range[0].length) {
+      // Het begin van de reeks levert de reeks op, het eind slaan we over.
+      if (m.index === range.index) {
+        parts.push({ kind: 'range', range: {
+          from: { lineId: range[1], field: range[2] as MeasurementField },
+          to: { lineId: range[3], field: range[4] as MeasurementField },
+        } });
+      } else r++;
+      continue;
+    }
+    parts.push({ kind: 'single', target: targetOf(m) });
+  }
+  return parts;
+}
+
+/**
+ * De vakken van een reeks in de huidige volgorde van de regels: alle regels
+ * van begin tot en met eind (ook omgekeerd), en de kolommen daartussen.
+ * Tussentotaalregels tellen niet mee. `undefined` als het begin of het eind
+ * er niet is.
+ */
+export function rangeCells(lines: readonly Pick<MeasurementLine, 'id' | 'subtotal'>[] | undefined, range: ReferenceRange): LineCell[] | undefined {
+  const all = lines ?? [];
+  const i = all.findIndex((l) => l.id === range.from.lineId);
+  const j = all.findIndex((l) => l.id === range.to.lineId);
+  if (i < 0 || j < 0) return undefined;
+  const fi = MEASUREMENT_FIELDS.indexOf(range.from.field);
+  const fj = MEASUREMENT_FIELDS.indexOf(range.to.field);
+  const fields = MEASUREMENT_FIELDS.slice(Math.min(fi, fj), Math.max(fi, fj) + 1);
+  const cells: LineCell[] = [];
+  for (let k = Math.min(i, j); k <= Math.max(i, j); k++) {
+    if (all[k].subtotal) continue;
+    for (const field of fields) cells.push({ lineId: all[k].id, field });
+  }
+  return cells;
+}
+
+/** Alle vakken van deze post waar een formule van afhangt: losse verwijzingen en de vakken van reeksen. */
+function lineDependencies(formula: string | undefined, lines: readonly MeasurementLine[] | undefined): ReferenceTarget[] {
+  const deps = formulaReferences(formula);
+  for (const range of formulaRanges(formula)) {
+    for (const cell of rangeCells(lines, range) ?? []) deps.push({ kind: 'line', ...cell });
+  }
+  return deps;
 }
 
 /** Of een post meetregels met verwijzingen heeft. */
@@ -68,24 +160,146 @@ function plainNumber(n: number): string {
   return /e/i.test(s) ? n.toFixed(15).replace(/\.?0+$/, '') : s;
 }
 
+type FormulaToken =
+  | { t: 'num'; value: number }
+  | { t: 'ref'; target: ReferenceTarget }
+  | { t: 'fn'; name: MeasurementFunction }
+  | { t: 'op'; op: string };
+
+/** De bewaarde formule (punt als decimaalteken) in stukjes; `null` bij iets onbekends. */
+function tokenizeFormula(body: string): FormulaToken[] | null {
+  const ref = /\{(?:r:([^{}]+):(count|length|width|height)|p:([^{}]+))\}/y;
+  const num = /\d+(?:\.\d*)?|\.\d+/y;
+  const word = /[A-Za-z]+/y;
+  const tokens: FormulaToken[] = [];
+  let i = 0;
+  while (i < body.length) {
+    const ch = body[i];
+    if (/\s/.test(ch)) { i++; continue; }
+    let m: RegExpExecArray | null;
+    ref.lastIndex = i;
+    if ((m = ref.exec(body))) { tokens.push({ t: 'ref', target: targetOf(m) }); i = ref.lastIndex; continue; }
+    num.lastIndex = i;
+    if ((m = num.exec(body))) { tokens.push({ t: 'num', value: parseFloat(m[0]) }); i = num.lastIndex; continue; }
+    word.lastIndex = i;
+    if ((m = word.exec(body))) {
+      const name = m[0].toUpperCase();
+      if (!isFunction(name)) return null;
+      tokens.push({ t: 'fn', name });
+      i = word.lastIndex;
+      continue;
+    }
+    if ('+-*/();:'.includes(ch)) { tokens.push({ t: 'op', op: ch }); i++; continue; }
+    return null;
+  }
+  return tokens;
+}
+
 /**
  * Uitkomst van een vakformule, met `valueOf` voor de waarde van elke
- * verwijzing (`undefined` = bron bestaat niet). `null` als de formule niet
- * klopt, niets oplevert of een bron mist.
+ * verwijzing (`undefined` = bron bestaat niet) en `rangeValues` voor de
+ * getallen van een reeks (`undefined` = begin of eind bestaat niet; zonder
+ * `rangeValues` tellen begin en eind). `null` als de formule niet klopt,
+ * niets oplevert of een bron mist.
+ *
+ * Rekenregels: + - * / en haakjes, en `SUM`, `MIN` en `MAX` met delen
+ * gescheiden door `;`. Een deel is een reeks (`{r:a:length}:{r:c:length}`)
+ * of een gewone formule. Een reeks staat alleen in een functie.
  */
 export function evaluateReferenceFormula(
   formula: string,
   valueOf: (target: ReferenceTarget) => number | undefined,
+  rangeValues?: (range: ReferenceRange) => number[] | undefined,
 ): number | null {
+  const tokens = tokenizeFormula(formula.trim().replace(/^=/, ''));
+  if (!tokens || tokens.length === 0) return null;
+  let pos = 0;
   let missing = false;
-  const body = formula.trim().replace(/^=/, '').replace(TOKEN, (...m: string[]) => {
-    const v = valueOf(targetOf(m));
-    if (v === undefined || !Number.isFinite(v)) { missing = true; return '0'; }
-    return `(${plainNumber(v)})`;
-  });
-  if (missing) return null;
-  const v = parseNumericInput(`=${body}`, '.');
-  return v !== null && Number.isFinite(v) ? v : null;
+  const isOp = (op: string, at = pos) => { const t = tokens[at]; return t?.t === 'op' && t.op === op; };
+  const lineCell = (t: FormulaToken | undefined): LineCell | undefined =>
+    t?.t === 'ref' && t.target.kind === 'line' ? { lineId: t.target.lineId, field: t.target.field } : undefined;
+  const known = (v: number | undefined): number => {
+    if (v === undefined || !Number.isFinite(v)) { missing = true; return 0; }
+    return v;
+  };
+
+  const expr = (): number | null => {
+    let left = term();
+    while (left !== null && (isOp('+') || isOp('-'))) {
+      const op = (tokens[pos++] as { op: string }).op;
+      const right = term();
+      if (right === null) return null;
+      left = op === '+' ? left + right : left - right;
+    }
+    return left;
+  };
+  const term = (): number | null => {
+    let left = factor();
+    while (left !== null && (isOp('*') || isOp('/'))) {
+      const op = (tokens[pos++] as { op: string }).op;
+      const right = factor();
+      if (right === null) return null;
+      left = op === '*' ? left * right : left / right;
+    }
+    return left;
+  };
+  const factor = (): number | null => {
+    let sign = 1;
+    while (isOp('+') || isOp('-')) if ((tokens[pos++] as { op: string }).op === '-') sign = -sign;
+    const t = tokens[pos];
+    if (!t) return null;
+    if (t.t === 'num') { pos++; return sign * t.value; }
+    if (t.t === 'ref') {
+      pos++;
+      if (isOp(':')) return null; // een reeks hoort in een functie
+      return sign * known(valueOf(t.target));
+    }
+    if (t.t === 'op' && t.op === '(') {
+      pos++;
+      const inner = expr();
+      if (inner === null || !isOp(')')) return null;
+      pos++;
+      return sign * inner;
+    }
+    if (t.t === 'fn') {
+      pos++;
+      const v = call(t.name);
+      return v === null ? null : sign * v;
+    }
+    return null;
+  };
+  const call = (name: MeasurementFunction): number | null => {
+    if (!isOp('(')) return null;
+    pos++;
+    const values: number[] = [];
+    for (;;) {
+      const from = lineCell(tokens[pos]);
+      const to = from && isOp(':', pos + 1) ? lineCell(tokens[pos + 2]) : undefined;
+      if (from && isOp(':', pos + 1)) {
+        if (!to) return null;
+        pos += 3;
+        const range = { from, to };
+        const got = rangeValues ? rangeValues(range) : [valueOf({ kind: 'line', ...from }), valueOf({ kind: 'line', ...to })];
+        if (!got) missing = true;
+        else values.push(...got.map((v) => known(v)));
+      } else {
+        const v = expr();
+        if (v === null) return null;
+        values.push(v);
+      }
+      if (isOp(';')) { pos++; continue; }
+      if (isOp(')')) { pos++; break; }
+      return null;
+    }
+    if (name === 'SUM') return values.reduce((s, v) => s + v, 0);
+    // Zonder getallen (alleen lege vakken) is het 0, zoals in Excel.
+    if (values.length === 0) return 0;
+    return name === 'MIN' ? Math.min(...values) : Math.max(...values);
+  };
+
+  const result = expr();
+  if (result === null || pos !== tokens.length || missing) return null;
+  return Number.isFinite(result) ? result : null;
 }
 
 export interface ReferenceContext {
@@ -172,7 +386,7 @@ export function displayToFormula(
   let out = '';
   let last = 0;
   for (const m of trimmed.matchAll(/\[([^\]]*)\]/g)) {
-    const plain = canonicalNumbers(trimmed.slice(last, m.index), ctx.decimal);
+    const plain = canonicalSegment(trimmed.slice(last, m.index), ctx.decimal);
     if (plain === null) return { error: 'invalid' };
     out += plain;
     last = m.index! + m[0].length;
@@ -194,26 +408,37 @@ export function displayToFormula(
     if (matches[0].id === ctx.post.id) return { error: 'self', ref: m[0] };
     out += `{p:${matches[0].id}}`;
   }
-  const rest = canonicalNumbers(trimmed.slice(last), ctx.decimal);
+  const rest = canonicalSegment(trimmed.slice(last), ctx.decimal);
   if (rest === null) return { error: 'invalid' };
   out += rest;
-  // Klopt de vorm? Elke verwijzing als 1.
-  if (evaluateReferenceFormula(out, () => 1) === null && evaluateReferenceFormula(out, () => 2) === null) {
+  // Klopt de vorm? Elke verwijzing als 1 (of 2, voor een deling door een verschil).
+  if (evaluateReferenceFormula(out, () => 1, () => [1]) === null && evaluateReferenceFormula(out, () => 2, () => [2]) === null) {
     return { error: 'invalid' };
   }
   return { formula: out };
 }
 
-/** Getallen in een stuk formule naar een punt als decimaalteken; `null` bij een onleesbaar getal. */
-function canonicalNumbers(text: string, decimal: ',' | '.'): string | null {
+/**
+ * Een stuk formule tussen de verwijzingen naar de bewaarde vorm: getallen
+ * met een punt als decimaalteken, functienamen in hoofdletters, en een
+ * komma tussen de delen van een functie wordt een `;`. `null` bij een
+ * onleesbaar getal.
+ */
+function canonicalSegment(text: string, decimal: ',' | '.'): string | null {
   let bad = false;
-  const out = text.replace(/\d[\d.,]*/g, (tok) => {
+  const out = text.replace(/\d[\d.,]*/g, (whole) => {
+    // Een komma of punt direct na een getal hoort er niet bij ("2;" of "SUM(2,[R1.L])").
+    const tok = whole.replace(/[.,]+$/, '');
+    const tail = whole.slice(tok.length);
     // Zoals in een gewone formule: "2.125" is ook met een komma als decimaalteken 2,125.
     const n = parseFormulaNumber(tok, decimal);
-    if (n === null || !Number.isFinite(n)) { bad = true; return tok; }
-    return plainNumber(n);
+    if (n === null || !Number.isFinite(n)) { bad = true; return whole; }
+    return plainNumber(n) + tail;
   });
-  return bad ? null : out;
+  if (bad) return null;
+  return out
+    .replace(/[A-Za-z]+/g, (name) => (isFunction(name.toUpperCase()) ? name.toUpperCase() : name))
+    .replace(/,/g, ';');
 }
 
 // Sleutels voor de rekengraaf; het teken U+0001 komt niet in een id voor, zodat een post-id als "p" niet botst.
@@ -274,8 +499,24 @@ export function resolveMeasurementReferences(items: CostItem[]): CostItem[] {
     if (memo !== undefined) return memo;
     if (cyclic.has(key) || visiting.has(key)) return line[field] ?? 0;
     visiting.add(key);
-    const v = evaluateReferenceFormula(formula!, (t) =>
-      t.kind === 'post' ? (t.itemId === post.id ? undefined : quantityOf(t.itemId)) : fieldOf(post, t.lineId, t.field));
+    const v = evaluateReferenceFormula(
+      formula!,
+      (t) => (t.kind === 'post' ? (t.itemId === post.id ? undefined : quantityOf(t.itemId)) : fieldOf(post, t.lineId, t.field)),
+      (range) => {
+        const cells = rangeCells(post.measurementLines, range);
+        if (!cells) return undefined;
+        const values: number[] = [];
+        for (const cell of cells) {
+          const source = post.measurementLines!.find((l) => l.id === cell.lineId)!;
+          // Een leeg vak telt niet mee (voor MIN en MAX), zoals in Excel.
+          if (source[cell.field] == null && !hasReferences(source.formulas?.[cell.field])) continue;
+          const cv = fieldOf(post, cell.lineId, cell.field);
+          if (cv === undefined) return undefined;
+          values.push(cv);
+        }
+        return values;
+      },
+    );
     visiting.delete(key);
     // Bron weg of formule zonder uitkomst: de laatste waarde.
     const value = v ?? line[field] ?? 0;
@@ -330,6 +571,7 @@ export function resolveMeasurementReferences(items: CostItem[]): CostItem[] {
  * wijziging in het tabelletje, vóór die in de store komt.
  */
 export function resolveLinesForPost(items: readonly CostItem[], postId: string, lines: MeasurementLine[]): MeasurementLine[] {
+  lines = shrinkRanges(items.find((i) => i.id === postId)?.measurementLines, lines);
   const next = items.map((i) => (i.id === postId ? { ...i, measurementLines: lines } : i));
   return resolveMeasurementReferences(next).find((i) => i.id === postId)?.measurementLines ?? lines;
 }
@@ -379,7 +621,8 @@ function reachesItself(byId: Map<string, CostItem>, postId: string, lineId: stri
     const [, pId, lId, f] = key.split(SEP) as [string, string, string, MeasurementField];
     const post = byId.get(pId);
     const formula = post?.measurementLines?.find((l) => l.id === lId)?.formulas?.[f];
-    return formulaReferences(formula).map((t) => (t.kind === 'post' ? postKey(t.itemId) : fieldKey(pId, t.lineId, t.field)));
+    return lineDependencies(formula, post?.measurementLines)
+      .map((t) => (t.kind === 'post' ? postKey(t.itemId) : fieldKey(pId, t.lineId, t.field)));
   };
   stack.push(...depsOf(start));
   while (stack.length > 0) {
@@ -426,4 +669,76 @@ export function remapPostReferences(lines: MeasurementLine[] | undefined, idMap:
     ])) as MeasurementLine['formulas'];
     return { ...line, formulas };
   });
+}
+
+/**
+ * Reeksen bijwerken na het weghalen van regels (#139): is het begin of het
+ * eind van een reeks weg, dan krimpt de reeks naar de eerste regel die er
+ * binnen de oude reeks nog is, zoals in Excel. Is de hele reeks weg, dan
+ * blijft hij staan; het vak houdt dan zijn laatste waarde, met een melding.
+ * Zonder weggehaalde regels komt dezelfde lijst terug.
+ */
+export function shrinkRanges(oldLines: readonly MeasurementLine[] | undefined, lines: MeasurementLine[]): MeasurementLine[] {
+  if (!oldLines?.length) return lines;
+  const kept = new Set(lines.filter((l) => !l.subtotal).map((l) => l.id));
+  if (oldLines.every((l) => l.subtotal || kept.has(l.id))) return lines;
+  const oldIndex = new Map(oldLines.map((l, i) => [l.id, i]));
+  let changed = false;
+  const next = lines.map((line) => {
+    if (!line.formulas || !MEASUREMENT_FIELDS.some((f) => line.formulas?.[f]?.includes(':{'))) return line;
+    const formulas = { ...line.formulas };
+    let lineChanged = false;
+    for (const field of MEASUREMENT_FIELDS) {
+      const formula = formulas[field];
+      if (!formula?.includes(':{')) continue;
+      const updated = formula.replace(RANGE, (whole, fromId: string, fromField: string, toId: string, toField: string) => {
+        if (kept.has(fromId) && kept.has(toId)) return whole;
+        const i = oldIndex.get(fromId);
+        const j = oldIndex.get(toId);
+        if (i === undefined || j === undefined) return whole;
+        const survivors = oldLines.slice(Math.min(i, j), Math.max(i, j) + 1).filter((l) => kept.has(l.id));
+        if (survivors.length === 0) return whole;
+        // De volgorde van begin en eind blijft zoals hij was.
+        const first = i <= j ? survivors[0] : survivors[survivors.length - 1];
+        const lastLine = i <= j ? survivors[survivors.length - 1] : survivors[0];
+        const from = kept.has(fromId) ? fromId : first.id;
+        const to = kept.has(toId) ? toId : lastLine.id;
+        return `{r:${from}:${fromField}}:{r:${to}:${toField}}`;
+      });
+      if (updated !== formula) { formulas[field] = updated; lineChanged = true; }
+    }
+    if (!lineChanged) return line;
+    changed = true;
+    return { ...line, formulas };
+  });
+  return changed ? next : lines;
+}
+
+/**
+ * De vakken van deze post (`regel-id:vak`) waar een getypte formule naar
+ * verwijst, ook alle vakken van een reeks (`[R1.L]:[R3.L]`): om ze tijdens
+ * het typen te omlijnen, zoals in Excel.
+ */
+export function referencedCellsInText(
+  text: string,
+  lines: readonly Pick<MeasurementLine, 'id' | 'subtotal'>[],
+  codes: ReferenceCodes,
+): Set<string> {
+  const cells = new Set<string>();
+  const fieldByCode = new Map(MEASUREMENT_FIELDS.map((f) => [codes[f].toLocaleUpperCase(), f]));
+  const ref = String.raw`\[\s*${escapeRegExp(codes.line)}\s*(\d+)\s*[.:]\s*(\p{L}+)\s*\]`;
+  const pattern = new RegExp(String.raw`${ref}(?:\s*:\s*${ref})?`, 'giu');
+  const cellOf = (nr: string, code: string): LineCell | undefined => {
+    const line = lines[Number(nr) - 1];
+    const field = fieldByCode.get(code.toLocaleUpperCase());
+    return line && field ? { lineId: line.id, field } : undefined;
+  };
+  for (const m of text.matchAll(pattern)) {
+    const from = cellOf(m[1], m[2]);
+    if (!from) continue;
+    const to = m[3] !== undefined ? cellOf(m[3], m[4]) : undefined;
+    const range = to ? rangeCells(lines, { from, to }) : undefined;
+    for (const cell of range ?? [from]) cells.add(`${cell.lineId}:${cell.field}`);
+  }
+  return cells;
 }

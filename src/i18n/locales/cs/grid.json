@@ -287,6 +287,8 @@
     },
     "refHint": "Napište = a klikněte na pole této položky nebo na jinou položku, abyste na ni odkázali",
     "refLineHint": "{{ref}}: řádek {{line}}, {{field}}",
+    "refRangeHint": "{{range}}: řádky {{first}} až {{last}}",
+    "refFunctionsHint": "Přetažením nebo kliknutím se Shiftem vyberete oblast, např. {{example}}. Také MIN a MAX.",
     "refUnknown": "{{ref}} neexistuje; pole nebylo změněno",
     "refSelf": "Pole nemůže odkazovat samo na sebe ani na vlastní položku",
     "refInvalid": "Tento vzorec nelze přečíst; pole nebylo změněno",

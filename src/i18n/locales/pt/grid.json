@@ -287,6 +287,8 @@
     },
     "refHint": "Escreva = e clique num campo deste item, ou noutro item, para fazer referência a ele",
     "refLineHint": "{{ref}}: linha {{line}}, {{field}}",
+    "refRangeHint": "{{range}}: linhas {{first}} a {{last}}",
+    "refFunctionsHint": "Arraste ou Shift+clique para um intervalo, p. ex. {{example}}. Também MIN e MAX.",
     "refUnknown": "{{ref}} não existe; o campo não foi alterado",
     "refSelf": "Um campo não pode fazer referência a si próprio nem ao seu próprio item",
     "refInvalid": "Esta fórmula não pode ser lida; o campo não foi alterado",

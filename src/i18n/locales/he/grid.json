@@ -287,6 +287,8 @@
     },
     "refHint": "הקלידו = ולחצו על שדה בסעיף זה או על סעיף אחר כדי להפנות אליו",
     "refLineHint": "{{ref}}: שורה {{line}}, {{field}}",
+    "refRangeHint": "{{range}}: שורות {{first}} עד {{last}}",
+    "refFunctionsHint": "גררו או לחצו עם Shift לטווח, למשל {{example}}. יש גם MIN ו-MAX.",
     "refUnknown": "{{ref}} לא קיים; השדה לא שונה",
     "refSelf": "שדה אינו יכול להפנות לעצמו או לסעיף שלו",
     "refInvalid": "לא ניתן לקרוא את הנוסחה; השדה לא שונה",

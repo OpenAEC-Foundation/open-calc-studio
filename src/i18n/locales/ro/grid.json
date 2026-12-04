@@ -287,6 +287,8 @@
     },
     "refHint": "Tastați = și faceți clic pe un câmp al acestui articol sau pe alt articol pentru a face referire la el",
     "refLineHint": "{{ref}}: rândul {{line}}, {{field}}",
+    "refRangeHint": "{{range}}: rândurile {{first}}–{{last}}",
+    "refFunctionsHint": "Trageți sau Shift+clic pentru un interval, de ex. {{example}}. Și MIN și MAX.",
     "refUnknown": "{{ref}} nu există; câmpul nu a fost modificat",
     "refSelf": "Un câmp nu poate face referire la el însuși sau la propriul articol",
     "refInvalid": "Această formulă nu poate fi citită; câmpul nu a fost modificat",
