@@ -80,7 +80,7 @@ export const ReportPreview: React.FC = () => {
           schedule: reportRequestSchedule(schedule),
           items: reportRequestItems(reportItems),
           reportView,
-          measurementSheet: measurementSheetFor(reportView, reportItems),
+          measurementSheet: measurementSheetFor(reportView, reportItems, schedule),
           pageSize,
           pageOrientation,
           showHoeveelheid: reportShowQuantities,

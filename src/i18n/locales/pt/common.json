@@ -1367,5 +1367,13 @@
     "placeAfter": "Colocar depois de",
     "whyFirst": "Já está no topo.",
     "whyLast": "Já está no fundo."
+  },
+  "measurementSettings": {
+    "title": "Mapa de medições",
+    "decimals": "Casas decimais",
+    "default": "predefinição",
+    "summary": "Casas decimais: {{decimals}}",
+    "help": "Os resultados das linhas e o total são arredondados a este número de casas decimais. Os números que escreve ficam tal como os escreveu. Aplica-se também à impressão e ao BC3.",
+    "undo": "Mapa de medições: casas decimais"
   }
 }

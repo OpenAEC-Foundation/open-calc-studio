@@ -1366,5 +1366,13 @@
     "placeAfter": "Weka baada ya",
     "whyFirst": "Tayari iko juu kabisa.",
     "whyLast": "Tayari iko chini kabisa."
+  },
+  "measurementSettings": {
+    "title": "Kitabu cha vipimo",
+    "decimals": "Nafasi za desimali",
+    "default": "chaguo-msingi",
+    "summary": "Nafasi za desimali: {{decimals}}",
+    "help": "Matokeo ya mistari na jumla hukadiriwa hadi nafasi hizi za desimali. Namba unazoandika hubaki kama ulivyoziandika. Inahusu pia uchapishaji na BC3.",
+    "undo": "Kitabu cha vipimo: nafasi za desimali"
   }
 }

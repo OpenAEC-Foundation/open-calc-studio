@@ -1366,5 +1366,13 @@
     "placeAfter": "Placer efter",
     "whyFirst": "Står allerede øverst.",
     "whyLast": "Står allerede nederst."
+  },
+  "measurementSettings": {
+    "title": "Opmåling",
+    "decimals": "Decimaler",
+    "default": "standard",
+    "summary": "Decimaler: {{decimals}}",
+    "help": "Linjeresultater og summen afrundes til dette antal decimaler. Tal, du selv skriver, forbliver som du skrev dem. Gælder også udskriften og BC3.",
+    "undo": "Opmåling: decimaler"
   }
 }

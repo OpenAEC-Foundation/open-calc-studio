@@ -61,7 +61,7 @@ export async function exportPdf(data: Record<string, unknown>): Promise<string> 
     schedule,
     items: reportItems,
     reportView,
-    measurementSheet: measurementSheetFor(reportView, reportItems),
+    measurementSheet: measurementSheetFor(reportView, reportItems, schedule),
     pageSize: (data.pageSize as string) || store.pageSize,
     pageOrientation: (data.pageOrientation as string) || store.pageOrientation,
     showHoeveelheid: reportShowQuantities,

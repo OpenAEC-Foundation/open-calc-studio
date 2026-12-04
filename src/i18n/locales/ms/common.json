@@ -1366,5 +1366,13 @@
     "placeAfter": "Letak selepas",
     "whyFirst": "Sudah berada paling atas.",
     "whyLast": "Sudah berada paling bawah."
+  },
+  "measurementSettings": {
+    "title": "Buku ukuran",
+    "decimals": "Tempat perpuluhan",
+    "default": "lalai",
+    "summary": "Tempat perpuluhan: {{decimals}}",
+    "help": "Hasil baris dan jumlah dibundarkan kepada bilangan tempat perpuluhan ini. Nombor yang anda taip kekal seperti ditaip. Juga terpakai pada cetakan dan BC3.",
+    "undo": "Buku ukuran: tempat perpuluhan"
   }
 }

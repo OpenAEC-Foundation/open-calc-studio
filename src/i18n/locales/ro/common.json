@@ -1369,5 +1369,13 @@
     "placeAfter": "Plasează după",
     "whyFirst": "Este deja sus de tot.",
     "whyLast": "Este deja jos de tot."
+  },
+  "measurementSettings": {
+    "title": "Antemăsurătoare",
+    "decimals": "Zecimale",
+    "default": "implicit",
+    "summary": "Zecimale: {{decimals}}",
+    "help": "Rezultatele rândurilor și totalul se rotunjesc la acest număr de zecimale. Numerele pe care le tastați rămân cum le-ați scris. Se aplică și la tipărire și la BC3.",
+    "undo": "Antemăsurătoare: zecimale"
   }
 }

@@ -66,7 +66,8 @@ export default function WizardModal({ open, onClose }: WizardModalProps) {
     }));
 
     const newItems = [...items, ...wizardItems];
-    setItems(recalculateItems(newItems, undefined, useAppStore.getState().schedule.priceRounding));
+    const { schedule } = useAppStore.getState();
+    setItems(recalculateItems(newItems, undefined, schedule.priceRounding, schedule.measurementDecimals));
     const state = useAppStore.getState();
     state.updateDocument(state.activeDocumentId, { isModified: true });
     handleClose();

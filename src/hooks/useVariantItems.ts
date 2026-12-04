@@ -9,5 +9,6 @@ export function useVariantItems() {
   const activeBranchId = useAppStore(s => s.schedule.activeBranchId);
   const branches = useAppStore(s => s.schedule.branches);
   const priceRounding = useAppStore(s => s.schedule.priceRounding);
-  return useMemo(() => variantCalculatedItems(items, { branchesEnabled, activeBranchId, branches, priceRounding }), [items, branchesEnabled, activeBranchId, branches, priceRounding]);
+  const measurementDecimals = useAppStore(s => s.schedule.measurementDecimals);
+  return useMemo(() => variantCalculatedItems(items, { branchesEnabled, activeBranchId, branches, priceRounding, measurementDecimals }), [items, branchesEnabled, activeBranchId, branches, priceRounding, measurementDecimals]);
 }

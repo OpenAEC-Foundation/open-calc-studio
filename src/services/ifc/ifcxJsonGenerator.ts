@@ -2,6 +2,7 @@ import type { CostItem, CostSchedule, OfferteDocument } from '@/types/costModel'
 import { createDefaultProjectProperties } from '@/types/costModel';
 import { getGrandTotal } from '@/services/calculation/calculator';
 import { IFCX_MEASUREMENT_SCHEMAS, exportMeasurementLines } from '@/services/measurement/measurementLinesExchange';
+import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
 
 /**
  * IfcX JSON generator — IFC5-development (IfcX alpha) format
@@ -201,6 +202,7 @@ function buildCostItemNode(
   childrenByParent: Map<string, CostItem[]>,
   nextPath: (preferred: string | undefined) => string,
   out: IfcxNode[],
+  measurementDecimals: number,
 ): string {
   const path = nextPath(item.id);
   const isStagart = item.rowType.startsWith('staart_');
@@ -295,7 +297,7 @@ function buildCostItemNode(
   }
   // Meetregels (afmetingenstaat, #45): de hoeveelheid hierboven is hun som.
   if (item.measurementLines?.length) {
-    attributes['ifcx::ocs::measurementLines'] = exportMeasurementLines(item.measurementLines);
+    attributes['ifcx::ocs::measurementLines'] = exportMeasurementLines(item.measurementLines, measurementDecimals);
     if (item.measurementLinesCollapsed) attributes['ifcx::ocs::measurementLinesCollapsed'] = true;
   }
 
@@ -307,7 +309,7 @@ function buildCostItemNode(
   if (children && children.length > 0) {
     node.children = {};
     for (const [key, child] of childNames(children)) {
-      node.children[key] = buildCostItemNode(child, childrenByParent, nextPath, out);
+      node.children[key] = buildCostItemNode(child, childrenByParent, nextPath, out, measurementDecimals);
     }
   }
 
@@ -385,7 +387,7 @@ export function generateIfcxJson(
   const costItemNodes: IfcxNode[] = [];
   const costItemChildren: Record<string, string> = {};
   for (const [key, item] of childNames(topLevelItems)) {
-    costItemChildren[key] = buildCostItemNode(item, childrenByParent, nextPath, costItemNodes);
+    costItemChildren[key] = buildCostItemNode(item, childrenByParent, nextPath, costItemNodes, measurementDecimalsOf(schedule));
   }
 
   // Build schedule node

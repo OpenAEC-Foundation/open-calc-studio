@@ -50,12 +50,13 @@ const SchedulePanelInner: React.FC = () => {
   const activeBranchId = useAppStore((s) => s.schedule.activeBranchId);
   const branches = useAppStore((s) => s.schedule.branches);
   const priceRounding = useAppStore((s) => s.schedule.priceRounding);
+  const measurementDecimals = useAppStore((s) => s.schedule.measurementDecimals);
   // Alleen de actieve variant, net als het raster (`gridRows`): rijen van een
   // andere variant staan niet in het raster, dus ook niet in de boom, en de
   // bedragen tellen alleen die variant (knownbug 264).
   const items = useMemo(
-    () => variantCalculatedItems(allItems, { branchesEnabled, activeBranchId, branches, priceRounding }),
-    [allItems, branchesEnabled, activeBranchId, branches, priceRounding],
+    () => variantCalculatedItems(allItems, { branchesEnabled, activeBranchId, branches, priceRounding, measurementDecimals }),
+    [allItems, branchesEnabled, activeBranchId, branches, priceRounding, measurementDecimals],
   );
   const scheduleName = useAppStore((s) => s.schedule.name);
   const activeItemId = useAppStore((s) => s.activeItemId);

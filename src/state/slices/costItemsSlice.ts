@@ -9,8 +9,8 @@ import { appendHistory, shouldTrackField } from '@/services/history/itemHistory'
 import { getCachedOsUsername } from '@/services/system/osUser';
 import { buildGridRows } from '@/services/grid/gridRows';
 import { captureQuantityOrigin } from '@/services/quantity/quantityOrigin';
-import { measurementSum, quantityMatchesLines, sameQuantity } from '@/services/measurement/measurementLines';
-import { resolveLinesForPost } from '@/services/measurement/measurementRefs';
+import { measurementDecimalsOf, measurementSum, quantityMatchesLines, sameQuantity } from '@/services/measurement/measurementLines';
+import { resolveLinesForPost, withReferenceHistory } from '@/services/measurement/measurementRefs';
 // Eén generator voor GlobalIds: eerste teken 0-3, zoals IFC vraagt (knownbug 153).
 import { generateIfcGuid } from '@/services/ifc/ifcHelpers';
 
@@ -173,6 +173,8 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
    * afronding van een BC3-begroting stil terug.
    */
   const priceRounding = () => (get() as any).schedule?.priceRounding ?? null;
+  /** Decimalen van de afmetingenstaat (#139); om dezelfde reden bij elke herberekening. */
+  const measurementDecimals = () => (get() as any).schedule?.measurementDecimals as number | undefined;
   /** Mark the active document as modified */
   /**
    * Na in- of uitklappen verschuiven de rij-nummers in het raster. Een
@@ -245,7 +247,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
   // ongedaan maken arbeid met oude prijzen door terwijl de tarieven al nieuw
   // waren, en sprong de volgende losse bewerking stil naar een ander bedrag
   // (knownbug 10). Regels zonder norm houden hun direct ingevulde uurloon.
-  setItems: (items) => set((s: any) => ({ items: recalculateItems(items, effectiveTarieven(s.schedule), s.schedule?.priceRounding) })),
+  setItems: (items) => set((s: any) => ({ items: recalculateItems(items, effectiveTarieven(s.schedule), s.schedule?.priceRounding, s.schedule?.measurementDecimals) })),
 
   addItem: (parentId, afterIndex) => {
     const state = get();
@@ -272,7 +274,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
 
     const newItems = [...state.items];
     newItems.splice(insertIndex, 0, newItem);
-    set({ items: recalculateItems(newItems, undefined, priceRounding()) });
+    set({ items: recalculateItems(newItems, undefined, priceRounding(), measurementDecimals()) });
     markModified();
     return newItem.id;
   },
@@ -287,7 +289,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     };
     const newItems = [...state.items];
     newItems.splice(findInsertIndex(state.items, parentId, afterItemId), 0, newItem);
-    set({ items: recalculateItems(newItems, undefined, priceRounding()) });
+    set({ items: recalculateItems(newItems, undefined, priceRounding(), measurementDecimals()) });
     markModified();
     return newItem.id;
   },
@@ -304,7 +306,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     };
     const newItems = [...state.items];
     newItems.splice(findInsertIndex(state.items, parentId, afterItemId), 0, newItem);
-    set({ items: recalculateItems(newItems, undefined, priceRounding()) });
+    set({ items: recalculateItems(newItems, undefined, priceRounding(), measurementDecimals()) });
     markModified();
     return newItem.id;
   },
@@ -321,7 +323,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     };
     const newItems = [...state.items];
     newItems.splice(findInsertIndex(state.items, parentId, afterItemId), 0, newItem);
-    set({ items: recalculateItems(newItems, undefined, priceRounding()) });
+    set({ items: recalculateItems(newItems, undefined, priceRounding(), measurementDecimals()) });
     markModified();
     return newItem.id;
   },
@@ -376,7 +378,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     };
     const newItems = [...state.items];
     newItems.splice(findInsertIndex(state.items, parentId, afterItemId), 0, newItem);
-    set({ items: recalculateItems(newItems, undefined, priceRounding()) });
+    set({ items: recalculateItems(newItems, undefined, priceRounding(), measurementDecimals()) });
     markModified();
     return newItem.id;
   },
@@ -390,7 +392,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     };
     const newItems = [...state.items];
     newItems.splice(findInsertIndex(state.items, parentId, afterItemId), 0, newItem);
-    set({ items: recalculateItems(newItems, undefined, priceRounding()) });
+    set({ items: recalculateItems(newItems, undefined, priceRounding(), measurementDecimals()) });
     markModified();
     return newItem.id;
   },
@@ -415,7 +417,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
         stack.push(childId);
       }
     }
-    set({ items: recalculateItems(state.items.filter((i) => !idsToDelete.has(i.id)), undefined, priceRounding()) });
+    set({ items: recalculateItems(state.items.filter((i) => !idsToDelete.has(i.id)), undefined, priceRounding(), measurementDecimals()) });
     markModified();
   },
 
@@ -432,7 +434,8 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     const historyUser = getCachedOsUsername();
     const historyNow = Date.now();
     set((s: any) => ({
-      items: recalculateItems(
+      // Posten die via een verwijzing (#45) meeveranderen, krijgen ook een regel in hun historie (#139).
+      items: withReferenceHistory(s.items, recalculateItems(
         s.items.map((item: any) => {
           if (item.id !== id) return item;
           const updated = { ...item, [field]: value };
@@ -450,7 +453,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
           // eerst; andere wegen (paneel, MCP, koppelingen) volgen dezelfde regel.
           // Precies de som intypen houdt ze juist (een bestand van buiten kan iets afwijken).
           if (field === 'quantity' && item.measurementLines?.length && !sameQuantity(item.quantity, value as number | null)
-            && !quantityMatchesLines({ quantity: value as number | null, measurementLines: item.measurementLines })) {
+            && !quantityMatchesLines({ quantity: value as number | null, measurementLines: item.measurementLines }, measurementDecimalsOf(s.schedule))) {
             delete updated.measurementLines;
           }
           // Een koppeling (Excel, PDF, IFC, deelblad) wordt de bron van de
@@ -483,7 +486,8 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
         }),
         tarieven ?? effectiveTarieven(s.schedule),
         s.schedule?.priceRounding,
-      ),
+        s.schedule?.measurementDecimals,
+      ), id, historyUser, historyNow),
     }));
     markModified();
   },
@@ -494,7 +498,8 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     if (!post || (post.rowType !== 'begrotingspost' && post.rowType !== 'bewakingspost')) return;
     // Vakken met een verwijzing (#45) meteen doorrekenen, zodat de hoeveelheid,
     // de historie en de middelen de goede waarde krijgen.
-    if (lines?.length) lines = resolveLinesForPost(state.items, id, lines);
+    const decimals = measurementDecimalsOf(state.schedule);
+    if (lines?.length) lines = resolveLinesForPost(state.items, id, lines, decimals);
     const historyUser = getCachedOsUsername();
     const historyNow = Date.now();
     if (!lines || lines.length === 0) {
@@ -509,13 +514,13 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
       return;
     }
     const oldQty = post.quantity;
-    const newQty = measurementSum(lines);
+    const newQty = measurementSum(lines, decimals);
     const changed = !sameQuantity(oldQty, newQty);
     // Middelen volgen alleen een echt aantal: vanaf leeg of 0 zou elk middel
     // met aantal 0 of leeg (bv. een 0%-regel uit BC3) ineens meetellen.
     const scaleResources = changed && oldQty != null && oldQty !== 0;
     set((s: any) => ({
-      items: recalculateItems(
+      items: withReferenceHistory(s.items, recalculateItems(
         s.items.map((item: any) => {
           if (item.id === id) {
             const updated = { ...item, measurementLines: lines, quantity: newQty, excelLink: null, quantityLink: null, quantityOrigin: undefined };
@@ -532,7 +537,8 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
         }),
         effectiveTarieven(s.schedule),
         s.schedule?.priceRounding,
-      ),
+        s.schedule?.measurementDecimals,
+      ), id, historyUser, historyNow),
     }));
     markModified();
   },
@@ -698,7 +704,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
       if (!placed.has(it.id)) newItems.push(replaced.get(it.id) ?? it);
     }
 
-    set({ items: recalculateItems(newItems, undefined, priceRounding()) });
+    set({ items: recalculateItems(newItems, undefined, priceRounding(), measurementDecimals()) });
     markModified();
     selectMovedRows(topLevelMovers);
   },
@@ -716,7 +722,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     const newItems = state.items.map((i) =>
       i.id === id ? { ...i, parentId: newParent.id, depth: newParent.depth + 1 } : i
     );
-    set({ items: recalculateItems(newItems, undefined, priceRounding()) });
+    set({ items: recalculateItems(newItems, undefined, priceRounding(), measurementDecimals()) });
     markModified();
   },
 
@@ -729,7 +735,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     const newItems = state.items.map((i) =>
       i.id === id ? { ...i, parentId: parent.parentId, depth: Math.max(0, item.depth - 1) } : i
     );
-    set({ items: recalculateItems(newItems, undefined, priceRounding()) });
+    set({ items: recalculateItems(newItems, undefined, priceRounding(), measurementDecimals()) });
     markModified();
   },
 
@@ -862,20 +868,21 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
         }),
         tarieven,
         state.schedule?.priceRounding,
+        state.schedule?.measurementDecimals,
       ),
     });
     markModified();
   },
 
   recalculate: () => {
-    set((state: any) => ({ items: recalculateItems(state.items, undefined, state.schedule?.priceRounding) }));
+    set((state: any) => ({ items: recalculateItems(state.items, undefined, state.schedule?.priceRounding, state.schedule?.measurementDecimals) }));
   },
 
   prorateUrenByTariefGroep: (tariefGroep, newTotal) => {
     set((s: any) => {
       const tarieven = effectiveTarieven(s.schedule);
       const rescaled = prorateUrenForTariefGroep(s.items, tariefGroep, newTotal);
-      return { items: recalculateItems(rescaled, tarieven, s.schedule?.priceRounding) };
+      return { items: recalculateItems(rescaled, tarieven, s.schedule?.priceRounding, s.schedule?.measurementDecimals) };
     });
     markModified();
   },
@@ -884,7 +891,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     set((s: any) => {
       const tarieven = effectiveTarieven(s.schedule);
       const rescaled = prorateUrenAll(s.items, newTotal);
-      return { items: recalculateItems(rescaled, tarieven, s.schedule?.priceRounding) };
+      return { items: recalculateItems(rescaled, tarieven, s.schedule?.priceRounding, s.schedule?.measurementDecimals) };
     });
     markModified();
   },
@@ -893,7 +900,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     set((s: any) => {
       const tarieven = effectiveTarieven(s.schedule);
       const rescaled = prorateUrenForChapter(s.items, chapterId, newTotal);
-      return { items: recalculateItems(rescaled, tarieven, s.schedule?.priceRounding) };
+      return { items: recalculateItems(rescaled, tarieven, s.schedule?.priceRounding, s.schedule?.measurementDecimals) };
     });
     markModified();
   },

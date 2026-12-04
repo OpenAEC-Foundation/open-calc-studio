@@ -1367,5 +1367,13 @@
     "placeAfter": "Placer après",
     "whyFirst": "Déjà tout en haut.",
     "whyLast": "Déjà tout en bas."
+  },
+  "measurementSettings": {
+    "title": "Métré",
+    "decimals": "Décimales",
+    "default": "par défaut",
+    "summary": "Décimales: {{decimals}}",
+    "help": "Les résultats des lignes et le total sont arrondis à ce nombre de décimales. Les nombres que vous saisissez restent tels quels. S’applique aussi à l’impression et au BC3.",
+    "undo": "Métré: décimales"
   }
 }

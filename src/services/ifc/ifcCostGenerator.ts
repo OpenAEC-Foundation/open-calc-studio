@@ -3,6 +3,7 @@ import { createDefaultProjectProperties } from '@/types/costModel';
 import { getGrandTotal } from '@/services/calculation/calculator';
 import { encodeStepString, formatStepFloat, generateIfcGuid, isoTimestamp, toIfcGlobalId } from './ifcHelpers';
 import { exportMeasurementLines } from '@/services/measurement/measurementLinesExchange';
+import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
 
 interface StepLine {
   id: number;
@@ -398,7 +399,7 @@ export function generateIfcCostFile(schedule: CostSchedule, items: CostItem[], o
         return id;
       };
       const text = (v: string) => `IFCTEXT('${encodeStepString(v)}')`;
-      const lineIds = exportMeasurementLines(item.measurementLines).map((line, index) => {
+      const lineIds = exportMeasurementLines(item.measurementLines, measurementDecimalsOf(schedule)).map((line, index) => {
         const members = [single('Description', text(line.description))];
         for (const [name, value] of [['Count', line.count], ['Length', line.length], ['Width', line.width], ['Height', line.height]] as const) {
           if (value != null) members.push(single(name, `IFCREAL(${formatStepFloat(value)})`));

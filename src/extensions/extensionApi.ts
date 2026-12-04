@@ -68,7 +68,7 @@ export function createExtensionApi(
       },
       recalculate() {
         const store = useAppStore.getState();
-        store.setItems(recalculateItems(store.items, undefined, store.schedule.priceRounding));
+        store.setItems(recalculateItems(store.items, undefined, store.schedule.priceRounding, store.schedule.measurementDecimals));
       },
       pushHistory(label: string) {
         const store = useAppStore.getState();

@@ -5,6 +5,7 @@
  */
 import type { ReportContext } from '@/i18n/reportI18n';
 import type { MeasurementSheetEntry, MeasurementSheetLine } from '@/services/measurement/measurementSheet';
+import { MEASUREMENT_DECIMALS, measurementDisplayDecimals } from '@/services/measurement/measurementLines';
 
 /** Kolommen van de afmetingenstaat, in volgorde (zie ook measurements.rs). */
 export const MEASUREMENT_SHEET_COLUMNS = [
@@ -23,10 +24,15 @@ function escapeHtml(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-/** Getalnotatie zoals in het grid: aantallen 0–3 decimalen, maten en uitkomsten 2–3. */
-export function measurementFormatters(intlLocale: string) {
-  const count = new Intl.NumberFormat(intlLocale, { minimumFractionDigits: 0, maximumFractionDigits: 3 });
-  const measure = new Intl.NumberFormat(intlLocale, { minimumFractionDigits: 2, maximumFractionDigits: 3 });
+/**
+ * Getalnotatie zoals in het grid: aantallen 0–3 decimalen, maten en
+ * uitkomsten 2–3; met een andere instelling van de afmetingenstaat (#139)
+ * schuift dat mee (zie `measurementDisplayDecimals`).
+ */
+export function measurementFormatters(intlLocale: string, decimals: number = MEASUREMENT_DECIMALS) {
+  const { min, max } = measurementDisplayDecimals(decimals);
+  const count = new Intl.NumberFormat(intlLocale, { minimumFractionDigits: 0, maximumFractionDigits: max });
+  const measure = new Intl.NumberFormat(intlLocale, { minimumFractionDigits: min, maximumFractionDigits: max });
   return {
     count: (v: number | null) => (v == null ? '' : count.format(v)),
     measure: (v: number | null) => (v == null ? '' : measure.format(v)),
@@ -37,7 +43,9 @@ const COLS = MEASUREMENT_SHEET_COLUMNS.length;
 
 export function measurementSheetRowsHtml(entries: readonly MeasurementSheetEntry[], ctx: ReportContext): string {
   const { t } = ctx;
-  const fmt = measurementFormatters(ctx.intlLocale);
+  // Alle posten van één begroting hebben dezelfde decimalen; de eerste post bepaalt ze.
+  const firstPost = entries.find((e) => e.kind === 'post');
+  const fmt = measurementFormatters(ctx.intlLocale, firstPost?.kind === 'post' ? firstPost.decimals : MEASUREMENT_DECIMALS);
   if (entries.length === 0) {
     return `<tr><td colspan="${COLS}" class="desc measure-empty">${escapeHtml(t('measurements.none'))}</td></tr>`;
   }

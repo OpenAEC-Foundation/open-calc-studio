@@ -1,5 +1,5 @@
 import type { MeasurementField, MeasurementLine } from '@/types/costModel';
-import { MEASUREMENT_FIELDS, lineValue, subtotalValue } from './measurementLines';
+import { MEASUREMENT_DECIMALS, MEASUREMENT_FIELDS, lineValue, subtotalValue } from './measurementLines';
 import { normalizeLineExpression } from './lineExpression';
 import { hasReferences } from './measurementRefs';
 
@@ -38,8 +38,11 @@ export interface ExchangedMeasurementLine {
 
 const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 
-/** De regels zoals ze naar een bestand gaan, in volgorde. */
-export function exportMeasurementLines(lines: readonly MeasurementLine[]): ExchangedMeasurementLine[] {
+/**
+ * De regels zoals ze naar een bestand gaan, in volgorde. `decimals`: die van
+ * de afmetingenstaat (#139), zodat `value` gelijk is aan wat de app toont.
+ */
+export function exportMeasurementLines(lines: readonly MeasurementLine[], decimals: number = MEASUREMENT_DECIMALS): ExchangedMeasurementLine[] {
   return lines.map((line, index) => {
     const out: ExchangedMeasurementLine = { description: line.description ?? '' };
     for (const field of MEASUREMENT_FIELDS) {
@@ -56,7 +59,7 @@ export function exportMeasurementLines(lines: readonly MeasurementLine[]): Excha
     if (Object.keys(formulas).length > 0) out.formulas = formulas;
     if (line.expression) out.expression = line.expression;
     if (line.subtotal) out.subtotal = line.subtotal;
-    const value = line.subtotal ? subtotalValue(lines, index) : lineValue(line);
+    const value = line.subtotal ? subtotalValue(lines, index, decimals) : lineValue(line, decimals);
     if (Number.isFinite(value)) out.value = value;
     return out;
   });

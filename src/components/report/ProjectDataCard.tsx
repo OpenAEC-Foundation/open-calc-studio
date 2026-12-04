@@ -52,3 +52,5 @@ const icon = (paths: React.ReactNode) => (
 export const projectIcon = icon(<><path d="M3 21h18" /><path d="M5 21V7l7-4 7 4v14" /><path d="M9 21v-6h6v6" /></>);
 export const contractIcon = icon(<><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /><path d="M9 13h6M9 17h4" /></>);
 export const figuresIcon = icon(<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />);
+/** Liniaal: de afmetingenstaat (#139). */
+export const measurementIcon = icon(<><path d="M3 17 17 3l4 4L7 21z" /><path d="m7 13 2 2M10 10l2 2M13 7l2 2" /></>);

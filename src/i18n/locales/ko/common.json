@@ -1366,5 +1366,13 @@
     "placeAfter": "다음 뒤에 배치",
     "whyFirst": "이미 맨 위에 있습니다.",
     "whyLast": "이미 맨 아래에 있습니다."
+  },
+  "measurementSettings": {
+    "title": "물량 산출서",
+    "decimals": "소수 자릿수",
+    "default": "기본값",
+    "summary": "소수 자릿수: {{decimals}}",
+    "help": "각 행의 결과와 합계를 이 소수 자릿수로 반올림합니다. 직접 입력한 숫자는 입력한 그대로 유지됩니다. 인쇄와 BC3에도 적용됩니다.",
+    "undo": "물량 산출서: 소수 자릿수"
   }
 }

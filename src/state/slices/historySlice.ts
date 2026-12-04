@@ -20,9 +20,14 @@ interface HistoryEntry {
   priceLibraries?: string[];
   /** Projectland vóór deze stap ('' = geen land); alleen gezet als de stap het land wijzigt (issue #115). */
   country?: string;
+  /**
+   * Decimalen van de afmetingenstaat vóór deze stap; alleen gezet als de stap
+   * ze wijzigt (#139). `null` = geen instelling (de standaard 3).
+   */
+  measurementDecimals?: number | null;
 }
 
-type ScheduleExtra = Pick<HistoryEntry, 'currency' | 'priceCountry' | 'priceLibraries' | 'country'>;
+type ScheduleExtra = Pick<HistoryEntry, 'currency' | 'priceCountry' | 'priceLibraries' | 'country' | 'measurementDecimals'>;
 
 /**
  * Zet valuta en land van de prijsbibliotheek terug en geeft de huidige terug
@@ -34,6 +39,11 @@ function swapScheduleExtra(state: any, entry: HistoryEntry): ScheduleExtra {
   if (entry.currency !== undefined) { back.currency = state.schedule?.currency; restore.currency = entry.currency; }
   if (entry.priceCountry !== undefined) { back.priceCountry = priceCountryOf(state.schedule); restore.priceCountry = entry.priceCountry; }
   if (entry.priceLibraries !== undefined) { back.priceLibraries = activeLibrariesOf(state.schedule); restore.priceLibraries = [...entry.priceLibraries]; }
+  // Terug naar "geen instelling" wordt weer undefined, zodat het bestand als vanouds blijft.
+  if (entry.measurementDecimals !== undefined) {
+    back.measurementDecimals = state.schedule?.measurementDecimals ?? null;
+    restore.measurementDecimals = entry.measurementDecimals ?? undefined;
+  }
   // '' in de stap = geen land; in het schema staat dan niets.
   const country = entry.country !== undefined ? { country: entry.country || undefined } : {};
   if (entry.country !== undefined) back.country = typeof state.schedule?.country === 'string' ? state.schedule.country : '';
@@ -48,6 +58,7 @@ function definedExtra(extra: ScheduleExtra | undefined): ScheduleExtra {
   if (extra?.priceCountry !== undefined) out.priceCountry = extra.priceCountry;
   if (extra?.priceLibraries !== undefined) out.priceLibraries = [...extra.priceLibraries];
   if (extra?.country !== undefined) out.country = extra.country;
+  if (extra?.measurementDecimals !== undefined) out.measurementDecimals = extra.measurementDecimals;
   return out;
 }
 

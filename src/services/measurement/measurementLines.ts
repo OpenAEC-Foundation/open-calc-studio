@@ -1,5 +1,5 @@
-import type { CostItem, MeasurementField, MeasurementLine } from '@/types/costModel';
-import { roundHalfUp } from '@/services/calculation/priceRounding';
+import type { CostItem, CostSchedule, MeasurementField, MeasurementLine } from '@/types/costModel';
+import { isValidDecimals, roundHalfUp } from '@/services/calculation/priceRounding';
 import { parseNumericInput } from '@/utils/numericInput';
 import { parseLocaleNumber } from '@/utils/formatting';
 import { evaluateLineExpression } from './lineExpression';
@@ -13,13 +13,38 @@ import { evaluateLineExpression } from './lineExpression';
 export const MEASUREMENT_FIELDS: readonly MeasurementField[] = ['count', 'length', 'width', 'height'];
 
 /**
- * Decimalen van een meetregel en van de som. FIEBDC-3 rondt elke tussenstap
- * half-up af en rekent met de afgeronde waarde verder; voor meetregels is
- * dat DS in ~K, en Presto en CYPE schrijven daar 3. Zo is de som gelijk aan
- * die in het bronprogramma, en verdwijnt float-ruis (0,1 + 0,2).
+ * Standaarddecimalen van een meetregel en van de som. FIEBDC-3 rondt elke
+ * tussenstap half-up af en rekent met de afgeronde waarde verder; voor
+ * meetregels is dat DS in ~K, en Presto en CYPE schrijven daar 3. Zo is de
+ * som gelijk aan die in het bronprogramma, en verdwijnt float-ruis (0,1 + 0,2).
+ *
+ * Per begroting in te stellen (`schedule.measurementDecimals`, #139, 0 tot 6);
+ * een begroting zonder instelling rekent met deze 3, zoals altijd. Elke
+ * functie hieronder krijgt de decimalen mee, met 3 als standaard.
  */
 export const MEASUREMENT_DECIMALS = 3;
-const round = (n: number): number => roundHalfUp(n, MEASUREMENT_DECIMALS);
+/** Grootste instelbare aantal decimalen, net als bij de prijsafronding. */
+export const MAX_MEASUREMENT_DECIMALS = 6;
+
+/** Een bruikbaar aantal decimalen (geheel, 0 tot 6); anders de standaard 3. */
+export function normalizeMeasurementDecimals(d: unknown): number {
+  return isValidDecimals(d) && d <= MAX_MEASUREMENT_DECIMALS ? d : MEASUREMENT_DECIMALS;
+}
+
+/**
+ * Hoeveel decimalen het tabelletje en de afdruk tonen: maten en uitkomsten
+ * minstens 2 (of minder bij een instelling van 0 of 1), en hoogstens 3 of
+ * het ingestelde aantal als dat meer is. Een getypt getal kan fijner zijn dan
+ * de afronding, daarom niet minder dan 3. Een aantal heeft geen minimum.
+ */
+export function measurementDisplayDecimals(decimals: number): { min: number; max: number } {
+  return { min: Math.min(2, decimals), max: Math.max(MEASUREMENT_DECIMALS, decimals) };
+}
+
+/** De decimalen waarmee de afmetingenstaat van deze begroting rekent. */
+export function measurementDecimalsOf(schedule: Pick<CostSchedule, 'measurementDecimals'> | null | undefined): number {
+  return normalizeMeasurementDecimals(schedule?.measurementDecimals);
+}
 
 /** Aantal decimalen van een getal zoals het is ingevoerd (hoogstens 9). */
 function decimalsOf(n: number): number {
@@ -51,7 +76,8 @@ export function hasMeasurementLines(item: Pick<CostItem, 'measurementLines'>): b
  * tellen niet mee; zijn ze allemaal leeg, dan is de regel 0 (een regel met
  * alleen een omschrijving is een opmerking). Een tussentotaal telt niet mee.
  */
-export function lineValue(line: MeasurementLine): number {
+export function lineValue(line: MeasurementLine, decimals: number = MEASUREMENT_DECIMALS): number {
+  const round = (n: number): number => roundHalfUp(n, decimals);
   if (line.subtotal) return 0;
   if (line.expression) {
     // Regelformule: lege vakken tellen als 0; een formule die niets oplevert telt als 0.
@@ -70,31 +96,32 @@ export function lineValue(line: MeasurementLine): number {
 
 /**
  * Som van regelwaarden, afgerond op de decimalen van de fijnste regel (en
- * minstens 3): dat haalt float-ruis weg zonder getypte precisie te verliezen.
+ * minstens `decimals`): dat haalt float-ruis weg zonder getypte precisie te
+ * verliezen. Een getypt 1,255 blijft ook bij 2 decimalen 1,255.
  */
-function sumOf(values: number[]): number {
-  const decimals = values.reduce((d, v) => Math.max(d, decimalsOf(v)), MEASUREMENT_DECIMALS);
-  return roundHalfUp(values.reduce((s, v) => s + v, 0), decimals);
+function sumOf(values: number[], decimals: number): number {
+  const d = values.reduce((max, v) => Math.max(max, decimalsOf(v)), decimals);
+  return roundHalfUp(values.reduce((s, v) => s + v, 0), d);
 }
 
 /** De hoeveelheid die de regels samen opleveren. */
-export function measurementSum(lines: readonly MeasurementLine[] | undefined): number {
-  return sumOf((lines ?? []).map(lineValue));
+export function measurementSum(lines: readonly MeasurementLine[] | undefined, decimals: number = MEASUREMENT_DECIMALS): number {
+  return sumOf((lines ?? []).map((line) => lineValue(line, decimals)), decimals);
 }
 
 /**
  * Wat een tussentotaalregel toont: de som van de gewone regels sinds het
  * vorige tussentotaal ('partial') of vanaf het begin ('cumulative').
  */
-export function subtotalValue(lines: readonly MeasurementLine[], index: number): number {
+export function subtotalValue(lines: readonly MeasurementLine[], index: number, decimals: number = MEASUREMENT_DECIMALS): number {
   const line = lines[index];
-  if (!line?.subtotal) return lineValue(line);
+  if (!line?.subtotal) return lineValue(line, decimals);
   const values: number[] = [];
   for (let i = index - 1; i >= 0; i--) {
     if (lines[i].subtotal && line.subtotal === 'partial') break;
-    values.push(lineValue(lines[i]));
+    values.push(lineValue(lines[i], decimals));
   }
-  return sumOf(values);
+  return sumOf(values, decimals);
 }
 
 export function newMeasurementLine(partial: Partial<MeasurementLine> = {}): MeasurementLine {
@@ -386,14 +413,48 @@ export function pasteIntoMeasurementLines(
 }
 
 /**
- * Of de hoeveelheid van de post de som van de regels is, op de decimalen
- * van de meetregels. Wijkt hij af (een bestand van buiten, een oudere
- * versie), dan toont het tabelletje dat; de hoeveelheid blijft staan tot de
- * gebruiker kiest.
+ * Of de hoeveelheid van de post de som van de regels is. Wijkt hij af (een
+ * bestand van buiten, een oudere versie), dan toont het tabelletje dat; de
+ * hoeveelheid blijft staan tot de gebruiker kiest.
+ *
+ * De marge is een halve eenheid van de 3e decimaal, of fijner bij meer
+ * decimalen. Niet grover bij minder: bij 0 decimalen zou een hoeveelheid van
+ * 10,4 anders nog als de som 10 gelden.
  */
-export function quantityMatchesLines(item: Pick<CostItem, 'quantity' | 'measurementLines'>): boolean {
+export function quantityMatchesLines(item: Pick<CostItem, 'quantity' | 'measurementLines'>, decimals: number = MEASUREMENT_DECIMALS): boolean {
   if (!item.measurementLines?.length) return true;
-  return Math.abs((item.quantity ?? 0) - measurementSum(item.measurementLines)) < 0.5 * 10 ** -MEASUREMENT_DECIMALS;
+  const tolerance = 0.5 * 10 ** -Math.max(decimals, MEASUREMENT_DECIMALS);
+  return Math.abs((item.quantity ?? 0) - measurementSum(item.measurementLines, decimals)) < tolerance;
+}
+
+/**
+ * Andere decimalen voor de afmetingenstaat (#139): elke post waarvan de
+ * hoeveelheid de som van zijn regels was, krijgt de som op de nieuwe
+ * decimalen. Middelen die het aantal van de post volgden, volgen mee (zoals
+ * bij `setMeasurementLines`). Een post die al afweek (een bestand van
+ * buiten) blijft staan. Posten met een verwijzing rekent `recalculateItems`
+ * daarna verder door. Zonder wijziging komt dezelfde lijst terug.
+ */
+export function applyMeasurementDecimals(items: CostItem[], from: number, to: number): CostItem[] {
+  if (from === to) return items;
+  const changed = new Map<string, { oldQty: number | null; newQty: number }>();
+  for (const item of items) {
+    if (!item.measurementLines?.length || !canHaveMeasurementLines(item)) continue;
+    if (!quantityMatchesLines(item, from)) continue;
+    const newQty = measurementSum(item.measurementLines, to);
+    if (!sameQuantity(item.quantity, newQty)) changed.set(item.id, { oldQty: item.quantity, newQty });
+  }
+  if (changed.size === 0) return items;
+  return items.map((item) => {
+    const own = changed.get(item.id);
+    if (own) return { ...item, quantity: own.newQty };
+    // Middelen die het aantal van de post volgden; niet vanaf leeg of 0 (zie setMeasurementLines).
+    const parent = item.parentId ? changed.get(item.parentId) : undefined;
+    if (parent && item.rowType === 'regel' && parent.oldQty != null && parent.oldQty !== 0 && sameQuantity(item.quantity, parent.oldQty)) {
+      return { ...item, quantity: parent.newQty };
+    }
+    return item;
+  });
 }
 
 /** Of twee hoeveelheden gelijk genoeg zijn om als dezelfde te gelden (float-ruis). */

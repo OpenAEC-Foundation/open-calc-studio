@@ -1366,5 +1366,13 @@
     "placeAfter": "Elhelyezés ez után:",
     "whyFirst": "Már legfelül van.",
     "whyLast": "Már legalul van."
+  },
+  "measurementSettings": {
+    "title": "Felmérési napló",
+    "decimals": "Tizedesjegyek",
+    "default": "alapértelmezett",
+    "summary": "Tizedesjegyek: {{decimals}}",
+    "help": "A sorok eredményei és az összeg ennyi tizedesjegyre kerekítődnek. A beírt számok úgy maradnak, ahogy beírta őket. A nyomtatásra és a BC3-ra is vonatkozik.",
+    "undo": "Felmérési napló: tizedesjegyek"
   }
 }

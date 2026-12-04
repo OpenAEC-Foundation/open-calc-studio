@@ -530,7 +530,7 @@ describe('de regel blijft behouden in de store', () => {
     const { items, post } = cypePost();
     const anders = mk('begrotingspost', 'i1', { quantity: 1, normUnitPrice: 5, branchId: 'v2' } as never);
     const alle = recalculateItems([...items, anders], undefined, R2);
-    const scope = { branchesEnabled: true, activeBranchId: 'main', branches: [{ id: 'main', name: 'main', parentId: null }, { id: 'v2', name: 'v2', parentId: 'main' }] };
+    const scope = { branchesEnabled: true, activeBranchId: 'main', branches: [{ id: 'main', name: 'main', parentId: null }, { id: 'v2', name: 'v2', parentId: 'main' }], measurementDecimals: undefined };
     const met = variantCalculatedItems(alle, { ...scope, priceRounding: R2 });
     expect(met).not.toBe(alle); // de variant filtert echt
     expect(byId(met, post.id).total).toBe(4431.65);

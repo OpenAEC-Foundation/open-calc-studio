@@ -320,6 +320,13 @@ export interface CostSchedule {
    */
   priceRounding?: PriceRounding | null;
   /**
+   * Decimalen van de afmetingenstaat (#139): elke berekende regeluitkomst en
+   * de som worden half-up op zoveel decimalen afgerond (FIEBDC-3 DS in ~K).
+   * Een los getypt getal blijft zoals getypt. 0 tot 6; ontbreekt hij, dan 3,
+   * zoals altijd. Zie `services/measurement/measurementLines.ts`.
+   */
+  measurementDecimals?: number;
+  /**
    * Hoogte van de rapportkoptekst in mm (= positie van de accentlijn vanaf
    * de bovenrand). Het logo schaalt mee. undefined = automatisch
    * (10 mm met logo, 8 mm zonder).

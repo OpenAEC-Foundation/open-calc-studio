@@ -7,6 +7,7 @@ import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { getReportContext, type ReportContext } from '@/i18n/reportI18n';
 import { formatReportDate } from '@/utils/localDate';
 import { buildMeasurementSheet } from '@/services/measurement/measurementSheet';
+import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
 import { MEASUREMENT_SHEET_COLUMNS, MEASUREMENT_SHEET_CSS, measurementSheetRowsHtml } from './measurementSheetHtml';
 
 function escapeHtml(text: string): string {
@@ -342,7 +343,7 @@ function buildHtml(
   // Subtotaal van de laatste paragraaf
   tableRows += flushSubtotal();
 
-  if (view === 'afmetingenstaat') tableRows = measurementSheetRowsHtml(buildMeasurementSheet(items), ctx);
+  if (view === 'afmetingenstaat') tableRows = measurementSheetRowsHtml(buildMeasurementSheet(items, measurementDecimalsOf(schedule)), ctx);
 
   // Staartkosten section (only for views with total column)
   if (hasTotalCol && hasStaart && breakdown) {

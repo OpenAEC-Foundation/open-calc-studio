@@ -1366,5 +1366,13 @@
     "placeAfter": "Sijoita kohteen jälkeen",
     "whyFirst": "On jo ylimpänä.",
     "whyLast": "On jo alimpana."
+  },
+  "measurementSettings": {
+    "title": "Määräluettelo",
+    "decimals": "Desimaalit",
+    "default": "oletus",
+    "summary": "Desimaalit: {{decimals}}",
+    "help": "Rivien tulokset ja summa pyöristetään näin moneen desimaaliin. Itse kirjoittamasi luvut pysyvät sellaisina kuin kirjoitit ne. Koskee myös tulostetta ja BC3:a.",
+    "undo": "Määräluettelo: desimaalit"
   }
 }

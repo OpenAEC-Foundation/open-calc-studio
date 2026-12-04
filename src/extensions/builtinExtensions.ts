@@ -32,7 +32,7 @@ async function importSpreadsheetTable(file: File, originalError: unknown): Promi
   if (!mapping) throw new ImportCancelledError();
   // De kolomdialoog heeft de formule-uitkomsten al getoond (#88).
   const result = buildFromMapping(table, mapping, { formulaValuesReviewed: true });
-  return { ...result, items: recalculateItems(result.items, undefined, result.schedule?.priceRounding) };
+  return { ...result, items: recalculateItems(result.items, undefined, result.schedule?.priceRounding, result.schedule?.measurementDecimals) };
 }
 
 
@@ -200,7 +200,7 @@ export function registerBuiltinExtensions(): void {
       }
       return {
         schedule: result.schedule,
-        items: recalculateItems(result.items, undefined, result.schedule?.priceRounding),
+        items: recalculateItems(result.items, undefined, result.schedule?.priceRounding, result.schedule?.measurementDecimals),
         companyInfo: result.companyInfo,
       };
     },
@@ -226,7 +226,7 @@ export function registerBuiltinExtensions(): void {
       const result = importWpCalcFile(buffer);
       return {
         schedule: result.schedule,
-        items: recalculateItems(result.items, undefined, result.schedule?.priceRounding),
+        items: recalculateItems(result.items, undefined, result.schedule?.priceRounding, result.schedule?.measurementDecimals),
         companyInfo: result.companyInfo,
       };
     },
@@ -251,7 +251,7 @@ export function registerBuiltinExtensions(): void {
       const result = importRsx(text);
       return {
         schedule: result.schedule,
-        items: recalculateItems(result.items, undefined, result.schedule?.priceRounding),
+        items: recalculateItems(result.items, undefined, result.schedule?.priceRounding, result.schedule?.measurementDecimals),
         companyInfo: result.companyInfo,
         warnings: result.warnings,
         format: result.format,
@@ -279,7 +279,7 @@ export function registerBuiltinExtensions(): void {
       const result = await runImportWorker<ImportResult>('inschrijfstaat', buffer, file.name);
       return {
         schedule: result.schedule,
-        items: recalculateItems(result.items, undefined, result.schedule?.priceRounding),
+        items: recalculateItems(result.items, undefined, result.schedule?.priceRounding, result.schedule?.measurementDecimals),
         companyInfo: result.companyInfo,
       };
     },
@@ -316,7 +316,7 @@ export function registerBuiltinExtensions(): void {
       useAppStore.getState().setReportView('directie');
       return {
         schedule: result.schedule,
-        items: recalculateItems(result.items, effectiveTarieven(result.schedule), result.schedule?.priceRounding),
+        items: recalculateItems(result.items, effectiveTarieven(result.schedule), result.schedule?.priceRounding, result.schedule?.measurementDecimals),
         warnings: result.warnings,
       };
     },
@@ -342,7 +342,7 @@ export function registerBuiltinExtensions(): void {
       const result = await importXtbFile(buffer);
       return {
         schedule: result.schedule,
-        items: recalculateItems(result.items, undefined, result.schedule?.priceRounding),
+        items: recalculateItems(result.items, undefined, result.schedule?.priceRounding, result.schedule?.measurementDecimals),
         warnings: result.warnings,
       };
     },
@@ -368,7 +368,7 @@ export function registerBuiltinExtensions(): void {
       const result = importBc3File(buffer);
       return {
         schedule: result.schedule,
-        items: recalculateItems(result.items, undefined, result.schedule?.priceRounding),
+        items: recalculateItems(result.items, undefined, result.schedule?.priceRounding, result.schedule?.measurementDecimals),
         // Meldingen (o.a. "geen prijzen") + vertaalbare codes naar de UI.
         warnings: result.warnings,
         warningCodes: result.warningCodes,
@@ -397,7 +397,7 @@ export function registerBuiltinExtensions(): void {
       const result = importOnlvFile(await file.arrayBuffer());
       return {
         schedule: result.schedule,
-        items: recalculateItems(result.items, undefined, result.schedule?.priceRounding),
+        items: recalculateItems(result.items, undefined, result.schedule?.priceRounding, result.schedule?.measurementDecimals),
         warnings: result.warnings,
         warningCodes: result.warningCodes,
         format: result.format,

@@ -26,7 +26,8 @@
  */
 import type { CostItem, MeasurementField, MeasurementLine } from '@/types/costModel';
 import { parseFormulaNumber } from '@/utils/numericInput';
-import { MEASUREMENT_FIELDS, measurementSum, sameQuantity } from './measurementLines';
+import { appendHistory } from '@/services/history/itemHistory';
+import { MEASUREMENT_DECIMALS, MEASUREMENT_FIELDS, measurementSum, sameQuantity } from './measurementLines';
 
 export type ReferenceTarget =
   | { kind: 'line'; lineId: string; field: MeasurementField }
@@ -494,7 +495,7 @@ const postKey = (postId: string) => `P${SEP}${postId}`;
  * buiten), dan houdt het vak zijn laatste waarde. Zonder verwijzingen komt
  * dezelfde lijst terug.
  */
-export function resolveMeasurementReferences(items: CostItem[]): CostItem[] {
+export function resolveMeasurementReferences(items: CostItem[], decimals: number = MEASUREMENT_DECIMALS): CostItem[] {
   if (!items.some(postHasReferences)) return items;
   const byId = new Map(items.map((i) => [i.id, i]));
   const fieldValues = new Map<string, number>();
@@ -523,7 +524,7 @@ export function resolveMeasurementReferences(items: CostItem[]): CostItem[] {
     // Kring: de laatste waarde.
     if (visiting.has(key)) return post.quantity ?? 0;
     visiting.add(key);
-    const q = measurementSum(linesOf(post));
+    const q = measurementSum(linesOf(post), decimals);
     visiting.delete(key);
     postQuantities.set(postId, q);
     return q;
@@ -583,7 +584,7 @@ export function resolveMeasurementReferences(items: CostItem[]): CostItem[] {
   for (const post of items) {
     if (!isPost(post) || !postHasReferences(post)) continue;
     const lines = linesOf(post);
-    const newQty = quantityOf(post.id) ?? measurementSum(lines);
+    const newQty = quantityOf(post.id) ?? measurementSum(lines, decimals);
     const linesChanged = lines.some((l, i) => l !== post.measurementLines![i]);
     if (linesChanged || !sameQuantity(post.quantity, newQty)) changed.set(post.id, { lines, oldQty: post.quantity, newQty });
   }
@@ -607,13 +608,49 @@ export function resolveMeasurementReferences(items: CostItem[]): CostItem[] {
 }
 
 /**
+ * Wijzigingshistorie voor posten die via een verwijzing een andere
+ * hoeveelheid kregen (#139): een bewerking van de bron legt bij elke post die
+ * meeverandert ook "hoeveelheid van … naar …" vast, met dezelfde gebruiker
+ * en tijd. Zo kleuren ze mee bij "Wijzigingen bijhouden". `editedId` is de
+ * post die de gebruiker zelf bewerkte; die heeft zijn regel al (`null`: geen).
+ * `which` kiest de posten die meedoen: standaard die met een verwijzing; bij
+ * andere decimalen voor de afmetingenstaat elke post met meetregels. Zonder
+ * gewijzigde post komt `after` zelf terug.
+ */
+export function withReferenceHistory(
+  before: readonly CostItem[],
+  after: CostItem[],
+  editedId: string | null,
+  user: string,
+  nowMs: number,
+  which: (item: CostItem) => boolean = postHasReferences,
+): CostItem[] {
+  if (!after.some(which)) return after;
+  const oldQuantity = new Map(before.map((i) => [i.id, i.quantity]));
+  let changed = false;
+  const out = after.map((item) => {
+    if (item.id === editedId || !isPost(item) || !which(item) || !oldQuantity.has(item.id)) return item;
+    const old = oldQuantity.get(item.id) ?? null;
+    if (sameQuantity(old, item.quantity)) return item;
+    changed = true;
+    return { ...item, history: appendHistory(item, 'quantity', old, item.quantity, user, nowMs) };
+  });
+  return changed ? out : after;
+}
+
+/**
  * De regels van één post zoals ze na het doorrekenen worden: voor een
  * wijziging in het tabelletje, vóór die in de store komt.
  */
-export function resolveLinesForPost(items: readonly CostItem[], postId: string, lines: MeasurementLine[]): MeasurementLine[] {
+export function resolveLinesForPost(
+  items: readonly CostItem[],
+  postId: string,
+  lines: MeasurementLine[],
+  decimals: number = MEASUREMENT_DECIMALS,
+): MeasurementLine[] {
   lines = shrinkRanges(items.find((i) => i.id === postId)?.measurementLines, lines);
   const next = items.map((i) => (i.id === postId ? { ...i, measurementLines: lines } : i));
-  return resolveMeasurementReferences(next).find((i) => i.id === postId)?.measurementLines ?? lines;
+  return resolveMeasurementReferences(next, decimals).find((i) => i.id === postId)?.measurementLines ?? lines;
 }
 
 export type ReferenceProblem = 'missing' | 'cycle';

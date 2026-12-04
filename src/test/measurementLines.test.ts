@@ -260,7 +260,7 @@ describe('BC3', () => {
       ['', 1, 2, null, 2, 'a*b*d/2', undefined],
       ['', 0.5, 2, null, null, 'p*a^2*b', undefined],
     ]);
-    expect(p.measurementLines!.map(lineValue)).toEqual([30, 4, 0, 2, 1.571]);
+    expect(p.measurementLines!.map((l) => lineValue(l))).toEqual([30, 4, 0, 2, 1.571]);
     expect(r.warnings.some((w) => w.includes('meetregels'))).toBe(false);
   });
 

@@ -315,7 +315,7 @@ export default function HomeTab() {
       setItems(withQuantities(now.items));
     } else if (quantities.size > 0 && doc) {
       // Intussen naar een ander tabblad gegaan: het eigen document bijwerken.
-      now.updateDocument(documentId, { isModified: true, items: recalculateItems(withQuantities(doc.items), effectiveTarieven(doc.schedule), doc.schedule.priceRounding) });
+      now.updateDocument(documentId, { isModified: true, items: recalculateItems(withQuantities(doc.items), effectiveTarieven(doc.schedule), doc.schedule.priceRounding, doc.schedule.measurementDecimals) });
     }
     const msg = t('home.excelUpdated', { count: updateCount });
     if (errors.length > 0) {

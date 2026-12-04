@@ -8,10 +8,14 @@ import type { CostItem, CostSchedule, PriceRounding } from '@/types/costModel';
  * altijd mee), ofwel een zelf samengestelde scope; daarin is `priceRounding`
  * verplicht, zodat wie hem vergeet een compileerfout krijgt in plaats van
  * stil onafgeronde bedragen. Geen regel: geef expliciet `undefined` of `null`.
+ * Hetzelfde voor de decimalen van de afmetingenstaat (#139): `undefined` = 3.
  */
 export type VariantScope =
   | CostSchedule
-  | (Pick<CostSchedule, 'branchesEnabled' | 'activeBranchId' | 'branches'> & { priceRounding: PriceRounding | null | undefined });
+  | (Pick<CostSchedule, 'branchesEnabled' | 'activeBranchId' | 'branches'> & {
+    priceRounding: PriceRounding | null | undefined;
+    measurementDecimals: number | undefined;
+  });
 
 const cache = new WeakMap<CostItem[], { key: string; result: CostItem[] }>();
 
@@ -29,10 +33,10 @@ const cache = new WeakMap<CostItem[], { key: string; result: CostItem[] }>();
 export function variantCalculatedItems(items: CostItem[], schedule: VariantScope): CostItem[] {
   const scoped = variantItems(items, schedule);
   if (scoped.length === items.length) return items;
-  const key = JSON.stringify([schedule.activeBranchId, (schedule.branches ?? []).map(branch => [branch.id, branch.parentId]), schedule.priceRounding ?? null]);
+  const key = JSON.stringify([schedule.activeBranchId, (schedule.branches ?? []).map(branch => [branch.id, branch.parentId]), schedule.priceRounding ?? null, schedule.measurementDecimals ?? null]);
   const hit = cache.get(items);
   if (hit && hit.key === key) return hit.result;
-  const result = recalculateItems(scoped, undefined, schedule.priceRounding);
+  const result = recalculateItems(scoped, undefined, schedule.priceRounding, schedule.measurementDecimals);
   cache.set(items, { key, result });
   return result;
 }
