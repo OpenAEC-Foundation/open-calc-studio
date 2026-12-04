@@ -1,4 +1,5 @@
 import { uiText } from '../../i18n/uiText';
+import { composeIfcx, ifcxClassOf, isIfc5Flat } from './ifcxCompose';
 /**
  * Structuur-extractie: zet een ifcx-familiebestand (JSON) om in een boom van
  * IFC-OBJECTEN — niet de ruwe code, maar "wat zit erin": een IfcProject, een
@@ -60,11 +61,8 @@ function readGuid(obj: Record<string, unknown>): string | undefined {
 }
 
 function ifcTypeOf(obj: Record<string, unknown>): string | null {
-  const inh = obj.inherits;
-  if (Array.isArray(inh)) {
-    const t = inh.find((x) => typeof x === 'string' && /^Ifc/.test(x));
-    if (typeof t === 'string') return t;
-  }
+  const cls = ifcxClassOf(obj);
+  if (cls) return cls;
   if (typeof obj.type === 'string' && /^Ifc/.test(obj.type)) return obj.type;
   return null;
 }
@@ -119,7 +117,9 @@ export interface IfcSourceStructure {
 export function extractStructure(name: string, content: string | undefined): IfcSourceStructure {
   if (content == null) return { name, roots: [], objectCount: 0, error: uiText('diagnostics.xml.notLoaded', "Not loaded") };
   try {
-    const json = JSON.parse(content);
+    let json = JSON.parse(content);
+    // IFC5 is plat: eerst de kinderen via hun pad aan elkaar hangen (#136).
+    if (json && Array.isArray(json.data) && isIfc5Flat(json.data)) json = { ...json, data: composeIfcx(json.data) };
     const roots: IfcStructureNode[] = [];
     walk(json, '', roots);
     let count = 0;

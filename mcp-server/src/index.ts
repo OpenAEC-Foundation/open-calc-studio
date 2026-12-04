@@ -4,6 +4,7 @@ import { registerAppTools } from './appTools';
 import { registerCalcTools } from './calcTools';
 import { importIfcx } from '../../src/services/importers/ifcxImporter';
 import { generateOpenaecIfcx } from '../../src/services/ifc/openaecIfcxGenerator';
+import { generateIfcxJson } from '../../src/services/ifc/ifcxJsonGenerator';
 import { isIfcxExchangeJson } from '../../src/services/importers/ifcxDetection';
 // De shebang + createRequire-shim worden door build.mjs (esbuild-banner) aan de bundle toegevoegd.
 /**
@@ -833,117 +834,6 @@ function generateIfcStep(schedule: CostSchedule, items: CostItem[]): string {
   }
 
   return `${hdr}\n${lines.map(l=>`#${l.id}=${l.entity};`).join('\n')}\nENDSEC;\nEND-ISO-10303-21;`;
-}
-
-// ===========================================================================
-// IfcX JSON Generator (simplified from src/services/ifc/ifcxJsonGenerator.ts)
-// ===========================================================================
-
-function pseg(s: string): string { return s.replace(/[^a-zA-Z0-9_\-. ]/g, '').trim() || 'unnamed'; }
-
-interface IfcxNode {
-  path: string; inherits: string[]; attributes: Record<string, unknown>;
-  children?: Record<string, IfcxNode>;
-}
-
-function buildNode(item: CostItem, pp: string, cmap: Map<string, CostItem[]>): IfcxNode {
-  const code = item.code || item.nr || item.id.slice(0, 8);
-  const np = `${pp}/${pseg(code)}`;
-  const a: Record<string, unknown> = {
-    'bsi::ifc::prop::Name': item.code || '',
-    'bsi::ifc::prop::Description': item.description || '',
-    'ifcx::ocs::rowType': item.rowType,
-    'ifcx::ocs::ifcGuid': item.ifcGuid,
-  };
-  if (item.quantity != null && item.quantity !== 0)
-    a['bsi::ifc::prop::Quantity'] = { value: item.quantity, unit: item.unit || 'st' };
-  if (item.rowType !== 'chapter') {
-    if (item.materialPrice) a['ifcx::cost::materialPrice'] = item.materialPrice;
-    if (item.laborPrice) a['ifcx::cost::laborPrice'] = item.laborPrice;
-    if (item.unitPrice) a['ifcx::cost::unitPrice'] = item.unitPrice;
-    if (item.total) a['ifcx::cost::total'] = item.total;
-  }
-  if (item.rowType === 'regel' && (item.normQuantity != null || item.normFactor != null || item.normUnitPrice != null)) {
-    a['ifcx::ocs::normCalculation'] = {
-      ...(item.normQuantity != null ? { quantity: item.normQuantity } : {}),
-      ...(item.normFactor != null ? { factor: item.normFactor } : {}),
-      ...(item.normUnitPrice != null ? { unitPrice: item.normUnitPrice } : {}),
-    };
-  }
-  if (item.staartPercentage != null && isStagart(item.rowType)) a['ifcx::cost::staartPercentage'] = item.staartPercentage;
-  if (item.tariefGroep) a['ifcx::ocs::tariefGroep'] = item.tariefGroep;
-  if (item.resourceType) a['ifcx::ocs::resourceType'] = item.resourceType;
-  if (item.verrekenbaar) a['ifcx::ocs::verrekenbaar'] = item.verrekenbaar;
-
-  const node: IfcxNode = { path: np, inherits: ['IfcCostItem'], attributes: a };
-  const ch = cmap.get(item.id);
-  if (ch && ch.length > 0) {
-    node.children = {};
-    for (const c of [...ch].sort((x, y) => x.sortOrder - y.sortOrder)) {
-      node.children[pseg(c.code || c.nr || c.id.slice(0, 8))] = buildNode(c, np, cmap);
-    }
-  }
-  return node;
-}
-
-function generateIfcxJson(schedule: CostSchedule, items: CostItem[]): string {
-  const pn = pseg(schedule.projectName || schedule.name || 'Project');
-  const sn = pseg(schedule.name || 'CostSchedule');
-  const cmap = new Map<string, CostItem[]>();
-  for (const item of items) {
-    if (item.parentId) {
-      const l = cmap.get(item.parentId) ?? [];
-      l.push(item);
-      cmap.set(item.parentId, l);
-    }
-  }
-  const tops = items.filter(i => i.parentId === null).sort((a, b) => a.sortOrder - b.sortOrder);
-  const sp = `/Project/${pn}/CostSchedules/${sn}`;
-  // Zelfde regels als generateIfcxJson in de app: btw uit de staartregel 'Btw hoog'
-  // (0 % blijft 0, geen regel = geen vatRate) en elk metadataveld los.
-  const btwPct = items.find(i => i.rowType === 'staart_btw')?.staartPercentage;
-  const vatRate = typeof btwPct === 'number' && Number.isFinite(btwPct) ? { vatRate: btwPct } : {};
-  const sa: Record<string, unknown> = {
-    'bsi::ifc::prop::Name': schedule.name,
-    'bsi::ifc::prop::Description': schedule.description || '',
-    'bsi::ifc::prop::PredefinedType': schedule.predefinedType,
-    'bsi::ifc::prop::Status': schedule.status,
-    'bsi::ifc::prop::Identification': schedule.projectNumber || '',
-    'ifcx::cost::currency': { currency: schedule.currency || 'EUR', ...vatRate, vatIncluded: false },
-  };
-  const meta: Record<string, unknown> = {};
-  if (schedule.tarieven && Object.keys(schedule.tarieven).length > 0) meta.tarieven = schedule.tarieven;
-  for (const key of ['uitvoeringskosten', 'algemeneKosten', 'winstRisico'] as const) {
-    const value = schedule[key];
-    if (typeof value === 'number' && Number.isFinite(value)) meta[key] = value;
-  }
-  if (Object.keys(meta).length > 0) sa['ifcx::cost::metadata'] = meta;
-  const ciChildren: Record<string, IfcxNode> = {};
-  for (const item of tops) {
-    ciChildren[pseg(item.code || item.nr || item.id.slice(0, 8))] = buildNode(item, `${sp}/CostItems`, cmap);
-  }
-  const sNode: IfcxNode = { path: sp, inherits: ['IfcCostSchedule'], attributes: sa };
-  if (Object.keys(ciChildren).length > 0) sNode.children = ciChildren;
-
-  return JSON.stringify({
-    header: {
-      id: crypto.randomUUID(), version: 'ifcx_alpha',
-      author: 'Open Calc Studio', timestamp: new Date().toISOString(),
-      description: `Cost schedule export: ${schedule.name}`,
-    },
-    imports: [{ uri: 'https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx' }],
-    schemas: {},
-    data: [{
-      path: `/Project/${pn}`, inherits: ['IfcProject'],
-      attributes: {
-        'bsi::ifc::prop::Name': schedule.projectName || schedule.name,
-        'bsi::ifc::prop::Description': schedule.description || '',
-        'bsi::ifc::prop::Author': schedule.author || '',
-        'bsi::ifc::prop::Client': schedule.client || '',
-      },
-      children: { CostSchedules: sNode },
-    }],
-  }, null, 2);
 }
 
 // ===========================================================================
