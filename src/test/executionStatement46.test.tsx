@@ -12,8 +12,9 @@ import { serializeProject, deserializeProject } from '@/services/file/fileServic
 import { sanitizeWorkspaceLayouts } from '@/utils/settings';
 import { parseLocaleNumber } from '@/utils/formatting';
 import {
-  addTerm, buildExecutionStatement, dayAfter, nextPeriod, parseExecutedInput, periodOverlapsEarlier, periodReversed, postsUnder, progressOf, readExecution,
-  removeTerm, setTermQuantities, setTermQuantity, updateTerm, valueOfTerm, valueOfWork,
+  addTerm, buildExecutionStatement, buildTermsOverview, contractFactor, dayAfter, filterCounts, nextPeriod, parsePercent, periodOverlapsEarlier, periodReversed,
+  postStatus, postsUnder, previousShareOf, progressOf, readExecution, removeTerm, setTermQuantities, setTermQuantity, shareEntries, termNumbers, updateTerm,
+  valueOfTerm, valueOfWork, visibleRows,
   type ExecutionPostRow,
 } from '@/services/execution/executionStatement';
 import type { CostItem, ExecutionData } from '@/types/costModel';
@@ -67,9 +68,9 @@ describe('execution data (issue #46)', () => {
     const start: ExecutionData = { terms: [] };
     const one = addTerm(start, 't1', { periodEnd: '2026-12-01' });
     expect(start.terms).toHaveLength(0);
-    expect(one.terms).toEqual([{ id: 't1', description: '', periodEnd: '2026-12-01', quantities: {} }]);
+    expect(one.terms).toEqual([{ id: 't1', number: 1, description: '', periodEnd: '2026-12-01', quantities: {} }]);
     const named = updateTerm(one, 't1', { description: 'ruwbouw', periodEnd: '' });
-    expect(named.terms[0]).toEqual({ id: 't1', description: 'ruwbouw', quantities: {} });
+    expect(named.terms[0]).toEqual({ id: 't1', number: 1, description: 'ruwbouw', quantities: {} });
     const filled = setTermQuantity(named, 't1', 'a', 12.5);
     expect(filled.terms[0].quantities).toEqual({ a: 12.5 });
     expect(named.terms[0].quantities).toEqual({});
@@ -79,10 +80,10 @@ describe('execution data (issue #46)', () => {
 
   it('a term covers a period; either side may stay open', () => {
     const one = addTerm({ terms: [] }, 't1', { periodStart: '2026-11-01', periodEnd: '2026-11-30' });
-    expect(one.terms[0]).toEqual({ id: 't1', description: '', periodStart: '2026-11-01', periodEnd: '2026-11-30', quantities: {} });
+    expect(one.terms[0]).toEqual({ id: 't1', number: 1, description: '', periodStart: '2026-11-01', periodEnd: '2026-11-30', quantities: {} });
     const moved = updateTerm(one, 't1', { periodStart: '2026-11-03' });
     expect(moved.terms[0]).toMatchObject({ periodStart: '2026-11-03', periodEnd: '2026-11-30' });
-    expect(updateTerm(moved, 't1', { periodStart: '' }).terms[0]).toEqual({ id: 't1', description: '', periodEnd: '2026-11-30', quantities: {} });
+    expect(updateTerm(moved, 't1', { periodStart: '' }).terms[0]).toEqual({ id: 't1', number: 1, description: '', periodEnd: '2026-11-30', quantities: {} });
     expect(periodReversed({ periodStart: '2026-12-02', periodEnd: '2026-12-01' })).toBe(true);
     expect(periodReversed({ periodStart: '2026-12-01', periodEnd: '2026-12-01' })).toBe(false);
     expect(periodReversed({ periodStart: '2026-12-02' })).toBe(false);
@@ -230,16 +231,82 @@ describe('execution statement (issue #46)', () => {
     expect(valueOfTerm({ ...totals, budgetAmount: 0, termAmount: 700 }, 10000)).toBe(0);
     expect(valueOfWork(totals, 10000)).toBe(5000);
     expect(valueOfWork({ ...totals, budgetAmount: 0 }, 10000)).toBe(0);
+    // One factor takes any amount of the statement to contract level.
+    expect(contractFactor(totals, 10500)).toBe(1.5);
+    expect(contractFactor({ ...totals, budgetAmount: 0 }, 10500)).toBe(0);
   });
 
-  it('reads a typed quantity or a percentage of the budgeted quantity', () => {
-    const parse = (text: string, budget: number) => parseExecutedInput(text, budget, t => parseLocaleNumber(t, ','));
-    expect(parse('12,5', 80)).toBe(12.5);
-    expect(parse('50%', 80)).toBe(40);
-    expect(parse(' 12,5 % ', 80)).toBe(10);
-    expect(parse('-5', 80)).toBe(-5);
-    expect(parse('veel', 80)).toBeNull();
-    expect(parse('50%', 0)).toBeNull();
+  it('reads a typed percentage, with or without the sign', () => {
+    const parse = (text: string) => parsePercent(text, t => parseLocaleNumber(t, ','));
+    expect(parse('40')).toBe(40);
+    expect(parse('40%')).toBe(40);
+    expect(parse(' 12,5 % ')).toBe(12.5);
+    expect(parse('-5')).toBe(-5);
+    expect(parse('veel')).toBeNull();
+    expect(parse('%')).toBeNull();
+  });
+
+  it('a term keeps its number when another term is deleted', () => {
+    let data = addTerm(addTerm(addTerm({ terms: [] }, 't1'), 't2'), 't3');
+    expect(termNumbers(data)).toEqual([1, 2, 3]);
+    data = removeTerm(data, 't2');
+    expect(termNumbers(data)).toEqual([1, 3]);
+    expect(termNumbers(addTerm(data, 't4'))).toEqual([1, 3, 4]);
+    expect(removeTerm(data, 'unknown')).toBe(data);
+    // A file from before the numbers: the place in the list counts, and deleting writes the numbers down.
+    const old: ExecutionData = { terms: [{ id: 'a', description: '', quantities: {} }, { id: 'b', description: '', quantities: {} }, { id: 'c', description: '', quantities: {} }] };
+    expect(termNumbers(old)).toEqual([1, 2, 3]);
+    expect(removeTerm(old, 'a').terms.map(term => term.number)).toEqual([2, 3]);
+    // Numbers always go up: a stored number that does not, is passed over.
+    expect(termNumbers({ terms: [{ ...old.terms[0], number: 4 }, { ...old.terms[1], number: 2 }, old.terms[2]] })).toEqual([4, 5, 6]);
+    expect(readExecution({ terms: [{ id: 'a', number: 2 }, { id: 'b', number: 0 }, { id: 'c', number: 1.5 }, { id: 'd', number: '7' }] }).terms.map(term => term.number)).toEqual([2, undefined, undefined, undefined]);
+  });
+
+  it('one percentage for a chapter never books back a post that was already further', () => {
+    const { rows } = buildExecutionStatement(sampleItems(), twoTerms, 't2');
+    const posts = postsUnder(rows, 'h1');
+    // Post a stood at 40 of 100 before this term, post b at nothing of 10.
+    expect(shareEntries(posts, 0.5, {})).toEqual({ a: 10, b: 5 });
+    expect(shareEntries(posts, 0.3, {})).toEqual({ b: 3 });
+    expect(shareEntries(posts, 0.3, { a: 25, b: 5 })).toEqual({ a: 0, b: 3 });
+    // What is stored already does not come back.
+    expect(shareEntries(posts, 0.5, { a: 10, b: 5 })).toEqual({});
+  });
+
+  it('tells where a post stands, counts the posts per choice and draws only what is asked', () => {
+    const data: ExecutionData = { terms: [{ id: 't', description: '', quantities: { a: 100, b: 12 } }] };
+    const { rows } = buildExecutionStatement(sampleItems(), data, 't');
+    const a = post({ rows } as ReturnType<typeof buildExecutionStatement>, 'a');
+    const b = post({ rows } as ReturnType<typeof buildExecutionStatement>, 'b');
+    expect(postStatus(a)).toBe('done');
+    expect(postStatus(b)).toBe('over');
+    expect(postStatus({ ...b, toDate: 4 })).toBe('busy');
+    expect(postStatus({ ...b, toDate: 0 })).toBe('notStarted');
+    // Anything on a post without a budget is more than budgeted.
+    expect(postStatus({ ...b, budgetQuantity: 0, toDate: 1 })).toBe('over');
+    expect(filterCounts(rows)).toEqual({ all: 2, notStarted: 0, busy: 0, done: 1, over: 1, thisTerm: 2 });
+    const ids = (filter: Parameters<typeof visibleRows>[1], collapsed: string[] = [], keep: string[] = []) =>
+      visibleRows(rows, filter, new Set(collapsed), new Set(keep)).map(row => row.id);
+    expect(ids('all')).toEqual(['h1', 'a', 'b']);
+    expect(ids('done')).toEqual(['h1', 'a']);
+    expect(ids('notStarted')).toEqual([]);
+    // A post you are filling in stays, also when it no longer passes the filter.
+    expect(ids('notStarted', [], ['b'])).toEqual(['h1', 'b']);
+    expect(ids('all', ['h1'])).toEqual(['h1']);
+    expect(previousShareOf(a)).toBe(0);
+    expect(previousShareOf({ ...b, budgetQuantity: 0 })).toBe(0);
+    expect(previousShareOf({ budgetAmount: 0, previousAmount: 5, termAmount: 0, toDateAmount: 5 })).toBeNull();
+  });
+
+  it('puts all terms next to each other: what each one added per row', () => {
+    const overview = buildTermsOverview(sampleItems(), twoTerms);
+    expect(overview.rows.map(row => row.id)).toEqual(['h1', 'a', 'b']);
+    expect(overview.termAmounts.get('a')).toEqual([2000, 1250]);
+    expect(overview.termAmounts.get('b')).toEqual([0, 1000]);
+    expect(overview.termAmounts.get('h1')).toEqual([2000, 2250]);
+    expect(overview.termTotals).toEqual([2000, 2250]);
+    expect(overview.totals.toDateAmount).toBe(4250);
+    expect(buildTermsOverview(sampleItems(), { terms: [] }).termTotals).toEqual([]);
   });
 });
 
@@ -250,7 +317,9 @@ describe('execution view', () => {
   const execution = () => readExecution(s().schedule.execution);
   const modified = () => s().documents.find(d => d.id === 'e46')!.isModified;
   const button = (text: string) => [...node.querySelectorAll('button')].find(b => b.textContent === text)!;
-  const fields = (column: 'term' | 'toDate') => [...node.querySelectorAll<HTMLInputElement>(`input[data-column="${column}"]`)];
+  const fields = (column: 'share' | 'toDate' | 'amount' | 'chapterShare') => [...node.querySelectorAll<HTMLInputElement>(`input[data-column="${column}"]`)];
+  const bodyRows = () => [...node.querySelectorAll('tbody tr')];
+  const plain = (text: string | null | undefined) => (text ?? '').replace(/\s/g, ' ');
 
   async function type(el: HTMLInputElement, value: string, key: 'Enter' | 'blur' = 'blur') {
     await act(async () => {
@@ -260,6 +329,13 @@ describe('execution view', () => {
     await act(async () => {
       if (key === 'Enter') el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
       else el.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    });
+  }
+  async function pickTerm(index: number) {
+    const select = node.querySelector('select')!;
+    await act(async () => {
+      select.value = execution().terms[index].id;
+      select.dispatchEvent(new Event('change', { bubbles: true }));
     });
   }
 
@@ -279,88 +355,108 @@ describe('execution view', () => {
     expect(node.textContent).toContain('De begroting zelf verandert niet');
     await act(async () => button('Nieuwe termijn').click());
     expect(execution().terms).toHaveLength(1);
+    expect(execution().terms[0].number).toBe(1);
     expect(execution().terms[0].periodEnd).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(modified()).toBe(true);
-    expect(node.querySelectorAll('tbody tr')).toHaveLength(3);
-    expect(node.querySelector('select')!.textContent).toContain('Termijn 1');
+    expect(bodyRows()).toHaveLength(3);
+    // The picker says which term and up to when.
+    expect(node.querySelector('select')!.textContent).toMatch(/^Termijn 1 · t\/m .*\d{4}$/);
+    expect(node.querySelector('select')!.getAttribute('aria-label')).toBe('Termijn');
+    // Name and period stay out of the way until asked for.
+    expect(node.querySelector('input[type="date"]')).toBeNull();
   });
 
-  it('stores what is typed for this term, and shows the totals', async () => {
+  it('a percentage complete is stored as a quantity; the totals are in direct costs and at contract level', async () => {
     await act(async () => button('Nieuwe termijn').click());
-    await type(fields('term')[0], '40');
+    await type(fields('share')[0], '40');
     expect(execution().terms[0].quantities).toEqual({ a: 40 });
+    expect(fields('share')[0].value).toBe('40');
     expect(fields('toDate')[0].value).toBe('40');
-    const figures = [...node.querySelectorAll('.exec-figure strong')].map(el => el.textContent!.replace(/\s/g, ' '));
-    expect(figures[0]).toContain('7.000,00');
-    expect(figures[2]).toContain('2.000,00');
-    expect(figures[3]).toBe('28,6%');
-    // No contract entered: the value of the work follows the estimate total.
-    expect(figures[4]).toContain('2.000,00');
-    expect(figures[5]).toContain('2.000,00');
-    // Under each figure what it is a figure of.
-    const basis = [...node.querySelectorAll('.exec-figure small')].map(el => el.textContent!.replace(/\s/g, ' '));
-    expect(basis[0]).toBe('Directe kosten');
-    expect(basis[4]).toContain('Aanneemsom excl. BTW');
-    expect(basis[4]).toContain('7.000,00');
+    // Two total rows under the columns: budgeted, previous %, total %, (quantity), total amount, this term, still to do.
+    const foot = [...node.querySelectorAll('tfoot tr')].map(row => [...row.querySelectorAll('td')].map(td => plain(td.textContent)));
+    expect(foot.map(cells => cells[1])).toEqual(['Totaal · Directe kosten', 'Aanneemsom excl. BTW']);
+    for (const cells of foot) {
+      // No contract entered: the contract sum follows the estimate total, so both rows say the same.
+      expect(cells[2]).toContain('7.000,00');
+      expect(cells[4]).toBe('28,6%');
+      expect(cells[6]).toContain('2.000,00');
+      expect(cells[7]).toContain('2.000,00');
+      expect(cells[8]).toContain('5.000,00');
+    }
+    // What the amounts are is a tooltip, not a line of text on screen.
+    expect(node.querySelector('tfoot td[title]')!.getAttribute('title')).toContain('Het is niet wat er is uitgegeven.');
+    expect(node.textContent).not.toContain('Het is niet wat er is uitgegeven.');
   });
 
-  it('a total to date is stored as what this term adds; a percentage is taken of the budgeted quantity', async () => {
+  it('in a later term the percentage and the quantity are the stand up to that term', async () => {
     await act(async () => button('Nieuwe termijn').click());
-    await type(fields('term')[0], '40');
+    await type(fields('share')[0], '40');
     await act(async () => button('Nieuwe termijn').click());
     expect(execution().terms).toHaveLength(2);
     expect(node.querySelector('select')!.value).toBe(execution().terms[1].id);
-    await type(fields('toDate')[0], '65%');
+    // Where the post stood before this term.
+    expect(bodyRows()[1].querySelectorAll('td')[6].textContent).toBe('40%');
+    await type(fields('toDate')[0], '65');
     expect(execution().terms[1].quantities).toEqual({ a: 25 });
-    expect(fields('term')[0].value).toBe('25');
-    expect(fields('toDate')[0].value).toBe('65');
+    expect(fields('share')[0].value).toBe('65');
+    expect(fields('amount')[0].value).toBe('1250');
+    await type(fields('share')[0], '80%');
+    expect(execution().terms[1].quantities).toEqual({ a: 40 });
+    expect(fields('toDate')[0].value).toBe('80');
   });
 
   it('an amount typed for this term is stored as the quantity it buys', async () => {
     await act(async () => button('Nieuwe termijn').click());
-    const amounts = () => [...node.querySelectorAll<HTMLInputElement>('input[data-column="amount"]')];
     // Post a: 100 m² at 50 per m², so 1000 is 20 m².
-    await type(amounts()[0], '1000');
+    await type(fields('amount')[0], '1000');
     expect(execution().terms[0].quantities).toEqual({ a: 20 });
-    expect(fields('term')[0].value).toBe('20');
-    expect(amounts()[0].value).toBe('1000');
+    expect(fields('toDate')[0].value).toBe('20');
+    expect(fields('share')[0].value).toBe('20');
+    expect(fields('amount')[0].value).toBe('1000');
     // Leaving the amount as it is stores nothing new.
     const steps = s().undoStack.length;
-    await type(amounts()[0], '1000');
+    await type(fields('amount')[0], '1000');
     expect(s().undoStack.length).toBe(steps);
-    // An empty field shows what goes in it: the unit, or the currency sign.
-    expect(fields('term')[1].placeholder).toBe('m²');
-    expect(amounts()[1].placeholder).toBe('€');
-    expect([...node.querySelectorAll('.exec-groups th')].map(th => th.textContent)).toEqual(['Begroot', 'Uitgevoerd · Hoeveelheid', 'Uitgevoerd · Bedrag']);
+    // An empty field shows what goes in it: a percentage, the unit, or the currency sign.
+    expect(fields('share')[1].placeholder).toBe('%');
+    expect(fields('toDate')[1].placeholder).toBe('m²');
+    expect(fields('amount')[1].placeholder).toBe('€');
+    expect([...node.querySelectorAll('.exec-groups th')].map(th => th.textContent)).toEqual(
+      ['Begroot', 'Vorige termijnen', 'Totaal gereed', 'Deze termijn', 'Nog te doen']);
   });
 
   it('unreadable input stores nothing and stays in the field, marked; clearing the field removes the quantity', async () => {
     await act(async () => button('Nieuwe termijn').click());
-    await type(fields('term')[0], '40');
-    await type(fields('term')[0], 'veel');
+    await type(fields('toDate')[0], '40');
+    await type(fields('toDate')[0], 'veel');
     expect(execution().terms[0].quantities).toEqual({ a: 40 });
-    expect(fields('term')[0].value).toBe('veel');
-    expect(fields('term')[0].getAttribute('aria-invalid')).toBe('true');
+    expect(fields('toDate')[0].value).toBe('veel');
+    expect(fields('toDate')[0].getAttribute('aria-invalid')).toBe('true');
+    // A percentage goes in the percentage column; in a quantity it is not a number.
+    await type(fields('toDate')[0], '50%');
+    expect(fields('toDate')[0].getAttribute('aria-invalid')).toBe('true');
+    expect(execution().terms[0].quantities).toEqual({ a: 40 });
     // Enter does not walk away from it.
-    fields('term')[0].focus();
-    await type(fields('term')[0], 'heel veel', 'Enter');
-    expect(document.activeElement).toBe(fields('term')[0]);
-    await act(async () => fields('term')[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
-    expect(fields('term')[0].value).toBe('40');
-    expect(fields('term')[0].getAttribute('aria-invalid')).toBeNull();
-    await type(fields('term')[0], '');
+    fields('toDate')[0].focus();
+    await type(fields('toDate')[0], 'heel veel', 'Enter');
+    expect(document.activeElement).toBe(fields('toDate')[0]);
+    await act(async () => fields('toDate')[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
+    expect(fields('toDate')[0].value).toBe('40');
+    expect(fields('toDate')[0].getAttribute('aria-invalid')).toBeNull();
+    await type(fields('toDate')[0], '');
     expect(execution().terms[0].quantities).toEqual({});
   });
 
-  it('an emptied total to date means nothing in this term, not everything booked back', async () => {
+  it('an emptied field means nothing in this term, not everything booked back', async () => {
     await act(async () => button('Nieuwe termijn').click());
-    await type(fields('term')[0], '40');
+    await type(fields('toDate')[0], '40');
     await act(async () => button('Nieuwe termijn').click());
     await type(fields('toDate')[0], '65');
     expect(execution().terms[1].quantities).toEqual({ a: 25 });
-    await type(fields('toDate')[0], '');
+    await type(fields('share')[0], '');
     expect(execution().terms[1].quantities).toEqual({});
     expect(fields('toDate')[0].value).toBe('40');
+    expect(fields('share')[0].value).toBe('40');
   });
 
   it('a typed amount stays exact on a post of one with a large price', async () => {
@@ -368,7 +464,7 @@ describe('execution view', () => {
       makeCostItem({ id: 'big', description: 'Aanneming', rowType: 'begrotingspost', depth: 0, parentId: null, unit: 'post', quantity: 1, materialPrice: 250000 }),
     ])));
     await act(async () => button('Nieuwe termijn').click());
-    const amount = () => node.querySelector<HTMLInputElement>('input[data-column="amount"]')!;
+    const amount = () => fields('amount')[0];
     await type(amount(), '12345,67');
     expect(execution().terms[0].quantities.big * 250000).toBeCloseTo(12345.67, 6);
     expect(amount().value).toBe('12345,67');
@@ -377,46 +473,57 @@ describe('execution view', () => {
     expect(amount().value).toBe('12345,8');
   });
 
-  it('Enter in the amount column passes over a post without a price', async () => {
+  it('Enter passes over a field that is switched off, and never lands on the field of a chapter', async () => {
     await act(async () => s().setItems(recalculateItems([
-      makeCostItem({ id: 'p1', rowType: 'begrotingspost', depth: 0, parentId: null, quantity: 10, materialPrice: 5 }),
-      makeCostItem({ id: 'p2', rowType: 'begrotingspost', depth: 0, parentId: null, quantity: 10 }),
-      makeCostItem({ id: 'p3', rowType: 'begrotingspost', depth: 0, parentId: null, quantity: 10, materialPrice: 5 }),
+      makeCostItem({ id: 'h1', rowType: 'chapter', depth: 0, parentId: null }),
+      makeCostItem({ id: 'p1', rowType: 'begrotingspost', depth: 1, parentId: 'h1', quantity: 10, materialPrice: 5 }),
+      makeCostItem({ id: 'p2', rowType: 'begrotingspost', depth: 1, parentId: 'h1', quantity: 10 }),
+      makeCostItem({ id: 'h2', rowType: 'chapter', depth: 0, parentId: null }),
+      makeCostItem({ id: 'p3', rowType: 'begrotingspost', depth: 1, parentId: 'h2', quantity: 10, materialPrice: 5 }),
     ])));
     await act(async () => button('Nieuwe termijn').click());
-    const amounts = () => [...node.querySelectorAll<HTMLInputElement>('input[data-column="amount"]')];
-    expect(amounts().map(el => el.disabled)).toEqual([false, true, false]);
-    amounts()[0].focus();
-    await type(amounts()[0], '10', 'Enter');
+    // Without a price an amount cannot be converted.
+    expect(fields('amount').map(el => el.disabled)).toEqual([false, true, false]);
+    fields('amount')[0].focus();
+    await type(fields('amount')[0], '10', 'Enter');
     expect(execution().terms[0].quantities).toEqual({ p1: 2 });
-    expect(document.activeElement).toBe(amounts()[2]);
+    expect(document.activeElement).toBe(fields('amount')[2]);
+    // From the last post of a chapter to the first post of the next one.
+    fields('share')[1].focus();
+    await type(fields('share')[1], '50', 'Enter');
+    expect(document.activeElement).toBe(fields('share')[2]);
+    expect(execution().terms[0].quantities).toEqual({ p1: 2, p2: 5 });
   });
 
-  it('a percentage on a chapter or the total sets every post below it, as one step', async () => {
-    const shares = () => [...node.querySelectorAll<HTMLInputElement>('input[data-column="share"]')];
+  it('a percentage on a chapter sets every post below it as one step, and shows where the chapter stands', async () => {
     await act(async () => button('Nieuwe termijn').click());
-    expect(shares()).toHaveLength(2);
-    expect(shares()[0].getAttribute('aria-label')).toBe('% gereed voor alle posten hieronder: 21 BETONWERK');
+    // Chapters only: a field on the total would set the whole estimate with one typing error.
+    expect(fields('chapterShare')).toHaveLength(1);
+    expect(fields('chapterShare')[0].getAttribute('aria-label')).toBe('% gereed voor alle posten hieronder. Een post die in een eerdere termijn al verder was, blijft staan.: 21 BETONWERK');
     const steps = s().undoStack.length;
-    await type(shares()[0], '50', 'Enter');
+    await type(fields('chapterShare')[0], '50', 'Enter');
     expect(execution().terms[0].quantities).toEqual({ a: 50, b: 5 });
     expect(s().undoStack.length).toBe(steps + 1);
-    expect(shares()[0].value).toBe('');
-    // In a later term the share is the total up to that term.
+    expect(fields('chapterShare')[0].value).toBe('50');
+    // In a later term a lower percentage books nothing back: the posts stay where they were.
     await act(async () => button('Nieuwe termijn').click());
-    await type(shares()[1], '100%');
+    await type(fields('chapterShare')[0], '40');
+    expect(execution().terms[1].quantities).toEqual({});
+    expect(s().undoStack.length).toBe(steps + 2);
+    expect(fields('chapterShare')[0].value).toBe('50');
+    await type(fields('chapterShare')[0], '100%');
     expect(execution().terms[1].quantities).toEqual({ a: 50, b: 5 });
-    // The same share again changes nothing; text that is no number stays, marked.
-    await type(shares()[1], '100');
-    expect(s().undoStack.length).toBe(steps + 3);
-    await type(shares()[0], 'alles');
-    expect(shares()[0].getAttribute('aria-invalid')).toBe('true');
+    expect(fields('chapterShare')[0].value).toBe('100');
+    // Text that is no number stays, marked.
+    await type(fields('chapterShare')[0], 'alles');
+    expect(fields('chapterShare')[0].getAttribute('aria-invalid')).toBe('true');
     expect(execution().terms[1].quantities).toEqual({ a: 50, b: 5 });
   });
 
   it('Ctrl+Z in a field with nothing half-typed is the undo of the app', async () => {
     await act(async () => button('Nieuwe termijn').click());
-    await type(fields('term')[0], '40', 'Enter');
+    fields('share')[0].focus();
+    await type(fields('share')[0], '40', 'Enter');
     const key = (init: KeyboardEventInit) => act(async () => { document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...init })); });
     await key({ key: 'z', ctrlKey: true });
     expect(execution().terms[0].quantities).toEqual({});
@@ -428,51 +535,57 @@ describe('execution view', () => {
 
   it('warns about posts that left the estimate, and says when an earlier term is on screen', async () => {
     await act(async () => button('Nieuwe termijn').click());
-    await type(fields('term')[0], '40');
+    await type(fields('share')[0], '40');
     expect(node.querySelector('.exec-warnings')).toBeNull();
-    expect(node.textContent).not.toContain('Dit is een eerdere termijn');
     await act(async () => s().setItems(s().items.filter(item => item.id !== 'a')));
     expect(node.querySelector('.exec-warnings')!.textContent).toContain('1 post(en) met geboekte hoeveelheden');
     await act(async () => button('Nieuwe termijn').click());
-    const select = node.querySelector('select')!;
-    await act(async () => {
-      select.value = execution().terms[0].id;
-      select.dispatchEvent(new Event('change', { bubbles: true }));
-    });
-    expect(node.textContent).toContain('Dit is een eerdere termijn');
+    expect(node.textContent).not.toContain('Dit is een eerdere termijn');
+    await pickTerm(0);
+    expect(node.querySelector('.exec-warnings')!.textContent).toContain('Dit is een eerdere termijn');
+    // One click back to the term you normally work in.
+    await act(async () => button('Naar laatste termijn').click());
+    expect(node.querySelector('select')!.value).toBe(execution().terms[1].id);
+    expect(node.textContent).not.toContain('Dit is een eerdere termijn');
   });
 
   it('Enter stores once and moves to the post below; leaving a field unchanged stores nothing', async () => {
     await act(async () => button('Nieuwe termijn').click());
     const steps = () => s().undoStack.length;
     const before = steps();
-    fields('term')[0].focus();
-    await type(fields('term')[0], '40', 'Enter');
-    expect(document.activeElement).toBe(fields('term')[1]);
+    fields('share')[0].focus();
+    await type(fields('share')[0], '40', 'Enter');
+    expect(document.activeElement).toBe(fields('share')[1]);
     expect(steps()).toBe(before + 1);
     s().updateDocument('e46', { isModified: false });
-    await type(fields('term')[1], '', 'blur');
-    await type(fields('term')[0], '40', 'blur');
+    await type(fields('share')[1], '', 'blur');
+    await type(fields('share')[0], '40', 'blur');
+    await type(fields('toDate')[0], '40', 'blur');
     expect(steps()).toBe(before + 1);
     expect(modified()).toBe(false);
   });
 
-  it('marks a post that got more executed than budgeted', async () => {
+  it('shows what is still to do, and marks a post that got more executed than budgeted', async () => {
     await act(async () => button('Nieuwe termijn').click());
-    await type(fields('term')[0], '120');
+    await type(fields('toDate')[0], '40');
+    const left = () => plain(bodyRows()[1].querySelector('td:last-child')!.textContent);
+    expect(left()).toContain('3.000,00');
+    expect(node.querySelectorAll('.exec-over')).toHaveLength(0);
+    await type(fields('toDate')[0], '120');
+    expect(fields('share')[0].value).toBe('120');
     const over = node.querySelectorAll('.exec-over');
     expect(over).toHaveLength(1);
-    expect(over[0].textContent).toBe('120%');
+    expect(plain(over[0].textContent)).toContain('1.000,00');
     expect(over[0].getAttribute('title')).toBe('Meer uitgevoerd dan begroot');
   });
 
   it('undo and redo take the quantities back and forth; the estimate rows stay as they were', async () => {
     await act(async () => button('Nieuwe termijn').click());
-    await type(fields('term')[0], '40');
+    await type(fields('share')[0], '40');
     const itemsBefore = JSON.stringify(s().items);
     await act(async () => { const restored = s().undo(); if (restored) s().setItems(restored); });
     expect(execution().terms[0].quantities).toEqual({});
-    expect(fields('term')[0].value).toBe('');
+    expect(fields('share')[0].value).toBe('');
     await act(async () => { const restored = s().undo(); if (restored) s().setItems(restored); });
     expect(s().schedule.execution).toBeUndefined();
     expect(node.querySelector('table')).toBeNull();
@@ -482,34 +595,51 @@ describe('execution view', () => {
     expect(JSON.stringify(s().items)).toBe(itemsBefore);
   });
 
-  it('deleting a term asks first; the last term gone leaves no data behind', async () => {
+  it('deleting a term asks first; the other terms keep their number', async () => {
     await act(async () => button('Nieuwe termijn').click());
+    await act(async () => button('Bewerken').click());
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
     await act(async () => button('Termijn verwijderen').click());
     expect(confirm).toHaveBeenCalledWith('Termijn 1 verwijderen? De hoeveelheden van deze termijn gaan verloren.');
     expect(execution().terms).toHaveLength(1);
     confirm.mockReturnValue(true);
+    await act(async () => button('Nieuwe termijn').click());
+    await act(async () => button('Nieuwe termijn').click());
+    await pickTerm(1);
     await act(async () => button('Termijn verwijderen').click());
+    expect(confirm).toHaveBeenLastCalledWith('Termijn 2 verwijderen? De hoeveelheden van deze termijn gaan verloren.');
+    expect([...node.querySelectorAll('select.exec-term-select option')].map(option => option.textContent!.slice(0, 9))).toEqual(['Termijn 1', 'Termijn 3']);
+    await act(async () => button('Nieuwe termijn').click());
+    expect(execution().terms.map(term => term.number)).toEqual([1, 3, 4]);
+    // The last term gone leaves no data behind.
+    for (let left = 3; left > 0; left--) await act(async () => button('Termijn verwijderen').click());
     expect(s().schedule.execution).toBeUndefined();
   });
 
-  it('the description of a term is stored when you leave the field', async () => {
+  it('the name of a term is stored when you leave the field', async () => {
     await act(async () => button('Nieuwe termijn').click());
-    const description = node.querySelector<HTMLInputElement>('.exec-toolbar-description input')!;
-    await type(description, 'ruwbouw gereed');
+    expect(button('Bewerken').getAttribute('aria-pressed')).toBe('false');
+    await act(async () => button('Bewerken').click());
+    expect(button('Bewerken').getAttribute('aria-pressed')).toBe('true');
+    const name = node.querySelector<HTMLInputElement>('.exec-toolbar-description input')!;
+    expect(name.closest('label')!.querySelector('span')!.textContent).toBe('Naam termijn');
+    await type(name, 'ruwbouw gereed');
     expect(execution().terms[0].description).toBe('ruwbouw gereed');
-    expect(node.querySelector('select')!.textContent).toBe('Termijn 1 · ruwbouw gereed');
+    expect(node.querySelector('select')!.textContent).toMatch(/^Termijn 1 · t\/m .* · ruwbouw gereed$/);
   });
 
   it('a term has a period; the next term starts the day after', async () => {
     const dates = () => [...node.querySelectorAll<HTMLInputElement>('input[type="date"]')];
     await act(async () => button('Nieuwe termijn').click());
+    await act(async () => button('Bewerken').click());
     expect(dates().map(el => el.closest('label')!.querySelector('span')!.textContent)).toEqual(['Periode van', 'Periode t/m']);
     expect(dates()[0].value).toBe('');
     await type(dates()[0], '2026-10-01');
     await type(dates()[1], '2026-10-31');
     expect(execution().terms[0]).toMatchObject({ periodStart: '2026-10-01', periodEnd: '2026-10-31' });
     expect(dates()[0].getAttribute('aria-invalid')).toBeNull();
+    // The picker names the period, so you see which month a term is.
+    expect(node.querySelector('select')!.textContent).toMatch(/^Termijn 1 · 1 okt\.? 2026 – 31 okt\.? 2026$/);
     await act(async () => button('Nieuwe termijn').click());
     expect(execution().terms[1].periodStart).toBe('2026-11-01');
     expect(dates()[0].value).toBe('2026-11-01');
@@ -524,6 +654,16 @@ describe('execution view', () => {
     expect(node.querySelector('.exec-warnings')!.textContent).toBe('De periode overlapt met een eerdere termijn.');
     await type(dates()[0], '2026-11-01');
     expect(node.querySelector('.exec-warnings')).toBeNull();
+    // A period that is wrong brings its fields on screen when you come to that term.
+    await type(dates()[0], '2026-10-31');
+    await act(async () => button('Bewerken').click());
+    expect(dates()).toHaveLength(0);
+    await pickTerm(0);
+    expect(dates()).toHaveLength(0);
+    await pickTerm(1);
+    expect(dates()).toHaveLength(2);
+    await type(dates()[0], '2026-11-01');
+    expect(dates()).toHaveLength(2);
     // A date is stored when you leave the field: one step, however it was typed.
     const steps = s().undoStack.length;
     await act(async () => {
@@ -540,13 +680,81 @@ describe('execution view', () => {
     await type(dates()[1], '');
     expect(execution().terms[1].periodEnd).toBeUndefined();
     expect(dates()[0].getAttribute('aria-invalid')).toBeNull();
+    expect(node.querySelector('select.exec-term-select option:last-child')!.textContent).toMatch(/^Termijn 2 · vanaf 1 nov\.? 2026$/);
+  });
+
+  it('shows only the posts you ask for, with their number; a post you fill in stays on screen', async () => {
+    const filter = () => node.querySelector<HTMLSelectElement>('select.exec-filter')!;
+    const choose = (value: string) => act(async () => {
+      filter().value = value;
+      filter().dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    await act(async () => button('Nieuwe termijn').click());
+    await type(fields('share')[0], '40');
+    expect(filter().getAttribute('aria-label')).toBe('Toon');
+    expect([...filter().options].map(option => option.textContent)).toEqual(
+      ['Alle posten (2)', 'Niet begonnen (1)', 'Bezig (1)', 'Gereed (0)', 'Meer dan begroot (0)', 'Met werk deze termijn (1)']);
+    await choose('notStarted');
+    // The chapter and the one post that has nothing yet.
+    expect(bodyRows().map(row => row.querySelector('.exec-code')!.textContent)).toEqual(['21', '21.20']);
+    await type(fields('share')[0], '100');
+    expect(execution().terms[0].quantities).toEqual({ a: 40, b: 10 });
+    expect(bodyRows()).toHaveLength(2);
+    expect([...filter().options].map(option => option.textContent).slice(1, 4)).toEqual(['Niet begonnen (0)', 'Bezig (1)', 'Gereed (1)']);
+    // Choosing again starts clean.
+    await choose('over');
+    expect(bodyRows()).toHaveLength(1);
+    expect(bodyRows()[0].textContent).toBe('Geen posten bij deze keuze.');
+    // The total stays that of all posts.
+    expect(plain(node.querySelector('tfoot')!.textContent)).toContain('4.000,00');
+  });
+
+  it('folds the posts of a chapter away, one chapter or all of them', async () => {
+    await act(async () => button('Nieuwe termijn').click());
+    const toggle = () => node.querySelector<HTMLButtonElement>('tbody .grid-collapse-btn')!;
+    expect(toggle().getAttribute('aria-expanded')).toBe('true');
+    expect(toggle().getAttribute('aria-label')).toBe('21 BETONWERK');
+    await act(async () => toggle().click());
+    expect(bodyRows()).toHaveLength(1);
+    expect(toggle().getAttribute('aria-expanded')).toBe('false');
+    await act(async () => button('Alles uitklappen').click());
+    expect(bodyRows()).toHaveLength(3);
+    await act(async () => button('Alles inklappen').click());
+    expect(bodyRows()).toHaveLength(1);
+  });
+
+  it('puts all terms next to each other; a click on a term opens it', async () => {
+    await act(async () => button('Nieuwe termijn').click());
+    await type(fields('share')[0], '40');
+    await act(async () => button('Nieuwe termijn').click());
+    await type(fields('toDate')[0], '65');
+    expect(button('Termijn invullen').getAttribute('aria-pressed')).toBe('true');
+    await act(async () => button('Alle termijnen').click());
+    expect(button('Alle termijnen').getAttribute('aria-pressed')).toBe('true');
+    expect(node.querySelector('table.exec-terms')).not.toBeNull();
+    expect(node.querySelectorAll('input')).toHaveLength(0);
+    const links = () => [...node.querySelectorAll<HTMLButtonElement>('thead .exec-term-link')];
+    expect(links().map(link => link.textContent)).toEqual(['Termijn 1', 'Termijn 2']);
+    const cells = [...bodyRows()[1].querySelectorAll('td')].map(td => plain(td.textContent));
+    expect(cells[3]).toContain('2.000,00');
+    expect(cells[4]).toContain('1.250,00');
+    expect(cells[5]).toContain('3.250,00');
+    expect(cells[6]).toBe('65%');
+    expect(cells[7]).toContain('1.750,00');
+    // Two total rows: direct costs, and the same at the level of the contract sum.
+    const totals = [...node.querySelectorAll('tfoot tr')].map(row => row.querySelectorAll('td')[1].textContent);
+    expect(totals).toEqual(['Totaal · Directe kosten', 'Aanneemsom excl. BTW']);
+    await act(async () => links()[0].click());
+    expect(node.querySelector('table.exec-terms')).toBeNull();
+    expect(node.querySelector('select')!.value).toBe(execution().terms[0].id);
+    expect(node.querySelector('.exec-warnings')!.textContent).toContain('Dit is een eerdere termijn');
   });
 
   it('survives saving and opening the project file', async () => {
     await act(async () => button('Nieuwe termijn').click());
-    await type(fields('term')[0], '40');
+    await type(fields('share')[0], '40');
     const back = deserializeProject(serializeProject(s().schedule, s().items));
-    expect(readExecution(back.schedule.execution).terms[0].quantities).toEqual({ a: 40 });
+    expect(readExecution(back.schedule.execution).terms[0]).toMatchObject({ number: 1, quantities: { a: 40 } });
   });
 });
 

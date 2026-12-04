@@ -2243,6 +2243,9 @@
                         "id": {
                           "type": "string"
                         },
+                        "number": {
+                          "type": "number"
+                        },
                         "description": {
                           "type": "string"
                         },
@@ -7063,6 +7066,9 @@
                           "properties": {
                             "id": {
                               "type": "string"
+                            },
+                            "number": {
+                              "type": "number"
                             },
                             "description": {
                               "type": "string"
@@ -16628,6 +16634,9 @@
                             "id": {
                               "type": "string"
                             },
+                            "number": {
+                              "type": "number"
+                            },
                             "description": {
                               "type": "string"
                             },
@@ -20367,6 +20376,9 @@
                           "properties": {
                             "id": {
                               "type": "string"
+                            },
+                            "number": {
+                              "type": "number"
                             },
                             "description": {
                               "type": "string"
@@ -24974,6 +24986,9 @@
                             "properties": {
                               "id": {
                                 "type": "string"
+                              },
+                              "number": {
+                                "type": "number"
                               },
                               "description": {
                                 "type": "string"
@@ -31019,6 +31034,9 @@
                           "properties": {
                             "id": {
                               "type": "string"
+                            },
+                            "number": {
+                              "type": "number"
                             },
                             "description": {
                               "type": "string"
@@ -37519,6 +37537,9 @@
                           "properties": {
                             "id": {
                               "type": "string"
+                            },
+                            "number": {
+                              "type": "number"
                             },
                             "description": {
                               "type": "string"

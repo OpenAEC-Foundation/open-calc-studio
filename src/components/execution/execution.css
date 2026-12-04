@@ -1,114 +1,154 @@
-/* Execution statement (issue #46): a quiet full-height view in the OpenAEC
-   Blueprint tokens. Toolbar and figures stay in place; only the table scrolls. */
+/* Execution statement (issue #46), in the style of the estimate grid: the
+   table fills the pane edge to edge with 24px rows, the bars above it are flat
+   and one line high. This file loads before the shared classes, so a rule that
+   overrides an .oa-* one names two classes. */
 .exec-view {
   display: flex;
   flex-direction: column;
   flex: 1;
-  gap: 10px;
   min-width: 0;
   min-height: 0;
-  padding: 12px 16px;
   background: var(--oa-workspace);
   color: var(--oa-text);
   font: var(--oa-weight-regular) var(--oa-size-body) / 1.4 var(--oa-font-body);
 }
 
 /* No terms yet: what this is for, and one button. */
-.exec-empty {
-  display: grid;
-  justify-items: center;
-  gap: 12px;
-  max-width: 440px;
-  margin: 48px auto 0;
-  text-align: center;
-  color: var(--oa-text-secondary);
-}
+.oa-empty.exec-empty { flex: 1; align-content: center; gap: 12px; max-width: 440px; margin: 0 auto; }
 .exec-empty p { margin: 0; }
 
-.exec-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
-.exec-toolbar-field { display: grid; gap: 2px; min-width: 0; }
-.exec-toolbar-field > span { font-size: var(--oa-size-label); color: var(--oa-text-secondary); }
-.exec-toolbar-description { flex: 1 1 200px; max-width: 360px; }
-.exec-term-select { min-width: 180px; max-width: 320px; text-overflow: ellipsis; }
+/* Bars: the same flat strip as the layout bar above the grid. */
+.exec-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  flex-shrink: 0;
+  padding: 6px 16px;
+  background: var(--oa-panel);
+  border-bottom: 1px solid var(--oa-border);
+}
+.exec-toolbar-field { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.exec-toolbar-field > span { font-size: var(--oa-size-label); color: var(--oa-text-secondary); white-space: nowrap; }
+.exec-toolbar-description { flex: 0 1 220px; }
+.exec-toolbar-description > input { flex: 1; min-width: 80px; }
+.exec-term-select { min-width: 200px; max-width: 340px; text-overflow: ellipsis; }
 /* The shared focus rule resets the padding, which let the text run under the arrow. */
 select.oa-field.exec-term-select:focus { padding-right: 23px; }
 .exec-toolbar-spacer { flex: 1; }
 
-/* Figures of the chosen term: one strip, hairlines between the cells. */
-.exec-summary {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  flex-shrink: 0;
-  overflow: hidden;
-  border: 1px solid var(--oa-border);
-  border-radius: var(--oa-radius-medium);
-  background: var(--oa-raised);
+/* One term to fill in or all terms to read: pressed buttons, as in the layout bar. */
+.exec-switch { display: flex; gap: 2px; margin-inline-end: 8px; }
+.exec-toolbar [aria-pressed="true"] {
+  background: var(--oa-selected);
+  color: var(--oa-accent-text);
+  box-shadow: inset 0 -2px var(--oa-selected-bar);
 }
-.exec-figure {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  min-width: 0;
-  padding: 8px 12px;
-  /* Lines to the right and below; the outer ones fall outside the strip. */
-  box-shadow: 1px 1px 0 0 var(--oa-border);
-}
-.exec-figure > span { font-size: var(--oa-size-label); color: var(--oa-text-secondary); }
-.exec-figure > small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--oa-size-label); color: var(--oa-text-secondary); }
-.exec-figure > strong {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font: var(--oa-weight-semibold) 14px / 1.3 var(--oa-font-numbers);
-  font-variant-numeric: tabular-nums;
-}
+/* Which posts to show; room for the arrow of the shared select. */
+.exec-filter { max-width: 220px; text-overflow: ellipsis; }
+select.oa-field.exec-filter:focus { padding-right: 23px; }
 
 .exec-table-wrap {
   flex: 1;
   min-height: 0;
   overflow: auto;
   /* A field that gets focus scrolls clear of the sticky header rows and the total row. */
-  scroll-padding-block: 56px 29px;
-  border: 1px solid var(--oa-border);
-  border-radius: var(--oa-radius-medium);
-  background: var(--oa-raised);
+  scroll-padding-block: 48px 48px;
+  background: var(--oa-workspace);
 }
-/* Separate borders, so the lines travel with the sticky cells. */
-.oa-table.exec-table { border-collapse: separate; border-spacing: 0; }
-.exec-table th, .exec-table td { white-space: nowrap; }
-.exec-table th.oa-number { text-align: right; }
-/* Both header rows and the total row stay in view while the posts scroll. */
-.exec-table thead th { position: sticky; top: 28px; z-index: 1; box-sizing: border-box; height: 28px; background: var(--oa-raised); }
-.exec-table thead .exec-groups th { top: 0; border-bottom-color: var(--oa-border); }
-/* The empty corner above code and description. */
-.exec-table thead .exec-groups td { position: sticky; top: 0; z-index: 1; background: var(--oa-raised); }
-.exec-table tfoot td {
+/* Separate borders, so the lines travel with the sticky cells. Not stretched: columns keep the width of what is in them. */
+.oa-table.exec-table { width: auto; border-collapse: separate; border-spacing: 0; font-size: var(--oa-size-label); }
+.oa-table.exec-table th, .oa-table.exec-table td {
+  height: 24px;
+  padding: 0 6px;
+  white-space: nowrap;
+  border-inline-end: 1px solid var(--oa-border);
+}
+/* Both header rows (together as high as the header of the grid) and the total row stay in view while the posts scroll. */
+.oa-table.exec-table thead th, .oa-table.exec-table thead td {
+  position: sticky;
+  top: 24px;
+  z-index: 1;
+  box-sizing: border-box;
+  background: var(--oa-panel);
+  border-bottom: 1px solid var(--oa-border-strong);
+  font-family: var(--oa-font-mono);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.oa-table.exec-table thead .exec-groups > * { top: 0; text-align: center; border-bottom-color: var(--oa-border); }
+.oa-table.exec-table th.oa-number { text-align: right; }
+.oa-table.exec-table tfoot td {
   position: sticky;
   bottom: 0;
   z-index: 1;
-  border-top: 1px solid var(--oa-border-strong);
+  background: var(--oa-panel);
+  border-top: 2px solid var(--oa-accent);
   border-bottom: 0;
-  background: var(--oa-raised);
-  font-weight: var(--oa-weight-semibold);
+  font-size: var(--oa-size-body);
+  font-weight: var(--oa-weight-bold);
 }
-.exec-table .exec-group-end { border-inline-end: 1px solid var(--oa-border); }
+/* Two total rows: direct costs, and under it the same line at the level of the contract sum. */
+.oa-table.exec-table tfoot tr:first-child td { bottom: 24px; }
+.oa-table.exec-table tfoot .exec-total--contract td { border-top: 1px solid var(--oa-border); font-weight: var(--oa-weight-medium); }
+/* The row you are typing in, marked as the active row of the grid. */
+.oa-table.exec-table tbody tr:focus-within { background: var(--oa-selected); }
+.oa-table.exec-table tbody tr:focus-within > td:first-child { box-shadow: inset 3px 0 var(--oa-selected-bar); }
+
+/* All terms next to each other: one header row. */
+.oa-table.exec-table.exec-terms thead th { top: 0; }
+/* A term in the header opens that term. */
+.exec-term-link { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.exec-term-link:hover { color: var(--oa-text); text-decoration: underline; }
 
 .exec-code { color: var(--oa-text-secondary); font-family: var(--oa-font-numbers); }
 .exec-unit { color: var(--oa-text-secondary); }
-.exec-table td.exec-description {
-  min-width: 220px;
-  max-width: 420px;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.oa-table.exec-table td.exec-description { min-width: 220px; max-width: 420px; overflow: hidden; text-overflow: ellipsis; }
+/* Chapters: the neutral band and the weight of a chapter row in the grid, with its chevron. */
+.oa-table.exec-table tr.exec-chapter { background: var(--oa-hover); }
+.exec-table .exec-chapter td { font-weight: var(--oa-weight-bold); }
+.exec-description > .grid-collapse-btn, .exec-description > .grid-collapse-spacer { vertical-align: middle; margin-right: 0; margin-inline-end: 2px; }
+:dir(rtl) .exec-description > .grid-collapse-btn.is-collapsed svg { transform: rotate(90deg); }
+.oa-table.exec-table td.exec-nothing { height: 80px; text-align: center; color: var(--oa-text-secondary); }
+
+/* Entry cells look like the editable cells of the grid: accent text on the light band, no box until you point at one. */
+.oa-table.exec-table td.exec-input { width: 96px; padding: 0; background: var(--oa-selected); }
+.oa-table.exec-table td.exec-input--share { width: 60px; }
+.oa-table.exec-table td.exec-input:has(:disabled) { background: transparent; }
+.exec-quantity {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 23px;
+  padding: 0 5px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--oa-accent-text);
+  font: var(--oa-weight-medium) var(--oa-size-label) var(--oa-font-numbers);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
 }
-.exec-chapter td { font-weight: var(--oa-weight-semibold); }
-.exec-table td.exec-input { width: 104px; padding: 0 4px; }
 /* The unit or currency sign in an empty field tells what goes in it. */
-.oa-field.exec-quantity::placeholder { color: var(--oa-text-disabled); }
-.oa-field.exec-quantity { width: 100%; min-width: 84px; }
-.oa-field.exec-quantity:not(:hover):not(:focus) { border-color: var(--oa-border); }
+.exec-quantity::placeholder { color: var(--oa-text-disabled); font-weight: var(--oa-weight-regular); }
+.exec-quantity:hover { border-color: var(--oa-border-strong); }
+.exec-table .exec-quantity:focus { outline: none; border-color: var(--oa-focus); background: var(--oa-raised); color: var(--oa-text); }
+.exec-quantity[aria-invalid="true"] { border-color: var(--oa-error); }
+.exec-quantity:disabled { color: var(--oa-text-disabled); }
+[data-oa-theme^="high-contrast"] .exec-quantity { border-color: var(--oa-border); }
 .exec-over { color: var(--oa-warning); font-weight: var(--oa-weight-semibold); }
 
-.exec-note { flex-shrink: 0; margin: 0; font-size: var(--oa-size-label); color: var(--oa-text-secondary); }
-.exec-warnings { flex-shrink: 0; display: grid; gap: 2px; font-size: var(--oa-size-label); color: var(--oa-warning); }
-.exec-warnings p { margin: 0; }
+.exec-warnings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 16px;
+  flex-shrink: 0;
+  padding: 4px 16px;
+  background: var(--oa-panel);
+  border-bottom: 1px solid var(--oa-border);
+  font-size: var(--oa-size-label);
+  color: var(--oa-warning);
+}
+.exec-warnings p { display: flex; align-items: center; gap: 8px; margin: 0; }
