@@ -1,6 +1,7 @@
 import catalogue from './desktopActions.json';
 import { workspaceActions } from './workspaceActionCatalogue';
 import { useAppStore } from '@/state/appStore';
+import { migrateRemovedContentTab } from '@/types/workspaceLayout';
 import { effectiveTarieven } from '@/services/calculation/calculator';
 import { deserializeProject, serializeProject } from '@/services/file/fileService';
 import { openProjectInStore } from '@/services/file/openProject';
@@ -140,6 +141,9 @@ export async function executeDesktopCommand(action: string, params: Record<strin
   if (action.startsWith('file.')) return (await import('./fileCommands')).fileCommand(action.slice(5),params);
   if (action.startsWith('pdf.')) return (await import('./workspaceCommands')).pdfCommand(action.slice(4), params);
   if (action.startsWith('ifc.')) return (await import('../ifc/ifcLiteWorkspace')).ifcCommand(action.slice(4), params);
+  // 'samenvatting' was a view until #128. Older callers land on Reports with the Bouw 1 report selected.
+  const removedSummary = action === 'setActiveContentTab' && migrateRemovedContentTab(params.tab) !== params.tab;
+  if (removedSummary) params = { ...params, tab: migrateRemovedContentTab(params.tab) };
   if (!Object.prototype.hasOwnProperty.call(catalogue.actions, action)) throw new Error(`Unknown action: ${action}. Use app_list_actions.`);
   const spec = (catalogue.actions as Record<string, { parameters: {name:string;optional:boolean;schema:JsonSchema}[] }>)[action];
   for (const key of Object.keys(params)) if (!spec.parameters.some(p => p.name === key)) throw new Error(`Unknown parameter: ${key}`);
@@ -150,6 +154,7 @@ export async function executeDesktopCommand(action: string, params: Record<strin
   });
   const fn = (store as unknown as Record<string, unknown>)[action];
   if (typeof fn !== 'function') throw new Error(`Action unavailable in this app version: ${action}`);
+  if (removedSummary) store.setReportView('bouw1');
   const before = useAppStore.getState();
   try {
     const result = await fn(...args);

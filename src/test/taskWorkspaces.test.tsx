@@ -58,6 +58,10 @@ describe('task workspaces', () => {
     expect(layouts).toHaveLength(1); expect(layouts[0].leftPanelWidth).toBe(480); expect(layouts[0].rightPanelWidth).toBe(200);
     expect(sanitizeWorkspaceLayouts({})).toEqual([]);
   });
+  it('keeps a layout saved on the removed Summary view and points it at Reports (#128)', () => {
+    const layouts = sanitizeWorkspaceLayouts([{ ...builtinWorkspaceLayouts()[0], id: 'old-summary', activeContentTab: 'samenvatting' }]);
+    expect(layouts.map(l => [l.id, l.activeContentTab])).toEqual([['old-summary', 'rapport']]);
+  });
   it('renders functional task buttons and updates their labels when the language changes', async () => {
     container = document.createElement('div'); document.body.append(container); root = createRoot(container);
     await act(async () => root!.render(<WorkspaceLayoutBar />));

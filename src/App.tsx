@@ -28,7 +28,6 @@ import { shouldAutoSave } from "./services/file/autoSave";
 import { FileTabBar } from "./components/layout/FileTabBar";
 import { CostGrid } from "./components/grid/CostGrid";
 import { ReportPreview } from "./components/report/ReportPreview";
-import { SummaryPanel } from "./components/report/SummaryPanel";
 import { IfcPreview } from "./components/report/IfcPreview";
 import { OfferteView } from "./components/offerte/OfferteView";
 import { SchedulePanel } from "./components/panels/SchedulePanel";
@@ -575,7 +574,6 @@ function App() {
               {activeContentTab === 'wizard' && <CalculationWizard />}
               {activeContentTab === 'urenstaart' && <UrenStaartView />}
               {activeContentTab === 'rapport' && <ReportPreview />}
-              {activeContentTab === 'samenvatting' && <SummaryPanel />}
               {activeContentTab === 'ifc' && <IfcPreview />}
               {activeContentTab === 'offerte' && <OfferteView />}
               {activeContentTab === 'viewer3d' && <Suspense fallback={<div role="status">…</div>}><ThreeDViewer /></Suspense>}

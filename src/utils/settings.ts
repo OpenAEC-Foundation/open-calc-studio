@@ -1,5 +1,5 @@
 import { storeGet, storeSet } from './store';
-import type { WorkspaceLayout } from '@/types/workspaceLayout';
+import { migrateRemovedContentTab, type WorkspaceLayout } from '@/types/workspaceLayout';
 import type { NumberFormatPreference } from './formatting';
 
 export interface AppSettings {
@@ -63,9 +63,11 @@ export async function loadSettings(): Promise<AppSettings> {
 
 export function sanitizeWorkspaceLayouts(input: unknown): WorkspaceLayout[] {
   if (!Array.isArray(input)) return [];
-  const views = new Set(['wizard', 'grid', 'review', 'promptBudget', 'urenstaart', 'rapport', 'samenvatting', 'ifc', 'offerte', 'spreadsheet', 'viewer3d', 'pdf']);
+  const views = new Set(['wizard', 'grid', 'review', 'promptBudget', 'urenstaart', 'rapport', 'ifc', 'offerte', 'spreadsheet', 'viewer3d', 'pdf']);
   const seen = new Set<string>(['measure', 'estimate', 'review']);
-  return input.filter((layout): layout is WorkspaceLayout => {
+  // Een indeling die op het vervallen scherm Samenvatting stond blijft bewaard en opent Rapporten.
+  const migrated = input.map(layout => layout && typeof layout === 'object' ? { ...layout, activeContentTab: migrateRemovedContentTab(layout.activeContentTab) } : layout);
+  return migrated.filter((layout): layout is WorkspaceLayout => {
     if (!layout || typeof layout !== 'object' || typeof layout.id !== 'string' || !layout.id || seen.has(layout.id) || typeof layout.name !== 'string' || !layout.name.trim() || !views.has(layout.activeContentTab)) return false;
     if (!['showSchedulePanel', 'showPropertiesPanel', 'showChatPanel'].every(key => typeof layout[key] === 'boolean')) return false;
     if (!['leftPanelWidth', 'rightPanelWidth', 'ifcSplitPercent', 'gridZoom', 'pdfZoom'].every(key => typeof layout[key] === 'number' && Number.isFinite(layout[key]))) return false;

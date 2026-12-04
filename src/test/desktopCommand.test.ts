@@ -31,6 +31,17 @@ describe('MCP desktop command boundary',()=>{
   await expect(executeDesktopCommand('__proto__',{})).rejects.toThrow('Unknown action');
   expect(useAppStore.getState().gridZoom).toBe(initial.gridZoom);
  });
+ it('sends the removed Summary view to the Bouw 1 report (#128)',async()=>{
+  useAppStore.getState().setReportView('ibis');
+  // A rejected call changes nothing, and opening Reports directly keeps the chosen report.
+  await expect(executeDesktopCommand('setActiveContentTab',{tab:'samenvatting',extra:1})).rejects.toThrow('Unknown parameter');
+  await executeDesktopCommand('setActiveContentTab',{tab:'rapport'});
+  expect(useAppStore.getState().reportView).toBe('ibis');
+  await executeDesktopCommand('setActiveContentTab',{tab:'grid'});
+  await executeDesktopCommand('setActiveContentTab',{tab:'samenvatting'});
+  expect(useAppStore.getState().activeContentTab).toBe('rapport');
+  expect(useAppStore.getState().reportView).toBe('bouw1');
+ });
  it('does not return API credentials in app state',async()=>{
   const state=await executeDesktopCommand('getState') as object;
   expect(Object.keys(state).some(k=>/token|apiKey|secret/i.test(k))).toBe(false);
