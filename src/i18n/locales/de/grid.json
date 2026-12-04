@@ -211,7 +211,8 @@
     "basePlaceholder": "Grundlage",
     "vatBaseComputedTitle": "Grundlage berechnet aus den als „MwSt. ermäßigt“ markierten Teilen (Rechtsklick auf eine Zeile in der Tabelle), anteilig inkl. Zuschläge.",
     "vatBaseManualTitle": "Grundlage (Betrag exkl. MwSt.), auf die der ermäßigte Satz angewendet wird; auf den Rest gilt der volle Satz. Leer = kein ermäßigt besteuerter Anteil. Tipp: Teile per Rechtsklick → Ermäßigter MwSt.-Satz markieren.",
-    "finalAmountTitle": "Endbetrag exkl. MwSt. (inkl. Zuschläge) eingeben: die Rundung wird automatisch zur Differenz; leeren, um automatisch zu runden"
+    "finalAmountTitle": "Endbetrag exkl. MwSt. (inkl. Zuschläge) eingeben: die Rundung wird automatisch zur Differenz; leeren, um automatisch zu runden",
+    "noReducedRate": "{{country}} hat keinen ermäßigten {{name}}-Satz für Bauleistungen: Zeilen mit „Ermäßigter MwSt.-Satz“ werden mit {{rate}} % besteuert."
   },
   "undo": {
     "moveRow": "Zeile verschieben",

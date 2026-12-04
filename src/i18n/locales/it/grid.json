@@ -211,7 +211,8 @@
     "basePlaceholder": "base",
     "vatBaseComputedTitle": "Base calcolata dagli elementi contrassegnati come «IVA ridotta» (clic destro su una riga della griglia), in proporzione e comprese le maggiorazioni.",
     "vatBaseManualTitle": "Base (importo IVA esclusa) a cui si applica l'aliquota ridotta; l'aliquota ordinaria si applica al resto. Vuoto = nessuna parte ad aliquota ridotta. Suggerimento: contrassegna gli elementi con clic destro → Aliquota IVA ridotta.",
-    "finalAmountTitle": "Inserisci l'importo finale IVA esclusa (maggiorazioni incluse): l'arrotondamento diventa automaticamente la differenza; lascia vuoto per arrotondare automaticamente"
+    "finalAmountTitle": "Inserisci l'importo finale IVA esclusa (maggiorazioni incluse): l'arrotondamento diventa automaticamente la differenza; lascia vuoto per arrotondare automaticamente",
+    "noReducedRate": "{{country}} non ha un'aliquota {{name}} ridotta per l'edilizia: le righe contrassegnate con «Aliquota IVA ridotta» pagano il {{rate}}%."
   },
   "undo": {
     "moveRow": "Sposta la riga",

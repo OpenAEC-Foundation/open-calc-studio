@@ -423,7 +423,13 @@
     "currencySearch": "חיפוש לפי קוד או שם",
     "currencyNoMatch": "לא נמצא מטבע",
     "currencyShowAll": "הצג את כל המטבעות",
-    "currencyExchangeWarning": "אומדן זה יובא מ-{{format}} במטבע {{currency}}. עם מטבע אחר לא ניתן עוד לייצא אותו בחזרה לקובץ זה."
+    "currencyExchangeWarning": "אומדן זה יובא מ-{{format}} במטבע {{currency}}. עם מטבע אחר לא ניתן עוד לייצא אותו בחזרה לקובץ זה.",
+    "country": "מדינה",
+    "countryHelp": "קובע את ספריית המחירים, המטבע והמע\"מ של אומדן זה. עדיין אפשר לשנות כל אחד מהם בנפרד לאחר מכן.",
+    "countryNone": "לא נקבע",
+    "countryWithTax": "עם שיעורי מע\"מ",
+    "countryOther": "מדינות אחרות",
+    "countryNoTax": "לא ידוע שיעור מע\"מ ארצי עבור {{country}}: שורות המע\"מ נשארות כפי שהן. ספריית המחירים והמטבע כן עוקבים אחר המדינה."
   },
   "contract": {
     "title": "חוזה",
@@ -894,7 +900,10 @@
       "insurance": "ביטוח:",
       "vatLow": "מע\"מ מופחת:",
       "vatHigh": "מע\"מ רגיל:",
-      "rounding": "עיגול"
+      "rounding": "עיגול",
+      "taxHigh": "{{name}} רגיל:",
+      "taxLow": "{{name}} מופחת:",
+      "taxSingle": "{{name}}:"
     },
     "diagnostics": {
       "onlvExporter": {
@@ -1267,7 +1276,9 @@
       "badge": "{{count}} ממצאי בקרה",
       "unavailable": "לשורה זו אין עוד ממצא בקרה בחלופה הפעילה.",
       "unreachable": "לשורה מבנה אב לא תקין ולא ניתן להציגה בטבלה."
-    }
+    },
+    "countryReplaceConfirm": "לאומדן זה יש מטבע או שיעורי מע\"מ משלו. להחליף אותם באלה של {{country}}?\n\n\"ביטול\" שומר עליהם; רק המדינה משתנה.",
+    "countryChange": "מדינת האומדן"
   },
   "review": {
     "title": "מרכז הבקרה",

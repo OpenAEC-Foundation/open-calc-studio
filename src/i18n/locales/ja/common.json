@@ -421,7 +421,13 @@
     "currencySearch": "コードまたは名前で検索",
     "currencyNoMatch": "通貨が見つかりません",
     "currencyShowAll": "すべての通貨を表示",
-    "currencyExchangeWarning": "この見積は {{format}} から {{currency}} でインポートされました。別の通貨にすると、そのファイルへ書き戻せなくなります。"
+    "currencyExchangeWarning": "この見積は {{format}} から {{currency}} でインポートされました。別の通貨にすると、そのファイルへ書き戻せなくなります。",
+    "country": "国",
+    "countryHelp": "この見積の価格ライブラリ、通貨、消費税を設定します。それぞれ後から個別に変更することもできます。",
+    "countryNone": "未設定",
+    "countryWithTax": "消費税率あり",
+    "countryOther": "その他の国",
+    "countryNoTax": "{{country}} の国内標準の消費税率は登録されていないため、消費税の行はそのままです。価格ライブラリと通貨は国に合わせて変わります。"
   },
   "contract": {
     "title": "契約",
@@ -892,7 +898,10 @@
       "insurance": "保険：",
       "vatLow": "軽減消費税率：",
       "vatHigh": "標準消費税率：",
-      "rounding": "端数処理"
+      "rounding": "端数処理",
+      "taxHigh": "標準{{name}}：",
+      "taxLow": "軽減{{name}}：",
+      "taxSingle": "{{name}}："
     },
     "diagnostics": {
       "onlvExporter": {
@@ -1263,7 +1272,9 @@
       "badge": "レビュー項目 {{count}} 件",
       "unavailable": "この行には、アクティブなバリアントでのレビュー項目はもうありません。",
       "unreachable": "この行の親構造が無効なため、グリッドに表示できません。"
-    }
+    },
+    "countryReplaceConfirm": "この見積には独自の通貨または消費税率が設定されています。{{country}} のものに置き換えますか？\n\n「キャンセル」を選ぶとそのまま残り、国だけが変わります。",
+    "countryChange": "見積の国"
   },
   "review": {
     "title": "レビューセンター",

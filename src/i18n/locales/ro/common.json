@@ -422,7 +422,13 @@
     "currencySearch": "Caută după cod sau nume",
     "currencyNoMatch": "Nu a fost găsită nicio monedă",
     "currencyShowAll": "Afișează toate monedele",
-    "currencyExchangeWarning": "Acest deviz a fost importat din {{format}} în {{currency}}. Cu altă monedă nu mai poate fi exportat înapoi în acel fișier."
+    "currencyExchangeWarning": "Acest deviz a fost importat din {{format}} în {{currency}}. Cu altă monedă nu mai poate fi exportat înapoi în acel fișier.",
+    "country": "Țară",
+    "countryHelp": "Stabilește biblioteca de prețuri, moneda și TVA-ul acestui deviz. Fiecare dintre ele poate fi modificată separat și ulterior.",
+    "countryNone": "Nesetată",
+    "countryWithTax": "Cu cote de TVA",
+    "countryOther": "Alte țări",
+    "countryNoTax": "Nu se cunoaște nicio cotă națională de TVA pentru {{country}}: rândurile de TVA rămân neschimbate. Biblioteca de prețuri și moneda urmează însă țara."
   },
   "contract": {
     "title": "Contract",
@@ -893,7 +899,10 @@
       "insurance": "Asigurare:",
       "vatLow": "TVA redus:",
       "vatHigh": "TVA standard:",
-      "rounding": "Rotunjire"
+      "rounding": "Rotunjire",
+      "taxHigh": "{{name}} standard:",
+      "taxLow": "{{name}} redus:",
+      "taxSingle": "{{name}}:"
     },
     "diagnostics": {
       "onlvExporter": {
@@ -1265,7 +1274,9 @@
       "badge": "{{count}} probleme de verificat",
       "unavailable": "Acest rând nu mai are nicio problemă de verificat în varianta activă.",
       "unreachable": "Rândul are o structură părinte nevalidă și nu poate fi afișat în tabel."
-    }
+    },
+    "countryReplaceConfirm": "Acest deviz are propria monedă sau propriile cote de TVA. Le înlocuiți cu cele pentru {{country}}?\n\n„Anulare” le păstrează; se schimbă doar țara.",
+    "countryChange": "Țara devizului"
   },
   "review": {
     "title": "Centru de verificare",

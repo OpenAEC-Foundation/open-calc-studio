@@ -421,7 +421,13 @@
     "currencySearch": "Cerca per codi o nom",
     "currencyNoMatch": "No s'ha trobat cap moneda",
     "currencyShowAll": "Mostra totes les monedes",
-    "currencyExchangeWarning": "Aquest pressupost es va importar de {{format}} en {{currency}}. Amb una altra moneda ja no es pot tornar a exportar a aquell fitxer."
+    "currencyExchangeWarning": "Aquest pressupost es va importar de {{format}} en {{currency}}. Amb una altra moneda ja no es pot tornar a exportar a aquell fitxer.",
+    "country": "País",
+    "countryHelp": "Defineix la biblioteca de preus, la moneda i l'IVA d'aquest pressupost. Després encara es pot canviar cadascun per separat.",
+    "countryNone": "Sense definir",
+    "countryWithTax": "Amb tipus d'IVA",
+    "countryOther": "Altres països",
+    "countryNoTax": "No es coneix cap tipus d'IVA nacional per a {{country}}: les files d'IVA es mantenen com estan. La biblioteca de preus i la moneda sí que segueixen el país."
   },
   "contract": {
     "title": "Contracte",
@@ -892,7 +898,10 @@
       "insurance": "Assegurances:",
       "vatLow": "IVA reduït:",
       "vatHigh": "IVA general:",
-      "rounding": "Arrodoniment"
+      "rounding": "Arrodoniment",
+      "taxHigh": "{{name}} general:",
+      "taxLow": "{{name}} reduït:",
+      "taxSingle": "{{name}}:"
     },
     "diagnostics": {
       "onlvExporter": {
@@ -1263,7 +1272,9 @@
       "badge": "{{count}} incidències de revisió",
       "unavailable": "Aquesta línia ja no té cap incidència de revisió a la variant activa.",
       "unreachable": "La línia té una estructura de pares no vàlida i no es pot mostrar a la graella."
-    }
+    },
+    "countryReplaceConfirm": "Aquest pressupost té una moneda o uns tipus d'IVA propis. Voleu substituir-los pels de {{country}}?\n\n«Cancel·la» els conserva; només canvia el país.",
+    "countryChange": "País del pressupost"
   },
   "review": {
     "title": "Centre de revisió",

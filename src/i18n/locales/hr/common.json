@@ -421,7 +421,13 @@
     "currencySearch": "Pretraži po kodu ili nazivu",
     "currencyNoMatch": "Nije pronađena nijedna valuta",
     "currencyShowAll": "Prikaži sve valute",
-    "currencyExchangeWarning": "Ovaj troškovnik uvezen je iz {{format}} u valuti {{currency}}. S drugom valutom više se ne može izvesti natrag u tu datoteku."
+    "currencyExchangeWarning": "Ovaj troškovnik uvezen je iz {{format}} u valuti {{currency}}. S drugom valutom više se ne može izvesti natrag u tu datoteku.",
+    "country": "Država",
+    "countryHelp": "Određuje knjižnicu cijena, valutu i PDV ovog troškovnika. Svaku od tih postavki i dalje možete naknadno zasebno promijeniti.",
+    "countryNone": "Nije postavljeno",
+    "countryWithTax": "Sa stopama PDV-a",
+    "countryOther": "Ostale države",
+    "countryNoTax": "Za {{country}} nije poznata nacionalna stopa PDV-a: retci PDV-a ostaju nepromijenjeni. Knjižnica cijena i valuta ipak prate državu."
   },
   "contract": {
     "title": "Ugovor",
@@ -892,7 +898,10 @@
       "insurance": "Osiguranje:",
       "vatLow": "Snižena stopa PDV-a:",
       "vatHigh": "Opća stopa PDV-a:",
-      "rounding": "Zaokruživanje"
+      "rounding": "Zaokruživanje",
+      "taxHigh": "Opća stopa {{name}}:",
+      "taxLow": "Snižena stopa {{name}}:",
+      "taxSingle": "{{name}}:"
     },
     "diagnostics": {
       "onlvExporter": {
@@ -1264,7 +1273,9 @@
       "badge": "{{count}} nalaza provjere",
       "unavailable": "Ovaj redak više nema nalaz provjere u aktivnoj varijanti.",
       "unreachable": "Redak ima nevaljanu nadređenu strukturu i ne može se prikazati u tablici."
-    }
+    },
+    "countryReplaceConfirm": "Ovaj troškovnik ima vlastitu valutu ili stope PDV-a. Zamijeniti ih onima za {{country}}?\n\n„Odustani” ih zadržava; mijenja se samo država.",
+    "countryChange": "Država troškovnika"
   },
   "review": {
     "title": "Centar za provjeru",

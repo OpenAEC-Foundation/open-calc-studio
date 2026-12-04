@@ -211,7 +211,8 @@
     "basePlaceholder": "base",
     "vatBaseComputedTitle": "Base calculada a partir dels elements marcats com a «IVA reduït» (clic dret sobre una línia de la taula), a prorrata i amb els recàrrecs inclosos.",
     "vatBaseManualTitle": "Base (import sense IVA) a la qual s'aplica el tipus reduït; el tipus general s'aplica a la resta. Buit = cap part a tipus reduït. Consell: marqueu els elements amb clic dret → Tipus d'IVA reduït.",
-    "finalAmountTitle": "Introduïu l'import final sense IVA (amb recàrrecs): l'arrodoniment passa a ser automàticament la diferència; esborreu-lo per arrodonir automàticament"
+    "finalAmountTitle": "Introduïu l'import final sense IVA (amb recàrrecs): l'arrodoniment passa a ser automàticament la diferència; esborreu-lo per arrodonir automàticament",
+    "noReducedRate": "{{country}} no té cap tipus reduït de {{name}} per a la construcció: les files marcades amb «Tipus d'IVA reduït» paguen un {{rate}} %."
   },
   "undo": {
     "moveRow": "Mou la línia",

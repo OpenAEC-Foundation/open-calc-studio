@@ -211,7 +211,8 @@
     "basePlaceholder": "matrah",
     "vatBaseComputedTitle": "Matrah, \"KDV düşük\" olarak işaretlenen kısımlardan (tabloda bir satıra sağ tıklayın) giderler dahil oranlı olarak hesaplanır.",
     "vatBaseManualTitle": "Düşük oranın uygulandığı matrah (KDV hariç tutar); kalan kısma yüksek oran uygulanır. Boş = düşük oranlı kısım yok. İpucu: kısımları sağ tık → Düşük KDV oranı ile işaretleyin.",
-    "finalAmountTitle": "Nihai tutarı (KDV hariç, giderler dahil) girin: yuvarlama otomatik olarak fark olur; otomatik yuvarlama için temizleyin"
+    "finalAmountTitle": "Nihai tutarı (KDV hariç, giderler dahil) girin: yuvarlama otomatik olarak fark olur; otomatik yuvarlama için temizleyin",
+    "noReducedRate": "{{country}} inşaat için indirimli {{name}} oranı uygulamıyor: \"Düşük KDV oranı\" ile işaretlenen satırlara %{{rate}} uygulanır."
   },
   "undo": {
     "moveRow": "Satırı taşı",

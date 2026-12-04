@@ -421,7 +421,13 @@
     "currencySearch": "Pesquisar por código ou nome",
     "currencyNoMatch": "Nenhuma moeda encontrada",
     "currencyShowAll": "Mostrar todas as moedas",
-    "currencyExchangeWarning": "Este orçamento foi importado de {{format}} em {{currency}}. Com outra moeda, já não pode ser exportado de volta para esse ficheiro."
+    "currencyExchangeWarning": "Este orçamento foi importado de {{format}} em {{currency}}. Com outra moeda, já não pode ser exportado de volta para esse ficheiro.",
+    "country": "País",
+    "countryHelp": "Define a biblioteca de preços, a moeda e o IVA deste orçamento. Depois ainda pode alterar cada um deles separadamente.",
+    "countryNone": "Não definido",
+    "countryWithTax": "Com taxas de IVA",
+    "countryOther": "Outros países",
+    "countryNoTax": "Não é conhecida nenhuma taxa de IVA nacional para {{country}}: as linhas de IVA ficam como estão. A biblioteca de preços e a moeda seguem, no entanto, o país."
   },
   "contract": {
     "title": "Contrato",
@@ -892,7 +898,10 @@
       "insurance": "Seguros:",
       "vatLow": "IVA reduzido:",
       "vatHigh": "IVA normal:",
-      "rounding": "Arredondamento"
+      "rounding": "Arredondamento",
+      "taxHigh": "{{name}} normal:",
+      "taxLow": "{{name}} reduzido:",
+      "taxSingle": "{{name}}:"
     },
     "diagnostics": {
       "onlvExporter": {
@@ -1263,7 +1272,9 @@
       "badge": "{{count}} questões de revisão",
       "unavailable": "Esta linha já não tem nenhuma questão de revisão na variante ativa.",
       "unreachable": "A linha tem uma estrutura superior inválida e não pode ser mostrada na grelha."
-    }
+    },
+    "countryReplaceConfirm": "Este orçamento tem moeda ou taxas de IVA próprias. Substituí-las pelas de {{country}}?\n\n«Cancelar» mantém-nas; só muda o país.",
+    "countryChange": "País do orçamento"
   },
   "review": {
     "title": "Centro de revisão",

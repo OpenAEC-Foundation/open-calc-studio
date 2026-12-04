@@ -421,7 +421,13 @@
     "currencySearch": "Buscar por código o nombre",
     "currencyNoMatch": "No se encontró ninguna moneda",
     "currencyShowAll": "Mostrar todas las monedas",
-    "currencyExchangeWarning": "Este presupuesto se importó de {{format}} en {{currency}}. Con otra moneda ya no se puede volver a exportar a ese archivo."
+    "currencyExchangeWarning": "Este presupuesto se importó de {{format}} en {{currency}}. Con otra moneda ya no se puede volver a exportar a ese archivo.",
+    "country": "País",
+    "countryHelp": "Define la biblioteca de precios, la moneda y el IVA de este presupuesto. Después aún puede cambiar cada uno por separado.",
+    "countryNone": "Sin definir",
+    "countryWithTax": "Con tipos de IVA",
+    "countryOther": "Otros países",
+    "countryNoTax": "No se conoce ningún tipo de IVA nacional para {{country}}: las filas de IVA se quedan como están. La biblioteca de precios y la moneda sí siguen al país."
   },
   "contract": {
     "title": "Contrato",
@@ -949,7 +955,10 @@
       "insurance": "Seguros:",
       "vatLow": "IVA reducido:",
       "vatHigh": "IVA general:",
-      "rounding": "Redondeo"
+      "rounding": "Redondeo",
+      "taxHigh": "{{name}} general:",
+      "taxLow": "{{name}} reducido:",
+      "taxSingle": "{{name}}:"
     },
     "extensions": {
       "builtin-bc3-importer": "Importa presupuestos y bases de precios españoles FIEBDC-3 (.bc3): capítulos, partidas con mediciones y descomposiciones de mano de obra, maquinaria y materiales.",
@@ -1183,7 +1192,9 @@
       "badge": "{{count}} incidencias de revisión",
       "unavailable": "Esta línea ya no tiene ninguna incidencia de revisión en la variante activa.",
       "unreachable": "La línea tiene una estructura de padres no válida y no se puede mostrar en la tabla."
-    }
+    },
+    "countryReplaceConfirm": "Este presupuesto tiene su propia moneda o sus propios tipos de IVA. ¿Sustituirlos por los de {{country}}?\n\n«Cancelar» los conserva; solo cambia el país.",
+    "countryChange": "País del presupuesto"
   },
   "mobile": {
     "subtitle": "Presupuesto móvil",

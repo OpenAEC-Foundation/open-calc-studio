@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  COUNTRY_DEFAULT_CODES, countryDefaultsOf, defaultCurrencyOf, taxDefaultsOf, taxNameOf,
+  COUNTRY_DEFAULT_CODES, countryDefaultsOf, CURRENCY_BY_COUNTRY, defaultCurrencyOf, taxDefaultsOf, taxNameOf,
 } from '@/data/country-defaults';
 import { COUNTRY_CODES } from '@/utils/countries';
 import { ENGLISH_LIBRARY } from '@/data/price-libraries';
@@ -84,6 +84,16 @@ describe('country defaults table', () => {
     expect(countryDefaultsOf('XX')).toBeNull();
     expect(countryDefaultsOf(undefined)).toBeNull();
     expect(defaultCurrencyOf('XX')).toBeNull();
+  });
+
+  it('knows the currency of every country but Antarctica, and agrees with the tax table', () => {
+    for (const code of COUNTRY_CODES) {
+      if (code === 'AQ') continue;
+      expect(defaultCurrencyOf(code), code).toMatch(/^[A-Z]{3}$/);
+    }
+    expect(defaultCurrencyOf('AQ')).toBeNull();
+    for (const code of Object.keys(CURRENCY_BY_COUNTRY)) expect(COUNTRY_CODES as readonly string[]).toContain(code);
+    for (const code of COUNTRY_DEFAULT_CODES) expect(defaultCurrencyOf(code), code).toBe(countryDefaultsOf(code)!.currency);
   });
 
   it('has no tax default, but a currency, where there is no single national rate', () => {

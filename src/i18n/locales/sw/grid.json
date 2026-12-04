@@ -211,7 +211,8 @@
     "basePlaceholder": "msingi",
     "vatBaseComputedTitle": "Msingi umekokotolewa kutoka vipengele vilivyowekewa alama ya \"VAT ndogo\" (bofya kulia safu kwenye gridi), kwa uwiano na ikijumuisha nyongeza.",
     "vatBaseManualTitle": "Msingi (kiasi bila VAT) ambacho kiwango cha chini hutumika juu yake; kiwango cha kawaida hutumika kwa kilichobaki. Futa = hakuna sehemu ya kiwango cha chini. Kidokezo: weka alama kwenye vipengele kwa kubofya kulia → Kiwango cha chini cha VAT.",
-    "finalAmountTitle": "Weka kiasi cha mwisho bila VAT (ikijumuisha nyongeza): kuzungusha kutakuwa tofauti kiotomatiki; futa ili kuzungusha kiotomatiki"
+    "finalAmountTitle": "Weka kiasi cha mwisho bila VAT (ikijumuisha nyongeza): kuzungusha kutakuwa tofauti kiotomatiki; futa ili kuzungusha kiotomatiki",
+    "noReducedRate": "{{country}} haina kiwango cha chini cha {{name}} kwa ujenzi: safu zilizowekwa alama \"Kiwango cha chini cha VAT\" hulipa {{rate}}%."
   },
   "undo": {
     "moveRow": "Sogeza safu",

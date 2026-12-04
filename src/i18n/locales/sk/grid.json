@@ -211,7 +211,8 @@
     "basePlaceholder": "základ",
     "vatBaseComputedTitle": "Základ vypočítaný z častí označených ako „Znížená DPH“ (kliknite na riadok v tabuľke pravým tlačidlom), pomerne vrátane prirážok.",
     "vatBaseManualTitle": "Základ (suma bez DPH), na ktorý sa použije znížená sadzba; na zvyšok sa použije základná sadzba. Prázdne = žiadna časť so zníženou sadzbou. Tip: časti označíte pravým tlačidlom → Znížená sadzba DPH.",
-    "finalAmountTitle": "Zadajte konečnú sumu bez DPH (vrátane prirážok): zaokrúhlenie sa automaticky stane rozdielom; vymazaním sa bude zaokrúhľovať automaticky"
+    "finalAmountTitle": "Zadajte konečnú sumu bez DPH (vrátane prirážok): zaokrúhlenie sa automaticky stane rozdielom; vymazaním sa bude zaokrúhľovať automaticky",
+    "noReducedRate": "Krajina {{country}} nemá pre stavebníctvo zníženú sadzbu {{name}}: na riadky označené „Znížená sadzba DPH“ sa uplatňuje {{rate}} %."
   },
   "undo": {
     "moveRow": "Presun riadku",

@@ -421,7 +421,13 @@
     "currencySearch": "Rechercher par code ou nom",
     "currencyNoMatch": "Aucune devise trouvée",
     "currencyShowAll": "Afficher toutes les devises",
-    "currencyExchangeWarning": "Ce devis a été importé depuis {{format}} en {{currency}}. Avec une autre devise, il ne peut plus être réexporté vers ce fichier."
+    "currencyExchangeWarning": "Ce devis a été importé depuis {{format}} en {{currency}}. Avec une autre devise, il ne peut plus être réexporté vers ce fichier.",
+    "country": "Pays",
+    "countryHelp": "Définit la bibliothèque de prix, la devise et la TVA de ce devis. Vous pouvez encore modifier chacun d'eux par la suite.",
+    "countryNone": "Non défini",
+    "countryWithTax": "Avec taux de TVA",
+    "countryOther": "Autres pays",
+    "countryNoTax": "Aucun taux de TVA national connu pour {{country}} : les lignes de TVA restent inchangées. La bibliothèque de prix et la devise suivent en revanche le pays."
   },
   "contract": {
     "title": "Contrat",
@@ -892,7 +898,10 @@
       "insurance": "Assurances :",
       "vatLow": "TVA réduite :",
       "vatHigh": "TVA normale :",
-      "rounding": "Arrondi"
+      "rounding": "Arrondi",
+      "taxHigh": "{{name}} normale :",
+      "taxLow": "{{name}} réduite :",
+      "taxSingle": "{{name}} :"
     },
     "diagnostics": {
       "onlvExporter": {
@@ -1263,7 +1272,9 @@
       "badge": "{{count}} points à contrôler",
       "unavailable": "Cette ligne n'a plus de point à contrôler dans la variante active.",
       "unreachable": "La ligne a une structure parente non valide et ne peut pas être affichée dans la grille."
-    }
+    },
+    "countryReplaceConfirm": "Ce devis a sa propre devise ou ses propres taux de TVA. Les remplacer par ceux de {{country}} ?\n\n« Annuler » les conserve ; seul le pays change.",
+    "countryChange": "Pays du devis"
   },
   "review": {
     "title": "Centre de contrôle",

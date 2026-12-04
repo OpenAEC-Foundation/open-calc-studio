@@ -423,7 +423,13 @@
     "currencySearch": "Szukaj według kodu lub nazwy",
     "currencyNoMatch": "Nie znaleziono waluty",
     "currencyShowAll": "Pokaż wszystkie waluty",
-    "currencyExchangeWarning": "Ten kosztorys zaimportowano z {{format}} w walucie {{currency}}. Przy innej walucie nie można go już wyeksportować z powrotem do tego pliku."
+    "currencyExchangeWarning": "Ten kosztorys zaimportowano z {{format}} w walucie {{currency}}. Przy innej walucie nie można go już wyeksportować z powrotem do tego pliku.",
+    "country": "Kraj",
+    "countryHelp": "Określa bibliotekę cen, walutę i VAT tego kosztorysu. Każde z nich możesz później jeszcze zmienić osobno.",
+    "countryNone": "Nie ustawiono",
+    "countryWithTax": "Ze stawkami VAT",
+    "countryOther": "Inne kraje",
+    "countryNoTax": "Brak znanej krajowej stawki VAT dla kraju {{country}}: wiersze VAT pozostają bez zmian. Biblioteka cen i waluta są jednak dostosowywane do kraju."
   },
   "contract": {
     "title": "Umowa",
@@ -894,7 +900,10 @@
       "insurance": "Ubezpieczenie:",
       "vatLow": "VAT obniżony:",
       "vatHigh": "VAT podstawowy:",
-      "rounding": "Zaokrąglenie"
+      "rounding": "Zaokrąglenie",
+      "taxHigh": "{{name}} podstawowy:",
+      "taxLow": "{{name}} obniżony:",
+      "taxSingle": "{{name}}:"
     },
     "diagnostics": {
       "onlvExporter": {
@@ -1267,7 +1276,9 @@
       "badge": "Uwagi z przeglądu: {{count}}",
       "unavailable": "Ten wiersz nie ma już uwagi z przeglądu w aktywnym wariancie.",
       "unreachable": "Wiersz ma nieprawidłową strukturę nadrzędną i nie może zostać pokazany w tabeli."
-    }
+    },
+    "countryReplaceConfirm": "Ten kosztorys ma własną walutę lub własne stawki VAT. Zastąpić je wartościami dla kraju {{country}}?\n\n„Anuluj” je zachowuje; zmienia się tylko kraj.",
+    "countryChange": "Kraj kosztorysu"
   },
   "review": {
     "title": "Centrum przeglądu",

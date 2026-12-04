@@ -485,7 +485,13 @@
     "currencySearch": "Search by code or name",
     "currencyNoMatch": "No currency found",
     "currencyShowAll": "Show all currencies",
-    "currencyExchangeWarning": "This estimate was imported from {{format}} in {{currency}}. With a different currency it can no longer be exported back to that file."
+    "currencyExchangeWarning": "This estimate was imported from {{format}} in {{currency}}. With a different currency it can no longer be exported back to that file.",
+    "country": "Country",
+    "countryHelp": "Sets the price library, currency and VAT of this estimate. You can still change each of them afterwards.",
+    "countryNone": "Not set",
+    "countryWithTax": "With VAT rates",
+    "countryOther": "Other countries",
+    "countryNoTax": "No national VAT rate known for {{country}}: the VAT rows stay as they are. The price library and currency do follow the country."
   },
   "contract": {
     "title": "Contract",
@@ -918,7 +924,10 @@
       "insurance": "Insurance:",
       "vatLow": "Low VAT:",
       "vatHigh": "High VAT:",
-      "rounding": "Rounding"
+      "rounding": "Rounding",
+      "taxHigh": "{{name}} high:",
+      "taxLow": "{{name}} low:",
+      "taxSingle": "{{name}}:"
     },
     "diagnostics": {
       "onlvExporter": {
@@ -1293,7 +1302,9 @@
     "host": {
       "savedAsCopy": "Someone else saved a newer version of this file in the meantime. Your changes were saved as a copy: {{name}}. Saving now goes to that copy.",
       "versionConflict": "Not saved: someone else saved a newer version of this file in the meantime. Your changes are still here. Use Save as to keep them in a new file."
-    }
+    },
+    "countryReplaceConfirm": "This estimate has its own currency or VAT rates. Replace them with those of {{country}}?\n\nCancel keeps them; only the country changes.",
+    "countryChange": "Country of the estimate"
   },
   "review": {
     "title": "Review center",

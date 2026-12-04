@@ -257,6 +257,12 @@ export interface CostSchedule {
   currency: string;
   /** Country of the built-in price library (ISO 3166-1 alpha-2, issue #93). Unset: NL. */
   priceCountry?: string;
+  /**
+   * Country where the project is built (ISO 3166-1 alpha-2, issue #115).
+   * Choosing it proposes the price library, currency and tax rows; each can
+   * still be changed on its own. Unset (old files): no country.
+   */
+  country?: string;
   /** Price libraries the estimate uses, in order: `country` and `own:<catalogue ID>` (issue #104). Unset: ['country']. */
   priceLibraries?: string[];
   projectName: string;

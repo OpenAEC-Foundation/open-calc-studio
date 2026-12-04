@@ -5,6 +5,9 @@ import { copyItemsToExcel } from '@/services/clipboard/excelClipboard';
 import { isFooterRow } from '@/services/grid/gridRows';
 import { canHaveMeasurementLines, hasMeasurementLines, newMeasurementLine } from '@/services/measurement/measurementLines';
 import { MEASUREMENT_VIEWS } from './MeasurementLinesBlock';
+import { reducedRateUnavailable } from '@/services/project/projectCountry';
+import { countryName } from '@/utils/countries';
+import { formatNumberForEdit } from '@/utils/formatting';
 
 interface Props {
   x: number;
@@ -17,7 +20,7 @@ interface Props {
 }
 
 export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClose, onExcelLink, onQuantityLink }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const menuRef = useRef<HTMLDivElement>(null);
   const {
     items,
@@ -301,6 +304,12 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
     onClose();
   };
 
+  // No reduced rate for construction in the estimate's country (#115): marking a row low has no effect.
+  const noReducedRate = reducedRateUnavailable(useAppStore.getState().schedule, items, i18n.language);
+  const noReducedRateText = noReducedRate
+    ? t('grid:staart.noReducedRate', { country: countryName(noReducedRate.country, i18n.language), name: noReducedRate.name, rate: formatNumberForEdit(noReducedRate.rate) })
+    : undefined;
+
   const menuItems = [
     { label: t('insertRowAbove'), action: handleInsertAbove },
     { label: t('insertRowBelow'), action: handleInsertBelow },
@@ -337,7 +346,7 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
       { label: '-' },
       { label: `${btwCheck(null)}${t('grid:contextMenu.vatInherit')}`, action: () => handleSetBtwTarief(null) },
       { label: `${btwCheck('hoog')}${t('grid:contextMenu.vatHigh')}`, action: () => handleSetBtwTarief('hoog') },
-      { label: `${btwCheck('laag')}${t('grid:contextMenu.vatLow')}`, action: () => handleSetBtwTarief('laag') },
+      { label: `${btwCheck('laag')}${t('grid:contextMenu.vatLow')}`, action: () => handleSetBtwTarief('laag'), disabled: !!noReducedRate, title: noReducedRateText },
     ] : []),
   ];
 
@@ -355,6 +364,7 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
             key={i}
             className={`grid-context-menu-item${(mi as any).hasSubmenu ? ' has-submenu' : ''}`}
             disabled={mi.disabled}
+            title={(mi as { title?: string }).title}
             onClick={mi.action}
           >
             <span>{mi.label}</span>

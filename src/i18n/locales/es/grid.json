@@ -211,7 +211,8 @@
     "basePlaceholder": "base",
     "vatBaseComputedTitle": "Base calculada a partir de los elementos marcados como «IVA reducido» (clic derecho sobre una línea de la tabla), a prorrata y con recargos incluidos.",
     "vatBaseManualTitle": "Base (importe sin IVA) a la que se aplica el tipo reducido; el tipo general se aplica al resto. Vacío = sin parte a tipo reducido. Consejo: marque los elementos con clic derecho → Tipo de IVA reducido.",
-    "finalAmountTitle": "Introduzca el importe final sin IVA (con recargos): el redondeo pasa a ser automáticamente la diferencia; bórrelo para redondear automáticamente"
+    "finalAmountTitle": "Introduzca el importe final sin IVA (con recargos): el redondeo pasa a ser automáticamente la diferencia; bórrelo para redondear automáticamente",
+    "noReducedRate": "{{country}} no tiene un tipo reducido de {{name}} para la construcción: las filas marcadas con «Tipo de IVA reducido» pagan el {{rate}} %."
   },
   "undo": {
     "moveRow": "Mover línea",

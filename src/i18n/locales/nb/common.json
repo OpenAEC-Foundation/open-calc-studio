@@ -421,7 +421,13 @@
     "currencySearch": "Søk etter kode eller navn",
     "currencyNoMatch": "Fant ingen valuta",
     "currencyShowAll": "Vis alle valutaer",
-    "currencyExchangeWarning": "Dette overslaget er importert fra {{format}} i {{currency}}. Med en annen valuta kan det ikke lenger eksporteres tilbake til den filen."
+    "currencyExchangeWarning": "Dette overslaget er importert fra {{format}} i {{currency}}. Med en annen valuta kan det ikke lenger eksporteres tilbake til den filen.",
+    "country": "Land",
+    "countryHelp": "Bestemmer prisbiblioteket, valutaen og mva. for dette overslaget. Du kan fortsatt endre hver av dem etterpå.",
+    "countryNone": "Ikke angitt",
+    "countryWithTax": "Med mva.-satser",
+    "countryOther": "Andre land",
+    "countryNoTax": "Ingen kjent nasjonal mva.-sats for {{country}}: mva.-radene forblir uendret. Prisbiblioteket og valutaen følger likevel landet."
   },
   "contract": {
     "title": "Kontrakt",
@@ -892,7 +898,10 @@
       "insurance": "Forsikring:",
       "vatLow": "Lav mva.:",
       "vatHigh": "Høy mva.:",
-      "rounding": "Avrunding"
+      "rounding": "Avrunding",
+      "taxHigh": "Høy {{name}}:",
+      "taxLow": "Lav {{name}}:",
+      "taxSingle": "{{name}}:"
     },
     "diagnostics": {
       "onlvExporter": {
@@ -1263,7 +1272,9 @@
       "badge": "{{count}} kontrollpunkter",
       "unavailable": "Denne linjen har ikke lenger noe kontrollpunkt i den aktive varianten.",
       "unreachable": "Linjen har en ugyldig overordnet struktur og kan ikke vises i tabellen."
-    }
+    },
+    "countryReplaceConfirm": "Dette overslaget har egen valuta eller egne mva.-satser. Vil du erstatte dem med satsene for {{country}}?\n\nAvbryt beholder dem; bare landet endres.",
+    "countryChange": "Overslagets land"
   },
   "review": {
     "title": "Kontrollsenter",

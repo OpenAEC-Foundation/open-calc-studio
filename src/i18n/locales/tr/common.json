@@ -421,7 +421,13 @@
     "currencySearch": "Koda veya ada göre ara",
     "currencyNoMatch": "Para birimi bulunamadı",
     "currencyShowAll": "Tüm para birimlerini göster",
-    "currencyExchangeWarning": "Bu keşif {{format}} dosyasından {{currency}} olarak içe aktarıldı. Farklı bir para birimiyle artık o dosyaya geri aktarılamaz."
+    "currencyExchangeWarning": "Bu keşif {{format}} dosyasından {{currency}} olarak içe aktarıldı. Farklı bir para birimiyle artık o dosyaya geri aktarılamaz.",
+    "country": "Ülke",
+    "countryHelp": "Bu keşfin fiyat kitaplığını, para birimini ve KDV'sini belirler. Her birini daha sonra ayrı ayrı değiştirebilirsiniz.",
+    "countryNone": "Ayarlanmadı",
+    "countryWithTax": "KDV oranları bilinen",
+    "countryOther": "Diğer ülkeler",
+    "countryNoTax": "{{country}} için bilinen bir ulusal KDV oranı yok: KDV satırları olduğu gibi kalır. Fiyat kitaplığı ve para birimi ise ülkeyi izler."
   },
   "contract": {
     "title": "Sözleşme",
@@ -892,7 +898,10 @@
       "insurance": "Sigorta:",
       "vatLow": "Düşük KDV:",
       "vatHigh": "Yüksek KDV:",
-      "rounding": "Yuvarlama"
+      "rounding": "Yuvarlama",
+      "taxHigh": "Yüksek {{name}}:",
+      "taxLow": "Düşük {{name}}:",
+      "taxSingle": "{{name}}:"
     },
     "diagnostics": {
       "onlvExporter": {
@@ -1263,7 +1272,9 @@
       "badge": "{{count}} inceleme bulgusu",
       "unavailable": "Bu satırın etkin varyantta artık inceleme bulgusu yok.",
       "unreachable": "Satırın üst yapısı geçersiz ve tabloda gösterilemiyor."
-    }
+    },
+    "countryReplaceConfirm": "Bu keşfin kendi para birimi veya KDV oranları var. Bunlar {{country}} değerleriyle değiştirilsin mi?\n\n\"İptal\" bunları korur; yalnızca ülke değişir.",
+    "countryChange": "Keşfin ülkesi"
   },
   "review": {
     "title": "İnceleme merkezi",

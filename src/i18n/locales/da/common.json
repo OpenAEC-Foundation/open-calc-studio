@@ -421,7 +421,13 @@
     "currencySearch": "Søg efter kode eller navn",
     "currencyNoMatch": "Ingen valuta fundet",
     "currencyShowAll": "Vis alle valutaer",
-    "currencyExchangeWarning": "Dette overslag er importeret fra {{format}} i {{currency}}. Med en anden valuta kan det ikke længere eksporteres tilbage til den fil."
+    "currencyExchangeWarning": "Dette overslag er importeret fra {{format}} i {{currency}}. Med en anden valuta kan det ikke længere eksporteres tilbage til den fil.",
+    "country": "Land",
+    "countryHelp": "Bestemmer prisbiblioteket, valutaen og momsen for dette overslag. Du kan stadig ændre hver af dem bagefter.",
+    "countryNone": "Ikke angivet",
+    "countryWithTax": "Med momssatser",
+    "countryOther": "Andre lande",
+    "countryNoTax": "Ingen kendt national momssats for {{country}}: momsrækkerne forbliver uændrede. Prisbiblioteket og valutaen følger dog landet."
   },
   "contract": {
     "title": "Kontrakt",
@@ -892,7 +898,10 @@
       "insurance": "Forsikring:",
       "vatLow": "Lav moms:",
       "vatHigh": "Høj moms:",
-      "rounding": "Afrunding"
+      "rounding": "Afrunding",
+      "taxHigh": "Høj {{name}}:",
+      "taxLow": "Lav {{name}}:",
+      "taxSingle": "{{name}}:"
     },
     "diagnostics": {
       "onlvExporter": {
@@ -1263,7 +1272,9 @@
       "badge": "{{count}} kontrolpunkter",
       "unavailable": "Denne linje har ikke længere et kontrolpunkt i den aktive variant.",
       "unreachable": "Linjen har en ugyldig overordnet struktur og kan ikke vises i tabellen."
-    }
+    },
+    "countryReplaceConfirm": "Dette overslag har sin egen valuta eller egne momssatser. Vil du erstatte dem med dem for {{country}}?\n\nAnnuller beholder dem; kun landet ændres.",
+    "countryChange": "Overslagets land"
   },
   "review": {
     "title": "Kontrolcenter",

@@ -211,7 +211,8 @@
     "basePlaceholder": "grunnlag",
     "vatBaseComputedTitle": "Grunnlaget beregnes ut fra delene som er merket som «Mva. lav» (høyreklikk på en linje i tabellen), forholdsmessig inkl. påslag.",
     "vatBaseManualTitle": "Grunnlaget (beløp eks. mva.) som den lave satsen brukes på; den høye satsen gjelder for resten. Tomt = ingen del med lav sats. Tips: merk deler via høyreklikk → Lav mva.-sats.",
-    "finalAmountTitle": "Angi sluttbeløpet eks. mva. (inkl. påslag): avrundingen blir automatisk differansen; tøm feltet for å avrunde automatisk"
+    "finalAmountTitle": "Angi sluttbeløpet eks. mva. (inkl. påslag): avrundingen blir automatisk differansen; tøm feltet for å avrunde automatisk",
+    "noReducedRate": "{{country}} har ingen redusert {{name}}-sats for bygg: rader merket «Lav mva.-sats» betaler {{rate}} %."
   },
   "undo": {
     "moveRow": "Flytt linje",

@@ -421,7 +421,13 @@
     "currencySearch": "Nach Code oder Name suchen",
     "currencyNoMatch": "Keine Währung gefunden",
     "currencyShowAll": "Alle Währungen anzeigen",
-    "currencyExchangeWarning": "Diese Kalkulation wurde aus {{format}} in {{currency}} importiert. Mit einer anderen Währung kann sie nicht mehr in diese Datei zurückexportiert werden."
+    "currencyExchangeWarning": "Diese Kalkulation wurde aus {{format}} in {{currency}} importiert. Mit einer anderen Währung kann sie nicht mehr in diese Datei zurückexportiert werden.",
+    "country": "Land",
+    "countryHelp": "Legt Preisbibliothek, Währung und MwSt. dieser Kalkulation fest. Sie können jedes davon nachträglich noch einzeln ändern.",
+    "countryNone": "Nicht festgelegt",
+    "countryWithTax": "Mit MwSt.-Sätzen",
+    "countryOther": "Andere Länder",
+    "countryNoTax": "Für {{country}} ist kein nationaler MwSt.-Satz bekannt: Die MwSt.-Zeilen bleiben unverändert. Preisbibliothek und Währung folgen jedoch dem Land."
   },
   "contract": {
     "title": "Vertrag",
@@ -990,7 +996,10 @@
       "insurance": "Versicherung:",
       "vatLow": "MwSt. ermäßigt:",
       "vatHigh": "MwSt. voll:",
-      "rounding": "Rundung"
+      "rounding": "Rundung",
+      "taxHigh": "{{name}} voll:",
+      "taxLow": "{{name}} ermäßigt:",
+      "taxSingle": "{{name}}:"
     },
     "extensions": {
       "builtin-bc3-importer": "Spanische FIEBDC-3-Kalkulationen und Preisbücher (.bc3) importieren: Titel, Positionen mit Aufmaßen sowie Lohn-, Geräte- und Materialaufgliederungen.",
@@ -1183,7 +1192,9 @@
         "inactive": "Andere Variante"
       }
     },
-    "close": "Schließen"
+    "close": "Schließen",
+    "countryReplaceConfirm": "Diese Kalkulation hat eine eigene Währung oder eigene MwSt.-Sätze. Durch die von {{country}} ersetzen?\n\n„Abbrechen“ behält sie bei; nur das Land ändert sich.",
+    "countryChange": "Land der Kalkulation"
   },
   "mobile": {
     "subtitle": "Mobile Kalkulation",

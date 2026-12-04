@@ -421,7 +421,13 @@
     "currencySearch": "Cerca per codice o nome",
     "currencyNoMatch": "Nessuna valuta trovata",
     "currencyShowAll": "Mostra tutte le valute",
-    "currencyExchangeWarning": "Questo preventivo è stato importato da {{format}} in {{currency}}. Con un'altra valuta non può più essere riesportato in quel file."
+    "currencyExchangeWarning": "Questo preventivo è stato importato da {{format}} in {{currency}}. Con un'altra valuta non può più essere riesportato in quel file.",
+    "country": "Paese",
+    "countryHelp": "Imposta la libreria prezzi, la valuta e l'IVA di questo preventivo. Puoi comunque modificare ciascuno di essi in seguito.",
+    "countryNone": "Non impostato",
+    "countryWithTax": "Con aliquote IVA",
+    "countryOther": "Altri paesi",
+    "countryNoTax": "Nessuna aliquota IVA nazionale nota per {{country}}: le righe IVA restano invariate. La libreria prezzi e la valuta seguono invece il paese."
   },
   "contract": {
     "title": "Contratto",
@@ -892,7 +898,10 @@
       "insurance": "Assicurazione:",
       "vatLow": "IVA ridotta:",
       "vatHigh": "IVA ordinaria:",
-      "rounding": "Arrotondamento"
+      "rounding": "Arrotondamento",
+      "taxHigh": "{{name}} ordinaria:",
+      "taxLow": "{{name}} ridotta:",
+      "taxSingle": "{{name}}:"
     },
     "diagnostics": {
       "onlvExporter": {
@@ -1263,7 +1272,9 @@
       "badge": "{{count}} segnalazioni di revisione",
       "unavailable": "Questa riga non ha più una segnalazione di revisione nella variante attiva.",
       "unreachable": "La riga ha una struttura padre non valida e non può essere mostrata nella griglia."
-    }
+    },
+    "countryReplaceConfirm": "Questo preventivo ha una propria valuta o proprie aliquote IVA. Sostituirle con quelle di {{country}}?\n\n«Annulla» le mantiene; cambia solo il paese.",
+    "countryChange": "Paese del preventivo"
   },
   "review": {
     "title": "Centro di revisione",

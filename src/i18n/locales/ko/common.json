@@ -421,7 +421,13 @@
     "currencySearch": "코드 또는 이름으로 검색",
     "currencyNoMatch": "통화를 찾을 수 없습니다",
     "currencyShowAll": "모든 통화 표시",
-    "currencyExchangeWarning": "이 견적은 {{format}}에서 {{currency}}(으)로 가져왔습니다. 다른 통화로 바꾸면 해당 파일로 다시 내보낼 수 없습니다."
+    "currencyExchangeWarning": "이 견적은 {{format}}에서 {{currency}}(으)로 가져왔습니다. 다른 통화로 바꾸면 해당 파일로 다시 내보낼 수 없습니다.",
+    "country": "국가",
+    "countryHelp": "이 견적의 가격 라이브러리, 통화, 부가세를 정합니다. 각 항목은 나중에 따로 변경할 수 있습니다.",
+    "countryNone": "설정 안 함",
+    "countryWithTax": "부가세율 있음",
+    "countryOther": "기타 국가",
+    "countryNoTax": "{{country}}의 국가 부가세율을 알 수 없습니다. 부가세 행은 그대로 유지됩니다. 가격 라이브러리와 통화는 국가를 따릅니다."
   },
   "contract": {
     "title": "계약",
@@ -892,7 +898,10 @@
       "insurance": "보험:",
       "vatLow": "경감 부가세:",
       "vatHigh": "표준 부가세:",
-      "rounding": "반올림"
+      "rounding": "반올림",
+      "taxHigh": "표준 {{name}}:",
+      "taxLow": "경감 {{name}}:",
+      "taxSingle": "{{name}}:"
     },
     "diagnostics": {
       "onlvExporter": {
@@ -1263,7 +1272,9 @@
       "badge": "검토 항목 {{count}}건",
       "unavailable": "이 행에는 활성 대안에서 더 이상 검토 항목이 없습니다.",
       "unreachable": "이 행은 상위 구조가 잘못되어 그리드에 표시할 수 없습니다."
-    }
+    },
+    "countryReplaceConfirm": "이 견적에는 자체 통화 또는 부가세율이 있습니다. {{country}}의 값으로 바꾸시겠습니까?\n\n취소를 누르면 그대로 유지되고 국가만 바뀝니다.",
+    "countryChange": "견적 국가"
   },
   "review": {
     "title": "검토 센터",

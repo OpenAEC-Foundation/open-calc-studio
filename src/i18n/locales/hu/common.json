@@ -421,7 +421,13 @@
     "currencySearch": "Keresés kód vagy név alapján",
     "currencyNoMatch": "Nem található pénznem",
     "currencyShowAll": "Összes pénznem megjelenítése",
-    "currencyExchangeWarning": "Ezt a költségvetést {{format}} formátumból importálták {{currency}} pénznemben. Más pénznemmel már nem exportálható vissza abba a fájlba."
+    "currencyExchangeWarning": "Ezt a költségvetést {{format}} formátumból importálták {{currency}} pénznemben. Más pénznemmel már nem exportálható vissza abba a fájlba.",
+    "country": "Ország",
+    "countryHelp": "Meghatározza a költségvetés árkönyvtárát, pénznemét és áfáját. Ezek mindegyike később külön is módosítható.",
+    "countryNone": "Nincs beállítva",
+    "countryWithTax": "Ismert áfakulcsokkal",
+    "countryOther": "Egyéb országok",
+    "countryNoTax": "{{country}} esetében nem ismert országos áfakulcs: az áfasorok változatlanok maradnak. Az árkönyvtár és a pénznem viszont követi az országot."
   },
   "contract": {
     "title": "Szerződés",
@@ -892,7 +898,10 @@
       "insurance": "Biztosítás:",
       "vatLow": "Kedvezményes áfa:",
       "vatHigh": "Normál áfa:",
-      "rounding": "Kerekítés"
+      "rounding": "Kerekítés",
+      "taxHigh": "Normál {{name}}:",
+      "taxLow": "Kedvezményes {{name}}:",
+      "taxSingle": "{{name}}:"
     },
     "diagnostics": {
       "onlvExporter": {
@@ -1263,7 +1272,9 @@
       "badge": "{{count}} ellenőrzési probléma",
       "unavailable": "Ehhez a sorhoz már nem tartozik ellenőrzési probléma az aktív változatban.",
       "unreachable": "A sor szülőszerkezete érvénytelen, ezért nem jeleníthető meg a táblázatban."
-    }
+    },
+    "countryReplaceConfirm": "Ennek a költségvetésnek saját pénzneme vagy áfakulcsai vannak. Lecseréli ezeket a(z) {{country}} értékeire?\n\nA „Mégse” megtartja őket; csak az ország változik.",
+    "countryChange": "A költségvetés országa"
   },
   "review": {
     "title": "Ellenőrzőközpont",
