@@ -24,6 +24,11 @@ export interface AppSettings {
   showChatBubble: boolean;
   recentFiles: string[];
   workspaceLayouts?: WorkspaceLayout[];
+  /**
+   * Country chosen last in Project details (issue #115): new estimates start
+   * with it. '' = "Not set" was chosen. Unset: guess from this computer.
+   */
+  lastCountry?: string;
   lastWorkspaceLayoutId?: string | null;
 }
 

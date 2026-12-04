@@ -1,6 +1,7 @@
 import { uiText } from '@/i18n/uiText';
 import i18next from 'i18next';
 import { newEstimatePriceCountry } from '@/services/pricing/priceLibraries';
+import { newEstimateCountry, withCountryDefaults } from '@/services/project/newEstimateCountry';
 import type { StateCreator } from 'zustand';
 import type { DocumentTab } from '@/types/costModel';
 import { createDefaultSchedule } from '@/data/defaultBudget';
@@ -38,15 +39,28 @@ export interface DocumentSlice {
   updateDocument: (id: string, partial: Partial<DocumentTab>) => void;
 }
 
-function makeEmptyDoc(overrides?: Partial<DocumentTab>): DocumentTab {
+/**
+ * `newEstimate`: a document the user creates (not a file or import, which
+ * bring their own schedule). It starts with the country chosen last, or the
+ * country of this computer, and that country's currency, tax rows and library
+ * (issue #115). `lastCountry`: settings.lastCountry.
+ */
+function makeEmptyDoc(overrides?: Partial<DocumentTab>, newEstimate?: { lastCountry: string | undefined }): DocumentTab {
+  const doc = makeBareDoc(overrides);
+  if (!newEstimate || overrides?.schedule) return doc;
+  const { schedule, items } = withCountryDefaults(doc.schedule, doc.items, newEstimateCountry(newEstimate.lastCountry), i18next.language);
+  return { ...doc, schedule, items };
+}
+
+function makeBareDoc(overrides?: Partial<DocumentTab>): DocumentTab {
   return {
     id: crypto.randomUUID(),
     filePath: null,
     fileName: uiText("newBudget", "New estimate"),
     isModified: false,
     items: [],
-    // A new estimate (no schedule from a file or import) gets the library of the
-    // UI language: Dutch for nl, else the English library (#86). Opened files
+    // Without a country (#115), a new estimate gets the library of the UI
+    // language: Dutch for nl, else the English library (#86). Opened files
     // keep their own choice; old files without one stay NL.
     schedule: { ...createDefaultSchedule(), priceCountry: newEstimatePriceCountry(i18next.language) },
     // Aanmaakdatum voor het bestand; een geopend bestand geeft zijn eigen mee (knownbug 110).
@@ -63,7 +77,7 @@ export const createDocumentSlice: StateCreator<DocumentSlice> = (set, get) => ({
     const state = get() as any;
     // Save current document's data before switching
     const updatedDocs = state.documents.map((d: DocumentTab) => captureDocument(state, d));
-    const newDoc = makeEmptyDoc(tab);
+    const newDoc = makeEmptyDoc(tab, { lastCountry: state.settings?.lastCountry });
     // Recalculate so staart breakdowns are populated for live reporting
     const recalculated = recalculateItems(newDoc.items, effectiveTarieven(newDoc.schedule), newDoc.schedule?.priceRounding);
     newDoc.items = recalculated;

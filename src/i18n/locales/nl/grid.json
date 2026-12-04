@@ -211,7 +211,8 @@
     "basePlaceholder": "grondslag",
     "vatBaseComputedTitle": "Grondslag berekend uit de onderdelen die als \"Btw laag\" zijn gemarkeerd (rechtermuisknop op een rij in het grid), pro rata incl. opslagen.",
     "vatBaseManualTitle": "Grondslag (bedrag excl. btw) waarover het lage tarief rekent; het hoge tarief rekent over de rest. Leegmaken = geen laag-belast deel. Tip: markeer onderdelen via rechtermuisknop → Btw laag tarief.",
-    "finalAmountTitle": "Eindbedrag excl. btw (incl. opslagen) invullen: de afronding wordt automatisch het verschil; leegmaken = automatisch afronden"
+    "finalAmountTitle": "Eindbedrag excl. btw (incl. opslagen) invullen: de afronding wordt automatisch het verschil; leegmaken = automatisch afronden",
+    "noReducedRate": "{{country}} heeft geen verlaagd {{name}}-tarief voor de bouw: rijen op laag betalen {{rate}}%."
   },
   "undo": {
     "moveRow": "Verplaats rij",

@@ -18,9 +18,11 @@ interface HistoryEntry {
   priceCountry?: string;
   /** Actieve prijsbibliotheken vóór deze stap; alleen gezet als de stap ze wijzigt (issue #104). */
   priceLibraries?: string[];
+  /** Projectland vóór deze stap ('' = geen land); alleen gezet als de stap het land wijzigt (issue #115). */
+  country?: string;
 }
 
-type ScheduleExtra = Pick<HistoryEntry, 'currency' | 'priceCountry' | 'priceLibraries'>;
+type ScheduleExtra = Pick<HistoryEntry, 'currency' | 'priceCountry' | 'priceLibraries' | 'country'>;
 
 /**
  * Zet valuta en land van de prijsbibliotheek terug en geeft de huidige terug
@@ -32,7 +34,10 @@ function swapScheduleExtra(state: any, entry: HistoryEntry): ScheduleExtra {
   if (entry.currency !== undefined) { back.currency = state.schedule?.currency; restore.currency = entry.currency; }
   if (entry.priceCountry !== undefined) { back.priceCountry = priceCountryOf(state.schedule); restore.priceCountry = entry.priceCountry; }
   if (entry.priceLibraries !== undefined) { back.priceLibraries = activeLibrariesOf(state.schedule); restore.priceLibraries = [...entry.priceLibraries]; }
-  if (Object.keys(restore).length > 0) state.setSchedule?.(restore);
+  // '' in de stap = geen land; in het schema staat dan niets.
+  const country = entry.country !== undefined ? { country: entry.country || undefined } : {};
+  if (entry.country !== undefined) back.country = typeof state.schedule?.country === 'string' ? state.schedule.country : '';
+  if (Object.keys(restore).length > 0 || entry.country !== undefined) state.setSchedule?.({ ...restore, ...country });
   return back;
 }
 
@@ -42,6 +47,7 @@ function definedExtra(extra: ScheduleExtra | undefined): ScheduleExtra {
   if (extra?.currency !== undefined) out.currency = extra.currency;
   if (extra?.priceCountry !== undefined) out.priceCountry = extra.priceCountry;
   if (extra?.priceLibraries !== undefined) out.priceLibraries = [...extra.priceLibraries];
+  if (extra?.country !== undefined) out.country = extra.country;
   return out;
 }
 

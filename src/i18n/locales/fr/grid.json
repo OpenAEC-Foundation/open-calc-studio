@@ -211,7 +211,8 @@
     "basePlaceholder": "base",
     "vatBaseComputedTitle": "Base calculée à partir des éléments marqués « TVA réduite » (clic droit sur une ligne de la grille), au prorata et majorations incluses.",
     "vatBaseManualTitle": "Base (montant HT) à laquelle le taux réduit s'applique ; le taux normal s'applique au reste. Vide = aucune part au taux réduit. Astuce : marquez les éléments par clic droit → Taux de TVA réduit.",
-    "finalAmountTitle": "Saisissez le montant final HT (majorations incluses) : l'arrondi devient automatiquement la différence ; laissez vide pour arrondir automatiquement"
+    "finalAmountTitle": "Saisissez le montant final HT (majorations incluses) : l'arrondi devient automatiquement la différence ; laissez vide pour arrondir automatiquement",
+    "noReducedRate": "{{country}} n'a pas de taux réduit de {{name}} pour la construction : les lignes marquées « Taux de TVA réduit » sont soumises à {{rate}} %."
   },
   "undo": {
     "moveRow": "Déplacer la ligne",

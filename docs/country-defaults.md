@@ -1,6 +1,30 @@
 # Country defaults: currency and tax
 
-Issue #115. For each country, Open Calc Studio knows the currency and the two tax rows an estimate ends with: the **high** row (the standard rate) and the **low** row (the reduced rate for construction work). Choosing the country of an estimate will set these (step 2 of #115; this table is step 1).
+Issue #115. For each country, Open Calc Studio knows the currency and the two tax rows an estimate ends with: the **high** row (the standard rate) and the **low** row (the reduced rate for construction work).
+
+## Choosing the country of an estimate
+
+Project details has a **Country** field (`schedule.country`). Choosing a country:
+
+- sets the **currency** (every country, from `currencyByCountry.ts`);
+- sets the **tax rows**: rate and label ("GST:", "Btw hoog:"), for the countries in `countries.json`;
+- proposes the **price library**: the country's own, or the English library. The library dialog keeps its own choice, so a Flemish estimate (country Belgium) can still use the Dutch library. A library chosen by hand stays when the country changes.
+
+All of it is one undo step. When the currency or the tax rates were changed by hand, the app asks before replacing them; Cancel changes only the country. Opening an existing estimate changes nothing; files without a country have none.
+
+## The country of a new estimate
+
+A new estimate starts with:
+
+1. the country chosen last in Project details (`settings.lastCountry`; when that was "Not set", no country);
+2. else the country of this computer: its **time zone** (`Europe/Brussels` → Belgium; `timeZoneCountry.ts`, generated from the IANA time zone database by `scripts/generate-timezone-countries.mjs`), then the region of the preferred languages (`nl-BE`, `en-AU`);
+3. else no country, as before: EUR, 21% and 9%, and the library of the UI language.
+
+Nothing goes over the network. Opened files and imports keep their own schedule. In tests the guess is off (`src/test/setup.ts`); a test sets one with `setCountryDetector`.
+
+## Greyed-out low row
+
+In a country without a reduced rate for construction (Australia, Germany, …) the low row gets the standard rate and is greyed out in Hours & markups, with the reason. "VAT low" in the row menu is then disabled.
 
 ## Where it lives
 
@@ -19,7 +43,7 @@ Some low rates have a narrow scope (Slovakia, Romania: social housing only; Hung
 
 ## Countries without tax defaults
 
-The US, Canada and India have no single national rate a construction estimate could start with: `tax` is `null` and `taxNote` says why. Choosing them sets only the currency. Countries not in the table at all change neither currency nor tax.
+The US, Canada and India have no single national rate a construction estimate could start with: `tax` is `null` and `taxNote` says why. Choosing them, or a country not in the table, sets the currency and library but leaves the tax rows as they are; Project details says so.
 
 ## Tax names
 

@@ -421,7 +421,11 @@
     "currencySearch": "Cari mengikut kod atau nama",
     "currencyNoMatch": "Tiada mata wang ditemui",
     "currencyShowAll": "Tunjukkan semua mata wang",
-    "currencyExchangeWarning": "Anggaran ini diimport daripada {{format}} dalam {{currency}}. Dengan mata wang lain, ia tidak lagi boleh dieksport semula ke fail itu."
+    "currencyExchangeWarning": "Anggaran ini diimport daripada {{format}} dalam {{currency}}. Dengan mata wang lain, ia tidak lagi boleh dieksport semula ke fail itu.",
+    "country": "Negara",
+    "countryHelp": "Menetapkan pustaka harga, mata wang dan SST anggaran ini. Anda masih boleh menukar setiap satunya kemudian.",
+    "countryNone": "Tidak ditetapkan",
+    "countryNoTax": "Tiada kadar SST kebangsaan yang diketahui untuk {{country}}: baris SST kekal seperti sedia ada. Pustaka harga dan mata wang tetap mengikut negara."
   },
   "contract": {
     "title": "Kontrak",
@@ -892,7 +896,10 @@
       "insurance": "Insurans:",
       "vatLow": "SST rendah:",
       "vatHigh": "SST tinggi:",
-      "rounding": "Pembundaran"
+      "rounding": "Pembundaran",
+      "taxHigh": "{{name}} tinggi:",
+      "taxLow": "{{name}} rendah:",
+      "taxSingle": "{{name}}:"
     },
     "diagnostics": {
       "onlvExporter": {
@@ -1263,7 +1270,9 @@
       "badge": "{{count}} isu semakan",
       "unavailable": "Baris ini tidak lagi mempunyai isu semakan dalam varian aktif.",
       "unreachable": "Baris ini mempunyai struktur induk yang tidak sah dan tidak dapat dipaparkan dalam grid."
-    }
+    },
+    "countryReplaceConfirm": "Anggaran ini mempunyai mata wang atau kadar SST sendiri. Gantikan dengan yang bagi {{country}}?\n\nBatal mengekalkannya; hanya negara yang berubah.",
+    "countryChange": "Negara anggaran"
   },
   "review": {
     "title": "Pusat semakan",

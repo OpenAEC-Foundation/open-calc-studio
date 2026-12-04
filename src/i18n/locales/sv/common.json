@@ -421,7 +421,11 @@
     "currencySearch": "Sök på kod eller namn",
     "currencyNoMatch": "Ingen valuta hittades",
     "currencyShowAll": "Visa alla valutor",
-    "currencyExchangeWarning": "Den här kalkylen importerades från {{format}} i {{currency}}. Med en annan valuta kan den inte längre exporteras tillbaka till den filen."
+    "currencyExchangeWarning": "Den här kalkylen importerades från {{format}} i {{currency}}. Med en annan valuta kan den inte längre exporteras tillbaka till den filen.",
+    "country": "Land",
+    "countryHelp": "Bestämmer prisbiblioteket, valutan och momsen för den här kalkylen. Du kan fortfarande ändra var och en av dem efteråt.",
+    "countryNone": "Inte angivet",
+    "countryNoTax": "Ingen känd nationell momssats för {{country}}: momsraderna förblir oförändrade. Prisbiblioteket och valutan följer däremot landet."
   },
   "contract": {
     "title": "Kontrakt",
@@ -892,7 +896,10 @@
       "insurance": "Försäkring:",
       "vatLow": "Låg moms:",
       "vatHigh": "Hög moms:",
-      "rounding": "Avrundning"
+      "rounding": "Avrundning",
+      "taxHigh": "Hög {{name}}:",
+      "taxLow": "Låg {{name}}:",
+      "taxSingle": "{{name}}:"
     },
     "diagnostics": {
       "onlvExporter": {
@@ -1263,7 +1270,9 @@
       "badge": "{{count}} granskningspunkter",
       "unavailable": "Den här raden har inte längre någon granskningspunkt i den aktiva varianten.",
       "unreachable": "Raden har en ogiltig överordnad struktur och kan inte visas i tabellen."
-    }
+    },
+    "countryReplaceConfirm": "Den här kalkylen har egen valuta eller egna momssatser. Vill du ersätta dem med dem för {{country}}?\n\nAvbryt behåller dem; bara landet ändras.",
+    "countryChange": "Kalkylens land"
   },
   "review": {
     "title": "Granskningscenter",

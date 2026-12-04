@@ -3,6 +3,9 @@
 // countries.json; every tax entry names its source and the date it was
 // checked, like the price libraries do. See docs/country-defaults.md.
 import data from './countries.json';
+import { CURRENCY_BY_COUNTRY } from './currencyByCountry';
+
+export { CURRENCY_BY_COUNTRY };
 
 /** The tax defaults of one country: the "high" and "low" rows at the bottom of an estimate. */
 export interface TaxDefaults {
@@ -69,7 +72,8 @@ export function taxNameOf(code: string | null | undefined, language: string | un
   return tax.names?.[lang] ?? tax.name;
 }
 
-/** The currency of a country; null when the table does not know it. */
+/** The currency of a country (every ISO country but Antarctica); null when unknown. */
 export function defaultCurrencyOf(code: string | null | undefined): string | null {
-  return countryDefaultsOf(code)?.currency ?? null;
+  if (typeof code !== 'string') return null;
+  return CURRENCY_BY_COUNTRY[code.toUpperCase()] ?? null;
 }

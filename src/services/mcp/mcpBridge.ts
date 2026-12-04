@@ -3,8 +3,18 @@
  * and applies mutations to the Zustand store so the UI updates live.
  */
 import { useAppStore } from '@/state/appStore';
-import type { CostItem, ResourceLibraryItem } from '@/types/costModel';
+import type { CostItem, CostSchedule, ResourceLibraryItem } from '@/types/costModel';
+import { createDefaultSchedule } from '@/data/defaultBudget';
+import i18next from 'i18next';
+import { newEstimatePriceCountry } from '@/services/pricing/priceLibraries';
 import { handleApiExport } from './apiExports';
+
+/**
+ * The schedule of a tab MCP fills with its own rows: like before issue #115,
+ * without a country (a guessed country would not match the rows it loads).
+ */
+const mcpSchedule = (): CostSchedule =>
+  ({ ...createDefaultSchedule(), priceCountry: newEstimatePriceCountry(i18next.language) });
 
 /** Shape of the payload emitted by the Rust WS bridge. */
 interface McpMutation {
@@ -123,7 +133,7 @@ function handleMutation(mutation: McpMutation) {
       // Replace all items — ensure a document exists first
       if (Array.isArray(data.items)) {
         if (!store.activeDocumentId || store.documents.length === 0) {
-          store.addDocument({ fileName: 'MCP Budget' });
+          store.addDocument({ fileName: 'MCP Budget', schedule: mcpSchedule() });
         }
         store.setItems(data.items as CostItem[]);
         store.recalculate();
@@ -135,10 +145,9 @@ function handleMutation(mutation: McpMutation) {
       {
         const fileName = (data.fileName as string) || (data.schedule as any)?.name || 'MCP Budget';
         const filePath = (data.filePath as string) || undefined;
-        store.addDocument({ fileName, filePath });
-        if (data.schedule) {
-          store.setSchedule(data.schedule as any);
-        }
+        // A budget with its own schedule is a file, not a new estimate: it
+        // keeps its own country, currency and tax rows (issue #115).
+        store.addDocument({ fileName, filePath, schedule: data.schedule ? { ...createDefaultSchedule(), ...(data.schedule as Partial<CostSchedule>) } : mcpSchedule() });
         if (Array.isArray(data.items)) {
           store.setItems(data.items as CostItem[]);
         }

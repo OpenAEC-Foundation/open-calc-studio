@@ -423,7 +423,11 @@
     "currencySearch": "Hledat podle kódu nebo názvu",
     "currencyNoMatch": "Žádná měna nenalezena",
     "currencyShowAll": "Zobrazit všechny měny",
-    "currencyExchangeWarning": "Tento rozpočet byl importován z {{format}} v měně {{currency}}. S jinou měnou jej již nelze exportovat zpět do tohoto souboru."
+    "currencyExchangeWarning": "Tento rozpočet byl importován z {{format}} v měně {{currency}}. S jinou měnou jej již nelze exportovat zpět do tohoto souboru.",
+    "country": "Země",
+    "countryHelp": "Určuje cenovou knihovnu, měnu a DPH tohoto rozpočtu. Každou z nich lze později ještě změnit samostatně.",
+    "countryNone": "Nenastaveno",
+    "countryNoTax": "Pro zemi {{country}} není známa žádná národní sazba DPH: řádky DPH zůstanou beze změny. Cenová knihovna a měna se však podle země řídí."
   },
   "contract": {
     "title": "Smlouva",
@@ -894,7 +898,10 @@
       "insurance": "Pojištění:",
       "vatLow": "Snížená DPH:",
       "vatHigh": "Základní DPH:",
-      "rounding": "Zaokrouhlení"
+      "rounding": "Zaokrouhlení",
+      "taxHigh": "Základní sazba {{name}}:",
+      "taxLow": "Snížená sazba {{name}}:",
+      "taxSingle": "{{name}}:"
     },
     "diagnostics": {
       "onlvExporter": {
@@ -1267,7 +1274,9 @@
       "badge": "{{count}} kontrolních nálezů",
       "unavailable": "Tento řádek již v aktivní variantě nemá žádný kontrolní nález.",
       "unreachable": "Řádek má neplatnou nadřazenou strukturu a nelze jej v tabulce zobrazit."
-    }
+    },
+    "countryReplaceConfirm": "Tento rozpočet má vlastní měnu nebo sazby DPH. Nahradit je hodnotami pro zemi {{country}}?\n\nTlačítko „Zrušit“ je ponechá; změní se jen země.",
+    "countryChange": "Země rozpočtu"
   },
   "review": {
     "title": "Kontrolní centrum",

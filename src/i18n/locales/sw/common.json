@@ -421,7 +421,11 @@
     "currencySearch": "Tafuta kwa msimbo au jina",
     "currencyNoMatch": "Hakuna sarafu iliyopatikana",
     "currencyShowAll": "Onyesha sarafu zote",
-    "currencyExchangeWarning": "Makadirio haya yaliingizwa kutoka {{format}} kwa {{currency}}. Kwa sarafu nyingine hayawezi tena kuhamishwa kurudi kwenye faili hilo."
+    "currencyExchangeWarning": "Makadirio haya yaliingizwa kutoka {{format}} kwa {{currency}}. Kwa sarafu nyingine hayawezi tena kuhamishwa kurudi kwenye faili hilo.",
+    "country": "Nchi",
+    "countryHelp": "Huweka maktaba ya bei, sarafu na VAT ya makadirio haya. Bado unaweza kubadilisha kila kimoja baadaye.",
+    "countryNone": "Haijawekwa",
+    "countryNoTax": "Hakuna kiwango cha kitaifa cha VAT kinachojulikana kwa {{country}}: safu za VAT zinabaki kama zilivyo. Maktaba ya bei na sarafu hufuata nchi."
   },
   "contract": {
     "title": "Mkataba",
@@ -892,7 +896,10 @@
       "insurance": "Bima:",
       "vatLow": "VAT ya chini:",
       "vatHigh": "VAT ya kawaida:",
-      "rounding": "Kuzungusha"
+      "rounding": "Kuzungusha",
+      "taxHigh": "{{name}} ya kawaida:",
+      "taxLow": "{{name}} ya chini:",
+      "taxSingle": "{{name}}:"
     },
     "diagnostics": {
       "onlvExporter": {
@@ -1263,7 +1270,9 @@
       "badge": "Masuala {{count}} ya ukaguzi",
       "unavailable": "Safu hii haina tena suala la ukaguzi katika toleo linalotumika.",
       "unreachable": "Safu ina muundo batili wa kiwango cha juu na haiwezi kuonyeshwa kwenye gridi."
-    }
+    },
+    "countryReplaceConfirm": "Makadirio haya yana sarafu au viwango vyake vya VAT. Je, vibadilishwe kwa vile vya {{country}}?\n\n\"Ghairi\" huvihifadhi; nchi pekee ndiyo hubadilika.",
+    "countryChange": "Nchi ya makadirio"
   },
   "review": {
     "title": "Kituo cha ukaguzi",

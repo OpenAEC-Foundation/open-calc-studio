@@ -421,7 +421,11 @@
     "currencySearch": "按代码或名称搜索",
     "currencyNoMatch": "未找到货币",
     "currencyShowAll": "显示所有货币",
-    "currencyExchangeWarning": "此估算从 {{format}} 以 {{currency}} 导入。改用其他货币后，将无法再导出回该文件。"
+    "currencyExchangeWarning": "此估算从 {{format}} 以 {{currency}} 导入。改用其他货币后，将无法再导出回该文件。",
+    "country": "国家/地区",
+    "countryHelp": "设置此估算的价格库、货币和增值税。之后仍可分别单独更改。",
+    "countryNone": "未设置",
+    "countryNoTax": "{{country}} 没有已知的全国增值税率：增值税行保持不变。价格库和货币仍会随国家/地区变化。"
   },
   "contract": {
     "title": "合同",
@@ -892,7 +896,10 @@
       "insurance": "保险：",
       "vatLow": "低增值税率：",
       "vatHigh": "标准增值税率：",
-      "rounding": "舍入"
+      "rounding": "舍入",
+      "taxHigh": "标准{{name}}：",
+      "taxLow": "低{{name}}：",
+      "taxSingle": "{{name}}："
     },
     "diagnostics": {
       "onlvExporter": {
@@ -1263,7 +1270,9 @@
       "badge": "{{count}} 个审核问题",
       "unavailable": "此行在活动方案中已没有审核问题。",
       "unreachable": "该行的上级结构无效，无法在表格中显示。"
-    }
+    },
+    "countryReplaceConfirm": "此估算有自己的货币或增值税率。要替换为 {{country}} 的设置吗？\n\n点击“取消”则保留；仅更改国家/地区。",
+    "countryChange": "估算的国家/地区"
   },
   "review": {
     "title": "审核中心",

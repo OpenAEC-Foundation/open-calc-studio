@@ -211,7 +211,8 @@
     "basePlaceholder": "基数",
     "vatBaseComputedTitle": "基数由标记为“低税率”的部分（在表格中右键单击某行）按比例计算，含取费。",
     "vatBaseManualTitle": "适用低税率的基数（不含增值税金额）；其余部分适用标准税率。清空 = 无低税率部分。提示：右键单击 → 低增值税率 来标记。",
-    "finalAmountTitle": "输入最终金额（不含增值税，含取费）：舍入额将自动取差额；清空则自动舍入"
+    "finalAmountTitle": "输入最终金额（不含增值税，含取费）：舍入额将自动取差额；清空则自动舍入",
+    "noReducedRate": "{{country}} 没有适用于建筑业的{{name}}低税率：标记为“低增值税率”的行按 {{rate}}% 计税。"
   },
   "undo": {
     "moveRow": "移动行",

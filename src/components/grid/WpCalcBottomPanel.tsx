@@ -5,6 +5,8 @@ import { formatCurrency, formatNumber, formatNumberForEdit, formatDecimals, form
 import { parseNumericInput } from '@/utils/numericInput';
 import { computeBtwLaagDirect, effectiveTarieven } from '@/services/calculation/calculator';
 import { useVariantItems } from '@/hooks/useVariantItems';
+import { reducedRateUnavailable } from '@/services/project/projectCountry';
+import { countryName } from '@/utils/countries';
 
 /**
  * Full-content view for the "Uren & Staart" bottom-nav tab: the hours
@@ -211,10 +213,16 @@ function UrenFullScreen() {
 }
 
 function StaartFullScreen() {
-  const { t } = useTranslation('common');
+  const { t, i18n } = useTranslation('common');
   const items = useAppStore((s) => s.items);
   const schedule = useAppStore((s) => s.schedule);
   const currency = schedule.currency;
+  // A country without a reduced rate for construction (#115): the low row is
+  // greyed out and says why; rows marked low pay the standard rate.
+  const noReducedRate = reducedRateUnavailable(schedule, items, i18n.language);
+  const noReducedRateText = noReducedRate
+    ? t('grid:staart.noReducedRate', { country: countryName(noReducedRate.country, i18n.language), name: noReducedRate.name, rate: formatNumberForEdit(noReducedRate.rate) })
+    : '';
   const updateItem = useAppStore((s) => s.updateItem);
   const pushHistory = useAppStore((s) => s.pushHistory);
 
@@ -383,6 +391,17 @@ function StaartFullScreen() {
         </thead>
         <tbody>
           {staartRows.map((r, i) => (
+            noReducedRate && r.rowType === 'staart_btw_laag' ? (
+              <tr key={i} className="wpcalc-bottom-unavailable" aria-disabled="true" title={noReducedRateText} style={{ color: 'var(--theme-text-secondary)' }}>
+                <td>
+                  <div>{r.label}</div>
+                  <div style={{ fontSize: 10 }}>{noReducedRateText}</div>
+                </td>
+                <td style={{ textAlign: 'right' }}>-</td>
+                {/* Rows still marked low pay the standard rate here: show that part, so the VAT rows add up. */}
+                <td style={{ textAlign: 'right' }}>{r.total !== 0 ? formatCurrency(r.total) : ''}</td>
+              </tr>
+            ) : (
             <tr key={i} className={r.isBold ? 'wpcalc-bottom-total' : ''}>
               <td>{r.label}</td>
               <td style={{ textAlign: 'right' }}>
@@ -475,6 +494,7 @@ function StaartFullScreen() {
                 )}
               </td>
             </tr>
+            )
           ))}
         </tbody>
       </table>

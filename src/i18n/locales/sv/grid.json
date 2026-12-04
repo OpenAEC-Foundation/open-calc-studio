@@ -211,7 +211,8 @@
     "basePlaceholder": "underlag",
     "vatBaseComputedTitle": "Underlaget beräknas från de delar som är märkta som ”Moms låg” (högerklicka på en rad i tabellen), proportionellt inkl. påslag.",
     "vatBaseManualTitle": "Underlaget (belopp exkl. moms) som den låga satsen tillämpas på; den höga satsen gäller för resten. Tomt = ingen del med låg sats. Tips: märk delar via högerklick → Låg momssats.",
-    "finalAmountTitle": "Ange slutbeloppet exkl. moms (inkl. påslag): avrundningen blir automatiskt differensen; töm fältet för att avrunda automatiskt"
+    "finalAmountTitle": "Ange slutbeloppet exkl. moms (inkl. påslag): avrundningen blir automatiskt differensen; töm fältet för att avrunda automatiskt",
+    "noReducedRate": "{{country}} har ingen reducerad {{name}}-sats för byggnation: rader markerade med ”Låg momssats” betalar {{rate}} %."
   },
   "undo": {
     "moveRow": "Flytta rad",

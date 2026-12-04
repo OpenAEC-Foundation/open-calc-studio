@@ -421,7 +421,11 @@
     "currencySearch": "Tìm theo mã hoặc tên",
     "currencyNoMatch": "Không tìm thấy loại tiền tệ",
     "currencyShowAll": "Hiển thị tất cả loại tiền tệ",
-    "currencyExchangeWarning": "Dự toán này được nhập từ {{format}} bằng {{currency}}. Với tiền tệ khác, không thể xuất ngược lại vào tệp đó nữa."
+    "currencyExchangeWarning": "Dự toán này được nhập từ {{format}} bằng {{currency}}. Với tiền tệ khác, không thể xuất ngược lại vào tệp đó nữa.",
+    "country": "Quốc gia",
+    "countryHelp": "Xác định thư viện giá, tiền tệ và thuế GTGT của dự toán này. Sau đó bạn vẫn có thể thay đổi riêng từng mục.",
+    "countryNone": "Chưa đặt",
+    "countryNoTax": "Không có thuế suất GTGT quốc gia nào được biết cho {{country}}: các dòng GTGT được giữ nguyên. Tuy nhiên thư viện giá và tiền tệ vẫn theo quốc gia."
   },
   "contract": {
     "title": "Hợp đồng",
@@ -892,7 +896,10 @@
       "insurance": "Bảo hiểm:",
       "vatLow": "GTGT thấp:",
       "vatHigh": "GTGT chuẩn:",
-      "rounding": "Làm tròn"
+      "rounding": "Làm tròn",
+      "taxHigh": "{{name}} chuẩn:",
+      "taxLow": "{{name}} thấp:",
+      "taxSingle": "{{name}}:"
     },
     "diagnostics": {
       "onlvExporter": {
@@ -1263,7 +1270,9 @@
       "badge": "{{count}} vấn đề cần rà soát",
       "unavailable": "Dòng này không còn vấn đề cần rà soát trong phương án đang hoạt động.",
       "unreachable": "Dòng có cấu trúc cha không hợp lệ nên không thể hiển thị trong bảng."
-    }
+    },
+    "countryReplaceConfirm": "Dự toán này có tiền tệ hoặc thuế suất GTGT riêng. Thay bằng giá trị của {{country}}?\n\n\"Hủy\" sẽ giữ nguyên; chỉ quốc gia thay đổi.",
+    "countryChange": "Quốc gia của dự toán"
   },
   "review": {
     "title": "Trung tâm rà soát",

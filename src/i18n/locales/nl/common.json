@@ -455,7 +455,11 @@
     "currencySearch": "Zoek op code of naam",
     "currencyNoMatch": "Geen valuta gevonden",
     "currencyShowAll": "Alle valuta's tonen",
-    "currencyExchangeWarning": "Deze begroting is geïmporteerd uit {{format}} in {{currency}}. Met een andere valuta kan hij niet meer terug-geëxporteerd worden naar dat bestand."
+    "currencyExchangeWarning": "Deze begroting is geïmporteerd uit {{format}} in {{currency}}. Met een andere valuta kan hij niet meer terug-geëxporteerd worden naar dat bestand.",
+    "country": "Land",
+    "countryHelp": "Bepaalt de prijsbibliotheek, valuta en btw van deze begroting. Elk daarvan kun je daarna nog zelf aanpassen.",
+    "countryNone": "Niet ingesteld",
+    "countryNoTax": "Voor {{country}} is geen landelijk btw-tarief bekend: de btw-regels blijven zoals ze zijn. Prijsbibliotheek en valuta volgen het land wel."
   },
   "contract": {
     "title": "Contract",
@@ -892,7 +896,10 @@
       "insurance": "Verzekering:",
       "vatLow": "Btw laag:",
       "vatHigh": "Btw hoog:",
-      "rounding": "Afronding"
+      "rounding": "Afronding",
+      "taxHigh": "{{name}} hoog:",
+      "taxLow": "{{name}} laag:",
+      "taxSingle": "{{name}}:"
     },
     "diagnostics": {
       "onlvExporter": {
@@ -1263,7 +1270,9 @@
       "badge": "{{count}} controlemeldingen",
       "unavailable": "Deze regel heeft geen controlemelding meer in de actieve variant.",
       "unreachable": "De regel heeft een ongeldige bovenliggende structuur en kan niet in het raster worden getoond."
-    }
+    },
+    "countryReplaceConfirm": "Deze begroting heeft een eigen valuta of eigen btw-tarieven. Vervangen door die van {{country}}?\n\nAnnuleren houdt ze; dan verandert alleen het land.",
+    "countryChange": "Land van de begroting"
   },
   "review": {
     "title": "Controlecentrum",

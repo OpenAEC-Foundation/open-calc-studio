@@ -211,7 +211,8 @@
     "basePlaceholder": "base",
     "vatBaseComputedTitle": "Base calculated from the components marked as \"VAT low\" (right-click a row in the grid), pro rata incl. markups.",
     "vatBaseManualTitle": "Base (amount excl. VAT) the low rate is applied to; the high rate applies to the remainder. Clear = no low-rated part. Tip: mark components via right-click → Low VAT rate.",
-    "finalAmountTitle": "Enter the final amount excl. VAT (incl. markups): the rounding automatically becomes the difference; clear to round automatically"
+    "finalAmountTitle": "Enter the final amount excl. VAT (incl. markups): the rounding automatically becomes the difference; clear to round automatically",
+    "noReducedRate": "{{country}} has no reduced {{name}} rate for construction: rows marked low pay {{rate}}%."
   },
   "undo": {
     "moveRow": "Move row",

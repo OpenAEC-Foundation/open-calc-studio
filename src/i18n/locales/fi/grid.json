@@ -211,7 +211,8 @@
     "basePlaceholder": "peruste",
     "vatBaseComputedTitle": "Peruste lasketaan osista, jotka on merkitty \"Alv alennettu\" (napsauta riviä hiiren oikealla painikkeella), suhteessa ja lisät mukaan lukien.",
     "vatBaseManualTitle": "Peruste (alviton summa), johon alennettua kantaa sovelletaan; yleinen kanta koskee loppuosaa. Tyhjä = ei alennetun kannan osaa. Vinkki: merkitse osat hiiren oikealla painikkeella → Alennettu alv-kanta.",
-    "finalAmountTitle": "Anna lopullinen alviton summa (sis. lisät): pyöristys muodostuu automaattisesti erotuksesta; tyhjennä pyöristääksesi automaattisesti"
+    "finalAmountTitle": "Anna lopullinen alviton summa (sis. lisät): pyöristys muodostuu automaattisesti erotuksesta; tyhjennä pyöristääksesi automaattisesti",
+    "noReducedRate": "Maalla {{country}} ei ole rakentamiselle alennettua {{name}}-kantaa: riveillä, joiden merkintä on ”Alennettu alv-kanta”, kanta on {{rate}} %."
   },
   "undo": {
     "moveRow": "Siirrä rivi",

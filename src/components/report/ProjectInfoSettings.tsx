@@ -9,6 +9,9 @@ import { ContractSettings } from './ContractSettings';
 import { ProjectDataCard, figuresIcon, projectIcon } from './ProjectDataCard';
 import { getStaartBreakdown } from '@/services/calculation/calculator';
 import { createDefaultProjectProperties } from '@/types/costModel';
+import { countryName, countryOptions } from '@/utils/countries';
+import { taxDefaultsOf } from '@/data/country-defaults';
+import { chooseProjectCountry, projectCountryOf } from '@/services/project/projectCountry';
 
 /**
  * Projectgegevens (naam/nummer/opdrachtgever/rapportdatum) + projectkengetallen.
@@ -77,6 +80,9 @@ export const ProjectInfoSettings: React.FC = () => {
   // ±160 valutanamen (app-taal en Engels, om in te zoeken) opzoeken kost tijd:
   // alleen opnieuw bij een andere valuta of taal.
   const options = useMemo(() => currencyOptions(safeCurrency(schedule.currency), i18n.language), [schedule.currency, i18n.language]);
+  // Country (#115): one list, by name in the app language.
+  const country = projectCountryOf(schedule);
+  const countries = useMemo(() => countryOptions([], country ?? 'NL', i18n.language).rest, [country, i18n.language]);
   const updateProjectProperty = useAppStore(s => s.updateProjectProperty);
   const addProjectProperty = useAppStore(s => s.addProjectProperty);
   const removeProjectProperty = useAppStore(s => s.removeProjectProperty);
@@ -123,6 +129,18 @@ export const ProjectInfoSettings: React.FC = () => {
         <div>
           <div className="prop-label">{t('client')}</div>
           <input className="prop-input" value={schedule.client} onChange={(e) => setSchedule({ client: e.target.value })} placeholder={t('client')} />
+        </div>
+        <div style={{ marginTop: 10 }}>
+          <label className="prop-label" htmlFor="project-country">{t('projectInfo.country')}</label>
+          <select id="project-country" className="prop-input" value={country ?? ''} aria-describedby="project-country-help" onChange={(e) => chooseProjectCountry(e.target.value)}>
+            <option value="">{t('projectInfo.countryNone')}</option>
+            {countries.map(o => <option key={o.code} value={o.code}>{o.label}</option>)}
+          </select>
+          <div id="project-country-help" style={{ marginTop: 4, color: 'var(--theme-text-secondary)', fontSize: 11 }}>
+            {country && !taxDefaultsOf(country)
+              ? t('projectInfo.countryNoTax', { country: countryName(country, i18n.language) })
+              : t('projectInfo.countryHelp')}
+          </div>
         </div>
         <div style={{ marginTop: 10 }}>
           <label className="prop-label" htmlFor="project-currency">{t('projectInfo.currency')}</label>
