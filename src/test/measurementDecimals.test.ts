@@ -20,6 +20,7 @@ import { recalculateItems } from '@/services/calculation/calculator';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { serializeProject, deserializeProject } from '@/services/file/fileService';
 import { buildBc3 } from '@/services/export/bc3Exporter';
+import { importBc3 } from '@/services/importers/bc3Importer';
 import type { CostItem, MeasurementLine } from '@/types/costModel';
 
 const s = () => useAppStore.getState();
@@ -217,6 +218,49 @@ describe('opslaan, openen, BC3, afdruk', () => {
   it('BC3 ~M schrijft de hoeveelheid volgens de instelling', () => {
     s().setSchedule({ measurementDecimals: 2 });
     expect(buildBc3(s().schedule, s().items)).toMatch(/~M\|[^|]*\|[^|]*\|6\.67\|/);
+  });
+
+  it('BC3-import leest DS: som op 2 decimalen, heen en terug dezelfde waarde', () => {
+    s().setSchedule({ measurementDecimals: 2 });
+    const res = importBc3(buildBc3(s().schedule, s().items));
+    expect(res.schedule.measurementDecimals).toBe(2);
+    const post = res.items.find((i) => i.description === 'Wand')!;
+    expect(post.quantity).toBe(6.67);
+    expect(post.measurementLines).toHaveLength(1);
+    // Geopend in de app: de som volgt 2 decimalen.
+    useAppStore.setState(initial, true);
+    s().setSchedule(res.schedule);
+    s().setItems(res.items);
+    s().setMeasurementLines(post.id, [ODD(), ODD()]);
+    expect(byId(post.id).quantity).toBe(13.34);
+    // En weer naar BC3: dezelfde DS, en ingelezen weer dezelfde waarde.
+    const again = importBc3(buildBc3(s().schedule, s().items));
+    expect(again.schedule.measurementDecimals).toBe(2);
+    expect(again.items.find((i) => i.description === 'Wand')!.quantity).toBe(13.34);
+  });
+
+  it('BC3-import zonder DS, met -9, met de standaard 3 of buiten 0–6: geen instelling, rekent als voorheen', () => {
+    const base = buildBc3(s().schedule, s().items);
+    expect(base).not.toMatch(/^~K/m);
+    const withK = (k: string) => base.replace(/\r\n/, `\r\n${k}\r\n`);
+    for (const text of [
+      base,
+      withK(String.raw`~K|-9\-9\-9\-9\2\2\2\2\EUR\|`),
+      withK(String.raw`~K|2\2\3\3\2\2\2\2\EUR\|`),
+      withK(String.raw`~K|-9\-9\8\-9\2\2\2\2\EUR\|`),
+      // CYPE zet de percentages van veld 2 soms in veld 1: de 6 is BI, geen DS.
+      withK(String.raw`~K|0\13\6\\21|`),
+    ]) {
+      const res = importBc3(text);
+      expect(res.schedule.measurementDecimals).toBeUndefined();
+      expect(res.items.find((i) => i.description === 'Wand')!.quantity).toBe(6.667);
+    }
+  });
+
+  it('BC3-import: DS uit veld 3 gaat vóór veld 1 (zoals de specificatie zegt)', () => {
+    const base = buildBc3(s().schedule, s().items);
+    const k = String.raw`~K|-9\-9\2\-9\2\2\2\2\EUR\|0\0\0\0\0|2\2\\2\2\\2\2\2\2\2\4\2\2\EUR\|`;
+    expect(importBc3(base.replace(/\r\n/, `\r\n${k}\r\n`)).schedule.measurementDecimals).toBe(4);
   });
 
   it('afdruk: uitkomsten en som volgens de instelling, met genoeg decimalen', () => {

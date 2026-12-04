@@ -27,7 +27,7 @@ import { decodeCp850 } from './cp850';
 import { decodeWindows1252 } from './windows1252';
 import type { ImportResult, ImportWarningCode } from './types';
 import type { CostItem, CostUnit, MeasurementLine, PriceRounding, ResourceType } from '@/types/costModel';
-import { lineValue, measurementSum, newMeasurementLine } from '@/services/measurement/measurementLines';
+import { MAX_MEASUREMENT_DECIMALS, MEASUREMENT_DECIMALS, lineValue, measurementSum, newMeasurementLine, normalizeMeasurementDecimals } from '@/services/measurement/measurementLines';
 import { evaluateLineExpression, normalizeLineExpression } from '@/services/measurement/lineExpression';
 import { FIEBDC_DEFAULT_ROUNDING, isValidDecimals, roundHalfUp } from '@/services/calculation/priceRounding';
 
@@ -72,6 +72,7 @@ interface Bc3Data {
   currency?: string;                   // DIVISA uit ~K (ISO 4217), als aanwezig
   rounding: PriceRounding;             // decimalen uit ~K, anders de FIEBDC-standaard (#83)
   indirectCosts: number;               // CI uit ~K veld 2, in procenten (0 = geen)
+  measurementDecimals?: number;        // DS uit ~K (#139), alleen als die afwijkt van de standaard 3
 }
 
 /**
@@ -147,6 +148,28 @@ function parseKRounding(fields: string[]): PriceRounding {
     unitPrice: kDecimals(nieuw[6]) ?? oudUnit ?? FIEBDC_DEFAULT_ROUNDING.unitPrice,
     total: kDecimals(nieuw[1]) ?? kDecimals(oud[7]) ?? FIEBDC_DEFAULT_ROUNDING.total,
   };
+}
+
+/**
+ * Decimalen van de afmetingenstaat uit ~K (#139): DS, de decimalen van
+ * meetregel en subtotaal. Net als bij de afronding veld 3 (pos. 12) vóór
+ * veld 1 (pos. 3). Geen instelling bij 3 (onze standaard), een negatief
+ * getal (-9 = "hoogstens 9", dus niet afronden) of iets buiten 0–6; zo
+ * blijft een bestaand bestand rekenen zoals voorheen.
+ *
+ * Alleen een veld met de volledige opbouw telt (veld 1 tot en met DM, veld 3
+ * tot en met DS). Sommige schrijvers zetten in veld 1 de percentages van
+ * veld 2 (CYPE: `~K|0\13\6\\21|`); de 6 daar is BI, geen DS.
+ */
+function parseKMeasurementDecimals(fields: string[]): number | undefined {
+  const nieuwDelen = (fields[2] ?? '').split('\\');
+  const oudDelen = (fields[0] ?? '').split('\\');
+  const nieuw = nieuwDelen.length >= 12 ? nieuwDelen[11] : undefined;
+  const oud = oudDelen.length >= 8 ? oudDelen[2] : undefined;
+  const raw = [nieuw, oud].map((v) => (v ?? '').trim()).find((v) => /^[+-]?\d+$/.test(v));
+  if (raw === undefined) return undefined;
+  const n = Number.parseInt(raw, 10);
+  return n >= 0 && n <= MAX_MEASUREMENT_DECIMALS && n !== MEASUREMENT_DECIMALS ? n : undefined;
 }
 
 /**
@@ -458,6 +481,7 @@ function parseBc3(text: string): Bc3Data {
         // is de valuta.
         data.rounding = parseKRounding(fields);
         data.indirectCosts = parseKIndirectCosts(fields);
+        data.measurementDecimals = parseKMeasurementDecimals(fields);
         for (const f of [fields[0], fields[2]]) {
           const code = (f ?? '').split('\\').map((v) => normalizeCurrencyCode(v)).find(Boolean);
           if (code) { data.currency = code; break; }
@@ -496,7 +520,7 @@ const priceExample = (code: string, declared: number, computed: number): string 
 
 export function importBc3(text: string): ImportResult {
   const data = parseBc3(text);
-  const { variants, order, measurements, measured, rounding, indirectCosts, measurementLines } = data;
+  const { variants, order, measurements, measured, rounding, indirectCosts, measurementLines, measurementDecimals } = data;
   const items: CostItem[] = [];
 
   /**
@@ -824,7 +848,8 @@ export function importBc3(text: string): ImportResult {
   const attachMeasurementLines = (post: CostItem, key: string | undefined, qty: number): void => {
     if (key === undefined || !measurementLines.has(key)) return;
     const raw = measurementLines.get(key);
-    const fits = (ls: MeasurementLine[]): boolean => Math.abs(measurementSum(ls) - qty) < Math.max(0.005, 1e-6 * Math.abs(qty));
+    const decimals = normalizeMeasurementDecimals(measurementDecimals);
+    const fits = (ls: MeasurementLine[]): boolean => Math.abs(measurementSum(ls, decimals) - qty) < Math.max(0.005, 1e-6 * Math.abs(qty));
     // Eerst 0 als "leeg" (zo schrijft pyCost), anders 0 als echte 0.
     const asEmpty = raw ? zerosAsEmpty(raw) : null;
     const lines = asEmpty && fits(asEmpty) ? asEmpty : raw && fits(raw) ? raw : null;
@@ -1053,6 +1078,9 @@ export function importBc3(text: string): ImportResult {
       // Een BC3-bestand rekent volgens FIEBDC-3: altijd een afrondingsregel,
       // uit ~K of de standaard (#83).
       priceRounding: { ...rounding },
+      // Decimalen van de afmetingenstaat (DS), alleen als het bestand er een
+      // andere dan de standaard noemt (#139).
+      ...(measurementDecimals !== undefined ? { measurementDecimals } : {}),
     },
     items,
     warnings: capped,
