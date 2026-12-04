@@ -17,36 +17,71 @@
 .oa-empty.exec-empty { flex: 1; align-content: center; gap: 12px; max-width: 440px; margin: 0 auto; }
 .exec-empty p { margin: 0; }
 
-/* Bars: the same flat strip as the layout bar above the grid. */
+/* The line above the table: which term, and which posts. It starts where the
+   table starts and has no pressed buttons, so it reads as the head of the table
+   and not as a second copy of the layout bar above it. */
 .exec-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 8px;
   flex-shrink: 0;
-  padding: 6px 16px;
-  background: var(--oa-panel);
+  padding: 6px 8px 6px 2px;
+  background: var(--oa-workspace);
   border-bottom: 1px solid var(--oa-border);
 }
-.exec-toolbar-field { display: flex; align-items: center; gap: 6px; min-width: 0; }
-.exec-toolbar-field > span { font-size: var(--oa-size-label); color: var(--oa-text-secondary); white-space: nowrap; }
-.exec-toolbar-description { flex: 0 1 220px; }
-.exec-toolbar-description > input { flex: 1; min-width: 80px; }
-.exec-term-select { min-width: 200px; max-width: 340px; text-overflow: ellipsis; }
-/* The shared focus rule resets the padding, which let the text run under the arrow. */
-select.oa-field.exec-term-select:focus { padding-right: 23px; }
+:dir(rtl) .exec-toolbar { padding: 6px 2px 6px 8px; }
 .exec-toolbar-spacer { flex: 1; }
-
-/* One term to fill in or all terms to read: pressed buttons, as in the layout bar. */
-.exec-switch { display: flex; gap: 2px; margin-inline-end: 8px; }
-.exec-toolbar [aria-pressed="true"] {
-  background: var(--oa-selected);
-  color: var(--oa-accent-text);
-  box-shadow: inset 0 -2px var(--oa-selected-bar);
+/* The arrow of the shared select is placed for a field of 28px; these are 24px. */
+.exec-toolbar select.oa-field { background-position: calc(100% - 12px) 10px, calc(100% - 8px) 10px; text-overflow: ellipsis; }
+/* The shared focus rule resets the padding, which let the text run under the arrow. */
+.exec-toolbar select.oa-field:focus { padding-right: 23px; }
+/* The term is the title of what you look at: bold, and a box only when you point at it. */
+select.oa-field.exec-term-select {
+  min-width: 160px;
+  max-width: min(440px, 100%);
+  padding-left: 4px;
+  border-color: transparent;
+  background-color: transparent;
+  font-size: var(--oa-size-panel-heading);
+  font-weight: var(--oa-weight-semibold);
+  cursor: pointer;
 }
-/* Which posts to show; room for the arrow of the shared select. */
-.exec-filter { max-width: 220px; text-overflow: ellipsis; }
-select.oa-field.exec-filter:focus { padding-right: 23px; }
+/* The list itself in the weight of any other list. */
+.exec-term-select option { font-weight: var(--oa-weight-regular); }
+[data-oa-theme^="high-contrast"] select.oa-field.exec-term-select { border-color: var(--oa-border); }
+select.oa-field.exec-term-select:hover { border-color: var(--oa-border-strong); }
+select.oa-field.exec-term-select:focus { padding-left: 3px; border-color: var(--oa-focus); }
+/* Which posts to show. */
+.exec-filter { max-width: 220px; }
+
+/* Name and period of the term: a small panel under its button, as the one of the layout bar. */
+.exec-details { position: relative; display: inline-flex; }
+.exec-details > [aria-expanded="true"] { background: var(--oa-hover); }
+.exec-popover {
+  position: absolute;
+  top: 28px;
+  inset-inline-start: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: max-content minmax(150px, 1fr);
+  align-items: center;
+  gap: 8px 10px;
+  width: max-content;
+  max-width: min(360px, 90vw);
+  padding: 12px;
+  background: var(--oa-panel);
+  color: var(--oa-text);
+  border: 1px solid var(--oa-border);
+  border-radius: var(--oa-radius-medium);
+  box-shadow: var(--oa-shadow-popup);
+}
+/* Label and field each in their own column, so the fields line up in every language. */
+.exec-popover-field { display: contents; }
+.exec-popover-field > span { font-size: var(--oa-size-label); color: var(--oa-text-secondary); white-space: nowrap; }
+.exec-popover-field > input { min-width: 0; }
+.exec-popover-actions { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; }
+.oa-button.exec-delete { color: var(--oa-error); }
 
 .exec-table-wrap {
   flex: 1;
@@ -107,7 +142,9 @@ select.oa-field.exec-filter:focus { padding-right: 23px; }
 /* Chapters: the neutral band and the weight of a chapter row in the grid, with its chevron. */
 .oa-table.exec-table tr.exec-chapter { background: var(--oa-hover); }
 .exec-table .exec-chapter td { font-weight: var(--oa-weight-bold); }
-.exec-description > .grid-collapse-btn, .exec-description > .grid-collapse-spacer { vertical-align: middle; margin-right: 0; margin-inline-end: 2px; }
+.exec-description > .grid-collapse-btn, .exec-description > .grid-collapse-spacer, .exec-description-head > .grid-collapse-btn { vertical-align: middle; margin-right: 0; margin-inline-end: 2px; }
+/* The chevron in the header folds every chapter; it stands right above those of the chapters. */
+.oa-table.exec-table th.exec-description-head { padding-inline-start: 4px; }
 :dir(rtl) .exec-description > .grid-collapse-btn.is-collapsed svg { transform: rotate(90deg); }
 .oa-table.exec-table td.exec-nothing { height: 80px; text-align: center; color: var(--oa-text-secondary); }
 
@@ -145,8 +182,8 @@ select.oa-field.exec-filter:focus { padding-right: 23px; }
   align-items: center;
   gap: 2px 16px;
   flex-shrink: 0;
-  padding: 4px 16px;
-  background: var(--oa-panel);
+  padding: 4px 8px;
+  background: var(--oa-workspace);
   border-bottom: 1px solid var(--oa-border);
   font-size: var(--oa-size-label);
   color: var(--oa-warning);

@@ -457,7 +457,6 @@
     "periodUpTo": "vége: {{date}}",
     "periodFromOnly": "kezdete: {{date}}",
     "toLatestTerm": "Ugrás a legutóbbi részszámlára",
-    "viewEntry": "Részszámla kitöltése",
     "viewAllTerms": "Összes részszámla",
     "doneToDate": "Összesen elkészült",
     "remaining": "Hátralévő munka",
@@ -472,6 +471,7 @@
     "expandAll": "Összes kibontása",
     "tableBasis": "A tételenkénti összegek a munka értékét mutatják költségvetési árakon, felárak nélkül. A vállalási áron alapuló számok ezekből vannak átszámítva. Ez nem a tényleges költés.",
     "noMatches": "Ehhez a választáshoz nincs tétel.",
+    "termDetails": "Név és időszak",
     "noPosts": "Ebben a költségvetésben még nincsenek tételek."
   },
   "reportLogo": {

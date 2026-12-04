@@ -521,7 +521,6 @@
     "periodUpTo": "up to {{date}}",
     "periodFromOnly": "from {{date}}",
     "toLatestTerm": "Go to latest term",
-    "viewEntry": "Fill in a term",
     "viewAllTerms": "All terms",
     "doneToDate": "Total complete",
     "remaining": "Still to do",
@@ -536,6 +535,7 @@
     "expandAll": "Expand all",
     "tableBasis": "Amounts per item are the value of the work at estimate prices, without markups. The figures based on the contract sum are converted from them. It is not what was spent.",
     "noMatches": "No items for this choice.",
+    "termDetails": "Name and period",
     "noPosts": "This estimate has no items yet."
   },
   "reportLogo": {

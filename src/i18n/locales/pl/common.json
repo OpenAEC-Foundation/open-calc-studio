@@ -459,7 +459,6 @@
     "periodUpTo": "do {{date}}",
     "periodFromOnly": "od {{date}}",
     "toLatestTerm": "Przejdź do ostatniego etapu",
-    "viewEntry": "Wypełnij etap",
     "viewAllTerms": "Wszystkie etapy",
     "doneToDate": "Wykonano łącznie",
     "remaining": "Pozostało do wykonania",
@@ -474,6 +473,7 @@
     "expandAll": "Rozwiń wszystko",
     "tableBasis": "Kwoty pozycji to wartość robót w cenach kosztorysowych, bez narzutów. Liczby oparte na cenie ofertowej są z nich przeliczone. To nie są poniesione wydatki.",
     "noMatches": "Brak pozycji dla tego wyboru.",
+    "termDetails": "Nazwa i okres",
     "noPosts": "Ten kosztorys nie ma jeszcze pozycji."
   },
   "reportLogo": {

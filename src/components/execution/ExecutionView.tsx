@@ -146,7 +146,7 @@ const DateField: React.FC<{ label: string; value: string | undefined; min?: stri
   useEffect(() => { setText(value ?? ''); }, [value]);
   const commit = () => { if (text !== (value ?? '')) onCommit(text); };
   return (
-    <label className="exec-toolbar-field">
+    <label className="exec-popover-field">
       <span>{label}</span>
       {/* Without an upper limit a fifth digit in the year makes a date nothing can read. */}
       <input className="oa-field oa-field--compact" type="date" value={text} min={min} max={max ?? '9999-12-31'} aria-invalid={invalid || undefined}
@@ -283,9 +283,11 @@ const TermsTable: React.FC<{
   money: Money;
   moneyKeepZero: Money;
   termTitle: (term: ExecutionTerm, number: number) => string;
+  /** The button in the header that folds every chapter. */
+  collapseAll: React.ReactNode;
   onToggle: (id: string) => void;
   onPick: (termId: string) => void;
-}> = ({ overview, terms, numbers, collapsed, contractSum, money, moneyKeepZero, termTitle, onToggle, onPick }) => {
+}> = ({ overview, terms, numbers, collapsed, contractSum, money, moneyKeepZero, termTitle, collapseAll, onToggle, onPick }) => {
   const { t } = useTranslation();
   const { t: tr } = useTranslation('report');
   const rows = useMemo(() => visibleRows(overview.rows, 'all', collapsed), [overview.rows, collapsed]);
@@ -305,7 +307,7 @@ const TermsTable: React.FC<{
         <thead>
           <tr>
             <th scope="col">{tr('columns.code')}</th>
-            <th scope="col">{tr('columns.description')}</th>
+            <th scope="col" className="exec-description-head">{collapseAll}{tr('columns.description')}</th>
             <th scope="col" className="oa-number">{t('execution.budgeted')}</th>
             {terms.map((term, index) => (
               <th key={term.id} scope="col" className="oa-number">
@@ -359,6 +361,8 @@ const FILTER_KEYS: Record<PostFilter, string> = {
   done: 'execution.filterDone', over: 'execution.filterOver', thisTerm: 'execution.filterThisTerm',
 };
 const NO_IDS: ReadonlySet<string> = new Set();
+/** The choice in the term picker that puts all terms next to each other. */
+const ALL_TERMS = '*';
 
 export const ExecutionView: React.FC = () => {
   const { t } = useTranslation();
@@ -379,8 +383,25 @@ export const ExecutionView: React.FC = () => {
 
   /** One term to fill in, or all terms next to each other to read. */
   const [mode, setMode] = useState<'entry' | 'terms'>('entry');
-  // Name and period of a term are set once; they stay out of the way until asked for.
+  // Name and period of a term are set once; they sit in a small panel under their button.
   const [editing, setEditing] = useState(false);
+  const detailsRef = useRef<HTMLSpanElement>(null);
+  const nameRef = useRef<HTMLInputElement>(null);
+  /** Set when the panel is opened by hand: then the name field gets the focus. */
+  const focusName = useRef(false);
+  const openDetails = () => { focusName.current = true; setEditing(true); };
+  /** A field you were typing in stores its text before the panel goes. */
+  const closeDetails = useCallback(() => {
+    const active = document.activeElement;
+    if (active instanceof HTMLElement && active.closest('.exec-popover')) active.blur();
+    setEditing(false);
+  }, []);
+  useEffect(() => {
+    if (!editing) return undefined;
+    const outside = (e: MouseEvent) => { if (!detailsRef.current?.contains(e.target as Node)) closeDetails(); };
+    document.addEventListener('mousedown', outside);
+    return () => document.removeEventListener('mousedown', outside);
+  }, [editing, closeDetails]);
   const [filter, setFilter] = useState<PostFilter>('all');
   const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(NO_IDS);
   // Posts filled in under the current filter stay on screen, also when they no longer pass it.
@@ -443,12 +464,20 @@ export const ExecutionView: React.FC = () => {
     commitExecution(addTerm(data, id, nextPeriod(data, localIsoDate())));
     setPickedId(id);
     setMode('entry');
+    // A new term starts with its name and period.
+    openDetails();
   };
   const deleteTerm = () => {
     if (!term || !window.confirm(t('execution.removeTermConfirm', { number: termNumber }))) return;
     commitExecution(removeTerm(storedExecution(), term.id));
     setPickedId(null);
+    setEditing(false);
   };
+  useEffect(() => {
+    if (!editing || !focusName.current) return;
+    focusName.current = false;
+    nameRef.current?.focus();
+  }, [editing, termId]);
 
   // The name is stored when you leave the field, so typing is one undo step.
   const [description, setDescription] = useState(term?.description ?? '');
@@ -502,56 +531,67 @@ export const ExecutionView: React.FC = () => {
   const contractHelp = t('execution.valueOfWorkHelp', { amount: moneyKeepZero(contractSum) });
   const shareLabel = t('execution.shareBelow');
   const totalLabel = `${tr('columns.total')} · ${t('workspace.proposal.direct')}`;
-  const viewSwitch = (
-    <div className="exec-switch" role="group" aria-label={uiText('shell.execution', 'Execution')}>
-      <button type="button" className="oa-button oa-button--quiet oa-button--compact" aria-pressed={mode === 'entry'} onClick={() => setMode('entry')}>{t('execution.viewEntry')}</button>
-      <button type="button" className="oa-button oa-button--quiet oa-button--compact" aria-pressed={mode === 'terms'} onClick={() => setMode('terms')}>{t('execution.viewAllTerms')}</button>
-    </div>
-  );
+  const detailsLabel = t('execution.termDetails');
+  const collapseLabel = t(allCollapsed ? 'execution.expandAll' : 'execution.collapseAll');
+  // In the header of the description column, where the chevrons of the chapters are.
   const collapseButton = chapterIds.length > 0 && (
-    <button className="oa-button oa-button--quiet oa-button--compact" onClick={() => setCollapsed(allCollapsed ? NO_IDS : new Set(chapterIds))}>
-      {t(allCollapsed ? 'execution.expandAll' : 'execution.collapseAll')}
+    <button type="button" className={`grid-collapse-btn${allCollapsed ? ' is-collapsed' : ''}`} aria-expanded={!allCollapsed} aria-label={collapseLabel} title={collapseLabel}
+      onClick={() => setCollapsed(allCollapsed ? NO_IDS : new Set(chapterIds))}>
+      <Chevron />
     </button>
   );
+  const pick = (value: string) => {
+    if (value === ALL_TERMS) { setMode('terms'); setEditing(false); return; }
+    setPickedId(value);
+    setMode('entry');
+  };
 
   return (
     <div className="exec-view">
+      {/* One line above the table: which term, and which posts. */}
       <div className="exec-toolbar">
-        {viewSwitch}
+        <select className="oa-field oa-field--compact exec-term-select" aria-label={t('execution.termPicker')} value={mode === 'terms' ? ALL_TERMS : term.id} onChange={(e) => pick(e.target.value)}>
+          {execution.terms.map((candidate, index) => <option key={candidate.id} value={candidate.id}>{termLabel(candidate, numbers[index])}</option>)}
+          <option value={ALL_TERMS}>{t('execution.viewAllTerms')}</option>
+        </select>
         {mode === 'entry' && (
-          <>
-            <select className="oa-field oa-field--compact exec-term-select" aria-label={t('execution.termPicker')} value={term.id} onChange={(e) => setPickedId(e.target.value)}>
-              {execution.terms.map((candidate, index) => <option key={candidate.id} value={candidate.id}>{termLabel(candidate, numbers[index])}</option>)}
-            </select>
-            <button type="button" className="oa-button oa-button--quiet oa-button--compact" aria-pressed={editing} onClick={() => setEditing(!editing)}>{t('edit')}</button>
-          </>
+          <span className="exec-details" ref={detailsRef}>
+            <button type="button" className="oa-button oa-button--quiet oa-button--compact" aria-haspopup="dialog" aria-expanded={editing}
+              onClick={() => (editing ? closeDetails() : openDetails())}>{detailsLabel}</button>
+            {editing && (
+              <div className="exec-popover" role="dialog" aria-label={`${t('execution.term', { number: termNumber })} · ${detailsLabel}`}
+                onKeyDown={(e) => {
+                  if (e.key !== 'Escape') return;
+                  e.stopPropagation();
+                  closeDetails();
+                  detailsRef.current?.querySelector('button')?.focus();
+                }}>
+                <label className="exec-popover-field">
+                  <span>{t('execution.termName')}</span>
+                  <input ref={nameRef} className="oa-field oa-field--compact" value={description} onChange={(e) => setDescription(e.target.value)} onBlur={commitDescription}
+                    onKeyDown={(e) => { if (e.key === 'Enter' || isSaveKey(e)) commitDescription(); }} />
+                </label>
+                {/* The period the term covers; its last day is the day the work was surveyed. */}
+                <DateField key={`${term.id}-from`} label={t('execution.periodFrom')} value={term.periodStart} max={term.periodEnd} invalid={reversed || overlaps}
+                  onCommit={(value) => commitExecution(updateTerm(storedExecution(), term.id, { periodStart: value }))} />
+                <DateField key={`${term.id}-to`} label={t('execution.periodTo')} value={term.periodEnd} min={term.periodStart} invalid={reversed}
+                  onCommit={(value) => commitExecution(updateTerm(storedExecution(), term.id, { periodEnd: value }))} />
+                <div className="exec-popover-actions">
+                  <button type="button" className="oa-button oa-button--quiet oa-button--compact exec-delete" onClick={deleteTerm}>{t('execution.removeTerm')}</button>
+                  <button type="button" className="oa-button oa-button--compact" onClick={closeDetails}>{t('close')}</button>
+                </div>
+              </div>
+            )}
+          </span>
         )}
-        <button className="oa-button oa-button--compact" onClick={newTerm}>{t('execution.addTerm')}</button>
+        <button type="button" className="oa-button oa-button--compact" onClick={newTerm}>{t('execution.addTerm')}</button>
         <span className="exec-toolbar-spacer" />
         {mode === 'entry' && posts && (
           <select className="oa-field oa-field--compact exec-filter" aria-label={t('execution.show')} value={filter} onChange={(e) => setFilter(e.target.value as PostFilter)}>
             {FILTERS.map(choice => <option key={choice} value={choice}>{`${t(FILTER_KEYS[choice])} (${counts[choice]})`}</option>)}
           </select>
         )}
-        {posts && collapseButton}
       </div>
-
-      {mode === 'entry' && editing && (
-        <div className="exec-toolbar">
-          <label className="exec-toolbar-field exec-toolbar-description">
-            <span>{t('execution.termName')}</span>
-            <input className="oa-field oa-field--compact" value={description} onChange={(e) => setDescription(e.target.value)} onBlur={commitDescription}
-              onKeyDown={(e) => { if (e.key === 'Enter' || isSaveKey(e)) commitDescription(); }} />
-          </label>
-          {/* The period the term covers; its last day is the day the work was surveyed. */}
-          <DateField key={`${term.id}-from`} label={t('execution.periodFrom')} value={term.periodStart} max={term.periodEnd} invalid={reversed || overlaps}
-            onCommit={(value) => commitExecution(updateTerm(storedExecution(), term.id, { periodStart: value }))} />
-          <DateField key={`${term.id}-to`} label={t('execution.periodTo')} value={term.periodEnd} min={term.periodStart} invalid={reversed}
-            onCommit={(value) => commitExecution(updateTerm(storedExecution(), term.id, { periodEnd: value }))} />
-          <span className="exec-toolbar-spacer" />
-          <button className="oa-button oa-button--quiet oa-button--compact" onClick={deleteTerm}>{t('execution.removeTerm')}</button>
-        </div>
-      )}
 
       {mode === 'entry' && (earlier || reversed || overlaps || statement.missing > 0) && (
         <div className="exec-warnings" role="status">
@@ -569,8 +609,7 @@ export const ExecutionView: React.FC = () => {
 
       {!posts ? <p className="oa-empty exec-empty">{t('execution.noPosts')}</p> : mode === 'terms' && overview ? (
         <TermsTable overview={overview} terms={execution.terms} numbers={numbers} collapsed={collapsed} contractSum={contractSum}
-          money={money} moneyKeepZero={moneyKeepZero} termTitle={termLabel} onToggle={onToggle}
-          onPick={(id) => { setPickedId(id); setMode('entry'); }} />
+          money={money} moneyKeepZero={moneyKeepZero} termTitle={termLabel} collapseAll={collapseButton} onToggle={onToggle} onPick={pick} />
       ) : (
         <div className="exec-table-wrap">
           <table className="oa-table exec-table">
@@ -585,7 +624,7 @@ export const ExecutionView: React.FC = () => {
               </tr>
               <tr>
                 <th scope="col">{tr('columns.code')}</th>
-                <th scope="col">{tr('columns.description')}</th>
+                <th scope="col" className="exec-description-head">{collapseButton}{tr('columns.description')}</th>
                 <th scope="col" className="oa-number" title={tr('columns.quantity')}>{tr('columns.quantityShort')}</th>
                 <th scope="col" title={tr('columns.unit')}>{tr('columns.unitShort')}</th>
                 <th scope="col" className="oa-number" title={tr('columns.unitPrice')}>{tr('columns.unitPriceShort')}</th>

@@ -458,7 +458,6 @@
     "periodUpTo": "până la {{date}}",
     "periodFromOnly": "de la {{date}}",
     "toLatestTerm": "Mergi la ultima situație",
-    "viewEntry": "Completează o situație",
     "viewAllTerms": "Toate situațiile",
     "doneToDate": "Total realizat",
     "remaining": "Rest de executat",
@@ -473,6 +472,7 @@
     "expandAll": "Extinde tot",
     "tableBasis": "Sumele pe articol reprezintă valoarea lucrărilor la prețurile din deviz, fără adaosuri. Cifrele raportate la valoarea contractului sunt calculate din acestea. Nu este ceea ce s-a cheltuit.",
     "noMatches": "Niciun articol pentru această alegere.",
+    "termDetails": "Nume și perioadă",
     "noPosts": "Acest deviz nu are încă articole."
   },
   "reportLogo": {

@@ -457,7 +457,6 @@
     "periodUpTo": "hadi {{date}}",
     "periodFromOnly": "kuanzia {{date}}",
     "toLatestTerm": "Nenda kwenye awamu ya mwisho",
-    "viewEntry": "Jaza awamu",
     "viewAllTerms": "Awamu zote",
     "doneToDate": "Jumla iliyokamilika",
     "remaining": "Kazi iliyobaki",
@@ -472,6 +471,7 @@
     "expandAll": "Panua vyote",
     "tableBasis": "Kiasi cha fedha kwa kila kipengele ni thamani ya kazi kwa bei za makadirio, bila nyongeza. Takwimu zinazotegemea jumla ya mkataba zimekokotolewa kutoka humo. Si fedha zilizotumika.",
     "noMatches": "Hakuna vipengele kwa chaguo hili.",
+    "termDetails": "Jina na kipindi",
     "noPosts": "Makadirio haya bado hayana vipengele."
   },
   "reportLogo": {

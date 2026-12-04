@@ -491,7 +491,6 @@
     "periodUpTo": "t/m {{date}}",
     "periodFromOnly": "vanaf {{date}}",
     "toLatestTerm": "Naar laatste termijn",
-    "viewEntry": "Termijn invullen",
     "viewAllTerms": "Alle termijnen",
     "doneToDate": "Totaal gereed",
     "remaining": "Nog te doen",
@@ -506,6 +505,7 @@
     "expandAll": "Alles uitklappen",
     "tableBasis": "Bedragen per post zijn de waarde van het werk tegen begrotingsprijzen, zonder opslagen. De cijfers op basis van de aanneemsom zijn daaruit omgerekend. Het is niet wat er is uitgegeven.",
     "noMatches": "Geen posten bij deze keuze.",
+    "termDetails": "Naam en periode",
     "noPosts": "Deze begroting heeft nog geen posten."
   },
   "reportLogo": {

@@ -457,7 +457,6 @@
     "periodUpTo": "hasta el {{date}}",
     "periodFromOnly": "desde el {{date}}",
     "toLatestTerm": "Ir a la última certificación",
-    "viewEntry": "Rellenar una certificación",
     "viewAllTerms": "Todas las certificaciones",
     "doneToDate": "Total ejecutado",
     "remaining": "Pendiente de ejecutar",
@@ -472,6 +471,7 @@
     "expandAll": "Expandir todo",
     "tableBasis": "Los importes por partida son el valor de la obra a precios de presupuesto, sin recargos. Las cifras basadas en el presupuesto de contrata se calculan a partir de ellos. No es lo que se ha gastado.",
     "noMatches": "No hay partidas para esta selección.",
+    "termDetails": "Nombre y período",
     "noPosts": "Este presupuesto aún no tiene partidas."
   },
   "reportLogo": {

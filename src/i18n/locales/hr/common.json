@@ -457,7 +457,6 @@
     "periodUpTo": "do {{date}}",
     "periodFromOnly": "od {{date}}",
     "toLatestTerm": "Na zadnju situaciju",
-    "viewEntry": "Ispuni situaciju",
     "viewAllTerms": "Sve situacije",
     "doneToDate": "Ukupno izvedeno",
     "remaining": "Preostalo za izvođenje",
@@ -472,6 +471,7 @@
     "expandAll": "Proširi sve",
     "tableBasis": "Iznosi po stavci vrijednost su radova po cijenama iz troškovnika, bez dodataka. Brojke na temelju ugovorene cijene preračunate su iz njih. To nije ono što je potrošeno.",
     "noMatches": "Nema stavki za ovaj odabir.",
+    "termDetails": "Naziv i razdoblje",
     "noPosts": "Ovaj troškovnik još nema stavke."
   },
   "reportLogo": {

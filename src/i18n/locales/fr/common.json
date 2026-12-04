@@ -457,7 +457,6 @@
     "periodUpTo": "jusqu'au {{date}}",
     "periodFromOnly": "à partir du {{date}}",
     "toLatestTerm": "Aller à la dernière situation",
-    "viewEntry": "Saisir une situation",
     "viewAllTerms": "Toutes les situations",
     "doneToDate": "Cumul réalisé",
     "remaining": "Reste à réaliser",
@@ -472,6 +471,7 @@
     "expandAll": "Tout développer",
     "tableBasis": "Les montants par poste sont la valeur des travaux aux prix de l'estimation, hors majorations. Les chiffres basés sur le montant du marché en sont déduits. Ce n'est pas ce qui a été dépensé.",
     "noMatches": "Aucun poste pour ce choix.",
+    "termDetails": "Nom et période",
     "noPosts": "Cette estimation n'a pas encore de postes."
   },
   "reportLogo": {

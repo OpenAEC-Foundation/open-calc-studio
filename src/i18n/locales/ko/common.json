@@ -457,7 +457,6 @@
     "periodUpTo": "{{date}}까지",
     "periodFromOnly": "{{date}}부터",
     "toLatestTerm": "최신 기성으로 이동",
-    "viewEntry": "기성 입력",
     "viewAllTerms": "전체 기성",
     "doneToDate": "누계 기성",
     "remaining": "잔여 공사",
@@ -472,6 +471,7 @@
     "expandAll": "모두 펼치기",
     "tableBasis": "항목별 금액은 견적 단가로 계산한 시공 금액이며 간접비 및 이윤은 포함하지 않습니다. 도급금액 기준 수치는 여기에서 환산한 것입니다. 실제로 지출한 금액이 아닙니다.",
     "noMatches": "이 조건에 해당하는 항목이 없습니다.",
+    "termDetails": "이름 및 기간",
     "noPosts": "이 견적에는 아직 항목이 없습니다."
   },
   "reportLogo": {

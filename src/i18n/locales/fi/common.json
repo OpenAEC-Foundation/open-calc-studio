@@ -457,7 +457,6 @@
     "periodUpTo": "{{date}} asti",
     "periodFromOnly": "{{date}} alkaen",
     "toLatestTerm": "Siirry viimeisimpään maksuerään",
-    "viewEntry": "Täytä maksuerä",
     "viewAllTerms": "Kaikki maksuerät",
     "doneToDate": "Valmiina yhteensä",
     "remaining": "Tekemättä",
@@ -472,6 +471,7 @@
     "expandAll": "Laajenna kaikki",
     "tableBasis": "Nimikkeiden summat ovat työn arvo kustannusarvion hinnoin, ilman lisiä. Urakkasummaan perustuvat luvut on laskettu niistä. Summa ei kerro, paljonko on käytetty.",
     "noMatches": "Tällä valinnalla ei löydy nimikkeitä.",
+    "termDetails": "Nimi ja jakso",
     "noPosts": "Tässä kustannusarviossa ei ole vielä nimikkeitä."
   },
   "reportLogo": {

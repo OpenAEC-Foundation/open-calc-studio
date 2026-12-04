@@ -457,7 +457,6 @@
     "periodUpTo": "截至 {{date}}",
     "periodFromOnly": "自 {{date}} 起",
     "toLatestTerm": "转到最新一期",
-    "viewEntry": "填写一期",
     "viewAllTerms": "所有各期",
     "doneToDate": "累计完成",
     "remaining": "剩余工程",
@@ -472,6 +471,7 @@
     "expandAll": "全部展开",
     "tableBasis": "各项目的金额是按估算价格计算的工程价值，不含取费。基于合同总价的数字由此换算而来。这不是实际支出。",
     "noMatches": "没有符合此选择的项目。",
+    "termDetails": "名称和期间",
     "noPosts": "此估算还没有项目。"
   },
   "reportLogo": {
