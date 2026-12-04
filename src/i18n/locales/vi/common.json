@@ -425,8 +425,6 @@
     "country": "Quốc gia",
     "countryHelp": "Xác định thư viện giá, tiền tệ và thuế GTGT của dự toán này. Sau đó bạn vẫn có thể thay đổi riêng từng mục.",
     "countryNone": "Chưa đặt",
-    "countryWithTax": "Có thuế suất GTGT",
-    "countryOther": "Quốc gia khác",
     "countryNoTax": "Không có thuế suất GTGT quốc gia nào được biết cho {{country}}: các dòng GTGT được giữ nguyên. Tuy nhiên thư viện giá và tiền tệ vẫn theo quốc gia."
   },
   "contract": {

@@ -426,8 +426,6 @@
     "country": "Țară",
     "countryHelp": "Stabilește biblioteca de prețuri, moneda și TVA-ul acestui deviz. Fiecare dintre ele poate fi modificată separat și ulterior.",
     "countryNone": "Nesetată",
-    "countryWithTax": "Cu cote de TVA",
-    "countryOther": "Alte țări",
     "countryNoTax": "Nu se cunoaște nicio cotă națională de TVA pentru {{country}}: rândurile de TVA rămân neschimbate. Biblioteca de prețuri și moneda urmează însă țara."
   },
   "contract": {

@@ -425,8 +425,6 @@
     "country": "País",
     "countryHelp": "Defineix la biblioteca de preus, la moneda i l'IVA d'aquest pressupost. Després encara es pot canviar cadascun per separat.",
     "countryNone": "Sense definir",
-    "countryWithTax": "Amb tipus d'IVA",
-    "countryOther": "Altres països",
     "countryNoTax": "No es coneix cap tipus d'IVA nacional per a {{country}}: les files d'IVA es mantenen com estan. La biblioteca de preus i la moneda sí que segueixen el país."
   },
   "contract": {

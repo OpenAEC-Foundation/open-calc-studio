@@ -77,6 +77,3 @@ export function defaultCurrencyOf(code: string | null | undefined): string | nul
   if (typeof code !== 'string') return null;
   return CURRENCY_BY_COUNTRY[code.toUpperCase()] ?? null;
 }
-
-/** Countries with tax defaults, in file order. */
-export const TAX_DEFAULT_CODES: readonly string[] = COUNTRY_DEFAULT_CODES.filter(code => COUNTRIES[code].tax !== null);

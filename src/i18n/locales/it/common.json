@@ -425,8 +425,6 @@
     "country": "Paese",
     "countryHelp": "Imposta la libreria prezzi, la valuta e l'IVA di questo preventivo. Puoi comunque modificare ciascuno di essi in seguito.",
     "countryNone": "Non impostato",
-    "countryWithTax": "Con aliquote IVA",
-    "countryOther": "Altri paesi",
     "countryNoTax": "Nessuna aliquota IVA nazionale nota per {{country}}: le righe IVA restano invariate. La libreria prezzi e la valuta seguono invece il paese."
   },
   "contract": {

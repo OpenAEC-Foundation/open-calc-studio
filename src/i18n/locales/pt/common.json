@@ -425,8 +425,6 @@
     "country": "País",
     "countryHelp": "Define a biblioteca de preços, a moeda e o IVA deste orçamento. Depois ainda pode alterar cada um deles separadamente.",
     "countryNone": "Não definido",
-    "countryWithTax": "Com taxas de IVA",
-    "countryOther": "Outros países",
     "countryNoTax": "Não é conhecida nenhuma taxa de IVA nacional para {{country}}: as linhas de IVA ficam como estão. A biblioteca de preços e a moeda seguem, no entanto, o país."
   },
   "contract": {

@@ -425,8 +425,6 @@
     "country": "Nchi",
     "countryHelp": "Huweka maktaba ya bei, sarafu na VAT ya makadirio haya. Bado unaweza kubadilisha kila kimoja baadaye.",
     "countryNone": "Haijawekwa",
-    "countryWithTax": "Zenye viwango vya VAT",
-    "countryOther": "Nchi nyingine",
     "countryNoTax": "Hakuna kiwango cha kitaifa cha VAT kinachojulikana kwa {{country}}: safu za VAT zinabaki kama zilivyo. Maktaba ya bei na sarafu hufuata nchi."
   },
   "contract": {

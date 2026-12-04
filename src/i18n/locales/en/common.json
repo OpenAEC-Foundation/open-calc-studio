@@ -489,8 +489,6 @@
     "country": "Country",
     "countryHelp": "Sets the price library, currency and VAT of this estimate. You can still change each of them afterwards.",
     "countryNone": "Not set",
-    "countryWithTax": "With VAT rates",
-    "countryOther": "Other countries",
     "countryNoTax": "No national VAT rate known for {{country}}: the VAT rows stay as they are. The price library and currency do follow the country."
   },
   "contract": {

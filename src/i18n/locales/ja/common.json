@@ -425,8 +425,6 @@
     "country": "国",
     "countryHelp": "この見積の価格ライブラリ、通貨、消費税を設定します。それぞれ後から個別に変更することもできます。",
     "countryNone": "未設定",
-    "countryWithTax": "消費税率あり",
-    "countryOther": "その他の国",
     "countryNoTax": "{{country}} の国内標準の消費税率は登録されていないため、消費税の行はそのままです。価格ライブラリと通貨は国に合わせて変わります。"
   },
   "contract": {

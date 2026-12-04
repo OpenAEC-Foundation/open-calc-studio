@@ -425,8 +425,6 @@
     "country": "Maa",
     "countryHelp": "Määrittää tämän arvion hintakirjaston, valuutan ja alvin. Voit vielä muuttaa kutakin niistä erikseen jälkikäteen.",
     "countryNone": "Ei asetettu",
-    "countryWithTax": "Alv-kannat tiedossa",
-    "countryOther": "Muut maat",
     "countryNoTax": "Maalle {{country}} ei tunneta kansallista alv-kantaa: alv-rivit pysyvät ennallaan. Hintakirjasto ja valuutta kuitenkin seuraavat maata."
   },
   "contract": {

@@ -425,8 +425,6 @@
     "country": "Negara",
     "countryHelp": "Menentukan pustaka harga, mata uang, dan PPN estimasi ini. Masing-masing masih bisa diubah sendiri setelahnya.",
     "countryNone": "Belum diatur",
-    "countryWithTax": "Dengan tarif PPN",
-    "countryOther": "Negara lain",
     "countryNoTax": "Tidak ada tarif PPN nasional yang diketahui untuk {{country}}: baris PPN tetap seperti apa adanya. Pustaka harga dan mata uang tetap mengikuti negara."
   },
   "contract": {

@@ -425,8 +425,6 @@
     "country": "Land",
     "countryHelp": "Bestämmer prisbiblioteket, valutan och momsen för den här kalkylen. Du kan fortfarande ändra var och en av dem efteråt.",
     "countryNone": "Inte angivet",
-    "countryWithTax": "Med momssatser",
-    "countryOther": "Andra länder",
     "countryNoTax": "Ingen känd nationell momssats för {{country}}: momsraderna förblir oförändrade. Prisbiblioteket och valutan följer däremot landet."
   },
   "contract": {

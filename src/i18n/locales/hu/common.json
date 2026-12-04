@@ -425,8 +425,6 @@
     "country": "Ország",
     "countryHelp": "Meghatározza a költségvetés árkönyvtárát, pénznemét és áfáját. Ezek mindegyike később külön is módosítható.",
     "countryNone": "Nincs beállítva",
-    "countryWithTax": "Ismert áfakulcsokkal",
-    "countryOther": "Egyéb országok",
     "countryNoTax": "{{country}} esetében nem ismert országos áfakulcs: az áfasorok változatlanok maradnak. Az árkönyvtár és a pénznem viszont követi az országot."
   },
   "contract": {

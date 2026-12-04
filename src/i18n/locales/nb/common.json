@@ -425,8 +425,6 @@
     "country": "Land",
     "countryHelp": "Bestemmer prisbiblioteket, valutaen og mva. for dette overslaget. Du kan fortsatt endre hver av dem etterpå.",
     "countryNone": "Ikke angitt",
-    "countryWithTax": "Med mva.-satser",
-    "countryOther": "Andre land",
     "countryNoTax": "Ingen kjent nasjonal mva.-sats for {{country}}: mva.-radene forblir uendret. Prisbiblioteket og valutaen følger likevel landet."
   },
   "contract": {

@@ -425,8 +425,6 @@
     "country": "Država",
     "countryHelp": "Određuje knjižnicu cijena, valutu i PDV ovog troškovnika. Svaku od tih postavki i dalje možete naknadno zasebno promijeniti.",
     "countryNone": "Nije postavljeno",
-    "countryWithTax": "Sa stopama PDV-a",
-    "countryOther": "Ostale države",
     "countryNoTax": "Za {{country}} nije poznata nacionalna stopa PDV-a: retci PDV-a ostaju nepromijenjeni. Knjižnica cijena i valuta ipak prate državu."
   },
   "contract": {

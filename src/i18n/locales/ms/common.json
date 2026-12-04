@@ -425,8 +425,6 @@
     "country": "Negara",
     "countryHelp": "Menetapkan pustaka harga, mata wang dan SST anggaran ini. Anda masih boleh menukar setiap satunya kemudian.",
     "countryNone": "Tidak ditetapkan",
-    "countryWithTax": "Dengan kadar SST",
-    "countryOther": "Negara lain",
     "countryNoTax": "Tiada kadar SST kebangsaan yang diketahui untuk {{country}}: baris SST kekal seperti sedia ada. Pustaka harga dan mata wang tetap mengikut negara."
   },
   "contract": {

@@ -425,8 +425,6 @@
     "country": "Land",
     "countryHelp": "Legt Preisbibliothek, Währung und MwSt. dieser Kalkulation fest. Sie können jedes davon nachträglich noch einzeln ändern.",
     "countryNone": "Nicht festgelegt",
-    "countryWithTax": "Mit MwSt.-Sätzen",
-    "countryOther": "Andere Länder",
     "countryNoTax": "Für {{country}} ist kein nationaler MwSt.-Satz bekannt: Die MwSt.-Zeilen bleiben unverändert. Preisbibliothek und Währung folgen jedoch dem Land."
   },
   "contract": {

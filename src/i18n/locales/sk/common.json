@@ -427,8 +427,6 @@
     "country": "Krajina",
     "countryHelp": "Určuje cenovú knižnicu, menu a DPH tohto rozpočtu. Každú z nich možno neskôr ešte zmeniť samostatne.",
     "countryNone": "Nenastavené",
-    "countryWithTax": "So sadzbami DPH",
-    "countryOther": "Ostatné krajiny",
     "countryNoTax": "Pre krajinu {{country}} nie je známa žiadna národná sadzba DPH: riadky DPH zostávajú bez zmeny. Cenová knižnica a mena sa však riadia krajinou."
   },
   "contract": {

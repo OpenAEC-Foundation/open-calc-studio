@@ -427,8 +427,6 @@
     "country": "Země",
     "countryHelp": "Určuje cenovou knihovnu, měnu a DPH tohoto rozpočtu. Každou z nich lze později ještě změnit samostatně.",
     "countryNone": "Nenastaveno",
-    "countryWithTax": "Se sazbami DPH",
-    "countryOther": "Ostatní země",
     "countryNoTax": "Pro zemi {{country}} není známa žádná národní sazba DPH: řádky DPH zůstanou beze změny. Cenová knihovna a měna se však podle země řídí."
   },
   "contract": {
