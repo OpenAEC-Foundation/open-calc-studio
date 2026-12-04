@@ -2,7 +2,7 @@
 // as pure functions (no store), so new documents can use them too.
 import { uiText } from '@/i18n/uiText';
 import { defaultCurrencyOf, taxDefaultsOf, taxNameOf, type TaxDefaults } from '@/data/country-defaults';
-import { priceCountryOf } from '@/services/pricing/priceLibraries';
+import { DEFAULT_PRICE_COUNTRY, newEstimatePriceCountry, priceCountryOf } from '@/services/pricing/priceLibraries';
 import { safeCurrency } from '@/utils/formatting';
 import type { CostItem, CostSchedule } from '@/types/costModel';
 
@@ -21,13 +21,20 @@ const pctOf = (item: CostItem | undefined) => item?.staartPercentage ?? 0;
 const highRow = (items: CostItem[]) => items.find(i => i.rowType === 'staart_btw');
 const lowRow = (items: CostItem[]) => items.find(i => i.rowType === 'staart_btw_laag');
 
-/** The currency and rates an estimate has when it follows a country (or the app defaults). */
-function baselineOf(country: string | null) {
+/**
+ * The currency and rates an estimate has when it follows a country, or the app
+ * defaults when it has none. null where the country set nothing: choosing a
+ * country without tax data (or currency) leaves the previous values, so they
+ * do not count as changed by hand (otherwise BE → BF → BG would ask, also
+ * while arrowing through the list).
+ */
+function baselineOf(country: string | null): { currency: string | null; high: number | null; low: number | null } {
+  if (country === null) return { ...APP_DEFAULTS };
   const tax = taxDefaultsOf(country);
   return {
-    currency: defaultCurrencyOf(country) ?? APP_DEFAULTS.currency,
-    high: tax ? tax.standard : APP_DEFAULTS.high,
-    low: tax ? (tax.reduced ?? tax.standard) : APP_DEFAULTS.low,
+    currency: defaultCurrencyOf(country),
+    high: tax ? tax.standard : null,
+    low: tax ? (tax.reduced ?? tax.standard) : null,
   };
 }
 
@@ -80,15 +87,20 @@ export function planCountryChange(schedule: CountrySchedule, items: CostItem[], 
   if (!next) return { patch, items: null, replacesOwnValues: false };
 
   // The library follows the country while it still is the one the old country
-  // proposed (or there was no country yet); a library chosen by hand stays.
-  if (old === null || priceCountryOf(schedule) === old) patch.priceCountry = next;
+  // proposed, or, without a country, the one a new estimate or an old file gets
+  // (#86: UI language, or NL). A library chosen by hand stays.
+  const library = priceCountryOf(schedule);
+  const follows = old === null
+    ? library === newEstimatePriceCountry(language) || library === DEFAULT_PRICE_COUNTRY
+    : library === old;
+  if (follows) patch.priceCountry = next;
 
   const base = baselineOf(old);
   const currency = safeCurrency(schedule?.currency);
   const high = highRow(items);
   const low = lowRow(items);
-  const ownCurrency = currency !== base.currency;
-  const ownRates = (!!high && pctOf(high) !== base.high) || (!!low && pctOf(low) !== base.low);
+  const ownCurrency = base.currency !== null && currency !== base.currency;
+  const ownRates = base.high !== null && ((!!high && pctOf(high) !== base.high) || (!!low && pctOf(low) !== base.low));
 
   const newCurrency = defaultCurrencyOf(next);
   const tax = taxDefaultsOf(next);

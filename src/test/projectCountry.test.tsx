@@ -72,6 +72,23 @@ describe('planCountryChange', () => {
     expect(planCountryChange({ country: 'AU', priceCountry: 'AU', currency: 'AUD' }, taxRows(10, 5), 'NZ', 'en').replacesOwnValues).toBe(true);
   });
 
+  it('passing through a country without tax data is no reason to ask (review #146)', () => {
+    // BE sets 21/6; BF (no tax data) leaves them; BG must not see them as changed by hand.
+    const viaBF = planCountryChange({ country: 'BF', priceCountry: 'BF', currency: 'XOF' }, taxRows(21, 6), 'BG', 'en');
+    expect(viaBF.replacesOwnValues).toBe(false);
+    expect(viaBF.patch.currency).toBe('EUR');
+    expect(row(viaBF.items!, 'staart_btw_laag').staartPercentage).toBe(20);
+    // Antarctica has no currency: the currency it left is not "own" either.
+    expect(planCountryChange({ country: 'AQ', priceCountry: 'AQ', currency: 'GBP' }, taxRows(), 'DE', 'en').replacesOwnValues).toBe(false);
+  });
+
+  it('without a country, a library chosen by hand stays; the default one follows (review #146)', () => {
+    expect(planCountryChange({ priceCountry: 'GB', currency: 'EUR' }, taxRows(), 'NL', 'en').patch.priceCountry).toBeUndefined();
+    expect(planCountryChange({ priceCountry: 'INT', currency: 'EUR' }, taxRows(), 'NL', 'nl').patch.priceCountry).toBeUndefined();
+    expect(planCountryChange({ priceCountry: 'INT', currency: 'EUR' }, taxRows(), 'NL', 'en').patch.priceCountry).toBe('NL');
+    expect(planCountryChange({ currency: 'EUR' }, taxRows(), 'BE', 'nl').patch.priceCountry).toBe('BE');
+  });
+
   it('a library chosen by hand stays; a library that followed the country follows the new one', () => {
     expect(planCountryChange({ country: 'BE', priceCountry: 'NL', currency: 'EUR' }, taxRows(21, 6), 'FR', 'en').patch.priceCountry).toBeUndefined();
     expect(planCountryChange({ country: 'BE', priceCountry: 'BE', currency: 'EUR' }, taxRows(21, 6), 'FR', 'en').patch.priceCountry).toBe('FR');
