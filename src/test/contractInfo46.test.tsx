@@ -78,7 +78,8 @@ describe('contract block in the project data dialog', () => {
 
   it('every block is a collapsible section; only the project starts open while the rest is empty', () => {
     const cards = [...node.querySelectorAll<HTMLDetailsElement>('details.pd-card')];
-    expect(cards.map(c => c.open)).toEqual([true, false, false]);
+    // Project, cost groups, contract, measurement sheet (#139).
+    expect(cards.map(c => c.open)).toEqual([true, false, false, false]);
     expect(node.querySelectorAll('.pd-total').length).toBe(2);
   });
 
@@ -137,13 +138,18 @@ describe('contract block in the project data dialog', () => {
     // On a header in the middle: the browser moves focus itself (no jump back to the start).
     summaries[0].focus();
     expect(tab()).toBe(false);
+    // Also on a collapsed header in the middle.
+    summaries[2].focus();
+    expect(tab()).toBe(false);
     // The last header belongs to a collapsed section: Tab wraps to the first control,
     // not to a field hidden inside that section.
-    summaries[2].focus();
+    const last = summaries[summaries.length - 1];
+    expect((last.parentElement as HTMLDetailsElement).open).toBe(false);
+    last.focus();
     expect(tab()).toBe(true);
     expect(document.activeElement!.id).toBe('first');
     expect(tab(true)).toBe(true);
-    expect(document.activeElement).toBe(summaries[2]);
+    expect(document.activeElement).toBe(last);
   });
 
   it('survives saving and opening the project file', async () => {

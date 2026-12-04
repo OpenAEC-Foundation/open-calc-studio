@@ -2357,6 +2357,9 @@
                   }
                 ]
               },
+              "measurementDecimals": {
+                "type": "number"
+              },
               "reportHeaderHeightMm": {
                 "type": "number"
               },
@@ -6790,6 +6793,16 @@
                 "items": {
                   "type": "string"
                 }
+              },
+              "measurementDecimals": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
               }
             },
             "required": [],
@@ -16259,6 +16272,9 @@
                       }
                     ]
                   },
+                  "measurementDecimals": {
+                    "type": "number"
+                  },
                   "reportHeaderHeightMm": {
                     "type": "number"
                   },
@@ -19860,6 +19876,9 @@
                         "additionalProperties": false
                       }
                     ]
+                  },
+                  "measurementDecimals": {
+                    "type": "number"
                   },
                   "reportHeaderHeightMm": {
                     "type": "number"
@@ -24375,6 +24394,9 @@
                           "additionalProperties": false
                         }
                       ]
+                    },
+                    "measurementDecimals": {
+                      "type": "number"
                     },
                     "reportHeaderHeightMm": {
                       "type": "number"
@@ -30236,6 +30258,9 @@
                         "additionalProperties": false
                       }
                     ]
+                  },
+                  "measurementDecimals": {
+                    "type": "number"
                   },
                   "reportHeaderHeightMm": {
                     "type": "number"
@@ -36506,6 +36531,9 @@
                         "additionalProperties": false
                       }
                     ]
+                  },
+                  "measurementDecimals": {
+                    "type": "number"
                   },
                   "reportHeaderHeightMm": {
                     "type": "number"
