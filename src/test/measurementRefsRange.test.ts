@@ -222,6 +222,45 @@ describe('kringen', () => {
   });
 });
 
+describe('na de review', () => {
+  const items = budget(walls());
+
+  it('spaties rond de dubbele punt: dezelfde reeks, ook voor de kring en het krimpen', () => {
+    const parsed = displayToFormula('=SUM([R1.L] : [R4.L])', ctx(items), cell);
+    expect(parsed).toEqual({ formula: '=SUM({r:a:length}:{r:c:length})' });
+    // In R2.L getypt is dat een kring.
+    const lines = walls();
+    lines[1] = { ...lines[1], formulas: { length: '=SUM({r:a:length} : {r:c:length})' } };
+    expect(wouldCreateCycle(items, 'skirting', lines, 'b', 'length')).toBe(true);
+    // Een bewaarde formule met spaties (een bestand van buiten) krimpt ook.
+    const old = walls({ s: { formulas: { length: '=SUM({r:a:length} : {r:c:length})' } } });
+    const shrunk = shrinkRanges(old, old.filter((l) => l.id !== 'a'));
+    expect(shrunk.find((l) => l.id === 's')!.formulas!.length).toBe('=SUM({r:b:length}:{r:c:length})');
+  });
+
+  it('Engels: een komma in een functie scheidt de delen, ook tussen getallen', () => {
+    expect(displayToFormula('=MAX([R1.L],0,5)', ctx(items, '.'), cell)).toEqual({ formula: '=MAX({r:a:length};0;5)' });
+    expect(displayToFormula('=SUM([R1.L],100,200)', ctx(items, '.'), cell)).toEqual({ formula: '=SUM({r:a:length};100;200)' });
+    // Buiten een functie blijft een komma wat hij was.
+    expect(displayToFormula('=([R1.L],5)*2', ctx(items, '.'), cell)).toEqual({ error: 'invalid' });
+    expect(displayToFormula('=[R1.L]*1,000', ctx(items, '.'), cell)).toEqual({ formula: '={r:a:length}*1000' });
+  });
+
+  it('Nederlands: ",5" is nog steeds 0,5, zoals vóór #139', () => {
+    expect(displayToFormula('=[R1.L]*,5', ctx(items), cell)).toEqual({ formula: '={r:a:length}*0.5' });
+    expect(displayToFormula('=SUM([R1.L];,5)', ctx(items), cell)).toEqual({ formula: '=SUM({r:a:length};0.5)' });
+  });
+
+  it('een wiskundig minteken of richtingsteken (andere talen, plakken) rekent gewoon', () => {
+    expect(displayToFormula('=[R1.L]−‏1', ctx(items), cell)).toEqual({ formula: '={r:a:length}-1' });
+    expect(evaluateReferenceFormula('={r:a:length}−1', () => 5)).toBe(4);
+  });
+
+  it('delen door 0 in een deel van MIN of MAX geeft geen uitkomst', () => {
+    expect(evaluateReferenceFormula('=MIN({r:a:length}/{r:b:length};5)', (t) => (t.kind === 'line' && t.lineId === 'b' ? 0 : 3))).toBeNull();
+  });
+});
+
 describe('door de app heen', () => {
   const s = () => useAppStore.getState();
   const initial = useAppStore.getState();

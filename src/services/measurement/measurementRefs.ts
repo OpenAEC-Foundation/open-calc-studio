@@ -80,10 +80,21 @@ export function formulaReferences(formula: string | undefined): ReferenceTarget[
 }
 
 const RANGE = /\{r:([^{}]+):(count|length|width|height)\}\s*:\s*\{r:([^{}]+):(count|length|width|height)\}/g;
+/** Of er een reeks in een formule staat (snelle toets vóór RANGE). */
+const hasRange = (formula: string | undefined): boolean => !!formula && /\}\s*:\s*\{/.test(formula);
+
+/**
+ * Tekens uit andere talen of uit geplakte tekst die de rekenaar niet kent:
+ * harde spaties en richtingstekens weg, het wiskundige minteken (U+2212)
+ * wordt een gewoon minteken. Zoals bij een gewone formule (parseNumericInput).
+ */
+function cleanFormulaText(text: string): string {
+  return text.replace(/[\u00A0\u202F\u200E\u200F]/g, '').replace(/\u2212/g, '-');
+}
 
 /** De reeksen in een vakformule, in volgorde. */
 export function formulaRanges(formula: string | undefined): ReferenceRange[] {
-  if (!hasReferences(formula) || !formula!.includes(':{')) return [];
+  if (!hasReferences(formula) || !hasRange(formula)) return [];
   return [...formula!.matchAll(RANGE)].map((m) => ({
     from: { lineId: m[1], field: m[2] as MeasurementField },
     to: { lineId: m[3], field: m[4] as MeasurementField },
@@ -211,7 +222,7 @@ export function evaluateReferenceFormula(
   valueOf: (target: ReferenceTarget) => number | undefined,
   rangeValues?: (range: ReferenceRange) => number[] | undefined,
 ): number | null {
-  const tokens = tokenizeFormula(formula.trim().replace(/^=/, ''));
+  const tokens = tokenizeFormula(cleanFormulaText(formula).trim().replace(/^=/, ''));
   if (!tokens || tokens.length === 0) return null;
   let pos = 0;
   let missing = false;
@@ -285,6 +296,8 @@ export function evaluateReferenceFormula(
       } else {
         const v = expr();
         if (v === null) return null;
+        // Delen door 0 in een deel: geen uitkomst (MIN en MAX zouden het anders wegpoetsen).
+        if (!Number.isFinite(v)) return null;
         values.push(v);
       }
       if (isOp(';')) { pos++; continue; }
@@ -369,8 +382,10 @@ export function displayToFormula(
   cell: { lineId: string; field: MeasurementField },
   previous?: string,
 ): ParsedReferenceFormula | null {
-  const trimmed = text.trim();
+  let trimmed = cleanFormulaText(text).trim();
   if (!trimmed.startsWith('=') || !/\[[^\]]*\]/.test(trimmed)) return null;
+  // Met een punt als decimaalteken is een komma in een functie altijd een scheidingsteken: `MAX([R1.L],0,5)`.
+  if (ctx.decimal === '.') trimmed = functionCommasToSemicolons(trimmed);
   // Wat er al stond blijft wijzen waar het wees: ook bij twee posten met
   // hetzelfde nummer, of een bron die weg is ([?]), kan de rest van de
   // formule dan nog bewerkt worden.
@@ -426,7 +441,8 @@ export function displayToFormula(
  */
 function canonicalSegment(text: string, decimal: ',' | '.'): string | null {
   let bad = false;
-  const out = text.replace(/\d[\d.,]*/g, (whole) => {
+  // Een getal, ook ",5" of ".5" (0,5), zoals bij een gewone formule.
+  const out = text.replace(/(?:\d|[.,](?=\d))[\d.,]*/g, (whole) => {
     // Een komma of punt direct na een getal hoort er niet bij ("2;" of "SUM(2,[R1.L])").
     const tok = whole.replace(/[.,]+$/, '');
     const tail = whole.slice(tok.length);
@@ -438,7 +454,31 @@ function canonicalSegment(text: string, decimal: ',' | '.'): string | null {
   if (bad) return null;
   return out
     .replace(/[A-Za-z]+/g, (name) => (isFunction(name.toUpperCase()) ? name.toUpperCase() : name))
-    .replace(/,/g, ';');
+    .replace(/,/g, ';')
+    // "[R1.L] : [R3.L]" wordt een reeks zonder spaties, zoals hij overal herkend wordt.
+    .replace(/\s*:\s*/g, ':');
+}
+
+/**
+ * Komma's tussen de delen van een functie naar `;`, buiten de verwijzingen
+ * (`[...]`) en buiten gewone haakjes: `MAX([R1.L],0,5)` → `MAX([R1.L];0;5)`.
+ * Alleen voor talen met een punt als decimaalteken; daar is een komma in een
+ * getal hooguit een duizendtal, en dat typt niemand in een functie.
+ */
+function functionCommasToSemicolons(text: string): string {
+  const stack: boolean[] = [];
+  let inRef = false;
+  let out = '';
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inRef) { if (ch === ']') inRef = false; out += ch; continue; }
+    if (ch === '[') inRef = true;
+    else if (ch === '(') stack.push(/[A-Za-z]\s*$/.test(text.slice(0, i)));
+    else if (ch === ')') stack.pop();
+    else if (ch === ',' && stack[stack.length - 1]) { out += ';'; continue; }
+    out += ch;
+  }
+  return out;
 }
 
 // Sleutels voor de rekengraaf; het teken U+0001 komt niet in een id voor, zodat een post-id als "p" niet botst.
@@ -685,12 +725,12 @@ export function shrinkRanges(oldLines: readonly MeasurementLine[] | undefined, l
   const oldIndex = new Map(oldLines.map((l, i) => [l.id, i]));
   let changed = false;
   const next = lines.map((line) => {
-    if (!line.formulas || !MEASUREMENT_FIELDS.some((f) => line.formulas?.[f]?.includes(':{'))) return line;
+    if (!line.formulas || !MEASUREMENT_FIELDS.some((f) => hasRange(line.formulas?.[f]))) return line;
     const formulas = { ...line.formulas };
     let lineChanged = false;
     for (const field of MEASUREMENT_FIELDS) {
       const formula = formulas[field];
-      if (!formula?.includes(':{')) continue;
+      if (!formula || !hasRange(formula)) continue;
       const updated = formula.replace(RANGE, (whole, fromId: string, fromField: string, toId: string, toField: string) => {
         if (kept.has(fromId) && kept.has(toId)) return whole;
         const i = oldIndex.get(fromId);
