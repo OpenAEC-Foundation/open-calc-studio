@@ -1842,6 +1842,9 @@
               "priceCountry": {
                 "type": "string"
               },
+              "country": {
+                "type": "string"
+              },
               "priceLibraries": {
                 "type": "array",
                 "items": {
@@ -6779,6 +6782,9 @@
               "priceCountry": {
                 "type": "string"
               },
+              "country": {
+                "type": "string"
+              },
               "priceLibraries": {
                 "type": "array",
                 "items": {
@@ -7084,6 +7090,9 @@
                   "additionalProperties": false
                 }
               },
+              "lastCountry": {
+                "type": "string"
+              },
               "lastWorkspaceLayoutId": {
                 "anyOf": [
                   {
@@ -7382,6 +7391,9 @@
                   ],
                   "additionalProperties": false
                 }
+              },
+              "lastCountry": {
+                "type": "string"
               },
               "lastWorkspaceLayoutId": {
                 "anyOf": [
@@ -15732,6 +15744,9 @@
                   "priceCountry": {
                     "type": "string"
                   },
+                  "country": {
+                    "type": "string"
+                  },
                   "priceLibraries": {
                     "type": "array",
                     "items": {
@@ -19329,6 +19344,9 @@
                     "type": "string"
                   },
                   "priceCountry": {
+                    "type": "string"
+                  },
+                  "country": {
                     "type": "string"
                   },
                   "priceLibraries": {
@@ -23841,6 +23859,9 @@
                       "type": "string"
                     },
                     "priceCountry": {
+                      "type": "string"
+                    },
+                    "country": {
                       "type": "string"
                     },
                     "priceLibraries": {
@@ -29699,6 +29720,9 @@
                     "type": "string"
                   },
                   "priceCountry": {
+                    "type": "string"
+                  },
+                  "country": {
                     "type": "string"
                   },
                   "priceLibraries": {
@@ -35966,6 +35990,9 @@
                     "type": "string"
                   },
                   "priceCountry": {
+                    "type": "string"
+                  },
+                  "country": {
                     "type": "string"
                   },
                   "priceLibraries": {

@@ -12,6 +12,18 @@ Project details has a **Country** field (`schedule.country`). Choosing a country
 
 All of it is one undo step. When the currency or the tax rates were changed by hand, the app asks before replacing them; Cancel changes only the country. Opening an existing estimate changes nothing; files without a country have none.
 
+## The country of a new estimate
+
+A new estimate starts with:
+
+1. the country chosen last in Project details (`settings.lastCountry`; when that was "Not set", no country);
+2. else the country of this computer: its **time zone** (`Europe/Brussels` → Belgium; `timeZoneCountry.ts`, generated from the IANA time zone database by `scripts/generate-timezone-countries.mjs`), then the region of the preferred languages (`nl-BE`, `en-AU`);
+3. else no country, as before: EUR, 21% and 9%, and the library of the UI language.
+
+Nothing goes over the network. Opened files and imports keep their own schedule. In tests the guess is off (`src/test/setup.ts`); a test sets one with `setCountryDetector`.
+
+## Greyed-out low row
+
 In a country without a reduced rate for construction (Australia, Germany, …) the low row gets the standard rate and is greyed out in Hours & markups, with the reason. "VAT low" in the row menu is then disabled.
 
 ## Where it lives

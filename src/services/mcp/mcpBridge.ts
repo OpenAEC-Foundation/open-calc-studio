@@ -3,7 +3,8 @@
  * and applies mutations to the Zustand store so the UI updates live.
  */
 import { useAppStore } from '@/state/appStore';
-import type { CostItem, ResourceLibraryItem } from '@/types/costModel';
+import type { CostItem, CostSchedule, ResourceLibraryItem } from '@/types/costModel';
+import { createDefaultSchedule } from '@/data/defaultBudget';
 import { handleApiExport } from './apiExports';
 
 /** Shape of the payload emitted by the Rust WS bridge. */
@@ -135,10 +136,9 @@ function handleMutation(mutation: McpMutation) {
       {
         const fileName = (data.fileName as string) || (data.schedule as any)?.name || 'MCP Budget';
         const filePath = (data.filePath as string) || undefined;
-        store.addDocument({ fileName, filePath });
-        if (data.schedule) {
-          store.setSchedule(data.schedule as any);
-        }
+        // A budget with its own schedule is a file, not a new estimate: it
+        // keeps its own country, currency and tax rows (issue #115).
+        store.addDocument({ fileName, filePath, ...(data.schedule ? { schedule: { ...createDefaultSchedule(), ...(data.schedule as Partial<CostSchedule>) } } : {}) });
         if (Array.isArray(data.items)) {
           store.setItems(data.items as CostItem[]);
         }
