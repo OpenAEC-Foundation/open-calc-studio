@@ -288,7 +288,7 @@
     "refHint": "Skriv = och klicka på ett fält i denna post eller på en annan post för att hänvisa till det",
     "refLineHint": "{{ref}}: rad {{line}}, {{field}}",
     "refRangeHint": "{{range}}: rad {{first}} till {{last}}",
-    "refFunctionsHint": "Dra eller Skift-klicka för ett område, t.ex. {{example}}. Även MIN och MAX.",
+    "refFunctionsHint": "Skriv = och dra över fälten för att summera dem: {{example}}. Skift-klick fungerar också. MIN och MAX skriver du själv.",
     "refUnknown": "{{ref}} finns inte; fältet har inte ändrats",
     "refSelf": "Ett fält kan inte hänvisa till sig självt eller till sin egen post",
     "refInvalid": "Den här formeln kan inte läsas; fältet har inte ändrats",

@@ -140,6 +140,91 @@ describe('een reeks kiezen met de muis (#139)', () => {
   });
 });
 
+describe('= en slepen telt op; Enter sluit de haakjes (#139, na Berends test)', () => {
+  it('= en slepen: de reeks komt in SUM(...), ook tijdens het slepen; terug op het begin is het weer één vak', async () => {
+    const el = cell('l4', 'length');
+    await draft(el, '=');
+    await act(async () => { cell('l1', 'length').dispatchEvent(mouse('mousedown')); });
+    expect(el.value).toBe('=[R1.L]');
+    await act(async () => { cell('l2', 'length').dispatchEvent(mouse('mousemove', { buttons: 1 })); });
+    expect(el.value).toBe('=SUM([R1.L]:[R2.L])');
+    await act(async () => { cell('l3', 'length').dispatchEvent(mouse('mousemove', { buttons: 1 })); });
+    expect(el.value).toBe('=SUM([R1.L]:[R3.L])');
+    // De cursor staat achter het sluithaakje: verder typen kan meteen.
+    expect(el.selectionStart).toBe(el.value.length);
+    await act(async () => { cell('l1', 'length').dispatchEvent(mouse('mousemove', { buttons: 1 })); });
+    expect(el.value).toBe('=[R1.L]');
+    await act(async () => { cell('l3', 'length').dispatchEvent(mouse('mousemove', { buttons: 1 })); });
+    await act(async () => { cell('l3', 'length').dispatchEvent(mouse('mouseup')); });
+    await act(async () => { el.blur(); });
+    expect(post().measurementLines![3].formulas).toEqual({ length: '=SUM({r:l1:length}:{r:l3:length})' });
+    expect(post().measurementLines![3].length).toBe(15);
+  });
+
+  it('na een rekenteken ook: =2*SUM(...)', async () => {
+    const el = cell('l4', 'length');
+    await draft(el, '=2*');
+    await act(async () => { cell('l1', 'length').dispatchEvent(mouse('mousedown')); });
+    await act(async () => { cell('l3', 'length').dispatchEvent(mouse('mousemove', { buttons: 1 })); });
+    expect(el.value).toBe('=2*SUM([R1.L]:[R3.L])');
+  });
+
+  it('al binnen SUM, MIN of MAX: geen tweede SUM eromheen', async () => {
+    const el = cell('l4', 'length');
+    await draft(el, '=MIN([R1.L];');
+    await act(async () => { cell('l2', 'length').dispatchEvent(mouse('mousedown')); });
+    await act(async () => { cell('l3', 'length').dispatchEvent(mouse('mousemove', { buttons: 1 })); });
+    expect(el.value).toBe('=MIN([R1.L];[R2.L]:[R3.L]');
+  });
+
+  it('shift-klik maakt van een klik een SUM; nog een shift-klik vervangt de reeks', async () => {
+    const el = cell('l4', 'length');
+    await draft(el, '=');
+    await act(async () => { cell('l1', 'length').dispatchEvent(mouse('mousedown')); });
+    await act(async () => { cell('l1', 'length').dispatchEvent(mouse('mouseup')); });
+    await act(async () => { cell('l3', 'length').dispatchEvent(mouse('mousedown', { shiftKey: true })); });
+    expect(el.value).toBe('=SUM([R1.L]:[R3.L])');
+    await act(async () => { cell('l2', 'length').dispatchEvent(mouse('mousedown', { shiftKey: true })); });
+    expect(el.value).toBe('=SUM([R1.L]:[R2.L])');
+  });
+
+  it('Ctrl+Z na = en slepen haalt de hele SUM(...) in één keer weg', async () => {
+    const el = cell('l4', 'length');
+    await draft(el, '=');
+    await act(async () => { cell('l1', 'length').dispatchEvent(mouse('mousedown')); });
+    await act(async () => { cell('l3', 'length').dispatchEvent(mouse('mousemove', { buttons: 1 })); });
+    await act(async () => { cell('l3', 'length').dispatchEvent(mouse('mouseup')); });
+    expect(el.value).toBe('=SUM([R1.L]:[R3.L])');
+    await act(async () => { el.dispatchEvent(new KeyboardEvent('keydown', { key: 'z', ctrlKey: true, bubbles: true, cancelable: true })); });
+    expect(el.value).toBe('=');
+  });
+
+  it('Enter vult ontbrekende sluithaakjes aan', async () => {
+    const el = cell('l4', 'length');
+    await draft(el, '=SUM(');
+    await act(async () => { cell('l1', 'length').dispatchEvent(mouse('mousedown')); });
+    await act(async () => { cell('l3', 'length').dispatchEvent(mouse('mousemove', { buttons: 1 })); });
+    await act(async () => { cell('l3', 'length').dispatchEvent(mouse('mouseup')); });
+    expect(el.value).toBe('=SUM([R1.L]:[R3.L]');
+    await act(async () => { el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); });
+    expect(post().measurementLines![3].formulas).toEqual({ length: '=SUM({r:l1:length}:{r:l3:length})' });
+    expect(post().measurementLines![3].length).toBe(15);
+    expect(block()!.querySelector('.measurement-notice')).toBeNull();
+  });
+
+  it('verlaten (Tab, klik ergens anders) vult ze ook aan, ook in een formule zonder verwijzing', async () => {
+    const el = cell('l4', 'length');
+    await draft(el, '=2*(MAX([R1.L];[R3.L]');
+    await act(async () => { el.blur(); });
+    expect(post().measurementLines![3].formulas).toEqual({ length: '=2*(MAX({r:l1:length};{r:l3:length}))' });
+    expect(post().measurementLines![3].length).toBe(12);
+    const count = cell('l4', 'count');
+    await draft(count, '=(2+3');
+    await act(async () => { count.blur(); });
+    expect(post().measurementLines![3].count).toBe(5);
+  });
+});
+
 describe('wegscrollen tijdens het typen (#139)', () => {
   const scrollTo = (top: number) => act(async () => { useAppStore.setState({ scrollTop: top } as never); });
 

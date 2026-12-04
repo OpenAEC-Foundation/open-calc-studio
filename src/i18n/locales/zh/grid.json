@@ -288,7 +288,7 @@
     "refHint": "输入 = 后单击本项的某个字段或其他项即可引用",
     "refLineHint": "{{ref}}：第 {{line}} 行，{{field}}",
     "refRangeHint": "{{range}}：第 {{first}} 至 {{last}} 行",
-    "refFunctionsHint": "拖动或按住 Shift 单击以选择范围，例如 {{example}}。也可用 MIN 和 MAX。",
+    "refFunctionsHint": "输入 = 并拖过各字段即可求和：{{example}}。按住 Shift 单击也可以。MIN 和 MAX 需手动输入。",
     "refUnknown": "{{ref}} 不存在；字段未更改",
     "refSelf": "字段不能引用自身或所在的项",
     "refInvalid": "无法读取此公式；字段未更改",

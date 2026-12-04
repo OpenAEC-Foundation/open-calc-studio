@@ -288,7 +288,7 @@
     "refHint": "Wpisz = i kliknij pole tej pozycji lub inną pozycję, aby się do niej odwołać",
     "refLineHint": "{{ref}}: wiersz {{line}}, {{field}}",
     "refRangeHint": "{{range}}: wiersze {{first}}–{{last}}",
-    "refFunctionsHint": "Przeciągnij lub kliknij z Shift, aby wybrać zakres, np. {{example}}. Także MIN i MAX.",
+    "refFunctionsHint": "Wpisz = i przeciągnij po polach, aby je zsumować: {{example}}. Działa też kliknięcie z Shift. MIN i MAX wpisujesz sam.",
     "refUnknown": "{{ref}} nie istnieje; pole nie zostało zmienione",
     "refSelf": "Pole nie może odwoływać się do siebie ani do własnej pozycji",
     "refInvalid": "Tej formuły nie da się odczytać; pole nie zostało zmienione",

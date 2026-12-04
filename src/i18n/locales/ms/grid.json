@@ -288,7 +288,7 @@
     "refHint": "Taip = dan klik medan item ini atau item lain untuk merujuknya",
     "refLineHint": "{{ref}}: baris {{line}}, {{field}}",
     "refRangeHint": "{{range}}: baris {{first}} hingga {{last}}",
-    "refFunctionsHint": "Seret atau Shift-klik untuk julat, cth. {{example}}. Juga MIN dan MAX.",
+    "refFunctionsHint": "Taip = dan seret merentasi medan untuk menjumlahkannya: {{example}}. Shift-klik juga berfungsi. MIN dan MAX ditaip sendiri.",
     "refUnknown": "{{ref}} tidak wujud; medan tidak diubah",
     "refSelf": "Medan tidak boleh merujuk dirinya sendiri atau itemnya sendiri",
     "refInvalid": "Formula ini tidak dapat dibaca; medan tidak diubah",

@@ -2,6 +2,7 @@
 // MAX. Bewaard als begin en eind op id; alles daartussen telt mee.
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
+  closeOpenBrackets,
   displayToFormula,
   evaluateReferenceFormula,
   formulaParts,
@@ -11,6 +12,7 @@ import {
   resolveMeasurementReferences,
   shrinkRanges,
   wouldCreateCycle,
+  wrapRangeForInsert,
   type ReferenceContext,
 } from '@/services/measurement/measurementRefs';
 import { newMeasurementLine } from '@/services/measurement/measurementLines';
@@ -258,6 +260,32 @@ describe('na de review', () => {
 
   it('delen door 0 in een deel van MIN of MAX geeft geen uitkomst', () => {
     expect(evaluateReferenceFormula('=MIN({r:a:length}/{r:b:length};5)', (t) => (t.kind === 'line' && t.lineId === 'b' ? 0 : 3))).toBeNull();
+  });
+});
+
+describe('= en slepen, en Enter sluit de haakjes (#139)', () => {
+  it('een reeks buiten een functie komt in SUM; binnen een functie niet', () => {
+    expect(wrapRangeForInsert('=', '[R1.L]:[R3.L]')).toBe('SUM([R1.L]:[R3.L])');
+    expect(wrapRangeForInsert('=2*(', '[R1.L]:[R3.L]')).toBe('SUM([R1.L]:[R3.L])');
+    expect(wrapRangeForInsert('=SUM(', '[R1.L]:[R3.L]')).toBe('[R1.L]:[R3.L]');
+    expect(wrapRangeForInsert('=max([R1.L]; ', '[R2.L]:[R3.L]')).toBe('[R2.L]:[R3.L]');
+    // Een gesloten functie ervoor telt niet: daarna staat de cursor er weer buiten.
+    expect(wrapRangeForInsert('=SUM([R1.L]:[R2.L])+', '[R3.L]:[R4.L]')).toBe('SUM([R3.L]:[R4.L])');
+    // Binnen gewone haakjes in een functie: nog steeds in de functie.
+    expect(wrapRangeForInsert('=SUM((', '[R1.L]:[R3.L]')).toBe('SUM([R1.L]:[R3.L])');
+    // Een losse verwijzing blijft zoals hij is.
+    expect(wrapRangeForInsert('=', '[R1.L]')).toBe('[R1.L]');
+  });
+
+  it('alleen ontbrekende sluithaakjes aan het eind worden aangevuld', () => {
+    expect(closeOpenBrackets('=SUM([R1.L]:[R3.L]')).toBe('=SUM([R1.L]:[R3.L])');
+    expect(closeOpenBrackets('=2*(MAX([R1.L];3 ')).toBe('=2*(MAX([R1.L];3))');
+    expect(closeOpenBrackets('=SUM([R1.L])')).toBe('=SUM([R1.L])');
+    // Iets anders mis: niets aanvullen.
+    expect(closeOpenBrackets('=SUM([R1.L]))')).toBe('=SUM([R1.L]))');
+    expect(closeOpenBrackets('=SUM([R1.L')).toBe('=SUM([R1.L');
+    // Geen formule: niets.
+    expect(closeOpenBrackets('(2')).toBe('(2');
   });
 });
 

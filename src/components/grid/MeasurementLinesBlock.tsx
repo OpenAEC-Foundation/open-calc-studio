@@ -29,6 +29,8 @@ import {
   postReferenceLabel,
   referenceProblems,
   referencedCellsInText,
+  closeOpenBrackets,
+  wrapRangeForInsert,
   wouldCreateCycle,
   type ReferenceCodes,
   type ReferenceContext,
@@ -836,7 +838,8 @@ const NumberCell: React.FC<CellProps & {
     viaEnter.current = false;
     refused.current = false;
     if (draft === null || cancelled.current) { setDraft(null); return; }
-    const text = draft.trim();
+    // Alleen nog sluithaakjes te gaan: die vult de app aan, zoals Excel (#139).
+    const text = closeOpenBrackets(draft.trim());
     setDraft(null);
     if (text === editText.trim()) return;
     if (text === '') { onCommit(null, undefined); return; }
@@ -916,6 +919,8 @@ const NumberCell: React.FC<CellProps & {
       const text = input.value;
       const start = at?.start ?? input.selectionStart ?? text.length;
       const end = at?.end ?? input.selectionEnd ?? start;
+      // Een reeks buiten een functie komt in SUM(...): = typen en slepen telt op (#139).
+      label = wrapRangeForInsert(text.slice(0, start), label);
       const next = text.slice(0, start) + label + text.slice(end);
       setDraft(next);
       const caret = start + label.length;

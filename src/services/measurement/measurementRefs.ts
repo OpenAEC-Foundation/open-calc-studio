@@ -782,3 +782,52 @@ export function referencedCellsInText(
   }
   return cells;
 }
+
+/**
+ * Of de cursor (aan het eind van `before`) binnen de haakjes van een functie
+ * staat, zoals `=SUM(` of `=2*MAX([R1.L];`. Verwijzingen (`[...]`) en
+ * gewone haakjes tellen niet als functie.
+ */
+function insideFunctionCall(before: string): boolean {
+  const stack: boolean[] = [];
+  let inRef = false;
+  for (let i = 0; i < before.length; i++) {
+    const ch = before[i];
+    if (inRef) { if (ch === ']') inRef = false; continue; }
+    if (ch === '[') inRef = true;
+    else if (ch === '(') stack.push(/[A-Za-z]\s*$/.test(before.slice(0, i)));
+    else if (ch === ')') stack.pop();
+  }
+  return stack[stack.length - 1] === true;
+}
+
+/**
+ * Een reeks die met slepen of shift-klik ontstaat (`[R1.L]:[R3.L]`) is op
+ * zichzelf geen getal. Staat hij niet al binnen een functie, dan komt hij
+ * in `SUM(…)`: `=` typen en slepen telt op (#139). `before` is de tekst
+ * vóór de plek waar de verwijzing komt. Een losse verwijzing blijft zoals
+ * hij is.
+ */
+export function wrapRangeForInsert(before: string, label: string): string {
+  if (!/\]\s*:\s*\[/.test(label) || insideFunctionCall(before)) return label;
+  return `SUM(${label})`;
+}
+
+/**
+ * Enter of verlaten met alleen nog sluithaakjes te gaan, zoals in Excel:
+ * `=SUM([R1.L]:[R3.L]` wordt `=SUM([R1.L]:[R3.L])`. Haakjes in
+ * verwijzingen tellen niet mee. Klopt er iets anders niet (een `)` te
+ * veel), dan blijft de tekst zoals hij is.
+ */
+export function closeOpenBrackets(text: string): string {
+  if (!text.trimStart().startsWith('=')) return text;
+  let depth = 0;
+  let inRef = false;
+  for (const ch of text) {
+    if (inRef) { if (ch === ']') inRef = false; continue; }
+    if (ch === '[') inRef = true;
+    else if (ch === '(') depth++;
+    else if (ch === ')') { depth--; if (depth < 0) return text; }
+  }
+  return depth > 0 && !inRef ? text.trimEnd() + ')'.repeat(depth) : text;
+}

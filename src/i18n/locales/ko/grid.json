@@ -288,7 +288,7 @@
     "refHint": "= 를 입력하고 이 항목의 필드나 다른 항목을 클릭하면 참조할 수 있습니다",
     "refLineHint": "{{ref}}: {{line}}행, {{field}}",
     "refRangeHint": "{{range}}: {{first}}행~{{last}}행",
-    "refFunctionsHint": "범위는 끌거나 Shift+클릭으로 지정합니다(예: {{example}}). MIN과 MAX도 있습니다.",
+    "refFunctionsHint": "=를 입력하고 칸 위로 끌면 합계가 됩니다(예: {{example}}). Shift+클릭도 됩니다. MIN과 MAX는 직접 입력하세요.",
     "refUnknown": "{{ref}}이(가) 없습니다. 필드는 변경되지 않았습니다",
     "refSelf": "필드는 자기 자신이나 자기 항목을 참조할 수 없습니다",
     "refInvalid": "이 수식을 읽을 수 없습니다. 필드는 변경되지 않았습니다",
