@@ -278,6 +278,21 @@
     "standardWrongUnit": "{{count}} dimensiuni dau {{unit}}; acest articol este în {{postUnit}}",
     "fieldUnused": "Nu contează pentru {{shape}}",
     "diameter": "Diametru",
+    "refCodes": {
+      "line": "R",
+      "count": "C",
+      "length": "L",
+      "width": "W",
+      "height": "H"
+    },
+    "refHint": "Tastați = și faceți clic pe un câmp al acestui articol sau pe alt articol pentru a face referire la el",
+    "refLineHint": "{{ref}}: rândul {{line}}, {{field}}",
+    "refUnknown": "{{ref}} nu există; câmpul nu a fost modificat",
+    "refSelf": "Un câmp nu poate face referire la el însuși sau la propriul articol",
+    "refInvalid": "Această formulă nu poate fi citită; câmpul nu a fost modificat",
+    "refCycle": "Aceasta ar crea o referință circulară; câmpul nu a fost modificat",
+    "refMissing": "Sursa acestei referințe nu mai există; câmpul își păstrează ultima valoare",
+    "refLoop": "Referință circulară; câmpul își păstrează ultima valoare",
     "shapes": {
       "triangle": "Triunghi",
       "trapezium": "Trapez",

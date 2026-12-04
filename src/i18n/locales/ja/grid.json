@@ -278,6 +278,21 @@
     "standardWrongUnit": "{{count}} つの寸法で {{unit}} になります。この項目は {{postUnit}} です",
     "fieldUnused": "{{shape}}では使用しません",
     "diameter": "直径",
+    "refCodes": {
+      "line": "R",
+      "count": "C",
+      "length": "L",
+      "width": "W",
+      "height": "H"
+    },
+    "refHint": "= を入力し、この項目のフィールドまたは別の項目をクリックすると参照できます",
+    "refLineHint": "{{ref}}: {{line}} 行目、{{field}}",
+    "refUnknown": "{{ref}} は存在しません。フィールドは変更されていません",
+    "refSelf": "フィールドは自分自身や自分の項目を参照できません",
+    "refInvalid": "この式は読み取れません。フィールドは変更されていません",
+    "refCycle": "循環参照になります。フィールドは変更されていません",
+    "refMissing": "この参照元はもう存在しません。フィールドは最後の値を保持します",
+    "refLoop": "循環参照です。フィールドは最後の値を保持します",
     "shapes": {
       "triangle": "三角形",
       "trapezium": "台形",

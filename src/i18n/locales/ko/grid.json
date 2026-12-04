@@ -278,6 +278,21 @@
     "standardWrongUnit": "치수 {{count}}개는 {{unit}}이(가) 됩니다. 이 항목은 {{postUnit}}입니다",
     "fieldUnused": "{{shape}}에는 사용되지 않음",
     "diameter": "지름",
+    "refCodes": {
+      "line": "R",
+      "count": "C",
+      "length": "L",
+      "width": "W",
+      "height": "H"
+    },
+    "refHint": "= 를 입력하고 이 항목의 필드나 다른 항목을 클릭하면 참조할 수 있습니다",
+    "refLineHint": "{{ref}}: {{line}}행, {{field}}",
+    "refUnknown": "{{ref}}이(가) 없습니다. 필드는 변경되지 않았습니다",
+    "refSelf": "필드는 자기 자신이나 자기 항목을 참조할 수 없습니다",
+    "refInvalid": "이 수식을 읽을 수 없습니다. 필드는 변경되지 않았습니다",
+    "refCycle": "순환 참조가 됩니다. 필드는 변경되지 않았습니다",
+    "refMissing": "이 참조의 원본이 더 이상 없습니다. 필드는 마지막 값을 유지합니다",
+    "refLoop": "순환 참조입니다. 필드는 마지막 값을 유지합니다",
     "shapes": {
       "triangle": "삼각형",
       "trapezium": "사다리꼴",

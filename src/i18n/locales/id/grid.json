@@ -278,6 +278,21 @@
     "standardWrongUnit": "{{count}} ukuran menghasilkan {{unit}}; item ini dalam {{postUnit}}",
     "fieldUnused": "Tidak dihitung untuk {{shape}}",
     "diameter": "Diameter",
+    "refCodes": {
+      "line": "R",
+      "count": "C",
+      "length": "L",
+      "width": "W",
+      "height": "H"
+    },
+    "refHint": "Ketik = lalu klik kolom item ini atau item lain untuk merujuknya",
+    "refLineHint": "{{ref}}: baris {{line}}, {{field}}",
+    "refUnknown": "{{ref}} tidak ada; kolom tidak diubah",
+    "refSelf": "Kolom tidak dapat merujuk ke dirinya sendiri atau ke itemnya sendiri",
+    "refInvalid": "Rumus ini tidak dapat dibaca; kolom tidak diubah",
+    "refCycle": "Ini akan membuat referensi melingkar; kolom tidak diubah",
+    "refMissing": "Sumber referensi ini sudah tidak ada; kolom mempertahankan nilai terakhirnya",
+    "refLoop": "Referensi melingkar; kolom mempertahankan nilai terakhirnya",
     "shapes": {
       "triangle": "Segitiga",
       "trapezium": "Trapesium",

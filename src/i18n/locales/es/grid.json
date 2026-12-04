@@ -278,6 +278,21 @@
     "standardWrongUnit": "{{count}} medidas dan {{unit}}; esta partida está en {{postUnit}}",
     "fieldUnused": "No cuenta para {{shape}}",
     "diameter": "Diámetro",
+    "refCodes": {
+      "line": "R",
+      "count": "C",
+      "length": "L",
+      "width": "W",
+      "height": "H"
+    },
+    "refHint": "Escriba = y haga clic en un campo de esta partida, o en otra partida, para hacer referencia a él",
+    "refLineHint": "{{ref}}: línea {{line}}, {{field}}",
+    "refUnknown": "{{ref}} no existe; el campo no se ha modificado",
+    "refSelf": "Un campo no puede hacer referencia a sí mismo ni a su propia partida",
+    "refInvalid": "Esta fórmula no se puede leer; el campo no se ha modificado",
+    "refCycle": "Esto crearía una referencia circular; el campo no se ha modificado",
+    "refMissing": "El origen de esta referencia ya no existe; el campo conserva su último valor",
+    "refLoop": "Referencia circular; el campo conserva su último valor",
     "shapes": {
       "triangle": "Triángulo",
       "trapezium": "Trapecio",

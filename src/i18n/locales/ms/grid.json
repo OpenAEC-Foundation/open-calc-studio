@@ -278,6 +278,21 @@
     "standardWrongUnit": "{{count}} ukuran memberi {{unit}}; item ini dalam {{postUnit}}",
     "fieldUnused": "Tidak dikira untuk {{shape}}",
     "diameter": "Diameter",
+    "refCodes": {
+      "line": "R",
+      "count": "C",
+      "length": "L",
+      "width": "W",
+      "height": "H"
+    },
+    "refHint": "Taip = dan klik medan item ini atau item lain untuk merujuknya",
+    "refLineHint": "{{ref}}: baris {{line}}, {{field}}",
+    "refUnknown": "{{ref}} tidak wujud; medan tidak diubah",
+    "refSelf": "Medan tidak boleh merujuk dirinya sendiri atau itemnya sendiri",
+    "refInvalid": "Formula ini tidak dapat dibaca; medan tidak diubah",
+    "refCycle": "Ini akan mewujudkan rujukan bulat; medan tidak diubah",
+    "refMissing": "Sumber rujukan ini sudah tiada; medan mengekalkan nilai terakhirnya",
+    "refLoop": "Rujukan bulat; medan mengekalkan nilai terakhirnya",
     "shapes": {
       "triangle": "Segi tiga",
       "trapezium": "Trapezium",

@@ -278,6 +278,21 @@
     "standardWrongUnit": "{{count}} wymiary dają {{unit}}; ta pozycja jest w {{postUnit}}",
     "fieldUnused": "Nie liczy się dla: {{shape}}",
     "diameter": "Średnica",
+    "refCodes": {
+      "line": "R",
+      "count": "C",
+      "length": "L",
+      "width": "W",
+      "height": "H"
+    },
+    "refHint": "Wpisz = i kliknij pole tej pozycji lub inną pozycję, aby się do niej odwołać",
+    "refLineHint": "{{ref}}: wiersz {{line}}, {{field}}",
+    "refUnknown": "{{ref}} nie istnieje; pole nie zostało zmienione",
+    "refSelf": "Pole nie może odwoływać się do siebie ani do własnej pozycji",
+    "refInvalid": "Tej formuły nie da się odczytać; pole nie zostało zmienione",
+    "refCycle": "To utworzyłoby odwołanie cykliczne; pole nie zostało zmienione",
+    "refMissing": "Źródło tego odwołania już nie istnieje; pole zachowuje ostatnią wartość",
+    "refLoop": "Odwołanie cykliczne; pole zachowuje ostatnią wartość",
     "shapes": {
       "triangle": "Trójkąt",
       "trapezium": "Trapez",

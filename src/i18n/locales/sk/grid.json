@@ -278,6 +278,21 @@
     "standardWrongUnit": "{{count}} rozmery dávajú {{unit}}; táto položka je v {{postUnit}}",
     "fieldUnused": "Nepočíta sa pre: {{shape}}",
     "diameter": "Priemer",
+    "refCodes": {
+      "line": "R",
+      "count": "C",
+      "length": "L",
+      "width": "W",
+      "height": "H"
+    },
+    "refHint": "Napíšte = a kliknite na pole tejto položky alebo na inú položku, aby ste na ňu odkázali",
+    "refLineHint": "{{ref}}: riadok {{line}}, {{field}}",
+    "refUnknown": "{{ref}} neexistuje; pole nebolo zmenené",
+    "refSelf": "Pole nemôže odkazovať samo na seba ani na vlastnú položku",
+    "refInvalid": "Tento vzorec sa nedá prečítať; pole nebolo zmenené",
+    "refCycle": "Vznikol by cyklický odkaz; pole nebolo zmenené",
+    "refMissing": "Zdroj tohto odkazu už neexistuje; pole si ponecháva poslednú hodnotu",
+    "refLoop": "Cyklický odkaz; pole si ponecháva poslednú hodnotu",
     "shapes": {
       "triangle": "Trojuholník",
       "trapezium": "Lichobežník",

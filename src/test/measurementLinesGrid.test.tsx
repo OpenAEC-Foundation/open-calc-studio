@@ -675,3 +675,191 @@ describe('standaardvormen (#132)', () => {
     expect(post().quantity).toBe(6);
   });
 });
+
+describe('verwijzingen (#45)', () => {
+  /** Een tweede post (stucwerk, 20 m²) en twee meetregels onder p. */
+  async function setup() {
+    await act(async () => {
+      useAppStore.setState({
+        items: [
+          ...s().items.map((i) => (i.id === 'p' ? { ...i, nr: '01.01' } : i)),
+          mkItem({ id: 'q', parentId: 'h1', depth: 1, rowType: 'begrotingspost', description: 'Stucwerk', unit: 'm²', quantity: 20, nr: '01.02', sortOrder: 1 }),
+        ],
+      } as never);
+      s().setMeasurementLines('p', [
+        newMeasurementLine({ id: 'l1', description: 'Norte', count: 1, length: 10, height: 3 }),
+        newMeasurementLine({ id: 'l2', description: 'Sur', count: 1, height: 3 }),
+      ]);
+    });
+  }
+
+  it('een getypte verwijzing naar een vak rekent mee, ook als de bron daarna verandert', async () => {
+    await setup();
+    await type(cell('l2', 'length'), '=[R1.L]*2');
+    expect(post().measurementLines![1].formulas).toEqual({ length: '={r:l1:length}*2' });
+    expect(post().measurementLines![1].length).toBe(20);
+    expect(post().quantity).toBe(30 + 60);
+    await type(cell('l1', 'length'), '5');
+    expect(post().measurementLines![1].length).toBe(10);
+    expect(post().quantity).toBe(15 + 30);
+    // Tijdens bewerken staat de verwijzing er weer zoals getypt; in de tooltip in woorden.
+    expect(cell('l2', 'length').title).toContain('[R1.L]: line 1, Length (Norte)');
+    expect(cell('l2', 'length').classList.contains('measurement-ref')).toBe(true);
+  });
+
+  it('een verwijzing naar een andere post volgt zijn hoeveelheid', async () => {
+    await setup();
+    await type(cell('l2', 'count'), '=[01.02]');
+    expect(post().measurementLines![1].count).toBe(20);
+    await act(async () => { s().updateItem('q', 'quantity', 25); });
+    expect(post().measurementLines![1].count).toBe(25);
+  });
+
+  it('een onbekende verwijzing of een kring verandert niets en zegt waarom', async () => {
+    await setup();
+    await type(cell('l2', 'length'), '=[R7.L]');
+    expect(post().measurementLines![1].formulas).toBeUndefined();
+    expect(block()!.querySelector('.measurement-notice')!.textContent).toContain('[R7.L]');
+    await type(cell('l1', 'width'), '=[R1.L]');
+    await type(cell('l1', 'length'), '=[R1.W]');
+    expect(post().measurementLines![0].formulas).toEqual({ width: '={r:l1:length}' });
+    expect(block()!.querySelector('.measurement-notice')!.textContent).toMatch(/circular/i);
+  });
+
+  it('klikken op een vak tijdens een formule zet de verwijzing erin; na een getal is het een gewone klik', async () => {
+    await setup();
+    const el = cell('l2', 'length');
+    await act(async () => { el.focus(); });
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!;
+    await act(async () => { setter.call(el, '='); el.setSelectionRange(1, 1); el.dispatchEvent(new Event('input', { bubbles: true })); });
+    const down = new MouseEvent('mousedown', { bubbles: true, cancelable: true, button: 0 });
+    await act(async () => { cell('l1', 'length').dispatchEvent(down); });
+    expect(down.defaultPrevented).toBe(true);
+    expect(el.value).toBe('=[R1.L]');
+    // De cursor staat na de verwijzing (een frame later), en het vak houdt de focus.
+    await act(async () => { await new Promise((r) => requestAnimationFrame(() => r(null))); });
+    expect(el.selectionStart).toBe(7);
+    expect(document.activeElement).toBe(el);
+    // De aangewezen cel is omlijnd.
+    expect(cell('l1', 'length').classList.contains('measurement-pointed')).toBe(true);
+    // Een rij van een andere post in het grid: zijn hoeveelheid.
+    await act(async () => { setter.call(el, '=[R1.L]*'); el.setSelectionRange(8, 8); el.dispatchEvent(new Event('input', { bubbles: true })); });
+    // Op een cel van die rij, met de klik erna: het grid ziet hem niet (geen actieve cel, geen bewerken).
+    const activeBefore = s().activeItemId;
+    const rowCell = node.querySelector<HTMLElement>('[data-grid-item-id="q"] > div[style*="cursor: default"]')!;
+    await act(async () => {
+      rowCell.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, button: 0 }));
+      rowCell.dispatchEvent(new MouseEvent('mouseup', { bubbles: true, cancelable: true, button: 0 }));
+      rowCell.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
+    });
+    expect(el.value).toBe('=[R1.L]*[01.02]');
+    expect(s().activeItemId).toBe(activeBefore);
+    expect(s().isEditing).toBe(false);
+    await act(async () => { await new Promise((r) => requestAnimationFrame(() => r(null))); });
+    // Na getypte tekst zonder rekenteken aan het eind: een gewone klik.
+    await act(async () => { setter.call(el, '=[R1.L]*[01.02]+1'); el.setSelectionRange(17, 17); el.dispatchEvent(new Event('input', { bubbles: true })); });
+    const plain = new MouseEvent('mousedown', { bubbles: true, cancelable: true, button: 0 });
+    await act(async () => { cell('l1', 'height').dispatchEvent(plain); });
+    expect(plain.defaultPrevented).toBe(false);
+    await act(async () => { el.blur(); });
+    expect(post().measurementLines![1].length).toBe(201);
+  });
+
+  it('meteen nog een vak aanklikken vervangt de verwijzing (lengte bedoeld als breedte), zoals in Excel', async () => {
+    await setup();
+    const el = cell('l2', 'length');
+    await act(async () => { el.focus(); });
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!;
+    await act(async () => { setter.call(el, '='); el.setSelectionRange(1, 1); el.dispatchEvent(new Event('input', { bubbles: true })); });
+    const click = async (target: HTMLElement) => {
+      await act(async () => { target.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, button: 0 })); });
+      await act(async () => { await new Promise((r) => requestAnimationFrame(() => r(null))); });
+    };
+    await click(cell('l1', 'length'));
+    expect(el.value).toBe('=[R1.L]');
+    await click(cell('l1', 'height'));
+    expect(el.value).toBe('=[R1.H]');
+    expect(el.selectionStart).toBe(7);
+    // Na typen is het weer gewoon: na een rekenteken komt er een bij, anders vastleggen.
+    await act(async () => { setter.call(el, '=[R1.H]*'); el.setSelectionRange(8, 8); el.dispatchEvent(new Event('input', { bubbles: true })); });
+    await click(cell('l1', 'length'));
+    expect(el.value).toBe('=[R1.H]*[R1.L]');
+    await act(async () => { el.blur(); });
+    expect(post().measurementLines![1].length).toBe(30);
+  });
+
+  it('bron weg: het vak houdt zijn waarde en wordt oranje', async () => {
+    await setup();
+    await type(cell('l2', 'count'), '=[01.02]');
+    await act(async () => { s().deleteItem('q'); });
+    expect(post().measurementLines![1].count).toBe(20);
+    expect(cell('l2', 'count').classList.contains('measurement-ref-problem')).toBe(true);
+  });
+  /** Een vak bewerken met een tekst en de cursor aan het eind, zonder vast te leggen. */
+  async function draft(el: HTMLInputElement, text: string) {
+    await act(async () => { el.focus(); });
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!;
+    await act(async () => { setter.call(el, text); el.setSelectionRange(text.length, text.length); el.dispatchEvent(new Event('input', { bubbles: true })); });
+  }
+  const mouse = (type: string) => new MouseEvent(type, { bubbles: true, cancelable: true, button: 0 });
+
+  it('een dubbelklik op een andere post tijdens een formule laat het grid niet bewerken', async () => {
+    await setup();
+    const el = cell('l2', 'length');
+    await draft(el, '=');
+    const rowCell = node.querySelector<HTMLElement>('[data-grid-item-id="q"] > div[style*="cursor: default"]')!;
+    await act(async () => {
+      for (const type of ['mousedown', 'mouseup', 'click', 'mousedown', 'mouseup', 'click', 'dblclick']) rowCell.dispatchEvent(mouse(type));
+    });
+    expect(el.value).toBe('=[01.02]');
+    expect(s().isEditing).toBe(false);
+    expect(document.activeElement).toBe(el);
+  });
+
+  it('Enter op een foute verwijzing: in het vak blijven met de tekst, melding blijft, geen nieuwe regel', async () => {
+    await setup();
+    const el = cell('l2', 'length');
+    await draft(el, '=[R9.L]');
+    await act(async () => { el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); });
+    await act(async () => { await new Promise((r) => requestAnimationFrame(() => r(null))); });
+    expect(post().measurementLines).toHaveLength(2);
+    expect(block()!.querySelector('.measurement-notice')!.textContent).toContain('[R9.L]');
+    expect(document.activeElement).toBe(cell('l2', 'length'));
+    expect(cell('l2', 'length').value).toBe('=[R9.L]');
+  });
+
+  it('een formule die niet te lezen is (open haak) geeft een melding', async () => {
+    await setup();
+    await type(cell('l2', 'length'), '=[R1.L');
+    expect(post().measurementLines![1].formulas).toBeUndefined();
+    expect(block()!.querySelector('.measurement-notice')).not.toBeNull();
+  });
+
+  it('Ctrl+Z na een aangeklikte verwijzing haalt alleen die verwijzing weg, niet een eerdere wijziging', async () => {
+    await setup();
+    const undo = vi.spyOn(s(), 'undo');
+    const el = cell('l2', 'length');
+    await draft(el, '=2*');
+    await act(async () => { cell('l1', 'length').dispatchEvent(mouse('mousedown')); });
+    expect(el.value).toBe('=2*[R1.L]');
+    await act(async () => { el.dispatchEvent(new KeyboardEvent('keydown', { key: 'z', ctrlKey: true, bubbles: true, cancelable: true })); });
+    expect(el.value).toBe('=2*');
+    expect(undo).not.toHaveBeenCalled();
+    expect(document.activeElement).toBe(el);
+  });
+
+  it('een post met een dubbel nummer is niet aan te klikken (de formule kan hem niet terugvinden)', async () => {
+    await setup();
+    await act(async () => {
+      useAppStore.setState({
+        items: [...s().items, mkItem({ id: 'q2', parentId: 'h1', depth: 1, rowType: 'begrotingspost', description: 'Kopie', unit: 'm²', quantity: 5, nr: '01.02', sortOrder: 2 })],
+      } as never);
+    });
+    const el = cell('l2', 'length');
+    await draft(el, '=');
+    const down = mouse('mousedown');
+    const rowCell = node.querySelector<HTMLElement>('[data-grid-item-id="q"] > div[style*="cursor: default"]')!;
+    await act(async () => { rowCell.dispatchEvent(down); });
+    expect(down.defaultPrevented).toBe(false);
+  });
+});

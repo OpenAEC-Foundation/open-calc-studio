@@ -74,6 +74,7 @@ export const GridRow: React.FC<Props> = React.memo(
       <div
         className={className}
         data-row-index={rowIndex}
+        data-grid-item-id={item.id}
         style={{ height: rowHeight, position: 'relative', width: rowWidth, minWidth: rowWidth }}
       >
         {canDrag && onPointerDownRow && (

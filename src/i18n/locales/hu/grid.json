@@ -278,6 +278,21 @@
     "standardWrongUnit": "{{count}} méret {{unit}} eredményt ad; ez a tétel {{postUnit}} egységben van",
     "fieldUnused": "Nem számít ennél: {{shape}}",
     "diameter": "Átmérő",
+    "refCodes": {
+      "line": "R",
+      "count": "C",
+      "length": "L",
+      "width": "W",
+      "height": "H"
+    },
+    "refHint": "Írjon = jelet, és kattintson ennek a tételnek egy mezőjére vagy egy másik tételre a hivatkozáshoz",
+    "refLineHint": "{{ref}}: {{line}}. sor, {{field}}",
+    "refUnknown": "{{ref}} nem létezik; a mező nem változott",
+    "refSelf": "Egy mező nem hivatkozhat önmagára vagy a saját tételére",
+    "refInvalid": "Ez a képlet nem olvasható; a mező nem változott",
+    "refCycle": "Ez körkörös hivatkozást okozna; a mező nem változott",
+    "refMissing": "A hivatkozás forrása már nem létezik; a mező megtartja utolsó értékét",
+    "refLoop": "Körkörös hivatkozás; a mező megtartja utolsó értékét",
     "shapes": {
       "triangle": "Háromszög",
       "trapezium": "Trapéz",

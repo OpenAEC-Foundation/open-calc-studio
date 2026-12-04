@@ -278,6 +278,21 @@
     "standardWrongUnit": "{{count}} mittaa antaa {{unit}}; tämä nimike on yksikössä {{postUnit}}",
     "fieldUnused": "Ei käytetä muodossa {{shape}}",
     "diameter": "Halkaisija",
+    "refCodes": {
+      "line": "R",
+      "count": "C",
+      "length": "L",
+      "width": "W",
+      "height": "H"
+    },
+    "refHint": "Kirjoita = ja napsauta tämän nimikkeen kenttää tai toista nimikettä viitataksesi siihen",
+    "refLineHint": "{{ref}}: rivi {{line}}, {{field}}",
+    "refUnknown": "{{ref}} ei ole olemassa; kenttää ei muutettu",
+    "refSelf": "Kenttä ei voi viitata itseensä eikä omaan nimikkeeseensä",
+    "refInvalid": "Tätä kaavaa ei voi lukea; kenttää ei muutettu",
+    "refCycle": "Tästä tulisi kehäviittaus; kenttää ei muutettu",
+    "refMissing": "Tämän viittauksen lähdettä ei enää ole; kenttä säilyttää viimeisen arvonsa",
+    "refLoop": "Kehäviittaus; kenttä säilyttää viimeisen arvonsa",
     "shapes": {
       "triangle": "Kolmio",
       "trapezium": "Puolisuunnikas",

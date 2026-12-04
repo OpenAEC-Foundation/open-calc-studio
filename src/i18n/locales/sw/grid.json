@@ -278,6 +278,21 @@
     "standardWrongUnit": "Vipimo {{count}} vinatoa {{unit}}; kipengee hiki kiko katika {{postUnit}}",
     "fieldUnused": "Haihesabiwi kwa {{shape}}",
     "diameter": "Kipenyo",
+    "refCodes": {
+      "line": "R",
+      "count": "C",
+      "length": "L",
+      "width": "W",
+      "height": "H"
+    },
+    "refHint": "Andika = kisha bofya sehemu ya kipengee hiki au kipengee kingine ili kukirejelea",
+    "refLineHint": "{{ref}}: mstari {{line}}, {{field}}",
+    "refUnknown": "{{ref}} haipo; sehemu haijabadilishwa",
+    "refSelf": "Sehemu haiwezi kujirejelea yenyewe wala kipengee chake",
+    "refInvalid": "Fomula hii haisomeki; sehemu haijabadilishwa",
+    "refCycle": "Hii ingeunda marejeleo ya mzunguko; sehemu haijabadilishwa",
+    "refMissing": "Chanzo cha marejeleo haya hakipo tena; sehemu inabaki na thamani yake ya mwisho",
+    "refLoop": "Marejeleo ya mzunguko; sehemu inabaki na thamani yake ya mwisho",
     "shapes": {
       "triangle": "Pembetatu",
       "trapezium": "Trapeza",

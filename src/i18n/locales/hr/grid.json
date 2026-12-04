@@ -278,6 +278,21 @@
     "standardWrongUnit": "{{count}} mjere daju {{unit}}; ova stavka je u {{postUnit}}",
     "fieldUnused": "Ne računa se za: {{shape}}",
     "diameter": "Promjer",
+    "refCodes": {
+      "line": "R",
+      "count": "C",
+      "length": "L",
+      "width": "W",
+      "height": "H"
+    },
+    "refHint": "Upišite = i kliknite polje ove stavke ili drugu stavku da biste se na nju pozvali",
+    "refLineHint": "{{ref}}: redak {{line}}, {{field}}",
+    "refUnknown": "{{ref}} ne postoji; polje nije promijenjeno",
+    "refSelf": "Polje se ne može pozivati na sebe ni na vlastitu stavku",
+    "refInvalid": "Ova se formula ne može pročitati; polje nije promijenjeno",
+    "refCycle": "To bi stvorilo kružnu referencu; polje nije promijenjeno",
+    "refMissing": "Izvor ove reference više ne postoji; polje zadržava posljednju vrijednost",
+    "refLoop": "Kružna referenca; polje zadržava posljednju vrijednost",
     "shapes": {
       "triangle": "Trokut",
       "trapezium": "Trapez",

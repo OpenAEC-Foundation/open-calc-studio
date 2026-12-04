@@ -278,6 +278,21 @@
     "standardWrongUnit": "{{count}} mått ger {{unit}}; denna post är i {{postUnit}}",
     "fieldUnused": "Räknas inte för {{shape}}",
     "diameter": "Diameter",
+    "refCodes": {
+      "line": "R",
+      "count": "A",
+      "length": "L",
+      "width": "B",
+      "height": "H"
+    },
+    "refHint": "Skriv = och klicka på ett fält i denna post eller på en annan post för att hänvisa till det",
+    "refLineHint": "{{ref}}: rad {{line}}, {{field}}",
+    "refUnknown": "{{ref}} finns inte; fältet har inte ändrats",
+    "refSelf": "Ett fält kan inte hänvisa till sig självt eller till sin egen post",
+    "refInvalid": "Den här formeln kan inte läsas; fältet har inte ändrats",
+    "refCycle": "Det skulle ge en cirkelreferens; fältet har inte ändrats",
+    "refMissing": "Källan till denna hänvisning finns inte längre; fältet behåller sitt senaste värde",
+    "refLoop": "Cirkelreferens; fältet behåller sitt senaste värde",
     "shapes": {
       "triangle": "Triangel",
       "trapezium": "Parallelltrapets",
