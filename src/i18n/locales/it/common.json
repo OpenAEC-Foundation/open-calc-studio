@@ -462,7 +462,6 @@
     "periodUpTo": "fino al {{date}}",
     "periodFromOnly": "dal {{date}}",
     "toLatestTerm": "Vai all'ultimo stato",
-    "viewEntry": "Compila uno stato",
     "viewAllTerms": "Tutti gli stati",
     "doneToDate": "Totale eseguito",
     "remaining": "Da eseguire",
@@ -477,6 +476,7 @@
     "expandAll": "Espandi tutto",
     "tableBasis": "Gli importi per voce sono il valore dei lavori ai prezzi di preventivo, senza maggiorazioni. Le cifre basate sull'importo contrattuale sono ricavate da questi. Non è quanto è stato speso.",
     "noMatches": "Nessuna voce per questa scelta.",
+    "termDetails": "Nome e periodo",
     "noPosts": "Questo preventivo non ha ancora voci."
   },
   "reportLogo": {

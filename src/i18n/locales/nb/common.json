@@ -462,7 +462,6 @@
     "periodUpTo": "t.o.m. {{date}}",
     "periodFromOnly": "fra {{date}}",
     "toLatestTerm": "Gå til siste avdrag",
-    "viewEntry": "Fyll ut et avdrag",
     "viewAllTerms": "Alle avdrag",
     "doneToDate": "Ferdig totalt",
     "remaining": "Gjenstår",
@@ -477,6 +476,7 @@
     "expandAll": "Utvid alle",
     "tableBasis": "Beløp per post er verdien av arbeidet til kalkylens priser, uten påslag. Tallene basert på kontraktssummen er regnet om fra dem. Det er ikke det som er brukt.",
     "noMatches": "Ingen poster for dette valget.",
+    "termDetails": "Navn og periode",
     "noPosts": "Denne kalkylen har ingen poster ennå."
   },
   "reportLogo": {

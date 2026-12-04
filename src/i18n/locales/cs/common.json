@@ -464,7 +464,6 @@
     "periodUpTo": "do {{date}}",
     "periodFromOnly": "od {{date}}",
     "toLatestTerm": "Na poslední fakturaci",
-    "viewEntry": "Vyplnit fakturaci",
     "viewAllTerms": "Všechny fakturace",
     "doneToDate": "Celkem hotovo",
     "remaining": "Zbývá provést",
@@ -479,6 +478,7 @@
     "expandAll": "Rozbalit vše",
     "tableBasis": "Částky u položek jsou hodnota prací v cenách rozpočtu, bez přirážek. Údaje vztažené k ceně díla jsou z nich přepočteny. Nejde o skutečně vynaložené náklady.",
     "noMatches": "Této volbě neodpovídají žádné položky.",
+    "termDetails": "Název a období",
     "noPosts": "Tento rozpočet zatím nemá žádné položky."
   },
   "reportLogo": {

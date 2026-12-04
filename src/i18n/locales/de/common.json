@@ -462,7 +462,6 @@
     "periodUpTo": "bis {{date}}",
     "periodFromOnly": "ab {{date}}",
     "toLatestTerm": "Zum letzten Abschlag",
-    "viewEntry": "Abschlag ausfüllen",
     "viewAllTerms": "Alle Abschläge",
     "doneToDate": "Insgesamt fertig",
     "remaining": "Noch offen",
@@ -477,6 +476,7 @@
     "expandAll": "Alle ausklappen",
     "tableBasis": "Die Beträge je Position sind der Wert der Leistung zu Kalkulationspreisen, ohne Zuschläge. Die Zahlen auf Basis der Angebotssumme sind daraus umgerechnet. Es sind nicht die tatsächlichen Ausgaben.",
     "noMatches": "Keine Positionen für diese Auswahl.",
+    "termDetails": "Name und Zeitraum",
     "noPosts": "Diese Kalkulation hat noch keine Positionen."
   },
   "reportLogo": {

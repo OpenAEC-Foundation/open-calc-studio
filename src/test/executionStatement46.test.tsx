@@ -331,12 +331,18 @@ describe('execution view', () => {
       else el.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
     });
   }
-  async function pickTerm(index: number) {
-    const select = node.querySelector('select')!;
+  const picker = () => node.querySelector<HTMLSelectElement>('select.exec-term-select')!;
+  async function pick(value: string) {
     await act(async () => {
-      select.value = execution().terms[index].id;
-      select.dispatchEvent(new Event('change', { bubbles: true }));
+      picker().value = value;
+      picker().dispatchEvent(new Event('change', { bubbles: true }));
     });
+  }
+  const pickTerm = (index: number) => pick(execution().terms[index].id);
+  /** The panel with the name and the period of the term; a new term opens it. */
+  const details = () => node.querySelector('.exec-popover');
+  async function openDetails() {
+    if (!details()) await act(async () => button('Naam en periode').click());
   }
 
   beforeEach(async () => {
@@ -360,10 +366,13 @@ describe('execution view', () => {
     expect(modified()).toBe(true);
     expect(bodyRows()).toHaveLength(3);
     // The picker says which term and up to when.
-    expect(node.querySelector('select')!.textContent).toMatch(/^Termijn 1 · t\/m .*\d{4}$/);
+    expect(picker().options[0].textContent).toMatch(/^Termijn 1 · t\/m .*\d{4}$/);
     expect(node.querySelector('select')!.getAttribute('aria-label')).toBe('Termijn');
-    // Name and period stay out of the way until asked for.
+    // Name and period come with a new term, and are out of the way once you close them.
+    expect(node.querySelectorAll('input[type="date"]')).toHaveLength(2);
+    await act(async () => button('Sluiten').click());
     expect(node.querySelector('input[type="date"]')).toBeNull();
+    expect(node.querySelectorAll('.exec-toolbar')).toHaveLength(1);
   });
 
   it('a percentage complete is stored as a quantity; the totals are in direct costs and at contract level', async () => {
@@ -597,7 +606,6 @@ describe('execution view', () => {
 
   it('deleting a term asks first; the other terms keep their number', async () => {
     await act(async () => button('Nieuwe termijn').click());
-    await act(async () => button('Bewerken').click());
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
     await act(async () => button('Termijn verwijderen').click());
     expect(confirm).toHaveBeenCalledWith('Termijn 1 verwijderen? De hoeveelheden van deze termijn gaan verloren.');
@@ -608,30 +616,56 @@ describe('execution view', () => {
     await pickTerm(1);
     await act(async () => button('Termijn verwijderen').click());
     expect(confirm).toHaveBeenLastCalledWith('Termijn 2 verwijderen? De hoeveelheden van deze termijn gaan verloren.');
-    expect([...node.querySelectorAll('select.exec-term-select option')].map(option => option.textContent!.slice(0, 9))).toEqual(['Termijn 1', 'Termijn 3']);
+    expect([...picker().options].map(option => option.textContent!.slice(0, 9))).toEqual(['Termijn 1', 'Termijn 3', 'Alle term']);
+    // The panel goes with the term it was about, so a second click cannot delete the next one.
+    expect(details()).toBeNull();
     await act(async () => button('Nieuwe termijn').click());
     expect(execution().terms.map(term => term.number)).toEqual([1, 3, 4]);
     // The last term gone leaves no data behind.
-    for (let left = 3; left > 0; left--) await act(async () => button('Termijn verwijderen').click());
+    for (let left = 3; left > 0; left--) {
+      await openDetails();
+      await act(async () => button('Termijn verwijderen').click());
+    }
     expect(s().schedule.execution).toBeUndefined();
   });
 
   it('the name of a term is stored when you leave the field', async () => {
+    const name = () => node.querySelector<HTMLInputElement>('.exec-popover input:not([type="date"])')!;
+    const typeOnly = (value: string) => act(async () => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(name(), value);
+      name().dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    // A new term starts with its name and period: the panel is open, the cursor in the name.
     await act(async () => button('Nieuwe termijn').click());
-    expect(button('Bewerken').getAttribute('aria-pressed')).toBe('false');
-    await act(async () => button('Bewerken').click());
-    expect(button('Bewerken').getAttribute('aria-pressed')).toBe('true');
-    const name = node.querySelector<HTMLInputElement>('.exec-toolbar-description input')!;
-    expect(name.closest('label')!.querySelector('span')!.textContent).toBe('Naam termijn');
-    await type(name, 'ruwbouw gereed');
+    expect(button('Naam en periode').getAttribute('aria-expanded')).toBe('true');
+    expect(details()!.getAttribute('aria-label')).toBe('Termijn 1 · Naam en periode');
+    expect(document.activeElement).toBe(name());
+    expect(name().closest('label')!.querySelector('span')!.textContent).toBe('Naam termijn');
+    await type(name(), 'ruwbouw gereed');
     expect(execution().terms[0].description).toBe('ruwbouw gereed');
-    expect(node.querySelector('select')!.textContent).toMatch(/^Termijn 1 · t\/m .* · ruwbouw gereed$/);
+    expect(picker().options[0].textContent).toMatch(/^Termijn 1 · t\/m .* · ruwbouw gereed$/);
+    // A click next to the panel closes it and keeps what you were typing.
+    await typeOnly('ruwbouw');
+    await act(async () => { document.body.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })); });
+    expect(details()).toBeNull();
+    expect(button('Naam en periode').getAttribute('aria-expanded')).toBe('false');
+    expect(execution().terms[0].description).toBe('ruwbouw');
+    // So does Escape; the button has the focus again.
+    await openDetails();
+    expect(document.activeElement).toBe(name());
+    await typeOnly('fundering');
+    await act(async () => { name().dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })); });
+    expect(details()).toBeNull();
+    expect(execution().terms[0].description).toBe('fundering');
+    expect(document.activeElement).toBe(button('Naam en periode'));
+    await openDetails();
+    await act(async () => button('Sluiten').click());
+    expect(details()).toBeNull();
   });
 
   it('a term has a period; the next term starts the day after', async () => {
     const dates = () => [...node.querySelectorAll<HTMLInputElement>('input[type="date"]')];
     await act(async () => button('Nieuwe termijn').click());
-    await act(async () => button('Bewerken').click());
     expect(dates().map(el => el.closest('label')!.querySelector('span')!.textContent)).toEqual(['Periode van', 'Periode t/m']);
     expect(dates()[0].value).toBe('');
     await type(dates()[0], '2026-10-01');
@@ -639,7 +673,7 @@ describe('execution view', () => {
     expect(execution().terms[0]).toMatchObject({ periodStart: '2026-10-01', periodEnd: '2026-10-31' });
     expect(dates()[0].getAttribute('aria-invalid')).toBeNull();
     // The picker names the period, so you see which month a term is.
-    expect(node.querySelector('select')!.textContent).toMatch(/^Termijn 1 · 1 okt\.? 2026 – 31 okt\.? 2026$/);
+    expect(picker().options[0].textContent).toMatch(/^Termijn 1 · 1 okt\.? 2026 – 31 okt\.? 2026$/);
     await act(async () => button('Nieuwe termijn').click());
     expect(execution().terms[1].periodStart).toBe('2026-11-01');
     expect(dates()[0].value).toBe('2026-11-01');
@@ -656,7 +690,7 @@ describe('execution view', () => {
     expect(node.querySelector('.exec-warnings')).toBeNull();
     // A period that is wrong brings its fields on screen when you come to that term.
     await type(dates()[0], '2026-10-31');
-    await act(async () => button('Bewerken').click());
+    await act(async () => button('Naam en periode').click());
     expect(dates()).toHaveLength(0);
     await pickTerm(0);
     expect(dates()).toHaveLength(0);
@@ -680,7 +714,7 @@ describe('execution view', () => {
     await type(dates()[1], '');
     expect(execution().terms[1].periodEnd).toBeUndefined();
     expect(dates()[0].getAttribute('aria-invalid')).toBeNull();
-    expect(node.querySelector('select.exec-term-select option:last-child')!.textContent).toMatch(/^Termijn 2 · vanaf 1 nov\.? 2026$/);
+    expect(picker().options[1].textContent).toMatch(/^Termijn 2 · vanaf 1 nov\.? 2026$/);
   });
 
   it('shows only the posts you ask for, with their number; a post you fill in stays on screen', async () => {
@@ -717,9 +751,13 @@ describe('execution view', () => {
     await act(async () => toggle().click());
     expect(bodyRows()).toHaveLength(1);
     expect(toggle().getAttribute('aria-expanded')).toBe('false');
-    await act(async () => button('Alles uitklappen').click());
+    // The chevron in the header does all chapters at once.
+    const all = () => node.querySelector<HTMLButtonElement>('thead .grid-collapse-btn')!;
+    expect(all().getAttribute('aria-label')).toBe('Alles uitklappen');
+    await act(async () => all().click());
     expect(bodyRows()).toHaveLength(3);
-    await act(async () => button('Alles inklappen').click());
+    expect(all().getAttribute('aria-label')).toBe('Alles inklappen');
+    await act(async () => all().click());
     expect(bodyRows()).toHaveLength(1);
   });
 
@@ -728,10 +766,12 @@ describe('execution view', () => {
     await type(fields('share')[0], '40');
     await act(async () => button('Nieuwe termijn').click());
     await type(fields('toDate')[0], '65');
-    expect(button('Termijn invullen').getAttribute('aria-pressed')).toBe('true');
-    await act(async () => button('Alle termijnen').click());
-    expect(button('Alle termijnen').getAttribute('aria-pressed')).toBe('true');
+    // The last choice of the term picker.
+    expect([...picker().options].map(option => option.textContent!.slice(0, 9))).toEqual(['Termijn 1', 'Termijn 2', 'Alle term']);
+    await pick(picker().options[2].value);
+    expect(picker().selectedOptions[0].textContent).toBe('Alle termijnen');
     expect(node.querySelector('table.exec-terms')).not.toBeNull();
+    expect(node.querySelector('thead .grid-collapse-btn')).not.toBeNull();
     expect(node.querySelectorAll('input')).toHaveLength(0);
     const links = () => [...node.querySelectorAll<HTMLButtonElement>('thead .exec-term-link')];
     expect(links().map(link => link.textContent)).toEqual(['Termijn 1', 'Termijn 2']);

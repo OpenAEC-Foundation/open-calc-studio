@@ -462,7 +462,6 @@
     "periodUpTo": "hingga {{date}}",
     "periodFromOnly": "dari {{date}}",
     "toLatestTerm": "Ke bayaran terkini",
-    "viewEntry": "Isi bayaran",
     "viewAllTerms": "Semua bayaran",
     "doneToDate": "Jumlah siap",
     "remaining": "Baki kerja",
@@ -477,6 +476,7 @@
     "expandAll": "Kembangkan semua",
     "tableBasis": "Amaun bagi setiap item ialah nilai kerja pada harga anggaran, tanpa tambahan. Angka berdasarkan jumlah kontrak dikira daripadanya. Ini bukan jumlah yang telah dibelanjakan.",
     "noMatches": "Tiada item untuk pilihan ini.",
+    "termDetails": "Nama dan tempoh",
     "noPosts": "Anggaran ini belum mempunyai item."
   },
   "reportLogo": {

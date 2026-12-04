@@ -462,7 +462,6 @@
     "periodUpTo": "até {{date}}",
     "periodFromOnly": "a partir de {{date}}",
     "toLatestTerm": "Ir para o último auto",
-    "viewEntry": "Preencher um auto",
     "viewAllTerms": "Todos os autos",
     "doneToDate": "Total executado",
     "remaining": "Por executar",
@@ -477,6 +476,7 @@
     "expandAll": "Expandir tudo",
     "tableBasis": "Os valores por artigo são o valor dos trabalhos a preços de orçamento, sem majorações. Os números com base no valor da empreitada são calculados a partir deles. Não é o que foi gasto.",
     "noMatches": "Não há artigos para esta escolha.",
+    "termDetails": "Nome e período",
     "noPosts": "Este orçamento ainda não tem artigos."
   },
   "reportLogo": {

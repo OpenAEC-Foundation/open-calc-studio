@@ -462,7 +462,6 @@
     "periodUpTo": "{{date}} tarihine kadar",
     "periodFromOnly": "{{date}} tarihinden itibaren",
     "toLatestTerm": "Son hakedişe git",
-    "viewEntry": "Hakediş doldur",
     "viewAllTerms": "Tüm hakedişler",
     "doneToDate": "Toplam tamamlanan",
     "remaining": "Kalan iş",
@@ -477,6 +476,7 @@
     "expandAll": "Tümünü genişlet",
     "tableBasis": "Kalem tutarları, işin keşif fiyatlarıyla değeridir; yüzdeli giderler dahil değildir. Sözleşme bedeline dayalı rakamlar bunlardan hesaplanır. Harcanan tutar değildir.",
     "noMatches": "Bu seçime uyan kalem yok.",
+    "termDetails": "Ad ve dönem",
     "noPosts": "Bu keşifte henüz kalem yok."
   },
   "reportLogo": {

@@ -462,7 +462,6 @@
     "periodUpTo": "s.d. {{date}}",
     "periodFromOnly": "mulai {{date}}",
     "toLatestTerm": "Ke termin terakhir",
-    "viewEntry": "Isi termin",
     "viewAllTerms": "Semua termin",
     "doneToDate": "Total selesai",
     "remaining": "Sisa pekerjaan",
@@ -477,6 +476,7 @@
     "expandAll": "Bentangkan semua",
     "tableBasis": "Jumlah per item adalah nilai pekerjaan dengan harga estimasi, tanpa biaya tambahan. Angka yang berdasarkan nilai kontrak dihitung dari jumlah itu. Ini bukan uang yang sudah dikeluarkan.",
     "noMatches": "Tidak ada item untuk pilihan ini.",
+    "termDetails": "Nama dan periode",
     "noPosts": "Estimasi ini belum memiliki item."
   },
   "reportLogo": {

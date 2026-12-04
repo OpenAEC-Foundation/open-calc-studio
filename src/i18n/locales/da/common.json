@@ -462,7 +462,6 @@
     "periodUpTo": "t.o.m. {{date}}",
     "periodFromOnly": "fra {{date}}",
     "toLatestTerm": "Gå til seneste rate",
-    "viewEntry": "Udfyld en rate",
     "viewAllTerms": "Alle rater",
     "doneToDate": "Færdigt i alt",
     "remaining": "Resterende",
@@ -477,6 +476,7 @@
     "expandAll": "Udvid alle",
     "tableBasis": "Beløb pr. post er værdien af arbejdet til overslagets priser, uden tillæg. Tallene baseret på entreprisesummen er omregnet derfra. Det er ikke det, der er brugt.",
     "noMatches": "Ingen poster for dette valg.",
+    "termDetails": "Navn og periode",
     "noPosts": "Dette overslag har endnu ingen poster."
   },
   "reportLogo": {

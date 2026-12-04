@@ -462,7 +462,6 @@
     "periodUpTo": "fins al {{date}}",
     "periodFromOnly": "des del {{date}}",
     "toLatestTerm": "Ves a l'última certificació",
-    "viewEntry": "Omple una certificació",
     "viewAllTerms": "Totes les certificacions",
     "doneToDate": "Total executat",
     "remaining": "Pendent d'executar",
@@ -477,6 +476,7 @@
     "expandAll": "Desplega-ho tot",
     "tableBasis": "Els imports per partida són el valor de l'obra a preus de pressupost, sense recàrrecs. Les xifres basades en el pressupost de contracta es calculen a partir d'aquests imports. No és el que s'ha gastat.",
     "noMatches": "No hi ha partides per a aquesta tria.",
+    "termDetails": "Nom i període",
     "noPosts": "Aquest pressupost encara no té partides."
   },
   "reportLogo": {

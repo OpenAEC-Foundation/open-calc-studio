@@ -462,7 +462,6 @@
     "periodUpTo": "{{date}} まで",
     "periodFromOnly": "{{date}} から",
     "toLatestTerm": "最新の出来高へ",
-    "viewEntry": "出来高を入力",
     "viewAllTerms": "すべての出来高",
     "doneToDate": "累計出来高",
     "remaining": "残工事",
@@ -477,6 +476,7 @@
     "expandAll": "すべて展開",
     "tableBasis": "項目ごとの金額は、見積単価による出来高の金額で、諸経費は含みません。請負金額にもとづく数値は、そこから換算したものです。実際にかかった費用ではありません。",
     "noMatches": "この条件に当てはまる項目はありません。",
+    "termDetails": "名前と期間",
     "noPosts": "この見積にはまだ項目がありません。"
   },
   "reportLogo": {

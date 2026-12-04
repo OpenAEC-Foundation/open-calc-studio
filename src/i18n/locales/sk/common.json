@@ -464,7 +464,6 @@
     "periodUpTo": "do {{date}}",
     "periodFromOnly": "od {{date}}",
     "toLatestTerm": "Na poslednú fakturáciu",
-    "viewEntry": "Vyplniť fakturáciu",
     "viewAllTerms": "Všetky fakturácie",
     "doneToDate": "Hotovo spolu",
     "remaining": "Zostáva vykonať",
@@ -479,6 +478,7 @@
     "expandAll": "Rozbaliť všetko",
     "tableBasis": "Sumy pri položkách sú hodnota prác v cenách rozpočtu, bez prirážok. Údaje vztiahnuté na cenu diela sú z nich prepočítané. Nejde o skutočne vynaložené náklady.",
     "noMatches": "Tejto voľbe nezodpovedajú žiadne položky.",
+    "termDetails": "Názov a obdobie",
     "noPosts": "Tento rozpočet zatiaľ nemá žiadne položky."
   },
   "reportLogo": {
