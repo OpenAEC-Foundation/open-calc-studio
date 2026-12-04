@@ -6,12 +6,16 @@ import { IFCX_MEASUREMENT_SCHEMAS, exportMeasurementLines } from '@/services/mea
 /**
  * IfcX JSON generator — IFC5-development (IfcX alpha) format
  *
- * Produces a hierarchical tree structure with:
- * - `path` based references instead of UUID refs
- * - `inherits` instead of `type`
+ * Produces the flat IFC5 node list that IFC5 readers (buildingSMART, ifc-lite) compose (#136):
+ * - every object is its own node in `data`, with a `path` id without `/`
+ *   (a `/` would make IFC5 readers treat it as a reference into another node)
+ * - `children` maps a readable name to the child's path
+ * - the IFC type sits in `bsi::ifc::class` ({ code, uri })
  * - `attributes` with namespaced keys (bsi::ifc::prop::, ifcx::cost::, ifcx::ocs::)
- * - `children` instead of flat array + IfcRelNests
- * - No separate relationship entities
+ * - header with `ifcxVersion` and `dataVersion`
+ *
+ * Older Calc exports nested whole child objects in `children` and put the type in
+ * `inherits: ['IfcX']`; the importer reads both (see ifcxCompose.ts).
  *
  * Conforms to https://github.com/buildingSMART/IFC5-development
  */
@@ -74,24 +78,41 @@ function mapStagartToPhase(rowType: string): Record<string, unknown> | null {
   }
 }
 
-/** Sanitize a string for use in a path segment */
+/** Sanitize a string for use as a child name */
 function pathSegment(s: string): string {
   return s.replace(/[^a-zA-Z0-9_\-. ]/g, '').trim() || 'unnamed';
+}
+
+/** IFC class attribute as IFC5 writes it */
+export function ifcClass(code: string): { code: string; uri: string } {
+  return { code, uri: `https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/${code}` };
+}
+
+/** IFC5 header; `ifcxVersion` is what IFC5 readers check (#136) */
+export function ifcxHeader(description: string): IfcxDocument['header'] {
+  return {
+    id: uuid4(),
+    ifcxVersion: 'ifcx_alpha',
+    dataVersion: '1.0.0',
+    author: 'Open Calc Studio',
+    timestamp: new Date().toISOString(),
+    description,
+  };
 }
 
 // ── IfcX node types ──
 
 interface IfcxNode {
   path: string;
-  inherits: string[];
   attributes: Record<string, unknown>;
-  children?: Record<string, IfcxNode>;
+  children?: Record<string, string>;
 }
 
 interface IfcxDocument {
   header: {
     id: string;
-    version: string;
+    ifcxVersion: string;
+    dataVersion: string;
     author: string;
     timestamp: string;
     description: string;
@@ -150,18 +171,42 @@ function buildBreakdown(item: CostItem): Record<string, unknown> | null {
   return breakdown;
 }
 
-/** Build an IfcX node for a single CostItem, recursively including children */
+/** Hands out unique node paths without `/` (IFC5 reads a `/` as a reference into another node). */
+function pathIds() {
+  const used = new Set<string>();
+  return (preferred: string | undefined): string => {
+    let path = preferred && /^[A-Za-z0-9_\-.:$]+$/.test(preferred) ? preferred : uuid4();
+    while (used.has(path)) path = uuid4();
+    used.add(path);
+    return path;
+  };
+}
+
+/** Unique, readable child names, in sort order */
+function childNames(children: CostItem[]): [string, CostItem][] {
+  const used = new Set<string>();
+  return [...children].sort((a, b) => a.sortOrder - b.sortOrder).map((child) => {
+    const base = pathSegment(child.code || child.nr || child.id.slice(0, 8));
+    let key = base;
+    let n = 1;
+    while (used.has(key)) key = `${base}_${++n}`;
+    used.add(key);
+    return [key, child];
+  });
+}
+
+/** Add the IfcX node for a CostItem and its descendants to `out`; returns its path */
 function buildCostItemNode(
   item: CostItem,
-  parentPath: string,
   childrenByParent: Map<string, CostItem[]>,
-): IfcxNode {
-  const code = item.code || item.nr || item.id.slice(0, 8);
-  const segment = pathSegment(code);
-  const path = `${parentPath}/${segment}`;
+  nextPath: (preferred: string | undefined) => string,
+  out: IfcxNode[],
+): string {
+  const path = nextPath(item.id);
   const isStagart = item.rowType.startsWith('staart_');
 
   const attributes: Record<string, unknown> = {
+    'bsi::ifc::class': ifcClass('IfcCostItem'),
     'bsi::ifc::prop::Name': item.code || '',
     'bsi::ifc::prop::Description': item.description || '',
     'ifcx::ocs::rowType': item.rowType,
@@ -254,29 +299,19 @@ function buildCostItemNode(
     if (item.measurementLinesCollapsed) attributes['ifcx::ocs::measurementLinesCollapsed'] = true;
   }
 
-  const node: IfcxNode = {
-    path,
-    inherits: ['IfcCostItem'],
-    attributes,
-  };
+  const node: IfcxNode = { path, attributes };
+  out.push(node);
 
-  // Recurse into children
+  // Children follow their parent in the list; the parent refers to them by path
   const children = childrenByParent.get(item.id);
   if (children && children.length > 0) {
     node.children = {};
-    const sorted = [...children].sort((a, b) => a.sortOrder - b.sortOrder);
-    const usedKeys = new Set<string>();
-    for (const child of sorted) {
-      const base = pathSegment(child.code || child.nr || child.id.slice(0, 8));
-      let childKey = base;
-      let n = 1;
-      while (usedKeys.has(childKey)) childKey = `${base}_${++n}`;
-      usedKeys.add(childKey);
-      node.children[childKey] = buildCostItemNode(child, path, childrenByParent);
+    for (const [key, child] of childNames(children)) {
+      node.children[key] = buildCostItemNode(child, childrenByParent, nextPath, out);
     }
   }
 
-  return node;
+  return path;
 }
 
 export function generateIfcxJson(
@@ -284,8 +319,9 @@ export function generateIfcxJson(
   items: CostItem[],
   offerte?: OfferteDocument,
 ): string {
-  const projectName = pathSegment(schedule.projectName || schedule.name || 'Project');
-  const scheduleName = pathSegment(schedule.name || 'CostSchedule');
+  const nextPath = pathIds();
+  const projectPath = nextPath(schedule.id ? `${schedule.id}-project` : undefined);
+  const schedulePath = nextPath(schedule.id);
 
   // Build parent->children map
   const childrenByParent = new Map<string, CostItem[]>();
@@ -298,9 +334,7 @@ export function generateIfcxJson(
   }
 
   // Top-level items (no parent)
-  const topLevelItems = items
-    .filter(i => i.parentId === null)
-    .sort((a, b) => a.sortOrder - b.sortOrder);
+  const topLevelItems = items.filter(i => i.parentId === null);
 
   // Btw-tarief uit de staartregel 'Btw hoog' (zelfde bron als de ÖNORM-export).
   // 0 % is een echte waarde; zonder btw-regel laten we vatRate weg in plaats van
@@ -310,6 +344,7 @@ export function generateIfcxJson(
 
   // Build schedule attributes
   const scheduleAttributes: Record<string, unknown> = {
+    'bsi::ifc::class': ifcClass('IfcCostSchedule'),
     'bsi::ifc::prop::Name': schedule.name,
     'bsi::ifc::prop::Description': schedule.description || '',
     'bsi::ifc::prop::PredefinedType': schedule.predefinedType,
@@ -346,28 +381,16 @@ export function generateIfcxJson(
     };
   }
 
-  // Build cost item children for the schedule
-  const costItemChildren: Record<string, IfcxNode> = {};
-  const schedulePath = `/Project/${projectName}/CostSchedules/${scheduleName}`;
-
-  const usedTopKeys = new Set<string>();
-  for (const item of topLevelItems) {
-    const base = pathSegment(item.code || item.nr || item.id.slice(0, 8));
-    let key = base;
-    let n = 1;
-    while (usedTopKeys.has(key)) key = `${base}_${++n}`;
-    usedTopKeys.add(key);
-    costItemChildren[key] = buildCostItemNode(
-      item,
-      `${schedulePath}/CostItems`,
-      childrenByParent,
-    );
+  // Build the cost item nodes; the schedule refers to the top-level ones by path
+  const costItemNodes: IfcxNode[] = [];
+  const costItemChildren: Record<string, string> = {};
+  for (const [key, item] of childNames(topLevelItems)) {
+    costItemChildren[key] = buildCostItemNode(item, childrenByParent, nextPath, costItemNodes);
   }
 
   // Build schedule node
   const scheduleNode: IfcxNode = {
     path: schedulePath,
-    inherits: ['IfcCostSchedule'],
     attributes: scheduleAttributes,
   };
   if (Object.keys(costItemChildren).length > 0) {
@@ -392,6 +415,7 @@ export function generateIfcxJson(
 
   // Build project node
   const projectAttributes: Record<string, unknown> = {
+    'bsi::ifc::class': ifcClass('IfcProject'),
     'bsi::ifc::prop::Name': schedule.projectName || schedule.name,
     'bsi::ifc::prop::Description': schedule.description || '',
     'bsi::ifc::prop::Author': schedule.author || '',
@@ -403,17 +427,18 @@ export function generateIfcxJson(
   }
 
   const projectNode: IfcxNode = {
-    path: `/Project/${projectName}`,
-    inherits: ['IfcProject'],
+    path: projectPath,
     attributes: projectAttributes,
     children: {
-      CostSchedules: scheduleNode,
+      CostSchedules: schedulePath,
     },
   };
+  const data: IfcxNode[] = [projectNode, scheduleNode, ...costItemNodes];
 
   // Add offerte data if available
   if (offerte) {
     const offerteAttributes: Record<string, unknown> = {
+      'bsi::ifc::class': ifcClass('IfcApproval'),
       'ifcx::contract::quote': {
         status: 'draft',
         offerteNummer: offerte.offerteNummer,
@@ -453,28 +478,19 @@ export function generateIfcxJson(
     }
 
     // Add offerte as sibling to CostSchedules
-    if (!projectNode.children) projectNode.children = {};
-    projectNode.children['Offerte'] = {
-      path: `/Project/${projectName}/Offerte`,
-      inherits: ['IfcApproval'],
-      attributes: offerteAttributes,
-    };
+    const offertePath = nextPath(schedule.id ? `${schedule.id}-quote` : undefined);
+    projectNode.children!['Offerte'] = offertePath;
+    data.push({ path: offertePath, attributes: offerteAttributes });
   }
 
   const doc: IfcxDocument = {
-    header: {
-      id: uuid4(),
-      version: 'ifcx_alpha',
-      author: 'Open Calc Studio',
-      timestamp: new Date().toISOString(),
-      description: `Cost schedule export: ${schedule.name}`,
-    },
+    header: ifcxHeader(`Cost schedule export: ${schedule.name}`),
     imports: [
       { uri: 'https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx' },
     ],
     // Alleen de meetregels hebben (nog) een beschrijving; de overige ocs-attributen niet.
     schemas: items.some((i) => i.measurementLines?.length) ? { ...IFCX_MEASUREMENT_SCHEMAS } : {},
-    data: [projectNode],
+    data,
   };
 
   return JSON.stringify(doc, null, 2);

@@ -1,6 +1,6 @@
 import type { CostItem, CostSchedule } from '@/types/costModel';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
-import { uuid4 } from './ifcxJsonGenerator';
+import { ifcxHeader } from './ifcxJsonGenerator';
 
 /**
  * Export in het gedeelde OpenAEC-kostenprofiel (`openaec::cost::estimateItem`, issue #69).
@@ -82,11 +82,9 @@ export function generateOpenaecIfcx(schedule: CostSchedule, allItems: CostItem[]
 
   return JSON.stringify({
     header: {
-      id: uuid4(),
+      // `ifcxVersion` + `dataVersion` voor IFC5-lezers (#136); `version` blijft voor oudere lezers.
+      ...ifcxHeader(`OpenAEC shared cost export (openaec::cost::estimateItem, direct costs only): ${schedule.name}`),
       version: 'ifcx_alpha',
-      author: 'Open Calc Studio',
-      timestamp: new Date().toISOString(),
-      description: `OpenAEC shared cost export (openaec::cost::estimateItem, direct costs only): ${schedule.name}`,
     },
     imports: [],
     schemas: {},

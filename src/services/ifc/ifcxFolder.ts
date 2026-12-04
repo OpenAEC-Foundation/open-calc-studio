@@ -1,4 +1,5 @@
 import { uiText } from '../../i18n/uiText';
+import { ifcxClassOf } from './ifcxCompose';
 /**
  * Mapoverzicht / federatie van meerdere bestanden in dezelfde (cloud)map.
  *
@@ -18,7 +19,7 @@ export interface IfcObjectSummary {
 
 export interface IfcxFileSummary {
   name: string;
-  /** aantal IFC-objecten (nodes met een `inherits`-type) */
+  /** aantal IFC-objecten (nodes met `bsi::ifc::class` of een oud `inherits`-type) */
   objectCount: number;
   /** per IFC-type een telling, aflopend gesorteerd */
   objectTypes: IfcObjectSummary[];
@@ -55,12 +56,11 @@ function collect(node: unknown, types: Map<string, number>, guids: Set<string>):
   if (!node || typeof node !== 'object') return;
   const obj = node as Record<string, unknown>;
 
-  // IFC-object = node met een `inherits`-type (IfcX) of een `type: "Ifc..."`
-  const inherits = obj.inherits;
-  if (Array.isArray(inherits)) {
-    for (const t of inherits) {
-      if (typeof t === 'string' && /^Ifc/.test(t)) types.set(t, (types.get(t) ?? 0) + 1);
-    }
+  // IFC-object = node met `bsi::ifc::class` (IFC5), een oud `inherits`-type (eerdere
+  // Calc-export) of een `type: "Ifc..."`
+  const ifcClass = ifcxClassOf(obj);
+  if (ifcClass) {
+    types.set(ifcClass, (types.get(ifcClass) ?? 0) + 1);
   } else if (typeof obj.type === 'string' && /^Ifc/.test(obj.type)) {
     types.set(obj.type, (types.get(obj.type) ?? 0) + 1);
   }

@@ -4,6 +4,7 @@ import { importIfcx } from '@/services/importers/ifcxImporter';
 import { makeCostItem } from '@/services/importers/core';
 import { createDefaultSchedule } from '@/data/defaultBudget';
 import type { CostSchedule } from '@/types/costModel';
+import { ifcxNode } from './helpers/ifcxNodes';
 
 function sampleItems() {
   const chapter = makeCostItem({ parentId: null, sortOrder: 0, depth: 0, rowType: 'chapter', code: '01', description: 'Grondwerk' });
@@ -13,8 +14,7 @@ function sampleItems() {
 
 /** Schedule-attributen uit de gegenereerde ifcx-JSON. */
 function scheduleAttrs(json: string): Record<string, unknown> {
-  const doc = JSON.parse(json) as { data: Array<{ children?: Record<string, { attributes?: Record<string, unknown> }> }> };
-  return doc.data[0].children!.CostSchedules.attributes!;
+  return ifcxNode(JSON.parse(json), 'CostSchedules').attributes;
 }
 
 describe('ifcx cost metadata (round-trip)', () => {

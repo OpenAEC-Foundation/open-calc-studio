@@ -501,7 +501,13 @@ Genereert een volledig IFC4X3 STEP bestand met de volgende entiteiten:
 
 Functie: `generateIfcxJson(schedule, items, offerte?): string`
 
-Produceert een hierarchisch JSON-document conform het IFC5-development (IfcX alpha) formaat.
+Produceert een JSON-document in het platte IFC5-development (IfcX alpha) formaat, zoals buildingSMART en `@ifc-lite/ifcx` het lezen (#136):
+
+- elk object is een eigen knoop in `data`, met een `path` zonder `/` (een `/` betekent in IFC5 een verwijzing naar een andere knoop);
+- `children` koppelt een leesbare naam aan het pad van het kind;
+- het IFC-type staat in `bsi::ifc::class` (`code` + `uri`).
+
+Oudere Calc-exports zetten hele kindobjecten in `children` en het type in `inherits: ["IfcX"]`; de import leest beide vormen.
 
 #### Documentstructuur
 
@@ -509,7 +515,8 @@ Produceert een hierarchisch JSON-document conform het IFC5-development (IfcX alp
 {
   "header": {
     "id": "uuid-v4",
-    "version": "ifcx_alpha",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "1.0.0",
     "author": "Open Calc Studio",
     "timestamp": "2026-03-15T14:30:00.000Z",
     "description": "Cost schedule export: Begroting"
@@ -520,17 +527,21 @@ Produceert een hierarchisch JSON-document conform het IFC5-development (IfcX alp
   "schemas": {},
   "data": [
     {
-      "path": "/Project/VillaDenHaag",
-      "inherits": ["IfcProject"],
-      "attributes": { ... },
-      "children": {
-        "CostSchedules": {
-          "path": "/Project/VillaDenHaag/CostSchedules/Begroting",
-          "inherits": ["IfcCostSchedule"],
-          "attributes": { ... },
-          "children": { ... }
-        }
-      }
+      "path": "<schedule-id>-project",
+      "attributes": {
+        "bsi::ifc::class": { "code": "IfcProject", "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcProject" },
+        ...
+      },
+      "children": { "CostSchedules": "<schedule-id>" }
+    },
+    {
+      "path": "<schedule-id>",
+      "attributes": { "bsi::ifc::class": { "code": "IfcCostSchedule", ... }, ... },
+      "children": { "01": "<item-id>" }
+    },
+    {
+      "path": "<item-id>",
+      "attributes": { "bsi::ifc::class": { "code": "IfcCostItem", ... }, ... }
     }
   ]
 }

@@ -10,6 +10,7 @@ import { createDefaultItems, createDefaultSchedule } from '@/data/defaultBudget'
 import { measurementSum, quantityMatchesLines } from '@/services/measurement/measurementLines';
 import { importMeasurementLines } from '@/services/measurement/measurementLinesExchange';
 import type { CostItem, CostSchedule, MeasurementLine } from '@/types/costModel';
+import { ifcxNode } from './helpers/ifcxNodes';
 
 /** #45: meetregels gaan mee in IfcX en IFC STEP. */
 
@@ -62,7 +63,7 @@ describe('#45: meetregels door IfcX', () => {
   it('schrijft een leesbare waarde per regel voor andere programma\'s', () => {
     const { schedule, items } = budget();
     const doc = JSON.parse(generateIfcxJson(schedule, items));
-    const post = doc.data[0].children.CostSchedules.children['01'].children['01.01'];
+    const post = ifcxNode(doc, 'CostSchedules', '01', '01.01');
     const lines = post.attributes['ifcx::ocs::measurementLines'];
     expect(lines.map((l: { value: number }) => l.value)).toEqual([27.3, -2.52, 24.78, 15, 0.848, 39.78 + 0.848, 0, 0.0000001].map((v) => expect.closeTo(v, 9)));
     expect(post.attributes['bsi::ifc::prop::Quantity'].value).toBe(measurementSum(LINES));
@@ -80,7 +81,7 @@ describe('#45: meetregels door IfcX', () => {
     expect(Object.keys(fields).sort()).toEqual(['count', 'description', 'expression', 'formulas', 'height', 'length', 'subtotal', 'value', 'width']);
     expect(doc.schemas['ifcx::ocs::measurementLinesCollapsed'].value.dataType).toBe('Boolean');
     // Elk attribuut van elke regel past in het schema.
-    const post = doc.data[0].children.CostSchedules.children['01'].children['01.01'];
+    const post = ifcxNode(doc, 'CostSchedules', '01', '01.01');
     for (const line of post.attributes['ifcx::ocs::measurementLines']) {
       for (const [key, value] of Object.entries(line)) {
         const type = fields[key].dataType;
@@ -96,7 +97,7 @@ describe('#45: meetregels door IfcX', () => {
   it('een post zonder meetregels blijft zoals hij was', () => {
     const { schedule, items } = budget();
     const json = generateIfcxJson(schedule, items);
-    const plainNode = JSON.parse(json).data[0].children.CostSchedules.children['01'].children['01.02'];
+    const plainNode = ifcxNode(JSON.parse(json), 'CostSchedules', '01', '01.02');
     expect(Object.keys(plainNode.attributes).some((k) => k.includes('measurement'))).toBe(false);
     const post = byCode(importIfcx(json).items, '01.02');
     expect(post.measurementLines).toBeUndefined();
@@ -107,9 +108,9 @@ describe('#45: meetregels door IfcX', () => {
   it('meetregels op een hoofdstuk of rommel in het bestand worden genegeerd', () => {
     const { schedule, items } = budget();
     const doc = JSON.parse(generateIfcxJson(schedule, items));
-    const chapter = doc.data[0].children.CostSchedules.children['01'];
+    const chapter = ifcxNode(doc, 'CostSchedules', '01');
     chapter.attributes['ifcx::ocs::measurementLines'] = [{ id: 'x', description: 'hoort hier niet', count: 1 }];
-    chapter.children['01.02'].attributes['ifcx::ocs::measurementLines'] = 'geen lijst';
+    ifcxNode(doc, 'CostSchedules', '01', '01.02').attributes['ifcx::ocs::measurementLines'] = 'geen lijst';
     const res = importIfcx(JSON.stringify(doc));
     expect(byCode(res.items, '01').measurementLines).toBeUndefined();
     expect(byCode(res.items, '01.02').measurementLines).toBeUndefined();
@@ -152,7 +153,7 @@ describe('#45: meetregels door IFC STEP', () => {
     expect(ifc).not.toMatch(/Infinity|NaN/);
     expect(byCode(parseIfcCostFile(ifc).items, '01.01').measurementLines?.[0]).toMatchObject({ count: 1e200, length: 1e200 });
     const doc = JSON.parse(generateIfcxJson(schedule, items));
-    expect('value' in doc.data[0].children.CostSchedules.children['01'].children['01.01'].attributes['ifcx::ocs::measurementLines'][0]).toBe(false);
+    expect('value' in ifcxNode(doc, 'CostSchedules', '01', '01.01').attributes['ifcx::ocs::measurementLines'][0]).toBe(false);
   });
 
   it('volgorde komt uit het nummer, niet uit de plek in het bestand; dubbele of losse namen gaan niet verloren', () => {

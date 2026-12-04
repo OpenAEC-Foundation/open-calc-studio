@@ -5,24 +5,25 @@ import type { Branch, CostItem, CostSchedule, ResourceType, RowType } from '@/ty
 import { importOpenaecIfcx } from './openaecIfcxImporter';
 import { canHaveMeasurementLines } from '@/services/measurement/measurementLines';
 import { importMeasurementLines } from '@/services/measurement/measurementLinesExchange';
+import { composeIfcx, ifcxClassOf, type ComposedIfcxNode } from '@/services/ifc/ifcxCompose';
 
 /**
  * IfcX-JSON importer (IFC5-development / IfcX-alpha).
  *
  * Inverse van {@link generateIfcxJson}: leest de boom
- *   data[0] (IfcProject) → children.CostSchedules (IfcCostSchedule)
- *     → geneste IfcCostItem-knopen (children)
+ *   IfcProject → children.CostSchedules (IfcCostSchedule)
+ *     → IfcCostItem-knopen (children)
  * met attributen in namespaced sleutels (bsi::ifc::prop::, ifcx::cost::,
  * ifcx::ocs::). De volgorde komt uit `ifcx::ocs::sortOrder`, anders uit de sleutelvolgorde.
+ * Leest zowel de platte IFC5-vorm als de oudere geneste Calc-export (#136, zie ifcxCompose.ts).
  */
 
 type Attrs = Record<string, unknown>;
-interface IfcxNode { path?: string; inherits?: string[]; attributes?: Attrs; children?: Record<string, IfcxNode> }
+type IfcxNode = ComposedIfcxNode;
 
 const str = (v: unknown): string => (typeof v === 'string' ? v : '');
 const numOrNull = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
-const inheritsAny = (n: IfcxNode | undefined, type: string): boolean =>
-  Array.isArray(n?.inherits) && n!.inherits!.includes(type);
+const inheritsAny = (n: IfcxNode | undefined, type: string): boolean => ifcxClassOf(n) === type;
 /**
  * Kinderen in exportvolgorde. JSON-objectsleutels die op gehele getallen lijken ('2', '10')
  * komen bij het doorlopen altijd eerst, dus `ifcx::ocs::sortOrder` bepaalt de volgorde waar
@@ -46,9 +47,10 @@ export function importIfcx(jsonText: string): ImportResult {
     throw new Error(uiText("diagnostics.ifcxImporter.invalidIfcxFileNotValidJSON", "Invalid ifcx file: not valid JSON."));
   }
 
-  const data = Array.isArray(doc.data) ? doc.data : [];
-  const shared = importOpenaecIfcx(data);
+  const raw = Array.isArray(doc.data) ? doc.data : [];
+  const shared = importOpenaecIfcx(raw);
   if (shared) return shared;
+  const data = composeIfcx(raw);
   const projectNode = data.find((n) => inheritsAny(n, 'IfcProject')) ?? data[0];
   const projA: Attrs = projectNode?.attributes ?? {};
 
