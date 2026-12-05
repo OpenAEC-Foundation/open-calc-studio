@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import RibbonButton from "./RibbonButton";
 import RibbonGroup from "./RibbonGroup";
 import RibbonButtonStack from "./RibbonButtonStack";
+import { selectHelpProps } from "./ribbonCommands";
 import { useAppStore } from "../../state/appStore";
 import { currencySymbol } from '@/utils/formatting';
 
@@ -29,10 +30,11 @@ export default function SpreadsheetTab() {
     <div className="ribbon-content">
       <div className="ribbon-groups">
         <RibbonGroup label={t('spreadsheet.sheets')}>
-          <RibbonButton icon="➕" label={t('spreadsheet.newSheet')} onClick={() => openSheet(addSubSheet())} />
-          <RibbonButton icon="🗑️" label={t('spreadsheet.deleteSheet')} onClick={() => activeSubSheetId && removeSubSheet(activeSubSheetId)} disabled={!activeSubSheetId} />
+          <RibbonButton helpId="sheet.new" icon="➕" label={t('spreadsheet.newSheet')} onClick={() => openSheet(addSubSheet())} />
+          <RibbonButton helpId="sheet.delete" icon="🗑️" label={t('spreadsheet.deleteSheet')} onClick={() => activeSubSheetId && removeSubSheet(activeSubSheetId)} disabled={!activeSubSheetId} />
           {subSheets.length > 0 && (
             <select
+              {...selectHelpProps('sheet.choose')}
               style={{ ...btnStyle, width: 100 }}
               value={activeSubSheetId || ''}
               onChange={(e) => openSheet(e.target.value || null)}
@@ -44,22 +46,22 @@ export default function SpreadsheetTab() {
 
         <RibbonGroup label={t('spreadsheet.format')}>
           <RibbonButtonStack>
-            <RibbonButton icon="𝐁" label={t('spreadsheet.bold')} size="small" disabled={!canFormat} onClick={() => {
+            <RibbonButton helpId="sheet.bold" icon="𝐁" label={t('spreadsheet.bold')} size="small" disabled={!canFormat} onClick={() => {
               // Dispatch event to SubSheetEditor to toggle bold on selection
               document.dispatchEvent(new CustomEvent('spreadsheet-action', { detail: 'bold' }));
             }} />
-            <RibbonButton icon="𝐼" label={t('spreadsheet.italic')} size="small" disabled={!canFormat} onClick={() => {
+            <RibbonButton helpId="sheet.italic" icon="𝐼" label={t('spreadsheet.italic')} size="small" disabled={!canFormat} onClick={() => {
               document.dispatchEvent(new CustomEvent('spreadsheet-action', { detail: 'italic' }));
             }} />
           </RibbonButtonStack>
           <RibbonButtonStack>
-            <RibbonButton icon="⬅" label={t('spreadsheet.alignLeft')} size="small" disabled={!canFormat} onClick={() => {
+            <RibbonButton helpId="sheet.alignLeft" icon="⬅" label={t('spreadsheet.alignLeft')} size="small" disabled={!canFormat} onClick={() => {
               document.dispatchEvent(new CustomEvent('spreadsheet-action', { detail: 'align-left' }));
             }} />
-            <RibbonButton icon="⬌" label={t('spreadsheet.alignCenter')} size="small" disabled={!canFormat} onClick={() => {
+            <RibbonButton helpId="sheet.alignCenter" icon="⬌" label={t('spreadsheet.alignCenter')} size="small" disabled={!canFormat} onClick={() => {
               document.dispatchEvent(new CustomEvent('spreadsheet-action', { detail: 'align-center' }));
             }} />
-            <RibbonButton icon="➡" label={t('spreadsheet.alignRight')} size="small" disabled={!canFormat} onClick={() => {
+            <RibbonButton helpId="sheet.alignRight" icon="➡" label={t('spreadsheet.alignRight')} size="small" disabled={!canFormat} onClick={() => {
               document.dispatchEvent(new CustomEvent('spreadsheet-action', { detail: 'align-right' }));
             }} />
           </RibbonButtonStack>
@@ -67,6 +69,7 @@ export default function SpreadsheetTab() {
 
         <RibbonGroup label={t('spreadsheet.number')}>
           <select
+            {...selectHelpProps('sheet.numberFormat')}
             style={btnStyle}
             defaultValue="auto" disabled={!canFormat}
             onChange={(e) => {
@@ -80,10 +83,10 @@ export default function SpreadsheetTab() {
             <option value="text">{t('spreadsheet.formatText')}</option>
           </select>
           <RibbonButtonStack>
-            <RibbonButton icon=".0" label={t('spreadsheet.decimalUp')} size="small" disabled={!canFormat} onClick={() => {
+            <RibbonButton helpId="sheet.decimalUp" icon=".0" label={t('spreadsheet.decimalUp')} size="small" disabled={!canFormat} onClick={() => {
               document.dispatchEvent(new CustomEvent('spreadsheet-action', { detail: 'decimals-up' }));
             }} />
-            <RibbonButton icon=".←" label={t('spreadsheet.decimalDown')} size="small" disabled={!canFormat} onClick={() => {
+            <RibbonButton helpId="sheet.decimalDown" icon=".←" label={t('spreadsheet.decimalDown')} size="small" disabled={!canFormat} onClick={() => {
               document.dispatchEvent(new CustomEvent('spreadsheet-action', { detail: 'decimals-down' }));
             }} />
           </RibbonButtonStack>
@@ -91,6 +94,7 @@ export default function SpreadsheetTab() {
 
         <RibbonGroup label={t('spreadsheet.textSize')}>
           <select
+            {...selectHelpProps('sheet.textSize')}
             style={btnStyle}
             defaultValue="11" disabled={!canFormat}
             onChange={(e) => {

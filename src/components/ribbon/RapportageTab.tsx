@@ -29,17 +29,18 @@ import { useAppStore } from "../../state/appStore";
 import { outputCurrentReport } from "@/services/report/reportOutput";
 import { generateIfcCostFile } from "../../services/ifc/ifcCostGenerator";
 import type { ReportView } from "../../state/slices/uiSlice";
+import type { RibbonCommandId } from "./ribbonCommands";
 
-const REPORT_VIEWS: { value: ReportView; labelKey: string; icon: string; titleKey: string }[] = [
-  { value: 'werkbeschrijving', labelKey: 'rapportage.viewWerkbeschrijving', icon: reportWerkbeschrijvingIcon, titleKey: 'rapportage.viewWerkbeschrijvingTitle' },
-  { value: 'hoofdaanneming', labelKey: 'rapportage.viewHoofdaanneming', icon: reportHoofdaannemingIcon, titleKey: 'rapportage.viewHoofdaannemingTitle' },
-  { value: 'onderaanneming', labelKey: 'rapportage.viewOnderaanneming', icon: reportOnderaannemingIcon, titleKey: 'rapportage.viewOnderaannemingTitle' },
-  { value: 'inschrijfstaat', labelKey: 'rapportage.viewInschrijfstaat', icon: reportInschrijfstaatIcon, titleKey: 'rapportage.viewInschrijfstaatTitle' },
-  { value: 'nacalculatie', labelKey: 'rapportage.viewNacalculatie', icon: reportNacalculatieIcon, titleKey: 'rapportage.viewNacalculatieTitle' },
-  { value: 'bouw1', labelKey: 'rapportage.viewBouw1', icon: reportBouw1Icon, titleKey: 'rapportage.viewBouw1Title' },
-  { value: 'ibis', labelKey: 'rapportage.viewBouw2', icon: reportBouw2Icon, titleKey: 'rapportage.viewBouw2Title' },
-  { value: 'directie', labelKey: 'rapportage.viewDirectie', icon: reportDirectieIcon, titleKey: 'rapportage.viewDirectieTitle' },
-  { value: 'afmetingenstaat', labelKey: 'rapportage.viewAfmetingenstaat', icon: reportAfmetingenstaatIcon, titleKey: 'rapportage.viewAfmetingenstaatTitle' },
+const REPORT_VIEWS: { value: ReportView; helpId: RibbonCommandId; labelKey: string; icon: string; titleKey: string }[] = [
+  { value: 'werkbeschrijving', helpId: 'reports.werkbeschrijving', labelKey: 'rapportage.viewWerkbeschrijving', icon: reportWerkbeschrijvingIcon, titleKey: 'rapportage.viewWerkbeschrijvingTitle' },
+  { value: 'hoofdaanneming', helpId: 'reports.hoofdaanneming', labelKey: 'rapportage.viewHoofdaanneming', icon: reportHoofdaannemingIcon, titleKey: 'rapportage.viewHoofdaannemingTitle' },
+  { value: 'onderaanneming', helpId: 'reports.onderaanneming', labelKey: 'rapportage.viewOnderaanneming', icon: reportOnderaannemingIcon, titleKey: 'rapportage.viewOnderaannemingTitle' },
+  { value: 'inschrijfstaat', helpId: 'reports.inschrijfstaat', labelKey: 'rapportage.viewInschrijfstaat', icon: reportInschrijfstaatIcon, titleKey: 'rapportage.viewInschrijfstaatTitle' },
+  { value: 'nacalculatie', helpId: 'reports.nacalculatie', labelKey: 'rapportage.viewNacalculatie', icon: reportNacalculatieIcon, titleKey: 'rapportage.viewNacalculatieTitle' },
+  { value: 'bouw1', helpId: 'reports.bouw1', labelKey: 'rapportage.viewBouw1', icon: reportBouw1Icon, titleKey: 'rapportage.viewBouw1Title' },
+  { value: 'ibis', helpId: 'reports.ibis', labelKey: 'rapportage.viewBouw2', icon: reportBouw2Icon, titleKey: 'rapportage.viewBouw2Title' },
+  { value: 'directie', helpId: 'reports.directie', labelKey: 'rapportage.viewDirectie', icon: reportDirectieIcon, titleKey: 'rapportage.viewDirectieTitle' },
+  { value: 'afmetingenstaat', helpId: 'reports.afmetingenstaat', labelKey: 'rapportage.viewAfmetingenstaat', icon: reportAfmetingenstaatIcon, titleKey: 'rapportage.viewAfmetingenstaatTitle' },
 ];
 
 export default function RapportageTab() {
@@ -86,6 +87,7 @@ export default function RapportageTab() {
           {REPORT_VIEWS.map((v) => (
             <RibbonButton
               key={v.value}
+              helpId={v.helpId}
               icon={v.icon}
               label={t(v.labelKey)}
               title={t(v.titleKey)}
@@ -96,38 +98,38 @@ export default function RapportageTab() {
         </RibbonGroup>
 
         <RibbonGroup label={t('rapportage.display')}>
-          <RibbonButton
+          <RibbonButton helpId="reports.properties"
             icon={settingsIcon}
             label={t('rapportage.properties')}
             title={t('rapportage.propertiesTitle')}
             onClick={() => setShowProps(true)}
             active={showProps}
           />
-          <RibbonButton
+          <RibbonButton helpId="reports.pageA4"
             icon={pageSizeIcon}
             label="A4"
             onClick={() => setPageSize('A4')}
             active={pageSize === 'A4'}
           />
-          <RibbonButton
+          <RibbonButton helpId="reports.pageA3"
             icon={pageSizeIcon}
             label="A3"
             onClick={() => setPageSize('A3')}
             active={pageSize === 'A3'}
           />
-          <RibbonButton
+          <RibbonButton helpId="reports.portrait"
             icon={portraitIcon}
             label={t('rapportage.portrait')}
             onClick={() => setPageOrientation('portrait')}
             active={pageOrientation === 'portrait'}
           />
-          <RibbonButton
+          <RibbonButton helpId="reports.landscape"
             icon={landscapeIcon}
             label={t('rapportage.landscape')}
             onClick={() => setPageOrientation('landscape')}
             active={pageOrientation === 'landscape'}
           />
-          <RibbonButton
+          <RibbonButton helpId="reports.logos"
             icon={pageSizeIcon}
             label={t('rapportage.logos')}
             title={t('rapportage.logosTitle')}
@@ -136,14 +138,14 @@ export default function RapportageTab() {
         </RibbonGroup>
 
         <RibbonGroup label={t("rapportage.printing")}>
-          <RibbonButton icon={printIcon} label={t("rapportage.print")} onClick={() => void handleOutput('print')} />
+          <RibbonButton helpId="reports.print" icon={printIcon} label={t("rapportage.print")} onClick={() => void handleOutput('print')} />
         </RibbonGroup>
 
         <RibbonGroup label={t("rapportage.export")}>
-          <RibbonButton icon={pdfExportIcon} label={t("rapportage.pdfExport")} onClick={() => void handleOutput('export')} />
+          <RibbonButton helpId="reports.pdfExport" icon={pdfExportIcon} label={t("rapportage.pdfExport")} onClick={() => void handleOutput('export')} />
           <RibbonButtonStack>
-            <RibbonButton icon={excelExportIcon} label={t("rapportage.excelExport")} size="small" onClick={handleExcelExport} />
-            <RibbonButton icon={exportIcon} label={t("rapportage.ifcExport")} size="small" onClick={handleIfcExport} />
+            <RibbonButton helpId="reports.excelExport" icon={excelExportIcon} label={t("rapportage.excelExport")} size="small" onClick={handleExcelExport} />
+            <RibbonButton helpId="reports.ifcExport" icon={exportIcon} label={t("rapportage.ifcExport")} size="small" onClick={handleIfcExport} />
           </RibbonButtonStack>
         </RibbonGroup>
       </div>

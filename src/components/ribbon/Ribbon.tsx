@@ -9,22 +9,21 @@ import SpreadsheetTab from "./SpreadsheetTab";
 import TekstopmaakTab, { isOpmaakbareRegel } from "./TekstopmaakTab";
 import { useAppStore } from "@/state/appStore";
 import { uiText } from "@/i18n/uiText";
+import { RIBBON_TABS, CONTEXT_TABS, EXPERIMENTAL_TABS, SHOW_RIBBON_TAB_EVENT, experimentalTabsHidden, isRibbonTab, type RibbonTabId } from "./ribbonCommands";
 import "./Ribbon.css";
 
 interface RibbonProps {
   onFileTabClick?: () => void;
 }
 
-const HIDE_EXP = import.meta.env.VITE_HIDE_EXPERIMENTAL === 'true';
-const ALL_TABS = ["home", "offerte", "rapportage", "spreadsheet", "viewer3d", "pdf", "ifc", "tekstopmaak"] as const;
-/** Contextueel: verschijnt alleen als de cursor op een tekst- of witregel staat. */
-const CONTEXT_TABS = ["tekstopmaak"] as const;
-const EXPERIMENTAL_TABS = ["offerte"] as const;
-const BASE_TABS = (HIDE_EXP
-  ? ALL_TABS.filter((t) => !(EXPERIMENTAL_TABS as readonly string[]).includes(t))
+// De tabbladen staan in ribbonCommands.ts, samen met de knoppen die de help kan aanwijzen (#148).
+const ALL_TABS = RIBBON_TABS;
+/** Contextueel (Tekstopmaak) verschijnt alleen als de cursor op een tekst- of witregel staat. */
+const BASE_TABS = (experimentalTabsHidden()
+  ? ALL_TABS.filter((t) => !EXPERIMENTAL_TABS.includes(t))
   : ALL_TABS
-).filter((t) => !(CONTEXT_TABS as readonly string[]).includes(t)) as readonly (typeof ALL_TABS)[number][];
-type TabId = (typeof ALL_TABS)[number];
+).filter((t) => !CONTEXT_TABS.includes(t));
+type TabId = RibbonTabId;
 
 export default function Ribbon({ onFileTabClick }: RibbonProps) {
   const { t, i18n } = useTranslation("ribbon");
@@ -34,9 +33,13 @@ export default function Ribbon({ onFileTabClick }: RibbonProps) {
   // staat, zoals de tabelhulpmiddelen in Office.
   const items = useAppStore((s) => s.items);
   const activeItemId = useAppStore((s) => s.activeItemId);
+  // Wijst de help een knop van Tekstopmaak aan terwijl de cursor niet op een
+  // tekstregel staat, dan blijft het tabblad (met uitgeschakelde knoppen en de
+  // uitleg in Selectie) staan tot je een ander tabblad of een andere rij kiest.
+  const [helpTextTab, setHelpTextTab] = useState<{ itemId: unknown } | null>(null);
   const toonTekstopmaak = isOpmaakbareRegel(
     activeItemId ? items.find((i) => i.id === activeItemId) : undefined
-  );
+  ) || (helpTextTab !== null && helpTextTab.itemId === activeItemId && activeTab === 'tekstopmaak');
   const TABS = toonTekstopmaak
     ? ([...BASE_TABS, "tekstopmaak"] as readonly TabId[])
     : BASE_TABS;
@@ -86,6 +89,7 @@ export default function Ribbon({ onFileTabClick }: RibbonProps) {
 
   const switchTab = useCallback((newTab: TabId) => {
     if (newTab === activeTab) return;
+    setHelpTextTab(null);
     // Volgorde uit ALL_TABS (vast, zelfde volgorde als op het scherm): de
     // gememoriseerde TABS kon verouderd zijn zodra Tekstopmaak verscheen, en
     // dan schoof het lint de verkeerde kant op (knownbug 196).
@@ -145,6 +149,23 @@ export default function Ribbon({ onFileTabClick }: RibbonProps) {
     const delta = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
     el.scrollLeft += getComputedStyle(el).direction === 'rtl' ? -delta : delta;
   };
+
+  // De help (Bestand > Help) vraagt om een tabblad om er een knop op aan te
+  // wijzen: meteen wisselen, zonder schuifanimatie, zodat de knop direct op
+  // zijn plek staat.
+  useEffect(() => {
+    const onShowTab = (event: Event) => {
+      const tab = (event as CustomEvent<{ tab?: unknown }>).detail?.tab;
+      if (!isRibbonTab(tab)) return;
+      if (EXPERIMENTAL_TABS.includes(tab) && experimentalTabsHidden()) return;
+      setHelpTextTab(tab === 'tekstopmaak' ? { itemId: useAppStore.getState().activeItemId } : null);
+      setAnimating(false);
+      setPrevTab(null);
+      setActiveTab(tab);
+    };
+    window.addEventListener(SHOW_RIBBON_TAB_EVENT, onShowTab);
+    return () => window.removeEventListener(SHOW_RIBBON_TAB_EVENT, onShowTab);
+  }, []);
 
   useEffect(() => {
     if (!animating) return;
