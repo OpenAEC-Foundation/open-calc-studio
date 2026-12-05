@@ -1377,7 +1377,6 @@
     "title": "Výkaz výměr",
     "decimals": "Desetinná místa",
     "default": "výchozí",
-    "summary": "Desetinná místa: {{decimals}}",
     "help": "Výsledky řádků a součet se zaokrouhlují na tento počet desetinných míst. Čísla, která zadáte, zůstanou, jak jste je zadali. Platí i pro tisk a BC3.",
     "undo": "Výkaz výměr: desetinná místa"
   }

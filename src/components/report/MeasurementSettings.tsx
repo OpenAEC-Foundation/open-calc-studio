@@ -43,7 +43,6 @@ export const MeasurementSettings: React.FC = () => {
       id="measurement"
       icon={measurementIcon}
       title={t('measurementSettings.title')}
-      summary={t('measurementSettings.summary', { decimals })}
       defaultOpen={decimals !== MEASUREMENT_DECIMALS}
     >
       <label className="prop-label" htmlFor={`${id}-decimals`}>{t('measurementSettings.decimals')}</label>

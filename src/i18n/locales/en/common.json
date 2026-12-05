@@ -1371,7 +1371,6 @@
     "title": "Measurement sheet",
     "decimals": "Decimal places",
     "default": "default",
-    "summary": "Decimal places: {{decimals}}",
     "help": "Line results and the total are rounded to this many decimal places. Numbers you type stay as you typed them. Also applies to the printout and BC3.",
     "undo": "Measurement sheet: decimal places"
   }

@@ -1377,7 +1377,6 @@
     "title": "Výkaz výmer",
     "decimals": "Desatinné miesta",
     "default": "predvolené",
-    "summary": "Desatinné miesta: {{decimals}}",
     "help": "Výsledky riadkov a súčet sa zaokrúhľujú na tento počet desatinných miest. Čísla, ktoré zadáte, zostanú tak, ako ste ich zadali. Platí aj pre tlač a BC3.",
     "undo": "Výkaz výmer: desatinné miesta"
   }

@@ -1372,7 +1372,6 @@
     "title": "Amidaments",
     "decimals": "Decimals",
     "default": "per defecte",
-    "summary": "Decimals: {{decimals}}",
     "help": "Els resultats de les línies i el total s’arrodoneixen a aquests decimals. Els números que escriviu es queden tal com els heu escrit. També s’aplica a la impressió i al BC3.",
     "undo": "Amidaments: decimals"
   }

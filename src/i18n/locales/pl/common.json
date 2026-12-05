@@ -1377,7 +1377,6 @@
     "title": "Przedmiar",
     "decimals": "Miejsca po przecinku",
     "default": "domyślnie",
-    "summary": "Miejsca po przecinku: {{decimals}}",
     "help": "Wyniki wierszy i suma są zaokrąglane do tylu miejsc po przecinku. Liczby wpisane przez Ciebie pozostają bez zmian. Dotyczy też wydruku i BC3.",
     "undo": "Przedmiar: miejsca po przecinku"
   }

@@ -1371,7 +1371,6 @@
     "title": "Afmetingenstaat",
     "decimals": "Decimalen",
     "default": "standaard",
-    "summary": "Decimalen: {{decimals}}",
     "help": "Uitkomsten van meetregels en de som worden op zoveel decimalen afgerond. Wat je zelf typt blijft zoals het is. Geldt ook voor de afdruk en BC3.",
     "undo": "Afmetingenstaat: decimalen"
   }

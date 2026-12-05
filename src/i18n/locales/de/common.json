@@ -1371,7 +1371,6 @@
     "title": "Aufmaß",
     "decimals": "Nachkommastellen",
     "default": "Standard",
-    "summary": "Nachkommastellen: {{decimals}}",
     "help": "Zeilenergebnisse und die Summe werden auf so viele Nachkommastellen gerundet. Selbst eingegebene Zahlen bleiben, wie sie sind. Gilt auch für den Ausdruck und BC3.",
     "undo": "Aufmaß: Nachkommastellen"
   }
