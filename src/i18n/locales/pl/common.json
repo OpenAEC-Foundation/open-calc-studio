@@ -468,7 +468,7 @@
     "unknownError": "nieznany błąd",
     "errNotSignedIn": "⚠️ Brak (lub wygasłe) zalogowanie do OpenAEC. Zaloguj się ponownie przyciskiem w prawym górnym rogu i spróbuj jeszcze raz.\n\n_Szczegóły: {{detail}}_",
     "errNoCredits": "⚠️ Twój kredyt AI OpenAEC (tokeny) się wyczerpał. Kup dodatkowe tokeny w portalu OpenAEC i spróbuj ponownie.",
-    "errNoConnection": "⚠️ Brak połączenia z usługą OpenAEC. Czy serwer kont działa (localhost:4000)?\n\n_Szczegóły: {{detail}}_",
+    "errNoConnection": "⚠️ Brak połączenia z usługą OpenAEC. Sprawdź połączenie z internetem i spróbuj ponownie.\n\n_Szczegóły: {{detail}}_",
     "errServer": "⚠️ Usługa AI OpenAEC zwróciła błąd serwera ({{status}}) — problem występuje po stronie serwera.\n\n_Szczegóły: {{detail}}_",
     "errGeneric": "⚠️ Wywołanie AI nie powiodło się{{statusSuffix}}.\n\n_Szczegóły: {{detail}}_",
     "errTruncated": "⚠️ Odpowiedź była zbyt długa i została ucięta, więc nie zaproponowano żadnych zmian. Poproś o mniej wierszy naraz.",
@@ -477,7 +477,9 @@
     "localTop": "Najdroższe działy:\n{{list}}",
     "localBvo": "Przy powierzchni całkowitej brutto {{bvo}} m² koszt własny wynosi **{{value}}/m²** netto.",
     "localNoBvo": "Nie ustawiono powierzchni całkowitej brutto. Ustaw ją w panelu właściwości, aby obliczyć koszt na m².",
-    "localHelp": "Mogę pomóc w pytaniach dotyczących Twojego kosztorysu. Spróbuj na przykład:\n- „Ile wynosi suma?”\n- „Które działy są najdroższe?”\n- „Ile wychodzi na m²?”\n\n💡 Pełny asystent AI: zaloguj się przez OpenAEC lub ustaw klucz API Anthropic."
+    "localHelp": "Odpowiadam na pytania na podstawie otwartego kosztorysu. Spróbuj na przykład:\n- „{{q1}}”\n- „{{q2}}”\n- „Ile kosztuje za m²?”",
+    "localHelpAddLine": "Możesz też dodać pozycję, na przykład: „{{example}}”. Propozycja pojawi się najpierw do sprawdzenia.",
+    "localHours": "Ten kosztorys zawiera łącznie **{{hours}} roboczogodzin**."
   },
   "pdfViewer": {
     "openPdf": "📁 Otwórz PDF",

@@ -9,6 +9,8 @@ import { buildBudgetContext, ACTIE_PROTOCOL, hasUnclosedActionBlock, parseActies
 import { stageAssistantProposal, summarizeAssistantProposal, applyAssistantProposal, discardAssistantProposal, canUndoAssistantProposal, undoAssistantProposal } from '@/services/assistant/assistantProposal';
 import { ProposalPreview } from './ProposalPreview';
 import { begrotenKennis } from '@/services/assistant/begrotenKennis';
+import { localAnswer, localAddLineExample, type LocalAnswerContext } from '@/services/assistant/localAnswer';
+import { totalUrenAll } from '@/services/calculation/urenProrate';
 import { OPENAEC_ENABLED, allowsExternalServices } from '@/services/buildFlags';
 import { formatMoneyKeepZero, formatMoneyWhole } from '@/utils/formatting';
 import './ChatPanel.css';
@@ -115,6 +117,11 @@ export function ChatPanel({ embedded = false }: { embedded?: boolean }) {
   useAppStore(s => s.items);
   useAppStore(s => s.undoStack);
   const pendingCount = messages.filter(m => m.status === 'pending').length;
+  // Zonder AI-dienst beantwoordt de assistent alleen vragen uit de begroting zelf;
+  // een vrije opdracht als "verhoog met 10%" bieden we dan niet als voorbeeld aan,
+  // en de voorbeeldregel alleen als de lokale grammatica hem in deze taal begrijpt.
+  const aiAvailable = allowsExternalServices()
+    && ((OPENAEC_ENABLED && !!accountsUser) || !!localStore.getItem('ocs-anthropic-key'));
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -152,8 +159,7 @@ Staartkosten: ${staartItems.map(s => `${s.description} ${s.staartPercentage ?? '
     historyText: string,
     chatHistory: { role: 'user' | 'assistant'; content: string }[],
     contextBlock: string,
-    chapters: { code: string; description: string; total: number }[],
-    bvo: number | undefined,
+    local: Omit<LocalAnswerContext, 'formatMoney'>,
   ): Promise<string> => {
     const apiKey = allowsExternalServices() ? (localStore.getItem('ocs-anthropic-key') || '') : '';
 
@@ -192,27 +198,7 @@ Staartkosten: ${staartItems.map(s => `${s.description} ${s.staartPercentage ?? '
     // (2) geen AI — lokaal antwoord uit de snapshot
     const localActions = parseLocalBudgetCommand(text);
     if (localActions) return `${uiText('chat.localProposal', 'I propose one estimate line. Check the details, then click Apply.')}\n\n\`\`\`ocs-acties\n${JSON.stringify({ acties: localActions })}\n\`\`\``;
-    const total = chapters.reduce((s, c) => s + c.total, 0);
-    const lower = text.toLowerCase();
-    const fmtTotal = formatWholeMoney(total);
-    const chapterList = chapters.map(c => `- ${c.code} ${c.description}: ${formatWholeMoney(c.total)}`).join('\n');
-    if (lower.includes('totaal') || lower.includes('kosten') || lower.includes('prijs') || /\b(total|costs?|prices?)\b/.test(lower)) {
-      return i18next.t('chat.localTotal', { total: fmtTotal, list: chapterList });
-    }
-    if (lower.includes('hoofdstuk') || lower.includes('overzicht') || /\b(chapters?|overview)\b/.test(lower)) {
-      return i18next.t('chat.localChapters', { count: chapters.length, list: chapterList, total: fmtTotal });
-    }
-    if (lower.includes('duurste') || lower.includes('grootste') || /\b(largest|biggest|expensive)\b/.test(lower)) {
-      const sorted = [...chapters].sort((a, b) => b.total - a.total);
-      const list = sorted.slice(0, 5).map((c, i) => `${i + 1}. ${c.code} ${c.description}: ${formatWholeMoney(c.total)} (${total ? Math.round(c.total / total * 100) : 0}%)`).join('\n');
-      return i18next.t('chat.localTop', { list });
-    }
-    if (lower.includes('m2') || lower.includes('per vierkante meter') || lower.includes('bvo') || /per square met(er|re)/.test(lower)) {
-      return bvo && bvo > 0
-        ? i18next.t('chat.localBvo', { bvo, value: formatWholeMoney(total / bvo) })
-        : i18next.t('chat.localNoBvo');
-    }
-    return i18next.t('chat.localHelp');
+    return localAnswer(text, { ...local, formatMoney: formatWholeMoney });
   }, [accountsUser, accountsAiComplete, buildSystemPrompt]);
 
   const handleSend = useCallback(async () => {
@@ -227,6 +213,7 @@ Staartkosten: ${staartItems.map(s => `${s.description} ${s.staartPercentage ?? '
     const chapters = store.items.filter(i => i.rowType === 'chapter' && i.depth === 0)
       .map(c => ({ code: c.code, description: c.description, total: c.total }));
     const bvo = store.schedule?.projectProperties?.find((p: any) => p.name === 'BVO')?.value ?? undefined;
+    const hours = totalUrenAll(store.items);
     const priorMessages = recentHistory(store.chats[docId] ?? []);
     const historyText = priorMessages
       .map(m => `${m.role === 'user' ? 'Gebruiker' : 'Assistent'}: ${m.content}`)
@@ -241,7 +228,7 @@ Staartkosten: ${staartItems.map(s => `${s.description} ${s.staartPercentage ?? '
     setInput('');
 
     try {
-      const raw = await computeAnswer(text, historyText, chatHistory, contextBlock, chapters, bvo);
+      const raw = await computeAnswer(text, historyText, chatHistory, contextBlock, { chapters, bvo, hours });
       const { acties, cleanText } = parseActies(raw);
       const errors = validateActies(acties, store.items);
       const inhoud = [cleanText || (acties.length ? '' : raw), errors.map(error => `✖ ${error}`).join('\n')].filter(Boolean).join('\n\n');
@@ -280,7 +267,7 @@ Staartkosten: ${staartItems.map(s => `${s.description} ${s.staartPercentage ?? '
   };
 
   return (
-    <div className={`chat-panel${embedded ? ' chat-panel-embedded' : ''}`}>
+    <div className={`chat-panel${embedded ? ' chat-panel-embedded' : ''}`} data-help-topic="assistant">
       <div className="chat-header">
         <div className="chat-header-titles">
           <span className="chat-title">✨ {t('chat.title')}</span>
@@ -335,9 +322,11 @@ Staartkosten: ${staartItems.map(s => `${s.description} ${s.staartPercentage ?? '
           {[
             t('chat.chip1'),
             t('chat.chip2'),
-            t('chat.chip3'),
-            ...(firstPostNr ? [uiText('chat.example', 'Add under {{parent}} a line: 12 m³ Concrete C30 at {{price}}', { parent: firstPostNr, price: formatWholeMoney(145) })] : []),
-          ].map((s) => (
+            ...(aiAvailable ? [t('chat.chip3')] : []),
+            ...(firstPostNr ? [aiAvailable
+              ? uiText('chat.example', 'Add under {{parent}} a line: 12 m³ Concrete C30 at {{price}}', { parent: firstPostNr, price: formatWholeMoney(145) })
+              : localAddLineExample(firstPostNr, formatWholeMoney(145))] : []),
+          ].filter((s): s is string => !!s).map((s) => (
             <button key={s} className="chat-chip" onClick={() => { setInput(s); inputRef.current?.focus(); }}>
               {s}
             </button>

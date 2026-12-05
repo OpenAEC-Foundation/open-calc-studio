@@ -530,7 +530,7 @@
     "unknownError": "unknown error",
     "errNotSignedIn": "⚠️ Not (or no longer) signed in to OpenAEC. Sign in again via the top-right button and then try again.\n\n_Detail: {{detail}}_",
     "errNoCredits": "⚠️ Your OpenAEC AI credit (tokens) has run out. Buy additional tokens in the OpenAEC portal and try again.",
-    "errNoConnection": "⚠️ No connection to the OpenAEC service. Is the accounts server running (localhost:4000)?\n\n_Detail: {{detail}}_",
+    "errNoConnection": "⚠️ No connection to the OpenAEC service. Check your internet connection and try again.\n\n_Detail: {{detail}}_",
     "errServer": "⚠️ The OpenAEC AI service returned a server error ({{status}}) — this is a server-side issue.\n\n_Detail: {{detail}}_",
     "errGeneric": "⚠️ AI call failed{{statusSuffix}}.\n\n_Detail: {{detail}}_",
     "errTruncated": "⚠️ The answer was too long and was cut off, so no changes were proposed. Ask for fewer rows at a time.",
@@ -539,7 +539,9 @@
     "localTop": "The most expensive chapters:\n{{list}}",
     "localBvo": "With a gross floor area of {{bvo}} m² the cost price is **{{value}}/m²** excl. VAT.",
     "localNoBvo": "No gross floor area is set. Set it via the properties panel to calculate the cost per m².",
-    "localHelp": "I can help you with questions about your estimate. Try for example:\n- \"What is the total?\"\n- \"What are the most expensive chapters?\"\n- \"How much per m²?\"\n\n💡 For the full AI assistant: sign in with OpenAEC or set an Anthropic API key."
+    "localHelp": "I answer questions from the open estimate itself. Try for example:\n- \"{{q1}}\"\n- \"{{q2}}\"\n- \"How much per m²?\"",
+    "localHelpAddLine": "You can also add a line, for example: \"{{example}}\". The proposal appears for review first.",
+    "localHours": "This estimate contains **{{hours}} labour hours** in total."
   },
   "pdfViewer": {
     "openPdf": "📁 Open PDF",

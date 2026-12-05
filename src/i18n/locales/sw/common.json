@@ -466,7 +466,7 @@
     "unknownError": "hitilafu isiyojulikana",
     "errNotSignedIn": "⚠️ Hujaingia (au hujaendelea kuwa umeingia) kwenye OpenAEC. Ingia tena kupitia kitufe cha juu kulia kisha ujaribu tena.\n\n_Maelezo: {{detail}}_",
     "errNoCredits": "⚠️ Salio lako la AI la OpenAEC (tokeni) limeisha. Nunua tokeni zaidi kwenye lango la OpenAEC kisha ujaribu tena.",
-    "errNoConnection": "⚠️ Hakuna muunganisho na huduma ya OpenAEC. Je, seva ya akaunti inafanya kazi (localhost:4000)?\n\n_Maelezo: {{detail}}_",
+    "errNoConnection": "⚠️ Hakuna muunganisho na huduma ya OpenAEC. Kagua muunganisho wako wa intaneti kisha ujaribu tena.\n\n_Maelezo: {{detail}}_",
     "errServer": "⚠️ Huduma ya AI ya OpenAEC imerudisha hitilafu ya seva ({{status}}) — hili ni tatizo la upande wa seva.\n\n_Maelezo: {{detail}}_",
     "errGeneric": "⚠️ Wito wa AI umeshindikana{{statusSuffix}}.\n\n_Maelezo: {{detail}}_",
     "errTruncated": "⚠️ Jibu lilikuwa refu mno na likakatwa, kwa hiyo hakuna mabadiliko yaliyopendekezwa. Omba mistari michache kwa wakati mmoja.",
@@ -475,7 +475,9 @@
     "localTop": "Sura ghali zaidi:\n{{list}}",
     "localBvo": "Kwa eneo la sakafu la jumla la {{bvo}} m², bei ya gharama ni **{{value}}/m²** bila VAT.",
     "localNoBvo": "Eneo la sakafu la jumla halijawekwa. Liweke kupitia paneli ya sifa ili kukokotoa gharama kwa kila m².",
-    "localHelp": "Ninaweza kukusaidia kwa maswali kuhusu makadirio yako. Jaribu kwa mfano:\n- \"Jumla ni kiasi gani?\"\n- \"Ni sura zipi ghali zaidi?\"\n- \"Ni kiasi gani kwa kila m²?\"\n\n💡 Kwa msaidizi kamili wa AI: ingia kwa OpenAEC au weka ufunguo wa Anthropic API."
+    "localHelp": "Ninajibu maswali moja kwa moja kutoka kwenye makadirio yaliyofunguliwa. Jaribu kwa mfano:\n- \"{{q1}}\"\n- \"{{q2}}\"\n- \"Gharama kwa kila m² ni kiasi gani?\"",
+    "localHelpAddLine": "Unaweza pia kuongeza mstari, kwa mfano: \"{{example}}\". Pendekezo huonyeshwa kwanza ili ulikague.",
+    "localHours": "Makadirio haya yana jumla ya **saa {{hours}} za kazi**."
   },
   "pdfViewer": {
     "openPdf": "📁 Fungua PDF",

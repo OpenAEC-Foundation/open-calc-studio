@@ -466,7 +466,7 @@
     "unknownError": "kesalahan tidak dikenal",
     "errNotSignedIn": "⚠️ Anda tidak (lagi) masuk ke OpenAEC. Masuk kembali lewat tombol di kanan atas lalu coba lagi.\n\n_Detail: {{detail}}_",
     "errNoCredits": "⚠️ Kredit AI OpenAEC (token) Anda habis. Beli token tambahan di portal OpenAEC lalu coba lagi.",
-    "errNoConnection": "⚠️ Tidak ada koneksi ke layanan OpenAEC. Apakah server akun berjalan (localhost:4000)?\n\n_Detail: {{detail}}_",
+    "errNoConnection": "⚠️ Tidak ada koneksi ke layanan OpenAEC. Periksa koneksi internet Anda lalu coba lagi.\n\n_Detail: {{detail}}_",
     "errServer": "⚠️ Layanan AI OpenAEC mengembalikan kesalahan server ({{status}}) — ini masalah di sisi server.\n\n_Detail: {{detail}}_",
     "errGeneric": "⚠️ Panggilan AI gagal{{statusSuffix}}.\n\n_Detail: {{detail}}_",
     "errTruncated": "⚠️ Jawabannya terlalu panjang dan terpotong, jadi tidak ada perubahan yang diusulkan. Minta lebih sedikit baris sekaligus.",
@@ -475,7 +475,9 @@
     "localTop": "Bab yang paling mahal:\n{{list}}",
     "localBvo": "Dengan luas lantai bruto {{bvo}} m², harga pokoknya adalah **{{value}}/m²** tanpa PPN.",
     "localNoBvo": "Luas lantai bruto belum diisi. Isi lewat panel properti untuk menghitung biaya per m².",
-    "localHelp": "Saya dapat membantu menjawab pertanyaan tentang anggaran Anda. Coba misalnya:\n- \"Berapa totalnya?\"\n- \"Bab mana yang paling mahal?\"\n- \"Berapa per m²?\"\n\n💡 Untuk asisten AI lengkap: masuk dengan OpenAEC atau isi kunci API Anthropic."
+    "localHelp": "Saya menjawab pertanyaan langsung dari anggaran yang terbuka. Coba misalnya:\n- \"{{q1}}\"\n- \"{{q2}}\"\n- \"Berapa biaya per m²?\"",
+    "localHelpAddLine": "Anda juga dapat menambahkan baris, misalnya: \"{{example}}\". Usulan ditampilkan dulu untuk diperiksa.",
+    "localHours": "Anggaran ini berisi total **{{hours}} jam kerja**."
   },
   "pdfViewer": {
     "openPdf": "📁 Buka PDF",

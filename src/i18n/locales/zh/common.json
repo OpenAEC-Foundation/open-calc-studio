@@ -466,7 +466,7 @@
     "unknownError": "未知错误",
     "errNotSignedIn": "⚠️ 尚未（或不再）登录 OpenAEC。请通过右上角按钮重新登录后再试。\n\n_详情：{{detail}}_",
     "errNoCredits": "⚠️ 您的 OpenAEC AI 额度（令牌）已用尽。请在 OpenAEC 门户购买额外令牌后再试。",
-    "errNoConnection": "⚠️ 无法连接 OpenAEC 服务。账户服务器是否正在运行（localhost:4000）？\n\n_详情：{{detail}}_",
+    "errNoConnection": "⚠️ 无法连接 OpenAEC 服务。请检查网络连接后重试。\n\n_详情：{{detail}}_",
     "errServer": "⚠️ OpenAEC AI 服务返回服务器错误（{{status}}）—— 这是服务端问题。\n\n_详情：{{detail}}_",
     "errGeneric": "⚠️ AI 调用失败{{statusSuffix}}。\n\n_详情：{{detail}}_",
     "errTruncated": "⚠️ 回答过长已被截断，因此未提出任何更改。请一次请求更少的行。",
@@ -475,7 +475,9 @@
     "localTop": "最贵的章节：\n{{list}}",
     "localBvo": "按建筑面积 {{bvo}} m² 计算，成本价为 **{{value}}/m²**（不含增值税）。",
     "localNoBvo": "尚未设置建筑面积。请在属性面板中设置，以便计算每 m² 成本。",
-    "localHelp": "我可以解答关于预算的问题。例如：\n- “合计是多少？”\n- “哪些章节最贵？”\n- “每 m² 多少钱？”\n\n💡 如需完整 AI 助手：请使用 OpenAEC 登录或设置 Anthropic API 密钥。"
+    "localHelp": "我直接根据打开的预算回答问题。例如可以试试：\n- “{{q1}}”\n- “{{q2}}”\n- “每 m² 多少钱？”",
+    "localHelpAddLine": "你也可以添加一行，例如：“{{example}}”。建议会先显示出来供你检查。",
+    "localHours": "此预算共包含 **{{hours}} 个人工工时**。"
   },
   "pdfViewer": {
     "openPdf": "📁 打开 PDF",

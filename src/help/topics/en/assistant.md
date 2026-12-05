@@ -20,12 +20,15 @@ The standard version of Open Calc Studio has no connection to an AI service. The
 
 - the total, with a breakdown per chapter ("What is the total?");
 - the list of chapters with their amounts ("Which chapters are there?");
-- the five most expensive chapters ("What is the most expensive?");
-- the cost per square metre ("How much per square metre?"). This uses the key figure **BVO** (gross floor area) under **Project key figures** in **Project details** on the **Budget** tab.
+- the five most expensive chapters ("What is the most expensive chapter?");
+- the total number of labour hours ("How many hours are there in total?");
+- the cost per square metre ("How much per m²?"). This uses the key figure **BVO** (gross floor area) under **Project key figures** in **Project details** on the **Budget** tab.
 
 It can also add one line when you type it in this form: "Add under 21.01 a line: 12 m³ Concrete C30 at 145". Use the number of an existing estimate item, then quantity, unit, description and price. Hours cannot be added this way.
 
-Other questions, such as the suggestion buttons about hours or raising a quantity by 10%, need the full AI assistant, which only some versions of the program have.
+The assistant understands these questions in English and Dutch. In other languages it understands its own suggestion buttons and questions that contain "m²"; adding a line works only with the English or Dutch form above. The suggestion buttons only show what works in your version.
+
+Other questions and changes, such as raising a quantity by 10%, need the full AI assistant, which only some versions of the program have.
 
 ## Checking a proposal
 

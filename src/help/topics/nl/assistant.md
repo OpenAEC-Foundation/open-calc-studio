@@ -20,12 +20,15 @@ De standaardversie van Open Calc Studio heeft geen verbinding met een AI-dienst.
 
 - het totaal, met de verdeling per hoofdstuk ("Wat is het totaal?");
 - de hoofdstukken met hun bedragen ("Welke hoofdstukken zijn er?");
-- de vijf duurste hoofdstukken ("Wat is het duurste?");
-- de kosten per vierkante meter ("Hoeveel per vierkante meter?"). Daarvoor gebruikt hij het kengetal **BVO** bij **Projectkengetallen** in **Projectgegevens** op het tabblad **Begroting**.
+- de vijf duurste hoofdstukken ("Wat is het duurste hoofdstuk?");
+- het totaal aantal arbeidsuren ("Hoeveel uren zitten er in totaal in?");
+- de kosten per vierkante meter ("Wat kost het per m²?"). Daarvoor gebruikt hij het kengetal **BVO** bij **Projectkengetallen** in **Projectgegevens** op het tabblad **Begroting**.
 
 Hij kan ook één regel toevoegen als je die zo intypt: "Voeg onder 21.01 een regel toe: 12 m³ Beton C30 à 145". Gebruik het nummer van een bestaande begrotingspost, dan aantal, eenheid, omschrijving en prijs. Uren kun je zo niet toevoegen.
 
-Andere vragen, zoals de voorbeeldknoppen over uren of een aantal met 10% verhogen, vragen om de volledige AI-assistent, die alleen sommige versies van het programma hebben.
+De assistent begrijpt deze vragen in het Nederlands en het Engels. In andere talen begrijpt hij zijn eigen voorbeeldknoppen en vragen waarin "m²" staat; een regel toevoegen gaat alleen met de Nederlandse of Engelse vorm hierboven. De voorbeeldknoppen tonen alleen wat in jouw versie werkt.
+
+Andere vragen en opdrachten, zoals een aantal met 10% verhogen, vragen om de volledige AI-assistent, die alleen sommige versies van het programma hebben.
 
 ## Een voorstel controleren
 

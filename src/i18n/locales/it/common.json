@@ -466,7 +466,7 @@
     "unknownError": "errore sconosciuto",
     "errNotSignedIn": "⚠️ Non sei (più) connesso a OpenAEC. Accedi di nuovo con il pulsante in alto a destra e riprova.\n\n_Dettaglio: {{detail}}_",
     "errNoCredits": "⚠️ Il tuo credito IA OpenAEC (token) è esaurito. Acquista altri token nel portale OpenAEC e riprova.",
-    "errNoConnection": "⚠️ Nessuna connessione al servizio OpenAEC. Il server degli account è in esecuzione (localhost:4000)?\n\n_Dettaglio: {{detail}}_",
+    "errNoConnection": "⚠️ Nessuna connessione al servizio OpenAEC. Controlla la connessione a Internet e riprova.\n\n_Dettaglio: {{detail}}_",
     "errServer": "⚠️ Il servizio IA di OpenAEC ha restituito un errore del server ({{status}}): il problema è lato server.\n\n_Dettaglio: {{detail}}_",
     "errGeneric": "⚠️ Chiamata IA non riuscita{{statusSuffix}}.\n\n_Dettaglio: {{detail}}_",
     "errTruncated": "⚠️ La risposta era troppo lunga ed è stata troncata, quindi non è stata proposta alcuna modifica. Chiedi meno righe alla volta.",
@@ -475,7 +475,9 @@
     "localTop": "I capitoli più cari:\n{{list}}",
     "localBvo": "Con una superficie lorda di pavimento di {{bvo}} m² il costo è di **{{value}}/m²** IVA esclusa.",
     "localNoBvo": "Non è impostata alcuna superficie lorda di pavimento. Impostala dal pannello delle proprietà per calcolare il costo al m².",
-    "localHelp": "Posso aiutarti con domande sul tuo computo. Prova ad esempio:\n- «Qual è il totale?»\n- «Quali sono i capitoli più cari?»\n- «Quanto al m²?»\n\n💡 Per l'assistente IA completo: accedi con OpenAEC oppure imposta una chiave API Anthropic."
+    "localHelp": "Rispondo alle domande partendo dal computo aperto. Prova ad esempio:\n- «{{q1}}»\n- «{{q2}}»\n- «Quanto costa al m²?»",
+    "localHelpAddLine": "Puoi anche aggiungere una riga, ad esempio: «{{example}}». La proposta appare prima per la verifica.",
+    "localHours": "Questo computo contiene in totale **{{hours}} ore di manodopera**."
   },
   "pdfViewer": {
     "openPdf": "📁 Apri PDF",

@@ -466,7 +466,7 @@
     "unknownError": "erro desconhecido",
     "errNotSignedIn": "⚠️ Não tem (ou já não tem) sessão iniciada na OpenAEC. Inicie sessão novamente no botão do canto superior direito e tente de novo.\n\n_Detalhe: {{detail}}_",
     "errNoCredits": "⚠️ O seu crédito de IA da OpenAEC (tokens) esgotou-se. Adquira mais tokens no portal OpenAEC e tente de novo.",
-    "errNoConnection": "⚠️ Sem ligação ao serviço OpenAEC. O servidor de contas está em execução (localhost:4000)?\n\n_Detalhe: {{detail}}_",
+    "errNoConnection": "⚠️ Sem ligação ao serviço OpenAEC. Verifique a sua ligação à Internet e tente novamente.\n\n_Detalhe: {{detail}}_",
     "errServer": "⚠️ O serviço de IA da OpenAEC devolveu um erro de servidor ({{status}}) — o problema é do lado do servidor.\n\n_Detalhe: {{detail}}_",
     "errGeneric": "⚠️ A chamada de IA falhou{{statusSuffix}}.\n\n_Detalhe: {{detail}}_",
     "errTruncated": "⚠️ A resposta era demasiado longa e foi cortada, por isso não foram propostas alterações. Peça menos linhas de cada vez.",
@@ -475,7 +475,9 @@
     "localTop": "Os capítulos mais caros:\n{{list}}",
     "localBvo": "Com uma área bruta de construção de {{bvo}} m², o preço de custo é de **{{value}}/m²** sem IVA.",
     "localNoBvo": "Não está definida qualquer área bruta de construção. Defina-a no painel de propriedades para calcular o custo por m².",
-    "localHelp": "Posso ajudar com perguntas sobre o seu orçamento. Experimente, por exemplo:\n- «Qual é o total?»\n- «Quais são os capítulos mais caros?»\n- «Quanto por m²?»\n\n💡 Para o assistente de IA completo: inicie sessão com OpenAEC ou defina uma chave de API Anthropic."
+    "localHelp": "Respondo a perguntas a partir do orçamento aberto. Experimente por exemplo:\n- «{{q1}}»\n- «{{q2}}»\n- «Quanto custa por m²?»",
+    "localHelpAddLine": "Também pode adicionar uma linha, por exemplo: «{{example}}». A proposta aparece primeiro para revisão.",
+    "localHours": "Este orçamento contém no total **{{hours}} horas de mão de obra**."
   },
   "pdfViewer": {
     "openPdf": "📁 Abrir PDF",
