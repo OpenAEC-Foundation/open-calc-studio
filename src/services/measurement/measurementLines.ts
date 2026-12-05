@@ -1,8 +1,8 @@
-import type { CostItem, CostSchedule, MeasurementField, MeasurementLine } from '@/types/costModel';
+import type { CostItem, CostSchedule, MeasurementCell, MeasurementColumn, MeasurementColumnKey, MeasurementField, MeasurementLine } from '@/types/costModel';
 import { isValidDecimals, roundHalfUp } from '@/services/calculation/priceRounding';
 import { parseNumericInput } from '@/utils/numericInput';
 import { parseLocaleNumber } from '@/utils/formatting';
-import { evaluateLineExpression } from './lineExpression';
+import { evaluateLineExpression, inlineColumnVariables, usesColumnVariables } from './lineExpression';
 
 /**
  * Meetregels (afmetingenstaat) onder een post, #96. De hoeveelheid van een
@@ -60,10 +60,10 @@ export function canHaveMeasurementLines(item: Pick<CostItem, 'rowType' | 'id'>):
   return (item.rowType === 'begrotingspost' || item.rowType === 'bewakingspost') && !item.id.startsWith('footer:');
 }
 
-/** De post zonder meetregels (en hun inklapstand): voor wegen die een koppeling zetten buiten updateItem om. */
-export function withoutMeasurementLines<T extends Pick<CostItem, 'measurementLines' | 'measurementLinesCollapsed'>>(item: T): T {
-  if (!item.measurementLines) return item;
-  const { measurementLines: _lines, measurementLinesCollapsed: _collapsed, ...rest } = item;
+/** De post zonder meetregels (en hun inklapstand en eigen kolommen): voor wegen die een koppeling zetten buiten updateItem om. */
+export function withoutMeasurementLines<T extends Pick<CostItem, 'measurementLines' | 'measurementLinesCollapsed' | 'measurementColumns'>>(item: T): T {
+  if (!item.measurementLines && !item.measurementColumns) return item;
+  const { measurementLines: _lines, measurementLinesCollapsed: _collapsed, measurementColumns: _columns, ...rest } = item;
   return rest as T;
 }
 
@@ -71,22 +71,68 @@ export function hasMeasurementLines(item: Pick<CostItem, 'measurementLines'>): b
   return (item.measurementLines?.length ?? 0) > 0;
 }
 
+/** Sleutels van de eigen kolommen (#139), ook de letters in een regelformule. */
+export const MEASUREMENT_COLUMN_KEYS: readonly MeasurementColumnKey[] = ['e', 'f', 'g', 'h'];
+/** Hoeveel eigen kolommen een post kan hebben. */
+export const MAX_MEASUREMENT_COLUMNS = MEASUREMENT_COLUMN_KEYS.length;
+
+export function isMeasurementColumnKey(cell: unknown): cell is MeasurementColumnKey {
+  return typeof cell === 'string' && (MEASUREMENT_COLUMN_KEYS as readonly string[]).includes(cell);
+}
+
+/** De getalvakken van een post in volgorde: de vaste maten en dan de eigen kolommen. */
+export function measurementCells(item: Pick<CostItem, 'measurementColumns'> | null | undefined): MeasurementCell[] {
+  const columns = item?.measurementColumns ?? [];
+  return columns.length === 0 ? [...MEASUREMENT_FIELDS] : [...MEASUREMENT_FIELDS, ...columns.map((c) => c.key)];
+}
+
+/** Het getal in een vak, ook van een eigen kolom; leeg is `null`. */
+export function cellValue(line: MeasurementLine, cell: MeasurementCell): number | null {
+  return isMeasurementColumnKey(cell) ? line.extra?.[cell] ?? null : line[cell] ?? null;
+}
+
+/** De regel met dit getal in dit vak (een kopie). Een leeg vak van een eigen kolom gaat uit `extra`. */
+export function withCellValue(line: MeasurementLine, cell: MeasurementCell, value: number | null): MeasurementLine {
+  if (!isMeasurementColumnKey(cell)) return { ...line, [cell]: value };
+  const extra = { ...(line.extra ?? {}) };
+  if (value == null) delete extra[cell]; else extra[cell] = value;
+  const { extra: _old, ...rest } = line;
+  return Object.keys(extra).length > 0 ? { ...rest, extra } : rest;
+}
+
+/** De ingevulde getallen in de eigen kolommen van een regel, in sleutelvolgorde. */
+function columnFactors(line: MeasurementLine): number[] {
+  if (!line.extra) return [];
+  return MEASUREMENT_COLUMN_KEYS.map((k) => line.extra![k]).filter((v): v is number => v != null && Number.isFinite(v));
+}
+
 /**
- * Uitkomst van één regel: het product van de ingevulde vakken. Lege vakken
- * tellen niet mee; zijn ze allemaal leeg, dan is de regel 0 (een regel met
- * alleen een omschrijving is een opmerking). Een tussentotaal telt niet mee.
+ * Uitkomst van één regel: het product van de ingevulde vakken, ook die van
+ * de eigen kolommen (#139). Lege vakken tellen niet mee; zijn ze allemaal
+ * leeg, dan is de regel 0 (een regel met alleen een omschrijving is een
+ * opmerking). Een tussentotaal telt niet mee.
+ *
+ * Met een regelformule: gebruikt die een eigen kolom (`a*b*c+e`), dan
+ * bepaalt de formule alles; anders (ook bij een standaardvorm) vermenigvuldigen
+ * de ingevulde eigen kolommen de uitkomst van de formule.
  */
 export function lineValue(line: MeasurementLine, decimals: number = MEASUREMENT_DECIMALS): number {
   const round = (n: number): number => roundHalfUp(n, decimals);
   if (line.subtotal) return 0;
   if (line.expression) {
     // Regelformule: lege vakken tellen als 0; een formule die niets oplevert telt als 0.
-    const v = evaluateLineExpression(line.expression, { a: line.count, b: line.length, c: line.width, d: line.height });
+    const v = evaluateLineExpression(line.expression, {
+      a: line.count, b: line.length, c: line.width, d: line.height,
+      e: line.extra?.e, f: line.extra?.f, g: line.extra?.g, h: line.extra?.h,
+    });
     if (v === null) return 0;
+    const extra = usesColumnVariables(line.expression) ? [] : columnFactors(line);
     // Eén kale letter ("a"): dat vak zelf, zoals getypt, net als een regel met één ingevuld vak.
-    return /^[abcd]$/.test(line.expression) ? v : round(v);
+    if (extra.length === 0) return /^[a-h]$/.test(line.expression) ? v : round(v);
+    return round(extra.reduce((p, f) => p * f, v));
   }
-  const factors = MEASUREMENT_FIELDS.map((f) => line[f]).filter((v): v is number => v != null && Number.isFinite(v));
+  const factors = [...MEASUREMENT_FIELDS.map((f) => line[f]), ...columnFactors(line)]
+    .filter((v): v is number => v != null && Number.isFinite(v));
   if (factors.length === 0) return 0;
   // Eén ingevuld vak: dat getal zelf, zoals getypt. Anders zou een post met
   // aantal 10,12345 bij de eerste meetregel stil naar 10,123 springen.
@@ -134,6 +180,120 @@ export function newMeasurementLine(partial: Partial<MeasurementLine> = {}): Meas
     height: null,
     ...partial,
   };
+}
+
+// --- Eigen kolommen (#139) ---
+
+/** Langste naam van een eigen kolom. */
+export const MAX_COLUMN_NAME_LENGTH = 24;
+
+/** Naam zoals hij bewaard wordt: zonder spaties eromheen, enkele spaties, geen haken (die horen bij een verwijzing). */
+export function cleanColumnName(name: string): string {
+  return name.replace(/[[\]{}]/g, '').replace(/\s+/g, ' ').trim().slice(0, MAX_COLUMN_NAME_LENGTH);
+}
+
+/** Vergelijkbare vorm van een naam: hoofdletters en spaties tellen niet. */
+export const columnNameKey = (name: string): string => name.replace(/\s+/g, '').toLocaleUpperCase();
+
+export type ColumnNameProblem = 'empty' | 'duplicate' | 'reserved';
+
+/**
+ * Wat er mis is met een naam voor een eigen kolom, of `undefined`. Een naam
+ * mag niet leeg zijn, niet twee keer voorkomen in de post, en niet gelijk
+ * zijn aan een code van een vaste maat (`reserved`, bv. "L"): dan zou
+ * `[R1.L]` twee dingen kunnen betekenen. `except` is de kolom die hernoemd wordt.
+ */
+export function columnNameProblem(
+  name: string,
+  columns: readonly MeasurementColumn[],
+  reserved: readonly string[],
+  except?: MeasurementColumnKey,
+): ColumnNameProblem | undefined {
+  const clean = cleanColumnName(name);
+  if (!clean) return 'empty';
+  const key = columnNameKey(clean);
+  if (reserved.some((r) => columnNameKey(r) === key)) return 'reserved';
+  if (columns.some((c) => c.key !== except && columnNameKey(c.name) === key)) return 'duplicate';
+  return undefined;
+}
+
+/**
+ * Of de kolom ergens gebruikt wordt: een getal of formule erin, een
+ * verwijzing ernaar, of zijn letter in een regelformule. Weghalen vraagt dan
+ * eerst, en een nieuwe kolom neemt deze letter niet.
+ */
+export function columnInUse(lines: readonly MeasurementLine[], key: MeasurementColumnKey): boolean {
+  const ref = new RegExp(`\\{r:[^{}]+:${key}\\}`);
+  return lines.some((l) => (l.extra?.[key] != null) || l.formulas?.[key] !== undefined
+    || Object.values(l.formulas ?? {}).some((f) => !!f && ref.test(f))
+    || (!!l.expression && new RegExp(`(^|[^A-Za-z])${key}([^A-Za-z0-9]|$)`, 'i').test(l.expression)));
+}
+
+/**
+ * Een nieuwe eigen kolom achteraan, met de eerste vrije letter. Een letter
+ * die een formule nog noemt (van een weggehaalde kolom) wordt overgeslagen,
+ * zodat zo'n formule niet ineens naar de nieuwe kolom wijst. `undefined` als
+ * de post al het maximum heeft of geen letter vrij is.
+ */
+export function addMeasurementColumn(
+  columns: readonly MeasurementColumn[] | undefined,
+  lines: readonly MeasurementLine[],
+  name: string,
+): { columns: MeasurementColumn[]; key: MeasurementColumnKey } | undefined {
+  const current = columns ?? [];
+  if (current.length >= MAX_MEASUREMENT_COLUMNS) return undefined;
+  const used = new Set(current.map((c) => c.key));
+  const key = MEASUREMENT_COLUMN_KEYS.find((k) => !used.has(k) && !columnInUse(lines, k))
+    ?? MEASUREMENT_COLUMN_KEYS.find((k) => !used.has(k));
+  if (!key) return undefined;
+  return { columns: [...current, { key, name: cleanColumnName(name) }], key };
+}
+
+/** Een eigen kolom weg: ook de getallen en formules in die kolom. Een verwijzing ernaar wordt een ontbrekende bron. */
+export function removeMeasurementColumn(
+  columns: readonly MeasurementColumn[] | undefined,
+  lines: readonly MeasurementLine[],
+  key: MeasurementColumnKey,
+): { columns: MeasurementColumn[]; lines: MeasurementLine[] } {
+  const next = lines.map((line) => {
+    let out = line;
+    if (line.extra?.[key] != null) out = withCellValue(out, key, null);
+    if (line.formulas?.[key] !== undefined) {
+      const { [key]: _gone, ...formulas } = line.formulas;
+      const { formulas: _f, ...rest } = out;
+      out = Object.keys(formulas).length > 0 ? { ...rest, formulas } : rest;
+    }
+    return out;
+  });
+  return { columns: (columns ?? []).filter((c) => c.key !== key), lines: next };
+}
+
+/**
+ * Een regel zoals hij naar BC3 gaat, dat maar vier vaste vakken kent (#139):
+ * de eigen kolommen worden verrekend, zodat de uitkomst gelijk blijft. Zonder
+ * formule gaat hun product in het aantal; een regelformule krijgt hun getal
+ * op de plek van de letter, of wordt ermee vermenigvuldigd. De naam van de
+ * kolom gaat verloren. Een regel zonder eigen kolommen komt ongewijzigd terug.
+ */
+export function foldMeasurementColumns(line: MeasurementLine): MeasurementLine {
+  if (!line.extra) return line;
+  const { extra, ...rest } = line;
+  const factors = columnFactors(line);
+  if (line.subtotal || factors.length === 0) return rest;
+  if (line.expression) {
+    if (usesColumnVariables(line.expression)) {
+      const inlined = inlineColumnVariables(line.expression, extra);
+      return inlined ? { ...rest, expression: inlined } : rest;
+    }
+    const factor = factors.map((f) => (f < 0 ? `(${f})` : String(f))).join('*');
+    return { ...rest, expression: `(${line.expression})*${factor}` };
+  }
+  const product = factors.reduce((p, f) => p * f, 1);
+  // Het aantal krijgt de factor erbij; een formule in het aantal klopt dan niet meer.
+  const { count: _formula, ...formulas } = rest.formulas ?? {};
+  const out: MeasurementLine = { ...rest, count: line.count == null ? product : line.count * product };
+  if (Object.keys(formulas).length > 0) out.formulas = formulas; else delete out.formulas;
+  return out;
 }
 
 /** Kolommen van het tabelletje in volgorde, zoals een geplakt blok ze vult. */
@@ -298,7 +458,7 @@ export interface MeasurementPasteResult {
   invalidLines: number[];
   /** Regelnummers waar een eenheid achter een getal is weggelaten ("12 m" → 12). */
   unitLines: number[];
-  /** Er stonden gevulde kolommen rechts van Hoogte; die zijn niet geplakt. */
+  /** Er stonden gevulde kolommen rechts van de laatste kolom; die zijn niet geplakt. */
   droppedColumns: boolean;
   /**
    * Een dubbelzinnig getal ("1,250") dat volgens de taal van de app is
@@ -324,12 +484,15 @@ export interface MeasurementPasteResult {
 export function pasteIntoMeasurementLines(
   lines: readonly MeasurementLine[],
   startIndex: number,
-  startField: 'description' | MeasurementField,
+  startField: 'description' | MeasurementCell,
   rows: readonly (readonly string[])[],
   appDecimal: ',' | '.' = '.',
+  columnKeys: readonly MeasurementColumnKey[] = [],
 ): MeasurementPasteResult {
-  const firstColumn = Math.max(0, MEASUREMENT_PASTE_COLUMNS.indexOf(startField));
-  const columnAt = (c: number) => MEASUREMENT_PASTE_COLUMNS[firstColumn + c];
+  // Na Hoogte de eigen kolommen van de post (#139), in hun volgorde.
+  const pasteColumns: readonly ('description' | MeasurementCell)[] = [...MEASUREMENT_PASTE_COLUMNS, ...columnKeys];
+  const firstColumn = Math.max(0, pasteColumns.indexOf(startField));
+  const columnAt = (c: number) => pasteColumns[firstColumn + c];
 
   // Eerst alle getallen van het blok: daaruit volgt het decimaalteken.
   const plainNumbers: string[] = [];
@@ -396,7 +559,7 @@ export function pasteIntoMeasurementLines(
       const value = read(raw);
       if (!value) invalid.add(position + 1);
       if (value?.unit) units.add(position + 1);
-      line[column] = value?.value ?? null;
+      line = withCellValue(line, column, value?.value ?? null);
       if (value?.formula) formulas[column] = value.formula; else delete formulas[column];
     });
     if (Object.keys(formulas).length > 0) line.formulas = formulas; else delete line.formulas;

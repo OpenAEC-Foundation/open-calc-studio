@@ -8,6 +8,9 @@
  * functies ABS, INT, ROUND(n,d), SQRT, SIN, COS, TAN, ASIN, ACOS, ATAN en
  * ATAN2(x,y), hoeken in graden. Een leeg vak telt als 0.
  *
+ * De eigen kolommen van een post (#139) zijn e, f, g en h. Die kent BC3
+ * niet; de export vult hun getal in (`inlineColumnVariables`).
+ *
  * Eigen rekenaar in plaats van `evaluateExpression`: die kent geen
  * variabelen of functies, en `eval` komt er niet in.
  */
@@ -17,11 +20,20 @@ export interface LineExpressionValues {
   b: number | null;
   c: number | null;
   d: number | null;
+  /** Eigen kolommen (#139); ontbreekt = leeg. */
+  e?: number | null;
+  f?: number | null;
+  g?: number | null;
+  h?: number | null;
 }
+
+type VarName = 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' | 'p';
+/** Letters van de eigen kolommen (#139). */
+const COLUMN_VARS = ['e', 'f', 'g', 'h'] as const;
 
 type Token =
   | { kind: 'num'; value: number }
-  | { kind: 'var'; name: 'a' | 'b' | 'c' | 'd' | 'p' }
+  | { kind: 'var'; name: VarName }
   | { kind: 'fn'; name: string }
   | { kind: 'op'; op: '+' | '-' | '*' | '/' | '^' | '(' | ')' | ',' };
 
@@ -84,8 +96,8 @@ function tokenize(text: string): Token[] | null {
       const upper = word.toUpperCase();
       if (FUNCTIONS[upper]) {
         tokens.push({ kind: 'fn', name: upper });
-      } else if (/^[abcd]$/i.test(word)) {
-        tokens.push({ kind: 'var', name: word.toLowerCase() as 'a' | 'b' | 'c' | 'd' });
+      } else if (/^[a-h]$/i.test(word)) {
+        tokens.push({ kind: 'var', name: word.toLowerCase() as VarName });
       } else if (upper === 'P' || upper === 'PI') {
         tokens.push({ kind: 'var', name: 'p' });
       } else {
@@ -114,7 +126,7 @@ function tokenize(text: string): Token[] | null {
  * haakje te veel, een onbekend woord); anders de uitkomst, die ook NaN of
  * oneindig kan zijn (deling door 0, SQRT van een negatief getal).
  */
-function evaluateTokens(tokens: Token[], vars: Record<'a' | 'b' | 'c' | 'd' | 'p', number>): number | null {
+function evaluateTokens(tokens: Token[], vars: Record<VarName, number>): number | null {
   let pos = 0;
   const peekOp = (): string | undefined => {
     const t = tokens[pos];
@@ -188,9 +200,15 @@ function evaluateTokens(tokens: Token[], vars: Record<'a' | 'b' | 'c' | 'd' | 'p
 export function evaluateLineExpression(expression: string, values: LineExpressionValues): number | null {
   const tokens = tokenize(expression.trim().replace(/^=/, ''));
   if (!tokens || tokens.length === 0) return null;
-  const v = evaluateTokens(tokens, { a: values.a ?? 0, b: values.b ?? 0, c: values.c ?? 0, d: values.d ?? 0, p: Math.PI });
+  const v = evaluateTokens(tokens, {
+    a: values.a ?? 0, b: values.b ?? 0, c: values.c ?? 0, d: values.d ?? 0,
+    e: values.e ?? 0, f: values.f ?? 0, g: values.g ?? 0, h: values.h ?? 0,
+    p: Math.PI,
+  });
   return v !== null && Number.isFinite(v) ? v : null;
 }
+
+const ONES: Record<VarName, number> = { a: 1, b: 1, c: 1, d: 1, e: 1, f: 1, g: 1, h: 1, p: Math.PI };
 
 /**
  * Of de tekst een geldige regelformule is. Alleen de vorm telt: `a/b` is
@@ -199,22 +217,53 @@ export function evaluateLineExpression(expression: string, values: LineExpressio
 export function isValidLineExpression(expression: string): boolean {
   const tokens = tokenize(expression.trim().replace(/^=/, ''));
   if (!tokens || tokens.length === 0) return false;
-  return evaluateTokens(tokens, { a: 1, b: 1, c: 1, d: 1, p: Math.PI }) !== null;
+  return evaluateTokens(tokens, ONES) !== null;
+}
+
+/** Getal zoals het in een bewaarde formule staat: geen exponentnotatie ("1e-7"), die leest geen BC3-programma. */
+function numberText(value: number): string {
+  return /e/i.test(String(value)) ? value.toFixed(20).replace(/\.?0+$/, '') : String(value);
+}
+
+function joinTokens(tokens: Token[]): string {
+  return tokens.map((t) => {
+    if (t.kind === 'num') return numberText(t.value);
+    if (t.kind === 'var') return t.name;
+    if (t.kind === 'fn') return t.name;
+    return t.op;
+  }).join('');
 }
 
 /**
  * De formule zoals hij bewaard wordt en in BC3 komt: punt als
- * decimaalteken, kleine letters voor a–d en p, functienamen in hoofdletters,
+ * decimaalteken, kleine letters voor a–h en p, functienamen in hoofdletters,
  * geen spaties. `null` als hij niet te lezen is.
  */
 export function normalizeLineExpression(expression: string): string | null {
   const tokens = tokenize(expression.trim().replace(/^=/, ''));
   if (!tokens || tokens.length === 0 || !isValidLineExpression(expression)) return null;
+  return joinTokens(tokens);
+}
+
+/** Of de formule een eigen kolom (e–h, #139) gebruikt. */
+export function usesColumnVariables(expression: string | undefined): boolean {
+  if (!expression) return false;
+  const tokens = tokenize(expression.trim().replace(/^=/, ''));
+  return !!tokens?.some((t) => t.kind === 'var' && (COLUMN_VARS as readonly string[]).includes(t.name));
+}
+
+/**
+ * De formule met het getal van elke eigen kolom (e–h) op de plek van de
+ * letter, voor BC3, dat alleen a–d kent (#139). Een lege kolom wordt 0, zoals
+ * bij het rekenen; een negatief getal komt tussen haakjes. `null` als de
+ * formule niet te lezen is.
+ */
+export function inlineColumnVariables(expression: string, values: Pick<LineExpressionValues, 'e' | 'f' | 'g' | 'h'>): string | null {
+  const tokens = tokenize(expression.trim().replace(/^=/, ''));
+  if (!tokens || tokens.length === 0 || !isValidLineExpression(expression)) return null;
   return tokens.map((t) => {
-    // Geen exponentnotatie ("1e-7"): die leest geen BC3-programma, en deze rekenaar ook niet.
-    if (t.kind === 'num') return /e/i.test(String(t.value)) ? t.value.toFixed(20).replace(/\.?0+$/, '') : String(t.value);
-    if (t.kind === 'var') return t.name;
-    if (t.kind === 'fn') return t.name;
-    return t.op;
+    if (t.kind !== 'var' || !(COLUMN_VARS as readonly string[]).includes(t.name)) return joinTokens([t]);
+    const v = values[t.name as 'e'] ?? 0;
+    return v < 0 ? `(${numberText(v)})` : numberText(v);
   }).join('');
 }

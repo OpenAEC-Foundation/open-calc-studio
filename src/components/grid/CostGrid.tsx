@@ -31,7 +31,7 @@ import { CodePickerModal } from './CodePickerModal';
 import type { CodeEntry } from '@/data/codeLibrary';
 import { useVariantItems } from '@/hooks/useVariantItems';
 import { useEditingMeasurementPost } from './measurementEditing';
-import { MeasurementLinesBlock, MEASUREMENT_MIN_WIDTH, MEASUREMENT_TRAILING, MEASUREMENT_VIEWS, measurementBlockHeight } from './MeasurementLinesBlock';
+import { MeasurementLinesBlock, MEASUREMENT_TRAILING, MEASUREMENT_VIEWS, measurementBlockHeight, measurementMinWidth } from './MeasurementLinesBlock';
 import { hasMeasurementLines } from '@/services/measurement/measurementLines';
 
 const HEADER_HEIGHT = ROW_HEIGHT * 2;
@@ -448,12 +448,12 @@ export const CostGrid: React.FC = () => {
   /**
    * Breedte van het meetregel-tabelletje: tot onder de hoeveelheid, maar
    * nooit voorbij het zichtbare deel van de grid (een paneel ernaast), en
-   * niet smaller dan nodig voor alle kolommen.
+   * niet smaller dan nodig voor alle kolommen (ook de eigen kolommen, #139).
    */
-  const measurementWidth = (indent: number): number => {
+  const measurementWidth = (indent: number, columnCount: number): number => {
     const anchor = quantityRight != null ? quantityRight + MEASUREMENT_TRAILING : indent + 780;
     const visible = containerWidth > 0 ? containerWidth - 8 : Infinity;
-    return Math.max(MEASUREMENT_MIN_WIDTH, Math.min(anchor, visible, gridWidth) - indent);
+    return Math.max(measurementMinWidth(columnCount), Math.min(anchor, visible, gridWidth) - indent);
   };
 
   // Zoeken & vervangen (Ctrl+F) — zwevend paneel rechtsboven in het grid
@@ -639,7 +639,7 @@ export const CostGrid: React.FC = () => {
                   <MeasurementLinesBlock
                     item={item}
                     left={indent}
-                    width={measurementWidth(indent)}
+                    width={measurementWidth(indent, item.measurementColumns?.length ?? 0)}
                     pinnedTop={pinned ? (rowOffsets[rowIndex] ?? 0) + getMainRowHeight(rowIndex) - offsetY : undefined}
                   />
                 )}

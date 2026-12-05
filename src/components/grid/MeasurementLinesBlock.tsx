@@ -4,9 +4,19 @@ import { useAppStore } from '@/state/appStore';
 import { parseNumericInput } from '@/utils/numericInput';
 import { decimalSeparator, formatDecimals, formatNumberForEdit } from '@/utils/formatting';
 import {
+  MAX_MEASUREMENT_COLUMNS,
   MEASUREMENT_FIELDS,
+  addMeasurementColumn,
+  cellValue,
+  cleanColumnName,
+  columnInUse,
+  columnNameProblem,
   isClipboardBlock,
+  isMeasurementColumnKey,
   lineValue,
+  measurementCells,
+  removeMeasurementColumn,
+  withCellValue,
   measurementDecimalsOf,
   measurementDisplayDecimals,
   measurementSum,
@@ -38,7 +48,7 @@ import {
   type ReferenceContext,
 } from '@/services/measurement/measurementRefs';
 import type { TFunction } from 'i18next';
-import type { CostItem, MeasurementField, MeasurementLine } from '@/types/costModel';
+import type { CostItem, MeasurementCell, MeasurementColumn, MeasurementColumnKey, MeasurementLine } from '@/types/costModel';
 
 /**
  * Meetregels onder een post (#96): een ingesprongen tabelletje met
@@ -47,6 +57,9 @@ import type { CostItem, MeasurementField, MeasurementLine } from '@/types/costMo
  * eigen invoervakken, en toetsen en plakken gaan niet door naar het grid.
  * Een blok cellen uit Excel plakken maakt er regels van.
  */
+
+/** Hoeveel tekens het invoervak voor de naam van een eigen kolom toelaat (de naam zelf wordt ingekort). */
+const MAX_COLUMN_NAME_INPUT = 40;
 
 /** Hoogte van één regel in het tabelletje. */
 export const MEASUREMENT_LINE_HEIGHT = 22;
@@ -67,12 +80,18 @@ const DESCRIPTION_MIN = 120;
 const FIELD_WIDTH = 64;
 const VALUE_WIDTH = 80;
 const ACTION_WIDTH = 22;
+/** Smalle kolom na de getalvakken voor de + van een eigen kolom (#139). */
+const ADD_WIDTH = 18;
 /** Kolomafstand, binnenrand links/rechts en de accentlijn (zie grid.css). */
 const GAP = 4, PAD_LEFT = 8, PAD_RIGHT = 4, BORDER = 2;
 
-/** Smalste breedte waarbij alle kolommen nog passen. */
-export const MEASUREMENT_MIN_WIDTH =
-  DESCRIPTION_MIN + 4 * FIELD_WIDTH + 2 * VALUE_WIDTH + ACTION_WIDTH + 7 * GAP + PAD_LEFT + PAD_RIGHT + BORDER;
+/** Smalste breedte waarbij alle kolommen nog passen, met `columnCount` eigen kolommen (#139). */
+export function measurementMinWidth(columnCount: number = 0): number {
+  const fields = 4 + columnCount;
+  return DESCRIPTION_MIN + fields * FIELD_WIDTH + ADD_WIDTH + 2 * VALUE_WIDTH + ACTION_WIDTH + (fields + 4) * GAP + PAD_LEFT + PAD_RIGHT + BORDER;
+}
+/** Smalste breedte zonder eigen kolommen. */
+export const MEASUREMENT_MIN_WIDTH = measurementMinWidth(0);
 /**
  * Wat er rechts van de kolom Subtotaal nog komt (×-knop, afstand, rand),
  * min de binnenrand van een gridcel. Het tabelletje eindigt zoveel rechts
@@ -167,6 +186,24 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
     setMeasurementLines(item.id, next);
     setPasteNotice(null);
   }, [item.id, pushHistory, setMeasurementLines, t]);
+
+  // --- Eigen kolommen (#139): na Hoogte, per post; een ingevuld vak telt mee in de vermenigvuldiging.
+  const columns = item.measurementColumns ?? [];
+  const cells = measurementCells(item);
+  /** De eigen kolommen zoals ze nu in de store staan (na een vastlegging is `item` nog oud). */
+  const liveColumns = (): MeasurementColumn[] =>
+    useAppStore.getState().items.find((i) => i.id === item.id)?.measurementColumns ?? [];
+  /** Naam van een vak in de taal van de app, of de naam van de eigen kolom. */
+  const cellLabel = (cell: MeasurementCell): string =>
+    isMeasurementColumnKey(cell) ? columns.find((c) => c.key === cell)?.name ?? cell : t(`grid:measurement.${cell}`);
+  /** Regels en eigen kolommen samen vastleggen: één stap in ongedaan maken. */
+  const commitColumns = (next: MeasurementLine[], nextColumns: MeasurementColumn[]) => {
+    pushHistory(useAppStore.getState().items, t('grid:measurement.columnUndo'));
+    setMeasurementLines(item.id, next, nextColumns);
+    setPasteNotice(null);
+  };
+  /** De eigen kolom die net is toegevoegd: zijn naam staat meteen open om te typen. */
+  const [renaming, setRenaming] = useState<MeasurementColumnKey | null>(null);
 
   // Verdwijnt het tabelletje toch (hoofdstuk ingeklapt, andere weergave), dan houdt het grid het niet meer vast.
   useEffect(() => () => releaseEditingMeasurementPost(item.id), [item.id]);
@@ -276,7 +313,7 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
    * regels, en ook weggelaten eenheden, kolommen en een gok op het
    * decimaalteken.
    */
-  const pasteBlock = (lineId: string, field: 'description' | MeasurementField, text: string) => {
+  const pasteBlock = (lineId: string, field: 'description' | MeasurementCell, text: string) => {
     const lines = current();
     const index = lines.findIndex((l) => l.id === lineId);
     if (index < 0) return;
@@ -285,14 +322,18 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
       focusCell(lineId, field); // geannuleerd: terug naar het vak
       return;
     }
-    const result = pasteIntoMeasurementLines(lines, index, field, parseClipboardBlock(text), decimalSeparator());
+    const pasteColumns = liveColumns();
+    const result = pasteIntoMeasurementLines(lines, index, field, parseClipboardBlock(text), decimalSeparator(), pasteColumns.map((c) => c.key));
     commit(result.lines, t('grid:measurement.pasteUndo'));
     // Naar de eerste regel die het plakken vulde (begon het op een tussentotaal, dan is dat de regel erna).
     focusCell(result.firstLineId ?? lineId, field);
     const parts: string[] = [];
     if (result.invalidLines.length > 0) parts.push(t('grid:measurement.pasteInvalid', { lines: result.invalidLines.join(', ') }));
     if (result.unitLines.length > 0) parts.push(t('grid:measurement.pasteUnits', { lines: result.unitLines.join(', ') }));
-    if (result.droppedColumns) parts.push(t('grid:measurement.pasteExtraColumns', { height: t('grid:measurement.height') }));
+    if (result.droppedColumns) {
+      const lastName = pasteColumns.length > 0 ? pasteColumns[pasteColumns.length - 1].name : t('grid:measurement.height');
+      parts.push(t('grid:measurement.pasteExtraColumns', { height: lastName }));
+    }
     if (result.decimalGuess) {
       parts.push(t('grid:measurement.pasteDecimalGuess', { text: result.decimalGuess.text, value: fmt(result.decimalGuess.value) }));
     }
@@ -341,7 +382,7 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
   // --- Verwijzingen (#45): `=[R1.L]*2` naar een vak van deze post, `=[21.01.003]` naar een andere post.
   const codes = referenceCodes(t);
   const refContext = (lines: MeasurementLine[] = current()): ReferenceContext => ({
-    post: { id: item.id, measurementLines: lines },
+    post: { id: item.id, measurementLines: lines, measurementColumns: liveColumns() },
     items: useAppStore.getState().items,
     codes,
     decimal: decimalSeparator(),
@@ -358,7 +399,7 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
    * staat (dan is het een gewone formule). Klopt hij niet ('refused'), dan
    * blijft het vak zoals het was en zegt een melding onder het tabelletje waarom.
    */
-  const commitReference = (index: number, field: MeasurementField, text: string): CommitResult => {
+  const commitReference = (index: number, field: MeasurementCell, text: string): CommitResult => {
     const lines = current();
     const line = lines[index];
     if (!line) return 'ok';
@@ -382,17 +423,18 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
   };
 
   /** Klik tijdens het typen van een formule: de verwijzing naar wat er aangeklikt is, of niets. */
-  const pointTarget = (lineId: string, field: MeasurementField) => (el: HTMLElement): string | undefined => {
+  const pointTarget = (lineId: string, field: MeasurementCell) => (el: HTMLElement): string | undefined => {
     const cell = el.closest<HTMLElement>('[data-ml]');
     if (cell) {
       const parts = (cell.dataset.ml ?? '').split(':');
-      const targetField = parts.pop() as MeasurementField;
+      const targetField = parts.pop() as MeasurementCell;
       const targetLine = parts.pop();
-      if (parts.join(':') !== item.id || !targetLine || !MEASUREMENT_FIELDS.includes(targetField)) return undefined;
+      const live = liveColumns();
+      if (parts.join(':') !== item.id || !targetLine || !measurementCells({ measurementColumns: live }).includes(targetField)) return undefined;
       if (targetLine === lineId && targetField === field) return undefined;
       const lines = current();
       if (lines.find((l) => l.id === targetLine)?.subtotal) return undefined;
-      return lineReferenceLabel(lines, targetLine, targetField, codes);
+      return lineReferenceLabel(lines, targetLine, targetField, codes, live);
     }
     // Een andere post: zijn rij in het grid, of het totaal onder zijn meetregels.
     const row = el.closest<HTMLElement>('[data-grid-item-id]');
@@ -414,7 +456,7 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
    * Slepen of shift-klik tijdens een formule (#139): de reeks van het eerst
    * aangeklikte vak tot dit vak, als beide vakken van deze post zijn.
    */
-  const pointRange = (lineId: string, field: MeasurementField) => (anchor: HTMLElement, el: HTMLElement): string | undefined => {
+  const pointRange = (lineId: string, field: MeasurementCell) => (anchor: HTMLElement, el: HTMLElement): string | undefined => {
     const from = pointTarget(lineId, field)(anchor);
     const to = pointTarget(lineId, field)(el);
     const isCell = (node: HTMLElement) => !!node.closest('[data-ml]');
@@ -425,18 +467,18 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
   // Vakken waar de formule die nu getypt wordt naar verwijst: omlijnd, zoals in Excel.
   const [pointed, setPointed] = useState<ReadonlySet<string>>(EMPTY_SET);
   const onDraft = (text: string | null) => {
-    const next = text ? referencedCellsInText(text, lines, codes) : EMPTY_SET;
+    const next = text ? referencedCellsInText(text, lines, codes, columns) : EMPTY_SET;
     setPointed((prev) => (sameSet(prev, next) ? prev : next));
   };
 
   /** Uitleg in woorden bij een vak met verwijzing, en wat er mis is. */
-  const referenceHint = (line: MeasurementLine, field: MeasurementField): string | undefined => {
+  const referenceHint = (line: MeasurementLine, field: MeasurementCell): string | undefined => {
     const formula = line.formulas?.[field];
     if (!hasReferences(formula)) return undefined;
     const parts = formulaParts(formula).map((part) => {
       if (part.kind === 'range') {
-        const from = lineReferenceLabel(lines, part.range.from.lineId, part.range.from.field, codes);
-        const to = lineReferenceLabel(lines, part.range.to.lineId, part.range.to.field, codes);
+        const from = lineReferenceLabel(lines, part.range.from.lineId, part.range.from.field, codes, columns);
+        const to = lineReferenceLabel(lines, part.range.to.lineId, part.range.to.field, codes, columns);
         if (!from || !to) return undefined;
         const a = lines.findIndex((l) => l.id === part.range.from.lineId) + 1;
         const b = lines.findIndex((l) => l.id === part.range.to.lineId) + 1;
@@ -445,13 +487,13 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
       const target = part.target;
       if (target.kind === 'line') {
         const index = lines.findIndex((l) => l.id === target.lineId);
-        const label = lineReferenceLabel(lines, target.lineId, target.field, codes);
+        const label = lineReferenceLabel(lines, target.lineId, target.field, codes, columns);
         if (!label) return undefined;
         const desc = lines[index].description.trim();
         return t('grid:measurement.refLineHint', {
           ref: label,
           line: index + 1,
-          field: t(`grid:measurement.${target.field}`),
+          field: cellLabel(target.field),
         }) + (desc ? ` (${desc})` : '');
       }
       const post = allItems.find((i) => i.id === target.itemId);
@@ -475,9 +517,52 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
     length: t('grid:measurement.length'),
     width: t('grid:measurement.width'),
     height: t('grid:measurement.height'),
-  });
+  }) + (columns.length > 0
+    ? `\n${t('grid:measurement.columnLetters', { list: columns.map((c) => `${c.key} = ${c.name}`).join(', ') })}`
+    : '');
 
-  const columnsTemplate = `minmax(${DESCRIPTION_MIN}px, 1fr) repeat(4, ${FIELD_WIDTH}px) ${VALUE_WIDTH}px ${VALUE_WIDTH}px ${ACTION_WIDTH}px`;
+  /** Reservecodes: een eigen kolom mag niet zo heten als de code van een vaste maat (`[R1.L]`). */
+  const reservedNames = MEASUREMENT_FIELDS.map((f) => codes[f]);
+
+  /** Een eigen kolom erbij, met een vrije naam ("Factor", "Factor 2"); de naam staat meteen open om te typen. */
+  const addColumn = () => {
+    const live = liveColumns();
+    const base = t('grid:measurement.newColumnName');
+    let name = base;
+    for (let n = 2; columnNameProblem(name, live, reservedNames) && n < 20; n++) name = `${base} ${n}`;
+    const added = addMeasurementColumn(live, current(), name);
+    if (!added) return;
+    commitColumns(current(), added.columns);
+    setRenaming(added.key);
+  };
+
+  /** Een eigen kolom hernoemen; een naam die niet kan geeft een melding en laat de oude staan. */
+  const renameColumn = (key: MeasurementColumnKey, name: string) => {
+    const live = liveColumns();
+    const old = live.find((c) => c.key === key);
+    const clean = cleanColumnName(name);
+    if (!old || !clean || clean === old.name) return;
+    const problem = columnNameProblem(clean, live, reservedNames, key);
+    if (problem === 'duplicate') { refuseInput(t('grid:measurement.columnNameDuplicate', { name: clean })); return; }
+    if (problem === 'reserved') { refuseInput(t('grid:measurement.columnNameReserved', { name: clean })); return; }
+    commitColumns(current(), live.map((c) => (c.key === key ? { ...c, name: clean } : c)));
+  };
+
+  /** Een eigen kolom weg, met de getallen erin; staat er iets in, dan eerst vragen. */
+  const removeColumn = (key: MeasurementColumnKey) => {
+    const live = liveColumns();
+    const column = live.find((c) => c.key === key);
+    if (!column) return;
+    const lines = current();
+    // Ook als een regelformule of verwijzing de kolom gebruikt: dan verandert de uitkomst.
+    if (columnInUse(lines, key) && !window.confirm(t('grid:measurement.columnRemoveConfirm', { name: column.name }))) return;
+    const removed = removeMeasurementColumn(live, lines, key);
+    commitColumns(removed.lines, removed.columns);
+  };
+
+  const columnsTemplate = `minmax(${DESCRIPTION_MIN}px, 1fr) repeat(${cells.length}, ${FIELD_WIDTH}px) ${ADD_WIDTH}px ${VALUE_WIDTH}px ${VALUE_WIDTH}px ${ACTION_WIDTH}px`;
+  /** Getalvakken plus de kolom met de +: zoveel kolommen beslaat de waarschuwing hoeveelheid ≠ som. */
+  const fieldSpan = cells.length + 1;
   const sum = measurementSum(lines, decimals);
   const collapsed = !!item.measurementLinesCollapsed;
   // Hoeveelheid ≠ som (een bestand van buiten, een oudere versie): niet stil
@@ -505,7 +590,7 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
 
   const totalCells = (
     <>
-      <span className="measurement-mismatch-cell">{mismatch}</span>
+      <span className="measurement-mismatch-cell" style={{ gridColumn: `span ${fieldSpan}` }}>{mismatch}</span>
       <span className="num">{t('grid:measurement.sum')}</span>
       <span className="num measurement-value measurement-sum">{fmt(sum)}</span>
       <span />
@@ -547,6 +632,31 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
         {MEASUREMENT_FIELDS.map((field) => (
           <span key={field} className="num" title={refHeaderHint}>{t(`grid:measurement.${field}`)}</span>
         ))}
+        {columns.map((column) => (
+          <ColumnHeader
+            key={column.key}
+            dataKey={`${item.id}:column:${column.key}`}
+            column={column}
+            editing={renaming === column.key}
+            hint={[t('grid:measurement.columnHint', { name: column.name, key: column.key }), refHeaderHint].join('\n')}
+            onStartEdit={() => setRenaming(column.key)}
+            onCommit={(name) => { setRenaming(null); renameColumn(column.key, name); }}
+            onCancel={() => setRenaming(null)}
+            onRemove={() => removeColumn(column.key)}
+          />
+        ))}
+        <span className="measurement-add-column-cell">
+          <button
+            type="button"
+            className="measurement-add-column"
+            disabled={columns.length >= MAX_MEASUREMENT_COLUMNS}
+            title={columns.length >= MAX_MEASUREMENT_COLUMNS
+              ? t('grid:measurement.columnMax', { max: MAX_MEASUREMENT_COLUMNS })
+              : t('grid:measurement.addColumn')}
+            aria-label={t('grid:measurement.addColumn')}
+            onClick={addColumn}
+          >+</button>
+        </span>
         <span className="num">{t('grid:measurement.partial')}</span>
         <span className="num">{t('grid:measurement.subtotal')}</span>
         <span />
@@ -595,20 +705,21 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
               onPasteBlock={(text) => pasteBlock(line.id, 'description', text)}
             />
           </span>
-          {MEASUREMENT_FIELDS.map((field) => {
-            if (line.subtotal) return <span key={field} />;
+          {cells.map((field) => {
+            if (line.subtotal) return <span key={field} className={isMeasurementColumnKey(field) ? 'measurement-column-cell' : undefined} />;
             // Bij een vorm: vakken die niet meetellen zijn vaag, bij ronde vormen is de lengte de diameter.
+            // Een eigen kolom telt bij een vorm altijd mee (hij vermenigvuldigt de uitkomst).
             const shape = shapeOfLine(line);
-            const unused = !!shape && !shape.fields.includes(field);
+            const unused = !!shape && !isMeasurementColumnKey(field) && !shape.fields.includes(field);
             const diameter = !!shape?.diameter && field === 'length';
             const stored = line.formulas?.[field];
             const isRef = hasReferences(stored);
             const problem = problems?.get(`${line.id}:${field}`);
-            return (
+            const cell = (
               <NumberCell
                 key={field}
                 dataKey={`${item.id}:${line.id}:${field}`}
-                value={line[field]}
+                value={cellValue(line, field)}
                 format={field === 'count' ? fmtCount : fmt}
                 formula={stored && isRef ? formulaToDisplay(stored, displayContext) : stored}
                 unused={unused}
@@ -626,21 +737,27 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
                 onDraft={onDraft}
                 onCommitText={(text) => commitReference(index, field, text)}
                 onInvalid={() => refuseInput()}
-                ariaLabel={diameter ? t('grid:measurement.diameter') : t(`grid:measurement.${field}`)}
+                ariaLabel={diameter ? t('grid:measurement.diameter') : cellLabel(field)}
                 onCommit={(value, formula) => {
-                  if (value === line[field] && formula === line.formulas?.[field]) return;
-                  const formulas = { ...(line.formulas ?? {}) };
+                  if (value === cellValue(line, field) && formula === line.formulas?.[field]) return;
+                  const live = current()[index];
+                  if (!live) return;
+                  const formulas = { ...(live.formulas ?? {}) };
                   if (formula) formulas[field] = formula; else delete formulas[field];
-                  updateLine(index, {
-                    [field]: value,
-                    formulas: Object.keys(formulas).length > 0 ? formulas : undefined,
-                  } as Partial<MeasurementLine>);
+                  const { formulas: _old, ...rest } = withCellValue(live, field, value);
+                  commit(current().map((l, i) => (i === index
+                    ? (Object.keys(formulas).length > 0 ? { ...rest, formulas } : rest)
+                    : l)));
                 }}
                 onEnter={() => nextLine(index, field)}
                 onPasteBlock={(text) => pasteBlock(line.id, field, text)}
               />
             );
+            // Een eigen kolom (#139) staat los van de kolom ervoor, met hetzelfde lijntje als zijn kop.
+            return isMeasurementColumnKey(field) ? <span key={field} className="measurement-column-cell">{cell}</span> : cell;
           })}
+          {/* Onder de + van de kopregel. */}
+          <span />
           {/* Parcial: wat de regel oplevert; Subtotal: alleen op een tussentotaalregel. */}
           <span className="num measurement-value">{line.subtotal ? '' : fmt(lineValue(line, decimals))}</span>
           <span className="num measurement-value">{line.subtotal ? fmt(subtotalValue(lines, index, decimals)) : ''}</span>
@@ -656,7 +773,10 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
       <div className="measurement-row measurement-foot" style={{ gridTemplateColumns: columnsTemplate }}>
         {/* Een melding na plakken krijgt de breedte tot het totaal, tenzij de
             waarschuwing hoeveelheid ≠ som daar staat. */}
-        <span className={`measurement-foot-start${notice && !mismatch ? ' measurement-foot-wide' : ''}`}>
+        <span
+          className={`measurement-foot-start${notice && !mismatch ? ' measurement-foot-wide' : ''}`}
+          style={notice && !mismatch ? { gridColumn: `span ${fieldSpan + 1}` } : undefined}
+        >
           <button type="button" className="measurement-add" onClick={() => addLine()}>
             {t('grid:measurement.addLine')}
           </button>
@@ -778,6 +898,68 @@ const ExpressionCell: React.FC<{
         else if (e.key === 'Escape') { e.preventDefault(); cancelled.current = true; e.currentTarget.blur(); }
       }}
     />
+  );
+};
+
+/**
+ * Kop van een eigen kolom (#139): de naam. Klikken maakt er een invoervak
+ * van, met een × om de kolom weg te halen; Enter of verlaten legt de naam
+ * vast, Esc zet terug. Rechtsklik haalt de kolom ook weg.
+ */
+const ColumnHeader: React.FC<{
+  dataKey: string;
+  column: MeasurementColumn;
+  editing: boolean;
+  hint: string;
+  onStartEdit: () => void;
+  onCommit: (name: string) => void;
+  onCancel: () => void;
+  onRemove: () => void;
+}> = ({ dataKey, column, editing, hint, onStartEdit, onCommit, onCancel, onRemove }) => {
+  const { t } = useTranslation();
+  const [draft, setDraft] = useState(column.name);
+  const cancelled = useRef(false);
+  useEffect(() => { if (editing) { setDraft(column.name); cancelled.current = false; } }, [editing, column.name]);
+  if (!editing) {
+    return (
+      <button
+        type="button"
+        className="num measurement-column-head"
+        data-ml={dataKey}
+        title={hint}
+        onClick={onStartEdit}
+        onContextMenu={(e) => { e.preventDefault(); onRemove(); }}
+      >{column.name}</button>
+    );
+  }
+  return (
+    <span className="measurement-column-edit">
+      <input
+        className="measurement-input num"
+        data-ml={dataKey}
+        aria-label={t('grid:measurement.columnName')}
+        title={hint}
+        autoFocus
+        value={draft}
+        maxLength={MAX_COLUMN_NAME_INPUT}
+        onFocus={(e) => e.currentTarget.select()}
+        onChange={(e) => setDraft(e.target.value)}
+        onBlur={() => { if (cancelled.current) onCancel(); else onCommit(draft); }}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); }
+          else if (e.key === 'Escape') { e.preventDefault(); cancelled.current = true; e.currentTarget.blur(); }
+        }}
+      />
+      <button
+        type="button"
+        className="measurement-column-remove"
+        title={t('grid:measurement.columnRemove')}
+        aria-label={t('grid:measurement.columnRemove')}
+        // Niet eerst het invoervak laten verlaten: dan zou de naam nog vastgelegd worden.
+        onMouseDown={(e) => e.preventDefault()}
+        onClick={() => { cancelled.current = true; onCancel(); onRemove(); }}
+      >×</button>
+    </span>
   );
 };
 

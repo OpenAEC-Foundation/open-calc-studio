@@ -62,8 +62,11 @@ export function measurementSheetRowsHtml(entries: readonly MeasurementSheetEntry
       ? (line.description ? `${escapeHtml(line.description)} <span class="measure-formula">(${escapeHtml(shapeName)})</span>` : escapeHtml(shapeName))
       : escapeHtml(line.description)
         + (line.expression ? ` <span class="measure-formula">[= ${escapeHtml(line.expression)}]</span>` : '');
+    // Eigen kolommen (#139) achter de omschrijving: elke post kan andere hebben.
+    const extras = (line.extras ?? [])
+      .map((e) => ` <span class="measure-extra">· ${escapeHtml(e.name)} × ${fmt.measure(e.value)}</span>`).join('');
     return `<tr class="measure-line${line.value < 0 ? ' measure-negative' : ''}"><td></td>`
-      + `<td class="desc"${ind}>${desc}</td>`
+      + `<td class="desc"${ind}>${desc}${extras}</td>`
       + `<td class="number">${fmt.count(line.count)}</td>`
       + `<td class="number">${fmt.measure(line.length)}</td>`
       + `<td class="number">${fmt.measure(line.width)}</td>`
@@ -101,6 +104,7 @@ export const MEASUREMENT_SHEET_CSS = `
 .measure-post td { font-weight: 700; border-bottom: none; }
 .measure-line td, .measure-subtotal td { border-bottom: none; }
 .measure-formula { color: #A1A1AA; font-size: 7.5pt; }
+.measure-extra { color: #52525B; font-size: 7.5pt; }
 .measure-negative td { color: #B91C1C; }
 .measure-subtotal td { font-style: italic; }
 .measure-sum td { font-weight: 700; border-top: 1.4px solid #1a1a1a; border-bottom: none; }

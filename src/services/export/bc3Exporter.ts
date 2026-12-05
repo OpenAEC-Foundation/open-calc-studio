@@ -23,7 +23,7 @@ import type { CostItem, CostSchedule, MeasurementLine, PriceRounding } from '@/t
 import { encodeWindows1252, fitsWindows1252 } from '@/services/importers/windows1252';
 import { normalizePriceRounding, roundHalfUp } from '@/services/calculation/priceRounding';
 import { evaluateLineExpression, normalizeLineExpression } from '@/services/measurement/lineExpression';
-import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
+import { foldMeasurementColumns, measurementDecimalsOf } from '@/services/measurement/measurementLines';
 
 /**
  * Getal als BC3-tekst: punt als decimaalteken, geen exponentnotatie, geen
@@ -67,6 +67,9 @@ const escText = (s: string | null | undefined): string =>
  * waar de formule wisselt komt een type-3-regel. Een gewone regel ná een
  * formule krijgt daarom zijn eigen product als formule ("a*b"), anders
  * rekende het andere programma hem met de formule erboven.
+ *
+ * Eigen kolommen (#139) kent BC3 niet: ze worden eerst verrekend in de vier
+ * vakken of de formule (`foldMeasurementColumns`), zodat de uitkomst klopt.
  */
 const measurementDetail = (it: CostItem): string => {
   const row = (tipo: string, comment: string, dims: string[]): string => [tipo, comment, ...dims].join('\\') + '\\';
@@ -80,7 +83,7 @@ const measurementDetail = (it: CostItem): string => {
     !expr || !evaluateLineExpression(expr, { a: null, b: null, c: null, d: null });
   let active: string | undefined;
   const out: string[] = [];
-  for (const l of it.measurementLines ?? []) {
+  for (const l of (it.measurementLines ?? []).map(foldMeasurementColumns)) {
     if (l.subtotal) {
       out.push(row(l.subtotal === 'partial' ? '1' : '2', esc(l.description), ['', '', '', '']));
       continue;
