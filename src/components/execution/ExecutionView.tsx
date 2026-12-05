@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
 import { useMoney } from '@/hooks/useMoney';
@@ -383,9 +383,10 @@ export const ExecutionView: React.FC = () => {
 
   /** One term to fill in, or all terms next to each other to read. */
   const [mode, setMode] = useState<'entry' | 'terms'>('entry');
-  // Name and period of a term are set once; they sit in a small panel under their button.
+  // Name and period of a term are set once; they sit in a small panel under the tab of the term.
   const [editing, setEditing] = useState(false);
-  const detailsRef = useRef<HTMLSpanElement>(null);
+  const viewRef = useRef<HTMLDivElement>(null);
+  const activeTabRef = useRef<HTMLButtonElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
   /** Set when the panel is opened by hand: then the name field gets the focus. */
   const focusName = useRef(false);
@@ -398,10 +399,28 @@ export const ExecutionView: React.FC = () => {
   }, []);
   useEffect(() => {
     if (!editing) return undefined;
-    const outside = (e: MouseEvent) => { if (!detailsRef.current?.contains(e.target as Node)) closeDetails(); };
+    const outside = (e: MouseEvent) => {
+      const target = e.target as Element | null;
+      if (!target?.closest?.('.exec-popover') && !activeTabRef.current?.contains(target)) closeDetails();
+    };
     document.addEventListener('mousedown', outside);
     return () => document.removeEventListener('mousedown', outside);
   }, [editing, closeDetails]);
+  // The chosen tab stays in view when the row of tabs is longer than the pane; the panel hangs under it.
+  const [panelPlace, setPanelPlace] = useState({ top: 0, start: 0 });
+  useLayoutEffect(() => {
+    const tab = activeTabRef.current;
+    const view = viewRef.current;
+    if (!tab || !view) return;
+    tab.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+    if (!editing) return;
+    const tabBox = tab.getBoundingClientRect();
+    const viewBox = view.getBoundingClientRect();
+    const rtl = getComputedStyle(view).direction === 'rtl';
+    const start = Math.round(rtl ? viewBox.right - tabBox.right : tabBox.left - viewBox.left);
+    // Not past the far edge of the pane: the panel is about 340px wide at most.
+    setPanelPlace({ top: Math.round(tabBox.bottom - viewBox.top), start: Math.max(0, Math.min(start, Math.round(viewBox.width) - 340)) });
+  }, [editing, termId, mode]);
   const [filter, setFilter] = useState<PostFilter>('all');
   const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(NO_IDS);
   // Posts filled in under the current filter stay on screen, also when they no longer pass it.
@@ -506,8 +525,14 @@ export const ExecutionView: React.FC = () => {
     if (end) return t('execution.periodUpTo', { date: dateFormat.format(end) });
     return start ? t('execution.periodFromOnly', { date: dateFormat.format(start) }) : '';
   };
-  const termLabel = (candidate: ExecutionTerm, number: number) =>
-    [t('execution.term', { number }), periodText(candidate), candidate.description.trim()].filter(Boolean).join(' · ');
+  const periodAndName = (candidate: ExecutionTerm) => [periodText(candidate), candidate.description.trim()].filter(Boolean).join(' · ');
+  const termLabel = (candidate: ExecutionTerm, number: number) => [t('execution.term', { number }), periodAndName(candidate)].filter(Boolean).join(' · ');
+  // A tab that is not chosen names only its month ("okt 2026"), so many terms fit in the row.
+  const monthFormat = useMemo(() => new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric' }), [locale]);
+  const monthText = (candidate: ExecutionTerm) => {
+    const day = parseLocalIsoDate(candidate.periodEnd) ?? parseLocalIsoDate(candidate.periodStart);
+    return day ? monthFormat.format(day) : '';
+  };
 
   const reversed = !!term && periodReversed(term);
   const overlaps = !!term && !reversed && periodOverlapsEarlier(execution, term.id);
@@ -546,52 +571,75 @@ export const ExecutionView: React.FC = () => {
     setMode('entry');
   };
 
+  const toggleDetails = () => (editing ? closeDetails() : openDetails());
+  /** The arrow keys walk the tabs, as in any row of tabs. */
+  const onTabKey = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const tabs = [...e.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]')];
+    const at = tabs.indexOf(document.activeElement as HTMLElement);
+    if (at < 0) return;
+    e.preventDefault();
+    const forward = (e.key === 'ArrowRight') !== (getComputedStyle(e.currentTarget).direction === 'rtl');
+    tabs[(at + (forward ? 1 : -1) + tabs.length) % tabs.length].focus();
+  };
+
   return (
-    <div className="exec-view">
-      {/* One line above the table: which term, and which posts. */}
-      <div className="exec-toolbar">
-        <select className="oa-field oa-field--compact exec-term-select" aria-label={t('execution.termPicker')} value={mode === 'terms' ? ALL_TERMS : term.id} onChange={(e) => pick(e.target.value)}>
-          {execution.terms.map((candidate, index) => <option key={candidate.id} value={candidate.id}>{termLabel(candidate, numbers[index])}</option>)}
-          <option value={ALL_TERMS}>{t('execution.viewAllTerms')}</option>
-        </select>
-        {mode === 'entry' && (
-          <span className="exec-details" ref={detailsRef}>
-            <button type="button" className="oa-button oa-button--quiet oa-button--compact" aria-haspopup="dialog" aria-expanded={editing}
-              onClick={() => (editing ? closeDetails() : openDetails())}>{detailsLabel}</button>
-            {editing && (
-              <div className="exec-popover" role="dialog" aria-label={`${t('execution.term', { number: termNumber })} · ${detailsLabel}`}
-                onKeyDown={(e) => {
-                  if (e.key !== 'Escape') return;
-                  e.stopPropagation();
-                  closeDetails();
-                  detailsRef.current?.querySelector('button')?.focus();
-                }}>
-                <label className="exec-popover-field">
-                  <span>{t('execution.termName')}</span>
-                  <input ref={nameRef} className="oa-field oa-field--compact" value={description} onChange={(e) => setDescription(e.target.value)} onBlur={commitDescription}
-                    onKeyDown={(e) => { if (e.key === 'Enter' || isSaveKey(e)) commitDescription(); }} />
-                </label>
-                {/* The period the term covers; its last day is the day the work was surveyed. */}
-                <DateField key={`${term.id}-from`} label={t('execution.periodFrom')} value={term.periodStart} max={term.periodEnd} invalid={reversed || overlaps}
-                  onCommit={(value) => commitExecution(updateTerm(storedExecution(), term.id, { periodStart: value }))} />
-                <DateField key={`${term.id}-to`} label={t('execution.periodTo')} value={term.periodEnd} min={term.periodStart} invalid={reversed}
-                  onCommit={(value) => commitExecution(updateTerm(storedExecution(), term.id, { periodEnd: value }))} />
-                <div className="exec-popover-actions">
-                  <button type="button" className="oa-button oa-button--quiet oa-button--compact exec-delete" onClick={deleteTerm}>{t('execution.removeTerm')}</button>
-                  <button type="button" className="oa-button oa-button--compact" onClick={closeDetails}>{t('close')}</button>
-                </div>
-              </div>
-            )}
-          </span>
-        )}
-        <button type="button" className="oa-button oa-button--compact" onClick={newTerm}>{t('execution.addTerm')}</button>
-        <span className="exec-toolbar-spacer" />
-        {mode === 'entry' && posts && (
-          <select className="oa-field oa-field--compact exec-filter" aria-label={t('execution.show')} value={filter} onChange={(e) => setFilter(e.target.value as PostFilter)}>
-            {FILTERS.map(choice => <option key={choice} value={choice}>{`${t(FILTER_KEYS[choice])} (${counts[choice]})`}</option>)}
-          </select>
-        )}
+    <div className="exec-view" ref={viewRef}>
+      {/* The terms are the tabs of the table; the first tab puts them all next to each other. */}
+      <div className="exec-tabs">
+        <div className="exec-tablist" role="tablist" aria-label={t('execution.termPicker')} onKeyDown={onTabKey}>
+          <button type="button" role="tab" className="exec-tab" aria-selected={mode === 'terms'} tabIndex={mode === 'terms' ? 0 : -1} onClick={() => pick(ALL_TERMS)}>
+            <span className="exec-tab-name">{t('execution.viewAllTerms')}</span>
+          </button>
+          {execution.terms.map((candidate, index) => {
+            const label = termLabel(candidate, numbers[index]);
+            const name = <span className="exec-tab-name">{t('execution.term', { number: numbers[index] })}</span>;
+            if (mode === 'terms' || candidate.id !== term.id) {
+              const month = monthText(candidate);
+              return (
+                <button key={candidate.id} type="button" role="tab" className="exec-tab" aria-selected={false} aria-label={label} title={label} tabIndex={-1} onClick={() => pick(candidate.id)}>
+                  {name}{month && <span className="exec-tab-period">{month}</span>}
+                </button>
+              );
+            }
+            // The chosen tab tells the whole period and the name; a click on it opens them to change.
+            const detail = periodAndName(candidate);
+            return (
+              <button key={candidate.id} ref={activeTabRef} type="button" role="tab" className="exec-tab" aria-selected aria-label={label} title={detailsLabel}
+                aria-haspopup="dialog" aria-expanded={editing} tabIndex={0} onClick={toggleDetails}>
+                {name}{detail && <span className="exec-tab-period">{detail}</span>}<Chevron />
+              </button>
+            );
+          })}
+        </div>
+        <button type="button" className="exec-tab exec-tab-new" onClick={newTerm}>{t('execution.addTerm')}</button>
       </div>
+
+      {mode === 'entry' && editing && (
+        <div className="exec-popover" style={{ top: panelPlace.top, insetInlineStart: panelPlace.start }} role="dialog"
+          aria-label={`${t('execution.term', { number: termNumber })} · ${detailsLabel}`}
+          onKeyDown={(e) => {
+            if (e.key !== 'Escape') return;
+            e.stopPropagation();
+            closeDetails();
+            activeTabRef.current?.focus();
+          }}>
+          <label className="exec-popover-field">
+            <span>{t('execution.termName')}</span>
+            <input ref={nameRef} className="oa-field oa-field--compact" value={description} onChange={(e) => setDescription(e.target.value)} onBlur={commitDescription}
+              onKeyDown={(e) => { if (e.key === 'Enter' || isSaveKey(e)) commitDescription(); }} />
+          </label>
+          {/* The period the term covers; its last day is the day the work was surveyed. */}
+          <DateField key={`${term.id}-from`} label={t('execution.periodFrom')} value={term.periodStart} max={term.periodEnd} invalid={reversed || overlaps}
+            onCommit={(value) => commitExecution(updateTerm(storedExecution(), term.id, { periodStart: value }))} />
+          <DateField key={`${term.id}-to`} label={t('execution.periodTo')} value={term.periodEnd} min={term.periodStart} invalid={reversed}
+            onCommit={(value) => commitExecution(updateTerm(storedExecution(), term.id, { periodEnd: value }))} />
+          <div className="exec-popover-actions">
+            <button type="button" className="oa-button oa-button--quiet oa-button--compact exec-delete" onClick={deleteTerm}>{t('execution.removeTerm')}</button>
+            <button type="button" className="oa-button oa-button--compact" onClick={closeDetails}>{t('close')}</button>
+          </div>
+        </div>
+      )}
 
       {mode === 'entry' && (earlier || reversed || overlaps || statement.missing > 0) && (
         <div className="exec-warnings" role="status">
@@ -615,7 +663,12 @@ export const ExecutionView: React.FC = () => {
           <table className="oa-table exec-table">
             <thead>
               <tr className="exec-groups">
-                <td colSpan={2} />
+                {/* Which posts to show: in the corner of the head, above the column it filters. */}
+                <td colSpan={2} className="exec-corner">
+                  <select className="oa-field oa-field--compact exec-filter" aria-label={t('execution.show')} value={filter} onChange={(e) => setFilter(e.target.value as PostFilter)}>
+                    {FILTERS.map(choice => <option key={choice} value={choice}>{`${t(FILTER_KEYS[choice])} (${counts[choice]})`}</option>)}
+                  </select>
+                </td>
                 <th colSpan={4} scope="colgroup">{t('execution.budgeted')}</th>
                 <th scope="colgroup">{t('execution.previous')}</th>
                 <th colSpan={3} scope="colgroup">{doneGroup}</th>
