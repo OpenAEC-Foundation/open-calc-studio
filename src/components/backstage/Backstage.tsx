@@ -1,7 +1,7 @@
 import { runImportWorker } from '@/services/importers/importWorkerClient';
 import { uiText } from '@/i18n/uiText';
 import { importXmlBudget, exportXmlBudget } from '../../services/exchange/xmlBudget';
-import { lazy, Suspense, useState, useEffect, useCallback, useMemo } from "react";
+import { lazy, Suspense, useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useAppStore } from "../../state/appStore";
 import { useFileOperations } from "../../hooks/useFileOperations";
@@ -33,6 +33,8 @@ import { importOwnLibraryFile } from '@/components/library/importOwnLibraryFile'
 import { rememberLibraryMapping } from '@/services/pricing/libraryColumnMappings';
 import { OPENAEC_ENABLED, USER_EXTENSIONS_ENABLED, allowsExternalServices } from "../../services/buildFlags";
 import appIcon from '@/assets/app-icon.svg';
+import { useDialogFocus } from "@/hooks/useDialogFocus";
+import { topmostOpenDialog } from "@/help/contextTopic";
 import "./Backstage.css";
 
 // The help page and its topic texts load on first use, not at start-up.
@@ -137,9 +139,17 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
   }, [open]);
 
   // F1 or a help link shows the help page, also when the menu is already open.
+  // Asked from inside a dialog, help opens on top of that dialog as its own
+  // keyboard scope and without the rest of the File menu: starting "New" or an
+  // import underneath an open dialog would pull the rug from under it.
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const [helpOverDialog, setHelpOverDialog] = useState(false);
   useEffect(() => {
-    if (open && helpRequest) setActivePanel("help");
+    if (!open || !helpRequest) { setHelpOverDialog(false); return; }
+    setActivePanel("help");
+    setHelpOverDialog(!!topmostOpenDialog());
   }, [open, helpRequest]);
+  useDialogFocus(overlayRef, open && visible && helpOverDialog, onClose);
 
   useEffect(() => {
     if (!open) return;
@@ -732,7 +742,8 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
 
   return (
     <div
-      className={`backstage-overlay${animating ? ' backstage-open' : ''}${activePanel !== 'none' ? ' has-panel' : ''}${activePanel === 'help' ? ' panel-help' : ''}`}
+      className={`backstage-overlay${animating ? ' backstage-open' : ''}${activePanel !== 'none' ? ' has-panel' : ''}${activePanel === 'help' ? ' panel-help' : ''}${helpOverDialog ? ' help-over-dialog' : ''}`}
+      ref={overlayRef}
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
       <div className="backstage-sidebar">
@@ -771,7 +782,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
       </div>
       <div className="backstage-content" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
         {activePanel === "open" && (
-          <div className="bs-panel">
+          <div className="bs-panel" data-help-topic="save-and-recover">
             <h2 className="bs-panel-title">{t("open")}</h2>
             <div className="bs-panel-options">
               <button className="bs-panel-option" onClick={() => { onClose(); void openFile(); }}>
@@ -812,14 +823,14 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
         )}
         {activePanel === "help" && (
           <Suspense fallback={null}>
-            <HelpPanel topicId={helpRequest?.topicId} onClose={onClose} />
+            <HelpPanel topicId={helpRequest?.topicId} onClose={onClose} standalone={helpOverDialog} />
           </Suspense>
         )}
         {activePanel === "about" && <AboutPanel />}
         {USER_EXTENSIONS_ENABLED && allowsExternalServices() && activePanel === "extensions" && <ExtensionManagerPanel />}
         {OPENAEC_ENABLED && allowsExternalServices() && activePanel === "cloud" && <CloudPanel onClose={onClose} />}
         {activePanel === "import" && (
-          <div className="bs-panel">
+          <div className="bs-panel" data-help-topic="import">
             <h2 className="bs-panel-title">{t("importPanel.title")}</h2>
             <div className="bs-panel-groups">
               <section className="bs-panel-group" data-import-group="estimate" aria-labelledby="bs-import-estimate">
@@ -1013,7 +1024,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
           </div>
         )}
         {activePanel === "export" && (
-          <div className="bs-panel">
+          <div className="bs-panel" data-help-topic="export">
             <h2 className="bs-panel-title">{t("exportPanel.title")}</h2>
             <div className="bs-panel-options">
               <button className="bs-panel-option" onClick={handleExportIfc}>

@@ -153,6 +153,12 @@
   overflow: hidden;
 }
 
+/* Help asked from inside a dialog: above the dialog layer (10000), and only
+   the help page, not the menu that could start something else underneath. */
+.backstage-overlay.help-over-dialog { z-index: 10050; }
+.backstage-overlay.help-over-dialog .backstage-sidebar { display: none; }
+.backstage-overlay.help-over-dialog .backstage-content { max-width: 100vw; }
+
 /* ── OpenAEC Cloud: verkenner-achtige mappenweergave ── */
 .cloud-browser {
   border: 1px solid var(--theme-border);

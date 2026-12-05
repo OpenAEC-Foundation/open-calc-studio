@@ -48,6 +48,21 @@
   font-size: 13px;
 }
 
+.help-close {
+  margin-inline-start: auto;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--theme-text-secondary);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.help-close:hover { background: var(--theme-hover); color: var(--theme-text); }
+
 .help-body {
   display: flex;
   flex: 1;

@@ -494,7 +494,7 @@ function App() {
       <div className="content">
         <WorkspaceNavigation onStart={() => setStartSidebarOpen(value => !value)} onSettings={() => setSettingsOpen(true)} />
         {startSidebarOpen && (
-          <div className="workspace-project-drawer" ref={projectDrawerRef} role="dialog" aria-modal="true" aria-label={t('start')}>
+          <div className="workspace-project-drawer" data-help-topic="first-estimate" ref={projectDrawerRef} role="dialog" aria-modal="true" aria-label={t('start')}>
             <button className="workspace-drawer-scrim" aria-label={t('close')} onClick={() => setStartSidebarOpen(false)} />
             <StartSidebar onLoadVoorbeeld={() => { loadVoorbeeldBudget(); setStartSidebarOpen(false); }} onClose={() => setStartSidebarOpen(false)} />
           </div>
@@ -631,6 +631,7 @@ function App() {
       {ownAssistant && showChatBubble && !showChatPanel && activeContentTab !== 'promptBudget' && activeContentTab !== 'wizard' && (
         <button
           className="chat-fab"
+          data-help-topic="assistant"
           onClick={() => useAppStore.getState().toggleChatPanel()}
           title={t('app.chatAssistant')}
           style={{ right: rightPanelOpen ? rightPanelWidth + 20 : 20 }}

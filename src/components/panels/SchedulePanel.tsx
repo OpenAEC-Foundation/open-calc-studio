@@ -349,7 +349,7 @@ const SchedulePanelInner: React.FC = () => {
 
 
   return (
-    <div className="schedule-tree-wrap">
+    <div className="schedule-tree-wrap" data-help-topic="structure">
       <div className="schedule-tree-head" ref={headRef}>
         <div className="schedule-tree-title" title={scheduleName}>{scheduleName}</div>
         <select

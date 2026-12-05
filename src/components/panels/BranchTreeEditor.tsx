@@ -129,7 +129,7 @@ export const BranchTreeEditor: React.FC = () => {
   };
 
   return (
-    <div style={{ padding: 12 }}>
+    <div style={{ padding: 12 }} data-help-topic="variants">
       {!enabled && (
         <div style={{ fontSize: 11, color: 'var(--theme-text-muted)' }}>
           {t('branches.enableHint')} <b>{t('branches.enableHintPath')}</b>.

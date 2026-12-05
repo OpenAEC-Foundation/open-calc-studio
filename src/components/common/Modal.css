@@ -68,6 +68,11 @@
   font-family: var(--oa-font-heading);
   color: var(--theme-dialog-header-text);
   margin: 0;
+  /* A long title in a narrow window shortens instead of pushing the buttons out. */
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .modal-close-btn {
@@ -86,6 +91,7 @@
   line-height: 1;
   padding: 0;
   border-radius: 0 4px 0 0;
+  flex-shrink: 0;
   transition: background 0.15s ease;
 }
 

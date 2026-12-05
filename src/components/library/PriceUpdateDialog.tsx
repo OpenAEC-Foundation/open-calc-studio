@@ -2,6 +2,7 @@ import '@/components/common/SafeguardDialogs.css';
 import '../panels/panels.css';
 import { useRef, useState } from 'react';
 import { useDialogFocus } from '@/hooks/useDialogFocus';
+import { HelpLink } from '@/components/common/HelpLink';
 import { useAppStore } from '@/state/appStore';
 import { priceUpdateCommand } from '@/services/pricing/priceUpdateCommands';
 import type { PriceUpdatePlan } from '@/services/pricing/priceUpdates';
@@ -43,9 +44,10 @@ export function PriceUpdateDialog() {
   const changed = plan?.rows.filter(row => row.status === 'changed').map(row => row.itemId) ?? [];
   const delta = plan ? plan.afterTotal - plan.beforeTotal : 0;
 
-  return <div className="resource-picker-overlay"><section ref={dialog} tabIndex={-1} className="resource-picker safeguard-dialog price-update-dialog" role="dialog" aria-modal="true" aria-labelledby="price-update-title">
+  return <div className="resource-picker-overlay"><section ref={dialog} tabIndex={-1} className="resource-picker safeguard-dialog price-update-dialog" data-help-topic="price-sources" role="dialog" aria-modal="true" aria-labelledby="price-update-title">
     <div className="resource-picker-header">
       <h2 id="price-update-title">{uiText('pricing.updates', 'Review price updates')}</h2>
+      <HelpLink topicId="price-sources" />
       <button type="button" className="resource-picker-close" aria-label={uiText('close', 'Close')} title={uiText('close', 'Close')} onClick={close}>
         <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M12.78 4.28a.75.75 0 00-1.06-1.06L8 6.94 4.28 3.22a.75.75 0 00-1.06 1.06L6.94 8l-3.72 3.72a.75.75 0 101.06 1.06L8 9.06l3.72 3.72a.75.75 0 101.06-1.06L9.06 8l3.72-3.72z" /></svg>
       </button>

@@ -515,6 +515,7 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
   return (
     <div
       className={`measurement-block${collapsed ? ' measurement-collapsed' : ''}`}
+      data-help-topic="measurement"
       style={{
         marginLeft: left,
         width,

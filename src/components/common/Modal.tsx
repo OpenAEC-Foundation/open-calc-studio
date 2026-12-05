@@ -4,16 +4,19 @@ import { createPortal } from "react-dom";
 import "./Modal.css";
 import { useTranslation } from "react-i18next";
 import { useDialogFocus } from "@/hooks/useDialogFocus";
+import { HelpLink } from "./HelpLink";
 
 interface ModalProps {
   open: boolean;
   onClose: () => void;
   title: string;
   className?: string;
+  /** Help topic for this dialog: F1 opens it and the header shows a "?" link. */
+  helpTopic?: string;
   children: ReactNode;
 }
 
-export default function Modal({ open, onClose, title, className, children }: ModalProps) {
+export default function Modal({ open, onClose, title, className, helpTopic, children }: ModalProps) {
   const titleId = useId();
   const { t } = useTranslation();
   const overlayRef = useRef<HTMLDivElement>(null);
@@ -49,7 +52,7 @@ export default function Modal({ open, onClose, title, className, children }: Mod
   }, [visible]);
 
   const handleHeaderMouseDown = useCallback((e: React.MouseEvent) => {
-    if ((e.target as HTMLElement).closest(".modal-close-btn")) return;
+    if ((e.target as HTMLElement).closest(".modal-close-btn, .help-link")) return;
     if (!dialogRef.current || !overlayRef.current) return;
 
     isDragging.current = true;
@@ -106,9 +109,11 @@ export default function Modal({ open, onClose, title, className, children }: Mod
         className={`modal-dialog${className ? ` ${className}` : ''}${animating ? ' modal-dialog-open' : ''}`}
         ref={dialogRef}
         role="dialog" aria-modal="true" aria-hidden={!open || undefined} inert={!open} aria-labelledby={titleId} tabIndex={-1}
+        data-help-topic={helpTopic}
       >
         <div className="modal-header" onMouseDown={handleHeaderMouseDown}>
           <h2 id={titleId}>{title}</h2>
+          {helpTopic && <HelpLink topicId={helpTopic} />}
           <button className="modal-close-btn" aria-label={t("close")} onClick={onClose}>&times;</button>
         </div>
         <div className="modal-body">

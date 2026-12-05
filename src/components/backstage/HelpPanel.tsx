@@ -12,10 +12,12 @@ interface HelpPanelProps {
   topicId?: string;
   /** Close the File menu (used before pointing at a button in the app). */
   onClose: () => void;
+  /** Shown without the File menu around it (help asked from a dialog): the page brings its own close button. */
+  standalone?: boolean;
 }
 
 /** File → Help: search on top, contents on the left, the chosen topic on the right. */
-export default function HelpPanel({ topicId, onClose }: HelpPanelProps) {
+export default function HelpPanel({ topicId, onClose, standalone }: HelpPanelProps) {
   const { t, i18n } = useTranslation('help');
   const language = (i18n.language || 'en').split('-')[0];
 
@@ -64,12 +66,16 @@ export default function HelpPanel({ topicId, onClose }: HelpPanelProps) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => { if (e.key === 'Escape' && query) { e.stopPropagation(); setQuery(''); } }}
             placeholder={t('searchPlaceholder')}
             aria-label={t('searchLabel')}
             autoFocus
           />
         </div>
+        {standalone && (
+          <button type="button" className="help-close" aria-label={t('close', { ns: 'common' })} title={t('close', { ns: 'common' })} onClick={onClose}>
+            &times;
+          </button>
+        )}
       </div>
 
       <div className="help-body">
