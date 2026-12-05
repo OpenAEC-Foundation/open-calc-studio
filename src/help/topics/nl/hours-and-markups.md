@@ -1,0 +1,43 @@
+---
+title: Uren en opslagen
+section: estimate
+order: 30
+keywords: uurtarief, loon, tariefgroep, uren, staart, staartkosten, algemene kosten, winst, risico, opslag, btw, belasting, afronding, eindbedrag, aanneemsom
+---
+
+In de weergave **Uren & opslagen** stel je de uurtarieven in, controleer je het totaal aantal uren en zet je de opslagen en btw die over de directe kosten komen. Je opent hem met **Uren & opslagen** in de linkerkolom.
+
+## Urenoverzicht
+
+De bovenste tabel telt de uren van alle rekenregels op, per tariefgroep (A, B en C). De tariefgroep van een regel kies je in de kolom **Tar.** van het grid (weergave **UI-2**).
+
+- **Uren** is het aantal maal de norm van de regels in die groep.
+- **Tarief** is het uurtarief van de groep. Typ je een nieuw tarief, dan wordt het loon van elke regel met een norm in die groep opnieuw berekend.
+- **Totaal** is uren maal tarief.
+
+Je kunt ook een nieuw aantal uren typen voor een groep of voor het totaal. Het programma past dan de normen van de regels naar rato aan. Handig als je op een bekend aantal uren wilt uitkomen.
+
+## Staartkosten
+
+De onderste tabel, **Staartkosten**, bouwt vanuit de directe kosten de prijs op. Een nieuwe begroting begint met deze regels; pas de percentages aan op je eigen bedrijf.
+
+1. **Totaal kolommen:** de directe kosten van alle hoofdstukken.
+2. Daar komen algemene kosten over onderaanneming, algemene bedrijfskosten, garanties en werkvoorbereiding bij. De algemene kosten over onderaanneming tellen alleen over het onderaangenomen deel, de rest over het totaal van de kolommen.
+3. **Totaal kostprijs:** de directe kosten plus die opslagen.
+4. Risico, winst en verzekering worden over de kostprijs berekend.
+5. Afronding, en dan **Totaal excl. btw. incl. opslagen:**.
+6. Btw laag en btw hoog, en dan **Totaalprijs incl. btw.:**.
+
+Typ een percentage in de kolom **%** en druk op `Enter`; alle totalen rekenen direct mee. Elke wijziging maak je ongedaan met `Ctrl+Z`.
+
+### Afronden en een vast eindbedrag
+
+Kies op de regel afronding een stap (bijvoorbeeld op € 100) om het totaal exclusief btw automatisch af te ronden, of typ zelf een vast afrondingsbedrag. Je kunt ook het gewenste eindbedrag typen op de regel **Totaal excl. btw. incl. opslagen:**; de afronding wordt dan het verschil. Maak het veld leeg om weer automatisch af te ronden.
+
+### Twee btw-tarieven
+
+Normaal valt alles onder het hoge tarief. Wil je werk onder het lage tarief brengen, klik dan met de rechtermuisknop op die regels in het grid en kies **Btw laag tarief**; de grondslag voor het lage tarief wordt dan voor je berekend. Je kunt de grondslag ook zelf typen naast de regel btw laag. Heeft het land van het project geen verlaagd tarief voor de bouw, dan is de regel btw laag grijs en staat erbij waarom.
+
+## Waar het totaal staat
+
+Het bedrag bovenin het scherm, **Begroting · excl. btw**, is het totaal exclusief btw, inclusief opslagen en afronding. [Begeleid begroten](help:calculation-wizard) en de rapporten gebruiken dezelfde regels.

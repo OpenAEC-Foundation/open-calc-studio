@@ -1,0 +1,43 @@
+---
+title: Hours and markups
+section: estimate
+order: 30
+keywords: labour rate, hourly rate, wage, rate group, hours, overheads, profit, risk, surcharge, markup, VAT, tax, rounding, final amount, contract sum
+---
+
+Use the **Hours & markups** view to set the hourly rates, check the total hours and set the markups and VAT that come on top of the direct costs. Open it with **Hours & markups** in the left column.
+
+## Hours overview
+
+The upper table lists the hours of all calculation lines, per rate group (A, B and C). You choose the rate group of a line in the **Rate** column of the grid (display **UI-2**).
+
+- **Hours** is the count times the norm of the lines in that group.
+- **Rate** is the hourly rate of the group. Type a new rate and the labour cost of every line with a norm in that group is recalculated.
+- **Total** is hours times rate.
+
+You can also type a new number of hours for a group, or for the total. The program then scales the norms of the lines in proportion. This is handy when you want to land on a known number of hours.
+
+## Markups
+
+The lower table, **Markups**, builds the price from the direct costs. A new estimate starts with these rows; adjust the percentages to your company.
+
+1. **Total columns:** the direct costs of all chapters.
+2. Overheads on subcontracting, general overheads, guarantees and work preparation are added. Overheads on subcontracting count only over the subcontracted part; the others over the total columns.
+3. **Total cost price:** direct costs plus those markups.
+4. Risk, profit and insurance are calculated over the cost price.
+5. Rounding, then **Total excl. VAT incl. markups:**.
+6. Low and high VAT, then **Total price incl. VAT:**.
+
+Type a percentage in the **%** column and press `Enter`; all totals follow at once. Every change can be undone with `Ctrl+Z`.
+
+### Rounding and a fixed final amount
+
+On the rounding row, choose a step (for example to 100) to round the total excluding VAT automatically, or type a fixed rounding amount. You can also type the final amount you want on the **Total excl. VAT incl. markups:** row; the rounding then becomes the difference. Clear the field to go back to automatic rounding.
+
+### Two VAT rates
+
+Normally everything falls under the high rate. To put work under the low rate, right-click those rows in the grid and choose **Low VAT rate**; the base of the low rate is then calculated for you. You can also type the base yourself next to the low VAT row. If the country of the project has no reduced rate for construction, the low row is greyed out and says why.
+
+## Where the total shows
+
+The amount at the top of the screen, **Estimate · excl. VAT**, is the total excluding VAT including markups and rounding. The [Guided estimate](help:calculation-wizard) and the reports use the same rows.
