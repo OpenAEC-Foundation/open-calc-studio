@@ -4,7 +4,7 @@ import type { ImportResult } from './types';
 import type { Branch, CostItem, CostSchedule, ResourceType, RowType } from '@/types/costModel';
 import { importOpenaecIfcx } from './openaecIfcxImporter';
 import { canHaveMeasurementLines } from '@/services/measurement/measurementLines';
-import { importMeasurementLines } from '@/services/measurement/measurementLinesExchange';
+import { importMeasurementColumns, importMeasurementLines } from '@/services/measurement/measurementLinesExchange';
 import { composeIfcx, ifcxClassOf, type ComposedIfcxNode } from '@/services/ifc/ifcxCompose';
 
 /**
@@ -149,9 +149,12 @@ export function importIfcx(jsonText: string): ImportResult {
     const item = makeCostItem(partial);
     // Meetregels (#45). De hoeveelheid blijft die uit het bestand; wijkt ze af van de som,
     // dan toont het tabelletje dat, net als bij een ander bestand van buiten.
-    const measurementLines = canHaveMeasurementLines(item) ? importMeasurementLines(a['ifcx::ocs::measurementLines']) : undefined;
+    // Eigen kolommen (#139) eerst: de regels lezen alleen getallen onder hun letters.
+    const measurementColumns = importMeasurementColumns(a['ifcx::ocs::measurementColumns']);
+    const measurementLines = canHaveMeasurementLines(item) ? importMeasurementLines(a['ifcx::ocs::measurementLines'], measurementColumns) : undefined;
     if (measurementLines) {
       item.measurementLines = measurementLines;
+      if (measurementColumns) item.measurementColumns = measurementColumns;
       if (a['ifcx::ocs::measurementLinesCollapsed'] === true) item.measurementLinesCollapsed = true;
     }
     items.push(item);

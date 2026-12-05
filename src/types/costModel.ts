@@ -158,6 +158,13 @@ export interface CostItem {
   measurementLinesCollapsed?: boolean;
 
   /**
+   * Eigen kolommen in het tabelletje van deze post (#139), na Hoogte, in
+   * deze volgorde. Een ingevuld vak telt mee in de vermenigvuldiging, net
+   * als lengte en breedte. Zie services/measurement/measurementLines.
+   */
+  measurementColumns?: MeasurementColumn[];
+
+  /**
    * Wijzigingshistorie van deze regel: per veldwijziging de oude/nieuwe waarde,
    * wanneer en door welke Windows-gebruiker. Optioneel — oudere bestanden en
    * verse regels hebben (nog) geen historie. Zie services/history/itemHistory.
@@ -167,6 +174,21 @@ export interface CostItem {
 
 /** Maatvakken van een meetregel. */
 export type MeasurementField = 'count' | 'length' | 'width' | 'height';
+
+/**
+ * Sleutel van een eigen kolom (#139). Dezelfde letter staat voor de kolom in
+ * een regelformule, na a–d: `a*b*c+e`.
+ */
+export type MeasurementColumnKey = 'e' | 'f' | 'g' | 'h';
+
+/** Eigen kolom van een post (#139): "verliesfactor", "stuks per m". */
+export interface MeasurementColumn {
+  key: MeasurementColumnKey;
+  name: string;
+}
+
+/** Een getalvak van een meetregel: een vaste maat of een eigen kolom. */
+export type MeasurementCell = MeasurementField | MeasurementColumnKey;
 
 /**
  * Eén meetregel onder een post: aantal × lengte × breedte × hoogte. Een leeg
@@ -184,8 +206,10 @@ export interface MeasurementLine {
   length: number | null;
   width: number | null;
   height: number | null;
+  /** Getallen in de eigen kolommen van de post (#139); een lege kolom staat er niet in. */
+  extra?: Partial<Record<MeasurementColumnKey, number>>;
   /** Ingevoerde formule per vak ("=10*3"); het getal ernaast is de uitkomst. */
-  formulas?: Partial<Record<MeasurementField, string>>;
+  formulas?: Partial<Record<MeasurementCell, string>>;
   /**
    * Regelformule (#45, BC3 regeltype 3): de regel levert deze rekensom op in
    * plaats van het product van de vakken, met a = aantal, b = lengte,

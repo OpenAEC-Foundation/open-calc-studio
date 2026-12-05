@@ -1,9 +1,9 @@
-import type { CostItem, CostSchedule, OfferteDocument, OfferteSectionItem } from '@/types/costModel';
+import type { CostItem, CostSchedule, MeasurementCell, OfferteDocument, OfferteSectionItem } from '@/types/costModel';
 import { createDefaultProjectProperties } from '@/types/costModel';
 import { getGrandTotal } from '@/services/calculation/calculator';
 import { encodeStepString, formatStepFloat, generateIfcGuid, isoTimestamp, toIfcGlobalId } from './ifcHelpers';
-import { exportMeasurementLines } from '@/services/measurement/measurementLinesExchange';
-import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
+import { exportMeasurementLines, ifcMeasurementCellName } from '@/services/measurement/measurementLinesExchange';
+import { MEASUREMENT_COLUMN_KEYS, MEASUREMENT_FIELDS, measurementDecimalsOf } from '@/services/measurement/measurementLines';
 
 interface StepLine {
   id: number;
@@ -401,11 +401,12 @@ export function generateIfcCostFile(schedule: CostSchedule, items: CostItem[], o
       const text = (v: string) => `IFCTEXT('${encodeStepString(v)}')`;
       const lineIds = exportMeasurementLines(item.measurementLines, measurementDecimalsOf(schedule)).map((line, index) => {
         const members = [single('Description', text(line.description))];
-        for (const [name, value] of [['Count', line.count], ['Length', line.length], ['Width', line.width], ['Height', line.height]] as const) {
-          if (value != null) members.push(single(name, `IFCREAL(${formatStepFloat(value)})`));
+        for (const cell of [...MEASUREMENT_FIELDS, ...MEASUREMENT_COLUMN_KEYS]) {
+          const value = line[cell];
+          if (value != null) members.push(single(ifcMeasurementCellName(cell), `IFCREAL(${formatStepFloat(value)})`));
         }
         for (const [field, formula] of Object.entries(line.formulas ?? {})) {
-          members.push(single(`${field[0].toUpperCase()}${field.slice(1)}Formula`, text(formula)));
+          members.push(single(`${ifcMeasurementCellName(field as MeasurementCell)}Formula`, text(formula)));
         }
         if (line.expression) members.push(single('Expression', text(line.expression)));
         if (line.subtotal) members.push(single('Subtotal', `IFCLABEL('${line.subtotal}')`));
@@ -415,6 +416,10 @@ export function generateIfcCostFile(schedule: CostSchedule, items: CostItem[], o
         return id;
       });
       if (item.measurementLinesCollapsed) lineIds.push(single('Collapsed', 'IFCBOOLEAN(.T.)'));
+      // Eigen kolommen (#139): per letter de naam ('ColumnE' = 'Verlies'); de regels hebben hun getal onder dezelfde naam.
+      for (const column of item.measurementColumns ?? []) {
+        lineIds.push(single(ifcMeasurementCellName(column.key), `IFCLABEL('${encodeStepString(column.name)}')`));
+      }
       const mlPsetId = getId();
       lines.push({
         id: mlPsetId,

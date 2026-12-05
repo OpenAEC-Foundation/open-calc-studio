@@ -1,8 +1,8 @@
 import { COST_ROW_TYPES } from '@/types/costModel';
 import type { CostItem, CostSchedule, CostUnit, ResourceType, RowType } from '@/types/costModel';
 import { decodeStepString, generateIfcGuid } from './ifcHelpers';
-import { canHaveMeasurementLines } from '@/services/measurement/measurementLines';
-import { importMeasurementLines } from '@/services/measurement/measurementLinesExchange';
+import { MEASUREMENT_COLUMN_KEYS, MEASUREMENT_FIELDS, canHaveMeasurementLines } from '@/services/measurement/measurementLines';
+import { ifcMeasurementCellName, importMeasurementColumns, importMeasurementLines } from '@/services/measurement/measurementLinesExchange';
 
 interface StepEntity {
   id: number;
@@ -339,20 +339,27 @@ export function parseIfcCostFile(content: string): { schedule: CostSchedule; ite
       const raw = ordered.map(({ members }) => {
         const text = (name: string) => { const v = members.get(name); return typeof v === 'string' ? v : undefined; };
         const number = (name: string) => { const v = members.get(name); return typeof v === 'number' ? v : null; };
+        const cells = [...MEASUREMENT_FIELDS, ...MEASUREMENT_COLUMN_KEYS];
         const formulas = Object.fromEntries(
-          (['count', 'length', 'width', 'height'] as const)
-            .map((f) => [f, text(`${f[0].toUpperCase()}${f.slice(1)}Formula`)] as const)
+          cells
+            .map((f) => [f, text(`${ifcMeasurementCellName(f)}Formula`)] as const)
             .filter(([, v]) => v !== undefined),
         );
         return {
           description: text('Description') ?? '',
-          count: number('Count'), length: number('Length'), width: number('Width'), height: number('Height'),
+          ...Object.fromEntries(cells.map((f) => [f, number(ifcMeasurementCellName(f))])),
           formulas, expression: text('Expression'), subtotal: text('Subtotal'),
         };
       });
-      const lines = importMeasurementLines(raw);
+      // Eigen kolommen (#139): 'ColumnE' = naam, in de set zelf.
+      const ownSet = psetsByObject.get(entity.id)?.get('OCS_MeasurementLines');
+      const columns = importMeasurementColumns(MEASUREMENT_COLUMN_KEYS
+        .map((key) => ({ key, name: ownSet?.get(ifcMeasurementCellName(key)) }))
+        .filter((c) => typeof c.name === 'string'));
+      const lines = importMeasurementLines(raw, columns);
       if (lines) {
         item.measurementLines = lines;
+        if (columns) item.measurementColumns = columns;
         if (psetsByObject.get(entity.id)?.get('OCS_MeasurementLines')?.get('Collapsed') === 1) item.measurementLinesCollapsed = true;
       }
     }

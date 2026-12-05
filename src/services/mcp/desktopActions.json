@@ -1238,6 +1238,12 @@
                                   }
                                 ]
                               },
+                              "extra": {
+                                "type": "object",
+                                "properties": {},
+                                "required": [],
+                                "additionalProperties": false
+                              },
                               "formulas": {
                                 "type": "object",
                                 "properties": {},
@@ -1286,6 +1292,46 @@
                               ]
                             }
                           ]
+                        },
+                        "measurementColumns": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "key": {
+                                "anyOf": [
+                                  {
+                                    "enum": [
+                                      "e"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "f"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "g"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "h"
+                                    ]
+                                  }
+                                ]
+                              },
+                              "name": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "key",
+                              "name"
+                            ],
+                            "additionalProperties": false
+                          }
                         },
                         "history": {
                           "type": "array",
@@ -4330,6 +4376,12 @@
                           }
                         ]
                       },
+                      "extra": {
+                        "type": "object",
+                        "properties": {},
+                        "required": [],
+                        "additionalProperties": false
+                      },
                       "formulas": {
                         "type": "object",
                         "properties": {},
@@ -4378,6 +4430,46 @@
                       ]
                     }
                   ]
+                },
+                "measurementColumns": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "key": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              "e"
+                            ]
+                          },
+                          {
+                            "enum": [
+                              "f"
+                            ]
+                          },
+                          {
+                            "enum": [
+                              "g"
+                            ]
+                          },
+                          {
+                            "enum": [
+                              "h"
+                            ]
+                          }
+                        ]
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "key",
+                      "name"
+                    ],
+                    "additionalProperties": false
+                  }
                 },
                 "history": {
                   "type": "array",
@@ -4836,7 +4928,7 @@
     },
     "setMeasurementLines": {
       "group": "CostItems",
-      "signature": "(id: string, lines: MeasurementLine[] | null) => void",
+      "signature": "(id: string, lines: MeasurementLine[] | null, columns?: MeasurementColumn[]) => void",
       "parameters": [
         {
           "name": "id",
@@ -4904,6 +4996,12 @@
                         }
                       ]
                     },
+                    "extra": {
+                      "type": "object",
+                      "properties": {},
+                      "required": [],
+                      "additionalProperties": false
+                    },
                     "formulas": {
                       "type": "object",
                       "properties": {},
@@ -4940,6 +5038,50 @@
                 }
               }
             ]
+          }
+        },
+        {
+          "name": "columns",
+          "optional": true,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "e"
+                      ]
+                    },
+                    {
+                      "enum": [
+                        "f"
+                      ]
+                    },
+                    {
+                      "enum": [
+                        "g"
+                      ]
+                    },
+                    {
+                      "enum": [
+                        "h"
+                      ]
+                    }
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "key",
+                "name"
+              ],
+              "additionalProperties": false
+            }
           }
         }
       ]
@@ -6596,6 +6738,12 @@
                           }
                         ]
                       },
+                      "extra": {
+                        "type": "object",
+                        "properties": {},
+                        "required": [],
+                        "additionalProperties": false
+                      },
                       "formulas": {
                         "type": "object",
                         "properties": {},
@@ -6644,6 +6792,46 @@
                       ]
                     }
                   ]
+                },
+                "measurementColumns": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "key": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              "e"
+                            ]
+                          },
+                          {
+                            "enum": [
+                              "f"
+                            ]
+                          },
+                          {
+                            "enum": [
+                              "g"
+                            ]
+                          },
+                          {
+                            "enum": [
+                              "h"
+                            ]
+                          }
+                        ]
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "key",
+                      "name"
+                    ],
+                    "additionalProperties": false
+                  }
                 },
                 "history": {
                   "type": "array",
@@ -8505,6 +8693,12 @@
                           }
                         ]
                       },
+                      "extra": {
+                        "type": "object",
+                        "properties": {},
+                        "required": [],
+                        "additionalProperties": false
+                      },
                       "formulas": {
                         "type": "object",
                         "properties": {},
@@ -8553,6 +8747,46 @@
                       ]
                     }
                   ]
+                },
+                "measurementColumns": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "key": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              "e"
+                            ]
+                          },
+                          {
+                            "enum": [
+                              "f"
+                            ]
+                          },
+                          {
+                            "enum": [
+                              "g"
+                            ]
+                          },
+                          {
+                            "enum": [
+                              "h"
+                            ]
+                          }
+                        ]
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "key",
+                      "name"
+                    ],
+                    "additionalProperties": false
+                  }
                 },
                 "history": {
                   "type": "array",
@@ -9755,6 +9989,12 @@
                           }
                         ]
                       },
+                      "extra": {
+                        "type": "object",
+                        "properties": {},
+                        "required": [],
+                        "additionalProperties": false
+                      },
                       "formulas": {
                         "type": "object",
                         "properties": {},
@@ -9803,6 +10043,46 @@
                       ]
                     }
                   ]
+                },
+                "measurementColumns": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "key": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              "e"
+                            ]
+                          },
+                          {
+                            "enum": [
+                              "f"
+                            ]
+                          },
+                          {
+                            "enum": [
+                              "g"
+                            ]
+                          },
+                          {
+                            "enum": [
+                              "h"
+                            ]
+                          }
+                        ]
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "key",
+                      "name"
+                    ],
+                    "additionalProperties": false
+                  }
                 },
                 "history": {
                   "type": "array",
@@ -13848,6 +14128,12 @@
                               }
                             ]
                           },
+                          "extra": {
+                            "type": "object",
+                            "properties": {},
+                            "required": [],
+                            "additionalProperties": false
+                          },
                           "formulas": {
                             "type": "object",
                             "properties": {},
@@ -13896,6 +14182,46 @@
                           ]
                         }
                       ]
+                    },
+                    "measurementColumns": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "anyOf": [
+                              {
+                                "enum": [
+                                  "e"
+                                ]
+                              },
+                              {
+                                "enum": [
+                                  "f"
+                                ]
+                              },
+                              {
+                                "enum": [
+                                  "g"
+                                ]
+                              },
+                              {
+                                "enum": [
+                                  "h"
+                                ]
+                              }
+                            ]
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "name"
+                        ],
+                        "additionalProperties": false
+                      }
                     },
                     "history": {
                       "type": "array",
@@ -15138,6 +15464,12 @@
                                       }
                                     ]
                                   },
+                                  "extra": {
+                                    "type": "object",
+                                    "properties": {},
+                                    "required": [],
+                                    "additionalProperties": false
+                                  },
                                   "formulas": {
                                     "type": "object",
                                     "properties": {},
@@ -15186,6 +15518,46 @@
                                   ]
                                 }
                               ]
+                            },
+                            "measurementColumns": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "key": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "e"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "f"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "g"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "h"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "key",
+                                  "name"
+                                ],
+                                "additionalProperties": false
+                              }
                             },
                             "history": {
                               "type": "array",
@@ -17453,6 +17825,12 @@
                               }
                             ]
                           },
+                          "extra": {
+                            "type": "object",
+                            "properties": {},
+                            "required": [],
+                            "additionalProperties": false
+                          },
                           "formulas": {
                             "type": "object",
                             "properties": {},
@@ -17501,6 +17879,46 @@
                           ]
                         }
                       ]
+                    },
+                    "measurementColumns": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "anyOf": [
+                              {
+                                "enum": [
+                                  "e"
+                                ]
+                              },
+                              {
+                                "enum": [
+                                  "f"
+                                ]
+                              },
+                              {
+                                "enum": [
+                                  "g"
+                                ]
+                              },
+                              {
+                                "enum": [
+                                  "h"
+                                ]
+                              }
+                            ]
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "name"
+                        ],
+                        "additionalProperties": false
+                      }
                     },
                     "history": {
                       "type": "array",
@@ -18743,6 +19161,12 @@
                                       }
                                     ]
                                   },
+                                  "extra": {
+                                    "type": "object",
+                                    "properties": {},
+                                    "required": [],
+                                    "additionalProperties": false
+                                  },
                                   "formulas": {
                                     "type": "object",
                                     "properties": {},
@@ -18791,6 +19215,46 @@
                                   ]
                                 }
                               ]
+                            },
+                            "measurementColumns": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "key": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "e"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "f"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "g"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "h"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "key",
+                                  "name"
+                                ],
+                                "additionalProperties": false
+                              }
                             },
                             "history": {
                               "type": "array",
@@ -23261,6 +23725,12 @@
                                         }
                                       ]
                                     },
+                                    "extra": {
+                                      "type": "object",
+                                      "properties": {},
+                                      "required": [],
+                                      "additionalProperties": false
+                                    },
                                     "formulas": {
                                       "type": "object",
                                       "properties": {},
@@ -23309,6 +23779,46 @@
                                     ]
                                   }
                                 ]
+                              },
+                              "measurementColumns": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "key": {
+                                      "anyOf": [
+                                        {
+                                          "enum": [
+                                            "e"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
+                                            "f"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
+                                            "g"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
+                                            "h"
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    "name": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "key",
+                                    "name"
+                                  ],
+                                  "additionalProperties": false
+                                }
                               },
                               "history": {
                                 "type": "array",
@@ -25496,6 +26006,12 @@
                                 }
                               ]
                             },
+                            "extra": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": false
+                            },
                             "formulas": {
                               "type": "object",
                               "properties": {},
@@ -25544,6 +26060,46 @@
                             ]
                           }
                         ]
+                      },
+                      "measurementColumns": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "key": {
+                              "anyOf": [
+                                {
+                                  "enum": [
+                                    "e"
+                                  ]
+                                },
+                                {
+                                  "enum": [
+                                    "f"
+                                  ]
+                                },
+                                {
+                                  "enum": [
+                                    "g"
+                                  ]
+                                },
+                                {
+                                  "enum": [
+                                    "h"
+                                  ]
+                                }
+                              ]
+                            },
+                            "name": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "key",
+                            "name"
+                          ],
+                          "additionalProperties": false
+                        }
                       },
                       "history": {
                         "type": "array",
@@ -27835,6 +28391,12 @@
                               }
                             ]
                           },
+                          "extra": {
+                            "type": "object",
+                            "properties": {},
+                            "required": [],
+                            "additionalProperties": false
+                          },
                           "formulas": {
                             "type": "object",
                             "properties": {},
@@ -27883,6 +28445,46 @@
                           ]
                         }
                       ]
+                    },
+                    "measurementColumns": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "anyOf": [
+                              {
+                                "enum": [
+                                  "e"
+                                ]
+                              },
+                              {
+                                "enum": [
+                                  "f"
+                                ]
+                              },
+                              {
+                                "enum": [
+                                  "g"
+                                ]
+                              },
+                              {
+                                "enum": [
+                                  "h"
+                                ]
+                              }
+                            ]
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "name"
+                        ],
+                        "additionalProperties": false
+                      }
                     },
                     "history": {
                       "type": "array",
@@ -29125,6 +29727,12 @@
                                       }
                                     ]
                                   },
+                                  "extra": {
+                                    "type": "object",
+                                    "properties": {},
+                                    "required": [],
+                                    "additionalProperties": false
+                                  },
                                   "formulas": {
                                     "type": "object",
                                     "properties": {},
@@ -29173,6 +29781,46 @@
                                   ]
                                 }
                               ]
+                            },
+                            "measurementColumns": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "key": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "e"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "f"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "g"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "h"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "key",
+                                  "name"
+                                ],
+                                "additionalProperties": false
+                              }
                             },
                             "history": {
                               "type": "array",
@@ -31509,6 +32157,12 @@
                                       }
                                     ]
                                   },
+                                  "extra": {
+                                    "type": "object",
+                                    "properties": {},
+                                    "required": [],
+                                    "additionalProperties": false
+                                  },
                                   "formulas": {
                                     "type": "object",
                                     "properties": {},
@@ -31557,6 +32211,46 @@
                                   ]
                                 }
                               ]
+                            },
+                            "measurementColumns": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "key": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "e"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "f"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "g"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "h"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "key",
+                                  "name"
+                                ],
+                                "additionalProperties": false
+                              }
                             },
                             "history": {
                               "type": "array",
@@ -32746,6 +33440,12 @@
                                       }
                                     ]
                                   },
+                                  "extra": {
+                                    "type": "object",
+                                    "properties": {},
+                                    "required": [],
+                                    "additionalProperties": false
+                                  },
                                   "formulas": {
                                     "type": "object",
                                     "properties": {},
@@ -32794,6 +33494,46 @@
                                   ]
                                 }
                               ]
+                            },
+                            "measurementColumns": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "key": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "e"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "f"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "g"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "h"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "key",
+                                  "name"
+                                ],
+                                "additionalProperties": false
+                              }
                             },
                             "history": {
                               "type": "array",
@@ -34108,6 +34848,12 @@
                               }
                             ]
                           },
+                          "extra": {
+                            "type": "object",
+                            "properties": {},
+                            "required": [],
+                            "additionalProperties": false
+                          },
                           "formulas": {
                             "type": "object",
                             "properties": {},
@@ -34156,6 +34902,46 @@
                           ]
                         }
                       ]
+                    },
+                    "measurementColumns": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "anyOf": [
+                              {
+                                "enum": [
+                                  "e"
+                                ]
+                              },
+                              {
+                                "enum": [
+                                  "f"
+                                ]
+                              },
+                              {
+                                "enum": [
+                                  "g"
+                                ]
+                              },
+                              {
+                                "enum": [
+                                  "h"
+                                ]
+                              }
+                            ]
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "name"
+                        ],
+                        "additionalProperties": false
+                      }
                     },
                     "history": {
                       "type": "array",
@@ -35398,6 +36184,12 @@
                                       }
                                     ]
                                   },
+                                  "extra": {
+                                    "type": "object",
+                                    "properties": {},
+                                    "required": [],
+                                    "additionalProperties": false
+                                  },
                                   "formulas": {
                                     "type": "object",
                                     "properties": {},
@@ -35446,6 +36238,46 @@
                                   ]
                                 }
                               ]
+                            },
+                            "measurementColumns": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "key": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "e"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "f"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "g"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "h"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "key",
+                                  "name"
+                                ],
+                                "additionalProperties": false
+                              }
                             },
                             "history": {
                               "type": "array",
@@ -37782,6 +38614,12 @@
                                       }
                                     ]
                                   },
+                                  "extra": {
+                                    "type": "object",
+                                    "properties": {},
+                                    "required": [],
+                                    "additionalProperties": false
+                                  },
                                   "formulas": {
                                     "type": "object",
                                     "properties": {},
@@ -37830,6 +38668,46 @@
                                   ]
                                 }
                               ]
+                            },
+                            "measurementColumns": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "key": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "e"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "f"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "g"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "h"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "key",
+                                  "name"
+                                ],
+                                "additionalProperties": false
+                              }
                             },
                             "history": {
                               "type": "array",
@@ -39019,6 +39897,12 @@
                                       }
                                     ]
                                   },
+                                  "extra": {
+                                    "type": "object",
+                                    "properties": {},
+                                    "required": [],
+                                    "additionalProperties": false
+                                  },
                                   "formulas": {
                                     "type": "object",
                                     "properties": {},
@@ -39067,6 +39951,46 @@
                                   ]
                                 }
                               ]
+                            },
+                            "measurementColumns": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "key": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "e"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "f"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "g"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "h"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "key",
+                                  "name"
+                                ],
+                                "additionalProperties": false
+                              }
                             },
                             "history": {
                               "type": "array",

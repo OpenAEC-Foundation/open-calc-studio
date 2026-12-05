@@ -982,6 +982,65 @@ th.split-col-unit { text-align: center; }
 .measurement-add { padding: 2px 6px; }
 .measurement-delete:hover,
 .measurement-add:hover { color: var(--theme-accent); }
+/* Eigen kolommen (#139): de + in de kopregel en de kop met de naam (klikken = hernoemen). */
+.measurement-add-column-cell { display: flex; align-items: center; justify-content: center; }
+.measurement-add-column,
+.measurement-column-head,
+.measurement-column-remove {
+  border: none;
+  background: transparent;
+  color: var(--theme-text-secondary);
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+.measurement-add-column {
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  font-size: 14px;
+  line-height: 1;
+}
+.measurement-add-column:hover:not(:disabled),
+.measurement-column-remove:hover { color: var(--theme-accent); background: var(--theme-hover, transparent); }
+.measurement-add-column:disabled { opacity: 0.3; cursor: default; }
+/* Een eigen kolom staat los van de kolom ervoor: een dun lijntje links en wat lucht, van kop tot onderste regel. */
+.measurement-column-cell {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 100%;
+  margin-left: 2px;
+  padding-left: 3px;
+  border-left: 1px solid var(--theme-border);
+}
+.measurement-column-head,
+.measurement-column-edit {
+  box-sizing: border-box;
+  height: 20px;
+  margin-left: 2px;
+  padding-left: 6px;
+  border-left: 1px solid var(--theme-border);
+}
+.measurement-column-head {
+  min-width: 0;
+  padding-right: 5px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: inherit;
+  border-radius: 0 3px 3px 0;
+}
+.measurement-column-head:hover { color: var(--theme-accent); background: var(--theme-hover, transparent); }
+.measurement-column-edit { display: flex; align-items: center; gap: 2px; min-width: 0; padding-left: 3px; }
+/* Tijdens het typen: een zichtbaar vak, tekst links. */
+.measurement-column-edit > .measurement-input {
+  flex: 1 1 auto;
+  text-align: left;
+  border-color: var(--theme-accent);
+  background: var(--theme-editable-bg, var(--theme-surface));
+}
+.measurement-column-remove { flex: none; width: 14px; font-size: 13px; line-height: 1; }
 .measurement-mismatch-cell { grid-column: span 4; min-width: 0; display: flex; align-items: center; justify-content: flex-end; }
 .measurement-mismatch {
   border: none;

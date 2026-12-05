@@ -7,7 +7,7 @@
  * (`ReportRequest.measurement_sheet`) en de HTML-print in de browser. Zo
  * rekent het rapport precies zoals het grid, zonder tweede rekenkern in Rust.
  */
-import type { CostItem, MeasurementLine } from '@/types/costModel';
+import type { CostItem, MeasurementColumn, MeasurementLine } from '@/types/costModel';
 import { MEASUREMENT_DECIMALS, lineValue, measurementSum, quantityMatchesLines, subtotalValue } from './measurementLines';
 import { shapeOfLine, type MeasurementShapeKey } from './measurementShapes';
 
@@ -25,6 +25,11 @@ export interface MeasurementSheetLine {
   subtotal: 'partial' | 'cumulative' | null;
   /** Uitkomst van de regel, of bij een tussentotaal de som die hij toont. */
   value: number;
+  /**
+   * Ingevulde eigen kolommen (#139), in kolomvolgorde. Elke post kan andere
+   * kolommen hebben, dus het rapport zet ze achter de omschrijving.
+   */
+  extras: { name: string; value: number }[];
 }
 
 export type MeasurementSheetEntry =
@@ -46,8 +51,11 @@ export type MeasurementSheetEntry =
     lines: MeasurementSheetLine[];
   };
 
-function sheetLine(lines: readonly MeasurementLine[], index: number, decimals: number): MeasurementSheetLine {
+function sheetLine(lines: readonly MeasurementLine[], index: number, decimals: number, columns: readonly MeasurementColumn[]): MeasurementSheetLine {
   const line = lines[index];
+  const extras = line.subtotal ? [] : columns
+    .map((c) => ({ name: c.name, value: line.extra?.[c.key] }))
+    .filter((e): e is { name: string; value: number } => e.value != null && Number.isFinite(e.value));
   return {
     description: line.description ?? '',
     count: line.count ?? null,
@@ -58,6 +66,7 @@ function sheetLine(lines: readonly MeasurementLine[], index: number, decimals: n
     shape: shapeOfLine(line)?.key ?? null,
     subtotal: line.subtotal ?? null,
     value: line.subtotal ? subtotalValue(lines, index, decimals) : lineValue(line, decimals),
+    extras,
   };
 }
 
@@ -111,7 +120,7 @@ export function buildMeasurementSheet(items: readonly CostItem[], decimals: numb
       sum: measurementSum(lines, decimals),
       quantityMatches: quantityMatchesLines(item, decimals),
       decimals,
-      lines: lines.map((_, index) => sheetLine(lines, index, decimals)),
+      lines: lines.map((_, index) => sheetLine(lines, index, decimals, item.measurementColumns ?? [])),
     });
   }
   return entries;

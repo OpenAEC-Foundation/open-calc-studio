@@ -80,6 +80,18 @@ pub struct MeasurementSheetLine {
     pub subtotal: Option<String>,
     #[serde(default, deserialize_with = "null_as_zero")]
     pub value: f64,
+    /// Ingevulde eigen kolommen van de post (#139), in kolomvolgorde: ze staan
+    /// achter de omschrijving, want elke post kan andere kolommen hebben.
+    #[serde(default)]
+    pub extras: Vec<MeasurementSheetExtra>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+pub struct MeasurementSheetExtra {
+    #[serde(default)]
+    pub name: String,
+    #[serde(default, deserialize_with = "null_as_zero")]
+    pub value: f64,
 }
 
 /// Nederlandse naam van een standaardvorm (#132), als het label ontbreekt.
@@ -218,6 +230,10 @@ pub(crate) fn table_rows(request: &ReportRequest) -> (Vec<Vec<String>>, Vec<Opti
                             .unwrap_or_default();
                         format!("{line_indent}{}{formula}", line.description)
                     };
+                    // Eigen kolommen (#139): "  · Verlies × 1,05".
+                    for extra in &line.extras {
+                        r[DESC].push_str(&format!("  · {} × {}", extra.name, measure(Some(extra.value))));
+                    }
                     r[2] = fmt_measure(nf, line.count, 0, max);
                     r[3] = measure(line.length);
                     r[4] = measure(line.width);
@@ -409,6 +425,20 @@ mod tests {
         assert!(rows[2][DESC].ends_with("Cilinder"), "{}", rows[2][DESC]);
         assert!(!rows[1][DESC].contains("[="));
         assert!(rows[3][DESC].ends_with("Eigen  [= a*b^2]"), "{}", rows[3][DESC]);
+    }
+
+    #[test]
+    fn eigen_kolommen_achter_de_omschrijving() {
+        let req = request(serde_json::json!([
+            { "kind": "post", "depth": 0, "code": "1", "description": "Wand", "unit": "m2",
+              "quantity": 29.484, "sum": 29.484, "quantityMatches": true, "lines": [
+                { "description": "as A", "count": 2, "length": 5.4, "height": 2.6, "value": 29.484,
+                  "extras": [{ "name": "Verlies", "value": 1.05 }] }
+            ] }
+        ]));
+        let (rows, _) = table_rows(&req);
+        assert!(rows[1][DESC].ends_with("as A  · Verlies × 1,05"), "{}", rows[1][DESC]);
+        assert_eq!(rows[1][RESULT], "29,484");
     }
 
     #[test]

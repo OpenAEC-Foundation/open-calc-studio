@@ -1,5 +1,5 @@
 import type { StateCreator } from 'zustand';
-import type { CostItem, CostUnit, RowType, ExcelLink, QuantityLink, MeasurementLine } from '@/types/costModel';
+import type { CostItem, CostUnit, RowType, ExcelLink, QuantityLink, MeasurementLine, MeasurementColumn } from '@/types/costModel';
 import i18next from 'i18next';
 import { recalculateItems, effectiveTarieven } from '@/services/calculation/calculator';
 import { withVariantTotals } from '@/services/grid/variantTotals';
@@ -47,7 +47,12 @@ export interface CostItemsSlice {
    * IFC-koppeling) vervalt. `null` of een lege lijst haalt de regels weg en
    * laat de hoeveelheid staan.
    */
-  setMeasurementLines: (id: string, lines: MeasurementLine[] | null) => void;
+  /**
+   * Meetregels van een post zetten; de hoeveelheid wordt hun som. Met
+   * `columns` ook de eigen kolommen (#139); een lege lijst haalt ze weg.
+   * Zonder regels gaan ook de eigen kolommen weg.
+   */
+  setMeasurementLines: (id: string, lines: MeasurementLine[] | null, columns?: MeasurementColumn[]) => void;
   moveItems: (ids: string[], targetId: string, position: 'before' | 'after' | 'inside') => void;
   indentItem: (id: string) => void;
   outdentItem: (id: string) => void;
@@ -455,12 +460,14 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
           if (field === 'quantity' && item.measurementLines?.length && !sameQuantity(item.quantity, value as number | null)
             && !quantityMatchesLines({ quantity: value as number | null, measurementLines: item.measurementLines }, measurementDecimalsOf(s.schedule))) {
             delete updated.measurementLines;
+            delete updated.measurementColumns;
           }
           // Een koppeling (Excel, PDF, IFC, deelblad) wordt de bron van de
           // hoeveelheid; meetregels en een koppeling gaan niet samen, net als
           // andersom in setMeasurementLines. De UI vraagt het eerst.
           if ((field === 'excelLink' || field === 'quantityLink') && value && item.measurementLines?.length) {
             delete updated.measurementLines;
+            delete updated.measurementColumns;
           }
           // Wijzigingshistorie: leg bewerkbare waarde-velden vast (wie/wanneer/wat)
           if (shouldTrackField(field)) {
@@ -492,21 +499,29 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     markModified();
   },
 
-  setMeasurementLines: (id, lines) => {
+  setMeasurementLines: (id, lines, columns) => {
     const state = get() as any;
     const post = state.items.find((i: CostItem) => i.id === id) as CostItem | undefined;
     if (!post || (post.rowType !== 'begrotingspost' && post.rowType !== 'bewakingspost')) return;
     // Vakken met een verwijzing (#45) meteen doorrekenen, zodat de hoeveelheid,
     // de historie en de middelen de goede waarde krijgen.
     const decimals = measurementDecimalsOf(state.schedule);
-    if (lines?.length) lines = resolveLinesForPost(state.items, id, lines, decimals);
+    // Nieuwe eigen kolommen eerst op de post: verwijzingen ernaar rekenen dan mee.
+    const withColumns = (item: CostItem): CostItem => {
+      if (columns === undefined) return item;
+      if (columns.length > 0) return { ...item, measurementColumns: columns };
+      const { measurementColumns: _gone, ...rest } = item;
+      return rest;
+    };
+    const itemsForRefs = columns === undefined ? state.items : state.items.map((i: CostItem) => (i.id === id ? withColumns(i) : i));
+    if (lines?.length) lines = resolveLinesForPost(itemsForRefs, id, lines, decimals);
     const historyUser = getCachedOsUsername();
     const historyNow = Date.now();
     if (!lines || lines.length === 0) {
       set((s: any) => ({
         items: s.items.map((item: CostItem) => {
           if (item.id !== id) return item;
-          const { measurementLines: _dropped, ...rest } = item;
+          const { measurementLines: _dropped, measurementColumns: _columns, ...rest } = item;
           return rest;
         }),
       }));
@@ -523,7 +538,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
       items: withReferenceHistory(s.items, recalculateItems(
         s.items.map((item: any) => {
           if (item.id === id) {
-            const updated = { ...item, measurementLines: lines, quantity: newQty, excelLink: null, quantityLink: null, quantityOrigin: undefined };
+            const updated = { ...withColumns(item), measurementLines: lines, quantity: newQty, excelLink: null, quantityLink: null, quantityOrigin: undefined };
             if (changed) updated.history = appendHistory(item, 'quantity', item.quantity, newQty, historyUser, historyNow);
             return updated;
           }

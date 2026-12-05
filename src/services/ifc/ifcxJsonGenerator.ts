@@ -1,7 +1,7 @@
 import type { CostItem, CostSchedule, OfferteDocument } from '@/types/costModel';
 import { createDefaultProjectProperties } from '@/types/costModel';
 import { getGrandTotal } from '@/services/calculation/calculator';
-import { IFCX_MEASUREMENT_SCHEMAS, exportMeasurementLines } from '@/services/measurement/measurementLinesExchange';
+import { IFCX_MEASUREMENT_SCHEMAS, exportMeasurementColumns, exportMeasurementLines } from '@/services/measurement/measurementLinesExchange';
 import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
 
 /**
@@ -299,6 +299,9 @@ function buildCostItemNode(
   if (item.measurementLines?.length) {
     attributes['ifcx::ocs::measurementLines'] = exportMeasurementLines(item.measurementLines, measurementDecimals);
     if (item.measurementLinesCollapsed) attributes['ifcx::ocs::measurementLinesCollapsed'] = true;
+    // Eigen kolommen (#139): de namen; de getallen staan per regel onder hun letter.
+    const columns = exportMeasurementColumns(item.measurementColumns);
+    if (columns) attributes['ifcx::ocs::measurementColumns'] = columns;
   }
 
   const node: IfcxNode = { path, attributes };
