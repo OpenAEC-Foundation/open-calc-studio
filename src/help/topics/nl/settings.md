@@ -1,0 +1,41 @@
+---
+title: Voorkeuren en projectinstellingen
+section: workspace
+order: 20
+keywords: instellingen, opties, taal, nederlands, engels, thema, donkere modus, kleuren, getalnotatie, komma, punt, land, valuta, munteenheid, btw, belasting, decimalen
+---
+
+Deze pagina is voor als je de taal, de kleuren of de getalnotatie wilt veranderen, of het land, de valuta en de btw van een begroting wilt instellen.
+
+Sommige keuzes gelden voor het hele programma en worden op deze computer bewaard: die staan in **Voorkeuren**. Andere horen bij één begroting en worden in het begrotingsbestand opgeslagen: die staan in **Projectgegevens**.
+
+## Voorkeuren
+
+Open **Voorkeuren** onderaan de navigatie links, via **Bestand › Voorkeuren**, of met `Ctrl+,`. Wijzigingen gaan in als je op **Opslaan** klikt; met **Annuleren** blijft alles zoals het was.
+
+**Algemeen**
+
+- **Taal**: de taal van het programma. **Auto-detect** volgt de taal van je computer.
+- **Rapporttaal**: de taal van afdrukken en PDF-rapporten. Laat hem op **Zelfde als interface**, of kies een andere taal als je opdrachtgever een andere taal leest.
+- **Getalnotatie**: 1.234,56 of 1,234.56. **Volgt de taal van de app** neemt de gebruikelijke notatie van de gekozen taal.
+
+**Uiterlijk**
+
+- **Thema**: **Systeem** volgt de licht- of donkerinstelling van je computer. Je kunt ook kiezen voor **Licht**, **Donker**, **Blueprint**, **Hoog contrast donker** of **Hoog contrast licht**.
+- **Chatknop rechtsonder tonen**: zet dit uit als je de assistent niet gebruikt. Hij blijft bereikbaar via **Prompt & Begroot** (zie [De calculatieassistent](help:assistant)).
+
+**Over** toont het versienummer; handig als je een probleem meldt.
+
+Alles groter of kleiner maken doe je met de zoom in de statusbalk; zie [Je weg vinden](help:workspaces).
+
+## Land, valuta en btw van een begroting
+
+1. Ga bovenaan naar het tabblad **Begroting**.
+2. Klik op **Projectgegevens**.
+3. Kies het **Land** onder **Project**.
+
+Het land bepaalt de prijsbibliotheek, de valuta en de btw van deze begroting. Elk daarvan kun je daarna nog los aanpassen. Is er voor het land geen landelijk btw-tarief bekend, dan blijven de btw-regels zoals ze zijn.
+
+**Valuta** verandert alleen hoe bedragen worden getoond: bedragen worden niet omgerekend.
+
+In hetzelfde venster vul je ook projectnaam en -nummer, opdrachtgever en rapportdatum in, en de **Projectkengetallen** zoals de BVO. Het aantal decimalen voor meetregels stel je daar in onder **Afmetingenstaat** (zie [Afmetingenstaat](help:measurement)).
