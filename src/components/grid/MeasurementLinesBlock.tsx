@@ -9,6 +9,7 @@ import {
   addMeasurementColumn,
   cellValue,
   cleanColumnName,
+  columnInUse,
   columnNameProblem,
   isClipboardBlock,
   isMeasurementColumnKey,
@@ -553,8 +554,8 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
     const column = live.find((c) => c.key === key);
     if (!column) return;
     const lines = current();
-    const filled = lines.some((l) => l.extra?.[key] != null || l.formulas?.[key] !== undefined);
-    if (filled && !window.confirm(t('grid:measurement.columnRemoveConfirm', { name: column.name }))) return;
+    // Ook als een regelformule of verwijzing de kolom gebruikt: dan verandert de uitkomst.
+    if (columnInUse(lines, key) && !window.confirm(t('grid:measurement.columnRemoveConfirm', { name: column.name }))) return;
     const removed = removeMeasurementColumn(live, lines, key);
     commitColumns(removed.lines, removed.columns);
   };

@@ -5,6 +5,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
   addMeasurementColumn,
+  columnInUse,
   columnNameProblem,
   foldMeasurementColumns,
   lineValue,
@@ -81,6 +82,13 @@ describe('kolommen toevoegen, hernoemen en weghalen', () => {
     }
     expect(keys).toEqual(['e', 'f', 'g', 'h']);
     expect(addMeasurementColumn(columns, [], 'Te veel')).toBeUndefined();
+  });
+
+  it('een kolom is in gebruik door een getal, een formule erin, een verwijzing of zijn letter in een regelformule', () => {
+    expect(columnInUse([newMeasurementLine({ count: 1 })], 'e')).toBe(false);
+    expect(columnInUse([newMeasurementLine({ expression: 'a*b+e' })], 'e')).toBe(true);
+    expect(columnInUse([newMeasurementLine({ formulas: { e: '=2' } })], 'e')).toBe(true);
+    expect(columnInUse([newMeasurementLine({ formulas: { length: '={r:x:e}' } })], 'e')).toBe(true);
   });
 
   it('een letter die een formule nog noemt wordt overgeslagen', () => {

@@ -217,10 +217,14 @@ export function columnNameProblem(
   return undefined;
 }
 
-/** Of een regel of formule de letter van deze kolom nog noemt (in een verwijzing of regelformule). */
-function keyInUse(lines: readonly MeasurementLine[], key: MeasurementColumnKey): boolean {
+/**
+ * Of de kolom ergens gebruikt wordt: een getal of formule erin, een
+ * verwijzing ernaar, of zijn letter in een regelformule. Weghalen vraagt dan
+ * eerst, en een nieuwe kolom neemt deze letter niet.
+ */
+export function columnInUse(lines: readonly MeasurementLine[], key: MeasurementColumnKey): boolean {
   const ref = new RegExp(`\\{r:[^{}]+:${key}\\}`);
-  return lines.some((l) => (l.extra?.[key] != null)
+  return lines.some((l) => (l.extra?.[key] != null) || l.formulas?.[key] !== undefined
     || Object.values(l.formulas ?? {}).some((f) => !!f && ref.test(f))
     || (!!l.expression && new RegExp(`(^|[^A-Za-z])${key}([^A-Za-z0-9]|$)`, 'i').test(l.expression)));
 }
@@ -239,7 +243,7 @@ export function addMeasurementColumn(
   const current = columns ?? [];
   if (current.length >= MAX_MEASUREMENT_COLUMNS) return undefined;
   const used = new Set(current.map((c) => c.key));
-  const key = MEASUREMENT_COLUMN_KEYS.find((k) => !used.has(k) && !keyInUse(lines, k))
+  const key = MEASUREMENT_COLUMN_KEYS.find((k) => !used.has(k) && !columnInUse(lines, k))
     ?? MEASUREMENT_COLUMN_KEYS.find((k) => !used.has(k));
   if (!key) return undefined;
   return { columns: [...current, { key, name: cleanColumnName(name) }], key };
