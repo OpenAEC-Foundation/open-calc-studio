@@ -1,0 +1,154 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { listCommands, showCommand } from '@/help/commands';
+import { renderHelpMarkdown } from '@/help/renderHelpMarkdown';
+import { searchHelp } from '@/help/search';
+import { HELP_SECTIONS } from '@/help/sections';
+import type { HelpTopic } from '@/help/types';
+import './HelpPanel.css';
+
+interface HelpPanelProps {
+  /** Topic to open on; changes while the panel is open switch to that topic. */
+  topicId?: string;
+  /** Close the File menu (used before pointing at a button in the app). */
+  onClose: () => void;
+}
+
+/** File → Help: search on top, contents on the left, the chosen topic on the right. */
+export default function HelpPanel({ topicId, onClose }: HelpPanelProps) {
+  const { t, i18n } = useTranslation('help');
+  const language = (i18n.language || 'en').split('-')[0];
+
+  // The topic texts sit in their own chunk; fetch them on first open.
+  const [content, setContent] = useState<typeof import('@/help/content') | null>(null);
+  useEffect(() => {
+    let alive = true;
+    void import('@/help/content').then((module) => { if (alive) setContent(module); });
+    return () => { alive = false; };
+  }, []);
+
+  const topics = useMemo<HelpTopic[]>(() => content?.getTopics(language) ?? [], [content, language]);
+  const [activeId, setActiveId] = useState<string | undefined>(topicId);
+  const [query, setQuery] = useState('');
+  const articleRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!topicId) return;
+    setActiveId(topicId);
+    setQuery('');
+  }, [topicId]);
+
+  const active = topics.find((topic) => topic.id === activeId) ?? topics[0];
+  useEffect(() => { articleRef.current?.scrollTo?.({ top: 0 }); }, [active?.id, query]);
+
+  const openTopic = (id: string) => { setActiveId(id); setQuery(''); };
+
+  const searching = query.trim() !== '';
+  const results = useMemo(
+    () => (searching ? searchHelp(query, topics, listCommands()) : []),
+    // The language is a dependency because the button labels are translated.
+    [searching, query, topics, language],
+  );
+  const commandResults = results.flatMap((r) => (r.kind === 'command' ? [r.command] : []));
+  const topicResults = results.flatMap((r) => (r.kind === 'topic' ? [r] : []));
+
+  return (
+    <div className="help-panel">
+      <div className="help-header">
+        <h2 className="help-title">{t('title')}</h2>
+        <div className="help-search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => { if (e.key === 'Escape' && query) { e.stopPropagation(); setQuery(''); } }}
+            placeholder={t('searchPlaceholder')}
+            aria-label={t('searchLabel')}
+            autoFocus
+          />
+        </div>
+      </div>
+
+      <div className="help-body">
+        <nav className="help-nav" aria-label={t('contents')}>
+          {HELP_SECTIONS.map((section) => {
+            const inSection = topics.filter((topic) => topic.section === section);
+            if (!inSection.length) return null;
+            return (
+              <div key={section} className="help-nav-section">
+                <div className="help-nav-heading">{t(`sections.${section}`)}</div>
+                {inSection.map((topic) => (
+                  <button
+                    key={topic.id}
+                    type="button"
+                    className={`help-nav-item${!searching && topic.id === active?.id ? ' active' : ''}`}
+                    aria-current={!searching && topic.id === active?.id ? 'page' : undefined}
+                    onClick={() => openTopic(topic.id)}
+                  >
+                    {topic.title}
+                  </button>
+                ))}
+              </div>
+            );
+          })}
+        </nav>
+
+        <div className="help-article" ref={articleRef}>
+          {!content ? (
+            <p className="help-muted">{t('loading')}</p>
+          ) : searching ? (
+            <div className="help-results" aria-live="polite">
+              {results.length === 0 && (
+                <>
+                  <p>{t('results.none', { query: query.trim() })}</p>
+                  <p className="help-muted">{t('results.noneHint')}</p>
+                </>
+              )}
+              {commandResults.length > 0 && (
+                <>
+                  <div className="help-results-heading">{t('results.commands')}</div>
+                  {commandResults.map((command) => (
+                    <button
+                      key={command.id}
+                      type="button"
+                      className="help-result"
+                      title={t('showButtonTitle')}
+                      onClick={() => { onClose(); showCommand(command.id); }}
+                    >
+                      <span className="help-result-title">{command.label}</span>
+                      <span className="help-result-meta">
+                        {command.location}{command.shortcut ? ` · ${command.shortcut}` : ''}
+                      </span>
+                      <span className="help-result-action">{t('showButton')}</span>
+                    </button>
+                  ))}
+                </>
+              )}
+              {topicResults.length > 0 && (
+                <>
+                  <div className="help-results-heading">{t('results.topics')}</div>
+                  {topicResults.map(({ topic, snippet }) => (
+                    <button key={topic.id} type="button" className="help-result" onClick={() => openTopic(topic.id)}>
+                      <span className="help-result-title">{topic.title}</span>
+                      <span className="help-result-meta">{t(`sections.${topic.section}`)}</span>
+                      {snippet && <span className="help-result-snippet">{snippet}</span>}
+                    </button>
+                  ))}
+                </>
+              )}
+            </div>
+          ) : active ? (
+            <article lang={active.lang}>
+              {active.lang !== language && <p className="help-note" role="note">{t('englishOnly')}</p>}
+              <h2 className="help-article-title">{active.title}</h2>
+              {renderHelpMarkdown(active.body, openTopic)}
+            </article>
+          ) : null}
+        </div>
+      </div>
+    </div>
+  );
+}

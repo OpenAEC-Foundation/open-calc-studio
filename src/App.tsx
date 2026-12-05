@@ -51,6 +51,7 @@ import { useAppStore } from "./state/appStore";
 import { deserializeProject } from "./services/file/fileService";
 import { openProjectJson } from "./services/file/openProject";
 import { useKeyboardShortcuts } from "./hooks/useKeyboardShortcuts";
+import { onHelpRequest, type HelpRequest } from "./help/helpNavigation";
 import { fileNameFromPath, openDesktopFiles, useFileOperations } from "./hooks/useFileOperations";
 import { loadAllExtensions } from "./extensions";
 import { registerBuiltinExtensions } from "./extensions/builtinExtensions";
@@ -189,6 +190,13 @@ function App() {
   }, []);
 
   useKeyboardShortcuts({ onOpenSettings: () => setSettingsOpen(true) });
+
+  // F1 and help links open File → Help on the requested topic.
+  const [helpRequest, setHelpRequest] = useState<HelpRequest | null>(null);
+  useEffect(() => onHelpRequest((request) => {
+    setHelpRequest({ ...request });
+    setBackstageOpen(true);
+  }), []);
 
   // Load test-begroting on startup
   const defaultLoaded = useRef(false);
@@ -638,8 +646,9 @@ function App() {
       <StatusBar />
       <Backstage
         open={backstageOpen}
-        onClose={() => setBackstageOpen(false)}
+        onClose={() => { setBackstageOpen(false); setHelpRequest(null); }}
         onOpenSettings={() => setSettingsOpen(true)}
+        helpRequest={helpRequest}
       />
       <SettingsDialog
         open={settingsOpen}

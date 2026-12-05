@@ -1,0 +1,197 @@
+/* File → Help. The panel fills the content column of the File menu, which is
+   widened for help (see .backstage-overlay.panel-help in Backstage.css). */
+.help-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  color: var(--theme-text);
+}
+
+.help-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 28px 16px;
+  border-bottom: 1px solid var(--theme-border);
+  flex-shrink: 0;
+}
+
+.help-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+  font-family: var(--oa-font-heading);
+}
+
+.help-search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 520px;
+  padding: 0 10px;
+  border: 1px solid var(--theme-border);
+  border-radius: 6px;
+  background: var(--theme-surface, var(--theme-bg));
+  color: var(--theme-text-secondary);
+}
+.help-search:focus-within { border-color: var(--theme-accent); }
+.help-search input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--theme-text);
+  font-size: 13px;
+}
+
+.help-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.help-nav {
+  width: 230px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  padding: 14px 10px 24px;
+  border-inline-end: 1px solid var(--theme-border);
+}
+.help-nav-section + .help-nav-section { margin-top: 14px; }
+.help-nav-heading {
+  padding: 2px 10px 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--theme-text-secondary);
+}
+.help-nav-item {
+  display: block;
+  width: 100%;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--theme-text);
+  font-size: 12.5px;
+  text-align: start;
+  cursor: pointer;
+}
+.help-nav-item:hover { background: var(--theme-hover); }
+.help-nav-item.active {
+  background: var(--theme-hover);
+  color: var(--theme-accent);
+  font-weight: 600;
+}
+
+.help-article {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 22px 32px 40px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.help-article article { max-width: 680px; }
+.help-article-title {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 600;
+  font-family: var(--oa-font-heading);
+}
+.help-article h3 { margin: 22px 0 6px; font-size: 15px; font-weight: 600; }
+.help-article h4 { margin: 16px 0 4px; font-size: 13.5px; font-weight: 600; }
+.help-article p { margin: 0 0 10px; }
+.help-article ul,
+.help-article ol { margin: 0 0 12px; padding-inline-start: 22px; }
+.help-article li { margin: 3px 0; }
+.help-article code {
+  padding: 1px 5px;
+  border: 1px solid var(--theme-border);
+  border-radius: 4px;
+  background: var(--theme-surface, var(--theme-bg));
+  font-size: 12px;
+}
+.help-article a,
+.help-topic-link {
+  color: var(--theme-accent);
+  text-decoration: underline;
+}
+.help-topic-link {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.help-note {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-inline-start: 3px solid var(--theme-accent);
+  border-radius: 4px;
+  background: var(--theme-surface, var(--theme-bg));
+}
+
+.help-table-wrap { margin: 0 0 14px; overflow-x: auto; }
+.help-article table { border-collapse: collapse; font-size: 13px; }
+.help-article th,
+.help-article td {
+  padding: 5px 12px;
+  border: 1px solid var(--theme-border);
+  text-align: start;
+  vertical-align: top;
+}
+.help-article th { background: var(--theme-surface, var(--theme-bg)); font-weight: 600; }
+
+.help-muted { color: var(--theme-text-secondary); }
+
+.help-results { max-width: 680px; }
+.help-results-heading {
+  margin: 14px 0 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--theme-text-secondary);
+}
+.help-results-heading:first-child { margin-top: 0; }
+.help-result {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 12px;
+  row-gap: 2px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--theme-text);
+  font-size: 13px;
+  text-align: start;
+  cursor: pointer;
+}
+.help-result:hover,
+.help-result:focus-visible { background: var(--theme-hover); border-color: var(--theme-border); }
+.help-result-title { font-weight: 600; }
+.help-result-meta { color: var(--theme-text-secondary); font-size: 12px; white-space: nowrap; }
+.help-result-snippet { grid-column: 1 / -1; color: var(--theme-text-secondary); font-size: 12.5px; }
+.help-result-action { grid-column: 1 / -1; color: var(--theme-accent); font-size: 12px; }
+
+/* Narrow windows: the contents list moves above the topic. */
+@media (max-width: 820px) {
+  .help-header { flex-wrap: wrap; gap: 10px; padding: 14px 16px 12px; }
+  .help-body { flex-direction: column; }
+  .help-nav {
+    width: auto;
+    max-height: 30%;
+    border-inline-end: none;
+    border-bottom: 1px solid var(--theme-border);
+  }
+  .help-article { padding: 16px 16px 32px; }
+}

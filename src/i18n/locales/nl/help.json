@@ -1,0 +1,28 @@
+{
+  "menu": "Hulp",
+  "title": "Hulp",
+  "searchPlaceholder": "Zoek in hulp en knoppen…",
+  "searchLabel": "Zoeken in hulp",
+  "contents": "Inhoud",
+  "loading": "Hulp laden…",
+  "englishOnly": "Deze pagina is er nog niet in je taal en staat daarom in het Engels.",
+  "showButton": "Laat zien waar deze knop zit",
+  "showButtonTitle": "Sluit de hulp en wijst de knop aan in de app",
+  "helpOnThis": "Hulp bij dit scherm (F1)",
+  "sections": {
+    "start": "Aan de slag",
+    "estimate": "Begroten",
+    "files": "Bestanden en uitwisseling",
+    "reports": "Rapporten",
+    "models": "Tekeningen en modellen",
+    "review": "Controleren en assistent",
+    "workspace": "Werkruimte en instellingen",
+    "reference": "Naslag"
+  },
+  "results": {
+    "commands": "Knoppen",
+    "topics": "Hulponderwerpen",
+    "none": "Niets gevonden voor “{{query}}”.",
+    "noneHint": "Probeer een ander woord, of kies een onderwerp uit de inhoud."
+  }
+}

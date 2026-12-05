@@ -17,8 +17,15 @@ const Link: React.FC<{ href: string; children: React.ReactNode }> = ({ href, chi
   <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
 );
 
-/** Inline-opmaak binnen één tekstregel → React-nodes. */
-function renderInline(text: string): React.ReactNode[] {
+/**
+ * Inline-opmaak binnen één tekstregel → React-nodes. `renderLink` mag een
+ * [tekst](doel)-link zelf afhandelen (de hulp gebruikt dat voor links naar een
+ * ander onderwerp); geeft hij `undefined`, dan geldt de gewone, veilige weblink.
+ */
+export function renderInline(
+  text: string,
+  renderLink?: (target: string, label: string, key: number) => React.ReactNode | undefined,
+): React.ReactNode[] {
   const nodes: React.ReactNode[] = [];
   // code | [tekst](url) | **vet** | *cursief* | kale URL
   const re = /(`[^`]+`)|(\[[^\]]+\]\([^)]+\))|(\*\*[^*]+\*\*)|(\*[^*\s][^*]*\*)|(https?:\/\/[^\s)]+)/g;
@@ -32,8 +39,10 @@ function renderInline(text: string): React.ReactNode[] {
       nodes.push(<code key={key++}>{tok.slice(1, -1)}</code>);
     } else if (m[2]) {
       const mm = /\[([^\]]+)\]\(([^)]+)\)/.exec(tok)!;
+      const custom = renderLink?.(mm[2], mm[1], key);
       const href = safeHref(mm[2]);
-      nodes.push(href ? <Link key={key++} href={href}>{mm[1]}</Link> : mm[1]);
+      if (custom !== undefined) { nodes.push(custom); key++; }
+      else nodes.push(href ? <Link key={key++} href={href}>{mm[1]}</Link> : mm[1]);
     } else if (m[3]) {
       nodes.push(<strong key={key++}>{tok.slice(2, -2)}</strong>);
     } else if (m[4]) {
