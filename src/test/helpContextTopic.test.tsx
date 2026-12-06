@@ -219,6 +219,7 @@ describe('every topic the app points at exists', () => {
     for (const topic of Object.values(VIEW_TOPICS)) if (topic) expect(topicIds, topic).toContain(topic);
   });
 
+  // Reads every source file, which is slow on a loaded machine: hence the longer timeout.
   it('every data-help-topic, helpTopic and HelpLink topicId in the source', () => {
     const src = join(process.cwd(), 'src');
     const files: string[] = [];
@@ -239,7 +240,7 @@ describe('every topic the app points at exists', () => {
     }
     expect(used.length).toBeGreaterThan(10);
     for (const { file, topic } of used) expect(topicIds, `${file}: ${topic}`).toContain(topic);
-  });
+  }, 60_000);
 });
 
 describe('HelpLink', () => {

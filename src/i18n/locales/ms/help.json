@@ -1,0 +1,28 @@
+{
+  "menu": "Bantuan",
+  "title": "Bantuan",
+  "searchPlaceholder": "Cari dalam bantuan dan butang…",
+  "searchLabel": "Cari bantuan",
+  "contents": "Kandungan",
+  "loading": "Memuatkan bantuan…",
+  "englishOnly": "Halaman ini belum tersedia dalam bahasa anda, jadi ia dipaparkan dalam bahasa Inggeris.",
+  "showButton": "Tunjukkan lokasi butang ini",
+  "showButtonTitle": "Menutup bantuan dan menunjuk ke butang dalam aplikasi",
+  "helpOnThis": "Bantuan untuk skrin ini (F1)",
+  "sections": {
+    "start": "Bermula",
+    "estimate": "Penyediaan anggaran",
+    "files": "Fail dan pertukaran data",
+    "reports": "Laporan",
+    "models": "Lukisan dan model",
+    "review": "Semakan dan pembantu",
+    "workspace": "Ruang kerja dan tetapan",
+    "reference": "Rujukan"
+  },
+  "results": {
+    "commands": "Butang",
+    "topics": "Topik bantuan",
+    "none": "Tiada hasil untuk “{{query}}”.",
+    "noneHint": "Cuba perkataan lain, atau pilih topik daripada kandungan."
+  }
+}

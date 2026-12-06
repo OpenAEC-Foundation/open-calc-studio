@@ -1,0 +1,28 @@
+{
+  "menu": "Ajuda",
+  "title": "Ajuda",
+  "searchPlaceholder": "Cerca a l'ajuda i als botons…",
+  "searchLabel": "Cerca a l'ajuda",
+  "contents": "Contingut",
+  "loading": "S'està carregant l'ajuda…",
+  "englishOnly": "Aquesta pàgina encara no està disponible en el vostre idioma, per això es mostra en anglès.",
+  "showButton": "Mostra on és aquest botó",
+  "showButtonTitle": "Tanca l'ajuda i assenyala el botó a l'aplicació",
+  "helpOnThis": "Ajuda sobre aquesta pantalla (F1)",
+  "sections": {
+    "start": "Primers passos",
+    "estimate": "Pressupostos",
+    "files": "Fitxers i intercanvi",
+    "reports": "Informes",
+    "models": "Plànols i models",
+    "review": "Revisió i assistent",
+    "workspace": "Espai de treball i configuració",
+    "reference": "Referència"
+  },
+  "results": {
+    "commands": "Botons",
+    "topics": "Temes d'ajuda",
+    "none": "No s'ha trobat res per a «{{query}}».",
+    "noneHint": "Proveu una altra paraula o trieu un tema del contingut."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "menu": "Msaada",
+  "title": "Msaada",
+  "searchPlaceholder": "Tafuta katika msaada na vitufe…",
+  "searchLabel": "Tafuta msaada",
+  "contents": "Yaliyomo",
+  "loading": "Inapakia msaada…",
+  "englishOnly": "Ukurasa huu bado haupatikani katika lugha yako, kwa hiyo unaonyeshwa kwa Kiingereza.",
+  "showButton": "Onyesha kitufe hiki kilipo",
+  "showButtonTitle": "Hufunga msaada na kuonyesha kitufe ndani ya programu",
+  "helpOnThis": "Msaada kuhusu skrini hii (F1)",
+  "sections": {
+    "start": "Kuanza",
+    "estimate": "Ukadiriaji",
+    "files": "Faili na ubadilishanaji",
+    "reports": "Ripoti",
+    "models": "Michoro na modeli",
+    "review": "Ukaguzi na msaidizi",
+    "workspace": "Eneo la kazi na mipangilio",
+    "reference": "Marejeleo"
+  },
+  "results": {
+    "commands": "Vitufe",
+    "topics": "Mada za msaada",
+    "none": "Hakuna kilichopatikana kwa “{{query}}”.",
+    "noneHint": "Jaribu neno lingine, au chagua mada kutoka kwenye yaliyomo."
+  }
+}

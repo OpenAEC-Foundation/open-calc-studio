@@ -1,0 +1,28 @@
+{
+  "menu": "ヘルプ",
+  "title": "ヘルプ",
+  "searchPlaceholder": "ヘルプとボタンを検索…",
+  "searchLabel": "ヘルプを検索",
+  "contents": "目次",
+  "loading": "ヘルプを読み込み中…",
+  "englishOnly": "このページはまだお使いの言語に対応していないため、英語で表示しています。",
+  "showButton": "このボタンの場所を表示",
+  "showButtonTitle": "ヘルプを閉じて、アプリ内のボタンを示します",
+  "helpOnThis": "この画面のヘルプ（F1）",
+  "sections": {
+    "start": "はじめに",
+    "estimate": "積算",
+    "files": "ファイルとデータ交換",
+    "reports": "帳票",
+    "models": "図面とモデル",
+    "review": "レビューとアシスタント",
+    "workspace": "ワークスペースと設定",
+    "reference": "リファレンス"
+  },
+  "results": {
+    "commands": "ボタン",
+    "topics": "ヘルプトピック",
+    "none": "「{{query}}」に一致する項目は見つかりませんでした。",
+    "noneHint": "別の言葉で検索するか、目次からトピックを選んでください。"
+  }
+}

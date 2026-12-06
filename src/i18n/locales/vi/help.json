@@ -1,0 +1,28 @@
+{
+  "menu": "Trợ giúp",
+  "title": "Trợ giúp",
+  "searchPlaceholder": "Tìm trong trợ giúp và các nút…",
+  "searchLabel": "Tìm trong trợ giúp",
+  "contents": "Mục lục",
+  "loading": "Đang tải trợ giúp…",
+  "englishOnly": "Trang này chưa có bằng ngôn ngữ của bạn nên được hiển thị bằng tiếng Anh.",
+  "showButton": "Chỉ vị trí của nút này",
+  "showButtonTitle": "Đóng trợ giúp và chỉ vào nút trong ứng dụng",
+  "helpOnThis": "Trợ giúp cho màn hình này (F1)",
+  "sections": {
+    "start": "Bắt đầu",
+    "estimate": "Lập dự toán",
+    "files": "Tệp và trao đổi dữ liệu",
+    "reports": "Báo cáo",
+    "models": "Bản vẽ và mô hình",
+    "review": "Rà soát và trợ lý",
+    "workspace": "Không gian làm việc và cài đặt",
+    "reference": "Tham khảo"
+  },
+  "results": {
+    "commands": "Nút",
+    "topics": "Chủ đề trợ giúp",
+    "none": "Không tìm thấy kết quả cho “{{query}}”.",
+    "noneHint": "Hãy thử từ khác hoặc chọn một chủ đề trong mục lục."
+  }
+}

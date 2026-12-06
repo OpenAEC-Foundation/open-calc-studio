@@ -1,0 +1,28 @@
+{
+  "menu": "Ohje",
+  "title": "Ohje",
+  "searchPlaceholder": "Hae ohjeista ja painikkeista…",
+  "searchLabel": "Hae ohjeista",
+  "contents": "Sisällys",
+  "loading": "Ladataan ohjetta…",
+  "englishOnly": "Tätä sivua ei ole vielä saatavilla kielelläsi, joten se näytetään englanniksi.",
+  "showButton": "Näytä, missä tämä painike on",
+  "showButtonTitle": "Sulkee ohjeen ja osoittaa painikkeen sovelluksessa",
+  "helpOnThis": "Ohje tähän näkymään (F1)",
+  "sections": {
+    "start": "Aloitus",
+    "estimate": "Kustannuslaskenta",
+    "files": "Tiedostot ja tiedonsiirto",
+    "reports": "Raportit",
+    "models": "Piirustukset ja mallit",
+    "review": "Tarkistus ja avustaja",
+    "workspace": "Työtila ja asetukset",
+    "reference": "Viitetiedot"
+  },
+  "results": {
+    "commands": "Painikkeet",
+    "topics": "Ohjeaiheet",
+    "none": "Haulla ”{{query}}” ei löytynyt mitään.",
+    "noneHint": "Kokeile toista sanaa tai valitse aihe sisällyksestä."
+  }
+}

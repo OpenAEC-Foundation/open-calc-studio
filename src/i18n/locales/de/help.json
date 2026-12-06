@@ -1,0 +1,28 @@
+{
+  "menu": "Hilfe",
+  "title": "Hilfe",
+  "searchPlaceholder": "Hilfe und Schaltflächen durchsuchen …",
+  "searchLabel": "Hilfe durchsuchen",
+  "contents": "Inhalt",
+  "loading": "Hilfe wird geladen …",
+  "englishOnly": "Diese Seite ist noch nicht in Ihrer Sprache verfügbar und wird daher auf Englisch angezeigt.",
+  "showButton": "Zeigen, wo diese Schaltfläche ist",
+  "showButtonTitle": "Schließt die Hilfe und zeigt auf die Schaltfläche in der App",
+  "helpOnThis": "Hilfe zu diesem Bildschirm (F1)",
+  "sections": {
+    "start": "Erste Schritte",
+    "estimate": "Kalkulieren",
+    "files": "Dateien und Austausch",
+    "reports": "Berichte",
+    "models": "Zeichnungen und Modelle",
+    "review": "Prüfen und Assistent",
+    "workspace": "Arbeitsbereich und Einstellungen",
+    "reference": "Nachschlagen"
+  },
+  "results": {
+    "commands": "Schaltflächen",
+    "topics": "Hilfethemen",
+    "none": "Keine Treffer für „{{query}}“.",
+    "noneHint": "Versuchen Sie ein anderes Wort oder wählen Sie ein Thema aus dem Inhalt."
+  }
+}
