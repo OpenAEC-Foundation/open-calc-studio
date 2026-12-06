@@ -32,7 +32,7 @@ const isMac = () => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/i.test(
 
 function formatShortcut(keys: readonly string[]): string {
   const mac = isMac();
-  const names: Record<string, [string, string]> = { mod: ['Ctrl', '⌘'], Enter: ['Enter', '↩'], Delete: ['Del', '⌦'] };
+  const names: Record<string, [string, string]> = { mod: ['Ctrl', '⌘'], Enter: ['Enter', '↩'] };
   return keys.map((key) => names[key]?.[mac ? 1 : 0] ?? key).join(mac ? '' : '+');
 }
 

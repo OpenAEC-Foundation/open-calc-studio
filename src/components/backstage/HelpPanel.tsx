@@ -46,10 +46,13 @@ export default function HelpPanel({ topicId, onClose, standalone }: HelpPanelPro
   const openTopic = (id: string) => { setActiveId(id); setQuery(''); };
 
   const searching = query.trim() !== '';
+  // Built once per search session, not per keystroke. The language is a
+  // dependency because the button labels are translated.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const commands = useMemo(() => (searching ? listCommands() : []), [searching, language]);
   const results = useMemo(
-    () => (searching ? searchHelp(query, topics, listCommands()) : []),
-    // The language is a dependency because the button labels are translated.
-    [searching, query, topics, language],
+    () => (searching ? searchHelp(query, topics, commands) : []),
+    [searching, query, topics, commands],
   );
   const commandResults = results.flatMap((r) => (r.kind === 'command' ? [r.command] : []));
   const topicResults = results.flatMap((r) => (r.kind === 'topic' ? [r] : []));

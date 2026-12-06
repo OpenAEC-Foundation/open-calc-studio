@@ -85,7 +85,8 @@ export const RIBBON_COMMANDS = {
   'home.blankLine': home(rows, r('home.blankLine')),
   'home.addRegelDirect': home(rows, r('home.addRegelDirect'), { shortcut: ['mod', 'Enter'] }),
   'home.measurementLine': home(rows, r('home.measurementLine')),
-  'home.deleteRow': home(rows, r('budget.deleteRow'), { shortcut: ['Delete'] }),
+  // No shortcut: in the grid the Delete key empties cells, it does not remove rows.
+  'home.deleteRow': home(rows, r('budget.deleteRow')),
   'home.paste': home(clipboard, r('home.paste'), { shortcut: ['mod', 'V'] }),
   'home.cut': home(clipboard, r('home.cut'), { shortcut: ['mod', 'X'] }),
   'home.copy': home(clipboard, r('home.copy'), { shortcut: ['mod', 'C'] }),
