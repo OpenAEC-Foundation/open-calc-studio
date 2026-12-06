@@ -29,7 +29,9 @@ describe('knownbug 196: schuifrichting van het lint', () => {
     const label = i18next.t('tabs.tekstopmaak', { ns: 'ribbon' });
     const tab = [...node.querySelectorAll<HTMLElement>('.ribbon-tabs button, .ribbon-tabs [role="tab"]')].find(el => el.textContent?.trim() === label);
     expect(tab).toBeTruthy();
-    await act(async () => tab!.click());
+    // Synchroon, zonder de event-loop vrij te geven: de schuifklassen verdwijnen
+    // 250 ms na de wissel, en op een drukke machine duurt een `await act` langer.
+    act(() => { tab!.click(); });
     expect([...node.querySelectorAll('.ribbon-content-panel')].map(el => el.className).join('|')).toContain('ribbon-panel-enter-right');
     expect(node.querySelector('.ribbon-panel-enter-left')).toBeNull();
   });
