@@ -388,7 +388,8 @@
     "enableHintPath": "Makadirio → Matoleo",
     "explain": "Tengeneza matoleo kama mti wa git. Kila safu katika makadirio inaweza kupangiwa toleo. Bofya mara mbili kwenye jina ili kulibadilisha.",
     "empty": "Bado hakuna matoleo. Bofya hapa chini kutengeneza 'main'.",
-    "createMain": "+ Tengeneza tawi kuu"
+    "createMain": "+ Tengeneza tawi kuu",
+    "assign": "Weka kwenye mbadala (pamoja na safu mlalo ndogo)"
   },
   "projectInfo": {
     "title": "Maelezo ya mradi",

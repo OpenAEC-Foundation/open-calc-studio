@@ -1,12 +1,15 @@
 # Open Calc Studio user guide
 
-For Open Calc Studio development version 2026.45.0. [Nederlandse handleiding](gebruikershandleiding.md) · [Project overview](../README.md)
+For Open Calc Studio 2026.48.0 and the current development version. [Nederlandse handleiding](gebruikershandleiding.md) · [Project overview](../README.md)
 
 ## Contents
 
 - [Install and start](#install-and-start)
 - [Your first estimate](#your-first-estimate)
 - [Edit and organise](#edit-and-organise)
+- [Measurement lines and quantity takeoffs](#measurement-lines-and-quantity-takeoffs)
+- [Assigning estimate variants](#assigning-estimate-variants)
+- [From Open Planner Studio to an estimate](#from-open-planner-studio-to-an-estimate)
 - [Hours and markups](#hours-and-markups)
 - [Save and reopen](#save-and-reopen)
 - [Import and export](#import-and-export)
@@ -47,6 +50,64 @@ A chapter groups work. An estimate item describes a priced item. A monitoring it
 Select the intended parent before adding a row from Budget. A monitoring item requires an existing estimate item. The + Line command adds a calculation line below the selected item. Edit a cell by double-clicking it, and confirm with Enter. Use the row grip at the left to select or drag rows, including into another chapter. Check the resulting hierarchy after moving rows.
 
 Budget provides Undo, Redo, collapse controls and price adjustment by percentage. Save a copy before applying broad price changes. Variants and option sets are available from Budget; review which options are active before issuing a report.
+
+## Measurement lines and quantity takeoffs
+
+A measurement sheet explains where a quantity comes from. A quantity takeoff
+lists quantities or resources; calendar durations do not determine their cost.
+
+### Example: painting 28 m² of wall
+
+1. Create a *Painting* chapter and a *Paint walls* estimate item with unit `m²`.
+   Use UI-1, UI-2 or the tender view for measurement lines.
+2. Select the item and choose **Measurement line** from the ribbon or its
+   right-click menu. If the item already had a quantity, replace the initial
+   measurement row so that the old quantity is not counted twice.
+3. Enter *North wall*: count `1`, length `4`, height `3`, width empty: `12`.
+4. Add *East wall*: count `1`, length `6`, height `3`: `18`.
+5. Add *Door opening*: count `-1`, length `1`, height `2`: `-2`.
+   The estimate item's quantity becomes `12 + 18 − 2 = 28 m²`. Empty dimensions
+   are skipped; an explicit zero participates in the multiplication.
+6. Add a calculation line under the item with count `28` and resource price `5`,
+   leaving production norm and labour price empty. Its direct cost is `140`.
+   The parent quantity does not multiply the child amount again: the item sums
+   its children and divides that amount by its quantity to show a unit price.
+   These numbers illustrate the calculation, not market prices.
+7. Expand the grid's total row to inspect markups, rounding and VAT. Choose
+   **Reports → Measurement sheet** to report measurement lines. Save the native
+   `.ifcCalc` file to retain editable measurements and links.
+
+Child resources with the same count as the item can scale when its measurement
+quantity changes. Check other factors yourself. Replacing a linked PDF, IFC or
+Excel quantity with measurement lines asks for confirmation. Save a copy first
+if you need the earlier source.
+
+For a takeoff, link a spreadsheet quantity through the item's quantity picker,
+or import an Excel/CSV file through **File → Import** and check its column
+mapping, units and totals. Spreadsheet links, measurement lines and other
+quantity links are alternative sources for one item quantity, not extra amounts
+to add on top of each other.
+
+## Assigning estimate variants
+
+Enable variants with **Budget → Variants** and create options in the variant
+tree. Select rows, right-click, and choose a variant under **Assign to variant
+(including child rows)**. Collapsed descendants move too, in one undoable edit.
+Choose the active variant in the status bar and inspect its items and totals.
+
+`main` is shared; a variant also includes its ancestors. A destination that
+would hide an unchanged parent is disabled: select the parent too. Assigning
+moves existing rows; it does not duplicate them into other alternatives.
+
+## From Open Planner Studio to an estimate
+
+This version has no direct conversion from a Planner project to a complete
+estimate. If Planner provides a suitable Excel/CSV export, try the generic Calc
+import, mapping only fields actually present. Review hierarchy, quantities,
+units and totals. Calendar duration is not labour time: two days with three
+people at eight hours per day could mean 48 person-hours, subject to the actual
+allocation and productivity. Add missing resources, rates and norms yourself.
+This is not a verified native Planner import or automatic pricing from a schedule.
 
 ## Hours and markups
 

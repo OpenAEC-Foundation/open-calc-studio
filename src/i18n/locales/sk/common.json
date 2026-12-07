@@ -390,7 +390,8 @@
     "enableHintPath": "Rozpočet → Varianty",
     "explain": "Vytvárajte varianty ako strom v gite. Každý riadok rozpočtu možno priradiť k variantu. Dvojklikom na názov ho premenujete.",
     "empty": "Zatiaľ žiadne varianty. Kliknutím nižšie vytvoríte „main“.",
-    "createMain": "+ Vytvoriť hlavnú vetvu"
+    "createMain": "+ Vytvoriť hlavnú vetvu",
+    "assign": "Priradiť k variantu (vrátane podradených riadkov)"
   },
   "projectInfo": {
     "title": "Údaje projektu",

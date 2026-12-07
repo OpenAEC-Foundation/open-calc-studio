@@ -388,7 +388,8 @@
     "enableHintPath": "Presupuesto → Variantes",
     "explain": "Cree variantes como en un árbol de git. Cada línea del presupuesto puede asignarse a una variante. Haga doble clic en un nombre para cambiarlo.",
     "empty": "Todavía no hay variantes. Haga clic abajo para crear 'main'.",
-    "createMain": "+ Crear rama principal"
+    "createMain": "+ Crear rama principal",
+    "assign": "Asignar a variante (incluidas las filas secundarias)"
   },
   "projectInfo": {
     "title": "Datos del proyecto",

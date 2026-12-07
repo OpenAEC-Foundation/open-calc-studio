@@ -390,7 +390,8 @@
     "enableHintPath": "Rozpočet → Varianty",
     "explain": "Vytvářejte varianty jako strom v gitu. Každý řádek rozpočtu lze přiřadit k variantě. Dvojklikem na název jej přejmenujete.",
     "empty": "Zatím žádné varianty. Kliknutím níže vytvoříte „main“.",
-    "createMain": "+ Vytvořit hlavní větev"
+    "createMain": "+ Vytvořit hlavní větev",
+    "assign": "Přiřadit k variantě (včetně podřízených řádků)"
   },
   "projectInfo": {
     "title": "Údaje projektu",

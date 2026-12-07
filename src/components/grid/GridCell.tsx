@@ -31,6 +31,7 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
   const { t } = useTranslation('grid');
   const gridView = useAppStore((s) => s.gridView);
   const items = useAppStore((s) => s.items);
+  const branches = useAppStore(s => s.schedule.branches);
   // Bedragen met het aantal decimalen van de begrotingsvaluta (JPY 0, EUR 2).
   const currency = useAppStore((s) => s.schedule.currency);
   const pdfWorkspace = useAppStore((s) =>
@@ -121,7 +122,7 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
     // De uren-som staat NIET op de hoofdstukrij maar alleen op de footerrij
     // (de blauwe "+"-optelling onderaan) — daar is hij ook bewerkbaar.
     if (isChapterInWpcalc && column.key !== 'description' && column.key !== 'chapterCode'
-      && column.key !== 'paragraphCode' && column.key !== 'rowNumber') {
+      && column.key !== 'paragraphCode' && column.key !== 'rowNumber' && column.key !== 'branch') {
       return '';
     }
 
@@ -131,10 +132,8 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
       case 'rowType':
         return getRowTypeAbbr();
       case 'branch': {
-        const state = useAppStore.getState();
-        const branches = state.schedule.branches ?? [];
         const branchId = item.branchId ?? 'main';
-        const branch = branches.find(b => b.id === branchId);
+        const branch = branches?.find(b => b.id === branchId);
         return branch?.name ?? 'main';
       }
       case 'rowNumber':

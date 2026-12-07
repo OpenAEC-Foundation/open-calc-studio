@@ -390,7 +390,8 @@
     "enableHintPath": "Kosztorys → Warianty",
     "explain": "Twórz warianty jak drzewo w git. Każdy wiersz kosztorysu można przypisać do wariantu. Kliknij dwukrotnie nazwę, aby ją zmienić.",
     "empty": "Brak wariantów. Kliknij poniżej, aby utworzyć „main”.",
-    "createMain": "+ Utwórz gałąź główną"
+    "createMain": "+ Utwórz gałąź główną",
+    "assign": "Przypisz do wariantu (wraz z wierszami podrzędnymi)"
   },
   "projectInfo": {
     "title": "Dane projektu",

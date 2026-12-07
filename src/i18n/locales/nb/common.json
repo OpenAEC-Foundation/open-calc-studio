@@ -388,7 +388,8 @@
     "enableHintPath": "Kalkyle → Varianter",
     "explain": "Opprett varianter som et git-tre. Hver linje i kalkylen kan tilordnes en variant. Dobbeltklikk på et navn for å endre det.",
     "empty": "Ingen varianter ennå. Klikk nedenfor for å opprette «main».",
-    "createMain": "+ Opprett hovedgren"
+    "createMain": "+ Opprett hovedgren",
+    "assign": "Tilordne variant (inkludert underliggende rader)"
   },
   "projectInfo": {
     "title": "Prosjektopplysninger",

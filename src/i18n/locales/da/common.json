@@ -388,7 +388,8 @@
     "enableHintPath": "Budget → Varianter",
     "explain": "Opret varianter som et git-træ. Hver linje i budgettet kan tildeles en variant. Dobbeltklik på et navn for at omdøbe det.",
     "empty": "Ingen varianter endnu. Klik nedenfor for at oprette “main”.",
-    "createMain": "+ Opret hovedgren"
+    "createMain": "+ Opret hovedgren",
+    "assign": "Tildel til variant (inklusive underliggende rækker)"
   },
   "projectInfo": {
     "title": "Projektoplysninger",

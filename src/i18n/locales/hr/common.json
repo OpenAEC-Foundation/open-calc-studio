@@ -388,7 +388,8 @@
     "enableHintPath": "Troškovnik → Varijante",
     "explain": "Izradite varijante poput git stabla. Svaki redak troškovnika može se dodijeliti varijanti. Dvoklikom na naziv preimenujete ga.",
     "empty": "Još nema varijanti. Kliknite ispod za izradu 'main'.",
-    "createMain": "+ Izradi glavnu granu"
+    "createMain": "+ Izradi glavnu granu",
+    "assign": "Dodijeli varijanti (uključujući podređene retke)"
   },
   "projectInfo": {
     "title": "Podaci o projektu",

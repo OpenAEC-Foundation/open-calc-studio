@@ -388,7 +388,8 @@
     "enableHintPath": "Devis → Variantes",
     "explain": "Créez des variantes comme un arbre git. Chaque ligne du devis peut être affectée à une variante. Double-cliquez sur un nom pour le renommer.",
     "empty": "Aucune variante. Cliquez ci-dessous pour créer « main ».",
-    "createMain": "+ Créer la branche principale"
+    "createMain": "+ Créer la branche principale",
+    "assign": "Affecter à une variante (avec les lignes enfants)"
   },
   "projectInfo": {
     "title": "Informations du projet",

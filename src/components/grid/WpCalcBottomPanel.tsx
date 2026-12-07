@@ -1,3 +1,4 @@
+import { estimateTotals } from '@/services/grid/estimateTotals';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
@@ -274,9 +275,7 @@ function StaartFullScreen() {
       // Totaal excl. btw = kostprijs + opslagen + afronding. Dit is hét
       // invulbare eindbedrag: typ het gewenste bedrag (excl. btw, incl.
       // opslagen) en de afronding wordt automatisch het verschil.
-      const aanneemsomExcl = kostprijsBouw1 + staartItems
-        .filter(i => phase2Types.includes(i.rowType) || legacyTypes.includes(i.rowType))
-        .reduce((s, i) => s + i.total, 0) + (afrItem?.total ?? 0);
+      const aanneemsomExcl = estimateTotals(scopedItems).excl;
       rows.push({ id: afrItem?.id ?? '', label: t('grid:staart.totalExclVatInclMarkups'), percentage: null, total: aanneemsomExcl, rowType: 'excl_doel', isBold: true });
 
       // BTW (over het afgeronde excl-bedrag): laag tarief over de ingevulde

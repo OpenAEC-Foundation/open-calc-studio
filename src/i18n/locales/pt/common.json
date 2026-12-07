@@ -388,7 +388,8 @@
     "enableHintPath": "Orçamento → Variantes",
     "explain": "Crie variantes como uma árvore git. Cada linha do orçamento pode ser atribuída a uma variante. Faça duplo clique num nome para o mudar.",
     "empty": "Ainda não há variantes. Clique abaixo para criar «main».",
-    "createMain": "+ Criar ramo principal"
+    "createMain": "+ Criar ramo principal",
+    "assign": "Atribuir à variante (incluindo linhas subordinadas)"
   },
   "projectInfo": {
     "title": "Dados da obra",

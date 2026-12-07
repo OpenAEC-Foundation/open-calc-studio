@@ -388,7 +388,8 @@
     "enableHintPath": "Anggaran → Varian",
     "explain": "Cipta varian seperti pokok git. Setiap baris dalam anggaran boleh diumpukkan kepada satu varian. Klik dua kali pada nama untuk menamakannya semula.",
     "empty": "Belum ada varian. Klik di bawah untuk mencipta 'main'.",
-    "createMain": "+ Cipta cabang utama"
+    "createMain": "+ Cipta cabang utama",
+    "assign": "Tetapkan kepada varian (termasuk baris anak)"
   },
   "projectInfo": {
     "title": "Maklumat projek",

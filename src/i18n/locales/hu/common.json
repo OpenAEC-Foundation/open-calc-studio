@@ -388,7 +388,8 @@
     "enableHintPath": "Költségvetés → Változatok",
     "explain": "Hozzon létre változatokat git-fa módjára. A költségvetés minden sora hozzárendelhető egy változathoz. Az átnevezéshez kattintson duplán a névre.",
     "empty": "Még nincs változat. Kattintson lent a 'main' létrehozásához.",
-    "createMain": "+ Fő ág létrehozása"
+    "createMain": "+ Fő ág létrehozása",
+    "assign": "Hozzárendelés változathoz (az alárendelt sorokkal együtt)"
   },
   "projectInfo": {
     "title": "Projektadatok",

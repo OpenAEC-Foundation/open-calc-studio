@@ -12,12 +12,11 @@ import { useGridNavigation } from './useGridNavigation';
 import { useGridEditing } from './useGridEditing';
 import { useAppStore } from '@/state/appStore';
 import { ROW_HEIGHT, getColumnWidth, getColumnsForView, hiddenByQuantityToggle, isCellEditable, isColumnHidden, isHoursColumn } from './gridConstants';
-import { getGrandTotal } from '@/services/calculation/calculator';
+import { GridTotals } from './GridTotals';
 import { isFooterRow, computeParentIds } from '@/services/grid/gridRows';
 import { computeResourceTotals } from '@/services/grid/resourceTotals';
 import { computeHideTotalSet } from '@/services/grid/hideTotal';
 import { isItemChangedSince, changedFieldsSince } from '@/services/history/itemHistory';
-import { useMoney } from '@/hooks/useMoney';
 import type { CostItem, ExcelLink, Branch } from '@/types/costModel';
 
 // Stable empty-array references for Zustand selectors — without these,
@@ -38,7 +37,6 @@ const HEADER_HEIGHT = ROW_HEIGHT * 2;
 
 export const CostGrid: React.FC = () => {
   const { t, i18n } = useTranslation();
-  const money = useMoney();
   const containerRef = useRef<HTMLDivElement>(null);
   // Zichtbare breedte van de grid (zonder panelen ernaast), voor het meetregel-tabelletje.
   const [containerWidth, setContainerWidth] = useState(0);
@@ -664,35 +662,7 @@ export const CostGrid: React.FC = () => {
             />
           )}
         </div>
-        {visibleItems.length > 0 && (() => {
-          // Eindtotaal ínclusief staartkosten en afronding (aanneemsom),
-          // niet alleen de kostprijs — de staartregels staan er direct boven.
-          const grandTotal = getGrandTotal(scopedItems);
-          const heeftBtw = scopedItems.some(i => (i.rowType === 'staart_btw' || i.rowType === 'staart_btw_laag') && Math.abs(i.total) > 0.005);
-          return (
-            <div className="grid-total-row" style={{ height: ROW_HEIGHT, width: effectiveColumnWidths.reduce((s, w) => s + (w ?? 0), 0), minWidth: effectiveColumnWidths.reduce((s, w) => s + (w ?? 0), 0) }}>
-              {columns.map((col, i) => (
-                <div
-                  key={col.key}
-                  className={`grid-total-cell${effectiveColumnWidths[i] === 0 ? ' is-hidden' : ''}`}
-                  style={{
-                    width: effectiveColumnWidths[i],
-                    textAlign: col.align as any,
-                  }}
-                >
-                  {col.key === 'description' && (heeftBtw ? t('totalInclVat') : t('totalExclVat'))}
-                  {/* Met valutateken is een groot bedrag breder dan de kolom: afkappen
-                      met "…" en het volledige bedrag als tooltip (issue #65). */}
-                  {col.key === 'total' && (
-                    <span title={money(grandTotal)} style={{ overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0, marginLeft: 'auto' }}>
-                      {money(grandTotal)}
-                    </span>
-                  )}
-                </div>
-              ))}
-            </div>
-          );
-        })()}
+        {visibleItems.length > 0 && <GridTotals items={scopedItems} columns={columns} widths={effectiveColumnWidths} />}
         {visibleItems.length === 0 && (
           <div className="grid-empty-state">
             {t("addRowHint")}

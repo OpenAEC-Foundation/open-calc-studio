@@ -389,7 +389,8 @@
     "enableHintPath": "Deviz → Variante",
     "explain": "Creați variante ca într-un arbore git. Fiecare rând din deviz poate fi atribuit unei variante. Faceți dublu clic pe un nume pentru a-l redenumi.",
     "empty": "Încă nu există variante. Faceți clic mai jos pentru a crea „main”.",
-    "createMain": "+ Creare ramură principală"
+    "createMain": "+ Creare ramură principală",
+    "assign": "Atribuie variantei (inclusiv rândurile subordonate)"
   },
   "projectInfo": {
     "title": "Date proiect",

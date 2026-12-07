@@ -388,7 +388,8 @@
     "enableHintPath": "내역서 → 대안",
     "explain": "git 트리처럼 대안을 만들 수 있습니다. 내역서의 모든 행을 대안에 배정할 수 있습니다. 이름을 두 번 클릭하면 변경됩니다.",
     "empty": "대안이 없습니다. 아래를 클릭해 'main'을 만드세요.",
-    "createMain": "+ main 브랜치 만들기"
+    "createMain": "+ main 브랜치 만들기",
+    "assign": "대안에 할당 (하위 행 포함)"
   },
   "projectInfo": {
     "title": "공사 정보",

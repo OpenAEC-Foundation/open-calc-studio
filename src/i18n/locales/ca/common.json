@@ -388,7 +388,8 @@
     "enableHintPath": "Pressupost → Variants",
     "explain": "Creeu variants com en un arbre de git. Cada línia del pressupost es pot assignar a una variant. Feu doble clic en un nom per canviar-lo.",
     "empty": "Encara no hi ha variants. Feu clic a sota per crear «main».",
-    "createMain": "+ Crea la branca principal"
+    "createMain": "+ Crea la branca principal",
+    "assign": "Assigna a la variant (incloses les files secundàries)"
   },
   "projectInfo": {
     "title": "Dades del projecte",

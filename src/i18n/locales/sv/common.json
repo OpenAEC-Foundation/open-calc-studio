@@ -388,7 +388,8 @@
     "enableHintPath": "Kalkyl → Varianter",
     "explain": "Skapa varianter som ett git-träd. Varje rad i kalkylen kan tilldelas en variant. Dubbelklicka på ett namn för att byta namn.",
     "empty": "Inga varianter ännu. Klicka nedan för att skapa ”main”.",
-    "createMain": "+ Skapa huvudgren"
+    "createMain": "+ Skapa huvudgren",
+    "assign": "Tilldela variant (inklusive underordnade rader)"
   },
   "projectInfo": {
     "title": "Projektuppgifter",

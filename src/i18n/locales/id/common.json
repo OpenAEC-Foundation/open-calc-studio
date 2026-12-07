@@ -388,7 +388,8 @@
     "enableHintPath": "Anggaran → Varian",
     "explain": "Buat varian seperti pohon git. Setiap baris anggaran dapat ditetapkan ke sebuah varian. Klik ganda pada nama untuk mengganti namanya.",
     "empty": "Belum ada varian. Klik di bawah untuk membuat 'main'.",
-    "createMain": "+ Buat cabang utama"
+    "createMain": "+ Buat cabang utama",
+    "assign": "Tetapkan ke varian (termasuk baris turunan)"
   },
   "projectInfo": {
     "title": "Rincian proyek",

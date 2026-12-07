@@ -1106,3 +1106,17 @@ th.split-col-unit { text-align: center; }
 .measurement-toggle:hover,
 .measurement-toggle:focus-visible { color: var(--theme-accent); }
 .measurement-summary { color: var(--theme-text-secondary); }
+
+/* Variant assignment stays inside the scrollable context menu. */
+.grid-branch-assignment { display: flex; flex-direction: column; gap: 6px; padding: 8px 12px; font-size: 12px; }
+.grid-branch-assignment select { font: inherit; color: var(--theme-text); background: var(--theme-content-bg); padding: 4px; max-width: 100%; }
+.grid-total-toggle { display: inline-flex; gap: 5px; align-items: center; border: 0; padding: 0; font: inherit; font-weight: inherit; color: inherit; background: none; cursor: pointer; white-space: nowrap; }
+.grid-total-toggle.is-collapsed svg { transform: rotate(-90deg); }
+.grid-total-amount { overflow: hidden; text-overflow: ellipsis; min-width: 0; margin-left: auto; }
+.grid-total-details { box-sizing: border-box; position: sticky; left: 0; width: min(440px, calc(100vw - 32px)); max-width: 100%; padding: 8px 12px; font-size: 12px; background: var(--theme-content-bg); border-bottom: 1px solid var(--theme-grid-cell-border); }
+.grid-total-detail { display: flex; justify-content: space-between; gap: 16px; padding: 3px 0; }
+.grid-total-detail > :last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.grid-total-detail button { border: 0; padding: 0; background: none; font: inherit; color: var(--theme-accent); text-decoration: underline; cursor: pointer; }
+
+.grid-totals { position: sticky; bottom: 0; z-index: 15; background: var(--theme-content-bg); }
+.grid-totals > .grid-total-row { position: static; }

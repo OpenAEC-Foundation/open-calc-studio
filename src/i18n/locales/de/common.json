@@ -388,7 +388,8 @@
     "enableHintPath": "Kalkulation → Varianten",
     "explain": "Erstellen Sie Varianten wie einen Git-Baum. Jede Zeile der Kalkulation lässt sich einer Variante zuordnen. Doppelklicken Sie auf einen Namen, um ihn umzubenennen.",
     "empty": "Noch keine Varianten. Klicken Sie unten, um „main“ anzulegen.",
-    "createMain": "+ Haupt-Branch anlegen"
+    "createMain": "+ Haupt-Branch anlegen",
+    "assign": "Variante zuweisen (einschließlich untergeordneter Zeilen)"
   },
   "projectInfo": {
     "title": "Projektdaten",

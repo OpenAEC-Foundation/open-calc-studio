@@ -388,7 +388,8 @@
     "enableHintPath": "预算 → 方案",
     "explain": "像 git 分支树一样创建方案。预算中的每一行都可归属某个方案。双击名称即可重命名。",
     "empty": "暂无方案。点击下方创建“main”。",
-    "createMain": "+ 创建主分支"
+    "createMain": "+ 创建主分支",
+    "assign": "分配到方案（包括子行）"
   },
   "projectInfo": {
     "title": "项目信息",

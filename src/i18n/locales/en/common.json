@@ -452,7 +452,8 @@
     "enableHintPath": "Estimate → Variants",
     "explain": "Create variants like a git tree. Every row in the estimate can be assigned to a variant. Double-click a name to rename it.",
     "empty": "No variants yet. Click below to create 'main'.",
-    "createMain": "+ Create main branch"
+    "createMain": "+ Create main branch",
+    "assign": "Assign to variant (including child rows)"
   },
   "projectInfo": {
     "title": "Project details",

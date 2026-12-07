@@ -388,7 +388,8 @@
     "enableHintPath": "Keşif → Varyantlar",
     "explain": "Git ağacı gibi varyantlar oluşturun. Keşifteki her satır bir varyanta atanabilir. Adı değiştirmek için çift tıklayın.",
     "empty": "Henüz varyant yok. 'main' oluşturmak için aşağıya tıklayın.",
-    "createMain": "+ Ana dalı oluştur"
+    "createMain": "+ Ana dalı oluştur",
+    "assign": "Varyanta ata (alt satırlar dahil)"
   },
   "projectInfo": {
     "title": "Proje bilgileri",

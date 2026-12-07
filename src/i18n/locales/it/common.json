@@ -388,7 +388,8 @@
     "enableHintPath": "Computo → Varianti",
     "explain": "Crea varianti come un albero git. Ogni riga del computo può essere assegnata a una variante. Fai doppio clic su un nome per rinominarlo.",
     "empty": "Nessuna variante. Fai clic qui sotto per creare «main».",
-    "createMain": "+ Crea il ramo principale"
+    "createMain": "+ Crea il ramo principale",
+    "assign": "Assegna alla variante (incluse le righe subordinate)"
   },
   "projectInfo": {
     "title": "Dati del progetto",

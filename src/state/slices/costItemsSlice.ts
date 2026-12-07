@@ -1,4 +1,6 @@
 import type { StateCreator } from 'zustand';
+import { assignBranch } from '@/services/grid/branchAssignment';
+import { uiText } from '@/i18n/uiText';
 import type { CostItem, CostUnit, RowType, ExcelLink, QuantityLink, MeasurementLine, MeasurementColumn } from '@/types/costModel';
 import i18next from 'i18next';
 import { recalculateItems, effectiveTarieven } from '@/services/calculation/calculator';
@@ -53,6 +55,8 @@ export interface CostItemsSlice {
    * Zonder regels gaan ook de eigen kolommen weg.
    */
   setMeasurementLines: (id: string, lines: MeasurementLine[] | null, columns?: MeasurementColumn[]) => void;
+  /** Assign selected rows and all descendants as one undoable edit (#150). */
+  assignItemsToBranch: (ids: string[], branchId: string) => void;
   moveItems: (ids: string[], targetId: string, position: 'before' | 'after' | 'inside') => void;
   indentItem: (id: string) => void;
   outdentItem: (id: string) => void;
@@ -424,6 +428,22 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     }
     set({ items: recalculateItems(state.items.filter((i) => !idsToDelete.has(i.id)), undefined, priceRounding(), measurementDecimals()) });
     markModified();
+  },
+
+  assignItemsToBranch: (ids, branchId) => {
+    const state = get() as any;
+    const assigned = assignBranch(state.items, state.schedule, ids, branchId);
+    if (assigned === state.items) return;
+    state.pushHistory(state.items, uiText('branches.assign', 'Assign to variant (including child rows)'));
+    set({ items: recalculateItems(assigned, undefined, priceRounding(), measurementDecimals()) });
+    markModified();
+    // Assignment may hide the selected rows in the currently chosen variant.
+    selectMovedRows(ids);
+    const current = get() as any;
+    const rows = current.getGridRows();
+    if (!rows.some((row: CostItem) => row.id === current.activeItemId)) {
+      current.setActiveCell(Math.max(0, Math.min(current.activeRow, rows.length - 1)), current.activeCol);
+    }
   },
 
   updateItem: (id, field, value) => {

@@ -388,7 +388,8 @@
     "enableHintPath": "Dự toán → Phương án",
     "explain": "Tạo các phương án như một cây git. Mỗi dòng trong dự toán đều có thể gán cho một phương án. Bấm đúp vào tên để đổi tên.",
     "empty": "Chưa có phương án nào. Bấm bên dưới để tạo 'main'.",
-    "createMain": "+ Tạo nhánh chính"
+    "createMain": "+ Tạo nhánh chính",
+    "assign": "Gán cho phương án (bao gồm các dòng con)"
   },
   "projectInfo": {
     "title": "Thông tin dự án",

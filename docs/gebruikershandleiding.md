@@ -1,6 +1,6 @@
 # Gebruikershandleiding Open Calc Studio
 
-Voor de ontwikkelversie 2026.45.0. [English user guide](user-guide.md) · [Projectoverzicht](../README.md)
+Voor Open Calc Studio 2026.48.0 en de huidige ontwikkelversie. [English user guide](user-guide.md) · [Projectoverzicht](../README.md)
 
 ## Installeren en starten
 
@@ -38,6 +38,76 @@ Een hoofdstuk groepeert werk; een begrotingspost beschrijft een post. Onder een 
 Selecteer de bedoelde bovenliggende rij voordat je een rij toevoegt. Een bewakingspost vereist een begrotingspost. Met + Regel voeg je een calculatieregel direct onder het geselecteerde item in. Dubbelklik een cel om te bewerken en bevestig met Enter. Selecteer of versleep rijen met de grip links; controleer daarna de structuur.
 
 Het lint biedt Ongedaan maken, Opnieuw, inklappen en procentuele prijsaanpassingen. Maak een kopie vóór brede prijswijzigingen. Varianten en optiesets staan bij Begroting; controleer actieve opties vóór rapportage.
+
+## Hoeveelheden onderbouwen: meetstaat en uittrekstaat
+
+Een **meetstaat** legt vast hoe een hoeveelheid is bepaald; de begrotingspost
+gebruikt de som. Een **uittrekstaat** is een overzicht van benodigde hoeveelheden
+of middelen. Dat is niet automatisch een planning: een regel kost geld door de
+ingevulde hoeveelheid, prijs en eventuele arbeidsnorm, niet door zijn duur.
+
+### Voorbeeld: 28 m² wand schilderen
+
+1. Maak een hoofdstuk *Schilderwerk* en een begrotingspost *Wanden schilderen*,
+   met eenheid `m²`. Gebruik UI-1, UI-2 of de inschrijfstaat voor meetregels.
+2. Selecteer de post en klik in het lint **Meetregel**, of kies die optie met
+   de rechtermuisknop. Er verschijnt een tabel onder de post. Had de post al
+   een hoeveelheid, dan staat die in de eerste regel: vervang die regel voor
+   dit voorbeeld, zodat je de oude hoeveelheid niet dubbel telt.
+3. Vul een meetregel in met aantal `1`, lengte `4`, hoogte `3` en omschrijving
+   *Wand noord*. Laat de breedte leeg: het resultaat is `1 × 4 × 3 = 12`.
+4. Voeg *Wand oost* toe met aantal `1`, lengte `6`, hoogte `3`: `18`.
+5. Voeg *Deuropening* toe met aantal `-1`, lengte `1`, hoogte `2`: `-2`.
+   Controleer de som: `12 + 18 − 2 = 28 m²`. De hoeveelheid van de post volgt
+   de meetregels. Een leeg maatvak wordt overgeslagen; een ingevulde nul telt wel mee.
+6. Voeg een rekenregel onder de post toe, met aantal `28` en prijs/middel `5`.
+   Laat norm en loon leeg. Die regel draagt `28 × 5 = € 140` directe kosten bij.
+   De `28` van de post vermenigvuldigt dit niet nogmaals: bij een post met
+   onderliggende regels komt het bedrag uit die regels; de eenheidsprijs is
+   het bedrag gedeeld door de posthoeveelheid. Dit zijn demonstratiewaarden.
+7. Klap onder het raster de totaalregel uit en controleer de stap van directe
+   kosten naar opslagen, afronding en btw. Kies **Rapporten → Afmetingenstaat**
+   voor de meetregels. Bewaar het native `.ifcCalc`-bestand om de regels en
+   koppelingen later te kunnen bewerken.
+
+Onderliggende middelen met hetzelfde aantal als de post kunnen bij een
+hoeveelheidswijziging meeschalen. Controleer andere factoren zelf. Een bestaande
+PDF-, IFC- of Excel-hoeveelheidskoppeling vervangen door meetregels vereist een
+bevestiging. Bewaar vooraf een kopie als je de oude bron wilt behouden.
+
+Voor een uittrekstaat kun je hoeveelheden uit een rekenblad koppelen via de
+hoeveelhedenkiezer bij de post, of een Excel/CSV-bestand via **Bestand → Importeren**
+inlezen. Controleer de kolomkoppeling, eenheden en totalen in het importvoorbeeld.
+Het rekenblad, meetregels en een gekoppelde bron zijn verschillende manieren om
+één posthoeveelheid vast te leggen; stapel ze niet als aparte hoeveelheden op.
+
+## Varianten toewijzen en controleren
+
+Schakel varianten in via **Begroting → Varianten** en maak in de variantenboom
+je opties aan. Selecteer de gewenste rij(en), klik rechts en kies bij
+**Toewijzen aan variant (inclusief onderliggende rijen)** een bestaande variant.
+Ook ingeklapte onderliggende rijen gaan mee. Gebruik Ongedaan maken om de hele
+zet terug te draaien. Kies de actieve variant in de statusbalk en controleer de
+posten en het totaal voordat je exporteert.
+
+De hoofdvariant `main` blijft gemeenschappelijk; een gekozen variant bevat ook
+zijn voorouders. Een doelvariant waarin de bovenliggende rij ontbreekt is
+uitgeschakeld: selecteer dan ook die bovenliggende rij. Toewijzen verplaatst de
+bestaande rijen en maakt geen extra kopieën voor andere varianten.
+
+## Van Open Planner Studio naar een calculatie
+
+Een rechtstreekse omzetting van een Planner-project naar een complete calculatie
+is in deze versie niet aanwezig. Een planning levert structuur en tijd, maar nog
+geen gecontroleerde materiaalhoeveelheden, productienormen en prijzen.
+
+Als Planner een passende Excel/CSV-export biedt, kun je die via de generieke
+import in Calc proberen. Koppel alleen werkelijk aanwezige velden. Behandel
+kalenderduur niet als arbeidsuren: bijvoorbeeld twee dagen met drie personen
+kan bij acht uur per dag 48 mensuren betekenen, maar pauzes, inzet en productiviteit
+moet je zelf vastleggen. Voeg ontbrekende middelen en tarieven toe en vergelijk
+structuur, hoeveelheden en eindbedragen met de bron. Dit is geen geteste native
+Planner-import en geen automatische kostprijsberekening uit een planning.
 
 ## Uren en staart
 

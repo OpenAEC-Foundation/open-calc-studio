@@ -422,7 +422,8 @@
     "enableHintPath": "Begroting → Varianten",
     "explain": "Maak varianten zoals een git-tree. Elke regel in de begroting kan aan een variant toegewezen worden. Dubbelklik op een naam om te hernoemen.",
     "empty": "Nog geen varianten. Klik hieronder om 'main' aan te maken.",
-    "createMain": "+ main branch aanmaken"
+    "createMain": "+ main branch aanmaken",
+    "assign": "Toewijzen aan variant (inclusief onderliggende rijen)"
   },
   "projectInfo": {
     "title": "Projectgegevens",

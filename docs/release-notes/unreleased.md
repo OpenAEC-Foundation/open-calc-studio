@@ -2,6 +2,28 @@
 
 Volledige release-informatie: [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46.1.md) · [2026.46.0](v2026.46.0.md).
 
+## Nog niet uitgebracht: varianten, totaalopbouw en handleiding
+
+- **Varianten (#150):** selecteer een of meer rijen en kies via de
+  rechtermuisknop **Toewijzen aan variant**. Onderliggende rijen gaan mee,
+  ook als ze zijn ingeklapt. De wijziging is één ongedaan-stap en wordt
+  in het native bestand bewaard. Een variant waarin de bovenliggende rij
+  niet zichtbaar is, is niet te kiezen: selecteer dan ook de ouder.
+  Ook beschikbaar als MCP-actie `assignItemsToBranch { ids, branchId }`.
+- **Totaalopbouw (#151):** klap de totaalregel onder het grid open voor
+  directe kosten, opslagen (inclusief oude BasCalc-opslagen), afronding,
+  totaal excl. btw, btw en totaal incl. btw. Zonder btw eindigt de lijst bij
+  excl. btw. Klik op Opslagen om Uren & opslagen te openen. De open/dicht-keuze
+  wordt bewaard, geldt voor alle vier gridweergaven en volgt de actieve variant.
+  Btw blijft het echte berekende bedrag: apart afgeronde weergaven kunnen
+  een cent verschillen; er wordt geen prijs aangepast om het scherm sluitend te maken.
+  Het gesplitste scherm, contract- en projectgegevens gebruiken nu eveneens
+  het excl.-bedrag inclusief oude opslagen en afronding. De statusbalk benoemt
+  expliciet of het totaal inclusief of exclusief btw is.
+- **Handleiding (#152):** Nederlandse en Engelse voorbeelden voor meetregels,
+  uittrekstaten en het doorrekenen van een hoeveelheid naar een bedrag.
+  Uitgelegd welke controle nodig is bij overdracht vanuit een planning.
+
 ## 2026.46.1: PDF's in de webversie, varianten en gedeeld kostenprofiel
 
 - **PDF's laden weer in de webversie (#80).** De PDF-worker heet nu `.js` in

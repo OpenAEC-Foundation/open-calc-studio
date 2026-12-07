@@ -388,7 +388,8 @@
     "enableHintPath": "Kustannusarvio → Variantit",
     "explain": "Luo variantteja kuin git-puussa. Jokainen kustannusarvion rivi voidaan liittää varianttiin. Nimeä uudelleen kaksoisnapsauttamalla nimeä.",
     "empty": "Ei vielä variantteja. Luo 'main' napsauttamalla alta.",
-    "createMain": "+ Luo päähaara"
+    "createMain": "+ Luo päähaara",
+    "assign": "Määritä varianttiin (myös alirivit)"
   },
   "projectInfo": {
     "title": "Projektin tiedot",
