@@ -21,7 +21,7 @@ export function GridTotals({ items, columns, widths }: { items: CostItem[]; colu
     { key: 'excl', label: t('totalExclVat'), amount: totals.excl },
     ...(totals.hasVat ? [{ key: 'vat', label: t('report:staart.totalVat'), amount: totals.vat }] : []),
   ] : [];
-  return <div className="grid-totals" onKeyDown={event => event.stopPropagation()} style={{ width: widths.reduce((sum, width) => sum + width, 0), minWidth: '100%' }}>
+  return <div className="grid-totals" onKeyDown={event => { if (!event.ctrlKey && !event.metaKey && !['F1', 'Escape'].includes(event.key)) event.stopPropagation(); }} style={{ width: widths.reduce((sum, width) => sum + width, 0), minWidth: '100%' }}>
     <div className="grid-total-row" style={{ height: 24 }}>
       {columns.map((column, index) => <div key={column.key}
         className={`grid-total-cell${widths[index] === 0 ? ' is-hidden' : ''}`}

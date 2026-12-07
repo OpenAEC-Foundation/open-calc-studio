@@ -363,7 +363,7 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
       {schedule.branchesEnabled && !isFooterRow(item.id) && !item.rowType.startsWith('staart_') && (
         <label className="grid-branch-assignment">
           <span>{t('branches.assign')}</span>
-          <select aria-label={t('branches.assign')} value="" onKeyDown={event => event.stopPropagation()}
+          <select aria-label={t('branches.assign')} value="" onKeyDown={event => { if (!event.ctrlKey && !event.metaKey && !['F1', 'Escape'].includes(event.key)) event.stopPropagation(); }}
             onChange={event => {
               const ids = selectedItems.some(selected => selected.id === item.id)
                 ? selectedItems.map(selected => selected.id) : [item.id];
