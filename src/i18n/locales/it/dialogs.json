@@ -111,6 +111,7 @@
       "noPrices": "Questo file non contiene prezzi — solo testi e quantità (ad es. un Ausschreibungs-LV). Il totale resta quindi 0,00.",
       "luecken_one": "{{count}} posizione contiene campi da compilare (Ausschreiber-/Bieterlücken); compaiono come ____ nelle note.",
       "luecken_other": "{{count}} posizioni contengono campi da compilare (Ausschreiber-/Bieterlücken); compaiono come ____ nelle note."
-    }
+    },
+    "plannerTitle": "Importato da Open Planner Studio"
   }
 }

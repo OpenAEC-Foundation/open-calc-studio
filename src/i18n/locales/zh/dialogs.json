@@ -111,6 +111,7 @@
       "noPrices": "此文件不含价格——只有文本和工程量（例如 Ausschreibungs-LV）。因此合计仍为 0.00。",
       "luecken_one": "{{count}} 个项目包含待填写的空白（Ausschreiber-/Bieterlücken）；在备注中显示为 ____。",
       "luecken_other": "{{count}} 个项目包含待填写的空白（Ausschreiber-/Bieterlücken）；在备注中显示为 ____。"
-    }
+    },
+    "plannerTitle": "从 Open Planner Studio 读取"
   }
 }

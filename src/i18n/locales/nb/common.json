@@ -1039,6 +1039,30 @@
         "rsuXml": "RSU ble lest med RSX/RAW XML-leseren.",
         "rsuLegacy": "Dette ser ut til å være det eldre RSU-formatet uten XML (RAW 2005 eller eldre); postformatet er ikke offentlig spesifisert.",
         "rsuExample": "Legg en eksempel-RSU i verification-files for nøyaktig støtte, eller konverter filen til RSX XML først."
+      },
+      "plannerIfcImporter": {
+        "noteScheduled": "Planlagt: {{start}} til {{finish}}. Arbeidsdager: {{days}}.",
+        "noteDuration": "Arbeidsdager: {{days}}.",
+        "milestoneOn": "Milepæl: {{name}} ({{date}})",
+        "milestone": "Milepæl: {{name}}",
+        "noteMaterial": "Mengde = {{units}} (per dag) × {{days}} (arbeidsdager).",
+        "noteHours": "Timer = {{units}} (per dag) × {{days}} (arbeidsdager) × {{hoursPerDay}} (timer per dag).",
+        "noTasks": "Fant ingen aktiviteter i denne tidsplanen.",
+        "summary": "Tidsplanen er lest inn. Aktiviteter: {{tasks}}. Kapitler: {{chapters}}, poster: {{posts}}, linjer for tildelte ressurser: {{lines}}. Mengder for arbeidet og materialpriser finnes ikke i en tidsplan; dem fyller du inn selv.",
+        "notCarriedOver": "Ikke overført: koblinger mellom aktiviteter, kalendere, begrensninger, grunnplaner og fremdrift. Varighet og datoer står i notatet på hver rad.",
+        "linesWithoutRate": "Linjer uten timepris i tidsplanen: {{count}}. Beløpet deres er 0 til du legger inn en pris.",
+        "materialWithRate": "Materiallinjer med timepris i tidsplanen: {{count}}. Planleggingsprogrammet regner den prisen per time, så enhetsprisen her er timeprisen × timene per dag. Kontroller disse prisene.",
+        "hasProgress": "Denne tidsplanen har registrert fremdrift. Timene her er de planlagte timene for hele aktiviteten, ikke gjenstående arbeid.",
+        "assignmentsSkipped": "Tildelinger hoppet over: {{count}}. De ligger på en sammendragsaktivitet eller på en aktivitet uten varighet.",
+        "unreadableDurations": "Aktiviteter med en varighet som ikke kunne leses: {{count}}. De har ingen timer.",
+        "defaultHoursPerDay": "Tidsplanen sier ikke hvor mange timer en arbeidsdag har; det er antatt {{hours}} timer per dag.",
+        "defaultName": "Tidsplan",
+        "noPlanningOrEstimate": "Denne IFC-filen inneholder ingen tidsplan og ingen kostnadsplan. En bygningsmodell åpner du i 3D-visningen."
+      },
+      "plannerCsvImporter": {
+        "summary": "Tidsplanen er lest inn fra CSV. Aktiviteter: {{tasks}}. Kapitler: {{chapters}}, poster: {{posts}}. En CSV fra planleggingsprogrammet har ingen ressurser, timer eller timepriser; åpne selve tidsplanfilen (.ifc) for å få dem med.",
+        "noTasks": "Fant ingen aktiviteter i denne CSV-filen.",
+        "unreadableDurations": "Aktiviteter med en varighet som ikke kunne leses: {{count}}."
       }
     },
     "extensions": {

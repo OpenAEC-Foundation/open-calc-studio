@@ -111,6 +111,7 @@
       "noPrices": "Tiedosto ei sisällä hintoja — vain tekstejä ja määriä (esim. Ausschreibungs-LV). Summa pysyy siksi arvossa 0,00.",
       "luecken_one": "{{count}} positio sisältää täytettäviä kohtia (Ausschreiber-/Bieterlücken); ne näkyvät muistiinpanoissa merkintänä ____.",
       "luecken_other": "{{count}} positiota sisältää täytettäviä kohtia (Ausschreiber-/Bieterlücken); ne näkyvät muistiinpanoissa merkintänä ____."
-    }
+    },
+    "plannerTitle": "Luettu Open Planner Studio -sovelluksesta"
   }
 }

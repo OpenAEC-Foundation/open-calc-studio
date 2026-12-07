@@ -53,7 +53,7 @@
     "fromFile": "Des d'un fitxer (.ifcx)",
     "fromFileDesc": "Obriu un pressupost desat anteriorment.",
     "fromTemplate": "Des d'un fitxer IFC",
-    "fromTemplateDesc": "Importeu un pressupost d'un fitxer IFC amb IfcCostSchedule.",
+    "fromTemplateDesc": "Importeu un pressupost d'un fitxer IFC amb IfcCostSchedule, o una planificació d'Open Planner Studio.",
     "cufDesc": "Fitxer de càlcul CUF 4.003 (.cuf/.xml)",
     "excelCsvDesc": "Disposició de columnes lliure: vosaltres mateixos enllaceu les columnes (.xlsx/.csv)",
     "stabuTitle": "Plec STABU",

@@ -5,7 +5,7 @@
 
 const OCS_FILTER = { name: 'Open Calc Studio', extensions: ['ifcCalc', 'ifcx', 'ocs'] };
 const JSON_FILTER = { name: 'JSON', extensions: ['json'] };
-const ALL_SUPPORTED_FILTER = { name: 'Alle ondersteunde bestanden', extensions: ['ifcCalc', 'ifcx', 'ocs', 'json', 'calc', 'mdb', 'xtb', 'xls', 'xlsx', 'csv', 'rsx', 'dnc', 'bc3', 'onlv', 'onlb', 'x81', 'x82', 'x83', 'x84', 'x86', 'x87'] };
+const ALL_SUPPORTED_FILTER = { name: 'Alle ondersteunde bestanden', extensions: ['ifcCalc', 'ifcx', 'ocs', 'json', 'calc', 'mdb', 'xtb', 'xls', 'xlsx', 'csv', 'rsx', 'dnc', 'bc3', 'onlv', 'onlb', 'x81', 'x82', 'x83', 'x84', 'x86', 'x87', 'ifc'] };
 const WPCALC_FILTER = { name: 'WpCalc', extensions: ['calc', 'mdb'] };
 const XTB_FILTER = { name: 'IBIS-TRAD', extensions: ['xtb'] };
 const EXCEL_FILTER = { name: 'Excel', extensions: ['xls', 'xlsx'] };

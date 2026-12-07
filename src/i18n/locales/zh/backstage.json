@@ -53,7 +53,7 @@
     "fromFile": "从文件（.ifcx）",
     "fromFileDesc": "打开此前保存的预算。",
     "fromTemplate": "从 IFC 文件",
-    "fromTemplateDesc": "从包含 IfcCostSchedule 的 IFC 文件导入预算。",
+    "fromTemplateDesc": "从包含 IfcCostSchedule 的 IFC 文件导入预算，或从 Open Planner Studio 导入进度计划。",
     "cufDesc": "CUF 计算文件 4.003（.cuf/.xml）",
     "excelCsvDesc": "自由列布局 —— 自行匹配列（.xlsx/.csv）",
     "stabuTitle": "STABU 技术规范",

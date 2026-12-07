@@ -53,7 +53,7 @@
     "fromFile": "Depuis un fichier (.ifcx)",
     "fromFileDesc": "Ouvrir un devis précédemment enregistré.",
     "fromTemplate": "Depuis un fichier IFC",
-    "fromTemplateDesc": "Importer un devis depuis un fichier IFC contenant un IfcCostSchedule.",
+    "fromTemplateDesc": "Importer un devis depuis un fichier IFC contenant un IfcCostSchedule, ou un planning depuis Open Planner Studio.",
     "cufDesc": "Fichier de calcul CUF 4.003 (.cuf/.xml)",
     "excelCsvDesc": "Disposition libre des colonnes — associez les colonnes vous-même (.xlsx/.csv)",
     "stabuTitle": "Cahier des charges STABU",

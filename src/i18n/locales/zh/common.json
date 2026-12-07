@@ -1039,6 +1039,30 @@
         "rsuXml": "RSU 已使用 RSX/RAW XML 读取器读取。",
         "rsuLegacy": "这似乎是旧版非 XML 的 RSU 格式（RAW 2005 或更早）；其记录格式未公开。",
         "rsuExample": "请在 verification-files 中提供一个 RSU 样本以获得精确支持，或先将文件转换为 RSX XML。"
+      },
+      "plannerIfcImporter": {
+        "noteScheduled": "计划：{{start}} 至 {{finish}}。工作日：{{days}}。",
+        "noteDuration": "工作日：{{days}}。",
+        "milestoneOn": "里程碑：{{name}}（{{date}}）",
+        "milestone": "里程碑：{{name}}",
+        "noteMaterial": "工程量 = {{units}}（每天）× {{days}}（工作日）。",
+        "noteHours": "工时 = {{units}}（每天）× {{days}}（工作日）× {{hoursPerDay}}（每天小时数）。",
+        "noTasks": "此进度计划中未找到任务。",
+        "summary": "已读取进度计划。任务：{{tasks}}。章节：{{chapters}}，清单项：{{posts}}，已分配资源的行：{{lines}}。进度计划中没有工程量和材料价格，请自行填写。",
+        "notCarriedOver": "未导入：任务之间的关系、日历、限制条件、基线和进度完成情况。工期和日期写在每一行的备注中。",
+        "linesWithoutRate": "进度计划中没有费率的行：{{count}}。在您输入价格之前，其金额为 0。",
+        "materialWithRate": "进度计划中带费率的材料行：{{count}}。Open Planner Studio 按小时计算该费率，因此这里的单价为费率 × 每天小时数。请检查这些价格。",
+        "hasProgress": "此进度计划包含实际进度。这里的工时是整个任务的计划工时，而不是剩余工作量。",
+        "assignmentsSkipped": "已跳过的分配：{{count}}。它们位于摘要任务上，或位于没有工期的任务上。",
+        "unreadableDurations": "工期无法读取的任务：{{count}}。这些任务没有工时。",
+        "defaultHoursPerDay": "进度计划未说明一个工作日有多少小时；按每天 {{hours}} 小时计算。",
+        "defaultName": "进度计划",
+        "noPlanningOrEstimate": "此 IFC 文件既不包含进度计划，也不包含预算。建筑模型请在 3D 视图中打开。"
+      },
+      "plannerCsvImporter": {
+        "summary": "已从 CSV 读取进度计划。任务：{{tasks}}。章节：{{chapters}}，清单项：{{posts}}。来自 Open Planner Studio 的 CSV 不包含资源、工时或费率；如需这些信息，请直接打开进度计划文件（.ifc）。",
+        "noTasks": "此 CSV 中未找到任务。",
+        "unreadableDurations": "工期无法读取的任务：{{count}}。"
       }
     },
     "extensions": {

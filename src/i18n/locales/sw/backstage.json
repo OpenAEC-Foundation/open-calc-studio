@@ -53,7 +53,7 @@
     "fromFile": "Kutoka faili (.ifcx)",
     "fromFileDesc": "Fungua makadirio yaliyohifadhiwa awali.",
     "fromTemplate": "Kutoka faili ya IFC",
-    "fromTemplateDesc": "Ingiza makadirio kutoka faili ya IFC yenye IfcCostSchedule.",
+    "fromTemplateDesc": "Ingiza makadirio kutoka faili ya IFC yenye IfcCostSchedule, au ratiba kutoka Open Planner Studio.",
     "cufDesc": "Faili ya ukokotoaji ya CUF 4.003 (.cuf/.xml)",
     "excelCsvDesc": "Mpangilio huru wa safu wima — unganisha safu wima mwenyewe (.xlsx/.csv)",
     "stabuTitle": "Vigezo vya STABU",

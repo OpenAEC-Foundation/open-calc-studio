@@ -125,6 +125,7 @@
       "luecken_other": "{{count}} סעיפים מכילים שדות למילוי (Ausschreiber-/Bieterlücken); הם מופיעים כ-____ בהערות.",
       "luecken_two": "שני סעיפים מכילים שדות למילוי (Ausschreiber-/Bieterlücken); הם מופיעים כ-____ בהערות.",
       "luecken_many": "{{count}} סעיפים מכילים שדות למילוי (Ausschreiber-/Bieterlücken); הם מופיעים כ-____ בהערות."
-    }
+    },
+    "plannerTitle": "יובא מ-Open Planner Studio"
   }
 }

@@ -1065,6 +1065,30 @@
         "rsuXml": "RSU was read using the RSX/RAW XML reader.",
         "rsuLegacy": "This appears to be the older non-XML RSU format (RAW 2005 or earlier); its record format is not publicly specified.",
         "rsuExample": "Provide a sample RSU in verification-files for exact support, or convert the file to RSX XML first."
+      },
+      "plannerIfcImporter": {
+        "noteScheduled": "Planned: {{start}} to {{finish}}. Working days: {{days}}.",
+        "noteDuration": "Working days: {{days}}.",
+        "milestoneOn": "Milestone: {{name}} ({{date}})",
+        "milestone": "Milestone: {{name}}",
+        "noteMaterial": "Quantity = {{units}} (per day) × {{days}} (working days).",
+        "noteHours": "Hours = {{units}} (per day) × {{days}} (working days) × {{hoursPerDay}} (hours per day).",
+        "noTasks": "No tasks were found in this planning.",
+        "summary": "Planning read. Tasks: {{tasks}}. Chapters: {{chapters}}, items: {{posts}}, lines for assigned resources: {{lines}}. Quantities of the work and material prices are not in a planning; fill those in yourself.",
+        "notCarriedOver": "Not carried over: relations between tasks, calendars, constraints, baselines and progress. Duration and dates are in the note of each row.",
+        "linesWithoutRate": "Lines without a rate in the planning: {{count}}. Their amount is 0 until you enter a price.",
+        "materialWithRate": "Material lines with a rate in the planning: {{count}}. The planner counts that rate per hour, so the price per unit here is the rate × the hours per day. Check these prices.",
+        "hasProgress": "This planning has progress. The hours here are the planned hours of the whole task, not the remaining work.",
+        "assignmentsSkipped": "Assignments skipped: {{count}}. They are on a summary task or on a task without a duration.",
+        "unreadableDurations": "Tasks with a duration that could not be read: {{count}}. They have no hours.",
+        "defaultHoursPerDay": "The planning does not say how many hours a working day has; {{hours}} hours per day is assumed.",
+        "defaultName": "Planning",
+        "noPlanningOrEstimate": "This IFC file holds no planning and no cost schedule. A building model opens in the 3D view."
+      },
+      "plannerCsvImporter": {
+        "summary": "Planning read from CSV. Tasks: {{tasks}}. Chapters: {{chapters}}, items: {{posts}}. A CSV from the planner has no resources, hours or rates; open the planning file itself (.ifc) to get those.",
+        "noTasks": "No tasks were found in this CSV.",
+        "unreadableDurations": "Tasks with a duration that could not be read: {{count}}."
       }
     },
     "extensions": {

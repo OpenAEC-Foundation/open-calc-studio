@@ -121,9 +121,11 @@ export async function openDesktopFile(filePath: string, text?: string): Promise<
 const DESKTOP_OPEN_EXTS = [
   ...NATIVE_OPEN_EXTS, 'calc', 'mdb', 'xtb', 'xls', 'xlsx', 'csv', 'rsx', 'dnc', 'bc3', 'onlv', 'onlb',
   'x81', 'x82', 'x83', 'x84', 'x86', 'x87', 'xml', 'xpwe', 'xc4', 'cuf',
+  // Een planning uit Open Planner Studio of een kostenplan (#155).
+  'ifc',
 ];
 
-/** Kan openDesktopFile dit bestand openen? Een PDF of IFC bijvoorbeeld niet. */
+/** Kan openDesktopFile dit bestand openen? Een PDF bijvoorbeeld niet. */
 export function canOpenDesktopFile(filePath: string): boolean {
   const ext = filePath.split('.').pop()?.toLowerCase() || '';
   return DESKTOP_OPEN_EXTS.includes(ext)
@@ -143,6 +145,9 @@ export async function openDesktopFiles(filePaths: string[]): Promise<void> {
       await openDesktopFile(filePath);
     } catch (err) {
       if (isImportCancelled(err)) continue;
+      // Een gebouwmodel (.ifc zonder planning of kostenplan) slepen bleef altijd stil;
+      // dat houden we zo. Zelfde naam als IFC_WITHOUT_ESTIMATE in lib/importers.
+      if (err instanceof Error && err.name === 'IfcWithoutEstimate') continue;
       console.error('[Open] Failed to open:', filePath, err);
       await showError(uiText('files.openFailed', 'Cannot open file: {{error}}', { error: String(err) }));
     }
@@ -338,7 +343,7 @@ export function useFileOperations() {
   function openFileBrowser() {
     const input = document.createElement('input');
     input.type = 'file';
-    input.accept = '.ifcCalc,.ifcx,.ocs,.json,.calc,.mdb,.xls,.xlsx,.xtb,.rsx,.dnc,.bc3,.onlv,.onlb';
+    input.accept = '.ifcCalc,.ifcx,.ocs,.json,.calc,.mdb,.xls,.xlsx,.xtb,.rsx,.dnc,.bc3,.onlv,.onlb,.ifc';
     input.style.display = 'none';
     document.body.appendChild(input);
     input.addEventListener('cancel', () => input.remove(), { once: true });
@@ -357,6 +362,13 @@ export function useFileOperations() {
           const id = crypto.randomUUID();
           addDocument({ id, filePath: null, fileName: file.name.replace(/\.[^.]+$/, ''), isModified: false, items: importResult.items, schedule: importResult.schedule });
           if (importResult.companyInfo) setCompanyInfo(importResult.companyInfo);
+          showImportWarnings(importResult, file.name);
+          return;
+        }
+        // Een planning of kostenplan in IFC is tekst, maar geen native project (#155).
+        if (ext === 'ifc') {
+          const importResult = await (await import('@/lib/importers')).importBudget(await file.arrayBuffer(), file.name);
+          openImportResult(importResult, file.name.replace(/\.[^.]+$/, ''));
           showImportWarnings(importResult, file.name);
           return;
         }

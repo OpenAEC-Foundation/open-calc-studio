@@ -111,6 +111,7 @@
       "noPrices": "Този файл не съдържа цени — само текстове и количества (напр. Ausschreibungs-LV). Затова сумата остава 0,00.",
       "luecken_one": "{{count}} позиция съдържа полета за попълване (Ausschreiber-/Bieterlücken); в бележките са показани като ____.",
       "luecken_other": "{{count}} позиции съдържат полета за попълване (Ausschreiber-/Bieterlücken); в бележките са показани като ____."
-    }
+    },
+    "plannerTitle": "Прочетено от Open Planner Studio"
   }
 }

@@ -111,6 +111,7 @@
       "noPrices": "Tệp này không chứa giá — chỉ có văn bản và khối lượng (ví dụ một Ausschreibungs-LV). Do đó tổng vẫn là 0,00.",
       "luecken_one": "{{count}} hạng mục có chỗ trống cần điền (Ausschreiber-/Bieterlücken); chúng hiển thị là ____ trong ghi chú.",
       "luecken_other": "{{count}} hạng mục có chỗ trống cần điền (Ausschreiber-/Bieterlücken); chúng hiển thị là ____ trong ghi chú."
-    }
+    },
+    "plannerTitle": "Đã đọc từ Open Planner Studio"
   }
 }

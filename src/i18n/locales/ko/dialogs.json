@@ -111,6 +111,7 @@
       "noPrices": "이 파일에는 가격이 없습니다 — 문안과 수량만 있습니다(예: Ausschreibungs-LV). 따라서 합계는 0.00으로 유지됩니다.",
       "luecken_one": "항목 {{count}}건에 채워야 할 빈칸(Ausschreiber-/Bieterlücken)이 있습니다. 메모에 ____로 표시됩니다.",
       "luecken_other": "항목 {{count}}건에 채워야 할 빈칸(Ausschreiber-/Bieterlücken)이 있습니다. 메모에 ____로 표시됩니다."
-    }
+    },
+    "plannerTitle": "Open Planner Studio에서 가져옴"
   }
 }

@@ -125,6 +125,7 @@
       "luecken_other": "{{count}} позицій містять поля для заповнення (Ausschreiber-/Bieterlücken); у примітках вони показані як ____.",
       "luecken_few": "{{count}} позиції містять поля для заповнення (Ausschreiber-/Bieterlücken); у примітках вони показані як ____.",
       "luecken_many": "{{count}} позицій містять поля для заповнення (Ausschreiber-/Bieterlücken); у примітках вони показані як ____."
-    }
+    },
+    "plannerTitle": "Імпортовано з Open Planner Studio"
   }
 }

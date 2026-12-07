@@ -53,7 +53,7 @@
     "fromFile": "От файл (.ifcx)",
     "fromFileDesc": "Отваря по-рано записана сметка.",
     "fromTemplate": "От IFC файл",
-    "fromTemplateDesc": "Импорт на сметка от IFC файл с IfcCostSchedule.",
+    "fromTemplateDesc": "Импорт на сметка от IFC файл с IfcCostSchedule или на график от Open Planner Studio.",
     "cufDesc": "Калкулационен файл CUF 4.003 (.cuf/.xml)",
     "excelCsvDesc": "Свободна подредба на колоните — свържете колоните сами (.xlsx/.csv)",
     "stabuTitle": "Спецификация STABU",

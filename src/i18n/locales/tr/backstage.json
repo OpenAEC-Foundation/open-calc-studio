@@ -53,7 +53,7 @@
     "fromFile": "Dosyadan (.ifcx)",
     "fromFileDesc": "Daha önce kaydedilmiş bir keşfi açın.",
     "fromTemplate": "IFC dosyasından",
-    "fromTemplateDesc": "IfcCostSchedule içeren bir IFC dosyasından keşif aktarın.",
+    "fromTemplateDesc": "IfcCostSchedule içeren bir IFC dosyasından keşif veya Open Planner Studio'dan bir iş programı aktarın.",
     "cufDesc": "CUF hesap dosyası 4.003 (.cuf/.xml)",
     "excelCsvDesc": "Serbest sütun düzeni — sütunları kendiniz eşleştirin (.xlsx/.csv)",
     "stabuTitle": "STABU şartnamesi",

@@ -111,6 +111,7 @@
       "noPrices": "Ez a fájl nem tartalmaz árakat — csak szövegeket és mennyiségeket (pl. Ausschreibungs-LV). Az összeg ezért 0,00 marad.",
       "luecken_one": "{{count}} tétel kitöltendő hézagokat tartalmaz (Ausschreiber-/Bieterlücken); a jegyzetekben ____ jelöli őket.",
       "luecken_other": "{{count}} tétel kitöltendő hézagokat tartalmaz (Ausschreiber-/Bieterlücken); a jegyzetekben ____ jelöli őket."
-    }
+    },
+    "plannerTitle": "Beolvasva az Open Planner Studio alkalmazásból"
   }
 }

@@ -53,7 +53,7 @@
     "fromFile": "จากไฟล์ (.ifcx)",
     "fromFileDesc": "เปิดการประมาณราคาที่บันทึกไว้ก่อนหน้า",
     "fromTemplate": "จากไฟล์ IFC",
-    "fromTemplateDesc": "นำเข้าการประมาณราคาจากไฟล์ IFC ที่มี IfcCostSchedule",
+    "fromTemplateDesc": "นำเข้าการประมาณราคาจากไฟล์ IFC ที่มี IfcCostSchedule หรือแผนงานจาก Open Planner Studio",
     "cufDesc": "ไฟล์การคำนวณ CUF 4.003 (.cuf/.xml)",
     "excelCsvDesc": "จัดวางคอลัมน์ได้อิสระ — กำหนดการเชื่อมโยงคอลัมน์ด้วยตนเอง (.xlsx/.csv)",
     "stabuTitle": "ข้อกำหนด STABU",

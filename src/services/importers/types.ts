@@ -1,4 +1,18 @@
-import type { CostItem, CostSchedule, CompanyInfo } from '@/types/costModel';
+import type { CostItem, CostSchedule, CompanyInfo, ResourceType } from '@/types/costModel';
+
+/** Per middelsoort wat er uit een planning is gekomen (#155). */
+export interface PlannerSummaryRow {
+  resourceType: ResourceType;
+  lines: number;
+  /** Uren; null voor materiaal en vaste bedragen. */
+  hours: number | null;
+  amount: number;
+}
+
+/** Overzicht van een ingelezen Open Planner Studio-planning, voor het meldingenvenster (#155). */
+export interface PlannerImportSummary {
+  rows: PlannerSummaryRow[];
+}
 
 /**
  * Gestructureerde importmelding: een vaste code plus interpolatiewaarden, zodat
@@ -56,5 +70,7 @@ export interface ImportResult {
    */
   cellDiagnostics?: ImportCellDiagnostics;
   format?: string;
+  /** Alleen bij een planning uit Open Planner Studio: uren en bedragen per middelsoort. */
+  plannerSummary?: PlannerImportSummary;
   companyInfo?: Partial<CompanyInfo>;
 }

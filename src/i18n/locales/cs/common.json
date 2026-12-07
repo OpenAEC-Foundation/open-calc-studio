@@ -1043,6 +1043,30 @@
         "rsuXml": "RSU bylo načteno pomocí čtečky RSX/RAW XML.",
         "rsuLegacy": "Zdá se, že jde o starší formát RSU bez XML (RAW 2005 nebo starší); formát jeho záznamů není veřejně specifikován.",
         "rsuExample": "Pro přesnou podporu poskytněte ukázkový soubor RSU ve složce verification-files, nebo soubor nejprve převeďte do RSX XML."
+      },
+      "plannerIfcImporter": {
+        "noteScheduled": "Plánováno: {{start}} až {{finish}}. Pracovní dny: {{days}}.",
+        "noteDuration": "Pracovní dny: {{days}}.",
+        "milestoneOn": "Milník: {{name}} ({{date}})",
+        "milestone": "Milník: {{name}}",
+        "noteMaterial": "Množství = {{units}} (za den) × {{days}} (pracovní dny).",
+        "noteHours": "Hodiny = {{units}} (za den) × {{days}} (pracovní dny) × {{hoursPerDay}} (hodin za den).",
+        "noTasks": "V tomto harmonogramu nebyly nalezeny žádné úkoly.",
+        "summary": "Harmonogram načten. Úkoly: {{tasks}}. Kapitoly: {{chapters}}, položky: {{posts}}, řádky pro přiřazené zdroje: {{lines}}. Množství prací a ceny materiálu v harmonogramu nejsou; doplňte je sami.",
+        "notCarriedOver": "Nepřevzato: vazby mezi úkoly, kalendáře, omezení, směrné plány a postup prací. Doba trvání a data jsou v poznámce každého řádku.",
+        "linesWithoutRate": "Řádky bez sazby v harmonogramu: {{count}}. Jejich částka je 0, dokud nezadáte cenu.",
+        "materialWithRate": "Řádky materiálu se sazbou v harmonogramu: {{count}}. Plánovací program počítá tuto sazbu za hodinu, takže cena za jednotku je zde sazba × hodiny za den. Zkontrolujte tyto ceny.",
+        "hasProgress": "Tento harmonogram obsahuje postup prací. Hodiny zde jsou plánované hodiny celého úkolu, ne zbývající práce.",
+        "assignmentsSkipped": "Přeskočená přiřazení: {{count}}. Jsou u souhrnného úkolu nebo u úkolu bez doby trvání.",
+        "unreadableDurations": "Úkoly s dobou trvání, kterou nebylo možné přečíst: {{count}}. Nemají žádné hodiny.",
+        "defaultHoursPerDay": "Harmonogram neuvádí, kolik hodin má pracovní den; předpokládá se {{hours}} hodin za den.",
+        "defaultName": "Harmonogram",
+        "noPlanningOrEstimate": "Tento soubor IFC neobsahuje harmonogram ani rozpočet. Model budovy otevřete v 3D zobrazení."
+      },
+      "plannerCsvImporter": {
+        "summary": "Harmonogram načten z CSV. Úkoly: {{tasks}}. Kapitoly: {{chapters}}, položky: {{posts}}. CSV z plánovacího programu neobsahuje zdroje, hodiny ani sazby; pro jejich získání otevřete samotný soubor harmonogramu (.ifc).",
+        "noTasks": "V tomto CSV nebyly nalezeny žádné úkoly.",
+        "unreadableDurations": "Úkoly s dobou trvání, kterou nebylo možné přečíst: {{count}}."
       }
     },
     "extensions": {
