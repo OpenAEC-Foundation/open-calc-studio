@@ -478,6 +478,13 @@
     "tableBasis": "Số tiền theo hạng mục là giá trị công việc theo đơn giá dự toán, chưa gồm chi phí cộng thêm. Các số liệu dựa trên giá nhận thầu được quy đổi từ đó. Đây không phải là số tiền đã chi.",
     "noMatches": "Không có hạng mục nào cho lựa chọn này.",
     "termDetails": "Tên và kỳ",
+    "lock": "Khóa",
+    "unlock": "Mở khóa",
+    "lockHelp": "Đơn giá và khối lượng dự toán tại thời điểm này được giữ theo đợt này, kể cả khi dự toán thay đổi về sau.",
+    "lockedOn": "Đã khóa ngày {{date}}. Số liệu giữ nguyên như lúc đó.",
+    "lockEarlierConfirm": "Các đợt trước còn đang mở cũng sẽ bị khóa. Tiếp tục?",
+    "unlockLaterFirst": "Hãy mở khóa các đợt sau trước.",
+    "lockedTab": "đã khóa",
     "noPosts": "Dự toán này chưa có hạng mục nào."
   },
   "reportLogo": {

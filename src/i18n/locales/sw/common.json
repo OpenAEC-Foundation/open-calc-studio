@@ -478,6 +478,13 @@
     "tableBasis": "Kiasi cha fedha kwa kila kipengele ni thamani ya kazi kwa bei za makadirio, bila nyongeza. Takwimu zinazotegemea jumla ya mkataba zimekokotolewa kutoka humo. Si fedha zilizotumika.",
     "noMatches": "Hakuna vipengele kwa chaguo hili.",
     "termDetails": "Jina na kipindi",
+    "lock": "Funga",
+    "unlock": "Fungua",
+    "lockHelp": "Bei na kiasi kilichokadiriwa cha sasa hubaki na awamu hii, hata makadirio yakibadilika baadaye.",
+    "lockedOn": "Imefungwa tarehe {{date}}. Takwimu hubaki kama zilivyokuwa wakati huo.",
+    "lockEarlierConfirm": "Awamu zilizopita ambazo bado ziko wazi zitafungwa pia. Endelea?",
+    "unlockLaterFirst": "Fungua kwanza awamu zinazofuata.",
+    "lockedTab": "imefungwa",
     "noPosts": "Makadirio haya bado hayana vipengele."
   },
   "reportLogo": {

@@ -478,6 +478,13 @@
     "tableBasis": "Los importes por partida son el valor de la obra a precios de presupuesto, sin recargos. Las cifras basadas en el presupuesto de contrata se calculan a partir de ellos. No es lo que se ha gastado.",
     "noMatches": "No hay partidas para esta selección.",
     "termDetails": "Nombre y período",
+    "lock": "Bloquear",
+    "unlock": "Desbloquear",
+    "lockHelp": "Los precios y las cantidades presupuestadas de ahora se quedan con esta certificación, aunque el presupuesto cambie más adelante.",
+    "lockedOn": "Bloqueada el {{date}}. Las cifras se quedan como estaban entonces.",
+    "lockEarlierConfirm": "Las certificaciones anteriores que siguen abiertas también se bloquean. ¿Continuar?",
+    "unlockLaterFirst": "Desbloquee primero las certificaciones posteriores.",
+    "lockedTab": "bloqueada",
     "noPosts": "Este presupuesto aún no tiene partidas."
   },
   "reportLogo": {

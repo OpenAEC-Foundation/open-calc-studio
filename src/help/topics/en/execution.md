@@ -47,6 +47,6 @@ The list in the top left corner of the table chooses which items you see: **All 
 
 ## Change an earlier term
 
-Click the tab of an earlier term to correct it. A line above the table reminds you that a change there shifts the totals of later terms. **Go to latest term** takes you back.
+Click the tab of an earlier term to correct it. A line above the table reminds you that a change there shifts the totals of later terms. **Go to latest term** takes you back. A locked term cannot be changed: see [Lock a term in Execution](help:execution-lock).
 
 What the columns and totals mean is explained in [Reading the figures in Execution](help:execution-figures).

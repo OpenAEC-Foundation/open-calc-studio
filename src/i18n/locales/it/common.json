@@ -478,6 +478,13 @@
     "tableBasis": "Gli importi per voce sono il valore dei lavori ai prezzi di preventivo, senza maggiorazioni. Le cifre basate sull'importo contrattuale sono ricavate da questi. Non è quanto è stato speso.",
     "noMatches": "Nessuna voce per questa scelta.",
     "termDetails": "Nome e periodo",
+    "lock": "Blocca",
+    "unlock": "Sblocca",
+    "lockHelp": "I prezzi e le quantità preventivate di adesso restano con questo stato di avanzamento, anche se il preventivo cambia in seguito.",
+    "lockedOn": "Bloccato il {{date}}. Le cifre restano com'erano allora.",
+    "lockEarlierConfirm": "Anche gli stati precedenti ancora aperti vengono bloccati. Continuare?",
+    "unlockLaterFirst": "Sblocca prima gli stati successivi.",
+    "lockedTab": "bloccato",
     "noPosts": "Questo preventivo non ha ancora voci."
   },
   "reportLogo": {

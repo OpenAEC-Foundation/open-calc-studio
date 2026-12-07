@@ -478,6 +478,13 @@
     "tableBasis": "Belopp per post är värdet av arbetet till kalkylens priser, utan påslag. Siffrorna som bygger på entreprenadsumman är omräknade från dem. Det är inte vad som har lagts ut.",
     "noMatches": "Inga poster för det här valet.",
     "termDetails": "Namn och period",
+    "lock": "Lås",
+    "unlock": "Lås upp",
+    "lockHelp": "Dagens priser och kalkylerade mängder står kvar på den här delbetalningen, även om kalkylen ändras senare.",
+    "lockedOn": "Låst {{date}}. Siffrorna står kvar som de var då.",
+    "lockEarlierConfirm": "Tidigare delbetalningar som fortfarande är öppna låses också. Fortsätta?",
+    "unlockLaterFirst": "Lås upp de senare delbetalningarna först.",
+    "lockedTab": "låst",
     "noPosts": "Den här kalkylen har inga poster ännu."
   },
   "reportLogo": {

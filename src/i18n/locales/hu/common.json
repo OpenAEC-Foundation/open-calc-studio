@@ -478,6 +478,13 @@
     "tableBasis": "A tételenkénti összegek a munka értékét mutatják költségvetési árakon, felárak nélkül. A vállalási áron alapuló számok ezekből vannak átszámítva. Ez nem a tényleges költés.",
     "noMatches": "Ehhez a választáshoz nincs tétel.",
     "termDetails": "Név és időszak",
+    "lock": "Zárolás",
+    "unlock": "Feloldás",
+    "lockHelp": "A mostani árak és költségvetési mennyiségek ennél a részszámlánál megmaradnak, akkor is, ha a költségvetés később változik.",
+    "lockedOn": "Zárolva: {{date}}. A számok úgy maradnak, ahogy akkor voltak.",
+    "lockEarlierConfirm": "A még nyitott korábbi részszámlák is zárolva lesznek. Folytatja?",
+    "unlockLaterFirst": "Előbb oldja fel a későbbi részszámlákat.",
+    "lockedTab": "zárolva",
     "noPosts": "Ebben a költségvetésben még nincsenek tételek."
   },
   "reportLogo": {

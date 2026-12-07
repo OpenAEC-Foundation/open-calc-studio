@@ -737,6 +737,51 @@ export interface ExecutionTerm {
    * corrects an earlier term.
    */
   quantities: Record<string, number>;
+  /**
+   * Set while the term is locked (issue #142): what the estimate said at that
+   * moment. A locked term keeps its figures when the estimate changes later,
+   * and cannot be changed until it is unlocked.
+   */
+  locked?: ExecutionLock;
+}
+
+/** What a payment certificate counts with besides the statement of the work. */
+export interface PaymentTerms {
+  /** Contract sum excl. VAT: the agreed one, or the total of the estimate. */
+  contractSum: number;
+  /** Retention withheld from each payment certificate, in percent (0–100). */
+  retentionPercent: number;
+  /** Advance payment excl. VAT, recovered over the payment certificates; 0 = none. */
+  advancePayment: number;
+  /** VAT as a share of the amount excl. VAT, as in the estimate (0.21 for 21%); 0 = none. */
+  vatShare: number;
+  /** The VAT rate in percent, when the estimate has one rate; unset with two rates or none. */
+  vatPercent?: number;
+}
+
+/** The estimate as it stood when a term was locked: what its statement is drawn from. */
+export interface ExecutionLock extends PaymentTerms {
+  /** The day the term was locked, ISO YYYY-MM-DD. */
+  date: string;
+  /** The rows of the statement at that moment, chapters and posts in order. */
+  rows: ExecutionLockRow[];
+  /** Posts with a booked quantity that were no row at that moment (see `ExecutionStatement.missing`). */
+  missing: number;
+}
+
+export interface ExecutionLockRow {
+  kind: 'chapter' | 'post';
+  id: string;
+  depth: number;
+  code: string;
+  description: string;
+  /** The nearest chapter row above this one; unset at the top. */
+  under?: string;
+  /** Posts only: unit, budgeted quantity, direct costs per unit and budgeted amount. */
+  unit?: string;
+  quantity?: number;
+  price?: number;
+  amount?: number;
 }
 
 export interface ProjectInfo {

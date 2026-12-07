@@ -478,6 +478,13 @@
     "tableBasis": "Els imports per partida són el valor de l'obra a preus de pressupost, sense recàrrecs. Les xifres basades en el pressupost de contracta es calculen a partir d'aquests imports. No és el que s'ha gastat.",
     "noMatches": "No hi ha partides per a aquesta tria.",
     "termDetails": "Nom i període",
+    "lock": "Bloqueja",
+    "unlock": "Desbloqueja",
+    "lockHelp": "Els preus i les quantitats pressupostades d'ara es queden amb aquesta certificació, encara que el pressupost canviï més endavant.",
+    "lockedOn": "Bloquejada el {{date}}. Les xifres es queden com eren aleshores.",
+    "lockEarlierConfirm": "Les certificacions anteriors que encara estan obertes també es bloquegen. Voleu continuar?",
+    "unlockLaterFirst": "Desbloquegeu primer les certificacions posteriors.",
+    "lockedTab": "bloquejada",
     "noPosts": "Aquest pressupost encara no té partides."
   },
   "reportLogo": {

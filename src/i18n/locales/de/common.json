@@ -478,6 +478,13 @@
     "tableBasis": "Die Beträge je Position sind der Wert der Leistung zu Kalkulationspreisen, ohne Zuschläge. Die Zahlen auf Basis der Angebotssumme sind daraus umgerechnet. Es sind nicht die tatsächlichen Ausgaben.",
     "noMatches": "Keine Positionen für diese Auswahl.",
     "termDetails": "Name und Zeitraum",
+    "lock": "Festschreiben",
+    "unlock": "Wieder öffnen",
+    "lockHelp": "Die jetzigen Preise und kalkulierten Mengen bleiben bei diesem Abschlag stehen, auch wenn sich die Kalkulation später ändert.",
+    "lockedOn": "Festgeschrieben am {{date}}. Die Zahlen bleiben, wie sie damals waren.",
+    "lockEarlierConfirm": "Frühere Abschläge, die noch offen sind, werden ebenfalls festgeschrieben. Fortfahren?",
+    "unlockLaterFirst": "Öffnen Sie zuerst die späteren Abschläge wieder.",
+    "lockedTab": "festgeschrieben",
     "noPosts": "Diese Kalkulation hat noch keine Positionen."
   },
   "reportLogo": {

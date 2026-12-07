@@ -478,6 +478,13 @@
     "tableBasis": "Amaun bagi setiap item ialah nilai kerja pada harga anggaran, tanpa tambahan. Angka berdasarkan jumlah kontrak dikira daripadanya. Ini bukan jumlah yang telah dibelanjakan.",
     "noMatches": "Tiada item untuk pilihan ini.",
     "termDetails": "Nama dan tempoh",
+    "lock": "Kunci",
+    "unlock": "Buka kunci",
+    "lockHelp": "Harga dan kuantiti anggaran pada masa ini kekal dengan bayaran ini, walaupun anggaran berubah kemudian.",
+    "lockedOn": "Dikunci pada {{date}}. Angka-angka kekal seperti pada masa itu.",
+    "lockEarlierConfirm": "Bayaran terdahulu yang masih terbuka juga akan dikunci. Teruskan?",
+    "unlockLaterFirst": "Buka kunci bayaran-bayaran kemudian dahulu.",
+    "lockedTab": "dikunci",
     "noPosts": "Anggaran ini belum mempunyai item."
   },
   "reportLogo": {

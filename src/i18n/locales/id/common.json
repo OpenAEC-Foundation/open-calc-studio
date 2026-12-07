@@ -478,6 +478,13 @@
     "tableBasis": "Jumlah per item adalah nilai pekerjaan dengan harga estimasi, tanpa biaya tambahan. Angka yang berdasarkan nilai kontrak dihitung dari jumlah itu. Ini bukan uang yang sudah dikeluarkan.",
     "noMatches": "Tidak ada item untuk pilihan ini.",
     "termDetails": "Nama dan periode",
+    "lock": "Kunci",
+    "unlock": "Buka kunci",
+    "lockHelp": "Harga dan kuantitas estimasi saat ini tetap melekat pada termin ini, juga jika estimasi berubah nanti.",
+    "lockedOn": "Dikunci pada {{date}}. Angka-angkanya tetap seperti saat itu.",
+    "lockEarlierConfirm": "Termin sebelumnya yang masih terbuka juga akan dikunci. Lanjutkan?",
+    "unlockLaterFirst": "Buka dulu kunci termin-termin berikutnya.",
+    "lockedTab": "terkunci",
     "noPosts": "Estimasi ini belum memiliki item."
   },
   "reportLogo": {

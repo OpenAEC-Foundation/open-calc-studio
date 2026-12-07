@@ -478,6 +478,13 @@
     "tableBasis": "Beløp per post er verdien av arbeidet til kalkylens priser, uten påslag. Tallene basert på kontraktssummen er regnet om fra dem. Det er ikke det som er brukt.",
     "noMatches": "Ingen poster for dette valget.",
     "termDetails": "Navn og periode",
+    "lock": "Lås",
+    "unlock": "Lås opp",
+    "lockHelp": "Dagens priser og kalkulerte mengder blir stående på dette avdraget, også om kalkylen endres senere.",
+    "lockedOn": "Låst {{date}}. Tallene blir som de var da.",
+    "lockEarlierConfirm": "Tidligere avdrag som fortsatt er åpne, blir også låst. Fortsette?",
+    "unlockLaterFirst": "Lås opp de senere avdragene først.",
+    "lockedTab": "låst",
     "noPosts": "Denne kalkylen har ingen poster ennå."
   },
   "reportLogo": {

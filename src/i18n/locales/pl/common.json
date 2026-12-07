@@ -480,6 +480,13 @@
     "tableBasis": "Kwoty pozycji to wartość robót w cenach kosztorysowych, bez narzutów. Liczby oparte na cenie ofertowej są z nich przeliczone. To nie są poniesione wydatki.",
     "noMatches": "Brak pozycji dla tego wyboru.",
     "termDetails": "Nazwa i okres",
+    "lock": "Zablokuj",
+    "unlock": "Odblokuj",
+    "lockHelp": "Obecne ceny i ilości z kosztorysu zostają przy tym etapie, także gdy kosztorys później się zmieni.",
+    "lockedOn": "Zablokowano {{date}}. Liczby pozostają takie, jakie były wtedy.",
+    "lockEarlierConfirm": "Wcześniejsze etapy, które są jeszcze otwarte, też zostaną zablokowane. Kontynuować?",
+    "unlockLaterFirst": "Najpierw odblokuj późniejsze etapy.",
+    "lockedTab": "zablokowany",
     "noPosts": "Ten kosztorys nie ma jeszcze pozycji."
   },
   "reportLogo": {

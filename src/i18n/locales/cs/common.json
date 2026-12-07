@@ -480,6 +480,13 @@
     "tableBasis": "Částky u položek jsou hodnota prací v cenách rozpočtu, bez přirážek. Údaje vztažené k ceně díla jsou z nich přepočteny. Nejde o skutečně vynaložené náklady.",
     "noMatches": "Této volbě neodpovídají žádné položky.",
     "termDetails": "Název a období",
+    "lock": "Uzamknout",
+    "unlock": "Odemknout",
+    "lockHelp": "Současné ceny a rozpočtovaná množství zůstanou u této fakturace, i když se rozpočet později změní.",
+    "lockedOn": "Uzamčeno {{date}}. Čísla zůstávají taková, jaká byla tehdy.",
+    "lockEarlierConfirm": "Dřívější fakturace, které jsou ještě otevřené, se také uzamknou. Pokračovat?",
+    "unlockLaterFirst": "Nejprve odemkněte pozdější fakturace.",
+    "lockedTab": "uzamčeno",
     "noPosts": "Tento rozpočet zatím nemá žádné položky."
   },
   "reportLogo": {

@@ -478,6 +478,13 @@
     "tableBasis": "各项目的金额是按估算价格计算的工程价值，不含取费。基于合同总价的数字由此换算而来。这不是实际支出。",
     "noMatches": "没有符合此选择的项目。",
     "termDetails": "名称和期间",
+    "lock": "锁定",
+    "unlock": "解锁",
+    "lockHelp": "当前的价格和估算工程量会保留在本期，即使以后估算发生变化。",
+    "lockedOn": "已于 {{date}} 锁定。数字保持当时的状态。",
+    "lockEarlierConfirm": "仍未锁定的以前各期也会一并锁定。是否继续？",
+    "unlockLaterFirst": "请先解锁以后各期。",
+    "lockedTab": "已锁定",
     "noPosts": "此估算还没有项目。"
   },
   "reportLogo": {

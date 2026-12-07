@@ -542,6 +542,13 @@
     "tableBasis": "Amounts per item are the value of the work at estimate prices, without markups. The figures based on the contract sum are converted from them. It is not what was spent.",
     "noMatches": "No items for this choice.",
     "termDetails": "Name and period",
+    "lock": "Lock",
+    "unlock": "Unlock",
+    "lockHelp": "The prices and estimated quantities of this moment stay with this term, also when the estimate changes later.",
+    "lockedOn": "Locked on {{date}}. The figures stay as they were then.",
+    "lockEarlierConfirm": "Earlier terms that are still open are locked too. Continue?",
+    "unlockLaterFirst": "Unlock the later terms first.",
+    "lockedTab": "locked",
     "noPosts": "This estimate has no items yet."
   },
   "reportLogo": {

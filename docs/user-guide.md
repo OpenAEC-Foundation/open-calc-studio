@@ -28,6 +28,7 @@ To install the app, pick the installer for your computer under [Downloads](../RE
   - [Spreadsheets and Excel links](#spreadsheets-and-excel-links)
   - [Execution: record the work per term](#execution-record-the-work-per-term)
   - [Reading the figures in Execution](#reading-the-figures-in-execution)
+  - [Lock a term in Execution](#lock-a-term-in-execution)
 - Files and exchange
   - [Save, open and recover](#save-open-and-recover)
   - [Importing files](#importing-files)
@@ -561,7 +562,7 @@ The list in the top left corner of the table chooses which items you see: **All 
 
 ### Change an earlier term
 
-Click the tab of an earlier term to correct it. A line above the table reminds you that a change there shifts the totals of later terms. **Go to latest term** takes you back.
+Click the tab of an earlier term to correct it. A line above the table reminds you that a change there shifts the totals of later terms. **Go to latest term** takes you back. A locked term cannot be changed: see [Lock a term in Execution](#lock-a-term-in-execution).
 
 What the columns and totals mean is explained in [Reading the figures in Execution](#reading-the-figures-in-execution).
 
@@ -601,6 +602,30 @@ Click **All terms**, the first tab, to see every term in one table: the estimate
 ### Items that left the estimate
 
 When an item with recorded quantities is deleted from the estimate, or is not part of the chosen variant, a line above the table says how many such items there are. They no longer count in the amounts.
+
+## Lock a term in Execution
+
+Lock a term once its figures have gone to the client, for example with the invoice. A locked term keeps the estimated quantities and prices of that day, so its figures and its report stay the same when the estimate changes later.
+
+### Lock a term
+
+1. Open **Execution** and click the tab of the term.
+2. Click the tab again to open the panel below it.
+3. Click **Lock**.
+
+Earlier terms that are still open are locked too; the program asks first. The tab of a locked term shows a padlock, and a line above the table says since when it is locked.
+
+### What a locked term does
+
+- Its fields, name and period can no longer be changed, and it cannot be deleted.
+- The table and the report **Progress** show the items, estimated quantities, prices and contract sum of the day it was locked. An item that was deleted from the estimate afterwards is still there.
+- A term after it that is still open follows the estimate of today, also in what it shows for the earlier terms. After a price change the two can therefore differ.
+
+### Open a locked term again
+
+Open the panel of the term and click **Unlock**. The term then follows the estimate of today again; the figures of the day it was locked are gone. Only the latest locked term can be opened: with a later term locked, unlock that one first. `Ctrl+Z` undoes locking and unlocking.
+
+How to fill in a term is explained in [Execution: record the work per term](#execution-record-the-work-per-term).
 
 ## Save, open and recover
 

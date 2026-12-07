@@ -480,6 +480,13 @@
     "tableBasis": "Sumy pri položkách sú hodnota prác v cenách rozpočtu, bez prirážok. Údaje vztiahnuté na cenu diela sú z nich prepočítané. Nejde o skutočne vynaložené náklady.",
     "noMatches": "Tejto voľbe nezodpovedajú žiadne položky.",
     "termDetails": "Názov a obdobie",
+    "lock": "Uzamknúť",
+    "unlock": "Odomknúť",
+    "lockHelp": "Súčasné ceny a rozpočtované množstvá zostanú pri tejto fakturácii, aj keď sa rozpočet neskôr zmení.",
+    "lockedOn": "Uzamknuté {{date}}. Čísla zostávajú také, aké boli vtedy.",
+    "lockEarlierConfirm": "Skoršie fakturácie, ktoré sú ešte otvorené, sa uzamknú tiež. Pokračovať?",
+    "unlockLaterFirst": "Najprv odomknite neskoršie fakturácie.",
+    "lockedTab": "uzamknuté",
     "noPosts": "Tento rozpočet zatiaľ nemá žiadne položky."
   },
   "reportLogo": {

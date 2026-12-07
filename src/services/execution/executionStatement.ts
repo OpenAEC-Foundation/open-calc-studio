@@ -5,8 +5,11 @@
  * The quantities live in `schedule.execution`, apart from the items, so the
  * estimate itself never changes. This file reads that data tolerantly, changes
  * it (always a new object) and builds the statement the screen shows.
+ *
+ * A locked term (issue #142) carries the estimate as it stood when it was
+ * locked; its statement is drawn from that copy, and it refuses changes.
  */
-import type { CostItem, ExecutionData, ExecutionTerm } from '@/types/costModel';
+import type { CostItem, ExecutionData, ExecutionLock, ExecutionLockRow, ExecutionTerm, PaymentTerms } from '@/types/costModel';
 import { localIsoDate, parseLocalIsoDate } from '@/utils/localDate';
 
 const NONE: ExecutionData = { terms: [] };
@@ -49,6 +52,33 @@ export function nextPeriod(data: ExecutionData, today: string): { periodStart?: 
   return periodStart && periodStart > today ? { periodStart } : { periodStart, periodEnd: today };
 }
 
+/** The copy of the estimate a locked term carries; anything unreadable reads as "not locked". */
+function readLock(raw: unknown): ExecutionLock | undefined {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const r = raw as Record<string, unknown>;
+  if (!isIsoDate(r.date) || !Array.isArray(r.rows)) return undefined;
+  const number = (value: unknown) => (typeof value === 'number' && Number.isFinite(value) ? value : 0);
+  const string = (value: unknown) => (typeof value === 'string' ? value : '');
+  const rows: ExecutionLockRow[] = [];
+  const seen = new Set<string>();
+  for (const entry of r.rows) {
+    if (!entry || typeof entry !== 'object') continue;
+    const e = entry as Record<string, unknown>;
+    if (typeof e.id !== 'string' || !e.id || seen.has(e.id) || (e.kind !== 'chapter' && e.kind !== 'post')) continue;
+    seen.add(e.id);
+    const row: ExecutionLockRow = { kind: e.kind, id: e.id, depth: number(e.depth), code: string(e.code), description: string(e.description) };
+    if (typeof e.under === 'string' && e.under) row.under = e.under;
+    if (e.kind === 'post') Object.assign(row, { unit: string(e.unit), quantity: number(e.quantity), price: number(e.price), amount: number(e.amount) });
+    rows.push(row);
+  }
+  const lock: ExecutionLock = {
+    date: r.date, contractSum: number(r.contractSum), retentionPercent: Math.min(100, Math.max(0, number(r.retentionPercent))),
+    advancePayment: Math.max(0, number(r.advancePayment)), vatShare: Math.max(0, number(r.vatShare)), rows, missing: number(r.missing),
+  };
+  if (typeof r.vatPercent === 'number' && Number.isFinite(r.vatPercent) && r.vatPercent > 0) lock.vatPercent = r.vatPercent;
+  return lock;
+}
+
 function readTerm(raw: unknown, seen: Set<string>): ExecutionTerm | null {
   if (!raw || typeof raw !== 'object') return null;
   const r = raw as Record<string, unknown>;
@@ -64,6 +94,8 @@ function readTerm(raw: unknown, seen: Set<string>): ExecutionTerm | null {
   if (typeof r.number === 'number' && Number.isInteger(r.number) && r.number > 0) term.number = r.number;
   if (isIsoDate(r.periodStart)) term.periodStart = r.periodStart;
   if (isIsoDate(r.periodEnd)) term.periodEnd = r.periodEnd;
+  const locked = readLock(r.locked);
+  if (locked) term.locked = locked;
   return term;
 }
 
@@ -93,11 +125,11 @@ export function addTerm(data: ExecutionData, id: string, period: { periodStart?:
   return { terms: [...data.terms, term] };
 }
 
-/** Changes the description or the period of a term; an empty date clears it. */
+/** Changes the description or the period of a term; an empty date clears it. A locked term stays as it is. */
 export function updateTerm(data: ExecutionData, termId: string, patch: { description?: string; periodStart?: string; periodEnd?: string }): ExecutionData {
   return {
     terms: data.terms.map(term => {
-      if (term.id !== termId) return term;
+      if (term.id !== termId || term.locked) return term;
       const next: ExecutionTerm = { ...term };
       if (patch.description !== undefined) next.description = patch.description;
       for (const key of ['periodStart', 'periodEnd'] as const) {
@@ -111,18 +143,18 @@ export function updateTerm(data: ExecutionData, termId: string, patch: { descrip
   };
 }
 
-/** Removes a term with its quantities; the other terms keep their number. */
+/** Removes a term with its quantities; the other terms keep their number. A locked term stays. */
 export function removeTerm(data: ExecutionData, termId: string): ExecutionData {
-  if (!data.terms.some(term => term.id === termId)) return data;
+  if (!data.terms.some(term => term.id === termId && !term.locked)) return data;
   const numbers = termNumbers(data);
   return { terms: data.terms.map((term, index) => ({ ...term, number: numbers[index] })).filter(term => term.id !== termId) };
 }
 
-/** Sets what posts got executed in one term, by item id; zero removes an entry. */
+/** Sets what posts got executed in one term, by item id; zero removes an entry. A locked term stays as it is. */
 export function setTermQuantities(data: ExecutionData, termId: string, entries: Record<string, number>): ExecutionData {
   return {
     terms: data.terms.map(term => {
-      if (term.id !== termId) return term;
+      if (term.id !== termId || term.locked) return term;
       const quantities = { ...term.quantities };
       for (const [itemId, quantity] of Object.entries(entries)) {
         if (Number.isFinite(quantity) && quantity !== 0) quantities[itemId] = quantity;
@@ -187,6 +219,49 @@ export interface ExecutionStatement {
 
 const isPost = (item: CostItem) => item.rowType === 'begrotingspost' || item.rowType === 'bewakingspost';
 
+function add(target: ExecutionAmounts, source: ExecutionAmounts) {
+  target.budgetAmount += source.budgetAmount;
+  target.previousAmount += source.previousAmount;
+  target.termAmount += source.termAmount;
+  target.toDateAmount += source.toDateAmount;
+}
+
+const booked = (terms: readonly ExecutionTerm[], itemId: string) => terms.reduce((sum, term) => sum + (term.quantities[itemId] ?? 0), 0);
+
+/** The statement of a locked term: the rows and prices of its copy, with the quantities booked in the terms. */
+function lockedStatement(lock: ExecutionLock, earlier: readonly ExecutionTerm[], current: ExecutionTerm): ExecutionStatement {
+  const totals: ExecutionAmounts = { budgetAmount: 0, previousAmount: 0, termAmount: 0, toDateAmount: 0 };
+  const chapters = new Map<string, ExecutionChapterRow>();
+  const above = new Map(lock.rows.map(row => [row.id, row.under]));
+  const rows: ExecutionRow[] = [];
+  for (const stored of lock.rows) {
+    const { id, depth, code, description } = stored;
+    if (stored.kind === 'chapter') {
+      const chapter: ExecutionChapterRow = { kind: 'chapter', id, depth, code, description, budgetAmount: 0, previousAmount: 0, termAmount: 0, toDateAmount: 0 };
+      chapters.set(id, chapter);
+      rows.push(chapter);
+      continue;
+    }
+    const unitPrice = stored.price ?? 0;
+    const previous = booked(earlier, id);
+    const term = current.quantities[id] ?? 0;
+    const row: ExecutionPostRow = {
+      kind: 'post', id, depth, code, description, unit: stored.unit ?? '', budgetQuantity: stored.quantity ?? 0, unitPrice,
+      previous, term, toDate: previous + term,
+      budgetAmount: stored.amount ?? 0, previousAmount: previous * unitPrice, termAmount: term * unitPrice, toDateAmount: (previous + term) * unitPrice,
+    };
+    rows.push(row);
+    add(totals, row);
+    const seen = new Set<string>();
+    for (let chapterId = stored.under; chapterId && !seen.has(chapterId); chapterId = above.get(chapterId)) {
+      seen.add(chapterId);
+      const chapter = chapters.get(chapterId);
+      if (chapter) add(chapter, row);
+    }
+  }
+  return { rows, totals, missing: lock.missing };
+}
+
 /**
  * The statement for one term. `items` are the rows of the chosen variant in
  * document order, with their totals (see `variantCalculatedItems`).
@@ -199,11 +274,16 @@ const isPost = (item: CostItem) => item.rowType === 'begrotingspost' || item.row
  *
  * With an unknown `termId` nothing is executed in "this term" and every term
  * counts as previous.
+ *
+ * A locked term does not look at `items`: its statement is the one of the day
+ * it was locked. A term after it follows the estimate of today, also in what
+ * it shows for the earlier terms.
  */
 export function buildExecutionStatement(items: readonly CostItem[], data: ExecutionData, termId: string | null): ExecutionStatement {
   const termIndex = data.terms.findIndex(term => term.id === termId);
   const earlier = termIndex < 0 ? data.terms : data.terms.slice(0, termIndex);
   const current = termIndex < 0 ? null : data.terms[termIndex];
+  if (current?.locked) return lockedStatement(current.locked, earlier, current);
 
   const byId = new Map(items.map(item => [item.id, item]));
   const totals: ExecutionAmounts = { budgetAmount: 0, previousAmount: 0, termAmount: 0, toDateAmount: 0 };
@@ -211,12 +291,6 @@ export function buildExecutionStatement(items: readonly CostItem[], data: Execut
   /** Chapters with something to measure under them. */
   const used = new Set<string>();
   const rows: ExecutionRow[] = [];
-  const add = (target: ExecutionAmounts, source: ExecutionAmounts) => {
-    target.budgetAmount += source.budgetAmount;
-    target.previousAmount += source.previousAmount;
-    target.termAmount += source.termAmount;
-    target.toDateAmount += source.toDateAmount;
-  };
 
   for (const item of items) {
     if (item.rowType === 'chapter') {
@@ -249,7 +323,7 @@ export function buildExecutionStatement(items: readonly CostItem[], data: Execut
     const budgetQuantity = item.quantity || (total !== 0 ? 1 : 0);
     // Without a budget at all there is nothing to take a share of; then the price per unit counts.
     const unitPrice = budgetQuantity !== 0 ? total / budgetQuantity : (item.unitPrice ?? 0);
-    const previous = earlier.reduce((sum, term) => sum + (term.quantities[item.id] ?? 0), 0);
+    const previous = booked(earlier, item.id);
     const term = current?.quantities[item.id] ?? 0;
     const toDate = previous + term;
     const row: ExecutionPostRow = {
@@ -263,16 +337,86 @@ export function buildExecutionStatement(items: readonly CostItem[], data: Execut
   }
 
   const shown = new Set(rows.map(row => row.id));
-  const booked = new Map<string, number>();
+  const adrift = new Map<string, number>();
   for (const term of current ? [...earlier, current] : earlier) {
     for (const [itemId, quantity] of Object.entries(term.quantities)) {
-      if (!shown.has(itemId) || chapterRows.has(itemId)) booked.set(itemId, (booked.get(itemId) ?? 0) + quantity);
+      if (!shown.has(itemId) || chapterRows.has(itemId)) adrift.set(itemId, (adrift.get(itemId) ?? 0) + quantity);
     }
   }
-  const missing = [...booked.values()].filter(quantity => Math.abs(quantity) > 1e-9).length;
+  const missing = [...adrift.values()].filter(quantity => Math.abs(quantity) > 1e-9).length;
 
   // A chapter with nothing to measure under it (only text, or empty) adds nothing here.
   return { rows: rows.filter(row => row.kind === 'post' || used.has(row.id)), totals, missing };
+}
+
+/**
+ * Locks a term: it gets a copy of the rows, budgeted quantities and prices of
+ * the estimate of this moment, and of what a payment certificate counts with
+ * (contract sum, retention, advance, VAT). Earlier terms that are still open
+ * are locked with it, each with its own statement, so nothing before a locked
+ * term can shift. `items` as for `buildExecutionStatement`.
+ */
+export function lockTerm(data: ExecutionData, termId: string, items: readonly CostItem[], terms: PaymentTerms, date: string): ExecutionData {
+  const index = data.terms.findIndex(term => term.id === termId);
+  if (index < 0 || !isIsoDate(date)) return data;
+  const byId = new Map(items.map(item => [item.id, item]));
+  const copy = (term: ExecutionTerm): ExecutionLock => {
+    const statement = buildExecutionStatement(items, data, term.id);
+    const chapters = new Set(statement.rows.filter(row => row.kind === 'chapter').map(row => row.id));
+    const under = (id: string): string | undefined => {
+      const seen = new Set<string>();
+      for (let parentId = byId.get(id)?.parentId; parentId && !seen.has(parentId); parentId = byId.get(parentId)?.parentId) {
+        if (chapters.has(parentId)) return parentId;
+        seen.add(parentId);
+      }
+      return undefined;
+    };
+    const rows = statement.rows.map((row): ExecutionLockRow => {
+      const stored: ExecutionLockRow = { kind: row.kind, id: row.id, depth: row.depth, code: row.code, description: row.description };
+      const chapterId = under(row.id);
+      if (chapterId) stored.under = chapterId;
+      if (row.kind === 'post') Object.assign(stored, { unit: row.unit, quantity: row.budgetQuantity, price: row.unitPrice, amount: row.budgetAmount });
+      return stored;
+    });
+    const lock: ExecutionLock = {
+      date, contractSum: terms.contractSum, retentionPercent: terms.retentionPercent, advancePayment: terms.advancePayment, vatShare: terms.vatShare,
+      rows, missing: statement.missing,
+    };
+    if (terms.vatPercent !== undefined) lock.vatPercent = terms.vatPercent;
+    return lock;
+  };
+  return { terms: data.terms.map((term, at) => (at > index || term.locked ? term : { ...term, locked: copy(term) })) };
+}
+
+/** Terms before this one that are still open: locking this term locks them too. */
+export function openBefore(data: ExecutionData, termId: string): number {
+  const index = data.terms.findIndex(term => term.id === termId);
+  return data.terms.slice(0, Math.max(index, 0)).filter(term => !term.locked).length;
+}
+
+/** A locked term can be opened again when no later term is locked: that one was drawn up on top of it. */
+export function canUnlock(data: ExecutionData, termId: string): boolean {
+  const index = data.terms.findIndex(term => term.id === termId);
+  return index >= 0 && !!data.terms[index].locked && !data.terms.slice(index + 1).some(term => term.locked);
+}
+
+/** Opens a locked term again: its copy of the estimate goes, so it follows the estimate of today. */
+export function unlockTerm(data: ExecutionData, termId: string): ExecutionData {
+  if (!canUnlock(data, termId)) return data;
+  return { terms: data.terms.map(term => { if (term.id !== termId) return term; const { locked: _locked, ...open } = term; return open; }) };
+}
+
+/** The contract sum a term counts with: the one of the day it was locked, or today's. */
+export function termContractSum(data: ExecutionData, termId: string | null, today: number): number {
+  return data.terms.find(term => term.id === termId)?.locked?.contractSum ?? today;
+}
+
+/** What the payment certificate of a term counts with: as on the day it was locked, or as today. */
+export function termPaymentTerms(data: ExecutionData, termId: string | null, today: PaymentTerms): PaymentTerms {
+  const lock = data.terms.find(term => term.id === termId)?.locked;
+  if (!lock) return today;
+  const { contractSum, retentionPercent, advancePayment, vatShare, vatPercent } = lock;
+  return { contractSum, retentionPercent, advancePayment, vatShare, ...(vatPercent !== undefined ? { vatPercent } : {}) };
 }
 
 /** The posts below a chapter row, at any depth, in the order of the statement. */

@@ -478,6 +478,13 @@
     "tableBasis": "Kalem tutarları, işin keşif fiyatlarıyla değeridir; yüzdeli giderler dahil değildir. Sözleşme bedeline dayalı rakamlar bunlardan hesaplanır. Harcanan tutar değildir.",
     "noMatches": "Bu seçime uyan kalem yok.",
     "termDetails": "Ad ve dönem",
+    "lock": "Kilitle",
+    "unlock": "Kilidi aç",
+    "lockHelp": "Şu anki fiyatlar ve keşif miktarları, keşif sonradan değişse bile bu hakedişte kalır.",
+    "lockedOn": "{{date}} tarihinde kilitlendi. Rakamlar o günkü haliyle kalır.",
+    "lockEarlierConfirm": "Hâlâ açık olan önceki hakedişler de kilitlenir. Devam edilsin mi?",
+    "unlockLaterFirst": "Önce sonraki hakedişlerin kilidini açın.",
+    "lockedTab": "kilitli",
     "noPosts": "Bu keşifte henüz kalem yok."
   },
   "reportLogo": {

@@ -92,6 +92,10 @@
 .exec-popover-field > span { font-size: var(--oa-size-label); color: var(--oa-text-secondary); white-space: nowrap; }
 .exec-popover-field > input { min-width: 0; }
 .exec-popover-actions { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; }
+.exec-popover-group { display: inline-flex; gap: 4px; }
+/* The padlock of a locked term sits before its name and does not turn with the chevron. */
+.exec-tab-name { display: inline-flex; align-items: center; gap: 5px; }
+.exec-tab-name > svg { flex-shrink: 0; color: var(--oa-text-secondary); }
 .oa-button.exec-delete { color: var(--oa-error); }
 
 .exec-table-wrap {

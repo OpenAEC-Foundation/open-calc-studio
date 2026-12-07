@@ -478,6 +478,13 @@
     "tableBasis": "Iznosi po stavci vrijednost su radova po cijenama iz troškovnika, bez dodataka. Brojke na temelju ugovorene cijene preračunate su iz njih. To nije ono što je potrošeno.",
     "noMatches": "Nema stavki za ovaj odabir.",
     "termDetails": "Naziv i razdoblje",
+    "lock": "Zaključaj",
+    "unlock": "Otključaj",
+    "lockHelp": "Sadašnje cijene i količine iz troškovnika ostaju uz ovu situaciju, čak i ako se troškovnik kasnije promijeni.",
+    "lockedOn": "Zaključano {{date}}. Brojke ostaju kakve su tada bile.",
+    "lockEarlierConfirm": "Ranije situacije koje su još otvorene također će se zaključati. Nastaviti?",
+    "unlockLaterFirst": "Najprije otključajte kasnije situacije.",
+    "lockedTab": "zaključano",
     "noPosts": "Ovaj troškovnik još nema stavke."
   },
   "reportLogo": {

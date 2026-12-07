@@ -478,6 +478,13 @@
     "tableBasis": "Nimikkeiden summat ovat työn arvo kustannusarvion hinnoin, ilman lisiä. Urakkasummaan perustuvat luvut on laskettu niistä. Summa ei kerro, paljonko on käytetty.",
     "noMatches": "Tällä valinnalla ei löydy nimikkeitä.",
     "termDetails": "Nimi ja jakso",
+    "lock": "Lukitse",
+    "unlock": "Avaa lukitus",
+    "lockHelp": "Nykyiset hinnat ja arvioidut määrät jäävät tähän maksuerään, vaikka kustannusarvio muuttuisi myöhemmin.",
+    "lockedOn": "Lukittu {{date}}. Luvut pysyvät sellaisina kuin ne silloin olivat.",
+    "lockEarlierConfirm": "Myös aiemmat maksuerät, jotka ovat vielä auki, lukitaan. Jatketaanko?",
+    "unlockLaterFirst": "Avaa ensin myöhempien maksuerien lukitus.",
+    "lockedTab": "lukittu",
     "noPosts": "Tässä kustannusarviossa ei ole vielä nimikkeitä."
   },
   "reportLogo": {

@@ -478,6 +478,13 @@
     "tableBasis": "Os valores por artigo são o valor dos trabalhos a preços de orçamento, sem majorações. Os números com base no valor da empreitada são calculados a partir deles. Não é o que foi gasto.",
     "noMatches": "Não há artigos para esta escolha.",
     "termDetails": "Nome e período",
+    "lock": "Bloquear",
+    "unlock": "Desbloquear",
+    "lockHelp": "Os preços e as quantidades orçamentadas de agora ficam com este auto, mesmo que o orçamento mude mais tarde.",
+    "lockedOn": "Bloqueado em {{date}}. Os valores ficam como estavam nessa altura.",
+    "lockEarlierConfirm": "Os autos anteriores que ainda estão abertos também são bloqueados. Continuar?",
+    "unlockLaterFirst": "Desbloqueie primeiro os autos posteriores.",
+    "lockedTab": "bloqueado",
     "noPosts": "Este orçamento ainda não tem artigos."
   },
   "reportLogo": {

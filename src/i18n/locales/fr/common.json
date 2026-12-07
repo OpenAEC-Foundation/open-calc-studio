@@ -478,6 +478,13 @@
     "tableBasis": "Les montants par poste sont la valeur des travaux aux prix de l'estimation, hors majorations. Les chiffres basés sur le montant du marché en sont déduits. Ce n'est pas ce qui a été dépensé.",
     "noMatches": "Aucun poste pour ce choix.",
     "termDetails": "Nom et période",
+    "lock": "Verrouiller",
+    "unlock": "Déverrouiller",
+    "lockHelp": "Les prix et les quantités estimées du moment restent attachés à cette situation, même si l'estimation change plus tard.",
+    "lockedOn": "Verrouillée le {{date}}. Les chiffres restent tels qu'ils étaient alors.",
+    "lockEarlierConfirm": "Les situations antérieures encore ouvertes sont verrouillées aussi. Continuer ?",
+    "unlockLaterFirst": "Déverrouillez d'abord les situations suivantes.",
+    "lockedTab": "verrouillée",
     "noPosts": "Cette estimation n'a pas encore de postes."
   },
   "reportLogo": {

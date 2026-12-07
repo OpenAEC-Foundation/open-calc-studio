@@ -512,6 +512,13 @@
     "tableBasis": "Bedragen per post zijn de waarde van het werk tegen begrotingsprijzen, zonder opslagen. De cijfers op basis van de aanneemsom zijn daaruit omgerekend. Het is niet wat er is uitgegeven.",
     "noMatches": "Geen posten bij deze keuze.",
     "termDetails": "Naam en periode",
+    "lock": "Vastzetten",
+    "unlock": "Openzetten",
+    "lockHelp": "De prijzen en begrote hoeveelheden van nu blijven bij deze termijn staan, ook als de begroting later verandert.",
+    "lockedOn": "Vastgezet op {{date}}. De cijfers blijven zoals ze toen waren.",
+    "lockEarlierConfirm": "Eerdere termijnen die nog open staan worden ook vastgezet. Doorgaan?",
+    "unlockLaterFirst": "Zet eerst de latere termijnen open.",
+    "lockedTab": "vastgezet",
     "noPosts": "Deze begroting heeft nog geen posten."
   },
   "reportLogo": {

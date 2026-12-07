@@ -47,6 +47,6 @@ Met de lijst linksboven in de tabel kies je welke posten je ziet: **Alle posten*
 
 ## Een eerdere termijn wijzigen
 
-Klik op het tabblad van een eerdere termijn om die te verbeteren. Boven de tabel staat dan dat een wijziging daar doorschuift in de totalen van de latere termijnen. Met **Naar laatste termijn** ga je terug.
+Klik op het tabblad van een eerdere termijn om die te verbeteren. Boven de tabel staat dan dat een wijziging daar doorschuift in de totalen van de latere termijnen. Met **Naar laatste termijn** ga je terug. Een vastgezette termijn kun je niet wijzigen: zie [Een termijn vastzetten in Uitvoering](help:execution-lock).
 
 Wat de kolommen en totalen betekenen, lees je in [De cijfers in Uitvoering lezen](help:execution-figures).
