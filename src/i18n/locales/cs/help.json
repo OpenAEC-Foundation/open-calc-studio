@@ -1,0 +1,28 @@
+{
+  "menu": "Nápověda",
+  "title": "Nápověda",
+  "searchPlaceholder": "Hledat v nápovědě a tlačítkách…",
+  "searchLabel": "Hledat v nápovědě",
+  "contents": "Obsah",
+  "loading": "Načítání nápovědy…",
+  "englishOnly": "Tato stránka zatím není k dispozici ve vašem jazyce, proto se zobrazuje v angličtině.",
+  "showButton": "Ukázat, kde je toto tlačítko",
+  "showButtonTitle": "Zavře nápovědu a ukáže na tlačítko v aplikaci",
+  "helpOnThis": "Nápověda k této obrazovce (F1)",
+  "sections": {
+    "start": "Začínáme",
+    "estimate": "Rozpočtování",
+    "files": "Soubory a výměna",
+    "reports": "Sestavy",
+    "models": "Výkresy a modely",
+    "review": "Kontrola a asistent",
+    "workspace": "Pracovní prostor a nastavení",
+    "reference": "Referenční informace"
+  },
+  "results": {
+    "commands": "Tlačítka",
+    "topics": "Témata nápovědy",
+    "none": "Pro „{{query}}“ nebylo nic nalezeno.",
+    "noneHint": "Zkuste jiné slovo nebo vyberte téma z obsahu."
+  }
+}

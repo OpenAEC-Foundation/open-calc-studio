@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useAppStore } from "../../state/appStore";
 import { formatCurrency, formatNumber } from "../../utils/formatting";
 import { useMoney } from "@/hooks/useMoney";
-import { getGrandTotal } from "../../services/calculation/calculator";
+import { estimateTotals } from '@/services/grid/estimateTotals';
 import { getColumnsForView } from "../grid/gridConstants";
 import { summarizeCellSelection, needsResourceTotals } from "../../services/grid/cellValue";
 import { computeResourceTotals } from "../../services/grid/resourceTotals";
@@ -200,7 +200,8 @@ export default function StatusBar() {
   const money = useMoney();
   const { items, activeRow, activeCol, schedule, setActiveBranch } = useAppStore();
   const scopedItems = useVariantItems();
-  const grandTotal = getGrandTotal(scopedItems);
+  const totals = estimateTotals(scopedItems);
+  const grandTotal = totals.incl;
   const branchesEnabled = schedule.branchesEnabled ?? false;
   const branches = schedule.branches ?? [];
   const activeBranchId = schedule.activeBranchId;
@@ -242,7 +243,7 @@ export default function StatusBar() {
       <div className="status-bar-right">
         <SelectionSummary />
         <div className="status-item">
-          <span className="status-item-label">{t("total")}:</span>
+          <span className="status-item-label">{totals.hasVat ? t("totalInclVat") : t("totalExclVat")}:</span>
           <span className="status-item-value" style={{ fontWeight: 600 }}>{money(grandTotal)}</span>
         </div>
         <div className="status-separator" />

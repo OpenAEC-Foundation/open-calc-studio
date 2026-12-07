@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
 import { currencySymbol, formatCurrency, formatNumberForEdit, parseLocaleNumber, safeCurrency } from '@/utils/formatting';
-import { getStaartBreakdown } from '@/services/calculation/calculator';
+import { estimateTotals } from '@/services/grid/estimateTotals';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { hasContractInfo, readContractInfo } from '@/services/contract/contractInfo';
 import type { ContractInfo } from '@/types/costModel';
@@ -64,7 +64,7 @@ export const ContractSettings: React.FC = () => {
   const currency = safeCurrency(schedule.currency);
   const symbol = currencySymbol(currency);
   // The chosen variant only, like the grid and the reports.
-  const estimateExcl = getStaartBreakdown(variantCalculatedItems(items, schedule)).aanneemsomExcl;
+  const estimateExcl = estimateTotals(variantCalculatedItems(items, schedule)).excl;
 
   const update = (patch: Partial<ContractInfo>) => {
     const state = useAppStore.getState();

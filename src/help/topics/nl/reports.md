@@ -1,0 +1,53 @@
+---
+title: Rapporten, afdrukken en PDF
+section: reports
+order: 10
+keywords: afdrukken, printen, pdf, rapport, rapportage, papier, a4, a3, liggend, staand, logo, koptekst, aanneemsom, inschrijfstaat, werkomschrijving, taal, afmetingenstaat
+---
+
+Met rapporten maak je van je begroting documenten voor anderen: een aanneemsom voor de opdrachtgever, een werkomschrijving zonder bedragen, een inschrijfstaat of een afmetingenstaat. Je kiest het soort rapport, bekijkt het op het scherm en drukt het af of slaat het op als PDF.
+
+## Een rapport kiezen
+
+Klik op het tabblad **Rapportage**, in de groep **Rapportage**, op het rapport dat je nodig hebt. Het rapport verschijnt op het scherm; met **Rapporten** in het menu links kom je er later weer bij.
+
+| Rapport | Wat het toont |
+| --- | --- |
+| **Werkbeschr.** | Omschrijvingen zonder bedragen |
+| **Hoofdaann.** | De aanneemsom voor de opdrachtgever |
+| **Onderaann.** | Het uitbestede werk |
+| **Inschrijfstaat** | De geprijsde staat met hoeveelheden |
+| **Nacalculatie** | Achteraf toetsen wat het werk heeft gekost |
+| **Bouw 1** en **Bouw 2** | Twee vaste uitvoerlay-outs |
+| **Directiebegr.** | Een overzicht voor de directie |
+| **Afmetingenstaat** | De meetregels per post, als bijlage bij de begroting |
+
+Heeft de begroting varianten, dan toont het rapport alleen de gekozen variant. Zie [Varianten](help:variants).
+
+## Instellingen
+
+In de groep **Weergave**:
+
+- **A4** of **A3**, en **Staand** of **Liggend**, bepalen het papier.
+- **Logo's** stelt het logo links en rechts in de koptekst in: het standaardlogo of je eigen logo.
+- **Eigenschappen** opent de rapport-eigenschappen.
+
+In **Rapport-eigenschappen** kies je:
+
+- **Hoeveelheden tonen**: de kolommen hoeveelheid, eenheid en eenheidsprijs. Uit toont alleen omschrijvingen en bedragen.
+- **Wijzigingen markeren**: de bijgehouden wijzigingen ook in de PDF tonen.
+- **Alleen subtotaal per hoofdstuk**: een compact rapport met alleen de hoofdstukken, hun subtotalen en de staart.
+- **Verrekenbaar (V) tonen**: de kolom die verrekenbaar werk aangeeft.
+- **Alleen subtotaal-bedragen (hoofdaanneming)**: verbergt de eenheidsprijzen en bedragen per regel.
+- **Koptekst**: de hoogte van de kop en de kleur van de accentlijn. **Standaard** zet beide terug.
+
+## Afdrukken of opslaan als PDF
+
+- **Afdrukken** maakt het rapport en opent het in je PDF-lezer, waar je het afdrukt. `Ctrl+P` en **Bestand › Afdrukken** doen hetzelfde voor het huidige rapport.
+- **PDF Export** vraagt waar de PDF moet komen en opent hem daarna.
+
+In de browserversie openen beide het afdrukvenster van de browser, waar je ook als PDF kunt opslaan.
+
+## Rapporttaal
+
+Rapporten kunnen in een andere taal dan het programma, bijvoorbeeld als je opdrachtgever een andere taal spreekt. Open **Bestand › Voorkeuren** en kies op het tabblad **Algemeen** de **Rapporttaal**. **Zelfde als interface** volgt de taal van het programma.

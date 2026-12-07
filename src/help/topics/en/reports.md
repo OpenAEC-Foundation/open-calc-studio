@@ -1,0 +1,53 @@
+---
+title: Reports, printing and PDF
+section: reports
+order: 10
+keywords: print, pdf, report, printout, paper, a4, a3, landscape, portrait, logo, header, quotation for client, tender schedule, work description, language, measurement sheet
+---
+
+Reports turn your estimate into documents for others: a contract sum for the client, a work description without amounts, a tender schedule or a measurement sheet. You choose the kind of report, check it on screen, and print it or save it as a PDF.
+
+## Choose a report
+
+On the **Reports** tab, in the **Reporting** group, click the report you need. The report opens on screen, and **Reports** in the menu on the left takes you back to it.
+
+| Report | What it shows |
+| --- | --- |
+| **Work descr.** | Descriptions without amounts |
+| **Main contract** | The contract sum for the client |
+| **Subcontract** | The outsourced work |
+| **Tender schedule** | The priced schedule with quantities |
+| **Post-calc** | A review afterwards of what the work turned out to cost |
+| **Bouw 1** and **Bouw 2** | Two fixed output layouts |
+| **Client budget** | An overview for the client's management |
+| **Measurements** | The measurement lines of each item, as an appendix to the estimate |
+
+When the estimate has variants, the report shows only the chosen variant. See [Variants](help:variants).
+
+## Options
+
+In the **Display** group:
+
+- **A4** or **A3**, and **Portrait** or **Landscape**, set the paper.
+- **Logos** sets the logo on the left and right of the header: the default logo or your own.
+- **Properties** opens the report properties.
+
+In **Report properties** you choose:
+
+- **Show quantities**: quantity, unit and unit price columns. Off shows descriptions and amounts only.
+- **Highlight changes**: show tracked changes in the PDF too.
+- **Subtotal per chapter only**: a compact report with only the chapters, their subtotals and the markups.
+- **Show adjustable (V)**: the column that marks adjustable work.
+- **Subtotal amounts only (main contract)**: hides the unit prices and amounts per line.
+- **Header**: the height of the header and the colour of its accent line. **Default** restores both.
+
+## Print or save as PDF
+
+- **Print** makes the report and opens it in your PDF viewer, where you print it. `Ctrl+P` and **File › Print** do the same for the current report.
+- **PDF Export** asks where to save the PDF, then opens it.
+
+In the browser version both open the browser's print window, where you can also save as PDF.
+
+## Report language
+
+Reports can be in another language than the program, for example when your client speaks another language. Open **File › Preferences** and choose the **Report language** on the **General** tab. **Same as interface** follows the language of the program.

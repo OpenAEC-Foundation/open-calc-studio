@@ -388,7 +388,8 @@
     "enableHintPath": "Dự toán → Phương án",
     "explain": "Tạo các phương án như một cây git. Mỗi dòng trong dự toán đều có thể gán cho một phương án. Bấm đúp vào tên để đổi tên.",
     "empty": "Chưa có phương án nào. Bấm bên dưới để tạo 'main'.",
-    "createMain": "+ Tạo nhánh chính"
+    "createMain": "+ Tạo nhánh chính",
+    "assign": "Gán cho phương án (bao gồm các dòng con)"
   },
   "projectInfo": {
     "title": "Thông tin dự án",
@@ -466,7 +467,7 @@
     "unknownError": "lỗi không xác định",
     "errNotSignedIn": "⚠️ Chưa (hoặc không còn) đăng nhập OpenAEC. Hãy đăng nhập lại bằng nút ở góc trên bên phải rồi thử lại.\n\n_Chi tiết: {{detail}}_",
     "errNoCredits": "⚠️ Tín dụng AI (token) của OpenAEC đã hết. Hãy mua thêm token trong cổng OpenAEC rồi thử lại.",
-    "errNoConnection": "⚠️ Không kết nối được với dịch vụ OpenAEC. Máy chủ tài khoản có đang chạy không (localhost:4000)?\n\n_Chi tiết: {{detail}}_",
+    "errNoConnection": "⚠️ Không kết nối được với dịch vụ OpenAEC. Hãy kiểm tra kết nối Internet rồi thử lại.\n\n_Chi tiết: {{detail}}_",
     "errServer": "⚠️ Dịch vụ AI của OpenAEC trả về lỗi máy chủ ({{status}}) — đây là sự cố phía máy chủ.\n\n_Chi tiết: {{detail}}_",
     "errGeneric": "⚠️ Gọi AI thất bại{{statusSuffix}}.\n\n_Chi tiết: {{detail}}_",
     "errTruncated": "⚠️ Câu trả lời quá dài và bị cắt, nên không có thay đổi nào được đề xuất. Hãy yêu cầu ít dòng hơn mỗi lần.",
@@ -475,7 +476,9 @@
     "localTop": "Các chương tốn kém nhất:\n{{list}}",
     "localBvo": "Với tổng diện tích sàn {{bvo}} m², giá thành là **{{value}}/m²** chưa thuế GTGT.",
     "localNoBvo": "Chưa thiết lập tổng diện tích sàn. Hãy đặt trong bảng thuộc tính để tính chi phí trên mỗi m².",
-    "localHelp": "Tôi có thể giúp bạn với các câu hỏi về dự toán. Hãy thử ví dụ:\n- \"Tổng cộng là bao nhiêu?\"\n- \"Những chương nào tốn kém nhất?\"\n- \"Bao nhiêu trên mỗi m²?\"\n\n💡 Để dùng trợ lý AI đầy đủ: đăng nhập bằng OpenAEC hoặc đặt khóa Anthropic API."
+    "localHelp": "Tôi trả lời câu hỏi trực tiếp từ dự toán đang mở. Hãy thử ví dụ:\n- “{{q1}}”\n- “{{q2}}”\n- “Chi phí mỗi m² là bao nhiêu?”",
+    "localHelpAddLine": "Bạn cũng có thể thêm một dòng, ví dụ: “{{example}}”. Đề xuất sẽ hiện ra trước để kiểm tra.",
+    "localHours": "Dự toán này có tổng cộng **{{hours}} giờ công**."
   },
   "pdfViewer": {
     "openPdf": "📁 Mở PDF",

@@ -1,0 +1,49 @@
+---
+title: Importing files
+section: files
+order: 20
+keywords: open file, read, convert, excel, csv, cuf, stabu, ibis, raw, crow, bc3, gaeb, onorm, xpwe, ifc, price list, column mapping, warnings, large file
+---
+
+Use **File › Import** to read an estimate, bill of quantities or price list made in another program. Your own estimates you open with **File › Open**.
+
+## The groups in the Import panel
+
+The panel is split into groups, and the group decides what happens with the file.
+
+**New estimate** opens the file as a new estimate. The estimate you have open stays as it is.
+
+| Option | Use it for |
+| --- | --- |
+| **From IFC file** | An estimate in an IFC file with IfcCostSchedule (.ifc, .ifcx) |
+| **CUF-XML** | The Dutch calculation exchange format (.cuf, .xml) |
+| **Excel / CSV** | Any table: you link the columns yourself (.xlsx, .csv) |
+| **STABU specification** and **STABU SUFX** | A Dutch STABU specification as a skeleton estimate (.s01, .sufx) |
+| **IBIS-TRAD XML** | The IBIS Trad exchange format (.xml) |
+| **RAW RSX (CROW GWW)** and **RAW RSU (legacy)** | Dutch civil engineering specifications (.rsx, .rsu) |
+| **FIEBDC-3 (.bc3)** | Spanish estimates |
+| **ÖNORM A 2063 (.onlv, .onlb)** | Austrian specifications and catalogues of standard texts |
+| **GAEB DA XML (.x83)** | German bills of quantities |
+| **XPWE / XC4** | Italian and Czech estimates; the source file is kept so you can export back to it |
+
+**Into the open estimate** adds to the estimate you have open. **GAEB offer (.x84)** puts bid prices into the open X83 bill of quantities, so open that one first.
+
+**Price library** keeps a price list on this computer for every estimate, without making an estimate: **Price list (Excel / CSV / JSON / BC3)**, **Price list (ZSX)** and **Price catalog (BMEcat/DICO)**. See [Price libraries](help:price-libraries).
+
+Under **Other**, **Norms (NSX)** reads a norms file and reports how many norms it contains; the norms are not kept yet.
+
+## Link the columns of a table
+
+With **Excel / CSV** the **Link columns** window shows the first rows of the file. Above each column, choose the estimate field it belongs to, such as **Code**, **Description**, **Unit**, **Quantity** or **Unit price**. Columns on **— ignore —** are skipped. A **Description** column is required.
+
+The window also says how many numbers are results of Excel formulas (taken as last saved in Excel, not recalculated) and how many cells have no usable value (they arrive empty).
+
+If the table looks like a price list, with codes and prices but no quantities, the window offers **Import as price library instead**.
+
+## Import notices
+
+When something could not be read exactly, the **Import notices** window lists what happened, for example cent differences after rounding in a BC3 file, or parts of the file that could not be taken over. Read it before you continue: the estimate is imported, but these points need a check. **Copy** puts the list on the clipboard.
+
+## Very large files
+
+An Excel or CSV file can be at most 64 MB, 100,000 rows, 1,024 columns and two million cells, and reading may take at most 30 seconds. A file above these limits gives a message and nothing is imported. Split the file, or remove sheets and columns you do not need.

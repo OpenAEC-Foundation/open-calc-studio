@@ -5086,6 +5086,29 @@
         }
       ]
     },
+    "assignItemsToBranch": {
+      "group": "CostItems",
+      "signature": "(ids: string[], branchId: string) => void",
+      "parameters": [
+        {
+          "name": "ids",
+          "optional": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "name": "branchId",
+          "optional": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ]
+    },
     "moveItems": {
       "group": "CostItems",
       "signature": "(ids: string[], targetId: string, position: 'before' | 'after' | 'inside') => void",
@@ -7293,6 +7316,20 @@
                     "type": "string"
                   }
                 ]
+              },
+              "gridTotalsExpanded": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "enum": [
+                      true
+                    ]
+                  }
+                ]
               }
             },
             "required": [
@@ -7588,6 +7625,20 @@
                   },
                   {
                     "type": "string"
+                  }
+                ]
+              },
+              "gridTotalsExpanded": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "enum": [
+                      true
+                    ]
                   }
                 ]
               }

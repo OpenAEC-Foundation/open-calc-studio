@@ -8,7 +8,7 @@ import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { ContractSettings } from './ContractSettings';
 import { MeasurementSettings } from './MeasurementSettings';
 import { ProjectDataCard, figuresIcon, projectIcon } from './ProjectDataCard';
-import { getStaartBreakdown } from '@/services/calculation/calculator';
+import { estimateTotals } from '@/services/grid/estimateTotals';
 import { createDefaultProjectProperties } from '@/types/costModel';
 import { countryName, countryOptions } from '@/utils/countries';
 import { taxDefaultsOf } from '@/data/country-defaults';
@@ -90,9 +90,9 @@ export const ProjectInfoSettings: React.FC = () => {
 
   const projectProperties = schedule.projectProperties ?? createDefaultProjectProperties();
   // The chosen variant only, like the grid and the reports (not the sum of all variants).
-  const staart = getStaartBreakdown(variantCalculatedItems(items, schedule));
-  const totalExcl = staart.aanneemsomExcl;
-  const totalIncl = staart.aanneemsomAfgerond;
+  const staart = estimateTotals(variantCalculatedItems(items, schedule));
+  const totalExcl = staart.excl;
+  const totalIncl = staart.incl;
 
   const currency = safeCurrency(schedule.currency);
   const money = (v: number) => `${currencySymbol(currency)} ${formatCurrency(v, currency)}`;

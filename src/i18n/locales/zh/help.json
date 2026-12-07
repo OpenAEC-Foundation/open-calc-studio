@@ -1,0 +1,28 @@
+{
+  "menu": "帮助",
+  "title": "帮助",
+  "searchPlaceholder": "搜索帮助和按钮…",
+  "searchLabel": "搜索帮助",
+  "contents": "目录",
+  "loading": "正在加载帮助…",
+  "englishOnly": "此页面尚无您所用语言的版本，因此以英文显示。",
+  "showButton": "显示此按钮的位置",
+  "showButtonTitle": "关闭帮助并在应用中指出该按钮",
+  "helpOnThis": "此界面的帮助（F1）",
+  "sections": {
+    "start": "入门",
+    "estimate": "编制预算",
+    "files": "文件与交换",
+    "reports": "报表",
+    "models": "图纸与模型",
+    "review": "审核与助手",
+    "workspace": "工作区与设置",
+    "reference": "参考"
+  },
+  "results": {
+    "commands": "按钮",
+    "topics": "帮助主题",
+    "none": "未找到与“{{query}}”相关的内容。",
+    "noneHint": "请换个词试试，或从目录中选择一个主题。"
+  }
+}

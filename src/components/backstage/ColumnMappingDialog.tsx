@@ -68,7 +68,7 @@ export default function ColumnMappingDialog<F extends string = TargetField>({ op
   const previewRows = data.rows.slice(0, PREVIEW_ROWS);
 
   return (
-    <Modal open={open} onClose={onClose} title={t('columnMapping.title')} className="column-mapping-dialog">
+    <Modal open={open} onClose={onClose} title={t('columnMapping.title')} className="column-mapping-dialog" helpTopic="import">
       <div className="cmd-body">
         <p className="cmd-intro">
           {introduction ?? <Trans

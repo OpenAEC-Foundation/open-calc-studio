@@ -13,6 +13,7 @@ import { ProjectInfoSettings } from "../report/ProjectInfoSettings";
 import RibbonButton from "./RibbonButton";
 import RibbonGroup from "./RibbonGroup";
 import RibbonButtonStack from "./RibbonButtonStack";
+import { helpProps } from "./ribbonCommands";
 import { clipboardIcon, cutIcon, copyIcon, undoIcon, redoIcon, addChapterIcon, addBegrotingspostIcon, addBewakingspostIcon, addRegelIcon, addTekstregelIcon, addWitregelIcon, addMeasurementLineIcon, deleteIcon, settingsIcon, companyIcon, viewStIcon, viewWpCalcIcon, exportIcon, trackChangesIcon, clearMarksIcon, rowHighlightIcon, cellHighlightIcon, branchIcon, optionSetIcon } from "./icons";
 import { useAppStore } from "../../state/appStore";
 import { updateAllExcelLinks } from "../../services/excel/excelLinkService";
@@ -332,24 +333,24 @@ export default function HomeTab() {
       <div className="ribbon-groups">
         <RibbonGroup label={t("home.rows")}>
           <RibbonButtonStack>
-            <RibbonButton icon={addChapterIcon} label={t('home.chapter')} size="small" onClick={handleAddChapter} />
-            <RibbonButton icon={addBegrotingspostIcon} label={t('home.budgetPost')} size="small" onClick={handleAddBegrotingspost} />
-            <RibbonButton icon={addBewakingspostIcon} label={t('home.monitorPost')} size="small" onClick={handleAddBewakingspost} disabled={!canAddMonitor} />
+            <RibbonButton helpId="home.chapter" icon={addChapterIcon} label={t('home.chapter')} size="small" onClick={handleAddChapter} />
+            <RibbonButton helpId="home.budgetPost" icon={addBegrotingspostIcon} label={t('home.budgetPost')} size="small" onClick={handleAddBegrotingspost} />
+            <RibbonButton helpId="home.monitorPost" icon={addBewakingspostIcon} label={t('home.monitorPost')} size="small" onClick={handleAddBewakingspost} disabled={!canAddMonitor} />
           </RibbonButtonStack>
           <RibbonButtonStack>
-            <RibbonButton icon={addRegelIcon} label={t('home.calculationRule')} size="small" onClick={handleAddRegel} />
-            <RibbonButton icon={addTekstregelIcon} label={t('home.textLine')} size="small" onClick={handleAddTekstregel} disabled={!activeItem} />
-            <RibbonButton icon={addWitregelIcon} label={t('home.blankLine')} size="small" onClick={handleAddWitregel} disabled={!activeItem} />
+            <RibbonButton helpId="home.calculationRule" icon={addRegelIcon} label={t('home.calculationRule')} size="small" onClick={handleAddRegel} />
+            <RibbonButton helpId="home.textLine" icon={addTekstregelIcon} label={t('home.textLine')} size="small" onClick={handleAddTekstregel} disabled={!activeItem} />
+            <RibbonButton helpId="home.blankLine" icon={addWitregelIcon} label={t('home.blankLine')} size="small" onClick={handleAddWitregel} disabled={!activeItem} />
           </RibbonButtonStack>
           <RibbonButtonStack>
-            <RibbonButton
+            <RibbonButton helpId="home.addRegelDirect"
               icon={addRegelIcon}
               label={t('home.addRegelDirect')}
               title={t('home.addRegelDirectTitle')}
               size="small"
               onClick={handleAddRegel}
             />
-            <RibbonButton
+            <RibbonButton helpId="home.measurementLine"
               icon={addMeasurementLineIcon}
               label={t('home.measurementLine')}
               title={t('home.measurementLineTitle')}
@@ -357,24 +358,24 @@ export default function HomeTab() {
               onClick={handleAddMeasurementLine}
               disabled={!canAddMeasurementLine}
             />
-            <RibbonButton icon={deleteIcon} label={t("budget.deleteRow")} size="small" onClick={handleDelete} disabled={!selectedItems.length} />
+            <RibbonButton helpId="home.deleteRow" icon={deleteIcon} label={t("budget.deleteRow")} size="small" onClick={handleDelete} disabled={!selectedItems.length} />
           </RibbonButtonStack>
         </RibbonGroup>
 
         <RibbonGroup label={t("home.clipboard")}>
-          <RibbonButton icon={clipboardIcon} label={t("home.paste")} onClick={() => pasteItems()} disabled={clipboardItems.length === 0} />
+          <RibbonButton helpId="home.paste" icon={clipboardIcon} label={t("home.paste")} onClick={() => pasteItems()} disabled={clipboardItems.length === 0} />
           <RibbonButtonStack>
-            <RibbonButton icon={cutIcon} label={t("home.cut")} size="small" disabled={!selectedItems.length} onClick={() => cutItems(selectedItems)} />
-            <RibbonButton icon={copyIcon} label={t("home.copy")} size="small" disabled={!selectedItems.length} onClick={() => copyItems(selectedItems)} />
+            <RibbonButton helpId="home.cut" icon={cutIcon} label={t("home.cut")} size="small" disabled={!selectedItems.length} onClick={() => cutItems(selectedItems)} />
+            <RibbonButton helpId="home.copy" icon={copyIcon} label={t("home.copy")} size="small" disabled={!selectedItems.length} onClick={() => copyItems(selectedItems)} />
           </RibbonButtonStack>
         </RibbonGroup>
 
         <RibbonGroup label={uiText("pricing.title", "Prices")}>
-          <RibbonButton icon={companyIcon} label={uiText("pricing.library", "Price library")} onClick={() => {
+          <RibbonButton helpId="home.priceLibrary" icon={companyIcon} label={uiText("pricing.library", "Price library")} onClick={() => {
             const parent = activeItem && ['chapter', 'begrotingspost', 'bewakingspost'].includes(activeItem.rowType) ? activeItem.id : activeItem?.parentId ?? null;
             useAppStore.getState().openResourcePicker(parent);
           }} />
-          <RibbonButton
+          <RibbonButton helpId="home.pricesPct"
             icon={settingsIcon}
             label={t('home.pricesPct')}
             title={t('home.pricesPctTitle')}
@@ -384,9 +385,10 @@ export default function HomeTab() {
         <RibbonGroup label={t("home.history")}>
           <RibbonButtonStack>
             <div className="ribbon-undo-dropdown-wrap">
-              <RibbonButton icon={undoIcon} label={t("home.undo")} size="small" onClick={handleUndo} disabled={!canUndo()} />
+              <RibbonButton helpId="home.undo" icon={undoIcon} label={t("home.undo")} size="small" onClick={handleUndo} disabled={!canUndo()} />
               <button
                 className="ribbon-undo-dropdown-toggle"
+                {...helpProps('home.undoList')}
                 title={t('home.undoMultipleTitle')}
                 disabled={!canUndo()}
                 onClick={(e) => { setUndoPos(posBelow(e.currentTarget as HTMLElement)); setShowUndoList((v) => !v); setShowCollapseList(false); }}
@@ -408,27 +410,27 @@ export default function HomeTab() {
                 getPortalTarget()
               )}
             </div>
-            <RibbonButton icon={redoIcon} label={t("home.redo")} size="small" onClick={handleRedo} disabled={!canRedo()} />
+            <RibbonButton helpId="home.redo" icon={redoIcon} label={t("home.redo")} size="small" onClick={handleRedo} disabled={!canRedo()} />
           </RibbonButtonStack>
         </RibbonGroup>
 
         <RibbonGroup label={t('home.display')}>
           <RibbonButtonStack>
-            <RibbonButton
+            <RibbonButton helpId="home.viewUi1"
               icon={viewStIcon}
               label={t('home.viewUi1')}
               size="small"
               onClick={() => setGridView('st')}
               active={gridView === 'st'}
             />
-            <RibbonButton
+            <RibbonButton helpId="home.viewUi2"
               icon={viewWpCalcIcon}
               label={t('home.viewUi2')}
               size="small"
               onClick={() => setGridView('wpcalc')}
               active={gridView === 'wpcalc'}
             />
-            <RibbonButton
+            <RibbonButton helpId="home.viewUi3"
               icon={viewStIcon}
               label={t('home.viewUi3', 'UI-3')}
               size="small"
@@ -437,7 +439,7 @@ export default function HomeTab() {
             />
           </RibbonButtonStack>
           <RibbonButtonStack>
-            <RibbonButton
+            <RibbonButton helpId="home.quantity"
               icon={settingsIcon}
               label={t('home.quantity')}
               title={hasQuantityColumn ? t('home.quantityTitle') : t('home.quantityUi2Title')}
@@ -447,7 +449,7 @@ export default function HomeTab() {
               disabled={!hasQuantityColumn}
             />
             <div className="ribbon-undo-dropdown-wrap" ref={collapseWrapRef}>
-              <RibbonButton
+              <RibbonButton helpId="home.collapse"
                 icon={addBewakingspostIcon}
                 label={t('home.collapse')}
                 title={t('home.collapseTitle')}
@@ -493,7 +495,7 @@ export default function HomeTab() {
         </RibbonGroup>
 
         <RibbonGroup label={t('home.changesGroup')}>
-          <RibbonButton
+          <RibbonButton helpId="home.trackChanges"
             icon={trackChangesIcon}
             label={t('home.trackChanges')}
             title={trackingOn
@@ -503,7 +505,7 @@ export default function HomeTab() {
             onClick={toggleChangeTracking}
           />
           <RibbonButtonStack>
-            <RibbonButton
+            <RibbonButton helpId="home.clearMarks"
               icon={clearMarksIcon}
               label={t('home.clearMarks')}
               size="small"
@@ -511,7 +513,7 @@ export default function HomeTab() {
               disabled={!trackingOn}
               onClick={clearChangeMarks}
             />
-            <RibbonButton
+            <RibbonButton helpId="home.wholeRow"
               icon={rowHighlightIcon}
               label={t('home.wholeRow')}
               size="small"
@@ -519,7 +521,7 @@ export default function HomeTab() {
               active={changeDisplayMode === 'row'}
               onClick={() => setChangeDisplayMode('row')}
             />
-            <RibbonButton
+            <RibbonButton helpId="home.cellOnly"
               icon={cellHighlightIcon}
               label={t('home.cellOnly')}
               size="small"
@@ -531,20 +533,20 @@ export default function HomeTab() {
         </RibbonGroup>
 
         <RibbonGroup label={t('home.projectGroup')}>
-          <RibbonButton
+          <RibbonButton helpId="home.projectData"
             icon={companyIcon}
             label={t('home.projectData')}
             title={t('home.projectDataTitle')}
             onClick={() => setShowProject(true)}
           />
-          <RibbonButton
+          <RibbonButton helpId="home.variants"
             icon={branchIcon}
             label={t('home.variants')}
             title={branchesOn ? t('home.variantsOnTitle') : t('home.variantsOffTitle')}
             active={branchesOn}
             onClick={toggleBranchesEnabled}
           />
-          <RibbonButton
+          <RibbonButton helpId="home.optionSet"
             icon={optionSetIcon}
             label={t('home.optionSet')}
             title={t('home.optionSetTitle')}
@@ -554,13 +556,13 @@ export default function HomeTab() {
 
         {hasExcelLinks && (
           <RibbonGroup label={t('home.excelGroup')}>
-            <RibbonButton icon={exportIcon} label={t('home.updateExcel')} onClick={handleUpdateExcel} />
+            <RibbonButton helpId="home.updateExcel" icon={exportIcon} label={t('home.updateExcel')} onClick={handleUpdateExcel} />
           </RibbonGroup>
         )}
 
       </div>
 
-      <Modal open={showProject} onClose={() => setShowProject(false)} title={t('home.projectData')} className="project-data-dialog">
+      <Modal open={showProject} onClose={() => setShowProject(false)} title={t('home.projectData')} className="project-data-dialog" helpTopic="settings">
         <ProjectInfoSettings />
       </Modal>
 

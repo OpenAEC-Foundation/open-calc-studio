@@ -17,7 +17,7 @@ export function StartSidebar({ onLoadVoorbeeld, onClose }: StartSidebarProps) {
   const { newFile, openFile, openRecentFile } = useFileOperations();
 
   return (
-    <aside className="start-sidebar oa-app">
+    <aside className="start-sidebar oa-app" data-help-topic="first-estimate">
       <div className="start-sidebar-toolbar">
         <span className="start-sidebar-title">{t('start')}</span>
         <button

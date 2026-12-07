@@ -1,0 +1,57 @@
+/* HelpLink — the "?" in a dialog header. The doubled class beats generic
+   dialog button rules such as `.safeguard-dialog button`. */
+.help-link.help-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  /* Sits at the end of the header, right before the close button (also in RTL). */
+  margin-inline-start: auto;
+  width: 28px;
+  height: 28px;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--theme-text-secondary);
+  font: inherit;
+  line-height: 1;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.help-link.help-link:hover {
+  background: var(--theme-hover);
+  color: var(--theme-text);
+}
+
+.help-link.help-link:focus-visible {
+  outline: 2px solid var(--theme-focus-color, var(--theme-accent));
+  outline-offset: -2px;
+}
+
+.help-link-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: var(--oa-font-body);
+}
+
+/* In the shared Modal header: full header height, like the close button next to it. */
+.modal-header > .help-link.help-link {
+  width: 32px;
+  height: 100%;
+  border-radius: 0;
+  color: var(--theme-dialog-content-text);
+}
+
+.modal-header > .help-link.help-link:hover {
+  background: var(--theme-hover);
+  color: var(--theme-dialog-header-text);
+}

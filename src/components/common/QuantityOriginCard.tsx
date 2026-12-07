@@ -22,7 +22,7 @@ export function QuantityOriginCard({ item, onNavigate, allowNavigate = true }: {
       else { setError(''); onNavigate?.(); }
     } catch (error) { setError((error as Error).message); }
   }
-  return <section className="quantity-origin-card" aria-label={uiText('origin.title', 'Quantity origin')}>
+  return <section className="quantity-origin-card" data-help-topic="quantity-origin" aria-label={uiText('origin.title', 'Quantity origin')}>
     <h3 className="oa-heading oa-heading--panel">{uiText('origin.title', 'Quantity origin')}</h3>
     <div className="quantity-origin-value oa-number">{number(item.quantity)} {item.unit}</div>
     <span className="oa-chip">{uiText(`origin.kind.${origin.source}`, origin.source)}</span>
@@ -51,5 +51,5 @@ export function QuantityOriginDialog() {
   const { t } = useTranslation();
   const id = useAppStore(s => s.quantityOriginItemId), item = useAppStore(s => s.items.find(item => item.id === s.quantityOriginItemId));
   const close = () => useAppStore.getState().showQuantityOrigin(null);
-  return <Modal open={!!id} onClose={close} title={uiText('origin.title', 'Quantity origin')} className="quantity-origin-dialog">{item ? <QuantityOriginCard key={item.id} item={item} onNavigate={close} /> : <p>{t('noDocumentOpen')}</p>}</Modal>;
+  return <Modal open={!!id} onClose={close} title={uiText('origin.title', 'Quantity origin')} className="quantity-origin-dialog" helpTopic="quantity-origin">{item ? <QuantityOriginCard key={item.id} item={item} onNavigate={close} /> : <p>{t('noDocumentOpen')}</p>}</Modal>;
 }

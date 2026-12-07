@@ -11,6 +11,7 @@ import { libraryChoiceName, PriceLibraryPanel, useOwnLibraries, type PanelMessag
 import { Banner } from './Banner';
 import { resourceTarget } from '@/services/pricing/resourceTarget';
 import { useDialogFocus } from '@/hooks/useDialogFocus';
+import { HelpLink } from '@/components/common/HelpLink';
 import '../panels/panels.css';
 
 const RESOURCE_TYPE_COLORS: Record<ResourceType, string> = {
@@ -189,7 +190,7 @@ export const ResourcePicker: React.FC = () => {
 
   return (
     <div className="resource-picker-overlay" onClick={closeResourcePicker}>
-      <div ref={dialogRef} tabIndex={-1} className="resource-picker" role="dialog" aria-modal="true" aria-labelledby="resource-picker-title" onClick={e => e.stopPropagation()} onKeyDown={handleKeyDown}>
+      <div ref={dialogRef} tabIndex={-1} className="resource-picker" data-help-topic="price-libraries" role="dialog" aria-modal="true" aria-labelledby="resource-picker-title" onClick={e => e.stopPropagation()} onKeyDown={handleKeyDown}>
         <div className="resource-picker-header">
           <h2 id="resource-picker-title">{t('chooseResource')}</h2>
           <div className="resource-picker-header-actions">
@@ -197,6 +198,7 @@ export const ResourcePicker: React.FC = () => {
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v2.8h-2.8" /></svg>
               {uiText('pricing.updates', 'Review price updates')}
             </button>
+            <HelpLink topicId="price-libraries" />
             <button type="button" className="resource-picker-close" aria-label={t('close', { defaultValue: 'Close' })} onClick={closeResourcePicker}>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                 <path d="M12.78 4.28a.75.75 0 00-1.06-1.06L8 6.94 4.28 3.22a.75.75 0 00-1.06 1.06L6.94 8l-3.72 3.72a.75.75 0 101.06 1.06L8 9.06l3.72 3.72a.75.75 0 101.06-1.06L9.06 8l3.72-3.72z" />

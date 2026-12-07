@@ -134,7 +134,7 @@ export function CloudPanel({ onClose }: { onClose: () => void }) {
 
   if (!accountsUser) {
     return (
-      <div className="bs-panel">
+      <div className="bs-panel" data-help-topic="cloud-and-accounts">
         <h2 className="bs-panel-title">OpenAEC Cloud</h2>
         <p style={{ color: 'var(--theme-text-secondary)', fontSize: 13, marginBottom: 12 }}>
           {t('accounts.notSignedIn')}
@@ -166,7 +166,7 @@ export function CloudPanel({ onClose }: { onClose: () => void }) {
   };
 
   return (
-    <div className="bs-panel">
+    <div className="bs-panel" data-help-topic="cloud-and-accounts">
       <h2 className="bs-panel-title">OpenAEC Cloud</h2>
 
       {/* Opslagmeter */}

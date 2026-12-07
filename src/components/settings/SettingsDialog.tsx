@@ -119,7 +119,7 @@ export default function SettingsDialog({ open, onClose, theme, onThemeChange }: 
   const TAB_IDS = ["general", "appearance", "about"] as const;
 
   return (
-    <Modal open={open} onClose={handleCancel} title={t("title")} className="settings-dialog">
+    <Modal open={open} onClose={handleCancel} title={tCommon("preferences")} className="settings-dialog" helpTopic="settings">
       <div className="settings-body">
         <div className="settings-sidebar">
           {TAB_IDS.map((id) => (

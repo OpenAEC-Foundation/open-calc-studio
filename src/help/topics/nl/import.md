@@ -1,0 +1,49 @@
+---
+title: Bestanden importeren
+section: files
+order: 20
+keywords: bestand openen, inlezen, omzetten, excel, csv, cuf, stabu, ibis, raw, crow, bc3, gaeb, onorm, xpwe, ifc, prijslijst, kolommen koppelen, meldingen, groot bestand
+---
+
+Met **Bestand › Importeren** lees je een begroting, bestek of prijslijst in die in een ander programma is gemaakt. Je eigen begrotingen open je met **Bestand › Openen**.
+
+## De groepen in het importpaneel
+
+Het paneel is in groepen verdeeld, en de groep bepaalt wat er met het bestand gebeurt.
+
+**Nieuwe begroting** opent het bestand als nieuwe begroting. De begroting die je open hebt, blijft zoals hij is.
+
+| Keuze | Gebruik je voor |
+| --- | --- |
+| **Uit IFC-bestand** | Een begroting in een IFC-bestand met IfcCostSchedule (.ifc, .ifcx) |
+| **CUF-XML** | Het Nederlandse uitwisselformaat voor calculaties (.cuf, .xml) |
+| **Excel / CSV** | Elke tabel: je koppelt zelf de kolommen (.xlsx, .csv) |
+| **STABU-bestek** en **STABU SUFX** | Een STABU-bestek als skeletbegroting (.s01, .sufx) |
+| **IBIS-TRAD XML** | Het IBIS Trad-uitwisselformaat (.xml) |
+| **RAW RSX (CROW GWW)** en **RAW RSU (legacy)** | RAW-bestekken voor de grond-, weg- en waterbouw (.rsx, .rsu) |
+| **FIEBDC-3 (.bc3)** | Spaanse begrotingen |
+| **ÖNORM A 2063 (.onlv, .onlb)** | Oostenrijkse bestekken en catalogi met standaardteksten |
+| **GAEB DA XML (.x83)** | Duitse bestekken |
+| **XPWE / XC4** | Italiaanse en Tsjechische begrotingen; het bronbestand blijft bewaard, zodat je ernaar terug kunt exporteren |
+
+**In de open begroting** voegt toe aan de begroting die je open hebt. **GAEB-aanbieding (.x84)** zet biedprijzen in het geopende X83-bestek, dus open dat eerst.
+
+**Prijsbibliotheek** bewaart een prijslijst op deze computer voor elke begroting, zonder een begroting te maken: **Prijslijst (Excel / CSV / JSON / BC3)**, **Prijslijst (ZSX)** en **Prijscatalogus (BMEcat/DICO)**. Zie [Prijsbibliotheken](help:price-libraries).
+
+Onder **Overig** leest **Normen (NSX)** een normenbestand in en meldt hoeveel normen erin staan; de normen worden nog niet bewaard.
+
+## De kolommen van een tabel koppelen
+
+Bij **Excel / CSV** toont het venster **Kolommen koppelen** de eerste regels van het bestand. Kies boven elke kolom bij welk begrotingsveld hij hoort, zoals **Code**, **Omschrijving**, **Eenheid**, **Hoeveelheid** of **Eenheidsprijs**. Kolommen op **— negeren —** worden overgeslagen. Een kolom **Omschrijving** is verplicht.
+
+Het venster meldt ook hoeveel getallen uitkomsten van Excel-formules zijn (overgenomen zoals Excel ze het laatst heeft opgeslagen, niet herberekend) en hoeveel cellen geen bruikbare waarde hebben (die komen leeg binnen).
+
+Lijkt de tabel op een prijslijst, met codes en prijzen maar zonder hoeveelheden, dan biedt het venster **Importeer als prijsbibliotheek** aan.
+
+## Importmeldingen
+
+Kon iets niet precies worden ingelezen, dan zie je in het venster **Importmeldingen** wat er is gebeurd, bijvoorbeeld centverschillen door afronding in een BC3-bestand, of delen van het bestand die niet konden worden overgenomen. Lees ze voordat je verdergaat: de begroting is ingelezen, maar deze punten moet je nalopen. **Kopiëren** zet de lijst op het klembord.
+
+## Heel grote bestanden
+
+Een Excel- of CSV-bestand mag hoogstens 64 MB groot zijn, met hoogstens 100.000 rijen, 1.024 kolommen en twee miljoen cellen, en het inlezen mag hoogstens 30 seconden duren. Is het bestand groter, dan krijg je een melding en wordt er niets ingelezen. Splits het bestand, of haal bladen en kolommen weg die je niet nodig hebt.

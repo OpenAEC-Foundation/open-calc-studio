@@ -1,0 +1,28 @@
+{
+  "menu": "Aide",
+  "title": "Aide",
+  "searchPlaceholder": "Rechercher dans l'aide et les boutons…",
+  "searchLabel": "Rechercher dans l'aide",
+  "contents": "Sommaire",
+  "loading": "Chargement de l'aide…",
+  "englishOnly": "Cette page n'est pas encore disponible dans votre langue, elle s'affiche donc en anglais.",
+  "showButton": "Montrer où se trouve ce bouton",
+  "showButtonTitle": "Ferme l'aide et désigne le bouton dans l'application",
+  "helpOnThis": "Aide sur cet écran (F1)",
+  "sections": {
+    "start": "Prise en main",
+    "estimate": "Chiffrage",
+    "files": "Fichiers et échange",
+    "reports": "Rapports",
+    "models": "Plans et modèles",
+    "review": "Contrôle et assistant",
+    "workspace": "Espace de travail et paramètres",
+    "reference": "Référence"
+  },
+  "results": {
+    "commands": "Boutons",
+    "topics": "Rubriques d'aide",
+    "none": "Aucun résultat pour « {{query}} ».",
+    "noneHint": "Essayez un autre mot ou choisissez une rubrique dans le sommaire."
+  }
+}

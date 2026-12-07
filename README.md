@@ -135,6 +135,11 @@ For the mobile browser, serve a web build over HTTPS. Android and iPhone use the
 - Hosted platform build with optional `window.openaecHost` storage, file versions and conflict protection; no own accounts, user extensions or personal AI keys in this build.
 - React/JavaScript SDK, isolated iframe embedding, standalone stdio MCP, desktop automation API, and a separate authenticated headless REST/HTTP-MCP calculation service.
 
+The current development build includes **File → Help** and contextual **F1** help,
+with topic search and a button finder. English and Dutch guides are generated
+from the same bundled help topics, including a measurement-to-cost example and
+an explanation of transferring planning data. See [unreleased changes](docs/release-notes/unreleased.md).
+
 [NL gebruikershandleiding](docs/gebruikershandleiding.md) · [English user guide](docs/user-guide.md) · [Wiki sources](wiki/Home.md) · [Wizard](docs/calculation-wizard.md) · [Prompt & Begroot](docs/prompt-begroot.md) · [IFC-Lite](docs/ifc-lite-splitview.md) · [PDF integration](docs/pdf-studio-integration.md).
 
 ## Versions and delivery status

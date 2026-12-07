@@ -5,6 +5,8 @@ import { useFileOperations } from './useFileOperations';
 import { copyItemsToExcel } from '@/services/clipboard/excelClipboard';
 import { selectedGridItems } from '@/services/grid/selectedItems';
 import { eventInsideHost } from '@/lib/hostRoot';
+import { requestHelp } from '@/help/helpNavigation';
+import { contextTopicId } from '@/help/contextTopic';
 
 /** Get the selected items (multi-select or single active row).
  *  Selectie-indices zijn grid-rij-indices — vertalen via de gerenderde
@@ -52,6 +54,12 @@ export function useKeyboardShortcuts(options: { onOpenSettings?: () => void } = 
       const { isEditing } = useAppStore.getState();
       if (e.defaultPrevented) return;
       const target = e.target instanceof Element ? e.target : null;
+      // F1 opens help for the place you are in; it also works inside dialogs.
+      if (e.key === 'F1' && !ctrl && !e.altKey && !e.shiftKey) {
+        e.preventDefault();
+        requestHelp(contextTopicId(target));
+        return;
+      }
       const isInInput = !!target?.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]');
       const inDialog = !!target?.closest('[role="dialog"], [role="alertdialog"], .modal-dialog, .backstage-overlay');
       const inGrid = !!target?.closest('.cost-grid-wrapper') && ['grid', 'viewer3d'].includes(useAppStore.getState().activeContentTab);

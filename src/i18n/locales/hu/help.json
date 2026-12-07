@@ -1,0 +1,28 @@
+{
+  "menu": "Súgó",
+  "title": "Súgó",
+  "searchPlaceholder": "Keresés a súgóban és a gombok között…",
+  "searchLabel": "Keresés a súgóban",
+  "contents": "Tartalomjegyzék",
+  "loading": "Súgó betöltése…",
+  "englishOnly": "Ez az oldal még nem érhető el az Ön nyelvén, ezért angolul jelenik meg.",
+  "showButton": "Mutassa meg, hol van ez a gomb",
+  "showButtonTitle": "Bezárja a súgót, és rámutat a gombra az alkalmazásban",
+  "helpOnThis": "Súgó ehhez a képernyőhöz (F1)",
+  "sections": {
+    "start": "Első lépések",
+    "estimate": "Költségvetés-készítés",
+    "files": "Fájlok és adatcsere",
+    "reports": "Jelentések",
+    "models": "Tervek és modellek",
+    "review": "Ellenőrzés és asszisztens",
+    "workspace": "Munkaterület és beállítások",
+    "reference": "Referencia"
+  },
+  "results": {
+    "commands": "Gombok",
+    "topics": "Súgótémakörök",
+    "none": "Nincs találat erre: „{{query}}”.",
+    "noneHint": "Próbáljon más szót, vagy válasszon témát a tartalomjegyzékből."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "menu": "Bantuan",
+  "title": "Bantuan",
+  "searchPlaceholder": "Cari di bantuan dan tombol…",
+  "searchLabel": "Cari bantuan",
+  "contents": "Daftar isi",
+  "loading": "Memuat bantuan…",
+  "englishOnly": "Halaman ini belum tersedia dalam bahasa Anda, jadi ditampilkan dalam bahasa Inggris.",
+  "showButton": "Tunjukkan letak tombol ini",
+  "showButtonTitle": "Menutup bantuan dan menunjuk tombol di aplikasi",
+  "helpOnThis": "Bantuan untuk layar ini (F1)",
+  "sections": {
+    "start": "Memulai",
+    "estimate": "Penyusunan anggaran",
+    "files": "Berkas dan pertukaran",
+    "reports": "Laporan",
+    "models": "Gambar kerja dan model",
+    "review": "Pemeriksaan dan asisten",
+    "workspace": "Ruang kerja dan pengaturan",
+    "reference": "Referensi"
+  },
+  "results": {
+    "commands": "Tombol",
+    "topics": "Topik bantuan",
+    "none": "Tidak ada hasil untuk “{{query}}”.",
+    "noneHint": "Coba kata lain, atau pilih topik dari daftar isi."
+  }
+}

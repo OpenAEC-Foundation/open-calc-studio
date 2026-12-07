@@ -1,0 +1,28 @@
+{
+  "menu": "Hjelp",
+  "title": "Hjelp",
+  "searchPlaceholder": "Søk i hjelp og knapper …",
+  "searchLabel": "Søk i hjelp",
+  "contents": "Innhold",
+  "loading": "Laster hjelp …",
+  "englishOnly": "Denne siden finnes ikke på språket ditt ennå, så den vises på engelsk.",
+  "showButton": "Vis hvor denne knappen er",
+  "showButtonTitle": "Lukker hjelpen og peker på knappen i appen",
+  "helpOnThis": "Hjelp for dette skjermbildet (F1)",
+  "sections": {
+    "start": "Kom i gang",
+    "estimate": "Kalkyle",
+    "files": "Filer og utveksling",
+    "reports": "Rapporter",
+    "models": "Tegninger og modeller",
+    "review": "Kontroll og assistent",
+    "workspace": "Arbeidsområde og innstillinger",
+    "reference": "Oppslag"
+  },
+  "results": {
+    "commands": "Knapper",
+    "topics": "Hjelpeemner",
+    "none": "Fant ingenting for «{{query}}».",
+    "noneHint": "Prøv et annet ord, eller velg et emne fra innholdet."
+  }
+}

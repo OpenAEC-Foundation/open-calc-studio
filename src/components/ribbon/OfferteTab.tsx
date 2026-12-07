@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import RibbonButton from "./RibbonButton";
 import RibbonGroup from "./RibbonGroup";
+import { selectHelpProps } from "./ribbonCommands";
 import { reportIcon, settingsIcon, pdfExportIcon, printIcon, addChapterIcon, deleteIcon } from "./icons";
 import { useAppStore } from "../../state/appStore";
 import { outputCurrentReport } from "@/services/report/reportOutput";
@@ -47,19 +48,19 @@ export default function OfferteTab() {
     <div className="ribbon-content">
       <div className="ribbon-groups">
         <RibbonGroup label={t("offerte.type")}>
-          <RibbonButton
+          <RibbonButton helpId="quote.particulier"
             icon={reportIcon}
             label={t("offerte.particulier")}
             onClick={() => setOfferteType('particulier')}
             active={offerte.type === 'particulier'}
           />
-          <RibbonButton
+          <RibbonButton helpId="quote.raw"
             icon={reportIcon}
             label={t("offerte.raw")}
             onClick={() => setOfferteType('raw')}
             active={offerte.type === 'raw'}
           />
-          <RibbonButton
+          <RibbonButton helpId="quote.eenvoudig"
             icon={reportIcon}
             label={t("offerte.eenvoudig")}
             onClick={() => setOfferteType('eenvoudig')}
@@ -68,11 +69,11 @@ export default function OfferteTab() {
         </RibbonGroup>
 
         <RibbonGroup label={t("offerte.sections")}>
-          <RibbonButton icon={addChapterIcon} label={t("offerte.technisch")} onClick={handleAddTechnisch} />
-          <RibbonButton icon={addChapterIcon} label={t("offerte.opties")} onClick={handleAddOpties} />
-          <RibbonButton icon={addChapterIcon} label={t("offerte.vrij")} onClick={handleAddVrij} />
-          <RibbonButton icon={addChapterIcon} label={t("offerte.meerwerk")} onClick={handleAddMeerwerk} />
-          <RibbonButton
+          <RibbonButton helpId="quote.technisch" icon={addChapterIcon} label={t("offerte.technisch")} onClick={handleAddTechnisch} />
+          <RibbonButton helpId="quote.opties" icon={addChapterIcon} label={t("offerte.opties")} onClick={handleAddOpties} />
+          <RibbonButton helpId="quote.vrij" icon={addChapterIcon} label={t("offerte.vrij")} onClick={handleAddVrij} />
+          <RibbonButton helpId="quote.meerwerk" icon={addChapterIcon} label={t("offerte.meerwerk")} onClick={handleAddMeerwerk} />
+          <RibbonButton helpId="quote.remove"
             icon={deleteIcon}
             label={t("offerte.remove")}
             onClick={() => {
@@ -86,13 +87,13 @@ export default function OfferteTab() {
         </RibbonGroup>
 
         <RibbonGroup label={t("offerte.document")}>
-          <RibbonButton icon={settingsIcon} label={t("offerte.gegevens")} onClick={() => setActiveSectionId('__meta')} />
-          <RibbonButton icon={settingsIcon} label={t("offerte.termijnen")} onClick={() => setActiveSectionId('__termijnen')} />
-          <RibbonButton icon={settingsIcon} label={t("offerte.garanties")} onClick={() => setActiveSectionId('__garanties')} />
+          <RibbonButton helpId="quote.gegevens" icon={settingsIcon} label={t("offerte.gegevens")} onClick={() => setActiveSectionId('__meta')} />
+          <RibbonButton helpId="quote.termijnen" icon={settingsIcon} label={t("offerte.termijnen")} onClick={() => setActiveSectionId('__termijnen')} />
+          <RibbonButton helpId="quote.garanties" icon={settingsIcon} label={t("offerte.garanties")} onClick={() => setActiveSectionId('__garanties')} />
         </RibbonGroup>
 
         <RibbonGroup label={t("offerte.version")}>
-          <RibbonButton
+          <RibbonButton helpId="quote.send"
             icon={reportIcon}
             label={t("offerte.send")}
             onClick={() => {
@@ -100,7 +101,7 @@ export default function OfferteTab() {
               createSnapshot(label, 'verstuurd');
             }}
           />
-          <RibbonButton
+          <RibbonButton helpId="quote.concept"
             icon={reportIcon}
             label={t("offerte.concept")}
             onClick={() => {
@@ -113,6 +114,7 @@ export default function OfferteTab() {
         <div className="ribbon-group">
           <div className="ribbon-group-content">
             <select
+              {...selectHelpProps('quote.template')}
               className="ribbon-select"
               onChange={(e) => {
                 const templates = getBuiltInTemplates();
@@ -136,8 +138,8 @@ export default function OfferteTab() {
         </div>
 
         <RibbonGroup label={t("offerte.export")}>
-          <RibbonButton icon={pdfExportIcon} label={t("offerte.pdfQuotation")} disabled={!isTauriEnvironment()} title={!isTauriEnvironment() ? t('offerte.desktopRequired') : undefined} onClick={() => void handleOutput('export')} />
-          <RibbonButton icon={printIcon} label={t("offerte.printBtn")} disabled={!isTauriEnvironment()} title={!isTauriEnvironment() ? t('offerte.desktopRequired') : undefined} onClick={() => void handleOutput('print')} />
+          <RibbonButton helpId="quote.pdf" icon={pdfExportIcon} label={t("offerte.pdfQuotation")} disabled={!isTauriEnvironment()} title={!isTauriEnvironment() ? t('offerte.desktopRequired') : undefined} onClick={() => void handleOutput('export')} />
+          <RibbonButton helpId="quote.print" icon={printIcon} label={t("offerte.printBtn")} disabled={!isTauriEnvironment()} title={!isTauriEnvironment() ? t('offerte.desktopRequired') : undefined} onClick={() => void handleOutput('print')} />
         </RibbonGroup>
       </div>
     </div>

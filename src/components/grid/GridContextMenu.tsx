@@ -7,6 +7,7 @@ import { canHaveMeasurementLines, hasMeasurementLines, newMeasurementLine } from
 import { MEASUREMENT_VIEWS } from './MeasurementLinesBlock';
 import { reducedRateUnavailable } from '@/services/project/projectCountry';
 import { countryName } from '@/utils/countries';
+import { assignBranch } from '@/services/grid/branchAssignment';
 import { formatNumberForEdit } from '@/utils/formatting';
 
 interface Props {
@@ -98,6 +99,9 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
     el.style.left = `${left}px`;
     el.style.top = `${top}px`;
   }, [x, y]);
+
+  const schedule = useAppStore(s => s.schedule);
+  const assignItemsToBranch = useAppStore(s => s.assignItemsToBranch);
 
   if (!item) return null;
 
@@ -356,6 +360,27 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
       className="grid-context-menu"
       style={{ left: x, top: y }}
     >
+      {schedule.branchesEnabled && !isFooterRow(item.id) && !item.rowType.startsWith('staart_') && (
+        <label className="grid-branch-assignment">
+          <span>{t('branches.assign')}</span>
+          <select aria-label={t('branches.assign')} value="" onKeyDown={event => { if (!event.ctrlKey && !event.metaKey && !['F1', 'Escape'].includes(event.key)) event.stopPropagation(); }}
+            onChange={event => {
+              const ids = selectedItems.some(selected => selected.id === item.id)
+                ? selectedItems.map(selected => selected.id) : [item.id];
+              assignItemsToBranch(ids, event.target.value);
+              onClose();
+            }}>
+            <option value="" disabled>{t('grid:columns.branch')}</option>
+            {(schedule.branches ?? []).map(branch => {
+              const ids = selectedItems.some(selected => selected.id === item.id)
+                ? selectedItems.map(selected => selected.id) : [item.id];
+              let disabled = false;
+              try { assignBranch(items, schedule, ids, branch.id); } catch { disabled = true; }
+              return <option key={branch.id} value={branch.id} disabled={disabled}>{branch.name}</option>;
+            })}
+          </select>
+        </label>
+      )}
       {menuItems.map((mi, i) =>
         mi.label === '-' ? (
           <div key={i} className="grid-context-menu-separator" />

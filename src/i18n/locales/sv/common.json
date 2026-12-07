@@ -388,7 +388,8 @@
     "enableHintPath": "Kalkyl → Varianter",
     "explain": "Skapa varianter som ett git-träd. Varje rad i kalkylen kan tilldelas en variant. Dubbelklicka på ett namn för att byta namn.",
     "empty": "Inga varianter ännu. Klicka nedan för att skapa ”main”.",
-    "createMain": "+ Skapa huvudgren"
+    "createMain": "+ Skapa huvudgren",
+    "assign": "Tilldela variant (inklusive underordnade rader)"
   },
   "projectInfo": {
     "title": "Projektuppgifter",
@@ -466,7 +467,7 @@
     "unknownError": "okänt fel",
     "errNotSignedIn": "⚠️ Inte (längre) inloggad på OpenAEC. Logga in igen via knappen uppe till höger och försök sedan på nytt.\n\n_Detalj: {{detail}}_",
     "errNoCredits": "⚠️ Din OpenAEC AI-kredit (tokens) är slut. Köp fler tokens i OpenAEC-portalen och försök igen.",
-    "errNoConnection": "⚠️ Ingen anslutning till OpenAEC-tjänsten. Körs kontoservern (localhost:4000)?\n\n_Detalj: {{detail}}_",
+    "errNoConnection": "⚠️ Ingen anslutning till OpenAEC-tjänsten. Kontrollera din internetanslutning och försök igen.\n\n_Detalj: {{detail}}_",
     "errServer": "⚠️ OpenAEC AI-tjänsten svarade med ett serverfel ({{status}}) — problemet ligger på serversidan.\n\n_Detalj: {{detail}}_",
     "errGeneric": "⚠️ AI-anropet misslyckades{{statusSuffix}}.\n\n_Detalj: {{detail}}_",
     "errTruncated": "⚠️ Svaret var för långt och klipptes av, så inga ändringar föreslogs. Be om färre rader åt gången.",
@@ -475,7 +476,9 @@
     "localTop": "De dyraste kapitlen:\n{{list}}",
     "localBvo": "Med en bruttoarea på {{bvo}} m² är självkostnaden **{{value}}/m²** exkl. moms.",
     "localNoBvo": "Ingen bruttoarea är angiven. Ange den i egenskapspanelen för att räkna ut kostnaden per m².",
-    "localHelp": "Jag kan hjälpa dig med frågor om din kalkyl. Prova till exempel:\n- ”Vad är totalsumman?”\n- ”Vilka kapitel är dyrast?”\n- ”Hur mycket per m²?”\n\n💡 För den fullständiga AI-assistenten: logga in med OpenAEC eller ange en Anthropic API-nyckel."
+    "localHelp": "Jag svarar på frågor utifrån den öppna kalkylen. Prova till exempel:\n- ”{{q1}}”\n- ”{{q2}}”\n- ”Vad kostar det per m²?”",
+    "localHelpAddLine": "Du kan också lägga till en rad, till exempel: ”{{example}}”. Förslaget visas först för granskning.",
+    "localHours": "Den här kalkylen innehåller totalt **{{hours}} arbetstimmar**."
   },
   "pdfViewer": {
     "openPdf": "📁 Öppna PDF",

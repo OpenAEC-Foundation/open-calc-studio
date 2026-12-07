@@ -30,6 +30,8 @@ export interface AppSettings {
    */
   lastCountry?: string;
   lastWorkspaceLayoutId?: string | null;
+  /** Expand the closing calculation below the estimate grid (#151). */
+  gridTotalsExpanded?: boolean;
 }
 
 const SETTINGS_KEY = 'settings';

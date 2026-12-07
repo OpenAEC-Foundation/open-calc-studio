@@ -108,7 +108,7 @@ export default function FindReplaceDialog({ open, onClose }: Props) {
   if (!open) return null;
 
   return (
-    <div className="find-replace" onKeyDown={(e) => { if (e.key === 'Escape') onClose(); }}>
+    <div className="find-replace" data-help-topic="editing" onKeyDown={(e) => { if (e.key === 'Escape') onClose(); }}>
       <div className="find-replace-row">
         <input
           ref={inputRef}

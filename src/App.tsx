@@ -51,6 +51,7 @@ import { useAppStore } from "./state/appStore";
 import { deserializeProject } from "./services/file/fileService";
 import { openProjectJson } from "./services/file/openProject";
 import { useKeyboardShortcuts } from "./hooks/useKeyboardShortcuts";
+import { onHelpRequest, type HelpRequest } from "./help/helpNavigation";
 import { fileNameFromPath, openDesktopFiles, useFileOperations } from "./hooks/useFileOperations";
 import { loadAllExtensions } from "./extensions";
 import { registerBuiltinExtensions } from "./extensions/builtinExtensions";
@@ -189,6 +190,13 @@ function App() {
   }, []);
 
   useKeyboardShortcuts({ onOpenSettings: () => setSettingsOpen(true) });
+
+  // F1 and help links open File → Help on the requested topic.
+  const [helpRequest, setHelpRequest] = useState<HelpRequest | null>(null);
+  useEffect(() => onHelpRequest((request) => {
+    setHelpRequest({ ...request });
+    setBackstageOpen(true);
+  }), []);
 
   // Load test-begroting on startup
   const defaultLoaded = useRef(false);
@@ -486,7 +494,7 @@ function App() {
       <div className="content">
         <WorkspaceNavigation onStart={() => setStartSidebarOpen(value => !value)} onSettings={() => setSettingsOpen(true)} />
         {startSidebarOpen && (
-          <div className="workspace-project-drawer" ref={projectDrawerRef} role="dialog" aria-modal="true" aria-label={t('start')}>
+          <div className="workspace-project-drawer" data-help-topic="first-estimate" ref={projectDrawerRef} role="dialog" aria-modal="true" aria-label={t('start')}>
             <button className="workspace-drawer-scrim" aria-label={t('close')} onClick={() => setStartSidebarOpen(false)} />
             <StartSidebar onLoadVoorbeeld={() => { loadVoorbeeldBudget(); setStartSidebarOpen(false); }} onClose={() => setStartSidebarOpen(false)} />
           </div>
@@ -623,6 +631,7 @@ function App() {
       {ownAssistant && showChatBubble && !showChatPanel && activeContentTab !== 'promptBudget' && activeContentTab !== 'wizard' && (
         <button
           className="chat-fab"
+          data-help-topic="assistant"
           onClick={() => useAppStore.getState().toggleChatPanel()}
           title={t('app.chatAssistant')}
           style={{ right: rightPanelOpen ? rightPanelWidth + 20 : 20 }}
@@ -638,8 +647,9 @@ function App() {
       <StatusBar />
       <Backstage
         open={backstageOpen}
-        onClose={() => setBackstageOpen(false)}
+        onClose={() => { setBackstageOpen(false); setHelpRequest(null); }}
         onOpenSettings={() => setSettingsOpen(true)}
+        helpRequest={helpRequest}
       />
       <SettingsDialog
         open={settingsOpen}

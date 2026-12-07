@@ -388,7 +388,8 @@
     "enableHintPath": "Anggaran → Varian",
     "explain": "Cipta varian seperti pokok git. Setiap baris dalam anggaran boleh diumpukkan kepada satu varian. Klik dua kali pada nama untuk menamakannya semula.",
     "empty": "Belum ada varian. Klik di bawah untuk mencipta 'main'.",
-    "createMain": "+ Cipta cabang utama"
+    "createMain": "+ Cipta cabang utama",
+    "assign": "Tetapkan kepada varian (termasuk baris anak)"
   },
   "projectInfo": {
     "title": "Maklumat projek",
@@ -466,7 +467,7 @@
     "unknownError": "ralat tidak diketahui",
     "errNotSignedIn": "⚠️ Anda tidak (lagi) log masuk ke OpenAEC. Log masuk semula melalui butang di kanan atas dan cuba lagi.\n\n_Butiran: {{detail}}_",
     "errNoCredits": "⚠️ Kredit AI OpenAEC (token) anda telah habis. Belilah token tambahan di portal OpenAEC dan cuba lagi.",
-    "errNoConnection": "⚠️ Tiada sambungan ke perkhidmatan OpenAEC. Adakah pelayan akaun sedang berjalan (localhost:4000)?\n\n_Butiran: {{detail}}_",
+    "errNoConnection": "⚠️ Tiada sambungan ke perkhidmatan OpenAEC. Semak sambungan internet anda dan cuba lagi.\n\n_Butiran: {{detail}}_",
     "errServer": "⚠️ Perkhidmatan AI OpenAEC memulangkan ralat pelayan ({{status}}) — ini masalah di pihak pelayan.\n\n_Butiran: {{detail}}_",
     "errGeneric": "⚠️ Panggilan AI gagal{{statusSuffix}}.\n\n_Butiran: {{detail}}_",
     "errTruncated": "⚠️ Jawapan terlalu panjang dan terpotong, jadi tiada perubahan dicadangkan. Minta lebih sedikit baris pada satu masa.",
@@ -475,7 +476,9 @@
     "localTop": "Bab yang paling mahal:\n{{list}}",
     "localBvo": "Dengan luas lantai kasar {{bvo}} m², harga kosnya ialah **{{value}}/m²** tidak termasuk SST.",
     "localNoBvo": "Luas lantai kasar belum ditetapkan. Tetapkannya melalui panel sifat untuk mengira kos setiap m².",
-    "localHelp": "Saya boleh membantu anda dengan soalan tentang anggaran anda. Cuba contohnya:\n- \"Berapakah jumlahnya?\"\n- \"Bab manakah yang paling mahal?\"\n- \"Berapa setiap m²?\"\n\n💡 Untuk pembantu AI sepenuhnya: log masuk dengan OpenAEC atau tetapkan kunci API Anthropic."
+    "localHelp": "Saya menjawab soalan terus daripada anggaran yang dibuka. Cuba contohnya:\n- \"{{q1}}\"\n- \"{{q2}}\"\n- \"Berapakah kos bagi setiap m²?\"",
+    "localHelpAddLine": "Anda juga boleh menambah baris, contohnya: \"{{example}}\". Cadangan dipaparkan dahulu untuk disemak.",
+    "localHours": "Anggaran ini mengandungi sejumlah **{{hours}} jam kerja**."
   },
   "pdfViewer": {
     "openPdf": "📁 Buka PDF",

@@ -1,0 +1,28 @@
+{
+  "menu": "Hjälp",
+  "title": "Hjälp",
+  "searchPlaceholder": "Sök i hjälpen och bland knappar …",
+  "searchLabel": "Sök i hjälpen",
+  "contents": "Innehåll",
+  "loading": "Läser in hjälpen …",
+  "englishOnly": "Den här sidan finns inte på ditt språk än, så den visas på engelska.",
+  "showButton": "Visa var knappen finns",
+  "showButtonTitle": "Stänger hjälpen och pekar ut knappen i appen",
+  "helpOnThis": "Hjälp för den här vyn (F1)",
+  "sections": {
+    "start": "Kom igång",
+    "estimate": "Kalkylering",
+    "files": "Filer och utbyte",
+    "reports": "Rapporter",
+    "models": "Ritningar och modeller",
+    "review": "Granskning och assistent",
+    "workspace": "Arbetsyta och inställningar",
+    "reference": "Referens"
+  },
+  "results": {
+    "commands": "Knappar",
+    "topics": "Hjälpavsnitt",
+    "none": "Inget hittades för ”{{query}}”.",
+    "noneHint": "Prova ett annat ord eller välj ett avsnitt i innehållet."
+  }
+}

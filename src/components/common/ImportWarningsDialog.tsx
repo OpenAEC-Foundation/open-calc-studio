@@ -146,6 +146,7 @@ export function ImportWarningsPanel({ source, payload, onClose }: PanelProps) {
       className={`import-warnings-panel${open ? " import-warnings-open" : ""}`}
       role="dialog"
       aria-modal="false"
+      data-help-topic="import"
       aria-labelledby="import-warnings-title"
       onKeyDown={(e) => {
         if (e.key === "Escape") { e.stopPropagation(); onClose(); }

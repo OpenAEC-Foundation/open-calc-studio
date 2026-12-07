@@ -22,7 +22,7 @@ export function RevisionDialog() {
       setError('');
     } catch (e) { setError(String(e)); }
   }
-  return <div className="resource-picker-overlay"><section ref={dialog} tabIndex={-1} className="resource-picker safeguard-dialog" role="dialog" aria-modal="true" aria-labelledby="revision-title" style={{ width: 'min(1000px,96vw)', maxHeight: '90vh', overflow: 'auto', padding: 20 }}>
+  return <div className="resource-picker-overlay"><section ref={dialog} tabIndex={-1} className="resource-picker safeguard-dialog" data-help-topic="price-sources" role="dialog" aria-modal="true" aria-labelledby="revision-title" style={{ width: 'min(1000px,96vw)', maxHeight: '90vh', overflow: 'auto', padding: 20 }}>
     <header><h2 id="revision-title">{uiText('revisions.title', 'Compare source revisions')}</h2><button onClick={() => { reset(); useAppStore.getState().closeDialog(); }}>{uiText('close', 'Close')}</button></header>
     <p>{uiText('revisions.explain', 'Add both source files first. IFC matches use unique GlobalIds and the exact quantity key. PDF comparisons show imported measurements; calibration and geometry require review in the drawing.')}</p>
     <select aria-label={uiText('revisions.type', 'Source type')} value={kind} onChange={e => { reset(); setKind(e.target.value as typeof kind); setPrevious(''); setNext(''); }}><option value="ifc">IFC</option><option value="pdf">PDF</option></select>

@@ -7,7 +7,8 @@ import { uiText } from '@/i18n/uiText';
 import appIcon from '@/assets/app-icon.svg';
 import { useBudgetReview } from '@/components/review/useBudgetReview';
 
-const views: { tab: ContentTab; key: string; label: string; path: string; group: 'estimate' | 'sources' }[] = [
+/** The views of the column; also the views the help search can point at (`nav.<key>`, issue #148). */
+export const WORKSPACE_VIEWS: readonly { tab: ContentTab; key: string; label: string; path: string; group: 'estimate' | 'sources' }[] = [
   { tab: 'grid', key: 'estimate', label: 'Estimate', path: 'M3 3h18v18H3zM3 9h18M9 3v18M3 15h18', group: 'estimate' },
   { tab: 'review', key: 'review', label: 'Review center', path: 'M12 3 3 7v6c0 5 9 9 9 9s9-4 9-9V7zM8 12l3 3 5-6', group: 'estimate' },
   { tab: 'promptBudget', key: 'prompt', label: 'Prompt & Estimate', path: 'M4 4h16v12H9l-5 4zM8 8h8M8 12h5', group: 'estimate' },
@@ -28,7 +29,7 @@ export function WorkspaceIcon({ path }: { path: string }) {
 }
 
 export function workspaceTitle(tab: ContentTab): string {
-  const view = views.find(v => v.tab === tab);
+  const view = WORKSPACE_VIEWS.find(v => v.tab === tab);
   // Alleen Offerte heeft geen eigen knop in de zijbalk.
   return view ? uiText(`shell.${view.key}`, view.label) : uiText('shell.quotation', 'Quotation');
 }
@@ -70,13 +71,13 @@ export function WorkspaceNavigation({ onStart, onSettings }: { onStart: () => vo
       <img src={appIcon} width="30" height="30" alt="" />
       <span><strong>Open Calc</strong><small>OpenAEC Studio</small></span>
     </button>
-    <button className="oa-button workspace-open" onClick={onStart} aria-label={projectsLabel} title={tip(projectsLabel)}><WorkspaceIcon path="M3 7h7l2 3h9v10H3zM3 7V4h6l2 3" /><span>{projectsLabel}</span></button>
+    <button className="oa-button workspace-open" data-help-id="nav.projects" onClick={onStart} aria-label={projectsLabel} title={tip(projectsLabel)}><WorkspaceIcon path="M3 7h7l2 3h9v10H3zM3 7V4h6l2 3" /><span>{projectsLabel}</span></button>
     <div className="workspace-nav-sections">
       {(['estimate', 'sources'] as const).map(group => <section key={group}>
         <h2 className="oa-mono-label">{group === 'estimate' ? uiText('shell.workspace', 'Workspace') : uiText('shell.sources', 'Drawings & data')}</h2>
-        {views.filter(v => v.group === group).map(view => {
+        {WORKSPACE_VIEWS.filter(v => v.group === group).map(view => {
           const label = uiText(`shell.${view.key}`, view.label);
-          return <button key={view.tab} className="workspace-nav-item" disabled={!hasDocument} aria-label={label} title={tip(label)} aria-current={active === view.tab && hasDocument ? 'page' : undefined} onClick={() => navigate(view.tab)}>
+          return <button key={view.tab} data-help-id={`nav.${view.key}`} className="workspace-nav-item" disabled={!hasDocument} aria-label={label} title={tip(label)} aria-current={active === view.tab && hasDocument ? 'page' : undefined} onClick={() => navigate(view.tab)}>
             <WorkspaceIcon path={view.path} /><span>{label}</span>
             {view.tab === 'review' && hasDocument && <small className="workspace-review-count" aria-label={uiText('review.badge', '{{count}} review issues', { count: report.counts.all })}>{report.counts.all}</small>}
           </button>;
@@ -85,7 +86,7 @@ export function WorkspaceNavigation({ onStart, onSettings }: { onStart: () => vo
     </div>
     <div className="workspace-nav-footer">
       <button className="workspace-nav-item workspace-nav-toggle" onClick={toggleCollapsed} aria-expanded={!collapsed} aria-label={toggleLabel} title={tip(toggleLabel)}><WorkspaceIcon path={collapsed ? 'M6 6l6 6-6 6M13 6l6 6-6 6' : 'M18 6l-6 6 6 6M11 6l-6 6 6 6'} /><span>{toggleLabel}</span></button>
-      <button className="workspace-nav-item" onClick={onSettings} aria-label={settingsLabel} title={tip(settingsLabel)}><WorkspaceIcon path={GEAR_PATH} /><span>{settingsLabel}</span></button>
+      <button className="workspace-nav-item" data-help-id="nav.preferences" onClick={onSettings} aria-label={settingsLabel} title={tip(settingsLabel)}><WorkspaceIcon path={GEAR_PATH} /><span>{settingsLabel}</span></button>
       <span className="workspace-version">Open Calc Studio · {__APP_VERSION__}</span>
     </div>
   </nav>;

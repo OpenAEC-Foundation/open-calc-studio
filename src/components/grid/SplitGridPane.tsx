@@ -2,6 +2,8 @@ import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
 import { formatCurrency } from '@/utils/formatting';
+import { variantCalculatedItems } from '@/services/grid/variantTotals';
+import { estimateTotals } from '@/services/grid/estimateTotals';
 import { formatUnit } from '@/i18n/formatUnit';
 import type { CostItem } from '@/types/costModel';
 
@@ -46,14 +48,14 @@ export const SplitGridPane: React.FC<SplitGridPaneProps> = ({ documentId, onClos
   const liveItems = useAppStore((s) => s.items);
   const doc = documents.find((d) => d.id === documentId);
   // Decimalen van de valuta van dít document (JPY 0, EUR 2).
-  const liveCurrency = useAppStore((s) => s.schedule.currency);
+  const liveSchedule = useAppStore((s) => s.schedule);
+  const liveCurrency = liveSchedule.currency;
   const currency = documentId === activeDocumentId ? liveCurrency : doc?.schedule?.currency;
 
   const items = useMemo(() => {
     if (!doc) return [];
-    if (documentId === activeDocumentId) return liveItems;
-    return doc.items;
-  }, [doc, documentId, activeDocumentId, liveItems]);
+    return variantCalculatedItems(documentId === activeDocumentId ? liveItems : doc.items, documentId === activeDocumentId ? liveSchedule : doc.schedule);
+  }, [doc, documentId, activeDocumentId, liveItems, liveSchedule]);
 
   const visibleItems = useMemo(() => getVisibleFromItems(items), [items]);
 
@@ -66,11 +68,7 @@ export const SplitGridPane: React.FC<SplitGridPaneProps> = ({ documentId, onClos
     );
   }
 
-  const total = visibleItems.reduce((sum, item) => {
-    // Only sum root-level items to avoid double-counting
-    if (!item.parentId) return sum + (item.total || 0);
-    return sum;
-  }, 0);
+  const total = estimateTotals(items).excl;
 
   return (
     <div className="split-pane">

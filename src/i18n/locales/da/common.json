@@ -388,7 +388,8 @@
     "enableHintPath": "Budget → Varianter",
     "explain": "Opret varianter som et git-træ. Hver linje i budgettet kan tildeles en variant. Dobbeltklik på et navn for at omdøbe det.",
     "empty": "Ingen varianter endnu. Klik nedenfor for at oprette “main”.",
-    "createMain": "+ Opret hovedgren"
+    "createMain": "+ Opret hovedgren",
+    "assign": "Tildel til variant (inklusive underliggende rækker)"
   },
   "projectInfo": {
     "title": "Projektoplysninger",
@@ -466,7 +467,7 @@
     "unknownError": "ukendt fejl",
     "errNotSignedIn": "⚠️ Ikke (længere) logget ind på OpenAEC. Log ind igen via knappen øverst til højre, og prøv så igen.\n\n_Detalje: {{detail}}_",
     "errNoCredits": "⚠️ Din OpenAEC AI-kredit (tokens) er brugt op. Køb flere tokens i OpenAEC-portalen, og prøv igen.",
-    "errNoConnection": "⚠️ Ingen forbindelse til OpenAEC-tjenesten. Kører kontoserveren (localhost:4000)?\n\n_Detalje: {{detail}}_",
+    "errNoConnection": "⚠️ Ingen forbindelse til OpenAEC-tjenesten. Kontrollér din internetforbindelse, og prøv igen.\n\n_Detalje: {{detail}}_",
     "errServer": "⚠️ OpenAEC AI-tjenesten returnerede en serverfejl ({{status}}) — det er et problem på serversiden.\n\n_Detalje: {{detail}}_",
     "errGeneric": "⚠️ AI-kaldet mislykkedes{{statusSuffix}}.\n\n_Detalje: {{detail}}_",
     "errTruncated": "⚠️ Svaret var for langt og blev afskåret, så der blev ikke foreslået ændringer. Bed om færre linjer ad gangen.",
@@ -475,7 +476,9 @@
     "localTop": "De dyreste kapitler:\n{{list}}",
     "localBvo": "Med et bruttoetageareal på {{bvo}} m² er kostprisen **{{value}}/m²** ekskl. moms.",
     "localNoBvo": "Der er ikke angivet noget bruttoetageareal. Angiv det i egenskabspanelet for at beregne prisen pr. m².",
-    "localHelp": "Jeg kan hjælpe dig med spørgsmål om dit budget. Prøv for eksempel:\n- “Hvad er totalen?”\n- “Hvilke kapitler er dyrest?”\n- “Hvor meget pr. m²?”\n\n💡 For den fulde AI-assistent: log ind med OpenAEC eller angiv en Anthropic API-nøgle."
+    "localHelp": "Jeg besvarer spørgsmål ud fra det åbne overslag. Prøv for eksempel:\n- »{{q1}}«\n- »{{q2}}«\n- »Hvad koster det pr. m²?«",
+    "localHelpAddLine": "Du kan også tilføje en linje, for eksempel: »{{example}}«. Forslaget vises først til gennemsyn.",
+    "localHours": "Dette overslag indeholder i alt **{{hours}} arbejdstimer**."
   },
   "pdfViewer": {
     "openPdf": "📁 Åbn PDF",
