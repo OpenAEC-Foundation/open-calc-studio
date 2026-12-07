@@ -16,8 +16,15 @@ function TitleBar({ onSettingsClick, onFeedbackClick }: TitleBarProps) {
   const { t } = useTranslation();
   const { undo, redo, setItems } = useAppStore();
   const { saveFile } = useFileOperations();
-  const undoAvailable = useAppStore((s) => s.undoStack.length > 0);
-  const redoAvailable = useAppStore((s) => s.redoStack.length > 0);
+  // Staat er een rekenblad open, dan werken deze knoppen op dat blad (zoals
+  // Ctrl+Z daar doet); anders op de begroting. Eerder bleven ze in een blad grijs.
+  const openSheetId = useAppStore((s) => (s.activeContentTab === 'spreadsheet' ? s.activeSubSheetId : null));
+  const undoAvailable = useAppStore((s) => openSheetId
+    ? s.spreadsheetUndo.some((e) => e.sheetId === openSheetId)
+    : s.undoStack.length > 0);
+  const redoAvailable = useAppStore((s) => openSheetId
+    ? s.spreadsheetRedo.some((e) => e.sheetId === openSheetId)
+    : s.redoStack.length > 0);
   const activeDoc = useAppStore((s) => s.documents.find((d) => d.id === s.activeDocumentId));
   const [isMaximized, setIsMaximized] = useState(false);
   const [isMacOS, setIsMacOS] = useState(false);
@@ -79,14 +86,16 @@ function TitleBar({ onSettingsClick, onFeedbackClick }: TitleBarProps) {
   }, []);
 
   const handleUndo = useCallback(() => {
+    if (openSheetId) { useAppStore.getState().undoSpreadsheet(openSheetId); return; }
     const restored = undo();
     if (restored) setItems(restored);
-  }, [undo, setItems]);
+  }, [undo, setItems, openSheetId]);
 
   const handleRedo = useCallback(() => {
+    if (openSheetId) { useAppStore.getState().redoSpreadsheet(openSheetId); return; }
     const restored = redo();
     if (restored) setItems(restored);
-  }, [redo, setItems]);
+  }, [redo, setItems, openSheetId]);
 
   const getWindow = useCallback(async () => {
     if (!appWindowRef.current) {

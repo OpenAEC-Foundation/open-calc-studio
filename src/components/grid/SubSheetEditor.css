@@ -9,6 +9,8 @@
   outline: none;
   background: var(--theme-bg);
 }
+/* Toetsenbordfocus op het blad is te zien aan de omlijnde cel, niet aan een kader om alles. */
+.subsheet-container:focus-visible { outline: none; }
 
 .subsheet-formula-bar {
   display: flex;
@@ -49,6 +51,9 @@
 .subsheet-grid-wrapper {
   flex: 1;
   overflow: auto;
+  /* Naast en onder het blad: de kleur van het venster, zodat het blad zelf
+     als wit vel te zien is. */
+  background: var(--theme-bg);
 }
 
 .subsheet-grid {
@@ -56,6 +61,10 @@
   font-size: 11px;
   font-family: inherit;
   table-layout: fixed;
+  /* Cellen in de kleur van het werkvlak (wit in het lichte thema), net als
+     de begroting; de koppen zijn getint. Eerder was dat andersom en leek
+     het blad uitgeschakeld. */
+  background: var(--theme-content-bg, var(--theme-surface));
   /* Use CSS `zoom` instead of `transform: scale()` so position:sticky on
    * column/row headers keeps working. transform creates a containing block
    * that breaks sticky in Chromium. */
@@ -63,7 +72,7 @@
 }
 
 .subsheet-corner {
-  background: var(--theme-surface);
+  background: var(--theme-bg);
   border: 1px solid var(--theme-border);
   position: sticky;
   top: 0;
@@ -72,7 +81,7 @@
 }
 
 .subsheet-col-header {
-  background: var(--theme-surface);
+  background: var(--theme-bg);
   border: 1px solid var(--theme-border);
   font-weight: 500;
   font-size: 10px;
@@ -87,7 +96,7 @@
 }
 
 .subsheet-row-header {
-  background: var(--theme-surface);
+  background: var(--theme-bg);
   border: 1px solid var(--theme-border);
   font-weight: 400;
   font-size: 10px;
@@ -110,8 +119,44 @@
   overflow: hidden;
 }
 
+/* Koppen van de kolommen en rijen waar de selectie in staat. */
+.subsheet-col-header.in-selection,
+.subsheet-row-header.in-selection {
+  background: var(--theme-hover-strong, var(--theme-hover));
+  color: var(--theme-text);
+  font-weight: 600;
+}
+
+.subsheet-corner,
+.subsheet-col-header,
+.subsheet-row-header {
+  cursor: pointer;
+}
+
+/* Greep op de rechterrand van een kolomkop: slepen = breedte, dubbelklik = passend. */
+.subsheet-col-resize {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-end: 0;
+  width: 6px;
+  cursor: col-resize;
+}
+.subsheet-col-resize:hover,
+.subsheet-col-resize.dragging {
+  background: var(--theme-accent);
+  opacity: 0.6;
+}
+.subsheet-grid.resizing,
+.subsheet-grid.resizing .subsheet-cell {
+  cursor: col-resize;
+  user-select: none;
+}
+
+/* --theme-active is in de lichte thema's een lichte tint: de cursor was
+   nauwelijks te zien. De focuskleur is in elk thema duidelijk. */
 .subsheet-cell.active {
-  outline: 2px solid var(--theme-active);
+  outline: 2px solid var(--theme-focus-color, var(--theme-accent));
   outline-offset: -1px;
   z-index: 1;
 }
@@ -163,7 +208,7 @@
 }
 
 .subsheet-formula-input:focus {
-  border-color: var(--theme-active);
+  border-color: var(--theme-focus-color, var(--theme-accent));
 }
 
 .subsheet-formula-input::placeholder {
