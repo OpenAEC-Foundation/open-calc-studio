@@ -12,6 +12,7 @@
     "offerte": "Tilbud",
     "afmetingenstaat": "Opmåling",
     "standvanhetwerk": "Stadeopgørelse",
+    "termijnstaat": "Acontoopgørelse",
     "report": "Rapport",
     "budget": "Budget",
     "budgetReport": "Budgetrapport"
@@ -74,6 +75,17 @@
     "missing": "{{number}} post(er) med registrerede mængder findes ikke længere i dette overslag og er ikke med i beløbene.",
     "none": "Der er endnu ingen rate. Opret en under Udførelse.",
     "noPosts": "Dette overslag har endnu ingen poster."
+  },
+  "certificate": {
+    "valueToDate": "Værdi af udført arbejde til og med denne rate",
+    "lessPrevious": "Fradrag: tidligere rater",
+    "lessRetention": "Fradrag: tilbageholdelse {{percent}} %",
+    "lessAdvance": "Fradrag: modregning af forskud",
+    "payableExcl": "Til betaling ekskl. moms",
+    "vat": "Moms",
+    "payableIncl": "Til betaling inkl. moms",
+    "provisional": "Foreløbig: denne rate er endnu ikke låst.",
+    "lockedOn": "Låst den {{date}}."
   },
   "measurements": {
     "count": "Antal",

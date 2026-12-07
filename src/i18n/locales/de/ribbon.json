@@ -147,6 +147,8 @@
     "viewAfmetingenstaatTitle": "Aufmaß — die Aufmaßzeilen je Position, als Anlage zur Kalkulation",
     "viewStandVanHetWerk": "Leistungsstand",
     "viewStandVanHetWerkTitle": "Leistungsstand — je Position, was kalkuliert ist und was bis einschließlich des gewählten Abschlags ausgeführt wurde",
+    "viewTermijnstaat": "Abschlag",
+    "viewTermijnstaatTitle": "Abschlagsrechnung — was der Auftraggeber für den gewählten Abschlag zahlt: Wert der Leistung, Sicherheitseinbehalt, Vorauszahlung und MwSt.",
     "properties": "Eigenschaften",
     "propertiesTitle": "Berichtseigenschaften: Mengen ein/aus, Änderungshervorhebungen",
     "logos": "Logos",

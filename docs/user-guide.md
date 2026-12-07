@@ -29,6 +29,7 @@ To install the app, pick the installer for your computer under [Downloads](../RE
   - [Execution: record the work per term](#execution-record-the-work-per-term)
   - [Reading the figures in Execution](#reading-the-figures-in-execution)
   - [Lock a term in Execution](#lock-a-term-in-execution)
+  - [Payment certificate for a term](#payment-certificate-for-a-term)
 - Files and exchange
   - [Save, open and recover](#save-open-and-recover)
   - [Importing files](#importing-files)
@@ -618,7 +619,7 @@ Earlier terms that are still open are locked too; the program asks first. The ta
 ### What a locked term does
 
 - Its fields, name and period can no longer be changed, and it cannot be deleted.
-- The table and the report **Progress** show the items, estimated quantities, prices and contract sum of the day it was locked. An item that was deleted from the estimate afterwards is still there.
+- The table and the reports **Progress** and **Certificate** show the items, estimated quantities, prices and contract sum of the day it was locked. An item that was deleted from the estimate afterwards is still there.
 - A term after it that is still open follows the estimate of today, also in what it shows for the earlier terms. After a price change the two can therefore differ.
 
 ### Open a locked term again
@@ -626,6 +627,36 @@ Earlier terms that are still open are locked too; the program asks first. The ta
 Open the panel of the term and click **Unlock**. The term then follows the estimate of today again; the figures of the day it was locked are gone. Only the latest locked term can be opened: with a later term locked, unlock that one first. `Ctrl+Z` undoes locking and unlocking.
 
 How to fill in a term is explained in [Execution: record the work per term](#execution-record-the-work-per-term).
+
+## Payment certificate for a term
+
+Use the payment certificate when you invoice a term: one page that shows what the client owes for it. The figures come from **Execution** and from the contract data of the project.
+
+### Make the certificate
+
+1. Fill in the term in **Execution**. See [Execution: record the work per term](#execution-record-the-work-per-term).
+2. On the **Reports** tab, click **Certificate**.
+3. Choose the term in the bar above the report.
+4. Click **PDF Export** or **Print**.
+
+### What the lines mean
+
+| Line | What it is |
+| --- | --- |
+| **Contract sum excl. VAT** | The agreed sum, or the total of the estimate when none is entered |
+| **Value of the work up to and including this term** | The share of the work that is done, taken of the contract sum |
+| **Less: previous terms** | What the certificate of the term before this one came to |
+| **This term** | The difference: what this term adds |
+| **Less: retention** | The percentage withheld from this term |
+| **Less: advance payment settled** | The part of the advance that is settled in this term |
+| **Payable excl. VAT** | This term less retention and advance |
+| **VAT** and **Payable incl. VAT** | VAT in the proportion the estimate has it, and the amount to pay |
+
+Retention and advance come from **Budget › Project details**, card **Contract**: **Retention per certificate (%)** and **Advance payment excl. VAT (€)**. Lines that do not apply are left out. The advance is settled in step with the work: at 40% complete, 40% of the advance is settled.
+
+### Provisional or final
+
+The note under the table says whether the term is locked. While it is open the certificate is provisional and follows every change in the estimate. Lock the term when you send the certificate; see [Lock a term in Execution](#lock-a-term-in-execution). The next term then takes this one off as it stood, also when prices or the contract sum change later.
 
 ## Save, open and recover
 
@@ -819,10 +850,11 @@ On the **Reports** tab, in the **Reporting** group, click the report you need. T
 | **Client budget** | An overview for the client's management |
 | **Measurements** | The measurement lines of each item, as an appendix to the estimate |
 | **Progress** | The state of the work for one term: per item what was estimated and what is done in previous terms, in this term and in total |
+| **Certificate** | What the client pays for one term: value of the work, previous terms, retention, advance and VAT |
 
 When the estimate has variants, the report shows only the chosen variant. See [Variants](#variants).
 
-**Progress** is about one term from [Execution: record the work per term](#execution-record-the-work-per-term). In the bar above the report you choose the term. Tick **At contract sum level** to show the amounts with the markups instead of in direct costs. With this report open, **Excel Export** saves it as an Excel file with the same lines and amounts.
+**Progress** and **Certificate** are about one term from [Execution: record the work per term](#execution-record-the-work-per-term). In the bar above the report you choose the term. For **Progress**, tick **At contract sum level** to show the amounts with the markups instead of in direct costs; with that report open, **Excel Export** saves it as an Excel file with the same lines and amounts. The lines of the certificate are explained in [Payment certificate for a term](#payment-certificate-for-a-term).
 
 ### Options
 

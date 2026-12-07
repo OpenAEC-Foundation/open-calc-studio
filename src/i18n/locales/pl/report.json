@@ -12,6 +12,7 @@
     "offerte": "Oferta",
     "afmetingenstaat": "Przedmiar",
     "standvanhetwerk": "Stan zaawansowania robót",
+    "termijnstaat": "Świadectwo płatności",
     "report": "Raport",
     "budget": "Kosztorys",
     "budgetReport": "Raport kosztorysu"
@@ -74,6 +75,17 @@
     "missing": "Pozycje z zapisanymi ilościami, których nie ma już w tym kosztorysie: {{number}}. Nie są wliczane do kwot.",
     "none": "Nie ma jeszcze żadnego etapu. Utwórz go na ekranie Realizacja.",
     "noPosts": "Ten kosztorys nie ma jeszcze pozycji."
+  },
+  "certificate": {
+    "valueToDate": "Wartość robót do tego etapu włącznie",
+    "lessPrevious": "Potrącenie: poprzednie etapy",
+    "lessRetention": "Potrącenie: kaucja zatrzymana {{percent}}%",
+    "lessAdvance": "Potrącenie: rozliczenie zaliczki",
+    "payableExcl": "Do zapłaty netto",
+    "vat": "VAT",
+    "payableIncl": "Do zapłaty brutto",
+    "provisional": "Wstępne: ten etap nie jest jeszcze zablokowany.",
+    "lockedOn": "Zablokowano {{date}}."
   },
   "measurements": {
     "count": "Szt.",

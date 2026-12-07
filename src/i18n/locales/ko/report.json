@@ -12,6 +12,7 @@
     "offerte": "견적서",
     "afmetingenstaat": "물량 산출서",
     "standvanhetwerk": "기성 내역서",
+    "termijnstaat": "기성 청구서",
     "report": "보고서",
     "budget": "내역서",
     "budgetReport": "내역서 보고서"
@@ -74,6 +75,17 @@
     "missing": "수량이 기록된 항목 {{number}}개가 이 견적에 더 이상 없어 금액에서 제외됩니다.",
     "none": "아직 기성이 없습니다. 시공 화면에서 새로 만드세요.",
     "noPosts": "이 견적에는 아직 항목이 없습니다."
+  },
+  "certificate": {
+    "valueToDate": "이번 기성까지의 누계 기성 금액",
+    "lessPrevious": "공제: 이전 기성",
+    "lessRetention": "공제: 유보금 {{percent}}%",
+    "lessAdvance": "공제: 선급금 정산",
+    "payableExcl": "지급액(부가세 제외)",
+    "vat": "부가세",
+    "payableIncl": "지급액(부가세 포함)",
+    "provisional": "잠정: 이 기성은 아직 잠기지 않았습니다.",
+    "lockedOn": "{{date}}에 잠갔습니다."
   },
   "measurements": {
     "count": "개수",

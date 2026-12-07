@@ -17,6 +17,7 @@ import {
   reportNacalculatieIcon,
   reportAfmetingenstaatIcon,
   reportStandVanHetWerkIcon,
+  reportTermijnstaatIcon,
   reportBouw1Icon,
   reportBouw2Icon,
   reportDirectieIcon,
@@ -43,6 +44,7 @@ const REPORT_VIEWS: { value: ReportView; helpId: RibbonCommandId; labelKey: stri
   { value: 'directie', helpId: 'reports.directie', labelKey: 'rapportage.viewDirectie', icon: reportDirectieIcon, titleKey: 'rapportage.viewDirectieTitle' },
   { value: 'afmetingenstaat', helpId: 'reports.afmetingenstaat', labelKey: 'rapportage.viewAfmetingenstaat', icon: reportAfmetingenstaatIcon, titleKey: 'rapportage.viewAfmetingenstaatTitle' },
   { value: 'standvanhetwerk', helpId: 'reports.standvanhetwerk', labelKey: 'rapportage.viewStandVanHetWerk', icon: reportStandVanHetWerkIcon, titleKey: 'rapportage.viewStandVanHetWerkTitle' },
+  { value: 'termijnstaat', helpId: 'reports.termijnstaat', labelKey: 'rapportage.viewTermijnstaat', icon: reportTermijnstaatIcon, titleKey: 'rapportage.viewTermijnstaatTitle' },
 ];
 
 export default function RapportageTab() {

@@ -12,6 +12,7 @@
     "offerte": "Sebut harga",
     "afmetingenstaat": "Buku ukuran",
     "standvanhetwerk": "Penyata kemajuan kerja",
+    "termijnstaat": "Sijil bayaran",
     "report": "Laporan",
     "budget": "Anggaran",
     "budgetReport": "Laporan anggaran"
@@ -74,6 +75,17 @@
     "missing": "{{number}} item dengan kuantiti yang direkodkan tiada lagi dalam anggaran ini dan tidak dikira dalam amaun.",
     "none": "Belum ada bayaran. Cipta satu dalam Pelaksanaan.",
     "noPosts": "Anggaran ini belum mempunyai item."
+  },
+  "certificate": {
+    "valueToDate": "Nilai kerja sehingga dan termasuk bayaran ini",
+    "lessPrevious": "Tolak: bayaran terdahulu",
+    "lessRetention": "Tolak: wang tahanan {{percent}}%",
+    "lessAdvance": "Tolak: bayaran balik pendahuluan",
+    "payableExcl": "Perlu dibayar tidak termasuk SST",
+    "vat": "SST",
+    "payableIncl": "Perlu dibayar termasuk SST",
+    "provisional": "Sementara: bayaran ini belum dikunci.",
+    "lockedOn": "Dikunci pada {{date}}."
   },
   "measurements": {
     "count": "Bil.",

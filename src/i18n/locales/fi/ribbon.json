@@ -147,6 +147,8 @@
     "viewAfmetingenstaatTitle": "Määräluettelo — kunkin nimikkeen mittarivit kustannusarvion liitteenä",
     "viewStandVanHetWerk": "Valmiustilanne",
     "viewStandVanHetWerkTitle": "Työn valmiustilanne — nimikkeittäin, mitä on arvioitu ja mitä on tehty valitun maksuerän loppuun mennessä",
+    "viewTermijnstaat": "Maksuerä",
+    "viewTermijnstaatTitle": "Maksuerälaskelma — mitä tilaaja maksaa valitusta maksuerästä: työn arvo, pidätys, ennakkomaksu ja alv",
     "properties": "Ominaisuudet",
     "propertiesTitle": "Raportin ominaisuudet: määrät päälle/pois, muutoskorostukset",
     "logos": "Logot",

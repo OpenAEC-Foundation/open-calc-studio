@@ -37,8 +37,10 @@ Volledige release-informatie: [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46
   directe kosten of op het niveau van de aanneemsom, als PDF en via
   **Excel Export** als Excel-bestand. Een termijn kun je **vastzetten**:
   hij houdt dan de posten, hoeveelheden, prijzen en aanneemsom van die dag,
-  ook als de begroting later verandert. Drie helppagina's leggen de weergave
-  uit.
+  ook als de begroting later verandert. Nieuw rapport **Termijnstaat**: wat
+  de opdrachtgever voor de gekozen termijn betaalt, van de waarde van het
+  werk via vorige termijnen, inhouding en verrekening van het voorschot naar
+  het bedrag incl. btw. Vier helppagina's leggen de weergave uit.
 
 ## 2026.46.1: PDF's in de webversie, varianten en gedeeld kostenprofiel
 

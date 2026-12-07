@@ -42,7 +42,7 @@ function dateText(iso: string, intlLocale: string): string {
 }
 
 /** "Termijn 3 · 1 oktober 2026 – 31 oktober 2026 · ruwbouw gereed": which term the report is about. */
-export function progressTermLine(report: ProgressReport, ctx: ReportContext): string {
+export function progressTermLine(report: Pick<ProgressReport, 'termNumber' | 'termName' | 'periodStart' | 'periodEnd'>, ctx: ReportContext): string {
   const { t } = ctx;
   const from = report.periodStart ? dateText(report.periodStart, ctx.intlLocale) : '';
   const to = report.periodEnd ? dateText(report.periodEnd, ctx.intlLocale) : '';

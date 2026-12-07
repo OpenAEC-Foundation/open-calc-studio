@@ -148,6 +148,8 @@
     "viewAfmetingenstaatTitle": "Antemăsurătoare — liniile de măsurătoare ale fiecărei poziții, ca anexă la deviz",
     "viewStandVanHetWerk": "Stadiu lucrări",
     "viewStandVanHetWerkTitle": "Stadiul lucrărilor — pe articol, ce este prevăzut în deviz și ce s-a executat până la situația aleasă inclusiv",
+    "viewTermijnstaat": "Situație plată",
+    "viewTermijnstaatTitle": "Situație de plată — ce plătește beneficiarul pentru situația aleasă: valoarea lucrărilor, reținere, avans și TVA",
     "properties": "Proprietăți",
     "propertiesTitle": "Proprietăți raport: cantități pornit/oprit, evidențierea modificărilor",
     "logos": "Logouri",

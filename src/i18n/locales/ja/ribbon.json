@@ -147,6 +147,8 @@
     "viewAfmetingenstaatTitle": "数量明細書 — 各項目の数量明細行（積算の添付資料）",
     "viewStandVanHetWerk": "出来高調書",
     "viewStandVanHetWerkTitle": "出来高調書 — 項目ごとに、見積の金額と、選択した出来高までに施工した分を示します",
+    "viewTermijnstaat": "出来高請求書",
+    "viewTermijnstaatTitle": "出来高請求書 — 選択した出来高について発注者が支払う金額（出来高金額、保留金、前払金、消費税）を示します",
     "properties": "プロパティ",
     "propertiesTitle": "帳票プロパティ：数量の表示切替、変更の強調表示",
     "logos": "ロゴ",

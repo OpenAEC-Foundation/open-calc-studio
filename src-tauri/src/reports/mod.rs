@@ -7,6 +7,7 @@ mod ibis;
 mod staart;
 pub mod measurements;
 pub mod progress;
+pub mod certificate;
 
 use serde::Deserialize;
 use std::collections::HashMap;
@@ -47,6 +48,10 @@ pub struct ReportRequest {
     /// `report_view == "standvanhetwerk"`. Zie progress.rs.
     #[serde(default)]
     pub progress_report: Option<progress::ProgressReport>,
+    /// Termijnstaat (#142), door de app uitgerekend; alleen bij
+    /// `report_view == "termijnstaat"`. Zie certificate.rs.
+    #[serde(default)]
+    pub payment_certificate: Option<certificate::PaymentCertificate>,
 }
 
 impl ReportRequest {

@@ -148,6 +148,8 @@
     "viewAfmetingenstaatTitle": "Izmjera — retci izmjere za svaku stavku, kao prilog troškovniku",
     "viewStandVanHetWerk": "Stanje radova",
     "viewStandVanHetWerkTitle": "Stanje radova — po stavci što je predviđeno troškovnikom i što je izvedeno zaključno s odabranom situacijom",
+    "viewTermijnstaat": "Situacija",
+    "viewTermijnstaatTitle": "Privremena situacija — što naručitelj plaća za odabranu situaciju: vrijednost radova, zadržani iznos, predujam i PDV",
     "properties": "Svojstva",
     "propertiesTitle": "Svojstva izvještaja: količine uključeno/isključeno, isticanje promjena",
     "logos": "Logotipi",

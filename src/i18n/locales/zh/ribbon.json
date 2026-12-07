@@ -147,6 +147,8 @@
     "viewAfmetingenstaatTitle": "工程量计算书 — 每个项目的计量明细行，作为预算附件",
     "viewStandVanHetWerk": "工程进度",
     "viewStandVanHetWerkTitle": "工程进度表 — 逐项列出估算金额以及截至所选期次已完成的金额",
+    "viewTermijnstaat": "支付证书",
+    "viewTermijnstaatTitle": "进度款支付证书 — 业主就所选期次应支付的金额：已完工程价值、保留金、预付款和增值税",
     "properties": "属性",
     "propertiesTitle": "报表属性：工程量开／关、修订高亮",
     "logos": "标识",

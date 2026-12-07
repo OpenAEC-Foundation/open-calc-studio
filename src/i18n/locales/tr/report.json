@@ -12,6 +12,7 @@
     "offerte": "Teklif",
     "afmetingenstaat": "Metraj cetveli",
     "standvanhetwerk": "İşin ilerleme durumu",
+    "termijnstaat": "Hakediş raporu",
     "report": "Rapor",
     "budget": "Keşif",
     "budgetReport": "Keşif raporu"
@@ -74,6 +75,17 @@
     "missing": "Miktar girilmiş {{number}} kalem artık bu keşifte yok ve tutarlara dahil edilmiyor.",
     "none": "Henüz hakediş yok. Uygulama ekranında bir hakediş oluşturun.",
     "noPosts": "Bu keşifte henüz kalem yok."
+  },
+  "certificate": {
+    "valueToDate": "Bu hakedişe kadar (dahil) yapılan işin tutarı",
+    "lessPrevious": "Düşülen: önceki hakedişler",
+    "lessRetention": "Düşülen: teminat kesintisi %{{percent}}",
+    "lessAdvance": "Düşülen: avans mahsubu",
+    "payableExcl": "Ödenecek tutar (KDV hariç)",
+    "vat": "KDV",
+    "payableIncl": "Ödenecek tutar (KDV dahil)",
+    "provisional": "Taslak: bu hakediş henüz kilitlenmedi.",
+    "lockedOn": "{{date}} tarihinde kilitlendi."
   },
   "measurements": {
     "count": "Adet",

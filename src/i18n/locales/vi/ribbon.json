@@ -147,6 +147,8 @@
     "viewAfmetingenstaatTitle": "Bảng đo bóc khối lượng — các dòng đo bóc của từng hạng mục, làm phụ lục dự toán",
     "viewStandVanHetWerk": "Tiến độ",
     "viewStandVanHetWerkTitle": "Báo cáo tiến độ công việc — theo từng hạng mục: phần đã lập dự toán và phần đã thực hiện đến hết đợt đã chọn",
+    "viewTermijnstaat": "Chứng chỉ",
+    "viewTermijnstaatTitle": "Chứng chỉ thanh toán — số tiền chủ đầu tư trả cho đợt đã chọn: giá trị công việc, khoản giữ lại, tạm ứng và thuế GTGT",
     "properties": "Thuộc tính",
     "propertiesTitle": "Thuộc tính báo cáo: bật/tắt khối lượng, tô sáng thay đổi",
     "logos": "Logo",

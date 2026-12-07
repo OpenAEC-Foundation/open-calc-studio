@@ -122,6 +122,7 @@ export const RIBBON_COMMANDS = {
   'reports.directie': reports(reporting, r('rapportage.viewDirectie')),
   'reports.afmetingenstaat': reports(reporting, r('rapportage.viewAfmetingenstaat')),
   'reports.standvanhetwerk': reports(reporting, r('rapportage.viewStandVanHetWerk')),
+  'reports.termijnstaat': reports(reporting, r('rapportage.viewTermijnstaat')),
   'reports.properties': reports(reportDisplay, r('rapportage.properties')),
   'reports.pageA4': reports(reportDisplay, literal('A4')),
   'reports.pageA3': reports(reportDisplay, literal('A3')),

@@ -12,6 +12,7 @@
     "offerte": "Oferta",
     "afmetingenstaat": "Mediciones",
     "standvanhetwerk": "Estado de avance de la obra",
+    "termijnstaat": "Certificación de obra",
     "report": "Informe",
     "budget": "Presupuesto",
     "budgetReport": "Informe del presupuesto"
@@ -74,6 +75,17 @@
     "missing": "{{number}} partida(s) con cantidades registradas ya no están en este presupuesto y no cuentan en los importes.",
     "none": "Todavía no hay ninguna certificación. Cree una en Ejecución.",
     "noPosts": "Este presupuesto aún no tiene partidas."
+  },
+  "certificate": {
+    "valueToDate": "Valor de la obra ejecutada hasta esta certificación inclusive",
+    "lessPrevious": "A deducir: certificaciones anteriores",
+    "lessRetention": "A deducir: retención {{percent}} %",
+    "lessAdvance": "A deducir: amortización del anticipo",
+    "payableExcl": "A pagar sin IVA",
+    "vat": "IVA",
+    "payableIncl": "A pagar con IVA",
+    "provisional": "Provisional: esta certificación aún no está bloqueada.",
+    "lockedOn": "Bloqueada el {{date}}."
   },
   "measurements": {
     "count": "Uds.",

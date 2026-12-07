@@ -12,6 +12,7 @@
     "offerte": "Tilbud",
     "afmetingenstaat": "Målebok",
     "standvanhetwerk": "Status for arbeidet",
+    "termijnstaat": "Avdragsoppgjør",
     "report": "Rapport",
     "budget": "Kalkyle",
     "budgetReport": "Kalkylerapport"
@@ -74,6 +75,17 @@
     "missing": "{{number}} post(er) med registrerte mengder finnes ikke lenger i denne kalkylen og er ikke med i beløpene.",
     "none": "Det finnes ikke noe avdrag ennå. Opprett et under Utførelse.",
     "noPosts": "Denne kalkylen har ingen poster ennå."
+  },
+  "certificate": {
+    "valueToDate": "Verdi av utført arbeid til og med dette avdraget",
+    "lessPrevious": "Fradrag: tidligere avdrag",
+    "lessRetention": "Fradrag: tilbakeholdt beløp {{percent}} %",
+    "lessAdvance": "Fradrag: avregning av forskudd",
+    "payableExcl": "Å betale eks. mva.",
+    "vat": "Mva.",
+    "payableIncl": "Å betale inkl. mva.",
+    "provisional": "Foreløpig: dette avdraget er ikke låst ennå.",
+    "lockedOn": "Låst {{date}}."
   },
   "measurements": {
     "count": "Antall",

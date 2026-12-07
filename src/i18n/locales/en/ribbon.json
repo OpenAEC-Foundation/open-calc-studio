@@ -147,6 +147,8 @@
     "viewAfmetingenstaatTitle": "Measurement sheet — the measurement lines of each item, as an appendix to the budget",
     "viewStandVanHetWerk": "Progress",
     "viewStandVanHetWerkTitle": "Progress statement — per item what was estimated and what is done up to the chosen term",
+    "viewTermijnstaat": "Certificate",
+    "viewTermijnstaatTitle": "Payment certificate — what the client pays for the chosen term: value of the work, retention, advance and VAT",
     "properties": "Properties",
     "propertiesTitle": "Report properties: quantities on/off, change highlights",
     "logos": "Logos",

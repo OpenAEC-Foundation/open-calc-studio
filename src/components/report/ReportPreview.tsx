@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
 import { measurementSheetFor, reportRequestItems, reportRequestSchedule } from '@/services/print/reportRequest';
 import { progressReportFor, progressReportTermId } from '@/services/print/progressReportRequest';
+import { paymentCertificateFor } from '@/services/print/paymentCertificateRequest';
 import { readExecution, termNumbers } from '@/services/execution/executionStatement';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { getReportRequestLocale } from '@/i18n/reportI18n';
@@ -30,7 +31,7 @@ export const ReportPreview: React.FC = () => {
     pageOrientation, pageSize, includeCover, includeSummary, setSchedule,
     reportTermId, setReportTermId, reportProgressAtContract, setReportProgressAtContract,
   } = useAppStore();
-  // The report "Stand van het werk" is about one term: the chosen one, or the latest.
+  // The report "Stand van het werk" and the payment certificate are about one term: the chosen one, or the latest.
   const execution = useMemo(() => readExecution(schedule.execution), [schedule.execution]);
   const numbers = useMemo(() => termNumbers(execution), [execution]);
   const progressTermId = progressReportTermId(schedule, reportTermId);
@@ -89,6 +90,7 @@ export const ReportPreview: React.FC = () => {
           reportView,
           measurementSheet: measurementSheetFor(reportView, reportItems, schedule),
           progressReport: progressReportFor(reportView, reportItems, schedule),
+          paymentCertificate: paymentCertificateFor(reportView, reportItems, schedule),
           pageSize,
           pageOrientation,
           showHoeveelheid: reportShowQuantities,
@@ -159,17 +161,20 @@ export const ReportPreview: React.FC = () => {
             {t('report.subtotalsOnly')}
           </label>
         )}
-        {reportView === 'standvanhetwerk' && execution.terms.length > 0 && (
+        {(reportView === 'standvanhetwerk' || reportView === 'termijnstaat') && execution.terms.length > 0 && (
           <>
             <select className="oa-field oa-field--compact report-toolbar-term" aria-label={t('execution.termPicker')} value={progressTermId ?? ''} onChange={(e) => setReportTermId(e.target.value)}>
               {execution.terms.map((term, index) => (
                 <option key={term.id} value={term.id}>{[t('execution.term', { number: numbers[index] }), term.description.trim()].filter(Boolean).join(' · ')}</option>
               ))}
             </select>
-            <label className="report-toolbar-check">
-              <input type="checkbox" checked={reportProgressAtContract} onChange={() => setReportProgressAtContract(!reportProgressAtContract)} />
-              {t('report.progressAtContract')}
-            </label>
+            {/* The payment certificate is at contract level by nature. */}
+            {reportView === 'standvanhetwerk' && (
+              <label className="report-toolbar-check">
+                <input type="checkbox" checked={reportProgressAtContract} onChange={() => setReportProgressAtContract(!reportProgressAtContract)} />
+                {t('report.progressAtContract')}
+              </label>
+            )}
           </>
         )}
         <div className="report-toolbar-zoom">

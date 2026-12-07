@@ -27,6 +27,7 @@ Installeren: kies het installatiebestand voor je computer onder [Downloads](../R
   - [Uitvoering: de stand van het werk per termijn](#uitvoering-de-stand-van-het-werk-per-termijn)
   - [De cijfers in Uitvoering lezen](#de-cijfers-in-uitvoering-lezen)
   - [Een termijn vastzetten in Uitvoering](#een-termijn-vastzetten-in-uitvoering)
+  - [Termijnstaat: wat de opdrachtgever voor een termijn betaalt](#termijnstaat-wat-de-opdrachtgever-voor-een-termijn-betaalt)
 - Bestanden en uitwisseling
   - [Opslaan, openen en herstellen](#opslaan-openen-en-herstellen)
   - [Bestanden importeren](#bestanden-importeren)
@@ -623,7 +624,7 @@ Eerdere termijnen die nog open staan worden ook vastgezet; het programma vraagt 
 ### Wat een vastgezette termijn doet
 
 - De velden, de naam en de periode kun je niet meer wijzigen, en de termijn kan niet worden verwijderd.
-- De tabel en het rapport **Stand werk** tonen de posten, begrote hoeveelheden, prijzen en aanneemsom van de dag van vastzetten. Een post die daarna uit de begroting is verwijderd, staat er nog in.
+- De tabel en de rapporten **Stand werk** en **Termijnstaat** tonen de posten, begrote hoeveelheden, prijzen en aanneemsom van de dag van vastzetten. Een post die daarna uit de begroting is verwijderd, staat er nog in.
 - Een latere termijn die nog open staat volgt de begroting van vandaag, ook in wat hij van de eerdere termijnen laat zien. Na een prijswijziging kunnen die twee dus verschillen.
 
 ### Een vastgezette termijn weer openzetten
@@ -631,6 +632,36 @@ Eerdere termijnen die nog open staan worden ook vastgezet; het programma vraagt 
 Open het paneel van de termijn en klik op **Openzetten**. De termijn volgt dan weer de begroting van vandaag; de cijfers van de dag van vastzetten zijn weg. Alleen de laatst vastgezette termijn kan open: is een latere termijn vastgezet, zet die dan eerst open. Met `Ctrl+Z` maak je vastzetten en openzetten ongedaan.
 
 Hoe je een termijn invult, lees je in [Uitvoering: de stand van het werk per termijn](#uitvoering-de-stand-van-het-werk-per-termijn).
+
+## Termijnstaat: wat de opdrachtgever voor een termijn betaalt
+
+Gebruik de termijnstaat als je een termijn factureert: één pagina die laat zien wat de opdrachtgever voor die termijn betaalt. De cijfers komen uit **Uitvoering** en uit de contractgegevens van het project.
+
+### De termijnstaat maken
+
+1. Vul de termijn in bij **Uitvoering**. Zie [Uitvoering: de stand van het werk per termijn](#uitvoering-de-stand-van-het-werk-per-termijn).
+2. Klik op het tabblad **Rapportage** op **Termijnstaat**.
+3. Kies de termijn in de balk boven het rapport.
+4. Klik op **PDF Export** of **Afdrukken**.
+
+### Wat de regels betekenen
+
+| Regel | Wat het is |
+| --- | --- |
+| **Aanneemsom excl. BTW** | De afgesproken som, of het totaal van de begroting als er geen is ingevuld |
+| **Waarde van het werk t/m deze termijn** | Het deel van het werk dat gereed is, genomen van de aanneemsom |
+| **Af: vorige termijnen** | Waar de termijnstaat van de termijn hiervoor op uitkwam |
+| **Deze termijn** | Het verschil: wat deze termijn erbij komt |
+| **Af: inhouding** | Het percentage dat van deze termijn wordt ingehouden |
+| **Af: verrekening voorschot** | Het deel van het voorschot dat in deze termijn wordt verrekend |
+| **Te betalen excl. BTW** | Deze termijn min inhouding en voorschot |
+| **BTW** en **Te betalen incl. BTW** | Btw in de verhouding van de begroting, en het bedrag dat betaald moet worden |
+
+Inhouding en voorschot komen uit **Begroting › Projectgegevens**, kaart **Contract**: **Inhouding per termijn (%)** en **Voorschot excl. btw (€)**. Regels die niet spelen, staan er niet. Het voorschot wordt verrekend in de pas met het werk: bij 40% gereed is 40% van het voorschot verrekend.
+
+### Voorlopig of definitief
+
+Onder de tabel staat of de termijn is vastgezet. Zolang hij open staat is de termijnstaat voorlopig en beweegt hij mee met elke wijziging in de begroting. Zet de termijn vast als je de termijnstaat verstuurt; zie [Een termijn vastzetten in Uitvoering](#een-termijn-vastzetten-in-uitvoering). De volgende termijn trekt deze dan af zoals hij was, ook als prijzen of de aanneemsom later veranderen.
 
 ## Opslaan, openen en herstellen
 
@@ -824,10 +855,11 @@ Klik op het tabblad **Rapportage**, in de groep **Rapportage**, op het rapport d
 | **Directiebegr.** | Een overzicht voor de directie |
 | **Afmetingenstaat** | De meetregels per post, als bijlage bij de begroting |
 | **Stand werk** | De stand van het werk voor één termijn: per post wat begroot is en wat in vorige termijnen, in deze termijn en in totaal is uitgevoerd |
+| **Termijnstaat** | Wat de opdrachtgever voor één termijn betaalt: waarde van het werk, vorige termijnen, inhouding, voorschot en btw |
 
 Heeft de begroting varianten, dan toont het rapport alleen de gekozen variant. Zie [Varianten](#varianten).
 
-**Stand werk** gaat over één termijn uit [Uitvoering: de stand van het werk per termijn](#uitvoering-de-stand-van-het-werk-per-termijn). In de balk boven het rapport kies je de termijn. Vink **Op niveau aanneemsom** aan om de bedragen met de opslagen te tonen in plaats van in directe kosten. Staat dit rapport open, dan slaat **Excel Export** het op als Excel-bestand met dezelfde regels en bedragen.
+**Stand werk** en **Termijnstaat** gaan over één termijn uit [Uitvoering: de stand van het werk per termijn](#uitvoering-de-stand-van-het-werk-per-termijn). In de balk boven het rapport kies je de termijn. Bij **Stand werk** vink je **Op niveau aanneemsom** aan om de bedragen met de opslagen te tonen in plaats van in directe kosten; staat dat rapport open, dan slaat **Excel Export** het op als Excel-bestand met dezelfde regels en bedragen. De regels van de termijnstaat staan in [Termijnstaat: wat de opdrachtgever voor een termijn betaalt](#termijnstaat-wat-de-opdrachtgever-voor-een-termijn-betaalt).
 
 ### Instellingen
 

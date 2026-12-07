@@ -147,6 +147,8 @@
     "viewAfmetingenstaatTitle": "Daftar pengukuran — baris pengukuran setiap item, sebagai lampiran anggaran",
     "viewStandVanHetWerk": "Progres",
     "viewStandVanHetWerkTitle": "Laporan progres pekerjaan — per item apa yang diestimasi dan apa yang terlaksana sampai dengan termin yang dipilih",
+    "viewTermijnstaat": "Sertifikat",
+    "viewTermijnstaatTitle": "Sertifikat pembayaran — apa yang dibayar pemberi tugas untuk termin yang dipilih: nilai pekerjaan, retensi, uang muka, dan PPN",
     "properties": "Properti",
     "propertiesTitle": "Properti laporan: volume aktif/nonaktif, sorotan perubahan",
     "logos": "Logo",

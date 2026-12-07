@@ -12,6 +12,7 @@
     "offerte": "Ponuda",
     "afmetingenstaat": "Izmjera",
     "standvanhetwerk": "Stanje radova",
+    "termijnstaat": "Privremena situacija",
     "report": "Izvještaj",
     "budget": "Troškovnik",
     "budgetReport": "Izvještaj troškovnika"
@@ -74,6 +75,17 @@
     "missing": "Stavke s upisanim količinama kojih više nema u ovom troškovniku: {{number}}. Ne ulaze u iznose.",
     "none": "Još nema nijedne situacije. Izradite je u dijelu Izvođenje.",
     "noPosts": "Ovaj troškovnik još nema stavke."
+  },
+  "certificate": {
+    "valueToDate": "Vrijednost radova zaključno s ovom situacijom",
+    "lessPrevious": "Odbitak: prethodne situacije",
+    "lessRetention": "Odbitak: zadržano {{percent}} %",
+    "lessAdvance": "Odbitak: obračun predujma",
+    "payableExcl": "Za plaćanje bez PDV-a",
+    "vat": "PDV",
+    "payableIncl": "Za plaćanje s PDV-om",
+    "provisional": "Nacrt: ova situacija još nije zaključana.",
+    "lockedOn": "Zaključano {{date}}."
   },
   "measurements": {
     "count": "Kom.",

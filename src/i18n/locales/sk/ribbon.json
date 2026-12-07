@@ -149,6 +149,8 @@
     "viewAfmetingenstaatTitle": "Výkaz výmer — riadky výmery pri každej položke, ako príloha rozpočtu",
     "viewStandVanHetWerk": "Stav prác",
     "viewStandVanHetWerkTitle": "Stav vykonaných prác — pri každej položke, čo je v rozpočte a čo bolo vykonané do zvolenej fakturácie vrátane",
+    "viewTermijnstaat": "Zisť. protokol",
+    "viewTermijnstaatTitle": "Zisťovací protokol — čo objednávateľ zaplatí za zvolenú fakturáciu: hodnota vykonaných prác, zádržné, záloha a DPH",
     "properties": "Vlastnosti",
     "propertiesTitle": "Vlastnosti zostavy: množstvá zap./vyp., zvýraznenie zmien",
     "logos": "Logá",

@@ -147,6 +147,8 @@
     "viewAfmetingenstaatTitle": "물량 산출서 — 항목별 물량 산출 행, 내역서 첨부 자료",
     "viewStandVanHetWerk": "기성 내역서",
     "viewStandVanHetWerkTitle": "기성 내역서 — 항목별로 견적 금액과 선택한 기성까지 시공한 금액",
+    "viewTermijnstaat": "기성 청구서",
+    "viewTermijnstaatTitle": "기성 청구서 — 선택한 기성에 대해 발주처가 지급할 금액: 기성 금액, 유보금, 선급금, 부가세",
     "properties": "속성",
     "propertiesTitle": "보고서 속성: 수량 표시 여부, 변경 강조",
     "logos": "로고",

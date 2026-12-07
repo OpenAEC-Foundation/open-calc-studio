@@ -12,6 +12,7 @@
     "offerte": "Proposta",
     "afmetingenstaat": "Mapa de medições",
     "standvanhetwerk": "Situação dos trabalhos",
+    "termijnstaat": "Certificado de pagamento",
     "report": "Relatório",
     "budget": "Orçamento",
     "budgetReport": "Relatório do orçamento"
@@ -74,6 +75,17 @@
     "missing": "{{number}} artigo(s) com quantidades registadas já não estão neste orçamento e não contam para os valores.",
     "none": "Ainda não há nenhum auto. Crie um em Execução.",
     "noPosts": "Este orçamento ainda não tem artigos."
+  },
+  "certificate": {
+    "valueToDate": "Valor dos trabalhos até este auto, inclusive",
+    "lessPrevious": "A deduzir: autos anteriores",
+    "lessRetention": "A deduzir: retenção {{percent}}%",
+    "lessAdvance": "A deduzir: reembolso do adiantamento",
+    "payableExcl": "A pagar sem IVA",
+    "vat": "IVA",
+    "payableIncl": "A pagar com IVA",
+    "provisional": "Provisório: este auto ainda não está bloqueado.",
+    "lockedOn": "Bloqueado em {{date}}."
   },
   "measurements": {
     "count": "N.º",

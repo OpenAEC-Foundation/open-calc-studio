@@ -147,6 +147,8 @@
     "viewAfmetingenstaatTitle": "Amidaments — les línies d'amidament de cada partida, com a annex al pressupost",
     "viewStandVanHetWerk": "Avanç d'obra",
     "viewStandVanHetWerkTitle": "Estat d'avanç de l'obra — per partida, el que s'ha pressupostat i el que s'ha executat fins a la certificació triada inclosa",
+    "viewTermijnstaat": "Certificació",
+    "viewTermijnstaatTitle": "Certificació d'obra — el que paga el client per la certificació triada: valor de l'obra, retenció, bestreta i IVA",
     "properties": "Propietats",
     "propertiesTitle": "Propietats de l'informe: amidaments sí/no, ressaltat de canvis",
     "logos": "Logotips",

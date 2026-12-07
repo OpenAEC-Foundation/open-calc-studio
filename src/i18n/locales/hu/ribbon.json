@@ -147,6 +147,8 @@
     "viewAfmetingenstaatTitle": "Felmérési napló — tételenként a felmérési sorok, a költségvetés mellékleteként",
     "viewStandVanHetWerk": "Készültség",
     "viewStandVanHetWerkTitle": "Készültségi kimutatás — tételenként, hogy mi szerepel a költségvetésben, és mi készült el a kiválasztott részszámláig bezárólag",
+    "viewTermijnstaat": "Fiz. igazolás",
+    "viewTermijnstaatTitle": "Fizetési igazolás — mit fizet a megrendelő a kiválasztott részszámláért: az elvégzett munka értéke, visszatartás, előleg és áfa",
     "properties": "Tulajdonságok",
     "propertiesTitle": "Jelentés tulajdonságai: mennyiségek be/ki, módosítások kiemelése",
     "logos": "Logók",

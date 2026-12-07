@@ -1,0 +1,34 @@
+---
+title: Termijnstaat: wat de opdrachtgever voor een termijn betaalt
+section: estimate
+order: 83
+keywords: termijnstaat, termijnfactuur, factuur, termijn, inhouding, voorschot, btw, te betalen, waarde van het werk, afrekenen, betalingstermijn
+---
+
+Gebruik de termijnstaat als je een termijn factureert: één pagina die laat zien wat de opdrachtgever voor die termijn betaalt. De cijfers komen uit **Uitvoering** en uit de contractgegevens van het project.
+
+## De termijnstaat maken
+
+1. Vul de termijn in bij **Uitvoering**. Zie [Uitvoering: de stand van het werk per termijn](help:execution).
+2. Klik op het tabblad **Rapportage** op **Termijnstaat**.
+3. Kies de termijn in de balk boven het rapport.
+4. Klik op **PDF Export** of **Afdrukken**.
+
+## Wat de regels betekenen
+
+| Regel | Wat het is |
+| --- | --- |
+| **Aanneemsom excl. BTW** | De afgesproken som, of het totaal van de begroting als er geen is ingevuld |
+| **Waarde van het werk t/m deze termijn** | Het deel van het werk dat gereed is, genomen van de aanneemsom |
+| **Af: vorige termijnen** | Waar de termijnstaat van de termijn hiervoor op uitkwam |
+| **Deze termijn** | Het verschil: wat deze termijn erbij komt |
+| **Af: inhouding** | Het percentage dat van deze termijn wordt ingehouden |
+| **Af: verrekening voorschot** | Het deel van het voorschot dat in deze termijn wordt verrekend |
+| **Te betalen excl. BTW** | Deze termijn min inhouding en voorschot |
+| **BTW** en **Te betalen incl. BTW** | Btw in de verhouding van de begroting, en het bedrag dat betaald moet worden |
+
+Inhouding en voorschot komen uit **Begroting › Projectgegevens**, kaart **Contract**: **Inhouding per termijn (%)** en **Voorschot excl. btw (€)**. Regels die niet spelen, staan er niet. Het voorschot wordt verrekend in de pas met het werk: bij 40% gereed is 40% van het voorschot verrekend.
+
+## Voorlopig of definitief
+
+Onder de tabel staat of de termijn is vastgezet. Zolang hij open staat is de termijnstaat voorlopig en beweegt hij mee met elke wijziging in de begroting. Zet de termijn vast als je de termijnstaat verstuurt; zie [Een termijn vastzetten in Uitvoering](help:execution-lock). De volgende termijn trekt deze dan af zoals hij was, ook als prijzen of de aanneemsom later veranderen.

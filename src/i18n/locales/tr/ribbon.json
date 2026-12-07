@@ -147,6 +147,8 @@
     "viewAfmetingenstaatTitle": "Metraj cetveli — her kalemin ölçü satırları, keşfin eki olarak",
     "viewStandVanHetWerk": "İlerleme",
     "viewStandVanHetWerkTitle": "İşin ilerleme durumu — kalem bazında keşifte öngörülen ve seçilen hakedişe kadar (dahil) yapılan iş",
+    "viewTermijnstaat": "Hakediş",
+    "viewTermijnstaatTitle": "Hakediş raporu — seçilen hakediş için işverenin ödeyeceği tutar: yapılan işin tutarı, teminat kesintisi, avans ve KDV",
     "properties": "Özellikler",
     "propertiesTitle": "Rapor özellikleri: miktarlar açık/kapalı, değişiklik vurguları",
     "logos": "Logolar",

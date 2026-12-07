@@ -18,7 +18,7 @@ Eerdere termijnen die nog open staan worden ook vastgezet; het programma vraagt 
 ## Wat een vastgezette termijn doet
 
 - De velden, de naam en de periode kun je niet meer wijzigen, en de termijn kan niet worden verwijderd.
-- De tabel en het rapport **Stand werk** tonen de posten, begrote hoeveelheden, prijzen en aanneemsom van de dag van vastzetten. Een post die daarna uit de begroting is verwijderd, staat er nog in.
+- De tabel en de rapporten **Stand werk** en **Termijnstaat** tonen de posten, begrote hoeveelheden, prijzen en aanneemsom van de dag van vastzetten. Een post die daarna uit de begroting is verwijderd, staat er nog in.
 - Een latere termijn die nog open staat volgt de begroting van vandaag, ook in wat hij van de eerdere termijnen laat zien. Na een prijswijziging kunnen die twee dus verschillen.
 
 ## Een vastgezette termijn weer openzetten

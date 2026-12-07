@@ -158,7 +158,7 @@ mod tests {
     /// are now built in, so this test runs the same way on every OS.
     #[test]
     fn every_report_view_contains_text() {
-        for view in ["bouw1", "ibis", "werkbeschrijving", "hoofdaanneming", "onderaanneming", "inschrijfstaat", "nacalculatie", "afmetingenstaat", "standvanhetwerk"] {
+        for view in ["bouw1", "ibis", "werkbeschrijving", "hoofdaanneming", "onderaanneming", "inschrijfstaat", "nacalculatie", "afmetingenstaat", "standvanhetwerk", "termijnstaat"] {
             let pdf = generator::generate_bytes(&request(view))
                 .unwrap_or_else(|e| panic!("{view}: {e}"));
             assert!(text_operations(&pdf) > 5, "{view}: PDF has no text");

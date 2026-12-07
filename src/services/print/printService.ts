@@ -11,6 +11,8 @@ import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
 import { MEASUREMENT_SHEET_COLUMNS, MEASUREMENT_SHEET_CSS, measurementSheetRowsHtml } from './measurementSheetHtml';
 import { PROGRESS_REPORT_COLUMNS, PROGRESS_REPORT_CSS, progressReportRowsHtml } from './progressReportHtml';
 import { progressReportFor } from './progressReportRequest';
+import { PAYMENT_CERTIFICATE_COLUMNS, PAYMENT_CERTIFICATE_CSS, paymentCertificateRowsHtml } from './paymentCertificateHtml';
+import { paymentCertificateFor } from './paymentCertificateRequest';
 
 function escapeHtml(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -111,6 +113,8 @@ function getColumnsForView(view: ReportView, t: ReportContext['t'], showHoeveelh
       return MEASUREMENT_SHEET_COLUMNS.map(c => ({ key: c.key, label: t(c.labelKey), cssClass: c.cssClass }));
     case 'standvanhetwerk':
       return PROGRESS_REPORT_COLUMNS.map(c => ({ key: c.key, label: t(c.labelKey), cssClass: c.cssClass }));
+    case 'termijnstaat':
+      return PAYMENT_CERTIFICATE_COLUMNS.map(c => ({ key: c.key, label: t(c.labelKey), cssClass: c.cssClass }));
     case 'bouw1':
     case 'ibis':
     case 'directie':
@@ -136,6 +140,7 @@ function getViewTitle(view: ReportView, t: ReportContext['t']): string {
     case 'offerte': return t('views.offerte');
     case 'afmetingenstaat': return t('views.afmetingenstaat');
     case 'standvanhetwerk': return t('views.standvanhetwerk');
+    case 'termijnstaat': return t('views.termijnstaat');
   }
 }
 
@@ -145,6 +150,8 @@ function filterItems(items: CostItem[], view: ReportView): CostItem[] {
   if (view === 'afmetingenstaat') return [];
   // So does the state of the work (progressReportRowsHtml).
   if (view === 'standvanhetwerk') return [];
+  // And the payment certificate (paymentCertificateRowsHtml).
+  if (view === 'termijnstaat') return [];
   let filtered = items.filter(item => !item.rowType.startsWith('staart_') && item.rowType !== 'witregel');
 
   if (view === 'werkbeschrijving') {
@@ -215,7 +222,7 @@ function buildHtml(
   // statusbalk); zonder gekozen variant blijven de regels ongewijzigd.
   // De afmetingenstaat negeert "alleen hoofdstuktotalen": hij gaat over de posten.
   const variantItems = variantCalculatedItems(itemsIn, schedule);
-  const items = view === 'afmetingenstaat' || view === 'standvanhetwerk' ? variantItems : itemsForReport(schedule, variantItems);
+  const items = view === 'afmetingenstaat' || view === 'standvanhetwerk' || view === 'termijnstaat' ? variantItems : itemsForReport(schedule, variantItems);
   // Bouw 1 view uses its own dedicated builder (always landscape).
   // IBIS-stijl en directiebegroting renderen als PDF via de Rust/Typst-
   // template; de browser-print (zonder Tauri) valt terug op de Bouw 1
@@ -352,6 +359,7 @@ function buildHtml(
 
   if (view === 'afmetingenstaat') tableRows = measurementSheetRowsHtml(buildMeasurementSheet(items, measurementDecimalsOf(schedule)), ctx);
   if (view === 'standvanhetwerk') tableRows = progressReportRowsHtml(progressReportFor(view, items, schedule), ctx);
+  if (view === 'termijnstaat') tableRows = paymentCertificateRowsHtml(paymentCertificateFor(view, items, schedule), ctx);
 
   // Staartkosten section (only for views with total column)
   if (hasTotalCol && hasStaart && breakdown) {
@@ -486,6 +494,7 @@ tr.even td { background: transparent; }
 ` : ''}
 ${view === 'afmetingenstaat' ? MEASUREMENT_SHEET_CSS : ''}
 ${view === 'standvanhetwerk' ? PROGRESS_REPORT_CSS : ''}
+${view === 'termijnstaat' ? PROGRESS_REPORT_CSS + PAYMENT_CERTIFICATE_CSS : ''}
 /* Page break indicator (preview only) */
 .page-break-line { display: none; }
 ${!includeActions ? `

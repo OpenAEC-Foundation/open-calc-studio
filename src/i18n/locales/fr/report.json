@@ -12,6 +12,7 @@
     "offerte": "Devis commercial",
     "afmetingenstaat": "Métré",
     "standvanhetwerk": "État d'avancement des travaux",
+    "termijnstaat": "Situation de travaux",
     "report": "Rapport",
     "budget": "Devis",
     "budgetReport": "Rapport du devis"
@@ -74,6 +75,17 @@
     "missing": "{{number}} poste(s) avec des quantités saisies ne figurent plus dans cette estimation et ne sont pas comptés dans les montants.",
     "none": "Il n'y a pas encore de situation. Créez-en une dans Exécution.",
     "noPosts": "Cette estimation n'a pas encore de postes."
+  },
+  "certificate": {
+    "valueToDate": "Valeur des travaux exécutés jusqu'à cette situation incluse",
+    "lessPrevious": "À déduire : situations précédentes",
+    "lessRetention": "À déduire : retenue de garantie {{percent}} %",
+    "lessAdvance": "À déduire : remboursement de l'avance",
+    "payableExcl": "À payer HT",
+    "vat": "TVA",
+    "payableIncl": "À payer TTC",
+    "provisional": "Provisoire : cette situation n'est pas encore verrouillée.",
+    "lockedOn": "Verrouillée le {{date}}."
   },
   "measurements": {
     "count": "Nb",

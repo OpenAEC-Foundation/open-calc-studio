@@ -12,6 +12,7 @@
     "offerte": "Báo giá",
     "afmetingenstaat": "Bảng đo bóc khối lượng",
     "standvanhetwerk": "Báo cáo tiến độ công việc",
+    "termijnstaat": "Chứng chỉ thanh toán",
     "report": "Báo cáo",
     "budget": "Dự toán",
     "budgetReport": "Báo cáo dự toán"
@@ -74,6 +75,17 @@
     "missing": "{{number}} hạng mục có khối lượng đã ghi không còn trong dự toán này và không được tính vào số tiền.",
     "none": "Chưa có đợt nào. Hãy tạo một đợt trong Thi công.",
     "noPosts": "Dự toán này chưa có hạng mục nào."
+  },
+  "certificate": {
+    "valueToDate": "Giá trị công việc đến hết đợt này",
+    "lessPrevious": "Trừ: các đợt trước",
+    "lessRetention": "Trừ: giữ lại {{percent}}%",
+    "lessAdvance": "Trừ: thu hồi tạm ứng",
+    "payableExcl": "Phải thanh toán chưa thuế GTGT",
+    "vat": "Thuế GTGT",
+    "payableIncl": "Phải thanh toán đã gồm thuế GTGT",
+    "provisional": "Tạm tính: đợt này chưa được khóa.",
+    "lockedOn": "Đã khóa ngày {{date}}."
   },
   "measurements": {
     "count": "SL",

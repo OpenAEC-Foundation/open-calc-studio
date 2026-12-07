@@ -12,6 +12,7 @@
     "offerte": "Nukuu ya bei",
     "afmetingenstaat": "Kitabu cha vipimo",
     "standvanhetwerk": "Taarifa ya maendeleo ya kazi",
+    "termijnstaat": "Hati ya malipo",
     "report": "Ripoti",
     "budget": "Makadirio",
     "budgetReport": "Ripoti ya makadirio"
@@ -74,6 +75,17 @@
     "missing": "Vipengele vyenye kiasi kilichorekodiwa ambavyo havipo tena katika makadirio haya: {{number}}. Havihesabiwi katika kiasi cha fedha.",
     "none": "Bado hakuna awamu. Unda moja katika Utekelezaji.",
     "noPosts": "Makadirio haya bado hayana vipengele."
+  },
+  "certificate": {
+    "valueToDate": "Thamani ya kazi hadi awamu hii ikijumuishwa",
+    "lessPrevious": "Toa: awamu zilizopita",
+    "lessRetention": "Toa: kiasi kinachozuiliwa {{percent}}%",
+    "lessAdvance": "Toa: marejesho ya malipo ya awali",
+    "payableExcl": "Kiasi cha kulipwa bila VAT",
+    "vat": "VAT",
+    "payableIncl": "Kiasi cha kulipwa ikijumuisha VAT",
+    "provisional": "Ya muda: awamu hii bado haijafungwa.",
+    "lockedOn": "Imefungwa tarehe {{date}}."
   },
   "measurements": {
     "count": "Idadi",

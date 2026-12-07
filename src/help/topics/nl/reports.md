@@ -22,10 +22,11 @@ Klik op het tabblad **Rapportage**, in de groep **Rapportage**, op het rapport d
 | **Directiebegr.** | Een overzicht voor de directie |
 | **Afmetingenstaat** | De meetregels per post, als bijlage bij de begroting |
 | **Stand werk** | De stand van het werk voor één termijn: per post wat begroot is en wat in vorige termijnen, in deze termijn en in totaal is uitgevoerd |
+| **Termijnstaat** | Wat de opdrachtgever voor één termijn betaalt: waarde van het werk, vorige termijnen, inhouding, voorschot en btw |
 
 Heeft de begroting varianten, dan toont het rapport alleen de gekozen variant. Zie [Varianten](help:variants).
 
-**Stand werk** gaat over één termijn uit [Uitvoering: de stand van het werk per termijn](help:execution). In de balk boven het rapport kies je de termijn. Vink **Op niveau aanneemsom** aan om de bedragen met de opslagen te tonen in plaats van in directe kosten. Staat dit rapport open, dan slaat **Excel Export** het op als Excel-bestand met dezelfde regels en bedragen.
+**Stand werk** en **Termijnstaat** gaan over één termijn uit [Uitvoering: de stand van het werk per termijn](help:execution). In de balk boven het rapport kies je de termijn. Bij **Stand werk** vink je **Op niveau aanneemsom** aan om de bedragen met de opslagen te tonen in plaats van in directe kosten; staat dat rapport open, dan slaat **Excel Export** het op als Excel-bestand met dezelfde regels en bedragen. De regels van de termijnstaat staan in [Termijnstaat: wat de opdrachtgever voor een termijn betaalt](help:execution-certificate).
 
 ## Instellingen
 

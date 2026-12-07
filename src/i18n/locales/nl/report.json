@@ -12,6 +12,7 @@
     "offerte": "Offerte",
     "afmetingenstaat": "Afmetingenstaat",
     "standvanhetwerk": "Stand van het werk",
+    "termijnstaat": "Termijnstaat",
     "report": "Rapport",
     "budget": "Begroting",
     "budgetReport": "Begrotingsrapport"
@@ -74,6 +75,17 @@
     "missing": "{{number}} post(en) met geboekte hoeveelheden staan niet meer in deze begroting en tellen niet mee in de bedragen.",
     "none": "Er is nog geen termijn. Maak er een in Uitvoering.",
     "noPosts": "Deze begroting heeft nog geen posten."
+  },
+  "certificate": {
+    "valueToDate": "Waarde van het werk t/m deze termijn",
+    "lessPrevious": "Af: vorige termijnen",
+    "lessRetention": "Af: inhouding {{percent}}%",
+    "lessAdvance": "Af: verrekening voorschot",
+    "payableExcl": "Te betalen excl. BTW",
+    "vat": "BTW",
+    "payableIncl": "Te betalen incl. BTW",
+    "provisional": "Voorlopig: deze termijn is nog niet vastgezet.",
+    "lockedOn": "Vastgezet op {{date}}."
   },
   "measurements": {
     "count": "Aant.",

@@ -147,6 +147,8 @@
     "viewAfmetingenstaatTitle": "Målebok — målelinjene for hver post, som vedlegg til kalkylen",
     "viewStandVanHetWerk": "Arbeidsstatus",
     "viewStandVanHetWerkTitle": "Status for arbeidet — per post hva som er kalkulert, og hva som er utført til og med det valgte avdraget",
+    "viewTermijnstaat": "Avdragsoppgjør",
+    "viewTermijnstaatTitle": "Avdragsoppgjør — hva byggherren betaler for det valgte avdraget: verdien av arbeidet, tilbakeholdt beløp, forskudd og mva.",
     "properties": "Egenskaper",
     "propertiesTitle": "Rapportegenskaper: mengder på/av, utheving av endringer",
     "logos": "Logoer",

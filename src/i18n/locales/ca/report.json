@@ -12,6 +12,7 @@
     "offerte": "Oferta",
     "afmetingenstaat": "Amidaments",
     "standvanhetwerk": "Estat d'avanç de l'obra",
+    "termijnstaat": "Certificació d'obra",
     "report": "Informe",
     "budget": "Pressupost",
     "budgetReport": "Informe del pressupost"
@@ -74,6 +75,17 @@
     "missing": "Partides amb quantitats registrades que ja no són en aquest pressupost: {{number}}. No compten en els imports.",
     "none": "Encara no hi ha cap certificació. Creeu-ne una a Execució.",
     "noPosts": "Aquest pressupost encara no té partides."
+  },
+  "certificate": {
+    "valueToDate": "Valor de l'obra executada fins a aquesta certificació inclosa",
+    "lessPrevious": "A deduir: certificacions anteriors",
+    "lessRetention": "A deduir: retenció {{percent}} %",
+    "lessAdvance": "A deduir: amortització de la bestreta",
+    "payableExcl": "A pagar sense IVA",
+    "vat": "IVA",
+    "payableIncl": "A pagar amb IVA",
+    "provisional": "Provisional: aquesta certificació encara no està bloquejada.",
+    "lockedOn": "Bloquejada el {{date}}."
   },
   "measurements": {
     "count": "Uts.",

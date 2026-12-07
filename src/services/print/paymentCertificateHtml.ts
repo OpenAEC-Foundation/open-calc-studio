@@ -1,0 +1,84 @@
+/**
+ * Table rows of the payment certificate (issue #142, "termijnstaat") for the
+ * HTML print in the browser: one line per step from the value of the work to
+ * the amount to pay. The figures come ready from `buildPaymentCertificate`.
+ */
+import type { ReportContext } from '@/i18n/reportI18n';
+import type { PaymentCertificate } from '@/services/execution/paymentCertificate';
+import { progressTermLine } from './progressReportHtml';
+
+/** Columns of the certificate, in order. No column is called "total": the markup rows of the estimate do not belong under it. */
+export const PAYMENT_CERTIFICATE_COLUMNS = [
+  { key: 'description', labelKey: 'columns.description', cssClass: 'desc' },
+  { key: 'share', labelKey: 'progress.share', cssClass: 'number' },
+  { key: 'amount', labelKey: 'columns.amount', cssClass: 'number' },
+] as const;
+
+const COLS = PAYMENT_CERTIFICATE_COLUMNS.length;
+
+function escapeHtml(text: string): string {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+export interface PaymentCertificateLine {
+  label: string;
+  /** Share complete, as text; only on the line of the value of the work. */
+  share: string;
+  amount: number;
+  /** The lines the eye looks for: this term and what is to pay. */
+  strong: boolean;
+}
+
+/** A date in the notation of the report language. */
+function dateText(iso: string, intlLocale: string): string {
+  const [year, month, day] = iso.split('-').map(Number);
+  return new Intl.DateTimeFormat(intlLocale, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(year, month - 1, day));
+}
+
+/**
+ * The lines of the certificate with their texts. A deduction is a positive
+ * amount on a line that says "less". Retention, advance and VAT only show
+ * when they apply. Shared by the HTML print and its tests.
+ */
+export function paymentCertificateLines(certificate: PaymentCertificate, ctx: ReportContext): PaymentCertificateLine[] {
+  const { t } = ctx;
+  const percent = new Intl.NumberFormat(ctx.intlLocale, { maximumFractionDigits: 2 });
+  const share = new Intl.NumberFormat(ctx.intlLocale, { maximumFractionDigits: 1 });
+  const line = (label: string, amount: number, strong = false, shareText = ''): PaymentCertificateLine => ({ label, share: shareText, amount, strong });
+  const lines = [
+    line(t('totals.contractSumExclVat'), certificate.contractSum),
+    line(t('certificate.valueToDate'), certificate.valueToDate, false, certificate.share === null ? '' : `${share.format(certificate.share * 100)}%`),
+    line(t('certificate.lessPrevious'), certificate.previous),
+    line(t('progress.thisTerm'), certificate.thisTerm, true),
+  ];
+  if (certificate.retentionPercent > 0) lines.push(line(t('certificate.lessRetention', { percent: percent.format(certificate.retentionPercent) }), certificate.retention));
+  if (certificate.advance !== 0) lines.push(line(t('certificate.lessAdvance'), certificate.advance));
+  lines.push(line(t('certificate.payableExcl'), certificate.payableExclVat, true));
+  if (certificate.vat !== 0) {
+    lines.push(line(certificate.vatPercent === null ? t('certificate.vat') : t('totals.vatPct', { pct: percent.format(certificate.vatPercent) }), certificate.vat));
+    lines.push(line(t('certificate.payableIncl'), certificate.payableInclVat, true));
+  }
+  return lines;
+}
+
+/** Whether the figures are final: the day the term was locked, or that it is still open. */
+export function paymentCertificateNote(certificate: PaymentCertificate, ctx: ReportContext): string {
+  return certificate.lockedDate ? ctx.t('certificate.lockedOn', { date: dateText(certificate.lockedDate, ctx.intlLocale) }) : ctx.t('certificate.provisional');
+}
+
+export function paymentCertificateRowsHtml(certificate: PaymentCertificate | null, ctx: ReportContext): string {
+  if (!certificate) return `<tr><td colspan="${COLS}" class="desc progress-empty">${escapeHtml(ctx.t('progress.none'))}</td></tr>`;
+  const amount = new Intl.NumberFormat(ctx.intlLocale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  let html = `<tr class="progress-term"><td colspan="${COLS}" class="desc">${escapeHtml(progressTermLine(certificate, ctx))}</td></tr>`;
+  for (const line of paymentCertificateLines(certificate, ctx)) {
+    html += `<tr${line.strong ? ' class="certificate-strong"' : ''}><td class="desc">${escapeHtml(line.label)}</td>`
+      + `<td class="number">${escapeHtml(line.share)}</td><td class="number">${amount.format(line.amount)}</td></tr>`;
+  }
+  html += `<tr class="progress-note"><td colspan="${COLS}" class="desc">${escapeHtml(paymentCertificateNote(certificate, ctx))}</td></tr>`;
+  return html;
+}
+
+/** Extra styling for the certificate in the HTML print, on top of that of the state of the work. */
+export const PAYMENT_CERTIFICATE_CSS = `
+.certificate-strong td { font-weight: 700; border-top: 1.4px solid #1a1a1a; }
+`;

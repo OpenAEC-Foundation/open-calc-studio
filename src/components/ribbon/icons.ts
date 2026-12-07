@@ -48,6 +48,9 @@ export const reportNacalculatieIcon = `<svg aria-hidden="true" fill="none" strok
 /** Afmetingenstaat — document met een maatlat (meetregels per post). */
 export const reportAfmetingenstaatIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" stroke-width="2"/><path d="M8 8h8M8 11.5h5" stroke-width="2" stroke-linecap="round"/><path d="M7.5 17h9M7.5 17v-2M10.5 17v-1.2M13.5 17v-2M16.5 17v-1.2" stroke-width="1.5" stroke-linecap="round"/></svg>`;
 
+/** Termijnstaat — a sheet with lines and a sum under a rule. */
+export const reportTermijnstaatIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" stroke-width="2"/><path d="M8 8h8M8 11.5h8" stroke-width="1.2" stroke-linecap="round" opacity=".45"/><path d="M8 14.5h8" stroke-width="1.2" stroke-linecap="round"/><path d="M11.5 17.5H16" stroke-width="2" stroke-linecap="round"/></svg>`;
+
 /** Stand van het werk — a sheet with bars that are partly filled. */
 export const reportStandVanHetWerkIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" stroke-width="2"/><path d="M8 8.5h8M8 12h8M8 15.5h8" stroke-width="1.2" stroke-linecap="round" opacity=".45"/><path d="M8 8.5h6M8 12h3.5M8 15.5h1.5" stroke-width="2" stroke-linecap="round"/></svg>`;
 

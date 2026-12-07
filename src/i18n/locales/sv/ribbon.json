@@ -147,6 +147,8 @@
     "viewAfmetingenstaatTitle": "Mängdförteckning — mängdraderna för varje post, som bilaga till kalkylen",
     "viewStandVanHetWerk": "Lägesrapport",
     "viewStandVanHetWerkTitle": "Lägesrapport för arbetet — per post vad som är kalkylerat och vad som är utfört till och med den valda delbetalningen",
+    "viewTermijnstaat": "Delbetalning",
+    "viewTermijnstaatTitle": "Underlag för delbetalning — vad beställaren betalar för den valda delbetalningen: arbetets värde, innehållet belopp, förskott och moms",
     "properties": "Egenskaper",
     "propertiesTitle": "Rapportegenskaper: mängder på/av, markering av ändringar",
     "logos": "Logotyper",

@@ -147,6 +147,8 @@
     "viewAfmetingenstaatTitle": "Métré — les lignes de métré de chaque poste, en annexe du devis",
     "viewStandVanHetWerk": "Avancement",
     "viewStandVanHetWerkTitle": "État d'avancement des travaux — par poste, ce qui a été estimé et ce qui est exécuté jusqu'à la situation choisie incluse",
+    "viewTermijnstaat": "Situation",
+    "viewTermijnstaatTitle": "Situation de travaux — ce que le maître d'ouvrage paie pour la situation choisie : valeur des travaux, retenue de garantie, avance et TVA",
     "properties": "Propriétés",
     "propertiesTitle": "Propriétés du rapport : quantités oui/non, mise en évidence des modifications",
     "logos": "Logos",

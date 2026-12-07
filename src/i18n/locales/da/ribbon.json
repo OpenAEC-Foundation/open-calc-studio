@@ -147,6 +147,8 @@
     "viewAfmetingenstaatTitle": "Opmåling — opmålingslinjerne for hver post, som bilag til budgettet",
     "viewStandVanHetWerk": "Stade",
     "viewStandVanHetWerkTitle": "Stadeopgørelse — pr. post, hvad der er kalkuleret, og hvad der er udført til og med den valgte rate",
+    "viewTermijnstaat": "Aconto",
+    "viewTermijnstaatTitle": "Acontoopgørelse — hvad bygherren betaler for den valgte rate: værdien af arbejdet, tilbageholdelse, forskud og moms",
     "properties": "Egenskaber",
     "propertiesTitle": "Rapportegenskaber: mængder til/fra, fremhævning af ændringer",
     "logos": "Logoer",

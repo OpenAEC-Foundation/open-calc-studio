@@ -12,6 +12,7 @@
     "offerte": "Offerta",
     "afmetingenstaat": "Libretto delle misure",
     "standvanhetwerk": "Situazione dei lavori",
+    "termijnstaat": "Certificato di pagamento",
     "report": "Report",
     "budget": "Computo",
     "budgetReport": "Report del computo"
@@ -74,6 +75,17 @@
     "missing": "Voci con quantità registrate che non sono più in questo preventivo: {{number}}. Non sono incluse negli importi.",
     "none": "Non c'è ancora nessuno stato di avanzamento. Creane uno in Esecuzione.",
     "noPosts": "Questo preventivo non ha ancora voci."
+  },
+  "certificate": {
+    "valueToDate": "Valore dei lavori fino a questo stato di avanzamento compreso",
+    "lessPrevious": "A dedurre: stati precedenti",
+    "lessRetention": "A dedurre: ritenuta {{percent}}%",
+    "lessAdvance": "A dedurre: recupero dell'anticipazione",
+    "payableExcl": "Da pagare IVA esclusa",
+    "vat": "IVA",
+    "payableIncl": "Da pagare IVA inclusa",
+    "provisional": "Provvisorio: questo stato di avanzamento non è ancora bloccato.",
+    "lockedOn": "Bloccato il {{date}}."
   },
   "measurements": {
     "count": "N.",

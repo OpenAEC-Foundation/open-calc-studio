@@ -22,10 +22,11 @@ On the **Reports** tab, in the **Reporting** group, click the report you need. T
 | **Client budget** | An overview for the client's management |
 | **Measurements** | The measurement lines of each item, as an appendix to the estimate |
 | **Progress** | The state of the work for one term: per item what was estimated and what is done in previous terms, in this term and in total |
+| **Certificate** | What the client pays for one term: value of the work, previous terms, retention, advance and VAT |
 
 When the estimate has variants, the report shows only the chosen variant. See [Variants](help:variants).
 
-**Progress** is about one term from [Execution: record the work per term](help:execution). In the bar above the report you choose the term. Tick **At contract sum level** to show the amounts with the markups instead of in direct costs. With this report open, **Excel Export** saves it as an Excel file with the same lines and amounts.
+**Progress** and **Certificate** are about one term from [Execution: record the work per term](help:execution). In the bar above the report you choose the term. For **Progress**, tick **At contract sum level** to show the amounts with the markups instead of in direct costs; with that report open, **Excel Export** saves it as an Excel file with the same lines and amounts. The lines of the certificate are explained in [Payment certificate for a term](help:execution-certificate).
 
 ## Options
 

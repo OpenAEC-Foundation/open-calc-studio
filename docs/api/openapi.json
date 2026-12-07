@@ -577,7 +577,7 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "report_view": { "type": "string", "enum": ["werkbeschrijving", "hoofdaanneming", "onderaanneming", "inschrijfstaat", "nacalculatie", "bouw1", "ibis", "directie", "offerte", "afmetingenstaat", "standvanhetwerk"] },
+                  "report_view": { "type": "string", "enum": ["werkbeschrijving", "hoofdaanneming", "onderaanneming", "inschrijfstaat", "nacalculatie", "bouw1", "ibis", "directie", "offerte", "afmetingenstaat", "standvanhetwerk", "termijnstaat"] },
                   "output_path": { "type": "string", "description": "Optional; defaults to next to the open budget, else the temp folder" },
                   "page_size": { "type": "string", "enum": ["A4", "A3", "Letter"] },
                   "page_orientation": { "type": "string", "enum": ["portrait", "landscape"] }

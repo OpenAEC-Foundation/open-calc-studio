@@ -147,6 +147,8 @@
     "viewAfmetingenstaatTitle": "Mapa de medições — as linhas de medição de cada artigo, como anexo ao orçamento",
     "viewStandVanHetWerk": "Situação",
     "viewStandVanHetWerkTitle": "Situação dos trabalhos — por artigo, o que foi orçamentado e o que foi executado até ao auto escolhido, inclusive",
+    "viewTermijnstaat": "Certificado",
+    "viewTermijnstaatTitle": "Certificado de pagamento — o que o dono de obra paga pelo auto escolhido: valor dos trabalhos, retenção, adiantamento e IVA",
     "properties": "Propriedades",
     "propertiesTitle": "Propriedades do relatório: quantidades sim/não, realce de alterações",
     "logos": "Logótipos",

@@ -18,7 +18,7 @@ Earlier terms that are still open are locked too; the program asks first. The ta
 ## What a locked term does
 
 - Its fields, name and period can no longer be changed, and it cannot be deleted.
-- The table and the report **Progress** show the items, estimated quantities, prices and contract sum of the day it was locked. An item that was deleted from the estimate afterwards is still there.
+- The table and the reports **Progress** and **Certificate** show the items, estimated quantities, prices and contract sum of the day it was locked. An item that was deleted from the estimate afterwards is still there.
 - A term after it that is still open follows the estimate of today, also in what it shows for the earlier terms. After a price change the two can therefore differ.
 
 ## Open a locked term again

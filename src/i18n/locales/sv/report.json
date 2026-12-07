@@ -12,6 +12,7 @@
     "offerte": "Offert",
     "afmetingenstaat": "Mängdförteckning",
     "standvanhetwerk": "Lägesrapport för arbetet",
+    "termijnstaat": "Underlag för delbetalning",
     "report": "Rapport",
     "budget": "Kalkyl",
     "budgetReport": "Kalkylrapport"
@@ -74,6 +75,17 @@
     "missing": "{{number}} post(er) med registrerade mängder finns inte längre i den här kalkylen och räknas inte med i beloppen.",
     "none": "Det finns ingen delbetalning ännu. Skapa en under Utförande.",
     "noPosts": "Den här kalkylen har inga poster ännu."
+  },
+  "certificate": {
+    "valueToDate": "Värde av utfört arbete till och med denna delbetalning",
+    "lessPrevious": "Avgår: tidigare delbetalningar",
+    "lessRetention": "Avgår: innehållet belopp {{percent}} %",
+    "lessAdvance": "Avgår: avräkning av förskott",
+    "payableExcl": "Att betala exkl. moms",
+    "vat": "Moms",
+    "payableIncl": "Att betala inkl. moms",
+    "provisional": "Preliminärt: denna delbetalning är inte låst än.",
+    "lockedOn": "Låst {{date}}."
   },
   "measurements": {
     "count": "Antal",

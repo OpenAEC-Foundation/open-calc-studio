@@ -12,6 +12,7 @@
     "offerte": "見積書",
     "afmetingenstaat": "数量明細書",
     "standvanhetwerk": "出来高調書",
+    "termijnstaat": "出来高請求書",
     "report": "帳票",
     "budget": "積算",
     "budgetReport": "積算帳票"
@@ -74,6 +75,17 @@
     "missing": "数量が記録されている {{number}} 件の項目はこの見積に存在しなくなったため、金額に含まれません。",
     "none": "出来高がまだありません。「施工」で作成してください。",
     "noPosts": "この見積にはまだ項目がありません。"
+  },
+  "certificate": {
+    "valueToDate": "今回までの累計出来高金額",
+    "lessPrevious": "控除：前回までの出来高",
+    "lessRetention": "控除：保留金 {{percent}}%",
+    "lessAdvance": "控除：前払金の精算",
+    "payableExcl": "支払金額（消費税抜き）",
+    "vat": "消費税",
+    "payableIncl": "支払金額（消費税込み）",
+    "provisional": "暫定：この出来高はまだロックされていません。",
+    "lockedOn": "{{date}} にロックしました。"
   },
   "measurements": {
     "count": "個数",

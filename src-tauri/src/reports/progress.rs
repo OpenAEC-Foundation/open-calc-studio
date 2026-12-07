@@ -90,23 +90,23 @@ const COLUMNS: [(&str, &str, f64); 7] = [
 const DESC: usize = 1;
 
 /// Een halve cent afronding is niets; "-0,00" op papier leest als een fout.
-fn tidy(value: f64) -> f64 {
+pub(crate) fn tidy(value: f64) -> f64 {
     if value.abs() < 0.005 { 0.0 } else { value }
 }
 
 /// Aandeel als percentage met hoogstens één decimaal; leeg bij `None`.
-fn fmt_share(nf: &NumberFormat, share: Option<f64>) -> String {
+pub(crate) fn fmt_share(nf: &NumberFormat, share: Option<f64>) -> String {
     let Some(share) = share else { return String::new() };
     let pct = tidy(share * 100.0);
     let whole = ((pct * 10.0).round() / 10.0 - pct.round()).abs() < 1e-9;
     nf.percent(pct, if whole { 0 } else { 1 })
 }
 
-fn bold() -> RowOverride {
+pub(crate) fn bold() -> RowOverride {
     RowOverride { font_name: Some("LiberationSans-Bold".to_string()), ..Default::default() }
 }
 
-fn italic() -> RowOverride {
+pub(crate) fn italic() -> RowOverride {
     RowOverride { font_name: Some("LiberationSans-Italic".to_string()), ..Default::default() }
 }
 

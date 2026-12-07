@@ -12,6 +12,7 @@
     "offerte": "报价单",
     "afmetingenstaat": "工程量计算书",
     "standvanhetwerk": "工程进度表",
+    "termijnstaat": "进度款支付证书",
     "report": "报表",
     "budget": "预算",
     "budgetReport": "预算报表"
@@ -74,6 +75,17 @@
     "missing": "有 {{number}} 个已登记工程量的项目已不在此估算中，未计入金额。",
     "none": "还没有期次。请在“施工”中新建一期。",
     "noPosts": "此估算还没有项目。"
+  },
+  "certificate": {
+    "valueToDate": "截至本期（含）已完工程价值",
+    "lessPrevious": "减：以前各期",
+    "lessRetention": "减：保留金 {{percent}}%",
+    "lessAdvance": "减：预付款扣回",
+    "payableExcl": "应付金额（不含增值税）",
+    "vat": "增值税",
+    "payableIncl": "应付金额（含增值税）",
+    "provisional": "暂定：本期尚未锁定。",
+    "lockedOn": "已于 {{date}} 锁定。"
   },
   "measurements": {
     "count": "数量",

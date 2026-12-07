@@ -15,12 +15,14 @@ import { buildOfferteRequest } from '@/services/offerte/offerteRequest';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { measurementSheetFor } from '@/services/print/reportRequest';
 import { progressReportFor } from '@/services/print/progressReportRequest';
+import { paymentCertificateFor } from '@/services/print/paymentCertificateRequest';
 
 export type ApiExportAction = 'export_pdf_request' | 'export_ifc_request';
 
 const PDF_VIEWS = new Set([
   'werkbeschrijving', 'hoofdaanneming', 'onderaanneming', 'inschrijfstaat',
   'nacalculatie', 'bouw1', 'ibis', 'directie', 'offerte', 'afmetingenstaat', 'standvanhetwerk',
+  'termijnstaat',
 ]);
 
 /** Uitvoerpad: opgegeven pad, anders naast de geopende begroting, anders de tijdelijke map. */
@@ -64,6 +66,7 @@ export async function exportPdf(data: Record<string, unknown>): Promise<string> 
     reportView,
     measurementSheet: measurementSheetFor(reportView, reportItems, schedule),
     progressReport: progressReportFor(reportView, reportItems, schedule),
+    paymentCertificate: paymentCertificateFor(reportView, reportItems, schedule),
     pageSize: (data.pageSize as string) || store.pageSize,
     pageOrientation: (data.pageOrientation as string) || store.pageOrientation,
     showHoeveelheid: reportShowQuantities,

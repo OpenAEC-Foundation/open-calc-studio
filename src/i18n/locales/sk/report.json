@@ -12,6 +12,7 @@
     "offerte": "Ponuka",
     "afmetingenstaat": "Výkaz výmer",
     "standvanhetwerk": "Stav vykonaných prác",
+    "termijnstaat": "Zisťovací protokol",
     "report": "Zostava",
     "budget": "Rozpočet",
     "budgetReport": "Zostava rozpočtu"
@@ -74,6 +75,17 @@
     "missing": "Položky so zadaným množstvom, ktoré už v tomto rozpočte nie sú: {{number}}. Do súm sa nezapočítavajú.",
     "none": "Zatiaľ nie je žiadna fakturácia. Vytvorte ju v časti Realizácia.",
     "noPosts": "Tento rozpočet zatiaľ nemá žiadne položky."
+  },
+  "certificate": {
+    "valueToDate": "Hodnota vykonaných prác do tejto fakturácie vrátane",
+    "lessPrevious": "Odpočet: predchádzajúce fakturácie",
+    "lessRetention": "Odpočet: zádržné {{percent}} %",
+    "lessAdvance": "Odpočet: zúčtovanie zálohy",
+    "payableExcl": "Na úhradu bez DPH",
+    "vat": "DPH",
+    "payableIncl": "Na úhradu s DPH",
+    "provisional": "Predbežné: táto fakturácia ešte nie je uzamknutá.",
+    "lockedOn": "Uzamknuté {{date}}."
   },
   "measurements": {
     "count": "Poč.",

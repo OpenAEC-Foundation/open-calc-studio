@@ -12,6 +12,7 @@
     "offerte": "Tarjous",
     "afmetingenstaat": "Määräluettelo",
     "standvanhetwerk": "Työn valmiustilanne",
+    "termijnstaat": "Maksuerälaskelma",
     "report": "Raportti",
     "budget": "Kustannusarvio",
     "budgetReport": "Kustannusarvioraportti"
@@ -74,6 +75,17 @@
     "missing": "Nimikkeitä, joille on kirjattu määriä mutta joita ei enää ole tässä kustannusarviossa: {{number}}. Ne eivät ole mukana summissa.",
     "none": "Maksueriä ei vielä ole. Luo sellainen kohdassa Toteutus.",
     "noPosts": "Tässä kustannusarviossa ei ole vielä nimikkeitä."
+  },
+  "certificate": {
+    "valueToDate": "Työn arvo tämän maksuerän loppuun mennessä",
+    "lessPrevious": "Vähennetään: aiemmat maksuerät",
+    "lessRetention": "Vähennetään: pidätys {{percent}} %",
+    "lessAdvance": "Vähennetään: ennakkomaksun hyvitys",
+    "payableExcl": "Maksettava ilman alv:tä",
+    "vat": "Alv",
+    "payableIncl": "Maksettava sis. alv",
+    "provisional": "Alustava: tätä maksuerää ei ole vielä lukittu.",
+    "lockedOn": "Lukittu {{date}}."
   },
   "measurements": {
     "count": "Kpl",

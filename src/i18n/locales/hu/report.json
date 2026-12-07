@@ -12,6 +12,7 @@
     "offerte": "Árajánlat",
     "afmetingenstaat": "Felmérési napló",
     "standvanhetwerk": "Készültségi kimutatás",
+    "termijnstaat": "Fizetési igazolás",
     "report": "Jelentés",
     "budget": "Költségvetés",
     "budgetReport": "Költségvetési jelentés"
@@ -74,6 +75,17 @@
     "missing": "{{number}} rögzített mennyiségű tétel már nincs ebben a költségvetésben, és nem számít bele az összegekbe.",
     "none": "Még nincs részszámla. Hozzon létre egyet a Kivitelezés képernyőn.",
     "noPosts": "Ebben a költségvetésben még nincsenek tételek."
+  },
+  "certificate": {
+    "valueToDate": "Az elvégzett munka értéke e részszámláig bezárólag",
+    "lessPrevious": "Levonás: korábbi részszámlák",
+    "lessRetention": "Levonás: visszatartás {{percent}}%",
+    "lessAdvance": "Levonás: előleg elszámolása",
+    "payableExcl": "Fizetendő áfa nélkül",
+    "vat": "Áfa",
+    "payableIncl": "Fizetendő áfával",
+    "provisional": "Ideiglenes: ez a részszámla még nincs zárolva.",
+    "lockedOn": "Zárolva: {{date}}."
   },
   "measurements": {
     "count": "Db",

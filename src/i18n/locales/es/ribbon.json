@@ -147,6 +147,8 @@
     "viewAfmetingenstaatTitle": "Mediciones — las líneas de medición de cada partida, como anexo al presupuesto",
     "viewStandVanHetWerk": "Avance de obra",
     "viewStandVanHetWerkTitle": "Estado de avance de la obra — por partida, lo presupuestado y lo ejecutado hasta la certificación elegida inclusive",
+    "viewTermijnstaat": "Certificación",
+    "viewTermijnstaatTitle": "Certificación de obra — lo que paga el cliente por la certificación elegida: valor de la obra, retención, anticipo e IVA",
     "properties": "Propiedades",
     "propertiesTitle": "Propiedades del informe: mediciones sí/no, resaltado de cambios",
     "logos": "Logotipos",

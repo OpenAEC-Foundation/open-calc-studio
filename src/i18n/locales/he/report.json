@@ -12,6 +12,7 @@
     "offerte": "הצעת מחיר",
     "afmetingenstaat": "דף מדידות",
     "standvanhetwerk": "מצב התקדמות העבודה",
+    "termijnstaat": "חשבון ביניים",
     "report": "דוח",
     "budget": "אומדן",
     "budgetReport": "דוח אומדן"
@@ -74,6 +75,17 @@
     "missing": "סעיפים עם כמויות רשומות שכבר אינם באומדן זה: {{number}}. הם אינם נכללים בסכומים.",
     "none": "עדיין אין חשבון. צרו חשבון במסך ביצוע.",
     "noPosts": "באומדן זה אין עדיין סעיפים."
+  },
+  "certificate": {
+    "valueToDate": "שווי העבודה עד חשבון זה, כולל",
+    "lessPrevious": "בניכוי: חשבונות קודמים",
+    "lessRetention": "בניכוי: עיכבון {{percent}}%",
+    "lessAdvance": "בניכוי: קיזוז מקדמה",
+    "payableExcl": "לתשלום ללא מע\"מ",
+    "vat": "מע\"מ",
+    "payableIncl": "לתשלום כולל מע\"מ",
+    "provisional": "זמני: חשבון זה עדיין לא ננעל.",
+    "lockedOn": "ננעל ב-{{date}}."
   },
   "measurements": {
     "count": "מס׳",

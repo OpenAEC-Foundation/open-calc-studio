@@ -1,0 +1,89 @@
+/**
+ * Payment certificate of one term (issue #142, "termijnstaat"): what the
+ * client owes for the term. From the value of the work up to this term the
+ * earlier terms go off; of what is left the retention is withheld and the
+ * advance is settled; VAT comes on top.
+ *
+ * Amounts are at contract level (the contract sum holds the markups), excl.
+ * VAT until the last two lines, and rounded per line so the paper adds up.
+ */
+import type { CostItem, ExecutionData, PaymentTerms } from '@/types/costModel';
+import { buildExecutionStatement, progressOf, termNumbers, termPaymentTerms, valueOfWork } from './executionStatement';
+
+export interface PaymentCertificate {
+  termNumber: number;
+  termName: string;
+  periodStart: string | null;
+  periodEnd: string | null;
+  /** The day the term was locked; null while it is open, and then the certificate is provisional. */
+  lockedDate: string | null;
+  contractSum: number;
+  /** Share of the work complete up to this term, 1 = all of it; null when nothing is budgeted. */
+  share: number | null;
+  /** Value of the work up to and including this term. */
+  valueToDate: number;
+  /** What the earlier terms came to. */
+  previous: number;
+  /** What this term adds: the value to date less the earlier terms. */
+  thisTerm: number;
+  retentionPercent: number;
+  /** Withheld from this term. */
+  retention: number;
+  /** Part of the advance settled in this term. */
+  advance: number;
+  payableExclVat: number;
+  /** The VAT rate in percent, when the estimate has one rate. */
+  vatPercent: number | null;
+  vat: number;
+  payableInclVat: number;
+}
+
+/** The part of an advance that is settled once this value of work is reached: in step with the work, never more than the advance. */
+function advanceSettled(terms: PaymentTerms, value: number): number {
+  if (terms.advancePayment <= 0 || terms.contractSum <= 0) return 0;
+  return terms.advancePayment * Math.min(1, Math.max(0, value / terms.contractSum));
+}
+
+/**
+ * `items` are the rows of the chosen variant with their totals (see
+ * `variantCalculatedItems`); `today` what an open term counts with (see
+ * `paymentTermsOf`). A locked term counts with what it kept, and the term
+ * before it comes off as it stood on its own certificate. Null for an unknown term.
+ */
+export function buildPaymentCertificate(items: readonly CostItem[], data: ExecutionData, termId: string, today: PaymentTerms, digits = 2): PaymentCertificate | null {
+  const index = data.terms.findIndex(term => term.id === termId);
+  if (index < 0) return null;
+  const term = data.terms[index];
+  const scale = 10 ** digits;
+  const round = (value: number) => { const rounded = Math.round(value * scale) / scale; return rounded === 0 ? 0 : rounded; };
+
+  const terms = termPaymentTerms(data, termId, today);
+  const statement = buildExecutionStatement(items, data, termId);
+  const valueToDate = round(valueOfWork(statement.totals, terms.contractSum));
+
+  // The term before this one, as its own certificate had it.
+  const before = index > 0 ? data.terms[index - 1] : null;
+  const termsBefore = before ? termPaymentTerms(data, before.id, today) : terms;
+  const previous = before ? round(valueOfWork(buildExecutionStatement(items, data, before.id).totals, termsBefore.contractSum)) : 0;
+
+  const thisTerm = round(valueToDate - previous);
+  const retention = round(thisTerm * terms.retentionPercent / 100);
+  const advance = round(advanceSettled(terms, valueToDate) - (before ? advanceSettled(termsBefore, previous) : 0));
+  const payableExclVat = round(thisTerm - retention - advance);
+  const vat = round(payableExclVat * terms.vatShare);
+  return {
+    termNumber: termNumbers(data)[index],
+    termName: term.description,
+    periodStart: term.periodStart ?? null,
+    periodEnd: term.periodEnd ?? null,
+    lockedDate: term.locked?.date ?? null,
+    contractSum: round(terms.contractSum),
+    share: progressOf(statement.totals),
+    valueToDate, previous, thisTerm,
+    retentionPercent: terms.retentionPercent,
+    retention, advance, payableExclVat,
+    vatPercent: terms.vatShare > 0 ? terms.vatPercent ?? null : null,
+    vat,
+    payableInclVat: round(payableExclVat + vat),
+  };
+}

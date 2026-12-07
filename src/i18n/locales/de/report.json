@@ -12,6 +12,7 @@
     "offerte": "Angebot",
     "afmetingenstaat": "Aufmaß",
     "standvanhetwerk": "Leistungsstand",
+    "termijnstaat": "Abschlagsrechnung",
     "report": "Bericht",
     "budget": "Kalkulation",
     "budgetReport": "Kalkulationsbericht"
@@ -74,6 +75,17 @@
     "missing": "{{number}} Position(en) mit gebuchten Mengen sind nicht mehr in dieser Kalkulation und zählen nicht in den Beträgen mit.",
     "none": "Es gibt noch keinen Abschlag. Legen Sie einen unter Ausführung an.",
     "noPosts": "Diese Kalkulation hat noch keine Positionen."
+  },
+  "certificate": {
+    "valueToDate": "Wert der Leistung bis einschließlich dieses Abschlags",
+    "lessPrevious": "Abzüglich: frühere Abschläge",
+    "lessRetention": "Abzüglich: Sicherheitseinbehalt {{percent}} %",
+    "lessAdvance": "Abzüglich: Verrechnung der Vorauszahlung",
+    "payableExcl": "Zu zahlen exkl. MwSt.",
+    "vat": "MwSt.",
+    "payableIncl": "Zu zahlen inkl. MwSt.",
+    "provisional": "Vorläufig: Dieser Abschlag ist noch nicht festgeschrieben.",
+    "lockedOn": "Festgeschrieben am {{date}}."
   },
   "measurements": {
     "count": "Anz.",

@@ -12,6 +12,7 @@
     "offerte": "Quotation",
     "afmetingenstaat": "Measurement sheet",
     "standvanhetwerk": "Progress statement",
+    "termijnstaat": "Payment certificate",
     "report": "Report",
     "budget": "Budget",
     "budgetReport": "Budget report"
@@ -74,6 +75,17 @@
     "missing": "{{number}} post(s) with booked quantities are no longer in this estimate and are left out of the amounts.",
     "none": "There is no term yet. Create one in Execution.",
     "noPosts": "This estimate has no items yet."
+  },
+  "certificate": {
+    "valueToDate": "Value of the work up to and including this term",
+    "lessPrevious": "Less: previous terms",
+    "lessRetention": "Less: retention {{percent}}%",
+    "lessAdvance": "Less: advance payment settled",
+    "payableExcl": "Payable excl. VAT",
+    "vat": "VAT",
+    "payableIncl": "Payable incl. VAT",
+    "provisional": "Provisional: this term is not locked yet.",
+    "lockedOn": "Locked on {{date}}."
   },
   "measurements": {
     "count": "Count",

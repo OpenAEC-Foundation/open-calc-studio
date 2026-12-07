@@ -149,6 +149,8 @@
     "viewAfmetingenstaatTitle": "Przedmiar — wiersze przedmiaru każdej pozycji, jako załącznik do kosztorysu",
     "viewStandVanHetWerk": "Stan robót",
     "viewStandVanHetWerkTitle": "Stan zaawansowania robót — dla każdej pozycji: co przewidziano w kosztorysie i co wykonano do wybranego etapu włącznie",
+    "viewTermijnstaat": "Świadectwo",
+    "viewTermijnstaatTitle": "Świadectwo płatności — co zamawiający płaci za wybrany etap: wartość robót, kaucja zatrzymana, zaliczka i VAT",
     "properties": "Właściwości",
     "propertiesTitle": "Właściwości raportu: ilości wł./wył., wyróżnianie zmian",
     "logos": "Logo",

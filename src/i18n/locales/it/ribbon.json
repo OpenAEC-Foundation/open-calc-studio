@@ -147,6 +147,8 @@
     "viewAfmetingenstaatTitle": "Libretto delle misure — le righe di misura di ogni voce, come allegato al computo",
     "viewStandVanHetWerk": "Situazione lavori",
     "viewStandVanHetWerkTitle": "Situazione dei lavori — per ogni voce, quanto è stato preventivato e quanto è stato eseguito fino allo stato di avanzamento scelto compreso",
+    "viewTermijnstaat": "Certificato",
+    "viewTermijnstaatTitle": "Certificato di pagamento — quanto paga il committente per lo stato di avanzamento scelto: valore dei lavori, ritenuta, anticipazione e IVA",
     "properties": "Proprietà",
     "propertiesTitle": "Proprietà del report: quantità sì/no, evidenziazione delle modifiche",
     "logos": "Loghi",

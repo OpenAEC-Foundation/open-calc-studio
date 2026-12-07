@@ -12,6 +12,7 @@
     "offerte": "Ofertă",
     "afmetingenstaat": "Antemăsurătoare",
     "standvanhetwerk": "Stadiul lucrărilor",
+    "termijnstaat": "Situație de plată",
     "report": "Raport",
     "budget": "Deviz",
     "budgetReport": "Raport deviz"
@@ -74,6 +75,17 @@
     "missing": "Articole cu cantități înregistrate care nu mai sunt în acest deviz: {{number}}. Nu sunt incluse în sume.",
     "none": "Nu există încă nicio situație. Creați una în Execuție.",
     "noPosts": "Acest deviz nu are încă articole."
+  },
+  "certificate": {
+    "valueToDate": "Valoarea lucrărilor până la această situație inclusiv",
+    "lessPrevious": "De scăzut: situații anterioare",
+    "lessRetention": "De scăzut: reținere {{percent}}%",
+    "lessAdvance": "De scăzut: recuperarea avansului",
+    "payableExcl": "De plată fără TVA",
+    "vat": "TVA",
+    "payableIncl": "De plată cu TVA",
+    "provisional": "Provizoriu: această situație nu este încă blocată.",
+    "lockedOn": "Blocată la {{date}}."
   },
   "measurements": {
     "count": "Nr.",
