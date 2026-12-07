@@ -246,7 +246,7 @@ function TitleBar({ onSettingsClick, onFeedbackClick }: TitleBarProps) {
           </button>
         ) : null}
         {/* Same as F1: help on the screen you are in. The button keeps focus out of the way, so the view decides the topic. */}
-        <button className="send-feedback-btn titlebar-help-btn" title={tHelp("helpOnThis")} onClick={() => requestHelp(contextTopicId(null))} tabIndex={-1}>
+        <button className="titlebar-text-btn titlebar-help-btn" title={tHelp("helpOnThis")} onClick={() => requestHelp(contextTopicId(null))} tabIndex={-1}>
           {tHelp("menu")}
         </button>
         {allowsExternalServices() && <button className="send-feedback-btn" onClick={onFeedbackClick} tabIndex={-1}>
