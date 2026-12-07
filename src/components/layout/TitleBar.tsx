@@ -5,6 +5,8 @@ import { useAppStore } from "../../state/appStore";
 import { useFileOperations } from "../../hooks/useFileOperations";
 import { allowsAccounts, allowsExternalServices } from "../../services/buildFlags";
 import { whenWindowFitted } from "../../services/system/fitWindow";
+import { requestHelp } from "../../help/helpNavigation";
+import { contextTopicId } from "../../help/contextTopic";
 import "./TitleBar.css";
 
 interface TitleBarProps {
@@ -14,6 +16,7 @@ interface TitleBarProps {
 
 function TitleBar({ onSettingsClick, onFeedbackClick }: TitleBarProps) {
   const { t } = useTranslation();
+  const { t: tHelp } = useTranslation("help");
   const { undo, redo, setItems } = useAppStore();
   const { saveFile } = useFileOperations();
   const undoAvailable = useAppStore((s) => s.undoStack.length > 0);
@@ -242,6 +245,10 @@ function TitleBar({ onSettingsClick, onFeedbackClick }: TitleBarProps) {
             {accountsBusy ? t('accounts.signingIn') : t('accounts.signIn')}
           </button>
         ) : null}
+        {/* Same as F1: help on the screen you are in. The button keeps focus out of the way, so the view decides the topic. */}
+        <button className="send-feedback-btn titlebar-help-btn" title={tHelp("helpOnThis")} onClick={() => requestHelp(contextTopicId(null))} tabIndex={-1}>
+          {tHelp("menu")}
+        </button>
         {allowsExternalServices() && <button className="send-feedback-btn" onClick={onFeedbackClick} tabIndex={-1}>
           {t("sendFeedback")}
         </button>}

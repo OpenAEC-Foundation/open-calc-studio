@@ -1,0 +1,111 @@
+/* The tour: a see-through layer over the whole app, a lit "hole" around the
+   part being explained and a card next to it. Above dialogs and the File menu. */
+.help-tour {
+  position: fixed;
+  inset: 0;
+  z-index: 10040;
+}
+
+/* The dimming is the hole's own shadow, so the lit part needs no cut-out. */
+.help-tour-hole {
+  position: fixed;
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px var(--theme-accent), 0 0 0 9999px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  transition: top 0.2s ease, left 0.2s ease, width 0.2s ease, height 0.2s ease;
+}
+
+.help-tour-shade {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.help-tour-card {
+  position: fixed;
+  box-sizing: border-box;
+  width: 340px;
+  max-width: calc(100vw - 24px);
+  padding: 16px 18px 14px;
+  border: 1px solid var(--theme-border);
+  border-radius: 8px;
+  background: var(--theme-content-bg);
+  color: var(--theme-text);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.help-tour-count {
+  font-size: 11px;
+  color: var(--theme-text-secondary);
+}
+
+.help-tour-title {
+  margin: 2px 28px 8px 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+[dir="rtl"] .help-tour-title { margin: 2px 0 8px 28px; }
+
+.help-tour-text { margin: 0 0 8px; }
+.help-tour-note { color: var(--theme-text-secondary); }
+.help-tour-text code {
+  padding: 1px 4px;
+  border: 1px solid var(--theme-border);
+  border-radius: 3px;
+  font-size: 12px;
+}
+
+.help-tour-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.help-tour-btn {
+  min-width: 72px;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--theme-border);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--theme-text);
+  font: inherit;
+  cursor: default;
+}
+.help-tour-btn:hover { background: var(--theme-hover); }
+.help-tour-btn:focus-visible,
+.help-tour-close:focus-visible {
+  outline: 2px solid var(--theme-focus-color, var(--theme-accent));
+  outline-offset: 2px;
+}
+
+.help-tour-primary {
+  border-color: var(--theme-accent);
+  background: var(--theme-accent);
+  color: var(--theme-accent-text, #fff);
+}
+.help-tour-primary:hover { background: var(--theme-accent); filter: brightness(1.08); }
+
+.help-tour-close {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 8px;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--theme-text-secondary);
+  font-size: 18px;
+  line-height: 1;
+  cursor: default;
+}
+.help-tour-close:hover { background: var(--theme-hover); color: var(--theme-text); }
+
+@media (prefers-reduced-motion: reduce) {
+  .help-tour-hole { transition: none; }
+}

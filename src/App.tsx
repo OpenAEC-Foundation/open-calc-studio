@@ -42,6 +42,7 @@ import { PromptBudgetWorkspace } from "./components/chat/PromptBudgetWorkspace";
 import { MobileWorkspace } from "./components/mobile/MobileWorkspace";
 import { restoreMobileDraft } from "./components/mobile/mobileDraft";
 const ThreeDViewer = lazy(() => import("./components/viewers/ThreeDViewer").then(m => ({ default: m.ThreeDViewer })));
+const HelpTour = lazy(() => import("./components/help/HelpTour"));
 const PdfViewer = lazy(() => import("./components/viewers/PdfViewer").then(m => ({ default: m.PdfViewer })));
 import { StartSidebar } from "./components/welcome/StartSidebar";
 import "./components/welcome/StartSidebar.css";
@@ -52,6 +53,7 @@ import { deserializeProject } from "./services/file/fileService";
 import { openProjectJson } from "./services/file/openProject";
 import { useKeyboardShortcuts } from "./hooks/useKeyboardShortcuts";
 import { onHelpRequest, type HelpRequest } from "./help/helpNavigation";
+import { onTourRequest } from "./help/tour";
 import { fileNameFromPath, openDesktopFiles, useFileOperations } from "./hooks/useFileOperations";
 import { loadAllExtensions } from "./extensions";
 import { registerBuiltinExtensions } from "./extensions/builtinExtensions";
@@ -197,6 +199,9 @@ function App() {
     setHelpRequest({ ...request });
     setBackstageOpen(true);
   }), []);
+  // The tour of the screen, started from the help page.
+  const [tourOpen, setTourOpen] = useState(false);
+  useEffect(() => onTourRequest(() => setTourOpen(true)), []);
 
   // Load test-begroting on startup
   const defaultLoaded = useRef(false);
@@ -651,6 +656,11 @@ function App() {
         onOpenSettings={() => setSettingsOpen(true)}
         helpRequest={helpRequest}
       />
+      {tourOpen && (
+        <Suspense fallback={null}>
+          <HelpTour onClose={() => setTourOpen(false)} onLoadSample={openSampleBudget} />
+        </Suspense>
+      )}
       <SettingsDialog
         open={settingsOpen}
         onClose={() => setSettingsOpen(false)}

@@ -24,5 +24,10 @@
     "topics": "Topik bantuan",
     "none": "Tiada hasil untuk “{{query}}”.",
     "noneHint": "Cuba perkataan lain, atau pilih topik daripada kandungan."
-  }
+  },
+  "tourStart": "Mulakan lawatan",
+  "tourStep": "Langkah {{n}} daripada {{total}}",
+  "tourNext": "Seterusnya",
+  "tourBack": "Kembali",
+  "tourDone": "Selesai"
 }

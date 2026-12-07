@@ -24,5 +24,10 @@
     "topics": "Mada za msaada",
     "none": "Hakuna kilichopatikana kwa “{{query}}”.",
     "noneHint": "Jaribu neno lingine, au chagua mada kutoka kwenye yaliyomo."
-  }
+  },
+  "tourStart": "Anza ziara",
+  "tourStep": "Hatua {{n}} kati ya {{total}}",
+  "tourNext": "Endelea",
+  "tourBack": "Rudi",
+  "tourDone": "Imekamilika"
 }

@@ -24,5 +24,10 @@
     "topics": "도움말 항목",
     "none": "“{{query}}”에 대한 결과가 없습니다.",
     "noneHint": "다른 단어로 검색하거나 목차에서 항목을 선택하세요."
-  }
+  },
+  "tourStart": "둘러보기 시작",
+  "tourStep": "{{total}}단계 중 {{n}}단계",
+  "tourNext": "다음",
+  "tourBack": "뒤로",
+  "tourDone": "완료"
 }

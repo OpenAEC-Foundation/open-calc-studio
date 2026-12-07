@@ -24,5 +24,10 @@
     "topics": "Teme pomoći",
     "none": "Nema rezultata za „{{query}}“.",
     "noneHint": "Pokušajte s drugom riječi ili odaberite temu iz sadržaja."
-  }
+  },
+  "tourStart": "Pokreni obilazak",
+  "tourStep": "Korak {{n}} od {{total}}",
+  "tourNext": "Dalje",
+  "tourBack": "Natrag",
+  "tourDone": "Gotovo"
 }

@@ -24,5 +24,10 @@
     "topics": "Help topics",
     "none": "Nothing found for “{{query}}”.",
     "noneHint": "Try another word, or pick a topic from the contents."
-  }
+  },
+  "tourStart": "Take the tour",
+  "tourStep": "Step {{n}} of {{total}}",
+  "tourNext": "Next",
+  "tourBack": "Back",
+  "tourDone": "Done"
 }

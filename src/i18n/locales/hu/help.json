@@ -24,5 +24,10 @@
     "topics": "Súgótémakörök",
     "none": "Nincs találat erre: „{{query}}”.",
     "noneHint": "Próbáljon más szót, vagy válasszon témát a tartalomjegyzékből."
-  }
+  },
+  "tourStart": "Bemutató indítása",
+  "tourStep": "{{n}}. lépés / {{total}}",
+  "tourNext": "Tovább",
+  "tourBack": "Vissza",
+  "tourDone": "Kész"
 }

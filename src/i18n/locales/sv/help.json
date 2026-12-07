@@ -24,5 +24,10 @@
     "topics": "Hjälpavsnitt",
     "none": "Inget hittades för ”{{query}}”.",
     "noneHint": "Prova ett annat ord eller välj ett avsnitt i innehållet."
-  }
+  },
+  "tourStart": "Starta rundturen",
+  "tourStep": "Steg {{n}} av {{total}}",
+  "tourNext": "Nästa",
+  "tourBack": "Tillbaka",
+  "tourDone": "Klar"
 }

@@ -24,5 +24,10 @@
     "topics": "Subiecte de ajutor",
     "none": "Nu s-a găsit nimic pentru „{{query}}”.",
     "noneHint": "Încercați alt cuvânt sau alegeți un subiect din cuprins."
-  }
+  },
+  "tourStart": "Începe turul",
+  "tourStep": "Pasul {{n}} din {{total}}",
+  "tourNext": "Înainte",
+  "tourBack": "Înapoi",
+  "tourDone": "Gata"
 }

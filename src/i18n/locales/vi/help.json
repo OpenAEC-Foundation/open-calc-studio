@@ -24,5 +24,10 @@
     "topics": "Chủ đề trợ giúp",
     "none": "Không tìm thấy kết quả cho “{{query}}”.",
     "noneHint": "Hãy thử từ khác hoặc chọn một chủ đề trong mục lục."
-  }
+  },
+  "tourStart": "Bắt đầu hướng dẫn",
+  "tourStep": "Bước {{n}}/{{total}}",
+  "tourNext": "Tiếp",
+  "tourBack": "Quay lại",
+  "tourDone": "Xong"
 }

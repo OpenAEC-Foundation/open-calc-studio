@@ -24,5 +24,10 @@
     "topics": "Hjelpeemner",
     "none": "Fant ingenting for «{{query}}».",
     "noneHint": "Prøv et annet ord, eller velg et emne fra innholdet."
-  }
+  },
+  "tourStart": "Ta omvisningen",
+  "tourStep": "Trinn {{n}} av {{total}}",
+  "tourNext": "Neste",
+  "tourBack": "Tilbake",
+  "tourDone": "Ferdig"
 }

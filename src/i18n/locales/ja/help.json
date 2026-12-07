@@ -24,5 +24,10 @@
     "topics": "ヘルプトピック",
     "none": "「{{query}}」に一致する項目は見つかりませんでした。",
     "noneHint": "別の言葉で検索するか、目次からトピックを選んでください。"
-  }
+  },
+  "tourStart": "ツアーを開始",
+  "tourStep": "ステップ {{n}} / {{total}}",
+  "tourNext": "次へ",
+  "tourBack": "戻る",
+  "tourDone": "完了"
 }

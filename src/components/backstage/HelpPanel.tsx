@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { listCommands, showCommand } from '@/help/commands';
 import { renderHelpMarkdown } from '@/help/renderHelpMarkdown';
 import { searchHelp } from '@/help/search';
+import { requestTour } from '@/help/tour';
+import { getHostRoot } from '@/lib/hostRoot';
 import { HELP_SECTIONS } from '@/help/sections';
 import type { HelpTopic } from '@/help/types';
 import './HelpPanel.css';
@@ -74,6 +76,12 @@ export default function HelpPanel({ topicId, onClose, standalone }: HelpPanelPro
             autoFocus
           />
         </div>
+        {/* The tour walks along the ribbon; not offered over a dialog or where there is no ribbon (phone layout). */}
+        {!standalone && !!getHostRoot().querySelector('.ribbon-tabs') && (
+          <button type="button" className="help-tour-start" onClick={() => { onClose(); requestTour(); }}>
+            {t('tourStart')}
+          </button>
+        )}
         {standalone && (
           <button type="button" className="help-close" aria-label={t('close', { ns: 'common' })} title={t('close', { ns: 'common' })} onClick={onClose}>
             &times;

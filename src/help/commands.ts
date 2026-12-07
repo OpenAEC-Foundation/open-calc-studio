@@ -86,7 +86,7 @@ function clearSpotlight(): void {
  * panel scrolls sideways), never the page or a clipped wrapper. `scrollLeft`
  * grows to the right in both writing directions, so this also holds in RTL.
  */
-function revealInScrollAreas(element: HTMLElement): void {
+export function revealInScrollAreas(element: HTMLElement): void {
   const margin = 28; // keeps it clear of the ribbon's scroll arrows
   const smooth = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const boundary = isEmbedded() ? getHostRoot().parentElement : document.body;

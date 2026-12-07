@@ -24,5 +24,10 @@
     "topics": "Temas de ayuda",
     "none": "No se encontró nada para «{{query}}».",
     "noneHint": "Pruebe con otra palabra o elija un tema del contenido."
-  }
+  },
+  "tourStart": "Hacer la visita guiada",
+  "tourStep": "Paso {{n}} de {{total}}",
+  "tourNext": "Siguiente",
+  "tourBack": "Atrás",
+  "tourDone": "Listo"
 }

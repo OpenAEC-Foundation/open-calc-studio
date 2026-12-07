@@ -24,5 +24,10 @@
     "topics": "Témata nápovědy",
     "none": "Pro „{{query}}“ nebylo nic nalezeno.",
     "noneHint": "Zkuste jiné slovo nebo vyberte téma z obsahu."
-  }
+  },
+  "tourStart": "Spustit prohlídku",
+  "tourStep": "Krok {{n}} z {{total}}",
+  "tourNext": "Další",
+  "tourBack": "Zpět",
+  "tourDone": "Hotovo"
 }

@@ -24,5 +24,10 @@
     "topics": "Yardım konuları",
     "none": "“{{query}}” için sonuç bulunamadı.",
     "noneHint": "Başka bir kelime deneyin veya içindekilerden bir konu seçin."
-  }
+  },
+  "tourStart": "Tura başla",
+  "tourStep": "Adım {{n}} / {{total}}",
+  "tourNext": "İleri",
+  "tourBack": "Geri",
+  "tourDone": "Bitti"
 }

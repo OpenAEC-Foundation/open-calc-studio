@@ -24,5 +24,10 @@
     "topics": "Hjælpeemner",
     "none": "Intet fundet for “{{query}}”.",
     "noneHint": "Prøv et andet ord, eller vælg et emne i indholdet."
-  }
+  },
+  "tourStart": "Tag rundvisningen",
+  "tourStep": "Trin {{n}} af {{total}}",
+  "tourNext": "Næste",
+  "tourBack": "Tilbage",
+  "tourDone": "Færdig"
 }

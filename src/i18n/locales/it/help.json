@@ -24,5 +24,10 @@
     "topics": "Argomenti della guida",
     "none": "Nessun risultato per «{{query}}».",
     "noneHint": "Prova con un'altra parola o scegli un argomento dall'indice."
-  }
+  },
+  "tourStart": "Inizia il tour",
+  "tourStep": "Passaggio {{n}} di {{total}}",
+  "tourNext": "Avanti",
+  "tourBack": "Indietro",
+  "tourDone": "Fine"
 }

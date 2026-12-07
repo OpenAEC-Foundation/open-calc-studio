@@ -24,5 +24,10 @@
     "topics": "Temes d'ajuda",
     "none": "No s'ha trobat res per a «{{query}}».",
     "noneHint": "Proveu una altra paraula o trieu un tema del contingut."
-  }
+  },
+  "tourStart": "Fes la visita guiada",
+  "tourStep": "Pas {{n}} de {{total}}",
+  "tourNext": "Següent",
+  "tourBack": "Enrere",
+  "tourDone": "Fet"
 }
