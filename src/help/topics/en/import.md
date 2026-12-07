@@ -15,7 +15,7 @@ The panel is split into groups, and the group decides what happens with the file
 
 | Option | Use it for |
 | --- | --- |
-| **From IFC file** | An estimate in an IFC file with IfcCostSchedule (.ifc, .ifcx) |
+| **From IFC file** | An estimate in an IFC file with IfcCostSchedule (.ifc, .ifcx), or a planning from Open Planner Studio (.ifc); see [From planning to an estimate](help:planner-transfer) |
 | **CUF-XML** | The Dutch calculation exchange format (.cuf, .xml) |
 | **Excel / CSV** | Any table: you link the columns yourself (.xlsx, .csv) |
 | **STABU specification** and **STABU SUFX** | A Dutch STABU specification as a skeleton estimate (.s01, .sufx) |
