@@ -329,7 +329,7 @@
   "collapse": "Skjul",
   "start": "Start",
   "app": {
-    "noBudgetOpen": "Intet budget er åbent. Opret et via “Start” til venstre →",
+    "noBudgetOpen": "Intet budget er åbent. Opret et via “Projekter & filer” til venstre →",
     "spreadsheetEmpty": "Lav beregninger i et regneark",
     "newSheet": "+ Nyt ark",
     "chatAssistant": "Chatassistent",
@@ -820,7 +820,7 @@
       "offerFileType": "GAEB X84-tilbud"
     },
     "export": {
-      "back": "Tilbage til",
+      "back": "Tilbage til {{format}}",
       "sourceHelp": "Skriv understøttede ændringer tilbage til kildefilen."
     },
     "chat": {

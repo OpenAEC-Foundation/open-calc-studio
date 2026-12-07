@@ -329,7 +329,7 @@
   "collapse": "折叠",
   "start": "开始",
   "app": {
-    "noBudgetOpen": "未打开预算。请通过左侧的“开始”新建 →",
+    "noBudgetOpen": "未打开预算。请通过左侧的“项目与文件”新建 →",
     "spreadsheetEmpty": "在电子表格中进行计算",
     "newSheet": "+ 新建工作表",
     "chatAssistant": "聊天助手",
@@ -820,7 +820,7 @@
       "offerFileType": "GAEB X84 投标"
     },
     "export": {
-      "back": "返回",
+      "back": "写回 {{format}}",
       "sourceHelp": "将支持的更改写回源文件。"
     },
     "chat": {

@@ -329,7 +329,7 @@
   "collapse": "Fäll ihop",
   "start": "Start",
   "app": {
-    "noBudgetOpen": "Ingen kalkyl är öppen. Skapa en via ”Start” till vänster →",
+    "noBudgetOpen": "Ingen kalkyl är öppen. Skapa en via ”Projekt och filer” till vänster →",
     "spreadsheetEmpty": "Gör beräkningar i ett kalkylblad",
     "newSheet": "+ Nytt blad",
     "chatAssistant": "Chattassistent",
@@ -820,7 +820,7 @@
       "offerFileType": "GAEB X84-anbud"
     },
     "export": {
-      "back": "Tillbaka till",
+      "back": "Tillbaka till {{format}}",
       "sourceHelp": "Skriv tillbaka ändringar som stöds till källfilen."
     },
     "chat": {

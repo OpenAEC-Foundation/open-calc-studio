@@ -87,7 +87,9 @@
     "excelWarnings": "Предупреждения:",
     "excelUpToDate": "Всички стойности вече са актуални",
     "quantityTitle": "Показва или скрива колоната Количество",
-    "quantityUi2Title": "Не се прилага в UI-2: колоната Часове остава винаги"
+    "quantityUi2Title": "Не се прилага в UI-2: колоната Часове остава винаги",
+    "optionSetName": "Набор опции {{n}}",
+    "optionName": "Опция {{letter}}"
   },
   "budget": {
     "rows": "Редове",

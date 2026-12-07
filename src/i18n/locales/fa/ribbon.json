@@ -87,7 +87,9 @@
     "excelWarnings": "هشدارها:",
     "excelUpToDate": "همه مقادیر از پیش به‌روز هستند",
     "quantityTitle": "نمایش یا پنهان کردن ستون «مقدار»",
-    "quantityUi2Title": "در UI-2 کاربرد ندارد: ستون «ساعت» همیشه می‌ماند"
+    "quantityUi2Title": "در UI-2 کاربرد ندارد: ستون «ساعت» همیشه می‌ماند",
+    "optionSetName": "مجموعه گزینه {{n}}",
+    "optionName": "گزینه {{letter}}"
   },
   "budget": {
     "rows": "سطرها",

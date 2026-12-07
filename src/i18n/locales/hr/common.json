@@ -329,7 +329,7 @@
   "collapse": "Sažmi",
   "start": "Početak",
   "app": {
-    "noBudgetOpen": "Nema otvorenog troškovnika. Izradite ga putem 'Početak' s lijeve strane →",
+    "noBudgetOpen": "Nema otvorenog troškovnika. Izradite ga putem 'Projekti i datoteke' s lijeve strane →",
     "spreadsheetEmpty": "Izradite izračune u proračunskoj tablici",
     "newSheet": "+ Novi list",
     "chatAssistant": "Chat asistent",
@@ -820,7 +820,7 @@
       "offerFileType": "GAEB X84 ponuda"
     },
     "export": {
-      "back": "Natrag u",
+      "back": "Natrag u {{format}}",
       "sourceHelp": "Zapišite podržane promjene natrag u izvornu datoteku."
     },
     "chat": {

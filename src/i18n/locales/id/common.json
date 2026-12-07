@@ -329,7 +329,7 @@
   "collapse": "Ciutkan",
   "start": "Mulai",
   "app": {
-    "noBudgetOpen": "Tidak ada anggaran terbuka. Buat lewat 'Mulai' di sebelah kiri →",
+    "noBudgetOpen": "Tidak ada anggaran terbuka. Buat lewat 'Proyek & berkas' di sebelah kiri →",
     "spreadsheetEmpty": "Buat perhitungan di lembar kerja",
     "newSheet": "+ Lembar baru",
     "chatAssistant": "Asisten chat",
@@ -820,7 +820,7 @@
       "offerFileType": "Penawaran GAEB X84"
     },
     "export": {
-      "back": "Kembali ke",
+      "back": "Kembali ke {{format}}",
       "sourceHelp": "Tulis kembali perubahan yang didukung ke berkas sumber."
     },
     "chat": {

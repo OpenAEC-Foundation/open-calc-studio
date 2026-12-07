@@ -87,7 +87,9 @@
     "excelWarnings": "चेतावनियाँ:",
     "excelUpToDate": "सभी मान पहले से अद्यतन हैं",
     "quantityTitle": "मात्रा कॉलम दिखाएँ या छिपाएँ",
-    "quantityUi2Title": "UI-2 में लागू नहीं: घंटे कॉलम हमेशा रहता है"
+    "quantityUi2Title": "UI-2 में लागू नहीं: घंटे कॉलम हमेशा रहता है",
+    "optionSetName": "विकल्प समूह {{n}}",
+    "optionName": "विकल्प {{letter}}"
   },
   "budget": {
     "rows": "पंक्तियाँ",

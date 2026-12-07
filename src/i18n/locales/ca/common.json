@@ -329,7 +329,7 @@
   "collapse": "Redueix",
   "start": "Inici",
   "app": {
-    "noBudgetOpen": "Cap pressupost obert. Creeu-ne un des d'«Inici», a l'esquerra →",
+    "noBudgetOpen": "Cap pressupost obert. Creeu-ne un des de «Projectes i fitxers», a l'esquerra →",
     "spreadsheetEmpty": "Feu càlculs en un full de càlcul",
     "newSheet": "+ Full nou",
     "chatAssistant": "Assistent de xat",
@@ -820,7 +820,7 @@
       "offerFileType": "Oferta GAEB X84"
     },
     "export": {
-      "back": "Torna a",
+      "back": "Torna a {{format}}",
       "sourceHelp": "Escriu els canvis compatibles al fitxer d'origen."
     },
     "chat": {

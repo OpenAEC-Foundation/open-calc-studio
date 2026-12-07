@@ -329,7 +329,7 @@
   "collapse": "折りたたむ",
   "start": "開始",
   "app": {
-    "noBudgetOpen": "積算が開かれていません。左の「開始」から作成してください →",
+    "noBudgetOpen": "積算が開かれていません。左の「工事・ファイル」から作成してください →",
     "spreadsheetEmpty": "スプレッドシートのシートで計算できます",
     "newSheet": "+ 新しいシート",
     "chatAssistant": "チャットアシスタント",
@@ -820,7 +820,7 @@
       "offerFileType": "GAEB X84 入札"
     },
     "export": {
-      "back": "戻る：",
+      "back": "{{format}} に書き戻す",
       "sourceHelp": "対応している変更を元ファイルに書き戻します。"
     },
     "chat": {

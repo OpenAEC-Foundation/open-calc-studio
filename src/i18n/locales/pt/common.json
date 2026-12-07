@@ -329,7 +329,7 @@
   "collapse": "Reduzir",
   "start": "Início",
   "app": {
-    "noBudgetOpen": "Nenhum orçamento aberto. Crie um através de «Início» à esquerda →",
+    "noBudgetOpen": "Nenhum orçamento aberto. Crie um através de «Obras e ficheiros» à esquerda →",
     "spreadsheetEmpty": "Crie cálculos numa folha de cálculo",
     "newSheet": "+ Nova folha",
     "chatAssistant": "Assistente de conversa",
@@ -820,7 +820,7 @@
       "offerFileType": "Proposta GAEB X84"
     },
     "export": {
-      "back": "Voltar a",
+      "back": "Voltar a {{format}}",
       "sourceHelp": "Escrever as alterações suportadas de volta no ficheiro de origem."
     },
     "chat": {

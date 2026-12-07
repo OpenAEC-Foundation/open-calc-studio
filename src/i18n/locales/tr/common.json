@@ -329,7 +329,7 @@
   "collapse": "Daralt",
   "start": "Başlangıç",
   "app": {
-    "noBudgetOpen": "Açık keşif yok. Soldaki 'Başlangıç' ile oluşturun →",
+    "noBudgetOpen": "Açık keşif yok. Soldaki 'Projeler ve dosyalar' ile oluşturun →",
     "spreadsheetEmpty": "Hesaplamaları bir hesap tablosu sayfasında oluşturun",
     "newSheet": "+ Yeni sayfa",
     "chatAssistant": "Sohbet asistanı",
@@ -820,7 +820,7 @@
       "offerFileType": "GAEB X84 teklifi"
     },
     "export": {
-      "back": "Geri dön:",
+      "back": "{{format}} dosyasına geri yaz",
       "sourceHelp": "Desteklenen değişiklikleri kaynak dosyaya geri yaz."
     },
     "chat": {

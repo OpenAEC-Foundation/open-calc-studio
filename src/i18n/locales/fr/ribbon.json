@@ -87,7 +87,9 @@
     "excelWarnings": "Avertissements :",
     "excelUpToDate": "Toutes les valeurs sont déjà à jour",
     "quantityTitle": "Afficher ou masquer la colonne Quantité",
-    "quantityUi2Title": "Sans objet en UI-2 : la colonne Heures reste toujours affichée"
+    "quantityUi2Title": "Sans objet en UI-2 : la colonne Heures reste toujours affichée",
+    "optionSetName": "Jeu d'options {{n}}",
+    "optionName": "Option {{letter}}"
   },
   "budget": {
     "rows": "Lignes",

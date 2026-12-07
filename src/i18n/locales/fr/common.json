@@ -329,7 +329,7 @@
   "collapse": "Réduire",
   "start": "Démarrer",
   "app": {
-    "noBudgetOpen": "Aucun devis ouvert. Créez-en un via « Démarrer » à gauche →",
+    "noBudgetOpen": "Aucun devis ouvert. Créez-en un via « Projets & fichiers » à gauche →",
     "spreadsheetEmpty": "Créez des calculs dans une feuille de calcul",
     "newSheet": "+ Nouvelle feuille",
     "chatAssistant": "Assistant de discussion",
@@ -820,7 +820,7 @@
       "offerFileType": "Soumission GAEB X84"
     },
     "export": {
-      "back": "Retour vers",
+      "back": "Retour vers {{format}}",
       "sourceHelp": "Réécrire les modifications prises en charge dans le fichier source."
     },
     "chat": {

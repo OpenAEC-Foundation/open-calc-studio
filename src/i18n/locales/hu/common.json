@@ -329,7 +329,7 @@
   "collapse": "Összecsukás",
   "start": "Kezdés",
   "app": {
-    "noBudgetOpen": "Nincs megnyitott költségvetés. Hozzon létre egyet a bal oldali 'Kezdés' pontban →",
+    "noBudgetOpen": "Nincs megnyitott költségvetés. Hozzon létre egyet a bal oldali 'Projektek és fájlok' pontban →",
     "spreadsheetEmpty": "Készítsen számításokat egy táblázatlapon",
     "newSheet": "+ Új munkalap",
     "chatAssistant": "Csevegőasszisztens",
@@ -558,7 +558,7 @@
     "allChapters": "Minden fejezet",
     "quantitiesHelp": "Adjon hozzá munkarészeket és mennyiségeket. A meglévő beágyazott sorok megmaradnak.",
     "costsHelp": "Szerkessze az alapul szolgáló árakat és munkadíjakat. Az altételekkel rendelkező sorok ára az altételekből származik.",
-    "surchargesHelp": "Ezek ugyanazok a felárak és áfakulcsok, amelyeket a teljes szerkesztő használ. A számítási alapjukat az Órák és rezsi lapon ellenőrizheti.",
+    "surchargesHelp": "Ezek ugyanazok a felárak és áfakulcsok, amelyeket a teljes szerkesztő használ. A számítási alapjukat az Órák és felárak lapon ellenőrizheti.",
     "reviewHelp": "Ellenőrizze a mennyiségeket, árakat és feltételezéseket. A mentés a jelenlegi tárolási helyre történik. Minden meglévő import- és exportformátum a teljes szerkesztőben marad elérhető.",
     "unitPrice": "Egységár",
     "labor": "Munkadíj egységenként",
@@ -820,7 +820,7 @@
       "offerFileType": "GAEB X84 ajánlat"
     },
     "export": {
-      "back": "Vissza ide:",
+      "back": "Vissza ide: {{format}}",
       "sourceHelp": "A támogatott módosítások visszaírása a forrásfájlba."
     },
     "chat": {

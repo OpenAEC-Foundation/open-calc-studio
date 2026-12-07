@@ -114,7 +114,7 @@
   "phone": "Telefoon",
   "fax": "Fax",
   "email": "E-mail",
-  "companySubtitle": "Vul hier uw bedrijfsgegevens in voor gebruik op rapporten en documenten.",
+  "companySubtitle": "Vul hier je bedrijfsgegevens in voor gebruik op rapporten en documenten.",
   "details": "Gegevens",
   "projectName": "Projectnaam",
   "project": "Project",
@@ -162,8 +162,8 @@
   "unsavedChanges": "\"{{name}}\" heeft onopgeslagen wijzigingen. Toch sluiten?",
   "cannotLoadBudget": "Kan standaard begroting niet laden",
   "type": "Type",
-  "unsavedChangesClose": "U heeft onopgeslagen wijzigingen. Weet u zeker dat u wilt sluiten?",
-  "unsavedChangesPrompt": "Wilt u de wijzigingen in \"{{name}}\" opslaan?",
+  "unsavedChangesClose": "Je hebt onopgeslagen wijzigingen. Weet je zeker dat je wilt sluiten?",
+  "unsavedChangesPrompt": "Wil je de wijzigingen in \"{{name}}\" opslaan?",
   "dontSave": "Niet opslaan",
   "accounts": {
     "signIn": "Inloggen met OpenAEC",
@@ -363,7 +363,7 @@
   "collapse": "Inklappen",
   "start": "Start",
   "app": {
-    "noBudgetOpen": "Geen begroting open. Maak er een aan via 'Start' links →",
+    "noBudgetOpen": "Geen begroting open. Maak er een aan via 'Projecten & bestanden' links →",
     "spreadsheetEmpty": "Maak berekeningen in een spreadsheet werkblad",
     "newSheet": "+ Nieuw werkblad",
     "chatAssistant": "Chat assistent",
@@ -414,7 +414,7 @@
     "allVariants": "(alle)"
   },
   "branches": {
-    "addSub": "Sub-branch toevoegen",
+    "addSub": "Sub-variant toevoegen",
     "delete": "Verwijder",
     "confirmDelete": "Variant '{{name}}' verwijderen? (incl. sub-varianten)",
     "namePlaceholder": "Naam sub-variant...",
@@ -558,7 +558,7 @@
     "allChapters": "Alle hoofdstukken",
     "quantitiesHelp": "Voeg werkonderdelen en hoeveelheden toe. Bestaande onderliggende regels blijven behouden.",
     "costsHelp": "Pas de onderliggende prijzen en loonkosten aan. Posten met kinderen krijgen hun prijs uit die onderliggende regels.",
-    "surchargesHelp": "Dit zijn dezelfde opslagen en btw-tarieven als in de volledige editor. Controleer de grondslagen bij Uren & Staart.",
+    "surchargesHelp": "Dit zijn dezelfde opslagen en btw-tarieven als in de volledige editor. Controleer de grondslagen bij Uren & opslagen.",
     "reviewHelp": "Controleer hoeveelheden, prijzen en aannames. Opslaan gebruikt het gekozen opslagdoel. Alle bestaande import- en exportformaten blijven beschikbaar in de volledige editor.",
     "unitPrice": "Prijs per eenheid",
     "labor": "Loon per eenheid",
@@ -723,7 +723,7 @@
       "scaleValue": "{{value}} mm per PDF-punt",
       "pointsChosen_one": "{{count}} punt gekozen. Klik op “Meting afronden” wanneer de vorm compleet is.",
       "pointsChosen_other": "{{count}} punten gekozen. Klik op “Meting afronden” wanneer de vorm compleet is.",
-      "unverifiedConfirm": "Deze export heeft geen PDF-hash. Weet u zeker dat tekening en revisie overeenkomen? Geïmporteerde metingen worden als onbevestigd gemarkeerd."
+      "unverifiedConfirm": "Deze export heeft geen PDF-hash. Weet je zeker dat tekening en revisie overeenkomen? Geïmporteerde metingen worden als onbevestigd gemarkeerd."
     },
     "cancel": "Annuleren",
     "remove": "Verwijder",
@@ -820,7 +820,7 @@
       "offerFileType": "GAEB X84-aanbieding"
     },
     "export": {
-      "back": "Terug naar",
+      "back": "Terug naar {{format}}",
       "sourceHelp": "Schrijf ondersteunde wijzigingen terug naar het bronbestand."
     },
     "chat": {
@@ -1230,7 +1230,7 @@
     },
     "recovery": {
       "title": "Herstel",
-      "failed": "Herstel kon niet worden opgeslagen. Sla uw begroting op.",
+      "failed": "Herstel kon niet worden opgeslagen. Sla je begroting op.",
       "available": "Herstelbare begrotingen:",
       "restore": "Herstellen als nieuwe begrotingen",
       "discard": "Herstelgegevens verwijderen",
@@ -1332,7 +1332,7 @@
       },
       "unverified-source": {
         "title": "PDF-bronidentiteit onbevestigd",
-        "detail": "Deze meetexport bevat geen gecontroleerde PDF-hash. Controleer de tekening en revisie voordat u de hoeveelheid gebruikt."
+        "detail": "Deze meetexport bevat geen gecontroleerde PDF-hash. Controleer de tekening en revisie voordat je de hoeveelheid gebruikt."
       }
     },
     "mobile": "Controle"

@@ -89,7 +89,9 @@
     "excelWarnings": "Предупреждения:",
     "excelUpToDate": "Все значения уже актуальны",
     "quantityTitle": "Показать или скрыть столбец «Объём»",
-    "quantityUi2Title": "Неприменимо в UI-2: столбец «Часы» остаётся всегда"
+    "quantityUi2Title": "Неприменимо в UI-2: столбец «Часы» остаётся всегда",
+    "optionSetName": "Набор опций {{n}}",
+    "optionName": "Опция {{letter}}"
   },
   "budget": {
     "rows": "Строки",

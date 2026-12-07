@@ -87,7 +87,9 @@
     "excelWarnings": "Maonyo:",
     "excelUpToDate": "Thamani zote tayari ni za sasa",
     "quantityTitle": "Onyesha au ficha safu wima ya Kiasi",
-    "quantityUi2Title": "Haitumiki katika UI-2: safu wima ya Saa hubaki daima"
+    "quantityUi2Title": "Haitumiki katika UI-2: safu wima ya Saa hubaki daima",
+    "optionSetName": "Seti ya chaguo {{n}}",
+    "optionName": "Chaguo {{letter}}"
   },
   "budget": {
     "rows": "Safu",

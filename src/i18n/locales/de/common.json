@@ -329,7 +329,7 @@
   "collapse": "Einklappen",
   "start": "Start",
   "app": {
-    "noBudgetOpen": "Keine Kalkulation geöffnet. Legen Sie links über „Start“ eine an →",
+    "noBudgetOpen": "Keine Kalkulation geöffnet. Legen Sie links über „Projekte & Dateien“ eine an →",
     "spreadsheetEmpty": "Berechnungen in einem Tabellenblatt erstellen",
     "newSheet": "+ Neues Blatt",
     "chatAssistant": "Chat-Assistent",
@@ -918,7 +918,7 @@
     "cancel": "Abbrechen",
     "remove": "Entfernen",
     "export": {
-      "back": "Zurück zu",
+      "back": "Zurück zu {{format}}",
       "sourceHelp": "Unterstützte Änderungen in die Quelldatei zurückschreiben."
     },
     "chat": {

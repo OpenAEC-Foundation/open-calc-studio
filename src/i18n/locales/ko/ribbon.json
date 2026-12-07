@@ -87,7 +87,9 @@
     "excelWarnings": "경고:",
     "excelUpToDate": "모든 값이 이미 최신입니다",
     "quantityTitle": "수량 열 표시 또는 숨기기",
-    "quantityUi2Title": "UI-2에서는 해당 없음: 시간 열은 항상 표시됩니다"
+    "quantityUi2Title": "UI-2에서는 해당 없음: 시간 열은 항상 표시됩니다",
+    "optionSetName": "옵션 세트 {{n}}",
+    "optionName": "옵션 {{letter}}"
   },
   "budget": {
     "rows": "행",

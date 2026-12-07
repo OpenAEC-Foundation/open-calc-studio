@@ -331,7 +331,7 @@
   "collapse": "Zwiń",
   "start": "Start",
   "app": {
-    "noBudgetOpen": "Brak otwartego kosztorysu. Utwórz go przez „Start” po lewej →",
+    "noBudgetOpen": "Brak otwartego kosztorysu. Utwórz go przez „Projekty i pliki” po lewej →",
     "spreadsheetEmpty": "Twórz obliczenia w arkuszu kalkulacyjnym",
     "newSheet": "+ Nowy arkusz",
     "chatAssistant": "Asystent czatu",
@@ -822,7 +822,7 @@
       "offerFileType": "Oferta GAEB X84"
     },
     "export": {
-      "back": "Z powrotem do",
+      "back": "Z powrotem do {{format}}",
       "sourceHelp": "Zapisz obsługiwane zmiany z powrotem do pliku źródłowego."
     },
     "chat": {

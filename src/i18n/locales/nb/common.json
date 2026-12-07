@@ -329,7 +329,7 @@
   "collapse": "Skjul",
   "start": "Start",
   "app": {
-    "noBudgetOpen": "Ingen kalkyle er åpen. Opprett en via «Start» til venstre →",
+    "noBudgetOpen": "Ingen kalkyle er åpen. Opprett en via «Prosjekter og filer» til venstre →",
     "spreadsheetEmpty": "Lag beregninger i et regneark",
     "newSheet": "+ Nytt ark",
     "chatAssistant": "Chatassistent",
@@ -820,7 +820,7 @@
       "offerFileType": "GAEB X84-tilbud"
     },
     "export": {
-      "back": "Tilbake til",
+      "back": "Tilbake til {{format}}",
       "sourceHelp": "Skriv støttede endringer tilbake til kildefilen."
     },
     "chat": {

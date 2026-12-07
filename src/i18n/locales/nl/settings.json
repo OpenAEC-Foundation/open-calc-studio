@@ -1,7 +1,7 @@
 {
   "title": "Instellingen",
   "resetToDefaults": "Standaardwaarden",
-  "resetConfirm": "Weet u zeker dat u alle instellingen wilt herstellen?",
+  "resetConfirm": "Weet je zeker dat je alle instellingen wilt herstellen?",
   "tabs": {
     "general": "Algemeen",
     "appearance": "Uiterlijk",
@@ -16,7 +16,7 @@
     "language": "Taal",
     "reportLanguage": "Rapporttaal",
     "reportLanguageAuto": "Zelfde als interface",
-    "reportLanguageHelp": "Taal van afdrukken en PDF-rapporten. Handig als de interfacetaal afwijkt van de taal van uw opdrachtgever.",
+    "reportLanguageHelp": "Taal van afdrukken en PDF-rapporten. Handig als de interfacetaal afwijkt van de taal van je opdrachtgever.",
     "numberFormat": "Getalnotatie",
     "numberFormatAuto": "Volgt de taal van de app",
     "startup": "Opstarten",

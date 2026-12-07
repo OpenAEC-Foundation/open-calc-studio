@@ -329,7 +329,7 @@
   "collapse": "Runtuhkan",
   "start": "Mula",
   "app": {
-    "noBudgetOpen": "Tiada anggaran dibuka. Ciptakan melalui 'Mula' di sebelah kiri →",
+    "noBudgetOpen": "Tiada anggaran dibuka. Ciptakan melalui 'Projek & fail' di sebelah kiri →",
     "spreadsheetEmpty": "Buat pengiraan dalam helaian hamparan",
     "newSheet": "+ Helaian baharu",
     "chatAssistant": "Pembantu sembang",
@@ -820,7 +820,7 @@
       "offerFileType": "Bidaan GAEB X84"
     },
     "export": {
-      "back": "Kembali ke",
+      "back": "Kembali ke {{format}}",
       "sourceHelp": "Tulis semula perubahan yang disokong ke fail sumber."
     },
     "chat": {

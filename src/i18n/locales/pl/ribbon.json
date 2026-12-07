@@ -89,7 +89,9 @@
     "excelWarnings": "Ostrzeżenia:",
     "excelUpToDate": "Wszystkie wartości są już aktualne",
     "quantityTitle": "Pokaż lub ukryj kolumnę Ilość",
-    "quantityUi2Title": "Nie dotyczy UI-2: kolumna Godziny jest zawsze widoczna"
+    "quantityUi2Title": "Nie dotyczy UI-2: kolumna Godziny jest zawsze widoczna",
+    "optionSetName": "Zestaw opcji {{n}}",
+    "optionName": "Opcja {{letter}}"
   },
   "budget": {
     "rows": "Wiersze",

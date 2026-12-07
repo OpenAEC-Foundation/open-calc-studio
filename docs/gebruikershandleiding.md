@@ -573,7 +573,7 @@ Na zo'n crash staat bovenin een balk **Herstelbare begrotingen:** met de namen e
 1. Klik op **Herstellen als nieuwe begrotingen** om je werk terug te halen. De begrotingen openen als nieuwe, nog niet opgeslagen begrotingen.
 2. Sla ze op met **Opslaan als**.
 
-Heb je ze niet nodig? Klik dan op **Herstelgegevens verwijderen**. Staat in de balk **Herstel kon niet worden opgeslagen. Sla uw begroting op.**, sla dan meteen op.
+Heb je ze niet nodig? Klik dan op **Herstelgegevens verwijderen**. Staat in de balk **Herstel kon niet worden opgeslagen. Sla je begroting op.**, sla dan meteen op.
 
 ## Bestanden importeren
 

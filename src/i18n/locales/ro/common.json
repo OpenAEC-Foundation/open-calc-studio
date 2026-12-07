@@ -330,7 +330,7 @@
   "collapse": "Restrângere",
   "start": "Start",
   "app": {
-    "noBudgetOpen": "Niciun deviz deschis. Creați unul din „Start” în stânga →",
+    "noBudgetOpen": "Niciun deviz deschis. Creați unul din „Proiecte și fișiere” în stânga →",
     "spreadsheetEmpty": "Creați calcule într-o foaie de calcul",
     "newSheet": "+ Foaie nouă",
     "chatAssistant": "Asistent de conversație",
@@ -821,7 +821,7 @@
       "offerFileType": "Ofertă GAEB X84"
     },
     "export": {
-      "back": "Înapoi la",
+      "back": "Înapoi la {{format}}",
       "sourceHelp": "Scrieți modificările acceptate înapoi în fișierul sursă."
     },
     "chat": {
