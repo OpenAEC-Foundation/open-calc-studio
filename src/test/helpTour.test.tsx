@@ -2,7 +2,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import HelpTour, { placeCard } from '@/components/help/HelpTour';
-import { TOUR_STEPS, fillTourText, onTourRequest, requestTour, tourLabels } from '@/help/tour';
+import { TOUR_STEPS, fillTourText, onTourRequest, requestTour, tourLabels, tourSteps } from '@/help/tour';
 import { TOUR_LANGUAGES, tourTexts } from '@/help/tourTexts';
 import { useAppStore } from '@/state/appStore';
 import i18next from '@/i18n/config';
@@ -66,6 +66,18 @@ describe('tour texts', () => {
     }
   });
 
+  it('follows the work, and only the desktop app shows the report on screen', () => {
+    const ids = (desktop: boolean) => tourSteps(desktop).map((step) => step.id);
+    expect(ids(true)).toEqual(['intro', 'file', 'tabs', 'rows', 'grid', 'total', 'nav', 'hours', 'markups', 'reports', 'preview', 'quick', 'help']);
+    expect(TOUR_STEPS.map((step) => step.id)).toEqual(ids(true));
+    // The browser version cannot draw a report: no preview step, and the Reports view stays closed.
+    expect(ids(false)).toEqual(ids(true).filter((id) => id !== 'preview'));
+    const reports = (desktop: boolean) => tourSteps(desktop).find((step) => step.id === 'reports')!;
+    expect(reports(true).view).toBe('rapport');
+    expect(reports(false).view).toBeUndefined();
+    expect(reports(false).ribbonTab).toBe('rapportage');
+  });
+
   it('a language without its own text gets English, with the labels of that language', async () => {
     expect(tourTexts('de')).toBe(tourTexts('en'));
     expect(tourTexts('nl-BE')).toBe(tourTexts('nl'));
@@ -107,7 +119,7 @@ describe('the tour on screen', () => {
 
     // No title bar, no estimate: intro, File, the ribbon and the closing step (which falls back to File).
     expect(count()).toBe('Step 1 of 4');
-    expect(title()).toBe('A quick tour');
+    expect(title()).toBe('A tour in two minutes');
     expect(document.querySelector('.help-tour-hole')).toBeNull();
     expect(document.querySelector('.help-tour-shade')).not.toBeNull();
     expect(button('Back')).toBeUndefined();
@@ -144,7 +156,7 @@ describe('the tour on screen', () => {
     expect(onLoadSample).toHaveBeenCalledTimes(1);
     expect(useAppStore.getState().activeContentTab).toBe('grid');
     expect(card()!.querySelector('.help-tour-note')?.textContent).toContain('sample estimate has been opened');
-    expect(count()).toBe('Step 1 of 4'); // intro, ribbon, estimate, total
+    expect(count()).toBe('Step 1 of 6'); // intro, ribbon, estimate, total, hours, markups
     await click('Next');
     expect(card()!.querySelector('.help-tour-note')).toBeNull();
   });
@@ -173,6 +185,48 @@ describe('the tour on screen', () => {
     await act(async () => card()!.querySelector<HTMLElement>('.help-tour-close')!.click());
     expect(onClose).toHaveBeenCalledTimes(1);
     expect(useAppStore.getState().activeContentTab).toBe('rapport');
+  });
+
+  it('opens the view a step is about, points at its part once that is drawn, and ends where you were', async () => {
+    part('ribbon-tabs', [0, 30, 1000, 26]);
+    part('cost-grid', [200, 150, 800, 500]);
+    useAppStore.getState().addDocument({ id: 'mine', items: [] });
+    const onClose = vi.fn();
+    await act(async () => root.render(<HelpTour onClose={onClose} />));
+    await settle();
+    expect(count()).toBe('Step 1 of 5'); // intro, ribbon, estimate, hours, markups
+    await click('Next'); await click('Next');
+    expect(title()).toBe('The estimate');
+    expect(useAppStore.getState().activeContentTab).toBe('grid');
+
+    await click('Next');
+    expect(title()).toBe('Hours and rates');
+    expect(useAppStore.getState().activeContentTab).toBe('urenstaart');
+    // The view is not drawn yet: the card waits in the middle, without a lit part.
+    expect(document.querySelector('.help-tour-hole')).toBeNull();
+    const view = part('urenstaart-view', [200, 150, 800, 500]);
+    for (const rect of [[216, 158, 520, 140], [760, 158, 420, 480]]) {
+      const panel = document.createElement('div');
+      panel.className = 'wpcalc-fullscreen-panel';
+      panel.dataset.rect = JSON.stringify(rect);
+      view.append(panel);
+    }
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 320)); });
+    const hole = () => document.querySelector<HTMLElement>('.help-tour-hole')!;
+    expect([hole().style.left, hole().style.top]).toEqual(['212px', '154px']);
+
+    await click('Next');
+    expect(title()).toBe('From costs to price');
+    expect([hole().style.left, hole().style.width]).toEqual(['756px', '428px']);
+
+    await click('Back'); await click('Back');
+    expect(title()).toBe('The estimate');
+    expect(useAppStore.getState().activeContentTab).toBe('grid');
+    await click('Next'); await click('Next');
+    expect(useAppStore.getState().activeContentTab).toBe('urenstaart');
+    await click('Done');
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(useAppStore.getState().activeContentTab).toBe('grid');
   });
 
   it('Escape stops the tour and the arrow keys step through it', async () => {

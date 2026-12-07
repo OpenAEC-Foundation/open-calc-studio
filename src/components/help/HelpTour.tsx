@@ -4,10 +4,12 @@ import { useTranslation } from 'react-i18next';
 import { getHostRoot, getPortalTarget } from '@/lib/hostRoot';
 import { useDialogFocus } from '@/hooks/useDialogFocus';
 import { useAppStore } from '@/state/appStore';
+import type { ContentTab } from '@/state/slices/uiSlice';
 import { requestRibbonTab } from '@/components/ribbon/ribbonCommands';
 import { renderInline } from '@/components/welcome/renderMarkdown';
 import { revealInScrollAreas } from '@/help/commands';
-import { TOUR_STEPS, fillTourText, tourLabels, type TourStep } from '@/help/tour';
+import { fillTourText, tourLabels, tourSteps, type TourStep } from '@/help/tour';
+import { isTauriEnvironment } from '@/services/file/nativeFileService';
 import { tourTexts } from '@/help/tourTexts';
 import './HelpTour.css';
 
@@ -21,6 +23,8 @@ export interface Box { top: number; left: number; width: number; height: number 
 
 /** Frames to wait for the estimate grid after opening the sample or switching view. */
 const MAX_WAIT_FRAMES = 90;
+/** A view the tour opens draws itself a moment later; look for its part this often (ms). */
+const FOLLOW_MS = 250;
 const GAP = 12;
 
 const nextFrame = (callback: () => void) =>
@@ -61,15 +65,23 @@ export function placeCard(box: Box | null, card: { width: number; height: number
   return { top: clamp(box.top + box.height - card.height - 2 * GAP, GAP, maxTop), left: centredLeft };
 }
 
+/** Bring a view to the front; nothing happens when it already is. */
+function showView(tab: ContentTab, subSheetId: string | null = null): void {
+  const state = useAppStore.getState();
+  if (state.activeContentTab === tab && (state.activeSubSheetId ?? null) === subSheetId) return;
+  state.setActiveSubSheet(subSheetId);
+  state.setActiveContentTab(tab);
+}
+
 const sameBox = (a: Box | null, b: Box | null) =>
   a === b || (!!a && !!b && a.top === b.top && a.left === b.left && a.width === b.width && a.height === b.height);
 
 /**
  * The tour: a card that walks along the parts of the screen, one at a time,
- * with the rest of the app dimmed. Started from the help page. It only shows
- * and explains; the one thing it may do is open the sample estimate when no
- * estimate is open, and bring the estimate view and the Budget tab to the front
- * (the view you were in comes back when the tour ends).
+ * with the rest of the app dimmed. Started from the welcome of a first start
+ * and from the help page. It only shows and explains. What it may do: open the
+ * sample estimate when no estimate is open, and bring the view and the ribbon
+ * tab of a step to the front (the view you were in comes back when it ends).
  */
 export default function HelpTour({ onClose, onLoadSample }: HelpTourProps) {
   const { t, i18n } = useTranslation('help');
@@ -84,31 +96,35 @@ export default function HelpTour({ onClose, onLoadSample }: HelpTourProps) {
 
   // Get the screen ready, then keep the steps whose part is on screen.
   const loadSample = useRef(onLoadSample);
-  // The view the user was in, when the tour had to leave it; put back at the end.
-  const viewBefore = useRef<{ tab: ReturnType<typeof useAppStore.getState>['activeContentTab']; subSheetId: string | null } | null>(null);
+  // One request for the sample, also when React runs the effect below twice (development).
+  const sampleLoading = useRef<Promise<void> | null>(null);
+  // The view the user was in (set once an estimate is open); put back at the end.
+  const viewBefore = useRef<{ tab: ContentTab; subSheetId: string | null } | null>(null);
   useEffect(() => {
     let alive = true;
     const prepare = async () => {
       if (useAppStore.getState().documents.length === 0 && loadSample.current) {
         try {
-          await loadSample.current();
+          await (sampleLoading.current ??= loadSample.current());
           if (alive && useAppStore.getState().documents.length > 0) setOpenedSample(true);
         } catch { /* the tour then shows what is on screen without an estimate */ }
       }
       if (!alive) return;
       const state = useAppStore.getState();
       const hasEstimate = state.documents.length > 0;
-      if (hasEstimate && state.activeContentTab !== 'grid') {
-        viewBefore.current = { tab: state.activeContentTab, subSheetId: state.activeSubSheetId ?? null };
-        state.setActiveSubSheet(null);
-        state.setActiveContentTab('grid');
+      if (hasEstimate) {
+        viewBefore.current ??= { tab: state.activeContentTab, subSheetId: state.activeSubSheetId ?? null };
+        showView('grid');
       }
       requestRibbonTab('home');
       let frames = 0;
       const settle = () => {
         if (!alive) return;
         if (hasEstimate && !getHostRoot().querySelector('.cost-grid') && ++frames < MAX_WAIT_FRAMES) { nextFrame(settle); return; }
-        setSteps(TOUR_STEPS.filter((step) => !step.targets || findTarget(step)));
+        // A part of another view is not on screen yet; such a step only needs an estimate to show.
+        setSteps(tourSteps(isTauriEnvironment()).filter((step) => (
+          step.view && step.view !== 'grid' ? hasEstimate : !step.targets || !!findTarget(step)
+        )));
       };
       nextFrame(settle);
     };
@@ -126,22 +142,24 @@ export default function HelpTour({ onClose, onLoadSample }: HelpTourProps) {
     setBox((current) => (sameBox(current, next) ? current : next));
   }, [step]);
 
-  // Point at the part of this step, and follow it when the window changes.
+  // Open the view and the ribbon tab of this step, point at its part, and
+  // follow that part: it may appear a moment later (a view that is still being
+  // drawn, a ribbon tab that slides in) and moves when the window changes.
   useLayoutEffect(() => {
     if (!step) return;
+    if (step.view && viewBefore.current) showView(step.view);
     if (step.ribbonTab) requestRibbonTab(step.ribbonTab);
     const target = findTarget(step);
     if (target) revealInScrollAreas(target);
     measure();
     let current = true;
     nextFrame(() => { if (current) measure(); });
-    // Once more after a tab switch or a smooth scroll has finished.
-    const timer = setTimeout(measure, 350);
+    const follow = setInterval(measure, FOLLOW_MS);
     window.addEventListener('resize', measure);
     window.addEventListener('scroll', measure, true);
     return () => {
       current = false;
-      clearTimeout(timer);
+      clearInterval(follow);
       window.removeEventListener('resize', measure);
       window.removeEventListener('scroll', measure, true);
     };
@@ -157,11 +175,8 @@ export default function HelpTour({ onClose, onLoadSample }: HelpTourProps) {
   const finish = useCallback(() => {
     const before = viewBefore.current;
     viewBefore.current = null;
-    if (before) {
-      const state = useAppStore.getState();
-      state.setActiveSubSheet(before.subSheetId);
-      state.setActiveContentTab(before.tab);
-    }
+    if (before) showView(before.tab, before.subSheetId);
+    requestRibbonTab('home');
     onClose();
   }, [onClose]);
   useDialogFocus(layerRef, !!step, finish);
