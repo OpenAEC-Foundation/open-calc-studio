@@ -73,6 +73,10 @@ export function decodeStepString(str: string): string {
   result = result.replace(/\\X\\([0-9A-Fa-f]{2})/g, (_match, hex: string) => {
     return String.fromCharCode(parseInt(hex, 16));
   });
+  // Decode \S\c: the character 128 places above c (ISO 8859-1, e.g. \S\i = é)
+  result = result.replace(/\\S\\([\x20-\x7E])/g, (_match, ch: string) => {
+    return String.fromCharCode(ch.charCodeAt(0) + 128);
+  });
   result = result.replace(/\\\\/g, '\\');
   return result;
 }
