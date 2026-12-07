@@ -388,7 +388,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     newFile();
     const store = useAppStore.getState();
     store.setSchedule(result.schedule);
-    store.setItems(recalculateItems(result.items));
+    store.setItems(recalculateItems(result.items, undefined, result.schedule.priceRounding, result.schedule.measurementDecimals));
     store.updateDocument(store.activeDocumentId, { fileName: result.schedule.name ?? data.sourceName, isModified: true });
     showImportWarnings(result, data.sourceName);
     onClose();
