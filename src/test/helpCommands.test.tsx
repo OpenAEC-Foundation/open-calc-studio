@@ -100,7 +100,8 @@ describe('listCommands', () => {
   it('has unique ids and a label and a place for each entry', () => {
     const commands = listCommands();
     expect(new Set(commands.map((c) => c.id)).size).toBe(commands.length);
-    expect(commands.length).toBe(defs.length + 12);
+    // The ribbon commands, the views in the navigation on the left (Execution is one of them), Projects and Preferences.
+    expect(commands.length).toBe(defs.length + 13);
     for (const c of commands) {
       expect(c.label.trim(), c.id).not.toBe('');
       expect(c.location.trim(), c.id).not.toBe('');
