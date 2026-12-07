@@ -1,0 +1,28 @@
+{
+  "menu": "Help",
+  "title": "Help",
+  "searchPlaceholder": "Search help and buttons…",
+  "searchLabel": "Search help",
+  "contents": "Contents",
+  "loading": "Loading help…",
+  "englishOnly": "This page is not available in your language yet, so it is shown in English.",
+  "showButton": "Show where this button is",
+  "showButtonTitle": "Closes help and points at the button in the app",
+  "helpOnThis": "Help on this screen (F1)",
+  "sections": {
+    "start": "Getting started",
+    "estimate": "Estimating",
+    "files": "Files and exchange",
+    "reports": "Reports",
+    "models": "Drawings and models",
+    "review": "Review and assistant",
+    "workspace": "Workspace and settings",
+    "reference": "Reference"
+  },
+  "results": {
+    "commands": "Buttons",
+    "topics": "Help topics",
+    "none": "Nothing found for “{{query}}”.",
+    "noneHint": "Try another word, or pick a topic from the contents."
+  }
+}

@@ -1,4 +1,8 @@
+import type { RibbonCommandId } from "./ribbonCommands";
+
 interface RibbonButtonProps {
+  /** Id for the help search (issue #148); lands on the element as `data-help-id`. */
+  helpId: RibbonCommandId;
   icon: string;
   label: string;
   title?: string;
@@ -9,6 +13,7 @@ interface RibbonButtonProps {
 }
 
 export default function RibbonButton({
+  helpId,
   icon,
   label,
   title,
@@ -21,6 +26,7 @@ export default function RibbonButton({
     <button
       className={`ribbon-btn${size === "small" ? " small" : ""}${size === "medium" ? " medium" : ""}${active ? " active" : ""}`}
       title={title || label}
+      data-help-id={helpId}
       disabled={disabled}
       onClick={onClick}
     >

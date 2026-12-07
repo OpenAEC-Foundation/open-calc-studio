@@ -469,7 +469,7 @@
     "unknownError": "neznámá chyba",
     "errNotSignedIn": "⚠️ Nejste (nebo již nejste) přihlášeni k OpenAEC. Přihlaste se znovu tlačítkem vpravo nahoře a zkuste to znovu.\n\n_Detail: {{detail}}_",
     "errNoCredits": "⚠️ Váš AI kredit OpenAEC (tokeny) je vyčerpán. Dokupte tokeny v portálu OpenAEC a zkuste to znovu.",
-    "errNoConnection": "⚠️ Chybí připojení ke službě OpenAEC. Běží server účtů (localhost:4000)?\n\n_Detail: {{detail}}_",
+    "errNoConnection": "⚠️ Chybí připojení ke službě OpenAEC. Zkontrolujte připojení k internetu a zkuste to znovu.\n\n_Detail: {{detail}}_",
     "errServer": "⚠️ AI služba OpenAEC vrátila chybu serveru ({{status}}) — jde o problém na straně serveru.\n\n_Detail: {{detail}}_",
     "errGeneric": "⚠️ Volání AI se nezdařilo{{statusSuffix}}.\n\n_Detail: {{detail}}_",
     "errTruncated": "⚠️ Odpověď byla příliš dlouhá a byla zkrácena, proto nebyly navrženy žádné změny. Požádejte o méně řádků najednou.",
@@ -478,7 +478,9 @@
     "localTop": "Nejdražší kapitoly:\n{{list}}",
     "localBvo": "Při hrubé podlažní ploše {{bvo}} m² činí vlastní náklady **{{value}}/m²** bez DPH.",
     "localNoBvo": "Hrubá podlažní plocha není nastavena. Nastavte ji v panelu vlastností, aby bylo možné spočítat náklady na m².",
-    "localHelp": "Rád pomohu s otázkami k vašemu rozpočtu. Zkuste například:\n- „Kolik je celkem?“\n- „Které kapitoly jsou nejdražší?“\n- „Kolik na m²?“\n\n💡 Pro plného AI asistenta: přihlaste se přes OpenAEC nebo nastavte API klíč Anthropic."
+    "localHelp": "Odpovídám na otázky přímo z otevřeného rozpočtu. Zkuste například:\n- „{{q1}}“\n- „{{q2}}“\n- „Kolik to stojí za m²?“",
+    "localHelpAddLine": "Můžete také přidat řádek, například: „{{example}}“. Návrh se nejprve zobrazí ke kontrole.",
+    "localHours": "Tento rozpočet obsahuje celkem **{{hours}} hodin práce**."
   },
   "pdfViewer": {
     "openPdf": "📁 Otevřít PDF",

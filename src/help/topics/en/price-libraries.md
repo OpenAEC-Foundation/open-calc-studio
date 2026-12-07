@@ -1,0 +1,46 @@
+---
+title: Price libraries
+section: estimate
+order: 40
+keywords: resources, materials, prices, catalogue, supplier, price list, article, add resource, own library, increase prices, indexation, percentage
+---
+
+A price library is a list of resources (labour, materials, equipment, subcontracting) with a unit and a price. Use it when you want to put a known resource into the estimate instead of typing it yourself, or when you want to use a supplier's price list.
+
+## Find a resource and put it in the estimate
+
+1. Click the estimate item the resource belongs to.
+2. On the **Budget** tab, click **Price library**.
+3. Type part of a code, name or category in the search box, or pick a category on the left.
+4. Select the resource and click **Add**, or double-click it. `Enter` adds the selected resource; `Esc` closes the window.
+
+The resource becomes a calculation line under the item. At the bottom of the window **Adds to:** shows which item that will be. With no item selected, a new estimate item is made.
+
+A resource without a price shows **Enter price**. It is added without a price and with a note to fill in a checked price.
+
+## Which libraries you see
+
+On the left, under **Price libraries**, you switch libraries on or off for this estimate:
+
+- **Country library**: a starter library for the country you choose. Check its prices and reference dates before you use them. For a country without its own library you get an English library with common resources and no prices.
+- Your own libraries: price lists you imported. They are kept on this computer, so every estimate can use them.
+
+Next to an own library you can rename it, load a **New version…** of the same list, or **Remove** it. Rows already in an estimate keep their prices.
+
+## Import your own price list
+
+1. In the price library window, click **Import library…** (after the first import this is the **+** button).
+2. Choose the file: Excel, CSV, JSON, BC3, a ZSX price list or a BMEcat catalogue.
+3. For a table, link the columns. A **Code** and a **Description** column are needed.
+
+You can also do this through **File › Import**, under **Price library**.
+
+## Raise or lower all prices by a percentage
+
+1. On the **Budget** tab, click **Prices %**.
+2. Type the percentage. A negative number lowers the prices, for example -5.
+3. Click **Apply**.
+
+This changes all prices in the estimate: price per resource, material and labour. Markup percentages stay the same, and you can undo the change.
+
+To check whether a newer catalogue has other prices, see [Price sources and updates](help:price-sources).

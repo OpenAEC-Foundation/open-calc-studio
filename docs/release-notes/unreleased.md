@@ -2,7 +2,7 @@
 
 Volledige release-informatie: [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46.1.md) · [2026.46.0](v2026.46.0.md).
 
-## Nog niet uitgebracht: varianten, totaalopbouw en handleiding
+## Nog niet uitgebracht: hulp, varianten en totaalopbouw
 
 - **Varianten (#150):** selecteer een of meer rijen en kies via de
   rechtermuisknop **Toewijzen aan variant**. Onderliggende rijen gaan mee,
@@ -20,6 +20,10 @@ Volledige release-informatie: [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46
   Het gesplitste scherm, contract- en projectgegevens gebruiken nu eveneens
   het excl.-bedrag inclusief oude opslagen en afronding. De statusbalk benoemt
   expliciet of het totaal inclusief of exclusief btw is.
+- **Hulp in de app (#148):** Bestand → Help en F1, zoeken in onderwerpen en
+  knoppen, knoppen terugvinden en hulp bij het actieve scherm of dialoog.
+  Onderwerpen in Nederlands en Engels, hulpschermteksten in alle 40 talen.
+  De handleidingen worden gegenereerd uit dezelfde onderwerpen.
 - **Handleiding (#152):** Nederlandse en Engelse voorbeelden voor meetregels,
   uittrekstaten en het doorrekenen van een hoeveelheid naar een bedrag.
   Uitgelegd welke controle nodig is bij overdracht vanuit een planning.

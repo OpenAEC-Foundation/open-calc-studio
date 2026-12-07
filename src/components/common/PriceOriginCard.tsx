@@ -12,7 +12,7 @@ export function PriceOriginCard({ item }: { item: CostItem }) {
   // Issue #104: the library of this price is switched off or not on this computer.
   const missing = useAppStore(s => !!origin && isPriceOriginLibraryMissing(origin, s.resourceLibrary));
   if (!origin) return null;
-  return <section className="quantity-origin-card" aria-label={uiText('pricing.origin', 'Price source')}>
+  return <section className="quantity-origin-card" data-help-topic="price-sources" aria-label={uiText('pricing.origin', 'Price source')}>
     <h3>{uiText('pricing.origin', 'Price source')}</h3>
     <dl><dt>{uiText('pricing.catalogueLabel', 'Catalogue')}</dt><dd>{origin.catalogueId} · {origin.catalogueVersion}</dd>
       <dt>{uiText('pricing.source', 'Source:')}</dt><dd>{origin.source || '—'}</dd>

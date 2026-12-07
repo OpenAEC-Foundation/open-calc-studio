@@ -89,7 +89,7 @@ export function PdfLinkPicker({ measurement, onClose }: Props) {
   }
 
   const value = formatDecimals(measurement.value, 3) || '0';
-  return <Modal open onClose={onClose} title={uiText('pdf.linkTitle', 'Link to estimate row')} className="pdf-link-dialog">
+  return <Modal open onClose={onClose} title={uiText('pdf.linkTitle', 'Link to estimate row')} className="pdf-link-dialog" helpTopic="pdf">
     <div className="pdf-link-measurement">
       <span className="pdf-link-measurement-label" title={measurement.label}>{measurement.label}</span>
       <strong className="pdf-link-measurement-value">{value} {unit}</strong>

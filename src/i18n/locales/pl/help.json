@@ -1,0 +1,28 @@
+{
+  "menu": "Pomoc",
+  "title": "Pomoc",
+  "searchPlaceholder": "Szukaj w pomocy i przyciskach…",
+  "searchLabel": "Przeszukaj pomoc",
+  "contents": "Spis treści",
+  "loading": "Wczytywanie pomocy…",
+  "englishOnly": "Ta strona nie jest jeszcze dostępna w Twoim języku, dlatego jest wyświetlana po angielsku.",
+  "showButton": "Pokaż, gdzie jest ten przycisk",
+  "showButtonTitle": "Zamyka pomoc i wskazuje przycisk w aplikacji",
+  "helpOnThis": "Pomoc do tego ekranu (F1)",
+  "sections": {
+    "start": "Pierwsze kroki",
+    "estimate": "Kosztorysowanie",
+    "files": "Pliki i wymiana",
+    "reports": "Raporty",
+    "models": "Rysunki i modele",
+    "review": "Przegląd i asystent",
+    "workspace": "Obszar roboczy i ustawienia",
+    "reference": "Materiały referencyjne"
+  },
+  "results": {
+    "commands": "Przyciski",
+    "topics": "Tematy pomocy",
+    "none": "Nic nie znaleziono dla „{{query}}”.",
+    "noneHint": "Spróbuj innego słowa lub wybierz temat ze spisu treści."
+  }
+}

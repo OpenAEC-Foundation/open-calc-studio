@@ -1,0 +1,28 @@
+{
+  "menu": "Pomoć",
+  "title": "Pomoć",
+  "searchPlaceholder": "Pretraži pomoć i gumbe…",
+  "searchLabel": "Pretraživanje pomoći",
+  "contents": "Sadržaj",
+  "loading": "Učitavanje pomoći…",
+  "englishOnly": "Ova stranica još nije dostupna na vašem jeziku pa se prikazuje na engleskom.",
+  "showButton": "Pokaži gdje je ovaj gumb",
+  "showButtonTitle": "Zatvara pomoć i pokazuje gumb u aplikaciji",
+  "helpOnThis": "Pomoć za ovaj zaslon (F1)",
+  "sections": {
+    "start": "Prvi koraci",
+    "estimate": "Izrada troškovnika",
+    "files": "Datoteke i razmjena",
+    "reports": "Izvještaji",
+    "models": "Nacrti i modeli",
+    "review": "Provjera i asistent",
+    "workspace": "Radni prostor i postavke",
+    "reference": "Referentni podaci"
+  },
+  "results": {
+    "commands": "Gumbi",
+    "topics": "Teme pomoći",
+    "none": "Nema rezultata za „{{query}}“.",
+    "noneHint": "Pokušajte s drugom riječi ili odaberite temu iz sadržaja."
+  }
+}

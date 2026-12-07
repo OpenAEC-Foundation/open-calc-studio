@@ -467,7 +467,7 @@
     "unknownError": "erreur inconnue",
     "errNotSignedIn": "⚠️ Vous n'êtes pas (ou plus) connecté à OpenAEC. Reconnectez-vous via le bouton en haut à droite, puis réessayez.\n\n_Détail : {{detail}}_",
     "errNoCredits": "⚠️ Votre crédit IA OpenAEC (jetons) est épuisé. Achetez des jetons supplémentaires dans le portail OpenAEC et réessayez.",
-    "errNoConnection": "⚠️ Aucune connexion au service OpenAEC. Le serveur de comptes est-il démarré (localhost:4000) ?\n\n_Détail : {{detail}}_",
+    "errNoConnection": "⚠️ Aucune connexion au service OpenAEC. Vérifiez votre connexion Internet et réessayez.\n\n_Détail : {{detail}}_",
     "errServer": "⚠️ Le service IA OpenAEC a renvoyé une erreur serveur ({{status}}) — le problème se situe côté serveur.\n\n_Détail : {{detail}}_",
     "errGeneric": "⚠️ Échec de l'appel IA{{statusSuffix}}.\n\n_Détail : {{detail}}_",
     "errTruncated": "⚠️ La réponse était trop longue et a été tronquée ; aucune modification n'a donc été proposée. Demandez moins de lignes à la fois.",
@@ -476,7 +476,9 @@
     "localTop": "Les lots les plus chers :\n{{list}}",
     "localBvo": "Pour une surface de plancher brute de {{bvo}} m², le prix de revient est de **{{value}}/m²** HT.",
     "localNoBvo": "Aucune surface de plancher brute n'est définie. Renseignez-la dans le panneau des propriétés pour calculer le coût au m².",
-    "localHelp": "Je peux vous aider pour toute question sur votre devis. Essayez par exemple :\n- « Quel est le total ? »\n- « Quels sont les lots les plus chers ? »\n- « Combien au m² ? »\n\n💡 Pour l'assistant IA complet : connectez-vous avec OpenAEC ou définissez une clé API Anthropic."
+    "localHelp": "Je réponds aux questions à partir du devis ouvert. Essayez par exemple :\n- « {{q1}} »\n- « {{q2}} »\n- « Combien au m² ? »",
+    "localHelpAddLine": "Vous pouvez aussi ajouter une ligne, par exemple : « {{example}} ». La proposition s'affiche d'abord pour vérification.",
+    "localHours": "Ce devis compte au total **{{hours}} heures de main-d'œuvre**."
   },
   "pdfViewer": {
     "openPdf": "📁 Ouvrir un PDF",

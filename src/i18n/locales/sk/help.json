@@ -1,0 +1,28 @@
+{
+  "menu": "Pomocník",
+  "title": "Pomocník",
+  "searchPlaceholder": "Hľadať v pomocníkovi a tlačidlách…",
+  "searchLabel": "Hľadať v pomocníkovi",
+  "contents": "Obsah",
+  "loading": "Načítavanie pomocníka…",
+  "englishOnly": "Táto stránka zatiaľ nie je dostupná vo vašom jazyku, preto sa zobrazuje v angličtine.",
+  "showButton": "Ukázať, kde je toto tlačidlo",
+  "showButtonTitle": "Zavrie pomocníka a ukáže na tlačidlo v aplikácii",
+  "helpOnThis": "Pomocník k tejto obrazovke (F1)",
+  "sections": {
+    "start": "Začíname",
+    "estimate": "Rozpočtovanie",
+    "files": "Súbory a výmena",
+    "reports": "Zostavy",
+    "models": "Výkresy a modely",
+    "review": "Kontrola a asistent",
+    "workspace": "Pracovný priestor a nastavenia",
+    "reference": "Referenčné informácie"
+  },
+  "results": {
+    "commands": "Tlačidlá",
+    "topics": "Témy pomocníka",
+    "none": "Pre „{{query}}“ sa nič nenašlo.",
+    "noneHint": "Skúste iné slovo alebo vyberte tému z obsahu."
+  }
+}

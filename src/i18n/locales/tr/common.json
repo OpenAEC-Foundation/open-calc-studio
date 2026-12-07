@@ -467,7 +467,7 @@
     "unknownError": "bilinmeyen hata",
     "errNotSignedIn": "⚠️ OpenAEC oturumu açık değil (veya sona ermiş). Sağ üstteki düğmeyle yeniden oturum açıp tekrar deneyin.\n\n_Ayrıntı: {{detail}}_",
     "errNoCredits": "⚠️ OpenAEC AI krediniz (token) tükendi. OpenAEC portalından ek token satın alıp tekrar deneyin.",
-    "errNoConnection": "⚠️ OpenAEC hizmetine bağlanılamıyor. Hesap sunucusu çalışıyor mu (localhost:4000)?\n\n_Ayrıntı: {{detail}}_",
+    "errNoConnection": "⚠️ OpenAEC hizmetine bağlanılamıyor. İnternet bağlantınızı kontrol edip yeniden deneyin.\n\n_Ayrıntı: {{detail}}_",
     "errServer": "⚠️ OpenAEC AI hizmeti bir sunucu hatası döndürdü ({{status}}) — bu sunucu tarafında bir sorundur.\n\n_Ayrıntı: {{detail}}_",
     "errGeneric": "⚠️ AI çağrısı başarısız oldu{{statusSuffix}}.\n\n_Ayrıntı: {{detail}}_",
     "errTruncated": "⚠️ Yanıt çok uzun olduğu için kesildi, bu yüzden değişiklik önerilmedi. Tek seferde daha az satır isteyin.",
@@ -476,7 +476,9 @@
     "localTop": "En pahalı bölümler:\n{{list}}",
     "localBvo": "{{bvo}} m² brüt kapalı alan ile maliyet bedeli **{{value}}/m²** (KDV hariç).",
     "localNoBvo": "Brüt kapalı alan girilmemiş. m² başına maliyeti hesaplamak için özellikler panelinden girin.",
-    "localHelp": "Keşfinizle ilgili sorularda yardımcı olabilirim. Örneğin şunları deneyin:\n- \"Toplam nedir?\"\n- \"En pahalı bölümler hangileri?\"\n- \"m² başına ne kadar?\"\n\n💡 Tam AI asistanı için: OpenAEC ile oturum açın veya bir Anthropic API anahtarı girin."
+    "localHelp": "Soruları açık olan keşiften yanıtlarım. Örneğin şunu deneyin:\n- “{{q1}}”\n- “{{q2}}”\n- “m² başına maliyet ne kadar?”",
+    "localHelpAddLine": "Bir satır da ekleyebilirsiniz, örneğin: “{{example}}”. Öneri önce kontrol için gösterilir.",
+    "localHours": "Bu keşif toplam **{{hours}} işçilik saati** içeriyor."
   },
   "pdfViewer": {
     "openPdf": "📁 PDF aç",

@@ -468,7 +468,7 @@
     "unknownError": "eroare necunoscută",
     "errNotSignedIn": "⚠️ Nu sunteți (sau nu mai sunteți) autentificat în OpenAEC. Autentificați-vă din nou cu butonul din dreapta sus și încercați iar.\n\n_Detaliu: {{detail}}_",
     "errNoCredits": "⚠️ Creditul AI OpenAEC (tokenuri) s-a epuizat. Cumpărați tokenuri suplimentare din portalul OpenAEC și încercați din nou.",
-    "errNoConnection": "⚠️ Nu există conexiune cu serviciul OpenAEC. Rulează serverul de conturi (localhost:4000)?\n\n_Detaliu: {{detail}}_",
+    "errNoConnection": "⚠️ Nu există conexiune cu serviciul OpenAEC. Verificați conexiunea la internet și încercați din nou.\n\n_Detaliu: {{detail}}_",
     "errServer": "⚠️ Serviciul AI OpenAEC a returnat o eroare de server ({{status}}) — este o problemă de partea serverului.\n\n_Detaliu: {{detail}}_",
     "errGeneric": "⚠️ Apelul AI a eșuat{{statusSuffix}}.\n\n_Detaliu: {{detail}}_",
     "errTruncated": "⚠️ Răspunsul a fost prea lung și a fost tăiat, așa că nu s-au propus modificări. Cereți mai puține rânduri odată.",
@@ -477,7 +477,9 @@
     "localTop": "Cele mai scumpe capitole:\n{{list}}",
     "localBvo": "La o suprafață construită desfășurată de {{bvo}} m², prețul de cost este **{{value}}/m²** fără TVA.",
     "localNoBvo": "Nu este setată suprafața construită desfășurată. Setați-o din panoul de proprietăți pentru a calcula costul pe m².",
-    "localHelp": "Vă pot ajuta cu întrebări despre devizul dumneavoastră. Încercați de exemplu:\n- „Care este totalul?”\n- „Care sunt cele mai scumpe capitole?”\n- „Cât costă pe m²?”\n\n💡 Pentru asistentul AI complet: autentificați-vă cu OpenAEC sau setați o cheie API Anthropic."
+    "localHelp": "Răspund la întrebări pe baza devizului deschis. Încercați de exemplu:\n- „{{q1}}”\n- „{{q2}}”\n- „Cât costă pe m²?”",
+    "localHelpAddLine": "Puteți adăuga și un rând, de exemplu: „{{example}}”. Propunerea apare mai întâi pentru verificare.",
+    "localHours": "Acest deviz conține în total **{{hours}} ore de manoperă**."
   },
   "pdfViewer": {
     "openPdf": "📁 Deschidere PDF",

@@ -1,0 +1,28 @@
+{
+  "menu": "도움말",
+  "title": "도움말",
+  "searchPlaceholder": "도움말 및 버튼 검색…",
+  "searchLabel": "도움말 검색",
+  "contents": "목차",
+  "loading": "도움말을 불러오는 중…",
+  "englishOnly": "이 페이지는 아직 사용 중인 언어로 제공되지 않아 영어로 표시됩니다.",
+  "showButton": "이 버튼의 위치 보기",
+  "showButtonTitle": "도움말을 닫고 앱에서 해당 버튼을 가리킵니다",
+  "helpOnThis": "이 화면 도움말 (F1)",
+  "sections": {
+    "start": "시작하기",
+    "estimate": "적산",
+    "files": "파일 및 교환",
+    "reports": "보고서",
+    "models": "도면 및 모델",
+    "review": "검토 및 어시스턴트",
+    "workspace": "작업 공간 및 설정",
+    "reference": "참고 자료"
+  },
+  "results": {
+    "commands": "버튼",
+    "topics": "도움말 항목",
+    "none": "“{{query}}”에 대한 결과가 없습니다.",
+    "noneHint": "다른 단어로 검색하거나 목차에서 항목을 선택하세요."
+  }
+}

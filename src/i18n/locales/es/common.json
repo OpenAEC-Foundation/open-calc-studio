@@ -467,7 +467,7 @@
     "unknownError": "error desconocido",
     "errNotSignedIn": "⚠️ No ha iniciado sesión (o ha caducado) en OpenAEC. Vuelva a iniciar sesión con el botón superior derecho e inténtelo de nuevo.\n\n_Detalle: {{detail}}_",
     "errNoCredits": "⚠️ Se ha agotado su crédito de IA (tokens) de OpenAEC. Compre más tokens en el portal de OpenAEC e inténtelo de nuevo.",
-    "errNoConnection": "⚠️ Sin conexión con el servicio de OpenAEC. ¿Está en marcha el servidor de cuentas (localhost:4000)?\n\n_Detalle: {{detail}}_",
+    "errNoConnection": "⚠️ Sin conexión con el servicio de OpenAEC. Compruebe su conexión a Internet e inténtelo de nuevo.\n\n_Detalle: {{detail}}_",
     "errServer": "⚠️ El servicio de IA de OpenAEC ha devuelto un error de servidor ({{status}}): es un problema del lado del servidor.\n\n_Detalle: {{detail}}_",
     "errGeneric": "⚠️ La llamada a la IA ha fallado{{statusSuffix}}.\n\n_Detalle: {{detail}}_",
     "errTruncated": "⚠️ La respuesta era demasiado larga y se ha cortado, por lo que no se ha propuesto ningún cambio. Pida menos líneas cada vez.",
@@ -476,7 +476,9 @@
     "localTop": "Los capítulos más caros:\n{{list}}",
     "localBvo": "Con una superficie construida de {{bvo}} m², el precio de coste es de **{{value}}/m²** sin IVA.",
     "localNoBvo": "No se ha indicado la superficie construida. Indíquela en el panel de propiedades para calcular el coste por m².",
-    "localHelp": "Puedo ayudarle con preguntas sobre su presupuesto. Pruebe por ejemplo:\n- \"¿Cuál es el total?\"\n- \"¿Cuáles son los capítulos más caros?\"\n- \"¿Cuánto por m²?\"\n\n💡 Para el asistente de IA completo: inicie sesión con OpenAEC o configure una clave de API de Anthropic."
+    "localHelp": "Respondo preguntas a partir del presupuesto abierto. Pruebe por ejemplo:\n- «{{q1}}»\n- «{{q2}}»\n- «¿Cuánto cuesta por m²?»",
+    "localHelpAddLine": "También puede añadir una línea, por ejemplo: «{{example}}». La propuesta aparece primero para su revisión.",
+    "localHours": "Este presupuesto contiene en total **{{hours}} horas de mano de obra**."
   },
   "pdfViewer": {
     "openPdf": "📁 Abrir PDF",

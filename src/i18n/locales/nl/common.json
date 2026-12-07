@@ -501,7 +501,7 @@
     "unknownError": "onbekende fout",
     "errNotSignedIn": "⚠️ Niet (meer) ingelogd bij OpenAEC. Log opnieuw in via de knop rechtsboven en probeer het dan opnieuw.\n\n_Detail: {{detail}}_",
     "errNoCredits": "⚠️ Je OpenAEC AI-tegoed (tokens) is op. Koop tokens bij in de OpenAEC-portal en probeer het opnieuw.",
-    "errNoConnection": "⚠️ Geen verbinding met de OpenAEC-dienst. Draait de accounts-server (localhost:4000)?\n\n_Detail: {{detail}}_",
+    "errNoConnection": "⚠️ Geen verbinding met de OpenAEC-dienst. Controleer je internetverbinding en probeer het opnieuw.\n\n_Detail: {{detail}}_",
     "errServer": "⚠️ De OpenAEC AI-dienst gaf een serverfout ({{status}}) — dit ligt aan de serverkant.\n\n_Detail: {{detail}}_",
     "errGeneric": "⚠️ AI-aanroep mislukt{{statusSuffix}}.\n\n_Detail: {{detail}}_",
     "errTruncated": "⚠️ Het antwoord was te lang en is afgekapt, dus er is geen wijziging voorgesteld. Vraag om minder regels tegelijk.",
@@ -510,7 +510,9 @@
     "localTop": "De duurste hoofdstukken:\n{{list}}",
     "localBvo": "Met een BVO van {{bvo}} m² is de kostprijs **{{value}}/m²** excl. BTW.",
     "localNoBvo": "Er is geen BVO ingesteld. Stel deze in via het eigenschappenpaneel om de kosten per m² te berekenen.",
-    "localHelp": "Ik kan lokaal totalen en hoofdstukken tonen. Een regel toevoegen kan met: \"Voeg onder 21.01 een regel toe: 12 m³ Beton C30 à €145\". Het voorstel verschijnt eerst ter controle. Voor vrijere opdrachten: log in met OpenAEC of stel een Anthropic API-key in."
+    "localHelp": "Ik beantwoord vragen uit de geopende begroting zelf. Probeer bijvoorbeeld:\n- \"{{q1}}\"\n- \"{{q2}}\"\n- \"Wat kost het per m²?\"",
+    "localHelpAddLine": "Je kunt ook een regel toevoegen, bijvoorbeeld: \"{{example}}\". Het voorstel verschijnt eerst ter controle.",
+    "localHours": "Deze begroting bevat in totaal **{{hours}} arbeidsuren**."
   },
   "pdfViewer": {
     "openPdf": "📁 Open PDF",

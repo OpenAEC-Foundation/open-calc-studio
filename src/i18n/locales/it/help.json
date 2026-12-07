@@ -1,0 +1,28 @@
+{
+  "menu": "Guida",
+  "title": "Guida",
+  "searchPlaceholder": "Cerca nella guida e nei pulsanti…",
+  "searchLabel": "Cerca nella guida",
+  "contents": "Indice",
+  "loading": "Caricamento della guida…",
+  "englishOnly": "Questa pagina non è ancora disponibile nella tua lingua, quindi viene mostrata in inglese.",
+  "showButton": "Mostra dove si trova questo pulsante",
+  "showButtonTitle": "Chiude la guida e indica il pulsante nell'app",
+  "helpOnThis": "Guida per questa schermata (F1)",
+  "sections": {
+    "start": "Per iniziare",
+    "estimate": "Computo",
+    "files": "File e scambio",
+    "reports": "Report",
+    "models": "Disegni e modelli",
+    "review": "Verifica e assistente",
+    "workspace": "Area di lavoro e impostazioni",
+    "reference": "Riferimento"
+  },
+  "results": {
+    "commands": "Pulsanti",
+    "topics": "Argomenti della guida",
+    "none": "Nessun risultato per «{{query}}».",
+    "noneHint": "Prova con un'altra parola o scegli un argomento dall'indice."
+  }
+}

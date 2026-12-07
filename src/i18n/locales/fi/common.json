@@ -467,7 +467,7 @@
     "unknownError": "tuntematon virhe",
     "errNotSignedIn": "⚠️ Et ole (enää) kirjautunut OpenAEC-palveluun. Kirjaudu uudelleen oikean yläkulman painikkeesta ja yritä sitten uudelleen.\n\n_Lisätieto: {{detail}}_",
     "errNoCredits": "⚠️ OpenAEC-tekoälysaldosi (tokenit) on loppunut. Osta lisää tokeneita OpenAEC-portaalista ja yritä uudelleen.",
-    "errNoConnection": "⚠️ Ei yhteyttä OpenAEC-palveluun. Onko tilipalvelin käynnissä (localhost:4000)?\n\n_Lisätieto: {{detail}}_",
+    "errNoConnection": "⚠️ Ei yhteyttä OpenAEC-palveluun. Tarkista internetyhteys ja yritä uudelleen.\n\n_Lisätieto: {{detail}}_",
     "errServer": "⚠️ OpenAEC-tekoälypalvelu palautti palvelinvirheen ({{status}}) — vika on palvelimen puolella.\n\n_Lisätieto: {{detail}}_",
     "errGeneric": "⚠️ Tekoälykutsu epäonnistui{{statusSuffix}}.\n\n_Lisätieto: {{detail}}_",
     "errTruncated": "⚠️ Vastaus oli liian pitkä ja katkesi, joten muutoksia ei ehdotettu. Pyydä vähemmän rivejä kerrallaan.",
@@ -476,7 +476,9 @@
     "localTop": "Kalleimmat luvut:\n{{list}}",
     "localBvo": "Bruttoalalla {{bvo}} m² omakustannushinta on **{{value}}/m²** ilman alv:tä.",
     "localNoBvo": "Bruttoalaa ei ole asetettu. Aseta se ominaisuuspaneelista, jotta neliöhinta voidaan laskea.",
-    "localHelp": "Voin auttaa kustannusarviota koskevissa kysymyksissä. Kokeile esimerkiksi:\n- \"Mikä on kokonaissumma?\"\n- \"Mitkä ovat kalleimmat luvut?\"\n- \"Paljonko neliötä kohti?\"\n\n💡 Täyden tekoälyavustajan käyttöön: kirjaudu OpenAEC-tunnuksella tai aseta Anthropic API -avain."
+    "localHelp": "Vastaan kysymyksiin avoinna olevan laskelman perusteella. Kokeile esimerkiksi:\n- ”{{q1}}”\n- ”{{q2}}”\n- ”Paljonko maksaa per m²?”",
+    "localHelpAddLine": "Voit myös lisätä rivin, esimerkiksi: ”{{example}}”. Ehdotus näytetään ensin tarkistettavaksi.",
+    "localHours": "Tässä laskelmassa on yhteensä **{{hours}} työtuntia**."
   },
   "pdfViewer": {
     "openPdf": "📁 Avaa PDF",

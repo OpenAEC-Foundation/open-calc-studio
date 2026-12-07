@@ -1,0 +1,28 @@
+{
+  "menu": "Ajutor",
+  "title": "Ajutor",
+  "searchPlaceholder": "Căutare în ajutor și butoane…",
+  "searchLabel": "Căutare în ajutor",
+  "contents": "Cuprins",
+  "loading": "Se încarcă ajutorul…",
+  "englishOnly": "Această pagină nu este încă disponibilă în limba dvs., așa că este afișată în engleză.",
+  "showButton": "Arată unde se află acest buton",
+  "showButtonTitle": "Închide ajutorul și indică butonul în aplicație",
+  "helpOnThis": "Ajutor pentru acest ecran (F1)",
+  "sections": {
+    "start": "Primii pași",
+    "estimate": "Devizare",
+    "files": "Fișiere și schimb de date",
+    "reports": "Rapoarte",
+    "models": "Planșe și modele",
+    "review": "Verificare și asistent",
+    "workspace": "Spațiu de lucru și setări",
+    "reference": "Referințe"
+  },
+  "results": {
+    "commands": "Butoane",
+    "topics": "Subiecte de ajutor",
+    "none": "Nu s-a găsit nimic pentru „{{query}}”.",
+    "noneHint": "Încercați alt cuvânt sau alegeți un subiect din cuprins."
+  }
+}

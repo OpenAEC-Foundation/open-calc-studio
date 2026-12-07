@@ -24,7 +24,7 @@ export default function IfcTab() {
     <div className="ribbon-content">
       <div className="ribbon-groups">
         <RibbonGroup label={t("ifc.report")}>
-          <RibbonButton icon={reportIcon} label={t("ifc.generateReport")} onClick={handleGenerateReport} />
+          <RibbonButton helpId="ifc.generateReport" icon={reportIcon} label={t("ifc.generateReport")} onClick={handleGenerateReport} />
         </RibbonGroup>
       </div>
     </div>

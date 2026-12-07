@@ -1,0 +1,28 @@
+{
+  "menu": "Yardım",
+  "title": "Yardım",
+  "searchPlaceholder": "Yardımda ve düğmelerde ara…",
+  "searchLabel": "Yardımda ara",
+  "contents": "İçindekiler",
+  "loading": "Yardım yükleniyor…",
+  "englishOnly": "Bu sayfa henüz dilinizde mevcut değil, bu nedenle İngilizce gösteriliyor.",
+  "showButton": "Bu düğmenin yerini göster",
+  "showButtonTitle": "Yardımı kapatır ve uygulamadaki düğmeyi gösterir",
+  "helpOnThis": "Bu ekranla ilgili yardım (F1)",
+  "sections": {
+    "start": "Başlarken",
+    "estimate": "Keşif hazırlama",
+    "files": "Dosyalar ve değişim",
+    "reports": "Raporlar",
+    "models": "Çizimler ve modeller",
+    "review": "İnceleme ve asistan",
+    "workspace": "Çalışma alanı ve ayarlar",
+    "reference": "Başvuru bilgileri"
+  },
+  "results": {
+    "commands": "Düğmeler",
+    "topics": "Yardım konuları",
+    "none": "“{{query}}” için sonuç bulunamadı.",
+    "noneHint": "Başka bir kelime deneyin veya içindekilerden bir konu seçin."
+  }
+}

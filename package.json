@@ -18,6 +18,7 @@
     "test:e2e": "playwright test",
     "test:lib:browser": "npm run build:lib && playwright test -c playwright.library.config.ts",
     "generate:mcp-actions": "node scripts/generate-mcp-actions.mjs",
+    "docs:help": "node scripts/generate-help-docs.mjs",
     "convert:budget": "node scripts/convert-budget.mjs",
     "build:platform": "vite build --mode platform",
     "verify:werkplek": "node verification/werkplek-sandbox/controle.mjs",

@@ -1,7 +1,7 @@
 import { runImportWorker } from '@/services/importers/importWorkerClient';
 import { uiText } from '@/i18n/uiText';
 import { importXmlBudget, exportXmlBudget } from '../../services/exchange/xmlBudget';
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { lazy, Suspense, useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useAppStore } from "../../state/appStore";
 import { useFileOperations } from "../../hooks/useFileOperations";
@@ -33,7 +33,12 @@ import { importOwnLibraryFile } from '@/components/library/importOwnLibraryFile'
 import { rememberLibraryMapping } from '@/services/pricing/libraryColumnMappings';
 import { OPENAEC_ENABLED, USER_EXTENSIONS_ENABLED, allowsExternalServices } from "../../services/buildFlags";
 import appIcon from '@/assets/app-icon.svg';
+import { useDialogFocus } from "@/hooks/useDialogFocus";
+import { topmostOpenDialog } from "@/help/contextTopic";
 import "./Backstage.css";
+
+// The help page and its topic texts load on first use, not at start-up.
+const HelpPanel = lazy(() => import("./HelpPanel"));
 
 /** After a price-library import: open the library dialog, with what was imported in it. */
 const showImportedLibrary = (prepared: PreparedOwnLibrary) =>
@@ -48,6 +53,7 @@ const ICONS = {
   export: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
   print: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>',
   preferences: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>',
+  help: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
   about: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
   exit: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
   extensions: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>',
@@ -73,10 +79,13 @@ interface BackstageProps {
   open: boolean;
   onClose: () => void;
   onOpenSettings: () => void;
+  /** Set to open straight on the help page (F1, a help link); a new object re-opens it. */
+  helpRequest?: { topicId?: string } | null;
 }
 
-export default function Backstage({ open, onClose, onOpenSettings }: BackstageProps) {
+export default function Backstage({ open, onClose, onOpenSettings, helpRequest }: BackstageProps) {
   const { t } = useTranslation("backstage");
+  const { t: tHelp } = useTranslation("help");
   const [activePanel, setActivePanel] = useState<string>("none");
   const [visible, setVisible] = useState(false);
   const [animating, setAnimating] = useState(false);
@@ -121,12 +130,26 @@ export default function Backstage({ open, onClose, onOpenSettings }: BackstagePr
   // "open" zodra iets in de store wijzigt (bv. het cloud-paneel dat laadt).
   useEffect(() => {
     if (!open) { setActivePanel("none"); return; }
+    if (helpRequest) return; // opened for help: the effect below picks the panel
     // Default to "open" panel when backstage opens if there are recent files
     if ((settings.recentFiles?.length ?? 0) > 0) {
       setActivePanel("open");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
+
+  // F1 or a help link shows the help page, also when the menu is already open.
+  // Asked from inside a dialog, help opens on top of that dialog as its own
+  // keyboard scope and without the rest of the File menu: starting "New" or an
+  // import underneath an open dialog would pull the rug from under it.
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const [helpOverDialog, setHelpOverDialog] = useState(false);
+  useEffect(() => {
+    if (!open || !helpRequest) { setHelpOverDialog(false); return; }
+    setActivePanel("help");
+    setHelpOverDialog(!!topmostOpenDialog());
+  }, [open, helpRequest]);
+  useDialogFocus(overlayRef, open && visible && helpOverDialog, onClose);
 
   useEffect(() => {
     if (!open) return;
@@ -719,7 +742,8 @@ export default function Backstage({ open, onClose, onOpenSettings }: BackstagePr
 
   return (
     <div
-      className={`backstage-overlay${animating ? ' backstage-open' : ''}${activePanel !== 'none' ? ' has-panel' : ''}`}
+      className={`backstage-overlay${animating ? ' backstage-open' : ''}${activePanel !== 'none' ? ' has-panel' : ''}${activePanel === 'help' ? ' panel-help' : ''}${helpOverDialog ? ' help-over-dialog' : ''}`}
+      ref={overlayRef}
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
       <div className="backstage-sidebar">
@@ -747,6 +771,7 @@ export default function Backstage({ open, onClose, onOpenSettings }: BackstagePr
           <Divider />
           <MenuItem icon={ICONS.preferences} label={t("preferences")} shortcut="Ctrl+," onClick={() => actionAndClose(onOpenSettings)} />
           <Divider />
+          <MenuItem icon={ICONS.help} label={tHelp("menu")} shortcut="F1" active={activePanel === "help"} onClick={() => setActivePanel("help")} />
           <MenuItem icon={ICONS.about} label={t("about")} active={activePanel === "about"} onClick={() => setActivePanel("about")} />
           <Divider />
           <MenuItem icon={ICONS.exit} label={t("exit")} disabled={!isTauriEnvironment()} shortcut="Alt+F4" onClick={() => {
@@ -757,7 +782,7 @@ export default function Backstage({ open, onClose, onOpenSettings }: BackstagePr
       </div>
       <div className="backstage-content" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
         {activePanel === "open" && (
-          <div className="bs-panel">
+          <div className="bs-panel" data-help-topic="save-and-recover">
             <h2 className="bs-panel-title">{t("open")}</h2>
             <div className="bs-panel-options">
               <button className="bs-panel-option" onClick={() => { onClose(); void openFile(); }}>
@@ -796,11 +821,16 @@ export default function Backstage({ open, onClose, onOpenSettings }: BackstagePr
             )}
           </div>
         )}
+        {activePanel === "help" && (
+          <Suspense fallback={null}>
+            <HelpPanel topicId={helpRequest?.topicId} onClose={onClose} standalone={helpOverDialog} />
+          </Suspense>
+        )}
         {activePanel === "about" && <AboutPanel />}
         {USER_EXTENSIONS_ENABLED && allowsExternalServices() && activePanel === "extensions" && <ExtensionManagerPanel />}
         {OPENAEC_ENABLED && allowsExternalServices() && activePanel === "cloud" && <CloudPanel onClose={onClose} />}
         {activePanel === "import" && (
-          <div className="bs-panel">
+          <div className="bs-panel" data-help-topic="import">
             <h2 className="bs-panel-title">{t("importPanel.title")}</h2>
             <div className="bs-panel-groups">
               <section className="bs-panel-group" data-import-group="estimate" aria-labelledby="bs-import-estimate">
@@ -994,7 +1024,7 @@ export default function Backstage({ open, onClose, onOpenSettings }: BackstagePr
           </div>
         )}
         {activePanel === "export" && (
-          <div className="bs-panel">
+          <div className="bs-panel" data-help-topic="export">
             <h2 className="bs-panel-title">{t("exportPanel.title")}</h2>
             <div className="bs-panel-options">
               <button className="bs-panel-option" onClick={handleExportIfc}>

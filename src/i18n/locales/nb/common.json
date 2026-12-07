@@ -467,7 +467,7 @@
     "unknownError": "ukjent feil",
     "errNotSignedIn": "⚠️ Ikke (lenger) logget inn på OpenAEC. Logg inn igjen via knappen øverst til høyre, og prøv på nytt.\n\n_Detalj: {{detail}}_",
     "errNoCredits": "⚠️ AI-kreditten din (tokens) hos OpenAEC er brukt opp. Kjøp flere tokens i OpenAEC-portalen, og prøv igjen.",
-    "errNoConnection": "⚠️ Ingen forbindelse til OpenAEC-tjenesten. Kjører kontoserveren (localhost:4000)?\n\n_Detalj: {{detail}}_",
+    "errNoConnection": "⚠️ Ingen forbindelse til OpenAEC-tjenesten. Sjekk internettforbindelsen og prøv igjen.\n\n_Detalj: {{detail}}_",
     "errServer": "⚠️ OpenAEC AI-tjenesten svarte med en serverfeil ({{status}}) — dette er et problem på serversiden.\n\n_Detalj: {{detail}}_",
     "errGeneric": "⚠️ AI-kallet mislyktes{{statusSuffix}}.\n\n_Detalj: {{detail}}_",
     "errTruncated": "⚠️ Svaret var for langt og ble kuttet, så ingen endringer ble foreslått. Be om færre linjer om gangen.",
@@ -476,7 +476,9 @@
     "localTop": "De dyreste kapitlene:\n{{list}}",
     "localBvo": "Med et bruttoareal på {{bvo}} m² er selvkosten **{{value}}/m²** eks. mva.",
     "localNoBvo": "Det er ikke angitt noe bruttoareal. Angi det i egenskapspanelet for å beregne kostnaden per m².",
-    "localHelp": "Jeg kan hjelpe deg med spørsmål om kalkylen din. Prøv for eksempel:\n- «Hva er totalsummen?»\n- «Hvilke kapitler er dyrest?»\n- «Hvor mye per m²?»\n\n💡 For den fullstendige AI-assistenten: logg inn med OpenAEC eller angi en Anthropic API-nøkkel."
+    "localHelp": "Jeg svarer på spørsmål ut fra den åpne kalkylen. Prøv for eksempel:\n- «{{q1}}»\n- «{{q2}}»\n- «Hva koster det per m²?»",
+    "localHelpAddLine": "Du kan også legge til en linje, for eksempel: «{{example}}». Forslaget vises først for gjennomgang.",
+    "localHours": "Denne kalkylen inneholder totalt **{{hours}} arbeidstimer**."
   },
   "pdfViewer": {
     "openPdf": "📁 Åpne PDF",

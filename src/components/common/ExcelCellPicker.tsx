@@ -166,7 +166,7 @@ export default function ExcelCellPicker({ open, initialLink, onSelect, onCancel 
 
   return (
     <div className="modal-overlay modal-open">
-      <div className="modal-dialog modal-dialog-open excel-picker-dialog">
+      <div className="modal-dialog modal-dialog-open excel-picker-dialog" data-help-topic="spreadsheet">
         <div className="modal-header">
           <span className="modal-title">{t('excelPicker.title')}</span>
           <button className="modal-close" onClick={onCancel}>×</button>
