@@ -256,7 +256,8 @@
     "desktopRequired": "PDF preview requires the desktop application. Use File > Print for browser-based printing.",
     "quantitiesTooltip": "Show or hide the quantity, unit and unit-price columns in this report",
     "subtotalsOnly": "Subtotals only",
-    "subtotalsOnlyTooltip": "Hide the individual unit prices and amounts per row; quantities and the subtotals per paragraph remain visible"
+    "subtotalsOnlyTooltip": "Hide the individual unit prices and amounts per row; quantities and the subtotals per paragraph remain visible",
+    "progressAtContract": "At contract sum level"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

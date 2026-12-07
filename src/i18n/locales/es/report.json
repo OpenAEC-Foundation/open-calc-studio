@@ -11,6 +11,7 @@
     "directieTitle": "Presupuesto para el cliente (obras de edificación)",
     "offerte": "Oferta",
     "afmetingenstaat": "Mediciones",
+    "standvanhetwerk": "Estado de avance de la obra",
     "report": "Informe",
     "budget": "Presupuesto",
     "budgetReport": "Informe del presupuesto"
@@ -57,6 +58,22 @@
     "post": "Partida",
     "component": "Elemento",
     "image": "Imagen"
+  },
+  "progress": {
+    "budgeted": "Presupuestado",
+    "previous": "Certificaciones anteriores",
+    "thisTerm": "Esta certificación",
+    "toDate": "Total ejecutado",
+    "share": "% de avance",
+    "term": "Certificación {{number}}",
+    "upTo": "hasta el {{date}}",
+    "from": "desde el {{date}}",
+    "totalDirect": "Total · Costes directos",
+    "basisDirect": "Los importes son el valor de la obra ejecutada a precios de presupuesto, sin recargos.",
+    "basisContract": "Los importes son el valor de la obra ejecutada a nivel del presupuesto de contrata, sin IVA: los recargos se reparten entre las partidas a prorrata.",
+    "missing": "{{number}} partida(s) con cantidades registradas ya no están en este presupuesto y no cuentan en los importes.",
+    "none": "Todavía no hay ninguna certificación. Cree una en Ejecución.",
+    "noPosts": "Este presupuesto aún no tiene partidas."
   },
   "measurements": {
     "count": "Uds.",

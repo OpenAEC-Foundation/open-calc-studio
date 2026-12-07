@@ -194,7 +194,8 @@
     "desktopRequired": "Podgląd PDF wymaga aplikacji desktopowej. Użyj Plik > Drukuj, aby drukować z przeglądarki.",
     "quantitiesTooltip": "Pokaż lub ukryj kolumny ilości, jednostki i ceny jednostkowej w tym raporcie",
     "subtotalsOnly": "Tylko sumy częściowe",
-    "subtotalsOnlyTooltip": "Ukrywa pojedyncze ceny jednostkowe i kwoty w wierszach; ilości oraz sumy częściowe paragrafów pozostają widoczne"
+    "subtotalsOnlyTooltip": "Ukrywa pojedyncze ceny jednostkowe i kwoty w wierszach; ilości oraz sumy częściowe paragrafów pozostają widoczne",
+    "progressAtContract": "Na poziomie ceny ofertowej"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

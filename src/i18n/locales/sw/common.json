@@ -192,7 +192,8 @@
     "desktopRequired": "Hakiki ya PDF inahitaji programu ya kompyuta ya mezani. Tumia Faili > Chapisha kwa uchapishaji kupitia kivinjari.",
     "quantitiesTooltip": "Onyesha au ficha safu wima za kiasi, kipimo na bei ya kipimo katika ripoti hii",
     "subtotalsOnly": "Jumla ndogo pekee",
-    "subtotalsOnlyTooltip": "Ficha bei za kipimo na kiasi cha fedha kwa kila safu; viasi na jumla ndogo za kila fungu zitaendelea kuonekana"
+    "subtotalsOnlyTooltip": "Ficha bei za kipimo na kiasi cha fedha kwa kila safu; viasi na jumla ndogo za kila fungu zitaendelea kuonekana",
+    "progressAtContract": "Katika kiwango cha jumla ya mkataba"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

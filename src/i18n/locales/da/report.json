@@ -11,6 +11,7 @@
     "directieTitle": "Bygherrebudget (bygningsarbejder)",
     "offerte": "Tilbud",
     "afmetingenstaat": "Opmåling",
+    "standvanhetwerk": "Stadeopgørelse",
     "report": "Rapport",
     "budget": "Budget",
     "budgetReport": "Budgetrapport"
@@ -57,6 +58,22 @@
     "post": "Post",
     "component": "Bygningsdel",
     "image": "Billede"
+  },
+  "progress": {
+    "budgeted": "Kalkuleret",
+    "previous": "Tidligere rater",
+    "thisTerm": "Denne rate",
+    "toDate": "Færdigt i alt",
+    "share": "% færdig",
+    "term": "Rate {{number}}",
+    "upTo": "t.o.m. {{date}}",
+    "from": "fra {{date}}",
+    "totalDirect": "I alt · Direkte omkostninger",
+    "basisDirect": "Beløbene er værdien af det udførte arbejde til overslagets priser, uden tillæg.",
+    "basisContract": "Beløbene er værdien af det udførte arbejde på entreprisesummens niveau, ekskl. moms: tillæggene er fordelt forholdsmæssigt på posterne.",
+    "missing": "{{number}} post(er) med registrerede mængder findes ikke længere i dette overslag og er ikke med i beløbene.",
+    "none": "Der er endnu ingen rate. Opret en under Udførelse.",
+    "noPosts": "Dette overslag har endnu ingen poster."
   },
   "measurements": {
     "count": "Antal",

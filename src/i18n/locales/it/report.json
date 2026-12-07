@@ -11,6 +11,7 @@
     "directieTitle": "Stima dei costi per il committente (opere edili)",
     "offerte": "Offerta",
     "afmetingenstaat": "Libretto delle misure",
+    "standvanhetwerk": "Situazione dei lavori",
     "report": "Report",
     "budget": "Computo",
     "budgetReport": "Report del computo"
@@ -57,6 +58,22 @@
     "post": "Voce",
     "component": "Elemento",
     "image": "Immagine"
+  },
+  "progress": {
+    "budgeted": "Preventivato",
+    "previous": "Stati precedenti",
+    "thisTerm": "Questo stato",
+    "toDate": "Totale eseguito",
+    "share": "% di avanzamento",
+    "term": "Stato di avanzamento {{number}}",
+    "upTo": "fino al {{date}}",
+    "from": "dal {{date}}",
+    "totalDirect": "Totale · Costi diretti",
+    "basisDirect": "Gli importi sono il valore dei lavori eseguiti ai prezzi di preventivo, senza maggiorazioni.",
+    "basisContract": "Gli importi sono il valore dei lavori eseguiti a livello dell'importo contrattuale, IVA esclusa: le maggiorazioni sono ripartite sulle voci in proporzione.",
+    "missing": "Voci con quantità registrate che non sono più in questo preventivo: {{number}}. Non sono incluse negli importi.",
+    "none": "Non c'è ancora nessuno stato di avanzamento. Creane uno in Esecuzione.",
+    "noPosts": "Questo preventivo non ha ancora voci."
   },
   "measurements": {
     "count": "N.",

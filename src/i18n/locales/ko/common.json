@@ -192,7 +192,8 @@
     "desktopRequired": "PDF 미리보기는 데스크톱 앱에서만 지원됩니다. 브라우저에서 인쇄하려면 파일 > 인쇄를 사용하세요.",
     "quantitiesTooltip": "이 보고서에서 수량, 단위, 단가 열을 표시하거나 숨깁니다",
     "subtotalsOnly": "소계만 표시",
-    "subtotalsOnlyTooltip": "행별 단가와 금액을 숨깁니다. 수량과 절별 소계는 계속 표시됩니다"
+    "subtotalsOnlyTooltip": "행별 단가와 금액을 숨깁니다. 수량과 절별 소계는 계속 표시됩니다",
+    "progressAtContract": "도급금액 기준"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

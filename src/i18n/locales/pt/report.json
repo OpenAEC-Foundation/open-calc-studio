@@ -11,6 +11,7 @@
     "directieTitle": "Estimativa orçamental do dono de obra (edificação)",
     "offerte": "Proposta",
     "afmetingenstaat": "Mapa de medições",
+    "standvanhetwerk": "Situação dos trabalhos",
     "report": "Relatório",
     "budget": "Orçamento",
     "budgetReport": "Relatório do orçamento"
@@ -57,6 +58,22 @@
     "post": "Artigo",
     "component": "Elemento",
     "image": "Imagem"
+  },
+  "progress": {
+    "budgeted": "Orçamentado",
+    "previous": "Autos anteriores",
+    "thisTerm": "Este auto",
+    "toDate": "Total executado",
+    "share": "% concluído",
+    "term": "Auto {{number}}",
+    "upTo": "até {{date}}",
+    "from": "a partir de {{date}}",
+    "totalDirect": "Total · Custos diretos",
+    "basisDirect": "Os valores são o valor dos trabalhos executados a preços de orçamento, sem majorações.",
+    "basisContract": "Os valores são o valor dos trabalhos executados ao nível do valor da empreitada, sem IVA: as majorações são repartidas pelos artigos proporcionalmente.",
+    "missing": "{{number}} artigo(s) com quantidades registadas já não estão neste orçamento e não contam para os valores.",
+    "none": "Ainda não há nenhum auto. Crie um em Execução.",
+    "noPosts": "Este orçamento ainda não tem artigos."
   },
   "measurements": {
     "count": "N.º",

@@ -192,7 +192,8 @@
     "desktopRequired": "Pratinjau PDF memerlukan aplikasi desktop. Gunakan Berkas > Cetak untuk mencetak lewat peramban.",
     "quantitiesTooltip": "Tampilkan atau sembunyikan kolom volume, satuan, dan harga satuan pada laporan ini",
     "subtotalsOnly": "Hanya subtotal",
-    "subtotalsOnlyTooltip": "Sembunyikan harga satuan dan jumlah per baris; volume dan subtotal per bagian tetap terlihat"
+    "subtotalsOnlyTooltip": "Sembunyikan harga satuan dan jumlah per baris; volume dan subtotal per bagian tetap terlihat",
+    "progressAtContract": "Pada tingkat nilai kontrak"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

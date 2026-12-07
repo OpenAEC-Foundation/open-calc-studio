@@ -27,6 +27,15 @@ Volledige release-informatie: [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46
 - **Handleiding (#152):** Nederlandse en Engelse voorbeelden voor meetregels,
   uittrekstaten en het doorrekenen van een hoeveelheid naar een bedrag.
   Uitgelegd welke controle nodig is bij overdracht vanuit een planning.
+- **Uitvoering (#46):** nieuwe weergave **Uitvoering** in de navigatie links.
+  Per termijn leg je per post vast hoe ver het werk is, als percentage,
+  hoeveelheid of bedrag. Elke termijn is een tabblad boven de tabel;
+  **Alle termijnen** zet ze naast elkaar. De begroting zelf verandert niet.
+  Zonder ingevulde aanneemsom volgt de weergave het totaal excl. btw van de
+  begroting. Nieuw rapport **Stand werk** op het tabblad Rapportage: per post
+  begroot, vorige termijnen, deze termijn, totaal gereed en % gereed, in
+  directe kosten of op het niveau van de aanneemsom. Twee helppagina's
+  leggen de weergave uit.
 
 ## 2026.46.1: PDF's in de webversie, varianten en gedeeld kostenprofiel
 

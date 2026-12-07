@@ -192,7 +192,8 @@
     "desktopRequired": "PDF プレビューはデスクトップ版が必要です。ブラウザーで印刷する場合は「ファイル > 印刷」をご利用ください。",
     "quantitiesTooltip": "この帳票で数量・単位・単価の列を表示または非表示にします",
     "subtotalsOnly": "小計のみ",
-    "subtotalsOnlyTooltip": "行ごとの単価と金額を非表示にします。数量と節ごとの小計は表示されたままです"
+    "subtotalsOnlyTooltip": "行ごとの単価と金額を非表示にします。数量と節ごとの小計は表示されたままです",
+    "progressAtContract": "請負金額ベース"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

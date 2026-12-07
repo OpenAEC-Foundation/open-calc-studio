@@ -192,7 +192,8 @@
     "desktopRequired": "Pregled PDF-a zahtijeva desktop aplikaciju. Za ispis iz preglednika koristite Datoteka > Ispis.",
     "quantitiesTooltip": "Prikaži ili sakrij stupce količine, jedinice mjere i jedinične cijene u ovom izvještaju",
     "subtotalsOnly": "Samo međuzbrojevi",
-    "subtotalsOnlyTooltip": "Sakrij pojedinačne jedinične cijene i iznose po retku; količine i međuzbrojevi po odjeljku ostaju vidljivi"
+    "subtotalsOnlyTooltip": "Sakrij pojedinačne jedinične cijene i iznose po retku; količine i međuzbrojevi po odjeljku ostaju vidljivi",
+    "progressAtContract": "Na razini ugovorene cijene"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

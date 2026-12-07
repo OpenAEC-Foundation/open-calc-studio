@@ -192,7 +192,8 @@
     "desktopRequired": "Die PDF-Vorschau erfordert die Desktop-Anwendung. Verwenden Sie Datei > Drucken für den Druck im Browser.",
     "quantitiesTooltip": "Spalten Menge, Einheit und Einheitspreis in diesem Bericht ein- oder ausblenden",
     "subtotalsOnly": "Nur Zwischensummen",
-    "subtotalsOnlyTooltip": "Einzelne Einheitspreise und Beträge je Zeile ausblenden; Mengen und die Zwischensummen je Abschnitt bleiben sichtbar"
+    "subtotalsOnlyTooltip": "Einzelne Einheitspreise und Beträge je Zeile ausblenden; Mengen und die Zwischensummen je Abschnitt bleiben sichtbar",
+    "progressAtContract": "Auf Niveau der Angebotssumme"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

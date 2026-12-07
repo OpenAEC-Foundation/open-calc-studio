@@ -11,6 +11,7 @@
     "directieTitle": "Troškovnik za naručitelja (građevinski radovi)",
     "offerte": "Ponuda",
     "afmetingenstaat": "Izmjera",
+    "standvanhetwerk": "Stanje radova",
     "report": "Izvještaj",
     "budget": "Troškovnik",
     "budgetReport": "Izvještaj troškovnika"
@@ -57,6 +58,22 @@
     "post": "Stavka",
     "component": "Građevni element",
     "image": "Slika"
+  },
+  "progress": {
+    "budgeted": "Po troškovniku",
+    "previous": "Prethodne situacije",
+    "thisTerm": "Ova situacija",
+    "toDate": "Ukupno izvedeno",
+    "share": "% gotovo",
+    "term": "Situacija {{number}}",
+    "upTo": "do {{date}}",
+    "from": "od {{date}}",
+    "totalDirect": "Ukupno · Izravni troškovi",
+    "basisDirect": "Iznosi su vrijednost izvedenih radova po cijenama iz troškovnika, bez dodataka.",
+    "basisContract": "Iznosi su vrijednost izvedenih radova na razini ugovorene cijene, bez PDV-a: dodaci su razmjerno raspoređeni po stavkama.",
+    "missing": "Stavke s upisanim količinama kojih više nema u ovom troškovniku: {{number}}. Ne ulaze u iznose.",
+    "none": "Još nema nijedne situacije. Izradite je u dijelu Izvođenje.",
+    "noPosts": "Ovaj troškovnik još nema stavke."
   },
   "measurements": {
     "count": "Kom.",

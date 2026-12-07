@@ -192,7 +192,8 @@
     "desktopRequired": "La vista previa en PDF requiere la aplicación de escritorio. Use Archivo > Imprimir para imprimir desde el navegador.",
     "quantitiesTooltip": "Mostrar u ocultar las columnas de medición, unidad y precio unitario en este informe",
     "subtotalsOnly": "Solo subtotales",
-    "subtotalsOnlyTooltip": "Oculta los precios unitarios e importes de cada línea; las mediciones y los subtotales por apartado siguen visibles"
+    "subtotalsOnlyTooltip": "Oculta los precios unitarios e importes de cada línea; las mediciones y los subtotales por apartado siguen visibles",
+    "progressAtContract": "A nivel de presupuesto de contrata"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

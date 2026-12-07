@@ -192,7 +192,8 @@
     "desktopRequired": "PDF-förhandsgranskning kräver skrivbordsprogrammet. Använd Arkiv > Skriv ut för utskrift i webbläsaren.",
     "quantitiesTooltip": "Visa eller dölj kolumnerna mängd, enhet och enhetspris i den här rapporten",
     "subtotalsOnly": "Endast delsummor",
-    "subtotalsOnlyTooltip": "Dölj enskilda enhetspriser och belopp per rad; mängder och delsummorna per avsnitt förblir synliga"
+    "subtotalsOnlyTooltip": "Dölj enskilda enhetspriser och belopp per rad; mängder och delsummorna per avsnitt förblir synliga",
+    "progressAtContract": "I nivå med entreprenadsumman"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

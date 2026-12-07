@@ -192,7 +192,8 @@
     "desktopRequired": "Xem trước PDF cần ứng dụng máy tính để bàn. Dùng Tệp > In để in qua trình duyệt.",
     "quantitiesTooltip": "Hiện hoặc ẩn các cột khối lượng, đơn vị và đơn giá trong báo cáo này",
     "subtotalsOnly": "Chỉ hiện dòng cộng",
-    "subtotalsOnlyTooltip": "Ẩn đơn giá và thành tiền của từng dòng; khối lượng và dòng cộng theo từng mục vẫn hiển thị"
+    "subtotalsOnlyTooltip": "Ẩn đơn giá và thành tiền của từng dòng; khối lượng và dòng cộng theo từng mục vẫn hiển thị",
+    "progressAtContract": "Ở mức giá nhận thầu"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

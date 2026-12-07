@@ -145,6 +145,8 @@
     "viewDirectieTitle": "业主预算 —— 供业主管理层查看的总览",
     "viewAfmetingenstaat": "工程量",
     "viewAfmetingenstaatTitle": "工程量计算书 — 每个项目的计量明细行，作为预算附件",
+    "viewStandVanHetWerk": "工程进度",
+    "viewStandVanHetWerkTitle": "工程进度表 — 逐项列出估算金额以及截至所选期次已完成的金额",
     "properties": "属性",
     "propertiesTitle": "报表属性：工程量开／关、修订高亮",
     "logos": "标识",

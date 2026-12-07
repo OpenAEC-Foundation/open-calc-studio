@@ -145,6 +145,8 @@
     "viewDirectieTitle": "Bygherrebudget — oversigt til bygherrens ledelse",
     "viewAfmetingenstaat": "Opmåling",
     "viewAfmetingenstaatTitle": "Opmåling — opmålingslinjerne for hver post, som bilag til budgettet",
+    "viewStandVanHetWerk": "Stade",
+    "viewStandVanHetWerkTitle": "Stadeopgørelse — pr. post, hvad der er kalkuleret, og hvad der er udført til og med den valgte rate",
     "properties": "Egenskaber",
     "propertiesTitle": "Rapportegenskaber: mængder til/fra, fremhævning af ændringer",
     "logos": "Logoer",

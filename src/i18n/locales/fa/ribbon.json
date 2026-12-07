@@ -145,6 +145,8 @@
     "viewDirectieTitle": "برآورد کارفرما — نمای کلی برای مدیریت کارفرما",
     "viewAfmetingenstaat": "متره",
     "viewAfmetingenstaatTitle": "دفترچه متره — ردیف‌های متره هر آیتم، به‌عنوان پیوست برآورد",
+    "viewStandVanHetWerk": "پیشرفت کار",
+    "viewStandVanHetWerkTitle": "وضعیت پیشرفت کار — برای هر ردیف آنچه برآورد شده و آنچه تا پایان صورت‌وضعیت انتخاب‌شده اجرا شده است",
     "properties": "ویژگی‌ها",
     "propertiesTitle": "ویژگی‌های گزارش: نمایش مقادیر، برجسته‌سازی تغییرات",
     "logos": "نشان‌ها",

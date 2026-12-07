@@ -192,7 +192,8 @@
     "desktopRequired": "PDF önizleme masaüstü uygulamasını gerektirir. Tarayıcıdan yazdırmak için Dosya > Yazdır'ı kullanın.",
     "quantitiesTooltip": "Bu raporda miktar, birim ve birim fiyat sütunlarını göster veya gizle",
     "subtotalsOnly": "Yalnızca ara toplamlar",
-    "subtotalsOnlyTooltip": "Satır başına birim fiyatları ve tutarları gizler; miktarlar ve paragraf ara toplamları görünür kalır"
+    "subtotalsOnlyTooltip": "Satır başına birim fiyatları ve tutarları gizler; miktarlar ve paragraf ara toplamları görünür kalır",
+    "progressAtContract": "Sözleşme bedeli düzeyinde"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

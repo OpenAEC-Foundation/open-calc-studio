@@ -1,8 +1,10 @@
 import './report.css';
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useMemo, useRef, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
 import { measurementSheetFor, reportRequestItems, reportRequestSchedule } from '@/services/print/reportRequest';
+import { progressReportFor, progressReportTermId } from '@/services/print/progressReportRequest';
+import { readExecution, termNumbers } from '@/services/execution/executionStatement';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { getReportRequestLocale } from '@/i18n/reportI18n';
 import ProgressModal from '@/components/common/ProgressModal';
@@ -26,7 +28,12 @@ export const ReportPreview: React.FC = () => {
   const {
     schedule, items, reportView, reportShowQuantities, toggleReportShowQuantities, companyInfo,
     pageOrientation, pageSize, includeCover, includeSummary, setSchedule,
+    reportTermId, setReportTermId, reportProgressAtContract, setReportProgressAtContract,
   } = useAppStore();
+  // The report "Stand van het werk" is about one term: the chosen one, or the latest.
+  const execution = useMemo(() => readExecution(schedule.execution), [schedule.execution]);
+  const numbers = useMemo(() => termNumbers(execution), [execution]);
+  const progressTermId = progressReportTermId(schedule, reportTermId);
 
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -81,6 +88,7 @@ export const ReportPreview: React.FC = () => {
           items: reportRequestItems(reportItems),
           reportView,
           measurementSheet: measurementSheetFor(reportView, reportItems, schedule),
+          progressReport: progressReportFor(reportView, reportItems, schedule),
           pageSize,
           pageOrientation,
           showHoeveelheid: reportShowQuantities,
@@ -120,7 +128,7 @@ export const ReportPreview: React.FC = () => {
     return () => {
       if (debounceRef.current) clearTimeout(debounceRef.current);
     };
-  }, [schedule, items, reportView, pageSize, pageOrientation, reportShowQuantities, companyInfo, includeCover, includeSummary, reportLocale, i18n.language]);
+  }, [schedule, items, reportView, pageSize, pageOrientation, reportShowQuantities, companyInfo, includeCover, includeSummary, reportLocale, i18n.language, reportTermId, reportProgressAtContract]);
 
   // Cleanup blob URL on unmount
   useEffect(() => {
@@ -150,6 +158,19 @@ export const ReportPreview: React.FC = () => {
             />
             {t('report.subtotalsOnly')}
           </label>
+        )}
+        {reportView === 'standvanhetwerk' && execution.terms.length > 0 && (
+          <>
+            <select className="oa-field oa-field--compact report-toolbar-term" aria-label={t('execution.termPicker')} value={progressTermId ?? ''} onChange={(e) => setReportTermId(e.target.value)}>
+              {execution.terms.map((term, index) => (
+                <option key={term.id} value={term.id}>{[t('execution.term', { number: numbers[index] }), term.description.trim()].filter(Boolean).join(' · ')}</option>
+              ))}
+            </select>
+            <label className="report-toolbar-check">
+              <input type="checkbox" checked={reportProgressAtContract} onChange={() => setReportProgressAtContract(!reportProgressAtContract)} />
+              {t('report.progressAtContract')}
+            </label>
+          </>
         )}
         <div className="report-toolbar-zoom">
           <button className="report-zoom-btn" onClick={() => setZoom(z => Math.max(30, z - 10))}>−</button>

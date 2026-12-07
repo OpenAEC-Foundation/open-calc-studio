@@ -147,6 +147,8 @@
     "viewDirectieTitle": "Kosztorys inwestorski — zestawienie dla kierownictwa zamawiającego",
     "viewAfmetingenstaat": "Przedmiar",
     "viewAfmetingenstaatTitle": "Przedmiar — wiersze przedmiaru każdej pozycji, jako załącznik do kosztorysu",
+    "viewStandVanHetWerk": "Stan robót",
+    "viewStandVanHetWerkTitle": "Stan zaawansowania robót — dla każdej pozycji: co przewidziano w kosztorysie i co wykonano do wybranego etapu włącznie",
     "properties": "Właściwości",
     "propertiesTitle": "Właściwości raportu: ilości wł./wył., wyróżnianie zmian",
     "logos": "Logo",

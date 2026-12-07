@@ -194,7 +194,8 @@
     "desktopRequired": "Náhled PDF vyžaduje desktopovou aplikaci. Pro tisk z prohlížeče použijte Soubor > Tisk.",
     "quantitiesTooltip": "Zobrazit nebo skrýt sloupce množství, měrné jednotky a jednotkové ceny v této sestavě",
     "subtotalsOnly": "Pouze mezisoučty",
-    "subtotalsOnlyTooltip": "Skryje jednotlivé jednotkové ceny a částky u řádků; množství a mezisoučty za oddíl zůstávají viditelné"
+    "subtotalsOnlyTooltip": "Skryje jednotlivé jednotkové ceny a částky u řádků; množství a mezisoučty za oddíl zůstávají viditelné",
+    "progressAtContract": "Na úrovni ceny díla"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

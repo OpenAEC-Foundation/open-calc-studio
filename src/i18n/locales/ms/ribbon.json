@@ -145,6 +145,8 @@
     "viewDirectieTitle": "Anggaran klien — gambaran keseluruhan untuk pengurusan klien",
     "viewAfmetingenstaat": "Ukuran",
     "viewAfmetingenstaatTitle": "Buku ukuran — baris pengukuran setiap item, sebagai lampiran anggaran",
+    "viewStandVanHetWerk": "Kemajuan",
+    "viewStandVanHetWerkTitle": "Penyata kemajuan kerja — bagi setiap item, apa yang dianggarkan dan apa yang telah dilaksanakan sehingga bayaran yang dipilih",
     "properties": "Sifat",
     "propertiesTitle": "Sifat laporan: kuantiti hidup/mati, serlahan perubahan",
     "logos": "Logo",

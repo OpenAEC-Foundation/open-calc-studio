@@ -11,6 +11,7 @@
     "directieTitle": "Megrendelői költségbecslés (építési munkák)",
     "offerte": "Árajánlat",
     "afmetingenstaat": "Felmérési napló",
+    "standvanhetwerk": "Készültségi kimutatás",
     "report": "Jelentés",
     "budget": "Költségvetés",
     "budgetReport": "Költségvetési jelentés"
@@ -57,6 +58,22 @@
     "post": "Tétel",
     "component": "Szerkezeti elem",
     "image": "Kép"
+  },
+  "progress": {
+    "budgeted": "Költségvetés",
+    "previous": "Korábbi részszámlák",
+    "thisTerm": "Ez a részszámla",
+    "toDate": "Összesen elkészült",
+    "share": "% készültség",
+    "term": "{{number}}. részszámla",
+    "upTo": "vége: {{date}}",
+    "from": "kezdete: {{date}}",
+    "totalDirect": "Összesen · Közvetlen költségek",
+    "basisDirect": "Az összegek az elvégzett munka értékét mutatják költségvetési árakon, felárak nélkül.",
+    "basisContract": "Az összegek az elvégzett munka értékét mutatják a vállalási ár szintjén, áfa nélkül: a felárak arányosan vannak szétosztva a tételek között.",
+    "missing": "{{number}} rögzített mennyiségű tétel már nincs ebben a költségvetésben, és nem számít bele az összegekbe.",
+    "none": "Még nincs részszámla. Hozzon létre egyet a Kivitelezés képernyőn.",
+    "noPosts": "Ebben a költségvetésben még nincsenek tételek."
   },
   "measurements": {
     "count": "Db",

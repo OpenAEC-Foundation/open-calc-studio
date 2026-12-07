@@ -192,7 +192,8 @@
     "desktopRequired": "A pré-visualização em PDF requer a aplicação de ambiente de trabalho. Utilize Ficheiro > Imprimir para imprimir a partir do navegador.",
     "quantitiesTooltip": "Mostrar ou ocultar as colunas de quantidade, unidade e preço unitário neste relatório",
     "subtotalsOnly": "Apenas subtotais",
-    "subtotalsOnlyTooltip": "Oculta os preços unitários e os valores de cada linha; as quantidades e os subtotais por parágrafo permanecem visíveis"
+    "subtotalsOnlyTooltip": "Oculta os preços unitários e os valores de cada linha; as quantidades e os subtotais por parágrafo permanecem visíveis",
+    "progressAtContract": "Ao nível do valor da empreitada"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

@@ -11,6 +11,7 @@
     "directieTitle": "Byggherrekalkyle (bygningsarbeider)",
     "offerte": "Tilbud",
     "afmetingenstaat": "Målebok",
+    "standvanhetwerk": "Status for arbeidet",
     "report": "Rapport",
     "budget": "Kalkyle",
     "budgetReport": "Kalkylerapport"
@@ -57,6 +58,22 @@
     "post": "Post",
     "component": "Bygningsdel",
     "image": "Bilde"
+  },
+  "progress": {
+    "budgeted": "Kalkulert",
+    "previous": "Tidligere avdrag",
+    "thisTerm": "Dette avdraget",
+    "toDate": "Ferdig totalt",
+    "share": "% ferdig",
+    "term": "Avdrag {{number}}",
+    "upTo": "t.o.m. {{date}}",
+    "from": "fra {{date}}",
+    "totalDirect": "Totalt · Direkte kostnader",
+    "basisDirect": "Beløpene er verdien av det utførte arbeidet til kalkylens priser, uten påslag.",
+    "basisContract": "Beløpene er verdien av det utførte arbeidet på kontraktssummens nivå, eks. mva.: påslagene er fordelt forholdsmessig på postene.",
+    "missing": "{{number}} post(er) med registrerte mengder finnes ikke lenger i denne kalkylen og er ikke med i beløpene.",
+    "none": "Det finnes ikke noe avdrag ennå. Opprett et under Utførelse.",
+    "noPosts": "Denne kalkylen har ingen poster ennå."
   },
   "measurements": {
     "count": "Antall",

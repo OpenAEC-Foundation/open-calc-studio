@@ -11,6 +11,7 @@
     "directieTitle": "Anggaran klien (kerja bangunan)",
     "offerte": "Sebut harga",
     "afmetingenstaat": "Buku ukuran",
+    "standvanhetwerk": "Penyata kemajuan kerja",
     "report": "Laporan",
     "budget": "Anggaran",
     "budgetReport": "Laporan anggaran"
@@ -57,6 +58,22 @@
     "post": "Butiran",
     "component": "Komponen",
     "image": "Imej"
+  },
+  "progress": {
+    "budgeted": "Anggaran",
+    "previous": "Bayaran terdahulu",
+    "thisTerm": "Bayaran ini",
+    "toDate": "Jumlah siap",
+    "share": "% kemajuan",
+    "term": "Bayaran {{number}}",
+    "upTo": "hingga {{date}}",
+    "from": "dari {{date}}",
+    "totalDirect": "Jumlah · Kos langsung",
+    "basisDirect": "Amaun ialah nilai kerja yang telah dilaksanakan pada harga anggaran, tanpa tambahan.",
+    "basisContract": "Amaun ialah nilai kerja yang telah dilaksanakan pada paras jumlah kontrak, tidak termasuk SST: tambahan diagihkan kepada item secara berkadar.",
+    "missing": "{{number}} item dengan kuantiti yang direkodkan tiada lagi dalam anggaran ini dan tidak dikira dalam amaun.",
+    "none": "Belum ada bayaran. Cipta satu dalam Pelaksanaan.",
+    "noPosts": "Anggaran ini belum mempunyai item."
   },
   "measurements": {
     "count": "Bil.",

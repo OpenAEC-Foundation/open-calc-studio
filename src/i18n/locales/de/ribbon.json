@@ -145,6 +145,8 @@
     "viewDirectieTitle": "Bauherrenkalkulation — Übersicht für die Bauherrenvertretung",
     "viewAfmetingenstaat": "Aufmaß",
     "viewAfmetingenstaatTitle": "Aufmaß — die Aufmaßzeilen je Position, als Anlage zur Kalkulation",
+    "viewStandVanHetWerk": "Leistungsstand",
+    "viewStandVanHetWerkTitle": "Leistungsstand — je Position, was kalkuliert ist und was bis einschließlich des gewählten Abschlags ausgeführt wurde",
     "properties": "Eigenschaften",
     "propertiesTitle": "Berichtseigenschaften: Mengen ein/aus, Änderungshervorhebungen",
     "logos": "Logos",

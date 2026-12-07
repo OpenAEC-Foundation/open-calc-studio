@@ -798,8 +798,11 @@ Klik op het tabblad **Rapportage**, in de groep **Rapportage**, op het rapport d
 | **Bouw 1** en **Bouw 2** | Twee vaste uitvoerlay-outs |
 | **Directiebegr.** | Een overzicht voor de directie |
 | **Afmetingenstaat** | De meetregels per post, als bijlage bij de begroting |
+| **Stand werk** | De stand van het werk voor één termijn: per post wat begroot is en wat in vorige termijnen, in deze termijn en in totaal is uitgevoerd |
 
 Heeft de begroting varianten, dan toont het rapport alleen de gekozen variant. Zie [Varianten](#varianten).
+
+**Stand werk** gaat over één termijn uit [Uitvoering: de stand van het werk per termijn](#uitvoering-de-stand-van-het-werk-per-termijn). In de balk boven het rapport kies je de termijn. Vink **Op niveau aanneemsom** aan om de bedragen met de opslagen te tonen in plaats van in directe kosten.
 
 ### Instellingen
 

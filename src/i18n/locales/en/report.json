@@ -11,6 +11,7 @@
     "directieTitle": "Client budget estimate (building works)",
     "offerte": "Quotation",
     "afmetingenstaat": "Measurement sheet",
+    "standvanhetwerk": "Progress statement",
     "report": "Report",
     "budget": "Budget",
     "budgetReport": "Budget report"
@@ -57,6 +58,22 @@
     "post": "Item",
     "component": "Component",
     "image": "Image"
+  },
+  "progress": {
+    "budgeted": "Estimated",
+    "previous": "Previous terms",
+    "thisTerm": "This term",
+    "toDate": "Total complete",
+    "share": "% complete",
+    "term": "Term {{number}}",
+    "upTo": "up to {{date}}",
+    "from": "from {{date}}",
+    "totalDirect": "Total · Direct costs",
+    "basisDirect": "Amounts are the value of the work done at estimate prices, without markups.",
+    "basisContract": "Amounts are the value of the work done at the level of the contract sum, excl. VAT: the markups are spread over the items in proportion.",
+    "missing": "{{number}} post(s) with booked quantities are no longer in this estimate and are left out of the amounts.",
+    "none": "There is no term yet. Create one in Execution.",
+    "noPosts": "This estimate has no items yet."
   },
   "measurements": {
     "count": "Count",

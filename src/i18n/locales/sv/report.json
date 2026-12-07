@@ -11,6 +11,7 @@
     "directieTitle": "Beställarkalkyl (byggnadsarbeten)",
     "offerte": "Offert",
     "afmetingenstaat": "Mängdförteckning",
+    "standvanhetwerk": "Lägesrapport för arbetet",
     "report": "Rapport",
     "budget": "Kalkyl",
     "budgetReport": "Kalkylrapport"
@@ -57,6 +58,22 @@
     "post": "Post",
     "component": "Byggdel",
     "image": "Bild"
+  },
+  "progress": {
+    "budgeted": "Kalkylerat",
+    "previous": "Tidigare delbetalningar",
+    "thisTerm": "Denna delbetalning",
+    "toDate": "Färdigt totalt",
+    "share": "% färdigt",
+    "term": "Delbetalning {{number}}",
+    "upTo": "t.o.m. {{date}}",
+    "from": "fr.o.m. {{date}}",
+    "totalDirect": "Totalt · Direkta kostnader",
+    "basisDirect": "Beloppen är värdet av det utförda arbetet till kalkylens priser, utan påslag.",
+    "basisContract": "Beloppen är värdet av det utförda arbetet i nivå med entreprenadsumman, exkl. moms: påslagen är fördelade proportionellt på posterna.",
+    "missing": "{{number}} post(er) med registrerade mängder finns inte längre i den här kalkylen och räknas inte med i beloppen.",
+    "none": "Det finns ingen delbetalning ännu. Skapa en under Utförande.",
+    "noPosts": "Den här kalkylen har inga poster ännu."
   },
   "measurements": {
     "count": "Antal",

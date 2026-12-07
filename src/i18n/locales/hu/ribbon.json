@@ -145,6 +145,8 @@
     "viewDirectieTitle": "Megrendelői költségbecslés — áttekintés a megrendelő vezetése számára",
     "viewAfmetingenstaat": "Felmérés",
     "viewAfmetingenstaatTitle": "Felmérési napló — tételenként a felmérési sorok, a költségvetés mellékleteként",
+    "viewStandVanHetWerk": "Készültség",
+    "viewStandVanHetWerkTitle": "Készültségi kimutatás — tételenként, hogy mi szerepel a költségvetésben, és mi készült el a kiválasztott részszámláig bezárólag",
     "properties": "Tulajdonságok",
     "propertiesTitle": "Jelentés tulajdonságai: mennyiségek be/ki, módosítások kiemelése",
     "logos": "Logók",

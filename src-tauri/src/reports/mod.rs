@@ -6,6 +6,7 @@ mod bouw1;
 mod ibis;
 mod staart;
 pub mod measurements;
+pub mod progress;
 
 use serde::Deserialize;
 use std::collections::HashMap;
@@ -42,6 +43,10 @@ pub struct ReportRequest {
     /// `report_view == "afmetingenstaat"`. Zie measurements.rs.
     #[serde(default)]
     pub measurement_sheet: Option<Vec<measurements::MeasurementSheetEntry>>,
+    /// Stand van het werk (#142), door de app uitgerekend; alleen bij
+    /// `report_view == "standvanhetwerk"`. Zie progress.rs.
+    #[serde(default)]
+    pub progress_report: Option<progress::ProgressReport>,
 }
 
 impl ReportRequest {

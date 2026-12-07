@@ -192,7 +192,8 @@
     "desktopRequired": "PDF-esikatselu vaatii työpöytäsovelluksen. Käytä Tiedosto > Tulosta selaimessa tulostamiseen.",
     "quantitiesTooltip": "Näytä tai piilota määrä-, yksikkö- ja yksikköhintasarakkeet tässä raportissa",
     "subtotalsOnly": "Vain välisummat",
-    "subtotalsOnlyTooltip": "Piilota yksittäiset yksikköhinnat ja rivikohtaiset summat; määrät ja kohtien välisummat jäävät näkyviin"
+    "subtotalsOnlyTooltip": "Piilota yksittäiset yksikköhinnat ja rivikohtaiset summat; määrät ja kohtien välisummat jäävät näkyviin",
+    "progressAtContract": "Urakkasumman tasolla"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

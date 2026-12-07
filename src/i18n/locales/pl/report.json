@@ -11,6 +11,7 @@
     "directieTitle": "Kosztorys inwestorski (roboty budowlane)",
     "offerte": "Oferta",
     "afmetingenstaat": "Przedmiar",
+    "standvanhetwerk": "Stan zaawansowania robót",
     "report": "Raport",
     "budget": "Kosztorys",
     "budgetReport": "Raport kosztorysu"
@@ -57,6 +58,22 @@
     "post": "Pozycja",
     "component": "Element",
     "image": "Obraz"
+  },
+  "progress": {
+    "budgeted": "Kosztorys",
+    "previous": "Poprzednie etapy",
+    "thisTerm": "Ten etap",
+    "toDate": "Wykonano łącznie",
+    "share": "% zaawansowania",
+    "term": "Etap {{number}}",
+    "upTo": "do {{date}}",
+    "from": "od {{date}}",
+    "totalDirect": "Razem · Koszty bezpośrednie",
+    "basisDirect": "Kwoty to wartość wykonanych robót w cenach kosztorysowych, bez narzutów.",
+    "basisContract": "Kwoty to wartość wykonanych robót na poziomie ceny ofertowej netto: narzuty są rozłożone na pozycje proporcjonalnie.",
+    "missing": "Pozycje z zapisanymi ilościami, których nie ma już w tym kosztorysie: {{number}}. Nie są wliczane do kwot.",
+    "none": "Nie ma jeszcze żadnego etapu. Utwórz go na ekranie Realizacja.",
+    "noPosts": "Ten kosztorys nie ma jeszcze pozycji."
   },
   "measurements": {
     "count": "Szt.",

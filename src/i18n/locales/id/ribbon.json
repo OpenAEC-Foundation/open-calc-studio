@@ -145,6 +145,8 @@
     "viewDirectieTitle": "Anggaran pemberi tugas — ikhtisar untuk manajemen pemberi tugas",
     "viewAfmetingenstaat": "Pengukuran",
     "viewAfmetingenstaatTitle": "Daftar pengukuran — baris pengukuran setiap item, sebagai lampiran anggaran",
+    "viewStandVanHetWerk": "Progres",
+    "viewStandVanHetWerkTitle": "Laporan progres pekerjaan — per item apa yang diestimasi dan apa yang terlaksana sampai dengan termin yang dipilih",
     "properties": "Properti",
     "propertiesTitle": "Properti laporan: volume aktif/nonaktif, sorotan perubahan",
     "logos": "Logo",

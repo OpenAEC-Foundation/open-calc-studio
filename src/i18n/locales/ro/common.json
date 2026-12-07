@@ -193,7 +193,8 @@
     "desktopRequired": "Previzualizarea PDF necesită aplicația desktop. Pentru tipărire din browser folosiți Fișier > Tipărire.",
     "quantitiesTooltip": "Afișează sau ascunde coloanele de cantitate, unitate de măsură și preț unitar din acest raport",
     "subtotalsOnly": "Doar subtotaluri",
-    "subtotalsOnlyTooltip": "Ascunde prețurile unitare și valorile pe fiecare rând; cantitățile și subtotalurile pe paragraf rămân vizibile"
+    "subtotalsOnlyTooltip": "Ascunde prețurile unitare și valorile pe fiecare rând; cantitățile și subtotalurile pe paragraf rămân vizibile",
+    "progressAtContract": "La nivelul valorii contractului"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

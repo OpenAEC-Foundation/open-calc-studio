@@ -194,7 +194,8 @@
     "desktopRequired": "Náhľad PDF vyžaduje desktopovú aplikáciu. Na tlač z prehliadača použite Súbor > Tlač.",
     "quantitiesTooltip": "Zobraziť alebo skryť stĺpce množstva, mernej jednotky a jednotkovej ceny v tejto zostave",
     "subtotalsOnly": "Iba medzisúčty",
-    "subtotalsOnlyTooltip": "Skryje jednotlivé jednotkové ceny a sumy pri riadkoch; množstvá a medzisúčty za oddiel zostávajú viditeľné"
+    "subtotalsOnlyTooltip": "Skryje jednotlivé jednotkové ceny a sumy pri riadkoch; množstvá a medzisúčty za oddiel zostávajú viditeľné",
+    "progressAtContract": "Na úrovni ceny diela"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

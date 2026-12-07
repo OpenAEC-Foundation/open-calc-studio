@@ -192,7 +192,8 @@
     "desktopRequired": "PDF 预览需要桌面版应用。请使用“文件 > 打印”在浏览器中打印。",
     "quantitiesTooltip": "在本报表中显示或隐藏工程量、单位和单价列",
     "subtotalsOnly": "仅显示小计",
-    "subtotalsOnlyTooltip": "隐藏每行的单价和金额；工程量与各节小计仍然显示"
+    "subtotalsOnlyTooltip": "隐藏每行的单价和金额；工程量与各节小计仍然显示",
+    "progressAtContract": "按合同总价水平"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

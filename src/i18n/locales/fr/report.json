@@ -11,6 +11,7 @@
     "directieTitle": "Estimation du maître d'ouvrage (bâtiment)",
     "offerte": "Devis commercial",
     "afmetingenstaat": "Métré",
+    "standvanhetwerk": "État d'avancement des travaux",
     "report": "Rapport",
     "budget": "Devis",
     "budgetReport": "Rapport du devis"
@@ -57,6 +58,22 @@
     "post": "Ouvrage",
     "component": "Ouvrage",
     "image": "Image"
+  },
+  "progress": {
+    "budgeted": "Estimé",
+    "previous": "Situations précédentes",
+    "thisTerm": "Cette situation",
+    "toDate": "Cumul réalisé",
+    "share": "% d'avancement",
+    "term": "Situation {{number}}",
+    "upTo": "jusqu'au {{date}}",
+    "from": "à partir du {{date}}",
+    "totalDirect": "Total · Coûts directs",
+    "basisDirect": "Les montants sont la valeur des travaux exécutés aux prix de l'estimation, hors majorations.",
+    "basisContract": "Les montants sont la valeur des travaux exécutés au niveau du montant du marché, HT : les majorations sont réparties sur les postes au prorata.",
+    "missing": "{{number}} poste(s) avec des quantités saisies ne figurent plus dans cette estimation et ne sont pas comptés dans les montants.",
+    "none": "Il n'y a pas encore de situation. Créez-en une dans Exécution.",
+    "noPosts": "Cette estimation n'a pas encore de postes."
   },
   "measurements": {
     "count": "Nb",

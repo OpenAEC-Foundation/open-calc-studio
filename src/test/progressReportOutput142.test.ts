@@ -1,0 +1,111 @@
+// Issue #142: the report "Stand van het werk" on its way out. The app works
+// the figures out and sends them along to the PDF (Rust) and the HTML print.
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { useAppStore } from '@/state/appStore';
+import { handleApiExport } from '@/services/mcp/apiExports';
+import { generatePrintHtml } from '@/services/print/printService';
+import { progressReportFor, progressReportTermId } from '@/services/print/progressReportRequest';
+import { makeCostItem } from '@/services/importers/core';
+import type { ProgressReport } from '@/services/execution/progressReport';
+import type { CostItem, ExecutionData } from '@/types/costModel';
+
+const invoke = vi.fn(async (..._args: unknown[]): Promise<unknown> => undefined);
+vi.mock('@tauri-apps/api/core', () => ({ invoke: (...a: unknown[]) => invoke(...a) }));
+vi.mock('@tauri-apps/api/path', () => ({ tempDir: async () => 'C:/tmp', join: async (...p: string[]) => p.join('/') }));
+
+const s = () => useAppStore.getState();
+const initial = useAppStore.getState();
+
+/** Chapter 21 with two posts: 100 m² at 50 and 10 m² at 200, 7000 in direct costs and no markups. */
+function sampleItems(): CostItem[] {
+  return [
+    makeCostItem({ id: 'h1', code: '21', description: 'BETONWERK', rowType: 'chapter', depth: 0, parentId: null }),
+    makeCostItem({ id: 'a', code: '21.10', description: 'Wand <beton>', rowType: 'begrotingspost', depth: 1, parentId: 'h1', unit: 'm²', quantity: 100, materialPrice: 50 }),
+    makeCostItem({ id: 'b', code: '21.20', description: 'Vloer beton', rowType: 'begrotingspost', depth: 1, parentId: 'h1', unit: 'm²', quantity: 10 }),
+    makeCostItem({ id: 'b1', description: 'Beton', rowType: 'regel', depth: 2, parentId: 'b', quantity: 10, normQuantity: 0, normUnitPrice: 200 }),
+  ];
+}
+
+const twoTerms: ExecutionData = {
+  terms: [
+    { id: 't1', number: 1, description: 'ruwbouw', periodStart: '2026-10-01', periodEnd: '2026-10-31', quantities: { a: 40 } },
+    { id: 't2', number: 2, description: '', periodEnd: '2026-11-30', quantities: { a: 25, b: 5 } },
+  ],
+};
+
+const plain = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+
+describe('report "Stand van het werk" on its way out (issue #142)', () => {
+  beforeEach(() => {
+    useAppStore.setState(initial, true);
+    const { settings, setSettings } = useAppStore.getState();
+    setSettings({ ...settings, reportLocale: 'nl' });
+    s().addDocument({ id: 'issue-142', items: sampleItems() });
+    s().setSchedule({ execution: twoTerms });
+    invoke.mockClear();
+  });
+
+  const pdfRequest = async () => {
+    await handleApiExport('export_pdf_request', { reportView: 'standvanhetwerk', outputPath: 'C:/uit/s.pdf' });
+    const call = invoke.mock.calls.find((c) => c[0] === 'generate_pdf_report');
+    return (call![1] as { request: { reportView: string; progressReport: ProgressReport | null; labels: Record<string, string> } }).request;
+  };
+
+  it('follows the latest term until one is chosen, and falls back when the chosen one is gone', () => {
+    expect(progressReportTermId(s().schedule, null)).toBe('t2');
+    expect(progressReportTermId(s().schedule, 't1')).toBe('t1');
+    expect(progressReportTermId(s().schedule, 'deleted')).toBe('t2');
+    expect(progressReportTermId({ execution: undefined }, 't1')).toBeNull();
+  });
+
+  it('sends the figures of the term along in the PDF request, with the texts of the report language', async () => {
+    const request = await pdfRequest();
+    expect(request.reportView).toBe('standvanhetwerk');
+    expect(request.progressReport).toMatchObject({ termNumber: 2, periodEnd: '2026-11-30', level: 'direct' });
+    expect(request.progressReport!.rows.map((row) => row.kind)).toEqual(['chapter', 'post', 'post']);
+    expect(request.progressReport!.totals).toMatchObject({ budgetAmount: 7000, previousAmount: 2000, termAmount: 2250, toDateAmount: 4250 });
+    expect(request.labels['views.standvanhetwerk']).toBe('Stand van het werk');
+    expect(request.labels['progress.previous']).toBe('Vorige termijnen');
+    expect(request.labels['progress.share']).toBe('% gereed');
+  });
+
+  it('the choices of the report screen decide the term and the level', async () => {
+    s().setReportTermId('t1');
+    s().setReportProgressAtContract(true);
+    s().setSchedule({ contract: { contractor: '', contractNumber: '', contractSum: 8400, retentionPercent: 0, advancePayment: 0 } });
+    const request = await pdfRequest();
+    expect(request.progressReport).toMatchObject({ termNumber: 1, termName: 'ruwbouw', level: 'contract', contractTotals: null });
+    expect(request.progressReport!.totals.budgetAmount).toBe(8400);
+    expect(request.progressReport!.totals.toDateAmount).toBeCloseTo(2400);
+  });
+
+  it('other reports get no state of the work, and without a term there is none', async () => {
+    await handleApiExport('export_pdf_request', { reportView: 'hoofdaanneming', outputPath: 'C:/uit/h.pdf' });
+    const call = invoke.mock.calls.find((c) => c[0] === 'generate_pdf_report');
+    expect((call![1] as { request: { progressReport: unknown } }).request.progressReport).toBeNull();
+    s().setSchedule({ execution: undefined });
+    expect(progressReportFor('standvanhetwerk', s().items, s().schedule)).toBeNull();
+    expect((await pdfRequest()).progressReport).toBeNull();
+  });
+
+  it('the HTML print shows the term, the lines and both totals', async () => {
+    const html = await generatePrintHtml(s().schedule, s().items, 'standvanhetwerk');
+    const text = plain(html);
+    expect(text).toContain('Stand van het werk');
+    expect(text).toContain('Termijn 2 · t/m 30 november 2026');
+    for (const head of ['Begroot', 'Vorige termijnen', 'Deze termijn', 'Totaal gereed', '% gereed']) expect(text).toContain(head);
+    // Post a: 5000 budgeted, 2000 before, 1250 now, 3250 in total, 65%.
+    expect(text).toMatch(/21\.10 Wand &lt;beton&gt; 5\.000,00 2\.000,00 1\.250,00 3\.250,00 65%/);
+    expect(text).toMatch(/Totaal · Directe kosten 7\.000,00 2\.000,00 2\.250,00 4\.250,00 60,7%/);
+    expect(text).toMatch(/Aanneemsom excl\. BTW 7\.000,00 2\.000,00 2\.250,00 4\.250,00 60,7%/);
+    expect(text).toContain('zonder opslagen');
+    // The markup rows of the estimate are no part of this document.
+    expect(html).not.toContain('class="subtotal-row"');
+  });
+
+  it('the HTML print without a term says so', async () => {
+    s().setSchedule({ execution: undefined });
+    const text = plain(await generatePrintHtml(s().schedule, s().items, 'standvanhetwerk'));
+    expect(text).toContain('Er is nog geen termijn.');
+  });
+});

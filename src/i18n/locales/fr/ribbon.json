@@ -145,6 +145,8 @@
     "viewDirectieTitle": "Estimation pour le maître d'ouvrage — vue d'ensemble pour sa direction",
     "viewAfmetingenstaat": "Métré",
     "viewAfmetingenstaatTitle": "Métré — les lignes de métré de chaque poste, en annexe du devis",
+    "viewStandVanHetWerk": "Avancement",
+    "viewStandVanHetWerkTitle": "État d'avancement des travaux — par poste, ce qui a été estimé et ce qui est exécuté jusqu'à la situation choisie incluse",
     "properties": "Propriétés",
     "propertiesTitle": "Propriétés du rapport : quantités oui/non, mise en évidence des modifications",
     "logos": "Logos",

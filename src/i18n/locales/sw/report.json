@@ -11,6 +11,7 @@
     "directieTitle": "Makadirio ya mteja (kazi za ujenzi)",
     "offerte": "Nukuu ya bei",
     "afmetingenstaat": "Kitabu cha vipimo",
+    "standvanhetwerk": "Taarifa ya maendeleo ya kazi",
     "report": "Ripoti",
     "budget": "Makadirio",
     "budgetReport": "Ripoti ya makadirio"
@@ -57,6 +58,22 @@
     "post": "Kipengele",
     "component": "Kipengele cha jengo",
     "image": "Picha"
+  },
+  "progress": {
+    "budgeted": "Makadirio",
+    "previous": "Awamu zilizopita",
+    "thisTerm": "Awamu hii",
+    "toDate": "Jumla iliyokamilika",
+    "share": "% ya maendeleo",
+    "term": "Awamu {{number}}",
+    "upTo": "hadi {{date}}",
+    "from": "kuanzia {{date}}",
+    "totalDirect": "Jumla · Gharama za moja kwa moja",
+    "basisDirect": "Kiasi cha fedha ni thamani ya kazi iliyotekelezwa kwa bei za makadirio, bila nyongeza.",
+    "basisContract": "Kiasi cha fedha ni thamani ya kazi iliyotekelezwa katika kiwango cha jumla ya mkataba, bila VAT: nyongeza zimegawanywa kwa vipengele kwa uwiano.",
+    "missing": "Vipengele vyenye kiasi kilichorekodiwa ambavyo havipo tena katika makadirio haya: {{number}}. Havihesabiwi katika kiasi cha fedha.",
+    "none": "Bado hakuna awamu. Unda moja katika Utekelezaji.",
+    "noPosts": "Makadirio haya bado hayana vipengele."
   },
   "measurements": {
     "count": "Idadi",

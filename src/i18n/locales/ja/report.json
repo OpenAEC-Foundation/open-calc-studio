@@ -11,6 +11,7 @@
     "directieTitle": "発注者向け積算（建築工事）",
     "offerte": "見積書",
     "afmetingenstaat": "数量明細書",
+    "standvanhetwerk": "出来高調書",
     "report": "帳票",
     "budget": "積算",
     "budgetReport": "積算帳票"
@@ -57,6 +58,22 @@
     "post": "内訳項目",
     "component": "部位",
     "image": "画像"
+  },
+  "progress": {
+    "budgeted": "見積",
+    "previous": "前回までの出来高",
+    "thisTerm": "今回の出来高",
+    "toDate": "累計出来高",
+    "share": "進捗 %",
+    "term": "出来高 {{number}}",
+    "upTo": "{{date}} まで",
+    "from": "{{date}} から",
+    "totalDirect": "合計 · 直接工事費",
+    "basisDirect": "金額は、見積単価による出来高の金額で、諸経費は含みません。",
+    "basisContract": "金額は、請負金額ベースの出来高の金額（消費税抜き）です。諸経費は各項目に比例配分しています。",
+    "missing": "数量が記録されている {{number}} 件の項目はこの見積に存在しなくなったため、金額に含まれません。",
+    "none": "出来高がまだありません。「施工」で作成してください。",
+    "noPosts": "この見積にはまだ項目がありません。"
   },
   "measurements": {
     "count": "個数",

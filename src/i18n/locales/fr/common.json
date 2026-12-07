@@ -192,7 +192,8 @@
     "desktopRequired": "L'aperçu PDF nécessite l'application de bureau. Utilisez Fichier > Imprimer pour imprimer depuis le navigateur.",
     "quantitiesTooltip": "Afficher ou masquer les colonnes quantité, unité et prix unitaire dans ce rapport",
     "subtotalsOnly": "Sous-totaux uniquement",
-    "subtotalsOnlyTooltip": "Masque les prix unitaires et les montants de chaque ligne ; les quantités et les sous-totaux par paragraphe restent visibles"
+    "subtotalsOnlyTooltip": "Masque les prix unitaires et les montants de chaque ligne ; les quantités et les sous-totaux par paragraphe restent visibles",
+    "progressAtContract": "Au niveau du montant du marché"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

@@ -192,7 +192,8 @@
     "desktopRequired": "PDF-visning kræver skrivebordsprogrammet. Brug Filer > Udskriv for at udskrive fra browseren.",
     "quantitiesTooltip": "Vis eller skjul kolonnerne mængde, enhed og enhedspris i denne rapport",
     "subtotalsOnly": "Kun subtotaler",
-    "subtotalsOnlyTooltip": "Skjul de enkelte enhedspriser og beløb pr. linje; mængder og subtotaler pr. afsnit forbliver synlige"
+    "subtotalsOnlyTooltip": "Skjul de enkelte enhedspriser og beløb pr. linje; mængder og subtotaler pr. afsnit forbliver synlige",
+    "progressAtContract": "På entreprisesummens niveau"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

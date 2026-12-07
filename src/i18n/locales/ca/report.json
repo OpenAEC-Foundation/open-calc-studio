@@ -11,6 +11,7 @@
     "directieTitle": "Pressupost per al client (obres d'edificació)",
     "offerte": "Oferta",
     "afmetingenstaat": "Amidaments",
+    "standvanhetwerk": "Estat d'avanç de l'obra",
     "report": "Informe",
     "budget": "Pressupost",
     "budgetReport": "Informe del pressupost"
@@ -57,6 +58,22 @@
     "post": "Partida",
     "component": "Element",
     "image": "Imatge"
+  },
+  "progress": {
+    "budgeted": "Pressupostat",
+    "previous": "Certificacions anteriors",
+    "thisTerm": "Aquesta certificació",
+    "toDate": "Total executat",
+    "share": "% d'avanç",
+    "term": "Certificació {{number}}",
+    "upTo": "fins al {{date}}",
+    "from": "des del {{date}}",
+    "totalDirect": "Total · Costos directes",
+    "basisDirect": "Els imports són el valor de l'obra executada a preus de pressupost, sense recàrrecs.",
+    "basisContract": "Els imports són el valor de l'obra executada a nivell del pressupost de contracta, sense IVA: els recàrrecs es reparteixen entre les partides a prorrata.",
+    "missing": "Partides amb quantitats registrades que ja no són en aquest pressupost: {{number}}. No compten en els imports.",
+    "none": "Encara no hi ha cap certificació. Creeu-ne una a Execució.",
+    "noPosts": "Aquest pressupost encara no té partides."
   },
   "measurements": {
     "count": "Uts.",

@@ -11,6 +11,7 @@
     "directieTitle": "Anggaran pemberi tugas (pekerjaan bangunan)",
     "offerte": "Penawaran",
     "afmetingenstaat": "Daftar pengukuran",
+    "standvanhetwerk": "Laporan progres pekerjaan",
     "report": "Laporan",
     "budget": "Anggaran",
     "budgetReport": "Laporan anggaran"
@@ -57,6 +58,22 @@
     "post": "Pos",
     "component": "Komponen",
     "image": "Gambar"
+  },
+  "progress": {
+    "budgeted": "Estimasi",
+    "previous": "Termin sebelumnya",
+    "thisTerm": "Termin ini",
+    "toDate": "Total selesai",
+    "share": "% progres",
+    "term": "Termin {{number}}",
+    "upTo": "s.d. {{date}}",
+    "from": "mulai {{date}}",
+    "totalDirect": "Total · Biaya langsung",
+    "basisDirect": "Jumlah adalah nilai pekerjaan yang terlaksana dengan harga estimasi, tanpa biaya tambahan.",
+    "basisContract": "Jumlah adalah nilai pekerjaan yang terlaksana pada tingkat nilai kontrak, tanpa PPN: biaya tambahan dibagi ke item secara proporsional.",
+    "missing": "{{number}} item dengan kuantitas tercatat tidak lagi ada dalam estimasi ini dan tidak dihitung dalam jumlah.",
+    "none": "Belum ada termin. Buat termin di Pelaksanaan.",
+    "noPosts": "Estimasi ini belum memiliki item."
   },
   "measurements": {
     "count": "Jml",

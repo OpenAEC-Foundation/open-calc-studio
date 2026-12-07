@@ -192,7 +192,8 @@
     "desktopRequired": "A PDF-előnézethez az asztali alkalmazás szükséges. Böngészőből a Fájl > Nyomtatás menüponttal nyomtathat.",
     "quantitiesTooltip": "A mennyiség, mértékegység és egységár oszlopok megjelenítése vagy elrejtése ebben a jelentésben",
     "subtotalsOnly": "Csak részösszegek",
-    "subtotalsOnlyTooltip": "Elrejti a soronkénti egységárakat és összegeket; a mennyiségek és a szakaszonkénti részösszegek láthatók maradnak"
+    "subtotalsOnlyTooltip": "Elrejti a soronkénti egységárakat és összegeket; a mennyiségek és a szakaszonkénti részösszegek láthatók maradnak",
+    "progressAtContract": "A vállalási ár szintjén"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

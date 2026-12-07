@@ -192,7 +192,8 @@
     "desktopRequired": "Pratonton PDF memerlukan aplikasi desktop. Gunakan Fail > Cetak untuk mencetak melalui pelayar.",
     "quantitiesTooltip": "Papar atau sembunyikan lajur kuantiti, unit dan harga seunit dalam laporan ini",
     "subtotalsOnly": "Jumlah kecil sahaja",
-    "subtotalsOnlyTooltip": "Sembunyikan harga seunit dan amaun bagi setiap baris; kuantiti dan jumlah kecil bagi setiap seksyen kekal kelihatan"
+    "subtotalsOnlyTooltip": "Sembunyikan harga seunit dan amaun bagi setiap baris; kuantiti dan jumlah kecil bagi setiap seksyen kekal kelihatan",
+    "progressAtContract": "Pada paras jumlah kontrak"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

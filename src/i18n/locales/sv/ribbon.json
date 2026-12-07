@@ -145,6 +145,8 @@
     "viewDirectieTitle": "Beställarkalkyl — översikt för beställarens ledning",
     "viewAfmetingenstaat": "Mängder",
     "viewAfmetingenstaatTitle": "Mängdförteckning — mängdraderna för varje post, som bilaga till kalkylen",
+    "viewStandVanHetWerk": "Lägesrapport",
+    "viewStandVanHetWerkTitle": "Lägesrapport för arbetet — per post vad som är kalkylerat och vad som är utfört till och med den valda delbetalningen",
     "properties": "Egenskaper",
     "propertiesTitle": "Rapportegenskaper: mängder på/av, markering av ändringar",
     "logos": "Logotyper",

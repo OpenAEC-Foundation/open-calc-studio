@@ -192,7 +192,8 @@
     "desktopRequired": "PDF-forhåndsvisning krever skrivebordsprogrammet. Bruk Fil > Skriv ut for utskrift fra nettleseren.",
     "quantitiesTooltip": "Vis eller skjul kolonnene mengde, enhet og enhetspris i denne rapporten",
     "subtotalsOnly": "Bare delsummer",
-    "subtotalsOnlyTooltip": "Skjul de enkelte enhetsprisene og beløpene per linje; mengder og delsummene per avsnitt forblir synlige"
+    "subtotalsOnlyTooltip": "Skjul de enkelte enhetsprisene og beløpene per linje; mengder og delsummene per avsnitt forblir synlige",
+    "progressAtContract": "På kontraktssummens nivå"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

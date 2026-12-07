@@ -11,6 +11,7 @@
     "directieTitle": "Bouwkundige directiebegroting",
     "offerte": "Offerte",
     "afmetingenstaat": "Afmetingenstaat",
+    "standvanhetwerk": "Stand van het werk",
     "report": "Rapport",
     "budget": "Begroting",
     "budgetReport": "Begrotingsrapport"
@@ -57,6 +58,22 @@
     "post": "Post",
     "component": "Onderdeel",
     "image": "Afbeelding"
+  },
+  "progress": {
+    "budgeted": "Begroot",
+    "previous": "Vorige termijnen",
+    "thisTerm": "Deze termijn",
+    "toDate": "Totaal gereed",
+    "share": "% gereed",
+    "term": "Termijn {{number}}",
+    "upTo": "t/m {{date}}",
+    "from": "vanaf {{date}}",
+    "totalDirect": "Totaal · Directe kosten",
+    "basisDirect": "Bedragen zijn de waarde van het uitgevoerde werk tegen begrotingsprijzen, zonder opslagen.",
+    "basisContract": "Bedragen zijn de waarde van het uitgevoerde werk op het niveau van de aanneemsom, excl. btw: de opslagen zijn naar rato over de posten verdeeld.",
+    "missing": "{{number}} post(en) met geboekte hoeveelheden staan niet meer in deze begroting en tellen niet mee in de bedragen.",
+    "none": "Er is nog geen termijn. Maak er een in Uitvoering.",
+    "noPosts": "Deze begroting heeft nog geen posten."
   },
   "measurements": {
     "count": "Aant.",

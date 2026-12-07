@@ -3030,6 +3030,55 @@
                 "enum": [
                   "afmetingenstaat"
                 ]
+              },
+              {
+                "enum": [
+                  "standvanhetwerk"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "setReportTermId": {
+      "group": "Ui",
+      "signature": "(termId: string | null) => void",
+      "parameters": [
+        {
+          "name": "termId",
+          "optional": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "setReportProgressAtContract": {
+      "group": "Ui",
+      "signature": "(atContract: boolean) => void",
+      "parameters": [
+        {
+          "name": "atContract",
+          "optional": false,
+          "schema": {
+            "anyOf": [
+              {
+                "enum": [
+                  false
+                ]
+              },
+              {
+                "enum": [
+                  true
+                ]
               }
             ]
           }

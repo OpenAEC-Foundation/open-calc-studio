@@ -147,6 +147,8 @@
     "viewDirectieTitle": "Rozpočet pre investora — prehľad pre vedenie objednávateľa",
     "viewAfmetingenstaat": "Výkaz výmer",
     "viewAfmetingenstaatTitle": "Výkaz výmer — riadky výmery pri každej položke, ako príloha rozpočtu",
+    "viewStandVanHetWerk": "Stav prác",
+    "viewStandVanHetWerkTitle": "Stav vykonaných prác — pri každej položke, čo je v rozpočte a čo bolo vykonané do zvolenej fakturácie vrátane",
     "properties": "Vlastnosti",
     "propertiesTitle": "Vlastnosti zostavy: množstvá zap./vyp., zvýraznenie zmien",
     "logos": "Logá",

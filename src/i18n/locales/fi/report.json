@@ -11,6 +11,7 @@
     "directieTitle": "Tilaajan kustannusarvio (rakennustyöt)",
     "offerte": "Tarjous",
     "afmetingenstaat": "Määräluettelo",
+    "standvanhetwerk": "Työn valmiustilanne",
     "report": "Raportti",
     "budget": "Kustannusarvio",
     "budgetReport": "Kustannusarvioraportti"
@@ -57,6 +58,22 @@
     "post": "Nimike",
     "component": "Rakennusosa",
     "image": "Kuva"
+  },
+  "progress": {
+    "budgeted": "Arvioitu",
+    "previous": "Aiemmat maksuerät",
+    "thisTerm": "Tämä maksuerä",
+    "toDate": "Valmiina yhteensä",
+    "share": "% valmis",
+    "term": "Maksuerä {{number}}",
+    "upTo": "{{date}} asti",
+    "from": "{{date}} alkaen",
+    "totalDirect": "Yhteensä · Välittömät kustannukset",
+    "basisDirect": "Summat ovat tehdyn työn arvo kustannusarvion hinnoin, ilman lisiä.",
+    "basisContract": "Summat ovat tehdyn työn arvo urakkasumman tasolla, ilman alv:tä: lisät on jaettu nimikkeille samassa suhteessa.",
+    "missing": "Nimikkeitä, joille on kirjattu määriä mutta joita ei enää ole tässä kustannusarviossa: {{number}}. Ne eivät ole mukana summissa.",
+    "none": "Maksueriä ei vielä ole. Luo sellainen kohdassa Toteutus.",
+    "noPosts": "Tässä kustannusarviossa ei ole vielä nimikkeitä."
   },
   "measurements": {
     "count": "Kpl",

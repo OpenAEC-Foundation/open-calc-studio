@@ -383,6 +383,8 @@ export const ExecutionView: React.FC = () => {
   const term = execution.terms.find(candidate => candidate.id === pickedId) ?? latest;
   const termId = term?.id ?? null;
   const termNumber = term ? numbers[execution.terms.indexOf(term)] : 0;
+  // The report "Stand van het werk" opens on the term picked here; without a pick it follows the latest.
+  useEffect(() => { useAppStore.getState().setReportTermId(pickedId); }, [pickedId]);
   // The first term has nothing before it, so its table leaves that column out.
   const showPrevious = !!term && execution.terms.indexOf(term) > 0;
 

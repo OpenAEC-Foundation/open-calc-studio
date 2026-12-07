@@ -192,7 +192,8 @@
     "desktopRequired": "La previsualització en PDF requereix l'aplicació d'escriptori. Feu servir Fitxer > Imprimeix per imprimir des del navegador.",
     "quantitiesTooltip": "Mostra o amaga les columnes d'amidament, unitat i preu unitari en aquest informe",
     "subtotalsOnly": "Només subtotals",
-    "subtotalsOnlyTooltip": "Amaga els preus unitaris i els imports de cada línia; els amidaments i els subtotals per apartat continuen visibles"
+    "subtotalsOnlyTooltip": "Amaga els preus unitaris i els imports de cada línia; els amidaments i els subtotals per apartat continuen visibles",
+    "progressAtContract": "A nivell de pressupost de contracta"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

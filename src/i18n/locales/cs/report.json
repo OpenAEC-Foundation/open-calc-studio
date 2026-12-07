@@ -11,6 +11,7 @@
     "directieTitle": "Rozpočet pro investora (stavební práce)",
     "offerte": "Nabídka",
     "afmetingenstaat": "Výkaz výměr",
+    "standvanhetwerk": "Stav provedených prací",
     "report": "Sestava",
     "budget": "Rozpočet",
     "budgetReport": "Sestava rozpočtu"
@@ -57,6 +58,22 @@
     "post": "Položka",
     "component": "Konstrukce",
     "image": "Obrázek"
+  },
+  "progress": {
+    "budgeted": "Rozpočet",
+    "previous": "Předchozí fakturace",
+    "thisTerm": "Tato fakturace",
+    "toDate": "Celkem hotovo",
+    "share": "% hotovo",
+    "term": "Fakturace {{number}}",
+    "upTo": "do {{date}}",
+    "from": "od {{date}}",
+    "totalDirect": "Celkem · Přímé náklady",
+    "basisDirect": "Částky jsou hodnota provedených prací v cenách rozpočtu, bez přirážek.",
+    "basisContract": "Částky jsou hodnota provedených prací na úrovni ceny díla, bez DPH: přirážky jsou poměrně rozděleny na položky.",
+    "missing": "Položky se zadaným množstvím, které už v tomto rozpočtu nejsou: {{number}}. Do částek se nezapočítávají.",
+    "none": "Zatím není žádná fakturace. Vytvořte ji v části Realizace.",
+    "noPosts": "Tento rozpočet zatím nemá žádné položky."
   },
   "measurements": {
     "count": "Poč.",

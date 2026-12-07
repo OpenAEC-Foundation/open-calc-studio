@@ -11,6 +11,7 @@
     "directieTitle": "Dự toán cho chủ đầu tư (phần xây dựng)",
     "offerte": "Báo giá",
     "afmetingenstaat": "Bảng đo bóc khối lượng",
+    "standvanhetwerk": "Báo cáo tiến độ công việc",
     "report": "Báo cáo",
     "budget": "Dự toán",
     "budgetReport": "Báo cáo dự toán"
@@ -57,6 +58,22 @@
     "post": "Công tác",
     "component": "Cấu kiện",
     "image": "Hình ảnh"
+  },
+  "progress": {
+    "budgeted": "Dự toán",
+    "previous": "Các đợt trước",
+    "thisTerm": "Đợt này",
+    "toDate": "Lũy kế hoàn thành",
+    "share": "% hoàn thành",
+    "term": "Đợt {{number}}",
+    "upTo": "đến hết {{date}}",
+    "from": "từ {{date}}",
+    "totalDirect": "Tổng · Chi phí trực tiếp",
+    "basisDirect": "Số tiền là giá trị công việc đã thực hiện theo đơn giá dự toán, chưa gồm chi phí cộng thêm.",
+    "basisContract": "Số tiền là giá trị công việc đã thực hiện ở mức giá nhận thầu, chưa thuế GTGT: chi phí cộng thêm được phân bổ theo tỷ lệ cho các hạng mục.",
+    "missing": "{{number}} hạng mục có khối lượng đã ghi không còn trong dự toán này và không được tính vào số tiền.",
+    "none": "Chưa có đợt nào. Hãy tạo một đợt trong Thi công.",
+    "noPosts": "Dự toán này chưa có hạng mục nào."
   },
   "measurements": {
     "count": "SL",

@@ -11,6 +11,7 @@
     "directieTitle": "İşveren keşfi (yapı işleri)",
     "offerte": "Teklif",
     "afmetingenstaat": "Metraj cetveli",
+    "standvanhetwerk": "İşin ilerleme durumu",
     "report": "Rapor",
     "budget": "Keşif",
     "budgetReport": "Keşif raporu"
@@ -57,6 +58,22 @@
     "post": "Poz",
     "component": "Yapı elemanı",
     "image": "Görsel"
+  },
+  "progress": {
+    "budgeted": "Keşif",
+    "previous": "Önceki hakedişler",
+    "thisTerm": "Bu hakediş",
+    "toDate": "Toplam tamamlanan",
+    "share": "Tamamlanan %",
+    "term": "Hakediş {{number}}",
+    "upTo": "{{date}} tarihine kadar",
+    "from": "{{date}} tarihinden itibaren",
+    "totalDirect": "Toplam · Doğrudan giderler",
+    "basisDirect": "Tutarlar, yapılan işin keşif fiyatlarıyla değeridir; yüzdeli giderler dahil değildir.",
+    "basisContract": "Tutarlar, yapılan işin sözleşme bedeli düzeyindeki değeridir (KDV hariç): yüzdeli giderler kalemlere oransal olarak dağıtılmıştır.",
+    "missing": "Miktar girilmiş {{number}} kalem artık bu keşifte yok ve tutarlara dahil edilmiyor.",
+    "none": "Henüz hakediş yok. Uygulama ekranında bir hakediş oluşturun.",
+    "noPosts": "Bu keşifte henüz kalem yok."
   },
   "measurements": {
     "count": "Adet",

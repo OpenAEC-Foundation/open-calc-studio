@@ -28,7 +28,7 @@ export type ThemeName = 'default' | 'light' | 'dark' | 'blue' | 'amber-navy' | '
 export type DialogType = 'settings' | 'about' | 'company' | 'wizard' | 'priceUpdates' | 'revisions' | null;
 export type ContentTab = 'wizard' | 'grid' | 'review' | 'promptBudget' | 'urenstaart' | 'rapport' | 'uitvoering' | 'ifc' | 'offerte' | 'spreadsheet' | 'viewer3d' | 'pdf';
 export type ReportMode = 'client' | 'internal';
-export type ReportView = 'werkbeschrijving' | 'hoofdaanneming' | 'onderaanneming' | 'inschrijfstaat' | 'nacalculatie' | 'bouw1' | 'ibis' | 'directie' | 'offerte' | 'afmetingenstaat';
+export type ReportView = 'werkbeschrijving' | 'hoofdaanneming' | 'onderaanneming' | 'inschrijfstaat' | 'nacalculatie' | 'bouw1' | 'ibis' | 'directie' | 'offerte' | 'afmetingenstaat' | 'standvanhetwerk';
 export type PageOrientation = 'portrait' | 'landscape';
 export type PageSize = 'A4' | 'A3';
 export type GridView = 'st' | 'wpcalc' | 'inschrijfstaat' | 'simple';
@@ -47,6 +47,10 @@ export interface UiSlice {
   activeContentTab: ContentTab;
   reportMode: ReportMode;
   reportView: ReportView;
+  /** Term of the report "Stand van het werk"; null follows the latest term. */
+  reportTermId: string | null;
+  /** Amounts of that report at the level of the contract sum instead of in direct costs. */
+  reportProgressAtContract: boolean;
   showSchedulePanel: boolean;
   showPropertiesPanel: boolean;
   showChatPanel: boolean;
@@ -72,6 +76,8 @@ export interface UiSlice {
   setActiveContentTab: (tab: ContentTab) => void;
   setReportMode: (mode: ReportMode) => void;
   setReportView: (view: ReportView) => void;
+  setReportTermId: (termId: string | null) => void;
+  setReportProgressAtContract: (atContract: boolean) => void;
   toggleSchedulePanel: () => void;
   togglePropertiesPanel: () => void;
   toggleChatPanel: () => void;
@@ -106,8 +112,12 @@ export const createUiSlice: StateCreator<UiSlice> = (set, get) => ({
   activeContentTab: 'grid',
   reportMode: 'client',
   reportView: 'bouw1',
+  reportTermId: null,
+  reportProgressAtContract: false,
   setReportMode: (reportMode) => set({ reportMode }),
   setReportView: (reportView) => set({ reportView }),
+  setReportTermId: (reportTermId) => set({ reportTermId }),
+  setReportProgressAtContract: (reportProgressAtContract) => set({ reportProgressAtContract }),
   // Structuurpaneel standaard dicht — zelden nodig; aan te zetten via Panelen
   showSchedulePanel: false,
   showPropertiesPanel: initialPropertiesPanel(),

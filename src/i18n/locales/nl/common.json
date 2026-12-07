@@ -226,7 +226,8 @@
     "desktopRequired": "PDF-voorbeeld vereist de desktop applicatie. Gebruik Bestand > Afdrukken voor afdrukken in de browser.",
     "quantitiesTooltip": "Hoeveelheid-, eenheid- en eenheidsprijskolommen tonen of verbergen in dit rapport",
     "subtotalsOnly": "Alleen subtotalen",
-    "subtotalsOnlyTooltip": "Verberg de individuele eh.prijzen en bedragen per regel; hoeveelheden en de subtotalen per paragraaf blijven zichtbaar"
+    "subtotalsOnlyTooltip": "Verberg de individuele eh.prijzen en bedragen per regel; hoeveelheden en de subtotalen per paragraaf blijven zichtbaar",
+    "progressAtContract": "Op niveau aanneemsom"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

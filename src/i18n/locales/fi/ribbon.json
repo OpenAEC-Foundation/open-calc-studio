@@ -145,6 +145,8 @@
     "viewDirectieTitle": "Tilaajan kustannusarvio — yhteenveto tilaajan johdolle",
     "viewAfmetingenstaat": "Määrät",
     "viewAfmetingenstaatTitle": "Määräluettelo — kunkin nimikkeen mittarivit kustannusarvion liitteenä",
+    "viewStandVanHetWerk": "Valmiustilanne",
+    "viewStandVanHetWerkTitle": "Työn valmiustilanne — nimikkeittäin, mitä on arvioitu ja mitä on tehty valitun maksuerän loppuun mennessä",
     "properties": "Ominaisuudet",
     "propertiesTitle": "Raportin ominaisuudet: määrät päälle/pois, muutoskorostukset",
     "logos": "Logot",

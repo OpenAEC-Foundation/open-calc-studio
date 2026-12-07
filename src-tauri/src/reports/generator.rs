@@ -36,6 +36,7 @@ fn view_title(request: &ReportRequest) -> &str {
         "inschrijfstaat" => request.lbl("views.inschrijfstaat", "Inschrijfstaat"),
         "nacalculatie" => request.lbl("views.nacalculatie", "Nacalculatie"),
         "afmetingenstaat" => request.lbl("views.afmetingenstaat", "Afmetingenstaat"),
+        "standvanhetwerk" => request.lbl("views.standvanhetwerk", "Stand van het werk"),
         // bouw1/ibis lopen via de Typst-sjablonen (zie generate_bytes) en
         // komen hier in de praktijk niet langs.
         "bouw1" => request.lbl("views.bouw1", "Bouw 1 begroting"),
@@ -642,6 +643,26 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
     if request.report_view == "afmetingenstaat" {
         super::measurements::push_flowables(request, &mut flowables, content_width_mm, TableStyleConfig {
             header_background: Some(Color::rgb(254, 243, 199)),
+            header_text_color: Color::rgb(54, 54, 62),
+            grid_color: Color::rgb(231, 229, 228),
+            grid_width: Pt(0.0),
+            row_backgrounds: vec![None],
+            cell_padding: Padding::new(Pt(1.5), Pt(3.0), Pt(1.5), Pt(3.0)),
+            font_name: "LiberationSans".to_string(),
+            header_font_name: "LiberationSans-Bold".to_string(),
+            font_size: Pt(7.5),
+            header_font_size: Pt(7.0),
+            header_rule: true,
+        });
+        return doc.build_to_bytes(flowables).map_err(|e| e.to_string());
+    }
+
+    // Stand van het werk (#142): eigen tabel met de voortgang per post, in de
+    // rustige opmaak van een document voor de opdrachtgever; de staart van de
+    // begroting hoort er niet onder.
+    if request.report_view == "standvanhetwerk" {
+        super::progress::push_flowables(request, &mut flowables, content_width_mm, TableStyleConfig {
+            header_background: Some(Color::rgb(244, 244, 245)),
             header_text_color: Color::rgb(54, 54, 62),
             grid_color: Color::rgb(231, 229, 228),
             grid_width: Pt(0.0),

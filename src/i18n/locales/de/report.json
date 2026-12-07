@@ -11,6 +11,7 @@
     "directieTitle": "Bauherrenkalkulation (Hochbau)",
     "offerte": "Angebot",
     "afmetingenstaat": "Aufmaß",
+    "standvanhetwerk": "Leistungsstand",
     "report": "Bericht",
     "budget": "Kalkulation",
     "budgetReport": "Kalkulationsbericht"
@@ -57,6 +58,22 @@
     "post": "Position",
     "component": "Bauteil",
     "image": "Bild"
+  },
+  "progress": {
+    "budgeted": "Kalkuliert",
+    "previous": "Frühere Abschläge",
+    "thisTerm": "Dieser Abschlag",
+    "toDate": "Insgesamt fertig",
+    "share": "% fertig",
+    "term": "Abschlag {{number}}",
+    "upTo": "bis {{date}}",
+    "from": "ab {{date}}",
+    "totalDirect": "Gesamt · Einzelkosten",
+    "basisDirect": "Die Beträge sind der Wert der ausgeführten Leistung zu Kalkulationspreisen, ohne Zuschläge.",
+    "basisContract": "Die Beträge sind der Wert der ausgeführten Leistung auf dem Niveau der Angebotssumme, exkl. MwSt.: Die Zuschläge sind anteilig auf die Positionen verteilt.",
+    "missing": "{{number}} Position(en) mit gebuchten Mengen sind nicht mehr in dieser Kalkulation und zählen nicht in den Beträgen mit.",
+    "none": "Es gibt noch keinen Abschlag. Legen Sie einen unter Ausführung an.",
+    "noPosts": "Diese Kalkulation hat noch keine Positionen."
   },
   "measurements": {
     "count": "Anz.",
