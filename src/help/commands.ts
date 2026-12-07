@@ -1,3 +1,4 @@
+import { getHostRoot, isEmbedded } from '@/lib/hostRoot';
 import i18next from 'i18next';
 import { uiText } from '@/i18n/uiText';
 import {
@@ -88,7 +89,8 @@ function clearSpotlight(): void {
 function revealInScrollAreas(element: HTMLElement): void {
   const margin = 28; // keeps it clear of the ribbon's scroll arrows
   const smooth = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  for (let area = element.parentElement; area && area !== document.body; area = area.parentElement) {
+  const boundary = isEmbedded() ? getHostRoot().parentElement : document.body;
+  for (let area = element.parentElement; area && area !== boundary; area = area.parentElement) {
     const style = getComputedStyle(area);
     const scrollsX = /(auto|scroll)/.test(style.overflowX) && area.scrollWidth > area.clientWidth;
     const scrollsY = /(auto|scroll)/.test(style.overflowY) && area.scrollHeight > area.clientHeight;
@@ -119,7 +121,7 @@ const nextFrame = (callback: () => void) =>
 
 function findElement(id: string): HTMLElement | null {
   const escaped = typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(id) : id;
-  return document.querySelector<HTMLElement>(`[data-help-id="${escaped}"]`);
+  return getHostRoot().querySelector<HTMLElement>(`[data-help-id="${escaped}"]`);
 }
 
 /**

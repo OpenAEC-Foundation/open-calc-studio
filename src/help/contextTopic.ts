@@ -1,3 +1,4 @@
+import { getHostRoot, getPortalTarget, isEmbedded } from '@/lib/hostRoot';
 import { useAppStore } from '@/state/appStore';
 import type { ContentTab } from '@/state/slices/uiSlice';
 
@@ -24,7 +25,7 @@ export function contextTopicId(target: Element | null): string | undefined {
   const dialog = topmostOpenDialog();
   if (dialog) return topicAround(dialog, dialog)?.topic;
 
-  const backstage = document.querySelector('.backstage-overlay');
+  const backstage = helpRoots().map(root => root.querySelector('.backstage-overlay')).find(Boolean);
   if (backstage) return backstageTopic(backstage);
 
   const state = useAppStore.getState();
@@ -87,7 +88,7 @@ function isTextEntry(el: Element): boolean {
  * do not count: the user works next to them, not in them.
  */
 export function topmostOpenDialog(): Element | undefined {
-  const open = [...document.querySelectorAll(DIALOG)].filter(el =>
+  const open = helpRoots().flatMap(root => [...root.querySelectorAll(DIALOG)]).filter(el =>
     el.getAttribute('aria-modal') !== 'false' && !el.closest('[aria-hidden="true"], [inert], [hidden]'));
   return open[open.length - 1];
 }
@@ -95,4 +96,9 @@ export function topmostOpenDialog(): Element | undefined {
 /** The File menu: the topic of the panel that is open, or undefined for the bare menu. */
 function backstageTopic(backstage: Element): string | undefined {
   return backstage.querySelector('.backstage-content [data-help-topic]')?.getAttribute('data-help-topic') || undefined;
+}
+
+/** Embedded help must ignore dialogs and controls of its surrounding website. */
+function helpRoots(): (Document | HTMLElement)[] {
+  return isEmbedded() ? [getHostRoot(), getPortalTarget()] : [document];
 }
