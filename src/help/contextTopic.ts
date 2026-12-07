@@ -44,8 +44,7 @@ export const VIEW_TOPICS: Record<ContentTab, string | undefined> = {
   wizard: 'calculation-wizard',
   urenstaart: 'hours-and-markups',
   rapport: 'reports',
-  // The execution view has no help topic yet.
-  uitvoering: undefined,
+  uitvoering: 'execution',
   // The IFC view shows the IFC file the estimate exports to.
   ifc: 'export',
   // The quotation view is hidden and has no help topic yet.

@@ -622,7 +622,7 @@ export const ExecutionView: React.FC = () => {
       </div>
 
       {mode === 'entry' && editing && (
-        <div className="exec-popover" style={{ top: panelPlace.top, insetInlineStart: panelPlace.start }} role="dialog"
+        <div className="exec-popover" style={{ top: panelPlace.top, insetInlineStart: panelPlace.start }} role="dialog" data-help-topic="execution"
           aria-label={`${t('execution.term', { number: termNumber })} · ${detailsLabel}`}
           onKeyDown={(e) => {
             if (e.key !== 'Escape') return;

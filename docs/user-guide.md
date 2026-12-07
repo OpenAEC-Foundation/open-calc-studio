@@ -26,6 +26,8 @@ To install the app, pick the installer for your computer under [Downloads](../RE
   - [Variants](#variants)
   - [From planning to an estimate](#from-planning-to-an-estimate)
   - [Spreadsheets and Excel links](#spreadsheets-and-excel-links)
+  - [Execution: record the work per term](#execution-record-the-work-per-term)
+  - [Reading the figures in Execution](#reading-the-figures-in-execution)
 - Files and exchange
   - [Save, open and recover](#save-open-and-recover)
   - [Importing files](#importing-files)
@@ -514,6 +516,91 @@ The value of the cell becomes the quantity. A cell with an Excel error, or a for
 When the Excel file changes, click **Update Excel** on the **Budget** tab to read all linked cells again. This button appears once the estimate has an Excel link, and reading the files again works in the desktop app.
 
 > Measurement lines and a linked quantity do not go together: linking a quantity removes the measurement lines of that item, after asking first.
+
+## Execution: record the work per term
+
+Use this page once the work has started and you want to record, per period, how far each item is. You fill in a percentage, a quantity or an amount per item, and the app shows what the work done is worth. The estimate itself does not change.
+
+### Open the view and start a term
+
+A term is a period, usually a month, over which you record the state of the work.
+
+1. Click **Execution** in the navigation on the left.
+2. Click **New term**. A small panel opens under its tab.
+3. Type a name in **Term name** if you want one.
+4. Check **Period from** and **Period to**.
+5. Click **Close**.
+
+The app proposes the period: up to today, starting the day after the previous term ended. In the first term **Period from** is empty. If the previous term ran up to today or later, **Period to** is empty.
+
+Each term is a tab above the table. Click the tab of the term you are in to change its name or period again. **Delete term** in the same panel removes the term and its quantities, after a confirmation; `Ctrl+Z` brings it back.
+
+### Fill in the work done
+
+Every item has three fields. Fill in the one you know; the other two follow.
+
+| Field | What you type |
+| --- | --- |
+| **%** under **Total complete** | How far the item is in total, up to and including this term |
+| **Qty** under **Total complete** | The quantity done in total, up to and including this term |
+| **Amount** under **This term** | What this term alone adds, in money |
+
+- `Enter` or the down arrow stores the value and moves to the item below; the up arrow stores it and moves up. Clicking elsewhere stores it too. `Esc` puts back what was there, as long as you are still in the field.
+- Make a field empty to record nothing for this term; the item stays where the earlier terms left it. A `0` in **%** or **Qty** is different: this term then takes off what earlier terms recorded.
+- Text the app cannot read stays in the field, marked, and nothing is stored.
+- The **%** field is switched off for an item with nothing estimated, and **Amount** for an item without a price.
+- `Ctrl+Z` undoes the last change.
+
+#### A whole chapter at once
+
+Type a percentage in the **%** field of a chapter to set all items below it to that percentage. An item that was already further in an earlier term stays as it is.
+
+### Show only some items
+
+The list in the top left corner of the table chooses which items you see: **All items**, **Not started**, **In progress**, **Complete**, **Over the estimate** or **With work this term**. The number behind each choice counts its items. The arrow next to **Description** folds all chapters in or out.
+
+### Change an earlier term
+
+Click the tab of an earlier term to correct it. A line above the table reminds you that a change there shifts the totals of later terms. **Go to latest term** takes you back.
+
+What the columns and totals mean is explained in [Reading the figures in Execution](#reading-the-figures-in-execution).
+
+## Reading the figures in Execution
+
+This page explains what the columns and totals in **Execution** mean, and how the amounts relate to the contract sum. Filling in a term is explained in [Execution: record the work per term](#execution-record-the-work-per-term).
+
+### The columns
+
+| Group | What it shows |
+| --- | --- |
+| **Estimated** | Quantity, unit, unit price and amount from the estimate |
+| **Previous terms** | How far the item was before this term, as a percentage |
+| **Total complete** | The state up to and including this term: percentage, quantity and amount |
+| **This term** | The amount this term alone adds |
+| **Still to do** | The estimated amount minus what is complete |
+
+The first term has no terms before it, so **Previous terms** is left out there. A chapter shows no quantities, because quantities of different items do not add up.
+
+When more is done than was estimated, **Still to do** drops below zero and is shown in a warning colour. The choice **Over the estimate** in the list above the table shows only those items.
+
+### What the amounts are
+
+The amount of an item is the value of the work done at the prices of the estimate, without markups. It is not what was spent: the app does not know your invoices or hours.
+
+### The two total rows
+
+- **Total · Direct costs** adds up the items: the value of the work at estimate prices.
+- **Contract sum excl. VAT** shows the same progress at the level the client pays at, so with the markups. The app converts the direct costs in proportion to the contract sum.
+
+As long as you have not entered a contract sum, the view uses the total of the estimate excluding VAT, with markups and rounding: the amount **Estimate · excl. VAT** at the top of the screen. To enter the agreed sum, go to **Budget › Project details**, open the **Contract** card and fill in **Contract sum excl. VAT (€)**; the sign is that of your currency. Make the field empty to follow the estimate again.
+
+### All terms next to each other
+
+Click **All terms**, the first tab, to see every term in one table: the estimated amount, the amount of each term, **Total complete**, the percentage and **Still to do**. This table is for reading only. Click a term in the heading to open it.
+
+### Items that left the estimate
+
+When an item with recorded quantities is deleted from the estimate, or is not part of the chosen variant, a line above the table says how many such items there are. They no longer count in the amounts.
 
 ## Save, open and recover
 
