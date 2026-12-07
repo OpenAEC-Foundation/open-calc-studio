@@ -38,8 +38,7 @@ describe('staartpercentage met procentteken (vervolg knownbug 18)', () => {
 
   const pct = () => useAppStore.getState().items.find((i) => i.id === winstId)!.staartPercentage;
   // Het enige percentageveld in de staarttabel (de urentabel heeft andere velden).
-  const field = () => [...node.querySelectorAll<HTMLInputElement>('input[type="text"]')]
-    .find((i) => i.style.width === '50px')!;
+  const field = () => node.querySelector<HTMLInputElement>('input.hm-input-pct')!;
   const commit = async (text: string) => {
     const input = field();
     input.value = text;
