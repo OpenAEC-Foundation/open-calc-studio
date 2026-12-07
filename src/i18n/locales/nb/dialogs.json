@@ -111,6 +111,7 @@
       "noPrices": "Denne filen inneholder ingen priser — bare tekster og mengder (f.eks. et Ausschreibungs-LV). Totalen forblir derfor 0,00.",
       "luecken_one": "{{count}} posisjon inneholder felt som skal fylles ut (Ausschreiber-/Bieterlücken); de vises som ____ i notatene.",
       "luecken_other": "{{count}} posisjoner inneholder felt som skal fylles ut (Ausschreiber-/Bieterlücken); de vises som ____ i notatene."
-    }
+    },
+    "plannerTitle": "Lest inn fra Open Planner Studio"
   }
 }

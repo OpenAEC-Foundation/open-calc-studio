@@ -1040,6 +1040,30 @@
         "rsuXml": "RSU je pročitan RSX/RAW XML čitačem.",
         "rsuLegacy": "Čini se da je ovo stariji RSU format koji nije XML (RAW 2005 ili stariji); njegov format zapisa nije javno specificiran.",
         "rsuExample": "Dostavite ogledni RSU u verification-files za točnu podršku ili najprije pretvorite datoteku u RSX XML."
+      },
+      "plannerIfcImporter": {
+        "noteScheduled": "Planirano: od {{start}} do {{finish}}. Radni dani: {{days}}.",
+        "noteDuration": "Radni dani: {{days}}.",
+        "milestoneOn": "Prekretnica: {{name}} ({{date}})",
+        "milestone": "Prekretnica: {{name}}",
+        "noteMaterial": "Količina = {{units}} (po danu) × {{days}} (radnih dana).",
+        "noteHours": "Sati = {{units}} (po danu) × {{days}} (radnih dana) × {{hoursPerDay}} (sati po danu).",
+        "noTasks": "U ovom terminskom planu nisu pronađeni zadaci.",
+        "summary": "Terminski plan je učitan. Zadaci: {{tasks}}. Poglavlja: {{chapters}}, stavke: {{posts}}, redci za dodijeljene resurse: {{lines}}. Količine radova i cijene materijala nisu u terminskom planu; unesite ih sami.",
+        "notCarriedOver": "Nije preneseno: veze između zadataka, kalendari, ograničenja, osnovni planovi i napredak. Trajanje i datumi nalaze se u napomeni svakog retka.",
+        "linesWithoutRate": "Redci bez tarife u terminskom planu: {{count}}. Njihov iznos je 0 dok ne unesete cijenu.",
+        "materialWithRate": "Redci materijala s tarifom u terminskom planu: {{count}}. Program za planiranje tu tarifu računa po satu, pa je jedinična cijena ovdje tarifa × sati po danu. Provjerite te cijene.",
+        "hasProgress": "Ovaj terminski plan sadrži napredak. Sati ovdje su planirani sati cijelog zadatka, a ne preostali rad.",
+        "assignmentsSkipped": "Preskočene dodjele: {{count}}. Nalaze se na sažetom zadatku ili na zadatku bez trajanja.",
+        "unreadableDurations": "Zadaci čije trajanje nije moguće pročitati: {{count}}. Nemaju sati.",
+        "defaultHoursPerDay": "Terminski plan ne navodi koliko sati ima radni dan; pretpostavljeno je {{hours}} sati po danu.",
+        "defaultName": "Terminski plan",
+        "noPlanningOrEstimate": "Ova IFC datoteka ne sadrži ni terminski plan ni troškovnik. Model zgrade otvara se u 3D prikazu."
+      },
+      "plannerCsvImporter": {
+        "summary": "Terminski plan učitan je iz CSV-a. Zadaci: {{tasks}}. Poglavlja: {{chapters}}, stavke: {{posts}}. CSV iz programa za planiranje nema resurse, sate ni tarife; za njih otvorite samu datoteku terminskog plana (.ifc).",
+        "noTasks": "U ovom CSV-u nisu pronađeni zadaci.",
+        "unreadableDurations": "Zadaci čije trajanje nije moguće pročitati: {{count}}."
       }
     },
     "extensions": {

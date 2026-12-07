@@ -111,6 +111,7 @@
       "noPrices": "ไฟล์นี้ไม่มีราคา — มีเพียงข้อความและปริมาณ (เช่น Ausschreibungs-LV) ยอดรวมจึงยังคงเป็น 0.00",
       "luecken_one": "รายการ {{count}} รายการมีช่องว่างให้กรอก (Ausschreiber-/Bieterlücken); แสดงเป็น ____ ในหมายเหตุ",
       "luecken_other": "รายการ {{count}} รายการมีช่องว่างให้กรอก (Ausschreiber-/Bieterlücken); แสดงเป็น ____ ในหมายเหตุ"
-    }
+    },
+    "plannerTitle": "นำเข้าจาก Open Planner Studio"
   }
 }

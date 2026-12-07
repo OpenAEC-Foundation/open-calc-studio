@@ -53,7 +53,7 @@
     "fromFile": "Από αρχείο (.ifcx)",
     "fromFileDesc": "Ανοίξτε έναν προϋπολογισμό που έχει αποθηκευτεί προηγουμένως.",
     "fromTemplate": "Από αρχείο IFC",
-    "fromTemplateDesc": "Εισαγωγή προϋπολογισμού από αρχείο IFC με IfcCostSchedule.",
+    "fromTemplateDesc": "Εισαγωγή προϋπολογισμού από αρχείο IFC με IfcCostSchedule, ή χρονοδιαγράμματος από το Open Planner Studio.",
     "cufDesc": "Αρχείο υπολογισμού CUF 4.003 (.cuf/.xml)",
     "excelCsvDesc": "Ελεύθερη διάταξη στηλών — αντιστοιχίστε μόνοι σας τις στήλες (.xlsx/.csv)",
     "stabuTitle": "Προδιαγραφή STABU",

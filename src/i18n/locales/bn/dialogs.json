@@ -111,6 +111,7 @@
       "noPrices": "এই ফাইলে কোনো দাম নেই — শুধু পাঠ ও পরিমাণ (যেমন একটি Ausschreibungs-LV)। তাই মোট 0.00 থাকে।",
       "luecken_one": "{{count}}টি আইটেমে পূরণ করার ফাঁকা ঘর আছে (Ausschreiber-/Bieterlücken); নোটে সেগুলি ____ হিসেবে দেখা যায়।",
       "luecken_other": "{{count}}টি আইটেমে পূরণ করার ফাঁকা ঘর আছে (Ausschreiber-/Bieterlücken); নোটে সেগুলি ____ হিসেবে দেখা যায়।"
-    }
+    },
+    "plannerTitle": "Open Planner Studio থেকে আমদানি করা হয়েছে"
   }
 }

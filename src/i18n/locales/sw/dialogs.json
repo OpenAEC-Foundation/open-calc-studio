@@ -111,6 +111,7 @@
       "noPrices": "Faili hii haina bei — ina maandishi na viasi tu (k.m. Ausschreibungs-LV). Kwa hivyo jumla inabaki 0.00.",
       "luecken_one": "Kipengele {{count}} kina nafasi za kujaza (Ausschreiber-/Bieterlücken); zinaonekana kama ____ kwenye maelezo.",
       "luecken_other": "Vipengele {{count}} vina nafasi za kujaza (Ausschreiber-/Bieterlücken); zinaonekana kama ____ kwenye maelezo."
-    }
+    },
+    "plannerTitle": "Imesomwa kutoka Open Planner Studio"
   }
 }

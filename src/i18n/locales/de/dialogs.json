@@ -111,6 +111,7 @@
       "noPrices": "Diese Datei enthält keine Preise — nur Texte und Mengen (z. B. ein Ausschreibungs-LV). Die Summe bleibt daher 0,00.",
       "luecken_one": "{{count}} Position enthält auszufüllende Lücken (Ausschreiber-/Bieterlücken); sie erscheinen als ____ in den Notizen.",
       "luecken_other": "{{count}} Positionen enthalten auszufüllende Lücken (Ausschreiber-/Bieterlücken); sie erscheinen als ____ in den Notizen."
-    }
+    },
+    "plannerTitle": "Aus Open Planner Studio eingelesen"
   }
 }

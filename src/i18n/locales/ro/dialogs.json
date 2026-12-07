@@ -118,6 +118,7 @@
       "luecken_one": "{{count}} poziție conține spații de completat (Ausschreiber-/Bieterlücken); apar ca ____ în note.",
       "luecken_other": "{{count}} de poziții conțin spații de completat (Ausschreiber-/Bieterlücken); apar ca ____ în note.",
       "luecken_few": "{{count}} poziții conțin spații de completat (Ausschreiber-/Bieterlücken); apar ca ____ în note."
-    }
+    },
+    "plannerTitle": "Importat din Open Planner Studio"
   }
 }

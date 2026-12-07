@@ -111,6 +111,7 @@
       "noPrices": "ໄຟລ໌ນີ້ບໍ່ມີຂໍ້ມູນລາຄາ — ມີພຽງແຕ່ຂໍ້ຄວາມ ແລະ ຈຳນວນ (ເຊັ່ນ: Ausschreibungs-LV). ດັ່ງນັ້ນ ມູນຄ່າລວມຈຶ່ງຍັງຄົງເປັນ 0.00.",
       "luecken_one": "{{count}} ລາຍການມີຊ່ອງຫວ່າງທີ່ຕ້ອງຕື່ມ (Ausschreiber-/Bieterlücken); ຈະສະແດງເປັນ ____ ໃນໝາຍເຫດ.",
       "luecken_other": "{{count}} ລາຍການມີຊ່ອງຫວ່າງທີ່ຕ້ອງຕື່ມ (Ausschreiber-/Bieterlücken); ຈະສະແດງເປັນ ____ ໃນໝາຍເຫດ."
-    }
+    },
+    "plannerTitle": "ນຳເຂົ້າຈາກ Open Planner Studio"
   }
 }

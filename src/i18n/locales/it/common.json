@@ -1039,6 +1039,30 @@
         "rsuXml": "RSU è stato letto con il lettore XML RSX/RAW.",
         "rsuLegacy": "Sembra il vecchio formato RSU non XML (RAW 2005 o precedente); il suo formato di record non è specificato pubblicamente.",
         "rsuExample": "Fornisci un RSU di esempio in verification-files per un supporto esatto, oppure converti prima il file in RSX XML."
+      },
+      "plannerIfcImporter": {
+        "noteScheduled": "Pianificato: dal {{start}} al {{finish}}. Giorni lavorativi: {{days}}.",
+        "noteDuration": "Giorni lavorativi: {{days}}.",
+        "milestoneOn": "Milestone: {{name}} ({{date}})",
+        "milestone": "Milestone: {{name}}",
+        "noteMaterial": "Quantità = {{units}} (al giorno) × {{days}} (giorni lavorativi).",
+        "noteHours": "Ore = {{units}} (al giorno) × {{days}} (giorni lavorativi) × {{hoursPerDay}} (ore al giorno).",
+        "noTasks": "Nessuna attività trovata in questo cronoprogramma.",
+        "summary": "Cronoprogramma letto. Attività: {{tasks}}. Capitoli: {{chapters}}, voci: {{posts}}, righe per le risorse assegnate: {{lines}}. Le quantità dei lavori e i prezzi dei materiali non sono in un cronoprogramma; inseriscili tu.",
+        "notCarriedOver": "Non riportati: relazioni tra attività, calendari, vincoli, linee di base e avanzamento. Durata e date sono nella nota di ogni riga.",
+        "linesWithoutRate": "Righe senza tariffa nel cronoprogramma: {{count}}. Il loro importo è 0 finché non inserisci un prezzo.",
+        "materialWithRate": "Righe di materiale con una tariffa nel cronoprogramma: {{count}}. Il programma di pianificazione conta quella tariffa all'ora, quindi qui il prezzo unitario è la tariffa × le ore al giorno. Controlla questi prezzi.",
+        "hasProgress": "Questo cronoprogramma ha un avanzamento. Le ore qui sono quelle pianificate per l'intera attività, non il lavoro rimanente.",
+        "assignmentsSkipped": "Assegnazioni saltate: {{count}}. Si trovano su un'attività di riepilogo o su un'attività senza durata.",
+        "unreadableDurations": "Attività con una durata non leggibile: {{count}}. Non hanno ore.",
+        "defaultHoursPerDay": "Il cronoprogramma non indica quante ore ha una giornata lavorativa; si assumono {{hours}} ore al giorno.",
+        "defaultName": "Cronoprogramma",
+        "noPlanningOrEstimate": "Questo file IFC non contiene né un cronoprogramma né un computo. Un modello di edificio si apre nella vista 3D."
+      },
+      "plannerCsvImporter": {
+        "summary": "Cronoprogramma letto da CSV. Attività: {{tasks}}. Capitoli: {{chapters}}, voci: {{posts}}. Un CSV del programma di pianificazione non contiene risorse, ore o tariffe; per averle apri il file del cronoprogramma stesso (.ifc).",
+        "noTasks": "Nessuna attività trovata in questo CSV.",
+        "unreadableDurations": "Attività con una durata non leggibile: {{count}}."
       }
     },
     "extensions": {

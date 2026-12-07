@@ -111,6 +111,7 @@
       "noPrices": "इस फ़ाइल में कोई मूल्य नहीं है — केवल पाठ और मात्राएँ (जैसे एक Ausschreibungs-LV)। इसलिए कुल 0.00 रहता है।",
       "luecken_one": "{{count}} मद में भरने के लिए रिक्त स्थान हैं (Ausschreiber-/Bieterlücken); वे नोट्स में ____ के रूप में दिखते हैं।",
       "luecken_other": "{{count}} मदों में भरने के लिए रिक्त स्थान हैं (Ausschreiber-/Bieterlücken); वे नोट्स में ____ के रूप में दिखते हैं।"
-    }
+    },
+    "plannerTitle": "Open Planner Studio से आयात किया गया"
   }
 }

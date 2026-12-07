@@ -111,6 +111,7 @@
       "noPrices": "Este ficheiro não contém preços — apenas textos e quantidades (p. ex. um Ausschreibungs-LV). O total permanece assim em 0,00.",
       "luecken_one": "{{count}} posição contém lacunas a preencher (Ausschreiber-/Bieterlücken); aparecem como ____ nas notas.",
       "luecken_other": "{{count}} posições contêm lacunas a preencher (Ausschreiber-/Bieterlücken); aparecem como ____ nas notas."
-    }
+    },
+    "plannerTitle": "Importado do Open Planner Studio"
   }
 }

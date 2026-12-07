@@ -53,7 +53,7 @@
     "fromFile": "De ficheiro (.ifcx)",
     "fromFileDesc": "Abrir um orçamento guardado anteriormente.",
     "fromTemplate": "De ficheiro IFC",
-    "fromTemplateDesc": "Importar um orçamento a partir de um ficheiro IFC com IfcCostSchedule.",
+    "fromTemplateDesc": "Importar um orçamento a partir de um ficheiro IFC com IfcCostSchedule, ou um planeamento do Open Planner Studio.",
     "cufDesc": "Ficheiro de cálculo CUF 4.003 (.cuf/.xml)",
     "excelCsvDesc": "Disposição livre de colunas — associe as colunas você mesmo (.xlsx/.csv)",
     "stabuTitle": "Caderno de encargos STABU",

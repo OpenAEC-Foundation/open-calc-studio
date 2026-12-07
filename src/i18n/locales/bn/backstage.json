@@ -53,7 +53,7 @@
     "fromFile": "ফাইল থেকে (.ifcx)",
     "fromFileDesc": "আগে সংরক্ষিত একটি প্রাক্কলন খুলুন।",
     "fromTemplate": "IFC ফাইল থেকে",
-    "fromTemplateDesc": "IfcCostSchedule আছে এমন IFC ফাইল থেকে প্রাক্কলন আমদানি করুন।",
+    "fromTemplateDesc": "IfcCostSchedule আছে এমন IFC ফাইল থেকে প্রাক্কলন, অথবা Open Planner Studio থেকে সময়সূচি আমদানি করুন।",
     "cufDesc": "CUF গণনা ফাইল 4.003 (.cuf/.xml)",
     "excelCsvDesc": "মুক্ত কলাম বিন্যাস — কলামগুলো নিজেই যুক্ত করুন (.xlsx/.csv)",
     "stabuTitle": "STABU স্পেসিফিকেশন",

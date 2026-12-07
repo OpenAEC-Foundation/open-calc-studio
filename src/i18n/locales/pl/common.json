@@ -1043,6 +1043,30 @@
         "rsuXml": "RSU odczytano za pomocą czytnika XML RSX/RAW.",
         "rsuLegacy": "Wygląda to na starszy format RSU inny niż XML (RAW 2005 lub starszy); jego format rekordów nie jest publicznie udokumentowany.",
         "rsuExample": "Dostarcz przykładowy plik RSU do verification-files, aby uzyskać dokładną obsługę, lub najpierw przekonwertuj plik do RSX XML."
+      },
+      "plannerIfcImporter": {
+        "noteScheduled": "Zaplanowano: od {{start}} do {{finish}}. Dni robocze: {{days}}.",
+        "noteDuration": "Dni robocze: {{days}}.",
+        "milestoneOn": "Kamień milowy: {{name}} ({{date}})",
+        "milestone": "Kamień milowy: {{name}}",
+        "noteMaterial": "Ilość = {{units}} (na dzień) × {{days}} (dni robocze).",
+        "noteHours": "Godziny = {{units}} (na dzień) × {{days}} (dni robocze) × {{hoursPerDay}} (godzin na dzień).",
+        "noTasks": "W tym harmonogramie nie znaleziono zadań.",
+        "summary": "Wczytano harmonogram. Zadania: {{tasks}}. Działy: {{chapters}}, pozycje: {{posts}}, nakłady dla przypisanych zasobów: {{lines}}. Ilości robót i ceny materiałów nie występują w harmonogramie; uzupełnij je samodzielnie.",
+        "notCarriedOver": "Nie przeniesiono: powiązań między zadaniami, kalendarzy, ograniczeń, planów bazowych i postępu. Czas trwania i daty są w uwadze każdego wiersza.",
+        "linesWithoutRate": "Nakłady bez stawki w harmonogramie: {{count}}. Ich kwota wynosi 0, dopóki nie wpiszesz ceny.",
+        "materialWithRate": "Nakłady materiałowe ze stawką w harmonogramie: {{count}}. Program do planowania liczy tę stawkę za godzinę, więc cena jednostkowa jest tu równa stawce × liczbie godzin na dzień. Sprawdź te ceny.",
+        "hasProgress": "Ten harmonogram ma zarejestrowany postęp. Godziny tutaj to planowane godziny całego zadania, a nie pozostała praca.",
+        "assignmentsSkipped": "Pominięte przypisania: {{count}}. Dotyczą zadania sumarycznego lub zadania bez czasu trwania.",
+        "unreadableDurations": "Zadania z czasem trwania, którego nie udało się odczytać: {{count}}. Nie mają godzin.",
+        "defaultHoursPerDay": "Harmonogram nie określa, ile godzin ma dzień roboczy; przyjęto {{hours}} godz. na dzień.",
+        "defaultName": "Harmonogram",
+        "noPlanningOrEstimate": "Ten plik IFC nie zawiera harmonogramu ani kosztorysu. Model budynku otwórz w widoku 3D."
+      },
+      "plannerCsvImporter": {
+        "summary": "Wczytano harmonogram z pliku CSV. Zadania: {{tasks}}. Działy: {{chapters}}, pozycje: {{posts}}. Plik CSV z programu do planowania nie zawiera zasobów, godzin ani stawek; aby je uzyskać, otwórz sam plik harmonogramu (.ifc).",
+        "noTasks": "W tym pliku CSV nie znaleziono zadań.",
+        "unreadableDurations": "Zadania z czasem trwania, którego nie udało się odczytać: {{count}}."
       }
     },
     "extensions": {

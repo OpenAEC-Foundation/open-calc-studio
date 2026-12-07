@@ -27,6 +27,16 @@ Volledige release-informatie: [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46
 - **Handleiding (#152):** Nederlandse en Engelse voorbeelden voor meetregels,
   uittrekstaten en het doorrekenen van een hoeveelheid naar een bedrag.
   Uitgelegd welke controle nodig is bij overdracht vanuit een planning.
+- **Planning uit Open Planner Studio openen (#155):** open het .ifc-bestand
+  van een planning met Bestand → Openen of Bestand → Importeren → Uit
+  IFC-bestand. Fasen worden hoofdstukken, taken worden posten met dezelfde
+  nummering, mijlpalen worden tekstregels. Toegewezen mensen, ploegen,
+  onderaannemers en materieel worden regels met uren × tarief; de uren
+  rekenen zoals de planner (per dag × werkdagen × uren per werkdag uit de
+  kalender). Duur en datums staan in de notitie. Het meldingenvenster toont
+  uren en bedragen per soort en wat niet is overgenomen (relaties,
+  kalenders, baselines, voortgang). Een CSV-export uit de planner wordt bij
+  Excel / CSV herkend, maar heeft geen middelen of uren.
 
 ## 2026.46.1: PDF's in de webversie, varianten en gedeeld kostenprofiel
 
