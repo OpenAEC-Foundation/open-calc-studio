@@ -29,5 +29,9 @@
   "tourStep": "第 {{n}} 步，共 {{total}} 步",
   "tourNext": "下一步",
   "tourBack": "上一步",
-  "tourDone": "完成"
+  "tourDone": "完成",
+  "welcomeTitle": "欢迎使用 Open Calc Studio",
+  "welcomeText": "第一次使用？简短的导览会在两分钟内向您展示预算如何构成、在哪里设置费率和加价，以及如何打印报告。您的预算不会有任何更改。",
+  "welcomeLater": "您也可以稍后通过 {{help}} 开始导览。",
+  "welcomeNo": "不，谢谢"
 }

@@ -29,5 +29,9 @@
   "tourStep": "Langkah {{n}} daripada {{total}}",
   "tourNext": "Seterusnya",
   "tourBack": "Kembali",
-  "tourDone": "Selesai"
+  "tourDone": "Selesai",
+  "welcomeTitle": "Selamat datang ke Open Calc Studio",
+  "welcomeText": "Baharu di sini? Lawatan ringkas menunjukkan dalam dua minit cara anggaran dibina, tempat anda menetapkan kadar dan tokokan, dan cara mencetak laporan. Tiada apa-apa yang berubah dalam anggaran anda.",
+  "welcomeLater": "Anda juga boleh membuat lawatan kemudian, melalui {{help}}.",
+  "welcomeNo": "Tidak, terima kasih"
 }

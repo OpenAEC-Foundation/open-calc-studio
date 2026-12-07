@@ -29,5 +29,9 @@
   "tourStep": "Pasul {{n}} din {{total}}",
   "tourNext": "Înainte",
   "tourBack": "Înapoi",
-  "tourDone": "Gata"
+  "tourDone": "Gata",
+  "welcomeTitle": "Bun venit în Open Calc Studio",
+  "welcomeText": "Sunteți nou aici? Un scurt tur vă arată în două minute cum este construit un deviz, unde setați tarifele și adaosurile și cum tipăriți un raport. Nimic nu se schimbă în devizul dumneavoastră.",
+  "welcomeLater": "Puteți face turul și mai târziu, din {{help}}.",
+  "welcomeNo": "Nu, mulțumesc"
 }

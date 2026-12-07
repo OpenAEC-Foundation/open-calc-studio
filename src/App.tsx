@@ -43,6 +43,7 @@ import { MobileWorkspace } from "./components/mobile/MobileWorkspace";
 import { restoreMobileDraft } from "./components/mobile/mobileDraft";
 const ThreeDViewer = lazy(() => import("./components/viewers/ThreeDViewer").then(m => ({ default: m.ThreeDViewer })));
 const HelpTour = lazy(() => import("./components/help/HelpTour"));
+const WelcomeDialog = lazy(() => import("./components/help/WelcomeDialog"));
 const PdfViewer = lazy(() => import("./components/viewers/PdfViewer").then(m => ({ default: m.PdfViewer })));
 import { StartSidebar } from "./components/welcome/StartSidebar";
 import "./components/welcome/StartSidebar.css";
@@ -54,6 +55,7 @@ import { openProjectJson } from "./services/file/openProject";
 import { useKeyboardShortcuts } from "./hooks/useKeyboardShortcuts";
 import { onHelpRequest, type HelpRequest } from "./help/helpNavigation";
 import { onTourRequest } from "./help/tour";
+import { isAutomatedBrowser, welcomeDue } from "./help/welcome";
 import { fileNameFromPath, openDesktopFiles, useFileOperations } from "./hooks/useFileOperations";
 import { loadAllExtensions } from "./extensions";
 import { registerBuiltinExtensions } from "./extensions/builtinExtensions";
@@ -199,9 +201,24 @@ function App() {
     setHelpRequest({ ...request });
     setBackstageOpen(true);
   }), []);
-  // The tour of the screen, started from the help page.
+  // The tour of the screen, started from the welcome below and from the help page.
   const [tourOpen, setTourOpen] = useState(false);
   useEffect(() => onTourRequest(() => setTourOpen(true)), []);
+  // The welcome of a first start: offers the tour, once per installation.
+  const [sampleOpenedAtStart, setSampleOpenedAtStart] = useState(false);
+  const [welcomeOpen, setWelcomeOpen] = useState(false);
+  const welcomeSeen = useAppStore((s) => s.settings.welcomeSeen);
+  useEffect(() => {
+    if (welcomeDue({
+      settingsReady, seen: welcomeSeen, sampleOpened: sampleOpenedAtStart,
+      mobile: isMobile, hosted: !!hostedPresentation, detached: isDetachedWindow, automated: isAutomatedBrowser(),
+    })) setWelcomeOpen(true);
+  }, [settingsReady, welcomeSeen, sampleOpenedAtStart, isMobile, hostedPresentation, isDetachedWindow]);
+  const answerWelcome = (tour: boolean) => {
+    setWelcomeOpen(false);
+    updateSettings({ welcomeSeen: true });
+    if (tour) setTourOpen(true);
+  };
 
   // Load test-begroting on startup
   const defaultLoaded = useRef(false);
@@ -277,6 +294,7 @@ function App() {
           // gastpagina `sample` zet; hier ook openen gaf twee tabbladen (knownbug 183).
           if (isEmbedded()) return;
           await openSampleBudget();
+          setSampleOpenedAtStart(true);
         } catch (err) {
           console.warn('[App] Could not auto-load voorbeeldbegroting:', err);
         }
@@ -659,6 +677,11 @@ function App() {
       {tourOpen && (
         <Suspense fallback={null}>
           <HelpTour onClose={() => setTourOpen(false)} onLoadSample={openSampleBudget} />
+        </Suspense>
+      )}
+      {welcomeOpen && (
+        <Suspense fallback={null}>
+          <WelcomeDialog onTour={() => answerWelcome(true)} onClose={() => answerWelcome(false)} />
         </Suspense>
       )}
       <SettingsDialog

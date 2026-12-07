@@ -29,5 +29,9 @@
   "tourStep": "Trinn {{n}} av {{total}}",
   "tourNext": "Neste",
   "tourBack": "Tilbake",
-  "tourDone": "Ferdig"
+  "tourDone": "Ferdig",
+  "welcomeTitle": "Velkommen til Open Calc Studio",
+  "welcomeText": "Ny her? En kort omvisning viser deg på to minutter hvordan en kalkyle er bygd opp, hvor du setter timesatser og påslag, og hvordan du skriver ut en rapport. Ingenting endres i kalkylen din.",
+  "welcomeLater": "Du kan også ta omvisningen senere, via {{help}}.",
+  "welcomeNo": "Nei takk"
 }

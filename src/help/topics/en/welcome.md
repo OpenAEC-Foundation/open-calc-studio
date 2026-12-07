@@ -37,7 +37,7 @@ The bar at the bottom shows the number of rows, the active cell and the total. W
 
 ## Getting help
 
-Press `F1` anywhere, click **Help** in the title bar, or choose **File › Help**. New here? Click **Take the tour** at the top of the help page for a one-minute walk along the ribbon, the views and the estimate.
+Press `F1` anywhere, click **Help** in the title bar, or choose **File › Help**. New here? Click **Take the tour** at the top of the help page. In two minutes it shows how an estimate is built, where you set rates and markups, and how you print a report. A new installation offers the tour when it first starts.
 
 Type a word in the search box at the top; the results show help topics and also buttons. Choose **Show where this button is** to have the help point the button out in the app.
 

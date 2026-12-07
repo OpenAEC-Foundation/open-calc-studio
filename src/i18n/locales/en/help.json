@@ -29,5 +29,9 @@
   "tourStep": "Step {{n}} of {{total}}",
   "tourNext": "Next",
   "tourBack": "Back",
-  "tourDone": "Done"
+  "tourDone": "Done",
+  "welcomeTitle": "Welcome to Open Calc Studio",
+  "welcomeText": "New here? A short tour shows you in two minutes how an estimate is built, where you set rates and markups, and how you print a report. Nothing in your estimate changes.",
+  "welcomeLater": "You can also take the tour later, from {{help}}.",
+  "welcomeNo": "No, thanks"
 }

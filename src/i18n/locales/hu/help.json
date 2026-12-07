@@ -29,5 +29,9 @@
   "tourStep": "{{n}}. lépés / {{total}}",
   "tourNext": "Tovább",
   "tourBack": "Vissza",
-  "tourDone": "Kész"
+  "tourDone": "Kész",
+  "welcomeTitle": "Üdvözli az Open Calc Studio",
+  "welcomeText": "Új itt? Egy rövid bemutató két perc alatt megmutatja, hogyan épül fel egy költségvetés, hol állíthatók be az óradíjak és a felárak, és hogyan nyomtatható jelentés. A költségvetésében semmi sem változik.",
+  "welcomeLater": "A bemutatót később is elindíthatja innen: {{help}}.",
+  "welcomeNo": "Köszönöm, nem"
 }

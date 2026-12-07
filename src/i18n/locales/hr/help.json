@@ -29,5 +29,9 @@
   "tourStep": "Korak {{n}} od {{total}}",
   "tourNext": "Dalje",
   "tourBack": "Natrag",
-  "tourDone": "Gotovo"
+  "tourDone": "Gotovo",
+  "welcomeTitle": "Dobro došli u Open Calc Studio",
+  "welcomeText": "Novi ste ovdje? Kratak obilazak u dvije minute pokazuje kako je troškovnik sastavljen, gdje se postavljaju satnice i dodaci te kako se ispisuje izvješće. U vašem troškovniku ništa se ne mijenja.",
+  "welcomeLater": "Obilazak možete pokrenuti i kasnije, putem {{help}}.",
+  "welcomeNo": "Ne, hvala"
 }

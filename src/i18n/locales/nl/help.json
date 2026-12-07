@@ -29,5 +29,9 @@
   "tourStep": "Stap {{n}} van {{total}}",
   "tourNext": "Volgende",
   "tourBack": "Vorige",
-  "tourDone": "Gereed"
+  "tourDone": "Gereed",
+  "welcomeTitle": "Welkom bij Open Calc Studio",
+  "welcomeText": "Nieuw hier? Een korte rondleiding laat je in twee minuten zien hoe een begroting is opgebouwd, waar je tarieven en opslagen instelt en hoe je een rapport afdrukt. Er verandert niets aan je begroting.",
+  "welcomeLater": "Je kunt de rondleiding ook later doen, via {{help}}.",
+  "welcomeNo": "Nee, bedankt"
 }

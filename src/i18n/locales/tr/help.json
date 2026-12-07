@@ -29,5 +29,9 @@
   "tourStep": "Adım {{n}} / {{total}}",
   "tourNext": "İleri",
   "tourBack": "Geri",
-  "tourDone": "Bitti"
+  "tourDone": "Bitti",
+  "welcomeTitle": "Open Calc Studio'ya hoş geldiniz",
+  "welcomeText": "Burada yeni misiniz? Kısa bir tur, bir keşfin nasıl oluşturulduğunu, saat ücretlerini ve ek oranları nerede ayarlayacağınızı ve bir raporu nasıl yazdıracağınızı iki dakikada gösterir. Keşfinizde hiçbir şey değişmez.",
+  "welcomeLater": "Turu daha sonra da {{help}} üzerinden başlatabilirsiniz.",
+  "welcomeNo": "Hayır, teşekkürler"
 }

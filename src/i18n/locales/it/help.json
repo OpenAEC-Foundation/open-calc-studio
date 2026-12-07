@@ -29,5 +29,9 @@
   "tourStep": "Passaggio {{n}} di {{total}}",
   "tourNext": "Avanti",
   "tourBack": "Indietro",
-  "tourDone": "Fine"
+  "tourDone": "Fine",
+  "welcomeTitle": "Benvenuto in Open Calc Studio",
+  "welcomeText": "Nuovo qui? Un breve tour mostra in due minuti come è costruito un preventivo, dove impostare tariffe e ricarichi e come stampare un report. Nel preventivo non cambia nulla.",
+  "welcomeLater": "Puoi fare il tour anche più tardi, da {{help}}.",
+  "welcomeNo": "No, grazie"
 }

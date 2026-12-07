@@ -29,5 +29,9 @@
   "tourStep": "Passo {{n}} de {{total}}",
   "tourNext": "Seguinte",
   "tourBack": "Anterior",
-  "tourDone": "Concluído"
+  "tourDone": "Concluído",
+  "welcomeTitle": "Bem-vindo ao Open Calc Studio",
+  "welcomeText": "É novo aqui? Uma breve visita guiada mostra em dois minutos como um orçamento é construído, onde definir as tarifas e as margens, e como imprimir um relatório. Nada muda no seu orçamento.",
+  "welcomeLater": "Também pode fazer a visita mais tarde, a partir de {{help}}.",
+  "welcomeNo": "Não, obrigado"
 }
