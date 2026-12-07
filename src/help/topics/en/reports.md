@@ -25,7 +25,7 @@ On the **Reports** tab, in the **Reporting** group, click the report you need. T
 
 When the estimate has variants, the report shows only the chosen variant. See [Variants](help:variants).
 
-**Progress** is about one term from [Execution: record the work per term](help:execution). In the bar above the report you choose the term. Tick **At contract sum level** to show the amounts with the markups instead of in direct costs.
+**Progress** is about one term from [Execution: record the work per term](help:execution). In the bar above the report you choose the term. Tick **At contract sum level** to show the amounts with the markups instead of in direct costs. With this report open, **Excel Export** saves it as an Excel file with the same lines and amounts.
 
 ## Options
 

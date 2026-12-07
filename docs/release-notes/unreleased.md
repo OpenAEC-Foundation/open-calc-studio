@@ -34,8 +34,9 @@ Volledige release-informatie: [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46
   Zonder ingevulde aanneemsom volgt de weergave het totaal excl. btw van de
   begroting. Nieuw rapport **Stand werk** op het tabblad Rapportage: per post
   begroot, vorige termijnen, deze termijn, totaal gereed en % gereed, in
-  directe kosten of op het niveau van de aanneemsom. Twee helppagina's
-  leggen de weergave uit.
+  directe kosten of op het niveau van de aanneemsom, als PDF en via
+  **Excel Export** als Excel-bestand. Twee helppagina's leggen de weergave
+  uit.
 
 ## 2026.46.1: PDF's in de webversie, varianten en gedeeld kostenprofiel
 

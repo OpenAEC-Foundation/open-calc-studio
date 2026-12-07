@@ -6,13 +6,13 @@ import OfferteTab from '@/components/ribbon/OfferteTab';
 import { outputCurrentReport } from '@/services/report/reportOutput';
 import { useAppStore } from '@/state/appStore';
 import i18next from '@/i18n/config';
-const mocks=vi.hoisted(()=>({invoke:vi.fn(async()=>undefined),save:vi.fn(async():Promise<string|null>=>'/audit/export.pdf'),openPath:vi.fn(async()=>{}),print:vi.fn(async()=>{}),excel:vi.fn(async()=>{})}));
+const mocks=vi.hoisted(()=>({invoke:vi.fn(async()=>undefined),save:vi.fn(async():Promise<string|null>=>'/audit/export.pdf'),openPath:vi.fn(async()=>{}),print:vi.fn(async()=>{}),excel:vi.fn(async()=>{}),progressExcel:vi.fn(async()=>({saved:true}))}));
 vi.mock('@tauri-apps/api/core',()=>({invoke:mocks.invoke}));
 vi.mock('@tauri-apps/plugin-dialog',()=>({save:mocks.save}));
 vi.mock('@tauri-apps/plugin-opener',()=>({openPath:mocks.openPath}));
 vi.mock('@tauri-apps/api/path',()=>({tempDir:async()=>'/audit/tmp',join:async(...parts:string[])=>parts.join('/')}));
 vi.mock('@/services/print/printService',async original=>({...await original<typeof import('@/services/print/printService')>(),printBudget:mocks.print}));
-vi.mock('@/services/export/inschrijfstaatExporter',()=>({exportInschrijfstaat:mocks.excel}));
+vi.mock('@/services/export/inschrijfstaatExporter',()=>({exportInschrijfstaat:mocks.excel}));vi.mock('@/services/export/progressReportExporter',()=>({saveProgressReportExcel:mocks.progressExcel}));
 const initial=useAppStore.getState();let root:Root,node:HTMLDivElement;
 const tr=(key:string)=>i18next.t(key,{ns:'ribbon'});
 function button(key:string){const label=tr(key);const found=[...document.querySelectorAll('button')].find(b=>(b.querySelector('.ribbon-btn-label')?.textContent ?? b.textContent)?.trim()===label);expect(found,`Button ${label}`).toBeTruthy();return found!;}
@@ -39,7 +39,7 @@ it('page sizes, orientations, properties and logos have observable outcomes',asy
  expect(visibleDialogs).toHaveLength(1);expect(visibleDialogs[0].querySelector('h2')?.textContent).toBe(tr('rapportage.logosModalTitle'));
  expect(document.querySelector('.rapport-props-dialog:not([aria-hidden="true"])')).toBeNull();
 });
-it('Excel export button reaches the exporter',async()=>{await act(async()=>root.render(<RapportageTab/>));await click('rapportage.excelExport');expect(mocks.excel).toHaveBeenCalledOnce();});
+it('Excel export of the report "Stand van het werk" saves that report, not the tender schedule (#142)',async()=>{mocks.excel.mockClear();mocks.progressExcel.mockClear();useAppStore.setState({reportView:'standvanhetwerk'});await act(async()=>root.render(<RapportageTab/>));await click('rapportage.excelExport');expect(mocks.progressExcel).toHaveBeenCalledOnce();expect(mocks.excel).not.toHaveBeenCalled();mocks.progressExcel.mockResolvedValueOnce({saved:false,reason:'No term yet'} as never);await click('rapportage.excelExport');expect(window.alert).toHaveBeenCalledWith('No term yet');mocks.progressExcel.mockClear();});it('Excel export button reaches the exporter',async()=>{mocks.excel.mockClear();await act(async()=>root.render(<RapportageTab/>));await click('rapportage.excelExport');expect(mocks.excel).toHaveBeenCalledOnce();});
 it.each(['particulier','raw','eenvoudig'])('quotation type %s changes the document and its modified flag',async(type)=>{await act(async()=>root.render(<OfferteTab/>));await click('offerte.'+type);expect(useAppStore.getState().offerte.type).toBe(type);expect(useAppStore.getState().documents[0].isModified).toBe(true);});
 it.each(['technisch','opties','vrij','meerwerk'])('quotation section %s can be added and removed',async(type)=>{await act(async()=>root.render(<OfferteTab/>));const count=useAppStore.getState().offerte.secties.length;await click('offerte.'+type);expect(useAppStore.getState().offerte.secties).toHaveLength(count+1);expect(useAppStore.getState().offerte.secties.find(section=>section.id===useAppStore.getState().activeSectionId)?.type).toBe(type);await click('offerte.remove');expect(useAppStore.getState().offerte.secties).toHaveLength(count);});
 it.each([['gegevens','__meta'],['termijnen','__termijnen'],['garanties','__garanties']])('quotation %s opens the intended editor',async(key,id)=>{await act(async()=>root.render(<OfferteTab/>));await click('offerte.'+key);expect(useAppStore.getState().activeSectionId).toBe(id);expect(button('offerte.remove')).toBeDisabled();});

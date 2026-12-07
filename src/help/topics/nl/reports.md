@@ -25,7 +25,7 @@ Klik op het tabblad **Rapportage**, in de groep **Rapportage**, op het rapport d
 
 Heeft de begroting varianten, dan toont het rapport alleen de gekozen variant. Zie [Varianten](help:variants).
 
-**Stand werk** gaat over één termijn uit [Uitvoering: de stand van het werk per termijn](help:execution). In de balk boven het rapport kies je de termijn. Vink **Op niveau aanneemsom** aan om de bedragen met de opslagen te tonen in plaats van in directe kosten.
+**Stand werk** gaat over één termijn uit [Uitvoering: de stand van het werk per termijn](help:execution). In de balk boven het rapport kies je de termijn. Vink **Op niveau aanneemsom** aan om de bedragen met de opslagen te tonen in plaats van in directe kosten. Staat dit rapport open, dan slaat **Excel Export** het op als Excel-bestand met dezelfde regels en bedragen.
 
 ## Instellingen
 

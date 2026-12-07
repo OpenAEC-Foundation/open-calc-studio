@@ -59,6 +59,13 @@ export default function RapportageTab() {
 
   const handleExcelExport = async () => {
     try {
+      // The report "Stand van het werk" has its own sheet; the other reports give the tender schedule.
+      if (reportView === 'standvanhetwerk') {
+        const { saveProgressReportExcel } = await import('@/services/export/progressReportExporter');
+        const result = await saveProgressReportExcel(schedule, items);
+        if (!result.saved) alert(result.reason);
+        return;
+      }
       const { exportInschrijfstaat } = await import('@/services/export/inschrijfstaatExporter');
       await exportInschrijfstaat(schedule, items);
     } catch (err) {
