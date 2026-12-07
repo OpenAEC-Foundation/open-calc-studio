@@ -440,7 +440,7 @@
     "advance": "Anticipo sin IVA ({{symbol}})"
   },
   "execution": {
-    "intro": "Una certificación cubre un período, normalmente un mes, en el que registra el estado de la obra: por partida, qué porcentaje está ejecutado. El presupuesto en sí no cambia.",
+    "intro": "Registre por certificación hasta dónde ha llegado la obra.",
     "addTerm": "Nueva certificación",
     "term": "Certificación {{number}}",
     "removeTerm": "Eliminar certificación",

@@ -440,7 +440,7 @@
     "advance": "Vorauszahlung netto ({{symbol}})"
   },
   "execution": {
-    "intro": "Ein Abschlag umfasst einen Zeitraum, meist einen Monat, für den Sie den Leistungsstand festhalten: je Position, wie viel Prozent fertig sind. Die Kalkulation selbst ändert sich nicht.",
+    "intro": "Halten Sie je Abschlag fest, wie weit die Arbeiten sind.",
     "addTerm": "Neuer Abschlag",
     "term": "Abschlag {{number}}",
     "removeTerm": "Abschlag löschen",

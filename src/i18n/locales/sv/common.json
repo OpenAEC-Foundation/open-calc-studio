@@ -440,7 +440,7 @@
     "advance": "Förskott exkl. moms ({{symbol}})"
   },
   "execution": {
-    "intro": "En delbetalning omfattar en period, oftast en månad, där du registrerar hur långt arbetet har kommit: per post hur många procent som är färdigt. Själva kalkylen ändras inte.",
+    "intro": "Registrera per delbetalning hur långt arbetet har kommit.",
     "addTerm": "Ny delbetalning",
     "term": "Delbetalning {{number}}",
     "removeTerm": "Ta bort delbetalning",

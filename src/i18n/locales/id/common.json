@@ -440,7 +440,7 @@
     "advance": "Uang muka belum termasuk PPN ({{symbol}})"
   },
   "execution": {
-    "intro": "Termin adalah satu periode, biasanya sebulan, tempat Anda mencatat kemajuan pekerjaan: per item berapa persen yang sudah selesai. Estimasi itu sendiri tidak berubah.",
+    "intro": "Catat per termin sejauh mana pekerjaan berjalan.",
     "addTerm": "Termin baru",
     "term": "Termin {{number}}",
     "removeTerm": "Hapus termin",

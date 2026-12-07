@@ -440,7 +440,7 @@
     "advance": "Avans KDV hariç ({{symbol}})"
   },
   "execution": {
-    "intro": "Hakediş, genellikle bir aylık bir dönemi kapsar ve bu dönem için işin durumunu kaydedersiniz: kalem bazında yüzde kaçının tamamlandığını. Keşfin kendisi değişmez.",
+    "intro": "Her hakedişte işin ne kadar ilerlediğini kaydedin.",
     "addTerm": "Yeni hakediş",
     "term": "Hakediş {{number}}",
     "removeTerm": "Hakedişi sil",

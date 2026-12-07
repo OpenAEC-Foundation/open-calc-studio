@@ -440,7 +440,7 @@
     "advance": "Avance HT ({{symbol}})"
   },
   "execution": {
-    "intro": "Une situation couvre une période, en général un mois, pour laquelle vous relevez l'avancement des travaux : par poste, le pourcentage réalisé. L'estimation elle-même ne change pas.",
+    "intro": "Relevez pour chaque situation l'avancement des travaux.",
     "addTerm": "Nouvelle situation",
     "term": "Situation {{number}}",
     "removeTerm": "Supprimer la situation",

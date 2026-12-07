@@ -440,7 +440,7 @@
     "advance": "Előleg nettó ({{symbol}})"
   },
   "execution": {
-    "intro": "A részszámla egy időszakot fed le, általában egy hónapot, amelyre rögzíti a munka állását: tételenként hány százalék készült el. Maga a költségvetés nem változik.",
+    "intro": "Részszámlánként rögzítse, hol tart a munka.",
     "addTerm": "Új részszámla",
     "term": "{{number}}. részszámla",
     "removeTerm": "Részszámla törlése",

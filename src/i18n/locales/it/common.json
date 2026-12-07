@@ -440,7 +440,7 @@
     "advance": "Anticipazione IVA esclusa ({{symbol}})"
   },
   "execution": {
-    "intro": "Uno stato di avanzamento copre un periodo, di solito un mese, per il quale registri l'andamento dei lavori: per ogni voce, la percentuale eseguita. Il preventivo stesso non cambia.",
+    "intro": "Registra per ogni stato di avanzamento a che punto sono i lavori.",
     "addTerm": "Nuovo stato di avanzamento",
     "term": "Stato di avanzamento {{number}}",
     "removeTerm": "Elimina stato di avanzamento",

@@ -441,7 +441,7 @@
     "advance": "Avans fără TVA ({{symbol}})"
   },
   "execution": {
-    "intro": "O situație acoperă o perioadă, de obicei o lună, pentru care înregistrați stadiul lucrărilor: pe fiecare articol, cât la sută este realizat. Devizul în sine nu se schimbă.",
+    "intro": "Înregistrați pentru fiecare situație stadiul lucrărilor.",
     "addTerm": "Situație nouă",
     "term": "Situația {{number}}",
     "removeTerm": "Șterge situația",

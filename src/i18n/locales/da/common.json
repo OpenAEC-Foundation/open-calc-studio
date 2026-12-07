@@ -440,7 +440,7 @@
     "advance": "Forskud ekskl. moms ({{symbol}})"
   },
   "execution": {
-    "intro": "En rate dækker en periode, som regel en måned, hvor du registrerer arbejdets stade: pr. post hvor mange procent der er færdigt. Selve overslaget ændres ikke.",
+    "intro": "Registrér pr. rate, hvor langt arbejdet er.",
     "addTerm": "Ny rate",
     "term": "Rate {{number}}",
     "removeTerm": "Slet rate",

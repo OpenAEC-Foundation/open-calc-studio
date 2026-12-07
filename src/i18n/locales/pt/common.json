@@ -440,7 +440,7 @@
     "advance": "Adiantamento sem IVA ({{symbol}})"
   },
   "execution": {
-    "intro": "Um auto abrange um período, normalmente um mês, para o qual regista o estado dos trabalhos: por artigo, que percentagem está concluída. O orçamento em si não muda.",
+    "intro": "Registe por auto até onde chegaram os trabalhos.",
     "addTerm": "Novo auto",
     "term": "Auto {{number}}",
     "removeTerm": "Eliminar auto",

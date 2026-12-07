@@ -440,7 +440,7 @@
     "advance": "Predujam bez PDV-a ({{symbol}})"
   },
   "execution": {
-    "intro": "Situacija obuhvaća razdoblje, obično mjesec dana, za koje bilježite stanje radova: po stavci koliko je posto izvedeno. Sam troškovnik se ne mijenja.",
+    "intro": "Za svaku situaciju zabilježite dokle su radovi stigli.",
     "addTerm": "Nova situacija",
     "term": "Situacija {{number}}",
     "removeTerm": "Obriši situaciju",

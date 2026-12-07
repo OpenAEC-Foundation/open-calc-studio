@@ -442,7 +442,7 @@
     "advance": "Záloha bez DPH ({{symbol}})"
   },
   "execution": {
-    "intro": "Fakturace pokrývá období, obvykle měsíc, za které zaznamenáte stav prací: u každé položky, kolik procent je hotovo. Samotný rozpočet se nemění.",
+    "intro": "U každé fakturace zaznamenejte, jak daleko jsou práce.",
     "addTerm": "Nová fakturace",
     "term": "Fakturace {{number}}",
     "removeTerm": "Smazat fakturaci",

@@ -440,7 +440,7 @@
     "advance": "Bestreta sense IVA ({{symbol}})"
   },
   "execution": {
-    "intro": "Una certificació cobreix un període, normalment un mes, en què registreu l'estat de l'obra: per partida, quin percentatge està executat. El pressupost en si no canvia.",
+    "intro": "Registreu per certificació fins on ha arribat l'obra.",
     "addTerm": "Nova certificació",
     "term": "Certificació {{number}}",
     "removeTerm": "Elimina la certificació",

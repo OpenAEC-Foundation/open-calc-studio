@@ -354,9 +354,10 @@ describe('execution view', () => {
   });
   afterEach(async () => { await act(async () => root.unmount()); node.remove(); vi.restoreAllMocks(); });
 
-  it('starts with an explanation and one button; the first term gets today as its date', async () => {
+  it('starts with one line and one button; the first term gets today as its date', async () => {
     expect(node.querySelector('table')).toBeNull();
-    expect(node.textContent).toContain('De begroting zelf verandert niet');
+    // One short line; the help page has the rest.
+    expect(node.querySelector('.exec-empty p')!.textContent).toBe('Leg per termijn vast hoe ver het werk is.');
     await act(async () => button('Nieuwe termijn').click());
     expect(execution().terms).toHaveLength(1);
     expect(execution().terms[0].number).toBe(1);

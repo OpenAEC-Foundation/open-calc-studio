@@ -440,7 +440,7 @@
     "advance": "Ennakkomaksu ilman alv:tä ({{symbol}})"
   },
   "execution": {
-    "intro": "Maksuerä kattaa jakson, yleensä kuukauden, jolta kirjaat työn tilanteen: nimikkeittäin, montako prosenttia on valmiina. Itse kustannusarvio ei muutu.",
+    "intro": "Kirjaa maksuerittäin, kuinka pitkällä työ on.",
     "addTerm": "Uusi maksuerä",
     "term": "Maksuerä {{number}}",
     "removeTerm": "Poista maksuerä",

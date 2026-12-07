@@ -440,7 +440,7 @@
     "advance": "Forskudd ekskl. mva. ({{symbol}})"
   },
   "execution": {
-    "intro": "Et avdrag dekker en periode, vanligvis en måned, der du registrerer status for arbeidet: per post hvor mange prosent som er ferdig. Selve kalkylen endres ikke.",
+    "intro": "Registrer per avdrag hvor langt arbeidet er kommet.",
     "addTerm": "Nytt avdrag",
     "term": "Avdrag {{number}}",
     "removeTerm": "Slett avdrag",

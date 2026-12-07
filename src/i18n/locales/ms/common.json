@@ -440,7 +440,7 @@
     "advance": "Bayaran pendahuluan tidak termasuk cukai ({{symbol}})"
   },
   "execution": {
-    "intro": "Bayaran meliputi satu tempoh, biasanya sebulan, untuk anda merekodkan kemajuan kerja: bagi setiap item berapa peratus yang siap. Anggaran itu sendiri tidak berubah.",
+    "intro": "Rekodkan bagi setiap bayaran sejauh mana kerja telah berjalan.",
     "addTerm": "Bayaran baharu",
     "term": "Bayaran {{number}}",
     "removeTerm": "Padam bayaran",

@@ -440,7 +440,7 @@
     "advance": "Tạm ứng chưa gồm VAT ({{symbol}})"
   },
   "execution": {
-    "intro": "Một đợt là một kỳ, thường là một tháng, để bạn ghi lại tình hình công việc: mỗi hạng mục đã hoàn thành bao nhiêu phần trăm. Bản thân dự toán không thay đổi.",
+    "intro": "Ghi lại theo từng đợt công việc đã tiến đến đâu.",
     "addTerm": "Đợt mới",
     "term": "Đợt {{number}}",
     "removeTerm": "Xóa đợt",

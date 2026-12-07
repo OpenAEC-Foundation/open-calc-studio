@@ -440,7 +440,7 @@
     "advance": "Malipo ya awali bila VAT ({{symbol}})"
   },
   "execution": {
-    "intro": "Awamu ni kipindi, kwa kawaida mwezi mmoja, ambapo unarekodi hali ya kazi: kwa kila kipengele asilimia ngapi imekamilika. Makadirio yenyewe hayabadiliki.",
+    "intro": "Rekodi kwa kila awamu kazi imefikia wapi.",
     "addTerm": "Awamu mpya",
     "term": "Awamu {{number}}",
     "removeTerm": "Futa awamu",

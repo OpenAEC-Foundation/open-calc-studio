@@ -442,7 +442,7 @@
     "advance": "Zaliczka netto ({{symbol}})"
   },
   "execution": {
-    "intro": "Etap to okres, zwykle miesiąc, za który zapisujesz stan robót: dla każdej pozycji, ile procent jest wykonane. Sam kosztorys się nie zmienia.",
+    "intro": "Zapisuj dla każdego etapu, jak daleko są roboty.",
     "addTerm": "Nowy etap",
     "term": "Etap {{number}}",
     "removeTerm": "Usuń etap",

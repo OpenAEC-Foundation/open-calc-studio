@@ -474,7 +474,7 @@
     "advance": "Voorschot excl. btw ({{symbol}})"
   },
   "execution": {
-    "intro": "Een termijn is een periode, meestal een maand, waarover je de stand van het werk opneemt: per post hoeveel procent gereed is. De begroting zelf verandert niet.",
+    "intro": "Leg per termijn vast hoe ver het werk is.",
     "addTerm": "Nieuwe termijn",
     "term": "Termijn {{number}}",
     "removeTerm": "Termijn verwijderen",
