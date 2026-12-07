@@ -128,6 +128,14 @@ describe('payment certificate on its way out (issue #142)', () => {
     expect(locked).toMatch(/Te betalen excl\. BTW 2\.340,00/);
   });
 
+  it('the HTML print says so when posts with booked quantities fell out of the estimate', async () => {
+    expect(plain(await generatePrintHtml(s().schedule, s().items, 'termijnstaat'))).not.toContain('staan niet meer in deze begroting');
+    s().setSchedule({ execution: { terms: [twoTerms.terms[0], { ...twoTerms.terms[1], quantities: { a: 25, b: 5, gone: 3 } }] } });
+    const text = plain(await generatePrintHtml(s().schedule, s().items, 'termijnstaat'));
+    expect(text).toContain('1 post(en) met geboekte hoeveelheden staan niet meer in deze begroting en tellen niet mee in de bedragen.');
+    expect(text).toMatch(/Te betalen excl\. BTW 2\.340,00/);
+  });
+
   it('the HTML print without a term says so', async () => {
     s().setSchedule({ execution: undefined });
     const text = plain(await generatePrintHtml(s().schedule, s().items, 'termijnstaat'));

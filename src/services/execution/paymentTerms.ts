@@ -20,7 +20,13 @@ export function paymentTermsOf(contract: unknown, items: CostItem[]): PaymentTer
     // The estimate may have two rates; the certificate takes them in the same mix.
     vatShare: totals.excl !== 0 && totals.vat > 0 ? totals.vat / totals.excl : 0,
   };
+  // One rate over the whole sum: then the certificate names it and counts with it. With a part
+  // at another rate or without VAT, it takes the mix and names no rate.
   const { btwAmount, btwPercentage, btwLaagAmount } = getStaartBreakdown(items);
-  if (Math.abs(btwAmount) > 0.005 && Math.abs(btwLaagAmount) < 0.005 && btwPercentage > 0) terms.vatPercent = btwPercentage;
+  const whole = (sum: number) => Math.abs(btwAmount - sum * btwPercentage / 100) < 0.02;
+  if (btwPercentage > 0 && Math.abs(btwAmount) > 0.005 && Math.abs(btwLaagAmount) < 0.005 && (whole(totals.excl) || whole(totals.excl - totals.rounding))) {
+    terms.vatPercent = btwPercentage;
+    terms.vatShare = btwPercentage / 100;
+  }
   return terms;
 }

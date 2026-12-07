@@ -8,7 +8,7 @@ import { estimateTotals } from '@/services/grid/estimateTotals';
 import { effectiveContractSum } from '@/services/contract/contractInfo';
 import { paymentTermsOf } from '@/services/execution/paymentTerms';
 import {
-  addTerm, buildExecutionStatement, buildTermsOverview, canUnlock, contractFactor, filterCounts, lockTerm, nextPeriod, openBefore, parsePercent, periodOverlapsEarlier,
+  addTerm, buildExecutionStatement, buildTermsOverview, canUnlock, contractFactor, filterCounts, isFrozen, lockTerm, nextPeriod, openBefore, parsePercent, periodOverlapsEarlier,
   periodReversed, postsUnder, previousShareOf, progressOf, readExecution, removeTerm, setTermQuantities, shareEntries, termContractSum, termNumbers, unlockTerm,
   updateTerm, visibleRows,
   type ExecutionAmounts, type ExecutionChapterRow, type ExecutionPostRow, type ExecutionStatement, type PostFilter, type TermsOverview,
@@ -360,7 +360,7 @@ const TermsTable: React.FC<{
             <td />
             <td>{t('contractSumExclVat')}</td>
             <td className="oa-number">{moneyKeepZero(contractSum)}</td>
-            {terms.map((term, index) => <td key={term.id} className="oa-number">{moneyKeepZero(overview.termTotals[index] * factor)}</td>)}
+            {terms.map((term, index) => <td key={term.id} className="oa-number">{moneyKeepZero(overview.termValues[index])}</td>)}
             <td className="oa-number">{moneyKeepZero(overview.totals.toDateAmount * factor)}</td>
             <td className="oa-number">{percentText(progressOf(overview.totals))}</td>
             <td className="oa-number">{moneyKeepZero(contractSum - overview.totals.toDateAmount * factor)}</td>
@@ -448,11 +448,14 @@ export const ExecutionView: React.FC = () => {
   useEffect(() => { setKept(NO_IDS); }, [filter, termId]);
 
   const statement = useMemo(() => buildExecutionStatement(items, execution, termId), [items, execution, termId]);
-  const overview = useMemo(() => (mode === 'terms' ? buildTermsOverview(items, execution) : null), [mode, items, execution]);
   // Without an agreed sum: the total excl. VAT the header of the estimate shows, rounding and all markups included.
+  const todaySum = effectiveContractSum(schedule.contract, estimateTotals(items).excl);
+  const overview = useMemo(() => (mode === 'terms' ? buildTermsOverview(items, execution, todaySum) : null), [mode, items, execution, todaySum]);
   // A locked term counts with the sum of the day it was locked; all terms together with that of the latest term.
-  const contractSum = termContractSum(execution, mode === 'terms' ? latest?.id ?? null : termId, effectiveContractSum(schedule.contract, estimateTotals(items).excl));
+  const contractSum = termContractSum(execution, mode === 'terms' ? latest?.id ?? null : termId, todaySum);
   const locked = term?.locked;
+  // Locked, or below a locked term: to read.
+  const frozen = isFrozen(execution, termId);
   const rows = useMemo(() => visibleRows(statement.rows, filter, collapsed, kept), [statement.rows, filter, collapsed, kept]);
   const counts = useMemo(() => filterCounts(statement.rows), [statement.rows]);
   const chapterIds = useMemo(() => statement.rows.filter(row => row.kind === 'chapter').map(row => row.id), [statement.rows]);
@@ -474,7 +477,7 @@ export const ExecutionView: React.FC = () => {
     if (!currentTermId) return;
     const data = storedExecution();
     const index = data.terms.findIndex(candidate => candidate.id === currentTermId);
-    if (index < 0 || data.terms[index].locked) return;
+    if (index < 0 || isFrozen(data, currentTermId)) return;
     // A stand up to this term is stored as what this term adds to the earlier ones.
     const previous = data.terms.slice(0, index).reduce((sum, earlier) => sum + (earlier.quantities[itemId] ?? 0), 0);
     const next = tidy(kind === 'toDate' ? quantity - previous : quantity);
@@ -489,7 +492,7 @@ export const ExecutionView: React.FC = () => {
     const currentTermId = termIdRef.current;
     const data = storedExecution();
     const current = data.terms.find(candidate => candidate.id === currentTermId);
-    if (!currentTermId || !current || current.locked) return;
+    if (!currentTermId || !current || isFrozen(data, currentTermId)) return;
     const entries = shareEntries(postsUnder(statementRef.current.rows, chapterId), share, current.quantities, tidy);
     if (Object.keys(entries).length === 0) return;
     keep(Object.keys(entries));
@@ -660,13 +663,13 @@ export const ExecutionView: React.FC = () => {
           }}>
           <label className="exec-popover-field">
             <span>{t('execution.termName')}</span>
-            <input ref={nameRef} className="oa-field oa-field--compact" value={description} disabled={!!locked} onChange={(e) => setDescription(e.target.value)} onBlur={commitDescription}
+            <input ref={nameRef} className="oa-field oa-field--compact" value={description} disabled={frozen} onChange={(e) => setDescription(e.target.value)} onBlur={commitDescription}
               onKeyDown={(e) => { if (e.key === 'Enter' || isSaveKey(e)) commitDescription(); }} />
           </label>
           {/* The period the term covers; its last day is the day the work was surveyed. */}
-          <DateField key={`${term.id}-from`} label={t('execution.periodFrom')} value={term.periodStart} max={term.periodEnd} invalid={reversed || overlaps} disabled={!!locked}
+          <DateField key={`${term.id}-from`} label={t('execution.periodFrom')} value={term.periodStart} max={term.periodEnd} invalid={reversed || overlaps} disabled={frozen}
             onCommit={(value) => commitExecution(updateTerm(storedExecution(), term.id, { periodStart: value }))} />
-          <DateField key={`${term.id}-to`} label={t('execution.periodTo')} value={term.periodEnd} min={term.periodStart} invalid={reversed} disabled={!!locked}
+          <DateField key={`${term.id}-to`} label={t('execution.periodTo')} value={term.periodEnd} min={term.periodStart} invalid={reversed} disabled={frozen}
             onCommit={(value) => commitExecution(updateTerm(storedExecution(), term.id, { periodEnd: value }))} />
           <div className="exec-popover-actions">
             {/* A locked term is opened again before anything else can happen to it. */}
@@ -674,7 +677,7 @@ export const ExecutionView: React.FC = () => {
               ? <button type="button" className="oa-button oa-button--quiet oa-button--compact" disabled={!unlockable} title={unlockable ? undefined : t('execution.unlockLaterFirst')} onClick={unlock}>{t('execution.unlock')}</button>
               : (
                 <span className="exec-popover-group">
-                  <button type="button" className="oa-button oa-button--quiet oa-button--compact exec-delete" onClick={deleteTerm}>{t('execution.removeTerm')}</button>
+                  {!frozen && <button type="button" className="oa-button oa-button--quiet oa-button--compact exec-delete" onClick={deleteTerm}>{t('execution.removeTerm')}</button>}
                   <button type="button" className="oa-button oa-button--quiet oa-button--compact" title={t('execution.lockHelp')} onClick={lock}>{t('execution.lock')}</button>
                 </span>
               )}
@@ -683,9 +686,10 @@ export const ExecutionView: React.FC = () => {
         </div>
       )}
 
-      {mode === 'entry' && (earlier || locked || reversed || overlaps || statement.missing > 0) && (
+      {mode === 'entry' && (earlier || frozen || reversed || overlaps || statement.missing > 0) && (
         <div className="exec-warnings" role="status">
           {locked && <p>{t('execution.lockedOn', { date: lockedDate })}</p>}
+          {frozen && !locked && <p>{t('execution.unlockLaterFirst')}</p>}
           {earlier && !locked && (
             <p>
               {t('execution.earlierTerm')}
@@ -737,9 +741,9 @@ export const ExecutionView: React.FC = () => {
             <tbody key={`${term.id}${decimalSeparator()}`}>
               {rows.length === 0 && <tr><td colSpan={showPrevious ? 12 : 11} className="exec-nothing">{t('execution.noMatches')}</td></tr>}
               {rows.map(row => row.kind === 'chapter'
-                ? <ChapterRow key={row.id} row={row} money={money} moneyKeepZero={moneyKeepZero} collapsed={collapsed.has(row.id)} showPrevious={showPrevious} locked={!!locked} shareLabel={shareLabel}
+                ? <ChapterRow key={row.id} row={row} money={money} moneyKeepZero={moneyKeepZero} collapsed={collapsed.has(row.id)} showPrevious={showPrevious} locked={frozen} shareLabel={shareLabel}
                     overrun={labels.overrun} onToggle={onToggle} onShare={onShare} />
-                : <PostRow key={row.id} row={row} money={money} moneyKeepZero={moneyKeepZero} labels={labels} showPrevious={showPrevious} locked={!!locked} onQuantity={onQuantity} />)}
+                : <PostRow key={row.id} row={row} money={money} moneyKeepZero={moneyKeepZero} labels={labels} showPrevious={showPrevious} locked={frozen} onQuantity={onQuantity} />)}
             </tbody>
             <tfoot>
               <tr className="exec-total">

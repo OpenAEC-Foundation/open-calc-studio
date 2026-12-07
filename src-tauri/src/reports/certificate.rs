@@ -58,6 +58,9 @@ pub struct PaymentCertificate {
     pub vat_percent: Option<f64>,
     #[serde(default, deserialize_with = "null_as_zero")]
     pub vat: f64,
+    /// Posten met geboekte hoeveelheden die niet meer in de begroting staan.
+    #[serde(default)]
+    pub missing: u32,
     #[serde(default, deserialize_with = "null_as_zero")]
     pub payable_incl_vat: f64,
 }
@@ -135,6 +138,19 @@ pub(crate) fn note(request: &ReportRequest, certificate: &PaymentCertificate) ->
     }
 }
 
+/// Posten die uit de begroting zijn gevallen tellen niet mee: dezelfde regel als op de stand van het werk.
+pub(crate) fn missing_note(request: &ReportRequest, certificate: &PaymentCertificate) -> Option<String> {
+    if certificate.missing == 0 {
+        return None;
+    }
+    let number = certificate.missing.to_string();
+    Some(request.lbl_fmt(
+        "progress.missing",
+        "{{number}} post(en) met geboekte hoeveelheden staan niet meer in de begroting en tellen niet mee.",
+        &[("number", &number)],
+    ))
+}
+
 /// "Termijn 3 · 01-10-2026 – 31-10-2026 · ruwbouw gereed": dezelfde regel als op de stand van het werk.
 pub(crate) fn term_line(request: &ReportRequest, certificate: &PaymentCertificate) -> String {
     progress::term_line(request, &ProgressReport {
@@ -177,6 +193,10 @@ pub(crate) fn push_flowables(
     }
     rows.push(vec![note(request, certificate), String::new(), String::new()]);
     overrides.push(Some(progress::italic()));
+    if let Some(text) = missing_note(request, certificate) {
+        rows.push(vec![text, String::new(), String::new()]);
+        overrides.push(Some(progress::italic()));
+    }
 
     // De staat is smal: een tabel over de hele breedte van een liggend vel leest slecht.
     let width = content_width_mm.min(170.0);
@@ -245,6 +265,7 @@ mod tests {
         assert_eq!(strong, vec![false, false, false, true, false, false, true, false, true]);
         assert_eq!(term_line(&req, cert), "Termijn 2 · t/m 30-11-2026");
         assert_eq!(note(&req, cert), "Voorlopig: deze termijn is nog niet vastgezet.");
+        assert_eq!(missing_note(&req, cert), None);
     }
 
     #[test]

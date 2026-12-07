@@ -59,6 +59,8 @@ function readLock(raw: unknown): ExecutionLock | undefined {
   if (!isIsoDate(r.date) || !Array.isArray(r.rows)) return undefined;
   const number = (value: unknown) => (typeof value === 'number' && Number.isFinite(value) ? value : 0);
   const string = (value: unknown) => (typeof value === 'string' ? value : '');
+  /** A depth or a count: whole and not below zero, whatever the file holds. */
+  const count = (value: unknown) => Math.max(0, Math.trunc(number(value)));
   const rows: ExecutionLockRow[] = [];
   const seen = new Set<string>();
   for (const entry of r.rows) {
@@ -66,14 +68,14 @@ function readLock(raw: unknown): ExecutionLock | undefined {
     const e = entry as Record<string, unknown>;
     if (typeof e.id !== 'string' || !e.id || seen.has(e.id) || (e.kind !== 'chapter' && e.kind !== 'post')) continue;
     seen.add(e.id);
-    const row: ExecutionLockRow = { kind: e.kind, id: e.id, depth: number(e.depth), code: string(e.code), description: string(e.description) };
+    const row: ExecutionLockRow = { kind: e.kind, id: e.id, depth: count(e.depth), code: string(e.code), description: string(e.description) };
     if (typeof e.under === 'string' && e.under) row.under = e.under;
     if (e.kind === 'post') Object.assign(row, { unit: string(e.unit), quantity: number(e.quantity), price: number(e.price), amount: number(e.amount) });
     rows.push(row);
   }
   const lock: ExecutionLock = {
     date: r.date, contractSum: number(r.contractSum), retentionPercent: Math.min(100, Math.max(0, number(r.retentionPercent))),
-    advancePayment: Math.max(0, number(r.advancePayment)), vatShare: Math.max(0, number(r.vatShare)), rows, missing: number(r.missing),
+    advancePayment: Math.max(0, number(r.advancePayment)), vatShare: Math.max(0, number(r.vatShare)), rows, missing: count(r.missing),
   };
   if (typeof r.vatPercent === 'number' && Number.isFinite(r.vatPercent) && r.vatPercent > 0) lock.vatPercent = r.vatPercent;
   return lock;
@@ -127,9 +129,10 @@ export function addTerm(data: ExecutionData, id: string, period: { periodStart?:
 
 /** Changes the description or the period of a term; an empty date clears it. A locked term stays as it is. */
 export function updateTerm(data: ExecutionData, termId: string, patch: { description?: string; periodStart?: string; periodEnd?: string }): ExecutionData {
+  if (isFrozen(data, termId)) return data;
   return {
     terms: data.terms.map(term => {
-      if (term.id !== termId || term.locked) return term;
+      if (term.id !== termId) return term;
       const next: ExecutionTerm = { ...term };
       if (patch.description !== undefined) next.description = patch.description;
       for (const key of ['periodStart', 'periodEnd'] as const) {
@@ -145,16 +148,17 @@ export function updateTerm(data: ExecutionData, termId: string, patch: { descrip
 
 /** Removes a term with its quantities; the other terms keep their number. A locked term stays. */
 export function removeTerm(data: ExecutionData, termId: string): ExecutionData {
-  if (!data.terms.some(term => term.id === termId && !term.locked)) return data;
+  if (!data.terms.some(term => term.id === termId) || isFrozen(data, termId)) return data;
   const numbers = termNumbers(data);
   return { terms: data.terms.map((term, index) => ({ ...term, number: numbers[index] })).filter(term => term.id !== termId) };
 }
 
 /** Sets what posts got executed in one term, by item id; zero removes an entry. A locked term stays as it is. */
 export function setTermQuantities(data: ExecutionData, termId: string, entries: Record<string, number>): ExecutionData {
+  if (isFrozen(data, termId)) return data;
   return {
     terms: data.terms.map(term => {
-      if (term.id !== termId || term.locked) return term;
+      if (term.id !== termId) return term;
       const quantities = { ...term.quantities };
       for (const [itemId, quantity] of Object.entries(entries)) {
         if (Number.isFinite(quantity) && quantity !== 0) quantities[itemId] = quantity;
@@ -394,6 +398,16 @@ export function openBefore(data: ExecutionData, termId: string): number {
   return data.terms.slice(0, Math.max(index, 0)).filter(term => !term.locked).length;
 }
 
+/**
+ * Whether a term can no longer change: it is locked, or a later term is. That
+ * later one was drawn up on top of it, so it holds also when the term's own
+ * lock is gone (a file that got damaged).
+ */
+export function isFrozen(data: ExecutionData, termId: string | null): boolean {
+  const index = data.terms.findIndex(term => term.id === termId);
+  return index >= 0 && data.terms.slice(index).some(term => term.locked);
+}
+
 /** A locked term can be opened again when no later term is locked: that one was drawn up on top of it. */
 export function canUnlock(data: ExecutionData, termId: string): boolean {
   const index = data.terms.findIndex(term => term.id === termId);
@@ -551,13 +565,35 @@ export interface TermsOverview {
   termAmounts: Map<string, number[]>;
   /** The amount of each term over all posts. */
   termTotals: number[];
+  /**
+   * What each term added at contract level, as on its payment certificate:
+   * the value of the work up to the term, less that up to the term before.
+   * Each with the contract sum it counts with, so the terms add up to the
+   * value of the work today.
+   */
+  termValues: number[];
 }
 
-/** Every term next to the others: what each one added per row. */
-export function buildTermsOverview(items: readonly CostItem[], data: ExecutionData): TermsOverview {
+/**
+ * Every term next to the others: what each one added per row. The rows are
+ * those of the latest term; a locked term may have had other rows, so a row
+ * it did not have stays at zero there. `contractSum` is the sum of today,
+ * which the open terms count with.
+ */
+export function buildTermsOverview(items: readonly CostItem[], data: ExecutionData, contractSum = 0): TermsOverview {
   const statements = data.terms.map(term => buildExecutionStatement(items, data, term.id));
   const latest = statements[statements.length - 1] ?? buildExecutionStatement(items, data, null);
-  const termAmounts = new Map<string, number[]>(latest.rows.map(row => [row.id, []]));
-  for (const statement of statements) for (const row of statement.rows) termAmounts.get(row.id)?.push(row.termAmount);
-  return { rows: latest.rows, totals: latest.totals, termAmounts, termTotals: statements.map(statement => statement.totals.termAmount) };
+  const termAmounts = new Map<string, number[]>(latest.rows.map(row => [row.id, statements.map(() => 0)]));
+  statements.forEach((statement, index) => {
+    for (const row of statement.rows) {
+      const amounts = termAmounts.get(row.id);
+      if (amounts) amounts[index] = row.termAmount;
+    }
+  });
+  const values = statements.map((statement, index) => valueOfWork(statement.totals, termContractSum(data, data.terms[index].id, contractSum)));
+  return {
+    rows: latest.rows, totals: latest.totals, termAmounts,
+    termTotals: statements.map(statement => statement.totals.termAmount),
+    termValues: values.map((value, index) => value - (index > 0 ? values[index - 1] : 0)),
+  };
 }

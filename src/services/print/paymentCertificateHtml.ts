@@ -75,6 +75,9 @@ export function paymentCertificateRowsHtml(certificate: PaymentCertificate | nul
       + `<td class="number">${escapeHtml(line.share)}</td><td class="number">${amount.format(line.amount)}</td></tr>`;
   }
   html += `<tr class="progress-note"><td colspan="${COLS}" class="desc">${escapeHtml(paymentCertificateNote(certificate, ctx))}</td></tr>`;
+  if (certificate.missing > 0) {
+    html += `<tr class="progress-note"><td colspan="${COLS}" class="desc">${escapeHtml(ctx.t('progress.missing', { number: certificate.missing }))}</td></tr>`;
+  }
   return html;
 }
 

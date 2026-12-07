@@ -36,6 +36,8 @@ export interface PaymentCertificate {
   vatPercent: number | null;
   vat: number;
   payableInclVat: number;
+  /** Posts with booked quantities that are no longer in the estimate; they do not count. */
+  missing: number;
 }
 
 /** The part of an advance that is settled once this value of work is reached: in step with the work, never more than the advance. */
@@ -48,27 +50,36 @@ function advanceSettled(terms: PaymentTerms, value: number): number {
  * `items` are the rows of the chosen variant with their totals (see
  * `variantCalculatedItems`); `today` what an open term counts with (see
  * `paymentTermsOf`). A locked term counts with what it kept, and the term
- * before it comes off as it stood on its own certificate. Null for an unknown term.
+ * before it comes off as it stood on its own certificate. The advance is
+ * followed from the first term on: what an earlier term settled stays settled,
+ * also when the contract sum grew since. Amounts are in cents at the finest,
+ * as the paper shows them. Null for an unknown term.
  */
 export function buildPaymentCertificate(items: readonly CostItem[], data: ExecutionData, termId: string, today: PaymentTerms, digits = 2): PaymentCertificate | null {
   const index = data.terms.findIndex(term => term.id === termId);
   if (index < 0) return null;
   const term = data.terms[index];
-  const scale = 10 ** digits;
+  const scale = 10 ** Math.min(2, Math.max(0, digits));
   const round = (value: number) => { const rounded = Math.round(value * scale) / scale; return rounded === 0 ? 0 : rounded; };
 
-  const terms = termPaymentTerms(data, termId, today);
-  const statement = buildExecutionStatement(items, data, termId);
-  const valueToDate = round(valueOfWork(statement.totals, terms.contractSum));
-
-  // The term before this one, as its own certificate had it.
-  const before = index > 0 ? data.terms[index - 1] : null;
-  const termsBefore = before ? termPaymentTerms(data, before.id, today) : terms;
-  const previous = before ? round(valueOfWork(buildExecutionStatement(items, data, before.id).totals, termsBefore.contractSum)) : 0;
-
-  const thisTerm = round(valueToDate - previous);
+  // Every certificate from the first one on: each takes the value of the one before and what is settled of the advance so far.
+  let terms = today;
+  let statement = buildExecutionStatement(items, data, data.terms[0].id);
+  let valueToDate = 0, previous = 0, thisTerm = 0, advance = 0, settled = 0;
+  for (let at = 0; at <= index; at++) {
+    const id = data.terms[at].id;
+    terms = termPaymentTerms(data, id, today);
+    if (at > 0) statement = buildExecutionStatement(items, data, id);
+    previous = valueToDate;
+    valueToDate = round(valueOfWork(statement.totals, terms.contractSum));
+    thisTerm = round(valueToDate - previous);
+    advance = advanceSettled(terms, valueToDate) - settled;
+    // A term that adds work never hands back advance; and no more is settled than there is left.
+    if (thisTerm >= 0) advance = Math.max(0, advance);
+    advance = round(Math.min(advance, Math.max(0, terms.advancePayment - settled)));
+    settled = round(settled + advance);
+  }
   const retention = round(thisTerm * terms.retentionPercent / 100);
-  const advance = round(advanceSettled(terms, valueToDate) - (before ? advanceSettled(termsBefore, previous) : 0));
   const payableExclVat = round(thisTerm - retention - advance);
   const vat = round(payableExclVat * terms.vatShare);
   return {
@@ -85,5 +96,6 @@ export function buildPaymentCertificate(items: readonly CostItem[], data: Execut
     vatPercent: terms.vatShare > 0 ? terms.vatPercent ?? null : null,
     vat,
     payableInclVat: round(payableExclVat + vat),
+    missing: statement.missing,
   };
 }

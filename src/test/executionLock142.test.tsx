@@ -11,7 +11,7 @@ import { makeCostItem } from '@/services/importers/core';
 import { serializeProject, deserializeProject } from '@/services/file/fileService';
 import { progressReportFor } from '@/services/print/progressReportRequest';
 import {
-  buildExecutionStatement, buildTermsOverview, canUnlock, lockTerm, openBefore, readExecution, removeTerm, setTermQuantities, termContractSum, termPaymentTerms, unlockTerm,
+  buildExecutionStatement, buildTermsOverview, canUnlock, isFrozen, lockTerm, openBefore, readExecution, removeTerm, setTermQuantities, termContractSum, termPaymentTerms, unlockTerm,
   updateTerm,
   type ExecutionPostRow,
 } from '@/services/execution/executionStatement';
@@ -140,6 +140,65 @@ describe('locking a term (issue #142)', () => {
     // Term 1 at the price of then (40 × 50), term 2 at the price of today (25 × 60 + 5 × 200).
     expect(overview.termTotals).toEqual([2000, 2500]);
     expect(overview.termAmounts.get('a')).toEqual([2000, 1500]);
+  });
+
+  it('all terms next to each other: a post added after the lock stays in the column of its own term', () => {
+    const locked = lockTerm(twoTerms, 't1', sampleItems(), terms(7000), '2026-11-02');
+    // Afterwards post c comes in above post a (10 m² at 100), and term 2 books 2 m² of it.
+    const c = makeCostItem({ id: 'c', code: '21.05', description: 'Fundering', rowType: 'begrotingspost', depth: 1, parentId: 'h1', unit: 'm²', quantity: 10, materialPrice: 100 });
+    const later = sampleItems(60);
+    const items = recalculateItems([later[0], c, ...later.slice(1)]);
+    const data = setTermQuantities(locked, 't2', { c: 2 });
+    const overview = buildTermsOverview(items, data, 9000);
+    // Term 1 did not have post c: nothing there, and the 200 stands under term 2.
+    expect(overview.termAmounts.get('c')).toEqual([0, 200]);
+    expect(overview.termAmounts.get('a')).toEqual([2000, 1500]);
+    expect(overview.termAmounts.get('b')).toEqual([0, 1000]);
+    expect(overview.termTotals).toEqual([2000, 2700]);
+    // At contract level each term as on its certificate: term 1 with its own sum of 7000 (2000 of 7000 done),
+    // term 2 what the value of today (5100 of 9000 in direct costs, of a sum of 9000) adds to that.
+    expect(overview.termValues).toEqual([2000, 3100]);
+    // Without terms there is nothing to show.
+    expect(buildTermsOverview(items, { terms: [] }, 9000).termValues).toEqual([]);
+  });
+
+  it('a term below a locked one stays as it is, also when its own lock got lost', () => {
+    const both = lockTerm(twoTerms, 't2', sampleItems(), terms(8400), '2026-12-01');
+    const { locked: _lost, ...open } = both.terms[0];
+    const damaged: ExecutionData = { terms: [open, both.terms[1], { id: 't3', description: '', quantities: {} }] };
+    expect(isFrozen(damaged, 't1')).toBe(true);
+    expect(isFrozen(damaged, 't2')).toBe(true);
+    expect(isFrozen(damaged, 't3')).toBe(false);
+    expect(isFrozen(damaged, 'nope')).toBe(false);
+    expect(isFrozen(damaged, null)).toBe(false);
+    expect(setTermQuantities(damaged, 't1', { a: 90 })).toBe(damaged);
+    expect(updateTerm(damaged, 't1', { description: 'anders', periodEnd: '2026-10-15' })).toBe(damaged);
+    expect(removeTerm(damaged, 't1')).toBe(damaged);
+    // The open term after them takes changes as before.
+    expect(setTermQuantities(damaged, 't3', { a: 5 }).terms[2].quantities).toEqual({ a: 5 });
+    // Locking it again closes the gap, with the estimate of today.
+    expect(lockTerm(damaged, 't1', sampleItems(), terms(8400), '2026-12-02').terms[0].locked).toMatchObject({ date: '2026-12-02' });
+  });
+
+  it('a lock in a damaged file reads its depths and its count as whole numbers, not below zero', () => {
+    const raw = { terms: [{ id: 't1', description: '', quantities: {}, locked: {
+      date: '2026-11-02', contractSum: 100, missing: -3.5,
+      rows: [{ kind: 'chapter', id: 'h', depth: -2 }, { kind: 'post', id: 'p', depth: 1.7, under: 'h' }, { kind: 'post', id: 'q', depth: 'deep' }],
+    } }] };
+    const lock = readExecution(raw).terms[0].locked!;
+    expect(lock.missing).toBe(0);
+    expect(lock.rows.map(row => row.depth)).toEqual([0, 1, 0]);
+  });
+
+  it('a VAT rate is named only when the whole sum carries it', () => {
+    const vat = makeCostItem({ id: 'vat', description: 'BTW', rowType: 'staart_btw', depth: 0, parentId: null, staartPercentage: 21 });
+    const withVat = recalculateItems([...sampleItems(), vat]);
+    expect(paymentTermsOf(undefined, withVat)).toMatchObject({ vatShare: 0.21, vatPercent: 21 });
+    // Half of the sum without VAT: the amount is not 21% of the whole, so the certificate takes the mix and names no rate.
+    const half = withVat.map(item => (item.id === 'vat' ? { ...item, total: item.total / 2 } : item));
+    const read = paymentTermsOf(undefined, half);
+    expect(read.vatShare).toBeCloseTo(0.105);
+    expect(read.vatPercent).toBeUndefined();
   });
 
   it('the lock survives the project file; a broken lock reads as an open term', () => {
