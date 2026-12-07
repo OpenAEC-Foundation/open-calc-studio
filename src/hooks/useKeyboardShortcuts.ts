@@ -42,7 +42,7 @@ export function useKeyboardShortcuts(options: { onOpenSettings?: () => void } = 
   openSettings.current = options.onOpenSettings;
   const {
     insertRegelBelow, undo, redo, setItems, items, pushHistory,
-    activeRow, deleteItem, activeCol,
+    activeRow, activeCol,
     copyItems, cutItems, pasteItems, clipboardItems,
   } = useAppStore();
   const { newFile, saveFile, saveFileAs, openFile } = useFileOperations();
@@ -134,20 +134,14 @@ export function useKeyboardShortcuts(options: { onOpenSettings?: () => void } = 
         const activeItem = cur.find((i) => i.id === activeItemId);
         pushHistory(items, i18next.t('history.newRow'));
         insertRegelBelow(activeItem?.id ?? null);
-      } else if (e.key === 'Delete' && inGrid && !isEditing && !isInInput) {
-        // Delete selected rows
-        const selected = getSelectedItems();
-        if (selected.length > 0) {
-          e.preventDefault();
-          pushHistory(items, i18next.t('history.delete'));
-          for (let i = selected.length - 1; i >= 0; i--) {
-            deleteItem(selected[i].id);
-          }
-        }
       }
+      // Geen Delete hier: het grid handelt die toets zelf af (cellen leegmaken,
+      // useGridNavigation). Een tak die hier regels verwijderde kwam in het grid
+      // nooit aan de beurt en greep alleen nog in een venster binnen het grid
+      // (de hoeveelheidskiezer), waar hij ongevraagd regels weghaalde.
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [insertRegelBelow, undo, redo, setItems, items, pushHistory, activeRow, activeCol, deleteItem, newFile, saveFile, saveFileAs, openFile, copyItems, cutItems, pasteItems, clipboardItems]);
+  }, [insertRegelBelow, undo, redo, setItems, items, pushHistory, activeRow, activeCol, newFile, saveFile, saveFileAs, openFile, copyItems, cutItems, pasteItems, clipboardItems]);
 }

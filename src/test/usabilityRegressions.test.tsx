@@ -106,14 +106,16 @@ describe('Usability audit regressions: protect estimate data and navigation',()=
 });
 
 describe('additional editing and dialog safeguards', () => {
- it('keeps grid Delete available and undoable inside the actual grid', async () => {
+ it('leaves Delete to the grid: the global shortcuts never remove rows', async () => {
+  // The grid's own handler (useGridNavigation) clears cells on Delete. A window-level
+  // branch that removed the selected rows only ever ran outside that handler, e.g. on a
+  // button in the quantity picker, which sits inside .cost-grid-wrapper.
   const state=useAppStore.getState();state.setActiveCell(state.getGridRows().findIndex(item=>item.id===post),1,post);
-  function Harness(){useKeyboardShortcuts();return <div className="cost-grid-wrapper" tabIndex={0}>Grid</div>;}
-  await mount(<Harness/>);const target=node.querySelector('div')!;target.focus();
+  function Harness(){useKeyboardShortcuts();return <div className="cost-grid-wrapper"><button>Picker tab</button></div>;}
+  await mount(<Harness/>);const target=button('Picker tab');target.focus();
   await act(async()=>target.dispatchEvent(new KeyboardEvent('keydown',{key:'Delete',bubbles:true,cancelable:true})));
-  expect(useAppStore.getState().items.some(item=>item.id===post)).toBe(false);
-  expect(useAppStore.getState().undoStack).toHaveLength(1);
-  await act(async()=>state.setItems(state.undo()!));expect(row().normUnitPrice).toBe(10);
+  expect(useAppStore.getState().items.some(item=>item.id===post)).toBe(true);
+  expect(useAppStore.getState().undoStack).toHaveLength(0);
  });
  it('does not intercept contenteditable undo or delete keys in dialogs', async () => {
   const state=useAppStore.getState();state.pushHistory(state.items,'Price');state.updateItem(post,'normUnitPrice',20);
