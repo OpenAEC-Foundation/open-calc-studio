@@ -4,7 +4,7 @@ import { useAppStore } from '@/state/appStore';
 import { useMoney } from '@/hooks/useMoney';
 import { useVariantItems } from '@/hooks/useVariantItems';
 import { currencyDigits, currencySymbol, decimalSeparator, formatDecimals, formatNumberForEdit, getNumberLocale, parseLocaleNumber } from '@/utils/formatting';
-import { getStaartBreakdown } from '@/services/calculation/calculator';
+import { estimateTotals } from '@/services/grid/estimateTotals';
 import { effectiveContractSum } from '@/services/contract/contractInfo';
 import {
   addTerm, buildExecutionStatement, buildTermsOverview, contractFactor, filterCounts, nextPeriod, parsePercent, periodOverlapsEarlier, periodReversed,
@@ -434,7 +434,8 @@ export const ExecutionView: React.FC = () => {
 
   const statement = useMemo(() => buildExecutionStatement(items, execution, termId), [items, execution, termId]);
   const overview = useMemo(() => (mode === 'terms' ? buildTermsOverview(items, execution) : null), [mode, items, execution]);
-  const contractSum = effectiveContractSum(schedule.contract, getStaartBreakdown(items).aanneemsomExcl);
+  // Without an agreed sum: the total excl. VAT the header of the estimate shows, rounding and all markups included.
+  const contractSum = effectiveContractSum(schedule.contract, estimateTotals(items).excl);
   const rows = useMemo(() => visibleRows(statement.rows, filter, collapsed, kept), [statement.rows, filter, collapsed, kept]);
   const counts = useMemo(() => filterCounts(statement.rows), [statement.rows]);
   const chapterIds = useMemo(() => statement.rows.filter(row => row.kind === 'chapter').map(row => row.id), [statement.rows]);
