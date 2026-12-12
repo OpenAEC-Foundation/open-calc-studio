@@ -107,7 +107,7 @@ describe('listCommands', () => {
     }
     expect(commands.find((c) => c.id === 'home.paste')).toMatchObject({ label: 'Paste', location: 'Budget › Clipboard', shortcut: 'Ctrl+V' });
     expect(commands.find((c) => c.id === 'home.undo')?.shortcut).toBe('Ctrl+Z');
-    expect(commands.find((c) => c.id === 'nav.report')).toMatchObject({ label: 'Reports', location: 'Workspace navigation › Workspace' });
+    expect(commands.find((c) => c.id === 'nav.report')).toMatchObject({ label: 'Reports', location: 'Workspace navigation › Estimating' });
   });
 
   it('follows the language of the app', async () => {
