@@ -234,6 +234,8 @@ html.cursor-col-resizing * { cursor: col-resize !important; }
   align-items: stretch;
 }
 .hm-column { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+/* The panels float free in the view, so they round like the fields inside them. */
+.urenstaart-view .oa-panel { border-radius: var(--oa-radius-medium); overflow: hidden; }
 .hm-panel { min-width: 0; }
 /* Titles in the body font: this view is read, so plain headings rather than mono labels. */
 .hm-panel-title { flex: 1; margin: 0; font: var(--oa-weight-semibold) 13px / 1.3 var(--oa-font-body); color: var(--oa-text); }
