@@ -25,7 +25,7 @@ Het eerste tabblad, **Bestand**, opent het bestandsmenu: **Nieuw**, **Openen**, 
 
 ### Werkruimtenavigatie
 
-Met de kolom links wissel je tussen weergaven van dezelfde begroting. Onder **Werkruimte** staan **Begroting** (het grid), **Controlecentrum**, **Prompt & Begroot**, **Begeleid begroten**, **Uren & opslagen** en **Rapporten**. Onder **Tekeningen & gegevens** staan **3D & hoeveelheden**, **PDF & metingen**, **Rekenbladen** en **IFC-gegevens**. **Projecten & bestanden** bovenaan opent het startpaneel met nieuw, openen, de voorbeeldbegroting en recente bestanden. Met **Menu inklappen** onderaan wordt de kolom smal, met alleen icoontjes.
+Met de kolom links wissel je tussen weergaven van dezelfde begroting. Onder **Begroten** staan **Begroting** (het grid), **Uren & opslagen**, **Rapporten** en **Controlecentrum**, en onder een lijntje **Begeleid begroten** en **Prompt & Begroot**. Onder **Tekeningen & gegevens** staan **PDF & metingen**, **3D & hoeveelheden**, **Rekenbladen** en **IFC-gegevens**. **Projecten & bestanden** bovenaan opent het startpaneel met nieuw, openen, de voorbeeldbegroting en recente bestanden. Met **Menu inklappen** onderaan wordt de kolom smal, met alleen icoontjes.
 
 ### Het begrotingsgrid
 

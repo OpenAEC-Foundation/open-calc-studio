@@ -46,6 +46,9 @@
 .workspace-brand, .workspace-open, .workspace-nav-footer { flex-shrink: 0; }
 .workspace-nav section + section { margin-top: var(--oa-space-xl); }
 .workspace-nav h2 { padding: 0 12px; margin: 0 0 8px; font-weight: 400; }
+/* A thin rule instead of a heading (guided estimate, prompt): close to the views above it. */
+.workspace-nav section + section.workspace-nav-divided { margin-top: 4px; }
+.workspace-nav-divided::before { content: ""; display: block; height: 1px; margin: 0 12px 4px; background: var(--oa-border-strong); }
 /* Een tekst die ooit toch te lang is: afkappen met … in plaats van een tweede regel. */
 .workspace-nav-item > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .workspace-nav-item {
