@@ -183,52 +183,116 @@ html.cursor-col-resizing * { cursor: col-resize !important; }
   min-height: 0;
 }
 
-/* ── Uren & Staart full-screen panels ── */
-/* Uren & Staart as a full content view (own bottom-nav tab): hours overview
-   and tail-cost cascade side by side, filling the content area. */
+/* ── Hours & markups view ── */
+/* Built from the app's own components: oa-panel (+ header with mono label),
+   oa-table and oa-field. This block only adds layout, number alignment and the
+   statement hierarchy (indented markups, ruled subtotals, double-ruled total).
+   Narrow content areas stack the two columns (container query). */
 .urenstaart-view {
-  display: flex;
-  gap: 24px;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  overflow: auto;
   flex: 1;
   height: 100%;
-  padding: 8px 16px;
-  background: var(--theme-surface, var(--theme-bg));
-}
-.wpcalc-fullscreen-panel {
-  flex: 1;
   overflow: auto;
-  padding: 16px;
+  padding: 12px 16px;
+  background: var(--theme-bg);
+  container-type: inline-size;
 }
-.wpcalc-fullscreen-panel h3 {
-  margin-bottom: 12px;
-  font-size: 1em;
-  font-weight: 700;
+.hm-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: var(--oa-size-body);
+  color: var(--oa-text);
 }
-.wpcalc-bottom-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.8em;
+
+/* Key figures: one panel, cells split by the panel's border colour. */
+.oa-panel.hm-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
 }
-.wpcalc-bottom-table th {
-  text-align: left;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-bottom: 1px solid var(--theme-border);
-  color: var(--theme-text-muted, #888);
+.hm-figure {
+  display: grid;
+  gap: 2px;
+  padding: 6px 16px;
+  min-width: 0;
+  box-shadow: -1px 0 0 var(--oa-border);
+}
+.hm-figure-value {
+  font: var(--oa-weight-semibold) 16px / 1.3 var(--oa-font-numbers);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.wpcalc-bottom-table td {
-  padding: 2px 8px;
-  border-bottom: 1px solid var(--theme-grid-line, rgba(128,128,128,0.15));
+
+/* Two columns; the last panel on the left grows, so both columns end on the same line. */
+.hm-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 10px;
+  align-items: stretch;
+}
+.hm-column { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+/* The panels float free in the view, so they round like the fields inside them. */
+.urenstaart-view .oa-panel { border-radius: var(--oa-radius-medium); overflow: hidden; }
+.hm-panel { min-width: 0; }
+/* Titles in the body font: this view is read, so plain headings rather than mono labels. */
+.hm-panel-title { flex: 1; margin: 0; font: var(--oa-weight-semibold) 13px / 1.3 var(--oa-font-body); color: var(--oa-text); }
+.hm-figure-label { font-size: 12px; color: var(--oa-text-secondary); }
+.hm-panel-fill { flex: 1; }
+.hm-panel-body { padding: 0 8px 4px; overflow-x: auto; }
+@container (max-width: 860px) {
+  .hm-columns { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Tables: the app's oa-table; fixed number columns so long names cannot push them out. */
+.hm-table { table-layout: fixed; }
+.hm-table .hm-num {
+  text-align: right;
   white-space: nowrap;
+  font-family: var(--oa-font-numbers);
+  font-variant-numeric: tabular-nums;
 }
-.wpcalc-bottom-table .wpcalc-bottom-total td {
-  font-weight: 700;
-  border-top: 1px solid var(--theme-border);
+.hm-col-hours { width: 76px; }
+.hm-col-rate { width: 84px; }
+.hm-col-amount { width: 112px; }
+.hm-col-pct { width: 88px; }
+.hm-col-base { width: 96px; }
+/* Names wrap to a second line; a longer one ends in "…" there (full text on hover). */
+.hm-table td:first-child { line-height: 16px; padding-top: 4px; padding-bottom: 4px; }
+.hm-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
+
+/* Statement hierarchy. */
+.hm-in td:first-child { padding-left: 20px; }
+.hm-lead td { font-weight: var(--oa-weight-semibold); }
+.hm-sub td { font-weight: var(--oa-weight-semibold); border-top: 1px solid var(--oa-border-strong); }
+.hm-final td {
+  font-weight: var(--oa-weight-semibold);
+  border-top: 1px solid var(--oa-border-strong);
+  border-bottom: 3px double var(--oa-border-strong);
+}
+.hm-table tbody tr.hm-sub:hover, .hm-table tbody tr.hm-final:hover, .hm-table tbody tr.hm-lead:hover { background: none; }
+.hm-table tr.hm-gap td { height: 6px; padding: 0; border-bottom: 0; }
+.hm-table tbody tr.hm-gap:hover { background: none; }
+.hm-table tr:has(+ tr.hm-gap) td { border-bottom: 0; }
+.hm-muted, .hm-muted td { color: var(--oa-text-secondary); }
+.hm-nil { color: var(--oa-text-secondary); }
+.hm-note { font-size: var(--oa-size-label); line-height: 14px; white-space: normal; }
+
+/* Fields: the app's compact oa-field, right-aligned numbers, filling their column. */
+.hm-input { width: 100%; text-align: right; font-family: var(--oa-font-numbers); font-variant-numeric: tabular-nums; }
+.hm-sub .hm-input { font-weight: var(--oa-weight-semibold); }
+/* The total excl. VAT holds a field: a taller row keeps it clear of the rule above. */
+.hm-table tr.hm-excl td { height: 36px; }
+select.oa-field.hm-select { width: 100%; max-width: 180px; padding-left: 6px; padding-right: 18px; background-position: calc(100% - 10px) 10px, calc(100% - 6px) 10px; }
 
 .grid-cell-editor-textarea {
   font-family: inherit;

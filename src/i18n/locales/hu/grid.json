@@ -212,7 +212,9 @@
     "vatBaseComputedTitle": "Az alapot a „Kedv. áfa” jelöléssel ellátott részekből (kattintson jobb gombbal egy sorra a táblázatban) arányosan, a felárakkal együtt számítjuk.",
     "vatBaseManualTitle": "Az az alap (áfa nélküli összeg), amelyre a kedvezményes kulcs vonatkozik; a maradékra a normál kulcs érvényes. Üresen = nincs kedvezményes kulcsú rész. Tipp: a részeket jobb gomb → Kedvezményes áfakulcs paranccsal jelölje meg.",
     "finalAmountTitle": "Adja meg a végleges összeget áfa nélkül (felárakkal): a kerekítés automatikusan a különbözet lesz; hagyja üresen az automatikus kerekítéshez",
-    "noReducedRate": "{{country}} nem alkalmaz kedvezményes {{name}}-kulcsot az építőiparban: a „Kedvezményes áfakulcs” jelölésű sorokra {{rate}}% vonatkozik."
+    "noReducedRate": "{{country}} nem alkalmaz kedvezményes {{name}}-kulcsot az építőiparban: a „Kedvezményes áfakulcs” jelölésű sorokra {{rate}}% vonatkozik.",
+    "roundingOff": "nincs",
+    "roundingCustom": "saját"
   },
   "undo": {
     "moveRow": "Sor mozgatása",

@@ -212,7 +212,9 @@
     "vatBaseComputedTitle": "Dasar dihitung dari bagian yang ditandai \"PPN rendah\" (klik kanan sebuah baris di tabel), secara proporsional termasuk biaya tambahan.",
     "vatBaseManualTitle": "Dasar (nilai tanpa PPN) yang dikenai tarif rendah; tarif normal berlaku untuk sisanya. Kosong = tidak ada bagian bertarif rendah. Tip: tandai bagian lewat klik kanan → Tarif PPN rendah.",
     "finalAmountTitle": "Masukkan nilai akhir tanpa PPN (termasuk biaya tambahan): pembulatan otomatis menjadi selisihnya; kosongkan untuk membulatkan otomatis",
-    "noReducedRate": "{{country}} tidak memiliki tarif {{name}} rendah untuk konstruksi: baris yang ditandai \"Tarif PPN rendah\" dikenai {{rate}}%."
+    "noReducedRate": "{{country}} tidak memiliki tarif {{name}} rendah untuk konstruksi: baris yang ditandai \"Tarif PPN rendah\" dikenai {{rate}}%.",
+    "roundingOff": "tidak ada",
+    "roundingCustom": "sendiri"
   },
   "undo": {
     "moveRow": "Pindahkan baris",

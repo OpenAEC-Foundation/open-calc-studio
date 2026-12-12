@@ -212,7 +212,9 @@
     "vatBaseComputedTitle": "Cơ sở tính thuế được tính từ các phần đánh dấu \"GTGT thấp\" (bấm chuột phải vào một dòng trong bảng), theo tỷ lệ và đã gồm chi phí cộng thêm.",
     "vatBaseManualTitle": "Cơ sở tính thuế (số tiền chưa thuế GTGT) áp thuế suất thấp; phần còn lại áp thuế suất chuẩn. Để trống = không có phần thuế suất thấp. Mẹo: đánh dấu các phần bằng cách bấm chuột phải → Thuế suất GTGT thấp.",
     "finalAmountTitle": "Nhập số tiền cuối cùng chưa thuế GTGT (đã gồm chi phí cộng thêm): phần làm tròn sẽ tự động thành chênh lệch; xóa trống để làm tròn tự động",
-    "noReducedRate": "{{country}} không có thuế suất {{name}} giảm cho xây dựng: các dòng được đánh dấu \"Thuế suất GTGT thấp\" chịu {{rate}}%."
+    "noReducedRate": "{{country}} không có thuế suất {{name}} giảm cho xây dựng: các dòng được đánh dấu \"Thuế suất GTGT thấp\" chịu {{rate}}%.",
+    "roundingOff": "không",
+    "roundingCustom": "tự nhập"
   },
   "undo": {
     "moveRow": "Di chuyển dòng",

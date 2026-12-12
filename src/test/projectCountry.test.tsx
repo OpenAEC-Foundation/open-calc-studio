@@ -176,14 +176,14 @@ describe('low tax row without a reduced rate', () => {
       chooseProjectCountry('AU');
       await act(async () => root!.render(<UrenStaartView />));
       const low = node.querySelector('tr[aria-disabled="true"]');
-      expect(low?.textContent).toContain('GST low:');
+      expect(low?.textContent).toContain('GST low');
       expect(low?.textContent).toContain('Australia has no reduced GST rate for construction: rows marked low pay 10%.');
       expect(low?.querySelector('input')).toBeNull();
 
       chooseProjectCountry('NL');
       await act(async () => root!.render(<UrenStaartView />));
       expect(node.querySelector('tr[aria-disabled="true"]')).toBeNull();
-      expect(node.textContent).toContain('Btw low:');
+      expect(node.textContent).toContain('Btw low');
     });
   });
 });
