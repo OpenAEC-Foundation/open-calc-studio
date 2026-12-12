@@ -31,7 +31,7 @@
   "tourBack": "Tillbaka",
   "tourDone": "Klar",
   "welcomeTitle": "Välkommen till Open Calc Studio",
-  "welcomeText": "Ny här? En kort rundtur visar dig på två minuter hur en kalkyl är uppbyggd, var du ställer in timpriser och påslag och hur du skriver ut en rapport. Ingenting ändras i din kalkyl.",
+  "welcomeText": "Ny här? En kort rundtur visar dig på ungefär en minut var allt finns. Ingenting ändras i din kalkyl.",
   "welcomeLater": "Du kan också ta rundturen senare, via {{help}}.",
   "welcomeNo": "Nej tack"
 }

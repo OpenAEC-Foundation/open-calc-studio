@@ -4,10 +4,10 @@ import type { RibbonTabId } from '@/components/ribbon/ribbonCommands';
 import type { ContentTab } from '@/state/slices/uiSlice';
 
 /**
- * The tour of the help: a short walk along the ribbon, the estimate, the
- * hours and markups and the reports. Each step points at a part of the screen;
- * the words are in `tourTexts.ts`. `HelpTour` shows it; the welcome of a first
- * start and the help page start it with `requestTour()`.
+ * The tour of the help: a short walk along the screen that says where
+ * everything is. Each step points at one part; the words are in
+ * `tourTexts.ts`. `HelpTour` shows it; the welcome of a first start and the
+ * help page start it with `requestTour()`.
  */
 export interface TourStep {
   id: string;
@@ -25,36 +25,30 @@ const ribbonGroupOf = (helpId: string) => (root: ParentNode) =>
   root.querySelector(`[data-help-id="${helpId}"]`)?.closest('.ribbon-group');
 
 /**
- * The steps, in the order of the work: build the estimate, set hours and
- * markups, print a report. A step whose part is not there (no title bar in a
- * hosted app, no estimate open) is left out by `HelpTour`.
+ * The steps, from the top of the screen down and then along the views. A step
+ * whose part is not there (no title bar in a hosted app, no estimate open) is
+ * left out by `HelpTour`. Each step points at a whole part of the screen, not
+ * at something inside it, so the tour keeps working when a view is redesigned.
  *
  * Only the desktop app can draw a report on screen; the browser version shows
- * a notice there. So in the browser the tour points at the report buttons
- * without opening the Reports view, and has no step for the preview.
+ * a notice there. So the desktop app opens the Reports view behind the card,
+ * and the browser leaves the view as it is and only shows the report buttons.
  */
 export function tourSteps(desktop: boolean): TourStep[] {
-  const steps: TourStep[] = [
+  return [
     { id: 'intro' },
-    { id: 'file', targets: [css('.ribbon-tab.file-tab')] },
     { id: 'tabs', targets: [css('.ribbon-tabs')] },
     { id: 'rows', ribbonTab: 'home', view: 'grid', targets: [ribbonGroupOf('home.chapter')] },
     { id: 'grid', view: 'grid', targets: [css('.cost-grid')] },
     { id: 'total', view: 'grid', targets: [css('.grid-totals')] },
     { id: 'nav', targets: [css('.workspace-nav')] },
-    { id: 'hours', view: 'urenstaart', targets: [css('.urenstaart-view .wpcalc-fullscreen-panel:nth-child(1)'), css('.urenstaart-view')] },
-    { id: 'markups', view: 'urenstaart', targets: [css('.urenstaart-view .wpcalc-fullscreen-panel:nth-child(2)'), css('.urenstaart-view')] },
+    { id: 'hours', view: 'urenstaart', targets: [css('.urenstaart-view')] },
     { id: 'reports', ribbonTab: 'rapportage', view: desktop ? 'rapport' : undefined, targets: [css('.ribbon-content-wrapper')] },
-  ];
-  if (desktop) steps.push({ id: 'preview', view: 'rapport', targets: [css('.report-preview')] });
-  steps.push(
-    { id: 'quick', targets: [css('.titlebar-quick-access')] },
     { id: 'help', targets: [css('.titlebar-help-btn'), css('.ribbon-tab.file-tab')] },
-  );
-  return steps;
+  ];
 }
 
-/** Every step the tour can have (the desktop app shows them all). */
+/** The steps of the tour, as the desktop app has them. */
 export const TOUR_STEPS: readonly TourStep[] = tourSteps(true);
 
 /**
@@ -64,7 +58,6 @@ export const TOUR_STEPS: readonly TourStep[] = tourSteps(true);
  */
 export function tourLabels(): Record<string, string> {
   const ribbon = (key: string) => String(i18next.t(key, { ns: 'ribbon' }));
-  const common = (key: string) => String(i18next.t(key, { ns: 'common' }));
   const help = (key: string) => String(i18next.t(key, { ns: 'help' }));
   return {
     file: ribbon('tabs.file'),
@@ -72,17 +65,9 @@ export function tourLabels(): Record<string, string> {
     chapter: ribbon('home.chapter'),
     item: ribbon('home.budgetPost'),
     line: ribbon('home.calculationRule'),
-    save: common('save'),
-    undo: common('undo'),
-    redo: common('redo'),
-    preferences: common('preferences'),
     hours: uiText('shell.hours', 'Hours & markups'),
     report: uiText('shell.report', 'Reports'),
-    hoursOverview: common('wpcalc.hoursOverview'),
-    markups: common('wpcalc.tailCosts'),
     reportsTab: ribbon('tabs.rapportage'),
-    print: ribbon('rapportage.print'),
-    pdfExport: ribbon('rapportage.pdfExport'),
     help: help('menu'),
     next: help('tourNext'),
   };

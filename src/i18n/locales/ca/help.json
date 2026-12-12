@@ -31,7 +31,7 @@
   "tourBack": "Enrere",
   "tourDone": "Fet",
   "welcomeTitle": "Benvingut a Open Calc Studio",
-  "welcomeText": "Ets nou aquí? Una breu visita guiada et mostra en dos minuts com es construeix un pressupost, on es defineixen les tarifes i els recàrrecs i com s'imprimeix un informe. No canvia res al teu pressupost.",
+  "welcomeText": "Ets nou aquí? Una breu visita guiada et mostra en un minut aproximadament on és tot. No canvia res al teu pressupost.",
   "welcomeLater": "També pots fer la visita més tard, des de {{help}}.",
   "welcomeNo": "No, gràcies"
 }

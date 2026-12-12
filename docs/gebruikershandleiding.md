@@ -80,7 +80,7 @@ De balk onderaan toont het aantal regels, de actieve cel en het totaal. Selectee
 
 ### Hulp krijgen
 
-Druk overal op `F1`, klik op **Hulp** in de titelbalk, of kies **Bestand › Hulp**. Nieuw hier? Klik bovenaan de hulppagina op **Rondleiding starten**. In twee minuten zie je hoe een begroting is opgebouwd, waar je tarieven en opslagen instelt en hoe je een rapport afdrukt. Een nieuwe installatie biedt de rondleiding aan bij de eerste start.
+Druk overal op `F1`, klik op **Hulp** in de titelbalk, of kies **Bestand › Hulp**. Nieuw hier? Klik bovenaan de hulppagina op **Rondleiding starten**. In ongeveer een minuut loop je langs het scherm en zie je waar alles staat. Een nieuwe installatie biedt de rondleiding aan bij de eerste start.
 
 Typ een woord in het zoekveld bovenaan; je krijgt hulponderwerpen en ook knoppen te zien. Met **Laat zien waar deze knop zit** wijst de hulp de knop voor je aan in het programma.
 

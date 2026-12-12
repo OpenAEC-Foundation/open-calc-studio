@@ -31,7 +31,7 @@
   "tourBack": "Takaisin",
   "tourDone": "Valmis",
   "welcomeTitle": "Tervetuloa Open Calc Studioon",
-  "welcomeText": "Uusi täällä? Lyhyt esittelykierros näyttää kahdessa minuutissa, miten kustannusarvio rakentuu, missä asetat tuntihinnat ja lisät ja miten tulostat raportin. Kustannusarvioosi ei tule muutoksia.",
+  "welcomeText": "Uusi täällä? Lyhyt esittelykierros näyttää noin minuutissa, missä kaikki on. Kustannusarvioosi ei tule muutoksia.",
   "welcomeLater": "Voit tehdä kierroksen myös myöhemmin kohdasta {{help}}.",
   "welcomeNo": "Ei kiitos"
 }

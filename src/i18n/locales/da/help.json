@@ -31,7 +31,7 @@
   "tourBack": "Tilbage",
   "tourDone": "Færdig",
   "welcomeTitle": "Velkommen til Open Calc Studio",
-  "welcomeText": "Ny her? En kort rundvisning viser dig på to minutter, hvordan en kalkulation er bygget op, hvor du indstiller timesatser og tillæg, og hvordan du udskriver en rapport. Der ændres intet i din kalkulation.",
+  "welcomeText": "Ny her? En kort rundvisning viser dig på cirka et minut, hvor alting er. Der ændres intet i din kalkulation.",
   "welcomeLater": "Du kan også tage rundvisningen senere, via {{help}}.",
   "welcomeNo": "Nej tak"
 }

@@ -31,7 +31,7 @@
   "tourBack": "Zurück",
   "tourDone": "Fertig",
   "welcomeTitle": "Willkommen bei Open Calc Studio",
-  "welcomeText": "Neu hier? Ein kurzer Rundgang zeigt Ihnen in zwei Minuten, wie eine Kalkulation aufgebaut ist, wo Sie Stundensätze und Zuschläge einstellen und wie Sie einen Bericht drucken. An Ihrer Kalkulation ändert sich nichts.",
+  "welcomeText": "Neu hier? Ein kurzer Rundgang zeigt Ihnen in etwa einer Minute, wo alles zu finden ist. An Ihrer Kalkulation ändert sich nichts.",
   "welcomeLater": "Sie können den Rundgang auch später starten, über {{help}}.",
   "welcomeNo": "Nein, danke"
 }

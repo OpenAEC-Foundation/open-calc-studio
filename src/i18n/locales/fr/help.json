@@ -31,7 +31,7 @@
   "tourBack": "Retour",
   "tourDone": "Terminé",
   "welcomeTitle": "Bienvenue dans Open Calc Studio",
-  "welcomeText": "Nouveau ici ? Une courte visite guidée vous montre en deux minutes comment un devis est construit, où régler les taux horaires et les majorations, et comment imprimer un rapport. Rien ne change dans votre devis.",
+  "welcomeText": "Nouveau ici ? Une courte visite guidée vous montre en une minute environ où tout se trouve. Rien ne change dans votre devis.",
   "welcomeLater": "Vous pouvez aussi faire la visite plus tard, depuis {{help}}.",
   "welcomeNo": "Non, merci"
 }
