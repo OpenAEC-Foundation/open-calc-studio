@@ -500,7 +500,10 @@
     "milestonesIntro": "Con un plan de pagos por hitos, el cliente paga una parte fija del importe del contrato cuando se alcanza un hito. Sin hitos, la certificación de obra sigue el estado de la obra.",
     "milestonesBasis": "La certificación de obra se calcula con estos hitos.",
     "milestonesNotWhole": "Los hitos suman {{percent}} %, no 100 %.",
-    "milestonesReached": "{{percent}} % alcanzado"
+    "milestonesReached": "{{percent}} % alcanzado",
+    "milestoneChapter": "Pertenece a",
+    "milestoneNoChapter": "ninguno",
+    "milestonePick": "Elegir {{term}}"
   },
   "reportLogo": {
     "title": "Logotipo del informe",

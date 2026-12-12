@@ -500,7 +500,10 @@
     "milestonesIntro": "Med en betalingsplan etter milepæler betaler byggherren en fast andel av kontraktssummen når en milepæl er nådd. Uten milepæler følger avdragsoppgjøret fremdriften i arbeidet.",
     "milestonesBasis": "Avdragsoppgjøret regner med disse milepælene.",
     "milestonesNotWhole": "Milepælene utgjør til sammen {{percent}} %, ikke 100 %.",
-    "milestonesReached": "{{percent}} % nådd"
+    "milestonesReached": "{{percent}} % nådd",
+    "milestoneChapter": "Hører til",
+    "milestoneNoChapter": "ingen",
+    "milestonePick": "Velg {{term}}"
   },
   "reportLogo": {
     "title": "Rapportlogo",

@@ -10,7 +10,7 @@ import i18next from '@/i18n/config';
 import { getReportContext } from '@/i18n/reportI18n';
 import { makeCostItem } from '@/services/importers/core';
 import { hasContractInfo, readContractInfo } from '@/services/contract/contractInfo';
-import { lockTerm, readExecution, reachMilestone, setMilestones } from '@/services/execution/executionStatement';
+import { chapterProgress, lockTerm, readExecution, reachMilestone, setMilestones } from '@/services/execution/executionStatement';
 import { paymentTermsOf } from '@/services/execution/paymentTerms';
 import { handleApiExport } from '@/services/mcp/apiExports';
 import { generatePrintHtml } from '@/services/print/printService';
@@ -69,9 +69,14 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
   const execution = () => readExecution(s().schedule.execution);
   const button = (text: string) => [...node.querySelectorAll('button')].find(b => b.textContent === text)!;
   const milestonesTab = () => node.querySelector<HTMLButtonElement>('[role="tab"][data-tab="milestones"]')!;
-  const rows = () => [...node.querySelectorAll<HTMLTableRowElement>('.exec-milestones tbody tr')];
+  const rows = () => [...node.querySelectorAll<HTMLTableRowElement>('.exec-milestones tbody tr:not(.exec-milestone-add)')];
   const inputs = (row: number) => [...rows()[row].querySelectorAll<HTMLInputElement>('input')];
-  const select = (row: number) => rows()[row].querySelector<HTMLSelectElement>('select')!;
+  const select = (row: number) => rows()[row].querySelector<HTMLSelectElement>('.exec-milestone-term select')!;
+  const chapterSelect = (row: number) => rows()[row].querySelector<HTMLSelectElement>('.exec-milestone-chapter select')!;
+  const choose = (el: HTMLSelectElement, value: string) => act(async () => {
+    Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value')!.set!.call(el, value);
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  });
   const cells = (row: HTMLTableRowElement) => [...row.cells].map(cell => (cell.textContent ?? '').replace(/\s/g, ' ').trim());
   const pick = (row: number, value: string) => act(async () => {
     const el = select(row);
@@ -94,8 +99,14 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     expect(milestonesTab().textContent).toBe('Mijlpalen');
     await act(async () => milestonesTab().click());
     expect(milestonesTab().getAttribute('aria-selected')).toBe('true');
-    expect(node.querySelector('.exec-empty p')!.textContent).toContain('Zonder mijlpalen volgt de termijnstaat de stand van het werk.');
+    // No card and no big button: the table with the one row that adds a milestone, and a line that says what a schedule does.
+    expect(node.querySelector('.exec-empty')).toBeNull();
+    expect([...node.querySelectorAll('.exec-milestones thead th')].map(th => th.textContent)).toEqual(['Mijlpaal', '%', 'Bedrag', 'Hoort bij', 'Gereed', 'Bereikt in']);
+    expect(rows()).toHaveLength(0);
+    expect(node.querySelector('.exec-milestones tfoot')).toBeNull();
+    expect(node.querySelector('.exec-milestones-foot p')!.textContent).toContain('Zonder mijlpalen volgt de termijnstaat de stand van het werk.');
     await act(async () => button('Mijlpaal toevoegen').click());
+    expect(document.activeElement).toBe(inputs(0)[0]);
     // The first milestone starts at the whole sum; the next one at what is left.
     expect(execution().milestones).toMatchObject([{ description: '', percent: 100 }]);
     await type(inputs(0)[0], 'Bij opdracht');
@@ -108,7 +119,7 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     expect(cells(rows()[0])[2]).toBe('€ 840,00');
     expect(cells(rows()[1])[2]).toBe('€ 2.520,00');
     // Not the whole sum yet: the total says so.
-    expect(cells(node.querySelector<HTMLTableRowElement>('.exec-milestones tfoot tr')!).slice(1, 4)).toEqual(['40', '€ 3.360,00', '0% bereikt']);
+    expect(cells(node.querySelector<HTMLTableRowElement>('.exec-milestones tfoot tr')!)).toEqual(['Totaal · Aanneemsom excl. BTW', '40', '€ 3.360,00', '', '', '0% bereikt', '']);
     expect(node.querySelector('.exec-milestones-foot p')!.textContent).toBe('De mijlpalen tellen op tot 40%, niet tot 100%.');
 
     // Reached in: not yet, or one of the terms.
@@ -116,7 +127,7 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     await pick(0, 't1');
     await pick(1, 't2');
     expect(execution().terms.map(term => term.milestones?.length)).toEqual([1, 1]);
-    expect(cells(node.querySelector<HTMLTableRowElement>('.exec-milestones tfoot tr')!)[3]).toBe('40% bereikt');
+    expect(cells(node.querySelector<HTMLTableRowElement>('.exec-milestones tfoot tr')!)[5]).toBe('40% bereikt');
     await pick(1, '');
     expect(execution().terms[1].milestones).toBeUndefined();
     // An unreadable share stays in the field and is not stored.
@@ -145,11 +156,42 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     expect(node.querySelector('.exec-milestones-foot p')!.textContent).toBe('De mijlpalen tellen op tot 60%, niet tot 100%.');
   });
 
+  it('a milestone can belong to a chapter: it shows how far the chapter is and offers the term it was finished in', async () => {
+    // Chapter 21 after term 2: 65 of 100 m² at 50 and 5 of 10 m² at 200, so 4250 of 7000.
+    expect(chapterProgress(s().items, twoTerms)).toEqual([{ id: 'h1', code: '21', description: 'BETONWERK', share: 4250 / 7000, completeIn: null }]);
+    expect(chapterProgress(s().items, { terms: [] })).toEqual([{ id: 'h1', code: '21', description: 'BETONWERK', share: 0, completeIn: null }]);
+    await act(async () => s().setSchedule({ execution: setMilestones(twoTerms, [{ id: 'm1', description: 'Ruwbouw gereed', percent: 30 }]) }));
+    await act(async () => milestonesTab().click());
+    expect([...chapterSelect(0).options].map(option => option.textContent)).toEqual(['geen', '21 BETONWERK']);
+    expect(cells(rows()[0])[4]).toBe('');
+    await choose(chapterSelect(0), 'h1');
+    expect(execution().milestones).toEqual([{ id: 'm1', description: 'Ruwbouw gereed', percent: 30, chapterId: 'h1' }]);
+    expect(cells(rows()[0])[4]).toBe('60,7%');
+    // Not done yet: nothing is offered.
+    expect(rows()[0].querySelector('.exec-milestone-pick')).toBeNull();
+
+    // Term 2 finishes the chapter: the milestone offers that term, and one click takes it.
+    await act(async () => s().setSchedule({ execution: { ...execution(), terms: [twoTerms.terms[0], { ...twoTerms.terms[1], quantities: { a: 60, b: 10 } }] } }));
+    expect(chapterProgress(s().items, execution())[0]).toMatchObject({ share: 1, completeIn: 't2' });
+    expect(cells(rows()[0])[4]).toBe('100%');
+    const offer = rows()[0].querySelector<HTMLButtonElement>('.exec-milestone-pick')!;
+    expect(offer.textContent).toBe('Termijn 2 kiezen');
+    await act(async () => offer.click());
+    expect(execution().terms.map(term => term.milestones)).toEqual([undefined, ['m1']]);
+    expect(rows()[0].querySelector('.exec-milestone-pick')).toBeNull();
+    // The link goes with "geen"; a chapter that is no longer in the estimate reads as none.
+    await choose(chapterSelect(0), '');
+    expect(execution().milestones).toEqual([{ id: 'm1', description: 'Ruwbouw gereed', percent: 30 }]);
+    await act(async () => s().setSchedule({ execution: setMilestones(execution(), [{ id: 'm1', description: 'Ruwbouw gereed', percent: 30, chapterId: 'gone' }]) }));
+    expect(chapterSelect(0).value).toBe('');
+    expect(cells(rows()[0])[4]).toBe('');
+  });
+
   it('with the whole sum covered the tab says what the payment certificate counts with', async () => {
     await act(async () => s().setSchedule({ execution: reached }));
     await act(async () => milestonesTab().click());
     expect(node.querySelector('.exec-milestones-foot p')!.textContent).toBe('De termijnstaat rekent met deze mijlpalen.');
-    expect(cells(node.querySelector<HTMLTableRowElement>('.exec-milestones tfoot tr')!)).toEqual(['Totaal · Aanneemsom excl. BTW', '100', '€ 8.400,00', '60% bereikt', '']);
+    expect(cells(node.querySelector<HTMLTableRowElement>('.exec-milestones tfoot tr')!)).toEqual(['Totaal · Aanneemsom excl. BTW', '100', '€ 8.400,00', '', '', '60% bereikt', '']);
     // The terms keep their tabs; a click on one goes back to its table.
     const termTabs = [...node.querySelectorAll<HTMLButtonElement>('[role="tab"]:not([data-tab="milestones"])')];
     expect(termTabs.map(tab => tab.getAttribute('aria-selected'))).toEqual(['false', 'false', 'false']);

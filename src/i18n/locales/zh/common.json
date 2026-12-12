@@ -500,7 +500,10 @@
     "milestonesIntro": "采用里程碑付款计划时，每达成一个里程碑，业主即支付合同金额的固定比例。没有里程碑时，进度款支付证书按工程进展计算。",
     "milestonesBasis": "进度款支付证书按这些里程碑计算。",
     "milestonesNotWhole": "里程碑合计为 {{percent}}%，不是 100%。",
-    "milestonesReached": "已达成 {{percent}}%"
+    "milestonesReached": "已达成 {{percent}}%",
+    "milestoneChapter": "所属章节",
+    "milestoneNoChapter": "无",
+    "milestonePick": "选择{{term}}"
   },
   "reportLogo": {
     "title": "报表标识",

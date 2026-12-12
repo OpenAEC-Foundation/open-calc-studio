@@ -500,7 +500,10 @@
     "milestonesIntro": "Bei einem Zahlungsplan nach Meilensteinen zahlt der Auftraggeber einen festen Anteil der Auftragssumme, sobald ein Meilenstein erreicht ist. Ohne Meilensteine folgt die Abschlagsrechnung dem Leistungsstand.",
     "milestonesBasis": "Die Abschlagsrechnung rechnet mit diesen Meilensteinen.",
     "milestonesNotWhole": "Die Meilensteine ergeben zusammen {{percent}} %, nicht 100 %.",
-    "milestonesReached": "{{percent}} % erreicht"
+    "milestonesReached": "{{percent}} % erreicht",
+    "milestoneChapter": "Gehört zu",
+    "milestoneNoChapter": "keine",
+    "milestonePick": "{{term}} wählen"
   },
   "reportLogo": {
     "title": "Berichtslogo",

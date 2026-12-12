@@ -500,7 +500,10 @@
     "milestonesIntro": "При графике оплаты по вехам заказчик платит фиксированную часть цены договора, как только веха достигнута. Без вех справка о стоимости выполненных работ следует за ходом работ.",
     "milestonesBasis": "Справка о стоимости выполненных работ рассчитывается по этим вехам.",
     "milestonesNotWhole": "Вехи в сумме дают {{percent}}%, а не 100%.",
-    "milestonesReached": "Достигнуто {{percent}}%"
+    "milestonesReached": "Достигнуто {{percent}}%",
+    "milestoneChapter": "Относится к",
+    "milestoneNoChapter": "нет",
+    "milestonePick": "Выбрать {{term}}"
   },
   "reportLogo": {
     "title": "Логотип в отчёте",

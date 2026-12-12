@@ -500,7 +500,10 @@
     "milestonesIntro": "マイルストーン払いでは、マイルストーンを達成するたびに、発注者が請負金額の一定割合を支払います。マイルストーンがない場合、出来高請求書は工事の進み具合に従います。",
     "milestonesBasis": "出来高請求書はこれらのマイルストーンで計算します。",
     "milestonesNotWhole": "マイルストーンの合計は {{percent}}% で、100% ではありません。",
-    "milestonesReached": "{{percent}}% 達成"
+    "milestonesReached": "{{percent}}% 達成",
+    "milestoneChapter": "所属する章",
+    "milestoneNoChapter": "なし",
+    "milestonePick": "{{term}} を選択"
   },
   "reportLogo": {
     "title": "帳票ロゴ",

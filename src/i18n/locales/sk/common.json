@@ -502,7 +502,10 @@
     "milestonesIntro": "Pri platobnom kalendári podľa míľnikov platí objednávateľ pevnú časť zmluvnej ceny, len čo je míľnik dosiahnutý. Bez míľnikov sa zisťovací protokol riadi stavom prác.",
     "milestonesBasis": "Zisťovací protokol počíta s týmito míľnikmi.",
     "milestonesNotWhole": "Súčet míľnikov je {{percent}} %, nie 100 %.",
-    "milestonesReached": "Dosiahnuté {{percent}} %"
+    "milestonesReached": "Dosiahnuté {{percent}} %",
+    "milestoneChapter": "Patrí k",
+    "milestoneNoChapter": "žiadna",
+    "milestonePick": "Vybrať: {{term}}"
   },
   "reportLogo": {
     "title": "Logo v zostave",

@@ -564,7 +564,10 @@
     "milestonesIntro": "With a milestone schedule the client pays a fixed share of the contract sum once a milestone is reached. Without milestones the payment certificate follows the state of the work.",
     "milestonesBasis": "The payment certificate counts with these milestones.",
     "milestonesNotWhole": "The milestones add up to {{percent}}%, not to 100%.",
-    "milestonesReached": "{{percent}}% reached"
+    "milestonesReached": "{{percent}}% reached",
+    "milestoneChapter": "Belongs to",
+    "milestoneNoChapter": "none",
+    "milestonePick": "Choose {{term}}"
   },
   "reportLogo": {
     "title": "Report logo",

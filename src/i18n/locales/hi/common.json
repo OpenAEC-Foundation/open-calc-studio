@@ -500,7 +500,10 @@
     "milestonesIntro": "माइलस्टोन आधारित भुगतान अनुसूची में कोई माइलस्टोन प्राप्त होते ही ग्राहक अनुबंध राशि का एक निश्चित भाग चुकाता है। माइलस्टोन न हों तो भुगतान प्रमाणपत्र काम की स्थिति के अनुसार चलता है।",
     "milestonesBasis": "भुगतान प्रमाणपत्र इन माइलस्टोन के आधार पर गणना करता है।",
     "milestonesNotWhole": "माइलस्टोन का योग {{percent}}% है, 100% नहीं।",
-    "milestonesReached": "{{percent}}% प्राप्त"
+    "milestonesReached": "{{percent}}% प्राप्त",
+    "milestoneChapter": "संबंधित अध्याय",
+    "milestoneNoChapter": "कोई नहीं",
+    "milestonePick": "{{term}} चुनें"
   },
   "reportLogo": {
     "title": "रिपोर्ट लोगो",

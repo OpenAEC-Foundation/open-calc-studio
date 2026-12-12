@@ -500,7 +500,10 @@
     "milestonesIntro": "Dengan jadual bayaran mengikut tonggak, klien membayar bahagian tetap daripada jumlah kontrak sebaik sahaja sesuatu tonggak dicapai. Tanpa tonggak, sijil bayaran mengikut kemajuan kerja.",
     "milestonesBasis": "Sijil bayaran dikira dengan tonggak ini.",
     "milestonesNotWhole": "Jumlah tonggak ialah {{percent}}%, bukan 100%.",
-    "milestonesReached": "{{percent}}% dicapai"
+    "milestonesReached": "{{percent}}% dicapai",
+    "milestoneChapter": "Termasuk dalam",
+    "milestoneNoChapter": "tiada",
+    "milestonePick": "Pilih {{term}}"
   },
   "reportLogo": {
     "title": "Logo laporan",

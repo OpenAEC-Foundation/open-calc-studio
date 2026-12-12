@@ -500,7 +500,10 @@
     "milestonesIntro": "ในแผนการจ่ายเงินตามหมุดหมาย เจ้าของงานจะจ่ายส่วนคงที่ของมูลค่าสัญญาเมื่องานบรรลุหมุดหมาย หากไม่มีหมุดหมาย ใบเบิกงวดงานจะเป็นไปตามความคืบหน้าของงาน",
     "milestonesBasis": "ใบเบิกงวดงานคำนวณจากหมุดหมายเหล่านี้",
     "milestonesNotWhole": "หมุดหมายรวมกันได้ {{percent}}% ไม่ใช่ 100%",
-    "milestonesReached": "บรรลุ {{percent}}%"
+    "milestonesReached": "บรรลุ {{percent}}%",
+    "milestoneChapter": "อยู่ในหมวดงาน",
+    "milestoneNoChapter": "ไม่มี",
+    "milestonePick": "เลือก{{term}}"
   },
   "reportLogo": {
     "title": "โลโก้ในรายงาน",

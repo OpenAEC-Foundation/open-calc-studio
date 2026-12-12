@@ -43,7 +43,9 @@ Volledige release-informatie: [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46
   het bedrag incl. btw. Op het tabblad **Mijlpalen** leg je een
   mijlpalenregeling vast: per mijlpaal een percentage van de aanneemsom en
   de termijn waarin hij bereikt is; de termijnstaat rekent dan met de
-  bereikte mijlpalen. In de kaart **Contract** vul je in wie de termijnstaat
+  bereikte mijlpalen. Een mijlpaal kan bij een hoofdstuk horen: je ziet dan
+  hoe ver dat hoofdstuk is en krijgt de termijn aangeboden waarin het klaar
+  was. In de kaart **Contract** vul je in wie de termijnstaat
   tekent; met **Vakken om te tekenen afdrukken** komen plaats, datum en twee
   tekenregels onder de staat. Onder een post kun je per termijn
   **meetregels** uitklappen (aantal × lengte × breedte × hoogte); hun som

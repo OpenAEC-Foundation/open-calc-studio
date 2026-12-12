@@ -502,7 +502,10 @@
     "milestonesIntro": "U platebního kalendáře podle milníků platí objednatel pevnou část smluvní ceny, jakmile je milník dosažen. Bez milníků se zjišťovací protokol řídí stavem prací.",
     "milestonesBasis": "Zjišťovací protokol počítá s těmito milníky.",
     "milestonesNotWhole": "Součet milníků je {{percent}} %, ne 100 %.",
-    "milestonesReached": "Dosaženo {{percent}} %"
+    "milestonesReached": "Dosaženo {{percent}} %",
+    "milestoneChapter": "Patří k",
+    "milestoneNoChapter": "žádná",
+    "milestonePick": "Vybrat: {{term}}"
   },
   "reportLogo": {
     "title": "Logo v sestavě",

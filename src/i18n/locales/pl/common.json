@@ -502,7 +502,10 @@
     "milestonesIntro": "Przy harmonogramie płatności według kamieni milowych zamawiający płaci stałą część wynagrodzenia umownego po osiągnięciu kamienia milowego. Bez kamieni milowych świadectwo płatności odzwierciedla stan robót.",
     "milestonesBasis": "Świadectwo płatności jest liczone według tych kamieni milowych.",
     "milestonesNotWhole": "Kamienie milowe sumują się do {{percent}}%, a nie do 100%.",
-    "milestonesReached": "Osiągnięto {{percent}}%"
+    "milestonesReached": "Osiągnięto {{percent}}%",
+    "milestoneChapter": "Należy do",
+    "milestoneNoChapter": "brak",
+    "milestonePick": "Wybierz {{term}}"
   },
   "reportLogo": {
     "title": "Logo w raporcie",

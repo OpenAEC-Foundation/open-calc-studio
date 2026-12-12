@@ -2483,6 +2483,9 @@
                                   },
                                   "percent": {
                                     "type": "number"
+                                  },
+                                  "chapterId": {
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
@@ -2527,6 +2530,9 @@
                         },
                         "percent": {
                           "type": "number"
+                        },
+                        "chapterId": {
+                          "type": "string"
                         }
                       },
                       "required": [
@@ -7603,6 +7609,9 @@
                                       },
                                       "percent": {
                                         "type": "number"
+                                      },
+                                      "chapterId": {
+                                        "type": "string"
                                       }
                                     },
                                     "required": [
@@ -7647,6 +7656,9 @@
                             },
                             "percent": {
                               "type": "number"
+                            },
+                            "chapterId": {
+                              "type": "string"
                             }
                           },
                           "required": [
@@ -17435,6 +17447,9 @@
                                       },
                                       "percent": {
                                         "type": "number"
+                                      },
+                                      "chapterId": {
+                                        "type": "string"
                                       }
                                     },
                                     "required": [
@@ -17479,6 +17494,9 @@
                             },
                             "percent": {
                               "type": "number"
+                            },
+                            "chapterId": {
+                              "type": "string"
                             }
                           },
                           "required": [
@@ -21443,6 +21461,9 @@
                                       },
                                       "percent": {
                                         "type": "number"
+                                      },
+                                      "chapterId": {
+                                        "type": "string"
                                       }
                                     },
                                     "required": [
@@ -21487,6 +21508,9 @@
                             },
                             "percent": {
                               "type": "number"
+                            },
+                            "chapterId": {
+                              "type": "string"
                             }
                           },
                           "required": [
@@ -26318,6 +26342,9 @@
                                         },
                                         "percent": {
                                           "type": "number"
+                                        },
+                                        "chapterId": {
+                                          "type": "string"
                                         }
                                       },
                                       "required": [
@@ -26362,6 +26389,9 @@
                               },
                               "percent": {
                                 "type": "number"
+                              },
+                              "chapterId": {
+                                "type": "string"
                               }
                             },
                             "required": [
@@ -32631,6 +32661,9 @@
                                       },
                                       "percent": {
                                         "type": "number"
+                                      },
+                                      "chapterId": {
+                                        "type": "string"
                                       }
                                     },
                                     "required": [
@@ -32675,6 +32708,9 @@
                             },
                             "percent": {
                               "type": "number"
+                            },
+                            "chapterId": {
+                              "type": "string"
                             }
                           },
                           "required": [
@@ -39399,6 +39435,9 @@
                                       },
                                       "percent": {
                                         "type": "number"
+                                      },
+                                      "chapterId": {
+                                        "type": "string"
                                       }
                                     },
                                     "required": [
@@ -39443,6 +39482,9 @@
                             },
                             "percent": {
                               "type": "number"
+                            },
+                            "chapterId": {
+                              "type": "string"
                             }
                           },
                           "required": [

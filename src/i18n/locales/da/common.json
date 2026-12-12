@@ -500,7 +500,10 @@
     "milestonesIntro": "Med en betalingsplan efter milepæle betaler bygherren en fast andel af entreprisesummen, når en milepæl er nået. Uden milepæle følger acontoopgørelsen arbejdets stade.",
     "milestonesBasis": "Acontoopgørelsen regner med disse milepæle.",
     "milestonesNotWhole": "Milepælene giver tilsammen {{percent}} %, ikke 100 %.",
-    "milestonesReached": "{{percent}} % nået"
+    "milestonesReached": "{{percent}} % nået",
+    "milestoneChapter": "Hører til",
+    "milestoneNoChapter": "ingen",
+    "milestonePick": "Vælg {{term}}"
   },
   "reportLogo": {
     "title": "Rapportlogo",

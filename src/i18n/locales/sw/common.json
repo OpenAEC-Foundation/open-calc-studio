@@ -500,7 +500,10 @@
     "milestonesIntro": "Kwa ratiba ya malipo kwa hatua muhimu, mteja hulipa sehemu maalum ya bei ya mkataba mara hatua muhimu inapofikiwa. Bila hatua muhimu, hati ya malipo hufuata maendeleo ya kazi.",
     "milestonesBasis": "Hati ya malipo hukokotolewa kwa hatua hizi muhimu.",
     "milestonesNotWhole": "Hatua muhimu zinajumlisha {{percent}}%, si 100%.",
-    "milestonesReached": "{{percent}}% imefikiwa"
+    "milestonesReached": "{{percent}}% imefikiwa",
+    "milestoneChapter": "Ni sehemu ya",
+    "milestoneNoChapter": "hakuna",
+    "milestonePick": "Chagua {{term}}"
   },
   "reportLogo": {
     "title": "Nembo ya ripoti",

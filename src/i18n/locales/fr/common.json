@@ -500,7 +500,10 @@
     "milestonesIntro": "Avec un échéancier par jalons, le maître d'ouvrage paie une part fixe du montant du marché dès qu'un jalon est atteint. Sans jalons, la situation de travaux suit l'avancement des travaux.",
     "milestonesBasis": "La situation de travaux est calculée avec ces jalons.",
     "milestonesNotWhole": "Les jalons totalisent {{percent}} %, et non 100 %.",
-    "milestonesReached": "{{percent}} % atteints"
+    "milestonesReached": "{{percent}} % atteints",
+    "milestoneChapter": "Rattaché à",
+    "milestoneNoChapter": "aucun",
+    "milestonePick": "Choisir {{term}}"
   },
   "reportLogo": {
     "title": "Logo du rapport",

@@ -500,7 +500,10 @@
     "milestonesIntro": "За графіка оплати за віхами замовник сплачує фіксовану частину ціни договору, щойно віху досягнуто. Без віх довідка про вартість виконаних робіт відображає стан робіт.",
     "milestonesBasis": "Довідка про вартість виконаних робіт розраховується за цими віхами.",
     "milestonesNotWhole": "Віхи в сумі дають {{percent}}%, а не 100%.",
-    "milestonesReached": "Досягнуто {{percent}}%"
+    "milestonesReached": "Досягнуто {{percent}}%",
+    "milestoneChapter": "Належить до",
+    "milestoneNoChapter": "немає",
+    "milestonePick": "Вибрати {{term}}"
   },
   "reportLogo": {
     "title": "Логотип у звіті",

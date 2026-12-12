@@ -81,7 +81,7 @@ export function readMilestones(raw: unknown): PaymentMilestone[] {
     if (typeof e.id !== 'string' || !e.id || seen.has(e.id)) continue;
     seen.add(e.id);
     const percent = typeof e.percent === 'number' && Number.isFinite(e.percent) ? Math.min(100, Math.max(0, e.percent)) : 0;
-    list.push({ id: e.id, description: typeof e.description === 'string' ? e.description : '', percent });
+    list.push({ id: e.id, description: typeof e.description === 'string' ? e.description : '', percent, ...(typeof e.chapterId === 'string' && e.chapterId ? { chapterId: e.chapterId } : {}) });
   }
   return list;
 }
@@ -687,6 +687,33 @@ export function previousShareOf(row: ExecutionRow | ExecutionAmounts): number | 
 export function progressOf(row: ExecutionRow | ExecutionAmounts): number | null {
   if ('kind' in row && row.kind === 'post' && row.budgetQuantity !== 0) return row.toDate / row.budgetQuantity;
   return row.budgetAmount !== 0 ? row.toDateAmount / row.budgetAmount : null;
+}
+
+/** A chapter as a milestone sees it: how far it is after the latest term, and the first term at which all of it was done. */
+export interface ChapterProgress {
+  id: string;
+  code: string;
+  description: string;
+  /** 1 = complete; null when nothing is budgeted under the chapter. */
+  share: number | null;
+  completeIn: string | null;
+}
+
+/** The chapters of the estimate with their progress, for the milestones that belong to one. */
+export function chapterProgress(items: CostItem[], data: ExecutionData): ChapterProgress[] {
+  const latest = data.terms[data.terms.length - 1];
+  const now = buildExecutionStatement(items, data, latest?.id ?? null);
+  const completeIn = new Map<string, string>();
+  for (const term of data.terms) {
+    const rows = term === latest ? now.rows : buildExecutionStatement(items, data, term.id).rows;
+    for (const row of rows) {
+      // A rounding step short of the whole is the whole.
+      if (row.kind === 'chapter' && !completeIn.has(row.id) && (progressOf(row) ?? 0) >= 1 - 1e-9) completeIn.set(row.id, term.id);
+    }
+  }
+  return now.rows
+    .filter((row): row is ExecutionChapterRow => row.kind === 'chapter')
+    .map(row => ({ id: row.id, code: row.code, description: row.description, share: progressOf(row), completeIn: completeIn.get(row.id) ?? null }));
 }
 
 /**

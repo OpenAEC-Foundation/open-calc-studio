@@ -500,7 +500,10 @@
     "milestonesIntro": "Välitavoitteisiin sidotussa maksuerätaulukossa tilaaja maksaa kiinteän osuuden urakkahinnasta, kun välitavoite on saavutettu. Ilman välitavoitteita maksuerälaskelma seuraa työn valmiusastetta.",
     "milestonesBasis": "Maksuerälaskelma lasketaan näiden välitavoitteiden mukaan.",
     "milestonesNotWhole": "Välitavoitteiden summa on {{percent}} %, ei 100 %.",
-    "milestonesReached": "{{percent}} % saavutettu"
+    "milestonesReached": "{{percent}} % saavutettu",
+    "milestoneChapter": "Kuuluu lukuun",
+    "milestoneNoChapter": "ei mihinkään",
+    "milestonePick": "Valitse {{term}}"
   },
   "reportLogo": {
     "title": "Raportin logo",

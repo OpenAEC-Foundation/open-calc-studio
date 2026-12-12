@@ -501,7 +501,10 @@
     "milestonesIntro": "Cu un grafic de plăți pe jaloane, beneficiarul plătește o parte fixă din valoarea contractului de îndată ce un jalon este atins. Fără jaloane, situația de plată urmează stadiul lucrărilor.",
     "milestonesBasis": "Situația de plată se calculează cu aceste jaloane.",
     "milestonesNotWhole": "Jaloanele însumează {{percent}}%, nu 100%.",
-    "milestonesReached": "{{percent}}% atins"
+    "milestonesReached": "{{percent}}% atins",
+    "milestoneChapter": "Aparține de",
+    "milestoneNoChapter": "niciunul",
+    "milestonePick": "Alege {{term}}"
   },
   "reportLogo": {
     "title": "Logo raport",

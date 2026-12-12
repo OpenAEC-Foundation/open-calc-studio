@@ -502,7 +502,10 @@
     "milestonesIntro": "בלוח תשלומים לפי אבני דרך הלקוח משלם חלק קבוע מסכום החוזה עם השגת אבן דרך. ללא אבני דרך, חשבון הביניים נקבע לפי התקדמות העבודה.",
     "milestonesBasis": "חשבון הביניים מחושב לפי אבני דרך אלה.",
     "milestonesNotWhole": "אבני הדרך מסתכמות ב-{{percent}}%, ולא ב-100%.",
-    "milestonesReached": "{{percent}}% הושגו"
+    "milestonesReached": "{{percent}}% הושגו",
+    "milestoneChapter": "שייכת לפרק",
+    "milestoneNoChapter": "ללא",
+    "milestonePick": "בחירת {{term}}"
   },
   "reportLogo": {
     "title": "לוגו הדוח",

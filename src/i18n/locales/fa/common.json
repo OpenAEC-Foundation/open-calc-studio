@@ -500,7 +500,10 @@
     "milestonesIntro": "در برنامه پرداخت بر پایه رویدادهای کلیدی، کارفرما با تحقق هر رویداد کلیدی سهم ثابتی از مبلغ قرارداد را می‌پردازد. بدون رویداد کلیدی، گواهی پرداخت از وضعیت پیشرفت کار پیروی می‌کند.",
     "milestonesBasis": "گواهی پرداخت با این رویدادهای کلیدی محاسبه می‌شود.",
     "milestonesNotWhole": "جمع رویدادهای کلیدی {{percent}}٪ است، نه ۱۰۰٪.",
-    "milestonesReached": "{{percent}}٪ محقق‌شده"
+    "milestonesReached": "{{percent}}٪ محقق‌شده",
+    "milestoneChapter": "متعلق به",
+    "milestoneNoChapter": "هیچ‌کدام",
+    "milestonePick": "انتخاب {{term}}"
   },
   "reportLogo": {
     "title": "نشان گزارش",

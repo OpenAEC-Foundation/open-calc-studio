@@ -501,7 +501,10 @@
     "milestonesIntro": "ດ້ວຍແຜນການຈ່າຍເງິນຕາມຫຼັກໝາຍ ລູກຄ້າຈະຈ່າຍສ່ວນຄົງທີ່ຂອງມູນຄ່າສັນຍາເມື່ອບັນລຸຫຼັກໝາຍ. ຖ້າບໍ່ມີຫຼັກໝາຍ ໃບເບີກງວດງານຈະອີງຕາມຄວາມຄືບໜ້າຂອງວຽກ.",
     "milestonesBasis": "ໃບເບີກງວດງານຄິດໄລ່ດ້ວຍຫຼັກໝາຍເຫຼົ່ານີ້.",
     "milestonesNotWhole": "ຫຼັກໝາຍລວມກັນໄດ້ {{percent}}%, ບໍ່ແມ່ນ 100%.",
-    "milestonesReached": "ບັນລຸ {{percent}}%"
+    "milestonesReached": "ບັນລຸ {{percent}}%",
+    "milestoneChapter": "ຢູ່ໃນໝວດວຽກ",
+    "milestoneNoChapter": "ບໍ່ມີ",
+    "milestonePick": "ເລືອກ{{term}}"
   },
   "reportLogo": {
     "title": "ໂລໂກ້ບົດລາຍງານ",

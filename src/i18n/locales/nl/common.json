@@ -534,7 +534,10 @@
     "milestonesIntro": "Met een mijlpalenregeling betaalt de opdrachtgever een vast deel van de aanneemsom zodra een mijlpaal bereikt is. Zonder mijlpalen volgt de termijnstaat de stand van het werk.",
     "milestonesBasis": "De termijnstaat rekent met deze mijlpalen.",
     "milestonesNotWhole": "De mijlpalen tellen op tot {{percent}}%, niet tot 100%.",
-    "milestonesReached": "{{percent}}% bereikt"
+    "milestonesReached": "{{percent}}% bereikt",
+    "milestoneChapter": "Hoort bij",
+    "milestoneNoChapter": "geen",
+    "milestonePick": "{{term}} kiezen"
   },
   "reportLogo": {
     "title": "Rapport-logo",

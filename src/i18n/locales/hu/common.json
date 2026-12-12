@@ -500,7 +500,10 @@
     "milestonesIntro": "Mérföldkő szerinti fizetési ütemezésnél a megrendelő a vállalkozói díj rögzített részét fizeti ki, amint a munka elér egy mérföldkövet. Mérföldkövek nélkül a fizetési igazolás a munka állását követi.",
     "milestonesBasis": "A fizetési igazolás ezekkel a mérföldkövekkel számol.",
     "milestonesNotWhole": "A mérföldkövek összege {{percent}}%, nem 100%.",
-    "milestonesReached": "{{percent}}% elérve"
+    "milestonesReached": "{{percent}}% elérve",
+    "milestoneChapter": "Ehhez tartozik",
+    "milestoneNoChapter": "nincs",
+    "milestonePick": "{{term}} kiválasztása"
   },
   "reportLogo": {
     "title": "Jelentés logója",

@@ -8,10 +8,10 @@ import { estimateTotals } from '@/services/grid/estimateTotals';
 import { effectiveContractSum } from '@/services/contract/contractInfo';
 import { paymentTermsOf } from '@/services/execution/paymentTerms';
 import {
-  addTerm, buildExecutionStatement, buildTermsOverview, canUnlock, contractFactor, filterCounts, isFrozen, lockTerm, nextPeriod, openBefore, parsePercent, periodOverlapsEarlier,
+  addTerm, buildExecutionStatement, buildTermsOverview, canUnlock, chapterProgress, contractFactor, filterCounts, isFrozen, lockTerm, nextPeriod, openBefore, parsePercent, periodOverlapsEarlier,
   periodReversed, postsUnder, previousShareOf, progressOf, reachMilestone, readExecution, removeTerm, setMilestones, setTermLines, setTermQuantities, shareEntries, termContractSum, termNumbers, unlockTerm,
   updateTerm, visibleRows,
-  type ExecutionAmounts, type ExecutionChapterRow, type ExecutionPostRow, type ExecutionStatement, type PostFilter, type TermsOverview,
+  type ChapterProgress, type ExecutionAmounts, type ExecutionChapterRow, type ExecutionPostRow, type ExecutionStatement, type PostFilter, type TermsOverview,
 } from '@/services/execution/executionStatement';
 import { localIsoDate, parseLocalIsoDate } from '@/utils/localDate';
 import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
@@ -383,6 +383,7 @@ const FILTER_KEYS: Record<PostFilter, string> = {
 };
 const NO_IDS: ReadonlySet<string> = new Set();
 const NO_LINES: readonly MeasurementLine[] = [];
+const NO_CHAPTERS: readonly ChapterProgress[] = [];
 /** The choice in the term picker that puts all terms next to each other. */
 const ALL_TERMS = '*';
 
@@ -460,6 +461,8 @@ export const ExecutionView: React.FC = () => {
   // Without an agreed sum: the total excl. VAT the header of the estimate shows, rounding and all markups included.
   const todaySum = effectiveContractSum(schedule.contract, estimateTotals(items).excl);
   const overview = useMemo(() => (mode === 'terms' ? buildTermsOverview(items, execution, todaySum) : null), [mode, items, execution, todaySum]);
+  // The chapters a milestone can belong to, with how far each one is.
+  const chapters = useMemo(() => (mode === 'milestones' ? chapterProgress(items, execution) : NO_CHAPTERS), [mode, items, execution]);
   // A locked term counts with the sum of the day it was locked; all terms together with that of the latest term.
   const contractSum = termContractSum(execution, mode === 'terms' ? latest?.id ?? null : termId, todaySum);
   const locked = term?.locked;
@@ -730,7 +733,7 @@ export const ExecutionView: React.FC = () => {
       )}
 
       {mode === 'milestones' ? (
-        <MilestonesTable execution={execution} numbers={numbers} contractSum={todaySum} money={moneyKeepZero} termTitle={termLabel}
+        <MilestonesTable execution={execution} numbers={numbers} chapters={chapters} contractSum={todaySum} money={moneyKeepZero} termTitle={termLabel}
           onMilestones={(milestones) => commitExecution(setMilestones(storedExecution(), milestones))}
           onReach={(milestoneId, reachedIn) => commitExecution(reachMilestone(storedExecution(), milestoneId, reachedIn))} />
       ) : !posts ? <p className="oa-empty exec-empty">{t('execution.noPosts')}</p> : mode === 'terms' && overview ? (

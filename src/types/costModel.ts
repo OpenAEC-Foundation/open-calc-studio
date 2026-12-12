@@ -722,6 +722,8 @@ export interface PaymentMilestone {
   description: string;
   /** Share of the contract sum, in percent (0–100). */
   percent: number;
+  /** The chapter of the estimate the milestone belongs to, if any: its progress is shown next to the milestone. */
+  chapterId?: string;
 }
 
 /**

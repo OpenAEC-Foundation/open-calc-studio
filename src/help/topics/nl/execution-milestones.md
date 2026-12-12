@@ -2,7 +2,7 @@
 title: Mijlpalenregeling: afrekenen per mijlpaal
 section: estimate
 order: 84
-keywords: mijlpaal, mijlpalen, mijlpalenregeling, termijnregeling, betalingsregeling, termijnschema, afrekenen, termijnstaat, percentage aanneemsom
+keywords: mijlpaal, mijlpalen, hoofdstuk gereed, hoort bij, mijlpalenregeling, termijnregeling, betalingsregeling, termijnschema, afrekenen, termijnstaat, percentage aanneemsom
 ---
 
 Gebruik een mijlpalenregeling als je met de opdrachtgever vaste termijnen hebt afgesproken: een deel van de aanneemsom zodra een mijlpaal bereikt is. De termijnstaat rekent dan met de bereikte mijlpalen en niet met de gemeten stand van het werk.
@@ -10,11 +10,19 @@ Gebruik een mijlpalenregeling als je met de opdrachtgever vaste termijnen hebt a
 ## De regeling invoeren
 
 1. Open **Uitvoering** en klik op het tabblad **Mijlpalen**.
-2. Klik op **Mijlpaal toevoegen**.
+2. Klik op **Mijlpaal toevoegen**, de onderste regel van de tabel.
 3. Typ de naam en het percentage van de aanneemsom. Het bedrag volgt vanzelf.
 4. Herhaal dit tot het totaal op 100 staat.
 
 De eerste mijlpaal begint op 100%, elke volgende op wat er nog over is. Telt de lijst niet op tot 100%, dan staat dat onder de tabel.
+
+## Een mijlpaal bij een hoofdstuk
+
+Hoort een mijlpaal bij een deel van het werk, kies dan onder **Hoort bij** het hoofdstuk van de begroting. In **Gereed** zie je hoe ver dat hoofdstuk is na de laatste termijn, zoals je het in de termijnen hebt ingevuld.
+
+Is het hoofdstuk helemaal gereed en de mijlpaal nog niet bereikt, dan staat naast **Bereikt in** een knop zoals **Termijn 2 kiezen**: de termijn waarin het hoofdstuk klaar was. Klik erop om de mijlpaal in die termijn te zetten. Het programma zet een mijlpaal nooit zelf op bereikt.
+
+Een mijlpaal die niet bij één hoofdstuk hoort, zoals "bij opdracht" of "wind- en waterdicht", laat je op **geen** staan.
 
 ## Een mijlpaal is bereikt
 

@@ -500,7 +500,10 @@
     "milestonesIntro": "Dengan jadwal pembayaran per tonggak, pemberi tugas membayar bagian tetap dari nilai kontrak begitu sebuah tonggak tercapai. Tanpa tonggak, sertifikat pembayaran mengikuti kemajuan pekerjaan.",
     "milestonesBasis": "Sertifikat pembayaran dihitung dengan tonggak ini.",
     "milestonesNotWhole": "Jumlah tonggak {{percent}}%, bukan 100%.",
-    "milestonesReached": "{{percent}}% tercapai"
+    "milestonesReached": "{{percent}}% tercapai",
+    "milestoneChapter": "Termasuk dalam",
+    "milestoneNoChapter": "tidak ada",
+    "milestonePick": "Pilih {{term}}"
   },
   "reportLogo": {
     "title": "Logo laporan",

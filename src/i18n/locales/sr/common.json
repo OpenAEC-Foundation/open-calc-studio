@@ -500,7 +500,10 @@
     "milestonesIntro": "Код плана плаћања по прекретницама наручилац плаћа фиксни део уговорене цене чим се прекретница постигне. Без прекретница привремена ситуација прати стање радова.",
     "milestonesBasis": "Привремена ситуација рачуна са овим прекретницама.",
     "milestonesNotWhole": "Збир прекретница је {{percent}}%, а не 100%.",
-    "milestonesReached": "Постигнуто {{percent}}%"
+    "milestonesReached": "Постигнуто {{percent}}%",
+    "milestoneChapter": "Припада",
+    "milestoneNoChapter": "ниједно",
+    "milestonePick": "Изабери: {{term}}"
   },
   "reportLogo": {
     "title": "Логотип у извештају",

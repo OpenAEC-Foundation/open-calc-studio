@@ -500,7 +500,10 @@
     "milestonesIntro": "Con un piano di pagamenti a milestone il committente paga una quota fissa dell'importo contrattuale al raggiungimento di una milestone. Senza milestone il certificato di pagamento segue lo stato dei lavori.",
     "milestonesBasis": "Il certificato di pagamento è calcolato con queste milestone.",
     "milestonesNotWhole": "Le milestone sommano al {{percent}}%, non al 100%.",
-    "milestonesReached": "{{percent}}% raggiunto"
+    "milestonesReached": "{{percent}}% raggiunto",
+    "milestoneChapter": "Appartiene a",
+    "milestoneNoChapter": "nessuno",
+    "milestonePick": "Scegli {{term}}"
   },
   "reportLogo": {
     "title": "Logo del report",

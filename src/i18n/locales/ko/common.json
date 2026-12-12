@@ -500,7 +500,10 @@
     "milestonesIntro": "마일스톤 지급 방식에서는 마일스톤을 달성할 때마다 발주처가 계약 금액의 정해진 비율을 지급합니다. 마일스톤이 없으면 기성 청구서는 공사 진행 상태를 따릅니다.",
     "milestonesBasis": "기성 청구서는 이 마일스톤으로 계산합니다.",
     "milestonesNotWhole": "마일스톤 합계가 100%가 아니라 {{percent}}%입니다.",
-    "milestonesReached": "{{percent}}% 달성"
+    "milestonesReached": "{{percent}}% 달성",
+    "milestoneChapter": "소속 장",
+    "milestoneNoChapter": "없음",
+    "milestonePick": "{{term}} 선택"
   },
   "reportLogo": {
     "title": "보고서 로고",

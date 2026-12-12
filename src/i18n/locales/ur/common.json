@@ -500,7 +500,10 @@
     "milestonesIntro": "سنگِ میل پر مبنی ادائیگی کے شیڈول میں کوئی سنگِ میل حاصل ہوتے ہی کلائنٹ معاہدے کی رقم کا ایک مقررہ حصہ ادا کرتا ہے۔ سنگِ میل نہ ہوں تو ادائیگی کا سرٹیفکیٹ کام کی صورتِ حال کے مطابق چلتا ہے۔",
     "milestonesBasis": "ادائیگی کا سرٹیفکیٹ ان سنگِ میل کی بنیاد پر حساب کرتا ہے۔",
     "milestonesNotWhole": "سنگِ میل کا مجموعہ {{percent}}% ہے، 100% نہیں۔",
-    "milestonesReached": "{{percent}}% حاصل"
+    "milestonesReached": "{{percent}}% حاصل",
+    "milestoneChapter": "متعلقہ باب",
+    "milestoneNoChapter": "کوئی نہیں",
+    "milestonePick": "{{term}} منتخب کریں"
   },
   "reportLogo": {
     "title": "رپورٹ کا لوگو",

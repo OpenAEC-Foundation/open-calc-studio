@@ -500,7 +500,10 @@
     "milestonesIntro": "Amb un pla de pagaments per fites, el client paga una part fixa de l'import del contracte quan s'assoleix una fita. Sense fites, la certificació d'obra segueix l'estat de l'obra.",
     "milestonesBasis": "La certificació d'obra es calcula amb aquestes fites.",
     "milestonesNotWhole": "Les fites sumen {{percent}} %, no 100 %.",
-    "milestonesReached": "{{percent}} % assolit"
+    "milestonesReached": "{{percent}} % assolit",
+    "milestoneChapter": "Pertany a",
+    "milestoneNoChapter": "cap",
+    "milestonePick": "Tria {{term}}"
   },
   "reportLogo": {
     "title": "Logotip de l'informe",

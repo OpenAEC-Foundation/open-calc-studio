@@ -62,7 +62,6 @@
   background: color-mix(in srgb, var(--oa-border-strong) 32%, var(--oa-frame));
 }
 .exec-tab[aria-selected="true"] { background: var(--oa-workspace); color: var(--oa-text); }
-.exec-tab[aria-selected="true"] .exec-tab-name { font-weight: var(--oa-weight-semibold); }
 .exec-tab[aria-selected="true"]::before, .exec-tab[aria-selected="true"] + .exec-tab::before { display: none; }
 .exec-tab > svg { flex-shrink: 0; color: var(--oa-text-secondary); transition: transform 0.12s ease; }
 .exec-tab[aria-expanded="true"] > svg { transform: rotate(180deg); }
@@ -152,12 +151,11 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
   background: var(--oa-panel);
   border-top: 2px solid var(--oa-accent);
   border-bottom: 0;
-  font-size: var(--oa-size-body);
-  font-weight: var(--oa-weight-bold);
+  font-weight: var(--oa-weight-semibold);
 }
 /* Two total rows: direct costs, and under it the same line at the level of the contract sum. */
 .oa-table.exec-table tfoot tr:first-child td { bottom: 24px; }
-.oa-table.exec-table tfoot .exec-total--contract td { border-top: 1px solid var(--oa-border); font-weight: var(--oa-weight-medium); }
+.oa-table.exec-table tfoot .exec-total--contract td { border-top: 1px solid var(--oa-border); font-weight: var(--oa-weight-regular); }
 /* The row you are typing in, marked as the active row of the grid. */
 .oa-table.exec-table tbody tr:focus-within { background: var(--oa-selected); }
 .oa-table.exec-table tbody tr:focus-within > td:first-child { box-shadow: inset 3px 0 var(--oa-selected-bar); }
@@ -171,9 +169,9 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 .exec-code { color: var(--oa-text-secondary); font-family: var(--oa-font-numbers); }
 .exec-unit { color: var(--oa-text-secondary); }
 .oa-table.exec-table td.exec-description { min-width: 220px; max-width: 420px; overflow: hidden; text-overflow: ellipsis; }
-/* Chapters: the neutral band and the weight of a chapter row in the grid, with its chevron. */
+/* Chapters: the neutral band of a chapter row in the grid, with its chevron. Only the name carries weight; the figures read as the rest of the table. */
 .oa-table.exec-table tr.exec-chapter { background: var(--oa-hover); }
-.exec-table .exec-chapter td { font-weight: var(--oa-weight-bold); }
+.exec-table .exec-chapter td.exec-description { font-weight: var(--oa-weight-semibold); }
 .exec-description > .grid-collapse-btn, .exec-description > .grid-collapse-spacer, .exec-description-head > .grid-collapse-btn { vertical-align: middle; margin-right: 0; margin-inline-end: 2px; }
 /* The chevron in the header folds every chapter; it stands right above those of the chapters. */
 .oa-table.exec-table th.exec-description-head { padding-inline-start: 4px; }
@@ -195,7 +193,7 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
   border-radius: 0;
   background: transparent;
   color: var(--oa-accent-text);
-  font: var(--oa-weight-medium) var(--oa-size-label) var(--oa-font-numbers);
+  font: var(--oa-weight-regular) var(--oa-size-label) var(--oa-font-numbers);
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
@@ -213,7 +211,14 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 .oa-table.exec-table.exec-milestones thead th { top: 0; }
 .oa-table.exec-table td.exec-input--text { width: auto; min-width: 260px; }
 .exec-quantity.exec-milestone-name, .exec-quantity.exec-line-text { text-align: start; font-family: inherit; font-variant-numeric: normal; }
-.oa-table.exec-table td.exec-milestone-term { padding: 0 2px; }
+.oa-table.exec-table td.exec-milestone-term, .oa-table.exec-table td.exec-milestone-chapter { padding: 0 2px; }
+.exec-milestone-chapter select.oa-field.exec-filter { max-width: 260px; }
+.exec-milestone-term select.oa-field.exec-filter { display: inline-block; width: auto; vertical-align: middle; }
+.exec-milestone-pick { vertical-align: middle; }
+.oa-table.exec-table.exec-milestones tfoot tr:first-child td { bottom: 0; }
+.oa-table.exec-table tr.exec-milestone-add > td { padding: 0 2px; }
+.oa-table.exec-table tr.exec-milestone-add:hover { background: none; }
+.exec-milestone-add button::before { content: "+"; margin-inline-end: 5px; }
 .oa-table.exec-table td.exec-milestone-remove, .oa-table.exec-table td.exec-line-remove { width: 28px; padding: 0; text-align: center; }
 .exec-milestones-foot { display: flex; align-items: center; gap: 16px; padding: 6px 8px; font-size: var(--oa-size-label); color: var(--oa-text-secondary); }
 .exec-milestones-foot p { margin: 0; }

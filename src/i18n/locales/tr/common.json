@@ -500,7 +500,10 @@
     "milestonesIntro": "Kilometre taşlarına bağlı ödeme planında işveren, bir kilometre taşına ulaşıldığında sözleşme bedelinin sabit bir payını öder. Kilometre taşı yoksa hakediş raporu işin ilerleyişini izler.",
     "milestonesBasis": "Hakediş raporu bu kilometre taşlarıyla hesaplanır.",
     "milestonesNotWhole": "Kilometre taşlarının toplamı %{{percent}}, %100 değil.",
-    "milestonesReached": "%{{percent}} ulaşıldı"
+    "milestonesReached": "%{{percent}} ulaşıldı",
+    "milestoneChapter": "Ait olduğu bölüm",
+    "milestoneNoChapter": "yok",
+    "milestonePick": "{{term}} seç"
   },
   "reportLogo": {
     "title": "Rapor logosu",

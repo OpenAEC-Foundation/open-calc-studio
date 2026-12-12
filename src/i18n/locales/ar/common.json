@@ -504,7 +504,10 @@
     "milestonesIntro": "في جدول الدفع بحسب المعالم الرئيسية يدفع العميل حصة ثابتة من قيمة العقد عند تحقق كل معلم رئيسي. وبدون معالم رئيسية تتبع شهادة الدفع حالة تقدّم العمل.",
     "milestonesBasis": "تُحتسب شهادة الدفع على أساس هذه المعالم الرئيسية.",
     "milestonesNotWhole": "مجموع المعالم الرئيسية {{percent}}%، وليس 100%.",
-    "milestonesReached": "تحقق {{percent}}%"
+    "milestonesReached": "تحقق {{percent}}%",
+    "milestoneChapter": "تابع لـ",
+    "milestoneNoChapter": "لا يوجد",
+    "milestonePick": "اختيار {{term}}"
   },
   "reportLogo": {
     "title": "شعار التقرير",

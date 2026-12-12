@@ -719,11 +719,19 @@ Use a milestone schedule when you agreed fixed payments with the client: a share
 ### Enter the schedule
 
 1. Open **Execution** and click the **Milestones** tab.
-2. Click **Add milestone**.
+2. Click **Add milestone**, the bottom row of the table.
 3. Type the name and the percentage of the contract sum. The amount follows.
 4. Repeat until the total is 100.
 
 The first milestone starts at 100%, each next one at what is left. When the list does not add up to 100%, the line under the table says so.
+
+### A milestone that belongs to a chapter
+
+When a milestone goes with a part of the work, choose the chapter of the estimate under **Belongs to**. **Complete** shows how far that chapter is after the latest term, as you filled it in in the terms.
+
+When the chapter is complete and the milestone is not reached yet, a button such as **Choose Term 2** appears next to **Reached in**: the term the chapter was finished in. Click it to put the milestone in that term. The program never marks a milestone as reached by itself.
+
+Leave a milestone that does not go with one chapter, such as "on signing" or "wind and watertight", on **none**.
 
 ### A milestone is reached
 

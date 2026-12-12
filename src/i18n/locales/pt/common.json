@@ -500,7 +500,10 @@
     "milestonesIntro": "Com um plano de pagamentos por marcos, o dono de obra paga uma parte fixa do valor da empreitada assim que um marco é atingido. Sem marcos, o certificado de pagamento segue o estado dos trabalhos.",
     "milestonesBasis": "O certificado de pagamento é calculado com estes marcos.",
     "milestonesNotWhole": "Os marcos somam {{percent}}%, e não 100%.",
-    "milestonesReached": "{{percent}}% atingido"
+    "milestonesReached": "{{percent}}% atingido",
+    "milestoneChapter": "Pertence a",
+    "milestoneNoChapter": "nenhum",
+    "milestonePick": "Escolher {{term}}"
   },
   "reportLogo": {
     "title": "Logótipo do relatório",

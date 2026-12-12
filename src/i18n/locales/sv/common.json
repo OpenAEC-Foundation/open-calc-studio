@@ -500,7 +500,10 @@
     "milestonesIntro": "Med en betalningsplan efter milstolpar betalar beställaren en fast andel av kontraktssumman när en milstolpe är uppnådd. Utan milstolpar följer underlaget för delbetalning hur långt arbetet har kommit.",
     "milestonesBasis": "Underlaget för delbetalning räknar med dessa milstolpar.",
     "milestonesNotWhole": "Milstolparna summerar till {{percent}} %, inte 100 %.",
-    "milestonesReached": "{{percent}} % uppnått"
+    "milestonesReached": "{{percent}} % uppnått",
+    "milestoneChapter": "Hör till",
+    "milestoneNoChapter": "inget",
+    "milestonePick": "Välj {{term}}"
   },
   "reportLogo": {
     "title": "Rapportlogotyp",
