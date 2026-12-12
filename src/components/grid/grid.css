@@ -275,6 +275,9 @@ html.cursor-col-resizing * { cursor: col-resize !important; }
   border-bottom: 3px double var(--oa-border-strong);
 }
 .hm-table tbody tr.hm-sub:hover, .hm-table tbody tr.hm-final:hover, .hm-table tbody tr.hm-lead:hover { background: none; }
+.hm-table tr.hm-gap td { height: 10px; padding: 0; border-bottom: 0; }
+.hm-table tbody tr.hm-gap:hover { background: none; }
+.hm-table tr:has(+ tr.hm-gap) td { border-bottom: 0; }
 .hm-muted, .hm-muted td { color: var(--oa-text-secondary); }
 .hm-nil { color: var(--oa-text-secondary); }
 .hm-note { font-size: var(--oa-size-label); line-height: 14px; white-space: normal; }

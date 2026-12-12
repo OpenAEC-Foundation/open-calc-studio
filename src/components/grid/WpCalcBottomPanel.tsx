@@ -726,7 +726,12 @@ function StaartFullScreen() {
       </colgroup>
       <TableHead columns={[t('wpcalc.colDescription'), t('wpcalc.colPercentage'), t('wpcalc.headerBasis'), amountHeader]} />
       <tbody>
-        {rows.length > 0 ? rows.map(renderRow) : (
+        {rows.length > 0 ? rows.flatMap(r => (
+          // A little air before each subtotal, so the blocks (direct costs, cost price, excl., incl.) read apart.
+          r.kind === 'subtotal' || r.kind === 'excl' || r.kind === 'final'
+            ? [<tr key={`gap-${r.key}`} className="hm-gap" aria-hidden="true"><td colSpan={4} /></tr>, renderRow(r)]
+            : [renderRow(r)]
+        )) : (
           <tr><td colSpan={4} className="hm-muted">{t('grid:staart.noTailCosts')}</td></tr>
         )}
       </tbody>
