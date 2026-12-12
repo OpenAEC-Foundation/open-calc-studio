@@ -91,7 +91,9 @@
     "excelWarnings": "تحذيرات:",
     "excelUpToDate": "جميع القيم محدَّثة بالفعل",
     "quantityTitle": "إظهار أو إخفاء عمود الكمية",
-    "quantityUi2Title": "لا ينطبق في UI-2: يبقى عمود الساعات دائماً"
+    "quantityUi2Title": "لا ينطبق في UI-2: يبقى عمود الساعات دائماً",
+    "optionSetName": "مجموعة خيارات {{n}}",
+    "optionName": "خيار {{letter}}"
   },
   "budget": {
     "rows": "الصفوف",

@@ -7330,6 +7330,20 @@
                     ]
                   }
                 ]
+              },
+              "welcomeSeen": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "enum": [
+                      true
+                    ]
+                  }
+                ]
               }
             },
             "required": [
@@ -7629,6 +7643,20 @@
                 ]
               },
               "gridTotalsExpanded": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "enum": [
+                      true
+                    ]
+                  }
+                ]
+              },
+              "welcomeSeen": {
                 "anyOf": [
                   {
                     "enum": [

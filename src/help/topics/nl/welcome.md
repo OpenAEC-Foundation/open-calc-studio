@@ -13,7 +13,7 @@ Open Calc Studio is een programma om bouwbegrotingen te maken. Je bouwt een begr
 
 ### Titelbalk
 
-De balk helemaal bovenaan toont de naam van de open begroting. Een stip voor de naam betekent dat er wijzigingen zijn die nog niet zijn opgeslagen. Links staan vier snelknoppen: **Opslaan**, **Ongedaan maken**, **Opnieuw** en **Voorkeuren**. Rechts staat **Feedback verzenden**.
+De balk helemaal bovenaan toont de naam van de open begroting. Een stip voor de naam betekent dat er wijzigingen zijn die nog niet zijn opgeslagen. Links staan vier snelknoppen: **Opslaan**, **Ongedaan maken**, **Opnieuw** en **Voorkeuren**. Rechts staan **Hulp** en **Feedback verzenden**.
 
 ### Lint
 
@@ -37,6 +37,8 @@ De balk onderaan toont het aantal regels, de actieve cel en het totaal. Selectee
 
 ## Hulp krijgen
 
-Druk overal op `F1`, of kies **Bestand › Hulp**. Typ een woord in het zoekveld bovenaan; je krijgt hulponderwerpen en ook knoppen te zien. Met **Laat zien waar deze knop zit** wijst de hulp de knop voor je aan in het programma.
+Druk overal op `F1`, klik op **Hulp** in de titelbalk, of kies **Bestand › Hulp**. Nieuw hier? Klik bovenaan de hulppagina op **Rondleiding starten**. In ongeveer een minuut loop je langs het scherm en zie je waar alles staat. Een nieuwe installatie biedt de rondleiding aan bij de eerste start.
+
+Typ een woord in het zoekveld bovenaan; je krijgt hulponderwerpen en ook knoppen te zien. Met **Laat zien waar deze knop zit** wijst de hulp de knop voor je aan in het programma.
 
 Volgende stap: [Je eerste begroting](help:first-estimate).

@@ -331,7 +331,7 @@
   "collapse": "Zbaliť",
   "start": "Štart",
   "app": {
-    "noBudgetOpen": "Žiadny otvorený rozpočet. Vytvorte ho cez „Štart“ vľavo →",
+    "noBudgetOpen": "Žiadny otvorený rozpočet. Vytvorte ho cez „Projekty a súbory“ vľavo →",
     "spreadsheetEmpty": "Vytvárajte výpočty v hárku tabuľkového procesora",
     "newSheet": "+ Nový hárok",
     "chatAssistant": "Chatovací asistent",
@@ -822,7 +822,7 @@
       "offerFileType": "Ponuka GAEB X84"
     },
     "export": {
-      "back": "Späť do",
+      "back": "Späť do {{format}}",
       "sourceHelp": "Zapísať podporované zmeny späť do zdrojového súboru."
     },
     "chat": {

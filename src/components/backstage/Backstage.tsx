@@ -37,10 +37,11 @@ import { OPENAEC_ENABLED, USER_EXTENSIONS_ENABLED, allowsExternalServices } from
 import appIcon from '@/assets/app-icon.svg';
 import { useDialogFocus } from "@/hooks/useDialogFocus";
 import { topmostOpenDialog } from "@/help/contextTopic";
+import { loadHelpPanel } from "@/help/preload";
 import "./Backstage.css";
 
 // The help page and its topic texts load on first use, not at start-up.
-const HelpPanel = lazy(() => import("./HelpPanel"));
+const HelpPanel = lazy(loadHelpPanel);
 
 /** After a price-library import: open the library dialog, with what was imported in it. */
 const showImportedLibrary = (prepared: PreparedOwnLibrary) =>
@@ -1062,7 +1063,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
                 <button className="bs-panel-option" onClick={() => void handleXmlExport(schedule.budgetExchange!.format, 'XPWE / XC4')}>
                   <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.export }} />
                   <div className="bs-panel-option-text">
-                    <strong>{uiText("export.back", "Back to")}{schedule.budgetExchange.format.toUpperCase()}</strong>
+                    <strong>{uiText("export.back", "Back to {{format}}", { format: schedule.budgetExchange.format.toUpperCase() })}</strong>
                     <span>{uiText("export.sourceHelp", "Write supported changes back to the source file.")}</span>
                   </div>
                 </button>

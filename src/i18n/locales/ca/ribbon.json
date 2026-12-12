@@ -87,7 +87,9 @@
     "excelWarnings": "Avisos:",
     "excelUpToDate": "Tots els valors ja estan actualitzats",
     "quantityTitle": "Mostra o amaga la columna Amidament",
-    "quantityUi2Title": "No aplicable a UI-2: la columna Hores sempre es manté"
+    "quantityUi2Title": "No aplicable a UI-2: la columna Hores sempre es manté",
+    "optionSetName": "Conjunt d'opcions {{n}}",
+    "optionName": "Opció {{letter}}"
   },
   "budget": {
     "rows": "Línies",

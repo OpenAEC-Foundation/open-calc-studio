@@ -329,7 +329,7 @@
   "collapse": "Thu gọn",
   "start": "Bắt đầu",
   "app": {
-    "noBudgetOpen": "Chưa mở dự toán nào. Tạo mới qua 'Bắt đầu' ở bên trái →",
+    "noBudgetOpen": "Chưa mở dự toán nào. Tạo mới qua 'Dự án & tệp' ở bên trái →",
     "spreadsheetEmpty": "Tạo các phép tính trong một trang tính",
     "newSheet": "+ Trang tính mới",
     "chatAssistant": "Trợ lý trò chuyện",
@@ -820,7 +820,7 @@
       "offerFileType": "Chào giá GAEB X84"
     },
     "export": {
-      "back": "Quay về",
+      "back": "Quay về {{format}}",
       "sourceHelp": "Ghi các thay đổi được hỗ trợ trở lại tệp nguồn."
     },
     "chat": {

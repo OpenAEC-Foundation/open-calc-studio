@@ -87,7 +87,9 @@
     "excelWarnings": "Uyarılar:",
     "excelUpToDate": "Tüm değerler zaten güncel",
     "quantityTitle": "Miktar sütununu göster veya gizle",
-    "quantityUi2Title": "UI-2'de geçerli değil: Saat sütunu her zaman kalır"
+    "quantityUi2Title": "UI-2'de geçerli değil: Saat sütunu her zaman kalır",
+    "optionSetName": "Seçenek kümesi {{n}}",
+    "optionName": "Seçenek {{letter}}"
   },
   "budget": {
     "rows": "Satırlar",

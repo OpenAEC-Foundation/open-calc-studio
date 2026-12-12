@@ -24,5 +24,14 @@
     "topics": "Hjälpavsnitt",
     "none": "Inget hittades för ”{{query}}”.",
     "noneHint": "Prova ett annat ord eller välj ett avsnitt i innehållet."
-  }
+  },
+  "tourStart": "Starta rundturen",
+  "tourStep": "Steg {{n}} av {{total}}",
+  "tourNext": "Nästa",
+  "tourBack": "Tillbaka",
+  "tourDone": "Klar",
+  "welcomeTitle": "Välkommen till Open Calc Studio",
+  "welcomeText": "Ny här? En kort rundtur visar dig på ungefär en minut var allt finns. Ingenting ändras i din kalkyl.",
+  "welcomeLater": "Du kan också ta rundturen senare, via {{help}}.",
+  "welcomeNo": "Nej tack"
 }

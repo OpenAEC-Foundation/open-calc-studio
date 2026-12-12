@@ -87,7 +87,9 @@
     "excelWarnings": "Avisos:",
     "excelUpToDate": "Todos los valores ya están actualizados",
     "quantityTitle": "Mostrar u ocultar la columna Cantidad",
-    "quantityUi2Title": "No aplicable en UI-2: la columna Horas siempre se mantiene"
+    "quantityUi2Title": "No aplicable en UI-2: la columna Horas siempre se mantiene",
+    "optionSetName": "Conjunto de opciones {{n}}",
+    "optionName": "Opción {{letter}}"
   },
   "budget": {
     "rows": "Líneas",

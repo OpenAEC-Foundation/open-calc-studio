@@ -24,5 +24,14 @@
     "topics": "ヘルプトピック",
     "none": "「{{query}}」に一致する項目は見つかりませんでした。",
     "noneHint": "別の言葉で検索するか、目次からトピックを選んでください。"
-  }
+  },
+  "tourStart": "ツアーを開始",
+  "tourStep": "ステップ {{n}} / {{total}}",
+  "tourNext": "次へ",
+  "tourBack": "戻る",
+  "tourDone": "完了",
+  "welcomeTitle": "Open Calc Studio へようこそ",
+  "welcomeText": "初めてご利用ですか？短いツアーで、どこに何があるかを約 1 分でご案内します。見積の内容は変更されません。",
+  "welcomeLater": "ツアーは後から {{help}} でも開始できます。",
+  "welcomeNo": "いいえ、結構です"
 }

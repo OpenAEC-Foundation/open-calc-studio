@@ -149,7 +149,8 @@
   pointer-events: none;
 }
 
-.send-feedback-btn {
+.send-feedback-btn,
+.titlebar-text-btn {
   background: none;
   border: none;
   font-size: 11px;
@@ -162,7 +163,8 @@
   transition: color 0.15s ease;
   outline: none;
 }
-.send-feedback-btn:hover {
+.send-feedback-btn:hover,
+.titlebar-text-btn:hover {
   color: var(--theme-accent);
 }
 

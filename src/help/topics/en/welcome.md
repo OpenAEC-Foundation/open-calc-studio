@@ -13,7 +13,7 @@ Open Calc Studio is a program for making construction cost estimates. You build 
 
 ### Title bar
 
-The bar at the very top shows the name of the open estimate. A dot before the name means there are unsaved changes. On the left are four quick buttons: **Save**, **Undo**, **Redo** and **Preferences**. On the right is **Send Feedback**.
+The bar at the very top shows the name of the open estimate. A dot before the name means there are unsaved changes. On the left are four quick buttons: **Save**, **Undo**, **Redo** and **Preferences**. On the right are **Help** and **Send Feedback**.
 
 ### Ribbon
 
@@ -37,6 +37,8 @@ The bar at the bottom shows the number of rows, the active cell and the total. W
 
 ## Getting help
 
-Press `F1` anywhere, or choose **File › Help**. Type a word in the search box at the top; the results show help topics and also buttons. Choose **Show where this button is** to have the help point the button out in the app.
+Press `F1` anywhere, click **Help** in the title bar, or choose **File › Help**. New here? Click **Take the tour** at the top of the help page. In about a minute it walks you along the screen and shows where everything is. A new installation offers the tour when it first starts.
+
+Type a word in the search box at the top; the results show help topics and also buttons. Choose **Show where this button is** to have the help point the button out in the app.
 
 Next step: [Your first estimate](help:first-estimate).

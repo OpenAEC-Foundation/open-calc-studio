@@ -329,7 +329,7 @@
   "collapse": "접기",
   "start": "시작",
   "app": {
-    "noBudgetOpen": "열린 내역서가 없습니다. 왼쪽의 '시작'에서 만드세요 →",
+    "noBudgetOpen": "열린 내역서가 없습니다. 왼쪽의 '공사 및 파일'에서 만드세요 →",
     "spreadsheetEmpty": "스프레드시트 시트에서 계산할 수 있습니다",
     "newSheet": "+ 새 시트",
     "chatAssistant": "채팅 어시스턴트",
@@ -820,7 +820,7 @@
       "offerFileType": "GAEB X84 입찰"
     },
     "export": {
-      "back": "돌아가기:",
+      "back": "{{format}}(으)로 되돌리기",
       "sourceHelp": "지원되는 변경 사항을 원본 파일에 다시 씁니다."
     },
     "chat": {

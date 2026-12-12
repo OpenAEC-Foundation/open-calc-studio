@@ -24,5 +24,14 @@
     "topics": "Subiecte de ajutor",
     "none": "Nu s-a găsit nimic pentru „{{query}}”.",
     "noneHint": "Încercați alt cuvânt sau alegeți un subiect din cuprins."
-  }
+  },
+  "tourStart": "Începe turul",
+  "tourStep": "Pasul {{n}} din {{total}}",
+  "tourNext": "Înainte",
+  "tourBack": "Înapoi",
+  "tourDone": "Gata",
+  "welcomeTitle": "Bun venit în Open Calc Studio",
+  "welcomeText": "Sunteți nou aici? Un scurt tur vă arată în aproximativ un minut unde se află totul. Nimic nu se schimbă în devizul dumneavoastră.",
+  "welcomeLater": "Puteți face turul și mai târziu, din {{help}}.",
+  "welcomeNo": "Nu, mulțumesc"
 }

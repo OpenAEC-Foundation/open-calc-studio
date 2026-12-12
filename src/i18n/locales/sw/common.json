@@ -329,7 +329,7 @@
   "collapse": "Kunja",
   "start": "Anza",
   "app": {
-    "noBudgetOpen": "Hakuna makadirio yaliyofunguliwa. Tengeneza kupitia 'Anza' upande wa kushoto →",
+    "noBudgetOpen": "Hakuna makadirio yaliyofunguliwa. Tengeneza kupitia 'Miradi na faili' upande wa kushoto →",
     "spreadsheetEmpty": "Tengeneza mahesabu katika laha ya lahajedwali",
     "newSheet": "+ Laha mpya",
     "chatAssistant": "Msaidizi wa mazungumzo",
@@ -820,7 +820,7 @@
       "offerFileType": "Zabuni ya GAEB X84"
     },
     "export": {
-      "back": "Rudi kwenye",
+      "back": "Rudi kwenye {{format}}",
       "sourceHelp": "Andika mabadiliko yanayotegemezwa kurudi kwenye faili ya chanzo."
     },
     "chat": {

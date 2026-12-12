@@ -24,5 +24,14 @@
     "topics": "Tematy pomocy",
     "none": "Nic nie znaleziono dla „{{query}}”.",
     "noneHint": "Spróbuj innego słowa lub wybierz temat ze spisu treści."
-  }
+  },
+  "tourStart": "Rozpocznij przewodnik",
+  "tourStep": "Krok {{n}} z {{total}}",
+  "tourNext": "Dalej",
+  "tourBack": "Wstecz",
+  "tourDone": "Gotowe",
+  "welcomeTitle": "Witamy w Open Calc Studio",
+  "welcomeText": "Jesteś tu pierwszy raz? Krótki przewodnik pokaże w około minutę, gdzie co się znajduje. W kosztorysie nic się nie zmieni.",
+  "welcomeLater": "Przewodnik można też uruchomić później, z menu {{help}}.",
+  "welcomeNo": "Nie, dziękuję"
 }

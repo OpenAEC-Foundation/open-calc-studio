@@ -4,7 +4,7 @@
 
 [English user guide](user-guide.md) · [Projectoverzicht](../README.md)
 
-Deze handleiding is dezelfde tekst als de hulp in de app: kies **Bestand › Help** of druk op `F1`. Daar kun je er ook in zoeken, en een knop op naam vinden.
+Deze handleiding is dezelfde tekst als de hulp in de app: kies **Bestand › Hulp** of druk op `F1`. Daar kun je er ook in zoeken, en een knop op naam vinden.
 
 Installeren: kies het installatiebestand voor je computer onder [Downloads](../README.md#downloads). Start de app niet op macOS, volg dan de [aanwijzingen voor macOS](macos-startup.md). Voor begrotingen op je eigen computer heb je geen account nodig.
 
@@ -56,7 +56,7 @@ Open Calc Studio is een programma om bouwbegrotingen te maken. Je bouwt een begr
 
 #### Titelbalk
 
-De balk helemaal bovenaan toont de naam van de open begroting. Een stip voor de naam betekent dat er wijzigingen zijn die nog niet zijn opgeslagen. Links staan vier snelknoppen: **Opslaan**, **Ongedaan maken**, **Opnieuw** en **Voorkeuren**. Rechts staat **Feedback verzenden**.
+De balk helemaal bovenaan toont de naam van de open begroting. Een stip voor de naam betekent dat er wijzigingen zijn die nog niet zijn opgeslagen. Links staan vier snelknoppen: **Opslaan**, **Ongedaan maken**, **Opnieuw** en **Voorkeuren**. Rechts staan **Hulp** en **Feedback verzenden**.
 
 #### Lint
 
@@ -80,7 +80,9 @@ De balk onderaan toont het aantal regels, de actieve cel en het totaal. Selectee
 
 ### Hulp krijgen
 
-Druk overal op `F1`, of kies **Bestand › Hulp**. Typ een woord in het zoekveld bovenaan; je krijgt hulponderwerpen en ook knoppen te zien. Met **Laat zien waar deze knop zit** wijst de hulp de knop voor je aan in het programma.
+Druk overal op `F1`, klik op **Hulp** in de titelbalk, of kies **Bestand › Hulp**. Nieuw hier? Klik bovenaan de hulppagina op **Rondleiding starten**. In ongeveer een minuut loop je langs het scherm en zie je waar alles staat. Een nieuwe installatie biedt de rondleiding aan bij de eerste start.
+
+Typ een woord in het zoekveld bovenaan; je krijgt hulponderwerpen en ook knoppen te zien. Met **Laat zien waar deze knop zit** wijst de hulp de knop voor je aan in het programma.
 
 Volgende stap: [Je eerste begroting](#je-eerste-begroting).
 
@@ -598,7 +600,7 @@ Na zo'n crash staat bovenin een balk **Herstelbare begrotingen:** met de namen e
 1. Klik op **Herstellen als nieuwe begrotingen** om je werk terug te halen. De begrotingen openen als nieuwe, nog niet opgeslagen begrotingen.
 2. Sla ze op met **Opslaan als**.
 
-Heb je ze niet nodig? Klik dan op **Herstelgegevens verwijderen**. Staat in de balk **Herstel kon niet worden opgeslagen. Sla uw begroting op.**, sla dan meteen op.
+Heb je ze niet nodig? Klik dan op **Herstelgegevens verwijderen**. Staat in de balk **Herstel kon niet worden opgeslagen. Sla je begroting op.**, sla dan meteen op.
 
 ## Bestanden importeren
 

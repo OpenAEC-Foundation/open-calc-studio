@@ -87,7 +87,9 @@
     "excelWarnings": "Varoitukset:",
     "excelUpToDate": "Kaikki arvot ovat jo ajan tasalla",
     "quantityTitle": "Näytä tai piilota Määrä-sarake",
-    "quantityUi2Title": "Ei sovellu UI-2:ssa: Tunnit-sarake pysyy aina näkyvissä"
+    "quantityUi2Title": "Ei sovellu UI-2:ssa: Tunnit-sarake pysyy aina näkyvissä",
+    "optionSetName": "Vaihtoehtoryhmä {{n}}",
+    "optionName": "Vaihtoehto {{letter}}"
   },
   "budget": {
     "rows": "Rivit",

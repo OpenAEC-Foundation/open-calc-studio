@@ -24,5 +24,14 @@
     "topics": "Mada za msaada",
     "none": "Hakuna kilichopatikana kwa “{{query}}”.",
     "noneHint": "Jaribu neno lingine, au chagua mada kutoka kwenye yaliyomo."
-  }
+  },
+  "tourStart": "Anza ziara",
+  "tourStep": "Hatua {{n}} kati ya {{total}}",
+  "tourNext": "Endelea",
+  "tourBack": "Rudi",
+  "tourDone": "Imekamilika",
+  "welcomeTitle": "Karibu kwenye Open Calc Studio",
+  "welcomeText": "Wewe ni mgeni hapa? Ziara fupi inakuonyesha kwa takriban dakika moja kila kitu kiko wapi. Hakuna kinachobadilika katika makadirio yako.",
+  "welcomeLater": "Unaweza pia kufanya ziara baadaye, kupitia {{help}}.",
+  "welcomeNo": "Hapana, asante"
 }

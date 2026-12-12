@@ -24,5 +24,14 @@
     "topics": "Ohjeaiheet",
     "none": "Haulla ”{{query}}” ei löytynyt mitään.",
     "noneHint": "Kokeile toista sanaa tai valitse aihe sisällyksestä."
-  }
+  },
+  "tourStart": "Aloita esittelykierros",
+  "tourStep": "Vaihe {{n}}/{{total}}",
+  "tourNext": "Seuraava",
+  "tourBack": "Takaisin",
+  "tourDone": "Valmis",
+  "welcomeTitle": "Tervetuloa Open Calc Studioon",
+  "welcomeText": "Uusi täällä? Lyhyt esittelykierros näyttää noin minuutissa, missä kaikki on. Kustannusarvioosi ei tule muutoksia.",
+  "welcomeLater": "Voit tehdä kierroksen myös myöhemmin kohdasta {{help}}.",
+  "welcomeNo": "Ei kiitos"
 }

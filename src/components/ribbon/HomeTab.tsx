@@ -48,9 +48,10 @@ export default function HomeTab() {
     if (!st.schedule.branchesEnabled) st.toggleBranchesEnabled(); // schakelt in + maakt 'main'
     const branches = useAppStore.getState().schedule.branches ?? [];
     const n = branches.filter(b => b.parentId === 'main').length + 1;
-    const setId = st.addBranch(`Optieset ${n}`, 'main');
-    st.addBranch('Optie A', setId);
-    st.addBranch('Optie B', setId);
+    // Names follow the UI language (they used to be Dutch in every language).
+    const setId = st.addBranch(t('home.optionSetName', { n }), 'main');
+    st.addBranch(t('home.optionName', { letter: 'A' }), setId);
+    st.addBranch(t('home.optionName', { letter: 'B' }), setId);
   };
 
   const handleUndo = () => {

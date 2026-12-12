@@ -24,5 +24,14 @@
     "topics": "Témy pomocníka",
     "none": "Pre „{{query}}“ sa nič nenašlo.",
     "noneHint": "Skúste iné slovo alebo vyberte tému z obsahu."
-  }
+  },
+  "tourStart": "Spustiť prehliadku",
+  "tourStep": "Krok {{n}} z {{total}}",
+  "tourNext": "Ďalej",
+  "tourBack": "Späť",
+  "tourDone": "Hotovo",
+  "welcomeTitle": "Vitajte v Open Calc Studio",
+  "welcomeText": "Ste tu prvýkrát? Krátka prehliadka vám asi za minútu ukáže, kde čo nájdete. Vo vašom rozpočte sa nič nezmení.",
+  "welcomeLater": "Prehliadku môžete spustiť aj neskôr, cez {{help}}.",
+  "welcomeNo": "Nie, ďakujem"
 }

@@ -24,5 +24,14 @@
     "topics": "Tópicos de ajuda",
     "none": "Nada encontrado para «{{query}}».",
     "noneHint": "Experimente outra palavra ou escolha um tópico do índice."
-  }
+  },
+  "tourStart": "Fazer a visita guiada",
+  "tourStep": "Passo {{n}} de {{total}}",
+  "tourNext": "Seguinte",
+  "tourBack": "Anterior",
+  "tourDone": "Concluído",
+  "welcomeTitle": "Bem-vindo ao Open Calc Studio",
+  "welcomeText": "É novo aqui? Uma breve visita guiada mostra em cerca de um minuto onde está tudo. Nada muda no seu orçamento.",
+  "welcomeLater": "Também pode fazer a visita mais tarde, a partir de {{help}}.",
+  "welcomeNo": "Não, obrigado"
 }
