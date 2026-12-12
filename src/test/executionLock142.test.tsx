@@ -11,7 +11,7 @@ import { makeCostItem } from '@/services/importers/core';
 import { serializeProject, deserializeProject } from '@/services/file/fileService';
 import { progressReportFor } from '@/services/print/progressReportRequest';
 import {
-  buildExecutionStatement, buildTermsOverview, canUnlock, isFrozen, lockTerm, openBefore, readExecution, removeTerm, setTermQuantities, termContractSum, termPaymentTerms, unlockTerm,
+  buildExecutionStatement, buildTermsOverview, canUnlock, isFrozen, lockTerm, openBefore, setTermLines, termLines, readExecution, removeTerm, setTermQuantities, termContractSum, termPaymentTerms, unlockTerm,
   updateTerm,
   type ExecutionPostRow,
 } from '@/services/execution/executionStatement';
@@ -188,6 +188,35 @@ describe('locking a term (issue #142)', () => {
     const lock = readExecution(raw).terms[0].locked!;
     expect(lock.missing).toBe(0);
     expect(lock.rows.map(row => row.depth)).toEqual([0, 1, 0]);
+  });
+
+  it('measurement lines of a term: their sum is what the term books on the post', () => {
+    const line = (id: string, description: string, count: number | null, length: number | null, height: number | null) => ({ id, description, count, length, width: null, height });
+    // Two walls measured in term 2: 1 × 5,00 × 3,00 and 2 × 2,50 × 2,00.
+    const lines = [line('l1', 'As 1–4', 1, 5, 3), line('l2', 'As 5–6', 2, 2.5, 2)];
+    const data = setTermLines(twoTerms, 't2', 'a', lines, 3);
+    expect(termLines(data, 't2', 'a')).toEqual(lines);
+    expect(termLines(data, 't1', 'a')).toEqual([]);
+    expect(data.terms[1].quantities).toEqual({ a: 25, b: 5 });
+    expect(post(buildExecutionStatement(sampleItems(), data, 't2'), 'a')).toMatchObject({ previous: 40, toDate: 65, termAmount: 1250 });
+    // The post follows its lines: a typed quantity, also one for the whole chapter, leaves it alone.
+    const typed = setTermQuantities(data, 't2', { a: 60, b: 8 });
+    expect(typed.terms[1].quantities).toEqual({ a: 25, b: 8 });
+    // One line less; without lines the post is booked as a quantity again, from nothing.
+    expect(setTermLines(data, 't2', 'a', [lines[0]], 3).terms[1].quantities).toEqual({ a: 15, b: 5 });
+    const none = setTermLines(data, 't2', 'a', [], 3);
+    expect(none.terms[1].lines).toBeUndefined();
+    expect(none.terms[1].quantities).toEqual({ b: 5 });
+    expect(setTermQuantities(none, 't2', { a: 60 }).terms[1].quantities).toEqual({ a: 60, b: 5 });
+    // A locked term keeps its lines; so does a term below it.
+    const locked = lockTerm(data, 't2', sampleItems(), terms(8400), '2026-12-01');
+    expect(setTermLines(locked, 't2', 'a', [], 3)).toBe(locked);
+    expect(setTermLines(locked, 't1', 'a', lines, 3)).toBe(locked);
+    expect(setTermLines(data, 'nope', 'a', lines, 3)).toBe(data);
+    // The file: lines come back as they went, and whatever else it holds is dropped.
+    expect(readExecution(JSON.parse(JSON.stringify(data)))).toEqual(data);
+    const raw = { terms: [{ id: 't1', description: '', quantities: { a: 15 }, lines: { a: [{ id: 'l1', description: 7, count: 'one', length: 5, height: 3, formulas: { count: '=1' } }, { id: 'l1' }, null, { description: 'no id' }], b: [], c: 'x' } }] };
+    expect(readExecution(raw).terms[0].lines).toEqual({ a: [{ id: 'l1', description: '', count: null, length: 5, width: null, height: 3 }] });
   });
 
   it('a VAT rate is named only when the whole sum carries it', () => {

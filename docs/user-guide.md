@@ -587,7 +587,23 @@ Every item has three fields. Fill in the one you know; the other two follow.
 
 #### A whole chapter at once
 
-Type a percentage in the **%** field of a chapter to set all items below it to that percentage. An item that was already further in an earlier term stays as it is.
+Type a percentage in the **%** field of a chapter to set all items below it to that percentage. An item that was already further in an earlier term stays as it is. So does an item with measurement lines in this term: it follows its lines.
+
+#### Measuring with measurement lines
+
+If you measured the work of this term, you can record the measurement itself instead of only its outcome.
+
+1. Click the arrow in front of the description of the item. A small table opens below the item.
+2. Click **Add row**.
+3. Type a description and fill in **Count**, **Length**, **Width** and **Height**. Leave empty what does not take part; a negative number subtracts, for an opening for example.
+4. Repeat this for every measurement.
+
+Every line shows its outcome and the **Total** is at the bottom. That total is what the term adds to the item. The three fields of the item show the outcome and are switched off as long as the item has measurement lines; the arrow of such an item is darker.
+
+- If you had already typed a quantity for this term, the first line takes it over in **Count**.
+- **×** behind a line removes it. Without lines you type in the item itself again.
+- Measurement lines belong to one term: the next term starts without any. They are separate from the measurement lines in the estimate.
+- For now the measurement lines are on screen only, not yet on the report **Progress statement**.
 
 ### Show only some items
 

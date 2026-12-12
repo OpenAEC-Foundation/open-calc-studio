@@ -9,14 +9,17 @@ import { effectiveContractSum } from '@/services/contract/contractInfo';
 import { paymentTermsOf } from '@/services/execution/paymentTerms';
 import {
   addTerm, buildExecutionStatement, buildTermsOverview, canUnlock, contractFactor, filterCounts, isFrozen, lockTerm, nextPeriod, openBefore, parsePercent, periodOverlapsEarlier,
-  periodReversed, postsUnder, previousShareOf, progressOf, reachMilestone, readExecution, removeTerm, setMilestones, setTermQuantities, shareEntries, termContractSum, termNumbers, unlockTerm,
+  periodReversed, postsUnder, previousShareOf, progressOf, reachMilestone, readExecution, removeTerm, setMilestones, setTermLines, setTermQuantities, shareEntries, termContractSum, termNumbers, unlockTerm,
   updateTerm, visibleRows,
   type ExecutionAmounts, type ExecutionChapterRow, type ExecutionPostRow, type ExecutionStatement, type PostFilter, type TermsOverview,
 } from '@/services/execution/executionStatement';
 import { localIsoDate, parseLocalIsoDate } from '@/utils/localDate';
-import type { ExecutionData, ExecutionTerm } from '@/types/costModel';
+import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
+import type { ExecutionData, ExecutionTerm, MeasurementLine } from '@/types/costModel';
 import { uiText } from '@/i18n/uiText';
+import { historyKey, isSaveKey, moveInColumn, stepHistory } from './entryKeys';
 import { MilestonesTable } from './MilestonesTable';
+import { TermLinesRow } from './TermLinesRow';
 import './execution.css';
 
 /**
@@ -49,36 +52,10 @@ const percentValue = (share: number | null) => (share === null ? 0 : Number((sha
  */
 const tidy = (value: number) => Number(value.toPrecision(12));
 
-/**
- * The global shortcuts leave Ctrl+Z and Ctrl+Y to text fields, and here the
- * focus is always in one. A field with nothing half-typed hands them to the app.
- */
-function historyKey(e: React.KeyboardEvent): 'undo' | 'redo' | null {
-  if (!(e.ctrlKey || e.metaKey) || e.altKey) return null;
-  const key = e.key.toLowerCase();
-  if (key === 'z') return e.shiftKey ? 'redo' : 'undo';
-  return key === 'y' && !e.shiftKey ? 'redo' : null;
-}
-function stepHistory(step: 'undo' | 'redo') {
-  const state = useAppStore.getState();
-  const restored = step === 'undo' ? state.undo() : state.redo();
-  if (restored) state.setItems(restored);
-}
-/** Ctrl+S saves what is stored, so a field stores its text first. */
-const isSaveKey = (e: React.KeyboardEvent) => (e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 's';
-
 /** How a quantity reaches the store: as what this term adds, or as the stand up to this term. */
 type QuantityKind = 'term' | 'toDate';
 /** The entry columns. Chapters have their own, so Enter in a post never lands on a field that sets a whole chapter. */
 type Column = 'share' | 'toDate' | 'amount' | 'chapterShare';
-
-/** Focus on the field above or below in the same column; fields that are switched off are passed over. */
-function moveInColumn(from: HTMLInputElement, step: 1 | -1) {
-  const fields = [...(from.closest('table')?.querySelectorAll<HTMLInputElement>(`input[data-column="${from.dataset.column}"]:not(:disabled)`) ?? [])];
-  const target = fields[fields.indexOf(from) + step] ?? from;
-  target.focus();
-  target.select();
-}
 
 /**
  * Entry field for a percentage, a quantity or an amount: commits on blur or
@@ -159,7 +136,13 @@ const DateField: React.FC<{ label: string; value: string | undefined; min?: stri
   );
 };
 
-interface RowLabels { share: string; quantity: string; amount: string; overrun: string; symbol: string; digits: number }
+interface RowLabels {
+  share: string; quantity: string; amount: string; overrun: string; symbol: string; digits: number;
+  /** "Measurement lines": the button that folds them out under a post. */
+  lines: string;
+  /** Why a post with measurement lines cannot be typed in: it is the sum of that many lines. */
+  linesSum: (count: number) => string;
+}
 type Money = (value: number) => string;
 
 /** What is left of the budget; below zero is work beyond the budget. */
@@ -170,8 +153,12 @@ const Remaining: React.FC<{ row: ExecutionAmounts; money: Money; overrun: string
   return <td className={`oa-number${over ? ' exec-over' : ''}`} title={over ? overrun : undefined}>{money(Math.abs(left) < 0.005 ? 0 : left)}</td>;
 };
 
-const PostRow = React.memo(function PostRow({ row, money, moneyKeepZero, labels, showPrevious, locked, onQuantity }: {
+const PostRow = React.memo(function PostRow({ row, money, moneyKeepZero, labels, showPrevious, locked, lines, linesOpen, onQuantity, onToggleLines }: {
   row: ExecutionPostRow;
+  /** The number of measurement lines the post has in this term; with lines the post is their sum. */
+  lines: number;
+  linesOpen: boolean;
+  onToggleLines: (itemId: string) => void;
   /** False in the first term: nothing came before it. */
   showPrevious: boolean;
   /** A locked term is to read. */
@@ -190,27 +177,30 @@ const PostRow = React.memo(function PostRow({ row, money, moneyKeepZero, labels,
   const previousQuantity = row.previous !== 0 ? `${quantityText(row.previous)} ${row.unit}`.trim() : undefined;
   // Emptied means nothing in this term; a zero would book back everything from the earlier terms.
   const clear = () => onQuantity(row.id, 'term', 0);
+  // With measurement lines the fields show their sum; the lines are where you type.
+  const derived = lines > 0;
+  const derivedTitle = derived ? labels.linesSum(lines) : undefined;
   return (
     <tr>
-      <PostName row={row} />
+      <PostName row={row} lines={{ open: linesOpen, filled: derived, label: `${labels.lines}: ${name}`, title: labels.lines, onToggle: () => onToggleLines(row.id) }} />
       <td className="oa-number">{quantityText(row.budgetQuantity)}</td>
       <td className="exec-unit">{row.unit}</td>
       <td className="oa-number">{money(row.unitPrice)}</td>
       <td className="oa-number">{money(row.budgetAmount)}</td>
       {/* Without a budgeted quantity there is no share; then the quantity itself tells where the post stood. */}
       {showPrevious && <td className="oa-number" title={previousQuantity}>{previous === null ? previousQuantity : percentText(previous)}</td>}
-      <td className="exec-input exec-input--share">
-        <EntryField value={percentValue(progressOf(row))} column="share" placeholder="%" disabled={locked || row.budgetQuantity === 0} label={`${labels.share}: ${name}`}
+      <td className="exec-input exec-input--share" title={derivedTitle}>
+        <EntryField value={percentValue(progressOf(row))} column="share" placeholder="%" disabled={locked || derived || row.budgetQuantity === 0} label={`${labels.share}: ${name}`}
           onCommit={(percent) => onQuantity(row.id, 'toDate', row.budgetQuantity * percent / 100)} onClear={clear} />
       </td>
-      <td className="exec-input">
-        <EntryField value={tidy(row.toDate)} column="toDate" placeholder={row.unit} disabled={locked} label={`${labels.quantity}: ${name}`}
+      <td className="exec-input" title={derivedTitle}>
+        <EntryField value={tidy(row.toDate)} column="toDate" placeholder={row.unit} disabled={locked || derived} label={`${labels.quantity}: ${name}`}
           onCommit={(quantity) => onQuantity(row.id, 'toDate', quantity)} onClear={clear} />
       </td>
       <td className="oa-number">{money(row.toDateAmount)}</td>
-      <td className="exec-input">
+      <td className="exec-input" title={derivedTitle}>
         {/* An amount is stored as the quantity it buys; without a price there is nothing to convert. */}
-        <EntryField value={termAmount} column="amount" placeholder={labels.symbol} disabled={locked || row.unitPrice === 0}
+        <EntryField value={termAmount} column="amount" placeholder={labels.symbol} disabled={locked || derived || row.unitPrice === 0}
           label={`${labels.amount}: ${name}`} onCommit={(amount) => onQuantity(row.id, 'term', amount / row.unitPrice)} />
       </td>
       <Remaining row={row} money={moneyKeepZero} overrun={labels.overrun} />
@@ -218,6 +208,7 @@ const PostRow = React.memo(function PostRow({ row, money, moneyKeepZero, labels,
   );
 // The statement is rebuilt after every entry; only the rows whose figures changed redraw.
 }, (a, b) => a.money === b.money && a.moneyKeepZero === b.moneyKeepZero && a.labels === b.labels && a.showPrevious === b.showPrevious && a.locked === b.locked && a.onQuantity === b.onQuantity
+  && a.lines === b.lines && a.linesOpen === b.linesOpen && a.onToggleLines === b.onToggleLines
   && (Object.keys(a.row) as (keyof ExecutionPostRow)[]).every(key => a.row[key] === b.row[key]));
 
 /** A small padlock: on the tab of a locked term. */
@@ -235,12 +226,25 @@ const Chevron: React.FC = () => (
   </svg>
 );
 
-/** Code and description of a post; the empty slot keeps its text in line with the chapter above it. */
-const PostName: React.FC<{ row: ExecutionPostRow }> = ({ row }) => (
+/**
+ * Code and description of a post. Where a term is filled in, an arrow folds
+ * out the measurement lines of the post in that term, darker when it has any;
+ * elsewhere an empty slot keeps the text in line with the chapter above it.
+ */
+const PostName: React.FC<{
+  row: ExecutionPostRow;
+  lines?: { open: boolean; filled: boolean; label: string; title: string; onToggle: () => void };
+}> = ({ row, lines }) => (
   <>
     <td className="exec-code">{row.code}</td>
     <td className="exec-description" style={{ paddingInlineStart: 4 + row.depth * 16 }} title={row.description}>
-      <span className="grid-collapse-spacer" aria-hidden="true" />{row.description}
+      {lines ? (
+        <button type="button" className={`grid-collapse-btn exec-lines-toggle${lines.open ? '' : ' is-collapsed'}${lines.filled ? ' has-lines' : ''}`} aria-expanded={lines.open}
+          aria-label={lines.label} title={lines.title} onClick={lines.onToggle}>
+          <Chevron />
+        </button>
+      ) : <span className="grid-collapse-spacer" aria-hidden="true" />}
+      {row.description}
     </td>
   </>
 );
@@ -378,6 +382,7 @@ const FILTER_KEYS: Record<PostFilter, string> = {
   done: 'execution.filterDone', over: 'execution.filterOver', thisTerm: 'execution.filterThisTerm',
 };
 const NO_IDS: ReadonlySet<string> = new Set();
+const NO_LINES: readonly MeasurementLine[] = [];
 /** The choice in the term picker that puts all terms next to each other. */
 const ALL_TERMS = '*';
 
@@ -447,6 +452,9 @@ export const ExecutionView: React.FC = () => {
   // Posts filled in under the current filter stay on screen, also when they no longer pass it.
   const [kept, setKept] = useState<ReadonlySet<string>>(NO_IDS);
   useEffect(() => { setKept(NO_IDS); }, [filter, termId]);
+  // The posts whose measurement lines of this term are folded out.
+  const [openLines, setOpenLines] = useState<ReadonlySet<string>>(NO_IDS);
+  useEffect(() => { setOpenLines(NO_IDS); }, [termId]);
 
   const statement = useMemo(() => buildExecutionStatement(items, execution, termId), [items, execution, termId]);
   // Without an agreed sum: the total excl. VAT the header of the estimate shows, rounding and all markups included.
@@ -495,6 +503,8 @@ export const ExecutionView: React.FC = () => {
     const current = data.terms.find(candidate => candidate.id === currentTermId);
     if (!currentTermId || !current || isFrozen(data, currentTermId)) return;
     const entries = shareEntries(postsUnder(statementRef.current.rows, chapterId), share, current.quantities, tidy);
+    // A post with measurement lines follows its lines.
+    for (const id of Object.keys(entries)) if (current.lines?.[id]) delete entries[id];
     if (Object.keys(entries).length === 0) return;
     keep(Object.keys(entries));
     commitExecution(setTermQuantities(data, currentTermId, entries));
@@ -503,6 +513,18 @@ export const ExecutionView: React.FC = () => {
   const onToggle = useCallback((id: string) => {
     setCollapsed(before => { const next = new Set(before); if (!next.delete(id)) next.add(id); return next; });
   }, []);
+
+  const onToggleLines = useCallback((id: string) => {
+    setOpenLines(before => { const next = new Set(before); if (!next.delete(id)) next.add(id); return next; });
+  }, []);
+  /** The measurement lines of a post in this term, as one step; their sum is what the term books on the post. */
+  const onLines = useCallback((itemId: string, lines: MeasurementLine[]) => {
+    const currentTermId = termIdRef.current;
+    const data = storedExecution();
+    if (!currentTermId || isFrozen(data, currentTermId)) return;
+    keep([itemId]);
+    commitExecution(setTermLines(data, currentTermId, itemId, lines, measurementDecimalsOf(useAppStore.getState().schedule)));
+  }, [keep]);
 
   const newTerm = () => {
     const id = crypto.randomUUID();
@@ -546,6 +568,7 @@ export const ExecutionView: React.FC = () => {
       share: `${doneGroup}, %`, quantity: `${doneGroup}, ${tr('columns.quantity')}`,
       amount: `${t('execution.thisTerm')}, ${tr('columns.amount')}`, overrun: t('execution.overrun'),
       symbol: currencySymbol(schedule.currency), digits: currencyDigits(schedule.currency),
+      lines: t('workspace.origin.kind.measurement'), linesSum: (count: number) => t('workspace.origin.measurement', { count }),
     }),
     [t, tr, doneGroup, schedule.currency],
   );
@@ -751,7 +774,16 @@ export const ExecutionView: React.FC = () => {
               {rows.map(row => row.kind === 'chapter'
                 ? <ChapterRow key={row.id} row={row} money={money} moneyKeepZero={moneyKeepZero} collapsed={collapsed.has(row.id)} showPrevious={showPrevious} locked={frozen} shareLabel={shareLabel}
                     overrun={labels.overrun} onToggle={onToggle} onShare={onShare} />
-                : <PostRow key={row.id} row={row} money={money} moneyKeepZero={moneyKeepZero} labels={labels} showPrevious={showPrevious} locked={frozen} onQuantity={onQuantity} />)}
+                : (
+                  <React.Fragment key={row.id}>
+                    <PostRow row={row} money={money} moneyKeepZero={moneyKeepZero} labels={labels} showPrevious={showPrevious} locked={frozen} onQuantity={onQuantity}
+                      lines={term.lines?.[row.id]?.length ?? 0} linesOpen={openLines.has(row.id)} onToggleLines={onToggleLines} />
+                    {openLines.has(row.id) && (
+                      <TermLinesRow itemId={row.id} lines={term.lines?.[row.id] ?? NO_LINES} colSpan={showPrevious ? 11 : 10} depth={row.depth} unit={row.unit}
+                        name={[row.code, row.description].filter(Boolean).join(' ')} termQuantity={row.term} decimals={measurementDecimalsOf(schedule)} disabled={frozen} onLines={onLines} />
+                    )}
+                  </React.Fragment>
+                ))}
             </tbody>
             <tfoot>
               <tr className="exec-total">

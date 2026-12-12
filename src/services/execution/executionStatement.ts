@@ -9,7 +9,8 @@
  * A locked term (issue #142) carries the estimate as it stood when it was
  * locked; its statement is drawn from that copy, and it refuses changes.
  */
-import type { CostItem, ExecutionData, ExecutionLock, ExecutionLockRow, ExecutionTerm, PaymentMilestone, PaymentTerms } from '@/types/costModel';
+import type { CostItem, ExecutionData, ExecutionLock, ExecutionLockRow, ExecutionTerm, MeasurementLine, PaymentMilestone, PaymentTerms } from '@/types/costModel';
+import { measurementSum } from '@/services/measurement/measurementLines';
 import { localIsoDate, parseLocalIsoDate } from '@/utils/localDate';
 
 const NONE: ExecutionData = { terms: [] };
@@ -53,6 +54,22 @@ export function nextPeriod(data: ExecutionData, today: string): { periodStart?: 
 }
 
 /** The copy of the estimate a locked term carries; anything unreadable reads as "not locked". */
+/** Stored measurement lines of a term: a description and the four cells, nothing else. */
+function readLines(raw: unknown): MeasurementLine[] {
+  if (!Array.isArray(raw)) return [];
+  const cell = (value: unknown) => (typeof value === 'number' && Number.isFinite(value) ? value : null);
+  const seen = new Set<string>();
+  const lines: MeasurementLine[] = [];
+  for (const entry of raw) {
+    if (!entry || typeof entry !== 'object') continue;
+    const e = entry as Record<string, unknown>;
+    if (typeof e.id !== 'string' || !e.id || seen.has(e.id)) continue;
+    seen.add(e.id);
+    lines.push({ id: e.id, description: typeof e.description === 'string' ? e.description : '', count: cell(e.count), length: cell(e.length), width: cell(e.width), height: cell(e.height) });
+  }
+  return lines;
+}
+
 /** A stored milestone schedule; entries without an id, or with one seen before, are left out. */
 export function readMilestones(raw: unknown): PaymentMilestone[] {
   if (!Array.isArray(raw)) return [];
@@ -120,6 +137,14 @@ function readTerm(raw: unknown, seen: Set<string>): ExecutionTerm | null {
   if (typeof r.number === 'number' && Number.isInteger(r.number) && r.number > 0) term.number = r.number;
   if (isIsoDate(r.periodStart)) term.periodStart = r.periodStart;
   if (isIsoDate(r.periodEnd)) term.periodEnd = r.periodEnd;
+  if (r.lines && typeof r.lines === 'object' && !Array.isArray(r.lines)) {
+    const lines: Record<string, MeasurementLine[]> = {};
+    for (const [itemId, value] of Object.entries(r.lines as Record<string, unknown>)) {
+      const read = readLines(value);
+      if (read.length > 0) lines[itemId] = read;
+    }
+    if (Object.keys(lines).length > 0) term.lines = lines;
+  }
   if (Array.isArray(r.milestones)) {
     const ids = [...new Set(r.milestones.filter((id): id is string => typeof id === 'string' && !!id))];
     if (ids.length > 0) term.milestones = ids;
@@ -196,6 +221,7 @@ export function setTermQuantities(data: ExecutionData, termId: string, entries: 
       if (term.id !== termId) return term;
       const quantities = { ...term.quantities };
       for (const [itemId, quantity] of Object.entries(entries)) {
+        if (term.lines?.[itemId]) continue;
         if (Number.isFinite(quantity) && quantity !== 0) quantities[itemId] = quantity;
         else delete quantities[itemId];
       }
@@ -491,6 +517,36 @@ export function termPaymentTerms(data: ExecutionData, termId: string | null, tod
   if (!lock) return today;
   const { contractSum, retentionPercent, advancePayment, vatShare, vatPercent, milestones } = lock;
   return { contractSum, retentionPercent, advancePayment, vatShare, ...(vatPercent !== undefined ? { vatPercent } : {}), ...(milestones ? { milestones } : {}) };
+}
+
+/** The measurement lines of a post in a term; none when the post is booked as a quantity. */
+export function termLines(data: ExecutionData, termId: string | null, itemId: string): MeasurementLine[] {
+  return data.terms.find(term => term.id === termId)?.lines?.[itemId] ?? [];
+}
+
+/**
+ * Sets the measurement lines of a post in a term. Their sum becomes what the
+ * term books on the post, rounded as the measurement lines of the estimate
+ * are (`decimals`, see `measurementDecimalsOf`). Without lines the post is
+ * booked as a quantity again, starting from nothing. A term that can no
+ * longer change stays as it is.
+ */
+export function setTermLines(data: ExecutionData, termId: string, itemId: string, lines: readonly MeasurementLine[], decimals: number): ExecutionData {
+  if (isFrozen(data, termId) || !data.terms.some(term => term.id === termId)) return data;
+  const kept = readLines(lines);
+  return {
+    ...data,
+    terms: data.terms.map(term => {
+      if (term.id !== termId) return term;
+      const { lines: _before, ...rest } = term;
+      const all = { ...(term.lines ?? {}) };
+      const quantities = { ...term.quantities };
+      if (kept.length > 0) all[itemId] = kept; else delete all[itemId];
+      const sum = measurementSum(kept, decimals);
+      if (sum !== 0) quantities[itemId] = sum; else delete quantities[itemId];
+      return { ...rest, quantities, ...(Object.keys(all).length > 0 ? { lines: all } : {}) };
+    }),
+  };
 }
 
 /** The term a milestone was reached in; null while it is still to come. */

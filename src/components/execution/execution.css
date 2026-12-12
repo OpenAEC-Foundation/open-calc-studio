@@ -212,11 +212,26 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 .oa-table.exec-table.exec-milestones { width: auto; min-width: min(100%, 640px); }
 .oa-table.exec-table.exec-milestones thead th { top: 0; }
 .oa-table.exec-table td.exec-input--text { width: auto; min-width: 260px; }
-.exec-quantity.exec-milestone-name { text-align: start; font-family: inherit; font-variant-numeric: normal; }
+.exec-quantity.exec-milestone-name, .exec-quantity.exec-line-text { text-align: start; font-family: inherit; font-variant-numeric: normal; }
 .oa-table.exec-table td.exec-milestone-term { padding: 0 2px; }
-.oa-table.exec-table td.exec-milestone-remove { width: 28px; padding: 0; text-align: center; }
+.oa-table.exec-table td.exec-milestone-remove, .oa-table.exec-table td.exec-line-remove { width: 28px; padding: 0; text-align: center; }
 .exec-milestones-foot { display: flex; align-items: center; gap: 16px; padding: 6px 8px; font-size: var(--oa-size-label); color: var(--oa-text-secondary); }
 .exec-milestones-foot p { margin: 0; }
+
+/* Measurement lines of a post in this term (issue #142): a small table under the post, as in the estimate. */
+.exec-description > .exec-lines-toggle:not(.has-lines) { color: var(--oa-text-disabled); }
+.exec-description > .exec-lines-toggle:not(.has-lines):hover { color: var(--oa-text); }
+.oa-table.exec-table tr.exec-lines-row > td { height: auto; padding-block: 2px 6px; background: var(--oa-workspace); }
+.oa-table.exec-table tr.exec-lines-row:hover { background: none; }
+.exec-lines { border-collapse: separate; border-spacing: 0; border-inline-start: 1px solid var(--oa-border); }
+.oa-table.exec-table .exec-lines th { border-bottom: 1px solid var(--oa-border-strong); background: var(--oa-panel); font-family: var(--oa-font-mono); text-transform: none; letter-spacing: 0; }
+.oa-table.exec-table .exec-lines td { background: var(--oa-raised); }
+.oa-table.exec-table .exec-lines td.exec-input { width: 72px; background: var(--oa-selected); }
+.oa-table.exec-table .exec-lines td.exec-input--text { width: auto; min-width: 240px; }
+.oa-table.exec-table .exec-lines td.exec-input:has(:disabled) { background: var(--oa-raised); }
+.oa-table.exec-table .exec-lines tr.exec-lines-head > td { background: var(--oa-panel); border-bottom: 1px solid var(--oa-border-strong); }
+.oa-table.exec-table .exec-lines tr.exec-lines-sum > td { padding-inline-start: 2px; font-weight: var(--oa-weight-semibold); }
+.oa-table.exec-table .exec-lines tbody tr:focus-within > td:first-child { box-shadow: none; }
 
 .exec-warnings {
   display: flex;

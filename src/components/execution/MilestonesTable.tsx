@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { formatDecimals, formatNumberForEdit, parseLocaleNumber } from '@/utils/formatting';
 import { isFrozen, milestoneShare, milestoneTerm, milestonesTotal, parsePercent } from '@/services/execution/executionStatement';
 import type { ExecutionData, ExecutionTerm, PaymentMilestone } from '@/types/costModel';
+import { historyKey, isSaveKey, stepHistory } from './entryKeys';
 
 /**
  * Milestone payment schedule (issue #142): the steps the contract sum falls
@@ -33,8 +34,10 @@ const Field: React.FC<{
       onChange={(e) => { setText(e.target.value); setInvalid(false); }}
       onBlur={commit}
       onKeyDown={(e) => {
-        if (e.key === 'Enter') commit();
+        const history = historyKey(e);
+        if (e.key === 'Enter' || isSaveKey(e)) commit();
         else if (e.key === 'Escape') { setText(value); setInvalid(false); }
+        else if (history && text === value) { e.preventDefault(); stepHistory(history); }
       }}
     />
   );

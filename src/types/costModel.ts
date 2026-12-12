@@ -759,6 +759,12 @@ export interface ExecutionTerm {
    * corrects an earlier term.
    */
   quantities: Record<string, number>;
+  /**
+   * Measurement lines of this term, by item id (issue #142): what was measured
+   * on the post in this term. A post with lines books their sum; its entry in
+   * `quantities` is kept equal to it. Plain lines: a description and the four cells.
+   */
+  lines?: Record<string, MeasurementLine[]>;
   /** The milestones reached in this term, by id (see `ExecutionData.milestones`); a milestone is in one term at most. */
   milestones?: string[];
   /**
