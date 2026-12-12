@@ -71,12 +71,19 @@ export function useKeyboardShortcuts(options: { onOpenSettings?: () => void } = 
       const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
       const letter = (k: string) => ctrl && !e.shiftKey && !e.altKey && key === k;
 
+      // Staat er een rekenblad open, dan gaan Ctrl+Z en Ctrl+Y over dat blad,
+      // ook als de cursor op het lint staat — gelijk aan de knoppen in de titelbalk.
+      const { activeContentTab, activeSubSheetId, undoSpreadsheet, redoSpreadsheet } = useAppStore.getState();
+      const openSheetId = activeContentTab === 'spreadsheet' ? activeSubSheetId : null;
+
       if (letter('z')) {
         e.preventDefault();
+        if (openSheetId) { undoSpreadsheet(openSheetId); return; }
         const restored = undo();
         if (restored) setItems(restored);
       } else if (letter('y') || (ctrl && e.shiftKey && !e.altKey && key === 'z')) {
         e.preventDefault();
+        if (openSheetId) { redoSpreadsheet(openSheetId); return; }
         const restored = redo();
         if (restored) setItems(restored);
       } else if (letter('n')) {

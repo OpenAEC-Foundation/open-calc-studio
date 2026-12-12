@@ -53,7 +53,7 @@
     "fromFile": "З файлу (.ifcx)",
     "fromFileDesc": "Відкрити раніше збережений кошторис.",
     "fromTemplate": "З файлу IFC",
-    "fromTemplateDesc": "Імпорт кошторису з файлу IFC з IfcCostSchedule.",
+    "fromTemplateDesc": "Імпорт кошторису з файлу IFC з IfcCostSchedule або графіка робіт з Open Planner Studio.",
     "cufDesc": "Розрахунковий файл CUF 4.003 (.cuf/.xml)",
     "excelCsvDesc": "Вільна структура стовпців — зіставте стовпці самостійно (.xlsx/.csv)",
     "stabuTitle": "Специфікація STABU",

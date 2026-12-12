@@ -111,6 +111,7 @@
       "noPrices": "Berkas ini tidak memuat harga — hanya teks dan kuantitas (mis. sebuah Ausschreibungs-LV). Karena itu total tetap 0,00.",
       "luecken_one": "{{count}} item berisi bagian kosong untuk diisi (Ausschreiber-/Bieterlücken); ditampilkan sebagai ____ di catatan.",
       "luecken_other": "{{count}} item berisi bagian kosong untuk diisi (Ausschreiber-/Bieterlücken); ditampilkan sebagai ____ di catatan."
-    }
+    },
+    "plannerTitle": "Dibaca dari Open Planner Studio"
   }
 }

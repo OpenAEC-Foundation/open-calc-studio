@@ -9,6 +9,8 @@ import { recentFileLabel } from "../../services/file/recentFiles";
 import { generateIfcCostFile } from "../../services/ifc/ifcCostGenerator";
 import { parseIfcCostFile } from "../../services/ifc/ifcCostParser";
 import { importIfcx } from "../../services/importers/ifcxImporter";
+import { importPlannerIfc, isPlannerIfc } from "../../services/importers/plannerIfcImporter";
+import { importPlannerCsv, isPlannerCsv } from "../../services/importers/plannerCsvImporter";
 import { effectiveTarieven, recalculateItems } from "../../services/calculation/calculator";
 import { exportInschrijfstaatAsync } from "../../services/export/inschrijfstaatExporter";
 import { exportWpCalcFile } from "../../services/export/wpcalcExporter";
@@ -175,7 +177,8 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
           const content = reader.result as string;
           // .ifcx is JSON (IfcX-alpha), .ifc is STEP — kies op extensie/inhoud.
           const isIfcx = /\.ifcx$/i.test(file.name) || content.trimStart().startsWith('{');
-          const imported = isIfcx ? importIfcx(content) : parseIfcCostFile(content);
+          // Een .ifc met taken en zonder kostenplan is een planning (#155).
+          const imported = isIfcx ? importIfcx(content) : isPlannerIfc(content) ? importPlannerIfc(content) : parseIfcCostFile(content);
           const { schedule: s, items: i } = imported;
           newFile();
           const store = useAppStore.getState();
@@ -378,6 +381,20 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
   // ── Generieke Excel/CSV-import met kolom-mapping ──
   const [mappingData, setMappingData] = useState<TabularData | null>(null);
 
+  // Een ingelezen tabel openen: een CSV uit Open Planner Studio heeft een vaste
+  // indeling en wordt direct een begroting (#155); al het andere gaat naar het koppelscherm.
+  const openTable = useCallback((data: TabularData) => {
+    if (!isPlannerCsv(data.headers)) { setMappingData(data); return; }
+    const result = importPlannerCsv(data);
+    newFile();
+    const store = useAppStore.getState();
+    store.setSchedule(result.schedule);
+    store.setItems(recalculateItems(result.items, undefined, result.schedule.priceRounding, result.schedule.measurementDecimals));
+    store.updateDocument(store.activeDocumentId, { fileName: result.schedule.name ?? data.sourceName, isModified: true });
+    showImportWarnings(result, data.sourceName);
+    onClose();
+  }, [newFile, onClose]);
+
   const handleGenericImport = useCallback(async () => {
     const extensions = ['xlsx', 'xls', 'csv'];
     try {
@@ -389,7 +406,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
         const bytes = res.data instanceof Uint8Array ? res.data : new Uint8Array(res.data);
         const data = await runImportWorker<TabularData>('tabular', Uint8Array.from(bytes).buffer, fileName);
         if (data.headers.length === 0) { alert(t('importPanel.noColumnsFound')); return; }
-        setMappingData(data);
+        openTable(data);
       } else {
         const input = document.createElement('input');
         input.type = 'file';
@@ -402,7 +419,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
           try {
             const data = await runImportWorker<TabularData>('tabular', await file.arrayBuffer(), file.name);
             if (data.headers.length === 0) { alert(t('importPanel.noColumnsFound')); return; }
-            setMappingData(data);
+            openTable(data);
           } catch (err: any) {
             console.error('[Import Excel/CSV] failed:', err);
             alert(t('importPanel.importFailed', { error: err?.message || err }));
@@ -414,7 +431,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
       console.error('[Import Excel/CSV] failed:', err);
       alert(t('importPanel.importFailed', { error: err?.message || err }));
     }
-  }, [t]);
+  }, [t, openTable]);
 
   // A supplier price list opened as an estimate: offer the price library
   // instead, with the same table, so the user does not pick the file again.

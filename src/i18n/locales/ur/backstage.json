@@ -53,7 +53,7 @@
     "fromFile": "فائل سے (.ifcx)",
     "fromFileDesc": "پہلے محفوظ کیا گیا تخمینہ کھولیں۔",
     "fromTemplate": "IFC فائل سے",
-    "fromTemplateDesc": "IfcCostSchedule والی IFC فائل سے تخمینہ درآمد کریں۔",
+    "fromTemplateDesc": "IfcCostSchedule والی IFC فائل سے تخمینہ، یا Open Planner Studio سے شیڈول درآمد کریں۔",
     "cufDesc": "CUF حسابی فائل 4.003 (.cuf/.xml)",
     "excelCsvDesc": "آزاد کالم ترتیب — کالم خود منسلک کریں (.xlsx/.csv)",
     "stabuTitle": "STABU تفصیلات",

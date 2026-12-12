@@ -53,7 +53,7 @@
     "fromFile": "Fra fil (.ifcx)",
     "fromFileDesc": "Åbn et tidligere gemt budget.",
     "fromTemplate": "Fra IFC-fil",
-    "fromTemplateDesc": "Importér et budget fra en IFC-fil med IfcCostSchedule.",
+    "fromTemplateDesc": "Importér et budget fra en IFC-fil med IfcCostSchedule, eller en tidsplan fra Open Planner Studio.",
     "cufDesc": "CUF-kalkulationsfil 4.003 (.cuf/.xml)",
     "excelCsvDesc": "Frit kolonneopsæt — tilknyt selv kolonnerne (.xlsx/.csv)",
     "stabuTitle": "STABU-beskrivelse",

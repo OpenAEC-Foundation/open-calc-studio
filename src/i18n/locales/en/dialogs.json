@@ -111,6 +111,7 @@
       "noPrices": "This file contains no prices — only texts and quantities (e.g. an Ausschreibungs-LV). The total therefore remains 0.00.",
       "luecken_one": "{{count}} position contains gaps to fill in (Ausschreiber-/Bieterlücken); they appear as ____ in the notes.",
       "luecken_other": "{{count}} positions contain gaps to fill in (Ausschreiber-/Bieterlücken); they appear as ____ in the notes."
-    }
+    },
+    "plannerTitle": "Read from Open Planner Studio"
   }
 }

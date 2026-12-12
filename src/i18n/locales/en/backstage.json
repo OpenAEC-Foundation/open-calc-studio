@@ -53,7 +53,7 @@
     "fromFile": "From file (.ifcx)",
     "fromFileDesc": "Open a previously saved budget.",
     "fromTemplate": "From IFC file",
-    "fromTemplateDesc": "Import a budget from an IFC file with IfcCostSchedule.",
+    "fromTemplateDesc": "Import a budget from an IFC file with IfcCostSchedule, or a planning from Open Planner Studio.",
     "cufDesc": "CUF calculation file 4.003 (.cuf/.xml)",
     "excelCsvDesc": "Free column layout — link the columns yourself (.xlsx/.csv)",
     "stabuTitle": "STABU specification",

@@ -118,6 +118,7 @@
       "luecken_one": "{{count}} stavka sadrži praznine za popunjavanje (Ausschreiber-/Bieterlücken); u bilješkama su prikazane kao ____.",
       "luecken_other": "{{count}} stavki sadrži praznine za popunjavanje (Ausschreiber-/Bieterlücken); u bilješkama su prikazane kao ____.",
       "luecken_few": "{{count}} stavke sadrže praznine za popunjavanje (Ausschreiber-/Bieterlücken); u bilješkama su prikazane kao ____."
-    }
+    },
+    "plannerTitle": "Učitano iz aplikacije Open Planner Studio"
   }
 }

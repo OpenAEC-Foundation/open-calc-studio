@@ -14,7 +14,7 @@ import RibbonButton from "./RibbonButton";
 import RibbonGroup from "./RibbonGroup";
 import RibbonButtonStack from "./RibbonButtonStack";
 import { helpProps } from "./ribbonCommands";
-import { clipboardIcon, cutIcon, copyIcon, undoIcon, redoIcon, addChapterIcon, addBegrotingspostIcon, addBewakingspostIcon, addRegelIcon, addTekstregelIcon, addWitregelIcon, addMeasurementLineIcon, deleteIcon, settingsIcon, companyIcon, viewStIcon, viewWpCalcIcon, exportIcon, trackChangesIcon, clearMarksIcon, rowHighlightIcon, cellHighlightIcon, branchIcon, optionSetIcon } from "./icons";
+import { clipboardIcon, cutIcon, copyIcon, undoIcon, redoIcon, addChapterIcon, addBegrotingspostIcon, addBewakingspostIcon, addRegelIcon, addTekstregelIcon, addWitregelIcon, addMeasurementLineIcon, deleteIcon, companyIcon, percentIcon, libraryIcon, quantityIcon, collapseIcon, viewSimpleIcon, viewStIcon, viewWpCalcIcon, exportIcon, trackChangesIcon, clearMarksIcon, rowHighlightIcon, cellHighlightIcon, branchIcon, optionSetIcon } from "./icons";
 import { useAppStore } from "../../state/appStore";
 import { updateAllExcelLinks } from "../../services/excel/excelLinkService";
 import { effectiveTarieven, recalculateItems } from "@/services/calculation/calculator";
@@ -372,12 +372,12 @@ export default function HomeTab() {
         </RibbonGroup>
 
         <RibbonGroup label={uiText("pricing.title", "Prices")}>
-          <RibbonButton helpId="home.priceLibrary" icon={companyIcon} label={uiText("pricing.library", "Price library")} onClick={() => {
+          <RibbonButton helpId="home.priceLibrary" icon={libraryIcon} label={uiText("pricing.library", "Price library")} onClick={() => {
             const parent = activeItem && ['chapter', 'begrotingspost', 'bewakingspost'].includes(activeItem.rowType) ? activeItem.id : activeItem?.parentId ?? null;
             useAppStore.getState().openResourcePicker(parent);
           }} />
           <RibbonButton helpId="home.pricesPct"
-            icon={settingsIcon}
+            icon={percentIcon}
             label={t('home.pricesPct')}
             title={t('home.pricesPctTitle')}
             onClick={() => { setPricePct('10'); setShowPriceDialog(true); }}
@@ -432,7 +432,7 @@ export default function HomeTab() {
               active={gridView === 'wpcalc'}
             />
             <RibbonButton helpId="home.viewUi3"
-              icon={viewStIcon}
+              icon={viewSimpleIcon}
               label={t('home.viewUi3', 'UI-3')}
               size="small"
               onClick={() => setGridView('simple')}
@@ -441,7 +441,7 @@ export default function HomeTab() {
           </RibbonButtonStack>
           <RibbonButtonStack>
             <RibbonButton helpId="home.quantity"
-              icon={settingsIcon}
+              icon={quantityIcon}
               label={t('home.quantity')}
               title={hasQuantityColumn ? t('home.quantityTitle') : t('home.quantityUi2Title')}
               size="small"
@@ -451,7 +451,7 @@ export default function HomeTab() {
             />
             <div className="ribbon-undo-dropdown-wrap" ref={collapseWrapRef}>
               <RibbonButton helpId="home.collapse"
-                icon={addBewakingspostIcon}
+                icon={collapseIcon}
                 label={t('home.collapse')}
                 title={t('home.collapseTitle')}
                 size="small"

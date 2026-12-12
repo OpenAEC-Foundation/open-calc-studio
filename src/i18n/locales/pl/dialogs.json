@@ -125,6 +125,7 @@
       "luecken_other": "{{count}} pozycji zawiera luki do wypełnienia (Ausschreiber-/Bieterlücken); w notatkach widnieją jako ____.",
       "luecken_few": "{{count}} pozycje zawierają luki do wypełnienia (Ausschreiber-/Bieterlücken); w notatkach widnieją jako ____.",
       "luecken_many": "{{count}} pozycji zawiera luki do wypełnienia (Ausschreiber-/Bieterlücken); w notatkach widnieją jako ____."
-    }
+    },
+    "plannerTitle": "Wczytano z Open Planner Studio"
   }
 }

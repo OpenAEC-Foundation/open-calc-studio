@@ -53,7 +53,7 @@
     "fromFile": "파일에서(.ifcx)",
     "fromFileDesc": "이전에 저장한 내역서를 엽니다.",
     "fromTemplate": "IFC 파일에서",
-    "fromTemplateDesc": "IfcCostSchedule이 포함된 IFC 파일에서 내역서를 가져옵니다.",
+    "fromTemplateDesc": "IfcCostSchedule이 포함된 IFC 파일에서 내역서를, 또는 Open Planner Studio에서 공정표를 가져옵니다.",
     "cufDesc": "CUF 계산 파일 4.003(.cuf/.xml)",
     "excelCsvDesc": "자유로운 열 구성 — 열을 직접 연결(.xlsx/.csv)",
     "stabuTitle": "STABU 시방서",

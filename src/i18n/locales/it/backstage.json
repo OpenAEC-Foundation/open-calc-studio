@@ -53,7 +53,7 @@
     "fromFile": "Da file (.ifcx)",
     "fromFileDesc": "Apri un computo salvato in precedenza.",
     "fromTemplate": "Da file IFC",
-    "fromTemplateDesc": "Importa un computo da un file IFC con IfcCostSchedule.",
+    "fromTemplateDesc": "Importa un computo da un file IFC con IfcCostSchedule, o un cronoprogramma da Open Planner Studio.",
     "cufDesc": "File di calcolo CUF 4.003 (.cuf/.xml)",
     "excelCsvDesc": "Disposizione libera delle colonne — le associ tu (.xlsx/.csv)",
     "stabuTitle": "Capitolato STABU",

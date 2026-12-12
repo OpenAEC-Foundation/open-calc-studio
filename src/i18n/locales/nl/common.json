@@ -1039,6 +1039,30 @@
         "rsuXml": "RSU ingelezen via de RSX/RAW-XML-route.",
         "rsuLegacy": "Dit lijkt het oudere, niet-XML RSU-formaat (RAW 2005 of ouder); dat recordformaat is niet publiek gespecificeerd.",
         "rsuExample": "Lever een voorbeeld-RSU aan (map verification-files) voor exacte ondersteuning, of converteer het bestand eerst naar RSX (XML)."
+      },
+      "plannerIfcImporter": {
+        "noteScheduled": "Gepland: {{start}} t/m {{finish}}. Werkdagen: {{days}}.",
+        "noteDuration": "Werkdagen: {{days}}.",
+        "milestoneOn": "Mijlpaal: {{name}} ({{date}})",
+        "milestone": "Mijlpaal: {{name}}",
+        "noteMaterial": "Hoeveelheid = {{units}} (per dag) × {{days}} (werkdagen).",
+        "noteHours": "Uren = {{units}} (per dag) × {{days}} (werkdagen) × {{hoursPerDay}} (uur per dag).",
+        "noTasks": "In deze planning zijn geen taken gevonden.",
+        "summary": "Planning ingelezen. Taken: {{tasks}}. Hoofdstukken: {{chapters}}, posten: {{posts}}, regels voor toegewezen mensen en middelen: {{lines}}. Hoeveelheden van het werk en materiaalprijzen staan niet in een planning; die vul je zelf in.",
+        "notCarriedOver": "Niet overgenomen: relaties tussen taken, kalenders, constraints, baselines en voortgang. Duur en datums staan in de notitie van elke rij.",
+        "linesWithoutRate": "Regels zonder tarief in de planning: {{count}}. Hun bedrag is 0 tot je een prijs invult.",
+        "materialWithRate": "Materiaalregels met een tarief in de planning: {{count}}. De planner rekent dat tarief per uur, dus de prijs per eenheid is hier het tarief × de uren per dag. Controleer deze prijzen.",
+        "hasProgress": "Deze planning heeft voortgang. De uren hier zijn de geplande uren van de hele taak, niet het resterende werk.",
+        "assignmentsSkipped": "Overgeslagen toewijzingen: {{count}}. Ze staan op een fase of op een taak zonder duur.",
+        "unreadableDurations": "Taken met een duur die niet te lezen is: {{count}}. Ze hebben geen uren.",
+        "defaultHoursPerDay": "De planning zegt niet hoeveel uur een werkdag heeft; er is {{hours}} uur per dag aangenomen.",
+        "defaultName": "Planning",
+        "noPlanningOrEstimate": "In dit IFC-bestand staat geen planning en geen kostenplan. Een gebouwmodel open je in de 3D-weergave."
+      },
+      "plannerCsvImporter": {
+        "summary": "Planning ingelezen uit CSV. Taken: {{tasks}}. Hoofdstukken: {{chapters}}, posten: {{posts}}. Een CSV uit de planner heeft geen mensen, uren of tarieven; open het planningsbestand zelf (.ifc) om die mee te krijgen.",
+        "noTasks": "In deze CSV zijn geen taken gevonden.",
+        "unreadableDurations": "Taken met een duur die niet te lezen is: {{count}}."
       }
     },
     "extensions": {

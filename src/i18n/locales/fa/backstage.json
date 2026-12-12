@@ -53,7 +53,7 @@
     "fromFile": "از فایل (.ifcx)",
     "fromFileDesc": "برآوردی که پیش‌تر ذخیره شده را باز کنید.",
     "fromTemplate": "از فایل IFC",
-    "fromTemplateDesc": "برآورد را از فایل IFC‎ دارای IfcCostSchedule وارد کنید.",
+    "fromTemplateDesc": "برآورد را از فایل IFC‎ دارای IfcCostSchedule، یا برنامه زمان‌بندی را از Open Planner Studio وارد کنید.",
     "cufDesc": "فایل محاسبه CUF 4.003 (.cuf/.xml)",
     "excelCsvDesc": "چیدمان ستون آزاد — ستون‌ها را خودتان پیوند دهید (.xlsx/.csv)",
     "stabuTitle": "مشخصات فنی STABU",

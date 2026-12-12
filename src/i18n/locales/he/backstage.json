@@ -53,7 +53,7 @@
     "fromFile": "מקובץ (.ifcx)",
     "fromFileDesc": "פתיחת אומדן שנשמר בעבר.",
     "fromTemplate": "מקובץ IFC",
-    "fromTemplateDesc": "ייבוא אומדן מקובץ IFC‎ הכולל IfcCostSchedule.",
+    "fromTemplateDesc": "ייבוא אומדן מקובץ IFC‎ הכולל IfcCostSchedule, או לוח זמנים מ-Open Planner Studio.",
     "cufDesc": "קובץ חישוב CUF 4.003 (.cuf/.xml)",
     "excelCsvDesc": "פריסת עמודות חופשית — יש לקשר את העמודות בעצמך (.xlsx/.csv)",
     "stabuTitle": "מפרט STABU",

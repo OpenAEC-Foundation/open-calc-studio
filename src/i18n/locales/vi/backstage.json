@@ -53,7 +53,7 @@
     "fromFile": "Từ tệp (.ifcx)",
     "fromFileDesc": "Mở một dự toán đã lưu trước đó.",
     "fromTemplate": "Từ tệp IFC",
-    "fromTemplateDesc": "Nhập một dự toán từ tệp IFC có IfcCostSchedule.",
+    "fromTemplateDesc": "Nhập một dự toán từ tệp IFC có IfcCostSchedule, hoặc một tiến độ từ Open Planner Studio.",
     "cufDesc": "Tệp tính toán CUF 4.003 (.cuf/.xml)",
     "excelCsvDesc": "Bố cục cột tự do — tự liên kết các cột (.xlsx/.csv)",
     "stabuTitle": "Chỉ dẫn kỹ thuật STABU",

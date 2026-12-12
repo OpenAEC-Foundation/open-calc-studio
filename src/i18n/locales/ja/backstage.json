@@ -53,7 +53,7 @@
     "fromFile": "ファイルから（.ifcx）",
     "fromFileDesc": "以前保存した積算を開きます。",
     "fromTemplate": "IFC ファイルから",
-    "fromTemplateDesc": "IfcCostSchedule を含む IFC ファイルから積算を取り込みます。",
+    "fromTemplateDesc": "IfcCostSchedule を含む IFC ファイルから積算を、または Open Planner Studio から工程表を取り込みます。",
     "cufDesc": "CUF 計算ファイル 4.003（.cuf/.xml）",
     "excelCsvDesc": "自由な列構成 — 列の対応をご自身で指定（.xlsx/.csv）",
     "stabuTitle": "STABU 仕様書",

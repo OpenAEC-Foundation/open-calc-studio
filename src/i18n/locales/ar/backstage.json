@@ -53,7 +53,7 @@
     "fromFile": "من ملف (.ifcx)",
     "fromFileDesc": "افتح تقديراً محفوظاً سابقاً.",
     "fromTemplate": "من ملف IFC",
-    "fromTemplateDesc": "استيراد تقدير من ملف IFC‎ يحتوي على IfcCostSchedule.",
+    "fromTemplateDesc": "استيراد تقدير من ملف IFC‎ يحتوي على IfcCostSchedule، أو جدول زمني من Open Planner Studio.",
     "cufDesc": "ملف حساب CUF 4.003 (.cuf/.xml)",
     "excelCsvDesc": "تخطيط أعمدة حر — اربط الأعمدة بنفسك (.xlsx/.csv)",
     "stabuTitle": "مواصفات STABU",

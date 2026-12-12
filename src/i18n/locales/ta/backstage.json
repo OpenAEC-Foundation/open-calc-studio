@@ -53,7 +53,7 @@
     "fromFile": "கோப்பிலிருந்து (.ifcx)",
     "fromFileDesc": "முன்பு சேமித்த ஒரு மதிப்பீட்டைத் திற.",
     "fromTemplate": "IFC கோப்பிலிருந்து",
-    "fromTemplateDesc": "IfcCostSchedule உள்ள IFC கோப்பிலிருந்து மதிப்பீட்டை இறக்குமதி செய்.",
+    "fromTemplateDesc": "IfcCostSchedule உள்ள IFC கோப்பிலிருந்து மதிப்பீட்டை, அல்லது Open Planner Studio இலிருந்து அட்டவணையை இறக்குமதி செய்.",
     "cufDesc": "CUF கணக்கீட்டுக் கோப்பு 4.003 (.cuf/.xml)",
     "excelCsvDesc": "சுதந்திர நெடுவரிசை அமைப்பு — நெடுவரிசைகளை நீங்களே இணைக்கவும் (.xlsx/.csv)",
     "stabuTitle": "STABU விவரக்குறிப்பு",

@@ -53,7 +53,7 @@
     "fromFile": "Daripada fail (.ifcx)",
     "fromFileDesc": "Buka anggaran yang disimpan sebelum ini.",
     "fromTemplate": "Daripada fail IFC",
-    "fromTemplateDesc": "Import anggaran daripada fail IFC dengan IfcCostSchedule.",
+    "fromTemplateDesc": "Import anggaran daripada fail IFC dengan IfcCostSchedule, atau jadual kerja daripada Open Planner Studio.",
     "cufDesc": "Fail pengiraan CUF 4.003 (.cuf/.xml)",
     "excelCsvDesc": "Susunan lajur bebas — pautkan sendiri lajurnya (.xlsx/.csv)",
     "stabuTitle": "Spesifikasi STABU",

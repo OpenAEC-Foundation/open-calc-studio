@@ -53,7 +53,7 @@
     "fromFile": "Dari berkas (.ifcx)",
     "fromFileDesc": "Buka anggaran yang sebelumnya disimpan.",
     "fromTemplate": "Dari berkas IFC",
-    "fromTemplateDesc": "Impor anggaran dari berkas IFC dengan IfcCostSchedule.",
+    "fromTemplateDesc": "Impor anggaran dari berkas IFC dengan IfcCostSchedule, atau jadwal dari Open Planner Studio.",
     "cufDesc": "Berkas kalkulasi CUF 4.003 (.cuf/.xml)",
     "excelCsvDesc": "Susunan kolom bebas — tautkan sendiri kolomnya (.xlsx/.csv)",
     "stabuTitle": "Spesifikasi STABU",

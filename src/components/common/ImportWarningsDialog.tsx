@@ -3,7 +3,9 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
-import type { ImportWarningCode } from "@/services/importers/types";
+import type { ImportWarningCode, PlannerImportSummary } from "@/services/importers/types";
+import { useAppStore } from "@/state/appStore";
+import { formatDecimals, formatMoneyWhole } from "@/utils/formatting";
 import "./Modal.css";
 import "./ImportWarningsDialog.css";
 
@@ -26,6 +28,60 @@ export interface ImportWarningsPayload {
   warningCodes?: ImportWarningCode[];
   /** Formaat-aanduiding van de importer ('bc3', 'cuf', …); bepaalt de vertaalsleutels. */
   format?: string;
+  /** Planning uit Open Planner Studio: tabel met uren en bedragen per middelsoort (#155). */
+  plannerSummary?: PlannerImportSummary;
+}
+
+/** Tabel "Ingelezen uit Open Planner Studio": regels, uren en bedrag per middelsoort. */
+function PlannerSummaryTable({ summary }: { summary: PlannerImportSummary }) {
+  const { t } = useTranslation(["dialogs", "common"]);
+  const currency = useAppStore((s) => s.schedule.currency);
+  const hours = (value: number | null) => (value === null ? "–" : formatDecimals(value, 0, 2) || "0");
+  const total = summary.rows.reduce(
+    (sum, row) => ({
+      lines: sum.lines + row.lines,
+      hours: row.hours === null ? sum.hours : (sum.hours ?? 0) + row.hours,
+      amount: sum.amount + row.amount,
+    }),
+    { lines: 0, hours: null as number | null, amount: 0 },
+  );
+  return (
+    <div className="import-warnings-planner">
+      <div className="import-warnings-planner-title">
+        {t("importWarnings.plannerTitle", { defaultValue: "Read from Open Planner Studio" })}
+      </div>
+      <table className="import-warnings-planner-table">
+        <thead>
+          <tr>
+            <th />
+            <th className="num">{t("common:rows")}</th>
+            <th className="num">{t("common:wpcalc.headerHours")}</th>
+            <th className="num">{t("common:wpcalc.colAmount")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {summary.rows.map((row) => (
+            <tr key={row.resourceType}>
+              <td>{t(`resourceTypes.${row.resourceType}`)}</td>
+              <td className="num">{row.lines}</td>
+              <td className="num">{hours(row.hours)}</td>
+              <td className="num">{formatMoneyWhole(row.amount, currency)}</td>
+            </tr>
+          ))}
+        </tbody>
+        {summary.rows.length > 1 && (
+          <tfoot>
+            <tr>
+              <td>{t("common:wpcalc.headerTotal")}</td>
+              <td className="num">{total.lines}</td>
+              <td className="num">{hours(total.hours)}</td>
+              <td className="num">{formatMoneyWhole(total.amount, currency)}</td>
+            </tr>
+          </tfoot>
+        )}
+      </table>
+    </div>
+  );
 }
 
 /**
@@ -167,6 +223,9 @@ export function ImportWarningsPanel({ source, payload, onClose }: PanelProps) {
         <p className="import-warnings-intro">
           {t("importWarnings.intro", { count: lines.length, source })}
         </p>
+        {payload.plannerSummary && payload.plannerSummary.rows.length > 0 && (
+          <PlannerSummaryTable summary={payload.plannerSummary} />
+        )}
         <ul className="import-warnings-list">
           {lines.map((line, i) => <li key={i}>{line}</li>)}
         </ul>

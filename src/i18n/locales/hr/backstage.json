@@ -53,7 +53,7 @@
     "fromFile": "Iz datoteke (.ifcx)",
     "fromFileDesc": "Otvori prethodno spremljeni troškovnik.",
     "fromTemplate": "Iz IFC datoteke",
-    "fromTemplateDesc": "Uvezi troškovnik iz IFC datoteke s IfcCostSchedule.",
+    "fromTemplateDesc": "Uvezi troškovnik iz IFC datoteke s IfcCostSchedule ili terminski plan iz aplikacije Open Planner Studio.",
     "cufDesc": "CUF kalkulacijska datoteka 4.003 (.cuf/.xml)",
     "excelCsvDesc": "Slobodan raspored stupaca — sami povežite stupce (.xlsx/.csv)",
     "stabuTitle": "STABU specifikacija",

@@ -53,7 +53,7 @@
     "fromFile": "Fájlból (.ifcx)",
     "fromFileDesc": "Korábban mentett költségvetés megnyitása.",
     "fromTemplate": "IFC-fájlból",
-    "fromTemplateDesc": "Költségvetés importálása IfcCostSchedule-t tartalmazó IFC-fájlból.",
+    "fromTemplateDesc": "Költségvetés importálása IfcCostSchedule-t tartalmazó IFC-fájlból, vagy ütemterv importálása az Open Planner Studio alkalmazásból.",
     "cufDesc": "CUF kalkulációs fájl 4.003 (.cuf/.xml)",
     "excelCsvDesc": "Szabad oszlopelrendezés — az oszlopokat Ön párosítja (.xlsx/.csv)",
     "stabuTitle": "STABU műszaki leírás",

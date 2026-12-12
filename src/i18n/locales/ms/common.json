@@ -1039,6 +1039,30 @@
         "rsuXml": "RSU dibaca menggunakan pembaca XML RSX/RAW.",
         "rsuLegacy": "Ini nampaknya format RSU bukan XML yang lama (RAW 2005 atau lebih awal); format rekodnya tidak dispesifikasikan secara umum.",
         "rsuExample": "Sediakan contoh RSU dalam verification-files untuk sokongan yang tepat, atau tukar fail itu kepada RSX XML terlebih dahulu."
+      },
+      "plannerIfcImporter": {
+        "noteScheduled": "Dirancang: {{start}} hingga {{finish}}. Hari bekerja: {{days}}.",
+        "noteDuration": "Hari bekerja: {{days}}.",
+        "milestoneOn": "Tonggak: {{name}} ({{date}})",
+        "milestone": "Tonggak: {{name}}",
+        "noteMaterial": "Kuantiti = {{units}} (sehari) × {{days}} (hari bekerja).",
+        "noteHours": "Jam = {{units}} (sehari) × {{days}} (hari bekerja) × {{hoursPerDay}} (jam sehari).",
+        "noTasks": "Tiada tugas ditemui dalam jadual kerja ini.",
+        "summary": "Jadual kerja dibaca. Tugas: {{tasks}}. Bab: {{chapters}}, butiran: {{posts}}, baris untuk sumber yang ditugaskan: {{lines}}. Kuantiti kerja dan harga bahan tiada dalam jadual kerja; isikan sendiri.",
+        "notCarriedOver": "Tidak dibawa masuk: hubungan antara tugas, kalendar, kekangan, garis dasar dan kemajuan. Tempoh dan tarikh ada dalam nota setiap baris.",
+        "linesWithoutRate": "Baris tanpa kadar dalam jadual kerja: {{count}}. Amaunnya 0 sehingga anda memasukkan harga.",
+        "materialWithRate": "Baris bahan dengan kadar dalam jadual kerja: {{count}}. Perisian perancangan mengira kadar itu sejam, jadi harga seunit di sini ialah kadar × jam sehari. Semak harga ini.",
+        "hasProgress": "Jadual kerja ini mempunyai kemajuan. Jam di sini ialah jam yang dirancang untuk keseluruhan tugas, bukan baki kerja.",
+        "assignmentsSkipped": "Penugasan yang dilangkau: {{count}}. Ia berada pada tugas ringkasan atau pada tugas tanpa tempoh.",
+        "unreadableDurations": "Tugas dengan tempoh yang tidak dapat dibaca: {{count}}. Tugas ini tiada jam.",
+        "defaultHoursPerDay": "Jadual kerja tidak menyatakan berapa jam dalam sehari bekerja; {{hours}} jam sehari diandaikan.",
+        "defaultName": "Jadual kerja",
+        "noPlanningOrEstimate": "Fail IFC ini tiada jadual kerja dan tiada jadual kos. Model bangunan dibuka dalam paparan 3D."
+      },
+      "plannerCsvImporter": {
+        "summary": "Jadual kerja dibaca daripada CSV. Tugas: {{tasks}}. Bab: {{chapters}}, butiran: {{posts}}. CSV daripada perisian perancangan tiada sumber, jam atau kadar; buka fail jadual kerja itu sendiri (.ifc) untuk mendapatkannya.",
+        "noTasks": "Tiada tugas ditemui dalam CSV ini.",
+        "unreadableDurations": "Tugas dengan tempoh yang tidak dapat dibaca: {{count}}."
       }
     },
     "extensions": {

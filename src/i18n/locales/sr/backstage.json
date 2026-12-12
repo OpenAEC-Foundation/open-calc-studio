@@ -53,7 +53,7 @@
     "fromFile": "Из датотеке (.ifcx)",
     "fromFileDesc": "Отвара претходно сачуван предрачун.",
     "fromTemplate": "Из IFC датотеке",
-    "fromTemplateDesc": "Увоз предрачуна из IFC датотеке са IfcCostSchedule.",
+    "fromTemplateDesc": "Увоз предрачуна из IFC датотеке са IfcCostSchedule или динамичког плана из Open Planner Studio.",
     "cufDesc": "CUF обрачунска датотека 4.003 (.cuf/.xml)",
     "excelCsvDesc": "Слободан распоред колона — сами повежите колоне (.xlsx/.csv)",
     "stabuTitle": "STABU спецификација",

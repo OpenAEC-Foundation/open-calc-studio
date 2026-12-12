@@ -53,7 +53,7 @@
     "fromFile": "Из файла (.ifcx)",
     "fromFileDesc": "Открыть ранее сохранённую смету.",
     "fromTemplate": "Из файла IFC",
-    "fromTemplateDesc": "Импорт сметы из файла IFC с IfcCostSchedule.",
+    "fromTemplateDesc": "Импорт сметы из файла IFC с IfcCostSchedule или графика из Open Planner Studio.",
     "cufDesc": "Расчётный файл CUF 4.003 (.cuf/.xml)",
     "excelCsvDesc": "Свободная структура столбцов — сопоставьте столбцы сами (.xlsx/.csv)",
     "stabuTitle": "Спецификация STABU",

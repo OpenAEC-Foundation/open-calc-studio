@@ -656,6 +656,30 @@
         "rsuXml": "RSU wurde mit dem RSX/RAW-XML-Leser gelesen.",
         "rsuLegacy": "Dies scheint das ältere RSU-Format ohne XML zu sein (RAW 2005 oder früher); sein Datensatzformat ist nicht öffentlich spezifiziert.",
         "rsuExample": "Stellen Sie eine Beispiel-RSU in verification-files bereit, um exakte Unterstützung zu ermöglichen, oder konvertieren Sie die Datei zuerst in RSX-XML."
+      },
+      "plannerIfcImporter": {
+        "noteScheduled": "Geplant: {{start}} bis {{finish}}. Arbeitstage: {{days}}.",
+        "noteDuration": "Arbeitstage: {{days}}.",
+        "milestoneOn": "Meilenstein: {{name}} ({{date}})",
+        "milestone": "Meilenstein: {{name}}",
+        "noteMaterial": "Menge = {{units}} (pro Tag) × {{days}} (Arbeitstage).",
+        "noteHours": "Stunden = {{units}} (pro Tag) × {{days}} (Arbeitstage) × {{hoursPerDay}} (Stunden pro Tag).",
+        "noTasks": "In diesem Terminplan wurden keine Vorgänge gefunden.",
+        "summary": "Terminplan eingelesen. Vorgänge: {{tasks}}. Titel: {{chapters}}, Positionen: {{posts}}, Zeilen für zugewiesene Ressourcen: {{lines}}. Mengen der Arbeiten und Materialpreise stehen nicht in einem Terminplan; diese tragen Sie selbst ein.",
+        "notCarriedOver": "Nicht übernommen: Abhängigkeiten zwischen Vorgängen, Kalender, Einschränkungen, Basispläne und Fortschritt. Dauer und Termine stehen in der Notiz jeder Zeile.",
+        "linesWithoutRate": "Zeilen ohne Kostensatz im Terminplan: {{count}}. Ihr Betrag ist 0, bis Sie einen Preis eingeben.",
+        "materialWithRate": "Materialzeilen mit einem Kostensatz im Terminplan: {{count}}. Das Planungsprogramm rechnet diesen Satz pro Stunde, daher ist der Preis pro Einheit hier der Satz × die Stunden pro Tag. Prüfen Sie diese Preise.",
+        "hasProgress": "Dieser Terminplan enthält Fortschritt. Die Stunden hier sind die geplanten Stunden des gesamten Vorgangs, nicht die Restarbeit.",
+        "assignmentsSkipped": "Übersprungene Zuweisungen: {{count}}. Sie liegen auf einem Sammelvorgang oder auf einem Vorgang ohne Dauer.",
+        "unreadableDurations": "Vorgänge mit einer Dauer, die nicht gelesen werden konnte: {{count}}. Sie haben keine Stunden.",
+        "defaultHoursPerDay": "Der Terminplan gibt nicht an, wie viele Stunden ein Arbeitstag hat; es werden {{hours}} Stunden pro Tag angenommen.",
+        "defaultName": "Terminplan",
+        "noPlanningOrEstimate": "Diese IFC-Datei enthält weder einen Terminplan noch eine Kalkulation. Ein Gebäudemodell öffnen Sie in der 3D-Ansicht."
+      },
+      "plannerCsvImporter": {
+        "summary": "Terminplan aus CSV eingelesen. Vorgänge: {{tasks}}. Titel: {{chapters}}, Positionen: {{posts}}. Eine CSV aus dem Planungsprogramm enthält keine Ressourcen, Stunden oder Kostensätze; öffnen Sie die Planungsdatei selbst (.ifc), um diese zu übernehmen.",
+        "noTasks": "In dieser CSV wurden keine Vorgänge gefunden.",
+        "unreadableDurations": "Vorgänge mit einer Dauer, die nicht gelesen werden konnte: {{count}}."
       }
     },
     "import": {

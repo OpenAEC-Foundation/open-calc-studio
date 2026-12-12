@@ -111,6 +111,7 @@
       "noPrices": "اس فائل میں کوئی قیمتیں نہیں — صرف متن اور مقداریں (مثلاً ایک Ausschreibungs-LV)۔ اس لیے کل 0.00 رہتا ہے۔",
       "luecken_one": "{{count}} آئٹم میں پُر کرنے کے خالی خانے ہیں (Ausschreiber-/Bieterlücken)؛ نوٹس میں یہ ____ کے طور پر نظر آتے ہیں۔",
       "luecken_other": "{{count}} آئٹمز میں پُر کرنے کے خالی خانے ہیں (Ausschreiber-/Bieterlücken)؛ نوٹس میں یہ ____ کے طور پر نظر آتے ہیں۔"
-    }
+    },
+    "plannerTitle": "Open Planner Studio سے درآمد شدہ"
   }
 }

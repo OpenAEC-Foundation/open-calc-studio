@@ -1039,6 +1039,30 @@
         "rsuXml": "RSU đã được đọc bằng trình đọc XML RSX/RAW.",
         "rsuLegacy": "Đây có vẻ là định dạng RSU cũ không phải XML (RAW 2005 trở về trước); định dạng bản ghi của nó không được công bố.",
         "rsuExample": "Cung cấp một tệp RSU mẫu trong verification-files để được hỗ trợ chính xác, hoặc chuyển tệp sang RSX XML trước."
+      },
+      "plannerIfcImporter": {
+        "noteScheduled": "Kế hoạch: {{start}} đến {{finish}}. Số ngày làm việc: {{days}}.",
+        "noteDuration": "Số ngày làm việc: {{days}}.",
+        "milestoneOn": "Mốc: {{name}} ({{date}})",
+        "milestone": "Mốc: {{name}}",
+        "noteMaterial": "Khối lượng = {{units}} (mỗi ngày) × {{days}} (ngày làm việc).",
+        "noteHours": "Giờ = {{units}} (mỗi ngày) × {{days}} (ngày làm việc) × {{hoursPerDay}} (giờ mỗi ngày).",
+        "noTasks": "Không tìm thấy công việc nào trong tiến độ này.",
+        "summary": "Đã đọc tiến độ. Công việc: {{tasks}}. Chương: {{chapters}}, công tác: {{posts}}, dòng cho nguồn lực được phân công: {{lines}}. Tiến độ không có khối lượng công việc và giá vật liệu; bạn hãy tự điền các thông tin đó.",
+        "notCarriedOver": "Không chuyển sang: quan hệ giữa các công việc, lịch, ràng buộc, đường cơ sở và tiến trình thực hiện. Thời lượng và ngày tháng nằm trong ghi chú của từng dòng.",
+        "linesWithoutRate": "Dòng không có mức giá trong tiến độ: {{count}}. Thành tiền của chúng là 0 cho đến khi bạn nhập giá.",
+        "materialWithRate": "Dòng vật liệu có mức giá trong tiến độ: {{count}}. Open Planner Studio tính mức giá đó theo giờ, nên đơn giá ở đây là mức giá × số giờ mỗi ngày. Hãy kiểm tra các giá này.",
+        "hasProgress": "Tiến độ này đã có ghi nhận tiến trình thực hiện. Số giờ ở đây là số giờ kế hoạch của toàn bộ công việc, không phải phần việc còn lại.",
+        "assignmentsSkipped": "Phân công bị bỏ qua: {{count}}. Chúng nằm trên một công việc tổng hợp hoặc một công việc không có thời lượng.",
+        "unreadableDurations": "Công việc có thời lượng không đọc được: {{count}}. Chúng không có giờ.",
+        "defaultHoursPerDay": "Tiến độ không cho biết một ngày làm việc có bao nhiêu giờ; mặc định là {{hours}} giờ mỗi ngày.",
+        "defaultName": "Tiến độ",
+        "noPlanningOrEstimate": "Tệp IFC này không chứa tiến độ cũng không chứa dự toán. Mô hình công trình được mở trong khung nhìn 3D."
+      },
+      "plannerCsvImporter": {
+        "summary": "Đã đọc tiến độ từ CSV. Công việc: {{tasks}}. Chương: {{chapters}}, công tác: {{posts}}. CSV từ Open Planner Studio không có nguồn lực, giờ hay mức giá; hãy mở chính tệp tiến độ (.ifc) để lấy các thông tin đó.",
+        "noTasks": "Không tìm thấy công việc nào trong CSV này.",
+        "unreadableDurations": "Công việc có thời lượng không đọc được: {{count}}."
       }
     },
     "extensions": {

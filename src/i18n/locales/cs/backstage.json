@@ -53,7 +53,7 @@
     "fromFile": "Ze souboru (.ifcx)",
     "fromFileDesc": "Otevřít dříve uložený rozpočet.",
     "fromTemplate": "Ze souboru IFC",
-    "fromTemplateDesc": "Importovat rozpočet ze souboru IFC s IfcCostSchedule.",
+    "fromTemplateDesc": "Importovat rozpočet ze souboru IFC s IfcCostSchedule, nebo harmonogram z Open Planner Studio.",
     "cufDesc": "Kalkulační soubor CUF 4.003 (.cuf/.xml)",
     "excelCsvDesc": "Volné uspořádání sloupců — sloupce propojíte sami (.xlsx/.csv)",
     "stabuTitle": "Specifikace STABU",

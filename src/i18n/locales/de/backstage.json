@@ -53,7 +53,7 @@
     "fromFile": "Aus Datei (.ifcx)",
     "fromFileDesc": "Eine zuvor gespeicherte Kalkulation öffnen.",
     "fromTemplate": "Aus IFC-Datei",
-    "fromTemplateDesc": "Eine Kalkulation aus einer IFC-Datei mit IfcCostSchedule importieren.",
+    "fromTemplateDesc": "Eine Kalkulation aus einer IFC-Datei mit IfcCostSchedule importieren, oder einen Terminplan aus Open Planner Studio.",
     "cufDesc": "CUF-Kalkulationsdatei 4.003 (.cuf/.xml)",
     "excelCsvDesc": "Freies Spaltenlayout — Spalten selbst zuordnen (.xlsx/.csv)",
     "stabuTitle": "STABU-Leistungsbeschreibung",

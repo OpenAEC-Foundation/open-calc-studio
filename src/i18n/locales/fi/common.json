@@ -1039,6 +1039,30 @@
         "rsuXml": "RSU luettiin RSX/RAW XML -lukijalla.",
         "rsuLegacy": "Tämä vaikuttaa vanhemmalta, ei-XML-muotoiselta RSU-muodolta (RAW 2005 tai vanhempi); sen tietuemuotoa ei ole julkisesti määritelty.",
         "rsuExample": "Toimita esimerkki-RSU verification-files-kansioon tarkkaa tukea varten tai muunna tiedosto ensin RSX XML -muotoon."
+      },
+      "plannerIfcImporter": {
+        "noteScheduled": "Suunniteltu: {{start}}–{{finish}}. Työpäiviä: {{days}}.",
+        "noteDuration": "Työpäiviä: {{days}}.",
+        "milestoneOn": "Välitavoite: {{name}} ({{date}})",
+        "milestone": "Välitavoite: {{name}}",
+        "noteMaterial": "Määrä = {{units}} (päivässä) × {{days}} (työpäivää).",
+        "noteHours": "Tunnit = {{units}} (päivässä) × {{days}} (työpäivää) × {{hoursPerDay}} (tuntia päivässä).",
+        "noTasks": "Tästä aikataulusta ei löytynyt tehtäviä.",
+        "summary": "Aikataulu luettu. Tehtäviä: {{tasks}}. Lukuja: {{chapters}}, nimikkeitä: {{posts}}, rivejä tehtäviin osoitetuille resursseille: {{lines}}. Aikataulussa ei ole työn määriä eikä materiaalihintoja; täytä ne itse.",
+        "notCarriedOver": "Ei siirretty: tehtävien väliset riippuvuudet, kalenterit, rajoitteet, perusaikataulut ja edistyminen. Kesto ja päivämäärät ovat kunkin rivin muistiinpanossa.",
+        "linesWithoutRate": "Rivejä ilman taksaa aikataulussa: {{count}}. Niiden summa on 0, kunnes syötät hinnan.",
+        "materialWithRate": "Materiaalirivejä, joilla on taksa aikataulussa: {{count}}. Aikatauluohjelma laskee taksan tuntia kohden, joten yksikköhinta on tässä taksa × tunnit päivässä. Tarkista nämä hinnat.",
+        "hasProgress": "Tässä aikataulussa on edistymistietoja. Tunnit ovat tässä koko tehtävän suunnitellut tunnit, eivät jäljellä oleva työ.",
+        "assignmentsSkipped": "Ohitettuja osoituksia: {{count}}. Ne ovat yhteenvetotehtävässä tai tehtävässä, jolla ei ole kestoa.",
+        "unreadableDurations": "Tehtäviä, joiden kestoa ei voitu lukea: {{count}}. Niillä ei ole tunteja.",
+        "defaultHoursPerDay": "Aikataulussa ei kerrota, montako tuntia työpäivässä on; oletuksena on {{hours}} tuntia päivässä.",
+        "defaultName": "Aikataulu",
+        "noPlanningOrEstimate": "Tässä IFC-tiedostossa ei ole aikataulua eikä kustannusarviota. Rakennusmalli avataan 3D-näkymässä."
+      },
+      "plannerCsvImporter": {
+        "summary": "Aikataulu luettu CSV-tiedostosta. Tehtäviä: {{tasks}}. Lukuja: {{chapters}}, nimikkeitä: {{posts}}. Aikatauluohjelman CSV-tiedostossa ei ole resursseja, tunteja eikä taksoja; avaa itse aikataulutiedosto (.ifc), niin saat ne mukaan.",
+        "noTasks": "Tästä CSV-tiedostosta ei löytynyt tehtäviä.",
+        "unreadableDurations": "Tehtäviä, joiden kestoa ei voitu lukea: {{count}}."
       }
     },
     "extensions": {

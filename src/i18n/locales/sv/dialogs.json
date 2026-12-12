@@ -111,6 +111,7 @@
       "noPrices": "Den här filen innehåller inga priser — endast texter och mängder (t.ex. ett Ausschreibungs-LV). Totalen förblir därför 0,00.",
       "luecken_one": "{{count}} position innehåller luckor att fylla i (Ausschreiber-/Bieterlücken); de visas som ____ i anteckningarna.",
       "luecken_other": "{{count}} positioner innehåller luckor att fylla i (Ausschreiber-/Bieterlücken); de visas som ____ i anteckningarna."
-    }
+    },
+    "plannerTitle": "Inläst från Open Planner Studio"
   }
 }

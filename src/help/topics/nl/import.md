@@ -15,7 +15,7 @@ Het paneel is in groepen verdeeld, en de groep bepaalt wat er met het bestand ge
 
 | Keuze | Gebruik je voor |
 | --- | --- |
-| **Uit IFC-bestand** | Een begroting in een IFC-bestand met IfcCostSchedule (.ifc, .ifcx) |
+| **Uit IFC-bestand** | Een begroting in een IFC-bestand met IfcCostSchedule (.ifc, .ifcx), of een planning uit Open Planner Studio (.ifc); zie [Van planning naar calculatie](help:planner-transfer) |
 | **CUF-XML** | Het Nederlandse uitwisselformaat voor calculaties (.cuf, .xml) |
 | **Excel / CSV** | Elke tabel: je koppelt zelf de kolommen (.xlsx, .csv) |
 | **STABU-bestek** en **STABU SUFX** | Een STABU-bestek als skeletbegroting (.s01, .sufx) |

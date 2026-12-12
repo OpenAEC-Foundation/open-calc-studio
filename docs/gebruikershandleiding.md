@@ -474,17 +474,44 @@ bestaande rijen en maakt geen extra kopieën voor andere varianten.
 
 ## Van planning naar calculatie
 
-Een rechtstreekse omzetting van een Planner-project naar een complete calculatie
-is in deze versie niet aanwezig. Een planning levert structuur en tijd, maar nog
-geen gecontroleerde materiaalhoeveelheden, productienormen en prijzen.
+Heb je een planning gemaakt in Open Planner Studio, dan open je die hier als begroting. De fasen en taken worden de opbouw van je begroting, en de mensen en middelen die op een taak staan worden regels met uren en tarief.
 
-Als Planner een passende Excel/CSV-export biedt, kun je die via de generieke
-import in Calc proberen. Koppel alleen werkelijk aanwezige velden. Behandel
-kalenderduur niet als arbeidsuren: bijvoorbeeld twee dagen met drie personen
-kan bij acht uur per dag 48 mensuren betekenen, maar pauzes, inzet en productiviteit
-moet je zelf vastleggen. Voeg ontbrekende middelen en tarieven toe en vergelijk
-structuur, hoeveelheden en eindbedragen met de bron. Dit is geen geteste native
-Planner-import en geen automatische kostprijsberekening uit een planning.
+### Een planning openen
+
+1. Sla de planning in Open Planner Studio op. Dat geeft een .ifc-bestand.
+2. Kies hier **Bestand › Openen** en kies dat bestand. **Bestand › Importeren › Uit IFC-bestand** werkt ook.
+3. Lees het venster **Importmeldingen**: daar staat wat er is ingelezen en wat niet.
+
+De planning opent als nieuwe begroting. Een begroting die je open had, blijft zoals hij is.
+
+### Wat er van de planning overkomt
+
+| In de planning | In de begroting |
+| --- | --- |
+| Fase | Hoofdstuk, met dezelfde nummering |
+| Taak | Begrotingspost met hoeveelheid 1 post |
+| Mijlpaal | Tekstregel "Mijlpaal: …" met de datum |
+| Mensen, ploeg, onderaannemer, materieel | Regel met uren × tarief |
+| Materiaal | Regel met hoeveelheid per dag × werkdagen |
+| Vast bedrag | Regel met dat bedrag |
+
+De uren rekent Calc zoals de planner: aantal per dag × werkdagen × uren per werkdag uit de kalender van de planning. Twee mensen op een taak van 5 werkdagen van 8 uur geven dus 80 uur, niet 5 × 24. Hoe een regel is uitgerekend, en de duur en datums van de taak, zie je bij **Notities** in het paneel **Eigenschappen**.
+
+Het tarief staat op de regel zelf. Heeft iemand in de planning geen tarief, dan is het bedrag van die regel 0 tot je een prijs invult. Een taak zonder toegewezen mensen of middelen blijft een lege post.
+
+### Wat je zelf nog doet
+
+Een planning zegt hoe lang iets duurt, niet hoeveel je maakt. Vul daarom zelf aan:
+
+- de hoeveelheden van het werk, zoals m² of m³;
+- materiaalprijzen;
+- de opslagen en de btw, bij [Uren en opslagen](#uren-en-opslagen).
+
+Relaties tussen taken, kalenders, voorwaarden, baselines en voortgang komen niet over. Heeft de planning al voortgang, dan zijn de uren de geplande uren van de hele taak.
+
+### Alleen een CSV
+
+Een CSV-export uit Open Planner Studio kun je inlezen met **Bestand › Importeren › Excel / CSV**. Calc herkent het bestand en slaat het koppelen van kolommen over. Een CSV heeft alleen de taken, zonder mensen, uren of tarieven; open daarom liever het .ifc-bestand.
 
 ## Rekenbladen en Excel-koppelingen
 
@@ -587,7 +614,7 @@ Het paneel is in groepen verdeeld, en de groep bepaalt wat er met het bestand ge
 
 | Keuze | Gebruik je voor |
 | --- | --- |
-| **Uit IFC-bestand** | Een begroting in een IFC-bestand met IfcCostSchedule (.ifc, .ifcx) |
+| **Uit IFC-bestand** | Een begroting in een IFC-bestand met IfcCostSchedule (.ifc, .ifcx), of een planning uit Open Planner Studio (.ifc); zie [Van planning naar calculatie](#van-planning-naar-calculatie) |
 | **CUF-XML** | Het Nederlandse uitwisselformaat voor calculaties (.cuf, .xml) |
 | **Excel / CSV** | Elke tabel: je koppelt zelf de kolommen (.xlsx, .csv) |
 | **STABU-bestek** en **STABU SUFX** | Een STABU-bestek als skeletbegroting (.s01, .sufx) |

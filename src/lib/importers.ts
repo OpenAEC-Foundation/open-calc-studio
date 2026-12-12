@@ -2,6 +2,9 @@ import type { ImportResult } from '../services/importers/types';
 import { isIfcxExchangeJson } from '../services/importers/ifcxDetection';
 export type { ImportResult } from '../services/importers/types';
 
+/** Error.name van een .ifc zonder planning en zonder kostenplan (een gebouwmodel). */
+export const IFC_WITHOUT_ESTIMATE = 'IfcWithoutEstimate';
+
 /** Naam van het wortelelement, na de XML-declaratie, commentaar en doctype. */
 function xmlRootName(xml: string): string | null {
   return /^\uFEFF?\s*(?:<\?[\s\S]*?\?>\s*|<!--[\s\S]*?-->\s*|<!DOCTYPE[^>]*>\s*)*<([A-Za-z_][\w.:-]*)/.exec(xml)?.[1] ?? null;
@@ -31,6 +34,21 @@ export async function importBudget(data: ArrayBuffer, fileName: string): Promise
       if (extension === 'xml' && xmlRootName(xml) === 'Begroting') return (await import('../services/importers/tradxmlImporter')).importTradxml(xml);
       return (await import('../services/exchange/xmlBudget')).importXmlBudget(xml, fileName);
     }
+    case 'ifc': {
+      // Een planning (taken, zoals Open Planner Studio die opslaat) of een kostenplan (#155).
+      // Een gebouwmodel hoort in de 3D-weergave en wordt hier geweigerd.
+      const ifc = text();
+      const { isPlannerIfc, importPlannerIfc } = await import('../services/importers/plannerIfcImporter');
+      if (isPlannerIfc(ifc)) return importPlannerIfc(ifc);
+      if (/=\s*IFCCOST(?:SCHEDULE|ITEM)\s*\(/i.test(ifc)) {
+        return { ...(await import('../services/ifc/ifcCostParser')).parseIfcCostFile(ifc), warnings: [], format: 'ifc' };
+      }
+      const err = new Error((await import('../i18n/uiText')).uiText('diagnostics.plannerIfcImporter.noPlanningOrEstimate',
+        'This IFC file holds no planning and no cost schedule. A building model opens in the 3D view.'));
+      // Herkenbaar, zodat slepen of dubbelklikken op een gebouwmodel stil blijft (zie openDesktopFiles).
+      err.name = IFC_WITHOUT_ESTIMATE;
+      throw err;
+    }
     case 'bc3': return (await import('../services/importers/bc3Importer')).importBc3File(data);
     case 'onlv': case 'onlb': return (await import('../services/importers/onlvImporter')).importOnlvFile(data);
     case 'x81': case 'x82': case 'x83': case 'x84': case 'x86': case 'x87':
@@ -45,6 +63,9 @@ export async function importBudget(data: ArrayBuffer, fileName: string): Promise
     case 'csv': case 'xlsx': {
       const { decodeCsvText, parseCsv, parseXlsxTabular, autoDetectMapping, buildFromMapping } = await import('../services/importers/genericTabularImporter');
       const table = extension === 'csv' ? parseCsv(decodeCsvText(data), fileName) : parseXlsxTabular(data, fileName);
+      // Een CSV uit Open Planner Studio heeft een vaste indeling (#155).
+      const { isPlannerCsv, importPlannerCsv } = await import('../services/importers/plannerCsvImporter');
+      if (isPlannerCsv(table.headers)) return importPlannerCsv(table);
       return buildFromMapping(table, autoDetectMapping(table.headers));
     }
     case 'rsx': return (await import('../services/importers/rsxImporter')).importRsx(text());

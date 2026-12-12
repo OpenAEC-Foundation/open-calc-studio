@@ -53,7 +53,7 @@
     "fromFile": "Din fișier (.ifcx)",
     "fromFileDesc": "Deschideți un deviz salvat anterior.",
     "fromTemplate": "Din fișier IFC",
-    "fromTemplateDesc": "Importați un deviz dintr-un fișier IFC cu IfcCostSchedule.",
+    "fromTemplateDesc": "Importați un deviz dintr-un fișier IFC cu IfcCostSchedule sau o planificare din Open Planner Studio.",
     "cufDesc": "Fișier de calcul CUF 4.003 (.cuf/.xml)",
     "excelCsvDesc": "Aranjare liberă a coloanelor — asociați coloanele singur (.xlsx/.csv)",
     "stabuTitle": "Caiet de sarcini STABU",

@@ -53,7 +53,7 @@
     "fromFile": "Z pliku (.ifcx)",
     "fromFileDesc": "Otwórz wcześniej zapisany kosztorys.",
     "fromTemplate": "Z pliku IFC",
-    "fromTemplateDesc": "Importuj kosztorys z pliku IFC zawierającego IfcCostSchedule.",
+    "fromTemplateDesc": "Importuj kosztorys z pliku IFC zawierającego IfcCostSchedule lub harmonogram z Open Planner Studio.",
     "cufDesc": "Plik kalkulacyjny CUF 4.003 (.cuf/.xml)",
     "excelCsvDesc": "Dowolny układ kolumn — sam przypisujesz kolumny (.xlsx/.csv)",
     "stabuTitle": "Specyfikacja STABU",

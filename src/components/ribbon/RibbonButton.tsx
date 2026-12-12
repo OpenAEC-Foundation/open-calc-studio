@@ -27,6 +27,8 @@ export default function RibbonButton({
       className={`ribbon-btn${size === "small" ? " small" : ""}${size === "medium" ? " medium" : ""}${active ? " active" : ""}`}
       title={title || label}
       data-help-id={helpId}
+      // Aan/uit-knoppen melden hun stand ook aan een schermlezer.
+      aria-pressed={active === undefined ? undefined : active}
       disabled={disabled}
       onClick={onClick}
     >

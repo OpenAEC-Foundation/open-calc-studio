@@ -53,7 +53,7 @@
     "fromFile": "Uit bestand (.ifcx)",
     "fromFileDesc": "Open een eerder opgeslagen begroting.",
     "fromTemplate": "Uit IFC-bestand",
-    "fromTemplateDesc": "Importeer een begroting uit een IFC-bestand met IfcCostSchedule.",
+    "fromTemplateDesc": "Importeer een begroting uit een IFC-bestand met IfcCostSchedule, of een planning uit Open Planner Studio.",
     "cufDesc": "CUF-calculatiebestand 4.003 (.cuf/.xml)",
     "excelCsvDesc": "Vrije kolomindeling — koppel zelf de kolommen (.xlsx/.csv)",
     "stabuTitle": "STABU-bestek",

@@ -53,7 +53,7 @@
     "fromFile": "ຈາກໄຟລ໌ (.ifcx)",
     "fromFileDesc": "ເປີດງົບປະມານທີ່ບັນທຶກໄວ້ກ່ອນໜ້ານີ້.",
     "fromTemplate": "ຈາກໄຟລ໌ IFC",
-    "fromTemplateDesc": "ນຳເຂົ້າງົບປະມານຈາກໄຟລ໌ IFC ທີ່ມີ IfcCostSchedule.",
+    "fromTemplateDesc": "ນຳເຂົ້າງົບປະມານຈາກໄຟລ໌ IFC ທີ່ມີ IfcCostSchedule, ຫຼື ແຜນງານຈາກ Open Planner Studio.",
     "cufDesc": "ໄຟລ໌ຄິດໄລ່ CUF 4.003 (.cuf/.xml)",
     "excelCsvDesc": "ຈັດວາງຖັນແບບອິດສະຫຼະ — ເຊື່ອມຕໍ່ຖັນດ້ວຍຕົວທ່ານເອງ (.xlsx/.csv)",
     "stabuTitle": "ຂໍ້ກຳນົດສະເພາະ STABU",

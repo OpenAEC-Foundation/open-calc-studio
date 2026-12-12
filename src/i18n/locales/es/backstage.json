@@ -53,7 +53,7 @@
     "fromFile": "Desde archivo (.ifcx)",
     "fromFileDesc": "Abrir un presupuesto guardado anteriormente.",
     "fromTemplate": "Desde archivo IFC",
-    "fromTemplateDesc": "Importar un presupuesto de un archivo IFC con IfcCostSchedule.",
+    "fromTemplateDesc": "Importar un presupuesto de un archivo IFC con IfcCostSchedule, o una planificación de Open Planner Studio.",
     "cufDesc": "Archivo de cálculo CUF 4.003 (.cuf/.xml)",
     "excelCsvDesc": "Disposición de columnas libre: usted mismo vincula las columnas (.xlsx/.csv)",
     "stabuTitle": "Pliego STABU",

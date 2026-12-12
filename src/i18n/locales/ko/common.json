@@ -1039,6 +1039,30 @@
         "rsuXml": "RSU를 RSX/RAW XML 판독기로 읽었습니다.",
         "rsuLegacy": "구형 비XML RSU 형식(RAW 2005 이전)으로 보입니다. 이 형식의 레코드 구조는 공개된 사양이 없습니다.",
         "rsuExample": "정확한 지원을 위해 verification-files에 RSU 샘플을 제공하거나, 먼저 파일을 RSX XML로 변환하세요."
+      },
+      "plannerIfcImporter": {
+        "noteScheduled": "계획: {{start}}~{{finish}}. 작업일: {{days}}.",
+        "noteDuration": "작업일: {{days}}.",
+        "milestoneOn": "마일스톤: {{name}} ({{date}})",
+        "milestone": "마일스톤: {{name}}",
+        "noteMaterial": "수량 = {{units}}(일당) × {{days}}(작업일).",
+        "noteHours": "공수 = {{units}}(일당) × {{days}}(작업일) × {{hoursPerDay}}(일당 시간).",
+        "noTasks": "이 공정표에서 작업을 찾을 수 없습니다.",
+        "summary": "공정표를 읽었습니다. 작업: {{tasks}}. 장: {{chapters}}, 항목: {{posts}}, 배정된 자원의 행: {{lines}}. 작업 수량과 재료 가격은 공정표에 없으니 직접 입력하세요.",
+        "notCarriedOver": "가져오지 않은 정보: 작업 간 관계, 달력, 제약 조건, 기준선, 진행률. 기간과 날짜는 각 행의 비고에 있습니다.",
+        "linesWithoutRate": "공정표에 단가가 없는 행: {{count}}. 가격을 입력할 때까지 금액은 0입니다.",
+        "materialWithRate": "공정표에 단가가 있는 재료 행: {{count}}. 공정 관리 프로그램은 이 단가를 시간당으로 계산하므로, 여기서 단위당 가격은 단가 × 일당 시간입니다. 이 가격을 확인하세요.",
+        "hasProgress": "이 공정표에는 진행률이 있습니다. 여기 공수는 남은 작업이 아니라 작업 전체의 계획 공수입니다.",
+        "assignmentsSkipped": "건너뛴 배정: {{count}}. 요약 작업이나 기간이 없는 작업에 배정되어 있습니다.",
+        "unreadableDurations": "기간을 읽을 수 없는 작업: {{count}}. 이 작업에는 공수가 없습니다.",
+        "defaultHoursPerDay": "공정표에 하루 작업 시간이 나와 있지 않아 하루 {{hours}}시간으로 가정했습니다.",
+        "defaultName": "공정표",
+        "noPlanningOrEstimate": "이 IFC 파일에는 공정표도 내역서도 없습니다. 건물 모델은 3D 보기에서 열립니다."
+      },
+      "plannerCsvImporter": {
+        "summary": "CSV에서 공정표를 읽었습니다. 작업: {{tasks}}. 장: {{chapters}}, 항목: {{posts}}. 공정 관리 프로그램의 CSV에는 자원, 공수, 단가가 없습니다. 이를 가져오려면 공정표 파일(.ifc)을 직접 여세요.",
+        "noTasks": "이 CSV에서 작업을 찾을 수 없습니다.",
+        "unreadableDurations": "기간을 읽을 수 없는 작업: {{count}}."
       }
     },
     "extensions": {

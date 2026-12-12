@@ -8,6 +8,8 @@ export interface WorkspaceSlice {
   quantityOriginItemId: string | null;
   pdfTargetMeasurementId: string | null;
   sheetTargetCell: { sheetId: string; cellRef: string } | null;
+  /** De selectie in het open blad (cursor en, bij een bereik, de andere hoek); het lint toont daar de opmaak van. */
+  sheetActiveCell: { sheetId: string; cellRef: string; endRef: string | null } | null;
   showQuantityOrigin: (itemId: string | null) => void;
   leftPanelWidth: number;
   rightPanelWidth: number;
@@ -29,7 +31,7 @@ export function builtinWorkspaceLayouts(): WorkspaceLayout[] {
 
 export const createWorkspaceSlice: StateCreator<WorkspaceSlice> = (set, get) => ({
   activeWorkspaceLayoutId: null, leftPanelWidth: 220, rightPanelWidth: 300,
-  quantityOriginItemId: null, pdfTargetMeasurementId: null, sheetTargetCell: null,
+  quantityOriginItemId: null, pdfTargetMeasurementId: null, sheetTargetCell: null, sheetActiveCell: null,
   showQuantityOrigin: quantityOriginItemId => set({ quantityOriginItemId }),
   setLeftPanelWidth: width => { if (Number.isFinite(width)) set({ leftPanelWidth: Math.max(160, Math.min(480, width)) }); },
   setRightPanelWidth: width => { if (Number.isFinite(width)) set({ rightPanelWidth: Math.max(200, Math.min(540, width)) }); },
