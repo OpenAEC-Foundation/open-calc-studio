@@ -118,6 +118,7 @@
       "luecken_one": "{{count}} позиција садржи празнине за попуњавање (Ausschreiber-/Bieterlücken); у белешкама су приказане као ____.",
       "luecken_other": "{{count}} позиција садржи празнине за попуњавање (Ausschreiber-/Bieterlücken); у белешкама су приказане као ____.",
       "luecken_few": "{{count}} позиције садрже празнине за попуњавање (Ausschreiber-/Bieterlücken); у белешкама су приказане као ____."
-    }
+    },
+    "plannerTitle": "Увезено из Open Planner Studio"
   }
 }

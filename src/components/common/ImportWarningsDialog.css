@@ -49,6 +49,47 @@
   overflow-wrap: anywhere;
 }
 
+/* Planning uit Open Planner Studio: uren en bedragen per middelsoort (#155) */
+.import-warnings-planner {
+  flex-shrink: 0;
+  margin: 0 0 8px;
+}
+
+.import-warnings-planner-title {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.import-warnings-planner-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  user-select: text;
+}
+
+.import-warnings-planner-table th,
+.import-warnings-planner-table td {
+  padding: 2px 6px;
+  text-align: start;
+  border-bottom: 1px solid var(--theme-dialog-border);
+  white-space: nowrap;
+}
+
+.import-warnings-planner-table th {
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.import-warnings-planner-table .num {
+  text-align: end;
+}
+
+.import-warnings-planner-table tfoot td {
+  font-weight: 600;
+  border-bottom: none;
+  border-top: 1px solid var(--theme-dialog-content-text);
+}
+
 .import-warnings-list {
   margin: 0;
   padding-inline-start: 18px;

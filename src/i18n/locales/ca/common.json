@@ -1087,6 +1087,30 @@
         "rsuXml": "L'RSU s'ha llegit amb el lector XML RSX/RAW.",
         "rsuLegacy": "Sembla el format RSU antic no XML (RAW 2005 o anterior); el seu format de registres no està especificat públicament.",
         "rsuExample": "Proporcioneu un RSU d'exemple a verification-files per a una compatibilitat exacta, o convertiu primer el fitxer a RSX XML."
+      },
+      "plannerIfcImporter": {
+        "noteScheduled": "Planificat: del {{start}} al {{finish}}. Dies laborables: {{days}}.",
+        "noteDuration": "Dies laborables: {{days}}.",
+        "milestoneOn": "Fita: {{name}} ({{date}})",
+        "milestone": "Fita: {{name}}",
+        "noteMaterial": "Amidament = {{units}} (per dia) × {{days}} (dies laborables).",
+        "noteHours": "Hores = {{units}} (per dia) × {{days}} (dies laborables) × {{hoursPerDay}} (hores per dia).",
+        "noTasks": "No s'ha trobat cap tasca en aquesta planificació.",
+        "summary": "Planificació llegida. Tasques: {{tasks}}. Capítols: {{chapters}}, partides: {{posts}}, línies per als recursos assignats: {{lines}}. Els amidaments de l'obra i els preus dels materials no consten en una planificació; cal que els ompliu vós.",
+        "notCarriedOver": "No s'han traspassat: relacions entre tasques, calendaris, restriccions, línies de base i progrés. La durada i les dates són a la nota de cada fila.",
+        "linesWithoutRate": "Línies sense tarifa a la planificació: {{count}}. El seu import és 0 fins que hi introduïu un preu.",
+        "materialWithRate": "Línies de material amb tarifa a la planificació: {{count}}. El programa de planificació aplica aquesta tarifa per hora, de manera que aquí el preu per unitat és la tarifa × les hores per dia. Reviseu aquests preus.",
+        "hasProgress": "Aquesta planificació té progrés registrat. Les hores d'aquí són les hores planificades de tota la tasca, no la feina pendent.",
+        "assignmentsSkipped": "Assignacions omeses: {{count}}. Són en una tasca de resum o en una tasca sense durada.",
+        "unreadableDurations": "Tasques amb una durada que no s'ha pogut llegir: {{count}}. No tenen hores.",
+        "defaultHoursPerDay": "La planificació no indica quantes hores té una jornada laboral; se suposen {{hours}} hores per dia.",
+        "defaultName": "Planificació",
+        "noPlanningOrEstimate": "Aquest fitxer IFC no conté cap planificació ni cap pressupost. Els models d'edifici s'obren a la vista 3D."
+      },
+      "plannerCsvImporter": {
+        "summary": "Planificació llegida des de CSV. Tasques: {{tasks}}. Capítols: {{chapters}}, partides: {{posts}}. Un CSV del programa de planificació no té recursos, hores ni tarifes; obriu el fitxer de planificació mateix (.ifc) per obtenir-los.",
+        "noTasks": "No s'ha trobat cap tasca en aquest CSV.",
+        "unreadableDurations": "Tasques amb una durada que no s'ha pogut llegir: {{count}}."
       }
     },
     "extensions": {

@@ -1087,6 +1087,30 @@
         "rsuXml": "RSU は RSX/RAW XML リーダーで読み込まれました。",
         "rsuLegacy": "これは旧来の非 XML 形式の RSU（RAW 2005 以前）と思われます。そのレコード形式は公開仕様がありません。",
         "rsuExample": "正確に対応するには verification-files にサンプル RSU を提供するか、先にファイルを RSX XML に変換してください。"
+      },
+      "plannerIfcImporter": {
+        "noteScheduled": "予定: {{start}}～{{finish}}。稼働日数: {{days}}。",
+        "noteDuration": "稼働日数: {{days}}。",
+        "milestoneOn": "マイルストーン: {{name}}（{{date}}）",
+        "milestone": "マイルストーン: {{name}}",
+        "noteMaterial": "数量 = {{units}}（1日あたり）× {{days}}（稼働日数）。",
+        "noteHours": "工数 = {{units}}（1日あたり）× {{days}}（稼働日数）× {{hoursPerDay}}（1日あたりの時間）。",
+        "noTasks": "この工程表にタスクが見つかりませんでした。",
+        "summary": "工程表を読み込みました。タスク: {{tasks}}。章: {{chapters}}、項目: {{posts}}、割り当てられた資源の行: {{lines}}。作業の数量と材料の価格は工程表に含まれていないため、ご自身で入力してください。",
+        "notCarriedOver": "取り込まれなかったもの: タスク間の依存関係、カレンダー、制約、ベースライン、進捗。期間と日付は各行の備考に記載されています。",
+        "linesWithoutRate": "工程表で単価のない行: {{count}}。価格を入力するまで金額は 0 です。",
+        "materialWithRate": "工程表で単価のある材料行: {{count}}。工程管理ソフトはこの単価を時間あたりで計算するため、ここでの単位あたりの価格は単価 × 1日あたりの時間です。これらの価格を確認してください。",
+        "hasProgress": "この工程表には進捗があります。ここでの工数はタスク全体の予定工数で、残作業ではありません。",
+        "assignmentsSkipped": "スキップした割り当て: {{count}}。サマリータスクまたは期間のないタスクに割り当てられています。",
+        "unreadableDurations": "期間を読み取れなかったタスク: {{count}}。これらには工数がありません。",
+        "defaultHoursPerDay": "工程表に1日の稼働時間が記載されていないため、1日 {{hours}} 時間とみなしました。",
+        "defaultName": "工程表",
+        "noPlanningOrEstimate": "この IFC ファイルには工程表も積算も含まれていません。建物モデルは 3D ビューで開きます。"
+      },
+      "plannerCsvImporter": {
+        "summary": "CSV から工程表を読み込みました。タスク: {{tasks}}。章: {{chapters}}、項目: {{posts}}。工程管理ソフトの CSV には資源、工数、単価が含まれていません。それらを取り込むには工程表ファイル（.ifc）を直接開いてください。",
+        "noTasks": "この CSV にタスクが見つかりませんでした。",
+        "unreadableDurations": "期間を読み取れなかったタスク: {{count}}。"
       }
     },
     "extensions": {

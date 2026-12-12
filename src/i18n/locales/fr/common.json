@@ -1087,6 +1087,30 @@
         "rsuXml": "Le RSU a été lu avec le lecteur XML RSX/RAW.",
         "rsuLegacy": "Il semble s'agir de l'ancien format RSU non XML (RAW 2005 ou antérieur) ; son format d'enregistrement n'est pas spécifié publiquement.",
         "rsuExample": "Fournissez un exemple de RSU dans verification-files pour une prise en charge exacte, ou convertissez d'abord le fichier en RSX XML."
+      },
+      "plannerIfcImporter": {
+        "noteScheduled": "Prévu : du {{start}} au {{finish}}. Jours ouvrés : {{days}}.",
+        "noteDuration": "Jours ouvrés : {{days}}.",
+        "milestoneOn": "Jalon : {{name}} ({{date}})",
+        "milestone": "Jalon : {{name}}",
+        "noteMaterial": "Quantité = {{units}} (par jour) × {{days}} (jours ouvrés).",
+        "noteHours": "Heures = {{units}} (par jour) × {{days}} (jours ouvrés) × {{hoursPerDay}} (heures par jour).",
+        "noTasks": "Aucune tâche n'a été trouvée dans ce planning.",
+        "summary": "Planning lu. Tâches : {{tasks}}. Lots : {{chapters}}, ouvrages : {{posts}}, lignes pour les ressources affectées : {{lines}}. Les quantités de travaux et les prix des matériaux ne figurent pas dans un planning ; saisissez-les vous-même.",
+        "notCarriedOver": "Non repris : liens entre tâches, calendriers, contraintes, planifications de référence et avancement. La durée et les dates figurent dans la remarque de chaque ligne.",
+        "linesWithoutRate": "Lignes sans taux dans le planning : {{count}}. Leur montant reste à 0 tant que vous n'avez pas saisi de prix.",
+        "materialWithRate": "Lignes de matériaux avec un taux dans le planning : {{count}}. Le logiciel de planning compte ce taux par heure ; le prix unitaire est donc ici le taux × les heures par jour. Vérifiez ces prix.",
+        "hasProgress": "Ce planning contient un avancement. Les heures indiquées ici sont les heures prévues pour toute la tâche, pas le travail restant.",
+        "assignmentsSkipped": "Affectations ignorées : {{count}}. Elles portent sur une tâche récapitulative ou sur une tâche sans durée.",
+        "unreadableDurations": "Tâches dont la durée n'a pas pu être lue : {{count}}. Elles n'ont pas d'heures.",
+        "defaultHoursPerDay": "Le planning n'indique pas combien d'heures compte une journée de travail ; {{hours}} heures par jour sont retenues.",
+        "defaultName": "Planning",
+        "noPlanningOrEstimate": "Ce fichier IFC ne contient ni planning ni devis. Une maquette de bâtiment s'ouvre dans la vue 3D."
+      },
+      "plannerCsvImporter": {
+        "summary": "Planning lu depuis le CSV. Tâches : {{tasks}}. Lots : {{chapters}}, ouvrages : {{posts}}. Un CSV issu du logiciel de planning ne contient ni ressources, ni heures, ni taux ; ouvrez le fichier de planning lui-même (.ifc) pour les obtenir.",
+        "noTasks": "Aucune tâche n'a été trouvée dans ce CSV.",
+        "unreadableDurations": "Tâches dont la durée n'a pas pu être lue : {{count}}."
       }
     },
     "extensions": {

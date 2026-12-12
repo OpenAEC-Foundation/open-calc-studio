@@ -1087,6 +1087,30 @@
         "rsuXml": "O RSU foi lido com o leitor XML RSX/RAW.",
         "rsuLegacy": "Parece tratar-se do formato RSU antigo não XML (RAW 2005 ou anterior); o seu formato de registo não está publicamente especificado.",
         "rsuExample": "Forneça um RSU de exemplo em verification-files para suporte exato, ou converta primeiro o ficheiro para RSX XML."
+      },
+      "plannerIfcImporter": {
+        "noteScheduled": "Planeado: {{start}} a {{finish}}. Dias úteis: {{days}}.",
+        "noteDuration": "Dias úteis: {{days}}.",
+        "milestoneOn": "Marco: {{name}} ({{date}})",
+        "milestone": "Marco: {{name}}",
+        "noteMaterial": "Quantidade = {{units}} (por dia) × {{days}} (dias úteis).",
+        "noteHours": "Horas = {{units}} (por dia) × {{days}} (dias úteis) × {{hoursPerDay}} (horas por dia).",
+        "noTasks": "Não foram encontradas tarefas neste planeamento.",
+        "summary": "Planeamento lido. Tarefas: {{tasks}}. Capítulos: {{chapters}}, artigos: {{posts}}, linhas para recursos atribuídos: {{lines}}. As quantidades de trabalho e os preços dos materiais não constam de um planeamento; tem de os preencher.",
+        "notCarriedOver": "Não transferido: relações entre tarefas, calendários, restrições, linhas de base e progresso. A duração e as datas estão na nota de cada linha.",
+        "linesWithoutRate": "Linhas sem tarifa no planeamento: {{count}}. O valor delas é 0 até introduzir um preço.",
+        "materialWithRate": "Linhas de material com tarifa no planeamento: {{count}}. O programa de planeamento conta essa tarifa por hora, por isso o preço unitário aqui é a tarifa × as horas por dia. Verifique estes preços.",
+        "hasProgress": "Este planeamento tem progresso registado. As horas aqui são as horas planeadas da tarefa inteira, não o trabalho restante.",
+        "assignmentsSkipped": "Atribuições ignoradas: {{count}}. Estão numa tarefa de resumo ou numa tarefa sem duração.",
+        "unreadableDurations": "Tarefas com uma duração que não foi possível ler: {{count}}. Não têm horas.",
+        "defaultHoursPerDay": "O planeamento não indica quantas horas tem um dia útil; assumiram-se {{hours}} horas por dia.",
+        "defaultName": "Planeamento",
+        "noPlanningOrEstimate": "Este ficheiro IFC não contém planeamento nem plano de custos. Um modelo de edifício abre-se na vista 3D."
+      },
+      "plannerCsvImporter": {
+        "summary": "Planeamento lido a partir de CSV. Tarefas: {{tasks}}. Capítulos: {{chapters}}, artigos: {{posts}}. Um CSV do programa de planeamento não tem recursos, horas nem tarifas; abra o próprio ficheiro de planeamento (.ifc) para os obter.",
+        "noTasks": "Não foram encontradas tarefas neste CSV.",
+        "unreadableDurations": "Tarefas com uma duração que não foi possível ler: {{count}}."
       }
     },
     "extensions": {

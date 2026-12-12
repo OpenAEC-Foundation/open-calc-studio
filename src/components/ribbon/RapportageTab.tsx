@@ -23,7 +23,9 @@ import {
   reportDirectieIcon,
   portraitIcon,
   landscapeIcon,
-  pageSizeIcon,
+  pageA4Icon,
+  pageA3Icon,
+  logoIcon,
   settingsIcon,
 } from "./icons";
 import "./rapportProps.css";
@@ -117,13 +119,13 @@ export default function RapportageTab() {
             active={showProps}
           />
           <RibbonButton helpId="reports.pageA4"
-            icon={pageSizeIcon}
+            icon={pageA4Icon}
             label="A4"
             onClick={() => setPageSize('A4')}
             active={pageSize === 'A4'}
           />
           <RibbonButton helpId="reports.pageA3"
-            icon={pageSizeIcon}
+            icon={pageA3Icon}
             label="A3"
             onClick={() => setPageSize('A3')}
             active={pageSize === 'A3'}
@@ -141,7 +143,7 @@ export default function RapportageTab() {
             active={pageOrientation === 'landscape'}
           />
           <RibbonButton helpId="reports.logos"
-            icon={pageSizeIcon}
+            icon={logoIcon}
             label={t('rapportage.logos')}
             title={t('rapportage.logosTitle')}
             onClick={() => setShowLogos(true)}

@@ -111,6 +111,7 @@
       "noPrices": "Este archivo no contiene precios, solo textos y mediciones (p. ej. un Ausschreibungs-LV). El total permanece en 0,00.",
       "luecken_one": "{{count}} posición contiene huecos por rellenar (Ausschreiber-/Bieterlücken); aparecen como ____ en las notas.",
       "luecken_other": "{{count}} posiciones contienen huecos por rellenar (Ausschreiber-/Bieterlücken); aparecen como ____ en las notas."
-    }
+    },
+    "plannerTitle": "Importado de Open Planner Studio"
   }
 }

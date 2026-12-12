@@ -105,3 +105,29 @@ export const cellHighlightIcon = `<svg fill="none" stroke="currentColor" viewBox
 export const branchIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5" stroke-width="2"/><circle cx="6" cy="18" r="2.5" stroke-width="2"/><circle cx="18" cy="8" r="2.5" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M6 8.5v7M6 15.5c0-4 1-7 6-7.2"/></svg>`;
 // Optieset aanmaken (lagen + plus)
 export const optionSetIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3l9 5-9 5-9-5 9-5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 13l9 5 9-5"/><path stroke-linecap="round" stroke-width="2" d="M18 18v4m-2-2h4"/></svg>`;
+
+// ── Spreadsheet ────────────────────────────────────────────────
+/** Nieuw blad: tabel met een plus. */
+export const sheetAddIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 20H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v6M3 10h18M9 4v16"/><path stroke-width="2" stroke-linecap="round" d="M18 15v6m-3-3h6"/></svg>`;
+/** Blad verwijderen: tabel met een kruis. */
+export const sheetDeleteIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 20H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v6M3 10h18M9 4v16"/><path stroke-width="2" stroke-linecap="round" d="M16 16l5 5m0-5l-5 5"/></svg>`;
+/** Decimaal erbij / eraf: ".0" met een plus of min, zoals tekstgrootte (A+ / A−). */
+export const decimalUpIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><text x="0" y="20" font-size="15" font-weight="bold" fill="currentColor" stroke="none">.0</text><path stroke-width="2" stroke-linecap="round" d="M19 4v8m-4-4h8"/></svg>`;
+export const decimalDownIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><text x="0" y="20" font-size="15" font-weight="bold" fill="currentColor" stroke="none">.0</text><path stroke-width="2" stroke-linecap="round" d="M15 8h8"/></svg>`;
+
+// ── Eigen iconen voor knoppen die er eerst een deelden ─────────
+/** Prijzen ± %. */
+export const percentIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="7" cy="7" r="3" stroke-width="2"/><circle cx="17" cy="17" r="3" stroke-width="2"/><path stroke-width="2" stroke-linecap="round" d="M19 5L5 19"/></svg>`;
+/** Prijsbibliotheek: open boek. */
+export const libraryIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 6.5C10.5 5 8.5 4.5 4 4.5v13c4.5 0 6.5.5 8 2 1.5-1.5 3.5-2 8-2v-13c-4.5 0-6.5.5-8 2zm0 0v13"/></svg>`;
+/** Kolom Hoeveelheid tonen of verbergen. */
+export const quantityIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="round" d="M9.5 4l-2 16m9-16l-2 16M4.5 9h16m-17 6h16"/></svg>`;
+/** Inklappen tot een niveau: pijlen naar een lijn toe. */
+export const collapseIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M8 4l4 4 4-4M8 20l4-4 4 4"/></svg>`;
+/** Eenvoudige weergave: alleen regels, geen kolommenwoud. */
+export const viewSimpleIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke-width="2"/><line x1="3" y1="9" x2="21" y2="9" stroke-width="2"/><line x1="3" y1="15" x2="21" y2="15" stroke-width="1.5"/></svg>`;
+/** Logo's in de rapportkop: afbeelding. */
+export const logoIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" stroke-width="2"/><circle cx="8.5" cy="10" r="1.5" stroke-width="1.5"/><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 15l-4.5-4.5L8 19"/></svg>`;
+/** Papierformaat met de naam erin. */
+export const pageA4Icon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="1.5" stroke-width="2"/><text x="12" y="15" text-anchor="middle" font-size="7.5" font-weight="bold" fill="currentColor" stroke="none">A4</text></svg>`;
+export const pageA3Icon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="1.5" stroke-width="2"/><text x="12" y="15" text-anchor="middle" font-size="7.5" font-weight="bold" fill="currentColor" stroke="none">A3</text></svg>`;

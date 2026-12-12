@@ -47,6 +47,11 @@ describe('decodeStepString', () => {
     expect(decodeStepString('m\\X2\\00B2\\X0\\')).toBe('m²');
   });
 
+  it('decodes \\S\\ sequences (ISO 8859-1, as other programs write accents)', () => {
+    expect(decodeStepString('caf\\S\\i')).toBe('café');
+    expect(decodeStepString('Stra\\S\\_e')).toBe('Straße');
+  });
+
   it('round-trips through encode/decode', () => {
     const originals = ['Hello', "it's a test", 'café', 'm²', 'prijs €100'];
     for (const orig of originals) {

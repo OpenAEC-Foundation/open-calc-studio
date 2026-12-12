@@ -111,6 +111,7 @@
       "noPrices": "このファイルには価格が含まれていません — テキストと数量のみです（例: Ausschreibungs-LV）。そのため合計は 0.00 のままです。",
       "luecken_one": "{{count}} 件の項目に記入すべき空欄（Ausschreiber-/Bieterlücken）があります。メモでは ____ と表示されます。",
       "luecken_other": "{{count}} 件の項目に記入すべき空欄（Ausschreiber-/Bieterlücken）があります。メモでは ____ と表示されます。"
-    }
+    },
+    "plannerTitle": "Open Planner Studio から読み込み"
   }
 }

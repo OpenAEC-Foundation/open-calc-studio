@@ -1087,6 +1087,30 @@
         "rsuXml": "Az RSU az RSX/RAW XML-olvasóval lett beolvasva.",
         "rsuLegacy": "Ez a régebbi, nem XML alapú RSU formátumnak tűnik (RAW 2005 vagy korábbi); a rekordformátuma nincs nyilvánosan dokumentálva.",
         "rsuExample": "A pontos támogatáshoz helyezzen egy minta RSU fájlt a verification-files mappába, vagy előbb alakítsa át a fájlt RSX XML formátumra."
+      },
+      "plannerIfcImporter": {
+        "noteScheduled": "Tervezett: {{start}} – {{finish}}. Munkanapok: {{days}}.",
+        "noteDuration": "Munkanapok: {{days}}.",
+        "milestoneOn": "Mérföldkő: {{name}} ({{date}})",
+        "milestone": "Mérföldkő: {{name}}",
+        "noteMaterial": "Mennyiség = {{units}} (naponta) × {{days}} (munkanap).",
+        "noteHours": "Óra = {{units}} (naponta) × {{days}} (munkanap) × {{hoursPerDay}} (óra naponta).",
+        "noTasks": "Ebben az ütemtervben nem található feladat.",
+        "summary": "Ütemterv beolvasva. Feladatok: {{tasks}}. Fejezetek: {{chapters}}, tételek: {{posts}}, sorok a hozzárendelt erőforrásokhoz: {{lines}}. A munka mennyiségei és az anyagárak nem szerepelnek az ütemtervben; ezeket Önnek kell megadnia.",
+        "notCarriedOver": "Nem került át: a feladatok közötti kapcsolatok, naptárak, korlátozások, alaptervek és előrehaladás. Az időtartam és a dátumok minden sor megjegyzésében szerepelnek.",
+        "linesWithoutRate": "Díj nélküli sorok az ütemtervben: {{count}}. Összegük 0, amíg nem ad meg árat.",
+        "materialWithRate": "Díjjal rendelkező anyagsorok az ütemtervben: {{count}}. Az ütemező program ezt a díjat óránként számolja, ezért itt az egységár a díj × a napi óraszám. Ellenőrizze ezeket az árakat.",
+        "hasProgress": "Ebben az ütemtervben előrehaladás van rögzítve. Az itteni órák a teljes feladat tervezett órái, nem a hátralévő munka.",
+        "assignmentsSkipped": "Kihagyott hozzárendelések: {{count}}. Ezek összesítő feladaton vagy időtartam nélküli feladaton vannak.",
+        "unreadableDurations": "Feladatok, amelyek időtartama nem olvasható: {{count}}. Ezekhez nem tartozik óra.",
+        "defaultHoursPerDay": "Az ütemterv nem adja meg, hány órából áll egy munkanap; napi {{hours}} órával számoltunk.",
+        "defaultName": "Ütemterv",
+        "noPlanningOrEstimate": "Ez az IFC-fájl nem tartalmaz sem ütemtervet, sem költségvetést. Az épületmodell a 3D nézetben nyílik meg."
+      },
+      "plannerCsvImporter": {
+        "summary": "Ütemterv beolvasva CSV-ből. Feladatok: {{tasks}}. Fejezetek: {{chapters}}, tételek: {{posts}}. Az ütemező programból származó CSV nem tartalmaz erőforrásokat, órákat és díjakat; ezekhez nyissa meg magát az ütemtervfájlt (.ifc).",
+        "noTasks": "Ebben a CSV-ben nem található feladat.",
+        "unreadableDurations": "Feladatok, amelyek időtartama nem olvasható: {{count}}."
       }
     },
     "extensions": {

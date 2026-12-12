@@ -139,6 +139,7 @@
       "luecken_two": "بندان يحتويان على فراغات للتعبئة (Ausschreiber-/Bieterlücken)؛ تظهر كـ ____ في الملاحظات.",
       "luecken_few": "{{count}} بنود تحتوي على فراغات للتعبئة (Ausschreiber-/Bieterlücken)؛ تظهر كـ ____ في الملاحظات.",
       "luecken_many": "{{count}} بندًا تحتوي على فراغات للتعبئة (Ausschreiber-/Bieterlücken)؛ تظهر كـ ____ في الملاحظات."
-    }
+    },
+    "plannerTitle": "مستورد من Open Planner Studio"
   }
 }

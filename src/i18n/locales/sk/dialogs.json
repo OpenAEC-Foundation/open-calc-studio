@@ -125,6 +125,7 @@
       "luecken_other": "{{count}} položiek obsahuje medzery na vyplnenie (Ausschreiber-/Bieterlücken); v poznámkach sú uvedené ako ____.",
       "luecken_few": "{{count}} položky obsahujú medzery na vyplnenie (Ausschreiber-/Bieterlücken); v poznámkach sú uvedené ako ____.",
       "luecken_many": "{{count}} položiek obsahuje medzery na vyplnenie (Ausschreiber-/Bieterlücken); v poznámkach sú uvedené ako ____."
-    }
+    },
+    "plannerTitle": "Načítané z Open Planner Studio"
   }
 }

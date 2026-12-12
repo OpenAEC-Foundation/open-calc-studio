@@ -1089,6 +1089,30 @@
         "rsuXml": "RSU a fost citit cu cititorul XML RSX/RAW.",
         "rsuLegacy": "Acesta pare a fi vechiul format RSU non-XML (RAW 2005 sau anterior); formatul său de înregistrări nu este specificat public.",
         "rsuExample": "Furnizați un exemplu de RSU în verification-files pentru suport exact sau convertiți mai întâi fișierul în RSX XML."
+      },
+      "plannerIfcImporter": {
+        "noteScheduled": "Planificat: de la {{start}} până la {{finish}}. Zile lucrătoare: {{days}}.",
+        "noteDuration": "Zile lucrătoare: {{days}}.",
+        "milestoneOn": "Jalon: {{name}} ({{date}})",
+        "milestone": "Jalon: {{name}}",
+        "noteMaterial": "Cantitate = {{units}} (pe zi) × {{days}} (zile lucrătoare).",
+        "noteHours": "Ore = {{units}} (pe zi) × {{days}} (zile lucrătoare) × {{hoursPerDay}} (ore pe zi).",
+        "noTasks": "În această planificare nu s-au găsit activități.",
+        "summary": "Planificarea a fost citită. Activități: {{tasks}}. Capitole: {{chapters}}, articole: {{posts}}, linii pentru resursele alocate: {{lines}}. Cantitățile de lucrări și prețurile materialelor nu se află într-o planificare; completați-le manual.",
+        "notCarriedOver": "Nepreluate: relațiile dintre activități, calendarele, constrângerile, planurile de referință și progresul. Durata și datele se află în nota fiecărui rând.",
+        "linesWithoutRate": "Linii fără tarif în planificare: {{count}}. Valoarea lor este 0 până când introduceți un preț.",
+        "materialWithRate": "Linii de materiale cu tarif în planificare: {{count}}. Programul de planificare calculează acest tarif pe oră, deci prețul unitar de aici este tariful × orele pe zi. Verificați aceste prețuri.",
+        "hasProgress": "Această planificare are progres înregistrat. Orele de aici sunt orele planificate ale întregii activități, nu lucrul rămas.",
+        "assignmentsSkipped": "Alocări omise: {{count}}. Se află pe o activitate rezumat sau pe o activitate fără durată.",
+        "unreadableDurations": "Activități cu o durată care nu a putut fi citită: {{count}}. Nu au ore.",
+        "defaultHoursPerDay": "Planificarea nu precizează câte ore are o zi lucrătoare; s-au considerat {{hours}} ore pe zi.",
+        "defaultName": "Planificare",
+        "noPlanningOrEstimate": "Acest fișier IFC nu conține nicio planificare și niciun plan de costuri. Un model de clădire se deschide în vizualizarea 3D."
+      },
+      "plannerCsvImporter": {
+        "summary": "Planificarea a fost citită din CSV. Activități: {{tasks}}. Capitole: {{chapters}}, articole: {{posts}}. Un CSV din programul de planificare nu conține resurse, ore sau tarife; deschideți fișierul de planificare propriu-zis (.ifc) pentru a le obține.",
+        "noTasks": "În acest CSV nu s-au găsit activități.",
+        "unreadableDurations": "Activități cu o durată care nu a putut fi citită: {{count}}."
       }
     },
     "extensions": {

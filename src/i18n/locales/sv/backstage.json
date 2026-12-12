@@ -53,7 +53,7 @@
     "fromFile": "Från fil (.ifcx)",
     "fromFileDesc": "Öppna en tidigare sparad kalkyl.",
     "fromTemplate": "Från IFC-fil",
-    "fromTemplateDesc": "Importera en kalkyl från en IFC-fil med IfcCostSchedule.",
+    "fromTemplateDesc": "Importera en kalkyl från en IFC-fil med IfcCostSchedule, eller en tidplan från Open Planner Studio.",
     "cufDesc": "CUF-kalkylfil 4.003 (.cuf/.xml)",
     "excelCsvDesc": "Fri kolumnuppställning — koppla kolumnerna själv (.xlsx/.csv)",
     "stabuTitle": "STABU-beskrivning",

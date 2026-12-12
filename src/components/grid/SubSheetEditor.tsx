@@ -1,17 +1,23 @@
 import { eventInsideHost, toHostCoords } from '@/lib/hostRoot';
-import { useState, useRef, useCallback, useEffect } from 'react';
+import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
 import { SubSheetRowContextMenu } from './SubSheetRowContextMenu';
 import { SubSheetBorderPicker } from './SubSheetBorderPicker';
-import { shiftFormulaRefs } from '@/services/spreadsheet/formulaRefs';
-import type { CellBorder } from '@/types/costModel';
+import { colIndexFromLabel, shiftFormulaRefs } from '@/services/spreadsheet/formulaRefs';
+import type { CellAlign, CellBorder, CellFormat, SubSheetCell } from '@/types/costModel';
 import { cellDecimals, cellDisplayText } from '@/services/spreadsheet/cellDisplay';
 import { decimalSeparator } from '@/utils/formatting';
 
 const COL_WIDTH = 90;
+const MIN_COL_WIDTH = 40;
+const MAX_AUTOFIT_WIDTH = 400;
 const ROW_HEIGHT = 24;
 const ROW_HEADER_WIDTH = 40;
+const MAX_DECIMALS = 10;
+
+// Colors for formula cell references (like LibreOffice Calc)
+const REF_COLORS = ['#e74c3c', '#2980b9', '#27ae60', '#8e44ad', '#e67e22', '#1abc9c'];
 
 function colLabel(index: number): string {
   let label = '';
@@ -23,17 +29,29 @@ function colLabel(index: number): string {
   return label;
 }
 
+/** Celverwijzing naar rijnummer en kolomindex; ook kolommen voorbij Z (AA, AB…). */
+function parseRef(ref: string) {
+  return {
+    row: parseInt(ref.replace(/[A-Z]/gi, '')),
+    colIdx: colIndexFromLabel(ref.replace(/\d/g, '')),
+  };
+}
+
+/** Eén bewerking van een cel: waar de tekst heen gaat en wat er nu staat. */
+interface EditSession {
+  sheetId: string;
+  cell: string;
+  value: string;
+}
+
 export function SubSheetEditor({ sheetId }: { sheetId: string }) {
   const { t } = useTranslation();
   const currency = useAppStore((s) => s.schedule.currency);
   const sheet = useAppStore((s) => s.subSheets.find((ss) => ss.id === sheetId));
   const setCell = useAppStore((s) => s.setSubSheetCell);
-  const toggleBold = useAppStore((s) => s.toggleSubSheetCellBold);
-  const toggleItalic = useAppStore((s) => s.toggleSubSheetCellItalic);
-  const setCellAlign = useAppStore((s) => s.setSubSheetCellAlign);
-  const setCellFormat = useAppStore((s) => s.setSubSheetCellFormat);
-  const setCellDecimals = useAppStore((s) => s.setSubSheetCellDecimals);
-  const setCellFontSize = useAppStore((s) => s.setSubSheetCellFontSize);
+  const setCellValues = useAppStore((s) => s.setSubSheetCellValues);
+  const setCells = useAppStore((s) => s.setSubSheetCells);
+  const setColumnWidth = useAppStore((s) => s.setSubSheetColumnWidth);
   const setZoom = useAppStore((s) => s.setSubSheetZoomLevel);
   const zoom = sheet?.zoomLevel ?? 1.0;
 
@@ -49,8 +67,12 @@ export function SubSheetEditor({ sheetId }: { sheetId: string }) {
   const [selectionEnd, setSelectionEnd] = useState<string | null>(null); // for range selection
   const [editing, setEditing] = useState(false);
   const [editValue, setEditValue] = useState('');
+  // Waar je typt: in de cel zelf of in de formulebalk. De andere plek toont de tekst mee.
+  const [editSource, setEditSource] = useState<'cell' | 'bar'>('cell');
   const inputRef = useRef<HTMLInputElement>(null);
+  const barRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const targetCell = useAppStore(s => s.sheetTargetCell);
   useEffect(() => {
     if (targetCell?.sheetId === sheetId) {
@@ -60,36 +82,165 @@ export function SubSheetEditor({ sheetId }: { sheetId: string }) {
     }
   }, [targetCell, sheetId]);
 
-  // Parse cell ref to col/row indices
-  const parseRef = (ref: string) => {
-    const col = ref.replace(/\d/g, '');
-    const row = parseInt(ref.replace(/[A-Z]/gi, ''));
-    return { col, row, colIdx: col.charCodeAt(0) - 65 };
-  };
+  // Het lint toont de opmaak van de selectie (vet aan, getalnotatie, tekstgrootte).
+  useEffect(() => {
+    useAppStore.setState({
+      sheetActiveCell: activeCell ? { sheetId, cellRef: activeCell, endRef: selectionEnd } : null,
+    });
+  }, [sheetId, activeCell, selectionEnd]);
+  useEffect(() => () => { useAppStore.setState({ sheetActiveCell: null }); }, []);
 
   const [isDragging, setIsDragging] = useState(false);
   const [ctxMenu, setCtxMenu] = useState<{ x: number; y: number } | null>(null);
   const [rowMenu, setRowMenu] = useState<{ row: number; x: number; y: number } | null>(null);
   const [borderPicker, setBorderPicker] = useState<{ x: number; y: number; refs: string[] } | null>(null);
 
+  // De lopende bewerking staat ook in een ref: een vertraagde blur legt zo
+  // nooit een oude tekst vast, en nooit een bewerking die al is afgesloten
+  // (dat gaf een dubbele stap in Ongedaan maken).
+  const editRef = useRef<EditSession | null>(null);
+
+  // Toetsenbordfocus terug op het blad, na het hertekenen (het invoerveld is dan weg).
+  const focusGrid = useCallback(() => {
+    requestAnimationFrame(() => {
+      // Is er intussen een nieuwe invoer begonnen (snel doortypen na Enter, of
+      // een klik in de formulebalk), dan blijft de cursor in dat invoerveld.
+      if (!editRef.current) containerRef.current?.focus();
+    });
+  }, []);
+
+  // Kolomindex begrenzen op de kolommen van het blad — voorbij die grens
+  // (colLabel(-1) = '') raakte de toetsenbordnavigatie zoek tot een muisklik
+  // hem herstelde.
+  const clampCol = useCallback(
+    (i: number) => Math.max(0, Math.min((sheet?.columns ?? 1) - 1, i)),
+    [sheet?.columns],
+  );
+  // Zelfde voor rijen: onder de laatste rij verdween de cursor uit beeld.
+  const clampRow = useCallback(
+    (r: number) => Math.max(1, Math.min(sheet?.rows ?? 1, r)),
+    [sheet?.rows],
+  );
+
+  // Grenzen van de selectie, één keer per render.
+  const selection = useMemo(() => {
+    if (!activeCell) return null;
+    const a = parseRef(activeCell);
+    const b = selectionEnd ? parseRef(selectionEnd) : a;
+    return {
+      minCol: Math.min(a.colIdx, b.colIdx),
+      maxCol: Math.max(a.colIdx, b.colIdx),
+      minRow: Math.min(a.row, b.row),
+      maxRow: Math.max(a.row, b.row),
+    };
+  }, [activeCell, selectionEnd]);
+
   // Get all cell refs in the current selection range — MUST be before doCopy/doPaste/doCut
   const getSelectedCellRefs = useCallback((): string[] => {
-    if (!activeCell) return [];
-    if (!selectionEnd) return [activeCell];
-    const a = parseRef(activeCell);
-    const b = parseRef(selectionEnd);
-    const minCol = Math.min(a.colIdx, b.colIdx);
-    const maxCol = Math.max(a.colIdx, b.colIdx);
-    const minRow = Math.min(a.row, b.row);
-    const maxRow = Math.max(a.row, b.row);
+    if (!selection) return [];
     const refs: string[] = [];
-    for (let c = minCol; c <= maxCol; c++) {
-      for (let r = minRow; r <= maxRow; r++) {
+    for (let c = selection.minCol; c <= selection.maxCol; c++) {
+      for (let r = selection.minRow; r <= selection.maxRow; r++) {
         refs.push(`${colLabel(c)}${r}`);
       }
     }
     return refs;
-  }, [activeCell, selectionEnd]);
+  }, [selection]);
+
+  // ── Bewerken ──
+  const currentSheet = useCallback(
+    () => useAppStore.getState().subSheets.find((ss) => ss.id === sheetId),
+    [sheetId],
+  );
+
+  const beginEdit = useCallback((cell: string, value: string, source: 'cell' | 'bar') => {
+    editRef.current = { sheetId, cell, value };
+    setEditValue(value);
+    setEditSource(source);
+    setEditing(true);
+  }, [sheetId]);
+
+  const changeEdit = useCallback((value: string) => {
+    if (editRef.current) editRef.current.value = value;
+    setEditValue(value);
+  }, []);
+
+  const commitEdit = useCallback(() => {
+    const session = editRef.current;
+    if (!session) return;
+    editRef.current = null;
+    // Niets veranderd (alleen in de cel of de formulebalk geklikt): geen stap
+    // in Ongedaan maken en het bestand telt niet als gewijzigd.
+    // Het blad van de bewerking, niet het blad dat nu open staat: wisselen
+    // van blad tijdens het typen legt de tekst in het juiste blad vast.
+    const stored = useAppStore.getState().subSheets
+      .find((ss) => ss.id === session.sheetId)?.cells[session.cell]?.value ?? '';
+    if (session.value !== stored) setCell(session.sheetId, session.cell, session.value);
+    setEditing(false);
+  }, [setCell]);
+
+  const cancelEdit = useCallback(() => {
+    editRef.current = null;
+    setEditing(false);
+  }, []);
+
+  // Verlaat de cursor het invoerveld (klik op het lint, een ander venster),
+  // dan wordt de invoer vastgelegd. Even wachten: wisselen tussen cel en
+  // formulebalk is geen verlaten, en een klik op een cel handelt het zelf af.
+  const commitOnBlur = useCallback(() => {
+    const session = editRef.current;
+    setTimeout(() => {
+      if (!session || editRef.current !== session) return;
+      const focused = document.activeElement;
+      if (focused && (focused === barRef.current || focused === inputRef.current)) return;
+      commitEdit();
+    }, 100);
+  }, [commitEdit]);
+
+  useEffect(() => {
+    if (editing && editSource === 'cell') inputRef.current?.focus();
+  }, [editing, editSource]);
+
+  // Een ander blad in hetzelfde venster (of het blad is kleiner geworden):
+  // lopende invoer hoort bij het vorige blad, en de cursor mag niet buiten
+  // het blad blijven staan.
+  useEffect(() => {
+    if (editRef.current) commitEdit();
+    setSelectionEnd(null);
+    setActiveCell((ref) => {
+      if (!ref) return ref;
+      const { colIdx, row } = parseRef(ref);
+      return `${colLabel(clampCol(colIdx))}${clampRow(row)}`;
+    });
+  }, [sheetId, commitEdit, clampCol, clampRow]);
+
+  // ── Selectie in één stap bewerken (één keer Ctrl+Z maakt het ongedaan) ──
+  const formatSelection = useCallback((change: (cell: SubSheetCell) => SubSheetCell) => {
+    const current = currentSheet();
+    const refs = getSelectedCellRefs();
+    if (!current || refs.length === 0) return;
+    const cells = { ...current.cells };
+    for (const ref of refs) cells[ref] = change(cells[ref] ?? { value: '' });
+    setCells(sheetId, cells);
+  }, [currentSheet, getSelectedCellRefs, sheetId, setCells]);
+
+  // Vet/cursief zoals Excel: is nog niet alles vet, dan wordt alles vet; anders alles uit.
+  const toggleFlag = useCallback((flag: 'bold' | 'italic') => {
+    const current = currentSheet();
+    const refs = getSelectedCellRefs();
+    if (!current || refs.length === 0) return;
+    const allOn = refs.every((ref) => !!current.cells[ref]?.[flag]);
+    formatSelection((cell) => ({ ...cell, [flag]: !allOn }));
+  }, [currentSheet, getSelectedCellRefs, formatSelection]);
+
+  const clearSelection = useCallback(() => {
+    const current = currentSheet();
+    if (!current) return;
+    // Alleen cellen waar iets in staat: een lege selectie wissen is geen bewerking.
+    const filled = getSelectedCellRefs().filter((ref) => (current.cells[ref]?.value ?? '') !== '');
+    if (filled.length === 0) return;
+    setCellValues(sheetId, Object.fromEntries(filled.map((ref) => [ref, ''])));
+  }, [currentSheet, getSelectedCellRefs, sheetId, setCellValues]);
 
   // Interne kopieerbuffer: het klembord krijgt de zichtbare wáárden (zodat
   // plakken in Excel/LibreOffice waarden geeft), maar binnen OCS plakken we
@@ -98,20 +249,13 @@ export function SubSheetEditor({ sheetId }: { sheetId: string }) {
   const lastCopyRef = useRef<{ clipText: string; anchor: { colIdx: number; row: number }; raw: string[][] } | null>(null);
 
   const doCopy = useCallback(() => {
-    if (!sheet || !activeCell) return;
-    const refs = getSelectedCellRefs();
-    if (refs.length === 0) return;
-    const parsed = refs.map(r => parseRef(r));
-    const minCol = Math.min(...parsed.map(p => p.colIdx));
-    const maxCol = Math.max(...parsed.map(p => p.colIdx));
-    const minRow = Math.min(...parsed.map(p => p.row));
-    const maxRow = Math.max(...parsed.map(p => p.row));
+    if (!sheet || !selection) return;
     const rows: string[] = [];
     const raw: string[][] = [];
-    for (let r = minRow; r <= maxRow; r++) {
+    for (let r = selection.minRow; r <= selection.maxRow; r++) {
       const cols: string[] = [];
       const rawCols: string[] = [];
-      for (let c = minCol; c <= maxCol; c++) {
+      for (let c = selection.minCol; c <= selection.maxCol; c++) {
         const ref = `${colLabel(c)}${r}`;
         const cell = sheet.cells[ref];
         // Getal met het decimaalteken van de app: "1,234" en niet "1.234", dat
@@ -125,15 +269,16 @@ export function SubSheetEditor({ sheetId }: { sheetId: string }) {
       raw.push(rawCols);
     }
     const clipText = rows.join('\n');
-    lastCopyRef.current = { clipText, anchor: { colIdx: minCol, row: minRow }, raw };
+    lastCopyRef.current = { clipText, anchor: { colIdx: selection.minCol, row: selection.minRow }, raw };
     navigator.clipboard.writeText(clipText);
-  }, [sheet, activeCell, getSelectedCellRefs]);
+  }, [sheet, selection]);
 
   const doPaste = useCallback(() => {
     if (!activeCell) return;
     navigator.clipboard.readText().then(text => {
       if (!text) return;
       const start = parseRef(activeCell);
+      const values: Record<string, string> = {};
 
       // Interne plak: klembord matcht onze laatste kopie → formules plakken
       // met relatief verschoven verwijzingen (Excel-gedrag).
@@ -143,37 +288,31 @@ export function SubSheetEditor({ sheetId }: { sheetId: string }) {
         const dRow = start.row - internal.anchor.row;
         for (let r = 0; r < internal.raw.length; r++) {
           for (let c = 0; c < internal.raw[r].length; c++) {
-            const ref = `${colLabel(start.colIdx + c)}${start.row + r}`;
             const rawVal = internal.raw[r][c];
-            if (rawVal) setCell(sheetId, ref, shiftFormulaRefs(rawVal, dCol, dRow));
+            if (rawVal) values[`${colLabel(start.colIdx + c)}${start.row + r}`] = shiftFormulaRefs(rawVal, dCol, dRow);
           }
         }
-        return;
-      }
-
-      // Externe plak (bv. LibreOffice/Excel): blok relatief vanaf de
-      // plakpositie neerzetten; formule-teksten blijven ongewijzigd.
-      const lines = text.replace(/\r/g, '').split('\n');
-      for (let r = 0; r < lines.length; r++) {
-        const cols = lines[r].split('\t');
-        for (let c = 0; c < cols.length; c++) {
-          const ref = `${colLabel(start.colIdx + c)}${start.row + r}`;
-          const val = cols[c].trim();
-          if (val) setCell(sheetId, ref, val);
+      } else {
+        // Externe plak (bv. LibreOffice/Excel): blok relatief vanaf de
+        // plakpositie neerzetten; formule-teksten blijven ongewijzigd.
+        const lines = text.replace(/\r/g, '').split('\n');
+        for (let r = 0; r < lines.length; r++) {
+          const cols = lines[r].split('\t');
+          for (let c = 0; c < cols.length; c++) {
+            const val = cols[c].trim();
+            if (val) values[`${colLabel(start.colIdx + c)}${start.row + r}`] = val;
+          }
         }
       }
+      // Het hele blok in één stap, zodat één keer Ctrl+Z het plakken terugdraait.
+      if (Object.keys(values).length > 0) setCellValues(sheetId, values);
     });
-  }, [activeCell, sheetId, setCell]);
+  }, [activeCell, sheetId, setCellValues]);
 
   const doCut = useCallback(() => {
     doCopy();
-    for (const ref of getSelectedCellRefs()) {
-      setCell(sheetId, ref, '');
-    }
-  }, [doCopy, getSelectedCellRefs, sheetId, setCell]);
-
-  // Colors for formula cell references (like LibreOffice Calc)
-  const REF_COLORS = ['#e74c3c', '#2980b9', '#27ae60', '#8e44ad', '#e67e22', '#1abc9c'];
+    clearSelection();
+  }, [doCopy, clearSelection]);
 
   // Extract cell refs from current formula being edited
   const formulaRefs: string[] = (() => {
@@ -187,26 +326,6 @@ export function SubSheetEditor({ sheetId }: { sheetId: string }) {
     const idx = formulaRefs.indexOf(cellRef.toUpperCase());
     return idx >= 0 ? REF_COLORS[idx % REF_COLORS.length] : null;
   };
-
-  // Check if a cell is within the current selection range
-  const isCellSelected = (cellRef: string) => {
-    if (!activeCell) return false;
-    if (!selectionEnd) return cellRef === activeCell;
-    const a = parseRef(activeCell);
-    const b = parseRef(selectionEnd);
-    const c = parseRef(cellRef);
-    const minCol = Math.min(a.colIdx, b.colIdx);
-    const maxCol = Math.max(a.colIdx, b.colIdx);
-    const minRow = Math.min(a.row, b.row);
-    const maxRow = Math.max(a.row, b.row);
-    return c.colIdx >= minCol && c.colIdx <= maxCol && c.row >= minRow && c.row <= maxRow;
-  };
-
-  useEffect(() => {
-    if (editing && inputRef.current) {
-      inputRef.current.focus();
-    }
-  }, [editing]);
 
   // Spreadsheet-scoped undo/redo (Ctrl+Z / Ctrl+Y / Ctrl+Shift+Z).
   // Uses capture phase + stopPropagation so the cost-grid's window-level
@@ -240,215 +359,215 @@ export function SubSheetEditor({ sheetId }: { sheetId: string }) {
   useEffect(() => {
     const handler = (e: Event) => {
       const action = (e as CustomEvent).detail as string;
-      const refs = getSelectedCellRefs();
-      if (refs.length === 0) return;
-      for (const ref of refs) {
-        if (action === 'bold') toggleBold(sheetId, ref);
-        else if (action === 'italic') toggleItalic(sheetId, ref);
-        else if (action === 'align-left') setCellAlign(sheetId, ref, 'left');
-        else if (action === 'align-center') setCellAlign(sheetId, ref, 'center');
-        else if (action === 'align-right') setCellAlign(sheetId, ref, 'right');
-        else if (action.startsWith('format-')) setCellFormat(sheetId, ref, action.replace('format-', ''));
-        else if (action === 'decimals-up') {
-          const cell = sheet?.cells[ref];
-          setCellDecimals(sheetId, ref, cellDecimals(cell, currency) + 1);
-        } else if (action === 'decimals-down') {
-          const cell = sheet?.cells[ref];
-          setCellDecimals(sheetId, ref, Math.max(0, cellDecimals(cell, currency) - 1));
-        } else if (action.startsWith('fontsize-')) {
-          setCellFontSize(sheetId, ref, parseInt(action.replace('fontsize-', '')));
-        }
+      if (action === 'bold' || action === 'italic') toggleFlag(action);
+      else if (action.startsWith('align-')) {
+        const align = action.slice('align-'.length) as CellAlign;
+        formatSelection((cell) => ({ ...cell, align }));
+      } else if (action.startsWith('format-')) {
+        const format = action.slice('format-'.length) as CellFormat;
+        formatSelection((cell) => ({ ...cell, format }));
+      } else if (action === 'decimals-up') {
+        formatSelection((cell) => ({ ...cell, decimals: Math.min(MAX_DECIMALS, cellDecimals(cell, currency) + 1) }));
+      } else if (action === 'decimals-down') {
+        formatSelection((cell) => ({ ...cell, decimals: Math.max(0, cellDecimals(cell, currency) - 1) }));
+      } else if (action.startsWith('fontsize-')) {
+        const fontSize = parseInt(action.slice('fontsize-'.length));
+        if (Number.isFinite(fontSize)) formatSelection((cell) => ({ ...cell, fontSize }));
       }
     };
     document.addEventListener('spreadsheet-action', handler);
     return () => document.removeEventListener('spreadsheet-action', handler);
-  }, [sheetId, sheet, currency, getSelectedCellRefs, toggleBold, toggleItalic, setCellAlign, setCellFormat, setCellDecimals, setCellFontSize]);
+  }, [currency, toggleFlag, formatSelection]);
 
-  const commitEdit = useCallback((cellRef: string) => {
-    setCell(sheetId, cellRef, editValue);
-    setEditing(false);
-  }, [sheetId, editValue, setCell]);
+  // Klik op een cel terwijl je een formule typt: de verwijzing komt in de formule.
+  const insertRefIntoFormula = useCallback((cellRef: string) => {
+    const lastChar = editValue.slice(-1);
+    // Na een operator, haakje of dubbele punt (SUM(A1:) direct erachter; anders optellen.
+    changeEdit('=+-*/(:'.includes(lastChar) ? editValue + cellRef : `${editValue}+${cellRef}`);
+  }, [editValue, changeEdit]);
 
-  const handleCellClick = useCallback((cellRef: string, shiftKey: boolean) => {
-    if (shiftKey && activeCell) {
-      setSelectionEnd(cellRef);
-      // Keep focus on container so Ctrl+C/V/X/Delete work on the selection
-      requestAnimationFrame(() => containerRef.current?.focus());
-      return;
-    }
-    // Formula mode: if editing a formula and clicking another cell, insert cell ref
-    if (editing && activeCell && cellRef !== activeCell && editValue.startsWith('=')) {
-      // Check if last char is an operator or opening paren — append ref
-      const lastChar = editValue.slice(-1);
-      if ('=+-*/('.includes(lastChar) || editValue === '=') {
-        setEditValue(editValue + cellRef);
-      } else {
-        // Replace last token if it looks incomplete, or just append
-        setEditValue(editValue + '+' + cellRef);
-      }
-      return;
-    }
-    if (activeCell === cellRef && !editing) {
-      const cell = sheet?.cells[cellRef];
-      setEditValue(cell?.value || '');
-      setEditing(true);
-    } else {
-      if (editing && activeCell) {
-        commitEdit(activeCell);
-      }
-      setActiveCell(cellRef);
-      setSelectionEnd(null);
-      setEditing(false);
-      // Focus container so keyboard shortcuts (Ctrl+C/V/X, Delete) work
-      requestAnimationFrame(() => containerRef.current?.focus());
-    }
-  }, [activeCell, editing, editValue, sheet, commitEdit]);
+  const moveTo = useCallback((colIdx: number, row: number) => {
+    setActiveCell(`${colLabel(clampCol(colIdx))}${clampRow(row)}`);
+    setSelectionEnd(null);
+  }, [clampCol, clampRow]);
 
-  const handleCellDoubleClick = useCallback((cellRef: string) => {
-    setActiveCell(cellRef);
-    const cell = sheet?.cells[cellRef];
-    setEditValue(cell?.value || '');
-    setEditing(true);
-  }, [sheet]);
+  // Koppen selecteren een hele kolom of rij; daarbij hoort niet naar het
+  // einde van de selectie te schuiven.
+  const skipScrollRef = useRef(false);
+  const selectRange = useCallback((from: string, to: string) => {
+    if (editRef.current) commitEdit();
+    // Alleen als de selectie echt verandert; anders bleef de vlag staan en
+    // schoof het beeld bij de volgende pijltjestoets niet mee.
+    if (from !== activeCell || to !== selectionEnd) skipScrollRef.current = true;
+    setActiveCell(from);
+    setSelectionEnd(to);
+    focusGrid();
+  }, [commitEdit, focusGrid, activeCell, selectionEnd]);
 
-  // Kolomindex begrenzen: parseRef kent één letter (A-Z) en het blad heeft
-  // sheet.columns kolommen — voorbij die grens (colLabel(-1) = '') raakte de
-  // toetsenbordnavigatie zoek tot een muisklik hem herstelde.
-  const clampCol = useCallback(
-    (i: number) => Math.max(0, Math.min(Math.min(sheet?.columns ?? 26, 26) - 1, i)),
-    [sheet?.columns],
-  );
+  // De cursor in beeld houden bij lopen met de pijltjes, Enter en Tab. Zelf
+  // uitgerekend (geen scrollIntoView): de vaste koppen bedekken de rand, en
+  // in een ingebedde pagina mag de pagina eromheen niet meeschuiven.
+  useEffect(() => {
+    if (skipScrollRef.current) { skipScrollRef.current = false; return; }
+    const target = selectionEnd ?? activeCell;
+    const wrap = wrapperRef.current;
+    if (!target || !wrap) return;
+    const el = wrap.querySelector<HTMLElement>(`[data-ref="${target}"]`);
+    const corner = wrap.querySelector<HTMLElement>('.subsheet-corner');
+    if (!el || !corner) return;
+    const w = wrap.getBoundingClientRect();
+    const c = el.getBoundingClientRect();
+    const head = corner.getBoundingClientRect();
+    const top = w.top + head.height;
+    const bottom = w.top + wrap.clientHeight;
+    if (c.top < top) wrap.scrollTop -= top - c.top;
+    else if (c.bottom > bottom) wrap.scrollTop += c.bottom - bottom;
+    const rtl = getComputedStyle(wrap).direction === 'rtl';
+    const left = rtl ? w.left + (w.width - wrap.clientWidth) : w.left + head.width;
+    const right = rtl ? w.right - head.width : w.left + wrap.clientWidth;
+    if (c.left < left) wrap.scrollLeft -= left - c.left;
+    else if (c.right > right) wrap.scrollLeft += c.right - right;
+  }, [activeCell, selectionEnd]);
 
   const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
     if (!activeCell) return;
+    const mod = e.ctrlKey || e.metaKey;
 
-    // Ctrl+B: toggle bold on all selected cells
-    if ((e.ctrlKey || e.metaKey) && e.key === 'b') {
-      e.preventDefault();
-      for (const ref of getSelectedCellRefs()) {
-        toggleBold(sheetId, ref);
-      }
-      return;
-    }
+    // Ctrl+B / Ctrl+I: vet en cursief op alle geselecteerde cellen
+    if (mod && e.key === 'b') { e.preventDefault(); toggleFlag('bold'); return; }
+    if (mod && e.key === 'i') { e.preventDefault(); toggleFlag('italic'); return; }
 
-    // Ctrl+I: toggle italic on all selected cells
-    if ((e.ctrlKey || e.metaKey) && e.key === 'i') {
-      e.preventDefault();
-      for (const ref of getSelectedCellRefs()) toggleItalic(sheetId, ref);
-      return;
-    }
-    // Ctrl+C: copy
-    if ((e.ctrlKey || e.metaKey) && e.key === 'c') { e.preventDefault(); doCopy(); return; }
-    // Ctrl+V: paste
-    if ((e.ctrlKey || e.metaKey) && e.key === 'v') { e.preventDefault(); doPaste(); return; }
-    // Ctrl+X: cut
-    if ((e.ctrlKey || e.metaKey) && e.key === 'x') { e.preventDefault(); doCut(); return; }
+    const { colIdx, row } = parseRef(activeCell);
 
     if (editing) {
+      // Tijdens het typen horen Ctrl+C/V/X bij de tekst in het invoerveld,
+      // niet bij de cellen; alleen deze toetsen sluiten de invoer af.
       if (e.key === 'Enter') {
         e.preventDefault();
-        commitEdit(activeCell);
-        // Move down
-        const col = activeCell.replace(/\d/g, '');
-        const row = parseInt(activeCell.replace(/[A-Z]/gi, ''));
-        setActiveCell(`${col}${row + 1}`);
-        setSelectionEnd(null);
-        // Restore focus to container so next keystroke starts edit in new cell
-        requestAnimationFrame(() => {
-          containerRef.current?.focus();
-        });
+        commitEdit();
+        moveTo(colIdx, row + (e.shiftKey ? -1 : 1));
+        focusGrid();
       } else if (e.key === 'Escape') {
-        setEditing(false);
-        requestAnimationFrame(() => {
-          containerRef.current?.focus();
-        });
+        cancelEdit();
+        focusGrid();
       } else if (e.key === 'Tab') {
         e.preventDefault();
-        commitEdit(activeCell);
-        const col = activeCell.replace(/\d/g, '');
-        const row = parseInt(activeCell.replace(/[A-Z]/gi, ''));
-        const colIdx = col.charCodeAt(0) - 65;
-        setActiveCell(`${colLabel(clampCol(colIdx + (e.shiftKey ? -1 : 1)))}${row}`);
-        setSelectionEnd(null);
-        requestAnimationFrame(() => {
-          containerRef.current?.focus();
-        });
+        commitEdit();
+        moveTo(colIdx + (e.shiftKey ? -1 : 1), row);
+        focusGrid();
       }
       return;
     }
 
+    if (mod && e.key === 'c') { e.preventDefault(); doCopy(); return; }
+    if (mod && e.key === 'v') { e.preventDefault(); doPaste(); return; }
+    if (mod && e.key === 'x') { e.preventDefault(); doCut(); return; }
+
     // Not editing — navigate or start editing
-    const col = activeCell.replace(/\d/g, '');
-    const row = parseInt(activeCell.replace(/[A-Z]/gi, ''));
-    const colIdx = col.charCodeAt(0) - 65;
+    const end = selectionEnd ? parseRef(selectionEnd) : { colIdx, row };
+    const step = (dCol: number, dRow: number) => {
+      e.preventDefault();
+      if (e.shiftKey) setSelectionEnd(`${colLabel(clampCol(end.colIdx + dCol))}${clampRow(end.row + dRow)}`);
+      else moveTo(colIdx + dCol, row + dRow);
+    };
 
     switch (e.key) {
-      case 'ArrowUp':
-        if (e.shiftKey) {
-          const end = selectionEnd ? parseRef(selectionEnd) : { col, row, colIdx };
-          setSelectionEnd(`${end.col}${Math.max(1, end.row - 1)}`);
-        } else {
-          if (row > 1) { setActiveCell(`${col}${row - 1}`); setSelectionEnd(null); }
-        }
-        break;
-      case 'ArrowDown':
-        if (e.shiftKey) {
-          const end = selectionEnd ? parseRef(selectionEnd) : { col, row, colIdx };
-          setSelectionEnd(`${end.col}${end.row + 1}`);
-        } else {
-          setActiveCell(`${col}${row + 1}`); setSelectionEnd(null);
-        }
-        break;
+      case 'ArrowUp': step(0, -1); break;
+      case 'ArrowDown': step(0, 1); break;
+      case 'ArrowLeft': step(-1, 0); break;
+      case 'ArrowRight': step(1, 0); break;
       case 'Enter':
-        setActiveCell(`${col}${row + 1}`); setSelectionEnd(null);
-        break;
-      case 'ArrowLeft':
-        if (e.shiftKey) {
-          const end = selectionEnd ? parseRef(selectionEnd) : { col, row, colIdx };
-          if (end.colIdx > 0) setSelectionEnd(`${colLabel(end.colIdx - 1)}${end.row}`);
-        } else {
-          if (colIdx > 0) { setActiveCell(`${colLabel(colIdx - 1)}${row}`); setSelectionEnd(null); }
-        }
-        break;
-      case 'ArrowRight':
-        if (e.shiftKey) {
-          const end = selectionEnd ? parseRef(selectionEnd) : { col, row, colIdx };
-          setSelectionEnd(`${colLabel(clampCol(end.colIdx + 1))}${end.row}`);
-        } else {
-          setActiveCell(`${colLabel(clampCol(colIdx + 1))}${row}`); setSelectionEnd(null);
-        }
+        e.preventDefault();
+        moveTo(colIdx, row + (e.shiftKey ? -1 : 1));
         break;
       case 'Tab':
         e.preventDefault();
-        setActiveCell(`${colLabel(clampCol(colIdx + (e.shiftKey ? -1 : 1)))}${row}`); setSelectionEnd(null);
+        moveTo(colIdx + (e.shiftKey ? -1 : 1), row);
+        break;
+      case 'Home':
+        e.preventDefault();
+        moveTo(0, mod ? 1 : row);
         break;
       case 'Delete':
       case 'Backspace':
-        for (const ref of getSelectedCellRefs()) {
-          setCell(sheetId, ref, '');
-        }
+        clearSelection();
         break;
       case 'F2':
-        const cell = sheet?.cells[activeCell];
-        setEditValue(cell?.value || '');
-        setEditing(true);
+        beginEdit(activeCell, sheet?.cells[activeCell]?.value || '', 'cell');
         break;
       default:
         // Start typing to edit — prevent default so char isn't doubled
         if (e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey) {
           e.preventDefault();
-          setEditValue(e.key);
-          setEditing(true);
+          beginEdit(activeCell, e.key, 'cell');
         }
     }
-  }, [activeCell, editing, commitEdit, sheet, sheetId, setCell, clampCol,
-    // Zonder deze deps vangt de handler verouderde state: Shift+pijl-selectie
-    // bleef op één cel hangen en Ctrl+C/X/Delete werkten op de oude selectie.
-    selectionEnd, getSelectedCellRefs, doCopy, doPaste, doCut, toggleBold, toggleItalic]);
+  }, [activeCell, editing, selectionEnd, sheet, clampCol, clampRow, moveTo, focusGrid,
+    commitEdit, cancelEdit, beginEdit, clearSelection, doCopy, doPaste, doCut, toggleFlag]);
+
+  // ── Kolombreedte ──
+  // Tijdens het slepen alleen op het scherm; bij loslaten één keer in het
+  // blad (één stap in Ongedaan maken).
+  const [resizing, setResizing] = useState<{ col: string; width: number } | null>(null);
+  const colWidth = (index: number) => {
+    const col = colLabel(index);
+    return resizing?.col === col ? resizing.width : sheet?.columnWidths?.[col] ?? COL_WIDTH;
+  };
+
+  const startResize = (e: React.MouseEvent, index: number) => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const col = colLabel(index);
+    const startWidth = colWidth(index);
+    const startX = e.clientX;
+    const rtl = getComputedStyle(e.currentTarget).direction === 'rtl';
+    let width = startWidth;
+    const onMove = (ev: MouseEvent) => {
+      const dx = (ev.clientX - startX) / zoom;
+      width = Math.max(MIN_COL_WIDTH, Math.round(startWidth + (rtl ? -dx : dx)));
+      setResizing({ col, width });
+    };
+    const onUp = () => {
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
+      setResizing(null);
+      if (width !== startWidth) setColumnWidth(sheetId, col, width);
+    };
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
+  };
+
+  // Dubbelklik op de kolomrand: zo breed als de langste tekst in de kolom.
+  const autoFitColumn = (index: number) => {
+    const values = wrapperRef.current?.querySelectorAll<HTMLElement>(`td[data-col="${index}"] .subsheet-cell-value`);
+    if (!values) return;
+    let width = MIN_COL_WIDTH;
+    const range = document.createRange();
+    values.forEach((el) => {
+      if (!el.textContent) return;
+      // Past de tekst niet, dan zegt scrollWidth hoe breed hij is. Past hij
+      // wel, dan is scrollWidth de breedte van de cel: de tekst zelf meten,
+      // anders werd een te brede kolom nooit smaller.
+      let text = el.scrollWidth;
+      if (text <= el.clientWidth) {
+        range.selectNodeContents(el);
+        text = Math.ceil((range.getBoundingClientRect?.().width ?? 0) / zoom);
+      }
+      width = Math.max(width, text + 10);
+    });
+    width = Math.min(MAX_AUTOFIT_WIDTH, width);
+    if (width !== colWidth(index)) setColumnWidth(sheetId, colLabel(index), width);
+  };
 
   if (!sheet) {
     return <div className="subsheet-empty">{t('sheetNotFound')}</div>;
   }
+
+  const lastCol = colLabel(clampCol(sheet.columns - 1));
+  const columnIndexes = Array.from({ length: sheet.columns }, (_, i) => i);
+  const tableWidth = ROW_HEADER_WIDTH + columnIndexes.reduce((sum, i) => sum + colWidth(i), 0);
+  const activeRaw = activeCell ? (sheet.cells[activeCell]?.value || '') : '';
 
   return (
     <div
@@ -469,83 +588,94 @@ export function SubSheetEditor({ sheetId }: { sheetId: string }) {
         <span className="subsheet-cell-ref">{activeCell || ''}</span>
         <span className="subsheet-formula-sep" />
         <input
+          ref={barRef}
           className="subsheet-formula-input"
-          value={editing ? editValue : (activeCell ? (sheet.cells[activeCell]?.value || '') : '')}
+          value={editing ? editValue : activeRaw}
           onChange={(e) => {
             if (!activeCell) return;
-            setEditValue(e.target.value);
-            if (!editing) setEditing(true);
-          }}
-          onKeyDown={(e) => {
-            if (!activeCell) return;
-            if (e.key === 'Enter') {
-              e.preventDefault();
-              commitEdit(activeCell);
-            } else if (e.key === 'Escape') {
-              setEditing(false);
-            }
+            if (editing) changeEdit(e.target.value);
+            else beginEdit(activeCell, e.target.value, 'bar');
           }}
           onFocus={() => {
-            if (activeCell && !editing) {
-              setEditValue(sheet.cells[activeCell]?.value || '');
-              setEditing(true);
-            }
+            if (!activeCell) return;
+            // Enter, Escape en Tab lopen via de toetsafhandeling van het blad.
+            if (editing) setEditSource('bar');
+            else beginEdit(activeCell, activeRaw, 'bar');
           }}
-          onBlur={() => {
-            // Delay to allow cell clicks in formula mode
-            setTimeout(() => {
-              if (editing && activeCell) {
-                commitEdit(activeCell);
-              }
-            }, 150);
-          }}
+          onBlur={commitOnBlur}
           placeholder={t('grid:subsheet.formulaPlaceholder')}
           disabled={!activeCell}
         />
       </div>
 
       <div
+        ref={wrapperRef}
         className="subsheet-grid-wrapper"
         onWheel={handleWheel}
         style={{ ['--sheet-scale' as any]: zoom }}
       >
-        <table className="subsheet-grid">
+        <table className={`subsheet-grid${resizing ? ' resizing' : ''}`} style={{ width: tableWidth }}>
+          <colgroup>
+            <col style={{ width: ROW_HEADER_WIDTH }} />
+            {columnIndexes.map((i) => <col key={i} style={{ width: colWidth(i) }} />)}
+          </colgroup>
           <thead>
             <tr>
-              <th className="subsheet-corner" style={{ width: ROW_HEADER_WIDTH, minWidth: ROW_HEADER_WIDTH }} />
-              {Array.from({ length: sheet.columns }, (_, i) => (
-                <th
-                  key={i}
-                  className="subsheet-col-header"
-                  style={{ width: COL_WIDTH, minWidth: COL_WIDTH }}
-                >
-                  {colLabel(i)}
-                </th>
-              ))}
+              <th
+                className="subsheet-corner"
+                onMouseDown={(e) => {
+                  if (e.button === 0) selectRange('A1', `${lastCol}${sheet.rows}`);
+                }}
+              />
+              {columnIndexes.map((i) => {
+                const inSelection = !!selection && i >= selection.minCol && i <= selection.maxCol;
+                return (
+                  <th
+                    key={i}
+                    className={`subsheet-col-header${inSelection ? ' in-selection' : ''}`}
+                    onMouseDown={(e) => {
+                      if (e.button === 0) selectRange(`${colLabel(i)}1`, `${colLabel(i)}${sheet.rows}`);
+                    }}
+                  >
+                    {colLabel(i)}
+                    <span
+                      className={`subsheet-col-resize${resizing?.col === colLabel(i) ? ' dragging' : ''}`}
+                      onMouseDown={(e) => startResize(e, i)}
+                      onDoubleClick={(e) => { e.stopPropagation(); autoFitColumn(i); }}
+                    />
+                  </th>
+                );
+              })}
             </tr>
           </thead>
           <tbody>
             {Array.from({ length: sheet.rows }, (_, rowIdx) => {
               const rowNum = rowIdx + 1;
               const rowBg = sheet.rowColors?.[rowIdx];
+              const rowInSelection = !!selection && rowNum >= selection.minRow && rowNum <= selection.maxRow;
               return (
                 <tr key={rowNum} style={rowBg ? { background: rowBg } : undefined}>
                   <td
-                    className="subsheet-row-header"
-                    style={rowBg ? { background: rowBg } : undefined}
+                    className={`subsheet-row-header${rowInSelection ? ' in-selection' : ''}`}
+                    style={rowBg && !rowInSelection ? { background: rowBg } : undefined}
+                    onMouseDown={(e) => {
+                      if (e.button === 0) selectRange(`A${rowNum}`, `${lastCol}${rowNum}`);
+                    }}
                     onContextMenu={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
                       setRowMenu({ row: rowIdx, ...toHostCoords(e.clientX, e.clientY) });
                     }}
                   >{rowNum}</td>
-                  {Array.from({ length: sheet.columns }, (_, colIdx) => {
+                  {columnIndexes.map((colIdx) => {
                     const cellRef = `${colLabel(colIdx)}${rowNum}`;
                     const cell = sheet.cells[cellRef];
                     const isActive = activeCell === cellRef;
-                    const isSelected = isCellSelected(cellRef);
+                    const isSelected = rowInSelection && colIdx >= selection!.minCol && colIdx <= selection!.maxCol;
                     const isEditing = isActive && editing;
                     const refColor = getRefColor(cellRef);
+                    // Typ je in de formulebalk, dan toont de cel de tekst mee.
+                    const pickingRef = editing && editValue.startsWith('=') && !isActive;
 
                     // Display: show computed value or raw value with formatting
                     const display = cellDisplayText(cell, currency);
@@ -575,23 +705,35 @@ export function SubSheetEditor({ sheetId }: { sheetId: string }) {
                     return (
                       <td
                         key={cellRef}
+                        data-ref={cellRef}
+                        data-col={colIdx}
                         className={`subsheet-cell${isActive ? ' active' : ''}${isSelected && !isActive ? ' selected' : ''}${cell?.value?.startsWith('=') ? ' formula' : ''}${refColor ? ' formula-ref' : ''}`}
                         style={cellStyle}
                         onMouseDown={(e) => {
-                          // In formula mode: prevent blur so click can insert cell ref
-                          if (editing && editValue.startsWith('=') && cellRef !== activeCell) {
+                          if (e.button === 2) {
+                            // Rechtsklik buiten de selectie: het menu gaat over de cel waar je op klikt.
+                            if (!editing && !isSelected) { setActiveCell(cellRef); setSelectionEnd(null); }
+                            return;
+                          }
+                          if (e.button !== 0) return;
+                          if (pickingRef) {
+                            // Formule: de cursor blijft in het invoerveld, de klik voegt de verwijzing in.
                             e.preventDefault();
+                            return;
                           }
-                          // Start drag selection
-                          if (e.button === 0 && !editing) {
-                            if (e.shiftKey) {
-                              setSelectionEnd(cellRef);
-                            } else {
-                              setActiveCell(cellRef);
-                              setSelectionEnd(null);
-                              setIsDragging(true);
-                            }
+                          if (editing) {
+                            if (isActive) return;
+                            // Klik op een andere cel: invoer vastleggen en daarheen gaan.
+                            commitEdit();
                           }
+                          if (e.shiftKey && activeCell) {
+                            setSelectionEnd(cellRef);
+                          } else {
+                            setActiveCell(cellRef);
+                            setSelectionEnd(null);
+                            setIsDragging(true);
+                          }
+                          focusGrid();
                         }}
                         onMouseEnter={() => {
                           if (isDragging) {
@@ -601,31 +743,29 @@ export function SubSheetEditor({ sheetId }: { sheetId: string }) {
                         onMouseUp={() => {
                           setIsDragging(false);
                         }}
-                        onClick={(e) => {
-                          // Only handle click for formula mode insertion; normal selection done in mouseDown
-                          if (editing && editValue.startsWith('=') && cellRef !== activeCell) {
-                            handleCellClick(cellRef, e.shiftKey);
-                          }
+                        onClick={() => {
+                          if (pickingRef) insertRefIntoFormula(cellRef);
                         }}
-                        onDoubleClick={() => handleCellDoubleClick(cellRef)}
+                        onDoubleClick={() => {
+                          if (editing) return;
+                          setActiveCell(cellRef);
+                          beginEdit(cellRef, cell?.value || '', 'cell');
+                        }}
                       >
-                        {isEditing ? (
+                        {isEditing && editSource === 'cell' ? (
                           <input
                             ref={inputRef}
                             className="subsheet-cell-input"
                             value={editValue}
-                            onChange={(e) => setEditValue(e.target.value)}
-                            onBlur={() => {
-                              // Delay commit to allow click handlers to fire first
-                              setTimeout(() => commitEdit(cellRef), 100);
-                            }}
+                            onChange={(e) => changeEdit(e.target.value)}
+                            onBlur={commitOnBlur}
                           />
                         ) : (
                           <span className="subsheet-cell-value" style={{
                             ...(cell?.bold ? { fontWeight: 700 } : {}),
                             ...(cell?.italic ? { fontStyle: 'italic' } : {}),
                             ...(cell?.fontSize ? { fontSize: cell.fontSize } : {}),
-                          }}>{display}</span>
+                          }}>{isEditing ? editValue : display}</span>
                         )}
                       </td>
                     );
@@ -645,14 +785,8 @@ export function SubSheetEditor({ sheetId }: { sheetId: string }) {
           <button onClick={() => { doCopy(); setCtxMenu(null); }}>{t('grid:subsheet.copy')}</button>
           <button onClick={() => { doPaste(); setCtxMenu(null); }}>{t('grid:subsheet.paste')}</button>
           <div className="subsheet-ctx-sep" />
-          <button onClick={() => {
-            for (const ref of getSelectedCellRefs()) toggleBold(sheetId, ref);
-            setCtxMenu(null);
-          }}>{t('grid:subsheet.bold')}</button>
-          <button onClick={() => {
-            for (const ref of getSelectedCellRefs()) setCell(sheetId, ref, '');
-            setCtxMenu(null);
-          }}>{t('grid:subsheet.clear')}</button>
+          <button onClick={() => { toggleFlag('bold'); setCtxMenu(null); }}>{t('grid:subsheet.bold')}</button>
+          <button onClick={() => { clearSelection(); setCtxMenu(null); }}>{t('grid:subsheet.clear')}</button>
           <div className="subsheet-ctx-sep" />
           <button onClick={() => {
             const refs = getSelectedCellRefs();

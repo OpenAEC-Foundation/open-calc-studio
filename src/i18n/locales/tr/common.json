@@ -1087,6 +1087,30 @@
         "rsuXml": "RSU, RSX/RAW XML okuyucusuyla okundu.",
         "rsuLegacy": "Bu, eski XML olmayan RSU biçimi gibi görünüyor (RAW 2005 veya öncesi); kayıt biçimi herkese açık olarak belirtilmemiştir.",
         "rsuExample": "Tam destek için verification-files içine örnek bir RSU sağlayın veya dosyayı önce RSX XML'e dönüştürün."
+      },
+      "plannerIfcImporter": {
+        "noteScheduled": "Planlanan: {{start}} ile {{finish}} arası. İş günü: {{days}}.",
+        "noteDuration": "İş günü: {{days}}.",
+        "milestoneOn": "Kilometre taşı: {{name}} ({{date}})",
+        "milestone": "Kilometre taşı: {{name}}",
+        "noteMaterial": "Miktar = {{units}} (günlük) × {{days}} (iş günü).",
+        "noteHours": "Saat = {{units}} (günlük) × {{days}} (iş günü) × {{hoursPerDay}} (günlük saat).",
+        "noTasks": "Bu iş programında görev bulunamadı.",
+        "summary": "İş programı okundu. Görevler: {{tasks}}. Bölümler: {{chapters}}, pozlar: {{posts}}, atanmış kaynaklar için satırlar: {{lines}}. İş miktarları ve malzeme fiyatları iş programında yer almaz; bunları kendiniz girin.",
+        "notCarriedOver": "Aktarılmayanlar: görevler arası ilişkiler, takvimler, kısıtlar, temel planlar ve ilerleme. Süre ve tarihler her satırın notunda yer alır.",
+        "linesWithoutRate": "İş programında ücreti olmayan satırlar: {{count}}. Bir fiyat girene kadar tutarları 0'dır.",
+        "materialWithRate": "İş programında ücreti olan malzeme satırları: {{count}}. Open Planner Studio bu ücreti saat başına hesaplar; bu yüzden buradaki birim fiyat, ücret × günlük saattir. Bu fiyatları kontrol edin.",
+        "hasProgress": "Bu iş programında ilerleme kaydı var. Buradaki saatler, kalan iş değil, görevin tamamı için planlanan saatlerdir.",
+        "assignmentsSkipped": "Atlanan atamalar: {{count}}. Bunlar bir özet görevde veya süresi olmayan bir görevde.",
+        "unreadableDurations": "Süresi okunamayan görevler: {{count}}. Bunların saati yok.",
+        "defaultHoursPerDay": "İş programı bir iş gününün kaç saat olduğunu belirtmiyor; günde {{hours}} saat varsayıldı.",
+        "defaultName": "İş programı",
+        "noPlanningOrEstimate": "Bu IFC dosyasında iş programı da keşif de yok. Bina modelini 3B görünümde açabilirsiniz."
+      },
+      "plannerCsvImporter": {
+        "summary": "İş programı CSV'den okundu. Görevler: {{tasks}}. Bölümler: {{chapters}}, pozlar: {{posts}}. Open Planner Studio'dan gelen bir CSV'de kaynak, saat veya ücret bulunmaz; bunları almak için iş programı dosyasının kendisini (.ifc) açın.",
+        "noTasks": "Bu CSV'de görev bulunamadı.",
+        "unreadableDurations": "Süresi okunamayan görevler: {{count}}."
       }
     },
     "extensions": {

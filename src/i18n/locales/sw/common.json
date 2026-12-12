@@ -1087,6 +1087,30 @@
         "rsuXml": "RSU ilisomwa kwa kisomaji cha RSX/RAW XML.",
         "rsuLegacy": "Hii inaonekana kuwa umbizo la zamani la RSU lisilo la XML (RAW 2005 au la awali); umbizo la rekodi zake halijabainishwa hadharani.",
         "rsuExample": "Toa sampuli ya RSU katika verification-files kwa utegemezo kamili, au badilisha faili kuwa RSX XML kwanza."
+      },
+      "plannerIfcImporter": {
+        "noteScheduled": "Imepangwa: {{start}} hadi {{finish}}. Siku za kazi: {{days}}.",
+        "noteDuration": "Siku za kazi: {{days}}.",
+        "milestoneOn": "Hatua muhimu: {{name}} ({{date}})",
+        "milestone": "Hatua muhimu: {{name}}",
+        "noteMaterial": "Kiasi = {{units}} (kwa siku) × {{days}} (siku za kazi).",
+        "noteHours": "Saa = {{units}} (kwa siku) × {{days}} (siku za kazi) × {{hoursPerDay}} (saa kwa siku).",
+        "noTasks": "Hakuna kazi zilizopatikana katika ratiba hii.",
+        "summary": "Ratiba imesomwa. Kazi: {{tasks}}. Sura: {{chapters}}, vipengele: {{posts}}, mistari ya rasilimali zilizopangiwa: {{lines}}. Kiasi cha kazi na bei za vifaa havimo kwenye ratiba; vijaze mwenyewe.",
+        "notCarriedOver": "Havikuhamishwa: uhusiano kati ya kazi, kalenda, vikwazo, ratiba za msingi na maendeleo. Muda na tarehe ziko kwenye kidokezo cha kila safu.",
+        "linesWithoutRate": "Mistari isiyo na kiwango cha malipo katika ratiba: {{count}}. Kiasi chake cha fedha ni 0 hadi uweke bei.",
+        "materialWithRate": "Mistari ya vifaa yenye kiwango cha malipo katika ratiba: {{count}}. Open Planner Studio huhesabu kiwango hicho kwa saa, kwa hiyo bei ya kipimo hapa ni kiwango × saa kwa siku. Kagua bei hizi.",
+        "hasProgress": "Ratiba hii ina maendeleo yaliyorekodiwa. Saa hapa ni saa zilizopangwa za kazi nzima, si kazi iliyobaki.",
+        "assignmentsSkipped": "Ugawaji ulioachwa: {{count}}. Uko kwenye kazi ya muhtasari au kwenye kazi isiyo na muda.",
+        "unreadableDurations": "Kazi zenye muda usioweza kusomwa: {{count}}. Hazina saa.",
+        "defaultHoursPerDay": "Ratiba haisemi siku ya kazi ina saa ngapi; inachukuliwa kuwa saa {{hours}} kwa siku.",
+        "defaultName": "Ratiba",
+        "noPlanningOrEstimate": "Faili hii ya IFC haina ratiba wala makadirio. Modeli ya jengo hufunguliwa katika mwonekano wa 3D."
+      },
+      "plannerCsvImporter": {
+        "summary": "Ratiba imesomwa kutoka CSV. Kazi: {{tasks}}. Sura: {{chapters}}, vipengele: {{posts}}. CSV kutoka Open Planner Studio haina rasilimali, saa wala viwango vya malipo; fungua faili ya ratiba yenyewe (.ifc) ili kuvipata.",
+        "noTasks": "Hakuna kazi zilizopatikana katika CSV hii.",
+        "unreadableDurations": "Kazi zenye muda usioweza kusomwa: {{count}}."
       }
     },
     "extensions": {

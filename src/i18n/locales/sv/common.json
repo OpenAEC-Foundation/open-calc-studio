@@ -1087,6 +1087,30 @@
         "rsuXml": "RSU lästes med RSX/RAW XML-läsaren.",
         "rsuLegacy": "Det här verkar vara det äldre RSU-formatet utan XML (RAW 2005 eller tidigare); dess postformat är inte offentligt specificerat.",
         "rsuExample": "Lägg en exempel-RSU i verification-files för exakt stöd, eller konvertera filen till RSX XML först."
+      },
+      "plannerIfcImporter": {
+        "noteScheduled": "Planerat: {{start}} till {{finish}}. Arbetsdagar: {{days}}.",
+        "noteDuration": "Arbetsdagar: {{days}}.",
+        "milestoneOn": "Milstolpe: {{name}} ({{date}})",
+        "milestone": "Milstolpe: {{name}}",
+        "noteMaterial": "Mängd = {{units}} (per dag) × {{days}} (arbetsdagar).",
+        "noteHours": "Timmar = {{units}} (per dag) × {{days}} (arbetsdagar) × {{hoursPerDay}} (timmar per dag).",
+        "noTasks": "Inga aktiviteter hittades i den här tidplanen.",
+        "summary": "Tidplanen är inläst. Aktiviteter: {{tasks}}. Kapitel: {{chapters}}, poster: {{posts}}, rader för tilldelade resurser: {{lines}}. Mängder för arbetet och materialpriser finns inte i en tidplan; dem fyller du i själv.",
+        "notCarriedOver": "Inte överfört: kopplingar mellan aktiviteter, kalendrar, begränsningar, baslinjer och framsteg. Varaktighet och datum står i anteckningen på varje rad.",
+        "linesWithoutRate": "Rader utan timpris i tidplanen: {{count}}. Deras belopp är 0 tills du anger ett pris.",
+        "materialWithRate": "Materialrader med timpris i tidplanen: {{count}}. Open Planner Studio räknar det priset per timme, så priset per enhet här är timpriset × timmarna per dag. Kontrollera de här priserna.",
+        "hasProgress": "Den här tidplanen har registrerade framsteg. Timmarna här är de planerade timmarna för hela aktiviteten, inte det återstående arbetet.",
+        "assignmentsSkipped": "Överhoppade tilldelningar: {{count}}. De ligger på en sammanfattande aktivitet eller på en aktivitet utan varaktighet.",
+        "unreadableDurations": "Aktiviteter med en varaktighet som inte kunde läsas: {{count}}. De har inga timmar.",
+        "defaultHoursPerDay": "Tidplanen anger inte hur många timmar en arbetsdag har; {{hours}} timmar per dag antas.",
+        "defaultName": "Tidplan",
+        "noPlanningOrEstimate": "Den här IFC-filen innehåller ingen tidplan och ingen kalkyl. En byggnadsmodell öppnar du i 3D-vyn."
+      },
+      "plannerCsvImporter": {
+        "summary": "Tidplanen är inläst från CSV. Aktiviteter: {{tasks}}. Kapitel: {{chapters}}, poster: {{posts}}. En CSV från Open Planner Studio har inga resurser, timmar eller timpriser; öppna själva tidplanefilen (.ifc) för att få med dem.",
+        "noTasks": "Inga aktiviteter hittades i den här CSV-filen.",
+        "unreadableDurations": "Aktiviteter med en varaktighet som inte kunde läsas: {{count}}."
       }
     },
     "extensions": {

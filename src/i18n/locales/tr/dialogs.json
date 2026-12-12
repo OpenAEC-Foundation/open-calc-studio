@@ -111,6 +111,7 @@
       "noPrices": "Bu dosya fiyat içermiyor — yalnızca metinler ve miktarlar (ör. bir Ausschreibungs-LV). Bu nedenle toplam 0,00 olarak kalır.",
       "luecken_one": "{{count}} pozisyon doldurulacak boşluklar içeriyor (Ausschreiber-/Bieterlücken); notlarda ____ olarak görünür.",
       "luecken_other": "{{count}} pozisyon doldurulacak boşluklar içeriyor (Ausschreiber-/Bieterlücken); notlarda ____ olarak görünür."
-    }
+    },
+    "plannerTitle": "Open Planner Studio’dan içe aktarıldı"
   }
 }

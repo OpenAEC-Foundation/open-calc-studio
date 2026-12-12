@@ -1087,6 +1087,30 @@
         "rsuXml": "RSU dibaca dengan pembaca XML RSX/RAW.",
         "rsuLegacy": "Ini tampaknya format RSU lama non-XML (RAW 2005 atau sebelumnya); format rekamannya tidak dispesifikasikan secara publik.",
         "rsuExample": "Sediakan contoh RSU di verification-files untuk dukungan yang tepat, atau konversi berkasnya ke RSX XML terlebih dahulu."
+      },
+      "plannerIfcImporter": {
+        "noteScheduled": "Direncanakan: {{start}} s.d. {{finish}}. Hari kerja: {{days}}.",
+        "noteDuration": "Hari kerja: {{days}}.",
+        "milestoneOn": "Tonggak: {{name}} ({{date}})",
+        "milestone": "Tonggak: {{name}}",
+        "noteMaterial": "Volume = {{units}} (per hari) × {{days}} (hari kerja).",
+        "noteHours": "Jam = {{units}} (per hari) × {{days}} (hari kerja) × {{hoursPerDay}} (jam per hari).",
+        "noTasks": "Tidak ditemukan tugas dalam jadwal ini.",
+        "summary": "Jadwal sudah dibaca. Tugas: {{tasks}}. Bab: {{chapters}}, pos: {{posts}}, baris untuk sumber daya yang ditugaskan: {{lines}}. Volume pekerjaan dan harga bahan tidak ada dalam jadwal; silakan isi sendiri.",
+        "notCarriedOver": "Tidak dibawa: hubungan antartugas, kalender, batasan, baseline, dan progres. Durasi dan tanggal ada di catatan setiap baris.",
+        "linesWithoutRate": "Baris tanpa tarif di jadwal: {{count}}. Jumlahnya 0 sampai Anda memasukkan harga.",
+        "materialWithRate": "Baris bahan dengan tarif di jadwal: {{count}}. Aplikasi perencana menghitung tarif itu per jam, jadi harga satuan di sini adalah tarif × jam per hari. Periksa harga-harga ini.",
+        "hasProgress": "Jadwal ini memiliki progres. Jam di sini adalah jam rencana untuk seluruh tugas, bukan sisa pekerjaan.",
+        "assignmentsSkipped": "Penugasan yang dilewati: {{count}}. Penugasan ini ada pada tugas ringkasan atau tugas tanpa durasi.",
+        "unreadableDurations": "Tugas dengan durasi yang tidak dapat dibaca: {{count}}. Tugas ini tidak memiliki jam.",
+        "defaultHoursPerDay": "Jadwal tidak menyebutkan berapa jam dalam satu hari kerja; diasumsikan {{hours}} jam per hari.",
+        "defaultName": "Jadwal",
+        "noPlanningOrEstimate": "Berkas IFC ini tidak berisi jadwal maupun anggaran. Model bangunan dibuka di tampilan 3D."
+      },
+      "plannerCsvImporter": {
+        "summary": "Jadwal dibaca dari CSV. Tugas: {{tasks}}. Bab: {{chapters}}, pos: {{posts}}. CSV dari aplikasi perencana tidak memuat sumber daya, jam, atau tarif; buka berkas jadwalnya sendiri (.ifc) untuk mendapatkannya.",
+        "noTasks": "Tidak ditemukan tugas dalam CSV ini.",
+        "unreadableDurations": "Tugas dengan durasi yang tidak dapat dibaca: {{count}}."
       }
     },
     "extensions": {

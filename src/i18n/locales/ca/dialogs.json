@@ -111,6 +111,7 @@
       "noPrices": "Aquest fitxer no conté preus, només textos i amidaments (p. ex. un Ausschreibungs-LV). El total es manté en 0,00.",
       "luecken_one": "{{count}} posició conté buits per omplir (Ausschreiber-/Bieterlücken); apareixen com a ____ a les notes.",
       "luecken_other": "{{count}} posicions contenen buits per omplir (Ausschreiber-/Bieterlücken); apareixen com a ____ a les notes."
-    }
+    },
+    "plannerTitle": "Llegit d’Open Planner Studio"
   }
 }

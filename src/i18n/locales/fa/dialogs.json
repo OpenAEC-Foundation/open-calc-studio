@@ -111,6 +111,7 @@
       "noPrices": "این فایل قیمتی ندارد — فقط متن و مقدار (مثلاً یک Ausschreibungs-LV). بنابراین جمع کل ۰٫۰۰ می‌ماند.",
       "luecken_one": "{{count}} آیتم دارای جاهای خالی برای تکمیل است (Ausschreiber-/Bieterlücken)؛ در یادداشت‌ها به صورت ____ نمایش داده می‌شوند.",
       "luecken_other": "{{count}} آیتم دارای جاهای خالی برای تکمیل هستند (Ausschreiber-/Bieterlücken)؛ در یادداشت‌ها به صورت ____ نمایش داده می‌شوند."
-    }
+    },
+    "plannerTitle": "وارد شده از Open Planner Studio"
   }
 }

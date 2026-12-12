@@ -1,4 +1,4 @@
-name: Auto-assign issues to product owner
+name: Auto-assign new issues
 
 on:
   issues:
@@ -11,4 +11,4 @@ jobs:
   assign:
     uses: OpenAEC-Foundation/conventions/.github/workflows/auto-assign-issues.yml@main
     with:
-      assignees: '["DutchSailor"]'
+      assignees: '["b-force-dev"]'

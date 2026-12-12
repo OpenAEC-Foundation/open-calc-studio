@@ -111,6 +111,7 @@
       "noPrices": "Ce fichier ne contient aucun prix — uniquement des textes et des quantités (p. ex. un Ausschreibungs-LV). Le total reste donc 0,00.",
       "luecken_one": "{{count}} position contient des champs à compléter (Ausschreiber-/Bieterlücken) ; ils apparaissent comme ____ dans les notes.",
       "luecken_other": "{{count}} positions contiennent des champs à compléter (Ausschreiber-/Bieterlücken) ; ils apparaissent comme ____ dans les notes."
-    }
+    },
+    "plannerTitle": "Importé depuis Open Planner Studio"
   }
 }
