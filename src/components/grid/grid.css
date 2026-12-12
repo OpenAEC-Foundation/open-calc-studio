@@ -192,7 +192,7 @@ html.cursor-col-resizing * { cursor: col-resize !important; }
   flex: 1;
   height: 100%;
   overflow: auto;
-  padding: 16px;
+  padding: 12px 16px;
   background: var(--theme-bg);
   container-type: inline-size;
 }
@@ -201,7 +201,7 @@ html.cursor-col-resizing * { cursor: col-resize !important; }
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   font-size: var(--oa-size-body);
   color: var(--oa-text);
 }
@@ -214,7 +214,7 @@ html.cursor-col-resizing * { cursor: col-resize !important; }
 .hm-figure {
   display: grid;
   gap: 2px;
-  padding: 10px 16px;
+  padding: 6px 16px;
   min-width: 0;
   box-shadow: -1px 0 0 var(--oa-border);
 }
@@ -230,7 +230,7 @@ html.cursor-col-resizing * { cursor: col-resize !important; }
 .hm-columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-  gap: 12px;
+  gap: 10px;
   align-items: stretch;
 }
 .hm-column { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -239,7 +239,7 @@ html.cursor-col-resizing * { cursor: col-resize !important; }
 .hm-panel-title { flex: 1; margin: 0; font: var(--oa-weight-semibold) 13px / 1.3 var(--oa-font-body); color: var(--oa-text); }
 .hm-figure-label { font-size: 12px; color: var(--oa-text-secondary); }
 .hm-panel-fill { flex: 1; }
-.hm-panel-body { padding: 0 8px 8px; overflow-x: auto; }
+.hm-panel-body { padding: 0 8px 4px; overflow-x: auto; }
 @container (max-width: 860px) {
   .hm-columns { grid-template-columns: minmax(0, 1fr); }
 }
@@ -257,7 +257,7 @@ html.cursor-col-resizing * { cursor: col-resize !important; }
 .hm-col-amount { width: 112px; }
 .hm-col-pct { width: 88px; }
 .hm-input-pct { max-width: 64px; }
-.hm-col-base { width: 112px; }
+.hm-col-base { width: 96px; }
 /* Names wrap to a second line; a longer one ends in "…" there (full text on hover). */
 .hm-table td:first-child { line-height: 16px; padding-top: 4px; padding-bottom: 4px; }
 .hm-name {
@@ -279,7 +279,7 @@ html.cursor-col-resizing * { cursor: col-resize !important; }
   border-bottom: 3px double var(--oa-border-strong);
 }
 .hm-table tbody tr.hm-sub:hover, .hm-table tbody tr.hm-final:hover, .hm-table tbody tr.hm-lead:hover { background: none; }
-.hm-table tr.hm-gap td { height: 10px; padding: 0; border-bottom: 0; }
+.hm-table tr.hm-gap td { height: 6px; padding: 0; border-bottom: 0; }
 .hm-table tbody tr.hm-gap:hover { background: none; }
 .hm-table tr:has(+ tr.hm-gap) td { border-bottom: 0; }
 .hm-muted, .hm-muted td { color: var(--oa-text-secondary); }
