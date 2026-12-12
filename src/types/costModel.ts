@@ -705,6 +705,23 @@ export interface ContractInfo {
   retentionPercent: number;
   /** Advance payment excl. VAT, recovered over the payment certificates; 0 = none. */
   advancePayment: number;
+  /** Who signs the payment certificate for the contractor. */
+  signContractor?: string;
+  /** Who signs the payment certificate for the client. */
+  signClient?: string;
+  /** The town the payment certificate is signed in, printed before the date. */
+  signPlace?: string;
+  /** Print place, date and two boxes to sign on the payment certificate. */
+  signBoxes?: boolean;
+}
+
+/** A step of a milestone payment schedule: a share of the contract sum that falls due once it is reached. */
+export interface PaymentMilestone {
+  id: string;
+  /** E.g. "ruwbouw gereed". */
+  description: string;
+  /** Share of the contract sum, in percent (0–100). */
+  percent: number;
 }
 
 /**
@@ -715,6 +732,11 @@ export interface ContractInfo {
 export interface ExecutionData {
   /** In order: the first is term 1. */
   terms: ExecutionTerm[];
+  /**
+   * Milestone payment schedule (issue #142). With milestones a term is settled
+   * by the ones reached in it; without, by the measured stand of the work.
+   */
+  milestones?: PaymentMilestone[];
 }
 
 export interface ExecutionTerm {
@@ -737,6 +759,8 @@ export interface ExecutionTerm {
    * corrects an earlier term.
    */
   quantities: Record<string, number>;
+  /** The milestones reached in this term, by id (see `ExecutionData.milestones`); a milestone is in one term at most. */
+  milestones?: string[];
   /**
    * Set while the term is locked (issue #142): what the estimate said at that
    * moment. A locked term keeps its figures when the estimate changes later,
@@ -757,6 +781,8 @@ export interface PaymentTerms {
   vatShare: number;
   /** The VAT rate in percent, when the estimate has one rate; unset with two rates or none. */
   vatPercent?: number;
+  /** The milestone payment schedule a locked term keeps; an open term reads `ExecutionData.milestones`. */
+  milestones?: PaymentMilestone[];
 }
 
 /** The estimate as it stood when a term was locked: what its statement is drawn from. */

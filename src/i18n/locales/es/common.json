@@ -438,7 +438,12 @@
     "contractSum": "Importe del contrato sin IVA ({{symbol}})",
     "contractSumHelp": "Déjelo vacío para seguir el total del presupuesto: {{amount}}",
     "retention": "Retención por certificación (%)",
-    "advance": "Anticipo sin IVA ({{symbol}})"
+    "advance": "Anticipo sin IVA ({{symbol}})",
+    "signing": "Firma de la certificación de obra",
+    "signContractor": "En nombre del contratista",
+    "signClient": "En nombre del cliente",
+    "signPlace": "Lugar",
+    "signBoxes": "Imprimir recuadros de firma"
   },
   "execution": {
     "intro": "Registre por certificación hasta dónde ha llegado la obra.",
@@ -485,7 +490,17 @@
     "lockEarlierConfirm": "Las certificaciones anteriores que siguen abiertas también se bloquean. ¿Continuar?",
     "unlockLaterFirst": "Desbloquee primero las certificaciones posteriores.",
     "lockedTab": "bloqueada",
-    "noPosts": "Este presupuesto aún no tiene partidas."
+    "noPosts": "Este presupuesto aún no tiene partidas.",
+    "milestones": "Hitos",
+    "milestone": "Hito",
+    "milestoneAdd": "Añadir hito",
+    "milestoneRemove": "Eliminar hito",
+    "milestoneReachedIn": "Alcanzado en",
+    "milestoneNotYet": "aún no",
+    "milestonesIntro": "Con un plan de pagos por hitos, el cliente paga una parte fija del importe del contrato cuando se alcanza un hito. Sin hitos, la certificación de obra sigue el estado de la obra.",
+    "milestonesBasis": "La certificación de obra se calcula con estos hitos.",
+    "milestonesNotWhole": "Los hitos suman {{percent}} %, no 100 %.",
+    "milestonesReached": "{{percent}} % alcanzado"
   },
   "reportLogo": {
     "title": "Logotipo del informe",

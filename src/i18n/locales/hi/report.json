@@ -85,7 +85,13 @@
     "vat": "जीएसटी",
     "payableIncl": "देय राशि (जीएसटी सहित)",
     "provisional": "अनंतिम: यह किस्त अभी लॉक नहीं की गई है।",
-    "lockedOn": "{{date}} को लॉक की गई।"
+    "lockedOn": "{{date}} को लॉक की गई।",
+    "milestonesToDate": "इस किस्त तक प्राप्त माइलस्टोन",
+    "milestonesThisTerm": "इस किस्त में प्राप्त: {{list}}",
+    "noMilestone": "इस किस्त में कोई माइलस्टोन प्राप्त नहीं हुआ।",
+    "contractNumber": "अनुबंध {{number}}",
+    "signContractor": "ठेकेदार",
+    "signClient": "ग्राहक"
   },
   "measurements": {
     "count": "संख्या",

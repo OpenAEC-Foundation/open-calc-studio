@@ -85,7 +85,13 @@
     "vat": "НДС",
     "payableIncl": "К оплате с НДС",
     "provisional": "Предварительно: этот акт ещё не заблокирован.",
-    "lockedOn": "Заблокировано {{date}}."
+    "lockedOn": "Заблокировано {{date}}.",
+    "milestonesToDate": "Достигнутые вехи по этот акт включительно",
+    "milestonesThisTerm": "Достигнуто в этом акте: {{list}}",
+    "noMilestone": "В этом акте не достигнуто ни одной вехи.",
+    "contractNumber": "Договор {{number}}",
+    "signContractor": "Подрядчик",
+    "signClient": "Заказчик"
   },
   "measurements": {
     "count": "Кол.",

@@ -102,6 +102,20 @@ export const ContractSettings: React.FC = () => {
           {t('contract.contractSumHelp', { amount: `${symbol} ${formatCurrency(estimateExcl, currency)}` })}
         </div>
       </div>
+      {/* Who signs the payment certificate, and whether it gets boxes to sign. */}
+      <h4 className="contract-settings__sub">{t('contract.signing')}</h4>
+      <div className="contract-settings__grid">
+        {field('contract-sign-contractor', t('contract.signContractor'),
+          <input id="contract-sign-contractor" className="prop-input" value={contract.signContractor ?? ''} onChange={(e) => update({ signContractor: e.target.value })} />)}
+        {field('contract-sign-client', t('contract.signClient'),
+          <input id="contract-sign-client" className="prop-input" value={contract.signClient ?? ''} onChange={(e) => update({ signClient: e.target.value })} />)}
+        {field('contract-sign-place', t('contract.signPlace'),
+          <input id="contract-sign-place" className="prop-input" value={contract.signPlace ?? ''} onChange={(e) => update({ signPlace: e.target.value })} />)}
+        <label className="contract-settings__check">
+          <input type="checkbox" checked={!!contract.signBoxes} onChange={(e) => update({ signBoxes: e.target.checked })} />
+          {t('contract.signBoxes')}
+        </label>
+      </div>
     </ProjectDataCard>
   );
 };

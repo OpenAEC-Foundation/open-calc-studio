@@ -438,7 +438,12 @@
     "contractSum": "Entreprisesum ekskl. moms ({{symbol}})",
     "contractSumHelp": "Lad feltet stå tomt for at følge overslagets total: {{amount}}",
     "retention": "Tilbageholdelse pr. acontoopgørelse (%)",
-    "advance": "Forskud ekskl. moms ({{symbol}})"
+    "advance": "Forskud ekskl. moms ({{symbol}})",
+    "signing": "Underskrift af acontoopgørelsen",
+    "signContractor": "På vegne af entreprenøren",
+    "signClient": "På vegne af bygherren",
+    "signPlace": "Sted",
+    "signBoxes": "Udskriv underskriftsfelter"
   },
   "execution": {
     "intro": "Registrér pr. rate, hvor langt arbejdet er.",
@@ -485,7 +490,17 @@
     "lockEarlierConfirm": "Tidligere rater, der stadig er åbne, bliver også låst. Fortsæt?",
     "unlockLaterFirst": "Lås først de senere rater op.",
     "lockedTab": "låst",
-    "noPosts": "Dette overslag har endnu ingen poster."
+    "noPosts": "Dette overslag har endnu ingen poster.",
+    "milestones": "Milepæle",
+    "milestone": "Milepæl",
+    "milestoneAdd": "Tilføj milepæl",
+    "milestoneRemove": "Slet milepæl",
+    "milestoneReachedIn": "Nået i",
+    "milestoneNotYet": "endnu ikke",
+    "milestonesIntro": "Med en betalingsplan efter milepæle betaler bygherren en fast andel af entreprisesummen, når en milepæl er nået. Uden milepæle følger acontoopgørelsen arbejdets stade.",
+    "milestonesBasis": "Acontoopgørelsen regner med disse milepæle.",
+    "milestonesNotWhole": "Milepælene giver tilsammen {{percent}} %, ikke 100 %.",
+    "milestonesReached": "{{percent}} % nået"
   },
   "reportLogo": {
     "title": "Rapportlogo",

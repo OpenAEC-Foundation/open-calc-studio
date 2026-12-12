@@ -85,7 +85,13 @@
     "vat": "IVA",
     "payableIncl": "A pagar amb IVA",
     "provisional": "Provisional: aquesta certificació encara no està bloquejada.",
-    "lockedOn": "Bloquejada el {{date}}."
+    "lockedOn": "Bloquejada el {{date}}.",
+    "milestonesToDate": "Fites assolides fins a aquesta certificació inclosa",
+    "milestonesThisTerm": "Assolides en aquesta certificació: {{list}}",
+    "noMilestone": "En aquesta certificació no s'ha assolit cap fita.",
+    "contractNumber": "Contracte {{number}}",
+    "signContractor": "Contractista",
+    "signClient": "Client"
   },
   "measurements": {
     "count": "Uts.",

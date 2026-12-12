@@ -85,7 +85,13 @@
     "vat": "Moms",
     "payableIncl": "Att betala inkl. moms",
     "provisional": "Preliminärt: denna delbetalning är inte låst än.",
-    "lockedOn": "Låst {{date}}."
+    "lockedOn": "Låst {{date}}.",
+    "milestonesToDate": "Uppnådda milstolpar till och med denna delbetalning",
+    "milestonesThisTerm": "Uppnått i denna delbetalning: {{list}}",
+    "noMilestone": "Ingen milstolpe uppnåddes i denna delbetalning.",
+    "contractNumber": "Kontrakt {{number}}",
+    "signContractor": "Entreprenör",
+    "signClient": "Beställare"
   },
   "measurements": {
     "count": "Antal",

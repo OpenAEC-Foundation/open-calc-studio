@@ -85,7 +85,13 @@
     "vat": "Mva.",
     "payableIncl": "Å betale inkl. mva.",
     "provisional": "Foreløpig: dette avdraget er ikke låst ennå.",
-    "lockedOn": "Låst {{date}}."
+    "lockedOn": "Låst {{date}}.",
+    "milestonesToDate": "Nådde milepæler til og med dette avdraget",
+    "milestonesThisTerm": "Nådd i dette avdraget: {{list}}",
+    "noMilestone": "Ingen milepæl er nådd i dette avdraget.",
+    "contractNumber": "Kontrakt {{number}}",
+    "signContractor": "Entreprenør",
+    "signClient": "Byggherre"
   },
   "measurements": {
     "count": "Antall",

@@ -241,7 +241,7 @@ describe('locking a term in the execution view (issue #142)', () => {
   const execution = () => readExecution(s().schedule.execution);
   const button = (text: string) => [...node.querySelectorAll('button')].find(b => b.textContent === text)!;
   const fields = () => [...node.querySelectorAll<HTMLInputElement>('input[data-column]')];
-  const tabs = () => [...node.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  const tabs = () => [...node.querySelectorAll<HTMLButtonElement>('[role="tab"]:not([data-tab="milestones"])')];
   const chosenTab = () => node.querySelector<HTMLButtonElement>('[role="tab"][aria-selected="true"]')!;
   const details = () => node.querySelector('.exec-popover');
   const plain = (text: string | null | undefined) => (text ?? '').replace(/\s/g, ' ');

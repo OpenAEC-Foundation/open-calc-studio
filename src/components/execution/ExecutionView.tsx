@@ -9,13 +9,14 @@ import { effectiveContractSum } from '@/services/contract/contractInfo';
 import { paymentTermsOf } from '@/services/execution/paymentTerms';
 import {
   addTerm, buildExecutionStatement, buildTermsOverview, canUnlock, contractFactor, filterCounts, isFrozen, lockTerm, nextPeriod, openBefore, parsePercent, periodOverlapsEarlier,
-  periodReversed, postsUnder, previousShareOf, progressOf, readExecution, removeTerm, setTermQuantities, shareEntries, termContractSum, termNumbers, unlockTerm,
+  periodReversed, postsUnder, previousShareOf, progressOf, reachMilestone, readExecution, removeTerm, setMilestones, setTermQuantities, shareEntries, termContractSum, termNumbers, unlockTerm,
   updateTerm, visibleRows,
   type ExecutionAmounts, type ExecutionChapterRow, type ExecutionPostRow, type ExecutionStatement, type PostFilter, type TermsOverview,
 } from '@/services/execution/executionStatement';
 import { localIsoDate, parseLocalIsoDate } from '@/utils/localDate';
 import type { ExecutionData, ExecutionTerm } from '@/types/costModel';
 import { uiText } from '@/i18n/uiText';
+import { MilestonesTable } from './MilestonesTable';
 import './execution.css';
 
 /**
@@ -31,7 +32,7 @@ import './execution.css';
 function commitExecution(next: ExecutionData) {
   const state = useAppStore.getState();
   state.pushHistory(state.items, uiText('shell.execution', 'Execution'), undefined, { execution: state.schedule.execution ?? null });
-  state.setSchedule({ execution: next.terms.length > 0 ? next : undefined });
+  state.setSchedule({ execution: next.terms.length > 0 || next.milestones?.length ? next : undefined });
   state.updateDocument(state.activeDocumentId, { isModified: true });
 }
 
@@ -401,8 +402,8 @@ export const ExecutionView: React.FC = () => {
   // The first term has nothing before it, so its table leaves that column out.
   const showPrevious = !!term && execution.terms.indexOf(term) > 0;
 
-  /** One term to fill in, or all terms next to each other to read. */
-  const [mode, setMode] = useState<'entry' | 'terms'>('entry');
+  /** One term to fill in, all terms next to each other to read, or the milestone payment schedule. */
+  const [mode, setMode] = useState<'entry' | 'terms' | 'milestones'>('entry');
   // Name and period of a term are set once; they sit in a small panel under the tab of the term.
   const [editing, setEditing] = useState(false);
   const viewRef = useRef<HTMLDivElement>(null);
@@ -628,10 +629,13 @@ export const ExecutionView: React.FC = () => {
           <button type="button" role="tab" className="exec-tab" aria-selected={mode === 'terms'} tabIndex={mode === 'terms' ? 0 : -1} onClick={() => pick(ALL_TERMS)}>
             <span className="exec-tab-name">{t('execution.viewAllTerms')}</span>
           </button>
+          <button type="button" role="tab" className="exec-tab" data-tab="milestones" aria-selected={mode === 'milestones'} tabIndex={mode === 'milestones' ? 0 : -1} onClick={() => { setMode('milestones'); setEditing(false); }}>
+            <span className="exec-tab-name">{t('execution.milestones')}</span>
+          </button>
           {execution.terms.map((candidate, index) => {
             const label = [termLabel(candidate, numbers[index]), candidate.locked && t('execution.lockedTab')].filter(Boolean).join(' · ');
             const name = <span className="exec-tab-name">{candidate.locked && <Padlock />}{t('execution.term', { number: numbers[index] })}</span>;
-            if (mode === 'terms' || candidate.id !== term.id) {
+            if (mode !== 'entry' || candidate.id !== term.id) {
               const month = monthText(candidate);
               return (
                 <button key={candidate.id} type="button" role="tab" className="exec-tab" aria-selected={false} aria-label={label} title={label} tabIndex={-1} onClick={() => pick(candidate.id)}>
@@ -702,7 +706,11 @@ export const ExecutionView: React.FC = () => {
         </div>
       )}
 
-      {!posts ? <p className="oa-empty exec-empty">{t('execution.noPosts')}</p> : mode === 'terms' && overview ? (
+      {mode === 'milestones' ? (
+        <MilestonesTable execution={execution} numbers={numbers} contractSum={todaySum} money={moneyKeepZero} termTitle={termLabel}
+          onMilestones={(milestones) => commitExecution(setMilestones(storedExecution(), milestones))}
+          onReach={(milestoneId, reachedIn) => commitExecution(reachMilestone(storedExecution(), milestoneId, reachedIn))} />
+      ) : !posts ? <p className="oa-empty exec-empty">{t('execution.noPosts')}</p> : mode === 'terms' && overview ? (
         <TermsTable overview={overview} terms={execution.terms} numbers={numbers} collapsed={collapsed} contractSum={contractSum}
           money={money} moneyKeepZero={moneyKeepZero} termTitle={termLabel} collapseAll={collapseButton} onToggle={onToggle} onPick={pick} />
       ) : (

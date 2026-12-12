@@ -85,7 +85,13 @@
     "vat": "ПДВ",
     "payableIncl": "До сплати з ПДВ",
     "provisional": "Попередньо: цей акт ще не заблоковано.",
-    "lockedOn": "Заблоковано {{date}}."
+    "lockedOn": "Заблоковано {{date}}.",
+    "milestonesToDate": "Досягнуті віхи по цей акт включно",
+    "milestonesThisTerm": "Досягнуто в цьому акті: {{list}}",
+    "noMilestone": "У цьому акті не досягнуто жодної віхи.",
+    "contractNumber": "Договір {{number}}",
+    "signContractor": "Підрядник",
+    "signClient": "Замовник"
   },
   "measurements": {
     "count": "К-сть",

@@ -85,7 +85,13 @@
     "vat": "Moms",
     "payableIncl": "Til betaling inkl. moms",
     "provisional": "Foreløbig: denne rate er endnu ikke låst.",
-    "lockedOn": "Låst den {{date}}."
+    "lockedOn": "Låst den {{date}}.",
+    "milestonesToDate": "Nåede milepæle til og med denne rate",
+    "milestonesThisTerm": "Nået i denne rate: {{list}}",
+    "noMilestone": "Der er ikke nået nogen milepæl i denne rate.",
+    "contractNumber": "Kontrakt {{number}}",
+    "signContractor": "Entreprenør",
+    "signClient": "Bygherre"
   },
   "measurements": {
     "count": "Antal",

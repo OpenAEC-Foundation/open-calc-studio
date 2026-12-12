@@ -438,7 +438,12 @@
     "contractSum": "合同金额（不含增值税，{{symbol}}）",
     "contractSumHelp": "留空则使用估算总额：{{amount}}",
     "retention": "每期保留金（%）",
-    "advance": "预付款（不含增值税，{{symbol}}）"
+    "advance": "预付款（不含增值税，{{symbol}}）",
+    "signing": "进度款支付证书签署",
+    "signContractor": "承包商代表",
+    "signClient": "业主代表",
+    "signPlace": "地点",
+    "signBoxes": "打印签字栏"
   },
   "execution": {
     "intro": "按期记录工程进展到哪里。",
@@ -485,7 +490,17 @@
     "lockEarlierConfirm": "仍未锁定的以前各期也会一并锁定。是否继续？",
     "unlockLaterFirst": "请先解锁以后各期。",
     "lockedTab": "已锁定",
-    "noPosts": "此估算还没有项目。"
+    "noPosts": "此估算还没有项目。",
+    "milestones": "里程碑",
+    "milestone": "里程碑",
+    "milestoneAdd": "添加里程碑",
+    "milestoneRemove": "删除里程碑",
+    "milestoneReachedIn": "达成期次",
+    "milestoneNotYet": "尚未达成",
+    "milestonesIntro": "采用里程碑付款计划时，每达成一个里程碑，业主即支付合同金额的固定比例。没有里程碑时，进度款支付证书按工程进展计算。",
+    "milestonesBasis": "进度款支付证书按这些里程碑计算。",
+    "milestonesNotWhole": "里程碑合计为 {{percent}}%，不是 100%。",
+    "milestonesReached": "已达成 {{percent}}%"
   },
   "reportLogo": {
     "title": "报表标识",

@@ -438,7 +438,12 @@
     "contractSum": "Kontraktssum ekskl. mva. ({{symbol}})",
     "contractSumHelp": "La feltet stå tomt for å følge kalkylens totalsum: {{amount}}",
     "retention": "Tilbakeholdt beløp per avdrag (%)",
-    "advance": "Forskudd ekskl. mva. ({{symbol}})"
+    "advance": "Forskudd ekskl. mva. ({{symbol}})",
+    "signing": "Signering av avdragsoppgjøret",
+    "signContractor": "På vegne av entreprenøren",
+    "signClient": "På vegne av byggherren",
+    "signPlace": "Sted",
+    "signBoxes": "Skriv ut signaturfelt"
   },
   "execution": {
     "intro": "Registrer per avdrag hvor langt arbeidet er kommet.",
@@ -485,7 +490,17 @@
     "lockEarlierConfirm": "Tidligere avdrag som fortsatt er åpne, blir også låst. Fortsette?",
     "unlockLaterFirst": "Lås opp de senere avdragene først.",
     "lockedTab": "låst",
-    "noPosts": "Denne kalkylen har ingen poster ennå."
+    "noPosts": "Denne kalkylen har ingen poster ennå.",
+    "milestones": "Milepæler",
+    "milestone": "Milepæl",
+    "milestoneAdd": "Legg til milepæl",
+    "milestoneRemove": "Slett milepæl",
+    "milestoneReachedIn": "Nådd i",
+    "milestoneNotYet": "ikke ennå",
+    "milestonesIntro": "Med en betalingsplan etter milepæler betaler byggherren en fast andel av kontraktssummen når en milepæl er nådd. Uten milepæler følger avdragsoppgjøret fremdriften i arbeidet.",
+    "milestonesBasis": "Avdragsoppgjøret regner med disse milepælene.",
+    "milestonesNotWhole": "Milepælene utgjør til sammen {{percent}} %, ikke 100 %.",
+    "milestonesReached": "{{percent}} % nådd"
   },
   "reportLogo": {
     "title": "Rapportlogo",

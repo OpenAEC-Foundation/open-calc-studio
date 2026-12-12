@@ -85,7 +85,13 @@
     "vat": "DPH",
     "payableIncl": "Na úhradu s DPH",
     "provisional": "Predbežné: táto fakturácia ešte nie je uzamknutá.",
-    "lockedOn": "Uzamknuté {{date}}."
+    "lockedOn": "Uzamknuté {{date}}.",
+    "milestonesToDate": "Míľniky dosiahnuté do tejto fakturácie vrátane",
+    "milestonesThisTerm": "Dosiahnuté v tejto fakturácii: {{list}}",
+    "noMilestone": "V tejto fakturácii nebol dosiahnutý žiadny míľnik.",
+    "contractNumber": "Zmluva {{number}}",
+    "signContractor": "Zhotoviteľ",
+    "signClient": "Objednávateľ"
   },
   "measurements": {
     "count": "Poč.",

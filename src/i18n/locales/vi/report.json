@@ -85,7 +85,13 @@
     "vat": "Thuế GTGT",
     "payableIncl": "Phải thanh toán đã gồm thuế GTGT",
     "provisional": "Tạm tính: đợt này chưa được khóa.",
-    "lockedOn": "Đã khóa ngày {{date}}."
+    "lockedOn": "Đã khóa ngày {{date}}.",
+    "milestonesToDate": "Các mốc đã đạt đến hết đợt này",
+    "milestonesThisTerm": "Đạt trong đợt này: {{list}}",
+    "noMilestone": "Không có mốc nào đạt trong đợt này.",
+    "contractNumber": "Hợp đồng {{number}}",
+    "signContractor": "Nhà thầu",
+    "signClient": "Chủ đầu tư"
   },
   "measurements": {
     "count": "SL",

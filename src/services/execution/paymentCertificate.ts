@@ -8,7 +8,7 @@
  * VAT until the last two lines, and rounded per line so the paper adds up.
  */
 import type { CostItem, ExecutionData, PaymentTerms } from '@/types/costModel';
-import { buildExecutionStatement, progressOf, termNumbers, termPaymentTerms, valueOfWork } from './executionStatement';
+import { buildExecutionStatement, milestoneShare, milestonesOfTerm, progressOf, termMilestones, termNumbers, termPaymentTerms, valueOfWork } from './executionStatement';
 
 export interface PaymentCertificate {
   termNumber: number;
@@ -38,6 +38,17 @@ export interface PaymentCertificate {
   payableInclVat: number;
   /** Posts with booked quantities that are no longer in the estimate; they do not count. */
   missing: number;
+  /**
+   * What the value is taken from: the measured stand of the work, or the
+   * milestones reached (a contract with a milestone payment schedule).
+   */
+  basis: 'work' | 'milestones';
+  /** With milestones: the ones reached in this term, each with its amount. */
+  milestones: { description: string; percent: number; amount: number }[];
+  /** The contract reference, printed in front of the term; empty when there is none. */
+  contractNumber: string;
+  /** Place, date and the two parties to sign, when the contract data ask for boxes to sign; else null. */
+  signing: { place: string; date: string; contractor: string; client: string } | null;
 }
 
 /** The part of an advance that is settled once this value of work is reached: in step with the work, never more than the advance. */
@@ -54,6 +65,10 @@ function advanceSettled(terms: PaymentTerms, value: number): number {
  * followed from the first term on: what an earlier term settled stays settled,
  * also when the contract sum grew since. Amounts are in cents at the finest,
  * as the paper shows them. Null for an unknown term.
+ *
+ * With a milestone payment schedule the value is the share of the contract
+ * sum that fell due with the milestones reached up to the term; the measured
+ * stand of the work then plays no part. Everything after that line is the same.
  */
 export function buildPaymentCertificate(items: readonly CostItem[], data: ExecutionData, termId: string, today: PaymentTerms, digits = 2): PaymentCertificate | null {
   const index = data.terms.findIndex(term => term.id === termId);
@@ -71,7 +86,8 @@ export function buildPaymentCertificate(items: readonly CostItem[], data: Execut
     terms = termPaymentTerms(data, id, today);
     if (at > 0) statement = buildExecutionStatement(items, data, id);
     previous = valueToDate;
-    valueToDate = round(valueOfWork(statement.totals, terms.contractSum));
+    const milestones = termMilestones(data, id);
+    valueToDate = round(milestones ? terms.contractSum * milestoneShare(milestones, data, id) : valueOfWork(statement.totals, terms.contractSum));
     thisTerm = round(valueToDate - previous);
     advance = advanceSettled(terms, valueToDate) - settled;
     // A term that adds work never hands back advance; and no more is settled than there is left.
@@ -79,6 +95,7 @@ export function buildPaymentCertificate(items: readonly CostItem[], data: Execut
     advance = round(Math.min(advance, Math.max(0, terms.advancePayment - settled)));
     settled = round(settled + advance);
   }
+  const schedule = termMilestones(data, termId);
   const retention = round(thisTerm * terms.retentionPercent / 100);
   const payableExclVat = round(thisTerm - retention - advance);
   const vat = round(payableExclVat * terms.vatShare);
@@ -89,13 +106,21 @@ export function buildPaymentCertificate(items: readonly CostItem[], data: Execut
     periodEnd: term.periodEnd ?? null,
     lockedDate: term.locked?.date ?? null,
     contractSum: round(terms.contractSum),
-    share: progressOf(statement.totals),
+    share: schedule ? milestoneShare(schedule, data, termId) : progressOf(statement.totals),
     valueToDate, previous, thisTerm,
     retentionPercent: terms.retentionPercent,
     retention, advance, payableExclVat,
     vatPercent: terms.vatShare > 0 ? terms.vatPercent ?? null : null,
     vat,
     payableInclVat: round(payableExclVat + vat),
-    missing: statement.missing,
+    // Posts that fell out of the estimate do not touch an amount that comes from milestones.
+    missing: schedule ? 0 : statement.missing,
+    basis: schedule ? 'milestones' : 'work',
+    milestones: schedule
+      ? milestonesOfTerm(schedule, data, termId).map(({ description, percent }) => ({ description, percent, amount: round(terms.contractSum * percent / 100) }))
+      : [],
+    // The paper side: filled in from the contract data by `paymentCertificateFor`.
+    contractNumber: '',
+    signing: null,
   };
 }

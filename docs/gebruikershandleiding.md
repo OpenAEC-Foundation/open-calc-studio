@@ -28,6 +28,7 @@ Installeren: kies het installatiebestand voor je computer onder [Downloads](../R
   - [De cijfers in Uitvoering lezen](#de-cijfers-in-uitvoering-lezen)
   - [Een termijn vastzetten in Uitvoering](#een-termijn-vastzetten-in-uitvoering)
   - [Termijnstaat: wat de opdrachtgever voor een termijn betaalt](#termijnstaat-wat-de-opdrachtgever-voor-een-termijn-betaalt)
+  - [Mijlpalenregeling: afrekenen per mijlpaal](#mijlpalenregeling-afrekenen-per-mijlpaal)
 - Bestanden en uitwisseling
   - [Opslaan, openen en herstellen](#opslaan-openen-en-herstellen)
   - [Bestanden importeren](#bestanden-importeren)
@@ -686,9 +687,47 @@ Gebruik de termijnstaat als je een termijn factureert: één pagina die laat zie
 
 Inhouding en voorschot komen uit **Begroting › Projectgegevens**, kaart **Contract**: **Inhouding per termijn (%)** en **Voorschot excl. btw (€)**. Regels die niet spelen, staan er niet. Het voorschot wordt verrekend in de pas met het werk: bij 40% gereed is 40% van het voorschot verrekend.
 
+Heb je vaste termijnen per mijlpaal afgesproken, dan rekent de termijnstaat met de bereikte mijlpalen; zie [Mijlpalenregeling: afrekenen per mijlpaal](#mijlpalenregeling-afrekenen-per-mijlpaal).
+
+### Contractnummer en ondertekening
+
+Een **Contractnummer** uit de kaart **Contract** staat boven de termijnstaat, vóór de termijn. Onder **Ondertekening termijnstaat** in dezelfde kaart vul je in wie tekent en waar: **Namens opdrachtnemer**, **Namens opdrachtgever** en **Plaats**. Vink **Vakken om te tekenen afdrukken** aan voor plaats, datum en twee regels om te tekenen onder de staat. Een vastgezette termijn krijgt de datum van vastzetten, een open termijn die van vandaag.
+
 ### Voorlopig of definitief
 
 Onder de tabel staat of de termijn is vastgezet. Zolang hij open staat is de termijnstaat voorlopig en beweegt hij mee met elke wijziging in de begroting. Zet de termijn vast als je de termijnstaat verstuurt; zie [Een termijn vastzetten in Uitvoering](#een-termijn-vastzetten-in-uitvoering). De volgende termijn trekt deze dan af zoals hij was, ook als prijzen of de aanneemsom later veranderen.
+
+## Mijlpalenregeling: afrekenen per mijlpaal
+
+Gebruik een mijlpalenregeling als je met de opdrachtgever vaste termijnen hebt afgesproken: een deel van de aanneemsom zodra een mijlpaal bereikt is. De termijnstaat rekent dan met de bereikte mijlpalen en niet met de gemeten stand van het werk.
+
+### De regeling invoeren
+
+1. Open **Uitvoering** en klik op het tabblad **Mijlpalen**.
+2. Klik op **Mijlpaal toevoegen**.
+3. Typ de naam en het percentage van de aanneemsom. Het bedrag volgt vanzelf.
+4. Herhaal dit tot het totaal op 100 staat.
+
+De eerste mijlpaal begint op 100%, elke volgende op wat er nog over is. Telt de lijst niet op tot 100%, dan staat dat onder de tabel.
+
+### Een mijlpaal is bereikt
+
+Kies bij de mijlpaal onder **Bereikt in** de termijn waarin hij bereikt is. **nog niet** betekent dat hij nog moet komen. Een mijlpaal staat in hoogstens één termijn.
+
+### Wat de termijnstaat doet
+
+| Zonder mijlpalen | Met mijlpalen |
+| --- | --- |
+| Waarde van het gemeten werk t/m de termijn | Percentage van de bereikte mijlpalen t/m de termijn, genomen van de aanneemsom |
+| Regel **Waarde van het werk t/m deze termijn** | Regel **Bereikte mijlpalen t/m deze termijn** |
+
+Vorige termijnen, inhouding, voorschot en btw werken hetzelfde; zie [Termijnstaat: wat de opdrachtgever voor een termijn betaalt](#termijnstaat-wat-de-opdrachtgever-voor-een-termijn-betaalt). Onder de tabel staat welke mijlpalen in de termijn bereikt zijn. Een termijn zonder mijlpaal heeft niets te betalen.
+
+Het rapport **Stand werk** en de tabel in **Uitvoering** blijven de gemeten voortgang tonen. Je kunt dus beide naast elkaar bijhouden.
+
+### Vastgezette termijnen
+
+Een vastgezette termijn houdt zijn mijlpalen en de regeling van die dag. Een mijlpaal op een vastgezette termijn kun je niet verplaatsen of verwijderen; zet de termijn daarvoor eerst open. Zie [Een termijn vastzetten in Uitvoering](#een-termijn-vastzetten-in-uitvoering).
 
 ## Opslaan, openen en herstellen
 

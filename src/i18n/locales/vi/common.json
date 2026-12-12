@@ -438,7 +438,12 @@
     "contractSum": "Giá trị hợp đồng chưa gồm VAT ({{symbol}})",
     "contractSumHelp": "Để trống để dùng tổng dự toán: {{amount}}",
     "retention": "Giữ lại mỗi đợt thanh toán (%)",
-    "advance": "Tạm ứng chưa gồm VAT ({{symbol}})"
+    "advance": "Tạm ứng chưa gồm VAT ({{symbol}})",
+    "signing": "Ký chứng chỉ thanh toán",
+    "signContractor": "Đại diện nhà thầu",
+    "signClient": "Đại diện chủ đầu tư",
+    "signPlace": "Địa điểm",
+    "signBoxes": "In ô ký tên"
   },
   "execution": {
     "intro": "Ghi lại theo từng đợt công việc đã tiến đến đâu.",
@@ -485,7 +490,17 @@
     "lockEarlierConfirm": "Các đợt trước còn đang mở cũng sẽ bị khóa. Tiếp tục?",
     "unlockLaterFirst": "Hãy mở khóa các đợt sau trước.",
     "lockedTab": "đã khóa",
-    "noPosts": "Dự toán này chưa có hạng mục nào."
+    "noPosts": "Dự toán này chưa có hạng mục nào.",
+    "milestones": "Các mốc",
+    "milestone": "Mốc",
+    "milestoneAdd": "Thêm mốc",
+    "milestoneRemove": "Xóa mốc",
+    "milestoneReachedIn": "Đạt ở",
+    "milestoneNotYet": "chưa đạt",
+    "milestonesIntro": "Với lịch thanh toán theo mốc, chủ đầu tư trả một phần cố định của giá trị hợp đồng khi đạt một mốc. Không có mốc, chứng chỉ thanh toán theo tiến độ công việc.",
+    "milestonesBasis": "Chứng chỉ thanh toán tính theo các mốc này.",
+    "milestonesNotWhole": "Các mốc cộng lại là {{percent}}%, không phải 100%.",
+    "milestonesReached": "Đã đạt {{percent}}%"
   },
   "reportLogo": {
     "title": "Logo trong báo cáo",

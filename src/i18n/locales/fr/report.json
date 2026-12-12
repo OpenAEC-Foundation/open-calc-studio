@@ -85,7 +85,13 @@
     "vat": "TVA",
     "payableIncl": "À payer TTC",
     "provisional": "Provisoire : cette situation n'est pas encore verrouillée.",
-    "lockedOn": "Verrouillée le {{date}}."
+    "lockedOn": "Verrouillée le {{date}}.",
+    "milestonesToDate": "Jalons atteints jusqu'à cette situation incluse",
+    "milestonesThisTerm": "Atteints dans cette situation : {{list}}",
+    "noMilestone": "Aucun jalon n'a été atteint dans cette situation.",
+    "contractNumber": "Contrat {{number}}",
+    "signContractor": "Entreprise",
+    "signClient": "Maître d'ouvrage"
   },
   "measurements": {
     "count": "Nb",

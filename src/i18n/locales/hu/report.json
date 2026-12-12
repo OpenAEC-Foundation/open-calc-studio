@@ -85,7 +85,13 @@
     "vat": "Áfa",
     "payableIncl": "Fizetendő áfával",
     "provisional": "Ideiglenes: ez a részszámla még nincs zárolva.",
-    "lockedOn": "Zárolva: {{date}}."
+    "lockedOn": "Zárolva: {{date}}.",
+    "milestonesToDate": "Elért mérföldkövek e részszámláig bezárólag",
+    "milestonesThisTerm": "Ebben a részszámlában elérve: {{list}}",
+    "noMilestone": "Ebben a részszámlában nem értek el mérföldkövet.",
+    "contractNumber": "Szerződés {{number}}",
+    "signContractor": "Vállalkozó",
+    "signClient": "Megrendelő"
   },
   "measurements": {
     "count": "Db",

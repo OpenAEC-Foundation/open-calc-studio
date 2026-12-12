@@ -438,7 +438,12 @@
     "contractSum": "請負金額（税抜、{{symbol}}）",
     "contractSumHelp": "空欄にすると見積合計を使用します: {{amount}}",
     "retention": "請求ごとの保留金（%）",
-    "advance": "前払金（税抜、{{symbol}}）"
+    "advance": "前払金（税抜、{{symbol}}）",
+    "signing": "出来高請求書の署名",
+    "signContractor": "施工業者側の署名者",
+    "signClient": "発注者側の署名者",
+    "signPlace": "場所",
+    "signBoxes": "署名欄を印刷"
   },
   "execution": {
     "intro": "出来高ごとに工事の進み具合を記録します。",
@@ -485,7 +490,17 @@
     "lockEarlierConfirm": "まだロックされていない以前の出来高もロックされます。続行しますか？",
     "unlockLaterFirst": "先に以降の出来高のロックを解除してください。",
     "lockedTab": "ロック済み",
-    "noPosts": "この見積にはまだ項目がありません。"
+    "noPosts": "この見積にはまだ項目がありません。",
+    "milestones": "マイルストーン",
+    "milestone": "マイルストーン",
+    "milestoneAdd": "マイルストーンを追加",
+    "milestoneRemove": "マイルストーンを削除",
+    "milestoneReachedIn": "達成した出来高",
+    "milestoneNotYet": "未達成",
+    "milestonesIntro": "マイルストーン払いでは、マイルストーンを達成するたびに、発注者が請負金額の一定割合を支払います。マイルストーンがない場合、出来高請求書は工事の進み具合に従います。",
+    "milestonesBasis": "出来高請求書はこれらのマイルストーンで計算します。",
+    "milestonesNotWhole": "マイルストーンの合計は {{percent}}% で、100% ではありません。",
+    "milestonesReached": "{{percent}}% 達成"
   },
   "reportLogo": {
     "title": "帳票ロゴ",

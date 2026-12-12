@@ -85,7 +85,13 @@
     "vat": "מע\"מ",
     "payableIncl": "לתשלום כולל מע\"מ",
     "provisional": "זמני: חשבון זה עדיין לא ננעל.",
-    "lockedOn": "ננעל ב-{{date}}."
+    "lockedOn": "ננעל ב-{{date}}.",
+    "milestonesToDate": "אבני דרך שהושגו עד חשבון זה, כולל",
+    "milestonesThisTerm": "הושגו בחשבון זה: {{list}}",
+    "noMilestone": "בחשבון זה לא הושגה אף אבן דרך.",
+    "contractNumber": "חוזה {{number}}",
+    "signContractor": "קבלן",
+    "signClient": "לקוח"
   },
   "measurements": {
     "count": "מס׳",

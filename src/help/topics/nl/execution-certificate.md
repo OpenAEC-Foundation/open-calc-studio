@@ -29,6 +29,12 @@ Gebruik de termijnstaat als je een termijn factureert: één pagina die laat zie
 
 Inhouding en voorschot komen uit **Begroting › Projectgegevens**, kaart **Contract**: **Inhouding per termijn (%)** en **Voorschot excl. btw (€)**. Regels die niet spelen, staan er niet. Het voorschot wordt verrekend in de pas met het werk: bij 40% gereed is 40% van het voorschot verrekend.
 
+Heb je vaste termijnen per mijlpaal afgesproken, dan rekent de termijnstaat met de bereikte mijlpalen; zie [Mijlpalenregeling: afrekenen per mijlpaal](help:execution-milestones).
+
+## Contractnummer en ondertekening
+
+Een **Contractnummer** uit de kaart **Contract** staat boven de termijnstaat, vóór de termijn. Onder **Ondertekening termijnstaat** in dezelfde kaart vul je in wie tekent en waar: **Namens opdrachtnemer**, **Namens opdrachtgever** en **Plaats**. Vink **Vakken om te tekenen afdrukken** aan voor plaats, datum en twee regels om te tekenen onder de staat. Een vastgezette termijn krijgt de datum van vastzetten, een open termijn die van vandaag.
+
 ## Voorlopig of definitief
 
 Onder de tabel staat of de termijn is vastgezet. Zolang hij open staat is de termijnstaat voorlopig en beweegt hij mee met elke wijziging in de begroting. Zet de termijn vast als je de termijnstaat verstuurt; zie [Een termijn vastzetten in Uitvoering](help:execution-lock). De volgende termijn trekt deze dan af zoals hij was, ook als prijzen of de aanneemsom later veranderen.

@@ -85,7 +85,13 @@
     "vat": "ভ্যাট",
     "payableIncl": "প্রদেয় (ভ্যাটসহ)",
     "provisional": "সাময়িক: এই কিস্তি এখনও লক করা হয়নি।",
-    "lockedOn": "{{date}} তারিখে লক করা হয়েছে।"
+    "lockedOn": "{{date}} তারিখে লক করা হয়েছে।",
+    "milestonesToDate": "এই কিস্তি পর্যন্ত অর্জিত মাইলফলক",
+    "milestonesThisTerm": "এই কিস্তিতে অর্জিত: {{list}}",
+    "noMilestone": "এই কিস্তিতে কোনো মাইলফলক অর্জিত হয়নি।",
+    "contractNumber": "চুক্তি {{number}}",
+    "signContractor": "ঠিকাদার",
+    "signClient": "ক্লায়েন্ট"
   },
   "measurements": {
     "count": "সংখ্যা",

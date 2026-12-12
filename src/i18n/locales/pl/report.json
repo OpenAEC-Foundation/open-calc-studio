@@ -85,7 +85,13 @@
     "vat": "VAT",
     "payableIncl": "Do zapłaty brutto",
     "provisional": "Wstępne: ten etap nie jest jeszcze zablokowany.",
-    "lockedOn": "Zablokowano {{date}}."
+    "lockedOn": "Zablokowano {{date}}.",
+    "milestonesToDate": "Kamienie milowe osiągnięte do tego etapu włącznie",
+    "milestonesThisTerm": "Osiągnięte w tym etapie: {{list}}",
+    "noMilestone": "W tym etapie nie osiągnięto żadnego kamienia milowego.",
+    "contractNumber": "Umowa {{number}}",
+    "signContractor": "Wykonawca",
+    "signClient": "Zamawiający"
   },
   "measurements": {
     "count": "Szt.",

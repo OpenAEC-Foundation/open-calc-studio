@@ -85,7 +85,13 @@
     "vat": "ضريبة القيمة المضافة",
     "payableIncl": "المستحق شامل ضريبة القيمة المضافة",
     "provisional": "مؤقت: هذا المستخلص لم يُقفل بعد.",
-    "lockedOn": "تم القفل في {{date}}."
+    "lockedOn": "تم القفل في {{date}}.",
+    "milestonesToDate": "المعالم الرئيسية المتحققة حتى هذا المستخلص",
+    "milestonesThisTerm": "تحقق في هذا المستخلص: {{list}}",
+    "noMilestone": "لم يتحقق أي معلم رئيسي في هذا المستخلص.",
+    "contractNumber": "العقد {{number}}",
+    "signContractor": "المقاول",
+    "signClient": "العميل"
   },
   "measurements": {
     "count": "العدد",

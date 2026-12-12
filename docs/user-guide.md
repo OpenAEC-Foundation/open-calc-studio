@@ -30,6 +30,7 @@ To install the app, pick the installer for your computer under [Downloads](../RE
   - [Reading the figures in Execution](#reading-the-figures-in-execution)
   - [Lock a term in Execution](#lock-a-term-in-execution)
   - [Payment certificate for a term](#payment-certificate-for-a-term)
+  - [Milestone schedule: settle per milestone](#milestone-schedule-settle-per-milestone)
 - Files and exchange
   - [Save, open and recover](#save-open-and-recover)
   - [Importing files](#importing-files)
@@ -685,9 +686,47 @@ Use the payment certificate when you invoice a term: one page that shows what th
 
 Retention and advance come from **Budget › Project details**, card **Contract**: **Retention per certificate (%)** and **Advance payment excl. VAT (€)**. Lines that do not apply are left out. The advance is settled in step with the work: at 40% complete, 40% of the advance is settled.
 
+When you agreed fixed payments per milestone, the certificate counts with the milestones reached; see [Milestone schedule: settle per milestone](#milestone-schedule-settle-per-milestone).
+
+### Contract number and signing
+
+A **Contract number** from the **Contract** card is printed above the certificate, in front of the term. Under **Signing the payment certificate** in the same card you enter who signs and where: **On behalf of the contractor**, **On behalf of the client** and **Place**. Tick **Print boxes to sign** for place, date and two lines to sign under the certificate. A locked term gets the date it was locked, an open term today's date.
+
 ### Provisional or final
 
 The note under the table says whether the term is locked. While it is open the certificate is provisional and follows every change in the estimate. Lock the term when you send the certificate; see [Lock a term in Execution](#lock-a-term-in-execution). The next term then takes this one off as it stood, also when prices or the contract sum change later.
+
+## Milestone schedule: settle per milestone
+
+Use a milestone schedule when you agreed fixed payments with the client: a share of the contract sum once a milestone is reached. The payment certificate then counts with the milestones reached, not with the measured state of the work.
+
+### Enter the schedule
+
+1. Open **Execution** and click the **Milestones** tab.
+2. Click **Add milestone**.
+3. Type the name and the percentage of the contract sum. The amount follows.
+4. Repeat until the total is 100.
+
+The first milestone starts at 100%, each next one at what is left. When the list does not add up to 100%, the line under the table says so.
+
+### A milestone is reached
+
+Under **Reached in**, choose the term the milestone was reached in. **not yet** means it is still to come. A milestone is in one term at most.
+
+### What the payment certificate does
+
+| Without milestones | With milestones |
+| --- | --- |
+| Value of the measured work up to the term | Percentage of the milestones reached up to the term, taken of the contract sum |
+| Line **Value of the work up to and including this term** | Line **Milestones reached up to this term** |
+
+Previous terms, retention, advance and VAT work the same; see [Payment certificate for a term](#payment-certificate-for-a-term). The note under the table names the milestones reached in the term. A term without a milestone has nothing to pay.
+
+The report **Progress** and the table in **Execution** keep showing the measured progress, so you can keep track of both.
+
+### Locked terms
+
+A locked term keeps its milestones and the schedule of that day. A milestone on a locked term cannot be moved or deleted; unlock the term first. See [Lock a term in Execution](#lock-a-term-in-execution).
 
 ## Save, open and recover
 

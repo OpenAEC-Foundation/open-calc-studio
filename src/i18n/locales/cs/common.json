@@ -440,7 +440,12 @@
     "contractSum": "Smluvní cena bez DPH ({{symbol}})",
     "contractSumHelp": "Ponechte prázdné, aby platil součet rozpočtu: {{amount}}",
     "retention": "Zádržné z každé fakturace (%)",
-    "advance": "Záloha bez DPH ({{symbol}})"
+    "advance": "Záloha bez DPH ({{symbol}})",
+    "signing": "Podpis zjišťovacího protokolu",
+    "signContractor": "Za zhotovitele",
+    "signClient": "Za objednatele",
+    "signPlace": "Místo",
+    "signBoxes": "Tisknout pole pro podpis"
   },
   "execution": {
     "intro": "U každé fakturace zaznamenejte, jak daleko jsou práce.",
@@ -487,7 +492,17 @@
     "lockEarlierConfirm": "Dřívější fakturace, které jsou ještě otevřené, se také uzamknou. Pokračovat?",
     "unlockLaterFirst": "Nejprve odemkněte pozdější fakturace.",
     "lockedTab": "uzamčeno",
-    "noPosts": "Tento rozpočet zatím nemá žádné položky."
+    "noPosts": "Tento rozpočet zatím nemá žádné položky.",
+    "milestones": "Milníky",
+    "milestone": "Milník",
+    "milestoneAdd": "Přidat milník",
+    "milestoneRemove": "Smazat milník",
+    "milestoneReachedIn": "Dosažen v",
+    "milestoneNotYet": "zatím ne",
+    "milestonesIntro": "U platebního kalendáře podle milníků platí objednatel pevnou část smluvní ceny, jakmile je milník dosažen. Bez milníků se zjišťovací protokol řídí stavem prací.",
+    "milestonesBasis": "Zjišťovací protokol počítá s těmito milníky.",
+    "milestonesNotWhole": "Součet milníků je {{percent}} %, ne 100 %.",
+    "milestonesReached": "Dosaženo {{percent}} %"
   },
   "reportLogo": {
     "title": "Logo v sestavě",

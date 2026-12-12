@@ -438,7 +438,12 @@
     "contractSum": "Valor da empreitada sem IVA ({{symbol}})",
     "contractSumHelp": "Deixe vazio para seguir o total do orçamento: {{amount}}",
     "retention": "Retenção por auto (%)",
-    "advance": "Adiantamento sem IVA ({{symbol}})"
+    "advance": "Adiantamento sem IVA ({{symbol}})",
+    "signing": "Assinatura do certificado de pagamento",
+    "signContractor": "Pelo empreiteiro",
+    "signClient": "Pelo dono de obra",
+    "signPlace": "Local",
+    "signBoxes": "Imprimir caixas de assinatura"
   },
   "execution": {
     "intro": "Registe por auto até onde chegaram os trabalhos.",
@@ -485,7 +490,17 @@
     "lockEarlierConfirm": "Os autos anteriores que ainda estão abertos também são bloqueados. Continuar?",
     "unlockLaterFirst": "Desbloqueie primeiro os autos posteriores.",
     "lockedTab": "bloqueado",
-    "noPosts": "Este orçamento ainda não tem artigos."
+    "noPosts": "Este orçamento ainda não tem artigos.",
+    "milestones": "Marcos",
+    "milestone": "Marco",
+    "milestoneAdd": "Adicionar marco",
+    "milestoneRemove": "Eliminar marco",
+    "milestoneReachedIn": "Atingido em",
+    "milestoneNotYet": "ainda não",
+    "milestonesIntro": "Com um plano de pagamentos por marcos, o dono de obra paga uma parte fixa do valor da empreitada assim que um marco é atingido. Sem marcos, o certificado de pagamento segue o estado dos trabalhos.",
+    "milestonesBasis": "O certificado de pagamento é calculado com estes marcos.",
+    "milestonesNotWhole": "Os marcos somam {{percent}}%, e não 100%.",
+    "milestonesReached": "{{percent}}% atingido"
   },
   "reportLogo": {
     "title": "Logótipo do relatório",

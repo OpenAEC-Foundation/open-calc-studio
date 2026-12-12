@@ -29,6 +29,12 @@ Use the payment certificate when you invoice a term: one page that shows what th
 
 Retention and advance come from **Budget › Project details**, card **Contract**: **Retention per certificate (%)** and **Advance payment excl. VAT (€)**. Lines that do not apply are left out. The advance is settled in step with the work: at 40% complete, 40% of the advance is settled.
 
+When you agreed fixed payments per milestone, the certificate counts with the milestones reached; see [Milestone schedule: settle per milestone](help:execution-milestones).
+
+## Contract number and signing
+
+A **Contract number** from the **Contract** card is printed above the certificate, in front of the term. Under **Signing the payment certificate** in the same card you enter who signs and where: **On behalf of the contractor**, **On behalf of the client** and **Place**. Tick **Print boxes to sign** for place, date and two lines to sign under the certificate. A locked term gets the date it was locked, an open term today's date.
+
 ## Provisional or final
 
 The note under the table says whether the term is locked. While it is open the certificate is provisional and follows every change in the estimate. Lock the term when you send the certificate; see [Lock a term in Execution](help:execution-lock). The next term then takes this one off as it stood, also when prices or the contract sum change later.

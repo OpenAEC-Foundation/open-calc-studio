@@ -85,7 +85,13 @@
     "vat": "ویلیو ایڈڈ ٹیکس",
     "payableIncl": "قابلِ ادائیگی بشمول ویلیو ایڈڈ ٹیکس",
     "provisional": "عارضی: یہ قسط ابھی مقفل نہیں کی گئی۔",
-    "lockedOn": "{{date}} کو مقفل کی گئی۔"
+    "lockedOn": "{{date}} کو مقفل کی گئی۔",
+    "milestonesToDate": "اس قسط تک حاصل شدہ سنگِ میل",
+    "milestonesThisTerm": "اس قسط میں حاصل: {{list}}",
+    "noMilestone": "اس قسط میں کوئی سنگِ میل حاصل نہیں ہوا۔",
+    "contractNumber": "معاہدہ {{number}}",
+    "signContractor": "ٹھیکیدار",
+    "signClient": "کلائنٹ"
   },
   "measurements": {
     "count": "تعداد",

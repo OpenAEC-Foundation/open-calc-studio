@@ -438,7 +438,12 @@
     "contractSum": "Jumlah kontrak tidak termasuk cukai ({{symbol}})",
     "contractSumHelp": "Biarkan kosong untuk mengikut jumlah anggaran: {{amount}}",
     "retention": "Wang tahanan setiap sijil (%)",
-    "advance": "Bayaran pendahuluan tidak termasuk cukai ({{symbol}})"
+    "advance": "Bayaran pendahuluan tidak termasuk cukai ({{symbol}})",
+    "signing": "Menandatangani sijil bayaran",
+    "signContractor": "Bagi pihak kontraktor",
+    "signClient": "Bagi pihak klien",
+    "signPlace": "Tempat",
+    "signBoxes": "Cetak kotak tandatangan"
   },
   "execution": {
     "intro": "Rekodkan bagi setiap bayaran sejauh mana kerja telah berjalan.",
@@ -485,7 +490,17 @@
     "lockEarlierConfirm": "Bayaran terdahulu yang masih terbuka juga akan dikunci. Teruskan?",
     "unlockLaterFirst": "Buka kunci bayaran-bayaran kemudian dahulu.",
     "lockedTab": "dikunci",
-    "noPosts": "Anggaran ini belum mempunyai item."
+    "noPosts": "Anggaran ini belum mempunyai item.",
+    "milestones": "Tonggak",
+    "milestone": "Tonggak",
+    "milestoneAdd": "Tambah tonggak",
+    "milestoneRemove": "Padam tonggak",
+    "milestoneReachedIn": "Dicapai pada",
+    "milestoneNotYet": "belum",
+    "milestonesIntro": "Dengan jadual bayaran mengikut tonggak, klien membayar bahagian tetap daripada jumlah kontrak sebaik sahaja sesuatu tonggak dicapai. Tanpa tonggak, sijil bayaran mengikut kemajuan kerja.",
+    "milestonesBasis": "Sijil bayaran dikira dengan tonggak ini.",
+    "milestonesNotWhole": "Jumlah tonggak ialah {{percent}}%, bukan 100%.",
+    "milestonesReached": "{{percent}}% dicapai"
   },
   "reportLogo": {
     "title": "Logo laporan",

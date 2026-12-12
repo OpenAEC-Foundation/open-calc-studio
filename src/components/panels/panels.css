@@ -1186,6 +1186,14 @@
   font-size: var(--oa-size-label);
   color: var(--oa-text-secondary);
 }
+.contract-settings__sub {
+  margin: 14px 0 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--oa-border);
+  font-size: var(--oa-size-label);
+  font-weight: var(--oa-weight-semibold);
+}
+.contract-settings__check { display: flex; align-items: center; gap: 6px; align-self: end; min-height: 26px; font-size: var(--oa-size-label); }
 @media (prefers-reduced-motion: reduce) {
   .pd-card__chevron { transition: none; }
 }

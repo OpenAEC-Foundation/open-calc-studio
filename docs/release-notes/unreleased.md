@@ -40,7 +40,12 @@ Volledige release-informatie: [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46
   ook als de begroting later verandert. Nieuw rapport **Termijnstaat**: wat
   de opdrachtgever voor de gekozen termijn betaalt, van de waarde van het
   werk via vorige termijnen, inhouding en verrekening van het voorschot naar
-  het bedrag incl. btw. Vier helppagina's leggen de weergave uit.
+  het bedrag incl. btw. Op het tabblad **Mijlpalen** leg je een
+  mijlpalenregeling vast: per mijlpaal een percentage van de aanneemsom en
+  de termijn waarin hij bereikt is; de termijnstaat rekent dan met de
+  bereikte mijlpalen. In de kaart **Contract** vul je in wie de termijnstaat
+  tekent; met **Vakken om te tekenen afdrukken** komen plaats, datum en twee
+  tekenregels onder de staat. Vijf helppagina's leggen de weergave uit.
 - **Planning uit Open Planner Studio openen (#155):** open het .ifc-bestand
   van een planning met Bestand → Openen of Bestand → Importeren → Uit
   IFC-bestand. Fasen worden hoofdstukken, taken worden posten met dezelfde

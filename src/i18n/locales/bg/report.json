@@ -85,7 +85,13 @@
     "vat": "ДДС",
     "payableIncl": "За плащане с ДДС",
     "provisional": "Предварително: това плащане още не е заключено.",
-    "lockedOn": "Заключено на {{date}}."
+    "lockedOn": "Заключено на {{date}}.",
+    "milestonesToDate": "Достигнати ключови събития до това плащане включително",
+    "milestonesThisTerm": "Достигнати при това плащане: {{list}}",
+    "noMilestone": "При това плащане не е достигнато ключово събитие.",
+    "contractNumber": "Договор {{number}}",
+    "signContractor": "Изпълнител",
+    "signClient": "Възложител"
   },
   "measurements": {
     "count": "Бр.",

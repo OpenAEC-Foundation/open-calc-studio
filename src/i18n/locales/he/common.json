@@ -440,7 +440,12 @@
     "contractSum": "סכום החוזה ללא מע״מ ({{symbol}})",
     "contractSumHelp": "השאירו ריק כדי להשתמש בסך האומדן: {{amount}}",
     "retention": "עיכבון לכל חשבון (%)",
-    "advance": "מקדמה ללא מע״מ ({{symbol}})"
+    "advance": "מקדמה ללא מע״מ ({{symbol}})",
+    "signing": "חתימה על חשבון הביניים",
+    "signContractor": "בשם הקבלן",
+    "signClient": "בשם הלקוח",
+    "signPlace": "מקום",
+    "signBoxes": "הדפסת משבצות לחתימה"
   },
   "execution": {
     "intro": "תעדו בכל חשבון עד היכן התקדמה העבודה.",
@@ -487,7 +492,17 @@
     "lockEarlierConfirm": "גם חשבונות קודמים שעדיין פתוחים יינעלו. להמשיך?",
     "unlockLaterFirst": "בטלו קודם את הנעילה של החשבונות המאוחרים יותר.",
     "lockedTab": "נעול",
-    "noPosts": "באומדן זה אין עדיין סעיפים."
+    "noPosts": "באומדן זה אין עדיין סעיפים.",
+    "milestones": "אבני דרך",
+    "milestone": "אבן דרך",
+    "milestoneAdd": "הוספת אבן דרך",
+    "milestoneRemove": "מחיקת אבן דרך",
+    "milestoneReachedIn": "הושגה בחשבון",
+    "milestoneNotYet": "עדיין לא",
+    "milestonesIntro": "בלוח תשלומים לפי אבני דרך הלקוח משלם חלק קבוע מסכום החוזה עם השגת אבן דרך. ללא אבני דרך, חשבון הביניים נקבע לפי התקדמות העבודה.",
+    "milestonesBasis": "חשבון הביניים מחושב לפי אבני דרך אלה.",
+    "milestonesNotWhole": "אבני הדרך מסתכמות ב-{{percent}}%, ולא ב-100%.",
+    "milestonesReached": "{{percent}}% הושגו"
   },
   "reportLogo": {
     "title": "לוגו הדוח",

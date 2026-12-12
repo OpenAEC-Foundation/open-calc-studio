@@ -502,7 +502,12 @@
     "contractSum": "Contract sum excl. VAT ({{symbol}})",
     "contractSumHelp": "Leave empty to follow the estimate total: {{amount}}",
     "retention": "Retention per certificate (%)",
-    "advance": "Advance payment excl. VAT ({{symbol}})"
+    "advance": "Advance payment excl. VAT ({{symbol}})",
+    "signing": "Signing the payment certificate",
+    "signContractor": "On behalf of the contractor",
+    "signClient": "On behalf of the client",
+    "signPlace": "Place",
+    "signBoxes": "Print boxes to sign"
   },
   "execution": {
     "intro": "Record per term how far the work is.",
@@ -549,7 +554,17 @@
     "lockEarlierConfirm": "Earlier terms that are still open are locked too. Continue?",
     "unlockLaterFirst": "Unlock the later terms first.",
     "lockedTab": "locked",
-    "noPosts": "This estimate has no items yet."
+    "noPosts": "This estimate has no items yet.",
+    "milestones": "Milestones",
+    "milestone": "Milestone",
+    "milestoneAdd": "Add milestone",
+    "milestoneRemove": "Remove milestone",
+    "milestoneReachedIn": "Reached in",
+    "milestoneNotYet": "not yet",
+    "milestonesIntro": "With a milestone schedule the client pays a fixed share of the contract sum once a milestone is reached. Without milestones the payment certificate follows the state of the work.",
+    "milestonesBasis": "The payment certificate counts with these milestones.",
+    "milestonesNotWhole": "The milestones add up to {{percent}}%, not to 100%.",
+    "milestonesReached": "{{percent}}% reached"
   },
   "reportLogo": {
     "title": "Report logo",

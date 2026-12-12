@@ -85,7 +85,13 @@
     "vat": "KDV",
     "payableIncl": "Ödenecek tutar (KDV dahil)",
     "provisional": "Taslak: bu hakediş henüz kilitlenmedi.",
-    "lockedOn": "{{date}} tarihinde kilitlendi."
+    "lockedOn": "{{date}} tarihinde kilitlendi.",
+    "milestonesToDate": "Bu hakedişe kadar (dahil) ulaşılan kilometre taşları",
+    "milestonesThisTerm": "Bu hakedişte ulaşılan: {{list}}",
+    "noMilestone": "Bu hakedişte hiçbir kilometre taşına ulaşılmadı.",
+    "contractNumber": "Sözleşme {{number}}",
+    "signContractor": "Yüklenici",
+    "signClient": "İşveren"
   },
   "measurements": {
     "count": "Adet",

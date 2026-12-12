@@ -438,7 +438,12 @@
     "contractSum": "Urakkahinta ilman alv:tä ({{symbol}})",
     "contractSumHelp": "Jätä tyhjäksi, niin käytetään kustannusarvion loppusummaa: {{amount}}",
     "retention": "Pidätys maksuerää kohden (%)",
-    "advance": "Ennakkomaksu ilman alv:tä ({{symbol}})"
+    "advance": "Ennakkomaksu ilman alv:tä ({{symbol}})",
+    "signing": "Maksuerälaskelman allekirjoitus",
+    "signContractor": "Urakoitsijan puolesta",
+    "signClient": "Tilaajan puolesta",
+    "signPlace": "Paikka",
+    "signBoxes": "Tulosta allekirjoituskentät"
   },
   "execution": {
     "intro": "Kirjaa maksuerittäin, kuinka pitkällä työ on.",
@@ -485,7 +490,17 @@
     "lockEarlierConfirm": "Myös aiemmat maksuerät, jotka ovat vielä auki, lukitaan. Jatketaanko?",
     "unlockLaterFirst": "Avaa ensin myöhempien maksuerien lukitus.",
     "lockedTab": "lukittu",
-    "noPosts": "Tässä kustannusarviossa ei ole vielä nimikkeitä."
+    "noPosts": "Tässä kustannusarviossa ei ole vielä nimikkeitä.",
+    "milestones": "Välitavoitteet",
+    "milestone": "Välitavoite",
+    "milestoneAdd": "Lisää välitavoite",
+    "milestoneRemove": "Poista välitavoite",
+    "milestoneReachedIn": "Saavutettu erässä",
+    "milestoneNotYet": "ei vielä",
+    "milestonesIntro": "Välitavoitteisiin sidotussa maksuerätaulukossa tilaaja maksaa kiinteän osuuden urakkahinnasta, kun välitavoite on saavutettu. Ilman välitavoitteita maksuerälaskelma seuraa työn valmiusastetta.",
+    "milestonesBasis": "Maksuerälaskelma lasketaan näiden välitavoitteiden mukaan.",
+    "milestonesNotWhole": "Välitavoitteiden summa on {{percent}} %, ei 100 %.",
+    "milestonesReached": "{{percent}} % saavutettu"
   },
   "reportLogo": {
     "title": "Raportin logo",

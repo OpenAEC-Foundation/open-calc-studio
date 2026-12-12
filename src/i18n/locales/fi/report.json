@@ -85,7 +85,13 @@
     "vat": "Alv",
     "payableIncl": "Maksettava sis. alv",
     "provisional": "Alustava: tätä maksuerää ei ole vielä lukittu.",
-    "lockedOn": "Lukittu {{date}}."
+    "lockedOn": "Lukittu {{date}}.",
+    "milestonesToDate": "Saavutetut välitavoitteet tämän maksuerän loppuun mennessä",
+    "milestonesThisTerm": "Saavutettu tässä maksuerässä: {{list}}",
+    "noMilestone": "Tässä maksuerässä ei saavutettu välitavoitetta.",
+    "contractNumber": "Sopimus {{number}}",
+    "signContractor": "Urakoitsija",
+    "signClient": "Tilaaja"
   },
   "measurements": {
     "count": "Kpl",

@@ -438,7 +438,12 @@
     "contractSum": "Kontraktssumma exkl. moms ({{symbol}})",
     "contractSumHelp": "Lämna tomt för att följa kalkylens totalsumma: {{amount}}",
     "retention": "Innehållet belopp per delbetalning (%)",
-    "advance": "Förskott exkl. moms ({{symbol}})"
+    "advance": "Förskott exkl. moms ({{symbol}})",
+    "signing": "Underskrift av underlaget för delbetalning",
+    "signContractor": "För entreprenören",
+    "signClient": "För beställaren",
+    "signPlace": "Ort",
+    "signBoxes": "Skriv ut rutor för underskrift"
   },
   "execution": {
     "intro": "Registrera per delbetalning hur långt arbetet har kommit.",
@@ -485,7 +490,17 @@
     "lockEarlierConfirm": "Tidigare delbetalningar som fortfarande är öppna låses också. Fortsätta?",
     "unlockLaterFirst": "Lås upp de senare delbetalningarna först.",
     "lockedTab": "låst",
-    "noPosts": "Den här kalkylen har inga poster ännu."
+    "noPosts": "Den här kalkylen har inga poster ännu.",
+    "milestones": "Milstolpar",
+    "milestone": "Milstolpe",
+    "milestoneAdd": "Lägg till milstolpe",
+    "milestoneRemove": "Ta bort milstolpe",
+    "milestoneReachedIn": "Uppnådd i",
+    "milestoneNotYet": "inte än",
+    "milestonesIntro": "Med en betalningsplan efter milstolpar betalar beställaren en fast andel av kontraktssumman när en milstolpe är uppnådd. Utan milstolpar följer underlaget för delbetalning hur långt arbetet har kommit.",
+    "milestonesBasis": "Underlaget för delbetalning räknar med dessa milstolpar.",
+    "milestonesNotWhole": "Milstolparna summerar till {{percent}} %, inte 100 %.",
+    "milestonesReached": "{{percent}} % uppnått"
   },
   "reportLogo": {
     "title": "Rapportlogotyp",

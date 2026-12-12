@@ -85,7 +85,13 @@
     "vat": "VAT",
     "payableIncl": "Kiasi cha kulipwa ikijumuisha VAT",
     "provisional": "Ya muda: awamu hii bado haijafungwa.",
-    "lockedOn": "Imefungwa tarehe {{date}}."
+    "lockedOn": "Imefungwa tarehe {{date}}.",
+    "milestonesToDate": "Hatua muhimu zilizofikiwa hadi awamu hii ikijumuishwa",
+    "milestonesThisTerm": "Zilizofikiwa katika awamu hii: {{list}}",
+    "noMilestone": "Hakuna hatua muhimu iliyofikiwa katika awamu hii.",
+    "contractNumber": "Mkataba {{number}}",
+    "signContractor": "Mkandarasi",
+    "signClient": "Mteja"
   },
   "measurements": {
     "count": "Idadi",

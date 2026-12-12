@@ -85,7 +85,13 @@
     "vat": "VAT",
     "payableIncl": "Payable incl. VAT",
     "provisional": "Provisional: this term is not locked yet.",
-    "lockedOn": "Locked on {{date}}."
+    "lockedOn": "Locked on {{date}}.",
+    "milestonesToDate": "Milestones reached up to this term",
+    "milestonesThisTerm": "Reached in this term: {{list}}",
+    "noMilestone": "No milestone was reached in this term.",
+    "contractNumber": "Contract {{number}}",
+    "signContractor": "Contractor",
+    "signClient": "Client"
   },
   "measurements": {
     "count": "Count",

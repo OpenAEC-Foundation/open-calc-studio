@@ -4,7 +4,9 @@
 import { describe, expect, it } from 'vitest';
 import { recalculateItems } from '@/services/calculation/calculator';
 import { makeCostItem } from '@/services/importers/core';
-import { lockTerm } from '@/services/execution/executionStatement';
+import {
+  addTerm, lockTerm, milestoneShare, milestoneTerm, milestonesTotal, reachMilestone, readExecution, removeTerm, setMilestones, setTermQuantities, unlockTerm, updateTerm,
+} from '@/services/execution/executionStatement';
 import { buildPaymentCertificate } from '@/services/execution/paymentCertificate';
 import type { CostItem, ExecutionData, PaymentTerms } from '@/types/costModel';
 
@@ -28,6 +30,100 @@ const twoTerms: ExecutionData = {
 /** Contract sum 8400 on 7000 of direct costs, 5% retention, an advance of 700 and 21% VAT. */
 const agreed: PaymentTerms = { contractSum: 8400, retentionPercent: 5, advancePayment: 700, vatShare: 0.21, vatPercent: 21 };
 
+/** A schedule of five milestones that add up to the whole sum. */
+const schedule = [
+  { id: 'm1', description: 'Bij opdracht', percent: 10 },
+  { id: 'm2', description: 'Begane grondvloer gereed', percent: 20 },
+  { id: 'm3', description: 'Ruwbouw gereed', percent: 30 },
+  { id: 'm4', description: 'Wind- en waterdicht', percent: 25 },
+  { id: 'm5', description: 'Oplevering', percent: 15 },
+];
+
+describe('milestone payment schedule (issue #142)', () => {
+  /** Term 1 reaches the first two milestones, term 2 the third. */
+  const reached = reachMilestone(reachMilestone(reachMilestone(setMilestones(twoTerms, schedule), 'm1', 't1'), 'm2', 't1'), 'm3', 't2');
+  /** The same terms without a schedule. */
+  const measured = setMilestones(reached, []);
+
+  it('a term is settled by the milestones reached in it, not by the measured work', () => {
+    expect(milestoneShare(schedule, reached, 't1')).toBe(0.3);
+    expect(milestoneShare(schedule, reached, 't2')).toBe(0.6);
+    // 30% of 8400; the 40 m² booked on post a (2400 by measurement) plays no part.
+    expect(buildPaymentCertificate(sampleItems(), reached, 't1', agreed)).toMatchObject({
+      basis: 'milestones', share: 0.3, valueToDate: 2520, previous: 0, thisTerm: 2520, retention: 126,
+      // 30% of the advance of 700.
+      advance: 210, payableExclVat: 2184,
+      milestones: [{ description: 'Bij opdracht', percent: 10, amount: 840 }, { description: 'Begane grondvloer gereed', percent: 20, amount: 1680 }],
+    });
+    expect(buildPaymentCertificate(sampleItems(), reached, 't2', agreed)).toMatchObject({
+      basis: 'milestones', share: 0.6, valueToDate: 5040, previous: 2520, thisTerm: 2520, advance: 210,
+      milestones: [{ description: 'Ruwbouw gereed', percent: 30, amount: 2520 }],
+    });
+    // A term without a milestone has nothing to pay.
+    const three: ExecutionData = { ...reached, terms: [...reached.terms, { id: 't3', description: '', quantities: { b: 5 } }] };
+    expect(buildPaymentCertificate(sampleItems(), three, 't3', agreed)).toMatchObject({ valueToDate: 5040, previous: 5040, thisTerm: 0, payableInclVat: 0, milestones: [] });
+    // Without a schedule the same terms follow the measured work.
+    expect(measured.milestones).toBeUndefined();
+    expect(measured.terms.map(term => term.milestones)).toEqual([undefined, undefined]);
+    expect(buildPaymentCertificate(sampleItems(), measured, 't1', agreed)).toMatchObject({ basis: 'work', valueToDate: 2400, milestones: [] });
+  });
+
+  it('a milestone is in one term at most, and can go back to "still to come"', () => {
+    expect(milestoneTerm(reached, 'm3')).toBe('t2');
+    expect(milestoneTerm(reached, 'm4')).toBeNull();
+    const moved = reachMilestone(reached, 'm2', 't2');
+    expect(moved.terms.map(term => term.milestones)).toEqual([['m1'], ['m3', 'm2']]);
+    const back = reachMilestone(reachMilestone(moved, 'm1', null), 'm1', null);
+    expect(back.terms[0].milestones).toBeUndefined();
+    expect(reachMilestone(reached, 'm3', 't2')).toBe(reached);
+    expect(reachMilestone(reached, 'm4', 'nope')).toBe(reached);
+    // A term that goes takes its milestones along: they are still to come again.
+    expect(milestoneTerm(removeTerm(reached, 't2'), 'm3')).toBeNull();
+  });
+
+  it('a locked term keeps its milestones and the schedule of that day', () => {
+    const data = lockTerm(reached, 't1', sampleItems(), agreed, '2026-11-02');
+    expect(data.terms[0].locked?.milestones).toEqual(schedule);
+    // What is settled stays where it is; nothing new goes onto the locked term.
+    expect(reachMilestone(data, 'm1', 't2')).toBe(data);
+    expect(reachMilestone(data, 'm2', null)).toBe(data);
+    expect(reachMilestone(data, 'm4', 't1')).toBe(data);
+    expect(milestoneTerm(reachMilestone(data, 'm4', 't2'), 'm4')).toBe('t2');
+    // Afterwards the first milestone is set to 15% and the sum goes up: term 1 stays, term 2 takes it off as it stood.
+    const today: PaymentTerms = { ...agreed, contractSum: 10000 };
+    const changed = setMilestones(data, schedule.map(m => (m.id === 'm1' ? { ...m, percent: 15 } : m)));
+    expect(buildPaymentCertificate(sampleItems(), changed, 't1', today)).toMatchObject({ contractSum: 8400, valueToDate: 2520, thisTerm: 2520 });
+    // 65% of 10000 by now, less the 2520 of term 1.
+    expect(buildPaymentCertificate(sampleItems(), changed, 't2', today)).toMatchObject({ contractSum: 10000, share: 0.65, valueToDate: 6500, previous: 2520, thisTerm: 3980 });
+    // A milestone that leaves the schedule stays on the locked term, and goes from the open one.
+    const fewer = setMilestones(data, schedule.filter(m => m.id !== 'm1' && m.id !== 'm3'));
+    expect(fewer.terms.map(term => term.milestones)).toEqual([['m1', 'm2'], undefined]);
+    expect(buildPaymentCertificate(sampleItems(), fewer, 't1', today)).toMatchObject({ valueToDate: 2520 });
+    // The lock survives reading the file back.
+    expect(readExecution(JSON.parse(JSON.stringify(data)))).toEqual(data);
+  });
+
+  it('the schedule is read from the file, whatever it holds, and every change of the terms keeps it', () => {
+    const stored = { milestones: [...schedule, null, { id: 'm1', description: 'dubbel', percent: 5 }, { description: 'zonder id', percent: 5 }, { id: 'm6', description: 7, percent: 250 }, { id: 'm7', percent: 'veel' }] };
+    // A schedule can be there before the first term.
+    expect(readExecution(stored)).toEqual({ terms: [], milestones: [...schedule, { id: 'm6', description: '', percent: 100 }, { id: 'm7', description: '', percent: 0 }] });
+    expect(readExecution({ terms: [], milestones: 'none' })).toEqual({ terms: [] });
+    let data = addTerm(setMilestones({ terms: [] }, schedule), 't1', {});
+    data = updateTerm(data, 't1', { description: 'ruwbouw' });
+    data = setTermQuantities(data, 't1', { a: 10 });
+    data = reachMilestone(data, 'm1', 't1');
+    data = unlockTerm(lockTerm(data, 't1', sampleItems(), agreed, '2026-11-02'), 't1');
+    data = removeTerm(addTerm(data, 't2', {}), 't2');
+    expect(data.milestones).toEqual(schedule);
+    expect(data.terms.map(term => term.milestones)).toEqual([['m1']]);
+    expect(milestonesTotal(schedule)).toBe(100);
+    expect(milestonesTotal([{ id: 'a', description: '', percent: 33.3 }, { id: 'b', description: '', percent: 33.3 }, { id: 'c', description: '', percent: 33.4 }])).toBe(100);
+    expect(milestonesTotal(undefined)).toBe(0);
+    // Milestones on a term: text ids only, each once.
+    expect(readExecution({ terms: [{ id: 't1', description: '', quantities: {}, milestones: ['m1', 'm1', 4, '', 'm2'] }] }).terms[0].milestones).toEqual(['m1', 'm2']);
+  });
+});
+
 describe('payment certificate of a term (issue #142)', () => {
   it('the first term: the value of the work, less retention and the advance in step with the work, plus VAT', () => {
     // 40 m² of post a is 2000 of 7000 in direct costs, so 2400 of the contract sum.
@@ -39,7 +135,7 @@ describe('payment certificate of a term (issue #142)', () => {
       // 2400 of 8400 is done, so that share of the advance of 700 is settled.
       advance: 200,
       payableExclVat: 2080, vatPercent: 21, vat: 436.8, payableInclVat: 2516.8,
-      missing: 0,
+      missing: 0, basis: 'work', milestones: [], contractNumber: '', signing: null,
     });
   });
 

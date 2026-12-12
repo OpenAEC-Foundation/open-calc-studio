@@ -438,7 +438,12 @@
     "contractSum": "Sözleşme bedeli KDV hariç ({{symbol}})",
     "contractSumHelp": "Keşif toplamını kullanmak için boş bırakın: {{amount}}",
     "retention": "Hakediş başına teminat kesintisi (%)",
-    "advance": "Avans KDV hariç ({{symbol}})"
+    "advance": "Avans KDV hariç ({{symbol}})",
+    "signing": "Hakediş raporunun imzalanması",
+    "signContractor": "Yüklenici adına",
+    "signClient": "İşveren adına",
+    "signPlace": "Yer",
+    "signBoxes": "İmza kutularını yazdır"
   },
   "execution": {
     "intro": "Her hakedişte işin ne kadar ilerlediğini kaydedin.",
@@ -485,7 +490,17 @@
     "lockEarlierConfirm": "Hâlâ açık olan önceki hakedişler de kilitlenir. Devam edilsin mi?",
     "unlockLaterFirst": "Önce sonraki hakedişlerin kilidini açın.",
     "lockedTab": "kilitli",
-    "noPosts": "Bu keşifte henüz kalem yok."
+    "noPosts": "Bu keşifte henüz kalem yok.",
+    "milestones": "Kilometre taşları",
+    "milestone": "Kilometre taşı",
+    "milestoneAdd": "Kilometre taşı ekle",
+    "milestoneRemove": "Kilometre taşını sil",
+    "milestoneReachedIn": "Ulaşıldığı hakediş",
+    "milestoneNotYet": "henüz değil",
+    "milestonesIntro": "Kilometre taşlarına bağlı ödeme planında işveren, bir kilometre taşına ulaşıldığında sözleşme bedelinin sabit bir payını öder. Kilometre taşı yoksa hakediş raporu işin ilerleyişini izler.",
+    "milestonesBasis": "Hakediş raporu bu kilometre taşlarıyla hesaplanır.",
+    "milestonesNotWhole": "Kilometre taşlarının toplamı %{{percent}}, %100 değil.",
+    "milestonesReached": "%{{percent}} ulaşıldı"
   },
   "reportLogo": {
     "title": "Rapor logosu",

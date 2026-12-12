@@ -438,7 +438,12 @@
     "contractSum": "Montant du marché HT ({{symbol}})",
     "contractSumHelp": "Laisser vide pour suivre le total de l'estimation : {{amount}}",
     "retention": "Retenue de garantie par situation (%)",
-    "advance": "Avance HT ({{symbol}})"
+    "advance": "Avance HT ({{symbol}})",
+    "signing": "Signature de la situation de travaux",
+    "signContractor": "Pour l'entreprise",
+    "signClient": "Pour le maître d'ouvrage",
+    "signPlace": "Lieu",
+    "signBoxes": "Imprimer les cadres de signature"
   },
   "execution": {
     "intro": "Relevez pour chaque situation l'avancement des travaux.",
@@ -485,7 +490,17 @@
     "lockEarlierConfirm": "Les situations antérieures encore ouvertes sont verrouillées aussi. Continuer ?",
     "unlockLaterFirst": "Déverrouillez d'abord les situations suivantes.",
     "lockedTab": "verrouillée",
-    "noPosts": "Cette estimation n'a pas encore de postes."
+    "noPosts": "Cette estimation n'a pas encore de postes.",
+    "milestones": "Jalons",
+    "milestone": "Jalon",
+    "milestoneAdd": "Ajouter un jalon",
+    "milestoneRemove": "Supprimer le jalon",
+    "milestoneReachedIn": "Atteint en",
+    "milestoneNotYet": "pas encore",
+    "milestonesIntro": "Avec un échéancier par jalons, le maître d'ouvrage paie une part fixe du montant du marché dès qu'un jalon est atteint. Sans jalons, la situation de travaux suit l'avancement des travaux.",
+    "milestonesBasis": "La situation de travaux est calculée avec ces jalons.",
+    "milestonesNotWhole": "Les jalons totalisent {{percent}} %, et non 100 %.",
+    "milestonesReached": "{{percent}} % atteints"
   },
   "reportLogo": {
     "title": "Logo du rapport",

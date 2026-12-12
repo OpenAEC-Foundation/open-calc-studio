@@ -85,7 +85,13 @@
     "vat": "MwSt.",
     "payableIncl": "Zu zahlen inkl. MwSt.",
     "provisional": "Vorläufig: Dieser Abschlag ist noch nicht festgeschrieben.",
-    "lockedOn": "Festgeschrieben am {{date}}."
+    "lockedOn": "Festgeschrieben am {{date}}.",
+    "milestonesToDate": "Erreichte Meilensteine bis einschließlich dieses Abschlags",
+    "milestonesThisTerm": "In diesem Abschlag erreicht: {{list}}",
+    "noMilestone": "In diesem Abschlag wurde kein Meilenstein erreicht.",
+    "contractNumber": "Vertrag {{number}}",
+    "signContractor": "Auftragnehmer",
+    "signClient": "Auftraggeber"
   },
   "measurements": {
     "count": "Anz.",

@@ -85,7 +85,13 @@
     "vat": "مالیات بر ارزش افزوده",
     "payableIncl": "قابل پرداخت با مالیات بر ارزش افزوده",
     "provisional": "پیش‌نویس: این صورت‌وضعیت هنوز قفل نشده است.",
-    "lockedOn": "در {{date}} قفل شد."
+    "lockedOn": "در {{date}} قفل شد.",
+    "milestonesToDate": "رویدادهای کلیدی محقق‌شده تا پایان این صورت‌وضعیت",
+    "milestonesThisTerm": "محقق‌شده در این صورت‌وضعیت: {{list}}",
+    "noMilestone": "در این صورت‌وضعیت هیچ رویداد کلیدی محقق نشده است.",
+    "contractNumber": "قرارداد {{number}}",
+    "signContractor": "پیمانکار",
+    "signClient": "کارفرما"
   },
   "measurements": {
     "count": "تعداد",

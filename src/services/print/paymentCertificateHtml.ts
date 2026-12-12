@@ -47,7 +47,8 @@ export function paymentCertificateLines(certificate: PaymentCertificate, ctx: Re
   const line = (label: string, amount: number, strong = false, shareText = ''): PaymentCertificateLine => ({ label, share: shareText, amount, strong });
   const lines = [
     line(t('totals.contractSumExclVat'), certificate.contractSum),
-    line(t('certificate.valueToDate'), certificate.valueToDate, false, certificate.share === null ? '' : `${share.format(certificate.share * 100)}%`),
+    line(t(certificate.basis === 'milestones' ? 'certificate.milestonesToDate' : 'certificate.valueToDate'), certificate.valueToDate, false,
+      certificate.share === null ? '' : `${share.format(certificate.share * 100)}%`),
     line(t('certificate.lessPrevious'), certificate.previous),
     line(t('progress.thisTerm'), certificate.thisTerm, true),
   ];
@@ -66,15 +67,42 @@ export function paymentCertificateNote(certificate: PaymentCertificate, ctx: Rep
   return certificate.lockedDate ? ctx.t('certificate.lockedOn', { date: dateText(certificate.lockedDate, ctx.intlLocale) }) : ctx.t('certificate.provisional');
 }
 
+/** With a milestone schedule: which milestones this term reached; null when the term follows the measured work. */
+export function paymentCertificateMilestones(certificate: PaymentCertificate, ctx: ReportContext): string | null {
+  if (certificate.basis !== 'milestones') return null;
+  if (certificate.milestones.length === 0) return ctx.t('certificate.noMilestone');
+  const share = new Intl.NumberFormat(ctx.intlLocale, { maximumFractionDigits: 1 });
+  const list = certificate.milestones.map(({ description, percent }) => (description.trim() ? `${description.trim()} (${share.format(percent)}%)` : `${share.format(percent)}%`));
+  return ctx.t('certificate.milestonesThisTerm', { list: list.join(', ') });
+}
+
+/** "Contract 2026-014 · Termijn 2 · t/m 30 november 2026": the term, with the contract reference in front when there is one. */
+export function paymentCertificateTermLine(certificate: PaymentCertificate, ctx: ReportContext): string {
+  const term = progressTermLine(certificate, ctx);
+  return certificate.contractNumber ? `${ctx.t('certificate.contractNumber', { number: certificate.contractNumber })} · ${term}` : term;
+}
+
+/** Place and date, and a line to sign on for each party; empty when the contract data do not ask for it. */
+export function paymentCertificateSigningHtml(certificate: PaymentCertificate | null, ctx: ReportContext): string {
+  const signing = certificate?.signing;
+  if (!signing) return '';
+  const placeDate = [signing.place, dateText(signing.date, ctx.intlLocale)].filter(Boolean).join(', ');
+  const party = (label: string, name: string) => `<div class="certificate-sign"><strong>${escapeHtml(label)}</strong><span>${escapeHtml(name)}</span></div>`;
+  return `<div class="certificate-signing"><p>${escapeHtml(placeDate)}</p><div class="certificate-signs">`
+    + party(ctx.t('certificate.signContractor'), signing.contractor) + party(ctx.t('certificate.signClient'), signing.client) + '</div></div>';
+}
+
 export function paymentCertificateRowsHtml(certificate: PaymentCertificate | null, ctx: ReportContext): string {
   if (!certificate) return `<tr><td colspan="${COLS}" class="desc progress-empty">${escapeHtml(ctx.t('progress.none'))}</td></tr>`;
   const amount = new Intl.NumberFormat(ctx.intlLocale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  let html = `<tr class="progress-term"><td colspan="${COLS}" class="desc">${escapeHtml(progressTermLine(certificate, ctx))}</td></tr>`;
+  let html = `<tr class="progress-term"><td colspan="${COLS}" class="desc">${escapeHtml(paymentCertificateTermLine(certificate, ctx))}</td></tr>`;
   for (const line of paymentCertificateLines(certificate, ctx)) {
     html += `<tr${line.strong ? ' class="certificate-strong"' : ''}><td class="desc">${escapeHtml(line.label)}</td>`
       + `<td class="number">${escapeHtml(line.share)}</td><td class="number">${amount.format(line.amount)}</td></tr>`;
   }
   html += `<tr class="progress-note"><td colspan="${COLS}" class="desc">${escapeHtml(paymentCertificateNote(certificate, ctx))}</td></tr>`;
+  const milestones = paymentCertificateMilestones(certificate, ctx);
+  if (milestones) html += `<tr class="progress-note"><td colspan="${COLS}" class="desc">${escapeHtml(milestones)}</td></tr>`;
   if (certificate.missing > 0) {
     html += `<tr class="progress-note"><td colspan="${COLS}" class="desc">${escapeHtml(ctx.t('progress.missing', { number: certificate.missing }))}</td></tr>`;
   }
@@ -84,4 +112,9 @@ export function paymentCertificateRowsHtml(certificate: PaymentCertificate | nul
 /** Extra styling for the certificate in the HTML print, on top of that of the state of the work. */
 export const PAYMENT_CERTIFICATE_CSS = `
 .certificate-strong td { font-weight: 700; border-top: 1.4px solid #1a1a1a; }
+.certificate-signing { margin-top: 9mm; break-inside: avoid; }
+.certificate-signing p { margin: 0; }
+.certificate-signs { display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; margin-top: 18mm; }
+.certificate-sign { border-top: 1px solid #1a1a1a; padding-top: 1.2mm; }
+.certificate-sign strong, .certificate-sign span { display: block; }
 `;

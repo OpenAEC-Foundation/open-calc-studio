@@ -438,7 +438,12 @@
     "contractSum": "계약 금액(부가세 별도, {{symbol}})",
     "contractSumHelp": "비워 두면 견적 합계를 사용합니다: {{amount}}",
     "retention": "기성당 유보금(%)",
-    "advance": "선급금(부가세 별도, {{symbol}})"
+    "advance": "선급금(부가세 별도, {{symbol}})",
+    "signing": "기성 청구서 서명",
+    "signContractor": "시공사 측 서명자",
+    "signClient": "발주처 측 서명자",
+    "signPlace": "장소",
+    "signBoxes": "서명란 인쇄"
   },
   "execution": {
     "intro": "기성별로 공사가 어디까지 진행되었는지 기록합니다.",
@@ -485,7 +490,17 @@
     "lockEarlierConfirm": "아직 열려 있는 이전 기성도 함께 잠깁니다. 계속할까요?",
     "unlockLaterFirst": "이후 기성의 잠금을 먼저 해제하세요.",
     "lockedTab": "잠김",
-    "noPosts": "이 견적에는 아직 항목이 없습니다."
+    "noPosts": "이 견적에는 아직 항목이 없습니다.",
+    "milestones": "마일스톤",
+    "milestone": "마일스톤",
+    "milestoneAdd": "마일스톤 추가",
+    "milestoneRemove": "마일스톤 삭제",
+    "milestoneReachedIn": "달성 기성",
+    "milestoneNotYet": "미달성",
+    "milestonesIntro": "마일스톤 지급 방식에서는 마일스톤을 달성할 때마다 발주처가 계약 금액의 정해진 비율을 지급합니다. 마일스톤이 없으면 기성 청구서는 공사 진행 상태를 따릅니다.",
+    "milestonesBasis": "기성 청구서는 이 마일스톤으로 계산합니다.",
+    "milestonesNotWhole": "마일스톤 합계가 100%가 아니라 {{percent}}%입니다.",
+    "milestonesReached": "{{percent}}% 달성"
   },
   "reportLogo": {
     "title": "보고서 로고",

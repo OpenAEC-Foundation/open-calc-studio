@@ -85,7 +85,13 @@
     "vat": "IVA",
     "payableIncl": "A pagar com IVA",
     "provisional": "Provisório: este auto ainda não está bloqueado.",
-    "lockedOn": "Bloqueado em {{date}}."
+    "lockedOn": "Bloqueado em {{date}}.",
+    "milestonesToDate": "Marcos atingidos até este auto, inclusive",
+    "milestonesThisTerm": "Atingidos neste auto: {{list}}",
+    "noMilestone": "Não foi atingido nenhum marco neste auto.",
+    "contractNumber": "Contrato {{number}}",
+    "signContractor": "Empreiteiro",
+    "signClient": "Dono de obra"
   },
   "measurements": {
     "count": "N.º",

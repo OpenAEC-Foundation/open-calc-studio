@@ -85,7 +85,13 @@
     "vat": "TVA",
     "payableIncl": "De plată cu TVA",
     "provisional": "Provizoriu: această situație nu este încă blocată.",
-    "lockedOn": "Blocată la {{date}}."
+    "lockedOn": "Blocată la {{date}}.",
+    "milestonesToDate": "Jaloane atinse până la această situație inclusiv",
+    "milestonesThisTerm": "Atinse în această situație: {{list}}",
+    "noMilestone": "În această situație nu a fost atins niciun jalon.",
+    "contractNumber": "Contract {{number}}",
+    "signContractor": "Antreprenor",
+    "signClient": "Beneficiar"
   },
   "measurements": {
     "count": "Nr.",

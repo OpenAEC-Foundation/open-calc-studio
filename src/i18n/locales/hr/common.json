@@ -438,7 +438,12 @@
     "contractSum": "Ugovorena cijena bez PDV-a ({{symbol}})",
     "contractSumHelp": "Ostavite prazno za ukupni iznos troškovnika: {{amount}}",
     "retention": "Zadržano po situaciji (%)",
-    "advance": "Predujam bez PDV-a ({{symbol}})"
+    "advance": "Predujam bez PDV-a ({{symbol}})",
+    "signing": "Potpisivanje privremene situacije",
+    "signContractor": "Za izvođača",
+    "signClient": "Za naručitelja",
+    "signPlace": "Mjesto",
+    "signBoxes": "Ispiši polja za potpis"
   },
   "execution": {
     "intro": "Za svaku situaciju zabilježite dokle su radovi stigli.",
@@ -485,7 +490,17 @@
     "lockEarlierConfirm": "Ranije situacije koje su još otvorene također će se zaključati. Nastaviti?",
     "unlockLaterFirst": "Najprije otključajte kasnije situacije.",
     "lockedTab": "zaključano",
-    "noPosts": "Ovaj troškovnik još nema stavke."
+    "noPosts": "Ovaj troškovnik još nema stavke.",
+    "milestones": "Prekretnice",
+    "milestone": "Prekretnica",
+    "milestoneAdd": "Dodaj prekretnicu",
+    "milestoneRemove": "Obriši prekretnicu",
+    "milestoneReachedIn": "Postignuta u",
+    "milestoneNotYet": "još ne",
+    "milestonesIntro": "Kod plana plaćanja po prekretnicama naručitelj plaća fiksni dio ugovorene cijene čim se prekretnica postigne. Bez prekretnica privremena situacija prati stanje radova.",
+    "milestonesBasis": "Privremena situacija računa s ovim prekretnicama.",
+    "milestonesNotWhole": "Zbroj prekretnica je {{percent}} %, a ne 100 %.",
+    "milestonesReached": "Postignuto {{percent}} %"
   },
   "reportLogo": {
     "title": "Logotip izvještaja",

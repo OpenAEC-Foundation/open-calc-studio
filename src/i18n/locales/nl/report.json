@@ -85,7 +85,13 @@
     "vat": "BTW",
     "payableIncl": "Te betalen incl. BTW",
     "provisional": "Voorlopig: deze termijn is nog niet vastgezet.",
-    "lockedOn": "Vastgezet op {{date}}."
+    "lockedOn": "Vastgezet op {{date}}.",
+    "milestonesToDate": "Bereikte mijlpalen t/m deze termijn",
+    "milestonesThisTerm": "In deze termijn bereikt: {{list}}",
+    "noMilestone": "In deze termijn is geen mijlpaal bereikt.",
+    "contractNumber": "Contract {{number}}",
+    "signContractor": "Opdrachtnemer",
+    "signClient": "Opdrachtgever"
   },
   "measurements": {
     "count": "Aant.",

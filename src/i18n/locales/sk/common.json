@@ -440,7 +440,12 @@
     "contractSum": "Zmluvná cena bez DPH ({{symbol}})",
     "contractSumHelp": "Nechajte prázdne, aby platil súčet rozpočtu: {{amount}}",
     "retention": "Zádržné z každej fakturácie (%)",
-    "advance": "Záloha bez DPH ({{symbol}})"
+    "advance": "Záloha bez DPH ({{symbol}})",
+    "signing": "Podpis zisťovacieho protokolu",
+    "signContractor": "Za zhotoviteľa",
+    "signClient": "Za objednávateľa",
+    "signPlace": "Miesto",
+    "signBoxes": "Tlačiť polia na podpis"
   },
   "execution": {
     "intro": "Pri každej fakturácii zaznamenajte, ako ďaleko sú práce.",
@@ -487,7 +492,17 @@
     "lockEarlierConfirm": "Skoršie fakturácie, ktoré sú ešte otvorené, sa uzamknú tiež. Pokračovať?",
     "unlockLaterFirst": "Najprv odomknite neskoršie fakturácie.",
     "lockedTab": "uzamknuté",
-    "noPosts": "Tento rozpočet zatiaľ nemá žiadne položky."
+    "noPosts": "Tento rozpočet zatiaľ nemá žiadne položky.",
+    "milestones": "Míľniky",
+    "milestone": "Míľnik",
+    "milestoneAdd": "Pridať míľnik",
+    "milestoneRemove": "Zmazať míľnik",
+    "milestoneReachedIn": "Dosiahnutý v",
+    "milestoneNotYet": "zatiaľ nie",
+    "milestonesIntro": "Pri platobnom kalendári podľa míľnikov platí objednávateľ pevnú časť zmluvnej ceny, len čo je míľnik dosiahnutý. Bez míľnikov sa zisťovací protokol riadi stavom prác.",
+    "milestonesBasis": "Zisťovací protokol počíta s týmito míľnikmi.",
+    "milestonesNotWhole": "Súčet míľnikov je {{percent}} %, nie 100 %.",
+    "milestonesReached": "Dosiahnuté {{percent}} %"
   },
   "reportLogo": {
     "title": "Logo v zostave",

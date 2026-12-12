@@ -438,7 +438,12 @@
     "contractSum": "Auftragssumme netto ({{symbol}})",
     "contractSumHelp": "Leer lassen, um der Kalkulationssumme zu folgen: {{amount}}",
     "retention": "Sicherheitseinbehalt je Abschlag (%)",
-    "advance": "Vorauszahlung netto ({{symbol}})"
+    "advance": "Vorauszahlung netto ({{symbol}})",
+    "signing": "Unterzeichnung der Abschlagsrechnung",
+    "signContractor": "Für den Auftragnehmer",
+    "signClient": "Für den Auftraggeber",
+    "signPlace": "Ort",
+    "signBoxes": "Unterschriftsfelder drucken"
   },
   "execution": {
     "intro": "Halten Sie je Abschlag fest, wie weit die Arbeiten sind.",
@@ -485,7 +490,17 @@
     "lockEarlierConfirm": "Frühere Abschläge, die noch offen sind, werden ebenfalls festgeschrieben. Fortfahren?",
     "unlockLaterFirst": "Öffnen Sie zuerst die späteren Abschläge wieder.",
     "lockedTab": "festgeschrieben",
-    "noPosts": "Diese Kalkulation hat noch keine Positionen."
+    "noPosts": "Diese Kalkulation hat noch keine Positionen.",
+    "milestones": "Meilensteine",
+    "milestone": "Meilenstein",
+    "milestoneAdd": "Meilenstein hinzufügen",
+    "milestoneRemove": "Meilenstein löschen",
+    "milestoneReachedIn": "Erreicht in",
+    "milestoneNotYet": "noch nicht",
+    "milestonesIntro": "Bei einem Zahlungsplan nach Meilensteinen zahlt der Auftraggeber einen festen Anteil der Auftragssumme, sobald ein Meilenstein erreicht ist. Ohne Meilensteine folgt die Abschlagsrechnung dem Leistungsstand.",
+    "milestonesBasis": "Die Abschlagsrechnung rechnet mit diesen Meilensteinen.",
+    "milestonesNotWhole": "Die Meilensteine ergeben zusammen {{percent}} %, nicht 100 %.",
+    "milestonesReached": "{{percent}} % erreicht"
   },
   "reportLogo": {
     "title": "Berichtslogo",

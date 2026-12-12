@@ -11,7 +11,7 @@ import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
 import { MEASUREMENT_SHEET_COLUMNS, MEASUREMENT_SHEET_CSS, measurementSheetRowsHtml } from './measurementSheetHtml';
 import { PROGRESS_REPORT_COLUMNS, PROGRESS_REPORT_CSS, progressReportRowsHtml } from './progressReportHtml';
 import { progressReportFor } from './progressReportRequest';
-import { PAYMENT_CERTIFICATE_COLUMNS, PAYMENT_CERTIFICATE_CSS, paymentCertificateRowsHtml } from './paymentCertificateHtml';
+import { PAYMENT_CERTIFICATE_COLUMNS, PAYMENT_CERTIFICATE_CSS, paymentCertificateRowsHtml, paymentCertificateSigningHtml } from './paymentCertificateHtml';
 import { paymentCertificateFor } from './paymentCertificateRequest';
 
 function escapeHtml(text: string): string {
@@ -359,7 +359,8 @@ function buildHtml(
 
   if (view === 'afmetingenstaat') tableRows = measurementSheetRowsHtml(buildMeasurementSheet(items, measurementDecimalsOf(schedule)), ctx);
   if (view === 'standvanhetwerk') tableRows = progressReportRowsHtml(progressReportFor(view, items, schedule), ctx);
-  if (view === 'termijnstaat') tableRows = paymentCertificateRowsHtml(paymentCertificateFor(view, items, schedule), ctx);
+  const certificate = paymentCertificateFor(view, items, schedule);
+  if (view === 'termijnstaat') tableRows = paymentCertificateRowsHtml(certificate, ctx);
 
   // Staartkosten section (only for views with total column)
   if (hasTotalCol && hasStaart && breakdown) {
@@ -559,6 +560,7 @@ ${companyInfo?.logoRight ? `<img class="report-logo-right" src="${companyInfo.lo
   <thead><tr>${headers}</tr></thead>
   <tbody>${tableRows}</tbody>
 </table>
+${paymentCertificateSigningHtml(certificate, ctx)}
 <div class="footer">
   <span>Open Calc Studio - ${escapeHtml(schedule.name || t('views.budget'))}</span>
   <span>${today}</span>

@@ -472,7 +472,12 @@
     "contractSum": "Aanneemsom excl. btw ({{symbol}})",
     "contractSumHelp": "Leeg laten volgt het totaal van de begroting: {{amount}}",
     "retention": "Inhouding per termijn (%)",
-    "advance": "Voorschot excl. btw ({{symbol}})"
+    "advance": "Voorschot excl. btw ({{symbol}})",
+    "signing": "Ondertekening termijnstaat",
+    "signContractor": "Namens opdrachtnemer",
+    "signClient": "Namens opdrachtgever",
+    "signPlace": "Plaats",
+    "signBoxes": "Vakken om te tekenen afdrukken"
   },
   "execution": {
     "intro": "Leg per termijn vast hoe ver het werk is.",
@@ -519,7 +524,17 @@
     "lockEarlierConfirm": "Eerdere termijnen die nog open staan worden ook vastgezet. Doorgaan?",
     "unlockLaterFirst": "Zet eerst de latere termijnen open.",
     "lockedTab": "vastgezet",
-    "noPosts": "Deze begroting heeft nog geen posten."
+    "noPosts": "Deze begroting heeft nog geen posten.",
+    "milestones": "Mijlpalen",
+    "milestone": "Mijlpaal",
+    "milestoneAdd": "Mijlpaal toevoegen",
+    "milestoneRemove": "Mijlpaal verwijderen",
+    "milestoneReachedIn": "Bereikt in",
+    "milestoneNotYet": "nog niet",
+    "milestonesIntro": "Met een mijlpalenregeling betaalt de opdrachtgever een vast deel van de aanneemsom zodra een mijlpaal bereikt is. Zonder mijlpalen volgt de termijnstaat de stand van het werk.",
+    "milestonesBasis": "De termijnstaat rekent met deze mijlpalen.",
+    "milestonesNotWhole": "De mijlpalen tellen op tot {{percent}}%, niet tot 100%.",
+    "milestonesReached": "{{percent}}% bereikt"
   },
   "reportLogo": {
     "title": "Rapport-logo",

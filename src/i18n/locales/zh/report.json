@@ -85,7 +85,13 @@
     "vat": "增值税",
     "payableIncl": "应付金额（含增值税）",
     "provisional": "暂定：本期尚未锁定。",
-    "lockedOn": "已于 {{date}} 锁定。"
+    "lockedOn": "已于 {{date}} 锁定。",
+    "milestonesToDate": "截至本期（含）已达成的里程碑",
+    "milestonesThisTerm": "本期达成：{{list}}",
+    "noMilestone": "本期未达成里程碑。",
+    "contractNumber": "合同 {{number}}",
+    "signContractor": "承包商",
+    "signClient": "业主"
   },
   "measurements": {
     "count": "数量",

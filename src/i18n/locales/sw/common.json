@@ -438,7 +438,12 @@
     "contractSum": "Bei ya mkataba bila VAT ({{symbol}})",
     "contractSumHelp": "Acha wazi ili kufuata jumla ya makadirio: {{amount}}",
     "retention": "Kiasi kinachozuiliwa kwa kila hati (%)",
-    "advance": "Malipo ya awali bila VAT ({{symbol}})"
+    "advance": "Malipo ya awali bila VAT ({{symbol}})",
+    "signing": "Kusaini hati ya malipo",
+    "signContractor": "Kwa niaba ya mkandarasi",
+    "signClient": "Kwa niaba ya mteja",
+    "signPlace": "Mahali",
+    "signBoxes": "Chapisha visanduku vya saini"
   },
   "execution": {
     "intro": "Rekodi kwa kila awamu kazi imefikia wapi.",
@@ -485,7 +490,17 @@
     "lockEarlierConfirm": "Awamu zilizopita ambazo bado ziko wazi zitafungwa pia. Endelea?",
     "unlockLaterFirst": "Fungua kwanza awamu zinazofuata.",
     "lockedTab": "imefungwa",
-    "noPosts": "Makadirio haya bado hayana vipengele."
+    "noPosts": "Makadirio haya bado hayana vipengele.",
+    "milestones": "Hatua muhimu",
+    "milestone": "Hatua muhimu",
+    "milestoneAdd": "Ongeza hatua muhimu",
+    "milestoneRemove": "Futa hatua muhimu",
+    "milestoneReachedIn": "Imefikiwa katika",
+    "milestoneNotYet": "bado",
+    "milestonesIntro": "Kwa ratiba ya malipo kwa hatua muhimu, mteja hulipa sehemu maalum ya bei ya mkataba mara hatua muhimu inapofikiwa. Bila hatua muhimu, hati ya malipo hufuata maendeleo ya kazi.",
+    "milestonesBasis": "Hati ya malipo hukokotolewa kwa hatua hizi muhimu.",
+    "milestonesNotWhole": "Hatua muhimu zinajumlisha {{percent}}%, si 100%.",
+    "milestonesReached": "{{percent}}% imefikiwa"
   },
   "reportLogo": {
     "title": "Nembo ya ripoti",

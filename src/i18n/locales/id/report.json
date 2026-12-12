@@ -85,7 +85,13 @@
     "vat": "PPN",
     "payableIncl": "Harus dibayar termasuk PPN",
     "provisional": "Sementara: termin ini belum dikunci.",
-    "lockedOn": "Dikunci pada {{date}}."
+    "lockedOn": "Dikunci pada {{date}}.",
+    "milestonesToDate": "Tonggak yang tercapai sampai dengan termin ini",
+    "milestonesThisTerm": "Tercapai pada termin ini: {{list}}",
+    "noMilestone": "Tidak ada tonggak yang tercapai pada termin ini.",
+    "contractNumber": "Kontrak {{number}}",
+    "signContractor": "Kontraktor",
+    "signClient": "Pemberi tugas"
   },
   "measurements": {
     "count": "Jml",

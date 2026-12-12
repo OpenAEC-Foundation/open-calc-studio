@@ -85,7 +85,13 @@
     "vat": "SST",
     "payableIncl": "Perlu dibayar termasuk SST",
     "provisional": "Sementara: bayaran ini belum dikunci.",
-    "lockedOn": "Dikunci pada {{date}}."
+    "lockedOn": "Dikunci pada {{date}}.",
+    "milestonesToDate": "Tonggak yang dicapai sehingga dan termasuk bayaran ini",
+    "milestonesThisTerm": "Dicapai dalam bayaran ini: {{list}}",
+    "noMilestone": "Tiada tonggak dicapai dalam bayaran ini.",
+    "contractNumber": "Kontrak {{number}}",
+    "signContractor": "Kontraktor",
+    "signClient": "Klien"
   },
   "measurements": {
     "count": "Bil.",

@@ -85,7 +85,13 @@
     "vat": "IVA",
     "payableIncl": "Da pagare IVA inclusa",
     "provisional": "Provvisorio: questo stato di avanzamento non è ancora bloccato.",
-    "lockedOn": "Bloccato il {{date}}."
+    "lockedOn": "Bloccato il {{date}}.",
+    "milestonesToDate": "Milestone raggiunte fino a questo stato di avanzamento compreso",
+    "milestonesThisTerm": "Raggiunte in questo stato di avanzamento: {{list}}",
+    "noMilestone": "In questo stato di avanzamento non è stata raggiunta alcuna milestone.",
+    "contractNumber": "Contratto {{number}}",
+    "signContractor": "Impresa appaltatrice",
+    "signClient": "Committente"
   },
   "measurements": {
     "count": "N.",

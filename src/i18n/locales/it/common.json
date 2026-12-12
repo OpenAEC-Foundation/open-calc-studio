@@ -438,7 +438,12 @@
     "contractSum": "Importo contrattuale IVA esclusa ({{symbol}})",
     "contractSumHelp": "Lasciare vuoto per seguire il totale del preventivo: {{amount}}",
     "retention": "Ritenuta per stato di avanzamento (%)",
-    "advance": "Anticipazione IVA esclusa ({{symbol}})"
+    "advance": "Anticipazione IVA esclusa ({{symbol}})",
+    "signing": "Firma del certificato di pagamento",
+    "signContractor": "Per l'impresa appaltatrice",
+    "signClient": "Per il committente",
+    "signPlace": "Luogo",
+    "signBoxes": "Stampa i riquadri per la firma"
   },
   "execution": {
     "intro": "Registra per ogni stato di avanzamento a che punto sono i lavori.",
@@ -485,7 +490,17 @@
     "lockEarlierConfirm": "Anche gli stati precedenti ancora aperti vengono bloccati. Continuare?",
     "unlockLaterFirst": "Sblocca prima gli stati successivi.",
     "lockedTab": "bloccato",
-    "noPosts": "Questo preventivo non ha ancora voci."
+    "noPosts": "Questo preventivo non ha ancora voci.",
+    "milestones": "Milestone",
+    "milestone": "Milestone",
+    "milestoneAdd": "Aggiungi milestone",
+    "milestoneRemove": "Elimina milestone",
+    "milestoneReachedIn": "Raggiunta in",
+    "milestoneNotYet": "non ancora",
+    "milestonesIntro": "Con un piano di pagamenti a milestone il committente paga una quota fissa dell'importo contrattuale al raggiungimento di una milestone. Senza milestone il certificato di pagamento segue lo stato dei lavori.",
+    "milestonesBasis": "Il certificato di pagamento è calcolato con queste milestone.",
+    "milestonesNotWhole": "Le milestone sommano al {{percent}}%, non al 100%.",
+    "milestonesReached": "{{percent}}% raggiunto"
   },
   "reportLogo": {
     "title": "Logo del report",

@@ -85,7 +85,13 @@
     "vat": "부가세",
     "payableIncl": "지급액(부가세 포함)",
     "provisional": "잠정: 이 기성은 아직 잠기지 않았습니다.",
-    "lockedOn": "{{date}}에 잠갔습니다."
+    "lockedOn": "{{date}}에 잠갔습니다.",
+    "milestonesToDate": "이번 기성까지 달성한 마일스톤",
+    "milestonesThisTerm": "이번 기성에서 달성: {{list}}",
+    "noMilestone": "이번 기성에서 달성한 마일스톤이 없습니다.",
+    "contractNumber": "계약 {{number}}",
+    "signContractor": "시공사",
+    "signClient": "발주처"
   },
   "measurements": {
     "count": "개수",

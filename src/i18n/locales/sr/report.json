@@ -85,7 +85,13 @@
     "vat": "ПДВ",
     "payableIncl": "За плаћање са ПДВ-ом",
     "provisional": "Нацрт: ова ситуација још није закључана.",
-    "lockedOn": "Закључано {{date}}."
+    "lockedOn": "Закључано {{date}}.",
+    "milestonesToDate": "Постигнуте прекретнице закључно са овом ситуацијом",
+    "milestonesThisTerm": "Постигнуто у овој ситуацији: {{list}}",
+    "noMilestone": "У овој ситуацији није постигнута ниједна прекретница.",
+    "contractNumber": "Уговор {{number}}",
+    "signContractor": "Извођач",
+    "signClient": "Наручилац"
   },
   "measurements": {
     "count": "Ком.",

@@ -208,6 +208,16 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 [data-oa-theme^="high-contrast"] .exec-quantity { border-color: var(--oa-border); }
 .exec-over { color: var(--oa-warning); font-weight: var(--oa-weight-semibold); }
 
+/* The milestone payment schedule: a short table, the name takes the room. */
+.oa-table.exec-table.exec-milestones { width: auto; min-width: min(100%, 640px); }
+.oa-table.exec-table.exec-milestones thead th { top: 0; }
+.oa-table.exec-table td.exec-input--text { width: auto; min-width: 260px; }
+.exec-quantity.exec-milestone-name { text-align: start; font-family: inherit; font-variant-numeric: normal; }
+.oa-table.exec-table td.exec-milestone-term { padding: 0 2px; }
+.oa-table.exec-table td.exec-milestone-remove { width: 28px; padding: 0; text-align: center; }
+.exec-milestones-foot { display: flex; align-items: center; gap: 16px; padding: 6px 8px; font-size: var(--oa-size-label); color: var(--oa-text-secondary); }
+.exec-milestones-foot p { margin: 0; }
+
 .exec-warnings {
   display: flex;
   flex-wrap: wrap;

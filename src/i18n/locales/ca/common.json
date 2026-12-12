@@ -438,7 +438,12 @@
     "contractSum": "Import del contracte sense IVA ({{symbol}})",
     "contractSumHelp": "Deixeu-ho buit per seguir el total del pressupost: {{amount}}",
     "retention": "Retenció per certificació (%)",
-    "advance": "Bestreta sense IVA ({{symbol}})"
+    "advance": "Bestreta sense IVA ({{symbol}})",
+    "signing": "Signatura de la certificació d'obra",
+    "signContractor": "En nom del contractista",
+    "signClient": "En nom del client",
+    "signPlace": "Lloc",
+    "signBoxes": "Imprimeix els requadres de signatura"
   },
   "execution": {
     "intro": "Registreu per certificació fins on ha arribat l'obra.",
@@ -485,7 +490,17 @@
     "lockEarlierConfirm": "Les certificacions anteriors que encara estan obertes també es bloquegen. Voleu continuar?",
     "unlockLaterFirst": "Desbloquegeu primer les certificacions posteriors.",
     "lockedTab": "bloquejada",
-    "noPosts": "Aquest pressupost encara no té partides."
+    "noPosts": "Aquest pressupost encara no té partides.",
+    "milestones": "Fites",
+    "milestone": "Fita",
+    "milestoneAdd": "Afegeix una fita",
+    "milestoneRemove": "Elimina la fita",
+    "milestoneReachedIn": "Assolida a",
+    "milestoneNotYet": "encara no",
+    "milestonesIntro": "Amb un pla de pagaments per fites, el client paga una part fixa de l'import del contracte quan s'assoleix una fita. Sense fites, la certificació d'obra segueix l'estat de l'obra.",
+    "milestonesBasis": "La certificació d'obra es calcula amb aquestes fites.",
+    "milestonesNotWhole": "Les fites sumen {{percent}} %, no 100 %.",
+    "milestonesReached": "{{percent}} % assolit"
   },
   "reportLogo": {
     "title": "Logotip de l'informe",

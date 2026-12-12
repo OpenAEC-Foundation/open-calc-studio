@@ -439,7 +439,12 @@
     "contractSum": "Valoarea contractului fără TVA ({{symbol}})",
     "contractSumHelp": "Lăsați gol pentru a urma totalul devizului: {{amount}}",
     "retention": "Reținere pe situație de plată (%)",
-    "advance": "Avans fără TVA ({{symbol}})"
+    "advance": "Avans fără TVA ({{symbol}})",
+    "signing": "Semnarea situației de plată",
+    "signContractor": "În numele antreprenorului",
+    "signClient": "În numele beneficiarului",
+    "signPlace": "Localitate",
+    "signBoxes": "Tipărește casetele de semnătură"
   },
   "execution": {
     "intro": "Înregistrați pentru fiecare situație stadiul lucrărilor.",
@@ -486,7 +491,17 @@
     "lockEarlierConfirm": "Situațiile anterioare care sunt încă deschise vor fi blocate și ele. Continuați?",
     "unlockLaterFirst": "Deblocați mai întâi situațiile ulterioare.",
     "lockedTab": "blocată",
-    "noPosts": "Acest deviz nu are încă articole."
+    "noPosts": "Acest deviz nu are încă articole.",
+    "milestones": "Jaloane",
+    "milestone": "Jalon",
+    "milestoneAdd": "Adăugare jalon",
+    "milestoneRemove": "Ștergere jalon",
+    "milestoneReachedIn": "Atins în",
+    "milestoneNotYet": "încă nu",
+    "milestonesIntro": "Cu un grafic de plăți pe jaloane, beneficiarul plătește o parte fixă din valoarea contractului de îndată ce un jalon este atins. Fără jaloane, situația de plată urmează stadiul lucrărilor.",
+    "milestonesBasis": "Situația de plată se calculează cu aceste jaloane.",
+    "milestonesNotWhole": "Jaloanele însumează {{percent}}%, nu 100%.",
+    "milestonesReached": "{{percent}}% atins"
   },
   "reportLogo": {
     "title": "Logo raport",

@@ -438,7 +438,12 @@
     "contractSum": "Nilai kontrak belum termasuk PPN ({{symbol}})",
     "contractSumHelp": "Kosongkan untuk mengikuti total estimasi: {{amount}}",
     "retention": "Retensi per termin (%)",
-    "advance": "Uang muka belum termasuk PPN ({{symbol}})"
+    "advance": "Uang muka belum termasuk PPN ({{symbol}})",
+    "signing": "Penandatanganan sertifikat pembayaran",
+    "signContractor": "Atas nama kontraktor",
+    "signClient": "Atas nama pemberi tugas",
+    "signPlace": "Tempat",
+    "signBoxes": "Cetak kotak tanda tangan"
   },
   "execution": {
     "intro": "Catat per termin sejauh mana pekerjaan berjalan.",
@@ -485,7 +490,17 @@
     "lockEarlierConfirm": "Termin sebelumnya yang masih terbuka juga akan dikunci. Lanjutkan?",
     "unlockLaterFirst": "Buka dulu kunci termin-termin berikutnya.",
     "lockedTab": "terkunci",
-    "noPosts": "Estimasi ini belum memiliki item."
+    "noPosts": "Estimasi ini belum memiliki item.",
+    "milestones": "Tonggak",
+    "milestone": "Tonggak",
+    "milestoneAdd": "Tambah tonggak",
+    "milestoneRemove": "Hapus tonggak",
+    "milestoneReachedIn": "Tercapai pada",
+    "milestoneNotYet": "belum",
+    "milestonesIntro": "Dengan jadwal pembayaran per tonggak, pemberi tugas membayar bagian tetap dari nilai kontrak begitu sebuah tonggak tercapai. Tanpa tonggak, sertifikat pembayaran mengikuti kemajuan pekerjaan.",
+    "milestonesBasis": "Sertifikat pembayaran dihitung dengan tonggak ini.",
+    "milestonesNotWhole": "Jumlah tonggak {{percent}}%, bukan 100%.",
+    "milestonesReached": "{{percent}}% tercapai"
   },
   "reportLogo": {
     "title": "Logo laporan",

@@ -85,7 +85,13 @@
     "vat": "ภาษีมูลค่าเพิ่ม",
     "payableIncl": "ยอดที่ต้องชำระรวมภาษีมูลค่าเพิ่ม",
     "provisional": "ชั่วคราว: งวดนี้ยังไม่ได้ล็อก",
-    "lockedOn": "ล็อกเมื่อ {{date}}"
+    "lockedOn": "ล็อกเมื่อ {{date}}",
+    "milestonesToDate": "หมุดหมายที่บรรลุถึงงวดนี้",
+    "milestonesThisTerm": "บรรลุในงวดนี้: {{list}}",
+    "noMilestone": "ไม่มีหมุดหมายที่บรรลุในงวดนี้",
+    "contractNumber": "สัญญาเลขที่ {{number}}",
+    "signContractor": "ผู้รับเหมา",
+    "signClient": "เจ้าของงาน"
   },
   "measurements": {
     "count": "จำนวน",

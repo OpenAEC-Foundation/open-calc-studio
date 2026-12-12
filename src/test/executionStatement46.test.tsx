@@ -332,7 +332,7 @@ describe('execution view', () => {
     });
   }
   /** The tabs above the table: "Alle termijnen" first, then one per term. */
-  const tabs = () => [...node.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  const tabs = () => [...node.querySelectorAll<HTMLButtonElement>('[role="tab"]:not([data-tab="milestones"])')];
   const chosenTab = () => node.querySelector<HTMLButtonElement>('[role="tab"][aria-selected="true"]')!;
   const tabNames = () => tabs().map(tab => tab.getAttribute('aria-label') ?? tab.textContent!);
   const pickTerm = (index: number) => act(async () => tabs()[index + 1].click());

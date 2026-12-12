@@ -9,7 +9,7 @@
  * A locked term (issue #142) carries the estimate as it stood when it was
  * locked; its statement is drawn from that copy, and it refuses changes.
  */
-import type { CostItem, ExecutionData, ExecutionLock, ExecutionLockRow, ExecutionTerm, PaymentTerms } from '@/types/costModel';
+import type { CostItem, ExecutionData, ExecutionLock, ExecutionLockRow, ExecutionTerm, PaymentMilestone, PaymentTerms } from '@/types/costModel';
 import { localIsoDate, parseLocalIsoDate } from '@/utils/localDate';
 
 const NONE: ExecutionData = { terms: [] };
@@ -53,6 +53,28 @@ export function nextPeriod(data: ExecutionData, today: string): { periodStart?: 
 }
 
 /** The copy of the estimate a locked term carries; anything unreadable reads as "not locked". */
+/** A stored milestone schedule; entries without an id, or with one seen before, are left out. */
+export function readMilestones(raw: unknown): PaymentMilestone[] {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set<string>();
+  const list: PaymentMilestone[] = [];
+  for (const entry of raw) {
+    if (!entry || typeof entry !== 'object') continue;
+    const e = entry as Record<string, unknown>;
+    if (typeof e.id !== 'string' || !e.id || seen.has(e.id)) continue;
+    seen.add(e.id);
+    const percent = typeof e.percent === 'number' && Number.isFinite(e.percent) ? Math.min(100, Math.max(0, e.percent)) : 0;
+    list.push({ id: e.id, description: typeof e.description === 'string' ? e.description : '', percent });
+  }
+  return list;
+}
+
+/** The share of the contract sum the milestones cover together, in percent: 100 when the schedule is complete. */
+export function milestonesTotal(milestones: readonly PaymentMilestone[] | undefined): number {
+  // Percentages are typed with a few decimals at most; the sum must not show floating-point dust.
+  return Math.round((milestones ?? []).reduce((sum, milestone) => sum + milestone.percent, 0) * 1e6) / 1e6;
+}
+
 function readLock(raw: unknown): ExecutionLock | undefined {
   if (!raw || typeof raw !== 'object') return undefined;
   const r = raw as Record<string, unknown>;
@@ -78,6 +100,8 @@ function readLock(raw: unknown): ExecutionLock | undefined {
     advancePayment: Math.max(0, number(r.advancePayment)), vatShare: Math.max(0, number(r.vatShare)), rows, missing: count(r.missing),
   };
   if (typeof r.vatPercent === 'number' && Number.isFinite(r.vatPercent) && r.vatPercent > 0) lock.vatPercent = r.vatPercent;
+  const milestones = readMilestones(r.milestones);
+  if (milestones.length > 0) lock.milestones = milestones;
   return lock;
 }
 
@@ -96,6 +120,10 @@ function readTerm(raw: unknown, seen: Set<string>): ExecutionTerm | null {
   if (typeof r.number === 'number' && Number.isInteger(r.number) && r.number > 0) term.number = r.number;
   if (isIsoDate(r.periodStart)) term.periodStart = r.periodStart;
   if (isIsoDate(r.periodEnd)) term.periodEnd = r.periodEnd;
+  if (Array.isArray(r.milestones)) {
+    const ids = [...new Set(r.milestones.filter((id): id is string => typeof id === 'string' && !!id))];
+    if (ids.length > 0) term.milestones = ids;
+  }
   const locked = readLock(r.locked);
   if (locked) term.locked = locked;
   return term;
@@ -103,10 +131,15 @@ function readTerm(raw: unknown, seen: Set<string>): ExecutionTerm | null {
 
 /** The stored terms; missing or broken data reads as "no terms". */
 export function readExecution(raw: unknown): ExecutionData {
-  const terms = (raw as { terms?: unknown } | null | undefined)?.terms;
-  if (!Array.isArray(terms)) return NONE;
+  const stored = raw as { terms?: unknown; milestones?: unknown } | null | undefined;
+  const milestones = readMilestones(stored?.milestones);
+  const terms = Array.isArray(stored?.terms) ? stored.terms : null;
+  if (!terms && milestones.length === 0) return NONE;
   const seen = new Set<string>();
-  return { terms: terms.map(term => readTerm(term, seen)).filter((term): term is ExecutionTerm => term !== null) };
+  return {
+    terms: (terms ?? []).map(term => readTerm(term, seen)).filter((term): term is ExecutionTerm => term !== null),
+    ...(milestones.length > 0 ? { milestones } : {}),
+  };
 }
 
 /**
@@ -124,13 +157,14 @@ export function addTerm(data: ExecutionData, id: string, period: { periodStart?:
   const term: ExecutionTerm = { id, number: (termNumbers(data).pop() ?? 0) + 1, description: '', quantities: {} };
   if (isIsoDate(period.periodStart)) term.periodStart = period.periodStart;
   if (isIsoDate(period.periodEnd)) term.periodEnd = period.periodEnd;
-  return { terms: [...data.terms, term] };
+  return { ...data, terms: [...data.terms, term] };
 }
 
 /** Changes the description or the period of a term; an empty date clears it. A locked term stays as it is. */
 export function updateTerm(data: ExecutionData, termId: string, patch: { description?: string; periodStart?: string; periodEnd?: string }): ExecutionData {
   if (isFrozen(data, termId)) return data;
   return {
+    ...data,
     terms: data.terms.map(term => {
       if (term.id !== termId) return term;
       const next: ExecutionTerm = { ...term };
@@ -150,13 +184,14 @@ export function updateTerm(data: ExecutionData, termId: string, patch: { descrip
 export function removeTerm(data: ExecutionData, termId: string): ExecutionData {
   if (!data.terms.some(term => term.id === termId) || isFrozen(data, termId)) return data;
   const numbers = termNumbers(data);
-  return { terms: data.terms.map((term, index) => ({ ...term, number: numbers[index] })).filter(term => term.id !== termId) };
+  return { ...data, terms: data.terms.map((term, index) => ({ ...term, number: numbers[index] })).filter(term => term.id !== termId) };
 }
 
 /** Sets what posts got executed in one term, by item id; zero removes an entry. A locked term stays as it is. */
 export function setTermQuantities(data: ExecutionData, termId: string, entries: Record<string, number>): ExecutionData {
   if (isFrozen(data, termId)) return data;
   return {
+    ...data,
     terms: data.terms.map(term => {
       if (term.id !== termId) return term;
       const quantities = { ...term.quantities };
@@ -387,9 +422,10 @@ export function lockTerm(data: ExecutionData, termId: string, items: readonly Co
       rows, missing: statement.missing,
     };
     if (terms.vatPercent !== undefined) lock.vatPercent = terms.vatPercent;
+    if (data.milestones?.length) lock.milestones = data.milestones.map(milestone => ({ ...milestone }));
     return lock;
   };
-  return { terms: data.terms.map((term, at) => (at > index || term.locked ? term : { ...term, locked: copy(term) })) };
+  return { ...data, terms: data.terms.map((term, at) => (at > index || term.locked ? term : { ...term, locked: copy(term) })) };
 }
 
 /** Terms before this one that are still open: locking this term locks them too. */
@@ -417,7 +453,7 @@ export function canUnlock(data: ExecutionData, termId: string): boolean {
 /** Opens a locked term again: its copy of the estimate goes, so it follows the estimate of today. */
 export function unlockTerm(data: ExecutionData, termId: string): ExecutionData {
   if (!canUnlock(data, termId)) return data;
-  return { terms: data.terms.map(term => { if (term.id !== termId) return term; const { locked: _locked, ...open } = term; return open; }) };
+  return { ...data, terms: data.terms.map(term => { if (term.id !== termId) return term; const { locked: _locked, ...open } = term; return open; }) };
 }
 
 /** The contract sum a term counts with: the one of the day it was locked, or today's. */
@@ -425,12 +461,78 @@ export function termContractSum(data: ExecutionData, termId: string | null, toda
   return data.terms.find(term => term.id === termId)?.locked?.contractSum ?? today;
 }
 
+/** The milestone schedule a term is settled by: the one it kept when it was locked, or today's; null without one. */
+export function termMilestones(data: ExecutionData, termId: string | null): PaymentMilestone[] | null {
+  const term = data.terms.find(candidate => candidate.id === termId);
+  const list = term?.locked ? term.locked.milestones : data.milestones;
+  return list && list.length > 0 ? list : null;
+}
+
+/** The schedule with another list of milestones; a milestone that goes is taken off the open terms. */
+export function setMilestones(data: ExecutionData, milestones: readonly PaymentMilestone[]): ExecutionData {
+  const list = readMilestones(milestones);
+  const ids = new Set(list.map(milestone => milestone.id));
+  const { milestones: _before, ...rest } = data;
+  return {
+    ...rest,
+    terms: data.terms.map(term => {
+      if (!term.milestones || term.milestones.every(id => ids.has(id)) || isFrozen(data, term.id)) return term;
+      const { milestones: _reached, ...open } = term;
+      const kept = term.milestones.filter(id => ids.has(id));
+      return kept.length > 0 ? { ...open, milestones: kept } : open;
+    }),
+    ...(list.length > 0 ? { milestones: list } : {}),
+  };
+}
+
 /** What the payment certificate of a term counts with: as on the day it was locked, or as today. */
 export function termPaymentTerms(data: ExecutionData, termId: string | null, today: PaymentTerms): PaymentTerms {
   const lock = data.terms.find(term => term.id === termId)?.locked;
   if (!lock) return today;
-  const { contractSum, retentionPercent, advancePayment, vatShare, vatPercent } = lock;
-  return { contractSum, retentionPercent, advancePayment, vatShare, ...(vatPercent !== undefined ? { vatPercent } : {}) };
+  const { contractSum, retentionPercent, advancePayment, vatShare, vatPercent, milestones } = lock;
+  return { contractSum, retentionPercent, advancePayment, vatShare, ...(vatPercent !== undefined ? { vatPercent } : {}), ...(milestones ? { milestones } : {}) };
+}
+
+/** The term a milestone was reached in; null while it is still to come. */
+export function milestoneTerm(data: ExecutionData, milestoneId: string): string | null {
+  return data.terms.find(term => term.milestones?.includes(milestoneId))?.id ?? null;
+}
+
+/**
+ * Books a milestone as reached in a term, or as still to come (null). A
+ * milestone is in one term at most. A term that can no longer change keeps
+ * what it has, so a milestone settled on a locked term stays there.
+ */
+export function reachMilestone(data: ExecutionData, milestoneId: string, termId: string | null): ExecutionData {
+  const from = milestoneTerm(data, milestoneId);
+  if (from === termId || !milestoneId) return data;
+  if (from && isFrozen(data, from)) return data;
+  if (termId && (!data.terms.some(term => term.id === termId) || isFrozen(data, termId))) return data;
+  return {
+    ...data,
+    terms: data.terms.map(term => {
+      if (term.id !== from && term.id !== termId) return term;
+      const ids = (term.milestones ?? []).filter(id => id !== milestoneId);
+      if (term.id === termId) ids.push(milestoneId);
+      const { milestones: _before, ...rest } = term;
+      return ids.length > 0 ? { ...rest, milestones: ids } : rest;
+    }),
+  };
+}
+
+/** The milestones reached in one term, in the order of the schedule. */
+export function milestonesOfTerm(milestones: readonly PaymentMilestone[], data: ExecutionData, termId: string | null): PaymentMilestone[] {
+  const ids = new Set(data.terms.find(term => term.id === termId)?.milestones ?? []);
+  return milestones.filter(milestone => ids.has(milestone.id));
+}
+
+/** Share of the contract sum that fell due up to and including a term: the milestones reached by then, 1 = all of it. */
+export function milestoneShare(milestones: readonly PaymentMilestone[], data: ExecutionData, termId: string | null): number {
+  const index = data.terms.findIndex(term => term.id === termId);
+  if (index < 0) return 0;
+  const reached = new Set(data.terms.slice(0, index + 1).flatMap(term => term.milestones ?? []));
+  // Whole hundredths of a percent, so 10 + 20 + 30 is 60 and not 60.00000000000001.
+  return Math.round(milestones.reduce((sum, milestone) => sum + (reached.has(milestone.id) ? milestone.percent : 0), 0) * 1e6) / 1e8;
 }
 
 /** The posts below a chapter row, at any depth, in the order of the statement. */

@@ -438,7 +438,12 @@
     "contractSum": "Vállalkozói díj nettó ({{symbol}})",
     "contractSumHelp": "Hagyja üresen a költségvetés végösszegének használatához: {{amount}}",
     "retention": "Visszatartás részszámlánként (%)",
-    "advance": "Előleg nettó ({{symbol}})"
+    "advance": "Előleg nettó ({{symbol}})",
+    "signing": "A fizetési igazolás aláírása",
+    "signContractor": "A vállalkozó nevében",
+    "signClient": "A megrendelő nevében",
+    "signPlace": "Helység",
+    "signBoxes": "Aláírási mezők nyomtatása"
   },
   "execution": {
     "intro": "Részszámlánként rögzítse, hol tart a munka.",
@@ -485,7 +490,17 @@
     "lockEarlierConfirm": "A még nyitott korábbi részszámlák is zárolva lesznek. Folytatja?",
     "unlockLaterFirst": "Előbb oldja fel a későbbi részszámlákat.",
     "lockedTab": "zárolva",
-    "noPosts": "Ebben a költségvetésben még nincsenek tételek."
+    "noPosts": "Ebben a költségvetésben még nincsenek tételek.",
+    "milestones": "Mérföldkövek",
+    "milestone": "Mérföldkő",
+    "milestoneAdd": "Mérföldkő hozzáadása",
+    "milestoneRemove": "Mérföldkő törlése",
+    "milestoneReachedIn": "Elérés részszámlája",
+    "milestoneNotYet": "még nem",
+    "milestonesIntro": "Mérföldkő szerinti fizetési ütemezésnél a megrendelő a vállalkozói díj rögzített részét fizeti ki, amint a munka elér egy mérföldkövet. Mérföldkövek nélkül a fizetési igazolás a munka állását követi.",
+    "milestonesBasis": "A fizetési igazolás ezekkel a mérföldkövekkel számol.",
+    "milestonesNotWhole": "A mérföldkövek összege {{percent}}%, nem 100%.",
+    "milestonesReached": "{{percent}}% elérve"
   },
   "reportLogo": {
     "title": "Jelentés logója",

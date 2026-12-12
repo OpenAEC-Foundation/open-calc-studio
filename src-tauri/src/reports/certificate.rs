@@ -61,6 +61,18 @@ pub struct PaymentCertificate {
     /// Posten met geboekte hoeveelheden die niet meer in de begroting staan.
     #[serde(default)]
     pub missing: u32,
+    /// "work" (gemeten stand van het werk) of "milestones" (mijlpalenregeling).
+    #[serde(default)]
+    pub basis: String,
+    /// Bij een mijlpalenregeling: de mijlpalen die in deze termijn bereikt zijn.
+    #[serde(default)]
+    pub milestones: Vec<CertificateMilestone>,
+    /// Contractnummer, vóór de termijn gedrukt; leeg als er geen is.
+    #[serde(default)]
+    pub contract_number: String,
+    /// Plaats, datum en de twee partijen die tekenen; `None` zonder ondertekening.
+    #[serde(default)]
+    pub signing: Option<Signing>,
     #[serde(default, deserialize_with = "null_as_zero")]
     pub payable_incl_vat: f64,
 }
@@ -85,6 +97,30 @@ fn percent_number(request: &ReportRequest, value: f64) -> String {
     nf.number(value, decimals)
 }
 
+#[derive(Debug, Clone, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CertificateMilestone {
+    #[serde(default)]
+    pub description: String,
+    /// Aandeel van de aanneemsom, in procenten.
+    #[serde(default, deserialize_with = "null_as_zero")]
+    pub percent: f64,
+}
+
+#[derive(Debug, Clone, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Signing {
+    #[serde(default)]
+    pub place: String,
+    /// ISO JJJJ-MM-DD.
+    #[serde(default)]
+    pub date: String,
+    #[serde(default)]
+    pub contractor: String,
+    #[serde(default)]
+    pub client: String,
+}
+
 /// De regels van de staat: (omschrijving, aandeel, bedrag, vet). Inhouding,
 /// voorschot en btw staan er alleen als ze spelen.
 pub(crate) fn lines(request: &ReportRequest, certificate: &PaymentCertificate) -> Vec<(String, String, f64, bool)> {
@@ -92,7 +128,11 @@ pub(crate) fn lines(request: &ReportRequest, certificate: &PaymentCertificate) -
     let mut out: Vec<(String, String, f64, bool)> = vec![
         (request.lbl("totals.contractSumExclVat", "Aanneemsom excl. BTW").to_string(), String::new(), certificate.contract_sum, false),
         (
-            request.lbl("certificate.valueToDate", "Waarde van het werk t/m deze termijn").to_string(),
+            if certificate.basis == "milestones" {
+                request.lbl("certificate.milestonesToDate", "Bereikte mijlpalen t/m deze termijn").to_string()
+            } else {
+                request.lbl("certificate.valueToDate", "Waarde van het werk t/m deze termijn").to_string()
+            },
             progress::fmt_share(nf, certificate.share),
             certificate.value_to_date,
             false,
@@ -151,15 +191,51 @@ pub(crate) fn missing_note(request: &ReportRequest, certificate: &PaymentCertifi
     ))
 }
 
-/// "Termijn 3 · 01-10-2026 – 31-10-2026 · ruwbouw gereed": dezelfde regel als op de stand van het werk.
+/// Bij een mijlpalenregeling: welke mijlpalen deze termijn bereikt zijn. `None` als de termijn de gemeten stand volgt.
+pub(crate) fn milestones_note(request: &ReportRequest, certificate: &PaymentCertificate) -> Option<String> {
+    if certificate.basis != "milestones" {
+        return None;
+    }
+    if certificate.milestones.is_empty() {
+        return Some(request.lbl("certificate.noMilestone", "In deze termijn is geen mijlpaal bereikt.").to_string());
+    }
+    let nf = &request.number_format;
+    let list: Vec<String> = certificate
+        .milestones
+        .iter()
+        .map(|m| {
+            let share = progress::fmt_share(nf, Some(m.percent / 100.0));
+            let name = m.description.trim();
+            if name.is_empty() { share } else { format!("{} ({})", name, share) }
+        })
+        .collect();
+    let list = list.join(", ");
+    Some(request.lbl_fmt("certificate.milestonesThisTerm", "In deze termijn bereikt: {{list}}", &[("list", &list)]))
+}
+
+/// "Contract 2026-014 · Termijn 3 · 01-10-2026 – 31-10-2026 · ruwbouw gereed": de termijn als op de
+/// stand van het werk, met het contractnummer ervoor als dat er is.
 pub(crate) fn term_line(request: &ReportRequest, certificate: &PaymentCertificate) -> String {
-    progress::term_line(request, &ProgressReport {
+    let term = progress::term_line(request, &ProgressReport {
         term_number: certificate.term_number,
         term_name: certificate.term_name.clone(),
         period_start: certificate.period_start.clone(),
         period_end: certificate.period_end.clone(),
         ..Default::default()
-    })
+    });
+    let number = certificate.contract_number.trim().to_string();
+    if number.is_empty() {
+        return term;
+    }
+    let contract = request.lbl_fmt("certificate.contractNumber", "Contract {{number}}", &[("number", &number)]);
+    format!("{} · {}", contract, term)
+}
+
+/// "Deventer, 02-12-2026": plaats en datum boven de handtekeningen; wat ontbreekt valt weg.
+pub(crate) fn place_date(request: &ReportRequest, signing: &Signing) -> String {
+    let date = if signing.date.trim().is_empty() { String::new() } else { request.number_format.date(&signing.date) };
+    let parts: Vec<&str> = [signing.place.trim(), date.as_str()].into_iter().filter(|s| !s.is_empty()).collect();
+    parts.join(", ")
 }
 
 /// Voeg de termijnstaat toe aan `flowables`.
@@ -169,6 +245,8 @@ pub(crate) fn push_flowables(
     content_width_mm: f64,
     style: TableStyleConfig,
 ) {
+    // De handtekeningen krijgen dezelfde letter, zonder vlak in de kop.
+    let sign_style = TableStyleConfig { header_background: None, header_rule: true, ..style.clone() };
     let Some(certificate) = request.payment_certificate.as_ref() else {
         flowables.push(Box::new(Paragraph::plain(request.lbl(
             "progress.none",
@@ -193,6 +271,10 @@ pub(crate) fn push_flowables(
     }
     rows.push(vec![note(request, certificate), String::new(), String::new()]);
     overrides.push(Some(progress::italic()));
+    if let Some(text) = milestones_note(request, certificate) {
+        rows.push(vec![text, String::new(), String::new()]);
+        overrides.push(Some(progress::italic()));
+    }
     if let Some(text) = missing_note(request, certificate) {
         rows.push(vec![text, String::new(), String::new()]);
         overrides.push(Some(progress::italic()));
@@ -214,6 +296,30 @@ pub(crate) fn push_flowables(
         .with_col_alignments(alignments)
         .with_repeat_header(true);
     flowables.push(Box::new(table));
+
+    // Ondertekening: plaats en datum, ruimte om te tekenen, en onder de lijn wie tekent.
+    // De lege koprij met een lijn eronder is de lijn waarop getekend wordt.
+    if let Some(signing) = certificate.signing.as_ref() {
+        flowables.push(Box::new(Spacer::from_mm(8.0)));
+        let line = place_date(request, signing);
+        if !line.is_empty() {
+            flowables.push(Box::new(Paragraph::plain(line.as_str())));
+        }
+        flowables.push(Box::new(Spacer::from_mm(14.0)));
+        let sign_rows = vec![
+            vec![
+                request.lbl("certificate.signContractor", "Opdrachtnemer").to_string(),
+                request.lbl("certificate.signClient", "Opdrachtgever").to_string(),
+            ],
+            vec![signing.contractor.clone(), signing.client.clone()],
+        ];
+        let signs = Table::new(vec![String::new(), String::new()], sign_rows)
+            .with_col_widths_mm(vec![width / 2.0, width / 2.0])
+            .with_style(sign_style)
+            .with_row_overrides(vec![Some(progress::bold()), None])
+            .with_col_alignments(vec![Alignment::Left, Alignment::Left]);
+        flowables.push(Box::new(signs));
+    }
 }
 
 #[cfg(test)]
@@ -266,6 +372,36 @@ mod tests {
         assert_eq!(term_line(&req, cert), "Termijn 2 · t/m 30-11-2026");
         assert_eq!(note(&req, cert), "Voorlopig: deze termijn is nog niet vastgezet.");
         assert_eq!(missing_note(&req, cert), None);
+        assert_eq!(milestones_note(&req, cert), None);
+        assert!(cert.signing.is_none());
+    }
+
+    #[test]
+    fn mijlpalen_contractnummer_en_ondertekening() {
+        let mut value = certificate();
+        value["basis"] = serde_json::json!("milestones");
+        value["milestones"] = serde_json::json!([
+            { "description": "Ruwbouw gereed", "percent": 30, "amount": 2520 },
+            { "description": " ", "percent": 12.5, "amount": 1050 }
+        ]);
+        value["contractNumber"] = serde_json::json!("2026-014");
+        value["signing"] = serde_json::json!({ "place": "Deventer", "date": "2026-12-02", "contractor": "De Wit, J. de Wit", "client": "Woonstichting Oost" });
+        let req = request(value.clone());
+        let cert = req.payment_certificate.as_ref().expect("termijnstaat");
+        assert_eq!(lines(&req, cert)[1].0, "Bereikte mijlpalen t/m deze termijn");
+        assert_eq!(milestones_note(&req, cert).as_deref(), Some("In deze termijn bereikt: Ruwbouw gereed (30%), 12,5%"));
+        assert_eq!(term_line(&req, cert), "Contract 2026-014 · Termijn 2 · t/m 30-11-2026");
+        let signing = cert.signing.as_ref().expect("ondertekening");
+        assert_eq!(place_date(&req, signing), "Deventer, 02-12-2026");
+        assert_eq!(signing.client, "Woonstichting Oost");
+
+        // Geen mijlpaal in de termijn, en een plaats zonder datum.
+        value["milestones"] = serde_json::json!([]);
+        value["signing"] = serde_json::json!({ "place": "Deventer", "date": "" });
+        let req = request(value);
+        let cert = req.payment_certificate.as_ref().expect("termijnstaat");
+        assert_eq!(milestones_note(&req, cert).as_deref(), Some("In deze termijn is geen mijlpaal bereikt."));
+        assert_eq!(place_date(&req, cert.signing.as_ref().expect("ondertekening")), "Deventer");
     }
 
     #[test]
