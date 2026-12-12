@@ -190,7 +190,8 @@
     "headerBasis": "ພື້ນຖານ",
     "headerAmountIn": "ຈຳນວນເງິນ ({{currency}})",
     "typeProvision": "ເງິນສຳຮອງ",
-    "typeSubcontract": "ຜູ້ຮັບເໝົາຊ່ວງ"
+    "typeSubcontract": "ຜູ້ຮັບເໝົາຊ່ວງ",
+    "headerGroup": "ກຸ່ມ"
   },
   "wizard": {
     "title": "ຕົວຊ່ວຍສ້າງອົງປະກອບ",

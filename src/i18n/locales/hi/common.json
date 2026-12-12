@@ -190,7 +190,8 @@
     "headerBasis": "आधार",
     "headerAmountIn": "राशि ({{currency}})",
     "typeProvision": "अनंतिम राशियाँ",
-    "typeSubcontract": "उप-ठेका"
+    "typeSubcontract": "उप-ठेका",
+    "headerGroup": "समूह"
   },
   "wizard": {
     "title": "घटक विज़ार्ड",

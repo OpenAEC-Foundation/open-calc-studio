@@ -190,7 +190,8 @@
     "headerBasis": "基準額",
     "headerAmountIn": "金額（{{currency}}）",
     "typeProvision": "予備費",
-    "typeSubcontract": "下請"
+    "typeSubcontract": "下請",
+    "headerGroup": "等級"
   },
   "wizard": {
     "title": "部位ウィザード",

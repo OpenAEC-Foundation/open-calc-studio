@@ -190,7 +190,8 @@
     "headerBasis": "计算基数",
     "headerAmountIn": "金额（{{currency}}）",
     "typeProvision": "暂定金额",
-    "typeSubcontract": "分包"
+    "typeSubcontract": "分包",
+    "headerGroup": "组"
   },
   "wizard": {
     "title": "构件向导",

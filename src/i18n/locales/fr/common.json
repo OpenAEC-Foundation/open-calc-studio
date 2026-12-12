@@ -190,7 +190,8 @@
     "headerBasis": "Base",
     "headerAmountIn": "Montant ({{currency}})",
     "typeProvision": "Sommes provisionnelles",
-    "typeSubcontract": "Sous-traitance"
+    "typeSubcontract": "Sous-traitance",
+    "headerGroup": "Groupe"
   },
   "wizard": {
     "title": "Assistant d'ouvrages",

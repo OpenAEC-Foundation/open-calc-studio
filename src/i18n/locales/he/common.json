@@ -192,7 +192,8 @@
     "headerBasis": "בסיס",
     "headerAmountIn": "סכום ({{currency}})",
     "typeProvision": "סכומים זמניים",
-    "typeSubcontract": "קבלנות משנה"
+    "typeSubcontract": "קבלנות משנה",
+    "headerGroup": "קבוצה"
   },
   "wizard": {
     "title": "אשף רכיבי בנייה",

@@ -274,7 +274,7 @@ function UrenFullScreen() {
         <col className="hm-col-rate" />
         <col className="hm-col-amount" />
       </colgroup>
-      <TableHead columns={[t('wpcalc.rateGroup'), t('wpcalc.headerHours'), t('wpcalc.headerRate'), amountHeader]} />
+      <TableHead columns={[t('wpcalc.headerGroup'), t('wpcalc.headerHours'), t('wpcalc.headerRate'), amountHeader]} />
       <tbody>
         {entries.map(([groep, val]) => {
           const uren = val.normUren + val.directUren;

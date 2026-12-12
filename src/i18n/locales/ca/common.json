@@ -190,7 +190,8 @@
     "headerBasis": "Base",
     "headerAmountIn": "Import ({{currency}})",
     "typeProvision": "Partides provisionals",
-    "typeSubcontract": "Subcontractació"
+    "typeSubcontract": "Subcontractació",
+    "headerGroup": "Grup"
   },
   "wizard": {
     "title": "Auxiliar d'elements",

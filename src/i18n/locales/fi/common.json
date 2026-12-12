@@ -190,7 +190,8 @@
     "headerBasis": "Peruste",
     "headerAmountIn": "Summa ({{currency}})",
     "typeProvision": "Varaukset",
-    "typeSubcontract": "Aliurakointi"
+    "typeSubcontract": "Aliurakointi",
+    "headerGroup": "Ryhmä"
   },
   "wizard": {
     "title": "Rakennusosavelho",

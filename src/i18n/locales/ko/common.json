@@ -190,7 +190,8 @@
     "headerBasis": "기준액",
     "headerAmountIn": "금액 ({{currency}})",
     "typeProvision": "잠정 금액",
-    "typeSubcontract": "하도급"
+    "typeSubcontract": "하도급",
+    "headerGroup": "등급"
   },
   "wizard": {
     "title": "부재 마법사",

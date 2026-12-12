@@ -190,7 +190,8 @@
     "headerBasis": "Βάση",
     "headerAmountIn": "Ποσό ({{currency}})",
     "typeProvision": "Προβλεπόμενα ποσά",
-    "typeSubcontract": "Υπεργολαβία"
+    "typeSubcontract": "Υπεργολαβία",
+    "headerGroup": "Ομάδα"
   },
   "wizard": {
     "title": "Οδηγός δομικών στοιχείων",

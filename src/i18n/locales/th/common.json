@@ -190,7 +190,8 @@
     "headerBasis": "ฐาน",
     "headerAmountIn": "จำนวนเงิน ({{currency}})",
     "typeProvision": "เงินสำรอง",
-    "typeSubcontract": "งานผู้รับเหมาช่วง"
+    "typeSubcontract": "งานผู้รับเหมาช่วง",
+    "headerGroup": "กลุ่ม"
   },
   "wizard": {
     "title": "ตัวช่วยสร้างชิ้นส่วนอาคาร",

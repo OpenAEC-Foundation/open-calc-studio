@@ -190,7 +190,8 @@
     "headerBasis": "Основица",
     "headerAmountIn": "Износ ({{currency}})",
     "typeProvision": "Резервисани износи",
-    "typeSubcontract": "Подуговарање"
+    "typeSubcontract": "Подуговарање",
+    "headerGroup": "Група"
   },
   "wizard": {
     "title": "Чаробњак за склопове",

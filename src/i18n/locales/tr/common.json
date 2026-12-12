@@ -190,7 +190,8 @@
     "headerBasis": "Matrah",
     "headerAmountIn": "Tutar ({{currency}})",
     "typeProvision": "Karşılık tutarları",
-    "typeSubcontract": "Taşeronluk"
+    "typeSubcontract": "Taşeronluk",
+    "headerGroup": "Grup"
   },
   "wizard": {
     "title": "Yapı elemanı sihirbazı",

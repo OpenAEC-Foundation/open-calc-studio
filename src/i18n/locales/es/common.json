@@ -190,7 +190,8 @@
     "headerBasis": "Base",
     "headerAmountIn": "Importe ({{currency}})",
     "typeProvision": "Partidas provisionales",
-    "typeSubcontract": "Subcontratación"
+    "typeSubcontract": "Subcontratación",
+    "headerGroup": "Grupo"
   },
   "wizard": {
     "title": "Asistente de elementos",

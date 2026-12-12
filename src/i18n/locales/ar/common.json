@@ -194,7 +194,8 @@
     "headerBasis": "الأساس",
     "headerAmountIn": "المبلغ ({{currency}})",
     "typeProvision": "مبالغ احتياطية",
-    "typeSubcontract": "التعاقد من الباطن"
+    "typeSubcontract": "التعاقد من الباطن",
+    "headerGroup": "الفئة"
   },
   "wizard": {
     "title": "معالج العناصر الإنشائية",

@@ -190,7 +190,8 @@
     "headerBasis": "Grunnlag",
     "headerAmountIn": "Beløp ({{currency}})",
     "typeProvision": "Avsatte beløp",
-    "typeSubcontract": "Underentreprise"
+    "typeSubcontract": "Underentreprise",
+    "headerGroup": "Gruppe"
   },
   "wizard": {
     "title": "Bygningsdelsveiviser",

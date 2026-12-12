@@ -190,7 +190,8 @@
     "headerBasis": "ভিত্তি",
     "headerAmountIn": "পরিমাণ ({{currency}})",
     "typeProvision": "অস্থায়ী অর্থ",
-    "typeSubcontract": "উপ-ঠিকাদারি"
+    "typeSubcontract": "উপ-ঠিকাদারি",
+    "headerGroup": "গ্রুপ"
   },
   "wizard": {
     "title": "কম্পোনেন্ট উইজার্ড",

@@ -190,7 +190,8 @@
     "headerBasis": "Alap",
     "headerAmountIn": "Összeg ({{currency}})",
     "typeProvision": "Tartalékkeretek",
-    "typeSubcontract": "Alvállalkozás"
+    "typeSubcontract": "Alvállalkozás",
+    "headerGroup": "Csoport"
   },
   "wizard": {
     "title": "Szerkezeti elem varázsló",

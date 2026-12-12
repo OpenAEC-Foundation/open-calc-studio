@@ -190,7 +190,8 @@
     "headerBasis": "Основа",
     "headerAmountIn": "Сума ({{currency}})",
     "typeProvision": "Резервни суми",
-    "typeSubcontract": "Подизпълнение"
+    "typeSubcontract": "Подизпълнение",
+    "headerGroup": "Група"
   },
   "wizard": {
     "title": "Помощник за конструкции",

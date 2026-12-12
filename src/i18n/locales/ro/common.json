@@ -191,7 +191,8 @@
     "headerBasis": "Bază",
     "headerAmountIn": "Sumă ({{currency}})",
     "typeProvision": "Sume provizorii",
-    "typeSubcontract": "Subcontractare"
+    "typeSubcontract": "Subcontractare",
+    "headerGroup": "Grupă"
   },
   "wizard": {
     "title": "Asistent element de construcție",

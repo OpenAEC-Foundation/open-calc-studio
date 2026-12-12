@@ -190,7 +190,8 @@
     "headerBasis": "Underlag",
     "headerAmountIn": "Belopp ({{currency}})",
     "typeProvision": "Reserverade belopp",
-    "typeSubcontract": "Underentreprenad"
+    "typeSubcontract": "Underentreprenad",
+    "headerGroup": "Grupp"
   },
   "wizard": {
     "title": "Byggdelsguide",

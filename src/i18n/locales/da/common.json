@@ -190,7 +190,8 @@
     "headerBasis": "Grundlag",
     "headerAmountIn": "Beløb ({{currency}})",
     "typeProvision": "Reguleringsbeløb",
-    "typeSubcontract": "Underentreprise"
+    "typeSubcontract": "Underentreprise",
+    "headerGroup": "Gruppe"
   },
   "wizard": {
     "title": "Bygningsdelsguide",

@@ -190,7 +190,8 @@
     "headerBasis": "Osnovica",
     "headerAmountIn": "Iznos ({{currency}})",
     "typeProvision": "Rezervirani iznosi",
-    "typeSubcontract": "Podugovaranje"
+    "typeSubcontract": "Podugovaranje",
+    "headerGroup": "Skupina"
   },
   "wizard": {
     "title": "Čarobnjak za građevne elemente",

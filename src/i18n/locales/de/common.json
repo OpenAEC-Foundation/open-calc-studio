@@ -190,7 +190,8 @@
     "headerBasis": "Basis",
     "headerAmountIn": "Betrag ({{currency}})",
     "typeProvision": "Bedarfspositionen",
-    "typeSubcontract": "Nachunternehmer"
+    "typeSubcontract": "Nachunternehmer",
+    "headerGroup": "Gruppe"
   },
   "wizard": {
     "title": "Bauteil-Assistent",

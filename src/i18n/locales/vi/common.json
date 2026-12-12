@@ -190,7 +190,8 @@
     "headerBasis": "Cơ sở",
     "headerAmountIn": "Số tiền ({{currency}})",
     "typeProvision": "Khoản tạm tính",
-    "typeSubcontract": "Thầu phụ"
+    "typeSubcontract": "Thầu phụ",
+    "headerGroup": "Nhóm"
   },
   "wizard": {
     "title": "Trình tạo cấu kiện",

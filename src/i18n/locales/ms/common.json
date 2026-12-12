@@ -190,7 +190,8 @@
     "headerBasis": "Asas",
     "headerAmountIn": "Amaun ({{currency}})",
     "typeProvision": "Jumlah peruntukan",
-    "typeSubcontract": "Subkontrak"
+    "typeSubcontract": "Subkontrak",
+    "headerGroup": "Kumpulan"
   },
   "wizard": {
     "title": "Bestari komponen binaan",

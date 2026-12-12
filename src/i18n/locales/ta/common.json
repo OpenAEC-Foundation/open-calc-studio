@@ -190,7 +190,8 @@
     "headerBasis": "அடிப்படை",
     "headerAmountIn": "தொகை ({{currency}})",
     "typeProvision": "தற்காலிகத் தொகைகள்",
-    "typeSubcontract": "துணை ஒப்பந்தம்"
+    "typeSubcontract": "துணை ஒப்பந்தம்",
+    "headerGroup": "குழு"
   },
   "wizard": {
     "title": "கூறு விஸார்டு",

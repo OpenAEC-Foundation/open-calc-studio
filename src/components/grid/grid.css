@@ -209,7 +209,12 @@ html.cursor-col-resizing * { cursor: col-resize !important; }
 /* Key figures: one panel, cells split by the panel's border colour. */
 .oa-panel.hm-figures {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  /* Always one row of five; only a really narrow view goes to rows of three, never one figure on its own line. */
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+@container (max-width: 600px) {
+  .oa-panel.hm-figures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hm-figure:nth-child(n + 4) { box-shadow: -1px 0 0 var(--oa-border), 0 -1px 0 var(--oa-border); }
 }
 .hm-figure {
   display: grid;
@@ -289,6 +294,10 @@ html.cursor-col-resizing * { cursor: col-resize !important; }
 
 /* Fields: the app's compact oa-field, right-aligned numbers, filling their column. */
 .hm-input { width: 100%; text-align: right; font-family: var(--oa-font-numbers); font-variant-numeric: tabular-nums; }
+/* Numbers line up whether or not they sit in a field: plain numbers keep the field's inner space
+   (8px padding + 1px border), and fields reach out into the cell padding by the same amount. */
+.hm-table th.hm-num, .hm-table td.hm-num { padding-right: 17px; }
+.hm-table td.hm-num > .hm-input, .hm-table td.hm-num > select.hm-select { width: calc(100% + 9px); margin-right: -9px; }
 .hm-sub .hm-input { font-weight: var(--oa-weight-semibold); }
 /* The total excl. VAT holds a field: a taller row keeps it clear of the rule above. */
 .hm-table tr.hm-excl td { height: 36px; }

@@ -190,7 +190,8 @@
     "headerBasis": "База",
     "headerAmountIn": "Сума ({{currency}})",
     "typeProvision": "Резервні суми",
-    "typeSubcontract": "Субпідряд"
+    "typeSubcontract": "Субпідряд",
+    "headerGroup": "Група"
   },
   "wizard": {
     "title": "Майстер конструкцій",

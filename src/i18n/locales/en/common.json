@@ -254,7 +254,8 @@
     "headerBasis": "Basis",
     "headerAmountIn": "Amount ({{currency}})",
     "typeProvision": "Provisional sums",
-    "typeSubcontract": "Subcontracting"
+    "typeSubcontract": "Subcontracting",
+    "headerGroup": "Group"
   },
   "wizard": {
     "title": "Component wizard",

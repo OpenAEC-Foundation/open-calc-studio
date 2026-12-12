@@ -190,7 +190,8 @@
     "headerBasis": "Base",
     "headerAmountIn": "Importo ({{currency}})",
     "typeProvision": "Somme a disposizione",
-    "typeSubcontract": "Subappalto"
+    "typeSubcontract": "Subappalto",
+    "headerGroup": "Gruppo"
   },
   "wizard": {
     "title": "Procedura guidata per elementi",

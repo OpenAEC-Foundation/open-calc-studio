@@ -192,7 +192,8 @@
     "headerBasis": "Podstawa",
     "headerAmountIn": "Kwota ({{currency}})",
     "typeProvision": "Kwoty rezerwowe",
-    "typeSubcontract": "Podwykonawstwo"
+    "typeSubcontract": "Podwykonawstwo",
+    "headerGroup": "Grupa"
   },
   "wizard": {
     "title": "Kreator elementów",

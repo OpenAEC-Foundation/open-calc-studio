@@ -190,7 +190,8 @@
     "headerBasis": "مبنا",
     "headerAmountIn": "مبلغ ({{currency}})",
     "typeProvision": "مبالغ احتیاطی",
-    "typeSubcontract": "پیمانکاری جزء"
+    "typeSubcontract": "پیمانکاری جزء",
+    "headerGroup": "گروه"
   },
   "wizard": {
     "title": "دستیار اجزای ساختمانی",

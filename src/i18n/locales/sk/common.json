@@ -192,7 +192,8 @@
     "headerBasis": "Základ",
     "headerAmountIn": "Suma ({{currency}})",
     "typeProvision": "Rezervy",
-    "typeSubcontract": "Subdodávky"
+    "typeSubcontract": "Subdodávky",
+    "headerGroup": "Skupina"
   },
   "wizard": {
     "title": "Sprievodca konštrukciami",

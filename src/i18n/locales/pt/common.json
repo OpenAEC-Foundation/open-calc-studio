@@ -190,7 +190,8 @@
     "headerBasis": "Base",
     "headerAmountIn": "Valor ({{currency}})",
     "typeProvision": "Verbas provisórias",
-    "typeSubcontract": "Subempreitada"
+    "typeSubcontract": "Subempreitada",
+    "headerGroup": "Grupo"
   },
   "wizard": {
     "title": "Assistente de elementos",

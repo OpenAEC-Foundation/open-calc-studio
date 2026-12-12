@@ -190,7 +190,8 @@
     "headerBasis": "Dasar",
     "headerAmountIn": "Jumlah ({{currency}})",
     "typeProvision": "Jumlah sementara",
-    "typeSubcontract": "Subkontrak"
+    "typeSubcontract": "Subkontrak",
+    "headerGroup": "Golongan"
   },
   "wizard": {
     "title": "Wizard komponen bangunan",

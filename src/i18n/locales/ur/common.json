@@ -190,7 +190,8 @@
     "headerBasis": "بنیاد",
     "headerAmountIn": "رقم ({{currency}})",
     "typeProvision": "عارضی رقوم",
-    "typeSubcontract": "ذیلی ٹھیکہ"
+    "typeSubcontract": "ذیلی ٹھیکہ",
+    "headerGroup": "گروپ"
   },
   "wizard": {
     "title": "تعمیراتی جزو وزرڈ",

@@ -190,7 +190,8 @@
     "headerBasis": "Msingi",
     "headerAmountIn": "Kiasi ({{currency}})",
     "typeProvision": "Kiasi cha akiba",
-    "typeSubcontract": "Ukandarasi mdogo"
+    "typeSubcontract": "Ukandarasi mdogo",
+    "headerGroup": "Kundi"
   },
   "wizard": {
     "title": "Mwongozo wa vipengele vya jengo",

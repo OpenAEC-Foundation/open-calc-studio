@@ -224,7 +224,8 @@
     "headerBasis": "Grondslag",
     "headerAmountIn": "Bedrag ({{currency}})",
     "typeProvision": "Stelposten",
-    "typeSubcontract": "Onderaanneming"
+    "typeSubcontract": "Onderaanneming",
+    "headerGroup": "Groep"
   },
   "wizard": {
     "title": "Onderdeel wizard",
