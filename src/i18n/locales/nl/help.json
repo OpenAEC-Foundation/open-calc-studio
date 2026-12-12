@@ -33,5 +33,20 @@
   "welcomeTitle": "Welkom bij Open Calc Studio",
   "welcomeText": "Nieuw hier? Een korte rondleiding laat je in ongeveer een minuut zien waar alles staat. Er verandert niets aan je begroting.",
   "welcomeLater": "Je kunt de rondleiding ook later doen, via {{help}}.",
-  "welcomeNo": "Nee, bedankt"
+  "welcomeNo": "Nee, bedankt",
+  "tutorialShow": "Laat zien",
+  "tutorialStop": "Stoppen",
+  "tutorialTodo": "Nog niet gedaan",
+  "tutorialElsewhere": "De oefening gaat verder in de oefenbegroting.",
+  "tutorialBack": "Terug naar de oefenbegroting",
+  "tutorialEstimate": "Oefenbegroting",
+  "tutorialsHeading": "Oefenen",
+  "tutorialsTitle": "Oefeningen",
+  "tutorialsIntro": "Je doet de stappen zelf, in een aparte oefenbegroting. Aan je eigen werk verandert niets. Kom je er niet uit? {{show}} doet de stap voor je.",
+  "tutorialMinutes": "Ongeveer {{n}} minuten",
+  "tutorialCompleted": "gedaan",
+  "tutorialStart": "Starten",
+  "tutorialAgain": "Opnieuw",
+  "tutorialOffer": "Liever zelf doen? Deze pagina is er ook als oefening van ongeveer {{n}} minuten.",
+  "tutorialOfferStart": "Oefening starten"
 }

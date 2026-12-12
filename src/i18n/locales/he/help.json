@@ -33,5 +33,20 @@
   "welcomeTitle": "ברוכים הבאים ל-Open Calc Studio",
   "welcomeText": "חדשים כאן? סיור קצר מראה בכדקה היכן נמצא כל דבר. דבר אינו משתנה באומדן שלכם.",
   "welcomeLater": "אפשר לעשות את הסיור גם מאוחר יותר, דרך {{help}}.",
-  "welcomeNo": "לא, תודה"
+  "welcomeNo": "לא, תודה",
+  "tutorialShow": "הראו לי",
+  "tutorialStop": "עצירה",
+  "tutorialTodo": "עדיין לא בוצע",
+  "tutorialElsewhere": "התרגיל ממשיך באומדן התרגול.",
+  "tutorialBack": "חזרה לאומדן התרגול",
+  "tutorialEstimate": "אומדן תרגול",
+  "tutorialsHeading": "תרגול",
+  "tutorialsTitle": "תרגילים",
+  "tutorialsIntro": "אתם מבצעים את השלבים בעצמכם, באומדן תרגול נפרד. דבר אינו משתנה בעבודה שלכם. נתקעתם? {{show}} מבצע את השלב עבורכם.",
+  "tutorialMinutes": "כ-{{n}} דקות",
+  "tutorialCompleted": "בוצע",
+  "tutorialStart": "התחלה",
+  "tutorialAgain": "שוב",
+  "tutorialOffer": "מעדיפים לנסות בעצמכם? הדף הזה קיים גם כתרגיל של כ-{{n}} דקות.",
+  "tutorialOfferStart": "התחלת התרגיל"
 }

@@ -42,6 +42,8 @@ export interface AppSettings {
    * (#156). See loadSettings for installations from before the welcome.
    */
   welcomeSeen?: boolean;
+  /** Exercises of the help the user has finished (ids of `TUTORIALS`); the help marks them as done. */
+  tutorialsDone?: string[];
 }
 
 const SETTINGS_KEY = 'settings';

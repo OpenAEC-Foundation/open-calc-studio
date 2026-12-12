@@ -33,5 +33,20 @@
   "welcomeTitle": "Benvenuto in Open Calc Studio",
   "welcomeText": "Nuovo qui? Un breve tour mostra in circa un minuto dove si trova tutto. Nel preventivo non cambia nulla.",
   "welcomeLater": "Puoi fare il tour anche più tardi, da {{help}}.",
-  "welcomeNo": "No, grazie"
+  "welcomeNo": "No, grazie",
+  "tutorialShow": "Mostra",
+  "tutorialStop": "Interrompi",
+  "tutorialTodo": "Non ancora fatto",
+  "tutorialElsewhere": "L'esercizio continua nel computo di prova.",
+  "tutorialBack": "Torna al computo di prova",
+  "tutorialEstimate": "Computo di prova",
+  "tutorialsHeading": "Esercitarsi",
+  "tutorialsTitle": "Esercizi",
+  "tutorialsIntro": "I passaggi li esegui tu, in un computo di prova separato. Nel tuo lavoro non cambia nulla. Sei bloccato? {{show}} esegue il passaggio per te.",
+  "tutorialMinutes": "Circa {{n}} minuti",
+  "tutorialCompleted": "fatto",
+  "tutorialStart": "Avvia",
+  "tutorialAgain": "Di nuovo",
+  "tutorialOffer": "Preferisci provare tu? Questa pagina esiste anche come esercizio di circa {{n}} minuti.",
+  "tutorialOfferStart": "Avvia l'esercizio"
 }

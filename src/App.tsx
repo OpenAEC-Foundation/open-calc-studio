@@ -45,6 +45,7 @@ import { restoreMobileDraft } from "./components/mobile/mobileDraft";
 const ThreeDViewer = lazy(() => import("./components/viewers/ThreeDViewer").then(m => ({ default: m.ThreeDViewer })));
 const HelpTour = lazy(() => import("./components/help/HelpTour"));
 const WelcomeDialog = lazy(() => import("./components/help/WelcomeDialog"));
+const HelpTutorial = lazy(() => import("./components/help/HelpTutorial"));
 const PdfViewer = lazy(() => import("./components/viewers/PdfViewer").then(m => ({ default: m.PdfViewer })));
 import { StartSidebar } from "./components/welcome/StartSidebar";
 import "./components/welcome/StartSidebar.css";
@@ -56,6 +57,7 @@ import { openProjectJson } from "./services/file/openProject";
 import { useKeyboardShortcuts } from "./hooks/useKeyboardShortcuts";
 import { onHelpRequest, type HelpRequest } from "./help/helpNavigation";
 import { onTourRequest } from "./help/tour";
+import { onTutorialRequest } from "./help/tutorial";
 import { isAutomatedBrowser, welcomeDue } from "./help/welcome";
 import { preloadHelpWhenIdle } from "./help/preload";
 import { fileNameFromPath, openDesktopFiles, useFileOperations } from "./hooks/useFileOperations";
@@ -212,6 +214,10 @@ function App() {
   // The tour of the screen, started from the welcome below and from the help page.
   const [tourOpen, setTourOpen] = useState(false);
   useEffect(() => onTourRequest(() => setTourOpen(true)), []);
+  // An exercise of the help, started from the help page. One at a time: a
+  // request while one runs is ignored.
+  const [tutorialId, setTutorialId] = useState<string | null>(null);
+  useEffect(() => onTutorialRequest((id) => setTutorialId((current) => current ?? id)), []);
   // The welcome of a first start: offers the tour, once per installation.
   const [sampleOpenedAtStart, setSampleOpenedAtStart] = useState(false);
   const [welcomeOpen, setWelcomeOpen] = useState(false);
@@ -688,6 +694,11 @@ function App() {
       {tourOpen && (
         <Suspense fallback={null}>
           <HelpTour onClose={() => setTourOpen(false)} onLoadSample={openSampleBudget} />
+        </Suspense>
+      )}
+      {tutorialId && (
+        <Suspense fallback={null}>
+          <HelpTutorial id={tutorialId} onClose={() => setTutorialId(null)} />
         </Suspense>
       )}
       {welcomeOpen && (

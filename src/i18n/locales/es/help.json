@@ -33,5 +33,20 @@
   "welcomeTitle": "Bienvenido a Open Calc Studio",
   "welcomeText": "¿Es nuevo aquí? Una breve visita guiada le muestra en aproximadamente un minuto dónde está todo. Nada cambia en su presupuesto.",
   "welcomeLater": "También puede hacer la visita más tarde, desde {{help}}.",
-  "welcomeNo": "No, gracias"
+  "welcomeNo": "No, gracias",
+  "tutorialShow": "Mostrar",
+  "tutorialStop": "Detener",
+  "tutorialTodo": "Aún no hecho",
+  "tutorialElsewhere": "El ejercicio continúa en el presupuesto de práctica.",
+  "tutorialBack": "Volver al presupuesto de práctica",
+  "tutorialEstimate": "Presupuesto de práctica",
+  "tutorialsHeading": "Practicar",
+  "tutorialsTitle": "Ejercicios",
+  "tutorialsIntro": "Usted hace los pasos, en un presupuesto de práctica aparte. Nada cambia en su propio trabajo. ¿Se ha atascado? {{show}} hace el paso por usted.",
+  "tutorialMinutes": "Unos {{n}} minutos",
+  "tutorialCompleted": "hecho",
+  "tutorialStart": "Iniciar",
+  "tutorialAgain": "De nuevo",
+  "tutorialOffer": "¿Prefiere hacerlo usted mismo? Esta página también existe como ejercicio de unos {{n}} minutos.",
+  "tutorialOfferStart": "Iniciar ejercicio"
 }

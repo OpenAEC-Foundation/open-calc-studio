@@ -33,5 +33,20 @@
   "welcomeTitle": "Willkommen bei Open Calc Studio",
   "welcomeText": "Neu hier? Ein kurzer Rundgang zeigt Ihnen in etwa einer Minute, wo alles zu finden ist. An Ihrer Kalkulation ändert sich nichts.",
   "welcomeLater": "Sie können den Rundgang auch später starten, über {{help}}.",
-  "welcomeNo": "Nein, danke"
+  "welcomeNo": "Nein, danke",
+  "tutorialShow": "Zeigen",
+  "tutorialStop": "Beenden",
+  "tutorialTodo": "Noch nicht erledigt",
+  "tutorialElsewhere": "Die Übung geht in der Übungskalkulation weiter.",
+  "tutorialBack": "Zurück zur Übungskalkulation",
+  "tutorialEstimate": "Übungskalkulation",
+  "tutorialsHeading": "Üben",
+  "tutorialsTitle": "Übungen",
+  "tutorialsIntro": "Sie führen die Schritte selbst aus, in einer eigenen Übungskalkulation. An Ihrer eigenen Arbeit ändert sich nichts. Kommen Sie nicht weiter? {{show}} führt den Schritt für Sie aus.",
+  "tutorialMinutes": "Etwa {{n}} Minuten",
+  "tutorialCompleted": "erledigt",
+  "tutorialStart": "Starten",
+  "tutorialAgain": "Noch einmal",
+  "tutorialOffer": "Lieber selbst ausprobieren? Diese Seite gibt es auch als Übung von etwa {{n}} Minuten.",
+  "tutorialOfferStart": "Übung starten"
 }

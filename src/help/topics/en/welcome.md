@@ -39,6 +39,8 @@ The bar at the bottom shows the number of rows, the active cell and the total. W
 
 Press `F1` anywhere, click **Help** in the title bar, or choose **File › Help**. New here? Click **Take the tour** at the top of the help page. In about a minute it walks you along the screen and shows where everything is. A new installation offers the tour when it first starts.
 
+Rather try it yourself? Under **Practice** in the contents of the help are exercises in which you do the steps yourself, in a separate practice estimate. Nothing changes in your own work, and **Show me** does a step for you when you are stuck.
+
 Type a word in the search box at the top; the results show help topics and also buttons. Choose **Show where this button is** to have the help point the button out in the app.
 
 Next step: [Your first estimate](help:first-estimate).

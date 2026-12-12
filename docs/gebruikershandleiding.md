@@ -84,6 +84,8 @@ De balk onderaan toont het aantal regels, de actieve cel en het totaal. Selectee
 
 Druk overal op `F1`, klik op **Hulp** in de titelbalk, of kies **Bestand › Hulp**. Nieuw hier? Klik bovenaan de hulppagina op **Rondleiding starten**. In ongeveer een minuut loop je langs het scherm en zie je waar alles staat. Een nieuwe installatie biedt de rondleiding aan bij de eerste start.
 
+Liever zelf proberen? Onder **Oefenen** in de inhoud van de hulp staan oefeningen waarin je de stappen zelf doet, in een aparte oefenbegroting. Aan je eigen werk verandert niets, en met **Laat zien** doet het programma een stap voor je als je er niet uitkomt.
+
 Typ een woord in het zoekveld bovenaan; je krijgt hulponderwerpen en ook knoppen te zien. Met **Laat zien waar deze knop zit** wijst de hulp de knop voor je aan in het programma.
 
 Volgende stap: [Je eerste begroting](#je-eerste-begroting).

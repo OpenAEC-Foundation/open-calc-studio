@@ -33,5 +33,20 @@
   "welcomeTitle": "Karibu kwenye Open Calc Studio",
   "welcomeText": "Wewe ni mgeni hapa? Ziara fupi inakuonyesha kwa takriban dakika moja kila kitu kiko wapi. Hakuna kinachobadilika katika makadirio yako.",
   "welcomeLater": "Unaweza pia kufanya ziara baadaye, kupitia {{help}}.",
-  "welcomeNo": "Hapana, asante"
+  "welcomeNo": "Hapana, asante",
+  "tutorialShow": "Nionyeshe",
+  "tutorialStop": "Simamisha",
+  "tutorialTodo": "Bado haijafanyika",
+  "tutorialElsewhere": "Zoezi linaendelea katika makadirio ya mazoezi.",
+  "tutorialBack": "Rudi kwenye makadirio ya mazoezi",
+  "tutorialEstimate": "Makadirio ya mazoezi",
+  "tutorialsHeading": "Mazoezi",
+  "tutorialsTitle": "Mazoezi",
+  "tutorialsIntro": "Unafanya hatua mwenyewe, katika makadirio ya mazoezi yaliyo tofauti. Hakuna kinachobadilika katika kazi yako. Umekwama? {{show}} hufanya hatua hiyo kwa niaba yako.",
+  "tutorialMinutes": "Takriban dakika {{n}}",
+  "tutorialCompleted": "imefanyika",
+  "tutorialStart": "Anza",
+  "tutorialAgain": "Tena",
+  "tutorialOffer": "Ungependa kujaribu mwenyewe? Ukurasa huu pia upo kama zoezi la takriban dakika {{n}}.",
+  "tutorialOfferStart": "Anza zoezi"
 }

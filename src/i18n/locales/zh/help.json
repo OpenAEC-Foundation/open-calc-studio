@@ -33,5 +33,20 @@
   "welcomeTitle": "欢迎使用 Open Calc Studio",
   "welcomeText": "第一次使用？简短的导览会在大约一分钟内向您展示各项功能的位置。您的预算不会有任何更改。",
   "welcomeLater": "您也可以稍后通过 {{help}} 开始导览。",
-  "welcomeNo": "不，谢谢"
+  "welcomeNo": "不，谢谢",
+  "tutorialShow": "演示给我看",
+  "tutorialStop": "停止",
+  "tutorialTodo": "尚未完成",
+  "tutorialElsewhere": "练习在练习预算中继续。",
+  "tutorialBack": "返回练习预算",
+  "tutorialEstimate": "练习预算",
+  "tutorialsHeading": "练习",
+  "tutorialsTitle": "练习",
+  "tutorialsIntro": "您在单独的练习预算中亲自完成各个步骤。您自己的工作不会有任何更改。卡住了？{{show}}会替您完成该步骤。",
+  "tutorialMinutes": "约 {{n}} 分钟",
+  "tutorialCompleted": "已完成",
+  "tutorialStart": "开始",
+  "tutorialAgain": "再来一次",
+  "tutorialOffer": "想亲自动手试试？本页也提供约 {{n}} 分钟的练习。",
+  "tutorialOfferStart": "开始练习"
 }

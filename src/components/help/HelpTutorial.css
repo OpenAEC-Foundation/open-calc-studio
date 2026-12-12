@@ -1,0 +1,53 @@
+/* An exercise: the card of the tour, but the app stays in use. So there is no
+   dimming layer, only a ring around the part the task is about. Both sit above
+   dialogs, because a task can be inside one. */
+.help-tutorial-card { z-index: 10040; }
+
+.help-tutorial-ring {
+  position: fixed;
+  z-index: 10039;
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px var(--theme-accent);
+  pointer-events: none;
+  transition: top 0.2s ease, left 0.2s ease, width 0.2s ease, height 0.2s ease;
+}
+/* "Show me": the part lights up before the app does the step. */
+.help-tutorial-ring--press { animation: help-tutorial-press 0.45s ease-out; }
+@keyframes help-tutorial-press {
+  0% { box-shadow: 0 0 0 2px var(--theme-accent); }
+  50% { box-shadow: 0 0 0 6px var(--theme-accent); }
+  100% { box-shadow: 0 0 0 2px var(--theme-accent); }
+}
+
+.help-tutorial-state {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: var(--theme-text-secondary);
+}
+.help-tutorial-state--done { color: var(--theme-text); }
+
+.help-tutorial-actions { align-items: center; }
+.help-tutorial-actions .help-tour-btn:disabled { opacity: 0.45; }
+.help-tutorial-actions .help-tour-btn:disabled:hover { background: transparent; }
+.help-tutorial-actions .help-tour-primary:disabled:hover { background: var(--theme-accent); filter: none; }
+
+.help-tutorial-stop {
+  margin-inline-end: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--theme-text-secondary);
+  font: inherit;
+  text-decoration: underline;
+  cursor: default;
+}
+.help-tutorial-stop:hover { color: var(--theme-text); }
+.help-tutorial-stop:focus-visible {
+  outline: 2px solid var(--theme-focus-color, var(--theme-accent));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .help-tutorial-ring { transition: none; }
+  .help-tutorial-ring--press { animation: none; }
+}

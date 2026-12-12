@@ -33,5 +33,20 @@
   "welcomeTitle": "Chào mừng đến với Open Calc Studio",
   "welcomeText": "Bạn mới dùng? Một hướng dẫn ngắn cho bạn thấy trong khoảng một phút mọi thứ nằm ở đâu. Dự toán của bạn không thay đổi gì.",
   "welcomeLater": "Bạn cũng có thể xem hướng dẫn sau, qua {{help}}.",
-  "welcomeNo": "Không, cảm ơn"
+  "welcomeNo": "Không, cảm ơn",
+  "tutorialShow": "Chỉ cho tôi",
+  "tutorialStop": "Dừng",
+  "tutorialTodo": "Chưa làm",
+  "tutorialElsewhere": "Bài tập tiếp tục trong dự toán luyện tập.",
+  "tutorialBack": "Quay lại dự toán luyện tập",
+  "tutorialEstimate": "Dự toán luyện tập",
+  "tutorialsHeading": "Luyện tập",
+  "tutorialsTitle": "Bài tập",
+  "tutorialsIntro": "Bạn tự làm các bước, trong một dự toán luyện tập riêng. Công việc của bạn không thay đổi gì. Bị kẹt? {{show}} sẽ làm bước đó giúp bạn.",
+  "tutorialMinutes": "Khoảng {{n}} phút",
+  "tutorialCompleted": "đã làm",
+  "tutorialStart": "Bắt đầu",
+  "tutorialAgain": "Làm lại",
+  "tutorialOffer": "Bạn muốn tự làm thử? Trang này cũng có dạng bài tập khoảng {{n}} phút.",
+  "tutorialOfferStart": "Bắt đầu bài tập"
 }
