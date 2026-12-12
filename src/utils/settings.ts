@@ -20,7 +20,7 @@ export interface AppSettings {
   currency: string;
   autoSave: boolean;
   autoSaveInterval: number;
-  /** De ronde chatknop rechtsonder. Uit = alleen nog via de werkplek "Prompt & Begroot". */
+  /** De ronde chatknop rechtsonder, standaard uit. Uit = alleen nog via de werkplek "Prompt & Begroot". */
   showChatBubble: boolean;
   recentFiles: string[];
   workspaceLayouts?: WorkspaceLayout[];
@@ -52,7 +52,7 @@ export const defaultSettings: AppSettings = {
   currency: 'EUR',
   autoSave: false,
   autoSaveInterval: 300000,
-  showChatBubble: true,
+  showChatBubble: false,
   recentFiles: [],
 };
 

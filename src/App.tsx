@@ -101,7 +101,7 @@ const matchesMobile = () => !isDesktopApp && window.matchMedia(MOBILE_QUERY).mat
 function App() {
   const { t } = useTranslation();
   const ownAssistant = useOwnAssistant();
-  const showChatBubble = useAppStore((s) => s.settings.showChatBubble !== false);
+  const showChatBubble = useAppStore((s) => s.settings.showChatBubble === true);
   const [hostError, setHostError] = useState('');
   const closingWindow = useRef(false);
   const [settingsReady, setSettingsReady] = useState(false);

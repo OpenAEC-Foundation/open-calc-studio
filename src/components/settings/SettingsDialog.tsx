@@ -82,7 +82,7 @@ export default function SettingsDialog({ open, onClose, theme, onThemeChange }: 
   const updateSettings = useAppStore((s) => s.updateSettings);
   const savedLocale = useAppStore((s) => s.settings.locale);
   const savedReportLocale = useAppStore((s) => s.settings.reportLocale);
-  const savedChatBubble = useAppStore((s) => s.settings.showChatBubble !== false);
+  const savedChatBubble = useAppStore((s) => s.settings.showChatBubble === true);
   const savedNumberFormat = useAppStore((s) => s.settings.numberFormat ?? 'auto');
   const [activeTab, setActiveTab] = useState("general");
   const [draftReportLang, setDraftReportLang] = useState(() => normalizeReportLang(savedReportLocale));

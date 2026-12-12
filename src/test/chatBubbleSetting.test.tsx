@@ -18,24 +18,24 @@ beforeEach(async () => {
 });
 afterEach(async () => { await act(async () => root.unmount()); node.remove(); });
 
-it('the chat button is on by default and can be switched off in Preferences > Appearance', async () => {
-  expect(defaultSettings.showChatBubble).toBe(true);
+it('the chat button is off by default and can be switched on in Preferences > Appearance', async () => {
+  expect(defaultSettings.showChatBubble).toBe(false);
   await act(async () => root.render(<SettingsDialog open theme="light" onClose={vi.fn()} onThemeChange={vi.fn()} />));
   const tab = [...document.querySelectorAll<HTMLButtonElement>('[role=dialog] button')].find(b => b.textContent?.trim() === i18next.t('tabs.appearance', { ns: 'settings' }))!;
   await act(async () => tab.click());
   const box = document.querySelector<HTMLInputElement>('[role=dialog] input[name="showChatBubble"]')!;
-  expect(box.checked).toBe(true);
-  await act(async () => box.click());
   expect(box.checked).toBe(false);
+  await act(async () => box.click());
+  expect(box.checked).toBe(true);
   // Nothing is stored until Save.
-  expect(useAppStore.getState().settings.showChatBubble).toBe(true);
+  expect(useAppStore.getState().settings.showChatBubble).toBe(false);
   const save = [...document.querySelectorAll<HTMLButtonElement>('[role=dialog] button')].find(b => b.textContent?.trim() === i18next.t('save', { ns: 'common' }))!;
   await act(async () => save.click());
-  expect(useAppStore.getState().settings.showChatBubble).toBe(false);
+  expect(useAppStore.getState().settings.showChatBubble).toBe(true);
   expect(mocks.set).toHaveBeenCalled();
 });
 
-it('an older settings file without the key keeps the button on', async () => {
+it('a fresh install starts with the button off', async () => {
   const { loadSettings } = await import('@/utils/settings');
-  expect((await loadSettings()).showChatBubble).toBe(true);
+  expect((await loadSettings()).showChatBubble).toBe(false);
 });
