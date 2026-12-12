@@ -38,7 +38,7 @@ function Panel({ title, hint, className, children }: { title: string; hint: stri
   return (
     <section className={`oa-panel hm-panel${className ? ` ${className}` : ''}`}>
       <header className="oa-panel-header">
-        <span className="oa-mono-label" title={hint}>{title}</span>
+        <h3 className="hm-panel-title" title={hint}>{title}</h3>
       </header>
       <div className="hm-panel-body">{children}</div>
     </section>
@@ -171,7 +171,7 @@ function KeyFigures() {
 function Figure({ label, value }: { label: string; value: string }) {
   return (
     <div className="hm-figure">
-      <div className="oa-mono-label">{label}</div>
+      <div className="hm-figure-label">{label}</div>
       <div className="hm-figure-value">{value}</div>
     </div>
   );
@@ -592,27 +592,39 @@ function StaartFullScreen() {
       case 'rounding': {
         const item = r.item;
         const shown = editText(item.total);
+        const src = items.find(i => i.id === item.id) ?? item;
+        // An amount typed in by hand (or a total excl. VAT pinned below) overrides the step: the list says so.
+        const custom = src.staartVastBedrag != null || src.staartDoelbedrag != null;
+        const bd = item.staartItemBreakdown;
+        // The amount being rounded: the running total just before this row.
+        const before = bd ? bd.totaal - bd.subtotaal : 0;
         return (
           <tr key={r.key} className="hm-in">
             <td><Name text={plainLabel(item.description || t('grid:staart.rounding'))} /></td>
-            <td className="hm-num" colSpan={2}>
+            <td className="hm-num">
               <select
                 className="oa-field oa-field--compact hm-select"
-                value={String(items.find(i => i.id === item.id)?.staartAfrondingStap ?? 0)}
+                value={custom ? 'custom' : String(src.staartAfrondingStap ?? 0)}
                 title={t('grid:staart.roundingStepTitle')}
                 aria-label={t('grid:staart.roundingStepTitle')}
                 onChange={e => {
+                  if (e.target.value === 'custom') return;
                   pushHistory(items, t('grid:undo.roundingStep'));
+                  // Choosing a step goes back to automatic rounding: drop a hand-typed amount or pinned total.
+                  if (src.staartVastBedrag != null) updateItem(item.id, 'staartVastBedrag', null);
+                  if (src.staartDoelbedrag != null) updateItem(item.id, 'staartDoelbedrag', null);
                   updateItem(item.id, 'staartAfrondingStap', parseFloat(e.target.value));
                 }}
               >
-                <option value="0">{t('grid:staart.roundingNone')}</option>
-                <option value="1">{t('grid:staart.roundTo1', { amount: formatMoneyWhole(1, currency) })}</option>
-                <option value="10">{t('grid:staart.roundTo10', { amount: formatMoneyWhole(10, currency) })}</option>
-                <option value="100">{t('grid:staart.roundTo100', { amount: formatMoneyWhole(100, currency) })}</option>
-                <option value="1000">{t('grid:staart.roundTo1000', { amount: formatMoneyWhole(1000, currency) })}</option>
+                <option value="0">{t('grid:staart.roundingOff')}</option>
+                <option value="1">{formatMoneyWhole(1, currency)}</option>
+                <option value="10">{formatMoneyWhole(10, currency)}</option>
+                <option value="100">{formatMoneyWhole(100, currency)}</option>
+                <option value="1000">{formatMoneyWhole(1000, currency)}</option>
+                {custom && <option value="custom">{t('grid:staart.roundingCustom')}</option>}
               </select>
             </td>
+            <td className="hm-num hm-muted">{before ? formatCurrency(before) : ''}</td>
             <td className="hm-num">
               <input
                 key={`afr-${shown}`}
