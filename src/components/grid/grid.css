@@ -288,6 +288,8 @@ html.cursor-col-resizing * { cursor: col-resize !important; }
 /* Fields: the app's compact oa-field, right-aligned numbers, filling their column. */
 .hm-input { width: 100%; text-align: right; font-family: var(--oa-font-numbers); font-variant-numeric: tabular-nums; }
 .hm-sub .hm-input { font-weight: var(--oa-weight-semibold); }
+/* The total excl. VAT holds a field: a taller row keeps it clear of the rule above. */
+.hm-table tr.hm-excl td { height: 36px; }
 select.oa-field.hm-select { width: 100%; max-width: 180px; padding-left: 6px; padding-right: 18px; background-position: calc(100% - 10px) 10px, calc(100% - 6px) 10px; }
 
 .grid-cell-editor-textarea {
