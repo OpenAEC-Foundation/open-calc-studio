@@ -184,14 +184,15 @@ html.cursor-col-resizing * { cursor: col-resize !important; }
 }
 
 /* ── Hours & markups view ── */
-/* Key figures on top; hours + direct costs left, the markup cascade right.
-   Narrow content areas stack the two columns (container query). Deliberately
-   plain: lines and weight carry the structure, colour only marks input fields. */
+/* Built from the app's own components: oa-panel (+ header with mono label),
+   oa-table and oa-field. This block only adds layout, number alignment and the
+   statement hierarchy (indented markups, ruled subtotals, double-ruled total).
+   Narrow content areas stack the two columns (container query). */
 .urenstaart-view {
   flex: 1;
   height: 100%;
   overflow: auto;
-  padding: 16px 20px 24px;
+  padding: 16px;
   background: var(--theme-bg);
   container-type: inline-size;
 }
@@ -201,131 +202,87 @@ html.cursor-col-resizing * { cursor: col-resize !important; }
   display: flex;
   flex-direction: column;
   gap: 12px;
-  font-size: var(--oa-size-body, 12px);
-  color: var(--theme-text);
+  font-size: var(--oa-size-body);
+  color: var(--oa-text);
 }
-.hm-figures {
+
+/* Key figures: one panel, cells split by the panel's border colour. */
+.oa-panel.hm-figures {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  border: 1px solid var(--theme-border);
-  border-radius: var(--oa-radius-medium, 6px);
-  background: var(--oa-raised, var(--theme-content-bg));
-  overflow: hidden;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
 }
 .hm-figure {
+  display: grid;
+  gap: 2px;
   padding: 10px 16px;
   min-width: 0;
-  box-shadow: -1px 0 0 var(--theme-border);
+  box-shadow: -1px 0 0 var(--oa-border);
 }
-.hm-figure-label { font-size: var(--oa-size-label, 11px); color: var(--theme-text-secondary); }
 .hm-figure-value {
-  margin-top: 2px;
-  font-size: 16px;
-  font-weight: 600;
+  font: var(--oa-weight-semibold) 16px / 1.3 var(--oa-font-numbers);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.hm-figure.is-highlight .hm-figure-value { font-weight: 700; }
+
+/* Two columns; the last panel on the left grows, so both columns end on the same line. */
 .hm-columns {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   gap: 12px;
   align-items: stretch;
 }
-/* Both columns end on the same line: the last card on the left takes the rest of the height. */
 .hm-column { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.hm-column > .hm-card:last-child { flex: 1; }
+.hm-panel { min-width: 0; }
+.hm-panel-fill { flex: 1; }
+.hm-panel-body { padding: 0 8px 8px; overflow-x: auto; }
 @container (max-width: 860px) {
   .hm-columns { grid-template-columns: minmax(0, 1fr); }
 }
-.hm-card {
-  min-width: 0;
-  padding: 12px 16px 14px;
-  border: 1px solid var(--theme-border);
-  border-radius: var(--oa-radius-medium, 6px);
-  background: var(--oa-raised, var(--theme-content-bg));
-  overflow-x: auto;
-}
-.hm-card-title { margin: 0; font-size: 13px; font-weight: 600; }
-.hm-card-hint { margin: 2px 0 8px; font-size: var(--oa-size-label, 11px); color: var(--theme-text-secondary); }
-.hm-empty { margin: 8px 0 0; color: var(--theme-text-secondary); }
-.hm-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.hm-table th {
-  padding: 4px 6px;
-  text-align: left;
-  font-size: var(--oa-size-label, 11px);
-  font-weight: 500;
-  color: var(--theme-text-secondary);
-  border-bottom: 1px solid var(--theme-border);
+
+/* Tables: the app's oa-table; fixed number columns so long names cannot push them out. */
+.hm-table { table-layout: fixed; }
+.hm-table .hm-num {
+  text-align: right;
   white-space: nowrap;
+  font-family: var(--oa-font-numbers);
+  font-variant-numeric: tabular-nums;
 }
-.hm-table td {
-  padding: 3px 6px;
-  height: 28px;
-  border-bottom: 1px solid var(--theme-grid-line, rgba(128, 128, 128, 0.12));
-  vertical-align: middle;
+.hm-col-hours { width: 76px; }
+.hm-col-rate { width: 84px; }
+.hm-col-amount { width: 112px; }
+.hm-col-pct { width: 72px; }
+.hm-col-base { width: 112px; }
+/* Names wrap to a second line; a longer one ends in "…" there (full text on hover). */
+.hm-table td:first-child { line-height: 16px; padding-top: 4px; padding-bottom: 4px; }
+.hm-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
-.hm-table .hm-num { text-align: right; white-space: nowrap; }
-.hm-table .wpcalc-bottom-total td {
-  font-weight: 600;
-  border-top: 1px solid var(--theme-text-secondary);
-  border-bottom: 0;
-}
-.hm-nowrap { white-space: nowrap; }
-.hm-muted td, .hm-muted { color: var(--theme-text-secondary); }
-.hm-group { font-weight: 600; }
-.hm-note { margin-top: 2px; font-size: 10.5px; white-space: normal; }
-.hm-suffix { margin-left: 4px; font-size: var(--oa-size-label, 11px); color: var(--theme-text-secondary); }
-.hm-base { color: var(--theme-text-secondary); }
 
-/* Editable fields: clearly boxes, amber text like editable grid cells. */
-.hm-input, .hm-select {
-  font: inherit;
-  color: var(--theme-editable-text, var(--theme-text));
-  background: var(--theme-content-bg, var(--theme-bg));
-  border: 1px solid var(--theme-border);
-  border-radius: var(--oa-radius-small, 3px);
-}
-.hm-input { width: 76px; padding: 2px 6px; text-align: right; font-variant-numeric: tabular-nums; }
-.hm-input::placeholder { color: var(--theme-text-secondary); opacity: 0.6; }
-.hm-input-pct { width: 52px; }
-.hm-input-amount { width: 104px; }
-.hm-input-strong, .uren-input-total { font-weight: 600; }
-.hm-select { padding: 2px 4px; color: var(--theme-text); }
-.hm-input:hover, .hm-select:hover { border-color: var(--theme-text-secondary); }
-.hm-input:focus, .hm-select:focus { outline: none; border-color: var(--theme-accent); }
-.hm-input:disabled { opacity: 0.7; cursor: not-allowed; }
-
-/* Direct costs per type */
-.hm-direct-table .hm-base { width: 60px; }
-
-/* Markup cascade: section labels, subtotals on a rule, the final total double-ruled. */
-.hm-markup-table .hm-col-pct { width: 84px; }
-.hm-markup-table .hm-col-base { width: 140px; }
-.hm-markup-table .hm-col-amount { width: 124px; }
-.hm-section td {
-  height: auto;
-  padding: 14px 6px 4px;
-  border-bottom: 1px solid var(--theme-border);
-  font-size: var(--oa-size-label, 11px);
-  font-weight: 600;
-  color: var(--theme-text-secondary);
-}
-.hm-subtotal td {
-  font-weight: 600;
-  border-top: 1px solid var(--theme-text-secondary);
-}
-.hm-markup-table tr:first-child.hm-subtotal td { border-top: 0; }
-.hm-excl td { font-weight: 700; }
+/* Statement hierarchy. */
+.hm-in td:first-child { padding-left: 20px; }
+.hm-lead td { font-weight: var(--oa-weight-semibold); }
+.hm-sub td { font-weight: var(--oa-weight-semibold); border-top: 1px solid var(--oa-border-strong); }
 .hm-final td {
-  height: 34px;
-  font-size: 13px;
-  font-weight: 700;
-  border-top: 1px solid var(--theme-text);
-  border-bottom: 3px double var(--theme-text);
+  font-weight: var(--oa-weight-semibold);
+  border-top: 1px solid var(--oa-border-strong);
+  border-bottom: 3px double var(--oa-border-strong);
 }
+.hm-table tbody tr.hm-sub:hover, .hm-table tbody tr.hm-final:hover, .hm-table tbody tr.hm-lead:hover { background: none; }
+.hm-muted, .hm-muted td { color: var(--oa-text-secondary); }
+.hm-nil { color: var(--oa-text-secondary); }
+.hm-note { font-size: var(--oa-size-label); line-height: 14px; white-space: normal; }
+
+/* Fields: the app's compact oa-field, right-aligned numbers, filling their column. */
+.hm-input { width: 100%; text-align: right; font-family: var(--oa-font-numbers); font-variant-numeric: tabular-nums; }
+.hm-sub .hm-input { font-weight: var(--oa-weight-semibold); }
+.hm-select { width: 100%; max-width: 180px; }
 
 .grid-cell-editor-textarea {
   font-family: inherit;

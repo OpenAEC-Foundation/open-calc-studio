@@ -171,7 +171,7 @@ describe('hours overview with an empty rate table', () => {
 });
 
 describe('hours overview: labour entered directly in hours (sample estimate style)', () => {
-  it('counts "14 h, group B, own wage 60" as 14 hours and 840, read-only', async () => {
+  it('counts "14 h, group B, own wage 60" as 14 × 60 = 840 on the B row, read-only', async () => {
     const state = useAppStore.getState();
     state.updateItem(rule, 'tariefGroep', 'B');
     state.updateItem(rule, 'unit', 'uur');
@@ -182,10 +182,15 @@ describe('hours overview: labour entered directly in hours (sample estimate styl
     await renderView();
     const cells = (tr: Element) => [...tr.querySelectorAll('td')].map((td) => td.textContent ?? '');
     const table = node.querySelector('table.wpcalc-bottom-table')!;
-    expect(cells(table.querySelector('tbody tr')!)).toEqual(['B', '14,00', '/h', '840,00']);
-    // No norm to rescale: the hours are not an input, the rate still is.
+    const rows = [...table.querySelectorAll('tbody tr')];
+    // Groups A, B and C are always listed.
+    expect(rows.map((tr) => tr.querySelector('td')!.textContent)).toEqual(['A', 'B', 'C', 'Total']);
+    // B shows the rate the lines actually use (60, not the group rate 43), so the row multiplies out.
+    expect(cells(rows[1])).toEqual(['B', '14,00', '60,00', '840,00']);
+    expect(cells(rows[3])).toEqual(['Total', '14,00', '', '840,00']);
+    // No norm to rescale: the hours are not an input; A and C keep their editable group rate.
     expect(node.querySelector('input.uren-input')).toBeNull();
-    expect(rateInput()).not.toBeNull();
+    expect(node.querySelectorAll('input.tarief-input')).toHaveLength(2);
   });
 
   it('leaves machine hours (equipment) out', async () => {
