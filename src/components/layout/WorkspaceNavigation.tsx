@@ -8,13 +8,13 @@ import appIcon from '@/assets/app-icon.svg';
 import { useBudgetReview } from '@/components/review/useBudgetReview';
 
 /** The views of the column; also the views the help search can point at (`nav.<key>`, issue #148). */
-export const WORKSPACE_VIEWS: readonly { tab: ContentTab; key: string; label: string; path: string; group: 'estimate' | 'assist' | 'sources' }[] = [
+export const WORKSPACE_VIEWS: readonly { tab: ContentTab; key: string; label: string; path: string; group: 'estimate' | 'sources' }[] = [
   { tab: 'grid', key: 'estimate', label: 'Estimate', path: 'M3 3h18v18H3zM3 9h18M9 3v18M3 15h18', group: 'estimate' },
   { tab: 'urenstaart', key: 'hours', label: 'Hours & markups', path: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2', group: 'estimate' },
   { tab: 'rapport', key: 'report', label: 'Reports', path: 'M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h8', group: 'estimate' },
   { tab: 'review', key: 'review', label: 'Review center', path: 'M12 3 3 7v6c0 5 9 9 9 9s9-4 9-9V7zM8 12l3 3 5-6', group: 'estimate' },
-  { tab: 'wizard', key: 'wizard', label: 'Guided estimate', path: 'M4 6h16M4 12h16M4 18h16M8 3v6M16 9v6M10 15v6', group: 'assist' },
-  { tab: 'promptBudget', key: 'prompt', label: 'Prompt & Estimate', path: 'M4 4h16v12H9l-5 4zM8 8h8M8 12h5', group: 'assist' },
+  { tab: 'wizard', key: 'wizard', label: 'Guided estimate', path: 'M4 6h16M4 12h16M4 18h16M8 3v6M16 9v6M10 15v6', group: 'estimate' },
+  { tab: 'promptBudget', key: 'prompt', label: 'Prompt & Estimate', path: 'M4 4h16v12H9l-5 4zM8 8h8M8 12h5', group: 'estimate' },
   { tab: 'pdf', key: 'pdf', label: 'PDF & measurements', path: 'M4 3h11l5 5v13H4zM14 3v6h6M7 14h10M7 14v3M12 14v2M17 14v3', group: 'sources' },
   { tab: 'viewer3d', key: 'model', label: '3D & quantities', path: 'm12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10', group: 'sources' },
   { tab: 'spreadsheet', key: 'sheets', label: 'Spreadsheets', path: 'M3 4h18v16H3zM3 9h18M3 14h18M9 4v16M15 9v11', group: 'sources' },
@@ -73,9 +73,8 @@ export function WorkspaceNavigation({ onStart, onSettings }: { onStart: () => vo
     </button>
     <button className="oa-button workspace-open" data-help-id="nav.projects" onClick={onStart} aria-label={projectsLabel} title={tip(projectsLabel)}><WorkspaceIcon path="M3 7h7l2 3h9v10H3zM3 7V4h6l2 3" /><span>{projectsLabel}</span></button>
     <div className="workspace-nav-sections">
-      {/* The assist views (guided estimate, prompt) belong to estimating but are set-up tools: a line, no heading of their own. */}
-      {(['estimate', 'assist', 'sources'] as const).map(group => <section key={group} className={group === 'assist' ? 'workspace-nav-divided' : undefined}>
-        {group !== 'assist' && <h2 className="oa-mono-label">{group === 'estimate' ? uiText('shell.workspace', 'Estimating') : uiText('shell.sources', 'Drawings & data')}</h2>}
+      {(['estimate', 'sources'] as const).map(group => <section key={group}>
+        <h2 className="oa-mono-label">{group === 'estimate' ? uiText('shell.workspace', 'Estimating') : uiText('shell.sources', 'Drawings & data')}</h2>
         {WORKSPACE_VIEWS.filter(v => v.group === group).map(view => {
           const label = uiText(`shell.${view.key}`, view.label);
           return <button key={view.tab} data-help-id={`nav.${view.key}`} className="workspace-nav-item" disabled={!hasDocument} aria-label={label} title={tip(label)} aria-current={active === view.tab && hasDocument ? 'page' : undefined} onClick={() => navigate(view.tab)}>
