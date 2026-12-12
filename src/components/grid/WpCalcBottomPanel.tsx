@@ -1,5 +1,5 @@
 import { estimateTotals } from '@/services/grid/estimateTotals';
-import { useMemo, type KeyboardEvent, type ReactNode } from 'react';
+import { useLayoutEffect, useMemo, useRef, type KeyboardEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
 import { currencySymbol, formatCurrency, formatNumber, formatNumberForEdit, formatDecimals, formatMoneyKeepZero, formatMoneyWhole, getNumberLocale, parseLocaleNumber } from '@/utils/formatting';
@@ -15,13 +15,43 @@ import type { CostItem } from '@/types/costModel';
  * components (oa-panel, oa-table, oa-field): key figures on top, then labour
  * hours and direct costs per type on the left and the markups from direct
  * costs to the final amount on the right. Both columns end on the same line.
+ * When the screen is too low for all of it, the view opens scrolled past the key figures.
  */
 export function UrenStaartView() {
+  const viewRef = useRef<HTMLDivElement>(null);
+  const pageRef = useRef<HTMLDivElement>(null);
+  const columnsRef = useRef<HTMLDivElement>(null);
+  // Small screens: open on the hours and markups, with the key figures just above
+  // (scroll up to see them). When everything fits, nothing moves.
+  useLayoutEffect(() => {
+    const view = viewRef.current, page = pageRef.current, columns = columnsRef.current;
+    if (!view || !page || !columns) return;
+    let placed = -1;
+    const place = () => {
+      // The person scrolled already: leave it.
+      if (placed >= 0 && Math.abs(view.scrollTop - placed) > 1) return;
+      page.style.paddingBottom = '';
+      const overflow = view.scrollHeight - view.clientHeight;
+      if (overflow <= 0) { view.scrollTop = 0; placed = 0; return; }
+      const target = Math.round(columns.getBoundingClientRect().top - view.getBoundingClientRect().top + view.scrollTop
+        - parseFloat(getComputedStyle(view).paddingTop || '0'));
+      // Just short of room to scroll that far: a little space at the bottom, so the key figures go fully out of view.
+      if (overflow < target) page.style.paddingBottom = `${target - overflow}px`;
+      view.scrollTop = target;
+      placed = view.scrollTop;
+    };
+    place();
+    // Heights settle after the first paint (fonts, numbers): place once more then.
+    const frame = requestAnimationFrame(place);
+    let live = true;
+    void document.fonts?.ready.then(() => { if (live) place(); });
+    return () => { live = false; cancelAnimationFrame(frame); };
+  }, []);
   return (
-    <div className="urenstaart-view">
-      <div className="hm-page">
+    <div className="urenstaart-view" ref={viewRef}>
+      <div className="hm-page" ref={pageRef}>
         <KeyFigures />
-        <div className="hm-columns">
+        <div className="hm-columns" ref={columnsRef}>
           <div className="hm-column">
             <UrenFullScreen />
             <DirectCostsCard />
