@@ -256,7 +256,6 @@ html.cursor-col-resizing * { cursor: col-resize !important; }
 .hm-col-rate { width: 84px; }
 .hm-col-amount { width: 112px; }
 .hm-col-pct { width: 88px; }
-.hm-input-pct { max-width: 64px; }
 .hm-col-base { width: 96px; }
 /* Names wrap to a second line; a longer one ends in "…" there (full text on hover). */
 .hm-table td:first-child { line-height: 16px; padding-top: 4px; padding-bottom: 4px; }
