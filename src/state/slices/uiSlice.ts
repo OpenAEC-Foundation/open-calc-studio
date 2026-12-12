@@ -27,6 +27,16 @@ export function savePropertiesPanel(open: boolean): void {
 export type ThemeName = 'default' | 'light' | 'dark' | 'blue' | 'amber-navy' | 'warm-ember' | 'highContrast';
 export type DialogType = 'settings' | 'about' | 'company' | 'wizard' | 'priceUpdates' | 'revisions' | null;
 export type ContentTab = 'wizard' | 'grid' | 'review' | 'promptBudget' | 'urenstaart' | 'rapport' | 'ifc' | 'offerte' | 'spreadsheet' | 'viewer3d' | 'pdf';
+
+const LAST_VIEW_KEY = 'ocs-last-view';
+/** Views that open fine on their own after a reload; drawings, models and sheets need their file, so those start on the estimate. */
+const RESTORABLE_VIEWS: readonly ContentTab[] = ['grid', 'urenstaart', 'rapport', 'review', 'wizard', 'promptBudget'];
+
+/** The view the person left the app in, so a reload opens there again. */
+export function initialContentTab(): ContentTab {
+  const saved = localStore.getItem(LAST_VIEW_KEY) as ContentTab | null;
+  return saved && RESTORABLE_VIEWS.includes(saved) ? saved : 'grid';
+}
 export type ReportMode = 'client' | 'internal';
 export type ReportView = 'werkbeschrijving' | 'hoofdaanneming' | 'onderaanneming' | 'inschrijfstaat' | 'nacalculatie' | 'bouw1' | 'ibis' | 'directie' | 'offerte' | 'afmetingenstaat';
 export type PageOrientation = 'portrait' | 'landscape';
@@ -103,7 +113,7 @@ export const createUiSlice: StateCreator<UiSlice> = (set, get) => ({
   setIfcSplitPercent: (percent) => set({ifcSplitPercent: Math.max(30,Math.min(70,percent))}),
   theme: 'light',
   activeDialog: null,
-  activeContentTab: 'grid',
+  activeContentTab: initialContentTab(),
   reportMode: 'client',
   reportView: 'bouw1',
   setReportMode: (reportMode) => set({ reportMode }),
@@ -179,6 +189,7 @@ export const createUiSlice: StateCreator<UiSlice> = (set, get) => ({
       return;
     }
     set({ activeContentTab });
+    localStore.setItem(LAST_VIEW_KEY, activeContentTab);
   },
   setTheme: (theme) => {
     document.documentElement.setAttribute('data-theme', theme);
