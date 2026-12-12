@@ -56,6 +56,7 @@ import { useKeyboardShortcuts } from "./hooks/useKeyboardShortcuts";
 import { onHelpRequest, type HelpRequest } from "./help/helpNavigation";
 import { onTourRequest } from "./help/tour";
 import { isAutomatedBrowser, welcomeDue } from "./help/welcome";
+import { preloadHelpWhenIdle } from "./help/preload";
 import { fileNameFromPath, openDesktopFiles, useFileOperations } from "./hooks/useFileOperations";
 import { loadAllExtensions } from "./extensions";
 import { registerBuiltinExtensions } from "./extensions/builtinExtensions";
@@ -201,6 +202,12 @@ function App() {
     setHelpRequest({ ...request });
     setBackstageOpen(true);
   }), []);
+  // Fetch the help in a quiet moment after the start, so the first F1 opens at
+  // once. Not on a phone, which has its own small screen and a metered line.
+  useEffect(() => {
+    if (!settingsReady || isMobile) return;
+    return preloadHelpWhenIdle();
+  }, [settingsReady, isMobile]);
   // The tour of the screen, started from the welcome below and from the help page.
   const [tourOpen, setTourOpen] = useState(false);
   useEffect(() => onTourRequest(() => setTourOpen(true)), []);

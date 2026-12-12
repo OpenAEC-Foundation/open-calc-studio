@@ -35,10 +35,11 @@ import { OPENAEC_ENABLED, USER_EXTENSIONS_ENABLED, allowsExternalServices } from
 import appIcon from '@/assets/app-icon.svg';
 import { useDialogFocus } from "@/hooks/useDialogFocus";
 import { topmostOpenDialog } from "@/help/contextTopic";
+import { loadHelpPanel } from "@/help/preload";
 import "./Backstage.css";
 
 // The help page and its topic texts load on first use, not at start-up.
-const HelpPanel = lazy(() => import("./HelpPanel"));
+const HelpPanel = lazy(loadHelpPanel);
 
 /** After a price-library import: open the library dialog, with what was imported in it. */
 const showImportedLibrary = (prepared: PreparedOwnLibrary) =>
