@@ -219,7 +219,8 @@
     "finalAmountTitle": "Anna lopullinen alviton summa (sis. lisät): pyöristys muodostuu automaattisesti erotuksesta; tyhjennä pyöristääksesi automaattisesti",
     "noReducedRate": "Maalla {{country}} ei ole rakentamiselle alennettua {{name}}-kantaa: riveillä, joiden merkintä on ”Alennettu alv-kanta”, kanta on {{rate}} %.",
     "roundingOff": "ei",
-    "roundingCustom": "oma"
+    "roundingCustom": "oma",
+    "hoursBelowFixed": "Tässä luvussa on jo {{fixed}} tuntia ilman normia (esim. yksikkö h omalla tuntipalkalla). Niitä ei skaalata, joten kirjoita vähintään {{fixed}}."
   },
   "undo": {
     "moveRow": "Siirrä rivi",

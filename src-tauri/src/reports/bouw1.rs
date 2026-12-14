@@ -209,8 +209,11 @@ fn build_bouw1_row(request: &ReportRequest, item: &CostItem, is_chapter: bool, a
     // Uren = aantal × norm ÷ productiecapaciteit (normFactor is een deler,
     // zoals in calculator.ts en urenProrate.ts; leeg of 0 telt als 1).
     let cap = item.norm_factor.filter(|c| *c != 0.0).unwrap_or(1.0);
-    let uren = match (item.quantity, item.norm_quantity) {
-        (Some(q), Some(n)) if q != 0.0 && n != 0.0 => nf.opt_number(Some(q * n / cap)),
+    // De app stuurt de uren mee (alleen arbeid telt, ook arbeid direct in uren);
+    // zonder dat veld de oude berekening.
+    let uren = match (item.hours, item.quantity, item.norm_quantity) {
+        (Some(h), _, _) => nf.opt_number(Some(h)),
+        (None, Some(q), Some(n)) if q != 0.0 && n != 0.0 => nf.opt_number(Some(q * n / cap)),
         _ => String::new(),
     };
     let kosten_eh = if item.unit_price != 0.0 {

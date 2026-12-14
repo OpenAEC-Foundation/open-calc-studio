@@ -219,7 +219,8 @@
     "finalAmountTitle": "Unesite konačni iznos bez PDV-a (s dodacima): zaokruživanje automatski postaje razlika; ostavite prazno za automatsko zaokruživanje",
     "noReducedRate": "{{country}} nema sniženu stopu {{name}} za graditeljstvo: na retke označene sa „Snižena stopa PDV-a” primjenjuje se {{rate}} %.",
     "roundingOff": "bez",
-    "roundingCustom": "vlastito"
+    "roundingCustom": "vlastito",
+    "hoursBelowFixed": "Ovo poglavlje već ima {{fixed}} sati bez norme (npr. jedinica h s vlastitom satnicom). Oni se ne skaliraju, pa upišite najmanje {{fixed}}."
   },
   "undo": {
     "moveRow": "Premještanje retka",

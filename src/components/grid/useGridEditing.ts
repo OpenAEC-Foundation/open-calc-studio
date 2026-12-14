@@ -5,6 +5,9 @@ import { isHoursColumn, getColumnsForView, columnFieldKey } from './gridConstant
 import { parseNumericInput } from '@/utils/numericInput';
 import { measurementDecimalsOf, quantityMatchesLines, sameQuantity } from '@/services/measurement/measurementLines';
 import type { CostItem, CostUnit } from '@/types/costModel';
+import { fixedUrenForChapter } from '@/services/calculation/urenProrate';
+import { variantItems } from '@/services/grid/variantScope';
+import { formatNumber } from '@/utils/formatting';
 
 export function useGridEditing() {
   const { updateItem, pushHistory, items, gridView, prorateUrenForChapter, schedule } = useAppStore();
@@ -23,8 +26,18 @@ export function useGridEditing() {
       if (item.id.startsWith('footer:') && isHoursColumn(col.key)) {
         const newTotal = parseNumericInput(value);
         if (newTotal != null && !isNaN(newTotal)) {
+          const chapterId = item.id.replace('footer:', '');
+          // Uren zonder norm schalen niet mee: een lager doel kan niet. Zeg dat,
+          // in plaats van het getal stil te laten verdwijnen (en zonder undo-stap).
+          const scope = schedule?.branchesEnabled && schedule.activeBranchId
+            ? new Set(variantItems(items, schedule).map((it) => it.id)) : undefined;
+          const fixed = fixedUrenForChapter(items, chapterId, scope);
+          if (fixed > 0 && newTotal < fixed) {
+            window.alert(i18next.t('grid:staart.hoursBelowFixed', { fixed: formatNumber(fixed) }));
+            return;
+          }
           pushHistory(items, i18next.t('grid:undo.chapterHoursProrate'));
-          prorateUrenForChapter(item.id.replace('footer:', ''), newTotal);
+          prorateUrenForChapter(chapterId, newTotal);
         }
         return;
       }

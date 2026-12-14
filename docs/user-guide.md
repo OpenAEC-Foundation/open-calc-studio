@@ -310,7 +310,7 @@ In UI-2 a chapter row only shows its number, codes and description; its totals a
 | **Hours** | Labour hours, see below | the **+** row |
 | **Rate** | Rate group A, B or C, or **no group** (then no group wage); rates in [Hours and markups](#hours-and-markups) | calculation line |
 | **Labour** to **Subcontr.** | The amount, split by type | — |
-| **Costs u/d** | Line: price + labour per unit. Item: amount ÷ count | — |
+| **Costs u/d** | Amount ÷ count, for line and item | — |
 | **Subtotal** | Line: its amount. Budget item: amount ÷ count. Monitoring item: sum of its lines. **+**: sum of Labour to Subcontr. | — |
 | **Total** | Item: its amount. **+**: the amount of the chapter. Empty on a calculation line | — |
 
@@ -326,7 +326,7 @@ You choose the cost type in the **Cost type** column, see [Columns and calculati
 
 ### Costs u/d
 
-On a calculation line, **Costs u/d** is the price plus the labour per unit. For a line with a norm and no labour, Count × Costs u/d is therefore not the amount (see [Columns and calculations](#columns-and-calculations)); the amount is under **Subtotal**.
+On a calculation line, **Costs u/d** is the price plus the labour per unit. When the line has a norm and no labour, it is norm ÷ capacity × price. Count × Costs u/d is always the amount under **Subtotal**.
 
 ### Hours
 

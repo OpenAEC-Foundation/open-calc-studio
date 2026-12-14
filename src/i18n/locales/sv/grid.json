@@ -219,7 +219,8 @@
     "finalAmountTitle": "Ange slutbeloppet exkl. moms (inkl. påslag): avrundningen blir automatiskt differensen; töm fältet för att avrunda automatiskt",
     "noReducedRate": "{{country}} har ingen reducerad {{name}}-sats för byggnation: rader markerade med ”Låg momssats” betalar {{rate}} %.",
     "roundingOff": "ingen",
-    "roundingCustom": "eget"
+    "roundingCustom": "eget",
+    "hoursBelowFixed": "Det här kapitlet har redan {{fixed}} timmar utan norm (t.ex. enhet tim med egen timlön). De skalas inte, så skriv minst {{fixed}}."
   },
   "undo": {
     "moveRow": "Flytta rad",

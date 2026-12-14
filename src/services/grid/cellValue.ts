@@ -11,6 +11,19 @@ import { regelHours } from '@/services/calculation/labourHours';
  * exact optellen wat je in de kolom ziet staan, niet een onderliggend veld
  * dat toevallig gevuld is.
  */
+/**
+ * Kosten per eenheid van een rekenregel, met hetzelfde model als de calculator
+ * (calcRegel): met loon of zonder norm prijs + loon; met norm en zonder loon
+ * norm ÷ capaciteit × prijs. Aantal × Kosten e/d is dan altijd het bedrag (#165).
+ */
+export function regelKostenEd(item: CostItem): number {
+  const nup = item.normUnitPrice ?? 0;
+  const lab = item.laborPrice ?? 0;
+  const norm = item.normQuantity ?? 0;
+  if (lab > 0 || norm === 0) return nup + lab;
+  return (norm / (item.normFactor || 1)) * nup;
+}
+
 export function getGridCellNumber(
   item: CostItem,
   colKey: string,
@@ -71,7 +84,7 @@ export function getGridCellNumber(
 
     case 'kostenEd': {
       if (isRegel) {
-        const kostenEh = (item.normUnitPrice ?? 0) + (item.laborPrice ?? 0);
+        const kostenEh = regelKostenEd(item);
         return kostenEh ? kostenEh : null;
       }
       if (isBgr || isBwk) {

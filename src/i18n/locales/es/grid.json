@@ -219,7 +219,8 @@
     "finalAmountTitle": "Introduzca el importe final sin IVA (con recargos): el redondeo pasa a ser automáticamente la diferencia; bórrelo para redondear automáticamente",
     "noReducedRate": "{{country}} no tiene un tipo reducido de {{name}} para la construcción: las filas marcadas con «Tipo de IVA reducido» pagan el {{rate}} %.",
     "roundingOff": "ninguno",
-    "roundingCustom": "propio"
+    "roundingCustom": "propio",
+    "hoursBelowFixed": "Este capítulo ya tiene {{fixed}} horas sin norma (por ejemplo, unidad h con salario propio). No se escalan, así que escriba al menos {{fixed}}."
   },
   "undo": {
     "moveRow": "Mover línea",

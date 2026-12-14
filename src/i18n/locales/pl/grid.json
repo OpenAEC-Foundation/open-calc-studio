@@ -219,7 +219,8 @@
     "finalAmountTitle": "Wprowadź kwotę końcową netto (z narzutami): zaokrąglenie stanie się automatycznie różnicą; wyczyść, aby zaokrąglać automatycznie",
     "noReducedRate": "Kraj {{country}} nie ma obniżonej stawki {{name}} dla budownictwa: wiersze oznaczone jako „Obniżona stawka VAT” mają stawkę {{rate}}%.",
     "roundingOff": "brak",
-    "roundingCustom": "własne"
+    "roundingCustom": "własne",
+    "hoursBelowFixed": "Ten rozdział ma już {{fixed}} godz. bez normy (np. jednostka h z własną stawką godzinową). Nie są one skalowane, więc wpisz co najmniej {{fixed}}."
   },
   "undo": {
     "moveRow": "Przeniesienie wiersza",

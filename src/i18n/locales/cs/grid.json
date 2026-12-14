@@ -219,7 +219,8 @@
     "finalAmountTitle": "Zadejte konečnou částku bez DPH (včetně přirážek): zaokrouhlení se automaticky stane rozdílem; vymazáním se bude zaokrouhlovat automaticky",
     "noReducedRate": "Země {{country}} nemá pro stavebnictví sníženou sazbu {{name}}: na řádky označené „Snížená sazba DPH“ se uplatní {{rate}} %.",
     "roundingOff": "žádné",
-    "roundingCustom": "vlastní"
+    "roundingCustom": "vlastní",
+    "hoursBelowFixed": "Tato kapitola už má {{fixed}} hodin bez normy (např. jednotka h s vlastní hodinovou mzdou). Ty se nepřepočítávají, zadejte proto alespoň {{fixed}}."
   },
   "undo": {
     "moveRow": "Přesun řádku",

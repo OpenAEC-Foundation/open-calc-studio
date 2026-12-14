@@ -219,7 +219,8 @@
     "finalAmountTitle": "Nhập số tiền cuối cùng chưa thuế GTGT (đã gồm chi phí cộng thêm): phần làm tròn sẽ tự động thành chênh lệch; xóa trống để làm tròn tự động",
     "noReducedRate": "{{country}} không có thuế suất {{name}} giảm cho xây dựng: các dòng được đánh dấu \"Thuế suất GTGT thấp\" chịu {{rate}}%.",
     "roundingOff": "không",
-    "roundingCustom": "tự nhập"
+    "roundingCustom": "tự nhập",
+    "hoursBelowFixed": "Chương này đã có {{fixed}} giờ không có định mức (ví dụ đơn vị giờ với đơn giá giờ riêng). Số giờ đó không được điều chỉnh theo tỷ lệ, vì vậy hãy nhập ít nhất {{fixed}}."
   },
   "undo": {
     "moveRow": "Di chuyển dòng",
