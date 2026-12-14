@@ -1225,13 +1225,16 @@
       "itemMissing": "내역 행이 더 이상 존재하지 않습니다.",
       "documentChanged": "활성 내역서가 변경되었습니다. 원본을 다시 여세요.",
       "measurement": "이 항목의 물량 산출 행 {{count}}개의 합계.",
+      "followsPost": "항목 {{post}}의 수량을 따릅니다. 다른 숫자를 입력하면 중단됩니다.",
+      "followsPostShort": "항목의 수량을 따릅니다. 다른 숫자를 입력하면 중단됩니다.",
       "kind": {
         "manual": "직접 입력",
         "pdf": "PDF 측정",
         "ifc": "IFC 수량",
         "spreadsheet": "스프레드시트 셀",
         "excel": "외부 Excel 참조",
-        "measurement": "물량 산출 행"
+        "measurement": "물량 산출 행",
+        "post": "항목을 따름"
       }
     },
     "companion": {

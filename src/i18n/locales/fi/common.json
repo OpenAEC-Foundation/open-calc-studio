@@ -1225,13 +1225,16 @@
       "itemMissing": "Kustannusarvioriviä ei enää ole.",
       "documentChanged": "Aktiivinen kustannusarvio muuttui. Avaa lähde uudelleen.",
       "measurement": "Tämän nimikkeen {{count}} mittarivin summa.",
+      "followsPost": "Seuraa nimikkeen {{post}} määrää. Toisen luvun kirjoittaminen lopettaa sen.",
+      "followsPostShort": "Seuraa nimikkeen määrää. Toisen luvun kirjoittaminen lopettaa sen.",
       "kind": {
         "manual": "Manuaalinen syöttö",
         "pdf": "PDF-mittaus",
         "ifc": "IFC-määrä",
         "spreadsheet": "Taulukon solu",
         "excel": "Ulkoinen Excel-viittaus",
-        "measurement": "Mittarivit"
+        "measurement": "Mittarivit",
+        "post": "Seuraa nimikettä"
       }
     },
     "companion": {

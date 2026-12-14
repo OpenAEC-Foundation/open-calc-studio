@@ -1225,13 +1225,16 @@
       "itemMissing": "La línia del pressupost ja no existeix.",
       "documentChanged": "El pressupost actiu ha canviat. Torneu a obrir la font.",
       "measurement": "Suma de les {{count}} línies d'amidament d'aquesta partida.",
+      "followsPost": "Segueix la quantitat de la partida {{post}}. Escriure un altre número ho atura.",
+      "followsPostShort": "Segueix la quantitat de la partida. Escriure un altre número ho atura.",
       "kind": {
         "manual": "Entrada manual",
         "pdf": "Amidament en PDF",
         "ifc": "Amidament IFC",
         "spreadsheet": "Cel·la de full de càlcul",
         "excel": "Referència externa a l'Excel",
-        "measurement": "Línies d'amidament"
+        "measurement": "Línies d'amidament",
+        "post": "Segueix la partida"
       }
     },
     "companion": {

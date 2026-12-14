@@ -1225,13 +1225,16 @@
       "itemMissing": "Kalkylelinjen finnes ikke lenger.",
       "documentChanged": "Den aktive kalkylen ble endret. Åpne kilden på nytt.",
       "measurement": "Summen av de {{count}} målelinjene under denne posten.",
+      "followsPost": "Følger mengden til post {{post}}. Skriver du et annet tall, stopper det.",
+      "followsPostShort": "Følger postens mengde. Skriver du et annet tall, stopper det.",
       "kind": {
         "manual": "Manuell inntasting",
         "pdf": "PDF-måling",
         "ifc": "IFC-mengde",
         "spreadsheet": "Regnearkcelle",
         "excel": "Ekstern Excel-referanse",
-        "measurement": "Målelinjer"
+        "measurement": "Målelinjer",
+        "post": "Følger posten"
       }
     },
     "companion": {

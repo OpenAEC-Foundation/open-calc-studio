@@ -1225,13 +1225,16 @@
       "itemMissing": "Baris anggaran ini sudah tidak ada.",
       "documentChanged": "Anggaran aktif berubah. Buka sumbernya lagi.",
       "measurement": "Jumlah {{count}} baris pengukuran item ini.",
+      "followsPost": "Mengikuti kuantitas item {{post}}. Mengetik angka lain menghentikannya.",
+      "followsPostShort": "Mengikuti kuantitas item. Mengetik angka lain menghentikannya.",
       "kind": {
         "manual": "Entri manual",
         "pdf": "Pengukuran PDF",
         "ifc": "Volume IFC",
         "spreadsheet": "Sel lembar kerja",
         "excel": "Referensi Excel eksternal",
-        "measurement": "Baris pengukuran"
+        "measurement": "Baris pengukuran",
+        "post": "Mengikuti item"
       }
     },
     "companion": {

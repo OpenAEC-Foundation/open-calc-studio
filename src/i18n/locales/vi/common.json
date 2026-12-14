@@ -1225,13 +1225,16 @@
       "itemMissing": "Dòng dự toán không còn tồn tại.",
       "documentChanged": "Dự toán đang hoạt động đã thay đổi. Hãy mở lại nguồn.",
       "measurement": "Tổng của {{count}} dòng đo bóc của hạng mục này.",
+      "followsPost": "Theo khối lượng của hạng mục {{post}}. Nhập số khác sẽ dừng việc này.",
+      "followsPostShort": "Theo khối lượng của hạng mục. Nhập số khác sẽ dừng việc này.",
       "kind": {
         "manual": "Nhập thủ công",
         "pdf": "Phép đo PDF",
         "ifc": "Khối lượng IFC",
         "spreadsheet": "Ô trang tính",
         "excel": "Tham chiếu Excel bên ngoài",
-        "measurement": "Dòng đo bóc"
+        "measurement": "Dòng đo bóc",
+        "post": "Theo hạng mục"
       }
     },
     "companion": {

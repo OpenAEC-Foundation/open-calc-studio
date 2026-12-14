@@ -1225,13 +1225,16 @@
       "itemMissing": "De begrotingsregel bestaat niet meer.",
       "documentChanged": "De actieve begroting is gewijzigd. Open de bron opnieuw.",
       "measurement": "Som van de {{count}} meetregels onder deze post.",
+      "followsPost": "Volgt het aantal van post {{post}}. Typ je een ander getal, dan stopt dat.",
+      "followsPostShort": "Volgt het aantal van de post. Typ je een ander getal, dan stopt dat.",
       "kind": {
         "manual": "Handmatige invoer",
         "pdf": "PDF-meting",
         "ifc": "IFC-hoeveelheid",
         "spreadsheet": "Rekenbladcel",
         "excel": "Externe Excel-verwijzing",
-        "measurement": "Meetregels"
+        "measurement": "Meetregels",
+        "post": "Volgt de post"
       }
     },
     "companion": {

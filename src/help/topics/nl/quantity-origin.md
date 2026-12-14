@@ -9,7 +9,7 @@ Deze pagina is voor als je wilt weten waar een getal in de begroting vandaan kom
 
 ## De herkomst openen
 
-Een regel waarvan de hoeveelheid aan een bron gekoppeld is, heeft een klein koppelteken in de cel van de hoeveelheid. Een regel waarvan de hoeveelheid de som van zijn meetregels is, toont een **Σ**.
+Een regel waarvan de hoeveelheid aan een bron gekoppeld is, heeft een klein koppelteken in de cel van de hoeveelheid. Een regel waarvan de hoeveelheid de som van zijn meetregels is, toont een **Σ**. Een rekenregel met precies het aantal van zijn post toont een **↑**: die volgt de post als de meetregels veranderen. Typ je daar een ander getal, dan verdwijnt het teken en volgt de regel de post niet meer.
 
 1. Klik op het teken in de cel van de hoeveelheid.
 2. Het venster **Herkomst hoeveelheid** gaat open.
@@ -18,7 +18,7 @@ Dezelfde kaart staat ook in het paneel **Eigenschappen** rechts als je een regel
 
 ## Wat de kaart je vertelt
 
-De kaart toont de huidige hoeveelheid en het soort bron: **Handmatige invoer**, **PDF-meting**, **IFC-hoeveelheid**, **Rekenbladcel**, **Externe Excel-verwijzing** of **Meetregels**. Daaronder, afhankelijk van de bron:
+De kaart toont de huidige hoeveelheid en het soort bron: **Handmatige invoer**, **PDF-meting**, **IFC-hoeveelheid**, **Rekenbladcel**, **Externe Excel-verwijzing**, **Meetregels** of **Volgt de post**. Daaronder, afhankelijk van de bron:
 
 - **Bronnen** noemt de tekening en pagina, de modelelementen of de cel waar de hoeveelheid uit komt.
 - **Berekening / verwijzing** toont de formule of celverwijzing.

@@ -11,8 +11,8 @@ import { getNumberLocale } from '@/utils/formatting';
 
 export function QuantityOriginCard({ item, onNavigate, allowNavigate = true }: { item: CostItem; onNavigate?: () => void; allowNavigate?: boolean }) {
   const { i18n } = useTranslation();
-  const schedule = useAppStore(s => s.schedule), subSheets = useAppStore(s => s.subSheets), ifcQuantities = useAppStore(s => s.ifcQuantities);
-  const origin = getQuantityOrigin(item, { schedule, subSheets, ifcQuantities });
+  const schedule = useAppStore(s => s.schedule), subSheets = useAppStore(s => s.subSheets), ifcQuantities = useAppStore(s => s.ifcQuantities), items = useAppStore(s => s.items);
+  const origin = getQuantityOrigin(item, { schedule, subSheets, ifcQuantities, items });
   const [error, setError] = useState('');
   const number = (value: number | null) => value == null ? '—' : value.toLocaleString(`${getNumberLocale()}-u-nu-latn`, { maximumFractionDigits: 6 });
   async function navigate(index: number) {
@@ -29,6 +29,7 @@ export function QuantityOriginCard({ item, onNavigate, allowNavigate = true }: {
     {origin.verified === false && <p role="status" className="quantity-origin-warning">{uiText('revisions.unverified', 'Review source identity')}</p>}
     {origin.status === 'manual' && <p>{uiText('origin.manual', 'Entered manually; no live source is linked.')}</p>}
     {origin.source === 'measurement' && <p>{uiText('origin.measurement', 'Sum of the {{count}} measurement lines under this item.', { count: item.measurementLines?.length ?? 0 })}</p>}
+    {origin.source === 'post' && <p>{uiText('origin.followsPost', 'Follows the quantity of item {{post}}. Typing another number stops this.', { post: origin.label })}</p>}
     {origin.source === 'excel' && <p>{uiText('origin.externalExcel', 'External Excel reference. The source file has not been checked here.')}</p>}
     {origin.status === 'missing' && origin.source !== 'excel' && <p role="alert" className="quantity-origin-warning">{uiText('origin.sourceMissing', 'The source is unavailable. The last known quantity has been retained.')}</p>}
     {origin.status === 'different' && <p role="status" className="quantity-origin-warning">{uiText('origin.different', 'The linked source currently returns {{value}} {{unit}}.', { value: number(origin.value), unit: origin.unit })}</p>}

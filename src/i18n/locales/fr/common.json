@@ -1225,13 +1225,16 @@
       "itemMissing": "La ligne de devis n'existe plus.",
       "documentChanged": "Le devis actif a changé. Rouvrez la source.",
       "measurement": "Somme des {{count}} lignes de métré de cet article.",
+      "followsPost": "Suit la quantité de l’article {{post}}. Saisir un autre nombre l’arrête.",
+      "followsPostShort": "Suit la quantité de l’article. Saisir un autre nombre l’arrête.",
       "kind": {
         "manual": "Saisie manuelle",
         "pdf": "Mesure PDF",
         "ifc": "Quantité IFC",
         "spreadsheet": "Cellule de feuille de calcul",
         "excel": "Référence Excel externe",
-        "measurement": "Lignes de métré"
+        "measurement": "Lignes de métré",
+        "post": "Suit l’article"
       }
     },
     "companion": {

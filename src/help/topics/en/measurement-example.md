@@ -15,8 +15,9 @@ Use this example to follow a measured quantity through to its direct cost. Start
 6. Add a calculation line under the item with count `28` and resource price `5`, leaving production norm and labour price empty. Its direct cost is `140`. The parent quantity does not multiply the child amount again: the item sums its children and divides that amount by its quantity to show a unit price. These numbers illustrate the calculation, not market prices.
 7. Expand the grid's total row to inspect markups, rounding and VAT. Choose **Reports › Measurements** to report measurement lines. Save the native `.ifcCalc` file to retain editable measurements and links.
 
-Child resources with the same count as the item can scale when its measurement
-quantity changes. Check other factors yourself. Replacing a linked PDF, IFC or
+Child resources with the same count as the item scale along when the
+measurement lines change; they show an **↑** in the quantity cell. An `=` in a
+cell is only a calculator and does not create a reference. Check other factors yourself. Replacing a linked PDF, IFC or
 Excel quantity with measurement lines asks for confirmation. Save a copy first
 if you need the earlier source.
 

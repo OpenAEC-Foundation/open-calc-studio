@@ -1225,13 +1225,16 @@
       "itemMissing": "Kalkylraden finns inte längre.",
       "documentChanged": "Den aktiva kalkylen ändrades. Öppna källan igen.",
       "measurement": "Summan av de {{count}} mängdraderna under denna post.",
+      "followsPost": "Följer mängden för post {{post}}. Skriver du ett annat tal upphör det.",
+      "followsPostShort": "Följer postens mängd. Skriver du ett annat tal upphör det.",
       "kind": {
         "manual": "Manuell inmatning",
         "pdf": "PDF-mätning",
         "ifc": "IFC-mängd",
         "spreadsheet": "Kalkylbladscell",
         "excel": "Extern Excel-referens",
-        "measurement": "Mängdrader"
+        "measurement": "Mängdrader",
+        "post": "Följer posten"
       }
     },
     "companion": {
