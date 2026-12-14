@@ -267,7 +267,7 @@ The unit price of the item is € 2,280 ÷ 92 = € 24.78 per m³. The groundwor
 | **Description** | The text of the row | every row |
 | **Count** | Typed, from measurement lines (**Σ**) or from a link | calculation line, item |
 | **Unit** | m², h, pcs and so on | calculation line, item, text line |
-| **Cost type** | Labour, material, equipment, subcontracting or provisional sum: decides which column the amount goes to and whether there are hours. Hidden by default, turn it on with **Budget › Display › Cost type** | calculation line |
+| **Cost type** | Labour, material, equipment, subcontracting or provisional sum: decides which column the amount goes to and whether there are hours. Show or hide it with **Budget › Display › Cost type** | calculation line |
 | **Branch** | Only when [variants](#variants) are on | — |
 
 ### UI-1
@@ -289,7 +289,7 @@ The **Quantity** button under **Budget › Display** shows or hides the Quantity
 
 ### Simple
 
-Next to the common columns, Simple only has **Code**, **Price**, **Unit price** and **Total**, with the same meaning as above. Turn on the **Cost type** column with **Budget › Display › Cost type**: choose **Labour** and the amount counts as labour, not as material. You do not see a norm or labour here, but a line still uses them. If Count × Price is not the Unit price, look in UI-1 (norm and capacity) or UI-2 (labour).
+Next to the common columns, Simple only has **Code**, **Price**, **Unit price** and **Total**, with the same meaning as above. In the **Cost type** column (show or hide it with **Budget › Display › Cost type**), choose **Labour** and the amount counts as labour, not as material. You do not see a norm or labour here, but a line still uses them. If Count × Price is not the Unit price, look in UI-1 (norm and capacity) or UI-2 (labour).
 
 The tender schedule is not a display of the grid but a report: **Reports › Tender schedule**. See [Reports, printing and PDF](#reports-printing-and-pdf).
 
@@ -322,7 +322,7 @@ Every calculation line splits its amount over these columns:
 - For equipment the price goes to **Equipment**, for other to **Provisional**. For material and for a line without a cost type it goes to **Material**.
 - For a subcontractor the whole amount goes to **Subcontr.**
 
-The **Cost type** column shows the type of each line. Turn it on with **Budget › Display › Cost type**; it works in UI-1, UI-2 and Simple. Double-click the cell to choose another cost type. You can also double-click the calculation line in one of the columns above: **Labour** makes it labour, **Material** material, **Equipment** equipment, **Provisional** other and **Subcontr.** subcontractor.
+The **Cost type** column shows the type of each line. Show or hide it with **Budget › Display › Cost type**; it works in UI-1, UI-2 and Simple. Double-click the cell to choose another cost type. You can also double-click the calculation line in one of the columns above: **Labour** makes it labour, **Material** material, **Equipment** equipment, **Provisional** other and **Subcontr.** subcontractor.
 
 ### Costs u/d
 

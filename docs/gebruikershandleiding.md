@@ -265,7 +265,7 @@ De eenheidsprijs van de post is € 2.280 ÷ 92 = € 24,78 per m³. De grondwer
 | **Omschrijving** | De tekst van de regel | elke regel |
 | **Aantal** | Getypt, uit meetregels (**Σ**) of uit een koppeling | rekenregel, post |
 | **Eenheid** | m², uur, st enzovoort | rekenregel, post, tekstregel |
-| **Soort** | Arbeid, materiaal, materieel, onderaanneming of stelpost: bepaalt in welke kolom het bedrag valt en of er uren zijn. Standaard verborgen, aan met **Begroting › Weergave › Soort** | rekenregel |
+| **Soort** | Arbeid, materiaal, materieel, onderaanneming of stelpost: bepaalt in welke kolom het bedrag valt en of er uren zijn. Aan en uit met **Begroting › Weergave › Soort** | rekenregel |
 | **Variant** | Alleen als [varianten](#varianten) aan staan | — |
 
 ### UI-1
@@ -287,7 +287,7 @@ De knop **Hoeveelheid** onder **Begroting › Weergave** toont of verbergt de ko
 
 ### Simple
 
-Simple heeft naast de gewone kolommen alleen **Code**, **Prijs**, **Eenheidsprijs** en **Totaal**, met dezelfde betekenis als hierboven. De kolom **Soort** zet je aan met **Begroting › Weergave › Soort**: kies **Arbeid**, dan telt het bedrag als loon en niet als materiaal. Een norm of loon zie je hier niet, maar een regel rekent er wel mee. Is Aantal × Prijs niet gelijk aan de Eenheidsprijs, kijk dan in UI-1 (norm en capaciteit) of UI-2 (loon).
+Simple heeft naast de gewone kolommen alleen **Code**, **Prijs**, **Eenheidsprijs** en **Totaal**, met dezelfde betekenis als hierboven. In de kolom **Soort** (aan en uit met **Begroting › Weergave › Soort**) kies je **Arbeid**, dan telt het bedrag als loon en niet als materiaal. Een norm of loon zie je hier niet, maar een regel rekent er wel mee. Is Aantal × Prijs niet gelijk aan de Eenheidsprijs, kijk dan in UI-1 (norm en capaciteit) of UI-2 (loon).
 
 De inschrijfstaat is geen weergave van het grid maar een rapport: **Rapportage › Inschrijfstaat**. Zie [Rapporten, afdrukken en PDF](#rapporten-afdrukken-en-pdf).
 
@@ -320,7 +320,7 @@ Elke rekenregel verdeelt zijn bedrag over deze kolommen:
 - Bij materieel gaat de prijs naar **Materieel**, bij overig naar **Stelpost**. Bij materiaal en bij een regel zonder soort gaat hij naar **Materiaal**.
 - Bij een onderaannemer gaat het hele bedrag naar **Onderaann.**
 
-Welke soort een regel heeft, zie je in de kolom **Soort**. Die zet je aan met **Begroting › Weergave › Soort**; hij werkt in UI-1, UI-2 en Simple. Dubbelklik op de cel om een andere soort te kiezen. Een dubbelklik op de rekenregel in een van de kolommen hierboven kan ook: **Loon** maakt er arbeid van, **Materiaal** materiaal, **Materieel** materieel, **Stelpost** overig en **Onderaann.** onderaannemer.
+Welke soort een regel heeft, zie je in de kolom **Soort**. Die zet je aan of uit met **Begroting › Weergave › Soort**; hij werkt in UI-1, UI-2 en Simple. Dubbelklik op de cel om een andere soort te kiezen. Een dubbelklik op de rekenregel in een van de kolommen hierboven kan ook: **Loon** maakt er arbeid van, **Materiaal** materiaal, **Materieel** materieel, **Stelpost** overig en **Onderaann.** onderaannemer.
 
 ### Kosten e/d
 

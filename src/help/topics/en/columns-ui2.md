@@ -32,7 +32,7 @@ Every calculation line splits its amount over these columns:
 - For equipment the price goes to **Equipment**, for other to **Provisional**. For material and for a line without a cost type it goes to **Material**.
 - For a subcontractor the whole amount goes to **Subcontr.**
 
-The **Cost type** column shows the type of each line. Turn it on with **Budget › Display › Cost type**; it works in UI-1, UI-2 and Simple. Double-click the cell to choose another cost type. You can also double-click the calculation line in one of the columns above: **Labour** makes it labour, **Material** material, **Equipment** equipment, **Provisional** other and **Subcontr.** subcontractor.
+The **Cost type** column shows the type of each line. Show or hide it with **Budget › Display › Cost type**; it works in UI-1, UI-2 and Simple. Double-click the cell to choose another cost type. You can also double-click the calculation line in one of the columns above: **Labour** makes it labour, **Material** material, **Equipment** equipment, **Provisional** other and **Subcontr.** subcontractor.
 
 ## Costs u/d
 

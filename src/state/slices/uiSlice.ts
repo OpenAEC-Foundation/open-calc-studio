@@ -126,7 +126,7 @@ export const createUiSlice: StateCreator<UiSlice> = (set, get) => ({
   showPropertiesPanel: initialPropertiesPanel(),
   showChatPanel: false,
   showHoeveelheid: true,
-  showSoort: false,
+  showSoort: true,
   reportShowQuantities: true,
   hiddenColumns: {},
   pageOrientation: 'landscape',
