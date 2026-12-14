@@ -89,7 +89,9 @@
     "excelWarnings": "אזהרות:",
     "excelUpToDate": "כל הערכים כבר מעודכנים",
     "quantityTitle": "הצגה או הסתרה של עמודת הכמות",
-    "quantityUi2Title": "לא רלוונטי ב-UI-2: עמודת השעות נשארת תמיד"
+    "quantityUi2Title": "לא רלוונטי ב-UI-2: עמודת השעות נשארת תמיד",
+    "optionSetName": "מערך אפשרויות {{n}}",
+    "optionName": "אפשרות {{letter}}"
   },
   "budget": {
     "rows": "שורות",

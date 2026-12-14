@@ -61,7 +61,7 @@ export function listCommands(): HelpCommand[] {
   const nav = navLabel();
   commands.push({ id: 'nav.projects', label: uiText('shell.projects', 'Projects & files'), location: nav });
   for (const view of WORKSPACE_VIEWS) {
-    const section = view.group === 'estimate' ? uiText('shell.workspace', 'Workspace') : uiText('shell.sources', 'Drawings & data');
+    const section = view.group === 'sources' ? uiText('shell.sources', 'Drawings & data') : uiText('shell.workspace', 'Estimating');
     commands.push({ id: `nav.${view.key}`, label: uiText(`shell.${view.key}`, view.label), location: nav + SEPARATOR + section });
   }
   commands.push({ id: 'nav.preferences', label: String(i18next.t('preferences', { ns: 'common' })), location: nav });
@@ -86,7 +86,7 @@ function clearSpotlight(): void {
  * panel scrolls sideways), never the page or a clipped wrapper. `scrollLeft`
  * grows to the right in both writing directions, so this also holds in RTL.
  */
-function revealInScrollAreas(element: HTMLElement): void {
+export function revealInScrollAreas(element: HTMLElement): void {
   const margin = 28; // keeps it clear of the ribbon's scroll arrows
   const smooth = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const boundary = isEmbedded() ? getHostRoot().parentElement : document.body;

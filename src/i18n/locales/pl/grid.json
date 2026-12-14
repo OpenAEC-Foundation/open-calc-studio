@@ -212,7 +212,9 @@
     "vatBaseComputedTitle": "Podstawa obliczona z elementów oznaczonych jako „VAT obniżony” (kliknij wiersz w tabeli prawym przyciskiem), proporcjonalnie wraz z narzutami.",
     "vatBaseManualTitle": "Podstawa (kwota netto), do której stosowana jest stawka obniżona; do pozostałej części stosuje się stawkę podstawową. Puste = brak części ze stawką obniżoną. Wskazówka: oznacz elementy prawym przyciskiem → Obniżona stawka VAT.",
     "finalAmountTitle": "Wprowadź kwotę końcową netto (z narzutami): zaokrąglenie stanie się automatycznie różnicą; wyczyść, aby zaokrąglać automatycznie",
-    "noReducedRate": "Kraj {{country}} nie ma obniżonej stawki {{name}} dla budownictwa: wiersze oznaczone jako „Obniżona stawka VAT” mają stawkę {{rate}}%."
+    "noReducedRate": "Kraj {{country}} nie ma obniżonej stawki {{name}} dla budownictwa: wiersze oznaczone jako „Obniżona stawka VAT” mają stawkę {{rate}}%.",
+    "roundingOff": "brak",
+    "roundingCustom": "własne"
   },
   "undo": {
     "moveRow": "Przeniesienie wiersza",

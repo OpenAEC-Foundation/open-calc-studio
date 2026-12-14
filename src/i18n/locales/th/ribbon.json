@@ -87,7 +87,9 @@
     "excelWarnings": "คำเตือน:",
     "excelUpToDate": "ค่าทั้งหมดเป็นปัจจุบันอยู่แล้ว",
     "quantityTitle": "แสดงหรือซ่อนคอลัมน์ปริมาณ",
-    "quantityUi2Title": "ไม่ใช้ใน UI-2: คอลัมน์ชั่วโมงจะแสดงอยู่เสมอ"
+    "quantityUi2Title": "ไม่ใช้ใน UI-2: คอลัมน์ชั่วโมงจะแสดงอยู่เสมอ",
+    "optionSetName": "ชุดตัวเลือก {{n}}",
+    "optionName": "ตัวเลือก {{letter}}"
   },
   "budget": {
     "rows": "แถว",

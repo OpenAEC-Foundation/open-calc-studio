@@ -89,7 +89,9 @@
     "excelWarnings": "Upozornenia:",
     "excelUpToDate": "Všetky hodnoty sú už aktuálne",
     "quantityTitle": "Zobraziť alebo skryť stĺpec Množstvo",
-    "quantityUi2Title": "Neplatí v UI-2: stĺpec Hodiny zostáva vždy zobrazený"
+    "quantityUi2Title": "Neplatí v UI-2: stĺpec Hodiny zostáva vždy zobrazený",
+    "optionSetName": "Sada volieb {{n}}",
+    "optionName": "Voľba {{letter}}"
   },
   "budget": {
     "rows": "Riadky",

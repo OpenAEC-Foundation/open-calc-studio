@@ -236,7 +236,26 @@
     "colSubcontract": "Subcontr.",
     "colAmount": "Amount",
     "colSubtotal": "Subtotal",
-    "colTotal": "Total"
+    "colTotal": "Total",
+    "hoursHint": "Change the hours and the estimate lines scale along proportionally.",
+    "noGroup": "no group",
+    "laborHours": "Labor hours",
+    "hoursUnit": "{{hours}} h",
+    "directCosts": "Direct costs",
+    "directByType": "Direct costs by type",
+    "directByTypeHint": "Step 1 of the markups is calculated over these amounts.",
+    "markups": "Markups",
+    "markupsHint": "From direct costs to the final price. Each percentage shows the amount it is calculated over.",
+    "costPrice": "Cost price",
+    "totalExcl": "Total excl. VAT",
+    "totalIncl": "Total incl. VAT",
+    "hoursDirectTitle": "These hours are entered directly on the lines (without a production norm). Change them in the estimate.",
+    "headerShare": "Share",
+    "headerBasis": "Basis",
+    "headerAmountIn": "Amount ({{currency}})",
+    "typeProvision": "Provisional sums",
+    "typeSubcontract": "Subcontracting",
+    "headerGroup": "Group"
   },
   "wizard": {
     "title": "Component wizard",
@@ -394,7 +413,7 @@
   "collapse": "Collapse",
   "start": "Start",
   "app": {
-    "noBudgetOpen": "No estimate open. Create one via 'Start' on the left →",
+    "noBudgetOpen": "No estimate open. Create one via 'Projects & files' on the left →",
     "spreadsheetEmpty": "Create calculations in a spreadsheet sheet",
     "newSheet": "+ New sheet",
     "chatAssistant": "Chat assistant",
@@ -655,7 +674,7 @@
     "allChapters": "All chapters",
     "quantitiesHelp": "Add work sections and quantities. Existing nested rows are preserved.",
     "costsHelp": "Edit the underlying prices and labour costs. Rows with children derive their price from those children.",
-    "surchargesHelp": "These are the same surcharges and VAT rates used by the full editor. Check their calculation bases in Hours & surcharges.",
+    "surchargesHelp": "These are the same surcharges and VAT rates used by the full editor. Check their calculation bases in Hours & markups.",
     "reviewHelp": "Check quantities, prices and assumptions. Saving uses the current storage destination. All existing import and export formats remain in the full editor.",
     "unitPrice": "Price per unit",
     "labor": "Labour per unit",
@@ -913,7 +932,7 @@
       "offerFileType": "GAEB X84 bid"
     },
     "export": {
-      "back": "Back to",
+      "back": "Back to {{format}}",
       "sourceHelp": "Write supported changes back to the source file."
     },
     "chat": {
@@ -1236,7 +1255,7 @@
       "quotation": "Quotation",
       "summary": "Summary",
       "projects": "Projects & files",
-      "workspace": "Workspace",
+      "workspace": "Estimating",
       "sources": "Drawings & data",
       "unsaved": "Unsaved changes",
       "saved": "Saved",

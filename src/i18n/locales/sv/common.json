@@ -172,7 +172,26 @@
     "colSubcontract": "Underentr.",
     "colAmount": "Belopp",
     "colSubtotal": "Delsumma",
-    "colTotal": "Totalt"
+    "colTotal": "Totalt",
+    "hoursHint": "Ändra timmarna: kalkylens rader skalas om proportionellt.",
+    "noGroup": "ingen grupp",
+    "laborHours": "Arbetstimmar",
+    "hoursUnit": "{{hours}} h",
+    "directCosts": "Direkta kostnader",
+    "directByType": "Direkta kostnader per typ",
+    "directByTypeHint": "Påslagen i steg 1 beräknas på dessa belopp.",
+    "markups": "Påslag",
+    "markupsHint": "Från direkta kostnader till slutpris. Vid varje procentsats står vad den beräknas på.",
+    "costPrice": "Självkostnad",
+    "totalExcl": "Totalt exkl. moms",
+    "totalIncl": "Totalt inkl. moms",
+    "hoursDirectTitle": "Dessa timmar anges direkt på raderna (utan produktionsnorm). Ändra dem i kalkylen.",
+    "headerShare": "Andel",
+    "headerBasis": "Underlag",
+    "headerAmountIn": "Belopp ({{currency}})",
+    "typeProvision": "Reserverade belopp",
+    "typeSubcontract": "Underentreprenad",
+    "headerGroup": "Grupp"
   },
   "wizard": {
     "title": "Byggdelsguide",
@@ -330,7 +349,7 @@
   "collapse": "Fäll ihop",
   "start": "Start",
   "app": {
-    "noBudgetOpen": "Ingen kalkyl är öppen. Skapa en via ”Start” till vänster →",
+    "noBudgetOpen": "Ingen kalkyl är öppen. Skapa en via ”Projekt och filer” till vänster →",
     "spreadsheetEmpty": "Gör beräkningar i ett kalkylblad",
     "newSheet": "+ Nytt blad",
     "chatAssistant": "Chattassistent",
@@ -887,7 +906,7 @@
       "offerFileType": "GAEB X84-anbud"
     },
     "export": {
-      "back": "Tillbaka till",
+      "back": "Tillbaka till {{format}}",
       "sourceHelp": "Skriv tillbaka ändringar som stöds till källfilen."
     },
     "chat": {
@@ -1210,7 +1229,7 @@
       "quotation": "Offert",
       "summary": "Sammanfattning",
       "projects": "Projekt och filer",
-      "workspace": "Arbetsyta",
+      "workspace": "Kalkyl",
       "sources": "Ritningar och data",
       "unsaved": "Osparade ändringar",
       "saved": "Sparad",

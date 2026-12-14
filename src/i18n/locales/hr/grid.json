@@ -212,7 +212,9 @@
     "vatBaseComputedTitle": "Osnovica izračunata iz dijelova označenih kao \"PDV snižen\" (desni klik na redak u tablici), razmjerno i uključujući dodatke.",
     "vatBaseManualTitle": "Osnovica (iznos bez PDV-a) na koju se primjenjuje snižena stopa; opća stopa vrijedi za ostatak. Prazno = nema dijela po sniženoj stopi. Savjet: dijelove označite desnim klikom → Snižena stopa PDV-a.",
     "finalAmountTitle": "Unesite konačni iznos bez PDV-a (s dodacima): zaokruživanje automatski postaje razlika; ostavite prazno za automatsko zaokruživanje",
-    "noReducedRate": "{{country}} nema sniženu stopu {{name}} za graditeljstvo: na retke označene sa „Snižena stopa PDV-a” primjenjuje se {{rate}} %."
+    "noReducedRate": "{{country}} nema sniženu stopu {{name}} za graditeljstvo: na retke označene sa „Snižena stopa PDV-a” primjenjuje se {{rate}} %.",
+    "roundingOff": "bez",
+    "roundingCustom": "vlastito"
   },
   "undo": {
     "moveRow": "Premještanje retka",

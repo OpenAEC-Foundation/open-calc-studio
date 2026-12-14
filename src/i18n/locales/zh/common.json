@@ -172,7 +172,26 @@
     "colSubcontract": "分包",
     "colAmount": "金额",
     "colSubtotal": "小计",
-    "colTotal": "合计"
+    "colTotal": "合计",
+    "hoursHint": "修改工时：预算明细按比例调整。",
+    "noGroup": "无组",
+    "laborHours": "人工工时",
+    "hoursUnit": "{{hours}} h",
+    "directCosts": "直接费",
+    "directByType": "按类型的直接费",
+    "directByTypeHint": "第 1 步的取费以这些金额为基数计算。",
+    "markups": "取费",
+    "markupsHint": "从直接费到最终价格。每个费率旁显示其计算基数。",
+    "costPrice": "成本价",
+    "totalExcl": "合计（不含增值税）",
+    "totalIncl": "合计（含增值税）",
+    "hoursDirectTitle": "这些工时直接填写在明细行上（无定额）。请在预算中修改。",
+    "headerShare": "占比",
+    "headerBasis": "计算基数",
+    "headerAmountIn": "金额（{{currency}}）",
+    "typeProvision": "暂定金额",
+    "typeSubcontract": "分包",
+    "headerGroup": "组"
   },
   "wizard": {
     "title": "构件向导",
@@ -330,7 +349,7 @@
   "collapse": "折叠",
   "start": "开始",
   "app": {
-    "noBudgetOpen": "未打开预算。请通过左侧的“开始”新建 →",
+    "noBudgetOpen": "未打开预算。请通过左侧的“项目与文件”新建 →",
     "spreadsheetEmpty": "在电子表格中进行计算",
     "newSheet": "+ 新建工作表",
     "chatAssistant": "聊天助手",
@@ -887,7 +906,7 @@
       "offerFileType": "GAEB X84 投标"
     },
     "export": {
-      "back": "返回",
+      "back": "写回 {{format}}",
       "sourceHelp": "将支持的更改写回源文件。"
     },
     "chat": {
@@ -1210,7 +1229,7 @@
       "quotation": "报价单",
       "summary": "汇总",
       "projects": "项目与文件",
-      "workspace": "工作区",
+      "workspace": "估算",
       "sources": "图纸与数据",
       "unsaved": "未保存的更改",
       "saved": "已保存",

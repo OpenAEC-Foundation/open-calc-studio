@@ -87,7 +87,9 @@
     "excelWarnings": "Varningar:",
     "excelUpToDate": "Alla värden är redan aktuella",
     "quantityTitle": "Visa eller dölj kolumnen Mängd",
-    "quantityUi2Title": "Gäller inte i UI-2: kolumnen Timmar visas alltid"
+    "quantityUi2Title": "Gäller inte i UI-2: kolumnen Timmar visas alltid",
+    "optionSetName": "Optionsgrupp {{n}}",
+    "optionName": "Option {{letter}}"
   },
   "budget": {
     "rows": "Rader",

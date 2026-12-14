@@ -89,7 +89,9 @@
     "excelWarnings": "ຄຳເຕືອນ:",
     "excelUpToDate": "ຂໍ້ມູນທັງໝົດເປັນປະຈຸບັນແລ້ວ",
     "quantityTitle": "ສະແດງ ຫຼື ເຊື່ອງຖັນ ຈຳນວນ",
-    "quantityUi2Title": "ບໍ່ສາມາດໃຊ້ໃນ UI-2: ຖັນ ຊົ່ວໂມງ ຈະຍັງຄົງຢູ່ສະເໝີ"
+    "quantityUi2Title": "ບໍ່ສາມາດໃຊ້ໃນ UI-2: ຖັນ ຊົ່ວໂມງ ຈະຍັງຄົງຢູ່ສະເໝີ",
+    "optionSetName": "ຊຸດຕົວເລືອກ {{n}}",
+    "optionName": "ຕົວເລືອກ {{letter}}"
   },
   "budget": {
     "rows": "ແຖວ",

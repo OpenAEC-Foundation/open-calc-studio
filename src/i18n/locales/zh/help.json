@@ -24,5 +24,14 @@
     "topics": "帮助主题",
     "none": "未找到与“{{query}}”相关的内容。",
     "noneHint": "请换个词试试，或从目录中选择一个主题。"
-  }
+  },
+  "tourStart": "开始导览",
+  "tourStep": "第 {{n}} 步，共 {{total}} 步",
+  "tourNext": "下一步",
+  "tourBack": "上一步",
+  "tourDone": "完成",
+  "welcomeTitle": "欢迎使用 Open Calc Studio",
+  "welcomeText": "第一次使用？简短的导览会在大约一分钟内向您展示各项功能的位置。您的预算不会有任何更改。",
+  "welcomeLater": "您也可以稍后通过 {{help}} 开始导览。",
+  "welcomeNo": "不，谢谢"
 }

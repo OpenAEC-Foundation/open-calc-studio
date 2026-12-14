@@ -87,7 +87,9 @@
     "excelWarnings": "Advarsler:",
     "excelUpToDate": "Alle værdier er allerede opdaterede",
     "quantityTitle": "Vis eller skjul kolonnen Mængde",
-    "quantityUi2Title": "Gælder ikke i UI-2: kolonnen Timer bliver altid stående"
+    "quantityUi2Title": "Gælder ikke i UI-2: kolonnen Timer bliver altid stående",
+    "optionSetName": "Optionsgruppe {{n}}",
+    "optionName": "Option {{letter}}"
   },
   "budget": {
     "rows": "Linjer",

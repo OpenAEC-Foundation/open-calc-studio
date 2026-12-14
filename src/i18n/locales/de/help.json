@@ -24,5 +24,14 @@
     "topics": "Hilfethemen",
     "none": "Keine Treffer für „{{query}}“.",
     "noneHint": "Versuchen Sie ein anderes Wort oder wählen Sie ein Thema aus dem Inhalt."
-  }
+  },
+  "tourStart": "Rundgang starten",
+  "tourStep": "Schritt {{n}} von {{total}}",
+  "tourNext": "Weiter",
+  "tourBack": "Zurück",
+  "tourDone": "Fertig",
+  "welcomeTitle": "Willkommen bei Open Calc Studio",
+  "welcomeText": "Neu hier? Ein kurzer Rundgang zeigt Ihnen in etwa einer Minute, wo alles zu finden ist. An Ihrer Kalkulation ändert sich nichts.",
+  "welcomeLater": "Sie können den Rundgang auch später starten, über {{help}}.",
+  "welcomeNo": "Nein, danke"
 }

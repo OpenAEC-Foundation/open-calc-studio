@@ -87,7 +87,9 @@
     "excelWarnings": "Cảnh báo:",
     "excelUpToDate": "Tất cả giá trị đã là mới nhất",
     "quantityTitle": "Hiện hoặc ẩn cột Khối lượng",
-    "quantityUi2Title": "Không áp dụng trong UI-2: cột Giờ luôn được giữ"
+    "quantityUi2Title": "Không áp dụng trong UI-2: cột Giờ luôn được giữ",
+    "optionSetName": "Bộ tùy chọn {{n}}",
+    "optionName": "Tùy chọn {{letter}}"
   },
   "budget": {
     "rows": "Dòng",

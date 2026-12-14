@@ -172,7 +172,26 @@
     "colSubcontract": "Aliurak.",
     "colAmount": "Summa",
     "colSubtotal": "Välisumma",
-    "colTotal": "Yhteensä"
+    "colTotal": "Yhteensä",
+    "hoursHint": "Muuta tunteja: laskelman rivit skaalautuvat suhteessa.",
+    "noGroup": "ei ryhmää",
+    "laborHours": "Työtunnit",
+    "hoursUnit": "{{hours}} h",
+    "directCosts": "Välittömät kustannukset",
+    "directByType": "Välittömät kustannukset lajeittain",
+    "directByTypeHint": "Vaiheen 1 lisät lasketaan näistä summista.",
+    "markups": "Lisät",
+    "markupsHint": "Välittömistä kustannuksista loppuhintaan. Jokaisen prosentin kohdalla näkyy, mistä se lasketaan.",
+    "costPrice": "Omakustannushinta",
+    "totalExcl": "Yhteensä ilman alv:tä",
+    "totalIncl": "Yhteensä sis. alv:n",
+    "hoursDirectTitle": "Nämä tunnit on syötetty suoraan riveille (ilman menekkiä). Muuta niitä laskelmassa.",
+    "headerShare": "Osuus",
+    "headerBasis": "Peruste",
+    "headerAmountIn": "Summa ({{currency}})",
+    "typeProvision": "Varaukset",
+    "typeSubcontract": "Aliurakointi",
+    "headerGroup": "Ryhmä"
   },
   "wizard": {
     "title": "Rakennusosavelho",
@@ -330,7 +349,7 @@
   "collapse": "Kutista",
   "start": "Aloita",
   "app": {
-    "noBudgetOpen": "Ei avointa kustannusarviota. Luo sellainen vasemmalta kohdasta 'Aloita' →",
+    "noBudgetOpen": "Ei avointa kustannusarviota. Luo sellainen vasemmalta kohdasta 'Projektit ja tiedostot' →",
     "spreadsheetEmpty": "Tee laskelmia taulukkolaskennassa",
     "newSheet": "+ Uusi taulukko",
     "chatAssistant": "Chat-avustaja",
@@ -887,7 +906,7 @@
       "offerFileType": "GAEB X84 -tarjous"
     },
     "export": {
-      "back": "Takaisin kohteeseen",
+      "back": "Takaisin muotoon {{format}}",
       "sourceHelp": "Kirjoita tuetut muutokset takaisin lähdetiedostoon."
     },
     "chat": {
@@ -1210,7 +1229,7 @@
       "quotation": "Tarjous",
       "summary": "Yhteenveto",
       "projects": "Projektit ja tiedostot",
-      "workspace": "Työtila",
+      "workspace": "Kustannuslaskenta",
       "sources": "Piirustukset ja tiedot",
       "unsaved": "Tallentamattomia muutoksia",
       "saved": "Tallennettu",

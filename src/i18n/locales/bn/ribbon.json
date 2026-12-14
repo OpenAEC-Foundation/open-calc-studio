@@ -87,7 +87,9 @@
     "excelWarnings": "সতর্কতা:",
     "excelUpToDate": "সব মান ইতিমধ্যেই হালনাগাদ",
     "quantityTitle": "পরিমাণ কলাম দেখান বা লুকান",
-    "quantityUi2Title": "UI-2-এ প্রযোজ্য নয়: ঘণ্টা কলাম সবসময় থাকে"
+    "quantityUi2Title": "UI-2-এ প্রযোজ্য নয়: ঘণ্টা কলাম সবসময় থাকে",
+    "optionSetName": "অপশন সেট {{n}}",
+    "optionName": "অপশন {{letter}}"
   },
   "budget": {
     "rows": "সারি",

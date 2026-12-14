@@ -89,7 +89,9 @@
     "excelWarnings": "Upozornění:",
     "excelUpToDate": "Všechny hodnoty jsou již aktuální",
     "quantityTitle": "Zobrazit nebo skrýt sloupec Množství",
-    "quantityUi2Title": "V UI-2 se nepoužije: sloupec Hodiny zůstává vždy zobrazen"
+    "quantityUi2Title": "V UI-2 se nepoužije: sloupec Hodiny zůstává vždy zobrazen",
+    "optionSetName": "Sada voleb {{n}}",
+    "optionName": "Volba {{letter}}"
   },
   "budget": {
     "rows": "Řádky",

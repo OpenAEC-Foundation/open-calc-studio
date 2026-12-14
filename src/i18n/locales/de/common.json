@@ -172,7 +172,26 @@
     "colSubcontract": "Nachunt.",
     "colAmount": "Betrag",
     "colSubtotal": "Zwischensumme",
-    "colTotal": "Gesamt"
+    "colTotal": "Gesamt",
+    "hoursHint": "Ändern Sie die Stunden: die Positionen der Kalkulation werden anteilig angepasst.",
+    "noGroup": "keine Gruppe",
+    "laborHours": "Arbeitsstunden",
+    "hoursUnit": "{{hours}} h",
+    "directCosts": "Direkte Kosten",
+    "directByType": "Direkte Kosten nach Art",
+    "directByTypeHint": "Die Zuschläge in Schritt 1 werden auf diese Beträge berechnet.",
+    "markups": "Zuschläge",
+    "markupsHint": "Von den direkten Kosten zum Endpreis. Bei jedem Prozentsatz steht, worauf er berechnet wird.",
+    "costPrice": "Selbstkosten",
+    "totalExcl": "Summe exkl. MwSt.",
+    "totalIncl": "Summe inkl. MwSt.",
+    "hoursDirectTitle": "Diese Stunden stehen direkt in den Positionen (ohne Leistungsansatz). Ändern Sie sie in der Kalkulation.",
+    "headerShare": "Anteil",
+    "headerBasis": "Basis",
+    "headerAmountIn": "Betrag ({{currency}})",
+    "typeProvision": "Bedarfspositionen",
+    "typeSubcontract": "Nachunternehmer",
+    "headerGroup": "Gruppe"
   },
   "wizard": {
     "title": "Bauteil-Assistent",
@@ -330,7 +349,7 @@
   "collapse": "Einklappen",
   "start": "Start",
   "app": {
-    "noBudgetOpen": "Keine Kalkulation geöffnet. Legen Sie links über „Start“ eine an →",
+    "noBudgetOpen": "Keine Kalkulation geöffnet. Legen Sie links über „Projekte & Dateien“ eine an →",
     "spreadsheetEmpty": "Berechnungen in einem Tabellenblatt erstellen",
     "newSheet": "+ Neues Blatt",
     "chatAssistant": "Chat-Assistent",
@@ -857,7 +876,7 @@
       "quotation": "Angebot",
       "summary": "Zusammenfassung",
       "projects": "Projekte & Dateien",
-      "workspace": "Arbeitsbereich",
+      "workspace": "Kalkulation",
       "sources": "Zeichnungen & Daten",
       "unsaved": "Nicht gespeicherte Änderungen",
       "saved": "Gespeichert",
@@ -1010,7 +1029,7 @@
     "cancel": "Abbrechen",
     "remove": "Entfernen",
     "export": {
-      "back": "Zurück zu",
+      "back": "Zurück zu {{format}}",
       "sourceHelp": "Unterstützte Änderungen in die Quelldatei zurückschreiben."
     },
     "chat": {

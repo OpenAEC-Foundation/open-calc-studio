@@ -172,7 +172,26 @@
     "colSubcontract": "Thầu phụ",
     "colAmount": "Thành tiền",
     "colSubtotal": "Cộng",
-    "colTotal": "Tổng"
+    "colTotal": "Tổng",
+    "hoursHint": "Thay đổi số giờ: các dòng dự toán sẽ điều chỉnh theo tỷ lệ.",
+    "noGroup": "không có nhóm",
+    "laborHours": "Giờ công",
+    "hoursUnit": "{{hours}} giờ",
+    "directCosts": "Chi phí trực tiếp",
+    "directByType": "Chi phí trực tiếp theo loại",
+    "directByTypeHint": "Các khoản cộng thêm ở bước 1 được tính trên các số tiền này.",
+    "markups": "Khoản cộng thêm",
+    "markupsHint": "Từ chi phí trực tiếp đến giá cuối cùng. Mỗi tỷ lệ phần trăm cho biết số tiền làm cơ sở tính.",
+    "costPrice": "Giá thành",
+    "totalExcl": "Tổng chưa gồm thuế GTGT",
+    "totalIncl": "Tổng đã gồm thuế GTGT",
+    "hoursDirectTitle": "Số giờ này được nhập trực tiếp trên các dòng (không có định mức). Hãy sửa trong dự toán.",
+    "headerShare": "Tỷ trọng",
+    "headerBasis": "Cơ sở",
+    "headerAmountIn": "Số tiền ({{currency}})",
+    "typeProvision": "Khoản tạm tính",
+    "typeSubcontract": "Thầu phụ",
+    "headerGroup": "Nhóm"
   },
   "wizard": {
     "title": "Trình tạo cấu kiện",
@@ -330,7 +349,7 @@
   "collapse": "Thu gọn",
   "start": "Bắt đầu",
   "app": {
-    "noBudgetOpen": "Chưa mở dự toán nào. Tạo mới qua 'Bắt đầu' ở bên trái →",
+    "noBudgetOpen": "Chưa mở dự toán nào. Tạo mới qua 'Dự án & tệp' ở bên trái →",
     "spreadsheetEmpty": "Tạo các phép tính trong một trang tính",
     "newSheet": "+ Trang tính mới",
     "chatAssistant": "Trợ lý trò chuyện",
@@ -887,7 +906,7 @@
       "offerFileType": "Chào giá GAEB X84"
     },
     "export": {
-      "back": "Quay về",
+      "back": "Quay về {{format}}",
       "sourceHelp": "Ghi các thay đổi được hỗ trợ trở lại tệp nguồn."
     },
     "chat": {
@@ -1210,7 +1229,7 @@
       "quotation": "Báo giá",
       "summary": "Tổng hợp",
       "projects": "Dự án & tệp",
-      "workspace": "Không gian làm việc",
+      "workspace": "Dự toán",
       "sources": "Bản vẽ & dữ liệu",
       "unsaved": "Có thay đổi chưa lưu",
       "saved": "Đã lưu",

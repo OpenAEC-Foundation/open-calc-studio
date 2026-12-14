@@ -12,8 +12,8 @@ Use this page when you cannot find a screen, want the program arranged the way y
 The column on the left takes you to every main view of the open estimate.
 
 - **Projects & files** at the top opens your recent files and lets you start or open an estimate.
-- Under **Workspace**: **Estimate** (the estimate itself), **Review center**, **Prompt & Estimate**, **Guided estimate**, **Hours & markups**, **Reports** and **Execution**.
-- Under **Drawings & data**: **3D & quantities**, **PDF & measurements**, **Spreadsheets** and **IFC data**.
+- Under **Estimating**, in the order of the work: **Estimate** (the estimate itself), **Hours & markups**, **Reports**, **Review center** and **Execution**, then **Guided estimate** and **Prompt & Estimate**, two ways to set up an estimate.
+- Under **Drawings & data**: **PDF & measurements**, **3D & quantities**, **Spreadsheets** and **IFC data**.
 - At the bottom: **Preferences**, and **Collapse menu** to shrink the column to icons when you need room. In a narrow window it shows icons only.
 
 The views are greyed out until an estimate is open. The header above each view shows the project, whether there are **Unsaved changes**, and the total excluding VAT.

@@ -172,7 +172,26 @@
     "colSubcontract": "Underentr.",
     "colAmount": "Beløp",
     "colSubtotal": "Delsum",
-    "colTotal": "Totalt"
+    "colTotal": "Totalt",
+    "hoursHint": "Endre timene: postene i kalkylen skaleres forholdsmessig.",
+    "noGroup": "ingen gruppe",
+    "laborHours": "Arbeidstimer",
+    "hoursUnit": "{{hours}} t",
+    "directCosts": "Direkte kostnader",
+    "directByType": "Direkte kostnader per type",
+    "directByTypeHint": "Påslagene i trinn 1 beregnes av disse beløpene.",
+    "markups": "Påslag",
+    "markupsHint": "Fra direkte kostnader til sluttpris. Ved hver prosentsats står hva den beregnes av.",
+    "costPrice": "Selvkost",
+    "totalExcl": "Totalt ekskl. mva.",
+    "totalIncl": "Totalt inkl. mva.",
+    "hoursDirectTitle": "Disse timene er lagt inn direkte på postene (uten produksjonsnorm). Endre dem i kalkylen.",
+    "headerShare": "Andel",
+    "headerBasis": "Grunnlag",
+    "headerAmountIn": "Beløp ({{currency}})",
+    "typeProvision": "Avsatte beløp",
+    "typeSubcontract": "Underentreprise",
+    "headerGroup": "Gruppe"
   },
   "wizard": {
     "title": "Bygningsdelsveiviser",
@@ -330,7 +349,7 @@
   "collapse": "Skjul",
   "start": "Start",
   "app": {
-    "noBudgetOpen": "Ingen kalkyle er åpen. Opprett en via «Start» til venstre →",
+    "noBudgetOpen": "Ingen kalkyle er åpen. Opprett en via «Prosjekter og filer» til venstre →",
     "spreadsheetEmpty": "Lag beregninger i et regneark",
     "newSheet": "+ Nytt ark",
     "chatAssistant": "Chatassistent",
@@ -887,7 +906,7 @@
       "offerFileType": "GAEB X84-tilbud"
     },
     "export": {
-      "back": "Tilbake til",
+      "back": "Tilbake til {{format}}",
       "sourceHelp": "Skriv støttede endringer tilbake til kildefilen."
     },
     "chat": {
@@ -1210,7 +1229,7 @@
       "quotation": "Tilbud",
       "summary": "Sammendrag",
       "projects": "Prosjekter og filer",
-      "workspace": "Arbeidsområde",
+      "workspace": "Kalkulasjon",
       "sources": "Tegninger og data",
       "unsaved": "Ulagrede endringer",
       "saved": "Lagret",

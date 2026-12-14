@@ -174,7 +174,26 @@
     "colSubcontract": "Podwyk.",
     "colAmount": "Kwota",
     "colSubtotal": "Suma częściowa",
-    "colTotal": "Razem"
+    "colTotal": "Razem",
+    "hoursHint": "Zmień godziny: pozycje kosztorysu przeliczą się proporcjonalnie.",
+    "noGroup": "bez grupy",
+    "laborHours": "Roboczogodziny",
+    "hoursUnit": "{{hours}} h",
+    "directCosts": "Koszty bezpośrednie",
+    "directByType": "Koszty bezpośrednie według rodzaju",
+    "directByTypeHint": "Narzuty z kroku 1 są liczone od tych kwot.",
+    "markups": "Narzuty",
+    "markupsHint": "Od kosztów bezpośrednich do ceny końcowej. Przy każdym procencie widać, od czego jest liczony.",
+    "costPrice": "Koszt własny",
+    "totalExcl": "Razem netto",
+    "totalIncl": "Razem brutto",
+    "hoursDirectTitle": "Te godziny są wpisane bezpośrednio w pozycjach (bez normy wydajności). Zmień je w kosztorysie.",
+    "headerShare": "Udział",
+    "headerBasis": "Podstawa",
+    "headerAmountIn": "Kwota ({{currency}})",
+    "typeProvision": "Kwoty rezerwowe",
+    "typeSubcontract": "Podwykonawstwo",
+    "headerGroup": "Grupa"
   },
   "wizard": {
     "title": "Kreator elementów",
@@ -332,7 +351,7 @@
   "collapse": "Zwiń",
   "start": "Start",
   "app": {
-    "noBudgetOpen": "Brak otwartego kosztorysu. Utwórz go przez „Start” po lewej →",
+    "noBudgetOpen": "Brak otwartego kosztorysu. Utwórz go przez „Projekty i pliki” po lewej →",
     "spreadsheetEmpty": "Twórz obliczenia w arkuszu kalkulacyjnym",
     "newSheet": "+ Nowy arkusz",
     "chatAssistant": "Asystent czatu",
@@ -889,7 +908,7 @@
       "offerFileType": "Oferta GAEB X84"
     },
     "export": {
-      "back": "Z powrotem do",
+      "back": "Z powrotem do {{format}}",
       "sourceHelp": "Zapisz obsługiwane zmiany z powrotem do pliku źródłowego."
     },
     "chat": {
@@ -1214,7 +1233,7 @@
       "quotation": "Oferta",
       "summary": "Podsumowanie",
       "projects": "Projekty i pliki",
-      "workspace": "Obszar roboczy",
+      "workspace": "Kosztorysowanie",
       "sources": "Rysunki i dane",
       "unsaved": "Niezapisane zmiany",
       "saved": "Zapisano",

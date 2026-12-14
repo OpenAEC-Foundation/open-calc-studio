@@ -212,7 +212,9 @@
     "vatBaseComputedTitle": "Base calculada a partir dos elementos marcados como «IVA reduzido» (clique com o botão direito numa linha da grelha), proporcionalmente e com as majorações incluídas.",
     "vatBaseManualTitle": "Base (valor sem IVA) à qual se aplica a taxa reduzida; a taxa normal aplica-se ao restante. Vazio = nenhuma parte à taxa reduzida. Sugestão: marque os elementos com o botão direito → Taxa de IVA reduzida.",
     "finalAmountTitle": "Introduza o valor final sem IVA (com majorações): o arredondamento passa automaticamente a ser a diferença; deixe vazio para arredondar automaticamente",
-    "noReducedRate": "{{country}} não tem taxa reduzida de {{name}} para a construção: as linhas marcadas com «Taxa de IVA reduzida» pagam {{rate}}%."
+    "noReducedRate": "{{country}} não tem taxa reduzida de {{name}} para a construção: as linhas marcadas com «Taxa de IVA reduzida» pagam {{rate}}%.",
+    "roundingOff": "nenhum",
+    "roundingCustom": "próprio"
   },
   "undo": {
     "moveRow": "Mover a linha",

@@ -172,7 +172,26 @@
     "colSubcontract": "Mkandarasi mdogo",
     "colAmount": "Kiasi cha fedha",
     "colSubtotal": "Jumla ndogo",
-    "colTotal": "Jumla"
+    "colTotal": "Jumla",
+    "hoursHint": "Badilisha saa: mistari ya makadirio itarekebishwa kwa uwiano.",
+    "noGroup": "hakuna kundi",
+    "laborHours": "Saa za kazi",
+    "hoursUnit": "saa {{hours}}",
+    "directCosts": "Gharama za moja kwa moja",
+    "directByType": "Gharama za moja kwa moja kwa aina",
+    "directByTypeHint": "Nyongeza za hatua ya 1 zinahesabiwa juu ya kiasi hiki.",
+    "markups": "Nyongeza",
+    "markupsHint": "Kutoka gharama za moja kwa moja hadi bei ya mwisho. Kila asilimia inaonyesha kiasi inachohesabiwa juu yake.",
+    "costPrice": "Bei ya gharama",
+    "totalExcl": "Jumla bila VAT",
+    "totalIncl": "Jumla ikijumuisha VAT",
+    "hoursDirectTitle": "Saa hizi zimeingizwa moja kwa moja kwenye mistari (bila kiwango cha uzalishaji). Zibadilishe kwenye makadirio.",
+    "headerShare": "Sehemu",
+    "headerBasis": "Msingi",
+    "headerAmountIn": "Kiasi ({{currency}})",
+    "typeProvision": "Kiasi cha akiba",
+    "typeSubcontract": "Ukandarasi mdogo",
+    "headerGroup": "Kundi"
   },
   "wizard": {
     "title": "Mwongozo wa vipengele vya jengo",
@@ -330,7 +349,7 @@
   "collapse": "Kunja",
   "start": "Anza",
   "app": {
-    "noBudgetOpen": "Hakuna makadirio yaliyofunguliwa. Tengeneza kupitia 'Anza' upande wa kushoto →",
+    "noBudgetOpen": "Hakuna makadirio yaliyofunguliwa. Tengeneza kupitia 'Miradi na faili' upande wa kushoto →",
     "spreadsheetEmpty": "Tengeneza mahesabu katika laha ya lahajedwali",
     "newSheet": "+ Laha mpya",
     "chatAssistant": "Msaidizi wa mazungumzo",
@@ -887,7 +906,7 @@
       "offerFileType": "Zabuni ya GAEB X84"
     },
     "export": {
-      "back": "Rudi kwenye",
+      "back": "Rudi kwenye {{format}}",
       "sourceHelp": "Andika mabadiliko yanayotegemezwa kurudi kwenye faili ya chanzo."
     },
     "chat": {
@@ -1210,7 +1229,7 @@
       "quotation": "Nukuu ya bei",
       "summary": "Muhtasari",
       "projects": "Miradi na faili",
-      "workspace": "Eneo la kazi",
+      "workspace": "Makadirio",
       "sources": "Michoro na data",
       "unsaved": "Mabadiliko ambayo hayajahifadhiwa",
       "saved": "Imehifadhiwa",

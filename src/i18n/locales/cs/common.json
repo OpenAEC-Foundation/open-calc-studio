@@ -174,7 +174,26 @@
     "colSubcontract": "Subdod.",
     "colAmount": "Částka",
     "colSubtotal": "Mezisoučet",
-    "colTotal": "Celkem"
+    "colTotal": "Celkem",
+    "hoursHint": "Změňte hodiny: řádky rozpočtu se poměrně přepočítají.",
+    "noGroup": "bez skupiny",
+    "laborHours": "Pracovní hodiny",
+    "hoursUnit": "{{hours}} h",
+    "directCosts": "Přímé náklady",
+    "directByType": "Přímé náklady podle druhu",
+    "directByTypeHint": "Přirážky v kroku 1 se počítají z těchto částek.",
+    "markups": "Přirážky",
+    "markupsHint": "Od přímých nákladů ke konečné ceně. U každého procenta je uvedeno, z čeho se počítá.",
+    "costPrice": "Vlastní náklady",
+    "totalExcl": "Celkem bez DPH",
+    "totalIncl": "Celkem s DPH",
+    "hoursDirectTitle": "Tyto hodiny jsou zadány přímo v řádcích (bez výkonové normy). Změňte je v rozpočtu.",
+    "headerShare": "Podíl",
+    "headerBasis": "Základ",
+    "headerAmountIn": "Částka ({{currency}})",
+    "typeProvision": "Rezervy",
+    "typeSubcontract": "Subdodávky",
+    "headerGroup": "Skupina"
   },
   "wizard": {
     "title": "Průvodce konstrukcemi",
@@ -332,7 +351,7 @@
   "collapse": "Sbalit",
   "start": "Start",
   "app": {
-    "noBudgetOpen": "Žádný otevřený rozpočet. Vytvořte jej přes „Start“ vlevo →",
+    "noBudgetOpen": "Žádný otevřený rozpočet. Vytvořte jej přes „Projekty a soubory“ vlevo →",
     "spreadsheetEmpty": "Vytvářejte výpočty v listu tabulkového procesoru",
     "newSheet": "+ Nový list",
     "chatAssistant": "Chatovací asistent",
@@ -889,7 +908,7 @@
       "offerFileType": "Nabídka GAEB X84"
     },
     "export": {
-      "back": "Zpět do",
+      "back": "Zpět do {{format}}",
       "sourceHelp": "Zapsat podporované změny zpět do zdrojového souboru."
     },
     "chat": {
@@ -1214,7 +1233,7 @@
       "quotation": "Nabídka",
       "summary": "Souhrn",
       "projects": "Projekty a soubory",
-      "workspace": "Pracovní prostor",
+      "workspace": "Rozpočtování",
       "sources": "Výkresy a data",
       "unsaved": "Neuložené změny",
       "saved": "Uloženo",

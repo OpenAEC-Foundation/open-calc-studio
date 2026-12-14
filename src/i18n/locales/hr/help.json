@@ -24,5 +24,14 @@
     "topics": "Teme pomoći",
     "none": "Nema rezultata za „{{query}}“.",
     "noneHint": "Pokušajte s drugom riječi ili odaberite temu iz sadržaja."
-  }
+  },
+  "tourStart": "Pokreni obilazak",
+  "tourStep": "Korak {{n}} od {{total}}",
+  "tourNext": "Dalje",
+  "tourBack": "Natrag",
+  "tourDone": "Gotovo",
+  "welcomeTitle": "Dobro došli u Open Calc Studio",
+  "welcomeText": "Novi ste ovdje? Kratak obilazak za otprilike minutu pokazuje gdje se što nalazi. U vašem troškovniku ništa se ne mijenja.",
+  "welcomeLater": "Obilazak možete pokrenuti i kasnije, putem {{help}}.",
+  "welcomeNo": "Ne, hvala"
 }

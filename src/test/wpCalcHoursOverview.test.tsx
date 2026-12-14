@@ -169,3 +169,40 @@ describe('hours overview with an empty rate table', () => {
     expect(labourB()).toBeCloseTo(43, 6);
   });
 });
+
+describe('hours overview: labour entered directly in hours (sample estimate style)', () => {
+  it('counts "14 h, group B, own wage 60" as 14 × 60 = 840 on the B row, read-only', async () => {
+    const state = useAppStore.getState();
+    state.updateItem(rule, 'tariefGroep', 'B');
+    state.updateItem(rule, 'unit', 'uur');
+    state.updateItem(rule, 'resourceType', 'arbeid');
+    state.updateItem(rule, 'quantity', 14);
+    state.updateItem(rule, 'normQuantity', null); // a new line starts with norm 1; the sample lines have none
+    state.updateItem(rule, 'laborPrice', 60);
+    await renderView();
+    const cells = (tr: Element) => [...tr.querySelectorAll('td')].map((td) => td.textContent ?? '');
+    const table = node.querySelector('table.wpcalc-bottom-table')!;
+    const rows = [...table.querySelectorAll('tbody tr')];
+    // Groups A, B and C are always listed.
+    expect(rows.map((tr) => tr.querySelector('td')!.textContent)).toEqual(['A', 'B', 'C', 'Total']);
+    // B shows the rate the lines actually use (60, not the group rate 43), so the row multiplies out.
+    expect(cells(rows[1])).toEqual(['B', '14,00', '60,00', '840,00']);
+    expect(cells(rows[3])).toEqual(['Total', '14,00', '', '840,00']);
+    // No norm to rescale: the hours are not an input; A and C keep their editable group rate.
+    expect(node.querySelector('input.uren-input')).toBeNull();
+    expect(node.querySelectorAll('input.tarief-input')).toHaveLength(2);
+  });
+
+  it('leaves machine hours (equipment) out', async () => {
+    const state = useAppStore.getState();
+    state.updateItem(rule, 'tariefGroep', null);
+    state.updateItem(rule, 'unit', 'uur');
+    state.updateItem(rule, 'resourceType', 'materieel');
+    state.updateItem(rule, 'quantity', 18);
+    state.updateItem(rule, 'normQuantity', null);
+    await renderView();
+    const table = node.querySelector('table.wpcalc-bottom-table')!;
+    expect(table.textContent).not.toContain('18,00');
+    expect(node.querySelector('.hm-figure-value')!.textContent).toBe('0,00 h');
+  });
+});

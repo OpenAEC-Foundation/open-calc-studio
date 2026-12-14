@@ -212,7 +212,9 @@
     "vatBaseComputedTitle": "Grundlaget beregnes ud fra de dele, der er markeret som “Moms lav” (højreklik på en linje i tabellen), forholdsmæssigt inkl. tillæg.",
     "vatBaseManualTitle": "Grundlaget (beløb ekskl. moms), som den lave sats anvendes på; den høje sats gælder for resten. Tomt = ingen del med lav sats. Tip: markér dele via højreklik → Lav momssats.",
     "finalAmountTitle": "Indtast slutbeløbet ekskl. moms (inkl. tillæg): afrundingen bliver automatisk differencen; ryd feltet for at afrunde automatisk",
-    "noReducedRate": "{{country}} har ingen nedsat {{name}}-sats for byggeri: rækker markeret med \"Lav momssats\" betaler {{rate}} %."
+    "noReducedRate": "{{country}} har ingen nedsat {{name}}-sats for byggeri: rækker markeret med \"Lav momssats\" betaler {{rate}} %.",
+    "roundingOff": "ingen",
+    "roundingCustom": "eget"
   },
   "undo": {
     "moveRow": "Flyt linje",

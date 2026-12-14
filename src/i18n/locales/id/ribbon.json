@@ -87,7 +87,9 @@
     "excelWarnings": "Peringatan:",
     "excelUpToDate": "Semua nilai sudah terkini",
     "quantityTitle": "Tampilkan atau sembunyikan kolom Volume",
-    "quantityUi2Title": "Tidak berlaku di UI-2: kolom Jam selalu ditampilkan"
+    "quantityUi2Title": "Tidak berlaku di UI-2: kolom Jam selalu ditampilkan",
+    "optionSetName": "Set opsi {{n}}",
+    "optionName": "Opsi {{letter}}"
   },
   "budget": {
     "rows": "Baris",

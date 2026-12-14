@@ -174,7 +174,26 @@
     "colSubcontract": "קבלן משנה",
     "colAmount": "סכום",
     "colSubtotal": "סכום ביניים",
-    "colTotal": "סה\"כ"
+    "colTotal": "סה\"כ",
+    "hoursHint": "שנו את השעות: שורות כתב הכמויות יותאמו באופן יחסי.",
+    "noGroup": "ללא קבוצה",
+    "laborHours": "שעות עבודה",
+    "hoursUnit": "{{hours}} ש׳",
+    "directCosts": "עלויות ישירות",
+    "directByType": "עלויות ישירות לפי סוג",
+    "directByTypeHint": "התוספות בשלב 1 מחושבות על סכומים אלה.",
+    "markups": "תוספות",
+    "markupsHint": "מעלויות ישירות למחיר הסופי. ליד כל אחוז מוצג הסכום שעליו הוא מחושב.",
+    "costPrice": "מחיר עלות",
+    "totalExcl": "סה\"כ ללא מע\"מ",
+    "totalIncl": "סה\"כ כולל מע\"מ",
+    "hoursDirectTitle": "שעות אלה הוזנו ישירות בשורות (ללא נורמת תפוקה). שנו אותן בכתב הכמויות.",
+    "headerShare": "חלק",
+    "headerBasis": "בסיס",
+    "headerAmountIn": "סכום ({{currency}})",
+    "typeProvision": "סכומים זמניים",
+    "typeSubcontract": "קבלנות משנה",
+    "headerGroup": "קבוצה"
   },
   "wizard": {
     "title": "אשף רכיבי בנייה",
@@ -332,7 +351,7 @@
   "collapse": "כיווץ",
   "start": "התחלה",
   "app": {
-    "noBudgetOpen": "אין אומדן פתוח. ניתן ליצור אחד דרך 'התחלה' משמאל →",
+    "noBudgetOpen": "אין אומדן פתוח. ניתן ליצור אחד דרך 'פרויקטים וקבצים' בסרגל הניווט →",
     "spreadsheetEmpty": "ניתן ליצור חישובים בגיליון אלקטרוני",
     "newSheet": "+ גיליון חדש",
     "chatAssistant": "עוזר צ'אט",
@@ -889,7 +908,7 @@
       "offerFileType": "הצעת GAEB X84"
     },
     "export": {
-      "back": "חזרה אל",
+      "back": "חזרה אל {{format}}",
       "sourceHelp": "כתיבת השינויים הנתמכים בחזרה לקובץ המקור."
     },
     "chat": {
@@ -1214,7 +1233,7 @@
       "quotation": "הצעת מחיר",
       "summary": "סיכום",
       "projects": "פרויקטים וקבצים",
-      "workspace": "סביבת עבודה",
+      "workspace": "תמחור",
       "sources": "תוכניות ונתונים",
       "unsaved": "שינויים שלא נשמרו",
       "saved": "נשמר",

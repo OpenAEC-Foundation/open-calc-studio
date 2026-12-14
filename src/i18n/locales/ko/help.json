@@ -24,5 +24,14 @@
     "topics": "도움말 항목",
     "none": "“{{query}}”에 대한 결과가 없습니다.",
     "noneHint": "다른 단어로 검색하거나 목차에서 항목을 선택하세요."
-  }
+  },
+  "tourStart": "둘러보기 시작",
+  "tourStep": "{{total}}단계 중 {{n}}단계",
+  "tourNext": "다음",
+  "tourBack": "뒤로",
+  "tourDone": "완료",
+  "welcomeTitle": "Open Calc Studio에 오신 것을 환영합니다",
+  "welcomeText": "처음이신가요? 짧은 둘러보기로 무엇이 어디에 있는지 약 1분 안에 보여 드립니다. 견적 내용은 바뀌지 않습니다.",
+  "welcomeLater": "둘러보기는 나중에 {{help}}에서도 시작할 수 있습니다.",
+  "welcomeNo": "아니요, 괜찮습니다"
 }

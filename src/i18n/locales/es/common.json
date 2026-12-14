@@ -172,7 +172,26 @@
     "colSubcontract": "Subcontr.",
     "colAmount": "Importe",
     "colSubtotal": "Subtotal",
-    "colTotal": "Total"
+    "colTotal": "Total",
+    "hoursHint": "Cambie las horas: las líneas del presupuesto se ajustan proporcionalmente.",
+    "noGroup": "sin grupo",
+    "laborHours": "Horas de mano de obra",
+    "hoursUnit": "{{hours}} h",
+    "directCosts": "Costes directos",
+    "directByType": "Costes directos por tipo",
+    "directByTypeHint": "Los recargos del paso 1 se calculan sobre estos importes.",
+    "markups": "Recargos",
+    "markupsHint": "De los costes directos al precio final. Cada porcentaje muestra sobre qué importe se calcula.",
+    "costPrice": "Precio de coste",
+    "totalExcl": "Total sin IVA",
+    "totalIncl": "Total con IVA",
+    "hoursDirectTitle": "Estas horas se introducen directamente en las líneas (sin rendimiento). Cámbielas en el presupuesto.",
+    "headerShare": "Cuota",
+    "headerBasis": "Base",
+    "headerAmountIn": "Importe ({{currency}})",
+    "typeProvision": "Partidas provisionales",
+    "typeSubcontract": "Subcontratación",
+    "headerGroup": "Grupo"
   },
   "wizard": {
     "title": "Asistente de elementos",
@@ -330,7 +349,7 @@
   "collapse": "Contraer",
   "start": "Inicio",
   "app": {
-    "noBudgetOpen": "Ningún presupuesto abierto. Cree uno con 'Inicio' a la izquierda →",
+    "noBudgetOpen": "Ningún presupuesto abierto. Cree uno con 'Proyectos y archivos' a la izquierda →",
     "spreadsheetEmpty": "Cree cálculos en una hoja de cálculo",
     "newSheet": "+ Nueva hoja",
     "chatAssistant": "Asistente de chat",
@@ -968,7 +987,7 @@
       "offerFileType": "Oferta GAEB X84"
     },
     "export": {
-      "back": "Volver a",
+      "back": "Volver a {{format}}",
       "sourceHelp": "Escribir los cambios admitidos de vuelta en el archivo de origen."
     },
     "chat": {
@@ -1130,7 +1149,7 @@
       "quotation": "Oferta",
       "summary": "Resumen",
       "projects": "Proyectos y archivos",
-      "workspace": "Espacio de trabajo",
+      "workspace": "Presupuestar",
       "sources": "Planos y datos",
       "unsaved": "Cambios sin guardar",
       "saved": "Guardado",

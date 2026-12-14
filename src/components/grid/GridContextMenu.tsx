@@ -324,8 +324,8 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
     { label: t('grid:contextMenu.copyToExcel'), action: handleCopyToExcel },
     { label: t('paste'), action: handlePaste, disabled: clipboardItems.length === 0, shortcut: 'Ctrl+V' },
     { label: '-' },
-    { label: t('indent'), action: handleIndent, shortcut: 'Tab' },
-    { label: t('outdent'), action: handleOutdent, shortcut: 'Shift+Tab' },
+    { label: t('indent'), action: handleIndent },
+    { label: t('outdent'), action: handleOutdent },
     ...(canMove ? [
       { label: '-' },
       { label: t('grid:contextMenu.moveTo'), action: () => setShowMoveSubmenu(!showMoveSubmenu), hasSubmenu: true },

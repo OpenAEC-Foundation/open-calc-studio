@@ -87,7 +87,9 @@
     "excelUpdated_one": "{{count}} quantity updated",
     "excelUpdated_other": "{{count}} quantities updated",
     "excelWarnings": "Warnings:",
-    "excelUpToDate": "All values are already up to date"
+    "excelUpToDate": "All values are already up to date",
+    "optionSetName": "Option set {{n}}",
+    "optionName": "Option {{letter}}"
   },
   "budget": {
     "rows": "Rows",

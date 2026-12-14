@@ -173,7 +173,26 @@
     "colSubcontract": "Subantr.",
     "colAmount": "Valoare",
     "colSubtotal": "Subtotal",
-    "colTotal": "Total"
+    "colTotal": "Total",
+    "hoursHint": "Modificați orele: liniile devizului se ajustează proporțional.",
+    "noGroup": "fără grupă",
+    "laborHours": "Ore de manoperă",
+    "hoursUnit": "{{hours}} h",
+    "directCosts": "Costuri directe",
+    "directByType": "Costuri directe pe tip",
+    "directByTypeHint": "Adaosurile din pasul 1 se calculează la aceste sume.",
+    "markups": "Adaosuri",
+    "markupsHint": "De la costurile directe la prețul final. Fiecare procent arată la ce sumă se aplică.",
+    "costPrice": "Preț de cost",
+    "totalExcl": "Total fără TVA",
+    "totalIncl": "Total cu TVA",
+    "hoursDirectTitle": "Aceste ore sunt introduse direct pe linii (fără normă). Modificați-le în deviz.",
+    "headerShare": "Pondere",
+    "headerBasis": "Bază",
+    "headerAmountIn": "Sumă ({{currency}})",
+    "typeProvision": "Sume provizorii",
+    "typeSubcontract": "Subcontractare",
+    "headerGroup": "Grupă"
   },
   "wizard": {
     "title": "Asistent element de construcție",
@@ -331,7 +350,7 @@
   "collapse": "Restrângere",
   "start": "Start",
   "app": {
-    "noBudgetOpen": "Niciun deviz deschis. Creați unul din „Start” în stânga →",
+    "noBudgetOpen": "Niciun deviz deschis. Creați unul din „Proiecte și fișiere” în stânga →",
     "spreadsheetEmpty": "Creați calcule într-o foaie de calcul",
     "newSheet": "+ Foaie nouă",
     "chatAssistant": "Asistent de conversație",
@@ -888,7 +907,7 @@
       "offerFileType": "Ofertă GAEB X84"
     },
     "export": {
-      "back": "Înapoi la",
+      "back": "Înapoi la {{format}}",
       "sourceHelp": "Scrieți modificările acceptate înapoi în fișierul sursă."
     },
     "chat": {
@@ -1212,7 +1231,7 @@
       "quotation": "Ofertă",
       "summary": "Sinteză",
       "projects": "Proiecte și fișiere",
-      "workspace": "Spațiu de lucru",
+      "workspace": "Devize",
       "sources": "Planșe și date",
       "unsaved": "Modificări nesalvate",
       "saved": "Salvat",

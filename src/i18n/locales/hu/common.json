@@ -172,7 +172,26 @@
     "colSubcontract": "Alváll.",
     "colAmount": "Összeg",
     "colSubtotal": "Részösszeg",
-    "colTotal": "Összesen"
+    "colTotal": "Összesen",
+    "hoursHint": "Módosítsa az órákat: a költségvetés tételei arányosan igazodnak.",
+    "noGroup": "nincs csoport",
+    "laborHours": "Munkaórák",
+    "hoursUnit": "{{hours}} ó",
+    "directCosts": "Közvetlen költségek",
+    "directByType": "Közvetlen költségek típusonként",
+    "directByTypeHint": "Az 1. lépés pótlékai ezekből az összegekből számolódnak.",
+    "markups": "Pótlékok",
+    "markupsHint": "A közvetlen költségektől a végső árig. Minden százaléknál látszik, miből számolódik.",
+    "costPrice": "Önköltség",
+    "totalExcl": "Összesen áfa nélkül",
+    "totalIncl": "Összesen áfával",
+    "hoursDirectTitle": "Ezek az órák közvetlenül a tételeken szerepelnek (teljesítménynorma nélkül). A költségvetésben módosíthatók.",
+    "headerShare": "Arány",
+    "headerBasis": "Alap",
+    "headerAmountIn": "Összeg ({{currency}})",
+    "typeProvision": "Tartalékkeretek",
+    "typeSubcontract": "Alvállalkozás",
+    "headerGroup": "Csoport"
   },
   "wizard": {
     "title": "Szerkezeti elem varázsló",
@@ -330,7 +349,7 @@
   "collapse": "Összecsukás",
   "start": "Kezdés",
   "app": {
-    "noBudgetOpen": "Nincs megnyitott költségvetés. Hozzon létre egyet a bal oldali 'Kezdés' pontban →",
+    "noBudgetOpen": "Nincs megnyitott költségvetés. Hozzon létre egyet a bal oldali 'Projektek és fájlok' pontban →",
     "spreadsheetEmpty": "Készítsen számításokat egy táblázatlapon",
     "newSheet": "+ Új munkalap",
     "chatAssistant": "Csevegőasszisztens",
@@ -625,7 +644,7 @@
     "allChapters": "Minden fejezet",
     "quantitiesHelp": "Adjon hozzá munkarészeket és mennyiségeket. A meglévő beágyazott sorok megmaradnak.",
     "costsHelp": "Szerkessze az alapul szolgáló árakat és munkadíjakat. Az altételekkel rendelkező sorok ára az altételekből származik.",
-    "surchargesHelp": "Ezek ugyanazok a felárak és áfakulcsok, amelyeket a teljes szerkesztő használ. A számítási alapjukat az Órák és rezsi lapon ellenőrizheti.",
+    "surchargesHelp": "Ezek ugyanazok a felárak és áfakulcsok, amelyeket a teljes szerkesztő használ. A számítási alapjukat az Órák és felárak lapon ellenőrizheti.",
     "reviewHelp": "Ellenőrizze a mennyiségeket, árakat és feltételezéseket. A mentés a jelenlegi tárolási helyre történik. Minden meglévő import- és exportformátum a teljes szerkesztőben marad elérhető.",
     "unitPrice": "Egységár",
     "labor": "Munkadíj egységenként",
@@ -887,7 +906,7 @@
       "offerFileType": "GAEB X84 ajánlat"
     },
     "export": {
-      "back": "Vissza ide:",
+      "back": "Vissza ide: {{format}}",
       "sourceHelp": "A támogatott módosítások visszaírása a forrásfájlba."
     },
     "chat": {
@@ -1210,7 +1229,7 @@
       "quotation": "Árajánlat",
       "summary": "Összegzés",
       "projects": "Projektek és fájlok",
-      "workspace": "Munkaterület",
+      "workspace": "Költségvetés",
       "sources": "Rajzok és adatok",
       "unsaved": "Nem mentett módosítások",
       "saved": "Mentve",

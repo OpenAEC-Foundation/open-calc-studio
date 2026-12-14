@@ -172,7 +172,26 @@
     "colSubcontract": "Taşeron",
     "colAmount": "Tutar",
     "colSubtotal": "Ara toplam",
-    "colTotal": "Toplam"
+    "colTotal": "Toplam",
+    "hoursHint": "Saatleri değiştirin: keşif satırları orantılı olarak ölçeklenir.",
+    "noGroup": "grup yok",
+    "laborHours": "İşçilik saatleri",
+    "hoursUnit": "{{hours}} sa",
+    "directCosts": "Doğrudan maliyetler",
+    "directByType": "Türe göre doğrudan maliyetler",
+    "directByTypeHint": "1. adımdaki eklemeler bu tutarlar üzerinden hesaplanır.",
+    "markups": "Eklemeler",
+    "markupsHint": "Doğrudan maliyetlerden nihai fiyata. Her yüzdede neyin üzerinden hesaplandığı görünür.",
+    "costPrice": "Maliyet bedeli",
+    "totalExcl": "KDV hariç toplam",
+    "totalIncl": "KDV dahil toplam",
+    "hoursDirectTitle": "Bu saatler doğrudan satırlara girilmiştir (verim normu olmadan). Bunları keşifte değiştirin.",
+    "headerShare": "Pay",
+    "headerBasis": "Matrah",
+    "headerAmountIn": "Tutar ({{currency}})",
+    "typeProvision": "Karşılık tutarları",
+    "typeSubcontract": "Taşeronluk",
+    "headerGroup": "Grup"
   },
   "wizard": {
     "title": "Yapı elemanı sihirbazı",
@@ -330,7 +349,7 @@
   "collapse": "Daralt",
   "start": "Başlangıç",
   "app": {
-    "noBudgetOpen": "Açık keşif yok. Soldaki 'Başlangıç' ile oluşturun →",
+    "noBudgetOpen": "Açık keşif yok. Soldaki 'Projeler ve dosyalar' ile oluşturun →",
     "spreadsheetEmpty": "Hesaplamaları bir hesap tablosu sayfasında oluşturun",
     "newSheet": "+ Yeni sayfa",
     "chatAssistant": "Sohbet asistanı",
@@ -887,7 +906,7 @@
       "offerFileType": "GAEB X84 teklifi"
     },
     "export": {
-      "back": "Geri dön:",
+      "back": "{{format}} dosyasına geri yaz",
       "sourceHelp": "Desteklenen değişiklikleri kaynak dosyaya geri yaz."
     },
     "chat": {
@@ -1210,7 +1229,7 @@
       "quotation": "Teklif",
       "summary": "Özet",
       "projects": "Projeler ve dosyalar",
-      "workspace": "Çalışma alanı",
+      "workspace": "Keşif",
       "sources": "Çizimler ve veriler",
       "unsaved": "Kaydedilmemiş değişiklikler",
       "saved": "Kaydedildi",

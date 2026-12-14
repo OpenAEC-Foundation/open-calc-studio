@@ -172,7 +172,26 @@
     "colSubcontract": "Podizv.",
     "colAmount": "Iznos",
     "colSubtotal": "Međuzbroj",
-    "colTotal": "Ukupno"
+    "colTotal": "Ukupno",
+    "hoursHint": "Promijenite sate: stavke troškovnika proporcionalno se preračunavaju.",
+    "noGroup": "bez skupine",
+    "laborHours": "Radni sati",
+    "hoursUnit": "{{hours}} h",
+    "directCosts": "Izravni troškovi",
+    "directByType": "Izravni troškovi po vrsti",
+    "directByTypeHint": "Dodaci iz koraka 1 računaju se na ove iznose.",
+    "markups": "Dodaci",
+    "markupsHint": "Od izravnih troškova do konačne cijene. Uz svaki postotak piše na koji se iznos računa.",
+    "costPrice": "Cijena koštanja",
+    "totalExcl": "Ukupno bez PDV-a",
+    "totalIncl": "Ukupno s PDV-om",
+    "hoursDirectTitle": "Ovi sati upisani su izravno u stavke (bez norme). Promijenite ih u troškovniku.",
+    "headerShare": "Udio",
+    "headerBasis": "Osnovica",
+    "headerAmountIn": "Iznos ({{currency}})",
+    "typeProvision": "Rezervirani iznosi",
+    "typeSubcontract": "Podugovaranje",
+    "headerGroup": "Skupina"
   },
   "wizard": {
     "title": "Čarobnjak za građevne elemente",
@@ -330,7 +349,7 @@
   "collapse": "Sažmi",
   "start": "Početak",
   "app": {
-    "noBudgetOpen": "Nema otvorenog troškovnika. Izradite ga putem 'Početak' s lijeve strane →",
+    "noBudgetOpen": "Nema otvorenog troškovnika. Izradite ga putem 'Projekti i datoteke' s lijeve strane →",
     "spreadsheetEmpty": "Izradite izračune u proračunskoj tablici",
     "newSheet": "+ Novi list",
     "chatAssistant": "Chat asistent",
@@ -887,7 +906,7 @@
       "offerFileType": "GAEB X84 ponuda"
     },
     "export": {
-      "back": "Natrag u",
+      "back": "Natrag u {{format}}",
       "sourceHelp": "Zapišite podržane promjene natrag u izvornu datoteku."
     },
     "chat": {
@@ -1211,7 +1230,7 @@
       "quotation": "Ponuda",
       "summary": "Sažetak",
       "projects": "Projekti i datoteke",
-      "workspace": "Radni prostor",
+      "workspace": "Troškovnik",
       "sources": "Nacrti i podaci",
       "unsaved": "Nespremljene promjene",
       "saved": "Spremljeno",

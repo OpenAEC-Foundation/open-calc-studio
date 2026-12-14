@@ -1,4 +1,4 @@
-/* HelpLink — the "?" in a dialog header. The doubled class beats generic
+/* HelpLink — the "Help" link in a dialog header. The doubled class beats generic
    dialog button rules such as `.safeguard-dialog button`. */
 .help-link.help-link {
   display: inline-flex;
@@ -7,15 +7,17 @@
   flex-shrink: 0;
   /* Sits at the end of the header, right before the close button (also in RTL). */
   margin-inline-start: auto;
-  width: 28px;
+  gap: 6px;
   height: 28px;
   min-height: 0;
-  padding: 0;
+  padding: 0 8px;
+  font-size: 12px;
+  white-space: nowrap;
   border: none;
   border-radius: 4px;
   background: transparent;
   color: var(--theme-text-secondary);
-  font: inherit;
+  font-family: inherit;
   line-height: 1;
   transition: background 0.15s ease, color 0.15s ease;
 }
@@ -45,8 +47,8 @@
 
 /* In the shared Modal header: full header height, like the close button next to it. */
 .modal-header > .help-link.help-link {
-  width: 32px;
   height: 100%;
+  padding: 0 10px;
   border-radius: 0;
   color: var(--theme-dialog-content-text);
 }

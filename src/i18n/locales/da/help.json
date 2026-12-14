@@ -24,5 +24,14 @@
     "topics": "Hjælpeemner",
     "none": "Intet fundet for “{{query}}”.",
     "noneHint": "Prøv et andet ord, eller vælg et emne i indholdet."
-  }
+  },
+  "tourStart": "Tag rundvisningen",
+  "tourStep": "Trin {{n}} af {{total}}",
+  "tourNext": "Næste",
+  "tourBack": "Tilbage",
+  "tourDone": "Færdig",
+  "welcomeTitle": "Velkommen til Open Calc Studio",
+  "welcomeText": "Ny her? En kort rundvisning viser dig på cirka et minut, hvor alting er. Der ændres intet i din kalkulation.",
+  "welcomeLater": "Du kan også tage rundvisningen senere, via {{help}}.",
+  "welcomeNo": "Nej tak"
 }

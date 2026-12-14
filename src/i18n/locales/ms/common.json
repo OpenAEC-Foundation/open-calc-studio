@@ -172,7 +172,26 @@
     "colSubcontract": "Subkon.",
     "colAmount": "Amaun",
     "colSubtotal": "Jumlah kecil",
-    "colTotal": "Jumlah"
+    "colTotal": "Jumlah",
+    "hoursHint": "Ubah jam: baris anggaran diselaraskan secara berkadar.",
+    "noGroup": "tiada kumpulan",
+    "laborHours": "Jam kerja",
+    "hoursUnit": "{{hours}} j",
+    "directCosts": "Kos langsung",
+    "directByType": "Kos langsung mengikut jenis",
+    "directByTypeHint": "Tambahan dalam langkah 1 dikira atas amaun ini.",
+    "markups": "Tambahan",
+    "markupsHint": "Daripada kos langsung ke harga akhir. Setiap peratusan menunjukkan amaun asas pengiraannya.",
+    "costPrice": "Harga kos",
+    "totalExcl": "Jumlah tanpa SST",
+    "totalIncl": "Jumlah termasuk SST",
+    "hoursDirectTitle": "Jam ini dimasukkan terus pada baris (tanpa norma pengeluaran). Ubahnya dalam anggaran.",
+    "headerShare": "Bahagian",
+    "headerBasis": "Asas",
+    "headerAmountIn": "Amaun ({{currency}})",
+    "typeProvision": "Jumlah peruntukan",
+    "typeSubcontract": "Subkontrak",
+    "headerGroup": "Kumpulan"
   },
   "wizard": {
     "title": "Bestari komponen binaan",
@@ -330,7 +349,7 @@
   "collapse": "Runtuhkan",
   "start": "Mula",
   "app": {
-    "noBudgetOpen": "Tiada anggaran dibuka. Ciptakan melalui 'Mula' di sebelah kiri →",
+    "noBudgetOpen": "Tiada anggaran dibuka. Ciptakan melalui 'Projek & fail' di sebelah kiri →",
     "spreadsheetEmpty": "Buat pengiraan dalam helaian hamparan",
     "newSheet": "+ Helaian baharu",
     "chatAssistant": "Pembantu sembang",
@@ -887,7 +906,7 @@
       "offerFileType": "Bidaan GAEB X84"
     },
     "export": {
-      "back": "Kembali ke",
+      "back": "Kembali ke {{format}}",
       "sourceHelp": "Tulis semula perubahan yang disokong ke fail sumber."
     },
     "chat": {
@@ -1210,7 +1229,7 @@
       "quotation": "Sebut harga",
       "summary": "Ringkasan",
       "projects": "Projek & fail",
-      "workspace": "Ruang kerja",
+      "workspace": "Anggaran",
       "sources": "Lukisan & data",
       "unsaved": "Perubahan belum disimpan",
       "saved": "Disimpan",

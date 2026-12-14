@@ -212,7 +212,9 @@
     "vatBaseComputedTitle": "Asas dikira daripada bahagian yang ditanda sebagai \"SST rendah\" (klik kanan pada baris dalam jadual), secara berkadar termasuk kos tambahan.",
     "vatBaseManualTitle": "Asas (amaun tanpa SST) yang dikenakan kadar rendah; kadar biasa terpakai untuk bakinya. Kosong = tiada bahagian berkadar rendah. Petua: tandakan bahagian melalui klik kanan → Kadar SST rendah.",
     "finalAmountTitle": "Masukkan amaun akhir tanpa SST (termasuk kos tambahan): pembundaran secara automatik menjadi bezanya; kosongkan untuk membundarkan secara automatik",
-    "noReducedRate": "{{country}} tiada kadar {{name}} rendah untuk pembinaan: baris yang ditanda \"Kadar SST rendah\" dikenakan {{rate}}%."
+    "noReducedRate": "{{country}} tiada kadar {{name}} rendah untuk pembinaan: baris yang ditanda \"Kadar SST rendah\" dikenakan {{rate}}%.",
+    "roundingOff": "tiada",
+    "roundingCustom": "sendiri"
   },
   "undo": {
     "moveRow": "Alih baris",

@@ -24,5 +24,14 @@
     "topics": "Hulponderwerpen",
     "none": "Niets gevonden voor “{{query}}”.",
     "noneHint": "Probeer een ander woord, of kies een onderwerp uit de inhoud."
-  }
+  },
+  "tourStart": "Rondleiding starten",
+  "tourStep": "Stap {{n}} van {{total}}",
+  "tourNext": "Volgende",
+  "tourBack": "Vorige",
+  "tourDone": "Gereed",
+  "welcomeTitle": "Welkom bij Open Calc Studio",
+  "welcomeText": "Nieuw hier? Een korte rondleiding laat je in ongeveer een minuut zien waar alles staat. Er verandert niets aan je begroting.",
+  "welcomeLater": "Je kunt de rondleiding ook later doen, via {{help}}.",
+  "welcomeNo": "Nee, bedankt"
 }

@@ -212,7 +212,9 @@
     "vatBaseComputedTitle": "Baza este calculată din părțile marcate ca „TVA redus” (clic dreapta pe un rând din tabel), proporțional și cu adaosuri incluse.",
     "vatBaseManualTitle": "Baza (valoare fără TVA) căreia i se aplică cota redusă; restului i se aplică cota standard. Gol = nicio parte cu cotă redusă. Sfat: marcați părțile prin clic dreapta → Cotă redusă de TVA.",
     "finalAmountTitle": "Introduceți valoarea finală fără TVA (cu adaosuri): rotunjirea devine automat diferența; lăsați gol pentru rotunjire automată",
-    "noReducedRate": "{{country}} nu are o cotă redusă de {{name}} pentru construcții: rândurile marcate cu „Cotă redusă de TVA” plătesc {{rate}}%."
+    "noReducedRate": "{{country}} nu are o cotă redusă de {{name}} pentru construcții: rândurile marcate cu „Cotă redusă de TVA” plătesc {{rate}}%.",
+    "roundingOff": "fără",
+    "roundingCustom": "propriu"
   },
   "undo": {
     "moveRow": "Mutare rând",

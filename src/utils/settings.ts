@@ -20,7 +20,7 @@ export interface AppSettings {
   currency: string;
   autoSave: boolean;
   autoSaveInterval: number;
-  /** De ronde chatknop rechtsonder. Uit = alleen nog via de werkplek "Prompt & Begroot". */
+  /** De ronde chatknop rechtsonder, standaard uit. Uit = alleen nog via de werkplek "Prompt & Begroot". */
   showChatBubble: boolean;
   recentFiles: string[];
   workspaceLayouts?: WorkspaceLayout[];
@@ -32,6 +32,11 @@ export interface AppSettings {
   lastWorkspaceLayoutId?: string | null;
   /** Expand the closing calculation below the estimate grid (#151). */
   gridTotalsExpanded?: boolean;
+  /**
+   * The welcome of a first start, which offers the tour, has been answered
+   * (#156). See loadSettings for installations from before the welcome.
+   */
+  welcomeSeen?: boolean;
 }
 
 const SETTINGS_KEY = 'settings';
@@ -47,7 +52,7 @@ export const defaultSettings: AppSettings = {
   currency: 'EUR',
   autoSave: false,
   autoSaveInterval: 300000,
-  showChatBubble: true,
+  showChatBubble: false,
   recentFiles: [],
 };
 
@@ -59,6 +64,9 @@ export async function loadSettings(): Promise<AppSettings> {
   // anders wordt "2,500" ineens 2500 in plaats van 2,5. Nieuwe installaties
   // (nog niets opgeslagen) volgen de app-taal.
   if (stored && stored.numberFormat === undefined) settings.numberFormat = 'nl-NL';
+  // An installation from before the welcome is not a first start: its user
+  // knows the program, so only a new installation is offered the tour.
+  if (stored && stored.welcomeSeen === undefined) settings.welcomeSeen = true;
   settings.workspaceLayouts = sanitizeWorkspaceLayouts(settings.workspaceLayouts);
   return settings;
 }

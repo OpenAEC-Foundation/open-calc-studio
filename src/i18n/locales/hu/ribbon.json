@@ -87,7 +87,9 @@
     "excelWarnings": "Figyelmeztetések:",
     "excelUpToDate": "Minden érték már naprakész",
     "quantityTitle": "A Mennyiség oszlop megjelenítése vagy elrejtése",
-    "quantityUi2Title": "UI-2-ben nem alkalmazható: az Óra oszlop mindig látható marad"
+    "quantityUi2Title": "UI-2-ben nem alkalmazható: az Óra oszlop mindig látható marad",
+    "optionSetName": "{{n}}. opciócsoport",
+    "optionName": "{{letter}} opció"
   },
   "budget": {
     "rows": "Sorok",

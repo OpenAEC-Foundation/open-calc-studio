@@ -172,7 +172,26 @@
     "colSubcontract": "Subkon.",
     "colAmount": "Jumlah",
     "colSubtotal": "Subtotal",
-    "colTotal": "Total"
+    "colTotal": "Total",
+    "hoursHint": "Ubah jam: baris anggaran menyesuaikan secara proporsional.",
+    "noGroup": "tanpa golongan",
+    "laborHours": "Jam kerja",
+    "hoursUnit": "{{hours}} j",
+    "directCosts": "Biaya langsung",
+    "directByType": "Biaya langsung per jenis",
+    "directByTypeHint": "Tambahan pada langkah 1 dihitung atas jumlah ini.",
+    "markups": "Tambahan",
+    "markupsHint": "Dari biaya langsung ke harga akhir. Setiap persentase menunjukkan jumlah dasar perhitungannya.",
+    "costPrice": "Harga pokok",
+    "totalExcl": "Total tanpa PPN",
+    "totalIncl": "Total termasuk PPN",
+    "hoursDirectTitle": "Jam ini diisi langsung pada baris (tanpa norma produksi). Ubah di anggaran.",
+    "headerShare": "Porsi",
+    "headerBasis": "Dasar",
+    "headerAmountIn": "Jumlah ({{currency}})",
+    "typeProvision": "Jumlah sementara",
+    "typeSubcontract": "Subkontrak",
+    "headerGroup": "Golongan"
   },
   "wizard": {
     "title": "Wizard komponen bangunan",
@@ -330,7 +349,7 @@
   "collapse": "Ciutkan",
   "start": "Mulai",
   "app": {
-    "noBudgetOpen": "Tidak ada anggaran terbuka. Buat lewat 'Mulai' di sebelah kiri →",
+    "noBudgetOpen": "Tidak ada anggaran terbuka. Buat lewat 'Proyek & berkas' di sebelah kiri →",
     "spreadsheetEmpty": "Buat perhitungan di lembar kerja",
     "newSheet": "+ Lembar baru",
     "chatAssistant": "Asisten chat",
@@ -887,7 +906,7 @@
       "offerFileType": "Penawaran GAEB X84"
     },
     "export": {
-      "back": "Kembali ke",
+      "back": "Kembali ke {{format}}",
       "sourceHelp": "Tulis kembali perubahan yang didukung ke berkas sumber."
     },
     "chat": {
@@ -1210,7 +1229,7 @@
       "quotation": "Penawaran",
       "summary": "Ringkasan",
       "projects": "Proyek & berkas",
-      "workspace": "Ruang kerja",
+      "workspace": "Estimasi",
       "sources": "Gambar & data",
       "unsaved": "Perubahan belum disimpan",
       "saved": "Tersimpan",

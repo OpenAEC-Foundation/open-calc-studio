@@ -87,7 +87,9 @@
     "excelUpdated_one": "{{count}} Menge aktualisiert",
     "excelUpdated_other": "{{count}} Mengen aktualisiert",
     "excelWarnings": "Warnungen:",
-    "excelUpToDate": "Alle Werte sind bereits aktuell"
+    "excelUpToDate": "Alle Werte sind bereits aktuell",
+    "optionSetName": "Optionsgruppe {{n}}",
+    "optionName": "Option {{letter}}"
   },
   "budget": {
     "rows": "Zeilen",

@@ -24,5 +24,14 @@
     "topics": "Chủ đề trợ giúp",
     "none": "Không tìm thấy kết quả cho “{{query}}”.",
     "noneHint": "Hãy thử từ khác hoặc chọn một chủ đề trong mục lục."
-  }
+  },
+  "tourStart": "Bắt đầu hướng dẫn",
+  "tourStep": "Bước {{n}}/{{total}}",
+  "tourNext": "Tiếp",
+  "tourBack": "Quay lại",
+  "tourDone": "Xong",
+  "welcomeTitle": "Chào mừng đến với Open Calc Studio",
+  "welcomeText": "Bạn mới dùng? Một hướng dẫn ngắn cho bạn thấy trong khoảng một phút mọi thứ nằm ở đâu. Dự toán của bạn không thay đổi gì.",
+  "welcomeLater": "Bạn cũng có thể xem hướng dẫn sau, qua {{help}}.",
+  "welcomeNo": "Không, cảm ơn"
 }

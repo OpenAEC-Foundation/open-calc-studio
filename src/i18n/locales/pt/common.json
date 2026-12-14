@@ -172,7 +172,26 @@
     "colSubcontract": "Subempr.",
     "colAmount": "Valor",
     "colSubtotal": "Subtotal",
-    "colTotal": "Total"
+    "colTotal": "Total",
+    "hoursHint": "Altere as horas: as linhas do orçamento ajustam-se proporcionalmente.",
+    "noGroup": "sem grupo",
+    "laborHours": "Horas de mão de obra",
+    "hoursUnit": "{{hours}} h",
+    "directCosts": "Custos diretos",
+    "directByType": "Custos diretos por tipo",
+    "directByTypeHint": "Os encargos do passo 1 são calculados sobre estes valores.",
+    "markups": "Encargos",
+    "markupsHint": "Dos custos diretos ao preço final. Cada percentagem mostra sobre que valor é calculada.",
+    "costPrice": "Preço de custo",
+    "totalExcl": "Total sem IVA",
+    "totalIncl": "Total com IVA",
+    "hoursDirectTitle": "Estas horas estão inseridas diretamente nas linhas (sem rendimento). Altere-as no orçamento.",
+    "headerShare": "Parte",
+    "headerBasis": "Base",
+    "headerAmountIn": "Valor ({{currency}})",
+    "typeProvision": "Verbas provisórias",
+    "typeSubcontract": "Subempreitada",
+    "headerGroup": "Grupo"
   },
   "wizard": {
     "title": "Assistente de elementos",
@@ -330,7 +349,7 @@
   "collapse": "Reduzir",
   "start": "Início",
   "app": {
-    "noBudgetOpen": "Nenhum orçamento aberto. Crie um através de «Início» à esquerda →",
+    "noBudgetOpen": "Nenhum orçamento aberto. Crie um através de «Obras e ficheiros» à esquerda →",
     "spreadsheetEmpty": "Crie cálculos numa folha de cálculo",
     "newSheet": "+ Nova folha",
     "chatAssistant": "Assistente de conversa",
@@ -887,7 +906,7 @@
       "offerFileType": "Proposta GAEB X84"
     },
     "export": {
-      "back": "Voltar a",
+      "back": "Voltar a {{format}}",
       "sourceHelp": "Escrever as alterações suportadas de volta no ficheiro de origem."
     },
     "chat": {
@@ -1210,7 +1229,7 @@
       "quotation": "Proposta",
       "summary": "Resumo",
       "projects": "Obras e ficheiros",
-      "workspace": "Área de trabalho",
+      "workspace": "Orçamentação",
       "sources": "Desenhos e dados",
       "unsaved": "Alterações não guardadas",
       "saved": "Guardado",

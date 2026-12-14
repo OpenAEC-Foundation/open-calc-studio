@@ -88,7 +88,9 @@
     "excelWarnings": "Avertismente:",
     "excelUpToDate": "Toate valorile sunt deja actualizate",
     "quantityTitle": "Afișează sau ascunde coloana Cantitate",
-    "quantityUi2Title": "Nu se aplică în UI-2: coloana Ore rămâne întotdeauna"
+    "quantityUi2Title": "Nu se aplică în UI-2: coloana Ore rămâne întotdeauna",
+    "optionSetName": "Set de opțiuni {{n}}",
+    "optionName": "Opțiunea {{letter}}"
   },
   "budget": {
     "rows": "Rânduri",

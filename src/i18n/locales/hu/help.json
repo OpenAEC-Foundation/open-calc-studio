@@ -24,5 +24,14 @@
     "topics": "Súgótémakörök",
     "none": "Nincs találat erre: „{{query}}”.",
     "noneHint": "Próbáljon más szót, vagy válasszon témát a tartalomjegyzékből."
-  }
+  },
+  "tourStart": "Bemutató indítása",
+  "tourStep": "{{n}}. lépés / {{total}}",
+  "tourNext": "Tovább",
+  "tourBack": "Vissza",
+  "tourDone": "Kész",
+  "welcomeTitle": "Üdvözli az Open Calc Studio",
+  "welcomeText": "Új itt? Egy rövid bemutató körülbelül egy perc alatt megmutatja, mi hol található. A költségvetésében semmi sem változik.",
+  "welcomeLater": "A bemutatót később is elindíthatja innen: {{help}}.",
+  "welcomeNo": "Köszönöm, nem"
 }

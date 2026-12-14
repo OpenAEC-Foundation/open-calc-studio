@@ -48,6 +48,22 @@
   font-size: 13px;
 }
 
+.help-tour-start {
+  margin-inline-start: auto;
+  height: 32px;
+  flex-shrink: 0;
+  padding: 0 14px;
+  border: 1px solid var(--theme-accent);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--theme-accent);
+  font: inherit;
+  font-size: 13px;
+  cursor: default;
+}
+.help-tour-start:hover { background: var(--theme-hover); }
+.help-tour-start:focus-visible { outline: 2px solid var(--theme-focus-color, var(--theme-accent)); outline-offset: 2px; }
+
 .help-close {
   margin-inline-start: auto;
   width: 30px;

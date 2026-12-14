@@ -87,7 +87,9 @@
     "excelUpdated_one": "{{count}} hoeveelheid bijgewerkt",
     "excelUpdated_other": "{{count}} hoeveelheden bijgewerkt",
     "excelWarnings": "Waarschuwingen:",
-    "excelUpToDate": "Alle waarden zijn al up-to-date"
+    "excelUpToDate": "Alle waarden zijn al up-to-date",
+    "optionSetName": "Optieset {{n}}",
+    "optionName": "Optie {{letter}}"
   },
   "budget": {
     "rows": "Regels",

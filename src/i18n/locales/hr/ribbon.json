@@ -88,7 +88,9 @@
     "excelWarnings": "Upozorenja:",
     "excelUpToDate": "Sve su vrijednosti već ažurne",
     "quantityTitle": "Prikaži ili sakrij stupac Količina",
-    "quantityUi2Title": "Nije primjenjivo u UI-2: stupac Sati uvijek ostaje"
+    "quantityUi2Title": "Nije primjenjivo u UI-2: stupac Sati uvijek ostaje",
+    "optionSetName": "Skup opcija {{n}}",
+    "optionName": "Opcija {{letter}}"
   },
   "budget": {
     "rows": "Redci",

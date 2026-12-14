@@ -28,7 +28,7 @@ export const GUIDES = {
   nl: {
     file: 'docs/gebruikershandleiding.md',
     title: 'Open Calc Studio gebruikershandleiding',
-    intro: 'Deze handleiding is dezelfde tekst als de hulp in de app: kies **Bestand › Help** of druk op `F1`. Daar kun je er ook in zoeken, en een knop op naam vinden.',
+    intro: 'Deze handleiding is dezelfde tekst als de hulp in de app: kies **Bestand › Hulp** of druk op `F1`. Daar kun je er ook in zoeken, en een knop op naam vinden.',
     links: '[English user guide](user-guide.md) · [Projectoverzicht](../README.md)',
     install: 'Installeren: kies het installatiebestand voor je computer onder [Downloads](../README.md#downloads). Start de app niet op macOS, volg dan de [aanwijzingen voor macOS](macos-startup.md). Voor begrotingen op je eigen computer heb je geen account nodig.',
     contents: 'Inhoud',

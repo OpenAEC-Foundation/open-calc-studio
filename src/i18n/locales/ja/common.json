@@ -172,7 +172,26 @@
     "colSubcontract": "下請",
     "colAmount": "金額",
     "colSubtotal": "小計",
-    "colTotal": "合計"
+    "colTotal": "合計",
+    "hoursHint": "工数を変更すると、見積の明細が比例して調整されます。",
+    "noGroup": "等級なし",
+    "laborHours": "労務工数",
+    "hoursUnit": "{{hours}} h",
+    "directCosts": "直接費",
+    "directByType": "種類別の直接費",
+    "directByTypeHint": "ステップ1の諸経費はこれらの金額を基に計算されます。",
+    "markups": "諸経費",
+    "markupsHint": "直接費から最終価格まで。各率の横に計算の基になる金額を表示します。",
+    "costPrice": "原価",
+    "totalExcl": "合計（税抜）",
+    "totalIncl": "合計（税込）",
+    "hoursDirectTitle": "この工数は明細に直接入力されています（歩掛なし）。見積で変更してください。",
+    "headerShare": "構成比",
+    "headerBasis": "基準額",
+    "headerAmountIn": "金額（{{currency}}）",
+    "typeProvision": "予備費",
+    "typeSubcontract": "下請",
+    "headerGroup": "等級"
   },
   "wizard": {
     "title": "部位ウィザード",
@@ -330,7 +349,7 @@
   "collapse": "折りたたむ",
   "start": "開始",
   "app": {
-    "noBudgetOpen": "積算が開かれていません。左の「開始」から作成してください →",
+    "noBudgetOpen": "積算が開かれていません。左の「工事・ファイル」から作成してください →",
     "spreadsheetEmpty": "スプレッドシートのシートで計算できます",
     "newSheet": "+ 新しいシート",
     "chatAssistant": "チャットアシスタント",
@@ -887,7 +906,7 @@
       "offerFileType": "GAEB X84 入札"
     },
     "export": {
-      "back": "戻る：",
+      "back": "{{format}} に書き戻す",
       "sourceHelp": "対応している変更を元ファイルに書き戻します。"
     },
     "chat": {
@@ -1210,7 +1229,7 @@
       "quotation": "見積書",
       "summary": "概要",
       "projects": "工事・ファイル",
-      "workspace": "ワークスペース",
+      "workspace": "見積もり",
       "sources": "図面・データ",
       "unsaved": "未保存の変更",
       "saved": "保存済み",

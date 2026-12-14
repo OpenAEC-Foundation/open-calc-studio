@@ -63,7 +63,7 @@ Open Calc Studio is a program for making construction cost estimates. You build 
 
 #### Title bar
 
-The bar at the very top shows the name of the open estimate. A dot before the name means there are unsaved changes. On the left are four quick buttons: **Save**, **Undo**, **Redo** and **Preferences**. On the right is **Send Feedback**.
+The bar at the very top shows the name of the open estimate. A dot before the name means there are unsaved changes. On the left are four quick buttons: **Save**, **Undo**, **Redo** and **Preferences**. On the right are **Help** and **Send Feedback**.
 
 #### Ribbon
 
@@ -75,7 +75,7 @@ The first tab, **File**, opens the file menu: **New**, **Open**, **Save**, **Sav
 
 #### Workspace navigation
 
-The column on the left switches between views of the same estimate. Under **Workspace** you find **Estimate** (the grid), **Review center**, **Prompt & Estimate**, **Guided estimate**, **Hours & markups**, **Reports** and **Execution**. Under **Drawings & data** are **3D & quantities**, **PDF & measurements**, **Spreadsheets** and **IFC data**. **Projects & files** at the top opens the start panel with new, open, the sample estimate and recent files. **Collapse menu** at the bottom shrinks the column to icons.
+The column on the left switches between views of the same estimate. Under **Estimating** you find **Estimate** (the grid), **Hours & markups**, **Reports**, **Review center**, **Execution**, **Guided estimate** and **Prompt & Estimate**. Under **Drawings & data** are **PDF & measurements**, **3D & quantities**, **Spreadsheets** and **IFC data**. **Projects & files** at the top opens the start panel with new, open, the sample estimate and recent files. **Collapse menu** at the bottom shrinks the column to icons.
 
 #### Estimate grid
 
@@ -87,7 +87,9 @@ The bar at the bottom shows the number of rows, the active cell and the total. W
 
 ### Getting help
 
-Press `F1` anywhere, or choose **File › Help**. Type a word in the search box at the top; the results show help topics and also buttons. Choose **Show where this button is** to have the help point the button out in the app.
+Press `F1` anywhere, click **Help** in the title bar, or choose **File › Help**. New here? Click **Take the tour** at the top of the help page. In about a minute it walks you along the screen and shows where everything is. A new installation offers the tour when it first starts.
+
+Type a word in the search box at the top; the results show help topics and also buttons. Choose **Show where this button is** to have the help point the button out in the app.
 
 Next step: [Your first estimate](#your-first-estimate).
 
@@ -1175,8 +1177,8 @@ Use this page when you cannot find a screen, want the program arranged the way y
 The column on the left takes you to every main view of the open estimate.
 
 - **Projects & files** at the top opens your recent files and lets you start or open an estimate.
-- Under **Workspace**: **Estimate** (the estimate itself), **Review center**, **Prompt & Estimate**, **Guided estimate**, **Hours & markups**, **Reports** and **Execution**.
-- Under **Drawings & data**: **3D & quantities**, **PDF & measurements**, **Spreadsheets** and **IFC data**.
+- Under **Estimating**, in the order of the work: **Estimate** (the estimate itself), **Hours & markups**, **Reports**, **Review center** and **Execution**, then **Guided estimate** and **Prompt & Estimate**, two ways to set up an estimate.
+- Under **Drawings & data**: **PDF & measurements**, **3D & quantities**, **Spreadsheets** and **IFC data**.
 - At the bottom: **Preferences**, and **Collapse menu** to shrink the column to icons when you need room. In a narrow window it shows icons only.
 
 The views are greyed out until an estimate is open. The header above each view shows the project, whether there are **Unsaved changes**, and the total excluding VAT.
