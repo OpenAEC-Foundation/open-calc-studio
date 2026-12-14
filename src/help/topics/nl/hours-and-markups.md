@@ -11,7 +11,7 @@ In de weergave **Uren & opslagen** stel je de uurtarieven in, controleer je het 
 
 De bovenste tabel telt de uren van alle rekenregels op, per tariefgroep (A, B en C). De tariefgroep van een regel kies je in de kolom **Tar.** van het grid (weergave **UI-2**).
 
-- **Uren** is het aantal maal de norm van de regels in die groep.
+- **Uren** zijn de arbeidsuren van de regels in die groep. Welke regels uren hebben, lees je bij [Kolommen en berekeningen](help:columns).
 - **Tarief** is het uurtarief van de groep. Typ je een nieuw tarief, dan wordt het loon van elke regel met een norm in die groep opnieuw berekend.
 - **Totaal** is uren maal tarief.
 

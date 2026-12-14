@@ -74,7 +74,9 @@
     "paragraph": "Paragraafnummer",
     "wpPrice": "Prijs per eenheid / middel",
     "wpNorm": "Productienorm",
-    "wpHours": "Uren (berekend: aant × norm)",
+    "wpHours": "Arbeidsuren
+regel: aant × norm, of het aantal bij arbeid in uur zonder norm
+post: som van de regels",
     "wpTarief": "Tariefgroep (A/B/C)",
     "wpLabour": "Loonkosten\nSom van regels met resourceType=arbeid",
     "wpMaterial": "Materiaalkosten\nSom van regels met resourceType=materiaal",

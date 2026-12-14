@@ -74,7 +74,9 @@
     "paragraph": "Paragraph number",
     "wpPrice": "Price per unit / resource",
     "wpNorm": "Production rate",
-    "wpHours": "Hours (calculated: cnt × norm)",
+    "wpHours": "Labour hours
+line: cnt × norm, or the count for labour in hours without a norm
+post: sum of its lines",
     "wpTarief": "Rate group (A/B/C)",
     "wpLabour": "Labour costs\nSum of lines with resourceType=arbeid",
     "wpMaterial": "Material costs\nSum of lines with resourceType=materiaal",
