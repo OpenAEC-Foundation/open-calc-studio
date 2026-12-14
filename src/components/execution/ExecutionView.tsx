@@ -9,7 +9,7 @@ import { effectiveContractSum } from '@/services/contract/contractInfo';
 import { paymentTermsOf } from '@/services/execution/paymentTerms';
 import {
   addTerm, buildExecutionStatement, buildTermsOverview, canUnlock, chapterProgress, contractFactor, filterCounts, isFrozen, lockTerm, nextPeriod, openBefore, parsePercent, periodOverlapsEarlier,
-  periodReversed, postsUnder, previousShareOf, progressOf, reachMilestone, readExecution, removeTerm, setMilestones, setTermLines, setTermQuantities, shareEntries, termContractSum, termNumbers, unlockTerm,
+  periodReversed, postsUnder, previousShareOf, progressOf, reachMilestone, readExecution, removeTerm, setMilestones, setTermLines, setTermQuantities, shareEntries, termContractSum, termMilestones, termNumbers, unlockTerm,
   updateTerm, visibleRows,
   type ChapterProgress, type ExecutionAmounts, type ExecutionChapterRow, type ExecutionPostRow, type ExecutionStatement, type PostFilter, type TermsOverview,
 } from '@/services/execution/executionStatement';
@@ -621,6 +621,8 @@ export const ExecutionView: React.FC = () => {
   const lockedDay = parseLocalIsoDate(locked?.date);
   const lockedDate = lockedDay ? dateFormat.format(lockedDay) : '';
   const factor = contractFactor(statement.totals, contractSum);
+  // More done than budgeted bills more than the contract sum; with milestones the certificate counts those instead.
+  const overContract = statement.totals.budgetAmount > 0 && statement.totals.toDateAmount - statement.totals.budgetAmount > 0.005 && !termMilestones(execution, termId);
   const contractHelp = t('execution.valueOfWorkHelp', { amount: moneyKeepZero(contractSum) });
   const shareLabel = t('execution.shareBelow');
   const totalLabel = `${tr('columns.total')} · ${t('workspace.proposal.direct')}`;
@@ -720,7 +722,7 @@ export const ExecutionView: React.FC = () => {
         </div>
       )}
 
-      {mode === 'entry' && (earlier || frozen || reversed || overlaps || statement.missing > 0) && (
+      {mode === 'entry' && (earlier || frozen || reversed || overlaps || statement.missing > 0 || overContract) && (
         <div className="exec-warnings" role="status">
           {locked && <p>{t('execution.lockedOn', { date: lockedDate })}</p>}
           {frozen && !locked && <p>{t('execution.unlockLaterFirst')}</p>}
@@ -733,6 +735,7 @@ export const ExecutionView: React.FC = () => {
           {reversed && <p>{t('execution.periodReversed')}</p>}
           {overlaps && <p>{t('execution.periodOverlap')}</p>}
           {statement.missing > 0 && <p>{t('execution.missingPosts', { number: statement.missing })}</p>}
+          {overContract && <p>{t('execution.overContract', { percent: percentText(progressOf(statement.totals)) })}</p>}
         </div>
       )}
 

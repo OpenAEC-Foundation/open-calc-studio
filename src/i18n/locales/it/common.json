@@ -523,7 +523,8 @@
     "milestoneChapter": "Appartiene a",
     "milestoneNoChapter": "nessuno",
     "milestonePick": "Scegli {{term}}",
-    "unlockConfirm": "Sbloccare lo stato di avanzamento {{number}}? I prezzi e l'importo contrattuale salvati con questo stato vengono scartati; torna a calcolare con il computo attuale."
+    "unlockConfirm": "Sbloccare lo stato di avanzamento {{number}}? I prezzi e l'importo contrattuale salvati con questo stato vengono scartati; torna a calcolare con il computo attuale.",
+    "overContract": "I lavori eseguiti finora sono il {{percent}} del computo, quindi lo stato di avanzamento supera l'importo contrattuale."
   },
   "reportLogo": {
     "title": "Logo del report",

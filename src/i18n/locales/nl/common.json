@@ -557,7 +557,8 @@
     "milestoneChapter": "Hoort bij",
     "milestoneNoChapter": "geen",
     "milestonePick": "{{term}} kiezen",
-    "unlockConfirm": "Termijn {{number}} openzetten? De vastgelegde prijzen en aanneemsom van deze termijn vervallen; hij rekent weer met de begroting van nu."
+    "unlockConfirm": "Termijn {{number}} openzetten? De vastgelegde prijzen en aanneemsom van deze termijn vervallen; hij rekent weer met de begroting van nu.",
+    "overContract": "Het werk tot nu staat op {{percent}} van de begroting. De termijnstaat komt daardoor boven de aanneemsom uit."
   },
   "reportLogo": {
     "title": "Rapport-logo",

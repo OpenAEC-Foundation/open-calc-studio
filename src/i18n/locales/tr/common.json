@@ -523,7 +523,8 @@
     "milestoneChapter": "Ait olduğu bölüm",
     "milestoneNoChapter": "yok",
     "milestonePick": "{{term}} seç",
-    "unlockConfirm": "Hakediş {{number}} kilidi açılsın mı? Bu hakedişle saklanan fiyatlar ve sözleşme bedeli silinir; yeniden güncel keşifle hesaplanır."
+    "unlockConfirm": "Hakediş {{number}} kilidi açılsın mı? Bu hakedişle saklanan fiyatlar ve sözleşme bedeli silinir; yeniden güncel keşifle hesaplanır.",
+    "overContract": "Bugüne kadarki iş keşfin {{percent}} kadarına ulaştı; bu yüzden hakediş sözleşme bedelini aşıyor."
   },
   "reportLogo": {
     "title": "Rapor logosu",

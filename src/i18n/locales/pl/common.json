@@ -525,7 +525,8 @@
     "milestoneChapter": "Należy do",
     "milestoneNoChapter": "brak",
     "milestonePick": "Wybierz {{term}}",
-    "unlockConfirm": "Odblokować etap {{number}}? Ceny i kwota umowy zapisane z tym etapem zostaną odrzucone; etap znów liczy się według bieżącego kosztorysu."
+    "unlockConfirm": "Odblokować etap {{number}}? Ceny i kwota umowy zapisane z tym etapem zostaną odrzucone; etap znów liczy się według bieżącego kosztorysu.",
+    "overContract": "Dotychczas wykonane prace to {{percent}} kosztorysu, więc etap przekracza kwotę umowy."
   },
   "reportLogo": {
     "title": "Logo w raporcie",

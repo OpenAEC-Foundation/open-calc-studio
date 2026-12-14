@@ -523,7 +523,8 @@
     "milestoneChapter": "Hører til",
     "milestoneNoChapter": "ingen",
     "milestonePick": "Velg {{term}}",
-    "unlockConfirm": "Låse opp avdrag {{number}}? Prisene og kontraktssummen som er lagret med dette avdraget, forkastes; det regnes igjen med dagens kalkyle."
+    "unlockConfirm": "Låse opp avdrag {{number}}? Prisene og kontraktssummen som er lagret med dette avdraget, forkastes; det regnes igjen med dagens kalkyle.",
+    "overContract": "Arbeidet til nå står på {{percent}} av kalkylen, så avdraget kommer over kontraktssummen."
   },
   "reportLogo": {
     "title": "Rapportlogo",

@@ -523,7 +523,8 @@
     "milestoneChapter": "Hör till",
     "milestoneNoChapter": "inget",
     "milestonePick": "Välj {{term}}",
-    "unlockConfirm": "Lås upp delbetalning {{number}}? Priserna och kontraktssumman som sparats med denna delbetalning tas bort; den räknas igen med dagens kalkyl."
+    "unlockConfirm": "Lås upp delbetalning {{number}}? Priserna och kontraktssumman som sparats med denna delbetalning tas bort; den räknas igen med dagens kalkyl.",
+    "overContract": "Arbetet hittills ligger på {{percent}} av kalkylen, så delbetalningen hamnar över kontraktssumman."
   },
   "reportLogo": {
     "title": "Rapportlogotyp",

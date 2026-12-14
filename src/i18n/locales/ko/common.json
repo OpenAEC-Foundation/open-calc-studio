@@ -523,7 +523,8 @@
     "milestoneChapter": "소속 장",
     "milestoneNoChapter": "없음",
     "milestonePick": "{{term}} 선택",
-    "unlockConfirm": "기성 {{number}}회의 잠금을 해제할까요? 이 기성에 저장된 단가와 계약 금액은 삭제되고 현재 견적으로 다시 계산됩니다."
+    "unlockConfirm": "기성 {{number}}회의 잠금을 해제할까요? 이 기성에 저장된 단가와 계약 금액은 삭제되고 현재 견적으로 다시 계산됩니다.",
+    "overContract": "현재까지의 공사가 견적의 {{percent}}에 달해 기성 금액이 계약 금액을 넘습니다."
   },
   "reportLogo": {
     "title": "보고서 로고",

@@ -587,7 +587,8 @@
     "milestoneChapter": "Belongs to",
     "milestoneNoChapter": "none",
     "milestonePick": "Choose {{term}}",
-    "unlockConfirm": "Unlock term {{number}}? The prices and contract sum kept with this term are dropped; it counts with today's estimate again."
+    "unlockConfirm": "Unlock term {{number}}? The prices and contract sum kept with this term are dropped; it counts with today's estimate again.",
+    "overContract": "The work to date stands at {{percent}} of the estimate, so the payment certificate comes out above the contract sum."
   },
   "reportLogo": {
     "title": "Report logo",

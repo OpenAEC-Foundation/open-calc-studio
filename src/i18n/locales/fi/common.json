@@ -523,7 +523,8 @@
     "milestoneChapter": "Kuuluu lukuun",
     "milestoneNoChapter": "ei mihinkään",
     "milestonePick": "Valitse {{term}}",
-    "unlockConfirm": "Avataanko maksuerän {{number}} lukitus? Maksuerään tallennetut hinnat ja urakkasumma hylätään; se lasketaan taas nykyisellä kustannusarviolla."
+    "unlockConfirm": "Avataanko maksuerän {{number}} lukitus? Maksuerään tallennetut hinnat ja urakkasumma hylätään; se lasketaan taas nykyisellä kustannusarviolla.",
+    "overContract": "Tähän mennessä tehty työ on {{percent}} kustannusarviosta, joten maksuerä ylittää urakkasumman."
   },
   "reportLogo": {
     "title": "Raportin logo",

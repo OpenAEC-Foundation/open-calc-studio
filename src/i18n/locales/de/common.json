@@ -523,7 +523,8 @@
     "milestoneChapter": "Gehört zu",
     "milestoneNoChapter": "keine",
     "milestonePick": "{{term}} wählen",
-    "unlockConfirm": "Abschlag {{number}} wieder öffnen? Die mit diesem Abschlag festgehaltenen Preise und die Auftragssumme entfallen; er rechnet wieder mit der aktuellen Kalkulation."
+    "unlockConfirm": "Abschlag {{number}} wieder öffnen? Die mit diesem Abschlag festgehaltenen Preise und die Auftragssumme entfallen; er rechnet wieder mit der aktuellen Kalkulation.",
+    "overContract": "Die bisherige Leistung liegt bei {{percent}} der Kalkulation, daher liegt der Abschlag über der Auftragssumme."
   },
   "reportLogo": {
     "title": "Berichtslogo",

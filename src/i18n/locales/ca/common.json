@@ -523,7 +523,8 @@
     "milestoneChapter": "Pertany a",
     "milestoneNoChapter": "cap",
     "milestonePick": "Tria {{term}}",
-    "unlockConfirm": "Voleu desbloquejar la certificació {{number}}? Es descarten els preus i l'import del contracte desats amb aquesta certificació; torna a calcular amb el pressupost actual."
+    "unlockConfirm": "Voleu desbloquejar la certificació {{number}}? Es descarten els preus i l'import del contracte desats amb aquesta certificació; torna a calcular amb el pressupost actual.",
+    "overContract": "L'obra executada fins ara és el {{percent}} del pressupost, de manera que la certificació supera l'import del contracte."
   },
   "reportLogo": {
     "title": "Logotip de l'informe",

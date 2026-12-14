@@ -523,7 +523,8 @@
     "milestoneChapter": "Ehhez tartozik",
     "milestoneNoChapter": "nincs",
     "milestonePick": "{{term}} kiválasztása",
-    "unlockConfirm": "Feloldja a(z) {{number}}. részszámlát? A vele rögzített árak és a szerződéses összeg elvesznek; újra a jelenlegi költségvetéssel számol."
+    "unlockConfirm": "Feloldja a(z) {{number}}. részszámlát? A vele rögzített árak és a szerződéses összeg elvesznek; újra a jelenlegi költségvetéssel számol.",
+    "overContract": "Az eddig elvégzett munka a költségvetés {{percent}}-a, ezért a részszámla meghaladja a szerződéses összeget."
   },
   "reportLogo": {
     "title": "Jelentés logója",

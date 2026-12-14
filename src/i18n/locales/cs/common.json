@@ -525,7 +525,8 @@
     "milestoneChapter": "Patří k",
     "milestoneNoChapter": "žádná",
     "milestonePick": "Vybrat: {{term}}",
-    "unlockConfirm": "Odemknout fakturaci {{number}}? Ceny a smluvní cena uložené s touto fakturací se zahodí; znovu se počítá podle aktuálního rozpočtu."
+    "unlockConfirm": "Odemknout fakturaci {{number}}? Ceny a smluvní cena uložené s touto fakturací se zahodí; znovu se počítá podle aktuálního rozpočtu.",
+    "overContract": "Dosud provedené práce jsou na {{percent}} rozpočtu, takže fakturace přesahuje smluvní cenu."
   },
   "reportLogo": {
     "title": "Logo v sestavě",

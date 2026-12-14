@@ -523,7 +523,8 @@
     "milestoneChapter": "Pripada",
     "milestoneNoChapter": "nijedno",
     "milestonePick": "Odaberi: {{term}}",
-    "unlockConfirm": "Otključati situaciju {{number}}? Cijene i ugovorni iznos spremljeni s ovom situacijom odbacuju se; ponovno se računa prema trenutnom troškovniku."
+    "unlockConfirm": "Otključati situaciju {{number}}? Cijene i ugovorni iznos spremljeni s ovom situacijom odbacuju se; ponovno se računa prema trenutnom troškovniku.",
+    "overContract": "Dosad izvedeni radovi iznose {{percent}} troškovnika, pa situacija premašuje ugovorni iznos."
   },
   "reportLogo": {
     "title": "Logotip izvještaja",

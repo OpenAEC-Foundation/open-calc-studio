@@ -523,7 +523,8 @@
     "milestoneChapter": "Rattaché à",
     "milestoneNoChapter": "aucun",
     "milestonePick": "Choisir {{term}}",
-    "unlockConfirm": "Déverrouiller la situation {{number}} ? Les prix et le montant du marché figés avec cette situation sont abandonnés ; elle est de nouveau calculée sur le devis actuel."
+    "unlockConfirm": "Déverrouiller la situation {{number}} ? Les prix et le montant du marché figés avec cette situation sont abandonnés ; elle est de nouveau calculée sur le devis actuel.",
+    "overContract": "Les travaux à ce jour atteignent {{percent}} du devis : la situation dépasse donc le montant du marché."
   },
   "reportLogo": {
     "title": "Logo du rapport",

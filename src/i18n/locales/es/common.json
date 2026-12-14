@@ -523,7 +523,8 @@
     "milestoneChapter": "Pertenece a",
     "milestoneNoChapter": "ninguno",
     "milestonePick": "Elegir {{term}}",
-    "unlockConfirm": "¿Desbloquear la certificación {{number}}? Se descartan los precios y el importe de contrato guardados con esta certificación; vuelve a calcular con el presupuesto actual."
+    "unlockConfirm": "¿Desbloquear la certificación {{number}}? Se descartan los precios y el importe de contrato guardados con esta certificación; vuelve a calcular con el presupuesto actual.",
+    "overContract": "La obra ejecutada hasta ahora es el {{percent}} del presupuesto, por lo que la certificación supera el importe del contrato."
   },
   "reportLogo": {
     "title": "Logotipo del informe",

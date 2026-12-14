@@ -523,7 +523,8 @@
     "milestoneChapter": "Termasuk dalam",
     "milestoneNoChapter": "tidak ada",
     "milestonePick": "Pilih {{term}}",
-    "unlockConfirm": "Buka kunci termin {{number}}? Harga dan nilai kontrak yang disimpan dengan termin ini dibuang; termin kembali dihitung dengan RAB saat ini."
+    "unlockConfirm": "Buka kunci termin {{number}}? Harga dan nilai kontrak yang disimpan dengan termin ini dibuang; termin kembali dihitung dengan RAB saat ini.",
+    "overContract": "Pekerjaan sampai saat ini mencapai {{percent}} dari RAB, sehingga termin melebihi nilai kontrak."
   },
   "reportLogo": {
     "title": "Logo laporan",

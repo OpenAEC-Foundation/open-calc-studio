@@ -523,7 +523,8 @@
     "milestoneChapter": "所属章节",
     "milestoneNoChapter": "无",
     "milestonePick": "选择{{term}}",
-    "unlockConfirm": "解锁第 {{number}} 期？与本期一起保存的单价和合同金额将被舍弃，本期重新按当前预算计算。"
+    "unlockConfirm": "解锁第 {{number}} 期？与本期一起保存的单价和合同金额将被舍弃，本期重新按当前预算计算。",
+    "overContract": "截至目前的工程量已达预算的 {{percent}}，因此本期结算超出合同金额。"
   },
   "reportLogo": {
     "title": "报表标识",

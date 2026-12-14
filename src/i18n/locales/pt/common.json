@@ -523,7 +523,8 @@
     "milestoneChapter": "Pertence a",
     "milestoneNoChapter": "nenhum",
     "milestonePick": "Escolher {{term}}",
-    "unlockConfirm": "Desbloquear o auto {{number}}? Os preços e o valor do contrato guardados com este auto são descartados; volta a ser calculado com o orçamento atual."
+    "unlockConfirm": "Desbloquear o auto {{number}}? Os preços e o valor do contrato guardados com este auto são descartados; volta a ser calculado com o orçamento atual.",
+    "overContract": "Os trabalhos executados até agora são {{percent}} do orçamento, pelo que o auto ultrapassa o valor do contrato."
   },
   "reportLogo": {
     "title": "Logótipo do relatório",

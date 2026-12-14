@@ -523,7 +523,8 @@
     "milestoneChapter": "Ni sehemu ya",
     "milestoneNoChapter": "hakuna",
     "milestonePick": "Chagua {{term}}",
-    "unlockConfirm": "Fungua awamu {{number}}? Bei na kiasi cha mkataba vilivyohifadhiwa na awamu hii vitaondolewa; itahesabiwa tena kwa makadirio ya sasa."
+    "unlockConfirm": "Fungua awamu {{number}}? Bei na kiasi cha mkataba vilivyohifadhiwa na awamu hii vitaondolewa; itahesabiwa tena kwa makadirio ya sasa.",
+    "overContract": "Kazi iliyofanyika hadi sasa ni {{percent}} ya makadirio, kwa hiyo awamu inazidi kiasi cha mkataba."
   },
   "reportLogo": {
     "title": "Nembo ya ripoti",

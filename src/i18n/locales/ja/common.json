@@ -523,7 +523,8 @@
     "milestoneChapter": "所属する章",
     "milestoneNoChapter": "なし",
     "milestonePick": "{{term}} を選択",
-    "unlockConfirm": "出来高 {{number}} のロックを解除しますか？この出来高に保存された単価と契約金額は破棄され、現在の見積で再計算されます。"
+    "unlockConfirm": "出来高 {{number}} のロックを解除しますか？この出来高に保存された単価と契約金額は破棄され、現在の見積で再計算されます。",
+    "overContract": "現在までの出来高は見積の {{percent}} のため、請求額が契約金額を上回ります。"
   },
   "reportLogo": {
     "title": "帳票ロゴ",
