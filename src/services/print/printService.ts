@@ -5,6 +5,7 @@ import { getStaartBreakdown } from '@/services/calculation/calculator';
 import { buildBouw1Html } from './bouw1PrintService';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { getReportContext, type ReportContext } from '@/i18n/reportI18n';
+import { cssPageSize, paperMm } from './paperSizes';
 import { formatReportDate } from '@/utils/localDate';
 import { buildMeasurementSheet } from '@/services/measurement/measurementSheet';
 import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
@@ -216,12 +217,10 @@ function buildHtml(
   if (view === 'bouw1' || view === 'ibis' || view === 'directie') {
     return buildBouw1Html(schedule, items, includeActions, companyInfo, logoDataUrl, ctx);
   }
-  const pageSizeCss = `${paperSize} ${orientation}`;
+  const pageSizeCss = cssPageSize(paperSize, orientation);
   const title = getViewTitle(view, t);
   // Calculate content height per page for page-break visualization
-  const pageHeightMm = orientation === 'landscape'
-    ? (paperSize === 'A3' ? 297 : 210)
-    : (paperSize === 'A3' ? 420 : 297);
+  const pageHeightMm = paperMm(paperSize, orientation).height;
   const pageContentHeightMm = pageHeightMm - 35; // 15mm top + 20mm bottom margin
   let columns = getColumnsForView(view, t, showHoeveelheid);
   // Verrekenbaar-kolom is optioneel (rapport-eigenschap); default aan.

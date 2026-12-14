@@ -40,7 +40,8 @@ export function initialContentTab(): ContentTab {
 export type ReportMode = 'client' | 'internal';
 export type ReportView = 'werkbeschrijving' | 'hoofdaanneming' | 'onderaanneming' | 'inschrijfstaat' | 'nacalculatie' | 'bouw1' | 'ibis' | 'directie' | 'offerte' | 'afmetingenstaat';
 export type PageOrientation = 'portrait' | 'landscape';
-export type PageSize = 'A4' | 'A3';
+/** Papierformaat van de rapporten; maten in services/print/paperSizes.ts. */
+export type PageSize = 'A4' | 'A3' | 'Letter' | 'Tabloid';
 export type GridView = 'st' | 'wpcalc' | 'inschrijfstaat' | 'simple';
 
 export interface UiSlice {

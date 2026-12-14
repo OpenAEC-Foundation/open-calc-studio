@@ -221,11 +221,20 @@ fn get_cell_value(request: &ReportRequest, item: &CostItem, key: &str) -> String
 
 // ── Page configuration ──────────────────────────────────────────────────────
 
+/// Vel in mm, staand: A4, A3, Letter en Tabloid (US, 8,5 × 11 en 11 × 17 inch).
+/// Zelfde maten als src/services/print/paperSizes.ts; onbekend formaat → A4.
+fn paper_mm(size: &str) -> (f32, f32) {
+    match size {
+        "A3" => (297.0, 420.0),
+        "Letter" => (215.9, 279.4),
+        "Tabloid" => (279.4, 431.8),
+        _ => (210.0, 297.0),
+    }
+}
+
 fn page_size_for(size: &str, orientation: &str) -> Size {
-    let (w, h) = match size {
-        "A3" => (Mm(297.0).into(), Mm(420.0).into()),
-        _ => (Mm(210.0).into(), Mm(297.0).into()),
-    };
+    let (w_mm, h_mm) = paper_mm(size);
+    let (w, h): (Pt, Pt) = (Mm(w_mm).into(), Mm(h_mm).into());
     match orientation {
         "landscape" => Size { width: h, height: w },
         _ => Size { width: w, height: h },
@@ -555,15 +564,10 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
     let headers: Vec<String> = columns.iter().map(|c| request.lbl(c.label_key, c.label).to_string()).collect();
 
     // Calculate column widths in mm
+    let (paper_w, paper_h) = paper_mm(request.page_size.as_str());
     let content_width_mm: f64 = match request.page_orientation.as_str() {
-        "landscape" => match request.page_size.as_str() {
-            "A3" => 420.0 - 24.0,
-            _ => 297.0 - 24.0,
-        },
-        _ => match request.page_size.as_str() {
-            "A3" => 297.0 - 24.0,
-            _ => 210.0 - 24.0,
-        },
+        "landscape" => f64::from(paper_h) - 24.0,
+        _ => f64::from(paper_w) - 24.0,
     };
 
     // Resolve auto-width columns (width_mm == 0.0)
