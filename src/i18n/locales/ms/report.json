@@ -74,7 +74,8 @@
     "basisContract": "Amaun ialah nilai kerja yang telah dilaksanakan pada paras jumlah kontrak, tidak termasuk SST: tambahan diagihkan kepada item secara berkadar.",
     "missing": "{{number}} item dengan kuantiti yang direkodkan tiada lagi dalam anggaran ini dan tidak dikira dalam amaun.",
     "none": "Belum ada bayaran. Cipta satu dalam Pelaksanaan.",
-    "noPosts": "Anggaran ini belum mempunyai item."
+    "noPosts": "Anggaran ini belum mempunyai item.",
+    "quantityDone": "Kuan. siap"
   },
   "certificate": {
     "valueToDate": "Nilai kerja sehingga dan termasuk bayaran ini",

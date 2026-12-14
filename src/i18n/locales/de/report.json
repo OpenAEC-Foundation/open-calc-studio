@@ -74,7 +74,8 @@
     "basisContract": "Die Beträge sind der Wert der ausgeführten Leistung auf dem Niveau der Angebotssumme, exkl. MwSt.: Die Zuschläge sind anteilig auf die Positionen verteilt.",
     "missing": "{{number}} Position(en) mit gebuchten Mengen sind nicht mehr in dieser Kalkulation und zählen nicht in den Beträgen mit.",
     "none": "Es gibt noch keinen Abschlag. Legen Sie einen unter Ausführung an.",
-    "noPosts": "Diese Kalkulation hat noch keine Positionen."
+    "noPosts": "Diese Kalkulation hat noch keine Positionen.",
+    "quantityDone": "Mge. fertig"
   },
   "certificate": {
     "valueToDate": "Wert der Leistung bis einschließlich dieses Abschlags",

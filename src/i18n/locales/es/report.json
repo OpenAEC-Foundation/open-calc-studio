@@ -74,7 +74,8 @@
     "basisContract": "Los importes son el valor de la obra ejecutada a nivel del presupuesto de contrata, sin IVA: los recargos se reparten entre las partidas a prorrata.",
     "missing": "{{number}} partida(s) con cantidades registradas ya no están en este presupuesto y no cuentan en los importes.",
     "none": "Todavía no hay ninguna certificación. Cree una en Ejecución.",
-    "noPosts": "Este presupuesto aún no tiene partidas."
+    "noPosts": "Este presupuesto aún no tiene partidas.",
+    "quantityDone": "Medic. ejecutada"
   },
   "certificate": {
     "valueToDate": "Valor de la obra ejecutada hasta esta certificación inclusive",

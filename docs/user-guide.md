@@ -606,7 +606,7 @@ Every line shows its outcome and the **Total** is at the bottom. That total is w
 - If you had already typed a quantity for this term, the first line takes it over in **Count**.
 - **×** behind a line removes it. Without lines you type in the item itself again.
 - Measurement lines belong to one term: the next term starts without any. They are separate from the measurement lines in the estimate.
-- For now the measurement lines are on screen only, not yet on the report **Progress statement**.
+- On the report **Progress** the measurement lines of the term stand small under their item.
 
 ### Show only some items
 
@@ -949,7 +949,7 @@ On the **Reports** tab, in the **Reporting** group, click the report you need. T
 | **Bouw 1** and **Bouw 2** | Two fixed output layouts |
 | **Client budget** | An overview for the client's management |
 | **Measurements** | The measurement lines of each item, as an appendix to the estimate |
-| **Progress** | The state of the work for one term: per item what was estimated and what is done in previous terms, in this term and in total |
+| **Progress** | The state of the work for one term: per item what was estimated, the quantity done and what is done in previous terms, in this term and in total, with the measurement lines of the term |
 | **Certificate** | What the client pays for one term: value of the work, previous terms, retention, advance and VAT |
 
 When the estimate has variants, the report shows only the chosen variant. See [Variants](#variants).

@@ -74,7 +74,8 @@
     "basisContract": "Kiasi cha fedha ni thamani ya kazi iliyotekelezwa katika kiwango cha jumla ya mkataba, bila VAT: nyongeza zimegawanywa kwa vipengele kwa uwiano.",
     "missing": "Vipengele vyenye kiasi kilichorekodiwa ambavyo havipo tena katika makadirio haya: {{number}}. Havihesabiwi katika kiasi cha fedha.",
     "none": "Bado hakuna awamu. Unda moja katika Utekelezaji.",
-    "noPosts": "Makadirio haya bado hayana vipengele."
+    "noPosts": "Makadirio haya bado hayana vipengele.",
+    "quantityDone": "Kiasi kilichokamilika"
   },
   "certificate": {
     "valueToDate": "Thamani ya kazi hadi awamu hii ikijumuishwa",

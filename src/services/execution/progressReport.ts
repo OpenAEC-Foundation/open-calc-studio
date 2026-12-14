@@ -4,6 +4,7 @@
  * HTML print and the PDF only have to lay the figures out.
  */
 import type { CostItem, ExecutionData } from '@/types/costModel';
+import { lineValue, MEASUREMENT_DECIMALS } from '@/services/measurement/measurementLines';
 import { buildExecutionStatement, contractFactor, progressOf, termNumbers, type ExecutionAmounts } from './executionStatement';
 
 /**
@@ -25,11 +26,26 @@ export interface ProgressReportAmounts {
   share: number | null;
 }
 
+/** A measurement line of the term under its post: the factors as typed and what they come to. */
+export interface ProgressReportLine {
+  description: string;
+  count: number | null;
+  length: number | null;
+  width: number | null;
+  height: number | null;
+  value: number;
+}
+
 export interface ProgressReportRow extends ProgressReportAmounts {
   kind: 'chapter' | 'post';
   code: string;
   description: string;
   depth: number;
+  /** Posts: the unit and the quantity done up to and including this term. */
+  unit?: string;
+  quantity?: number;
+  /** Posts: the measurement lines of this term, when the term was measured that way. */
+  lines?: ProgressReportLine[];
 }
 
 export interface ProgressReport {
@@ -53,6 +69,8 @@ export interface ProgressReport {
   contractTotals: ProgressReportAmounts | null;
   /** Posts with booked quantities that are no line of the estimate any more; they are in none of the amounts. */
   missing: number;
+  /** Decimals of the measurement factors and outcomes, as set for the project. */
+  decimals: number;
 }
 
 const scaled = (row: ExecutionAmounts, factor: number, share: number | null): ProgressReportAmounts => ({
@@ -74,6 +92,7 @@ export function buildProgressReport(
   termId: string,
   contractSum: number,
   level: ProgressLevel = 'direct',
+  decimals: number = MEASUREMENT_DECIMALS,
 ): ProgressReport | null {
   const index = data.terms.findIndex(term => term.id === termId);
   if (index < 0) return null;
@@ -90,12 +109,18 @@ export function buildProgressReport(
     periodStart: term.periodStart ?? null,
     periodEnd: term.periodEnd ?? null,
     level,
-    rows: statement.rows.map(row => ({
-      kind: row.kind, code: row.code, description: row.description, depth: row.depth,
-      ...scaled(row, factor, progressOf(row)),
-    })),
+    rows: statement.rows.map((row): ProgressReportRow => {
+      const base: ProgressReportRow = { kind: row.kind, code: row.code, description: row.description, depth: row.depth, ...scaled(row, factor, progressOf(row)) };
+      if (row.kind !== 'post') return base;
+      // Only plain lines are stored with a term; a formula or a subtotal never gets here.
+      const lines = (term.lines?.[row.id] ?? []).map(line => ({
+        description: line.description, count: line.count, length: line.length, width: line.width, height: line.height, value: lineValue(line, decimals),
+      }));
+      return { ...base, unit: row.unit, quantity: row.toDate, ...(lines.length > 0 ? { lines } : {}) };
+    }),
     totals: level === 'contract' ? atContract : scaled(statement.totals, 1, share),
     contractTotals: level === 'contract' ? null : atContract,
     missing: statement.missing,
+    decimals,
   };
 }

@@ -74,7 +74,8 @@
     "basisContract": "Summat ovat tehdyn työn arvo urakkasumman tasolla, ilman alv:tä: lisät on jaettu nimikkeille samassa suhteessa.",
     "missing": "Nimikkeitä, joille on kirjattu määriä mutta joita ei enää ole tässä kustannusarviossa: {{number}}. Ne eivät ole mukana summissa.",
     "none": "Maksueriä ei vielä ole. Luo sellainen kohdassa Toteutus.",
-    "noPosts": "Tässä kustannusarviossa ei ole vielä nimikkeitä."
+    "noPosts": "Tässä kustannusarviossa ei ole vielä nimikkeitä.",
+    "quantityDone": "Määrä valmis"
   },
   "certificate": {
     "valueToDate": "Työn arvo tämän maksuerän loppuun mennessä",

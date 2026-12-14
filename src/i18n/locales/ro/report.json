@@ -74,7 +74,8 @@
     "basisContract": "Sumele reprezintă valoarea lucrărilor executate la nivelul valorii contractului, fără TVA: adaosurile sunt repartizate proporțional pe articole.",
     "missing": "Articole cu cantități înregistrate care nu mai sunt în acest deviz: {{number}}. Nu sunt incluse în sume.",
     "none": "Nu există încă nicio situație. Creați una în Execuție.",
-    "noPosts": "Acest deviz nu are încă articole."
+    "noPosts": "Acest deviz nu are încă articole.",
+    "quantityDone": "Cant. realizată"
   },
   "certificate": {
     "valueToDate": "Valoarea lucrărilor până la această situație inclusiv",

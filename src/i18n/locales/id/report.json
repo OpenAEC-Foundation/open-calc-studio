@@ -74,7 +74,8 @@
     "basisContract": "Jumlah adalah nilai pekerjaan yang terlaksana pada tingkat nilai kontrak, tanpa PPN: biaya tambahan dibagi ke item secara proporsional.",
     "missing": "{{number}} item dengan kuantitas tercatat tidak lagi ada dalam estimasi ini dan tidak dihitung dalam jumlah.",
     "none": "Belum ada termin. Buat termin di Pelaksanaan.",
-    "noPosts": "Estimasi ini belum memiliki item."
+    "noPosts": "Estimasi ini belum memiliki item.",
+    "quantityDone": "Vol. selesai"
   },
   "certificate": {
     "valueToDate": "Nilai pekerjaan sampai dengan termin ini",

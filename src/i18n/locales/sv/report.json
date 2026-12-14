@@ -74,7 +74,8 @@
     "basisContract": "Beloppen är värdet av det utförda arbetet i nivå med entreprenadsumman, exkl. moms: påslagen är fördelade proportionellt på posterna.",
     "missing": "{{number}} post(er) med registrerade mängder finns inte längre i den här kalkylen och räknas inte med i beloppen.",
     "none": "Det finns ingen delbetalning ännu. Skapa en under Utförande.",
-    "noPosts": "Den här kalkylen har inga poster ännu."
+    "noPosts": "Den här kalkylen har inga poster ännu.",
+    "quantityDone": "Mgd färdig"
   },
   "certificate": {
     "valueToDate": "Värde av utfört arbete till och med denna delbetalning",

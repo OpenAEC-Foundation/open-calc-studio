@@ -74,7 +74,8 @@
     "basisContract": "Gli importi sono il valore dei lavori eseguiti a livello dell'importo contrattuale, IVA esclusa: le maggiorazioni sono ripartite sulle voci in proporzione.",
     "missing": "Voci con quantità registrate che non sono più in questo preventivo: {{number}}. Non sono incluse negli importi.",
     "none": "Non c'è ancora nessuno stato di avanzamento. Creane uno in Esecuzione.",
-    "noPosts": "Questo preventivo non ha ancora voci."
+    "noPosts": "Questo preventivo non ha ancora voci.",
+    "quantityDone": "Q.tà eseguita"
   },
   "certificate": {
     "valueToDate": "Valore dei lavori fino a questo stato di avanzamento compreso",

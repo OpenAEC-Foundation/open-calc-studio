@@ -46,12 +46,12 @@ describe('report "Stand van het werk" as Excel (issue #142)', () => {
     const ctx = await getReportContext();
     const sheet = progressReportSheet(report(), ctx, 'Woning Dijkstraat');
     expect(sheet.rows.slice(0, 3)).toEqual([['Stand van het werk'], ['Woning Dijkstraat'], ['Termijn 2 · t/m 30 november 2026']]);
-    expect(sheet.rows[sheet.headerRow]).toEqual(['Code', 'Omschrijving', 'Begroot', 'Vorige termijnen', 'Deze termijn', 'Totaal gereed', '% gereed']);
+    expect(sheet.rows[sheet.headerRow]).toEqual(['Code', 'Omschrijving', 'Begroot', 'Hoev. gereed', 'Eh.', 'Vorige termijnen', 'Deze termijn', 'Totaal gereed', '% gereed']);
     // Post a: 5000 budgeted, 2000 before, 1250 now, 3250 in total, 65%. Posts sit one level in.
-    expect(sheet.rows[sheet.headerRow + 1]).toEqual(['21', 'BETONWERK', 7000, 2000, 2250, 4250, expect.closeTo(4250 / 7000, 6)]);
-    expect(sheet.rows[sheet.headerRow + 2]).toEqual(['21.10', '  Wand beton', 5000, 2000, 1250, 3250, 0.65]);
-    expect(sheet.rows[sheet.headerRow + 3]).toEqual(['21.20', '  Vloer beton', 2000, 0, 1000, 1000, 0.5]);
-    expect(sheet.rows[sheet.headerRow + 4]).toEqual(['', 'Totaal · Directe kosten', 7000, 2000, 2250, 4250, expect.closeTo(4250 / 7000, 6)]);
+    expect(sheet.rows[sheet.headerRow + 1]).toEqual(['21', 'BETONWERK', 7000, null, null, 2000, 2250, 4250, expect.closeTo(4250 / 7000, 6)]);
+    expect(sheet.rows[sheet.headerRow + 2]).toEqual(['21.10', '  Wand beton', 5000, 65, 'm²', 2000, 1250, 3250, 0.65]);
+    expect(sheet.rows[sheet.headerRow + 3]).toEqual(['21.20', '  Vloer beton', 2000, 5, 'm²', 0, 1000, 1000, 0.5]);
+    expect(sheet.rows[sheet.headerRow + 4]).toEqual(['', 'Totaal · Directe kosten', 7000, null, null, 2000, 2250, 4250, expect.closeTo(4250 / 7000, 6)]);
     expect(sheet.rows[sheet.lastFigureRow].slice(0, 3)).toEqual(['', 'Aanneemsom excl. BTW', 7000]);
     expect(String(sheet.rows[sheet.rows.length - 1][0])).toContain('zonder opslagen');
   });
@@ -64,7 +64,7 @@ describe('report "Stand van het werk" as Excel (issue #142)', () => {
     expect(total.slice(0, 3)).toEqual(['', 'Aanneemsom excl. BTW', 8000.01]);
     expect(sheet.rows.filter((row) => row[1] === 'Aanneemsom excl. BTW')).toHaveLength(1);
     for (const row of sheet.rows.slice(sheet.headerRow + 1, sheet.lastFigureRow + 1)) {
-      for (const value of row.slice(2, 6)) expect(Math.abs((value as number) * 100 - Math.round((value as number) * 100))).toBeLessThan(1e-6);
+      for (const value of [row[2], row[5], row[6], row[7]]) expect(Math.abs((value as number) * 100 - Math.round((value as number) * 100))).toBeLessThan(1e-6);
     }
     expect(String(sheet.rows[sheet.rows.length - 1][0])).toContain('aanneemsom');
   });
@@ -79,8 +79,11 @@ describe('report "Stand van het werk" as Excel (issue #142)', () => {
     const cell = (c: number) => ws[XLSX.utils.encode_cell({ r: row, c })];
     expect(cell(0)).toMatchObject({ t: 's', v: '21.10' });
     expect(cell(2)).toMatchObject({ t: 'n', v: 5000, z: '#,##0.00' });
-    expect(cell(5)).toMatchObject({ t: 'n', v: 3250, z: '#,##0.00' });
-    expect(cell(6)).toMatchObject({ t: 'n', v: 0.65, z: '0.0%' });
+    // The quantity keeps the decimals of the project: two at least, three at most.
+    expect(cell(3)).toMatchObject({ t: 'n', v: 65, z: '#,##0.00#' });
+    expect(cell(4)).toMatchObject({ t: 's', v: 'm²' });
+    expect(cell(7)).toMatchObject({ t: 'n', v: 3250, z: '#,##0.00' });
+    expect(cell(8)).toMatchObject({ t: 'n', v: 0.65, z: '0.0%' });
   });
 
   it('a post without a budgeted amount has an empty share, not 0%', async () => {
@@ -90,9 +93,9 @@ describe('report "Stand van het werk" as Excel (issue #142)', () => {
     const ctx = await getReportContext();
     const sheet = progressReportSheet(report(), ctx, '');
     const line = sheet.rows.find((row) => row[0] === '21.30')!;
-    expect(line[6]).toBeNull();
+    expect(line[8]).toBeNull();
     const ws = XLSX.read(await progressReportWorkbook(report(), ctx, ''), { type: 'array' }).Sheets['Stand van het werk'];
-    expect(ws[XLSX.utils.encode_cell({ r: sheet.rows.indexOf(line), c: 6 })]).toBeUndefined();
+    expect(ws[XLSX.utils.encode_cell({ r: sheet.rows.indexOf(line), c: 8 })]).toBeUndefined();
   });
 
   it('the file is named after the project, the report and the term', async () => {

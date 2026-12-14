@@ -74,7 +74,8 @@
     "basisContract": "Els imports són el valor de l'obra executada a nivell del pressupost de contracta, sense IVA: els recàrrecs es reparteixen entre les partides a prorrata.",
     "missing": "Partides amb quantitats registrades que ja no són en aquest pressupost: {{number}}. No compten en els imports.",
     "none": "Encara no hi ha cap certificació. Creeu-ne una a Execució.",
-    "noPosts": "Aquest pressupost encara no té partides."
+    "noPosts": "Aquest pressupost encara no té partides.",
+    "quantityDone": "Amid. executat"
   },
   "certificate": {
     "valueToDate": "Valor de l'obra executada fins a aquesta certificació inclosa",

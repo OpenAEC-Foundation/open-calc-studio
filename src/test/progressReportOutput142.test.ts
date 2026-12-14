@@ -7,6 +7,7 @@ import { generatePrintHtml } from '@/services/print/printService';
 import { progressReportFor, progressReportTermId } from '@/services/print/progressReportRequest';
 import { makeCostItem } from '@/services/importers/core';
 import type { ProgressReport } from '@/services/execution/progressReport';
+import { setTermLines } from '@/services/execution/executionStatement';
 import type { CostItem, ExecutionData } from '@/types/costModel';
 
 const invoke = vi.fn(async (..._args: unknown[]): Promise<unknown> => undefined);
@@ -93,9 +94,9 @@ describe('report "Stand van het werk" on its way out (issue #142)', () => {
     const text = plain(html);
     expect(text).toContain('Stand van het werk');
     expect(text).toContain('Termijn 2 · t/m 30 november 2026');
-    for (const head of ['Begroot', 'Vorige termijnen', 'Deze termijn', 'Totaal gereed', '% gereed']) expect(text).toContain(head);
-    // Post a: 5000 budgeted, 2000 before, 1250 now, 3250 in total, 65%.
-    expect(text).toMatch(/21\.10 Wand &lt;beton&gt; 5\.000,00 2\.000,00 1\.250,00 3\.250,00 65%/);
+    for (const head of ['Begroot', 'Hoev. gereed', 'Eh.', 'Vorige termijnen', 'Deze termijn', 'Totaal gereed', '% gereed']) expect(text).toContain(head);
+    // Post a: 5000 budgeted, 65 m² done, 2000 before, 1250 now, 3250 in total, 65%.
+    expect(text).toMatch(/21\.10 Wand &lt;beton&gt; 5\.000,00 65,00 m² 2\.000,00 1\.250,00 3\.250,00 65%/);
     expect(text).toMatch(/Totaal · Directe kosten 7\.000,00 2\.000,00 2\.250,00 4\.250,00 60,7%/);
     expect(text).toMatch(/Aanneemsom excl\. BTW 7\.000,00 2\.000,00 2\.250,00 4\.250,00 60,7%/);
     expect(text).toContain('zonder opslagen');
@@ -107,5 +108,22 @@ describe('report "Stand van het werk" on its way out (issue #142)', () => {
     s().setSchedule({ execution: undefined });
     const text = plain(await generatePrintHtml(s().schedule, s().items, 'standvanhetwerk'));
     expect(text).toContain('Er is nog geen termijn.');
+  });
+
+  it('the measurement lines of the term stand small under their post, in the print and in what the PDF gets', async () => {
+    s().setSchedule({ execution: setTermLines(twoTerms, 't2', 'a', [
+      { id: 'l1', description: 'As 1–4', count: 1, length: 5, width: null, height: 3 },
+      { id: 'l2', description: '', count: 2, length: 2.5, width: null, height: 2.125 },
+    ], 3) });
+    const html = await generatePrintHtml(s().schedule, s().items, 'standvanhetwerk');
+    const text = plain(html);
+    expect(text).toMatch(/21.10 Wand &lt;beton&gt; 5.000,00 65,625 m²/);
+    expect(text).toContain('As 1–4 · 1 × 5 × 3 15,00 m²');
+    expect(text).toContain('2 × 2,5 × 2,125 10,625 m²');
+    expect(html.match(/class="progress-line"/g)).toHaveLength(2);
+    const request = await pdfRequest();
+    expect(request.progressReport!.decimals).toBe(3);
+    expect(request.progressReport!.rows[1].lines).toHaveLength(2);
+    expect(request.labels['progress.quantityDone']).toBe('Hoev. gereed');
   });
 });

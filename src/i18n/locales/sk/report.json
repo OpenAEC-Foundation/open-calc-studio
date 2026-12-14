@@ -74,7 +74,8 @@
     "basisContract": "Sumy sú hodnota vykonaných prác na úrovni ceny diela, bez DPH: prirážky sú pomerne rozdelené na položky.",
     "missing": "Položky so zadaným množstvom, ktoré už v tomto rozpočte nie sú: {{number}}. Do súm sa nezapočítavajú.",
     "none": "Zatiaľ nie je žiadna fakturácia. Vytvorte ju v časti Realizácia.",
-    "noPosts": "Tento rozpočet zatiaľ nemá žiadne položky."
+    "noPosts": "Tento rozpočet zatiaľ nemá žiadne položky.",
+    "quantityDone": "Množ. hotovo"
   },
   "certificate": {
     "valueToDate": "Hodnota vykonaných prác do tejto fakturácie vrátane",

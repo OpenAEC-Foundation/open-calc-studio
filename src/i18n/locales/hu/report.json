@@ -74,7 +74,8 @@
     "basisContract": "Az összegek az elvégzett munka értékét mutatják a vállalási ár szintjén, áfa nélkül: a felárak arányosan vannak szétosztva a tételek között.",
     "missing": "{{number}} rögzített mennyiségű tétel már nincs ebben a költségvetésben, és nem számít bele az összegekbe.",
     "none": "Még nincs részszámla. Hozzon létre egyet a Kivitelezés képernyőn.",
-    "noPosts": "Ebben a költségvetésben még nincsenek tételek."
+    "noPosts": "Ebben a költségvetésben még nincsenek tételek.",
+    "quantityDone": "Kész menny."
   },
   "certificate": {
     "valueToDate": "Az elvégzett munka értéke e részszámláig bezárólag",

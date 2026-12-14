@@ -34,6 +34,24 @@ pub struct ProgressAmounts {
     pub share: Option<f64>,
 }
 
+/// Een meetregel van de termijn onder zijn post: de factoren zoals getypt en de uitkomst.
+#[derive(Debug, Clone, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ProgressLine {
+    #[serde(default)]
+    pub description: String,
+    #[serde(default)]
+    pub count: Option<f64>,
+    #[serde(default)]
+    pub length: Option<f64>,
+    #[serde(default)]
+    pub width: Option<f64>,
+    #[serde(default)]
+    pub height: Option<f64>,
+    #[serde(default, deserialize_with = "null_as_zero")]
+    pub value: f64,
+}
+
 #[derive(Debug, Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ProgressRow {
@@ -46,8 +64,20 @@ pub struct ProgressRow {
     pub description: String,
     #[serde(default)]
     pub depth: u32,
+    /// Posten: eenheid en hoeveelheid gereed t/m deze termijn.
+    #[serde(default)]
+    pub unit: String,
+    #[serde(default)]
+    pub quantity: Option<f64>,
+    /// Posten: de meetregels van deze termijn.
+    #[serde(default)]
+    pub lines: Vec<ProgressLine>,
     #[serde(flatten)]
     pub amounts: ProgressAmounts,
+}
+
+fn default_decimals() -> usize {
+    3
 }
 
 #[derive(Debug, Clone, Default, Deserialize)]
@@ -75,19 +105,26 @@ pub struct ProgressReport {
     /// Posten met geboekte hoeveelheden die niet meer in de begroting staan.
     #[serde(default)]
     pub missing: u32,
+    /// Decimalen van meetregels en hoeveelheden, zoals voor het project ingesteld.
+    #[serde(default = "default_decimals")]
+    pub decimals: usize,
 }
 
 /// Kolommen: (key in de `report`-namespace, Nederlandse standaard, breedte in mm; 0 = rest).
-const COLUMNS: [(&str, &str, f64); 7] = [
-    ("columns.code", "Code", 18.0),
+const COLUMNS: [(&str, &str, f64); 9] = [
+    ("columns.code", "Code", 15.0),
     ("columns.description", "Omschrijving", 0.0),
-    ("progress.budgeted", "Begroot", 26.0),
-    ("progress.previous", "Vorige termijnen", 26.0),
-    ("progress.thisTerm", "Deze termijn", 26.0),
-    ("progress.toDate", "Totaal gereed", 26.0),
-    ("progress.share", "% gereed", 17.0),
+    ("progress.budgeted", "Begroot", 23.0),
+    ("progress.quantityDone", "Hoev. gereed", 18.0),
+    ("columns.unitShort", "Eh.", 10.0),
+    ("progress.previous", "Vorige termijnen", 23.0),
+    ("progress.thisTerm", "Deze termijn", 23.0),
+    ("progress.toDate", "Totaal gereed", 23.0),
+    ("progress.share", "% gereed", 14.0),
 ];
 const DESC: usize = 1;
+const QTY: usize = 3;
+const UNIT: usize = 4;
 
 /// Een halve cent afronding is niets; "-0,00" op papier leest als een fout.
 pub(crate) fn tidy(value: f64) -> f64 {
@@ -100,6 +137,38 @@ pub(crate) fn fmt_share(nf: &NumberFormat, share: Option<f64>) -> String {
     let pct = tidy(share * 100.0);
     let whole = ((pct * 10.0).round() / 10.0 - pct.round()).abs() < 1e-9;
     nf.percent(pct, if whole { 0 } else { 1 })
+}
+
+/// Getal met minstens `min` en hoogstens `max` decimalen: "5", "3,25", "65,00".
+pub(crate) fn trimmed(nf: &NumberFormat, value: f64, min: usize, max: usize) -> String {
+    let mut s = nf.number(value, max);
+    if max > min {
+        if let Some(pos) = s.rfind(nf.decimal.as_str()) {
+            let keep = pos + nf.decimal.len() + min;
+            while s.len() > keep && s.ends_with('0') {
+                s.pop();
+            }
+            if s.ends_with(nf.decimal.as_str()) {
+                s.truncate(s.len() - nf.decimal.len());
+            }
+        }
+    }
+    s
+}
+
+/// "As 1–4 · 1 × 5 × 3": naam van de meetregel en zijn factoren.
+pub(crate) fn line_text(nf: &NumberFormat, line: &ProgressLine, decimals: usize) -> String {
+    let factors = [line.count, line.length, line.width, line.height]
+        .iter()
+        .flatten()
+        .map(|v| trimmed(nf, *v, 0, decimals))
+        .collect::<Vec<_>>()
+        .join(" × ");
+    [line.description.trim().to_string(), factors]
+        .into_iter()
+        .filter(|part| !part.is_empty())
+        .collect::<Vec<_>>()
+        .join(" · ")
 }
 
 pub(crate) fn bold() -> RowOverride {
@@ -134,11 +203,15 @@ pub(crate) fn table_rows(request: &ReportRequest, report: &ProgressReport) -> (V
     let nf = &request.number_format;
     let mut rows: Vec<Vec<String>> = Vec::new();
     let mut overrides: Vec<Option<RowOverride>> = Vec::new();
-    let line = |code: &str, description: String, amounts: &ProgressAmounts| {
+    let decimals = report.decimals.min(9);
+    let quantity = |value: Option<f64>| value.map(|v| trimmed(nf, v, decimals.min(2), decimals)).unwrap_or_default();
+    let line = |code: &str, description: String, amounts: &ProgressAmounts, qty: Option<f64>, unit: &str| {
         vec![
             code.to_string(),
             description,
             nf.number(tidy(amounts.budget_amount), 2),
+            quantity(qty),
+            unit.to_string(),
             nf.number(tidy(amounts.previous_amount), 2),
             nf.number(tidy(amounts.term_amount), 2),
             nf.number(tidy(amounts.to_date_amount), 2),
@@ -153,21 +226,30 @@ pub(crate) fn table_rows(request: &ReportRequest, report: &ProgressReport) -> (V
 
     for row in &report.rows {
         let description = format!("{}{}", "  ".repeat(row.depth as usize), row.description);
-        rows.push(line(&row.code, description, &row.amounts));
+        rows.push(line(&row.code, description, &row.amounts, row.quantity, &row.unit));
         overrides.push(if row.kind == "chapter" {
             Some(RowOverride { top_rule: row.depth == 0, bottom_rule: row.depth == 0, ..bold() })
         } else {
             None
         });
+        // De meetregels van deze termijn, klein onder hun post: waar de hoeveelheid vandaan komt.
+        for l in &row.lines {
+            let mut r = vec![String::new(); COLUMNS.len()];
+            r[DESC] = format!("{}{}", "  ".repeat(row.depth as usize + 1), line_text(nf, l, decimals));
+            r[QTY] = quantity(Some(l.value));
+            r[UNIT] = row.unit.clone();
+            rows.push(r);
+            overrides.push(Some(italic()));
+        }
     }
 
     let contract_label = request.lbl("totals.contractSumExclVat", "Aanneemsom excl. BTW").to_string();
     let at_contract = report.level == "contract";
     let total_label = if at_contract { contract_label.clone() } else { request.lbl("progress.totalDirect", "Totaal · Directe kosten").to_string() };
-    rows.push(line("", total_label, &report.totals));
+    rows.push(line("", total_label, &report.totals, None, ""));
     overrides.push(Some(RowOverride { top_rule_sum: true, ..bold() }));
     if let Some(contract) = &report.contract_totals {
-        rows.push(line("", contract_label, contract));
+        rows.push(line("", contract_label, contract, None, ""));
         overrides.push(Some(bold()));
     }
 
@@ -219,7 +301,7 @@ pub(crate) fn push_flowables(
         .collect();
     let headers: Vec<String> = COLUMNS.iter().map(|c| request.lbl(c.0, c.1).to_string()).collect();
     let alignments: Vec<Alignment> = (0..COLUMNS.len())
-        .map(|i| if i <= DESC { Alignment::Left } else { Alignment::Right })
+        .map(|i| if i <= DESC || i == UNIT { Alignment::Left } else { Alignment::Right })
         .collect();
     let table = Table::new(headers, rows)
         .with_col_widths_mm(widths)
@@ -251,8 +333,12 @@ mod tests {
             "rows": [
                 { "kind": "chapter", "code": "21", "description": "BETONWERK", "depth": 0,
                   "budgetAmount": 7000, "previousAmount": 2000, "termAmount": 2250, "toDateAmount": 4250, "share": 0.6071428 },
-                { "kind": "post", "code": "21.10", "description": "Wand beton", "depth": 1,
-                  "budgetAmount": 5000, "previousAmount": 2000, "termAmount": 1250, "toDateAmount": 3250, "share": 0.65 },
+                { "kind": "post", "code": "21.10", "description": "Wand beton", "depth": 1, "unit": "m²", "quantity": 65,
+                  "budgetAmount": 5000, "previousAmount": 2000, "termAmount": 1250, "toDateAmount": 3250, "share": 0.65,
+                  "lines": [
+                    { "description": "As 1–4", "count": 1, "length": 5, "width": null, "height": 3, "value": 15 },
+                    { "description": "", "count": 2, "length": 2.5, "width": null, "height": 2, "value": 10 }
+                  ] },
                 { "kind": "post", "code": "21.20", "description": "Vloer beton", "depth": 1,
                   "budgetAmount": 2000, "previousAmount": 0, "termAmount": 1000, "toDateAmount": 1000, "share": null }
             ],
@@ -267,26 +353,36 @@ mod tests {
         let rep = req.progress_report.as_ref().expect("rapport");
         let (rows, overrides) = table_rows(&req, rep);
         assert_eq!(rows.len(), overrides.len());
-        // hoofdstuk, 2 posten, totaal, aanneemsom, grondslag, ontbrekende posten
-        assert_eq!(rows.len(), 7);
+        // hoofdstuk, post met 2 meetregels, post, totaal, aanneemsom, grondslag, ontbrekende posten
+        assert_eq!(rows.len(), 9);
+        assert!(rows.iter().all(|r| r.len() == COLUMNS.len()));
         assert_eq!(rows[0][DESC], "BETONWERK");
         assert_eq!(rows[0][2], "7.000,00");
-        assert_eq!(rows[0][6], "60,7%");
+        assert_eq!(rows[0][QTY], "");
+        assert_eq!(rows[0][8], "60,7%");
         assert_eq!(rows[1][0], "21.10");
         assert_eq!(rows[1][DESC], "  Wand beton");
-        assert_eq!(rows[1][3], "2.000,00");
-        assert_eq!(rows[1][4], "1.250,00");
-        assert_eq!(rows[1][5], "3.250,00");
-        assert_eq!(rows[1][6], "65%");
-        // Niets begroot: geen percentage.
+        assert_eq!(rows[1][QTY], "65,00");
+        assert_eq!(rows[1][UNIT], "m²");
+        assert_eq!(rows[1][5], "2.000,00");
+        assert_eq!(rows[1][6], "1.250,00");
+        assert_eq!(rows[1][7], "3.250,00");
+        assert_eq!(rows[1][8], "65%");
+        // De meetregels van de termijn onder de post.
+        assert_eq!(rows[2][DESC], "    As 1–4 · 1 × 5 × 3");
+        assert_eq!(rows[2][QTY], "15,00");
+        assert_eq!(rows[2][UNIT], "m²");
         assert_eq!(rows[2][6], "");
-        assert_eq!(rows[3][DESC], "Totaal · Directe kosten");
-        assert!(overrides[3].as_ref().is_some_and(|o| o.top_rule_sum));
-        assert_eq!(rows[4][DESC], "Aanneemsom excl. BTW");
-        assert_eq!(rows[4][2], "8.400,00");
-        assert_eq!(rows[4][5], "5.100,00");
-        assert!(rows[5][DESC].contains("zonder opslagen"));
-        assert!(rows[6][DESC].starts_with("2 post(en)"));
+        assert_eq!(rows[3][DESC], "    2 × 2,5 × 2");
+        // Niets begroot: geen percentage.
+        assert_eq!(rows[4][8], "");
+        assert_eq!(rows[5][DESC], "Totaal · Directe kosten");
+        assert!(overrides[5].as_ref().is_some_and(|o| o.top_rule_sum));
+        assert_eq!(rows[6][DESC], "Aanneemsom excl. BTW");
+        assert_eq!(rows[6][2], "8.400,00");
+        assert_eq!(rows[6][7], "5.100,00");
+        assert!(rows[7][DESC].contains("zonder opslagen"));
+        assert!(rows[8][DESC].starts_with("2 post(en)"));
     }
 
     #[test]
@@ -297,10 +393,10 @@ mod tests {
         value["missing"] = serde_json::json!(0);
         let req = request(value);
         let (rows, _) = table_rows(&req, req.progress_report.as_ref().expect("rapport"));
-        // hoofdstuk, 2 posten, totaal, grondslag
-        assert_eq!(rows.len(), 5);
-        assert_eq!(rows[3][DESC], "Aanneemsom excl. BTW");
-        assert!(rows[4][DESC].contains("niveau van de aanneemsom"));
+        // hoofdstuk, post met 2 meetregels, post, totaal, grondslag
+        assert_eq!(rows.len(), 7);
+        assert_eq!(rows[5][DESC], "Aanneemsom excl. BTW");
+        assert!(rows[6][DESC].contains("niveau van de aanneemsom"));
     }
 
     #[test]
@@ -327,6 +423,11 @@ mod tests {
         assert_eq!(fmt_share(&nf, Some(1.0)), "100%");
         assert_eq!(fmt_share(&nf, Some(0.125)), "12,5%");
         assert_eq!(fmt_share(&nf, None), "");
+        assert_eq!(trimmed(&nf, 5.0, 0, 3), "5");
+        assert_eq!(trimmed(&nf, 3.25, 0, 3), "3,25");
+        assert_eq!(trimmed(&nf, 65.0, 2, 3), "65,00");
+        assert_eq!(trimmed(&nf, 15.125, 2, 3), "15,125");
+        assert_eq!(trimmed(&nf, 1234.0, 0, 0), "1.234");
     }
 
     #[test]

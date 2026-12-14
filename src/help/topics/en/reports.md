@@ -21,7 +21,7 @@ On the **Reports** tab, in the **Reporting** group, click the report you need. T
 | **Bouw 1** and **Bouw 2** | Two fixed output layouts |
 | **Client budget** | An overview for the client's management |
 | **Measurements** | The measurement lines of each item, as an appendix to the estimate |
-| **Progress** | The state of the work for one term: per item what was estimated and what is done in previous terms, in this term and in total |
+| **Progress** | The state of the work for one term: per item what was estimated, the quantity done and what is done in previous terms, in this term and in total, with the measurement lines of the term |
 | **Certificate** | What the client pays for one term: value of the work, previous terms, retention, advance and VAT |
 
 When the estimate has variants, the report shows only the chosen variant. See [Variants](help:variants).

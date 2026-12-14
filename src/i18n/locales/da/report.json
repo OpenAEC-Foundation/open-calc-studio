@@ -74,7 +74,8 @@
     "basisContract": "Beløbene er værdien af det udførte arbejde på entreprisesummens niveau, ekskl. moms: tillæggene er fordelt forholdsmæssigt på posterne.",
     "missing": "{{number}} post(er) med registrerede mængder findes ikke længere i dette overslag og er ikke med i beløbene.",
     "none": "Der er endnu ingen rate. Opret en under Udførelse.",
-    "noPosts": "Dette overslag har endnu ingen poster."
+    "noPosts": "Dette overslag har endnu ingen poster.",
+    "quantityDone": "Mgd. færdig"
   },
   "certificate": {
     "valueToDate": "Værdi af udført arbejde til og med denne rate",

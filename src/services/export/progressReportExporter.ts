@@ -4,9 +4,9 @@
  * The texts are in the report language, like the print.
  */
 import { getReportContext, type ReportContext } from '@/i18n/reportI18n';
-import type { ProgressReport, ProgressReportAmounts } from '@/services/execution/progressReport';
+import type { ProgressReport, ProgressReportAmounts, ProgressReportRow } from '@/services/execution/progressReport';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
-import { PROGRESS_REPORT_COLUMNS, progressTermLine } from '@/services/print/progressReportHtml';
+import { PROGRESS_REPORT_COLUMNS, progressTermLine, quantityFormatters } from '@/services/print/progressReportHtml';
 import { PROGRESS_REPORT_VIEW, progressReportFor } from '@/services/print/progressReportRequest';
 import type { CostItem, CostSchedule } from '@/types/costModel';
 
@@ -26,8 +26,8 @@ function cents(value: number): number {
   return rounded === 0 ? 0 : rounded;
 }
 
-function figures(row: ProgressReportAmounts): Cell[] {
-  return [cents(row.budgetAmount), cents(row.previousAmount), cents(row.termAmount), cents(row.toDateAmount), row.share];
+function figures(row: ProgressReportAmounts & Partial<Pick<ProgressReportRow, 'quantity' | 'unit'>>): Cell[] {
+  return [cents(row.budgetAmount), row.quantity ?? null, row.unit ?? null, cents(row.previousAmount), cents(row.termAmount), cents(row.toDateAmount), row.share];
 }
 
 /** The rows of the sheet: heading, column headers, chapters and posts, totals and notes. */
@@ -40,10 +40,12 @@ export function progressReportSheet(report: ProgressReport, ctx: ReportContext, 
     [],
   ];
   const headerRow = rows.length;
+  const qty = quantityFormatters(ctx.intlLocale, report.decimals);
   rows.push(PROGRESS_REPORT_COLUMNS.map(column => t(column.labelKey)));
   for (const row of report.rows) {
     // Excel has no indent without cell styles; two spaces per level reads the same.
     rows.push([row.code, `${'  '.repeat(row.depth)}${row.description}`, ...figures(row)]);
+    for (const line of row.lines ?? []) rows.push(['', `${'  '.repeat(row.depth + 1)}${qty.line(line)}`, null, line.value, row.unit ?? null, null, null, null, null]);
   }
   const totalLabel = report.level === 'contract' ? t('totals.contractSumExclVat') : t('progress.totalDirect');
   rows.push(['', totalLabel, ...figures(report.totals)]);
@@ -91,11 +93,13 @@ export async function progressReportWorkbook(report: ProgressReport, ctx: Report
   const XLSX = await import('xlsx');
   const sheet = progressReportSheet(report, ctx, projectName);
   const ws = XLSX.utils.aoa_to_sheet(sheet.rows);
-  ws['!cols'] = [{ wch: 12 }, { wch: 48 }, { wch: 16 }, { wch: 16 }, { wch: 16 }, { wch: 16 }, { wch: 10 }];
+  ws['!cols'] = [{ wch: 12 }, { wch: 48 }, { wch: 16 }, { wch: 12 }, { wch: 6 }, { wch: 16 }, { wch: 16 }, { wch: 16 }, { wch: 10 }];
+  // Quantities keep their own decimals; amounts get two, the share is a percentage.
+  const quantityFormat = `#,##0.${'0'.repeat(Math.min(2, report.decimals))}${'#'.repeat(Math.max(0, report.decimals - 2))}`;
   for (let r = sheet.headerRow + 1; r <= sheet.lastFigureRow; r++) {
-    for (let c = 2; c <= 6; c++) {
+    for (let c = 2; c <= 8; c++) {
       const cell = ws[XLSX.utils.encode_cell({ r, c })];
-      if (cell && typeof cell.v === 'number') cell.z = c === 6 ? '0.0%' : '#,##0.00';
+      if (cell && typeof cell.v === 'number') cell.z = c === 8 ? '0.0%' : c === 3 ? quantityFormat : '#,##0.00';
     }
   }
   const wb = XLSX.utils.book_new();

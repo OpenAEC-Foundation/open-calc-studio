@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { recalculateItems } from '@/services/calculation/calculator';
 import { makeCostItem } from '@/services/importers/core';
 import { buildProgressReport } from '@/services/execution/progressReport';
+import { setTermLines } from '@/services/execution/executionStatement';
 import type { CostItem, ExecutionData } from '@/types/costModel';
 
 /** Chapter 21 with two posts: 100 m² at 50 and 10 m² at 200, 7000 in direct costs. */
@@ -92,5 +93,23 @@ describe('report "Stand van het werk" (issue #142)', () => {
     const data: ExecutionData = { terms: [{ id: 't1', description: '', quantities: {} }] };
     const report = buildProgressReport(empty, data, 't1', 8400, 'contract')!;
     expect(report.totals).toEqual({ budgetAmount: 8400, previousAmount: 0, termAmount: 0, toDateAmount: 0, share: null });
+  });
+
+  it('a post has its unit and quantity done; the measurement lines of the term go along with it', () => {
+    const data = setTermLines(twoTerms, 't2', 'a', [
+      { id: 'l1', description: 'As 1–4', count: 1, length: 5, width: null, height: 3 },
+      { id: 'l2', description: '', count: 2, length: 2.5, width: null, height: 2.125 },
+    ], 3);
+    const report = buildProgressReport(sampleItems(), data, 't2', 7000, 'direct', 3)!;
+    expect(report.decimals).toBe(3);
+    expect(report.rows[0]).not.toHaveProperty('quantity');
+    // 40 in term 1 and 15 + 10.625 measured in term 2.
+    expect(report.rows[1]).toMatchObject({ unit: 'm²', quantity: 65.625 });
+    expect(report.rows[1].lines).toEqual([
+      { description: 'As 1–4', count: 1, length: 5, width: null, height: 3, value: 15 },
+      { description: '', count: 2, length: 2.5, width: null, height: 2.125, value: 10.625 },
+    ]);
+    expect(report.rows[2]).toMatchObject({ unit: 'm²', quantity: 5 });
+    expect(report.rows[2]).not.toHaveProperty('lines');
   });
 });

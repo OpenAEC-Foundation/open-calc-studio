@@ -74,7 +74,8 @@
     "basisContract": "Kwoty to wartość wykonanych robót na poziomie ceny ofertowej netto: narzuty są rozłożone na pozycje proporcjonalnie.",
     "missing": "Pozycje z zapisanymi ilościami, których nie ma już w tym kosztorysie: {{number}}. Nie są wliczane do kwot.",
     "none": "Nie ma jeszcze żadnego etapu. Utwórz go na ekranie Realizacja.",
-    "noPosts": "Ten kosztorys nie ma jeszcze pozycji."
+    "noPosts": "Ten kosztorys nie ma jeszcze pozycji.",
+    "quantityDone": "Il. wykonana"
   },
   "certificate": {
     "valueToDate": "Wartość robót do tego etapu włącznie",

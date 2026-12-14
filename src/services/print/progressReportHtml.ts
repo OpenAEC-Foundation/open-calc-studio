@@ -4,13 +4,15 @@
  * totals. The figures come ready from `buildProgressReport`.
  */
 import type { ReportContext } from '@/i18n/reportI18n';
-import type { ProgressReport, ProgressReportAmounts } from '@/services/execution/progressReport';
+import type { ProgressReport, ProgressReportAmounts, ProgressReportLine, ProgressReportRow } from '@/services/execution/progressReport';
 
 /** Columns of the report, in order. */
 export const PROGRESS_REPORT_COLUMNS = [
   { key: 'code', labelKey: 'columns.code', cssClass: 'code' },
   { key: 'description', labelKey: 'columns.description', cssClass: 'desc' },
   { key: 'budgetAmount', labelKey: 'progress.budgeted', cssClass: 'number' },
+  { key: 'quantity', labelKey: 'progress.quantityDone', cssClass: 'number' },
+  { key: 'unit', labelKey: 'columns.unitShort', cssClass: 'unit' },
   { key: 'previousAmount', labelKey: 'progress.previous', cssClass: 'number' },
   { key: 'termAmount', labelKey: 'progress.thisTerm', cssClass: 'number' },
   { key: 'toDateAmount', labelKey: 'progress.toDate', cssClass: 'number' },
@@ -35,6 +37,23 @@ export function progressFormatters(intlLocale: string) {
   };
 }
 
+/**
+ * Quantities: at least two decimals and at most the ones of the project
+ * ("65,00", "15,125"); factors of a line as typed ("1 × 5 × 3,2").
+ */
+export function quantityFormatters(intlLocale: string, decimals: number) {
+  const quantity = new Intl.NumberFormat(intlLocale, { minimumFractionDigits: Math.min(2, decimals), maximumFractionDigits: decimals });
+  const factor = new Intl.NumberFormat(intlLocale, { minimumFractionDigits: 0, maximumFractionDigits: decimals });
+  return {
+    quantity: (value: number) => quantity.format(Math.abs(value) < 0.5 * 10 ** -decimals ? 0 : value),
+    /** "As 1–4 · 1 × 5 × 3": the name of the line and its factors. */
+    line: (line: ProgressReportLine) => {
+      const factors = [line.count, line.length, line.width, line.height].filter((value): value is number => value !== null).map(value => factor.format(value)).join(' × ');
+      return [line.description.trim(), factors].filter(Boolean).join(' · ');
+    },
+  };
+}
+
 /** A date of the period in the notation of the report language. */
 function dateText(iso: string, intlLocale: string): string {
   const [year, month, day] = iso.split('-').map(Number);
@@ -54,8 +73,11 @@ export function progressReportRowsHtml(report: ProgressReport | null, ctx: Repor
   const { t } = ctx;
   if (!report) return `<tr><td colspan="${COLS}" class="desc progress-empty">${escapeHtml(t('progress.none'))}</td></tr>`;
   const fmt = progressFormatters(ctx.intlLocale);
-  const amounts = (row: ProgressReportAmounts) =>
-    `<td class="number">${fmt.amount(row.budgetAmount)}</td><td class="number">${fmt.amount(row.previousAmount)}</td>`
+  const qty = quantityFormatters(ctx.intlLocale, report.decimals);
+  const amounts = (row: ProgressReportAmounts & Partial<Pick<ProgressReportRow, 'quantity' | 'unit'>>) =>
+    `<td class="number">${fmt.amount(row.budgetAmount)}</td>`
+    + `<td class="number">${row.quantity !== undefined ? qty.quantity(row.quantity) : ''}</td><td class="unit">${escapeHtml(row.unit ?? '')}</td>`
+    + `<td class="number">${fmt.amount(row.previousAmount)}</td>`
     + `<td class="number">${fmt.amount(row.termAmount)}</td><td class="number">${fmt.amount(row.toDateAmount)}</td>`
     + `<td class="number">${fmt.share(row.share)}</td>`;
 
@@ -65,6 +87,11 @@ export function progressReportRowsHtml(report: ProgressReport | null, ctx: Repor
     const indent = row.depth > 0 ? ` style="padding-left:${row.depth * 16}px"` : '';
     html += `<tr class="${row.kind === 'chapter' ? `chapter-row depth-${row.depth}` : 'progress-post'}">`
       + `<td class="code">${escapeHtml(row.code)}</td><td class="desc"${indent}>${escapeHtml(row.description)}</td>${amounts(row)}</tr>`;
+    // The measurement lines of this term, small under their post: where its quantity of the term comes from.
+    for (const line of row.lines ?? []) {
+      html += `<tr class="progress-line"><td></td><td class="desc" style="padding-left:${(row.depth + 1) * 16}px">${escapeHtml(qty.line(line))}</td><td></td>`
+        + `<td class="number">${qty.quantity(line.value)}</td><td class="unit">${escapeHtml(row.unit ?? '')}</td><td colspan="4"></td></tr>`;
+    }
   }
   const totalLabel = report.level === 'contract' ? t('totals.contractSumExclVat') : t('progress.totalDirect');
   html += `<tr class="progress-total"><td></td><td class="desc">${escapeHtml(totalLabel)}</td>${amounts(report.totals)}</tr>`;
@@ -85,4 +112,5 @@ export const PROGRESS_REPORT_CSS = `
 .progress-total--contract td { border-top: none; }
 .progress-note td { font-style: italic; color: #52525B; border-bottom: none; }
 .progress-empty { color: #A1A1AA; font-style: italic; }
+.progress-line td { color: #52525B; font-size: 0.92em; border-bottom: none; }
 `;

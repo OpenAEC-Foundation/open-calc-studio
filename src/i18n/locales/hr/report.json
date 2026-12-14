@@ -74,7 +74,8 @@
     "basisContract": "Iznosi su vrijednost izvedenih radova na razini ugovorene cijene, bez PDV-a: dodaci su razmjerno raspoređeni po stavkama.",
     "missing": "Stavke s upisanim količinama kojih više nema u ovom troškovniku: {{number}}. Ne ulaze u iznose.",
     "none": "Još nema nijedne situacije. Izradite je u dijelu Izvođenje.",
-    "noPosts": "Ovaj troškovnik još nema stavke."
+    "noPosts": "Ovaj troškovnik još nema stavke.",
+    "quantityDone": "Izvedena kol."
   },
   "certificate": {
     "valueToDate": "Vrijednost radova zaključno s ovom situacijom",

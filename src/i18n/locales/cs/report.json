@@ -74,7 +74,8 @@
     "basisContract": "Částky jsou hodnota provedených prací na úrovni ceny díla, bez DPH: přirážky jsou poměrně rozděleny na položky.",
     "missing": "Položky se zadaným množstvím, které už v tomto rozpočtu nejsou: {{number}}. Do částek se nezapočítávají.",
     "none": "Zatím není žádná fakturace. Vytvořte ji v části Realizace.",
-    "noPosts": "Tento rozpočet zatím nemá žádné položky."
+    "noPosts": "Tento rozpočet zatím nemá žádné položky.",
+    "quantityDone": "Množ. hotovo"
   },
   "certificate": {
     "valueToDate": "Hodnota provedených prací do této fakturace včetně",

@@ -74,7 +74,8 @@
     "basisContract": "Tutarlar, yapılan işin sözleşme bedeli düzeyindeki değeridir (KDV hariç): yüzdeli giderler kalemlere oransal olarak dağıtılmıştır.",
     "missing": "Miktar girilmiş {{number}} kalem artık bu keşifte yok ve tutarlara dahil edilmiyor.",
     "none": "Henüz hakediş yok. Uygulama ekranında bir hakediş oluşturun.",
-    "noPosts": "Bu keşifte henüz kalem yok."
+    "noPosts": "Bu keşifte henüz kalem yok.",
+    "quantityDone": "Tamamlanan mik."
   },
   "certificate": {
     "valueToDate": "Bu hakedişe kadar (dahil) yapılan işin tutarı",

@@ -21,7 +21,7 @@ Klik op het tabblad **Rapportage**, in de groep **Rapportage**, op het rapport d
 | **Bouw 1** en **Bouw 2** | Twee vaste uitvoerlay-outs |
 | **Directiebegr.** | Een overzicht voor de directie |
 | **Afmetingenstaat** | De meetregels per post, als bijlage bij de begroting |
-| **Stand werk** | De stand van het werk voor één termijn: per post wat begroot is en wat in vorige termijnen, in deze termijn en in totaal is uitgevoerd |
+| **Stand werk** | De stand van het werk voor één termijn: per post wat begroot is, de hoeveelheid die gereed is en wat in vorige termijnen, in deze termijn en in totaal is uitgevoerd, met de meetregels van de termijn |
 | **Termijnstaat** | Wat de opdrachtgever voor één termijn betaalt: waarde van het werk, vorige termijnen, inhouding, voorschot en btw |
 
 Heeft de begroting varianten, dan toont het rapport alleen de gekozen variant. Zie [Varianten](help:variants).

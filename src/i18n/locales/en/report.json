@@ -74,7 +74,8 @@
     "basisContract": "Amounts are the value of the work done at the level of the contract sum, excl. VAT: the markups are spread over the items in proportion.",
     "missing": "{{number}} post(s) with booked quantities are no longer in this estimate and are left out of the amounts.",
     "none": "There is no term yet. Create one in Execution.",
-    "noPosts": "This estimate has no items yet."
+    "noPosts": "This estimate has no items yet.",
+    "quantityDone": "Qty done"
   },
   "certificate": {
     "valueToDate": "Value of the work up to and including this term",

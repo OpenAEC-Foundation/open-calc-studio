@@ -56,7 +56,7 @@ Elke regel toont zijn uitkomst en onderaan staat de **Som**. Die som is wat de p
 - Had je voor deze termijn al een hoeveelheid getypt, dan neemt de eerste regel die over in **Aant.**.
 - Met **×** achter een regel haal je die weg. Zonder regels typ je de post weer gewoon in.
 - Meetregels horen bij één termijn: een volgende termijn begint zonder. Ze staan los van de meetregels in de begroting.
-- De meetregels staan nu alleen op het scherm, nog niet op het rapport **Stand werk**.
+- Op het rapport **Stand werk** staan de meetregels van de termijn klein onder hun post.
 
 ## Alleen een deel van de posten tonen
 

@@ -9,6 +9,7 @@ import { effectiveContractSum } from '@/services/contract/contractInfo';
 import { readExecution, termContractSum } from '@/services/execution/executionStatement';
 import { buildProgressReport, type ProgressLevel, type ProgressReport } from '@/services/execution/progressReport';
 import { estimateTotals } from '@/services/grid/estimateTotals';
+import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
 
 export const PROGRESS_REPORT_VIEW = 'standvanhetwerk';
 
@@ -26,7 +27,7 @@ export function progressReportTermId(schedule: Pick<CostSchedule, 'execution'>, 
 export function progressReportFor(
   reportView: string,
   items: CostItem[],
-  schedule: Pick<CostSchedule, 'execution' | 'contract'>,
+  schedule: Pick<CostSchedule, 'execution' | 'contract' | 'measurementDecimals'>,
   options: { termId?: string | null; level?: ProgressLevel } = {},
 ): ProgressReport | null {
   if (reportView !== PROGRESS_REPORT_VIEW) return null;
@@ -37,5 +38,5 @@ export function progressReportFor(
   const execution = readExecution(schedule.execution);
   // The sum the client pays: the agreed one, or the total of the estimate excl. VAT. A locked term keeps the sum of the day it was locked.
   const contractSum = termContractSum(execution, termId, effectiveContractSum(schedule.contract, estimateTotals(items).excl));
-  return buildProgressReport(items, execution, termId, contractSum, level);
+  return buildProgressReport(items, execution, termId, contractSum, level, measurementDecimalsOf(schedule));
 }

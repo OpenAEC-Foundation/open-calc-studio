@@ -74,7 +74,8 @@
     "basisContract": "Os valores são o valor dos trabalhos executados ao nível do valor da empreitada, sem IVA: as majorações são repartidas pelos artigos proporcionalmente.",
     "missing": "{{number}} artigo(s) com quantidades registadas já não estão neste orçamento e não contam para os valores.",
     "none": "Ainda não há nenhum auto. Crie um em Execução.",
-    "noPosts": "Este orçamento ainda não tem artigos."
+    "noPosts": "Este orçamento ainda não tem artigos.",
+    "quantityDone": "Qtd. executada"
   },
   "certificate": {
     "valueToDate": "Valor dos trabalhos até este auto, inclusive",
