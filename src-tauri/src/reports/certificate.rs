@@ -36,6 +36,12 @@ pub struct PaymentCertificate {
     pub locked_date: Option<String>,
     #[serde(default, deserialize_with = "null_as_zero")]
     pub contract_sum: f64,
+    /// Akkoord gegeven meer- en minderwerk t/m deze termijn; 0 zonder.
+    #[serde(default, deserialize_with = "null_as_zero")]
+    pub variations: f64,
+    /// Aanneemsom plus het akkoord gegeven meer- en minderwerk.
+    #[serde(default, deserialize_with = "null_as_zero")]
+    pub contract_sum_after: f64,
     /// Aandeel gereed t/m deze termijn, 1 = gereed; `None` als er niets begroot is.
     #[serde(default)]
     pub share: Option<f64>,
@@ -125,8 +131,19 @@ pub struct Signing {
 /// voorschot en btw staan er alleen als ze spelen.
 pub(crate) fn lines(request: &ReportRequest, certificate: &PaymentCertificate) -> Vec<(String, String, f64, bool)> {
     let nf = &request.number_format;
-    let mut out: Vec<(String, String, f64, bool)> = vec![
-        (request.lbl("totals.contractSumExclVat", "Aanneemsom excl. BTW").to_string(), String::new(), certificate.contract_sum, false),
+    let mut out: Vec<(String, String, f64, bool)> =
+        vec![(request.lbl("totals.contractSumExclVat", "Aanneemsom excl. BTW").to_string(), String::new(), certificate.contract_sum, false)];
+    // Akkoord gegeven meer- en minderwerk verandert de som waartegen het werk wordt gemeten.
+    if certificate.variations != 0.0 {
+        out.push((request.lbl("certificate.variations", "Meer- en minderwerk, akkoord").to_string(), String::new(), certificate.variations, false));
+        out.push((
+            request.lbl("certificate.contractSumAfter", "Aanneemsom na wijzigingen").to_string(),
+            String::new(),
+            certificate.contract_sum_after,
+            false,
+        ));
+    }
+    out.extend([
         (
             if certificate.basis == "milestones" {
                 request.lbl("certificate.milestonesToDate", "Bereikte mijlpalen t/m deze termijn").to_string()
@@ -139,7 +156,7 @@ pub(crate) fn lines(request: &ReportRequest, certificate: &PaymentCertificate) -
         ),
         (request.lbl("certificate.lessPrevious", "Af: vorige termijnen").to_string(), String::new(), certificate.previous, false),
         (request.lbl("progress.thisTerm", "Deze termijn").to_string(), String::new(), certificate.this_term, true),
-    ];
+    ]);
     if certificate.retention_percent > 0.0 {
         let percent = percent_number(request, certificate.retention_percent);
         out.push((
@@ -374,6 +391,21 @@ mod tests {
         assert_eq!(missing_note(&req, cert), None);
         assert_eq!(milestones_note(&req, cert), None);
         assert!(cert.signing.is_none());
+    }
+
+    #[test]
+    fn meer_en_minderwerk_komt_onder_de_aanneemsom() {
+        let mut value = certificate();
+        value["variations"] = serde_json::json!(1200);
+        value["contractSumAfter"] = serde_json::json!(9600);
+        let req = request(value);
+        let cert = req.payment_certificate.as_ref().expect("termijnstaat");
+        let all = lines(&req, cert);
+        assert_eq!(all[1].0, "Meer- en minderwerk, akkoord");
+        assert_eq!(all[1].2, 1200.0);
+        assert_eq!(all[2].0, "Aanneemsom na wijzigingen");
+        assert_eq!(all[2].2, 9600.0);
+        assert_eq!(all[3].0, "Waarde van het werk t/m deze termijn");
     }
 
     #[test]

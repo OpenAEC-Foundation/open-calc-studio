@@ -92,7 +92,9 @@
     "noMilestone": "Σε αυτόν τον λογαριασμό δεν επιτεύχθηκε κανένα ορόσημο.",
     "contractNumber": "Σύμβαση {{number}}",
     "signContractor": "Ανάδοχος",
-    "signClient": "Κύριος του έργου"
+    "signClient": "Κύριος του έργου",
+    "variations": "Πρόσθετες και μειωτικές εργασίες, συμφωνημένες",
+    "contractSumAfter": "Συμβατικό τίμημα μετά τις αλλαγές"
   },
   "measurements": {
     "count": "Τεμ.",

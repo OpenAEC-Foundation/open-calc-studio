@@ -92,7 +92,9 @@
     "noMilestone": "В этом акте не достигнуто ни одной вехи.",
     "contractNumber": "Договор {{number}}",
     "signContractor": "Подрядчик",
-    "signClient": "Заказчик"
+    "signClient": "Заказчик",
+    "variations": "Дополнительные и исключённые работы, согласовано",
+    "contractSumAfter": "Договорная цена после изменений"
   },
   "measurements": {
     "count": "Кол.",

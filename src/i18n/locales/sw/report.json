@@ -92,7 +92,9 @@
     "noMilestone": "Hakuna hatua muhimu iliyofikiwa katika awamu hii.",
     "contractNumber": "Mkataba {{number}}",
     "signContractor": "Mkandarasi",
-    "signClient": "Mteja"
+    "signClient": "Mteja",
+    "variations": "Kazi za ziada na zilizoondolewa, zilizokubaliwa",
+    "contractSumAfter": "Jumla ya mkataba baada ya mabadiliko"
   },
   "measurements": {
     "count": "Idadi",

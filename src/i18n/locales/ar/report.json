@@ -92,7 +92,9 @@
     "noMilestone": "لم يتحقق أي معلم رئيسي في هذا المستخلص.",
     "contractNumber": "العقد {{number}}",
     "signContractor": "المقاول",
-    "signClient": "العميل"
+    "signClient": "العميل",
+    "variations": "الأعمال الإضافية والمحذوفة، المعتمدة",
+    "contractSumAfter": "قيمة العقد بعد التغييرات"
   },
   "measurements": {
     "count": "العدد",

@@ -92,7 +92,9 @@
     "noMilestone": "Tiada tonggak dicapai dalam bayaran ini.",
     "contractNumber": "Kontrak {{number}}",
     "signContractor": "Kontraktor",
-    "signClient": "Klien"
+    "signClient": "Klien",
+    "variations": "Kerja tambah dan kurang, dipersetujui",
+    "contractSumAfter": "Jumlah kontrak selepas perubahan"
   },
   "measurements": {
     "count": "Bil.",

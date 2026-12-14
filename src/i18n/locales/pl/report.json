@@ -92,7 +92,9 @@
     "noMilestone": "W tym etapie nie osiągnięto żadnego kamienia milowego.",
     "contractNumber": "Umowa {{number}}",
     "signContractor": "Wykonawca",
-    "signClient": "Zamawiający"
+    "signClient": "Zamawiający",
+    "variations": "Roboty dodatkowe i zaniechane, uzgodnione",
+    "contractSumAfter": "Wartość umowy po zmianach"
   },
   "measurements": {
     "count": "Szt.",

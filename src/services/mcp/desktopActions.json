@@ -2455,6 +2455,24 @@
                             "missing": {
                               "type": "number"
                             },
+                            "factor": {
+                              "type": "number"
+                            },
+                            "variations": {
+                              "type": "number"
+                            },
+                            "excluded": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "approved": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
                             "contractSum": {
                               "type": "number"
                             },
@@ -2547,6 +2565,80 @@
                     "enum": [
                       "milestones"
                     ]
+                  },
+                  "baseline": {
+                    "type": "object",
+                    "properties": {
+                      "date": {
+                        "type": "string"
+                      },
+                      "contractSum": {
+                        "type": "number"
+                      },
+                      "directTotal": {
+                        "type": "number"
+                      },
+                      "posts": {
+                        "type": "object",
+                        "properties": {},
+                        "required": [],
+                        "additionalProperties": {
+                          "type": "object",
+                          "properties": {
+                            "quantity": {
+                              "type": "number"
+                            },
+                            "price": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "quantity",
+                            "price"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "date",
+                      "contractSum",
+                      "directTotal",
+                      "posts"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "variations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "number": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "chapterId": {
+                          "type": "string"
+                        },
+                        "amount": {
+                          "type": "number"
+                        },
+                        "approvedOn": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "number",
+                        "description"
+                      ],
+                      "additionalProperties": false
+                    }
                   }
                 },
                 "required": [
@@ -7586,6 +7678,24 @@
                                 "missing": {
                                   "type": "number"
                                 },
+                                "factor": {
+                                  "type": "number"
+                                },
+                                "variations": {
+                                  "type": "number"
+                                },
+                                "excluded": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "approved": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
                                 "contractSum": {
                                   "type": "number"
                                 },
@@ -7678,6 +7788,80 @@
                         "enum": [
                           "milestones"
                         ]
+                      },
+                      "baseline": {
+                        "type": "object",
+                        "properties": {
+                          "date": {
+                            "type": "string"
+                          },
+                          "contractSum": {
+                            "type": "number"
+                          },
+                          "directTotal": {
+                            "type": "number"
+                          },
+                          "posts": {
+                            "type": "object",
+                            "properties": {},
+                            "required": [],
+                            "additionalProperties": {
+                              "type": "object",
+                              "properties": {
+                                "quantity": {
+                                  "type": "number"
+                                },
+                                "price": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "quantity",
+                                "price"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "date",
+                          "contractSum",
+                          "directTotal",
+                          "posts"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "variations": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "number": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "chapterId": {
+                              "type": "string"
+                            },
+                            "amount": {
+                              "type": "number"
+                            },
+                            "approvedOn": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "number",
+                            "description"
+                          ],
+                          "additionalProperties": false
+                        }
                       }
                     },
                     "required": [
@@ -17457,6 +17641,24 @@
                                 "missing": {
                                   "type": "number"
                                 },
+                                "factor": {
+                                  "type": "number"
+                                },
+                                "variations": {
+                                  "type": "number"
+                                },
+                                "excluded": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "approved": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
                                 "contractSum": {
                                   "type": "number"
                                 },
@@ -17549,6 +17751,80 @@
                         "enum": [
                           "milestones"
                         ]
+                      },
+                      "baseline": {
+                        "type": "object",
+                        "properties": {
+                          "date": {
+                            "type": "string"
+                          },
+                          "contractSum": {
+                            "type": "number"
+                          },
+                          "directTotal": {
+                            "type": "number"
+                          },
+                          "posts": {
+                            "type": "object",
+                            "properties": {},
+                            "required": [],
+                            "additionalProperties": {
+                              "type": "object",
+                              "properties": {
+                                "quantity": {
+                                  "type": "number"
+                                },
+                                "price": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "quantity",
+                                "price"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "date",
+                          "contractSum",
+                          "directTotal",
+                          "posts"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "variations": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "number": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "chapterId": {
+                              "type": "string"
+                            },
+                            "amount": {
+                              "type": "number"
+                            },
+                            "approvedOn": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "number",
+                            "description"
+                          ],
+                          "additionalProperties": false
+                        }
                       }
                     },
                     "required": [
@@ -21476,6 +21752,24 @@
                                 "missing": {
                                   "type": "number"
                                 },
+                                "factor": {
+                                  "type": "number"
+                                },
+                                "variations": {
+                                  "type": "number"
+                                },
+                                "excluded": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "approved": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
                                 "contractSum": {
                                   "type": "number"
                                 },
@@ -21568,6 +21862,80 @@
                         "enum": [
                           "milestones"
                         ]
+                      },
+                      "baseline": {
+                        "type": "object",
+                        "properties": {
+                          "date": {
+                            "type": "string"
+                          },
+                          "contractSum": {
+                            "type": "number"
+                          },
+                          "directTotal": {
+                            "type": "number"
+                          },
+                          "posts": {
+                            "type": "object",
+                            "properties": {},
+                            "required": [],
+                            "additionalProperties": {
+                              "type": "object",
+                              "properties": {
+                                "quantity": {
+                                  "type": "number"
+                                },
+                                "price": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "quantity",
+                                "price"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "date",
+                          "contractSum",
+                          "directTotal",
+                          "posts"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "variations": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "number": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "chapterId": {
+                              "type": "string"
+                            },
+                            "amount": {
+                              "type": "number"
+                            },
+                            "approvedOn": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "number",
+                            "description"
+                          ],
+                          "additionalProperties": false
+                        }
                       }
                     },
                     "required": [
@@ -26362,6 +26730,24 @@
                                   "missing": {
                                     "type": "number"
                                   },
+                                  "factor": {
+                                    "type": "number"
+                                  },
+                                  "variations": {
+                                    "type": "number"
+                                  },
+                                  "excluded": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "approved": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
                                   "contractSum": {
                                     "type": "number"
                                   },
@@ -26454,6 +26840,80 @@
                           "enum": [
                             "milestones"
                           ]
+                        },
+                        "baseline": {
+                          "type": "object",
+                          "properties": {
+                            "date": {
+                              "type": "string"
+                            },
+                            "contractSum": {
+                              "type": "number"
+                            },
+                            "directTotal": {
+                              "type": "number"
+                            },
+                            "posts": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "object",
+                                "properties": {
+                                  "quantity": {
+                                    "type": "number"
+                                  },
+                                  "price": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "quantity",
+                                  "price"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "date",
+                            "contractSum",
+                            "directTotal",
+                            "posts"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "variations": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "number": {
+                                "type": "string"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "chapterId": {
+                                "type": "string"
+                              },
+                              "amount": {
+                                "type": "number"
+                              },
+                              "approvedOn": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "number",
+                              "description"
+                            ],
+                            "additionalProperties": false
+                          }
                         }
                       },
                       "required": [
@@ -32686,6 +33146,24 @@
                                 "missing": {
                                   "type": "number"
                                 },
+                                "factor": {
+                                  "type": "number"
+                                },
+                                "variations": {
+                                  "type": "number"
+                                },
+                                "excluded": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "approved": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
                                 "contractSum": {
                                   "type": "number"
                                 },
@@ -32778,6 +33256,80 @@
                         "enum": [
                           "milestones"
                         ]
+                      },
+                      "baseline": {
+                        "type": "object",
+                        "properties": {
+                          "date": {
+                            "type": "string"
+                          },
+                          "contractSum": {
+                            "type": "number"
+                          },
+                          "directTotal": {
+                            "type": "number"
+                          },
+                          "posts": {
+                            "type": "object",
+                            "properties": {},
+                            "required": [],
+                            "additionalProperties": {
+                              "type": "object",
+                              "properties": {
+                                "quantity": {
+                                  "type": "number"
+                                },
+                                "price": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "quantity",
+                                "price"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "date",
+                          "contractSum",
+                          "directTotal",
+                          "posts"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "variations": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "number": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "chapterId": {
+                              "type": "string"
+                            },
+                            "amount": {
+                              "type": "number"
+                            },
+                            "approvedOn": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "number",
+                            "description"
+                          ],
+                          "additionalProperties": false
+                        }
                       }
                     },
                     "required": [
@@ -39465,6 +40017,24 @@
                                 "missing": {
                                   "type": "number"
                                 },
+                                "factor": {
+                                  "type": "number"
+                                },
+                                "variations": {
+                                  "type": "number"
+                                },
+                                "excluded": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "approved": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
                                 "contractSum": {
                                   "type": "number"
                                 },
@@ -39557,6 +40127,80 @@
                         "enum": [
                           "milestones"
                         ]
+                      },
+                      "baseline": {
+                        "type": "object",
+                        "properties": {
+                          "date": {
+                            "type": "string"
+                          },
+                          "contractSum": {
+                            "type": "number"
+                          },
+                          "directTotal": {
+                            "type": "number"
+                          },
+                          "posts": {
+                            "type": "object",
+                            "properties": {},
+                            "required": [],
+                            "additionalProperties": {
+                              "type": "object",
+                              "properties": {
+                                "quantity": {
+                                  "type": "number"
+                                },
+                                "price": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "quantity",
+                                "price"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "date",
+                          "contractSum",
+                          "directTotal",
+                          "posts"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "variations": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "number": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "chapterId": {
+                              "type": "string"
+                            },
+                            "amount": {
+                              "type": "number"
+                            },
+                            "approvedOn": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "number",
+                            "description"
+                          ],
+                          "additionalProperties": false
+                        }
                       }
                     },
                     "required": [

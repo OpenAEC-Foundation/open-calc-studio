@@ -92,7 +92,9 @@
     "noMilestone": "ไม่มีหมุดหมายที่บรรลุในงวดนี้",
     "contractNumber": "สัญญาเลขที่ {{number}}",
     "signContractor": "ผู้รับเหมา",
-    "signClient": "เจ้าของงาน"
+    "signClient": "เจ้าของงาน",
+    "variations": "งานเพิ่มและงานลด, ตกลงแล้ว",
+    "contractSumAfter": "ราคาค่าจ้างเหมาหลังการเปลี่ยนแปลง"
   },
   "measurements": {
     "count": "จำนวน",

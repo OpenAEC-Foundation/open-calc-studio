@@ -5,7 +5,8 @@
  */
 import type { CostItem, ExecutionData } from '@/types/costModel';
 import { lineValue, MEASUREMENT_DECIMALS } from '@/services/measurement/measurementLines';
-import { buildExecutionStatement, contractFactor, progressOf, termNumbers, type ExecutionAmounts } from './executionStatement';
+import { buildExecutionStatement, progressOf, termNumbers, type ExecutionAmounts } from './executionStatement';
+import { contractLevel } from './variations';
 
 /**
  * At which level the amounts of the lines are shown: as direct costs (the
@@ -98,11 +99,14 @@ export function buildProgressReport(
   if (index < 0) return null;
   const term = data.terms[index];
   const statement = buildExecutionStatement(items, data, termId);
-  const toContract = contractFactor(statement.totals, contractSum);
-  const factor = level === 'contract' ? toContract : 1;
+  const contract = contractLevel(data, termId, statement, contractSum);
+  const factor = level === 'contract' ? contract.factor : 1;
   const share = progressOf(statement.totals);
-  // The sum agreed is the sum agreed, also when the estimate behind it is empty.
-  const atContract: ProgressReportAmounts = { ...scaled(statement.totals, toContract, share), budgetAmount: contractSum };
+  // The sum agreed (with the agreed variations) is the sum agreed, also when the estimate behind it is empty.
+  const atContract: ProgressReportAmounts = {
+    budgetAmount: contract.sumAfter, previousAmount: contract.toDate - contract.term, termAmount: contract.term, toDateAmount: contract.toDate,
+    share: contract.sumAfter !== 0 && share !== null ? contract.toDate / contract.sumAfter : share,
+  };
   return {
     termNumber: termNumbers(data)[index],
     termName: term.description,

@@ -92,7 +92,9 @@
     "noMilestone": "U ovoj situaciji nije postignuta nijedna prekretnica.",
     "contractNumber": "Ugovor {{number}}",
     "signContractor": "Izvođač",
-    "signClient": "Naručitelj"
+    "signClient": "Naručitelj",
+    "variations": "Višak i manjak radova, dogovoreno",
+    "contractSumAfter": "Ugovorena cijena nakon izmjena"
   },
   "measurements": {
     "count": "Kom.",

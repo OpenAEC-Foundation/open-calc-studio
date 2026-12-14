@@ -1,9 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatDecimals, formatNumberForEdit, parseLocaleNumber } from '@/utils/formatting';
 import { isFrozen, milestoneShare, milestoneTerm, milestonesTotal, parsePercent, type ChapterProgress } from '@/services/execution/executionStatement';
 import type { ExecutionData, ExecutionTerm, PaymentMilestone } from '@/types/costModel';
-import { historyKey, isSaveKey, stepHistory } from './entryKeys';
+import { Field } from './Field';
 
 /**
  * Milestone payment schedule (issue #142): the steps the contract sum falls
@@ -14,38 +14,6 @@ import { historyKey, isSaveKey, stepHistory } from './entryKeys';
  * how far that chapter is, and once all of it is done it offers the term to
  * settle the milestone in; the choice stays with the user.
  */
-
-/** A field that stores its text when you leave it or press Enter; Escape puts back what was there. */
-const Field: React.FC<{
-  value: string;
-  label: string;
-  placeholder?: string;
-  /** False when the text cannot be read: the field then keeps it and shows it as wrong. */
-  onCommit: (text: string) => boolean;
-  className?: string;
-}> = ({ value, label, placeholder, onCommit, className }) => {
-  const [text, setText] = useState(value);
-  const [invalid, setInvalid] = useState(false);
-  useEffect(() => { setText(value); setInvalid(false); }, [value]);
-  const commit = () => { if (text !== value) setInvalid(!onCommit(text)); };
-  return (
-    <input
-      className={className ?? 'exec-quantity'}
-      aria-label={label}
-      aria-invalid={invalid || undefined}
-      placeholder={placeholder}
-      value={text}
-      onChange={(e) => { setText(e.target.value); setInvalid(false); }}
-      onBlur={commit}
-      onKeyDown={(e) => {
-        const history = historyKey(e);
-        if (e.key === 'Enter' || isSaveKey(e)) commit();
-        else if (e.key === 'Escape') { setText(value); setInvalid(false); }
-        else if (history && text === value) { e.preventDefault(); stepHistory(history); }
-      }}
-    />
-  );
-};
 
 const percentText = (percent: number) => formatDecimals(percent, 0, 2) || '0';
 const shareText = (share: number | null) => `${formatDecimals((share ?? 0) * 100, 0, 1) || '0'}%`;

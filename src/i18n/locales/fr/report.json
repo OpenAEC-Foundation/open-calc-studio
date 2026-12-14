@@ -92,7 +92,9 @@
     "noMilestone": "Aucun jalon n'a été atteint dans cette situation.",
     "contractNumber": "Contrat {{number}}",
     "signContractor": "Entreprise",
-    "signClient": "Maître d'ouvrage"
+    "signClient": "Maître d'ouvrage",
+    "variations": "Avenants, acceptés",
+    "contractSumAfter": "Montant du marché après avenants"
   },
   "measurements": {
     "count": "Nb",

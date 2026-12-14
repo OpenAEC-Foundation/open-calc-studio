@@ -8,7 +8,8 @@
  * VAT until the last two lines, and rounded per line so the paper adds up.
  */
 import type { CostItem, ExecutionData, PaymentTerms } from '@/types/costModel';
-import { buildExecutionStatement, milestoneShare, milestonesOfTerm, progressOf, termMilestones, termNumbers, termPaymentTerms, valueOfWork } from './executionStatement';
+import { buildExecutionStatement, milestoneShare, milestonesOfTerm, progressOf, termMilestones, termNumbers, termPaymentTerms } from './executionStatement';
+import { contractLevel, type ContractLevel } from './variations';
 
 export interface PaymentCertificate {
   termNumber: number;
@@ -18,6 +19,10 @@ export interface PaymentCertificate {
   /** The day the term was locked; null while it is open, and then the certificate is provisional. */
   lockedDate: string | null;
   contractSum: number;
+  /** Variation orders agreed up to this term, at contract level; 0 without any. */
+  variations: number;
+  /** Contract sum plus the agreed variations. */
+  contractSumAfter: number;
   /** Share of the work complete up to this term, 1 = all of it; null when nothing is budgeted. */
   share: number | null;
   /** Value of the work up to and including this term. */
@@ -80,16 +85,20 @@ export function buildPaymentCertificate(items: readonly CostItem[], data: Execut
   // Every certificate from the first one on: each takes the value of the one before and what is settled of the advance so far.
   let terms = today;
   let statement = buildExecutionStatement(items, data, data.terms[0].id);
+  let level: ContractLevel = contractLevel(data, data.terms[0].id, statement, today.contractSum);
   let valueToDate = 0, previous = 0, thisTerm = 0, advance = 0, settled = 0;
   for (let at = 0; at <= index; at++) {
     const id = data.terms[at].id;
     terms = termPaymentTerms(data, id, today);
     if (at > 0) statement = buildExecutionStatement(items, data, id);
+    level = contractLevel(data, id, statement, today.contractSum);
     previous = valueToDate;
     const milestones = termMilestones(data, id);
-    valueToDate = round(milestones ? terms.contractSum * milestoneShare(milestones, data, id) : valueOfWork(statement.totals, terms.contractSum));
+    // Agreed variation work is billed by its progress, also next to a milestone schedule.
+    valueToDate = round(milestones ? level.contractSum * milestoneShare(milestones, data, id) + level.variationWork : level.toDate);
     thisTerm = round(valueToDate - previous);
-    advance = advanceSettled(terms, valueToDate) - settled;
+    // The advance goes in step with the work, measured against the sum after changes.
+    advance = advanceSettled({ ...terms, contractSum: level.sumAfter }, valueToDate) - settled;
     // A term that adds work never hands back advance; and no more is settled than there is left.
     if (thisTerm >= 0) advance = Math.max(0, advance);
     advance = round(Math.min(advance, Math.max(0, terms.advancePayment - settled)));
@@ -105,8 +114,10 @@ export function buildPaymentCertificate(items: readonly CostItem[], data: Execut
     periodStart: term.periodStart ?? null,
     periodEnd: term.periodEnd ?? null,
     lockedDate: term.locked?.date ?? null,
-    contractSum: round(terms.contractSum),
-    share: schedule ? milestoneShare(schedule, data, termId) : progressOf(statement.totals),
+    contractSum: round(level.contractSum),
+    variations: round(level.variations),
+    contractSumAfter: round(level.sumAfter),
+    share: schedule ? milestoneShare(schedule, data, termId) : level.sumAfter !== 0 && progressOf(statement.totals) !== null ? level.toDate / level.sumAfter : progressOf(statement.totals),
     valueToDate, previous, thisTerm,
     retentionPercent: terms.retentionPercent,
     retention, advance, payableExclVat,
@@ -117,7 +128,7 @@ export function buildPaymentCertificate(items: readonly CostItem[], data: Execut
     missing: schedule ? 0 : statement.missing,
     basis: schedule ? 'milestones' : 'work',
     milestones: schedule
-      ? milestonesOfTerm(schedule, data, termId).map(({ description, percent }) => ({ description, percent, amount: round(terms.contractSum * percent / 100) }))
+      ? milestonesOfTerm(schedule, data, termId).map(({ description, percent }) => ({ description, percent, amount: round(level.contractSum * percent / 100) }))
       : [],
     // The paper side: filled in from the contract data by `paymentCertificateFor`.
     contractNumber: '',

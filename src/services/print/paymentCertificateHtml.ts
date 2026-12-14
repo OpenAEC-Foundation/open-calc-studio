@@ -45,13 +45,18 @@ export function paymentCertificateLines(certificate: PaymentCertificate, ctx: Re
   const percent = new Intl.NumberFormat(ctx.intlLocale, { maximumFractionDigits: 2 });
   const share = new Intl.NumberFormat(ctx.intlLocale, { maximumFractionDigits: 1 });
   const line = (label: string, amount: number, strong = false, shareText = ''): PaymentCertificateLine => ({ label, share: shareText, amount, strong });
-  const lines = [
-    line(t('totals.contractSumExclVat'), certificate.contractSum),
+  const lines = [line(t('totals.contractSumExclVat'), certificate.contractSum)];
+  // Agreed variation orders change the sum the work is measured against.
+  if (certificate.variations) {
+    lines.push(line(t('certificate.variations'), certificate.variations));
+    lines.push(line(t('certificate.contractSumAfter'), certificate.contractSumAfter));
+  }
+  lines.push(
     line(t(certificate.basis === 'milestones' ? 'certificate.milestonesToDate' : 'certificate.valueToDate'), certificate.valueToDate, false,
       certificate.share === null ? '' : `${share.format(certificate.share * 100)}%`),
     line(t('certificate.lessPrevious'), certificate.previous),
     line(t('progress.thisTerm'), certificate.thisTerm, true),
-  ];
+  );
   if (certificate.retentionPercent > 0) lines.push(line(t('certificate.lessRetention', { percent: percent.format(certificate.retentionPercent) }), certificate.retention));
   if (certificate.advance !== 0) lines.push(line(t('certificate.lessAdvance'), certificate.advance));
   lines.push(line(t('certificate.payableExcl'), certificate.payableExclVat, true));

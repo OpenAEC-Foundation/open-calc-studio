@@ -201,7 +201,7 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     expect(execution().settleBy).toBe('milestones');
     expect(cells(node.querySelector<HTMLTableRowElement>('.exec-milestones tfoot tr')!)).toEqual(['Totaal · Aanneemsom excl. BTW', '100', '€ 8.400,00', '', '', '60% bereikt', '']);
     // The terms keep their tabs; a click on one goes back to its table.
-    const termTabs = [...node.querySelectorAll<HTMLButtonElement>('[role="tab"]:not([data-tab="milestones"])')];
+    const termTabs = [...node.querySelectorAll<HTMLButtonElement>('[role="tab"]:not([data-tab])')];
     expect(termTabs.map(tab => tab.getAttribute('aria-selected'))).toEqual(['false', 'false', 'false']);
     await act(async () => termTabs[2].click());
     expect(node.querySelector('.exec-milestones')).toBeNull();

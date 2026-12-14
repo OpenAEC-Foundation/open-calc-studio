@@ -92,7 +92,9 @@
     "noMilestone": "Không có mốc nào đạt trong đợt này.",
     "contractNumber": "Hợp đồng {{number}}",
     "signContractor": "Nhà thầu",
-    "signClient": "Chủ đầu tư"
+    "signClient": "Chủ đầu tư",
+    "variations": "Phát sinh tăng giảm, đã thống nhất",
+    "contractSumAfter": "Giá nhận thầu sau điều chỉnh"
   },
   "measurements": {
     "count": "SL",

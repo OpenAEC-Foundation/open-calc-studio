@@ -92,7 +92,9 @@
     "noMilestone": "In deze termijn is geen mijlpaal bereikt.",
     "contractNumber": "Contract {{number}}",
     "signContractor": "Opdrachtnemer",
-    "signClient": "Opdrachtgever"
+    "signClient": "Opdrachtgever",
+    "variations": "Meer- en minderwerk, akkoord",
+    "contractSumAfter": "Aanneemsom na wijzigingen"
   },
   "measurements": {
     "count": "Aant.",

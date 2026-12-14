@@ -92,7 +92,9 @@
     "noMilestone": "En esta certificación no se ha alcanzado ningún hito.",
     "contractNumber": "Contrato {{number}}",
     "signContractor": "Contratista",
-    "signClient": "Cliente"
+    "signClient": "Cliente",
+    "variations": "Adicionales y deductivos, aprobados",
+    "contractSumAfter": "Presupuesto de contrata tras las modificaciones"
   },
   "measurements": {
     "count": "Uds.",

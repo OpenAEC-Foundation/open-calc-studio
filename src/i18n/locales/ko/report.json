@@ -92,7 +92,9 @@
     "noMilestone": "이번 기성에서 달성한 마일스톤이 없습니다.",
     "contractNumber": "계약 {{number}}",
     "signContractor": "시공사",
-    "signClient": "발주처"
+    "signClient": "발주처",
+    "variations": "추가·감액 공사, 합의",
+    "contractSumAfter": "변경 후 도급금액"
   },
   "measurements": {
     "count": "개수",

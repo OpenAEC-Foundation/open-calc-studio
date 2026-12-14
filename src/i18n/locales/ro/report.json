@@ -92,7 +92,9 @@
     "noMilestone": "În această situație nu a fost atins niciun jalon.",
     "contractNumber": "Contract {{number}}",
     "signContractor": "Antreprenor",
-    "signClient": "Beneficiar"
+    "signClient": "Beneficiar",
+    "variations": "Lucrări în plus și în minus, convenite",
+    "contractSumAfter": "Valoare contract după modificări"
   },
   "measurements": {
     "count": "Nr.",

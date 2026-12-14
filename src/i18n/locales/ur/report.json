@@ -92,7 +92,9 @@
     "noMilestone": "اس قسط میں کوئی سنگِ میل حاصل نہیں ہوا۔",
     "contractNumber": "معاہدہ {{number}}",
     "signContractor": "ٹھیکیدار",
-    "signClient": "کلائنٹ"
+    "signClient": "کلائنٹ",
+    "variations": "اضافی اور کم کیے گئے کام، منظور شدہ",
+    "contractSumAfter": "تبدیلیوں کے بعد ٹھیکہ رقم"
   },
   "measurements": {
     "count": "تعداد",

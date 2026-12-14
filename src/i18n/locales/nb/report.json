@@ -92,7 +92,9 @@
     "noMilestone": "Ingen milepæl er nådd i dette avdraget.",
     "contractNumber": "Kontrakt {{number}}",
     "signContractor": "Entreprenør",
-    "signClient": "Byggherre"
+    "signClient": "Byggherre",
+    "variations": "Endringer, avtalt",
+    "contractSumAfter": "Kontraktssum etter endringer"
   },
   "measurements": {
     "count": "Antall",

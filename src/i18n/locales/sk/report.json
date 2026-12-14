@@ -92,7 +92,9 @@
     "noMilestone": "V tejto fakturácii nebol dosiahnutý žiadny míľnik.",
     "contractNumber": "Zmluva {{number}}",
     "signContractor": "Zhotoviteľ",
-    "signClient": "Objednávateľ"
+    "signClient": "Objednávateľ",
+    "variations": "Viacpráce a menejpráce, odsúhlasené",
+    "contractSumAfter": "Cena diela po zmenách"
   },
   "measurements": {
     "count": "Poč.",

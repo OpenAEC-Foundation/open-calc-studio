@@ -92,7 +92,9 @@
     "noMilestone": "In diesem Abschlag wurde kein Meilenstein erreicht.",
     "contractNumber": "Vertrag {{number}}",
     "signContractor": "Auftragnehmer",
-    "signClient": "Auftraggeber"
+    "signClient": "Auftraggeber",
+    "variations": "Nachträge, vereinbart",
+    "contractSumAfter": "Auftragssumme nach Nachträgen"
   },
   "measurements": {
     "count": "Anz.",

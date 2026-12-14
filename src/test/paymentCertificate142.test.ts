@@ -142,7 +142,7 @@ describe('payment certificate of a term (issue #142)', () => {
     // 40 m² of post a is 2000 of 7000 in direct costs, so 2400 of the contract sum.
     expect(buildPaymentCertificate(sampleItems(), twoTerms, 't1', agreed)).toEqual({
       termNumber: 1, termName: 'ruwbouw', periodStart: '2026-10-01', periodEnd: '2026-10-31', lockedDate: null,
-      contractSum: 8400, share: 2000 / 7000,
+      contractSum: 8400, variations: 0, contractSumAfter: 8400, share: 2000 / 7000,
       valueToDate: 2400, previous: 0, thisTerm: 2400,
       retentionPercent: 5, retention: 120,
       // 2400 of 8400 is done, so that share of the advance of 700 is settled.

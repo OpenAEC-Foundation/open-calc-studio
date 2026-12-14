@@ -92,7 +92,9 @@
     "noMilestone": "בחשבון זה לא הושגה אף אבן דרך.",
     "contractNumber": "חוזה {{number}}",
     "signContractor": "קבלן",
-    "signClient": "לקוח"
+    "signClient": "לקוח",
+    "variations": "תוספות וגריעות, מוסכמות",
+    "contractSumAfter": "סכום החוזה לאחר שינויים"
   },
   "measurements": {
     "count": "מס׳",

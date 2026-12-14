@@ -1,0 +1,205 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { formatDecimals, formatNumberForEdit, getNumberLocale, parseLocaleNumber } from '@/utils/formatting';
+import { parseLocalIsoDate } from '@/utils/localDate';
+import type { ChapterProgress, ExecutionStatement } from '@/services/execution/executionStatement';
+import { canRelayBaseline, contractDeviations, nextVariationNumber, orderAmount, type ContractLevel } from '@/services/execution/variations';
+import type { ExecutionData, VariationOrder } from '@/types/costModel';
+import { isSaveKey } from './entryKeys';
+import { Field } from './Field';
+
+/**
+ * Meer- en minderwerk (issue #46): the variation orders on top of the
+ * contract. An order holds a chapter of the estimate, whose work is priced
+ * and booked there, or a bare amount. Only an order with the day the client
+ * agreed counts: it adds to the sum after changes, and until then the work of
+ * its chapter stays out of the value of the work.
+ *
+ * Below the table: whether the contract is laid down, and the posts that
+ * differ from it without an order.
+ */
+
+/** A date in a cell: stored when you leave it or press Enter. */
+const DateCell: React.FC<{ value: string | undefined; label: string; onCommit: (value: string) => void }> = ({ value, label, onCommit }) => {
+  const [text, setText] = useState(value ?? '');
+  useEffect(() => { setText(value ?? ''); }, [value]);
+  const commit = () => { if (text !== (value ?? '')) onCommit(text); };
+  return (
+    <input className="oa-field oa-field--compact exec-variation-date" type="date" aria-label={label} value={text} max="9999-12-31"
+      onChange={(e) => setText(e.target.value)} onBlur={commit}
+      onKeyDown={(e) => { if (e.key === 'Enter' || isSaveKey(e)) commit(); }} />
+  );
+};
+
+const shareText = (share: number | null) => `${formatDecimals((share ?? 0) * 100, 0, 1) || '0'}%`;
+/** Shown in a list of deviations, so a long list stays short. */
+const DEVIATIONS_SHOWN = 12;
+
+export const VariationsTable: React.FC<{
+  execution: ExecutionData;
+  /** The statement of the latest term: the chapters and their amounts as they stand now. */
+  statement: ExecutionStatement;
+  /** The latest term at contract level. */
+  level: ContractLevel;
+  chapters: readonly ChapterProgress[];
+  money: (value: number) => string;
+  onVariations: (orders: VariationOrder[]) => void;
+  /** Lays the contract down as it stands now. */
+  onLayBaseline: () => void;
+}> = ({ execution, statement, level, chapters, money, onVariations, onLayBaseline }) => {
+  const { t } = useTranslation();
+  const { t: tr } = useTranslation('report');
+  const orders = execution.variations ?? [];
+  const baseline = execution.baseline;
+  const deviations = contractDeviations(execution, statement);
+
+  const tableRef = useRef<HTMLTableElement>(null);
+  /** Set by the button that adds an order: its description gets the focus. */
+  const focusNew = useRef(false);
+  useEffect(() => {
+    if (!focusNew.current) return;
+    focusNew.current = false;
+    const fields = tableRef.current?.querySelectorAll<HTMLInputElement>('.exec-variation-description');
+    fields?.[fields.length - 1]?.focus();
+  }, [orders.length]);
+
+  const change = (id: string, patch: Partial<VariationOrder>) => onVariations(orders.map(order => (order.id === id ? { ...order, ...patch } : order)));
+  /** A chapter, or none: then the order is a bare amount. */
+  const link = (id: string, chapterId: string) => onVariations(orders.map(order => {
+    if (order.id !== id) return order;
+    const { chapterId: _chapter, amount: _amount, ...rest } = order;
+    return chapterId ? { ...rest, chapterId } : rest;
+  }));
+  const agree = (id: string, date: string) => onVariations(orders.map(order => {
+    if (order.id !== id) return order;
+    const { approvedOn: _before, ...rest } = order;
+    return date ? { ...rest, approvedOn: date } : rest;
+  }));
+  const add = () => {
+    focusNew.current = true;
+    onVariations([...orders, { id: crypto.randomUUID(), number: nextVariationNumber(orders, t('execution.variationPrefix')), description: '' }]);
+  };
+
+  const dateFormat = new Intl.DateTimeFormat(getNumberLocale(), { day: 'numeric', month: 'short', year: 'numeric' });
+  const baselineDay = parseLocalIsoDate(baseline?.date);
+  const relayable = canRelayBaseline(execution);
+  const used = new Set(orders.map(order => order.chapterId).filter(Boolean));
+
+  return (
+    <div className="exec-table-wrap">
+      <table ref={tableRef} className="oa-table exec-table exec-milestones exec-variations">
+        <thead>
+          <tr>
+            <th scope="col">{t('execution.variationNumber')}</th>
+            <th scope="col">{tr('columns.description')}</th>
+            <th scope="col">{t('execution.milestoneChapter')}</th>
+            <th scope="col" className="oa-number">{tr('columns.amount')}</th>
+            <th scope="col">{t('execution.variationApprovedOn')}</th>
+            <th scope="col" className="oa-number">{t('execution.filterDone')}</th>
+            <td />
+          </tr>
+        </thead>
+        <tbody>
+          {orders.map((order, index) => {
+            const name = [order.number, order.description.trim()].filter(Boolean).join(' ') || `${t('execution.variations')} ${index + 1}`;
+            const chapter = chapters.find(candidate => candidate.id === order.chapterId);
+            return (
+              <tr key={order.id} className={order.approvedOn ? undefined : 'exec-variation-open'}>
+                <td className="exec-input exec-input--text exec-variation-number">
+                  <Field className="exec-quantity exec-milestone-name" value={order.number} label={`${t('execution.variationNumber')}: ${name}`}
+                    onCommit={(text) => { change(order.id, { number: text.trim() }); return true; }} />
+                </td>
+                <td className="exec-input exec-input--text">
+                  <Field className="exec-quantity exec-milestone-name exec-variation-description" value={order.description} label={`${tr('columns.description')}: ${name}`}
+                    placeholder={tr('columns.description')} onCommit={(text) => { change(order.id, { description: text.trim() }); return true; }} />
+                </td>
+                <td className="exec-milestone-chapter">
+                  <select className="oa-field oa-field--compact exec-filter" aria-label={`${t('execution.milestoneChapter')}: ${name}`} value={chapter?.id ?? ''}
+                    onChange={(e) => link(order.id, e.target.value)}>
+                    <option value="">{t('execution.variationNoChapter')}</option>
+                    {chapters.map(candidate => (
+                      <option key={candidate.id} value={candidate.id} disabled={candidate.id !== order.chapterId && used.has(candidate.id)}>
+                        {[candidate.code, candidate.description].filter(Boolean).join(' ')}
+                      </option>
+                    ))}
+                  </select>
+                </td>
+                {order.chapterId ? <td className="oa-number">{money(orderAmount(order, statement.rows, level.factor))}</td> : (
+                  <td className="exec-input">
+                    <Field value={order.amount === undefined ? '' : formatNumberForEdit(order.amount)} label={`${tr('columns.amount')}: ${name}`} placeholder="0"
+                      onCommit={(text) => {
+                        if (!text.trim()) { change(order.id, { amount: undefined }); return true; }
+                        const amount = parseLocaleNumber(text);
+                        if (amount === null) return false;
+                        change(order.id, { amount });
+                        return true;
+                      }} />
+                  </td>
+                )}
+                <td className="exec-milestone-term">
+                  <DateCell value={order.approvedOn} label={`${t('execution.variationApprovedOn')}: ${name}`} onCommit={(date) => agree(order.id, date)} />
+                </td>
+                <td className="oa-number">{chapter && shareText(chapter.share)}</td>
+                <td className="exec-milestone-remove">
+                  <button type="button" className="oa-button oa-button--quiet oa-button--compact" aria-label={`${t('execution.variationRemove')}: ${name}`}
+                    title={t('execution.variationRemove')} onClick={() => onVariations(orders.filter(other => other.id !== order.id))}>×</button>
+                </td>
+              </tr>
+            );
+          })}
+          <tr className="exec-milestone-add">
+            <td colSpan={7}>
+              <button type="button" className="oa-button oa-button--quiet oa-button--compact" onClick={add}>{t('execution.variationAdd')}</button>
+            </td>
+          </tr>
+        </tbody>
+        {orders.length > 0 && (
+          <tfoot>
+            <tr className="exec-total">
+              <td colSpan={3}>{t('execution.variationsTotal')}</td>
+              <td className="oa-number">{money(level.variations)}</td>
+              <td colSpan={3} />
+            </tr>
+            <tr className="exec-total exec-total--contract">
+              <td colSpan={3}>{t('execution.contractSumAfter')}</td>
+              <td className="oa-number">{money(level.sumAfter)}</td>
+              <td colSpan={3} />
+            </tr>
+          </tfoot>
+        )}
+      </table>
+      <div className="exec-milestones-foot exec-variations-foot">
+        {orders.length === 0 && <p>{t('execution.variationsIntro')}</p>}
+        <p role="status">
+          {baseline && baselineDay
+            ? t('execution.baselineSet', { date: dateFormat.format(baselineDay), amount: money(baseline.contractSum) })
+            : t('execution.baselineNone')}
+        </p>
+        {relayable && (
+          <button type="button" className="oa-button oa-button--quiet oa-button--compact" onClick={onLayBaseline}>
+            {t(baseline ? 'execution.baselineRelay' : 'execution.baselineLay')}
+          </button>
+        )}
+      </div>
+      {deviations.length > 0 && (
+        <details className="exec-deviations">
+          <summary>{t('execution.deviations', { count: deviations.length })}</summary>
+          <ul>
+            {deviations.slice(0, DEVIATIONS_SHOWN).map(deviation => (
+              <li key={deviation.id}>
+                {[deviation.code, deviation.description].filter(Boolean).join(' ')}
+                {' · '}
+                {deviation.before === null
+                  ? t('execution.deviationNew')
+                  : deviation.before === deviation.after
+                    ? t('execution.deviationPrice')
+                    : `${formatNumberForEdit(deviation.before)} → ${formatNumberForEdit(deviation.after)} ${deviation.unit}`.trim()}
+              </li>
+            ))}
+            {deviations.length > DEVIATIONS_SHOWN && <li>{t('execution.deviationsMore', { count: deviations.length - DEVIATIONS_SHOWN })}</li>}
+          </ul>
+        </details>
+      )}
+    </div>
+  );
+};

@@ -92,7 +92,9 @@
     "noMilestone": "En aquesta certificació no s'ha assolit cap fita.",
     "contractNumber": "Contracte {{number}}",
     "signContractor": "Contractista",
-    "signClient": "Client"
+    "signClient": "Client",
+    "variations": "Addicionals i deductius, aprovats",
+    "contractSumAfter": "Pressupost de contracta després de les modificacions"
   },
   "measurements": {
     "count": "Uts.",

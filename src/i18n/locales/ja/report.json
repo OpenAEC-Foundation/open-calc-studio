@@ -92,7 +92,9 @@
     "noMilestone": "今回の出来高で達成したマイルストーンはありません。",
     "contractNumber": "契約 {{number}}",
     "signContractor": "施工業者",
-    "signClient": "発注者"
+    "signClient": "発注者",
+    "variations": "追加・減額工事（合意済み）",
+    "contractSumAfter": "変更後の請負金額"
   },
   "measurements": {
     "count": "個数",

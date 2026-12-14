@@ -92,7 +92,9 @@
     "noMilestone": "Tässä maksuerässä ei saavutettu välitavoitetta.",
     "contractNumber": "Sopimus {{number}}",
     "signContractor": "Urakoitsija",
-    "signClient": "Tilaaja"
+    "signClient": "Tilaaja",
+    "variations": "Lisä- ja muutostyöt, sovitut",
+    "contractSumAfter": "Urakkasumma muutosten jälkeen"
   },
   "measurements": {
     "count": "Kpl",

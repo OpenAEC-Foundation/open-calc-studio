@@ -92,7 +92,9 @@
     "noMilestone": "Ingen milstolpe uppnåddes i denna delbetalning.",
     "contractNumber": "Kontrakt {{number}}",
     "signContractor": "Entreprenör",
-    "signClient": "Beställare"
+    "signClient": "Beställare",
+    "variations": "ÄTA, överenskommet",
+    "contractSumAfter": "Entreprenadsumma efter ändringar"
   },
   "measurements": {
     "count": "Antal",

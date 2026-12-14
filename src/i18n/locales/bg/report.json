@@ -92,7 +92,9 @@
     "noMilestone": "При това плащане не е достигнато ключово събитие.",
     "contractNumber": "Договор {{number}}",
     "signContractor": "Изпълнител",
-    "signClient": "Възложител"
+    "signClient": "Възложител",
+    "variations": "Допълнителни и отпаднали работи, съгласувани",
+    "contractSumAfter": "Договорна цена след промените"
   },
   "measurements": {
     "count": "Бр.",

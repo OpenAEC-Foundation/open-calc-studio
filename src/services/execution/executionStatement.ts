@@ -12,6 +12,7 @@
 import type { CostItem, ExecutionData, ExecutionLock, ExecutionLockRow, ExecutionTerm, MeasurementLine, PaymentMilestone, PaymentTerms } from '@/types/costModel';
 import { measurementSum } from '@/services/measurement/measurementLines';
 import { localIsoDate, parseLocalIsoDate } from '@/utils/localDate';
+import { contractLevel, makeBaseline, readBaseline, readLockContract, readVariations, type ContractLevel } from './variations';
 
 const NONE: ExecutionData = { terms: [] };
 
@@ -119,6 +120,7 @@ function readLock(raw: unknown): ExecutionLock | undefined {
   if (typeof r.vatPercent === 'number' && Number.isFinite(r.vatPercent) && r.vatPercent > 0) lock.vatPercent = r.vatPercent;
   const milestones = readMilestones(r.milestones);
   if (milestones.length > 0) lock.milestones = milestones;
+  Object.assign(lock, readLockContract(r));
   return lock;
 }
 
@@ -156,15 +158,19 @@ function readTerm(raw: unknown, seen: Set<string>): ExecutionTerm | null {
 
 /** The stored terms; missing or broken data reads as "no terms". */
 export function readExecution(raw: unknown): ExecutionData {
-  const stored = raw as { terms?: unknown; milestones?: unknown; settleBy?: unknown } | null | undefined;
+  const stored = raw as { terms?: unknown; milestones?: unknown; settleBy?: unknown; baseline?: unknown; variations?: unknown } | null | undefined;
   const milestones = readMilestones(stored?.milestones);
   const terms = Array.isArray(stored?.terms) ? stored.terms : null;
-  if (!terms && milestones.length === 0) return NONE;
+  const baseline = readBaseline(stored?.baseline);
+  const variations = readVariations(stored?.variations);
+  if (!terms && milestones.length === 0 && !baseline && variations.length === 0) return NONE;
   const seen = new Set<string>();
   return {
     terms: (terms ?? []).map(term => readTerm(term, seen)).filter((term): term is ExecutionTerm => term !== null),
     ...(milestones.length > 0 ? { milestones } : {}),
     ...(milestones.length > 0 && stored?.settleBy === 'milestones' ? { settleBy: 'milestones' as const } : {}),
+    ...(baseline ? { baseline } : {}),
+    ...(variations.length > 0 ? { variations } : {}),
   };
 }
 
@@ -425,9 +431,12 @@ export function buildExecutionStatement(items: readonly CostItem[], data: Execut
 export function lockTerm(data: ExecutionData, termId: string, items: readonly CostItem[], terms: PaymentTerms, date: string): ExecutionData {
   const index = data.terms.findIndex(term => term.id === termId);
   if (index < 0 || !isIsoDate(date)) return data;
+  // The first lock lays the contract down as it stands, if nobody did before.
+  const withContract: ExecutionData = data.baseline ? data : { ...data, baseline: makeBaseline(data, buildExecutionStatement(items, data, termId), terms.contractSum, date) };
   const byId = new Map(items.map(item => [item.id, item]));
   const copy = (term: ExecutionTerm): ExecutionLock => {
-    const statement = buildExecutionStatement(items, data, term.id);
+    const statement = buildExecutionStatement(items, withContract, term.id);
+    const level = contractLevel(withContract, term.id, statement, terms.contractSum);
     const chapters = new Set(statement.rows.filter(row => row.kind === 'chapter').map(row => row.id));
     const under = (id: string): string | undefined => {
       const seen = new Set<string>();
@@ -445,14 +454,16 @@ export function lockTerm(data: ExecutionData, termId: string, items: readonly Co
       return stored;
     });
     const lock: ExecutionLock = {
-      date, contractSum: terms.contractSum, retentionPercent: terms.retentionPercent, advancePayment: terms.advancePayment, vatShare: terms.vatShare,
-      rows, missing: statement.missing,
+      date, contractSum: level.contractSum, retentionPercent: terms.retentionPercent, advancePayment: terms.advancePayment, vatShare: terms.vatShare,
+      rows, missing: statement.missing, factor: level.factor, variations: level.variations,
     };
+    if (level.excluded.length > 0) lock.excluded = level.excluded;
+    if (level.approved.length > 0) lock.approved = level.approved;
     if (terms.vatPercent !== undefined) lock.vatPercent = terms.vatPercent;
     if (data.settleBy === 'milestones' && data.milestones?.length) lock.milestones = data.milestones.map(milestone => ({ ...milestone }));
     return lock;
   };
-  return { ...data, terms: data.terms.map((term, at) => (at > index || term.locked ? term : { ...term, locked: copy(term) })) };
+  return { ...withContract, terms: withContract.terms.map((term, at) => (at > index || term.locked ? term : { ...term, locked: copy(term) })) };
 }
 
 /** Terms before this one that are still open: locking this term locks them too. */
@@ -770,6 +781,8 @@ export interface TermsOverview {
    * value of the work today.
    */
   termValues: number[];
+  /** The latest term at contract level: the sum after changes and the value of the work today. */
+  level: ContractLevel;
 }
 
 /**
@@ -788,9 +801,11 @@ export function buildTermsOverview(items: readonly CostItem[], data: ExecutionDa
       if (amounts) amounts[index] = row.termAmount;
     }
   });
-  const values = statements.map((statement, index) => valueOfWork(statement.totals, termContractSum(data, data.terms[index].id, contractSum)));
+  const levels = statements.map((statement, index) => contractLevel(data, data.terms[index].id, statement, contractSum));
+  const values = levels.map(level => level.toDate);
   return {
     rows: latest.rows, totals: latest.totals, termAmounts,
+    level: levels[levels.length - 1] ?? contractLevel(data, null, latest, contractSum),
     termTotals: statements.map(statement => statement.totals.termAmount),
     termValues: values.map((value, index) => value - (index > 0 ? values[index - 1] : 0)),
   };

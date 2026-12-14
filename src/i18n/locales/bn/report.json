@@ -92,7 +92,9 @@
     "noMilestone": "এই কিস্তিতে কোনো মাইলফলক অর্জিত হয়নি।",
     "contractNumber": "চুক্তি {{number}}",
     "signContractor": "ঠিকাদার",
-    "signClient": "ক্লায়েন্ট"
+    "signClient": "ক্লায়েন্ট",
+    "variations": "বাড়তি ও বাদ দেওয়া কাজ, সম্মত",
+    "contractSumAfter": "পরিবর্তনের পরে চুক্তিমূল্য"
   },
   "measurements": {
     "count": "সংখ্যা",

@@ -92,7 +92,9 @@
     "noMilestone": "در این صورت‌وضعیت هیچ رویداد کلیدی محقق نشده است.",
     "contractNumber": "قرارداد {{number}}",
     "signContractor": "پیمانکار",
-    "signClient": "کارفرما"
+    "signClient": "کارفرما",
+    "variations": "کارهای اضافه و کسر کار، توافق‌شده",
+    "contractSumAfter": "مبلغ پیمان پس از تغییرات"
   },
   "measurements": {
     "count": "تعداد",

@@ -92,7 +92,9 @@
     "noMilestone": "Ebben a részszámlában nem értek el mérföldkövet.",
     "contractNumber": "Szerződés {{number}}",
     "signContractor": "Vállalkozó",
-    "signClient": "Megrendelő"
+    "signClient": "Megrendelő",
+    "variations": "Pót- és elmaradó munka, elfogadva",
+    "contractSumAfter": "Vállalási ár a módosítások után"
   },
   "measurements": {
     "count": "Db",

@@ -92,7 +92,9 @@
     "noMilestone": "Tidak ada tonggak yang tercapai pada termin ini.",
     "contractNumber": "Kontrak {{number}}",
     "signContractor": "Kontraktor",
-    "signClient": "Pemberi tugas"
+    "signClient": "Pemberi tugas",
+    "variations": "Pekerjaan tambah kurang, disetujui",
+    "contractSumAfter": "Nilai kontrak setelah perubahan"
   },
   "measurements": {
     "count": "Jml",

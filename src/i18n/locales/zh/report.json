@@ -92,7 +92,9 @@
     "noMilestone": "本期未达成里程碑。",
     "contractNumber": "合同 {{number}}",
     "signContractor": "承包商",
-    "signClient": "业主"
+    "signClient": "业主",
+    "variations": "增减工程，已确认",
+    "contractSumAfter": "变更后合同总价"
   },
   "measurements": {
     "count": "数量",

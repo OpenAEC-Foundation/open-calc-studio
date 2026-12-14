@@ -92,7 +92,9 @@
     "noMilestone": "V této fakturaci nebyl dosažen žádný milník.",
     "contractNumber": "Smlouva {{number}}",
     "signContractor": "Zhotovitel",
-    "signClient": "Objednatel"
+    "signClient": "Objednatel",
+    "variations": "Vícepráce a méněpráce, odsouhlasené",
+    "contractSumAfter": "Cena díla po změnách"
   },
   "measurements": {
     "count": "Poč.",

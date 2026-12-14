@@ -92,7 +92,9 @@
     "noMilestone": "इस किस्त में कोई माइलस्टोन प्राप्त नहीं हुआ।",
     "contractNumber": "अनुबंध {{number}}",
     "signContractor": "ठेकेदार",
-    "signClient": "ग्राहक"
+    "signClient": "ग्राहक",
+    "variations": "अतिरिक्त और घटाए गए कार्य, सहमत",
+    "contractSumAfter": "परिवर्तनों के बाद ठेका राशि"
   },
   "measurements": {
     "count": "संख्या",

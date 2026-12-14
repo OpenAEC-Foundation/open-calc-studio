@@ -92,7 +92,9 @@
     "noMilestone": "ບໍ່ມີຫຼັກໝາຍທີ່ບັນລຸໃນງວດນີ້.",
     "contractNumber": "ສັນຍາ {{number}}",
     "signContractor": "ຜູ້ຮັບເໝົາ",
-    "signClient": "ລູກຄ້າ"
+    "signClient": "ລູກຄ້າ",
+    "variations": "ວຽກເພີ່ມ ແລະ ວຽກຫຼຸດ, ຕົກລົງແລ້ວ",
+    "contractSumAfter": "ມູນຄ່າສັນຍາຫຼັງການປ່ຽນແປງ"
   },
   "measurements": {
     "count": "ຈຳນວນ",

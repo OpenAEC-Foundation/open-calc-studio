@@ -92,7 +92,9 @@
     "noMilestone": "In questo stato di avanzamento non è stata raggiunta alcuna milestone.",
     "contractNumber": "Contratto {{number}}",
     "signContractor": "Impresa appaltatrice",
-    "signClient": "Committente"
+    "signClient": "Committente",
+    "variations": "Varianti, concordate",
+    "contractSumAfter": "Importo contrattuale dopo le varianti"
   },
   "measurements": {
     "count": "N.",

@@ -92,7 +92,9 @@
     "noMilestone": "No milestone was reached in this term.",
     "contractNumber": "Contract {{number}}",
     "signContractor": "Contractor",
-    "signClient": "Client"
+    "signClient": "Client",
+    "variations": "Variations, agreed",
+    "contractSumAfter": "Contract sum after variations"
   },
   "measurements": {
     "count": "Count",

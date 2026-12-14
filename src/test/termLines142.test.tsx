@@ -140,7 +140,7 @@ describe('measurement lines of a post in a term (issue #142)', () => {
     expect(lines().querySelector('button')).toBeNull();
     expect(cells(lines().rows[2])[1]).toBe('15,00 m²');
     // Another term starts with every post folded.
-    await act(async () => node.querySelectorAll<HTMLButtonElement>('[role="tab"]:not([data-tab="milestones"])')[1].click());
+    await act(async () => node.querySelectorAll<HTMLButtonElement>('[role="tab"]:not([data-tab])')[1].click());
     expect(node.querySelector('.exec-lines')).toBeNull();
     expect(toggles()[0].classList.contains('has-lines')).toBe(false);
   });

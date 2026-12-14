@@ -92,7 +92,9 @@
     "noMilestone": "Bu hakedişte hiçbir kilometre taşına ulaşılmadı.",
     "contractNumber": "Sözleşme {{number}}",
     "signContractor": "Yüklenici",
-    "signClient": "İşveren"
+    "signClient": "İşveren",
+    "variations": "Ek ve eksilen işler, anlaşılan",
+    "contractSumAfter": "Değişikliklerden sonra sözleşme bedeli"
   },
   "measurements": {
     "count": "Adet",

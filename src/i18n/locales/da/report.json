@@ -92,7 +92,9 @@
     "noMilestone": "Der er ikke nået nogen milepæl i denne rate.",
     "contractNumber": "Kontrakt {{number}}",
     "signContractor": "Entreprenør",
-    "signClient": "Bygherre"
+    "signClient": "Bygherre",
+    "variations": "Tillæg og fradrag, aftalt",
+    "contractSumAfter": "Entreprisesum efter ændringer"
   },
   "measurements": {
     "count": "Antal",

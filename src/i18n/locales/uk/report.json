@@ -92,7 +92,9 @@
     "noMilestone": "У цьому акті не досягнуто жодної віхи.",
     "contractNumber": "Договір {{number}}",
     "signContractor": "Підрядник",
-    "signClient": "Замовник"
+    "signClient": "Замовник",
+    "variations": "Додаткові та виключені роботи, узгоджено",
+    "contractSumAfter": "Договірна ціна після змін"
   },
   "measurements": {
     "count": "К-сть",

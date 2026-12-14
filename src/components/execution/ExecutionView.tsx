@@ -8,17 +8,19 @@ import { estimateTotals } from '@/services/grid/estimateTotals';
 import { effectiveContractSum } from '@/services/contract/contractInfo';
 import { paymentTermsOf } from '@/services/execution/paymentTerms';
 import {
-  addTerm, buildExecutionStatement, buildTermsOverview, canUnlock, chapterProgress, contractFactor, filterCounts, isFrozen, lockTerm, nextPeriod, openBefore, parsePercent, periodOverlapsEarlier,
-  periodReversed, postsUnder, previousShareOf, progressOf, reachMilestone, readExecution, removeTerm, setMilestones, setSettleBy, setTermLines, setTermQuantities, shareEntries, termContractSum, termMilestones, termNumbers, unlockTerm,
+  addTerm, buildExecutionStatement, buildTermsOverview, canUnlock, chapterProgress, filterCounts, isFrozen, lockTerm, nextPeriod, openBefore, parsePercent, periodOverlapsEarlier,
+  periodReversed, postsUnder, previousShareOf, progressOf, reachMilestone, readExecution, removeTerm, setMilestones, setSettleBy, setTermLines, setTermQuantities, shareEntries, termMilestones, termNumbers, unlockTerm,
   updateTerm, visibleRows,
   type ChapterProgress, type ExecutionAmounts, type ExecutionChapterRow, type ExecutionPostRow, type ExecutionStatement, type PostFilter, type TermsOverview,
 } from '@/services/execution/executionStatement';
+import { contractLevel, layBaseline, setVariations, type ContractLevel } from '@/services/execution/variations';
 import { localIsoDate, parseLocalIsoDate } from '@/utils/localDate';
 import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
 import type { ExecutionData, ExecutionTerm, MeasurementLine } from '@/types/costModel';
 import { uiText } from '@/i18n/uiText';
 import { historyKey, isSaveKey, moveInColumn, stepHistory } from './entryKeys';
 import { MilestonesTable } from './MilestonesTable';
+import { VariationsTable } from './VariationsTable';
 import { TermLinesRow } from './TermLinesRow';
 import './execution.css';
 
@@ -305,7 +307,6 @@ const TermsTable: React.FC<{
   terms: readonly ExecutionTerm[];
   numbers: readonly number[];
   collapsed: ReadonlySet<string>;
-  contractSum: number;
   money: Money;
   moneyKeepZero: Money;
   termTitle: (term: ExecutionTerm, number: number) => string;
@@ -313,11 +314,11 @@ const TermsTable: React.FC<{
   collapseAll: React.ReactNode;
   onToggle: (id: string) => void;
   onPick: (termId: string) => void;
-}> = ({ overview, terms, numbers, collapsed, contractSum, money, moneyKeepZero, termTitle, collapseAll, onToggle, onPick }) => {
+}> = ({ overview, terms, numbers, collapsed, money, moneyKeepZero, termTitle, collapseAll, onToggle, onPick }) => {
   const { t } = useTranslation();
   const { t: tr } = useTranslation('report');
   const rows = useMemo(() => visibleRows(overview.rows, 'all', collapsed), [overview.rows, collapsed]);
-  const factor = contractFactor(overview.totals, contractSum);
+  const { level } = overview;
   const overrun = t('execution.overrun');
   const amounts = (id: string) => terms.map((term, index) => <td key={term.id} className="oa-number">{money(overview.termAmounts.get(id)?.[index] ?? 0)}</td>);
   const tail = (row: ExecutionAmounts) => (
@@ -368,18 +369,21 @@ const TermsTable: React.FC<{
           {/* The same line at the level the client pays at. */}
           <tr className="exec-total exec-total--contract">
             <td />
-            <td>{t('contractSumExclVat')}</td>
-            <td className="oa-number">{moneyKeepZero(contractSum)}</td>
+            <td>{t(level.variations ? 'execution.contractSumAfter' : 'contractSumExclVat')}</td>
+            <td className="oa-number">{moneyKeepZero(level.sumAfter)}</td>
             {terms.map((term, index) => <td key={term.id} className="oa-number">{moneyKeepZero(overview.termValues[index])}</td>)}
-            <td className="oa-number">{moneyKeepZero(overview.totals.toDateAmount * factor)}</td>
-            <td className="oa-number">{percentText(progressOf(overview.totals))}</td>
-            <td className="oa-number">{moneyKeepZero(contractSum - overview.totals.toDateAmount * factor)}</td>
+            <td className="oa-number">{moneyKeepZero(level.toDate)}</td>
+            <td className="oa-number">{percentText(levelShare(level))}</td>
+            <td className="oa-number">{moneyKeepZero(level.sumAfter - level.toDate)}</td>
           </tr>
         </tfoot>
       </table>
     </div>
   );
 };
+
+/** Share of the sum after changes that is done; null without a sum. */
+const levelShare = (level: ContractLevel, value = level.toDate): number | null => (level.sumAfter !== 0 ? value / level.sumAfter : null);
 
 const FILTERS: readonly PostFilter[] = ['all', 'notStarted', 'busy', 'done', 'over', 'thisTerm'];
 const FILTER_KEYS: Record<PostFilter, string> = {
@@ -413,8 +417,8 @@ export const ExecutionView: React.FC = () => {
   // The first term has nothing before it, so its table leaves that column out.
   const showPrevious = !!term && execution.terms.indexOf(term) > 0;
 
-  /** One term to fill in, all terms next to each other to read, or the milestone payment schedule. */
-  const [mode, setMode] = useState<'entry' | 'terms' | 'milestones'>('entry');
+  /** One term to fill in, all terms next to each other to read, the variation orders, or the milestone payment schedule. */
+  const [mode, setMode] = useState<'entry' | 'terms' | 'variations' | 'milestones'>('entry');
   // Name and period of a term are set once; they sit in a small panel under the tab of the term.
   const [editing, setEditing] = useState(false);
   const viewRef = useRef<HTMLDivElement>(null);
@@ -467,9 +471,16 @@ export const ExecutionView: React.FC = () => {
   const todaySum = effectiveContractSum(schedule.contract, estimateTotals(items).excl);
   const overview = useMemo(() => (mode === 'terms' ? buildTermsOverview(items, execution, todaySum) : null), [mode, items, execution, todaySum]);
   // The chapters a milestone can belong to, with how far each one is.
-  const chapters = useMemo(() => (mode === 'milestones' ? chapterProgress(items, execution) : NO_CHAPTERS), [mode, items, execution]);
-  // A locked term counts with the sum of the day it was locked; all terms together with that of the latest term.
-  const contractSum = termContractSum(execution, mode === 'terms' ? latest?.id ?? null : termId, todaySum);
+  const chapters = useMemo(() => (mode === 'milestones' || mode === 'variations' ? chapterProgress(items, execution) : NO_CHAPTERS), [mode, items, execution]);
+  // A locked term counts with what it kept; an open one with the contract laid down, or the sum of today.
+  const level = useMemo(() => contractLevel(execution, termId, statement, todaySum), [execution, termId, statement, todaySum]);
+  // The variation orders stand as they are now: after the latest term.
+  const latestId = latest?.id ?? null;
+  const now = useMemo(() => {
+    if (mode !== 'variations') return null;
+    const latestStatement = latestId === termId ? statement : buildExecutionStatement(items, execution, latestId);
+    return { statement: latestStatement, level: contractLevel(execution, latestId, latestStatement, todaySum) };
+  }, [mode, items, execution, latestId, termId, statement, todaySum]);
   const locked = term?.locked;
   // Locked, or below a locked term: to read.
   const frozen = isFrozen(execution, termId);
@@ -625,10 +636,9 @@ export const ExecutionView: React.FC = () => {
   const unlockable = canUnlock(execution, term.id);
   const lockedDay = parseLocalIsoDate(locked?.date);
   const lockedDate = lockedDay ? dateFormat.format(lockedDay) : '';
-  const factor = contractFactor(statement.totals, contractSum);
-  // More done than budgeted bills more than the contract sum; with milestones the certificate counts those instead.
-  const overContract = statement.totals.budgetAmount > 0 && statement.totals.toDateAmount - statement.totals.budgetAmount > 0.005 && !termMilestones(execution, termId);
-  const contractHelp = t('execution.valueOfWorkHelp', { amount: moneyKeepZero(contractSum) });
+  // More done than agreed bills more than the sum after changes; with milestones the certificate counts those instead.
+  const overContract = level.sumAfter > 0 && level.toDate - level.sumAfter > 0.005 && !termMilestones(execution, termId);
+  const contractHelp = t('execution.valueOfWorkHelp', { amount: moneyKeepZero(level.contractSum) });
   const shareLabel = t('execution.shareBelow');
   const totalLabel = `${tr('columns.total')} · ${t('workspace.proposal.direct')}`;
   const detailsLabel = t('execution.termDetails');
@@ -686,7 +696,10 @@ export const ExecutionView: React.FC = () => {
               </button>
             );
           })}
-          {/* The schedule of payment is no term: it comes after them, behind the button for a new one. */}
+          {/* Variation orders and the schedule of payment are no terms: they come after them, behind the button for a new one. */}
+          <button type="button" role="tab" className="exec-tab exec-tab--after" data-tab="variations" aria-selected={mode === 'variations'} tabIndex={mode === 'variations' ? 0 : -1} onClick={() => { setMode('variations'); setEditing(false); }}>
+            <span className="exec-tab-name">{t('execution.variations')}</span>
+          </button>
           <button type="button" role="tab" className="exec-tab exec-tab--after" data-tab="milestones" aria-selected={mode === 'milestones'} tabIndex={mode === 'milestones' ? 0 : -1} onClick={() => { setMode('milestones'); setEditing(false); }}>
             <span className="exec-tab-name">{t('execution.milestones')}</span>
           </button>
@@ -741,17 +754,25 @@ export const ExecutionView: React.FC = () => {
           {reversed && <p>{t('execution.periodReversed')}</p>}
           {overlaps && <p>{t('execution.periodOverlap')}</p>}
           {statement.missing > 0 && <p>{t('execution.missingPosts', { number: statement.missing })}</p>}
-          {overContract && <p>{t('execution.overContract', { percent: percentText(progressOf(statement.totals)) })}</p>}
+          {overContract && <p>{t('execution.overContract', { percent: percentText(levelShare(level)) })}</p>}
         </div>
       )}
 
-      {mode === 'milestones' ? (
+      {mode === 'variations' && now ? (
+        <VariationsTable execution={execution} statement={now.statement} level={now.level} chapters={chapters} money={moneyKeepZero}
+          onVariations={(orders) => commitExecution(setVariations(storedExecution(), orders))}
+          onLayBaseline={() => {
+            const data = storedExecution();
+            const latestNow = data.terms[data.terms.length - 1]?.id ?? null;
+            commitExecution(layBaseline(data, buildExecutionStatement(items, data, latestNow), paymentTermsOf(schedule.contract, items).contractSum, localIsoDate()));
+          }} />
+      ) : mode === 'milestones' ? (
         <MilestonesTable execution={execution} numbers={numbers} chapters={chapters} contractSum={todaySum} money={moneyKeepZero} termTitle={termLabel}
           onMilestones={(milestones) => commitExecution(setMilestones(storedExecution(), milestones))}
           onReach={(milestoneId, reachedIn) => commitExecution(reachMilestone(storedExecution(), milestoneId, reachedIn))}
           onSettleBy={(by) => commitExecution(setSettleBy(storedExecution(), by))} />
       ) : !posts ? <p className="oa-empty exec-empty">{t('execution.noPosts')}</p> : mode === 'terms' && overview ? (
-        <TermsTable overview={overview} terms={execution.terms} numbers={numbers} collapsed={collapsed} contractSum={contractSum}
+        <TermsTable overview={overview} terms={execution.terms} numbers={numbers} collapsed={collapsed}
           money={money} moneyKeepZero={moneyKeepZero} termTitle={termLabel} collapseAll={collapseButton} onToggle={onToggle} onPick={pick} />
       ) : (
         <div className="exec-table-wrap">
@@ -819,15 +840,15 @@ export const ExecutionView: React.FC = () => {
               {/* The same line at the level the client pays at: the contract sum holds the markups. */}
               <tr className="exec-total exec-total--contract">
                 <td />
-                <td colSpan={4} title={contractHelp}>{t('contractSumExclVat')}</td>
-                <td className="oa-number">{moneyKeepZero(contractSum)}</td>
-                {showPrevious && <td className="oa-number">{percentText(previousShareOf(statement.totals))}</td>}
-                <td className="oa-number">{percentText(progressOf(statement.totals)) || '0%'}</td>
+                <td colSpan={4} title={contractHelp}>{t(level.variations ? 'execution.contractSumAfter' : 'contractSumExclVat')}</td>
+                <td className="oa-number">{moneyKeepZero(level.sumAfter)}</td>
+                {showPrevious && <td className="oa-number">{percentText(levelShare(level, level.toDate - level.term))}</td>}
+                <td className="oa-number">{percentText(levelShare(level)) || '0%'}</td>
                 <td />
-                <td className="oa-number">{moneyKeepZero(statement.totals.toDateAmount * factor)}</td>
+                <td className="oa-number">{moneyKeepZero(level.toDate)}</td>
                 <td />
-                <td className="oa-number">{moneyKeepZero(statement.totals.termAmount * factor)}</td>
-                <td className="oa-number">{moneyKeepZero(contractSum - statement.totals.toDateAmount * factor)}</td>
+                <td className="oa-number">{moneyKeepZero(level.term)}</td>
+                <td className="oa-number">{moneyKeepZero(level.sumAfter - level.toDate)}</td>
               </tr>
             </tfoot>
           </table>

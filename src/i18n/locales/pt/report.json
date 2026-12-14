@@ -92,7 +92,9 @@
     "noMilestone": "Não foi atingido nenhum marco neste auto.",
     "contractNumber": "Contrato {{number}}",
     "signContractor": "Empreiteiro",
-    "signClient": "Dono de obra"
+    "signClient": "Dono de obra",
+    "variations": "Trabalhos a mais e a menos, acordados",
+    "contractSumAfter": "Valor da empreitada após alterações"
   },
   "measurements": {
     "count": "N.º",

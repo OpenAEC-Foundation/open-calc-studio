@@ -745,6 +745,47 @@ export interface ExecutionData {
    * so typing a schedule never switches the certificate over unseen.
    */
   settleBy?: 'milestones';
+  /**
+   * The contract as agreed (meer- en minderwerk): laid down by hand, or with
+   * the first term that is locked. From then on the contract sum and the way
+   * direct costs turn into contract level stay, so work added later never
+   * thins out the value of the rest.
+   */
+  baseline?: ContractBaseline;
+  /** Variation orders: work added to or taken off the contract after it was agreed. */
+  variations?: VariationOrder[];
+}
+
+/** The contract at the moment it was laid down. */
+export interface ContractBaseline {
+  /** ISO YYYY-MM-DD. */
+  date: string;
+  /** Contract sum excl. VAT agreed then. */
+  contractSum: number;
+  /** Direct costs of the contract work then: `contractSum / directTotal` turns direct costs into contract level. */
+  directTotal: number;
+  /** Budgeted quantity and direct costs per unit of each post then, to see what changed since. */
+  posts: Record<string, { quantity: number; price: number }>;
+}
+
+/** One variation order ("meerwerkopdracht"). */
+export interface VariationOrder {
+  id: string;
+  /** As on paper, e.g. "MW-01". */
+  number: string;
+  description: string;
+  /**
+   * The chapter of the estimate that holds the work. Its amount is the order
+   * amount, and its progress is booked in the terms like any other work.
+   */
+  chapterId?: string;
+  /**
+   * Amount excl. VAT at contract level, for an order without a chapter: e.g.
+   * work that is dropped (minderwerk). It changes the sum after changes only.
+   */
+  amount?: number;
+  /** The day the client agreed, ISO; unset = not agreed yet, and then it does not count. */
+  approvedOn?: string;
 }
 
 export interface ExecutionTerm {
@@ -807,6 +848,14 @@ export interface ExecutionLock extends PaymentTerms {
   rows: ExecutionLockRow[];
   /** Posts with a booked quantity that were no row at that moment (see `ExecutionStatement.missing`). */
   missing: number;
+  /** With a laid-down contract: what turned direct costs into contract level that day. */
+  factor?: number;
+  /** Variation orders agreed that day, at contract level, together. */
+  variations?: number;
+  /** Chapters of the orders not agreed that day: their work did not count. */
+  excluded?: string[];
+  /** Chapters of the orders agreed that day: their work counts next to a milestone schedule too. */
+  approved?: string[];
 }
 
 export interface ExecutionLockRow {
