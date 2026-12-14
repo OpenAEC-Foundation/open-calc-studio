@@ -517,14 +517,16 @@
     "milestoneReachedIn": "Alcanzado en",
     "milestoneNotYet": "aún no",
     "milestonesIntro": "Con un plan de pagos por hitos, el cliente paga una parte fija del importe del contrato cuando se alcanza un hito. Sin hitos, la certificación de obra sigue el estado de la obra.",
-    "milestonesBasis": "La certificación de obra se calcula con estos hitos.",
     "milestonesNotWhole": "Los hitos suman {{percent}} %, no 100 %.",
     "milestonesReached": "{{percent}} % alcanzado",
     "milestoneChapter": "Pertenece a",
     "milestoneNoChapter": "ninguno",
     "milestonePick": "Elegir {{term}}",
     "unlockConfirm": "¿Desbloquear la certificación {{number}}? Se descartan los precios y el importe de contrato guardados con esta certificación; vuelve a calcular con el presupuesto actual.",
-    "overContract": "La obra ejecutada hasta ahora es el {{percent}} del presupuesto, por lo que la certificación supera el importe del contrato."
+    "overContract": "La obra ejecutada hasta ahora es el {{percent}} del presupuesto, por lo que la certificación supera el importe del contrato.",
+    "settleBy": "La certificación se calcula con",
+    "settleByWork": "la obra medida",
+    "settleByMilestones": "estos hitos"
   },
   "reportLogo": {
     "title": "Logotipo del informe",

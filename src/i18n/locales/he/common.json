@@ -519,14 +519,16 @@
     "milestoneReachedIn": "הושגה בחשבון",
     "milestoneNotYet": "עדיין לא",
     "milestonesIntro": "בלוח תשלומים לפי אבני דרך הלקוח משלם חלק קבוע מסכום החוזה עם השגת אבן דרך. ללא אבני דרך, חשבון הביניים נקבע לפי התקדמות העבודה.",
-    "milestonesBasis": "חשבון הביניים מחושב לפי אבני דרך אלה.",
     "milestonesNotWhole": "אבני הדרך מסתכמות ב-{{percent}}%, ולא ב-100%.",
     "milestonesReached": "{{percent}}% הושגו",
     "milestoneChapter": "שייכת לפרק",
     "milestoneNoChapter": "ללא",
     "milestonePick": "בחירת {{term}}",
     "unlockConfirm": "לבטל את נעילת חשבון {{number}}? המחירים וסכום החוזה שנשמרו עם חשבון זה יימחקו, והוא יחושב שוב לפי האומדן הנוכחי.",
-    "overContract": "העבודה עד כה עומדת על {{percent}} מהאומדן, ולכן החשבון עולה על סכום החוזה."
+    "overContract": "העבודה עד כה עומדת על {{percent}} מהאומדן, ולכן החשבון עולה על סכום החוזה.",
+    "settleBy": "חשבון הביניים מחושב לפי",
+    "settleByWork": "העבודה שנמדדה",
+    "settleByMilestones": "אבני הדרך האלה"
   },
   "reportLogo": {
     "title": "לוגו הדוח",

@@ -519,14 +519,16 @@
     "milestoneReachedIn": "Osiągnięty w",
     "milestoneNotYet": "jeszcze nie",
     "milestonesIntro": "Przy harmonogramie płatności według kamieni milowych zamawiający płaci stałą część wynagrodzenia umownego po osiągnięciu kamienia milowego. Bez kamieni milowych świadectwo płatności odzwierciedla stan robót.",
-    "milestonesBasis": "Świadectwo płatności jest liczone według tych kamieni milowych.",
     "milestonesNotWhole": "Kamienie milowe sumują się do {{percent}}%, a nie do 100%.",
     "milestonesReached": "Osiągnięto {{percent}}%",
     "milestoneChapter": "Należy do",
     "milestoneNoChapter": "brak",
     "milestonePick": "Wybierz {{term}}",
     "unlockConfirm": "Odblokować etap {{number}}? Ceny i kwota umowy zapisane z tym etapem zostaną odrzucone; etap znów liczy się według bieżącego kosztorysu.",
-    "overContract": "Dotychczas wykonane prace to {{percent}} kosztorysu, więc etap przekracza kwotę umowy."
+    "overContract": "Dotychczas wykonane prace to {{percent}} kosztorysu, więc etap przekracza kwotę umowy.",
+    "settleBy": "Świadectwo liczy się według",
+    "settleByWork": "obmierzonych robót",
+    "settleByMilestones": "tych kamieni milowych"
   },
   "reportLogo": {
     "title": "Logo w raporcie",

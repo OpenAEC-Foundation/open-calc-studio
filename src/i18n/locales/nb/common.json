@@ -517,14 +517,16 @@
     "milestoneReachedIn": "Nådd i",
     "milestoneNotYet": "ikke ennå",
     "milestonesIntro": "Med en betalingsplan etter milepæler betaler byggherren en fast andel av kontraktssummen når en milepæl er nådd. Uten milepæler følger avdragsoppgjøret fremdriften i arbeidet.",
-    "milestonesBasis": "Avdragsoppgjøret regner med disse milepælene.",
     "milestonesNotWhole": "Milepælene utgjør til sammen {{percent}} %, ikke 100 %.",
     "milestonesReached": "{{percent}} % nådd",
     "milestoneChapter": "Hører til",
     "milestoneNoChapter": "ingen",
     "milestonePick": "Velg {{term}}",
     "unlockConfirm": "Låse opp avdrag {{number}}? Prisene og kontraktssummen som er lagret med dette avdraget, forkastes; det regnes igjen med dagens kalkyle.",
-    "overContract": "Arbeidet til nå står på {{percent}} av kalkylen, så avdraget kommer over kontraktssummen."
+    "overContract": "Arbeidet til nå står på {{percent}} av kalkylen, så avdraget kommer over kontraktssummen.",
+    "settleBy": "Avdragsoppgjøret regner med",
+    "settleByWork": "det oppmålte arbeidet",
+    "settleByMilestones": "disse milepælene"
   },
   "reportLogo": {
     "title": "Rapportlogo",

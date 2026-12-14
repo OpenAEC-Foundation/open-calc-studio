@@ -61,7 +61,9 @@ export const MilestonesTable: React.FC<{
   termTitle: (term: ExecutionTerm, number: number) => string;
   onMilestones: (milestones: PaymentMilestone[]) => void;
   onReach: (milestoneId: string, termId: string | null) => void;
-}> = ({ execution, numbers, chapters, contractSum, money, termTitle, onMilestones, onReach }) => {
+  /** The certificate of the open terms counts the measured work or these milestones. */
+  onSettleBy: (by: 'work' | 'milestones') => void;
+}> = ({ execution, numbers, chapters, contractSum, money, termTitle, onMilestones, onReach, onSettleBy }) => {
   const { t } = useTranslation();
   const { t: tr } = useTranslation('report');
   const milestones = execution.milestones ?? [];
@@ -185,9 +187,19 @@ export const MilestonesTable: React.FC<{
         )}
       </table>
       <div className="exec-milestones-foot">
-        <p role="status">
-          {milestones.length === 0 ? t('execution.milestonesIntro') : total === 100 ? t('execution.milestonesBasis') : t('execution.milestonesNotWhole', { percent: percentText(total) })}
-        </p>
+        {milestones.length === 0 ? <p role="status">{t('execution.milestonesIntro')}</p> : (
+          <>
+            {/* A schedule alone changes nothing: the certificate counts milestones only when chosen here. */}
+            <label className="exec-settle-by">
+              {t('execution.settleBy')}
+              <select className="oa-field oa-field--compact" value={execution.settleBy ?? 'work'} onChange={(e) => onSettleBy(e.target.value === 'milestones' ? 'milestones' : 'work')}>
+                <option value="work">{t('execution.settleByWork')}</option>
+                <option value="milestones">{t('execution.settleByMilestones')}</option>
+              </select>
+            </label>
+            {total !== 100 && <p role="status">{t('execution.milestonesNotWhole', { percent: percentText(total) })}</p>}
+          </>
+        )}
       </div>
     </div>
   );

@@ -5,14 +5,17 @@ order: 84
 keywords: mijlpaal, mijlpalen, hoofdstuk gereed, hoort bij, mijlpalenregeling, termijnregeling, betalingsregeling, termijnschema, afrekenen, termijnstaat, percentage aanneemsom
 ---
 
-Gebruik een mijlpalenregeling als je met de opdrachtgever vaste termijnen hebt afgesproken: een deel van de aanneemsom zodra een mijlpaal bereikt is. De termijnstaat rekent dan met de bereikte mijlpalen en niet met de gemeten stand van het werk.
+Gebruik een mijlpalenregeling als je met de opdrachtgever vaste termijnen hebt afgesproken: een deel van de aanneemsom zodra een mijlpaal bereikt is. Kies je daarvoor, dan rekent de termijnstaat met de bereikte mijlpalen en niet met de gemeten stand van het werk.
 
 ## De regeling invoeren
 
-1. Open **Uitvoering** en klik op het tabblad **Mijlpalen**.
+1. Open **Uitvoering** en klik op het tabblad **Mijlpalen**, rechts van **Nieuwe termijn**.
 2. Klik op **Mijlpaal toevoegen**, de onderste regel van de tabel.
 3. Typ de naam en het percentage van de aanneemsom. Het bedrag volgt vanzelf.
 4. Herhaal dit tot het totaal op 100 staat.
+5. Kies onder de tabel bij **Termijnstaat rekent met** de optie **deze mijlpalen**.
+
+Zolang daar **de stand van het werk** staat, verandert de regeling niets aan de termijnstaat. Zo kun je een regeling al invoeren voordat hij geldt.
 
 De eerste mijlpaal begint op 100%, elke volgende op wat er nog over is. Telt de lijst niet op tot 100%, dan staat dat onder de tabel.
 
@@ -30,7 +33,7 @@ Kies bij de mijlpaal onder **Bereikt in** de termijn waarin hij bereikt is. **no
 
 ## Wat de termijnstaat doet
 
-| Zonder mijlpalen | Met mijlpalen |
+| Rekent met de stand van het werk | Rekent met deze mijlpalen |
 | --- | --- |
 | Waarde van het gemeten werk t/m de termijn | Percentage van de bereikte mijlpalen t/m de termijn, genomen van de aanneemsom |
 | Regel **Waarde van het werk t/m deze termijn** | Regel **Bereikte mijlpalen t/m deze termijn** |

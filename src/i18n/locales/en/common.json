@@ -581,14 +581,16 @@
     "milestoneReachedIn": "Reached in",
     "milestoneNotYet": "not yet",
     "milestonesIntro": "With a milestone schedule the client pays a fixed share of the contract sum once a milestone is reached. Without milestones the payment certificate follows the state of the work.",
-    "milestonesBasis": "The payment certificate counts with these milestones.",
     "milestonesNotWhole": "The milestones add up to {{percent}}%, not to 100%.",
     "milestonesReached": "{{percent}}% reached",
     "milestoneChapter": "Belongs to",
     "milestoneNoChapter": "none",
     "milestonePick": "Choose {{term}}",
     "unlockConfirm": "Unlock term {{number}}? The prices and contract sum kept with this term are dropped; it counts with today's estimate again.",
-    "overContract": "The work to date stands at {{percent}} of the estimate, so the payment certificate comes out above the contract sum."
+    "overContract": "The work to date stands at {{percent}} of the estimate, so the payment certificate comes out above the contract sum.",
+    "settleBy": "The certificate is based on",
+    "settleByWork": "the measured work",
+    "settleByMilestones": "these milestones"
   },
   "reportLogo": {
     "title": "Report logo",

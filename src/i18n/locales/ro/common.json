@@ -518,14 +518,16 @@
     "milestoneReachedIn": "Atins în",
     "milestoneNotYet": "încă nu",
     "milestonesIntro": "Cu un grafic de plăți pe jaloane, beneficiarul plătește o parte fixă din valoarea contractului de îndată ce un jalon este atins. Fără jaloane, situația de plată urmează stadiul lucrărilor.",
-    "milestonesBasis": "Situația de plată se calculează cu aceste jaloane.",
     "milestonesNotWhole": "Jaloanele însumează {{percent}}%, nu 100%.",
     "milestonesReached": "{{percent}}% atins",
     "milestoneChapter": "Aparține de",
     "milestoneNoChapter": "niciunul",
     "milestonePick": "Alege {{term}}",
     "unlockConfirm": "Deblocați situația {{number}}? Prețurile și valoarea contractului salvate cu această situație se renunță; se calculează din nou după devizul actual.",
-    "overContract": "Lucrările executate până acum reprezintă {{percent}} din deviz, deci situația depășește valoarea contractului."
+    "overContract": "Lucrările executate până acum reprezintă {{percent}} din deviz, deci situația depășește valoarea contractului.",
+    "settleBy": "Situația de plată se calculează după",
+    "settleByWork": "lucrările măsurate",
+    "settleByMilestones": "aceste jaloane"
   },
   "reportLogo": {
     "title": "Logo raport",

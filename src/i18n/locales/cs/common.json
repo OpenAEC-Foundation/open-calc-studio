@@ -519,14 +519,16 @@
     "milestoneReachedIn": "Dosažen v",
     "milestoneNotYet": "zatím ne",
     "milestonesIntro": "U platebního kalendáře podle milníků platí objednatel pevnou část smluvní ceny, jakmile je milník dosažen. Bez milníků se zjišťovací protokol řídí stavem prací.",
-    "milestonesBasis": "Zjišťovací protokol počítá s těmito milníky.",
     "milestonesNotWhole": "Součet milníků je {{percent}} %, ne 100 %.",
     "milestonesReached": "Dosaženo {{percent}} %",
     "milestoneChapter": "Patří k",
     "milestoneNoChapter": "žádná",
     "milestonePick": "Vybrat: {{term}}",
     "unlockConfirm": "Odemknout fakturaci {{number}}? Ceny a smluvní cena uložené s touto fakturací se zahodí; znovu se počítá podle aktuálního rozpočtu.",
-    "overContract": "Dosud provedené práce jsou na {{percent}} rozpočtu, takže fakturace přesahuje smluvní cenu."
+    "overContract": "Dosud provedené práce jsou na {{percent}} rozpočtu, takže fakturace přesahuje smluvní cenu.",
+    "settleBy": "Protokol počítá s",
+    "settleByWork": "naměřenými pracemi",
+    "settleByMilestones": "těmito milníky"
   },
   "reportLogo": {
     "title": "Logo v sestavě",

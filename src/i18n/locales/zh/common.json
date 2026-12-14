@@ -517,14 +517,16 @@
     "milestoneReachedIn": "达成期次",
     "milestoneNotYet": "尚未达成",
     "milestonesIntro": "采用里程碑付款计划时，每达成一个里程碑，业主即支付合同金额的固定比例。没有里程碑时，进度款支付证书按工程进展计算。",
-    "milestonesBasis": "进度款支付证书按这些里程碑计算。",
     "milestonesNotWhole": "里程碑合计为 {{percent}}%，不是 100%。",
     "milestonesReached": "已达成 {{percent}}%",
     "milestoneChapter": "所属章节",
     "milestoneNoChapter": "无",
     "milestonePick": "选择{{term}}",
     "unlockConfirm": "解锁第 {{number}} 期？与本期一起保存的单价和合同金额将被舍弃，本期重新按当前预算计算。",
-    "overContract": "截至目前的工程量已达预算的 {{percent}}，因此本期结算超出合同金额。"
+    "overContract": "截至目前的工程量已达预算的 {{percent}}，因此本期结算超出合同金额。",
+    "settleBy": "支付证书按此计算",
+    "settleByWork": "实测工程量",
+    "settleByMilestones": "这些里程碑"
   },
   "reportLogo": {
     "title": "报表标识",

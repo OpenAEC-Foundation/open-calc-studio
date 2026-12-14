@@ -517,14 +517,16 @@
     "milestoneReachedIn": "Tercapai pada",
     "milestoneNotYet": "belum",
     "milestonesIntro": "Dengan jadwal pembayaran per tonggak, pemberi tugas membayar bagian tetap dari nilai kontrak begitu sebuah tonggak tercapai. Tanpa tonggak, sertifikat pembayaran mengikuti kemajuan pekerjaan.",
-    "milestonesBasis": "Sertifikat pembayaran dihitung dengan tonggak ini.",
     "milestonesNotWhole": "Jumlah tonggak {{percent}}%, bukan 100%.",
     "milestonesReached": "{{percent}}% tercapai",
     "milestoneChapter": "Termasuk dalam",
     "milestoneNoChapter": "tidak ada",
     "milestonePick": "Pilih {{term}}",
     "unlockConfirm": "Buka kunci termin {{number}}? Harga dan nilai kontrak yang disimpan dengan termin ini dibuang; termin kembali dihitung dengan RAB saat ini.",
-    "overContract": "Pekerjaan sampai saat ini mencapai {{percent}} dari RAB, sehingga termin melebihi nilai kontrak."
+    "overContract": "Pekerjaan sampai saat ini mencapai {{percent}} dari RAB, sehingga termin melebihi nilai kontrak.",
+    "settleBy": "Sertifikat dihitung dengan",
+    "settleByWork": "pekerjaan terukur",
+    "settleByMilestones": "tonggak-tonggak ini"
   },
   "reportLogo": {
     "title": "Logo laporan",

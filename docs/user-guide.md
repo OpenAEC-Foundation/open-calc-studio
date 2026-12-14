@@ -573,12 +573,13 @@ Each term is a tab above the table. Click the tab of the term you are in to chan
 
 ### Fill in the work done
 
-Every item has three fields. Fill in the one you know; the other two follow.
+Every item has four fields. Fill in the one you know; the others follow.
 
 | Field | What you type |
 | --- | --- |
 | **%** under **Total complete** | How far the item is in total, up to and including this term |
 | **Qty** under **Total complete** | The quantity done in total, up to and including this term |
+| **Qty** under **This term** | The quantity this term alone adds, for example 20 of the 869 m² |
 | **Amount** under **This term** | What this term alone adds, in money |
 
 - `Enter` or the down arrow stores the value and moves to the item below; the up arrow stores it and moves up. Clicking elsewhere stores it too. `Esc` puts back what was there, as long as you are still in the field.
@@ -600,7 +601,7 @@ If you measured the work of this term, you can record the measurement itself ins
 3. Type a description and fill in **Count**, **Length**, **Width** and **Height**. Leave empty what does not take part; a negative number subtracts, for an opening for example.
 4. Repeat this for every measurement.
 
-Every line shows its outcome and the **Total** is at the bottom. That total is what the term adds to the item. The three fields of the item show the outcome and are switched off as long as the item has measurement lines; the arrow of such an item is darker.
+Every line shows its outcome and the **Total** is at the bottom. That total is what the term adds to the item. The fields of the item show the outcome and are switched off as long as the item has measurement lines; the arrow of such an item is darker.
 
 - If you had already typed a quantity for this term, the first line takes it over in **Count**.
 - **×** behind a line removes it. Without lines you type in the item itself again.
@@ -704,7 +705,7 @@ Use the payment certificate when you invoice a term: one page that shows what th
 
 Retention and advance come from **Budget › Project details**, card **Contract**: **Retention per certificate (%)** and **Advance payment excl. VAT (€)**. Lines that do not apply are left out. The advance is settled in step with the work: at 40% complete, 40% of the advance is settled. Retention is not paid back yet: a final statement that releases it is still made outside Open Calc Studio.
 
-When you agreed fixed payments per milestone, the certificate counts with the milestones reached; see [Milestone schedule: settle per milestone](#milestone-schedule-settle-per-milestone).
+When you agreed fixed payments per milestone and chose **these milestones** under **Milestones**, the certificate counts with the milestones reached; see [Milestone schedule: settle per milestone](#milestone-schedule-settle-per-milestone).
 
 ### Contract number and signing
 
@@ -716,14 +717,17 @@ The note under the table says whether the term is locked. While it is open the c
 
 ## Milestone schedule: settle per milestone
 
-Use a milestone schedule when you agreed fixed payments with the client: a share of the contract sum once a milestone is reached. The payment certificate then counts with the milestones reached, not with the measured state of the work.
+Use a milestone schedule when you agreed fixed payments with the client: a share of the contract sum once a milestone is reached. When you choose so, the payment certificate counts with the milestones reached, not with the measured state of the work.
 
 ### Enter the schedule
 
-1. Open **Execution** and click the **Milestones** tab.
+1. Open **Execution** and click the **Milestones** tab, to the right of **New term**.
 2. Click **Add milestone**, the bottom row of the table.
 3. Type the name and the percentage of the contract sum. The amount follows.
 4. Repeat until the total is 100.
+5. Under the table, at **The certificate is based on**, choose **these milestones**.
+
+As long as it says **the measured work** there, the schedule changes nothing on the payment certificate. So you can enter a schedule before it applies.
 
 The first milestone starts at 100%, each next one at what is left. When the list does not add up to 100%, the line under the table says so.
 
@@ -741,7 +745,7 @@ Under **Reached in**, choose the term the milestone was reached in. **not yet** 
 
 ### What the payment certificate does
 
-| Without milestones | With milestones |
+| Based on the measured work | Based on these milestones |
 | --- | --- |
 | Value of the measured work up to the term | Percentage of the milestones reached up to the term, taken of the contract sum |
 | Line **Value of the work up to and including this term** | Line **Milestones reached up to this term** |

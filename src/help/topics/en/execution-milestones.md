@@ -5,14 +5,17 @@ order: 84
 keywords: milestone, milestones, chapter complete, belongs to, milestone schedule, payment schedule, stage payments, instalments, settle, payment certificate, share of contract sum
 ---
 
-Use a milestone schedule when you agreed fixed payments with the client: a share of the contract sum once a milestone is reached. The payment certificate then counts with the milestones reached, not with the measured state of the work.
+Use a milestone schedule when you agreed fixed payments with the client: a share of the contract sum once a milestone is reached. When you choose so, the payment certificate counts with the milestones reached, not with the measured state of the work.
 
 ## Enter the schedule
 
-1. Open **Execution** and click the **Milestones** tab.
+1. Open **Execution** and click the **Milestones** tab, to the right of **New term**.
 2. Click **Add milestone**, the bottom row of the table.
 3. Type the name and the percentage of the contract sum. The amount follows.
 4. Repeat until the total is 100.
+5. Under the table, at **The certificate is based on**, choose **these milestones**.
+
+As long as it says **the measured work** there, the schedule changes nothing on the payment certificate. So you can enter a schedule before it applies.
 
 The first milestone starts at 100%, each next one at what is left. When the list does not add up to 100%, the line under the table says so.
 
@@ -30,7 +33,7 @@ Under **Reached in**, choose the term the milestone was reached in. **not yet** 
 
 ## What the payment certificate does
 
-| Without milestones | With milestones |
+| Based on the measured work | Based on these milestones |
 | --- | --- |
 | Value of the measured work up to the term | Percentage of the milestones reached up to the term, taken of the contract sum |
 | Line **Value of the work up to and including this term** | Line **Milestones reached up to this term** |

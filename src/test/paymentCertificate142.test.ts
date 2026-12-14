@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { recalculateItems } from '@/services/calculation/calculator';
 import { makeCostItem } from '@/services/importers/core';
 import {
-  addTerm, lockTerm, milestoneShare, milestoneTerm, milestonesTotal, reachMilestone, readExecution, removeTerm, setMilestones, setTermQuantities, unlockTerm, updateTerm,
+  addTerm, lockTerm, milestoneShare, milestoneTerm, milestonesTotal, reachMilestone, readExecution, removeTerm, setMilestones, setSettleBy, setTermQuantities, unlockTerm, updateTerm,
 } from '@/services/execution/executionStatement';
 import { buildPaymentCertificate } from '@/services/execution/paymentCertificate';
 import type { CostItem, ExecutionData, PaymentTerms } from '@/types/costModel';
@@ -41,7 +41,7 @@ const schedule = [
 
 describe('milestone payment schedule (issue #142)', () => {
   /** Term 1 reaches the first two milestones, term 2 the third. */
-  const reached = reachMilestone(reachMilestone(reachMilestone(setMilestones(twoTerms, schedule), 'm1', 't1'), 'm2', 't1'), 'm3', 't2');
+  const reached = setSettleBy(reachMilestone(reachMilestone(reachMilestone(setMilestones(twoTerms, schedule), 'm1', 't1'), 'm2', 't1'), 'm3', 't2'), 'milestones');
   /** The same terms without a schedule. */
   const measured = setMilestones(reached, []);
 
@@ -66,6 +66,19 @@ describe('milestone payment schedule (issue #142)', () => {
     expect(measured.milestones).toBeUndefined();
     expect(measured.terms.map(term => term.milestones)).toEqual([undefined, undefined]);
     expect(buildPaymentCertificate(sampleItems(), measured, 't1', agreed)).toMatchObject({ basis: 'work', valueToDate: 2400, milestones: [] });
+    expect(measured.settleBy).toBeUndefined();
+  });
+
+  it('a schedule alone changes nothing: the certificate counts milestones only when chosen, also in what a lock keeps', () => {
+    const byWork = setSettleBy(reached, 'work');
+    expect(byWork.settleBy).toBeUndefined();
+    expect(byWork.milestones).toEqual(schedule);
+    expect(buildPaymentCertificate(sampleItems(), byWork, 't1', agreed)).toMatchObject({ basis: 'work', valueToDate: 2400, milestones: [] });
+    expect(lockTerm(byWork, 't1', sampleItems(), agreed, '2026-11-02').terms[0].locked?.milestones).toBeUndefined();
+    // No schedule, no choice; the choice survives the project file.
+    expect(setSettleBy(twoTerms, 'milestones')).toEqual(twoTerms);
+    expect(readExecution(JSON.parse(JSON.stringify(reached))).settleBy).toBe('milestones');
+    expect(readExecution({ ...reached, settleBy: 'other' }).settleBy).toBeUndefined();
   });
 
   it('a milestone is in one term at most, and can go back to "still to come"', () => {

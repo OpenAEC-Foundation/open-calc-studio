@@ -517,14 +517,16 @@
     "milestoneReachedIn": "Erreicht in",
     "milestoneNotYet": "noch nicht",
     "milestonesIntro": "Bei einem Zahlungsplan nach Meilensteinen zahlt der Auftraggeber einen festen Anteil der Auftragssumme, sobald ein Meilenstein erreicht ist. Ohne Meilensteine folgt die Abschlagsrechnung dem Leistungsstand.",
-    "milestonesBasis": "Die Abschlagsrechnung rechnet mit diesen Meilensteinen.",
     "milestonesNotWhole": "Die Meilensteine ergeben zusammen {{percent}} %, nicht 100 %.",
     "milestonesReached": "{{percent}} % erreicht",
     "milestoneChapter": "Gehört zu",
     "milestoneNoChapter": "keine",
     "milestonePick": "{{term}} wählen",
     "unlockConfirm": "Abschlag {{number}} wieder öffnen? Die mit diesem Abschlag festgehaltenen Preise und die Auftragssumme entfallen; er rechnet wieder mit der aktuellen Kalkulation.",
-    "overContract": "Die bisherige Leistung liegt bei {{percent}} der Kalkulation, daher liegt der Abschlag über der Auftragssumme."
+    "overContract": "Die bisherige Leistung liegt bei {{percent}} der Kalkulation, daher liegt der Abschlag über der Auftragssumme.",
+    "settleBy": "Der Abschlag rechnet mit",
+    "settleByWork": "der gemessenen Leistung",
+    "settleByMilestones": "diesen Meilensteinen"
   },
   "reportLogo": {
     "title": "Berichtslogo",

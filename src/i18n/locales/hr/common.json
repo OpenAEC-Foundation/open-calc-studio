@@ -517,14 +517,16 @@
     "milestoneReachedIn": "Postignuta u",
     "milestoneNotYet": "još ne",
     "milestonesIntro": "Kod plana plaćanja po prekretnicama naručitelj plaća fiksni dio ugovorene cijene čim se prekretnica postigne. Bez prekretnica privremena situacija prati stanje radova.",
-    "milestonesBasis": "Privremena situacija računa s ovim prekretnicama.",
     "milestonesNotWhole": "Zbroj prekretnica je {{percent}} %, a ne 100 %.",
     "milestonesReached": "Postignuto {{percent}} %",
     "milestoneChapter": "Pripada",
     "milestoneNoChapter": "nijedno",
     "milestonePick": "Odaberi: {{term}}",
     "unlockConfirm": "Otključati situaciju {{number}}? Cijene i ugovorni iznos spremljeni s ovom situacijom odbacuju se; ponovno se računa prema trenutnom troškovniku.",
-    "overContract": "Dosad izvedeni radovi iznose {{percent}} troškovnika, pa situacija premašuje ugovorni iznos."
+    "overContract": "Dosad izvedeni radovi iznose {{percent}} troškovnika, pa situacija premašuje ugovorni iznos.",
+    "settleBy": "Situacija se obračunava po",
+    "settleByWork": "izmjerenim radovima",
+    "settleByMilestones": "ovim prekretnicama"
   },
   "reportLogo": {
     "title": "Logotip izvještaja",

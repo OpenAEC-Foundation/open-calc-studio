@@ -519,14 +519,16 @@
     "milestoneReachedIn": "Dosiahnutý v",
     "milestoneNotYet": "zatiaľ nie",
     "milestonesIntro": "Pri platobnom kalendári podľa míľnikov platí objednávateľ pevnú časť zmluvnej ceny, len čo je míľnik dosiahnutý. Bez míľnikov sa zisťovací protokol riadi stavom prác.",
-    "milestonesBasis": "Zisťovací protokol počíta s týmito míľnikmi.",
     "milestonesNotWhole": "Súčet míľnikov je {{percent}} %, nie 100 %.",
     "milestonesReached": "Dosiahnuté {{percent}} %",
     "milestoneChapter": "Patrí k",
     "milestoneNoChapter": "žiadna",
     "milestonePick": "Vybrať: {{term}}",
     "unlockConfirm": "Odomknúť fakturáciu {{number}}? Ceny a zmluvná cena uložené s touto fakturáciou sa zahodia; znova sa počíta podľa aktuálneho rozpočtu.",
-    "overContract": "Doteraz vykonané práce sú na {{percent}} rozpočtu, takže fakturácia presahuje zmluvnú cenu."
+    "overContract": "Doteraz vykonané práce sú na {{percent}} rozpočtu, takže fakturácia presahuje zmluvnú cenu.",
+    "settleBy": "Protokol počíta s",
+    "settleByWork": "nameranými prácami",
+    "settleByMilestones": "týmito míľnikmi"
   },
   "reportLogo": {
     "title": "Logo v zostave",

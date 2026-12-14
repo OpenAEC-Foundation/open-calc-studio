@@ -383,18 +383,19 @@ describe('execution view', () => {
     expect(execution().terms[0].quantities).toEqual({ a: 40 });
     expect(fields('share')[0].value).toBe('40');
     expect(fields('toDate')[0].value).toBe('40');
-    // Two total rows under the columns: budgeted, total %, (quantity), total amount, this term, still to do.
+    // Two total rows under the columns: budgeted, total %, (quantity), total amount, this term (quantity) and amount, still to do.
     // The first term has no column for the terms before it.
     const foot = [...node.querySelectorAll('tfoot tr')].map(row => [...row.querySelectorAll('td')].map(td => plain(td.textContent)));
     expect(foot.map(cells => cells[1])).toEqual(['Totaal · Directe kosten', 'Aanneemsom excl. BTW']);
     for (const cells of foot) {
       // No contract entered: the contract sum follows the estimate total, so both rows say the same.
       expect(cells[2]).toContain('7.000,00');
-      expect(cells).toHaveLength(8);
+      expect(cells).toHaveLength(9);
       expect(cells[3]).toBe('28,6%');
       expect(cells[5]).toContain('2.000,00');
-      expect(cells[6]).toContain('2.000,00');
-      expect(cells[7]).toContain('5.000,00');
+      expect(cells[6]).toBe('');
+      expect(cells[7]).toContain('2.000,00');
+      expect(cells[8]).toContain('5.000,00');
     }
     // What the amounts are is a tooltip, not a line of text on screen.
     expect(node.querySelector('tfoot td[title]')!.getAttribute('title')).toContain('Het is niet wat er is uitgegeven.');
@@ -410,13 +411,13 @@ describe('execution view', () => {
     const groups = () => [...node.querySelectorAll('.exec-groups th')].map(th => th.textContent);
     // Where the post stood before this term.
     expect(groups()).toEqual(['Begroot', 'Vorige termijnen', 'Totaal gereed', 'Deze termijn', 'Nog te doen']);
-    expect(bodyRows()[1].querySelectorAll('td')).toHaveLength(12);
+    expect(bodyRows()[1].querySelectorAll('td')).toHaveLength(13);
     expect(bodyRows()[1].querySelectorAll('td')[6].textContent).toBe('40%');
     // Back in the first term nothing came before it: the column is gone, in the head, the rows and the totals.
     await pickTerm(0);
     expect(groups()).toEqual(['Begroot', 'Totaal gereed', 'Deze termijn', 'Nog te doen']);
-    expect(bodyRows()[0].querySelectorAll('td')).toHaveLength(8);
-    expect(bodyRows()[1].querySelectorAll('td')).toHaveLength(11);
+    expect(bodyRows()[0].querySelectorAll('td')).toHaveLength(9);
+    expect(bodyRows()[1].querySelectorAll('td')).toHaveLength(12);
     expect(fields('share')[0].value).toBe('40');
     await pickTerm(1);
     await type(fields('toDate')[0], '65');

@@ -551,14 +551,16 @@
     "milestoneReachedIn": "Bereikt in",
     "milestoneNotYet": "nog niet",
     "milestonesIntro": "Met een mijlpalenregeling betaalt de opdrachtgever een vast deel van de aanneemsom zodra een mijlpaal bereikt is. Zonder mijlpalen volgt de termijnstaat de stand van het werk.",
-    "milestonesBasis": "De termijnstaat rekent met deze mijlpalen.",
     "milestonesNotWhole": "De mijlpalen tellen op tot {{percent}}%, niet tot 100%.",
     "milestonesReached": "{{percent}}% bereikt",
     "milestoneChapter": "Hoort bij",
     "milestoneNoChapter": "geen",
     "milestonePick": "{{term}} kiezen",
     "unlockConfirm": "Termijn {{number}} openzetten? De vastgelegde prijzen en aanneemsom van deze termijn vervallen; hij rekent weer met de begroting van nu.",
-    "overContract": "Het werk tot nu staat op {{percent}} van de begroting. De termijnstaat komt daardoor boven de aanneemsom uit."
+    "overContract": "Het werk tot nu staat op {{percent}} van de begroting. De termijnstaat komt daardoor boven de aanneemsom uit.",
+    "settleBy": "Termijnstaat rekent met",
+    "settleByWork": "de stand van het werk",
+    "settleByMilestones": "deze mijlpalen"
   },
   "reportLogo": {
     "title": "Rapport-logo",

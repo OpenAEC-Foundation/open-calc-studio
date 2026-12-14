@@ -23,12 +23,13 @@ Each term is a tab above the table. Click the tab of the term you are in to chan
 
 ## Fill in the work done
 
-Every item has three fields. Fill in the one you know; the other two follow.
+Every item has four fields. Fill in the one you know; the others follow.
 
 | Field | What you type |
 | --- | --- |
 | **%** under **Total complete** | How far the item is in total, up to and including this term |
 | **Qty** under **Total complete** | The quantity done in total, up to and including this term |
+| **Qty** under **This term** | The quantity this term alone adds, for example 20 of the 869 m² |
 | **Amount** under **This term** | What this term alone adds, in money |
 
 - `Enter` or the down arrow stores the value and moves to the item below; the up arrow stores it and moves up. Clicking elsewhere stores it too. `Esc` puts back what was there, as long as you are still in the field.
@@ -50,7 +51,7 @@ If you measured the work of this term, you can record the measurement itself ins
 3. Type a description and fill in **Count**, **Length**, **Width** and **Height**. Leave empty what does not take part; a negative number subtracts, for an opening for example.
 4. Repeat this for every measurement.
 
-Every line shows its outcome and the **Total** is at the bottom. That total is what the term adds to the item. The three fields of the item show the outcome and are switched off as long as the item has measurement lines; the arrow of such an item is darker.
+Every line shows its outcome and the **Total** is at the bottom. That total is what the term adds to the item. The fields of the item show the outcome and are switched off as long as the item has measurement lines; the arrow of such an item is darker.
 
 - If you had already typed a quantity for this term, the first line takes it over in **Count**.
 - **×** behind a line removes it. Without lines you type in the item itself again.

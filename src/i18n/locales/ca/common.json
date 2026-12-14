@@ -517,14 +517,16 @@
     "milestoneReachedIn": "Assolida a",
     "milestoneNotYet": "encara no",
     "milestonesIntro": "Amb un pla de pagaments per fites, el client paga una part fixa de l'import del contracte quan s'assoleix una fita. Sense fites, la certificació d'obra segueix l'estat de l'obra.",
-    "milestonesBasis": "La certificació d'obra es calcula amb aquestes fites.",
     "milestonesNotWhole": "Les fites sumen {{percent}} %, no 100 %.",
     "milestonesReached": "{{percent}} % assolit",
     "milestoneChapter": "Pertany a",
     "milestoneNoChapter": "cap",
     "milestonePick": "Tria {{term}}",
     "unlockConfirm": "Voleu desbloquejar la certificació {{number}}? Es descarten els preus i l'import del contracte desats amb aquesta certificació; torna a calcular amb el pressupost actual.",
-    "overContract": "L'obra executada fins ara és el {{percent}} del pressupost, de manera que la certificació supera l'import del contracte."
+    "overContract": "L'obra executada fins ara és el {{percent}} del pressupost, de manera que la certificació supera l'import del contracte.",
+    "settleBy": "La certificació es calcula amb",
+    "settleByWork": "l'obra mesurada",
+    "settleByMilestones": "aquestes fites"
   },
   "reportLogo": {
     "title": "Logotip de l'informe",

@@ -517,14 +517,16 @@
     "milestoneReachedIn": "Raggiunta in",
     "milestoneNotYet": "non ancora",
     "milestonesIntro": "Con un piano di pagamenti a milestone il committente paga una quota fissa dell'importo contrattuale al raggiungimento di una milestone. Senza milestone il certificato di pagamento segue lo stato dei lavori.",
-    "milestonesBasis": "Il certificato di pagamento è calcolato con queste milestone.",
     "milestonesNotWhole": "Le milestone sommano al {{percent}}%, non al 100%.",
     "milestonesReached": "{{percent}}% raggiunto",
     "milestoneChapter": "Appartiene a",
     "milestoneNoChapter": "nessuno",
     "milestonePick": "Scegli {{term}}",
     "unlockConfirm": "Sbloccare lo stato di avanzamento {{number}}? I prezzi e l'importo contrattuale salvati con questo stato vengono scartati; torna a calcolare con il computo attuale.",
-    "overContract": "I lavori eseguiti finora sono il {{percent}} del computo, quindi lo stato di avanzamento supera l'importo contrattuale."
+    "overContract": "I lavori eseguiti finora sono il {{percent}} del computo, quindi lo stato di avanzamento supera l'importo contrattuale.",
+    "settleBy": "Il certificato si calcola su",
+    "settleByWork": "i lavori misurati",
+    "settleByMilestones": "queste milestone"
   },
   "reportLogo": {
     "title": "Logo del report",

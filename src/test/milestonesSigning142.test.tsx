@@ -10,7 +10,7 @@ import i18next from '@/i18n/config';
 import { getReportContext } from '@/i18n/reportI18n';
 import { makeCostItem } from '@/services/importers/core';
 import { hasContractInfo, readContractInfo } from '@/services/contract/contractInfo';
-import { chapterProgress, lockTerm, readExecution, reachMilestone, setMilestones } from '@/services/execution/executionStatement';
+import { chapterProgress, lockTerm, readExecution, reachMilestone, setMilestones, setSettleBy } from '@/services/execution/executionStatement';
 import { paymentTermsOf } from '@/services/execution/paymentTerms';
 import { handleApiExport } from '@/services/mcp/apiExports';
 import { generatePrintHtml } from '@/services/print/printService';
@@ -46,7 +46,7 @@ const schedule = [
   { id: 'm4', description: 'Oplevering', percent: 40 },
 ];
 /** Term 1 reaches the first two milestones, term 2 the third. */
-const reached = reachMilestone(reachMilestone(reachMilestone(setMilestones(twoTerms, schedule), 'm1', 't1'), 'm2', 't1'), 'm3', 't2');
+const reached = setSettleBy(reachMilestone(reachMilestone(reachMilestone(setMilestones(twoTerms, schedule), 'm1', 't1'), 'm2', 't1'), 'm3', 't2'), 'milestones');
 const contract = { contractor: 'Bouwbedrijf De Wit', contractNumber: '2026-014', contractSum: 8400, retentionPercent: 5, advancePayment: 700 };
 const signing = { signContractor: 'J. de Wit', signClient: 'M. Jansen', signPlace: 'Deventer', signBoxes: true };
 
@@ -190,7 +190,15 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
   it('with the whole sum covered the tab says what the payment certificate counts with', async () => {
     await act(async () => s().setSchedule({ execution: reached }));
     await act(async () => milestonesTab().click());
-    expect(node.querySelector('.exec-milestones-foot p')!.textContent).toBe('De termijnstaat rekent met deze mijlpalen.');
+    const settleBy = node.querySelector<HTMLSelectElement>('.exec-settle-by select')!;
+    expect(node.querySelector('.exec-settle-by')!.textContent).toMatch(/^Termijnstaat rekent met/);
+    expect([...settleBy.options].map(option => option.textContent)).toEqual(['de stand van het werk', 'deze mijlpalen']);
+    expect(settleBy.value).toBe('milestones');
+    expect(node.querySelector('.exec-milestones-foot p')).toBeNull();
+    await choose(settleBy, 'work');
+    expect(execution().settleBy).toBeUndefined();
+    await choose(settleBy, 'milestones');
+    expect(execution().settleBy).toBe('milestones');
     expect(cells(node.querySelector<HTMLTableRowElement>('.exec-milestones tfoot tr')!)).toEqual(['Totaal · Aanneemsom excl. BTW', '100', '€ 8.400,00', '', '', '60% bereikt', '']);
     // The terms keep their tabs; a click on one goes back to its table.
     const termTabs = [...node.querySelectorAll<HTMLButtonElement>('[role="tab"]:not([data-tab="milestones"])')];

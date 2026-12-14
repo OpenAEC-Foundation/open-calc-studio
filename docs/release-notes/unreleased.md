@@ -29,7 +29,7 @@ Volledige release-informatie: [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46
   Uitgelegd welke controle nodig is bij overdracht vanuit een planning.
 - **Uitvoering (#46):** nieuwe weergave **Uitvoering** in de navigatie links.
   Per termijn leg je per post vast hoe ver het werk is, als percentage,
-  hoeveelheid of bedrag. Elke termijn is een tabblad boven de tabel;
+  hoeveelheid tot nu, hoeveelheid van alleen deze termijn of bedrag. Elke termijn is een tabblad boven de tabel;
   **Alle termijnen** zet ze naast elkaar. De begroting zelf verandert niet.
   Zonder ingevulde aanneemsom volgt de weergave het totaal excl. btw van de
   begroting. Nieuw rapport **Stand werk** op het tabblad Rapportage: per post
@@ -42,14 +42,16 @@ Volledige release-informatie: [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46
   werk via vorige termijnen, inhouding en verrekening van het voorschot naar
   het bedrag incl. btw. Op het tabblad **Mijlpalen** leg je een
   mijlpalenregeling vast: per mijlpaal een percentage van de aanneemsom en
-  de termijn waarin hij bereikt is; de termijnstaat rekent dan met de
-  bereikte mijlpalen. Een mijlpaal kan bij een hoofdstuk horen: je ziet dan
+  de termijn waarin hij bereikt is. Onder de tabel kies je of de
+  termijnstaat met de stand van het werk of met de bereikte mijlpalen rekent. Een mijlpaal kan bij een hoofdstuk horen: je ziet dan
   hoe ver dat hoofdstuk is en krijgt de termijn aangeboden waarin het klaar
   was. In de kaart **Contract** vul je in wie de termijnstaat
   tekent; met **Vakken om te tekenen afdrukken** komen plaats, datum en twee
   tekenregels onder de staat. Onder een post kun je per termijn
   **meetregels** uitklappen (aantal × lengte × breedte × hoogte); hun som
-  is wat de termijn op de post boekt. Vijf helppagina's leggen de weergave
+  is wat de termijn op de post boekt. Openzetten van een vastgezette termijn
+  vraagt eerst om bevestiging, en komt het werk boven de begroting uit, dan
+  staat dat onder de termijn. Vijf helppagina's leggen de weergave
   uit.
 - **Planning uit Open Planner Studio openen (#155):** open het .ifc-bestand
   van een planning met Bestand → Openen of Bestand → Importeren → Uit

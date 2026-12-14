@@ -517,14 +517,16 @@
     "milestoneReachedIn": "Elérés részszámlája",
     "milestoneNotYet": "még nem",
     "milestonesIntro": "Mérföldkő szerinti fizetési ütemezésnél a megrendelő a vállalkozói díj rögzített részét fizeti ki, amint a munka elér egy mérföldkövet. Mérföldkövek nélkül a fizetési igazolás a munka állását követi.",
-    "milestonesBasis": "A fizetési igazolás ezekkel a mérföldkövekkel számol.",
     "milestonesNotWhole": "A mérföldkövek összege {{percent}}%, nem 100%.",
     "milestonesReached": "{{percent}}% elérve",
     "milestoneChapter": "Ehhez tartozik",
     "milestoneNoChapter": "nincs",
     "milestonePick": "{{term}} kiválasztása",
     "unlockConfirm": "Feloldja a(z) {{number}}. részszámlát? A vele rögzített árak és a szerződéses összeg elvesznek; újra a jelenlegi költségvetéssel számol.",
-    "overContract": "Az eddig elvégzett munka a költségvetés {{percent}}-a, ezért a részszámla meghaladja a szerződéses összeget."
+    "overContract": "Az eddig elvégzett munka a költségvetés {{percent}}-a, ezért a részszámla meghaladja a szerződéses összeget.",
+    "settleBy": "A fizetési igazolás alapja",
+    "settleByWork": "a felmért munka",
+    "settleByMilestones": "ezek a mérföldkövek"
   },
   "reportLogo": {
     "title": "Jelentés logója",

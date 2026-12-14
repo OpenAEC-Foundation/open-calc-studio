@@ -517,14 +517,16 @@
     "milestoneReachedIn": "Đạt ở",
     "milestoneNotYet": "chưa đạt",
     "milestonesIntro": "Với lịch thanh toán theo mốc, chủ đầu tư trả một phần cố định của giá trị hợp đồng khi đạt một mốc. Không có mốc, chứng chỉ thanh toán theo tiến độ công việc.",
-    "milestonesBasis": "Chứng chỉ thanh toán tính theo các mốc này.",
     "milestonesNotWhole": "Các mốc cộng lại là {{percent}}%, không phải 100%.",
     "milestonesReached": "Đã đạt {{percent}}%",
     "milestoneChapter": "Thuộc chương",
     "milestoneNoChapter": "không có",
     "milestonePick": "Chọn {{term}}",
     "unlockConfirm": "Mở khóa đợt {{number}}? Đơn giá và giá trị hợp đồng đã lưu cùng đợt này sẽ bị bỏ; đợt sẽ được tính lại theo dự toán hiện tại.",
-    "overContract": "Khối lượng đến nay đạt {{percent}} dự toán, nên đợt thanh toán vượt giá trị hợp đồng."
+    "overContract": "Khối lượng đến nay đạt {{percent}} dự toán, nên đợt thanh toán vượt giá trị hợp đồng.",
+    "settleBy": "Chứng chỉ tính theo",
+    "settleByWork": "khối lượng đã đo",
+    "settleByMilestones": "các mốc này"
   },
   "reportLogo": {
     "title": "Logo trong báo cáo",

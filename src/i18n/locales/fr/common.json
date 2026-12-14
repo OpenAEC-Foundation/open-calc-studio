@@ -517,14 +517,16 @@
     "milestoneReachedIn": "Atteint en",
     "milestoneNotYet": "pas encore",
     "milestonesIntro": "Avec un échéancier par jalons, le maître d'ouvrage paie une part fixe du montant du marché dès qu'un jalon est atteint. Sans jalons, la situation de travaux suit l'avancement des travaux.",
-    "milestonesBasis": "La situation de travaux est calculée avec ces jalons.",
     "milestonesNotWhole": "Les jalons totalisent {{percent}} %, et non 100 %.",
     "milestonesReached": "{{percent}} % atteints",
     "milestoneChapter": "Rattaché à",
     "milestoneNoChapter": "aucun",
     "milestonePick": "Choisir {{term}}",
     "unlockConfirm": "Déverrouiller la situation {{number}} ? Les prix et le montant du marché figés avec cette situation sont abandonnés ; elle est de nouveau calculée sur le devis actuel.",
-    "overContract": "Les travaux à ce jour atteignent {{percent}} du devis : la situation dépasse donc le montant du marché."
+    "overContract": "Les travaux à ce jour atteignent {{percent}} du devis : la situation dépasse donc le montant du marché.",
+    "settleBy": "La situation est calculée sur",
+    "settleByWork": "les travaux mesurés",
+    "settleByMilestones": "ces jalons"
   },
   "reportLogo": {
     "title": "Logo du rapport",

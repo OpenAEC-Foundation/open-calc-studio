@@ -735,10 +735,16 @@ export interface ExecutionData {
   /** In order: the first is term 1. */
   terms: ExecutionTerm[];
   /**
-   * Milestone payment schedule (issue #142). With milestones a term is settled
-   * by the ones reached in it; without, by the measured stand of the work.
+   * Milestone payment schedule (issue #142). When `settleBy` says so, a term is
+   * settled by the ones reached in it; otherwise by the measured stand of the work.
    */
   milestones?: PaymentMilestone[];
+  /**
+   * What the payment certificate of an open term counts with: the milestones
+   * reached, or (absent) the measured stand of the work. A choice of its own,
+   * so typing a schedule never switches the certificate over unseen.
+   */
+  settleBy?: 'milestones';
 }
 
 export interface ExecutionTerm {

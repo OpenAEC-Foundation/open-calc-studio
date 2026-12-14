@@ -574,12 +574,13 @@ Elke termijn is een tabblad boven de tabel. Klik op het tabblad van de termijn w
 
 ### Het uitgevoerde werk invullen
 
-Elke post heeft drie velden. Vul het veld in dat je weet; de andere twee rekenen mee.
+Elke post heeft vier velden. Vul het veld in dat je weet; de andere rekenen mee.
 
 | Veld | Wat je typt |
 | --- | --- |
 | **%** onder **Totaal gereed** | Hoe ver de post in totaal is, tot en met deze termijn |
 | **Hoev.** onder **Totaal gereed** | De hoeveelheid die in totaal gereed is, tot en met deze termijn |
+| **Hoev.** onder **Deze termijn** | De hoeveelheid die alleen deze termijn erbij komt, bijvoorbeeld 20 van de 869 m² |
 | **Bedrag** onder **Deze termijn** | Wat alleen deze termijn erbij komt, in geld |
 
 - `Enter` of pijl omlaag slaat de waarde op en gaat naar de post eronder; pijl omhoog slaat op en gaat naar de post erboven. Ergens anders klikken slaat ook op. `Esc` zet terug wat er stond, zolang je nog in het veld staat.
@@ -601,7 +602,7 @@ Heb je het werk van deze termijn opgemeten, dan leg je de meting zelf vast in pl
 3. Typ een omschrijving en vul **Aant.**, **Lengte**, **Breedte** en **Hoogte** in. Laat leeg wat niet meedoet; een negatief getal trekt af, bijvoorbeeld voor een sparing.
 4. Herhaal dit voor elke meting.
 
-Elke regel toont zijn uitkomst en onderaan staat de **Som**. Die som is wat de post er in deze termijn bij krijgt. De drie velden van de post laten de uitkomst zien en zijn uitgeschakeld zolang de post meetregels heeft; het pijltje van zo'n post is donkerder.
+Elke regel toont zijn uitkomst en onderaan staat de **Som**. Die som is wat de post er in deze termijn bij krijgt. De velden van de post laten de uitkomst zien en zijn uitgeschakeld zolang de post meetregels heeft; het pijltje van zo'n post is donkerder.
 
 - Had je voor deze termijn al een hoeveelheid getypt, dan neemt de eerste regel die over in **Aant.**.
 - Met **×** achter een regel haal je die weg. Zonder regels typ je de post weer gewoon in.
@@ -705,7 +706,7 @@ Gebruik de termijnstaat als je een termijn factureert: één pagina die laat zie
 
 Inhouding en voorschot komen uit **Begroting › Projectgegevens**, kaart **Contract**: **Inhouding per termijn (%)** en **Voorschot excl. btw (€)**. Regels die niet spelen, staan er niet. Het voorschot wordt verrekend in de pas met het werk: bij 40% gereed is 40% van het voorschot verrekend. De inhouding wordt nog niet terugbetaald: een eindafrekening die de inhouding vrijgeeft, maak je nu nog buiten Open Calc Studio.
 
-Heb je vaste termijnen per mijlpaal afgesproken, dan rekent de termijnstaat met de bereikte mijlpalen; zie [Mijlpalenregeling: afrekenen per mijlpaal](#mijlpalenregeling-afrekenen-per-mijlpaal).
+Heb je vaste termijnen per mijlpaal afgesproken en onder **Mijlpalen** gekozen voor **deze mijlpalen**, dan rekent de termijnstaat met de bereikte mijlpalen; zie [Mijlpalenregeling: afrekenen per mijlpaal](#mijlpalenregeling-afrekenen-per-mijlpaal).
 
 ### Contractnummer en ondertekening
 
@@ -717,14 +718,17 @@ Onder de tabel staat of de termijn is vastgezet. Zolang hij open staat is de ter
 
 ## Mijlpalenregeling: afrekenen per mijlpaal
 
-Gebruik een mijlpalenregeling als je met de opdrachtgever vaste termijnen hebt afgesproken: een deel van de aanneemsom zodra een mijlpaal bereikt is. De termijnstaat rekent dan met de bereikte mijlpalen en niet met de gemeten stand van het werk.
+Gebruik een mijlpalenregeling als je met de opdrachtgever vaste termijnen hebt afgesproken: een deel van de aanneemsom zodra een mijlpaal bereikt is. Kies je daarvoor, dan rekent de termijnstaat met de bereikte mijlpalen en niet met de gemeten stand van het werk.
 
 ### De regeling invoeren
 
-1. Open **Uitvoering** en klik op het tabblad **Mijlpalen**.
+1. Open **Uitvoering** en klik op het tabblad **Mijlpalen**, rechts van **Nieuwe termijn**.
 2. Klik op **Mijlpaal toevoegen**, de onderste regel van de tabel.
 3. Typ de naam en het percentage van de aanneemsom. Het bedrag volgt vanzelf.
 4. Herhaal dit tot het totaal op 100 staat.
+5. Kies onder de tabel bij **Termijnstaat rekent met** de optie **deze mijlpalen**.
+
+Zolang daar **de stand van het werk** staat, verandert de regeling niets aan de termijnstaat. Zo kun je een regeling al invoeren voordat hij geldt.
 
 De eerste mijlpaal begint op 100%, elke volgende op wat er nog over is. Telt de lijst niet op tot 100%, dan staat dat onder de tabel.
 
@@ -742,7 +746,7 @@ Kies bij de mijlpaal onder **Bereikt in** de termijn waarin hij bereikt is. **no
 
 ### Wat de termijnstaat doet
 
-| Zonder mijlpalen | Met mijlpalen |
+| Rekent met de stand van het werk | Rekent met deze mijlpalen |
 | --- | --- |
 | Waarde van het gemeten werk t/m de termijn | Percentage van de bereikte mijlpalen t/m de termijn, genomen van de aanneemsom |
 | Regel **Waarde van het werk t/m deze termijn** | Regel **Bereikte mijlpalen t/m deze termijn** |

@@ -152,7 +152,23 @@ describe('measurement lines of a post in a term (issue #142)', () => {
     expect(warnings()).toEqual([]);
     await type(postQuantity(), '130');
     expect(warnings()).toEqual(['Het werk tot nu staat op 107,1% van de begroting. De termijnstaat komt daardoor boven de aanneemsom uit.']);
+    // A schedule alone changes nothing; once the certificate counts milestones, the warning goes.
     await act(async () => { s().setSchedule({ execution: { ...execution(), milestones: [{ id: 'm1', description: 'ruwbouw gereed', percent: 40 }] } }); });
+    expect(warnings()).toHaveLength(1);
+    await act(async () => { s().setSchedule({ execution: { ...execution(), settleBy: 'milestones' } }); });
     expect(warnings()).toEqual([]);
+  });
+
+  it('the quantity of this term alone can be typed too; the total moves along, and with lines it is their sum', async () => {
+    const termField = () => node.querySelector<HTMLInputElement>('input[data-column="term"]')!;
+    // Term 2 of post a: 25 m² on top of the 40 of term 1.
+    expect(termField().value).toBe('25');
+    expect(termField().getAttribute('aria-label')).toBe('Deze termijn, Hoeveelheid: 21.10 Wand beton');
+    await type(termField(), '30');
+    expect(execution().terms[1].quantities.a).toBe(30);
+    expect(postQuantity().value).toBe('70');
+    await act(async () => { s().setSchedule({ execution: setTermLines(execution(), 't2', 'a', [wall], 2) }); });
+    expect(termField().value).toBe('15');
+    expect(termField().disabled).toBe(true);
   });
 });

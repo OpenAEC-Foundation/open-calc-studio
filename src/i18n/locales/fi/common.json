@@ -517,14 +517,16 @@
     "milestoneReachedIn": "Saavutettu erässä",
     "milestoneNotYet": "ei vielä",
     "milestonesIntro": "Välitavoitteisiin sidotussa maksuerätaulukossa tilaaja maksaa kiinteän osuuden urakkahinnasta, kun välitavoite on saavutettu. Ilman välitavoitteita maksuerälaskelma seuraa työn valmiusastetta.",
-    "milestonesBasis": "Maksuerälaskelma lasketaan näiden välitavoitteiden mukaan.",
     "milestonesNotWhole": "Välitavoitteiden summa on {{percent}} %, ei 100 %.",
     "milestonesReached": "{{percent}} % saavutettu",
     "milestoneChapter": "Kuuluu lukuun",
     "milestoneNoChapter": "ei mihinkään",
     "milestonePick": "Valitse {{term}}",
     "unlockConfirm": "Avataanko maksuerän {{number}} lukitus? Maksuerään tallennetut hinnat ja urakkasumma hylätään; se lasketaan taas nykyisellä kustannusarviolla.",
-    "overContract": "Tähän mennessä tehty työ on {{percent}} kustannusarviosta, joten maksuerä ylittää urakkasumman."
+    "overContract": "Tähän mennessä tehty työ on {{percent}} kustannusarviosta, joten maksuerä ylittää urakkasumman.",
+    "settleBy": "Maksuerä lasketaan",
+    "settleByWork": "mitatun työn mukaan",
+    "settleByMilestones": "näiden välitavoitteiden mukaan"
   },
   "reportLogo": {
     "title": "Raportin logo",

@@ -517,14 +517,16 @@
     "milestoneReachedIn": "Ulaşıldığı hakediş",
     "milestoneNotYet": "henüz değil",
     "milestonesIntro": "Kilometre taşlarına bağlı ödeme planında işveren, bir kilometre taşına ulaşıldığında sözleşme bedelinin sabit bir payını öder. Kilometre taşı yoksa hakediş raporu işin ilerleyişini izler.",
-    "milestonesBasis": "Hakediş raporu bu kilometre taşlarıyla hesaplanır.",
     "milestonesNotWhole": "Kilometre taşlarının toplamı %{{percent}}, %100 değil.",
     "milestonesReached": "%{{percent}} ulaşıldı",
     "milestoneChapter": "Ait olduğu bölüm",
     "milestoneNoChapter": "yok",
     "milestonePick": "{{term}} seç",
     "unlockConfirm": "Hakediş {{number}} kilidi açılsın mı? Bu hakedişle saklanan fiyatlar ve sözleşme bedeli silinir; yeniden güncel keşifle hesaplanır.",
-    "overContract": "Bugüne kadarki iş keşfin {{percent}} kadarına ulaştı; bu yüzden hakediş sözleşme bedelini aşıyor."
+    "overContract": "Bugüne kadarki iş keşfin {{percent}} kadarına ulaştı; bu yüzden hakediş sözleşme bedelini aşıyor.",
+    "settleBy": "Hakediş şuna göre hesaplanır",
+    "settleByWork": "ölçülen iş",
+    "settleByMilestones": "bu kilometre taşları"
   },
   "reportLogo": {
     "title": "Rapor logosu",

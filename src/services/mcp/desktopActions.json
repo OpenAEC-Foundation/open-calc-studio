@@ -2542,6 +2542,11 @@
                       ],
                       "additionalProperties": false
                     }
+                  },
+                  "settleBy": {
+                    "enum": [
+                      "milestones"
+                    ]
                   }
                 },
                 "required": [
@@ -7668,6 +7673,11 @@
                           ],
                           "additionalProperties": false
                         }
+                      },
+                      "settleBy": {
+                        "enum": [
+                          "milestones"
+                        ]
                       }
                     },
                     "required": [
@@ -17534,6 +17544,11 @@
                           ],
                           "additionalProperties": false
                         }
+                      },
+                      "settleBy": {
+                        "enum": [
+                          "milestones"
+                        ]
                       }
                     },
                     "required": [
@@ -21548,6 +21563,11 @@
                           ],
                           "additionalProperties": false
                         }
+                      },
+                      "settleBy": {
+                        "enum": [
+                          "milestones"
+                        ]
                       }
                     },
                     "required": [
@@ -26429,6 +26449,11 @@
                             ],
                             "additionalProperties": false
                           }
+                        },
+                        "settleBy": {
+                          "enum": [
+                            "milestones"
+                          ]
                         }
                       },
                       "required": [
@@ -32748,6 +32773,11 @@
                           ],
                           "additionalProperties": false
                         }
+                      },
+                      "settleBy": {
+                        "enum": [
+                          "milestones"
+                        ]
                       }
                     },
                     "required": [
@@ -39522,6 +39552,11 @@
                           ],
                           "additionalProperties": false
                         }
+                      },
+                      "settleBy": {
+                        "enum": [
+                          "milestones"
+                        ]
                       }
                     },
                     "required": [

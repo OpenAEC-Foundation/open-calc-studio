@@ -156,7 +156,7 @@ function readTerm(raw: unknown, seen: Set<string>): ExecutionTerm | null {
 
 /** The stored terms; missing or broken data reads as "no terms". */
 export function readExecution(raw: unknown): ExecutionData {
-  const stored = raw as { terms?: unknown; milestones?: unknown } | null | undefined;
+  const stored = raw as { terms?: unknown; milestones?: unknown; settleBy?: unknown } | null | undefined;
   const milestones = readMilestones(stored?.milestones);
   const terms = Array.isArray(stored?.terms) ? stored.terms : null;
   if (!terms && milestones.length === 0) return NONE;
@@ -164,6 +164,7 @@ export function readExecution(raw: unknown): ExecutionData {
   return {
     terms: (terms ?? []).map(term => readTerm(term, seen)).filter((term): term is ExecutionTerm => term !== null),
     ...(milestones.length > 0 ? { milestones } : {}),
+    ...(milestones.length > 0 && stored?.settleBy === 'milestones' ? { settleBy: 'milestones' as const } : {}),
   };
 }
 
@@ -448,7 +449,7 @@ export function lockTerm(data: ExecutionData, termId: string, items: readonly Co
       rows, missing: statement.missing,
     };
     if (terms.vatPercent !== undefined) lock.vatPercent = terms.vatPercent;
-    if (data.milestones?.length) lock.milestones = data.milestones.map(milestone => ({ ...milestone }));
+    if (data.settleBy === 'milestones' && data.milestones?.length) lock.milestones = data.milestones.map(milestone => ({ ...milestone }));
     return lock;
   };
   return { ...data, terms: data.terms.map((term, at) => (at > index || term.locked ? term : { ...term, locked: copy(term) })) };
@@ -487,20 +488,32 @@ export function termContractSum(data: ExecutionData, termId: string | null, toda
   return data.terms.find(term => term.id === termId)?.locked?.contractSum ?? today;
 }
 
-/** The milestone schedule a term is settled by: the one it kept when it was locked, or today's; null without one. */
+/**
+ * The milestone schedule a term is settled by: the one it kept when it was
+ * locked, or today's when the certificate is set to count milestones; null when
+ * it follows the measured work.
+ */
 export function termMilestones(data: ExecutionData, termId: string | null): PaymentMilestone[] | null {
   const term = data.terms.find(candidate => candidate.id === termId);
-  const list = term?.locked ? term.locked.milestones : data.milestones;
+  const list = term?.locked ? term.locked.milestones : data.settleBy === 'milestones' ? data.milestones : undefined;
   return list && list.length > 0 ? list : null;
+}
+
+/** The schedule with the certificate of the open terms counting milestones, or the measured work. */
+export function setSettleBy(data: ExecutionData, by: 'work' | 'milestones'): ExecutionData {
+  const { settleBy: _before, ...rest } = data;
+  return by === 'milestones' && data.milestones?.length ? { ...rest, settleBy: 'milestones' } : rest;
 }
 
 /** The schedule with another list of milestones; a milestone that goes is taken off the open terms. */
 export function setMilestones(data: ExecutionData, milestones: readonly PaymentMilestone[]): ExecutionData {
   const list = readMilestones(milestones);
   const ids = new Set(list.map(milestone => milestone.id));
-  const { milestones: _before, ...rest } = data;
+  // Without milestones there is nothing to settle by but the work.
+  const { milestones: _before, settleBy, ...rest } = data;
   return {
     ...rest,
+    ...(settleBy && list.length > 0 ? { settleBy } : {}),
     terms: data.terms.map(term => {
       if (!term.milestones || term.milestones.every(id => ids.has(id)) || isFrozen(data, term.id)) return term;
       const { milestones: _reached, ...open } = term;

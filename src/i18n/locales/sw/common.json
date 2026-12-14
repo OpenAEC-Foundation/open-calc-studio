@@ -517,14 +517,16 @@
     "milestoneReachedIn": "Imefikiwa katika",
     "milestoneNotYet": "bado",
     "milestonesIntro": "Kwa ratiba ya malipo kwa hatua muhimu, mteja hulipa sehemu maalum ya bei ya mkataba mara hatua muhimu inapofikiwa. Bila hatua muhimu, hati ya malipo hufuata maendeleo ya kazi.",
-    "milestonesBasis": "Hati ya malipo hukokotolewa kwa hatua hizi muhimu.",
     "milestonesNotWhole": "Hatua muhimu zinajumlisha {{percent}}%, si 100%.",
     "milestonesReached": "{{percent}}% imefikiwa",
     "milestoneChapter": "Ni sehemu ya",
     "milestoneNoChapter": "hakuna",
     "milestonePick": "Chagua {{term}}",
     "unlockConfirm": "Fungua awamu {{number}}? Bei na kiasi cha mkataba vilivyohifadhiwa na awamu hii vitaondolewa; itahesabiwa tena kwa makadirio ya sasa.",
-    "overContract": "Kazi iliyofanyika hadi sasa ni {{percent}} ya makadirio, kwa hiyo awamu inazidi kiasi cha mkataba."
+    "overContract": "Kazi iliyofanyika hadi sasa ni {{percent}} ya makadirio, kwa hiyo awamu inazidi kiasi cha mkataba.",
+    "settleBy": "Hati ya malipo inahesabiwa kwa",
+    "settleByWork": "kazi iliyopimwa",
+    "settleByMilestones": "hatua hizi muhimu"
   },
   "reportLogo": {
     "title": "Nembo ya ripoti",

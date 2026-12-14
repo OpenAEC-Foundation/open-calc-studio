@@ -517,14 +517,16 @@
     "milestoneReachedIn": "達成した出来高",
     "milestoneNotYet": "未達成",
     "milestonesIntro": "マイルストーン払いでは、マイルストーンを達成するたびに、発注者が請負金額の一定割合を支払います。マイルストーンがない場合、出来高請求書は工事の進み具合に従います。",
-    "milestonesBasis": "出来高請求書はこれらのマイルストーンで計算します。",
     "milestonesNotWhole": "マイルストーンの合計は {{percent}}% で、100% ではありません。",
     "milestonesReached": "{{percent}}% 達成",
     "milestoneChapter": "所属する章",
     "milestoneNoChapter": "なし",
     "milestonePick": "{{term}} を選択",
     "unlockConfirm": "出来高 {{number}} のロックを解除しますか？この出来高に保存された単価と契約金額は破棄され、現在の見積で再計算されます。",
-    "overContract": "現在までの出来高は見積の {{percent}} のため、請求額が契約金額を上回ります。"
+    "overContract": "現在までの出来高は見積の {{percent}} のため、請求額が契約金額を上回ります。",
+    "settleBy": "出来高請求書の計算基準",
+    "settleByWork": "計測した出来高",
+    "settleByMilestones": "これらのマイルストーン"
   },
   "reportLogo": {
     "title": "帳票ロゴ",

@@ -9,7 +9,7 @@ import { effectiveContractSum } from '@/services/contract/contractInfo';
 import { paymentTermsOf } from '@/services/execution/paymentTerms';
 import {
   addTerm, buildExecutionStatement, buildTermsOverview, canUnlock, chapterProgress, contractFactor, filterCounts, isFrozen, lockTerm, nextPeriod, openBefore, parsePercent, periodOverlapsEarlier,
-  periodReversed, postsUnder, previousShareOf, progressOf, reachMilestone, readExecution, removeTerm, setMilestones, setTermLines, setTermQuantities, shareEntries, termContractSum, termMilestones, termNumbers, unlockTerm,
+  periodReversed, postsUnder, previousShareOf, progressOf, reachMilestone, readExecution, removeTerm, setMilestones, setSettleBy, setTermLines, setTermQuantities, shareEntries, termContractSum, termMilestones, termNumbers, unlockTerm,
   updateTerm, visibleRows,
   type ChapterProgress, type ExecutionAmounts, type ExecutionChapterRow, type ExecutionPostRow, type ExecutionStatement, type PostFilter, type TermsOverview,
 } from '@/services/execution/executionStatement';
@@ -55,7 +55,7 @@ const tidy = (value: number) => Number(value.toPrecision(12));
 /** How a quantity reaches the store: as what this term adds, or as the stand up to this term. */
 type QuantityKind = 'term' | 'toDate';
 /** The entry columns. Chapters have their own, so Enter in a post never lands on a field that sets a whole chapter. */
-type Column = 'share' | 'toDate' | 'amount' | 'chapterShare';
+type Column = 'share' | 'toDate' | 'term' | 'amount' | 'chapterShare';
 
 /**
  * Entry field for a percentage, a quantity or an amount: commits on blur or
@@ -137,7 +137,7 @@ const DateField: React.FC<{ label: string; value: string | undefined; min?: stri
 };
 
 interface RowLabels {
-  share: string; quantity: string; amount: string; overrun: string; symbol: string; digits: number;
+  share: string; quantity: string; termQuantity: string; amount: string; overrun: string; symbol: string; digits: number;
   /** "Measurement lines": the button that folds them out under a post. */
   lines: string;
   /** Why a post with measurement lines cannot be typed in: it is the sum of that many lines. */
@@ -198,6 +198,10 @@ const PostRow = React.memo(function PostRow({ row, money, moneyKeepZero, labels,
           onCommit={(quantity) => onQuantity(row.id, 'toDate', quantity)} onClear={clear} />
       </td>
       <td className="oa-number">{money(row.toDateAmount)}</td>
+      <td className="exec-input" title={derivedTitle}>
+        <EntryField value={tidy(row.term)} column="term" placeholder={row.unit} disabled={locked || derived} label={`${labels.termQuantity}: ${name}`}
+          onCommit={(quantity) => onQuantity(row.id, 'term', quantity)} onClear={clear} />
+      </td>
       <td className="exec-input" title={derivedTitle}>
         {/* An amount is stored as the quantity it buys; without a price there is nothing to convert. */}
         <EntryField value={termAmount} column="amount" placeholder={labels.symbol} disabled={locked || derived || row.unitPrice === 0}
@@ -288,6 +292,7 @@ const ChapterRow: React.FC<{
       </td>
       <td />
       <td className="oa-number">{money(row.toDateAmount)}</td>
+      <td />
       <td className="oa-number">{money(row.termAmount)}</td>
       <Remaining row={row} money={moneyKeepZero} overrun={overrun} />
     </tr>
@@ -572,7 +577,7 @@ export const ExecutionView: React.FC = () => {
   const doneGroup = t('execution.doneToDate');
   const labels = useMemo<RowLabels>(
     () => ({
-      share: `${doneGroup}, %`, quantity: `${doneGroup}, ${tr('columns.quantity')}`,
+      share: `${doneGroup}, %`, quantity: `${doneGroup}, ${tr('columns.quantity')}`, termQuantity: `${t('execution.thisTerm')}, ${tr('columns.quantity')}`,
       amount: `${t('execution.thisTerm')}, ${tr('columns.amount')}`, overrun: t('execution.overrun'),
       symbol: currencySymbol(schedule.currency), digits: currencyDigits(schedule.currency),
       lines: t('workspace.origin.kind.measurement'), linesSum: (count: number) => t('workspace.origin.measurement', { count }),
@@ -661,9 +666,6 @@ export const ExecutionView: React.FC = () => {
           <button type="button" role="tab" className="exec-tab" aria-selected={mode === 'terms'} tabIndex={mode === 'terms' ? 0 : -1} onClick={() => pick(ALL_TERMS)}>
             <span className="exec-tab-name">{t('execution.viewAllTerms')}</span>
           </button>
-          <button type="button" role="tab" className="exec-tab" data-tab="milestones" aria-selected={mode === 'milestones'} tabIndex={mode === 'milestones' ? 0 : -1} onClick={() => { setMode('milestones'); setEditing(false); }}>
-            <span className="exec-tab-name">{t('execution.milestones')}</span>
-          </button>
           {execution.terms.map((candidate, index) => {
             const label = [termLabel(candidate, numbers[index]), candidate.locked && t('execution.lockedTab')].filter(Boolean).join(' · ');
             const name = <span className="exec-tab-name">{candidate.locked && <Padlock />}{t('execution.term', { number: numbers[index] })}</span>;
@@ -684,6 +686,10 @@ export const ExecutionView: React.FC = () => {
               </button>
             );
           })}
+          {/* The schedule of payment is no term: it comes after them, behind the button for a new one. */}
+          <button type="button" role="tab" className="exec-tab exec-tab--after" data-tab="milestones" aria-selected={mode === 'milestones'} tabIndex={mode === 'milestones' ? 0 : -1} onClick={() => { setMode('milestones'); setEditing(false); }}>
+            <span className="exec-tab-name">{t('execution.milestones')}</span>
+          </button>
         </div>
         <button type="button" className="exec-tab exec-tab-new" onClick={newTerm}>{t('execution.addTerm')}</button>
       </div>
@@ -742,7 +748,8 @@ export const ExecutionView: React.FC = () => {
       {mode === 'milestones' ? (
         <MilestonesTable execution={execution} numbers={numbers} chapters={chapters} contractSum={todaySum} money={moneyKeepZero} termTitle={termLabel}
           onMilestones={(milestones) => commitExecution(setMilestones(storedExecution(), milestones))}
-          onReach={(milestoneId, reachedIn) => commitExecution(reachMilestone(storedExecution(), milestoneId, reachedIn))} />
+          onReach={(milestoneId, reachedIn) => commitExecution(reachMilestone(storedExecution(), milestoneId, reachedIn))}
+          onSettleBy={(by) => commitExecution(setSettleBy(storedExecution(), by))} />
       ) : !posts ? <p className="oa-empty exec-empty">{t('execution.noPosts')}</p> : mode === 'terms' && overview ? (
         <TermsTable overview={overview} terms={execution.terms} numbers={numbers} collapsed={collapsed} contractSum={contractSum}
           money={money} moneyKeepZero={moneyKeepZero} termTitle={termLabel} collapseAll={collapseButton} onToggle={onToggle} onPick={pick} />
@@ -760,7 +767,7 @@ export const ExecutionView: React.FC = () => {
                 <th colSpan={4} scope="colgroup">{t('execution.budgeted')}</th>
                 {showPrevious && <th scope="colgroup">{t('execution.previous')}</th>}
                 <th colSpan={3} scope="colgroup">{doneGroup}</th>
-                <th scope="colgroup">{t('execution.thisTerm')}</th>
+                <th colSpan={2} scope="colgroup">{t('execution.thisTerm')}</th>
                 <th scope="colgroup">{t('execution.remaining')}</th>
               </tr>
               <tr>
@@ -774,13 +781,14 @@ export const ExecutionView: React.FC = () => {
                 <th scope="col" className="oa-number">%</th>
                 <th scope="col" className="oa-number" title={tr('columns.quantity')}>{tr('columns.quantityShort')}</th>
                 <th scope="col" className="oa-number">{tr('columns.amount')}</th>
+                <th scope="col" className="oa-number" title={tr('columns.quantity')}>{tr('columns.quantityShort')}</th>
                 <th scope="col" className="oa-number">{tr('columns.amount')}</th>
                 <th scope="col" className="oa-number">{tr('columns.amount')}</th>
               </tr>
             </thead>
             {/* A fresh body per term and per number notation: no field keeps text typed for another one. */}
             <tbody key={`${term.id}${decimalSeparator()}`}>
-              {rows.length === 0 && <tr><td colSpan={showPrevious ? 12 : 11} className="exec-nothing">{t('execution.noMatches')}</td></tr>}
+              {rows.length === 0 && <tr><td colSpan={showPrevious ? 13 : 12} className="exec-nothing">{t('execution.noMatches')}</td></tr>}
               {rows.map(row => row.kind === 'chapter'
                 ? <ChapterRow key={row.id} row={row} money={money} moneyKeepZero={moneyKeepZero} collapsed={collapsed.has(row.id)} showPrevious={showPrevious} locked={frozen} shareLabel={shareLabel}
                     overrun={labels.overrun} onToggle={onToggle} onShare={onShare} />
@@ -789,7 +797,7 @@ export const ExecutionView: React.FC = () => {
                     <PostRow row={row} money={money} moneyKeepZero={moneyKeepZero} labels={labels} showPrevious={showPrevious} locked={frozen} onQuantity={onQuantity}
                       lines={term.lines?.[row.id]?.length ?? 0} linesOpen={openLines.has(row.id)} onToggleLines={onToggleLines} />
                     {openLines.has(row.id) && (
-                      <TermLinesRow itemId={row.id} lines={term.lines?.[row.id] ?? NO_LINES} colSpan={showPrevious ? 11 : 10} depth={row.depth} unit={row.unit}
+                      <TermLinesRow itemId={row.id} lines={term.lines?.[row.id] ?? NO_LINES} colSpan={showPrevious ? 12 : 11} depth={row.depth} unit={row.unit}
                         name={[row.code, row.description].filter(Boolean).join(' ')} termQuantity={row.term} decimals={measurementDecimalsOf(schedule)} disabled={frozen} onLines={onLines} />
                     )}
                   </React.Fragment>
@@ -804,6 +812,7 @@ export const ExecutionView: React.FC = () => {
                 <td className="oa-number">{percentText(progressOf(statement.totals)) || '0%'}</td>
                 <td />
                 <td className="oa-number">{moneyKeepZero(statement.totals.toDateAmount)}</td>
+                <td />
                 <td className="oa-number">{moneyKeepZero(statement.totals.termAmount)}</td>
                 <Remaining row={statement.totals} money={moneyKeepZero} overrun={labels.overrun} />
               </tr>
@@ -816,6 +825,7 @@ export const ExecutionView: React.FC = () => {
                 <td className="oa-number">{percentText(progressOf(statement.totals)) || '0%'}</td>
                 <td />
                 <td className="oa-number">{moneyKeepZero(statement.totals.toDateAmount * factor)}</td>
+                <td />
                 <td className="oa-number">{moneyKeepZero(statement.totals.termAmount * factor)}</td>
                 <td className="oa-number">{moneyKeepZero(contractSum - statement.totals.toDateAmount * factor)}</td>
               </tr>

@@ -32,7 +32,10 @@
   /* The line under the band is drawn inside it, so the chosen tab can cover it. */
   box-shadow: inset 0 -1px var(--oa-border);
 }
-.exec-tablist { display: flex; align-items: stretch; flex-shrink: 0; }
+/* The list lays its tabs straight into the band, so the button for a new term can stand between the terms and the tabs after them. */
+.exec-tablist { display: contents; }
+.exec-tab-new { order: 1; }
+.exec-tab--after { order: 2; }
 .exec-tab {
   position: relative;
   display: inline-flex;
@@ -222,6 +225,7 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 .oa-table.exec-table td.exec-milestone-remove, .oa-table.exec-table td.exec-line-remove { width: 28px; padding: 0; text-align: center; }
 .exec-milestones-foot { display: flex; align-items: center; gap: 16px; padding: 6px 8px; font-size: var(--oa-size-label); color: var(--oa-text-secondary); }
 .exec-milestones-foot p { margin: 0; }
+.exec-settle-by { display: inline-flex; align-items: center; gap: 6px; }
 
 /* Measurement lines of a post in this term (issue #142): a small table under the post, as in the estimate. */
 .exec-description > .exec-lines-toggle:not(.has-lines) { color: var(--oa-text-disabled); }

@@ -23,12 +23,13 @@ Elke termijn is een tabblad boven de tabel. Klik op het tabblad van de termijn w
 
 ## Het uitgevoerde werk invullen
 
-Elke post heeft drie velden. Vul het veld in dat je weet; de andere twee rekenen mee.
+Elke post heeft vier velden. Vul het veld in dat je weet; de andere rekenen mee.
 
 | Veld | Wat je typt |
 | --- | --- |
 | **%** onder **Totaal gereed** | Hoe ver de post in totaal is, tot en met deze termijn |
 | **Hoev.** onder **Totaal gereed** | De hoeveelheid die in totaal gereed is, tot en met deze termijn |
+| **Hoev.** onder **Deze termijn** | De hoeveelheid die alleen deze termijn erbij komt, bijvoorbeeld 20 van de 869 m² |
 | **Bedrag** onder **Deze termijn** | Wat alleen deze termijn erbij komt, in geld |
 
 - `Enter` of pijl omlaag slaat de waarde op en gaat naar de post eronder; pijl omhoog slaat op en gaat naar de post erboven. Ergens anders klikken slaat ook op. `Esc` zet terug wat er stond, zolang je nog in het veld staat.
@@ -50,7 +51,7 @@ Heb je het werk van deze termijn opgemeten, dan leg je de meting zelf vast in pl
 3. Typ een omschrijving en vul **Aant.**, **Lengte**, **Breedte** en **Hoogte** in. Laat leeg wat niet meedoet; een negatief getal trekt af, bijvoorbeeld voor een sparing.
 4. Herhaal dit voor elke meting.
 
-Elke regel toont zijn uitkomst en onderaan staat de **Som**. Die som is wat de post er in deze termijn bij krijgt. De drie velden van de post laten de uitkomst zien en zijn uitgeschakeld zolang de post meetregels heeft; het pijltje van zo'n post is donkerder.
+Elke regel toont zijn uitkomst en onderaan staat de **Som**. Die som is wat de post er in deze termijn bij krijgt. De velden van de post laten de uitkomst zien en zijn uitgeschakeld zolang de post meetregels heeft; het pijltje van zo'n post is donkerder.
 
 - Had je voor deze termijn al een hoeveelheid getypt, dan neemt de eerste regel die over in **Aant.**.
 - Met **×** achter een regel haal je die weg. Zonder regels typ je de post weer gewoon in.

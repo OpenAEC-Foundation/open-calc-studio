@@ -517,14 +517,16 @@
     "milestoneReachedIn": "Uppnådd i",
     "milestoneNotYet": "inte än",
     "milestonesIntro": "Med en betalningsplan efter milstolpar betalar beställaren en fast andel av kontraktssumman när en milstolpe är uppnådd. Utan milstolpar följer underlaget för delbetalning hur långt arbetet har kommit.",
-    "milestonesBasis": "Underlaget för delbetalning räknar med dessa milstolpar.",
     "milestonesNotWhole": "Milstolparna summerar till {{percent}} %, inte 100 %.",
     "milestonesReached": "{{percent}} % uppnått",
     "milestoneChapter": "Hör till",
     "milestoneNoChapter": "inget",
     "milestonePick": "Välj {{term}}",
     "unlockConfirm": "Lås upp delbetalning {{number}}? Priserna och kontraktssumman som sparats med denna delbetalning tas bort; den räknas igen med dagens kalkyl.",
-    "overContract": "Arbetet hittills ligger på {{percent}} av kalkylen, så delbetalningen hamnar över kontraktssumman."
+    "overContract": "Arbetet hittills ligger på {{percent}} av kalkylen, så delbetalningen hamnar över kontraktssumman.",
+    "settleBy": "Delbetalningen räknas på",
+    "settleByWork": "det uppmätta arbetet",
+    "settleByMilestones": "dessa milstolpar"
   },
   "reportLogo": {
     "title": "Rapportlogotyp",
