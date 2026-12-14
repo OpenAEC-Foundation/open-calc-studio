@@ -89,7 +89,9 @@
     "quantityTitle": "مقدار کا کالم دکھائیں یا چھپائیں",
     "quantityUi2Title": "UI-2 میں لاگو نہیں: گھنٹوں کا کالم ہمیشہ رہتا ہے",
     "optionSetName": "اختیارات کا سیٹ {{n}}",
-    "optionName": "اختیار {{letter}}"
+    "optionName": "اختیار {{letter}}",
+    "resourceType": "لاگت کی قسم",
+    "resourceTypeTitle": "لاگت کی قسم کالم دکھائیں یا چھپائیں"
   },
   "budget": {
     "rows": "سطریں",

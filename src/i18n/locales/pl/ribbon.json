@@ -91,7 +91,9 @@
     "quantityTitle": "Pokaż lub ukryj kolumnę Ilość",
     "quantityUi2Title": "Nie dotyczy UI-2: kolumna Godziny jest zawsze widoczna",
     "optionSetName": "Zestaw opcji {{n}}",
-    "optionName": "Opcja {{letter}}"
+    "optionName": "Opcja {{letter}}",
+    "resourceType": "Rodzaj",
+    "resourceTypeTitle": "Pokaż lub ukryj kolumnę Rodzaj"
   },
   "budget": {
     "rows": "Wiersze",

@@ -1,10 +1,17 @@
 import type { StateCreator } from 'zustand';
 import { assignBranch } from '@/services/grid/branchAssignment';
 import { uiText } from '@/i18n/uiText';
-import type { CostItem, CostUnit, RowType, ExcelLink, QuantityLink, MeasurementLine, MeasurementColumn } from '@/types/costModel';
+import type { CostItem, CostSchedule, CostUnit, RowType, ExcelLink, QuantityLink, MeasurementLine, MeasurementColumn } from '@/types/costModel';
 import i18next from 'i18next';
 import { recalculateItems, effectiveTarieven } from '@/services/calculation/calculator';
 import { withVariantTotals } from '@/services/grid/variantTotals';
+import { variantItems } from '@/services/grid/variantScope';
+
+/** Met varianten aan: de ids van de actieve variant (uren verdelen raakt alleen die regels). */
+function visibleIdsOf(s: { items: CostItem[]; schedule?: CostSchedule }): ReadonlySet<string> | undefined {
+  if (!s.schedule?.branchesEnabled || !s.schedule.activeBranchId) return undefined;
+  return new Set(variantItems(s.items, s.schedule).map((it) => it.id));
+}
 import { prorateUrenForTariefGroep, prorateUrenAll, prorateUrenForChapter } from '@/services/calculation/urenProrate';
 import { createDefaultItems } from '@/data/defaultBudget';
 import { appendHistory, shouldTrackField } from '@/services/history/itemHistory';
@@ -472,6 +479,19 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
           if (field === 'normQuantity' && value == null && item.rowType === 'regel' && item.tariefGroep && item.normQuantity != null) {
             updated.laborPrice = null;
           }
+          // Tariefgroep weghalen op een regel met norm: ook dan kwam het loon uit
+          // norm × tarief en vervalt het; anders bleef het oude groepsloon staan.
+          if (field === 'tariefGroep' && !value && item.rowType === 'regel' && item.tariefGroep && item.normQuantity != null) {
+            updated.laborPrice = null;
+          }
+          // In UI-2 is de norm "uren per eenheid". Een regel zonder soort en
+          // zonder groep wordt dan arbeid, zodat zijn uren meetellen
+          // (labourHours.ts telt een norm zonder soort niet als uren). Geen
+          // tariefgroep zetten: dat rekent loon bij en verandert het totaal.
+          if (field === 'normQuantity' && value != null && item.rowType === 'regel' && (s as any).gridView === 'wpcalc'
+            && !item.resourceType && !item.tariefGroep) {
+            updated.resourceType = 'arbeid';
+          }
           if (field === 'quantityLink') updated.quantityOrigin = value ? captureQuantityOrigin(value as QuantityLink, s) : undefined;
           // Een andere hoeveelheid dan de som van de meetregels: de regels
           // kloppen dan niet meer en vervallen (#96). De grid vraagt dat
@@ -497,12 +517,15 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
           if (field === 'quantity' && item.rowType.startsWith('staart_')) {
             updated.staartPercentage = value;
           }
-          // When unit is set to 'uur': auto-set tariefGroep=A, resourceType=arbeid, normQuantity=1.
-          // Tariefgroep en norm alleen op een regel zonder norm en zonder prijs: anders
-          // rekent de tariefgroep een uurloon bij en verandert het totaal (knownbugs 5),
-          // of wordt een bewuste norm 0 een 1 (knownbugs 6).
-          if (field === 'unit' && value === 'uur' && item.rowType === 'regel') {
-            if (!updated.resourceType) updated.resourceType = 'arbeid';
+          // Arbeid in uren: tariefgroep A en norm 1, zodat de regel het groepstarief
+          // rekent. Eenheid uur maakt een regel niet meer zelf arbeid: wie materieel
+          // in uren huurt, kreeg dan loon en arbeidsuren (#165). Dus pas als de regel
+          // uur én soort Arbeid heeft, in welke volgorde je ze ook kiest.
+          // Alleen op een regel zonder norm en zonder prijs: anders rekent de
+          // tariefgroep een uurloon bij en verandert het totaal (knownbugs 5), of
+          // wordt een bewuste norm 0 een 1 (knownbugs 6).
+          if ((field === 'unit' || field === 'resourceType') && item.rowType === 'regel'
+            && updated.unit === 'uur' && updated.resourceType === 'arbeid') {
             const heeftPrijs = !!(updated.normUnitPrice || updated.materialPrice || updated.laborPrice);
             if (updated.normQuantity == null && !heeftPrijs) {
               if (!updated.tariefGroep) updated.tariefGroep = 'A';
@@ -916,7 +939,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
   prorateUrenByTariefGroep: (tariefGroep, newTotal) => {
     set((s: any) => {
       const tarieven = effectiveTarieven(s.schedule);
-      const rescaled = prorateUrenForTariefGroep(s.items, tariefGroep, newTotal);
+      const rescaled = prorateUrenForTariefGroep(s.items, tariefGroep, newTotal, visibleIdsOf(s));
       return { items: recalculateItems(rescaled, tarieven, s.schedule?.priceRounding, s.schedule?.measurementDecimals) };
     });
     markModified();
@@ -925,7 +948,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
   prorateUrenTotal: (newTotal: number) => {
     set((s: any) => {
       const tarieven = effectiveTarieven(s.schedule);
-      const rescaled = prorateUrenAll(s.items, newTotal);
+      const rescaled = prorateUrenAll(s.items, newTotal, visibleIdsOf(s));
       return { items: recalculateItems(rescaled, tarieven, s.schedule?.priceRounding, s.schedule?.measurementDecimals) };
     });
     markModified();
@@ -934,7 +957,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
   prorateUrenForChapter: (chapterId: string, newTotal: number) => {
     set((s: any) => {
       const tarieven = effectiveTarieven(s.schedule);
-      const rescaled = prorateUrenForChapter(s.items, chapterId, newTotal);
+      const rescaled = prorateUrenForChapter(s.items, chapterId, newTotal, visibleIdsOf(s));
       return { items: recalculateItems(rescaled, tarieven, s.schedule?.priceRounding, s.schedule?.measurementDecimals) };
     });
     markModified();

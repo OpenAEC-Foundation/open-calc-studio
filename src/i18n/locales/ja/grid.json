@@ -30,7 +30,9 @@
     "subcontracting": "下請",
     "costsPerUnit": "単位/日原価",
     "subtotal": "小計",
-    "branch": "分岐"
+    "branch": "分岐",
+    "resourceType": "種別",
+    "resourceTypeNone": "（なし）"
   },
   "abbr": {
     "code": "コード",
@@ -58,7 +60,8 @@
     "subcontracting": "下請",
     "costsPerUnit": "単/日",
     "subtotal": "小計",
-    "branch": "分岐"
+    "branch": "分岐",
+    "resourceType": "種別"
   },
   "tooltips": {
     "quantity": "個数\n計算行と（管理）内訳項目で使用\n単位のない数値",
@@ -83,7 +86,8 @@
     "wpSubcontracting": "下請費用\nresourceType=onderaannemer の行の合計",
     "wpCostsPerUnit": "単位あたり／1 日あたりの原価",
     "inschrijfVerrekenbaar": "予備費\nV=精算対象、A=見積\nN=精算対象外、F=仮計上",
-    "branch": "積算バリアント（分岐）— main／拡張／バリアント 1 など"
+    "branch": "積算バリアント（分岐）— main／拡張／バリアント 1 など",
+    "resourceType": "行の種別：労務、材料、機械、下請、暫定額。費用が入る列と、その行に時間があるかを決めます。"
   },
   "rowTypeAbbr": {
     "chapter": "工種",
@@ -129,7 +133,8 @@
     "hideColumns": "{{count}} 列を非表示",
     "cannotHide": "この列は構成情報を含むため非表示にできません",
     "showHide": "列の表示／非表示",
-    "showAll": "すべての列を表示"
+    "showAll": "すべての列を表示",
+    "explain": "{{name}} 列の説明"
   },
   "findReplace": {
     "searchPlaceholder": "検索…",

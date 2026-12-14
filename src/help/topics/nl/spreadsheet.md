@@ -1,7 +1,7 @@
 ---
 title: Rekenbladen en Excel-koppelingen
-section: estimate
-order: 70
+section: models
+order: 25
 keywords: spreadsheet, werkblad, subblad, rekenblad, cel, formule, excel, xlsx, hoeveelheid koppelen, hoeveelheid linken, excel bijwerken, nevenberekening
 ---
 

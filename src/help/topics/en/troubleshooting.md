@@ -20,7 +20,7 @@ Something does not work the way you expect? Look for your problem below. Still s
 
 **Some ribbon buttons are missing on the right.** The window is too narrow for the ribbon. Click the arrow at the end of the ribbon, or scroll with the mouse wheel over it.
 
-**My columns look different from a colleague's.** The grid has three displays: **UI-1**, **UI-2** and **Simple**. Switch under **Budget › Display**.
+**My columns look different from a colleague's.** The grid has three displays: **UI-1**, **UI-2** and **Simple**. Switch under **Budget › Display**. What each column means is explained in [Columns and calculations](help:columns).
 
 **Text is too small or too large.** Press `Ctrl+=` or `Ctrl+-`, or use the zoom controls at the right of the status bar. `Ctrl+0` goes back to 100%.
 

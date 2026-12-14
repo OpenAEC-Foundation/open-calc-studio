@@ -30,7 +30,9 @@
     "subcontracting": "Subantr.",
     "costsPerUnit": "Cost u/z",
     "subtotal": "Subtotal",
-    "branch": "Ramură"
+    "branch": "Ramură",
+    "resourceType": "Tip cost",
+    "resourceTypeNone": "(niciunul)"
   },
   "abbr": {
     "code": "cod",
@@ -58,7 +60,8 @@
     "subcontracting": "sub",
     "costsPerUnit": "c u/z",
     "subtotal": "subtot",
-    "branch": "ram"
+    "branch": "ram",
+    "resourceType": "tip cost"
   },
   "tooltips": {
     "quantity": "Bucăți (buc)\nPe liniile de calcul și pe articolele (de urmărire)\nNumăr adimensional",
@@ -83,7 +86,8 @@
     "wpSubcontracting": "Cheltuieli de subantrepriză\nSuma liniilor cu resourceType=onderaannemer",
     "wpCostsPerUnit": "Cost pe unitate/zi",
     "inschrijfVerrekenbaar": "Sumă provizionată\nV=Decontabil, A=Ofertă\nN=Nedecontabil, F=Fictiv",
-    "branch": "Variantă de deviz (ramură) — principală / extindere / varianta 1 etc."
+    "branch": "Variantă de deviz (ramură) — principală / extindere / varianta 1 etc.",
+    "resourceType": "Tipul liniei: manoperă, material, utilaj, subantrepriză sau sumă provizorie. Decide în ce coloană intră costul și dacă linia are ore."
   },
   "rowTypeAbbr": {
     "chapter": "capit",
@@ -129,7 +133,8 @@
     "hideColumns": "Ascundere a {{count}} coloane",
     "cannotHide": "Această coloană conține informații structurale și nu poate fi ascunsă",
     "showHide": "Afișare / ascundere coloane",
-    "showAll": "Afișare toate coloanele"
+    "showAll": "Afișare toate coloanele",
+    "explain": "Explicația coloanei {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Găsire…",

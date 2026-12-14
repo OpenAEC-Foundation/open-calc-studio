@@ -30,7 +30,9 @@
     "subcontracting": "Nachunt.",
     "costsPerUnit": "Kosten E/T",
     "subtotal": "Zwischensumme",
-    "branch": "Zweig"
+    "branch": "Zweig",
+    "resourceType": "Art",
+    "resourceTypeNone": "(keine)"
   },
   "abbr": {
     "code": "code",
@@ -58,7 +60,8 @@
     "subcontracting": "nu",
     "costsPerUnit": "k E/T",
     "subtotal": "zwsum",
-    "branch": "zweig"
+    "branch": "zweig",
+    "resourceType": "art"
   },
   "tooltips": {
     "quantity": "Anzahl (anz)\nAuf Kalkulationszeilen und (Teil-)Positionen\nDimensionslose Zahl",
@@ -83,7 +86,8 @@
     "wpSubcontracting": "Nachunternehmerkosten\nSumme der Zeilen mit resourceType=onderaannemer",
     "wpCostsPerUnit": "Kosten je Einheit/Tag",
     "inschrijfVerrekenbaar": "Bedarfsposition\nV=Abrechenbar, A=Angebot\nN=Nicht abrechenbar, F=Fiktiv",
-    "branch": "Kalkulationsvariante (Zweig) — main / Erweiterung / Variante 1 usw."
+    "branch": "Kalkulationsvariante (Zweig) — main / Erweiterung / Variante 1 usw.",
+    "resourceType": "Art der Zeile: Lohn, Material, Gerät, Nachunternehmer oder Bedarfsposition. Bestimmt, in welcher Spalte die Kosten stehen und ob die Zeile Stunden hat."
   },
   "rowTypeAbbr": {
     "chapter": "titel",
@@ -129,7 +133,8 @@
     "hideColumns": "{{count}} Spalten ausblenden",
     "cannotHide": "Diese Spalte enthält strukturelle Informationen und kann nicht ausgeblendet werden",
     "showHide": "Spalten ein-/ausblenden",
-    "showAll": "Alle Spalten einblenden"
+    "showAll": "Alle Spalten einblenden",
+    "explain": "Erklärung zur Spalte {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Suchen …",

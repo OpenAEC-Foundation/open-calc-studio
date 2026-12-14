@@ -30,7 +30,9 @@
     "subcontracting": "Taşeron",
     "costsPerUnit": "Maliyet b/g",
     "subtotal": "Ara toplam",
-    "branch": "Dal"
+    "branch": "Dal",
+    "resourceType": "Maliyet türü",
+    "resourceTypeNone": "(yok)"
   },
   "abbr": {
     "code": "kod",
@@ -58,7 +60,8 @@
     "subcontracting": "taş",
     "costsPerUnit": "m b/g",
     "subtotal": "ara t",
-    "branch": "dal"
+    "branch": "dal",
+    "resourceType": "maliyet türü"
   },
   "tooltips": {
     "quantity": "Adet (adet)\nHesap satırlarında ve (izleme) pozlarında\nBirimsiz sayı",
@@ -83,7 +86,8 @@
     "wpSubcontracting": "Taşeron giderleri\nresourceType=onderaannemer olan satırların toplamı",
     "wpCostsPerUnit": "Birim/gün başına maliyet",
     "inschrijfVerrekenbaar": "Öngörülen tutar\nV=Mahsuplu, A=Teklif\nN=Mahsupsuz, F=Fiktif",
-    "branch": "Keşif varyantı (dal) — ana / ek / varyant 1 vb."
+    "branch": "Keşif varyantı (dal) — ana / ek / varyant 1 vb.",
+    "resourceType": "Satırın türü: işçilik, malzeme, ekipman, taşeron veya ihtiyat bedeli. Maliyetin hangi sütuna gideceğini ve satırın saati olup olmadığını belirler."
   },
   "rowTypeAbbr": {
     "chapter": "bölüm",
@@ -129,7 +133,8 @@
     "hideColumns": "{{count}} sütunu gizle",
     "cannotHide": "Bu sütun yapısal bilgi taşır ve gizlenemez",
     "showHide": "Sütunları göster / gizle",
-    "showAll": "Tüm sütunları göster"
+    "showAll": "Tüm sütunları göster",
+    "explain": "{{name}} sütununun açıklaması"
   },
   "findReplace": {
     "searchPlaceholder": "Bul…",

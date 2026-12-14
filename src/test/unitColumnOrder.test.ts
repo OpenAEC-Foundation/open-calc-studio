@@ -11,7 +11,8 @@ describe('kolom Eenheid naast Aantal', () => {
     const k = keys('st');
     const i = k.indexOf('quantity');
     expect(k.slice(i, i + 6)).toEqual(['quantity', 'unit', 'productienorm', 'productiecapaciteit', 'hoeveelheid', 'verrekenbaar']);
-    expect(k.slice(0, i)).toEqual(['sortIndex', 'rowType', 'rowNumber', 'code', 'description']);
+    // #165: Soort staat tussen Omschrijving en Aantal.
+    expect(k.slice(0, i)).toEqual(['sortIndex', 'rowType', 'rowNumber', 'code', 'description', 'resourceType']);
   });
 
   it('Simple en UI-2: Eenheid direct na Aantal (ongewijzigd)', () => {

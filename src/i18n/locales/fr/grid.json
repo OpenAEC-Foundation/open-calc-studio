@@ -30,7 +30,9 @@
     "subcontracting": "Sous-trait.",
     "costsPerUnit": "Coût u/j",
     "subtotal": "Sous-total",
-    "branch": "Variante"
+    "branch": "Variante",
+    "resourceType": "Nature",
+    "resourceTypeNone": "(aucune)"
   },
   "abbr": {
     "code": "code",
@@ -58,7 +60,8 @@
     "subcontracting": "st",
     "costsPerUnit": "c u/j",
     "subtotal": "s-tot",
-    "branch": "var"
+    "branch": "var",
+    "resourceType": "nat."
   },
   "tooltips": {
     "quantity": "Nombre (nb)\nSur les lignes de calcul et les ouvrages (ou postes de suivi)\nNombre sans dimension",
@@ -83,7 +86,8 @@
     "wpSubcontracting": "Coûts de sous-traitance\nSomme des lignes avec resourceType=onderaannemer",
     "wpCostsPerUnit": "Coût par unité/jour",
     "inschrijfVerrekenbaar": "Provision\nV=Révisable, A=Offre\nN=Non révisable, F=Fictif",
-    "branch": "Variante de devis (branche) — principale / extension / variante 1, etc."
+    "branch": "Variante de devis (branche) — principale / extension / variante 1, etc.",
+    "resourceType": "Nature de la ligne : main-d’œuvre, matériau, matériel, sous-traitance ou somme provisionnelle. Détermine la colonne du coût et si la ligne a des heures."
   },
   "rowTypeAbbr": {
     "chapter": "lot  ",
@@ -129,7 +133,8 @@
     "hideColumns": "Masquer {{count}} colonnes",
     "cannotHide": "Cette colonne porte des informations de structure et ne peut pas être masquée",
     "showHide": "Afficher / masquer des colonnes",
-    "showAll": "Afficher toutes les colonnes"
+    "showAll": "Afficher toutes les colonnes",
+    "explain": "Explication de la colonne {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Rechercher…",

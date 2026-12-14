@@ -30,7 +30,9 @@
     "subcontracting": "Onderaann.",
     "costsPerUnit": "Kosten e/d",
     "subtotal": "Subtotaal",
-    "branch": "Variant"
+    "branch": "Variant",
+    "resourceType": "Soort",
+    "resourceTypeNone": "(geen)"
   },
   "abbr": {
     "code": "code",
@@ -58,7 +60,8 @@
     "subcontracting": "oa",
     "costsPerUnit": "k e/d",
     "subtotal": "subtot",
-    "branch": "branch"
+    "branch": "branch",
+    "resourceType": "soort"
   },
   "tooltips": {
     "quantity": "Aantal (aant)\nOp rekenregel en (bewakings)post\nDimensieloos getal",
@@ -74,16 +77,17 @@
     "paragraph": "Paragraafnummer",
     "wpPrice": "Prijs per eenheid / middel",
     "wpNorm": "Productienorm",
-    "wpHours": "Uren (berekend: aant × norm)",
+    "wpHours": "Arbeidsuren\nregel: aant × norm, of het aantal bij arbeid in uur zonder norm\npost: som van de regels",
     "wpTarief": "Tariefgroep (A/B/C)",
-    "wpLabour": "Loonkosten\nSom van regels met resourceType=arbeid",
-    "wpMaterial": "Materiaalkosten\nSom van regels met resourceType=materiaal",
-    "wpEquipment": "Materieelkosten\nSom van regels met resourceType=materieel",
-    "wpProvisionalSum": "Stelpostkosten\nSom van regels met resourceType=overig",
-    "wpSubcontracting": "Onderaannemingskosten\nSom van regels met resourceType=onderaannemer",
-    "wpCostsPerUnit": "Kosten per eenheid/dag",
+    "wpLabour": "Loonkosten\nregel: aantal × loon per eenheid; bij soort arbeid ook de prijs\nbij een onderaannemer leeg\npost en +: som van de regels eronder",
+    "wpMaterial": "Materiaalkosten\nregel met soort materiaal of zonder soort: het bedrag min het loon\npost en +: som van de regels eronder",
+    "wpEquipment": "Materieelkosten\nregel met soort materieel: het bedrag min het loon\npost en +: som van de regels eronder",
+    "wpProvisionalSum": "Stelpostkosten\nregel met soort overig: het bedrag min het loon\npost en +: som van de regels eronder",
+    "wpSubcontracting": "Onderaannemingskosten\nregel met soort onderaannemer: het hele bedrag\npost en +: som van de regels eronder",
+    "wpCostsPerUnit": "Kosten per eenheid\nregel: prijs + loon per eenheid\npost: bedrag ÷ aantal",
     "inschrijfVerrekenbaar": "Stelpost\nV=Verrekenbaar, A=Aanbod\nN=Niet verrekenbaar, F=Fictief",
-    "branch": "Begrotingsvariant (branch) — main / aanbouw / variant 1 etc."
+    "branch": "Begrotingsvariant (branch) — main / aanbouw / variant 1 etc.",
+    "resourceType": "Soort van de rekenregel: arbeid, materiaal, materieel, onderaanneming of stelpost. Bepaalt in welke kolom het geld staat en of de regel uren heeft."
   },
   "rowTypeAbbr": {
     "chapter": "hfdst",
@@ -129,7 +133,8 @@
     "hideColumns": "Verberg {{count}} kolommen",
     "cannotHide": "Deze kolom is nodig voor de structuur en kan niet verborgen worden",
     "showHide": "Kolommen tonen / verbergen",
-    "showAll": "Alle kolommen tonen"
+    "showAll": "Alle kolommen tonen",
+    "explain": "Uitleg over kolom {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Zoeken…",

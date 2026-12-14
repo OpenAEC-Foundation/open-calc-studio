@@ -30,7 +30,9 @@
     "subcontracting": "Underentr.",
     "costsPerUnit": "Kostn. e/d",
     "subtotal": "Delsumma",
-    "branch": "Gren"
+    "branch": "Gren",
+    "resourceType": "Kostnadstyp",
+    "resourceTypeNone": "(ingen)"
   },
   "abbr": {
     "code": "kod",
@@ -58,7 +60,8 @@
     "subcontracting": "uentr",
     "costsPerUnit": "k e/d",
     "subtotal": "delsum",
-    "branch": "gren"
+    "branch": "gren",
+    "resourceType": "kostnadstyp"
   },
   "tooltips": {
     "quantity": "Antal (ant)\nPå kalkylrader och (styr)poster\nDimensionslöst tal",
@@ -83,7 +86,8 @@
     "wpSubcontracting": "Kostnader för underentreprenad\nSumma av rader med resourceType=onderaannemer",
     "wpCostsPerUnit": "Kostnad per enhet/dag",
     "inschrijfVerrekenbaar": "Avsatt belopp\nV=Reglerbar, A=Anbud\nN=Ej reglerbar, F=Fiktiv",
-    "branch": "Kalkylvariant (gren) — main / utökning / variant 1 osv."
+    "branch": "Kalkylvariant (gren) — main / utökning / variant 1 osv.",
+    "resourceType": "Radens typ: arbete, material, maskiner, underentreprenad eller reserverat belopp. Avgör i vilken kolumn kostnaden hamnar och om raden har timmar."
   },
   "rowTypeAbbr": {
     "chapter": "kapit",
@@ -129,7 +133,8 @@
     "hideColumns": "Dölj {{count}} kolumner",
     "cannotHide": "Den här kolumnen bär strukturinformation och kan inte döljas",
     "showHide": "Visa / dölj kolumner",
-    "showAll": "Visa alla kolumner"
+    "showAll": "Visa alla kolumner",
+    "explain": "Förklaring av kolumnen {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Sök …",

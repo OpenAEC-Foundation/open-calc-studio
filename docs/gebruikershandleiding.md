@@ -16,17 +16,18 @@ Installeren: kies het installatiebestand voor je computer onder [Downloads](../R
   - [Begeleid begroten](#begeleid-begroten)
 - Begroten
   - [Regels en opbouw](#regels-en-opbouw)
+  - [Kolommen en berekeningen](#kolommen-en-berekeningen)
+  - [Kolommen in UI-2 en uren](#kolommen-in-ui-2-en-uren)
   - [Bewerken en ongedaan maken](#bewerken-en-ongedaan-maken)
   - [Uren en opslagen](#uren-en-opslagen)
   - [Prijsbibliotheken](#prijsbibliotheken)
   - [Meetregels](#meetregels)
   - [Voorbeeld: een wand meten en begroten](#voorbeeld-een-wand-meten-en-begroten)
   - [Varianten](#varianten)
-  - [Van planning naar calculatie](#van-planning-naar-calculatie)
-  - [Rekenbladen en Excel-koppelingen](#rekenbladen-en-excel-koppelingen)
 - Bestanden en uitwisseling
   - [Opslaan, openen en herstellen](#opslaan-openen-en-herstellen)
   - [Bestanden importeren](#bestanden-importeren)
+  - [Van planning naar calculatie](#van-planning-naar-calculatie)
   - [Bestanden exporteren](#bestanden-exporteren)
   - [Prijsbronnen en updates](#prijsbronnen-en-updates)
 - Rapporten
@@ -34,6 +35,7 @@ Installeren: kies het installatiebestand voor je computer onder [Downloads](../R
 - Tekeningen en modellen
   - [Hoeveelheden uit een bouwmodel (IFC)](#hoeveelheden-uit-een-bouwmodel-ifc)
   - [Meten op een PDF-tekening](#meten-op-een-pdf-tekening)
+  - [Rekenbladen en Excel-koppelingen](#rekenbladen-en-excel-koppelingen)
   - [Waar komt een hoeveelheid vandaan](#waar-komt-een-hoeveelheid-vandaan)
 - Controleren en assistent
   - [De begroting nalopen in het Controlecentrum](#de-begroting-nalopen-in-het-controlecentrum)
@@ -222,6 +224,127 @@ Het paneel **Structuur** links toont de begroting als boom. Klik op een regel om
 
 Staat de cursor op een tekstregel of witregel, dan krijgt het lint een extra tabblad: **Tekstopmaak**. Daar maak je de tekst **Vet**, **Cursief** of onderstreept (**Onderstr.**), **Groter** of **Kleiner**, lijn je hem **Links**, **Midden** of **Rechts** uit, of kies je **Opmaak wissen**.
 
+## Kolommen en berekeningen
+
+Lees deze pagina als je wilt weten hoe het bedrag van een regel ontstaat, of wat een kolom in **UI-1** of **Simple** betekent. **UI-2** en de uren staan in [Kolommen in UI-2 en uren](#kolommen-in-ui-2-en-uren).
+
+Een begroting heeft één set getallen. De weergaven **UI-1**, **UI-2** en **Simple** tonen die met andere kolommen. Je wisselt onder **Begroting › Weergave**. Een kolom verbergen doe je met de rechtermuisknop op de kolomkop.
+
+### Rekenregel en post
+
+Het loon per eenheid bepaalt hoe een rekenregel rekent:
+
+| Rekenregel | Bedrag |
+|---|---|
+| zonder norm, of met loon per eenheid | Aantal × (prijs + loon per eenheid) |
+| met norm, zonder loon | Aantal × norm ÷ capaciteit × prijs |
+
+Met een norm en een tariefgroep is het loon per eenheid norm ÷ capaciteit × tarief van de groep. Zonder norm houdt een regel zijn eigen loon, ook als het groepstarief verandert. Dat loon komt uit een import, de voorbeeldbegroting of het veld **Loon per eenheid** in [Begeleid begroten](#begeleid-begroten). Een lege capaciteit telt als 1.
+
+Een begrotingspost telt de bedragen van de regels eronder op. Zonder regels, of als die samen niets opleveren, rekent hij met zijn eigen prijs: Aantal × prijs. De eenheidsprijs van een post is bedrag ÷ aantal; een ander aantal op een post met regels verandert dus alleen de eenheidsprijs.
+
+#### Voorbeeld
+
+In de voorbeeldbegroting heeft de post **Ontgraven bouwput** (92 m³) twee regels:
+
+| Regel | Berekening | Bedrag |
+|---|---|---|
+| Graafmachine, materieel | 18 uur × € 80 | € 1.440,00 |
+| Grondwerker, arbeid, groep B, zonder norm | 14 uur × € 60 eigen loon | € 840,00 |
+| De post | € 1.440 + € 840 | € 2.280,00 |
+
+De eenheidsprijs van de post is € 2.280 ÷ 92 = € 24,78 per m³. De grondwerker heeft geen norm en houdt dus zijn € 60, ook als groep B een ander tarief heeft.
+
+### Kolommen in elke weergave
+
+| Kolom | Wat je ziet | Bewerkbaar op |
+|---|---|---|
+| **ID** | Volgnummer van de rij | — |
+| **Type** | Soort regel, afgekort (niet in Simple) | — |
+| **Nr** | Nummer volgens de opbouw (01, 01.01); een hoofdstuk bovenaan toont zijn code. Dubbelklik om een STABU- of NL-SfB-code voor **Code** te kiezen | — |
+| **Omschrijving** | De tekst van de regel | elke regel |
+| **Aantal** | Getypt, uit meetregels (**Σ**) of uit een koppeling | rekenregel, post |
+| **Eenheid** | m², uur, st enzovoort | rekenregel, post, tekstregel |
+| **Soort** | Arbeid, Materiaal, Materieel, Onderaannemer of Stelpost: bepaalt in welke kolom het bedrag valt en of er uren zijn. Aan en uit met **Begroting › Weergave › Soort**. Eenheid uur maakt een regel niet vanzelf Arbeid | rekenregel |
+| **Variant** | Alleen als [varianten](#varianten) aan staan | — |
+
+### UI-1
+
+UI-1 laat zien hoe een regel uit norm en capaciteit rekent.
+
+| Kolom | Wat je ziet | Bewerkbaar op |
+|---|---|---|
+| **Code** | Eigen code, bijvoorbeeld uit een import | elke regel |
+| **Prod.norm** | Norm per eenheid, bijvoorbeeld uren per m² | rekenregel |
+| **Prod.cap.** | Capaciteit, de deler van de norm | rekenregel |
+| **Hoeveelheid** | Regel: Aantal × norm ÷ capaciteit. Post: het aantal | post (wijzigt het aantal) |
+| **Verr.** | V verrekenbaar, A aanbod, N niet verrekenbaar, F fictief | hoofdstuk |
+| **Prijs/middel** | Prijs per eenheid middel; op een post de eigen prijs | rekenregel, post |
+| **Eenheidsprijs** | Regel: het bedrag van de regel. Begrotingspost: bedrag ÷ aantal. Bewakingspost: som van de regels | — |
+| **Bedrag** | Post en hoofdstuk: som van alles eronder; leeg op een rekenregel | — |
+
+De knop **Hoeveelheid** onder **Begroting › Weergave** toont of verbergt de kolom Hoeveelheid.
+
+### Simple
+
+Simple heeft naast de gewone kolommen alleen **Code**, **Prijs**, **Eenheidsprijs** en **Totaal**, met dezelfde betekenis als hierboven. Ook de kolom **Soort** staat hier: kies **Arbeid**, dan telt het bedrag als loon en niet als materiaal. Een norm of loon zie je hier niet, maar een regel rekent er wel mee. Is Aantal × Prijs niet gelijk aan de Eenheidsprijs, kijk dan in UI-1 (norm en capaciteit) of UI-2 (loon).
+
+De inschrijfstaat is geen weergave van het grid maar een rapport: **Rapportage › Inschrijfstaat**. Zie [Rapporten, afdrukken en PDF](#rapporten-afdrukken-en-pdf).
+
+## Kolommen in UI-2 en uren
+
+Lees deze pagina als je in **UI-2** werkt: het bedrag verdeeld naar soort kosten, en de arbeidsuren. Hoe het bedrag van een regel ontstaat, staat in [Kolommen en berekeningen](#kolommen-en-berekeningen).
+
+Een hoofdstukrij toont in UI-2 alleen nummer, codes en omschrijving; zijn totalen staan op de regel **+** eronder. Alleen hoofdstukken bovenaan krijgen zo'n regel. Een paragraaf telt mee in de **+** van zijn hoofdstuk.
+
+### Kolommen
+
+| Kolom | Wat je ziet | Bewerkbaar op |
+|---|---|---|
+| **Hst** | Code van het hoofdstuk bovenaan | hoofdstuk. Typ je op een paragraafrij in Hst, dan verandert de code van de paragraaf |
+| **Paragraaf** | Code van de paragraaf | — |
+| **Prijs** | Prijs per eenheid; op een post de eigen prijs | rekenregel, post |
+| **Norm** | Uren of verbruik per eenheid | rekenregel |
+| **Uren** | Arbeidsuren, zie hieronder | regel **+** |
+| **Tar.** | Tariefgroep A, B of C, of **geen groep** (dan geen groepsloon); tarieven in [Uren en opslagen](#uren-en-opslagen) | rekenregel |
+| **Loon** t/m **Onderaann.** | Het bedrag, verdeeld naar soort | — |
+| **Kosten e/d** | Regel: prijs + loon per eenheid. Post: bedrag ÷ aantal | — |
+| **Subtotaal** | Regel: het bedrag. Begrotingspost: bedrag ÷ aantal. Bewakingspost: som van de regels. **+**: som van Loon t/m Onderaann. | — |
+| **Totaal** | Post: het bedrag. **+**: het bedrag van het hoofdstuk. Leeg op een rekenregel | — |
+
+### Loon, Materiaal, Materieel, Stelpost en Onderaann.
+
+Elke rekenregel verdeelt zijn bedrag over deze kolommen:
+
+- **Loon** is Aantal × loon per eenheid. Bij soort **Arbeid** staat ook de prijs in Loon.
+- Bij soort **Materieel** gaat de prijs naar Materieel, bij **Stelpost** naar Stelpost. Bij **Materiaal** en bij een regel zonder soort gaat hij naar Materiaal.
+- Bij soort **Onderaannemer** gaat het hele bedrag naar Onderaann.
+
+De soort kies je in de kolom **Soort**, zie [Kolommen en berekeningen](#kolommen-en-berekeningen). Een dubbelklik op een rekenregel in een van deze kolommen kan ook: **Loon** maakt er Arbeid van, **Materiaal** Materiaal, **Materieel** Materieel, **Stelpost** Stelpost en **Onderaann.** Onderaannemer.
+
+### Kosten e/d
+
+Op een rekenregel is **Kosten e/d** de prijs plus het loon per eenheid. Bij een regel met norm en zonder loon is Aantal × Kosten e/d daarom niet het bedrag (zie [Kolommen en berekeningen](#kolommen-en-berekeningen)); het bedrag staat bij **Subtotaal**.
+
+### Uren
+
+| Rekenregel | Uren |
+|---|---|
+| met norm en een tariefgroep (welke soort ook; de groep geeft het loon) | Aantal × norm ÷ capaciteit |
+| met norm, zonder tariefgroep, soort **Arbeid** | Aantal × norm ÷ capaciteit |
+| zonder norm, eenheid uur, soort **Arbeid** (of een tariefgroep en geen soort) | het aantal |
+| alle andere regels (Materiaal, Materieel, Onderaannemer of Stelpost zonder groep; een norm zonder soort en zonder groep, zoals kg per m² uit UI-1; Arbeid in m² zonder norm) | leeg |
+| post en de regel **+** | som van de uren eronder, binnen de actieve variant |
+
+Op een rekenregel of post typ je geen uren: je verandert **Aantal** of **Norm**. Op de regel **+** van een hoofdstuk typ je wel uren; de normen eronder schalen dan naar rato mee. Hoe dat werkt, staat bij [Uren en opslagen](#uren-en-opslagen).
+
+### Waarom is mijn getal zo?
+
+- **Uren op een post zijn niet het aantal van de post.** Een post van 28 m² met 6 arbeidsuren eronder toont 6 bij Uren; de 28 staat bij Aantal.
+- **Een norm typen in UI-2** op een regel zonder soort en zonder tariefgroep maakt er Arbeid van; het bedrag staat dan onder Loon. Heeft de regel een prijs, dan rekent hij Aantal × norm × prijs.
+- **Eenheid uur maakt een regel niet vanzelf Arbeid.** Huur je materieel in uren, kies dan soort **Materieel**. Kies je **Arbeid** op een regel in uren zonder prijs en zonder norm, dan krijgt hij tariefgroep A en norm 1 en rekent hij met het tarief van groep A.
+- **Σ bij Aantal.** Het aantal van de post komt uit zijn [meetregels](#meetregels); de uren komen uit de rekenregels.
+
 ## Bewerken en ongedaan maken
 
 Hier lees je hoe je waarden in het grid wijzigt, regels kopieert en verplaatst, fouten terugdraait en tekst terugvindt in een grote begroting.
@@ -282,11 +405,12 @@ In de weergave **Uren & opslagen** stel je de uurtarieven in, controleer je het 
 
 De bovenste tabel telt de uren van alle rekenregels op, per tariefgroep (A, B en C). De tariefgroep van een regel kies je in de kolom **Tar.** van het grid (weergave **UI-2**).
 
-- **Uren** is het aantal maal de norm van de regels in die groep.
+- **Uren** zijn de arbeidsuren van de regels in die groep. Welke regels uren hebben, lees je bij [Kolommen in UI-2 en uren](#kolommen-in-ui-2-en-uren).
 - **Tarief** is het uurtarief van de groep. Typ je een nieuw tarief, dan wordt het loon van elke regel met een norm in die groep opnieuw berekend.
-- **Totaal** is uren maal tarief.
+- **Totaal** is uren maal tarief; een regel met een eigen uurloon telt met dat loon.
+- Regels met uren maar zonder tariefgroep staan in de rij **geen groep**.
 
-Je kunt ook een nieuw aantal uren typen voor een groep of voor het totaal. Het programma past dan de normen van de regels naar rato aan. Handig als je op een bekend aantal uren wilt uitkomen.
+Je kunt ook een nieuw aantal uren typen voor een groep of voor het totaal, of op de regel **+** van een hoofdstuk in UI-2. Het programma past dan de normen van de regels naar rato aan. Handig als je op een bekend aantal uren wilt uitkomen. Uren zonder norm (eenheid uur, eigen uurloon) schalen niet mee: die tellen als vast deel, en een totaal dat lager is dan dat vaste deel, wordt genegeerd. Heeft een groep zulke uren, dan kun je de uren van die groep en het totaal hier niet typen; typ ze dan op de regel **+** in UI-2.
 
 ### Staartkosten
 
@@ -315,7 +439,7 @@ Het bedrag bovenin het scherm, **Begroting · excl. btw**, is het totaal exclusi
 
 ### Het rastertotaal uitklappen
 
-Klik op het pijltje van de totaalregel onder de begroting. Je ziet directe kosten, opslagen (ook oude geïmporteerde opslagen), afronding, totaal exclusief btw, totale btw en totaal inclusief btw. Zonder btw eindigt het overzicht bij exclusief btw. Klik op **Opslagen** om **Uren & opslagen** te openen. De app onthoudt de open/dicht-keuze; het werkt in alle vier rasterweergaven en volgt de gekozen variant.
+Klik op het pijltje van de totaalregel onder de begroting. Je ziet directe kosten, opslagen (ook oude geïmporteerde opslagen), afronding, totaal exclusief btw, totale btw en totaal inclusief btw. Zonder btw eindigt het overzicht bij exclusief btw. Klik op **Opslagen** om **Uren & opslagen** te openen. De app onthoudt de open/dicht-keuze; het werkt in UI-1, UI-2 en Simple en volgt de gekozen variant.
 
 Het overzicht leest de berekende bedragen en past btw of prijzen niet aan. Apart afgeronde schermbedragen kunnen bij optellen een kleinste valuta-eenheid verschillen.
 
@@ -472,83 +596,6 @@ zijn voorouders. Een doelvariant waarin de bovenliggende rij ontbreekt is
 uitgeschakeld: selecteer dan ook die bovenliggende rij. Toewijzen verplaatst de
 bestaande rijen en maakt geen extra kopieën voor andere varianten.
 
-## Van planning naar calculatie
-
-Heb je een planning gemaakt in Open Planner Studio, dan open je die hier als begroting. De fasen en taken worden de opbouw van je begroting, en de mensen en middelen die op een taak staan worden regels met uren en tarief.
-
-### Een planning openen
-
-1. Sla de planning in Open Planner Studio op. Dat geeft een .ifc-bestand.
-2. Kies hier **Bestand › Openen** en kies dat bestand. **Bestand › Importeren › Uit IFC-bestand** werkt ook.
-3. Lees het venster **Importmeldingen**: daar staat wat er is ingelezen en wat niet.
-
-De planning opent als nieuwe begroting. Een begroting die je open had, blijft zoals hij is.
-
-### Wat er van de planning overkomt
-
-| In de planning | In de begroting |
-| --- | --- |
-| Fase | Hoofdstuk, met dezelfde nummering |
-| Taak | Begrotingspost met hoeveelheid 1 post |
-| Mijlpaal | Tekstregel "Mijlpaal: …" met de datum |
-| Mensen, ploeg, onderaannemer, materieel | Regel met uren × tarief |
-| Materiaal | Regel met hoeveelheid per dag × werkdagen |
-| Vast bedrag | Regel met dat bedrag |
-
-De uren rekent Calc zoals de planner: aantal per dag × werkdagen × uren per werkdag uit de kalender van de planning. Twee mensen op een taak van 5 werkdagen van 8 uur geven dus 80 uur, niet 5 × 24. Hoe een regel is uitgerekend, en de duur en datums van de taak, zie je bij **Notities** in het paneel **Eigenschappen**.
-
-Het tarief staat op de regel zelf. Heeft iemand in de planning geen tarief, dan is het bedrag van die regel 0 tot je een prijs invult. Een taak zonder toegewezen mensen of middelen blijft een lege post.
-
-### Wat je zelf nog doet
-
-Een planning zegt hoe lang iets duurt, niet hoeveel je maakt. Vul daarom zelf aan:
-
-- de hoeveelheden van het werk, zoals m² of m³;
-- materiaalprijzen;
-- de opslagen en de btw, bij [Uren en opslagen](#uren-en-opslagen).
-
-Relaties tussen taken, kalenders, voorwaarden, baselines en voortgang komen niet over. Heeft de planning al voortgang, dan zijn de uren de geplande uren van de hele taak.
-
-### Alleen een CSV
-
-Een CSV-export uit Open Planner Studio kun je inlezen met **Bestand › Importeren › Excel / CSV**. Calc herkent het bestand en slaat het koppelen van kolommen over. Een CSV heeft alleen de taken, zonder mensen, uren of tarieven; open daarom liever het .ifc-bestand.
-
-## Rekenbladen en Excel-koppelingen
-
-Soms heb je voor een hoeveelheid een nevenberekening nodig die niet in meetregels past: een wapeningsstaat, een mengverhouding, een telling uit een tabel. Daarvoor heeft de begroting eigen rekenbladen, en een hoeveelheid kun je koppelen aan een cel in zo'n blad of in een Excel-bestand.
-
-### Rekenbladen in de begroting
-
-De bladen worden met de begroting opgeslagen.
-
-- Open ze met **Rekenbladen** in het menu links, of met **Nieuw blad** op het tabblad **Spreadsheet**.
-- Elk blad heeft onderin een eigen tab. Klik op **+** om er een toe te voegen; klik met de rechtermuisknop op een tab om te **Hernoemen** of te **Verwijderen**.
-- Typ waarden of formules in de cellen. Het tabblad **Spreadsheet** heeft knoppen voor vet, uitlijning, getalnotatie, decimalen en tekstgrootte.
-- Met **Terug naar begroting** ga je terug naar de begroting.
-
-### Een hoeveelheid aan een cel koppelen
-
-1. Klik in de begroting met de rechtermuisknop op de post of regel waarvan je de hoeveelheid wilt koppelen.
-2. Kies **🔗 Hoeveelheid linken (spreadsheet/PDF/IFC)...**.
-3. Kies op het tabblad **Spreadsheet** van het venster het **Werkblad** en typ de **Celreferentie**, bijvoorbeeld A5.
-4. Controleer de **Waarde** die je ziet en klik op **Link cel**.
-
-De hoeveelheid neemt de waarde van de cel over, en in de hoeveelheidskolom verschijnt een koppelingsicoon. Verander je de cel later, dan verandert de hoeveelheid mee. Waar een hoeveelheid vandaan komt, lees je bij [Herkomst van een hoeveelheid](#waar-komt-een-hoeveelheid-vandaan).
-
-Om de koppeling weg te halen, klik je met de rechtermuisknop op de regel en kies je **Verwijder hoeveelheid-link**.
-
-### Een hoeveelheid aan een Excel-bestand koppelen
-
-1. Klik met de rechtermuisknop op de regel en kies **Link naar Excel...**.
-2. Klik op **Bestand kiezen...** en kies een Excel-bestand (.xlsx, .xls, .ods of .csv).
-3. Kies het werkblad, klik op de cel en klik op **Selecteren**.
-
-De waarde van de cel wordt de hoeveelheid. Een cel met een Excel-fout, of een formule die nooit in Excel is berekend, heeft geen bruikbare waarde: open het bestand in Excel, sla het op en kies opnieuw.
-
-Is het Excel-bestand veranderd, klik dan op het tabblad **Begroting** op **Update Excel** om alle gekoppelde cellen opnieuw in te lezen. Die knop verschijnt zodra de begroting een Excel-koppeling heeft, en het opnieuw inlezen werkt in de desktop-app.
-
-> Meetregels en een gekoppelde hoeveelheid gaan niet samen: een koppeling haalt de meetregels van die post weg, nadat je dat hebt bevestigd.
-
 ## Opslaan, openen en herstellen
 
 Op deze pagina lees je hoe je begroting wordt bewaard, hoe je hem weer opent en wat het programma doet om je werk te beschermen.
@@ -646,6 +693,47 @@ Kon iets niet precies worden ingelezen, dan zie je in het venster **Importmeldin
 ### Heel grote bestanden
 
 Een Excel- of CSV-bestand mag hoogstens 64 MB groot zijn, met hoogstens 100.000 rijen, 1.024 kolommen en twee miljoen cellen, en het inlezen mag hoogstens 30 seconden duren. Is het bestand groter, dan krijg je een melding en wordt er niets ingelezen. Splits het bestand, of haal bladen en kolommen weg die je niet nodig hebt.
+
+## Van planning naar calculatie
+
+Heb je een planning gemaakt in Open Planner Studio, dan open je die hier als begroting. De fasen en taken worden de opbouw van je begroting, en de mensen en middelen die op een taak staan worden regels met uren en tarief.
+
+### Een planning openen
+
+1. Sla de planning in Open Planner Studio op. Dat geeft een .ifc-bestand.
+2. Kies hier **Bestand › Openen** en kies dat bestand. **Bestand › Importeren › Uit IFC-bestand** werkt ook.
+3. Lees het venster **Importmeldingen**: daar staat wat er is ingelezen en wat niet.
+
+De planning opent als nieuwe begroting. Een begroting die je open had, blijft zoals hij is.
+
+### Wat er van de planning overkomt
+
+| In de planning | In de begroting |
+| --- | --- |
+| Fase | Hoofdstuk, met dezelfde nummering |
+| Taak | Begrotingspost met hoeveelheid 1 post |
+| Mijlpaal | Tekstregel "Mijlpaal: …" met de datum |
+| Mensen, ploeg, onderaannemer, materieel | Regel met uren × tarief |
+| Materiaal | Regel met hoeveelheid per dag × werkdagen |
+| Vast bedrag | Regel met dat bedrag |
+
+De uren rekent Calc zoals de planner: aantal per dag × werkdagen × uren per werkdag uit de kalender van de planning. Twee mensen op een taak van 5 werkdagen van 8 uur geven dus 80 uur, niet 5 × 24. Hoe een regel is uitgerekend, en de duur en datums van de taak, zie je bij **Notities** in het paneel **Eigenschappen**.
+
+Het tarief staat op de regel zelf. Heeft iemand in de planning geen tarief, dan is het bedrag van die regel 0 tot je een prijs invult. Een taak zonder toegewezen mensen of middelen blijft een lege post.
+
+### Wat je zelf nog doet
+
+Een planning zegt hoe lang iets duurt, niet hoeveel je maakt. Vul daarom zelf aan:
+
+- de hoeveelheden van het werk, zoals m² of m³;
+- materiaalprijzen;
+- de opslagen en de btw, bij [Uren en opslagen](#uren-en-opslagen).
+
+Relaties tussen taken, kalenders, voorwaarden, baselines en voortgang komen niet over. Heeft de planning al voortgang, dan zijn de uren de geplande uren van de hele taak.
+
+### Alleen een CSV
+
+Een CSV-export uit Open Planner Studio kun je inlezen met **Bestand › Importeren › Excel / CSV**. Calc herkent het bestand en slaat het koppelen van kolommen over. Een CSV heeft alleen de taken, zonder mensen, uren of tarieven; open daarom liever het .ifc-bestand.
 
 ## Bestanden exporteren
 
@@ -845,6 +933,42 @@ Hoeveelheid en eenheid van die regel worden de gemeten waarde en volgen voortaan
 > Met **Importeer Open PDF-metingen** haal je metingen binnen die in het aparte programma Open PDF Studio zijn gemaakt, als je dat gebruikt.
 
 Zelf uitmeten met maten in de begroting zelf staat bij [Afmetingenstaat](#meetregels).
+
+## Rekenbladen en Excel-koppelingen
+
+Soms heb je voor een hoeveelheid een nevenberekening nodig die niet in meetregels past: een wapeningsstaat, een mengverhouding, een telling uit een tabel. Daarvoor heeft de begroting eigen rekenbladen, en een hoeveelheid kun je koppelen aan een cel in zo'n blad of in een Excel-bestand.
+
+### Rekenbladen in de begroting
+
+De bladen worden met de begroting opgeslagen.
+
+- Open ze met **Rekenbladen** in het menu links, of met **Nieuw blad** op het tabblad **Spreadsheet**.
+- Elk blad heeft onderin een eigen tab. Klik op **+** om er een toe te voegen; klik met de rechtermuisknop op een tab om te **Hernoemen** of te **Verwijderen**.
+- Typ waarden of formules in de cellen. Het tabblad **Spreadsheet** heeft knoppen voor vet, uitlijning, getalnotatie, decimalen en tekstgrootte.
+- Met **Terug naar begroting** ga je terug naar de begroting.
+
+### Een hoeveelheid aan een cel koppelen
+
+1. Klik in de begroting met de rechtermuisknop op de post of regel waarvan je de hoeveelheid wilt koppelen.
+2. Kies **🔗 Hoeveelheid linken (spreadsheet/PDF/IFC)...**.
+3. Kies op het tabblad **Spreadsheet** van het venster het **Werkblad** en typ de **Celreferentie**, bijvoorbeeld A5.
+4. Controleer de **Waarde** die je ziet en klik op **Link cel**.
+
+De hoeveelheid neemt de waarde van de cel over, en in de hoeveelheidskolom verschijnt een koppelingsicoon. Verander je de cel later, dan verandert de hoeveelheid mee. Waar een hoeveelheid vandaan komt, lees je bij [Herkomst van een hoeveelheid](#waar-komt-een-hoeveelheid-vandaan).
+
+Om de koppeling weg te halen, klik je met de rechtermuisknop op de regel en kies je **Verwijder hoeveelheid-link**.
+
+### Een hoeveelheid aan een Excel-bestand koppelen
+
+1. Klik met de rechtermuisknop op de regel en kies **Link naar Excel...**.
+2. Klik op **Bestand kiezen...** en kies een Excel-bestand (.xlsx, .xls, .ods of .csv).
+3. Kies het werkblad, klik op de cel en klik op **Selecteren**.
+
+De waarde van de cel wordt de hoeveelheid. Een cel met een Excel-fout, of een formule die nooit in Excel is berekend, heeft geen bruikbare waarde: open het bestand in Excel, sla het op en kies opnieuw.
+
+Is het Excel-bestand veranderd, klik dan op het tabblad **Begroting** op **Update Excel** om alle gekoppelde cellen opnieuw in te lezen. Die knop verschijnt zodra de begroting een Excel-koppeling heeft, en het opnieuw inlezen werkt in de desktop-app.
+
+> Meetregels en een gekoppelde hoeveelheid gaan niet samen: een koppeling haalt de meetregels van die post weg, nadat je dat hebt bevestigd.
 
 ## Waar komt een hoeveelheid vandaan
 
@@ -1159,7 +1283,7 @@ Werkt iets niet zoals je verwacht? Zoek je probleem hieronder op. Kom je er niet
 
 **Rechts in het lint ontbreken knoppen.** Het venster is te smal voor het lint. Klik op het pijltje aan het eind van het lint, of scrol met het muiswiel eroverheen.
 
-**Mijn kolommen zien er anders uit dan bij een collega.** Het grid heeft drie weergaven: **UI-1**, **UI-2** en **Simple**. Wissel onder **Begroting › Weergave**.
+**Mijn kolommen zien er anders uit dan bij een collega.** Het grid heeft drie weergaven: **UI-1**, **UI-2** en **Simple**. Wissel onder **Begroting › Weergave**. Wat elke kolom betekent, staat bij [Kolommen en berekeningen](#kolommen-en-berekeningen).
 
 **De tekst is te klein of te groot.** Druk op `Ctrl+=` of `Ctrl+-`, of gebruik de zoomknoppen rechts in de statusbalk. Met `Ctrl+0` ga je terug naar 100%.
 

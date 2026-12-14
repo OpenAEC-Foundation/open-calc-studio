@@ -90,7 +90,9 @@
     "quantityTitle": "Прикажи или сакриј колону Количина",
     "quantityUi2Title": "Није применљиво у UI-2: колона Часови увек остаје",
     "optionSetName": "Скуп опција {{n}}",
-    "optionName": "Опција {{letter}}"
+    "optionName": "Опција {{letter}}",
+    "resourceType": "Врста трошка",
+    "resourceTypeTitle": "Прикажи или сакриј колону Врста трошка"
   },
   "budget": {
     "rows": "Редови",

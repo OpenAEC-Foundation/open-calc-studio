@@ -446,7 +446,7 @@ export interface GridColumn {
   width: number;
   minWidth: number;
   editable: boolean;
-  type: 'text' | 'number' | 'currency' | 'computed' | 'unit-select' | 'vn-select' | 'tarief-select';
+  type: 'text' | 'number' | 'currency' | 'computed' | 'unit-select' | 'vn-select' | 'tarief-select' | 'resource-select';
   align: 'left' | 'right' | 'center';
   tooltip?: string;
 }

@@ -30,7 +30,9 @@
     "subcontracting": "उपठेका",
     "costsPerUnit": "लागत/इ.",
     "subtotal": "उपकुल",
-    "branch": "ब्रांच"
+    "branch": "ब्रांच",
+    "resourceType": "लागत प्रकार",
+    "resourceTypeNone": "(कोई नहीं)"
   },
   "abbr": {
     "code": "कोड",
@@ -58,7 +60,8 @@
     "subcontracting": "उपठे",
     "costsPerUnit": "ला/इ",
     "subtotal": "उपकुल",
-    "branch": "शाखा"
+    "branch": "शाखा",
+    "resourceType": "लागत प्रकार"
   },
   "tooltips": {
     "quantity": "संख्या (cnt)\nगणना पंक्तियों और (निगरानी) मदों पर\nमात्रकरहित संख्या",
@@ -83,7 +86,8 @@
     "wpSubcontracting": "उपठेका लागत\nresourceType=onderaannemer वाली पंक्तियों का योग",
     "wpCostsPerUnit": "प्रति इकाई/दिन लागत",
     "inschrijfVerrekenbaar": "प्रावधानिक राशि\nV=समायोज्य, A=प्रस्ताव\nN=असमायोज्य, F=काल्पनिक",
-    "branch": "अनुमान वैरिएंट (ब्रांच) — main / extension / variant 1 आदि"
+    "branch": "अनुमान वैरिएंट (ब्रांच) — main / extension / variant 1 आदि",
+    "resourceType": "पंक्ति का प्रकार: श्रम, सामग्री, उपकरण, उप-ठेका या आरक्षित राशि। तय करता है कि लागत किस कॉलम में जाए और पंक्ति में घंटे हैं या नहीं।"
   },
   "rowTypeAbbr": {
     "chapter": "अध्या",
@@ -129,7 +133,8 @@
     "hideColumns": "{{count}} कॉलम छिपाएँ",
     "cannotHide": "इस कॉलम में संरचनात्मक जानकारी है, इसे छिपाया नहीं जा सकता",
     "showHide": "कॉलम दिखाएँ / छिपाएँ",
-    "showAll": "सभी कॉलम दिखाएँ"
+    "showAll": "सभी कॉलम दिखाएँ",
+    "explain": "{{name}} कॉलम की व्याख्या"
   },
   "findReplace": {
     "searchPlaceholder": "ढूँढें…",

@@ -1,7 +1,7 @@
 ---
 title: From planning to an estimate
-section: estimate
-order: 70
+section: files
+order: 25
 keywords: Open Planner Studio, Planner, planning, schedule, tasks, phases, milestones, hours, duration, working days, resources, crew, rate, IFC, CSV
 ---
 

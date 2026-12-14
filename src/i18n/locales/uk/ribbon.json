@@ -91,7 +91,9 @@
     "quantityTitle": "Показати або приховати стовпець «Обсяг»",
     "quantityUi2Title": "Не застосовується в UI-2: стовпець «Години» завжди залишається",
     "optionSetName": "Набір опцій {{n}}",
-    "optionName": "Опція {{letter}}"
+    "optionName": "Опція {{letter}}",
+    "resourceType": "Вид",
+    "resourceTypeTitle": "Показати або сховати стовпець Вид"
   },
   "budget": {
     "rows": "Рядки",

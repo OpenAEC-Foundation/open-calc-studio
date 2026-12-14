@@ -30,7 +30,9 @@
     "subcontracting": "Subempr.",
     "costsPerUnit": "Custo un/d",
     "subtotal": "Subtotal",
-    "branch": "Variante"
+    "branch": "Variante",
+    "resourceType": "Tipo de custo",
+    "resourceTypeNone": "(nenhum)"
   },
   "abbr": {
     "code": "cód",
@@ -58,7 +60,8 @@
     "subcontracting": "sub",
     "costsPerUnit": "c un/d",
     "subtotal": "subtot",
-    "branch": "var"
+    "branch": "var",
+    "resourceType": "tipo de custo"
   },
   "tooltips": {
     "quantity": "Número (nº)\nEm linhas de cálculo e artigos (ou artigos de controlo)\nNúmero adimensional",
@@ -83,7 +86,8 @@
     "wpSubcontracting": "Custos de subempreitada\nSoma das linhas com resourceType=onderaannemer",
     "wpCostsPerUnit": "Custo por unidade/dia",
     "inschrijfVerrekenbaar": "Verba\nV=Revisível, A=Proposta\nN=Não revisível, F=Fictício",
-    "branch": "Variante do orçamento (ramo) — principal / ampliação / variante 1, etc."
+    "branch": "Variante do orçamento (ramo) — principal / ampliação / variante 1, etc.",
+    "resourceType": "Tipo da linha: mão de obra, material, equipamento, subempreitada ou verba provisória. Decide em que coluna fica o custo e se a linha tem horas."
   },
   "rowTypeAbbr": {
     "chapter": "capít",
@@ -129,7 +133,8 @@
     "hideColumns": "Ocultar {{count}} colunas",
     "cannotHide": "Esta coluna contém informação estrutural e não pode ser ocultada",
     "showHide": "Mostrar / ocultar colunas",
-    "showAll": "Mostrar todas as colunas"
+    "showAll": "Mostrar todas as colunas",
+    "explain": "Explicação da coluna {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Localizar…",

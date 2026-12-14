@@ -30,7 +30,9 @@
     "subcontracting": "উপ-ঠিকা",
     "costsPerUnit": "খরচ/এ.",
     "subtotal": "উপমোট",
-    "branch": "ব্রাঞ্চ"
+    "branch": "ব্রাঞ্চ",
+    "resourceType": "খরচের ধরন",
+    "resourceTypeNone": "(কোনোটি নয়)"
   },
   "abbr": {
     "code": "কোড",
@@ -58,7 +60,8 @@
     "subcontracting": "উপঠি",
     "costsPerUnit": "খ/এ",
     "subtotal": "উপমোট",
-    "branch": "শাখা"
+    "branch": "শাখা",
+    "resourceType": "খরচের ধরন"
   },
   "tooltips": {
     "quantity": "সংখ্যা (cnt)\nগণনা লাইন ও (পর্যবেক্ষণ) আইটেমে\nএককবিহীন সংখ্যা",
@@ -83,7 +86,8 @@
     "wpSubcontracting": "উপ-ঠিকার খরচ\nresourceType=onderaannemer লাইনগুলোর যোগফল",
     "wpCostsPerUnit": "প্রতি একক/দিনে খরচ",
     "inschrijfVerrekenbaar": "প্রভিশনাল সাম\nV=সমন্বয়যোগ্য, A=প্রস্তাব\nN=সমন্বয়যোগ্য নয়, F=কাল্পনিক",
-    "branch": "প্রাক্কলন ভ্যারিয়েন্ট (ব্রাঞ্চ) — main / extension / variant 1 ইত্যাদি"
+    "branch": "প্রাক্কলন ভ্যারিয়েন্ট (ব্রাঞ্চ) — main / extension / variant 1 ইত্যাদি",
+    "resourceType": "সারির ধরন: শ্রম, উপকরণ, যন্ত্রপাতি, উপ-ঠিকা বা সংরক্ষিত অর্থ। খরচ কোন কলামে যাবে এবং সারিতে ঘণ্টা আছে কি না তা ঠিক করে।"
   },
   "rowTypeAbbr": {
     "chapter": "অধ্যায়",
@@ -129,7 +133,8 @@
     "hideColumns": "{{count}} কলাম লুকান",
     "cannotHide": "এই কলামে কাঠামোগত তথ্য আছে, এটি লুকানো যায় না",
     "showHide": "কলাম দেখান / লুকান",
-    "showAll": "সব কলাম দেখান"
+    "showAll": "সব কলাম দেখান",
+    "explain": "{{name}} কলামের ব্যাখ্যা"
   },
   "findReplace": {
     "searchPlaceholder": "খুঁজুন…",

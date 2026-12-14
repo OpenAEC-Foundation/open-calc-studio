@@ -89,7 +89,9 @@
     "quantityTitle": "Mostra o amaga la columna Amidament",
     "quantityUi2Title": "No aplicable a UI-2: la columna Hores sempre es manté",
     "optionSetName": "Conjunt d'opcions {{n}}",
-    "optionName": "Opció {{letter}}"
+    "optionName": "Opció {{letter}}",
+    "resourceType": "Tipus de cost",
+    "resourceTypeTitle": "Mostra o amaga la columna Tipus de cost"
   },
   "budget": {
     "rows": "Línies",

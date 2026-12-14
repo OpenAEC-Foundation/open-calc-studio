@@ -226,3 +226,10 @@
   }
   .help-article { padding: 16px 16px 32px; }
 }
+
+/* "Uitleg over deze kolom": de gezochte rij of het kopje licht even op. */
+.help-article tr.help-target td,
+.help-article h3.help-target {
+  background: var(--theme-accent-soft);
+  transition: background 0.4s;
+}

@@ -44,6 +44,9 @@ const GRID_COLUMN_DEFS: ColumnDef[] = [
   // de eigen code van de begroting moet zichtbaar zijn naast het berekende Nr.
   { key: 'code', labelKey: 'columns.code', abbrKey: 'abbr.code', width: 80, minWidth: 32, editable: true, type: 'text', align: 'left' },
   { key: 'description', labelKey: 'columns.description', abbrKey: 'abbr.description', width: 380, minWidth: 120, editable: true, type: 'text', align: 'left' },
+  // Soort van een rekenregel (arbeid, materiaal, ...): bepaalt in welke
+  // kolom zijn geld staat en of hij uren heeft. Aan/uit met de lintknop Soort.
+  { key: 'resourceType', labelKey: 'columns.resourceType', abbrKey: 'abbr.resourceType', width: 104, minWidth: 60, editable: true, type: 'resource-select', align: 'left', tooltipKey: 'tooltips.resourceType' },
   { key: 'quantity', labelKey: 'columns.quantity', abbrKey: 'abbr.quantity', width: 80, minWidth: 50, editable: true, type: 'number', align: 'center', tooltipKey: 'tooltips.quantity' },
   { key: 'unit', labelKey: 'columns.unit', abbrKey: 'abbr.unit', width: 55, minWidth: 45, editable: true, type: 'unit-select', align: 'center', tooltipKey: 'tooltips.unit' },
   { key: 'productienorm', labelKey: 'columns.productienorm', abbrKey: 'abbr.productienorm', width: 80, minWidth: 50, editable: true, type: 'number', align: 'center', tooltipKey: 'tooltips.productienorm' },
@@ -63,6 +66,9 @@ const WPCALC_COLUMN_DEFS: ColumnDef[] = [
   { key: 'paragraphCode', labelKey: 'columns.paragraph', abbrKey: 'abbr.paragraph', width: 65, minWidth: 40, editable: false, type: 'computed', align: 'center', tooltipKey: 'tooltips.paragraph' },
   { key: 'rowNumber', labelKey: 'columns.nr', width: 50, minWidth: 40, editable: true, type: 'text', align: 'center' },
   { key: 'description', labelKey: 'columns.description', abbrKey: 'abbr.description', width: 240, minWidth: 120, editable: true, type: 'text', align: 'left' },
+  // Soort van een rekenregel (arbeid, materiaal, ...): bepaalt in welke
+  // kolom zijn geld staat en of hij uren heeft. Aan/uit met de lintknop Soort.
+  { key: 'resourceType', labelKey: 'columns.resourceType', abbrKey: 'abbr.resourceType', width: 104, minWidth: 60, editable: true, type: 'resource-select', align: 'left', tooltipKey: 'tooltips.resourceType' },
   { key: 'quantity', labelKey: 'columns.quantity', abbrKey: 'abbr.quantity', width: 70, minWidth: 45, editable: true, type: 'number', align: 'right' },
   { key: 'unit', labelKey: 'columns.unit', abbrKey: 'abbr.unit', width: 50, minWidth: 30, editable: true, type: 'unit-select', align: 'center' },
   { key: 'normUnitPrice', labelKey: 'columns.price', abbrKey: 'abbr.price', width: 70, minWidth: 50, editable: true, type: 'currency', align: 'right', tooltipKey: 'tooltips.wpPrice' },
@@ -99,6 +105,8 @@ const SIMPLE_COLUMN_DEFS: ColumnDef[] = [
   // Eigen code van de begroting (bijv. uit Presto: "12.01") naast het berekende Nr (#95).
   { key: 'code', labelKey: 'columns.code', abbrKey: 'abbr.code', width: 80, minWidth: 32, editable: true, type: 'text', align: 'left' },
   { key: 'description', labelKey: 'columns.description', abbrKey: 'abbr.description', width: 420, minWidth: 150, editable: true, type: 'text', align: 'left' },
+  // Soort (#165): ook in Simple, anders valt alles onder Materiaal. Aan en uit via het lint.
+  { key: 'resourceType', labelKey: 'columns.resourceType', abbrKey: 'abbr.resourceType', width: 104, minWidth: 60, editable: true, type: 'resource-select', align: 'left', tooltipKey: 'tooltips.resourceType' },
   { key: 'quantity', labelKey: 'columns.quantity', abbrKey: 'abbr.quantity', width: 80, minWidth: 50, editable: true, type: 'number', align: 'right' },
   { key: 'unit', labelKey: 'columns.unit', abbrKey: 'abbr.unit', width: 55, minWidth: 40, editable: true, type: 'unit-select', align: 'center' },
   { key: 'normUnitPrice', labelKey: 'columns.price', abbrKey: 'abbr.price', width: 90, minWidth: 60, editable: true, type: 'currency', align: 'right' },
@@ -171,6 +179,7 @@ const COLUMN_FIELD: Record<string, string> = {
   hoeveelheid: 'quantity',
   uren: 'quantity',
   chapterCode: 'code',
+  tarief: 'tariefGroep',
 };
 export function columnFieldKey(colKey: string): string {
   return COLUMN_FIELD[colKey] ?? colKey;
@@ -181,10 +190,17 @@ export function valueColumnKey(colKey: string): string {
   return colKey === 'uren' ? 'hoeveelheid' : colKey;
 }
 
-/** De knop Hoeveelheid in het lint toont of verbergt alleen de kolom Hoeveelheid; de kolom Uren heeft een eigen sleutel. */
-export function hiddenByQuantityToggle(colKey: string, _gridView: GridView, showHoeveelheid: boolean): boolean {
+/**
+ * Kolommen die een lintknop aan- en uitzet: Hoeveelheid (UI-1) en Soort
+ * (UI-1, UI-2 en Simple). De kolom Uren heeft een eigen sleutel en blijft staan.
+ */
+export function hiddenByQuantityToggle(colKey: string, _gridView: GridView, showHoeveelheid: boolean, showSoort = false): boolean {
+  if (colKey === 'resourceType') return !showSoort;
   return colKey === 'hoeveelheid' && !showHoeveelheid;
 }
+
+/** De soorten die je in de kolom Soort kiest; '' is "geen soort". */
+export const RESOURCE_TYPE_OPTIONS = ['arbeid', 'materiaal', 'materieel', 'onderaannemer', 'overig', ''] as const;
 
 /** Whether a column may be hidden by the user. */
 export function isColumnHideable(colKey: string): boolean {
@@ -247,12 +263,17 @@ export function isCellEditable(colKey: string, rowType: string, _gridView?: Grid
   }
   // Hoeveelheid/Uren: alleen direct invulbaar op tekstregel
   // Op begrotingspost/bewakingspost is dit een berekende som
+  // UI-2 Uren op een post is de som van de uren eronder (#165): niet
+  // invulbaar. Het aantal van de post staat in de eigen kolom Aantal.
+  if (colKey === 'uren') return rowType === 'tekstregel';
   if (isHoursColumn(colKey)) {
     // Op (bewakings)posten toont de hoeveelheid-kolom het Aantal — bewerken
     // schrijft naar quantity (zelfde mapping als de editor). Op regels blijft
     // hoeveelheid berekend (aant × pnorm / pcap).
     return rowType === 'tekstregel' || rowType === 'begrotingspost' || rowType === 'bewakingspost';
   }
+  // Soort: alleen op een rekenregel
+  if (colKey === 'resourceType') return rowType === 'regel';
   // Prijs/middel: rekenregel, begrotingspost, bewakingspost
   if (colKey === 'normUnitPrice') {
     return rowType === 'regel' || rowType === 'begrotingspost' || rowType === 'bewakingspost';

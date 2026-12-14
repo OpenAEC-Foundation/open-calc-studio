@@ -3005,6 +3005,11 @@
       "signature": "() => void",
       "parameters": []
     },
+    "toggleSoort": {
+      "group": "Ui",
+      "signature": "() => void",
+      "parameters": []
+    },
     "toggleReportShowQuantities": {
       "group": "Ui",
       "signature": "() => void",

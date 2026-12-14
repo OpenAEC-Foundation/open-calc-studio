@@ -15,6 +15,7 @@ import { effectiveTarieven, getStaartBreakdown } from '@/services/calculation/ca
 import { isStagartRowType } from '@/types/costModel';
 import { makeReportContext, type ReportContext } from '@/i18n/reportI18n';
 import { formatReportDate } from '@/utils/localDate';
+import { regelHours } from '@/services/calculation/labourHours';
 
 function esc(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -121,9 +122,14 @@ function computeBouw1Rows(items: CostItem[], schedule: CostSchedule): Bouw1Row[]
     if (item.rowType === 'regel') {
       // Uren volgens de canonieke normformule: aantal × norm / capaciteit
       // (zoals calculator.ts en urenProrate.ts — normFactor is een deler).
-      uren = (item.quantity ?? 0) * (item.normQuantity ?? 0);
-      if (item.normFactor != null && item.normFactor !== 0) uren /= item.normFactor;
-      if (item.normDivisor != null && item.normDivisor !== 0) uren /= item.normDivisor;
+      // Kolom Uren: dezelfde regel als het grid en Uren & opslagen
+      // (labourHours.ts), dus ook arbeid direct in uren en geen beton- of %-norm.
+      uren = regelHours(item);
+      // De loon/materiaal-schatting hieronder (regel zonder soort) blijft de
+      // norm als uren nemen, zodat de bedragen per kolom niet verschuiven.
+      let normUren = (item.quantity ?? 0) * (item.normQuantity ?? 0);
+      if (item.normFactor != null && item.normFactor !== 0) normUren /= item.normFactor;
+      if (item.normDivisor != null && item.normDivisor !== 0) normUren /= item.normDivisor;
 
       // Get tarief for this row
       const tg = item.tariefGroep ?? 'A';
@@ -144,7 +150,7 @@ function computeBouw1Rows(items: CostItem[], schedule: CostSchedule): Bouw1Row[]
         // No resource type set: if has normUnitPrice, try to figure from pricing
         if (item.normUnitPrice != null && item.normUnitPrice > 0) {
           // Has a unit price set: materiaal-like
-          const laborPart = uren * tarief;
+          const laborPart = normUren * tarief;
           if (laborPart > 0) {
             loon = laborPart;
             materiaal = total - laborPart;
@@ -152,8 +158,8 @@ function computeBouw1Rows(items: CostItem[], schedule: CostSchedule): Bouw1Row[]
           } else {
             materiaal = total;
           }
-        } else if (uren > 0) {
-          loon = uren * tarief;
+        } else if (normUren > 0) {
+          loon = normUren * tarief;
           if (total > loon) {
             materiaal = total - loon;
           } else {

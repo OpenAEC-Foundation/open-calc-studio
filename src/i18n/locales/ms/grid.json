@@ -30,7 +30,9 @@
     "subcontracting": "Subkon.",
     "costsPerUnit": "Kos u/h",
     "subtotal": "Jumlah kecil",
-    "branch": "Cabang"
+    "branch": "Cabang",
+    "resourceType": "Jenis kos",
+    "resourceTypeNone": "(tiada)"
   },
   "abbr": {
     "code": "kod",
@@ -58,7 +60,8 @@
     "subcontracting": "subkn",
     "costsPerUnit": "k u/h",
     "subtotal": "jumkcl",
-    "branch": "cabang"
+    "branch": "cabang",
+    "resourceType": "jenis kos"
   },
   "tooltips": {
     "quantity": "Bilangan (bil)\nPada baris pengiraan dan butiran (pemantauan)\nNombor tanpa unit",
@@ -83,7 +86,8 @@
     "wpSubcontracting": "Kos subkontrak\nHasil tambah baris dengan resourceType=onderaannemer",
     "wpCostsPerUnit": "Kos bagi setiap unit/hari",
     "inschrijfVerrekenbaar": "Wang peruntukan\nV=boleh dikira semula, A=tawaran\nN=tidak boleh dikira semula, F=fiktif",
-    "branch": "Varian anggaran (cabang) — utama / lanjutan / varian 1 dsb."
+    "branch": "Varian anggaran (cabang) — utama / lanjutan / varian 1 dsb.",
+    "resourceType": "Jenis baris: buruh, bahan, jentera, subkontraktor atau peruntukan sementara. Menentukan lajur kos dan sama ada baris mempunyai jam."
   },
   "rowTypeAbbr": {
     "chapter": "bab  ",
@@ -129,7 +133,8 @@
     "hideColumns": "Sembunyikan {{count}} lajur",
     "cannotHide": "Lajur ini membawa maklumat struktur dan tidak boleh disembunyikan",
     "showHide": "Papar / sembunyikan lajur",
-    "showAll": "Papar semua lajur"
+    "showAll": "Papar semua lajur",
+    "explain": "Penerangan lajur {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Cari…",

@@ -30,7 +30,9 @@
     "subcontracting": "Alváll.",
     "costsPerUnit": "Költség e/n",
     "subtotal": "Részösszeg",
-    "branch": "Ág"
+    "branch": "Ág",
+    "resourceType": "Fajta",
+    "resourceTypeNone": "(nincs)"
   },
   "abbr": {
     "code": "kód",
@@ -58,7 +60,8 @@
     "subcontracting": "alv",
     "costsPerUnit": "k e/n",
     "subtotal": "rész",
-    "branch": "ág"
+    "branch": "ág",
+    "resourceType": "fajta"
   },
   "tooltips": {
     "quantity": "Darab (db)\nSzámítási sorokon és (ellenőrző) tételeken\nMértékegység nélküli szám",
@@ -83,7 +86,8 @@
     "wpSubcontracting": "Alvállalkozói költségek\nA resourceType=onderaannemer sorok összege",
     "wpCostsPerUnit": "Költség egységenként/naponta",
     "inschrijfVerrekenbaar": "Előirányzat\nV=Elszámolásos, A=Ajánlati\nN=Nem elszámolásos, F=Fiktív",
-    "branch": "Költségvetési változat (ág) — fő / bővítés / 1. változat stb."
+    "branch": "Költségvetési változat (ág) — fő / bővítés / 1. változat stb.",
+    "resourceType": "A sor fajtája: munkadíj, anyag, gép, alvállalkozás vagy tartalékkeret. Meghatározza, melyik oszlopba kerül a költség, és van-e a sornak órája."
   },
   "rowTypeAbbr": {
     "chapter": "fejez",
@@ -129,7 +133,8 @@
     "hideColumns": "{{count}} oszlop elrejtése",
     "cannotHide": "Ez az oszlop szerkezeti információt hordoz, és nem rejthető el",
     "showHide": "Oszlopok megjelenítése / elrejtése",
-    "showAll": "Minden oszlop megjelenítése"
+    "showAll": "Minden oszlop megjelenítése",
+    "explain": "Magyarázat: {{name}} oszlop"
   },
   "findReplace": {
     "searchPlaceholder": "Keresés…",

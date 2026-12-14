@@ -89,7 +89,9 @@
     "quantityTitle": "Vis eller skjul kolonnen Mengde",
     "quantityUi2Title": "Gjelder ikke i UI-2: kolonnen Timer vises alltid",
     "optionSetName": "Opsjonsgruppe {{n}}",
-    "optionName": "Opsjon {{letter}}"
+    "optionName": "Opsjon {{letter}}",
+    "resourceType": "Kostnadstype",
+    "resourceTypeTitle": "Vis eller skjul kolonnen Kostnadstype"
   },
   "budget": {
     "rows": "Linjer",

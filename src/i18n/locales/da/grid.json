@@ -30,7 +30,9 @@
     "subcontracting": "Underentr.",
     "costsPerUnit": "Omk. e/d",
     "subtotal": "Subtotal",
-    "branch": "Gren"
+    "branch": "Gren",
+    "resourceType": "Art",
+    "resourceTypeNone": "(ingen)"
   },
   "abbr": {
     "code": "kode",
@@ -58,7 +60,8 @@
     "subcontracting": "uentr",
     "costsPerUnit": "o e/d",
     "subtotal": "subtot",
-    "branch": "gren"
+    "branch": "gren",
+    "resourceType": "art"
   },
   "tooltips": {
     "quantity": "Antal (ant)\nPå beregningslinjer og (styrings)poster\nDimensionsløst tal",
@@ -83,7 +86,8 @@
     "wpSubcontracting": "Underentrepriseomkostninger\nSum af linjer med resourceType=onderaannemer",
     "wpCostsPerUnit": "Omkostninger pr. enhed/dag",
     "inschrijfVerrekenbaar": "Afsat beløb\nV=Regulerbar, A=Tilbud\nN=Ikke regulerbar, F=Fiktiv",
-    "branch": "Budgetvariant (gren) — main / udvidelse / variant 1 osv."
+    "branch": "Budgetvariant (gren) — main / udvidelse / variant 1 osv.",
+    "resourceType": "Linjens art: arbejdsløn, materiale, materiel, underentreprise eller reguleringsbeløb. Afgør hvilken kolonne udgiften står i, og om linjen har timer."
   },
   "rowTypeAbbr": {
     "chapter": "kapit",
@@ -129,7 +133,8 @@
     "hideColumns": "Skjul {{count}} kolonner",
     "cannotHide": "Denne kolonne indeholder strukturoplysninger og kan ikke skjules",
     "showHide": "Vis / skjul kolonner",
-    "showAll": "Vis alle kolonner"
+    "showAll": "Vis alle kolonner",
+    "explain": "Forklaring af kolonnen {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Find …",

@@ -89,7 +89,9 @@
     "quantityTitle": "Miktar sütununu göster veya gizle",
     "quantityUi2Title": "UI-2'de geçerli değil: Saat sütunu her zaman kalır",
     "optionSetName": "Seçenek kümesi {{n}}",
-    "optionName": "Seçenek {{letter}}"
+    "optionName": "Seçenek {{letter}}",
+    "resourceType": "Maliyet türü",
+    "resourceTypeTitle": "Maliyet türü sütununu göster veya gizle"
   },
   "budget": {
     "rows": "Satırlar",

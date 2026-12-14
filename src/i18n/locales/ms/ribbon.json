@@ -89,7 +89,9 @@
     "quantityTitle": "Papar atau sembunyikan lajur Kuantiti",
     "quantityUi2Title": "Tidak terpakai dalam UI-2: lajur Jam sentiasa kekal",
     "optionSetName": "Set pilihan {{n}}",
-    "optionName": "Pilihan {{letter}}"
+    "optionName": "Pilihan {{letter}}",
+    "resourceType": "Jenis kos",
+    "resourceTypeTitle": "Tunjuk atau sembunyikan lajur Jenis kos"
   },
   "budget": {
     "rows": "Baris",

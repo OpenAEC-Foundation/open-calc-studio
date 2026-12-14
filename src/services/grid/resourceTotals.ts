@@ -63,6 +63,12 @@ export function computeResourceTotals(items: CostItem[]): Map<string, Record<str
         case 'onderaannemer':
           totals.onderaannemingTotal = item.total || 0;
           break;
+        // Arbeid: ook het prijsdeel is loon (een BC3-arbeidsregel heeft zijn
+        // uurloon in de prijs). Zo telt hij hier als Loon, net als in het
+        // overzicht van de opslagen (computeKostprijsBreakdown).
+        case 'arbeid':
+          totals.arbeidTotal = loon + matKosten;
+          break;
         case 'materieel':
           totals.arbeidTotal = loon;
           totals.materieelTotal = matKosten;

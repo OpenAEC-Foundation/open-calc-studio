@@ -91,7 +91,9 @@
     "quantityTitle": "ສະແດງ ຫຼື ເຊື່ອງຖັນ ຈຳນວນ",
     "quantityUi2Title": "ບໍ່ສາມາດໃຊ້ໃນ UI-2: ຖັນ ຊົ່ວໂມງ ຈະຍັງຄົງຢູ່ສະເໝີ",
     "optionSetName": "ຊຸດຕົວເລືອກ {{n}}",
-    "optionName": "ຕົວເລືອກ {{letter}}"
+    "optionName": "ຕົວເລືອກ {{letter}}",
+    "resourceType": "ປະເພດຄ່າໃຊ້ຈ່າຍ",
+    "resourceTypeTitle": "ສະແດງ ຫຼື ເຊື່ອງຖັນປະເພດຄ່າໃຊ້ຈ່າຍ"
   },
   "budget": {
     "rows": "ແຖວ",

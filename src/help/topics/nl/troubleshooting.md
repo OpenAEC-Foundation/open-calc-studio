@@ -20,7 +20,7 @@ Werkt iets niet zoals je verwacht? Zoek je probleem hieronder op. Kom je er niet
 
 **Rechts in het lint ontbreken knoppen.** Het venster is te smal voor het lint. Klik op het pijltje aan het eind van het lint, of scrol met het muiswiel eroverheen.
 
-**Mijn kolommen zien er anders uit dan bij een collega.** Het grid heeft drie weergaven: **UI-1**, **UI-2** en **Simple**. Wissel onder **Begroting › Weergave**.
+**Mijn kolommen zien er anders uit dan bij een collega.** Het grid heeft drie weergaven: **UI-1**, **UI-2** en **Simple**. Wissel onder **Begroting › Weergave**. Wat elke kolom betekent, staat bij [Kolommen en berekeningen](help:columns).
 
 **De tekst is te klein of te groot.** Druk op `Ctrl+=` of `Ctrl+-`, of gebruik de zoomknoppen rechts in de statusbalk. Met `Ctrl+0` ga je terug naar 100%.
 

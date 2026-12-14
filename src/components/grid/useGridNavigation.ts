@@ -3,6 +3,7 @@ import { useAppStore } from '@/state/appStore';
 import { columnFieldKey, getColumnsForView, hiddenByQuantityToggle, isCellEditable, isColumnHidden } from './gridConstants';
 import type { CostUnit } from '@/types/costModel';
 import { copyItemsToExcel, getGridCellDisplayValue, tsvCell } from '@/services/clipboard/excelClipboard';
+import { getScopedPostHours } from '@/services/grid/postHours';
 import { isFooterRow } from '@/services/grid/gridRows';
 import i18next from '@/i18n/config';
 
@@ -10,7 +11,7 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
   const { activeRow, activeCol, isEditing, setActiveCell, setActiveCellExtend,
     getSelectedRowIndices, startEditing, stopEditing,
     updateItem, pushHistory, items, copyItems, getGridRows, gridView,
-    cellSelectionStart, cellSelectionEnd, schedule, showHoeveelheid, hiddenColumns } =
+    cellSelectionStart, cellSelectionEnd, schedule, showHoeveelheid, showSoort, hiddenColumns } =
     useAppStore();
 
   // Mét branchesEnabled: kolomindices moeten gelijk lopen met het gerenderde grid.
@@ -18,8 +19,8 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
   // Verborgen kolommen (kolommenu of lintknop Hoeveelheid) zijn 0 px breed: de toetsen slaan ze over.
   const colVisible = useCallback((i: number) => {
     const col = columns[i];
-    return !!col && !hiddenByQuantityToggle(col.key, gridView, showHoeveelheid) && !isColumnHidden(hiddenColumns, gridView, col.key);
-  }, [columns, gridView, showHoeveelheid, hiddenColumns]);
+    return !!col && !hiddenByQuantityToggle(col.key, gridView, showHoeveelheid, showSoort) && !isColumnHidden(hiddenColumns, gridView, col.key);
+  }, [columns, gridView, showHoeveelheid, showSoort, hiddenColumns]);
   const visibleIndices = columns.map((_, i) => i).filter(colVisible);
   const firstVisibleCol = visibleIndices[0] ?? 0;
   const lastVisibleCol = visibleIndices[visibleIndices.length - 1] ?? columns.length - 1;
@@ -55,6 +56,7 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
           const maxCol = Math.max(cellSelectionStart.col, cellSelectionEnd.col);
 
           const lines: string[] = [];
+          const postHours = getScopedPostHours(useAppStore.getState().items, useAppStore.getState().schedule);
           for (let r = minRow; r <= maxRow; r++) {
             if (r < 0 || r >= visible.length) continue;
             const item = visible[r];
@@ -62,7 +64,7 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
             const cells: string[] = [];
             for (let c = minCol; c <= maxCol; c++) {
               if (c < 0 || c >= columns.length) { cells.push(''); continue; }
-              cells.push(tsvCell(getGridCellDisplayValue(item, columns[c].key)));
+              cells.push(tsvCell(getGridCellDisplayValue(item, columns[c].key, postHours)));
             }
             lines.push(cells.join('\t'));
           }
@@ -200,6 +202,7 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
             const clearedValue: string | null | undefined = col.type === 'text' ? ''
               : (col.type === 'number' || col.type === 'currency') ? null
               : col.type === 'unit-select' ? ('st' as CostUnit)
+              : col.type === 'resource-select' || col.type === 'tarief-select' ? null
               : undefined;
             if (clearedValue === undefined) break;
             const ownPostPrice = (it: { rowType: string }) => fieldKey === 'normUnitPrice'

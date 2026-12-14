@@ -121,8 +121,10 @@ describe('prorateUrenForTariefGroep — normal case (60 → 90)', () => {
 describe('prorateUrenForTariefGroep — edge cases', () => {
   it('current total = 0, target > 0 → distributes evenly over regels with qty > 0', () => {
     const items: CostItem[] = [
-      makeRegel({ id: 'r1', quantity: 1, normQuantity: 0, normFactor: 1, tariefGroep: 'A' }),
-      makeRegel({ id: 'r2', quantity: 1, normQuantity: 0, normFactor: 1, tariefGroep: 'A' }),
+      // Eenheid m²: een regel in uur zonder norm is direct ingevulde arbeid
+      // (labourHours.ts) en krijgt bij verdelen geen norm.
+      makeRegel({ id: 'r1', unit: 'm²', quantity: 1, normQuantity: 0, normFactor: 1, tariefGroep: 'A' }),
+      makeRegel({ id: 'r2', unit: 'm²', quantity: 1, normQuantity: 0, normFactor: 1, tariefGroep: 'A' }),
     ];
     expect(totalUrenForTariefGroep(items, 'A')).toBe(0);
 
@@ -255,8 +257,8 @@ describe('prorateUrenAll (grand total across all groups)', () => {
 
   it('handles currentTotal=0 by distributing evenly over regels with qty>0', () => {
     const items: CostItem[] = [
-      makeRegel({ id: 'a1', quantity: 4, normQuantity: 0, normFactor: 1, tariefGroep: 'A' }),
-      makeRegel({ id: 'b1', quantity: 2, normQuantity: 0, normFactor: 1, tariefGroep: 'B' }),
+      makeRegel({ id: 'a1', unit: 'm²', quantity: 4, normQuantity: 0, normFactor: 1, tariefGroep: 'A' }),
+      makeRegel({ id: 'b1', unit: 'm²', quantity: 2, normQuantity: 0, normFactor: 1, tariefGroep: 'B' }),
     ];
     const rescaled = prorateUrenAll(items, 100);
     expect(totalUrenAll(rescaled)).toBeCloseTo(100);
