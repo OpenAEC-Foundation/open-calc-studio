@@ -30,7 +30,9 @@
     "subcontracting": "Subkon.",
     "costsPerUnit": "Biaya sat/hr",
     "subtotal": "Subtotal",
-    "branch": "Cabang"
+    "branch": "Cabang",
+    "resourceType": "Jenis",
+    "resourceTypeNone": "(tidak ada)"
   },
   "abbr": {
     "code": "kode",
@@ -58,7 +60,8 @@
     "subcontracting": "subk",
     "costsPerUnit": "b s/h",
     "subtotal": "subtot",
-    "branch": "cabang"
+    "branch": "cabang",
+    "resourceType": "jenis"
   },
   "tooltips": {
     "quantity": "Banyak (byk)\nPada baris perhitungan dan pos (pengawasan)\nAngka tanpa satuan",
@@ -83,7 +86,8 @@
     "wpSubcontracting": "Biaya subkontrak\nJumlah baris dengan resourceType=onderaannemer",
     "wpCostsPerUnit": "Biaya per satuan/hari",
     "inschrijfVerrekenbaar": "Biaya cadangan\nV=dapat diperhitungkan, A=penawaran\nN=tidak diperhitungkan, F=fiktif",
-    "branch": "Varian anggaran (cabang) — utama / perluasan / varian 1 dst."
+    "branch": "Varian anggaran (cabang) — utama / perluasan / varian 1 dst.",
+    "resourceType": "Jenis baris: upah, material, peralatan, subkontraktor, atau dana cadangan. Menentukan kolom biaya dan apakah baris memiliki jam."
   },
   "rowTypeAbbr": {
     "chapter": "bab  ",

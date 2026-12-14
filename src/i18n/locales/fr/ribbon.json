@@ -89,7 +89,10 @@
     "quantityTitle": "Afficher ou masquer la colonne Quantité",
     "quantityUi2Title": "Sans objet en UI-2 : la colonne Heures reste toujours affichée",
     "optionSetName": "Jeu d'options {{n}}",
-    "optionName": "Option {{letter}}"
+    "optionName": "Option {{letter}}",
+    "resourceType": "Nature",
+    "resourceTypeTitle": "Afficher ou masquer la colonne Nature",
+    "resourceTypeSimpleTitle": "Pas en Simple : choisissez UI-1 ou UI-2"
   },
   "budget": {
     "rows": "Lignes",

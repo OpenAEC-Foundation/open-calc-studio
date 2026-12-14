@@ -4,6 +4,8 @@
  */
 import type { CostItem } from '@/types/costModel';
 import { regelHours } from '@/services/calculation/labourHours';
+import i18next from 'i18next';
+import { resourceTypeLabel } from '@/components/grid/resourceTypeLabel';
 import { formatNumber as fmtNumber, formatCurrency as fmtCurrency } from '@/utils/formatting';
 
 // In RTL-talen (ar, he, fa, ur) zet Intl een onzichtbaar richtingsteken
@@ -105,6 +107,8 @@ export function getGridCellDisplayValue(item: CostItem, colKey: string, postHour
       return formatCurrency(item.total);
     case 'tarief':
       return isRegel ? (item.tariefGroep ?? '') : '';
+    case 'resourceType':
+      return isRegel && item.resourceType ? resourceTypeLabel(item.resourceType, i18next.t.bind(i18next)) : '';
     default:
       return String((item as any)[colKey] ?? '');
   }

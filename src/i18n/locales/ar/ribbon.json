@@ -93,7 +93,10 @@
     "quantityTitle": "إظهار أو إخفاء عمود الكمية",
     "quantityUi2Title": "لا ينطبق في UI-2: يبقى عمود الساعات دائماً",
     "optionSetName": "مجموعة خيارات {{n}}",
-    "optionName": "خيار {{letter}}"
+    "optionName": "خيار {{letter}}",
+    "resourceType": "النوع",
+    "resourceTypeTitle": "إظهار عمود النوع أو إخفاؤه",
+    "resourceTypeSimpleTitle": "غير متاح في Simple: اختر UI-1 أو UI-2"
   },
   "budget": {
     "rows": "الصفوف",

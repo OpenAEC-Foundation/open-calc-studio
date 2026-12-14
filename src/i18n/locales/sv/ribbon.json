@@ -89,7 +89,10 @@
     "quantityTitle": "Visa eller dölj kolumnen Mängd",
     "quantityUi2Title": "Gäller inte i UI-2: kolumnen Timmar visas alltid",
     "optionSetName": "Optionsgrupp {{n}}",
-    "optionName": "Option {{letter}}"
+    "optionName": "Option {{letter}}",
+    "resourceType": "Typ",
+    "resourceTypeTitle": "Visa eller dölj kolumnen Typ",
+    "resourceTypeSimpleTitle": "Inte i Simple: välj UI-1 eller UI-2"
   },
   "budget": {
     "rows": "Rader",

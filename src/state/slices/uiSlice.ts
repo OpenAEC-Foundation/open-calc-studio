@@ -61,6 +61,8 @@ export interface UiSlice {
   showPropertiesPanel: boolean;
   showChatPanel: boolean;
   showHoeveelheid: boolean;
+  /** Kolom Soort (arbeid, materiaal, ...) in UI-1 en UI-2; aan/uit met de lintknop. */
+  showSoort: boolean;
   /** Hoeveelheden, eenheden en prijzen in rapporten; los van de kolom Hoeveelheid in de tabel. */
   reportShowQuantities: boolean;
   // Hidden grid columns, keyed by "<gridView>:<colKey>" so each view has its own set
@@ -86,6 +88,7 @@ export interface UiSlice {
   togglePropertiesPanel: () => void;
   toggleChatPanel: () => void;
   toggleHoeveelheid: () => void;
+  toggleSoort: () => void;
   toggleReportShowQuantities: () => void;
   toggleColumnHidden: (gridView: string, colKey: string) => void;
   setColumnHidden: (gridView: string, colKey: string, hidden: boolean) => void;
@@ -123,12 +126,14 @@ export const createUiSlice: StateCreator<UiSlice> = (set, get) => ({
   showPropertiesPanel: initialPropertiesPanel(),
   showChatPanel: false,
   showHoeveelheid: true,
+  showSoort: false,
   reportShowQuantities: true,
   hiddenColumns: {},
   pageOrientation: 'landscape',
   pageSize: 'A4',
   gridView: 'wpcalc',
   toggleHoeveelheid: () => set((s) => ({ showHoeveelheid: !s.showHoeveelheid })),
+  toggleSoort: () => set((s) => ({ showSoort: !s.showSoort })),
   toggleReportShowQuantities: () => set((s) => ({ reportShowQuantities: !s.reportShowQuantities })),
   toggleColumnHidden: (gridView, colKey) =>
     set((s) => {

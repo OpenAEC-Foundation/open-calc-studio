@@ -30,7 +30,9 @@
     "subcontracting": "Thầu phụ",
     "costsPerUnit": "CP/đvị",
     "subtotal": "Cộng",
-    "branch": "Nhánh"
+    "branch": "Nhánh",
+    "resourceType": "Loại",
+    "resourceTypeNone": "(không có)"
   },
   "abbr": {
     "code": "mã",
@@ -58,7 +60,8 @@
     "subcontracting": "phụ",
     "costsPerUnit": "cp/đv",
     "subtotal": "cộng",
-    "branch": "nhánh"
+    "branch": "nhánh",
+    "resourceType": "loại"
   },
   "tooltips": {
     "quantity": "Số lượng (cnt)\nDùng ở dòng tính toán và công tác/mục theo dõi\nSố không có đơn vị",
@@ -83,7 +86,8 @@
     "wpSubcontracting": "Chi phí thầu phụ\nTổng các dòng có resourceType=onderaannemer",
     "wpCostsPerUnit": "Chi phí trên một đơn vị/ngày",
     "inschrijfVerrekenbaar": "Khoản tạm tính\nV=Được điều chỉnh, A=Chào giá\nN=Không điều chỉnh, F=Giả định",
-    "branch": "Phương án dự toán (nhánh) — main / phần mở rộng / phương án 1 v.v."
+    "branch": "Phương án dự toán (nhánh) — main / phần mở rộng / phương án 1 v.v.",
+    "resourceType": "Loại dòng: nhân công, vật liệu, máy móc, thầu phụ hoặc khoản dự phòng. Quyết định chi phí nằm ở cột nào và dòng có giờ công hay không."
   },
   "rowTypeAbbr": {
     "chapter": "chươg",

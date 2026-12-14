@@ -17,6 +17,7 @@ Installeren: kies het installatiebestand voor je computer onder [Downloads](../R
 - Begroten
   - [Regels en opbouw](#regels-en-opbouw)
   - [Kolommen en berekeningen](#kolommen-en-berekeningen)
+  - [Kolommen in UI-2 en uren](#kolommen-in-ui-2-en-uren)
   - [Bewerken en ongedaan maken](#bewerken-en-ongedaan-maken)
   - [Uren en opslagen](#uren-en-opslagen)
   - [Prijsbibliotheken](#prijsbibliotheken)
@@ -225,35 +226,34 @@ Staat de cursor op een tekstregel of witregel, dan krijgt het lint een extra tab
 
 ## Kolommen en berekeningen
 
-Lees deze pagina als je wilt weten wat een kolom in het grid betekent, of als een bedrag of een aantal uren anders is dan je verwacht.
+Lees deze pagina als je wilt weten hoe het bedrag van een regel ontstaat, of wat een kolom in **UI-1** of **Simple** betekent. **UI-2** en de uren staan in [Kolommen in UI-2 en uren](#kolommen-in-ui-2-en-uren).
 
 Een begroting heeft één set getallen. De weergaven **UI-1**, **UI-2** en **Simple** tonen die met andere kolommen. Je wisselt onder **Begroting › Weergave**. Een kolom verbergen doe je met de rechtermuisknop op de kolomkop.
 
 ### Rekenregel en post
 
-Het bedrag van een rekenregel hangt af van de norm:
+Het loon per eenheid bepaalt hoe een rekenregel rekent:
 
 | Rekenregel | Bedrag |
 |---|---|
-| zonder norm | Aantal × (prijs + eigen loon per eenheid) |
-| met norm en tariefgroep | Aantal × (prijs + norm ÷ capaciteit × tarief van de groep) |
-| met norm, zonder tariefgroep | Aantal × norm ÷ capaciteit × prijs |
+| zonder norm, of met loon per eenheid | Aantal × (prijs + loon per eenheid) |
+| met norm, zonder loon | Aantal × norm ÷ capaciteit × prijs |
 
-Een lege capaciteit telt als 1. Een eigen loon per eenheid komt uit een import, de voorbeeldbegroting of het veld **Loon per eenheid** in [Begeleid begroten](#begeleid-begroten).
+Met een norm en een tariefgroep is het loon per eenheid norm ÷ capaciteit × tarief van de groep. Zonder norm houdt een regel zijn eigen loon, ook als het groepstarief verandert. Dat loon komt uit een import, de voorbeeldbegroting of het veld **Loon per eenheid** in [Begeleid begroten](#begeleid-begroten). Een lege capaciteit telt als 1.
 
-Een begrotingspost telt de bedragen van de regels eronder op. Zonder regels, of als die samen niets opleveren, rekent hij met zijn eigen prijs: Aantal × prijs. De eenheidsprijs van een post is bedrag ÷ aantal.
+Een begrotingspost telt de bedragen van de regels eronder op. Zonder regels, of als die samen niets opleveren, rekent hij met zijn eigen prijs: Aantal × prijs. De eenheidsprijs van een post is bedrag ÷ aantal; een ander aantal op een post met regels verandert dus alleen de eenheidsprijs.
 
 #### Voorbeeld
 
 In de voorbeeldbegroting heeft de post **Ontgraven bouwput** (92 m³) twee regels:
 
-| Regel | Berekening | Bedrag | Uren |
-|---|---|---|---|
-| Graafmachine, materieel | 18 uur × € 80 | € 1.440,00 | leeg |
-| Grondwerker, arbeid, groep B, zonder norm | 14 uur × € 60 eigen loon | € 840,00 | 14 |
-| De post | € 1.440 + € 840 | € 2.280,00 | 14 |
+| Regel | Berekening | Bedrag |
+|---|---|---|
+| Graafmachine, materieel | 18 uur × € 80 | € 1.440,00 |
+| Grondwerker, arbeid, groep B, zonder norm | 14 uur × € 60 eigen loon | € 840,00 |
+| De post | € 1.440 + € 840 | € 2.280,00 |
 
-De eenheidsprijs van de post is € 2.280 ÷ 92 = € 24,78 per m³. De grondwerker houdt zijn € 60, ook als groep B een ander tarief heeft: een groepstarief geldt alleen voor regels met een norm. Machine-uren zijn geen arbeidsuren.
+De eenheidsprijs van de post is € 2.280 ÷ 92 = € 24,78 per m³. De grondwerker heeft geen norm en houdt dus zijn € 60, ook als groep B een ander tarief heeft.
 
 ### Kolommen in elke weergave
 
@@ -261,7 +261,7 @@ De eenheidsprijs van de post is € 2.280 ÷ 92 = € 24,78 per m³. De grondwer
 |---|---|---|
 | **ID** | Volgnummer van de rij | — |
 | **Type** | Soort regel, afgekort (niet in Simple) | — |
-| **Nr** | Nummer volgens de opbouw (01, 01.01); een hoofdstuk bovenaan gebruikt zijn code | — |
+| **Nr** | Nummer volgens de opbouw (01, 01.01); een hoofdstuk bovenaan toont zijn code. Dubbelklik om een STABU- of NL-SfB-code voor **Code** te kiezen | — |
 | **Omschrijving** | De tekst van de regel | elke regel |
 | **Aantal** | Getypt, uit meetregels (**Σ**) of uit een koppeling | rekenregel, post |
 | **Eenheid** | m², uur, st enzovoort | rekenregel, post, tekstregel |
@@ -271,62 +271,77 @@ De eenheidsprijs van de post is € 2.280 ÷ 92 = € 24,78 per m³. De grondwer
 
 UI-1 laat zien hoe een regel uit norm en capaciteit rekent.
 
-| Kolom | Wat je ziet | Hoe het berekend wordt | Bewerkbaar op |
-|---|---|---|---|
-| **Code** | Eigen code, bijvoorbeeld uit een import | getypt | elke regel |
-| **Prod.norm** | Norm per eenheid, bijvoorbeeld uren per m² | getypt | rekenregel |
-| **Prod.cap.** | Capaciteit | deler van de norm | rekenregel |
-| **Hoeveelheid** | Regel: hoeveelheid middel. Post: het aantal | Aantal × norm ÷ capaciteit | post (wijzigt het aantal) |
-| **Verr.** | V verrekenbaar, A aanbod, N niet verrekenbaar, F fictief | gekozen | hoofdstuk |
-| **Prijs/middel** | Prijs per eenheid middel; op een post de eigen prijs | getypt | rekenregel, post |
-| **Eenheidsprijs** | Regel: het bedrag van de regel. Begrotingspost: bedrag ÷ aantal. Bewakingspost: som van de regels | berekend | — |
-| **Bedrag** | Post en hoofdstuk: som van alles eronder; leeg op een rekenregel | berekend | — |
+| Kolom | Wat je ziet | Bewerkbaar op |
+|---|---|---|
+| **Code** | Eigen code, bijvoorbeeld uit een import | elke regel |
+| **Prod.norm** | Norm per eenheid, bijvoorbeeld uren per m² | rekenregel |
+| **Prod.cap.** | Capaciteit, de deler van de norm | rekenregel |
+| **Hoeveelheid** | Regel: Aantal × norm ÷ capaciteit. Post: het aantal | post (wijzigt het aantal) |
+| **Verr.** | V verrekenbaar, A aanbod, N niet verrekenbaar, F fictief | hoofdstuk |
+| **Prijs/middel** | Prijs per eenheid middel; op een post de eigen prijs | rekenregel, post |
+| **Eenheidsprijs** | Regel: het bedrag van de regel. Begrotingspost: bedrag ÷ aantal. Bewakingspost: som van de regels | — |
+| **Bedrag** | Post en hoofdstuk: som van alles eronder; leeg op een rekenregel | — |
 
 De knop **Hoeveelheid** onder **Begroting › Weergave** toont of verbergt de kolom Hoeveelheid.
 
-### UI-2
+### Simple
 
-UI-2 splitst de kosten per soort en telt de uren. Een hoofdstukrij blijft leeg; de totalen staan op de regel met **+** onder het hoofdstuk.
+Simple heeft naast de gewone kolommen alleen **Code**, **Prijs**, **Eenheidsprijs** en **Totaal**, met dezelfde betekenis als hierboven. Een norm of loon zie je hier niet, maar een regel rekent er wel mee. Is Aantal × Prijs niet gelijk aan de Eenheidsprijs, kijk dan in UI-1 (norm en capaciteit) of UI-2 (loon).
 
-| Kolom | Wat je ziet | Hoe het berekend wordt | Bewerkbaar op |
-|---|---|---|---|
-| **Hst** | Code van het hoofdstuk | uit het hoofdstuk | hoofdstuk |
-| **Paragraaf** | Code van het subhoofdstuk | uit de paragraaf | — |
-| **Prijs** | Prijs per eenheid; op een post de eigen prijs | getypt | rekenregel, post |
-| **Norm** | Uren of verbruik per eenheid | getypt | rekenregel |
-| **Uren** | Arbeidsuren | zie hieronder | regel **+** (verdeelt naar rato) |
-| **Tar.** | Tariefgroep A, B of C | gekozen; het tarief per groep staat in [Uren en opslagen](#uren-en-opslagen) | rekenregel |
-| **Loon** t/m **Onderaann.** | Het bedrag, verdeeld naar soort | zie hieronder | — |
-| **Kosten e/d** | Regel: prijs + loon per eenheid. Post: totaal ÷ aantal | berekend | — |
-| **Subtotaal** | Regel: het bedrag. Post: als Eenheidsprijs in UI-1. **+**: som van Loon t/m Onderaann. | berekend | — |
-| **Totaal** | Post en hoofdstuk: som van alles eronder | berekend | — |
+De inschrijfstaat is geen weergave van het grid maar een rapport: **Rapportage › Inschrijfstaat**. Zie [Rapporten, afdrukken en PDF](#rapporten-afdrukken-en-pdf).
 
-Elke rekenregel verdeelt zijn bedrag over vijf kolommen. **Loon** is Aantal × loon per eenheid. De rest gaat naar de kolom van de soort: materieel naar **Materieel**, overig naar **Stelpost**, andere soorten naar **Materiaal**. Bij een onderaannemer gaat het hele bedrag naar **Onderaann.** Dubbelklik in een van deze kolommen op een rekenregel om de soort te wijzigen.
+## Kolommen in UI-2 en uren
 
-#### Uren
+Lees deze pagina als je in **UI-2** werkt: het bedrag verdeeld naar soort kosten, en de arbeidsuren. Hoe het bedrag van een regel ontstaat, staat in [Kolommen en berekeningen](#kolommen-en-berekeningen).
+
+Een hoofdstukrij toont in UI-2 alleen nummer, codes en omschrijving; zijn totalen staan op de regel **+** eronder. Alleen hoofdstukken bovenaan krijgen zo'n regel. Een paragraaf telt mee in de **+** van zijn hoofdstuk.
+
+### Kolommen
+
+| Kolom | Wat je ziet | Bewerkbaar op |
+|---|---|---|
+| **Hst** | Code van het hoofdstuk bovenaan | hoofdstuk; op een paragraaf de eigen code van de paragraaf |
+| **Paragraaf** | Code van de paragraaf | — |
+| **Prijs** | Prijs per eenheid; op een post de eigen prijs | rekenregel, post |
+| **Norm** | Uren of verbruik per eenheid | rekenregel |
+| **Uren** | Arbeidsuren, zie hieronder | regel **+** |
+| **Tar.** | Tariefgroep A, B of C; tarieven in [Uren en opslagen](#uren-en-opslagen) | rekenregel |
+| **Loon** t/m **Onderaann.** | Het bedrag, verdeeld naar soort | — |
+| **Kosten e/d** | Regel: prijs + loon per eenheid. Post: bedrag ÷ aantal | — |
+| **Subtotaal** | Regel: het bedrag. Post: als **Eenheidsprijs** in UI-1. **+**: som van Loon t/m Onderaann. | — |
+| **Totaal** | Post: het bedrag. **+**: het bedrag van het hoofdstuk. Leeg op een rekenregel | — |
+
+### Loon, Materiaal, Materieel, Stelpost en Onderaann.
+
+Elke rekenregel verdeelt zijn bedrag over deze kolommen:
+
+- **Loon** is Aantal × loon per eenheid. Bij soort arbeid staat ook de prijs in Loon.
+- Bij materieel gaat de prijs naar **Materieel**, bij overig naar **Stelpost**. Bij materiaal en bij een regel zonder soort gaat hij naar **Materiaal**.
+- Bij een onderaannemer gaat het hele bedrag naar **Onderaann.**
+
+Welke soort een regel heeft, zie je in de kolom **Soort**. Die zet je aan met **Begroting › Weergave › Soort**; hij werkt in UI-1 en UI-2. Dubbelklik op de cel om een andere soort te kiezen. Een dubbelklik op de rekenregel in een van de kolommen hierboven kan ook: **Loon** maakt er arbeid van, **Materiaal** materiaal, **Materieel** materieel, **Stelpost** overig en **Onderaann.** onderaannemer.
+
+### Kosten e/d
+
+Op een rekenregel is **Kosten e/d** de prijs plus het loon per eenheid. Heeft de regel een norm en geen loon, dan is het alleen de prijs, en is Aantal × Kosten e/d niet het bedrag: de regel rekent Aantal × norm ÷ capaciteit × prijs. Het bedrag staat bij **Subtotaal**.
+
+### Uren
 
 | Rekenregel | Uren |
 |---|---|
-| met norm, en een tariefgroep, soort arbeid of geen soort | Aantal × norm ÷ capaciteit |
-| arbeid of tariefgroep, eenheid uur, zonder norm | het aantal |
-| materiaal, materieel, onderaanneming of overig zonder tariefgroep | leeg |
-| post en de regel **+** | som van de uren eronder |
+| met norm en een tariefgroep (welke soort ook; de groep geeft het loon) | Aantal × norm ÷ capaciteit |
+| met norm, zonder tariefgroep, soort arbeid of geen soort | Aantal × norm ÷ capaciteit |
+| zonder norm, eenheid uur, soort arbeid (of een tariefgroep en geen soort) | het aantal |
+| alle andere regels (materiaal, materieel, onderaanneming of overig zonder groep; arbeid in m² zonder norm; enz.) | leeg |
+| post en de regel **+** | som van de uren eronder, binnen de actieve variant |
 
-Op een rekenregel of post typ je geen uren: je verandert het aantal of de norm. Typ je een aantal uren op de regel **+** van een hoofdstuk, dan past het programma de normen van de regels eronder naar rato aan. Uren die zonder norm zijn ingevuld, blijven staan. **Uren & opslagen** telt met dezelfde regel.
-
-### Simple
-
-Simple heeft naast de gewone kolommen alleen **Code**, **Prijs**, **Eenheidsprijs** en **Totaal**, met dezelfde betekenis als hierboven. Een norm zie je hier niet, maar een regel rekent er wel mee. Is Aantal × Prijs niet gelijk aan de Eenheidsprijs, kijk dan in UI-1.
-
-De inschrijfstaat is geen weergave van het grid maar een rapport: **Rapportage › Inschrijfstaat**. Zie [Rapporten, afdrukken en PDF](#rapporten-afdrukken-en-pdf).
+Op een rekenregel of post typ je geen uren: je verandert **Aantal** of **Norm**. Op de regel **+** van een hoofdstuk kun je wel uren typen. De normen van de regels eronder schalen dan naar rato mee. Uren die zonder norm zijn ingevuld, blijven staan; een totaal dat lager is dan die vaste uren, wordt genegeerd. **Uren & opslagen** telt met dezelfde regel.
 
 ### Waarom is mijn getal zo?
 
 - **Uren op een post zijn niet het aantal van de post.** Een post van 28 m² met 6 arbeidsuren eronder toont 6 bij Uren; de 28 staat bij Aantal.
-- **Een nieuw groepstarief verandert mijn regel niet.** Het tarief rekent alleen regels met een norm opnieuw uit. Een regel zonder norm houdt zijn eigen prijs en loon.
 - **Eenheid uur op een lege rekenregel** maakt er arbeid van met tariefgroep A en norm 1. De regel rekent dan met het tarief van groep A.
-- **Σ bij Aantal.** Het aantal van de post is de som van zijn meetregels. De Σ staat alleen bij Aantal: uren komen uit de rekenregels, niet uit de meetregels. Zie [Meetregels](#meetregels).
-- **Ander aantal op de post, zelfde bedrag.** Een post met regels kost de som van die regels. Typ je een ander aantal op de post, dan verandert alleen de eenheidsprijs.
+- **Σ bij Aantal.** Het aantal van de post komt uit zijn [meetregels](#meetregels); de uren komen uit de rekenregels.
 
 ## Bewerken en ongedaan maken
 
@@ -388,7 +403,7 @@ In de weergave **Uren & opslagen** stel je de uurtarieven in, controleer je het 
 
 De bovenste tabel telt de uren van alle rekenregels op, per tariefgroep (A, B en C). De tariefgroep van een regel kies je in de kolom **Tar.** van het grid (weergave **UI-2**).
 
-- **Uren** zijn de arbeidsuren van de regels in die groep. Welke regels uren hebben, lees je bij [Kolommen en berekeningen](#kolommen-en-berekeningen).
+- **Uren** zijn de arbeidsuren van de regels in die groep. Welke regels uren hebben, lees je bij [Kolommen in UI-2 en uren](#kolommen-in-ui-2-en-uren).
 - **Tarief** is het uurtarief van de groep. Typ je een nieuw tarief, dan wordt het loon van elke regel met een norm in die groep opnieuw berekend.
 - **Totaal** is uren maal tarief.
 

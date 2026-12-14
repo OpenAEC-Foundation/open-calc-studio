@@ -30,7 +30,9 @@
     "subcontracting": "Subkon.",
     "costsPerUnit": "Kos u/h",
     "subtotal": "Jumlah kecil",
-    "branch": "Cabang"
+    "branch": "Cabang",
+    "resourceType": "Jenis",
+    "resourceTypeNone": "(tiada)"
   },
   "abbr": {
     "code": "kod",
@@ -58,7 +60,8 @@
     "subcontracting": "subkn",
     "costsPerUnit": "k u/h",
     "subtotal": "jumkcl",
-    "branch": "cabang"
+    "branch": "cabang",
+    "resourceType": "jenis"
   },
   "tooltips": {
     "quantity": "Bilangan (bil)\nPada baris pengiraan dan butiran (pemantauan)\nNombor tanpa unit",
@@ -83,7 +86,8 @@
     "wpSubcontracting": "Kos subkontrak\nHasil tambah baris dengan resourceType=onderaannemer",
     "wpCostsPerUnit": "Kos bagi setiap unit/hari",
     "inschrijfVerrekenbaar": "Wang peruntukan\nV=boleh dikira semula, A=tawaran\nN=tidak boleh dikira semula, F=fiktif",
-    "branch": "Varian anggaran (cabang) — utama / lanjutan / varian 1 dsb."
+    "branch": "Varian anggaran (cabang) — utama / lanjutan / varian 1 dsb.",
+    "resourceType": "Jenis baris: buruh, bahan, jentera, subkontraktor atau peruntukan sementara. Menentukan lajur kos dan sama ada baris mempunyai jam."
   },
   "rowTypeAbbr": {
     "chapter": "bab  ",

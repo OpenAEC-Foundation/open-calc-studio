@@ -89,7 +89,10 @@
     "quantityTitle": "Mostrar u ocultar la columna Cantidad",
     "quantityUi2Title": "No aplicable en UI-2: la columna Horas siempre se mantiene",
     "optionSetName": "Conjunto de opciones {{n}}",
-    "optionName": "Opción {{letter}}"
+    "optionName": "Opción {{letter}}",
+    "resourceType": "Tipo",
+    "resourceTypeTitle": "Mostrar u ocultar la columna Tipo",
+    "resourceTypeSimpleTitle": "No en Simple: elija UI-1 o UI-2"
   },
   "budget": {
     "rows": "Líneas",

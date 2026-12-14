@@ -1,5 +1,5 @@
 import type { CostItem } from '@/types/costModel';
-import { isDirectHourLine, normHours } from '@/services/calculation/labourHours';
+import { canHaveNormHours, isDirectHourLine, normHours } from '@/services/calculation/labourHours';
 
 /**
  * Uren naar rato verdelen: een nieuw totaal aantal uren (per tariefgroep, per
@@ -11,7 +11,10 @@ import { isDirectHourLine, normHours } from '@/services/calculation/labourHours'
  * tariefgroep, soort arbeid of geen soort. Een BC3-betonregel (1,05 m³/m³,
  * materiaal) of een percentageregel blijft staan. Arbeid die direct in uren is
  * ingevuld (zonder norm) heeft niets om te schalen: die uren tellen als vast
- * deel en gaan van het doel af.
+ * deel en gaan van het doel af. Een doel onder dat vaste deel doet niets.
+ *
+ * visibleIds: met varianten aan alleen de regels van de actieve variant,
+ * dezelfde die het grid en het urenoverzicht tonen.
  *
  * Randgevallen:
  * - geen regels → ongewijzigd
@@ -20,24 +23,20 @@ import { isDirectHourLine, normHours } from '@/services/calculation/labourHours'
  * - negatief doel → 0
  */
 
-/** Kan deze regel normuren dragen (ook als de norm nu nog leeg of 0 is)? */
-function carriesNormHours(it: CostItem): boolean {
-  if (it.rowType !== 'regel' || isDirectHourLine(it)) return false;
-  if (it.percentageBase || (it.unit ?? '').trim() === '%') return false;
-  return !!it.tariefGroep || it.resourceType === 'arbeid' || it.resourceType == null;
-}
-
 function directHours(items: CostItem[], inScope: (it: CostItem) => boolean): number {
   let total = 0;
   for (const it of items) if (inScope(it) && isDirectHourLine(it)) total += it.quantity ?? 0;
   return total;
 }
 
-function prorate(items: CostItem[], inScope: (it: CostItem) => boolean, newTotal: number): CostItem[] {
-  const matching = items.filter((it) => inScope(it) && carriesNormHours(it));
+function prorate(items: CostItem[], scope: (it: CostItem) => boolean, newTotal: number, visibleIds?: ReadonlySet<string>): CostItem[] {
+  const inScope = visibleIds ? (it: CostItem) => visibleIds.has(it.id) && scope(it) : scope;
+  const matching = items.filter((it) => inScope(it) && canHaveNormHours(it));
   if (matching.length === 0) return items;
   const ids = new Set(matching.map((it) => it.id));
-  const target = Math.max(0, newTotal - directHours(items, inScope));
+  const fixed = directHours(items, inScope);
+  if (fixed > 0 && newTotal < fixed) return items;
+  const target = Math.max(0, newTotal - fixed);
   const currentTotal = matching.reduce((s, it) => s + normHours(it), 0);
 
   if (target === 0) {
@@ -48,7 +47,9 @@ function prorate(items: CostItem[], inScope: (it: CostItem) => boolean, newTotal
     return items.map((it) => (ids.has(it.id) ? { ...it, normQuantity: (it.normQuantity ?? 0) * factor } : it));
   }
   // Huidig totaal 0 → gelijk verdelen: uren = aantal × norm / cap ⇒ norm = (doel/n) × cap / aantal.
-  const usable = matching.filter((it) => (it.quantity ?? 0) > 0);
+  // Alleen over regels die aantoonbaar arbeid zijn (groep of soort arbeid):
+  // een losse materiaalregel zonder soort krijgt geen norm.
+  const usable = matching.filter((it) => (it.quantity ?? 0) > 0 && (!!it.tariefGroep || it.resourceType === 'arbeid'));
   if (usable.length === 0) return items;
   const perRegel = target / usable.length;
   const usableIds = new Set(usable.map((it) => it.id));
@@ -104,17 +105,17 @@ export function totalUrenForChapter(items: CostItem[], chapterId: string): numbe
 }
 
 /** De regel "totaal aantal uren" in het urenoverzicht: alle groepen samen. */
-export function prorateUrenAll(items: CostItem[], newTotal: number): CostItem[] {
-  return prorate(items, () => true, newTotal);
+export function prorateUrenAll(items: CostItem[], newTotal: number, visibleIds?: ReadonlySet<string>): CostItem[] {
+  return prorate(items, () => true, newTotal, visibleIds);
 }
 
 /** De urensom op de hoofdstuk-footerrij in UI-2. */
-export function prorateUrenForChapter(items: CostItem[], chapterId: string, newTotal: number): CostItem[] {
+export function prorateUrenForChapter(items: CostItem[], chapterId: string, newTotal: number, visibleIds?: ReadonlySet<string>): CostItem[] {
   const desc = descendantIds(items, chapterId);
-  return prorate(items, (it) => desc.has(it.id), newTotal);
+  return prorate(items, (it) => desc.has(it.id), newTotal, visibleIds);
 }
 
 /** Een tariefgroep in het urenoverzicht. */
-export function prorateUrenForTariefGroep(items: CostItem[], tariefGroep: 'A' | 'B' | 'C' | null, newTotal: number): CostItem[] {
-  return prorate(items, inGroup(tariefGroep), newTotal);
+export function prorateUrenForTariefGroep(items: CostItem[], tariefGroep: 'A' | 'B' | 'C' | null, newTotal: number, visibleIds?: ReadonlySet<string>): CostItem[] {
+  return prorate(items, inGroup(tariefGroep), newTotal, visibleIds);
 }

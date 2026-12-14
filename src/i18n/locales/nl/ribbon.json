@@ -89,7 +89,10 @@
     "excelWarnings": "Waarschuwingen:",
     "excelUpToDate": "Alle waarden zijn al up-to-date",
     "optionSetName": "Optieset {{n}}",
-    "optionName": "Optie {{letter}}"
+    "optionName": "Optie {{letter}}",
+    "resourceType": "Soort",
+    "resourceTypeTitle": "Kolom Soort tonen of verbergen",
+    "resourceTypeSimpleTitle": "Niet in Simple: kies UI-1 of UI-2"
   },
   "budget": {
     "rows": "Regels",

@@ -89,7 +89,10 @@
     "quantityTitle": "显示或隐藏“数量”列",
     "quantityUi2Title": "不适用于 UI-2：“工时”列始终保留",
     "optionSetName": "选项组 {{n}}",
-    "optionName": "选项 {{letter}}"
+    "optionName": "选项 {{letter}}",
+    "resourceType": "类型",
+    "resourceTypeTitle": "显示或隐藏“类型”列",
+    "resourceTypeSimpleTitle": "Simple 视图中不可用：请选择 UI-1 或 UI-2"
   },
   "budget": {
     "rows": "行",

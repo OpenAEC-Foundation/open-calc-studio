@@ -91,7 +91,10 @@
     "quantityTitle": "Показать или скрыть столбец «Объём»",
     "quantityUi2Title": "Неприменимо в UI-2: столбец «Часы» остаётся всегда",
     "optionSetName": "Набор опций {{n}}",
-    "optionName": "Опция {{letter}}"
+    "optionName": "Опция {{letter}}",
+    "resourceType": "Вид",
+    "resourceTypeTitle": "Показать или скрыть столбец Вид",
+    "resourceTypeSimpleTitle": "Не в Simple: выберите UI-1 или UI-2"
   },
   "budget": {
     "rows": "Строки",

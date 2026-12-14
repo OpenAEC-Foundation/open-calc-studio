@@ -53,6 +53,7 @@ export const CostGrid: React.FC = () => {
     scrollTop,
     viewportHeight,
     showHoeveelheid,
+    showSoort,
     gridZoom,
     setGridZoom,
     setScrollTop,
@@ -141,11 +142,11 @@ export const CostGrid: React.FC = () => {
   const hiddenColumns = useAppStore((s) => s.hiddenColumns);
   const effectiveColumnWidths = useMemo(() => {
     return columns.map((col) => {
-      if (hiddenByQuantityToggle(col.key, gridView, showHoeveelheid)) return 0;
+      if (hiddenByQuantityToggle(col.key, gridView, showHoeveelheid, showSoort)) return 0;
       if (isColumnHidden(hiddenColumns, gridView, col.key)) return 0;
       return getColumnWidth(columnWidths, gridView, col);
     });
-  }, [columns, columnWidths, showHoeveelheid, hiddenColumns, gridView]);
+  }, [columns, columnWidths, showHoeveelheid, showSoort, hiddenColumns, gridView]);
 
   // Compute resource totals (only in wpcalc view)
   const resourceTotalsMap = useMemo(() => {

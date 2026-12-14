@@ -89,7 +89,10 @@
     "quantityTitle": "نمایش یا پنهان کردن ستون «مقدار»",
     "quantityUi2Title": "در UI-2 کاربرد ندارد: ستون «ساعت» همیشه می‌ماند",
     "optionSetName": "مجموعه گزینه {{n}}",
-    "optionName": "گزینه {{letter}}"
+    "optionName": "گزینه {{letter}}",
+    "resourceType": "نوع",
+    "resourceTypeTitle": "نمایش یا پنهان کردن ستون نوع",
+    "resourceTypeSimpleTitle": "در Simple نیست: UI-1 یا UI-2 را انتخاب کنید"
   },
   "budget": {
     "rows": "سطرها",

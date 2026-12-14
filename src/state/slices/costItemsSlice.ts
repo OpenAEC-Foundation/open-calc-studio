@@ -1,10 +1,17 @@
 import type { StateCreator } from 'zustand';
 import { assignBranch } from '@/services/grid/branchAssignment';
 import { uiText } from '@/i18n/uiText';
-import type { CostItem, CostUnit, RowType, ExcelLink, QuantityLink, MeasurementLine, MeasurementColumn } from '@/types/costModel';
+import type { CostItem, CostSchedule, CostUnit, RowType, ExcelLink, QuantityLink, MeasurementLine, MeasurementColumn } from '@/types/costModel';
 import i18next from 'i18next';
 import { recalculateItems, effectiveTarieven } from '@/services/calculation/calculator';
 import { withVariantTotals } from '@/services/grid/variantTotals';
+import { variantItems } from '@/services/grid/variantScope';
+
+/** Met varianten aan: de ids van de actieve variant (uren verdelen raakt alleen die regels). */
+function visibleIdsOf(s: { items: CostItem[]; schedule?: CostSchedule }): ReadonlySet<string> | undefined {
+  if (!s.schedule?.branchesEnabled || !s.schedule.activeBranchId) return undefined;
+  return new Set(variantItems(s.items, s.schedule).map((it) => it.id));
+}
 import { prorateUrenForTariefGroep, prorateUrenAll, prorateUrenForChapter } from '@/services/calculation/urenProrate';
 import { createDefaultItems } from '@/data/defaultBudget';
 import { appendHistory, shouldTrackField } from '@/services/history/itemHistory';
@@ -916,7 +923,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
   prorateUrenByTariefGroep: (tariefGroep, newTotal) => {
     set((s: any) => {
       const tarieven = effectiveTarieven(s.schedule);
-      const rescaled = prorateUrenForTariefGroep(s.items, tariefGroep, newTotal);
+      const rescaled = prorateUrenForTariefGroep(s.items, tariefGroep, newTotal, visibleIdsOf(s));
       return { items: recalculateItems(rescaled, tarieven, s.schedule?.priceRounding, s.schedule?.measurementDecimals) };
     });
     markModified();
@@ -925,7 +932,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
   prorateUrenTotal: (newTotal: number) => {
     set((s: any) => {
       const tarieven = effectiveTarieven(s.schedule);
-      const rescaled = prorateUrenAll(s.items, newTotal);
+      const rescaled = prorateUrenAll(s.items, newTotal, visibleIdsOf(s));
       return { items: recalculateItems(rescaled, tarieven, s.schedule?.priceRounding, s.schedule?.measurementDecimals) };
     });
     markModified();
@@ -934,7 +941,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
   prorateUrenForChapter: (chapterId: string, newTotal: number) => {
     set((s: any) => {
       const tarieven = effectiveTarieven(s.schedule);
-      const rescaled = prorateUrenForChapter(s.items, chapterId, newTotal);
+      const rescaled = prorateUrenForChapter(s.items, chapterId, newTotal, visibleIdsOf(s));
       return { items: recalculateItems(rescaled, tarieven, s.schedule?.priceRounding, s.schedule?.measurementDecimals) };
     });
     markModified();

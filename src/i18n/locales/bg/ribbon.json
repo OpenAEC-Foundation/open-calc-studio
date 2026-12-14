@@ -89,7 +89,10 @@
     "quantityTitle": "Показва или скрива колоната Количество",
     "quantityUi2Title": "Не се прилага в UI-2: колоната Часове остава винаги",
     "optionSetName": "Набор опции {{n}}",
-    "optionName": "Опция {{letter}}"
+    "optionName": "Опция {{letter}}",
+    "resourceType": "Вид",
+    "resourceTypeTitle": "Показване или скриване на колона Вид",
+    "resourceTypeSimpleTitle": "Не в Simple: изберете UI-1 или UI-2"
   },
   "budget": {
     "rows": "Редове",

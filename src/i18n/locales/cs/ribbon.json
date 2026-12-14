@@ -91,7 +91,10 @@
     "quantityTitle": "Zobrazit nebo skrýt sloupec Množství",
     "quantityUi2Title": "V UI-2 se nepoužije: sloupec Hodiny zůstává vždy zobrazen",
     "optionSetName": "Sada voleb {{n}}",
-    "optionName": "Volba {{letter}}"
+    "optionName": "Volba {{letter}}",
+    "resourceType": "Druh",
+    "resourceTypeTitle": "Zobrazit nebo skrýt sloupec Druh",
+    "resourceTypeSimpleTitle": "Ne v zobrazení Simple: zvolte UI-1 nebo UI-2"
   },
   "budget": {
     "rows": "Řádky",

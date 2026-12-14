@@ -30,7 +30,9 @@
     "subcontracting": "Aliurak.",
     "costsPerUnit": "Kust. y/pv",
     "subtotal": "Välisumma",
-    "branch": "Haara"
+    "branch": "Haara",
+    "resourceType": "Laji",
+    "resourceTypeNone": "(ei mitään)"
   },
   "abbr": {
     "code": "koodi",
@@ -58,7 +60,8 @@
     "subcontracting": "ali",
     "costsPerUnit": "k y/p",
     "subtotal": "välis",
-    "branch": "haara"
+    "branch": "haara",
+    "resourceType": "laji"
   },
   "tooltips": {
     "quantity": "Lukumäärä (lkm)\nLaskentariveillä ja (seuranta)nimikkeillä\nYksikötön luku",
@@ -83,7 +86,8 @@
     "wpSubcontracting": "Aliurakkakustannukset\nRivien summa, joilla resourceType=onderaannemer",
     "wpCostsPerUnit": "Kustannukset yksikköä/päivää kohti",
     "inschrijfVerrekenbaar": "Varaus\nV=veloitettava, A=tarjous\nN=ei veloitettava, F=fiktiivinen",
-    "branch": "Kustannusarvion variantti (haara) — main / laajennus / variantti 1 jne."
+    "branch": "Kustannusarvion variantti (haara) — main / laajennus / variantti 1 jne.",
+    "resourceType": "Rivin laji: työ, materiaali, kalusto, aliurakka tai varaus. Määrää, mihin sarakkeeseen kustannus menee ja onko rivillä tunteja."
   },
   "rowTypeAbbr": {
     "chapter": "luku ",

@@ -30,7 +30,9 @@
     "subcontracting": "קבלן משנה",
     "costsPerUnit": "עלות ל/י",
     "subtotal": "סכום ביניים",
-    "branch": "ענף"
+    "branch": "ענף",
+    "resourceType": "סוג",
+    "resourceTypeNone": "(ללא)"
   },
   "abbr": {
     "code": "קוד",
@@ -58,7 +60,8 @@
     "subcontracting": "קב\"מ",
     "costsPerUnit": "על'/יח",
     "subtotal": "ס\"ב",
-    "branch": "ענף"
+    "branch": "ענף",
+    "resourceType": "סוג"
   },
   "tooltips": {
     "quantity": "מספר (מס')\nבשורות חישוב ובסעיפי אומדן/מעקב\nמספר חסר ממדים",
@@ -83,7 +86,8 @@
     "wpSubcontracting": "עלויות קבלני משנה\nסכום השורות שסוג המשאב בהן = קבלן משנה",
     "wpCostsPerUnit": "עלות ליחידה/ליום",
     "inschrijfVerrekenbaar": "סכום משוער\nV=בר-התחשבנות, A=הצעת מחיר\nN=לא בר-התחשבנות, F=פיקטיבי",
-    "branch": "חלופת אומדן (ענף) — ראשי / הרחבה / חלופה 1 וכו'"
+    "branch": "חלופת אומדן (ענף) — ראשי / הרחבה / חלופה 1 וכו'",
+    "resourceType": "סוג השורה: עבודה, חומר, ציוד, קבלנות משנה או סכום שמור. קובע באיזו עמודה העלות ואם לשורה יש שעות."
   },
   "rowTypeAbbr": {
     "chapter": "פרק ",

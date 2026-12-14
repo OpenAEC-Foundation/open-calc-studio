@@ -30,7 +30,9 @@
     "costsPerUnit": "செலவு/அ.",
     "subcontracting": "உப ஒப்.",
     "subtotal": "உபமொத்தம்",
-    "branch": "கிளை"
+    "branch": "கிளை",
+    "resourceType": "வகை",
+    "resourceTypeNone": "(இல்லை)"
   },
   "abbr": {
     "code": "குறி",
@@ -58,7 +60,8 @@
     "subcontracting": "உபஒப்",
     "costsPerUnit": "செ/அ",
     "subtotal": "உபமொ",
-    "branch": "கிளை"
+    "branch": "கிளை",
+    "resourceType": "வகை"
   },
   "tooltips": {
     "quantity": "எண்ணிக்கை (cnt)\nகணக்கீட்டு வரிகள் மற்றும் (கண்காணிப்பு) உருப்படிகளில்\nஅலகு இல்லாத எண்",
@@ -83,7 +86,8 @@
     "wpSubcontracting": "உப ஒப்பந்தச் செலவு\nresourceType=onderaannemer வரிகளின் கூட்டுத்தொகை",
     "wpCostsPerUnit": "ஒரு அலகு/நாளுக்கான செலவு",
     "inschrijfVerrekenbaar": "தற்காலிகத் தொகை\nV=சரிக்கட்டத்தக்கது, A=முன்மொழிவு\nN=சரிக்கட்ட முடியாதது, F=கற்பனை",
-    "branch": "மதிப்பீட்டு மாறுபாடு (கிளை) — main / extension / variant 1 போன்றவை"
+    "branch": "மதிப்பீட்டு மாறுபாடு (கிளை) — main / extension / variant 1 போன்றவை",
+    "resourceType": "வரியின் வகை: உழைப்பு, பொருள், இயந்திரம், துணை ஒப்பந்தம் அல்லது ஒதுக்கீட்டுத் தொகை. செலவு எந்த நெடுவரிசையில் வரும், வரிக்கு மணிநேரம் உண்டா என்பதைத் தீர்மானிக்கிறது."
   },
   "rowTypeAbbr": {
     "chapter": "அத்தி",

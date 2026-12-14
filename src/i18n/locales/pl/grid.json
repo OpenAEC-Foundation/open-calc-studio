@@ -30,7 +30,9 @@
     "subcontracting": "Podwyk.",
     "costsPerUnit": "Koszt j/d",
     "subtotal": "Suma cz.",
-    "branch": "Wariant"
+    "branch": "Wariant",
+    "resourceType": "Rodzaj",
+    "resourceTypeNone": "(brak)"
   },
   "abbr": {
     "code": "kod",
@@ -58,7 +60,8 @@
     "subcontracting": "podw",
     "costsPerUnit": "k j/d",
     "subtotal": "sumacz",
-    "branch": "wariant"
+    "branch": "wariant",
+    "resourceType": "rodz."
   },
   "tooltips": {
     "quantity": "Liczba (licz)\nW nakładach oraz w pozycjach (kontrolnych)\nLiczba bezwymiarowa",
@@ -83,7 +86,8 @@
     "wpSubcontracting": "Koszty podwykonawstwa\nSuma nakładów o resourceType=onderaannemer",
     "wpCostsPerUnit": "Koszt na jednostkę/dzień",
     "inschrijfVerrekenbaar": "Rezerwa\nV=Rozliczalne, A=Ofertowe\nN=Nierozliczalne, F=Fikcyjne",
-    "branch": "Wariant kosztorysu (gałąź) — główny / rozszerzenie / wariant 1 itd."
+    "branch": "Wariant kosztorysu (gałąź) — główny / rozszerzenie / wariant 1 itd.",
+    "resourceType": "Rodzaj pozycji: robocizna, materiał, sprzęt, podwykonawstwo lub kwota rezerwowa. Decyduje, w której kolumnie jest koszt i czy pozycja ma godziny."
   },
   "rowTypeAbbr": {
     "chapter": "dział",

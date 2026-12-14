@@ -99,6 +99,7 @@ export const RIBBON_COMMANDS = {
   'home.viewUi2': home(homeDisplay, r('home.viewUi2')),
   'home.viewUi3': home(homeDisplay, r('home.viewUi3', 'UI-3')),
   'home.quantity': home(homeDisplay, r('home.quantity')),
+  'home.resourceType': home(homeDisplay, r('home.resourceType')),
   'home.collapse': home(homeDisplay, r('home.collapse'), { keywords: words('home.expandAll', 'home.collapseTo') }),
   'home.trackChanges': home(changes, r('home.trackChanges')),
   'home.clearMarks': home(changes, r('home.clearMarks')),

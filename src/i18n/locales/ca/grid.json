@@ -30,7 +30,9 @@
     "subcontracting": "Subcontr.",
     "costsPerUnit": "Cost u/d",
     "subtotal": "Subtotal",
-    "branch": "Variant"
+    "branch": "Variant",
+    "resourceType": "Tipus",
+    "resourceTypeNone": "(cap)"
   },
   "abbr": {
     "code": "codi",
@@ -58,7 +60,8 @@
     "subcontracting": "subc",
     "costsPerUnit": "c u/d",
     "subtotal": "subtot",
-    "branch": "varian"
+    "branch": "varian",
+    "resourceType": "tipus"
   },
   "tooltips": {
     "quantity": "Quantitat (quant)\nEn línies de càlcul i partides (de control)\nNombre adimensional",
@@ -83,7 +86,8 @@
     "wpSubcontracting": "Cost de subcontractes\nSuma de les línies amb resourceType=onderaannemer",
     "wpCostsPerUnit": "Cost per unitat/dia",
     "inschrijfVerrekenbaar": "Partida alçada\nV=Abonable, A=Oferta\nN=No abonable, F=Fictici",
-    "branch": "Variant del pressupost (branca) — principal / ampliació / variant 1, etc."
+    "branch": "Variant del pressupost (branca) — principal / ampliació / variant 1, etc.",
+    "resourceType": "Tipus de la línia: mà d’obra, material, maquinària, subcontracta o partida alçada. Decideix a quina columna va el cost i si la línia té hores."
   },
   "rowTypeAbbr": {
     "chapter": "capít",

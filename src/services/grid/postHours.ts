@@ -1,5 +1,6 @@
 import type { CostItem } from '@/types/costModel';
 import { regelHours } from '@/services/calculation/labourHours';
+import { variantCalculatedItems, type VariantScope } from '@/services/grid/variantTotals';
 
 const cache = new WeakMap<CostItem[], Map<string, number>>();
 
@@ -32,4 +33,13 @@ export function getPostHours(items: CostItem[]): Map<string, number> {
   }
   cache.set(items, hours);
   return hours;
+}
+
+/**
+ * Uren per post binnen de actieve variant: dezelfde regels die het grid, de
+ * posttotalen en het urenoverzicht gebruiken. variantCalculatedItems is per
+ * items-array gecachet, dus ook dit blijft een berekening per wijziging.
+ */
+export function getScopedPostHours(items: CostItem[], schedule: VariantScope): Map<string, number> {
+  return getPostHours(variantCalculatedItems(items, schedule));
 }

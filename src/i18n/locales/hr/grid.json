@@ -30,7 +30,9 @@
     "subcontracting": "Podizv.",
     "costsPerUnit": "Trošak j/d",
     "subtotal": "Međuzbroj",
-    "branch": "Grana"
+    "branch": "Grana",
+    "resourceType": "Vrsta",
+    "resourceTypeNone": "(nema)"
   },
   "abbr": {
     "code": "šifra",
@@ -58,7 +60,8 @@
     "subcontracting": "podiz",
     "costsPerUnit": "t j/d",
     "subtotal": "međuz",
-    "branch": "grana"
+    "branch": "grana",
+    "resourceType": "vrsta"
   },
   "tooltips": {
     "quantity": "Broj (broj)\nNa kalkulacijskim redcima i (kontrolnim) stavkama\nBezdimenzijski broj",
@@ -83,7 +86,8 @@
     "wpSubcontracting": "Troškovi podizvođenja\nZbroj redaka s resourceType=onderaannemer",
     "wpCostsPerUnit": "Troškovi po jedinici/danu",
     "inschrijfVerrekenbaar": "Predviđena stavka\nV=obračunsko, A=ponuda\nN=neobračunsko, F=fiktivno",
-    "branch": "Varijanta troškovnika (grana) — glavna / proširenje / varijanta 1 itd."
+    "branch": "Varijanta troškovnika (grana) — glavna / proširenje / varijanta 1 itd.",
+    "resourceType": "Vrsta stavke: rad, materijal, strojevi, podizvođač ili rezervirani iznos. Određuje u kojem je stupcu trošak i ima li stavka sate."
   },
   "rowTypeAbbr": {
     "chapter": "pogl ",

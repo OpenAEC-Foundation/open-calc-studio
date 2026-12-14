@@ -89,7 +89,10 @@
     "quantityTitle": "Onyesha au ficha safu wima ya Kiasi",
     "quantityUi2Title": "Haitumiki katika UI-2: safu wima ya Saa hubaki daima",
     "optionSetName": "Seti ya chaguo {{n}}",
-    "optionName": "Chaguo {{letter}}"
+    "optionName": "Chaguo {{letter}}",
+    "resourceType": "Aina",
+    "resourceTypeTitle": "Onyesha au ficha safu ya Aina",
+    "resourceTypeSimpleTitle": "Haipo kwenye Simple: chagua UI-1 au UI-2"
   },
   "budget": {
     "rows": "Safu",

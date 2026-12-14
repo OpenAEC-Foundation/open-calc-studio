@@ -63,3 +63,54 @@ describe('uren op post en hoofdstuk', () => {
     expect(scaled.find((i) => i.id === 'beton')!.normQuantity).toBe(1.05);
   });
 });
+
+// Review 12-14: randgevallen van de regel en van uren verdelen.
+describe('randgevallen', () => {
+  it('norm 0 is 0 uur, geen "zonder norm": na 0 uur verdelen springt de regel niet terug naar zijn aantal', () => {
+    const items = [
+      { id: 'h', rowType: 'chapter' },
+      regel({ id: 'r', parentId: 'h', quantity: 14, unit: 'uur', normQuantity: 1, resourceType: 'arbeid', tariefGroep: 'A' }),
+    ] as unknown as CostItem[];
+    const zero = prorateUrenForChapter(items, 'h', 0);
+    expect(zero.find((i) => i.id === 'r')!.normQuantity).toBe(0);
+    expect(getPostHours(zero).get('h') ?? 0).toBe(0);
+    const back = prorateUrenForChapter(zero, 'h', 20);
+    expect(getPostHours(back).get('h')).toBeCloseTo(20);
+  });
+
+  it('WP-Calc-import: "Huur steiger 40 uur" (materiaal, groep A, zonder norm) is geen arbeid', () => {
+    expect(regelHours(regel({ quantity: 40, unit: 'uur', resourceType: 'materiaal', tariefGroep: 'A' }))).toBe(0);
+    expect(regelHours(regel({ quantity: 40, unit: 'uur', resourceType: null, tariefGroep: 'A' }))).toBe(40);
+  });
+
+  it('een doel onder de direct ingevulde uren doet niets', () => {
+    const items = [
+      { id: 'h', rowType: 'chapter' },
+      regel({ id: 'd', parentId: 'h', quantity: 14, unit: 'uur', resourceType: 'arbeid' }),
+      regel({ id: 'n', parentId: 'h', quantity: 10, normQuantity: 0.8, resourceType: 'arbeid' }),
+    ] as unknown as CostItem[];
+    expect(prorateUrenForChapter(items, 'h', 10)).toBe(items);
+  });
+
+  it('een leeg hoofdstuk verdeelt alleen over arbeid, niet over een materiaalregel zonder soort', () => {
+    const items = [
+      { id: 'h', rowType: 'chapter' },
+      regel({ id: 'mat', parentId: 'h', quantity: 5, unit: 'm²' }),
+      regel({ id: 'arb', parentId: 'h', quantity: 10, unit: 'm²', tariefGroep: 'B', normQuantity: 0 }),
+    ] as unknown as CostItem[];
+    const out = prorateUrenForChapter(items, 'h', 40);
+    expect(out.find((i) => i.id === 'mat')!.normQuantity).toBeNull();
+    expect(out.find((i) => i.id === 'arb')!.normQuantity).toBeCloseTo(4);
+  });
+
+  it('met varianten raakt uren verdelen alleen de zichtbare regels', () => {
+    const items = [
+      { id: 'h', rowType: 'chapter' },
+      regel({ id: 'a', parentId: 'h', quantity: 10, normQuantity: 1, tariefGroep: 'A' }),
+      regel({ id: 'b', parentId: 'h', quantity: 10, normQuantity: 1, tariefGroep: 'A' }),
+    ] as unknown as CostItem[];
+    const out = prorateUrenForChapter(items, 'h', 20, new Set(['h', 'a']));
+    expect(out.find((i) => i.id === 'a')!.normQuantity).toBeCloseTo(2);
+    expect(out.find((i) => i.id === 'b')!.normQuantity).toBe(1);
+  });
+});

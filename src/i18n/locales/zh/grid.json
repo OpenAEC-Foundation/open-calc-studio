@@ -30,7 +30,9 @@
     "subcontracting": "分包",
     "costsPerUnit": "单位/日成本",
     "subtotal": "小计",
-    "branch": "分支"
+    "branch": "分支",
+    "resourceType": "类型",
+    "resourceTypeNone": "（无）"
   },
   "abbr": {
     "code": "编码",
@@ -58,7 +60,8 @@
     "subcontracting": "分包",
     "costsPerUnit": "单/日",
     "subtotal": "小计",
-    "branch": "分支"
+    "branch": "分支",
+    "resourceType": "类型"
   },
   "tooltips": {
     "quantity": "数量\n用于计算行和（监控）清单项\n无量纲数值",
@@ -83,7 +86,8 @@
     "wpSubcontracting": "分包费用\nresourceType=onderaannemer 的计算行合计",
     "wpCostsPerUnit": "每单位／每日成本",
     "inschrijfVerrekenbaar": "暂列金额\nV=可调整，A=报价\nN=不可调整，F=虚拟",
-    "branch": "预算方案（分支）—— main／扩展／方案 1 等"
+    "branch": "预算方案（分支）—— main／扩展／方案 1 等",
+    "resourceType": "行的类型：人工、材料、机械、分包或暂定金额。决定费用所在的列以及该行是否有工时。"
   },
   "rowTypeAbbr": {
     "chapter": "章节",

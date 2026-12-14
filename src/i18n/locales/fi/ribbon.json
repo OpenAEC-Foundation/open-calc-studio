@@ -89,7 +89,10 @@
     "quantityTitle": "Näytä tai piilota Määrä-sarake",
     "quantityUi2Title": "Ei sovellu UI-2:ssa: Tunnit-sarake pysyy aina näkyvissä",
     "optionSetName": "Vaihtoehtoryhmä {{n}}",
-    "optionName": "Vaihtoehto {{letter}}"
+    "optionName": "Vaihtoehto {{letter}}",
+    "resourceType": "Laji",
+    "resourceTypeTitle": "Näytä tai piilota sarake Laji",
+    "resourceTypeSimpleTitle": "Ei Simple-näkymässä: valitse UI-1 tai UI-2"
   },
   "budget": {
     "rows": "Rivit",

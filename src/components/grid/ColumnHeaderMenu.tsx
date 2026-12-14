@@ -27,10 +27,13 @@ export const ColumnHeaderMenu: React.FC<Props> = ({ x, y, column, columns, selec
   // De lintknop Hoeveelheid verbergt dezelfde kolom langs een andere weg; het menu toont en herstelt beide.
   const showHoeveelheid = useAppStore((s) => s.showHoeveelheid);
   const toggleHoeveelheid = useAppStore((s) => s.toggleHoeveelheid);
-  const viaRibbon = (key: string) => hiddenByQuantityToggle(key, gridView as GridView, showHoeveelheid);
+  const showSoort = useAppStore((s) => s.showSoort);
+  const toggleSoort = useAppStore((s) => s.toggleSoort);
+  const viaRibbon = (key: string) => hiddenByQuantityToggle(key, gridView as GridView, showHoeveelheid, showSoort);
+  const showViaRibbon = (key: string) => (key === 'resourceType' ? toggleSoort() : toggleHoeveelheid());
   const isHidden = (key: string) => isColumnHidden(hiddenColumns, gridView, key) || viaRibbon(key);
   const show = (key: string) => {
-    if (viaRibbon(key)) toggleHoeveelheid();
+    if (viaRibbon(key)) showViaRibbon(key);
     if (isColumnHidden(hiddenColumns, gridView, key)) setColumnHidden(gridView, key, false);
   };
 
@@ -112,7 +115,7 @@ export const ColumnHeaderMenu: React.FC<Props> = ({ x, y, column, columns, selec
         disabled={!anyHidden}
         onClick={() => {
           showAllColumns(gridView);
-          if (columns.some((c) => viaRibbon(c.key))) toggleHoeveelheid();
+          for (const c of columns) if (viaRibbon(c.key)) showViaRibbon(c.key);
           onClose();
         }}
       >

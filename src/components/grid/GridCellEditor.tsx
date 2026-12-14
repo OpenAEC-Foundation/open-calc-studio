@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { RESOURCE_TYPE_OPTIONS, resourceTypeLabel } from './resourceTypeLabel';
 import { COST_UNITS, columnFieldKey, getColumnsForView, hiddenByQuantityToggle, isCellEditable, isColumnHidden } from './gridConstants';
 import { formatUnit } from '@/i18n/formatUnit';
 import { formatNumberForEdit } from '@/utils/formatting';
@@ -19,7 +20,7 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const selectRef = useRef<HTMLSelectElement>(null);
   const { t } = useTranslation('grid');
-  const { editValue, selectOnFocus, stopEditing, startEditing, setActiveCell, activeRow, gridView, schedule, showHoeveelheid, hiddenColumns } = useAppStore();
+  const { editValue, selectOnFocus, stopEditing, startEditing, setActiveCell, activeRow, gridView, schedule, showHoeveelheid, showSoort, hiddenColumns } = useAppStore();
   // Mét branchesEnabled: kolomindices moeten gelijk lopen met het gerenderde grid.
   const columns = getColumnsForView(gridView, !!schedule.branchesEnabled);
   const col = columns[colIndex];
@@ -28,7 +29,7 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
   // en niet verborgen zijn: Tab opende anders een editor van 0 px (knownbug 20).
   const editableCols = columns.map((c, i) => ({ ...c, index: i })).filter(c =>
     isCellEditable(c.key, item.rowType, gridView)
-    && !hiddenByQuantityToggle(c.key, gridView, showHoeveelheid)
+    && !hiddenByQuantityToggle(c.key, gridView, showHoeveelheid, showSoort)
     && !isColumnHidden(hiddenColumns, gridView, c.key));
 
   const isWitregelDesc = item.rowType === 'witregel' && col.key === 'description';
@@ -37,7 +38,7 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
   const isTekstregelDesc = item.rowType === 'tekstregel' && col.key === 'description';
   const isTextareaDesc = isWitregelDesc || isTekstregelDesc;
 
-  const isSelect = col.type === 'unit-select' || col.type === 'vn-select' || col.type === 'tarief-select';
+  const isSelect = col.type === 'unit-select' || col.type === 'vn-select' || col.type === 'tarief-select' || col.type === 'resource-select';
 
   useEffect(() => {
     if (isSelect) {
@@ -191,8 +192,9 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
 
   if (isSelect) {
     const isUnit = col.type === 'unit-select';
-    const options: string[] = col.type === 'tarief-select' ? ['A', 'B', 'C'] : col.type === 'vn-select' ? ['V', 'A', 'N', 'F'] : [...COST_UNITS];
-    const defaultVal = col.type === 'tarief-select' ? (item.tariefGroep ?? 'A') : col.type === 'vn-select' ? (item.verrekenbaar ?? 'V') : String(item.unit);
+    const isSoort = col.type === 'resource-select';
+    const options: string[] = isSoort ? [...RESOURCE_TYPE_OPTIONS] : col.type === 'tarief-select' ? ['A', 'B', 'C'] : col.type === 'vn-select' ? ['V', 'A', 'N', 'F'] : [...COST_UNITS];
+    const defaultVal = isSoort ? (item.resourceType ?? '') : col.type === 'tarief-select' ? (item.tariefGroep ?? 'A') : col.type === 'vn-select' ? (item.verrekenbaar ?? 'V') : String(item.unit);
     // Een afwijkende eenheid (bv. uit een oudere import) als optie behouden,
     // anders toont de keuzelijst ongemerkt de eerste eenheid.
     if (isUnit && defaultVal && !options.includes(defaultVal)) options.push(defaultVal);
@@ -242,7 +244,7 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
       >
         {/* Eenheden: vertaald label, maar de CODE is de waarde die opgeslagen wordt. */}
         {options.map((u) => (
-          <option key={u} value={u}>{isUnit ? formatUnit(u, t) : u}</option>
+          <option key={u} value={u}>{isUnit ? formatUnit(u, t) : isSoort ? resourceTypeLabel(u, t) : u}</option>
         ))}
       </select>
     );

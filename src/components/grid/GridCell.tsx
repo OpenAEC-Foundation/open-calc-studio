@@ -9,8 +9,10 @@ import { useAppStore } from '@/state/appStore';
 import { formatUnit } from '@/i18n/formatUnit';
 import { resolvePdfQuantity } from '@/services/pdf/pdfWorkspace';
 import { getPostHours } from '@/services/grid/postHours';
+import { useVariantItems } from '@/hooks/useVariantItems';
 import { isDirectHourLine, regelHours } from '@/services/calculation/labourHours';
 import { uiText } from '@/i18n/uiText';
+import { resourceTypeLabel } from './resourceTypeLabel';
 
 interface Props {
   item: CostItem;
@@ -33,6 +35,8 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
   const { t } = useTranslation('grid');
   const gridView = useAppStore((s) => s.gridView);
   const items = useAppStore((s) => s.items);
+  // Uren op posten en +-regels: binnen de actieve variant, net als het urenoverzicht.
+  const scopedItems = useVariantItems();
   const branches = useAppStore(s => s.schedule.branches);
   // Bedragen met het aantal decimalen van de begrotingsvaluta (JPY 0, EUR 2).
   const currency = useAppStore((s) => s.schedule.currency);
@@ -78,7 +82,7 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
           const chapterId = item.id.replace('footer:', '');
           // UI-2 Uren: alleen arbeidsuren (labourHours), dezelfde som als op de posten.
           if (column.key === 'uren') {
-            const h = getPostHours(items).get(chapterId) ?? 0;
+            const h = getPostHours(scopedItems).get(chapterId) ?? 0;
             return h ? formatNumber(h) : '';
           }
           // Sum uren from the chapter's children
@@ -172,7 +176,7 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
         // UI-2 Uren op een post: de som van de uren van de regels eronder.
         // Het aantal van de post (bijv. 28 m²) is geen uren (#165).
         if (isPostHoursCell) {
-          const h = getPostHours(items).get(item.id) ?? 0;
+          const h = getPostHours(scopedItems).get(item.id) ?? 0;
           return h ? formatNumber(h) : '';
         }
         // Op begrotingspost/bewakingspost/tekstregel: toon quantity als hoeveelheid
@@ -225,6 +229,8 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
         if (isRegel) return item.tariefGroep ?? '';
         return '';
       }
+      case 'resourceType':
+        return isRegel && item.resourceType ? resourceTypeLabel(item.resourceType, t) : '';
       case 'kostenEd': {
         // Kosten per eenheid: kosteneh = normUnitPrice + laborPrice
         if (isRegel) {

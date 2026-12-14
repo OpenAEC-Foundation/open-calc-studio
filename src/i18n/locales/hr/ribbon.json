@@ -90,7 +90,10 @@
     "quantityTitle": "Prikaži ili sakrij stupac Količina",
     "quantityUi2Title": "Nije primjenjivo u UI-2: stupac Sati uvijek ostaje",
     "optionSetName": "Skup opcija {{n}}",
-    "optionName": "Opcija {{letter}}"
+    "optionName": "Opcija {{letter}}",
+    "resourceType": "Vrsta",
+    "resourceTypeTitle": "Prikaži ili sakrij stupac Vrsta",
+    "resourceTypeSimpleTitle": "Nije u prikazu Simple: odaberite UI-1 ili UI-2"
   },
   "budget": {
     "rows": "Redci",

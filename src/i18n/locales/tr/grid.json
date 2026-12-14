@@ -30,7 +30,9 @@
     "subcontracting": "Taşeron",
     "costsPerUnit": "Maliyet b/g",
     "subtotal": "Ara toplam",
-    "branch": "Dal"
+    "branch": "Dal",
+    "resourceType": "Tür",
+    "resourceTypeNone": "(yok)"
   },
   "abbr": {
     "code": "kod",
@@ -58,7 +60,8 @@
     "subcontracting": "taş",
     "costsPerUnit": "m b/g",
     "subtotal": "ara t",
-    "branch": "dal"
+    "branch": "dal",
+    "resourceType": "tür"
   },
   "tooltips": {
     "quantity": "Adet (adet)\nHesap satırlarında ve (izleme) pozlarında\nBirimsiz sayı",
@@ -83,7 +86,8 @@
     "wpSubcontracting": "Taşeron giderleri\nresourceType=onderaannemer olan satırların toplamı",
     "wpCostsPerUnit": "Birim/gün başına maliyet",
     "inschrijfVerrekenbaar": "Öngörülen tutar\nV=Mahsuplu, A=Teklif\nN=Mahsupsuz, F=Fiktif",
-    "branch": "Keşif varyantı (dal) — ana / ek / varyant 1 vb."
+    "branch": "Keşif varyantı (dal) — ana / ek / varyant 1 vb.",
+    "resourceType": "Satırın türü: işçilik, malzeme, ekipman, taşeron veya ihtiyat bedeli. Maliyetin hangi sütuna gideceğini ve satırın saati olup olmadığını belirler."
   },
   "rowTypeAbbr": {
     "chapter": "bölüm",

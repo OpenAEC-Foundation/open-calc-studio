@@ -30,7 +30,9 @@
     "subcontracting": "하도급",
     "costsPerUnit": "단위/일 원가",
     "subtotal": "소계",
-    "branch": "분기"
+    "branch": "분기",
+    "resourceType": "유형",
+    "resourceTypeNone": "(없음)"
   },
   "abbr": {
     "code": "코드",
@@ -58,7 +60,8 @@
     "subcontracting": "하도",
     "costsPerUnit": "단/일",
     "subtotal": "소계",
-    "branch": "분기"
+    "branch": "분기",
+    "resourceType": "유형"
   },
   "tooltips": {
     "quantity": "개수\n계산 행과 (관리) 내역 항목에 사용\n단위가 없는 수치",
@@ -83,7 +86,8 @@
     "wpSubcontracting": "하도급 비용\nresourceType=onderaannemer인 행의 합계",
     "wpCostsPerUnit": "단위당 / 1일당 원가",
     "inschrijfVerrekenbaar": "예비비\nV=정산 대상, A=견적\nN=정산 대상 아님, F=가상 계상",
-    "branch": "내역서 대안(분기) — main / 확장 / 대안 1 등"
+    "branch": "내역서 대안(분기) — main / 확장 / 대안 1 등",
+    "resourceType": "행의 유형: 노무, 자재, 장비, 하도급 또는 예비비. 비용이 들어갈 열과 행에 시간이 있는지를 정합니다."
   },
   "rowTypeAbbr": {
     "chapter": "장절",

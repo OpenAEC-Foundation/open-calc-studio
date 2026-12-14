@@ -116,6 +116,8 @@ export const percentIcon = `<svg aria-hidden="true" fill="none" stroke="currentC
 export const libraryIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 6.5C10.5 5 8.5 4.5 4 4.5v13c4.5 0 6.5.5 8 2 1.5-1.5 3.5-2 8-2v-13c-4.5 0-6.5.5-8 2zm0 0v13"/></svg>`;
 /** Kolom Hoeveelheid tonen of verbergen. */
 export const quantityIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="round" d="M9.5 4l-2 16m9-16l-2 16M4.5 9h16m-17 6h16"/></svg>`;
+/** Kolom Soort: een label (soort van een regel). */
+export const resourceTypeIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linejoin="round" d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.5" stroke-width="1.5"/></svg>`;
 /** Inklappen tot een niveau: pijlen naar een lijn toe. */
 export const collapseIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M8 4l4 4 4-4M8 20l4-4 4 4"/></svg>`;
 /** Eenvoudige weergave: alleen regels, geen kolommenwoud. */

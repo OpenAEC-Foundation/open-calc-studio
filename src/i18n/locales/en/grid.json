@@ -30,7 +30,9 @@
     "subcontracting": "Subcontr.",
     "costsPerUnit": "Costs u/d",
     "subtotal": "Subtotal",
-    "branch": "Branch"
+    "branch": "Branch",
+    "resourceType": "Type",
+    "resourceTypeNone": "(none)"
   },
   "abbr": {
     "code": "code",
@@ -58,7 +60,8 @@
     "subcontracting": "sub",
     "costsPerUnit": "c u/d",
     "subtotal": "subtot",
-    "branch": "branch"
+    "branch": "branch",
+    "resourceType": "type"
   },
   "tooltips": {
     "quantity": "Count (cnt)\nOn calculation lines and (monitoring) items\nDimensionless number",
@@ -74,18 +77,17 @@
     "paragraph": "Paragraph number",
     "wpPrice": "Price per unit / resource",
     "wpNorm": "Production rate",
-    "wpHours": "Labour hours
-line: cnt × norm, or the count for labour in hours without a norm
-post: sum of its lines",
+    "wpHours": "Labour hours\nline: cnt × norm, or the count for labour in hours without a norm\nitem: sum of its lines",
     "wpTarief": "Rate group (A/B/C)",
-    "wpLabour": "Labour costs\nSum of lines with resourceType=arbeid",
-    "wpMaterial": "Material costs\nSum of lines with resourceType=materiaal",
-    "wpEquipment": "Equipment costs\nSum of lines with resourceType=materieel",
-    "wpProvisionalSum": "Provisional sum costs\nSum of lines with resourceType=overig",
-    "wpSubcontracting": "Subcontracting costs\nSum of lines with resourceType=onderaannemer",
-    "wpCostsPerUnit": "Costs per unit/day",
+    "wpLabour": "Labour costs\nline: count × labour per unit; for type labour the price too\nempty for a subcontractor\nitem and +: sum of the lines below",
+    "wpMaterial": "Material costs\nline of type material or without a type: the amount minus the labour\nitem and +: sum of the lines below",
+    "wpEquipment": "Equipment costs\nline of type equipment: the amount minus the labour\nitem and +: sum of the lines below",
+    "wpProvisionalSum": "Provisional sum costs\nline of type other: the amount minus the labour\nitem and +: sum of the lines below",
+    "wpSubcontracting": "Subcontracting costs\nline of type subcontractor: the whole amount\nitem and +: sum of the lines below",
+    "wpCostsPerUnit": "Costs per unit\nline: price + labour per unit\nitem: amount ÷ count",
     "inschrijfVerrekenbaar": "Provisional sum\nV=Adjustable, A=Offer\nN=Not adjustable, F=Fictitious",
-    "branch": "Budget variant (branch) — main / extension / variant 1 etc."
+    "branch": "Budget variant (branch) — main / extension / variant 1 etc.",
+    "resourceType": "Type of the line: labour, material, equipment, subcontracting or provisional sum. Decides which column its cost goes to and whether it has hours."
   },
   "rowTypeAbbr": {
     "chapter": "chapt",

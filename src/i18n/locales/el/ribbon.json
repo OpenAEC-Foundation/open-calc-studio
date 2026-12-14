@@ -89,7 +89,10 @@
     "quantityTitle": "Εμφάνιση ή απόκρυψη της στήλης Ποσότητα",
     "quantityUi2Title": "Δεν ισχύει στο UI-2: η στήλη Ώρες παραμένει πάντα",
     "optionSetName": "Σύνολο επιλογών {{n}}",
-    "optionName": "Επιλογή {{letter}}"
+    "optionName": "Επιλογή {{letter}}",
+    "resourceType": "Είδος",
+    "resourceTypeTitle": "Εμφάνιση ή απόκρυψη της στήλης Είδος",
+    "resourceTypeSimpleTitle": "Όχι στο Simple: επιλέξτε UI-1 ή UI-2"
   },
   "budget": {
     "rows": "Γραμμές",

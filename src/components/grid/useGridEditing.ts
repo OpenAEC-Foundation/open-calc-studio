@@ -99,6 +99,9 @@ export function useGridEditing() {
         case 'tarief-select':
           updateItem(item.id, 'tariefGroep', value);
           break;
+        case 'resource-select':
+          updateItem(item.id, 'resourceType', value || null);
+          break;
       }
     },
     [columns, updateItem, pushHistory, items, gridView, prorateUrenForChapter, schedule]

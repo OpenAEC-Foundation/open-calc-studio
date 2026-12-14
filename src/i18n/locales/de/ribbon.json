@@ -89,7 +89,10 @@
     "excelWarnings": "Warnungen:",
     "excelUpToDate": "Alle Werte sind bereits aktuell",
     "optionSetName": "Optionsgruppe {{n}}",
-    "optionName": "Option {{letter}}"
+    "optionName": "Option {{letter}}",
+    "resourceType": "Art",
+    "resourceTypeTitle": "Spalte Art ein- oder ausblenden",
+    "resourceTypeSimpleTitle": "Nicht in Simple: UI-1 oder UI-2 wählen"
   },
   "budget": {
     "rows": "Zeilen",

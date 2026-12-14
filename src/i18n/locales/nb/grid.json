@@ -30,7 +30,9 @@
     "subcontracting": "Underentr.",
     "costsPerUnit": "Kostn. e/d",
     "subtotal": "Delsum",
-    "branch": "Gren"
+    "branch": "Gren",
+    "resourceType": "Type",
+    "resourceTypeNone": "(ingen)"
   },
   "abbr": {
     "code": "kode",
@@ -58,7 +60,8 @@
     "subcontracting": "uentr",
     "costsPerUnit": "k e/d",
     "subtotal": "delsum",
-    "branch": "gren"
+    "branch": "gren",
+    "resourceType": "type"
   },
   "tooltips": {
     "quantity": "Antall (ant)\nPå beregningslinjer og (styrings)poster\nDimensjonsløst tall",
@@ -83,7 +86,8 @@
     "wpSubcontracting": "Kostnader til underentreprise\nSum av linjer med resourceType=onderaannemer",
     "wpCostsPerUnit": "Kostnad per enhet/dag",
     "inschrijfVerrekenbaar": "Avsatt beløp\nV=Regulerbar, A=Tilbud\nN=Ikke regulerbar, F=Fiktiv",
-    "branch": "Kalkylevariant (gren) — main / utvidelse / variant 1 osv."
+    "branch": "Kalkylevariant (gren) — main / utvidelse / variant 1 osv.",
+    "resourceType": "Linjens type: arbeid, materiell, maskiner, underentreprise eller avsatt beløp. Avgjør hvilken kolonne kostnaden står i, og om linjen har timer."
   },
   "rowTypeAbbr": {
     "chapter": "kapit",

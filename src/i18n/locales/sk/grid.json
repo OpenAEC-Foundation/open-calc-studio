@@ -30,7 +30,9 @@
     "subcontracting": "Subdod.",
     "costsPerUnit": "Náklady j/d",
     "subtotal": "Medzisúčet",
-    "branch": "Vetva"
+    "branch": "Vetva",
+    "resourceType": "Druh",
+    "resourceTypeNone": "(žiadny)"
   },
   "abbr": {
     "code": "kód",
@@ -58,7 +60,8 @@
     "subcontracting": "subd",
     "costsPerUnit": "n j/d",
     "subtotal": "medzis",
-    "branch": "vetva"
+    "branch": "vetva",
+    "resourceType": "druh"
   },
   "tooltips": {
     "quantity": "Počet (poč)\nNa kalkulačných riadkoch a v (kontrolných) položkách\nBezrozmerné číslo",
@@ -83,7 +86,8 @@
     "wpSubcontracting": "Náklady na subdodávky\nSúčet riadkov s resourceType=onderaannemer",
     "wpCostsPerUnit": "Náklady na jednotku/deň",
     "inschrijfVerrekenbaar": "Rezerva\nV=Zúčtovateľné, A=Ponukové\nN=Nezúčtovateľné, F=Fiktívne",
-    "branch": "Variant rozpočtu (vetva) — hlavná / rozšírenie / variant 1 atď."
+    "branch": "Variant rozpočtu (vetva) — hlavná / rozšírenie / variant 1 atď.",
+    "resourceType": "Druh riadku: práca, materiál, stroje, subdodávka alebo rezerva. Určuje, v ktorom stĺpci sú náklady a či má riadok hodiny."
   },
   "rowTypeAbbr": {
     "chapter": "kapit",

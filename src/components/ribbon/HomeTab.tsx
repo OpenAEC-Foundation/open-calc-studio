@@ -14,7 +14,7 @@ import RibbonButton from "./RibbonButton";
 import RibbonGroup from "./RibbonGroup";
 import RibbonButtonStack from "./RibbonButtonStack";
 import { helpProps } from "./ribbonCommands";
-import { clipboardIcon, cutIcon, copyIcon, undoIcon, redoIcon, addChapterIcon, addBegrotingspostIcon, addBewakingspostIcon, addRegelIcon, addTekstregelIcon, addWitregelIcon, addMeasurementLineIcon, deleteIcon, companyIcon, percentIcon, libraryIcon, quantityIcon, collapseIcon, viewSimpleIcon, viewStIcon, viewWpCalcIcon, exportIcon, trackChangesIcon, clearMarksIcon, rowHighlightIcon, cellHighlightIcon, branchIcon, optionSetIcon } from "./icons";
+import { clipboardIcon, cutIcon, copyIcon, undoIcon, redoIcon, addChapterIcon, addBegrotingspostIcon, addBewakingspostIcon, addRegelIcon, addTekstregelIcon, addWitregelIcon, addMeasurementLineIcon, deleteIcon, companyIcon, percentIcon, libraryIcon, quantityIcon, resourceTypeIcon, collapseIcon, viewSimpleIcon, viewStIcon, viewWpCalcIcon, exportIcon, trackChangesIcon, clearMarksIcon, rowHighlightIcon, cellHighlightIcon, branchIcon, optionSetIcon } from "./icons";
 import { useAppStore } from "../../state/appStore";
 import { updateAllExcelLinks } from "../../services/excel/excelLinkService";
 import { effectiveTarieven, recalculateItems } from "@/services/calculation/calculator";
@@ -28,7 +28,7 @@ export default function HomeTab() {
     activeItemId, copyItems, cutItems, pasteItems, clipboardItems,
     addItem, addChapter, moveItems, addBewakingspost, addTekstregel, addWitregel, insertRegelBelow, deleteItem, items, pushHistory,
     collapseToLevel, scaleAllPrices,
-    showHoeveelheid, toggleHoeveelheid,
+    showHoeveelheid, toggleHoeveelheid, showSoort, toggleSoort,
     gridView, setGridView,
     schedule, toggleChangeTracking, clearChangeMarks, setChangeDisplayMode,
     toggleBranchesEnabled,
@@ -40,6 +40,7 @@ export default function HomeTab() {
   const branchesOn = !!schedule.branchesEnabled;
   // De knop Hoeveelheid heeft alleen zin als de weergave die kolom heeft (UI-2 toont Uren in plaats daarvan).
   const hasQuantityColumn = getColumnsForView(gridView, branchesOn).some(c => c.key === 'hoeveelheid');
+  const hasSoortColumn = getColumnsForView(gridView, branchesOn).some(c => c.key === 'resourceType');
   const [showProject, setShowProject] = useState(false);
 
   // Maak in één klik een optieset (variant-groep) met twee opties aan.
@@ -448,6 +449,15 @@ export default function HomeTab() {
               onClick={toggleHoeveelheid}
               active={showHoeveelheid && hasQuantityColumn}
               disabled={!hasQuantityColumn}
+            />
+            <RibbonButton helpId="home.resourceType"
+              icon={resourceTypeIcon}
+              label={t('home.resourceType', 'Type')}
+              title={hasSoortColumn ? t('home.resourceTypeTitle', 'Show or hide the Type column') : t('home.resourceTypeSimpleTitle', 'Not in Simple')}
+              size="small"
+              onClick={toggleSoort}
+              active={showSoort && hasSoortColumn}
+              disabled={!hasSoortColumn}
             />
             <div className="ribbon-undo-dropdown-wrap" ref={collapseWrapRef}>
               <RibbonButton helpId="home.collapse"

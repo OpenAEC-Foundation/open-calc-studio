@@ -30,7 +30,9 @@
     "subcontracting": "Mkand. mdogo",
     "costsPerUnit": "Ghar./kipimo",
     "subtotal": "Jumla ndogo",
-    "branch": "Tawi"
+    "branch": "Tawi",
+    "resourceType": "Aina",
+    "resourceTypeNone": "(hakuna)"
   },
   "abbr": {
     "code": "msimbo",
@@ -58,7 +60,8 @@
     "subcontracting": "mdogo",
     "costsPerUnit": "ghr/kp",
     "subtotal": "jml.ndg",
-    "branch": "tawi"
+    "branch": "tawi",
+    "resourceType": "aina"
   },
   "tooltips": {
     "quantity": "Idadi (cnt)\nKwenye mistari ya kukokotoa na vipengele vya makadirio/ufuatiliaji\nNamba isiyo na kipimo",
@@ -83,7 +86,8 @@
     "wpSubcontracting": "Gharama za mkandarasi mdogo\nJumla ya mistari yenye resourceType=onderaannemer",
     "wpCostsPerUnit": "Gharama kwa kipimo/siku",
     "inschrijfVerrekenbaar": "Kiasi cha akiba\nV=Inaweza kurekebishwa, A=Nukuu\nN=Haiwezi kurekebishwa, F=Ya kudhania",
-    "branch": "Toleo la makadirio (tawi) — main / upanuzi / toleo 1 n.k."
+    "branch": "Toleo la makadirio (tawi) — main / upanuzi / toleo 1 n.k.",
+    "resourceType": "Aina ya mstari: kazi, vifaa, mitambo, mkandarasi mdogo au kiasi cha akiba. Huamua gharama iko safu gani na kama mstari una saa."
   },
   "rowTypeAbbr": {
     "chapter": "sura ",

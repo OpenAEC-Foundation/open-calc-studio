@@ -30,7 +30,9 @@
     "subcontracting": "Subcontr.",
     "costsPerUnit": "Coste ud/d",
     "subtotal": "Subtotal",
-    "branch": "Variante"
+    "branch": "Variante",
+    "resourceType": "Tipo",
+    "resourceTypeNone": "(ninguno)"
   },
   "abbr": {
     "code": "cód",
@@ -58,7 +60,8 @@
     "subcontracting": "subc",
     "costsPerUnit": "c ud/d",
     "subtotal": "subtot",
-    "branch": "varian"
+    "branch": "varian",
+    "resourceType": "tipo"
   },
   "tooltips": {
     "quantity": "Cantidad (cant)\nEn líneas de cálculo y partidas (de control)\nNúmero adimensional",
@@ -83,7 +86,8 @@
     "wpSubcontracting": "Coste de subcontratas\nSuma de las líneas con resourceType=onderaannemer",
     "wpCostsPerUnit": "Coste por unidad/día",
     "inschrijfVerrekenbaar": "Partida alzada\nV=Abonable, A=Oferta\nN=No abonable, F=Ficticio",
-    "branch": "Variante del presupuesto (rama) — principal / ampliación / variante 1, etc."
+    "branch": "Variante del presupuesto (rama) — principal / ampliación / variante 1, etc.",
+    "resourceType": "Tipo de la línea: mano de obra, material, maquinaria, subcontrata o partida alzada. Decide en qué columna va el coste y si la línea tiene horas."
   },
   "rowTypeAbbr": {
     "chapter": "capít",

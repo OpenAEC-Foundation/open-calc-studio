@@ -11,7 +11,7 @@ Use the **Hours & markups** view to set the hourly rates, check the total hours 
 
 The upper table lists the hours of all calculation lines, per rate group (A, B and C). You choose the rate group of a line in the **Rate** column of the grid (display **UI-2**).
 
-- **Hours** are the labour hours of the lines in that group. Which lines have hours is explained in [Columns and calculations](help:columns).
+- **Hours** are the labour hours of the lines in that group. Which lines have hours is explained in [Columns in UI-2 and hours](help:columns-ui2).
 - **Rate** is the hourly rate of the group. Type a new rate and the labour cost of every line with a norm in that group is recalculated.
 - **Total** is hours times rate.
 
