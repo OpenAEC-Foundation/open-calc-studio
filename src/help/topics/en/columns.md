@@ -44,7 +44,7 @@ The unit price of the item is € 2,280 ÷ 92 = € 24.78 per m³. The groundwor
 | **Description** | The text of the row | every row |
 | **Count** | Typed, from measurement lines (**Σ**) or from a link | calculation line, item |
 | **Unit** | m², h, pcs and so on | calculation line, item, text line |
-| **Cost type** | Labour, material, equipment, subcontracting or provisional sum: decides which column the amount goes to and whether there are hours. Show or hide it with **Budget › Display › Cost type** | calculation line |
+| **Cost type** | Labour, Material, Equipment, Subcontractor or Provisional sum: decides which column the amount goes to and whether there are hours. Show or hide it with **Budget › Display › Cost type**. Unit h does not make a line Labour by itself | calculation line |
 | **Branch** | Only when [variants](help:variants) are on | — |
 
 ## UI-1
@@ -66,6 +66,6 @@ The **Quantity** button under **Budget › Display** shows or hides the Quantity
 
 ## Simple
 
-Next to the common columns, Simple only has **Code**, **Price**, **Unit price** and **Total**, with the same meaning as above. In the **Cost type** column (show or hide it with **Budget › Display › Cost type**), choose **Labour** and the amount counts as labour, not as material. You do not see a norm or labour here, but a line still uses them. If Count × Price is not the Unit price, look in UI-1 (norm and capacity) or UI-2 (labour).
+Next to the common columns, Simple only has **Code**, **Price**, **Unit price** and **Total**, with the same meaning as above. The **Cost type** column is here too: choose **Labour** and the amount counts as labour, not as material. You do not see a norm or labour here, but a line still uses them. If Count × Price is not the Unit price, look in UI-1 (norm and capacity) or UI-2 (labour).
 
 The tender schedule is not a display of the grid but a report: **Reports › Tender schedule**. See [Reports, printing and PDF](help:reports).

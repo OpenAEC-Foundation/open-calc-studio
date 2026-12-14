@@ -1,7 +1,7 @@
 ---
 title: Spreadsheets and Excel links
-section: estimate
-order: 70
+section: models
+order: 25
 keywords: sheet, sub-sheet, calculation sheet, worksheet, cell, formula, excel, xlsx, link quantity, update excel, side calculation
 ---
 

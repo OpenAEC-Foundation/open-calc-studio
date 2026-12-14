@@ -13,46 +13,46 @@ Een hoofdstukrij toont in UI-2 alleen nummer, codes en omschrijving; zijn totale
 
 | Kolom | Wat je ziet | Bewerkbaar op |
 |---|---|---|
-| **Hst** | Code van het hoofdstuk bovenaan | hoofdstuk; op een paragraaf de eigen code van de paragraaf |
+| **Hst** | Code van het hoofdstuk bovenaan | hoofdstuk. Typ je op een paragraafrij in Hst, dan verandert de code van de paragraaf |
 | **Paragraaf** | Code van de paragraaf | — |
 | **Prijs** | Prijs per eenheid; op een post de eigen prijs | rekenregel, post |
 | **Norm** | Uren of verbruik per eenheid | rekenregel |
 | **Uren** | Arbeidsuren, zie hieronder | regel **+** |
-| **Tar.** | Tariefgroep A, B of C; tarieven in [Uren en opslagen](help:hours-and-markups) | rekenregel |
+| **Tar.** | Tariefgroep A, B of C, of **geen groep** (dan geen groepsloon); tarieven in [Uren en opslagen](help:hours-and-markups) | rekenregel |
 | **Loon** t/m **Onderaann.** | Het bedrag, verdeeld naar soort | — |
 | **Kosten e/d** | Regel: prijs + loon per eenheid. Post: bedrag ÷ aantal | — |
-| **Subtotaal** | Regel: het bedrag. Post: als **Eenheidsprijs** in UI-1. **+**: som van Loon t/m Onderaann. | — |
+| **Subtotaal** | Regel: het bedrag. Begrotingspost: bedrag ÷ aantal. Bewakingspost: som van de regels. **+**: som van Loon t/m Onderaann. | — |
 | **Totaal** | Post: het bedrag. **+**: het bedrag van het hoofdstuk. Leeg op een rekenregel | — |
 
 ## Loon, Materiaal, Materieel, Stelpost en Onderaann.
 
 Elke rekenregel verdeelt zijn bedrag over deze kolommen:
 
-- **Loon** is Aantal × loon per eenheid. Bij soort arbeid staat ook de prijs in Loon.
-- Bij materieel gaat de prijs naar **Materieel**, bij overig naar **Stelpost**. Bij materiaal en bij een regel zonder soort gaat hij naar **Materiaal**.
-- Bij een onderaannemer gaat het hele bedrag naar **Onderaann.**
+- **Loon** is Aantal × loon per eenheid. Bij soort **Arbeid** staat ook de prijs in Loon.
+- Bij soort **Materieel** gaat de prijs naar Materieel, bij **Stelpost** naar Stelpost. Bij **Materiaal** en bij een regel zonder soort gaat hij naar Materiaal.
+- Bij soort **Onderaannemer** gaat het hele bedrag naar Onderaann.
 
-Welke soort een regel heeft, zie je in de kolom **Soort**. Die zet je aan of uit met **Begroting › Weergave › Soort**; hij werkt in UI-1, UI-2 en Simple. Dubbelklik op de cel om een andere soort te kiezen. Een dubbelklik op de rekenregel in een van de kolommen hierboven kan ook: **Loon** maakt er arbeid van, **Materiaal** materiaal, **Materieel** materieel, **Stelpost** overig en **Onderaann.** onderaannemer.
+De soort kies je in de kolom **Soort**, zie [Kolommen en berekeningen](help:columns). Een dubbelklik op een rekenregel in een van deze kolommen kan ook: **Loon** maakt er Arbeid van, **Materiaal** Materiaal, **Materieel** Materieel, **Stelpost** Stelpost en **Onderaann.** Onderaannemer.
 
 ## Kosten e/d
 
-Op een rekenregel is **Kosten e/d** de prijs plus het loon per eenheid. Heeft de regel een norm en geen loon, dan is het alleen de prijs, en is Aantal × Kosten e/d niet het bedrag: de regel rekent Aantal × norm ÷ capaciteit × prijs. Het bedrag staat bij **Subtotaal**.
+Op een rekenregel is **Kosten e/d** de prijs plus het loon per eenheid. Bij een regel met norm en zonder loon is Aantal × Kosten e/d daarom niet het bedrag (zie [Kolommen en berekeningen](help:columns)); het bedrag staat bij **Subtotaal**.
 
 ## Uren
 
 | Rekenregel | Uren |
 |---|---|
 | met norm en een tariefgroep (welke soort ook; de groep geeft het loon) | Aantal × norm ÷ capaciteit |
-| met norm, zonder tariefgroep, soort arbeid | Aantal × norm ÷ capaciteit |
-| zonder norm, eenheid uur, soort arbeid (of een tariefgroep en geen soort) | het aantal |
-| alle andere regels (materiaal, materieel, onderaanneming of overig zonder groep; een norm zonder soort en zonder groep, zoals kg per m² uit UI-1; arbeid in m² zonder norm) | leeg |
+| met norm, zonder tariefgroep, soort **Arbeid** | Aantal × norm ÷ capaciteit |
+| zonder norm, eenheid uur, soort **Arbeid** (of een tariefgroep en geen soort) | het aantal |
+| alle andere regels (Materiaal, Materieel, Onderaannemer of Stelpost zonder groep; een norm zonder soort en zonder groep, zoals kg per m² uit UI-1; Arbeid in m² zonder norm) | leeg |
 | post en de regel **+** | som van de uren eronder, binnen de actieve variant |
 
-Op een rekenregel of post typ je geen uren: je verandert **Aantal** of **Norm**. Op de regel **+** van een hoofdstuk kun je wel uren typen. De normen van de regels eronder schalen dan naar rato mee. Uren die zonder norm zijn ingevuld, blijven staan; een totaal dat lager is dan die vaste uren, wordt genegeerd. **Uren & opslagen** telt met dezelfde regel.
+Op een rekenregel of post typ je geen uren: je verandert **Aantal** of **Norm**. Op de regel **+** van een hoofdstuk typ je wel uren; de normen eronder schalen dan naar rato mee. Hoe dat werkt, staat bij [Uren en opslagen](help:hours-and-markups).
 
 ## Waarom is mijn getal zo?
 
 - **Uren op een post zijn niet het aantal van de post.** Een post van 28 m² met 6 arbeidsuren eronder toont 6 bij Uren; de 28 staat bij Aantal.
-- **Een norm typen in UI-2** op een regel zonder soort en zonder tariefgroep maakt er arbeid van. Het bedrag verandert niet, het staat dan onder Loon.
-- **Eenheid uur op een lege rekenregel** maakt er arbeid van met tariefgroep A en norm 1. De regel rekent dan met het tarief van groep A.
+- **Een norm typen in UI-2** op een regel zonder soort en zonder tariefgroep maakt er Arbeid van; het bedrag staat dan onder Loon. Heeft de regel een prijs, dan rekent hij Aantal × norm × prijs.
+- **Eenheid uur maakt een regel niet vanzelf Arbeid.** Huur je materieel in uren, kies dan soort **Materieel**. Kies je **Arbeid** op een regel in uren zonder prijs en zonder norm, dan krijgt hij tariefgroep A en norm 1 en rekent hij met het tarief van groep A.
 - **Σ bij Aantal.** Het aantal van de post komt uit zijn [meetregels](help:measurement); de uren komen uit de rekenregels.

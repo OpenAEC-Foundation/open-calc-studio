@@ -479,6 +479,11 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
           if (field === 'normQuantity' && value == null && item.rowType === 'regel' && item.tariefGroep && item.normQuantity != null) {
             updated.laborPrice = null;
           }
+          // Tariefgroep weghalen op een regel met norm: ook dan kwam het loon uit
+          // norm × tarief en vervalt het; anders bleef het oude groepsloon staan.
+          if (field === 'tariefGroep' && !value && item.rowType === 'regel' && item.tariefGroep && item.normQuantity != null) {
+            updated.laborPrice = null;
+          }
           // In UI-2 is de norm "uren per eenheid". Een regel zonder soort en
           // zonder groep wordt dan arbeid, zodat zijn uren meetellen
           // (labourHours.ts telt een norm zonder soort niet als uren). Geen
@@ -512,12 +517,15 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
           if (field === 'quantity' && item.rowType.startsWith('staart_')) {
             updated.staartPercentage = value;
           }
-          // When unit is set to 'uur': auto-set tariefGroep=A, resourceType=arbeid, normQuantity=1.
-          // Tariefgroep en norm alleen op een regel zonder norm en zonder prijs: anders
-          // rekent de tariefgroep een uurloon bij en verandert het totaal (knownbugs 5),
-          // of wordt een bewuste norm 0 een 1 (knownbugs 6).
-          if (field === 'unit' && value === 'uur' && item.rowType === 'regel') {
-            if (!updated.resourceType) updated.resourceType = 'arbeid';
+          // Arbeid in uren: tariefgroep A en norm 1, zodat de regel het groepstarief
+          // rekent. Eenheid uur maakt een regel niet meer zelf arbeid: wie materieel
+          // in uren huurt, kreeg dan loon en arbeidsuren (#165). Dus pas als de regel
+          // uur én soort Arbeid heeft, in welke volgorde je ze ook kiest.
+          // Alleen op een regel zonder norm en zonder prijs: anders rekent de
+          // tariefgroep een uurloon bij en verandert het totaal (knownbugs 5), of
+          // wordt een bewuste norm 0 een 1 (knownbugs 6).
+          if ((field === 'unit' || field === 'resourceType') && item.rowType === 'regel'
+            && updated.unit === 'uur' && updated.resourceType === 'arbeid') {
             const heeftPrijs = !!(updated.normUnitPrice || updated.materialPrice || updated.laborPrice);
             if (updated.normQuantity == null && !heeftPrijs) {
               if (!updated.tariefGroep) updated.tariefGroep = 'A';

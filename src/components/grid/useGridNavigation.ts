@@ -202,7 +202,7 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
             const clearedValue: string | null | undefined = col.type === 'text' ? ''
               : (col.type === 'number' || col.type === 'currency') ? null
               : col.type === 'unit-select' ? ('st' as CostUnit)
-              : col.type === 'resource-select' ? null
+              : col.type === 'resource-select' || col.type === 'tarief-select' ? null
               : undefined;
             if (clearedValue === undefined) break;
             const ownPostPrice = (it: { rowType: string }) => fieldKey === 'normUnitPrice'

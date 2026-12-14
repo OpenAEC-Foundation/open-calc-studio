@@ -1,7 +1,7 @@
 ---
 title: Van planning naar calculatie
-section: estimate
-order: 70
+section: files
+order: 25
 keywords: Open Planner Studio, Planner, planning, taken, fasen, mijlpalen, uren, duur, werkdagen, middelen, ploeg, tarief, IFC, CSV
 ---
 

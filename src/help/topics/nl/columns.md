@@ -44,7 +44,7 @@ De eenheidsprijs van de post is € 2.280 ÷ 92 = € 24,78 per m³. De grondwer
 | **Omschrijving** | De tekst van de regel | elke regel |
 | **Aantal** | Getypt, uit meetregels (**Σ**) of uit een koppeling | rekenregel, post |
 | **Eenheid** | m², uur, st enzovoort | rekenregel, post, tekstregel |
-| **Soort** | Arbeid, materiaal, materieel, onderaanneming of stelpost: bepaalt in welke kolom het bedrag valt en of er uren zijn. Aan en uit met **Begroting › Weergave › Soort** | rekenregel |
+| **Soort** | Arbeid, Materiaal, Materieel, Onderaannemer of Stelpost: bepaalt in welke kolom het bedrag valt en of er uren zijn. Aan en uit met **Begroting › Weergave › Soort**. Eenheid uur maakt een regel niet vanzelf Arbeid | rekenregel |
 | **Variant** | Alleen als [varianten](help:variants) aan staan | — |
 
 ## UI-1
@@ -66,6 +66,6 @@ De knop **Hoeveelheid** onder **Begroting › Weergave** toont of verbergt de ko
 
 ## Simple
 
-Simple heeft naast de gewone kolommen alleen **Code**, **Prijs**, **Eenheidsprijs** en **Totaal**, met dezelfde betekenis als hierboven. In de kolom **Soort** (aan en uit met **Begroting › Weergave › Soort**) kies je **Arbeid**, dan telt het bedrag als loon en niet als materiaal. Een norm of loon zie je hier niet, maar een regel rekent er wel mee. Is Aantal × Prijs niet gelijk aan de Eenheidsprijs, kijk dan in UI-1 (norm en capaciteit) of UI-2 (loon).
+Simple heeft naast de gewone kolommen alleen **Code**, **Prijs**, **Eenheidsprijs** en **Totaal**, met dezelfde betekenis als hierboven. Ook de kolom **Soort** staat hier: kies **Arbeid**, dan telt het bedrag als loon en niet als materiaal. Een norm of loon zie je hier niet, maar een regel rekent er wel mee. Is Aantal × Prijs niet gelijk aan de Eenheidsprijs, kijk dan in UI-1 (norm en capaciteit) of UI-2 (loon).
 
 De inschrijfstaat is geen weergave van het grid maar een rapport: **Rapportage › Inschrijfstaat**. Zie [Rapporten, afdrukken en PDF](help:reports).

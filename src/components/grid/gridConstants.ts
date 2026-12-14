@@ -179,6 +179,7 @@ const COLUMN_FIELD: Record<string, string> = {
   hoeveelheid: 'quantity',
   uren: 'quantity',
   chapterCode: 'code',
+  tarief: 'tariefGroep',
 };
 export function columnFieldKey(colKey: string): string {
   return COLUMN_FIELD[colKey] ?? colKey;
@@ -191,7 +192,7 @@ export function valueColumnKey(colKey: string): string {
 
 /**
  * Kolommen die een lintknop aan- en uitzet: Hoeveelheid (UI-1) en Soort
- * (UI-1 en UI-2). De kolom Uren heeft een eigen sleutel en blijft staan.
+ * (UI-1, UI-2 en Simple). De kolom Uren heeft een eigen sleutel en blijft staan.
  */
 export function hiddenByQuantityToggle(colKey: string, _gridView: GridView, showHoeveelheid: boolean, showSoort = false): boolean {
   if (colKey === 'resourceType') return !showSoort;

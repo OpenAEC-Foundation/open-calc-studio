@@ -45,15 +45,57 @@ describe("eenheid naar 'uur'", () => {
     expect(get(r).total).toBe(500);
   });
 
-  it('vult op een nieuwe, lege regel nog steeds tariefgroep A, arbeid en norm 1 in', () => {
+  // #165: eenheid uur maakte elke regel arbeid; een kraan huren in uren werd
+  // dan loon. Nu pas bij uur én soort Arbeid, in welke volgorde ook.
+  it('maakt een regel niet meer zelf arbeid: huur in uren blijft materieel', () => {
+    const r = nieuweRegel();
+    s().updateItem(r, 'quantity', 8);
+    s().updateItem(r, 'unit', 'uur');
+    expect(get(r).resourceType).toBeNull();
+    expect(get(r).tariefGroep).toBeNull();
+    expect(get(r).normQuantity).toBeNull();
+    s().updateItem(r, 'resourceType', 'materieel');
+    s().updateItem(r, 'normUnitPrice', 80);
+    expect(get(r).tariefGroep).toBeNull();
+    expect(get(r).total).toBe(640);
+  });
+
+  it('eerst Arbeid, dan uur: ook tariefgroep A en norm 1', () => {
+    const r = nieuweRegel();
+    s().updateItem(r, 'quantity', 10);
+    s().updateItem(r, 'resourceType', 'arbeid');
+    s().updateItem(r, 'unit', 'uur');
+    expect(get(r).tariefGroep).toBe('A');
+    expect(get(r).normQuantity).toBe(1);
+  });
+
+  it('uur en dan Arbeid op een lege regel vult tariefgroep A en norm 1 in', () => {
     const r = nieuweRegel();
     s().updateItem(r, 'quantity', 10);
     s().updateItem(r, 'unit', 'uur');
+    s().updateItem(r, 'resourceType', 'arbeid');
     const item = get(r);
     expect(item.tariefGroep).toBe('A');
     expect(item.resourceType).toBe('arbeid');
     expect(item.normQuantity).toBe(1);
     const tariefA = s().schedule?.tarieven?.A ?? 64;
     expect(item.total).toBe(10 * tariefA);
+  });
+});
+
+// #165: een regel die (oud gedrag) groep A en norm 1 kreeg en daarna Materieel
+// werd, hield zijn groepsloon. Tar. kan nu leeg, en dan vervalt dat loon.
+describe('tariefgroep weghalen', () => {
+  it('haalt het groepsloon weg; het bedrag gaat naar de prijs', () => {
+    const r = nieuweRegel();
+    s().updateItem(r, 'quantity', 8);
+    s().updateItem(r, 'resourceType', 'arbeid');
+    s().updateItem(r, 'unit', 'uur');
+    expect(get(r).tariefGroep).toBe('A');
+    s().updateItem(r, 'resourceType', 'materieel');
+    s().updateItem(r, 'tariefGroep', null);
+    expect(get(r).laborPrice).toBeNull();
+    s().updateItem(r, 'normUnitPrice', 80);
+    expect(get(r).total).toBe(640);
   });
 });

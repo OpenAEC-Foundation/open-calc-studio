@@ -97,7 +97,8 @@ export function useGridEditing() {
           updateItem(item.id, fieldKey, value);
           break;
         case 'tarief-select':
-          updateItem(item.id, 'tariefGroep', value);
+          // Leeg = geen tariefgroep (#165): een materieelregel moet zonder groepsloon kunnen.
+          updateItem(item.id, 'tariefGroep', value || null);
           break;
         case 'resource-select':
           updateItem(item.id, 'resourceType', value || null);

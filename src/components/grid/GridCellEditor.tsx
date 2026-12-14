@@ -193,8 +193,8 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
   if (isSelect) {
     const isUnit = col.type === 'unit-select';
     const isSoort = col.type === 'resource-select';
-    const options: string[] = isSoort ? [...RESOURCE_TYPE_OPTIONS] : col.type === 'tarief-select' ? ['A', 'B', 'C'] : col.type === 'vn-select' ? ['V', 'A', 'N', 'F'] : [...COST_UNITS];
-    const defaultVal = isSoort ? (item.resourceType ?? '') : col.type === 'tarief-select' ? (item.tariefGroep ?? 'A') : col.type === 'vn-select' ? (item.verrekenbaar ?? 'V') : String(item.unit);
+    const options: string[] = isSoort ? [...RESOURCE_TYPE_OPTIONS] : col.type === 'tarief-select' ? ['A', 'B', 'C', ''] : col.type === 'vn-select' ? ['V', 'A', 'N', 'F'] : [...COST_UNITS];
+    const defaultVal = isSoort ? (item.resourceType ?? '') : col.type === 'tarief-select' ? (item.tariefGroep ?? '') : col.type === 'vn-select' ? (item.verrekenbaar ?? 'V') : String(item.unit);
     // Een afwijkende eenheid (bv. uit een oudere import) als optie behouden,
     // anders toont de keuzelijst ongemerkt de eerste eenheid.
     if (isUnit && defaultVal && !options.includes(defaultVal)) options.push(defaultVal);
@@ -244,7 +244,7 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
       >
         {/* Eenheden: vertaald label, maar de CODE is de waarde die opgeslagen wordt. */}
         {options.map((u) => (
-          <option key={u} value={u}>{isUnit ? formatUnit(u, t) : isSoort ? resourceTypeLabel(u, t) : u}</option>
+          <option key={u} value={u}>{isUnit ? formatUnit(u, t) : isSoort ? resourceTypeLabel(u, t) : u === '' && col.type === 'tarief-select' ? t('common:wpcalc.noGroup') : u}</option>
         ))}
       </select>
     );
