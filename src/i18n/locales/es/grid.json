@@ -10,7 +10,7 @@
     "productiecapaciteit": "Cap. prod.",
     "hoeveelheid": "Medición",
     "unit": "Unidad",
-    "unitShort": "Ud.",
+    "unitShort": "U",
     "verrekenbaar": "Abon.",
     "stelpostShort": "A",
     "normUnitPrice": "Precio/recurso",
@@ -28,7 +28,7 @@
     "equipment": "Maquinaria",
     "provisionalSum": "P. alzada",
     "subcontracting": "Subcontr.",
-    "costsPerUnit": "Coste ud/d",
+    "costsPerUnit": "Coste u/d",
     "subtotal": "Subtotal",
     "branch": "Variante"
   },
@@ -39,7 +39,7 @@
     "productienorm": "rend",
     "productiecapaciteit": "cap.pr",
     "hoeveelheid": "medic",
-    "unit": "ud",
+    "unit": "u",
     "verrekenbaar": "abon",
     "normUnitPrice": "pr.rec",
     "unitPrice": "pr.uni",
@@ -56,7 +56,7 @@
     "equipment": "maq",
     "provisionalSum": "p.alz",
     "subcontracting": "subc",
-    "costsPerUnit": "c ud/d",
+    "costsPerUnit": "c u/d",
     "subtotal": "subtot",
     "branch": "varian"
   },
@@ -155,7 +155,7 @@
     "docNotFound": "Documento no encontrado",
     "nr": "Nº",
     "quantityShort": "Medic.",
-    "unitShort": "Ud.",
+    "unitShort": "U",
     "unitPriceShort": "Pr. uni."
   },
   "subsheet": {

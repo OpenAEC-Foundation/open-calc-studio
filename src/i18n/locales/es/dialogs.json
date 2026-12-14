@@ -18,9 +18,9 @@
       "description": "Descripción",
       "unit": "Unidad",
       "quantity": "Medición",
-      "materialPrice": "Materiales (precio/ud)",
-      "laborPrice": "Mano de obra (precio/ud)",
-      "equipmentPrice": "Maquinaria (precio/ud)",
+      "materialPrice": "Materiales (precio/u)",
+      "laborPrice": "Mano de obra (precio/u)",
+      "equipmentPrice": "Maquinaria (precio/u)",
       "unitPrice": "Precio unitario",
       "total": "Total (importe)"
     }
