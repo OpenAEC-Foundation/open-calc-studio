@@ -247,6 +247,9 @@ export function isCellEditable(colKey: string, rowType: string, _gridView?: Grid
   }
   // Hoeveelheid/Uren: alleen direct invulbaar op tekstregel
   // Op begrotingspost/bewakingspost is dit een berekende som
+  // UI-2 Uren op een post is de som van de uren eronder (#165): niet
+  // invulbaar. Het aantal van de post staat in de eigen kolom Aantal.
+  if (colKey === 'uren') return rowType === 'tekstregel';
   if (isHoursColumn(colKey)) {
     // Op (bewakings)posten toont de hoeveelheid-kolom het Aantal — bewerken
     // schrijft naar quantity (zelfde mapping als de editor). Op regels blijft

@@ -8,6 +8,8 @@ import { isHoursColumn, valueColumnKey, isCellEditable } from './gridConstants';
 import { useAppStore } from '@/state/appStore';
 import { formatUnit } from '@/i18n/formatUnit';
 import { resolvePdfQuantity } from '@/services/pdf/pdfWorkspace';
+import { getPostHours } from '@/services/grid/postHours';
+import { isDirectHourLine, regelHours } from '@/services/calculation/labourHours';
 import { uiText } from '@/i18n/uiText';
 
 interface Props {
@@ -59,6 +61,8 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
   const isRegel = rt === 'regel';
   const isBgr = rt === 'begrotingspost';
   const isBwk = rt === 'bewakingspost';
+  // UI-2 Uren op een (bewakings)post: een som, geen eigen invoer (#165).
+  const isPostHoursCell = column.key === 'uren' && (isBgr || isBwk);
 
   // In UI-2 (wpcalc), chapter rows show NO values in any numeric column
   const isChapterInWpcalc = rt === 'chapter' && gridView === 'wpcalc';
@@ -71,8 +75,13 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
       // Show resource breakdown columns
       switch (valueColumnKey(column.key)) {
         case 'hoeveelheid': {
-          // Sum uren from the chapter's children
           const chapterId = item.id.replace('footer:', '');
+          // UI-2 Uren: alleen arbeidsuren (labourHours), dezelfde som als op de posten.
+          if (column.key === 'uren') {
+            const h = getPostHours(items).get(chapterId) ?? 0;
+            return h ? formatNumber(h) : '';
+          }
+          // Sum uren from the chapter's children
           let uren = 0;
           for (const it of items) {
             if (it.rowType !== 'regel') continue;
@@ -146,6 +155,12 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
       case 'productiecapaciteit':
         return isRegel ? formatNumber(item.normFactor) : '';
       case 'hoeveelheid': {
+        // UI-2 Uren op een regel: alleen arbeidsuren. Materiaal of materieel
+        // met een verbruiksnorm (BC3: 1,05 m³ beton per m³) is geen uren.
+        if (isRegel && column.key === 'uren') {
+          const h = regelHours(item);
+          return h ? formatNumber(h) : '';
+        }
         if (isRegel) {
           // Berekend: Aantal × Productienorm / Productiecapaciteit
           const qty = item.quantity ?? 0;
@@ -153,6 +168,12 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
           const cap = item.normFactor ?? 1;
           if (qty === 0 || norm === 0) return '';
           return formatNumber(qty * norm / (cap || 1));
+        }
+        // UI-2 Uren op een post: de som van de uren van de regels eronder.
+        // Het aantal van de post (bijv. 28 m²) is geen uren (#165).
+        if (isPostHoursCell) {
+          const h = getPostHours(items).get(item.id) ?? 0;
+          return h ? formatNumber(h) : '';
         }
         // Op begrotingspost/bewakingspost/tekstregel: toon quantity als hoeveelheid
         if (isBgr || isBwk || rt === 'tekstregel') return formatNumber(item.quantity);
@@ -244,6 +265,7 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
 
     switch (valueColumnKey(column.key)) {
       case 'hoeveelheid':
+        if (isRegel && column.key === 'uren' && (isDirectHourLine(item) || !regelHours(item))) return '';
         if (isRegel) {
           const q = item.quantity ?? 0;
           const n = item.normQuantity ?? 0;
@@ -252,6 +274,7 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
           if (isWpc) return t('common:tooltip.hoursFormula', { qty: fmtN(item.quantity), norm: fmtN(item.normQuantity), result: formatNumber(hv) });
           return t('common:tooltip.quantityFormula', { qty: fmtN(item.quantity), norm: fmtN(item.normQuantity), cap: fmtN(item.normFactor), result: formatNumber(hv) });
         }
+        if (isPostHoursCell) return '';
         if (isBgr || isBwk) return t('common:tooltip.quantityDirect', { qty: fmtN(item.quantity) });
         return '';
       case 'normUnitPrice':
@@ -323,7 +346,7 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
 
   const isWitregel = item.rowType === 'witregel';
   const isDescCol = column.key === 'description';
-  const isHoeveelheidCol = isHoursColumn(column.key) || column.key === 'quantity';
+  const isHoeveelheidCol = (isHoursColumn(column.key) || column.key === 'quantity') && !isPostHoursCell;
   const showExcelIcon = isHoeveelheidCol && !!item.excelLink;
   const showQuantityLinkIcon = isHoeveelheidCol && !!item.quantityLink;
   // Hoeveelheid uit meetregels (#96): Σ, met de herkomst achter een klik.
@@ -339,7 +362,7 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
 
   // Sommen op posten zijn afgeleide waarden (optelling van onderliggende
   // regels) — cursief + eigen kleur, zodat ze niet als dubbele invoer lezen.
-  const isDerivedSum = (isBgr || isBwk) && column.type === 'computed' && !isChapterFooter;
+  const isDerivedSum = (isBgr || isBwk) && (column.type === 'computed' || isPostHoursCell) && !isChapterFooter;
 
   return (
     <div

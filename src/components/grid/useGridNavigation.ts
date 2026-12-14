@@ -3,6 +3,7 @@ import { useAppStore } from '@/state/appStore';
 import { columnFieldKey, getColumnsForView, hiddenByQuantityToggle, isCellEditable, isColumnHidden } from './gridConstants';
 import type { CostUnit } from '@/types/costModel';
 import { copyItemsToExcel, getGridCellDisplayValue, tsvCell } from '@/services/clipboard/excelClipboard';
+import { getPostHours } from '@/services/grid/postHours';
 import { isFooterRow } from '@/services/grid/gridRows';
 import i18next from '@/i18n/config';
 
@@ -55,6 +56,7 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
           const maxCol = Math.max(cellSelectionStart.col, cellSelectionEnd.col);
 
           const lines: string[] = [];
+          const postHours = getPostHours(useAppStore.getState().items);
           for (let r = minRow; r <= maxRow; r++) {
             if (r < 0 || r >= visible.length) continue;
             const item = visible[r];
@@ -62,7 +64,7 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
             const cells: string[] = [];
             for (let c = minCol; c <= maxCol; c++) {
               if (c < 0 || c >= columns.length) { cells.push(''); continue; }
-              cells.push(tsvCell(getGridCellDisplayValue(item, columns[c].key)));
+              cells.push(tsvCell(getGridCellDisplayValue(item, columns[c].key, postHours)));
             }
             lines.push(cells.join('\t'));
           }
