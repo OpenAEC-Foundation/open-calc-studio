@@ -68,7 +68,7 @@ describe('tour texts', () => {
 
   it('is short, and only the desktop app opens the Reports view', () => {
     const ids = (desktop: boolean) => tourSteps(desktop).map((step) => step.id);
-    expect(ids(true)).toEqual(['intro', 'tabs', 'rows', 'grid', 'total', 'nav', 'hours', 'reports', 'help']);
+    expect(ids(true)).toEqual(['tabs', 'rows', 'grid', 'total', 'nav', 'hours', 'reports', 'help']);
     expect(TOUR_STEPS.map((step) => step.id)).toEqual(ids(true));
     // The browser version cannot draw a report: same steps, but the Reports view stays closed.
     expect(ids(false)).toEqual(ids(true));
@@ -128,27 +128,25 @@ describe('the tour on screen', () => {
     await act(async () => root.render(<HelpTour onClose={onClose} />));
     await settle();
 
-    // No title bar, no estimate: intro, the ribbon and the closing step (which falls back to File).
-    expect(count()).toBe('Step 1 of 3');
-    expect(title()).toBe('A short tour');
-    expect(document.querySelector('.help-tour-hole')).toBeNull();
-    expect(document.querySelector('.help-tour-shade')).not.toBeNull();
+    // No title bar, no estimate: the ribbon and the closing step (which falls back to File).
+    // No card announces the tour; it starts at the first part of the screen.
+    expect(count()).toBe('Step 1 of 2');
+    expect(title()).toBe('The ribbon');
+    const hole = () => document.querySelector<HTMLElement>('.help-tour-hole')!;
+    expect([hole().style.left, hole().style.top, hole().style.width, hole().style.height]).toEqual(['-4px', '26px', '1008px', '34px']);
+    expect(document.querySelector('.help-tour-shade')).toBeNull();
+    expect(card()!.querySelector('strong')?.textContent).toBe('File');
     expect(button('Back')).toBeUndefined();
     expect(document.activeElement).toBe(button('Next'));
     expect(document.querySelector('.help-tour')!.getAttribute('aria-modal')).toBe('true');
 
     await click('Next');
-    expect(title()).toBe('The ribbon');
-    const hole = () => document.querySelector<HTMLElement>('.help-tour-hole')!;
-    expect([hole().style.left, hole().style.top, hole().style.width, hole().style.height]).toEqual(['-4px', '26px', '1008px', '34px']);
-    expect(card()!.querySelector('strong')?.textContent).toBe('File');
-    expect(document.activeElement).toBe(button('Next'));
-
-    await click('Back');
-    expect(count()).toBe('Step 1 of 3');
-    await click('Next'); await click('Next');
-    expect(count()).toBe('Step 3 of 3');
+    expect(count()).toBe('Step 2 of 2');
     expect(title()).toBe('Help');
+    expect(document.activeElement).toBe(button('Done'));
+    await click('Back');
+    expect(count()).toBe('Step 1 of 2');
+    await click('Next');
     // The title bar is not there, so the closing step points at File instead.
     expect(fileTab.dataset.rect).toBe('[0,30,60,26]');
     expect([hole().style.left, hole().style.width]).toEqual(['-4px', '68px']);
@@ -169,7 +167,8 @@ describe('the tour on screen', () => {
     expect(onLoadSample).toHaveBeenCalledTimes(1);
     expect(useAppStore.getState().activeContentTab).toBe('grid');
     expect(card()!.querySelector('.help-tour-note')?.textContent).toContain('sample estimate has been opened');
-    expect(count()).toBe('Step 1 of 5'); // intro, ribbon, estimate, total, hours
+    expect(count()).toBe('Step 1 of 4'); // ribbon, estimate, total, hours
+    expect(title()).toBe('The ribbon');
     await click('Next');
     expect(card()!.querySelector('.help-tour-note')).toBeNull();
   });
@@ -207,8 +206,8 @@ describe('the tour on screen', () => {
     const onClose = vi.fn();
     await act(async () => root.render(<HelpTour onClose={onClose} />));
     await settle();
-    expect(count()).toBe('Step 1 of 4'); // intro, ribbon, estimate, hours
-    await click('Next'); await click('Next');
+    expect(count()).toBe('Step 1 of 3'); // ribbon, estimate, hours
+    await click('Next');
     expect(title()).toBe('The estimate');
     expect(useAppStore.getState().activeContentTab).toBe('grid');
 
@@ -233,6 +232,7 @@ describe('the tour on screen', () => {
   });
 
   it('Escape stops the tour and the arrow keys step through it', async () => {
+    part('ribbon-tab file-tab', [0, 30, 60, 26]);
     part('ribbon-tabs', [0, 30, 1000, 26]);
     const onClose = vi.fn();
     await act(async () => root.render(<HelpTour onClose={onClose} />));

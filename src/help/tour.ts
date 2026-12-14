@@ -25,7 +25,9 @@ const ribbonGroupOf = (helpId: string) => (root: ParentNode) =>
   root.querySelector(`[data-help-id="${helpId}"]`)?.closest('.ribbon-group');
 
 /**
- * The steps, from the top of the screen down and then along the views. A step
+ * The steps, from the top of the screen down and then along the views. There
+ * is no card that announces the tour: the welcome and the help page already
+ * say what it is, so the first card points at the screen at once. A step
  * whose part is not there (no title bar in a hosted app, no estimate open) is
  * left out by `HelpTour`. Each step points at a whole part of the screen, not
  * at something inside it, so the tour keeps working when a view is redesigned.
@@ -36,7 +38,6 @@ const ribbonGroupOf = (helpId: string) => (root: ParentNode) =>
  */
 export function tourSteps(desktop: boolean): TourStep[] {
   return [
-    { id: 'intro' },
     { id: 'tabs', targets: [css('.ribbon-tabs')] },
     { id: 'rows', ribbonTab: 'home', view: 'grid', targets: [ribbonGroupOf('home.chapter')] },
     { id: 'grid', view: 'grid', targets: [css('.cost-grid')] },
@@ -69,7 +70,6 @@ export function tourLabels(): Record<string, string> {
     report: uiText('shell.report', 'Reports'),
     reportsTab: ribbon('tabs.rapportage'),
     help: help('menu'),
-    next: help('tourNext'),
   };
 }
 
