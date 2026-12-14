@@ -503,7 +503,8 @@
     "milestonesReached": "Досягнуто {{percent}}%",
     "milestoneChapter": "Належить до",
     "milestoneNoChapter": "немає",
-    "milestonePick": "Вибрати {{term}}"
+    "milestonePick": "Вибрати {{term}}",
+    "unlockConfirm": "Розблокувати акт {{number}}? Ціни та сума договору, збережені з цим актом, буде скинуто; він знову рахується за поточним кошторисом."
   },
   "reportLogo": {
     "title": "Логотип у звіті",

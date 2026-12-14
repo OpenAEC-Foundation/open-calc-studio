@@ -503,7 +503,8 @@
     "milestonesReached": "{{percent}} % alcanzado",
     "milestoneChapter": "Pertenece a",
     "milestoneNoChapter": "ninguno",
-    "milestonePick": "Elegir {{term}}"
+    "milestonePick": "Elegir {{term}}",
+    "unlockConfirm": "¿Desbloquear la certificación {{number}}? Se descartan los precios y el importe de contrato guardados con esta certificación; vuelve a calcular con el presupuesto actual."
   },
   "reportLogo": {
     "title": "Logotipo del informe",

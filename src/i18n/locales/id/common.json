@@ -503,7 +503,8 @@
     "milestonesReached": "{{percent}}% tercapai",
     "milestoneChapter": "Termasuk dalam",
     "milestoneNoChapter": "tidak ada",
-    "milestonePick": "Pilih {{term}}"
+    "milestonePick": "Pilih {{term}}",
+    "unlockConfirm": "Buka kunci termin {{number}}? Harga dan nilai kontrak yang disimpan dengan termin ini dibuang; termin kembali dihitung dengan RAB saat ini."
   },
   "reportLogo": {
     "title": "Logo laporan",

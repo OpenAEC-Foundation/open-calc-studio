@@ -503,7 +503,8 @@
     "milestonesReached": "{{percent}}% imefikiwa",
     "milestoneChapter": "Ni sehemu ya",
     "milestoneNoChapter": "hakuna",
-    "milestonePick": "Chagua {{term}}"
+    "milestonePick": "Chagua {{term}}",
+    "unlockConfirm": "Fungua awamu {{number}}? Bei na kiasi cha mkataba vilivyohifadhiwa na awamu hii vitaondolewa; itahesabiwa tena kwa makadirio ya sasa."
   },
   "reportLogo": {
     "title": "Nembo ya ripoti",

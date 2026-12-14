@@ -504,7 +504,8 @@
     "milestonesReached": "{{percent}}% atins",
     "milestoneChapter": "Aparține de",
     "milestoneNoChapter": "niciunul",
-    "milestonePick": "Alege {{term}}"
+    "milestonePick": "Alege {{term}}",
+    "unlockConfirm": "Deblocați situația {{number}}? Prețurile și valoarea contractului salvate cu această situație se renunță; se calculează din nou după devizul actual."
   },
   "reportLogo": {
     "title": "Logo raport",

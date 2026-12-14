@@ -503,7 +503,8 @@
     "milestonesReached": "บรรลุ {{percent}}%",
     "milestoneChapter": "อยู่ในหมวดงาน",
     "milestoneNoChapter": "ไม่มี",
-    "milestonePick": "เลือก{{term}}"
+    "milestonePick": "เลือก{{term}}",
+    "unlockConfirm": "ปลดล็อกงวดที่ {{number}} หรือไม่ ราคาและมูลค่าสัญญาที่บันทึกไว้กับงวดนี้จะถูกยกเลิก และจะคำนวณตามประมาณการปัจจุบันอีกครั้ง"
   },
   "reportLogo": {
     "title": "โลโก้ในรายงาน",

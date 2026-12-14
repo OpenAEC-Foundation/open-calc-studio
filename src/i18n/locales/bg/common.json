@@ -503,7 +503,8 @@
     "milestonesReached": "{{percent}}% достигнати",
     "milestoneChapter": "Принадлежи към",
     "milestoneNoChapter": "няма",
-    "milestonePick": "Избери {{term}}"
+    "milestonePick": "Избери {{term}}",
+    "unlockConfirm": "Да се отключи ли плащане {{number}}? Запазените с него цени и договорна сума отпадат; то отново се изчислява по текущата сметка."
   },
   "reportLogo": {
     "title": "Лого в отчета",

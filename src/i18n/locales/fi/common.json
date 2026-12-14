@@ -503,7 +503,8 @@
     "milestonesReached": "{{percent}} % saavutettu",
     "milestoneChapter": "Kuuluu lukuun",
     "milestoneNoChapter": "ei mihinkään",
-    "milestonePick": "Valitse {{term}}"
+    "milestonePick": "Valitse {{term}}",
+    "unlockConfirm": "Avataanko maksuerän {{number}} lukitus? Maksuerään tallennetut hinnat ja urakkasumma hylätään; se lasketaan taas nykyisellä kustannusarviolla."
   },
   "reportLogo": {
     "title": "Raportin logo",

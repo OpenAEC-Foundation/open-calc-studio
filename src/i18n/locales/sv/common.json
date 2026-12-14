@@ -503,7 +503,8 @@
     "milestonesReached": "{{percent}} % uppnått",
     "milestoneChapter": "Hör till",
     "milestoneNoChapter": "inget",
-    "milestonePick": "Välj {{term}}"
+    "milestonePick": "Välj {{term}}",
+    "unlockConfirm": "Lås upp delbetalning {{number}}? Priserna och kontraktssumman som sparats med denna delbetalning tas bort; den räknas igen med dagens kalkyl."
   },
   "reportLogo": {
     "title": "Rapportlogotyp",

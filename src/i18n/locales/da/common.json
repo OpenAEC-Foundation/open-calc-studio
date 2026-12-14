@@ -503,7 +503,8 @@
     "milestonesReached": "{{percent}} % nået",
     "milestoneChapter": "Hører til",
     "milestoneNoChapter": "ingen",
-    "milestonePick": "Vælg {{term}}"
+    "milestonePick": "Vælg {{term}}",
+    "unlockConfirm": "Lås rate {{number}} op? Priserne og kontraktsummen, der er gemt med denne rate, droppes; den regner igen med det aktuelle overslag."
   },
   "reportLogo": {
     "title": "Rapportlogo",

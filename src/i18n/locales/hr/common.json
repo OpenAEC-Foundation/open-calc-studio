@@ -503,7 +503,8 @@
     "milestonesReached": "Postignuto {{percent}} %",
     "milestoneChapter": "Pripada",
     "milestoneNoChapter": "nijedno",
-    "milestonePick": "Odaberi: {{term}}"
+    "milestonePick": "Odaberi: {{term}}",
+    "unlockConfirm": "Otključati situaciju {{number}}? Cijene i ugovorni iznos spremljeni s ovom situacijom odbacuju se; ponovno se računa prema trenutnom troškovniku."
   },
   "reportLogo": {
     "title": "Logotip izvještaja",

@@ -503,7 +503,8 @@
     "milestonesReached": "Đã đạt {{percent}}%",
     "milestoneChapter": "Thuộc chương",
     "milestoneNoChapter": "không có",
-    "milestonePick": "Chọn {{term}}"
+    "milestonePick": "Chọn {{term}}",
+    "unlockConfirm": "Mở khóa đợt {{number}}? Đơn giá và giá trị hợp đồng đã lưu cùng đợt này sẽ bị bỏ; đợt sẽ được tính lại theo dự toán hiện tại."
   },
   "reportLogo": {
     "title": "Logo trong báo cáo",

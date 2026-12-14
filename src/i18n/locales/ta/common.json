@@ -503,7 +503,8 @@
     "milestonesReached": "{{percent}}% எட்டப்பட்டது",
     "milestoneChapter": "சார்ந்த அத்தியாயம்",
     "milestoneNoChapter": "ஏதுமில்லை",
-    "milestonePick": "{{term}} தேர்ந்தெடு"
+    "milestonePick": "{{term}} தேர்ந்தெடு",
+    "unlockConfirm": "தவணை {{number}} பூட்டை நீக்கவா? இந்தத் தவணையுடன் சேமித்த விலைகளும் ஒப்பந்தத் தொகையும் நீக்கப்படும்; இது மீண்டும் தற்போதைய மதிப்பீட்டின்படி கணக்கிடப்படும்."
   },
   "reportLogo": {
     "title": "அறிக்கை லோகோ",

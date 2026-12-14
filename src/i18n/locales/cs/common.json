@@ -505,7 +505,8 @@
     "milestonesReached": "Dosaženo {{percent}} %",
     "milestoneChapter": "Patří k",
     "milestoneNoChapter": "žádná",
-    "milestonePick": "Vybrat: {{term}}"
+    "milestonePick": "Vybrat: {{term}}",
+    "unlockConfirm": "Odemknout fakturaci {{number}}? Ceny a smluvní cena uložené s touto fakturací se zahodí; znovu se počítá podle aktuálního rozpočtu."
   },
   "reportLogo": {
     "title": "Logo v sestavě",

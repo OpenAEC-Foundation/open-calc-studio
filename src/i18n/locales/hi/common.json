@@ -503,7 +503,8 @@
     "milestonesReached": "{{percent}}% प्राप्त",
     "milestoneChapter": "संबंधित अध्याय",
     "milestoneNoChapter": "कोई नहीं",
-    "milestonePick": "{{term}} चुनें"
+    "milestonePick": "{{term}} चुनें",
+    "unlockConfirm": "किस्त {{number}} अनलॉक करें? इस किस्त के साथ सहेजे गए मूल्य और अनुबंध राशि हट जाएँगे; यह फिर से आज के अनुमान से गणना करेगी।"
   },
   "reportLogo": {
     "title": "रिपोर्ट लोगो",

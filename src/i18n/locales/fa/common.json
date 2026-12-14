@@ -503,7 +503,8 @@
     "milestonesReached": "{{percent}}٪ محقق‌شده",
     "milestoneChapter": "متعلق به",
     "milestoneNoChapter": "هیچ‌کدام",
-    "milestonePick": "انتخاب {{term}}"
+    "milestonePick": "انتخاب {{term}}",
+    "unlockConfirm": "قفل صورت‌وضعیت {{number}} باز شود؟ قیمت‌ها و مبلغ قرارداد ثبت‌شده با این صورت‌وضعیت حذف می‌شوند و دوباره با برآورد فعلی محاسبه می‌شود."
   },
   "reportLogo": {
     "title": "نشان گزارش",

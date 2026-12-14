@@ -507,7 +507,8 @@
     "milestonesReached": "تحقق {{percent}}%",
     "milestoneChapter": "تابع لـ",
     "milestoneNoChapter": "لا يوجد",
-    "milestonePick": "اختيار {{term}}"
+    "milestonePick": "اختيار {{term}}",
+    "unlockConfirm": "إلغاء قفل المستخلص {{number}}؟ ستُحذف الأسعار وقيمة العقد المحفوظة مع هذا المستخلص، ويُحسب مجددًا وفق المقايسة الحالية."
   },
   "reportLogo": {
     "title": "شعار التقرير",

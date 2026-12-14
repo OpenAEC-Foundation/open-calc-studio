@@ -693,14 +693,14 @@ Use the payment certificate when you invoice a term: one page that shows what th
 | --- | --- |
 | **Contract sum excl. VAT** | The agreed sum, or the total of the estimate when none is entered |
 | **Value of the work up to and including this term** | The share of the work that is done, taken of the contract sum |
-| **Less: previous terms** | What the certificate of the term before this one came to |
+| **Less: previous terms** | The value of the work up to the term before this one, before retention and advance |
 | **This term** | The difference: what this term adds |
-| **Less: retention** | The percentage withheld from this term |
+| **Less: retention** | The amount withheld from this term, at the percentage in the contract |
 | **Less: advance payment settled** | The part of the advance that is settled in this term |
 | **Payable excl. VAT** | This term less retention and advance |
 | **VAT** and **Payable incl. VAT** | VAT in the proportion the estimate has it, and the amount to pay |
 
-Retention and advance come from **Budget › Project details**, card **Contract**: **Retention per certificate (%)** and **Advance payment excl. VAT (€)**. Lines that do not apply are left out. The advance is settled in step with the work: at 40% complete, 40% of the advance is settled.
+Retention and advance come from **Budget › Project details**, card **Contract**: **Retention per certificate (%)** and **Advance payment excl. VAT (€)**. Lines that do not apply are left out. The advance is settled in step with the work: at 40% complete, 40% of the advance is settled. Retention is not paid back yet: a final statement that releases it is still made outside Open Calc Studio.
 
 When you agreed fixed payments per milestone, the certificate counts with the milestones reached; see [Milestone schedule: settle per milestone](#milestone-schedule-settle-per-milestone).
 

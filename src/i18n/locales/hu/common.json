@@ -503,7 +503,8 @@
     "milestonesReached": "{{percent}}% elérve",
     "milestoneChapter": "Ehhez tartozik",
     "milestoneNoChapter": "nincs",
-    "milestonePick": "{{term}} kiválasztása"
+    "milestonePick": "{{term}} kiválasztása",
+    "unlockConfirm": "Feloldja a(z) {{number}}. részszámlát? A vele rögzített árak és a szerződéses összeg elvesznek; újra a jelenlegi költségvetéssel számol."
   },
   "reportLogo": {
     "title": "Jelentés logója",

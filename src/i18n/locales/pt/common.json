@@ -503,7 +503,8 @@
     "milestonesReached": "{{percent}}% atingido",
     "milestoneChapter": "Pertence a",
     "milestoneNoChapter": "nenhum",
-    "milestonePick": "Escolher {{term}}"
+    "milestonePick": "Escolher {{term}}",
+    "unlockConfirm": "Desbloquear o auto {{number}}? Os preços e o valor do contrato guardados com este auto são descartados; volta a ser calculado com o orçamento atual."
   },
   "reportLogo": {
     "title": "Logótipo do relatório",

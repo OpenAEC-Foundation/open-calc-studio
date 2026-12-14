@@ -503,7 +503,8 @@
     "milestonesReached": "{{percent}} % erreicht",
     "milestoneChapter": "Gehört zu",
     "milestoneNoChapter": "keine",
-    "milestonePick": "{{term}} wählen"
+    "milestonePick": "{{term}} wählen",
+    "unlockConfirm": "Abschlag {{number}} wieder öffnen? Die mit diesem Abschlag festgehaltenen Preise und die Auftragssumme entfallen; er rechnet wieder mit der aktuellen Kalkulation."
   },
   "reportLogo": {
     "title": "Berichtslogo",

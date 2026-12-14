@@ -503,7 +503,8 @@
     "milestonesReached": "Достигнуто {{percent}}%",
     "milestoneChapter": "Относится к",
     "milestoneNoChapter": "нет",
-    "milestonePick": "Выбрать {{term}}"
+    "milestonePick": "Выбрать {{term}}",
+    "unlockConfirm": "Разблокировать акт {{number}}? Цены и сумма договора, сохранённые с этим актом, будут сброшены; он снова считается по текущей смете."
   },
   "reportLogo": {
     "title": "Логотип в отчёте",

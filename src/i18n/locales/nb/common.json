@@ -503,7 +503,8 @@
     "milestonesReached": "{{percent}} % nådd",
     "milestoneChapter": "Hører til",
     "milestoneNoChapter": "ingen",
-    "milestonePick": "Velg {{term}}"
+    "milestonePick": "Velg {{term}}",
+    "unlockConfirm": "Låse opp avdrag {{number}}? Prisene og kontraktssummen som er lagret med dette avdraget, forkastes; det regnes igjen med dagens kalkyle."
   },
   "reportLogo": {
     "title": "Rapportlogo",

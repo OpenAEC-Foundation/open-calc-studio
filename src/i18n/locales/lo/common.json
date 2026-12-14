@@ -504,7 +504,8 @@
     "milestonesReached": "ບັນລຸ {{percent}}%",
     "milestoneChapter": "ຢູ່ໃນໝວດວຽກ",
     "milestoneNoChapter": "ບໍ່ມີ",
-    "milestonePick": "ເລືອກ{{term}}"
+    "milestonePick": "ເລືອກ{{term}}",
+    "unlockConfirm": "ປົດລັອກງວດທີ {{number}} ບໍ? ລາຄາ ແລະ ມູນຄ່າສັນຍາທີ່ບັນທຶກໄວ້ກັບງວດນີ້ຈະຖືກຍົກເລີກ; ມັນຈະຄິດໄລ່ຕາມໃບປະເມີນປັດຈຸບັນອີກຄັ້ງ."
   },
   "reportLogo": {
     "title": "ໂລໂກ້ບົດລາຍງານ",

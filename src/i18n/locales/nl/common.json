@@ -537,7 +537,8 @@
     "milestonesReached": "{{percent}}% bereikt",
     "milestoneChapter": "Hoort bij",
     "milestoneNoChapter": "geen",
-    "milestonePick": "{{term}} kiezen"
+    "milestonePick": "{{term}} kiezen",
+    "unlockConfirm": "Termijn {{number}} openzetten? De vastgelegde prijzen en aanneemsom van deze termijn vervallen; hij rekent weer met de begroting van nu."
   },
   "reportLogo": {
     "title": "Rapport-logo",

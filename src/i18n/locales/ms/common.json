@@ -503,7 +503,8 @@
     "milestonesReached": "{{percent}}% dicapai",
     "milestoneChapter": "Termasuk dalam",
     "milestoneNoChapter": "tiada",
-    "milestonePick": "Pilih {{term}}"
+    "milestonePick": "Pilih {{term}}",
+    "unlockConfirm": "Buka kunci bayaran {{number}}? Harga dan jumlah kontrak yang disimpan bersama bayaran ini dibuang; ia dikira semula dengan anggaran semasa."
   },
   "reportLogo": {
     "title": "Logo laporan",

@@ -503,7 +503,8 @@
     "milestonesReached": "%{{percent}} ulaşıldı",
     "milestoneChapter": "Ait olduğu bölüm",
     "milestoneNoChapter": "yok",
-    "milestonePick": "{{term}} seç"
+    "milestonePick": "{{term}} seç",
+    "unlockConfirm": "Hakediş {{number}} kilidi açılsın mı? Bu hakedişle saklanan fiyatlar ve sözleşme bedeli silinir; yeniden güncel keşifle hesaplanır."
   },
   "reportLogo": {
     "title": "Rapor logosu",

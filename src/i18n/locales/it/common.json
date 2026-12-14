@@ -503,7 +503,8 @@
     "milestonesReached": "{{percent}}% raggiunto",
     "milestoneChapter": "Appartiene a",
     "milestoneNoChapter": "nessuno",
-    "milestonePick": "Scegli {{term}}"
+    "milestonePick": "Scegli {{term}}",
+    "unlockConfirm": "Sbloccare lo stato di avanzamento {{number}}? I prezzi e l'importo contrattuale salvati con questo stato vengono scartati; torna a calcolare con il computo attuale."
   },
   "reportLogo": {
     "title": "Logo del report",

@@ -20,14 +20,14 @@ Gebruik de termijnstaat als je een termijn factureert: één pagina die laat zie
 | --- | --- |
 | **Aanneemsom excl. BTW** | De afgesproken som, of het totaal van de begroting als er geen is ingevuld |
 | **Waarde van het werk t/m deze termijn** | Het deel van het werk dat gereed is, genomen van de aanneemsom |
-| **Af: vorige termijnen** | Waar de termijnstaat van de termijn hiervoor op uitkwam |
+| **Af: vorige termijnen** | De waarde van het werk t/m de termijn hiervoor, vóór inhouding en voorschot |
 | **Deze termijn** | Het verschil: wat deze termijn erbij komt |
-| **Af: inhouding** | Het percentage dat van deze termijn wordt ingehouden |
+| **Af: inhouding** | Het bedrag dat van deze termijn wordt ingehouden, volgens het percentage uit het contract |
 | **Af: verrekening voorschot** | Het deel van het voorschot dat in deze termijn wordt verrekend |
 | **Te betalen excl. BTW** | Deze termijn min inhouding en voorschot |
 | **BTW** en **Te betalen incl. BTW** | Btw in de verhouding van de begroting, en het bedrag dat betaald moet worden |
 
-Inhouding en voorschot komen uit **Begroting › Projectgegevens**, kaart **Contract**: **Inhouding per termijn (%)** en **Voorschot excl. btw (€)**. Regels die niet spelen, staan er niet. Het voorschot wordt verrekend in de pas met het werk: bij 40% gereed is 40% van het voorschot verrekend.
+Inhouding en voorschot komen uit **Begroting › Projectgegevens**, kaart **Contract**: **Inhouding per termijn (%)** en **Voorschot excl. btw (€)**. Regels die niet spelen, staan er niet. Het voorschot wordt verrekend in de pas met het werk: bij 40% gereed is 40% van het voorschot verrekend. De inhouding wordt nog niet terugbetaald: een eindafrekening die de inhouding vrijgeeft, maak je nu nog buiten Open Calc Studio.
 
 Heb je vaste termijnen per mijlpaal afgesproken, dan rekent de termijnstaat met de bereikte mijlpalen; zie [Mijlpalenregeling: afrekenen per mijlpaal](help:execution-milestones).
 

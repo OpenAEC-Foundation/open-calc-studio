@@ -503,7 +503,8 @@
     "milestonesReached": "{{percent}}% অর্জিত",
     "milestoneChapter": "সংশ্লিষ্ট অধ্যায়",
     "milestoneNoChapter": "কোনোটি নয়",
-    "milestonePick": "{{term}} বেছে নিন"
+    "milestonePick": "{{term}} বেছে নিন",
+    "unlockConfirm": "কিস্তি {{number}} আনলক করবেন? এই কিস্তির সাথে রাখা দাম ও চুক্তিমূল্য বাদ যাবে; এটি আবার আজকের প্রাক্কলন অনুযায়ী হিসাব হবে।"
   },
   "reportLogo": {
     "title": "রিপোর্ট লোগো",

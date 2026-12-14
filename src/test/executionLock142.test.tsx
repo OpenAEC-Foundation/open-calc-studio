@@ -343,9 +343,14 @@ describe('locking a term in the execution view (issue #142)', () => {
     expect(button('Openzetten').title).toBe('Zet eerst de latere termijnen open.');
     await pickTerm(1);
     await openDetails();
+    // Opening drops the prices kept with the term, so it asks first; no keeps the lock.
+    confirm.mockReturnValueOnce(false);
+    await act(async () => button('Openzetten').click());
+    expect(confirm).toHaveBeenLastCalledWith('Termijn 2 openzetten? De vastgelegde prijzen en aanneemsom van deze termijn vervallen; hij rekent weer met de begroting van nu.');
+    expect(execution().terms.map(term => !!term.locked)).toEqual([true, true]);
     await act(async () => button('Openzetten').click());
     expect(execution().terms.map(term => !!term.locked)).toEqual([true, false]);
-    expect(confirm).toHaveBeenCalledTimes(2);
+    expect(confirm).toHaveBeenCalledTimes(4);
 
     // Opening and locking are steps like any other.
     await act(async () => { const restored = s().undo(); if (restored) s().setItems(restored); });

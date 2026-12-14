@@ -503,7 +503,8 @@
     "milestonesReached": "{{percent}} % assolit",
     "milestoneChapter": "Pertany a",
     "milestoneNoChapter": "cap",
-    "milestonePick": "Tria {{term}}"
+    "milestonePick": "Tria {{term}}",
+    "unlockConfirm": "Voleu desbloquejar la certificació {{number}}? Es descarten els preus i l'import del contracte desats amb aquesta certificació; torna a calcular amb el pressupost actual."
   },
   "reportLogo": {
     "title": "Logotip de l'informe",

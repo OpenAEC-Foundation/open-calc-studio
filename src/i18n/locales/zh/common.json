@@ -503,7 +503,8 @@
     "milestonesReached": "已达成 {{percent}}%",
     "milestoneChapter": "所属章节",
     "milestoneNoChapter": "无",
-    "milestonePick": "选择{{term}}"
+    "milestonePick": "选择{{term}}",
+    "unlockConfirm": "解锁第 {{number}} 期？与本期一起保存的单价和合同金额将被舍弃，本期重新按当前预算计算。"
   },
   "reportLogo": {
     "title": "报表标识",

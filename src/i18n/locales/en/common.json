@@ -567,7 +567,8 @@
     "milestonesReached": "{{percent}}% reached",
     "milestoneChapter": "Belongs to",
     "milestoneNoChapter": "none",
-    "milestonePick": "Choose {{term}}"
+    "milestonePick": "Choose {{term}}",
+    "unlockConfirm": "Unlock term {{number}}? The prices and contract sum kept with this term are dropped; it counts with today's estimate again."
   },
   "reportLogo": {
     "title": "Report logo",

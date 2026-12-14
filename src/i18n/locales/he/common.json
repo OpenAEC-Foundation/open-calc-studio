@@ -505,7 +505,8 @@
     "milestonesReached": "{{percent}}% הושגו",
     "milestoneChapter": "שייכת לפרק",
     "milestoneNoChapter": "ללא",
-    "milestonePick": "בחירת {{term}}"
+    "milestonePick": "בחירת {{term}}",
+    "unlockConfirm": "לבטל את נעילת חשבון {{number}}? המחירים וסכום החוזה שנשמרו עם חשבון זה יימחקו, והוא יחושב שוב לפי האומדן הנוכחי."
   },
   "reportLogo": {
     "title": "לוגו הדוח",

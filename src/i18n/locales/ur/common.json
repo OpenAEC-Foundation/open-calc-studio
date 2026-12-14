@@ -503,7 +503,8 @@
     "milestonesReached": "{{percent}}% حاصل",
     "milestoneChapter": "متعلقہ باب",
     "milestoneNoChapter": "کوئی نہیں",
-    "milestonePick": "{{term}} منتخب کریں"
+    "milestonePick": "{{term}} منتخب کریں",
+    "unlockConfirm": "قسط {{number}} غیر مقفل کریں؟ اس قسط کے ساتھ محفوظ قیمتیں اور معاہدے کی رقم ختم ہو جائیں گی؛ یہ دوبارہ موجودہ تخمینے کے مطابق حساب کرے گی۔"
   },
   "reportLogo": {
     "title": "رپورٹ کا لوگو",

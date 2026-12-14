@@ -551,7 +551,11 @@ export const ExecutionView: React.FC = () => {
     if (openBefore(data, term.id) > 0 && !window.confirm(t('execution.lockEarlierConfirm'))) return;
     commitExecution(lockTerm(data, term.id, items, paymentTermsOf(schedule.contract, items), localIsoDate()));
   };
-  const unlock = () => { if (term) commitExecution(unlockTerm(storedExecution(), term.id)); };
+  /** Opening a term again drops the prices kept with it, so it asks first. */
+  const unlock = () => {
+    if (!term || !window.confirm(t('execution.unlockConfirm', { number: termNumber }))) return;
+    commitExecution(unlockTerm(storedExecution(), term.id));
+  };
   useEffect(() => {
     if (!editing || !focusName.current) return;
     focusName.current = false;
