@@ -90,9 +90,8 @@
     "quantityUi2Title": "ไม่ใช้ใน UI-2: คอลัมน์ชั่วโมงจะแสดงอยู่เสมอ",
     "optionSetName": "ชุดตัวเลือก {{n}}",
     "optionName": "ตัวเลือก {{letter}}",
-    "resourceType": "ประเภท",
-    "resourceTypeTitle": "แสดงหรือซ่อนคอลัมน์ประเภท",
-    "resourceTypeSimpleTitle": "ไม่มีใน Simple: เลือก UI-1 หรือ UI-2"
+    "resourceType": "ประเภทต้นทุน",
+    "resourceTypeTitle": "แสดงหรือซ่อนคอลัมน์ประเภทต้นทุน"
   },
   "budget": {
     "rows": "แถว",

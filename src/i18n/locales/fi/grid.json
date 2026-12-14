@@ -133,7 +133,8 @@
     "hideColumns": "Piilota {{count}} saraketta",
     "cannotHide": "Tämä sarake sisältää rakenteellista tietoa eikä sitä voi piilottaa",
     "showHide": "Näytä / piilota sarakkeet",
-    "showAll": "Näytä kaikki sarakkeet"
+    "showAll": "Näytä kaikki sarakkeet",
+    "explain": "Selitys sarakkeesta {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Etsi…",

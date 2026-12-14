@@ -90,9 +90,8 @@
     "quantityUi2Title": "UI-2 में लागू नहीं: घंटे कॉलम हमेशा रहता है",
     "optionSetName": "विकल्प समूह {{n}}",
     "optionName": "विकल्प {{letter}}",
-    "resourceType": "प्रकार",
-    "resourceTypeTitle": "प्रकार कॉलम दिखाएँ या छिपाएँ",
-    "resourceTypeSimpleTitle": "Simple में नहीं: UI-1 या UI-2 चुनें"
+    "resourceType": "लागत प्रकार",
+    "resourceTypeTitle": "लागत प्रकार कॉलम दिखाएँ या छिपाएँ"
   },
   "budget": {
     "rows": "पंक्तियाँ",

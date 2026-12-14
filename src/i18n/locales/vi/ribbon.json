@@ -90,9 +90,8 @@
     "quantityUi2Title": "Không áp dụng trong UI-2: cột Giờ luôn được giữ",
     "optionSetName": "Bộ tùy chọn {{n}}",
     "optionName": "Tùy chọn {{letter}}",
-    "resourceType": "Loại",
-    "resourceTypeTitle": "Hiện hoặc ẩn cột Loại",
-    "resourceTypeSimpleTitle": "Không có trong Simple: chọn UI-1 hoặc UI-2"
+    "resourceType": "Loại chi phí",
+    "resourceTypeTitle": "Hiện hoặc ẩn cột Loại chi phí"
   },
   "budget": {
     "rows": "Dòng",

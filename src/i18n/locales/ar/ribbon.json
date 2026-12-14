@@ -94,9 +94,8 @@
     "quantityUi2Title": "لا ينطبق في UI-2: يبقى عمود الساعات دائماً",
     "optionSetName": "مجموعة خيارات {{n}}",
     "optionName": "خيار {{letter}}",
-    "resourceType": "النوع",
-    "resourceTypeTitle": "إظهار عمود النوع أو إخفاؤه",
-    "resourceTypeSimpleTitle": "غير متاح في Simple: اختر UI-1 أو UI-2"
+    "resourceType": "نوع التكلفة",
+    "resourceTypeTitle": "إظهار عمود نوع التكلفة أو إخفاؤه"
   },
   "budget": {
     "rows": "الصفوف",

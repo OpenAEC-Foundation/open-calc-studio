@@ -92,9 +92,8 @@
     "quantityUi2Title": "לא רלוונטי ב-UI-2: עמודת השעות נשארת תמיד",
     "optionSetName": "מערך אפשרויות {{n}}",
     "optionName": "אפשרות {{letter}}",
-    "resourceType": "סוג",
-    "resourceTypeTitle": "הצגה או הסתרה של עמודת סוג",
-    "resourceTypeSimpleTitle": "לא בתצוגת Simple: בחרו UI-1 או UI-2"
+    "resourceType": "סוג עלות",
+    "resourceTypeTitle": "הצגה או הסתרה של עמודת סוג עלות"
   },
   "budget": {
     "rows": "שורות",

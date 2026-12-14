@@ -93,8 +93,7 @@
     "optionSetName": "Набір опцій {{n}}",
     "optionName": "Опція {{letter}}",
     "resourceType": "Вид",
-    "resourceTypeTitle": "Показати або сховати стовпець Вид",
-    "resourceTypeSimpleTitle": "Не в Simple: виберіть UI-1 або UI-2"
+    "resourceTypeTitle": "Показати або сховати стовпець Вид"
   },
   "budget": {
     "rows": "Рядки",

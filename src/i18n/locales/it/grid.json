@@ -31,7 +31,7 @@
     "costsPerUnit": "Costo un/g",
     "subtotal": "Subtotale",
     "branch": "Variante",
-    "resourceType": "Tipo",
+    "resourceType": "Tipo di costo",
     "resourceTypeNone": "(nessuno)"
   },
   "abbr": {
@@ -61,7 +61,7 @@
     "costsPerUnit": "c un/g",
     "subtotal": "subtot",
     "branch": "var",
-    "resourceType": "tipo"
+    "resourceType": "tipo di costo"
   },
   "tooltips": {
     "quantity": "Numero (num)\nSu righe di calcolo e voci (di computo o di controllo)\nNumero adimensionale",
@@ -133,7 +133,8 @@
     "hideColumns": "Nascondi {{count}} colonne",
     "cannotHide": "Questa colonna contiene informazioni strutturali e non può essere nascosta",
     "showHide": "Mostra / nascondi colonne",
-    "showAll": "Mostra tutte le colonne"
+    "showAll": "Mostra tutte le colonne",
+    "explain": "Spiegazione della colonna {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Trova…",

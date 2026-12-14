@@ -31,7 +31,7 @@
     "subcontracting": "உப ஒப்.",
     "subtotal": "உபமொத்தம்",
     "branch": "கிளை",
-    "resourceType": "வகை",
+    "resourceType": "செலவு வகை",
     "resourceTypeNone": "(இல்லை)"
   },
   "abbr": {
@@ -61,7 +61,7 @@
     "costsPerUnit": "செ/அ",
     "subtotal": "உபமொ",
     "branch": "கிளை",
-    "resourceType": "வகை"
+    "resourceType": "செலவு வகை"
   },
   "tooltips": {
     "quantity": "எண்ணிக்கை (cnt)\nகணக்கீட்டு வரிகள் மற்றும் (கண்காணிப்பு) உருப்படிகளில்\nஅலகு இல்லாத எண்",
@@ -133,7 +133,8 @@
     "hideColumns": "{{count}} நெடுவரிசைகளை மறை",
     "cannotHide": "இந்த நெடுவரிசையில் அமைப்புத் தகவல் உள்ளது, இதை மறைக்க முடியாது",
     "showHide": "நெடுவரிசைகளைக் காட்டு / மறை",
-    "showAll": "அனைத்து நெடுவரிசைகளையும் காட்டு"
+    "showAll": "அனைத்து நெடுவரிசைகளையும் காட்டு",
+    "explain": "{{name}} நெடுவரிசை விளக்கம்"
   },
   "findReplace": {
     "searchPlaceholder": "கண்டுபிடி…",

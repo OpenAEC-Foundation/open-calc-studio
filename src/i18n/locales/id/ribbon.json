@@ -90,9 +90,8 @@
     "quantityUi2Title": "Tidak berlaku di UI-2: kolom Jam selalu ditampilkan",
     "optionSetName": "Set opsi {{n}}",
     "optionName": "Opsi {{letter}}",
-    "resourceType": "Jenis",
-    "resourceTypeTitle": "Tampilkan atau sembunyikan kolom Jenis",
-    "resourceTypeSimpleTitle": "Tidak di Simple: pilih UI-1 atau UI-2"
+    "resourceType": "Jenis biaya",
+    "resourceTypeTitle": "Tampilkan atau sembunyikan kolom Jenis biaya"
   },
   "budget": {
     "rows": "Baris",

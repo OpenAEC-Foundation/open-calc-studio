@@ -133,7 +133,8 @@
     "hideColumns": "{{count}} 列を非表示",
     "cannotHide": "この列は構成情報を含むため非表示にできません",
     "showHide": "列の表示／非表示",
-    "showAll": "すべての列を表示"
+    "showAll": "すべての列を表示",
+    "explain": "{{name}} 列の説明"
   },
   "findReplace": {
     "searchPlaceholder": "検索…",

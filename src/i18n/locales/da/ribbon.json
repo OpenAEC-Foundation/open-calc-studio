@@ -91,8 +91,7 @@
     "optionSetName": "Optionsgruppe {{n}}",
     "optionName": "Option {{letter}}",
     "resourceType": "Art",
-    "resourceTypeTitle": "Vis eller skjul kolonnen Art",
-    "resourceTypeSimpleTitle": "Ikke i Simple: vælg UI-1 eller UI-2"
+    "resourceTypeTitle": "Vis eller skjul kolonnen Art"
   },
   "budget": {
     "rows": "Linjer",

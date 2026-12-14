@@ -92,9 +92,8 @@
     "quantityUi2Title": "ບໍ່ສາມາດໃຊ້ໃນ UI-2: ຖັນ ຊົ່ວໂມງ ຈະຍັງຄົງຢູ່ສະເໝີ",
     "optionSetName": "ຊຸດຕົວເລືອກ {{n}}",
     "optionName": "ຕົວເລືອກ {{letter}}",
-    "resourceType": "ປະເພດ",
-    "resourceTypeTitle": "ສະແດງ ຫຼື ເຊື່ອງຖັນປະເພດ",
-    "resourceTypeSimpleTitle": "ບໍ່ມີໃນ Simple: ເລືອກ UI-1 ຫຼື UI-2"
+    "resourceType": "ປະເພດຄ່າໃຊ້ຈ່າຍ",
+    "resourceTypeTitle": "ສະແດງ ຫຼື ເຊື່ອງຖັນປະເພດຄ່າໃຊ້ຈ່າຍ"
   },
   "budget": {
     "rows": "ແຖວ",

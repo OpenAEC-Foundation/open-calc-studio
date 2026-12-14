@@ -133,7 +133,8 @@
     "hideColumns": "{{count}} Spalten ausblenden",
     "cannotHide": "Diese Spalte enthält strukturelle Informationen und kann nicht ausgeblendet werden",
     "showHide": "Spalten ein-/ausblenden",
-    "showAll": "Alle Spalten einblenden"
+    "showAll": "Alle Spalten einblenden",
+    "explain": "Erklärung zur Spalte {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Suchen …",

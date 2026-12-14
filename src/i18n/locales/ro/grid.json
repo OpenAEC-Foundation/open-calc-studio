@@ -31,7 +31,7 @@
     "costsPerUnit": "Cost u/z",
     "subtotal": "Subtotal",
     "branch": "Ramură",
-    "resourceType": "Tip",
+    "resourceType": "Tip cost",
     "resourceTypeNone": "(niciunul)"
   },
   "abbr": {
@@ -61,7 +61,7 @@
     "costsPerUnit": "c u/z",
     "subtotal": "subtot",
     "branch": "ram",
-    "resourceType": "tip"
+    "resourceType": "tip cost"
   },
   "tooltips": {
     "quantity": "Bucăți (buc)\nPe liniile de calcul și pe articolele (de urmărire)\nNumăr adimensional",
@@ -133,7 +133,8 @@
     "hideColumns": "Ascundere a {{count}} coloane",
     "cannotHide": "Această coloană conține informații structurale și nu poate fi ascunsă",
     "showHide": "Afișare / ascundere coloane",
-    "showAll": "Afișare toate coloanele"
+    "showAll": "Afișare toate coloanele",
+    "explain": "Explicația coloanei {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Găsire…",

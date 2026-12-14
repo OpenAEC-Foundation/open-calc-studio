@@ -31,7 +31,7 @@
     "costsPerUnit": "Trošak j/d",
     "subtotal": "Međuzbroj",
     "branch": "Grana",
-    "resourceType": "Vrsta",
+    "resourceType": "Vrsta troška",
     "resourceTypeNone": "(nema)"
   },
   "abbr": {
@@ -61,7 +61,7 @@
     "costsPerUnit": "t j/d",
     "subtotal": "međuz",
     "branch": "grana",
-    "resourceType": "vrsta"
+    "resourceType": "vrsta troška"
   },
   "tooltips": {
     "quantity": "Broj (broj)\nNa kalkulacijskim redcima i (kontrolnim) stavkama\nBezdimenzijski broj",
@@ -133,7 +133,8 @@
     "hideColumns": "Sakrij {{count}} stupaca",
     "cannotHide": "Ovaj stupac nosi strukturne informacije i ne može se sakriti",
     "showHide": "Prikaži / sakrij stupce",
-    "showAll": "Prikaži sve stupce"
+    "showAll": "Prikaži sve stupce",
+    "explain": "Objašnjenje stupca {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Pronađi…",

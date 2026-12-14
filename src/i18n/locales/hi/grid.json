@@ -31,7 +31,7 @@
     "costsPerUnit": "लागत/इ.",
     "subtotal": "उपकुल",
     "branch": "ब्रांच",
-    "resourceType": "प्रकार",
+    "resourceType": "लागत प्रकार",
     "resourceTypeNone": "(कोई नहीं)"
   },
   "abbr": {
@@ -61,7 +61,7 @@
     "costsPerUnit": "ला/इ",
     "subtotal": "उपकुल",
     "branch": "शाखा",
-    "resourceType": "प्रकार"
+    "resourceType": "लागत प्रकार"
   },
   "tooltips": {
     "quantity": "संख्या (cnt)\nगणना पंक्तियों और (निगरानी) मदों पर\nमात्रकरहित संख्या",
@@ -133,7 +133,8 @@
     "hideColumns": "{{count}} कॉलम छिपाएँ",
     "cannotHide": "इस कॉलम में संरचनात्मक जानकारी है, इसे छिपाया नहीं जा सकता",
     "showHide": "कॉलम दिखाएँ / छिपाएँ",
-    "showAll": "सभी कॉलम दिखाएँ"
+    "showAll": "सभी कॉलम दिखाएँ",
+    "explain": "{{name}} कॉलम की व्याख्या"
   },
   "findReplace": {
     "searchPlaceholder": "ढूँढें…",

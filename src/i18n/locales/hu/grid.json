@@ -133,7 +133,8 @@
     "hideColumns": "{{count}} oszlop elrejtése",
     "cannotHide": "Ez az oszlop szerkezeti információt hordoz, és nem rejthető el",
     "showHide": "Oszlopok megjelenítése / elrejtése",
-    "showAll": "Minden oszlop megjelenítése"
+    "showAll": "Minden oszlop megjelenítése",
+    "explain": "Magyarázat: {{name}} oszlop"
   },
   "findReplace": {
     "searchPlaceholder": "Keresés…",

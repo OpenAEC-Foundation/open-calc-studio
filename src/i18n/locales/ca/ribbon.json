@@ -90,9 +90,8 @@
     "quantityUi2Title": "No aplicable a UI-2: la columna Hores sempre es manté",
     "optionSetName": "Conjunt d'opcions {{n}}",
     "optionName": "Opció {{letter}}",
-    "resourceType": "Tipus",
-    "resourceTypeTitle": "Mostra o amaga la columna Tipus",
-    "resourceTypeSimpleTitle": "No a Simple: trieu UI-1 o UI-2"
+    "resourceType": "Tipus de cost",
+    "resourceTypeTitle": "Mostra o amaga la columna Tipus de cost"
   },
   "budget": {
     "rows": "Línies",

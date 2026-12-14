@@ -31,7 +31,7 @@
     "costsPerUnit": "Трош. ј/д",
     "subtotal": "Међузбир",
     "branch": "Варијанта",
-    "resourceType": "Врста",
+    "resourceType": "Врста трошка",
     "resourceTypeNone": "(нема)"
   },
   "abbr": {
@@ -61,7 +61,7 @@
     "costsPerUnit": "т ј/д",
     "subtotal": "међуз",
     "branch": "вар",
-    "resourceType": "врста"
+    "resourceType": "врста трошка"
   },
   "tooltips": {
     "quantity": "Број (број)\nУ обрачунским редовима и (контролним) позицијама\nБездимензиони број",
@@ -133,7 +133,8 @@
     "hideColumns": "Сакриј {{count}} колона",
     "cannotHide": "Ова колона носи структурне податке и не може се сакрити",
     "showHide": "Прикажи / сакриј колоне",
-    "showAll": "Прикажи све колоне"
+    "showAll": "Прикажи све колоне",
+    "explain": "Објашњење колоне {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Пронађи…",

@@ -31,7 +31,7 @@
     "costsPerUnit": "Biaya sat/hr",
     "subtotal": "Subtotal",
     "branch": "Cabang",
-    "resourceType": "Jenis",
+    "resourceType": "Jenis biaya",
     "resourceTypeNone": "(tidak ada)"
   },
   "abbr": {
@@ -61,7 +61,7 @@
     "costsPerUnit": "b s/h",
     "subtotal": "subtot",
     "branch": "cabang",
-    "resourceType": "jenis"
+    "resourceType": "jenis biaya"
   },
   "tooltips": {
     "quantity": "Banyak (byk)\nPada baris perhitungan dan pos (pengawasan)\nAngka tanpa satuan",
@@ -133,7 +133,8 @@
     "hideColumns": "Sembunyikan {{count}} kolom",
     "cannotHide": "Kolom ini memuat informasi struktur dan tidak dapat disembunyikan",
     "showHide": "Tampilkan / sembunyikan kolom",
-    "showAll": "Tampilkan semua kolom"
+    "showAll": "Tampilkan semua kolom",
+    "explain": "Penjelasan kolom {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Temukan…",

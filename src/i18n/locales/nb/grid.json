@@ -31,7 +31,7 @@
     "costsPerUnit": "Kostn. e/d",
     "subtotal": "Delsum",
     "branch": "Gren",
-    "resourceType": "Type",
+    "resourceType": "Kostnadstype",
     "resourceTypeNone": "(ingen)"
   },
   "abbr": {
@@ -61,7 +61,7 @@
     "costsPerUnit": "k e/d",
     "subtotal": "delsum",
     "branch": "gren",
-    "resourceType": "type"
+    "resourceType": "kostnadstype"
   },
   "tooltips": {
     "quantity": "Antall (ant)\nPå beregningslinjer og (styrings)poster\nDimensjonsløst tall",
@@ -133,7 +133,8 @@
     "hideColumns": "Skjul {{count}} kolonner",
     "cannotHide": "Denne kolonnen inneholder strukturinformasjon og kan ikke skjules",
     "showHide": "Vis / skjul kolonner",
-    "showAll": "Vis alle kolonner"
+    "showAll": "Vis alle kolonner",
+    "explain": "Forklaring av kolonnen {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Finn …",

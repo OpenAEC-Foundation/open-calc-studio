@@ -31,7 +31,7 @@
     "costsPerUnit": "Maliyet b/g",
     "subtotal": "Ara toplam",
     "branch": "Dal",
-    "resourceType": "Tür",
+    "resourceType": "Maliyet türü",
     "resourceTypeNone": "(yok)"
   },
   "abbr": {
@@ -61,7 +61,7 @@
     "costsPerUnit": "m b/g",
     "subtotal": "ara t",
     "branch": "dal",
-    "resourceType": "tür"
+    "resourceType": "maliyet türü"
   },
   "tooltips": {
     "quantity": "Adet (adet)\nHesap satırlarında ve (izleme) pozlarında\nBirimsiz sayı",
@@ -133,7 +133,8 @@
     "hideColumns": "{{count}} sütunu gizle",
     "cannotHide": "Bu sütun yapısal bilgi taşır ve gizlenemez",
     "showHide": "Sütunları göster / gizle",
-    "showAll": "Tüm sütunları göster"
+    "showAll": "Tüm sütunları göster",
+    "explain": "{{name}} sütununun açıklaması"
   },
   "findReplace": {
     "searchPlaceholder": "Bul…",

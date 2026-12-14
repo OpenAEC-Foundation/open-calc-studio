@@ -31,7 +31,7 @@
     "costsPerUnit": "Kos u/h",
     "subtotal": "Jumlah kecil",
     "branch": "Cabang",
-    "resourceType": "Jenis",
+    "resourceType": "Jenis kos",
     "resourceTypeNone": "(tiada)"
   },
   "abbr": {
@@ -61,7 +61,7 @@
     "costsPerUnit": "k u/h",
     "subtotal": "jumkcl",
     "branch": "cabang",
-    "resourceType": "jenis"
+    "resourceType": "jenis kos"
   },
   "tooltips": {
     "quantity": "Bilangan (bil)\nPada baris pengiraan dan butiran (pemantauan)\nNombor tanpa unit",
@@ -133,7 +133,8 @@
     "hideColumns": "Sembunyikan {{count}} lajur",
     "cannotHide": "Lajur ini membawa maklumat struktur dan tidak boleh disembunyikan",
     "showHide": "Papar / sembunyikan lajur",
-    "showAll": "Papar semua lajur"
+    "showAll": "Papar semua lajur",
+    "explain": "Penerangan lajur {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Cari…",

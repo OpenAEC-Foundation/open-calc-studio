@@ -31,7 +31,7 @@
     "costsPerUnit": "Costs u/d",
     "subtotal": "Subtotal",
     "branch": "Branch",
-    "resourceType": "Type",
+    "resourceType": "Cost type",
     "resourceTypeNone": "(none)"
   },
   "abbr": {
@@ -61,7 +61,7 @@
     "costsPerUnit": "c u/d",
     "subtotal": "subtot",
     "branch": "branch",
-    "resourceType": "type"
+    "resourceType": "cost type"
   },
   "tooltips": {
     "quantity": "Count (cnt)\nOn calculation lines and (monitoring) items\nDimensionless number",
@@ -133,7 +133,8 @@
     "hideColumns": "Hide {{count}} columns",
     "cannotHide": "This column carries structural information and cannot be hidden",
     "showHide": "Show / hide columns",
-    "showAll": "Show all columns"
+    "showAll": "Show all columns",
+    "explain": "About the {{name}} column"
   },
   "findReplace": {
     "searchPlaceholder": "Find…",

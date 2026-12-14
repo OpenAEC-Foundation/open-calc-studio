@@ -90,9 +90,8 @@
     "quantityUi2Title": "Haitumiki katika UI-2: safu wima ya Saa hubaki daima",
     "optionSetName": "Seti ya chaguo {{n}}",
     "optionName": "Chaguo {{letter}}",
-    "resourceType": "Aina",
-    "resourceTypeTitle": "Onyesha au ficha safu ya Aina",
-    "resourceTypeSimpleTitle": "Haipo kwenye Simple: chagua UI-1 au UI-2"
+    "resourceType": "Aina ya gharama",
+    "resourceTypeTitle": "Onyesha au ficha safu ya Aina ya gharama"
   },
   "budget": {
     "rows": "Safu",

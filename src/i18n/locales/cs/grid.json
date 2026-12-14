@@ -133,7 +133,8 @@
     "hideColumns": "Skrýt {{count}} sloupců",
     "cannotHide": "Tento sloupec nese strukturní informace a nelze jej skrýt",
     "showHide": "Zobrazit / skrýt sloupce",
-    "showAll": "Zobrazit všechny sloupce"
+    "showAll": "Zobrazit všechny sloupce",
+    "explain": "Vysvětlení sloupce {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Najít…",

@@ -90,9 +90,8 @@
     "quantityUi2Title": "UI-2'de geçerli değil: Saat sütunu her zaman kalır",
     "optionSetName": "Seçenek kümesi {{n}}",
     "optionName": "Seçenek {{letter}}",
-    "resourceType": "Tür",
-    "resourceTypeTitle": "Tür sütununu göster veya gizle",
-    "resourceTypeSimpleTitle": "Simple görünümünde yok: UI-1 veya UI-2 seçin"
+    "resourceType": "Maliyet türü",
+    "resourceTypeTitle": "Maliyet türü sütununu göster veya gizle"
   },
   "budget": {
     "rows": "Satırlar",

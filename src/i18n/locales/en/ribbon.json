@@ -90,9 +90,8 @@
     "excelUpToDate": "All values are already up to date",
     "optionSetName": "Option set {{n}}",
     "optionName": "Option {{letter}}",
-    "resourceType": "Type",
-    "resourceTypeTitle": "Show or hide the Type column",
-    "resourceTypeSimpleTitle": "Not in Simple: choose UI-1 or UI-2"
+    "resourceType": "Cost type",
+    "resourceTypeTitle": "Show or hide the Cost type column"
   },
   "budget": {
     "rows": "Rows",

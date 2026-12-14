@@ -31,7 +31,7 @@
     "costsPerUnit": "تكلفة/وحدة",
     "subtotal": "مجموع جزئي",
     "branch": "الفرع",
-    "resourceType": "النوع",
+    "resourceType": "نوع التكلفة",
     "resourceTypeNone": "(لا شيء)"
   },
   "abbr": {
@@ -61,7 +61,7 @@
     "costsPerUnit": "ت/وحدة",
     "subtotal": "م.جزئي",
     "branch": "فرع",
-    "resourceType": "نوع"
+    "resourceType": "نوع التكلفة"
   },
   "tooltips": {
     "quantity": "العدد (عدد)\nفي الأسطر الحسابية وبنود التكلفة/المتابعة\nرقم بلا وحدة",
@@ -133,7 +133,8 @@
     "hideColumns": "إخفاء {{count}} أعمدة",
     "cannotHide": "يحمل هذا العمود معلومات هيكلية ولا يمكن إخفاؤه",
     "showHide": "إظهار / إخفاء الأعمدة",
-    "showAll": "إظهار جميع الأعمدة"
+    "showAll": "إظهار جميع الأعمدة",
+    "explain": "شرح العمود {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "بحث…",

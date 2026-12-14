@@ -31,7 +31,7 @@
     "costsPerUnit": "ทุน/หน่วย",
     "subtotal": "รวมย่อย",
     "branch": "สาขา",
-    "resourceType": "ประเภท",
+    "resourceType": "ประเภทต้นทุน",
     "resourceTypeNone": "(ไม่มี)"
   },
   "abbr": {
@@ -61,7 +61,7 @@
     "costsPerUnit": "ทุน/นย",
     "subtotal": "รวมย่อย",
     "branch": "สาขา",
-    "resourceType": "ประเภท"
+    "resourceType": "ประเภทต้นทุน"
   },
   "tooltips": {
     "quantity": "จำนวน (cnt)\nใช้ในบรรทัดคำนวณและรายการงาน/รายการควบคุม\nเป็นตัวเลขไม่มีหน่วย",
@@ -133,7 +133,8 @@
     "hideColumns": "ซ่อน {{count}} คอลัมน์",
     "cannotHide": "คอลัมน์นี้มีข้อมูลเชิงโครงสร้างและซ่อนไม่ได้",
     "showHide": "แสดง / ซ่อนคอลัมน์",
-    "showAll": "แสดงทุกคอลัมน์"
+    "showAll": "แสดงทุกคอลัมน์",
+    "explain": "คำอธิบายคอลัมน์ {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "ค้นหา…",

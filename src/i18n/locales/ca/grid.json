@@ -31,7 +31,7 @@
     "costsPerUnit": "Cost u/d",
     "subtotal": "Subtotal",
     "branch": "Variant",
-    "resourceType": "Tipus",
+    "resourceType": "Tipus de cost",
     "resourceTypeNone": "(cap)"
   },
   "abbr": {
@@ -61,7 +61,7 @@
     "costsPerUnit": "c u/d",
     "subtotal": "subtot",
     "branch": "varian",
-    "resourceType": "tipus"
+    "resourceType": "tipus de cost"
   },
   "tooltips": {
     "quantity": "Quantitat (quant)\nEn línies de càlcul i partides (de control)\nNombre adimensional",
@@ -133,7 +133,8 @@
     "hideColumns": "Amaga {{count}} columnes",
     "cannotHide": "Aquesta columna conté informació estructural i no es pot amagar",
     "showHide": "Mostra / amaga columnes",
-    "showAll": "Mostra totes les columnes"
+    "showAll": "Mostra totes les columnes",
+    "explain": "Explicació de la columna {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Cerca…",

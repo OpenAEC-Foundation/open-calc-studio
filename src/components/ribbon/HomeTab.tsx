@@ -40,7 +40,6 @@ export default function HomeTab() {
   const branchesOn = !!schedule.branchesEnabled;
   // De knop Hoeveelheid heeft alleen zin als de weergave die kolom heeft (UI-2 toont Uren in plaats daarvan).
   const hasQuantityColumn = getColumnsForView(gridView, branchesOn).some(c => c.key === 'hoeveelheid');
-  const hasSoortColumn = getColumnsForView(gridView, branchesOn).some(c => c.key === 'resourceType');
   const [showProject, setShowProject] = useState(false);
 
   // Maak in één klik een optieset (variant-groep) met twee opties aan.
@@ -452,12 +451,11 @@ export default function HomeTab() {
             />
             <RibbonButton helpId="home.resourceType"
               icon={resourceTypeIcon}
-              label={t('home.resourceType', 'Type')}
-              title={hasSoortColumn ? t('home.resourceTypeTitle', 'Show or hide the Type column') : t('home.resourceTypeSimpleTitle', 'Not in Simple')}
+              label={t('home.resourceType', 'Cost type')}
+              title={t('home.resourceTypeTitle', 'Show or hide the Cost type column')}
               size="small"
               onClick={toggleSoort}
-              active={showSoort && hasSoortColumn}
-              disabled={!hasSoortColumn}
+              active={showSoort}
             />
             <div className="ribbon-undo-dropdown-wrap" ref={collapseWrapRef}>
               <RibbonButton helpId="home.collapse"

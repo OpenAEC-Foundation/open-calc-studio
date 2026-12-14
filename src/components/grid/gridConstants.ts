@@ -105,6 +105,8 @@ const SIMPLE_COLUMN_DEFS: ColumnDef[] = [
   // Eigen code van de begroting (bijv. uit Presto: "12.01") naast het berekende Nr (#95).
   { key: 'code', labelKey: 'columns.code', abbrKey: 'abbr.code', width: 80, minWidth: 32, editable: true, type: 'text', align: 'left' },
   { key: 'description', labelKey: 'columns.description', abbrKey: 'abbr.description', width: 420, minWidth: 150, editable: true, type: 'text', align: 'left' },
+  // Soort (#165): ook in Simple, anders valt alles onder Materiaal. Standaard verborgen, aan via het lint.
+  { key: 'resourceType', labelKey: 'columns.resourceType', abbrKey: 'abbr.resourceType', width: 104, minWidth: 60, editable: true, type: 'resource-select', align: 'left', tooltipKey: 'tooltips.resourceType' },
   { key: 'quantity', labelKey: 'columns.quantity', abbrKey: 'abbr.quantity', width: 80, minWidth: 50, editable: true, type: 'number', align: 'right' },
   { key: 'unit', labelKey: 'columns.unit', abbrKey: 'abbr.unit', width: 55, minWidth: 40, editable: true, type: 'unit-select', align: 'center' },
   { key: 'normUnitPrice', labelKey: 'columns.price', abbrKey: 'abbr.price', width: 90, minWidth: 60, editable: true, type: 'currency', align: 'right' },

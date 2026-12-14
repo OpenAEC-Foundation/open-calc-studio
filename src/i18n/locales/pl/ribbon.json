@@ -93,8 +93,7 @@
     "optionSetName": "Zestaw opcji {{n}}",
     "optionName": "Opcja {{letter}}",
     "resourceType": "Rodzaj",
-    "resourceTypeTitle": "Pokaż lub ukryj kolumnę Rodzaj",
-    "resourceTypeSimpleTitle": "Nie w widoku Simple: wybierz UI-1 lub UI-2"
+    "resourceTypeTitle": "Pokaż lub ukryj kolumnę Rodzaj"
   },
   "budget": {
     "rows": "Wiersze",

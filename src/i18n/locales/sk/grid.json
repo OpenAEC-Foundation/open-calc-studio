@@ -133,7 +133,8 @@
     "hideColumns": "Skryť {{count}} stĺpcov",
     "cannotHide": "Tento stĺpec nesie štruktúrne informácie a nedá sa skryť",
     "showHide": "Zobraziť / skryť stĺpce",
-    "showAll": "Zobraziť všetky stĺpce"
+    "showAll": "Zobraziť všetky stĺpce",
+    "explain": "Vysvetlenie stĺpca {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Nájsť…",

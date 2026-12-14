@@ -133,7 +133,8 @@
     "hideColumns": "Masquer {{count}} colonnes",
     "cannotHide": "Cette colonne porte des informations de structure et ne peut pas être masquée",
     "showHide": "Afficher / masquer des colonnes",
-    "showAll": "Afficher toutes les colonnes"
+    "showAll": "Afficher toutes les colonnes",
+    "explain": "Explication de la colonne {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Rechercher…",

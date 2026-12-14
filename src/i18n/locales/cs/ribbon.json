@@ -93,8 +93,7 @@
     "optionSetName": "Sada voleb {{n}}",
     "optionName": "Volba {{letter}}",
     "resourceType": "Druh",
-    "resourceTypeTitle": "Zobrazit nebo skrýt sloupec Druh",
-    "resourceTypeSimpleTitle": "Ne v zobrazení Simple: zvolte UI-1 nebo UI-2"
+    "resourceTypeTitle": "Zobrazit nebo skrýt sloupec Druh"
   },
   "budget": {
     "rows": "Řádky",

@@ -32,7 +32,7 @@ In the sample estimate, the item **Excavate building pit** (92 m³) has two line
 | Groundworker, labour, group B, no norm | 14 h × € 60 own labour | € 840.00 |
 | The item | € 1,440 + € 840 | € 2,280.00 |
 
-The unit price of the item is € 2,280 ÷ 92 = € 24.78 per m³. The groundworker has no norm, so he keeps his € 60, even when group B has a different rate.
+The unit price of the item is € 2,280 ÷ 92 = € 24.78 per m³. The groundworker line has no norm, so it keeps its € 60, even when group B has a different rate.
 
 ## Columns in every display
 
@@ -44,6 +44,7 @@ The unit price of the item is € 2,280 ÷ 92 = € 24.78 per m³. The groundwor
 | **Description** | The text of the row | every row |
 | **Count** | Typed, from measurement lines (**Σ**) or from a link | calculation line, item |
 | **Unit** | m², h, pcs and so on | calculation line, item, text line |
+| **Cost type** | Labour, material, equipment, subcontracting or provisional sum: decides which column the amount goes to and whether there are hours. Hidden by default, turn it on with **Budget › Display › Cost type** | calculation line |
 | **Branch** | Only when [variants](help:variants) are on | — |
 
 ## UI-1
@@ -65,6 +66,6 @@ The **Quantity** button under **Budget › Display** shows or hides the Quantity
 
 ## Simple
 
-Next to the common columns, Simple only has **Code**, **Price**, **Unit price** and **Total**, with the same meaning as above. You do not see a norm or labour here, but a line still uses them. If Count × Price is not the Unit price, look in UI-1 (norm and capacity) or UI-2 (labour).
+Next to the common columns, Simple only has **Code**, **Price**, **Unit price** and **Total**, with the same meaning as above. Turn on the **Cost type** column with **Budget › Display › Cost type**: choose **Labour** and the amount counts as labour, not as material. You do not see a norm or labour here, but a line still uses them. If Count × Price is not the Unit price, look in UI-1 (norm and capacity) or UI-2 (labour).
 
 The tender schedule is not a display of the grid but a report: **Reports › Tender schedule**. See [Reports, printing and PDF](help:reports).

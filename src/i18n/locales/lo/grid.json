@@ -31,7 +31,7 @@
     "costsPerUnit": "ຕົ້ນທຶນ ຫ/ມ",
     "subtotal": "ລວມຍ່ອຍ",
     "branch": "ສາຂາ",
-    "resourceType": "ປະເພດ",
+    "resourceType": "ປະເພດຄ່າໃຊ້ຈ່າຍ",
     "resourceTypeNone": "(ບໍ່ມີ)"
   },
   "abbr": {
@@ -61,7 +61,7 @@
     "costsPerUnit": "ທຶນ/ໜ່ວຍ",
     "subtotal": "ລວມຍ່ອຍ",
     "branch": "ສາຂາ",
-    "resourceType": "ປະເພດ"
+    "resourceType": "ປະເພດຄ່າໃຊ້ຈ່າຍ"
   },
   "tooltips": {
     "quantity": "ຈຳນວນ (cnt)\nຢູ່ໃນແຖວຄິດໄລ່ ແລະ ລາຍການ (ຕິດຕາມ)\nຕົວເລກບໍ່ມີຫົວໜ່ວຍ",
@@ -133,7 +133,8 @@
     "hideColumns": "ເຊື່ອງ {{count}} ຖັນ",
     "cannotHide": "ຖັນນີ້ບັນຈຸຂໍ້ມູນໂຄງສ້າງ ຈຶ່ງບໍ່ສາມາດເຊື່ອງໄດ້",
     "showHide": "ສະແດງ / ເຊື່ອງຖັນ",
-    "showAll": "ສະແດງຖັນທັງໝົດ"
+    "showAll": "ສະແດງຖັນທັງໝົດ",
+    "explain": "ຄຳອະທິບາຍຖັນ {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "ຊອກຫາ…",

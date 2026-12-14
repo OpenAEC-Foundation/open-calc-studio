@@ -31,7 +31,7 @@
     "costsPerUnit": "Kostn. e/d",
     "subtotal": "Delsumma",
     "branch": "Gren",
-    "resourceType": "Typ",
+    "resourceType": "Kostnadstyp",
     "resourceTypeNone": "(ingen)"
   },
   "abbr": {
@@ -61,7 +61,7 @@
     "costsPerUnit": "k e/d",
     "subtotal": "delsum",
     "branch": "gren",
-    "resourceType": "typ"
+    "resourceType": "kostnadstyp"
   },
   "tooltips": {
     "quantity": "Antal (ant)\nPå kalkylrader och (styr)poster\nDimensionslöst tal",
@@ -133,7 +133,8 @@
     "hideColumns": "Dölj {{count}} kolumner",
     "cannotHide": "Den här kolumnen bär strukturinformation och kan inte döljas",
     "showHide": "Visa / dölj kolumner",
-    "showAll": "Visa alla kolumner"
+    "showAll": "Visa alla kolumner",
+    "explain": "Förklaring av kolumnen {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Sök …",

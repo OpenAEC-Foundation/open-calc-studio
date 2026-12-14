@@ -31,7 +31,7 @@
     "costsPerUnit": "لاگت ا/د",
     "subtotal": "ذیلی میزان",
     "branch": "برانچ",
-    "resourceType": "قسم",
+    "resourceType": "لاگت کی قسم",
     "resourceTypeNone": "(کوئی نہیں)"
   },
   "abbr": {
@@ -61,7 +61,7 @@
     "costsPerUnit": "ل/اکائی",
     "subtotal": "ذ.میزان",
     "branch": "برانچ",
-    "resourceType": "قسم"
+    "resourceType": "لاگت کی قسم"
   },
   "tooltips": {
     "quantity": "تعداد (تعداد)\nحسابی سطروں اور تخمینی/نگرانی مدات پر\nبے اکائی عدد",
@@ -133,7 +133,8 @@
     "hideColumns": "{{count}} کالم چھپائیں",
     "cannotHide": "یہ کالم ساختی معلومات رکھتا ہے اور چھپایا نہیں جا سکتا",
     "showHide": "کالم دکھائیں / چھپائیں",
-    "showAll": "تمام کالم دکھائیں"
+    "showAll": "تمام کالم دکھائیں",
+    "explain": "کالم {{name}} کی وضاحت"
   },
   "findReplace": {
     "searchPlaceholder": "تلاش…",

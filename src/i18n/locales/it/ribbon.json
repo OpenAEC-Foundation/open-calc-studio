@@ -90,9 +90,8 @@
     "quantityUi2Title": "Non applicabile in UI-2: la colonna Ore resta sempre visibile",
     "optionSetName": "Set di opzioni {{n}}",
     "optionName": "Opzione {{letter}}",
-    "resourceType": "Tipo",
-    "resourceTypeTitle": "Mostra o nascondi la colonna Tipo",
-    "resourceTypeSimpleTitle": "Non in Simple: scegli UI-1 o UI-2"
+    "resourceType": "Tipo di costo",
+    "resourceTypeTitle": "Mostra o nascondi la colonna Tipo di costo"
   },
   "budget": {
     "rows": "Righe",

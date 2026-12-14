@@ -90,9 +90,8 @@
     "quantityUi2Title": "Gäller inte i UI-2: kolumnen Timmar visas alltid",
     "optionSetName": "Optionsgrupp {{n}}",
     "optionName": "Option {{letter}}",
-    "resourceType": "Typ",
-    "resourceTypeTitle": "Visa eller dölj kolumnen Typ",
-    "resourceTypeSimpleTitle": "Inte i Simple: välj UI-1 eller UI-2"
+    "resourceType": "Kostnadstyp",
+    "resourceTypeTitle": "Visa eller dölj kolumnen Kostnadstyp"
   },
   "budget": {
     "rows": "Rader",

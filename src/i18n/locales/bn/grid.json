@@ -31,7 +31,7 @@
     "costsPerUnit": "খরচ/এ.",
     "subtotal": "উপমোট",
     "branch": "ব্রাঞ্চ",
-    "resourceType": "ধরন",
+    "resourceType": "খরচের ধরন",
     "resourceTypeNone": "(কোনোটি নয়)"
   },
   "abbr": {
@@ -61,7 +61,7 @@
     "costsPerUnit": "খ/এ",
     "subtotal": "উপমোট",
     "branch": "শাখা",
-    "resourceType": "ধরন"
+    "resourceType": "খরচের ধরন"
   },
   "tooltips": {
     "quantity": "সংখ্যা (cnt)\nগণনা লাইন ও (পর্যবেক্ষণ) আইটেমে\nএককবিহীন সংখ্যা",
@@ -133,7 +133,8 @@
     "hideColumns": "{{count}} কলাম লুকান",
     "cannotHide": "এই কলামে কাঠামোগত তথ্য আছে, এটি লুকানো যায় না",
     "showHide": "কলাম দেখান / লুকান",
-    "showAll": "সব কলাম দেখান"
+    "showAll": "সব কলাম দেখান",
+    "explain": "{{name}} কলামের ব্যাখ্যা"
   },
   "findReplace": {
     "searchPlaceholder": "খুঁজুন…",

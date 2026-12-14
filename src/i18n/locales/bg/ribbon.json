@@ -91,8 +91,7 @@
     "optionSetName": "Набор опции {{n}}",
     "optionName": "Опция {{letter}}",
     "resourceType": "Вид",
-    "resourceTypeTitle": "Показване или скриване на колона Вид",
-    "resourceTypeSimpleTitle": "Не в Simple: изберете UI-1 или UI-2"
+    "resourceTypeTitle": "Показване или скриване на колона Вид"
   },
   "budget": {
     "rows": "Редове",

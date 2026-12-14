@@ -8,10 +8,12 @@ import type { CostItem } from '@/types/costModel';
 // Kolom Soort (12-14): laat zien of een regel arbeid, materiaal, ... is, en
 // laat je dat kiezen. Aan/uit met de lintknop Soort, net als Hoeveelheid.
 describe('kolom Soort', () => {
-  it('bestaat in UI-1 en UI-2, niet in Simple, en staat standaard uit', () => {
+  it('bestaat in UI-1, UI-2 en Simple, en staat standaard uit', () => {
     expect(getColumnsForView('st').some((c) => c.key === 'resourceType')).toBe(true);
     expect(getColumnsForView('wpcalc').some((c) => c.key === 'resourceType')).toBe(true);
-    expect(getColumnsForView('simple').some((c) => c.key === 'resourceType')).toBe(false);
+    // Simple ook: zonder Soort viel alles wat je daar typt onder Materiaal.
+    expect(getColumnsForView('simple').some((c) => c.key === 'resourceType')).toBe(true);
+    expect(hiddenByQuantityToggle('resourceType', 'simple', true, false)).toBe(true);
     expect(useAppStore.getState().showSoort).toBe(false);
     expect(hiddenByQuantityToggle('resourceType', 'wpcalc', true, false)).toBe(true);
     expect(hiddenByQuantityToggle('resourceType', 'wpcalc', true, true)).toBe(false);

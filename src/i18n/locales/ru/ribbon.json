@@ -93,8 +93,7 @@
     "optionSetName": "Набор опций {{n}}",
     "optionName": "Опция {{letter}}",
     "resourceType": "Вид",
-    "resourceTypeTitle": "Показать или скрыть столбец Вид",
-    "resourceTypeSimpleTitle": "Не в Simple: выберите UI-1 или UI-2"
+    "resourceTypeTitle": "Показать или скрыть столбец Вид"
   },
   "budget": {
     "rows": "Строки",

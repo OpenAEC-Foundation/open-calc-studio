@@ -8,13 +8,16 @@ import type { CostItem } from '@/types/costModel';
  * | Regel                                                     | Uren                |
  * |-----------------------------------------------------------|---------------------|
  * | mét norm en een tariefgroep (welke soort ook)             | aantal × norm ÷ cap |
- * | mét norm, zonder groep, soort arbeid of geen soort        | aantal × norm ÷ cap |
+ * | mét norm, zonder groep, soort arbeid                      | aantal × norm ÷ cap |
  * | zonder norm, eenheid uur, arbeid (of groep zonder soort)  | aantal              |
  * | al het andere                                             | geen                |
  *
  * Een norm is in UI-2 "uren per eenheid", maar in een BC3-begroting is het het
  * verbruik van een middel (1,05 m³ beton per m³). Zonder tariefgroep beslist
- * daarom de soort: alleen arbeid is uren. Met een tariefgroep wint de groep:
+ * daarom de soort: alleen arbeid is uren. Ook een regel zonder soort telt
+ * niet: een UI-1-norm (25 kg/m²) is geen uur, en zou bij uren verdelen het
+ * materiaalbedrag stil mee schalen. Typ je in UI-2 een norm op een regel
+ * zonder soort en groep, dan wordt hij arbeid (costItemsSlice.updateItem). Met een tariefgroep wint de groep:
  * de calculator rekent dan loon = norm × tarief (calculator.ts), dus de norm
  * is uren. Een WP-Calc-import zet elke regel op materiaal + groep A.
  *
@@ -51,7 +54,7 @@ export function canHaveNormHours(item: CostItem): boolean {
   if (item.rowType !== 'regel' || isDirectHourLine(item)) return false;
   // BC3-percentageregels (middelen/kosten in %): de norm is een percentage.
   if (item.percentageBase || (item.unit ?? '').trim() === '%') return false;
-  return !!item.tariefGroep || item.resourceType === 'arbeid' || item.resourceType == null;
+  return !!item.tariefGroep || item.resourceType === 'arbeid';
 }
 
 /** Een regel waarvan aantal × norm uren zijn. */

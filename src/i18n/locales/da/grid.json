@@ -133,7 +133,8 @@
     "hideColumns": "Skjul {{count}} kolonner",
     "cannotHide": "Denne kolonne indeholder strukturoplysninger og kan ikke skjules",
     "showHide": "Vis / skjul kolonner",
-    "showAll": "Vis alle kolonner"
+    "showAll": "Vis alle kolonner",
+    "explain": "Forklaring af kolonnen {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Find …",

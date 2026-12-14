@@ -91,9 +91,8 @@
     "quantityUi2Title": "Nu se aplică în UI-2: coloana Ore rămâne întotdeauna",
     "optionSetName": "Set de opțiuni {{n}}",
     "optionName": "Opțiunea {{letter}}",
-    "resourceType": "Tip",
-    "resourceTypeTitle": "Afișează sau ascunde coloana Tip",
-    "resourceTypeSimpleTitle": "Nu în Simple: alegeți UI-1 sau UI-2"
+    "resourceType": "Tip cost",
+    "resourceTypeTitle": "Afișează sau ascunde coloana Tip cost"
   },
   "budget": {
     "rows": "Rânduri",

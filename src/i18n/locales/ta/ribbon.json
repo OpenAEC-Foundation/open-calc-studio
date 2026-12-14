@@ -90,9 +90,8 @@
     "quantityUi2Title": "UI-2 இல் பொருந்தாது: மணிநேர நெடுவரிசை எப்போதும் இருக்கும்",
     "optionSetName": "விருப்பத் தொகுப்பு {{n}}",
     "optionName": "விருப்பம் {{letter}}",
-    "resourceType": "வகை",
-    "resourceTypeTitle": "வகை நெடுவரிசையைக் காட்டு அல்லது மறை",
-    "resourceTypeSimpleTitle": "Simple இல் இல்லை: UI-1 அல்லது UI-2 ஐத் தேர்வுசெய்க"
+    "resourceType": "செலவு வகை",
+    "resourceTypeTitle": "செலவு வகை நெடுவரிசையைக் காட்டு அல்லது மறை"
   },
   "budget": {
     "rows": "வரிசைகள்",

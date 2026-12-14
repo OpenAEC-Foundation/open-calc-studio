@@ -91,8 +91,7 @@
     "optionSetName": "オプションセット {{n}}",
     "optionName": "オプション {{letter}}",
     "resourceType": "種別",
-    "resourceTypeTitle": "種別列の表示・非表示",
-    "resourceTypeSimpleTitle": "Simple では使えません：UI-1 または UI-2 を選んでください"
+    "resourceTypeTitle": "種別列の表示・非表示"
   },
   "budget": {
     "rows": "行",

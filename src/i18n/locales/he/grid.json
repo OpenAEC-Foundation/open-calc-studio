@@ -31,7 +31,7 @@
     "costsPerUnit": "עלות ל/י",
     "subtotal": "סכום ביניים",
     "branch": "ענף",
-    "resourceType": "סוג",
+    "resourceType": "סוג עלות",
     "resourceTypeNone": "(ללא)"
   },
   "abbr": {
@@ -61,7 +61,7 @@
     "costsPerUnit": "על'/יח",
     "subtotal": "ס\"ב",
     "branch": "ענף",
-    "resourceType": "סוג"
+    "resourceType": "סוג עלות"
   },
   "tooltips": {
     "quantity": "מספר (מס')\nבשורות חישוב ובסעיפי אומדן/מעקב\nמספר חסר ממדים",
@@ -133,7 +133,8 @@
     "hideColumns": "הסתרת {{count}} עמודות",
     "cannotHide": "עמודה זו נושאת מידע מבני ולא ניתן להסתירה",
     "showHide": "הצגה / הסתרה של עמודות",
-    "showAll": "הצגת כל העמודות"
+    "showAll": "הצגת כל העמודות",
+    "explain": "הסבר על העמודה {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "איתור…",

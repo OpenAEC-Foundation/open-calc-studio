@@ -31,7 +31,7 @@
     "costsPerUnit": "Custo un/d",
     "subtotal": "Subtotal",
     "branch": "Variante",
-    "resourceType": "Tipo",
+    "resourceType": "Tipo de custo",
     "resourceTypeNone": "(nenhum)"
   },
   "abbr": {
@@ -61,7 +61,7 @@
     "costsPerUnit": "c un/d",
     "subtotal": "subtot",
     "branch": "var",
-    "resourceType": "tipo"
+    "resourceType": "tipo de custo"
   },
   "tooltips": {
     "quantity": "Número (nº)\nEm linhas de cálculo e artigos (ou artigos de controlo)\nNúmero adimensional",
@@ -133,7 +133,8 @@
     "hideColumns": "Ocultar {{count}} colunas",
     "cannotHide": "Esta coluna contém informação estrutural e não pode ser ocultada",
     "showHide": "Mostrar / ocultar colunas",
-    "showAll": "Mostrar todas as colunas"
+    "showAll": "Mostrar todas as colunas",
+    "explain": "Explicação da coluna {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Localizar…",

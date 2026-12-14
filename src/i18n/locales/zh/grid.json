@@ -31,7 +31,7 @@
     "costsPerUnit": "单位/日成本",
     "subtotal": "小计",
     "branch": "分支",
-    "resourceType": "类型",
+    "resourceType": "成本类型",
     "resourceTypeNone": "（无）"
   },
   "abbr": {
@@ -61,7 +61,7 @@
     "costsPerUnit": "单/日",
     "subtotal": "小计",
     "branch": "分支",
-    "resourceType": "类型"
+    "resourceType": "成本类型"
   },
   "tooltips": {
     "quantity": "数量\n用于计算行和（监控）清单项\n无量纲数值",
@@ -133,7 +133,8 @@
     "hideColumns": "隐藏 {{count}} 列",
     "cannotHide": "该列包含结构信息，无法隐藏",
     "showHide": "显示／隐藏列",
-    "showAll": "显示所有列"
+    "showAll": "显示所有列",
+    "explain": "“{{name}}”列说明"
   },
   "findReplace": {
     "searchPlaceholder": "查找…",

@@ -8,7 +8,7 @@ import { canHaveNormHours, isDirectHourLine, normHours } from '@/services/calcul
  * relatie met de fysieke hoeveelheid (m², m³) kloppen.
  *
  * Alleen regels waarvan de norm uren is, schalen mee (labourHours.ts): een
- * tariefgroep, soort arbeid of geen soort. Een BC3-betonregel (1,05 m³/m³,
+ * tariefgroep of soort arbeid. Een BC3-betonregel (1,05 m³/m³,
  * materiaal) of een percentageregel blijft staan. Arbeid die direct in uren is
  * ingevuld (zonder norm) heeft niets om te schalen: die uren tellen als vast
  * deel en gaan van het doel af. Een doel onder dat vaste deel doet niets.
@@ -20,6 +20,9 @@ import { canHaveNormHours, isDirectHourLine, normHours } from '@/services/calcul
  * - geen regels → ongewijzigd
  * - huidig totaal 0 → gelijk verdelen over de regels met aantal > 0
  * - doel 0 → alle normen 0
+ * - schalen en doel 0 raken alleen regels die al een norm hebben: een lege
+ *   norm wordt geen 0, anders wist de calculator het eigen uurloon van een
+ *   regel met tariefgroep (loon = 0 × tarief)
  * - negatief doel → 0
  */
 
@@ -40,11 +43,11 @@ function prorate(items: CostItem[], scope: (it: CostItem) => boolean, newTotal: 
   const currentTotal = matching.reduce((s, it) => s + normHours(it), 0);
 
   if (target === 0) {
-    return items.map((it) => (ids.has(it.id) ? { ...it, normQuantity: 0 } : it));
+    return items.map((it) => (ids.has(it.id) && it.normQuantity != null ? { ...it, normQuantity: 0 } : it));
   }
   if (currentTotal > 0) {
     const factor = target / currentTotal;
-    return items.map((it) => (ids.has(it.id) ? { ...it, normQuantity: (it.normQuantity ?? 0) * factor } : it));
+    return items.map((it) => (ids.has(it.id) && it.normQuantity != null ? { ...it, normQuantity: it.normQuantity * factor } : it));
   }
   // Huidig totaal 0 → gelijk verdelen: uren = aantal × norm / cap ⇒ norm = (doel/n) × cap / aantal.
   // Alleen over regels die aantoonbaar arbeid zijn (groep of soort arbeid):

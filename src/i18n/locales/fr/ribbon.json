@@ -91,8 +91,7 @@
     "optionSetName": "Jeu d'options {{n}}",
     "optionName": "Option {{letter}}",
     "resourceType": "Nature",
-    "resourceTypeTitle": "Afficher ou masquer la colonne Nature",
-    "resourceTypeSimpleTitle": "Pas en Simple : choisissez UI-1 ou UI-2"
+    "resourceTypeTitle": "Afficher ou masquer la colonne Nature"
   },
   "budget": {
     "rows": "Lignes",

@@ -91,8 +91,7 @@
     "optionSetName": "Vaihtoehtoryhmä {{n}}",
     "optionName": "Vaihtoehto {{letter}}",
     "resourceType": "Laji",
-    "resourceTypeTitle": "Näytä tai piilota sarake Laji",
-    "resourceTypeSimpleTitle": "Ei Simple-näkymässä: valitse UI-1 tai UI-2"
+    "resourceTypeTitle": "Näytä tai piilota sarake Laji"
   },
   "budget": {
     "rows": "Rivit",

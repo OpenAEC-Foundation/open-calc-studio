@@ -31,7 +31,7 @@
     "costsPerUnit": "CP/đvị",
     "subtotal": "Cộng",
     "branch": "Nhánh",
-    "resourceType": "Loại",
+    "resourceType": "Loại chi phí",
     "resourceTypeNone": "(không có)"
   },
   "abbr": {
@@ -61,7 +61,7 @@
     "costsPerUnit": "cp/đv",
     "subtotal": "cộng",
     "branch": "nhánh",
-    "resourceType": "loại"
+    "resourceType": "loại chi phí"
   },
   "tooltips": {
     "quantity": "Số lượng (cnt)\nDùng ở dòng tính toán và công tác/mục theo dõi\nSố không có đơn vị",
@@ -133,7 +133,8 @@
     "hideColumns": "Ẩn {{count}} cột",
     "cannotHide": "Cột này mang thông tin cấu trúc nên không thể ẩn",
     "showHide": "Hiện / ẩn cột",
-    "showAll": "Hiện tất cả các cột"
+    "showAll": "Hiện tất cả các cột",
+    "explain": "Giải thích cột {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Tìm…",

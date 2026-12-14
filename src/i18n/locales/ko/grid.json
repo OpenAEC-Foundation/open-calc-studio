@@ -31,7 +31,7 @@
     "costsPerUnit": "단위/일 원가",
     "subtotal": "소계",
     "branch": "분기",
-    "resourceType": "유형",
+    "resourceType": "비용 유형",
     "resourceTypeNone": "(없음)"
   },
   "abbr": {
@@ -61,7 +61,7 @@
     "costsPerUnit": "단/일",
     "subtotal": "소계",
     "branch": "분기",
-    "resourceType": "유형"
+    "resourceType": "비용 유형"
   },
   "tooltips": {
     "quantity": "개수\n계산 행과 (관리) 내역 항목에 사용\n단위가 없는 수치",
@@ -133,7 +133,8 @@
     "hideColumns": "{{count}}개 열 숨기기",
     "cannotHide": "이 열은 구조 정보를 담고 있어 숨길 수 없습니다",
     "showHide": "열 표시 / 숨기기",
-    "showAll": "모든 열 표시"
+    "showAll": "모든 열 표시",
+    "explain": "{{name}} 열 설명"
   },
   "findReplace": {
     "searchPlaceholder": "찾기…",

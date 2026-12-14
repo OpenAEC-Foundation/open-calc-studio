@@ -90,9 +90,8 @@
     "quantityUi2Title": "UI-2-এ প্রযোজ্য নয়: ঘণ্টা কলাম সবসময় থাকে",
     "optionSetName": "অপশন সেট {{n}}",
     "optionName": "অপশন {{letter}}",
-    "resourceType": "ধরন",
-    "resourceTypeTitle": "ধরন কলাম দেখান বা লুকান",
-    "resourceTypeSimpleTitle": "Simple-এ নেই: UI-1 বা UI-2 বেছে নিন"
+    "resourceType": "খরচের ধরন",
+    "resourceTypeTitle": "খরচের ধরন কলাম দেখান বা লুকান"
   },
   "budget": {
     "rows": "সারি",

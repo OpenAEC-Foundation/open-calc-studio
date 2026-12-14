@@ -479,6 +479,14 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
           if (field === 'normQuantity' && value == null && item.rowType === 'regel' && item.tariefGroep && item.normQuantity != null) {
             updated.laborPrice = null;
           }
+          // In UI-2 is de norm "uren per eenheid". Een regel zonder soort en
+          // zonder groep wordt dan arbeid, zodat zijn uren meetellen
+          // (labourHours.ts telt een norm zonder soort niet als uren). Geen
+          // tariefgroep zetten: dat rekent loon bij en verandert het totaal.
+          if (field === 'normQuantity' && value != null && item.rowType === 'regel' && (s as any).gridView === 'wpcalc'
+            && !item.resourceType && !item.tariefGroep) {
+            updated.resourceType = 'arbeid';
+          }
           if (field === 'quantityLink') updated.quantityOrigin = value ? captureQuantityOrigin(value as QuantityLink, s) : undefined;
           // Een andere hoeveelheid dan de som van de meetregels: de regels
           // kloppen dan niet meer en vervallen (#96). De grid vraagt dat

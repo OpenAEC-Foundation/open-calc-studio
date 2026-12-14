@@ -27,7 +27,7 @@ describe('knop Hoeveelheid', () => {
 });
 
 describe('kolom Uren', () => {
-  const regel = { id: 'r', rowType: 'regel', quantity: 2, normQuantity: 3, normFactor: 1.5 } as unknown as CostItem;
+  const regel = { id: 'r', rowType: 'regel', quantity: 2, normQuantity: 3, normFactor: 1.5, resourceType: 'arbeid' } as unknown as CostItem;
 
   it('toont dezelfde berekening als Hoeveelheid (aantal × norm / capaciteit)', () => {
     expect(isHoursColumn('uren')).toBe(true);
@@ -53,9 +53,9 @@ describe('kolom Uren op een post', () => {
   const items = [
     { id: 'p', rowType: 'begrotingspost', quantity: 28 },
     { id: 'mat', parentId: 'p', rowType: 'regel', quantity: 28, normQuantity: 0 },
-    { id: 'arb', parentId: 'p', rowType: 'regel', quantity: 28, normQuantity: 0.25, normFactor: 1 },
+    { id: 'arb', parentId: 'p', rowType: 'regel', quantity: 28, normQuantity: 0.25, normFactor: 1, resourceType: 'arbeid' },
     { id: 'sub', parentId: 'p', rowType: 'begrotingspost', quantity: 1 },
-    { id: 'arb2', parentId: 'sub', rowType: 'regel', quantity: 2, normQuantity: 3, normFactor: 1.5 },
+    { id: 'arb2', parentId: 'sub', rowType: 'regel', quantity: 2, normQuantity: 3, normFactor: 1.5, tariefGroep: 'A' },
     { id: 'leeg', rowType: 'begrotingspost', quantity: 28 },
   ] as unknown as CostItem[];
   const byId = (id: string) => items.find(i => i.id === id)!;

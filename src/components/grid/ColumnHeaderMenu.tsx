@@ -4,6 +4,8 @@ import type { GridColumn } from '@/types/costModel';
 import { useAppStore } from '@/state/appStore';
 import type { GridView } from '@/state/slices/uiSlice';
 import { hiddenByQuantityToggle, isColumnHideable, isColumnHidden } from './gridConstants';
+import { columnHelpTarget } from '@/help/columnHelp';
+import { requestHelp } from '@/help/helpNavigation';
 
 interface Props {
   x: number;
@@ -76,6 +78,19 @@ export const ColumnHeaderMenu: React.FC<Props> = ({ x, y, column, columns, selec
 
   return (
     <div ref={menuRef} className="grid-context-menu column-header-menu" style={{ left: x, top: y }}>
+      <button
+        className="grid-context-menu-item"
+        onClick={() => {
+          const target = columnHelpTarget(column.key, gridView);
+          requestHelp(target.topicId, { section: target.section, term: column.label });
+          onClose();
+        }}
+      >
+        <span>{t('columnMenu.explain', { name: column.label })}</span>
+      </button>
+
+      <div className="grid-context-menu-separator" />
+
       <button
         className="grid-context-menu-item"
         disabled={teVerbergen.length === 0}
