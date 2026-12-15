@@ -28,7 +28,7 @@ When the estimate has variants, the report shows only the chosen variant. See [V
 
 In the **Display** group:
 
-- **A4** or **A3**, and **Portrait** or **Landscape**, set the paper.
+- **A4**, **A3**, **Letter** or **Tabloid**, and **Portrait** or **Landscape**, set the paper.
 - **Logos** sets the logo on the left and right of the header: the default logo or your own.
 - **Properties** opens the report properties.
 
