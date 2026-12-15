@@ -1226,13 +1226,16 @@
       "itemMissing": "Redak troškovnika više ne postoji.",
       "documentChanged": "Aktivni troškovnik se promijenio. Ponovno otvorite izvor.",
       "measurement": "Zbroj {{count}} redaka izmjere ove stavke.",
+      "followsPost": "Prati količinu stavke {{post}}. Upisivanje drugog broja to prekida.",
+      "followsPostShort": "Prati količinu stavke. Upisivanje drugog broja to prekida.",
       "kind": {
         "manual": "Ručni unos",
         "pdf": "PDF mjerenje",
         "ifc": "IFC količina",
         "spreadsheet": "Ćelija proračunske tablice",
         "excel": "Vanjska Excel referenca",
-        "measurement": "Retci izmjere"
+        "measurement": "Retci izmjere",
+        "post": "Prati stavku"
       }
     },
     "companion": {

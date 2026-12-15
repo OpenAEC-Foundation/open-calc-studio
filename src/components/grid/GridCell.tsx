@@ -6,6 +6,7 @@ import { isContainerRowType } from '@/types/costModel';
 import { formatNumber, formatCurrency } from '@/utils/formatting';
 import { isHoursColumn, valueColumnKey, isCellEditable } from './gridConstants';
 import { useAppStore } from '@/state/appStore';
+import { followsPostQuantity } from '@/services/measurement/measurementLines';
 import { formatUnit } from '@/i18n/formatUnit';
 import { resolvePdfQuantity } from '@/services/pdf/pdfWorkspace';
 import { getPostHours } from '@/services/grid/postHours';
@@ -13,6 +14,14 @@ import { useVariantItems } from '@/hooks/useVariantItems';
 import { isDirectHourLine, regelHours } from '@/services/calculation/labourHours';
 import { uiText } from '@/i18n/uiText';
 import { resourceTypeLabel } from './resourceTypeLabel';
+
+// Eén opzoektabel per items-lijst, gedeeld door alle cellen (geen find per cel).
+const itemIndex = new WeakMap<CostItem[], Map<string, CostItem>>();
+function itemById(items: CostItem[]): Map<string, CostItem> {
+  let index = itemIndex.get(items);
+  if (!index) { index = new Map(items.map(item => [item.id, item])); itemIndex.set(items, index); }
+  return index;
+}
 
 interface Props {
   item: CostItem;
@@ -362,6 +371,10 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
   // heeft geen kolom Aantal; daar staat hij bij Hoeveelheid.
   const isPostQuantityCol = column.key === 'quantity' || (gridView === 'inschrijfstaat' && column.key === 'hoeveelheid');
   const showMeasurementIcon = isPostQuantityCol && !!item.measurementLines?.length && !item.quantityLink;
+  // Rekenregel die het aantal van zijn post volgt (#165): dat gebeurt zonder
+  // opgeslagen verwijzing, dus het teken is de enige plek waar je het ziet.
+  const followsPost = column.key === 'quantity' && item.rowType === 'regel' && !!item.parentId
+    && followsPostQuantity(item, itemById(items).get(item.parentId));
   const unresolvedPdfLink = showQuantityLinkIcon && item.quantityLink?.source === 'pdf'
     && resolvePdfQuantity(item.quantityLink, pdfWorkspace) === null;
   const cellTooltip = getCellTooltip();
@@ -418,6 +431,14 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
           onMouseDown={event => event.stopPropagation()} onDoubleClick={event => event.stopPropagation()}
           onClick={event => { event.stopPropagation(); useAppStore.getState().showQuantityOrigin(item.id); }}>
           Σ
+        </button>
+      )}
+      {followsPost && (
+        <button type="button" className="grid-quantity-origin grid-follows-post" title={uiText('origin.followsPostShort', 'Follows the quantity of the item. Typing another number stops this.')}
+          aria-label={uiText('origin.kind.post', 'Follows the item')}
+          onMouseDown={event => event.stopPropagation()} onDoubleClick={event => event.stopPropagation()}
+          onClick={event => { event.stopPropagation(); useAppStore.getState().showQuantityOrigin(item.id); }}>
+          ↑
         </button>
       )}
       {showQuantityLinkIcon && (

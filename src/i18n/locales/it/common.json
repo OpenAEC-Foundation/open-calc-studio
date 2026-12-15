@@ -1225,13 +1225,16 @@
       "itemMissing": "La riga di computo non esiste più.",
       "documentChanged": "Il computo attivo è cambiato. Apri di nuovo l'origine.",
       "measurement": "Somma delle {{count}} righe di misura di questa voce.",
+      "followsPost": "Segue la quantità della voce {{post}}. Inserire un altro numero lo interrompe.",
+      "followsPostShort": "Segue la quantità della voce. Inserire un altro numero lo interrompe.",
       "kind": {
         "manual": "Inserimento manuale",
         "pdf": "Misurazione PDF",
         "ifc": "Quantità IFC",
         "spreadsheet": "Cella del foglio di calcolo",
         "excel": "Riferimento Excel esterno",
-        "measurement": "Righe di misura"
+        "measurement": "Righe di misura",
+        "post": "Segue la voce"
       }
     },
     "companion": {

@@ -535,8 +535,9 @@ Met dit voorbeeld volg je een gemeten hoeveelheid tot aan de directe kosten. Beg
 6. Voeg een rekenregel onder de post toe, met aantal `28` en prijs/middel `5`. Laat norm en loon leeg. Die regel draagt `28 × 5 = € 140` directe kosten bij. De `28` van de post vermenigvuldigt dit niet nogmaals: bij een post met onderliggende regels komt het bedrag uit die regels; de eenheidsprijs is het bedrag gedeeld door de posthoeveelheid. Dit zijn demonstratiewaarden.
 7. Klap onder het raster de totaalregel uit en controleer de stap van directe kosten naar opslagen, afronding en btw. Kies **Rapportage › Afmetingenstaat** voor de meetregels. Bewaar het native `.ifcCalc`-bestand om de regels en koppelingen later te kunnen bewerken.
 
-Onderliggende middelen met hetzelfde aantal als de post kunnen bij een
-hoeveelheidswijziging meeschalen. Controleer andere factoren zelf. Een bestaande
+Onderliggende middelen met hetzelfde aantal als de post schalen mee als de
+meetregels veranderen; ze tonen een **↑** in de cel van het aantal. Een `=` in
+een cel is alleen een rekenmachine en maakt geen verwijzing. Controleer andere factoren zelf. Een bestaande
 PDF-, IFC- of Excel-hoeveelheidskoppeling vervangen door meetregels vereist een
 bevestiging. Bewaar vooraf een kopie als je de oude bron wilt behouden.
 
@@ -976,7 +977,7 @@ Deze pagina is voor als je wilt weten waar een getal in de begroting vandaan kom
 
 ### De herkomst openen
 
-Een regel waarvan de hoeveelheid aan een bron gekoppeld is, heeft een klein koppelteken in de cel van de hoeveelheid. Een regel waarvan de hoeveelheid de som van zijn meetregels is, toont een **Σ**.
+Een regel waarvan de hoeveelheid aan een bron gekoppeld is, heeft een klein koppelteken in de cel van de hoeveelheid. Een regel waarvan de hoeveelheid de som van zijn meetregels is, toont een **Σ**. Een rekenregel met precies het aantal van zijn post toont een **↑**: die volgt de post als de meetregels veranderen. Typ je daar een ander getal, dan verdwijnt het teken en volgt de regel de post niet meer.
 
 1. Klik op het teken in de cel van de hoeveelheid.
 2. Het venster **Herkomst hoeveelheid** gaat open.
@@ -985,7 +986,7 @@ Dezelfde kaart staat ook in het paneel **Eigenschappen** rechts als je een regel
 
 ### Wat de kaart je vertelt
 
-De kaart toont de huidige hoeveelheid en het soort bron: **Handmatige invoer**, **PDF-meting**, **IFC-hoeveelheid**, **Rekenbladcel**, **Externe Excel-verwijzing** of **Meetregels**. Daaronder, afhankelijk van de bron:
+De kaart toont de huidige hoeveelheid en het soort bron: **Handmatige invoer**, **PDF-meting**, **IFC-hoeveelheid**, **Rekenbladcel**, **Externe Excel-verwijzing**, **Meetregels** of **Volgt de post**. Daaronder, afhankelijk van de bron:
 
 - **Bronnen** noemt de tekening en pagina, de modelelementen of de cel waar de hoeveelheid uit komt.
 - **Berekening / verwijzing** toont de formule of celverwijzing.

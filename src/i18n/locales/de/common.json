@@ -1162,13 +1162,16 @@
       "itemMissing": "Die Kalkulationszeile existiert nicht mehr.",
       "documentChanged": "Die aktive Kalkulation hat sich geändert. Öffnen Sie die Quelle erneut.",
       "measurement": "Summe der {{count}} Aufmaßzeilen unter dieser Position.",
+      "followsPost": "Folgt der Menge von Position {{post}}. Eine andere Zahl eingeben beendet das.",
+      "followsPostShort": "Folgt der Menge der Position. Eine andere Zahl eingeben beendet das.",
       "kind": {
         "manual": "Manuelle Eingabe",
         "pdf": "PDF-Messung",
         "ifc": "IFC-Menge",
         "spreadsheet": "Tabellenzelle",
         "excel": "Externe Excel-Referenz",
-        "measurement": "Aufmaßzeilen"
+        "measurement": "Aufmaßzeilen",
+        "post": "Folgt der Position"
       }
     },
     "companion": {

@@ -1225,13 +1225,16 @@
       "itemMissing": "Keşif satırı artık mevcut değil.",
       "documentChanged": "Etkin keşif değişti. Kaynağı yeniden açın.",
       "measurement": "Bu kalemin {{count}} ölçü satırının toplamı.",
+      "followsPost": "{{post}} kaleminin miktarını izler. Başka bir sayı yazmak bunu durdurur.",
+      "followsPostShort": "Kalemin miktarını izler. Başka bir sayı yazmak bunu durdurur.",
       "kind": {
         "manual": "Elle giriş",
         "pdf": "PDF ölçümü",
         "ifc": "IFC miktarı",
         "spreadsheet": "Hesap tablosu hücresi",
         "excel": "Harici Excel başvurusu",
-        "measurement": "Ölçü satırları"
+        "measurement": "Ölçü satırları",
+        "post": "Kalemi izler"
       }
     },
     "companion": {

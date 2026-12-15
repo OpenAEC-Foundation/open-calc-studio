@@ -1227,13 +1227,16 @@
       "itemMissing": "Rândul de deviz nu mai există.",
       "documentChanged": "Devizul activ s-a schimbat. Deschideți din nou sursa.",
       "measurement": "Suma celor {{count}} linii de măsurătoare ale acestui articol.",
+      "followsPost": "Urmează cantitatea articolului {{post}}. Introducerea altui număr oprește acest lucru.",
+      "followsPostShort": "Urmează cantitatea articolului. Introducerea altui număr oprește acest lucru.",
       "kind": {
         "manual": "Introducere manuală",
         "pdf": "Măsurătoare PDF",
         "ifc": "Cantitate IFC",
         "spreadsheet": "Celulă de foaie de calcul",
         "excel": "Referință Excel externă",
-        "measurement": "Linii de măsurătoare"
+        "measurement": "Linii de măsurătoare",
+        "post": "Urmează articolul"
       }
     },
     "companion": {

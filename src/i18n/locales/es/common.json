@@ -1145,13 +1145,16 @@
       "itemMissing": "La línea del presupuesto ya no existe.",
       "documentChanged": "El presupuesto activo ha cambiado. Vuelva a abrir el origen.",
       "measurement": "Suma de las {{count}} líneas de medición de esta partida.",
+      "followsPost": "Sigue la cantidad de la partida {{post}}. Escribir otro número lo detiene.",
+      "followsPostShort": "Sigue la cantidad de la partida. Escribir otro número lo detiene.",
       "kind": {
         "manual": "Entrada manual",
         "pdf": "Medición en PDF",
         "ifc": "Medición IFC",
         "spreadsheet": "Celda de hoja de cálculo",
         "excel": "Referencia externa a Excel",
-        "measurement": "Líneas de medición"
+        "measurement": "Líneas de medición",
+        "post": "Sigue la partida"
       }
     },
     "companion": {

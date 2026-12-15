@@ -1225,13 +1225,16 @@
       "itemMissing": "A linha do orçamento já não existe.",
       "documentChanged": "O orçamento ativo mudou. Abra a origem novamente.",
       "measurement": "Soma das {{count}} linhas de medição deste artigo.",
+      "followsPost": "Segue a quantidade do item {{post}}. Digitar outro número interrompe isso.",
+      "followsPostShort": "Segue a quantidade do item. Digitar outro número interrompe isso.",
       "kind": {
         "manual": "Introdução manual",
         "pdf": "Medição em PDF",
         "ifc": "Quantidade IFC",
         "spreadsheet": "Célula de folha de cálculo",
         "excel": "Referência externa ao Excel",
-        "measurement": "Linhas de medição"
+        "measurement": "Linhas de medição",
+        "post": "Segue o item"
       }
     },
     "companion": {

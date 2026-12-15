@@ -1251,13 +1251,16 @@
       "itemMissing": "The estimate row no longer exists.",
       "documentChanged": "The active estimate changed. Open the source again.",
       "measurement": "Sum of the {{count}} measurement lines under this item.",
+      "followsPost": "Follows the quantity of item {{post}}. Typing another number stops this.",
+      "followsPostShort": "Follows the quantity of the item. Typing another number stops this.",
       "kind": {
         "manual": "Manual entry",
         "pdf": "PDF measurement",
         "ifc": "IFC quantity",
         "spreadsheet": "Spreadsheet cell",
         "excel": "External Excel reference",
-        "measurement": "Measurement lines"
+        "measurement": "Measurement lines",
+        "post": "Follows the item"
       }
     },
     "companion": {

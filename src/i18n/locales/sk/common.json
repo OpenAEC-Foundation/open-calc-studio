@@ -1229,13 +1229,16 @@
       "itemMissing": "Riadok rozpočtu už neexistuje.",
       "documentChanged": "Aktívny rozpočet sa zmenil. Otvorte zdroj znova.",
       "measurement": "Súčet {{count}} riadkov výmery tejto položky.",
+      "followsPost": "Sleduje množstvo položky {{post}}. Zadaním iného čísla sa to zruší.",
+      "followsPostShort": "Sleduje množstvo položky. Zadaním iného čísla sa to zruší.",
       "kind": {
         "manual": "Ručné zadanie",
         "pdf": "Meranie PDF",
         "ifc": "Množstvo IFC",
         "spreadsheet": "Bunka tabuľky",
         "excel": "Externý odkaz na Excel",
-        "measurement": "Riadky výmery"
+        "measurement": "Riadky výmery",
+        "post": "Sleduje položku"
       }
     },
     "companion": {

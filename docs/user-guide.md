@@ -537,8 +537,9 @@ Use this example to follow a measured quantity through to its direct cost. Start
 6. Add a calculation line under the item with count `28` and resource price `5`, leaving production norm and labour price empty. Its direct cost is `140`. The parent quantity does not multiply the child amount again: the item sums its children and divides that amount by its quantity to show a unit price. These numbers illustrate the calculation, not market prices.
 7. Expand the grid's total row to inspect markups, rounding and VAT. Choose **Reports › Measurements** to report measurement lines. Save the native `.ifcCalc` file to retain editable measurements and links.
 
-Child resources with the same count as the item can scale when its measurement
-quantity changes. Check other factors yourself. Replacing a linked PDF, IFC or
+Child resources with the same count as the item scale along when the
+measurement lines change; they show an **↑** in the quantity cell. An `=` in a
+cell is only a calculator and does not create a reference. Check other factors yourself. Replacing a linked PDF, IFC or
 Excel quantity with measurement lines asks for confirmation. Save a copy first
 if you need the earlier source.
 
@@ -975,7 +976,7 @@ Use this page when you want to know where a number in the estimate comes from: t
 
 ### Opening the quantity origin
 
-A row whose quantity is linked to a source shows a small link symbol in its quantity cell. A row whose quantity is the sum of its measurement lines shows a **Σ**.
+A row whose quantity is linked to a source shows a small link symbol in its quantity cell. A row whose quantity is the sum of its measurement lines shows a **Σ**. A calculation line with exactly the quantity of its item shows an **↑**: it follows the item when the measurement lines change. Type another number there and the symbol goes away; the line no longer follows the item.
 
 1. Click the symbol in the quantity cell.
 2. The window **Quantity origin** opens.
@@ -984,7 +985,7 @@ You also find the same card in the **Properties** panel on the right when you se
 
 ### What the card tells you
 
-The card shows the current quantity and a label for the kind of source: **Manual entry**, **PDF measurement**, **IFC quantity**, **Spreadsheet cell**, **External Excel reference** or **Measurement lines**. Below that, depending on the source:
+The card shows the current quantity and a label for the kind of source: **Manual entry**, **PDF measurement**, **IFC quantity**, **Spreadsheet cell**, **External Excel reference**, **Measurement lines** or **Follows the item**. Below that, depending on the source:
 
 - **Sources** lists the drawing and page, the model elements or the cell the quantity comes from.
 - **Calculation / reference** shows the formula or cell reference.

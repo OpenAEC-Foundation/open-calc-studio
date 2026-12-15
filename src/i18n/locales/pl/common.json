@@ -1229,13 +1229,16 @@
       "itemMissing": "Wiersz kosztorysu już nie istnieje.",
       "documentChanged": "Aktywny kosztorys się zmienił. Otwórz źródło ponownie.",
       "measurement": "Suma {{count}} wierszy przedmiaru tej pozycji.",
+      "followsPost": "Podąża za ilością pozycji {{post}}. Wpisanie innej liczby to przerywa.",
+      "followsPostShort": "Podąża za ilością pozycji. Wpisanie innej liczby to przerywa.",
       "kind": {
         "manual": "Wpis ręczny",
         "pdf": "Pomiar PDF",
         "ifc": "Ilość IFC",
         "spreadsheet": "Komórka arkusza",
         "excel": "Zewnętrzne odwołanie do Excela",
-        "measurement": "Wiersze przedmiaru"
+        "measurement": "Wiersze przedmiaru",
+        "post": "Podąża za pozycją"
       }
     },
     "companion": {

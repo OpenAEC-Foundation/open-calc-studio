@@ -1225,13 +1225,16 @@
       "itemMissing": "この積算行はもう存在しません。",
       "documentChanged": "アクティブな積算が変わりました。ソースをもう一度開いてください。",
       "measurement": "この項目の数量明細行 {{count}} 行の合計。",
+      "followsPost": "項目 {{post}} の数量に連動します。別の数値を入力すると連動が解除されます。",
+      "followsPostShort": "項目の数量に連動します。別の数値を入力すると連動が解除されます。",
       "kind": {
         "manual": "手動入力",
         "pdf": "PDF 計測",
         "ifc": "IFC 数量",
         "spreadsheet": "スプレッドシートのセル",
         "excel": "外部 Excel 参照",
-        "measurement": "数量明細行"
+        "measurement": "数量明細行",
+        "post": "項目に連動"
       }
     },
     "companion": {

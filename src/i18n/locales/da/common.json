@@ -1225,13 +1225,16 @@
       "itemMissing": "Budgetlinjen findes ikke længere.",
       "documentChanged": "Det aktive budget blev ændret. Åbn kilden igen.",
       "measurement": "Summen af de {{count}} opmålingslinjer under denne post.",
+      "followsPost": "Følger mængden af post {{post}}. Skriver du et andet tal, stopper det.",
+      "followsPostShort": "Følger postens mængde. Skriver du et andet tal, stopper det.",
       "kind": {
         "manual": "Manuel indtastning",
         "pdf": "PDF-måling",
         "ifc": "IFC-mængde",
         "spreadsheet": "Regnearkscelle",
         "excel": "Ekstern Excel-reference",
-        "measurement": "Opmålingslinjer"
+        "measurement": "Opmålingslinjer",
+        "post": "Følger posten"
       }
     },
     "companion": {

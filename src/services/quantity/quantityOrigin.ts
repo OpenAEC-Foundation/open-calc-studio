@@ -1,10 +1,10 @@
 import type { CostItem, CostSchedule, QuantityLink, SubSheet } from '@/types/costModel';
 import type { IfcQuantity } from '@/state/slices/linkableSourcesSlice';
 import { createPdfQuantityResolver, type PdfQuantityResolver } from '@/services/pdf/pdfWorkspace';
-import { measurementDecimalsOf, measurementSum, quantityMatchesLines } from '@/services/measurement/measurementLines';
+import { followsPostQuantity, measurementDecimalsOf, measurementSum, quantityMatchesLines } from '@/services/measurement/measurementLines';
 
 export interface QuantityOrigin {
-  source: 'manual' | 'spreadsheet' | 'pdf' | 'ifc' | 'excel' | 'measurement';
+  source: 'manual' | 'spreadsheet' | 'pdf' | 'ifc' | 'excel' | 'measurement' | 'post';
   label: string;
   sources: { id: string; name: string; page?: number; measurementId?: string; elementIds?: number[]; quantityKey?: string }[];
   formula: string;
@@ -20,7 +20,7 @@ export function pdfLinkUnit(kind: Extract<QuantityLink, { source: 'pdf' }>['kind
   return kind === 'area' || kind === 'sum-area' ? 'm²' : 'm';
 }
 
-export interface QuantityOriginContext { schedule: CostSchedule; subSheets: SubSheet[]; ifcQuantities?: IfcQuantity[]; /** Internal, batch-local PDF index. */ pdfResolver?: PdfQuantityResolver }
+export interface QuantityOriginContext { schedule: CostSchedule; subSheets: SubSheet[]; ifcQuantities?: IfcQuantity[]; /** Om te zien of een rekenregel het aantal van zijn post volgt (#165). */ items?: CostItem[]; /** Internal, batch-local PDF index. */ pdfResolver?: PdfQuantityResolver }
 export interface QuantityOriginInfo extends QuantityOrigin { status: 'manual' | 'linked' | 'missing' | 'different'; currentValue: number | null; unitMismatch: boolean; captured?: QuantityOrigin }
 
 /** Metadata only: never embed PDF bytes, model geometry or spreadsheet contents. */
@@ -70,6 +70,12 @@ export function getQuantityOrigin(item: CostItem, context: QuantityOriginContext
     // af (bestand van buiten), dan 'different', net als bij een koppeling.
     if (item.measurementLines?.length) {
       return { source: 'measurement', label: '', sources: [], formula: '', value: measurementSum(item.measurementLines, measurementDecimalsOf(context.schedule)), unit: item.unit, status: quantityMatchesLines(item, measurementDecimalsOf(context.schedule)) ? 'linked' : 'different', currentValue: item.quantity, unitMismatch: false };
+    }
+    // Rekenregel met het aantal van zijn post: die gaat mee met de meetregels (#165).
+    const parent = item.parentId ? context.items?.find(other => other.id === item.parentId) : undefined;
+    if (parent && followsPostQuantity(item, parent)) {
+      const label = [parent.code || parent.nr, parent.description].filter(Boolean).join(' ');
+      return { source: 'post', label, sources: [], formula: '', value: parent.quantity, unit: parent.unit, status: 'linked', currentValue: item.quantity, unitMismatch: !!parent.unit && !!item.unit && parent.unit !== item.unit };
     }
     return { source: 'manual', label: '', sources: [], formula: '', value: item.quantity, unit: item.unit, status: 'manual', currentValue: item.quantity, unitMismatch: false };
   }

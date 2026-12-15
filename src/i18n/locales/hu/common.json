@@ -1225,13 +1225,16 @@
       "itemMissing": "A költségvetési sor már nem létezik.",
       "documentChanged": "Az aktív költségvetés megváltozott. Nyissa meg újra a forrást.",
       "measurement": "A tétel {{count}} felmérési sorának összege.",
+      "followsPost": "Követi a(z) {{post}} tétel mennyiségét. Más szám beírása ezt megszünteti.",
+      "followsPostShort": "Követi a tétel mennyiségét. Más szám beírása ezt megszünteti.",
       "kind": {
         "manual": "Kézi bevitel",
         "pdf": "PDF-mérés",
         "ifc": "IFC-mennyiség",
         "spreadsheet": "Táblázatcella",
         "excel": "Külső Excel-hivatkozás",
-        "measurement": "Felmérési sorok"
+        "measurement": "Felmérési sorok",
+        "post": "Követi a tételt"
       }
     },
     "companion": {
