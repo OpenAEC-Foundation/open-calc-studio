@@ -54,7 +54,11 @@ Volledige release-informatie: [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46
   vraagt eerst om bevestiging, en komt het werk boven de begroting uit, dan
   staat dat onder de termijn. Op het tabblad **Meer- en minderwerk** leg je
   genummerde opdrachten vast, elk bij een hoofdstuk van de begroting of als
-  los bedrag; alleen een opdracht met een datum van akkoord telt mee. In de
+  los bedrag; alleen een opdracht met een datum van akkoord telt mee, vanaf
+  de termijn waarin die datum valt. Bij akkoord ligt het bedrag vast (aan te
+  passen naar de afgesproken prijs); een los bedrag wordt in één keer
+  gefactureerd. Het voorschot wordt verrekend met de oorspronkelijke
+  aanneemsom. In de
   termijn staat bij het hoofdstuk of de opdracht akkoord is, en boven de
   tabel hoeveel werk zonder akkoord buiten de termijnstaat blijft. Bij de
   eerste vastgezette termijn wordt de contractbegroting bewaard; posten die

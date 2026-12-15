@@ -5,7 +5,7 @@ import { useMoney } from '@/hooks/useMoney';
 import { useVariantItems } from '@/hooks/useVariantItems';
 import { currencyDigits, currencySymbol, decimalSeparator, formatDecimals, formatNumberForEdit, getNumberLocale, parseLocaleNumber } from '@/utils/formatting';
 import { estimateTotals } from '@/services/grid/estimateTotals';
-import { effectiveContractSum } from '@/services/contract/contractInfo';
+import { effectiveContractSum, readContractInfo } from '@/services/contract/contractInfo';
 import { paymentTermsOf } from '@/services/execution/paymentTerms';
 import {
   addTerm, buildExecutionStatement, buildTermsOverview, canUnlock, chapterProgress, filterCounts, isFrozen, lockTerm, milestonesOfTerm, nextPeriod, openBefore, parsePercent, periodOverlapsEarlier,
@@ -512,11 +512,13 @@ export const ExecutionView: React.FC = () => {
   const statement = useMemo(() => buildExecutionStatement(items, execution, termId), [items, execution, termId]);
   // Without an agreed sum: the total excl. VAT the header of the estimate shows, rounding and all markups included.
   const todaySum = effectiveContractSum(schedule.contract, estimateTotals(items).excl);
-  const overview = useMemo(() => (mode === 'terms' ? buildTermsOverview(items, execution, todaySum) : null), [mode, items, execution, todaySum]);
+  // That total holds the chapters of the variation orders too; an agreed sum does not.
+  const estimated = readContractInfo(schedule.contract).contractSum === null;
+  const overview = useMemo(() => (mode === 'terms' ? buildTermsOverview(items, execution, todaySum, estimated) : null), [mode, items, execution, todaySum, estimated]);
   // The chapters a milestone can belong to, with how far each one is.
   const chapters = useMemo(() => (mode === 'milestones' || mode === 'variations' ? chapterProgress(items, execution) : NO_CHAPTERS), [mode, items, execution]);
   // A locked term counts with what it kept; an open one with the contract laid down, or the sum of today.
-  const level = useMemo(() => contractLevel(execution, termId, statement, todaySum), [execution, termId, statement, todaySum]);
+  const level = useMemo(() => contractLevel(execution, termId, statement, todaySum, estimated), [execution, termId, statement, todaySum, estimated]);
   const markNote = useCallback((key: 'pending' | 'agreed', name: string) => t(key === 'pending' ? 'execution.orderPending' : 'execution.orderAgreed', { number: name }), [t]);
   const marks = useMemo(() => orderMarks(execution.variations ?? [], level, statement.rows, markNote), [execution.variations, level, statement.rows, markNote]);
   const overviewMarks = useMemo(() => (overview ? orderMarks(execution.variations ?? [], overview.level, overview.rows, markNote) : NO_MARKS), [execution.variations, overview, markNote]);
@@ -525,8 +527,8 @@ export const ExecutionView: React.FC = () => {
   const now = useMemo(() => {
     if (mode !== 'variations') return null;
     const latestStatement = latestId === termId ? statement : buildExecutionStatement(items, execution, latestId);
-    return { statement: latestStatement, level: contractLevel(execution, latestId, latestStatement, todaySum) };
-  }, [mode, items, execution, latestId, termId, statement, todaySum]);
+    return { statement: latestStatement, level: contractLevel(execution, latestId, latestStatement, todaySum, estimated) };
+  }, [mode, items, execution, latestId, termId, statement, todaySum, estimated]);
   const locked = term?.locked;
   // Locked, or below a locked term: to read.
   const frozen = isFrozen(execution, termId);

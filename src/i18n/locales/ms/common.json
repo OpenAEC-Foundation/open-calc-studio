@@ -551,7 +551,8 @@
     "orderAgreed": "{{number}} · dipersetujui",
     "ordersPending": "Kerja tanpa persetujuan tidak dimasukkan dalam bayaran: {{orders}} ({{amount}}).",
     "settledByMilestones": "Bayaran dikira berdasarkan tonggak. Dicapai dalam bayaran ini: {{list}}.",
-    "settledByMilestonesNone": "Bayaran dikira berdasarkan tonggak. Tiada tonggak dicapai dalam bayaran ini, jadi tiada apa yang perlu dibayar."
+    "settledByMilestonesNone": "Bayaran dikira berdasarkan tonggak. Tiada tonggak dicapai dalam bayaran ini, jadi tiada apa yang perlu dibayar.",
+    "variationRemoveConfirm": "{{name}} telah diluluskan oleh klien. Padam juga?"
   },
   "reportLogo": {
     "title": "Logo laporan",

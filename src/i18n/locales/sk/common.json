@@ -553,7 +553,8 @@
     "orderAgreed": "{{number}} · odsúhlasené",
     "ordersPending": "Práce bez odsúhlasenia sa do fakturácie nezahŕňajú: {{orders}} ({{amount}}).",
     "settledByMilestones": "Fakturácia sa počíta podľa míľnikov. Dosiahnuté v tejto fakturácii: {{list}}.",
-    "settledByMilestonesNone": "Fakturácia sa počíta podľa míľnikov. V tejto fakturácii nebol dosiahnutý žiadny míľnik, takže nie je čo platiť."
+    "settledByMilestonesNone": "Fakturácia sa počíta podľa míľnikov. V tejto fakturácii nebol dosiahnutý žiadny míľnik, takže nie je čo platiť.",
+    "variationRemoveConfirm": "{{name}} objednávateľ schválil. Napriek tomu odstrániť?"
   },
   "reportLogo": {
     "title": "Logo v zostave",

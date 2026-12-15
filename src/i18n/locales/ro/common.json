@@ -552,7 +552,8 @@
     "orderAgreed": "{{number}} · convenit",
     "ordersPending": "Lucrarea fără acord rămâne în afara situației: {{orders}} ({{amount}}).",
     "settledByMilestones": "Situația se calculează pe jaloane. Atinse în această situație: {{list}}.",
-    "settledByMilestonesNone": "Situația se calculează pe jaloane. În această situație nu a fost atins niciun jalon, deci nu e nimic de plată."
+    "settledByMilestonesNone": "Situația se calculează pe jaloane. În această situație nu a fost atins niciun jalon, deci nu e nimic de plată.",
+    "variationRemoveConfirm": "{{name}} a fost aprobat de beneficiar. Ștergeți totuși?"
   },
   "reportLogo": {
     "title": "Logo raport",

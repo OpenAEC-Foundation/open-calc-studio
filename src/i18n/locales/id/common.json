@@ -551,7 +551,8 @@
     "orderAgreed": "{{number}} · disetujui",
     "ordersPending": "Pekerjaan tanpa persetujuan tidak masuk termin: {{orders}} ({{amount}}).",
     "settledByMilestones": "Termin dihitung berdasarkan tonggak. Tercapai pada termin ini: {{list}}.",
-    "settledByMilestonesNone": "Termin dihitung berdasarkan tonggak. Pada termin ini tidak ada tonggak yang tercapai, jadi tidak ada yang harus dibayar."
+    "settledByMilestonesNone": "Termin dihitung berdasarkan tonggak. Pada termin ini tidak ada tonggak yang tercapai, jadi tidak ada yang harus dibayar.",
+    "variationRemoveConfirm": "{{name}} sudah disetujui pemberi kerja. Tetap hapus?"
   },
   "reportLogo": {
     "title": "Logo laporan",

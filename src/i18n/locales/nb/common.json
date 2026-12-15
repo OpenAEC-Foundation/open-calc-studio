@@ -551,7 +551,8 @@
     "orderAgreed": "{{number}} · avtalt",
     "ordersPending": "Arbeid uten avtale holdes utenfor avdraget: {{orders}} ({{amount}}).",
     "settledByMilestones": "Avdraget regner med milepæler. Nådd i dette avdraget: {{list}}.",
-    "settledByMilestonesNone": "Avdraget regner med milepæler. I dette avdraget er ingen milepæl nådd, så det er ingenting å betale."
+    "settledByMilestonesNone": "Avdraget regner med milepæler. I dette avdraget er ingen milepæl nådd, så det er ingenting å betale.",
+    "variationRemoveConfirm": "{{name}} er godkjent av byggherren. Slette likevel?"
   },
   "reportLogo": {
     "title": "Rapportlogo",

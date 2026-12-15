@@ -7,7 +7,7 @@ import { buildExecutionStatement, buildTermsOverview, lockTerm, readExecution, s
 import { buildPaymentCertificate } from '@/services/execution/paymentCertificate';
 import { buildProgressReport } from '@/services/execution/progressReport';
 import {
-  canRelayBaseline, chapterSums, contractDeviations, contractLevel, layBaseline, nextVariationNumber, setVariations,
+  agreeOrder, canRelayBaseline, chapterSums, contractDeviations, contractLevel, layBaseline, nextVariationNumber, setVariations,
 } from '@/services/execution/variations';
 import type { CostItem, ExecutionData, PaymentTerms, VariationOrder } from '@/types/costModel';
 
@@ -60,9 +60,9 @@ describe('meer- en minderwerk (issue #46)', () => {
     expect(level.approved).toEqual(['h2']);
   });
 
-  it('a bare amount changes the sum after changes, not the value of the work', () => {
+  it('a bare amount is billed whole in the term it was agreed in', () => {
     const data = setVariations({ terms: [{ ...oneTerm.terms[0], quantities: { a: 40 } }] }, [order({ amount: -430, approvedOn: '2026-10-15' })]);
-    expect(levelOf(data, sampleItems())).toMatchObject({ variations: -430, sumAfter: 7970, toDate: 2400 });
+    expect(levelOf(data, sampleItems())).toMatchObject({ variations: -430, sumAfter: 7970, toDate: 1970, term: 1970, variationWork: -430 });
     // Not agreed: it counts for nothing.
     const open = setVariations(data, [order({ amount: -430 })]);
     expect(levelOf(open, sampleItems())).toMatchObject({ variations: 0, sumAfter: 8400 });
@@ -76,7 +76,7 @@ describe('meer- en minderwerk (issue #46)', () => {
     expect(levelOf(later, sampleItems(true))).toMatchObject({ factor: 1.05, sumAfter: 8400 });
     expect(levelOf(later, sampleItems(true)).toDate).toBeCloseTo(2625);
     expect(contractDeviations(later, buildExecutionStatement(sampleItems(true), later, 't1'))).toEqual([
-      { id: 'c', code: '90.10', description: 'Extra wand', unit: 'm²', before: null, after: 10 },
+      { id: 'c', code: '90.10', description: 'Extra wand', unit: 'm²', before: null, after: 10, priceChanged: true },
     ]);
     // In an order the post is no deviation, and the contract work has its factor back.
     const ordered = setVariations(later, [order({ chapterId: 'h2' })]);
@@ -102,15 +102,16 @@ describe('meer- en minderwerk (issue #46)', () => {
     expect(reread.baseline).toEqual(locked.baseline);
     expect(reread.variations).toEqual(locked.variations);
     expect(reread.terms[0].locked).toMatchObject({ factor: 1.2, approved: ['h2'] });
+    expect(reread.terms[0].locked!.value!.toDate).toBeCloseTo(3000);
   });
 
-  it('the payment certificate names the variations and measures against the sum after changes', () => {
+  it('the payment certificate names the variations and settles the advance against the contract sum', () => {
     const data = setVariations(oneTerm, [order({ chapterId: 'h2', approvedOn: '2026-10-15' })]);
     const certificate = buildPaymentCertificate(sampleItems(true), data, 't1', agreed);
     expect(certificate).toMatchObject({ contractSum: 8400, variations: 1200, contractSumAfter: 9600, valueToDate: 3000 });
     expect(certificate!.share).toBeCloseTo(3000 / 9600);
-    // The advance goes in step with the work, against the sum after changes.
-    expect(certificate!.advance).toBeCloseTo(700 * 3000 / 9600, 2);
+    // The advance goes in step with the contract work (2400), against the contract sum.
+    expect(certificate!.advance).toBeCloseTo(200, 2);
   });
 
   it('the overview and the progress report count the same way', () => {
@@ -122,6 +123,48 @@ describe('meer- en minderwerk (issue #46)', () => {
     const report = buildProgressReport(items, data, 't1', agreed.contractSum, 'contract');
     expect(report!.totals.toDateAmount).toBeCloseTo(2400);
     expect(report!.totals.budgetAmount).toBe(8400);
+  });
+
+  it('an order with a chapter keeps the amount of the day it was agreed', () => {
+    const items = sampleItems(true);
+    const rows = buildExecutionStatement(items, oneTerm, 't1').rows;
+    const agreedOrder = agreeOrder(order({ chapterId: 'h2' }), '2026-10-15', rows, 1.2);
+    expect(agreedOrder).toMatchObject({ approvedOn: '2026-10-15', amount: 1200 });
+    // The chapter doubles afterwards: the amount stays, the work is billed in step with it.
+    const bigger = recalculateItems(items.map(item => (item.id === 'c' ? { ...item, quantity: 20 } : item)));
+    const level = levelOf(setVariations(oneTerm, [agreedOrder]), bigger);
+    expect(level.variations).toBe(1200);
+    expect(level.variationWork).toBeCloseTo(300);
+    expect(level.toDate).toBeCloseTo(2700);
+    // Taken back, it lets go of the amount again.
+    expect(agreeOrder(agreedOrder, '', rows, 1.2)).toEqual(order({ chapterId: 'h2' }));
+    // A price typed by hand stays when it is agreed.
+    expect(agreeOrder(order({ chapterId: 'h2', amount: 999 }), '2026-10-15', rows, 1.2).amount).toBe(999);
+  });
+
+  it('an order counts from the term its day of agreement falls in', () => {
+    const items = sampleItems(true);
+    const two: ExecutionData = {
+      terms: [oneTerm.terms[0], { id: 't2', number: 2, description: '', periodEnd: '2026-11-30', quantities: {} }],
+      variations: [order({ chapterId: 'h2', approvedOn: '2026-11-05' }), order({ id: 'v2', number: 'MW-02', amount: 300, approvedOn: '2026-11-10' })],
+    };
+    expect(levelOf(two, items, 't1')).toMatchObject({ variations: 0, excluded: ['h2'] });
+    expect(levelOf(two, items, 't1').toDate).toBeCloseTo(2400);
+    const second = levelOf(two, items, 't2');
+    expect(second.variations).toBeCloseTo(1500);
+    // The wall of term 1 and the bare 300 both come in with term 2.
+    expect(second.toDate).toBeCloseTo(3300);
+    expect(second.term).toBeCloseTo(300);
+  });
+
+  it('without an agreed sum the estimate total holds the orders once', () => {
+    const items = sampleItems(true);
+    const data = setVariations(oneTerm, [order({ chapterId: 'h2', approvedOn: '2026-10-15' })]);
+    // 9600 is the whole estimate at 1.2, chapter 90 included.
+    const level = contractLevel(data, 't1', buildExecutionStatement(items, data, 't1'), 9600, true);
+    expect(level.contractSum).toBeCloseTo(8400);
+    expect(level.sumAfter).toBeCloseTo(9600);
+    expect(level.factor).toBeCloseTo(1.2);
   });
 
   it('a new order gets the number after the highest one', () => {

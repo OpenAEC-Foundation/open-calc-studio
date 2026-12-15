@@ -775,13 +775,15 @@ export interface VariationOrder {
   number: string;
   description: string;
   /**
-   * The chapter of the estimate that holds the work. Its amount is the order
-   * amount, and its progress is booked in the terms like any other work.
+   * The chapter of the estimate that holds the work. Its progress is booked
+   * in the terms like any other work, and the order amount is billed by it.
    */
   chapterId?: string;
   /**
-   * Amount excl. VAT at contract level, for an order without a chapter: e.g.
-   * work that is dropped (minderwerk). It changes the sum after changes only.
+   * Amount excl. VAT at contract level, as agreed. Without a chapter it is the
+   * whole order (minderwerk is negative), billed in full from the term the
+   * client agreed in. With a chapter it is fixed the day the client agrees
+   * (proposed from the chapter); before that the chapter sets it.
    */
   amount?: number;
   /** The day the client agreed, ISO; unset = not agreed yet, and then it does not count. */
@@ -838,6 +840,12 @@ export interface PaymentTerms {
   vatPercent?: number;
   /** The milestone payment schedule a locked term keeps; an open term reads `ExecutionData.milestones`. */
   milestones?: PaymentMilestone[];
+  /**
+   * True when no sum was agreed and `contractSum` is the estimate total: that
+   * total holds the chapters of the variation orders too, so the contract
+   * sum is the share of it without them. Never stored with a lock.
+   */
+  estimated?: boolean;
 }
 
 /** The estimate as it stood when a term was locked: what its statement is drawn from. */
@@ -856,6 +864,8 @@ export interface ExecutionLock extends PaymentTerms {
   excluded?: string[];
   /** Chapters of the orders agreed that day: their work counts next to a milestone schedule too. */
   approved?: string[];
+  /** The value of the work then, at contract level: up to and including the term, in the term, and of the agreed orders alone. */
+  value?: { toDate: number; term: number; variationWork: number };
 }
 
 export interface ExecutionLockRow {

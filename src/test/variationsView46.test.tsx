@@ -96,9 +96,18 @@ describe('variation orders in the execution view (issue #46)', () => {
     expect(rows()[0].classList.contains('exec-variation-open')).toBe(true);
     expect(cells(node.querySelector<HTMLTableRowElement>('.exec-variations tfoot tr')!)).toEqual(['Meer- en minderwerk, akkoord', '€ 0,00', '']);
     await type(rows()[0].querySelector<HTMLInputElement>('input[type="date"]')!, '2026-10-15');
-    expect(execution().variations).toEqual([{ id: expect.any(String), number: 'MW-01', description: 'Extra wand', chapterId: 'h2', approvedOn: '2026-10-15' }]);
+    // Agreed: the amount is fixed that day, and can be set to the price agreed.
+    expect(execution().variations).toEqual([{ id: expect.any(String), number: 'MW-01', description: 'Extra wand', chapterId: 'h2', amount: 1200, approvedOn: '2026-10-15' }]);
     const foot = [...node.querySelectorAll<HTMLTableRowElement>('.exec-variations tfoot tr')].map(cells);
     expect(foot).toEqual([['Meer- en minderwerk, akkoord', '€ 1.200,00', ''], ['Aanneemsom na wijzigingen', '€ 9.600,00', '']]);
+    await type(rows()[0].cells[3].querySelector<HTMLInputElement>('input')!, '1100');
+    expect(execution().variations![0].amount).toBe(1100);
+    expect(cells(node.querySelector<HTMLTableRowElement>('.exec-variations tfoot tr')!)).toEqual(['Meer- en minderwerk, akkoord', '€ 1.100,00', '']);
+    // An agreed order goes only after a yes.
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    await act(async () => rows()[0].querySelector<HTMLButtonElement>('.exec-milestone-remove button')!.click());
+    expect(confirm).toHaveBeenCalledWith('MW-01 Extra wand heeft akkoord van de opdrachtgever. Toch verwijderen?');
+    expect(execution().variations).toHaveLength(1);
   });
 
   it('a variation without a chapter is an amount of its own', async () => {
@@ -128,7 +137,7 @@ describe('variation orders in the execution view (issue #46)', () => {
     ]);
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
     await choose(chapter, 'h1');
-    expect(confirm).toHaveBeenCalledWith('Hoofdstuk 21 BETONWERK hoort bij het contract. Als meer- of minderwerk telt het bovenop de aanneemsom. Toch koppelen?');
+    expect(confirm).toHaveBeenCalledWith('Hoofdstuk 21 BETONWERK hoort bij het contract. Als meerwerk telt het bovenop de aanneemsom. Toch koppelen?');
     expect(execution().variations![0].chapterId).toBeUndefined();
     confirm.mockReturnValue(true);
     await choose(rows()[0].querySelector<HTMLSelectElement>('.exec-milestone-chapter select')!, 'h1');

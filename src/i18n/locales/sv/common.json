@@ -551,7 +551,8 @@
     "orderAgreed": "{{number}} · överenskommet",
     "ordersPending": "Arbete utan överenskommelse lämnas utanför delbetalningen: {{orders}} ({{amount}}).",
     "settledByMilestones": "Delbetalningen räknar med milstolpar. Uppnådda i denna delbetalning: {{list}}.",
-    "settledByMilestonesNone": "Delbetalningen räknar med milstolpar. I denna delbetalning har ingen milstolpe uppnåtts, så det finns inget att betala."
+    "settledByMilestonesNone": "Delbetalningen räknar med milstolpar. I denna delbetalning har ingen milstolpe uppnåtts, så det finns inget att betala.",
+    "variationRemoveConfirm": "{{name}} är godkänd av beställaren. Ta bort ändå?"
   },
   "reportLogo": {
     "title": "Rapportlogotyp",

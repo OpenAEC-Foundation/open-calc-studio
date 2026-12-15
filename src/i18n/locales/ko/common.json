@@ -551,7 +551,8 @@
     "orderAgreed": "{{number}} · 합의됨",
     "ordersPending": "합의가 없는 공사는 기성에서 제외됩니다: {{orders}} ({{amount}}).",
     "settledByMilestones": "기성은 마일스톤으로 계산합니다. 이번 기성에서 달성: {{list}}.",
-    "settledByMilestonesNone": "기성은 마일스톤으로 계산합니다. 이번 기성에서는 달성된 마일스톤이 없어 지급할 금액이 없습니다."
+    "settledByMilestonesNone": "기성은 마일스톤으로 계산합니다. 이번 기성에서는 달성된 마일스톤이 없어 지급할 금액이 없습니다.",
+    "variationRemoveConfirm": "{{name}}은(는) 발주자가 승인했습니다. 그래도 삭제하시겠습니까?"
   },
   "reportLogo": {
     "title": "보고서 로고",

@@ -551,7 +551,8 @@
     "orderAgreed": "{{number}} · 合意済み",
     "ordersPending": "合意のない工事は出来高に含まれません：{{orders}}（{{amount}}）。",
     "settledByMilestones": "出来高はマイルストーンで計算します。今回の出来高で達成：{{list}}。",
-    "settledByMilestonesNone": "出来高はマイルストーンで計算します。今回の出来高ではマイルストーンが達成されていないため、支払うものはありません。"
+    "settledByMilestonesNone": "出来高はマイルストーンで計算します。今回の出来高ではマイルストーンが達成されていないため、支払うものはありません。",
+    "variationRemoveConfirm": "{{name}} は発注者の承認済みです。それでも削除しますか？"
   },
   "reportLogo": {
     "title": "帳票ロゴ",

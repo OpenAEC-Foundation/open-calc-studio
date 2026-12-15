@@ -551,7 +551,8 @@
     "orderAgreed": "{{number}} · concordata",
     "ordersPending": "I lavori senza accordo restano fuori dallo stato di avanzamento: {{orders}} ({{amount}}).",
     "settledByMilestones": "Lo stato di avanzamento conta le milestone. Raggiunte in questo stato di avanzamento: {{list}}.",
-    "settledByMilestonesNone": "Lo stato di avanzamento conta le milestone. In questo stato di avanzamento non è stata raggiunta alcuna milestone, quindi non c'è nulla da pagare."
+    "settledByMilestonesNone": "Lo stato di avanzamento conta le milestone. In questo stato di avanzamento non è stata raggiunta alcuna milestone, quindi non c'è nulla da pagare.",
+    "variationRemoveConfirm": "{{name}} è stata approvata dal committente. Eliminarla comunque?"
   },
   "reportLogo": {
     "title": "Logo del report",

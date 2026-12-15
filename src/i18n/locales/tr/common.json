@@ -551,7 +551,8 @@
     "orderAgreed": "{{number}} · anlaşıldı",
     "ordersPending": "Anlaşması olmayan iş hakedişe dahil edilmez: {{orders}} ({{amount}}).",
     "settledByMilestones": "Hakediş kilometre taşlarına göre hesaplanır. Bu hakedişte ulaşılanlar: {{list}}.",
-    "settledByMilestonesNone": "Hakediş kilometre taşlarına göre hesaplanır. Bu hakedişte hiçbir kilometre taşına ulaşılmadı, bu yüzden ödenecek bir şey yok."
+    "settledByMilestonesNone": "Hakediş kilometre taşlarına göre hesaplanır. Bu hakedişte hiçbir kilometre taşına ulaşılmadı, bu yüzden ödenecek bir şey yok.",
+    "variationRemoveConfirm": "{{name}} işveren tarafından onaylandı. Yine de silinsin mi?"
   },
   "reportLogo": {
     "title": "Rapor logosu",

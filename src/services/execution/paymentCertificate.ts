@@ -85,20 +85,20 @@ export function buildPaymentCertificate(items: readonly CostItem[], data: Execut
   // Every certificate from the first one on: each takes the value of the one before and what is settled of the advance so far.
   let terms = today;
   let statement = buildExecutionStatement(items, data, data.terms[0].id);
-  let level: ContractLevel = contractLevel(data, data.terms[0].id, statement, today.contractSum);
+  let level: ContractLevel = contractLevel(data, data.terms[0].id, statement, today.contractSum, today.estimated);
   let valueToDate = 0, previous = 0, thisTerm = 0, advance = 0, settled = 0;
   for (let at = 0; at <= index; at++) {
     const id = data.terms[at].id;
     terms = termPaymentTerms(data, id, today);
     if (at > 0) statement = buildExecutionStatement(items, data, id);
-    level = contractLevel(data, id, statement, today.contractSum);
+    level = contractLevel(data, id, statement, today.contractSum, today.estimated);
     previous = valueToDate;
     const milestones = termMilestones(data, id);
     // Agreed variation work is billed by its progress, also next to a milestone schedule.
     valueToDate = round(milestones ? level.contractSum * milestoneShare(milestones, data, id) + level.variationWork : level.toDate);
     thisTerm = round(valueToDate - previous);
-    // The advance goes in step with the work, measured against the sum after changes.
-    advance = advanceSettled({ ...terms, contractSum: level.sumAfter }, valueToDate) - settled;
+    // The advance goes in step with the contract work, measured against the contract sum: variation work leaves it be.
+    advance = advanceSettled({ ...terms, contractSum: level.contractSum }, valueToDate - round(level.variationWork)) - settled;
     // A term that adds work never hands back advance; and no more is settled than there is left.
     if (thisTerm >= 0) advance = Math.max(0, advance);
     advance = round(Math.min(advance, Math.max(0, terms.advancePayment - settled)));

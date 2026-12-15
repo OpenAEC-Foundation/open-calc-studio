@@ -551,7 +551,8 @@
     "orderAgreed": "{{number}} · 已确认",
     "ordersPending": "未经确认的工程不计入本期：{{orders}}（{{amount}}）。",
     "settledByMilestones": "本期按里程碑计算。本期已达成：{{list}}。",
-    "settledByMilestonesNone": "本期按里程碑计算。本期没有达成任何里程碑，因此没有需要支付的款项。"
+    "settledByMilestonesNone": "本期按里程碑计算。本期没有达成任何里程碑，因此没有需要支付的款项。",
+    "variationRemoveConfirm": "{{name}} 已获业主批准。仍要删除吗？"
   },
   "reportLogo": {
     "title": "报表标识",

@@ -432,11 +432,15 @@ export function lockTerm(data: ExecutionData, termId: string, items: readonly Co
   const index = data.terms.findIndex(term => term.id === termId);
   if (index < 0 || !isIsoDate(date)) return data;
   // The first lock lays the contract down as it stands, if nobody did before.
-  const withContract: ExecutionData = data.baseline ? data : { ...data, baseline: makeBaseline(data, buildExecutionStatement(items, data, termId), terms.contractSum, date) };
+  const laid = (): ExecutionData => {
+    const statement = buildExecutionStatement(items, data, termId);
+    return { ...data, baseline: makeBaseline(data, statement, contractLevel(data, termId, statement, terms.contractSum, terms.estimated).contractSum, date) };
+  };
+  const withContract: ExecutionData = data.baseline ? data : laid();
   const byId = new Map(items.map(item => [item.id, item]));
   const copy = (term: ExecutionTerm): ExecutionLock => {
     const statement = buildExecutionStatement(items, withContract, term.id);
-    const level = contractLevel(withContract, term.id, statement, terms.contractSum);
+    const level = contractLevel(withContract, term.id, statement, terms.contractSum, terms.estimated);
     const chapters = new Set(statement.rows.filter(row => row.kind === 'chapter').map(row => row.id));
     const under = (id: string): string | undefined => {
       const seen = new Set<string>();
@@ -456,6 +460,7 @@ export function lockTerm(data: ExecutionData, termId: string, items: readonly Co
     const lock: ExecutionLock = {
       date, contractSum: level.contractSum, retentionPercent: terms.retentionPercent, advancePayment: terms.advancePayment, vatShare: terms.vatShare,
       rows, missing: statement.missing, factor: level.factor, variations: level.variations,
+      value: { toDate: level.toDate, term: level.term, variationWork: level.variationWork },
     };
     if (level.excluded.length > 0) lock.excluded = level.excluded;
     if (level.approved.length > 0) lock.approved = level.approved;
@@ -789,9 +794,9 @@ export interface TermsOverview {
  * Every term next to the others: what each one added per row. The rows are
  * those of the latest term; a locked term may have had other rows, so a row
  * it did not have stays at zero there. `contractSum` is the sum of today,
- * which the open terms count with.
+ * which the open terms count with, and `estimated` as for `contractLevel`.
  */
-export function buildTermsOverview(items: readonly CostItem[], data: ExecutionData, contractSum = 0): TermsOverview {
+export function buildTermsOverview(items: readonly CostItem[], data: ExecutionData, contractSum = 0, estimated = false): TermsOverview {
   const statements = data.terms.map(term => buildExecutionStatement(items, data, term.id));
   const latest = statements[statements.length - 1] ?? buildExecutionStatement(items, data, null);
   const termAmounts = new Map<string, number[]>(latest.rows.map(row => [row.id, statements.map(() => 0)]));
@@ -801,11 +806,11 @@ export function buildTermsOverview(items: readonly CostItem[], data: ExecutionDa
       if (amounts) amounts[index] = row.termAmount;
     }
   });
-  const levels = statements.map((statement, index) => contractLevel(data, data.terms[index].id, statement, contractSum));
+  const levels = statements.map((statement, index) => contractLevel(data, data.terms[index].id, statement, contractSum, estimated));
   const values = levels.map(level => level.toDate);
   return {
     rows: latest.rows, totals: latest.totals, termAmounts,
-    level: levels[levels.length - 1] ?? contractLevel(data, null, latest, contractSum),
+    level: levels[levels.length - 1] ?? contractLevel(data, null, latest, contractSum, estimated),
     termTotals: statements.map(statement => statement.totals.termAmount),
     termValues: values.map((value, index) => value - (index > 0 ? values[index - 1] : 0)),
   };

@@ -551,7 +551,8 @@
     "orderAgreed": "{{number}} · aprovat",
     "ordersPending": "El treball sense aprovació queda fora de la certificació: {{orders}} ({{amount}}).",
     "settledByMilestones": "La certificació compta amb fites. Assolides en aquesta certificació: {{list}}.",
-    "settledByMilestonesNone": "La certificació compta amb fites. En aquesta certificació no s'ha assolit cap fita, per tant no hi ha res a pagar."
+    "settledByMilestonesNone": "La certificació compta amb fites. En aquesta certificació no s'ha assolit cap fita, per tant no hi ha res a pagar.",
+    "variationRemoveConfirm": "{{name}} està aprovat pel client. Voleu eliminar-lo igualment?"
   },
   "reportLogo": {
     "title": "Logotip de l'informe",

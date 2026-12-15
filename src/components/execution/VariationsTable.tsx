@@ -3,17 +3,19 @@ import { useTranslation } from 'react-i18next';
 import { formatNumberForEdit, getNumberLocale, parseLocaleNumber } from '@/utils/formatting';
 import { parseLocalIsoDate } from '@/utils/localDate';
 import type { ChapterProgress, ExecutionRow, ExecutionStatement } from '@/services/execution/executionStatement';
-import { contractDeviations, nextVariationNumber, orderAmount, type ContractLevel } from '@/services/execution/variations';
+import { agreeOrder, contractDeviations, nextVariationNumber, orderAmount, type ContractLevel } from '@/services/execution/variations';
 import type { ContractBaseline, ExecutionData, VariationOrder } from '@/types/costModel';
 import { isSaveKey } from './entryKeys';
 import { Field } from './Field';
 
 /**
  * Meer- en minderwerk (issue #46): the variation orders on top of the
- * contract. An order holds a chapter of the estimate, whose work is priced
- * and booked there, or a bare amount. Only an order with the day the client
- * agreed counts: it adds to the sum after changes, and until then the work of
- * its chapter stays out of the value of the work.
+ * contract. An order holds a chapter of the estimate, whose work is booked
+ * there, or a bare amount. Only an order with the day the client agreed
+ * counts: it adds to the sum after changes, and until then the work of its
+ * chapter stays out of the value of the work. That day the amount of an order
+ * with a chapter is fixed, proposed from the chapter; it can be changed to the
+ * price agreed.
  *
  * Below the table: whether the contract estimate is kept yet (that happens
  * with the first lock), and the posts that differ from it without an order.
@@ -86,13 +88,16 @@ export const VariationsTable: React.FC<{
   const linkTo = (id: string, chapterId: string) => onVariations(orders.map(order => {
     if (order.id !== id) return order;
     const { chapterId: _chapter, amount: _amount, ...rest } = order;
-    return chapterId ? { ...rest, chapterId } : rest;
+    const linked: VariationOrder = chapterId ? { ...rest, chapterId } : rest;
+    // An agreed order gets the amount of its new chapter.
+    return linked.chapterId && linked.approvedOn ? agreeOrder(linked, linked.approvedOn, statement.rows, level.factor) : linked;
   }));
-  const agree = (id: string, date: string) => onVariations(orders.map(order => {
-    if (order.id !== id) return order;
-    const { approvedOn: _before, ...rest } = order;
-    return date ? { ...rest, approvedOn: date } : rest;
-  }));
+  const agree = (id: string, date: string) => onVariations(orders.map(order => (order.id === id ? agreeOrder(order, date, statement.rows, level.factor) : order)));
+  /** An agreed order goes only when you say so. */
+  const remove = (order: VariationOrder, name: string) => {
+    if (order.approvedOn && !window.confirm(t('execution.variationRemoveConfirm', { name }))) return;
+    onVariations(orders.filter(other => other.id !== order.id));
+  };
   const add = () => {
     focusNew.current = true;
     onVariations([...orders, { id: crypto.randomUUID(), number: nextVariationNumber(orders, t('execution.variationPrefix')), description: '' }]);
@@ -149,11 +154,15 @@ export const VariationsTable: React.FC<{
                     ) : chapters.map(candidate => option(candidate, order))}
                   </select>
                 </td>
-                {order.chapterId ? <td className="oa-number">{money(orderAmount(order, statement.rows, level.factor))}</td> : (
+                {order.chapterId && !order.approvedOn ? <td className="oa-number">{money(orderAmount(order, statement.rows, level.factor))}</td> : (
                   <td className="exec-input">
                     <Field value={order.amount === undefined ? '' : formatNumberForEdit(order.amount)} label={`${tr('columns.amount')}: ${name}`} placeholder="0"
                       onCommit={(text) => {
-                        if (!text.trim()) { change(order.id, { amount: undefined }); return true; }
+                        // Emptied: a bare amount is gone, the amount of a chapter is proposed from it again.
+                        if (!text.trim()) {
+                          change(order.id, { amount: order.chapterId ? agreeOrder({ ...order, amount: undefined }, order.approvedOn!, statement.rows, level.factor).amount : undefined });
+                          return true;
+                        }
                         const amount = parseLocaleNumber(text);
                         if (amount === null) return false;
                         change(order.id, { amount });
@@ -166,7 +175,7 @@ export const VariationsTable: React.FC<{
                 </td>
                 <td className="exec-milestone-remove">
                   <button type="button" className="oa-button oa-button--quiet oa-button--compact" aria-label={`${t('execution.variationRemove')}: ${name}`}
-                    title={t('execution.variationRemove')} onClick={() => onVariations(orders.filter(other => other.id !== order.id))}>×</button>
+                    title={t('execution.variationRemove')} onClick={() => remove(order, name)}>×</button>
                 </td>
               </tr>
             );
@@ -212,9 +221,10 @@ export const VariationsTable: React.FC<{
                 {' · '}
                 {deviation.before === null
                   ? t('execution.deviationNew')
-                  : deviation.before === deviation.after
-                    ? t('execution.deviationPrice')
-                    : `${formatNumberForEdit(deviation.before)} → ${formatNumberForEdit(deviation.after)} ${deviation.unit}`.trim()}
+                  : [
+                    deviation.before !== deviation.after ? `${formatNumberForEdit(deviation.before)} → ${formatNumberForEdit(deviation.after)} ${deviation.unit}`.trim() : '',
+                    deviation.priceChanged ? t('execution.deviationPrice') : '',
+                  ].filter(Boolean).join(' · ')}
               </li>
             ))}
             {deviations.length > DEVIATIONS_SHOWN && <li>{t('execution.deviationsMore', { count: deviations.length - DEVIATIONS_SHOWN })}</li>}

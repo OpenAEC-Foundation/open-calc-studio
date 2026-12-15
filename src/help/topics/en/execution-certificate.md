@@ -27,7 +27,7 @@ Use the payment certificate when you invoice a term: one page that shows what th
 | **Payable excl. VAT** | This term less retention and advance |
 | **VAT** and **Payable incl. VAT** | VAT in the proportion the estimate has it, and the amount to pay |
 
-Retention and advance come from **Budget › Project details**, card **Contract**: **Retention per certificate (%)** and **Advance payment excl. VAT (€)**. Lines that do not apply are left out. The advance is settled in step with the work: at 40% complete, 40% of the advance is settled. Retention is not paid back yet: a final statement that releases it is still made outside Open Calc Studio.
+Retention and advance come from **Budget › Project details**, card **Contract**: **Retention per certificate (%)** and **Advance payment excl. VAT (€)**. Lines that do not apply are left out. The advance is settled in step with the contract work: at 40% of the contract sum, 40% of the advance is settled. Variations do not count for it. Retention is not paid back yet: a final statement that releases it is still made outside Open Calc Studio.
 
 When you agreed fixed payments per milestone and chose **these milestones** under **Milestones**, the certificate counts with the milestones reached; see [Milestone schedule: settle per milestone](help:execution-milestones).
 

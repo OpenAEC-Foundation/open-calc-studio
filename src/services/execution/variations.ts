@@ -4,13 +4,16 @@
  *
  * The contract sum is spread over the contract work: everything in the
  * estimate outside the chapters of variation orders. A variation order either
- * holds a chapter of the estimate (the work is priced and booked there like
- * any other work, at the same factor) or is a bare amount (e.g. work that is
- * dropped). Only orders the client agreed count: an agreed order adds to the
- * sum after changes, and the work of a chapter whose order is not agreed yet
- * stays out of the value of the work.
+ * holds a chapter of the estimate (the work is booked there like any other
+ * work, and the order amount is billed by its progress) or is a bare amount
+ * (e.g. work that is dropped, negative), billed in full at once. Only orders
+ * the client agreed count, and only from the term the day falls in: an agreed
+ * order adds to the sum after changes, and the work of a chapter whose order
+ * does not count yet stays out of the value of the work. The amount of an
+ * order with a chapter is fixed the day the client agrees (see `agreeOrder`);
+ * until then it is the chapter at the factor of the contract.
  *
- * The contract is laid down (by hand, or with the first term that is locked)
+ * The contract is laid down (with the first term that is locked)
  * to tell which posts changed since without an order: work added outside an
  * order spreads the contract sum over more work, and a higher price outside an
  * order is not billed more. The sum agreed keeps coming from the contract.
@@ -52,7 +55,7 @@ export function readVariations(raw: unknown): VariationOrder[] {
       description: typeof e.description === 'string' ? e.description : '',
     };
     if (typeof e.chapterId === 'string' && e.chapterId) order.chapterId = e.chapterId;
-    else if (finite(e.amount)) order.amount = e.amount;
+    if (finite(e.amount)) order.amount = e.amount;
     if (isIsoDate(e.approvedOn)) order.approvedOn = e.approvedOn;
     list.push(order);
   }
@@ -63,8 +66,12 @@ const stringList = (raw: unknown): string[] | undefined =>
   (Array.isArray(raw) ? [...new Set(raw.filter((id): id is string => typeof id === 'string' && !!id))] : undefined);
 
 /** What a lock kept of the contract and the orders, read from a file; nothing when it kept none. */
-export function readLockContract(r: Record<string, unknown>): Pick<ExecutionLock, 'factor' | 'variations' | 'excluded' | 'approved'> {
-  const kept: Pick<ExecutionLock, 'factor' | 'variations' | 'excluded' | 'approved'> = {};
+export function readLockContract(r: Record<string, unknown>): Pick<ExecutionLock, 'factor' | 'variations' | 'excluded' | 'approved' | 'value'> {
+  const kept: Pick<ExecutionLock, 'factor' | 'variations' | 'excluded' | 'approved' | 'value'> = {};
+  const value = r.value as Record<string, unknown> | null | undefined;
+  if (value && typeof value === 'object' && finite(value.toDate) && finite(value.term) && finite(value.variationWork)) {
+    kept.value = { toDate: value.toDate, term: value.term, variationWork: value.variationWork };
+  }
   if (finite(r.factor) && r.factor > 0) kept.factor = r.factor;
   if (finite(r.variations)) kept.variations = r.variations;
   const excluded = stringList(r.excluded);
@@ -133,45 +140,102 @@ export interface ContractLevel {
   approved: string[];
 }
 
-/** An order at contract level: its chapter in direct costs times the factor, or its bare amount. */
+/** An order at contract level: the amount agreed, or else its chapter in direct costs times the factor. */
 export function orderAmount(order: VariationOrder, rows: readonly ExecutionRow[], factor: number): number {
-  if (!order.chapterId) return order.amount ?? 0;
+  if (order.amount !== undefined || !order.chapterId) return order.amount ?? 0;
   return chapterSums(rows, new Set([order.chapterId])).budget * factor;
+}
+
+/**
+ * The order agreed on a day, or no longer agreed (empty day). An order with a
+ * chapter gets its amount fixed that day, as the chapter stands at the factor
+ * of the contract, unless it has one already; without the day it lets go of it
+ * again, so the chapter sets it once more.
+ */
+export function agreeOrder(order: VariationOrder, date: string, rows: readonly ExecutionRow[], factor: number): VariationOrder {
+  const { approvedOn: _day, ...rest } = order;
+  if (!date) {
+    if (!order.chapterId) return rest;
+    const { amount: _amount, ...open } = rest;
+    return open;
+  }
+  const agreed: VariationOrder = { ...rest, approvedOn: date };
+  if (order.chapterId && agreed.amount === undefined) agreed.amount = Math.round(orderAmount(order, rows, factor) * 100) / 100;
+  return agreed;
+}
+
+/** Whether an order counts in a term: agreed, on or before the last day of its period (a term without one takes every agreed order). */
+export function orderCounts(order: VariationOrder, periodEnd: string | undefined): boolean {
+  return !!order.approvedOn && (!periodEnd || order.approvedOn <= periodEnd);
+}
+
+/**
+ * The contract sum an open term counts with. With a sum agreed that is the
+ * sum; without one `today` is the estimate total, which holds the chapters of
+ * the orders too: then it is the share of it without them.
+ */
+function openContractSum(today: number, estimated: boolean, rows: readonly ExecutionRow[], budget: number, orders: readonly VariationOrder[]): number {
+  if (!estimated || budget === 0) return today;
+  return today * (budget - chapterSums(rows, chapterIds(orders, null)).budget) / budget;
 }
 
 /**
  * The term at contract level. `statement` is the one of the term (see
  * `buildExecutionStatement`), `today` the contract sum an open term counts
- * with (see `paymentTermsOf`).
+ * with and `estimated` whether that is the estimate total for want of an
+ * agreed one (see `paymentTermsOf`).
  */
-export function contractLevel(data: ExecutionData, termId: string | null, statement: ExecutionStatement, today: number): ContractLevel {
-  const lock = data.terms.find(term => term.id === termId)?.locked;
+export function contractLevel(data: ExecutionData, termId: string | null, statement: ExecutionStatement, today: number, estimated = false): ContractLevel {
+  const index = data.terms.findIndex(term => term.id === termId);
+  const lock = data.terms[index]?.locked;
   const { rows, totals } = statement;
-  let contractSum: number, factor: number, variations: number, excluded: string[], approved: string[];
   if (lock) {
-    contractSum = lock.contractSum;
-    excluded = lock.excluded ?? [];
-    approved = lock.approved ?? [];
+    const excluded = lock.excluded ?? [];
+    const approved = lock.approved ?? [];
     const base = totals.budgetAmount - chapterSums(rows, new Set([...excluded, ...approved])).budget;
-    factor = lock.factor ?? (base !== 0 ? contractSum / base : 0);
-    variations = lock.variations ?? 0;
-  } else {
-    const orders = data.variations ?? [];
-    excluded = [...chapterIds(orders, false)];
-    approved = [...chapterIds(orders, true)];
-    contractSum = today;
-    const base = totals.budgetAmount - chapterSums(rows, chapterIds(orders, null)).budget;
-    factor = base !== 0 ? contractSum / base : 0;
-    variations = orders.filter(order => order.approvedOn).reduce((sum, order) => sum + orderAmount(order, rows, factor), 0);
+    const factor = lock.factor ?? (base !== 0 ? lock.contractSum / base : 0);
+    const variations = lock.variations ?? 0;
+    const out = chapterSums(rows, new Set(excluded));
+    // A lock from before the value was kept: the chapters of its orders at its factor.
+    const value = lock.value ?? {
+      toDate: (totals.toDateAmount - out.toDate) * factor,
+      term: (totals.termAmount - out.term) * factor,
+      variationWork: chapterSums(rows, new Set(approved)).toDate * factor,
+    };
+    return { contractSum: lock.contractSum, variations, sumAfter: lock.contractSum + variations, factor, ...value, excluded, approved };
   }
-  const out = chapterSums(rows, new Set(excluded));
-  return {
-    contractSum, variations, sumAfter: contractSum + variations, factor,
-    toDate: (totals.toDateAmount - out.toDate) * factor,
-    term: (totals.termAmount - out.term) * factor,
-    variationWork: chapterSums(rows, new Set(approved)).toDate * factor,
-    excluded, approved,
-  };
+  const orders = data.variations ?? [];
+  const periodEnd = data.terms[index]?.periodEnd;
+  const before = index > 0 ? data.terms[index - 1].periodEnd : undefined;
+  const counting = orders.filter(order => orderCounts(order, periodEnd));
+  const contractSum = openContractSum(today, estimated, rows, totals.budgetAmount, orders);
+  const all = chapterSums(rows, chapterIds(orders, null));
+  const base = totals.budgetAmount - all.budget;
+  const factor = base !== 0 ? contractSum / base : 0;
+  // The contract work at the factor; the work of an order in step with its amount.
+  let toDate = (totals.toDateAmount - all.toDate) * factor;
+  let term = (totals.termAmount - all.term) * factor;
+  let variations = 0, variationWork = 0;
+  for (const order of counting) {
+    const amount = orderAmount(order, rows, factor);
+    variations += amount;
+    let done: number, now: number;
+    if (order.chapterId) {
+      const chapter = chapterSums(rows, new Set([order.chapterId]));
+      const scale = chapter.budget !== 0 ? amount / chapter.budget : factor;
+      done = chapter.toDate * scale;
+      now = chapter.term * scale;
+    } else {
+      // A bare amount is billed whole, in the term the client agreed in.
+      done = amount;
+      now = index < 0 || (index > 0 && orderCounts(order, before)) ? 0 : amount;
+    }
+    toDate += done;
+    term += now;
+    variationWork += done;
+  }
+  const inChapters = (agreed: boolean) => [...new Set(orders.filter(order => order.chapterId && counting.includes(order) === agreed).map(order => order.chapterId!))];
+  return { contractSum, variations, sumAfter: contractSum + variations, factor, toDate, term, variationWork, excluded: inChapters(false), approved: inChapters(true) };
 }
 
 /**
@@ -222,6 +286,8 @@ export interface ContractDeviation {
   /** Quantity in the contract; null for a post that is new since. */
   before: number | null;
   after: number;
+  /** The price is not as in the contract (always so for a new post). */
+  priceChanged: boolean;
 }
 
 /**
@@ -239,7 +305,10 @@ export function contractDeviations(data: ExecutionData, statement: ExecutionStat
     if (row.kind !== 'post' || inOrders.has(row.id)) continue;
     const before = baseline.posts[row.id];
     if (before && same(before.quantity, row.budgetQuantity) && same(before.price, row.unitPrice)) continue;
-    list.push({ id: row.id, code: row.code, description: row.description, unit: row.unit, before: before ? before.quantity : null, after: row.budgetQuantity });
+    list.push({
+      id: row.id, code: row.code, description: row.description, unit: row.unit,
+      before: before ? before.quantity : null, after: row.budgetQuantity, priceChanged: !before || !same(before.price, row.unitPrice),
+    });
   }
   return list;
 }

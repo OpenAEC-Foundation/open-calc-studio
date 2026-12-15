@@ -85,7 +85,8 @@ const scaled = (row: ExecutionAmounts, factor: number, share: number | null): Pr
 /**
  * The report for one term; null when the term does not exist. `items` are the
  * rows of the chosen variant with their totals (see `variantCalculatedItems`),
- * `contractSum` is the sum the client pays, excl. VAT (see `effectiveContractSum`).
+ * `contractSum` is the sum the client pays, excl. VAT (see `effectiveContractSum`),
+ * and `estimated` true when that is the estimate total for want of an agreed sum.
  */
 export function buildProgressReport(
   items: readonly CostItem[],
@@ -94,12 +95,13 @@ export function buildProgressReport(
   contractSum: number,
   level: ProgressLevel = 'direct',
   decimals: number = MEASUREMENT_DECIMALS,
+  estimated = false,
 ): ProgressReport | null {
   const index = data.terms.findIndex(term => term.id === termId);
   if (index < 0) return null;
   const term = data.terms[index];
   const statement = buildExecutionStatement(items, data, termId);
-  const contract = contractLevel(data, termId, statement, contractSum);
+  const contract = contractLevel(data, termId, statement, contractSum, estimated);
   const factor = level === 'contract' ? contract.factor : 1;
   const share = progressOf(statement.totals);
   // The sum agreed (with the agreed variations) is the sum agreed, also when the estimate behind it is empty.

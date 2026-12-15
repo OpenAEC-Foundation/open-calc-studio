@@ -28,5 +28,6 @@ export function paymentTermsOf(contract: unknown, items: CostItem[]): PaymentTer
     terms.vatPercent = btwPercentage;
     terms.vatShare = btwPercentage / 100;
   }
+  if (info.contractSum === null) terms.estimated = true;
   return terms;
 }

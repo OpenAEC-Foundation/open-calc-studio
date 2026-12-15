@@ -551,7 +551,8 @@
     "orderAgreed": "{{number}} · sovittu",
     "ordersPending": "Ilman sopimusta tehty työ jää pois maksuerästä: {{orders}} ({{amount}}).",
     "settledByMilestones": "Maksuerä lasketaan välitavoitteiden mukaan. Tässä maksuerässä saavutettu: {{list}}.",
-    "settledByMilestonesNone": "Maksuerä lasketaan välitavoitteiden mukaan. Tässä maksuerässä ei saavutettu yhtään välitavoitetta, joten maksettavaa ei ole."
+    "settledByMilestonesNone": "Maksuerä lasketaan välitavoitteiden mukaan. Tässä maksuerässä ei saavutettu yhtään välitavoitetta, joten maksettavaa ei ole.",
+    "variationRemoveConfirm": "Tilaaja on hyväksynyt muutoksen {{name}}. Poistetaanko silti?"
   },
   "reportLogo": {
     "title": "Raportin logo",

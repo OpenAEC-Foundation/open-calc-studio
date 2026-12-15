@@ -551,7 +551,8 @@
     "orderAgreed": "{{number}} · acordado",
     "ordersPending": "O trabalho sem acordo fica fora do auto: {{orders}} ({{amount}}).",
     "settledByMilestones": "O auto conta com marcos. Atingidos neste auto: {{list}}.",
-    "settledByMilestonesNone": "O auto conta com marcos. Neste auto não foi atingido nenhum marco, por isso não há nada a pagar."
+    "settledByMilestonesNone": "O auto conta com marcos. Neste auto não foi atingido nenhum marco, por isso não há nada a pagar.",
+    "variationRemoveConfirm": "{{name}} foi aprovado pelo dono da obra. Eliminar mesmo assim?"
   },
   "reportLogo": {
     "title": "Logótipo do relatório",

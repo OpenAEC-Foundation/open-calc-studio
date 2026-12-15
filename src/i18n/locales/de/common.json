@@ -551,7 +551,8 @@
     "orderAgreed": "{{number}} · vereinbart",
     "ordersPending": "Leistung ohne Vereinbarung bleibt aus dem Abschlag heraus: {{orders}} ({{amount}}).",
     "settledByMilestones": "Der Abschlag rechnet mit Meilensteinen. In diesem Abschlag erreicht: {{list}}.",
-    "settledByMilestonesNone": "Der Abschlag rechnet mit Meilensteinen. In diesem Abschlag wurde kein Meilenstein erreicht, daher ist nichts zu zahlen."
+    "settledByMilestonesNone": "Der Abschlag rechnet mit Meilensteinen. In diesem Abschlag wurde kein Meilenstein erreicht, daher ist nichts zu zahlen.",
+    "variationRemoveConfirm": "{{name}} wurde vom Auftraggeber genehmigt. Trotzdem löschen?"
   },
   "reportLogo": {
     "title": "Berichtslogo",

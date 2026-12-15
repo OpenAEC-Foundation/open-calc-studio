@@ -551,7 +551,8 @@
     "orderAgreed": "{{number}} · đã thống nhất",
     "ordersPending": "Công việc chưa thống nhất không được tính vào đợt: {{orders}} ({{amount}}).",
     "settledByMilestones": "Đợt thanh toán tính theo các mốc. Đạt trong đợt này: {{list}}.",
-    "settledByMilestonesNone": "Đợt thanh toán tính theo các mốc. Trong đợt này không đạt mốc nào, nên không có gì để thanh toán."
+    "settledByMilestonesNone": "Đợt thanh toán tính theo các mốc. Trong đợt này không đạt mốc nào, nên không có gì để thanh toán.",
+    "variationRemoveConfirm": "{{name}} đã được chủ đầu tư chấp thuận. Vẫn xóa?"
   },
   "reportLogo": {
     "title": "Logo trong báo cáo",

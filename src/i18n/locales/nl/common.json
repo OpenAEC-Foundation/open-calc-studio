@@ -580,12 +580,13 @@
     "variationChapter": "Hoofdstuk in begroting",
     "variationNewChapters": "Nieuw sinds het contract",
     "variationContractChapters": "Contractwerk",
-    "variationContractConfirm": "Hoofdstuk {{chapter}} hoort bij het contract. Als meer- of minderwerk telt het bovenop de aanneemsom. Toch koppelen?",
+    "variationContractConfirm": "Hoofdstuk {{chapter}} hoort bij het contract. Als meerwerk telt het bovenop de aanneemsom. Toch koppelen?",
     "orderPending": "{{number}} · nog geen akkoord, telt niet mee",
     "orderAgreed": "{{number}} · akkoord",
     "ordersPending": "Werk zonder akkoord telt niet mee op de termijnstaat: {{orders}} ({{amount}}).",
     "settledByMilestones": "De termijnstaat rekent met mijlpalen. Bereikt in deze termijn: {{list}}.",
-    "settledByMilestonesNone": "De termijnstaat rekent met mijlpalen. In deze termijn is geen mijlpaal bereikt, dus er is niets te betalen."
+    "settledByMilestonesNone": "De termijnstaat rekent met mijlpalen. In deze termijn is geen mijlpaal bereikt, dus er is niets te betalen.",
+    "variationRemoveConfirm": "{{name}} heeft akkoord van de opdrachtgever. Toch verwijderen?"
   },
   "reportLogo": {
     "title": "Rapport-logo",

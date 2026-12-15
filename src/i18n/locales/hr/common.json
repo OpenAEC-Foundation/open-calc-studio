@@ -551,7 +551,8 @@
     "orderAgreed": "{{number}} · dogovoreno",
     "ordersPending": "Rad bez dogovora ne ulazi u situaciju: {{orders}} ({{amount}}).",
     "settledByMilestones": "Situacija se računa prema prekretnicama. Postignuto u ovoj situaciji: {{list}}.",
-    "settledByMilestonesNone": "Situacija se računa prema prekretnicama. U ovoj situaciji nije postignuta nijedna prekretnica, pa nema ničega za platiti."
+    "settledByMilestonesNone": "Situacija se računa prema prekretnicama. U ovoj situaciji nije postignuta nijedna prekretnica, pa nema ničega za platiti.",
+    "variationRemoveConfirm": "Naručitelj je odobrio {{name}}. Ipak izbrisati?"
   },
   "reportLogo": {
     "title": "Logotip izvještaja",

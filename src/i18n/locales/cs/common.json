@@ -553,7 +553,8 @@
     "orderAgreed": "{{number}} · odsouhlaseno",
     "ordersPending": "Práce bez odsouhlasení se do fakturace nezahrnují: {{orders}} ({{amount}}).",
     "settledByMilestones": "Fakturace se počítá podle milníků. Dosaženo v této fakturaci: {{list}}.",
-    "settledByMilestonesNone": "Fakturace se počítá podle milníků. V této fakturaci nebyl dosažen žádný milník, takže není co platit."
+    "settledByMilestonesNone": "Fakturace se počítá podle milníků. V této fakturaci nebyl dosažen žádný milník, takže není co platit.",
+    "variationRemoveConfirm": "{{name}} objednatel schválil. Přesto odstranit?"
   },
   "reportLogo": {
     "title": "Logo v sestavě",

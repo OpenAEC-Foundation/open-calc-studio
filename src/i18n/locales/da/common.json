@@ -551,7 +551,8 @@
     "orderAgreed": "{{number}} · aftalt",
     "ordersPending": "Arbejde uden aftale tælles ikke med på raten: {{orders}} ({{amount}}).",
     "settledByMilestones": "Raten regner med milepæle. Nået i denne rate: {{list}}.",
-    "settledByMilestonesNone": "Raten regner med milepæle. I denne rate er ingen milepæl nået, så der er intet at betale."
+    "settledByMilestonesNone": "Raten regner med milepæle. I denne rate er ingen milepæl nået, så der er intet at betale.",
+    "variationRemoveConfirm": "{{name}} er godkendt af bygherren. Slet alligevel?"
   },
   "reportLogo": {
     "title": "Rapportlogo",

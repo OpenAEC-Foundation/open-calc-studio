@@ -610,12 +610,13 @@
     "variationChapter": "Chapter in estimate",
     "variationNewChapters": "New since the contract",
     "variationContractChapters": "Contract work",
-    "variationContractConfirm": "Chapter {{chapter}} is part of the contract. As a variation it counts on top of the contract sum. Link it anyway?",
+    "variationContractConfirm": "Chapter {{chapter}} is part of the contract. As extra work it counts on top of the contract sum. Link it anyway?",
     "orderPending": "{{number}} · not agreed yet, does not count",
     "orderAgreed": "{{number}} · agreed",
     "ordersPending": "Work without agreement is left off the payment certificate: {{orders}} ({{amount}}).",
     "settledByMilestones": "The payment certificate counts milestones. Reached in this term: {{list}}.",
-    "settledByMilestonesNone": "The payment certificate counts milestones. No milestone was reached in this term, so there is nothing to pay."
+    "settledByMilestonesNone": "The payment certificate counts milestones. No milestone was reached in this term, so there is nothing to pay.",
+    "variationRemoveConfirm": "{{name}} was agreed by the client. Remove it anyway?"
   },
   "reportLogo": {
     "title": "Report logo",

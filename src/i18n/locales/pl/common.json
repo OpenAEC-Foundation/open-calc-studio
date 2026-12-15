@@ -553,7 +553,8 @@
     "orderAgreed": "{{number}} · uzgodnione",
     "ordersPending": "Prace bez uzgodnienia nie wchodzą do etapu: {{orders}} ({{amount}}).",
     "settledByMilestones": "Etap rozlicza się według kamieni milowych. Osiągnięte w tym etapie: {{list}}.",
-    "settledByMilestonesNone": "Etap rozlicza się według kamieni milowych. W tym etapie nie osiągnięto żadnego kamienia milowego, więc nie ma nic do zapłaty."
+    "settledByMilestonesNone": "Etap rozlicza się według kamieni milowych. W tym etapie nie osiągnięto żadnego kamienia milowego, więc nie ma nic do zapłaty.",
+    "variationRemoveConfirm": "{{name}} zostało zatwierdzone przez zamawiającego. Usunąć mimo to?"
   },
   "reportLogo": {
     "title": "Logo w raporcie",

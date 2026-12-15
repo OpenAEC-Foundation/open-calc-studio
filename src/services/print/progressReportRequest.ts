@@ -5,7 +5,7 @@
  */
 import type { CostItem, CostSchedule } from '@/types/costModel';
 import { useAppStore } from '@/state/appStore';
-import { effectiveContractSum } from '@/services/contract/contractInfo';
+import { effectiveContractSum, readContractInfo } from '@/services/contract/contractInfo';
 import { readExecution, termContractSum } from '@/services/execution/executionStatement';
 import { buildProgressReport, type ProgressLevel, type ProgressReport } from '@/services/execution/progressReport';
 import { estimateTotals } from '@/services/grid/estimateTotals';
@@ -38,5 +38,6 @@ export function progressReportFor(
   const execution = readExecution(schedule.execution);
   // The sum the client pays: the agreed one, or the total of the estimate excl. VAT. A locked term keeps the sum of the day it was locked.
   const contractSum = termContractSum(execution, termId, effectiveContractSum(schedule.contract, estimateTotals(items).excl));
-  return buildProgressReport(items, execution, termId, contractSum, level, measurementDecimalsOf(schedule));
+  const estimated = readContractInfo(schedule.contract).contractSum === null;
+  return buildProgressReport(items, execution, termId, contractSum, level, measurementDecimalsOf(schedule), estimated);
 }

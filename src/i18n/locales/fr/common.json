@@ -551,7 +551,8 @@
     "orderAgreed": "{{number}} · accepté",
     "ordersPending": "Les travaux sans accord restent hors de la situation : {{orders}} ({{amount}}).",
     "settledByMilestones": "La situation compte les jalons. Atteints dans cette situation : {{list}}.",
-    "settledByMilestonesNone": "La situation compte les jalons. Aucun jalon n'a été atteint dans cette situation, il n'y a donc rien à payer."
+    "settledByMilestonesNone": "La situation compte les jalons. Aucun jalon n'a été atteint dans cette situation, il n'y a donc rien à payer.",
+    "variationRemoveConfirm": "{{name}} a été accepté par le maître d’ouvrage. Le supprimer quand même ?"
   },
   "reportLogo": {
     "title": "Logo du rapport",

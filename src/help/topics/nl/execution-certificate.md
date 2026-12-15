@@ -27,7 +27,7 @@ Gebruik de termijnstaat als je een termijn factureert: één pagina die laat zie
 | **Te betalen excl. BTW** | Deze termijn min inhouding en voorschot |
 | **BTW** en **Te betalen incl. BTW** | Btw in de verhouding van de begroting, en het bedrag dat betaald moet worden |
 
-Inhouding en voorschot komen uit **Begroting › Projectgegevens**, kaart **Contract**: **Inhouding per termijn (%)** en **Voorschot excl. btw (€)**. Regels die niet spelen, staan er niet. Het voorschot wordt verrekend in de pas met het werk: bij 40% gereed is 40% van het voorschot verrekend. De inhouding wordt nog niet terugbetaald: een eindafrekening die de inhouding vrijgeeft, maak je nu nog buiten Open Calc Studio.
+Inhouding en voorschot komen uit **Begroting › Projectgegevens**, kaart **Contract**: **Inhouding per termijn (%)** en **Voorschot excl. btw (€)**. Regels die niet spelen, staan er niet. Het voorschot wordt verrekend in de pas met het contractwerk: bij 40% van de aanneemsom is 40% van het voorschot verrekend. Meer- en minderwerk telt daarbij niet mee. De inhouding wordt nog niet terugbetaald: een eindafrekening die de inhouding vrijgeeft, maak je nu nog buiten Open Calc Studio.
 
 Heb je vaste termijnen per mijlpaal afgesproken en onder **Mijlpalen** gekozen voor **deze mijlpalen**, dan rekent de termijnstaat met de bereikte mijlpalen; zie [Mijlpalenregeling: afrekenen per mijlpaal](help:execution-milestones).
 

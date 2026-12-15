@@ -78,23 +78,23 @@
     "quantityDone": "Medic. ejecutada"
   },
   "certificate": {
-    "valueToDate": "Valor de la obra ejecutada hasta esta certificación inclusive",
-    "lessPrevious": "A deducir: certificaciones anteriores",
-    "lessRetention": "A deducir: retención {{percent}} %",
+    "valueToDate": "Obra ejecutada a origen",
+    "lessPrevious": "A deducir: certificado anterior a origen",
+    "lessRetention": "A deducir: retención de garantía {{percent}} %",
     "lessAdvance": "A deducir: amortización del anticipo",
-    "payableExcl": "A pagar sin IVA",
+    "payableExcl": "Base imponible",
     "vat": "IVA",
-    "payableIncl": "A pagar con IVA",
-    "provisional": "Provisional: esta certificación aún no está bloqueada.",
-    "lockedOn": "Bloqueada el {{date}}.",
+    "payableIncl": "Líquido a percibir",
+    "provisional": "Provisional: esta certificación aún no está cerrada.",
+    "lockedOn": "Cerrada el {{date}}.",
     "milestonesToDate": "Hitos alcanzados hasta esta certificación inclusive",
     "milestonesThisTerm": "Alcanzados en esta certificación: {{list}}",
     "noMilestone": "En esta certificación no se ha alcanzado ningún hito.",
     "contractNumber": "Contrato {{number}}",
     "signContractor": "Contratista",
     "signClient": "Cliente",
-    "variations": "Adicionales y deductivos, aprobados",
-    "contractSumAfter": "Presupuesto de contrata tras las modificaciones"
+    "variations": "Modificaciones aprobadas (obra adicional y deductiva)",
+    "contractSumAfter": "Importe vigente del contrato"
   },
   "measurements": {
     "count": "Uds.",

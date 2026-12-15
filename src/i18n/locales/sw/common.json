@@ -551,7 +551,8 @@
     "orderAgreed": "{{number}} · imekubaliwa",
     "ordersPending": "Kazi isiyo na makubaliano haijumuishwi kwenye awamu: {{orders}} ({{amount}}).",
     "settledByMilestones": "Awamu inahesabu hatua muhimu. Zilizofikiwa katika awamu hii: {{list}}.",
-    "settledByMilestonesNone": "Awamu inahesabu hatua muhimu. Katika awamu hii hakuna hatua muhimu iliyofikiwa, kwa hivyo hakuna cha kulipa."
+    "settledByMilestonesNone": "Awamu inahesabu hatua muhimu. Katika awamu hii hakuna hatua muhimu iliyofikiwa, kwa hivyo hakuna cha kulipa.",
+    "variationRemoveConfirm": "{{name}} imeidhinishwa na mteja. Ifute hata hivyo?"
   },
   "reportLogo": {
     "title": "Nembo ya ripoti",

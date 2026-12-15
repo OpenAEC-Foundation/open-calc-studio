@@ -123,7 +123,7 @@ describe('locking a term (issue #142)', () => {
 
   it('the terms of payment come from the contract data and the estimate', () => {
     // Without contract data: the total of the estimate, nothing withheld, no VAT rows.
-    expect(paymentTermsOf(undefined, sampleItems())).toEqual({ contractSum: 7000, retentionPercent: 0, advancePayment: 0, vatShare: 0 });
+    expect(paymentTermsOf(undefined, sampleItems())).toEqual({ contractSum: 7000, retentionPercent: 0, advancePayment: 0, vatShare: 0, estimated: true });
     const contract = { contractor: '', contractNumber: '', contractSum: 8400, retentionPercent: 5, advancePayment: 700 };
     expect(paymentTermsOf(contract, sampleItems())).toEqual({ contractSum: 8400, retentionPercent: 5, advancePayment: 700, vatShare: 0 });
     // One VAT rate in the estimate gives its share and its percentage.

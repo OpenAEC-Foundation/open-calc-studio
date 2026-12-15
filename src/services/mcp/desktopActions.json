@@ -2473,6 +2473,26 @@
                                 "type": "string"
                               }
                             },
+                            "value": {
+                              "type": "object",
+                              "properties": {
+                                "toDate": {
+                                  "type": "number"
+                                },
+                                "term": {
+                                  "type": "number"
+                                },
+                                "variationWork": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "toDate",
+                                "term",
+                                "variationWork"
+                              ],
+                              "additionalProperties": false
+                            },
                             "contractSum": {
                               "type": "number"
                             },
@@ -2513,6 +2533,20 @@
                                 ],
                                 "additionalProperties": false
                               }
+                            },
+                            "estimated": {
+                              "anyOf": [
+                                {
+                                  "enum": [
+                                    false
+                                  ]
+                                },
+                                {
+                                  "enum": [
+                                    true
+                                  ]
+                                }
+                              ]
                             }
                           },
                           "required": [
@@ -7696,6 +7730,26 @@
                                     "type": "string"
                                   }
                                 },
+                                "value": {
+                                  "type": "object",
+                                  "properties": {
+                                    "toDate": {
+                                      "type": "number"
+                                    },
+                                    "term": {
+                                      "type": "number"
+                                    },
+                                    "variationWork": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "toDate",
+                                    "term",
+                                    "variationWork"
+                                  ],
+                                  "additionalProperties": false
+                                },
                                 "contractSum": {
                                   "type": "number"
                                 },
@@ -7736,6 +7790,20 @@
                                     ],
                                     "additionalProperties": false
                                   }
+                                },
+                                "estimated": {
+                                  "anyOf": [
+                                    {
+                                      "enum": [
+                                        false
+                                      ]
+                                    },
+                                    {
+                                      "enum": [
+                                        true
+                                      ]
+                                    }
+                                  ]
                                 }
                               },
                               "required": [
@@ -17659,6 +17727,26 @@
                                     "type": "string"
                                   }
                                 },
+                                "value": {
+                                  "type": "object",
+                                  "properties": {
+                                    "toDate": {
+                                      "type": "number"
+                                    },
+                                    "term": {
+                                      "type": "number"
+                                    },
+                                    "variationWork": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "toDate",
+                                    "term",
+                                    "variationWork"
+                                  ],
+                                  "additionalProperties": false
+                                },
                                 "contractSum": {
                                   "type": "number"
                                 },
@@ -17699,6 +17787,20 @@
                                     ],
                                     "additionalProperties": false
                                   }
+                                },
+                                "estimated": {
+                                  "anyOf": [
+                                    {
+                                      "enum": [
+                                        false
+                                      ]
+                                    },
+                                    {
+                                      "enum": [
+                                        true
+                                      ]
+                                    }
+                                  ]
                                 }
                               },
                               "required": [
@@ -21770,6 +21872,26 @@
                                     "type": "string"
                                   }
                                 },
+                                "value": {
+                                  "type": "object",
+                                  "properties": {
+                                    "toDate": {
+                                      "type": "number"
+                                    },
+                                    "term": {
+                                      "type": "number"
+                                    },
+                                    "variationWork": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "toDate",
+                                    "term",
+                                    "variationWork"
+                                  ],
+                                  "additionalProperties": false
+                                },
                                 "contractSum": {
                                   "type": "number"
                                 },
@@ -21810,6 +21932,20 @@
                                     ],
                                     "additionalProperties": false
                                   }
+                                },
+                                "estimated": {
+                                  "anyOf": [
+                                    {
+                                      "enum": [
+                                        false
+                                      ]
+                                    },
+                                    {
+                                      "enum": [
+                                        true
+                                      ]
+                                    }
+                                  ]
                                 }
                               },
                               "required": [
@@ -26748,6 +26884,26 @@
                                       "type": "string"
                                     }
                                   },
+                                  "value": {
+                                    "type": "object",
+                                    "properties": {
+                                      "toDate": {
+                                        "type": "number"
+                                      },
+                                      "term": {
+                                        "type": "number"
+                                      },
+                                      "variationWork": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "toDate",
+                                      "term",
+                                      "variationWork"
+                                    ],
+                                    "additionalProperties": false
+                                  },
                                   "contractSum": {
                                     "type": "number"
                                   },
@@ -26788,6 +26944,20 @@
                                       ],
                                       "additionalProperties": false
                                     }
+                                  },
+                                  "estimated": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          false
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          true
+                                        ]
+                                      }
+                                    ]
                                   }
                                 },
                                 "required": [
@@ -33164,6 +33334,26 @@
                                     "type": "string"
                                   }
                                 },
+                                "value": {
+                                  "type": "object",
+                                  "properties": {
+                                    "toDate": {
+                                      "type": "number"
+                                    },
+                                    "term": {
+                                      "type": "number"
+                                    },
+                                    "variationWork": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "toDate",
+                                    "term",
+                                    "variationWork"
+                                  ],
+                                  "additionalProperties": false
+                                },
                                 "contractSum": {
                                   "type": "number"
                                 },
@@ -33204,6 +33394,20 @@
                                     ],
                                     "additionalProperties": false
                                   }
+                                },
+                                "estimated": {
+                                  "anyOf": [
+                                    {
+                                      "enum": [
+                                        false
+                                      ]
+                                    },
+                                    {
+                                      "enum": [
+                                        true
+                                      ]
+                                    }
+                                  ]
                                 }
                               },
                               "required": [
@@ -40035,6 +40239,26 @@
                                     "type": "string"
                                   }
                                 },
+                                "value": {
+                                  "type": "object",
+                                  "properties": {
+                                    "toDate": {
+                                      "type": "number"
+                                    },
+                                    "term": {
+                                      "type": "number"
+                                    },
+                                    "variationWork": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "toDate",
+                                    "term",
+                                    "variationWork"
+                                  ],
+                                  "additionalProperties": false
+                                },
                                 "contractSum": {
                                   "type": "number"
                                 },
@@ -40075,6 +40299,20 @@
                                     ],
                                     "additionalProperties": false
                                   }
+                                },
+                                "estimated": {
+                                  "anyOf": [
+                                    {
+                                      "enum": [
+                                        false
+                                      ]
+                                    },
+                                    {
+                                      "enum": [
+                                        true
+                                      ]
+                                    }
+                                  ]
                                 }
                               },
                               "required": [

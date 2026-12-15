@@ -551,7 +551,8 @@
     "orderAgreed": "{{number}} · elfogadva",
     "ordersPending": "Az elfogadás nélküli munka kimarad a részszámlából: {{orders}} ({{amount}}).",
     "settledByMilestones": "A részszámla mérföldkövekkel számol. Ebben a részszámlában teljesült: {{list}}.",
-    "settledByMilestonesNone": "A részszámla mérföldkövekkel számol. Ebben a részszámlában egy mérföldkő sem teljesült, ezért nincs mit fizetni."
+    "settledByMilestonesNone": "A részszámla mérföldkövekkel számol. Ebben a részszámlában egy mérföldkő sem teljesült, ezért nincs mit fizetni.",
+    "variationRemoveConfirm": "A megrendelő jóváhagyta: {{name}}. Mégis törli?"
   },
   "reportLogo": {
     "title": "Jelentés logója",

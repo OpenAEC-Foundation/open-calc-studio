@@ -553,7 +553,8 @@
     "orderAgreed": "{{number}} · מוסכם",
     "ordersPending": "עבודה ללא הסכמה אינה נכללת בחשבון: {{orders}} ({{amount}}).",
     "settledByMilestones": "החשבון מחושב לפי אבני דרך. הושגו בחשבון זה: {{list}}.",
-    "settledByMilestonesNone": "החשבון מחושב לפי אבני דרך. בחשבון זה לא הושגה אבן דרך, ולכן אין מה לשלם."
+    "settledByMilestonesNone": "החשבון מחושב לפי אבני דרך. בחשבון זה לא הושגה אבן דרך, ולכן אין מה לשלם.",
+    "variationRemoveConfirm": "{{name}} אושר על ידי המזמין. למחוק בכל זאת?"
   },
   "reportLogo": {
     "title": "לוגו הדוח",

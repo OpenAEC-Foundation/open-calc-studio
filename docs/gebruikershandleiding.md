@@ -705,7 +705,7 @@ Gebruik de termijnstaat als je een termijn factureert: één pagina die laat zie
 | **Te betalen excl. BTW** | Deze termijn min inhouding en voorschot |
 | **BTW** en **Te betalen incl. BTW** | Btw in de verhouding van de begroting, en het bedrag dat betaald moet worden |
 
-Inhouding en voorschot komen uit **Begroting › Projectgegevens**, kaart **Contract**: **Inhouding per termijn (%)** en **Voorschot excl. btw (€)**. Regels die niet spelen, staan er niet. Het voorschot wordt verrekend in de pas met het werk: bij 40% gereed is 40% van het voorschot verrekend. De inhouding wordt nog niet terugbetaald: een eindafrekening die de inhouding vrijgeeft, maak je nu nog buiten Open Calc Studio.
+Inhouding en voorschot komen uit **Begroting › Projectgegevens**, kaart **Contract**: **Inhouding per termijn (%)** en **Voorschot excl. btw (€)**. Regels die niet spelen, staan er niet. Het voorschot wordt verrekend in de pas met het contractwerk: bij 40% van de aanneemsom is 40% van het voorschot verrekend. Meer- en minderwerk telt daarbij niet mee. De inhouding wordt nog niet terugbetaald: een eindafrekening die de inhouding vrijgeeft, maak je nu nog buiten Open Calc Studio.
 
 Heb je vaste termijnen per mijlpaal afgesproken en onder **Mijlpalen** gekozen voor **deze mijlpalen**, dan rekent de termijnstaat met de bereikte mijlpalen; zie [Mijlpalenregeling: afrekenen per mijlpaal](#mijlpalenregeling-afrekenen-per-mijlpaal).
 
@@ -775,8 +775,11 @@ Tijdens de bouw komt er werk bij of gaat er werk af. In **Uitvoering** leg je da
 5. Kies onder **Hoofdstuk in begroting** het hoofdstuk uit stap 1. Het bedrag volgt dan uit dat hoofdstuk.
 6. Hoort het niet bij een hoofdstuk, laat dan **geen hoofdstuk (bedrag)** staan en typ het bedrag. Minderwerk typ je als negatief bedrag.
 7. Zodra de opdrachtgever akkoord geeft, vul je de datum in bij **Akkoord opdrachtgever**.
+8. Met een hoofdstuk ligt het bedrag vanaf dat moment vast. Is er een andere prijs afgesproken, typ die dan in het bedrag. Haal je de datum weg, dan volgt het bedrag weer het hoofdstuk.
 
-Na de eerste vastgezette termijn staan in de keuzelijst eerst de hoofdstukken die nieuw zijn sinds het contract, en daaronder het **Contractwerk**. Kies je een hoofdstuk met contractwerk, dan vraagt het programma of je dat zeker weet: als meer- of minderwerk telt het bovenop de aanneemsom.
+Een opdracht met akkoord verwijder je pas na een bevestiging.
+
+Na de eerste vastgezette termijn staan in de keuzelijst eerst de hoofdstukken die nieuw zijn sinds het contract, en daaronder het **Contractwerk**. Kies je een hoofdstuk met contractwerk, dan vraagt het programma of je dat zeker weet: als meerwerk telt het bovenop de aanneemsom.
 
 ### Wat je in de termijn ziet
 
@@ -789,18 +792,20 @@ Na de eerste vastgezette termijn staan in de keuzelijst eerst de hoofdstukken di
 
 | Meer- of minderwerk | Aanneemsom na wijzigingen | Waarde van het werk |
 | --- | --- | --- |
-| Met hoofdstuk, akkoord | Telt mee | Het werk in dat hoofdstuk telt mee |
+| Met hoofdstuk, akkoord | Telt mee | Het vaste bedrag, naar de voortgang van het hoofdstuk |
 | Met hoofdstuk, nog geen akkoord | Telt niet mee | Het werk in dat hoofdstuk blijft erbuiten |
-| Geen hoofdstuk, akkoord | Telt mee | Verandert niet |
-| Geen hoofdstuk, nog geen akkoord | Telt niet mee | Verandert niet |
+| Geen hoofdstuk, akkoord | Telt mee | Het hele bedrag, in één keer |
+| Geen hoofdstuk, nog geen akkoord | Telt niet mee | Telt niet mee |
 
-Op de termijnstaat staan dan twee regels extra onder de aanneemsom: **Meer- en minderwerk, akkoord** en **Aanneemsom na wijzigingen**. Ook het voorschot rekent met de aanneemsom na wijzigingen. Zie [Termijnstaat: wat de opdrachtgever voor een termijn betaalt](#termijnstaat-wat-de-opdrachtgever-voor-een-termijn-betaalt).
+Meer- of minderwerk telt mee vanaf de termijn waarin de datum van akkoord valt: tot en met de laatste dag van de periode van die termijn. Een termijn zonder periode neemt alles mee wat akkoord is.
+
+Op de termijnstaat staan dan twee regels extra onder de aanneemsom: **Meer- en minderwerk, akkoord** en **Aanneemsom na wijzigingen**. Het voorschot wordt verrekend met de oorspronkelijke aanneemsom, in de pas met het contractwerk; meer- en minderwerk verandert daar niets aan. Zie [Termijnstaat: wat de opdrachtgever voor een termijn betaalt](#termijnstaat-wat-de-opdrachtgever-voor-een-termijn-betaalt).
 
 Met een mijlpalenregeling tellen de mijlpalen van de oorspronkelijke aanneemsom. Het werk van akkoord gegeven meer- en minderwerk met een hoofdstuk komt daar bovenop.
 
 ### De contractbegroting en afwijkingen
 
-Bij het vastzetten van de eerste termijn bewaart het programma de begroting van dat moment: alle posten met hun hoeveelheid en prijs. Onder de tabel op het tabblad **Meer- en minderwerk** staat op welke dag dat gebeurde. De aanneemsom zelf blijft komen uit de kaart **Contract**.
+Bij het vastzetten van de eerste termijn bewaart het programma de begroting van dat moment: alle posten met hun hoeveelheid en prijs. Onder de tabel op het tabblad **Meer- en minderwerk** staat op welke dag dat gebeurde. De aanneemsom zelf blijft komen uit de kaart **Contract**. Staat daar geen aanneemsom, dan rekent het programma met het totaal van de begroting zonder de hoofdstukken van meer- en minderwerk.
 
 Staat een post daarna anders in de begroting, en hoort hij bij geen meer- of minderwerk, dan zie je dat boven de termijn en onder de tabel. Klik op de regel onder de tabel om de posten te zien: een nieuwe post, een andere hoeveelheid of een andere prijs.
 

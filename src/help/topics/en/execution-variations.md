@@ -16,8 +16,11 @@ During construction, work is added or dropped. In **Execution** you record that 
 5. Under **Chapter in estimate**, choose the chapter from step 1. The amount then follows from that chapter.
 6. If it belongs to no chapter, leave **no chapter (amount)** and type the amount. Omitted work is a negative amount.
 7. Once the client agrees, fill in the date under **Agreed by client**.
+8. With a chapter, the amount is fixed from then on. If another price was agreed, type it in the amount. If you clear the date, the amount follows the chapter again.
 
-After the first locked term, the list shows the chapters that are new since the contract first, and **Contract work** below them. If you pick a chapter with contract work, the program asks whether you are sure: as a variation it counts on top of the contract sum.
+A variation that was agreed is only removed after you confirm.
+
+After the first locked term, the list shows the chapters that are new since the contract first, and **Contract work** below them. If you pick a chapter with contract work, the program asks whether you are sure: as extra work it counts on top of the contract sum.
 
 ## What you see in the term
 
@@ -30,18 +33,20 @@ After the first locked term, the list shows the chapters that are new since the 
 
 | Variation | Contract sum after variations | Value of the work |
 | --- | --- | --- |
-| With chapter, agreed | Counts | The work in that chapter counts |
+| With chapter, agreed | Counts | The fixed amount, in step with the progress of the chapter |
 | With chapter, not agreed yet | Does not count | The work in that chapter stays out |
-| No chapter, agreed | Counts | Does not change |
-| No chapter, not agreed yet | Does not count | Does not change |
+| No chapter, agreed | Counts | The whole amount, at once |
+| No chapter, not agreed yet | Does not count | Does not count |
 
-The payment certificate then has two more lines below the contract sum: **Variations, agreed** and **Contract sum after variations**. The advance payment also counts with the contract sum after variations. See [Payment certificate: what the client pays for a term](help:execution-certificate).
+A variation counts from the term the date of agreement falls in: up to and including the last day of the period of that term. A term without a period takes everything that is agreed.
+
+The payment certificate then has two more lines below the contract sum: **Variations, agreed** and **Contract sum after variations**. The advance payment is settled against the original contract sum, in step with the contract work; variations do not change it. See [Payment certificate: what the client pays for a term](help:execution-certificate).
 
 With a milestone schedule, the milestones are taken of the original contract sum. The work of agreed variations with a chapter comes on top.
 
 ## The contract estimate and deviations
 
-When you lock the first term, the program keeps the estimate of that moment: every item with its quantity and price. Below the table on the tab **Variations** it says on which day that happened. The contract sum itself keeps coming from the card **Contract**.
+When you lock the first term, the program keeps the estimate of that moment: every item with its quantity and price. Below the table on the tab **Variations** it says on which day that happened. The contract sum itself keeps coming from the card **Contract**. Without a contract sum there, the program counts with the estimate total without the chapters of variations.
 
 If an item differs from it afterwards and belongs to no variation, you see that above the term and below the table. Click the line below the table to see the items: a new item, another quantity or another price.
 
