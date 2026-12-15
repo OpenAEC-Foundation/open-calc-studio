@@ -836,7 +836,7 @@ Heeft de begroting varianten, dan toont het rapport alleen de gekozen variant. Z
 
 In de groep **Weergave**:
 
-- **A4** of **A3**, en **Staand** of **Liggend**, bepalen het papier.
+- **A4**, **A3**, **Letter** of **Tabloid**, en **Staand** of **Liggend**, bepalen het papier.
 - **Logo's** stelt het logo links en rechts in de koptekst in: het standaardlogo of je eigen logo.
 - **Eigenschappen** opent de rapport-eigenschappen.
 

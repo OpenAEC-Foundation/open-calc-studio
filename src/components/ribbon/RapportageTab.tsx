@@ -23,6 +23,8 @@ import {
   landscapeIcon,
   pageA4Icon,
   pageA3Icon,
+  pageLetterIcon,
+  pageTabloidIcon,
   logoIcon,
   settingsIcon,
 } from "./icons";
@@ -118,6 +120,19 @@ export default function RapportageTab() {
             label="A3"
             onClick={() => setPageSize('A3')}
             active={pageSize === 'A3'}
+          />
+          {/* Amerikaanse maten; Mexico drukt op Letter (#161). */}
+          <RibbonButton helpId="reports.pageLetter"
+            icon={pageLetterIcon}
+            label="Letter"
+            onClick={() => setPageSize('Letter')}
+            active={pageSize === 'Letter'}
+          />
+          <RibbonButton helpId="reports.pageTabloid"
+            icon={pageTabloidIcon}
+            label="Tabloid"
+            onClick={() => setPageSize('Tabloid')}
+            active={pageSize === 'Tabloid'}
           />
           <RibbonButton helpId="reports.portrait"
             icon={portraitIcon}

@@ -834,29 +834,29 @@ body {
 }
 
 /* Column widths (landscape A4 ~ 277mm printable = ~785pt) */
-.col-hst { width: 22px; text-align: left; }
-.col-par { width: 22px; text-align: left; }
-.col-nr { width: 22px; text-align: left; }
+.col-hst { width: 30px; text-align: left; }
+.col-par { width: 36px; text-align: left; }
+.col-nr { width: 30px; text-align: left; }
 .col-desc { width: auto; text-align: left; white-space: normal; word-wrap: break-word; }
 .col-qty { width: 42px; text-align: right; }
-.col-unit { width: 22px; text-align: center; }
+.col-unit { width: 30px; text-align: center; }
 .col-price { width: 52px; text-align: right; }
-.col-norm { width: 36px; text-align: right; }
+.col-norm { width: 44px; text-align: right; }
 .col-uren { width: 42px; text-align: right; }
-.col-tar { width: 18px; text-align: center; }
-.col-loon { width: 56px; text-align: right; }
-.col-mat { width: 56px; text-align: right; }
-.col-meel { width: 52px; text-align: right; }
-.col-stel { width: 52px; text-align: right; }
-.col-ond { width: 52px; text-align: right; }
-.col-keh { width: 52px; text-align: right; }
-.col-sub { width: 56px; text-align: right; }
-.col-tot { width: 56px; text-align: right; }
+.col-tar { width: 34px; text-align: center; }
+.col-loon { width: 58px; text-align: right; }
+.col-mat { width: 58px; text-align: right; }
+.col-meel { width: 58px; text-align: right; }
+.col-stel { width: 58px; text-align: right; }
+.col-ond { width: 58px; text-align: right; }
+.col-keh { width: 58px; text-align: right; }
+.col-sub { width: 58px; text-align: right; }
+.col-tot { width: 58px; text-align: right; }
 
 .num { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* Header row â€” amber accent stripe */
-.header-row th {
+.bouw1-grid .header-row th {
   background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%);
   border-top: 2px solid var(--oaec-accent);
   border-bottom: 1px solid var(--oaec-accent);
@@ -864,9 +864,14 @@ body {
   font-size: 6.5pt;
   padding: 3px 3px;
   text-align: left;
+  vertical-align: bottom;
   color: var(--oaec-text);
-  text-transform: uppercase;
-  letter-spacing: 0.2px;
+  /* Koppen breken af in plaats van "C…": vertalingen zijn langer dan de NL-afkortingen. */
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 .header-row th.col-qty,
 .header-row th.col-price,

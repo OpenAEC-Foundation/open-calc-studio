@@ -283,7 +283,7 @@ Het exportproces:
 | `schedule` | `Schedule` | verplicht | Projectgegevens |
 | `items` | `CostItem[]` | verplicht | Begrotingsregels |
 | `reportView` | `string` | verplicht | Rapporttype (zie sectie 6) |
-| `pageSize` | `string` | `"A4"` | Papierformaat (`A4` of `A3`) |
+| `pageSize` | `string` | `"A4"` | Papierformaat (`A4`, `A3`, `Letter` of `Tabloid`) |
 | `pageOrientation` | `string` | `"landscape"` | Orientatie (`landscape` of `portrait`) |
 | `showHoeveelheid` | `boolean` | `true` | Toon hoeveelheidkolommen |
 | `companyInfo` | `CompanyInfo` | `null` | Bedrijfsgegevens voor koptekst |

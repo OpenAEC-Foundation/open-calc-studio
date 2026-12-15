@@ -125,6 +125,8 @@ export const RIBBON_COMMANDS = {
   'reports.properties': reports(reportDisplay, r('rapportage.properties')),
   'reports.pageA4': reports(reportDisplay, literal('A4')),
   'reports.pageA3': reports(reportDisplay, literal('A3')),
+  'reports.pageLetter': reports(reportDisplay, literal('Letter')),
+  'reports.pageTabloid': reports(reportDisplay, literal('Tabloid')),
   'reports.portrait': reports(reportDisplay, r('rapportage.portrait')),
   'reports.landscape': reports(reportDisplay, r('rapportage.landscape')),
   'reports.logos': reports(reportDisplay, r('rapportage.logos')),
