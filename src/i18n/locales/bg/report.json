@@ -113,13 +113,13 @@
     "subtotal1": "Междинна сума 1",
     "subtotal2": "Междинна сума 2",
     "directCosts": "Междинна сума на преките разходи (себестойност)",
-    "contractSumExclVat": "Договорна цена без ДДС",
-    "totalExclVat": "Общо без ДДС",
-    "totalInclVat": "Общо с ДДС",
-    "vatLowPct": "ДДС намалена ставка {{pct}}%",
-    "vatPct": "ДДС {{pct}}%",
+    "contractSumExclVat": "Договорна цена без {{taxName, tax:ДДС}}",
+    "totalExclVat": "Общо без {{taxName, tax:ДДС}}",
+    "totalInclVat": "Общо с {{taxName, tax:ДДС}}",
+    "vatLowPct": "{{taxName, tax:ДДС}} намалена ставка {{pct}}%",
+    "vatPct": "{{taxName, tax:ДДС}} {{pct}}%",
     "budgetTotal": "Общо по сметката",
-    "budgetTotalExclVat": "Общо по сметката (без ДДС)"
+    "budgetTotalExclVat": "Общо по сметката (без {{taxName, tax:ДДС}})"
   },
   "summary": {
     "title": "Обобщение",
@@ -133,24 +133,24 @@
     "risk": "Риск:",
     "profit": "Печалба:",
     "insurance": "Застраховка:",
-    "vatLow": "ДДС намалена ставка:",
-    "vatHigh": "ДДС стандартна ставка:",
-    "totalExclVat": "Общо без ДДС:",
-    "totalInclVat": "Крайна цена с ДДС:"
+    "vatLow": "{{taxName, tax:ДДС}} намалена ставка:",
+    "vatHigh": "{{taxName, tax:ДДС}} стандартна ставка:",
+    "totalExclVat": "Общо без {{taxName, tax:ДДС}}:",
+    "totalInclVat": "Крайна цена с {{taxName, tax:ДДС}}:"
   },
   "staart": {
     "title": "Начисления",
     "allCosts": "Всички разходи",
     "transport": "(Пренос)",
     "rounding": "Закръгляване",
-    "totalExclVat": "Общо без ДДС",
-    "vatBase": "Данъчна основа за ДДС",
+    "totalExclVat": "Общо без {{taxName, tax:ДДС}}",
+    "vatBase": "Данъчна основа за {{taxName, tax:ДДС}}",
     "vatBaseHigh": "Данъчна основа – стандартна ставка",
     "vatBaseLow": "Данъчна основа – намалена ставка",
-    "vatHigh": "ДДС стандартна ставка",
-    "vatLow": "ДДС намалена ставка",
-    "totalVat": "Общо ДДС",
-    "totalInclVat": "Общо с ДДС"
+    "vatHigh": "{{taxName, tax:ДДС}} стандартна ставка",
+    "vatLow": "{{taxName, tax:ДДС}} намалена ставка",
+    "totalVat": "Общо {{taxName, tax:ДДС}}",
+    "totalInclVat": "Общо с {{taxName, tax:ДДС}}"
   },
   "footer": {
     "page": "Страница {{page}} / {{total}}",
@@ -177,7 +177,7 @@
     "approval": "Съгласен:",
     "images": "[{{count}} изобр.]",
     "totalOffer": "Можем да изпълним тези работи за: {{amount}}",
-    "inclVatNote": "Тази сума включва ДДС ({{rate}}).",
-    "inclVatNoteMixed": "Тази сума включва ДДС."
+    "inclVatNote": "Тази сума включва {{taxName, tax:ДДС}} ({{rate}}).",
+    "inclVatNoteMixed": "Тази сума включва {{taxName, tax:ДДС}}."
   }
 }

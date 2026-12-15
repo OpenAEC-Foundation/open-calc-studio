@@ -15,7 +15,7 @@ export const PAPER_SIZES: Record<PageSize, { width: number; height: number }> = 
 
 /** Breedte en hoogte van het vel in mm, met de stand toegepast. Onbekend formaat → A4. */
 export function paperMm(size: PageSize, orientation: PageOrientation): { width: number; height: number } {
-  const paper = PAPER_SIZES[size] ?? PAPER_SIZES.A4;
+  const paper = PAPER_SIZES[normalizePageSize(size) ?? 'A4'];
   return orientation === 'landscape' ? { width: paper.height, height: paper.width } : { ...paper };
 }
 
@@ -23,4 +23,15 @@ export function paperMm(size: PageSize, orientation: PageOrientation): { width: 
 export function cssPageSize(size: PageSize, orientation: PageOrientation): string {
   const { width, height } = paperMm(size, orientation);
   return `${width}mm ${height}mm`;
+}
+
+/** Normalise API/settings values consistently with the native PDF generators. */
+export function normalizePageSize(value: unknown): PageSize | null {
+  if (typeof value !== 'string') return null;
+  return (Object.keys(PAPER_SIZES) as PageSize[]).find(size => size.toLowerCase() === value.trim().toLowerCase()) ?? null;
+}
+
+/** Initial choice only; a saved explicit preference always wins. */
+export function defaultPageSize(country: string | null | undefined): PageSize {
+  return ['MX', 'US'].includes(country?.toUpperCase() ?? '') ? 'Letter' : 'A4';
 }

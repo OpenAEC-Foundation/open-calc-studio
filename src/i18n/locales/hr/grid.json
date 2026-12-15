@@ -129,10 +129,10 @@
   "expand": "Proširi",
   "collapse": "Sažmi",
   "vat": {
-    "lowBadge": "PDV snižen",
-    "highBadge": "PDV opći",
-    "lowBadgeTitle": "Snižena stopa PDV-a — ovaj dio (uključujući ugniježđene retke) ulazi u osnovicu po sniženoj stopi",
-    "highBadgeTitle": "Opća stopa PDV-a (izričito) — iznimka unutar dijela sa sniženom stopom"
+    "lowBadge": "{{taxName, tax:PDV}} snižen",
+    "highBadge": "{{taxName, tax:PDV}} opći",
+    "lowBadgeTitle": "Snižena stopa {{taxName, tax:PDV}}-a — ovaj dio (uključujući ugniježđene retke) ulazi u osnovicu po sniženoj stopi",
+    "highBadgeTitle": "Opća stopa {{taxName, tax:PDV}}-a (izričito) — iznimka unutar dijela sa sniženom stopom"
   },
   "row": {
     "dragHandleTitle": "Kliknite za odabir retka; povucite za premještanje (i u drugo poglavlje)"
@@ -144,9 +144,9 @@
     "removeExcelLink": "Ukloni Excel poveznicu",
     "linkQuantity": "🔗 Poveži količinu (tablica/PDF/IFC)...",
     "removeQuantityLink": "Ukloni poveznicu količine",
-    "vatInherit": "Naslijedi stopu PDV-a (zadano opća)",
-    "vatHigh": "Opća stopa PDV-a",
-    "vatLow": "Snižena stopa PDV-a"
+    "vatInherit": "Naslijedi stopu {{taxName, tax:PDV}}-a (zadano opća)",
+    "vatHigh": "Opća stopa {{taxName, tax:PDV}}-a",
+    "vatLow": "Snižena stopa {{taxName, tax:PDV}}-a"
   },
   "columnMenu": {
     "hideColumn": "Sakrij stupac „{{name}}”",
@@ -221,10 +221,10 @@
     "totalColumns": "Ukupno po stupcima:",
     "totalCostPrice": "Ukupna cijena koštanja:",
     "rounding": "Zaokruživanje",
-    "totalExclVatInclMarkups": "Ukupno bez PDV-a s dodacima:",
-    "totalInclVat": "Ukupna cijena s PDV-om:",
+    "totalExclVatInclMarkups": "Ukupno bez {{taxName, tax:PDV}}-a s dodacima:",
+    "totalInclVat": "Ukupna cijena s {{taxName, tax:PDV}}-om:",
     "noTailCosts": "Neizravni troškovi nisu postavljeni",
-    "roundingStepTitle": "Korak automatskog zaokruživanja ukupnog iznosa bez PDV-a",
+    "roundingStepTitle": "Korak automatskog zaokruživanja ukupnog iznosa bez {{taxName, tax:PDV}}-a",
     "roundingNone": "bez zaokruživanja",
     "roundTo1": "na {{amount}}",
     "roundTo10": "na {{amount}}",
@@ -234,9 +234,9 @@
     "roundingAmountTitle": "Unesite iznos zaokruživanja (fiksna završna stavka); ostavite prazno za automatsko zaokruživanje",
     "over": "na",
     "basePlaceholder": "osnovica",
-    "vatBaseComputedTitle": "Osnovica izračunata iz dijelova označenih kao \"PDV snižen\" (desni klik na redak u tablici), razmjerno i uključujući dodatke.",
-    "vatBaseManualTitle": "Osnovica (iznos bez PDV-a) na koju se primjenjuje snižena stopa; opća stopa vrijedi za ostatak. Prazno = nema dijela po sniženoj stopi. Savjet: dijelove označite desnim klikom → Snižena stopa PDV-a.",
-    "finalAmountTitle": "Unesite konačni iznos bez PDV-a (s dodacima): zaokruživanje automatski postaje razlika; ostavite prazno za automatsko zaokruživanje",
+    "vatBaseComputedTitle": "Osnovica izračunata iz dijelova označenih kao \"{{taxName, tax:PDV}} snižen\" (desni klik na redak u tablici), razmjerno i uključujući dodatke.",
+    "vatBaseManualTitle": "Osnovica (iznos bez {{taxName, tax:PDV}}-a) na koju se primjenjuje snižena stopa; opća stopa vrijedi za ostatak. Prazno = nema dijela po sniženoj stopi. Savjet: dijelove označite desnim klikom → Snižena stopa {{taxName, tax:PDV}}-a.",
+    "finalAmountTitle": "Unesite konačni iznos bez {{taxName, tax:PDV}}-a (s dodacima): zaokruživanje automatski postaje razlika; ostavite prazno za automatsko zaokruživanje",
     "noReducedRate": "{{country}} nema sniženu stopu {{name}} za graditeljstvo: na retke označene sa „Snižena stopa PDV-a” primjenjuje se {{rate}} %.",
     "roundingOff": "bez",
     "roundingCustom": "vlastito",
@@ -247,7 +247,7 @@
     "labourLine": "Dodaj redak rada",
     "moveRow": "Premještanje retka",
     "moveToChapter": "Premještanje u poglavlje",
-    "vatRate": "Stopa PDV-a",
+    "vatRate": "Stopa {{taxName, tax:PDV}}-a",
     "excelLink": "Excel poveznica",
     "quantityLink": "Poveznica količine",
     "pickCode": "Odabir šifre",
@@ -261,8 +261,8 @@
     "totalHoursProrate": "Ukupni sati razmjerno",
     "tailPercentage": "Postotak dodatka",
     "roundingAuto": "Automatsko zaokruživanje",
-    "vatBaseClear": "Brisanje osnovice PDV-a",
-    "vatBaseSet": "Postavljanje osnovice PDV-a",
+    "vatBaseClear": "Brisanje osnovice {{taxName, tax:PDV}}-a",
+    "vatBaseSet": "Postavljanje osnovice {{taxName, tax:PDV}}-a",
     "finalAmountSet": "Postavljanje konačnog iznosa",
     "roundingStep": "Korak zaokruživanja",
     "measurementLines": "Uredi retke izmjere"

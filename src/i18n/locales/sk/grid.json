@@ -129,10 +129,10 @@
   "expand": "Rozbaliť",
   "collapse": "Zbaliť",
   "vat": {
-    "lowBadge": "Znížená DPH",
-    "highBadge": "Základná DPH",
-    "lowBadgeTitle": "Znížená sadzba DPH — táto časť (vrátane vnorených riadkov) sa počíta do základu so zníženou sadzbou",
-    "highBadgeTitle": "Základná sadzba DPH (výslovne) — prepísanie vnútri časti so zníženou sadzbou"
+    "lowBadge": "Znížená {{taxName, tax:DPH}}",
+    "highBadge": "Základná {{taxName, tax:DPH}}",
+    "lowBadgeTitle": "Znížená sadzba {{taxName, tax:DPH}} — táto časť (vrátane vnorených riadkov) sa počíta do základu so zníženou sadzbou",
+    "highBadgeTitle": "Základná sadzba {{taxName, tax:DPH}} (výslovne) — prepísanie vnútri časti so zníženou sadzbou"
   },
   "row": {
     "dragHandleTitle": "Kliknutím riadok vyberiete; ťahaním ho presuniete (aj do inej kapitoly)"
@@ -144,9 +144,9 @@
     "removeExcelLink": "Odstrániť väzbu na Excel",
     "linkQuantity": "🔗 Prepojiť množstvo (tabuľka/PDF/IFC)...",
     "removeQuantityLink": "Odstrániť väzbu množstva",
-    "vatInherit": "Zdediť sadzbu DPH (predvolene základná)",
-    "vatHigh": "Základná sadzba DPH",
-    "vatLow": "Znížená sadzba DPH"
+    "vatInherit": "Zdediť sadzbu {{taxName, tax:DPH}} (predvolene základná)",
+    "vatHigh": "Základná sadzba {{taxName, tax:DPH}}",
+    "vatLow": "Znížená sadzba {{taxName, tax:DPH}}"
   },
   "columnMenu": {
     "hideColumn": "Skryť stĺpec „{{name}}“",
@@ -221,10 +221,10 @@
     "totalColumns": "Súčet stĺpcov:",
     "totalCostPrice": "Celkové vlastné náklady:",
     "rounding": "Zaokrúhlenie",
-    "totalExclVatInclMarkups": "Spolu bez DPH vrátane prirážok:",
-    "totalInclVat": "Celková cena s DPH:",
+    "totalExclVatInclMarkups": "Spolu bez {{taxName, tax:DPH}} vrátane prirážok:",
+    "totalInclVat": "Celková cena s {{taxName, tax:DPH}}:",
     "noTailCosts": "Nie sú nastavené žiadne nepriame náklady",
-    "roundingStepTitle": "Krok automatického zaokrúhlenia súčtu bez DPH",
+    "roundingStepTitle": "Krok automatického zaokrúhlenia súčtu bez {{taxName, tax:DPH}}",
     "roundingNone": "bez zaokrúhlenia",
     "roundTo1": "na {{amount}}",
     "roundTo10": "na {{amount}}",
@@ -234,9 +234,9 @@
     "roundingAmountTitle": "Zadajte sumu zaokrúhlenia (pevná uzatváracia položka); vymazaním sa bude zaokrúhľovať automaticky",
     "over": "z",
     "basePlaceholder": "základ",
-    "vatBaseComputedTitle": "Základ vypočítaný z častí označených ako „Znížená DPH“ (kliknite na riadok v tabuľke pravým tlačidlom), pomerne vrátane prirážok.",
-    "vatBaseManualTitle": "Základ (suma bez DPH), na ktorý sa použije znížená sadzba; na zvyšok sa použije základná sadzba. Prázdne = žiadna časť so zníženou sadzbou. Tip: časti označíte pravým tlačidlom → Znížená sadzba DPH.",
-    "finalAmountTitle": "Zadajte konečnú sumu bez DPH (vrátane prirážok): zaokrúhlenie sa automaticky stane rozdielom; vymazaním sa bude zaokrúhľovať automaticky",
+    "vatBaseComputedTitle": "Základ vypočítaný z častí označených ako „Znížená {{taxName, tax:DPH}}“ (kliknite na riadok v tabuľke pravým tlačidlom), pomerne vrátane prirážok.",
+    "vatBaseManualTitle": "Základ (suma bez {{taxName, tax:DPH}}), na ktorý sa použije znížená sadzba; na zvyšok sa použije základná sadzba. Prázdne = žiadna časť so zníženou sadzbou. Tip: časti označíte pravým tlačidlom → Znížená sadzba {{taxName, tax:DPH}}.",
+    "finalAmountTitle": "Zadajte konečnú sumu bez {{taxName, tax:DPH}} (vrátane prirážok): zaokrúhlenie sa automaticky stane rozdielom; vymazaním sa bude zaokrúhľovať automaticky",
     "noReducedRate": "Krajina {{country}} nemá pre stavebníctvo zníženú sadzbu {{name}}: na riadky označené „Znížená sadzba DPH“ sa uplatňuje {{rate}} %.",
     "roundingOff": "žiadne",
     "roundingCustom": "vlastné",
@@ -247,7 +247,7 @@
     "labourLine": "Pridať riadok miezd",
     "moveRow": "Presun riadku",
     "moveToChapter": "Presun do kapitoly",
-    "vatRate": "Sadzba DPH",
+    "vatRate": "Sadzba {{taxName, tax:DPH}}",
     "excelLink": "Väzba na Excel",
     "quantityLink": "Väzba množstva",
     "pickCode": "Výber kódu",
@@ -261,8 +261,8 @@
     "totalHoursProrate": "Celkové hodiny pomerne",
     "tailPercentage": "Percento prirážky",
     "roundingAuto": "Automatické zaokrúhlenie",
-    "vatBaseClear": "Vymazanie základu DPH",
-    "vatBaseSet": "Nastavenie základu DPH",
+    "vatBaseClear": "Vymazanie základu {{taxName, tax:DPH}}",
+    "vatBaseSet": "Nastavenie základu {{taxName, tax:DPH}}",
     "finalAmountSet": "Nastavenie konečnej sumy",
     "roundingStep": "Krok zaokrúhlenia",
     "measurementLines": "Upraviť riadky výmer"

@@ -453,9 +453,9 @@
     "currencyShowAll": "Pokaż wszystkie waluty",
     "currencyExchangeWarning": "Ten kosztorys zaimportowano z {{format}} w walucie {{currency}}. Przy innej walucie nie można go już wyeksportować z powrotem do tego pliku.",
     "country": "Kraj",
-    "countryHelp": "Określa bibliotekę cen, walutę i VAT tego kosztorysu. Każde z nich możesz później jeszcze zmienić osobno.",
+    "countryHelp": "Określa bibliotekę cen, walutę i {{taxName, tax:VAT}} tego kosztorysu. Każde z nich możesz później jeszcze zmienić osobno.",
     "countryNone": "Nie ustawiono",
-    "countryNoTax": "Brak znanej krajowej stawki VAT dla kraju {{country}}: wiersze VAT pozostają bez zmian. Biblioteka cen i waluta są jednak dostosowywane do kraju."
+    "countryNoTax": "Brak znanej krajowej stawki {{taxName, tax:VAT}} dla kraju {{country}}: wiersze {{taxName, tax:VAT}} pozostają bez zmian. Biblioteka cen i waluta są jednak dostosowywane do kraju."
   },
   "contract": {
     "title": "Umowa",
@@ -587,7 +587,7 @@
     "allChapters": "Wszystkie działy",
     "quantitiesHelp": "Dodaj zakresy robót i ilości. Istniejące wiersze zagnieżdżone zostaną zachowane.",
     "costsHelp": "Edytuj ceny bazowe i koszty robocizny. Wiersze z pozycjami podrzędnymi wyliczają cenę z tych pozycji.",
-    "surchargesHelp": "To te same narzuty i stawki VAT, których używa pełny edytor. Sprawdź ich podstawy obliczeń w sekcji Godziny i narzuty.",
+    "surchargesHelp": "To te same narzuty i stawki {{taxName, tax:VAT}}, których używa pełny edytor. Sprawdź ich podstawy obliczeń w sekcji Godziny i narzuty.",
     "reviewHelp": "Sprawdź ilości, ceny i założenia. Zapis używa bieżącego miejsca zapisu. Wszystkie formaty importu i eksportu pozostają dostępne w pełnym edytorze.",
     "unitPrice": "Cena za jednostkę",
     "labor": "Robocizna na jednostkę",
@@ -605,7 +605,7 @@
       "project": "Projekt",
       "quantities": "Ilości",
       "costs": "Koszty",
-      "surcharges": "Narzuty i VAT",
+      "surcharges": "Narzuty i {{taxName, tax:VAT}}",
       "review": "Sprawdzenie"
     },
     "invalidSummary": "Popraw nieprawidłowe pola ({{count}}) lub odrzuć ich szkice. Ostatnie poprawne wartości zostaną zachowane.",
@@ -837,7 +837,7 @@
       "date": "Data ceny",
       "applied": "Zastosowana cena źródłowa",
       "category": "Kategoria",
-      "vatBasis": "Podstawa VAT"
+      "vatBasis": "Podstawa {{taxName, tax:VAT}}"
     },
     "import": {
       "gaebBase": "Najpierw otwórz pasujący przedmiar GAEB X83.",
@@ -926,8 +926,8 @@
       "risk": "Ryzyko:",
       "profit": "Zysk:",
       "insurance": "Ubezpieczenie:",
-      "vatLow": "VAT obniżony:",
-      "vatHigh": "VAT podstawowy:",
+      "vatLow": "{{taxName, tax:VAT}} obniżony:",
+      "vatHigh": "{{taxName, tax:VAT}} podstawowy:",
       "rounding": "Zaokrąglenie",
       "taxHigh": "{{name}} podstawowy:",
       "taxLow": "{{name}} obniżony:",
@@ -1190,7 +1190,7 @@
       "undone": "Cała propozycja została cofnięta.",
       "direct": "Koszty bezpośrednie",
       "excludingVat": "Razem netto",
-      "vat": "VAT",
+      "vat": "{{taxName, tax:VAT}}",
       "includingVat": "Razem brutto",
       "title": "Podgląd finansowy",
       "amount": "Kwota",
@@ -1208,7 +1208,7 @@
       "rollups": "Pokazano także sumy nadrzędne i narzuty; nie sumuj różnic wierszy.",
       "assumptions": "Założenia i podstawa wyceny",
       "linkedQuantity": "Ta ilość jest powiązana ze źródłem. Zmień źródło lub usuń powiązanie, zanim nadpiszesz ilość lub jednostkę.",
-      "existingRates": "Istniejące stawki projektu, narzuty, zaokrąglenia i reguły VAT są używane ponownie.",
+      "existingRates": "Istniejące stawki projektu, narzuty, zaokrąglenia i reguły {{taxName, tax:VAT}} są używane ponownie.",
       "noMarketPrices": "Proponowane ceny jednostkowe są danymi wejściowymi; nie sprawdzano cen rynkowych.",
       "defaultUnit": "„{{name}}”: jednostka domyślnie to sztuki.",
       "noPrice": "„{{name}}”: nie podano ceny jednostkowej.",
@@ -1332,7 +1332,7 @@
       "unavailable": "Ten wiersz nie ma już uwagi z przeglądu w aktywnym wariancie.",
       "unreachable": "Wiersz ma nieprawidłową strukturę nadrzędną i nie może zostać pokazany w tabeli."
     },
-    "countryReplaceConfirm": "Ten kosztorys ma własną walutę lub własne stawki VAT. Zastąpić je wartościami dla kraju {{country}}?\n\n„Anuluj” je zachowuje; zmienia się tylko kraj.",
+    "countryReplaceConfirm": "Ten kosztorys ma własną walutę lub własne stawki {{taxName, tax:VAT}}. Zastąpić je wartościami dla kraju {{country}}?\n\n„Anuluj” je zachowuje; zmienia się tylko kraj.",
     "countryChange": "Kraj kosztorysu"
   },
   "review": {

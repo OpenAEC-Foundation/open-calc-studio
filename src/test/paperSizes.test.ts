@@ -35,7 +35,7 @@ describe('papierformaten', () => {
     for (const [name, { width, height }] of Object.entries(PAPER_SIZES)) {
       if (name === 'A4') continue; // de terugvaltak `_ => (210.0, 297.0)`
       const f = (n: number) => (Number.isInteger(n) ? `${n}.0` : `${n}`);
-      expect(rust).toContain(`"${name}" => (${f(width)}, ${f(height)})`);
+      expect(rust).toContain(`"${name.toLowerCase()}" => (${f(width)}, ${f(height)})`);
     }
     expect(rust).toContain('_ => (210.0, 297.0)');
     for (const template of ['begroting.typ', 'ibis.typ']) {

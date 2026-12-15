@@ -239,7 +239,7 @@
   },
   "offerte": {
     "type": "TYPE",
-    "particulier": "Privat",
+    "particulier": "Pri{{taxName, tax:vat}}",
     "raw": "RAW",
     "eenvoudig": "Enkel",
     "sections": "AVSNITT",

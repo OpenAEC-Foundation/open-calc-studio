@@ -113,13 +113,13 @@
     "subtotal1": "Subtotal 1",
     "subtotal2": "Subtotal 2",
     "directCosts": "Subtotal biaya langsung (harga pokok)",
-    "contractSumExclVat": "Nilai kontrak tanpa PPN",
-    "totalExclVat": "Total tanpa PPN",
-    "totalInclVat": "Total termasuk PPN",
-    "vatLowPct": "PPN rendah {{pct}}%",
-    "vatPct": "PPN {{pct}}%",
+    "contractSumExclVat": "Nilai kontrak tanpa {{taxName, tax:PPN}}",
+    "totalExclVat": "Total tanpa {{taxName, tax:PPN}}",
+    "totalInclVat": "Total termasuk {{taxName, tax:PPN}}",
+    "vatLowPct": "{{taxName, tax:PPN}} rendah {{pct}}%",
+    "vatPct": "{{taxName, tax:PPN}} {{pct}}%",
     "budgetTotal": "Total anggaran",
-    "budgetTotalExclVat": "Total anggaran (tanpa PPN)"
+    "budgetTotalExclVat": "Total anggaran (tanpa {{taxName, tax:PPN}})"
   },
   "summary": {
     "title": "Rekapitulasi",
@@ -133,24 +133,24 @@
     "risk": "Risiko:",
     "profit": "Keuntungan:",
     "insurance": "Asuransi:",
-    "vatLow": "PPN rendah:",
-    "vatHigh": "PPN normal:",
-    "totalExclVat": "Total tanpa PPN:",
-    "totalInclVat": "Harga total termasuk PPN:"
+    "vatLow": "{{taxName, tax:PPN}} rendah:",
+    "vatHigh": "{{taxName, tax:PPN}} normal:",
+    "totalExclVat": "Total tanpa {{taxName, tax:PPN}}:",
+    "totalInclVat": "Harga total termasuk {{taxName, tax:PPN}}:"
   },
   "staart": {
     "title": "Biaya tambahan",
     "allCosts": "Semua biaya",
     "transport": "(Dipindahkan)",
     "rounding": "Pembulatan",
-    "totalExclVat": "Total tanpa PPN",
-    "vatBase": "Dasar PPN",
-    "vatBaseHigh": "Dasar PPN normal",
-    "vatBaseLow": "Dasar PPN rendah",
-    "vatHigh": "PPN normal",
-    "vatLow": "PPN rendah",
-    "totalVat": "Total PPN",
-    "totalInclVat": "Total termasuk PPN"
+    "totalExclVat": "Total tanpa {{taxName, tax:PPN}}",
+    "vatBase": "Dasar {{taxName, tax:PPN}}",
+    "vatBaseHigh": "Dasar {{taxName, tax:PPN}} normal",
+    "vatBaseLow": "Dasar {{taxName, tax:PPN}} rendah",
+    "vatHigh": "{{taxName, tax:PPN}} normal",
+    "vatLow": "{{taxName, tax:PPN}} rendah",
+    "totalVat": "Total {{taxName, tax:PPN}}",
+    "totalInclVat": "Total termasuk {{taxName, tax:PPN}}"
   },
   "footer": {
     "page": "Halaman {{page}} / {{total}}",
@@ -177,7 +177,7 @@
     "approval": "Disetujui:",
     "images": "[{{count}} gbr.]",
     "totalOffer": "Kami dapat melaksanakan pekerjaan ini dengan harga: {{amount}}",
-    "inclVatNote": "Harga ini sudah termasuk PPN ({{rate}}).",
-    "inclVatNoteMixed": "Harga ini sudah termasuk PPN."
+    "inclVatNote": "Harga ini sudah termasuk {{taxName, tax:PPN}} ({{rate}}).",
+    "inclVatNoteMixed": "Harga ini sudah termasuk {{taxName, tax:PPN}}."
   }
 }

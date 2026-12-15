@@ -91,6 +91,7 @@ export function buildOfferteRequest(store: Store = useAppStore.getState()) {
       parentId: i.parentId,
       staartPercentage: i.staartPercentage,
     })),
+    pageSize: store.pageSize ?? 'A4',
     briefhoofdPath: null as string | null,
   };
 }

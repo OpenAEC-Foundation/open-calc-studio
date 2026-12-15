@@ -129,10 +129,10 @@
   "expand": "הרחבה",
   "collapse": "כיווץ",
   "vat": {
-    "lowBadge": "מע\"מ מופחת",
-    "highBadge": "מע\"מ רגיל",
-    "lowBadgeTitle": "שיעור מע\"מ מופחת — רכיב זה (כולל שורות המשנה) נכלל בבסיס המע\"מ המופחת",
-    "highBadgeTitle": "שיעור מע\"מ רגיל (מפורש) — חריגה בתוך רכיב בשיעור מופחת"
+    "lowBadge": "{{taxName, tax:מע\"מ}} מופחת",
+    "highBadge": "{{taxName, tax:מע\"מ}} רגיל",
+    "lowBadgeTitle": "שיעור {{taxName, tax:מע\"מ}} מופחת — רכיב זה (כולל שורות המשנה) נכלל בבסיס ה{{taxName, tax:מע\"מ}} המופחת",
+    "highBadgeTitle": "שיעור {{taxName, tax:מע\"מ}} רגיל (מפורש) — חריגה בתוך רכיב בשיעור מופחת"
   },
   "row": {
     "dragHandleTitle": "לחיצה לבחירת השורה; גרירה להזזתה (גם לפרק אחר)"
@@ -144,9 +144,9 @@
     "removeExcelLink": "הסרת קישור ה-Excel",
     "linkQuantity": "🔗 קישור כמות (גיליון/PDF/IFC)...",
     "removeQuantityLink": "הסרת קישור הכמות",
-    "vatInherit": "ירושת שיעור המע\"מ (ברירת מחדל: רגיל)",
-    "vatHigh": "שיעור מע\"מ רגיל",
-    "vatLow": "שיעור מע\"מ מופחת"
+    "vatInherit": "ירושת שיעור ה{{taxName, tax:מע\"מ}} (ברירת מחדל: רגיל)",
+    "vatHigh": "שיעור {{taxName, tax:מע\"מ}} רגיל",
+    "vatLow": "שיעור {{taxName, tax:מע\"מ}} מופחת"
   },
   "columnMenu": {
     "hideColumn": "הסתרת העמודה „{{name}}”",
@@ -221,10 +221,10 @@
     "totalColumns": "סך העמודות:",
     "totalCostPrice": "סך מחיר העלות:",
     "rounding": "עיגול",
-    "totalExclVatInclMarkups": "סה\"כ ללא מע\"מ כולל תוספות:",
-    "totalInclVat": "מחיר כולל כולל מע\"מ:",
+    "totalExclVatInclMarkups": "סה\"כ ללא {{taxName, tax:מע\"מ}} כולל תוספות:",
+    "totalInclVat": "מחיר כולל כולל {{taxName, tax:מע\"מ}}:",
     "noTailCosts": "לא הוגדרו עלויות עקיפות",
-    "roundingStepTitle": "צעד העיגול האוטומטי של הסה\"כ ללא מע\"מ",
+    "roundingStepTitle": "צעד העיגול האוטומטי של הסה\"כ ללא {{taxName, tax:מע\"מ}}",
     "roundingNone": "ללא עיגול",
     "roundTo1": "ל-{{amount}}",
     "roundTo10": "ל-{{amount}}",
@@ -234,9 +234,9 @@
     "roundingAmountTitle": "יש להזין סכום עיגול (רישום סוגר קבוע); ניקוי מחזיר לעיגול אוטומטי",
     "over": "על",
     "basePlaceholder": "בסיס",
-    "vatBaseComputedTitle": "הבסיס מחושב מהרכיבים המסומנים כ\"מע\"מ מופחת\" (לחיצה ימנית על שורה בטבלה), באופן יחסי וכולל תוספות.",
-    "vatBaseManualTitle": "הבסיס (סכום ללא מע\"מ) שעליו חל השיעור המופחת; השיעור הרגיל חל על היתרה. ניקוי = אין חלק בשיעור מופחת. טיפ: ניתן לסמן רכיבים בלחיצה ימנית ← שיעור מע\"מ מופחת.",
-    "finalAmountTitle": "יש להזין את הסכום הסופי ללא מע\"מ (כולל תוספות): העיגול הופך אוטומטית להפרש; ניקוי מחזיר לעיגול אוטומטי",
+    "vatBaseComputedTitle": "הבסיס מחושב מהרכיבים המסומנים כ\"{{taxName, tax:מע\"מ}} מופחת\" (לחיצה ימנית על שורה בטבלה), באופן יחסי וכולל תוספות.",
+    "vatBaseManualTitle": "הבסיס (סכום ללא {{taxName, tax:מע\"מ}}) שעליו חל השיעור המופחת; השיעור הרגיל חל על היתרה. ניקוי = אין חלק בשיעור מופחת. טיפ: ניתן לסמן רכיבים בלחיצה ימנית ← שיעור {{taxName, tax:מע\"מ}} מופחת.",
+    "finalAmountTitle": "יש להזין את הסכום הסופי ללא {{taxName, tax:מע\"מ}} (כולל תוספות): העיגול הופך אוטומטית להפרש; ניקוי מחזיר לעיגול אוטומטי",
     "noReducedRate": "ב-{{country}} אין שיעור {{name}} מופחת לבנייה: על שורות שסומנו \"שיעור מע\"מ מופחת\" חל שיעור של {{rate}}%.",
     "roundingOff": "ללא",
     "roundingCustom": "משלך",
@@ -247,7 +247,7 @@
     "labourLine": "הוספת שורת עבודה",
     "moveRow": "הזזת שורה",
     "moveToChapter": "העברה לפרק",
-    "vatRate": "שיעור מע\"מ",
+    "vatRate": "שיעור {{taxName, tax:מע\"מ}}",
     "excelLink": "קישור Excel",
     "quantityLink": "קישור כמות",
     "pickCode": "בחירת קוד",
@@ -261,8 +261,8 @@
     "totalHoursProrate": "סך השעות באופן יחסי",
     "tailPercentage": "אחוז התוספת",
     "roundingAuto": "עיגול אוטומטי",
-    "vatBaseClear": "ניקוי בסיס המע\"מ",
-    "vatBaseSet": "קביעת בסיס המע\"מ",
+    "vatBaseClear": "ניקוי בסיס ה{{taxName, tax:מע\"מ}}",
+    "vatBaseSet": "קביעת בסיס ה{{taxName, tax:מע\"מ}}",
     "finalAmountSet": "קביעת הסכום הסופי",
     "roundingStep": "צעד העיגול",
     "measurementLines": "עריכת שורות מדידה"

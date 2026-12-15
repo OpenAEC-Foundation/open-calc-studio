@@ -143,3 +143,18 @@ elementen. Een lege zoektekst selecteert het hele geopende model.
 `ifc.select {elementIds: []}` wist de selectie. Met `ifc.getSelection`
 controleer je het resultaat; `ifc.listElements {search}` leest dezelfde
 zoekresultaten. Een geladen 3D-model is vereist voor selectie.
+
+
+## Project country and report paper (2026.51.0)
+
+`project.setCountry { country, replaceOwnValues? }` uses the UI country workflow
+without opening a confirmation dialog. `country` is an ISO code or `""` to clear
+it. Custom currency/tax rates are preserved unless `replaceOwnValues: true` is
+explicitly supplied. A change is one undo step; selecting a currency does not
+convert item prices. Tax captions follow the project country.
+
+Use `setPageSize { size: "Letter" }` (or A4, A3, Tabloid) from the generated
+catalogue to set and remember report paper. PDF exports also accept `pageSize`
+as a per-request override; quotations follow it in portrait. These are live-app
+actions; the separate headless calculation API still exposes its two calculation
+tools and is not a complete reporting service.

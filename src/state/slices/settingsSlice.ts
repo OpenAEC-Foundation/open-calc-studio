@@ -1,4 +1,6 @@
 import type { StateCreator } from 'zustand';
+import { normalizePageSize, defaultPageSize } from '@/services/print/paperSizes';
+import { newEstimateCountry } from '@/services/project/newEstimateCountry';
 import { defaultSettings, saveSettings, type AppSettings } from '@/utils/settings';
 
 export interface SettingsSlice {
@@ -7,10 +9,10 @@ export interface SettingsSlice {
   updateSettings: (partial: Partial<AppSettings>) => void;
 }
 
-export const createSettingsSlice: StateCreator<SettingsSlice> = (set) => ({
+export const createSettingsSlice: StateCreator<SettingsSlice> = (set, get) => ({
   settings: { ...defaultSettings },
 
-  setSettings: (settings) => set({ settings }),
+  setSettings: (settings) => set(() => ({ settings, pageSize: normalizePageSize(settings.reportPageSize) ?? defaultPageSize((get() as unknown as { schedule?: { country?: string } }).schedule?.country ?? newEstimateCountry(settings.lastCountry)) })),
 
   updateSettings: (partial) =>
     set((state) => {

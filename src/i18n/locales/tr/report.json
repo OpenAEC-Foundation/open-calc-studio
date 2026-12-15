@@ -113,13 +113,13 @@
     "subtotal1": "Ara toplam 1",
     "subtotal2": "Ara toplam 2",
     "directCosts": "Doğrudan giderler ara toplamı (maliyet bedeli)",
-    "contractSumExclVat": "Sözleşme bedeli (KDV hariç)",
-    "totalExclVat": "Toplam (KDV hariç)",
-    "totalInclVat": "Toplam (KDV dahil)",
-    "vatLowPct": "Düşük KDV %{{pct}}",
-    "vatPct": "KDV %{{pct}}",
+    "contractSumExclVat": "Sözleşme bedeli ({{taxName, tax:KDV}} hariç)",
+    "totalExclVat": "Toplam ({{taxName, tax:KDV}} hariç)",
+    "totalInclVat": "Toplam ({{taxName, tax:KDV}} dahil)",
+    "vatLowPct": "Düşük {{taxName, tax:KDV}} %{{pct}}",
+    "vatPct": "{{taxName, tax:KDV}} %{{pct}}",
     "budgetTotal": "Keşif toplamı",
-    "budgetTotalExclVat": "Keşif toplamı (KDV hariç)"
+    "budgetTotalExclVat": "Keşif toplamı ({{taxName, tax:KDV}} hariç)"
   },
   "summary": {
     "title": "Özet",
@@ -133,24 +133,24 @@
     "risk": "Risk:",
     "profit": "Kâr:",
     "insurance": "Sigorta:",
-    "vatLow": "Düşük KDV:",
-    "vatHigh": "Yüksek KDV:",
-    "totalExclVat": "Toplam (KDV hariç):",
-    "totalInclVat": "Toplam fiyat (KDV dahil):"
+    "vatLow": "Düşük {{taxName, tax:KDV}}:",
+    "vatHigh": "Yüksek {{taxName, tax:KDV}}:",
+    "totalExclVat": "Toplam ({{taxName, tax:KDV}} hariç):",
+    "totalInclVat": "Toplam fiyat ({{taxName, tax:KDV}} dahil):"
   },
   "staart": {
     "title": "Genel giderler",
     "allCosts": "Tüm giderler",
     "transport": "(Nakli yekûn)",
     "rounding": "Yuvarlama",
-    "totalExclVat": "Toplam (KDV hariç)",
-    "vatBase": "KDV matrahı",
-    "vatBaseHigh": "Yüksek KDV matrahı",
-    "vatBaseLow": "Düşük KDV matrahı",
-    "vatHigh": "Yüksek KDV",
-    "vatLow": "Düşük KDV",
-    "totalVat": "Toplam KDV",
-    "totalInclVat": "Toplam (KDV dahil)"
+    "totalExclVat": "Toplam ({{taxName, tax:KDV}} hariç)",
+    "vatBase": "{{taxName, tax:KDV}} matrahı",
+    "vatBaseHigh": "Yüksek {{taxName, tax:KDV}} matrahı",
+    "vatBaseLow": "Düşük {{taxName, tax:KDV}} matrahı",
+    "vatHigh": "Yüksek {{taxName, tax:KDV}}",
+    "vatLow": "Düşük {{taxName, tax:KDV}}",
+    "totalVat": "Toplam {{taxName, tax:KDV}}",
+    "totalInclVat": "Toplam ({{taxName, tax:KDV}} dahil)"
   },
   "footer": {
     "page": "Sayfa {{page}} / {{total}}",
@@ -177,7 +177,7 @@
     "approval": "Onay:",
     "images": "[{{count}} görsel]",
     "totalOffer": "Bu işleri şu bedelle yapabiliriz: {{amount}}",
-    "inclVatNote": "Bu tutara KDV ({{rate}}) dahildir.",
-    "inclVatNoteMixed": "Bu tutara KDV dahildir."
+    "inclVatNote": "Bu tutara {{taxName, tax:KDV}} ({{rate}}) dahildir.",
+    "inclVatNoteMixed": "Bu tutara {{taxName, tax:KDV}} dahildir."
   }
 }

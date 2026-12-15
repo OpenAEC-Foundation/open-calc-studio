@@ -56,3 +56,13 @@ The US, Canada and India have no single national rate a construction estimate co
 3. Run `npx vitest run src/test/countryDefaults.test.ts`.
 
 Rates change: Finland, Estonia, Romania and Slovakia all changed theirs in 2024–2025. Recheck the table before each yearly release. Known points to recheck in 2027: Hungary's 5% on new homes (ends 2026-12-31 unless the extension is promulgated), the UK energy-saving materials rate (back to 5% from April 2027), and the Slovenian referendum of 2026-12-06 (food rates only).
+
+
+### Tax captions (2026.51.0)
+
+UI captions and HTML/PDF report labels use the project country's tax name.
+The original translated term is retained when no country/name is known.
+Report labels are resolved for the source document, rather than whichever
+estimate happens to be active. Text supplied by the user is not rewritten.
+Mexico has the name IVA independently of a rate preset: its existing tax
+percentages remain unchanged. The data still supplies no Mexican default rate.

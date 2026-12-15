@@ -129,10 +129,10 @@
   "expand": "Développer",
   "collapse": "Réduire",
   "vat": {
-    "lowBadge": "TVA réduite",
-    "highBadge": "TVA normale",
-    "lowBadgeTitle": "Taux de TVA réduit — cet ouvrage (lignes imbriquées incluses) entre dans la base au taux réduit",
-    "highBadgeTitle": "Taux de TVA normal (explicite) — dérogation au sein d'un ouvrage au taux réduit"
+    "lowBadge": "{{taxName, tax:TVA}} réduite",
+    "highBadge": "{{taxName, tax:TVA}} normale",
+    "lowBadgeTitle": "Taux de {{taxName, tax:TVA}} réduit — cet ouvrage (lignes imbriquées incluses) entre dans la base au taux réduit",
+    "highBadgeTitle": "Taux de {{taxName, tax:TVA}} normal (explicite) — dérogation au sein d'un ouvrage au taux réduit"
   },
   "row": {
     "dragHandleTitle": "Cliquez pour sélectionner la ligne ; glissez pour la déplacer (également vers un autre lot)"
@@ -144,9 +144,9 @@
     "removeExcelLink": "Supprimer le lien Excel",
     "linkQuantity": "🔗 Lier la quantité (feuille de calcul/PDF/IFC)…",
     "removeQuantityLink": "Supprimer le lien de quantité",
-    "vatInherit": "Hériter du taux de TVA (normal par défaut)",
-    "vatHigh": "Taux de TVA normal",
-    "vatLow": "Taux de TVA réduit"
+    "vatInherit": "Hériter du taux de {{taxName, tax:TVA}} (normal par défaut)",
+    "vatHigh": "Taux de {{taxName, tax:TVA}} normal",
+    "vatLow": "Taux de {{taxName, tax:TVA}} réduit"
   },
   "columnMenu": {
     "hideColumn": "Masquer la colonne « {{name}} »",
@@ -234,8 +234,8 @@
     "roundingAmountTitle": "Saisissez un montant d'arrondi (écriture de clôture fixe) ; laissez vide pour arrondir automatiquement",
     "over": "sur",
     "basePlaceholder": "base",
-    "vatBaseComputedTitle": "Base calculée à partir des éléments marqués « TVA réduite » (clic droit sur une ligne de la grille), au prorata et majorations incluses.",
-    "vatBaseManualTitle": "Base (montant HT) à laquelle le taux réduit s'applique ; le taux normal s'applique au reste. Vide = aucune part au taux réduit. Astuce : marquez les éléments par clic droit → Taux de TVA réduit.",
+    "vatBaseComputedTitle": "Base calculée à partir des éléments marqués « {{taxName, tax:TVA}} réduite » (clic droit sur une ligne de la grille), au prorata et majorations incluses.",
+    "vatBaseManualTitle": "Base (montant HT) à laquelle le taux réduit s'applique ; le taux normal s'applique au reste. Vide = aucune part au taux réduit. Astuce : marquez les éléments par clic droit → Taux de {{taxName, tax:TVA}} réduit.",
     "finalAmountTitle": "Saisissez le montant final HT (majorations incluses) : l'arrondi devient automatiquement la différence ; laissez vide pour arrondir automatiquement",
     "noReducedRate": "{{country}} n'a pas de taux réduit de {{name}} pour la construction : les lignes marquées « Taux de TVA réduit » sont soumises à {{rate}} %.",
     "roundingOff": "aucun",
@@ -247,7 +247,7 @@
     "labourLine": "Ajouter une ligne de main-d'œuvre",
     "moveRow": "Déplacer la ligne",
     "moveToChapter": "Déplacer vers le lot",
-    "vatRate": "Taux de TVA",
+    "vatRate": "Taux de {{taxName, tax:TVA}}",
     "excelLink": "Lien Excel",
     "quantityLink": "Lien de quantité",
     "pickCode": "Choisir un code",
@@ -261,8 +261,8 @@
     "totalHoursProrate": "Total des heures au prorata",
     "tailPercentage": "Pourcentage de majoration",
     "roundingAuto": "Arrondi automatique",
-    "vatBaseClear": "Effacer la base de TVA",
-    "vatBaseSet": "Définir la base de TVA",
+    "vatBaseClear": "Effacer la base de {{taxName, tax:TVA}}",
+    "vatBaseSet": "Définir la base de {{taxName, tax:TVA}}",
     "finalAmountSet": "Définir le montant final",
     "roundingStep": "Incrément d'arrondi",
     "measurementLines": "Modifier les lignes de métré"

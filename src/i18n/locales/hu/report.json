@@ -113,13 +113,13 @@
     "subtotal1": "Részösszeg 1",
     "subtotal2": "Részösszeg 2",
     "directCosts": "Közvetlen költségek részösszege (önköltség)",
-    "contractSumExclVat": "Vállalási ár áfa nélkül",
-    "totalExclVat": "Összesen áfa nélkül",
-    "totalInclVat": "Összesen áfával",
-    "vatLowPct": "Kedv. áfa {{pct}}%",
-    "vatPct": "Áfa {{pct}}%",
+    "contractSumExclVat": "Vállalási ár {{taxName, tax:áfa}} nélkül",
+    "totalExclVat": "Összesen {{taxName, tax:áfa}} nélkül",
+    "totalInclVat": "Összesen {{taxName, tax:áfával}}",
+    "vatLowPct": "Kedv. {{taxName, tax:áfa}} {{pct}}%",
+    "vatPct": "{{taxName, tax:Áfa}} {{pct}}%",
     "budgetTotal": "Költségvetés összesen",
-    "budgetTotalExclVat": "Költségvetés összesen (áfa nélkül)"
+    "budgetTotalExclVat": "Költségvetés összesen ({{taxName, tax:áfa}} nélkül)"
   },
   "summary": {
     "title": "Összesítő",
@@ -133,24 +133,24 @@
     "risk": "Kockázat:",
     "profit": "Nyereség:",
     "insurance": "Biztosítás:",
-    "vatLow": "Kedvezményes áfa:",
-    "vatHigh": "Normál áfa:",
-    "totalExclVat": "Összesen áfa nélkül:",
-    "totalInclVat": "Teljes ár áfával:"
+    "vatLow": "Kedvezményes {{taxName, tax:áfa}}:",
+    "vatHigh": "Normál {{taxName, tax:áfa}}:",
+    "totalExclVat": "Összesen {{taxName, tax:áfa}} nélkül:",
+    "totalInclVat": "Teljes ár {{taxName, tax:áfával}}:"
   },
   "staart": {
     "title": "Felárak",
     "allCosts": "Összes költség",
     "transport": "(Áthozat)",
     "rounding": "Kerekítés",
-    "totalExclVat": "Összesen áfa nélkül",
-    "vatBase": "Áfaalap",
-    "vatBaseHigh": "Normál áfaalap",
-    "vatBaseLow": "Kedvezményes áfaalap",
-    "vatHigh": "Normál áfa",
-    "vatLow": "Kedvezményes áfa",
-    "totalVat": "Áfa összesen",
-    "totalInclVat": "Összesen áfával"
+    "totalExclVat": "Összesen {{taxName, tax:áfa}} nélkül",
+    "vatBase": "{{taxName, tax:Áfa}}alap",
+    "vatBaseHigh": "Normál {{taxName, tax:áfa}}alap",
+    "vatBaseLow": "Kedvezményes {{taxName, tax:áfa}}alap",
+    "vatHigh": "Normál {{taxName, tax:áfa}}",
+    "vatLow": "Kedvezményes {{taxName, tax:áfa}}",
+    "totalVat": "{{taxName, tax:Áfa}} összesen",
+    "totalInclVat": "Összesen {{taxName, tax:áfával}}"
   },
   "footer": {
     "page": "{{page}}. / {{total}} oldal",

@@ -116,8 +116,8 @@
     "contractSumExclVat": "Montant du marché HT",
     "totalExclVat": "Total HT",
     "totalInclVat": "Total TTC",
-    "vatLowPct": "TVA réduite {{pct}} %",
-    "vatPct": "TVA {{pct}} %",
+    "vatLowPct": "{{taxName, tax:TVA}} réduite {{pct}} %",
+    "vatPct": "{{taxName, tax:TVA}} {{pct}} %",
     "budgetTotal": "Total du devis",
     "budgetTotalExclVat": "Total du devis (HT)"
   },
@@ -133,8 +133,8 @@
     "risk": "Aléas :",
     "profit": "Bénéfice :",
     "insurance": "Assurances :",
-    "vatLow": "TVA réduite :",
-    "vatHigh": "TVA normale :",
+    "vatLow": "{{taxName, tax:TVA}} réduite :",
+    "vatHigh": "{{taxName, tax:TVA}} normale :",
     "totalExclVat": "Total HT :",
     "totalInclVat": "Prix total TTC :"
   },
@@ -144,12 +144,12 @@
     "transport": "(Report)",
     "rounding": "Arrondi",
     "totalExclVat": "Total HT",
-    "vatBase": "Base TVA",
-    "vatBaseHigh": "Base TVA normale",
-    "vatBaseLow": "Base TVA réduite",
-    "vatHigh": "TVA normale",
-    "vatLow": "TVA réduite",
-    "totalVat": "Total TVA",
+    "vatBase": "Base {{taxName, tax:TVA}}",
+    "vatBaseHigh": "Base {{taxName, tax:TVA}} normale",
+    "vatBaseLow": "Base {{taxName, tax:TVA}} réduite",
+    "vatHigh": "{{taxName, tax:TVA}} normale",
+    "vatLow": "{{taxName, tax:TVA}} réduite",
+    "totalVat": "Total {{taxName, tax:TVA}}",
     "totalInclVat": "Total TTC"
   },
   "footer": {
@@ -177,7 +177,7 @@
     "approval": "Bon pour accord :",
     "images": "[{{count}} img.]",
     "totalOffer": "Nous pouvons réaliser ces travaux pour : {{amount}}",
-    "inclVatNote": "Ce montant s'entend TVA comprise ({{rate}}).",
-    "inclVatNoteMixed": "Ce montant s'entend TVA comprise."
+    "inclVatNote": "Ce montant s'entend {{taxName, tax:TVA}} comprise ({{rate}}).",
+    "inclVatNoteMixed": "Ce montant s'entend {{taxName, tax:TVA}} comprise."
   }
 }

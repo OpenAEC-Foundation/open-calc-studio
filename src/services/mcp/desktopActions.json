@@ -7367,6 +7367,30 @@
               "lastCountry": {
                 "type": "string"
               },
+              "reportPageSize": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "A4"
+                    ]
+                  },
+                  {
+                    "enum": [
+                      "A3"
+                    ]
+                  },
+                  {
+                    "enum": [
+                      "Letter"
+                    ]
+                  },
+                  {
+                    "enum": [
+                      "Tabloid"
+                    ]
+                  }
+                ]
+              },
               "lastWorkspaceLayoutId": {
                 "anyOf": [
                   {
@@ -7706,6 +7730,30 @@
               },
               "lastCountry": {
                 "type": "string"
+              },
+              "reportPageSize": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "A4"
+                    ]
+                  },
+                  {
+                    "enum": [
+                      "A3"
+                    ]
+                  },
+                  {
+                    "enum": [
+                      "Letter"
+                    ]
+                  },
+                  {
+                    "enum": [
+                      "Tabloid"
+                    ]
+                  }
+                ]
               },
               "lastWorkspaceLayoutId": {
                 "anyOf": [

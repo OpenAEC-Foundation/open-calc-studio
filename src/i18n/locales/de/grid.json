@@ -129,10 +129,10 @@
   "expand": "Ausklappen",
   "collapse": "Einklappen",
   "vat": {
-    "lowBadge": "MwSt. erm.",
-    "highBadge": "MwSt. voll",
-    "lowBadgeTitle": "Ermäßigter MwSt.-Satz — dieser Teil (inkl. untergeordneter Zeilen) zählt zur Bemessungsgrundlage des ermäßigten Satzes",
-    "highBadgeTitle": "Voller MwSt.-Satz (ausdrücklich) — Ausnahme innerhalb eines ermäßigt besteuerten Teils"
+    "lowBadge": "{{taxName, tax:MwSt.}} erm.",
+    "highBadge": "{{taxName, tax:MwSt.}} voll",
+    "lowBadgeTitle": "Ermäßigter {{taxName, tax:MwSt.}}-Satz — dieser Teil (inkl. untergeordneter Zeilen) zählt zur Bemessungsgrundlage des ermäßigten Satzes",
+    "highBadgeTitle": "Voller {{taxName, tax:MwSt.}}-Satz (ausdrücklich) — Ausnahme innerhalb eines ermäßigt besteuerten Teils"
   },
   "row": {
     "dragHandleTitle": "Klicken, um die Zeile auszuwählen; ziehen, um sie zu verschieben (auch in einen anderen Titel)"
@@ -144,9 +144,9 @@
     "removeExcelLink": "Excel-Verknüpfung entfernen",
     "linkQuantity": "🔗 Menge verknüpfen (Tabelle/PDF/IFC) …",
     "removeQuantityLink": "Mengenverknüpfung entfernen",
-    "vatInherit": "MwSt.-Satz erben (Standard: voll)",
-    "vatHigh": "Voller MwSt.-Satz",
-    "vatLow": "Ermäßigter MwSt.-Satz"
+    "vatInherit": "{{taxName, tax:MwSt.}}-Satz erben (Standard: voll)",
+    "vatHigh": "Voller {{taxName, tax:MwSt.}}-Satz",
+    "vatLow": "Ermäßigter {{taxName, tax:MwSt.}}-Satz"
   },
   "columnMenu": {
     "hideColumn": "Spalte „{{name}}“ ausblenden",
@@ -221,10 +221,10 @@
     "totalColumns": "Summe Spalten:",
     "totalCostPrice": "Selbstkosten gesamt:",
     "rounding": "Rundung",
-    "totalExclVatInclMarkups": "Gesamt exkl. MwSt. inkl. Zuschläge:",
-    "totalInclVat": "Gesamtpreis inkl. MwSt.:",
+    "totalExclVatInclMarkups": "Gesamt exkl. {{taxName, tax:MwSt.}} inkl. Zuschläge:",
+    "totalInclVat": "Gesamtpreis inkl. {{taxName, tax:MwSt.}}:",
     "noTailCosts": "Keine Gemeinkosten hinterlegt",
-    "roundingStepTitle": "Schrittweite für die automatische Rundung der Summe exkl. MwSt.",
+    "roundingStepTitle": "Schrittweite für die automatische Rundung der Summe exkl. {{taxName, tax:MwSt.}}",
     "roundingNone": "keine Rundung",
     "roundTo1": "auf {{amount}}",
     "roundTo10": "auf {{amount}}",
@@ -234,9 +234,9 @@
     "roundingAmountTitle": "Rundungsbetrag eingeben (fester Abschlussposten); leeren, um automatisch zu runden",
     "over": "auf",
     "basePlaceholder": "Grundlage",
-    "vatBaseComputedTitle": "Grundlage berechnet aus den als „MwSt. ermäßigt“ markierten Teilen (Rechtsklick auf eine Zeile in der Tabelle), anteilig inkl. Zuschläge.",
-    "vatBaseManualTitle": "Grundlage (Betrag exkl. MwSt.), auf die der ermäßigte Satz angewendet wird; auf den Rest gilt der volle Satz. Leer = kein ermäßigt besteuerter Anteil. Tipp: Teile per Rechtsklick → Ermäßigter MwSt.-Satz markieren.",
-    "finalAmountTitle": "Endbetrag exkl. MwSt. (inkl. Zuschläge) eingeben: die Rundung wird automatisch zur Differenz; leeren, um automatisch zu runden",
+    "vatBaseComputedTitle": "Grundlage berechnet aus den als „{{taxName, tax:MwSt.}} ermäßigt“ markierten Teilen (Rechtsklick auf eine Zeile in der Tabelle), anteilig inkl. Zuschläge.",
+    "vatBaseManualTitle": "Grundlage (Betrag exkl. {{taxName, tax:MwSt.}}), auf die der ermäßigte Satz angewendet wird; auf den Rest gilt der volle Satz. Leer = kein ermäßigt besteuerter Anteil. Tipp: Teile per Rechtsklick → Ermäßigter {{taxName, tax:MwSt.}}-Satz markieren.",
+    "finalAmountTitle": "Endbetrag exkl. {{taxName, tax:MwSt.}} (inkl. Zuschläge) eingeben: die Rundung wird automatisch zur Differenz; leeren, um automatisch zu runden",
     "noReducedRate": "{{country}} hat keinen ermäßigten {{name}}-Satz für Bauleistungen: Zeilen mit „Ermäßigter MwSt.-Satz“ werden mit {{rate}} % besteuert.",
     "roundingOff": "keine",
     "roundingCustom": "eigen",
@@ -247,7 +247,7 @@
     "labourLine": "Lohnzeile hinzufügen",
     "moveRow": "Zeile verschieben",
     "moveToChapter": "In Titel verschieben",
-    "vatRate": "MwSt.-Satz",
+    "vatRate": "{{taxName, tax:MwSt.}}-Satz",
     "excelLink": "Excel-Verknüpfung",
     "quantityLink": "Mengenverknüpfung",
     "pickCode": "Code wählen",
@@ -261,8 +261,8 @@
     "totalHoursProrate": "Gesamtstunden anteilig",
     "tailPercentage": "Zuschlagsprozentsatz",
     "roundingAuto": "Automatische Rundung",
-    "vatBaseClear": "MwSt.-Grundlage löschen",
-    "vatBaseSet": "MwSt.-Grundlage setzen",
+    "vatBaseClear": "{{taxName, tax:MwSt.}}-Grundlage löschen",
+    "vatBaseSet": "{{taxName, tax:MwSt.}}-Grundlage setzen",
     "finalAmountSet": "Endbetrag setzen",
     "roundingStep": "Rundungsschritt",
     "measurementLines": "Aufmaßzeilen bearbeiten"

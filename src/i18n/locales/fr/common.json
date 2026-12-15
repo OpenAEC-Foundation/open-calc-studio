@@ -451,9 +451,9 @@
     "currencyShowAll": "Afficher toutes les devises",
     "currencyExchangeWarning": "Ce devis a été importé depuis {{format}} en {{currency}}. Avec une autre devise, il ne peut plus être réexporté vers ce fichier.",
     "country": "Pays",
-    "countryHelp": "Définit la bibliothèque de prix, la devise et la TVA de ce devis. Vous pouvez encore modifier chacun d'eux par la suite.",
+    "countryHelp": "Définit la bibliothèque de prix, la devise et la {{taxName, tax:TVA}} de ce devis. Vous pouvez encore modifier chacun d'eux par la suite.",
     "countryNone": "Non défini",
-    "countryNoTax": "Aucun taux de TVA national connu pour {{country}} : les lignes de TVA restent inchangées. La bibliothèque de prix et la devise suivent en revanche le pays."
+    "countryNoTax": "Aucun taux de {{taxName, tax:TVA}} national connu pour {{country}} : les lignes de {{taxName, tax:TVA}} restent inchangées. La bibliothèque de prix et la devise suivent en revanche le pays."
   },
   "contract": {
     "title": "Contrat",
@@ -585,7 +585,7 @@
     "allChapters": "Tous les lots",
     "quantitiesHelp": "Ajoutez des ouvrages et des quantités. Les lignes imbriquées existantes sont conservées.",
     "costsHelp": "Modifiez les prix sous-jacents et les coûts de main-d'œuvre. Les lignes ayant des sous-éléments tirent leur prix de ceux-ci.",
-    "surchargesHelp": "Ce sont les mêmes majorations et taux de TVA que dans l'éditeur complet. Vérifiez leurs bases de calcul dans Heures et majorations.",
+    "surchargesHelp": "Ce sont les mêmes majorations et taux de {{taxName, tax:TVA}} que dans l'éditeur complet. Vérifiez leurs bases de calcul dans Heures et majorations.",
     "reviewHelp": "Vérifiez les quantités, les prix et les hypothèses. L'enregistrement utilise la destination de stockage actuelle. Tous les formats d'import et d'export existants restent disponibles dans l'éditeur complet.",
     "unitPrice": "Prix par unité",
     "labor": "Main-d'œuvre par unité",
@@ -603,7 +603,7 @@
       "project": "Projet",
       "quantities": "Quantités",
       "costs": "Coûts",
-      "surcharges": "Majorations et TVA",
+      "surcharges": "Majorations et {{taxName, tax:TVA}}",
       "review": "Vérification"
     },
     "invalidSummary": "Corrigez {{count}} champ(s) non valide(s) ou abandonnez leurs brouillons. Les dernières valeurs valides sont conservées.",
@@ -835,7 +835,7 @@
       "date": "Date du prix",
       "applied": "Prix source appliqué",
       "category": "Catégorie",
-      "vatBasis": "Base de TVA"
+      "vatBasis": "Base de {{taxName, tax:TVA}}"
     },
     "import": {
       "gaebBase": "Ouvrez d'abord le bordereau de prestations GAEB X83 correspondant.",
@@ -924,8 +924,8 @@
       "risk": "Aléas :",
       "profit": "Bénéfice :",
       "insurance": "Assurances :",
-      "vatLow": "TVA réduite :",
-      "vatHigh": "TVA normale :",
+      "vatLow": "{{taxName, tax:TVA}} réduite :",
+      "vatHigh": "{{taxName, tax:TVA}} normale :",
       "rounding": "Arrondi",
       "taxHigh": "{{name}} normale :",
       "taxLow": "{{name}} réduite :",
@@ -1136,7 +1136,7 @@
       "allowances": "Provisions",
       "home": "Maison",
       "site": "Chantier",
-      "renovation": "Rénovation",
+      "renovation": "Réno{{taxName, tax:vat}}ion",
       "demolition": "Démolition"
     },
     "versions": {
@@ -1186,7 +1186,7 @@
       "undone": "La proposition entière a été annulée.",
       "direct": "Coûts directs",
       "excludingVat": "Total HT",
-      "vat": "TVA",
+      "vat": "{{taxName, tax:TVA}}",
       "includingVat": "Total TTC",
       "title": "Aperçu financier",
       "amount": "Montant",
@@ -1204,7 +1204,7 @@
       "rollups": "Les totaux parents et les majorations sont également affichés ; n'additionnez pas les écarts des lignes.",
       "assumptions": "Hypothèses et base de prix",
       "linkedQuantity": "Cette quantité est liée à une source. Modifiez la source ou dissociez-la avant de remplacer la quantité ou l'unité.",
-      "existingRates": "Les taux, majorations, arrondis et règles de TVA existants du projet sont réutilisés.",
+      "existingRates": "Les taux, majorations, arrondis et règles de {{taxName, tax:TVA}} existants du projet sont réutilisés.",
       "noMarketPrices": "Les prix unitaires proposés sont des saisies ; aucune vérification par rapport aux prix du marché n'a été effectuée.",
       "defaultUnit": "« {{name}} » : l'unité est par défaut la pièce.",
       "noPrice": "« {{name}} » : aucun prix unitaire fourni.",
@@ -1328,7 +1328,7 @@
       "unavailable": "Cette ligne n'a plus de point à contrôler dans la variante active.",
       "unreachable": "La ligne a une structure parente non valide et ne peut pas être affichée dans la grille."
     },
-    "countryReplaceConfirm": "Ce devis a sa propre devise ou ses propres taux de TVA. Les remplacer par ceux de {{country}} ?\n\n« Annuler » les conserve ; seul le pays change.",
+    "countryReplaceConfirm": "Ce devis a sa propre devise ou ses propres taux de {{taxName, tax:TVA}}. Les remplacer par ceux de {{country}} ?\n\n« Annuler » les conserve ; seul le pays change.",
     "countryChange": "Pays du devis"
   },
   "review": {

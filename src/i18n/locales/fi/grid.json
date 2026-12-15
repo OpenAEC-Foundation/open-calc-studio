@@ -129,10 +129,10 @@
   "expand": "Laajenna",
   "collapse": "Kutista",
   "vat": {
-    "lowBadge": "Alv alennettu",
-    "highBadge": "Alv yleinen",
-    "lowBadgeTitle": "Alennettu alv-kanta — tämä osa (sisältäen alarivit) lasketaan alennetun kannan perusteeseen",
-    "highBadgeTitle": "Yleinen alv-kanta (nimenomainen) — ohitus alennetun kannan osan sisällä"
+    "lowBadge": "{{taxName, tax:Alv}} alennettu",
+    "highBadge": "{{taxName, tax:Alv}} yleinen",
+    "lowBadgeTitle": "Alennettu {{taxName, tax:alv}}-kanta — tämä osa (sisältäen alarivit) lasketaan alennetun kannan perusteeseen",
+    "highBadgeTitle": "Yleinen {{taxName, tax:alv}}-kanta (nimenomainen) — ohitus alennetun kannan osan sisällä"
   },
   "row": {
     "dragHandleTitle": "Napsauta valitaksesi rivin; vedä siirtääksesi sitä (myös toiseen lukuun)"
@@ -144,9 +144,9 @@
     "removeExcelLink": "Poista Excel-linkki",
     "linkQuantity": "🔗 Linkitä määrä (taulukko/PDF/IFC)...",
     "removeQuantityLink": "Poista määrälinkki",
-    "vatInherit": "Peri alv-kanta (oletus yleinen)",
-    "vatHigh": "Yleinen alv-kanta",
-    "vatLow": "Alennettu alv-kanta"
+    "vatInherit": "Peri {{taxName, tax:alv}}-kanta (oletus yleinen)",
+    "vatHigh": "Yleinen {{taxName, tax:alv}}-kanta",
+    "vatLow": "Alennettu {{taxName, tax:alv}}-kanta"
   },
   "columnMenu": {
     "hideColumn": "Piilota sarake ”{{name}}”",
@@ -221,10 +221,10 @@
     "totalColumns": "Sarakkeet yhteensä:",
     "totalCostPrice": "Omakustannushinta yhteensä:",
     "rounding": "Pyöristys",
-    "totalExclVatInclMarkups": "Yhteensä ilman alv:tä, sis. lisät:",
-    "totalInclVat": "Kokonaishinta sis. alv:n:",
+    "totalExclVatInclMarkups": "Yhteensä ilman {{taxName, tax:alv}}:tä, sis. lisät:",
+    "totalInclVat": "Kokonaishinta sis. {{taxName, tax:alv}}:n:",
     "noTailCosts": "Välillisiä kustannuksia ei ole määritetty",
-    "roundingStepTitle": "Alvittoman kokonaissumman automaattisen pyöristyksen tarkkuus",
+    "roundingStepTitle": "{{taxName, tax:Alv}}ittoman kokonaissumman automaattisen pyöristyksen tarkkuus",
     "roundingNone": "ei pyöristystä",
     "roundTo1": "{{amount}}:n tarkkuudella",
     "roundTo10": "{{amount}}:n tarkkuudella",
@@ -234,9 +234,9 @@
     "roundingAmountTitle": "Anna pyöristyssumma (kiinteä tasauserä); tyhjennä pyöristääksesi automaattisesti",
     "over": "perusteesta",
     "basePlaceholder": "peruste",
-    "vatBaseComputedTitle": "Peruste lasketaan osista, jotka on merkitty \"Alv alennettu\" (napsauta riviä hiiren oikealla painikkeella), suhteessa ja lisät mukaan lukien.",
-    "vatBaseManualTitle": "Peruste (alviton summa), johon alennettua kantaa sovelletaan; yleinen kanta koskee loppuosaa. Tyhjä = ei alennetun kannan osaa. Vinkki: merkitse osat hiiren oikealla painikkeella → Alennettu alv-kanta.",
-    "finalAmountTitle": "Anna lopullinen alviton summa (sis. lisät): pyöristys muodostuu automaattisesti erotuksesta; tyhjennä pyöristääksesi automaattisesti",
+    "vatBaseComputedTitle": "Peruste lasketaan osista, jotka on merkitty \"{{taxName, tax:Alv}} alennettu\" (napsauta riviä hiiren oikealla painikkeella), suhteessa ja lisät mukaan lukien.",
+    "vatBaseManualTitle": "Peruste ({{taxName, tax:alv}}iton summa), johon alennettua kantaa sovelletaan; yleinen kanta koskee loppuosaa. Tyhjä = ei alennetun kannan osaa. Vinkki: merkitse osat hiiren oikealla painikkeella → Alennettu {{taxName, tax:alv}}-kanta.",
+    "finalAmountTitle": "Anna lopullinen {{taxName, tax:alv}}iton summa (sis. lisät): pyöristys muodostuu automaattisesti erotuksesta; tyhjennä pyöristääksesi automaattisesti",
     "noReducedRate": "Maalla {{country}} ei ole rakentamiselle alennettua {{name}}-kantaa: riveillä, joiden merkintä on ”Alennettu alv-kanta”, kanta on {{rate}} %.",
     "roundingOff": "ei",
     "roundingCustom": "oma",
@@ -247,7 +247,7 @@
     "labourLine": "Lisää työrivi",
     "moveRow": "Siirrä rivi",
     "moveToChapter": "Siirrä lukuun",
-    "vatRate": "Alv-kanta",
+    "vatRate": "{{taxName, tax:Alv}}-kanta",
     "excelLink": "Excel-linkki",
     "quantityLink": "Määrälinkki",
     "pickCode": "Valitse koodi",
@@ -261,8 +261,8 @@
     "totalHoursProrate": "Kokonaistunnit suhteessa",
     "tailPercentage": "Lisäprosentti",
     "roundingAuto": "Automaattinen pyöristys",
-    "vatBaseClear": "Tyhjennä alv-peruste",
-    "vatBaseSet": "Aseta alv-peruste",
+    "vatBaseClear": "Tyhjennä {{taxName, tax:alv}}-peruste",
+    "vatBaseSet": "Aseta {{taxName, tax:alv}}-peruste",
     "finalAmountSet": "Aseta lopullinen summa",
     "roundingStep": "Pyöristystarkkuus",
     "measurementLines": "Muokkaa mittarivejä"

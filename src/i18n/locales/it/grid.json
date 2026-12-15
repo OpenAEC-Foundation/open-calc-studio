@@ -129,10 +129,10 @@
   "expand": "Espandi",
   "collapse": "Comprimi",
   "vat": {
-    "lowBadge": "IVA ridotta",
-    "highBadge": "IVA ordinaria",
-    "lowBadgeTitle": "Aliquota IVA ridotta — questo elemento (comprese le righe annidate) rientra nella base ad aliquota ridotta",
-    "highBadgeTitle": "Aliquota IVA ordinaria (esplicita) — deroga all'interno di un elemento ad aliquota ridotta"
+    "lowBadge": "{{taxName, tax:IVA}} ridotta",
+    "highBadge": "{{taxName, tax:IVA}} ordinaria",
+    "lowBadgeTitle": "Aliquota {{taxName, tax:IVA}} ridotta — questo elemento (comprese le righe annidate) rientra nella base ad aliquota ridotta",
+    "highBadgeTitle": "Aliquota {{taxName, tax:IVA}} ordinaria (esplicita) — deroga all'interno di un elemento ad aliquota ridotta"
   },
   "row": {
     "dragHandleTitle": "Fai clic per selezionare la riga; trascina per spostarla (anche in un altro capitolo)"
@@ -144,9 +144,9 @@
     "removeExcelLink": "Rimuovi il collegamento a Excel",
     "linkQuantity": "🔗 Collega la quantità (foglio di calcolo/PDF/IFC)…",
     "removeQuantityLink": "Rimuovi il collegamento della quantità",
-    "vatInherit": "Eredita l'aliquota IVA (ordinaria per impostazione predefinita)",
-    "vatHigh": "Aliquota IVA ordinaria",
-    "vatLow": "Aliquota IVA ridotta"
+    "vatInherit": "Eredita l'aliquota {{taxName, tax:IVA}} (ordinaria per impostazione predefinita)",
+    "vatHigh": "Aliquota {{taxName, tax:IVA}} ordinaria",
+    "vatLow": "Aliquota {{taxName, tax:IVA}} ridotta"
   },
   "columnMenu": {
     "hideColumn": "Nascondi la colonna «{{name}}»",
@@ -221,10 +221,10 @@
     "totalColumns": "Totale delle colonne:",
     "totalCostPrice": "Costo totale:",
     "rounding": "Arrotondamento",
-    "totalExclVatInclMarkups": "Totale IVA esclusa, maggiorazioni incluse:",
-    "totalInclVat": "Prezzo totale IVA inclusa:",
+    "totalExclVatInclMarkups": "Totale {{taxName, tax:IVA}} esclusa, maggiorazioni incluse:",
+    "totalInclVat": "Prezzo totale {{taxName, tax:IVA}} inclusa:",
     "noTailCosts": "Nessun costo indiretto configurato",
-    "roundingStepTitle": "Passo per l'arrotondamento automatico del totale IVA esclusa",
+    "roundingStepTitle": "Passo per l'arrotondamento automatico del totale {{taxName, tax:IVA}} esclusa",
     "roundingNone": "nessun arrotondamento",
     "roundTo1": "a {{amount}}",
     "roundTo10": "a {{amount}}",
@@ -234,9 +234,9 @@
     "roundingAmountTitle": "Inserisci un importo di arrotondamento (voce di chiusura fissa); lascia vuoto per arrotondare automaticamente",
     "over": "su",
     "basePlaceholder": "base",
-    "vatBaseComputedTitle": "Base calcolata dagli elementi contrassegnati come «IVA ridotta» (clic destro su una riga della griglia), in proporzione e comprese le maggiorazioni.",
-    "vatBaseManualTitle": "Base (importo IVA esclusa) a cui si applica l'aliquota ridotta; l'aliquota ordinaria si applica al resto. Vuoto = nessuna parte ad aliquota ridotta. Suggerimento: contrassegna gli elementi con clic destro → Aliquota IVA ridotta.",
-    "finalAmountTitle": "Inserisci l'importo finale IVA esclusa (maggiorazioni incluse): l'arrotondamento diventa automaticamente la differenza; lascia vuoto per arrotondare automaticamente",
+    "vatBaseComputedTitle": "Base calcolata dagli elementi contrassegnati come «{{taxName, tax:IVA}} ridotta» (clic destro su una riga della griglia), in proporzione e comprese le maggiorazioni.",
+    "vatBaseManualTitle": "Base (importo {{taxName, tax:IVA}} esclusa) a cui si applica l'aliquota ridotta; l'aliquota ordinaria si applica al resto. Vuoto = nessuna parte ad aliquota ridotta. Suggerimento: contrassegna gli elementi con clic destro → Aliquota {{taxName, tax:IVA}} ridotta.",
+    "finalAmountTitle": "Inserisci l'importo finale {{taxName, tax:IVA}} esclusa (maggiorazioni incluse): l'arrotondamento diventa automaticamente la differenza; lascia vuoto per arrotondare automaticamente",
     "noReducedRate": "{{country}} non ha un'aliquota {{name}} ridotta per l'edilizia: le righe contrassegnate con «Aliquota IVA ridotta» pagano il {{rate}}%.",
     "roundingOff": "nessuno",
     "roundingCustom": "proprio",
@@ -247,7 +247,7 @@
     "labourLine": "Aggiungi riga di manodopera",
     "moveRow": "Sposta la riga",
     "moveToChapter": "Sposta nel capitolo",
-    "vatRate": "Aliquota IVA",
+    "vatRate": "Aliquota {{taxName, tax:IVA}}",
     "excelLink": "Collegamento Excel",
     "quantityLink": "Collegamento della quantità",
     "pickCode": "Scegli un codice",
@@ -261,8 +261,8 @@
     "totalHoursProrate": "Ore totali in proporzione",
     "tailPercentage": "Percentuale di maggiorazione",
     "roundingAuto": "Arrotondamento automatico",
-    "vatBaseClear": "Cancella la base IVA",
-    "vatBaseSet": "Imposta la base IVA",
+    "vatBaseClear": "Cancella la base {{taxName, tax:IVA}}",
+    "vatBaseSet": "Imposta la base {{taxName, tax:IVA}}",
     "finalAmountSet": "Imposta l'importo finale",
     "roundingStep": "Passo di arrotondamento",
     "measurementLines": "Modifica righe di misura"

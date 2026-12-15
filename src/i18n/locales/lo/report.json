@@ -113,13 +113,13 @@
     "subtotal1": "ລວມຍ່ອຍ 1",
     "subtotal2": "ລວມຍ່ອຍ 2",
     "directCosts": "ລວມຍ່ອຍຕົ້ນທຶນໂດຍກົງ (ລາຄາຕົ້ນທຶນ)",
-    "contractSumExclVat": "ມູນຄ່າສັນຍາບໍ່ລວມອາກອນ",
-    "totalExclVat": "ຍອດລວມບໍ່ລວມອາກອນ",
-    "totalInclVat": "ຍອດລວມລວມອາກອນ",
-    "vatLowPct": "ອາກອນອັດຕາຕ່ຳ {{pct}}%",
-    "vatPct": "ອາກອນ {{pct}}%",
+    "contractSumExclVat": "ມູນຄ່າສັນຍາບໍ່ລວມ{{taxName, tax:ອາກອນ}}",
+    "totalExclVat": "ຍອດລວມບໍ່ລວມ{{taxName, tax:ອາກອນ}}",
+    "totalInclVat": "ຍອດລວມລວມ{{taxName, tax:ອາກອນ}}",
+    "vatLowPct": "{{taxName, tax:ອາກອນ}}ອັດຕາຕ່ຳ {{pct}}%",
+    "vatPct": "{{taxName, tax:ອາກອນ}} {{pct}}%",
     "budgetTotal": "ງົບປະມານລວມ",
-    "budgetTotalExclVat": "ງົບປະມານລວມ (ບໍ່ລວມອາກອນ)"
+    "budgetTotalExclVat": "ງົບປະມານລວມ (ບໍ່ລວມ{{taxName, tax:ອາກອນ}})"
   },
   "summary": {
     "title": "ສະຫຼຸບ",
@@ -133,24 +133,24 @@
     "risk": "ຄວາມສ່ຽງ:",
     "profit": "ກຳໄລ:",
     "insurance": "ປະກັນໄພ:",
-    "vatLow": "ອາກອນອັດຕາຕ່ຳ:",
-    "vatHigh": "ອາກອນອັດຕາສູງ:",
-    "totalExclVat": "ຍອດລວມບໍ່ລວມອາກອນ:",
-    "totalInclVat": "ລາຄາລວມທັງໝົດລວມອາກອນ:"
+    "vatLow": "{{taxName, tax:ອາກອນ}}ອັດຕາຕ່ຳ:",
+    "vatHigh": "{{taxName, tax:ອາກອນ}}ອັດຕາສູງ:",
+    "totalExclVat": "ຍອດລວມບໍ່ລວມ{{taxName, tax:ອາກອນ}}:",
+    "totalInclVat": "ລາຄາລວມທັງໝົດລວມ{{taxName, tax:ອາກອນ}}:"
   },
   "staart": {
     "title": "ສ່ວນເພີ່ມເຕີມ",
     "allCosts": "ຄ່າໃຊ້ຈ່າຍທັງໝົດ",
     "transport": "(ຍົກຍອດມາ)",
     "rounding": "ການປັດເສດ",
-    "totalExclVat": "ຍອດລວມບໍ່ລວມອາກອນ",
-    "vatBase": "ຖານອາກອນ",
-    "vatBaseHigh": "ຖານອາກອນອັດຕາສູງ",
-    "vatBaseLow": "ຖານອາກອນອັດຕາຕ່ຳ",
-    "vatHigh": "ອາກອນອັດຕາສູງ",
-    "vatLow": "ອາກອນອັດຕາຕ່ຳ",
-    "totalVat": "ອາກອນລວມ",
-    "totalInclVat": "ຍອດລວມລວມອາກອນ"
+    "totalExclVat": "ຍອດລວມບໍ່ລວມ{{taxName, tax:ອາກອນ}}",
+    "vatBase": "ຖານ{{taxName, tax:ອາກອນ}}",
+    "vatBaseHigh": "ຖານ{{taxName, tax:ອາກອນ}}ອັດຕາສູງ",
+    "vatBaseLow": "ຖານ{{taxName, tax:ອາກອນ}}ອັດຕາຕ່ຳ",
+    "vatHigh": "{{taxName, tax:ອາກອນ}}ອັດຕາສູງ",
+    "vatLow": "{{taxName, tax:ອາກອນ}}ອັດຕາຕ່ຳ",
+    "totalVat": "{{taxName, tax:ອາກອນ}}ລວມ",
+    "totalInclVat": "ຍອດລວມລວມ{{taxName, tax:ອາກອນ}}"
   },
   "footer": {
     "page": "ໜ້າ {{page}} / {{total}}",
@@ -177,7 +177,7 @@
     "approval": "ເຫັນດີ:",
     "images": "[{{count}} ຮູບ]",
     "totalOffer": "ພວກເຮົາສາມາດດຳເນີນວຽກນີ້ໃນມູນຄ່າ: {{amount}}",
-    "inclVatNote": "ຈຳນວນເງິນນີ້ແມ່ນລວມອາກອນມູນຄ່າເພີ່ມ ({{rate}}) ແລ້ວ.",
-    "inclVatNoteMixed": "ຈຳນວນເງິນນີ້ແມ່ນລວມອາກອນມູນຄ່າເພີ່ມແລ້ວ."
+    "inclVatNote": "ຈຳນວນເງິນນີ້ແມ່ນລວມ{{taxName, tax:ອາກອນ}}ມູນຄ່າເພີ່ມ ({{rate}}) ແລ້ວ.",
+    "inclVatNoteMixed": "ຈຳນວນເງິນນີ້ແມ່ນລວມ{{taxName, tax:ອາກອນ}}ມູນຄ່າເພີ່ມແລ້ວ."
   }
 }

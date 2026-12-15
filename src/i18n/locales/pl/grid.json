@@ -129,10 +129,10 @@
   "expand": "Rozwiń",
   "collapse": "Zwiń",
   "vat": {
-    "lowBadge": "VAT obniżony",
-    "highBadge": "VAT podstawowy",
-    "lowBadgeTitle": "Obniżona stawka VAT — ten element (wraz z zagnieżdżonymi wierszami) wchodzi do podstawy opodatkowania stawką obniżoną",
-    "highBadgeTitle": "Podstawowa stawka VAT (wskazana wprost) — nadpisanie wewnątrz elementu ze stawką obniżoną"
+    "lowBadge": "{{taxName, tax:VAT}} obniżony",
+    "highBadge": "{{taxName, tax:VAT}} podstawowy",
+    "lowBadgeTitle": "Obniżona stawka {{taxName, tax:VAT}} — ten element (wraz z zagnieżdżonymi wierszami) wchodzi do podstawy opodatkowania stawką obniżoną",
+    "highBadgeTitle": "Podstawowa stawka {{taxName, tax:VAT}} (wskazana wprost) — nadpisanie wewnątrz elementu ze stawką obniżoną"
   },
   "row": {
     "dragHandleTitle": "Kliknij, aby zaznaczyć wiersz; przeciągnij, aby go przenieść (także do innego działu)"
@@ -144,9 +144,9 @@
     "removeExcelLink": "Usuń powiązanie z Excelem",
     "linkQuantity": "🔗 Powiąż ilość (arkusz/PDF/IFC)...",
     "removeQuantityLink": "Usuń powiązanie ilości",
-    "vatInherit": "Dziedzicz stawkę VAT (domyślnie podstawowa)",
-    "vatHigh": "Podstawowa stawka VAT",
-    "vatLow": "Obniżona stawka VAT"
+    "vatInherit": "Dziedzicz stawkę {{taxName, tax:VAT}} (domyślnie podstawowa)",
+    "vatHigh": "Podstawowa stawka {{taxName, tax:VAT}}",
+    "vatLow": "Obniżona stawka {{taxName, tax:VAT}}"
   },
   "columnMenu": {
     "hideColumn": "Ukryj kolumnę „{{name}}”",
@@ -234,8 +234,8 @@
     "roundingAmountTitle": "Wprowadź kwotę zaokrąglenia (stała pozycja domykająca); wyczyść, aby zaokrąglać automatycznie",
     "over": "od",
     "basePlaceholder": "podstawa",
-    "vatBaseComputedTitle": "Podstawa obliczona z elementów oznaczonych jako „VAT obniżony” (kliknij wiersz w tabeli prawym przyciskiem), proporcjonalnie wraz z narzutami.",
-    "vatBaseManualTitle": "Podstawa (kwota netto), do której stosowana jest stawka obniżona; do pozostałej części stosuje się stawkę podstawową. Puste = brak części ze stawką obniżoną. Wskazówka: oznacz elementy prawym przyciskiem → Obniżona stawka VAT.",
+    "vatBaseComputedTitle": "Podstawa obliczona z elementów oznaczonych jako „{{taxName, tax:VAT}} obniżony” (kliknij wiersz w tabeli prawym przyciskiem), proporcjonalnie wraz z narzutami.",
+    "vatBaseManualTitle": "Podstawa (kwota netto), do której stosowana jest stawka obniżona; do pozostałej części stosuje się stawkę podstawową. Puste = brak części ze stawką obniżoną. Wskazówka: oznacz elementy prawym przyciskiem → Obniżona stawka {{taxName, tax:VAT}}.",
     "finalAmountTitle": "Wprowadź kwotę końcową netto (z narzutami): zaokrąglenie stanie się automatycznie różnicą; wyczyść, aby zaokrąglać automatycznie",
     "noReducedRate": "Kraj {{country}} nie ma obniżonej stawki {{name}} dla budownictwa: wiersze oznaczone jako „Obniżona stawka VAT” mają stawkę {{rate}}%.",
     "roundingOff": "brak",
@@ -247,7 +247,7 @@
     "labourLine": "Dodaj wiersz robocizny",
     "moveRow": "Przeniesienie wiersza",
     "moveToChapter": "Przeniesienie do działu",
-    "vatRate": "Stawka VAT",
+    "vatRate": "Stawka {{taxName, tax:VAT}}",
     "excelLink": "Powiązanie z Excelem",
     "quantityLink": "Powiązanie ilości",
     "pickCode": "Wybór kodu",
@@ -261,8 +261,8 @@
     "totalHoursProrate": "Łączne godziny proporcjonalnie",
     "tailPercentage": "Procent narzutu",
     "roundingAuto": "Zaokrąglanie automatyczne",
-    "vatBaseClear": "Wyczyszczenie podstawy VAT",
-    "vatBaseSet": "Ustawienie podstawy VAT",
+    "vatBaseClear": "Wyczyszczenie podstawy {{taxName, tax:VAT}}",
+    "vatBaseSet": "Ustawienie podstawy {{taxName, tax:VAT}}",
     "finalAmountSet": "Ustawienie kwoty końcowej",
     "roundingStep": "Krok zaokrąglenia",
     "measurementLines": "Edytuj wiersze obmiaru"

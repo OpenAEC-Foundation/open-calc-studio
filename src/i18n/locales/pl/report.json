@@ -116,8 +116,8 @@
     "contractSumExclVat": "Cena ofertowa netto",
     "totalExclVat": "Razem netto",
     "totalInclVat": "Razem brutto",
-    "vatLowPct": "VAT obniżony {{pct}}%",
-    "vatPct": "VAT {{pct}}%",
+    "vatLowPct": "{{taxName, tax:VAT}} obniżony {{pct}}%",
+    "vatPct": "{{taxName, tax:VAT}} {{pct}}%",
     "budgetTotal": "Razem kosztorys",
     "budgetTotalExclVat": "Razem kosztorys (netto)"
   },
@@ -133,8 +133,8 @@
     "risk": "Ryzyko:",
     "profit": "Zysk:",
     "insurance": "Ubezpieczenie:",
-    "vatLow": "VAT obniżony:",
-    "vatHigh": "VAT podstawowy:",
+    "vatLow": "{{taxName, tax:VAT}} obniżony:",
+    "vatHigh": "{{taxName, tax:VAT}} podstawowy:",
     "totalExclVat": "Razem netto:",
     "totalInclVat": "Cena łączna brutto:"
   },
@@ -144,12 +144,12 @@
     "transport": "(Z przeniesienia)",
     "rounding": "Zaokrąglenie",
     "totalExclVat": "Razem netto",
-    "vatBase": "Podstawa VAT",
-    "vatBaseHigh": "Podstawa VAT podstawowego",
-    "vatBaseLow": "Podstawa VAT obniżonego",
-    "vatHigh": "VAT podstawowy",
-    "vatLow": "VAT obniżony",
-    "totalVat": "VAT razem",
+    "vatBase": "Podstawa {{taxName, tax:VAT}}",
+    "vatBaseHigh": "Podstawa {{taxName, tax:VAT}} podstawowego",
+    "vatBaseLow": "Podstawa {{taxName, tax:VAT}} obniżonego",
+    "vatHigh": "{{taxName, tax:VAT}} podstawowy",
+    "vatLow": "{{taxName, tax:VAT}} obniżony",
+    "totalVat": "{{taxName, tax:VAT}} razem",
     "totalInclVat": "Razem brutto"
   },
   "footer": {
@@ -177,7 +177,7 @@
     "approval": "Akceptacja:",
     "images": "[{{count}} obr.]",
     "totalOffer": "Możemy wykonać te prace za: {{amount}}",
-    "inclVatNote": "Kwota ta zawiera VAT ({{rate}}).",
-    "inclVatNoteMixed": "Kwota ta zawiera VAT."
+    "inclVatNote": "Kwota ta zawiera {{taxName, tax:VAT}} ({{rate}}).",
+    "inclVatNoteMixed": "Kwota ta zawiera {{taxName, tax:VAT}}."
   }
 }

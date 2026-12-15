@@ -113,13 +113,13 @@
     "subtotal1": "Välisumma 1",
     "subtotal2": "Välisumma 2",
     "directCosts": "Välisumma, välittömät kustannukset (omakustannushinta)",
-    "contractSumExclVat": "Urakkasumma ilman alv:tä",
-    "totalExclVat": "Yhteensä ilman alv:tä",
-    "totalInclVat": "Yhteensä sis. alv",
-    "vatLowPct": "Alv alennettu {{pct}} %",
-    "vatPct": "Alv {{pct}} %",
+    "contractSumExclVat": "Urakkasumma ilman {{taxName, tax:alv}}:tä",
+    "totalExclVat": "Yhteensä ilman {{taxName, tax:alv}}:tä",
+    "totalInclVat": "Yhteensä sis. {{taxName, tax:alv}}",
+    "vatLowPct": "{{taxName, tax:Alv}} alennettu {{pct}} %",
+    "vatPct": "{{taxName, tax:Alv}} {{pct}} %",
     "budgetTotal": "Kustannusarvio yhteensä",
-    "budgetTotalExclVat": "Kustannusarvio yhteensä (ilman alv:tä)"
+    "budgetTotalExclVat": "Kustannusarvio yhteensä (ilman {{taxName, tax:alv}}:tä)"
   },
   "summary": {
     "title": "Yhteenveto",
@@ -133,24 +133,24 @@
     "risk": "Riski:",
     "profit": "Voitto:",
     "insurance": "Vakuutus:",
-    "vatLow": "Alv alennettu:",
-    "vatHigh": "Alv yleinen:",
-    "totalExclVat": "Yhteensä ilman alv:tä:",
-    "totalInclVat": "Kokonaishinta sis. alv:n:"
+    "vatLow": "{{taxName, tax:Alv}} alennettu:",
+    "vatHigh": "{{taxName, tax:Alv}} yleinen:",
+    "totalExclVat": "Yhteensä ilman {{taxName, tax:alv}}:tä:",
+    "totalInclVat": "Kokonaishinta sis. {{taxName, tax:alv}}:n:"
   },
   "staart": {
     "title": "Lisät",
     "allCosts": "Kaikki kustannukset",
     "transport": "(Siirto)",
     "rounding": "Pyöristys",
-    "totalExclVat": "Yhteensä ilman alv:tä",
-    "vatBase": "Alv-peruste",
-    "vatBaseHigh": "Alv-peruste yleinen",
-    "vatBaseLow": "Alv-peruste alennettu",
-    "vatHigh": "Alv yleinen",
-    "vatLow": "Alv alennettu",
-    "totalVat": "Alv yhteensä",
-    "totalInclVat": "Yhteensä sis. alv"
+    "totalExclVat": "Yhteensä ilman {{taxName, tax:alv}}:tä",
+    "vatBase": "{{taxName, tax:Alv}}-peruste",
+    "vatBaseHigh": "{{taxName, tax:Alv}}-peruste yleinen",
+    "vatBaseLow": "{{taxName, tax:Alv}}-peruste alennettu",
+    "vatHigh": "{{taxName, tax:Alv}} yleinen",
+    "vatLow": "{{taxName, tax:Alv}} alennettu",
+    "totalVat": "{{taxName, tax:Alv}} yhteensä",
+    "totalInclVat": "Yhteensä sis. {{taxName, tax:alv}}"
   },
   "footer": {
     "page": "Sivu {{page}} / {{total}}",

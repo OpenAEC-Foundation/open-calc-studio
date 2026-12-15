@@ -57,6 +57,8 @@ using public sample data. [Screenshot sources](docs/screenshots/2026.45.0/README
 5. Save a native `.ifcCalc` project. In a standalone browser, saving downloads a copy;
    a hosted session saves through its site's storage contract.
 
+Preparing [2026.51.0](docs/release-notes/v2026.51.0.md): report paper and tax labels, contextual help, measurements and hourly-wage improvements. Signed release builds are pending.
+
 ## New in 2026.48.0
 
 Import separate company/supplier price libraries from JSON, CSV/Excel or

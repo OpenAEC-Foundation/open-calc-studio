@@ -113,13 +113,13 @@
     "subtotal1": "Međuzbroj 1",
     "subtotal2": "Međuzbroj 2",
     "directCosts": "Međuzbroj izravnih troškova (cijena koštanja)",
-    "contractSumExclVat": "Ugovorena cijena bez PDV-a",
-    "totalExclVat": "Ukupno bez PDV-a",
-    "totalInclVat": "Ukupno s PDV-om",
-    "vatLowPct": "PDV snižen {{pct}} %",
-    "vatPct": "PDV {{pct}} %",
+    "contractSumExclVat": "Ugovorena cijena bez {{taxName, tax:PDV}}-a",
+    "totalExclVat": "Ukupno bez {{taxName, tax:PDV}}-a",
+    "totalInclVat": "Ukupno s {{taxName, tax:PDV}}-om",
+    "vatLowPct": "{{taxName, tax:PDV}} snižen {{pct}} %",
+    "vatPct": "{{taxName, tax:PDV}} {{pct}} %",
     "budgetTotal": "Ukupno troškovnik",
-    "budgetTotalExclVat": "Ukupno troškovnik (bez PDV-a)"
+    "budgetTotalExclVat": "Ukupno troškovnik (bez {{taxName, tax:PDV}}-a)"
   },
   "summary": {
     "title": "Rekapitulacija",
@@ -133,24 +133,24 @@
     "risk": "Rizik:",
     "profit": "Dobit:",
     "insurance": "Osiguranje:",
-    "vatLow": "PDV snižen:",
-    "vatHigh": "PDV opći:",
-    "totalExclVat": "Ukupno bez PDV-a:",
-    "totalInclVat": "Ukupna cijena s PDV-om:"
+    "vatLow": "{{taxName, tax:PDV}} snižen:",
+    "vatHigh": "{{taxName, tax:PDV}} opći:",
+    "totalExclVat": "Ukupno bez {{taxName, tax:PDV}}-a:",
+    "totalInclVat": "Ukupna cijena s {{taxName, tax:PDV}}-om:"
   },
   "staart": {
     "title": "Dodaci",
     "allCosts": "Svi troškovi",
     "transport": "(Prijenos)",
     "rounding": "Zaokruživanje",
-    "totalExclVat": "Ukupno bez PDV-a",
-    "vatBase": "Osnovica PDV-a",
-    "vatBaseHigh": "Osnovica PDV-a – opća stopa",
-    "vatBaseLow": "Osnovica PDV-a – snižena stopa",
-    "vatHigh": "PDV opći",
-    "vatLow": "PDV snižen",
-    "totalVat": "Ukupno PDV",
-    "totalInclVat": "Ukupno s PDV-om"
+    "totalExclVat": "Ukupno bez {{taxName, tax:PDV}}-a",
+    "vatBase": "Osnovica {{taxName, tax:PDV}}-a",
+    "vatBaseHigh": "Osnovica {{taxName, tax:PDV}}-a – opća stopa",
+    "vatBaseLow": "Osnovica {{taxName, tax:PDV}}-a – snižena stopa",
+    "vatHigh": "{{taxName, tax:PDV}} opći",
+    "vatLow": "{{taxName, tax:PDV}} snižen",
+    "totalVat": "Ukupno {{taxName, tax:PDV}}",
+    "totalInclVat": "Ukupno s {{taxName, tax:PDV}}-om"
   },
   "footer": {
     "page": "Stranica {{page}} / {{total}}",
@@ -177,7 +177,7 @@
     "approval": "Suglasan:",
     "images": "[{{count}} sl.]",
     "totalOffer": "Ove radove možemo izvesti za: {{amount}}",
-    "inclVatNote": "Ovaj iznos uključuje PDV ({{rate}}).",
-    "inclVatNoteMixed": "Ovaj iznos uključuje PDV."
+    "inclVatNote": "Ovaj iznos uključuje {{taxName, tax:PDV}} ({{rate}}).",
+    "inclVatNoteMixed": "Ovaj iznos uključuje {{taxName, tax:PDV}}."
   }
 }

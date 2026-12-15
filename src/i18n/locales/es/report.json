@@ -113,13 +113,13 @@
     "subtotal1": "Subtotal 1",
     "subtotal2": "Subtotal 2",
     "directCosts": "Subtotal costes directos (precio de coste)",
-    "contractSumExclVat": "Presupuesto de contrata sin IVA",
-    "totalExclVat": "Total sin IVA",
-    "totalInclVat": "Total con IVA",
-    "vatLowPct": "IVA reducido {{pct}} %",
-    "vatPct": "IVA {{pct}} %",
+    "contractSumExclVat": "Presupuesto de contrata sin {{taxName, tax:IVA}}",
+    "totalExclVat": "Total sin {{taxName, tax:IVA}}",
+    "totalInclVat": "Total con {{taxName, tax:IVA}}",
+    "vatLowPct": "{{taxName, tax:IVA}} reducido {{pct}} %",
+    "vatPct": "{{taxName, tax:IVA}} {{pct}} %",
     "budgetTotal": "Total del presupuesto",
-    "budgetTotalExclVat": "Total del presupuesto (sin IVA)"
+    "budgetTotalExclVat": "Total del presupuesto (sin {{taxName, tax:IVA}})"
   },
   "summary": {
     "title": "Resumen",
@@ -133,24 +133,24 @@
     "risk": "Riesgo:",
     "profit": "Beneficio:",
     "insurance": "Seguros:",
-    "vatLow": "IVA reducido:",
-    "vatHigh": "IVA general:",
-    "totalExclVat": "Total sin IVA:",
-    "totalInclVat": "Precio total con IVA:"
+    "vatLow": "{{taxName, tax:IVA}} reducido:",
+    "vatHigh": "{{taxName, tax:IVA}} general:",
+    "totalExclVat": "Total sin {{taxName, tax:IVA}}:",
+    "totalInclVat": "Precio total con {{taxName, tax:IVA}}:"
   },
   "staart": {
     "title": "Recargos",
     "allCosts": "Todos los costes",
     "transport": "(Suma anterior)",
     "rounding": "Redondeo",
-    "totalExclVat": "Total sin IVA",
+    "totalExclVat": "Total sin {{taxName, tax:IVA}}",
     "vatBase": "Base imponible",
-    "vatBaseHigh": "Base imponible IVA general",
-    "vatBaseLow": "Base imponible IVA reducido",
-    "vatHigh": "IVA general",
-    "vatLow": "IVA reducido",
-    "totalVat": "Total IVA",
-    "totalInclVat": "Total con IVA"
+    "vatBaseHigh": "Base imponible {{taxName, tax:IVA}} general",
+    "vatBaseLow": "Base imponible {{taxName, tax:IVA}} reducido",
+    "vatHigh": "{{taxName, tax:IVA}} general",
+    "vatLow": "{{taxName, tax:IVA}} reducido",
+    "totalVat": "Total {{taxName, tax:IVA}}",
+    "totalInclVat": "Total con {{taxName, tax:IVA}}"
   },
   "footer": {
     "page": "Página {{page}} / {{total}}",
@@ -177,7 +177,7 @@
     "approval": "Conforme:",
     "images": "[{{count}} imág.]",
     "totalOffer": "Podemos realizar estos trabajos por: {{amount}}",
-    "inclVatNote": "Este importe incluye el IVA ({{rate}}).",
-    "inclVatNoteMixed": "Este importe incluye el IVA."
+    "inclVatNote": "Este importe incluye el {{taxName, tax:IVA}} ({{rate}}).",
+    "inclVatNoteMixed": "Este importe incluye el {{taxName, tax:IVA}}."
   }
 }
