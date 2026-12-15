@@ -77,3 +77,21 @@ describe('assistent: norm zonder soort', () => {
     expect(by('Storten').resourceType).toBeNull();
   });
 });
+
+// #168: in de voorbeeldbegrotingen staat geen verborgen eigen uurloon meer.
+// Het uurloon staat bij Prijs, zodat niemand het een tweede keer invult.
+describe('voorbeeldbegrotingen (#168)', () => {
+  for (const lang of ['nl', 'en', 'pt']) {
+    it(`${lang}: geen eigen uurloon naast een tariefgroep zonder norm, en de bedragen blijven gelijk`, async () => {
+      const { loadSampleBudgetText } = await import('@/services/file/sampleBudget');
+      const doc = JSON.parse(await loadSampleBudgetText(lang));
+      const items: CostItem[] = doc.costItems ?? doc.items;
+      const regels = items.filter((i) => i.rowType === 'regel');
+      expect(regels.filter((i) => i.laborPrice && i.normQuantity == null)).toEqual([]);
+      const uurloon = regels.filter((i) => i.resourceType === 'arbeid' && i.unit === 'uur' && i.normQuantity == null);
+      expect(uurloon.map((i) => [i.quantity, i.normUnitPrice, i.tariefGroep ?? null])).toEqual([[14, 60, null], [82, 60, null]]);
+      const herrekend = recalculateItems(items);
+      for (const r of uurloon) expect(herrekend.find((i) => i.id === r.id)?.total).toBe(r.total);
+    });
+  }
+});
