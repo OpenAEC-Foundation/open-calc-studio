@@ -132,6 +132,43 @@ describe('de cel Tar. in UI-2', () => {
     expect(item(line)).toMatchObject({ laborPrice: 40, total: 400 });
   });
 
+  it('uurloon op een arbeidsregel in uren zonder norm vervangt de prijs', async () => {
+    const post = item(line).parentId!;
+    let hours = '';
+    // In act(): anders werkt de grid-hook nog met de regels van vóór deze regel (undo-snapshot).
+    await act(async () => {
+      hours = s().addRegel(post);
+      s().updateItem(hours, 'normUnitPrice', 60);
+      s().updateItem(hours, 'resourceType', 'arbeid');
+      s().updateItem(hours, 'unit', 'uur');
+      s().updateItem(hours, 'quantity', 20);
+    });
+    expect(item(hours)).toMatchObject({ normQuantity: null, total: 1200 });
+    useAppStore.setState({ undoStack: [] });
+    await act(async () => commit(item(hours), colOf('tarief'), 'A'));
+    expect(item(hours)).toMatchObject({ tariefGroep: 'A', normQuantity: 1, normUnitPrice: null, total: 20 * 64 });
+    act(() => { const restored = s().undo(); if (restored) s().setItems(restored); });
+    expect(item(hours)).toMatchObject({ normUnitPrice: 60, normQuantity: null, total: 1200 });
+  });
+
+  it('materieel in uren en arbeid in m² zonder norm houden hun prijs', async () => {
+    const post = item(line).parentId!;
+    const crane = s().addRegel(post);
+    s().updateItem(crane, 'resourceType', 'materieel');
+    s().updateItem(crane, 'unit', 'uur');
+    s().updateItem(crane, 'quantity', 8);
+    s().updateItem(crane, 'normUnitPrice', 85);
+    await act(async () => commit(item(crane), colOf('tarief'), 'A'));
+    expect(item(crane)).toMatchObject({ normUnitPrice: 85, normQuantity: null });
+    const area = s().addRegel(post);
+    s().updateItem(area, 'resourceType', 'arbeid');
+    s().updateItem(area, 'unit', 'm²');
+    s().updateItem(area, 'quantity', 40);
+    s().updateItem(area, 'normUnitPrice', 30);
+    await act(async () => commit(item(area), colOf('tarief'), 'B'));
+    expect(item(area)).toMatchObject({ normUnitPrice: 30, normQuantity: null, total: 1200 });
+  });
+
   it('prijzen schalen schaalt het eigen uurloon mee', async () => {
     await typeTarief('70');
     act(() => s().scaleAllPrices(1.1));

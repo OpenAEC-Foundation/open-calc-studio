@@ -1,4 +1,5 @@
 import { hasHourlyRate } from '@/services/calculation/regelParts';
+import { HOUR_UNITS } from '@/services/calculation/labourHours';
 import type { StateCreator } from 'zustand';
 import { assignBranch } from '@/services/grid/branchAssignment';
 import { uiText } from '@/i18n/uiText';
@@ -534,6 +535,20 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
               if (!updated.tariefGroep) updated.tariefGroep = 'A';
               updated.normQuantity = 1;
             }
+          }
+          // Uurloon kiezen op een arbeidsregel in uren zonder norm (#173): het
+          // uurloon wordt de prijs. Anders telde het niet mee (20 uur × de oude
+          // prijs) en leek groep A toch gekozen. De oude prijs vervalt, de norm
+          // wordt 1 (zichtbaar); Ctrl+Z zet het terug. Materieel in uren blijft
+          // buiten schot (#165), net als een regel in m² zonder norm.
+          if ((field === 'tariefGroep' || field === 'labourRate') && value != null && value !== ''
+            && item.rowType === 'regel' && (!updated.resourceType || updated.resourceType === 'arbeid')
+            && HOUR_UNITS.has(String(updated.unit ?? '').trim().toLowerCase()) && updated.normQuantity == null) {
+            updated.normQuantity = 1;
+            updated.normUnitPrice = null;
+            updated.materialPrice = null;
+            updated.laborPrice = null;
+            if (!updated.resourceType) updated.resourceType = 'arbeid';
           }
           return updated;
         }),

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { CostItem } from '@/types/costModel';
 import type { GridColumn } from '@/types/costModel';
 import { isContainerRowType } from '@/types/costModel';
-import { formatNumber, formatCurrency, formatDecimals } from '@/utils/formatting';
+import { formatNumber, formatCurrency } from '@/utils/formatting';
 import { isHoursColumn, valueColumnKey, isCellEditable } from './gridConstants';
 import { useAppStore } from '@/state/appStore';
 import { followsPostQuantity } from '@/services/measurement/measurementLines';
@@ -250,9 +250,9 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
         if (!isRegel) return '';
         if (item.labourRate != null) return formatNumber(item.labourRate);
         if (!item.tariefGroep) return '';
-        // Groep met zijn bedrag erachter, zodat je ziet wat C kost: "C · 82".
+        // Groep met zijn bedrag erachter, zodat je ziet wat C kost: "C · 82,00".
         const r = effectiveTarieven({ tarieven: eigenTarieven })[item.tariefGroep] ?? 0;
-        return `${item.tariefGroep} · ${Number.isInteger(r) ? formatDecimals(r, 0) : formatNumber(r)}`;
+        return `${item.tariefGroep} · ${formatNumber(r)}`;
       }
       case 'resourceType':
         return isRegel && item.resourceType ? resourceTypeLabel(item.resourceType, t) : '';

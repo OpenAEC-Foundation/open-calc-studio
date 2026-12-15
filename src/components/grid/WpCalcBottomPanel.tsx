@@ -264,7 +264,9 @@ function UrenFullScreen() {
         {entries.map(([groep, val]) => {
           const uren = val.normUren + val.directUren;
           const bedrag = val.normBedrag + val.directBedrag;
-          // Only lines with their own hourly price: show the rate they actually use, so the row multiplies out.
+          // Alleen regels met een eigen prijs per uur: het groepstarief blijft
+          // aan te passen (#173), en grijs erachter staat wat die regels echt
+          // rekenen, zodat de rij toch klopt.
           const ownPriceOnly = val.directUren !== 0 && val.normUren === 0;
           return (
             <tr
@@ -296,9 +298,9 @@ function UrenFullScreen() {
                 ) : (formatNumber(uren) || dash)}
               </td>
               <td className="hm-num">
-                {ownPriceOnly ? (
-                  formatCurrency(val.directBedrag / val.directUren) || dash
-                ) : groep !== '-' ? (
+                {/* Het groepstarief is altijd aan te passen (#173); regels met een
+                    eigen prijs per uur rekenen met die prijs (zie de titel). */}
+                {groep !== '-' ? (
                   <input
                     type="text"
                     key={`tarief-${groep}-${val.tarief}-${getNumberLocale()}`}
@@ -314,6 +316,9 @@ function UrenFullScreen() {
                     }}
                   />
                 ) : dash}
+                {ownPriceOnly && groep !== '-' && (
+                  <span className="hm-own-rate" title={t('wpcalc.hoursDirectTitle')}>({formatCurrency(val.directBedrag / val.directUren)})</span>
+                )}
               </td>
               <td className="hm-num">{formatCurrency(bedrag) || dash}</td>
             </tr>
