@@ -1,3 +1,26 @@
+# Actuele aanvulling — 2026.51.0, 15 december 2026
+
+[Releasecontrole 2026.51.0](release-verification/2026.51.0.md) bevat de getagde
+broncode, uitgevoerde UI-/regressiecontroles en de werkelijk gecontroleerde
+releasebestanden. Het historische overzicht hieronder blijft herkenbaar als
+historische acceptatiestand.
+
+- #172: landgebonden belastingnamen in vertaalde UI-/rapportlabels; de
+  brondocumentcontext wordt ook voor native PDF-rapportlabels gebruikt.
+- #176: alle vier papierformaten in de betrokken rapportlayouts, onthouden
+  papierkeuze en papierformaat voor offerte-PDF's.
+- PR #114: bestaande Snap-archieven controleren/hergebruiken zonder vervangen.
+  #109 blijft open omdat de Store de huidige credentials weigert.
+- #173: de eerste UI-stap is opgenomen via PR #175; de tweede rekenmodelstap
+  blijft open voor een teambesluit.
+- #171: de oefeningenset is niet compleet beschikbaar en wordt niet gedeeltelijk
+  als afgeronde functie gepubliceerd.
+- #178: handmatig aangepaste ruwe belastingregelteksten behouden bij het
+  toepassen van landstandaarden blijft een afzonderlijke open verbetering.
+- Externe/private acceptatiegegevens, echte omgevingstests en productbesluiten
+  worden niet vervangen door een groene build. De afzonderlijke headless API
+  biedt nog twee rekentools, geen volledige rapportage-API.
+
 # Actuele aanvulling — 2026.46.0, 11 november 2026
 
 [Releasecontrole 2026.46.0](release-verification/2026.46.0.md) beschrijft de
