@@ -40,6 +40,9 @@
     "assistant": "Chat asistent",
     "chatBubble": "Prikaži gumb za chat dolje desno",
     "chatBubbleHelp": "Kad je isključeno, asistent ostaje dostupan u radnom prostoru „Prompt & Estimate“.",
+    "estimate": "Troškovnik",
+    "sumBar": "Prikaži izračun odabranog retka ispod mreže",
+    "sumBarHelp": "Samo u prikazu UI-2. Tako možete provjeriti svaki redak.",
     "blueprint": "Blueprint",
     "highContrastDark": "Visoki kontrast tamno",
     "highContrastLight": "Visoki kontrast svijetlo"

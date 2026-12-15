@@ -1,5 +1,11 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "계산",
+    "hours": "{{n}} h",
+    "rateUnused": "시급이 반영되지 않음: 이 행에는 품셈이 없습니다",
+    "empty": "행을 선택하면 계산이 표시됩니다"
+  },
   "tariefChoice": {
     "title": "노임 등급 {{group}}",
     "now": "이 행은 품셈을 사용량으로 계산합니다: {{qty}} × {{norm}} × {{price}} = {{before}}.",

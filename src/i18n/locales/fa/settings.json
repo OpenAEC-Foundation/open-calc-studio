@@ -40,6 +40,9 @@
     "assistant": "دستیار گفتگو",
     "chatBubble": "نمایش دکمه گفتگو در پایین سمت راست",
     "chatBubbleHelp": "در صورت خاموش بودن، دستیار همچنان در فضای کاری «Prompt & Estimate» در دسترس است.",
+    "estimate": "برآورد",
+    "sumBar": "نمایش محاسبه ردیف انتخاب‌شده زیر جدول",
+    "sumBarHelp": "فقط در نمای UI-2. این‌گونه هر ردیف را بررسی می‌کنید.",
     "blueprint": "Blueprint",
     "highContrastDark": "کنتراست بالای تیره",
     "highContrastLight": "کنتراست بالای روشن"

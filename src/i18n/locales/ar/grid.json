@@ -1,5 +1,11 @@
 {
   "normHoursPer": "{{norm}} س/{{unit}}",
+  "sumBar": {
+    "label": "الحساب",
+    "hours": "{{n}} س",
+    "rateUnused": "أجر الساعة لا يُحتسب: هذا السطر بلا معدل",
+    "empty": "اختر سطرًا لرؤية حسابه"
+  },
   "tariefChoice": {
     "title": "فئة الأجر {{group}}",
     "now": "يحسب هذا السطر المعيار كاستهلاك: {{qty}} × {{norm}} × {{price}} = {{before}}.",

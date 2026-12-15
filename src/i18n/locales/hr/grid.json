@@ -1,5 +1,11 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "Izračun",
+    "hours": "{{n}} h",
+    "rateUnused": "satnica se ne računa: redak nema normu",
+    "empty": "Odaberite redak za prikaz izračuna"
+  },
   "tariefChoice": {
     "title": "Tarifna skupina {{group}}",
     "now": "Ovaj redak koristi normu kao potrošnju: {{qty}} × {{norm}} × {{price}} = {{before}}.",

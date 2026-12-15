@@ -1,5 +1,11 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "Calcolo",
+    "hours": "{{n}} h",
+    "rateUnused": "la paga oraria non conta: questa riga non ha una norma",
+    "empty": "Scegli una riga per vederne il calcolo"
+  },
   "tariefChoice": {
     "title": "Gruppo tariffario {{group}}",
     "now": "Questa riga usa la norma come consumo: {{qty}} × {{norm}} × {{price}} = {{before}}.",

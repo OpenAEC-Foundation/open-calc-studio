@@ -1,5 +1,11 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "Laskelma",
+    "hours": "{{n}} h",
+    "rateUnused": "tuntipalkka ei vaikuta: rivillä ei ole normia",
+    "empty": "Valitse rivi nähdäksesi laskelman"
+  },
   "tariefChoice": {
     "title": "Hintaryhmä {{group}}",
     "now": "Tämä rivi käyttää normia kulutuksena: {{qty}} × {{norm}} × {{price}} = {{before}}.",

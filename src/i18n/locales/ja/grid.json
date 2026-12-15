@@ -1,5 +1,11 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "計算",
+    "hours": "{{n}} h",
+    "rateUnused": "時給は計算に入りません：この行には歩掛りがありません",
+    "empty": "行を選ぶと計算が表示されます"
+  },
   "tariefChoice": {
     "title": "賃金等級 {{group}}",
     "now": "この行は歩掛を使用量として計算しています：{{qty}} × {{norm}} × {{price}} = {{before}}。",

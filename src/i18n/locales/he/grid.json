@@ -1,5 +1,11 @@
 {
   "normHoursPer": "{{norm}} ש׳/{{unit}}",
+  "sumBar": {
+    "label": "חישוב",
+    "hours": "{{n}} ש׳",
+    "rateUnused": "השכר השעתי לא נספר: לשורה אין נורמה",
+    "empty": "בחר שורה כדי לראות את החישוב"
+  },
   "tariefChoice": {
     "title": "קבוצת תעריף {{group}}",
     "now": "שורה זו מחשבת את התקן כצריכה: {{qty}} × {{norm}} × {{price}} = {{before}}.",

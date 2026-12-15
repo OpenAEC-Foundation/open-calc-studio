@@ -40,6 +40,9 @@
     "assistant": "Chat-Assistent",
     "chatBubble": "Chat-Schaltfläche unten rechts anzeigen",
     "chatBubbleHelp": "Ausgeschaltet bleibt der Assistent über den Arbeitsbereich Prompt & Kalkulation erreichbar.",
+    "estimate": "Kalkulation",
+    "sumBar": "Rechnung der gewählten Zeile unter dem Raster anzeigen",
+    "sumBarHelp": "Nur in der Ansicht UI-2. So können Sie jede Zeile nachrechnen.",
     "blueprint": "Blueprint",
     "highContrastDark": "Hoher Kontrast dunkel",
     "highContrastLight": "Hoher Kontrast hell"

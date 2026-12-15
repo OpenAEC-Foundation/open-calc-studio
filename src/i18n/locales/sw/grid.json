@@ -1,5 +1,11 @@
 {
   "normHoursPer": "{{norm}} saa/{{unit}}",
+  "sumBar": {
+    "label": "Hesabu",
+    "hours": "{{n}} saa",
+    "rateUnused": "mshahara wa saa hauhesabiwi: mstari huu hauna kipimo",
+    "empty": "Chagua mstari kuona hesabu yake"
+  },
   "tariefChoice": {
     "title": "Kundi la viwango {{group}}",
     "now": "Mstari huu unatumia kiwango kama matumizi: {{qty}} × {{norm}} × {{price}} = {{before}}.",

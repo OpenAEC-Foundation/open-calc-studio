@@ -1,5 +1,11 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "Cálculo",
+    "hours": "{{n}} h",
+    "rateUnused": "el salario por hora no cuenta: esta línea no tiene rendimiento",
+    "empty": "Elige una línea para ver su cálculo"
+  },
   "tariefChoice": {
     "title": "Grupo de tarifa {{group}}",
     "now": "Esta línea usa el rendimiento como consumo: {{qty}} × {{norm}} × {{price}} = {{before}}.",

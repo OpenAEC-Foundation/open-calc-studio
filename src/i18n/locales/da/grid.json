@@ -1,5 +1,11 @@
 {
   "normHoursPer": "{{norm}} t/{{unit}}",
+  "sumBar": {
+    "label": "Beregning",
+    "hours": "{{n}} t",
+    "rateUnused": "timeløn tæller ikke: linjen har ingen norm",
+    "empty": "Vælg en linje for at se beregningen"
+  },
   "tariefChoice": {
     "title": "Satsgruppe {{group}}",
     "now": "Denne linje bruger normen som forbrug: {{qty}} × {{norm}} × {{price}} = {{before}}.",

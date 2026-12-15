@@ -1,5 +1,11 @@
 {
   "normHoursPer": "{{norm}} ч/{{unit}}",
+  "sumBar": {
+    "label": "Обрачун",
+    "hours": "{{n}} ч",
+    "rateUnused": "сатница се не рачуна: ред нема норму",
+    "empty": "Изаберите ред да видите обрачун"
+  },
   "tariefChoice": {
     "title": "Тарифна група {{group}}",
     "now": "Овај ред користи норму као потрошњу: {{qty}} × {{norm}} × {{price}} = {{before}}.",

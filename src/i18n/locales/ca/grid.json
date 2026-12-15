@@ -1,5 +1,11 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "Càlcul",
+    "hours": "{{n}} h",
+    "rateUnused": "el sou per hora no compta: aquesta línia no té rendiment",
+    "empty": "Tria una línia per veure el càlcul"
+  },
   "tariefChoice": {
     "title": "Grup de tarifa {{group}}",
     "now": "Aquesta línia fa servir el rendiment com a consum: {{qty}} × {{norm}} × {{price}} = {{before}}.",

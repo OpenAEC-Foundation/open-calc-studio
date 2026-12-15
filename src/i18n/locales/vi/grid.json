@@ -1,5 +1,11 @@
 {
   "normHoursPer": "{{norm}} giờ/{{unit}}",
+  "sumBar": {
+    "label": "Phép tính",
+    "hours": "{{n}} giờ",
+    "rateUnused": "lương giờ không được tính: dòng này không có định mức",
+    "empty": "Chọn một dòng để xem phép tính"
+  },
   "tariefChoice": {
     "title": "Nhóm đơn giá {{group}}",
     "now": "Dòng này dùng định mức làm mức tiêu hao: {{qty}} × {{norm}} × {{price}} = {{before}}.",

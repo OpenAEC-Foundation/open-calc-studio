@@ -1,5 +1,11 @@
 {
   "normHoursPer": "{{norm}} Std./{{unit}}",
+  "sumBar": {
+    "label": "Rechnung",
+    "hours": "{{n}} Std.",
+    "rateUnused": "Stundenlohn zählt nicht: diese Zeile hat keine Norm",
+    "empty": "Zeile wählen, um die Rechnung zu sehen"
+  },
   "tariefChoice": {
     "title": "Lohngruppe {{group}}",
     "now": "Diese Zeile rechnet mit der Norm als Verbrauch: {{qty}} × {{norm}} × {{price}} = {{before}}.",

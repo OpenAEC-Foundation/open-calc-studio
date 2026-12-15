@@ -40,6 +40,9 @@
     "assistant": "Assistente de chat",
     "chatBubble": "Mostrar o botão de chat no canto inferior direito",
     "chatBubbleHelp": "Desativado, o assistente continua disponível na área de trabalho «Prompt & Estimate».",
+    "estimate": "Orçamento",
+    "sumBar": "Mostrar o cálculo da linha escolhida sob a grelha",
+    "sumBarHelp": "Apenas na vista UI-2. Assim pode verificar cada linha.",
     "blueprint": "Blueprint",
     "highContrastDark": "Contraste elevado escuro",
     "highContrastLight": "Contraste elevado claro"

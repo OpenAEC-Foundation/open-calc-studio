@@ -1,5 +1,11 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "Sum",
+    "hours": "{{n}} h",
+    "rateUnused": "hourly wage not used: this line has no norm",
+    "empty": "Select a line to see its sum"
+  },
   "tariefChoice": {
     "title": "Rate group {{group}}",
     "now": "This line uses the norm as consumption: {{qty}} × {{norm}} × {{price}} = {{before}}.",

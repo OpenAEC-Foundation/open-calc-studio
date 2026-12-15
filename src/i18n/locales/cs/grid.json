@@ -1,5 +1,11 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "Výpočet",
+    "hours": "{{n}} h",
+    "rateUnused": "hodinová mzda se nepočítá: řádek nemá normu",
+    "empty": "Vyberte řádek pro zobrazení výpočtu"
+  },
   "tariefChoice": {
     "title": "Tarifní skupina {{group}}",
     "now": "Tento řádek počítá s normou jako se spotřebou: {{qty}} × {{norm}} × {{price}} = {{before}}.",

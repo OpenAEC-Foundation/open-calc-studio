@@ -40,6 +40,9 @@
     "assistant": "Asisten obrolan",
     "chatBubble": "Tampilkan tombol obrolan di kanan bawah",
     "chatBubbleHelp": "Jika dimatikan, asisten tetap tersedia di ruang kerja “Prompt & Estimate”.",
+    "estimate": "Estimasi",
+    "sumBar": "Tampilkan perhitungan baris terpilih di bawah grid",
+    "sumBarHelp": "Hanya di tampilan UI-2. Dengan begitu setiap baris bisa dicek.",
     "blueprint": "Blueprint",
     "highContrastDark": "Kontras tinggi gelap",
     "highContrastLight": "Kontras tinggi terang"

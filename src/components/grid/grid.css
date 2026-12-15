@@ -1193,3 +1193,41 @@ th.split-col-unit { text-align: center; }
 
 .grid-totals { position: sticky; bottom: 0; z-index: 15; background: var(--theme-content-bg); }
 .grid-totals > .grid-total-row { position: static; }
+
+/* UI-2 (#173 stap 1): de som van de gekozen regel onder het grid. Rustig:
+   één regel tekst, een dunne lijn erboven, geen kleur. Label en naam in
+   grijs, de som in gewone tekst, alleen de uitkomst vet. */
+.grid-sum-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border-top: 1px solid var(--theme-border);
+  background: var(--theme-grid-header-bg);
+  color: var(--theme-text);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.grid-sum-label {
+  flex: none;
+  color: var(--theme-text-secondary);
+  padding-right: 10px;
+  margin-right: 10px;
+  border-right: 1px solid var(--theme-border);
+}
+.grid-sum-name {
+  flex: 0 1 auto;
+  max-width: 280px;
+  margin-right: 14px;
+  color: var(--theme-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.grid-sum-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.grid-sum-text > span + span { margin-left: 5px; }
+.grid-sum-text .is-result { font-weight: 700; }
+.grid-sum-text .is-note { color: var(--theme-text-secondary); }
+.grid-sum-empty { color: var(--theme-text-secondary); }

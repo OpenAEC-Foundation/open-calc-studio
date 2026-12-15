@@ -83,11 +83,13 @@ export default function SettingsDialog({ open, onClose, theme, onThemeChange }: 
   const savedLocale = useAppStore((s) => s.settings.locale);
   const savedReportLocale = useAppStore((s) => s.settings.reportLocale);
   const savedChatBubble = useAppStore((s) => s.settings.showChatBubble === true);
+  const savedSumBar = useAppStore((s) => s.settings.showSumBar !== false);
   const savedNumberFormat = useAppStore((s) => s.settings.numberFormat ?? 'auto');
   const [activeTab, setActiveTab] = useState("general");
   const [draftReportLang, setDraftReportLang] = useState(() => normalizeReportLang(savedReportLocale));
   const [draftTheme, setDraftTheme] = useState(themeChoice(theme));
   const [draftChatBubble, setDraftChatBubble] = useState(savedChatBubble);
+  const [draftSumBar, setDraftSumBar] = useState(savedSumBar);
   const [draftNumberFormat, setDraftNumberFormat] = useState<NumberFormatPreference>(savedNumberFormat);
   const [draftLang, setDraftLang] = useState(() => draftLanguage(savedLocale));
   const originalTheme = useRef(theme);
@@ -99,9 +101,10 @@ export default function SettingsDialog({ open, onClose, theme, onThemeChange }: 
       setDraftLang(draftLanguage(savedLocale));
       setDraftReportLang(normalizeReportLang(savedReportLocale));
       setDraftChatBubble(savedChatBubble);
+      setDraftSumBar(savedSumBar);
       setDraftNumberFormat(savedNumberFormat);
     }
-  }, [open, theme, savedLocale, savedReportLocale, savedChatBubble, savedNumberFormat]);
+  }, [open, theme, savedLocale, savedReportLocale, savedChatBubble, savedSumBar, savedNumberFormat]);
 
   const handleCancel = () => {
     setDraftTheme(originalTheme.current);
@@ -112,7 +115,7 @@ export default function SettingsDialog({ open, onClose, theme, onThemeChange }: 
     onThemeChange(draftTheme);
     applyTheme(draftTheme);
     changeLanguage(draftLang);
-    updateSettings({ locale: draftLang, reportLocale: draftReportLang, numberFormat: draftNumberFormat, showChatBubble: draftChatBubble });
+    updateSettings({ locale: draftLang, reportLocale: draftReportLang, numberFormat: draftNumberFormat, showChatBubble: draftChatBubble, showSumBar: draftSumBar });
     onClose();
   };
 
@@ -197,6 +200,14 @@ export default function SettingsDialog({ open, onClose, theme, onThemeChange }: 
                   <option key={opt.value} value={opt.value}>{t(opt.labelKey)}</option>
                 ))}
               </select>
+              <h3>{t("appearance.estimate")}</h3>
+              <label className="settings-row settings-check">
+                <input type="checkbox" name="showSumBar" checked={draftSumBar} onChange={(e) => setDraftSumBar(e.target.checked)} />
+                <span className="settings-label">{t("appearance.sumBar")}</span>
+              </label>
+              <p style={{ fontSize: 11, marginTop: 4, color: "var(--theme-dialog-content-secondary)" }}>
+                {t("appearance.sumBarHelp")}
+              </p>
               <h3>{t("appearance.assistant")}</h3>
               <label className="settings-row settings-check">
                 <input type="checkbox" name="showChatBubble" checked={draftChatBubble} onChange={(e) => setDraftChatBubble(e.target.checked)} />

@@ -1,5 +1,11 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "计算",
+    "hours": "{{n}} h",
+    "rateUnused": "时薪不计入：此行没有定额",
+    "empty": "选择一行以查看其计算"
+  },
   "tariefChoice": {
     "title": "费率组 {{group}}",
     "now": "此行将定额作为消耗量计算：{{qty}} × {{norm}} × {{price}} = {{before}}。",

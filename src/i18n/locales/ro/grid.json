@@ -1,5 +1,11 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "Calcul",
+    "hours": "{{n}} h",
+    "rateUnused": "tariful orar nu contează: rândul nu are normă",
+    "empty": "Alege un rând pentru a vedea calculul"
+  },
   "tariefChoice": {
     "title": "Grupă de tarif {{group}}",
     "now": "Această linie folosește norma drept consum: {{qty}} × {{norm}} × {{price}} = {{before}}.",

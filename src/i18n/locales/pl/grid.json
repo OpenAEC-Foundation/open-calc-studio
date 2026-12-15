@@ -1,5 +1,11 @@
 {
   "normHoursPer": "{{norm}} godz./{{unit}}",
+  "sumBar": {
+    "label": "Obliczenie",
+    "hours": "{{n}} godz.",
+    "rateUnused": "stawka godzinowa nie jest liczona: ta pozycja nie ma normy",
+    "empty": "Wybierz pozycję, aby zobaczyć obliczenie"
+  },
   "tariefChoice": {
     "title": "Grupa stawek {{group}}",
     "now": "Ten wiersz używa normy jako zużycia: {{qty}} × {{norm}} × {{price}} = {{before}}.",

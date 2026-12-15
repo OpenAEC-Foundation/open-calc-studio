@@ -1,5 +1,11 @@
 {
   "normHoursPer": "{{norm}} ó/{{unit}}",
+  "sumBar": {
+    "label": "Számítás",
+    "hours": "{{n}} ó",
+    "rateUnused": "az órabér nem számít: a sornak nincs normája",
+    "empty": "Válasszon sort a számítás megtekintéséhez"
+  },
   "tariefChoice": {
     "title": "{{group}} bércsoport",
     "now": "Ez a sor a normát fogyasztásként számolja: {{qty}} × {{norm}} × {{price}} = {{before}}.",

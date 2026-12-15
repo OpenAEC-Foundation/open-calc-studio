@@ -1,5 +1,11 @@
 {
   "normHoursPer": "{{norm}} sa/{{unit}}",
+  "sumBar": {
+    "label": "Hesap",
+    "hours": "{{n}} sa",
+    "rateUnused": "saat ücreti sayılmaz: bu satırın normu yok",
+    "empty": "Hesabı görmek için bir satır seçin"
+  },
   "tariefChoice": {
     "title": "Ücret grubu {{group}}",
     "now": "Bu satır normu tüketim olarak kullanıyor: {{qty}} × {{norm}} × {{price}} = {{before}}.",

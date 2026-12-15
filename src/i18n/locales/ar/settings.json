@@ -40,6 +40,9 @@
     "assistant": "مساعد الدردشة",
     "chatBubble": "إظهار زر الدردشة في الزاوية السفلية",
     "chatBubbleHelp": "عند إيقافه يبقى المساعد متاحًا في مساحة العمل «Prompt & Estimate».",
+    "estimate": "التقدير",
+    "sumBar": "إظهار حساب السطر المحدد أسفل الجدول",
+    "sumBarHelp": "في عرض UI-2 فقط. هكذا يمكنك التحقق من كل سطر.",
     "blueprint": "Blueprint",
     "highContrastDark": "تباين عالٍ داكن",
     "highContrastLight": "تباين عالٍ فاتح"

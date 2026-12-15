@@ -42,7 +42,10 @@
     "highContrastLight": "Hoog contrast licht",
     "assistant": "Chat-assistent",
     "chatBubble": "Chatknop rechtsonder tonen",
-    "chatBubbleHelp": "Uitgeschakeld blijft de assistent bereikbaar via de werkplek Prompt & Begroot."
+    "chatBubbleHelp": "Uitgeschakeld blijft de assistent bereikbaar via de werkplek Prompt & Begroot.",
+    "estimate": "Begroting",
+    "sumBar": "Som van de gekozen regel onder het grid tonen",
+    "sumBarHelp": "Alleen in weergave UI-2. Zo kun je elke regel narekenen."
   },
   "grid": {
     "general": "Raster",

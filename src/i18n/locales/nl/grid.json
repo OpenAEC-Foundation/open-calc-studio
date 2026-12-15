@@ -1,5 +1,11 @@
 {
   "normHoursPer": "{{norm}} u/{{unit}}",
+  "sumBar": {
+    "label": "Som",
+    "hours": "{{n}} u",
+    "rateUnused": "uurloon telt niet mee: deze regel heeft geen norm",
+    "empty": "Kies een regel om de som te zien"
+  },
   "tariefChoice": {
     "title": "Tariefgroep {{group}}",
     "now": "Deze regel rekent met de norm als verbruik: {{qty}} × {{norm}} × {{price}} = {{before}}.",

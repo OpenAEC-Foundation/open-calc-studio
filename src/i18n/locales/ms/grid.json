@@ -1,5 +1,11 @@
 {
   "normHoursPer": "{{norm}} jam/{{unit}}",
+  "sumBar": {
+    "label": "Pengiraan",
+    "hours": "{{n}} jam",
+    "rateUnused": "upah sejam tidak dikira: baris ini tiada norma",
+    "empty": "Pilih baris untuk melihat pengiraan"
+  },
   "tariefChoice": {
     "title": "Kumpulan kadar {{group}}",
     "now": "Baris ini menggunakan norma sebagai penggunaan: {{qty}} × {{norm}} × {{price}} = {{before}}.",
