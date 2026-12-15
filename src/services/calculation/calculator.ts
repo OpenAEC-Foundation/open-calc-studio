@@ -1,3 +1,4 @@
+import { derivedLaborPrice, isDirectModel, regelParts } from './regelParts';
 import type { CostItem, PriceRounding } from '../../types/costModel';
 import { isStagartRowType } from '../../types/costModel';
 import { normalizePriceRounding, roundHalfUp } from './priceRounding';
@@ -107,10 +108,8 @@ export function recalculateItems(
   // elke willekeurige bewerking elders in de begroting).
   if (tarieven) {
     for (const item of result) {
-      if (item.rowType === 'regel' && item.tariefGroep && item.normQuantity != null) {
-        const tarief = tarieven[item.tariefGroep] ?? 0;
-        item.laborPrice = item.normQuantity / (item.normFactor || 1) * tarief;
-      }
+      const derived = derivedLaborPrice(item, tarieven);
+      if (derived !== undefined) item.laborPrice = derived;
     }
   }
 
@@ -123,25 +122,8 @@ export function recalculateItems(
   }
 
   function calcRegel(item: CostItem): void {
-    // Hoeveelheid = Aantal × Productienorm / Productiecapaciteit
-    const qty = item.quantity ?? 0;
-    const norm = item.normQuantity ?? 0;
-    const cap = item.normFactor ?? 1;
-    const nup = item.normUnitPrice ?? 0;
-    const lab = item.laborPrice ?? 0;
-    const hoeveelheid = qty * norm / (cap || 1);
-    // Two calculation models:
-    // UI-2/WpCalc (work-based): total = aantal × (prijs + laborPrice)
-    //   Used when: laborPrice > 0, or norm=0 with direct price (onderaanneming etc.)
-    // UI-1 (resource-based): total = hoeveelheid × prijs/middel
-    //   Used when: norm > 0 and no separate laborPrice
-    if (lab > 0 || norm === 0) {
-      // WpCalc / direct-price model: kosteneh = normUnitPrice + laborPrice per unit
-      item.unitPrice = qty * (nup + lab);
-    } else {
-      // UI-1 model: eenheidsprijs = hoeveelheid × prijs/middel
-      item.unitPrice = hoeveelheid * nup;
-    }
+    // Twee rekenmodellen (direct en verbruik): zie regelParts.
+    item.unitPrice = regelParts(item).total;
     item.total = item.unitPrice;
   }
 
@@ -568,7 +550,7 @@ export function computeKostprijsBreakdown(items: CostItem[]): KostprijsBreakdown
     // de loonkolom blijft en de kolommen optellen tot de kostprijs. Zonder
     // afronding wijkt het totaal hier alleen float-ruis af en blijft alles
     // zoals het was.
-    const wpModel = ownPost || lab > 0 || (item.normQuantity ?? 0) === 0;
+    const wpModel = ownPost || isDirectModel(item);
     const ruis = 1e-9 * Math.max(1, Math.abs(splitLoon) + Math.abs(splitMat));
     if (wpModel && splitSum > 0 && Math.abs(splitSum - total) > ruis) {
       loonAmt = total * splitLoon / splitSum;

@@ -1,3 +1,4 @@
+import { regelParts } from '@/services/calculation/regelParts';
 import type { CostItem } from '@/types/costModel';
 
 /** Compute resource breakdown totals for each item (used in WpCalc view).
@@ -36,27 +37,12 @@ export function computeResourceTotals(items: CostItem[]): Map<string, Record<str
     };
 
     if (item.rowType === 'regel') {
-      const qty = item.quantity || 0;
-      const lab = item.laborPrice ?? 0;
-      const nup = item.normUnitPrice ?? 0;
-      const norm = item.normQuantity ?? 0;
-      const cap = item.normFactor ?? 1;
-
-      // Dezelfde twee rekenmodellen als de calculator, anders tellen de
-      // kostensoort-kolommen niet op tot het bedrag van de regel:
-      //  - WpCalc (loon ingevuld, of geen norm): aantal × prijs
-      //  - UI-1 (norm > 0, geen apart loon):     hoeveelheid × prijs/middel
-      // Zonder dat tweede geval viel de productienorm weg: een regel van
-      // 8 uur à 71,50 telde als 71,50 in plaats van 572,00.
-      let loon: number;
-      let matKosten: number;
-      if (lab > 0 || norm === 0) {
-        loon = lab * qty;
-        matKosten = nup * qty;
-      } else {
-        loon = 0;
-        matKosten = (qty * norm / (cap || 1)) * nup;
-      }
+      // Dezelfde twee rekenmodellen als de calculator (regelParts), anders
+      // tellen de kostensoort-kolommen niet op tot het bedrag van de regel.
+      // `quantity || 0` zoals hier altijd: NaN telt als 0.
+      const parts = regelParts({ ...item, quantity: item.quantity || 0 });
+      const loon = parts.labourAmount;
+      const matKosten = parts.purchaseAmount;
 
       // For onderaannemer: entire amount goes to onderaanneming, no loon
       switch (item.resourceType) {
