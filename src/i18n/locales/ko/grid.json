@@ -5,7 +5,7 @@
     "now": "이 행은 품셈을 사용량으로 계산합니다: {{qty}} × {{norm}} × {{price}} = {{before}}.",
     "question": "노임 등급을 지정하면 품셈은 {{unit}}당 시간이 됩니다. 어떻게 하시겠습니까?",
     "separate": "별도의 노무 행 추가",
-    "separateHint": "이 행은 {{before}}(으)로 유지됩니다. 아래에 등급 {{group}}의 노무 행이 추가되며, 거기에 {{unit}}당 시간을 입력합니다.",
+    "separateHint": "이 행은 {{before}}(으)로 유지됩니다. 그 아래에 그룹 {{group}}(시간당 {{rate}})의 시간 단위 노무 행이 추가됩니다. {{count}}에 시간 수를 입력합니다.",
     "hours": "품셈을 이 행의 시간으로 사용",
     "hoursHint": "{{type}}: {{qty}} × {{price}} = {{priced}}, 노무비 {{qty}} × {{norm}} h × {{rate}} = {{labour}}. 합계 {{after}}.",
     "labourLine": "{{name}} (노무)"

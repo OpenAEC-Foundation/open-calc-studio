@@ -172,7 +172,8 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
         if (!isRegel) return '';
         // UI-2: een norm in uren zegt dat erbij ("0,5 u/m²"); een verbruiksnorm
         // (2 kg per m²) blijft een kaal getal. Zo zie je welke van de twee het is.
-        if (gridView === 'wpcalc' && isNormHourLine(item)) {
+        // Een regel in uren (norm 1 u/u) houdt ook het kale getal.
+        if (gridView === 'wpcalc' && isNormHourLine(item) && item.unit !== 'uur') {
           return t('grid:normHoursPer', { norm: formatNumber(item.normQuantity), unit: formatUnit(item.unit, t) });
         }
         return formatNumber(item.normQuantity);

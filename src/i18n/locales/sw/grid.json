@@ -5,7 +5,7 @@
     "now": "Mstari huu unatumia kiwango kama matumizi: {{qty}} × {{norm}} × {{price}} = {{before}}.",
     "question": "Kwa kundi la viwango, kiwango kinakuwa saa kwa kila {{unit}}. Unataka kufanya nini?",
     "separate": "Ongeza mstari tofauti wa wafanyakazi",
-    "separateHint": "Mstari huu unabaki {{before}}. Chini yake unaongezwa mstari wa wafanyakazi wenye kundi {{group}}; hapo unajaza saa kwa kila {{unit}}.",
+    "separateHint": "Mstari huu unabaki {{before}}. Chini yake unaongezwa mstari wa kazi kwa saa wenye kundi {{group}} ({{rate}} kwa saa). Kwenye {{count}} unajaza idadi ya saa.",
     "hours": "Kiwango kinakuwa saa kwenye mstari huu",
     "hoursHint": "{{type}} inakuwa {{qty}} × {{price}} = {{priced}}, wafanyakazi {{qty}} × {{norm}} saa × {{rate}} = {{labour}}. Jumla {{after}}.",
     "labourLine": "{{name}} (wafanyakazi)"

@@ -5,7 +5,7 @@
     "now": "Această linie folosește norma drept consum: {{qty}} × {{norm}} × {{price}} = {{before}}.",
     "question": "Cu o grupă de tarif, norma devine ore pe {{unit}}. Ce doriți să faceți?",
     "separate": "Adaugă o linie de manoperă separată",
-    "separateHint": "Această linie rămâne {{before}}. Dedesubt se adaugă o linie de manoperă cu grupa {{group}}; acolo completați orele pe {{unit}}.",
+    "separateHint": "Această linie rămâne {{before}}. Dedesubt se adaugă o linie de manoperă în ore cu grupa {{group}} ({{rate}} pe oră). La {{count}} completezi numărul de ore.",
     "hours": "Norma devine ore pe această linie",
     "hoursHint": "{{type}} devine {{qty}} × {{price}} = {{priced}}, manoperă {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Total {{after}}.",
     "labourLine": "{{name}} (manoperă)"

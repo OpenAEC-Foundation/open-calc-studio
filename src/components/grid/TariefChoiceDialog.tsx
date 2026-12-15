@@ -72,7 +72,7 @@ export default function TariefChoiceDialog() {
             <p>{t('grid:tariefChoice.question', r)}</p>
             <button type="button" className="tarief-choice-option" autoFocus onClick={() => answer('separate')}>
               <span className="tarief-choice-option-title">{t('grid:tariefChoice.separate')}</span>
-              <span className="tarief-choice-option-hint">{t('grid:tariefChoice.separateHint', r)}</span>
+              <span className="tarief-choice-option-hint">{t('grid:tariefChoice.separateHint', { ...r, count: t('grid:columns.quantity') })}</span>
             </button>
             <button type="button" className="tarief-choice-option" onClick={() => answer('hours')}>
               <span className="tarief-choice-option-title">{t('grid:tariefChoice.hours')}</span>

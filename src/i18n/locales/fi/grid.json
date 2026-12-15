@@ -5,7 +5,7 @@
     "now": "Tämä rivi käyttää normia kulutuksena: {{qty}} × {{norm}} × {{price}} = {{before}}.",
     "question": "Hintaryhmää käytettäessä normista tulee tunteja per {{unit}}. Mitä haluat tehdä?",
     "separate": "Lisää erillinen työrivi",
-    "separateHint": "Tämä rivi pysyy arvossa {{before}}. Sen alle lisätään työrivi ryhmällä {{group}}; siihen syötät tunnit per {{unit}}.",
+    "separateHint": "Tämä rivi pysyy {{before}}. Sen alle lisätään työrivi tunteina ryhmällä {{group}} ({{rate}} tunnilta). Kohtaan {{count}} täytät tuntimäärän.",
     "hours": "Normista tulee tunnit tällä rivillä",
     "hoursHint": "{{type}}: {{qty}} × {{price}} = {{priced}}, työ {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Yhteensä {{after}}.",
     "labourLine": "{{name}} (työ)"

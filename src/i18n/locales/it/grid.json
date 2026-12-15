@@ -5,7 +5,7 @@
     "now": "Questa riga usa la norma come consumo: {{qty}} × {{norm}} × {{price}} = {{before}}.",
     "question": "Con un gruppo tariffario la norma diventa ore per {{unit}}. Cosa vuoi fare?",
     "separate": "Aggiungi una riga di manodopera separata",
-    "separateHint": "Questa riga resta {{before}}. Sotto viene aggiunta una riga di manodopera con il gruppo {{group}}, in cui inserisci le ore per {{unit}}.",
+    "separateHint": "Questa riga resta {{before}}. Sotto viene aggiunta una riga di manodopera in ore con il gruppo {{group}} ({{rate}} all'ora). In {{count}} inserisci il numero di ore.",
     "hours": "La norma diventa ore su questa riga",
     "hoursHint": "{{type}} diventa {{qty}} × {{price}} = {{priced}}, manodopera {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Totale {{after}}.",
     "labourLine": "{{name}} (manodopera)"

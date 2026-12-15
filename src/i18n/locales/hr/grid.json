@@ -5,7 +5,7 @@
     "now": "Ovaj redak koristi normu kao potrošnju: {{qty}} × {{norm}} × {{price}} = {{before}}.",
     "question": "S tarifnom skupinom norma postaje sati po {{unit}}. Što želite učiniti?",
     "separate": "Dodaj zaseban redak rada",
-    "separateHint": "Ovaj redak ostaje {{before}}. Ispod njega dodaje se redak rada sa skupinom {{group}}; ondje upisujete sate po {{unit}}.",
+    "separateHint": "Ovaj redak ostaje {{before}}. Ispod se dodaje redak rada u satima sa skupinom {{group}} ({{rate}} po satu). U {{count}} upisujete broj sati.",
     "hours": "Norma postaje sati na ovom retku",
     "hoursHint": "{{type}} postaje {{qty}} × {{price}} = {{priced}}, rad {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Ukupno {{after}}.",
     "labourLine": "{{name}} (rad)"

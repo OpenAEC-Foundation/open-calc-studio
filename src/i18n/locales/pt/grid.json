@@ -5,7 +5,7 @@
     "now": "Esta linha usa a norma como consumo: {{qty}} × {{norm}} × {{price}} = {{before}}.",
     "question": "Com um grupo tarifário, a norma passa a ser horas por {{unit}}. O que pretende fazer?",
     "separate": "Adicionar uma linha de mão de obra separada",
-    "separateHint": "Esta linha mantém-se em {{before}}. Por baixo é adicionada uma linha de mão de obra com o grupo {{group}}; aí introduz as horas por {{unit}}.",
+    "separateHint": "Esta linha fica em {{before}}. Abaixo é adicionada uma linha de mão de obra em horas com o grupo {{group}} ({{rate}} por hora). Em {{count}} preenche o número de horas.",
     "hours": "A norma passa a ser horas nesta linha",
     "hoursHint": "{{type}} passa a {{qty}} × {{price}} = {{priced}}, mão de obra {{qty}} × {{norm}} h × {{rate}} = {{labour}}. No total {{after}}.",
     "labourLine": "{{name}} (mão de obra)"

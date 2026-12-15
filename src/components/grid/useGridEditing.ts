@@ -50,23 +50,24 @@ async function chooseTarief(item: CostItem, group: string): Promise<void> {
     return;
   }
 
-  // Aparte arbeidsregel direct onder deze regel, met hetzelfde aantal en
-  // dezelfde eenheid. De uren per eenheid vul je zelf in: de cursor staat er.
+  // Aparte arbeidsregel direct onder deze regel, in uren: Aantal is het
+  // aantal uren, Bedrag = uren × groepstarief. Uur + Arbeid geeft vanzelf
+  // norm 1; de uren vul je zelf in: de cursor staat in Aantal.
   if (!current.parentId) return;
   s.pushHistory(s.items, i18next.t('grid:undo.labourLine'));
   const newId = s.addRegel(current.parentId, current.id);
   if (!newId) return;
   s.updateItem(newId, 'description', i18next.t('grid:tariefChoice.labourLine', { name: current.description }));
   s.updateItem(newId, 'resourceType', 'arbeid');
-  if (current.unit) s.updateItem(newId, 'unit', current.unit);
-  s.updateItem(newId, 'quantity', current.quantity);
+  s.updateItem(newId, 'unit', 'uur');
+  s.updateItem(newId, 'quantity', null);
   s.updateItem(newId, 'tariefGroep', group);
 
   const after = useAppStore.getState();
   after.revealItem(newId);
   const row = after.getGridRows().findIndex((r) => r.id === newId);
-  const normCol = getColumnsForView(after.gridView, !!after.schedule.branchesEnabled).findIndex((c) => c.key === 'productienorm');
-  if (row >= 0 && normCol >= 0) after.setActiveCell(row, normCol, newId);
+  const qtyCol = getColumnsForView(after.gridView, !!after.schedule.branchesEnabled).findIndex((c) => c.key === 'quantity');
+  if (row >= 0 && qtyCol >= 0) after.setActiveCell(row, qtyCol, newId);
 }
 
 export function useGridEditing() {

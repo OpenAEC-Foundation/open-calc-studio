@@ -5,7 +5,7 @@
     "now": "Bu satır normu tüketim olarak kullanıyor: {{qty}} × {{norm}} × {{price}} = {{before}}.",
     "question": "Ücret grubuyla norm, {{unit}} başına saat olur. Ne yapmak istiyorsunuz?",
     "separate": "Ayrı bir işçilik satırı ekle",
-    "separateHint": "Bu satır {{before}} olarak kalır. Altına {{group}} grubuyla bir işçilik satırı eklenir; {{unit}} başına saatleri oraya girersiniz.",
+    "separateHint": "Bu satır {{before}} olarak kalır. Altına {{group}} grubuyla ({{rate}} / saat) saat cinsinden bir işçilik satırı eklenir. {{count}} alanına saat sayısını girersiniz.",
     "hours": "Norm bu satırda saat olur",
     "hoursHint": "{{type}}: {{qty}} × {{price}} = {{priced}}, işçilik {{qty}} × {{norm}} sa × {{rate}} = {{labour}}. Toplam {{after}}.",
     "labourLine": "{{name}} (işçilik)"

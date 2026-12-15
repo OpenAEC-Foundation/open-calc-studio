@@ -5,7 +5,7 @@
     "now": "Ten wiersz używa normy jako zużycia: {{qty}} × {{norm}} × {{price}} = {{before}}.",
     "question": "Przy grupie stawek norma oznacza godziny na {{unit}}. Co chcesz zrobić?",
     "separate": "Dodaj osobny wiersz robocizny",
-    "separateHint": "Ten wiersz pozostaje {{before}}. Pod nim zostanie dodany wiersz robocizny z grupą {{group}}; tam wpisujesz godziny na {{unit}}.",
+    "separateHint": "Ta pozycja pozostaje {{before}}. Pod nią dodawana jest pozycja robocizny w godzinach z grupą {{group}} ({{rate}} za godzinę). W kolumnie {{count}} wpisujesz liczbę godzin.",
     "hours": "Norma staje się godzinami w tym wierszu",
     "hoursHint": "{{type}}: {{qty}} × {{price}} = {{priced}}, robocizna {{qty}} × {{norm}} godz. × {{rate}} = {{labour}}. Razem {{after}}.",
     "labourLine": "{{name}} (robocizna)"

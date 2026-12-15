@@ -5,7 +5,7 @@
     "now": "This line uses the norm as consumption: {{qty}} × {{norm}} × {{price}} = {{before}}.",
     "question": "With a rate group, the norm becomes hours per {{unit}}. What do you want?",
     "separate": "Add a separate labour line",
-    "separateHint": "This line stays {{before}}. A labour line with group {{group}} is added below it; you fill in its hours per {{unit}}.",
+    "separateHint": "This line stays {{before}}. A labour line in hours with group {{group}} ({{rate}} per hour) is added below it. Under {{count}} you fill in the number of hours.",
     "hours": "The norm becomes hours on this line",
     "hoursHint": "{{type}} becomes {{qty}} × {{price}} = {{priced}}, labour {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Together {{after}}.",
     "labourLine": "{{name}} (labour)"

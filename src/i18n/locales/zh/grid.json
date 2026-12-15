@@ -5,7 +5,7 @@
     "now": "此行将定额作为消耗量计算：{{qty}} × {{norm}} × {{price}} = {{before}}。",
     "question": "使用费率组后，定额变为每{{unit}}工时。您想怎么做？",
     "separate": "添加单独的人工行",
-    "separateHint": "此行保持 {{before}}。其下方将添加一条费率组 {{group}} 的人工行，在那里填写每{{unit}}工时。",
+    "separateHint": "此行保持 {{before}}。其下方会添加一行按小时计的人工，组别 {{group}}（每小时 {{rate}}）。在 {{count}} 中填写小时数。",
     "hours": "定额变为此行的工时",
     "hoursHint": "{{type}}变为 {{qty}} × {{price}} = {{priced}}，人工费 {{qty}} × {{norm}} h × {{rate}} = {{labour}}。合计 {{after}}。",
     "labourLine": "{{name}}（人工）"

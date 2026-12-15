@@ -5,7 +5,7 @@
     "now": "Esta línea usa el rendimiento como consumo: {{qty}} × {{norm}} × {{price}} = {{before}}.",
     "question": "Con un grupo de tarifa, el rendimiento pasa a ser horas por {{unit}}. ¿Qué desea hacer?",
     "separate": "Añadir una línea de mano de obra aparte",
-    "separateHint": "Esta línea se queda en {{before}}. Debajo se añade una línea de mano de obra con el grupo {{group}}; ahí se introducen las horas por {{unit}}.",
+    "separateHint": "Esta línea sigue en {{before}}. Debajo se añade una línea de mano de obra en horas con el grupo {{group}} ({{rate}} por hora). En {{count}} indicas el número de horas.",
     "hours": "El rendimiento pasa a ser horas en esta línea",
     "hoursHint": "{{type}} pasa a {{qty}} × {{price}} = {{priced}}, mano de obra {{qty}} × {{norm}} h × {{rate}} = {{labour}}. En total {{after}}.",
     "labourLine": "{{name}} (mano de obra)"

@@ -5,7 +5,7 @@
     "now": "Baris ini memakai norma sebagai konsumsi: {{qty}} × {{norm}} × {{price}} = {{before}}.",
     "question": "Dengan golongan tarif, norma menjadi jam per {{unit}}. Apa yang ingin Anda lakukan?",
     "separate": "Tambah baris upah terpisah",
-    "separateHint": "Baris ini tetap {{before}}. Di bawahnya ditambahkan baris upah dengan golongan {{group}}; di sana Anda mengisi jam per {{unit}}.",
+    "separateHint": "Baris ini tetap {{before}}. Di bawahnya ditambahkan baris tenaga kerja dalam jam dengan grup {{group}} ({{rate}} per jam). Di {{count}} Anda isi jumlah jam.",
     "hours": "Norma menjadi jam pada baris ini",
     "hoursHint": "{{type}} menjadi {{qty}} × {{price}} = {{priced}}, upah {{qty}} × {{norm}} jam × {{rate}} = {{labour}}. Total {{after}}.",
     "labourLine": "{{name}} (upah)"

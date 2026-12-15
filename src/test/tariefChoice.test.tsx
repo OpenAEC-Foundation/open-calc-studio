@@ -89,13 +89,14 @@ describe('Tar. kiezen op de tegellijm', () => {
     const kids = s().items.filter((i) => i.parentId === post);
     expect(kids.map((k) => k.id)[0]).toBe(glue);
     const labour = kids[1];
-    expect(labour).toMatchObject({ description: 'Tile glue (labour)', resourceType: 'arbeid', tariefGroep: 'A', quantity: 5, unit: 'm²' });
+    // Een regel in uren: Aantal = uren, Bedrag = uren × groepstarief.
+    expect(labour).toMatchObject({ description: 'Tile glue (labour)', resourceType: 'arbeid', tariefGroep: 'A', quantity: null, unit: 'uur', normQuantity: 1 });
     expect(s().activeItemId).toBe(labour.id);
-    expect(s().activeCol).toBe(colOf('productienorm'));
+    expect(s().activeCol).toBe(colOf('quantity'));
     expect(s().undoStack).toHaveLength(1);
     // Uren invullen geeft loon op de nieuwe regel, de lijm verandert niet.
-    s().updateItem(labour.id, 'normQuantity', 0.5);
-    expect(item(labour.id).total).toBe(5 * 0.5 * 64);
+    s().updateItem(labour.id, 'quantity', 3);
+    expect(item(labour.id).total).toBe(3 * 64);
     expect(item(glue).total).toBe(100);
   });
 

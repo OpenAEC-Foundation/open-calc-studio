@@ -5,7 +5,7 @@
     "now": "Denne linjen bruker normen som forbruk: {{qty}} × {{norm}} × {{price}} = {{before}}.",
     "question": "Med en lønnsgruppe blir normen timer per {{unit}}. Hva vil du gjøre?",
     "separate": "Legg til en egen lønnslinje",
-    "separateHint": "Denne linjen forblir {{before}}. Under den legges det til en lønnslinje med gruppe {{group}}; der fyller du inn timene per {{unit}}.",
+    "separateHint": "Denne linjen forblir {{before}}. Under legges det til en arbeidslinje i timer med gruppe {{group}} ({{rate}} per time). Under {{count}} fyller du inn antall timer.",
     "hours": "Normen blir timer på denne linjen",
     "hoursHint": "{{type}} blir {{qty}} × {{price}} = {{priced}}, lønn {{qty}} × {{norm}} t × {{rate}} = {{labour}}. Til sammen {{after}}.",
     "labourLine": "{{name}} (arbeidslønn)"

@@ -5,7 +5,7 @@
     "now": "Tento riadok počíta s normou ako so spotrebou: {{qty}} × {{norm}} × {{price}} = {{before}}.",
     "question": "S tarifnou skupinou sa z normy stanú hodiny na {{unit}}. Čo chcete urobiť?",
     "separate": "Pridať samostatný riadok miezd",
-    "separateHint": "Tento riadok zostane {{before}}. Pod neho sa pridá riadok miezd so skupinou {{group}}; tam zadáte hodiny na {{unit}}.",
+    "separateHint": "Tento riadok zostáva {{before}}. Pod neho sa pridá riadok práce v hodinách so skupinou {{group}} ({{rate}} za hodinu). Do {{count}} zadáte počet hodín.",
     "hours": "Z normy sa stanú hodiny na tomto riadku",
     "hoursHint": "{{type}} bude {{qty}} × {{price}} = {{priced}}, mzdy {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Spolu {{after}}.",
     "labourLine": "{{name}} (mzdy)"
