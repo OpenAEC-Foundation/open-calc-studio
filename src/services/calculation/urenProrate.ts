@@ -112,6 +112,15 @@ export function prorateUrenAll(items: CostItem[], newTotal: number, visibleIds?:
   return prorate(items, () => true, newTotal, visibleIds);
 }
 
+/**
+ * Vaste uren onder een hoofdstuk: arbeid direct in uren, zonder norm. Die
+ * schalen niet mee; een doel daaronder doet niets, dus de grid meldt het.
+ */
+export function fixedUrenForChapter(items: CostItem[], chapterId: string, visibleIds?: ReadonlySet<string>): number {
+  const desc = descendantIds(items, chapterId);
+  return directHours(items, (it) => desc.has(it.id) && (!visibleIds || visibleIds.has(it.id)));
+}
+
 /** De urensom op de hoofdstuk-footerrij in UI-2. */
 export function prorateUrenForChapter(items: CostItem[], chapterId: string, newTotal: number, visibleIds?: ReadonlySet<string>): CostItem[] {
   const desc = descendantIds(items, chapterId);

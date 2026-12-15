@@ -219,7 +219,9 @@
     "finalAmountTitle": "Inserisci l'importo finale IVA esclusa (maggiorazioni incluse): l'arrotondamento diventa automaticamente la differenza; lascia vuoto per arrotondare automaticamente",
     "noReducedRate": "{{country}} non ha un'aliquota {{name}} ridotta per l'edilizia: le righe contrassegnate con «Aliquota IVA ridotta» pagano il {{rate}}%.",
     "roundingOff": "nessuno",
-    "roundingCustom": "proprio"
+    "roundingCustom": "proprio",
+    "hoursAllFixed": "Tutte le ore di questo capitolo ({{fixed}}) sono fisse: non hanno norma, quindi non vengono scalate. Modifica le ore sulle righe stesse.",
+    "hoursBelowFixed": "Questo capitolo ha già {{fixed}} ore senza norma (ad esempio unità h con paga oraria propria). Non vengono scalate, quindi digita almeno {{fixed}}."
   },
   "undo": {
     "moveRow": "Sposta la riga",

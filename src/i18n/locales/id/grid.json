@@ -219,7 +219,9 @@
     "finalAmountTitle": "Masukkan nilai akhir tanpa PPN (termasuk biaya tambahan): pembulatan otomatis menjadi selisihnya; kosongkan untuk membulatkan otomatis",
     "noReducedRate": "{{country}} tidak memiliki tarif {{name}} rendah untuk konstruksi: baris yang ditandai \"Tarif PPN rendah\" dikenai {{rate}}%.",
     "roundingOff": "tidak ada",
-    "roundingCustom": "sendiri"
+    "roundingCustom": "sendiri",
+    "hoursAllFixed": "Semua jam di bab ini ({{fixed}}) bersifat tetap: tidak punya norma, jadi tidak diskalakan. Ubah jam pada barisnya sendiri.",
+    "hoursBelowFixed": "Bab ini sudah memiliki {{fixed}} jam tanpa norma (misalnya satuan jam dengan upah per jam sendiri). Jam itu tidak diskalakan, jadi ketik minimal {{fixed}}."
   },
   "undo": {
     "moveRow": "Pindahkan baris",

@@ -219,7 +219,9 @@
     "finalAmountTitle": "최종 금액(부가세 제외, 간접비 포함)을 입력하면 반올림 금액이 자동으로 차액이 됩니다. 비우면 자동으로 반올림합니다",
     "noReducedRate": "{{country}}에는 건설용 경감 {{name}} 세율이 없습니다. '경감 부가세율'로 표시된 행에는 {{rate}}%가 적용됩니다.",
     "roundingOff": "없음",
-    "roundingCustom": "직접"
+    "roundingCustom": "직접",
+    "hoursAllFixed": "이 장의 모든 시간({{fixed}})은 고정되어 있습니다. 기준이 없으므로 비례 조정되지 않습니다. 시간은 각 행에서 직접 변경하세요.",
+    "hoursBelowFixed": "이 장에는 이미 기준 없는 시간이 {{fixed}}시간 있습니다(예: 자체 시급이 있는 단위 시간). 이 시간은 비례 조정되지 않으므로 최소 {{fixed}}을(를) 입력하세요."
   },
   "undo": {
     "moveRow": "행 이동",

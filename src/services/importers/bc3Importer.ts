@@ -746,7 +746,7 @@ export function importBc3(text: string): ImportResult {
         normQuantity: norm,
         normFactor: 1,
         normUnitPrice: c.price,
-        resourceType: RESOURCE_BY_TYPE[c.type] ?? 'materiaal',
+        resourceType: RESOURCE_BY_TYPE[c.type] ?? null,
         notes: c.text ?? '',
       });
     }
@@ -826,7 +826,7 @@ export function importBc3(text: string): ImportResult {
       normQuantity: 1,
       normFactor: 1,
       normUnitPrice: c.price,
-      resourceType: RESOURCE_BY_TYPE[c.type] ?? 'materiaal',
+      resourceType: RESOURCE_BY_TYPE[c.type] ?? null,
     });
     const base = roundHalfUp(roundHalfUp(c.price, rounding.line), rounding.unitPrice);
     const unit = roundHalfUp(base + addIndirectCosts(post, base, qty, depth + 1), rounding.unitPrice);

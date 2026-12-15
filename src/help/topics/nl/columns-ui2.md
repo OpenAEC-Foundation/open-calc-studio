@@ -20,7 +20,7 @@ Een hoofdstukrij toont in UI-2 alleen nummer, codes en omschrijving; zijn totale
 | **Uren** | Arbeidsuren, zie hieronder | regel **+** |
 | **Tar.** | Tariefgroep A, B of C, of **geen groep** (dan geen groepsloon); tarieven in [Uren en opslagen](help:hours-and-markups) | rekenregel |
 | **Loon** t/m **Onderaann.** | Het bedrag, verdeeld naar soort | — |
-| **Kosten e/d** | Regel: prijs + loon per eenheid. Post: bedrag ÷ aantal | — |
+| **Kosten e/d** | Bedrag ÷ aantal, voor regel en post | — |
 | **Subtotaal** | Regel: het bedrag. Begrotingspost: bedrag ÷ aantal. Bewakingspost: som van de regels. **+**: som van Loon t/m Onderaann. | — |
 | **Totaal** | Post: het bedrag. **+**: het bedrag van het hoofdstuk. Leeg op een rekenregel | — |
 
@@ -36,7 +36,7 @@ De soort kies je in de kolom **Soort**, zie [Kolommen en berekeningen](help:colu
 
 ## Kosten e/d
 
-Op een rekenregel is **Kosten e/d** de prijs plus het loon per eenheid. Bij een regel met norm en zonder loon is Aantal × Kosten e/d daarom niet het bedrag (zie [Kolommen en berekeningen](help:columns)); het bedrag staat bij **Subtotaal**.
+Op een rekenregel is **Kosten e/d** de prijs plus het loon per eenheid. Heeft de regel een norm en geen loon, dan is het norm ÷ capaciteit × prijs. Aantal × Kosten e/d is altijd het bedrag bij **Subtotaal**.
 
 ## Uren
 

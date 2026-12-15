@@ -219,7 +219,9 @@
     "finalAmountTitle": "Introduceți valoarea finală fără TVA (cu adaosuri): rotunjirea devine automat diferența; lăsați gol pentru rotunjire automată",
     "noReducedRate": "{{country}} nu are o cotă redusă de {{name}} pentru construcții: rândurile marcate cu „Cotă redusă de TVA” plătesc {{rate}}%.",
     "roundingOff": "fără",
-    "roundingCustom": "propriu"
+    "roundingCustom": "propriu",
+    "hoursAllFixed": "Toate orele din acest capitol ({{fixed}}) sunt fixe: nu au normă, deci nu se scalează. Modificați orele direct pe rânduri.",
+    "hoursBelowFixed": "Acest capitol are deja {{fixed}} ore fără normă (de exemplu unitatea h cu tarif orar propriu). Acestea nu se scalează, așa că introduceți cel puțin {{fixed}}."
   },
   "undo": {
     "moveRow": "Mutare rând",

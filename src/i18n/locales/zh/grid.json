@@ -219,7 +219,9 @@
     "finalAmountTitle": "输入最终金额（不含增值税，含取费）：舍入额将自动取差额；清空则自动舍入",
     "noReducedRate": "{{country}} 没有适用于建筑业的{{name}}低税率：标记为“低增值税率”的行按 {{rate}}% 计税。",
     "roundingOff": "无",
-    "roundingCustom": "自定"
+    "roundingCustom": "自定",
+    "hoursAllFixed": "本章所有小时（{{fixed}}）均为固定值：没有定额，因此不会按比例调整。请在各行中直接修改小时数。",
+    "hoursBelowFixed": "本章已有 {{fixed}} 小时没有定额（例如带有自身小时工资的“小时”单位）。这些不会按比例调整，因此请至少输入 {{fixed}}。"
   },
   "undo": {
     "moveRow": "移动行",

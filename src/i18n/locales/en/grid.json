@@ -219,7 +219,9 @@
     "finalAmountTitle": "Enter the final amount excl. VAT (incl. markups): the rounding automatically becomes the difference; clear to round automatically",
     "noReducedRate": "{{country}} has no reduced {{name}} rate for construction: rows marked low pay {{rate}}%.",
     "roundingOff": "none",
-    "roundingCustom": "custom"
+    "roundingCustom": "custom",
+    "hoursAllFixed": "All hours in this chapter ({{fixed}}) are fixed: they have no norm, so they don't scale. Change the hours on the lines themselves.",
+    "hoursBelowFixed": "This chapter already has {{fixed}} hours without a norm (for example unit h with its own hourly wage). Those are not scaled, so type at least {{fixed}}."
   },
   "undo": {
     "moveRow": "Move row",

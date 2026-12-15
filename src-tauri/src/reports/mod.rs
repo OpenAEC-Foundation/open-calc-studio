@@ -283,6 +283,10 @@ pub struct CostItem {
     pub norm_factor: Option<f64>,
     #[serde(default)]
     pub norm_divisor: Option<f64>,
+    /// Arbeidsuren van een rekenregel, door de app berekend (labourHours.ts).
+    /// Afwezig in oudere aanvragen: dan aantal × norm ÷ capaciteit.
+    #[serde(default)]
+    pub hours: Option<f64>,
     #[serde(default)]
     pub staart_item_breakdown: Option<StaartItemBreakdown>,
     #[serde(default)]

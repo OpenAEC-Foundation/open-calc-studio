@@ -54,13 +54,13 @@
     {
       "id": "r02", "parentId": "p01", "sortOrder": 3,
       "code": "", "description": "Grondwerker", "unit": "uur",
-      "quantity": 14, "materialPrice": null, "laborPrice": 60,
+      "quantity": 14, "materialPrice": null, "laborPrice": null,
       "unitPrice": 60, "total": 840, "isCollapsed": false, "depth": 2,
       "notes": "", "ifcGuid": "r02000000000000000001",
       "rowType": "regel", "staartPercentage": null, "nr": "",
       "normQuantity": null, "normFactor": null, "normDivisor": null,
-      "normUnitPrice": null, "resourceType": "arbeid", "resourceLibraryId": null,
-      "verrekenbaar": null, "tariefGroep": "B"
+      "normUnitPrice": 60, "resourceType": "arbeid", "resourceLibraryId": null,
+      "verrekenbaar": null, "tariefGroep": null
     },
     {
       "id": "ch02", "parentId": null, "sortOrder": 4,
@@ -142,13 +142,13 @@
     {
       "id": "r06", "parentId": "p03", "sortOrder": 11,
       "code": "", "description": "Timmerman", "unit": "uur",
-      "quantity": 82, "materialPrice": null, "laborPrice": 60,
+      "quantity": 82, "materialPrice": null, "laborPrice": null,
       "unitPrice": 60, "total": 4920, "isCollapsed": false, "depth": 2,
       "notes": "", "ifcGuid": "r06000000000000000001",
       "rowType": "regel", "staartPercentage": null, "nr": "",
       "normQuantity": null, "normFactor": null, "normDivisor": null,
-      "normUnitPrice": null, "resourceType": "arbeid", "resourceLibraryId": null,
-      "verrekenbaar": null, "tariefGroep": "B"
+      "normUnitPrice": 60, "resourceType": "arbeid", "resourceLibraryId": null,
+      "verrekenbaar": null, "tariefGroep": null
     },
     {
       "id": "ch04", "parentId": null, "sortOrder": 12,

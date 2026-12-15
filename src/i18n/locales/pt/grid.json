@@ -219,7 +219,9 @@
     "finalAmountTitle": "Introduza o valor final sem IVA (com majorações): o arredondamento passa automaticamente a ser a diferença; deixe vazio para arredondar automaticamente",
     "noReducedRate": "{{country}} não tem taxa reduzida de {{name}} para a construção: as linhas marcadas com «Taxa de IVA reduzida» pagam {{rate}}%.",
     "roundingOff": "nenhum",
-    "roundingCustom": "próprio"
+    "roundingCustom": "próprio",
+    "hoursAllFixed": "Todas as horas deste capítulo ({{fixed}}) são fixas: não têm norma, por isso não são escaladas. Altere as horas nas próprias linhas.",
+    "hoursBelowFixed": "Este capítulo já tem {{fixed}} horas sem norma (por exemplo, unidade h com salário próprio). Elas não são escaladas, por isso digite pelo menos {{fixed}}."
   },
   "undo": {
     "moveRow": "Mover a linha",

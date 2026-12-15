@@ -219,7 +219,9 @@
     "finalAmountTitle": "Weka kiasi cha mwisho bila VAT (ikijumuisha nyongeza): kuzungusha kutakuwa tofauti kiotomatiki; futa ili kuzungusha kiotomatiki",
     "noReducedRate": "{{country}} haina kiwango cha chini cha {{name}} kwa ujenzi: safu zilizowekwa alama \"Kiwango cha chini cha VAT\" hulipa {{rate}}%.",
     "roundingOff": "hakuna",
-    "roundingCustom": "chako"
+    "roundingCustom": "chako",
+    "hoursAllFixed": "Saa zote katika sura hii ({{fixed}}) ni za kudumu: hazina kawaida, kwa hivyo hazibadilishwi kwa uwiano. Badilisha saa kwenye mistari yenyewe.",
+    "hoursBelowFixed": "Sura hii tayari ina saa {{fixed}} bila kawaida (kwa mfano kipimo saa chenye ujira wake wa saa). Hizo hazibadilishwi kwa uwiano, kwa hivyo andika angalau {{fixed}}."
   },
   "undo": {
     "moveRow": "Sogeza safu",

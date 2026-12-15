@@ -219,7 +219,9 @@
     "finalAmountTitle": "Masukkan amaun akhir tanpa SST (termasuk kos tambahan): pembundaran secara automatik menjadi bezanya; kosongkan untuk membundarkan secara automatik",
     "noReducedRate": "{{country}} tiada kadar {{name}} rendah untuk pembinaan: baris yang ditanda \"Kadar SST rendah\" dikenakan {{rate}}%.",
     "roundingOff": "tiada",
-    "roundingCustom": "sendiri"
+    "roundingCustom": "sendiri",
+    "hoursAllFixed": "Semua jam dalam bab ini ({{fixed}}) adalah tetap: tiada norma, jadi tidak diskalakan. Tukar jam pada baris itu sendiri.",
+    "hoursBelowFixed": "Bab ini sudah mempunyai {{fixed}} jam tanpa norma (contohnya unit jam dengan upah sejam sendiri). Jam itu tidak diskalakan, jadi taip sekurang-kurangnya {{fixed}}."
   },
   "undo": {
     "moveRow": "Alih baris",

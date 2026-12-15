@@ -219,7 +219,9 @@
     "finalAmountTitle": "Endbetrag exkl. MwSt. (inkl. Zuschläge) eingeben: die Rundung wird automatisch zur Differenz; leeren, um automatisch zu runden",
     "noReducedRate": "{{country}} hat keinen ermäßigten {{name}}-Satz für Bauleistungen: Zeilen mit „Ermäßigter MwSt.-Satz“ werden mit {{rate}} % besteuert.",
     "roundingOff": "keine",
-    "roundingCustom": "eigen"
+    "roundingCustom": "eigen",
+    "hoursAllFixed": "Alle Stunden in diesem Kapitel ({{fixed}}) sind fest: Sie haben keine Norm und werden daher nicht skaliert. Ändern Sie die Stunden in den Zeilen selbst.",
+    "hoursBelowFixed": "Dieses Kapitel hat bereits {{fixed}} Stunden ohne Norm (z. B. Einheit Std. mit eigenem Stundenlohn). Diese werden nicht skaliert, geben Sie also mindestens {{fixed}} ein."
   },
   "undo": {
     "moveRow": "Zeile verschieben",

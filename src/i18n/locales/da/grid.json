@@ -219,7 +219,9 @@
     "finalAmountTitle": "Indtast slutbeløbet ekskl. moms (inkl. tillæg): afrundingen bliver automatisk differencen; ryd feltet for at afrunde automatisk",
     "noReducedRate": "{{country}} har ingen nedsat {{name}}-sats for byggeri: rækker markeret med \"Lav momssats\" betaler {{rate}} %.",
     "roundingOff": "ingen",
-    "roundingCustom": "eget"
+    "roundingCustom": "eget",
+    "hoursAllFixed": "Alle timer i dette kapitel ({{fixed}}) er faste: de har ingen norm, så de skaleres ikke. Ret timerne på selve linjerne.",
+    "hoursBelowFixed": "Dette kapitel har allerede {{fixed}} timer uden norm (f.eks. enhed time med egen timeløn). De skaleres ikke, så skriv mindst {{fixed}}."
   },
   "undo": {
     "moveRow": "Flyt linje",

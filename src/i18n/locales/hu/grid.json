@@ -219,7 +219,9 @@
     "finalAmountTitle": "Adja meg a végleges összeget áfa nélkül (felárakkal): a kerekítés automatikusan a különbözet lesz; hagyja üresen az automatikus kerekítéshez",
     "noReducedRate": "{{country}} nem alkalmaz kedvezményes {{name}}-kulcsot az építőiparban: a „Kedvezményes áfakulcs” jelölésű sorokra {{rate}}% vonatkozik.",
     "roundingOff": "nincs",
-    "roundingCustom": "saját"
+    "roundingCustom": "saját",
+    "hoursAllFixed": "Ebben a fejezetben minden óra ({{fixed}}) fix: nincs normájuk, ezért nem skálázódnak. Az órákat magukon a soroknál módosítsa.",
+    "hoursBelowFixed": "Ebben a fejezetben már {{fixed}} óra van norma nélkül (pl. óra egység saját órabérrel). Ezek nem skálázódnak, ezért írjon be legalább {{fixed}} értéket."
   },
   "undo": {
     "moveRow": "Sor mozgatása",

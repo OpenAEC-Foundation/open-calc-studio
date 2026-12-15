@@ -219,7 +219,9 @@
     "finalAmountTitle": "Eindbedrag excl. btw (incl. opslagen) invullen: de afronding wordt automatisch het verschil; leegmaken = automatisch afronden",
     "noReducedRate": "{{country}} heeft geen verlaagd {{name}}-tarief voor de bouw: rijen op laag betalen {{rate}}%.",
     "roundingOff": "geen",
-    "roundingCustom": "eigen"
+    "roundingCustom": "eigen",
+    "hoursAllFixed": "De uren in dit hoofdstuk ({{fixed}}) staan allemaal vast: ze hebben geen norm, dus ze schalen niet mee. Pas de uren op de regels zelf aan.",
+    "hoursBelowFixed": "Dit hoofdstuk heeft al {{fixed}} uur zonder norm (bijvoorbeeld eenheid uur met een eigen uurloon). Die schalen niet mee, dus typ minstens {{fixed}}."
   },
   "undo": {
     "moveRow": "Verplaats rij",

@@ -112,7 +112,7 @@
       "unit": "uur",
       "quantity": 14,
       "materialPrice": null,
-      "laborPrice": 60,
+      "laborPrice": null,
       "unitPrice": 60,
       "total": 840,
       "isCollapsed": false,
@@ -125,11 +125,11 @@
       "normQuantity": null,
       "normFactor": null,
       "normDivisor": null,
-      "normUnitPrice": null,
+      "normUnitPrice": 60,
       "resourceType": "arbeid",
       "resourceLibraryId": null,
       "verrekenbaar": null,
-      "tariefGroep": "B"
+      "tariefGroep": null
     },
     {
       "id": "en-ch02",
@@ -336,7 +336,7 @@
       "unit": "uur",
       "quantity": 82,
       "materialPrice": null,
-      "laborPrice": 60,
+      "laborPrice": null,
       "unitPrice": 60,
       "total": 4920,
       "isCollapsed": false,
@@ -349,11 +349,11 @@
       "normQuantity": null,
       "normFactor": null,
       "normDivisor": null,
-      "normUnitPrice": null,
+      "normUnitPrice": 60,
       "resourceType": "arbeid",
       "resourceLibraryId": null,
       "verrekenbaar": null,
-      "tariefGroep": "B"
+      "tariefGroep": null
     },
     {
       "id": "en-ch04",

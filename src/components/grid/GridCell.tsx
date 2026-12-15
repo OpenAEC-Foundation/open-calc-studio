@@ -14,6 +14,7 @@ import { useVariantItems } from '@/hooks/useVariantItems';
 import { isDirectHourLine, regelHours } from '@/services/calculation/labourHours';
 import { uiText } from '@/i18n/uiText';
 import { resourceTypeLabel } from './resourceTypeLabel';
+import { regelKostenEd } from '@/services/grid/cellValue';
 
 // Eén opzoektabel per items-lijst, gedeeld door alle cellen (geen find per cel).
 const itemIndex = new WeakMap<CostItem[], Map<string, CostItem>>();
@@ -241,11 +242,9 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
       case 'resourceType':
         return isRegel && item.resourceType ? resourceTypeLabel(item.resourceType, t) : '';
       case 'kostenEd': {
-        // Kosten per eenheid: kosteneh = normUnitPrice + laborPrice
+        // Kosten per eenheid, zelfde model als de calculator (regelKostenEd).
         if (isRegel) {
-          const nup = item.normUnitPrice ?? 0;
-          const lab = item.laborPrice ?? 0;
-          const kostenEh = nup + lab;
+          const kostenEh = regelKostenEd(item);
           return kostenEh ? formatCurrency(kostenEh, currency) : '';
         }
         if (isBgr || isBwk) {
@@ -319,6 +318,9 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
         if (isRegel) {
           const nup = item.normUnitPrice ?? 0;
           const lab = item.laborPrice ?? 0;
+          // Norm zonder loon: de regel rekent norm ÷ capaciteit × prijs; de
+          // formule prijs + loon zou dan niet kloppen.
+          if (!(lab > 0 || (item.normQuantity ?? 0) === 0)) return '';
           return t('common:tooltip.costPerUnitFormula', { price: fmtC(nup), labor: fmtC(lab), result: fmtC(nup + lab) });
         }
         return '';

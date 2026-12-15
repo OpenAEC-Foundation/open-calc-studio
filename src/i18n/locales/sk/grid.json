@@ -219,7 +219,9 @@
     "finalAmountTitle": "Zadajte konečnú sumu bez DPH (vrátane prirážok): zaokrúhlenie sa automaticky stane rozdielom; vymazaním sa bude zaokrúhľovať automaticky",
     "noReducedRate": "Krajina {{country}} nemá pre stavebníctvo zníženú sadzbu {{name}}: na riadky označené „Znížená sadzba DPH“ sa uplatňuje {{rate}} %.",
     "roundingOff": "žiadne",
-    "roundingCustom": "vlastné"
+    "roundingCustom": "vlastné",
+    "hoursAllFixed": "Všetky hodiny v tejto kapitole ({{fixed}}) sú pevné: nemajú normu, takže sa neprepočítavajú. Zmeňte hodiny priamo na riadkoch.",
+    "hoursBelowFixed": "Táto kapitola už má {{fixed}} hodín bez normy (napr. jednotka h s vlastnou hodinovou mzdou). Tie sa neprepočítavajú, zadajte preto aspoň {{fixed}}."
   },
   "undo": {
     "moveRow": "Presun riadku",
