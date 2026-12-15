@@ -74,7 +74,7 @@ const WPCALC_COLUMN_DEFS: ColumnDef[] = [
   { key: 'normUnitPrice', labelKey: 'columns.price', abbrKey: 'abbr.price', width: 70, minWidth: 50, editable: true, type: 'currency', align: 'right', tooltipKey: 'tooltips.wpPrice' },
   { key: 'productienorm', labelKey: 'columns.norm', abbrKey: 'abbr.norm', width: 60, minWidth: 40, editable: true, type: 'number', align: 'right', tooltipKey: 'tooltips.wpNorm' },
   { key: 'uren', labelKey: 'columns.hours', abbrKey: 'abbr.hours', width: 60, minWidth: 45, editable: true, type: 'number', align: 'right', tooltipKey: 'tooltips.wpHours' },
-  { key: 'tarief', labelKey: 'columns.tarief', abbrKey: 'abbr.tarief', width: 45, minWidth: 35, editable: true, type: 'tarief-select', align: 'center', tooltipKey: 'tooltips.wpTarief' },
+  { key: 'tarief', labelKey: 'columns.tarief', abbrKey: 'abbr.tarief', width: 70, minWidth: 50, editable: true, type: 'tarief-select', align: 'center', tooltipKey: 'tooltips.wpTarief' },
   { key: 'arbeidTotal', labelKey: 'columns.labour', abbrKey: 'abbr.labour', width: 80, minWidth: 50, editable: false, type: 'computed', align: 'right', tooltipKey: 'tooltips.wpLabour' },
   { key: 'materiaalTotal', labelKey: 'columns.material', abbrKey: 'abbr.material', width: 80, minWidth: 50, editable: false, type: 'computed', align: 'right', tooltipKey: 'tooltips.wpMaterial' },
   { key: 'materieelTotal', labelKey: 'columns.equipment', abbrKey: 'abbr.equipment', width: 80, minWidth: 50, editable: false, type: 'computed', align: 'right', tooltipKey: 'tooltips.wpEquipment' },

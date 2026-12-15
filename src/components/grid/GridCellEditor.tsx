@@ -3,8 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { RESOURCE_TYPE_OPTIONS, resourceTypeLabel } from './resourceTypeLabel';
 import { COST_UNITS, columnFieldKey, getColumnsForView, hiddenByQuantityToggle, isCellEditable, isColumnHidden } from './gridConstants';
 import { formatUnit } from '@/i18n/formatUnit';
-import { formatCurrency, formatNumberForEdit } from '@/utils/formatting';
-import { effectiveTarieven } from '@/services/calculation/calculator';
+import { formatNumberForEdit } from '@/utils/formatting';
 import { useAppStore } from '@/state/appStore';
 import { isContainerRowType } from '@/types/costModel';
 import type { CostItem } from '@/types/costModel';
@@ -303,13 +302,13 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
   }
 
   const tariefListId = isTarief ? `grid-tarief-${item.id}` : undefined;
-  const rates = isTarief ? effectiveTarieven(schedule) : null;
   return (
     <>
-    {isTarief && rates && (
+    {isTarief && (
       <datalist id={tariefListId}>
         {(['A', 'B', 'C'] as const).map((g) => (
-          <option key={g} value={g} label={`${g} · ${formatCurrency(rates[g] ?? 0, schedule.currency)}`} />
+          // Geen bedrag in het label: anders past "82" op C en kiest de browser C.
+          <option key={g} value={g} />
         ))}
       </datalist>
     )}
