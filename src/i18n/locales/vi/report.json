@@ -113,13 +113,13 @@
     "subtotal1": "Cộng 1",
     "subtotal2": "Cộng 2",
     "directCosts": "Cộng chi phí trực tiếp (giá thành)",
-    "contractSumExclVat": "Giá nhận thầu chưa thuế GTGT",
-    "totalExclVat": "Tổng chưa thuế GTGT",
-    "totalInclVat": "Tổng đã gồm thuế GTGT",
-    "vatLowPct": "Thuế GTGT thấp {{pct}}%",
-    "vatPct": "Thuế GTGT {{pct}}%",
+    "contractSumExclVat": "Giá nhận thầu chưa {{taxName, tax:thuế GTGT}}",
+    "totalExclVat": "Tổng chưa {{taxName, tax:thuế GTGT}}",
+    "totalInclVat": "Tổng đã gồm {{taxName, tax:thuế GTGT}}",
+    "vatLowPct": "{{taxName, tax:Thuế GTGT}} thấp {{pct}}%",
+    "vatPct": "{{taxName, tax:Thuế GTGT}} {{pct}}%",
     "budgetTotal": "Tổng dự toán",
-    "budgetTotalExclVat": "Tổng dự toán (chưa thuế GTGT)"
+    "budgetTotalExclVat": "Tổng dự toán (chưa {{taxName, tax:thuế GTGT}})"
   },
   "summary": {
     "title": "Tổng hợp",
@@ -133,24 +133,24 @@
     "risk": "Rủi ro:",
     "profit": "Lợi nhuận:",
     "insurance": "Bảo hiểm:",
-    "vatLow": "Thuế GTGT thấp:",
-    "vatHigh": "Thuế GTGT chuẩn:",
-    "totalExclVat": "Tổng chưa thuế GTGT:",
-    "totalInclVat": "Tổng giá đã gồm thuế GTGT:"
+    "vatLow": "{{taxName, tax:Thuế GTGT}} thấp:",
+    "vatHigh": "{{taxName, tax:Thuế GTGT}} chuẩn:",
+    "totalExclVat": "Tổng chưa {{taxName, tax:thuế GTGT}}:",
+    "totalInclVat": "Tổng giá đã gồm {{taxName, tax:thuế GTGT}}:"
   },
   "staart": {
     "title": "Chi phí cộng thêm",
     "allCosts": "Tất cả chi phí",
     "transport": "(Mang sang)",
     "rounding": "Làm tròn",
-    "totalExclVat": "Tổng chưa thuế GTGT",
-    "vatBase": "Cơ sở tính thuế GTGT",
-    "vatBaseHigh": "Cơ sở tính thuế GTGT chuẩn",
-    "vatBaseLow": "Cơ sở tính thuế GTGT thấp",
-    "vatHigh": "Thuế GTGT chuẩn",
-    "vatLow": "Thuế GTGT thấp",
-    "totalVat": "Tổng thuế GTGT",
-    "totalInclVat": "Tổng đã gồm thuế GTGT"
+    "totalExclVat": "Tổng chưa {{taxName, tax:thuế GTGT}}",
+    "vatBase": "Cơ sở tính {{taxName, tax:thuế GTGT}}",
+    "vatBaseHigh": "Cơ sở tính {{taxName, tax:thuế GTGT}} chuẩn",
+    "vatBaseLow": "Cơ sở tính {{taxName, tax:thuế GTGT}} thấp",
+    "vatHigh": "{{taxName, tax:Thuế GTGT}} chuẩn",
+    "vatLow": "{{taxName, tax:Thuế GTGT}} thấp",
+    "totalVat": "Tổng {{taxName, tax:thuế GTGT}}",
+    "totalInclVat": "Tổng đã gồm {{taxName, tax:thuế GTGT}}"
   },
   "footer": {
     "page": "Trang {{page}} / {{total}}",
@@ -177,7 +177,7 @@
     "approval": "Đồng ý:",
     "images": "[{{count}} hình]",
     "totalOffer": "Chúng tôi có thể thực hiện công việc này với giá: {{amount}}",
-    "inclVatNote": "Số tiền này đã bao gồm thuế GTGT ({{rate}}).",
-    "inclVatNoteMixed": "Số tiền này đã bao gồm thuế GTGT."
+    "inclVatNote": "Số tiền này đã bao gồm {{taxName, tax:thuế GTGT}} ({{rate}}).",
+    "inclVatNoteMixed": "Số tiền này đã bao gồm {{taxName, tax:thuế GTGT}}."
   }
 }

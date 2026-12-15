@@ -129,10 +129,10 @@
   "expand": "ຂະຫຍາຍອອກ",
   "collapse": "ຫຍໍ້ເຂົ້າ",
   "vat": {
-    "lowBadge": "VAT ຕ່ຳ",
-    "highBadge": "VAT ສູງ",
-    "lowBadgeTitle": "ອັດຕາ VAT ຕ່ຳ — ສ່ວນປະກອບນີ້ (ລວມທັງແຖວພາຍໃນ) ຈະຖືກຄິດໄລ່ເຂົ້າໃນຖານ VAT ຕ່ຳ",
-    "highBadgeTitle": "ອັດຕາ VAT ສູງ (ເຈາະຈົງ) — ກຳນົດທັບພາຍໃນສ່ວນປະກອບທີ່ມີອັດຕາຕ່ຳ"
+    "lowBadge": "{{taxName, tax:VAT}} ຕ່ຳ",
+    "highBadge": "{{taxName, tax:VAT}} ສູງ",
+    "lowBadgeTitle": "ອັດຕາ {{taxName, tax:VAT}} ຕ່ຳ — ສ່ວນປະກອບນີ້ (ລວມທັງແຖວພາຍໃນ) ຈະຖືກຄິດໄລ່ເຂົ້າໃນຖານ {{taxName, tax:VAT}} ຕ່ຳ",
+    "highBadgeTitle": "ອັດຕາ {{taxName, tax:VAT}} ສູງ (ເຈາະຈົງ) — ກຳນົດທັບພາຍໃນສ່ວນປະກອບທີ່ມີອັດຕາຕ່ຳ"
   },
   "row": {
     "dragHandleTitle": "ຄລິກເພື່ອເລືອກແຖວ; ລາກເພື່ອຍ້າຍ (ຍ້າຍໄປໝວດອື່ນໄດ້ຄືກັນ)"
@@ -144,9 +144,9 @@
     "removeExcelLink": "ລຶບການເຊື່ອມຕໍ່ Excel",
     "linkQuantity": "🔗 ເຊື່ອມຕໍ່ປະລິມານ (ຕາຕະລາງ/PDF/IFC)...",
     "removeQuantityLink": "ລຶບການເຊື່ອມຕໍ່ປະລິມານ",
-    "vatInherit": "ສືບທອດອັດຕາ VAT (ຄ່າເລີ່ມຕົ້ນສູງ)",
-    "vatHigh": "ອັດຕາ VAT ສູງ",
-    "vatLow": "ອັດຕາ VAT ຕ່ຳ"
+    "vatInherit": "ສືບທອດອັດຕາ {{taxName, tax:VAT}} (ຄ່າເລີ່ມຕົ້ນສູງ)",
+    "vatHigh": "ອັດຕາ {{taxName, tax:VAT}} ສູງ",
+    "vatLow": "ອັດຕາ {{taxName, tax:VAT}} ຕ່ຳ"
   },
   "columnMenu": {
     "hideColumn": "ເຊື່ອງຖັນ “{{name}}”",
@@ -221,10 +221,10 @@
     "totalColumns": "ຖັນລວມ:",
     "totalCostPrice": "ລາຄາຕົ້ນທຶນລວມ:",
     "rounding": "ການປັດເສດ",
-    "totalExclVatInclMarkups": "ລວມບໍ່ມີ VAT ແຕ່ລວມສ່ວນເພີ່ມ/ກຳໄລ:",
-    "totalInclVat": "ລາຄາລວມ VAT:",
+    "totalExclVatInclMarkups": "ລວມບໍ່ມີ {{taxName, tax:VAT}} ແຕ່ລວມສ່ວນເພີ່ມ/ກຳໄລ:",
+    "totalInclVat": "ລາຄາລວມ {{taxName, tax:VAT}}:",
     "noTailCosts": "ບໍ່ມີການກຳນົດຕົ້ນທຶນທາງອ້ອມ",
-    "roundingStepTitle": "ຂັ້ນຕອນສຳລັບການປັດເສດອັດຕະໂນມັດຂອງຍອດລວມບໍ່ມີ VAT",
+    "roundingStepTitle": "ຂັ້ນຕອນສຳລັບການປັດເສດອັດຕະໂນມັດຂອງຍອດລວມບໍ່ມີ {{taxName, tax:VAT}}",
     "roundingNone": "ບໍ່ປັດເສດ",
     "roundTo1": "ຮອດ {{amount}}",
     "roundTo10": "ຮອດ {{amount}}",
@@ -234,9 +234,9 @@
     "roundingAmountTitle": "ປ້ອນຈຳນວນເງິນປັດເສດ (ລາຍການປິດທ້າຍຄົງທີ່); ລຶບອອກເພື່ອປັດເສດອັດຕະໂນມັດ",
     "over": "ເທິງ",
     "basePlaceholder": "ຖານ",
-    "vatBaseComputedTitle": "ຖານຄິດໄລ່ຈາກສ່ວນປະກອບທີ່ໝາຍເປັນ \"VAT ຕ່ຳ\" (ຄລິກຂວາໃສ່ແຖວໃນຕາຕະລາງ), ຕາມອັດຕາສ່ວນລວມສ່ວນເພີ່ມ/ກຳໄລ.",
-    "vatBaseManualTitle": "ຖານ (ຈຳນວນເງິນບໍ່ລວມ VAT) ທີ່ນຳໃຊ້ອັດຕາຕ່ຳ; ສ່ວນທີ່ເຫຼືອຈະໃຊ້ອັດຕາສູງ. ລຶບອອກ = ບໍ່ມີສ່ວນອັດຕາຕ່ຳ. ຄຳແນະນຳ: ໝາຍສ່ວນປະກອບຜ່ານຄລິກຂວາ → ອັດຕາ VAT ຕ່ຳ.",
-    "finalAmountTitle": "ປ້ອນຈຳນວນເງິນສຸດທ້າຍບໍ່ລວມ VAT (ລວມສ່ວນເພີ່ມ/ກຳໄລ): ການປັດເສດຈະກາຍເປັນສ່ວນຕ່າງໂດຍອັດຕະໂນມັດ; ລຶບອອກເພື່ອປັດເສດອັດຕະໂນມັດ",
+    "vatBaseComputedTitle": "ຖານຄິດໄລ່ຈາກສ່ວນປະກອບທີ່ໝາຍເປັນ \"{{taxName, tax:VAT}} ຕ່ຳ\" (ຄລິກຂວາໃສ່ແຖວໃນຕາຕະລາງ), ຕາມອັດຕາສ່ວນລວມສ່ວນເພີ່ມ/ກຳໄລ.",
+    "vatBaseManualTitle": "ຖານ (ຈຳນວນເງິນບໍ່ລວມ {{taxName, tax:VAT}}) ທີ່ນຳໃຊ້ອັດຕາຕ່ຳ; ສ່ວນທີ່ເຫຼືອຈະໃຊ້ອັດຕາສູງ. ລຶບອອກ = ບໍ່ມີສ່ວນອັດຕາຕ່ຳ. ຄຳແນະນຳ: ໝາຍສ່ວນປະກອບຜ່ານຄລິກຂວາ → ອັດຕາ {{taxName, tax:VAT}} ຕ່ຳ.",
+    "finalAmountTitle": "ປ້ອນຈຳນວນເງິນສຸດທ້າຍບໍ່ລວມ {{taxName, tax:VAT}} (ລວມສ່ວນເພີ່ມ/ກຳໄລ): ການປັດເສດຈະກາຍເປັນສ່ວນຕ່າງໂດຍອັດຕະໂນມັດ; ລຶບອອກເພື່ອປັດເສດອັດຕະໂນມັດ",
     "noReducedRate": "{{country}} ບໍ່ມີອັດຕາ {{name}} ຫຼຸດລົງສຳລັບການກໍ່ສ້າງ: ແຖວທີ່ໝາຍ \"ອັດຕາ VAT ຕ່ຳ\" ຈ່າຍ {{rate}}%.",
     "roundingOff": "ບໍ່ມີ",
     "roundingCustom": "ເອງ",
@@ -247,7 +247,7 @@
     "labourLine": "ເພີ່ມແຖວແຮງງານ",
     "moveRow": "ຍ້າຍແຖວ",
     "moveToChapter": "ຍ້າຍໄປໝວດ",
-    "vatRate": "ອັດຕາ VAT",
+    "vatRate": "ອັດຕາ {{taxName, tax:VAT}}",
     "excelLink": "ການເຊື່ອມຕໍ່ Excel",
     "quantityLink": "ການເຊື່ອມຕໍ່ປະລິມານ",
     "pickCode": "ເລືອກລະຫັດ",
@@ -261,8 +261,8 @@
     "totalHoursProrate": "ຊົ່ວໂມງລວມຕາມອັດຕາສ່ວນ",
     "tailPercentage": "ເປີເຊັນສ່ວນເພີ່ມ/ກຳໄລ",
     "roundingAuto": "ປັດເສດອັດຕະໂນມັດ",
-    "vatBaseClear": "ລຶບລ້າງຖານ VAT",
-    "vatBaseSet": "ກຳນົດຖານ VAT",
+    "vatBaseClear": "ລຶບລ້າງຖານ {{taxName, tax:VAT}}",
+    "vatBaseSet": "ກຳນົດຖານ {{taxName, tax:VAT}}",
     "finalAmountSet": "ກຳນົດຈຳນວນເງິນສຸດທ້າຍ",
     "roundingStep": "ຂັ້ນຕອນການປັດເສດ",
     "measurementLines": "ແກ້ໄຂແຖວການວັດແທກ"

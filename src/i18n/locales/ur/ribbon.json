@@ -239,7 +239,7 @@
   },
   "offerte": {
     "type": "قسم",
-    "particulier": "نجی کلائنٹ",
+    "particulier": "نجی کلائنٹ{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "سادہ",
     "sections": "حصے",

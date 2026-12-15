@@ -113,13 +113,13 @@
     "subtotal1": "Subtotale 1",
     "subtotal2": "Subtotale 2",
     "directCosts": "Subtotale costi diretti (costo)",
-    "contractSumExclVat": "Importo contrattuale IVA esclusa",
-    "totalExclVat": "Totale IVA esclusa",
-    "totalInclVat": "Totale IVA inclusa",
-    "vatLowPct": "IVA ridotta {{pct}}%",
-    "vatPct": "IVA {{pct}}%",
+    "contractSumExclVat": "Importo contrattuale {{taxName, tax:IVA}} esclusa",
+    "totalExclVat": "Totale {{taxName, tax:IVA}} esclusa",
+    "totalInclVat": "Totale {{taxName, tax:IVA}} inclusa",
+    "vatLowPct": "{{taxName, tax:IVA}} ridotta {{pct}}%",
+    "vatPct": "{{taxName, tax:IVA}} {{pct}}%",
     "budgetTotal": "Totale computo",
-    "budgetTotalExclVat": "Totale computo (IVA esclusa)"
+    "budgetTotalExclVat": "Totale computo ({{taxName, tax:IVA}} esclusa)"
   },
   "summary": {
     "title": "Riepilogo",
@@ -133,24 +133,24 @@
     "risk": "Rischio:",
     "profit": "Utile:",
     "insurance": "Assicurazione:",
-    "vatLow": "IVA ridotta:",
-    "vatHigh": "IVA ordinaria:",
-    "totalExclVat": "Totale IVA esclusa:",
-    "totalInclVat": "Prezzo totale IVA inclusa:"
+    "vatLow": "{{taxName, tax:IVA}} ridotta:",
+    "vatHigh": "{{taxName, tax:IVA}} ordinaria:",
+    "totalExclVat": "Totale {{taxName, tax:IVA}} esclusa:",
+    "totalInclVat": "Prezzo totale {{taxName, tax:IVA}} inclusa:"
   },
   "staart": {
     "title": "Maggiorazioni",
     "allCosts": "Tutti i costi",
     "transport": "(Riporto)",
     "rounding": "Arrotondamento",
-    "totalExclVat": "Totale IVA esclusa",
-    "vatBase": "Imponibile IVA",
-    "vatBaseHigh": "Imponibile IVA ordinaria",
-    "vatBaseLow": "Imponibile IVA ridotta",
-    "vatHigh": "IVA ordinaria",
-    "vatLow": "IVA ridotta",
-    "totalVat": "Totale IVA",
-    "totalInclVat": "Totale IVA inclusa"
+    "totalExclVat": "Totale {{taxName, tax:IVA}} esclusa",
+    "vatBase": "Imponibile {{taxName, tax:IVA}}",
+    "vatBaseHigh": "Imponibile {{taxName, tax:IVA}} ordinaria",
+    "vatBaseLow": "Imponibile {{taxName, tax:IVA}} ridotta",
+    "vatHigh": "{{taxName, tax:IVA}} ordinaria",
+    "vatLow": "{{taxName, tax:IVA}} ridotta",
+    "totalVat": "Totale {{taxName, tax:IVA}}",
+    "totalInclVat": "Totale {{taxName, tax:IVA}} inclusa"
   },
   "footer": {
     "page": "Pagina {{page}} / {{total}}",
@@ -177,7 +177,7 @@
     "approval": "Per accettazione:",
     "images": "[{{count}} imm.]",
     "totalOffer": "Possiamo eseguire questi lavori per: {{amount}}",
-    "inclVatNote": "L'importo è comprensivo di IVA ({{rate}}).",
-    "inclVatNoteMixed": "L'importo è comprensivo di IVA."
+    "inclVatNote": "L'importo è comprensivo di {{taxName, tax:IVA}} ({{rate}}).",
+    "inclVatNoteMixed": "L'importo è comprensivo di {{taxName, tax:IVA}}."
   }
 }

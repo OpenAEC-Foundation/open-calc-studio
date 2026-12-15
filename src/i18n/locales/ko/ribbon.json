@@ -239,7 +239,7 @@
   },
   "offerte": {
     "type": "유형",
-    "particulier": "개인 고객",
+    "particulier": "개인 고객{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "간이",
     "sections": "섹션",

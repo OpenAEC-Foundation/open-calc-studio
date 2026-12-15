@@ -129,10 +129,10 @@
   "expand": "展開",
   "collapse": "折りたたむ",
   "vat": {
-    "lowBadge": "軽減税率",
-    "highBadge": "標準税率",
-    "lowBadgeTitle": "軽減消費税率 — この部分（下位の行を含む）は軽減税率の課税標準に算入されます",
-    "highBadgeTitle": "標準消費税率（明示指定）— 軽減税率の部分内での上書き設定"
+    "lowBadge": "軽減税率{{taxName, tax:__optional__}}",
+    "highBadge": "標準税率{{taxName, tax:__optional__}}",
+    "lowBadgeTitle": "軽減{{taxName, tax:消費税}}率 — この部分（下位の行を含む）は軽減税率の課税標準に算入されます",
+    "highBadgeTitle": "標準{{taxName, tax:消費税}}率（明示指定）— 軽減税率の部分内での上書き設定"
   },
   "row": {
     "dragHandleTitle": "クリックで行を選択、ドラッグで移動できます（他の章へも移動可）"
@@ -144,9 +144,9 @@
     "removeExcelLink": "Excel リンクを解除",
     "linkQuantity": "🔗 数量をリンク（スプレッドシート/PDF/IFC）…",
     "removeQuantityLink": "数量リンクを解除",
-    "vatInherit": "消費税率を継承（既定は標準税率）",
-    "vatHigh": "標準消費税率",
-    "vatLow": "軽減消費税率"
+    "vatInherit": "{{taxName, tax:消費税}}率を継承（既定は標準税率）",
+    "vatHigh": "標準{{taxName, tax:消費税}}率",
+    "vatLow": "軽減{{taxName, tax:消費税}}率"
   },
   "columnMenu": {
     "hideColumn": "列「{{name}}」を非表示",
@@ -221,10 +221,10 @@
     "totalColumns": "列の合計：",
     "totalCostPrice": "原価合計：",
     "rounding": "端数処理",
-    "totalExclVatInclMarkups": "合計（消費税抜き・諸経費込み）：",
-    "totalInclVat": "総額（消費税込み）：",
+    "totalExclVatInclMarkups": "合計（{{taxName, tax:消費税}}抜き・諸経費込み）：",
+    "totalInclVat": "総額（{{taxName, tax:消費税}}込み）：",
     "noTailCosts": "諸経費が設定されていません",
-    "roundingStepTitle": "消費税抜き合計の自動端数処理の単位",
+    "roundingStepTitle": "{{taxName, tax:消費税}}抜き合計の自動端数処理の単位",
     "roundingNone": "端数処理なし",
     "roundTo1": "{{amount}} 単位",
     "roundTo10": "{{amount}} 単位",
@@ -234,9 +234,9 @@
     "roundingAmountTitle": "端数調整額を入力します（固定の調整額）。空欄にすると自動で端数処理します",
     "over": "対象",
     "basePlaceholder": "課税標準",
-    "vatBaseComputedTitle": "課税標準は「軽減税率」と印を付けた部分（表で行を右クリック）から諸経費込みで比例計算されます。",
-    "vatBaseManualTitle": "軽減税率を適用する課税標準（消費税抜き金額）。残りには標準税率が適用されます。空欄 = 軽減税率の対象なし。ヒント：右クリック →「軽減消費税率」で印を付けられます。",
-    "finalAmountTitle": "最終金額（消費税抜き・諸経費込み）を入力すると、端数調整額が自動的に差額になります。空欄にすると自動で端数処理します",
+    "vatBaseComputedTitle": "課税標準は「軽減税率」と印を付けた部分（表で行を右クリック）から諸経費込みで比例計算されます。{{taxName, tax:__optional__}}",
+    "vatBaseManualTitle": "軽減税率を適用する課税標準（{{taxName, tax:消費税}}抜き金額）。残りには標準税率が適用されます。空欄 = 軽減税率の対象なし。ヒント：右クリック →「軽減{{taxName, tax:消費税}}率」で印を付けられます。",
+    "finalAmountTitle": "最終金額（{{taxName, tax:消費税}}抜き・諸経費込み）を入力すると、端数調整額が自動的に差額になります。空欄にすると自動で端数処理します",
     "noReducedRate": "{{country}} には建設向けの軽減{{name}}率がありません。「軽減消費税率」が付いた行には {{rate}}% が適用されます。",
     "roundingOff": "なし",
     "roundingCustom": "手入力",
@@ -247,7 +247,7 @@
     "labourLine": "労務行を追加",
     "moveRow": "行の移動",
     "moveToChapter": "章へ移動",
-    "vatRate": "消費税率",
+    "vatRate": "{{taxName, tax:消費税}}率",
     "excelLink": "Excel リンク",
     "quantityLink": "数量リンク",
     "pickCode": "コードの選択",
@@ -261,8 +261,8 @@
     "totalHoursProrate": "総工数を比例配分",
     "tailPercentage": "諸経費率",
     "roundingAuto": "自動端数処理",
-    "vatBaseClear": "課税標準をクリア",
-    "vatBaseSet": "課税標準の設定",
+    "vatBaseClear": "課税標準をクリア{{taxName, tax:__optional__}}",
+    "vatBaseSet": "課税標準の設定{{taxName, tax:__optional__}}",
     "finalAmountSet": "最終金額の設定",
     "roundingStep": "端数処理の単位",
     "measurementLines": "数量明細行を編集"

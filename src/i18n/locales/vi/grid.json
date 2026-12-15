@@ -129,10 +129,10 @@
   "expand": "Mở rộng",
   "collapse": "Thu gọn",
   "vat": {
-    "lowBadge": "GTGT thấp",
-    "highBadge": "GTGT chuẩn",
-    "lowBadgeTitle": "Thuế suất GTGT thấp — phần này (kể cả các dòng con) được tính vào cơ sở tính thuế suất thấp",
-    "highBadgeTitle": "Thuế suất GTGT chuẩn (chỉ định rõ) — ghi đè bên trong một phần đang áp thuế suất thấp"
+    "lowBadge": "{{taxName, tax:GTGT}} thấp",
+    "highBadge": "{{taxName, tax:GTGT}} chuẩn",
+    "lowBadgeTitle": "Thuế suất {{taxName, tax:GTGT}} thấp — phần này (kể cả các dòng con) được tính vào cơ sở tính thuế suất thấp",
+    "highBadgeTitle": "Thuế suất {{taxName, tax:GTGT}} chuẩn (chỉ định rõ) — ghi đè bên trong một phần đang áp thuế suất thấp"
   },
   "row": {
     "dragHandleTitle": "Bấm để chọn dòng; kéo để di chuyển (cũng sang chương khác được)"
@@ -144,9 +144,9 @@
     "removeExcelLink": "Bỏ liên kết Excel",
     "linkQuantity": "🔗 Liên kết khối lượng (trang tính/PDF/IFC)...",
     "removeQuantityLink": "Bỏ liên kết khối lượng",
-    "vatInherit": "Kế thừa thuế suất GTGT (mặc định: chuẩn)",
-    "vatHigh": "Thuế suất GTGT chuẩn",
-    "vatLow": "Thuế suất GTGT thấp"
+    "vatInherit": "Kế thừa thuế suất {{taxName, tax:GTGT}} (mặc định: chuẩn)",
+    "vatHigh": "Thuế suất {{taxName, tax:GTGT}} chuẩn",
+    "vatLow": "Thuế suất {{taxName, tax:GTGT}} thấp"
   },
   "columnMenu": {
     "hideColumn": "Ẩn cột “{{name}}”",
@@ -221,10 +221,10 @@
     "totalColumns": "Tổng theo cột:",
     "totalCostPrice": "Tổng giá thành:",
     "rounding": "Làm tròn",
-    "totalExclVatInclMarkups": "Tổng chưa thuế GTGT, đã gồm chi phí cộng thêm:",
-    "totalInclVat": "Tổng giá đã gồm thuế GTGT:",
+    "totalExclVatInclMarkups": "Tổng chưa {{taxName, tax:thuế GTGT}}, đã gồm chi phí cộng thêm:",
+    "totalInclVat": "Tổng giá đã gồm {{taxName, tax:thuế GTGT}}:",
     "noTailCosts": "Chưa thiết lập chi phí gián tiếp",
-    "roundingStepTitle": "Bước làm tròn tự động của tổng chưa thuế GTGT",
+    "roundingStepTitle": "Bước làm tròn tự động của tổng chưa {{taxName, tax:thuế GTGT}}",
     "roundingNone": "không làm tròn",
     "roundTo1": "đến {{amount}}",
     "roundTo10": "đến {{amount}}",
@@ -234,9 +234,9 @@
     "roundingAmountTitle": "Nhập một số tiền làm tròn (khoản chốt cố định); xóa trống để làm tròn tự động",
     "over": "trên",
     "basePlaceholder": "cơ sở",
-    "vatBaseComputedTitle": "Cơ sở tính thuế được tính từ các phần đánh dấu \"GTGT thấp\" (bấm chuột phải vào một dòng trong bảng), theo tỷ lệ và đã gồm chi phí cộng thêm.",
-    "vatBaseManualTitle": "Cơ sở tính thuế (số tiền chưa thuế GTGT) áp thuế suất thấp; phần còn lại áp thuế suất chuẩn. Để trống = không có phần thuế suất thấp. Mẹo: đánh dấu các phần bằng cách bấm chuột phải → Thuế suất GTGT thấp.",
-    "finalAmountTitle": "Nhập số tiền cuối cùng chưa thuế GTGT (đã gồm chi phí cộng thêm): phần làm tròn sẽ tự động thành chênh lệch; xóa trống để làm tròn tự động",
+    "vatBaseComputedTitle": "Cơ sở tính thuế được tính từ các phần đánh dấu \"{{taxName, tax:GTGT}} thấp\" (bấm chuột phải vào một dòng trong bảng), theo tỷ lệ và đã gồm chi phí cộng thêm.",
+    "vatBaseManualTitle": "Cơ sở tính thuế (số tiền chưa {{taxName, tax:thuế GTGT}}) áp thuế suất thấp; phần còn lại áp thuế suất chuẩn. Để trống = không có phần thuế suất thấp. Mẹo: đánh dấu các phần bằng cách bấm chuột phải → Thuế suất {{taxName, tax:GTGT}} thấp.",
+    "finalAmountTitle": "Nhập số tiền cuối cùng chưa {{taxName, tax:thuế GTGT}} (đã gồm chi phí cộng thêm): phần làm tròn sẽ tự động thành chênh lệch; xóa trống để làm tròn tự động",
     "noReducedRate": "{{country}} không có thuế suất {{name}} giảm cho xây dựng: các dòng được đánh dấu \"Thuế suất GTGT thấp\" chịu {{rate}}%.",
     "roundingOff": "không",
     "roundingCustom": "tự nhập",
@@ -247,7 +247,7 @@
     "labourLine": "Thêm dòng nhân công",
     "moveRow": "Di chuyển dòng",
     "moveToChapter": "Chuyển sang chương",
-    "vatRate": "Thuế suất GTGT",
+    "vatRate": "Thuế suất {{taxName, tax:GTGT}}",
     "excelLink": "Liên kết Excel",
     "quantityLink": "Liên kết khối lượng",
     "pickCode": "Chọn mã",
@@ -261,8 +261,8 @@
     "totalHoursProrate": "Tổng giờ công theo tỷ lệ",
     "tailPercentage": "Tỷ lệ chi phí cộng thêm",
     "roundingAuto": "Làm tròn tự động",
-    "vatBaseClear": "Xóa cơ sở tính thuế GTGT",
-    "vatBaseSet": "Đặt cơ sở tính thuế GTGT",
+    "vatBaseClear": "Xóa cơ sở tính {{taxName, tax:thuế GTGT}}",
+    "vatBaseSet": "Đặt cơ sở tính {{taxName, tax:thuế GTGT}}",
     "finalAmountSet": "Đặt số tiền cuối cùng",
     "roundingStep": "Bước làm tròn",
     "measurementLines": "Sửa dòng đo bóc"

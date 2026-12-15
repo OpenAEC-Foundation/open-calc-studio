@@ -129,10 +129,10 @@
   "expand": "Genişlet",
   "collapse": "Daralt",
   "vat": {
-    "lowBadge": "KDV düşük",
-    "highBadge": "KDV yüksek",
-    "lowBadgeTitle": "Düşük KDV oranı — bu kısım (iç içe satırlar dahil) düşük KDV matrahına sayılır",
-    "highBadgeTitle": "Yüksek KDV oranı (açık) — düşük oranlı bir kısım içinde geçersiz kılma"
+    "lowBadge": "{{taxName, tax:KDV}} düşük",
+    "highBadge": "{{taxName, tax:KDV}} yüksek",
+    "lowBadgeTitle": "Düşük {{taxName, tax:KDV}} oranı — bu kısım (iç içe satırlar dahil) düşük {{taxName, tax:KDV}} matrahına sayılır",
+    "highBadgeTitle": "Yüksek {{taxName, tax:KDV}} oranı (açık) — düşük oranlı bir kısım içinde geçersiz kılma"
   },
   "row": {
     "dragHandleTitle": "Satırı seçmek için tıklayın; taşımak için sürükleyin (başka bir bölüme de)"
@@ -144,9 +144,9 @@
     "removeExcelLink": "Excel bağlantısını kaldır",
     "linkQuantity": "🔗 Miktarı bağla (hesap tablosu/PDF/IFC)...",
     "removeQuantityLink": "Miktar bağlantısını kaldır",
-    "vatInherit": "KDV oranını devral (varsayılan yüksek)",
-    "vatHigh": "Yüksek KDV oranı",
-    "vatLow": "Düşük KDV oranı"
+    "vatInherit": "{{taxName, tax:KDV}} oranını devral (varsayılan yüksek)",
+    "vatHigh": "Yüksek {{taxName, tax:KDV}} oranı",
+    "vatLow": "Düşük {{taxName, tax:KDV}} oranı"
   },
   "columnMenu": {
     "hideColumn": "“{{name}}” sütununu gizle",
@@ -221,10 +221,10 @@
     "totalColumns": "Sütun toplamları:",
     "totalCostPrice": "Toplam maliyet bedeli:",
     "rounding": "Yuvarlama",
-    "totalExclVatInclMarkups": "Toplam (KDV hariç, giderler dahil):",
-    "totalInclVat": "Toplam fiyat (KDV dahil):",
+    "totalExclVatInclMarkups": "Toplam ({{taxName, tax:KDV}} hariç, giderler dahil):",
+    "totalInclVat": "Toplam fiyat ({{taxName, tax:KDV}} dahil):",
     "noTailCosts": "Tanımlı dolaylı gider yok",
-    "roundingStepTitle": "KDV hariç toplamın otomatik yuvarlanma adımı",
+    "roundingStepTitle": "{{taxName, tax:KDV}} hariç toplamın otomatik yuvarlanma adımı",
     "roundingNone": "yuvarlama yok",
     "roundTo1": "{{amount}}'e",
     "roundTo10": "{{amount}}'a",
@@ -234,9 +234,9 @@
     "roundingAmountTitle": "Bir yuvarlama tutarı girin (sabit kapanış kaydı); otomatik yuvarlama için temizleyin",
     "over": "üzerinden",
     "basePlaceholder": "matrah",
-    "vatBaseComputedTitle": "Matrah, \"KDV düşük\" olarak işaretlenen kısımlardan (tabloda bir satıra sağ tıklayın) giderler dahil oranlı olarak hesaplanır.",
-    "vatBaseManualTitle": "Düşük oranın uygulandığı matrah (KDV hariç tutar); kalan kısma yüksek oran uygulanır. Boş = düşük oranlı kısım yok. İpucu: kısımları sağ tık → Düşük KDV oranı ile işaretleyin.",
-    "finalAmountTitle": "Nihai tutarı (KDV hariç, giderler dahil) girin: yuvarlama otomatik olarak fark olur; otomatik yuvarlama için temizleyin",
+    "vatBaseComputedTitle": "Matrah, \"{{taxName, tax:KDV}} düşük\" olarak işaretlenen kısımlardan (tabloda bir satıra sağ tıklayın) giderler dahil oranlı olarak hesaplanır.",
+    "vatBaseManualTitle": "Düşük oranın uygulandığı matrah ({{taxName, tax:KDV}} hariç tutar); kalan kısma yüksek oran uygulanır. Boş = düşük oranlı kısım yok. İpucu: kısımları sağ tık → Düşük {{taxName, tax:KDV}} oranı ile işaretleyin.",
+    "finalAmountTitle": "Nihai tutarı ({{taxName, tax:KDV}} hariç, giderler dahil) girin: yuvarlama otomatik olarak fark olur; otomatik yuvarlama için temizleyin",
     "noReducedRate": "{{country}} inşaat için indirimli {{name}} oranı uygulamıyor: \"Düşük KDV oranı\" ile işaretlenen satırlara %{{rate}} uygulanır.",
     "roundingOff": "yok",
     "roundingCustom": "özel",
@@ -247,7 +247,7 @@
     "labourLine": "İşçilik satırı ekle",
     "moveRow": "Satırı taşı",
     "moveToChapter": "Bölüme taşı",
-    "vatRate": "KDV oranı",
+    "vatRate": "{{taxName, tax:KDV}} oranı",
     "excelLink": "Excel bağlantısı",
     "quantityLink": "Miktar bağlantısı",
     "pickCode": "Kod seç",
@@ -261,8 +261,8 @@
     "totalHoursProrate": "Toplam saatler oranlı",
     "tailPercentage": "Gider yüzdesi",
     "roundingAuto": "Otomatik yuvarlama",
-    "vatBaseClear": "KDV matrahını temizle",
-    "vatBaseSet": "KDV matrahını ayarla",
+    "vatBaseClear": "{{taxName, tax:KDV}} matrahını temizle",
+    "vatBaseSet": "{{taxName, tax:KDV}} matrahını ayarla",
     "finalAmountSet": "Nihai tutarı ayarla",
     "roundingStep": "Yuvarlama adımı",
     "measurementLines": "Metraj satırlarını düzenle"

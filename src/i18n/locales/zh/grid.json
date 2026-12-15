@@ -129,10 +129,10 @@
   "expand": "展开",
   "collapse": "折叠",
   "vat": {
-    "lowBadge": "低税率",
-    "highBadge": "标准税率",
-    "lowBadgeTitle": "低增值税率 —— 本部分（含其下所有行）计入低税率计税基数",
-    "highBadgeTitle": "标准增值税率（显式指定）—— 在低税率部分内的覆盖设置"
+    "lowBadge": "低税率{{taxName, tax:__optional__}}",
+    "highBadge": "标准税率{{taxName, tax:__optional__}}",
+    "lowBadgeTitle": "低{{taxName, tax:增值税}}率 —— 本部分（含其下所有行）计入低税率计税基数",
+    "highBadgeTitle": "标准{{taxName, tax:增值税}}率（显式指定）—— 在低税率部分内的覆盖设置"
   },
   "row": {
     "dragHandleTitle": "点击选中该行；拖动可移动（也可移到其他章节）"
@@ -144,9 +144,9 @@
     "removeExcelLink": "移除 Excel 关联",
     "linkQuantity": "🔗 关联工程量（电子表格/PDF/IFC）…",
     "removeQuantityLink": "移除工程量关联",
-    "vatInherit": "继承增值税率（默认标准税率）",
-    "vatHigh": "标准增值税率",
-    "vatLow": "低增值税率"
+    "vatInherit": "继承{{taxName, tax:增值税}}率（默认标准税率）",
+    "vatHigh": "标准{{taxName, tax:增值税}}率",
+    "vatLow": "低{{taxName, tax:增值税}}率"
   },
   "columnMenu": {
     "hideColumn": "隐藏列“{{name}}”",
@@ -221,10 +221,10 @@
     "totalColumns": "各列合计：",
     "totalCostPrice": "成本价合计：",
     "rounding": "舍入",
-    "totalExclVatInclMarkups": "合计（不含增值税，含取费）：",
-    "totalInclVat": "总价（含增值税）：",
+    "totalExclVatInclMarkups": "合计（不含{{taxName, tax:增值税}}，含取费）：",
+    "totalInclVat": "总价（含{{taxName, tax:增值税}}）：",
     "noTailCosts": "未设置间接费",
-    "roundingStepTitle": "不含增值税合计的自动舍入步长",
+    "roundingStepTitle": "不含{{taxName, tax:增值税}}合计的自动舍入步长",
     "roundingNone": "不舍入",
     "roundTo1": "取整到 {{amount}}",
     "roundTo10": "取整到 {{amount}}",
@@ -234,9 +234,9 @@
     "roundingAmountTitle": "输入舍入金额（固定调整额）；清空则自动舍入",
     "over": "基于",
     "basePlaceholder": "基数",
-    "vatBaseComputedTitle": "基数由标记为“低税率”的部分（在表格中右键单击某行）按比例计算，含取费。",
-    "vatBaseManualTitle": "适用低税率的基数（不含增值税金额）；其余部分适用标准税率。清空 = 无低税率部分。提示：右键单击 → 低增值税率 来标记。",
-    "finalAmountTitle": "输入最终金额（不含增值税，含取费）：舍入额将自动取差额；清空则自动舍入",
+    "vatBaseComputedTitle": "基数由标记为“低税率”的部分（在表格中右键单击某行）按比例计算，含取费。{{taxName, tax:__optional__}}",
+    "vatBaseManualTitle": "适用低税率的基数（不含{{taxName, tax:增值税}}金额）；其余部分适用标准税率。清空 = 无低税率部分。提示：右键单击 → 低{{taxName, tax:增值税}}率 来标记。",
+    "finalAmountTitle": "输入最终金额（不含{{taxName, tax:增值税}}，含取费）：舍入额将自动取差额；清空则自动舍入",
     "noReducedRate": "{{country}} 没有适用于建筑业的{{name}}低税率：标记为“低增值税率”的行按 {{rate}}% 计税。",
     "roundingOff": "无",
     "roundingCustom": "自定",
@@ -247,7 +247,7 @@
     "labourLine": "添加人工行",
     "moveRow": "移动行",
     "moveToChapter": "移动到章节",
-    "vatRate": "增值税率",
+    "vatRate": "{{taxName, tax:增值税}}率",
     "excelLink": "Excel 关联",
     "quantityLink": "工程量关联",
     "pickCode": "选择编码",
@@ -261,8 +261,8 @@
     "totalHoursProrate": "总工时按比例分摊",
     "tailPercentage": "取费百分比",
     "roundingAuto": "自动舍入",
-    "vatBaseClear": "清除增值税基数",
-    "vatBaseSet": "设置增值税基数",
+    "vatBaseClear": "清除{{taxName, tax:增值税}}基数",
+    "vatBaseSet": "设置{{taxName, tax:增值税}}基数",
     "finalAmountSet": "设置最终金额",
     "roundingStep": "舍入步长",
     "measurementLines": "编辑计量明细行"

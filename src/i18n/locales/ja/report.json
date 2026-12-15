@@ -113,13 +113,13 @@
     "subtotal1": "小計 1",
     "subtotal2": "小計 2",
     "directCosts": "直接工事費小計（原価）",
-    "contractSumExclVat": "請負金額（消費税抜き）",
-    "totalExclVat": "合計（消費税抜き）",
-    "totalInclVat": "合計（消費税込み）",
-    "vatLowPct": "消費税（軽減税率）{{pct}}%",
-    "vatPct": "消費税 {{pct}}%",
+    "contractSumExclVat": "請負金額（{{taxName, tax:消費税}}抜き）",
+    "totalExclVat": "合計（{{taxName, tax:消費税}}抜き）",
+    "totalInclVat": "合計（{{taxName, tax:消費税}}込み）",
+    "vatLowPct": "{{taxName, tax:消費税}}（軽減税率）{{pct}}%",
+    "vatPct": "{{taxName, tax:消費税}} {{pct}}%",
     "budgetTotal": "積算合計",
-    "budgetTotalExclVat": "積算合計（消費税抜き）"
+    "budgetTotalExclVat": "積算合計（{{taxName, tax:消費税}}抜き）"
   },
   "summary": {
     "title": "集計",
@@ -133,24 +133,24 @@
     "risk": "リスク：",
     "profit": "利益：",
     "insurance": "保険：",
-    "vatLow": "消費税（軽減税率）：",
-    "vatHigh": "消費税（標準税率）：",
-    "totalExclVat": "合計（消費税抜き）：",
-    "totalInclVat": "総額（消費税込み）："
+    "vatLow": "{{taxName, tax:消費税}}（軽減税率）：",
+    "vatHigh": "{{taxName, tax:消費税}}（標準税率）：",
+    "totalExclVat": "合計（{{taxName, tax:消費税}}抜き）：",
+    "totalInclVat": "総額（{{taxName, tax:消費税}}込み）："
   },
   "staart": {
     "title": "諸経費",
     "allCosts": "全費用",
     "transport": "（前頁より繰越）",
     "rounding": "端数処理",
-    "totalExclVat": "合計（消費税抜き）",
-    "vatBase": "消費税課税標準",
-    "vatBaseHigh": "課税標準（標準税率）",
-    "vatBaseLow": "課税標準（軽減税率）",
-    "vatHigh": "消費税（標準税率）",
-    "vatLow": "消費税（軽減税率）",
-    "totalVat": "消費税合計",
-    "totalInclVat": "合計（消費税込み）"
+    "totalExclVat": "合計（{{taxName, tax:消費税}}抜き）",
+    "vatBase": "{{taxName, tax:消費税}}課税標準",
+    "vatBaseHigh": "課税標準（標準税率）{{taxName, tax:__optional__}}",
+    "vatBaseLow": "課税標準（軽減税率）{{taxName, tax:__optional__}}",
+    "vatHigh": "{{taxName, tax:消費税}}（標準税率）",
+    "vatLow": "{{taxName, tax:消費税}}（軽減税率）",
+    "totalVat": "{{taxName, tax:消費税}}合計",
+    "totalInclVat": "合計（{{taxName, tax:消費税}}込み）"
   },
   "footer": {
     "page": "{{page}} / {{total}} ページ",
@@ -177,7 +177,7 @@
     "approval": "承諾：",
     "images": "[画像 {{count}} 点]",
     "totalOffer": "本工事は次の金額にて承ります：{{amount}}",
-    "inclVatNote": "本金額には消費税（{{rate}}）が含まれています。",
-    "inclVatNoteMixed": "本金額には消費税が含まれています。"
+    "inclVatNote": "本金額には{{taxName, tax:消費税}}（{{rate}}）が含まれています。",
+    "inclVatNoteMixed": "本金額には{{taxName, tax:消費税}}が含まれています。"
   }
 }

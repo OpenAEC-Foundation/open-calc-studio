@@ -46,10 +46,10 @@ export async function exportPdf(data: Record<string, unknown>): Promise<string> 
   const reportView = String(data.reportView || 'bouw1');
   if (!PDF_VIEWS.has(reportView)) throw new Error(`unknown report_view "${reportView}"`);
   const outputPath = await resolveOutputPath(data.outputPath, `${schedule.name || 'begroting'}-${reportView}`, 'pdf');
-  const locale = await getReportRequestLocale(undefined, schedule.currency);
+  const locale = await getReportRequestLocale(undefined, schedule.currency, schedule.country ?? null);
 
   if (reportView === 'offerte') {
-    await invoke('generate_offerte_pdf', { request: { ...buildOfferteRequest(store), ...locale }, outputPath });
+    await invoke('generate_offerte_pdf', { request: { ...buildOfferteRequest(store), pageSize: (data.pageSize as string) || store.pageSize, ...locale }, outputPath });
     return outputPath;
   }
   // Alle regels van de gekozen variant, met totalen over die variant (zoals

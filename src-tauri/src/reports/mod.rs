@@ -316,6 +316,8 @@ impl CostItem {
 #[derive(Debug, Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct OfferteReportRequest {
+    #[serde(default = "default_page_size")]
+    pub page_size: String,
     pub offerte: OfferteData,
     pub schedule: Schedule,
     pub items: Vec<CostItem>,

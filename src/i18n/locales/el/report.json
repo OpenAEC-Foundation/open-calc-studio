@@ -113,13 +113,13 @@
     "subtotal1": "Μερικό σύνολο 1",
     "subtotal2": "Μερικό σύνολο 2",
     "directCosts": "Μερικό σύνολο άμεσων δαπανών (κόστος)",
-    "contractSumExclVat": "Συμβατικό τίμημα χωρίς ΦΠΑ",
-    "totalExclVat": "Σύνολο χωρίς ΦΠΑ",
-    "totalInclVat": "Σύνολο με ΦΠΑ",
-    "vatLowPct": "ΦΠΑ μειωμ. {{pct}}%",
-    "vatPct": "ΦΠΑ {{pct}}%",
+    "contractSumExclVat": "Συμβατικό τίμημα χωρίς {{taxName, tax:ΦΠΑ}}",
+    "totalExclVat": "Σύνολο χωρίς {{taxName, tax:ΦΠΑ}}",
+    "totalInclVat": "Σύνολο με {{taxName, tax:ΦΠΑ}}",
+    "vatLowPct": "{{taxName, tax:ΦΠΑ}} μειωμ. {{pct}}%",
+    "vatPct": "{{taxName, tax:ΦΠΑ}} {{pct}}%",
     "budgetTotal": "Σύνολο προϋπολογισμού",
-    "budgetTotalExclVat": "Σύνολο προϋπολογισμού (χωρίς ΦΠΑ)"
+    "budgetTotalExclVat": "Σύνολο προϋπολογισμού (χωρίς {{taxName, tax:ΦΠΑ}})"
   },
   "summary": {
     "title": "Σύνοψη",
@@ -133,24 +133,24 @@
     "risk": "Κίνδυνος:",
     "profit": "Κέρδος:",
     "insurance": "Ασφάλιση:",
-    "vatLow": "ΦΠΑ μειωμένος:",
-    "vatHigh": "ΦΠΑ κανονικός:",
-    "totalExclVat": "Σύνολο χωρίς ΦΠΑ:",
-    "totalInclVat": "Συνολική τιμή με ΦΠΑ:"
+    "vatLow": "{{taxName, tax:ΦΠΑ}} μειωμένος:",
+    "vatHigh": "{{taxName, tax:ΦΠΑ}} κανονικός:",
+    "totalExclVat": "Σύνολο χωρίς {{taxName, tax:ΦΠΑ}}:",
+    "totalInclVat": "Συνολική τιμή με {{taxName, tax:ΦΠΑ}}:"
   },
   "staart": {
     "title": "Επιβαρύνσεις",
     "allCosts": "Όλες οι δαπάνες",
     "transport": "(Από μεταφορά)",
     "rounding": "Στρογγυλοποίηση",
-    "totalExclVat": "Σύνολο χωρίς ΦΠΑ",
-    "vatBase": "Βάση ΦΠΑ",
-    "vatBaseHigh": "Βάση ΦΠΑ κανονικού",
-    "vatBaseLow": "Βάση ΦΠΑ μειωμένου",
-    "vatHigh": "ΦΠΑ κανονικός",
-    "vatLow": "ΦΠΑ μειωμένος",
-    "totalVat": "Σύνολο ΦΠΑ",
-    "totalInclVat": "Σύνολο με ΦΠΑ"
+    "totalExclVat": "Σύνολο χωρίς {{taxName, tax:ΦΠΑ}}",
+    "vatBase": "Βάση {{taxName, tax:ΦΠΑ}}",
+    "vatBaseHigh": "Βάση {{taxName, tax:ΦΠΑ}} κανονικού",
+    "vatBaseLow": "Βάση {{taxName, tax:ΦΠΑ}} μειωμένου",
+    "vatHigh": "{{taxName, tax:ΦΠΑ}} κανονικός",
+    "vatLow": "{{taxName, tax:ΦΠΑ}} μειωμένος",
+    "totalVat": "Σύνολο {{taxName, tax:ΦΠΑ}}",
+    "totalInclVat": "Σύνολο με {{taxName, tax:ΦΠΑ}}"
   },
   "footer": {
     "page": "Σελίδα {{page}} / {{total}}",
@@ -177,7 +177,7 @@
     "approval": "Για αποδοχή:",
     "images": "[{{count}} εικ.]",
     "totalOffer": "Μπορούμε να εκτελέσουμε αυτές τις εργασίες έναντι: {{amount}}",
-    "inclVatNote": "Το ποσό αυτό περιλαμβάνει ΦΠΑ ({{rate}}).",
-    "inclVatNoteMixed": "Το ποσό αυτό περιλαμβάνει ΦΠΑ."
+    "inclVatNote": "Το ποσό αυτό περιλαμβάνει {{taxName, tax:ΦΠΑ}} ({{rate}}).",
+    "inclVatNoteMixed": "Το ποσό αυτό περιλαμβάνει {{taxName, tax:ΦΠΑ}}."
   }
 }

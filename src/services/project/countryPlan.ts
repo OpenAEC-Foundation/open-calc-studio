@@ -111,7 +111,12 @@ export function planCountryChange(schedule: CountrySchedule, items: CostItem[], 
   if (keepOwnValues && replacesOwnValues) return { patch, items: null, replacesOwnValues };
 
   if (currencyChanges) patch.currency = newCurrency!;
-  return { patch, items: tax && (high || low) ? withTaxDefaults(items, tax, language, next) : null, replacesOwnValues };
+  const nameOnly = !tax ? taxNameOf(next, language) : null;
+  const renamed = nameOnly && (high || low) ? items.map(item =>
+    item.rowType === 'staart_btw' || item.rowType === 'staart_btw_laag'
+      ? { ...item, description: uiText(item.rowType === 'staart_btw' ? 'defaults.taxHigh' : 'defaults.taxLow', '{{name}}:', { name: nameOnly }) }
+      : item) : null;
+  return { patch, items: tax && (high || low) ? withTaxDefaults(items, tax, language, next) : renamed, replacesOwnValues };
 }
 
 /**

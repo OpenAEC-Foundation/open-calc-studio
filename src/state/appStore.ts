@@ -1,4 +1,6 @@
 import { create } from 'zustand';
+import i18next from 'i18next';
+import { setTaxCountryGetter } from '@/i18n/taxLabels';
 import { pdfQuantities } from '@/services/pdf/pdfWorkspace';
 import { libraryChoiceKeyOf, withActiveLibraries } from '@/services/pricing/priceLibraries';
 import { subscribeOwnLibraries } from '@/services/pricing/ownLibraries';
@@ -71,9 +73,14 @@ export const useAppStore = create<AppStore>()((...a) => ({
   ...createReviewSlice(...a),
 }));
 
+setTaxCountryGetter(() => useAppStore.getState().schedule.country ?? null);
+
 // PDF quantities are derived from the active, serialized document. Switching
 // tabs or opening a project restores them without mounting the PDF viewer.
 useAppStore.subscribe((state, previous) => {
+  if (state.schedule.country !== previous.schedule.country && i18next.isInitialized) {
+    i18next.emit('languageChanged', i18next.language);
+  }
   if (state.schedule.ifcTakeoff !== previous.schedule.ifcTakeoff) {
     useAppStore.setState({ ifcQuantities: state.schedule.ifcTakeoff?.entries ?? [] });
   }

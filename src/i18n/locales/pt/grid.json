@@ -129,10 +129,10 @@
   "expand": "Expandir",
   "collapse": "Reduzir",
   "vat": {
-    "lowBadge": "IVA reduzido",
-    "highBadge": "IVA normal",
-    "lowBadgeTitle": "Taxa de IVA reduzida — este elemento (incluindo as linhas subordinadas) conta para a base à taxa reduzida",
-    "highBadgeTitle": "Taxa de IVA normal (explícita) — exceção dentro de um elemento à taxa reduzida"
+    "lowBadge": "{{taxName, tax:IVA}} reduzido",
+    "highBadge": "{{taxName, tax:IVA}} normal",
+    "lowBadgeTitle": "Taxa de {{taxName, tax:IVA}} reduzida — este elemento (incluindo as linhas subordinadas) conta para a base à taxa reduzida",
+    "highBadgeTitle": "Taxa de {{taxName, tax:IVA}} normal (explícita) — exceção dentro de um elemento à taxa reduzida"
   },
   "row": {
     "dragHandleTitle": "Clique para selecionar a linha; arraste para a mover (também para outro capítulo)"
@@ -144,9 +144,9 @@
     "removeExcelLink": "Remover a ligação ao Excel",
     "linkQuantity": "🔗 Ligar a quantidade (folha de cálculo/PDF/IFC)…",
     "removeQuantityLink": "Remover a ligação da quantidade",
-    "vatInherit": "Herdar a taxa de IVA (normal por predefinição)",
-    "vatHigh": "Taxa de IVA normal",
-    "vatLow": "Taxa de IVA reduzida"
+    "vatInherit": "Herdar a taxa de {{taxName, tax:IVA}} (normal por predefinição)",
+    "vatHigh": "Taxa de {{taxName, tax:IVA}} normal",
+    "vatLow": "Taxa de {{taxName, tax:IVA}} reduzida"
   },
   "columnMenu": {
     "hideColumn": "Ocultar a coluna «{{name}}»",
@@ -221,10 +221,10 @@
     "totalColumns": "Total das colunas:",
     "totalCostPrice": "Preço de custo total:",
     "rounding": "Arredondamento",
-    "totalExclVatInclMarkups": "Total sem IVA, com majorações:",
-    "totalInclVat": "Preço total com IVA:",
+    "totalExclVatInclMarkups": "Total sem {{taxName, tax:IVA}}, com majorações:",
+    "totalInclVat": "Preço total com {{taxName, tax:IVA}}:",
     "noTailCosts": "Nenhum custo indireto configurado",
-    "roundingStepTitle": "Passo para o arredondamento automático do total sem IVA",
+    "roundingStepTitle": "Passo para o arredondamento automático do total sem {{taxName, tax:IVA}}",
     "roundingNone": "sem arredondamento",
     "roundTo1": "para {{amount}}",
     "roundTo10": "para {{amount}}",
@@ -234,9 +234,9 @@
     "roundingAmountTitle": "Introduza um valor de arredondamento (lançamento de fecho fixo); deixe vazio para arredondar automaticamente",
     "over": "sobre",
     "basePlaceholder": "base",
-    "vatBaseComputedTitle": "Base calculada a partir dos elementos marcados como «IVA reduzido» (clique com o botão direito numa linha da grelha), proporcionalmente e com as majorações incluídas.",
-    "vatBaseManualTitle": "Base (valor sem IVA) à qual se aplica a taxa reduzida; a taxa normal aplica-se ao restante. Vazio = nenhuma parte à taxa reduzida. Sugestão: marque os elementos com o botão direito → Taxa de IVA reduzida.",
-    "finalAmountTitle": "Introduza o valor final sem IVA (com majorações): o arredondamento passa automaticamente a ser a diferença; deixe vazio para arredondar automaticamente",
+    "vatBaseComputedTitle": "Base calculada a partir dos elementos marcados como «{{taxName, tax:IVA}} reduzido» (clique com o botão direito numa linha da grelha), proporcionalmente e com as majorações incluídas.",
+    "vatBaseManualTitle": "Base (valor sem {{taxName, tax:IVA}}) à qual se aplica a taxa reduzida; a taxa normal aplica-se ao restante. Vazio = nenhuma parte à taxa reduzida. Sugestão: marque os elementos com o botão direito → Taxa de {{taxName, tax:IVA}} reduzida.",
+    "finalAmountTitle": "Introduza o valor final sem {{taxName, tax:IVA}} (com majorações): o arredondamento passa automaticamente a ser a diferença; deixe vazio para arredondar automaticamente",
     "noReducedRate": "{{country}} não tem taxa reduzida de {{name}} para a construção: as linhas marcadas com «Taxa de IVA reduzida» pagam {{rate}}%.",
     "roundingOff": "nenhum",
     "roundingCustom": "próprio",
@@ -247,7 +247,7 @@
     "labourLine": "Adicionar linha de mão de obra",
     "moveRow": "Mover a linha",
     "moveToChapter": "Mover para o capítulo",
-    "vatRate": "Taxa de IVA",
+    "vatRate": "Taxa de {{taxName, tax:IVA}}",
     "excelLink": "Ligação ao Excel",
     "quantityLink": "Ligação da quantidade",
     "pickCode": "Escolher código",
@@ -261,8 +261,8 @@
     "totalHoursProrate": "Total de horas proporcionalmente",
     "tailPercentage": "Percentagem de majoração",
     "roundingAuto": "Arredondamento automático",
-    "vatBaseClear": "Limpar a base de IVA",
-    "vatBaseSet": "Definir a base de IVA",
+    "vatBaseClear": "Limpar a base de {{taxName, tax:IVA}}",
+    "vatBaseSet": "Definir a base de {{taxName, tax:IVA}}",
     "finalAmountSet": "Definir o valor final",
     "roundingStep": "Passo de arredondamento",
     "measurementLines": "Editar linhas de medição"

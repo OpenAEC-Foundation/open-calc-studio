@@ -241,7 +241,7 @@
   },
   "offerte": {
     "type": "VRSTA",
-    "particulier": "Privatni",
+    "particulier": "Pri{{taxName, tax:vat}}ni",
     "raw": "RAW",
     "eenvoudig": "Jednostavno",
     "sections": "ODJELJCI",

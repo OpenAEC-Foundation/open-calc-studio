@@ -239,7 +239,7 @@
   },
   "offerte": {
     "type": "ΤΥΠΟΣ",
-    "particulier": "Ιδιώτης",
+    "particulier": "Ιδιώτης{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "Απλή",
     "sections": "ΕΝΟΤΗΤΕΣ",

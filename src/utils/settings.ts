@@ -1,3 +1,4 @@
+import type { PageSize } from '@/state/slices/uiSlice';
 import { storeGet, storeSet } from './store';
 import { migrateRemovedContentTab, type WorkspaceLayout } from '@/types/workspaceLayout';
 import type { NumberFormatPreference } from './formatting';
@@ -29,6 +30,8 @@ export interface AppSettings {
    * with it. '' = "Not set" was chosen. Unset: guess from this computer.
    */
   lastCountry?: string;
+  /** Explicit report paper preference; absent on first start (#176). */
+  reportPageSize?: PageSize;
   lastWorkspaceLayoutId?: string | null;
   /** Expand the closing calculation below the estimate grid (#151). */
   gridTotalsExpanded?: boolean;

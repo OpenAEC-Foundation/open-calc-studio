@@ -247,7 +247,7 @@
   },
   "offerte": {
     "type": "النوع",
-    "particulier": "عميل خاص",
+    "particulier": "عميل خاص{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "مبسّط",
     "sections": "الأقسام",

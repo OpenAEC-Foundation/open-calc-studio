@@ -129,10 +129,10 @@
   "expand": "Kibontás",
   "collapse": "Összecsukás",
   "vat": {
-    "lowBadge": "Kedv. áfa",
-    "highBadge": "Normál áfa",
-    "lowBadgeTitle": "Kedvezményes áfakulcs — ez a rész (a beágyazott sorokkal együtt) a kedvezményes áfaalapba számít",
-    "highBadgeTitle": "Normál áfakulcs (kifejezetten) — felülbírálás egy kedvezményes kulcsú részen belül"
+    "lowBadge": "Kedv. {{taxName, tax:áfa}}",
+    "highBadge": "Normál {{taxName, tax:áfa}}",
+    "lowBadgeTitle": "Kedvezményes {{taxName, tax:áfa}}kulcs — ez a rész (a beágyazott sorokkal együtt) a kedvezményes {{taxName, tax:áfa}}alapba számít",
+    "highBadgeTitle": "Normál {{taxName, tax:áfa}}kulcs (kifejezetten) — felülbírálás egy kedvezményes kulcsú részen belül"
   },
   "row": {
     "dragHandleTitle": "Kattintson a sor kijelöléséhez; húzza a mozgatáshoz (akár másik fejezetbe is)"
@@ -144,9 +144,9 @@
     "removeExcelLink": "Excel-kapcsolat eltávolítása",
     "linkQuantity": "🔗 Mennyiség összekapcsolása (táblázat/PDF/IFC)...",
     "removeQuantityLink": "Mennyiség-kapcsolat eltávolítása",
-    "vatInherit": "Áfakulcs öröklése (alapértelmezés: normál)",
-    "vatHigh": "Normál áfakulcs",
-    "vatLow": "Kedvezményes áfakulcs"
+    "vatInherit": "{{taxName, tax:Áfa}}kulcs öröklése (alapértelmezés: normál)",
+    "vatHigh": "Normál {{taxName, tax:áfa}}kulcs",
+    "vatLow": "Kedvezményes {{taxName, tax:áfa}}kulcs"
   },
   "columnMenu": {
     "hideColumn": "A(z) „{{name}}” oszlop elrejtése",
@@ -221,10 +221,10 @@
     "totalColumns": "Oszlopösszegek:",
     "totalCostPrice": "Teljes önköltség:",
     "rounding": "Kerekítés",
-    "totalExclVatInclMarkups": "Összesen áfa nélkül, felárakkal:",
-    "totalInclVat": "Teljes ár áfával:",
+    "totalExclVatInclMarkups": "Összesen {{taxName, tax:áfa}} nélkül, felárakkal:",
+    "totalInclVat": "Teljes ár {{taxName, tax:áfával}}:",
     "noTailCosts": "Nincs beállított közvetett költség",
-    "roundingStepTitle": "Az áfa nélküli végösszeg automatikus kerekítésének lépésköze",
+    "roundingStepTitle": "Az {{taxName, tax:áfa}} nélküli végösszeg automatikus kerekítésének lépésköze",
     "roundingNone": "nincs kerekítés",
     "roundTo1": "kerekítés: {{amount}}",
     "roundTo10": "kerekítés: {{amount}}",
@@ -234,9 +234,9 @@
     "roundingAmountTitle": "Adjon meg kerekítési összeget (fix záró tétel); hagyja üresen az automatikus kerekítéshez",
     "over": "alap:",
     "basePlaceholder": "alap",
-    "vatBaseComputedTitle": "Az alapot a „Kedv. áfa” jelöléssel ellátott részekből (kattintson jobb gombbal egy sorra a táblázatban) arányosan, a felárakkal együtt számítjuk.",
-    "vatBaseManualTitle": "Az az alap (áfa nélküli összeg), amelyre a kedvezményes kulcs vonatkozik; a maradékra a normál kulcs érvényes. Üresen = nincs kedvezményes kulcsú rész. Tipp: a részeket jobb gomb → Kedvezményes áfakulcs paranccsal jelölje meg.",
-    "finalAmountTitle": "Adja meg a végleges összeget áfa nélkül (felárakkal): a kerekítés automatikusan a különbözet lesz; hagyja üresen az automatikus kerekítéshez",
+    "vatBaseComputedTitle": "Az alapot a „Kedv. {{taxName, tax:áfa}}” jelöléssel ellátott részekből (kattintson jobb gombbal egy sorra a táblázatban) arányosan, a felárakkal együtt számítjuk.",
+    "vatBaseManualTitle": "Az az alap ({{taxName, tax:áfa}} nélküli összeg), amelyre a kedvezményes kulcs vonatkozik; a maradékra a normál kulcs érvényes. Üresen = nincs kedvezményes kulcsú rész. Tipp: a részeket jobb gomb → Kedvezményes {{taxName, tax:áfa}}kulcs paranccsal jelölje meg.",
+    "finalAmountTitle": "Adja meg a végleges összeget {{taxName, tax:áfa}} nélkül (felárakkal): a kerekítés automatikusan a különbözet lesz; hagyja üresen az automatikus kerekítéshez",
     "noReducedRate": "{{country}} nem alkalmaz kedvezményes {{name}}-kulcsot az építőiparban: a „Kedvezményes áfakulcs” jelölésű sorokra {{rate}}% vonatkozik.",
     "roundingOff": "nincs",
     "roundingCustom": "saját",
@@ -247,7 +247,7 @@
     "labourLine": "Munkadíjsor hozzáadása",
     "moveRow": "Sor mozgatása",
     "moveToChapter": "Áthelyezés fejezetbe",
-    "vatRate": "Áfakulcs",
+    "vatRate": "{{taxName, tax:Áfa}}kulcs",
     "excelLink": "Excel-kapcsolat",
     "quantityLink": "Mennyiség-kapcsolat",
     "pickCode": "Kód választása",
@@ -261,8 +261,8 @@
     "totalHoursProrate": "Összes óra arányosan",
     "tailPercentage": "Felárszázalék",
     "roundingAuto": "Automatikus kerekítés",
-    "vatBaseClear": "Áfaalap törlése",
-    "vatBaseSet": "Áfaalap beállítása",
+    "vatBaseClear": "{{taxName, tax:Áfa}}alap törlése",
+    "vatBaseSet": "{{taxName, tax:Áfa}}alap beállítása",
     "finalAmountSet": "Végösszeg beállítása",
     "roundingStep": "Kerekítési lépésköz",
     "measurementLines": "Felmérési sorok szerkesztése"

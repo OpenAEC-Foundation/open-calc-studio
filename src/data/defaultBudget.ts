@@ -83,8 +83,8 @@ export function createDefaultItems(): CostItem[] {
     makeItem('staart_risico', uiText("defaults.risk", "Risk:"), 3, 9004),
     makeItem('staart_winst', uiText("defaults.profit", "Profit:"), 5, 9005),
     makeItem('staart_verzekering', uiText("defaults.insurance", "Insurance:"), 0.5, 9006),
-    makeItem('staart_btw_laag', uiText("defaults.vatLow", "Low VAT:"), 9, 9007),
-    makeItem('staart_btw', uiText("defaults.vatHigh", "High VAT:"), 21, 9008),
+    makeItem('staart_btw_laag', uiText("defaults.vatLow", "Low VAT:", { taxName: "__none__" }), 9, 9007),
+    makeItem('staart_btw', uiText("defaults.vatHigh", "High VAT:", { taxName: "__none__" }), 21, 9008),
     makeItem('staart_afronding', uiText("defaults.rounding", "Rounding"), null, 9009),
   ];
 }

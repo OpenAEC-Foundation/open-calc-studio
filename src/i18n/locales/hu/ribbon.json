@@ -239,7 +239,7 @@
   },
   "offerte": {
     "type": "TÍPUS",
-    "particulier": "Magán",
+    "particulier": "Magán{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "Egyszerű",
     "sections": "SZAKASZOK",

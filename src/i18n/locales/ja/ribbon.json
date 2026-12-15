@@ -239,7 +239,7 @@
   },
   "offerte": {
     "type": "種類",
-    "particulier": "個人向け",
+    "particulier": "個人向け{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "簡易",
     "sections": "セクション",

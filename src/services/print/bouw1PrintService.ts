@@ -1,3 +1,5 @@
+import { cssPageSize, paperMm } from './paperSizes';
+import type { PageSize } from '@/state/slices/uiSlice';
 import { printFontCss } from './browserPrint';
 ﻿/**
  * Bouw 1 style begroting report generator.
@@ -276,7 +278,8 @@ export function buildBouw1Html(
   includeActions: boolean,
   companyInfo?: CompanyInfo,
   logoDataUrl?: string,
-  ctx: ReportContext = makeReportContext(),
+  ctx: ReportContext = makeReportContext(undefined, schedule.country ?? null),
+  paperSize: PageSize = 'A4',
 ): string {
   const fx = makeBouw1Fmt(ctx);
   const { t } = ctx;
@@ -364,7 +367,7 @@ export function buildBouw1Html(
 <meta charset="UTF-8">
 <title>${esc(t('views.budget'))} - ${esc(schedule.projectName || schedule.name)}</title>
 <style>
-${getBouw1Styles()}
+${getBouw1Styles(paperSize)}
 </style>
 </head>
 <body>
@@ -748,7 +751,8 @@ function buildSummarySection(
   </div>`;
 }
 
-function getBouw1Styles(): string {
+function getBouw1Styles(paperSize: PageSize): string {
+  const columnScale = (paperMm(paperSize, 'landscape').width - 28) / (297 - 28);
   return `
 /* OpenAEC Style Book â€” Design Tokens */
 ${printFontCss()}
@@ -771,7 +775,7 @@ ${printFontCss()}
 }
 
 @page {
-  size: A4 landscape;
+  size: ${cssPageSize(paperSize, 'landscape')};
   margin: 10mm 8mm 14mm 8mm;
   @bottom-right { content: counter(page) " / " counter(pages); font-family: 'Inter', sans-serif; font-size: 7pt; color: var(--oaec-text-secondary); }
 }
@@ -834,24 +838,24 @@ body {
 }
 
 /* Column widths (landscape A4 ~ 277mm printable = ~785pt) */
-.col-hst { width: 30px; text-align: left; }
-.col-par { width: 36px; text-align: left; }
-.col-nr { width: 30px; text-align: left; }
+.col-hst { width: ${(30 * columnScale).toFixed(2)}px; text-align: left; }
+.col-par { width: ${(36 * columnScale).toFixed(2)}px; text-align: left; }
+.col-nr { width: ${(30 * columnScale).toFixed(2)}px; text-align: left; }
 .col-desc { width: auto; text-align: left; white-space: normal; word-wrap: break-word; }
-.col-qty { width: 42px; text-align: right; }
-.col-unit { width: 30px; text-align: center; }
-.col-price { width: 52px; text-align: right; }
-.col-norm { width: 44px; text-align: right; }
-.col-uren { width: 42px; text-align: right; }
-.col-tar { width: 34px; text-align: center; }
-.col-loon { width: 58px; text-align: right; }
-.col-mat { width: 58px; text-align: right; }
-.col-meel { width: 58px; text-align: right; }
-.col-stel { width: 58px; text-align: right; }
-.col-ond { width: 58px; text-align: right; }
-.col-keh { width: 58px; text-align: right; }
-.col-sub { width: 58px; text-align: right; }
-.col-tot { width: 58px; text-align: right; }
+.col-qty { width: ${(42 * columnScale).toFixed(2)}px; text-align: right; }
+.col-unit { width: ${(30 * columnScale).toFixed(2)}px; text-align: center; }
+.col-price { width: ${(52 * columnScale).toFixed(2)}px; text-align: right; }
+.col-norm { width: ${(44 * columnScale).toFixed(2)}px; text-align: right; }
+.col-uren { width: ${(42 * columnScale).toFixed(2)}px; text-align: right; }
+.col-tar { width: ${(34 * columnScale).toFixed(2)}px; text-align: center; }
+.col-loon { width: ${(58 * columnScale).toFixed(2)}px; text-align: right; }
+.col-mat { width: ${(58 * columnScale).toFixed(2)}px; text-align: right; }
+.col-meel { width: ${(58 * columnScale).toFixed(2)}px; text-align: right; }
+.col-stel { width: ${(58 * columnScale).toFixed(2)}px; text-align: right; }
+.col-ond { width: ${(58 * columnScale).toFixed(2)}px; text-align: right; }
+.col-keh { width: ${(58 * columnScale).toFixed(2)}px; text-align: right; }
+.col-sub { width: ${(58 * columnScale).toFixed(2)}px; text-align: right; }
+.col-tot { width: ${(58 * columnScale).toFixed(2)}px; text-align: right; }
 
 .num { text-align: right; font-variant-numeric: tabular-nums; }
 

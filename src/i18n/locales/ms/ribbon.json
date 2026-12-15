@@ -239,7 +239,7 @@
   },
   "offerte": {
     "type": "JENIS",
-    "particulier": "Persendirian",
+    "particulier": "Persendirian{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "Ringkas",
     "sections": "SEKSYEN",

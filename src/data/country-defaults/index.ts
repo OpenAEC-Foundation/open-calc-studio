@@ -67,7 +67,8 @@ export function taxDefaultsOf(code: string | null | undefined): TaxDefaults | nu
  */
 export function taxNameOf(code: string | null | undefined, language: string | undefined): string | null {
   const tax = taxDefaultsOf(code);
-  if (!tax) return null;
+  // Naming a tax is independent of supplying a verified rate preset.
+  if (!tax) return code?.toUpperCase() === 'MX' ? 'IVA' : null;
   const lang = (language || '').toLowerCase().split('-')[0];
   return tax.names?.[lang] ?? tax.name;
 }

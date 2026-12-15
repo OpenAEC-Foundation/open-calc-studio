@@ -113,13 +113,13 @@
     "subtotal1": "รวมย่อย 1",
     "subtotal2": "รวมย่อย 2",
     "directCosts": "รวมย่อยต้นทุนทางตรง (ราคาทุน)",
-    "contractSumExclVat": "ราคาค่าจ้างเหมาก่อนภาษีมูลค่าเพิ่ม",
-    "totalExclVat": "รวมก่อนภาษีมูลค่าเพิ่ม",
-    "totalInclVat": "รวมภาษีมูลค่าเพิ่ม",
-    "vatLowPct": "ภาษีมูลค่าเพิ่มอัตราต่ำ {{pct}}%",
-    "vatPct": "ภาษีมูลค่าเพิ่ม {{pct}}%",
+    "contractSumExclVat": "ราคาค่าจ้างเหมาก่อน{{taxName, tax:ภาษีมูลค่าเพิ่ม}}",
+    "totalExclVat": "รวมก่อน{{taxName, tax:ภาษีมูลค่าเพิ่ม}}",
+    "totalInclVat": "รวม{{taxName, tax:ภาษีมูลค่าเพิ่ม}}",
+    "vatLowPct": "{{taxName, tax:ภาษีมูลค่าเพิ่ม}}อัตราต่ำ {{pct}}%",
+    "vatPct": "{{taxName, tax:ภาษีมูลค่าเพิ่ม}} {{pct}}%",
     "budgetTotal": "รวมประมาณราคา",
-    "budgetTotalExclVat": "รวมประมาณราคา (ก่อนภาษีมูลค่าเพิ่ม)"
+    "budgetTotalExclVat": "รวมประมาณราคา (ก่อน{{taxName, tax:ภาษีมูลค่าเพิ่ม}})"
   },
   "summary": {
     "title": "สรุป",
@@ -133,24 +133,24 @@
     "risk": "ความเสี่ยง:",
     "profit": "กำไร:",
     "insurance": "ประกันภัย:",
-    "vatLow": "ภาษีมูลค่าเพิ่มอัตราต่ำ:",
-    "vatHigh": "ภาษีมูลค่าเพิ่มอัตราปกติ:",
-    "totalExclVat": "รวมก่อนภาษีมูลค่าเพิ่ม:",
-    "totalInclVat": "ราคารวมภาษีมูลค่าเพิ่ม:"
+    "vatLow": "{{taxName, tax:ภาษีมูลค่าเพิ่ม}}อัตราต่ำ:",
+    "vatHigh": "{{taxName, tax:ภาษีมูลค่าเพิ่ม}}อัตราปกติ:",
+    "totalExclVat": "รวมก่อน{{taxName, tax:ภาษีมูลค่าเพิ่ม}}:",
+    "totalInclVat": "ราคารวม{{taxName, tax:ภาษีมูลค่าเพิ่ม}}:"
   },
   "staart": {
     "title": "ค่าใช้จ่ายส่วนเพิ่ม",
     "allCosts": "ค่าใช้จ่ายทั้งหมด",
     "transport": "(ยกมา)",
     "rounding": "ปัดเศษ",
-    "totalExclVat": "รวมก่อนภาษีมูลค่าเพิ่ม",
-    "vatBase": "ฐานภาษีมูลค่าเพิ่ม",
-    "vatBaseHigh": "ฐานภาษีอัตราปกติ",
-    "vatBaseLow": "ฐานภาษีอัตราต่ำ",
-    "vatHigh": "ภาษีมูลค่าเพิ่มอัตราปกติ",
-    "vatLow": "ภาษีมูลค่าเพิ่มอัตราต่ำ",
-    "totalVat": "ภาษีมูลค่าเพิ่มรวม",
-    "totalInclVat": "รวมภาษีมูลค่าเพิ่ม"
+    "totalExclVat": "รวมก่อน{{taxName, tax:ภาษีมูลค่าเพิ่ม}}",
+    "vatBase": "ฐาน{{taxName, tax:ภาษีมูลค่าเพิ่ม}}",
+    "vatBaseHigh": "ฐานภาษีอัตราปกติ{{taxName, tax:__optional__}}",
+    "vatBaseLow": "ฐานภาษีอัตราต่ำ{{taxName, tax:__optional__}}",
+    "vatHigh": "{{taxName, tax:ภาษีมูลค่าเพิ่ม}}อัตราปกติ",
+    "vatLow": "{{taxName, tax:ภาษีมูลค่าเพิ่ม}}อัตราต่ำ",
+    "totalVat": "{{taxName, tax:ภาษีมูลค่าเพิ่ม}}รวม",
+    "totalInclVat": "รวม{{taxName, tax:ภาษีมูลค่าเพิ่ม}}"
   },
   "footer": {
     "page": "หน้า {{page}} / {{total}}",
@@ -177,7 +177,7 @@
     "approval": "ตกลงยอมรับ:",
     "images": "[{{count}} รูป]",
     "totalOffer": "เราสามารถดำเนินงานนี้ได้ในราคา: {{amount}}",
-    "inclVatNote": "จำนวนเงินนี้รวมภาษีมูลค่าเพิ่ม ({{rate}}) แล้ว",
-    "inclVatNoteMixed": "จำนวนเงินนี้รวมภาษีมูลค่าเพิ่มแล้ว"
+    "inclVatNote": "จำนวนเงินนี้รวม{{taxName, tax:ภาษีมูลค่าเพิ่ม}} ({{rate}}) แล้ว",
+    "inclVatNoteMixed": "จำนวนเงินนี้รวม{{taxName, tax:ภาษีมูลค่าเพิ่ม}}แล้ว"
   }
 }

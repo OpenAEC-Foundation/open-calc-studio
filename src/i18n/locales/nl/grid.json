@@ -129,10 +129,10 @@
   "expand": "Uitklappen",
   "collapse": "Inklappen",
   "vat": {
-    "lowBadge": "btw laag",
-    "highBadge": "btw hoog",
-    "lowBadgeTitle": "Btw laag tarief — dit onderdeel (incl. onderliggende regels) telt mee in de lage btw-grondslag",
-    "highBadgeTitle": "Btw hoog tarief (expliciet) — override binnen een laag-belast onderdeel"
+    "lowBadge": "{{taxName, tax:btw}} laag",
+    "highBadge": "{{taxName, tax:btw}} hoog",
+    "lowBadgeTitle": "{{taxName, tax:Btw}} laag tarief — dit onderdeel (incl. onderliggende regels) telt mee in de lage {{taxName, tax:btw}}-grondslag",
+    "highBadgeTitle": "{{taxName, tax:Btw}} hoog tarief (expliciet) — override binnen een laag-belast onderdeel"
   },
   "row": {
     "dragHandleTitle": "Klik om de rij te selecteren; sleep om te verplaatsen (ook naar een ander hoofdstuk)"
@@ -144,9 +144,9 @@
     "removeExcelLink": "Verwijder Excel-link",
     "linkQuantity": "🔗 Hoeveelheid linken (spreadsheet/PDF/IFC)...",
     "removeQuantityLink": "Verwijder hoeveelheid-link",
-    "vatInherit": "Btw-tarief erven (standaard hoog)",
-    "vatHigh": "Btw hoog tarief",
-    "vatLow": "Btw laag tarief"
+    "vatInherit": "{{taxName, tax:Btw}}-tarief erven (standaard hoog)",
+    "vatHigh": "{{taxName, tax:Btw}} hoog tarief",
+    "vatLow": "{{taxName, tax:Btw}} laag tarief"
   },
   "columnMenu": {
     "hideColumn": "Verberg kolom “{{name}}”",
@@ -221,10 +221,10 @@
     "totalColumns": "Totaal kolommen:",
     "totalCostPrice": "Totaal kostprijs:",
     "rounding": "Afronding",
-    "totalExclVatInclMarkups": "Totaal excl. btw. incl. opslagen:",
-    "totalInclVat": "Totaalprijs incl. btw.:",
+    "totalExclVatInclMarkups": "Totaal excl. {{taxName, tax:btw}}. incl. opslagen:",
+    "totalInclVat": "Totaalprijs incl. {{taxName, tax:btw}}.:",
     "noTailCosts": "Geen staartkosten ingesteld",
-    "roundingStepTitle": "Stap voor automatisch afronden van het totaal excl. btw",
+    "roundingStepTitle": "Stap voor automatisch afronden van het totaal excl. {{taxName, tax:btw}}",
     "roundingNone": "niet afronden",
     "roundTo1": "op {{amount}}",
     "roundTo10": "op {{amount}}",
@@ -234,9 +234,9 @@
     "roundingAmountTitle": "Afrondingsbedrag invullen (vaste sluitpost); leegmaken = automatisch afronden",
     "over": "over",
     "basePlaceholder": "grondslag",
-    "vatBaseComputedTitle": "Grondslag berekend uit de onderdelen die als \"Btw laag\" zijn gemarkeerd (rechtermuisknop op een rij in het grid), pro rata incl. opslagen.",
-    "vatBaseManualTitle": "Grondslag (bedrag excl. btw) waarover het lage tarief rekent; het hoge tarief rekent over de rest. Leegmaken = geen laag-belast deel. Tip: markeer onderdelen via rechtermuisknop → Btw laag tarief.",
-    "finalAmountTitle": "Eindbedrag excl. btw (incl. opslagen) invullen: de afronding wordt automatisch het verschil; leegmaken = automatisch afronden",
+    "vatBaseComputedTitle": "Grondslag berekend uit de onderdelen die als \"{{taxName, tax:Btw}} laag\" zijn gemarkeerd (rechtermuisknop op een rij in het grid), pro rata incl. opslagen.",
+    "vatBaseManualTitle": "Grondslag (bedrag excl. {{taxName, tax:btw}}) waarover het lage tarief rekent; het hoge tarief rekent over de rest. Leegmaken = geen laag-belast deel. Tip: markeer onderdelen via rechtermuisknop → {{taxName, tax:Btw}} laag tarief.",
+    "finalAmountTitle": "Eindbedrag excl. {{taxName, tax:btw}} (incl. opslagen) invullen: de afronding wordt automatisch het verschil; leegmaken = automatisch afronden",
     "noReducedRate": "{{country}} heeft geen verlaagd {{name}}-tarief voor de bouw: rijen op laag betalen {{rate}}%.",
     "roundingOff": "geen",
     "roundingCustom": "eigen",
@@ -247,7 +247,7 @@
     "labourLine": "Arbeidsregel toevoegen",
     "moveRow": "Verplaats rij",
     "moveToChapter": "Verplaats naar hoofdstuk",
-    "vatRate": "Btw-tarief",
+    "vatRate": "{{taxName, tax:Btw}}-tarief",
     "excelLink": "Excel link",
     "quantityLink": "Hoeveelheid link",
     "pickCode": "Codering kiezen",
@@ -261,8 +261,8 @@
     "totalHoursProrate": "Totaal uren naar rato",
     "tailPercentage": "Staartpercentage",
     "roundingAuto": "Afronding automatisch",
-    "vatBaseClear": "Btw-grondslag wissen",
-    "vatBaseSet": "Btw-grondslag invullen",
+    "vatBaseClear": "{{taxName, tax:Btw}}-grondslag wissen",
+    "vatBaseSet": "{{taxName, tax:Btw}}-grondslag invullen",
     "finalAmountSet": "Eindbedrag invullen",
     "roundingStep": "Afrondingsstap",
     "measurementLines": "Meetregels bewerken"

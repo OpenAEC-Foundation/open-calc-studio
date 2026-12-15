@@ -241,7 +241,7 @@
   },
   "offerte": {
     "type": "TIP",
-    "particulier": "Persoană fizică",
+    "particulier": "Persoană fizică{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "Simplă",
     "sections": "SECȚIUNI",

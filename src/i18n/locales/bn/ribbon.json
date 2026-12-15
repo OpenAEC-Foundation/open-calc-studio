@@ -239,7 +239,7 @@
   },
   "offerte": {
     "type": "ধরন",
-    "particulier": "ব্যক্তিগত",
+    "particulier": "ব্যক্তিগত{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "সরল",
     "sections": "বিভাগ",

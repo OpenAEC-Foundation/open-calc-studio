@@ -1,3 +1,4 @@
+import { formatTaxName } from "./taxLabels";
 import { setHostAttribute } from "@/lib/hostRoot";
 import i18next from "i18next";
 import { initReactI18next } from "react-i18next";
@@ -142,7 +143,7 @@ i18next
     // installatie voor iedereen in het Engels openen. Wie de browsertaal wil
     // volgen, kiest "Auto-detect" in de voorkeuren.
     fallbackLng: "en",
-    interpolation: { escapeValue: false },
+    interpolation: { escapeValue: false, defaultVariables: { taxName: "" }, format: formatTaxName },
     detection: {
       order: ["localStorage"],
       lookupLocalStorage: "ocs-i18nextLng",

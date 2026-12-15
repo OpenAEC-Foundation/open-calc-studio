@@ -241,7 +241,7 @@
   },
   "offerte": {
     "type": "ВРСТА",
-    "particulier": "Приватни",
+    "particulier": "Приватни{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "Једноставна",
     "sections": "ОДЕЉЦИ",

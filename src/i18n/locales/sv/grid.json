@@ -129,10 +129,10 @@
   "expand": "Expandera",
   "collapse": "Fäll ihop",
   "vat": {
-    "lowBadge": "Moms låg",
-    "highBadge": "Moms hög",
-    "lowBadgeTitle": "Låg momssats — den här delen (inkl. underliggande rader) räknas in i underlaget för den låga satsen",
-    "highBadgeTitle": "Hög momssats (uttryckligen) — undantag inom en del med låg sats"
+    "lowBadge": "{{taxName, tax:Moms}} låg",
+    "highBadge": "{{taxName, tax:Moms}} hög",
+    "lowBadgeTitle": "Låg {{taxName, tax:moms}}sats — den här delen (inkl. underliggande rader) räknas in i underlaget för den låga satsen",
+    "highBadgeTitle": "Hög {{taxName, tax:moms}}sats (uttryckligen) — undantag inom en del med låg sats"
   },
   "row": {
     "dragHandleTitle": "Klicka för att markera raden; dra för att flytta den (även till ett annat kapitel)"
@@ -144,9 +144,9 @@
     "removeExcelLink": "Ta bort Excel-koppling",
     "linkQuantity": "🔗 Koppla mängd (kalkylblad/PDF/IFC) …",
     "removeQuantityLink": "Ta bort mängdkoppling",
-    "vatInherit": "Ärv momssats (standard hög)",
-    "vatHigh": "Hög momssats",
-    "vatLow": "Låg momssats"
+    "vatInherit": "Ärv {{taxName, tax:moms}}sats (standard hög)",
+    "vatHigh": "Hög {{taxName, tax:moms}}sats",
+    "vatLow": "Låg {{taxName, tax:moms}}sats"
   },
   "columnMenu": {
     "hideColumn": "Dölj kolumnen ”{{name}}”",
@@ -221,10 +221,10 @@
     "totalColumns": "Summa kolumner:",
     "totalCostPrice": "Total självkostnad:",
     "rounding": "Avrundning",
-    "totalExclVatInclMarkups": "Totalt exkl. moms inkl. påslag:",
-    "totalInclVat": "Totalpris inkl. moms:",
+    "totalExclVatInclMarkups": "Totalt exkl. {{taxName, tax:moms}} inkl. påslag:",
+    "totalInclVat": "Totalpris inkl. {{taxName, tax:moms}}:",
     "noTailCosts": "Inga indirekta kostnader är inlagda",
-    "roundingStepTitle": "Steg för automatisk avrundning av totalen exkl. moms",
+    "roundingStepTitle": "Steg för automatisk avrundning av totalen exkl. {{taxName, tax:moms}}",
     "roundingNone": "ingen avrundning",
     "roundTo1": "till {{amount}}",
     "roundTo10": "till {{amount}}",
@@ -234,9 +234,9 @@
     "roundingAmountTitle": "Ange ett avrundningsbelopp (fast slutpost); töm fältet för att avrunda automatiskt",
     "over": "på",
     "basePlaceholder": "underlag",
-    "vatBaseComputedTitle": "Underlaget beräknas från de delar som är märkta som ”Moms låg” (högerklicka på en rad i tabellen), proportionellt inkl. påslag.",
-    "vatBaseManualTitle": "Underlaget (belopp exkl. moms) som den låga satsen tillämpas på; den höga satsen gäller för resten. Tomt = ingen del med låg sats. Tips: märk delar via högerklick → Låg momssats.",
-    "finalAmountTitle": "Ange slutbeloppet exkl. moms (inkl. påslag): avrundningen blir automatiskt differensen; töm fältet för att avrunda automatiskt",
+    "vatBaseComputedTitle": "Underlaget beräknas från de delar som är märkta som ”{{taxName, tax:Moms}} låg” (högerklicka på en rad i tabellen), proportionellt inkl. påslag.",
+    "vatBaseManualTitle": "Underlaget (belopp exkl. {{taxName, tax:moms}}) som den låga satsen tillämpas på; den höga satsen gäller för resten. Tomt = ingen del med låg sats. Tips: märk delar via högerklick → Låg {{taxName, tax:moms}}sats.",
+    "finalAmountTitle": "Ange slutbeloppet exkl. {{taxName, tax:moms}} (inkl. påslag): avrundningen blir automatiskt differensen; töm fältet för att avrunda automatiskt",
     "noReducedRate": "{{country}} har ingen reducerad {{name}}-sats för byggnation: rader markerade med ”Låg momssats” betalar {{rate}} %.",
     "roundingOff": "ingen",
     "roundingCustom": "eget",
@@ -247,7 +247,7 @@
     "labourLine": "Lägg till arbetsrad",
     "moveRow": "Flytta rad",
     "moveToChapter": "Flytta till kapitel",
-    "vatRate": "Momssats",
+    "vatRate": "{{taxName, tax:Moms}}sats",
     "excelLink": "Excel-koppling",
     "quantityLink": "Mängdkoppling",
     "pickCode": "Välj kod",
@@ -261,8 +261,8 @@
     "totalHoursProrate": "Totala timmar proportionellt",
     "tailPercentage": "Påslagsprocent",
     "roundingAuto": "Automatisk avrundning",
-    "vatBaseClear": "Rensa momsunderlag",
-    "vatBaseSet": "Ange momsunderlag",
+    "vatBaseClear": "Rensa {{taxName, tax:moms}}underlag",
+    "vatBaseSet": "Ange {{taxName, tax:moms}}underlag",
     "finalAmountSet": "Ange slutbelopp",
     "roundingStep": "Avrundningssteg",
     "measurementLines": "Redigera mätrader"

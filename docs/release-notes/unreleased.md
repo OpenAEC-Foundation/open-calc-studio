@@ -1,8 +1,8 @@
 # Open Calc Studio — releasehistorie en voorbereiding
 
-Volledige release-informatie: [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46.1.md) · [2026.46.0](v2026.46.0.md).
+Volledige release-informatie: [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46.1.md) · [2026.46.0](v2026.46.0.md).
 
-## Nog niet uitgebracht: hulp, varianten en totaalopbouw
+## 2026.51.0: hulp, varianten en totaalopbouw
 
 - **Varianten (#150):** selecteer een of meer rijen en kies via de
   rechtermuisknop **Toewijzen aan variant**. Onderliggende rijen gaan mee,

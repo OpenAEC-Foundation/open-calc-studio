@@ -239,7 +239,7 @@
   },
   "offerte": {
     "type": "TÜR",
-    "particulier": "Özel",
+    "particulier": "Özel{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "Basit",
     "sections": "BÖLÜMLER",

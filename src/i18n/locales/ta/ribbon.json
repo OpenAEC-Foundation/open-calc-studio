@@ -239,7 +239,7 @@
   },
   "offerte": {
     "type": "வகை",
-    "particulier": "தனிநபர்",
+    "particulier": "தனிநபர்{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "எளிமை",
     "sections": "பிரிவுகள்",

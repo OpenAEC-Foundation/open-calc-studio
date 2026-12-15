@@ -12,6 +12,7 @@
  *   (getal-, bedrag- en datumnotatie). Rust valt terug op Nederlands, dus
  *   zonder beide (CLI, MCP-server) blijft het rapport Nederlands.
  */
+import { currentTaxCountry, resolveTaxLabels } from "./taxLabels";
 import i18next, { type TFunction } from "i18next";
 import { LANGUAGES, loadLocale } from "./config";
 import { formatUnit } from "./formatUnit";
@@ -62,8 +63,11 @@ export function intlLocaleFor(lang: string): string {
  * en Engels zijn altijd geladen; een andere taal valt terug op Engels zolang
  * zijn bestanden nog niet binnen zijn — gebruik bij voorkeur de async variant.
  */
-export function makeReportContext(lang: string = resolveReportLanguage()): ReportContext {
-  const t = i18next.getFixedT(lang, "report");
+export function makeReportContext(lang: string = resolveReportLanguage(), country: string | null = currentTaxCountry()): ReportContext {
+  const fixed = i18next.getFixedT(lang, "report");
+  // Freeze the source document's country, including an explicit "no country".
+  const t = ((key: string | string[], options?: Record<string, unknown> | string) =>
+    fixed(key, { ...(typeof options === 'string' ? { defaultValue: options } : options), taxName: country ?? '__none__' })) as ReportT;
   // Zelfde weergave als in het grid (formatUnit), maar in de rapporttaal.
   const tLang = i18next.getFixedT(lang);
   const unit = (code: string | null | undefined): string => formatUnit(code, tLang);
@@ -71,10 +75,10 @@ export function makeReportContext(lang: string = resolveReportLanguage()): Repor
 }
 
 /** Rapportcontext in de rapporttaal; laadt die taal eerst indien nodig. */
-export async function getReportContext(reportLocale?: string): Promise<ReportContext> {
+export async function getReportContext(reportLocale?: string, country: string | null = currentTaxCountry()): Promise<ReportContext> {
   const lang = resolveReportLanguage(reportLocale);
   await loadLocale(lang);
-  return makeReportContext(lang);
+  return makeReportContext(lang, country);
 }
 
 /** Vertaalfunctie op de `report`-namespace in de rapporttaal. */
@@ -104,12 +108,13 @@ function bundle(lang: string, ns: string): Record<string, string> {
  * de interface. Placeholders ({{page}}, {{pct}}, …) blijven staan; Rust en
  * Typst vullen ze zelf in.
  */
-export async function getReportLabels(reportLocale?: string): Promise<Record<string, string>> {
+export async function getReportLabels(reportLocale?: string, country: string | null = currentTaxCountry()): Promise<Record<string, string>> {
   const lang = resolveReportLanguage(reportLocale);
   await loadLocale(lang);
   const labels: Record<string, string> = { ...bundle("en", "report"), ...bundle(lang, "report") };
   const units = { ...bundle("en", "units"), ...bundle(lang, "units") };
   for (const [code, label] of Object.entries(units)) labels[`units.${code}`] = label;
+  for (const key of Object.keys(labels)) labels[key] = resolveTaxLabels(labels[key], lang, country);
   return labels;
 }
 
@@ -211,9 +216,10 @@ export function reportNumberFormat(intlLocale: string, currency: string = "EUR")
 export async function getReportRequestLocale(
   reportLocale?: string,
   currency?: string,
+  country: string | null = currentTaxCountry(),
 ): Promise<{ labels: Record<string, string>; numberFormat: ReportNumberFormat }> {
   const lang = resolveReportLanguage(reportLocale);
-  return { labels: await getReportLabels(lang), numberFormat: reportNumberFormat(intlLocaleFor(lang), currency) };
+  return { labels: await getReportLabels(lang, country), numberFormat: reportNumberFormat(intlLocaleFor(lang), currency) };
 }
 
 // Een rapporttaal die afwijkt van de interface moet ook voor de synchrone

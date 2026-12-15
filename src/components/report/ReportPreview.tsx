@@ -88,7 +88,7 @@ export const ReportPreview: React.FC = () => {
           includeCover,
           includeSummary,
           // Teksten en notatie in de rapporttaal; Rust valt terug op Nederlands.
-          ...(await getReportRequestLocale(undefined, schedule.currency)),
+          ...(await getReportRequestLocale(undefined, schedule.currency, schedule.country ?? null)),
         };
 
         // IBIS-stijl en de directiebegroting delen de IBIS Typst-generator

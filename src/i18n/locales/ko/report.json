@@ -113,13 +113,13 @@
     "subtotal1": "소계 1",
     "subtotal2": "소계 2",
     "directCosts": "직접비 소계(원가)",
-    "contractSumExclVat": "도급금액(부가세 제외)",
-    "totalExclVat": "합계(부가세 제외)",
-    "totalInclVat": "합계(부가세 포함)",
-    "vatLowPct": "부가세 경감세율 {{pct}}%",
-    "vatPct": "부가세 {{pct}}%",
+    "contractSumExclVat": "도급금액({{taxName, tax:부가세}} 제외)",
+    "totalExclVat": "합계({{taxName, tax:부가세}} 제외)",
+    "totalInclVat": "합계({{taxName, tax:부가세}} 포함)",
+    "vatLowPct": "{{taxName, tax:부가세}} 경감세율 {{pct}}%",
+    "vatPct": "{{taxName, tax:부가세}} {{pct}}%",
     "budgetTotal": "내역서 합계",
-    "budgetTotalExclVat": "내역서 합계(부가세 제외)"
+    "budgetTotalExclVat": "내역서 합계({{taxName, tax:부가세}} 제외)"
   },
   "summary": {
     "title": "요약",
@@ -133,24 +133,24 @@
     "risk": "위험:",
     "profit": "이윤:",
     "insurance": "보험:",
-    "vatLow": "부가세(경감세율):",
-    "vatHigh": "부가세(표준세율):",
-    "totalExclVat": "합계(부가세 제외):",
-    "totalInclVat": "총액(부가세 포함):"
+    "vatLow": "{{taxName, tax:부가세}}(경감세율):",
+    "vatHigh": "{{taxName, tax:부가세}}(표준세율):",
+    "totalExclVat": "합계({{taxName, tax:부가세}} 제외):",
+    "totalInclVat": "총액({{taxName, tax:부가세}} 포함):"
   },
   "staart": {
     "title": "간접비 및 이윤",
     "allCosts": "전체 비용",
     "transport": "(전면에서 이월)",
     "rounding": "반올림",
-    "totalExclVat": "합계(부가세 제외)",
-    "vatBase": "부가세 과세표준",
-    "vatBaseHigh": "과세표준(표준세율)",
-    "vatBaseLow": "과세표준(경감세율)",
-    "vatHigh": "부가세(표준세율)",
-    "vatLow": "부가세(경감세율)",
-    "totalVat": "부가세 합계",
-    "totalInclVat": "합계(부가세 포함)"
+    "totalExclVat": "합계({{taxName, tax:부가세}} 제외)",
+    "vatBase": "{{taxName, tax:부가세}} 과세표준",
+    "vatBaseHigh": "과세표준(표준세율){{taxName, tax:__optional__}}",
+    "vatBaseLow": "과세표준(경감세율){{taxName, tax:__optional__}}",
+    "vatHigh": "{{taxName, tax:부가세}}(표준세율)",
+    "vatLow": "{{taxName, tax:부가세}}(경감세율)",
+    "totalVat": "{{taxName, tax:부가세}} 합계",
+    "totalInclVat": "합계({{taxName, tax:부가세}} 포함)"
   },
   "footer": {
     "page": "{{page}} / {{total}} 페이지",
@@ -177,7 +177,7 @@
     "approval": "승인:",
     "images": "[이미지 {{count}}장]",
     "totalOffer": "본 공사는 다음 금액으로 시행할 수 있습니다: {{amount}}",
-    "inclVatNote": "이 금액에는 부가세({{rate}})가 포함되어 있습니다.",
-    "inclVatNoteMixed": "이 금액에는 부가세가 포함되어 있습니다."
+    "inclVatNote": "이 금액에는 {{taxName, tax:부가세}}({{rate}})가 포함되어 있습니다.",
+    "inclVatNoteMixed": "이 금액에는 {{taxName, tax:부가세}}가 포함되어 있습니다."
   }
 }

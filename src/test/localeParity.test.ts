@@ -31,7 +31,11 @@ function load(lang: string, ns: string): Record<string, string> | null {
 
 /** Interpolaties, $t-verwijzingen en Trans-tags uit het Engels moeten in de vertaling terugkomen (extra mag: nl gebruikt soms een meervoudssuffix). */
 function placeholders(text: string): string[] {
-  return text.match(/\{\{[^}]+\}\}|<\/?[0-9a-z]+>|\$t\([^)]*\)/g) ?? [];
+  const markers = text.match(/\{\{[^}]+\}\}|<\/?[0-9a-z]+>|\$t\([^)]*\)/g) ?? [];
+  // The tax formatter keeps a locale's original tax word as its fallback.
+  // Require the same variable/formatter, while allowing that translated argument.
+  return markers.map(marker => /^{{\s*taxName,\s*tax:[^}]+}}$/.test(marker)
+    ? '{{taxName, tax:<localized>}}' : marker);
 }
 function keepsPlaceholders(en: string, translated: string): boolean {
   const have = placeholders(translated);

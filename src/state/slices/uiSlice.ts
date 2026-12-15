@@ -1,4 +1,5 @@
 import type { StateCreator } from 'zustand';
+import { normalizePageSize } from '@/services/print/paperSizes';
 import { applyUiZoom, clampUiZoom, loadUiZoom, nextUiZoom, saveUiZoom } from '@/services/system/uiZoom';
 import { localStore } from '@/utils/browserStorage';
 
@@ -162,7 +163,12 @@ export const createUiSlice: StateCreator<UiSlice> = (set, get) => ({
       return { hiddenColumns: next };
     }),
   setPageOrientation: (pageOrientation) => set({ pageOrientation }),
-  setPageSize: (pageSize) => set({ pageSize }),
+  setPageSize: (pageSize) => {
+    const normalized = normalizePageSize(pageSize);
+    if (!normalized) throw new Error('Unsupported report paper size.');
+    set({ pageSize: normalized });
+    (get() as unknown as { updateSettings?: (settings: { reportPageSize: PageSize }) => void }).updateSettings?.({ reportPageSize: normalized });
+  },
   setGridView: (gridView) => set({ gridView }),
   contextMenuPos: null,
   gridZoom: 100,

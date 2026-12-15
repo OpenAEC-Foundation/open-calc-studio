@@ -243,7 +243,7 @@
   },
   "offerte": {
     "type": "ТИП",
-    "particulier": "Приватний",
+    "particulier": "Приватний{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "Проста",
     "sections": "РОЗДІЛИ",

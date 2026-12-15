@@ -215,7 +215,7 @@ function buildHtml(
   // template; de browser-print (zonder Tauri) valt terug op de Bouw 1
   // HTML-builder als vangnet.
   if (view === 'bouw1' || view === 'ibis' || view === 'directie') {
-    return buildBouw1Html(schedule, items, includeActions, companyInfo, logoDataUrl, ctx);
+    return buildBouw1Html(schedule, items, includeActions, companyInfo, logoDataUrl, ctx, paperSize);
   }
   const pageSizeCss = cssPageSize(paperSize, orientation);
   const title = getViewTitle(view, t);
@@ -575,7 +575,7 @@ ${!includeActions ? `<script>
 
 /** Print in the current page, including sandboxed host frames with allow-modals. */
 export async function printBudget(schedule: CostSchedule, items: CostItem[], view: ReportView, showHoeveelheid = true, companyInfo?: CompanyInfo, logoDataUrl?: string, orientation: PageOrientation = 'landscape', paperSize: PageSize = 'A4'): Promise<void> {
-  const ctx = await getReportContext();
+  const ctx = await getReportContext(undefined, schedule.country ?? null);
   await printHtmlInPage(buildHtml(ctx, schedule, items, view, false, showHoeveelheid, companyInfo, logoDataUrl, orientation, paperSize));
 }
 
@@ -585,6 +585,6 @@ export async function printBudget(schedule: CostSchedule, items: CostItem[], vie
  * (bv. "nl" of "en"); weglaten = instelling `reportLocale` / interfacetaal.
  */
 export async function generatePrintHtml(schedule: CostSchedule, items: CostItem[], view: ReportView, showHoeveelheid = true, companyInfo?: CompanyInfo, logoDataUrl?: string, orientation: PageOrientation = 'landscape', paperSize: PageSize = 'A4', reportLocale?: string): Promise<string> {
-  const ctx = await getReportContext(reportLocale);
+  const ctx = await getReportContext(reportLocale, schedule.country ?? null);
   return buildHtml(ctx, schedule, items, view, false, showHoeveelheid, companyInfo, logoDataUrl, orientation, paperSize);
 }

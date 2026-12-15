@@ -129,10 +129,10 @@
   "expand": "Udvid",
   "collapse": "Skjul",
   "vat": {
-    "lowBadge": "Moms lav",
-    "highBadge": "Moms høj",
-    "lowBadgeTitle": "Lav momssats — denne del (inkl. underliggende linjer) tæller med i grundlaget for den lave sats",
-    "highBadgeTitle": "Høj momssats (udtrykkeligt) — undtagelse inden for en del med lav sats"
+    "lowBadge": "{{taxName, tax:Moms}} lav",
+    "highBadge": "{{taxName, tax:Moms}} høj",
+    "lowBadgeTitle": "Lav {{taxName, tax:moms}}sats — denne del (inkl. underliggende linjer) tæller med i grundlaget for den lave sats",
+    "highBadgeTitle": "Høj {{taxName, tax:moms}}sats (udtrykkeligt) — undtagelse inden for en del med lav sats"
   },
   "row": {
     "dragHandleTitle": "Klik for at markere linjen; træk for at flytte den (også til et andet kapitel)"
@@ -144,9 +144,9 @@
     "removeExcelLink": "Fjern Excel-forbindelse",
     "linkQuantity": "🔗 Forbind mængde (regneark/PDF/IFC) …",
     "removeQuantityLink": "Fjern mængdeforbindelse",
-    "vatInherit": "Arv momssats (standard høj)",
-    "vatHigh": "Høj momssats",
-    "vatLow": "Lav momssats"
+    "vatInherit": "Arv {{taxName, tax:moms}}sats (standard høj)",
+    "vatHigh": "Høj {{taxName, tax:moms}}sats",
+    "vatLow": "Lav {{taxName, tax:moms}}sats"
   },
   "columnMenu": {
     "hideColumn": "Skjul kolonnen “{{name}}”",
@@ -221,10 +221,10 @@
     "totalColumns": "Kolonner i alt:",
     "totalCostPrice": "Kostpris i alt:",
     "rounding": "Afrunding",
-    "totalExclVatInclMarkups": "I alt ekskl. moms inkl. tillæg:",
-    "totalInclVat": "Samlet pris inkl. moms:",
+    "totalExclVatInclMarkups": "I alt ekskl. {{taxName, tax:moms}} inkl. tillæg:",
+    "totalInclVat": "Samlet pris inkl. {{taxName, tax:moms}}:",
     "noTailCosts": "Ingen indirekte omkostninger opsat",
-    "roundingStepTitle": "Trin for automatisk afrunding af totalen ekskl. moms",
+    "roundingStepTitle": "Trin for automatisk afrunding af totalen ekskl. {{taxName, tax:moms}}",
     "roundingNone": "ingen afrunding",
     "roundTo1": "til {{amount}}",
     "roundTo10": "til {{amount}}",
@@ -234,9 +234,9 @@
     "roundingAmountTitle": "Indtast et afrundingsbeløb (fast afsluttende postering); ryd feltet for at afrunde automatisk",
     "over": "af",
     "basePlaceholder": "grundlag",
-    "vatBaseComputedTitle": "Grundlaget beregnes ud fra de dele, der er markeret som “Moms lav” (højreklik på en linje i tabellen), forholdsmæssigt inkl. tillæg.",
-    "vatBaseManualTitle": "Grundlaget (beløb ekskl. moms), som den lave sats anvendes på; den høje sats gælder for resten. Tomt = ingen del med lav sats. Tip: markér dele via højreklik → Lav momssats.",
-    "finalAmountTitle": "Indtast slutbeløbet ekskl. moms (inkl. tillæg): afrundingen bliver automatisk differencen; ryd feltet for at afrunde automatisk",
+    "vatBaseComputedTitle": "Grundlaget beregnes ud fra de dele, der er markeret som “{{taxName, tax:Moms}} lav” (højreklik på en linje i tabellen), forholdsmæssigt inkl. tillæg.",
+    "vatBaseManualTitle": "Grundlaget (beløb ekskl. {{taxName, tax:moms}}), som den lave sats anvendes på; den høje sats gælder for resten. Tomt = ingen del med lav sats. Tip: markér dele via højreklik → Lav {{taxName, tax:moms}}sats.",
+    "finalAmountTitle": "Indtast slutbeløbet ekskl. {{taxName, tax:moms}} (inkl. tillæg): afrundingen bliver automatisk differencen; ryd feltet for at afrunde automatisk",
     "noReducedRate": "{{country}} har ingen nedsat {{name}}-sats for byggeri: rækker markeret med \"Lav momssats\" betaler {{rate}} %.",
     "roundingOff": "ingen",
     "roundingCustom": "eget",
@@ -247,7 +247,7 @@
     "labourLine": "Tilføj lønlinje",
     "moveRow": "Flyt linje",
     "moveToChapter": "Flyt til kapitel",
-    "vatRate": "Momssats",
+    "vatRate": "{{taxName, tax:Moms}}sats",
     "excelLink": "Excel-forbindelse",
     "quantityLink": "Mængdeforbindelse",
     "pickCode": "Vælg kode",
@@ -261,8 +261,8 @@
     "totalHoursProrate": "Timer i alt forholdsmæssigt",
     "tailPercentage": "Tillægsprocent",
     "roundingAuto": "Automatisk afrunding",
-    "vatBaseClear": "Ryd momsgrundlag",
-    "vatBaseSet": "Angiv momsgrundlag",
+    "vatBaseClear": "Ryd {{taxName, tax:moms}}grundlag",
+    "vatBaseSet": "Angiv {{taxName, tax:moms}}grundlag",
     "finalAmountSet": "Angiv slutbeløb",
     "roundingStep": "Afrundingstrin",
     "measurementLines": "Rediger opmålingslinjer"
