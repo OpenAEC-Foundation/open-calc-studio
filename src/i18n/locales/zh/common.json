@@ -243,7 +243,7 @@
   },
   "offerte": {
     "title": "报价单",
-    "typeParticulier": "私人客户",
+    "typeParticulier": "私人客户{{taxName, tax:__optional__}}",
     "typeRaw": "RAW 投标",
     "typeEenvoudig": "简易",
     "dataAndSalutation": "资料与称谓",
@@ -1136,7 +1136,7 @@
       "allowances": "暂列金额",
       "home": "住宅",
       "site": "施工现场",
-      "renovation": "改造",
+      "renovation": "改造{{taxName, tax:__optional__}}",
       "demolition": "拆除"
     },
     "versions": {

@@ -239,7 +239,7 @@
   },
   "offerte": {
     "type": "JENIS",
-    "particulier": "Perorangan",
+    "particulier": "Perorangan{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "Sederhana",
     "sections": "BAGIAN",

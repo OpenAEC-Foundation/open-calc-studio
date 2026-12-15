@@ -1136,7 +1136,7 @@
       "allowances": "Afsatte beløb",
       "home": "Bolig",
       "site": "Byggegrund",
-      "renovation": "Renovering",
+      "renovation": "Renovering{{taxName, tax:__optional__}}",
       "demolition": "Nedrivning"
     },
     "versions": {

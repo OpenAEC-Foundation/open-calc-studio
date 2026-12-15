@@ -239,7 +239,7 @@
   },
   "offerte": {
     "type": "TYPE",
-    "particulier": "Particulier",
+    "particulier": "Particulier{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "Eenvoudig",
     "sections": "SECTIES",

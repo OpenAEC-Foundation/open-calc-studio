@@ -243,7 +243,7 @@
   },
   "offerte": {
     "title": "Árajánlat",
-    "typeParticulier": "Magánmegrendelő",
+    "typeParticulier": "Magánmegrendelő{{taxName, tax:__optional__}}",
     "typeRaw": "RAW pályázat",
     "typeEenvoudig": "Egyszerű",
     "dataAndSalutation": "Adatok és megszólítás",
@@ -451,20 +451,20 @@
     "currencyShowAll": "Összes pénznem megjelenítése",
     "currencyExchangeWarning": "Ezt a költségvetést {{format}} formátumból importálták {{currency}} pénznemben. Más pénznemmel már nem exportálható vissza abba a fájlba.",
     "country": "Ország",
-    "countryHelp": "Meghatározza a költségvetés árkönyvtárát, pénznemét és áfáját. Ezek mindegyike később külön is módosítható.",
+    "countryHelp": "Meghatározza a költségvetés árkönyvtárát, pénznemét és áfáját. Ezek mindegyike később külön is módosítható.{{taxName, tax:__optional__}}",
     "countryNone": "Nincs beállítva",
     "countryNoTax": "{{country}} esetében nem ismert országos {{taxName, tax:áfa}}kulcs: az {{taxName, tax:áfa}}sorok változatlanok maradnak. Az árkönyvtár és a pénznem viszont követi az országot."
   },
   "contract": {
     "title": "Szerződés",
-    "intro": "A kivitelezés alatti részszámlák alapja. Összegek nettóban.",
+    "intro": "A kivitelezés alatti részszámlák alapja. Összegek nettóban.{{taxName, tax:__optional__}}",
     "contractor": "Vállalkozó",
     "contractNumber": "Szerződésszám",
     "contractDate": "Szerződéskötés dátuma",
-    "contractSum": "Vállalkozói díj nettó ({{symbol}})",
+    "contractSum": "Vállalkozói díj nettó ({{symbol}}){{taxName, tax:__optional__}}",
     "contractSumHelp": "Hagyja üresen a költségvetés végösszegének használatához: {{amount}}",
     "retention": "Visszatartás részszámlánként (%)",
-    "advance": "Előleg nettó ({{symbol}})"
+    "advance": "Előleg nettó ({{symbol}}){{taxName, tax:__optional__}}"
   },
   "reportLogo": {
     "title": "Jelentés logója",
@@ -1136,7 +1136,7 @@
       "allowances": "Előirányzatok",
       "home": "Ház",
       "site": "Építési helyszín",
-      "renovation": "Felújítás",
+      "renovation": "Felújítás{{taxName, tax:__optional__}}",
       "demolition": "Bontás"
     },
     "versions": {

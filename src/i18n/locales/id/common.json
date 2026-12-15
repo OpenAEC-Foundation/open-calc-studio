@@ -243,7 +243,7 @@
   },
   "offerte": {
     "title": "Penawaran",
-    "typeParticulier": "Perorangan",
+    "typeParticulier": "Perorangan{{taxName, tax:__optional__}}",
     "typeRaw": "Tender RAW",
     "typeEenvoudig": "Sederhana",
     "dataAndSalutation": "Data & salam",
@@ -1136,7 +1136,7 @@
       "allowances": "Pos cadangan",
       "home": "Rumah",
       "site": "Lokasi konstruksi",
-      "renovation": "Renovasi",
+      "renovation": "Renovasi{{taxName, tax:__optional__}}",
       "demolition": "Pembongkaran"
     },
     "versions": {

@@ -113,13 +113,13 @@
     "subtotal1": "Sous-total 1",
     "subtotal2": "Sous-total 2",
     "directCosts": "Sous-total coûts directs (prix de revient)",
-    "contractSumExclVat": "Montant du marché HT",
-    "totalExclVat": "Total HT",
-    "totalInclVat": "Total TTC",
+    "contractSumExclVat": "Montant du marché HT{{taxName, tax:__optional__}}",
+    "totalExclVat": "Total HT{{taxName, tax:__optional__}}",
+    "totalInclVat": "Total TTC{{taxName, tax:__optional__}}",
     "vatLowPct": "{{taxName, tax:TVA}} réduite {{pct}} %",
     "vatPct": "{{taxName, tax:TVA}} {{pct}} %",
     "budgetTotal": "Total du devis",
-    "budgetTotalExclVat": "Total du devis (HT)"
+    "budgetTotalExclVat": "Total du devis (HT){{taxName, tax:__optional__}}"
   },
   "summary": {
     "title": "Synthèse",
@@ -135,22 +135,22 @@
     "insurance": "Assurances :",
     "vatLow": "{{taxName, tax:TVA}} réduite :",
     "vatHigh": "{{taxName, tax:TVA}} normale :",
-    "totalExclVat": "Total HT :",
-    "totalInclVat": "Prix total TTC :"
+    "totalExclVat": "Total HT :{{taxName, tax:__optional__}}",
+    "totalInclVat": "Prix total TTC :{{taxName, tax:__optional__}}"
   },
   "staart": {
     "title": "Majorations",
     "allCosts": "Tous les coûts",
     "transport": "(Report)",
     "rounding": "Arrondi",
-    "totalExclVat": "Total HT",
+    "totalExclVat": "Total HT{{taxName, tax:__optional__}}",
     "vatBase": "Base {{taxName, tax:TVA}}",
     "vatBaseHigh": "Base {{taxName, tax:TVA}} normale",
     "vatBaseLow": "Base {{taxName, tax:TVA}} réduite",
     "vatHigh": "{{taxName, tax:TVA}} normale",
     "vatLow": "{{taxName, tax:TVA}} réduite",
     "totalVat": "Total {{taxName, tax:TVA}}",
-    "totalInclVat": "Total TTC"
+    "totalInclVat": "Total TTC{{taxName, tax:__optional__}}"
   },
   "footer": {
     "page": "Page {{page}} / {{total}}",

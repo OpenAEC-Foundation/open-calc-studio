@@ -239,7 +239,7 @@
   },
   "offerte": {
     "type": "类型",
-    "particulier": "私人客户",
+    "particulier": "私人客户{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "简易",
     "sections": "章节",

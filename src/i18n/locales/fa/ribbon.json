@@ -239,7 +239,7 @@
   },
   "offerte": {
     "type": "نوع",
-    "particulier": "کارفرمای خصوصی",
+    "particulier": "کارفرمای خصوصی{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "ساده",
     "sections": "بخش‌ها",

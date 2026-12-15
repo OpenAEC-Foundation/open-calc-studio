@@ -239,7 +239,7 @@
   },
   "offerte": {
     "type": "AINA",
-    "particulier": "Mteja binafsi",
+    "particulier": "Mteja binafsi{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "Rahisi",
     "sections": "SEHEMU",

@@ -243,7 +243,7 @@
   },
   "offerte": {
     "title": "Оферта",
-    "typeParticulier": "Частен възложител",
+    "typeParticulier": "Частен възложител{{taxName, tax:__optional__}}",
     "typeRaw": "Търг RAW",
     "typeEenvoudig": "Опростена",
     "dataAndSalutation": "Данни и обръщение",
@@ -1136,7 +1136,7 @@
       "allowances": "Резервни суми",
       "home": "Жилище",
       "site": "Строителна площадка",
-      "renovation": "Реновация",
+      "renovation": "Реновация{{taxName, tax:__optional__}}",
       "demolition": "Събаряне"
     },
     "versions": {

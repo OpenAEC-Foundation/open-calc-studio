@@ -243,7 +243,7 @@
   },
   "offerte": {
     "title": "ໃບສະເໜີລາຄາ",
-    "typeParticulier": "ສ່ວນບຸກຄົນ",
+    "typeParticulier": "ສ່ວນບຸກຄົນ{{taxName, tax:__optional__}}",
     "typeRaw": "ການປະມູນມາດຕະຖານ (RAW)",
     "typeEenvoudig": "ແບບງ່າຍດາຍ",
     "dataAndSalutation": "ລາຍລະອຽດ & ຄຳຂຶ້ນຕົ້ນ",
@@ -1137,7 +1137,7 @@
       "allowances": "ບ້ວງຄາດຄະເນ",
       "home": "ເຮືອນ",
       "site": "ສະຖານທີ່ກໍ່ສ້າງ",
-      "renovation": "ການປັບປຸງ",
+      "renovation": "ການປັບປຸງ{{taxName, tax:__optional__}}",
       "demolition": "ການຮື້ຖອນ"
     },
     "versions": {

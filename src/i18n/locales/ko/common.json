@@ -243,7 +243,7 @@
   },
   "offerte": {
     "title": "견적서",
-    "typeParticulier": "개인 고객",
+    "typeParticulier": "개인 고객{{taxName, tax:__optional__}}",
     "typeRaw": "RAW 입찰",
     "typeEenvoudig": "간이",
     "dataAndSalutation": "기본 정보 및 인사말",
@@ -1136,7 +1136,7 @@
       "allowances": "예비비",
       "home": "주택",
       "site": "공사 현장",
-      "renovation": "리모델링",
+      "renovation": "리모델링{{taxName, tax:__optional__}}",
       "demolition": "철거"
     },
     "versions": {

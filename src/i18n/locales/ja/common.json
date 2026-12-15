@@ -183,8 +183,8 @@
     "markups": "諸経費",
     "markupsHint": "直接費から最終価格まで。各率の横に計算の基になる金額を表示します。",
     "costPrice": "原価",
-    "totalExcl": "合計（税抜）",
-    "totalIncl": "合計（税込）",
+    "totalExcl": "合計（税抜）{{taxName, tax:__optional__}}",
+    "totalIncl": "合計（税込）{{taxName, tax:__optional__}}",
     "hoursDirectTitle": "この工数は明細に直接入力されています（歩掛なし）。見積で変更してください。",
     "headerShare": "構成比",
     "headerBasis": "基準額",
@@ -243,7 +243,7 @@
   },
   "offerte": {
     "title": "見積書",
-    "typeParticulier": "個人向け",
+    "typeParticulier": "個人向け{{taxName, tax:__optional__}}",
     "typeRaw": "RAW 入札",
     "typeEenvoudig": "簡易",
     "dataAndSalutation": "基本情報・宛名",
@@ -457,14 +457,14 @@
   },
   "contract": {
     "title": "契約",
-    "intro": "施工中の出来高請求の基礎となります。金額は税抜です。",
+    "intro": "施工中の出来高請求の基礎となります。金額は税抜です。{{taxName, tax:__optional__}}",
     "contractor": "施工業者",
     "contractNumber": "契約番号",
     "contractDate": "契約日",
-    "contractSum": "請負金額（税抜、{{symbol}}）",
+    "contractSum": "請負金額（税抜、{{symbol}}）{{taxName, tax:__optional__}}",
     "contractSumHelp": "空欄にすると見積合計を使用します: {{amount}}",
     "retention": "請求ごとの保留金（%）",
-    "advance": "前払金（税抜、{{symbol}}）"
+    "advance": "前払金（税抜、{{symbol}}）{{taxName, tax:__optional__}}"
   },
   "reportLogo": {
     "title": "帳票ロゴ",
@@ -835,7 +835,7 @@
       "date": "価格基準日",
       "applied": "適用済みの出典価格",
       "category": "カテゴリ",
-      "vatBasis": "付加価値税の基準"
+      "vatBasis": "付加価値税の基準{{taxName, tax:__optional__}}"
     },
     "import": {
       "gaebBase": "先に対応する GAEB X83 数量明細書を開いてください。",
@@ -1136,7 +1136,7 @@
       "allowances": "予備費",
       "home": "住宅",
       "site": "建設現場",
-      "renovation": "改修",
+      "renovation": "改修{{taxName, tax:__optional__}}",
       "demolition": "解体"
     },
     "versions": {

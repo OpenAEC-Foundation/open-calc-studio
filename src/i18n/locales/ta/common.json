@@ -243,7 +243,7 @@
   },
   "offerte": {
     "title": "விலைப்புள்ளி",
-    "typeParticulier": "தனிநபர்",
+    "typeParticulier": "தனிநபர்{{taxName, tax:__optional__}}",
     "typeRaw": "RAW ஏலம்",
     "typeEenvoudig": "எளிமை",
     "dataAndSalutation": "விவரங்கள் & விளிப்பு",
@@ -457,14 +457,14 @@
   },
   "contract": {
     "title": "ஒப்பந்தம்",
-    "intro": "கட்டுமானத்தின் போது செலுத்துதல் சான்றிதழ்களுக்கான அடிப்படை. தொகைகள் வரி நீங்கலாக.",
+    "intro": "கட்டுமானத்தின் போது செலுத்துதல் சான்றிதழ்களுக்கான அடிப்படை. தொகைகள் வரி நீங்கலாக.{{taxName, tax:__optional__}}",
     "contractor": "ஒப்பந்ததாரர்",
     "contractNumber": "ஒப்பந்த எண்",
     "contractDate": "ஒப்பந்த தேதி",
-    "contractSum": "ஒப்பந்தத் தொகை வரி நீங்கலாக ({{symbol}})",
+    "contractSum": "ஒப்பந்தத் தொகை வரி நீங்கலாக ({{symbol}}){{taxName, tax:__optional__}}",
     "contractSumHelp": "மதிப்பீட்டின் மொத்தத்தைப் பயன்படுத்த காலியாக விடவும்: {{amount}}",
     "retention": "ஒவ்வொரு சான்றிதழிலும் நிறுத்திவைப்பு (%)",
-    "advance": "முன்பணம் வரி நீங்கலாக ({{symbol}})"
+    "advance": "முன்பணம் வரி நீங்கலாக ({{symbol}}){{taxName, tax:__optional__}}"
   },
   "reportLogo": {
     "title": "அறிக்கை லோகோ",
@@ -835,7 +835,7 @@
       "date": "விலைத் தேதி",
       "applied": "பயன்படுத்தப்பட்ட மூல விலை",
       "category": "வகை",
-      "vatBasis": "மதிப்புக் கூட்டு வரி அடிப்படை"
+      "vatBasis": "மதிப்புக் கூட்டு வரி அடிப்படை{{taxName, tax:__optional__}}"
     },
     "import": {
       "gaebBase": "முதலில் பொருந்தும் GAEB X83 அளவுப் பட்டியலைத் திறக்கவும்.",
@@ -1136,7 +1136,7 @@
       "allowances": "தற்காலிகத் தொகைகள்",
       "home": "வீடு",
       "site": "கட்டுமானத் தளம்",
-      "renovation": "புதுப்பித்தல்",
+      "renovation": "புதுப்பித்தல்{{taxName, tax:__optional__}}",
       "demolition": "இடித்தல்"
     },
     "versions": {

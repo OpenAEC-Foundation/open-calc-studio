@@ -239,7 +239,7 @@
   },
   "offerte": {
     "type": "LOẠI",
-    "particulier": "Cá nhân",
+    "particulier": "Cá nhân{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "Đơn giản",
     "sections": "CÁC PHẦN",

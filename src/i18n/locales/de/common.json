@@ -457,14 +457,14 @@
   },
   "contract": {
     "title": "Vertrag",
-    "intro": "Grundlage für Abschlagsrechnungen während der Ausführung. Beträge netto.",
+    "intro": "Grundlage für Abschlagsrechnungen während der Ausführung. Beträge netto.{{taxName, tax:__optional__}}",
     "contractor": "Auftragnehmer",
     "contractNumber": "Vertragsnummer",
     "contractDate": "Auftragsdatum",
-    "contractSum": "Auftragssumme netto ({{symbol}})",
+    "contractSum": "Auftragssumme netto ({{symbol}}){{taxName, tax:__optional__}}",
     "contractSumHelp": "Leer lassen, um der Kalkulationssumme zu folgen: {{amount}}",
     "retention": "Sicherheitseinbehalt je Abschlag (%)",
-    "advance": "Vorauszahlung netto ({{symbol}})"
+    "advance": "Vorauszahlung netto ({{symbol}}){{taxName, tax:__optional__}}"
   },
   "reportLogo": {
     "title": "Berichtslogo",
@@ -1097,7 +1097,7 @@
       "allowances": "Bedarfspositionen",
       "home": "Wohnhaus",
       "site": "Baustelle",
-      "renovation": "Sanierung",
+      "renovation": "Sanierung{{taxName, tax:__optional__}}",
       "demolition": "Abbruch"
     },
     "versions": {

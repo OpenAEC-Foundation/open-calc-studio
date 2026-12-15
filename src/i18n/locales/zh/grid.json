@@ -129,8 +129,8 @@
   "expand": "展开",
   "collapse": "折叠",
   "vat": {
-    "lowBadge": "低税率",
-    "highBadge": "标准税率",
+    "lowBadge": "低税率{{taxName, tax:__optional__}}",
+    "highBadge": "标准税率{{taxName, tax:__optional__}}",
     "lowBadgeTitle": "低{{taxName, tax:增值税}}率 —— 本部分（含其下所有行）计入低税率计税基数",
     "highBadgeTitle": "标准{{taxName, tax:增值税}}率（显式指定）—— 在低税率部分内的覆盖设置"
   },
@@ -234,7 +234,7 @@
     "roundingAmountTitle": "输入舍入金额（固定调整额）；清空则自动舍入",
     "over": "基于",
     "basePlaceholder": "基数",
-    "vatBaseComputedTitle": "基数由标记为“低税率”的部分（在表格中右键单击某行）按比例计算，含取费。",
+    "vatBaseComputedTitle": "基数由标记为“低税率”的部分（在表格中右键单击某行）按比例计算，含取费。{{taxName, tax:__optional__}}",
     "vatBaseManualTitle": "适用低税率的基数（不含{{taxName, tax:增值税}}金额）；其余部分适用标准税率。清空 = 无低税率部分。提示：右键单击 → 低{{taxName, tax:增值税}}率 来标记。",
     "finalAmountTitle": "输入最终金额（不含{{taxName, tax:增值税}}，含取费）：舍入额将自动取差额；清空则自动舍入",
     "noReducedRate": "{{country}} 没有适用于建筑业的{{name}}低税率：标记为“低增值税率”的行按 {{rate}}% 计税。",

@@ -243,7 +243,7 @@
   },
   "offerte": {
     "title": "Oferta",
-    "typeParticulier": "Particular",
+    "typeParticulier": "Particular{{taxName, tax:__optional__}}",
     "typeRaw": "Licitació RAW",
     "typeEenvoudig": "Senzilla",
     "dataAndSalutation": "Dades i salutació",
@@ -1136,7 +1136,7 @@
       "allowances": "Partides alçades",
       "home": "Habitatge",
       "site": "Obra",
-      "renovation": "Rehabilitació",
+      "renovation": "Rehabilitació{{taxName, tax:__optional__}}",
       "demolition": "Enderroc"
     },
     "versions": {

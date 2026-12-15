@@ -243,7 +243,7 @@
   },
   "offerte": {
     "title": "Nukuu ya bei",
-    "typeParticulier": "Mteja binafsi",
+    "typeParticulier": "Mteja binafsi{{taxName, tax:__optional__}}",
     "typeRaw": "Zabuni ya RAW",
     "typeEenvoudig": "Rahisi",
     "dataAndSalutation": "Taarifa na salamu",
@@ -1136,7 +1136,7 @@
       "allowances": "Viasi vya akiba",
       "home": "Nyumba",
       "site": "Eneo la ujenzi",
-      "renovation": "Ukarabati",
+      "renovation": "Ukarabati{{taxName, tax:__optional__}}",
       "demolition": "Ubomoaji"
     },
     "versions": {

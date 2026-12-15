@@ -239,7 +239,7 @@
   },
   "offerte": {
     "type": "TYYPPI",
-    "particulier": "Yksityisasiakas",
+    "particulier": "Yksityisasiakas{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "Yksinkertainen",
     "sections": "OSIOT",

@@ -242,7 +242,7 @@
   },
   "offerte": {
     "type": "ປະເພດ",
-    "particulier": "ສ່ວນບຸກຄົນ",
+    "particulier": "ສ່ວນບຸກຄົນ{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "ແບບລຽບງ່າຍ",
     "sections": "ພາກສ່ວນ",

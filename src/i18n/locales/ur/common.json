@@ -243,7 +243,7 @@
   },
   "offerte": {
     "title": "قیمت کی پیشکش",
-    "typeParticulier": "نجی کلائنٹ",
+    "typeParticulier": "نجی کلائنٹ{{taxName, tax:__optional__}}",
     "typeRaw": "RAW ٹینڈر",
     "typeEenvoudig": "سادہ",
     "dataAndSalutation": "تفصیلات اور مخاطبت",
@@ -1136,7 +1136,7 @@
       "allowances": "تخمینی رقوم",
       "home": "مکان",
       "site": "تعمیراتی سائٹ",
-      "renovation": "تزئینِ نو",
+      "renovation": "تزئینِ نو{{taxName, tax:__optional__}}",
       "demolition": "انہدام"
     },
     "versions": {

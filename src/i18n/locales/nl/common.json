@@ -277,7 +277,7 @@
   },
   "offerte": {
     "title": "Offerte",
-    "typeParticulier": "Particulier",
+    "typeParticulier": "Particulier{{taxName, tax:__optional__}}",
     "typeRaw": "RAW Inschrijfstaat",
     "typeEenvoudig": "Eenvoudig",
     "dataAndSalutation": "Gegevens & Aanhef",

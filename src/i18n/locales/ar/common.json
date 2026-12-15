@@ -247,7 +247,7 @@
   },
   "offerte": {
     "title": "عرض السعر",
-    "typeParticulier": "عميل خاص",
+    "typeParticulier": "عميل خاص{{taxName, tax:__optional__}}",
     "typeRaw": "مناقصة RAW",
     "typeEenvoudig": "مبسّط",
     "dataAndSalutation": "البيانات والتحية",
@@ -1144,7 +1144,7 @@
       "allowances": "المبالغ الاحتياطية",
       "home": "المنزل",
       "site": "موقع البناء",
-      "renovation": "التجديد",
+      "renovation": "التجديد{{taxName, tax:__optional__}}",
       "demolition": "الهدم"
     },
     "versions": {

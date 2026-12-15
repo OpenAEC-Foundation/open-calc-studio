@@ -144,7 +144,7 @@
     "transport": "(Transporte)",
     "rounding": "Arredondamento",
     "totalExclVat": "Total sem {{taxName, tax:IVA}}",
-    "vatBase": "Base tributável",
+    "vatBase": "Base tributável{{taxName, tax:__optional__}}",
     "vatBaseHigh": "Base tributável {{taxName, tax:IVA}} normal",
     "vatBaseLow": "Base tributável {{taxName, tax:IVA}} reduzido",
     "vatHigh": "{{taxName, tax:IVA}} normal",

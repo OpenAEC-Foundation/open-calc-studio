@@ -177,7 +177,7 @@
     "approval": "Hyväksytty:",
     "images": "[{{count}} kuvaa]",
     "totalOffer": "Voimme toteuttaa nämä työt hintaan: {{amount}}",
-    "inclVatNote": "Summa sisältää arvonlisäveron ({{rate}}).",
-    "inclVatNoteMixed": "Summa sisältää arvonlisäveron."
+    "inclVatNote": "Summa sisältää arvonlisäveron ({{rate}}).{{taxName, tax:__optional__}}",
+    "inclVatNoteMixed": "Summa sisältää arvonlisäveron.{{taxName, tax:__optional__}}"
   }
 }

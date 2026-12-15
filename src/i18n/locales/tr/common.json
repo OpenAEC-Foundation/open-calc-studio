@@ -243,7 +243,7 @@
   },
   "offerte": {
     "title": "Teklif",
-    "typeParticulier": "Özel müşteri",
+    "typeParticulier": "Özel müşteri{{taxName, tax:__optional__}}",
     "typeRaw": "RAW ihalesi",
     "typeEenvoudig": "Basit",
     "dataAndSalutation": "Bilgiler ve hitap",
@@ -1136,7 +1136,7 @@
       "allowances": "Öngörülen tutarlar",
       "home": "Konut",
       "site": "Şantiye",
-      "renovation": "Yenileme",
+      "renovation": "Yenileme{{taxName, tax:__optional__}}",
       "demolition": "Yıkım"
     },
     "versions": {

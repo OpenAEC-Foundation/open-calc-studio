@@ -1136,7 +1136,7 @@
       "allowances": "Avsatta belopp",
       "home": "Bostad",
       "site": "Arbetsplats",
-      "renovation": "Renovering",
+      "renovation": "Renovering{{taxName, tax:__optional__}}",
       "demolition": "Rivning"
     },
     "versions": {

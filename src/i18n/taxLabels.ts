@@ -7,6 +7,7 @@ export function currentTaxCountry(): string | null { return countryGetter(); }
 
 export function taxLabel(fallback: string, language?: string, country: string | null = currentTaxCountry()): string {
   const name = taxNameOf(country, language);
+  if (fallback === '__optional__') return name ? ` (${name})` : '';
   if (!name) return fallback;
   // Hungarian's inclusive label inflects the tax word; preserve that grammar.
   if (language?.split('-')[0] === 'hu' && fallback.toLowerCase() === 'áfával') {

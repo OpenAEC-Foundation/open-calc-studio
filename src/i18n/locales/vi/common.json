@@ -243,7 +243,7 @@
   },
   "offerte": {
     "title": "Báo giá",
-    "typeParticulier": "Khách hàng cá nhân",
+    "typeParticulier": "Khách hàng cá nhân{{taxName, tax:__optional__}}",
     "typeRaw": "Dự thầu RAW",
     "typeEenvoudig": "Đơn giản",
     "dataAndSalutation": "Thông tin & lời chào",
@@ -1136,7 +1136,7 @@
       "allowances": "Khoản tạm tính",
       "home": "Nhà ở",
       "site": "Công trường",
-      "renovation": "Cải tạo",
+      "renovation": "Cải tạo{{taxName, tax:__optional__}}",
       "demolition": "Phá dỡ"
     },
     "versions": {

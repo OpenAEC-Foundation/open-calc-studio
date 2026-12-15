@@ -243,7 +243,7 @@
   },
   "offerte": {
     "title": "Tarjous",
-    "typeParticulier": "Yksityisasiakas",
+    "typeParticulier": "Yksityisasiakas{{taxName, tax:__optional__}}",
     "typeRaw": "RAW-tarjous",
     "typeEenvoudig": "Yksinkertainen",
     "dataAndSalutation": "Tiedot ja tervehdys",
@@ -457,7 +457,7 @@
   },
   "contract": {
     "title": "Sopimus",
-    "intro": "Pohja maksuerille toteutuksen aikana. Summat ilman arvonlisäveroa.",
+    "intro": "Pohja maksuerille toteutuksen aikana. Summat ilman arvonlisäveroa.{{taxName, tax:__optional__}}",
     "contractor": "Urakoitsija",
     "contractNumber": "Sopimusnumero",
     "contractDate": "Sopimuspäivä",
@@ -1136,7 +1136,7 @@
       "allowances": "Varaukset",
       "home": "Talo",
       "site": "Rakennustyömaa",
-      "renovation": "Saneeraus",
+      "renovation": "Saneeraus{{taxName, tax:__optional__}}",
       "demolition": "Purku"
     },
     "versions": {

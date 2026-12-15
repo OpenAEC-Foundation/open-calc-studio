@@ -243,7 +243,7 @@
   },
   "offerte": {
     "title": "কোটেশন",
-    "typeParticulier": "ব্যক্তিগত",
+    "typeParticulier": "ব্যক্তিগত{{taxName, tax:__optional__}}",
     "typeRaw": "RAW দরপত্র",
     "typeEenvoudig": "সরল",
     "dataAndSalutation": "তথ্য ও সম্বোধন",
@@ -1136,7 +1136,7 @@
       "allowances": "প্রভিশনাল সাম",
       "home": "বাড়ি",
       "site": "নির্মাণস্থল",
-      "renovation": "সংস্কার",
+      "renovation": "সংস্কার{{taxName, tax:__optional__}}",
       "demolition": "ভাঙার কাজ"
     },
     "versions": {

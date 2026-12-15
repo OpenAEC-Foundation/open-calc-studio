@@ -239,7 +239,7 @@
   },
   "offerte": {
     "type": "ТИП",
-    "particulier": "Частен",
+    "particulier": "Частен{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "Опростена",
     "sections": "РАЗДЕЛИ",

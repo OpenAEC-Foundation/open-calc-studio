@@ -243,7 +243,7 @@
   },
   "offerte": {
     "title": "कोटेशन",
-    "typeParticulier": "निजी",
+    "typeParticulier": "निजी{{taxName, tax:__optional__}}",
     "typeRaw": "RAW निविदा",
     "typeEenvoudig": "सरल",
     "dataAndSalutation": "विवरण और संबोधन",
@@ -457,14 +457,14 @@
   },
   "contract": {
     "title": "अनुबंध",
-    "intro": "निर्माण के दौरान भुगतान प्रमाणपत्रों का आधार। राशियाँ कर रहित।",
+    "intro": "निर्माण के दौरान भुगतान प्रमाणपत्रों का आधार। राशियाँ कर रहित।{{taxName, tax:__optional__}}",
     "contractor": "ठेकेदार",
     "contractNumber": "अनुबंध संख्या",
     "contractDate": "अनुबंध की तिथि",
-    "contractSum": "अनुबंध राशि कर रहित ({{symbol}})",
+    "contractSum": "अनुबंध राशि कर रहित ({{symbol}}){{taxName, tax:__optional__}}",
     "contractSumHelp": "अनुमान का कुल उपयोग करने के लिए खाली छोड़ें: {{amount}}",
     "retention": "प्रति भुगतान प्रमाणपत्र प्रतिधारण (%)",
-    "advance": "अग्रिम भुगतान कर रहित ({{symbol}})"
+    "advance": "अग्रिम भुगतान कर रहित ({{symbol}}){{taxName, tax:__optional__}}"
   },
   "reportLogo": {
     "title": "रिपोर्ट लोगो",
@@ -1136,7 +1136,7 @@
       "allowances": "प्रावधानिक राशियाँ",
       "home": "घर",
       "site": "निर्माण स्थल",
-      "renovation": "नवीनीकरण",
+      "renovation": "नवीनीकरण{{taxName, tax:__optional__}}",
       "demolition": "ध्वस्तीकरण"
     },
     "versions": {

@@ -239,7 +239,7 @@
   },
   "offerte": {
     "type": "ประเภท",
-    "particulier": "ลูกค้าทั่วไป",
+    "particulier": "ลูกค้าทั่วไป{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "แบบย่อ",
     "sections": "หัวข้อ",

@@ -177,7 +177,7 @@
     "approval": "Elfogadva:",
     "images": "[{{count}} kép]",
     "totalOffer": "Ezeket a munkákat a következő áron tudjuk elvégezni: {{amount}}",
-    "inclVatNote": "Az összeg tartalmazza az áfát ({{rate}}).",
-    "inclVatNoteMixed": "Az összeg tartalmazza az áfát."
+    "inclVatNote": "Az összeg tartalmazza az áfát ({{rate}}).{{taxName, tax:__optional__}}",
+    "inclVatNoteMixed": "Az összeg tartalmazza az áfát.{{taxName, tax:__optional__}}"
   }
 }

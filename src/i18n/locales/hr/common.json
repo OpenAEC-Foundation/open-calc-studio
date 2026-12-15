@@ -1137,7 +1137,7 @@
       "allowances": "Predviđeni iznosi",
       "home": "Kuća",
       "site": "Gradilište",
-      "renovation": "Renovacija",
+      "renovation": "Renovacija{{taxName, tax:__optional__}}",
       "demolition": "Rušenje"
     },
     "versions": {

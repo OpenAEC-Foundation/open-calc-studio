@@ -244,7 +244,7 @@
   },
   "offerte": {
     "title": "Ofertă",
-    "typeParticulier": "Persoană fizică",
+    "typeParticulier": "Persoană fizică{{taxName, tax:__optional__}}",
     "typeRaw": "Licitație RAW",
     "typeEenvoudig": "Simplă",
     "dataAndSalutation": "Date și formulă de adresare",
@@ -1138,7 +1138,7 @@
       "allowances": "Sume provizionate",
       "home": "Locuință",
       "site": "Șantier",
-      "renovation": "Renovare",
+      "renovation": "Renovare{{taxName, tax:__optional__}}",
       "demolition": "Demolare"
     },
     "versions": {

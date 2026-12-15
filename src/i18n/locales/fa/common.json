@@ -243,7 +243,7 @@
   },
   "offerte": {
     "title": "پیشنهاد قیمت",
-    "typeParticulier": "کارفرمای خصوصی",
+    "typeParticulier": "کارفرمای خصوصی{{taxName, tax:__optional__}}",
     "typeRaw": "مناقصه RAW",
     "typeEenvoudig": "ساده",
     "dataAndSalutation": "اطلاعات و خطاب",
@@ -1136,7 +1136,7 @@
       "allowances": "مبالغ احتیاطی",
       "home": "خانه",
       "site": "کارگاه ساختمانی",
-      "renovation": "بازسازی",
+      "renovation": "بازسازی{{taxName, tax:__optional__}}",
       "demolition": "تخریب"
     },
     "versions": {

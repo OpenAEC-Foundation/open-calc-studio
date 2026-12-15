@@ -144,7 +144,7 @@
     "transport": "(Suma anterior)",
     "rounding": "Arrodoniment",
     "totalExclVat": "Total sense {{taxName, tax:IVA}}",
-    "vatBase": "Base imposable",
+    "vatBase": "Base imposable{{taxName, tax:__optional__}}",
     "vatBaseHigh": "Base imposable {{taxName, tax:IVA}} general",
     "vatBaseLow": "Base imposable {{taxName, tax:IVA}} reduït",
     "vatHigh": "{{taxName, tax:IVA}} general",

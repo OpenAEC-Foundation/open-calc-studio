@@ -243,7 +243,7 @@
   },
   "offerte": {
     "title": "Понуда",
-    "typeParticulier": "Приватни наручилац",
+    "typeParticulier": "Приватни наручилац{{taxName, tax:__optional__}}",
     "typeRaw": "Тендер RAW",
     "typeEenvoudig": "Једноставна",
     "dataAndSalutation": "Подаци и ословљавање",
@@ -1137,7 +1137,7 @@
       "allowances": "Резервне суме",
       "home": "Кућа",
       "site": "Градилишни простор",
-      "renovation": "Реновирање",
+      "renovation": "Реновирање{{taxName, tax:__optional__}}",
       "demolition": "Рушење"
     },
     "versions": {

@@ -243,7 +243,7 @@
   },
   "offerte": {
     "title": "Коммерческое предложение",
-    "typeParticulier": "Частный заказчик",
+    "typeParticulier": "Частный заказчик{{taxName, tax:__optional__}}",
     "typeRaw": "Тендер RAW",
     "typeEenvoudig": "Простое",
     "dataAndSalutation": "Данные и обращение",
@@ -1138,7 +1138,7 @@
       "allowances": "Резервные суммы",
       "home": "Дом",
       "site": "Стройплощадка",
-      "renovation": "Реконструкция",
+      "renovation": "Реконструкция{{taxName, tax:__optional__}}",
       "demolition": "Снос"
     },
     "versions": {

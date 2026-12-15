@@ -245,7 +245,7 @@
   },
   "offerte": {
     "title": "Nabídka",
-    "typeParticulier": "Soukromý zákazník",
+    "typeParticulier": "Soukromý zákazník{{taxName, tax:__optional__}}",
     "typeRaw": "Výběrové řízení RAW",
     "typeEenvoudig": "Jednoduchá",
     "dataAndSalutation": "Údaje a oslovení",
@@ -1140,7 +1140,7 @@
       "allowances": "Rezervy",
       "home": "Dům",
       "site": "Staveniště",
-      "renovation": "Rekonstrukce",
+      "renovation": "Rekonstrukce{{taxName, tax:__optional__}}",
       "demolition": "Demolice"
     },
     "versions": {

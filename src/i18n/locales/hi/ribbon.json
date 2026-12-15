@@ -239,7 +239,7 @@
   },
   "offerte": {
     "type": "प्रकार",
-    "particulier": "निजी",
+    "particulier": "निजी{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "सरल",
     "sections": "अनुभाग",

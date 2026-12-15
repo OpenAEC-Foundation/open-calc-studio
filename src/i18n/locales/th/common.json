@@ -243,7 +243,7 @@
   },
   "offerte": {
     "title": "ใบเสนอราคา",
-    "typeParticulier": "ลูกค้าทั่วไป",
+    "typeParticulier": "ลูกค้าทั่วไป{{taxName, tax:__optional__}}",
     "typeRaw": "ประกวดราคา RAW",
     "typeEenvoudig": "แบบย่อ",
     "dataAndSalutation": "ข้อมูลและคำขึ้นต้น",
@@ -1136,7 +1136,7 @@
       "allowances": "เงินสำรองเผื่อ",
       "home": "บ้าน",
       "site": "สถานที่ก่อสร้าง",
-      "renovation": "งานปรับปรุง",
+      "renovation": "งานปรับปรุง{{taxName, tax:__optional__}}",
       "demolition": "งานรื้อถอน"
     },
     "versions": {

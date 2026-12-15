@@ -245,7 +245,7 @@
   },
   "offerte": {
     "title": "הצעת מחיר",
-    "typeParticulier": "לקוח פרטי",
+    "typeParticulier": "לקוח פרטי{{taxName, tax:__optional__}}",
     "typeRaw": "מכרז RAW",
     "typeEenvoudig": "פשוט",
     "dataAndSalutation": "פרטים ופנייה",
@@ -1140,7 +1140,7 @@
       "allowances": "סכומים משוערים",
       "home": "בית",
       "site": "אתר הבנייה",
-      "renovation": "שיפוץ",
+      "renovation": "שיפוץ{{taxName, tax:__optional__}}",
       "demolition": "הריסה"
     },
     "versions": {

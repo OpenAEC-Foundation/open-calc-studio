@@ -113,13 +113,13 @@
     "subtotal1": "Suma częściowa 1",
     "subtotal2": "Suma częściowa 2",
     "directCosts": "Suma częściowa kosztów bezpośrednich (koszt własny)",
-    "contractSumExclVat": "Cena ofertowa netto",
-    "totalExclVat": "Razem netto",
-    "totalInclVat": "Razem brutto",
+    "contractSumExclVat": "Cena ofertowa netto{{taxName, tax:__optional__}}",
+    "totalExclVat": "Razem netto{{taxName, tax:__optional__}}",
+    "totalInclVat": "Razem brutto{{taxName, tax:__optional__}}",
     "vatLowPct": "{{taxName, tax:VAT}} obniżony {{pct}}%",
     "vatPct": "{{taxName, tax:VAT}} {{pct}}%",
     "budgetTotal": "Razem kosztorys",
-    "budgetTotalExclVat": "Razem kosztorys (netto)"
+    "budgetTotalExclVat": "Razem kosztorys (netto){{taxName, tax:__optional__}}"
   },
   "summary": {
     "title": "Podsumowanie",
@@ -135,22 +135,22 @@
     "insurance": "Ubezpieczenie:",
     "vatLow": "{{taxName, tax:VAT}} obniżony:",
     "vatHigh": "{{taxName, tax:VAT}} podstawowy:",
-    "totalExclVat": "Razem netto:",
-    "totalInclVat": "Cena łączna brutto:"
+    "totalExclVat": "Razem netto:{{taxName, tax:__optional__}}",
+    "totalInclVat": "Cena łączna brutto:{{taxName, tax:__optional__}}"
   },
   "staart": {
     "title": "Narzuty",
     "allCosts": "Wszystkie koszty",
     "transport": "(Z przeniesienia)",
     "rounding": "Zaokrąglenie",
-    "totalExclVat": "Razem netto",
+    "totalExclVat": "Razem netto{{taxName, tax:__optional__}}",
     "vatBase": "Podstawa {{taxName, tax:VAT}}",
     "vatBaseHigh": "Podstawa {{taxName, tax:VAT}} podstawowego",
     "vatBaseLow": "Podstawa {{taxName, tax:VAT}} obniżonego",
     "vatHigh": "{{taxName, tax:VAT}} podstawowy",
     "vatLow": "{{taxName, tax:VAT}} obniżony",
     "totalVat": "{{taxName, tax:VAT}} razem",
-    "totalInclVat": "Razem brutto"
+    "totalInclVat": "Razem brutto{{taxName, tax:__optional__}}"
   },
   "footer": {
     "page": "Strona {{page}} / {{total}}",

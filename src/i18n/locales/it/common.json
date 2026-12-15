@@ -1136,7 +1136,7 @@
       "allowances": "Somme a disposizione",
       "home": "Abitazione",
       "site": "Cantiere",
-      "renovation": "Ristrutturazione",
+      "renovation": "Ristrutturazione{{taxName, tax:__optional__}}",
       "demolition": "Demolizione"
     },
     "versions": {

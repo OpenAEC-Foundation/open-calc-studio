@@ -243,7 +243,7 @@
   },
   "offerte": {
     "title": "Sebut harga",
-    "typeParticulier": "Persendirian",
+    "typeParticulier": "Persendirian{{taxName, tax:__optional__}}",
     "typeRaw": "Tender RAW",
     "typeEenvoudig": "Ringkas",
     "dataAndSalutation": "Maklumat & kata alu-aluan",
@@ -457,14 +457,14 @@
   },
   "contract": {
     "title": "Kontrak",
-    "intro": "Asas bagi sijil bayaran semasa pelaksanaan. Amaun tidak termasuk cukai.",
+    "intro": "Asas bagi sijil bayaran semasa pelaksanaan. Amaun tidak termasuk cukai.{{taxName, tax:__optional__}}",
     "contractor": "Kontraktor",
     "contractNumber": "Nombor kontrak",
     "contractDate": "Tarikh kontrak",
-    "contractSum": "Jumlah kontrak tidak termasuk cukai ({{symbol}})",
+    "contractSum": "Jumlah kontrak tidak termasuk cukai ({{symbol}}){{taxName, tax:__optional__}}",
     "contractSumHelp": "Biarkan kosong untuk mengikut jumlah anggaran: {{amount}}",
     "retention": "Wang tahanan setiap sijil (%)",
-    "advance": "Bayaran pendahuluan tidak termasuk cukai ({{symbol}})"
+    "advance": "Bayaran pendahuluan tidak termasuk cukai ({{symbol}}){{taxName, tax:__optional__}}"
   },
   "reportLogo": {
     "title": "Logo laporan",
@@ -1136,7 +1136,7 @@
       "allowances": "Wang peruntukan",
       "home": "Rumah",
       "site": "Tapak pembinaan",
-      "renovation": "Pengubahsuaian",
+      "renovation": "Pengubahsuaian{{taxName, tax:__optional__}}",
       "demolition": "Perobohan"
     },
     "versions": {
