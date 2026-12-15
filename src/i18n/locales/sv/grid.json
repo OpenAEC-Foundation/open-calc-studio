@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} tim/{{unit}}",
+  "sumBar": {
+    "label": "Beräkning",
+    "hours": "{{n}} tim",
+    "rateUnused": "timlön räknas inte: raden har ingen norm",
+    "empty": "Välj en rad för att se beräkningen"
+  },
+  "tariefChoice": {
+    "title": "Lönegrupp {{group}}",
+    "now": "Den här raden använder normen som förbrukning: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Med en lönegrupp blir normen timmar per {{unit}}. Vad vill du göra?",
+    "separate": "Lägg till en separat arbetsrad",
+    "separateHint": "Den här raden förblir {{before}}. Under den läggs en arbetsrad i timmar med grupp {{group}} ({{rate}} per timme) till. Under {{count}} fyller du i antalet timmar.",
+    "titleRate": "Egen timlön {{rate}}",
+    "questionRate": "Med en timlön blir normen timmar per {{unit}}. Vad vill du?",
+    "separateHintRate": "Den här raden förblir {{before}}. Under kommer en arbetsrad i timmar med en timlön på {{rate}}. Under {{count}} anger du antal timmar.",
+    "hours": "Normen blir timmar på den här raden",
+    "hoursHint": "{{type}} blir {{qty}} × {{price}} = {{priced}}, arbete {{qty}} × {{norm}} tim × {{rate}} = {{labour}}. Totalt {{after}}.",
+    "labourLine": "{{name}} (arbete)"
+  },
   "columns": {
     "id": "ID",
     "type": "Typ",
@@ -22,7 +42,7 @@
     "paragraph": "Avsnitt",
     "norm": "Norm",
     "hours": "Timmar",
-    "tarief": "Timpris",
+    "tarief": "Timlön",
     "labour": "Arbetskostnad",
     "material": "Material",
     "equipment": "Maskiner",
@@ -52,7 +72,7 @@
     "price": "pris",
     "norm": "norm",
     "hours": "tim",
-    "tarief": "timpr",
+    "tarief": "lön",
     "labour": "arb",
     "material": "mat",
     "equipment": "mask",
@@ -78,7 +98,7 @@
     "wpPrice": "Pris per enhet / resurs",
     "wpNorm": "Produktionsnorm",
     "wpHours": "Timmar (beräknat: ant × norm)",
-    "wpTarief": "Lönegrupp (A/B/C)",
+    "wpTarief": "Timlön: grupp A, B eller C (taxa under Timmar och påslag), eller skriv ditt eget belopp per timme",
     "wpLabour": "Arbetskostnader\nSumma av rader med resourceType=arbeid",
     "wpMaterial": "Materialkostnader\nSumma av rader med resourceType=materiaal",
     "wpEquipment": "Maskinkostnader\nSumma av rader med resourceType=materieel",
@@ -224,6 +244,7 @@
     "hoursBelowFixed": "Det här kapitlet har redan {{fixed}} timmar utan norm (t.ex. enhet tim med egen timlön). De skalas inte, så skriv minst {{fixed}}."
   },
   "undo": {
+    "labourLine": "Lägg till arbetsrad",
     "moveRow": "Flytta rad",
     "moveToChapter": "Flytta till kapitel",
     "vatRate": "Momssats",

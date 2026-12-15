@@ -319,6 +319,12 @@
     "addImageBtn": "+ Imagine"
   },
   "tooltip": {
+    "hoursFormulaCap": "ore = cantitate × normă ÷ capacitate\nore = {{qty}} × {{norm}} ÷ {{cap}}\nore = {{result}}",
+    "materialNormFormula": "material = cantitate × normă × preț\nmaterial = {{qty}} × {{norm}} × {{price}}\nmaterial = {{result}}",
+    "normHours": "normă = ore pe {{unit}}\nore pe această linie = {{hours}}",
+    "normUse": "normă = consum pe {{unit}} (de ex. kg pe {{unit}})\nprețul se aplică pe unitatea de consum (de ex. pe kg)",
+    "tarief": "grupa {{group}} = {{rate}} pe oră\nmanoperă pe {{unit}} = {{norm}} h × {{rate}} = {{labour}}",
+    "tariefUnused": "grupa {{group}} = {{rate}} pe oră\nnu se ia în calcul: această linie nu are normă",
     "hoursFormula": "ore = cantitate × normă\nore = {{qty}} × {{norm}}\nore = {{result}}",
     "quantityFormula": "cant = buc × nprod / cprod\ncant = {{qty}} × {{norm}} / {{cap}}\ncant = {{result}}",
     "quantityDirect": "cant = Bucăți\ncant = {{qty}}",
@@ -328,6 +334,8 @@
     "materialFormula": "material = preț × cantitate\nmaterial = {{price}} × {{qty}}\nmaterial = {{result}}",
     "resourceCostFormula": "{{label}} = preț × cantitate\n{{label}} = {{result}}",
     "costPerUnitFormula": "cost/unitate = preț + manoperă/unitate\ncost/unitate = {{price}} + {{labor}}\ncost/unitate = {{result}}",
+    "ownRate": "Tarif orar propriu: {{rate}} pe oră. Scrie A, B sau C pentru tariful grupei.",
+    "ownRateGroup": "Tarif orar propriu: {{rate}} pe oră, în loc de grupa {{group}} ({{groupRate}}). Scrie A, B sau C pentru tariful grupei.",
     "subtotalFormula": "subtotal = cantitate × cost/unitate\nsubtotal = {{qty}} × {{costPerUnit}}\nsubtotal = {{result}}",
     "unitPriceFormula": "prun = cant × prres\nprun = {{qty}} × {{resourcePrice}}\nprun = {{result}}",
     "unitPriceSumRules": "prun = Σ prun linii\nprun = {{result}}",

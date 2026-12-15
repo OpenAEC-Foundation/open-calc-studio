@@ -40,6 +40,8 @@
     "assistant": "Chatassistent",
     "chatBubble": "Vis chatknappen nederst til høyre",
     "chatBubbleHelp": "Når den er slått av, er assistenten fortsatt tilgjengelig i arbeidsområdet «Prompt & Estimate».",
+    "estimate": "Kalkyle",
+    "sumBar": "Vis beregningen av valgt linje under rutenettet",
     "blueprint": "Blueprint",
     "highContrastDark": "Høy kontrast mørk",
     "highContrastLight": "Høy kontrast lys"

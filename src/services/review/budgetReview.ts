@@ -1,3 +1,4 @@
+import { hasHourlyRate } from '@/services/calculation/regelParts';
 import { createPdfQuantityResolver } from '@/services/pdf/pdfWorkspace';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { effectiveTarieven } from '@/services/calculation/calculator';
@@ -46,9 +47,10 @@ export function reviewBudget(input: BudgetReviewContext): BudgetReviewReport {
   const tarieven = effectiveTarieven(context.schedule);
   // Bij een normregel met tariefgroep is het loon afgeleid; een groep zonder
   // tarief maakt dat loon 0, en dat is geen ingevulde prijs (knownbug 14).
-  const derivedLabor = (item: CostItem) => item.rowType === 'regel' && item.normQuantity != null && !!item.tariefGroep;
+  const derivedLabor = (item: CostItem) => item.rowType === 'regel' && item.normQuantity != null && hasHourlyRate(item);
   const hasOwnPrice = (item: CostItem) => {
-    if (derivedLabor(item) && Number.isFinite(tarieven[item.tariefGroep!])) return true;
+    if (derivedLabor(item) && item.labourRate != null && Number.isFinite(item.labourRate)) return true;
+    if (derivedLabor(item) && item.tariefGroep && Number.isFinite(tarieven[item.tariefGroep])) return true;
     const inputs = item.rowType === 'regel' ? [item.normUnitPrice, derivedLabor(item) ? null : item.laborPrice] : [item.normUnitPrice, item.materialPrice, item.laborPrice];
     return inputs.some(value => value != null && Number.isFinite(value));
   };

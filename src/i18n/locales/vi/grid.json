@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} giờ/{{unit}}",
+  "sumBar": {
+    "label": "Phép tính",
+    "hours": "{{n}} giờ",
+    "rateUnused": "lương giờ không được tính: dòng này không có định mức",
+    "empty": "Chọn một dòng để xem phép tính"
+  },
+  "tariefChoice": {
+    "title": "Nhóm đơn giá {{group}}",
+    "now": "Dòng này dùng định mức làm mức tiêu hao: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Với nhóm đơn giá, định mức trở thành số giờ trên mỗi {{unit}}. Bạn muốn làm gì?",
+    "separate": "Thêm một dòng nhân công riêng",
+    "separateHint": "Dòng này giữ nguyên {{before}}. Bên dưới thêm một dòng nhân công tính theo giờ với nhóm {{group}} ({{rate}} mỗi giờ). Ở {{count}} bạn nhập số giờ.",
+    "titleRate": "Lương giờ riêng {{rate}}",
+    "questionRate": "Với lương giờ, định mức trở thành giờ trên {{unit}}. Bạn muốn gì?",
+    "separateHintRate": "Dòng này giữ {{before}}. Bên dưới sẽ có một dòng nhân công tính theo giờ với lương {{rate}} mỗi giờ. Nhập số giờ ở {{count}}.",
+    "hours": "Định mức trở thành số giờ trên dòng này",
+    "hoursHint": "{{type}} thành {{qty}} × {{price}} = {{priced}}, nhân công {{qty}} × {{norm}} giờ × {{rate}} = {{labour}}. Tổng cộng {{after}}.",
+    "labourLine": "{{name}} (nhân công)"
+  },
   "columns": {
     "id": "ID",
     "type": "Loại",
@@ -22,7 +42,7 @@
     "paragraph": "Mục",
     "norm": "Định mức",
     "hours": "Giờ",
-    "tarief": "Mức giá",
+    "tarief": "Lương giờ",
     "labour": "Nhân công",
     "material": "Vật liệu",
     "equipment": "Máy thi công",
@@ -52,7 +72,7 @@
     "price": "giá",
     "norm": "đmức",
     "hours": "giờ",
-    "tarief": "mức",
+    "tarief": "lương",
     "labour": "nc",
     "material": "vl",
     "equipment": "máy",
@@ -78,7 +98,7 @@
     "wpPrice": "Giá trên một đơn vị / một nguồn lực",
     "wpNorm": "Định mức sản xuất",
     "wpHours": "Giờ công (tính: cnt × định mức)",
-    "wpTarief": "Nhóm đơn giá (A/B/C)",
+    "wpTarief": "Lương giờ: nhóm A, B hoặc C (mức trong Giờ và phụ phí), hoặc nhập số tiền mỗi giờ của riêng bạn",
     "wpLabour": "Chi phí nhân công\nTổng các dòng có resourceType=arbeid",
     "wpMaterial": "Chi phí vật liệu\nTổng các dòng có resourceType=materiaal",
     "wpEquipment": "Chi phí máy thi công\nTổng các dòng có resourceType=materieel",
@@ -224,6 +244,7 @@
     "hoursBelowFixed": "Chương này đã có {{fixed}} giờ không có định mức (ví dụ đơn vị giờ với đơn giá giờ riêng). Số giờ đó không được điều chỉnh theo tỷ lệ, vì vậy hãy nhập ít nhất {{fixed}}."
   },
   "undo": {
+    "labourLine": "Thêm dòng nhân công",
     "moveRow": "Di chuyển dòng",
     "moveToChapter": "Chuyển sang chương",
     "vatRate": "Thuế suất GTGT",

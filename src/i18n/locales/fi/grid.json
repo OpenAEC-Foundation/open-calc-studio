@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "Laskelma",
+    "hours": "{{n}} h",
+    "rateUnused": "tuntipalkka ei vaikuta: rivillä ei ole normia",
+    "empty": "Valitse rivi nähdäksesi laskelman"
+  },
+  "tariefChoice": {
+    "title": "Hintaryhmä {{group}}",
+    "now": "Tämä rivi käyttää normia kulutuksena: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Hintaryhmää käytettäessä normista tulee tunteja per {{unit}}. Mitä haluat tehdä?",
+    "separate": "Lisää erillinen työrivi",
+    "separateHint": "Tämä rivi pysyy {{before}}. Sen alle lisätään työrivi tunteina ryhmällä {{group}} ({{rate}} tunnilta). Kohtaan {{count}} täytät tuntimäärän.",
+    "titleRate": "Oma tuntipalkka {{rate}}",
+    "questionRate": "Tuntipalkalla normista tulee tunteja per {{unit}}. Mitä haluat?",
+    "separateHintRate": "Tämä rivi pysyy {{before}}. Sen alle tulee työrivi tunteina, tuntipalkka {{rate}}. Kohtaan {{count}} kirjoitat tuntimäärän.",
+    "hours": "Normista tulee tunnit tällä rivillä",
+    "hoursHint": "{{type}}: {{qty}} × {{price}} = {{priced}}, työ {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Yhteensä {{after}}.",
+    "labourLine": "{{name}} (työ)"
+  },
   "columns": {
     "id": "ID",
     "type": "Tyyppi",
@@ -22,7 +42,7 @@
     "paragraph": "Kohta",
     "norm": "Normi",
     "hours": "Tunnit",
-    "tarief": "Taksa",
+    "tarief": "Tuntipalkka",
     "labour": "Työ",
     "material": "Materiaali",
     "equipment": "Kalusto",
@@ -52,7 +72,7 @@
     "price": "hinta",
     "norm": "normi",
     "hours": "tnt",
-    "tarief": "taksa",
+    "tarief": "palkka",
     "labour": "työ",
     "material": "mat",
     "equipment": "kal",
@@ -78,7 +98,7 @@
     "wpPrice": "Hinta per yksikkö / panos",
     "wpNorm": "Tuotantonormi",
     "wpHours": "Tunnit (laskettu: lkm × normi)",
-    "wpTarief": "Hintaryhmä (A/B/C)",
+    "wpTarief": "Tuntipalkka: ryhmä A, B tai C (taksa kohdassa Tunnit ja lisät) tai kirjoita oma summa tunnilta",
     "wpLabour": "Työkustannukset\nRivien summa, joilla resourceType=arbeid",
     "wpMaterial": "Materiaalikustannukset\nRivien summa, joilla resourceType=materiaal",
     "wpEquipment": "Kalustokustannukset\nRivien summa, joilla resourceType=materieel",
@@ -224,6 +244,7 @@
     "hoursBelowFixed": "Tässä luvussa on jo {{fixed}} tuntia ilman normia (esim. yksikkö h omalla tuntipalkalla). Niitä ei skaalata, joten kirjoita vähintään {{fixed}}."
   },
   "undo": {
+    "labourLine": "Lisää työrivi",
     "moveRow": "Siirrä rivi",
     "moveToChapter": "Siirrä lukuun",
     "vatRate": "Alv-kanta",

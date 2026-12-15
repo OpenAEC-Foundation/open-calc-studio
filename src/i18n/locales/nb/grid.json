@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} t/{{unit}}",
+  "sumBar": {
+    "label": "Beregning",
+    "hours": "{{n}} t",
+    "rateUnused": "timelønn teller ikke: linjen har ingen norm",
+    "empty": "Velg en linje for å se beregningen"
+  },
+  "tariefChoice": {
+    "title": "Lønnsgruppe {{group}}",
+    "now": "Denne linjen bruker normen som forbruk: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Med en lønnsgruppe blir normen timer per {{unit}}. Hva vil du gjøre?",
+    "separate": "Legg til en egen lønnslinje",
+    "separateHint": "Denne linjen forblir {{before}}. Under legges det til en arbeidslinje i timer med gruppe {{group}} ({{rate}} per time). Under {{count}} fyller du inn antall timer.",
+    "titleRate": "Egen timelønn {{rate}}",
+    "questionRate": "Med en timelønn blir normen timer per {{unit}}. Hva vil du?",
+    "separateHintRate": "Denne linjen forblir {{before}}. Under kommer en arbeidslinje i timer med en timelønn på {{rate}}. Under {{count}} fyller du inn antall timer.",
+    "hours": "Normen blir timer på denne linjen",
+    "hoursHint": "{{type}} blir {{qty}} × {{price}} = {{priced}}, lønn {{qty}} × {{norm}} t × {{rate}} = {{labour}}. Til sammen {{after}}.",
+    "labourLine": "{{name}} (arbeidslønn)"
+  },
   "columns": {
     "id": "ID",
     "type": "Type",
@@ -22,7 +42,7 @@
     "paragraph": "Avsnitt",
     "norm": "Norm",
     "hours": "Timer",
-    "tarief": "Timepris",
+    "tarief": "Timelønn",
     "labour": "Arbeidslønn",
     "material": "Materialer",
     "equipment": "Maskiner",
@@ -52,7 +72,7 @@
     "price": "pris",
     "norm": "norm",
     "hours": "timer",
-    "tarief": "timepr",
+    "tarief": "lønn",
     "labour": "lønn",
     "material": "mat",
     "equipment": "mask",
@@ -78,7 +98,7 @@
     "wpPrice": "Pris per enhet / ressurs",
     "wpNorm": "Produksjonsnorm",
     "wpHours": "Timer (beregnet: ant × norm)",
-    "wpTarief": "Lønnsgruppe (A/B/C)",
+    "wpTarief": "Timelønn: gruppe A, B eller C (sats under Timer og påslag), eller skriv ditt eget beløp per time",
     "wpLabour": "Lønnskostnader\nSum av linjer med resourceType=arbeid",
     "wpMaterial": "Materialkostnader\nSum av linjer med resourceType=materiaal",
     "wpEquipment": "Maskinkostnader\nSum av linjer med resourceType=materieel",
@@ -224,6 +244,7 @@
     "hoursBelowFixed": "Dette kapittelet har allerede {{fixed}} timer uten norm (f.eks. enhet time med egen timelønn). De skaleres ikke, så skriv minst {{fixed}}."
   },
   "undo": {
+    "labourLine": "Legg til lønnslinje",
     "moveRow": "Flytt linje",
     "moveToChapter": "Flytt til kapittel",
     "vatRate": "Mva.-sats",

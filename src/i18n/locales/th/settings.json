@@ -40,6 +40,8 @@
     "assistant": "ผู้ช่วยแชท",
     "chatBubble": "แสดงปุ่มแชทที่มุมขวาล่าง",
     "chatBubbleHelp": "เมื่อปิด ผู้ช่วยยังใช้งานได้ในพื้นที่ทำงาน “Prompt & Estimate”",
+    "estimate": "ประมาณการ",
+    "sumBar": "แสดงการคำนวณของบรรทัดที่เลือกใต้ตาราง",
     "blueprint": "Blueprint",
     "highContrastDark": "ความคมชัดสูงแบบมืด",
     "highContrastLight": "ความคมชัดสูงแบบสว่าง"

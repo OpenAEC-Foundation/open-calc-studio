@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "Calcul",
+    "hours": "{{n}} h",
+    "rateUnused": "tariful orar nu contează: rândul nu are normă",
+    "empty": "Alege un rând pentru a vedea calculul"
+  },
+  "tariefChoice": {
+    "title": "Grupă de tarif {{group}}",
+    "now": "Această linie folosește norma drept consum: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Cu o grupă de tarif, norma devine ore pe {{unit}}. Ce doriți să faceți?",
+    "separate": "Adaugă o linie de manoperă separată",
+    "separateHint": "Această linie rămâne {{before}}. Dedesubt se adaugă o linie de manoperă în ore cu grupa {{group}} ({{rate}} pe oră). La {{count}} completezi numărul de ore.",
+    "titleRate": "Tarif orar propriu {{rate}}",
+    "questionRate": "Cu un tarif orar, norma devine ore pe {{unit}}. Ce vrei?",
+    "separateHintRate": "Acest rând rămâne {{before}}. Dedesubt apare un rând de manoperă în ore cu un tarif orar de {{rate}}. La {{count}} completezi numărul de ore.",
+    "hours": "Norma devine ore pe această linie",
+    "hoursHint": "{{type}} devine {{qty}} × {{price}} = {{priced}}, manoperă {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Total {{after}}.",
+    "labourLine": "{{name}} (manoperă)"
+  },
   "columns": {
     "id": "ID",
     "type": "Tip",
@@ -22,7 +42,7 @@
     "paragraph": "Paragraf",
     "norm": "Normă",
     "hours": "Ore",
-    "tarief": "Tarif",
+    "tarief": "Tarif orar",
     "labour": "Manoperă",
     "material": "Materiale",
     "equipment": "Utilaje",
@@ -78,7 +98,7 @@
     "wpPrice": "Preț pe unitate / pe resursă",
     "wpNorm": "Normă de producție",
     "wpHours": "Ore (calculate: buc × normă)",
-    "wpTarief": "Grupă de tarif (A/B/C)",
+    "wpTarief": "Tarif orar: grupa A, B sau C (tarif în Ore și adaosuri), sau scrie propria sumă pe oră",
     "wpLabour": "Cheltuieli de manoperă\nSuma liniilor cu resourceType=arbeid",
     "wpMaterial": "Cheltuieli cu materiale\nSuma liniilor cu resourceType=materiaal",
     "wpEquipment": "Cheltuieli cu utilaje\nSuma liniilor cu resourceType=materieel",
@@ -224,6 +244,7 @@
     "hoursBelowFixed": "Acest capitol are deja {{fixed}} ore fără normă (de exemplu unitatea h cu tarif orar propriu). Acestea nu se scalează, așa că introduceți cel puțin {{fixed}}."
   },
   "undo": {
+    "labourLine": "Adaugă linie de manoperă",
     "moveRow": "Mutare rând",
     "moveToChapter": "Mutare în capitol",
     "vatRate": "Cotă TVA",

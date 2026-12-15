@@ -318,6 +318,12 @@
     "addImageBtn": "+ Imatge"
   },
   "tooltip": {
+    "hoursFormulaCap": "hores = amidament × rendiment ÷ capacitat\nhores = {{qty}} × {{norm}} ÷ {{cap}}\nhores = {{result}}",
+    "materialNormFormula": "material = amidament × rendiment × preu\nmaterial = {{qty}} × {{norm}} × {{price}}\nmaterial = {{result}}",
+    "normHours": "rendiment = hores per {{unit}}\nhores en aquesta línia = {{hours}}",
+    "normUse": "rendiment = consum per {{unit}} (p. ex. kg per {{unit}})\nel preu és per unitat de consum (p. ex. per kg)",
+    "tarief": "grup {{group}} = {{rate}} per hora\nm.o. per {{unit}} = {{norm}} h × {{rate}} = {{labour}}",
+    "tariefUnused": "grup {{group}} = {{rate}} per hora\nno compta: aquesta línia no té rendiment",
     "hoursFormula": "hores = amidament × rendiment\nhores = {{qty}} × {{norm}}\nhores = {{result}}",
     "quantityFormula": "amid = quant × rend / cap.pr\namid = {{qty}} × {{norm}} / {{cap}}\namid = {{result}}",
     "quantityDirect": "amid = Quantitat\namid = {{qty}}",
@@ -327,6 +333,8 @@
     "materialFormula": "material = preu × amidament\nmaterial = {{price}} × {{qty}}\nmaterial = {{result}}",
     "resourceCostFormula": "{{label}} = preu × amidament\n{{label}} = {{result}}",
     "costPerUnitFormula": "cost/u = preu + m.o./u\ncost/u = {{price}} + {{labor}}\ncost/u = {{result}}",
+    "ownRate": "Sou per hora propi: {{rate}} per hora. Escriu A, B o C per fer servir la tarifa del grup.",
+    "ownRateGroup": "Sou per hora propi: {{rate}} per hora, en lloc del grup {{group}} ({{groupRate}}). Escriu A, B o C per fer servir la tarifa del grup.",
     "subtotalFormula": "subtotal = amidament × cost/u\nsubtotal = {{qty}} × {{costPerUnit}}\nsubtotal = {{result}}",
     "unitPriceFormula": "pr.uni = amid × pr.rec\npr.uni = {{qty}} × {{resourcePrice}}\npr.uni = {{result}}",
     "unitPriceSumRules": "pr.uni = Σ pr.uni de les línies\npr.uni = {{result}}",

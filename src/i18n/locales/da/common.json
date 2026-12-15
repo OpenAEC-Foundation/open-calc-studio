@@ -318,6 +318,12 @@
     "addImageBtn": "+ Billede"
   },
   "tooltip": {
+    "hoursFormulaCap": "timer = mængde × norm ÷ kapacitet\ntimer = {{qty}} × {{norm}} ÷ {{cap}}\ntimer = {{result}}",
+    "materialNormFormula": "materiale = mængde × norm × pris\nmateriale = {{qty}} × {{norm}} × {{price}}\nmateriale = {{result}}",
+    "normHours": "norm = timer pr. {{unit}}\ntimer på denne linje = {{hours}}",
+    "normUse": "norm = forbrug pr. {{unit}} (f.eks. kg pr. {{unit}})\nprisen gælder pr. forbrugsenhed (f.eks. pr. kg)",
+    "tarief": "gruppe {{group}} = {{rate}} pr. time\nløn pr. {{unit}} = {{norm}} t × {{rate}} = {{labour}}",
+    "tariefUnused": "gruppe {{group}} = {{rate}} pr. time\ntæller ikke med: denne linje har ingen norm",
     "hoursFormula": "timer = mængde × norm\ntimer = {{qty}} × {{norm}}\ntimer = {{result}}",
     "quantityFormula": "mgd = antal × pnorm / pkap\nmgd = {{qty}} × {{norm}} / {{cap}}\nmgd = {{result}}",
     "quantityDirect": "mgd = Antal\nmgd = {{qty}}",
@@ -327,6 +333,8 @@
     "materialFormula": "materiale = pris × mængde\nmateriale = {{price}} × {{qty}}\nmateriale = {{result}}",
     "resourceCostFormula": "{{label}} = pris × mængde\n{{label}} = {{result}}",
     "costPerUnitFormula": "omk./enhed = pris + løn/enhed\nomk./enhed = {{price}} + {{labor}}\nomk./enhed = {{result}}",
+    "ownRate": "Egen timeløn: {{rate}} pr. time. Skriv A, B eller C for at bruge gruppens takst.",
+    "ownRateGroup": "Egen timeløn: {{rate}} pr. time i stedet for gruppe {{group}} ({{groupRate}}). Skriv A, B eller C for at bruge gruppens takst.",
     "subtotalFormula": "subtotal = mængde × omk./enhed\nsubtotal = {{qty}} × {{costPerUnit}}\nsubtotal = {{result}}",
     "unitPriceFormula": "ehpris = mgd × respr\nehpris = {{qty}} × {{resourcePrice}}\nehpris = {{result}}",
     "unitPriceSumRules": "ehpris = Σ ehpris for linjer\nehpris = {{result}}",

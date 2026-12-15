@@ -318,6 +318,12 @@
     "addImageBtn": "+ 画像"
   },
   "tooltip": {
+    "hoursFormulaCap": "工数 = 数量 × 歩掛 ÷ 生産能力\n工数 = {{qty}} × {{norm}} ÷ {{cap}}\n工数 = {{result}}",
+    "materialNormFormula": "材料費 = 数量 × 歩掛 × 価格\n材料費 = {{qty}} × {{norm}} × {{price}}\n材料費 = {{result}}",
+    "normHours": "歩掛 = {{unit}} あたりの工数\nこの行の工数 = {{hours}}",
+    "normUse": "歩掛 = {{unit}} あたりの使用量（例：{{unit}} あたり kg）\n価格は使用量の単位あたり（例：kg あたり）",
+    "tarief": "等級 {{group}} = 1時間あたり {{rate}}\n{{unit}} あたりの労務費 = {{norm}} h × {{rate}} = {{labour}}",
+    "tariefUnused": "等級 {{group}} = 1時間あたり {{rate}}\n計算対象外：この行には歩掛がありません",
     "hoursFormula": "工数 = 数量 × 歩掛\n工数 = {{qty}} × {{norm}}\n工数 = {{result}}",
     "quantityFormula": "数量 = 個数 × 歩掛 / 能力\n数量 = {{qty}} × {{norm}} / {{cap}}\n数量 = {{result}}",
     "quantityDirect": "数量 = 個数\n数量 = {{qty}}",
@@ -327,6 +333,8 @@
     "materialFormula": "材料費 = 価格 × 数量\n材料費 = {{price}} × {{qty}}\n材料費 = {{result}}",
     "resourceCostFormula": "{{label}} = 価格 × 数量\n{{label}} = {{result}}",
     "costPerUnitFormula": "単位原価 = 価格 + 単位あたり労務費\n単位原価 = {{price}} + {{labor}}\n単位原価 = {{result}}",
+    "ownRate": "独自の時給：1時間あたり {{rate}}。グループの単価を使うには A、B、C を入力します。",
+    "ownRateGroup": "独自の時給：1時間あたり {{rate}}（グループ {{group}}：{{groupRate}} の代わり）。グループの単価を使うには A、B、C を入力します。",
     "subtotalFormula": "小計 = 数量 × 単位原価\n小計 = {{qty}} × {{costPerUnit}}\n小計 = {{result}}",
     "unitPriceFormula": "単価 = 数量 × 資単\n単価 = {{qty}} × {{resourcePrice}}\n単価 = {{result}}",
     "unitPriceSumRules": "単価 = Σ 計算行の単価\n単価 = {{result}}",

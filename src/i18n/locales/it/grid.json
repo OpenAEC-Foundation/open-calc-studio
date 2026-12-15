@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "Calcolo",
+    "hours": "{{n}} h",
+    "rateUnused": "la paga oraria non conta: questa riga non ha una norma",
+    "empty": "Scegli una riga per vederne il calcolo"
+  },
+  "tariefChoice": {
+    "title": "Gruppo tariffario {{group}}",
+    "now": "Questa riga usa la norma come consumo: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Con un gruppo tariffario la norma diventa ore per {{unit}}. Cosa vuoi fare?",
+    "separate": "Aggiungi una riga di manodopera separata",
+    "separateHint": "Questa riga resta {{before}}. Sotto viene aggiunta una riga di manodopera in ore con il gruppo {{group}} ({{rate}} all'ora). In {{count}} inserisci il numero di ore.",
+    "titleRate": "Paga oraria propria {{rate}}",
+    "questionRate": "Con una paga oraria la norma diventa ore per {{unit}}. Cosa vuoi fare?",
+    "separateHintRate": "Questa riga resta {{before}}. Sotto arriva una riga di manodopera in ore con una paga oraria di {{rate}}. In {{count}} inserisci le ore.",
+    "hours": "La norma diventa ore su questa riga",
+    "hoursHint": "{{type}} diventa {{qty}} × {{price}} = {{priced}}, manodopera {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Totale {{after}}.",
+    "labourLine": "{{name}} (manodopera)"
+  },
   "columns": {
     "id": "ID",
     "type": "Tipo",
@@ -22,7 +42,7 @@
     "paragraph": "Paragrafo",
     "norm": "Norma",
     "hours": "Ore",
-    "tarief": "Tariffa",
+    "tarief": "Paga oraria",
     "labour": "Manodopera",
     "material": "Materiali",
     "equipment": "Noli",
@@ -52,7 +72,7 @@
     "price": "prezzo",
     "norm": "norma",
     "hours": "ore",
-    "tarief": "tar",
+    "tarief": "paga",
     "labour": "mdo",
     "material": "mat",
     "equipment": "noli",
@@ -78,7 +98,7 @@
     "wpPrice": "Prezzo per unità / risorsa",
     "wpNorm": "Rendimento",
     "wpHours": "Ore (calcolate: num × norma)",
-    "wpTarief": "Gruppo tariffario (A/B/C)",
+    "wpTarief": "Paga oraria: gruppo A, B o C (tariffa in Ore e ricarichi), oppure digita un importo orario proprio",
     "wpLabour": "Costi di manodopera\nSomma delle righe con resourceType=arbeid",
     "wpMaterial": "Costi dei materiali\nSomma delle righe con resourceType=materiaal",
     "wpEquipment": "Costi di noli e attrezzature\nSomma delle righe con resourceType=materieel",
@@ -224,6 +244,7 @@
     "hoursBelowFixed": "Questo capitolo ha già {{fixed}} ore senza norma (ad esempio unità h con paga oraria propria). Non vengono scalate, quindi digita almeno {{fixed}}."
   },
   "undo": {
+    "labourLine": "Aggiungi riga di manodopera",
     "moveRow": "Sposta la riga",
     "moveToChapter": "Sposta nel capitolo",
     "vatRate": "Aliquota IVA",

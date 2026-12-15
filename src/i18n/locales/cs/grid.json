@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "Výpočet",
+    "hours": "{{n}} h",
+    "rateUnused": "hodinová mzda se nepočítá: řádek nemá normu",
+    "empty": "Vyberte řádek pro zobrazení výpočtu"
+  },
+  "tariefChoice": {
+    "title": "Tarifní skupina {{group}}",
+    "now": "Tento řádek počítá s normou jako se spotřebou: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "S tarifní skupinou se z normy stanou hodiny na {{unit}}. Co chcete udělat?",
+    "separate": "Přidat samostatný řádek mezd",
+    "separateHint": "Tento řádek zůstává {{before}}. Pod něj se přidá řádek práce v hodinách se skupinou {{group}} ({{rate}} za hodinu). Do {{count}} zadáte počet hodin.",
+    "titleRate": "Vlastní hodinová mzda {{rate}}",
+    "questionRate": "S hodinovou mzdou se norma stane hodinami na {{unit}}. Co chcete?",
+    "separateHintRate": "Tento řádek zůstane {{before}}. Pod něj přibude řádek práce v hodinách s hodinovou mzdou {{rate}}. Do {{count}} zadáte počet hodin.",
+    "hours": "Z normy se stanou hodiny na tomto řádku",
+    "hoursHint": "{{type}} bude {{qty}} × {{price}} = {{priced}}, mzdy {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Celkem {{after}}.",
+    "labourLine": "{{name}} (mzdy)"
+  },
   "columns": {
     "id": "ID",
     "type": "Typ",
@@ -22,7 +42,7 @@
     "paragraph": "Oddíl",
     "norm": "Norma",
     "hours": "Hodiny",
-    "tarief": "Sazba",
+    "tarief": "Hod. mzda",
     "labour": "Mzdy",
     "material": "Materiál",
     "equipment": "Stroje",
@@ -52,7 +72,7 @@
     "price": "cena",
     "norm": "norma",
     "hours": "hod",
-    "tarief": "sazba",
+    "tarief": "mzda",
     "labour": "mzdy",
     "material": "mat",
     "equipment": "stroje",
@@ -78,7 +98,7 @@
     "wpPrice": "Cena za jednotku / zdroj",
     "wpNorm": "Výkonová norma",
     "wpHours": "Hodiny (vypočteno: poč × norma)",
-    "wpTarief": "Tarifní skupina (A/B/C)",
+    "wpTarief": "Hodinová mzda: skupina A, B nebo C (sazba v Hodiny a přirážky), nebo zadejte vlastní částku za hodinu",
     "wpLabour": "Mzdové náklady\nSoučet řádků s resourceType=arbeid",
     "wpMaterial": "Náklady na materiál\nSoučet řádků s resourceType=materiaal",
     "wpEquipment": "Náklady na stroje\nSoučet řádků s resourceType=materieel",
@@ -224,6 +244,7 @@
     "hoursBelowFixed": "Tato kapitola už má {{fixed}} hodin bez normy (např. jednotka h s vlastní hodinovou mzdou). Ty se nepřepočítávají, zadejte proto alespoň {{fixed}}."
   },
   "undo": {
+    "labourLine": "Přidat řádek mezd",
     "moveRow": "Přesun řádku",
     "moveToChapter": "Přesun do kapitoly",
     "vatRate": "Sazba DPH",

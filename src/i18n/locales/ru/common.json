@@ -318,6 +318,12 @@
     "addImageBtn": "+ Изображение"
   },
   "tooltip": {
+    "hoursFormulaCap": "час = объём × норма ÷ мощность\nчас = {{qty}} × {{norm}} ÷ {{cap}}\nчас = {{result}}",
+    "materialNormFormula": "мат = объём × норма × цена\nмат = {{qty}} × {{norm}} × {{price}}\nмат = {{result}}",
+    "normHours": "норма = часы на {{unit}}\nчасы в этой строке = {{hours}}",
+    "normUse": "норма = расход на {{unit}} (напр. кг на {{unit}})\nцена указана за единицу расхода (напр. за кг)",
+    "tarief": "группа {{group}} = {{rate}} в час\nтруд на {{unit}} = {{norm}} ч × {{rate}} = {{labour}}",
+    "tariefUnused": "группа {{group}} = {{rate}} в час\nне учитывается: в этой строке нет нормы",
     "hoursFormula": "час = объём × норма\nчас = {{qty}} × {{norm}}\nчас = {{result}}",
     "quantityFormula": "объём = кол × пнорм / пкап\nобъём = {{qty}} × {{norm}} / {{cap}}\nобъём = {{result}}",
     "quantityDirect": "объём = Количество\nобъём = {{qty}}",
@@ -327,6 +333,8 @@
     "materialFormula": "мат = цена × объём\nмат = {{price}} × {{qty}}\nмат = {{result}}",
     "resourceCostFormula": "{{label}} = цена × объём\n{{label}} = {{result}}",
     "costPerUnitFormula": "затр/ед = цена + труд/ед\nзатр/ед = {{price}} + {{labor}}\nзатр/ед = {{result}}",
+    "ownRate": "Своя почасовая ставка: {{rate}} в час. Введите A, B или C, чтобы использовать ставку группы.",
+    "ownRateGroup": "Своя почасовая ставка: {{rate}} в час вместо группы {{group}} ({{groupRate}}). Введите A, B или C, чтобы использовать ставку группы.",
     "subtotalFormula": "подытог = объём × затр/ед\nподытог = {{qty}} × {{costPerUnit}}\nподытог = {{result}}",
     "unitPriceFormula": "едцен = объём × цнрес\nедцен = {{qty}} × {{resourcePrice}}\nедцен = {{result}}",
     "unitPriceSumRules": "едцен = Σ едцен строк\nедцен = {{result}}",

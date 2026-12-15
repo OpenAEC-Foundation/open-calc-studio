@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "Cálculo",
+    "hours": "{{n}} h",
+    "rateUnused": "el salario por hora no cuenta: esta línea no tiene rendimiento",
+    "empty": "Elige una línea para ver su cálculo"
+  },
+  "tariefChoice": {
+    "title": "Grupo de tarifa {{group}}",
+    "now": "Esta línea usa el rendimiento como consumo: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Con un grupo de tarifa, el rendimiento pasa a ser horas por {{unit}}. ¿Qué desea hacer?",
+    "separate": "Añadir una línea de mano de obra aparte",
+    "separateHint": "Esta línea sigue en {{before}}. Debajo se añade una línea de mano de obra en horas con el grupo {{group}} ({{rate}} por hora). En {{count}} indicas el número de horas.",
+    "titleRate": "Salario por hora propio {{rate}}",
+    "questionRate": "Con un salario por hora, el rendimiento pasa a ser horas por {{unit}}. ¿Qué quieres?",
+    "separateHintRate": "Esta línea queda en {{before}}. Debajo se añade una línea de mano de obra en horas con un salario de {{rate}} por hora. En {{count}} indicas las horas.",
+    "hours": "El rendimiento pasa a ser horas en esta línea",
+    "hoursHint": "{{type}} pasa a {{qty}} × {{price}} = {{priced}}, mano de obra {{qty}} × {{norm}} h × {{rate}} = {{labour}}. En total {{after}}.",
+    "labourLine": "{{name}} (mano de obra)"
+  },
   "columns": {
     "id": "ID",
     "type": "Tipo",
@@ -22,7 +42,7 @@
     "paragraph": "Apartado",
     "norm": "Rendim.",
     "hours": "Horas",
-    "tarief": "Tarifa",
+    "tarief": "Salario/hora",
     "labour": "Mano de obra",
     "material": "Materiales",
     "equipment": "Maquinaria",
@@ -52,7 +72,7 @@
     "price": "prec",
     "norm": "rend",
     "hours": "hrs",
-    "tarief": "tarif",
+    "tarief": "sal/h",
     "labour": "m.o.",
     "material": "mat",
     "equipment": "maq",
@@ -78,7 +98,7 @@
     "wpPrice": "Precio por unidad / recurso",
     "wpNorm": "Rendimiento",
     "wpHours": "Horas (calculadas: cant × rend)",
-    "wpTarief": "Grupo de tarifa (A/B/C)",
+    "wpTarief": "Salario por hora: grupo A, B o C (tarifa en Horas y recargos), o escribe tu propio importe por hora",
     "wpLabour": "Coste de mano de obra\nSuma de las líneas con resourceType=arbeid",
     "wpMaterial": "Coste de materiales\nSuma de las líneas con resourceType=materiaal",
     "wpEquipment": "Coste de maquinaria\nSuma de las líneas con resourceType=materieel",
@@ -224,6 +244,7 @@
     "hoursBelowFixed": "Este capítulo ya tiene {{fixed}} horas sin norma (por ejemplo, unidad h con salario propio). No se escalan, así que escriba al menos {{fixed}}."
   },
   "undo": {
+    "labourLine": "Añadir línea de mano de obra",
     "moveRow": "Mover línea",
     "moveToChapter": "Mover a un capítulo",
     "vatRate": "Tipo de IVA",

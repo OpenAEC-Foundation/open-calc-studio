@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} Std./{{unit}}",
+  "sumBar": {
+    "label": "Rechnung",
+    "hours": "{{n}} Std.",
+    "rateUnused": "Stundenlohn zählt nicht: diese Zeile hat keine Norm",
+    "empty": "Zeile wählen, um die Rechnung zu sehen"
+  },
+  "tariefChoice": {
+    "title": "Lohngruppe {{group}}",
+    "now": "Diese Zeile rechnet mit der Norm als Verbrauch: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Mit einer Lohngruppe wird die Norm zu Stunden pro {{unit}}. Was möchten Sie tun?",
+    "separate": "Separate Lohnzeile hinzufügen",
+    "separateHint": "Diese Zeile bleibt {{before}}. Darunter wird eine Lohnzeile in Stunden mit Gruppe {{group}} ({{rate}} pro Stunde) eingefügt. Unter {{count}} tragen Sie die Anzahl der Stunden ein.",
+    "titleRate": "Eigener Stundenlohn {{rate}}",
+    "questionRate": "Mit einem Stundenlohn wird die Norm zu Stunden pro {{unit}}. Was möchten Sie?",
+    "separateHintRate": "Diese Zeile bleibt {{before}}. Darunter kommt eine Lohnzeile in Stunden mit einem Stundenlohn von {{rate}}. Unter {{count}} tragen Sie die Stunden ein.",
+    "hours": "Die Norm wird zu Stunden auf dieser Zeile",
+    "hoursHint": "{{type}} wird {{qty}} × {{price}} = {{priced}}, Lohn {{qty}} × {{norm}} Std. × {{rate}} = {{labour}}. Zusammen {{after}}.",
+    "labourLine": "{{name}} (Lohn)"
+  },
   "columns": {
     "id": "ID",
     "type": "Typ",
@@ -22,7 +42,7 @@
     "paragraph": "Abschnitt",
     "norm": "Norm",
     "hours": "Stunden",
-    "tarief": "Satz",
+    "tarief": "Stundenlohn",
     "labour": "Lohn",
     "material": "Material",
     "equipment": "Gerät",
@@ -52,7 +72,7 @@
     "price": "preis",
     "norm": "norm",
     "hours": "std",
-    "tarief": "satz",
+    "tarief": "lohn",
     "labour": "lohn",
     "material": "mat",
     "equipment": "gerät",
@@ -78,7 +98,7 @@
     "wpPrice": "Preis je Einheit / Betriebsmittel",
     "wpNorm": "Aufwandswert",
     "wpHours": "Stunden (berechnet: anz × Norm)",
-    "wpTarief": "Lohngruppe (A/B/C)",
+    "wpTarief": "Stundenlohn: Gruppe A, B oder C (Satz unter Stunden und Zuschläge) oder eigenen Betrag pro Stunde eingeben",
     "wpLabour": "Lohnkosten\nSumme der Zeilen mit resourceType=arbeid",
     "wpMaterial": "Materialkosten\nSumme der Zeilen mit resourceType=materiaal",
     "wpEquipment": "Gerätekosten\nSumme der Zeilen mit resourceType=materieel",
@@ -224,6 +244,7 @@
     "hoursBelowFixed": "Dieses Kapitel hat bereits {{fixed}} Stunden ohne Norm (z. B. Einheit Std. mit eigenem Stundenlohn). Diese werden nicht skaliert, geben Sie also mindestens {{fixed}} ein."
   },
   "undo": {
+    "labourLine": "Lohnzeile hinzufügen",
     "moveRow": "Zeile verschieben",
     "moveToChapter": "In Titel verschieben",
     "vatRate": "MwSt.-Satz",

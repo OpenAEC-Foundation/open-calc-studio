@@ -318,6 +318,12 @@
     "addImageBtn": "+ Bild"
   },
   "tooltip": {
+    "hoursFormulaCap": "tim = mängd × norm ÷ kapacitet\ntim = {{qty}} × {{norm}} ÷ {{cap}}\ntim = {{result}}",
+    "materialNormFormula": "material = mängd × norm × pris\nmaterial = {{qty}} × {{norm}} × {{price}}\nmaterial = {{result}}",
+    "normHours": "norm = timmar per {{unit}}\ntimmar på den här raden = {{hours}}",
+    "normUse": "norm = förbrukning per {{unit}} (t.ex. kg per {{unit}})\npriset gäller per förbrukningsenhet (t.ex. per kg)",
+    "tarief": "grupp {{group}} = {{rate}} per timme\narb per {{unit}} = {{norm}} tim × {{rate}} = {{labour}}",
+    "tariefUnused": "grupp {{group}} = {{rate}} per timme\nräknas inte: den här raden har ingen norm",
     "hoursFormula": "tim = mängd × norm\ntim = {{qty}} × {{norm}}\ntim = {{result}}",
     "quantityFormula": "mgd = antal × pnorm / pkap\nmgd = {{qty}} × {{norm}} / {{cap}}\nmgd = {{result}}",
     "quantityDirect": "mgd = Antal\nmgd = {{qty}}",
@@ -327,6 +333,8 @@
     "materialFormula": "material = pris × mängd\nmaterial = {{price}} × {{qty}}\nmaterial = {{result}}",
     "resourceCostFormula": "{{label}} = pris × mängd\n{{label}} = {{result}}",
     "costPerUnitFormula": "kostn./enhet = pris + arb./enhet\nkostn./enhet = {{price}} + {{labor}}\nkostn./enhet = {{result}}",
+    "ownRate": "Egen timlön: {{rate}} per timme. Skriv A, B eller C för att använda gruppens taxa.",
+    "ownRateGroup": "Egen timlön: {{rate}} per timme, i stället för grupp {{group}} ({{groupRate}}). Skriv A, B eller C för att använda gruppens taxa.",
     "subtotalFormula": "delsumma = mängd × kostn./enhet\ndelsumma = {{qty}} × {{costPerUnit}}\ndelsumma = {{result}}",
     "unitPriceFormula": "epris = mgd × respr\nepris = {{qty}} × {{resourcePrice}}\nepris = {{result}}",
     "unitPriceSumRules": "epris = Σ epris för raderna\nepris = {{result}}",

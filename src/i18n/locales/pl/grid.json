@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} godz./{{unit}}",
+  "sumBar": {
+    "label": "Obliczenie",
+    "hours": "{{n}} godz.",
+    "rateUnused": "stawka godzinowa nie jest liczona: ta pozycja nie ma normy",
+    "empty": "Wybierz pozycję, aby zobaczyć obliczenie"
+  },
+  "tariefChoice": {
+    "title": "Grupa stawek {{group}}",
+    "now": "Ten wiersz używa normy jako zużycia: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Przy grupie stawek norma oznacza godziny na {{unit}}. Co chcesz zrobić?",
+    "separate": "Dodaj osobny wiersz robocizny",
+    "separateHint": "Ta pozycja pozostaje {{before}}. Pod nią dodawana jest pozycja robocizny w godzinach z grupą {{group}} ({{rate}} za godzinę). W kolumnie {{count}} wpisujesz liczbę godzin.",
+    "titleRate": "Własna stawka godzinowa {{rate}}",
+    "questionRate": "Ze stawką godzinową norma staje się godzinami na {{unit}}. Co chcesz zrobić?",
+    "separateHintRate": "Ta pozycja pozostaje {{before}}. Pod nią pojawi się pozycja robocizny w godzinach ze stawką {{rate}}. W {{count}} wpisz liczbę godzin.",
+    "hours": "Norma staje się godzinami w tym wierszu",
+    "hoursHint": "{{type}}: {{qty}} × {{price}} = {{priced}}, robocizna {{qty}} × {{norm}} godz. × {{rate}} = {{labour}}. Razem {{after}}.",
+    "labourLine": "{{name}} (robocizna)"
+  },
   "columns": {
     "id": "ID",
     "type": "Typ",
@@ -22,7 +42,7 @@
     "paragraph": "Paragraf",
     "norm": "Norma",
     "hours": "Godziny",
-    "tarief": "Stawka",
+    "tarief": "Stawka/h",
     "labour": "Robocizna",
     "material": "Materiały",
     "equipment": "Sprzęt",
@@ -52,7 +72,7 @@
     "price": "cena",
     "norm": "norma",
     "hours": "godz",
-    "tarief": "staw",
+    "tarief": "st/h",
     "labour": "rob",
     "material": "mat",
     "equipment": "sprzęt",
@@ -78,7 +98,7 @@
     "wpPrice": "Cena za jednostkę / zasób",
     "wpNorm": "Norma produkcji",
     "wpHours": "Godziny (obliczane: licz × norma)",
-    "wpTarief": "Grupa stawek (A/B/C)",
+    "wpTarief": "Stawka godzinowa: grupa A, B lub C (stawka w Godziny i narzuty) lub wpisz własną kwotę za godzinę",
     "wpLabour": "Koszty robocizny\nSuma nakładów o resourceType=arbeid",
     "wpMaterial": "Koszty materiałów\nSuma nakładów o resourceType=materiaal",
     "wpEquipment": "Koszty sprzętu\nSuma nakładów o resourceType=materieel",
@@ -224,6 +244,7 @@
     "hoursBelowFixed": "Ten rozdział ma już {{fixed}} godz. bez normy (np. jednostka h z własną stawką godzinową). Nie są one skalowane, więc wpisz co najmniej {{fixed}}."
   },
   "undo": {
+    "labourLine": "Dodaj wiersz robocizny",
     "moveRow": "Przeniesienie wiersza",
     "moveToChapter": "Przeniesienie do działu",
     "vatRate": "Stawka VAT",

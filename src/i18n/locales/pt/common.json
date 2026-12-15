@@ -318,6 +318,12 @@
     "addImageBtn": "+ Imagem"
   },
   "tooltip": {
+    "hoursFormulaCap": "horas = quantidade × norma ÷ capacidade\nhoras = {{qty}} × {{norm}} ÷ {{cap}}\nhoras = {{result}}",
+    "materialNormFormula": "materiais = quantidade × norma × preço\nmateriais = {{qty}} × {{norm}} × {{price}}\nmateriais = {{result}}",
+    "normHours": "norma = horas por {{unit}}\nhoras nesta linha = {{hours}}",
+    "normUse": "norma = consumo por {{unit}} (p. ex. kg por {{unit}})\no preço é por unidade de consumo (p. ex. por kg)",
+    "tarief": "grupo {{group}} = {{rate}} por hora\nmo por {{unit}} = {{norm}} h × {{rate}} = {{labour}}",
+    "tariefUnused": "grupo {{group}} = {{rate}} por hora\nnão conta: esta linha não tem norma",
     "hoursFormula": "horas = quantidade × norma\nhoras = {{qty}} × {{norm}}\nhoras = {{result}}",
     "quantityFormula": "qtd = nº × rend / cprod\nqtd = {{qty}} × {{norm}} / {{cap}}\nqtd = {{result}}",
     "quantityDirect": "qtd = Número\nqtd = {{qty}}",
@@ -327,6 +333,8 @@
     "materialFormula": "materiais = preço × quantidade\nmateriais = {{price}} × {{qty}}\nmateriais = {{result}}",
     "resourceCostFormula": "{{label}} = preço × quantidade\n{{label}} = {{result}}",
     "costPerUnitFormula": "custo/un = preço + mo/un\ncusto/un = {{price}} + {{labor}}\ncusto/un = {{result}}",
+    "ownRate": "Salário por hora próprio: {{rate}} por hora. Escreva A, B ou C para usar a tarifa do grupo.",
+    "ownRateGroup": "Salário por hora próprio: {{rate}} por hora, em vez do grupo {{group}} ({{groupRate}}). Escreva A, B ou C para usar a tarifa do grupo.",
     "subtotalFormula": "subtotal = quantidade × custo/un\nsubtotal = {{qty}} × {{costPerUnit}}\nsubtotal = {{result}}",
     "unitPriceFormula": "pu = qtd × prrec\npu = {{qty}} × {{resourcePrice}}\npu = {{result}}",
     "unitPriceSumRules": "pu = Σ pu das linhas\npu = {{result}}",

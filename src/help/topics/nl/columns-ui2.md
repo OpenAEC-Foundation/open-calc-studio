@@ -18,7 +18,7 @@ Een hoofdstukrij toont in UI-2 alleen nummer, codes en omschrijving; zijn totale
 | **Prijs** | Prijs per eenheid; op een post de eigen prijs | rekenregel, post |
 | **Norm** | Uren of verbruik per eenheid | rekenregel |
 | **Uren** | Arbeidsuren, zie hieronder | regel **+** |
-| **Tar.** | Tariefgroep A, B of C, of **geen groep** (dan geen groepsloon); tarieven in [Uren en opslagen](help:hours-and-markups) | rekenregel |
+| **Uurloon** | Groep A, B of C (de cel toont ook het bedrag, bijv. C · 82), een eigen bedrag per uur, of leeg; groepstarieven in [Uren en opslagen](help:hours-and-markups) | rekenregel |
 | **Loon** t/m **Onderaann.** | Het bedrag, verdeeld naar soort | — |
 | **Kosten e/d** | Bedrag ÷ aantal, voor regel en post | — |
 | **Subtotaal** | Regel: het bedrag. Begrotingspost: bedrag ÷ aantal. Bewakingspost: som van de regels. **+**: som van Loon t/m Onderaann. | — |

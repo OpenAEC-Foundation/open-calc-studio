@@ -318,6 +318,12 @@
     "addImageBtn": "+ Слика"
   },
   "tooltip": {
+    "hoursFormulaCap": "часови = количина × норма ÷ капацитет\nчасови = {{qty}} × {{norm}} ÷ {{cap}}\nчасови = {{result}}",
+    "materialNormFormula": "мат = количина × норма × цена\nмат = {{qty}} × {{norm}} × {{price}}\nмат = {{result}}",
+    "normHours": "норма = часови по {{unit}}\nчасови у овом реду = {{hours}}",
+    "normUse": "норма = потрошња по {{unit}} (нпр. кг по {{unit}})\nцена важи по јединици потрошње (нпр. по кг)",
+    "tarief": "група {{group}} = {{rate}} по часу\nрад по {{unit}} = {{norm}} ч × {{rate}} = {{labour}}",
+    "tariefUnused": "група {{group}} = {{rate}} по часу\nне рачуна се: овај ред нема норму",
     "hoursFormula": "часови = количина × норма\nчасови = {{qty}} × {{norm}}\nчасови = {{result}}",
     "quantityFormula": "колич = број × пнорма / пкап\nколич = {{qty}} × {{norm}} / {{cap}}\nколич = {{result}}",
     "quantityDirect": "колич = Број\nколич = {{qty}}",
@@ -327,6 +333,8 @@
     "materialFormula": "мат = цена × количина\nмат = {{price}} × {{qty}}\nмат = {{result}}",
     "resourceCostFormula": "{{label}} = цена × количина\n{{label}} = {{result}}",
     "costPerUnitFormula": "трош/јед = цена + рад/јед\nтрош/јед = {{price}} + {{labor}}\nтрош/јед = {{result}}",
+    "ownRate": "Сопствена сатница: {{rate}} по сату. Унесите A, B или C за тарифу групе.",
+    "ownRateGroup": "Сопствена сатница: {{rate}} по сату, уместо групе {{group}} ({{groupRate}}). Унесите A, B или C за тарифу групе.",
     "subtotalFormula": "међузб = количина × трош/јед\nмеђузб = {{qty}} × {{costPerUnit}}\nмеђузб = {{result}}",
     "unitPriceFormula": "једцена = колич × цнрес\nједцена = {{qty}} × {{resourcePrice}}\nједцена = {{result}}",
     "unitPriceSumRules": "једцена = Σ једцена редова\nједцена = {{result}}",

@@ -1,3 +1,4 @@
+import { parseTariefInput } from '@/services/calculation/tariefInput';
 import { useCallback } from 'react';
 import i18next from 'i18next';
 import { useAppStore } from '@/state/appStore';
@@ -7,7 +8,78 @@ import { measurementDecimalsOf, quantityMatchesLines, sameQuantity } from '@/ser
 import type { CostItem, CostUnit } from '@/types/costModel';
 import { fixedUrenForChapter, totalUrenForChapter } from '@/services/calculation/urenProrate';
 import { variantItems } from '@/services/grid/variantScope';
-import { formatNumber } from '@/utils/formatting';
+import { formatCurrency, formatNumber } from '@/utils/formatting';
+import { effectiveTarieven } from '@/services/calculation/calculator';
+import { needsRateChoice, needsTariefChoice, tariefChoicePreview } from '@/services/calculation/tariefChoice';
+import { formatUnit } from '@/i18n/formatUnit';
+import { resourceTypeLabel } from './resourceTypeLabel';
+import { askTariefChoice } from './TariefChoiceDialog';
+
+/**
+ * Tariefgroep op een verbruiksregel (norm = kg per m²): eerst vragen wat je
+ * bedoelt. Een aparte arbeidsregel houdt deze regel zoals hij is; anders
+ * wordt de norm hier uren per eenheid (de WP-Calc-manier).
+ */
+async function chooseTarief(item: CostItem, target: string | number): Promise<void> {
+  const start = useAppStore.getState();
+  // Een groep (A/B/C) of een getypt eigen uurloon (#173).
+  const ownRate = typeof target === 'number';
+  const group = ownRate ? '' : target;
+  const rate = ownRate ? target : effectiveTarieven(start.schedule)[target] ?? 0;
+  const p = tariefChoicePreview(item, rate);
+  const money = (v: number) => formatCurrency(v, start.schedule.currency);
+  const t = i18next.t.bind(i18next);
+  const choice = await askTariefChoice({
+    group,
+    ownRate,
+    unit: formatUnit(item.unit, t),
+    type: resourceTypeLabel(item.resourceType ?? 'materiaal', t),
+    qty: formatNumber(item.quantity),
+    norm: formatNumber(item.normQuantity),
+    price: money(item.normUnitPrice ?? 0),
+    rate: money(rate),
+    before: money(p.before),
+    priced: money(p.priced),
+    labour: money(p.labour),
+    after: money(p.after),
+  });
+  if (choice === 'cancel') return;
+
+  const s = useAppStore.getState();
+  const current = s.items.find((i) => i.id === item.id);
+  if (!current) return;
+  if (choice === 'hours') {
+    s.pushHistory(s.items, i18next.t('grid:undo.editCell', { column: 'tarief' }));
+    if (ownRate) s.updateItem(current.id, 'labourRate', rate);
+    else s.updateItem(current.id, 'tariefGroep', group);
+    return;
+  }
+
+  // Aparte arbeidsregel direct onder deze regel, in uren: Aantal is het
+  // aantal uren, Bedrag = uren × groepstarief. Uur + Arbeid geeft vanzelf
+  // norm 1; de uren vul je zelf in: de cursor staat in Aantal.
+  if (!current.parentId) return;
+  s.pushHistory(s.items, i18next.t('grid:undo.labourLine'));
+  const newId = s.addRegel(current.parentId, current.id);
+  if (!newId) return;
+  s.updateItem(newId, 'description', i18next.t('grid:tariefChoice.labourLine', { name: current.description }));
+  s.updateItem(newId, 'resourceType', 'arbeid');
+  s.updateItem(newId, 'unit', 'uur');
+  s.updateItem(newId, 'quantity', null);
+  if (ownRate) {
+    // Eerst het eigen loon, dan de groep die "uur + arbeid" zelf neerzette weg.
+    s.updateItem(newId, 'labourRate', rate);
+    s.updateItem(newId, 'tariefGroep', null);
+  } else {
+    s.updateItem(newId, 'tariefGroep', group);
+  }
+
+  const after = useAppStore.getState();
+  after.revealItem(newId);
+  const row = after.getGridRows().findIndex((r) => r.id === newId);
+  const qtyCol = getColumnsForView(after.gridView, !!after.schedule.branchesEnabled).findIndex((c) => c.key === 'quantity');
+  if (row >= 0 && qtyCol >= 0) after.setActiveCell(row, qtyCol, newId);
+}
 
 export function useGridEditing() {
   const { updateItem, pushHistory, items, gridView, prorateUrenForChapter, schedule } = useAppStore();
@@ -75,6 +147,21 @@ export function useGridEditing() {
           && !window.confirm(i18next.t('grid:measurement.replaceConfirm'))) return;
       }
 
+      // Tariefgroep op een verbruiksregel: de norm zou ongemerkt uren worden.
+      // (Kleine letter mag: "a" is groep A.)
+      const tariefTyped = col.type === 'tarief-select' ? parseTariefInput(value) : undefined;
+      if (tariefTyped?.kind === 'group' && tariefTyped.group && needsTariefChoice(item, tariefTyped.group)) {
+        void chooseTarief(item, tariefTyped.group);
+        return;
+      }
+      // Een getypt eigen uurloon zet een verbruiksregel net zo goed om: ook dan eerst vragen.
+      if (tariefTyped?.kind === 'rate' && needsRateChoice(item)) {
+        void chooseTarief(item, tariefTyped.rate);
+        return;
+      }
+      // Ongeldige invoer in Uurloon ("D", "0") verandert niets: geen undo-stap.
+      if (col.type === 'tarief-select' && tariefTyped === undefined) return;
+
       // Ongeldige getalinvoer (bv. "abc") verandert niets: dan ook geen
       // undo-stap, anders wist hij de redo-lijst (knownbug 46).
       if ((col.type === 'number' || col.type === 'currency')
@@ -117,10 +204,21 @@ export function useGridEditing() {
         case 'vn-select':
           updateItem(item.id, fieldKey, value);
           break;
-        case 'tarief-select':
-          // Leeg = geen tariefgroep (#165): een materieelregel moet zonder groepsloon kunnen.
-          updateItem(item.id, 'tariefGroep', value || null);
+        case 'tarief-select': {
+          // Tar. (#173): een groep (A/B/C) óf een eigen uurloon (getal).
+          // Leeg = geen van beide (#165): een materieelregel moet zonder loon kunnen.
+          const choice = parseTariefInput(value);
+          if (choice === undefined) break;
+          if (choice.kind === 'rate') {
+            // Eerst het eigen loon, dan de groep weg: zo vervalt het loon niet tussendoor.
+            updateItem(item.id, 'labourRate', choice.rate);
+            if (item.tariefGroep) updateItem(item.id, 'tariefGroep', null);
+          } else {
+            if (item.labourRate != null) updateItem(item.id, 'labourRate', null);
+            updateItem(item.id, 'tariefGroep', choice.group);
+          }
           break;
+        }
         case 'resource-select':
           updateItem(item.id, 'resourceType', value || null);
           break;

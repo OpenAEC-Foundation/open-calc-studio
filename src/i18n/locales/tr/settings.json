@@ -40,6 +40,8 @@
     "assistant": "Sohbet asistanı",
     "chatBubble": "Sağ alttaki sohbet düğmesini göster",
     "chatBubbleHelp": "Kapalıyken asistan “Prompt & Estimate” çalışma alanında kullanılabilir kalır.",
+    "estimate": "Keşif",
+    "sumBar": "Seçilen satırın hesabını tablonun altında göster",
     "blueprint": "Blueprint",
     "highContrastDark": "Yüksek kontrast koyu",
     "highContrastLight": "Yüksek kontrast açık"

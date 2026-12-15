@@ -320,6 +320,12 @@
     "addImageBtn": "+ תמונה"
   },
   "tooltip": {
+    "hoursFormulaCap": "שעות = כמות × תקן ÷ כושר ייצור\nשעות = {{qty}} × {{norm}} ÷ {{cap}}\nשעות = {{result}}",
+    "materialNormFormula": "חומרים = כמות × תקן × מחיר\nחומרים = {{qty}} × {{norm}} × {{price}}\nחומרים = {{result}}",
+    "normHours": "תקן = שעות ל-{{unit}}\nשעות בשורה זו = {{hours}}",
+    "normUse": "תקן = צריכה ל-{{unit}} (למשל kg ל-{{unit}})\nהמחיר הוא ליחידת צריכה (למשל ל-kg)",
+    "tarief": "קבוצה {{group}} = {{rate}} לשעה\nעבודה ל-{{unit}} = {{norm}} ש׳ × {{rate}} = {{labour}}",
+    "tariefUnused": "קבוצה {{group}} = {{rate}} לשעה\nלא נכלל: לשורה זו אין תקן",
     "hoursFormula": "שעות = כמות × תקן\nשעות = {{qty}} × {{norm}}\nשעות = {{result}}",
     "quantityFormula": "כמות = מספר × תפוקה / כושר ייצור\nכמות = {{qty}} × {{norm}} / {{cap}}\nכמות = {{result}}",
     "quantityDirect": "כמות = מספר\nכמות = {{qty}}",
@@ -329,6 +335,8 @@
     "materialFormula": "חומרים = מחיר × כמות\nחומרים = {{price}} × {{qty}}\nחומרים = {{result}}",
     "resourceCostFormula": "{{label}} = מחיר × כמות\n{{label}} = {{result}}",
     "costPerUnitFormula": "עלות/יח' = מחיר + עבודה/יח'\nעלות/יח' = {{price}} + {{labor}}\nעלות/יח' = {{result}}",
+    "ownRate": "שכר שעתי משלך: {{rate}} לשעה. הקלד A, B או C כדי להשתמש בתעריף הקבוצה.",
+    "ownRateGroup": "שכר שעתי משלך: {{rate}} לשעה, במקום קבוצה {{group}} ({{groupRate}}). הקלד A, B או C כדי להשתמש בתעריף הקבוצה.",
     "subtotalFormula": "סכום ביניים = כמות × עלות/יח'\nסכום ביניים = {{qty}} × {{costPerUnit}}\nסכום ביניים = {{result}}",
     "unitPriceFormula": "מחיר יח' = כמות × מח' משאב\nמחיר יח' = {{qty}} × {{resourcePrice}}\nמחיר יח' = {{result}}",
     "unitPriceSumRules": "מחיר יח' = Σ מחירי יח' של השורות\nמחיר יח' = {{result}}",

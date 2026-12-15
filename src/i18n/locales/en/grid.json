@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "Sum",
+    "hours": "{{n}} h",
+    "rateUnused": "hourly wage not used: this line has no norm",
+    "empty": "Select a line to see its sum"
+  },
+  "tariefChoice": {
+    "title": "Rate group {{group}}",
+    "now": "This line uses the norm as consumption: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "With a rate group, the norm becomes hours per {{unit}}. What do you want?",
+    "separate": "Add a separate labour line",
+    "separateHint": "This line stays {{before}}. A labour line in hours with group {{group}} ({{rate}} per hour) is added below it. Under {{count}} you fill in the number of hours.",
+    "titleRate": "Own hourly wage {{rate}}",
+    "questionRate": "With an hourly wage the norm becomes hours per {{unit}}. What do you want?",
+    "separateHintRate": "This line stays {{before}}. Below it comes a labour line in hours with an hourly wage of {{rate}}. Enter the number of hours under {{count}}.",
+    "hours": "The norm becomes hours on this line",
+    "hoursHint": "{{type}} becomes {{qty}} × {{price}} = {{priced}}, labour {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Together {{after}}.",
+    "labourLine": "{{name}} (labour)"
+  },
   "columns": {
     "id": "ID",
     "type": "Type",
@@ -22,7 +42,7 @@
     "paragraph": "Paragraph",
     "norm": "Norm",
     "hours": "Hours",
-    "tarief": "Rate",
+    "tarief": "Hourly wage",
     "labour": "Labour",
     "material": "Material",
     "equipment": "Equipment",
@@ -52,7 +72,7 @@
     "price": "price",
     "norm": "norm",
     "hours": "hrs",
-    "tarief": "rate",
+    "tarief": "wage",
     "labour": "lab",
     "material": "mat",
     "equipment": "equip",
@@ -78,7 +98,7 @@
     "wpPrice": "Price per unit / resource",
     "wpNorm": "Production rate",
     "wpHours": "Labour hours\nline: cnt × norm, or the count for labour in hours without a norm\nitem: sum of its lines",
-    "wpTarief": "Rate group (A/B/C)",
+    "wpTarief": "Hourly wage: group A, B or C (rate in Hours and markups), or type your own amount per hour",
     "wpLabour": "Labour costs\nline: count × labour per unit; for type labour the price too\nempty for a subcontractor\nitem and +: sum of the lines below",
     "wpMaterial": "Material costs\nline of type material or without a type: the amount minus the labour\nitem and +: sum of the lines below",
     "wpEquipment": "Equipment costs\nline of type equipment: the amount minus the labour\nitem and +: sum of the lines below",
@@ -224,6 +244,7 @@
     "hoursBelowFixed": "This chapter already has {{fixed}} hours without a norm (for example unit h with its own hourly wage). Those are not scaled, so type at least {{fixed}}."
   },
   "undo": {
+    "labourLine": "Add labour line",
     "moveRow": "Move row",
     "moveToChapter": "Move to chapter",
     "vatRate": "VAT rate",

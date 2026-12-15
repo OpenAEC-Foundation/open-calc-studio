@@ -40,6 +40,8 @@
     "assistant": "עוזר צ'אט",
     "chatBubble": "הצגת כפתור הצ'אט בפינה הימנית התחתונה",
     "chatBubbleHelp": "כשהאפשרות כבויה, העוזר עדיין זמין בסביבת העבודה “Prompt & Estimate”.",
+    "estimate": "אומדן",
+    "sumBar": "הצג את חישוב השורה שנבחרה מתחת לטבלה",
     "blueprint": "Blueprint",
     "highContrastDark": "ניגודיות גבוהה כהה",
     "highContrastLight": "ניגודיות גבוהה בהירה"

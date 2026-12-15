@@ -18,7 +18,7 @@ In UI-2 a chapter row only shows its number, codes and description; its totals a
 | **Price** | Price per unit; on an item its own price | calculation line, item |
 | **Norm** | Hours or consumption per unit | calculation line |
 | **Hours** | Labour hours, see below | the **+** row |
-| **Rate** | Rate group A, B or C, or **no group** (then no group wage); rates in [Hours and markups](help:hours-and-markups) | calculation line |
+| **Hourly wage** | Group A, B or C (the cell also shows the amount, e.g. C · 82), your own amount per hour, or empty; group rates in [Hours and markups](help:hours-and-markups) | calculation line |
 | **Labour** to **Subcontr.** | The amount, split by type | — |
 | **Costs u/d** | Amount ÷ count, for line and item | — |
 | **Subtotal** | Line: its amount. Budget item: amount ÷ count. Monitoring item: sum of its lines. **+**: sum of Labour to Subcontr. | — |

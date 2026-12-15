@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "계산",
+    "hours": "{{n}} h",
+    "rateUnused": "시급이 반영되지 않음: 이 행에는 품셈이 없습니다",
+    "empty": "행을 선택하면 계산이 표시됩니다"
+  },
+  "tariefChoice": {
+    "title": "노임 등급 {{group}}",
+    "now": "이 행은 품셈을 사용량으로 계산합니다: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "노임 등급을 지정하면 품셈은 {{unit}}당 시간이 됩니다. 어떻게 하시겠습니까?",
+    "separate": "별도의 노무 행 추가",
+    "separateHint": "이 행은 {{before}}(으)로 유지됩니다. 그 아래에 그룹 {{group}}(시간당 {{rate}})의 시간 단위 노무 행이 추가됩니다. {{count}}에 시간 수를 입력합니다.",
+    "titleRate": "직접 정한 시급 {{rate}}",
+    "questionRate": "시급을 쓰면 품셈이 {{unit}}당 시간이 됩니다. 어떻게 할까요?",
+    "separateHintRate": "이 행은 {{before}}로 유지됩니다. 아래에 시급 {{rate}}의 시간 단위 노무 행이 추가됩니다. 시간 수는 {{count}}에 입력합니다.",
+    "hours": "품셈을 이 행의 시간으로 사용",
+    "hoursHint": "{{type}}: {{qty}} × {{price}} = {{priced}}, 노무비 {{qty}} × {{norm}} h × {{rate}} = {{labour}}. 합계 {{after}}.",
+    "labourLine": "{{name}} (노무)"
+  },
   "columns": {
     "id": "ID",
     "type": "유형",
@@ -22,7 +42,7 @@
     "paragraph": "절",
     "norm": "품셈",
     "hours": "시간",
-    "tarief": "등급",
+    "tarief": "시급",
     "labour": "노무비",
     "material": "재료비",
     "equipment": "장비비",
@@ -52,7 +72,7 @@
     "price": "가격",
     "norm": "품셈",
     "hours": "시간",
-    "tarief": "등급",
+    "tarief": "시급",
     "labour": "노무",
     "material": "재료",
     "equipment": "장비",
@@ -78,7 +98,7 @@
     "wpPrice": "단위당 / 자원당 가격",
     "wpNorm": "품셈",
     "wpHours": "시간(자동 계산: 개수 × 품셈)",
-    "wpTarief": "노임 등급(A/B/C)",
+    "wpTarief": "시급: 그룹 A, B 또는 C(요율은 시간 및 할증에서), 또는 시간당 금액을 직접 입력",
     "wpLabour": "노무비\nresourceType=arbeid인 행의 합계",
     "wpMaterial": "재료비\nresourceType=materiaal인 행의 합계",
     "wpEquipment": "장비비\nresourceType=materieel인 행의 합계",
@@ -224,6 +244,7 @@
     "hoursBelowFixed": "이 장에는 이미 기준 없는 시간이 {{fixed}}시간 있습니다(예: 자체 시급이 있는 단위 시간). 이 시간은 비례 조정되지 않으므로 최소 {{fixed}}을(를) 입력하세요."
   },
   "undo": {
+    "labourLine": "노무 행 추가",
     "moveRow": "행 이동",
     "moveToChapter": "장으로 이동",
     "vatRate": "부가세율",

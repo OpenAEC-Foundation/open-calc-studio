@@ -318,6 +318,12 @@
     "addImageBtn": "+ Изображение"
   },
   "tooltip": {
+    "hoursFormulaCap": "часове = количество × норма ÷ капацитет\nчасове = {{qty}} × {{norm}} ÷ {{cap}}\nчасове = {{result}}",
+    "materialNormFormula": "мат = количество × норма × цена\nмат = {{qty}} × {{norm}} × {{price}}\nмат = {{result}}",
+    "normHours": "норма = часове на {{unit}}\nчасове на този ред = {{hours}}",
+    "normUse": "норма = разход на {{unit}} (напр. кг на {{unit}})\nцената е за единица разход (напр. за кг)",
+    "tarief": "група {{group}} = {{rate}} на час\nтруд на {{unit}} = {{norm}} ч × {{rate}} = {{labour}}",
+    "tariefUnused": "група {{group}} = {{rate}} на час\nне се отчита: този ред няма норма",
     "hoursFormula": "часове = количество × норма\nчасове = {{qty}} × {{norm}}\nчасове = {{result}}",
     "quantityFormula": "колич = брой × пнорма / пкап\nколич = {{qty}} × {{norm}} / {{cap}}\nколич = {{result}}",
     "quantityDirect": "колич = Брой\nколич = {{qty}}",
@@ -327,6 +333,8 @@
     "materialFormula": "мат = цена × количество\nмат = {{price}} × {{qty}}\nмат = {{result}}",
     "resourceCostFormula": "{{label}} = цена × количество\n{{label}} = {{result}}",
     "costPerUnitFormula": "разх/ед = цена + труд/ед\nразх/ед = {{price}} + {{labor}}\nразх/ед = {{result}}",
+    "ownRate": "Собствена часова ставка: {{rate}} на час. Въведете A, B или C за ставката на групата.",
+    "ownRateGroup": "Собствена часова ставка: {{rate}} на час вместо група {{group}} ({{groupRate}}). Въведете A, B или C за ставката на групата.",
     "subtotalFormula": "межд = количество × разх/ед\nмежд = {{qty}} × {{costPerUnit}}\nмежд = {{result}}",
     "unitPriceFormula": "едцена = колич × цнрес\nедцена = {{qty}} × {{resourcePrice}}\nедцена = {{result}}",
     "unitPriceSumRules": "едцена = Σ едцена на редовете\nедцена = {{result}}",

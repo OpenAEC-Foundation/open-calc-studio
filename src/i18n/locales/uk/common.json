@@ -318,6 +318,12 @@
     "addImageBtn": "+ Зображення"
   },
   "tooltip": {
+    "hoursFormulaCap": "год = обсяг × норма ÷ потужність\nгод = {{qty}} × {{norm}} ÷ {{cap}}\nгод = {{result}}",
+    "materialNormFormula": "мат = обсяг × норма × ціна\nмат = {{qty}} × {{norm}} × {{price}}\nмат = {{result}}",
+    "normHours": "норма = години на {{unit}}\nгодини в цьому рядку = {{hours}}",
+    "normUse": "норма = витрата на {{unit}} (напр. кг на {{unit}})\nціна вказана за одиницю витрати (напр. за кг)",
+    "tarief": "група {{group}} = {{rate}} за годину\nпраця на {{unit}} = {{norm}} год × {{rate}} = {{labour}}",
+    "tariefUnused": "група {{group}} = {{rate}} за годину\nне враховується: у цьому рядку немає норми",
     "hoursFormula": "год = обсяг × норма\nгод = {{qty}} × {{norm}}\nгод = {{result}}",
     "quantityFormula": "обсяг = к-сть × пнорм / пкап\nобсяг = {{qty}} × {{norm}} / {{cap}}\nобсяг = {{result}}",
     "quantityDirect": "обсяг = Кількість\nобсяг = {{qty}}",
@@ -327,6 +333,8 @@
     "materialFormula": "мат = ціна × обсяг\nмат = {{price}} × {{qty}}\nмат = {{result}}",
     "resourceCostFormula": "{{label}} = ціна × обсяг\n{{label}} = {{result}}",
     "costPerUnitFormula": "витр/од = ціна + праця/од\nвитр/од = {{price}} + {{labor}}\nвитр/од = {{result}}",
+    "ownRate": "Власна погодинна ставка: {{rate}} за годину. Введіть A, B або C, щоб використати ставку групи.",
+    "ownRateGroup": "Власна погодинна ставка: {{rate}} за годину замість групи {{group}} ({{groupRate}}). Введіть A, B або C, щоб використати ставку групи.",
     "subtotalFormula": "підсум = обсяг × витр/од\nпідсум = {{qty}} × {{costPerUnit}}\nпідсум = {{result}}",
     "unitPriceFormula": "одцін = обсяг × цнрес\nодцін = {{qty}} × {{resourcePrice}}\nодцін = {{result}}",
     "unitPriceSumRules": "одцін = Σ одцін рядків\nодцін = {{result}}",

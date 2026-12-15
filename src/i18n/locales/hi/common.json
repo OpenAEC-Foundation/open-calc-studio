@@ -318,6 +318,12 @@
     "addImageBtn": "+ छवि"
   },
   "tooltip": {
+    "hoursFormulaCap": "घंटे = मात्रा × मानक ÷ क्षमता\nघंटे = {{qty}} × {{norm}} ÷ {{cap}}\nघंटे = {{result}}",
+    "materialNormFormula": "सामग्री = मात्रा × मानक × मूल्य\nसामग्री = {{qty}} × {{norm}} × {{price}}\nसामग्री = {{result}}",
+    "normHours": "मानक = प्रति {{unit}} घंटे\nइस पंक्ति पर घंटे = {{hours}}",
+    "normUse": "मानक = प्रति {{unit}} खपत (जैसे प्रति {{unit}} kg)\nमूल्य खपत की प्रति इकाई है (जैसे प्रति kg)",
+    "tarief": "समूह {{group}} = {{rate}} प्रति घंटा\nप्रति {{unit}} श्रम = {{norm}} घं. × {{rate}} = {{labour}}",
+    "tariefUnused": "समूह {{group}} = {{rate}} प्रति घंटा\nगिना नहीं जाता: इस पंक्ति में कोई मानक नहीं है",
     "hoursFormula": "घंटे = मात्रा × मानक\nघंटे = {{qty}} × {{norm}}\nघंटे = {{result}}",
     "quantityFormula": "मात्रा = संख्या × उ.दर / उ.क्षम\nमात्रा = {{qty}} × {{norm}} / {{cap}}\nमात्रा = {{result}}",
     "quantityDirect": "मात्रा = संख्या\nमात्रा = {{qty}}",
@@ -327,6 +333,8 @@
     "materialFormula": "सामग्री = मूल्य × मात्रा\nसामग्री = {{price}} × {{qty}}\nसामग्री = {{result}}",
     "resourceCostFormula": "{{label}} = मूल्य × मात्रा\n{{label}} = {{result}}",
     "costPerUnitFormula": "लागत/इकाई = मूल्य + श्रम/इकाई\nलागत/इकाई = {{price}} + {{labor}}\nलागत/इकाई = {{result}}",
+    "ownRate": "अपनी प्रति घंटा मज़दूरी: {{rate}} प्रति घंटा। समूह की दर के लिए A, B या C लिखें।",
+    "ownRateGroup": "अपनी प्रति घंटा मज़दूरी: {{rate}} प्रति घंटा, समूह {{group}} ({{groupRate}}) के बजाय। समूह की दर के लिए A, B या C लिखें।",
     "subtotalFormula": "उपकुल = मात्रा × लागत/इकाई\nउपकुल = {{qty}} × {{costPerUnit}}\nउपकुल = {{result}}",
     "unitPriceFormula": "इ.दर = मात्रा × सं.दर\nइ.दर = {{qty}} × {{resourcePrice}}\nइ.दर = {{result}}",
     "unitPriceSumRules": "इ.दर = Σ पंक्ति इ.दर\nइ.दर = {{result}}",

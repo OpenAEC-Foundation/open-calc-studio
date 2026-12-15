@@ -320,6 +320,12 @@
     "addImageBtn": "+ Obrázek"
   },
   "tooltip": {
+    "hoursFormulaCap": "hodiny = množství × norma ÷ kapacita\nhodiny = {{qty}} × {{norm}} ÷ {{cap}}\nhodiny = {{result}}",
+    "materialNormFormula": "materiál = množství × norma × cena\nmateriál = {{qty}} × {{norm}} × {{price}}\nmateriál = {{result}}",
+    "normHours": "norma = hodiny na {{unit}}\nhodiny na tomto řádku = {{hours}}",
+    "normUse": "norma = spotřeba na {{unit}} (např. kg na {{unit}})\ncena platí za jednotku spotřeby (např. za kg)",
+    "tarief": "skupina {{group}} = {{rate}} za hodinu\nmzdy na {{unit}} = {{norm}} h × {{rate}} = {{labour}}",
+    "tariefUnused": "skupina {{group}} = {{rate}} za hodinu\nnezapočítává se: tento řádek nemá normu",
     "hoursFormula": "hodiny = množství × norma\nhodiny = {{qty}} × {{norm}}\nhodiny = {{result}}",
     "quantityFormula": "množ = poč × norma / výkon\nmnož = {{qty}} × {{norm}} / {{cap}}\nmnož = {{result}}",
     "quantityDirect": "množ = Počet\nmnož = {{qty}}",
@@ -329,6 +335,8 @@
     "materialFormula": "materiál = cena × množství\nmateriál = {{price}} × {{qty}}\nmateriál = {{result}}",
     "resourceCostFormula": "{{label}} = cena × množství\n{{label}} = {{result}}",
     "costPerUnitFormula": "náklady/MJ = cena + mzdy/MJ\nnáklady/MJ = {{price}} + {{labor}}\nnáklady/MJ = {{result}}",
+    "ownRate": "Vlastní hodinová mzda: {{rate}} za hodinu. Zadejte A, B nebo C pro sazbu skupiny.",
+    "ownRateGroup": "Vlastní hodinová mzda: {{rate}} za hodinu místo skupiny {{group}} ({{groupRate}}). Zadejte A, B nebo C pro sazbu skupiny.",
     "subtotalFormula": "mezisoučet = množství × náklady/MJ\nmezisoučet = {{qty}} × {{costPerUnit}}\nmezisoučet = {{result}}",
     "unitPriceFormula": "jcena = množ × cenaz\njcena = {{qty}} × {{resourcePrice}}\njcena = {{result}}",
     "unitPriceSumRules": "jcena = Σ jcena kalk. řádků\njcena = {{result}}",

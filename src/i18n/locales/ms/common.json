@@ -318,6 +318,12 @@
     "addImageBtn": "+ Imej"
   },
   "tooltip": {
+    "hoursFormulaCap": "jam = kuantiti × norma ÷ kapasiti\njam = {{qty}} × {{norm}} ÷ {{cap}}\njam = {{result}}",
+    "materialNormFormula": "bahan = kuantiti × norma × harga\nbahan = {{qty}} × {{norm}} × {{price}}\nbahan = {{result}}",
+    "normHours": "norma = jam per {{unit}}\njam pada baris ini = {{hours}}",
+    "normUse": "norma = penggunaan per {{unit}} (cth. kg per {{unit}})\nharga adalah per unit penggunaan (cth. per kg)",
+    "tarief": "kumpulan {{group}} = {{rate}} sejam\nburuh per {{unit}} = {{norm}} jam × {{rate}} = {{labour}}",
+    "tariefUnused": "kumpulan {{group}} = {{rate}} sejam\ntidak dikira: baris ini tiada norma",
     "hoursFormula": "jam = kuantiti × norma\njam = {{qty}} × {{norm}}\njam = {{result}}",
     "quantityFormula": "kuan = bil × nprod / kprod\nkuan = {{qty}} × {{norm}} / {{cap}}\nkuan = {{result}}",
     "quantityDirect": "kuan = Bilangan\nkuan = {{qty}}",
@@ -327,6 +333,8 @@
     "materialFormula": "bahan = harga × kuantiti\nbahan = {{price}} × {{qty}}\nbahan = {{result}}",
     "resourceCostFormula": "{{label}} = harga × kuantiti\n{{label}} = {{result}}",
     "costPerUnitFormula": "kos/unit = harga + buruh/unit\nkos/unit = {{price}} + {{labor}}\nkos/unit = {{result}}",
+    "ownRate": "Upah sejam sendiri: {{rate}} sejam. Taip A, B atau C untuk guna kadar kumpulan.",
+    "ownRateGroup": "Upah sejam sendiri: {{rate}} sejam, menggantikan kumpulan {{group}} ({{groupRate}}). Taip A, B atau C untuk guna kadar kumpulan.",
     "subtotalFormula": "jumlah kecil = kuantiti × kos/unit\njumlah kecil = {{qty}} × {{costPerUnit}}\njumlah kecil = {{result}}",
     "unitPriceFormula": "hunit = kuan × hsum\nhunit = {{qty}} × {{resourcePrice}}\nhunit = {{result}}",
     "unitPriceSumRules": "hunit = Σ hunit baris\nhunit = {{result}}",

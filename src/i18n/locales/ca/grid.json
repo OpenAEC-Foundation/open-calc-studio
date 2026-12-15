@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "Càlcul",
+    "hours": "{{n}} h",
+    "rateUnused": "el sou per hora no compta: aquesta línia no té rendiment",
+    "empty": "Tria una línia per veure el càlcul"
+  },
+  "tariefChoice": {
+    "title": "Grup de tarifa {{group}}",
+    "now": "Aquesta línia fa servir el rendiment com a consum: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Amb un grup de tarifa, el rendiment passa a ser hores per {{unit}}. Què vols fer?",
+    "separate": "Afegeix una línia de mà d'obra a part",
+    "separateHint": "Aquesta línia es queda en {{before}}. A sota s'afegeix una línia de mà d'obra en hores amb el grup {{group}} ({{rate}} per hora). A {{count}} hi poses el nombre d'hores.",
+    "titleRate": "Sou per hora propi {{rate}}",
+    "questionRate": "Amb un sou per hora, el rendiment passa a ser hores per {{unit}}. Què vols?",
+    "separateHintRate": "Aquesta línia queda en {{before}}. A sota s'afegeix una línia de mà d'obra en hores amb un sou de {{rate}} per hora. A {{count}} hi indiques les hores.",
+    "hours": "El rendiment passa a ser hores en aquesta línia",
+    "hoursHint": "{{type}} passa a {{qty}} × {{price}} = {{priced}}, mà d'obra {{qty}} × {{norm}} h × {{rate}} = {{labour}}. En total {{after}}.",
+    "labourLine": "{{name}} (mà d'obra)"
+  },
   "columns": {
     "id": "ID",
     "type": "Tipus",
@@ -22,7 +42,7 @@
     "paragraph": "Apartat",
     "norm": "Rendim.",
     "hours": "Hores",
-    "tarief": "Tarifa",
+    "tarief": "Sou/hora",
     "labour": "Mà d'obra",
     "material": "Materials",
     "equipment": "Maquinària",
@@ -52,7 +72,7 @@
     "price": "preu",
     "norm": "rend",
     "hours": "h",
-    "tarief": "tarif",
+    "tarief": "sou/h",
     "labour": "m.o.",
     "material": "mat",
     "equipment": "maq",
@@ -78,7 +98,7 @@
     "wpPrice": "Preu per unitat / recurs",
     "wpNorm": "Rendiment",
     "wpHours": "Hores (calculades: quant × rend)",
-    "wpTarief": "Grup de tarifa (A/B/C)",
+    "wpTarief": "Sou per hora: grup A, B o C (tarifa a Hores i recàrrecs), o escriu el teu propi import per hora",
     "wpLabour": "Cost de mà d'obra\nSuma de les línies amb resourceType=arbeid",
     "wpMaterial": "Cost de materials\nSuma de les línies amb resourceType=materiaal",
     "wpEquipment": "Cost de maquinària\nSuma de les línies amb resourceType=materieel",
@@ -224,6 +244,7 @@
     "hoursBelowFixed": "Aquest capítol ja té {{fixed}} hores sense norma (per exemple unitat h amb sou propi). No s’escalen, així que escriviu com a mínim {{fixed}}."
   },
   "undo": {
+    "labourLine": "Afegeix una línia de mà d'obra",
     "moveRow": "Mou la línia",
     "moveToChapter": "Mou a un capítol",
     "vatRate": "Tipus d'IVA",

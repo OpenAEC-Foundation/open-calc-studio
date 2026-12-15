@@ -214,6 +214,8 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
               .filter((it) => {
                 const cur = (it as unknown as Record<string, unknown>)[fieldKey];
                 if (ownPostPrice(it)) return cur != null || it.materialPrice != null || it.laborPrice != null;
+                // Tar. wissen wist ook een eigen uurloon (#173).
+                if (col.type === 'tarief-select' && it.labourRate != null) return true;
                 return clearedValue === null ? cur != null : (cur ?? '') !== clearedValue;
               });
             if (targets.length === 0) break;
@@ -228,6 +230,7 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
                 if (it.materialPrice != null) updateItem(it.id, 'materialPrice', null);
                 if (it.laborPrice != null) updateItem(it.id, 'laborPrice', null);
               }
+              if (col.type === 'tarief-select' && it.labourRate != null) updateItem(it.id, 'labourRate', null);
               updateItem(it.id, fieldKey, clearedValue);
             }
           }

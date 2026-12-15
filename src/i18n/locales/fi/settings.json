@@ -40,6 +40,8 @@
     "assistant": "Chat-avustaja",
     "chatBubble": "Näytä chat-painike oikeassa alakulmassa",
     "chatBubbleHelp": "Pois päältä ollessaan avustaja on edelleen käytettävissä työtilassa ”Prompt & Estimate”.",
+    "estimate": "Laskelma",
+    "sumBar": "Näytä valitun rivin laskelma ruudukon alla",
     "blueprint": "Blueprint",
     "highContrastDark": "Suuri kontrasti, tumma",
     "highContrastLight": "Suuri kontrasti, vaalea"

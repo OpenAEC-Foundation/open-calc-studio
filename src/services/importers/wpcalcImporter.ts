@@ -19,6 +19,7 @@ import MDBReader from 'mdb-reader';
 import type { CostItem, CostSchedule, CompanyInfo, ResourceType, StagartRow } from '@/types/costModel';
 import { ensureBtwLaagItem, makeStaartItem } from '@/services/calculation/staartDefaults';
 import { safeCurrency } from '@/utils/formatting';
+import { effectiveTarieven } from '@/services/calculation/calculator';
 import { makeCostItem, normalizeUnit, genId, genIfcGuid } from './core';
 
 function num(val: any): number | null {
@@ -214,6 +215,8 @@ export function importWpCalcFile(buffer: ArrayBuffer): {
       if (tarief !== null) tarieven.set(groep, tarief);
     }
   }
+  // De tarieven waarmee de app straks rekent (lege tabel → standaardtarieven).
+  const effectiveRates = effectiveTarieven({ tarieven: Object.fromEntries(tarieven) });
 
   // ── Read data (cost items) ──
   const dataRows: WpCalcRow[] = [];
@@ -409,6 +412,14 @@ export function importWpCalcFile(buffer: ArrayBuffer): {
       // Tarief: resolve from row or tarieven table
       const tariefGroep = row.tariefgroep || 'A';
       const tariefPerUur = row.tarief || tarieven.get(tariefGroep) || 0;
+      const knownGroup = tariefGroep === 'A' || tariefGroep === 'B' || tariefGroep === 'C';
+      // Eigen uurloon (#173) alleen als het afwijkt van wat de app voor de
+      // groep rekent (of de groep niet bestaat, zoals D): anders zou elke regel
+      // een eigen loon hebben en volgt niets meer een gewijzigd groepstarief.
+      // Zonder dit veld zette de herberekening het loon terug op de groep.
+      const groupRate = knownGroup ? effectiveRates[tariefGroep] : undefined;
+      const labourRate = tariefPerUur > 0 && (groupRate === undefined || Math.abs(tariefPerUur - groupRate) > 1e-9)
+        ? tariefPerUur : null;
 
       // WpCalc formule:
       //   loon = norm * tarief_per_uur (norm is in uren)
@@ -440,7 +451,8 @@ export function importWpCalcFile(buffer: ArrayBuffer): {
         resourceType,
         normQuantity: normUren,
         normUnitPrice: materialPrice,
-        tariefGroep: (tariefGroep === 'A' || tariefGroep === 'B' || tariefGroep === 'C') ? tariefGroep : null,
+        tariefGroep: knownGroup ? tariefGroep : null,
+        labourRate,
       }));
     }
   }

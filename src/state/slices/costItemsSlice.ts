@@ -1,3 +1,5 @@
+import { hasHourlyRate } from '@/services/calculation/regelParts';
+import { HOUR_UNITS } from '@/services/calculation/labourHours';
 import type { StateCreator } from 'zustand';
 import { assignBranch } from '@/services/grid/branchAssignment';
 import { uiText } from '@/i18n/uiText';
@@ -476,12 +478,14 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
           }
           // Norm leegmaken op een regel met tariefgroep: het loon kwam uit
           // norm × tarief, dus dat vervalt ook — net als bij norm 0 (knownbug 7).
-          if (field === 'normQuantity' && value == null && item.rowType === 'regel' && item.tariefGroep && item.normQuantity != null) {
+          if (field === 'normQuantity' && value == null && item.rowType === 'regel' && hasHourlyRate(item) && item.normQuantity != null) {
             updated.laborPrice = null;
           }
-          // Tariefgroep weghalen op een regel met norm: ook dan kwam het loon uit
-          // norm × tarief en vervalt het; anders bleef het oude groepsloon staan.
-          if (field === 'tariefGroep' && !value && item.rowType === 'regel' && item.tariefGroep && item.normQuantity != null) {
+          // Tariefgroep of eigen uurloon weghalen op een regel met norm: ook dan
+          // kwam het loon uit norm × tarief en vervalt het, tenzij het andere
+          // uurloon nog staat; anders bleef het oude loon staan.
+          if ((field === 'tariefGroep' || field === 'labourRate') && (value == null || value === '') && item.rowType === 'regel'
+            && hasHourlyRate(item) && !hasHourlyRate(updated) && item.normQuantity != null) {
             updated.laborPrice = null;
           }
           // In UI-2 is de norm "uren per eenheid". Een regel zonder soort en
@@ -531,6 +535,20 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
               if (!updated.tariefGroep) updated.tariefGroep = 'A';
               updated.normQuantity = 1;
             }
+          }
+          // Uurloon kiezen op een arbeidsregel in uren zonder norm (#173): het
+          // uurloon wordt de prijs. Anders telde het niet mee (20 uur × de oude
+          // prijs) en leek groep A toch gekozen. De oude prijs vervalt, de norm
+          // wordt 1 (zichtbaar); Ctrl+Z zet het terug. Materieel in uren blijft
+          // buiten schot (#165), net als een regel in m² zonder norm.
+          if ((field === 'tariefGroep' || field === 'labourRate') && value != null && value !== ''
+            && item.rowType === 'regel' && (!updated.resourceType || updated.resourceType === 'arbeid')
+            && HOUR_UNITS.has(String(updated.unit ?? '').trim().toLowerCase()) && updated.normQuantity == null) {
+            updated.normQuantity = 1;
+            updated.normUnitPrice = null;
+            updated.materialPrice = null;
+            updated.laborPrice = null;
+            if (!updated.resourceType) updated.resourceType = 'arbeid';
           }
           return updated;
         }),
@@ -916,12 +934,15 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
       items: recalculateItems(
         state.items.map((item: CostItem) => {
           if (item.rowType.startsWith('staart_')) return item; // percentages, geen prijzen
-          if (item.normUnitPrice == null && item.materialPrice == null && item.laborPrice == null) return item;
+          if (item.normUnitPrice == null && item.materialPrice == null && item.laborPrice == null && item.labourRate == null) return item;
           return {
             ...item,
             normUnitPrice: schaal(item.normUnitPrice),
             materialPrice: schaal(item.materialPrice),
             laborPrice: schaal(item.laborPrice),
+            // Een eigen uurloon schaalt mee, op centen zoals de tarieven;
+            // anders draait de volgende herberekening het loon terug.
+            ...(item.labourRate != null ? { labourRate: Math.round(item.labourRate * factor * 100) / 100 } : {}),
           };
         }),
         tarieven,

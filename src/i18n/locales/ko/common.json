@@ -318,6 +318,12 @@
     "addImageBtn": "+ 이미지"
   },
   "tooltip": {
+    "hoursFormulaCap": "시간 = 수량 × 품셈 ÷ 생산능력\n시간 = {{qty}} × {{norm}} ÷ {{cap}}\n시간 = {{result}}",
+    "materialNormFormula": "재료비 = 수량 × 품셈 × 가격\n재료비 = {{qty}} × {{norm}} × {{price}}\n재료비 = {{result}}",
+    "normHours": "품셈 = {{unit}}당 시간\n이 행의 시간 = {{hours}}",
+    "normUse": "품셈 = {{unit}}당 사용량 (예: {{unit}}당 kg)\n가격은 사용량 단위당 적용 (예: kg당)",
+    "tarief": "등급 {{group}} = 시간당 {{rate}}\n{{unit}}당 노무비 = {{norm}} h × {{rate}} = {{labour}}",
+    "tariefUnused": "등급 {{group}} = 시간당 {{rate}}\n반영 안 됨: 이 행에는 품셈이 없습니다",
     "hoursFormula": "시간 = 수량 × 품셈\n시간 = {{qty}} × {{norm}}\n시간 = {{result}}",
     "quantityFormula": "수량 = 개수 × 품셈 / 능력\n수량 = {{qty}} × {{norm}} / {{cap}}\n수량 = {{result}}",
     "quantityDirect": "수량 = 개수\n수량 = {{qty}}",
@@ -327,6 +333,8 @@
     "materialFormula": "재료비 = 가격 × 수량\n재료비 = {{price}} × {{qty}}\n재료비 = {{result}}",
     "resourceCostFormula": "{{label}} = 가격 × 수량\n{{label}} = {{result}}",
     "costPerUnitFormula": "단위원가 = 가격 + 단위당 노무비\n단위원가 = {{price}} + {{labor}}\n단위원가 = {{result}}",
+    "ownRate": "자체 시급: 시간당 {{rate}}. 그룹 요율을 쓰려면 A, B 또는 C를 입력하세요.",
+    "ownRateGroup": "자체 시급: 시간당 {{rate}}, 그룹 {{group}}({{groupRate}}) 대신. 그룹 요율을 쓰려면 A, B 또는 C를 입력하세요.",
     "subtotalFormula": "소계 = 수량 × 단위원가\n소계 = {{qty}} × {{costPerUnit}}\n소계 = {{result}}",
     "unitPriceFormula": "단가 = 수량 × 자원가\n단가 = {{qty}} × {{resourcePrice}}\n단가 = {{result}}",
     "unitPriceSumRules": "단가 = Σ 계산 행 단가\n단가 = {{result}}",

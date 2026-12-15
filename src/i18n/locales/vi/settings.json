@@ -40,6 +40,8 @@
     "assistant": "Trợ lý trò chuyện",
     "chatBubble": "Hiện nút trò chuyện ở góc dưới bên phải",
     "chatBubbleHelp": "Khi tắt, trợ lý vẫn dùng được trong không gian làm việc “Prompt & Estimate”.",
+    "estimate": "Dự toán",
+    "sumBar": "Hiện phép tính của dòng đã chọn bên dưới lưới",
     "blueprint": "Blueprint",
     "highContrastDark": "Tương phản cao tối",
     "highContrastLight": "Tương phản cao sáng"

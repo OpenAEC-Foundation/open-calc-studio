@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { RESOURCE_TYPE_OPTIONS, resourceTypeLabel } from './resourceTypeLabel';
 import { COST_UNITS, columnFieldKey, getColumnsForView, hiddenByQuantityToggle, isCellEditable, isColumnHidden } from './gridConstants';
 import { formatUnit } from '@/i18n/formatUnit';
-import { formatNumberForEdit } from '@/utils/formatting';
+import { formatMoneyKeepZero, formatNumberForEdit } from '@/utils/formatting';
+import { effectiveTarieven } from '@/services/calculation/calculator';
 import { useAppStore } from '@/state/appStore';
 import { isContainerRowType } from '@/types/costModel';
 import type { CostItem } from '@/types/costModel';
@@ -19,6 +20,8 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
   const inputRef = useRef<HTMLInputElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const selectRef = useRef<HTMLSelectElement>(null);
+  // Uurloon: een keuze uit het menu is al vastgelegd; de blur daarna niet meer.
+  const pickedRef = useRef(false);
   const { t } = useTranslation('grid');
   const { editValue, selectOnFocus, stopEditing, startEditing, setActiveCell, activeRow, gridView, schedule, showHoeveelheid, showSoort, hiddenColumns } = useAppStore();
   // Mét branchesEnabled: kolomindices moeten gelijk lopen met het gerenderde grid.
@@ -38,7 +41,10 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
   const isTekstregelDesc = item.rowType === 'tekstregel' && col.key === 'description';
   const isTextareaDesc = isWitregelDesc || isTekstregelDesc;
 
-  const isSelect = col.type === 'unit-select' || col.type === 'vn-select' || col.type === 'tarief-select' || col.type === 'resource-select';
+  // Tar. is een invoerveld (#173): een groep (A/B/C, als suggestie) of een
+  // eigen uurloon als getal.
+  const isTarief = col.type === 'tarief-select';
+  const isSelect = col.type === 'unit-select' || col.type === 'vn-select' || col.type === 'resource-select';
 
   useEffect(() => {
     if (isSelect) {
@@ -82,6 +88,7 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
       const eigen = (item.materialPrice ?? 0) + (item.laborPrice ?? 0);
       if (eigen !== 0) return formatNumberForEdit(eigen);
     }
+    if (isTarief && item.labourRate != null) return formatNumberForEdit(item.labourRate);
     if (raw === null || raw === undefined) return '';
     if (col.type === 'currency' || col.type === 'number' || col.type === 'computed') {
       // NL-notatie (komma), zodat een ongewijzigde commit exact round-tript;
@@ -297,13 +304,46 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
     );
   }
 
+  // Uurloon (#173): een klein menu onder de cel met A, B, C en hun bedrag,
+  // plus "geen groep". Klikken kiest meteen; een bedrag typen blijft een
+  // eigen uurloon. Geen <datalist>: die zocht "82" op in "C · 82" en koos C.
+  const rates = isTarief ? effectiveTarieven(schedule) : null;
+  const currentGroup = item.labourRate == null ? (item.tariefGroep ?? '') : null;
+  const pickTarief = (group: string) => {
+    pickedRef.current = true;
+    if (group !== currentGroup) onCommit(item, colIndex, group);
+    focusGridAfterEdit();
+    stopEditing();
+  };
+  const menuTop = typeof style.top === 'number' && typeof style.height === 'number' ? style.top + style.height : undefined;
   return (
+    <>
+    {isTarief && rates && menuTop !== undefined && (
+      <div className="grid-tarief-menu" role="listbox" style={{ top: menuTop, left: style.left, minWidth: Math.max(Number(style.width) || 0, 150) }}>
+        {(['A', 'B', 'C', ''] as const).map((g) => (
+          <button
+            key={g || 'none'}
+            type="button"
+            role="option"
+            aria-selected={g === currentGroup}
+            className={`grid-tarief-option${g === currentGroup ? ' is-current' : ''}`}
+            // mousedown: vóór de blur van de invoer, zodat die niet eerst iets anders vastlegt.
+            onMouseDown={(e) => { e.preventDefault(); pickTarief(g); }}
+          >
+            {g
+              ? <><span>{g}</span><span className="grid-tarief-rate">{formatMoneyKeepZero(rates[g] ?? 0, schedule.currency)}</span></>
+              : <span className="grid-tarief-none">{t('common:wpcalc.noGroup')}</span>}
+          </button>
+        ))}
+      </div>
+    )}
     <input
       ref={inputRef}
       defaultValue={initialValue}
       style={editorStyle}
       className="grid-cell-editor"
       onBlur={(e) => {
+        if (pickedRef.current) return;
         commitIfChanged(e.target.value);
         stopEditing();
       }}
@@ -335,5 +375,6 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
         }
       }}
     />
+    </>
   );
 };

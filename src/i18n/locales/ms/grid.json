@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} jam/{{unit}}",
+  "sumBar": {
+    "label": "Pengiraan",
+    "hours": "{{n}} jam",
+    "rateUnused": "upah sejam tidak dikira: baris ini tiada norma",
+    "empty": "Pilih baris untuk melihat pengiraan"
+  },
+  "tariefChoice": {
+    "title": "Kumpulan kadar {{group}}",
+    "now": "Baris ini menggunakan norma sebagai penggunaan: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Dengan kumpulan kadar, norma menjadi jam per {{unit}}. Apakah yang anda mahu lakukan?",
+    "separate": "Tambah baris buruh berasingan",
+    "separateHint": "Baris ini kekal {{before}}. Di bawahnya ditambah baris buruh dalam jam dengan kumpulan {{group}} ({{rate}} sejam). Di {{count}} anda isi bilangan jam.",
+    "titleRate": "Upah sejam sendiri {{rate}}",
+    "questionRate": "Dengan upah sejam, norma menjadi jam bagi setiap {{unit}}. Apa yang anda mahu?",
+    "separateHintRate": "Baris ini kekal {{before}}. Di bawahnya ada baris buruh dalam jam dengan upah {{rate}} sejam. Isi bilangan jam di {{count}}.",
+    "hours": "Norma menjadi jam pada baris ini",
+    "hoursHint": "{{type}} menjadi {{qty}} × {{price}} = {{priced}}, buruh {{qty}} × {{norm}} jam × {{rate}} = {{labour}}. Jumlah {{after}}.",
+    "labourLine": "{{name}} (buruh)"
+  },
   "columns": {
     "id": "ID",
     "type": "Jenis",
@@ -22,7 +42,7 @@
     "paragraph": "Seksyen",
     "norm": "Norma",
     "hours": "Jam",
-    "tarief": "Kadar",
+    "tarief": "Upah/jam",
     "labour": "Buruh",
     "material": "Bahan",
     "equipment": "Peralatan",
@@ -52,7 +72,7 @@
     "price": "harga",
     "norm": "norma",
     "hours": "jam",
-    "tarief": "kadar",
+    "tarief": "upah",
     "labour": "buruh",
     "material": "bahan",
     "equipment": "alat",
@@ -78,7 +98,7 @@
     "wpPrice": "Harga bagi setiap unit / sumber",
     "wpNorm": "Norma pengeluaran",
     "wpHours": "Jam (dikira: bil × norma)",
-    "wpTarief": "Kumpulan kadar (A/B/C)",
+    "wpTarief": "Upah sejam: kumpulan A, B atau C (kadar dalam Jam dan tambahan), atau taip jumlah sejam anda sendiri",
     "wpLabour": "Kos buruh\nHasil tambah baris dengan resourceType=arbeid",
     "wpMaterial": "Kos bahan\nHasil tambah baris dengan resourceType=materiaal",
     "wpEquipment": "Kos peralatan\nHasil tambah baris dengan resourceType=materieel",
@@ -224,6 +244,7 @@
     "hoursBelowFixed": "Bab ini sudah mempunyai {{fixed}} jam tanpa norma (contohnya unit jam dengan upah sejam sendiri). Jam itu tidak diskalakan, jadi taip sekurang-kurangnya {{fixed}}."
   },
   "undo": {
+    "labourLine": "Tambah baris buruh",
     "moveRow": "Alih baris",
     "moveToChapter": "Alih ke bab",
     "vatRate": "Kadar SST",

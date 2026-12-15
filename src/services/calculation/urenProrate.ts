@@ -1,3 +1,4 @@
+import { hasHourlyRate } from './regelParts';
 import type { CostItem } from '@/types/costModel';
 import { canHaveNormHours, isDirectHourLine, normHours } from '@/services/calculation/labourHours';
 
@@ -52,7 +53,7 @@ function prorate(items: CostItem[], scope: (it: CostItem) => boolean, newTotal: 
   // Huidig totaal 0 → gelijk verdelen: uren = aantal × norm / cap ⇒ norm = (doel/n) × cap / aantal.
   // Alleen over regels die aantoonbaar arbeid zijn (groep of soort arbeid):
   // een losse materiaalregel zonder soort krijgt geen norm.
-  const usable = matching.filter((it) => (it.quantity ?? 0) > 0 && (!!it.tariefGroep || it.resourceType === 'arbeid'));
+  const usable = matching.filter((it) => (it.quantity ?? 0) > 0 && (hasHourlyRate(it) || it.resourceType === 'arbeid'));
   if (usable.length === 0) return items;
   const perRegel = target / usable.length;
   const usableIds = new Set(usable.map((it) => it.id));

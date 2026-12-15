@@ -318,6 +318,12 @@
     "addImageBtn": "+ Gambar"
   },
   "tooltip": {
+    "hoursFormulaCap": "jam = volume × norma ÷ kapasitas\njam = {{qty}} × {{norm}} ÷ {{cap}}\njam = {{result}}",
+    "materialNormFormula": "bahan = volume × norma × harga\nbahan = {{qty}} × {{norm}} × {{price}}\nbahan = {{result}}",
+    "normHours": "norma = jam per {{unit}}\njam pada baris ini = {{hours}}",
+    "normUse": "norma = konsumsi per {{unit}} (mis. kg per {{unit}})\nharga berlaku per satuan konsumsi (mis. per kg)",
+    "tarief": "golongan {{group}} = {{rate}} per jam\nupah per {{unit}} = {{norm}} jam × {{rate}} = {{labour}}",
+    "tariefUnused": "golongan {{group}} = {{rate}} per jam\ntidak dihitung: baris ini tidak memiliki norma",
     "hoursFormula": "jam = volume × norma\njam = {{qty}} × {{norm}}\njam = {{result}}",
     "quantityFormula": "vol = banyak × nprod / kprod\nvol = {{qty}} × {{norm}} / {{cap}}\nvol = {{result}}",
     "quantityDirect": "vol = Banyak\nvol = {{qty}}",
@@ -327,6 +333,8 @@
     "materialFormula": "bahan = harga × volume\nbahan = {{price}} × {{qty}}\nbahan = {{result}}",
     "resourceCostFormula": "{{label}} = harga × volume\n{{label}} = {{result}}",
     "costPerUnitFormula": "biaya/satuan = harga + upah/satuan\nbiaya/satuan = {{price}} + {{labor}}\nbiaya/satuan = {{result}}",
+    "ownRate": "Upah per jam sendiri: {{rate}} per jam. Ketik A, B, atau C untuk memakai tarif grup.",
+    "ownRateGroup": "Upah per jam sendiri: {{rate}} per jam, menggantikan grup {{group}} ({{groupRate}}). Ketik A, B, atau C untuk memakai tarif grup.",
     "subtotalFormula": "subtotal = volume × biaya/satuan\nsubtotal = {{qty}} × {{costPerUnit}}\nsubtotal = {{result}}",
     "unitPriceFormula": "hsat = vol × hsd\nhsat = {{qty}} × {{resourcePrice}}\nhsat = {{result}}",
     "unitPriceSumRules": "hsat = Σ hsat baris\nhsat = {{result}}",

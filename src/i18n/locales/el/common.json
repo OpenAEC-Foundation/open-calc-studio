@@ -318,6 +318,12 @@
     "addImageBtn": "+ Εικόνα"
   },
   "tooltip": {
+    "hoursFormulaCap": "ώρες = ποσότητα × πρότυπο ÷ δυναμικότητα\nώρες = {{qty}} × {{norm}} ÷ {{cap}}\nώρες = {{result}}",
+    "materialNormFormula": "υλικά = ποσότητα × πρότυπο × τιμή\nυλικά = {{qty}} × {{norm}} × {{price}}\nυλικά = {{result}}",
+    "normHours": "πρότυπο = ώρες ανά {{unit}}\nώρες σε αυτή τη γραμμή = {{hours}}",
+    "normUse": "πρότυπο = κατανάλωση ανά {{unit}} (π.χ. kg ανά {{unit}})\nη τιμή ισχύει ανά μονάδα κατανάλωσης (π.χ. ανά kg)",
+    "tarief": "ομάδα {{group}} = {{rate}} ανά ώρα\nεργατικά ανά {{unit}} = {{norm}} ώρ. × {{rate}} = {{labour}}",
+    "tariefUnused": "ομάδα {{group}} = {{rate}} ανά ώρα\nδεν προσμετράται: αυτή η γραμμή δεν έχει πρότυπο",
     "hoursFormula": "ώρες = ποσότητα × πρότυπο\nώρες = {{qty}} × {{norm}}\nώρες = {{result}}",
     "quantityFormula": "ποσ = πλήθος × απόδ / δυν\nποσ = {{qty}} × {{norm}} / {{cap}}\nποσ = {{result}}",
     "quantityDirect": "ποσ = Πλήθος\nποσ = {{qty}}",
@@ -327,6 +333,8 @@
     "materialFormula": "υλικά = τιμή × ποσότητα\nυλικά = {{price}} × {{qty}}\nυλικά = {{result}}",
     "resourceCostFormula": "{{label}} = τιμή × ποσότητα\n{{label}} = {{result}}",
     "costPerUnitFormula": "κόστος/μον = τιμή + εργατικά/μον\nκόστος/μον = {{price}} + {{labor}}\nκόστος/μον = {{result}}",
+    "ownRate": "Δική σας ωριαία αμοιβή: {{rate}} ανά ώρα. Πληκτρολογήστε A, B ή C για τη χρέωση της ομάδας.",
+    "ownRateGroup": "Δική σας ωριαία αμοιβή: {{rate}} ανά ώρα, αντί για την ομάδα {{group}} ({{groupRate}}). Πληκτρολογήστε A, B ή C για τη χρέωση της ομάδας.",
     "subtotalFormula": "μερικό σύνολο = ποσότητα × κόστος/μον\nμερικό σύνολο = {{qty}} × {{costPerUnit}}\nμερικό σύνολο = {{result}}",
     "unitPriceFormula": "τ.μον = ποσ × τ.πόρ\nτ.μον = {{qty}} × {{resourcePrice}}\nτ.μον = {{result}}",
     "unitPriceSumRules": "τ.μον = Σ τ.μον γραμμών\nτ.μον = {{result}}",

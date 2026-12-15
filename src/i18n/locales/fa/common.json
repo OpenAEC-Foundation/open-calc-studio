@@ -318,6 +318,12 @@
     "addImageBtn": "+ تصویر"
   },
   "tooltip": {
+    "hoursFormulaCap": "ساعت = مقدار × نرم ÷ ظرفیت تولید\nساعت = {{qty}} × {{norm}} ÷ {{cap}}\nساعت = {{result}}",
+    "materialNormFormula": "مصالح = مقدار × نرم × قیمت\nمصالح = {{qty}} × {{norm}} × {{price}}\nمصالح = {{result}}",
+    "normHours": "نرم = ساعت در هر {{unit}}\nساعت در این سطر = {{hours}}",
+    "normUse": "نرم = مصرف در هر {{unit}} (مثلاً kg در هر {{unit}})\nقیمت برای هر واحد مصرف است (مثلاً هر kg)",
+    "tarief": "گروه {{group}} = {{rate}} در ساعت\nدستمزد در هر {{unit}} = {{norm}} ساعت × {{rate}} = {{labour}}",
+    "tariefUnused": "گروه {{group}} = {{rate}} در ساعت\nحساب نمی‌شود: این سطر نرم ندارد",
     "hoursFormula": "ساعت = مقدار × نرم\nساعت = {{qty}} × {{norm}}\nساعت = {{result}}",
     "quantityFormula": "مقدار = تعداد × نرخ تولید / ظرفیت تولید\nمقدار = {{qty}} × {{norm}} / {{cap}}\nمقدار = {{result}}",
     "quantityDirect": "مقدار = تعداد\nمقدار = {{qty}}",
@@ -327,6 +333,8 @@
     "materialFormula": "مصالح = قیمت × مقدار\nمصالح = {{price}} × {{qty}}\nمصالح = {{result}}",
     "resourceCostFormula": "{{label}} = قیمت × مقدار\n{{label}} = {{result}}",
     "costPerUnitFormula": "هزینه/واحد = قیمت + دستمزد/واحد\nهزینه/واحد = {{price}} + {{labor}}\nهزینه/واحد = {{result}}",
+    "ownRate": "دستمزد ساعتی خودتان: {{rate}} در ساعت. برای نرخ گروه A، B یا C را تایپ کنید.",
+    "ownRateGroup": "دستمزد ساعتی خودتان: {{rate}} در ساعت، به جای گروه {{group}} ({{groupRate}}). برای نرخ گروه A، B یا C را تایپ کنید.",
     "subtotalFormula": "جمع جزء = مقدار × هزینه/واحد\nجمع جزء = {{qty}} × {{costPerUnit}}\nجمع جزء = {{result}}",
     "unitPriceFormula": "بهای واحد = مقدار × بهای منبع\nبهای واحد = {{qty}} × {{resourcePrice}}\nبهای واحد = {{result}}",
     "unitPriceSumRules": "بهای واحد = Σ بهای واحد سطرها\nبهای واحد = {{result}}",

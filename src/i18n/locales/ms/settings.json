@@ -40,6 +40,8 @@
     "assistant": "Pembantu sembang",
     "chatBubble": "Tunjukkan butang sembang di bahagian kanan bawah",
     "chatBubbleHelp": "Jika dimatikan, pembantu masih tersedia di ruang kerja “Prompt & Estimate”.",
+    "estimate": "Anggaran",
+    "sumBar": "Tunjukkan pengiraan baris dipilih di bawah grid",
     "blueprint": "Blueprint",
     "highContrastDark": "Kontras tinggi gelap",
     "highContrastLight": "Kontras tinggi cerah"

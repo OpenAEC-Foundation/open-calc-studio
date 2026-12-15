@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} u/{{unit}}",
+  "sumBar": {
+    "label": "Som",
+    "hours": "{{n}} u",
+    "rateUnused": "uurloon telt niet mee: deze regel heeft geen norm",
+    "empty": "Kies een regel om de som te zien"
+  },
+  "tariefChoice": {
+    "title": "Tariefgroep {{group}}",
+    "now": "Deze regel rekent met de norm als verbruik: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Met een tariefgroep wordt de norm uren per {{unit}}. Wat wil je?",
+    "separate": "Aparte arbeidsregel toevoegen",
+    "separateHint": "Deze regel blijft {{before}}. Eronder komt een arbeidsregel in uren met groep {{group}} ({{rate}} per uur). Bij {{count}} vul je het aantal uren in.",
+    "titleRate": "Eigen uurloon {{rate}}",
+    "questionRate": "Met een uurloon wordt de norm uren per {{unit}}. Wat wil je?",
+    "separateHintRate": "Deze regel blijft {{before}}. Eronder komt een arbeidsregel in uren met een uurloon van {{rate}}. Bij {{count}} vul je het aantal uren in.",
+    "hours": "De norm wordt uren op deze regel",
+    "hoursHint": "{{type}} wordt {{qty}} × {{price}} = {{priced}}, loon {{qty}} × {{norm}} u × {{rate}} = {{labour}}. Samen {{after}}.",
+    "labourLine": "{{name}} (arbeid)"
+  },
   "columns": {
     "id": "ID",
     "type": "Type",
@@ -22,7 +42,7 @@
     "paragraph": "Paragraaf",
     "norm": "Norm",
     "hours": "Uren",
-    "tarief": "Tar.",
+    "tarief": "Uurloon",
     "labour": "Loon",
     "material": "Materiaal",
     "equipment": "Materieel",
@@ -52,7 +72,7 @@
     "price": "prijs",
     "norm": "norm",
     "hours": "uren",
-    "tarief": "tar",
+    "tarief": "uurl",
     "labour": "loon",
     "material": "mat",
     "equipment": "matrl",
@@ -78,7 +98,7 @@
     "wpPrice": "Prijs per eenheid / middel",
     "wpNorm": "Productienorm",
     "wpHours": "Arbeidsuren\nregel: aant × norm, of het aantal bij arbeid in uur zonder norm\npost: som van de regels",
-    "wpTarief": "Tariefgroep (A/B/C)",
+    "wpTarief": "Uurloon: groep A, B of C (tarief in Uren en opslagen), of typ een eigen bedrag per uur",
     "wpLabour": "Loonkosten\nregel: aantal × loon per eenheid; bij soort arbeid ook de prijs\nbij een onderaannemer leeg\npost en +: som van de regels eronder",
     "wpMaterial": "Materiaalkosten\nregel met soort materiaal of zonder soort: het bedrag min het loon\npost en +: som van de regels eronder",
     "wpEquipment": "Materieelkosten\nregel met soort materieel: het bedrag min het loon\npost en +: som van de regels eronder",
@@ -224,6 +244,7 @@
     "hoursBelowFixed": "Dit hoofdstuk heeft al {{fixed}} uur zonder norm (bijvoorbeeld eenheid uur met een eigen uurloon). Die schalen niet mee, dus typ minstens {{fixed}}."
   },
   "undo": {
+    "labourLine": "Arbeidsregel toevoegen",
     "moveRow": "Verplaats rij",
     "moveToChapter": "Verplaats naar hoofdstuk",
     "vatRate": "Btw-tarief",

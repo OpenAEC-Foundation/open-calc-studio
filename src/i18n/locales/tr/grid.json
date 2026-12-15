@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} sa/{{unit}}",
+  "sumBar": {
+    "label": "Hesap",
+    "hours": "{{n}} sa",
+    "rateUnused": "saat ücreti sayılmaz: bu satırın normu yok",
+    "empty": "Hesabı görmek için bir satır seçin"
+  },
+  "tariefChoice": {
+    "title": "Ücret grubu {{group}}",
+    "now": "Bu satır normu tüketim olarak kullanıyor: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Ücret grubuyla norm, {{unit}} başına saat olur. Ne yapmak istiyorsunuz?",
+    "separate": "Ayrı bir işçilik satırı ekle",
+    "separateHint": "Bu satır {{before}} olarak kalır. Altına {{group}} grubuyla ({{rate}} / saat) saat cinsinden bir işçilik satırı eklenir. {{count}} alanına saat sayısını girersiniz.",
+    "titleRate": "Kendi saat ücretiniz {{rate}}",
+    "questionRate": "Saat ücretiyle norm {{unit}} başına saat olur. Ne yapmak istersiniz?",
+    "separateHintRate": "Bu satır {{before}} olarak kalır. Altına {{rate}} saat ücretli, saat cinsinden bir işçilik satırı eklenir. Saat sayısını {{count}} alanına girersiniz.",
+    "hours": "Norm bu satırda saat olur",
+    "hoursHint": "{{type}}: {{qty}} × {{price}} = {{priced}}, işçilik {{qty}} × {{norm}} sa × {{rate}} = {{labour}}. Toplam {{after}}.",
+    "labourLine": "{{name}} (işçilik)"
+  },
   "columns": {
     "id": "ID",
     "type": "Tür",
@@ -22,7 +42,7 @@
     "paragraph": "Paragraf",
     "norm": "Norm",
     "hours": "Saat",
-    "tarief": "Ücret",
+    "tarief": "Saat ücreti",
     "labour": "İşçilik",
     "material": "Malzeme",
     "equipment": "Makine",
@@ -52,7 +72,7 @@
     "price": "fiyat",
     "norm": "norm",
     "hours": "saat",
-    "tarief": "ücr",
+    "tarief": "ücret",
     "labour": "işç",
     "material": "malz",
     "equipment": "mak",
@@ -78,7 +98,7 @@
     "wpPrice": "Birim / kaynak başına fiyat",
     "wpNorm": "Üretim normu",
     "wpHours": "Saat (hesaplanır: adet × norm)",
-    "wpTarief": "Ücret grubu (A/B/C)",
+    "wpTarief": "Saat ücreti: A, B veya C grubu (ücret Saatler ve ekler altında) ya da saat başına kendi tutarınızı yazın",
     "wpLabour": "İşçilik giderleri\nresourceType=arbeid olan satırların toplamı",
     "wpMaterial": "Malzeme giderleri\nresourceType=materiaal olan satırların toplamı",
     "wpEquipment": "Makine giderleri\nresourceType=materieel olan satırların toplamı",
@@ -224,6 +244,7 @@
     "hoursBelowFixed": "Bu bölümde zaten normsuz {{fixed}} saat var (örneğin kendi saat ücretiyle saat birimi). Bunlar ölçeklenmez, bu yüzden en az {{fixed}} yazın."
   },
   "undo": {
+    "labourLine": "İşçilik satırı ekle",
     "moveRow": "Satırı taşı",
     "moveToChapter": "Bölüme taşı",
     "vatRate": "KDV oranı",

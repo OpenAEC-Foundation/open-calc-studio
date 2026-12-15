@@ -1,0 +1,172 @@
+{
+  "src/data/samples/voorbeeld.ifcCalc": {
+    "lines": 21,
+    "grand": 28109,
+    "hash": "67250c76a693f4f21b97d6613c267ee4aae0fec049a8086a1628e087f5769361"
+  },
+  "src/data/samples/sample-en.ifcCalc": {
+    "lines": 31,
+    "grand": 40562.349727,
+    "hash": "033d88c73d14d78d489a3603cb1ce80a382f4026bc5c736647b3ad3b4771ad3a"
+  },
+  "src/data/samples/sample-pt.ifcCalc": {
+    "lines": 31,
+    "grand": 40562.349727,
+    "hash": "033d88c73d14d78d489a3603cb1ce80a382f4026bc5c736647b3ad3b4771ad3a"
+  },
+  "test/fixtures/import-formats/01-ifccalc-klein.ifcCalc": {
+    "lines": 15,
+    "grand": 29413.5,
+    "hash": "1c8817ee444b863a64aa577f6fe63fbd6aec450cc9185f7538390e979345c9b1"
+  },
+  "test/fixtures/import-formats/02-ifccalc-staart.ifcCalc": {
+    "lines": 22,
+    "grand": 68613.5,
+    "hash": "ea24bc8dc834e7503b7ece2ee9590f75d83893abd8cf2e894bd7de029be0e65d"
+  },
+  "test/fixtures/import-formats/03-ifccalc-kengetallen.ifcCalc": {
+    "lines": 31,
+    "grand": 79623.5,
+    "hash": "9ec0de41f826166fdefa609cea7772586d952931b5c5ed2465343df8d18a2df8"
+  },
+  "verification/bc3/BCCA2023_V02.bc3": {
+    "lines": 63204,
+    "grand": 9837557.94,
+    "hash": "35c93de1d43658e8858663f0a0d32553a545c4b91f9a15ee587e2d4d36bdd812"
+  },
+  "verification/bc3/corsam_presupuesto.bc3": {
+    "lines": 118,
+    "grand": 887295.45,
+    "hash": "cf47c0e81ff163f1f8d82c2c64a1230922856ddaba3f132fc645ad01970673ac"
+  },
+  "verification/bc3/fjht_018-12.bc3": {
+    "lines": 207,
+    "grand": 434687.42,
+    "hash": "17d098027f22cff7064c19bf729696bb11aea056a68d7974ebde774dce410cf6"
+  },
+  "verification/bc3/fjht_018-12_con_resumen.bc3": {
+    "lines": 207,
+    "grand": 434687.42,
+    "hash": "17d098027f22cff7064c19bf729696bb11aea056a68d7974ebde774dce410cf6"
+  },
+  "verification/bc3/fjht_prueba.bc3": {
+    "lines": 6,
+    "grand": 42.5,
+    "hash": "761d0d3172b9e6e8e96d76c1d372d9dcaa9cd86103258b2cf5ce5f26974e8b8d"
+  },
+  "verification/bc3/fjht_vua1.bc3": {
+    "lines": 1809,
+    "grand": 181876.88,
+    "hash": "7dd61a36886180c84b65e94cca265baf863e9b02241b7296914909c4245512b9"
+  },
+  "verification/bc3/pycost_guadix.bc3": {
+    "lines": 2773,
+    "grand": 1474155953.07,
+    "hash": "576c1af0b9153934951511494d3d56e403facc32aed70ed1e666ed72937351f4"
+  },
+  "verification/bc3/pycost_measurement_outside_chapter.bc3": {
+    "lines": 80,
+    "grand": 261179.49,
+    "hash": "a188d3544258e42bcc246526580b9ec5b5beebe95cd9e1b7c5e7d2fb570c64ec"
+  },
+  "verification/bc3/pycost_planta.bc3": {
+    "lines": 351,
+    "grand": 119237095,
+    "hash": "ab77754b8a6e16a64e72d22b1a8332f48dae6b7f59cdda25cc7e9a321112ce04"
+  },
+  "verification/bc3/pycost_pp.bc3": {
+    "lines": 1,
+    "grand": 0,
+    "hash": "ced883367cc8c6e2d4e471bc17db860f1612ff922bfad83225493495dc2f9dcc"
+  },
+  "verification/bc3/pycost_ref_write_01.bc3": {
+    "lines": 114,
+    "grand": 1356965.04,
+    "hash": "7b70a5e9508fd5c6330b56cb190fc682d79b20d0e207f7094cdae5884af666da"
+  },
+  "verification/bc3/pycost_sch_base.bc3": {
+    "lines": 895,
+    "grand": 1403378626.4,
+    "hash": "5b0e9b8169eda4ce38a6f3b1b34aefa7cf55a0a035c13b83cf6e0fc1bb6b3bb5"
+  },
+  "verification/bc3/pycost_sispre_PUEBLA-EE.bc3": {
+    "lines": 430,
+    "grand": 23766552.78,
+    "hash": "c99b72e80293e31c6e62ae3225bdf3b5c51d106caf13289c71e67dc8e32b88ec"
+  },
+  "verification/bc3/pycost_sispre_murcia5.bc3": {
+    "lines": 2155,
+    "grand": 845180005.12,
+    "hash": "223ca59be0e73927d241cc3429273c967f8e295273670fd66ad6eef9107fe78c"
+  },
+  "verification/bc3/pycost_sispre_puebla-oc.bc3": {
+    "lines": 1453,
+    "grand": 32520828.68,
+    "hash": "17f2ba7f50b6a03a50527e13915109dfa6ccec478c0e3aa43c2b3a960a767487"
+  },
+  "verification/bc3/pycost_test_file_05.bc3": {
+    "lines": 988,
+    "grand": 697444.6,
+    "hash": "f47a19c8dac0c09315bd3f4ca47bd312708d9e6f371cba4dcdf1593d4cd9ca44"
+  },
+  "verification/bc3/pycost_test_file_06.bc3": {
+    "lines": 10,
+    "grand": 2.2,
+    "hash": "b889eef449427481837e0394578dbc8c02a35628b9a43baf22e28914be9ac6e7"
+  },
+  "verification/bc3/pycost_test_file_11.bc3": {
+    "lines": 31,
+    "grand": 974.42,
+    "hash": "581188f89a65913be6be379433307e114db20f3f3966e227fc33fe9f721c0d99"
+  },
+  "verification/bc3/pycost_test_parametric_02.bc3": {
+    "lines": 1,
+    "grand": 0,
+    "hash": "0b4d5a899d94d9f3e7ee300520b734c31649fee7a9f935903ddd9da70a2ef274"
+  },
+  "verification/bc3/synthetisch-voorbeeld.bc3": {
+    "lines": 5,
+    "grand": 119.5,
+    "hash": "d5f658ebfb100142858ed95eb01cc0f6073ca3db9b3c01059e8bd1f381311313"
+  },
+  "verification/bc3/tocbim_FirstStreet_corridor_PRES.bc3": {
+    "lines": 15,
+    "grand": 162087.66,
+    "hash": "76ec4eadaec047b8628d8abc27dc2e82757f793c591780d675c0bf68be30648e"
+  },
+  "verification/bc3/tocbim_MVC-Brises.bc3": {
+    "lines": 575,
+    "grand": 0,
+    "hash": "9854c3ebaf3fc97a83de27d60c7709b3f90dbf032ead021cd12cdc55908aa361"
+  },
+  "cuf": {
+    "lines": 2,
+    "grand": 1550,
+    "hash": "a509999b6e98c2d9a226efdbdb243f1949e02cf1d03db6bc111263f8cc674717"
+  },
+  "rsx": {
+    "lines": 2,
+    "grand": 0,
+    "hash": "89e798e40561ceffd54de15597985bf09326d350743af18db513f764fc55201a"
+  },
+  "tradxml": {
+    "lines": 3,
+    "grand": 3000,
+    "hash": "ef6b045023a9e1f45e2f8d55a49c93c8c517b9f443393942c6ba02d3bff1c68d"
+  },
+  "test/fixtures/import-formats/08-rsx-raw.rsx": {
+    "lines": 9,
+    "grand": 68613.5,
+    "hash": "22324b88539373d6376089bca0eee1fcd758e4090d93f1db96d6f1958bd54798"
+  },
+  "test/fixtures/import-formats/09-rsx-raw-klein.rsx": {
+    "lines": 6,
+    "grand": 29413.5,
+    "hash": "6afee5b782587e7f4474dfd7f38da24fb0c85eec3ce40e6cfa5ce8911554f6c5"
+  },
+  "edge": {
+    "lines": 15,
+    "grand": 8430.5,
+    "hash": "fe8bda31bc81366500d07f7e3072f305a3a61f4a30802396914a2d19a6cf8cd3"
+  }
+}

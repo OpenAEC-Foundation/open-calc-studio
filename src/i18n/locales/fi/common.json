@@ -318,6 +318,12 @@
     "addImageBtn": "+ Kuva"
   },
   "tooltip": {
+    "hoursFormulaCap": "tunnit = määrä × normi ÷ kapasiteetti\ntunnit = {{qty}} × {{norm}} ÷ {{cap}}\ntunnit = {{result}}",
+    "materialNormFormula": "materiaali = määrä × normi × hinta\nmateriaali = {{qty}} × {{norm}} × {{price}}\nmateriaali = {{result}}",
+    "normHours": "normi = tunnit per {{unit}}\ntunnit tällä rivillä = {{hours}}",
+    "normUse": "normi = kulutus per {{unit}} (esim. kg per {{unit}})\nhinta on kulutusyksikköä kohden (esim. per kg)",
+    "tarief": "ryhmä {{group}} = {{rate}} tunnilta\ntyö per {{unit}} = {{norm}} h × {{rate}} = {{labour}}",
+    "tariefUnused": "ryhmä {{group}} = {{rate}} tunnilta\nei lasketa mukaan: tällä rivillä ei ole normia",
     "hoursFormula": "tunnit = määrä × normi\ntunnit = {{qty}} × {{norm}}\ntunnit = {{result}}",
     "quantityFormula": "määrä = lkm × tnorm / tkap\nmäärä = {{qty}} × {{norm}} / {{cap}}\nmäärä = {{result}}",
     "quantityDirect": "määrä = Lukumäärä\nmäärä = {{qty}}",
@@ -327,6 +333,8 @@
     "materialFormula": "materiaali = hinta × määrä\nmateriaali = {{price}} × {{qty}}\nmateriaali = {{result}}",
     "resourceCostFormula": "{{label}} = hinta × määrä\n{{label}} = {{result}}",
     "costPerUnitFormula": "kust./yks. = hinta + työ/yks.\nkust./yks. = {{price}} + {{labor}}\nkust./yks. = {{result}}",
+    "ownRate": "Oma tuntipalkka: {{rate}} tunnilta. Kirjoita A, B tai C käyttääksesi ryhmän taksaa.",
+    "ownRateGroup": "Oma tuntipalkka: {{rate}} tunnilta ryhmän {{group}} ({{groupRate}}) sijaan. Kirjoita A, B tai C käyttääksesi ryhmän taksaa.",
     "subtotalFormula": "välisumma = määrä × kust./yks.\nvälisumma = {{qty}} × {{costPerUnit}}\nvälisumma = {{result}}",
     "unitPriceFormula": "yks.h = määrä × pan.h\nyks.h = {{qty}} × {{resourcePrice}}\nyks.h = {{result}}",
     "unitPriceSumRules": "yks.h = Σ rivien yks.h\nyks.h = {{result}}",

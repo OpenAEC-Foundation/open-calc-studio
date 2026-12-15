@@ -1,3 +1,4 @@
+import { regelParts } from '@/services/calculation/regelParts';
 import type { CostItem, GridColumn } from '@/types/costModel';
 import { isFooterRow } from './gridRows';
 import { regelHours } from '@/services/calculation/labourHours';
@@ -17,11 +18,7 @@ import { regelHours } from '@/services/calculation/labourHours';
  * norm ÷ capaciteit × prijs. Aantal × Kosten e/d is dan altijd het bedrag (#165).
  */
 export function regelKostenEd(item: CostItem): number {
-  const nup = item.normUnitPrice ?? 0;
-  const lab = item.laborPrice ?? 0;
-  const norm = item.normQuantity ?? 0;
-  if (lab > 0 || norm === 0) return nup + lab;
-  return (norm / (item.normFactor || 1)) * nup;
+  return regelParts(item).costPerUnit;
 }
 
 export function getGridCellNumber(

@@ -40,6 +40,8 @@
     "assistant": "Assistant de chat",
     "chatBubble": "Afficher le bouton de chat en bas à droite",
     "chatBubbleHelp": "Désactivé, l'assistant reste disponible dans l'espace de travail « Prompt & Estimate ».",
+    "estimate": "Estimation",
+    "sumBar": "Afficher le calcul de la ligne choisie sous la grille",
     "blueprint": "Blueprint",
     "highContrastDark": "Contraste élevé sombre",
     "highContrastLight": "Contraste élevé clair"

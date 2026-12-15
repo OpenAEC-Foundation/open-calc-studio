@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "計算",
+    "hours": "{{n}} h",
+    "rateUnused": "時給は計算に入りません：この行には歩掛りがありません",
+    "empty": "行を選ぶと計算が表示されます"
+  },
+  "tariefChoice": {
+    "title": "賃金等級 {{group}}",
+    "now": "この行は歩掛を使用量として計算しています：{{qty}} × {{norm}} × {{price}} = {{before}}。",
+    "question": "賃金等級を設定すると、歩掛は {{unit}} あたりの工数になります。どうしますか？",
+    "separate": "別の労務行を追加",
+    "separateHint": "この行は {{before}} のままです。その下にグループ {{group}}（1時間あたり {{rate}}）の時間単位の労務行が追加されます。{{count}} に時間数を入力します。",
+    "titleRate": "独自の時給 {{rate}}",
+    "questionRate": "時給を使うと、歩掛りは {{unit}} あたりの時間になります。どうしますか？",
+    "separateHintRate": "この行は {{before}} のままです。その下に時給 {{rate}} の時間単位の労務行が入ります。時間数は {{count}} に入力します。",
+    "hours": "歩掛をこの行の工数にする",
+    "hoursHint": "{{type}}は {{qty}} × {{price}} = {{priced}}、労務費は {{qty}} × {{norm}} h × {{rate}} = {{labour}}。合計 {{after}}。",
+    "labourLine": "{{name}}（労務）"
+  },
   "columns": {
     "id": "ID",
     "type": "種類",
@@ -22,7 +42,7 @@
     "paragraph": "節",
     "norm": "歩掛",
     "hours": "工数",
-    "tarief": "等級",
+    "tarief": "時給",
     "labour": "労務費",
     "material": "材料費",
     "equipment": "機械経費",
@@ -52,7 +72,7 @@
     "price": "価格",
     "norm": "歩掛",
     "hours": "工数",
-    "tarief": "等級",
+    "tarief": "時給",
     "labour": "労務",
     "material": "材料",
     "equipment": "機械",
@@ -78,7 +98,7 @@
     "wpPrice": "単位あたり／資源あたりの価格",
     "wpNorm": "歩掛",
     "wpHours": "工数（自動計算：個数 × 歩掛）",
-    "wpTarief": "賃金等級（A/B/C）",
+    "wpTarief": "時給：グループ A、B、C（単価は「時間と加算」で設定）、または1時間あたりの金額を直接入力",
     "wpLabour": "労務費\nresourceType=arbeid の行の合計",
     "wpMaterial": "材料費\nresourceType=materiaal の行の合計",
     "wpEquipment": "機械経費\nresourceType=materieel の行の合計",
@@ -224,6 +244,7 @@
     "hoursBelowFixed": "この章には標準なしの時間がすでに {{fixed}} 時間あります（例：独自の時給を持つ単位「時間」）。これらは比例配分されないため、{{fixed}} 以上を入力してください。"
   },
   "undo": {
+    "labourLine": "労務行を追加",
     "moveRow": "行の移動",
     "moveToChapter": "章へ移動",
     "vatRate": "消費税率",

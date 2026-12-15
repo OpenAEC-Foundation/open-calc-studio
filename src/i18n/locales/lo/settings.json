@@ -40,6 +40,8 @@
     "assistant": "ຜູ້ຊ່ວຍສົນທະນາ",
     "chatBubble": "ສະແດງປຸ່ມສົນທະນາຢູ່ມຸມຂວາລຸ່ມ",
     "chatBubbleHelp": "ເມື່ອປິດ, ຜູ້ຊ່ວຍຍັງໃຊ້ໄດ້ຢູ່ໃນພື້ນທີ່ເຮັດວຽກ “Prompt & Estimate”.",
+    "estimate": "ການປະເມີນ",
+    "sumBar": "ສະແດງການຄິດໄລ່ຂອງແຖວທີ່ເລືອກລຸ່ມຕາຕະລາງ",
     "blueprint": "Blueprint",
     "highContrastDark": "ສີຕັດກັນສູງ ແບບມືດ",
     "highContrastLight": "ສີຕັດກັນສູງ ແບບສະຫວ່າງ"

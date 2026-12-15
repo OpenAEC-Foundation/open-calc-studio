@@ -322,6 +322,12 @@
     "addImageBtn": "+ صورة"
   },
   "tooltip": {
+    "hoursFormulaCap": "الساعات = الكمية × المعيار ÷ طاقة الإنتاج\nالساعات = {{qty}} × {{norm}} ÷ {{cap}}\nالساعات = {{result}}",
+    "materialNormFormula": "المواد = الكمية × المعيار × السعر\nالمواد = {{qty}} × {{norm}} × {{price}}\nالمواد = {{result}}",
+    "normHours": "المعيار = ساعات لكل {{unit}}\nالساعات في هذا السطر = {{hours}}",
+    "normUse": "المعيار = الاستهلاك لكل {{unit}} (مثلاً kg لكل {{unit}})\nالسعر لكل وحدة استهلاك (مثلاً لكل kg)",
+    "tarief": "الفئة {{group}} = {{rate}} للساعة\nالعمالة لكل {{unit}} = {{norm}} س × {{rate}} = {{labour}}",
+    "tariefUnused": "الفئة {{group}} = {{rate}} للساعة\nلا تُحتسب: لا يوجد معيار في هذا السطر",
     "hoursFormula": "الساعات = الكمية × المعدل\nالساعات = {{qty}} × {{norm}}\nالساعات = {{result}}",
     "quantityFormula": "الكمية = العدد × معدل الإنتاج / طاقة الإنتاج\nالكمية = {{qty}} × {{norm}} / {{cap}}\nالكمية = {{result}}",
     "quantityDirect": "الكمية = العدد\nالكمية = {{qty}}",
@@ -331,6 +337,8 @@
     "materialFormula": "المواد = السعر × الكمية\nالمواد = {{price}} × {{qty}}\nالمواد = {{result}}",
     "resourceCostFormula": "{{label}} = السعر × الكمية\n{{label}} = {{result}}",
     "costPerUnitFormula": "التكلفة/الوحدة = السعر + العمالة/الوحدة\nالتكلفة/الوحدة = {{price}} + {{labor}}\nالتكلفة/الوحدة = {{result}}",
+    "ownRate": "أجر بالساعة خاص: {{rate}} للساعة. اكتب A أو B أو C لاستخدام سعر المجموعة.",
+    "ownRateGroup": "أجر بالساعة خاص: {{rate}} للساعة بدلاً من المجموعة {{group}} ({{groupRate}}). اكتب A أو B أو C لاستخدام سعر المجموعة.",
     "subtotalFormula": "المجموع الجزئي = الكمية × التكلفة/الوحدة\nالمجموع الجزئي = {{qty}} × {{costPerUnit}}\nالمجموع الجزئي = {{result}}",
     "unitPriceFormula": "سعر الوحدة = الكمية × سعر المورد\nسعر الوحدة = {{qty}} × {{resourcePrice}}\nسعر الوحدة = {{result}}",
     "unitPriceSumRules": "سعر الوحدة = Σ أسعار وحدات الأسطر\nسعر الوحدة = {{result}}",

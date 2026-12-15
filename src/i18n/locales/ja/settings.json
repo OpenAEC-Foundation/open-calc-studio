@@ -40,6 +40,8 @@
     "assistant": "チャットアシスタント",
     "chatBubble": "右下にチャットボタンを表示",
     "chatBubbleHelp": "オフにしても、アシスタントはワークスペース「Prompt & Estimate」から利用できます。",
+    "estimate": "見積",
+    "sumBar": "選択した行の計算をグリッドの下に表示",
     "blueprint": "Blueprint",
     "highContrastDark": "ハイコントラスト（ダーク）",
     "highContrastLight": "ハイコントラスト（ライト）"

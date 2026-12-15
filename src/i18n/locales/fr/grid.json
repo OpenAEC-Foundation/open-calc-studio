@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "Calcul",
+    "hours": "{{n}} h",
+    "rateUnused": "taux horaire non utilisé : cette ligne n'a pas de norme",
+    "empty": "Choisissez une ligne pour voir son calcul"
+  },
+  "tariefChoice": {
+    "title": "Groupe tarifaire {{group}}",
+    "now": "Cette ligne utilise la norme comme consommation : {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Avec un groupe tarifaire, la norme devient des heures par {{unit}}. Que voulez-vous faire ?",
+    "separate": "Ajouter une ligne de main-d'œuvre distincte",
+    "separateHint": "Cette ligne reste à {{before}}. Une ligne de main-d'œuvre en heures avec le groupe {{group}} ({{rate}} par heure) est ajoutée en dessous. Sous {{count}}, saisissez le nombre d'heures.",
+    "titleRate": "Taux horaire propre {{rate}}",
+    "questionRate": "Avec un taux horaire, la norme devient des heures par {{unit}}. Que voulez-vous ?",
+    "separateHintRate": "Cette ligne reste {{before}}. En dessous vient une ligne de main-d'œuvre en heures avec un taux horaire de {{rate}}. Saisissez le nombre d'heures dans {{count}}.",
+    "hours": "La norme devient des heures sur cette ligne",
+    "hoursHint": "{{type}} devient {{qty}} × {{price}} = {{priced}}, main-d'œuvre {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Total {{after}}.",
+    "labourLine": "{{name}} (main-d'œuvre)"
+  },
   "columns": {
     "id": "ID",
     "type": "Type",
@@ -22,7 +42,7 @@
     "paragraph": "Paragraphe",
     "norm": "Norme",
     "hours": "Heures",
-    "tarief": "Taux",
+    "tarief": "Taux horaire",
     "labour": "Main-d'œuvre",
     "material": "Matériaux",
     "equipment": "Matériel",
@@ -78,7 +98,7 @@
     "wpPrice": "Prix par unité / ressource",
     "wpNorm": "Rendement",
     "wpHours": "Heures (calculées : nb × norme)",
-    "wpTarief": "Groupe tarifaire (A/B/C)",
+    "wpTarief": "Taux horaire : groupe A, B ou C (taux dans Heures et majorations), ou saisissez votre propre montant par heure",
     "wpLabour": "Coûts de main-d'œuvre\nSomme des lignes avec resourceType=arbeid",
     "wpMaterial": "Coûts de matériaux\nSomme des lignes avec resourceType=materiaal",
     "wpEquipment": "Coûts de matériel\nSomme des lignes avec resourceType=materieel",
@@ -224,6 +244,7 @@
     "hoursBelowFixed": "Ce chapitre a déjà {{fixed}} heures sans norme (par exemple unité h avec son propre taux horaire). Elles ne sont pas mises à l’échelle : saisissez au moins {{fixed}}."
   },
   "undo": {
+    "labourLine": "Ajouter une ligne de main-d'œuvre",
     "moveRow": "Déplacer la ligne",
     "moveToChapter": "Déplacer vers le lot",
     "vatRate": "Taux de TVA",
