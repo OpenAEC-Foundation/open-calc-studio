@@ -12,12 +12,12 @@ import type { CostItem } from '@/types/costModel';
 export type TariefChoice = 'separate' | 'hours' | 'cancel';
 
 export function needsTariefChoice(
-  item: Pick<CostItem, 'rowType' | 'tariefGroep' | 'normQuantity' | 'resourceType' | 'laborPrice'>,
+  item: Pick<CostItem, 'rowType' | 'tariefGroep' | 'labourRate' | 'normQuantity' | 'resourceType' | 'laborPrice'>,
   group: string | null,
 ): boolean {
   if (item.rowType !== 'regel') return false;
   if (group !== 'A' && group !== 'B' && group !== 'C') return false;
-  if (item.tariefGroep) return false;
+  if (item.tariefGroep || item.labourRate != null) return false;
   if (item.normQuantity == null || item.normQuantity === 0) return false;
   if (item.resourceType === 'arbeid') return false;
   // Al loon op de regel: dan rekent hij al op de tweede manier.

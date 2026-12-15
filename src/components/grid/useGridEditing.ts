@@ -137,8 +137,10 @@ export function useGridEditing() {
       }
 
       // Tariefgroep op een verbruiksregel: de norm zou ongemerkt uren worden.
-      if (col.type === 'tarief-select' && needsTariefChoice(item, value || null)) {
-        void chooseTarief(item, value);
+      // (Kleine letter mag: "a" is groep A.)
+      const tariefTyped = col.type === 'tarief-select' ? parseTariefInput(value) : undefined;
+      if (tariefTyped?.kind === 'group' && tariefTyped.group && needsTariefChoice(item, tariefTyped.group)) {
+        void chooseTarief(item, tariefTyped.group);
         return;
       }
 

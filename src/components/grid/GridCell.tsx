@@ -1,4 +1,3 @@
-import { effectiveTarieven } from '@/services/calculation/calculator';
 import { isDirectModel, regelParts } from '@/services/calculation/regelParts';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -312,6 +311,12 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
         if (isNormHourLine(item)) return t('common:tooltip.normHours', { unit: formatUnit(item.unit, t), hours: formatNumber(regelHours(item)) });
         return t('common:tooltip.normUse', { unit: formatUnit(item.unit, t) });
       case 'tarief': {
+        // Eigen uurloon (#173): zeg dat het afwijkt, en van welke groep.
+        if (isRegel && item.labourRate != null) {
+          if (!item.tariefGroep) return t('common:tooltip.ownRate', { rate: fmtC(item.labourRate) });
+          const groupRate = effectiveTarieven({ tarieven: eigenTarieven })[item.tariefGroep] ?? 0;
+          return t('common:tooltip.ownRateGroup', { rate: fmtC(item.labourRate), group: item.tariefGroep, groupRate: fmtC(groupRate) });
+        }
         if (!isRegel || !item.tariefGroep) return column.tooltip ?? '';
         const rate = effectiveTarieven({ tarieven: eigenTarieven })[item.tariefGroep] ?? 0;
         // Zonder norm rekent de groep niet mee: dan is het alleen een label (#168).
@@ -352,13 +357,6 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
         const val = resourceTotals[column.key] || 0;
         const label = t(`resourceNames.${column.key}`);
         return t('common:tooltip.resourceCostFormula', { label, result: fmtC(val) });
-      }
-      case 'tarief': {
-        // Eigen uurloon (#173): zeg dat het afwijkt, en van welke groep.
-        if (!isRegel || item.labourRate == null) return column.tooltip ?? '';
-        if (!item.tariefGroep) return t('common:tooltip.ownRate', { rate: fmtC(item.labourRate) });
-        const groupRate = effectiveTarieven(useAppStore.getState().schedule)[item.tariefGroep] ?? 0;
-        return t('common:tooltip.ownRateGroup', { rate: fmtC(item.labourRate), group: item.tariefGroep, groupRate: fmtC(groupRate) });
       }
       case 'kostenEd': {
         if (isRegel) {
