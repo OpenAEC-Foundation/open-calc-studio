@@ -42,7 +42,6 @@
     "chatBubbleHelp": "Se disattivato, l'assistente resta disponibile nell'area di lavoro «Prompt & Estimate».",
     "estimate": "Preventivo",
     "sumBar": "Mostra il calcolo della riga scelta sotto la griglia",
-    "sumBarHelp": "Solo nella vista UI-2. Così puoi verificare ogni riga.",
     "blueprint": "Blueprint",
     "highContrastDark": "Contrasto elevato scuro",
     "highContrastLight": "Contrasto elevato chiaro"

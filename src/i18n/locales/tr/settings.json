@@ -42,7 +42,6 @@
     "chatBubbleHelp": "Kapalıyken asistan “Prompt & Estimate” çalışma alanında kullanılabilir kalır.",
     "estimate": "Keşif",
     "sumBar": "Seçilen satırın hesabını tablonun altında göster",
-    "sumBarHelp": "Yalnızca UI-2 görünümünde. Böylece her satırı kontrol edebilirsiniz.",
     "blueprint": "Blueprint",
     "highContrastDark": "Yüksek kontrast koyu",
     "highContrastLight": "Yüksek kontrast açık"

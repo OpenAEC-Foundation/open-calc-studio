@@ -42,7 +42,6 @@
     "chatBubbleHelp": "बंद होने पर सहायक “Prompt & Estimate” कार्यक्षेत्र में उपलब्ध रहता है।",
     "estimate": "अनुमान",
     "sumBar": "चुनी गई पंक्ति की गणना ग्रिड के नीचे दिखाएँ",
-    "sumBarHelp": "केवल UI-2 दृश्य में। इससे आप हर पंक्ति जाँच सकते हैं।",
     "blueprint": "Blueprint",
     "highContrastDark": "उच्च कंट्रास्ट गहरा",
     "highContrastLight": "उच्च कंट्रास्ट हल्का"

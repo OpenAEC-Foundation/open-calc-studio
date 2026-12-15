@@ -42,7 +42,6 @@
     "chatBubbleHelp": "Po wyłączeniu asystent pozostaje dostępny w obszarze roboczym „Prompt & Estimate”.",
     "estimate": "Kosztorys",
     "sumBar": "Pokaż obliczenie wybranej pozycji pod siatką",
-    "sumBarHelp": "Tylko w widoku UI-2. Tak sprawdzisz każdą pozycję.",
     "blueprint": "Blueprint",
     "highContrastDark": "Wysoki kontrast, ciemny",
     "highContrastLight": "Wysoki kontrast, jasny"

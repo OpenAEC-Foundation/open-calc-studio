@@ -42,7 +42,6 @@
     "chatBubbleHelp": "Si està desactivat, l'assistent continua disponible a l'espai de treball «Prompt & Estimate».",
     "estimate": "Pressupost",
     "sumBar": "Mostra el càlcul de la línia triada sota la graella",
-    "sumBarHelp": "Només a la vista UI-2. Així pots comprovar cada línia.",
     "blueprint": "Blueprint",
     "highContrastDark": "Contrast alt fosc",
     "highContrastLight": "Contrast alt clar"

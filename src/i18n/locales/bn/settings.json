@@ -42,7 +42,6 @@
     "chatBubbleHelp": "বন্ধ থাকলে সহকারী “Prompt & Estimate” ওয়ার্কস্পেসে পাওয়া যাবে।",
     "estimate": "প্রাক্কলন",
     "sumBar": "নির্বাচিত সারির হিসাব গ্রিডের নিচে দেখান",
-    "sumBarHelp": "শুধু UI-2 দৃশ্যে। এভাবে প্রতিটি সারি যাচাই করা যায়।",
     "blueprint": "Blueprint",
     "highContrastDark": "উচ্চ কনট্রাস্ট গাঢ়",
     "highContrastLight": "উচ্চ কনট্রাস্ট হালকা"

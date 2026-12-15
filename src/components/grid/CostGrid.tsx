@@ -568,7 +568,7 @@ export const CostGrid: React.FC = () => {
   }, [getSelectedRowIndices, visibleItems, moveItems, pushHistory, items]);
 
   const isWpcalcView = gridView === 'wpcalc';
-  const showSumBar = useAppStore((s) => s.settings.showSumBar !== false);
+  const showSumBar = useAppStore((s) => s.settings.showSumBar === true);
   // The grid is its own bottom-nav tab now; "Uren & Staart" is a separate
   // content view (UrenStaartView), so the grid always renders here.
   const showGrid = true;
@@ -685,7 +685,7 @@ export const CostGrid: React.FC = () => {
           />
         )}
       </div>
-      {isWpcalcView && showSumBar && <GridSumBar item={visibleItems[activeRow]} />}
+      {showSumBar && <GridSumBar item={visibleItems[activeRow]} />}
       <ExcelCellPicker
         open={!!excelPickerItem}
         initialLink={excelPickerItem?.excelLink}

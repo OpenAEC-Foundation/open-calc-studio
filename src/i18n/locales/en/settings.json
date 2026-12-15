@@ -44,8 +44,7 @@
     "chatBubble": "Show the chat button at the bottom right",
     "chatBubbleHelp": "When switched off, the assistant stays available in the workspace Prompt & Estimate.",
     "estimate": "Estimate",
-    "sumBar": "Show the sum of the selected line below the grid",
-    "sumBarHelp": "Only in the UI-2 view. Lets you check every line."
+    "sumBar": "Show the sum of the selected line below the grid"
   },
   "grid": {
     "general": "Grid",

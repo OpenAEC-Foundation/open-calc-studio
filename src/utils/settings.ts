@@ -32,8 +32,8 @@ export interface AppSettings {
   lastWorkspaceLayoutId?: string | null;
   /** Expand the closing calculation below the estimate grid (#151). */
   gridTotalsExpanded?: boolean;
-  /** UI-2: the sum of the selected line below the grid (#173). Unset = shown. */
-  showSumBar?: boolean;
+  /** The sum of the selected line below the grid (#173), in every view. Off by default. */
+  showSumBar: boolean;
   /**
    * The welcome of a first start, which offers the tour, has been answered
    * (#156). See loadSettings for installations from before the welcome.
@@ -55,6 +55,7 @@ export const defaultSettings: AppSettings = {
   autoSave: false,
   autoSaveInterval: 300000,
   showChatBubble: false,
+  showSumBar: false,
   recentFiles: [],
 };
 

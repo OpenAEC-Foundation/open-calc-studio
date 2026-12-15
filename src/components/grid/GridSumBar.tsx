@@ -5,10 +5,10 @@ import { effectiveTarieven } from '@/services/calculation/calculator';
 import { regelSum } from '@/services/grid/regelSum';
 
 /**
- * UI-2 (#173 stap 1): de som van de gekozen regel onder het grid, zodat je
+ * De som van de gekozen regel onder het grid (#173 stap 1), in elke weergave, zodat je
  * elke regel kunt narekenen zonder met de muis over cellen te gaan. Altijd
  * even hoog, ook zonder som, zodat het grid niet verspringt. Uit te zetten
- * onder Voorkeuren > Weergave.
+ * onder Voorkeuren > Weergave (standaard uit).
  */
 export function GridSumBar({ item }: { item: CostItem | undefined }) {
   const { t } = useTranslation();

@@ -70,6 +70,9 @@
   border-bottom: 1px solid var(--theme-dialog-section-border);
 }
 
+/* Een tweede kopje in een tab staat los van wat erboven staat, niet er tegenaan. */
+.settings-section > h3:not(:first-child) { margin-top: 18px; }
+
 .settings-row {
   display: flex;
   align-items: center;

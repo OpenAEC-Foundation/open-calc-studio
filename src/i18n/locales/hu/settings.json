@@ -42,7 +42,6 @@
     "chatBubbleHelp": "Kikapcsolva az asszisztens továbbra is elérhető a „Prompt & Estimate” munkaterületen.",
     "estimate": "Költségvetés",
     "sumBar": "A kiválasztott sor számításának mutatása a rács alatt",
-    "sumBarHelp": "Csak az UI-2 nézetben. Így minden sort ellenőrizhet.",
     "blueprint": "Blueprint",
     "highContrastDark": "Nagy kontraszt, sötét",
     "highContrastLight": "Nagy kontraszt, világos"

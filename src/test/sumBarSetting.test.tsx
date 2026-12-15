@@ -1,5 +1,5 @@
 /**
- * #173 stap 1: de som onder het grid staat standaard aan en is uit te zetten
+ * #173 stap 1: de som onder het grid staat standaard uit en is aan te zetten
  * onder Voorkeuren > Weergave. Zonder gekozen regel staat er een korte hint.
  */
 import { act } from 'react';
@@ -26,15 +26,15 @@ afterEach(async () => { await act(async () => root.unmount()); node.remove(); })
 
 const button = (label: string) => [...document.querySelectorAll<HTMLButtonElement>('[role=dialog] button')].find(b => b.textContent?.trim() === label)!;
 
-it('staat standaard aan en gaat uit onder Weergave', async () => {
-  expect(defaultSettings.showSumBar).toBeUndefined();
+it('staat standaard uit en gaat aan onder Weergave', async () => {
+  expect(defaultSettings.showSumBar).toBe(false);
   await act(async () => root.render(<SettingsDialog open theme="light" onClose={vi.fn()} onThemeChange={vi.fn()} />));
   await act(async () => button(i18next.t('tabs.appearance', { ns: 'settings' })).click());
   const box = document.querySelector<HTMLInputElement>('[role=dialog] input[name="showSumBar"]')!;
-  expect(box.checked).toBe(true);
+  expect(box.checked).toBe(false);
   await act(async () => box.click());
   await act(async () => button(i18next.t('save', { ns: 'common' })).click());
-  expect(useAppStore.getState().settings.showSumBar).toBe(false);
+  expect(useAppStore.getState().settings.showSumBar).toBe(true);
 });
 
 it('toont een hint zonder regel en de som met een regel', async () => {

@@ -42,7 +42,6 @@
     "chatBubbleHelp": "Når den er slået fra, er assistenten stadig tilgængelig i arbejdsområdet “Prompt & Estimate”.",
     "estimate": "Overslag",
     "sumBar": "Vis beregningen af den valgte linje under gitteret",
-    "sumBarHelp": "Kun i visningen UI-2. Så kan du kontrollere hver linje.",
     "blueprint": "Blueprint",
     "highContrastDark": "Høj kontrast, mørkt",
     "highContrastLight": "Høj kontrast, lyst"

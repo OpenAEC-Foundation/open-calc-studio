@@ -42,7 +42,6 @@
     "chatBubbleHelp": "Када је искључено, асистент остаје доступан у радном простору „Prompt & Estimate“.",
     "estimate": "Предмер",
     "sumBar": "Прикажи обрачун изабраног реда испод мреже",
-    "sumBarHelp": "Само у приказу UI-2. Тако можете проверити сваки ред.",
     "blueprint": "Blueprint",
     "highContrastDark": "Висок контраст тамна",
     "highContrastLight": "Висок контраст светла"
