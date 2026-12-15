@@ -7381,6 +7381,20 @@
                   }
                 ]
               },
+              "showSumBar": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "enum": [
+                      true
+                    ]
+                  }
+                ]
+              },
               "welcomeSeen": {
                 "anyOf": [
                   {
@@ -7405,7 +7419,8 @@
               "autoSave",
               "autoSaveInterval",
               "showChatBubble",
-              "recentFiles"
+              "recentFiles",
+              "showSumBar"
             ],
             "additionalProperties": false
           }
@@ -7693,6 +7708,20 @@
                 ]
               },
               "gridTotalsExpanded": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "enum": [
+                      true
+                    ]
+                  }
+                ]
+              },
+              "showSumBar": {
                 "anyOf": [
                   {
                     "enum": [

@@ -306,7 +306,7 @@ Een hoofdstukrij toont in UI-2 alleen nummer, codes en omschrijving; zijn totale
 | **Prijs** | Prijs per eenheid; op een post de eigen prijs | rekenregel, post |
 | **Norm** | Uren of verbruik per eenheid | rekenregel |
 | **Uren** | Arbeidsuren, zie hieronder | regel **+** |
-| **Tar.** | Tariefgroep A, B of C, of **geen groep** (dan geen groepsloon); tarieven in [Uren en opslagen](#uren-en-opslagen) | rekenregel |
+| **Uurloon** | Groep A, B of C (de cel toont ook het bedrag, bijv. C · 82), een eigen bedrag per uur, of leeg; groepstarieven in [Uren en opslagen](#uren-en-opslagen) | rekenregel |
 | **Loon** t/m **Onderaann.** | Het bedrag, verdeeld naar soort | — |
 | **Kosten e/d** | Bedrag ÷ aantal, voor regel en post | — |
 | **Subtotaal** | Regel: het bedrag. Begrotingspost: bedrag ÷ aantal. Bewakingspost: som van de regels. **+**: som van Loon t/m Onderaann. | — |
@@ -403,7 +403,7 @@ In de weergave **Uren & opslagen** stel je de uurtarieven in, controleer je het 
 
 ### Urenoverzicht
 
-De bovenste tabel telt de uren van alle rekenregels op, per tariefgroep (A, B en C). De tariefgroep van een regel kies je in de kolom **Tar.** van het grid (weergave **UI-2**).
+De bovenste tabel telt de uren van alle rekenregels op, per tariefgroep (A, B en C). De tariefgroep van een regel kies je in de kolom **Uurloon** van het grid (weergave **UI-2**).
 
 - **Uren** zijn de arbeidsuren van de regels in die groep. Welke regels uren hebben, lees je bij [Kolommen in UI-2 en uren](#kolommen-in-ui-2-en-uren).
 - **Tarief** is het uurtarief van de groep. Typ je een nieuw tarief, dan wordt het loon van elke regel met een norm in die groep opnieuw berekend.
