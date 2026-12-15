@@ -1,10 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { formatDecimals, formatNumberForEdit, getNumberLocale, parseLocaleNumber } from '@/utils/formatting';
+import { formatNumberForEdit, getNumberLocale, parseLocaleNumber } from '@/utils/formatting';
 import { parseLocalIsoDate } from '@/utils/localDate';
-import type { ChapterProgress, ExecutionStatement } from '@/services/execution/executionStatement';
-import { canRelayBaseline, contractDeviations, nextVariationNumber, orderAmount, type ContractLevel } from '@/services/execution/variations';
-import type { ExecutionData, VariationOrder } from '@/types/costModel';
+import type { ChapterProgress, ExecutionRow, ExecutionStatement } from '@/services/execution/executionStatement';
+import { contractDeviations, nextVariationNumber, orderAmount, type ContractLevel } from '@/services/execution/variations';
+import type { ContractBaseline, ExecutionData, VariationOrder } from '@/types/costModel';
 import { isSaveKey } from './entryKeys';
 import { Field } from './Field';
 
@@ -15,9 +15,22 @@ import { Field } from './Field';
  * agreed counts: it adds to the sum after changes, and until then the work of
  * its chapter stays out of the value of the work.
  *
- * Below the table: whether the contract is laid down, and the posts that
- * differ from it without an order.
+ * Below the table: whether the contract estimate is kept yet (that happens
+ * with the first lock), and the posts that differ from it without an order.
  */
+
+/** The chapters with contract work in them: a post below them was in the contract estimate. */
+function contractChapters(rows: readonly ExecutionRow[], baseline: ContractBaseline | undefined): Set<string> {
+  const found = new Set<string>();
+  if (!baseline) return found;
+  const above: ExecutionRow[] = [];
+  for (const row of rows) {
+    while (above.length > 0 && above[above.length - 1].depth >= row.depth) above.pop();
+    if (row.kind === 'chapter') above.push(row);
+    else if (baseline.posts[row.id]) for (const chapter of above) found.add(chapter.id);
+  }
+  return found;
+}
 
 /** A date in a cell: stored when you leave it or press Enter. */
 const DateCell: React.FC<{ value: string | undefined; label: string; onCommit: (value: string) => void }> = ({ value, label, onCommit }) => {
@@ -31,7 +44,6 @@ const DateCell: React.FC<{ value: string | undefined; label: string; onCommit: (
   );
 };
 
-const shareText = (share: number | null) => `${formatDecimals((share ?? 0) * 100, 0, 1) || '0'}%`;
 /** Shown in a list of deviations, so a long list stays short. */
 const DEVIATIONS_SHOWN = 12;
 
@@ -44,9 +56,7 @@ export const VariationsTable: React.FC<{
   chapters: readonly ChapterProgress[];
   money: (value: number) => string;
   onVariations: (orders: VariationOrder[]) => void;
-  /** Lays the contract down as it stands now. */
-  onLayBaseline: () => void;
-}> = ({ execution, statement, level, chapters, money, onVariations, onLayBaseline }) => {
+}> = ({ execution, statement, level, chapters, money, onVariations }) => {
   const { t } = useTranslation();
   const { t: tr } = useTranslation('report');
   const orders = execution.variations ?? [];
@@ -65,7 +75,15 @@ export const VariationsTable: React.FC<{
 
   const change = (id: string, patch: Partial<VariationOrder>) => onVariations(orders.map(order => (order.id === id ? { ...order, ...patch } : order)));
   /** A chapter, or none: then the order is a bare amount. */
-  const link = (id: string, chapterId: string) => onVariations(orders.map(order => {
+  const inContract = useMemo(() => contractChapters(statement.rows, baseline), [statement.rows, baseline]);
+  const link = (id: string, chapterId: string) => {
+    // A chapter of the contract as an order comes on top of the contract sum: ask first.
+    const chapter = chapters.find(candidate => candidate.id === chapterId);
+    if (chapter && inContract.has(chapterId)
+      && !window.confirm(t('execution.variationContractConfirm', { chapter: [chapter.code, chapter.description].filter(Boolean).join(' ') }))) return;
+    linkTo(id, chapterId);
+  };
+  const linkTo = (id: string, chapterId: string) => onVariations(orders.map(order => {
     if (order.id !== id) return order;
     const { chapterId: _chapter, amount: _amount, ...rest } = order;
     return chapterId ? { ...rest, chapterId } : rest;
@@ -82,8 +100,15 @@ export const VariationsTable: React.FC<{
 
   const dateFormat = new Intl.DateTimeFormat(getNumberLocale(), { day: 'numeric', month: 'short', year: 'numeric' });
   const baselineDay = parseLocalIsoDate(baseline?.date);
-  const relayable = canRelayBaseline(execution);
   const used = new Set(orders.map(order => order.chapterId).filter(Boolean));
+  const option = (candidate: ChapterProgress, order: VariationOrder) => (
+    <option key={candidate.id} value={candidate.id} disabled={candidate.id !== order.chapterId && used.has(candidate.id)}>
+      {[candidate.code, candidate.description].filter(Boolean).join(' ')}
+    </option>
+  );
+  // Once the contract estimate is kept, the chapters that came after it come first: that is where extra work is.
+  const fresh = chapters.filter(candidate => !inContract.has(candidate.id));
+  const contract = chapters.filter(candidate => inContract.has(candidate.id));
 
   return (
     <div className="exec-table-wrap">
@@ -92,10 +117,9 @@ export const VariationsTable: React.FC<{
           <tr>
             <th scope="col">{t('execution.variationNumber')}</th>
             <th scope="col">{tr('columns.description')}</th>
-            <th scope="col">{t('execution.milestoneChapter')}</th>
+            <th scope="col">{t('execution.variationChapter')}</th>
             <th scope="col" className="oa-number">{tr('columns.amount')}</th>
             <th scope="col">{t('execution.variationApprovedOn')}</th>
-            <th scope="col" className="oa-number">{t('execution.filterDone')}</th>
             <td />
           </tr>
         </thead>
@@ -114,14 +138,15 @@ export const VariationsTable: React.FC<{
                     placeholder={tr('columns.description')} onCommit={(text) => { change(order.id, { description: text.trim() }); return true; }} />
                 </td>
                 <td className="exec-milestone-chapter">
-                  <select className="oa-field oa-field--compact exec-filter" aria-label={`${t('execution.milestoneChapter')}: ${name}`} value={chapter?.id ?? ''}
+                  <select className="oa-field oa-field--compact exec-filter" aria-label={`${t('execution.variationChapter')}: ${name}`} value={chapter?.id ?? ''}
                     onChange={(e) => link(order.id, e.target.value)}>
                     <option value="">{t('execution.variationNoChapter')}</option>
-                    {chapters.map(candidate => (
-                      <option key={candidate.id} value={candidate.id} disabled={candidate.id !== order.chapterId && used.has(candidate.id)}>
-                        {[candidate.code, candidate.description].filter(Boolean).join(' ')}
-                      </option>
-                    ))}
+                    {contract.length > 0 && fresh.length > 0 ? (
+                      <>
+                        <optgroup label={t('execution.variationNewChapters')}>{fresh.map(candidate => option(candidate, order))}</optgroup>
+                        <optgroup label={t('execution.variationContractChapters')}>{contract.map(candidate => option(candidate, order))}</optgroup>
+                      </>
+                    ) : chapters.map(candidate => option(candidate, order))}
                   </select>
                 </td>
                 {order.chapterId ? <td className="oa-number">{money(orderAmount(order, statement.rows, level.factor))}</td> : (
@@ -139,7 +164,6 @@ export const VariationsTable: React.FC<{
                 <td className="exec-milestone-term">
                   <DateCell value={order.approvedOn} label={`${t('execution.variationApprovedOn')}: ${name}`} onCommit={(date) => agree(order.id, date)} />
                 </td>
-                <td className="oa-number">{chapter && shareText(chapter.share)}</td>
                 <td className="exec-milestone-remove">
                   <button type="button" className="oa-button oa-button--quiet oa-button--compact" aria-label={`${t('execution.variationRemove')}: ${name}`}
                     title={t('execution.variationRemove')} onClick={() => onVariations(orders.filter(other => other.id !== order.id))}>×</button>
@@ -148,7 +172,7 @@ export const VariationsTable: React.FC<{
             );
           })}
           <tr className="exec-milestone-add">
-            <td colSpan={7}>
+            <td colSpan={6}>
               <button type="button" className="oa-button oa-button--quiet oa-button--compact" onClick={add}>{t('execution.variationAdd')}</button>
             </td>
           </tr>
@@ -158,27 +182,24 @@ export const VariationsTable: React.FC<{
             <tr className="exec-total">
               <td colSpan={3}>{t('execution.variationsTotal')}</td>
               <td className="oa-number">{money(level.variations)}</td>
-              <td colSpan={3} />
+              <td colSpan={2} />
             </tr>
             <tr className="exec-total exec-total--contract">
               <td colSpan={3}>{t('execution.contractSumAfter')}</td>
               <td className="oa-number">{money(level.sumAfter)}</td>
-              <td colSpan={3} />
+              <td colSpan={2} />
             </tr>
           </tfoot>
         )}
       </table>
       <div className="exec-milestones-foot exec-variations-foot">
         {orders.length === 0 && <p>{t('execution.variationsIntro')}</p>}
-        <p role="status">
-          {baseline && baselineDay
-            ? t('execution.baselineSet', { date: dateFormat.format(baselineDay), amount: money(baseline.contractSum) })
-            : t('execution.baselineNone')}
-        </p>
-        {relayable && (
-          <button type="button" className="oa-button oa-button--quiet oa-button--compact" onClick={onLayBaseline}>
-            {t(baseline ? 'execution.baselineRelay' : 'execution.baselineLay')}
-          </button>
+        {(orders.length > 0 || baseline) && (
+          <p role="status">
+            {baseline && baselineDay
+              ? t('execution.baselineSet', { date: dateFormat.format(baselineDay), amount: money(baseline.contractSum) })
+              : t('execution.baselineNone')}
+          </p>
         )}
       </div>
       {deviations.length > 0 && (

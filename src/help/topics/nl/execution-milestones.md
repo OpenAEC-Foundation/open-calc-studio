@@ -13,9 +13,11 @@ Gebruik een mijlpalenregeling als je met de opdrachtgever vaste termijnen hebt a
 2. Klik op **Mijlpaal toevoegen**, de onderste regel van de tabel.
 3. Typ de naam en het percentage van de aanneemsom. Het bedrag volgt vanzelf.
 4. Herhaal dit tot het totaal op 100 staat.
-5. Kies onder de tabel bij **Termijnstaat rekent met** de optie **deze mijlpalen**.
+5. Kies boven de tabel bij **Termijnstaat rekent met** de optie **deze mijlpalen**. Die kun je kiezen zodra het totaal op 100 staat.
 
-Zolang daar **de stand van het werk** staat, verandert de regeling niets aan de termijnstaat. Zo kun je een regeling al invoeren voordat hij geldt.
+Zolang daar **de stand van het werk** gekozen is, verandert de regeling niets aan de termijnstaat. Zo kun je een regeling al invoeren voordat hij geldt.
+
+Rekent de termijnstaat met mijlpalen, dan staat boven elke termijn welke mijlpalen erin bereikt zijn, of dat er niets te betalen is.
 
 De eerste mijlpaal begint op 100%, elke volgende op wat er nog over is. Telt de lijst niet op tot 100%, dan staat dat onder de tabel.
 

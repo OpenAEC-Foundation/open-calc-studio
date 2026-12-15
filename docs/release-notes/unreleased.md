@@ -54,10 +54,11 @@ Volledige release-informatie: [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46
   vraagt eerst om bevestiging, en komt het werk boven de begroting uit, dan
   staat dat onder de termijn. Op het tabblad **Meer- en minderwerk** leg je
   genummerde opdrachten vast, elk bij een hoofdstuk van de begroting of als
-  los bedrag; alleen een opdracht met een datum van akkoord telt mee. Het
-  contract wordt vastgelegd bij de eerste vastgezette termijn (of eerder met
-  de hand); posten die zonder opdracht afwijken van het contract staan
-  daarna onder de tabel. De
+  los bedrag; alleen een opdracht met een datum van akkoord telt mee. In de
+  termijn staat bij het hoofdstuk of de opdracht akkoord is, en boven de
+  tabel hoeveel werk zonder akkoord buiten de termijnstaat blijft. Bij de
+  eerste vastgezette termijn wordt de contractbegroting bewaard; posten die
+  daarna zonder opdracht afwijken, worden gemeld. De
   termijnstaat toont dan **Meer- en minderwerk, akkoord** en **Aanneemsom na
   wijzigingen**. Zes helppagina's leggen de weergave uit.
 - **Planning uit Open Planner Studio openen (#155):** open het .ifc-bestand

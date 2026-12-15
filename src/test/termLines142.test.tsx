@@ -156,7 +156,7 @@ describe('measurement lines of a post in a term (issue #142)', () => {
     await act(async () => { s().setSchedule({ execution: { ...execution(), milestones: [{ id: 'm1', description: 'ruwbouw gereed', percent: 40 }] } }); });
     expect(warnings()).toHaveLength(1);
     await act(async () => { s().setSchedule({ execution: { ...execution(), settleBy: 'milestones' } }); });
-    expect(warnings()).toEqual([]);
+    expect(warnings()).toEqual(['De termijnstaat rekent met mijlpalen. In deze termijn is geen mijlpaal bereikt, dus er is niets te betalen.Mijlpalen']);
   });
 
   it('the quantity of this term alone can be typed too; the total moves along, and with lines it is their sum', async () => {

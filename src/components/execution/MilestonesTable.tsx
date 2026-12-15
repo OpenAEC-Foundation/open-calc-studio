@@ -62,8 +62,23 @@ export const MilestonesTable: React.FC<{
     onMilestones([...milestones, { id: crypto.randomUUID(), description: '', percent: Math.max(0, Math.round((100 - total) * 100) / 100) }]);
   };
 
+  // Milestones can be chosen once they cover the whole sum; a choice made stays until changed.
+  const settleBy = execution.settleBy ?? 'work';
+  const canChoose = settleBy === 'milestones' || total === 100;
   return (
     <div className="exec-table-wrap">
+      {/* The choice comes first: without it the schedule changes nothing. */}
+      <div className="exec-settle-by" role="radiogroup" aria-label={t('execution.settleBy')}>
+        <span>{t('execution.settleBy')}</span>
+        <label>
+          <input type="radio" name="exec-settle-by" value="work" checked={settleBy === 'work'} onChange={() => onSettleBy('work')} />
+          {t('execution.settleByWork')}
+        </label>
+        <label title={canChoose ? undefined : t('execution.milestonesNotWhole', { percent: percentText(total) })}>
+          <input type="radio" name="exec-settle-by" value="milestones" checked={settleBy === 'milestones'} disabled={!canChoose} onChange={() => onSettleBy('milestones')} />
+          {t('execution.settleByMilestones')}
+        </label>
+      </div>
       <table ref={tableRef} className="oa-table exec-table exec-milestones">
         <thead>
           <tr>
@@ -155,19 +170,9 @@ export const MilestonesTable: React.FC<{
         )}
       </table>
       <div className="exec-milestones-foot">
-        {milestones.length === 0 ? <p role="status">{t('execution.milestonesIntro')}</p> : (
-          <>
-            {/* A schedule alone changes nothing: the certificate counts milestones only when chosen here. */}
-            <label className="exec-settle-by">
-              {t('execution.settleBy')}
-              <select className="oa-field oa-field--compact" value={execution.settleBy ?? 'work'} onChange={(e) => onSettleBy(e.target.value === 'milestones' ? 'milestones' : 'work')}>
-                <option value="work">{t('execution.settleByWork')}</option>
-                <option value="milestones">{t('execution.settleByMilestones')}</option>
-              </select>
-            </label>
-            {total !== 100 && <p role="status">{t('execution.milestonesNotWhole', { percent: percentText(total) })}</p>}
-          </>
-        )}
+        {milestones.length === 0
+          ? <p role="status">{t('execution.milestonesIntro')}</p>
+          : total !== 100 && <p role="status">{t('execution.milestonesNotWhole', { percent: percentText(total) })}</p>}
       </div>
     </div>
   );

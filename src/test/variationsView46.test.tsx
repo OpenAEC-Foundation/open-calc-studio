@@ -7,7 +7,9 @@ import { useAppStore } from '@/state/appStore';
 import i18next from '@/i18n/config';
 import { getReportContext } from '@/i18n/reportI18n';
 import { makeCostItem } from '@/services/importers/core';
-import { readExecution, setTermQuantities } from '@/services/execution/executionStatement';
+import { recalculateItems } from '@/services/calculation/calculator';
+import { buildExecutionStatement, readExecution, setTermQuantities } from '@/services/execution/executionStatement';
+import { layBaseline } from '@/services/execution/variations';
 import { paymentCertificateLines } from '@/services/print/paymentCertificateHtml';
 import type { PaymentCertificate } from '@/services/execution/paymentCertificate';
 import type { CostItem, ExecutionData } from '@/types/costModel';
@@ -62,6 +64,10 @@ describe('variation orders in the execution view (issue #46)', () => {
   });
   afterEach(async () => { await act(async () => root.unmount()); node.remove(); vi.restoreAllMocks(); });
 
+  /** Text of an element with its spaces (also the one after the currency sign) made plain. */
+  const plain = (el: Element | null) => (el?.textContent ?? '').replace(/\s/g, ' ').trim();
+  const order = (patch: Record<string, unknown> = {}) => ({ id: 'v1', number: 'MW-01', description: 'Extra wand', chapterId: 'h2', ...patch });
+
   it('the tab comes after the terms, before Mijlpalen, and starts with an intro', async () => {
     const after = [...node.querySelectorAll<HTMLButtonElement>('[role="tab"][data-tab]')].map(el => el.textContent);
     expect(after).toEqual(['Meer- en minderwerk', 'Mijlpalen']);
@@ -69,61 +75,109 @@ describe('variation orders in the execution view (issue #46)', () => {
     expect(tab().getAttribute('aria-selected')).toBe('true');
     expect(rows()).toEqual([]);
     expect(node.querySelector('.exec-variations-foot')!.textContent).toMatch(/Leg hier opdrachten voor meer- en minderwerk vast/);
-    expect(node.querySelector('.exec-variations-foot [role="status"]')!.textContent).toBe('Het contract is nog niet vastgelegd. Dat gebeurt vanzelf bij het vastzetten van de eerste termijn.');
+    // Nothing kept and nothing to keep: no status, and no button to lay the contract down by hand.
+    expect(node.querySelector('.exec-variations-foot [role="status"]')).toBeNull();
+    expect(button('Contract nu vastleggen')).toBeUndefined();
   });
 
-  it('an order gets a number, a chapter and the day it was agreed; then it counts', async () => {
+  it('a variation gets a number, a chapter and the day the client agreed; then it counts', async () => {
     await act(async () => tab().click());
-    await act(async () => button('Opdracht toevoegen')!.click());
+    await act(async () => button('Meer-/minderwerk toevoegen')!.click());
     expect(execution().variations).toEqual([{ id: expect.any(String), number: 'MW-01', description: '' }]);
     expect(document.activeElement?.classList.contains('exec-variation-description')).toBe(true);
+    expect([...node.querySelectorAll('.exec-variations thead th')].map(th => th.textContent)).toEqual(['Nr.', 'Omschrijving', 'Hoofdstuk in begroting', 'Bedrag', 'Akkoord opdrachtgever']);
+    expect(plain(node.querySelector('.exec-variations-foot [role="status"]'))).toBe('De contractbegroting wordt bewaard bij het vastzetten van de eerste termijn. Daarna zie je hier welke posten zonder opdracht afwijken.');
     await type(rows()[0].querySelector<HTMLInputElement>('.exec-variation-description')!, 'Extra wand');
     const chapter = rows()[0].querySelector<HTMLSelectElement>('.exec-milestone-chapter select')!;
-    expect([...chapter.options].map(option => option.textContent)).toEqual(['los bedrag', '21 BETONWERK', '90 MEERWERK']);
+    expect([...chapter.options].map(option => option.textContent)).toEqual(['geen hoofdstuk (bedrag)', '21 BETONWERK', '90 MEERWERK']);
     await choose(chapter, 'h2');
     // 1000 direct at the factor of the contract (8400 / 7000): the meerwerk chapter is no contract work.
     expect(cells(rows()[0])[3]).toBe('€ 1.200,00');
     expect(rows()[0].classList.contains('exec-variation-open')).toBe(true);
-    expect(cells(node.querySelector<HTMLTableRowElement>('.exec-variations tfoot tr')!)).toEqual(['Totaal akkoord', '€ 0,00', '']);
+    expect(cells(node.querySelector<HTMLTableRowElement>('.exec-variations tfoot tr')!)).toEqual(['Meer- en minderwerk, akkoord', '€ 0,00', '']);
     await type(rows()[0].querySelector<HTMLInputElement>('input[type="date"]')!, '2026-10-15');
     expect(execution().variations).toEqual([{ id: expect.any(String), number: 'MW-01', description: 'Extra wand', chapterId: 'h2', approvedOn: '2026-10-15' }]);
     const foot = [...node.querySelectorAll<HTMLTableRowElement>('.exec-variations tfoot tr')].map(cells);
-    expect(foot).toEqual([['Totaal akkoord', '€ 1.200,00', ''], ['Aanneemsom na wijzigingen', '€ 9.600,00', '']]);
+    expect(foot).toEqual([['Meer- en minderwerk, akkoord', '€ 1.200,00', ''], ['Aanneemsom na wijzigingen', '€ 9.600,00', '']]);
   });
 
-  it('an order without a chapter is an amount of its own', async () => {
+  it('a variation without a chapter is an amount of its own', async () => {
     await act(async () => tab().click());
-    await act(async () => button('Opdracht toevoegen')!.click());
+    await act(async () => button('Meer-/minderwerk toevoegen')!.click());
     const amount = () => rows()[0].cells[3].querySelector<HTMLInputElement>('input')!;
     await type(amount(), '-430');
     expect(execution().variations![0].amount).toBe(-430);
     await type(amount(), 'veel');
     expect(amount().getAttribute('aria-invalid')).toBe('true');
     expect(execution().variations![0].amount).toBe(-430);
-    await act(async () => button('Opdracht toevoegen')!.click());
+    await act(async () => button('Meer-/minderwerk toevoegen')!.click());
     expect(execution().variations!.map(order => order.number)).toEqual(['MW-01', 'MW-02']);
     await act(async () => rows()[0].querySelector<HTMLButtonElement>('.exec-milestone-remove button')!.click());
     expect(execution().variations!.map(order => order.number)).toEqual(['MW-02']);
   });
 
-  it('the contract is laid down by hand, and the posts that differ from it show below', async () => {
+  it('once the contract estimate is kept, new chapters come first and a contract chapter asks first', async () => {
+    // Kept before chapter 90 came in: only chapter 21 is contract work.
+    const kept = layBaseline(oneTerm, buildExecutionStatement(sampleItems().slice(0, 3), { terms: [] }, null), 8400, '2026-10-01');
+    await act(async () => s().setSchedule({ execution: { ...kept, variations: [order({ chapterId: undefined })] } }));
     await act(async () => tab().click());
-    await act(async () => button('Contract nu vastleggen')!.click());
-    expect(execution().baseline).toMatchObject({ contractSum: 8400, directTotal: 8000 });
-    expect(node.querySelector('.exec-variations-foot [role="status"]')!.textContent).toMatch(/^Contract vastgelegd op .+: €\s8\.400,00\.$/);
-    expect(button('Opnieuw vastleggen')).toBeDefined();
-    expect(node.querySelector('.exec-deviations')).toBeNull();
-    // In the contract post 21.20 had 8 m²; now it has 10, without an order: it is listed.
-    const laid = execution();
-    await act(async () => s().setSchedule({ execution: { ...laid, baseline: { ...laid.baseline!, posts: { ...laid.baseline!.posts, b: { quantity: 8, price: 200 } } } } }));
+    expect(plain(node.querySelector('.exec-variations-foot [role="status"]'))).toMatch(/^Contractbegroting bewaard op .+: € 8\.400,00\.$/);
+    const chapter = rows()[0].querySelector<HTMLSelectElement>('.exec-milestone-chapter select')!;
+    expect([...chapter.querySelectorAll('optgroup')].map(group => [group.label, [...group.querySelectorAll('option')].map(option => option.textContent)])).toEqual([
+      ['Nieuw sinds het contract', ['90 MEERWERK']], ['Contractwerk', ['21 BETONWERK']],
+    ]);
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    await choose(chapter, 'h1');
+    expect(confirm).toHaveBeenCalledWith('Hoofdstuk 21 BETONWERK hoort bij het contract. Als meer- of minderwerk telt het bovenop de aanneemsom. Toch koppelen?');
+    expect(execution().variations![0].chapterId).toBeUndefined();
+    confirm.mockReturnValue(true);
+    await choose(rows()[0].querySelector<HTMLSelectElement>('.exec-milestone-chapter select')!, 'h1');
+    expect(execution().variations![0].chapterId).toBe('h1');
+    // A new chapter needs no question.
+    confirm.mockClear();
+    await choose(rows()[0].querySelector<HTMLSelectElement>('.exec-milestone-chapter select')!, 'h2');
+    expect(confirm).not.toHaveBeenCalled();
+    expect(execution().variations![0].chapterId).toBe('h2');
+  });
+
+  it('posts that differ from the kept estimate without a variation show below the table and above the term', async () => {
+    // Kept from the estimate as the screen prices it.
+    const kept = layBaseline(oneTerm, buildExecutionStatement(recalculateItems(sampleItems()), oneTerm, 't1'), 8400, '2026-10-01');
+    // In the contract post 21.20 had 8 m²; now it has 10, without a variation.
+    await act(async () => s().setSchedule({ execution: { ...kept, baseline: { ...kept.baseline!, posts: { ...kept.baseline!.posts, b: { quantity: 8, price: 200 } } } } }));
+    expect(plain(node.querySelector('.exec-warnings'))).toContain('Posten die zonder opdracht afwijken van het contract: 1');
+    await act(async () => [...node.querySelectorAll<HTMLButtonElement>('.exec-warnings button')].find(b => b.textContent === 'Meer- en minderwerk')!.click());
+    expect(tab().getAttribute('aria-selected')).toBe('true');
     expect(node.querySelector('.exec-deviations summary')!.textContent).toBe('Posten die zonder opdracht afwijken van het contract: 1');
     expect(node.querySelector('.exec-deviations li')!.textContent).toBe('21.20 Vloer beton · 8 → 10 m²');
   });
 
+  it('in the term a chapter says which variation it is in and whether it counts', async () => {
+    await act(async () => s().setSchedule({ execution: { ...oneTerm, variations: [order()] } }));
+    const chapterRow = () => [...node.querySelectorAll<HTMLTableRowElement>('tbody tr.exec-chapter')].find(row => row.textContent?.includes('MEERWERK'))!;
+    expect(plain(chapterRow().querySelector('.exec-chapter-note'))).toBe('MW-01 · nog geen akkoord, telt niet mee');
+    expect(chapterRow().classList.contains('exec-variation-open')).toBe(true);
+    const post = [...node.querySelectorAll<HTMLTableRowElement>('tbody tr')].find(row => row.textContent?.includes('Extra wand'))!;
+    expect(post.classList.contains('exec-variation-open')).toBe(true);
+    // 5 m² of 100 = 500 direct, 600 at contract level, left off the certificate.
+    expect(plain(node.querySelector('.exec-warnings'))).toContain('Werk zonder akkoord telt niet mee op de termijnstaat: MW-01 (€ 600,00).');
+    expect(node.querySelectorAll('tfoot tr').length).toBe(2);
+
+    await act(async () => s().setSchedule({ execution: { ...oneTerm, variations: [order({ approvedOn: '2026-10-15' })] } }));
+    expect(plain(chapterRow().querySelector('.exec-chapter-note'))).toBe('MW-01 · akkoord');
+    expect(chapterRow().classList.contains('exec-variation-open')).toBe(false);
+    expect(node.querySelector('.exec-warnings')).toBeNull();
+    // The sum spelled out as on the certificate.
+    const foot = [...node.querySelectorAll<HTMLTableRowElement>('tfoot tr')].map(row => cells(row).filter(Boolean));
+    expect(node.querySelector('tfoot')!.classList.contains('exec-foot--split')).toBe(true);
+    expect(foot.slice(1, 3)).toEqual([['Aanneemsom excl. BTW', '€ 8.400,00'], ['Meer- en minderwerk, akkoord', '€ 1.200,00']]);
+    expect(foot[3].slice(0, 2)).toEqual(['Aanneemsom na wijzigingen', '€ 9.600,00']);
+  });
+
   it('the contract row of a term says the sum after changes once an order is agreed', async () => {
-    const agreed = { ...setTermQuantities(oneTerm, 't1', {}), variations: [{ id: 'v1', number: 'MW-01', description: 'Extra wand', chapterId: 'h2', approvedOn: '2026-10-15' }] };
+    const agreed = { ...setTermQuantities(oneTerm, 't1', {}), variations: [order({ approvedOn: '2026-10-15' })] };
     await act(async () => s().setSchedule({ execution: agreed }));
-    const contractRow = node.querySelector<HTMLTableRowElement>('.exec-total--contract')!;
+    const contractRow = [...node.querySelectorAll<HTMLTableRowElement>('.exec-total--contract')].pop()!;
     expect(cells(contractRow)[1]).toBe('Aanneemsom na wijzigingen');
     expect(cells(contractRow)[2]).toBe('€ 9.600,00');
   });

@@ -2,51 +2,51 @@
 title: Meer- en minderwerk bijhouden in Uitvoering
 section: estimate
 order: 85
-keywords: meerwerk, minderwerk, meer- en minderwerk, opdracht, wijziging, wijzigingsopdracht, akkoord, aanneemsom na wijzigingen, contract vastleggen, afwijking, termijnstaat
+keywords: meerwerk, minderwerk, meer- en minderwerk, opdracht, wijziging, wijzigingsopdracht, akkoord, akkoord opdrachtgever, aanneemsom na wijzigingen, contractbegroting, afwijking, termijnstaat
 ---
 
-Tijdens de bouw komt er werk bij of gaat er werk af. In **Uitvoering** leg je dat vast als opdrachten voor meer- en minderwerk. Alleen een opdracht waar de opdrachtgever akkoord op gaf, telt mee in de termijnstaat.
+Tijdens de bouw komt er werk bij of gaat er werk af. In **Uitvoering** leg je dat vast als meer- en minderwerk. Alleen wat de opdrachtgever akkoord gaf, telt mee in de termijnstaat.
 
-## Het contract vastleggen
+## Meer- of minderwerk toevoegen
 
-Om meer- en minderwerk te herkennen moet vastliggen wat het contract was: de aanneemsom en alle posten met hun hoeveelheid en prijs.
+1. Zet meerwerk eerst in de begroting, in een eigen hoofdstuk. Dan vul je de voortgang in de termijnen in zoals bij elk ander werk.
+2. Open **Uitvoering** en klik op het tabblad **Meer- en minderwerk**, rechts van **Nieuwe termijn**.
+3. Klik op **Meer-/minderwerk toevoegen**. Het nummer, zoals MW-01, volgt vanzelf; je kunt het aanpassen.
+4. Typ een omschrijving.
+5. Kies onder **Hoofdstuk in begroting** het hoofdstuk uit stap 1. Het bedrag volgt dan uit dat hoofdstuk.
+6. Hoort het niet bij een hoofdstuk, laat dan **geen hoofdstuk (bedrag)** staan en typ het bedrag. Minderwerk typ je als negatief bedrag.
+7. Zodra de opdrachtgever akkoord geeft, vul je de datum in bij **Akkoord opdrachtgever**.
 
-- Dat gebeurt vanzelf als je de eerste termijn vastzet.
-- Wil je het eerder, open dan het tabblad **Meer- en minderwerk** en klik onder de tabel op **Contract nu vastleggen**.
-- Zolang geen termijn vastgezet is, kun je met **Opnieuw vastleggen** het contract van nu nemen.
+Na de eerste vastgezette termijn staan in de keuzelijst eerst de hoofdstukken die nieuw zijn sinds het contract, en daaronder het **Contractwerk**. Kies je een hoofdstuk met contractwerk, dan vraagt het programma of je dat zeker weet: als meer- of minderwerk telt het bovenop de aanneemsom.
 
-De aanneemsom zelf blijft komen uit de kaart **Contract**. Het vastgelegde contract dient om te zien wat er sindsdien veranderd is.
+## Wat je in de termijn ziet
 
-## Een opdracht toevoegen
-
-1. Open **Uitvoering** en klik op het tabblad **Meer- en minderwerk**, rechts van **Nieuwe termijn**.
-2. Klik op **Opdracht toevoegen**. Het nummer, zoals MW-01, volgt vanzelf; je kunt het aanpassen.
-3. Typ een omschrijving.
-4. Kies onder **Hoort bij** het hoofdstuk van de begroting waar het werk in staat. Het bedrag volgt dan uit dat hoofdstuk.
-5. Hoort de opdracht niet bij een hoofdstuk, laat dan **los bedrag** staan en typ het bedrag. Minderwerk typ je als negatief bedrag.
-6. Zodra de opdrachtgever akkoord geeft, vul je de datum in bij **Akkoord op**.
-
-Tip: zet meerwerk in de begroting in een eigen hoofdstuk. Dan vul je de voortgang in de termijnen in zoals bij elk ander werk.
+- Achter de naam van een hoofdstuk staat bij welk meer- of minderwerk het hoort, bijvoorbeeld **MW-01 · akkoord**.
+- Zonder akkoord staat er **nog geen akkoord, telt niet mee**, en zijn de bedragen van dat hoofdstuk grijs.
+- Boven de tabel staat hoeveel werk zonder akkoord buiten de termijnstaat blijft. Met de knop ernaast ga je naar het tabblad **Meer- en minderwerk**.
+- Onder de tabel staan dan drie regels: **Aanneemsom excl. BTW**, **Meer- en minderwerk, akkoord** en **Aanneemsom na wijzigingen**.
 
 ## Wat de termijnstaat doet
 
-| Opdracht | Aanneemsom na wijzigingen | Waarde van het werk |
+| Meer- of minderwerk | Aanneemsom na wijzigingen | Waarde van het werk |
 | --- | --- | --- |
 | Met hoofdstuk, akkoord | Telt mee | Het werk in dat hoofdstuk telt mee |
 | Met hoofdstuk, nog geen akkoord | Telt niet mee | Het werk in dat hoofdstuk blijft erbuiten |
-| Los bedrag, akkoord | Telt mee | Verandert niet |
-| Los bedrag, nog geen akkoord | Telt niet mee | Verandert niet |
+| Geen hoofdstuk, akkoord | Telt mee | Verandert niet |
+| Geen hoofdstuk, nog geen akkoord | Telt niet mee | Verandert niet |
 
-Op de termijnstaat staan dan twee regels extra onder de aanneemsom: **Meer- en minderwerk, akkoord** en **Aanneemsom na wijzigingen**. Ook de regel onder de tabel in **Uitvoering** en het voorschot rekenen met de aanneemsom na wijzigingen. Zie [Termijnstaat: wat de opdrachtgever voor een termijn betaalt](help:execution-certificate).
+Op de termijnstaat staan dan twee regels extra onder de aanneemsom: **Meer- en minderwerk, akkoord** en **Aanneemsom na wijzigingen**. Ook het voorschot rekent met de aanneemsom na wijzigingen. Zie [Termijnstaat: wat de opdrachtgever voor een termijn betaalt](help:execution-certificate).
 
-Met een mijlpalenregeling tellen de mijlpalen van de oorspronkelijke aanneemsom. Het werk van akkoord gegeven opdrachten met een hoofdstuk komt daar bovenop.
+Met een mijlpalenregeling tellen de mijlpalen van de oorspronkelijke aanneemsom. Het werk van akkoord gegeven meer- en minderwerk met een hoofdstuk komt daar bovenop.
 
-## Afwijkingen zonder opdracht
+## De contractbegroting en afwijkingen
 
-Staat een post er anders in dan in het vastgelegde contract, en hoort hij bij geen opdracht, dan staat dat onder de tabel. Klik op de regel om de posten te zien: een nieuwe post, een andere hoeveelheid of een andere prijs.
+Bij het vastzetten van de eerste termijn bewaart het programma de begroting van dat moment: alle posten met hun hoeveelheid en prijs. Onder de tabel op het tabblad **Meer- en minderwerk** staat op welke dag dat gebeurde. De aanneemsom zelf blijft komen uit de kaart **Contract**.
 
-Zulk werk telt als contractwerk: de aanneemsom verdeelt zich dan over meer werk, en een hogere prijs levert niet meer op. Is het meerwerk, zet het dan in een eigen hoofdstuk en maak er een opdracht voor.
+Staat een post daarna anders in de begroting, en hoort hij bij geen meer- of minderwerk, dan zie je dat boven de termijn en onder de tabel. Klik op de regel onder de tabel om de posten te zien: een nieuwe post, een andere hoeveelheid of een andere prijs.
+
+Zulk werk telt als contractwerk: de aanneemsom verdeelt zich dan over meer werk, en een hogere prijs levert niet meer op. Is het meerwerk, zet het dan in een eigen hoofdstuk en voeg het toe als meerwerk.
 
 ## Vastgezette termijnen
 
-Een vastgezette termijn houdt het meer- en minderwerk zoals het die dag stond. Een opdracht die je later toevoegt of wijzigt, telt pas vanaf de eerste open termijn. Zie [Een termijn vastzetten in Uitvoering](help:execution-lock).
+Een vastgezette termijn houdt het meer- en minderwerk zoals het die dag stond. Wat je later toevoegt of wijzigt, telt pas vanaf de eerste open termijn. Zie [Een termijn vastzetten in Uitvoering](help:execution-lock).

@@ -726,9 +726,11 @@ Use a milestone schedule when you agreed fixed payments with the client: a share
 2. Click **Add milestone**, the bottom row of the table.
 3. Type the name and the percentage of the contract sum. The amount follows.
 4. Repeat until the total is 100.
-5. Under the table, at **The certificate is based on**, choose **these milestones**.
+5. Above the table, at **The certificate is based on**, choose **these milestones**. You can choose it once the total is 100.
 
-As long as it says **the measured work** there, the schedule changes nothing on the payment certificate. So you can enter a schedule before it applies.
+As long as **the measured work** is chosen there, the schedule changes nothing on the payment certificate. So you can enter a schedule before it applies.
+
+When the certificate is based on milestones, each term says above its table which milestones were reached in it, or that there is nothing to pay.
 
 The first milestone starts at 100%, each next one at what is left. When the list does not add up to 100%, the line under the table says so.
 
@@ -761,51 +763,51 @@ A locked term keeps its milestones and the schedule of that day. A milestone on 
 
 ## Keep track of variations in Execution
 
-During construction, work is added or dropped. In **Execution** you record that as variation orders. Only an order the client agreed to counts on the payment certificate.
+During construction, work is added or dropped. In **Execution** you record that as variations. Only what the client agreed to counts on the payment certificate.
 
-### Laying down the contract
+### Adding a variation
 
-To recognise variations, the contract has to be fixed: the contract sum and every item with its quantity and price.
+1. Put extra work in the estimate first, in a chapter of its own. Then you fill in its progress in the terms like any other work.
+2. Open **Execution** and click the tab **Variations**, to the right of **New term**.
+3. Click **Add variation**. The number, such as VO-01, follows by itself; you can change it.
+4. Type a description.
+5. Under **Chapter in estimate**, choose the chapter from step 1. The amount then follows from that chapter.
+6. If it belongs to no chapter, leave **no chapter (amount)** and type the amount. Omitted work is a negative amount.
+7. Once the client agrees, fill in the date under **Agreed by client**.
 
-- That happens by itself when you lock the first term.
-- To do it earlier, open the tab **Variations** and click **Lay down the contract now** below the table.
-- As long as no term is locked, **Lay down again** takes the contract as it is now.
+After the first locked term, the list shows the chapters that are new since the contract first, and **Contract work** below them. If you pick a chapter with contract work, the program asks whether you are sure: as a variation it counts on top of the contract sum.
 
-The contract sum itself keeps coming from the card **Contract**. The contract that was laid down serves to see what changed since.
+### What you see in the term
 
-### Adding an order
-
-1. Open **Execution** and click the tab **Variations**, to the right of **New term**.
-2. Click **Add order**. The number, such as VO-01, follows by itself; you can change it.
-3. Type a description.
-4. Under **Belongs to**, choose the chapter of the estimate that holds the work. The amount then follows from that chapter.
-5. If the order belongs to no chapter, leave **amount only** and type the amount. Omitted work is a negative amount.
-6. Once the client agrees, fill in the date under **Agreed on**.
-
-Tip: put extra work in a chapter of its own in the estimate. Then you fill in its progress in the terms like any other work.
+- After the name of a chapter it says which variation it belongs to, for example **VO-01 · agreed**.
+- Without agreement it says **not agreed yet, does not count**, and the amounts of that chapter are grey.
+- Above the table it says how much work without agreement stays off the payment certificate. The button next to it takes you to the tab **Variations**.
+- Below the table there are then three lines: **Contract sum excl. VAT**, **Variations, agreed** and **Contract sum after variations**.
 
 ### What the payment certificate does
 
-| Order | Contract sum after variations | Value of the work |
+| Variation | Contract sum after variations | Value of the work |
 | --- | --- | --- |
 | With chapter, agreed | Counts | The work in that chapter counts |
 | With chapter, not agreed yet | Does not count | The work in that chapter stays out |
-| Amount only, agreed | Counts | Does not change |
-| Amount only, not agreed yet | Does not count | Does not change |
+| No chapter, agreed | Counts | Does not change |
+| No chapter, not agreed yet | Does not count | Does not change |
 
-The payment certificate then has two more lines below the contract sum: **Variations, agreed** and **Contract sum after variations**. The line below the table in **Execution** and the advance payment also count with the contract sum after variations. See [Payment certificate: what the client pays for a term](#payment-certificate-for-a-term).
+The payment certificate then has two more lines below the contract sum: **Variations, agreed** and **Contract sum after variations**. The advance payment also counts with the contract sum after variations. See [Payment certificate: what the client pays for a term](#payment-certificate-for-a-term).
 
-With a milestone schedule, the milestones are taken of the original contract sum. The work of agreed orders with a chapter comes on top.
+With a milestone schedule, the milestones are taken of the original contract sum. The work of agreed variations with a chapter comes on top.
 
-### Deviations without an order
+### The contract estimate and deviations
 
-If an item differs from the contract that was laid down and belongs to no order, that shows below the table. Click the line to see the items: a new item, another quantity or another price.
+When you lock the first term, the program keeps the estimate of that moment: every item with its quantity and price. Below the table on the tab **Variations** it says on which day that happened. The contract sum itself keeps coming from the card **Contract**.
 
-Such work counts as contract work: the contract sum is then spread over more work, and a higher price does not bring in more. If it is extra work, put it in a chapter of its own and make an order for it.
+If an item differs from it afterwards and belongs to no variation, you see that above the term and below the table. Click the line below the table to see the items: a new item, another quantity or another price.
+
+Such work counts as contract work: the contract sum is then spread over more work, and a higher price does not bring in more. If it is extra work, put it in a chapter of its own and add it as a variation.
 
 ### Locked terms
 
-A locked term keeps the variations as they stood that day. An order you add or change later counts from the first open term on. See [Lock a term in Execution](#lock-a-term-in-execution).
+A locked term keeps the variations as they stood that day. What you add or change later counts from the first open term on. See [Lock a term in Execution](#lock-a-term-in-execution).
 
 ## Save, open and recover
 

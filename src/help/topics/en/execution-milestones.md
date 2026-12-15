@@ -13,9 +13,11 @@ Use a milestone schedule when you agreed fixed payments with the client: a share
 2. Click **Add milestone**, the bottom row of the table.
 3. Type the name and the percentage of the contract sum. The amount follows.
 4. Repeat until the total is 100.
-5. Under the table, at **The certificate is based on**, choose **these milestones**.
+5. Above the table, at **The certificate is based on**, choose **these milestones**. You can choose it once the total is 100.
 
-As long as it says **the measured work** there, the schedule changes nothing on the payment certificate. So you can enter a schedule before it applies.
+As long as **the measured work** is chosen there, the schedule changes nothing on the payment certificate. So you can enter a schedule before it applies.
+
+When the certificate is based on milestones, each term says above its table which milestones were reached in it, or that there is nothing to pay.
 
 The first milestone starts at 100%, each next one at what is left. When the list does not add up to 100%, the line under the table says so.
 

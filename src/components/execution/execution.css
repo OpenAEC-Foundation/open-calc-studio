@@ -159,6 +159,12 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 /* Two total rows: direct costs, and under it the same line at the level of the contract sum. */
 .oa-table.exec-table tfoot tr:first-child td { bottom: 24px; }
 .oa-table.exec-table tfoot .exec-total--contract td { border-top: 1px solid var(--oa-border); font-weight: var(--oa-weight-regular); }
+/* With agreed variations: contract sum, variations and the sum after them, each a row. */
+.oa-table.exec-table tfoot.exec-foot--split tr:first-child td { bottom: 72px; }
+.oa-table.exec-table tfoot .exec-total--base td { bottom: 48px; }
+.oa-table.exec-table tfoot .exec-total--variations td { bottom: 24px; border-top: 0; }
+/* The variation order a chapter belongs to, after its name. */
+.exec-chapter-note { margin-inline-start: 8px; font-weight: var(--oa-weight-regular); color: var(--oa-text-secondary); }
 /* The row you are typing in, marked as the active row of the grid. */
 .oa-table.exec-table tbody tr:focus-within { background: var(--oa-selected); }
 .oa-table.exec-table tbody tr:focus-within > td:first-child { box-shadow: inset 3px 0 var(--oa-selected-bar); }
@@ -233,7 +239,9 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 .exec-deviations { padding: 0 8px 8px; font-size: var(--oa-size-label); color: var(--oa-text-secondary); }
 .exec-deviations summary { cursor: pointer; }
 .exec-deviations ul { margin: 4px 0 0; padding-inline-start: 18px; }
-.exec-settle-by { display: inline-flex; align-items: center; gap: 6px; }
+.exec-settle-by { display: flex; align-items: center; gap: 16px; padding: 6px 8px; font-size: var(--oa-size-label); }
+.exec-settle-by label { display: inline-flex; align-items: center; gap: 4px; }
+.exec-settle-by label:has(input:disabled) { color: var(--oa-text-secondary); }
 
 /* Measurement lines of a post in this term (issue #142): a small table under the post, as in the estimate. */
 .exec-description > .exec-lines-toggle:not(.has-lines) { color: var(--oa-text-disabled); }

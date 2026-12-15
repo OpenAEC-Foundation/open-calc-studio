@@ -187,17 +187,39 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     expect(cells(rows()[0])[4]).toBe('');
   });
 
+  it('milestones can be chosen once they cover the whole sum, and the term then says what it reached', async () => {
+    await act(async () => s().setSchedule({ execution: setMilestones(twoTerms, [{ id: 'm1', description: 'Ruwbouw gereed', percent: 40 }]) }));
+    await act(async () => milestonesTab().click());
+    const radio = (value: string) => node.querySelector<HTMLInputElement>(`.exec-settle-by input[value="${value}"]`)!;
+    expect(radio('work').checked).toBe(true);
+    expect(radio('milestones').disabled).toBe(true);
+    // Chosen: the latest term (term 2) says which milestone it reached.
+    await act(async () => s().setSchedule({ execution: reached }));
+    await act(async () => [...node.querySelectorAll<HTMLButtonElement>('[role="tab"]:not([data-tab])')][2].click());
+    const warnings = () => (node.querySelector('.exec-warnings')?.textContent ?? '').replace(/\s/g, ' ');
+    expect(warnings()).toContain('De termijnstaat rekent met mijlpalen. Bereikt in deze termijn: Ruwbouw gereed (30%).');
+    // Its button goes to the schedule.
+    await act(async () => [...node.querySelectorAll<HTMLButtonElement>('.exec-warnings button')].find(b => b.textContent === 'Mijlpalen')!.click());
+    expect(milestonesTab().getAttribute('aria-selected')).toBe('true');
+    // A term without a milestone has nothing to pay, and says so.
+    await act(async () => s().setSchedule({ execution: reachMilestone(reached, 'm3', null) }));
+    await act(async () => [...node.querySelectorAll<HTMLButtonElement>('[role="tab"]:not([data-tab])')][2].click());
+    expect(warnings()).toContain('In deze termijn is geen mijlpaal bereikt, dus er is niets te betalen.');
+  });
+
   it('with the whole sum covered the tab says what the payment certificate counts with', async () => {
     await act(async () => s().setSchedule({ execution: reached }));
     await act(async () => milestonesTab().click());
-    const settleBy = node.querySelector<HTMLSelectElement>('.exec-settle-by select')!;
-    expect(node.querySelector('.exec-settle-by')!.textContent).toMatch(/^Termijnstaat rekent met/);
-    expect([...settleBy.options].map(option => option.textContent)).toEqual(['de stand van het werk', 'deze mijlpalen']);
-    expect(settleBy.value).toBe('milestones');
+    // The choice stands above the table, as two options.
+    const bar = node.querySelector('.exec-settle-by')!;
+    expect(bar.compareDocumentPosition(node.querySelector('.exec-milestones')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(bar.textContent).toBe('Termijnstaat rekent metde stand van het werkdeze mijlpalen');
+    const radio = (value: string) => bar.querySelector<HTMLInputElement>(`input[value="${value}"]`)!;
+    expect(radio('milestones').checked).toBe(true);
     expect(node.querySelector('.exec-milestones-foot p')).toBeNull();
-    await choose(settleBy, 'work');
+    await act(async () => radio('work').click());
     expect(execution().settleBy).toBeUndefined();
-    await choose(settleBy, 'milestones');
+    await act(async () => radio('milestones').click());
     expect(execution().settleBy).toBe('milestones');
     expect(cells(node.querySelector<HTMLTableRowElement>('.exec-milestones tfoot tr')!)).toEqual(['Totaal · Aanneemsom excl. BTW', '100', '€ 8.400,00', '', '', '60% bereikt', '']);
     // The terms keep their tabs; a click on one goes back to its table.
