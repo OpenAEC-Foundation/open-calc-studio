@@ -327,6 +327,8 @@
     "materialFormula": "materijal = cijena × količina\nmaterijal = {{price}} × {{qty}}\nmaterijal = {{result}}",
     "resourceCostFormula": "{{label}} = cijena × količina\n{{label}} = {{result}}",
     "costPerUnitFormula": "trošak/jed = cijena + rad/jed\ntrošak/jed = {{price}} + {{labor}}\ntrošak/jed = {{result}}",
+    "ownRate": "Vlastita satnica: {{rate}} po satu. Upišite A, B ili C za tarifu skupine.",
+    "ownRateGroup": "Vlastita satnica: {{rate}} po satu, umjesto skupine {{group}} ({{groupRate}}). Upišite A, B ili C za tarifu skupine.",
     "subtotalFormula": "međuzbroj = količina × trošak/jed\nmeđuzbroj = {{qty}} × {{costPerUnit}}\nmeđuzbroj = {{result}}",
     "unitPriceFormula": "jedcij = kol × cijres\njedcij = {{qty}} × {{resourcePrice}}\njedcij = {{result}}",
     "unitPriceSumRules": "jedcij = Σ jedcij redaka\njedcij = {{result}}",

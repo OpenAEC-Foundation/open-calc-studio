@@ -329,6 +329,8 @@
     "materialFormula": "חומרים = מחיר × כמות\nחומרים = {{price}} × {{qty}}\nחומרים = {{result}}",
     "resourceCostFormula": "{{label}} = מחיר × כמות\n{{label}} = {{result}}",
     "costPerUnitFormula": "עלות/יח' = מחיר + עבודה/יח'\nעלות/יח' = {{price}} + {{labor}}\nעלות/יח' = {{result}}",
+    "ownRate": "שכר שעתי משלך: {{rate}} לשעה. הקלד A, B או C כדי להשתמש בתעריף הקבוצה.",
+    "ownRateGroup": "שכר שעתי משלך: {{rate}} לשעה, במקום קבוצה {{group}} ({{groupRate}}). הקלד A, B או C כדי להשתמש בתעריף הקבוצה.",
     "subtotalFormula": "סכום ביניים = כמות × עלות/יח'\nסכום ביניים = {{qty}} × {{costPerUnit}}\nסכום ביניים = {{result}}",
     "unitPriceFormula": "מחיר יח' = כמות × מח' משאב\nמחיר יח' = {{qty}} × {{resourcePrice}}\nמחיר יח' = {{result}}",
     "unitPriceSumRules": "מחיר יח' = Σ מחירי יח' של השורות\nמחיר יח' = {{result}}",

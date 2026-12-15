@@ -30,7 +30,7 @@ const sectionStyle: React.CSSProperties = {
 const FIELD_KEYS = new Set([
   'code', 'description', 'unit', 'quantity', 'materialPrice', 'laborPrice', 'notes',
   'normQuantity', 'normFactor', 'normDivisor', 'normUnitPrice', 'resourceType',
-  'tariefGroep', 'verrekenbaar', 'staartPercentage', 'nr',
+  'tariefGroep', 'labourRate', 'verrekenbaar', 'staartPercentage', 'nr',
 ]);
 
 const fmtHistVal = (v: string | number | boolean | null): string => {

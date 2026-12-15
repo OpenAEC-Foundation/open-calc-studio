@@ -1,3 +1,5 @@
+import { effectiveTarieven } from '@/services/calculation/calculator';
+import { isDirectModel, regelParts } from '@/services/calculation/regelParts';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CostItem } from '@/types/costModel';
@@ -236,7 +238,8 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
         return '';
       }
       case 'tarief': {
-        if (isRegel) return item.tariefGroep ?? '';
+        // Eigen uurloon (#173) als getal, anders de groep.
+        if (isRegel) return item.labourRate != null ? formatNumber(item.labourRate) : (item.tariefGroep ?? '');
         return '';
       }
       case 'resourceType':
@@ -314,13 +317,20 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
         const label = t(`resourceNames.${column.key}`);
         return t('common:tooltip.resourceCostFormula', { label, result: fmtC(val) });
       }
+      case 'tarief': {
+        // Eigen uurloon (#173): zeg dat het afwijkt, en van welke groep.
+        if (!isRegel || item.labourRate == null) return column.tooltip ?? '';
+        if (!item.tariefGroep) return t('common:tooltip.ownRate', { rate: fmtC(item.labourRate) });
+        const groupRate = effectiveTarieven(useAppStore.getState().schedule)[item.tariefGroep] ?? 0;
+        return t('common:tooltip.ownRateGroup', { rate: fmtC(item.labourRate), group: item.tariefGroep, groupRate: fmtC(groupRate) });
+      }
       case 'kostenEd': {
         if (isRegel) {
           const nup = item.normUnitPrice ?? 0;
           const lab = item.laborPrice ?? 0;
           // Norm zonder loon: de regel rekent norm ÷ capaciteit × prijs; de
           // formule prijs + loon zou dan niet kloppen.
-          if (!(lab > 0 || (item.normQuantity ?? 0) === 0)) return '';
+          if (!isDirectModel(item)) return '';
           return t('common:tooltip.costPerUnitFormula', { price: fmtC(nup), labor: fmtC(lab), result: fmtC(nup + lab) });
         }
         return '';
@@ -328,10 +338,9 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
       case 'unitPrice':
         if (isRegel) {
           if (isWpc) {
+            // Kosten per eenheid zoals de regel echt rekent (ook bij een norm zonder loon).
             const qty = item.quantity ?? 0;
-            const nup = item.normUnitPrice ?? 0;
-            const lab = item.laborPrice ?? 0;
-            return t('common:tooltip.subtotalFormula', { qty: fmtN(qty), costPerUnit: fmtC(nup + lab), result: fmtC(item.unitPrice) });
+            return t('common:tooltip.subtotalFormula', { qty: fmtN(qty), costPerUnit: fmtC(regelParts(item).costPerUnit), result: fmtC(item.unitPrice) });
           }
           const q = item.quantity ?? 0;
           const n = item.normQuantity ?? 0;

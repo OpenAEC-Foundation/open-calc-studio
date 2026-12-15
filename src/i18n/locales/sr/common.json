@@ -327,6 +327,8 @@
     "materialFormula": "мат = цена × количина\nмат = {{price}} × {{qty}}\nмат = {{result}}",
     "resourceCostFormula": "{{label}} = цена × количина\n{{label}} = {{result}}",
     "costPerUnitFormula": "трош/јед = цена + рад/јед\nтрош/јед = {{price}} + {{labor}}\nтрош/јед = {{result}}",
+    "ownRate": "Сопствена сатница: {{rate}} по сату. Унесите A, B или C за тарифу групе.",
+    "ownRateGroup": "Сопствена сатница: {{rate}} по сату, уместо групе {{group}} ({{groupRate}}). Унесите A, B или C за тарифу групе.",
     "subtotalFormula": "међузб = количина × трош/јед\nмеђузб = {{qty}} × {{costPerUnit}}\nмеђузб = {{result}}",
     "unitPriceFormula": "једцена = колич × цнрес\nједцена = {{qty}} × {{resourcePrice}}\nједцена = {{result}}",
     "unitPriceSumRules": "једцена = Σ једцена редова\nједцена = {{result}}",

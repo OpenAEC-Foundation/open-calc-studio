@@ -327,6 +327,8 @@
     "materialFormula": "材料費 = 価格 × 数量\n材料費 = {{price}} × {{qty}}\n材料費 = {{result}}",
     "resourceCostFormula": "{{label}} = 価格 × 数量\n{{label}} = {{result}}",
     "costPerUnitFormula": "単位原価 = 価格 + 単位あたり労務費\n単位原価 = {{price}} + {{labor}}\n単位原価 = {{result}}",
+    "ownRate": "独自の時給：1時間あたり {{rate}}。グループの単価を使うには A、B、C を入力します。",
+    "ownRateGroup": "独自の時給：1時間あたり {{rate}}（グループ {{group}}：{{groupRate}} の代わり）。グループの単価を使うには A、B、C を入力します。",
     "subtotalFormula": "小計 = 数量 × 単位原価\n小計 = {{qty}} × {{costPerUnit}}\n小計 = {{result}}",
     "unitPriceFormula": "単価 = 数量 × 資単\n単価 = {{qty}} × {{resourcePrice}}\n単価 = {{result}}",
     "unitPriceSumRules": "単価 = Σ 計算行の単価\n単価 = {{result}}",

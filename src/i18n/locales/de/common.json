@@ -327,6 +327,8 @@
     "materialFormula": "Material = Preis × Menge\nMaterial = {{price}} × {{qty}}\nMaterial = {{result}}",
     "resourceCostFormula": "{{label}} = Preis × Menge\n{{label}} = {{result}}",
     "costPerUnitFormula": "Kosten/Einh = Preis + Lohn/Einh\nKosten/Einh = {{price}} + {{labor}}\nKosten/Einh = {{result}}",
+    "ownRate": "Eigener Stundenlohn: {{rate}} pro Stunde. Geben Sie A, B oder C ein, um den Gruppentarif zu verwenden.",
+    "ownRateGroup": "Eigener Stundenlohn: {{rate}} pro Stunde, statt Gruppe {{group}} ({{groupRate}}). Geben Sie A, B oder C ein, um den Gruppentarif zu verwenden.",
     "subtotalFormula": "Zwischensumme = Menge × Kosten/Einh\nZwischensumme = {{qty}} × {{costPerUnit}}\nZwischensumme = {{result}}",
     "unitPriceFormula": "EP = Mge × BmPr\nEP = {{qty}} × {{resourcePrice}}\nEP = {{result}}",
     "unitPriceSumRules": "EP = Σ EP der Zeilen\nEP = {{result}}",

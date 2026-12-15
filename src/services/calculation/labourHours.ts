@@ -1,3 +1,4 @@
+import { hasHourlyRate } from './regelParts';
 import type { CostItem } from '@/types/costModel';
 
 /**
@@ -43,7 +44,7 @@ function isHourUnit(unit: string | null | undefined): boolean {
 export function isDirectHourLine(item: CostItem): boolean {
   if (item.rowType !== 'regel' || item.normQuantity != null) return false;
   if (!isHourUnit(item.unit)) return false;
-  return item.resourceType === 'arbeid' || (!!item.tariefGroep && item.resourceType == null);
+  return item.resourceType === 'arbeid' || (hasHourlyRate(item) && item.resourceType == null);
 }
 
 /**
@@ -54,7 +55,7 @@ export function canHaveNormHours(item: CostItem): boolean {
   if (item.rowType !== 'regel' || isDirectHourLine(item)) return false;
   // BC3-percentageregels (middelen/kosten in %): de norm is een percentage.
   if (item.percentageBase || (item.unit ?? '').trim() === '%') return false;
-  return !!item.tariefGroep || item.resourceType === 'arbeid';
+  return hasHourlyRate(item) || item.resourceType === 'arbeid';
 }
 
 /** Een regel waarvan aantal × norm uren zijn. */

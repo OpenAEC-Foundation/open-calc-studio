@@ -329,6 +329,8 @@
     "materialFormula": "materiál = cena × množstvo\nmateriál = {{price}} × {{qty}}\nmateriál = {{result}}",
     "resourceCostFormula": "{{label}} = cena × množstvo\n{{label}} = {{result}}",
     "costPerUnitFormula": "náklady/MJ = cena + mzdy/MJ\nnáklady/MJ = {{price}} + {{labor}}\nnáklady/MJ = {{result}}",
+    "ownRate": "Vlastná hodinová mzda: {{rate}} za hodinu. Zadajte A, B alebo C pre sadzbu skupiny.",
+    "ownRateGroup": "Vlastná hodinová mzda: {{rate}} za hodinu namiesto skupiny {{group}} ({{groupRate}}). Zadajte A, B alebo C pre sadzbu skupiny.",
     "subtotalFormula": "medzisúčet = množstvo × náklady/MJ\nmedzisúčet = {{qty}} × {{costPerUnit}}\nmedzisúčet = {{result}}",
     "unitPriceFormula": "jcena = množ × cenaz\njcena = {{qty}} × {{resourcePrice}}\njcena = {{result}}",
     "unitPriceSumRules": "jcena = Σ jcena kalk. riadkov\njcena = {{result}}",

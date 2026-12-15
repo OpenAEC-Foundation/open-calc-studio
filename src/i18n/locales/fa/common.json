@@ -327,6 +327,8 @@
     "materialFormula": "مصالح = قیمت × مقدار\nمصالح = {{price}} × {{qty}}\nمصالح = {{result}}",
     "resourceCostFormula": "{{label}} = قیمت × مقدار\n{{label}} = {{result}}",
     "costPerUnitFormula": "هزینه/واحد = قیمت + دستمزد/واحد\nهزینه/واحد = {{price}} + {{labor}}\nهزینه/واحد = {{result}}",
+    "ownRate": "دستمزد ساعتی خودتان: {{rate}} در ساعت. برای نرخ گروه A، B یا C را تایپ کنید.",
+    "ownRateGroup": "دستمزد ساعتی خودتان: {{rate}} در ساعت، به جای گروه {{group}} ({{groupRate}}). برای نرخ گروه A، B یا C را تایپ کنید.",
     "subtotalFormula": "جمع جزء = مقدار × هزینه/واحد\nجمع جزء = {{qty}} × {{costPerUnit}}\nجمع جزء = {{result}}",
     "unitPriceFormula": "بهای واحد = مقدار × بهای منبع\nبهای واحد = {{qty}} × {{resourcePrice}}\nبهای واحد = {{result}}",
     "unitPriceSumRules": "بهای واحد = Σ بهای واحد سطرها\nبهای واحد = {{result}}",

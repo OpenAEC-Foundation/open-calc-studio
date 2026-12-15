@@ -327,6 +327,8 @@
     "materialFormula": "anyag = ár × mennyiség\nanyag = {{price}} × {{qty}}\nanyag = {{result}}",
     "resourceCostFormula": "{{label}} = ár × mennyiség\n{{label}} = {{result}}",
     "costPerUnitFormula": "költség/egység = ár + munkadíj/egység\nköltség/egység = {{price}} + {{labor}}\nköltség/egység = {{result}}",
+    "ownRate": "Saját órabér: {{rate}} óránként. Írja be: A, B vagy C a csoport díjához.",
+    "ownRateGroup": "Saját órabér: {{rate}} óránként, a(z) {{group}} csoport ({{groupRate}}) helyett. Írja be: A, B vagy C a csoport díjához.",
     "subtotalFormula": "részösszeg = mennyiség × költség/egység\nrészösszeg = {{qty}} × {{costPerUnit}}\nrészösszeg = {{result}}",
     "unitPriceFormula": "egyár = menny × erfár\negyár = {{qty}} × {{resourcePrice}}\negyár = {{result}}",
     "unitPriceSumRules": "egyár = Σ sorok egyár\negyár = {{result}}",

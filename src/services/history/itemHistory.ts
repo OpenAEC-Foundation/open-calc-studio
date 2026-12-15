@@ -17,7 +17,7 @@ const TRACKED_FIELDS = new Set<string>([
   'code', 'description', 'unit', 'quantity',
   'materialPrice', 'laborPrice', 'notes',
   'normQuantity', 'normFactor', 'normDivisor', 'normUnitPrice',
-  'resourceType', 'tariefGroep', 'verrekenbaar', 'staartPercentage', 'nr',
+  'resourceType', 'tariefGroep', 'labourRate', 'verrekenbaar', 'staartPercentage', 'nr',
 ]);
 
 /** Opeenvolgende bewerkingen van hetzelfde veld binnen dit venster worden samengevoegd. */

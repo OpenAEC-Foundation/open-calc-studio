@@ -327,6 +327,8 @@
     "materialFormula": "materiale = pris × mengde\nmateriale = {{price}} × {{qty}}\nmateriale = {{result}}",
     "resourceCostFormula": "{{label}} = pris × mengde\n{{label}} = {{result}}",
     "costPerUnitFormula": "kostn./enhet = pris + lønn/enhet\nkostn./enhet = {{price}} + {{labor}}\nkostn./enhet = {{result}}",
+    "ownRate": "Egen timelønn: {{rate}} per time. Skriv A, B eller C for å bruke gruppesatsen.",
+    "ownRateGroup": "Egen timelønn: {{rate}} per time, i stedet for gruppe {{group}} ({{groupRate}}). Skriv A, B eller C for å bruke gruppesatsen.",
     "subtotalFormula": "delsum = mengde × kostn./enhet\ndelsum = {{qty}} × {{costPerUnit}}\ndelsum = {{result}}",
     "unitPriceFormula": "epris = mgd × respr\nepris = {{qty}} × {{resourcePrice}}\nepris = {{result}}",
     "unitPriceSumRules": "epris = Σ epris for linjene\nepris = {{result}}",

@@ -139,7 +139,7 @@ function useHoursByGroup() {
       } else {
         const uren = normHours(item);
         g.normUren += uren;
-        g.normBedrag += uren * g.tarief;
+        g.normBedrag += uren * (item.labourRate ?? g.tarief);
       }
     }
     // Lines without a rate group last: they are informative, not editable.

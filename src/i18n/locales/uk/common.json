@@ -327,6 +327,8 @@
     "materialFormula": "мат = ціна × обсяг\nмат = {{price}} × {{qty}}\nмат = {{result}}",
     "resourceCostFormula": "{{label}} = ціна × обсяг\n{{label}} = {{result}}",
     "costPerUnitFormula": "витр/од = ціна + праця/од\nвитр/од = {{price}} + {{labor}}\nвитр/од = {{result}}",
+    "ownRate": "Власна погодинна ставка: {{rate}} за годину. Введіть A, B або C, щоб використати ставку групи.",
+    "ownRateGroup": "Власна погодинна ставка: {{rate}} за годину замість групи {{group}} ({{groupRate}}). Введіть A, B або C, щоб використати ставку групи.",
     "subtotalFormula": "підсум = обсяг × витр/од\nпідсум = {{qty}} × {{costPerUnit}}\nпідсум = {{result}}",
     "unitPriceFormula": "одцін = обсяг × цнрес\nодцін = {{qty}} × {{resourcePrice}}\nодцін = {{result}}",
     "unitPriceSumRules": "одцін = Σ одцін рядків\nодцін = {{result}}",

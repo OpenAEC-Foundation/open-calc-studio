@@ -1,3 +1,4 @@
+import { parseTariefInput } from '@/services/calculation/tariefInput';
 import { useCallback } from 'react';
 import i18next from 'i18next';
 import { useAppStore } from '@/state/appStore';
@@ -117,10 +118,21 @@ export function useGridEditing() {
         case 'vn-select':
           updateItem(item.id, fieldKey, value);
           break;
-        case 'tarief-select':
-          // Leeg = geen tariefgroep (#165): een materieelregel moet zonder groepsloon kunnen.
-          updateItem(item.id, 'tariefGroep', value || null);
+        case 'tarief-select': {
+          // Tar. (#173): een groep (A/B/C) óf een eigen uurloon (getal).
+          // Leeg = geen van beide (#165): een materieelregel moet zonder loon kunnen.
+          const choice = parseTariefInput(value);
+          if (choice === undefined) break;
+          if (choice.kind === 'rate') {
+            // Eerst het eigen loon, dan de groep weg: zo vervalt het loon niet tussendoor.
+            updateItem(item.id, 'labourRate', choice.rate);
+            if (item.tariefGroep) updateItem(item.id, 'tariefGroep', null);
+          } else {
+            if (item.labourRate != null) updateItem(item.id, 'labourRate', null);
+            updateItem(item.id, 'tariefGroep', choice.group);
+          }
           break;
+        }
         case 'resource-select':
           updateItem(item.id, 'resourceType', value || null);
           break;

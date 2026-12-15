@@ -329,6 +329,8 @@
     "materialFormula": "materiał = cena × ilość\nmateriał = {{price}} × {{qty}}\nmateriał = {{result}}",
     "resourceCostFormula": "{{label}} = cena × ilość\n{{label}} = {{result}}",
     "costPerUnitFormula": "koszt/jedn = cena + robocizna/jedn\nkoszt/jedn = {{price}} + {{labor}}\nkoszt/jedn = {{result}}",
+    "ownRate": "Własna stawka godzinowa: {{rate}} za godzinę. Wpisz A, B lub C, aby użyć stawki grupy.",
+    "ownRateGroup": "Własna stawka godzinowa: {{rate}} za godzinę zamiast grupy {{group}} ({{groupRate}}). Wpisz A, B lub C, aby użyć stawki grupy.",
     "subtotalFormula": "suma cz. = ilość × koszt/jedn\nsuma cz. = {{qty}} × {{costPerUnit}}\nsuma cz. = {{result}}",
     "unitPriceFormula": "cenaj = ilość × cenaz\ncenaj = {{qty}} × {{resourcePrice}}\ncenaj = {{result}}",
     "unitPriceSumRules": "cenaj = Σ cenaj nakładów\ncenaj = {{result}}",

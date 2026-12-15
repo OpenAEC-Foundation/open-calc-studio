@@ -327,6 +327,8 @@
     "materialFormula": "ค่าวัสดุ = ราคา × ปริมาณ\nค่าวัสดุ = {{price}} × {{qty}}\nค่าวัสดุ = {{result}}",
     "resourceCostFormula": "{{label}} = ราคา × ปริมาณ\n{{label}} = {{result}}",
     "costPerUnitFormula": "ทุน/หน่วย = ราคา + ค่าแรง/หน่วย\nทุน/หน่วย = {{price}} + {{labor}}\nทุน/หน่วย = {{result}}",
+    "ownRate": "ค่าแรงรายชั่วโมงของตัวเอง: {{rate}} ต่อชั่วโมง พิมพ์ A, B หรือ C เพื่อใช้อัตราของกลุ่ม",
+    "ownRateGroup": "ค่าแรงรายชั่วโมงของตัวเอง: {{rate}} ต่อชั่วโมง แทนกลุ่ม {{group}} ({{groupRate}}) พิมพ์ A, B หรือ C เพื่อใช้อัตราของกลุ่ม",
     "subtotalFormula": "รวมย่อย = ปริมาณ × ทุน/หน่วย\nรวมย่อย = {{qty}} × {{costPerUnit}}\nรวมย่อย = {{result}}",
     "unitPriceFormula": "unitpr = ปริมาณ × rscpr\nunitpr = {{qty}} × {{resourcePrice}}\nunitpr = {{result}}",
     "unitPriceSumRules": "unitpr = Σ unitpr ของบรรทัดคำนวณ\nunitpr = {{result}}",

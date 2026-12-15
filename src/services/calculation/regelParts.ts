@@ -19,18 +19,37 @@ export function isDirectModel(item: Pick<CostItem, 'laborPrice' | 'normQuantity'
   return (item.laborPrice ?? 0) > 0 || (item.normQuantity ?? 0) === 0;
 }
 
+/** Heeft de regel een uurloon: een tariefgroep of een eigen uurloon? */
+export function hasHourlyRate(item: Pick<CostItem, 'tariefGroep' | 'labourRate'>): boolean {
+  return !!item.tariefGroep || item.labourRate != null;
+}
+
 /**
- * Loon per eenheid dat uit norm en groepstarief volgt: norm ÷ capaciteit ×
- * tarief. `undefined` = niets af te leiden, het opgeslagen loon blijft staan
- * (een regel zonder norm heeft een direct ingevuld loon; norm null × tarief
- * zou dat stil wissen bij elke bewerking elders).
+ * Uurloon van een regel: het eigen uurloon als dat er is, anders het tarief
+ * van de groep. `undefined` als de regel geen van beide heeft.
  */
-export function derivedLaborPrice(
-  item: Pick<CostItem, 'rowType' | 'tariefGroep' | 'normQuantity' | 'normFactor'>,
+export function regelHourlyRate(
+  item: Pick<CostItem, 'tariefGroep' | 'labourRate'>,
   rates: Record<string, number>,
 ): number | undefined {
-  if (item.rowType !== 'regel' || !item.tariefGroep || item.normQuantity == null) return undefined;
-  const rate = rates[item.tariefGroep] ?? 0;
+  if (item.labourRate != null) return item.labourRate;
+  if (item.tariefGroep) return rates[item.tariefGroep] ?? 0;
+  return undefined;
+}
+
+/**
+ * Loon per eenheid dat uit norm en uurloon volgt: norm ÷ capaciteit × uurloon.
+ * `undefined` = niets af te leiden, het opgeslagen loon blijft staan (een regel
+ * zonder norm heeft een direct ingevuld loon; norm null × tarief zou dat stil
+ * wissen bij elke bewerking elders).
+ */
+export function derivedLaborPrice(
+  item: Pick<CostItem, 'rowType' | 'tariefGroep' | 'labourRate' | 'normQuantity' | 'normFactor'>,
+  rates: Record<string, number>,
+): number | undefined {
+  if (item.rowType !== 'regel' || item.normQuantity == null) return undefined;
+  const rate = regelHourlyRate(item, rates);
+  if (rate === undefined) return undefined;
   return item.normQuantity / (item.normFactor || 1) * rate;
 }
 

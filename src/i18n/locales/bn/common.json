@@ -327,6 +327,8 @@
     "materialFormula": "সামগ্রী = দাম × পরিমাণ\nসামগ্রী = {{price}} × {{qty}}\nসামগ্রী = {{result}}",
     "resourceCostFormula": "{{label}} = দাম × পরিমাণ\n{{label}} = {{result}}",
     "costPerUnitFormula": "খরচ/একক = দাম + শ্রম/একক\nখরচ/একক = {{price}} + {{labor}}\nখরচ/একক = {{result}}",
+    "ownRate": "নিজস্ব ঘণ্টাপ্রতি মজুরি: ঘণ্টায় {{rate}}। গ্রুপের হার ব্যবহার করতে A, B বা C লিখুন।",
+    "ownRateGroup": "নিজস্ব ঘণ্টাপ্রতি মজুরি: ঘণ্টায় {{rate}}, গ্রুপ {{group}} ({{groupRate}})-এর বদলে। গ্রুপের হার ব্যবহার করতে A, B বা C লিখুন।",
     "subtotalFormula": "উপমোট = পরিমাণ × খরচ/একক\nউপমোট = {{qty}} × {{costPerUnit}}\nউপমোট = {{result}}",
     "unitPriceFormula": "এ.দর = পরিমাণ × রি.দর\nএ.দর = {{qty}} × {{resourcePrice}}\nএ.দর = {{result}}",
     "unitPriceSumRules": "এ.দর = Σ লাইন এ.দর\nএ.দর = {{result}}",

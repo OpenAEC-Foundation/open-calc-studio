@@ -328,6 +328,8 @@
     "materialFormula": "material = preț × cantitate\nmaterial = {{price}} × {{qty}}\nmaterial = {{result}}",
     "resourceCostFormula": "{{label}} = preț × cantitate\n{{label}} = {{result}}",
     "costPerUnitFormula": "cost/unitate = preț + manoperă/unitate\ncost/unitate = {{price}} + {{labor}}\ncost/unitate = {{result}}",
+    "ownRate": "Tarif orar propriu: {{rate}} pe oră. Scrie A, B sau C pentru tariful grupei.",
+    "ownRateGroup": "Tarif orar propriu: {{rate}} pe oră, în loc de grupa {{group}} ({{groupRate}}). Scrie A, B sau C pentru tariful grupei.",
     "subtotalFormula": "subtotal = cantitate × cost/unitate\nsubtotal = {{qty}} × {{costPerUnit}}\nsubtotal = {{result}}",
     "unitPriceFormula": "prun = cant × prres\nprun = {{qty}} × {{resourcePrice}}\nprun = {{result}}",
     "unitPriceSumRules": "prun = Σ prun linii\nprun = {{result}}",

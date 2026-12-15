@@ -327,6 +327,8 @@
     "materialFormula": "materiaali = hinta × määrä\nmateriaali = {{price}} × {{qty}}\nmateriaali = {{result}}",
     "resourceCostFormula": "{{label}} = hinta × määrä\n{{label}} = {{result}}",
     "costPerUnitFormula": "kust./yks. = hinta + työ/yks.\nkust./yks. = {{price}} + {{labor}}\nkust./yks. = {{result}}",
+    "ownRate": "Oma tuntipalkka: {{rate}} tunnilta. Kirjoita A, B tai C käyttääksesi ryhmän taksaa.",
+    "ownRateGroup": "Oma tuntipalkka: {{rate}} tunnilta ryhmän {{group}} ({{groupRate}}) sijaan. Kirjoita A, B tai C käyttääksesi ryhmän taksaa.",
     "subtotalFormula": "välisumma = määrä × kust./yks.\nvälisumma = {{qty}} × {{costPerUnit}}\nvälisumma = {{result}}",
     "unitPriceFormula": "yks.h = määrä × pan.h\nyks.h = {{qty}} × {{resourcePrice}}\nyks.h = {{result}}",
     "unitPriceSumRules": "yks.h = Σ rivien yks.h\nyks.h = {{result}}",

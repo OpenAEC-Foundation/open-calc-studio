@@ -391,6 +391,8 @@
     "materialFormula": "material = price × quantity\nmaterial = {{price}} × {{qty}}\nmaterial = {{result}}",
     "resourceCostFormula": "{{label}} = price × quantity\n{{label}} = {{result}}",
     "costPerUnitFormula": "cost/unit = price + labour/unit\ncost/unit = {{price}} + {{labor}}\ncost/unit = {{result}}",
+    "ownRate": "Own hourly wage: {{rate}} per hour. Type A, B or C to use the group rate.",
+    "ownRateGroup": "Own hourly wage: {{rate}} per hour, instead of group {{group}} ({{groupRate}}). Type A, B or C to use the group rate.",
     "subtotalFormula": "subtotal = quantity × cost/unit\nsubtotal = {{qty}} × {{costPerUnit}}\nsubtotal = {{result}}",
     "unitPriceFormula": "unitpr = qty × rscpr\nunitpr = {{qty}} × {{resourcePrice}}\nunitpr = {{result}}",
     "unitPriceSumRules": "unitpr = Σ line unitpr\nunitpr = {{result}}",

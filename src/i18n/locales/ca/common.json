@@ -327,6 +327,8 @@
     "materialFormula": "material = preu × amidament\nmaterial = {{price}} × {{qty}}\nmaterial = {{result}}",
     "resourceCostFormula": "{{label}} = preu × amidament\n{{label}} = {{result}}",
     "costPerUnitFormula": "cost/u = preu + m.o./u\ncost/u = {{price}} + {{labor}}\ncost/u = {{result}}",
+    "ownRate": "Sou per hora propi: {{rate}} per hora. Escriu A, B o C per fer servir la tarifa del grup.",
+    "ownRateGroup": "Sou per hora propi: {{rate}} per hora, en lloc del grup {{group}} ({{groupRate}}). Escriu A, B o C per fer servir la tarifa del grup.",
     "subtotalFormula": "subtotal = amidament × cost/u\nsubtotal = {{qty}} × {{costPerUnit}}\nsubtotal = {{result}}",
     "unitPriceFormula": "pr.uni = amid × pr.rec\npr.uni = {{qty}} × {{resourcePrice}}\npr.uni = {{result}}",
     "unitPriceSumRules": "pr.uni = Σ pr.uni de les línies\npr.uni = {{result}}",

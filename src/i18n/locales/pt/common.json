@@ -327,6 +327,8 @@
     "materialFormula": "materiais = preço × quantidade\nmateriais = {{price}} × {{qty}}\nmateriais = {{result}}",
     "resourceCostFormula": "{{label}} = preço × quantidade\n{{label}} = {{result}}",
     "costPerUnitFormula": "custo/un = preço + mo/un\ncusto/un = {{price}} + {{labor}}\ncusto/un = {{result}}",
+    "ownRate": "Salário por hora próprio: {{rate}} por hora. Escreva A, B ou C para usar a tarifa do grupo.",
+    "ownRateGroup": "Salário por hora próprio: {{rate}} por hora, em vez do grupo {{group}} ({{groupRate}}). Escreva A, B ou C para usar a tarifa do grupo.",
     "subtotalFormula": "subtotal = quantidade × custo/un\nsubtotal = {{qty}} × {{costPerUnit}}\nsubtotal = {{result}}",
     "unitPriceFormula": "pu = qtd × prrec\npu = {{qty}} × {{resourcePrice}}\npu = {{result}}",
     "unitPriceSumRules": "pu = Σ pu das linhas\npu = {{result}}",

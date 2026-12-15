@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { RESOURCE_TYPE_OPTIONS, resourceTypeLabel } from './resourceTypeLabel';
 import { COST_UNITS, columnFieldKey, getColumnsForView, hiddenByQuantityToggle, isCellEditable, isColumnHidden } from './gridConstants';
 import { formatUnit } from '@/i18n/formatUnit';
-import { formatNumberForEdit } from '@/utils/formatting';
+import { formatCurrency, formatNumberForEdit } from '@/utils/formatting';
+import { effectiveTarieven } from '@/services/calculation/calculator';
 import { useAppStore } from '@/state/appStore';
 import { isContainerRowType } from '@/types/costModel';
 import type { CostItem } from '@/types/costModel';
@@ -38,7 +39,10 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
   const isTekstregelDesc = item.rowType === 'tekstregel' && col.key === 'description';
   const isTextareaDesc = isWitregelDesc || isTekstregelDesc;
 
-  const isSelect = col.type === 'unit-select' || col.type === 'vn-select' || col.type === 'tarief-select' || col.type === 'resource-select';
+  // Tar. is een invoerveld (#173): een groep (A/B/C, als suggestie) of een
+  // eigen uurloon als getal.
+  const isTarief = col.type === 'tarief-select';
+  const isSelect = col.type === 'unit-select' || col.type === 'vn-select' || col.type === 'resource-select';
 
   useEffect(() => {
     if (isSelect) {
@@ -82,6 +86,7 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
       const eigen = (item.materialPrice ?? 0) + (item.laborPrice ?? 0);
       if (eigen !== 0) return formatNumberForEdit(eigen);
     }
+    if (isTarief && item.labourRate != null) return formatNumberForEdit(item.labourRate);
     if (raw === null || raw === undefined) return '';
     if (col.type === 'currency' || col.type === 'number' || col.type === 'computed') {
       // NL-notatie (komma), zodat een ongewijzigde commit exact round-tript;
@@ -297,12 +302,23 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
     );
   }
 
+  const tariefListId = isTarief ? `grid-tarief-${item.id}` : undefined;
+  const rates = isTarief ? effectiveTarieven(schedule) : null;
   return (
+    <>
+    {isTarief && rates && (
+      <datalist id={tariefListId}>
+        {(['A', 'B', 'C'] as const).map((g) => (
+          <option key={g} value={g} label={`${g} · ${formatCurrency(rates[g] ?? 0, schedule.currency)}`} />
+        ))}
+      </datalist>
+    )}
     <input
       ref={inputRef}
       defaultValue={initialValue}
       style={editorStyle}
       className="grid-cell-editor"
+      list={tariefListId}
       onBlur={(e) => {
         commitIfChanged(e.target.value);
         stopEditing();
@@ -335,5 +351,6 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
         }
       }}
     />
+    </>
   );
 };

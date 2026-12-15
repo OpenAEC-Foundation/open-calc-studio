@@ -327,6 +327,8 @@
     "materialFormula": "vật liệu = giá × khối lượng\nvật liệu = {{price}} × {{qty}}\nvật liệu = {{result}}",
     "resourceCostFormula": "{{label}} = giá × khối lượng\n{{label}} = {{result}}",
     "costPerUnitFormula": "cp/đv = giá + nhân công/đv\ncp/đv = {{price}} + {{labor}}\ncp/đv = {{result}}",
+    "ownRate": "Lương giờ riêng: {{rate}} mỗi giờ. Gõ A, B hoặc C để dùng mức của nhóm.",
+    "ownRateGroup": "Lương giờ riêng: {{rate}} mỗi giờ, thay cho nhóm {{group}} ({{groupRate}}). Gõ A, B hoặc C để dùng mức của nhóm.",
     "subtotalFormula": "cộng = khối lượng × cp/đv\ncộng = {{qty}} × {{costPerUnit}}\ncộng = {{result}}",
     "unitPriceFormula": "unitpr = kl × rscpr\nunitpr = {{qty}} × {{resourcePrice}}\nunitpr = {{result}}",
     "unitPriceSumRules": "unitpr = Σ unitpr các dòng tính toán\nunitpr = {{result}}",

@@ -361,6 +361,8 @@
     "materialFormula": "materiaal = prijs × aantal\nmateriaal = {{price}} × {{qty}}\nmateriaal = {{result}}",
     "resourceCostFormula": "{{label}} = prijs × aantal\n{{label}} = {{result}}",
     "costPerUnitFormula": "kosteneh = prijs + loon/eh\nkosteneh = {{price}} + {{labor}}\nkosteneh = {{result}}",
+    "ownRate": "Eigen uurloon: {{rate}} per uur. Typ A, B of C om het groepstarief te gebruiken.",
+    "ownRateGroup": "Eigen uurloon: {{rate}} per uur, in plaats van groep {{group}} ({{groupRate}}). Typ A, B of C om het groepstarief te gebruiken.",
     "subtotalFormula": "subtotaal = aantal × kosteneh\nsubtotaal = {{qty}} × {{costPerUnit}}\nsubtotaal = {{result}}",
     "unitPriceFormula": "ehprs = hoev × pmddl\nehprs = {{qty}} × {{resourcePrice}}\nehprs = {{result}}",
     "unitPriceSumRules": "ehprs = Σ regel ehprs\nehprs = {{result}}",

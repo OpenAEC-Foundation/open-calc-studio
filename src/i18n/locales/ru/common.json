@@ -327,6 +327,8 @@
     "materialFormula": "мат = цена × объём\nмат = {{price}} × {{qty}}\nмат = {{result}}",
     "resourceCostFormula": "{{label}} = цена × объём\n{{label}} = {{result}}",
     "costPerUnitFormula": "затр/ед = цена + труд/ед\nзатр/ед = {{price}} + {{labor}}\nзатр/ед = {{result}}",
+    "ownRate": "Своя почасовая ставка: {{rate}} в час. Введите A, B или C, чтобы использовать ставку группы.",
+    "ownRateGroup": "Своя почасовая ставка: {{rate}} в час вместо группы {{group}} ({{groupRate}}). Введите A, B или C, чтобы использовать ставку группы.",
     "subtotalFormula": "подытог = объём × затр/ед\nподытог = {{qty}} × {{costPerUnit}}\nподытог = {{result}}",
     "unitPriceFormula": "едцен = объём × цнрес\nедцен = {{qty}} × {{resourcePrice}}\nедцен = {{result}}",
     "unitPriceSumRules": "едцен = Σ едцен строк\nедцен = {{result}}",

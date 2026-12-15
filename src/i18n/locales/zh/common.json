@@ -327,6 +327,8 @@
     "materialFormula": "材料费 = 价格 × 工程量\n材料费 = {{price}} × {{qty}}\n材料费 = {{result}}",
     "resourceCostFormula": "{{label}} = 价格 × 工程量\n{{label}} = {{result}}",
     "costPerUnitFormula": "单位成本 = 价格 + 单位人工费\n单位成本 = {{price}} + {{labor}}\n单位成本 = {{result}}",
+    "ownRate": "自定时薪：每小时 {{rate}}。输入 A、B 或 C 以使用组别费率。",
+    "ownRateGroup": "自定时薪：每小时 {{rate}}，代替组别 {{group}}（{{groupRate}}）。输入 A、B 或 C 以使用组别费率。",
     "subtotalFormula": "小计 = 工程量 × 单位成本\n小计 = {{qty}} × {{costPerUnit}}\n小计 = {{result}}",
     "unitPriceFormula": "单价 = 工程量 × 资源价\n单价 = {{qty}} × {{resourcePrice}}\n单价 = {{result}}",
     "unitPriceSumRules": "单价 = Σ 计算行单价\n单价 = {{result}}",

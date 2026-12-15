@@ -327,6 +327,8 @@
     "materialFormula": "재료비 = 가격 × 수량\n재료비 = {{price}} × {{qty}}\n재료비 = {{result}}",
     "resourceCostFormula": "{{label}} = 가격 × 수량\n{{label}} = {{result}}",
     "costPerUnitFormula": "단위원가 = 가격 + 단위당 노무비\n단위원가 = {{price}} + {{labor}}\n단위원가 = {{result}}",
+    "ownRate": "자체 시급: 시간당 {{rate}}. 그룹 요율을 쓰려면 A, B 또는 C를 입력하세요.",
+    "ownRateGroup": "자체 시급: 시간당 {{rate}}, 그룹 {{group}}({{groupRate}}) 대신. 그룹 요율을 쓰려면 A, B 또는 C를 입력하세요.",
     "subtotalFormula": "소계 = 수량 × 단위원가\n소계 = {{qty}} × {{costPerUnit}}\n소계 = {{result}}",
     "unitPriceFormula": "단가 = 수량 × 자원가\n단가 = {{qty}} × {{resourcePrice}}\n단가 = {{result}}",
     "unitPriceSumRules": "단가 = Σ 계산 행 단가\n단가 = {{result}}",

@@ -327,6 +327,8 @@
     "materialFormula": "matériaux = prix × quantité\nmatériaux = {{price}} × {{qty}}\nmatériaux = {{result}}",
     "resourceCostFormula": "{{label}} = prix × quantité\n{{label}} = {{result}}",
     "costPerUnitFormula": "coût/u = prix + MO/u\ncoût/u = {{price}} + {{labor}}\ncoût/u = {{result}}",
+    "ownRate": "Taux horaire propre : {{rate}} par heure. Tapez A, B ou C pour utiliser le taux du groupe.",
+    "ownRateGroup": "Taux horaire propre : {{rate}} par heure, au lieu du groupe {{group}} ({{groupRate}}). Tapez A, B ou C pour utiliser le taux du groupe.",
     "subtotalFormula": "sous-total = quantité × coût/u\nsous-total = {{qty}} × {{costPerUnit}}\nsous-total = {{result}}",
     "unitPriceFormula": "pu = qté × pxres\npu = {{qty}} × {{resourcePrice}}\npu = {{result}}",
     "unitPriceSumRules": "pu = Σ pu des lignes\npu = {{result}}",

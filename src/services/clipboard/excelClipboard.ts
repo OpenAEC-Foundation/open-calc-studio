@@ -106,7 +106,8 @@ export function getGridCellDisplayValue(item: CostItem, colKey: string, postHour
     case 'total':
       return formatCurrency(item.total);
     case 'tarief':
-      return isRegel ? (item.tariefGroep ?? '') : '';
+      // Eigen uurloon (#173) als getal, anders de groep: zoals in de cel.
+      return isRegel ? (item.labourRate != null ? formatNumber(item.labourRate) : (item.tariefGroep ?? '')) : '';
     case 'resourceType':
       return isRegel && item.resourceType ? resourceTypeLabel(item.resourceType, i18next.t.bind(i18next)) : '';
     default:

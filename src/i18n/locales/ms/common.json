@@ -327,6 +327,8 @@
     "materialFormula": "bahan = harga × kuantiti\nbahan = {{price}} × {{qty}}\nbahan = {{result}}",
     "resourceCostFormula": "{{label}} = harga × kuantiti\n{{label}} = {{result}}",
     "costPerUnitFormula": "kos/unit = harga + buruh/unit\nkos/unit = {{price}} + {{labor}}\nkos/unit = {{result}}",
+    "ownRate": "Upah sejam sendiri: {{rate}} sejam. Taip A, B atau C untuk guna kadar kumpulan.",
+    "ownRateGroup": "Upah sejam sendiri: {{rate}} sejam, menggantikan kumpulan {{group}} ({{groupRate}}). Taip A, B atau C untuk guna kadar kumpulan.",
     "subtotalFormula": "jumlah kecil = kuantiti × kos/unit\njumlah kecil = {{qty}} × {{costPerUnit}}\njumlah kecil = {{result}}",
     "unitPriceFormula": "hunit = kuan × hsum\nhunit = {{qty}} × {{resourcePrice}}\nhunit = {{result}}",
     "unitPriceSumRules": "hunit = Σ hunit baris\nhunit = {{result}}",

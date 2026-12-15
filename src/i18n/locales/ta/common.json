@@ -327,6 +327,8 @@
     "materialFormula": "பொருள் = விலை × அளவு\nபொருள் = {{price}} × {{qty}}\nபொருள் = {{result}}",
     "resourceCostFormula": "{{label}} = விலை × அளவு\n{{label}} = {{result}}",
     "costPerUnitFormula": "செலவு/அலகு = விலை + கூலி/அலகு\nசெலவு/அலகு = {{price}} + {{labor}}\nசெலவு/அலகு = {{result}}",
+    "ownRate": "சொந்த மணிநேர ஊதியம்: மணிக்கு {{rate}}. குழு விகிதத்தைப் பயன்படுத்த A, B அல்லது C என தட்டச்சு செய்யவும்.",
+    "ownRateGroup": "சொந்த மணிநேர ஊதியம்: மணிக்கு {{rate}}, குழு {{group}} ({{groupRate}}) க்கு பதிலாக. குழு விகிதத்தைப் பயன்படுத்த A, B அல்லது C என தட்டச்சு செய்யவும்.",
     "subtotalFormula": "உபமொத்தம் = அளவு × செலவு/அலகு\nஉபமொத்தம் = {{qty}} × {{costPerUnit}}\nஉபமொத்தம் = {{result}}",
     "unitPriceFormula": "அ.வி = அளவு × வ.வி\nஅ.வி = {{qty}} × {{resourcePrice}}\nஅ.வி = {{result}}",
     "unitPriceSumRules": "அ.வி = Σ வரி அ.வி\nஅ.வி = {{result}}",

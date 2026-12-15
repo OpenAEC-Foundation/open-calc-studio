@@ -327,6 +327,8 @@
     "materialFormula": "malzeme = fiyat \u00D7 miktar\nmalzeme = {{price}} \u00D7 {{qty}}\nmalzeme = {{result}}",
     "resourceCostFormula": "{{label}} = fiyat \u00D7 miktar\n{{label}} = {{result}}",
     "costPerUnitFormula": "maliyet/birim = fiyat + işçilik/birim\nmaliyet/birim = {{price}} + {{labor}}\nmaliyet/birim = {{result}}",
+    "ownRate": "Kendi saat ücreti: saatte {{rate}}. Grup ücretini kullanmak için A, B veya C yazın.",
+    "ownRateGroup": "Kendi saat ücreti: saatte {{rate}}, {{group}} grubu ({{groupRate}}) yerine. Grup ücretini kullanmak için A, B veya C yazın.",
     "subtotalFormula": "ara toplam = miktar \u00D7 maliyet/birim\nara toplam = {{qty}} \u00D7 {{costPerUnit}}\nara toplam = {{result}}",
     "unitPriceFormula": "brmfy = mik \u00D7 kynfy\nbrmfy = {{qty}} \u00D7 {{resourcePrice}}\nbrmfy = {{result}}",
     "unitPriceSumRules": "brmfy = \u03A3 satır brmfy\nbrmfy = {{result}}",

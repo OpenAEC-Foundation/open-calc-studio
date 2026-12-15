@@ -327,6 +327,8 @@
     "materialFormula": "سامان = قیمت × مقدار\nسامان = {{price}} × {{qty}}\nسامان = {{result}}",
     "resourceCostFormula": "{{label}} = قیمت × مقدار\n{{label}} = {{result}}",
     "costPerUnitFormula": "لاگت/اکائی = قیمت + مزدوری/اکائی\nلاگت/اکائی = {{price}} + {{labor}}\nلاگت/اکائی = {{result}}",
+    "ownRate": "اپنی فی گھنٹہ اجرت: {{rate}} فی گھنٹہ۔ گروپ کی شرح کے لیے A، B یا C لکھیں۔",
+    "ownRateGroup": "اپنی فی گھنٹہ اجرت: {{rate}} فی گھنٹہ، گروپ {{group}} ({{groupRate}}) کی جگہ۔ گروپ کی شرح کے لیے A، B یا C لکھیں۔",
     "subtotalFormula": "ذیلی میزان = مقدار × لاگت/اکائی\nذیلی میزان = {{qty}} × {{costPerUnit}}\nذیلی میزان = {{result}}",
     "unitPriceFormula": "فی اکائی نرخ = مقدار × وسیلہ نرخ\nفی اکائی نرخ = {{qty}} × {{resourcePrice}}\nفی اکائی نرخ = {{result}}",
     "unitPriceSumRules": "فی اکائی نرخ = Σ سطروں کے فی اکائی نرخ\nفی اکائی نرخ = {{result}}",

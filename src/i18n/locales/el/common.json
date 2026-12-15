@@ -327,6 +327,8 @@
     "materialFormula": "υλικά = τιμή × ποσότητα\nυλικά = {{price}} × {{qty}}\nυλικά = {{result}}",
     "resourceCostFormula": "{{label}} = τιμή × ποσότητα\n{{label}} = {{result}}",
     "costPerUnitFormula": "κόστος/μον = τιμή + εργατικά/μον\nκόστος/μον = {{price}} + {{labor}}\nκόστος/μον = {{result}}",
+    "ownRate": "Δική σας ωριαία αμοιβή: {{rate}} ανά ώρα. Πληκτρολογήστε A, B ή C για τη χρέωση της ομάδας.",
+    "ownRateGroup": "Δική σας ωριαία αμοιβή: {{rate}} ανά ώρα, αντί για την ομάδα {{group}} ({{groupRate}}). Πληκτρολογήστε A, B ή C για τη χρέωση της ομάδας.",
     "subtotalFormula": "μερικό σύνολο = ποσότητα × κόστος/μον\nμερικό σύνολο = {{qty}} × {{costPerUnit}}\nμερικό σύνολο = {{result}}",
     "unitPriceFormula": "τ.μον = ποσ × τ.πόρ\nτ.μον = {{qty}} × {{resourcePrice}}\nτ.μον = {{result}}",
     "unitPriceSumRules": "τ.μον = Σ τ.μον γραμμών\nτ.μον = {{result}}",

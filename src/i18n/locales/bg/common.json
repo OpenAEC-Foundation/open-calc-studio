@@ -327,6 +327,8 @@
     "materialFormula": "мат = цена × количество\nмат = {{price}} × {{qty}}\nмат = {{result}}",
     "resourceCostFormula": "{{label}} = цена × количество\n{{label}} = {{result}}",
     "costPerUnitFormula": "разх/ед = цена + труд/ед\nразх/ед = {{price}} + {{labor}}\nразх/ед = {{result}}",
+    "ownRate": "Собствена часова ставка: {{rate}} на час. Въведете A, B или C за ставката на групата.",
+    "ownRateGroup": "Собствена часова ставка: {{rate}} на час вместо група {{group}} ({{groupRate}}). Въведете A, B или C за ставката на групата.",
     "subtotalFormula": "межд = количество × разх/ед\nмежд = {{qty}} × {{costPerUnit}}\nмежд = {{result}}",
     "unitPriceFormula": "едцена = колич × цнрес\nедцена = {{qty}} × {{resourcePrice}}\nедцена = {{result}}",
     "unitPriceSumRules": "едцена = Σ едцена на редовете\nедцена = {{result}}",

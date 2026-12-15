@@ -327,6 +327,8 @@
     "materialFormula": "bahan = harga × volume\nbahan = {{price}} × {{qty}}\nbahan = {{result}}",
     "resourceCostFormula": "{{label}} = harga × volume\n{{label}} = {{result}}",
     "costPerUnitFormula": "biaya/satuan = harga + upah/satuan\nbiaya/satuan = {{price}} + {{labor}}\nbiaya/satuan = {{result}}",
+    "ownRate": "Upah per jam sendiri: {{rate}} per jam. Ketik A, B, atau C untuk memakai tarif grup.",
+    "ownRateGroup": "Upah per jam sendiri: {{rate}} per jam, menggantikan grup {{group}} ({{groupRate}}). Ketik A, B, atau C untuk memakai tarif grup.",
     "subtotalFormula": "subtotal = volume × biaya/satuan\nsubtotal = {{qty}} × {{costPerUnit}}\nsubtotal = {{result}}",
     "unitPriceFormula": "hsat = vol × hsd\nhsat = {{qty}} × {{resourcePrice}}\nhsat = {{result}}",
     "unitPriceSumRules": "hsat = Σ hsat baris\nhsat = {{result}}",
