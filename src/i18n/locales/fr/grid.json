@@ -220,6 +220,7 @@
     "noReducedRate": "{{country}} n'a pas de taux réduit de {{name}} pour la construction : les lignes marquées « Taux de TVA réduit » sont soumises à {{rate}} %.",
     "roundingOff": "aucun",
     "roundingCustom": "saisi",
+    "hoursAllFixed": "Toutes les heures de ce chapitre ({{fixed}}) sont fixes : elles n’ont pas de norme, donc elles ne sont pas mises à l’échelle. Modifiez les heures sur les lignes elles-mêmes.",
     "hoursBelowFixed": "Ce chapitre a déjà {{fixed}} heures sans norme (par exemple unité h avec son propre taux horaire). Elles ne sont pas mises à l’échelle : saisissez au moins {{fixed}}."
   },
   "undo": {

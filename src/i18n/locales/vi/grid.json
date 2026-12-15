@@ -220,6 +220,7 @@
     "noReducedRate": "{{country}} không có thuế suất {{name}} giảm cho xây dựng: các dòng được đánh dấu \"Thuế suất GTGT thấp\" chịu {{rate}}%.",
     "roundingOff": "không",
     "roundingCustom": "tự nhập",
+    "hoursAllFixed": "Tất cả số giờ trong chương này ({{fixed}}) là cố định: chúng không có định mức nên không được điều chỉnh theo tỷ lệ. Hãy sửa số giờ ngay trên các dòng.",
     "hoursBelowFixed": "Chương này đã có {{fixed}} giờ không có định mức (ví dụ đơn vị giờ với đơn giá giờ riêng). Số giờ đó không được điều chỉnh theo tỷ lệ, vì vậy hãy nhập ít nhất {{fixed}}."
   },
   "undo": {

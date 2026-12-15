@@ -220,6 +220,7 @@
     "noReducedRate": "{{country}} no tiene un tipo reducido de {{name}} para la construcción: las filas marcadas con «Tipo de IVA reducido» pagan el {{rate}} %.",
     "roundingOff": "ninguno",
     "roundingCustom": "propio",
+    "hoursAllFixed": "Todas las horas de este capítulo ({{fixed}}) son fijas: no tienen norma, así que no se escalan. Cambie las horas en las propias líneas.",
     "hoursBelowFixed": "Este capítulo ya tiene {{fixed}} horas sin norma (por ejemplo, unidad h con salario propio). No se escalan, así que escriba al menos {{fixed}}."
   },
   "undo": {

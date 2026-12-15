@@ -220,6 +220,7 @@
     "noReducedRate": "{{country}} inşaat için indirimli {{name}} oranı uygulamıyor: \"Düşük KDV oranı\" ile işaretlenen satırlara %{{rate}} uygulanır.",
     "roundingOff": "yok",
     "roundingCustom": "özel",
+    "hoursAllFixed": "Bu bölümdeki tüm saatler ({{fixed}}) sabittir: normları yoktur, bu yüzden ölçeklenmezler. Saatleri satırların kendisinde değiştirin.",
     "hoursBelowFixed": "Bu bölümde zaten normsuz {{fixed}} saat var (örneğin kendi saat ücretiyle saat birimi). Bunlar ölçeklenmez, bu yüzden en az {{fixed}} yazın."
   },
   "undo": {

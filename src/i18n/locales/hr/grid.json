@@ -220,6 +220,7 @@
     "noReducedRate": "{{country}} nema sniženu stopu {{name}} za graditeljstvo: na retke označene sa „Snižena stopa PDV-a” primjenjuje se {{rate}} %.",
     "roundingOff": "bez",
     "roundingCustom": "vlastito",
+    "hoursAllFixed": "Svi sati u ovom poglavlju ({{fixed}}) su fiksni: nemaju normu, pa se ne skaliraju. Promijenite sate na samim stavkama.",
     "hoursBelowFixed": "Ovo poglavlje već ima {{fixed}} sati bez norme (npr. jedinica h s vlastitom satnicom). Oni se ne skaliraju, pa upišite najmanje {{fixed}}."
   },
   "undo": {

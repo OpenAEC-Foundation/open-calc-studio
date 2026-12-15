@@ -220,6 +220,7 @@
     "noReducedRate": "{{country}} har ingen reducerad {{name}}-sats för byggnation: rader markerade med ”Låg momssats” betalar {{rate}} %.",
     "roundingOff": "ingen",
     "roundingCustom": "eget",
+    "hoursAllFixed": "Alla timmar i det här kapitlet ({{fixed}}) är fasta: de har ingen norm, så de skalas inte. Ändra timmarna på själva raderna.",
     "hoursBelowFixed": "Det här kapitlet har redan {{fixed}} timmar utan norm (t.ex. enhet tim med egen timlön). De skalas inte, så skriv minst {{fixed}}."
   },
   "undo": {

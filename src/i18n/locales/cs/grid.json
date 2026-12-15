@@ -220,6 +220,7 @@
     "noReducedRate": "Země {{country}} nemá pro stavebnictví sníženou sazbu {{name}}: na řádky označené „Snížená sazba DPH“ se uplatní {{rate}} %.",
     "roundingOff": "žádné",
     "roundingCustom": "vlastní",
+    "hoursAllFixed": "Všechny hodiny v této kapitole ({{fixed}}) jsou pevné: nemají normu, takže se nepřepočítávají. Změňte hodiny přímo na řádcích.",
     "hoursBelowFixed": "Tato kapitola už má {{fixed}} hodin bez normy (např. jednotka h s vlastní hodinovou mzdou). Ty se nepřepočítávají, zadejte proto alespoň {{fixed}}."
   },
   "undo": {

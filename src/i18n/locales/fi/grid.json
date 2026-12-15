@@ -220,6 +220,7 @@
     "noReducedRate": "Maalla {{country}} ei ole rakentamiselle alennettua {{name}}-kantaa: riveillä, joiden merkintä on ”Alennettu alv-kanta”, kanta on {{rate}} %.",
     "roundingOff": "ei",
     "roundingCustom": "oma",
+    "hoursAllFixed": "Kaikki tämän luvun tunnit ({{fixed}}) ovat kiinteitä: niillä ei ole normia, joten niitä ei skaalata. Muuta tunnit itse riveillä.",
     "hoursBelowFixed": "Tässä luvussa on jo {{fixed}} tuntia ilman normia (esim. yksikkö h omalla tuntipalkalla). Niitä ei skaalata, joten kirjoita vähintään {{fixed}}."
   },
   "undo": {

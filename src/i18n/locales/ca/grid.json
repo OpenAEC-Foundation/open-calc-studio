@@ -220,6 +220,7 @@
     "noReducedRate": "{{country}} no té cap tipus reduït de {{name}} per a la construcció: les files marcades amb «Tipus d'IVA reduït» paguen un {{rate}} %.",
     "roundingOff": "cap",
     "roundingCustom": "propi",
+    "hoursAllFixed": "Totes les hores d’aquest capítol ({{fixed}}) són fixes: no tenen norma, per tant no s’escalen. Canvieu les hores a les mateixes línies.",
     "hoursBelowFixed": "Aquest capítol ja té {{fixed}} hores sense norma (per exemple unitat h amb sou propi). No s’escalen, així que escriviu com a mínim {{fixed}}."
   },
   "undo": {

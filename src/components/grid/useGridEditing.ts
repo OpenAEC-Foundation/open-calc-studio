@@ -5,7 +5,7 @@ import { isHoursColumn, getColumnsForView, columnFieldKey } from './gridConstant
 import { parseNumericInput } from '@/utils/numericInput';
 import { measurementDecimalsOf, quantityMatchesLines, sameQuantity } from '@/services/measurement/measurementLines';
 import type { CostItem, CostUnit } from '@/types/costModel';
-import { fixedUrenForChapter } from '@/services/calculation/urenProrate';
+import { fixedUrenForChapter, totalUrenForChapter } from '@/services/calculation/urenProrate';
 import { variantItems } from '@/services/grid/variantScope';
 import { formatNumber } from '@/utils/formatting';
 
@@ -32,6 +32,14 @@ export function useGridEditing() {
           const scope = schedule?.branchesEnabled && schedule.activeBranchId
             ? new Set(variantItems(items, schedule).map((it) => it.id)) : undefined;
           const fixed = fixedUrenForChapter(items, chapterId, scope);
+          // Alleen vaste uren: dan schaalt er niets, ook niet naar boven.
+          const normUren = totalUrenForChapter(scope ? items.filter((it) => scope.has(it.id)) : items, chapterId);
+          if (fixed > 0 && normUren === 0) {
+            if (Math.abs(newTotal - fixed) > 1e-9) {
+              window.alert(i18next.t('grid:staart.hoursAllFixed', { fixed: formatNumber(fixed) }));
+            }
+            return;
+          }
           if (fixed > 0 && newTotal < fixed) {
             window.alert(i18next.t('grid:staart.hoursBelowFixed', { fixed: formatNumber(fixed) }));
             return;

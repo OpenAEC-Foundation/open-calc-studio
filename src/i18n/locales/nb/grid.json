@@ -220,6 +220,7 @@
     "noReducedRate": "{{country}} har ingen redusert {{name}}-sats for bygg: rader merket «Lav mva.-sats» betaler {{rate}} %.",
     "roundingOff": "ingen",
     "roundingCustom": "eget",
+    "hoursAllFixed": "Alle timene i dette kapittelet ({{fixed}}) er faste: de har ingen norm, så de skaleres ikke. Endre timene på selve linjene.",
     "hoursBelowFixed": "Dette kapittelet har allerede {{fixed}} timer uten norm (f.eks. enhet time med egen timelønn). De skaleres ikke, så skriv minst {{fixed}}."
   },
   "undo": {
