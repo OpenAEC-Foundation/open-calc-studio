@@ -1,4 +1,15 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "tariefChoice": {
+    "title": "Tarifna skupina {{group}}",
+    "now": "Ovaj redak koristi normu kao potrošnju: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "S tarifnom skupinom norma postaje sati po {{unit}}. Što želite učiniti?",
+    "separate": "Dodaj zaseban redak rada",
+    "separateHint": "Ovaj redak ostaje {{before}}. Ispod njega dodaje se redak rada sa skupinom {{group}}; ondje upisujete sate po {{unit}}.",
+    "hours": "Norma postaje sati na ovom retku",
+    "hoursHint": "{{type}} postaje {{qty}} × {{price}} = {{priced}}, rad {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Ukupno {{after}}.",
+    "labourLine": "{{name}} (rad)"
+  },
   "columns": {
     "id": "ID",
     "type": "Vrsta",
@@ -224,6 +235,7 @@
     "hoursBelowFixed": "Ovo poglavlje već ima {{fixed}} sati bez norme (npr. jedinica h s vlastitom satnicom). Oni se ne skaliraju, pa upišite najmanje {{fixed}}."
   },
   "undo": {
+    "labourLine": "Dodaj redak rada",
     "moveRow": "Premještanje retka",
     "moveToChapter": "Premještanje u poglavlje",
     "vatRate": "Stopa PDV-a",

@@ -13,7 +13,8 @@ import { formatUnit } from '@/i18n/formatUnit';
 import { resolvePdfQuantity } from '@/services/pdf/pdfWorkspace';
 import { getPostHours } from '@/services/grid/postHours';
 import { useVariantItems } from '@/hooks/useVariantItems';
-import { isDirectHourLine, regelHours } from '@/services/calculation/labourHours';
+import { isDirectHourLine, isNormHourLine, regelHours } from '@/services/calculation/labourHours';
+import { effectiveTarieven } from '@/services/calculation/calculator';
 import { uiText } from '@/i18n/uiText';
 import { resourceTypeLabel } from './resourceTypeLabel';
 import { regelKostenEd } from '@/services/grid/cellValue';
@@ -52,6 +53,7 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
   const branches = useAppStore(s => s.schedule.branches);
   // Bedragen met het aantal decimalen van de begrotingsvaluta (JPY 0, EUR 2).
   const currency = useAppStore((s) => s.schedule.currency);
+  const eigenTarieven = useAppStore((s) => s.schedule.tarieven);
   const pdfWorkspace = useAppStore((s) =>
     (isHoursColumn(column.key) || column.key === 'quantity') && item.quantityLink?.source === 'pdf'
       ? s.schedule.pdfWorkspace : undefined);
@@ -167,7 +169,13 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
         if (rt.startsWith('staart_')) return item.quantity != null ? `${item.quantity}%` : '';
         return (isRegel || isBgr || isBwk) ? formatNumber(item.quantity) : '';
       case 'productienorm':
-        return isRegel ? formatNumber(item.normQuantity) : '';
+        if (!isRegel) return '';
+        // UI-2: een norm in uren zegt dat erbij ("0,5 u/m²"); een verbruiksnorm
+        // (2 kg per m²) blijft een kaal getal. Zo zie je welke van de twee het is.
+        if (gridView === 'wpcalc' && isNormHourLine(item)) {
+          return t('grid:normHoursPer', { norm: formatNumber(item.normQuantity), unit: formatUnit(item.unit, t) });
+        }
+        return formatNumber(item.normQuantity);
       case 'productiecapaciteit':
         return isRegel ? formatNumber(item.normFactor) : '';
       case 'hoeveelheid': {
@@ -288,12 +296,28 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
           const n = item.normQuantity ?? 0;
           const c = item.normFactor ?? 1;
           const hv = q * n / (c || 1);
+          // UI-2 heeft geen kolom Capaciteit; deelt de regel er wel door, dan zegt de uitleg dat.
+          if (isWpc && (c || 1) !== 1) return t('common:tooltip.hoursFormulaCap', { qty: fmtN(item.quantity), norm: fmtN(item.normQuantity), cap: fmtN(c), result: formatNumber(hv) });
           if (isWpc) return t('common:tooltip.hoursFormula', { qty: fmtN(item.quantity), norm: fmtN(item.normQuantity), result: formatNumber(hv) });
           return t('common:tooltip.quantityFormula', { qty: fmtN(item.quantity), norm: fmtN(item.normQuantity), cap: fmtN(item.normFactor), result: formatNumber(hv) });
         }
         if (isPostHoursCell) return '';
         if (isBgr || isBwk) return t('common:tooltip.quantityDirect', { qty: fmtN(item.quantity) });
         return '';
+      case 'productienorm':
+        // UI-2: zeg wat de norm hier is. Met loon zijn het uren per eenheid,
+        // zonder loon verbruik (en geldt de prijs per eenheid van dat verbruik).
+        if (!isRegel || !isWpc || !item.normQuantity) return column.tooltip ?? '';
+        if (isNormHourLine(item)) return t('common:tooltip.normHours', { unit: formatUnit(item.unit, t), hours: formatNumber(regelHours(item)) });
+        return t('common:tooltip.normUse', { unit: formatUnit(item.unit, t) });
+      case 'tarief': {
+        if (!isRegel || !item.tariefGroep) return column.tooltip ?? '';
+        const rate = effectiveTarieven({ tarieven: eigenTarieven })[item.tariefGroep] ?? 0;
+        // Zonder norm rekent de groep niet mee: dan is het alleen een label (#168).
+        if (!item.normQuantity) return t('common:tooltip.tariefUnused', { group: item.tariefGroep, rate: fmtC(rate) });
+        const perUnit = item.normQuantity / (item.normFactor || 1);
+        return t('common:tooltip.tarief', { group: item.tariefGroep, rate: fmtC(rate), unit: formatUnit(item.unit, t), norm: fmtN(perUnit), labour: fmtC(perUnit * rate) });
+      }
       case 'normUnitPrice':
         if (isRegel && isWpc) return t('common:tooltip.materialPricePerUnit', { price: fmtC(item.normUnitPrice) });
         return isRegel ? t('common:tooltip.resourcePrice', { price: fmtC(item.normUnitPrice) }) : '';
@@ -301,12 +325,23 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
         if (!isRegel || !resourceTotals) return '';
         const lab = item.laborPrice ?? 0;
         const qty = item.quantity ?? 0;
+        // Een arbeidsregel zet ook zijn prijs onder Loon: dan klopt "loon per
+        // eenheid × aantal" niet en noemen we alleen de uitkomst.
+        if (item.resourceType === 'arbeid' || !(lab > 0)) {
+          return t('common:tooltip.resourceCostFormula', { label: t('columns.labour'), result: fmtC(resourceTotals.arbeidTotal || 0) });
+        }
         return t('common:tooltip.laborFormula', { laborPrice: fmtC(lab), qty: fmtN(qty), result: fmtC(resourceTotals.arbeidTotal || 0) });
       }
       case 'materiaalTotal': {
         if (!isRegel || !resourceTotals) return '';
         const nup = item.normUnitPrice ?? 0;
         const qty = item.quantity ?? 0;
+        const norm = item.normQuantity ?? 0;
+        // Verbruiksnorm zonder loon: aantal × norm ÷ capaciteit × prijs (calcRegel).
+        if (!((item.laborPrice ?? 0) > 0) && norm !== 0) {
+          const cap = item.normFactor || 1;
+          return t('common:tooltip.materialNormFormula', { qty: fmtN(qty), norm: fmtN(cap !== 1 ? norm / cap : norm), price: fmtC(nup), result: fmtC(resourceTotals.materiaalTotal || 0) });
+        }
         return t('common:tooltip.materialFormula', { price: fmtC(nup), qty: fmtN(qty), result: fmtC(resourceTotals.materiaalTotal || 0) });
       }
       case 'materieelTotal':

@@ -318,6 +318,12 @@
     "addImageBtn": "+ Εικόνα"
   },
   "tooltip": {
+    "hoursFormulaCap": "ώρες = ποσότητα × πρότυπο ÷ δυναμικότητα\nώρες = {{qty}} × {{norm}} ÷ {{cap}}\nώρες = {{result}}",
+    "materialNormFormula": "υλικά = ποσότητα × πρότυπο × τιμή\nυλικά = {{qty}} × {{norm}} × {{price}}\nυλικά = {{result}}",
+    "normHours": "πρότυπο = ώρες ανά {{unit}}\nώρες σε αυτή τη γραμμή = {{hours}}",
+    "normUse": "πρότυπο = κατανάλωση ανά {{unit}} (π.χ. kg ανά {{unit}})\nη τιμή ισχύει ανά μονάδα κατανάλωσης (π.χ. ανά kg)",
+    "tarief": "ομάδα {{group}} = {{rate}} ανά ώρα\nεργατικά ανά {{unit}} = {{norm}} ώρ. × {{rate}} = {{labour}}",
+    "tariefUnused": "ομάδα {{group}} = {{rate}} ανά ώρα\nδεν προσμετράται: αυτή η γραμμή δεν έχει πρότυπο",
     "hoursFormula": "ώρες = ποσότητα × πρότυπο\nώρες = {{qty}} × {{norm}}\nώρες = {{result}}",
     "quantityFormula": "ποσ = πλήθος × απόδ / δυν\nποσ = {{qty}} × {{norm}} / {{cap}}\nποσ = {{result}}",
     "quantityDirect": "ποσ = Πλήθος\nποσ = {{qty}}",

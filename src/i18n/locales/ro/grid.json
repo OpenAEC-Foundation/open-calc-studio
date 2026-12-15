@@ -1,4 +1,15 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "tariefChoice": {
+    "title": "Grupă de tarif {{group}}",
+    "now": "Această linie folosește norma drept consum: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Cu o grupă de tarif, norma devine ore pe {{unit}}. Ce doriți să faceți?",
+    "separate": "Adaugă o linie de manoperă separată",
+    "separateHint": "Această linie rămâne {{before}}. Dedesubt se adaugă o linie de manoperă cu grupa {{group}}; acolo completați orele pe {{unit}}.",
+    "hours": "Norma devine ore pe această linie",
+    "hoursHint": "{{type}} devine {{qty}} × {{price}} = {{priced}}, manoperă {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Total {{after}}.",
+    "labourLine": "{{name}} (manoperă)"
+  },
   "columns": {
     "id": "ID",
     "type": "Tip",
@@ -224,6 +235,7 @@
     "hoursBelowFixed": "Acest capitol are deja {{fixed}} ore fără normă (de exemplu unitatea h cu tarif orar propriu). Acestea nu se scalează, așa că introduceți cel puțin {{fixed}}."
   },
   "undo": {
+    "labourLine": "Adaugă linie de manoperă",
     "moveRow": "Mutare rând",
     "moveToChapter": "Mutare în capitol",
     "vatRate": "Cotă TVA",

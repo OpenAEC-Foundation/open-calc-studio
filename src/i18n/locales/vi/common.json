@@ -318,6 +318,12 @@
     "addImageBtn": "+ Hình ảnh"
   },
   "tooltip": {
+    "hoursFormulaCap": "giờ = khối lượng × định mức ÷ năng suất\ngiờ = {{qty}} × {{norm}} ÷ {{cap}}\ngiờ = {{result}}",
+    "materialNormFormula": "vật liệu = khối lượng × định mức × giá\nvật liệu = {{qty}} × {{norm}} × {{price}}\nvật liệu = {{result}}",
+    "normHours": "định mức = giờ trên mỗi {{unit}}\ngiờ trên dòng này = {{hours}}",
+    "normUse": "định mức = mức tiêu hao trên mỗi {{unit}} (vd. kg trên mỗi {{unit}})\ngiá tính theo đơn vị tiêu hao (vd. mỗi kg)",
+    "tarief": "nhóm {{group}} = {{rate}} mỗi giờ\nnhân công mỗi {{unit}} = {{norm}} giờ × {{rate}} = {{labour}}",
+    "tariefUnused": "nhóm {{group}} = {{rate}} mỗi giờ\nkhông tính: dòng này không có định mức",
     "hoursFormula": "giờ = khối lượng × định mức\ngiờ = {{qty}} × {{norm}}\ngiờ = {{result}}",
     "quantityFormula": "kl = số lượng × pnorm / pcap\nkl = {{qty}} × {{norm}} / {{cap}}\nkl = {{result}}",
     "quantityDirect": "kl = Số lượng\nkl = {{qty}}",

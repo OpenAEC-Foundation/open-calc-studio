@@ -318,6 +318,12 @@
     "addImageBtn": "+ تصویر"
   },
   "tooltip": {
+    "hoursFormulaCap": "گھنٹے = مقدار × معیار ÷ گنجائش\nگھنٹے = {{qty}} × {{norm}} ÷ {{cap}}\nگھنٹے = {{result}}",
+    "materialNormFormula": "سامان = مقدار × معیار × قیمت\nسامان = {{qty}} × {{norm}} × {{price}}\nسامان = {{result}}",
+    "normHours": "معیار = فی {{unit}} گھنٹے\nاس سطر پر گھنٹے = {{hours}}",
+    "normUse": "معیار = فی {{unit}} کھپت (مثلاً فی {{unit}} kg)\nقیمت کھپت کی فی اکائی ہے (مثلاً فی kg)",
+    "tarief": "گروپ {{group}} = {{rate}} فی گھنٹہ\nفی {{unit}} مزدوری = {{norm}} گھنٹے × {{rate}} = {{labour}}",
+    "tariefUnused": "گروپ {{group}} = {{rate}} فی گھنٹہ\nشمار نہیں ہوتا: اس سطر میں کوئی معیار نہیں",
     "hoursFormula": "گھنٹے = مقدار × معیار\nگھنٹے = {{qty}} × {{norm}}\nگھنٹے = {{result}}",
     "quantityFormula": "مقدار = تعداد × پیداواری شرح / پیداواری گنجائش\nمقدار = {{qty}} × {{norm}} / {{cap}}\nمقدار = {{result}}",
     "quantityDirect": "مقدار = تعداد\nمقدار = {{qty}}",

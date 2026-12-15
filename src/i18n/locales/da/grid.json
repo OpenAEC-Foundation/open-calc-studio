@@ -1,4 +1,15 @@
 {
+  "normHoursPer": "{{norm}} t/{{unit}}",
+  "tariefChoice": {
+    "title": "Satsgruppe {{group}}",
+    "now": "Denne linje bruger normen som forbrug: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Med en satsgruppe bliver normen timer pr. {{unit}}. Hvad vil du gøre?",
+    "separate": "Tilføj en separat lønlinje",
+    "separateHint": "Denne linje forbliver {{before}}. Under den tilføjes en lønlinje med gruppe {{group}}; der udfylder du timerne pr. {{unit}}.",
+    "hours": "Normen bliver timer på denne linje",
+    "hoursHint": "{{type}} bliver {{qty}} × {{price}} = {{priced}}, løn {{qty}} × {{norm}} t × {{rate}} = {{labour}}. I alt {{after}}.",
+    "labourLine": "{{name}} (arbejdsløn)"
+  },
   "columns": {
     "id": "ID",
     "type": "Type",
@@ -224,6 +235,7 @@
     "hoursBelowFixed": "Dette kapitel har allerede {{fixed}} timer uden norm (f.eks. enhed time med egen timeløn). De skaleres ikke, så skriv mindst {{fixed}}."
   },
   "undo": {
+    "labourLine": "Tilføj lønlinje",
     "moveRow": "Flyt linje",
     "moveToChapter": "Flyt til kapitel",
     "vatRate": "Momssats",

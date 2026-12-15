@@ -322,6 +322,12 @@
     "addImageBtn": "+ صورة"
   },
   "tooltip": {
+    "hoursFormulaCap": "الساعات = الكمية × المعيار ÷ طاقة الإنتاج\nالساعات = {{qty}} × {{norm}} ÷ {{cap}}\nالساعات = {{result}}",
+    "materialNormFormula": "المواد = الكمية × المعيار × السعر\nالمواد = {{qty}} × {{norm}} × {{price}}\nالمواد = {{result}}",
+    "normHours": "المعيار = ساعات لكل {{unit}}\nالساعات في هذا السطر = {{hours}}",
+    "normUse": "المعيار = الاستهلاك لكل {{unit}} (مثلاً kg لكل {{unit}})\nالسعر لكل وحدة استهلاك (مثلاً لكل kg)",
+    "tarief": "الفئة {{group}} = {{rate}} للساعة\nالعمالة لكل {{unit}} = {{norm}} س × {{rate}} = {{labour}}",
+    "tariefUnused": "الفئة {{group}} = {{rate}} للساعة\nلا تُحتسب: لا يوجد معيار في هذا السطر",
     "hoursFormula": "الساعات = الكمية × المعدل\nالساعات = {{qty}} × {{norm}}\nالساعات = {{result}}",
     "quantityFormula": "الكمية = العدد × معدل الإنتاج / طاقة الإنتاج\nالكمية = {{qty}} × {{norm}} / {{cap}}\nالكمية = {{result}}",
     "quantityDirect": "الكمية = العدد\nالكمية = {{qty}}",

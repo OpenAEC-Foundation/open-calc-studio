@@ -318,6 +318,12 @@
     "addImageBtn": "+ รูปภาพ"
   },
   "tooltip": {
+    "hoursFormulaCap": "ชั่วโมง = ปริมาณ × นอร์ม ÷ กำลังผลิต\nชั่วโมง = {{qty}} × {{norm}} ÷ {{cap}}\nชั่วโมง = {{result}}",
+    "materialNormFormula": "ค่าวัสดุ = ปริมาณ × นอร์ม × ราคา\nค่าวัสดุ = {{qty}} × {{norm}} × {{price}}\nค่าวัสดุ = {{result}}",
+    "normHours": "นอร์ม = ชั่วโมงต่อ {{unit}}\nชั่วโมงในบรรทัดนี้ = {{hours}}",
+    "normUse": "นอร์ม = ปริมาณการใช้ต่อ {{unit}} (เช่น kg ต่อ {{unit}})\nราคาคิดต่อหน่วยของปริมาณการใช้ (เช่น ต่อ kg)",
+    "tarief": "กลุ่ม {{group}} = {{rate}} ต่อชั่วโมง\nค่าแรงต่อ {{unit}} = {{norm}} ชม. × {{rate}} = {{labour}}",
+    "tariefUnused": "กลุ่ม {{group}} = {{rate}} ต่อชั่วโมง\nไม่นำมาคิด: บรรทัดนี้ไม่มีนอร์ม",
     "hoursFormula": "ชั่วโมง = ปริมาณ × นอร์ม\nชั่วโมง = {{qty}} × {{norm}}\nชั่วโมง = {{result}}",
     "quantityFormula": "ปริมาณ = จำนวน × pnorm / pcap\nปริมาณ = {{qty}} × {{norm}} / {{cap}}\nปริมาณ = {{result}}",
     "quantityDirect": "ปริมาณ = จำนวน\nปริมาณ = {{qty}}",

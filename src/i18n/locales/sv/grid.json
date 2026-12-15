@@ -1,4 +1,15 @@
 {
+  "normHoursPer": "{{norm}} tim/{{unit}}",
+  "tariefChoice": {
+    "title": "Lönegrupp {{group}}",
+    "now": "Den här raden använder normen som förbrukning: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Med en lönegrupp blir normen timmar per {{unit}}. Vad vill du göra?",
+    "separate": "Lägg till en separat arbetsrad",
+    "separateHint": "Den här raden förblir {{before}}. Under den läggs en arbetsrad med grupp {{group}} till; där fyller du i timmarna per {{unit}}.",
+    "hours": "Normen blir timmar på den här raden",
+    "hoursHint": "{{type}} blir {{qty}} × {{price}} = {{priced}}, arbete {{qty}} × {{norm}} tim × {{rate}} = {{labour}}. Totalt {{after}}.",
+    "labourLine": "{{name}} (arbete)"
+  },
   "columns": {
     "id": "ID",
     "type": "Typ",
@@ -224,6 +235,7 @@
     "hoursBelowFixed": "Det här kapitlet har redan {{fixed}} timmar utan norm (t.ex. enhet tim med egen timlön). De skalas inte, så skriv minst {{fixed}}."
   },
   "undo": {
+    "labourLine": "Lägg till arbetsrad",
     "moveRow": "Flytta rad",
     "moveToChapter": "Flytta till kapitel",
     "vatRate": "Momssats",

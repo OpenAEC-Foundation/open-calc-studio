@@ -318,6 +318,12 @@
     "addImageBtn": "+ ຮູບພາບ"
   },
   "tooltip": {
+    "hoursFormulaCap": "ຊົ່ວໂມງ = ຈຳນວນ × ເກນມາດຕະຖານ ÷ ສະມັດຖະພາບຜະລິດ\nຊົ່ວໂມງ = {{qty}} × {{norm}} ÷ {{cap}}\nຊົ່ວໂມງ = {{result}}",
+    "materialNormFormula": "ວັດສະດຸ = ຈຳນວນ × ເກນມາດຕະຖານ × ລາຄາ\nວັດສະດຸ = {{qty}} × {{norm}} × {{price}}\nວັດສະດຸ = {{result}}",
+    "normHours": "ມາດຖານ = ຊົ່ວໂມງຕໍ່ {{unit}}\nຊົ່ວໂມງໃນແຖວນີ້ = {{hours}}",
+    "normUse": "ມາດຖານ = ປະລິມານການໃຊ້ຕໍ່ {{unit}} (ເຊັ່ນ kg ຕໍ່ {{unit}})\nລາຄາຄິດຕໍ່ຫົວໜ່ວຍຂອງປະລິມານການໃຊ້ (ເຊັ່ນ ຕໍ່ kg)",
+    "tarief": "ກຸ່ມ {{group}} = {{rate}} ຕໍ່ຊົ່ວໂມງ\nແຮງງານຕໍ່ {{unit}} = {{norm}} ຊມ × {{rate}} = {{labour}}",
+    "tariefUnused": "ກຸ່ມ {{group}} = {{rate}} ຕໍ່ຊົ່ວໂມງ\nບໍ່ນັບ: ແຖວນີ້ບໍ່ມີມາດຖານ",
     "hoursFormula": "ຊົ່ວໂມງ = ຈຳນວນ × ເກນມາດຕະຖານ\nຊົ່ວໂມງ = {{qty}} × {{norm}}\nຊົ່ວໂມງ = {{result}}",
     "quantityFormula": "ຈຳນວນ = ຍອດນັບ × ເກນມາດຕະຖານ / ຄວາມສາມາດ\nຈຳນວນ = {{qty}} × {{norm}} / {{cap}}\nຈຳນວນ = {{result}}",
     "quantityDirect": "ຈຳນວນ = ຍອດນັບ\nຈຳນວນ = {{qty}}",

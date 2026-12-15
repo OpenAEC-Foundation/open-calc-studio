@@ -318,6 +318,12 @@
     "addImageBtn": "+ Picha"
   },
   "tooltip": {
+    "hoursFormulaCap": "saa = kiasi × kiwango ÷ uwezo\nsaa = {{qty}} × {{norm}} ÷ {{cap}}\nsaa = {{result}}",
+    "materialNormFormula": "vifaa = kiasi × kiwango × bei\nvifaa = {{qty}} × {{norm}} × {{price}}\nvifaa = {{result}}",
+    "normHours": "kiwango = saa kwa kila {{unit}}\nsaa kwenye mstari huu = {{hours}}",
+    "normUse": "kiwango = matumizi kwa kila {{unit}} (k.m. kg kwa kila {{unit}})\nbei ni kwa kila kipimo cha matumizi (k.m. kwa kila kg)",
+    "tarief": "kundi {{group}} = {{rate}} kwa saa\nwafanyakazi kwa kila {{unit}} = {{norm}} saa × {{rate}} = {{labour}}",
+    "tariefUnused": "kundi {{group}} = {{rate}} kwa saa\nhaihesabiwi: mstari huu hauna kiwango",
     "hoursFormula": "saa = kiasi × kiwango\nsaa = {{qty}} × {{norm}}\nsaa = {{result}}",
     "quantityFormula": "kiasi = idadi × pnorm / pcap\nkiasi = {{qty}} × {{norm}} / {{cap}}\nkiasi = {{result}}",
     "quantityDirect": "kiasi = Idadi\nkiasi = {{qty}}",

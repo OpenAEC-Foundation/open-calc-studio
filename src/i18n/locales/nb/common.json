@@ -318,6 +318,12 @@
     "addImageBtn": "+ Bilde"
   },
   "tooltip": {
+    "hoursFormulaCap": "timer = mengde × norm ÷ kapasitet\ntimer = {{qty}} × {{norm}} ÷ {{cap}}\ntimer = {{result}}",
+    "materialNormFormula": "materiale = mengde × norm × pris\nmateriale = {{qty}} × {{norm}} × {{price}}\nmateriale = {{result}}",
+    "normHours": "norm = timer per {{unit}}\ntimer på denne linjen = {{hours}}",
+    "normUse": "norm = forbruk per {{unit}} (f.eks. kg per {{unit}})\nprisen gjelder per forbruksenhet (f.eks. per kg)",
+    "tarief": "gruppe {{group}} = {{rate}} per time\nlønn per {{unit}} = {{norm}} t × {{rate}} = {{labour}}",
+    "tariefUnused": "gruppe {{group}} = {{rate}} per time\ntelles ikke med: denne linjen har ingen norm",
     "hoursFormula": "timer = mengde × norm\ntimer = {{qty}} × {{norm}}\ntimer = {{result}}",
     "quantityFormula": "mgd = antall × pnorm / pkap\nmgd = {{qty}} × {{norm}} / {{cap}}\nmgd = {{result}}",
     "quantityDirect": "mgd = Antall\nmgd = {{qty}}",

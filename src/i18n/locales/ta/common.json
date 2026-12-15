@@ -318,6 +318,12 @@
     "addImageBtn": "+ படம்"
   },
   "tooltip": {
+    "hoursFormulaCap": "மணிநேரம் = அளவு × நெறி ÷ கொள்ளளவு\nமணிநேரம் = {{qty}} × {{norm}} ÷ {{cap}}\nமணிநேரம் = {{result}}",
+    "materialNormFormula": "பொருள் = அளவு × நெறி × விலை\nபொருள் = {{qty}} × {{norm}} × {{price}}\nபொருள் = {{result}}",
+    "normHours": "நெறி = {{unit}} ஒன்றுக்கு மணிநேரம்\nஇந்த வரியில் மணிநேரம் = {{hours}}",
+    "normUse": "நெறி = {{unit}} ஒன்றுக்கு நுகர்வு (எ.கா. {{unit}} ஒன்றுக்கு kg)\nவிலை நுகர்வின் ஓர் அலகுக்கானது (எ.கா. kg ஒன்றுக்கு)",
+    "tarief": "குழு {{group}} = மணிக்கு {{rate}}\n{{unit}} ஒன்றுக்கு கூலி = {{norm}} மணி × {{rate}} = {{labour}}",
+    "tariefUnused": "குழு {{group}} = மணிக்கு {{rate}}\nகணக்கில் சேராது: இந்த வரிக்கு நெறி இல்லை",
     "hoursFormula": "மணிநேரம் = அளவு × நெறி\nமணிநேரம் = {{qty}} × {{norm}}\nமணிநேரம் = {{result}}",
     "quantityFormula": "அளவு = எண் × உ.வி / உ.கொ\nஅளவு = {{qty}} × {{norm}} / {{cap}}\nஅளவு = {{result}}",
     "quantityDirect": "அளவு = எண்\nஅளவு = {{qty}}",

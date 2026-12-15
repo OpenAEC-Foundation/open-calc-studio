@@ -1,4 +1,15 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "tariefChoice": {
+    "title": "Gruppo tariffario {{group}}",
+    "now": "Questa riga usa la norma come consumo: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Con un gruppo tariffario la norma diventa ore per {{unit}}. Cosa vuoi fare?",
+    "separate": "Aggiungi una riga di manodopera separata",
+    "separateHint": "Questa riga resta {{before}}. Sotto viene aggiunta una riga di manodopera con il gruppo {{group}}, in cui inserisci le ore per {{unit}}.",
+    "hours": "La norma diventa ore su questa riga",
+    "hoursHint": "{{type}} diventa {{qty}} × {{price}} = {{priced}}, manodopera {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Totale {{after}}.",
+    "labourLine": "{{name}} (manodopera)"
+  },
   "columns": {
     "id": "ID",
     "type": "Tipo",
@@ -224,6 +235,7 @@
     "hoursBelowFixed": "Questo capitolo ha già {{fixed}} ore senza norma (ad esempio unità h con paga oraria propria). Non vengono scalate, quindi digita almeno {{fixed}}."
   },
   "undo": {
+    "labourLine": "Aggiungi riga di manodopera",
     "moveRow": "Sposta la riga",
     "moveToChapter": "Sposta nel capitolo",
     "vatRate": "Aliquota IVA",

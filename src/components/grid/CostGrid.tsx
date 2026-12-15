@@ -32,6 +32,7 @@ import { useVariantItems } from '@/hooks/useVariantItems';
 import { useEditingMeasurementPost } from './measurementEditing';
 import { MeasurementLinesBlock, MEASUREMENT_TRAILING, MEASUREMENT_VIEWS, measurementBlockHeight, measurementMinWidth } from './MeasurementLinesBlock';
 import { hasMeasurementLines } from '@/services/measurement/measurementLines';
+import TariefChoiceDialog from './TariefChoiceDialog';
 
 const HEADER_HEIGHT = ROW_HEIGHT * 2;
 
@@ -572,6 +573,7 @@ export const CostGrid: React.FC = () => {
 
   return (
     <div className={`cost-grid-wrapper${isWpcalcView ? ' grid-view-wpcalc-wrapper' : ''}`}>
+      <TariefChoiceDialog />
       <FindReplaceDialog
         open={showFindReplace}
         onClose={() => {

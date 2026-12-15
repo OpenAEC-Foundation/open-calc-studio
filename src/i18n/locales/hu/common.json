@@ -318,6 +318,12 @@
     "addImageBtn": "+ Kép"
   },
   "tooltip": {
+    "hoursFormulaCap": "óra = mennyiség × norma ÷ kapacitás\nóra = {{qty}} × {{norm}} ÷ {{cap}}\nóra = {{result}}",
+    "materialNormFormula": "anyag = mennyiség × norma × ár\nanyag = {{qty}} × {{norm}} × {{price}}\nanyag = {{result}}",
+    "normHours": "norma = óra/{{unit}}\nóra ezen a soron = {{hours}}",
+    "normUse": "norma = fogyasztás/{{unit}} (pl. kg/{{unit}})\naz ár a fogyasztás egységére vonatkozik (pl. kg-onként)",
+    "tarief": "{{group}} csoport = {{rate}}/óra\nmunkadíj/{{unit}} = {{norm}} ó × {{rate}} = {{labour}}",
+    "tariefUnused": "{{group}} csoport = {{rate}}/óra\nnem számít bele: ennek a sornak nincs normája",
     "hoursFormula": "óra = mennyiség × norma\nóra = {{qty}} × {{norm}}\nóra = {{result}}",
     "quantityFormula": "menny = db × tnorm / tkap\nmenny = {{qty}} × {{norm}} / {{cap}}\nmenny = {{result}}",
     "quantityDirect": "menny = Darab\nmenny = {{qty}}",

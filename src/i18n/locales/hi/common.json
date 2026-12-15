@@ -318,6 +318,12 @@
     "addImageBtn": "+ छवि"
   },
   "tooltip": {
+    "hoursFormulaCap": "घंटे = मात्रा × मानक ÷ क्षमता\nघंटे = {{qty}} × {{norm}} ÷ {{cap}}\nघंटे = {{result}}",
+    "materialNormFormula": "सामग्री = मात्रा × मानक × मूल्य\nसामग्री = {{qty}} × {{norm}} × {{price}}\nसामग्री = {{result}}",
+    "normHours": "मानक = प्रति {{unit}} घंटे\nइस पंक्ति पर घंटे = {{hours}}",
+    "normUse": "मानक = प्रति {{unit}} खपत (जैसे प्रति {{unit}} kg)\nमूल्य खपत की प्रति इकाई है (जैसे प्रति kg)",
+    "tarief": "समूह {{group}} = {{rate}} प्रति घंटा\nप्रति {{unit}} श्रम = {{norm}} घं. × {{rate}} = {{labour}}",
+    "tariefUnused": "समूह {{group}} = {{rate}} प्रति घंटा\nगिना नहीं जाता: इस पंक्ति में कोई मानक नहीं है",
     "hoursFormula": "घंटे = मात्रा × मानक\nघंटे = {{qty}} × {{norm}}\nघंटे = {{result}}",
     "quantityFormula": "मात्रा = संख्या × उ.दर / उ.क्षम\nमात्रा = {{qty}} × {{norm}} / {{cap}}\nमात्रा = {{result}}",
     "quantityDirect": "मात्रा = संख्या\nमात्रा = {{qty}}",

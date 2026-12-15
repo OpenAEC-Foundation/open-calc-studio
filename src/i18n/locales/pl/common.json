@@ -320,6 +320,12 @@
     "addImageBtn": "+ Obraz"
   },
   "tooltip": {
+    "hoursFormulaCap": "godziny = ilość × norma ÷ wydajność\ngodziny = {{qty}} × {{norm}} ÷ {{cap}}\ngodziny = {{result}}",
+    "materialNormFormula": "materiał = ilość × norma × cena\nmateriał = {{qty}} × {{norm}} × {{price}}\nmateriał = {{result}}",
+    "normHours": "norma = godziny na {{unit}}\ngodziny w tym wierszu = {{hours}}",
+    "normUse": "norma = zużycie na {{unit}} (np. kg na {{unit}})\ncena dotyczy jednostki zużycia (np. za kg)",
+    "tarief": "grupa {{group}} = {{rate}} za godzinę\nrobocizna na {{unit}} = {{norm}} godz. × {{rate}} = {{labour}}",
+    "tariefUnused": "grupa {{group}} = {{rate}} za godzinę\nnie jest liczona: ten wiersz nie ma normy",
     "hoursFormula": "godziny = ilość × norma\ngodziny = {{qty}} × {{norm}}\ngodziny = {{result}}",
     "quantityFormula": "ilość = liczba × pnorm / pwyd\nilość = {{qty}} × {{norm}} / {{cap}}\nilość = {{result}}",
     "quantityDirect": "ilość = Liczba\nilość = {{qty}}",

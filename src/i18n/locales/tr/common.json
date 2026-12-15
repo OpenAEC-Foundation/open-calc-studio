@@ -318,6 +318,12 @@
     "addImageBtn": "+ Görsel"
   },
   "tooltip": {
+    "hoursFormulaCap": "saat = miktar × norm ÷ kapasite\nsaat = {{qty}} × {{norm}} ÷ {{cap}}\nsaat = {{result}}",
+    "materialNormFormula": "malzeme = miktar × norm × fiyat\nmalzeme = {{qty}} × {{norm}} × {{price}}\nmalzeme = {{result}}",
+    "normHours": "norm = {{unit}} başına saat\nbu satırdaki saat = {{hours}}",
+    "normUse": "norm = {{unit}} başına tüketim (örn. {{unit}} başına kg)\nfiyat tüketim birimi başınadır (örn. kg başına)",
+    "tarief": "grup {{group}} = saat başına {{rate}}\n{{unit}} başına işçilik = {{norm}} sa × {{rate}} = {{labour}}",
+    "tariefUnused": "grup {{group}} = saat başına {{rate}}\nhesaba katılmaz: bu satırda norm yok",
     "hoursFormula": "saat = miktar \u00D7 norm\nsaat = {{qty}} \u00D7 {{norm}}\nsaat = {{result}}",
     "quantityFormula": "mik = adet \u00D7 ünorm / ükap\nmik = {{qty}} \u00D7 {{norm}} / {{cap}}\nmik = {{result}}",
     "quantityDirect": "mik = Adet\nmik = {{qty}}",

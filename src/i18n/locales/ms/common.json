@@ -318,6 +318,12 @@
     "addImageBtn": "+ Imej"
   },
   "tooltip": {
+    "hoursFormulaCap": "jam = kuantiti × norma ÷ kapasiti\njam = {{qty}} × {{norm}} ÷ {{cap}}\njam = {{result}}",
+    "materialNormFormula": "bahan = kuantiti × norma × harga\nbahan = {{qty}} × {{norm}} × {{price}}\nbahan = {{result}}",
+    "normHours": "norma = jam per {{unit}}\njam pada baris ini = {{hours}}",
+    "normUse": "norma = penggunaan per {{unit}} (cth. kg per {{unit}})\nharga adalah per unit penggunaan (cth. per kg)",
+    "tarief": "kumpulan {{group}} = {{rate}} sejam\nburuh per {{unit}} = {{norm}} jam × {{rate}} = {{labour}}",
+    "tariefUnused": "kumpulan {{group}} = {{rate}} sejam\ntidak dikira: baris ini tiada norma",
     "hoursFormula": "jam = kuantiti × norma\njam = {{qty}} × {{norm}}\njam = {{result}}",
     "quantityFormula": "kuan = bil × nprod / kprod\nkuan = {{qty}} × {{norm}} / {{cap}}\nkuan = {{result}}",
     "quantityDirect": "kuan = Bilangan\nkuan = {{qty}}",

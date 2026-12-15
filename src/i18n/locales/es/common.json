@@ -318,6 +318,12 @@
     "addImageBtn": "+ Imagen"
   },
   "tooltip": {
+    "hoursFormulaCap": "horas = medición × rendimiento ÷ capacidad\nhoras = {{qty}} × {{norm}} ÷ {{cap}}\nhoras = {{result}}",
+    "materialNormFormula": "material = medición × rendimiento × precio\nmaterial = {{qty}} × {{norm}} × {{price}}\nmaterial = {{result}}",
+    "normHours": "rendimiento = horas por {{unit}}\nhoras en esta línea = {{hours}}",
+    "normUse": "rendimiento = consumo por {{unit}} (p. ej. kg por {{unit}})\nel precio es por unidad de consumo (p. ej. por kg)",
+    "tarief": "grupo {{group}} = {{rate}} por hora\nm.o. por {{unit}} = {{norm}} h × {{rate}} = {{labour}}",
+    "tariefUnused": "grupo {{group}} = {{rate}} por hora\nno cuenta: esta línea no tiene rendimiento",
     "hoursFormula": "horas = medición × rendimiento\nhoras = {{qty}} × {{norm}}\nhoras = {{result}}",
     "quantityFormula": "medic = cant × rend / cap\nmedic = {{qty}} × {{norm}} / {{cap}}\nmedic = {{result}}",
     "quantityDirect": "medic = Cantidad\nmedic = {{qty}}",

@@ -318,6 +318,12 @@
     "addImageBtn": "+ 图片"
   },
   "tooltip": {
+    "hoursFormulaCap": "工时 = 工程量 × 定额 ÷ 生产能力\n工时 = {{qty}} × {{norm}} ÷ {{cap}}\n工时 = {{result}}",
+    "materialNormFormula": "材料费 = 工程量 × 定额 × 价格\n材料费 = {{qty}} × {{norm}} × {{price}}\n材料费 = {{result}}",
+    "normHours": "定额 = 每{{unit}}工时\n此行工时 = {{hours}}",
+    "normUse": "定额 = 每{{unit}}消耗量（如每{{unit}} kg）\n价格按消耗量单位计（如每 kg）",
+    "tarief": "组 {{group}} = 每小时 {{rate}}\n每{{unit}}人工费 = {{norm}} h × {{rate}} = {{labour}}",
+    "tariefUnused": "组 {{group}} = 每小时 {{rate}}\n不计入：此行没有定额",
     "hoursFormula": "工时 = 工程量 × 定额\n工时 = {{qty}} × {{norm}}\n工时 = {{result}}",
     "quantityFormula": "工程量 = 数量 × 定额 / 产能\n工程量 = {{qty}} × {{norm}} / {{cap}}\n工程量 = {{result}}",
     "quantityDirect": "工程量 = 数量\n工程量 = {{qty}}",

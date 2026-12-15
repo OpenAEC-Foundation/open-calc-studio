@@ -319,6 +319,12 @@
     "addImageBtn": "+ Imagine"
   },
   "tooltip": {
+    "hoursFormulaCap": "ore = cantitate × normă ÷ capacitate\nore = {{qty}} × {{norm}} ÷ {{cap}}\nore = {{result}}",
+    "materialNormFormula": "material = cantitate × normă × preț\nmaterial = {{qty}} × {{norm}} × {{price}}\nmaterial = {{result}}",
+    "normHours": "normă = ore pe {{unit}}\nore pe această linie = {{hours}}",
+    "normUse": "normă = consum pe {{unit}} (de ex. kg pe {{unit}})\nprețul se aplică pe unitatea de consum (de ex. pe kg)",
+    "tarief": "grupa {{group}} = {{rate}} pe oră\nmanoperă pe {{unit}} = {{norm}} h × {{rate}} = {{labour}}",
+    "tariefUnused": "grupa {{group}} = {{rate}} pe oră\nnu se ia în calcul: această linie nu are normă",
     "hoursFormula": "ore = cantitate × normă\nore = {{qty}} × {{norm}}\nore = {{result}}",
     "quantityFormula": "cant = buc × nprod / cprod\ncant = {{qty}} × {{norm}} / {{cap}}\ncant = {{result}}",
     "quantityDirect": "cant = Bucăți\ncant = {{qty}}",

@@ -318,6 +318,12 @@
     "addImageBtn": "+ ছবি"
   },
   "tooltip": {
+    "hoursFormulaCap": "ঘণ্টা = পরিমাণ × নর্ম ÷ ক্ষমতা\nঘণ্টা = {{qty}} × {{norm}} ÷ {{cap}}\nঘণ্টা = {{result}}",
+    "materialNormFormula": "সামগ্রী = পরিমাণ × নর্ম × দাম\nসামগ্রী = {{qty}} × {{norm}} × {{price}}\nসামগ্রী = {{result}}",
+    "normHours": "নর্ম = প্রতি {{unit}} ঘণ্টা\nএই লাইনে ঘণ্টা = {{hours}}",
+    "normUse": "নর্ম = প্রতি {{unit}} ব্যবহার (যেমন প্রতি {{unit}} kg)\nদাম ব্যবহারের প্রতি একক হিসেবে (যেমন প্রতি kg)",
+    "tarief": "গ্রুপ {{group}} = প্রতি ঘণ্টা {{rate}}\nপ্রতি {{unit}} শ্রম = {{norm}} ঘ. × {{rate}} = {{labour}}",
+    "tariefUnused": "গ্রুপ {{group}} = প্রতি ঘণ্টা {{rate}}\nগণনায় ধরা হয় না: এই লাইনে কোনো নর্ম নেই",
     "hoursFormula": "ঘণ্টা = পরিমাণ × নর্ম\nঘণ্টা = {{qty}} × {{norm}}\nঘণ্টা = {{result}}",
     "quantityFormula": "পরিমাণ = সংখ্যা × উ.হার / উ.ক্ষম\nপরিমাণ = {{qty}} × {{norm}} / {{cap}}\nপরিমাণ = {{result}}",
     "quantityDirect": "পরিমাণ = সংখ্যা\nপরিমাণ = {{qty}}",

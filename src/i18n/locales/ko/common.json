@@ -318,6 +318,12 @@
     "addImageBtn": "+ 이미지"
   },
   "tooltip": {
+    "hoursFormulaCap": "시간 = 수량 × 품셈 ÷ 생산능력\n시간 = {{qty}} × {{norm}} ÷ {{cap}}\n시간 = {{result}}",
+    "materialNormFormula": "재료비 = 수량 × 품셈 × 가격\n재료비 = {{qty}} × {{norm}} × {{price}}\n재료비 = {{result}}",
+    "normHours": "품셈 = {{unit}}당 시간\n이 행의 시간 = {{hours}}",
+    "normUse": "품셈 = {{unit}}당 사용량 (예: {{unit}}당 kg)\n가격은 사용량 단위당 적용 (예: kg당)",
+    "tarief": "등급 {{group}} = 시간당 {{rate}}\n{{unit}}당 노무비 = {{norm}} h × {{rate}} = {{labour}}",
+    "tariefUnused": "등급 {{group}} = 시간당 {{rate}}\n반영 안 됨: 이 행에는 품셈이 없습니다",
     "hoursFormula": "시간 = 수량 × 품셈\n시간 = {{qty}} × {{norm}}\n시간 = {{result}}",
     "quantityFormula": "수량 = 개수 × 품셈 / 능력\n수량 = {{qty}} × {{norm}} / {{cap}}\n수량 = {{result}}",
     "quantityDirect": "수량 = 개수\n수량 = {{qty}}",

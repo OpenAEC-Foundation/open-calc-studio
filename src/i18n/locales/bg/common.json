@@ -318,6 +318,12 @@
     "addImageBtn": "+ Изображение"
   },
   "tooltip": {
+    "hoursFormulaCap": "часове = количество × норма ÷ капацитет\nчасове = {{qty}} × {{norm}} ÷ {{cap}}\nчасове = {{result}}",
+    "materialNormFormula": "мат = количество × норма × цена\nмат = {{qty}} × {{norm}} × {{price}}\nмат = {{result}}",
+    "normHours": "норма = часове на {{unit}}\nчасове на този ред = {{hours}}",
+    "normUse": "норма = разход на {{unit}} (напр. кг на {{unit}})\nцената е за единица разход (напр. за кг)",
+    "tarief": "група {{group}} = {{rate}} на час\nтруд на {{unit}} = {{norm}} ч × {{rate}} = {{labour}}",
+    "tariefUnused": "група {{group}} = {{rate}} на час\nне се отчита: този ред няма норма",
     "hoursFormula": "часове = количество × норма\nчасове = {{qty}} × {{norm}}\nчасове = {{result}}",
     "quantityFormula": "колич = брой × пнорма / пкап\nколич = {{qty}} × {{norm}} / {{cap}}\nколич = {{result}}",
     "quantityDirect": "колич = Брой\nколич = {{qty}}",

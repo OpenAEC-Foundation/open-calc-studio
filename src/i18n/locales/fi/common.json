@@ -318,6 +318,12 @@
     "addImageBtn": "+ Kuva"
   },
   "tooltip": {
+    "hoursFormulaCap": "tunnit = määrä × normi ÷ kapasiteetti\ntunnit = {{qty}} × {{norm}} ÷ {{cap}}\ntunnit = {{result}}",
+    "materialNormFormula": "materiaali = määrä × normi × hinta\nmateriaali = {{qty}} × {{norm}} × {{price}}\nmateriaali = {{result}}",
+    "normHours": "normi = tunnit per {{unit}}\ntunnit tällä rivillä = {{hours}}",
+    "normUse": "normi = kulutus per {{unit}} (esim. kg per {{unit}})\nhinta on kulutusyksikköä kohden (esim. per kg)",
+    "tarief": "ryhmä {{group}} = {{rate}} tunnilta\ntyö per {{unit}} = {{norm}} h × {{rate}} = {{labour}}",
+    "tariefUnused": "ryhmä {{group}} = {{rate}} tunnilta\nei lasketa mukaan: tällä rivillä ei ole normia",
     "hoursFormula": "tunnit = määrä × normi\ntunnit = {{qty}} × {{norm}}\ntunnit = {{result}}",
     "quantityFormula": "määrä = lkm × tnorm / tkap\nmäärä = {{qty}} × {{norm}} / {{cap}}\nmäärä = {{result}}",
     "quantityDirect": "määrä = Lukumäärä\nmäärä = {{qty}}",

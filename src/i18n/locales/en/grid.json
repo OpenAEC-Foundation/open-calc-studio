@@ -1,4 +1,15 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "tariefChoice": {
+    "title": "Rate group {{group}}",
+    "now": "This line uses the norm as consumption: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "With a rate group, the norm becomes hours per {{unit}}. What do you want?",
+    "separate": "Add a separate labour line",
+    "separateHint": "This line stays {{before}}. A labour line with group {{group}} is added below it; you fill in its hours per {{unit}}.",
+    "hours": "The norm becomes hours on this line",
+    "hoursHint": "{{type}} becomes {{qty}} × {{price}} = {{priced}}, labour {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Together {{after}}.",
+    "labourLine": "{{name}} (labour)"
+  },
   "columns": {
     "id": "ID",
     "type": "Type",
@@ -224,6 +235,7 @@
     "hoursBelowFixed": "This chapter already has {{fixed}} hours without a norm (for example unit h with its own hourly wage). Those are not scaled, so type at least {{fixed}}."
   },
   "undo": {
+    "labourLine": "Add labour line",
     "moveRow": "Move row",
     "moveToChapter": "Move to chapter",
     "vatRate": "VAT rate",

@@ -318,6 +318,12 @@
     "addImageBtn": "+ 画像"
   },
   "tooltip": {
+    "hoursFormulaCap": "工数 = 数量 × 歩掛 ÷ 生産能力\n工数 = {{qty}} × {{norm}} ÷ {{cap}}\n工数 = {{result}}",
+    "materialNormFormula": "材料費 = 数量 × 歩掛 × 価格\n材料費 = {{qty}} × {{norm}} × {{price}}\n材料費 = {{result}}",
+    "normHours": "歩掛 = {{unit}} あたりの工数\nこの行の工数 = {{hours}}",
+    "normUse": "歩掛 = {{unit}} あたりの使用量（例：{{unit}} あたり kg）\n価格は使用量の単位あたり（例：kg あたり）",
+    "tarief": "等級 {{group}} = 1時間あたり {{rate}}\n{{unit}} あたりの労務費 = {{norm}} h × {{rate}} = {{labour}}",
+    "tariefUnused": "等級 {{group}} = 1時間あたり {{rate}}\n計算対象外：この行には歩掛がありません",
     "hoursFormula": "工数 = 数量 × 歩掛\n工数 = {{qty}} × {{norm}}\n工数 = {{result}}",
     "quantityFormula": "数量 = 個数 × 歩掛 / 能力\n数量 = {{qty}} × {{norm}} / {{cap}}\n数量 = {{result}}",
     "quantityDirect": "数量 = 個数\n数量 = {{qty}}",

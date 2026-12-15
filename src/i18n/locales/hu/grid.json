@@ -1,4 +1,15 @@
 {
+  "normHoursPer": "{{norm}} ó/{{unit}}",
+  "tariefChoice": {
+    "title": "{{group}} bércsoport",
+    "now": "Ez a sor a normát fogyasztásként számolja: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Bércsoporttal a norma óra/{{unit}} lesz. Mit szeretne tenni?",
+    "separate": "Külön munkadíjsor hozzáadása",
+    "separateHint": "Ez a sor {{before}} marad. Alá egy munkadíjsor kerül {{group}} csoporttal; ott adja meg az óra/{{unit}} értéket.",
+    "hours": "A norma óra lesz ezen a soron",
+    "hoursHint": "{{type}}: {{qty}} × {{price}} = {{priced}}, munkadíj {{qty}} × {{norm}} ó × {{rate}} = {{labour}}. Összesen {{after}}.",
+    "labourLine": "{{name}} (munkadíj)"
+  },
   "columns": {
     "id": "ID",
     "type": "Típus",
@@ -224,6 +235,7 @@
     "hoursBelowFixed": "Ebben a fejezetben már {{fixed}} óra van norma nélkül (pl. óra egység saját órabérrel). Ezek nem skálázódnak, ezért írjon be legalább {{fixed}} értéket."
   },
   "undo": {
+    "labourLine": "Munkadíjsor hozzáadása",
     "moveRow": "Sor mozgatása",
     "moveToChapter": "Áthelyezés fejezetbe",
     "vatRate": "Áfakulcs",

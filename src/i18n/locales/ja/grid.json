@@ -1,4 +1,15 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "tariefChoice": {
+    "title": "賃金等級 {{group}}",
+    "now": "この行は歩掛を使用量として計算しています：{{qty}} × {{norm}} × {{price}} = {{before}}。",
+    "question": "賃金等級を設定すると、歩掛は {{unit}} あたりの工数になります。どうしますか？",
+    "separate": "別の労務行を追加",
+    "separateHint": "この行は {{before}} のままです。下に等級 {{group}} の労務行が追加され、そこに {{unit}} あたりの工数を入力します。",
+    "hours": "歩掛をこの行の工数にする",
+    "hoursHint": "{{type}}は {{qty}} × {{price}} = {{priced}}、労務費は {{qty}} × {{norm}} h × {{rate}} = {{labour}}。合計 {{after}}。",
+    "labourLine": "{{name}}（労務）"
+  },
   "columns": {
     "id": "ID",
     "type": "種類",
@@ -224,6 +235,7 @@
     "hoursBelowFixed": "この章には標準なしの時間がすでに {{fixed}} 時間あります（例：独自の時給を持つ単位「時間」）。これらは比例配分されないため、{{fixed}} 以上を入力してください。"
   },
   "undo": {
+    "labourLine": "労務行を追加",
     "moveRow": "行の移動",
     "moveToChapter": "章へ移動",
     "vatRate": "消費税率",

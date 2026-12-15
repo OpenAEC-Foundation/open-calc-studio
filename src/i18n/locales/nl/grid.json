@@ -1,4 +1,15 @@
 {
+  "normHoursPer": "{{norm}} u/{{unit}}",
+  "tariefChoice": {
+    "title": "Tariefgroep {{group}}",
+    "now": "Deze regel rekent met de norm als verbruik: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Met een tariefgroep wordt de norm uren per {{unit}}. Wat wil je?",
+    "separate": "Aparte arbeidsregel toevoegen",
+    "separateHint": "Deze regel blijft {{before}}. Eronder komt een arbeidsregel met groep {{group}}; daar vul je de uren per {{unit}} in.",
+    "hours": "De norm wordt uren op deze regel",
+    "hoursHint": "{{type}} wordt {{qty}} × {{price}} = {{priced}}, loon {{qty}} × {{norm}} u × {{rate}} = {{labour}}. Samen {{after}}.",
+    "labourLine": "{{name}} (arbeid)"
+  },
   "columns": {
     "id": "ID",
     "type": "Type",
@@ -224,6 +235,7 @@
     "hoursBelowFixed": "Dit hoofdstuk heeft al {{fixed}} uur zonder norm (bijvoorbeeld eenheid uur met een eigen uurloon). Die schalen niet mee, dus typ minstens {{fixed}}."
   },
   "undo": {
+    "labourLine": "Arbeidsregel toevoegen",
     "moveRow": "Verplaats rij",
     "moveToChapter": "Verplaats naar hoofdstuk",
     "vatRate": "Btw-tarief",

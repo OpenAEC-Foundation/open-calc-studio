@@ -1,4 +1,15 @@
 {
+  "normHoursPer": "{{norm}} jam/{{unit}}",
+  "tariefChoice": {
+    "title": "Golongan tarif {{group}}",
+    "now": "Baris ini memakai norma sebagai konsumsi: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Dengan golongan tarif, norma menjadi jam per {{unit}}. Apa yang ingin Anda lakukan?",
+    "separate": "Tambah baris upah terpisah",
+    "separateHint": "Baris ini tetap {{before}}. Di bawahnya ditambahkan baris upah dengan golongan {{group}}; di sana Anda mengisi jam per {{unit}}.",
+    "hours": "Norma menjadi jam pada baris ini",
+    "hoursHint": "{{type}} menjadi {{qty}} × {{price}} = {{priced}}, upah {{qty}} × {{norm}} jam × {{rate}} = {{labour}}. Total {{after}}.",
+    "labourLine": "{{name}} (upah)"
+  },
   "columns": {
     "id": "ID",
     "type": "Jenis",
@@ -224,6 +235,7 @@
     "hoursBelowFixed": "Bab ini sudah memiliki {{fixed}} jam tanpa norma (misalnya satuan jam dengan upah per jam sendiri). Jam itu tidak diskalakan, jadi ketik minimal {{fixed}}."
   },
   "undo": {
+    "labourLine": "Tambah baris upah",
     "moveRow": "Pindahkan baris",
     "moveToChapter": "Pindahkan ke bab",
     "vatRate": "Tarif PPN",

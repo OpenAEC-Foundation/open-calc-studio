@@ -1,4 +1,15 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "tariefChoice": {
+    "title": "费率组 {{group}}",
+    "now": "此行将定额作为消耗量计算：{{qty}} × {{norm}} × {{price}} = {{before}}。",
+    "question": "使用费率组后，定额变为每{{unit}}工时。您想怎么做？",
+    "separate": "添加单独的人工行",
+    "separateHint": "此行保持 {{before}}。其下方将添加一条费率组 {{group}} 的人工行，在那里填写每{{unit}}工时。",
+    "hours": "定额变为此行的工时",
+    "hoursHint": "{{type}}变为 {{qty}} × {{price}} = {{priced}}，人工费 {{qty}} × {{norm}} h × {{rate}} = {{labour}}。合计 {{after}}。",
+    "labourLine": "{{name}}（人工）"
+  },
   "columns": {
     "id": "ID",
     "type": "类型",
@@ -224,6 +235,7 @@
     "hoursBelowFixed": "本章已有 {{fixed}} 小时没有定额（例如带有自身小时工资的“小时”单位）。这些不会按比例调整，因此请至少输入 {{fixed}}。"
   },
   "undo": {
+    "labourLine": "添加人工行",
     "moveRow": "移动行",
     "moveToChapter": "移动到章节",
     "vatRate": "增值税率",

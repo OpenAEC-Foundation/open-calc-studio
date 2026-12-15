@@ -1,4 +1,15 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "tariefChoice": {
+    "title": "Hintaryhmä {{group}}",
+    "now": "Tämä rivi käyttää normia kulutuksena: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Hintaryhmää käytettäessä normista tulee tunteja per {{unit}}. Mitä haluat tehdä?",
+    "separate": "Lisää erillinen työrivi",
+    "separateHint": "Tämä rivi pysyy arvossa {{before}}. Sen alle lisätään työrivi ryhmällä {{group}}; siihen syötät tunnit per {{unit}}.",
+    "hours": "Normista tulee tunnit tällä rivillä",
+    "hoursHint": "{{type}}: {{qty}} × {{price}} = {{priced}}, työ {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Yhteensä {{after}}.",
+    "labourLine": "{{name}} (työ)"
+  },
   "columns": {
     "id": "ID",
     "type": "Tyyppi",
@@ -224,6 +235,7 @@
     "hoursBelowFixed": "Tässä luvussa on jo {{fixed}} tuntia ilman normia (esim. yksikkö h omalla tuntipalkalla). Niitä ei skaalata, joten kirjoita vähintään {{fixed}}."
   },
   "undo": {
+    "labourLine": "Lisää työrivi",
     "moveRow": "Siirrä rivi",
     "moveToChapter": "Siirrä lukuun",
     "vatRate": "Alv-kanta",

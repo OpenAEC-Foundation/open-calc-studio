@@ -318,6 +318,12 @@
     "addImageBtn": "+ Image"
   },
   "tooltip": {
+    "hoursFormulaCap": "heures = quantité × norme ÷ capacité\nheures = {{qty}} × {{norm}} ÷ {{cap}}\nheures = {{result}}",
+    "materialNormFormula": "matériaux = quantité × norme × prix\nmatériaux = {{qty}} × {{norm}} × {{price}}\nmatériaux = {{result}}",
+    "normHours": "norme = heures par {{unit}}\nheures sur cette ligne = {{hours}}",
+    "normUse": "norme = consommation par {{unit}} (p. ex. kg par {{unit}})\nle prix s'applique par unité de consommation (p. ex. par kg)",
+    "tarief": "groupe {{group}} = {{rate}} par heure\nMO par {{unit}} = {{norm}} h × {{rate}} = {{labour}}",
+    "tariefUnused": "groupe {{group}} = {{rate}} par heure\nnon pris en compte : cette ligne n'a pas de norme",
     "hoursFormula": "heures = quantité × norme\nheures = {{qty}} × {{norm}}\nheures = {{result}}",
     "quantityFormula": "qté = nb × rend / capa\nqté = {{qty}} × {{norm}} / {{cap}}\nqté = {{result}}",
     "quantityDirect": "qté = Nombre\nqté = {{qty}}",

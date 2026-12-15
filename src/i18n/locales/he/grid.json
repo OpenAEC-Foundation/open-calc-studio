@@ -1,4 +1,15 @@
 {
+  "normHoursPer": "{{norm}} ש׳/{{unit}}",
+  "tariefChoice": {
+    "title": "קבוצת תעריף {{group}}",
+    "now": "שורה זו מחשבת את התקן כצריכה: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "עם קבוצת תעריף, התקן הופך לשעות ל-{{unit}}. מה ברצונך לעשות?",
+    "separate": "הוספת שורת עבודה נפרדת",
+    "separateHint": "שורה זו נשארת {{before}}. מתחתיה נוספת שורת עבודה עם קבוצה {{group}}; שם מזינים את השעות ל-{{unit}}.",
+    "hours": "התקן הופך לשעות בשורה זו",
+    "hoursHint": "{{type}} הופך ל-{{qty}} × {{price}} = {{priced}}, עבודה {{qty}} × {{norm}} ש׳ × {{rate}} = {{labour}}. יחד {{after}}.",
+    "labourLine": "{{name}} (עבודה)"
+  },
   "columns": {
     "id": "מזהה",
     "type": "סוג",
@@ -224,6 +235,7 @@
     "hoursBelowFixed": "בפרק זה כבר יש {{fixed}} שעות ללא נורמה (למשל יחידת שעה עם שכר שעתי משלה). הן אינן משתנות יחסית, לכן הקלידו לפחות {{fixed}}."
   },
   "undo": {
+    "labourLine": "הוספת שורת עבודה",
     "moveRow": "הזזת שורה",
     "moveToChapter": "העברה לפרק",
     "vatRate": "שיעור מע\"מ",

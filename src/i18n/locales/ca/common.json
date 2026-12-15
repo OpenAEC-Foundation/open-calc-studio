@@ -318,6 +318,12 @@
     "addImageBtn": "+ Imatge"
   },
   "tooltip": {
+    "hoursFormulaCap": "hores = amidament × rendiment ÷ capacitat\nhores = {{qty}} × {{norm}} ÷ {{cap}}\nhores = {{result}}",
+    "materialNormFormula": "material = amidament × rendiment × preu\nmaterial = {{qty}} × {{norm}} × {{price}}\nmaterial = {{result}}",
+    "normHours": "rendiment = hores per {{unit}}\nhores en aquesta línia = {{hours}}",
+    "normUse": "rendiment = consum per {{unit}} (p. ex. kg per {{unit}})\nel preu és per unitat de consum (p. ex. per kg)",
+    "tarief": "grup {{group}} = {{rate}} per hora\nm.o. per {{unit}} = {{norm}} h × {{rate}} = {{labour}}",
+    "tariefUnused": "grup {{group}} = {{rate}} per hora\nno compta: aquesta línia no té rendiment",
     "hoursFormula": "hores = amidament × rendiment\nhores = {{qty}} × {{norm}}\nhores = {{result}}",
     "quantityFormula": "amid = quant × rend / cap.pr\namid = {{qty}} × {{norm}} / {{cap}}\namid = {{result}}",
     "quantityDirect": "amid = Quantitat\namid = {{qty}}",

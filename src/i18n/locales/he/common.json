@@ -320,6 +320,12 @@
     "addImageBtn": "+ תמונה"
   },
   "tooltip": {
+    "hoursFormulaCap": "שעות = כמות × תקן ÷ כושר ייצור\nשעות = {{qty}} × {{norm}} ÷ {{cap}}\nשעות = {{result}}",
+    "materialNormFormula": "חומרים = כמות × תקן × מחיר\nחומרים = {{qty}} × {{norm}} × {{price}}\nחומרים = {{result}}",
+    "normHours": "תקן = שעות ל-{{unit}}\nשעות בשורה זו = {{hours}}",
+    "normUse": "תקן = צריכה ל-{{unit}} (למשל kg ל-{{unit}})\nהמחיר הוא ליחידת צריכה (למשל ל-kg)",
+    "tarief": "קבוצה {{group}} = {{rate}} לשעה\nעבודה ל-{{unit}} = {{norm}} ש׳ × {{rate}} = {{labour}}",
+    "tariefUnused": "קבוצה {{group}} = {{rate}} לשעה\nלא נכלל: לשורה זו אין תקן",
     "hoursFormula": "שעות = כמות × תקן\nשעות = {{qty}} × {{norm}}\nשעות = {{result}}",
     "quantityFormula": "כמות = מספר × תפוקה / כושר ייצור\nכמות = {{qty}} × {{norm}} / {{cap}}\nכמות = {{result}}",
     "quantityDirect": "כמות = מספר\nכמות = {{qty}}",

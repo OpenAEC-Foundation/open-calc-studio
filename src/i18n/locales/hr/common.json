@@ -318,6 +318,12 @@
     "addImageBtn": "+ Slika"
   },
   "tooltip": {
+    "hoursFormulaCap": "sati = količina × norma ÷ kapacitet\nsati = {{qty}} × {{norm}} ÷ {{cap}}\nsati = {{result}}",
+    "materialNormFormula": "materijal = količina × norma × cijena\nmaterijal = {{qty}} × {{norm}} × {{price}}\nmaterijal = {{result}}",
+    "normHours": "norma = sati po {{unit}}\nsati na ovom retku = {{hours}}",
+    "normUse": "norma = potrošnja po {{unit}} (npr. kg po {{unit}})\ncijena vrijedi po jedinici potrošnje (npr. po kg)",
+    "tarief": "skupina {{group}} = {{rate}} po satu\nrad po {{unit}} = {{norm}} h × {{rate}} = {{labour}}",
+    "tariefUnused": "skupina {{group}} = {{rate}} po satu\nne uračunava se: ovaj redak nema normu",
     "hoursFormula": "sati = količina × norma\nsati = {{qty}} × {{norm}}\nsati = {{result}}",
     "quantityFormula": "kol = broj × nučin / kapuč\nkol = {{qty}} × {{norm}} / {{cap}}\nkol = {{result}}",
     "quantityDirect": "kol = Broj\nkol = {{qty}}",

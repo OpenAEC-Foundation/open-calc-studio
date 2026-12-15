@@ -1,4 +1,15 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "tariefChoice": {
+    "title": "Tarifná skupina {{group}}",
+    "now": "Tento riadok počíta s normou ako so spotrebou: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "S tarifnou skupinou sa z normy stanú hodiny na {{unit}}. Čo chcete urobiť?",
+    "separate": "Pridať samostatný riadok miezd",
+    "separateHint": "Tento riadok zostane {{before}}. Pod neho sa pridá riadok miezd so skupinou {{group}}; tam zadáte hodiny na {{unit}}.",
+    "hours": "Z normy sa stanú hodiny na tomto riadku",
+    "hoursHint": "{{type}} bude {{qty}} × {{price}} = {{priced}}, mzdy {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Spolu {{after}}.",
+    "labourLine": "{{name}} (mzdy)"
+  },
   "columns": {
     "id": "ID",
     "type": "Typ",
@@ -224,6 +235,7 @@
     "hoursBelowFixed": "Táto kapitola už má {{fixed}} hodín bez normy (napr. jednotka h s vlastnou hodinovou mzdou). Tie sa neprepočítavajú, zadajte preto aspoň {{fixed}}."
   },
   "undo": {
+    "labourLine": "Pridať riadok miezd",
     "moveRow": "Presun riadku",
     "moveToChapter": "Presun do kapitoly",
     "vatRate": "Sadzba DPH",

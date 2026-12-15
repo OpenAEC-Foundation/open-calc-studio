@@ -320,6 +320,12 @@
     "addImageBtn": "+ Obrázok"
   },
   "tooltip": {
+    "hoursFormulaCap": "hodiny = množstvo × norma ÷ kapacita\nhodiny = {{qty}} × {{norm}} ÷ {{cap}}\nhodiny = {{result}}",
+    "materialNormFormula": "materiál = množstvo × norma × cena\nmateriál = {{qty}} × {{norm}} × {{price}}\nmateriál = {{result}}",
+    "normHours": "norma = hodiny na {{unit}}\nhodiny na tomto riadku = {{hours}}",
+    "normUse": "norma = spotreba na {{unit}} (napr. kg na {{unit}})\ncena platí za jednotku spotreby (napr. za kg)",
+    "tarief": "skupina {{group}} = {{rate}} za hodinu\nmzdy na {{unit}} = {{norm}} h × {{rate}} = {{labour}}",
+    "tariefUnused": "skupina {{group}} = {{rate}} za hodinu\nnezapočítava sa: tento riadok nemá normu",
     "hoursFormula": "hodiny = množstvo × norma\nhodiny = {{qty}} × {{norm}}\nhodiny = {{result}}",
     "quantityFormula": "množ = poč × norma / výkon\nmnož = {{qty}} × {{norm}} / {{cap}}\nmnož = {{result}}",
     "quantityDirect": "množ = Počet\nmnož = {{qty}}",

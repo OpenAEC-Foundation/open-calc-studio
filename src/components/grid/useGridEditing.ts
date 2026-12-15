@@ -8,7 +8,66 @@ import { measurementDecimalsOf, quantityMatchesLines, sameQuantity } from '@/ser
 import type { CostItem, CostUnit } from '@/types/costModel';
 import { fixedUrenForChapter, totalUrenForChapter } from '@/services/calculation/urenProrate';
 import { variantItems } from '@/services/grid/variantScope';
-import { formatNumber } from '@/utils/formatting';
+import { formatCurrency, formatNumber } from '@/utils/formatting';
+import { effectiveTarieven } from '@/services/calculation/calculator';
+import { needsTariefChoice, tariefChoicePreview } from '@/services/calculation/tariefChoice';
+import { formatUnit } from '@/i18n/formatUnit';
+import { resourceTypeLabel } from './resourceTypeLabel';
+import { askTariefChoice } from './TariefChoiceDialog';
+
+/**
+ * Tariefgroep op een verbruiksregel (norm = kg per m²): eerst vragen wat je
+ * bedoelt. Een aparte arbeidsregel houdt deze regel zoals hij is; anders
+ * wordt de norm hier uren per eenheid (de WP-Calc-manier).
+ */
+async function chooseTarief(item: CostItem, group: string): Promise<void> {
+  const start = useAppStore.getState();
+  const rate = effectiveTarieven(start.schedule)[group] ?? 0;
+  const p = tariefChoicePreview(item, rate);
+  const money = (v: number) => formatCurrency(v, start.schedule.currency);
+  const t = i18next.t.bind(i18next);
+  const choice = await askTariefChoice({
+    group,
+    unit: formatUnit(item.unit, t),
+    type: resourceTypeLabel(item.resourceType ?? 'materiaal', t),
+    qty: formatNumber(item.quantity),
+    norm: formatNumber(item.normQuantity),
+    price: money(item.normUnitPrice ?? 0),
+    rate: money(rate),
+    before: money(p.before),
+    priced: money(p.priced),
+    labour: money(p.labour),
+    after: money(p.after),
+  });
+  if (choice === 'cancel') return;
+
+  const s = useAppStore.getState();
+  const current = s.items.find((i) => i.id === item.id);
+  if (!current) return;
+  if (choice === 'hours') {
+    s.pushHistory(s.items, i18next.t('grid:undo.editCell', { column: 'tarief' }));
+    s.updateItem(current.id, 'tariefGroep', group);
+    return;
+  }
+
+  // Aparte arbeidsregel direct onder deze regel, met hetzelfde aantal en
+  // dezelfde eenheid. De uren per eenheid vul je zelf in: de cursor staat er.
+  if (!current.parentId) return;
+  s.pushHistory(s.items, i18next.t('grid:undo.labourLine'));
+  const newId = s.addRegel(current.parentId, current.id);
+  if (!newId) return;
+  s.updateItem(newId, 'description', i18next.t('grid:tariefChoice.labourLine', { name: current.description }));
+  s.updateItem(newId, 'resourceType', 'arbeid');
+  if (current.unit) s.updateItem(newId, 'unit', current.unit);
+  s.updateItem(newId, 'quantity', current.quantity);
+  s.updateItem(newId, 'tariefGroep', group);
+
+  const after = useAppStore.getState();
+  after.revealItem(newId);
+  const row = after.getGridRows().findIndex((r) => r.id === newId);
+  const normCol = getColumnsForView(after.gridView, !!after.schedule.branchesEnabled).findIndex((c) => c.key === 'productienorm');
+  if (row >= 0 && normCol >= 0) after.setActiveCell(row, normCol, newId);
+}
 
 export function useGridEditing() {
   const { updateItem, pushHistory, items, gridView, prorateUrenForChapter, schedule } = useAppStore();
@@ -74,6 +133,12 @@ export function useGridEditing() {
         // De som van de regels intypen past de hoeveelheid aan en houdt de regels.
         if (!quantityMatchesLines({ quantity: typed, measurementLines: item.measurementLines }, measurementDecimalsOf(schedule))
           && !window.confirm(i18next.t('grid:measurement.replaceConfirm'))) return;
+      }
+
+      // Tariefgroep op een verbruiksregel: de norm zou ongemerkt uren worden.
+      if (col.type === 'tarief-select' && needsTariefChoice(item, value || null)) {
+        void chooseTarief(item, value);
+        return;
       }
 
       // Ongeldige getalinvoer (bv. "abc") verandert niets: dan ook geen

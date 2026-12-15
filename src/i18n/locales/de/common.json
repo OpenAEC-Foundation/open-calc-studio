@@ -318,6 +318,12 @@
     "addImageBtn": "+ Bild"
   },
   "tooltip": {
+    "hoursFormulaCap": "Std = Menge × Aufwandswert ÷ Kapazität\nStd = {{qty}} × {{norm}} ÷ {{cap}}\nStd = {{result}}",
+    "materialNormFormula": "Material = Menge × Norm × Preis\nMaterial = {{qty}} × {{norm}} × {{price}}\nMaterial = {{result}}",
+    "normHours": "Norm = Stunden pro {{unit}}\nStunden auf dieser Zeile = {{hours}}",
+    "normUse": "Norm = Verbrauch pro {{unit}} (z. B. kg pro {{unit}})\nder Preis gilt pro Verbrauchseinheit (z. B. pro kg)",
+    "tarief": "Gruppe {{group}} = {{rate}} pro Stunde\nLohn pro {{unit}} = {{norm}} Std. × {{rate}} = {{labour}}",
+    "tariefUnused": "Gruppe {{group}} = {{rate}} pro Stunde\nzählt nicht mit: diese Zeile hat keine Norm",
     "hoursFormula": "Std = Menge × Aufwandswert\nStd = {{qty}} × {{norm}}\nStd = {{result}}",
     "quantityFormula": "Mge = Anz × aufw / kap\nMge = {{qty}} × {{norm}} / {{cap}}\nMge = {{result}}",
     "quantityDirect": "Mge = Anzahl\nMge = {{qty}}",

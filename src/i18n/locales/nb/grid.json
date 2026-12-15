@@ -1,4 +1,15 @@
 {
+  "normHoursPer": "{{norm}} t/{{unit}}",
+  "tariefChoice": {
+    "title": "Lønnsgruppe {{group}}",
+    "now": "Denne linjen bruker normen som forbruk: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Med en lønnsgruppe blir normen timer per {{unit}}. Hva vil du gjøre?",
+    "separate": "Legg til en egen lønnslinje",
+    "separateHint": "Denne linjen forblir {{before}}. Under den legges det til en lønnslinje med gruppe {{group}}; der fyller du inn timene per {{unit}}.",
+    "hours": "Normen blir timer på denne linjen",
+    "hoursHint": "{{type}} blir {{qty}} × {{price}} = {{priced}}, lønn {{qty}} × {{norm}} t × {{rate}} = {{labour}}. Til sammen {{after}}.",
+    "labourLine": "{{name}} (arbeidslønn)"
+  },
   "columns": {
     "id": "ID",
     "type": "Type",
@@ -224,6 +235,7 @@
     "hoursBelowFixed": "Dette kapittelet har allerede {{fixed}} timer uten norm (f.eks. enhet time med egen timelønn). De skaleres ikke, så skriv minst {{fixed}}."
   },
   "undo": {
+    "labourLine": "Legg til lønnslinje",
     "moveRow": "Flytt linje",
     "moveToChapter": "Flytt til kapittel",
     "vatRate": "Mva.-sats",

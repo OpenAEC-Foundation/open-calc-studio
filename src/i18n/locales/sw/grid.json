@@ -1,4 +1,15 @@
 {
+  "normHoursPer": "{{norm}} saa/{{unit}}",
+  "tariefChoice": {
+    "title": "Kundi la viwango {{group}}",
+    "now": "Mstari huu unatumia kiwango kama matumizi: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Kwa kundi la viwango, kiwango kinakuwa saa kwa kila {{unit}}. Unataka kufanya nini?",
+    "separate": "Ongeza mstari tofauti wa wafanyakazi",
+    "separateHint": "Mstari huu unabaki {{before}}. Chini yake unaongezwa mstari wa wafanyakazi wenye kundi {{group}}; hapo unajaza saa kwa kila {{unit}}.",
+    "hours": "Kiwango kinakuwa saa kwenye mstari huu",
+    "hoursHint": "{{type}} inakuwa {{qty}} × {{price}} = {{priced}}, wafanyakazi {{qty}} × {{norm}} saa × {{rate}} = {{labour}}. Jumla {{after}}.",
+    "labourLine": "{{name}} (wafanyakazi)"
+  },
   "columns": {
     "id": "ID",
     "type": "Aina",
@@ -224,6 +235,7 @@
     "hoursBelowFixed": "Sura hii tayari ina saa {{fixed}} bila kawaida (kwa mfano kipimo saa chenye ujira wake wa saa). Hizo hazibadilishwi kwa uwiano, kwa hivyo andika angalau {{fixed}}."
   },
   "undo": {
+    "labourLine": "Ongeza mstari wa wafanyakazi",
     "moveRow": "Sogeza safu",
     "moveToChapter": "Sogeza hadi sura",
     "vatRate": "Kiwango cha VAT",

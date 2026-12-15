@@ -1,4 +1,15 @@
 {
+  "normHoursPer": "{{norm}} jam/{{unit}}",
+  "tariefChoice": {
+    "title": "Kumpulan kadar {{group}}",
+    "now": "Baris ini menggunakan norma sebagai penggunaan: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Dengan kumpulan kadar, norma menjadi jam per {{unit}}. Apakah yang anda mahu lakukan?",
+    "separate": "Tambah baris buruh berasingan",
+    "separateHint": "Baris ini kekal {{before}}. Di bawahnya ditambah baris buruh dengan kumpulan {{group}}; di situ anda isikan jam per {{unit}}.",
+    "hours": "Norma menjadi jam pada baris ini",
+    "hoursHint": "{{type}} menjadi {{qty}} × {{price}} = {{priced}}, buruh {{qty}} × {{norm}} jam × {{rate}} = {{labour}}. Jumlah {{after}}.",
+    "labourLine": "{{name}} (buruh)"
+  },
   "columns": {
     "id": "ID",
     "type": "Jenis",
@@ -224,6 +235,7 @@
     "hoursBelowFixed": "Bab ini sudah mempunyai {{fixed}} jam tanpa norma (contohnya unit jam dengan upah sejam sendiri). Jam itu tidak diskalakan, jadi taip sekurang-kurangnya {{fixed}}."
   },
   "undo": {
+    "labourLine": "Tambah baris buruh",
     "moveRow": "Alih baris",
     "moveToChapter": "Alih ke bab",
     "vatRate": "Kadar SST",

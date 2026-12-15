@@ -1,4 +1,15 @@
 {
+  "normHoursPer": "{{norm}} Std./{{unit}}",
+  "tariefChoice": {
+    "title": "Lohngruppe {{group}}",
+    "now": "Diese Zeile rechnet mit der Norm als Verbrauch: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Mit einer Lohngruppe wird die Norm zu Stunden pro {{unit}}. Was möchten Sie tun?",
+    "separate": "Separate Lohnzeile hinzufügen",
+    "separateHint": "Diese Zeile bleibt {{before}}. Darunter wird eine Lohnzeile mit Gruppe {{group}} eingefügt; dort tragen Sie die Stunden pro {{unit}} ein.",
+    "hours": "Die Norm wird zu Stunden auf dieser Zeile",
+    "hoursHint": "{{type}} wird {{qty}} × {{price}} = {{priced}}, Lohn {{qty}} × {{norm}} Std. × {{rate}} = {{labour}}. Zusammen {{after}}.",
+    "labourLine": "{{name}} (Lohn)"
+  },
   "columns": {
     "id": "ID",
     "type": "Typ",
@@ -224,6 +235,7 @@
     "hoursBelowFixed": "Dieses Kapitel hat bereits {{fixed}} Stunden ohne Norm (z. B. Einheit Std. mit eigenem Stundenlohn). Diese werden nicht skaliert, geben Sie also mindestens {{fixed}} ein."
   },
   "undo": {
+    "labourLine": "Lohnzeile hinzufügen",
     "moveRow": "Zeile verschieben",
     "moveToChapter": "In Titel verschieben",
     "vatRate": "MwSt.-Satz",

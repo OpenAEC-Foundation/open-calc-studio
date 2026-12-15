@@ -1,4 +1,15 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "tariefChoice": {
+    "title": "Groupe tarifaire {{group}}",
+    "now": "Cette ligne utilise la norme comme consommation : {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Avec un groupe tarifaire, la norme devient des heures par {{unit}}. Que voulez-vous faire ?",
+    "separate": "Ajouter une ligne de main-d'œuvre distincte",
+    "separateHint": "Cette ligne reste à {{before}}. Une ligne de main-d'œuvre avec le groupe {{group}} est ajoutée en dessous ; vous y saisissez les heures par {{unit}}.",
+    "hours": "La norme devient des heures sur cette ligne",
+    "hoursHint": "{{type}} devient {{qty}} × {{price}} = {{priced}}, main-d'œuvre {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Total {{after}}.",
+    "labourLine": "{{name}} (main-d'œuvre)"
+  },
   "columns": {
     "id": "ID",
     "type": "Type",
@@ -224,6 +235,7 @@
     "hoursBelowFixed": "Ce chapitre a déjà {{fixed}} heures sans norme (par exemple unité h avec son propre taux horaire). Elles ne sont pas mises à l’échelle : saisissez au moins {{fixed}}."
   },
   "undo": {
+    "labourLine": "Ajouter une ligne de main-d'œuvre",
     "moveRow": "Déplacer la ligne",
     "moveToChapter": "Déplacer vers le lot",
     "vatRate": "Taux de TVA",
