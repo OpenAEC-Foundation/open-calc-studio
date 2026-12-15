@@ -1076,6 +1076,11 @@
                               "anyOf": [
                                 {
                                   "enum": [
+                                    "post"
+                                  ]
+                                },
+                                {
+                                  "enum": [
                                     "spreadsheet"
                                   ]
                                 },
@@ -4219,6 +4224,11 @@
                       "anyOf": [
                         {
                           "enum": [
+                            "post"
+                          ]
+                        },
+                        {
+                          "enum": [
                             "spreadsheet"
                           ]
                         },
@@ -6604,6 +6614,11 @@
                       "anyOf": [
                         {
                           "enum": [
+                            "post"
+                          ]
+                        },
+                        {
+                          "enum": [
                             "spreadsheet"
                           ]
                         },
@@ -8615,6 +8630,11 @@
                       "anyOf": [
                         {
                           "enum": [
+                            "post"
+                          ]
+                        },
+                        {
+                          "enum": [
                             "spreadsheet"
                           ]
                         },
@@ -9909,6 +9929,11 @@
                   "properties": {
                     "source": {
                       "anyOf": [
+                        {
+                          "enum": [
+                            "post"
+                          ]
+                        },
                         {
                           "enum": [
                             "spreadsheet"
@@ -14050,6 +14075,11 @@
                           "anyOf": [
                             {
                               "enum": [
+                                "post"
+                              ]
+                            },
+                            {
+                              "enum": [
                                 "spreadsheet"
                               ]
                             },
@@ -15384,6 +15414,11 @@
                               "properties": {
                                 "source": {
                                   "anyOf": [
+                                    {
+                                      "enum": [
+                                        "post"
+                                      ]
+                                    },
                                     {
                                       "enum": [
                                         "spreadsheet"
@@ -17747,6 +17782,11 @@
                           "anyOf": [
                             {
                               "enum": [
+                                "post"
+                              ]
+                            },
+                            {
+                              "enum": [
                                 "spreadsheet"
                               ]
                             },
@@ -19081,6 +19121,11 @@
                               "properties": {
                                 "source": {
                                   "anyOf": [
+                                    {
+                                      "enum": [
+                                        "post"
+                                      ]
+                                    },
                                     {
                                       "enum": [
                                         "spreadsheet"
@@ -23647,6 +23692,11 @@
                                     "anyOf": [
                                       {
                                         "enum": [
+                                          "post"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
                                           "spreadsheet"
                                         ]
                                       },
@@ -25926,6 +25976,11 @@
                         "properties": {
                           "source": {
                             "anyOf": [
+                              {
+                                "enum": [
+                                  "post"
+                                ]
+                              },
                               {
                                 "enum": [
                                   "spreadsheet"
@@ -28313,6 +28368,11 @@
                           "anyOf": [
                             {
                               "enum": [
+                                "post"
+                              ]
+                            },
+                            {
+                              "enum": [
                                 "spreadsheet"
                               ]
                             },
@@ -29647,6 +29707,11 @@
                               "properties": {
                                 "source": {
                                   "anyOf": [
+                                    {
+                                      "enum": [
+                                        "post"
+                                      ]
+                                    },
                                     {
                                       "enum": [
                                         "spreadsheet"
@@ -32079,6 +32144,11 @@
                                   "anyOf": [
                                     {
                                       "enum": [
+                                        "post"
+                                      ]
+                                    },
+                                    {
+                                      "enum": [
                                         "spreadsheet"
                                       ]
                                     },
@@ -33360,6 +33430,11 @@
                               "properties": {
                                 "source": {
                                   "anyOf": [
+                                    {
+                                      "enum": [
+                                        "post"
+                                      ]
+                                    },
                                     {
                                       "enum": [
                                         "spreadsheet"
@@ -34770,6 +34845,11 @@
                           "anyOf": [
                             {
                               "enum": [
+                                "post"
+                              ]
+                            },
+                            {
+                              "enum": [
                                 "spreadsheet"
                               ]
                             },
@@ -36104,6 +36184,11 @@
                               "properties": {
                                 "source": {
                                   "anyOf": [
+                                    {
+                                      "enum": [
+                                        "post"
+                                      ]
+                                    },
                                     {
                                       "enum": [
                                         "spreadsheet"
@@ -38536,6 +38621,11 @@
                                   "anyOf": [
                                     {
                                       "enum": [
+                                        "post"
+                                      ]
+                                    },
+                                    {
+                                      "enum": [
                                         "spreadsheet"
                                       ]
                                     },
@@ -39817,6 +39907,11 @@
                               "properties": {
                                 "source": {
                                   "anyOf": [
+                                    {
+                                      "enum": [
+                                        "post"
+                                      ]
+                                    },
                                     {
                                       "enum": [
                                         "spreadsheet"
