@@ -12,6 +12,9 @@
     "question": "Với nhóm đơn giá, định mức trở thành số giờ trên mỗi {{unit}}. Bạn muốn làm gì?",
     "separate": "Thêm một dòng nhân công riêng",
     "separateHint": "Dòng này giữ nguyên {{before}}. Bên dưới thêm một dòng nhân công tính theo giờ với nhóm {{group}} ({{rate}} mỗi giờ). Ở {{count}} bạn nhập số giờ.",
+    "titleRate": "Lương giờ riêng {{rate}}",
+    "questionRate": "Với lương giờ, định mức trở thành giờ trên {{unit}}. Bạn muốn gì?",
+    "separateHintRate": "Dòng này giữ {{before}}. Bên dưới sẽ có một dòng nhân công tính theo giờ với lương {{rate}} mỗi giờ. Nhập số giờ ở {{count}}.",
     "hours": "Định mức trở thành số giờ trên dòng này",
     "hoursHint": "{{type}} thành {{qty}} × {{price}} = {{priced}}, nhân công {{qty}} × {{norm}} giờ × {{rate}} = {{labour}}. Tổng cộng {{after}}.",
     "labourLine": "{{name}} (nhân công)"

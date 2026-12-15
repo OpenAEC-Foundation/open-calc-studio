@@ -12,6 +12,9 @@
     "question": "Mit einer Lohngruppe wird die Norm zu Stunden pro {{unit}}. Was möchten Sie tun?",
     "separate": "Separate Lohnzeile hinzufügen",
     "separateHint": "Diese Zeile bleibt {{before}}. Darunter wird eine Lohnzeile in Stunden mit Gruppe {{group}} ({{rate}} pro Stunde) eingefügt. Unter {{count}} tragen Sie die Anzahl der Stunden ein.",
+    "titleRate": "Eigener Stundenlohn {{rate}}",
+    "questionRate": "Mit einem Stundenlohn wird die Norm zu Stunden pro {{unit}}. Was möchten Sie?",
+    "separateHintRate": "Diese Zeile bleibt {{before}}. Darunter kommt eine Lohnzeile in Stunden mit einem Stundenlohn von {{rate}}. Unter {{count}} tragen Sie die Stunden ein.",
     "hours": "Die Norm wird zu Stunden auf dieser Zeile",
     "hoursHint": "{{type}} wird {{qty}} × {{price}} = {{priced}}, Lohn {{qty}} × {{norm}} Std. × {{rate}} = {{labour}}. Zusammen {{after}}.",
     "labourLine": "{{name}} (Lohn)"

@@ -7,6 +7,8 @@ import './TariefChoiceDialog.css';
 /** Alles wat de vraag toont, al opgemaakt (bedragen, eenheid, soort). */
 export type TariefChoiceRequest = {
   group: string;
+  /** Een getypt eigen uurloon in plaats van een groep (#173). */
+  ownRate?: boolean;
   unit: string;
   type: string;
   qty: string;
@@ -61,7 +63,7 @@ export default function TariefChoiceDialog() {
     <Modal
       open={!!r}
       onClose={() => answer('cancel')}
-      title={r ? t('grid:tariefChoice.title', { group: r.group }) : ''}
+      title={r ? (r.ownRate ? t('grid:tariefChoice.titleRate', r) : t('grid:tariefChoice.title', { group: r.group })) : ''}
       className="tarief-choice-dialog"
       helpTopic="columns-ui2"
     >
@@ -69,10 +71,10 @@ export default function TariefChoiceDialog() {
         <>
           <div className="tarief-choice-body">
             <p>{t('grid:tariefChoice.now', r)}</p>
-            <p>{t('grid:tariefChoice.question', r)}</p>
+            <p>{t(r.ownRate ? 'grid:tariefChoice.questionRate' : 'grid:tariefChoice.question', r)}</p>
             <button type="button" className="tarief-choice-option" autoFocus onClick={() => answer('separate')}>
               <span className="tarief-choice-option-title">{t('grid:tariefChoice.separate')}</span>
-              <span className="tarief-choice-option-hint">{t('grid:tariefChoice.separateHint', { ...r, count: t('grid:columns.quantity') })}</span>
+              <span className="tarief-choice-option-hint">{t(r.ownRate ? 'grid:tariefChoice.separateHintRate' : 'grid:tariefChoice.separateHint', { ...r, count: t('grid:columns.quantity') })}</span>
             </button>
             <button type="button" className="tarief-choice-option" onClick={() => answer('hours')}>
               <span className="tarief-choice-option-title">{t('grid:tariefChoice.hours')}</span>

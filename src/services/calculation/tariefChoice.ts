@@ -11,12 +11,19 @@ import type { CostItem } from '@/types/costModel';
  */
 export type TariefChoice = 'separate' | 'hours' | 'cancel';
 
-export function needsTariefChoice(
-  item: Pick<CostItem, 'rowType' | 'tariefGroep' | 'labourRate' | 'normQuantity' | 'resourceType' | 'laborPrice'>,
-  group: string | null,
-): boolean {
-  if (item.rowType !== 'regel') return false;
+type ChoiceFields = Pick<CostItem, 'rowType' | 'tariefGroep' | 'labourRate' | 'normQuantity' | 'resourceType' | 'laborPrice'>;
+
+export function needsTariefChoice(item: ChoiceFields, group: string | null): boolean {
   if (group !== 'A' && group !== 'B' && group !== 'C') return false;
+  return needsRateChoice(item);
+}
+
+/**
+ * Zelfde vraag voor een getypt eigen uurloon (#173): ook dat zet een
+ * verbruiksregel stil om naar "aantal × (prijs + norm × uurloon)".
+ */
+export function needsRateChoice(item: ChoiceFields): boolean {
+  if (item.rowType !== 'regel') return false;
   if (item.tariefGroep || item.labourRate != null) return false;
   if (item.normQuantity == null || item.normQuantity === 0) return false;
   if (item.resourceType === 'arbeid') return false;

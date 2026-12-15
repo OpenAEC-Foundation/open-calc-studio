@@ -12,6 +12,9 @@
     "question": "Con un gruppo tariffario la norma diventa ore per {{unit}}. Cosa vuoi fare?",
     "separate": "Aggiungi una riga di manodopera separata",
     "separateHint": "Questa riga resta {{before}}. Sotto viene aggiunta una riga di manodopera in ore con il gruppo {{group}} ({{rate}} all'ora). In {{count}} inserisci il numero di ore.",
+    "titleRate": "Paga oraria propria {{rate}}",
+    "questionRate": "Con una paga oraria la norma diventa ore per {{unit}}. Cosa vuoi fare?",
+    "separateHintRate": "Questa riga resta {{before}}. Sotto arriva una riga di manodopera in ore con una paga oraria di {{rate}}. In {{count}} inserisci le ore.",
     "hours": "La norma diventa ore su questa riga",
     "hoursHint": "{{type}} diventa {{qty}} × {{price}} = {{priced}}, manodopera {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Totale {{after}}.",
     "labourLine": "{{name}} (manodopera)"

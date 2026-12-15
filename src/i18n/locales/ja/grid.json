@@ -12,6 +12,9 @@
     "question": "賃金等級を設定すると、歩掛は {{unit}} あたりの工数になります。どうしますか？",
     "separate": "別の労務行を追加",
     "separateHint": "この行は {{before}} のままです。その下にグループ {{group}}（1時間あたり {{rate}}）の時間単位の労務行が追加されます。{{count}} に時間数を入力します。",
+    "titleRate": "独自の時給 {{rate}}",
+    "questionRate": "時給を使うと、歩掛りは {{unit}} あたりの時間になります。どうしますか？",
+    "separateHintRate": "この行は {{before}} のままです。その下に時給 {{rate}} の時間単位の労務行が入ります。時間数は {{count}} に入力します。",
     "hours": "歩掛をこの行の工数にする",
     "hoursHint": "{{type}}は {{qty}} × {{price}} = {{priced}}、労務費は {{qty}} × {{norm}} h × {{rate}} = {{labour}}。合計 {{after}}。",
     "labourLine": "{{name}}（労務）"

@@ -108,6 +108,25 @@ describe('Tar. kiezen op de tegellijm', () => {
     expect(s().undoStack).toHaveLength(1);
   });
 
+  it('een getypt eigen uurloon vraagt ook eerst; aparte regel krijgt dat uurloon', async () => {
+    await act(async () => commit(item(glue), colOf('tarief'), '70'));
+    expect(document.querySelector('.tarief-choice-dialog')?.textContent).toContain('Own hourly wage');
+    await choose('Add a separate labour line');
+    expect(item(glue).labourRate ?? null).toBeNull();
+    expect(item(glue).tariefGroep ?? null).toBeNull();
+    expect(item(glue).total).toBe(100);
+    const labour = s().items.filter((i) => i.parentId === post)[1];
+    expect(labour).toMatchObject({ resourceType: 'arbeid', unit: 'uur', labourRate: 70, tariefGroep: null, normQuantity: 1 });
+    s().updateItem(labour.id, 'quantity', 3);
+    expect(item(labour.id).total).toBe(210);
+  });
+
+  it('een getypt eigen uurloon, "norm wordt uren": rekent zoals voorheen', async () => {
+    await act(async () => commit(item(glue), colOf('tarief'), '70'));
+    await choose('The norm becomes hours on this line');
+    expect(item(glue)).toMatchObject({ labourRate: 70, total: 5 * (10 + 2 * 70) });
+  });
+
   it('een arbeidsregel krijgt de groep zonder vraag', async () => {
     s().updateItem(glue, 'resourceType', 'arbeid');
     await act(async () => commit(item(glue), colOf('tarief'), 'B'));

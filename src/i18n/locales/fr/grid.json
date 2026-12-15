@@ -12,6 +12,9 @@
     "question": "Avec un groupe tarifaire, la norme devient des heures par {{unit}}. Que voulez-vous faire ?",
     "separate": "Ajouter une ligne de main-d'œuvre distincte",
     "separateHint": "Cette ligne reste à {{before}}. Une ligne de main-d'œuvre en heures avec le groupe {{group}} ({{rate}} par heure) est ajoutée en dessous. Sous {{count}}, saisissez le nombre d'heures.",
+    "titleRate": "Taux horaire propre {{rate}}",
+    "questionRate": "Avec un taux horaire, la norme devient des heures par {{unit}}. Que voulez-vous ?",
+    "separateHintRate": "Cette ligne reste {{before}}. En dessous vient une ligne de main-d'œuvre en heures avec un taux horaire de {{rate}}. Saisissez le nombre d'heures dans {{count}}.",
     "hours": "La norme devient des heures sur cette ligne",
     "hoursHint": "{{type}} devient {{qty}} × {{price}} = {{priced}}, main-d'œuvre {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Total {{after}}.",
     "labourLine": "{{name}} (main-d'œuvre)"

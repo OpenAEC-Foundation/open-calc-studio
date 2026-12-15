@@ -1230,4 +1230,37 @@ th.split-col-unit { text-align: center; }
 .grid-sum-text > span + span { margin-left: 5px; }
 .grid-sum-text .is-result { font-weight: 700; }
 .grid-sum-text .is-note { color: var(--theme-text-secondary); }
+.grid-sum-text .is-aside { color: var(--theme-text-secondary); font-size: 11px; margin-left: 8px; }
 .grid-sum-empty { color: var(--theme-text-secondary); }
+
+/* Uurloon (#173): klein keuzemenu onder de cel. Zelfde rustige stijl als de
+   invoer: wit, dunne rand, geen kleurvlakken; de huidige keuze is vet. */
+.grid-tarief-menu {
+  position: absolute;
+  z-index: 11;
+  display: flex;
+  flex-direction: column;
+  padding: 2px 0;
+  background: #ffffff;
+  color: #1a1a1a;
+  border: 1px solid var(--theme-border);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  font-size: 12px;
+}
+.grid-tarief-option {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 3px 8px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  cursor: pointer;
+}
+.grid-tarief-option:hover { background: #eef3fb; }
+.grid-tarief-option.is-current { font-weight: 700; }
+.grid-tarief-rate { color: #555; }
+.grid-tarief-none { color: #555; }

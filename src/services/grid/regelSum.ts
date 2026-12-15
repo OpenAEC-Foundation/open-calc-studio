@@ -15,8 +15,10 @@ export interface SumPart {
   text: string;
   /** Uitkomst van de hele regel. */
   strong?: boolean;
-  /** Toelichting, geen deel van de som. */
+  /** Grijs label, zoals "Loon" of "Prijs". */
   muted?: boolean;
+  /** Opmerking naast de som, klein en tussen haakjes. */
+  aside?: boolean;
 }
 
 const isHourUnit = (unit: string | null | undefined) =>
@@ -78,6 +80,6 @@ export function regelSum(
   }
   parts.push({ text: `${qtyText} × ${money(nup)} =` }, { text: total, strong: true });
   // Een uurloon zonder norm rekent niet: zeg het, anders lijkt het mee te tellen.
-  if (hasHourlyRate(item) && !norm) parts.push({ text: t('grid:sumBar.rateUnused'), muted: true });
+  if (hasHourlyRate(item) && !norm) parts.push({ text: t('grid:sumBar.rateUnused'), aside: true });
   return parts;
 }

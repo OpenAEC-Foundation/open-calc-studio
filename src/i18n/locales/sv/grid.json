@@ -12,6 +12,9 @@
     "question": "Med en lönegrupp blir normen timmar per {{unit}}. Vad vill du göra?",
     "separate": "Lägg till en separat arbetsrad",
     "separateHint": "Den här raden förblir {{before}}. Under den läggs en arbetsrad i timmar med grupp {{group}} ({{rate}} per timme) till. Under {{count}} fyller du i antalet timmar.",
+    "titleRate": "Egen timlön {{rate}}",
+    "questionRate": "Med en timlön blir normen timmar per {{unit}}. Vad vill du?",
+    "separateHintRate": "Den här raden förblir {{before}}. Under kommer en arbetsrad i timmar med en timlön på {{rate}}. Under {{count}} anger du antal timmar.",
     "hours": "Normen blir timmar på den här raden",
     "hoursHint": "{{type}} blir {{qty}} × {{price}} = {{priced}}, arbete {{qty}} × {{norm}} tim × {{rate}} = {{labour}}. Totalt {{after}}.",
     "labourLine": "{{name}} (arbete)"

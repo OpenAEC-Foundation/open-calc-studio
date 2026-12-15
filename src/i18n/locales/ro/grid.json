@@ -12,6 +12,9 @@
     "question": "Cu o grupă de tarif, norma devine ore pe {{unit}}. Ce doriți să faceți?",
     "separate": "Adaugă o linie de manoperă separată",
     "separateHint": "Această linie rămâne {{before}}. Dedesubt se adaugă o linie de manoperă în ore cu grupa {{group}} ({{rate}} pe oră). La {{count}} completezi numărul de ore.",
+    "titleRate": "Tarif orar propriu {{rate}}",
+    "questionRate": "Cu un tarif orar, norma devine ore pe {{unit}}. Ce vrei?",
+    "separateHintRate": "Acest rând rămâne {{before}}. Dedesubt apare un rând de manoperă în ore cu un tarif orar de {{rate}}. La {{count}} completezi numărul de ore.",
     "hours": "Norma devine ore pe această linie",
     "hoursHint": "{{type}} devine {{qty}} × {{price}} = {{priced}}, manoperă {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Total {{after}}.",
     "labourLine": "{{name}} (manoperă)"

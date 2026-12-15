@@ -12,6 +12,9 @@
     "question": "使用费率组后，定额变为每{{unit}}工时。您想怎么做？",
     "separate": "添加单独的人工行",
     "separateHint": "此行保持 {{before}}。其下方会添加一行按小时计的人工，组别 {{group}}（每小时 {{rate}}）。在 {{count}} 中填写小时数。",
+    "titleRate": "自定时薪 {{rate}}",
+    "questionRate": "使用时薪后，定额变为每{{unit}}的工时。您想怎么做？",
+    "separateHintRate": "此行保持 {{before}}。下方会添加一行按工时计、时薪为 {{rate}} 的人工行。在{{count}}中填写工时数。",
     "hours": "定额变为此行的工时",
     "hoursHint": "{{type}}变为 {{qty}} × {{price}} = {{priced}}，人工费 {{qty}} × {{norm}} h × {{rate}} = {{labour}}。合计 {{after}}。",
     "labourLine": "{{name}}（人工）"

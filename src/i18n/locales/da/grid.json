@@ -12,6 +12,9 @@
     "question": "Med en satsgruppe bliver normen timer pr. {{unit}}. Hvad vil du gøre?",
     "separate": "Tilføj en separat lønlinje",
     "separateHint": "Denne linje forbliver {{before}}. Nedenunder tilføjes en arbejdslinje i timer med gruppe {{group}} ({{rate}} pr. time). Under {{count}} udfylder du antallet af timer.",
+    "titleRate": "Egen timeløn {{rate}}",
+    "questionRate": "Med en timeløn bliver normen timer pr. {{unit}}. Hvad vil du?",
+    "separateHintRate": "Denne linje forbliver {{before}}. Nedenunder kommer en arbejdslinje i timer med en timeløn på {{rate}}. Under {{count}} angiver du antal timer.",
     "hours": "Normen bliver timer på denne linje",
     "hoursHint": "{{type}} bliver {{qty}} × {{price}} = {{priced}}, løn {{qty}} × {{norm}} t × {{rate}} = {{labour}}. I alt {{after}}.",
     "labourLine": "{{name}} (arbejdsløn)"

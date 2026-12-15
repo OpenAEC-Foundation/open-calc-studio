@@ -12,6 +12,9 @@
     "question": "노임 등급을 지정하면 품셈은 {{unit}}당 시간이 됩니다. 어떻게 하시겠습니까?",
     "separate": "별도의 노무 행 추가",
     "separateHint": "이 행은 {{before}}(으)로 유지됩니다. 그 아래에 그룹 {{group}}(시간당 {{rate}})의 시간 단위 노무 행이 추가됩니다. {{count}}에 시간 수를 입력합니다.",
+    "titleRate": "직접 정한 시급 {{rate}}",
+    "questionRate": "시급을 쓰면 품셈이 {{unit}}당 시간이 됩니다. 어떻게 할까요?",
+    "separateHintRate": "이 행은 {{before}}로 유지됩니다. 아래에 시급 {{rate}}의 시간 단위 노무 행이 추가됩니다. 시간 수는 {{count}}에 입력합니다.",
     "hours": "품셈을 이 행의 시간으로 사용",
     "hoursHint": "{{type}}: {{qty}} × {{price}} = {{priced}}, 노무비 {{qty}} × {{norm}} h × {{rate}} = {{labour}}. 합계 {{after}}.",
     "labourLine": "{{name}} (노무)"

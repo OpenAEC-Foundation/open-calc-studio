@@ -60,6 +60,8 @@ describe('wat je in Tar. typt', () => {
     expect(parseTariefInput('€ 70,50')).toEqual({ kind: 'rate', rate: 70.5 });
     expect(parseTariefInput('D')).toBeUndefined();
     expect(parseTariefInput('-5')).toBeUndefined();
+    // 0 zou de rekenregel stil omzetten (loon 0 = geen loon): niet als uurloon.
+    expect(parseTariefInput('0')).toBeUndefined();
   });
 });
 
@@ -112,9 +114,22 @@ describe('de cel Tar. in UI-2', () => {
     expect(item(line)).toMatchObject({ labourRate: null, tariefGroep: null, laborPrice: null });
   });
 
-  it('ongeldige invoer verandert niets', async () => {
+  it('ongeldige invoer verandert niets en maakt geen undo-stap', async () => {
+    useAppStore.setState({ undoStack: [] });
     await typeTarief('xyz');
+    await typeTarief('D');
+    await typeTarief('0');
     expect(item(line)).toMatchObject({ tariefGroep: 'A', total: 320 });
+    expect(s().undoStack).toHaveLength(0);
+  });
+
+  it('een tweede eigen uurloon rekent meteen opnieuw (70 → 75)', async () => {
+    await typeTarief('70');
+    await typeTarief('75');
+    expect(item(line)).toMatchObject({ labourRate: 75, laborPrice: 37.5, total: 375 });
+    // Ook via de store direct (MCP, paneel), zonder groep op de regel.
+    act(() => s().updateItem(line, 'labourRate', 80));
+    expect(item(line)).toMatchObject({ laborPrice: 40, total: 400 });
   });
 
   it('prijzen schalen schaalt het eigen uurloon mee', async () => {

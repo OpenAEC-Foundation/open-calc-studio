@@ -12,6 +12,9 @@
     "question": "Hintaryhmää käytettäessä normista tulee tunteja per {{unit}}. Mitä haluat tehdä?",
     "separate": "Lisää erillinen työrivi",
     "separateHint": "Tämä rivi pysyy {{before}}. Sen alle lisätään työrivi tunteina ryhmällä {{group}} ({{rate}} tunnilta). Kohtaan {{count}} täytät tuntimäärän.",
+    "titleRate": "Oma tuntipalkka {{rate}}",
+    "questionRate": "Tuntipalkalla normista tulee tunteja per {{unit}}. Mitä haluat?",
+    "separateHintRate": "Tämä rivi pysyy {{before}}. Sen alle tulee työrivi tunteina, tuntipalkka {{rate}}. Kohtaan {{count}} kirjoitat tuntimäärän.",
     "hours": "Normista tulee tunnit tällä rivillä",
     "hoursHint": "{{type}}: {{qty}} × {{price}} = {{priced}}, työ {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Yhteensä {{after}}.",
     "labourLine": "{{name}} (työ)"

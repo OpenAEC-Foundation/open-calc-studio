@@ -12,6 +12,9 @@
     "question": "S tarifnou skupinou sa z normy stanú hodiny na {{unit}}. Čo chcete urobiť?",
     "separate": "Pridať samostatný riadok miezd",
     "separateHint": "Tento riadok zostáva {{before}}. Pod neho sa pridá riadok práce v hodinách so skupinou {{group}} ({{rate}} za hodinu). Do {{count}} zadáte počet hodín.",
+    "titleRate": "Vlastná hodinová mzda {{rate}}",
+    "questionRate": "S hodinovou mzdou sa norma stane hodinami na {{unit}}. Čo chcete?",
+    "separateHintRate": "Tento riadok zostane {{before}}. Pod neho pribudne riadok práce v hodinách s hodinovou mzdou {{rate}}. Do {{count}} zadáte počet hodín.",
     "hours": "Z normy sa stanú hodiny na tomto riadku",
     "hoursHint": "{{type}} bude {{qty}} × {{price}} = {{priced}}, mzdy {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Spolu {{after}}.",
     "labourLine": "{{name}} (mzdy)"

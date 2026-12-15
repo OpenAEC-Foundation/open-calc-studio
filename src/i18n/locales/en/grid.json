@@ -12,6 +12,9 @@
     "question": "With a rate group, the norm becomes hours per {{unit}}. What do you want?",
     "separate": "Add a separate labour line",
     "separateHint": "This line stays {{before}}. A labour line in hours with group {{group}} ({{rate}} per hour) is added below it. Under {{count}} you fill in the number of hours.",
+    "titleRate": "Own hourly wage {{rate}}",
+    "questionRate": "With an hourly wage the norm becomes hours per {{unit}}. What do you want?",
+    "separateHintRate": "This line stays {{before}}. Below it comes a labour line in hours with an hourly wage of {{rate}}. Enter the number of hours under {{count}}.",
     "hours": "The norm becomes hours on this line",
     "hoursHint": "{{type}} becomes {{qty}} × {{price}} = {{priced}}, labour {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Together {{after}}.",
     "labourLine": "{{name}} (labour)"

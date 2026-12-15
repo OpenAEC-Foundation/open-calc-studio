@@ -12,6 +12,9 @@
     "question": "Ücret grubuyla norm, {{unit}} başına saat olur. Ne yapmak istiyorsunuz?",
     "separate": "Ayrı bir işçilik satırı ekle",
     "separateHint": "Bu satır {{before}} olarak kalır. Altına {{group}} grubuyla ({{rate}} / saat) saat cinsinden bir işçilik satırı eklenir. {{count}} alanına saat sayısını girersiniz.",
+    "titleRate": "Kendi saat ücretiniz {{rate}}",
+    "questionRate": "Saat ücretiyle norm {{unit}} başına saat olur. Ne yapmak istersiniz?",
+    "separateHintRate": "Bu satır {{before}} olarak kalır. Altına {{rate}} saat ücretli, saat cinsinden bir işçilik satırı eklenir. Saat sayısını {{count}} alanına girersiniz.",
     "hours": "Norm bu satırda saat olur",
     "hoursHint": "{{type}}: {{qty}} × {{price}} = {{priced}}, işçilik {{qty}} × {{norm}} sa × {{rate}} = {{labour}}. Toplam {{after}}.",
     "labourLine": "{{name}} (işçilik)"

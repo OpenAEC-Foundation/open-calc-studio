@@ -12,6 +12,9 @@
     "question": "Kwa kundi la viwango, kiwango kinakuwa saa kwa kila {{unit}}. Unataka kufanya nini?",
     "separate": "Ongeza mstari tofauti wa wafanyakazi",
     "separateHint": "Mstari huu unabaki {{before}}. Chini yake unaongezwa mstari wa kazi kwa saa wenye kundi {{group}} ({{rate}} kwa saa). Kwenye {{count}} unajaza idadi ya saa.",
+    "titleRate": "Mshahara wako wa saa {{rate}}",
+    "questionRate": "Ukiwa na mshahara wa saa, kipimo kinakuwa saa kwa kila {{unit}}. Unataka nini?",
+    "separateHintRate": "Mstari huu unabaki {{before}}. Chini yake unakuja mstari wa kazi kwa saa wenye mshahara wa {{rate}} kwa saa. Jaza idadi ya saa kwenye {{count}}.",
     "hours": "Kiwango kinakuwa saa kwenye mstari huu",
     "hoursHint": "{{type}} inakuwa {{qty}} × {{price}} = {{priced}}, wafanyakazi {{qty}} × {{norm}} saa × {{rate}} = {{labour}}. Jumla {{after}}.",
     "labourLine": "{{name}} (wafanyakazi)"

@@ -12,6 +12,9 @@
     "question": "Przy grupie stawek norma oznacza godziny na {{unit}}. Co chcesz zrobić?",
     "separate": "Dodaj osobny wiersz robocizny",
     "separateHint": "Ta pozycja pozostaje {{before}}. Pod nią dodawana jest pozycja robocizny w godzinach z grupą {{group}} ({{rate}} za godzinę). W kolumnie {{count}} wpisujesz liczbę godzin.",
+    "titleRate": "Własna stawka godzinowa {{rate}}",
+    "questionRate": "Ze stawką godzinową norma staje się godzinami na {{unit}}. Co chcesz zrobić?",
+    "separateHintRate": "Ta pozycja pozostaje {{before}}. Pod nią pojawi się pozycja robocizny w godzinach ze stawką {{rate}}. W {{count}} wpisz liczbę godzin.",
     "hours": "Norma staje się godzinami w tym wierszu",
     "hoursHint": "{{type}}: {{qty}} × {{price}} = {{priced}}, robocizna {{qty}} × {{norm}} godz. × {{rate}} = {{labour}}. Razem {{after}}.",
     "labourLine": "{{name}} (robocizna)"

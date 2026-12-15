@@ -12,6 +12,9 @@
     "question": "Bércsoporttal a norma óra/{{unit}} lesz. Mit szeretne tenni?",
     "separate": "Külön munkadíjsor hozzáadása",
     "separateHint": "Ez a sor {{before}} marad. Alá egy órában megadott munkadíjsor kerül {{group}} csoporttal ({{rate}} óránként). A(z) {{count}} oszlopba az órák számát írja.",
+    "titleRate": "Saját órabér {{rate}}",
+    "questionRate": "Órabérrel a norma óra / {{unit}} lesz. Mit szeretne?",
+    "separateHintRate": "Ez a sor {{before}} marad. Alá egy munkadíj-sor kerül órában, {{rate}} órabérrel. A(z) {{count}} mezőbe írja az órák számát.",
     "hours": "A norma óra lesz ezen a soron",
     "hoursHint": "{{type}}: {{qty}} × {{price}} = {{priced}}, munkadíj {{qty}} × {{norm}} ó × {{rate}} = {{labour}}. Összesen {{after}}.",
     "labourLine": "{{name}} (munkadíj)"

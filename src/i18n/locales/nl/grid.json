@@ -12,6 +12,9 @@
     "question": "Met een tariefgroep wordt de norm uren per {{unit}}. Wat wil je?",
     "separate": "Aparte arbeidsregel toevoegen",
     "separateHint": "Deze regel blijft {{before}}. Eronder komt een arbeidsregel in uren met groep {{group}} ({{rate}} per uur). Bij {{count}} vul je het aantal uren in.",
+    "titleRate": "Eigen uurloon {{rate}}",
+    "questionRate": "Met een uurloon wordt de norm uren per {{unit}}. Wat wil je?",
+    "separateHintRate": "Deze regel blijft {{before}}. Eronder komt een arbeidsregel in uren met een uurloon van {{rate}}. Bij {{count}} vul je het aantal uren in.",
     "hours": "De norm wordt uren op deze regel",
     "hoursHint": "{{type}} wordt {{qty}} × {{price}} = {{priced}}, loon {{qty}} × {{norm}} u × {{rate}} = {{labour}}. Samen {{after}}.",
     "labourLine": "{{name}} (arbeid)"

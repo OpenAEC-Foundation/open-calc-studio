@@ -12,6 +12,9 @@
     "question": "Amb un grup de tarifa, el rendiment passa a ser hores per {{unit}}. Què vols fer?",
     "separate": "Afegeix una línia de mà d'obra a part",
     "separateHint": "Aquesta línia es queda en {{before}}. A sota s'afegeix una línia de mà d'obra en hores amb el grup {{group}} ({{rate}} per hora). A {{count}} hi poses el nombre d'hores.",
+    "titleRate": "Sou per hora propi {{rate}}",
+    "questionRate": "Amb un sou per hora, el rendiment passa a ser hores per {{unit}}. Què vols?",
+    "separateHintRate": "Aquesta línia queda en {{before}}. A sota s'afegeix una línia de mà d'obra en hores amb un sou de {{rate}} per hora. A {{count}} hi indiques les hores.",
     "hours": "El rendiment passa a ser hores en aquesta línia",
     "hoursHint": "{{type}} passa a {{qty}} × {{price}} = {{priced}}, mà d'obra {{qty}} × {{norm}} h × {{rate}} = {{labour}}. En total {{after}}.",
     "labourLine": "{{name}} (mà d'obra)"

@@ -28,7 +28,9 @@ export function GridSumBar({ item }: { item: CostItem | undefined }) {
           {name && <span className="grid-sum-name">{name}</span>}
           <span className="grid-sum-text">
             {parts.map((part, i) => (
-              <span key={i} className={part.strong ? 'is-result' : part.muted ? 'is-note' : undefined}>{part.text}</span>
+              <span key={i} className={part.strong ? 'is-result' : part.aside ? 'is-aside' : part.muted ? 'is-note' : undefined}>
+                {part.aside ? `(${part.text})` : part.text}
+              </span>
             ))}
           </span>
         </>}

@@ -10,7 +10,7 @@ import { fixedUrenForChapter, totalUrenForChapter } from '@/services/calculation
 import { variantItems } from '@/services/grid/variantScope';
 import { formatCurrency, formatNumber } from '@/utils/formatting';
 import { effectiveTarieven } from '@/services/calculation/calculator';
-import { needsTariefChoice, tariefChoicePreview } from '@/services/calculation/tariefChoice';
+import { needsRateChoice, needsTariefChoice, tariefChoicePreview } from '@/services/calculation/tariefChoice';
 import { formatUnit } from '@/i18n/formatUnit';
 import { resourceTypeLabel } from './resourceTypeLabel';
 import { askTariefChoice } from './TariefChoiceDialog';
@@ -20,14 +20,18 @@ import { askTariefChoice } from './TariefChoiceDialog';
  * bedoelt. Een aparte arbeidsregel houdt deze regel zoals hij is; anders
  * wordt de norm hier uren per eenheid (de WP-Calc-manier).
  */
-async function chooseTarief(item: CostItem, group: string): Promise<void> {
+async function chooseTarief(item: CostItem, target: string | number): Promise<void> {
   const start = useAppStore.getState();
-  const rate = effectiveTarieven(start.schedule)[group] ?? 0;
+  // Een groep (A/B/C) of een getypt eigen uurloon (#173).
+  const ownRate = typeof target === 'number';
+  const group = ownRate ? '' : target;
+  const rate = ownRate ? target : effectiveTarieven(start.schedule)[target] ?? 0;
   const p = tariefChoicePreview(item, rate);
   const money = (v: number) => formatCurrency(v, start.schedule.currency);
   const t = i18next.t.bind(i18next);
   const choice = await askTariefChoice({
     group,
+    ownRate,
     unit: formatUnit(item.unit, t),
     type: resourceTypeLabel(item.resourceType ?? 'materiaal', t),
     qty: formatNumber(item.quantity),
@@ -46,7 +50,8 @@ async function chooseTarief(item: CostItem, group: string): Promise<void> {
   if (!current) return;
   if (choice === 'hours') {
     s.pushHistory(s.items, i18next.t('grid:undo.editCell', { column: 'tarief' }));
-    s.updateItem(current.id, 'tariefGroep', group);
+    if (ownRate) s.updateItem(current.id, 'labourRate', rate);
+    else s.updateItem(current.id, 'tariefGroep', group);
     return;
   }
 
@@ -61,7 +66,13 @@ async function chooseTarief(item: CostItem, group: string): Promise<void> {
   s.updateItem(newId, 'resourceType', 'arbeid');
   s.updateItem(newId, 'unit', 'uur');
   s.updateItem(newId, 'quantity', null);
-  s.updateItem(newId, 'tariefGroep', group);
+  if (ownRate) {
+    // Eerst het eigen loon, dan de groep die "uur + arbeid" zelf neerzette weg.
+    s.updateItem(newId, 'labourRate', rate);
+    s.updateItem(newId, 'tariefGroep', null);
+  } else {
+    s.updateItem(newId, 'tariefGroep', group);
+  }
 
   const after = useAppStore.getState();
   after.revealItem(newId);
@@ -143,6 +154,13 @@ export function useGridEditing() {
         void chooseTarief(item, tariefTyped.group);
         return;
       }
+      // Een getypt eigen uurloon zet een verbruiksregel net zo goed om: ook dan eerst vragen.
+      if (tariefTyped?.kind === 'rate' && needsRateChoice(item)) {
+        void chooseTarief(item, tariefTyped.rate);
+        return;
+      }
+      // Ongeldige invoer in Uurloon ("D", "0") verandert niets: geen undo-stap.
+      if (col.type === 'tarief-select' && tariefTyped === undefined) return;
 
       // Ongeldige getalinvoer (bv. "abc") verandert niets: dan ook geen
       // undo-stap, anders wist hij de redo-lijst (knownbug 46).
