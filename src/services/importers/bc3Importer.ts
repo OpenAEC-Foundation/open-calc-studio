@@ -22,7 +22,7 @@
  * De praktijk wijkt op een aantal punten af van de specificatie; zie de
  * opmerkingen bij `keyOf`, `isContainer`, `decodeBc3` en de variantafhandeling.
  */
-import { makeCostItem, parseNumber, readNumber, withUnreadableNumbers, normalizeUnit, knownUnit, normalizeCurrencyCode, genId } from './core';
+import { makeCostItem, parseNumber, readNumber, withUnreadableNumbers, knownUnit, normalizeCurrencyCode, genId, unknownUnitsWarning } from './core';
 import { decodeCp850 } from './cp850';
 import { decodeWindows1252 } from './windows1252';
 import type { ImportResult, ImportWarningCode } from './types';
@@ -210,15 +210,34 @@ function conceptSummary(c: Bc3Concept): string {
   return `${(space > SUMMARY_MAX / 2 ? cut.slice(0, space) : cut).trimEnd()}…`;
 }
 
-/** Spaanse eenheden die normalizeUnit niet kent (na verwijdering van een slotpunt). */
+/**
+ * Spaanse eenheden die normalizeUnit niet kent (na verwijdering van een
+ * slotpunt). `jor` (jornada) is een werkdag, zoals in prijzenbanken voor
+ * huur van materieel per dag.
+ */
 const BC3_UNITS: Record<string, CostUnit> = {
   ud: 'st', u: 'st', un: 'st', ut: 'st', ml: 'm', pa: 'post', mes: 'mnd',
   h: 'uur', hr: 'uur', t: 'ton', tn: 'ton', tm: 'ton', d: 'dgn',
+  'día': 'dgn', dia: 'dgn', jor: 'dgn', jornada: 'dgn', semana: 'week',
 };
-function bc3Unit(raw: string): CostUnit {
-  const s = raw.trim().toLowerCase().replace(/\.+$/, '');
-  return BC3_UNITS[s] ?? normalizeUnit(s);
+
+/**
+ * Eenheid van een concept. Leeg wordt `st`. Een eenheid die de app niet kent
+ * (`mil`, `mata`, `est`, …) blijft zoals in het bestand, net als bij GAEB, in
+ * plaats van stilzwijgend `st` te worden: dan klopt de omschrijving bij de
+ * hoeveelheid en ziet de gebruiker dat er iets te controleren valt.
+ */
+function bc3Unit(raw: string): { unit: CostUnit; known: boolean } {
+  const kept = raw.trim();
+  const s = kept.toLowerCase().replace(/\.+$/, '');
+  if (!s) return { unit: 'st', known: true };
+  const mapped = BC3_UNITS[s] ?? knownUnit(s);
+  if (mapped) return { unit: mapped, known: true };
+  return { unit: kept as CostUnit, known: false };
 }
+
+/** Millar: een prijs per duizend stuks. */
+const MILLAR_UNITS = new Set(['mu', 'mud', 'millar', 'mil']);
 
 const RESOURCE_BY_TYPE: Record<string, ResourceType> = {
   '1': 'arbeid',       // mano de obra
@@ -543,6 +562,14 @@ function buildBc3Import(text: string): ImportResult {
   };
   let sort = 0;
 
+  /** Onbekende eenheden blijven staan; ze komen samen in één melding. */
+  const unknownUnits = new Set<string>();
+  const unitOf = (raw: string): CostUnit => {
+    const { unit, known } = bc3Unit(raw);
+    if (!known) unknownUnits.add(unit);
+    return unit;
+  };
+
   const add = (partial: Partial<CostItem> & { rowType: CostItem['rowType'] }): CostItem => {
     const item = makeCostItem({ sortOrder: sort++, ...partial });
     items.push(item);
@@ -746,7 +773,7 @@ function buildBc3Import(text: string): ImportResult {
         depth,
         code: plainCode(c.code),
         description: summaryOf(c),
-        unit: bc3Unit(c.unit),
+        unit: unitOf(c.unit),
         quantity: norm === 0 ? 0 : postQty,
         normQuantity: norm,
         normFactor: 1,
@@ -826,7 +853,7 @@ function buildBc3Import(text: string): ImportResult {
       depth: depth + 1,
       code: `${plainCode(c.code)}.CD`,
       description: summaryOf(c),
-      unit: bc3Unit(c.unit),
+      unit: unitOf(c.unit),
       quantity: qty,
       normQuantity: 1,
       normFactor: 1,
@@ -898,7 +925,7 @@ function buildBc3Import(text: string): ImportResult {
       depth,
       code: plainCode(c.code),
       description: summaryOf(c),
-      unit: bc3Unit(c.unit),
+      unit: unitOf(c.unit),
       quantity: qty,
       normUnitPrice: c.children.length > 0 ? null : c.price,
       notes: c.text ?? '',
@@ -990,7 +1017,7 @@ function buildBc3Import(text: string): ImportResult {
           depth: 1,
           code: c.code,
           description: summaryOf(c),
-          unit: bc3Unit(c.unit),
+          unit: unitOf(c.unit),
           quantity: 1,
           normUnitPrice: c.price,
           notes: c.text ?? '',
@@ -1051,6 +1078,11 @@ function buildBc3Import(text: string): ImportResult {
       'Dit bestand bevat geen prijzen — alleen omschrijvingen en hoeveelheden '
       + '(zoals een mediciones-bibliotheek). Het totaal blijft daarom € 0,00.',
     );
+  }
+
+  const unitWarning = unknownUnitsWarning(unknownUnits);
+  if (unitWarning) {
+    warn('unknownUnits', unitWarning, { count: unknownUnits.size, examples: Array.from(unknownUnits).slice(0, 8).join(', ') });
   }
 
   // Waarschuwingen ontdubbelen: één regel per soort probleem is genoeg. De
@@ -1253,7 +1285,7 @@ export function bc3PriceList(text: string): Bc3PriceList {
    */
   const unitAndPrice = (c: Bc3Concept): { unit: CostUnit | string; price: number } => {
     const s = c.unit.trim().toLowerCase().replace(/\.+$/, '');
-    if (s === 'mu' || s === 'mud' || s === 'millar') return { unit: 'st', price: c.price / 1000 };
+    if (MILLAR_UNITS.has(s)) return { unit: 'st', price: c.price / 1000 };
     if (!s) return { unit: 'st', price: c.price };
     return { unit: BC3_UNITS[s] ?? knownUnit(s) ?? c.unit.trim(), price: c.price };
   };
