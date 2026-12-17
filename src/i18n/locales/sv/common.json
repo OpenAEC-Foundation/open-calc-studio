@@ -356,7 +356,6 @@
   "collapse": "Fäll ihop",
   "start": "Start",
   "app": {
-    "noBudgetOpen": "Ingen kalkyl är öppen. Skapa en via ”Projekt och filer” till vänster →",
     "spreadsheetEmpty": "Gör beräkningar i ett kalkylblad",
     "newSheet": "+ Nytt blad",
     "chatAssistant": "Chattassistent",

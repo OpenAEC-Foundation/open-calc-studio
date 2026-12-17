@@ -356,7 +356,6 @@
   "collapse": "Skjul",
   "start": "Start",
   "app": {
-    "noBudgetOpen": "Intet budget er åbent. Opret et via “Projekter & filer” til venstre →",
     "spreadsheetEmpty": "Lav beregninger i et regneark",
     "newSheet": "+ Nyt ark",
     "chatAssistant": "Chatassistent",

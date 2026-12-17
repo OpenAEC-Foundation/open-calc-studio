@@ -356,7 +356,6 @@
   "collapse": "Sažmi",
   "start": "Početak",
   "app": {
-    "noBudgetOpen": "Nema otvorenog troškovnika. Izradite ga putem 'Projekti i datoteke' s lijeve strane →",
     "spreadsheetEmpty": "Izradite izračune u proračunskoj tablici",
     "newSheet": "+ Novi list",
     "chatAssistant": "Chat asistent",

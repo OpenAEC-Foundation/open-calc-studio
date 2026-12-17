@@ -358,7 +358,6 @@
   "collapse": "Sbalit",
   "start": "Start",
   "app": {
-    "noBudgetOpen": "Žádný otevřený rozpočet. Vytvořte jej přes „Projekty a soubory“ vlevo →",
     "spreadsheetEmpty": "Vytvářejte výpočty v listu tabulkového procesoru",
     "newSheet": "+ Nový list",
     "chatAssistant": "Chatovací asistent",

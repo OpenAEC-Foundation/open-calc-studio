@@ -356,7 +356,6 @@
   "collapse": "Comprimi",
   "start": "Inizia",
   "app": {
-    "noBudgetOpen": "Nessun computo aperto. Creane uno tramite «Progetti e file» a sinistra →",
     "spreadsheetEmpty": "Crea i calcoli in un foglio di calcolo",
     "newSheet": "+ Nuovo foglio",
     "chatAssistant": "Assistente in chat",

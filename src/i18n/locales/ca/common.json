@@ -356,7 +356,6 @@
   "collapse": "Redueix",
   "start": "Inici",
   "app": {
-    "noBudgetOpen": "Cap pressupost obert. Creeu-ne un des de «Projectes i fitxers», a l'esquerra →",
     "spreadsheetEmpty": "Feu càlculs en un full de càlcul",
     "newSheet": "+ Full nou",
     "chatAssistant": "Assistent de xat",

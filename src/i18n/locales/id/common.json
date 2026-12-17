@@ -356,7 +356,6 @@
   "collapse": "Ciutkan",
   "start": "Mulai",
   "app": {
-    "noBudgetOpen": "Tidak ada anggaran terbuka. Buat lewat 'Proyek & berkas' di sebelah kiri →",
     "spreadsheetEmpty": "Buat perhitungan di lembar kerja",
     "newSheet": "+ Lembar baru",
     "chatAssistant": "Asisten chat",

@@ -420,7 +420,6 @@
   "collapse": "Collapse",
   "start": "Start",
   "app": {
-    "noBudgetOpen": "No estimate open. Create one via 'Projects & files' on the left →",
     "spreadsheetEmpty": "Create calculations in a spreadsheet sheet",
     "newSheet": "+ New sheet",
     "chatAssistant": "Chat assistant",

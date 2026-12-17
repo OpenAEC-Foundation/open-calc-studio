@@ -356,7 +356,6 @@
   "collapse": "Einklappen",
   "start": "Start",
   "app": {
-    "noBudgetOpen": "Keine Kalkulation geöffnet. Legen Sie links über „Projekte & Dateien“ eine an →",
     "spreadsheetEmpty": "Berechnungen in einem Tabellenblatt erstellen",
     "newSheet": "+ Neues Blatt",
     "chatAssistant": "Chat-Assistent",

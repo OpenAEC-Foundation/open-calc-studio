@@ -356,7 +356,6 @@
   "collapse": "Runtuhkan",
   "start": "Mula",
   "app": {
-    "noBudgetOpen": "Tiada anggaran dibuka. Ciptakan melalui 'Projek & fail' di sebelah kiri →",
     "spreadsheetEmpty": "Buat pengiraan dalam helaian hamparan",
     "newSheet": "+ Helaian baharu",
     "chatAssistant": "Pembantu sembang",

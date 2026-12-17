@@ -302,6 +302,11 @@
   color: var(--theme-text);
 }
 
+.start-empty-actions {
+  display: flex;
+  gap: 8px;
+}
+
 @media (max-width: 760px) {
   .start-sidebar {
     width: min(100%, 360px);

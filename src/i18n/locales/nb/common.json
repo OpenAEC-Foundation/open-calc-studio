@@ -356,7 +356,6 @@
   "collapse": "Skjul",
   "start": "Start",
   "app": {
-    "noBudgetOpen": "Ingen kalkyle er åpen. Opprett en via «Prosjekter og filer» til venstre →",
     "spreadsheetEmpty": "Lag beregninger i et regneark",
     "newSheet": "+ Nytt ark",
     "chatAssistant": "Chatassistent",

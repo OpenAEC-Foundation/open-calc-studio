@@ -358,7 +358,6 @@
   "collapse": "Zwiń",
   "start": "Start",
   "app": {
-    "noBudgetOpen": "Brak otwartego kosztorysu. Utwórz go przez „Projekty i pliki” po lewej →",
     "spreadsheetEmpty": "Twórz obliczenia w arkuszu kalkulacyjnym",
     "newSheet": "+ Nowy arkusz",
     "chatAssistant": "Asystent czatu",

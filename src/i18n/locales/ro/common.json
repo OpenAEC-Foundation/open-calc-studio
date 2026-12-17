@@ -357,7 +357,6 @@
   "collapse": "Restrângere",
   "start": "Start",
   "app": {
-    "noBudgetOpen": "Niciun deviz deschis. Creați unul din „Proiecte și fișiere” în stânga →",
     "spreadsheetEmpty": "Creați calcule într-o foaie de calcul",
     "newSheet": "+ Foaie nouă",
     "chatAssistant": "Asistent de conversație",

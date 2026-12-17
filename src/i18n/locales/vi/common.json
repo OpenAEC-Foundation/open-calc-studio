@@ -356,7 +356,6 @@
   "collapse": "Thu gọn",
   "start": "Bắt đầu",
   "app": {
-    "noBudgetOpen": "Chưa mở dự toán nào. Tạo mới qua 'Dự án & tệp' ở bên trái →",
     "spreadsheetEmpty": "Tạo các phép tính trong một trang tính",
     "newSheet": "+ Trang tính mới",
     "chatAssistant": "Trợ lý trò chuyện",

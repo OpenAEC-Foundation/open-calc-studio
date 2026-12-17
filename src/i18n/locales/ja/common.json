@@ -356,7 +356,6 @@
   "collapse": "折りたたむ",
   "start": "開始",
   "app": {
-    "noBudgetOpen": "積算が開かれていません。左の「工事・ファイル」から作成してください →",
     "spreadsheetEmpty": "スプレッドシートのシートで計算できます",
     "newSheet": "+ 新しいシート",
     "chatAssistant": "チャットアシスタント",

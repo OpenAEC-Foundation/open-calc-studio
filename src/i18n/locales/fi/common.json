@@ -356,7 +356,6 @@
   "collapse": "Kutista",
   "start": "Aloita",
   "app": {
-    "noBudgetOpen": "Ei avointa kustannusarviota. Luo sellainen vasemmalta kohdasta 'Projektit ja tiedostot' →",
     "spreadsheetEmpty": "Tee laskelmia taulukkolaskennassa",
     "newSheet": "+ Uusi taulukko",
     "chatAssistant": "Chat-avustaja",

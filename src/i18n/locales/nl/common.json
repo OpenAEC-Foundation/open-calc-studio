@@ -390,7 +390,6 @@
   "collapse": "Inklappen",
   "start": "Start",
   "app": {
-    "noBudgetOpen": "Geen begroting open. Maak er een aan via 'Projecten & bestanden' links →",
     "spreadsheetEmpty": "Maak berekeningen in een spreadsheet werkblad",
     "newSheet": "+ Nieuw werkblad",
     "chatAssistant": "Chat assistent",

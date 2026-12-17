@@ -356,7 +356,6 @@
   "collapse": "Kunja",
   "start": "Anza",
   "app": {
-    "noBudgetOpen": "Hakuna makadirio yaliyofunguliwa. Tengeneza kupitia 'Miradi na faili' upande wa kushoto →",
     "spreadsheetEmpty": "Tengeneza mahesabu katika laha ya lahajedwali",
     "newSheet": "+ Laha mpya",
     "chatAssistant": "Msaidizi wa mazungumzo",

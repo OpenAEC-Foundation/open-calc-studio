@@ -362,7 +362,7 @@ function App() {
   }, []);
 
   // Intercept window close and show 3-button dialog if unsaved changes
-  const { saveFile: saveFileForClose } = useFileOperations();
+  const { saveFile: saveFileForClose, newFile, openFile } = useFileOperations();
 
   // Autosave: sla het actieve document elke 2 minuten stil op als het is
   // gewijzigd én al een bestandspad heeft. Nooit een Opslaan-als-dialoog
@@ -533,8 +533,11 @@ function App() {
         {documents.length === 0 ? (
           <div className="start-empty-main">
             <h3>{t("appName")}</h3>
-            <p>{t('app.noBudgetOpen')}</p>
-            <button className="oa-button oa-button--primary" onClick={() => setStartSidebarOpen(true)}>{t('open')}</button>
+            <p>{t('noDocumentHint')}</p>
+            <div className="start-empty-actions">
+              <button className="oa-button oa-button--primary" onClick={newFile}>{t('newBudget')}</button>
+              <button className="oa-button" onClick={() => void openFile()}>{t('open')}</button>
+            </div>
           </div>
         ) : (
         <>

@@ -356,7 +356,6 @@
   "collapse": "Réduire",
   "start": "Démarrer",
   "app": {
-    "noBudgetOpen": "Aucun devis ouvert. Créez-en un via « Projets & fichiers » à gauche →",
     "spreadsheetEmpty": "Créez des calculs dans une feuille de calcul",
     "newSheet": "+ Nouvelle feuille",
     "chatAssistant": "Assistant de discussion",
