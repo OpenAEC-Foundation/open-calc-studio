@@ -15,7 +15,8 @@
 }
 
 // Page setup: dynamic size and orientation from data
-#let page-size = if data.at("page_size", default: "a4") == "a3" { "a3" } else { "a4" }
+// Papier: a4, a3, letter of tabloid (de app stuurt de naam in kleine letters).
+#let page-size = (a3: "a3", letter: "us-letter", tabloid: "us-tabloid").at(data.at("page_size", default: "a4"), default: "a4")
 #let is-landscape = data.at("page_orientation", default: "landscape") == "landscape"
 
 // IBIS colour palette

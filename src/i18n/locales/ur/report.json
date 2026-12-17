@@ -151,13 +151,13 @@
     "subtotal1": "ذیلی میزان 1",
     "subtotal2": "ذیلی میزان 2",
     "directCosts": "براہِ راست اخراجات کا ذیلی میزان (لاگت قیمت)",
-    "contractSumExclVat": "ٹھیکہ رقم بغیر ویلیو ایڈڈ ٹیکس",
-    "totalExclVat": "کل بغیر ویلیو ایڈڈ ٹیکس",
-    "totalInclVat": "کل بشمول ویلیو ایڈڈ ٹیکس",
-    "vatLowPct": "کم ٹیکس {{pct}}%",
-    "vatPct": "ویلیو ایڈڈ ٹیکس {{pct}}%",
+    "contractSumExclVat": "ٹھیکہ رقم بغیر ویلیو ایڈڈ {{taxName, tax:ٹیکس}}",
+    "totalExclVat": "کل بغیر ویلیو ایڈڈ {{taxName, tax:ٹیکس}}",
+    "totalInclVat": "کل بشمول ویلیو ایڈڈ {{taxName, tax:ٹیکس}}",
+    "vatLowPct": "کم {{taxName, tax:ٹیکس}} {{pct}}%",
+    "vatPct": "ویلیو ایڈڈ {{taxName, tax:ٹیکس}} {{pct}}%",
     "budgetTotal": "کل تخمینہ",
-    "budgetTotalExclVat": "کل تخمینہ (بغیر ویلیو ایڈڈ ٹیکس)"
+    "budgetTotalExclVat": "کل تخمینہ (بغیر ویلیو ایڈڈ {{taxName, tax:ٹیکس}})"
   },
   "summary": {
     "title": "خلاصہ",
@@ -171,24 +171,24 @@
     "risk": "خطرہ:",
     "profit": "منافع:",
     "insurance": "بیمہ:",
-    "vatLow": "کم ٹیکس:",
-    "vatHigh": "معیاری ٹیکس:",
-    "totalExclVat": "کل بغیر ٹیکس:",
-    "totalInclVat": "کل قیمت بشمول ٹیکس:"
+    "vatLow": "کم {{taxName, tax:ٹیکس}}:",
+    "vatHigh": "معیاری {{taxName, tax:ٹیکس}}:",
+    "totalExclVat": "کل بغیر {{taxName, tax:ٹیکس}}:",
+    "totalInclVat": "کل قیمت بشمول {{taxName, tax:ٹیکس}}:"
   },
   "staart": {
     "title": "اضافے",
     "allCosts": "تمام اخراجات",
     "transport": "(منتقل شدہ)",
     "rounding": "گول کاری",
-    "totalExclVat": "کل بغیر ٹیکس",
-    "vatBase": "ٹیکس بنیاد",
-    "vatBaseHigh": "معیاری ٹیکس بنیاد",
-    "vatBaseLow": "کم ٹیکس بنیاد",
-    "vatHigh": "معیاری ٹیکس",
-    "vatLow": "کم ٹیکس",
-    "totalVat": "کل ٹیکس",
-    "totalInclVat": "کل بشمول ٹیکس"
+    "totalExclVat": "کل بغیر {{taxName, tax:ٹیکس}}",
+    "vatBase": "{{taxName, tax:ٹیکس}} بنیاد",
+    "vatBaseHigh": "معیاری {{taxName, tax:ٹیکس}} بنیاد",
+    "vatBaseLow": "کم {{taxName, tax:ٹیکس}} بنیاد",
+    "vatHigh": "معیاری {{taxName, tax:ٹیکس}}",
+    "vatLow": "کم {{taxName, tax:ٹیکس}}",
+    "totalVat": "کل {{taxName, tax:ٹیکس}}",
+    "totalInclVat": "کل بشمول {{taxName, tax:ٹیکس}}"
   },
   "footer": {
     "page": "صفحہ {{page}} / {{total}}",
@@ -215,7 +215,7 @@
     "approval": "برائے منظوری:",
     "images": "[{{count}} تصویر]",
     "totalOffer": "ہم یہ کام اس رقم میں انجام دے سکتے ہیں: {{amount}}",
-    "inclVatNote": "اس رقم میں ویلیو ایڈڈ ٹیکس ({{rate}}) شامل ہے۔",
-    "inclVatNoteMixed": "اس رقم میں ویلیو ایڈڈ ٹیکس شامل ہے۔"
+    "inclVatNote": "اس رقم میں ویلیو ایڈڈ {{taxName, tax:ٹیکس}} ({{rate}}) شامل ہے۔",
+    "inclVatNoteMixed": "اس رقم میں ویلیو ایڈڈ {{taxName, tax:ٹیکس}} شامل ہے۔"
   }
 }

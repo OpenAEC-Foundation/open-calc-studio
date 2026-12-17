@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} tim/{{unit}}",
+  "sumBar": {
+    "label": "Beräkning",
+    "hours": "{{n}} tim",
+    "rateUnused": "timlön räknas inte: raden har ingen norm",
+    "empty": "Välj en rad för att se beräkningen"
+  },
+  "tariefChoice": {
+    "title": "Lönegrupp {{group}}",
+    "now": "Den här raden använder normen som förbrukning: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Med en lönegrupp blir normen timmar per {{unit}}. Vad vill du göra?",
+    "separate": "Lägg till en separat arbetsrad",
+    "separateHint": "Den här raden förblir {{before}}. Under den läggs en arbetsrad i timmar med grupp {{group}} ({{rate}} per timme) till. Under {{count}} fyller du i antalet timmar.",
+    "titleRate": "Egen timlön {{rate}}",
+    "questionRate": "Med en timlön blir normen timmar per {{unit}}. Vad vill du?",
+    "separateHintRate": "Den här raden förblir {{before}}. Under kommer en arbetsrad i timmar med en timlön på {{rate}}. Under {{count}} anger du antal timmar.",
+    "hours": "Normen blir timmar på den här raden",
+    "hoursHint": "{{type}} blir {{qty}} × {{price}} = {{priced}}, arbete {{qty}} × {{norm}} tim × {{rate}} = {{labour}}. Totalt {{after}}.",
+    "labourLine": "{{name}} (arbete)"
+  },
   "columns": {
     "id": "ID",
     "type": "Typ",
@@ -22,7 +42,7 @@
     "paragraph": "Avsnitt",
     "norm": "Norm",
     "hours": "Timmar",
-    "tarief": "Timpris",
+    "tarief": "Timlön",
     "labour": "Arbetskostnad",
     "material": "Material",
     "equipment": "Maskiner",
@@ -30,7 +50,9 @@
     "subcontracting": "Underentr.",
     "costsPerUnit": "Kostn. e/d",
     "subtotal": "Delsumma",
-    "branch": "Gren"
+    "branch": "Gren",
+    "resourceType": "Kostnadstyp",
+    "resourceTypeNone": "(ingen)"
   },
   "abbr": {
     "code": "kod",
@@ -50,7 +72,7 @@
     "price": "pris",
     "norm": "norm",
     "hours": "tim",
-    "tarief": "timpr",
+    "tarief": "lön",
     "labour": "arb",
     "material": "mat",
     "equipment": "mask",
@@ -58,7 +80,8 @@
     "subcontracting": "uentr",
     "costsPerUnit": "k e/d",
     "subtotal": "delsum",
-    "branch": "gren"
+    "branch": "gren",
+    "resourceType": "kostnadstyp"
   },
   "tooltips": {
     "quantity": "Antal (ant)\nPå kalkylrader och (styr)poster\nDimensionslöst tal",
@@ -75,7 +98,7 @@
     "wpPrice": "Pris per enhet / resurs",
     "wpNorm": "Produktionsnorm",
     "wpHours": "Timmar (beräknat: ant × norm)",
-    "wpTarief": "Lönegrupp (A/B/C)",
+    "wpTarief": "Timlön: grupp A, B eller C (taxa under Timmar och påslag), eller skriv ditt eget belopp per timme",
     "wpLabour": "Arbetskostnader\nSumma av rader med resourceType=arbeid",
     "wpMaterial": "Materialkostnader\nSumma av rader med resourceType=materiaal",
     "wpEquipment": "Maskinkostnader\nSumma av rader med resourceType=materieel",
@@ -83,7 +106,8 @@
     "wpSubcontracting": "Kostnader för underentreprenad\nSumma av rader med resourceType=onderaannemer",
     "wpCostsPerUnit": "Kostnad per enhet/dag",
     "inschrijfVerrekenbaar": "Avsatt belopp\nV=Reglerbar, A=Anbud\nN=Ej reglerbar, F=Fiktiv",
-    "branch": "Kalkylvariant (gren) — main / utökning / variant 1 osv."
+    "branch": "Kalkylvariant (gren) — main / utökning / variant 1 osv.",
+    "resourceType": "Radens typ: arbete, material, maskiner, underentreprenad eller reserverat belopp. Avgör i vilken kolumn kostnaden hamnar och om raden har timmar."
   },
   "rowTypeAbbr": {
     "chapter": "kapit",
@@ -105,10 +129,10 @@
   "expand": "Expandera",
   "collapse": "Fäll ihop",
   "vat": {
-    "lowBadge": "Moms låg",
-    "highBadge": "Moms hög",
-    "lowBadgeTitle": "Låg momssats — den här delen (inkl. underliggande rader) räknas in i underlaget för den låga satsen",
-    "highBadgeTitle": "Hög momssats (uttryckligen) — undantag inom en del med låg sats"
+    "lowBadge": "{{taxName, tax:Moms}} låg",
+    "highBadge": "{{taxName, tax:Moms}} hög",
+    "lowBadgeTitle": "Låg {{taxName, tax:moms}}sats — den här delen (inkl. underliggande rader) räknas in i underlaget för den låga satsen",
+    "highBadgeTitle": "Hög {{taxName, tax:moms}}sats (uttryckligen) — undantag inom en del med låg sats"
   },
   "row": {
     "dragHandleTitle": "Klicka för att markera raden; dra för att flytta den (även till ett annat kapitel)"
@@ -120,16 +144,17 @@
     "removeExcelLink": "Ta bort Excel-koppling",
     "linkQuantity": "🔗 Koppla mängd (kalkylblad/PDF/IFC) …",
     "removeQuantityLink": "Ta bort mängdkoppling",
-    "vatInherit": "Ärv momssats (standard hög)",
-    "vatHigh": "Hög momssats",
-    "vatLow": "Låg momssats"
+    "vatInherit": "Ärv {{taxName, tax:moms}}sats (standard hög)",
+    "vatHigh": "Hög {{taxName, tax:moms}}sats",
+    "vatLow": "Låg {{taxName, tax:moms}}sats"
   },
   "columnMenu": {
     "hideColumn": "Dölj kolumnen ”{{name}}”",
     "hideColumns": "Dölj {{count}} kolumner",
     "cannotHide": "Den här kolumnen bär strukturinformation och kan inte döljas",
     "showHide": "Visa / dölj kolumner",
-    "showAll": "Visa alla kolumner"
+    "showAll": "Visa alla kolumner",
+    "explain": "Förklaring av kolumnen {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Sök …",
@@ -196,10 +221,10 @@
     "totalColumns": "Summa kolumner:",
     "totalCostPrice": "Total självkostnad:",
     "rounding": "Avrundning",
-    "totalExclVatInclMarkups": "Totalt exkl. moms inkl. påslag:",
-    "totalInclVat": "Totalpris inkl. moms:",
+    "totalExclVatInclMarkups": "Totalt exkl. {{taxName, tax:moms}} inkl. påslag:",
+    "totalInclVat": "Totalpris inkl. {{taxName, tax:moms}}:",
     "noTailCosts": "Inga indirekta kostnader är inlagda",
-    "roundingStepTitle": "Steg för automatisk avrundning av totalen exkl. moms",
+    "roundingStepTitle": "Steg för automatisk avrundning av totalen exkl. {{taxName, tax:moms}}",
     "roundingNone": "ingen avrundning",
     "roundTo1": "till {{amount}}",
     "roundTo10": "till {{amount}}",
@@ -209,17 +234,20 @@
     "roundingAmountTitle": "Ange ett avrundningsbelopp (fast slutpost); töm fältet för att avrunda automatiskt",
     "over": "på",
     "basePlaceholder": "underlag",
-    "vatBaseComputedTitle": "Underlaget beräknas från de delar som är märkta som ”Moms låg” (högerklicka på en rad i tabellen), proportionellt inkl. påslag.",
-    "vatBaseManualTitle": "Underlaget (belopp exkl. moms) som den låga satsen tillämpas på; den höga satsen gäller för resten. Tomt = ingen del med låg sats. Tips: märk delar via högerklick → Låg momssats.",
-    "finalAmountTitle": "Ange slutbeloppet exkl. moms (inkl. påslag): avrundningen blir automatiskt differensen; töm fältet för att avrunda automatiskt",
+    "vatBaseComputedTitle": "Underlaget beräknas från de delar som är märkta som ”{{taxName, tax:Moms}} låg” (högerklicka på en rad i tabellen), proportionellt inkl. påslag.",
+    "vatBaseManualTitle": "Underlaget (belopp exkl. {{taxName, tax:moms}}) som den låga satsen tillämpas på; den höga satsen gäller för resten. Tomt = ingen del med låg sats. Tips: märk delar via högerklick → Låg {{taxName, tax:moms}}sats.",
+    "finalAmountTitle": "Ange slutbeloppet exkl. {{taxName, tax:moms}} (inkl. påslag): avrundningen blir automatiskt differensen; töm fältet för att avrunda automatiskt",
     "noReducedRate": "{{country}} har ingen reducerad {{name}}-sats för byggnation: rader markerade med ”Låg momssats” betalar {{rate}} %.",
     "roundingOff": "ingen",
-    "roundingCustom": "eget"
+    "roundingCustom": "eget",
+    "hoursAllFixed": "Alla timmar i det här kapitlet ({{fixed}}) är fasta: de har ingen norm, så de skalas inte. Ändra timmarna på själva raderna.",
+    "hoursBelowFixed": "Det här kapitlet har redan {{fixed}} timmar utan norm (t.ex. enhet tim med egen timlön). De skalas inte, så skriv minst {{fixed}}."
   },
   "undo": {
+    "labourLine": "Lägg till arbetsrad",
     "moveRow": "Flytta rad",
     "moveToChapter": "Flytta till kapitel",
-    "vatRate": "Momssats",
+    "vatRate": "{{taxName, tax:Moms}}sats",
     "excelLink": "Excel-koppling",
     "quantityLink": "Mängdkoppling",
     "pickCode": "Välj kod",
@@ -233,8 +261,8 @@
     "totalHoursProrate": "Totala timmar proportionellt",
     "tailPercentage": "Påslagsprocent",
     "roundingAuto": "Automatisk avrundning",
-    "vatBaseClear": "Rensa momsunderlag",
-    "vatBaseSet": "Ange momsunderlag",
+    "vatBaseClear": "Rensa {{taxName, tax:moms}}underlag",
+    "vatBaseSet": "Ange {{taxName, tax:moms}}underlag",
     "finalAmountSet": "Ange slutbelopp",
     "roundingStep": "Avrundningssteg",
     "measurementLines": "Redigera mätrader"

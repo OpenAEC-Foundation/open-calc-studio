@@ -89,7 +89,9 @@
     "quantityTitle": "Mostra o nascondi la colonna Quantità",
     "quantityUi2Title": "Non applicabile in UI-2: la colonna Ore resta sempre visibile",
     "optionSetName": "Set di opzioni {{n}}",
-    "optionName": "Opzione {{letter}}"
+    "optionName": "Opzione {{letter}}",
+    "resourceType": "Tipo di costo",
+    "resourceTypeTitle": "Mostra o nascondi la colonna Tipo di costo"
   },
   "budget": {
     "rows": "Righe",
@@ -241,7 +243,7 @@
   },
   "offerte": {
     "type": "TIPO",
-    "particulier": "Privato",
+    "particulier": "Pr{{taxName, tax:iva}}to",
     "raw": "RAW",
     "eenvoudig": "Semplice",
     "sections": "SEZIONI",

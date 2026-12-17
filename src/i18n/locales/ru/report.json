@@ -151,13 +151,13 @@
     "subtotal1": "Подытог 1",
     "subtotal2": "Подытог 2",
     "directCosts": "Подытог прямых затрат (себестоимость)",
-    "contractSumExclVat": "Договорная цена без НДС",
-    "totalExclVat": "Итого без НДС",
-    "totalInclVat": "Итого с НДС",
-    "vatLowPct": "НДС пониж. {{pct}}%",
-    "vatPct": "НДС {{pct}}%",
+    "contractSumExclVat": "Договорная цена без {{taxName, tax:НДС}}",
+    "totalExclVat": "Итого без {{taxName, tax:НДС}}",
+    "totalInclVat": "Итого с {{taxName, tax:НДС}}",
+    "vatLowPct": "{{taxName, tax:НДС}} пониж. {{pct}}%",
+    "vatPct": "{{taxName, tax:НДС}} {{pct}}%",
     "budgetTotal": "Итого по смете",
-    "budgetTotalExclVat": "Итого по смете (без НДС)"
+    "budgetTotalExclVat": "Итого по смете (без {{taxName, tax:НДС}})"
   },
   "summary": {
     "title": "Сводка",
@@ -171,24 +171,24 @@
     "risk": "Риск:",
     "profit": "Прибыль:",
     "insurance": "Страхование:",
-    "vatLow": "НДС пониж.:",
-    "vatHigh": "НДС станд.:",
-    "totalExclVat": "Итого без НДС:",
-    "totalInclVat": "Итоговая цена с НДС:"
+    "vatLow": "{{taxName, tax:НДС}} пониж.:",
+    "vatHigh": "{{taxName, tax:НДС}} станд.:",
+    "totalExclVat": "Итого без {{taxName, tax:НДС}}:",
+    "totalInclVat": "Итоговая цена с {{taxName, tax:НДС}}:"
   },
   "staart": {
     "title": "Начисления",
     "allCosts": "Все затраты",
     "transport": "(Перенос)",
     "rounding": "Округление",
-    "totalExclVat": "Итого без НДС",
-    "vatBase": "База НДС",
-    "vatBaseHigh": "База НДС станд.",
-    "vatBaseLow": "База НДС пониж.",
-    "vatHigh": "НДС станд.",
-    "vatLow": "НДС пониж.",
-    "totalVat": "Итого НДС",
-    "totalInclVat": "Итого с НДС"
+    "totalExclVat": "Итого без {{taxName, tax:НДС}}",
+    "vatBase": "База {{taxName, tax:НДС}}",
+    "vatBaseHigh": "База {{taxName, tax:НДС}} станд.",
+    "vatBaseLow": "База {{taxName, tax:НДС}} пониж.",
+    "vatHigh": "{{taxName, tax:НДС}} станд.",
+    "vatLow": "{{taxName, tax:НДС}} пониж.",
+    "totalVat": "Итого {{taxName, tax:НДС}}",
+    "totalInclVat": "Итого с {{taxName, tax:НДС}}"
   },
   "footer": {
     "page": "Страница {{page}} / {{total}}",
@@ -215,7 +215,7 @@
     "approval": "Согласовано:",
     "images": "[изобр.: {{count}}]",
     "totalOffer": "Мы можем выполнить эти работы за: {{amount}}",
-    "inclVatNote": "Эта сумма включает НДС ({{rate}}).",
-    "inclVatNoteMixed": "Эта сумма включает НДС."
+    "inclVatNote": "Эта сумма включает {{taxName, tax:НДС}} ({{rate}}).",
+    "inclVatNoteMixed": "Эта сумма включает {{taxName, tax:НДС}}."
   }
 }

@@ -9,7 +9,7 @@ Use this page when you want to know where a number in the estimate comes from: t
 
 ## Opening the quantity origin
 
-A row whose quantity is linked to a source shows a small link symbol in its quantity cell. A row whose quantity is the sum of its measurement lines shows a **Σ**.
+A row whose quantity is linked to a source shows a small link symbol in its quantity cell. A row whose quantity is the sum of its measurement lines shows a **Σ**. A calculation line with exactly the quantity of its item shows an **↑**: it follows the item when the measurement lines change. Type another number there and the symbol goes away; the line no longer follows the item.
 
 1. Click the symbol in the quantity cell.
 2. The window **Quantity origin** opens.
@@ -18,7 +18,7 @@ You also find the same card in the **Properties** panel on the right when you se
 
 ## What the card tells you
 
-The card shows the current quantity and a label for the kind of source: **Manual entry**, **PDF measurement**, **IFC quantity**, **Spreadsheet cell**, **External Excel reference** or **Measurement lines**. Below that, depending on the source:
+The card shows the current quantity and a label for the kind of source: **Manual entry**, **PDF measurement**, **IFC quantity**, **Spreadsheet cell**, **External Excel reference**, **Measurement lines** or **Follows the item**. Below that, depending on the source:
 
 - **Sources** lists the drawing and page, the model elements or the cell the quantity comes from.
 - **Calculation / reference** shows the formula or cell reference.

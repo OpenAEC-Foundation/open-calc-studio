@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} ຊມ/{{unit}}",
+  "sumBar": {
+    "label": "ການຄິດໄລ່",
+    "hours": "{{n}} ຊມ",
+    "rateUnused": "ຄ່າແຮງຕໍ່ຊົ່ວໂມງບໍ່ຖືກນັບ: ແຖວນີ້ບໍ່ມີມາດຕະຖານ",
+    "empty": "ເລືອກແຖວເພື່ອເບິ່ງການຄິດໄລ່"
+  },
+  "tariefChoice": {
+    "title": "ກຸ່ມອັດຕາ {{group}}",
+    "now": "ແຖວນີ້ໃຊ້ມາດຖານເປັນປະລິມານການໃຊ້: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "ເມື່ອໃຊ້ກຸ່ມອັດຕາ, ມາດຖານຈະເປັນຊົ່ວໂມງຕໍ່ {{unit}}. ທ່ານຕ້ອງການເຮັດແນວໃດ?",
+    "separate": "ເພີ່ມແຖວແຮງງານແຍກຕ່າງຫາກ",
+    "separateHint": "ແຖວນີ້ຍັງເປັນ {{before}}. ດ້ານລຸ່ມຈະເພີ່ມແຖວຄ່າແຮງງານເປັນຊົ່ວໂມງພ້ອມກຸ່ມ {{group}} ({{rate}} ຕໍ່ຊົ່ວໂມງ). ໃນ {{count}} ໃຫ້ໃສ່ຈຳນວນຊົ່ວໂມງ.",
+    "titleRate": "ຄ່າແຮງຕໍ່ຊົ່ວໂມງຂອງທ່ານເອງ {{rate}}",
+    "questionRate": "ເມື່ອມີຄ່າແຮງຕໍ່ຊົ່ວໂມງ ມາດຕະຖານຈະກາຍເປັນຊົ່ວໂມງຕໍ່ {{unit}}. ທ່ານຕ້ອງການຫຍັງ?",
+    "separateHintRate": "ແຖວນີ້ຍັງເປັນ {{before}}. ລຸ່ມນັ້ນຈະມີແຖວແຮງງານເປັນຊົ່ວໂມງດ້ວຍຄ່າແຮງ {{rate}} ຕໍ່ຊົ່ວໂມງ. ໃສ່ຈຳນວນຊົ່ວໂມງໃນ {{count}}.",
+    "hours": "ມາດຖານເປັນຊົ່ວໂມງໃນແຖວນີ້",
+    "hoursHint": "{{type}} ເປັນ {{qty}} × {{price}} = {{priced}}, ແຮງງານ {{qty}} × {{norm}} ຊມ × {{rate}} = {{labour}}. ລວມ {{after}}.",
+    "labourLine": "{{name}} (ແຮງງານ)"
+  },
   "columns": {
     "id": "ID",
     "type": "ປະເພດ",
@@ -22,7 +42,7 @@
     "paragraph": "ວັກ",
     "norm": "ມາດຖານ",
     "hours": "ຊົ່ວໂມງ",
-    "tarief": "ອັດຕາ",
+    "tarief": "ຄ່າແຮງ/ຊມ",
     "labour": "ແຮງງານ",
     "material": "ວັດສະດຸ",
     "equipment": "ກົນຈັກ/ອຸປະກອນ",
@@ -30,7 +50,9 @@
     "subcontracting": "ຮັບເໝົາຕໍ່",
     "costsPerUnit": "ຕົ້ນທຶນ ຫ/ມ",
     "subtotal": "ລວມຍ່ອຍ",
-    "branch": "ສາຂາ"
+    "branch": "ສາຂາ",
+    "resourceType": "ປະເພດຄ່າໃຊ້ຈ່າຍ",
+    "resourceTypeNone": "(ບໍ່ມີ)"
   },
   "abbr": {
     "code": "ລະຫັດ",
@@ -50,7 +72,7 @@
     "price": "ລາຄາ",
     "norm": "ມາດຖານ",
     "hours": "ຊມ",
-    "tarief": "ອັດຕາ",
+    "tarief": "ຄ່າແຮງ",
     "labour": "ແຮງງານ",
     "material": "ວັດສະດຸ",
     "equipment": "ກົນຈັກ",
@@ -58,7 +80,8 @@
     "subcontracting": "ຮ/ຕໍ່",
     "costsPerUnit": "ທຶນ/ໜ່ວຍ",
     "subtotal": "ລວມຍ່ອຍ",
-    "branch": "ສາຂາ"
+    "branch": "ສາຂາ",
+    "resourceType": "ປະເພດຄ່າໃຊ້ຈ່າຍ"
   },
   "tooltips": {
     "quantity": "ຈຳນວນ (cnt)\nຢູ່ໃນແຖວຄິດໄລ່ ແລະ ລາຍການ (ຕິດຕາມ)\nຕົວເລກບໍ່ມີຫົວໜ່ວຍ",
@@ -75,7 +98,7 @@
     "wpPrice": "ລາຄາຕໍ່ຫົວໜ່ວຍ / ຊັບພະຍາກອນ",
     "wpNorm": "ມາດຖານການຜະລິດ",
     "wpHours": "ຊົ່ວໂມງ (ຄິດໄລ່: cnt × norm)",
-    "wpTarief": "ກຸ່ມອັດຕາ (A/B/C)",
+    "wpTarief": "ຄ່າແຮງຕໍ່ຊົ່ວໂມງ: ກຸ່ມ A, B ຫຼື C (ອັດຕາໃນຊົ່ວໂມງ ແລະ ສ່ວນເພີ່ມ), ຫຼື ພິມຈຳນວນເງິນຕໍ່ຊົ່ວໂມງຂອງທ່ານເອງ",
     "wpLabour": "ຕົ້ນທຶນແຮງງານ\nຜົນລວມຂອງແຖວທີ່ມີ resourceType=arbeid",
     "wpMaterial": "ຕົ້ນທຶນວັດສະດຸ\nຜົນລວມຂອງແຖວທີ່ມີ resourceType=materiaal",
     "wpEquipment": "ຕົ້ນທຶນກົນຈັກ/ອຸປະກອນ\nຜົນລວມຂອງແຖວທີ່ມີ resourceType=materieel",
@@ -83,7 +106,8 @@
     "wpSubcontracting": "ຕົ້ນທຶນຮັບເໝົາຕໍ່\nຜົນລວມຂອງແຖວທີ່ມີ resourceType=onderaannemer",
     "wpCostsPerUnit": "ຕົ້ນທຶນຕໍ່ຫົວໜ່ວຍ/ມື້",
     "inschrijfVerrekenbaar": "ບ້ວງຄາດຄະເນ\nV=ປັບໄດ້, A=ສະເໜີ\nN=ປັບບໍ່ໄດ້, F=ສົມມຸດ",
-    "branch": "ຮູບແບບແຜນງົບປະມານ (ສາຂາ) — ຫຼັກ / ສ່ວນຕໍ່ເຕີມ / ແບບທີ 1 ແລະ ອື່ນໆ"
+    "branch": "ຮູບແບບແຜນງົບປະມານ (ສາຂາ) — ຫຼັກ / ສ່ວນຕໍ່ເຕີມ / ແບບທີ 1 ແລະ ອື່ນໆ",
+    "resourceType": "ປະເພດຂອງແຖວ: ແຮງງານ, ວັດສະດຸ, ເຄື່ອງຈັກ, ຜູ້ຮັບເໝົາຍ່ອຍ ຫຼື ເງິນສຳຮອງ. ກຳນົດວ່າຄ່າໃຊ້ຈ່າຍຢູ່ຖັນໃດ ແລະ ແຖວມີຊົ່ວໂມງຫຼືບໍ່."
   },
   "rowTypeAbbr": {
     "chapter": "ໝວດ",
@@ -105,10 +129,10 @@
   "expand": "ຂະຫຍາຍອອກ",
   "collapse": "ຫຍໍ້ເຂົ້າ",
   "vat": {
-    "lowBadge": "VAT ຕ່ຳ",
-    "highBadge": "VAT ສູງ",
-    "lowBadgeTitle": "ອັດຕາ VAT ຕ່ຳ — ສ່ວນປະກອບນີ້ (ລວມທັງແຖວພາຍໃນ) ຈະຖືກຄິດໄລ່ເຂົ້າໃນຖານ VAT ຕ່ຳ",
-    "highBadgeTitle": "ອັດຕາ VAT ສູງ (ເຈາະຈົງ) — ກຳນົດທັບພາຍໃນສ່ວນປະກອບທີ່ມີອັດຕາຕ່ຳ"
+    "lowBadge": "{{taxName, tax:VAT}} ຕ່ຳ",
+    "highBadge": "{{taxName, tax:VAT}} ສູງ",
+    "lowBadgeTitle": "ອັດຕາ {{taxName, tax:VAT}} ຕ່ຳ — ສ່ວນປະກອບນີ້ (ລວມທັງແຖວພາຍໃນ) ຈະຖືກຄິດໄລ່ເຂົ້າໃນຖານ {{taxName, tax:VAT}} ຕ່ຳ",
+    "highBadgeTitle": "ອັດຕາ {{taxName, tax:VAT}} ສູງ (ເຈາະຈົງ) — ກຳນົດທັບພາຍໃນສ່ວນປະກອບທີ່ມີອັດຕາຕ່ຳ"
   },
   "row": {
     "dragHandleTitle": "ຄລິກເພື່ອເລືອກແຖວ; ລາກເພື່ອຍ້າຍ (ຍ້າຍໄປໝວດອື່ນໄດ້ຄືກັນ)"
@@ -120,16 +144,17 @@
     "removeExcelLink": "ລຶບການເຊື່ອມຕໍ່ Excel",
     "linkQuantity": "🔗 ເຊື່ອມຕໍ່ປະລິມານ (ຕາຕະລາງ/PDF/IFC)...",
     "removeQuantityLink": "ລຶບການເຊື່ອມຕໍ່ປະລິມານ",
-    "vatInherit": "ສືບທອດອັດຕາ VAT (ຄ່າເລີ່ມຕົ້ນສູງ)",
-    "vatHigh": "ອັດຕາ VAT ສູງ",
-    "vatLow": "ອັດຕາ VAT ຕ່ຳ"
+    "vatInherit": "ສືບທອດອັດຕາ {{taxName, tax:VAT}} (ຄ່າເລີ່ມຕົ້ນສູງ)",
+    "vatHigh": "ອັດຕາ {{taxName, tax:VAT}} ສູງ",
+    "vatLow": "ອັດຕາ {{taxName, tax:VAT}} ຕ່ຳ"
   },
   "columnMenu": {
     "hideColumn": "ເຊື່ອງຖັນ “{{name}}”",
     "hideColumns": "ເຊື່ອງ {{count}} ຖັນ",
     "cannotHide": "ຖັນນີ້ບັນຈຸຂໍ້ມູນໂຄງສ້າງ ຈຶ່ງບໍ່ສາມາດເຊື່ອງໄດ້",
     "showHide": "ສະແດງ / ເຊື່ອງຖັນ",
-    "showAll": "ສະແດງຖັນທັງໝົດ"
+    "showAll": "ສະແດງຖັນທັງໝົດ",
+    "explain": "ຄຳອະທິບາຍຖັນ {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "ຊອກຫາ…",
@@ -196,10 +221,10 @@
     "totalColumns": "ຖັນລວມ:",
     "totalCostPrice": "ລາຄາຕົ້ນທຶນລວມ:",
     "rounding": "ການປັດເສດ",
-    "totalExclVatInclMarkups": "ລວມບໍ່ມີ VAT ແຕ່ລວມສ່ວນເພີ່ມ/ກຳໄລ:",
-    "totalInclVat": "ລາຄາລວມ VAT:",
+    "totalExclVatInclMarkups": "ລວມບໍ່ມີ {{taxName, tax:VAT}} ແຕ່ລວມສ່ວນເພີ່ມ/ກຳໄລ:",
+    "totalInclVat": "ລາຄາລວມ {{taxName, tax:VAT}}:",
     "noTailCosts": "ບໍ່ມີການກຳນົດຕົ້ນທຶນທາງອ້ອມ",
-    "roundingStepTitle": "ຂັ້ນຕອນສຳລັບການປັດເສດອັດຕະໂນມັດຂອງຍອດລວມບໍ່ມີ VAT",
+    "roundingStepTitle": "ຂັ້ນຕອນສຳລັບການປັດເສດອັດຕະໂນມັດຂອງຍອດລວມບໍ່ມີ {{taxName, tax:VAT}}",
     "roundingNone": "ບໍ່ປັດເສດ",
     "roundTo1": "ຮອດ {{amount}}",
     "roundTo10": "ຮອດ {{amount}}",
@@ -209,17 +234,20 @@
     "roundingAmountTitle": "ປ້ອນຈຳນວນເງິນປັດເສດ (ລາຍການປິດທ້າຍຄົງທີ່); ລຶບອອກເພື່ອປັດເສດອັດຕະໂນມັດ",
     "over": "ເທິງ",
     "basePlaceholder": "ຖານ",
-    "vatBaseComputedTitle": "ຖານຄິດໄລ່ຈາກສ່ວນປະກອບທີ່ໝາຍເປັນ \"VAT ຕ່ຳ\" (ຄລິກຂວາໃສ່ແຖວໃນຕາຕະລາງ), ຕາມອັດຕາສ່ວນລວມສ່ວນເພີ່ມ/ກຳໄລ.",
-    "vatBaseManualTitle": "ຖານ (ຈຳນວນເງິນບໍ່ລວມ VAT) ທີ່ນຳໃຊ້ອັດຕາຕ່ຳ; ສ່ວນທີ່ເຫຼືອຈະໃຊ້ອັດຕາສູງ. ລຶບອອກ = ບໍ່ມີສ່ວນອັດຕາຕ່ຳ. ຄຳແນະນຳ: ໝາຍສ່ວນປະກອບຜ່ານຄລິກຂວາ → ອັດຕາ VAT ຕ່ຳ.",
-    "finalAmountTitle": "ປ້ອນຈຳນວນເງິນສຸດທ້າຍບໍ່ລວມ VAT (ລວມສ່ວນເພີ່ມ/ກຳໄລ): ການປັດເສດຈະກາຍເປັນສ່ວນຕ່າງໂດຍອັດຕະໂນມັດ; ລຶບອອກເພື່ອປັດເສດອັດຕະໂນມັດ",
+    "vatBaseComputedTitle": "ຖານຄິດໄລ່ຈາກສ່ວນປະກອບທີ່ໝາຍເປັນ \"{{taxName, tax:VAT}} ຕ່ຳ\" (ຄລິກຂວາໃສ່ແຖວໃນຕາຕະລາງ), ຕາມອັດຕາສ່ວນລວມສ່ວນເພີ່ມ/ກຳໄລ.",
+    "vatBaseManualTitle": "ຖານ (ຈຳນວນເງິນບໍ່ລວມ {{taxName, tax:VAT}}) ທີ່ນຳໃຊ້ອັດຕາຕ່ຳ; ສ່ວນທີ່ເຫຼືອຈະໃຊ້ອັດຕາສູງ. ລຶບອອກ = ບໍ່ມີສ່ວນອັດຕາຕ່ຳ. ຄຳແນະນຳ: ໝາຍສ່ວນປະກອບຜ່ານຄລິກຂວາ → ອັດຕາ {{taxName, tax:VAT}} ຕ່ຳ.",
+    "finalAmountTitle": "ປ້ອນຈຳນວນເງິນສຸດທ້າຍບໍ່ລວມ {{taxName, tax:VAT}} (ລວມສ່ວນເພີ່ມ/ກຳໄລ): ການປັດເສດຈະກາຍເປັນສ່ວນຕ່າງໂດຍອັດຕະໂນມັດ; ລຶບອອກເພື່ອປັດເສດອັດຕະໂນມັດ",
     "noReducedRate": "{{country}} ບໍ່ມີອັດຕາ {{name}} ຫຼຸດລົງສຳລັບການກໍ່ສ້າງ: ແຖວທີ່ໝາຍ \"ອັດຕາ VAT ຕ່ຳ\" ຈ່າຍ {{rate}}%.",
     "roundingOff": "ບໍ່ມີ",
-    "roundingCustom": "ເອງ"
+    "roundingCustom": "ເອງ",
+    "hoursAllFixed": "ຊົ່ວໂມງທັງໝົດໃນບົດນີ້ ({{fixed}}) ແມ່ນຄົງທີ່: ບໍ່ມີມາດຕະຖານ, ສະນັ້ນຈຶ່ງບໍ່ປ່ຽນຕາມສັດສ່ວນ. ໃຫ້ແກ້ຊົ່ວໂມງຢູ່ແຖວເອງ.",
+    "hoursBelowFixed": "ບົດນີ້ມີ {{fixed}} ຊົ່ວໂມງທີ່ບໍ່ມີມາດຕະຖານແລ້ວ (ເຊັ່ນ ຫົວໜ່ວຍຊົ່ວໂມງທີ່ມີຄ່າແຮງເອງ). ພວກມັນບໍ່ປ່ຽນຕາມສັດສ່ວນ, ສະນັ້ນໃຫ້ພິມຢ່າງໜ້ອຍ {{fixed}}."
   },
   "undo": {
+    "labourLine": "ເພີ່ມແຖວແຮງງານ",
     "moveRow": "ຍ້າຍແຖວ",
     "moveToChapter": "ຍ້າຍໄປໝວດ",
-    "vatRate": "ອັດຕາ VAT",
+    "vatRate": "ອັດຕາ {{taxName, tax:VAT}}",
     "excelLink": "ການເຊື່ອມຕໍ່ Excel",
     "quantityLink": "ການເຊື່ອມຕໍ່ປະລິມານ",
     "pickCode": "ເລືອກລະຫັດ",
@@ -233,8 +261,8 @@
     "totalHoursProrate": "ຊົ່ວໂມງລວມຕາມອັດຕາສ່ວນ",
     "tailPercentage": "ເປີເຊັນສ່ວນເພີ່ມ/ກຳໄລ",
     "roundingAuto": "ປັດເສດອັດຕະໂນມັດ",
-    "vatBaseClear": "ລຶບລ້າງຖານ VAT",
-    "vatBaseSet": "ກຳນົດຖານ VAT",
+    "vatBaseClear": "ລຶບລ້າງຖານ {{taxName, tax:VAT}}",
+    "vatBaseSet": "ກຳນົດຖານ {{taxName, tax:VAT}}",
     "finalAmountSet": "ກຳນົດຈຳນວນເງິນສຸດທ້າຍ",
     "roundingStep": "ຂັ້ນຕອນການປັດເສດ",
     "measurementLines": "ແກ້ໄຂແຖວການວັດແທກ"

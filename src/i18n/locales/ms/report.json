@@ -151,13 +151,13 @@
     "subtotal1": "Jumlah kecil 1",
     "subtotal2": "Jumlah kecil 2",
     "directCosts": "Jumlah kecil kos langsung (harga kos)",
-    "contractSumExclVat": "Jumlah kontrak tidak termasuk SST",
-    "totalExclVat": "Jumlah tidak termasuk SST",
-    "totalInclVat": "Jumlah termasuk SST",
-    "vatLowPct": "SST rendah {{pct}}%",
-    "vatPct": "SST {{pct}}%",
+    "contractSumExclVat": "Jumlah kontrak tidak termasuk {{taxName, tax:SST}}",
+    "totalExclVat": "Jumlah tidak termasuk {{taxName, tax:SST}}",
+    "totalInclVat": "Jumlah termasuk {{taxName, tax:SST}}",
+    "vatLowPct": "{{taxName, tax:SST}} rendah {{pct}}%",
+    "vatPct": "{{taxName, tax:SST}} {{pct}}%",
     "budgetTotal": "Jumlah anggaran",
-    "budgetTotalExclVat": "Jumlah anggaran (tidak termasuk SST)"
+    "budgetTotalExclVat": "Jumlah anggaran (tidak termasuk {{taxName, tax:SST}})"
   },
   "summary": {
     "title": "Ringkasan",
@@ -171,24 +171,24 @@
     "risk": "Risiko:",
     "profit": "Keuntungan:",
     "insurance": "Insurans:",
-    "vatLow": "SST rendah:",
-    "vatHigh": "SST biasa:",
-    "totalExclVat": "Jumlah tidak termasuk SST:",
-    "totalInclVat": "Harga keseluruhan termasuk SST:"
+    "vatLow": "{{taxName, tax:SST}} rendah:",
+    "vatHigh": "{{taxName, tax:SST}} biasa:",
+    "totalExclVat": "Jumlah tidak termasuk {{taxName, tax:SST}}:",
+    "totalInclVat": "Harga keseluruhan termasuk {{taxName, tax:SST}}:"
   },
   "staart": {
     "title": "Kos tambahan",
     "allCosts": "Semua kos",
     "transport": "(Dibawa ke hadapan)",
     "rounding": "Pembundaran",
-    "totalExclVat": "Jumlah tidak termasuk SST",
-    "vatBase": "Asas SST",
-    "vatBaseHigh": "Asas SST biasa",
-    "vatBaseLow": "Asas SST rendah",
-    "vatHigh": "SST biasa",
-    "vatLow": "SST rendah",
-    "totalVat": "Jumlah SST",
-    "totalInclVat": "Jumlah termasuk SST"
+    "totalExclVat": "Jumlah tidak termasuk {{taxName, tax:SST}}",
+    "vatBase": "Asas {{taxName, tax:SST}}",
+    "vatBaseHigh": "Asas {{taxName, tax:SST}} biasa",
+    "vatBaseLow": "Asas {{taxName, tax:SST}} rendah",
+    "vatHigh": "{{taxName, tax:SST}} biasa",
+    "vatLow": "{{taxName, tax:SST}} rendah",
+    "totalVat": "Jumlah {{taxName, tax:SST}}",
+    "totalInclVat": "Jumlah termasuk {{taxName, tax:SST}}"
   },
   "footer": {
     "page": "Halaman {{page}} / {{total}}",
@@ -215,7 +215,7 @@
     "approval": "Dipersetujui:",
     "images": "[{{count}} imej]",
     "totalOffer": "Kami boleh melaksanakan kerja ini dengan harga: {{amount}}",
-    "inclVatNote": "Amaun ini termasuk SST ({{rate}}).",
-    "inclVatNoteMixed": "Amaun ini termasuk SST."
+    "inclVatNote": "Amaun ini termasuk {{taxName, tax:SST}} ({{rate}}).",
+    "inclVatNoteMixed": "Amaun ini termasuk {{taxName, tax:SST}}."
   }
 }

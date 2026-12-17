@@ -293,6 +293,10 @@ pub struct CostItem {
     pub norm_factor: Option<f64>,
     #[serde(default)]
     pub norm_divisor: Option<f64>,
+    /// Arbeidsuren van een rekenregel, door de app berekend (labourHours.ts).
+    /// Afwezig in oudere aanvragen: dan aantal × norm ÷ capaciteit.
+    #[serde(default)]
+    pub hours: Option<f64>,
     #[serde(default)]
     pub staart_item_breakdown: Option<StaartItemBreakdown>,
     #[serde(default)]
@@ -322,6 +326,8 @@ impl CostItem {
 #[derive(Debug, Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct OfferteReportRequest {
+    #[serde(default = "default_page_size")]
+    pub page_size: String,
     pub offerte: OfferteData,
     pub schedule: Schedule,
     pub items: Vec<CostItem>,

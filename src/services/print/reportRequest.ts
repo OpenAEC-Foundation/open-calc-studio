@@ -8,6 +8,7 @@
  * (reportChapterTotalsOnly), maar rekent de staart over alle regels — net als
  * de app.
  */
+import { regelHours } from '@/services/calculation/labourHours';
 import type { CostItem, CostSchedule } from '@/types/costModel';
 import { buildMeasurementSheet, type MeasurementSheetEntry } from '@/services/measurement/measurementSheet';
 import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
@@ -76,6 +77,9 @@ export function reportRequestItems(items: CostItem[]) {
     normQuantity: item.normQuantity,
     normFactor: item.normFactor,
     normDivisor: item.normDivisor,
+    // Arbeidsuren volgens dezelfde regel als het grid (labourHours.ts), zodat
+    // de PDF (Bouw1, IBIS) geen eigen urenformule nodig heeft (#165).
+    hours: item.rowType === 'regel' ? regelHours(item) : null,
     history: item.history ?? null,
   }));
 }

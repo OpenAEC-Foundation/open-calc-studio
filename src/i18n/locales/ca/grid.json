@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "Càlcul",
+    "hours": "{{n}} h",
+    "rateUnused": "el sou per hora no compta: aquesta línia no té rendiment",
+    "empty": "Tria una línia per veure el càlcul"
+  },
+  "tariefChoice": {
+    "title": "Grup de tarifa {{group}}",
+    "now": "Aquesta línia fa servir el rendiment com a consum: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Amb un grup de tarifa, el rendiment passa a ser hores per {{unit}}. Què vols fer?",
+    "separate": "Afegeix una línia de mà d'obra a part",
+    "separateHint": "Aquesta línia es queda en {{before}}. A sota s'afegeix una línia de mà d'obra en hores amb el grup {{group}} ({{rate}} per hora). A {{count}} hi poses el nombre d'hores.",
+    "titleRate": "Sou per hora propi {{rate}}",
+    "questionRate": "Amb un sou per hora, el rendiment passa a ser hores per {{unit}}. Què vols?",
+    "separateHintRate": "Aquesta línia queda en {{before}}. A sota s'afegeix una línia de mà d'obra en hores amb un sou de {{rate}} per hora. A {{count}} hi indiques les hores.",
+    "hours": "El rendiment passa a ser hores en aquesta línia",
+    "hoursHint": "{{type}} passa a {{qty}} × {{price}} = {{priced}}, mà d'obra {{qty}} × {{norm}} h × {{rate}} = {{labour}}. En total {{after}}.",
+    "labourLine": "{{name}} (mà d'obra)"
+  },
   "columns": {
     "id": "ID",
     "type": "Tipus",
@@ -22,7 +42,7 @@
     "paragraph": "Apartat",
     "norm": "Rendim.",
     "hours": "Hores",
-    "tarief": "Tarifa",
+    "tarief": "Sou/hora",
     "labour": "Mà d'obra",
     "material": "Materials",
     "equipment": "Maquinària",
@@ -30,7 +50,9 @@
     "subcontracting": "Subcontr.",
     "costsPerUnit": "Cost u/d",
     "subtotal": "Subtotal",
-    "branch": "Variant"
+    "branch": "Variant",
+    "resourceType": "Tipus de cost",
+    "resourceTypeNone": "(cap)"
   },
   "abbr": {
     "code": "codi",
@@ -50,7 +72,7 @@
     "price": "preu",
     "norm": "rend",
     "hours": "h",
-    "tarief": "tarif",
+    "tarief": "sou/h",
     "labour": "m.o.",
     "material": "mat",
     "equipment": "maq",
@@ -58,7 +80,8 @@
     "subcontracting": "subc",
     "costsPerUnit": "c u/d",
     "subtotal": "subtot",
-    "branch": "varian"
+    "branch": "varian",
+    "resourceType": "tipus de cost"
   },
   "tooltips": {
     "quantity": "Quantitat (quant)\nEn línies de càlcul i partides (de control)\nNombre adimensional",
@@ -75,7 +98,7 @@
     "wpPrice": "Preu per unitat / recurs",
     "wpNorm": "Rendiment",
     "wpHours": "Hores (calculades: quant × rend)",
-    "wpTarief": "Grup de tarifa (A/B/C)",
+    "wpTarief": "Sou per hora: grup A, B o C (tarifa a Hores i recàrrecs), o escriu el teu propi import per hora",
     "wpLabour": "Cost de mà d'obra\nSuma de les línies amb resourceType=arbeid",
     "wpMaterial": "Cost de materials\nSuma de les línies amb resourceType=materiaal",
     "wpEquipment": "Cost de maquinària\nSuma de les línies amb resourceType=materieel",
@@ -83,7 +106,8 @@
     "wpSubcontracting": "Cost de subcontractes\nSuma de les línies amb resourceType=onderaannemer",
     "wpCostsPerUnit": "Cost per unitat/dia",
     "inschrijfVerrekenbaar": "Partida alçada\nV=Abonable, A=Oferta\nN=No abonable, F=Fictici",
-    "branch": "Variant del pressupost (branca) — principal / ampliació / variant 1, etc."
+    "branch": "Variant del pressupost (branca) — principal / ampliació / variant 1, etc.",
+    "resourceType": "Tipus de la línia: mà d’obra, material, maquinària, subcontracta o partida alçada. Decideix a quina columna va el cost i si la línia té hores."
   },
   "rowTypeAbbr": {
     "chapter": "capít",
@@ -105,10 +129,10 @@
   "expand": "Desplega",
   "collapse": "Redueix",
   "vat": {
-    "lowBadge": "IVA red.",
-    "highBadge": "IVA gen.",
-    "lowBadgeTitle": "Tipus d'IVA reduït: aquest element (incloses les línies imbricades) compta a la base de l'IVA reduït",
-    "highBadgeTitle": "Tipus d'IVA general (explícit): excepció dins d'un element amb tipus reduït"
+    "lowBadge": "{{taxName, tax:IVA}} red.",
+    "highBadge": "{{taxName, tax:IVA}} gen.",
+    "lowBadgeTitle": "Tipus d'{{taxName, tax:IVA}} reduït: aquest element (incloses les línies imbricades) compta a la base de l'{{taxName, tax:IVA}} reduït",
+    "highBadgeTitle": "Tipus d'{{taxName, tax:IVA}} general (explícit): excepció dins d'un element amb tipus reduït"
   },
   "row": {
     "dragHandleTitle": "Feu clic per seleccionar la línia; arrossegueu-la per moure-la (també a un altre capítol)"
@@ -120,16 +144,17 @@
     "removeExcelLink": "Suprimeix l'enllaç amb l'Excel",
     "linkQuantity": "🔗 Enllaça l'amidament (full de càlcul/PDF/IFC)...",
     "removeQuantityLink": "Suprimeix l'enllaç de l'amidament",
-    "vatInherit": "Hereta el tipus d'IVA (general per defecte)",
-    "vatHigh": "Tipus d'IVA general",
-    "vatLow": "Tipus d'IVA reduït"
+    "vatInherit": "Hereta el tipus d'{{taxName, tax:IVA}} (general per defecte)",
+    "vatHigh": "Tipus d'{{taxName, tax:IVA}} general",
+    "vatLow": "Tipus d'{{taxName, tax:IVA}} reduït"
   },
   "columnMenu": {
     "hideColumn": "Amaga la columna «{{name}}»",
     "hideColumns": "Amaga {{count}} columnes",
     "cannotHide": "Aquesta columna conté informació estructural i no es pot amagar",
     "showHide": "Mostra / amaga columnes",
-    "showAll": "Mostra totes les columnes"
+    "showAll": "Mostra totes les columnes",
+    "explain": "Explicació de la columna {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Cerca…",
@@ -196,10 +221,10 @@
     "totalColumns": "Total de columnes:",
     "totalCostPrice": "Preu de cost total:",
     "rounding": "Arrodoniment",
-    "totalExclVatInclMarkups": "Total sense IVA amb recàrrecs:",
-    "totalInclVat": "Preu total amb IVA:",
+    "totalExclVatInclMarkups": "Total sense {{taxName, tax:IVA}} amb recàrrecs:",
+    "totalInclVat": "Preu total amb {{taxName, tax:IVA}}:",
     "noTailCosts": "No s'ha configurat cap despesa indirecta",
-    "roundingStepTitle": "Esglaó per a l'arrodoniment automàtic del total sense IVA",
+    "roundingStepTitle": "Esglaó per a l'arrodoniment automàtic del total sense {{taxName, tax:IVA}}",
     "roundingNone": "sense arrodoniment",
     "roundTo1": "a {{amount}}",
     "roundTo10": "a {{amount}}",
@@ -209,17 +234,20 @@
     "roundingAmountTitle": "Introduïu un import d'arrodoniment (partida de tancament fixa); esborreu-lo per arrodonir automàticament",
     "over": "sobre",
     "basePlaceholder": "base",
-    "vatBaseComputedTitle": "Base calculada a partir dels elements marcats com a «IVA reduït» (clic dret sobre una línia de la taula), a prorrata i amb els recàrrecs inclosos.",
-    "vatBaseManualTitle": "Base (import sense IVA) a la qual s'aplica el tipus reduït; el tipus general s'aplica a la resta. Buit = cap part a tipus reduït. Consell: marqueu els elements amb clic dret → Tipus d'IVA reduït.",
-    "finalAmountTitle": "Introduïu l'import final sense IVA (amb recàrrecs): l'arrodoniment passa a ser automàticament la diferència; esborreu-lo per arrodonir automàticament",
+    "vatBaseComputedTitle": "Base calculada a partir dels elements marcats com a «{{taxName, tax:IVA}} reduït» (clic dret sobre una línia de la taula), a prorrata i amb els recàrrecs inclosos.",
+    "vatBaseManualTitle": "Base (import sense {{taxName, tax:IVA}}) a la qual s'aplica el tipus reduït; el tipus general s'aplica a la resta. Buit = cap part a tipus reduït. Consell: marqueu els elements amb clic dret → Tipus d'{{taxName, tax:IVA}} reduït.",
+    "finalAmountTitle": "Introduïu l'import final sense {{taxName, tax:IVA}} (amb recàrrecs): l'arrodoniment passa a ser automàticament la diferència; esborreu-lo per arrodonir automàticament",
     "noReducedRate": "{{country}} no té cap tipus reduït de {{name}} per a la construcció: les files marcades amb «Tipus d'IVA reduït» paguen un {{rate}} %.",
     "roundingOff": "cap",
-    "roundingCustom": "propi"
+    "roundingCustom": "propi",
+    "hoursAllFixed": "Totes les hores d’aquest capítol ({{fixed}}) són fixes: no tenen norma, per tant no s’escalen. Canvieu les hores a les mateixes línies.",
+    "hoursBelowFixed": "Aquest capítol ja té {{fixed}} hores sense norma (per exemple unitat h amb sou propi). No s’escalen, així que escriviu com a mínim {{fixed}}."
   },
   "undo": {
+    "labourLine": "Afegeix una línia de mà d'obra",
     "moveRow": "Mou la línia",
     "moveToChapter": "Mou a un capítol",
-    "vatRate": "Tipus d'IVA",
+    "vatRate": "Tipus d'{{taxName, tax:IVA}}",
     "excelLink": "Enllaç amb l'Excel",
     "quantityLink": "Enllaç de l'amidament",
     "pickCode": "Tria de codi",
@@ -233,8 +261,8 @@
     "totalHoursProrate": "Hores totals a prorrata",
     "tailPercentage": "Percentatge de recàrrec",
     "roundingAuto": "Arrodoniment automàtic",
-    "vatBaseClear": "Esborrat de la base de l'IVA",
-    "vatBaseSet": "Definició de la base de l'IVA",
+    "vatBaseClear": "Esborrat de la base de l'{{taxName, tax:IVA}}",
+    "vatBaseSet": "Definició de la base de l'{{taxName, tax:IVA}}",
     "finalAmountSet": "Definició de l'import final",
     "roundingStep": "Esglaó d'arrodoniment",
     "measurementLines": "Edita les línies d'amidament"

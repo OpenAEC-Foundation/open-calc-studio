@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "Výpočet",
+    "hours": "{{n}} h",
+    "rateUnused": "hodinová mzda se nepočítá: řádek nemá normu",
+    "empty": "Vyberte řádek pro zobrazení výpočtu"
+  },
+  "tariefChoice": {
+    "title": "Tarifní skupina {{group}}",
+    "now": "Tento řádek počítá s normou jako se spotřebou: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "S tarifní skupinou se z normy stanou hodiny na {{unit}}. Co chcete udělat?",
+    "separate": "Přidat samostatný řádek mezd",
+    "separateHint": "Tento řádek zůstává {{before}}. Pod něj se přidá řádek práce v hodinách se skupinou {{group}} ({{rate}} za hodinu). Do {{count}} zadáte počet hodin.",
+    "titleRate": "Vlastní hodinová mzda {{rate}}",
+    "questionRate": "S hodinovou mzdou se norma stane hodinami na {{unit}}. Co chcete?",
+    "separateHintRate": "Tento řádek zůstane {{before}}. Pod něj přibude řádek práce v hodinách s hodinovou mzdou {{rate}}. Do {{count}} zadáte počet hodin.",
+    "hours": "Z normy se stanou hodiny na tomto řádku",
+    "hoursHint": "{{type}} bude {{qty}} × {{price}} = {{priced}}, mzdy {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Celkem {{after}}.",
+    "labourLine": "{{name}} (mzdy)"
+  },
   "columns": {
     "id": "ID",
     "type": "Typ",
@@ -22,7 +42,7 @@
     "paragraph": "Oddíl",
     "norm": "Norma",
     "hours": "Hodiny",
-    "tarief": "Sazba",
+    "tarief": "Hod. mzda",
     "labour": "Mzdy",
     "material": "Materiál",
     "equipment": "Stroje",
@@ -30,7 +50,9 @@
     "subcontracting": "Subdod.",
     "costsPerUnit": "Náklady j/d",
     "subtotal": "Mezisoučet",
-    "branch": "Větev"
+    "branch": "Větev",
+    "resourceType": "Druh",
+    "resourceTypeNone": "(žádný)"
   },
   "abbr": {
     "code": "kód",
@@ -50,7 +72,7 @@
     "price": "cena",
     "norm": "norma",
     "hours": "hod",
-    "tarief": "sazba",
+    "tarief": "mzda",
     "labour": "mzdy",
     "material": "mat",
     "equipment": "stroje",
@@ -58,7 +80,8 @@
     "subcontracting": "subd",
     "costsPerUnit": "n j/d",
     "subtotal": "mezis",
-    "branch": "větev"
+    "branch": "větev",
+    "resourceType": "druh"
   },
   "tooltips": {
     "quantity": "Počet (poč)\nNa kalkulačních řádcích a v (kontrolních) položkách\nBezrozměrné číslo",
@@ -75,7 +98,7 @@
     "wpPrice": "Cena za jednotku / zdroj",
     "wpNorm": "Výkonová norma",
     "wpHours": "Hodiny (vypočteno: poč × norma)",
-    "wpTarief": "Tarifní skupina (A/B/C)",
+    "wpTarief": "Hodinová mzda: skupina A, B nebo C (sazba v Hodiny a přirážky), nebo zadejte vlastní částku za hodinu",
     "wpLabour": "Mzdové náklady\nSoučet řádků s resourceType=arbeid",
     "wpMaterial": "Náklady na materiál\nSoučet řádků s resourceType=materiaal",
     "wpEquipment": "Náklady na stroje\nSoučet řádků s resourceType=materieel",
@@ -83,7 +106,8 @@
     "wpSubcontracting": "Náklady na subdodávky\nSoučet řádků s resourceType=onderaannemer",
     "wpCostsPerUnit": "Náklady na jednotku/den",
     "inschrijfVerrekenbaar": "Rezerva\nV=Zúčtovatelné, A=Nabídkové\nN=Nezúčtovatelné, F=Fiktivní",
-    "branch": "Varianta rozpočtu (větev) — hlavní / rozšíření / varianta 1 atd."
+    "branch": "Varianta rozpočtu (větev) — hlavní / rozšíření / varianta 1 atd.",
+    "resourceType": "Druh řádku: práce, materiál, stroje, subdodávka nebo rezerva. Určuje, ve kterém sloupci jsou náklady a zda má řádek hodiny."
   },
   "rowTypeAbbr": {
     "chapter": "kapit",
@@ -105,10 +129,10 @@
   "expand": "Rozbalit",
   "collapse": "Sbalit",
   "vat": {
-    "lowBadge": "Snížená DPH",
-    "highBadge": "Základní DPH",
-    "lowBadgeTitle": "Snížená sazba DPH — tato část (včetně vnořených řádků) se počítá do základu se sníženou sazbou",
-    "highBadgeTitle": "Základní sazba DPH (výslovně) — přebití uvnitř části se sníženou sazbou"
+    "lowBadge": "Snížená {{taxName, tax:DPH}}",
+    "highBadge": "Základní {{taxName, tax:DPH}}",
+    "lowBadgeTitle": "Snížená sazba {{taxName, tax:DPH}} — tato část (včetně vnořených řádků) se počítá do základu se sníženou sazbou",
+    "highBadgeTitle": "Základní sazba {{taxName, tax:DPH}} (výslovně) — přebití uvnitř části se sníženou sazbou"
   },
   "row": {
     "dragHandleTitle": "Kliknutím řádek vyberete; tažením jej přesunete (i do jiné kapitoly)"
@@ -120,16 +144,17 @@
     "removeExcelLink": "Odebrat vazbu na Excel",
     "linkQuantity": "🔗 Propojit množství (tabulka/PDF/IFC)...",
     "removeQuantityLink": "Odebrat vazbu množství",
-    "vatInherit": "Zdědit sazbu DPH (výchozí základní)",
-    "vatHigh": "Základní sazba DPH",
-    "vatLow": "Snížená sazba DPH"
+    "vatInherit": "Zdědit sazbu {{taxName, tax:DPH}} (výchozí základní)",
+    "vatHigh": "Základní sazba {{taxName, tax:DPH}}",
+    "vatLow": "Snížená sazba {{taxName, tax:DPH}}"
   },
   "columnMenu": {
     "hideColumn": "Skrýt sloupec „{{name}}“",
     "hideColumns": "Skrýt {{count}} sloupců",
     "cannotHide": "Tento sloupec nese strukturní informace a nelze jej skrýt",
     "showHide": "Zobrazit / skrýt sloupce",
-    "showAll": "Zobrazit všechny sloupce"
+    "showAll": "Zobrazit všechny sloupce",
+    "explain": "Vysvětlení sloupce {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Najít…",
@@ -196,10 +221,10 @@
     "totalColumns": "Součet sloupců:",
     "totalCostPrice": "Celkové vlastní náklady:",
     "rounding": "Zaokrouhlení",
-    "totalExclVatInclMarkups": "Celkem bez DPH včetně přirážek:",
-    "totalInclVat": "Celková cena včetně DPH:",
+    "totalExclVatInclMarkups": "Celkem bez {{taxName, tax:DPH}} včetně přirážek:",
+    "totalInclVat": "Celková cena včetně {{taxName, tax:DPH}}:",
     "noTailCosts": "Nejsou nastaveny žádné nepřímé náklady",
-    "roundingStepTitle": "Krok automatického zaokrouhlení součtu bez DPH",
+    "roundingStepTitle": "Krok automatického zaokrouhlení součtu bez {{taxName, tax:DPH}}",
     "roundingNone": "bez zaokrouhlení",
     "roundTo1": "na {{amount}}",
     "roundTo10": "na {{amount}}",
@@ -209,17 +234,20 @@
     "roundingAmountTitle": "Zadejte částku zaokrouhlení (pevná uzavírací položka); vymazáním se bude zaokrouhlovat automaticky",
     "over": "z",
     "basePlaceholder": "základ",
-    "vatBaseComputedTitle": "Základ vypočtený z částí označených jako „Snížená DPH“ (klikněte na řádek v tabulce pravým tlačítkem), poměrně včetně přirážek.",
-    "vatBaseManualTitle": "Základ (částka bez DPH), na který se použije snížená sazba; na zbytek se použije základní sazba. Prázdné = žádná část se sníženou sazbou. Tip: části označíte pravým tlačítkem → Snížená sazba DPH.",
-    "finalAmountTitle": "Zadejte konečnou částku bez DPH (včetně přirážek): zaokrouhlení se automaticky stane rozdílem; vymazáním se bude zaokrouhlovat automaticky",
+    "vatBaseComputedTitle": "Základ vypočtený z částí označených jako „Snížená {{taxName, tax:DPH}}“ (klikněte na řádek v tabulce pravým tlačítkem), poměrně včetně přirážek.",
+    "vatBaseManualTitle": "Základ (částka bez {{taxName, tax:DPH}}), na který se použije snížená sazba; na zbytek se použije základní sazba. Prázdné = žádná část se sníženou sazbou. Tip: části označíte pravým tlačítkem → Snížená sazba {{taxName, tax:DPH}}.",
+    "finalAmountTitle": "Zadejte konečnou částku bez {{taxName, tax:DPH}} (včetně přirážek): zaokrouhlení se automaticky stane rozdílem; vymazáním se bude zaokrouhlo{{taxName, tax:vat}} automaticky",
     "noReducedRate": "Země {{country}} nemá pro stavebnictví sníženou sazbu {{name}}: na řádky označené „Snížená sazba DPH“ se uplatní {{rate}} %.",
     "roundingOff": "žádné",
-    "roundingCustom": "vlastní"
+    "roundingCustom": "vlastní",
+    "hoursAllFixed": "Všechny hodiny v této kapitole ({{fixed}}) jsou pevné: nemají normu, takže se nepřepočítávají. Změňte hodiny přímo na řádcích.",
+    "hoursBelowFixed": "Tato kapitola už má {{fixed}} hodin bez normy (např. jednotka h s vlastní hodinovou mzdou). Ty se nepřepočítávají, zadejte proto alespoň {{fixed}}."
   },
   "undo": {
+    "labourLine": "Přidat řádek mezd",
     "moveRow": "Přesun řádku",
     "moveToChapter": "Přesun do kapitoly",
-    "vatRate": "Sazba DPH",
+    "vatRate": "Sazba {{taxName, tax:DPH}}",
     "excelLink": "Vazba na Excel",
     "quantityLink": "Vazba množství",
     "pickCode": "Výběr kódu",
@@ -233,8 +261,8 @@
     "totalHoursProrate": "Celkové hodiny poměrně",
     "tailPercentage": "Procento přirážky",
     "roundingAuto": "Automatické zaokrouhlení",
-    "vatBaseClear": "Vymazání základu DPH",
-    "vatBaseSet": "Nastavení základu DPH",
+    "vatBaseClear": "Vymazání základu {{taxName, tax:DPH}}",
+    "vatBaseSet": "Nastavení základu {{taxName, tax:DPH}}",
     "finalAmountSet": "Nastavení konečné částky",
     "roundingStep": "Krok zaokrouhlení",
     "measurementLines": "Upravit řádky výměr"

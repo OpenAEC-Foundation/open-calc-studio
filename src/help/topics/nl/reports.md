@@ -32,7 +32,7 @@ Heeft de begroting varianten, dan toont het rapport alleen de gekozen variant. Z
 
 In de groep **Weergave**:
 
-- **A4** of **A3**, en **Staand** of **Liggend**, bepalen het papier.
+- **A4**, **A3**, **Letter** of **Tabloid**, en **Staand** of **Liggend**, bepalen het papier.
 - **Logo's** stelt het logo links en rechts in de koptekst in: het standaardlogo of je eigen logo.
 - **Eigenschappen** opent de rapport-eigenschappen.
 
@@ -55,3 +55,10 @@ In de browserversie openen beide het afdrukvenster van de browser, waar je ook a
 ## Rapporttaal
 
 Rapporten kunnen in een andere taal dan het programma, bijvoorbeeld als je opdrachtgever een andere taal spreekt. Open **Bestand › Voorkeuren** en kies op het tabblad **Algemeen** de **Rapporttaal**. **Zelfde als interface** volgt de taal van het programma.
+
+
+## Papierformaat en belastingnaam
+
+Kies **A4**, **A3**, **Letter** of **Tabloid** in het rapportlint. De app onthoudt je keuze voor de volgende sessie. Zonder opgeslagen keuze start een project/computer met land Mexico of Verenigde Staten op Letter; andere landen starten op A4. Bouw 1, Bouw 2 en de directiebegroting blijven liggend op het gekozen vel. Offerte-PDF's gebruiken het gekozen vel staand; A4-briefpapier wordt passend geplaatst zonder uitrekken.
+
+Belastingnamen volgen het projectland, bijvoorbeeld GST voor Australië. Het rapport gebruikt het land van zijn eigen project, ook als een ander document actief is. Een andere naam verandert geen percentages of prijzen. Een bekende belastingnaam is geen geverifieerde tariefinstelling; de Mexicaanse naam IVA stelt op zichzelf geen percentage in.

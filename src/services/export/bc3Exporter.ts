@@ -19,6 +19,7 @@
  * gebruikt krijgt de tweede een `_n`-suffix. Hoofdstukken blijven altijd
  * uniek.
  */
+import { regelParts } from '@/services/calculation/regelParts';
 import type { CostItem, CostSchedule, MeasurementLine, PriceRounding } from '@/types/costModel';
 import { encodeWindows1252, fitsWindows1252 } from '@/services/importers/windows1252';
 import { normalizePriceRounding, roundHalfUp } from '@/services/calculation/priceRounding';
@@ -302,12 +303,7 @@ export function buildBc3(schedule: CostSchedule, items: CostItem[], charset: Bc3
    * Prijs per eenheid van het middel, zoals de calculator hem rekent:
    * norm-model → prijs/middel; direct-model (loon of geen norm) → prijs + loon.
    */
-  const regelPrice = (k: CostItem): number => {
-    const nup = k.normUnitPrice ?? 0;
-    const lab = k.laborPrice ?? 0;
-    const norm = k.normQuantity ?? 0;
-    return money(lab > 0 || norm === 0 ? nup + lab : nup);
-  };
+  const regelPrice = (k: CostItem): number => money(regelParts(k).resourcePrice);
 
   /**
    * Rendement (hoeveelheid middel per eenheid van de post). De norm zelf
@@ -324,9 +320,7 @@ export function buildBc3(schedule: CostSchedule, items: CostItem[], charset: Bc3
    * (0 bij een regel met aantal 0, zoals een rendement 0 uit een BC3).
    */
   const regelYield = (k: CostItem, postQty: number, price: number, rounded: boolean): number => {
-    const norm = k.normQuantity ?? 0;
-    const lab = k.laborPrice ?? 0;
-    const own = lab > 0 || norm === 0 ? 1 : norm / (k.normFactor || 1);
+    const own = regelParts(k).yieldPerUnit;
     if (postQty === 0) return own;
     if (rounded) {
       const qty = k.quantity ?? 0;

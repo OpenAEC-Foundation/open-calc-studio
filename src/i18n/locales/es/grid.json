@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "Cálculo",
+    "hours": "{{n}} h",
+    "rateUnused": "el salario por hora no cuenta: esta línea no tiene rendimiento",
+    "empty": "Elige una línea para ver su cálculo"
+  },
+  "tariefChoice": {
+    "title": "Grupo de tarifa {{group}}",
+    "now": "Esta línea usa el rendimiento como consumo: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Con un grupo de tarifa, el rendimiento pasa a ser horas por {{unit}}. ¿Qué desea hacer?",
+    "separate": "Añadir una línea de mano de obra aparte",
+    "separateHint": "Esta línea sigue en {{before}}. Debajo se añade una línea de mano de obra en horas con el grupo {{group}} ({{rate}} por hora). En {{count}} indicas el número de horas.",
+    "titleRate": "Salario por hora propio {{rate}}",
+    "questionRate": "Con un salario por hora, el rendimiento pasa a ser horas por {{unit}}. ¿Qué quieres?",
+    "separateHintRate": "Esta línea queda en {{before}}. Debajo se añade una línea de mano de obra en horas con un salario de {{rate}} por hora. En {{count}} indicas las horas.",
+    "hours": "El rendimiento pasa a ser horas en esta línea",
+    "hoursHint": "{{type}} pasa a {{qty}} × {{price}} = {{priced}}, mano de obra {{qty}} × {{norm}} h × {{rate}} = {{labour}}. En total {{after}}.",
+    "labourLine": "{{name}} (mano de obra)"
+  },
   "columns": {
     "id": "ID",
     "type": "Tipo",
@@ -10,7 +30,7 @@
     "productiecapaciteit": "Cap. prod.",
     "hoeveelheid": "Medición",
     "unit": "Unidad",
-    "unitShort": "Ud.",
+    "unitShort": "U",
     "verrekenbaar": "Abon.",
     "stelpostShort": "A",
     "normUnitPrice": "Precio/recurso",
@@ -22,15 +42,17 @@
     "paragraph": "Apartado",
     "norm": "Rendim.",
     "hours": "Horas",
-    "tarief": "Tarifa",
+    "tarief": "Salario/hora",
     "labour": "Mano de obra",
     "material": "Materiales",
     "equipment": "Maquinaria",
     "provisionalSum": "P. alzada",
     "subcontracting": "Subcontr.",
-    "costsPerUnit": "Coste ud/d",
+    "costsPerUnit": "Coste u/d",
     "subtotal": "Subtotal",
-    "branch": "Variante"
+    "branch": "Variante",
+    "resourceType": "Tipo de coste",
+    "resourceTypeNone": "(ninguno)"
   },
   "abbr": {
     "code": "cód",
@@ -39,7 +61,7 @@
     "productienorm": "rend",
     "productiecapaciteit": "cap.pr",
     "hoeveelheid": "medic",
-    "unit": "ud",
+    "unit": "u",
     "verrekenbaar": "abon",
     "normUnitPrice": "pr.rec",
     "unitPrice": "pr.uni",
@@ -50,15 +72,16 @@
     "price": "prec",
     "norm": "rend",
     "hours": "hrs",
-    "tarief": "tarif",
+    "tarief": "sal/h",
     "labour": "m.o.",
     "material": "mat",
     "equipment": "maq",
     "provisionalSum": "p.alz",
     "subcontracting": "subc",
-    "costsPerUnit": "c ud/d",
+    "costsPerUnit": "c u/d",
     "subtotal": "subtot",
-    "branch": "varian"
+    "branch": "varian",
+    "resourceType": "tipo de coste"
   },
   "tooltips": {
     "quantity": "Cantidad (cant)\nEn líneas de cálculo y partidas (de control)\nNúmero adimensional",
@@ -75,7 +98,7 @@
     "wpPrice": "Precio por unidad / recurso",
     "wpNorm": "Rendimiento",
     "wpHours": "Horas (calculadas: cant × rend)",
-    "wpTarief": "Grupo de tarifa (A/B/C)",
+    "wpTarief": "Salario por hora: grupo A, B o C (tarifa en Horas y recargos), o escribe tu propio importe por hora",
     "wpLabour": "Coste de mano de obra\nSuma de las líneas con resourceType=arbeid",
     "wpMaterial": "Coste de materiales\nSuma de las líneas con resourceType=materiaal",
     "wpEquipment": "Coste de maquinaria\nSuma de las líneas con resourceType=materieel",
@@ -83,7 +106,8 @@
     "wpSubcontracting": "Coste de subcontratas\nSuma de las líneas con resourceType=onderaannemer",
     "wpCostsPerUnit": "Coste por unidad/día",
     "inschrijfVerrekenbaar": "Partida alzada\nV=Abonable, A=Oferta\nN=No abonable, F=Ficticio",
-    "branch": "Variante del presupuesto (rama) — principal / ampliación / variante 1, etc."
+    "branch": "Variante del presupuesto (rama) — principal / ampliación / variante 1, etc.",
+    "resourceType": "Tipo de la línea: mano de obra, material, maquinaria, subcontrata o partida alzada. Decide en qué columna va el coste y si la línea tiene horas."
   },
   "rowTypeAbbr": {
     "chapter": "capít",
@@ -105,10 +129,10 @@
   "expand": "Expandir",
   "collapse": "Contraer",
   "vat": {
-    "lowBadge": "IVA red.",
-    "highBadge": "IVA gen.",
-    "lowBadgeTitle": "Tipo de IVA reducido: este elemento (incluidas las líneas anidadas) computa en la base del IVA reducido",
-    "highBadgeTitle": "Tipo de IVA general (explícito): excepción dentro de un elemento con tipo reducido"
+    "lowBadge": "{{taxName, tax:IVA}} red.",
+    "highBadge": "{{taxName, tax:IVA}} gen.",
+    "lowBadgeTitle": "Tipo de {{taxName, tax:IVA}} reducido: este elemento (incluidas las líneas anidadas) computa en la base del {{taxName, tax:IVA}} reducido",
+    "highBadgeTitle": "Tipo de {{taxName, tax:IVA}} general (explícito): excepción dentro de un elemento con tipo reducido"
   },
   "row": {
     "dragHandleTitle": "Haga clic para seleccionar la línea; arrastre para moverla (también a otro capítulo)"
@@ -120,16 +144,17 @@
     "removeExcelLink": "Quitar el vínculo con Excel",
     "linkQuantity": "🔗 Vincular medición (hoja de cálculo/PDF/IFC)...",
     "removeQuantityLink": "Quitar el vínculo de la medición",
-    "vatInherit": "Heredar el tipo de IVA (general por defecto)",
-    "vatHigh": "Tipo de IVA general",
-    "vatLow": "Tipo de IVA reducido"
+    "vatInherit": "Heredar el tipo de {{taxName, tax:IVA}} (general por defecto)",
+    "vatHigh": "Tipo de {{taxName, tax:IVA}} general",
+    "vatLow": "Tipo de {{taxName, tax:IVA}} reducido"
   },
   "columnMenu": {
     "hideColumn": "Ocultar la columna «{{name}}»",
     "hideColumns": "Ocultar {{count}} columnas",
     "cannotHide": "Esta columna contiene información estructural y no se puede ocultar",
     "showHide": "Mostrar / ocultar columnas",
-    "showAll": "Mostrar todas las columnas"
+    "showAll": "Mostrar todas las columnas",
+    "explain": "Explicación de la columna {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Buscar…",
@@ -155,7 +180,7 @@
     "docNotFound": "Documento no encontrado",
     "nr": "Nº",
     "quantityShort": "Medic.",
-    "unitShort": "Ud.",
+    "unitShort": "U",
     "unitPriceShort": "Pr. uni."
   },
   "subsheet": {
@@ -196,10 +221,10 @@
     "totalColumns": "Total de columnas:",
     "totalCostPrice": "Precio de coste total:",
     "rounding": "Redondeo",
-    "totalExclVatInclMarkups": "Total sin IVA con recargos:",
-    "totalInclVat": "Precio total con IVA:",
+    "totalExclVatInclMarkups": "Total sin {{taxName, tax:IVA}} con recargos:",
+    "totalInclVat": "Precio total con {{taxName, tax:IVA}}:",
     "noTailCosts": "No se han configurado costes indirectos",
-    "roundingStepTitle": "Escalón para el redondeo automático del total sin IVA",
+    "roundingStepTitle": "Escalón para el redondeo automático del total sin {{taxName, tax:IVA}}",
     "roundingNone": "sin redondeo",
     "roundTo1": "a {{amount}}",
     "roundTo10": "a {{amount}}",
@@ -209,17 +234,20 @@
     "roundingAmountTitle": "Introduzca un importe de redondeo (partida de cierre fija); bórrelo para redondear automáticamente",
     "over": "sobre",
     "basePlaceholder": "base",
-    "vatBaseComputedTitle": "Base calculada a partir de los elementos marcados como «IVA reducido» (clic derecho sobre una línea de la tabla), a prorrata y con recargos incluidos.",
-    "vatBaseManualTitle": "Base (importe sin IVA) a la que se aplica el tipo reducido; el tipo general se aplica al resto. Vacío = sin parte a tipo reducido. Consejo: marque los elementos con clic derecho → Tipo de IVA reducido.",
-    "finalAmountTitle": "Introduzca el importe final sin IVA (con recargos): el redondeo pasa a ser automáticamente la diferencia; bórrelo para redondear automáticamente",
+    "vatBaseComputedTitle": "Base calculada a partir de los elementos marcados como «{{taxName, tax:IVA}} reducido» (clic derecho sobre una línea de la tabla), a prorrata y con recargos incluidos.",
+    "vatBaseManualTitle": "Base (importe sin {{taxName, tax:IVA}}) a la que se aplica el tipo reducido; el tipo general se aplica al resto. Vacío = sin parte a tipo reducido. Consejo: marque los elementos con clic derecho → Tipo de {{taxName, tax:IVA}} reducido.",
+    "finalAmountTitle": "Introduzca el importe final sin {{taxName, tax:IVA}} (con recargos): el redondeo pasa a ser automáticamente la diferencia; bórrelo para redondear automáticamente",
     "noReducedRate": "{{country}} no tiene un tipo reducido de {{name}} para la construcción: las filas marcadas con «Tipo de IVA reducido» pagan el {{rate}} %.",
     "roundingOff": "ninguno",
-    "roundingCustom": "propio"
+    "roundingCustom": "propio",
+    "hoursAllFixed": "Todas las horas de este capítulo ({{fixed}}) son fijas: no tienen norma, así que no se escalan. Cambie las horas en las propias líneas.",
+    "hoursBelowFixed": "Este capítulo ya tiene {{fixed}} horas sin norma (por ejemplo, unidad h con salario propio). No se escalan, así que escriba al menos {{fixed}}."
   },
   "undo": {
+    "labourLine": "Añadir línea de mano de obra",
     "moveRow": "Mover línea",
     "moveToChapter": "Mover a un capítulo",
-    "vatRate": "Tipo de IVA",
+    "vatRate": "Tipo de {{taxName, tax:IVA}}",
     "excelLink": "Vínculo con Excel",
     "quantityLink": "Vínculo de la medición",
     "pickCode": "Elegir código",
@@ -233,8 +261,8 @@
     "totalHoursProrate": "Horas totales a prorrata",
     "tailPercentage": "Porcentaje de recargo",
     "roundingAuto": "Redondeo automático",
-    "vatBaseClear": "Borrar la base del IVA",
-    "vatBaseSet": "Definir la base del IVA",
+    "vatBaseClear": "Borrar la base del {{taxName, tax:IVA}}",
+    "vatBaseSet": "Definir la base del {{taxName, tax:IVA}}",
     "finalAmountSet": "Definir el importe final",
     "roundingStep": "Escalón de redondeo",
     "measurementLines": "Editar líneas de medición"

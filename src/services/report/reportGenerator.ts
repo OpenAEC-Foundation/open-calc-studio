@@ -11,7 +11,7 @@ import { variantCalculatedItems } from '@/services/grid/variantTotals';
  * Zonder `ctx` wordt de rapporttaal gebruikt zoals die op dat moment geladen
  * is; `await getReportContext()` garandeert dat een lazy geladen taal klaarstaat.
  */
-export function generateReport(schedule: CostSchedule, allItems: CostItem[], ctx: ReportContext = makeReportContext()): string {
+export function generateReport(schedule: CostSchedule, allItems: CostItem[], ctx: ReportContext = makeReportContext(undefined, schedule.country ?? null)): string {
   const { t } = ctx;
   // Alleen de gekozen variant, met totalen over die variant (zoals grid en statusbalk).
   const items = variantCalculatedItems(allItems, schedule);

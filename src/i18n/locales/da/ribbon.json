@@ -89,7 +89,9 @@
     "quantityTitle": "Vis eller skjul kolonnen Mængde",
     "quantityUi2Title": "Gælder ikke i UI-2: kolonnen Timer bliver altid stående",
     "optionSetName": "Optionsgruppe {{n}}",
-    "optionName": "Option {{letter}}"
+    "optionName": "Option {{letter}}",
+    "resourceType": "Art",
+    "resourceTypeTitle": "Vis eller skjul kolonnen Art"
   },
   "budget": {
     "rows": "Linjer",
@@ -241,7 +243,7 @@
   },
   "offerte": {
     "type": "TYPE",
-    "particulier": "Privat",
+    "particulier": "Pri{{taxName, tax:vat}}",
     "raw": "RAW",
     "eenvoudig": "Enkel",
     "sections": "AFSNIT",

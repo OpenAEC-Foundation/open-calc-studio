@@ -307,7 +307,10 @@ export function simulateActies(acties: AssistantActie[], items: CostItem[], sche
                   normQuantity: actie.norm != null ? Number(actie.norm) : null,
                   tariefGroep: actie.tariefgroep != null ? groep : null,
                   laborPrice: actie.norm != null && actie.tariefgroep != null ? (tarieven[groep] ?? DEFAULT_TARIEVEN.A) * Number(actie.norm) : null,
-                  resourceType: (actie.resourceType as CostItem['resourceType']) ?? null,
+                  // Een norm is voor de assistent uren per eenheid (begrotenKennis): zonder
+                  // soort en groep wordt de regel arbeid, anders telt hij geen uren (#165).
+                  resourceType: (actie.resourceType as CostItem['resourceType'])
+                    ?? (actie.norm != null && actie.tariefgroep == null ? 'arbeid' : null),
                 }),
           });
           isolated.getState().setItems([...isolated.getState().items, item]);

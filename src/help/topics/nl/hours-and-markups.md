@@ -9,13 +9,14 @@ In de weergave **Uren & opslagen** stel je de uurtarieven in, controleer je het 
 
 ## Urenoverzicht
 
-De bovenste tabel telt de uren van alle rekenregels op, per tariefgroep (A, B en C). De tariefgroep van een regel kies je in de kolom **Tar.** van het grid (weergave **UI-2**).
+De bovenste tabel telt de uren van alle rekenregels op, per tariefgroep (A, B en C). De tariefgroep van een regel kies je in de kolom **Uurloon** van het grid (weergave **UI-2**).
 
-- **Uren** is het aantal maal de norm van de regels in die groep.
+- **Uren** zijn de arbeidsuren van de regels in die groep. Welke regels uren hebben, lees je bij [Kolommen in UI-2 en uren](help:columns-ui2).
 - **Tarief** is het uurtarief van de groep. Typ je een nieuw tarief, dan wordt het loon van elke regel met een norm in die groep opnieuw berekend.
-- **Totaal** is uren maal tarief.
+- **Totaal** is uren maal tarief; een regel met een eigen uurloon telt met dat loon.
+- Regels met uren maar zonder tariefgroep staan in de rij **geen groep**.
 
-Je kunt ook een nieuw aantal uren typen voor een groep of voor het totaal. Het programma past dan de normen van de regels naar rato aan. Handig als je op een bekend aantal uren wilt uitkomen.
+Je kunt ook een nieuw aantal uren typen voor een groep of voor het totaal, of op de regel **+** van een hoofdstuk in UI-2. Het programma past dan de normen van de regels naar rato aan. Handig als je op een bekend aantal uren wilt uitkomen. Uren zonder norm (eenheid uur, eigen uurloon) schalen niet mee: die tellen als vast deel, en een totaal dat lager is dan dat vaste deel, wordt genegeerd. Heeft een groep zulke uren, dan kun je de uren van die groep en het totaal hier niet typen; typ ze dan op de regel **+** in UI-2.
 
 ## Staartkosten
 
@@ -44,6 +45,6 @@ Het bedrag bovenin het scherm, **Begroting · excl. btw**, is het totaal exclusi
 
 ## Het rastertotaal uitklappen
 
-Klik op het pijltje van de totaalregel onder de begroting. Je ziet directe kosten, opslagen (ook oude geïmporteerde opslagen), afronding, totaal exclusief btw, totale btw en totaal inclusief btw. Zonder btw eindigt het overzicht bij exclusief btw. Klik op **Opslagen** om **Uren & opslagen** te openen. De app onthoudt de open/dicht-keuze; het werkt in alle vier rasterweergaven en volgt de gekozen variant.
+Klik op het pijltje van de totaalregel onder de begroting. Je ziet directe kosten, opslagen (ook oude geïmporteerde opslagen), afronding, totaal exclusief btw, totale btw en totaal inclusief btw. Zonder btw eindigt het overzicht bij exclusief btw. Klik op **Opslagen** om **Uren & opslagen** te openen. De app onthoudt de open/dicht-keuze; het werkt in UI-1, UI-2 en Simple en volgt de gekozen variant.
 
 Het overzicht leest de berekende bedragen en past btw of prijzen niet aan. Apart afgeronde schermbedragen kunnen bij optellen een kleinste valuta-eenheid verschillen.

@@ -89,7 +89,9 @@
     "quantityTitle": "数量列の表示／非表示を切り替えます",
     "quantityUi2Title": "UI-2 では適用されません：工数列は常に表示されます",
     "optionSetName": "オプションセット {{n}}",
-    "optionName": "オプション {{letter}}"
+    "optionName": "オプション {{letter}}",
+    "resourceType": "種別",
+    "resourceTypeTitle": "種別列の表示・非表示"
   },
   "budget": {
     "rows": "行",
@@ -241,7 +243,7 @@
   },
   "offerte": {
     "type": "種類",
-    "particulier": "個人向け",
+    "particulier": "個人向け{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "簡易",
     "sections": "セクション",

@@ -151,13 +151,13 @@
     "subtotal1": "उपकुल 1",
     "subtotal2": "उपकुल 2",
     "directCosts": "प्रत्यक्ष लागत का उपकुल (लागत मूल्य)",
-    "contractSumExclVat": "ठेका राशि (जीएसटी रहित)",
-    "totalExclVat": "कुल (जीएसटी रहित)",
-    "totalInclVat": "कुल (जीएसटी सहित)",
-    "vatLowPct": "कम जीएसटी {{pct}}%",
-    "vatPct": "जीएसटी {{pct}}%",
+    "contractSumExclVat": "ठेका राशि ({{taxName, tax:जीएसटी}} रहित)",
+    "totalExclVat": "कुल ({{taxName, tax:जीएसटी}} रहित)",
+    "totalInclVat": "कुल ({{taxName, tax:जीएसटी}} सहित)",
+    "vatLowPct": "कम {{taxName, tax:जीएसटी}} {{pct}}%",
+    "vatPct": "{{taxName, tax:जीएसटी}} {{pct}}%",
     "budgetTotal": "अनुमान का कुल",
-    "budgetTotalExclVat": "अनुमान का कुल (जीएसटी रहित)"
+    "budgetTotalExclVat": "अनुमान का कुल ({{taxName, tax:जीएसटी}} रहित)"
   },
   "summary": {
     "title": "सारांश",
@@ -171,24 +171,24 @@
     "risk": "जोखिम:",
     "profit": "लाभ:",
     "insurance": "बीमा:",
-    "vatLow": "कम जीएसटी:",
-    "vatHigh": "पूर्ण जीएसटी:",
-    "totalExclVat": "कुल (जीएसटी रहित):",
-    "totalInclVat": "कुल मूल्य (जीएसटी सहित):"
+    "vatLow": "कम {{taxName, tax:जीएसटी}}:",
+    "vatHigh": "पूर्ण {{taxName, tax:जीएसटी}}:",
+    "totalExclVat": "कुल ({{taxName, tax:जीएसटी}} रहित):",
+    "totalInclVat": "कुल मूल्य ({{taxName, tax:जीएसटी}} सहित):"
   },
   "staart": {
     "title": "मार्कअप",
     "allCosts": "सभी लागतें",
     "transport": "(आगे ले जाया गया)",
     "rounding": "पूर्णांकन",
-    "totalExclVat": "कुल (जीएसटी रहित)",
-    "vatBase": "जीएसटी आधार",
-    "vatBaseHigh": "पूर्ण जीएसटी आधार",
-    "vatBaseLow": "कम जीएसटी आधार",
-    "vatHigh": "पूर्ण जीएसटी",
-    "vatLow": "कम जीएसटी",
-    "totalVat": "कुल जीएसटी",
-    "totalInclVat": "कुल (जीएसटी सहित)"
+    "totalExclVat": "कुल ({{taxName, tax:जीएसटी}} रहित)",
+    "vatBase": "{{taxName, tax:जीएसटी}} आधार",
+    "vatBaseHigh": "पूर्ण {{taxName, tax:जीएसटी}} आधार",
+    "vatBaseLow": "कम {{taxName, tax:जीएसटी}} आधार",
+    "vatHigh": "पूर्ण {{taxName, tax:जीएसटी}}",
+    "vatLow": "कम {{taxName, tax:जीएसटी}}",
+    "totalVat": "कुल {{taxName, tax:जीएसटी}}",
+    "totalInclVat": "कुल ({{taxName, tax:जीएसटी}} सहित)"
   },
   "footer": {
     "page": "पृष्ठ {{page}} / {{total}}",
@@ -215,7 +215,7 @@
     "approval": "स्वीकृत:",
     "images": "[{{count}} छवि]",
     "totalOffer": "हम यह कार्य इस राशि में कर सकते हैं: {{amount}}",
-    "inclVatNote": "इस राशि में जीएसटी ({{rate}}) शामिल है।",
-    "inclVatNoteMixed": "इस राशि में जीएसटी शामिल है।"
+    "inclVatNote": "इस राशि में {{taxName, tax:जीएसटी}} ({{rate}}) शामिल है।",
+    "inclVatNoteMixed": "इस राशि में {{taxName, tax:जीएसटी}} शामिल है।"
   }
 }

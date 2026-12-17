@@ -1,3 +1,4 @@
+import { isDirectModel, regelParts } from '@/services/calculation/regelParts';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CostItem } from '@/types/costModel';
@@ -6,9 +7,24 @@ import { isContainerRowType } from '@/types/costModel';
 import { formatNumber, formatCurrency } from '@/utils/formatting';
 import { isHoursColumn, valueColumnKey, isCellEditable } from './gridConstants';
 import { useAppStore } from '@/state/appStore';
+import { followsPostQuantity } from '@/services/measurement/measurementLines';
 import { formatUnit } from '@/i18n/formatUnit';
 import { resolvePdfQuantity } from '@/services/pdf/pdfWorkspace';
+import { getPostHours } from '@/services/grid/postHours';
+import { useVariantItems } from '@/hooks/useVariantItems';
+import { isDirectHourLine, isNormHourLine, regelHours } from '@/services/calculation/labourHours';
+import { effectiveTarieven } from '@/services/calculation/calculator';
 import { uiText } from '@/i18n/uiText';
+import { resourceTypeLabel } from './resourceTypeLabel';
+import { regelKostenEd } from '@/services/grid/cellValue';
+
+// Eén opzoektabel per items-lijst, gedeeld door alle cellen (geen find per cel).
+const itemIndex = new WeakMap<CostItem[], Map<string, CostItem>>();
+function itemById(items: CostItem[]): Map<string, CostItem> {
+  let index = itemIndex.get(items);
+  if (!index) { index = new Map(items.map(item => [item.id, item])); itemIndex.set(items, index); }
+  return index;
+}
 
 interface Props {
   item: CostItem;
@@ -31,9 +47,12 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
   const { t } = useTranslation('grid');
   const gridView = useAppStore((s) => s.gridView);
   const items = useAppStore((s) => s.items);
+  // Uren op posten en +-regels: binnen de actieve variant, net als het urenoverzicht.
+  const scopedItems = useVariantItems();
   const branches = useAppStore(s => s.schedule.branches);
   // Bedragen met het aantal decimalen van de begrotingsvaluta (JPY 0, EUR 2).
   const currency = useAppStore((s) => s.schedule.currency);
+  const eigenTarieven = useAppStore((s) => s.schedule.tarieven);
   const pdfWorkspace = useAppStore((s) =>
     (isHoursColumn(column.key) || column.key === 'quantity') && item.quantityLink?.source === 'pdf'
       ? s.schedule.pdfWorkspace : undefined);
@@ -59,6 +78,8 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
   const isRegel = rt === 'regel';
   const isBgr = rt === 'begrotingspost';
   const isBwk = rt === 'bewakingspost';
+  // UI-2 Uren op een (bewakings)post: een som, geen eigen invoer (#165).
+  const isPostHoursCell = column.key === 'uren' && (isBgr || isBwk);
 
   // In UI-2 (wpcalc), chapter rows show NO values in any numeric column
   const isChapterInWpcalc = rt === 'chapter' && gridView === 'wpcalc';
@@ -71,8 +92,13 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
       // Show resource breakdown columns
       switch (valueColumnKey(column.key)) {
         case 'hoeveelheid': {
-          // Sum uren from the chapter's children
           const chapterId = item.id.replace('footer:', '');
+          // UI-2 Uren: alleen arbeidsuren (labourHours), dezelfde som als op de posten.
+          if (column.key === 'uren') {
+            const h = getPostHours(scopedItems).get(chapterId) ?? 0;
+            return h ? formatNumber(h) : '';
+          }
+          // Sum uren from the chapter's children
           let uren = 0;
           for (const it of items) {
             if (it.rowType !== 'regel') continue;
@@ -142,10 +168,23 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
         if (rt.startsWith('staart_')) return item.quantity != null ? `${item.quantity}%` : '';
         return (isRegel || isBgr || isBwk) ? formatNumber(item.quantity) : '';
       case 'productienorm':
-        return isRegel ? formatNumber(item.normQuantity) : '';
+        if (!isRegel) return '';
+        // UI-2: een norm in uren zegt dat erbij ("0,5 u/m²"); een verbruiksnorm
+        // (2 kg per m²) blijft een kaal getal. Zo zie je welke van de twee het is.
+        // Een regel in uren (norm 1 u/u) houdt ook het kale getal.
+        if (gridView === 'wpcalc' && isNormHourLine(item) && item.unit !== 'uur') {
+          return t('grid:normHoursPer', { norm: formatNumber(item.normQuantity), unit: formatUnit(item.unit, t) });
+        }
+        return formatNumber(item.normQuantity);
       case 'productiecapaciteit':
         return isRegel ? formatNumber(item.normFactor) : '';
       case 'hoeveelheid': {
+        // UI-2 Uren op een regel: alleen arbeidsuren. Materiaal of materieel
+        // met een verbruiksnorm (BC3: 1,05 m³ beton per m³) is geen uren.
+        if (isRegel && column.key === 'uren') {
+          const h = regelHours(item);
+          return h ? formatNumber(h) : '';
+        }
         if (isRegel) {
           // Berekend: Aantal × Productienorm / Productiecapaciteit
           const qty = item.quantity ?? 0;
@@ -153,6 +192,12 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
           const cap = item.normFactor ?? 1;
           if (qty === 0 || norm === 0) return '';
           return formatNumber(qty * norm / (cap || 1));
+        }
+        // UI-2 Uren op een post: de som van de uren van de regels eronder.
+        // Het aantal van de post (bijv. 28 m²) is geen uren (#165).
+        if (isPostHoursCell) {
+          const h = getPostHours(scopedItems).get(item.id) ?? 0;
+          return h ? formatNumber(h) : '';
         }
         // Op begrotingspost/bewakingspost/tekstregel: toon quantity als hoeveelheid
         if (isBgr || isBwk || rt === 'tekstregel') return formatNumber(item.quantity);
@@ -201,15 +246,20 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
         return '';
       }
       case 'tarief': {
-        if (isRegel) return item.tariefGroep ?? '';
-        return '';
+        // Eigen uurloon (#173) als getal, anders de groep.
+        if (!isRegel) return '';
+        if (item.labourRate != null) return formatNumber(item.labourRate);
+        if (!item.tariefGroep) return '';
+        // Groep met zijn bedrag erachter, zodat je ziet wat C kost: "C · 82,00".
+        const r = effectiveTarieven({ tarieven: eigenTarieven })[item.tariefGroep] ?? 0;
+        return `${item.tariefGroep} · ${formatNumber(r)}`;
       }
+      case 'resourceType':
+        return isRegel && item.resourceType ? resourceTypeLabel(item.resourceType, t) : '';
       case 'kostenEd': {
-        // Kosten per eenheid: kosteneh = normUnitPrice + laborPrice
+        // Kosten per eenheid, zelfde model als de calculator (regelKostenEd).
         if (isRegel) {
-          const nup = item.normUnitPrice ?? 0;
-          const lab = item.laborPrice ?? 0;
-          const kostenEh = nup + lab;
+          const kostenEh = regelKostenEd(item);
           return kostenEh ? formatCurrency(kostenEh, currency) : '';
         }
         if (isBgr || isBwk) {
@@ -244,16 +294,40 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
 
     switch (valueColumnKey(column.key)) {
       case 'hoeveelheid':
+        if (isRegel && column.key === 'uren' && (isDirectHourLine(item) || !regelHours(item))) return '';
         if (isRegel) {
           const q = item.quantity ?? 0;
           const n = item.normQuantity ?? 0;
           const c = item.normFactor ?? 1;
           const hv = q * n / (c || 1);
+          // UI-2 heeft geen kolom Capaciteit; deelt de regel er wel door, dan zegt de uitleg dat.
+          if (isWpc && (c || 1) !== 1) return t('common:tooltip.hoursFormulaCap', { qty: fmtN(item.quantity), norm: fmtN(item.normQuantity), cap: fmtN(c), result: formatNumber(hv) });
           if (isWpc) return t('common:tooltip.hoursFormula', { qty: fmtN(item.quantity), norm: fmtN(item.normQuantity), result: formatNumber(hv) });
           return t('common:tooltip.quantityFormula', { qty: fmtN(item.quantity), norm: fmtN(item.normQuantity), cap: fmtN(item.normFactor), result: formatNumber(hv) });
         }
+        if (isPostHoursCell) return '';
         if (isBgr || isBwk) return t('common:tooltip.quantityDirect', { qty: fmtN(item.quantity) });
         return '';
+      case 'productienorm':
+        // UI-2: zeg wat de norm hier is. Met loon zijn het uren per eenheid,
+        // zonder loon verbruik (en geldt de prijs per eenheid van dat verbruik).
+        if (!isRegel || !isWpc || !item.normQuantity) return column.tooltip ?? '';
+        if (isNormHourLine(item)) return t('common:tooltip.normHours', { unit: formatUnit(item.unit, t), hours: formatNumber(regelHours(item)) });
+        return t('common:tooltip.normUse', { unit: formatUnit(item.unit, t) });
+      case 'tarief': {
+        // Eigen uurloon (#173): zeg dat het afwijkt, en van welke groep.
+        if (isRegel && item.labourRate != null) {
+          if (!item.tariefGroep) return t('common:tooltip.ownRate', { rate: fmtC(item.labourRate) });
+          const groupRate = effectiveTarieven({ tarieven: eigenTarieven })[item.tariefGroep] ?? 0;
+          return t('common:tooltip.ownRateGroup', { rate: fmtC(item.labourRate), group: item.tariefGroep, groupRate: fmtC(groupRate) });
+        }
+        if (!isRegel || !item.tariefGroep) return column.tooltip ?? '';
+        const rate = effectiveTarieven({ tarieven: eigenTarieven })[item.tariefGroep] ?? 0;
+        // Zonder norm rekent de groep niet mee: dan is het alleen een label (#168).
+        if (!item.normQuantity) return t('common:tooltip.tariefUnused', { group: item.tariefGroep, rate: fmtC(rate) });
+        const perUnit = item.normQuantity / (item.normFactor || 1);
+        return t('common:tooltip.tarief', { group: item.tariefGroep, rate: fmtC(rate), unit: formatUnit(item.unit, t), norm: fmtN(perUnit), labour: fmtC(perUnit * rate) });
+      }
       case 'normUnitPrice':
         if (isRegel && isWpc) return t('common:tooltip.materialPricePerUnit', { price: fmtC(item.normUnitPrice) });
         return isRegel ? t('common:tooltip.resourcePrice', { price: fmtC(item.normUnitPrice) }) : '';
@@ -261,12 +335,23 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
         if (!isRegel || !resourceTotals) return '';
         const lab = item.laborPrice ?? 0;
         const qty = item.quantity ?? 0;
+        // Een arbeidsregel zet ook zijn prijs onder Loon: dan klopt "loon per
+        // eenheid × aantal" niet en noemen we alleen de uitkomst.
+        if (item.resourceType === 'arbeid' || !(lab > 0)) {
+          return t('common:tooltip.resourceCostFormula', { label: t('columns.labour'), result: fmtC(resourceTotals.arbeidTotal || 0) });
+        }
         return t('common:tooltip.laborFormula', { laborPrice: fmtC(lab), qty: fmtN(qty), result: fmtC(resourceTotals.arbeidTotal || 0) });
       }
       case 'materiaalTotal': {
         if (!isRegel || !resourceTotals) return '';
         const nup = item.normUnitPrice ?? 0;
         const qty = item.quantity ?? 0;
+        const norm = item.normQuantity ?? 0;
+        // Verbruiksnorm zonder loon: aantal × norm ÷ capaciteit × prijs (calcRegel).
+        if (!((item.laborPrice ?? 0) > 0) && norm !== 0) {
+          const cap = item.normFactor || 1;
+          return t('common:tooltip.materialNormFormula', { qty: fmtN(qty), norm: fmtN(cap !== 1 ? norm / cap : norm), price: fmtC(nup), result: fmtC(resourceTotals.materiaalTotal || 0) });
+        }
         return t('common:tooltip.materialFormula', { price: fmtC(nup), qty: fmtN(qty), result: fmtC(resourceTotals.materiaalTotal || 0) });
       }
       case 'materieelTotal':
@@ -281,6 +366,9 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
         if (isRegel) {
           const nup = item.normUnitPrice ?? 0;
           const lab = item.laborPrice ?? 0;
+          // Norm zonder loon: de regel rekent norm ÷ capaciteit × prijs; de
+          // formule prijs + loon zou dan niet kloppen.
+          if (!isDirectModel(item)) return '';
           return t('common:tooltip.costPerUnitFormula', { price: fmtC(nup), labor: fmtC(lab), result: fmtC(nup + lab) });
         }
         return '';
@@ -288,10 +376,9 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
       case 'unitPrice':
         if (isRegel) {
           if (isWpc) {
+            // Kosten per eenheid zoals de regel echt rekent (ook bij een norm zonder loon).
             const qty = item.quantity ?? 0;
-            const nup = item.normUnitPrice ?? 0;
-            const lab = item.laborPrice ?? 0;
-            return t('common:tooltip.subtotalFormula', { qty: fmtN(qty), costPerUnit: fmtC(nup + lab), result: fmtC(item.unitPrice) });
+            return t('common:tooltip.subtotalFormula', { qty: fmtN(qty), costPerUnit: fmtC(regelParts(item).costPerUnit), result: fmtC(item.unitPrice) });
           }
           const q = item.quantity ?? 0;
           const n = item.normQuantity ?? 0;
@@ -323,7 +410,7 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
 
   const isWitregel = item.rowType === 'witregel';
   const isDescCol = column.key === 'description';
-  const isHoeveelheidCol = isHoursColumn(column.key) || column.key === 'quantity';
+  const isHoeveelheidCol = (isHoursColumn(column.key) || column.key === 'quantity') && !isPostHoursCell;
   const showExcelIcon = isHoeveelheidCol && !!item.excelLink;
   const showQuantityLinkIcon = isHoeveelheidCol && !!item.quantityLink;
   // Hoeveelheid uit meetregels (#96): Σ, met de herkomst achter een klik.
@@ -333,13 +420,17 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
   // heeft geen kolom Aantal; daar staat hij bij Hoeveelheid.
   const isPostQuantityCol = column.key === 'quantity' || (gridView === 'inschrijfstaat' && column.key === 'hoeveelheid');
   const showMeasurementIcon = isPostQuantityCol && !!item.measurementLines?.length && !item.quantityLink;
+  // Rekenregel die het aantal van zijn post volgt (#165): dat gebeurt zonder
+  // opgeslagen verwijzing, dus het teken is de enige plek waar je het ziet.
+  const followsPost = column.key === 'quantity' && item.rowType === 'regel' && !!item.parentId
+    && followsPostQuantity(item, itemById(items).get(item.parentId));
   const unresolvedPdfLink = showQuantityLinkIcon && item.quantityLink?.source === 'pdf'
     && resolvePdfQuantity(item.quantityLink, pdfWorkspace) === null;
   const cellTooltip = getCellTooltip();
 
   // Sommen op posten zijn afgeleide waarden (optelling van onderliggende
   // regels) — cursief + eigen kleur, zodat ze niet als dubbele invoer lezen.
-  const isDerivedSum = (isBgr || isBwk) && column.type === 'computed' && !isChapterFooter;
+  const isDerivedSum = (isBgr || isBwk) && (column.type === 'computed' || isPostHoursCell) && !isChapterFooter;
 
   return (
     <div
@@ -389,6 +480,14 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
           onMouseDown={event => event.stopPropagation()} onDoubleClick={event => event.stopPropagation()}
           onClick={event => { event.stopPropagation(); useAppStore.getState().showQuantityOrigin(item.id); }}>
           Σ
+        </button>
+      )}
+      {followsPost && (
+        <button type="button" className="grid-quantity-origin grid-follows-post" title={uiText('origin.followsPostShort', 'Follows the quantity of the item. Typing another number stops this.')}
+          aria-label={uiText('origin.kind.post', 'Follows the item')}
+          onMouseDown={event => event.stopPropagation()} onDoubleClick={event => event.stopPropagation()}
+          onClick={event => { event.stopPropagation(); useAppStore.getState().showQuantityOrigin(item.id); }}>
+          ↑
         </button>
       )}
       {showQuantityLinkIcon && (

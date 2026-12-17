@@ -151,13 +151,13 @@
     "subtotal1": "مجموع جزئي 1",
     "subtotal2": "مجموع جزئي 2",
     "directCosts": "مجموع التكاليف المباشرة (سعر التكلفة)",
-    "contractSumExclVat": "قيمة العقد بدون ضريبة القيمة المضافة",
-    "totalExclVat": "الإجمالي بدون ضريبة القيمة المضافة",
-    "totalInclVat": "الإجمالي شامل ضريبة القيمة المضافة",
-    "vatLowPct": "ضريبة مخفّضة {{pct}}%",
-    "vatPct": "ضريبة القيمة المضافة {{pct}}%",
+    "contractSumExclVat": "قيمة العقد بدون {{taxName, tax:ضريبة القيمة المضافة}}",
+    "totalExclVat": "الإجمالي بدون {{taxName, tax:ضريبة القيمة المضافة}}",
+    "totalInclVat": "الإجمالي شامل {{taxName, tax:ضريبة القيمة المضافة}}",
+    "vatLowPct": "{{taxName, tax:ضريبة}} مخفّضة {{pct}}%",
+    "vatPct": "{{taxName, tax:ضريبة القيمة المضافة}} {{pct}}%",
     "budgetTotal": "إجمالي التقدير",
-    "budgetTotalExclVat": "إجمالي التقدير (بدون ضريبة القيمة المضافة)"
+    "budgetTotalExclVat": "إجمالي التقدير (بدون {{taxName, tax:ضريبة القيمة المضافة}})"
   },
   "summary": {
     "title": "الملخص",
@@ -171,24 +171,24 @@
     "risk": "المخاطر:",
     "profit": "الربح:",
     "insurance": "التأمين:",
-    "vatLow": "ضريبة مخفّضة:",
-    "vatHigh": "ضريبة قياسية:",
-    "totalExclVat": "الإجمالي بدون الضريبة:",
-    "totalInclVat": "السعر الإجمالي شامل الضريبة:"
+    "vatLow": "{{taxName, tax:ضريبة}} مخفّضة:",
+    "vatHigh": "{{taxName, tax:ضريبة}} قياسية:",
+    "totalExclVat": "الإجمالي بدون {{taxName, tax:الضريبة}}:",
+    "totalInclVat": "السعر الإجمالي شامل {{taxName, tax:الضريبة}}:"
   },
   "staart": {
     "title": "الإضافات",
     "allCosts": "جميع التكاليف",
     "transport": "(مُرحَّل)",
     "rounding": "التقريب",
-    "totalExclVat": "الإجمالي بدون الضريبة",
-    "vatBase": "وعاء الضريبة",
-    "vatBaseHigh": "وعاء الضريبة القياسية",
-    "vatBaseLow": "وعاء الضريبة المخفّضة",
-    "vatHigh": "ضريبة قياسية",
-    "vatLow": "ضريبة مخفّضة",
-    "totalVat": "إجمالي الضريبة",
-    "totalInclVat": "الإجمالي شامل الضريبة"
+    "totalExclVat": "الإجمالي بدون {{taxName, tax:الضريبة}}",
+    "vatBase": "وعاء {{taxName, tax:الضريبة}}",
+    "vatBaseHigh": "وعاء {{taxName, tax:الضريبة}} القياسية",
+    "vatBaseLow": "وعاء {{taxName, tax:الضريبة}} المخفّضة",
+    "vatHigh": "{{taxName, tax:ضريبة}} قياسية",
+    "vatLow": "{{taxName, tax:ضريبة}} مخفّضة",
+    "totalVat": "إجمالي {{taxName, tax:الضريبة}}",
+    "totalInclVat": "الإجمالي شامل {{taxName, tax:الضريبة}}"
   },
   "footer": {
     "page": "الصفحة {{page}} / {{total}}",
@@ -215,7 +215,7 @@
     "approval": "للموافقة:",
     "images": "[{{count}} صورة]",
     "totalOffer": "يمكننا تنفيذ هذه الأعمال مقابل: {{amount}}",
-    "inclVatNote": "يشمل هذا المبلغ ضريبة القيمة المضافة ({{rate}}).",
-    "inclVatNoteMixed": "يشمل هذا المبلغ ضريبة القيمة المضافة."
+    "inclVatNote": "يشمل هذا المبلغ {{taxName, tax:ضريبة القيمة المضافة}} ({{rate}}).",
+    "inclVatNoteMixed": "يشمل هذا المبلغ {{taxName, tax:ضريبة القيمة المضافة}}."
   }
 }

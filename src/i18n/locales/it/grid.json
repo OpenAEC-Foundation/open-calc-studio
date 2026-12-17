@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "Calcolo",
+    "hours": "{{n}} h",
+    "rateUnused": "la paga oraria non conta: questa riga non ha una norma",
+    "empty": "Scegli una riga per vederne il calcolo"
+  },
+  "tariefChoice": {
+    "title": "Gruppo tariffario {{group}}",
+    "now": "Questa riga usa la norma come consumo: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Con un gruppo tariffario la norma diventa ore per {{unit}}. Cosa vuoi fare?",
+    "separate": "Aggiungi una riga di manodopera separata",
+    "separateHint": "Questa riga resta {{before}}. Sotto viene aggiunta una riga di manodopera in ore con il gruppo {{group}} ({{rate}} all'ora). In {{count}} inserisci il numero di ore.",
+    "titleRate": "Paga oraria propria {{rate}}",
+    "questionRate": "Con una paga oraria la norma diventa ore per {{unit}}. Cosa vuoi fare?",
+    "separateHintRate": "Questa riga resta {{before}}. Sotto arriva una riga di manodopera in ore con una paga oraria di {{rate}}. In {{count}} inserisci le ore.",
+    "hours": "La norma diventa ore su questa riga",
+    "hoursHint": "{{type}} diventa {{qty}} × {{price}} = {{priced}}, manodopera {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Totale {{after}}.",
+    "labourLine": "{{name}} (manodopera)"
+  },
   "columns": {
     "id": "ID",
     "type": "Tipo",
@@ -22,7 +42,7 @@
     "paragraph": "Paragrafo",
     "norm": "Norma",
     "hours": "Ore",
-    "tarief": "Tariffa",
+    "tarief": "Paga oraria",
     "labour": "Manodopera",
     "material": "Materiali",
     "equipment": "Noli",
@@ -30,7 +50,9 @@
     "subcontracting": "Subappalto",
     "costsPerUnit": "Costo un/g",
     "subtotal": "Subtotale",
-    "branch": "Variante"
+    "branch": "Variante",
+    "resourceType": "Tipo di costo",
+    "resourceTypeNone": "(nessuno)"
   },
   "abbr": {
     "code": "cod",
@@ -50,7 +72,7 @@
     "price": "prezzo",
     "norm": "norma",
     "hours": "ore",
-    "tarief": "tar",
+    "tarief": "paga",
     "labour": "mdo",
     "material": "mat",
     "equipment": "noli",
@@ -58,7 +80,8 @@
     "subcontracting": "sub",
     "costsPerUnit": "c un/g",
     "subtotal": "subtot",
-    "branch": "var"
+    "branch": "var",
+    "resourceType": "tipo di costo"
   },
   "tooltips": {
     "quantity": "Numero (num)\nSu righe di calcolo e voci (di computo o di controllo)\nNumero adimensionale",
@@ -75,7 +98,7 @@
     "wpPrice": "Prezzo per unità / risorsa",
     "wpNorm": "Rendimento",
     "wpHours": "Ore (calcolate: num × norma)",
-    "wpTarief": "Gruppo tariffario (A/B/C)",
+    "wpTarief": "Paga oraria: gruppo A, B o C (tariffa in Ore e ricarichi), oppure digita un importo orario proprio",
     "wpLabour": "Costi di manodopera\nSomma delle righe con resourceType=arbeid",
     "wpMaterial": "Costi dei materiali\nSomma delle righe con resourceType=materiaal",
     "wpEquipment": "Costi di noli e attrezzature\nSomma delle righe con resourceType=materieel",
@@ -83,7 +106,8 @@
     "wpSubcontracting": "Costi di subappalto\nSomma delle righe con resourceType=onderaannemer",
     "wpCostsPerUnit": "Costo per unità/giorno",
     "inschrijfVerrekenbaar": "Somma a disposizione\nV=Contabilizzabile, A=Offerta\nN=Non contabilizzabile, F=Fittizio",
-    "branch": "Variante di computo (ramo) — principale / ampliamento / variante 1 ecc."
+    "branch": "Variante di computo (ramo) — principale / ampliamento / variante 1 ecc.",
+    "resourceType": "Tipo della riga: manodopera, materiale, attrezzatura, subappalto o somma a disposizione. Decide in quale colonna va il costo e se la riga ha ore."
   },
   "rowTypeAbbr": {
     "chapter": "capit",
@@ -105,10 +129,10 @@
   "expand": "Espandi",
   "collapse": "Comprimi",
   "vat": {
-    "lowBadge": "IVA ridotta",
-    "highBadge": "IVA ordinaria",
-    "lowBadgeTitle": "Aliquota IVA ridotta — questo elemento (comprese le righe annidate) rientra nella base ad aliquota ridotta",
-    "highBadgeTitle": "Aliquota IVA ordinaria (esplicita) — deroga all'interno di un elemento ad aliquota ridotta"
+    "lowBadge": "{{taxName, tax:IVA}} ridotta",
+    "highBadge": "{{taxName, tax:IVA}} ordinaria",
+    "lowBadgeTitle": "Aliquota {{taxName, tax:IVA}} ridotta — questo elemento (comprese le righe annidate) rientra nella base ad aliquota ridotta",
+    "highBadgeTitle": "Aliquota {{taxName, tax:IVA}} ordinaria (esplicita) — deroga all'interno di un elemento ad aliquota ridotta"
   },
   "row": {
     "dragHandleTitle": "Fai clic per selezionare la riga; trascina per spostarla (anche in un altro capitolo)"
@@ -120,16 +144,17 @@
     "removeExcelLink": "Rimuovi il collegamento a Excel",
     "linkQuantity": "🔗 Collega la quantità (foglio di calcolo/PDF/IFC)…",
     "removeQuantityLink": "Rimuovi il collegamento della quantità",
-    "vatInherit": "Eredita l'aliquota IVA (ordinaria per impostazione predefinita)",
-    "vatHigh": "Aliquota IVA ordinaria",
-    "vatLow": "Aliquota IVA ridotta"
+    "vatInherit": "Eredita l'aliquota {{taxName, tax:IVA}} (ordinaria per impostazione predefinita)",
+    "vatHigh": "Aliquota {{taxName, tax:IVA}} ordinaria",
+    "vatLow": "Aliquota {{taxName, tax:IVA}} ridotta"
   },
   "columnMenu": {
     "hideColumn": "Nascondi la colonna «{{name}}»",
     "hideColumns": "Nascondi {{count}} colonne",
     "cannotHide": "Questa colonna contiene informazioni strutturali e non può essere nascosta",
     "showHide": "Mostra / nascondi colonne",
-    "showAll": "Mostra tutte le colonne"
+    "showAll": "Mostra tutte le colonne",
+    "explain": "Spiegazione della colonna {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Trova…",
@@ -196,10 +221,10 @@
     "totalColumns": "Totale delle colonne:",
     "totalCostPrice": "Costo totale:",
     "rounding": "Arrotondamento",
-    "totalExclVatInclMarkups": "Totale IVA esclusa, maggiorazioni incluse:",
-    "totalInclVat": "Prezzo totale IVA inclusa:",
+    "totalExclVatInclMarkups": "Totale {{taxName, tax:IVA}} esclusa, maggiorazioni incluse:",
+    "totalInclVat": "Prezzo totale {{taxName, tax:IVA}} inclusa:",
     "noTailCosts": "Nessun costo indiretto configurato",
-    "roundingStepTitle": "Passo per l'arrotondamento automatico del totale IVA esclusa",
+    "roundingStepTitle": "Passo per l'arrotondamento automatico del totale {{taxName, tax:IVA}} esclusa",
     "roundingNone": "nessun arrotondamento",
     "roundTo1": "a {{amount}}",
     "roundTo10": "a {{amount}}",
@@ -209,17 +234,20 @@
     "roundingAmountTitle": "Inserisci un importo di arrotondamento (voce di chiusura fissa); lascia vuoto per arrotondare automaticamente",
     "over": "su",
     "basePlaceholder": "base",
-    "vatBaseComputedTitle": "Base calcolata dagli elementi contrassegnati come «IVA ridotta» (clic destro su una riga della griglia), in proporzione e comprese le maggiorazioni.",
-    "vatBaseManualTitle": "Base (importo IVA esclusa) a cui si applica l'aliquota ridotta; l'aliquota ordinaria si applica al resto. Vuoto = nessuna parte ad aliquota ridotta. Suggerimento: contrassegna gli elementi con clic destro → Aliquota IVA ridotta.",
-    "finalAmountTitle": "Inserisci l'importo finale IVA esclusa (maggiorazioni incluse): l'arrotondamento diventa automaticamente la differenza; lascia vuoto per arrotondare automaticamente",
+    "vatBaseComputedTitle": "Base calcolata dagli elementi contrassegnati come «{{taxName, tax:IVA}} ridotta» (clic destro su una riga della griglia), in proporzione e comprese le maggiorazioni.",
+    "vatBaseManualTitle": "Base (importo {{taxName, tax:IVA}} esclusa) a cui si applica l'aliquota ridotta; l'aliquota ordinaria si applica al resto. Vuoto = nessuna parte ad aliquota ridotta. Suggerimento: contrassegna gli elementi con clic destro → Aliquota {{taxName, tax:IVA}} ridotta.",
+    "finalAmountTitle": "Inserisci l'importo finale {{taxName, tax:IVA}} esclusa (maggiorazioni incluse): l'arrotondamento diventa automaticamente la differenza; lascia vuoto per arrotondare automaticamente",
     "noReducedRate": "{{country}} non ha un'aliquota {{name}} ridotta per l'edilizia: le righe contrassegnate con «Aliquota IVA ridotta» pagano il {{rate}}%.",
     "roundingOff": "nessuno",
-    "roundingCustom": "proprio"
+    "roundingCustom": "proprio",
+    "hoursAllFixed": "Tutte le ore di questo capitolo ({{fixed}}) sono fisse: non hanno norma, quindi non vengono scalate. Modifica le ore sulle righe stesse.",
+    "hoursBelowFixed": "Questo capitolo ha già {{fixed}} ore senza norma (ad esempio unità h con paga oraria propria). Non vengono scalate, quindi digita almeno {{fixed}}."
   },
   "undo": {
+    "labourLine": "Aggiungi riga di manodopera",
     "moveRow": "Sposta la riga",
     "moveToChapter": "Sposta nel capitolo",
-    "vatRate": "Aliquota IVA",
+    "vatRate": "Aliquota {{taxName, tax:IVA}}",
     "excelLink": "Collegamento Excel",
     "quantityLink": "Collegamento della quantità",
     "pickCode": "Scegli un codice",
@@ -233,8 +261,8 @@
     "totalHoursProrate": "Ore totali in proporzione",
     "tailPercentage": "Percentuale di maggiorazione",
     "roundingAuto": "Arrotondamento automatico",
-    "vatBaseClear": "Cancella la base IVA",
-    "vatBaseSet": "Imposta la base IVA",
+    "vatBaseClear": "Cancella la base {{taxName, tax:IVA}}",
+    "vatBaseSet": "Imposta la base {{taxName, tax:IVA}}",
     "finalAmountSet": "Imposta l'importo finale",
     "roundingStep": "Passo di arrotondamento",
     "measurementLines": "Modifica righe di misura"

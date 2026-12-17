@@ -151,13 +151,13 @@
     "subtotal1": "Проміжний підсумок 1",
     "subtotal2": "Проміжний підсумок 2",
     "directCosts": "Підсумок прямих витрат (собівартість)",
-    "contractSumExclVat": "Договірна ціна без ПДВ",
-    "totalExclVat": "Разом без ПДВ",
-    "totalInclVat": "Разом з ПДВ",
-    "vatLowPct": "ПДВ знижений {{pct}}%",
-    "vatPct": "ПДВ {{pct}}%",
+    "contractSumExclVat": "Договірна ціна без {{taxName, tax:ПДВ}}",
+    "totalExclVat": "Разом без {{taxName, tax:ПДВ}}",
+    "totalInclVat": "Разом з {{taxName, tax:ПДВ}}",
+    "vatLowPct": "{{taxName, tax:ПДВ}} знижений {{pct}}%",
+    "vatPct": "{{taxName, tax:ПДВ}} {{pct}}%",
     "budgetTotal": "Разом за кошторисом",
-    "budgetTotalExclVat": "Разом за кошторисом (без ПДВ)"
+    "budgetTotalExclVat": "Разом за кошторисом (без {{taxName, tax:ПДВ}})"
   },
   "summary": {
     "title": "Зведення",
@@ -171,24 +171,24 @@
     "risk": "Ризик:",
     "profit": "Прибуток:",
     "insurance": "Страхування:",
-    "vatLow": "ПДВ знижений:",
-    "vatHigh": "ПДВ стандартний:",
-    "totalExclVat": "Разом без ПДВ:",
-    "totalInclVat": "Підсумкова ціна з ПДВ:"
+    "vatLow": "{{taxName, tax:ПДВ}} знижений:",
+    "vatHigh": "{{taxName, tax:ПДВ}} стандартний:",
+    "totalExclVat": "Разом без {{taxName, tax:ПДВ}}:",
+    "totalInclVat": "Підсумкова ціна з {{taxName, tax:ПДВ}}:"
   },
   "staart": {
     "title": "Нарахування",
     "allCosts": "Усі витрати",
     "transport": "(Перенесення)",
     "rounding": "Округлення",
-    "totalExclVat": "Разом без ПДВ",
-    "vatBase": "База ПДВ",
-    "vatBaseHigh": "База ПДВ стандартного",
-    "vatBaseLow": "База ПДВ зниженого",
-    "vatHigh": "ПДВ стандартний",
-    "vatLow": "ПДВ знижений",
-    "totalVat": "Разом ПДВ",
-    "totalInclVat": "Разом з ПДВ"
+    "totalExclVat": "Разом без {{taxName, tax:ПДВ}}",
+    "vatBase": "База {{taxName, tax:ПДВ}}",
+    "vatBaseHigh": "База {{taxName, tax:ПДВ}} стандартного",
+    "vatBaseLow": "База {{taxName, tax:ПДВ}} зниженого",
+    "vatHigh": "{{taxName, tax:ПДВ}} стандартний",
+    "vatLow": "{{taxName, tax:ПДВ}} знижений",
+    "totalVat": "Разом {{taxName, tax:ПДВ}}",
+    "totalInclVat": "Разом з {{taxName, tax:ПДВ}}"
   },
   "footer": {
     "page": "Сторінка {{page}} / {{total}}",
@@ -215,7 +215,7 @@
     "approval": "Погоджено:",
     "images": "[зобр.: {{count}}]",
     "totalOffer": "Ми можемо виконати ці роботи за: {{amount}}",
-    "inclVatNote": "Ця сума включає ПДВ ({{rate}}).",
-    "inclVatNoteMixed": "Ця сума включає ПДВ."
+    "inclVatNote": "Ця сума включає {{taxName, tax:ПДВ}} ({{rate}}).",
+    "inclVatNoteMixed": "Ця сума включає {{taxName, tax:ПДВ}}."
   }
 }

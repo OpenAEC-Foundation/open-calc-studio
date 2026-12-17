@@ -151,13 +151,13 @@
     "subtotal1": "Subtotaal 1",
     "subtotal2": "Subtotaal 2",
     "directCosts": "Subtotaal directe kosten (Kostprijs)",
-    "contractSumExclVat": "Aanneemsom excl. BTW",
-    "totalExclVat": "Totaal excl. BTW",
-    "totalInclVat": "Totaal incl. BTW",
-    "vatLowPct": "BTW laag {{pct}}%",
-    "vatPct": "BTW {{pct}}%",
+    "contractSumExclVat": "Aanneemsom excl. {{taxName, tax:BTW}}",
+    "totalExclVat": "Totaal excl. {{taxName, tax:BTW}}",
+    "totalInclVat": "Totaal incl. {{taxName, tax:BTW}}",
+    "vatLowPct": "{{taxName, tax:BTW}} laag {{pct}}%",
+    "vatPct": "{{taxName, tax:BTW}} {{pct}}%",
     "budgetTotal": "Totaal begroting",
-    "budgetTotalExclVat": "Totaal begroting (excl. BTW)"
+    "budgetTotalExclVat": "Totaal begroting (excl. {{taxName, tax:BTW}})"
   },
   "summary": {
     "title": "Samenvatting",
@@ -171,24 +171,24 @@
     "risk": "Risico:",
     "profit": "Winst:",
     "insurance": "Verzekering:",
-    "vatLow": "Btw laag:",
-    "vatHigh": "Btw hoog:",
-    "totalExclVat": "Totaal excl. btw.:",
-    "totalInclVat": "Totaalprijs incl. btw.:"
+    "vatLow": "{{taxName, tax:Btw}} laag:",
+    "vatHigh": "{{taxName, tax:Btw}} hoog:",
+    "totalExclVat": "Totaal excl. {{taxName, tax:btw}}.:",
+    "totalInclVat": "Totaalprijs incl. {{taxName, tax:btw}}.:"
   },
   "staart": {
     "title": "Staart",
     "allCosts": "Alle kosten",
     "transport": "(Transport)",
     "rounding": "Afronding",
-    "totalExclVat": "Totaal excl BTW",
-    "vatBase": "Grondslag BTW",
-    "vatBaseHigh": "Grondslag BTW hoog",
-    "vatBaseLow": "Grondslag BTW laag",
-    "vatHigh": "BTW hoog",
-    "vatLow": "BTW laag",
-    "totalVat": "Totaal BTW",
-    "totalInclVat": "Totaal incl BTW"
+    "totalExclVat": "Totaal excl {{taxName, tax:BTW}}",
+    "vatBase": "Grondslag {{taxName, tax:BTW}}",
+    "vatBaseHigh": "Grondslag {{taxName, tax:BTW}} hoog",
+    "vatBaseLow": "Grondslag {{taxName, tax:BTW}} laag",
+    "vatHigh": "{{taxName, tax:BTW}} hoog",
+    "vatLow": "{{taxName, tax:BTW}} laag",
+    "totalVat": "Totaal {{taxName, tax:BTW}}",
+    "totalInclVat": "Totaal incl {{taxName, tax:BTW}}"
   },
   "footer": {
     "page": "Pagina {{page}} / {{total}}",
@@ -215,7 +215,7 @@
     "approval": "Voor akkoord:",
     "images": "[{{count}} afb.]",
     "totalOffer": "Wij kunnen deze werkzaamheden verzorgen voor: {{amount}}",
-    "inclVatNote": "Dit bedrag is inclusief BTW ({{rate}}).",
-    "inclVatNoteMixed": "Dit bedrag is inclusief BTW."
+    "inclVatNote": "Dit bedrag is inclusief {{taxName, tax:BTW}} ({{rate}}).",
+    "inclVatNoteMixed": "Dit bedrag is inclusief {{taxName, tax:BTW}}."
   }
 }

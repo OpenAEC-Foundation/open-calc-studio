@@ -151,13 +151,13 @@
     "subtotal1": "Jumla ndogo 1",
     "subtotal2": "Jumla ndogo 2",
     "directCosts": "Jumla ndogo ya gharama za moja kwa moja (bei ya gharama)",
-    "contractSumExclVat": "Jumla ya mkataba bila VAT",
-    "totalExclVat": "Jumla bila VAT",
-    "totalInclVat": "Jumla ikijumuisha VAT",
-    "vatLowPct": "VAT ndogo {{pct}}%",
-    "vatPct": "VAT {{pct}}%",
+    "contractSumExclVat": "Jumla ya mkataba bila {{taxName, tax:VAT}}",
+    "totalExclVat": "Jumla bila {{taxName, tax:VAT}}",
+    "totalInclVat": "Jumla ikijumuisha {{taxName, tax:VAT}}",
+    "vatLowPct": "{{taxName, tax:VAT}} ndogo {{pct}}%",
+    "vatPct": "{{taxName, tax:VAT}} {{pct}}%",
     "budgetTotal": "Jumla ya makadirio",
-    "budgetTotalExclVat": "Jumla ya makadirio (bila VAT)"
+    "budgetTotalExclVat": "Jumla ya makadirio (bila {{taxName, tax:VAT}})"
   },
   "summary": {
     "title": "Muhtasari",
@@ -171,24 +171,24 @@
     "risk": "Hatari:",
     "profit": "Faida:",
     "insurance": "Bima:",
-    "vatLow": "VAT ndogo:",
-    "vatHigh": "VAT ya kawaida:",
-    "totalExclVat": "Jumla bila VAT:",
-    "totalInclVat": "Bei ya jumla ikijumuisha VAT:"
+    "vatLow": "{{taxName, tax:VAT}} ndogo:",
+    "vatHigh": "{{taxName, tax:VAT}} ya kawaida:",
+    "totalExclVat": "Jumla bila {{taxName, tax:VAT}}:",
+    "totalInclVat": "Bei ya jumla ikijumuisha {{taxName, tax:VAT}}:"
   },
   "staart": {
     "title": "Nyongeza",
     "allCosts": "Gharama zote",
     "transport": "(Imehamishwa mbele)",
     "rounding": "Kuzungusha",
-    "totalExclVat": "Jumla bila VAT",
-    "vatBase": "Msingi wa VAT",
-    "vatBaseHigh": "Msingi wa VAT ya kawaida",
-    "vatBaseLow": "Msingi wa VAT ndogo",
-    "vatHigh": "VAT ya kawaida",
-    "vatLow": "VAT ndogo",
-    "totalVat": "Jumla ya VAT",
-    "totalInclVat": "Jumla ikijumuisha VAT"
+    "totalExclVat": "Jumla bila {{taxName, tax:VAT}}",
+    "vatBase": "Msingi wa {{taxName, tax:VAT}}",
+    "vatBaseHigh": "Msingi wa {{taxName, tax:VAT}} ya kawaida",
+    "vatBaseLow": "Msingi wa {{taxName, tax:VAT}} ndogo",
+    "vatHigh": "{{taxName, tax:VAT}} ya kawaida",
+    "vatLow": "{{taxName, tax:VAT}} ndogo",
+    "totalVat": "Jumla ya {{taxName, tax:VAT}}",
+    "totalInclVat": "Jumla ikijumuisha {{taxName, tax:VAT}}"
   },
   "footer": {
     "page": "Ukurasa {{page}} / {{total}}",
@@ -215,7 +215,7 @@
     "approval": "Imekubaliwa:",
     "images": "[picha {{count}}]",
     "totalOffer": "Tunaweza kutekeleza kazi hii kwa: {{amount}}",
-    "inclVatNote": "Kiasi hiki kinajumuisha VAT ({{rate}}).",
-    "inclVatNoteMixed": "Kiasi hiki kinajumuisha VAT."
+    "inclVatNote": "Kiasi hiki kinajumuisha {{taxName, tax:VAT}} ({{rate}}).",
+    "inclVatNoteMixed": "Kiasi hiki kinajumuisha {{taxName, tax:VAT}}."
   }
 }

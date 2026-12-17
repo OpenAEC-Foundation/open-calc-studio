@@ -40,6 +40,8 @@
     "assistant": "聊天助手",
     "chatBubble": "在右下角显示聊天按钮",
     "chatBubbleHelp": "关闭后，助手仍可在“Prompt & Estimate”工作区中使用。",
+    "estimate": "估算",
+    "sumBar": "在表格下方显示所选行的计算",
     "blueprint": "Blueprint",
     "highContrastDark": "高对比度深色",
     "highContrastLight": "高对比度浅色"

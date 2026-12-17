@@ -10,7 +10,7 @@ import { stageAssistantProposal, summarizeAssistantProposal, applyAssistantPropo
 import { ProposalPreview } from './ProposalPreview';
 import { begrotenKennis } from '@/services/assistant/begrotenKennis';
 import { localAnswer, localAddLineExample, type LocalAnswerContext } from '@/services/assistant/localAnswer';
-import { totalUrenAll } from '@/services/calculation/urenProrate';
+import { regelHours } from '@/services/calculation/labourHours';
 import { OPENAEC_ENABLED, allowsExternalServices } from '@/services/buildFlags';
 import { formatMoneyKeepZero, formatMoneyWhole } from '@/utils/formatting';
 import './ChatPanel.css';
@@ -213,7 +213,7 @@ Staartkosten: ${staartItems.map(s => `${s.description} ${s.staartPercentage ?? '
     const chapters = store.items.filter(i => i.rowType === 'chapter' && i.depth === 0)
       .map(c => ({ code: c.code, description: c.description, total: c.total }));
     const bvo = store.schedule?.projectProperties?.find((p: any) => p.name === 'BVO')?.value ?? undefined;
-    const hours = totalUrenAll(store.items);
+    const hours = store.items.reduce((sum: number, it) => sum + (it.rowType === 'regel' ? regelHours(it) : 0), 0);
     const priorMessages = recentHistory(store.chats[docId] ?? []);
     const historyText = priorMessages
       .map(m => `${m.role === 'user' ? 'Gebruiker' : 'Assistent'}: ${m.content}`)

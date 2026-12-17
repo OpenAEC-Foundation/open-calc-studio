@@ -151,13 +151,13 @@
     "subtotal1": "Delsum 1",
     "subtotal2": "Delsum 2",
     "directCosts": "Delsum direkte kostnader (selvkost)",
-    "contractSumExclVat": "Kontraktssum eks. mva.",
-    "totalExclVat": "Totalt eks. mva.",
-    "totalInclVat": "Totalt inkl. mva.",
-    "vatLowPct": "Mva. lav {{pct}} %",
-    "vatPct": "Mva. {{pct}} %",
+    "contractSumExclVat": "Kontraktssum eks. {{taxName, tax:mva.}}",
+    "totalExclVat": "Totalt eks. {{taxName, tax:mva.}}",
+    "totalInclVat": "Totalt inkl. {{taxName, tax:mva.}}",
+    "vatLowPct": "{{taxName, tax:Mva.}} lav {{pct}} %",
+    "vatPct": "{{taxName, tax:Mva.}} {{pct}} %",
     "budgetTotal": "Kalkyle totalt",
-    "budgetTotalExclVat": "Kalkyle totalt (eks. mva.)"
+    "budgetTotalExclVat": "Kalkyle totalt (eks. {{taxName, tax:mva.}})"
   },
   "summary": {
     "title": "Sammendrag",
@@ -171,24 +171,24 @@
     "risk": "Risiko:",
     "profit": "Fortjeneste:",
     "insurance": "Forsikring:",
-    "vatLow": "Mva. lav:",
-    "vatHigh": "Mva. høy:",
-    "totalExclVat": "Totalt eks. mva.:",
-    "totalInclVat": "Totalpris inkl. mva.:"
+    "vatLow": "{{taxName, tax:Mva.}} lav:",
+    "vatHigh": "{{taxName, tax:Mva.}} høy:",
+    "totalExclVat": "Totalt eks. {{taxName, tax:mva.}}:",
+    "totalInclVat": "Totalpris inkl. {{taxName, tax:mva.}}:"
   },
   "staart": {
     "title": "Påslag",
     "allCosts": "Alle kostnader",
     "transport": "(Overført)",
     "rounding": "Avrunding",
-    "totalExclVat": "Totalt eks. mva.",
-    "vatBase": "Mva.-grunnlag",
-    "vatBaseHigh": "Mva.-grunnlag høy",
-    "vatBaseLow": "Mva.-grunnlag lav",
-    "vatHigh": "Mva. høy",
-    "vatLow": "Mva. lav",
-    "totalVat": "Total mva.",
-    "totalInclVat": "Totalt inkl. mva."
+    "totalExclVat": "Totalt eks. {{taxName, tax:mva.}}",
+    "vatBase": "{{taxName, tax:Mva.}}-grunnlag",
+    "vatBaseHigh": "{{taxName, tax:Mva.}}-grunnlag høy",
+    "vatBaseLow": "{{taxName, tax:Mva.}}-grunnlag lav",
+    "vatHigh": "{{taxName, tax:Mva.}} høy",
+    "vatLow": "{{taxName, tax:Mva.}} lav",
+    "totalVat": "Total {{taxName, tax:mva.}}",
+    "totalInclVat": "Totalt inkl. {{taxName, tax:mva.}}"
   },
   "footer": {
     "page": "Side {{page}} / {{total}}",
@@ -215,7 +215,7 @@
     "approval": "Akseptert:",
     "images": "[{{count}} bilder]",
     "totalOffer": "Vi kan utføre dette arbeidet for: {{amount}}",
-    "inclVatNote": "Beløpet er inkludert mva. ({{rate}}).",
-    "inclVatNoteMixed": "Beløpet er inkludert mva."
+    "inclVatNote": "Beløpet er inkludert {{taxName, tax:mva.}} ({{rate}}).",
+    "inclVatNoteMixed": "Beløpet er inkludert {{taxName, tax:mva.}}"
   }
 }

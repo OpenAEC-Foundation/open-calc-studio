@@ -151,13 +151,13 @@
     "subtotal1": "Subtotal 1",
     "subtotal2": "Subtotal 2",
     "directCosts": "Subtotal costos directes (preu de cost)",
-    "contractSumExclVat": "Pressupost de contracta sense IVA",
-    "totalExclVat": "Total sense IVA",
-    "totalInclVat": "Total amb IVA",
-    "vatLowPct": "IVA reduït {{pct}} %",
-    "vatPct": "IVA {{pct}} %",
+    "contractSumExclVat": "Pressupost de contracta sense {{taxName, tax:IVA}}",
+    "totalExclVat": "Total sense {{taxName, tax:IVA}}",
+    "totalInclVat": "Total amb {{taxName, tax:IVA}}",
+    "vatLowPct": "{{taxName, tax:IVA}} reduït {{pct}} %",
+    "vatPct": "{{taxName, tax:IVA}} {{pct}} %",
     "budgetTotal": "Total del pressupost",
-    "budgetTotalExclVat": "Total del pressupost (sense IVA)"
+    "budgetTotalExclVat": "Total del pressupost (sense {{taxName, tax:IVA}})"
   },
   "summary": {
     "title": "Resum",
@@ -171,24 +171,24 @@
     "risk": "Risc:",
     "profit": "Benefici:",
     "insurance": "Assegurances:",
-    "vatLow": "IVA reduït:",
-    "vatHigh": "IVA general:",
-    "totalExclVat": "Total sense IVA:",
-    "totalInclVat": "Preu total amb IVA:"
+    "vatLow": "{{taxName, tax:IVA}} reduït:",
+    "vatHigh": "{{taxName, tax:IVA}} general:",
+    "totalExclVat": "Total sense {{taxName, tax:IVA}}:",
+    "totalInclVat": "Preu total amb {{taxName, tax:IVA}}:"
   },
   "staart": {
     "title": "Recàrrecs",
     "allCosts": "Tots els costos",
     "transport": "(Suma anterior)",
     "rounding": "Arrodoniment",
-    "totalExclVat": "Total sense IVA",
-    "vatBase": "Base imposable",
-    "vatBaseHigh": "Base imposable IVA general",
-    "vatBaseLow": "Base imposable IVA reduït",
-    "vatHigh": "IVA general",
-    "vatLow": "IVA reduït",
-    "totalVat": "Total IVA",
-    "totalInclVat": "Total amb IVA"
+    "totalExclVat": "Total sense {{taxName, tax:IVA}}",
+    "vatBase": "Base imposable{{taxName, tax:__optional__}}",
+    "vatBaseHigh": "Base imposable {{taxName, tax:IVA}} general",
+    "vatBaseLow": "Base imposable {{taxName, tax:IVA}} reduït",
+    "vatHigh": "{{taxName, tax:IVA}} general",
+    "vatLow": "{{taxName, tax:IVA}} reduït",
+    "totalVat": "Total {{taxName, tax:IVA}}",
+    "totalInclVat": "Total amb {{taxName, tax:IVA}}"
   },
   "footer": {
     "page": "Pàgina {{page}} / {{total}}",
@@ -215,7 +215,7 @@
     "approval": "Conforme:",
     "images": "[{{count}} imatg.]",
     "totalOffer": "Podem executar aquests treballs per: {{amount}}",
-    "inclVatNote": "Aquest import inclou l'IVA ({{rate}}).",
-    "inclVatNoteMixed": "Aquest import inclou l'IVA."
+    "inclVatNote": "Aquest import inclou l'{{taxName, tax:IVA}} ({{rate}}).",
+    "inclVatNoteMixed": "Aquest import inclou l'{{taxName, tax:IVA}}."
   }
 }

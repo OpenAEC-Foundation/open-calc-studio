@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "계산",
+    "hours": "{{n}} h",
+    "rateUnused": "시급이 반영되지 않음: 이 행에는 품셈이 없습니다",
+    "empty": "행을 선택하면 계산이 표시됩니다"
+  },
+  "tariefChoice": {
+    "title": "노임 등급 {{group}}",
+    "now": "이 행은 품셈을 사용량으로 계산합니다: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "노임 등급을 지정하면 품셈은 {{unit}}당 시간이 됩니다. 어떻게 하시겠습니까?",
+    "separate": "별도의 노무 행 추가",
+    "separateHint": "이 행은 {{before}}(으)로 유지됩니다. 그 아래에 그룹 {{group}}(시간당 {{rate}})의 시간 단위 노무 행이 추가됩니다. {{count}}에 시간 수를 입력합니다.",
+    "titleRate": "직접 정한 시급 {{rate}}",
+    "questionRate": "시급을 쓰면 품셈이 {{unit}}당 시간이 됩니다. 어떻게 할까요?",
+    "separateHintRate": "이 행은 {{before}}로 유지됩니다. 아래에 시급 {{rate}}의 시간 단위 노무 행이 추가됩니다. 시간 수는 {{count}}에 입력합니다.",
+    "hours": "품셈을 이 행의 시간으로 사용",
+    "hoursHint": "{{type}}: {{qty}} × {{price}} = {{priced}}, 노무비 {{qty}} × {{norm}} h × {{rate}} = {{labour}}. 합계 {{after}}.",
+    "labourLine": "{{name}} (노무)"
+  },
   "columns": {
     "id": "ID",
     "type": "유형",
@@ -22,7 +42,7 @@
     "paragraph": "절",
     "norm": "품셈",
     "hours": "시간",
-    "tarief": "등급",
+    "tarief": "시급",
     "labour": "노무비",
     "material": "재료비",
     "equipment": "장비비",
@@ -30,7 +50,9 @@
     "subcontracting": "하도급",
     "costsPerUnit": "단위/일 원가",
     "subtotal": "소계",
-    "branch": "분기"
+    "branch": "분기",
+    "resourceType": "비용 유형",
+    "resourceTypeNone": "(없음)"
   },
   "abbr": {
     "code": "코드",
@@ -50,7 +72,7 @@
     "price": "가격",
     "norm": "품셈",
     "hours": "시간",
-    "tarief": "등급",
+    "tarief": "시급",
     "labour": "노무",
     "material": "재료",
     "equipment": "장비",
@@ -58,7 +80,8 @@
     "subcontracting": "하도",
     "costsPerUnit": "단/일",
     "subtotal": "소계",
-    "branch": "분기"
+    "branch": "분기",
+    "resourceType": "비용 유형"
   },
   "tooltips": {
     "quantity": "개수\n계산 행과 (관리) 내역 항목에 사용\n단위가 없는 수치",
@@ -75,7 +98,7 @@
     "wpPrice": "단위당 / 자원당 가격",
     "wpNorm": "품셈",
     "wpHours": "시간(자동 계산: 개수 × 품셈)",
-    "wpTarief": "노임 등급(A/B/C)",
+    "wpTarief": "시급: 그룹 A, B 또는 C(요율은 시간 및 할증에서), 또는 시간당 금액을 직접 입력",
     "wpLabour": "노무비\nresourceType=arbeid인 행의 합계",
     "wpMaterial": "재료비\nresourceType=materiaal인 행의 합계",
     "wpEquipment": "장비비\nresourceType=materieel인 행의 합계",
@@ -83,7 +106,8 @@
     "wpSubcontracting": "하도급 비용\nresourceType=onderaannemer인 행의 합계",
     "wpCostsPerUnit": "단위당 / 1일당 원가",
     "inschrijfVerrekenbaar": "예비비\nV=정산 대상, A=견적\nN=정산 대상 아님, F=가상 계상",
-    "branch": "내역서 대안(분기) — main / 확장 / 대안 1 등"
+    "branch": "내역서 대안(분기) — main / 확장 / 대안 1 등",
+    "resourceType": "행의 유형: 노무, 자재, 장비, 하도급 또는 예비비. 비용이 들어갈 열과 행에 시간이 있는지를 정합니다."
   },
   "rowTypeAbbr": {
     "chapter": "장절",
@@ -105,10 +129,10 @@
   "expand": "펼치기",
   "collapse": "접기",
   "vat": {
-    "lowBadge": "경감세율",
-    "highBadge": "표준세율",
-    "lowBadgeTitle": "경감 부가가치세율 — 이 부분(하위 행 포함)은 경감세율 과세표준에 산입됩니다",
-    "highBadgeTitle": "표준 부가가치세율(명시 지정) — 경감세율 부분 안에서의 재지정"
+    "lowBadge": "경감세율{{taxName, tax:__optional__}}",
+    "highBadge": "표준세율{{taxName, tax:__optional__}}",
+    "lowBadgeTitle": "경감 {{taxName, tax:부가가치세}}율 — 이 부분(하위 행 포함)은 경감세율 과세표준에 산입됩니다",
+    "highBadgeTitle": "표준 {{taxName, tax:부가가치세}}율(명시 지정) — 경감세율 부분 안에서의 재지정"
   },
   "row": {
     "dragHandleTitle": "클릭하면 행이 선택되고, 끌면 이동합니다(다른 장으로도 이동 가능)"
@@ -120,16 +144,17 @@
     "removeExcelLink": "Excel 연결 해제",
     "linkQuantity": "🔗 수량 연결(스프레드시트/PDF/IFC)…",
     "removeQuantityLink": "수량 연결 해제",
-    "vatInherit": "부가세율 상속(기본은 표준세율)",
-    "vatHigh": "표준 부가세율",
-    "vatLow": "경감 부가세율"
+    "vatInherit": "{{taxName, tax:부가세}}율 상속(기본은 표준세율)",
+    "vatHigh": "표준 {{taxName, tax:부가세}}율",
+    "vatLow": "경감 {{taxName, tax:부가세}}율"
   },
   "columnMenu": {
     "hideColumn": "“{{name}}” 열 숨기기",
     "hideColumns": "{{count}}개 열 숨기기",
     "cannotHide": "이 열은 구조 정보를 담고 있어 숨길 수 없습니다",
     "showHide": "열 표시 / 숨기기",
-    "showAll": "모든 열 표시"
+    "showAll": "모든 열 표시",
+    "explain": "{{name}} 열 설명"
   },
   "findReplace": {
     "searchPlaceholder": "찾기…",
@@ -196,10 +221,10 @@
     "totalColumns": "열 합계:",
     "totalCostPrice": "총 원가:",
     "rounding": "반올림",
-    "totalExclVatInclMarkups": "합계(부가세 제외, 간접비 포함):",
-    "totalInclVat": "총액(부가세 포함):",
+    "totalExclVatInclMarkups": "합계({{taxName, tax:부가세}} 제외, 간접비 포함):",
+    "totalInclVat": "총액({{taxName, tax:부가세}} 포함):",
     "noTailCosts": "간접비가 설정되지 않았습니다",
-    "roundingStepTitle": "부가세 제외 합계의 자동 반올림 단위",
+    "roundingStepTitle": "{{taxName, tax:부가세}} 제외 합계의 자동 반올림 단위",
     "roundingNone": "반올림 안 함",
     "roundTo1": "{{amount}} 단위",
     "roundTo10": "{{amount}} 단위",
@@ -209,17 +234,20 @@
     "roundingAmountTitle": "반올림 금액(고정 조정액)을 입력하세요. 비우면 자동으로 반올림합니다",
     "over": "대상",
     "basePlaceholder": "과세표준",
-    "vatBaseComputedTitle": "과세표준은 \"경감세율\"로 표시한 부분(표에서 행을 마우스 오른쪽 버튼으로 클릭)에서 간접비를 포함해 비례 계산됩니다.",
-    "vatBaseManualTitle": "경감세율을 적용할 과세표준(부가세 제외 금액). 나머지에는 표준세율이 적용됩니다. 비우면 = 경감세율 대상 없음. 팁: 마우스 오른쪽 버튼 클릭 → 경감 부가세율로 표시할 수 있습니다.",
-    "finalAmountTitle": "최종 금액(부가세 제외, 간접비 포함)을 입력하면 반올림 금액이 자동으로 차액이 됩니다. 비우면 자동으로 반올림합니다",
+    "vatBaseComputedTitle": "과세표준은 \"경감세율\"로 표시한 부분(표에서 행을 마우스 오른쪽 버튼으로 클릭)에서 간접비를 포함해 비례 계산됩니다.{{taxName, tax:__optional__}}",
+    "vatBaseManualTitle": "경감세율을 적용할 과세표준({{taxName, tax:부가세}} 제외 금액). 나머지에는 표준세율이 적용됩니다. 비우면 = 경감세율 대상 없음. 팁: 마우스 오른쪽 버튼 클릭 → 경감 {{taxName, tax:부가세}}율로 표시할 수 있습니다.",
+    "finalAmountTitle": "최종 금액({{taxName, tax:부가세}} 제외, 간접비 포함)을 입력하면 반올림 금액이 자동으로 차액이 됩니다. 비우면 자동으로 반올림합니다",
     "noReducedRate": "{{country}}에는 건설용 경감 {{name}} 세율이 없습니다. '경감 부가세율'로 표시된 행에는 {{rate}}%가 적용됩니다.",
     "roundingOff": "없음",
-    "roundingCustom": "직접"
+    "roundingCustom": "직접",
+    "hoursAllFixed": "이 장의 모든 시간({{fixed}})은 고정되어 있습니다. 기준이 없으므로 비례 조정되지 않습니다. 시간은 각 행에서 직접 변경하세요.",
+    "hoursBelowFixed": "이 장에는 이미 기준 없는 시간이 {{fixed}}시간 있습니다(예: 자체 시급이 있는 단위 시간). 이 시간은 비례 조정되지 않으므로 최소 {{fixed}}을(를) 입력하세요."
   },
   "undo": {
+    "labourLine": "노무 행 추가",
     "moveRow": "행 이동",
     "moveToChapter": "장으로 이동",
-    "vatRate": "부가세율",
+    "vatRate": "{{taxName, tax:부가세}}율",
     "excelLink": "Excel 연결",
     "quantityLink": "수량 연결",
     "pickCode": "코드 선택",
@@ -233,8 +261,8 @@
     "totalHoursProrate": "총 시간 비례 배분",
     "tailPercentage": "간접비 요율",
     "roundingAuto": "자동 반올림",
-    "vatBaseClear": "과세표준 지우기",
-    "vatBaseSet": "과세표준 설정",
+    "vatBaseClear": "과세표준 지우기{{taxName, tax:__optional__}}",
+    "vatBaseSet": "과세표준 설정{{taxName, tax:__optional__}}",
     "finalAmountSet": "최종 금액 설정",
     "roundingStep": "반올림 단위",
     "measurementLines": "수량 산출 행 편집"

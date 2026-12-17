@@ -89,7 +89,9 @@
     "quantityTitle": "Visa eller dölj kolumnen Mängd",
     "quantityUi2Title": "Gäller inte i UI-2: kolumnen Timmar visas alltid",
     "optionSetName": "Optionsgrupp {{n}}",
-    "optionName": "Option {{letter}}"
+    "optionName": "Option {{letter}}",
+    "resourceType": "Kostnadstyp",
+    "resourceTypeTitle": "Visa eller dölj kolumnen Kostnadstyp"
   },
   "budget": {
     "rows": "Rader",
@@ -241,7 +243,7 @@
   },
   "offerte": {
     "type": "TYP",
-    "particulier": "Privat",
+    "particulier": "Pri{{taxName, tax:vat}}",
     "raw": "RAW",
     "eenvoudig": "Enkel",
     "sections": "AVSNITT",

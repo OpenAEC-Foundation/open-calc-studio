@@ -40,6 +40,8 @@
     "assistant": "Chattassistent",
     "chatBubble": "Visa chattknappen längst ned till höger",
     "chatBubbleHelp": "Avstängd finns assistenten fortfarande i arbetsytan ”Prompt & Estimate”.",
+    "estimate": "Kalkyl",
+    "sumBar": "Visa beräkningen för vald rad under rutnätet",
     "blueprint": "Blueprint",
     "highContrastDark": "Hög kontrast mörk",
     "highContrastLight": "Hög kontrast ljus"

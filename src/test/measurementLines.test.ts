@@ -3,7 +3,7 @@
 // zelf een andere hoeveelheid invullen haalt de regels weg; BC3 neemt ze
 // mee in beide richtingen.
 import { beforeEach, describe, expect, it } from 'vitest';
-import { detectPasteDecimal, isClipboardBlock, lineValue, measurementSum, newMeasurementLine, parseClipboardBlock, pasteIntoMeasurementLines, quantityMatchesLines, subtotalValue } from '@/services/measurement/measurementLines';
+import { detectPasteDecimal, followsPostQuantity, isClipboardBlock, lineValue, measurementSum, newMeasurementLine, parseClipboardBlock, pasteIntoMeasurementLines, quantityMatchesLines, subtotalValue } from '@/services/measurement/measurementLines';
 import { importBc3 } from '@/services/importers/bc3Importer';
 import { buildBc3Bytes, buildBc3 } from '@/services/export/bc3Exporter';
 import { importBc3File } from '@/services/importers/bc3Importer';
@@ -100,6 +100,34 @@ describe('store: setMeasurementLines', () => {
     expect(item('r1').quantity).toBeCloseTo(96.36, 10);
     expect(item('r2').quantity).toBe(5);
     expect(item('p').total).toBeGreaterThan(before);
+  });
+
+  it('het teken "volgt de post" (#165) staat precies bij de regels die meegaan', () => {
+    const follows = (id: string) => followsPostQuantity(item(id), item('p'));
+    // Zonder meetregels gaat er niets mee, dus ook geen teken.
+    expect(follows('r1')).toBe(false);
+    s().setMeasurementLines('p', [line(96)]);
+    expect(follows('r1')).toBe(true);
+    expect(follows('r2')).toBe(false);
+    const origin = getQuantityOrigin(item('r1'), { schedule: s().schedule, subSheets: [], items: s().items });
+    expect(origin.source).toBe('post');
+    expect(origin.label).toBe('01.01 Fábrica');
+    // Zonder items in de context blijft het handmatig (oude aanroepen).
+    expect(getQuantityOrigin(item('r1'), { schedule: s().schedule, subSheets: [] }).source).toBe('manual');
+    // Wat het teken toont, gaat ook echt mee.
+    s().setMeasurementLines('p', [line(100)]);
+    expect(item('r1').quantity).toBe(100);
+    expect(follows('r1')).toBe(true);
+    // Een ander getal typen: geen teken meer, en hij gaat niet meer mee.
+    s().updateItem('r1', 'quantity', 50);
+    expect(follows('r1')).toBe(false);
+    s().setMeasurementLines('p', [line(120)]);
+    expect(item('r1').quantity).toBe(50);
+    // Een gekoppelde hoeveelheid heeft zijn eigen bron.
+    s().updateItem('r2', 'quantity', 120);
+    expect(follows('r2')).toBe(true);
+    s().updateItem('r2', 'excelLink', { filePath: 'x.xlsx', sheet: 'Blad1', cell: 'A1' });
+    expect(follows('r2')).toBe(false);
   });
 
   it('een koppeling als bron van de hoeveelheid vervalt', () => {

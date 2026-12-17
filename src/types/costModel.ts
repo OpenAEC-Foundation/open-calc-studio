@@ -130,6 +130,13 @@ export interface CostItem {
 
   // Tariefgroep (A/B/C) voor loonberekening
   tariefGroep: 'A' | 'B' | 'C' | null;
+  /**
+   * Eigen uurloon van deze regel (#173). Gaat boven het tarief van de groep:
+   * loon = norm ÷ capaciteit × eigen uurloon. Leeg = het groepstarief geldt.
+   * Bijvoorbeeld een WP-Calc-regel met een eigen tarief, of een uurloon dat je
+   * zelf in de cel Tar. typt.
+   */
+  labourRate?: number | null;
 
   // RAW verrekenbaarheid
   verrekenbaar: Verrekenbaarheid;
@@ -448,7 +455,7 @@ export interface GridColumn {
   width: number;
   minWidth: number;
   editable: boolean;
-  type: 'text' | 'number' | 'currency' | 'computed' | 'unit-select' | 'vn-select' | 'tarief-select';
+  type: 'text' | 'number' | 'currency' | 'computed' | 'unit-select' | 'vn-select' | 'tarief-select' | 'resource-select';
   align: 'left' | 'right' | 'center';
   tooltip?: string;
 }

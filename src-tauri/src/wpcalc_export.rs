@@ -106,6 +106,9 @@ pub struct WpCalcCostItem {
     pub resource_type: Option<String>,
     #[serde(default)]
     pub tarief_groep: Option<String>,
+    /// Eigen uurloon van de regel (#173); gaat boven het tarief van de groep.
+    #[serde(default)]
+    pub labour_rate: Option<f64>,
     #[serde(default)]
     pub norm_quantity: Option<f64>,
     #[serde(default)]
@@ -511,12 +514,15 @@ fn emit_data_row(
 
     // Determine tarief from tariefgroep
     let tarief_groep = item.tarief_groep.as_deref().unwrap_or("A");
-    let tarief = schedule
-        .tarieven
-        .as_ref()
-        .and_then(|t| t.get(tarief_groep))
-        .copied()
-        .unwrap_or(0.0);
+    // Een eigen uurloon van de regel gaat boven het groepstarief (#173).
+    let tarief = item.labour_rate.unwrap_or_else(|| {
+        schedule
+            .tarieven
+            .as_ref()
+            .and_then(|t| t.get(tarief_groep))
+            .copied()
+            .unwrap_or(0.0)
+    });
 
     // kosteneh = prijs + (norm * tarief)
     let loon_per_eh = norm * tarief;

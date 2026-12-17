@@ -89,7 +89,9 @@
     "quantityTitle": "Onyesha au ficha safu wima ya Kiasi",
     "quantityUi2Title": "Haitumiki katika UI-2: safu wima ya Saa hubaki daima",
     "optionSetName": "Seti ya chaguo {{n}}",
-    "optionName": "Chaguo {{letter}}"
+    "optionName": "Chaguo {{letter}}",
+    "resourceType": "Aina ya gharama",
+    "resourceTypeTitle": "Onyesha au ficha safu ya Aina ya gharama"
   },
   "budget": {
     "rows": "Safu",
@@ -241,7 +243,7 @@
   },
   "offerte": {
     "type": "AINA",
-    "particulier": "Mteja binafsi",
+    "particulier": "Mteja binafsi{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "Rahisi",
     "sections": "SEHEMU",

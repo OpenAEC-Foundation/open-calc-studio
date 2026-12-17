@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} ש׳/{{unit}}",
+  "sumBar": {
+    "label": "חישוב",
+    "hours": "{{n}} ש׳",
+    "rateUnused": "השכר השעתי לא נספר: לשורה אין נורמה",
+    "empty": "בחר שורה כדי לראות את החישוב"
+  },
+  "tariefChoice": {
+    "title": "קבוצת תעריף {{group}}",
+    "now": "שורה זו מחשבת את התקן כצריכה: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "עם קבוצת תעריף, התקן הופך לשעות ל-{{unit}}. מה ברצונך לעשות?",
+    "separate": "הוספת שורת עבודה נפרדת",
+    "separateHint": "שורה זו נשארת {{before}}. מתחתיה נוספת שורת עבודה בשעות עם קבוצה {{group}} ({{rate}} לשעה). ב-{{count}} ממלאים את מספר השעות.",
+    "titleRate": "שכר שעתי משלך {{rate}}",
+    "questionRate": "עם שכר שעתי הנורמה הופכת לשעות לכל {{unit}}. מה תרצה?",
+    "separateHintRate": "שורה זו נשארת {{before}}. מתחתיה נוספת שורת עבודה בשעות עם שכר של {{rate}} לשעה. את מספר השעות ממלאים ב{{count}}.",
+    "hours": "התקן הופך לשעות בשורה זו",
+    "hoursHint": "{{type}} הופך ל-{{qty}} × {{price}} = {{priced}}, עבודה {{qty}} × {{norm}} ש׳ × {{rate}} = {{labour}}. יחד {{after}}.",
+    "labourLine": "{{name}} (עבודה)"
+  },
   "columns": {
     "id": "מזהה",
     "type": "סוג",
@@ -22,7 +42,7 @@
     "paragraph": "סעיף",
     "norm": "תקן",
     "hours": "שעות",
-    "tarief": "תעריף",
+    "tarief": "שכר שעתי",
     "labour": "עבודה",
     "material": "חומרים",
     "equipment": "ציוד",
@@ -30,7 +50,9 @@
     "subcontracting": "קבלן משנה",
     "costsPerUnit": "עלות ל/י",
     "subtotal": "סכום ביניים",
-    "branch": "ענף"
+    "branch": "ענף",
+    "resourceType": "סוג עלות",
+    "resourceTypeNone": "(ללא)"
   },
   "abbr": {
     "code": "קוד",
@@ -50,7 +72,7 @@
     "price": "מחיר",
     "norm": "תקן",
     "hours": "שע'",
-    "tarief": "תער'",
+    "tarief": "שכר",
     "labour": "עבו'",
     "material": "חומ'",
     "equipment": "ציוד",
@@ -58,7 +80,8 @@
     "subcontracting": "קב\"מ",
     "costsPerUnit": "על'/יח",
     "subtotal": "ס\"ב",
-    "branch": "ענף"
+    "branch": "ענף",
+    "resourceType": "סוג עלות"
   },
   "tooltips": {
     "quantity": "מספר (מס')\nבשורות חישוב ובסעיפי אומדן/מעקב\nמספר חסר ממדים",
@@ -75,7 +98,7 @@
     "wpPrice": "מחיר ליחידה / למשאב",
     "wpNorm": "תפוקה",
     "wpHours": "שעות (מחושב: מס' × תקן)",
-    "wpTarief": "קבוצת תעריף (A/B/C)",
+    "wpTarief": "שכר שעתי: קבוצה A, B או C (תעריף בשעות ותוספות), או הקלד סכום משלך לשעה",
     "wpLabour": "עלויות עבודה\nסכום השורות שסוג המשאב בהן = עבודה",
     "wpMaterial": "עלויות חומרים\nסכום השורות שסוג המשאב בהן = חומרים",
     "wpEquipment": "עלויות ציוד\nסכום השורות שסוג המשאב בהן = ציוד",
@@ -83,7 +106,8 @@
     "wpSubcontracting": "עלויות קבלני משנה\nסכום השורות שסוג המשאב בהן = קבלן משנה",
     "wpCostsPerUnit": "עלות ליחידה/ליום",
     "inschrijfVerrekenbaar": "סכום משוער\nV=בר-התחשבנות, A=הצעת מחיר\nN=לא בר-התחשבנות, F=פיקטיבי",
-    "branch": "חלופת אומדן (ענף) — ראשי / הרחבה / חלופה 1 וכו'"
+    "branch": "חלופת אומדן (ענף) — ראשי / הרחבה / חלופה 1 וכו'",
+    "resourceType": "סוג השורה: עבודה, חומר, ציוד, קבלנות משנה או סכום שמור. קובע באיזו עמודה העלות ואם לשורה יש שעות."
   },
   "rowTypeAbbr": {
     "chapter": "פרק ",
@@ -105,10 +129,10 @@
   "expand": "הרחבה",
   "collapse": "כיווץ",
   "vat": {
-    "lowBadge": "מע\"מ מופחת",
-    "highBadge": "מע\"מ רגיל",
-    "lowBadgeTitle": "שיעור מע\"מ מופחת — רכיב זה (כולל שורות המשנה) נכלל בבסיס המע\"מ המופחת",
-    "highBadgeTitle": "שיעור מע\"מ רגיל (מפורש) — חריגה בתוך רכיב בשיעור מופחת"
+    "lowBadge": "{{taxName, tax:מע\"מ}} מופחת",
+    "highBadge": "{{taxName, tax:מע\"מ}} רגיל",
+    "lowBadgeTitle": "שיעור {{taxName, tax:מע\"מ}} מופחת — רכיב זה (כולל שורות המשנה) נכלל בבסיס ה{{taxName, tax:מע\"מ}} המופחת",
+    "highBadgeTitle": "שיעור {{taxName, tax:מע\"מ}} רגיל (מפורש) — חריגה בתוך רכיב בשיעור מופחת"
   },
   "row": {
     "dragHandleTitle": "לחיצה לבחירת השורה; גרירה להזזתה (גם לפרק אחר)"
@@ -120,16 +144,17 @@
     "removeExcelLink": "הסרת קישור ה-Excel",
     "linkQuantity": "🔗 קישור כמות (גיליון/PDF/IFC)...",
     "removeQuantityLink": "הסרת קישור הכמות",
-    "vatInherit": "ירושת שיעור המע\"מ (ברירת מחדל: רגיל)",
-    "vatHigh": "שיעור מע\"מ רגיל",
-    "vatLow": "שיעור מע\"מ מופחת"
+    "vatInherit": "ירושת שיעור ה{{taxName, tax:מע\"מ}} (ברירת מחדל: רגיל)",
+    "vatHigh": "שיעור {{taxName, tax:מע\"מ}} רגיל",
+    "vatLow": "שיעור {{taxName, tax:מע\"מ}} מופחת"
   },
   "columnMenu": {
     "hideColumn": "הסתרת העמודה „{{name}}”",
     "hideColumns": "הסתרת {{count}} עמודות",
     "cannotHide": "עמודה זו נושאת מידע מבני ולא ניתן להסתירה",
     "showHide": "הצגה / הסתרה של עמודות",
-    "showAll": "הצגת כל העמודות"
+    "showAll": "הצגת כל העמודות",
+    "explain": "הסבר על העמודה {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "איתור…",
@@ -196,10 +221,10 @@
     "totalColumns": "סך העמודות:",
     "totalCostPrice": "סך מחיר העלות:",
     "rounding": "עיגול",
-    "totalExclVatInclMarkups": "סה\"כ ללא מע\"מ כולל תוספות:",
-    "totalInclVat": "מחיר כולל כולל מע\"מ:",
+    "totalExclVatInclMarkups": "סה\"כ ללא {{taxName, tax:מע\"מ}} כולל תוספות:",
+    "totalInclVat": "מחיר כולל כולל {{taxName, tax:מע\"מ}}:",
     "noTailCosts": "לא הוגדרו עלויות עקיפות",
-    "roundingStepTitle": "צעד העיגול האוטומטי של הסה\"כ ללא מע\"מ",
+    "roundingStepTitle": "צעד העיגול האוטומטי של הסה\"כ ללא {{taxName, tax:מע\"מ}}",
     "roundingNone": "ללא עיגול",
     "roundTo1": "ל-{{amount}}",
     "roundTo10": "ל-{{amount}}",
@@ -209,17 +234,20 @@
     "roundingAmountTitle": "יש להזין סכום עיגול (רישום סוגר קבוע); ניקוי מחזיר לעיגול אוטומטי",
     "over": "על",
     "basePlaceholder": "בסיס",
-    "vatBaseComputedTitle": "הבסיס מחושב מהרכיבים המסומנים כ\"מע\"מ מופחת\" (לחיצה ימנית על שורה בטבלה), באופן יחסי וכולל תוספות.",
-    "vatBaseManualTitle": "הבסיס (סכום ללא מע\"מ) שעליו חל השיעור המופחת; השיעור הרגיל חל על היתרה. ניקוי = אין חלק בשיעור מופחת. טיפ: ניתן לסמן רכיבים בלחיצה ימנית ← שיעור מע\"מ מופחת.",
-    "finalAmountTitle": "יש להזין את הסכום הסופי ללא מע\"מ (כולל תוספות): העיגול הופך אוטומטית להפרש; ניקוי מחזיר לעיגול אוטומטי",
+    "vatBaseComputedTitle": "הבסיס מחושב מהרכיבים המסומנים כ\"{{taxName, tax:מע\"מ}} מופחת\" (לחיצה ימנית על שורה בטבלה), באופן יחסי וכולל תוספות.",
+    "vatBaseManualTitle": "הבסיס (סכום ללא {{taxName, tax:מע\"מ}}) שעליו חל השיעור המופחת; השיעור הרגיל חל על היתרה. ניקוי = אין חלק בשיעור מופחת. טיפ: ניתן לסמן רכיבים בלחיצה ימנית ← שיעור {{taxName, tax:מע\"מ}} מופחת.",
+    "finalAmountTitle": "יש להזין את הסכום הסופי ללא {{taxName, tax:מע\"מ}} (כולל תוספות): העיגול הופך אוטומטית להפרש; ניקוי מחזיר לעיגול אוטומטי",
     "noReducedRate": "ב-{{country}} אין שיעור {{name}} מופחת לבנייה: על שורות שסומנו \"שיעור מע\"מ מופחת\" חל שיעור של {{rate}}%.",
     "roundingOff": "ללא",
-    "roundingCustom": "משלך"
+    "roundingCustom": "משלך",
+    "hoursAllFixed": "כל השעות בפרק זה ({{fixed}}) קבועות: אין להן נורמה, ולכן הן אינן משתנות יחסית. שנו את השעות בשורות עצמן.",
+    "hoursBelowFixed": "בפרק זה כבר יש {{fixed}} שעות ללא נורמה (למשל יחידת שעה עם שכר שעתי משלה). הן אינן משתנות יחסית, לכן הקלידו לפחות {{fixed}}."
   },
   "undo": {
+    "labourLine": "הוספת שורת עבודה",
     "moveRow": "הזזת שורה",
     "moveToChapter": "העברה לפרק",
-    "vatRate": "שיעור מע\"מ",
+    "vatRate": "שיעור {{taxName, tax:מע\"מ}}",
     "excelLink": "קישור Excel",
     "quantityLink": "קישור כמות",
     "pickCode": "בחירת קוד",
@@ -233,8 +261,8 @@
     "totalHoursProrate": "סך השעות באופן יחסי",
     "tailPercentage": "אחוז התוספת",
     "roundingAuto": "עיגול אוטומטי",
-    "vatBaseClear": "ניקוי בסיס המע\"מ",
-    "vatBaseSet": "קביעת בסיס המע\"מ",
+    "vatBaseClear": "ניקוי בסיס ה{{taxName, tax:מע\"מ}}",
+    "vatBaseSet": "קביעת בסיס ה{{taxName, tax:מע\"מ}}",
     "finalAmountSet": "קביעת הסכום הסופי",
     "roundingStep": "צעד העיגול",
     "measurementLines": "עריכת שורות מדידה"

@@ -89,7 +89,9 @@
     "quantityTitle": "Εμφάνιση ή απόκρυψη της στήλης Ποσότητα",
     "quantityUi2Title": "Δεν ισχύει στο UI-2: η στήλη Ώρες παραμένει πάντα",
     "optionSetName": "Σύνολο επιλογών {{n}}",
-    "optionName": "Επιλογή {{letter}}"
+    "optionName": "Επιλογή {{letter}}",
+    "resourceType": "Είδος",
+    "resourceTypeTitle": "Εμφάνιση ή απόκρυψη της στήλης Είδος"
   },
   "budget": {
     "rows": "Γραμμές",
@@ -241,7 +243,7 @@
   },
   "offerte": {
     "type": "ΤΥΠΟΣ",
-    "particulier": "Ιδιώτης",
+    "particulier": "Ιδιώτης{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "Απλή",
     "sections": "ΕΝΟΤΗΤΕΣ",

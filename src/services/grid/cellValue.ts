@@ -1,5 +1,7 @@
+import { regelParts } from '@/services/calculation/regelParts';
 import type { CostItem, GridColumn } from '@/types/costModel';
 import { isFooterRow } from './gridRows';
+import { regelHours } from '@/services/calculation/labourHours';
 
 /**
  * De numerieke waarde van één gridcel — de tegenhanger van wat GridCell
@@ -10,10 +12,21 @@ import { isFooterRow } from './gridRows';
  * exact optellen wat je in de kolom ziet staan, niet een onderliggend veld
  * dat toevallig gevuld is.
  */
+/**
+ * Kosten per eenheid van een rekenregel, met hetzelfde model als de calculator
+ * (calcRegel): met loon of zonder norm prijs + loon; met norm en zonder loon
+ * norm ÷ capaciteit × prijs. Aantal × Kosten e/d is dan altijd het bedrag (#165).
+ */
+export function regelKostenEd(item: CostItem): number {
+  return regelParts(item).costPerUnit;
+}
+
 export function getGridCellNumber(
   item: CostItem,
   colKey: string,
-  resourceTotals?: Record<string, number>
+  resourceTotals?: Record<string, number>,
+  /** Uren per post (getPostHours): de kolom Uren toont op een post die som. */
+  postHours?: Map<string, number>
 ): number | null {
   const rt = item.rowType;
   const isRegel = rt === 'regel';
@@ -34,6 +47,7 @@ export function getGridCellNumber(
 
     case 'hoeveelheid':
     case 'uren': {
+      if (isRegel && colKey === 'uren') return regelHours(item) || null;
       if (isRegel) {
         const qty = item.quantity ?? 0;
         const norm = item.normQuantity ?? 0;
@@ -41,6 +55,8 @@ export function getGridCellNumber(
         if (qty === 0 || norm === 0) return null;
         return qty * norm / (cap || 1);
       }
+      // UI-2 Uren op een post: de som van de uren eronder, niet het aantal.
+      if (colKey === 'uren' && (isBgr || isBwk)) return postHours?.get(item.id) || null;
       if (isBgr || isBwk || rt === 'tekstregel') return item.quantity ?? null;
       return null;
     }
@@ -65,7 +81,7 @@ export function getGridCellNumber(
 
     case 'kostenEd': {
       if (isRegel) {
-        const kostenEh = (item.normUnitPrice ?? 0) + (item.laborPrice ?? 0);
+        const kostenEh = regelKostenEd(item);
         return kostenEh ? kostenEh : null;
       }
       if (isBgr || isBwk) {
@@ -131,7 +147,8 @@ export function summarizeCellSelection(
   columns: GridColumn[],
   start: { row: number; col: number },
   end: { row: number; col: number },
-  resourceTotalsMap?: Map<string, Record<string, number>>
+  resourceTotalsMap?: Map<string, Record<string, number>>,
+  postHours?: Map<string, number>
 ): SelectionSummary {
   const minRow = Math.min(start.row, end.row);
   const maxRow = Math.max(start.row, end.row);
@@ -150,7 +167,7 @@ export function summarizeCellSelection(
     for (let c = minCol; c <= maxCol; c++) {
       const col = columns[c];
       if (!col) continue;
-      const val = getGridCellNumber(item, col.key, resourceTotalsMap?.get(item.id));
+      const val = getGridCellNumber(item, col.key, resourceTotalsMap?.get(item.id), postHours);
       if (val == null || !isFinite(val)) continue;
       count++;
       sum += val;

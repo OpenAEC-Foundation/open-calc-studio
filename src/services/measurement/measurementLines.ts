@@ -620,6 +620,23 @@ export function applyMeasurementDecimals(items: CostItem[], from: number, to: nu
   });
 }
 
+/**
+ * Of een rekenregel het aantal van zijn post volgt (#165). Er is geen
+ * opgeslagen verwijzing: een regel met precies het aantal van een post met
+ * meetregels gaat mee als die meetregels veranderen (setMeasurementLines,
+ * applyMeasurementDecimals, verwijzingen). Dit maakt die afspraak zichtbaar;
+ * het is dezelfde voorwaarde, dus wat het teken toont, gaat ook echt mee.
+ */
+export function followsPostQuantity(
+  item: Pick<CostItem, 'rowType' | 'quantity' | 'quantityLink' | 'excelLink'>,
+  parent: Pick<CostItem, 'rowType' | 'id' | 'quantity' | 'measurementLines'> | undefined,
+): boolean {
+  if (item.rowType !== 'regel' || !parent || !canHaveMeasurementLines(parent) || !parent.measurementLines?.length) return false;
+  if (item.quantityLink || item.excelLink) return false;
+  if (parent.quantity == null || parent.quantity === 0) return false;
+  return sameQuantity(item.quantity, parent.quantity);
+}
+
 /** Of twee hoeveelheden gelijk genoeg zijn om als dezelfde te gelden (float-ruis). */
 export function sameQuantity(a: number | null | undefined, b: number | null | undefined): boolean {
   const x = a ?? 0;

@@ -40,6 +40,8 @@
     "assistant": "Chatovací asistent",
     "chatBubble": "Zobrazit tlačítko chatu vpravo dole",
     "chatBubbleHelp": "Po vypnutí zůstává asistent dostupný v pracovním prostoru „Prompt & Estimate“.",
+    "estimate": "Rozpočet",
+    "sumBar": "Zobrazit výpočet vybraného řádku pod mřížkou",
     "blueprint": "Blueprint",
     "highContrastDark": "Vysoký kontrast tmavý",
     "highContrastLight": "Vysoký kontrast světlý"

@@ -9,13 +9,14 @@ Use the **Hours & markups** view to set the hourly rates, check the total hours 
 
 ## Hours overview
 
-The upper table lists the hours of all calculation lines, per rate group (A, B and C). You choose the rate group of a line in the **Rate** column of the grid (display **UI-2**).
+The upper table lists the hours of all calculation lines, per rate group (A, B and C). You choose the rate group of a line in the **Hourly wage** column of the grid (display **UI-2**).
 
-- **Hours** is the count times the norm of the lines in that group.
+- **Hours** are the labour hours of the lines in that group. Which lines have hours is explained in [Columns in UI-2 and hours](help:columns-ui2).
 - **Rate** is the hourly rate of the group. Type a new rate and the labour cost of every line with a norm in that group is recalculated.
-- **Total** is hours times rate.
+- **Total** is hours times rate; a line with its own hourly wage counts with that wage.
+- Lines with hours but no rate group are in the **no group** row.
 
-You can also type a new number of hours for a group, or for the total. The program then scales the norms of the lines in proportion. This is handy when you want to land on a known number of hours.
+You can also type a new number of hours for a group or for the total, or on a chapter's **+** row in UI-2. The program then scales the norms of the lines in proportion. This is handy when you want to land on a known number of hours. Hours without a norm (unit h, own hourly wage) are not scaled: they count as a fixed part, and a total lower than that fixed part is ignored. When a group has such hours, you cannot type the hours of that group or the total here; type them on the **+** row in UI-2.
 
 ## Markups
 
@@ -44,6 +45,6 @@ The amount at the top of the screen, **Estimate · excl. VAT**, is the total exc
 
 ## Expand the grid total
 
-Click the chevron on the total row below the estimate. It shows direct costs, markups (including legacy imported markups), rounding, total excluding VAT, total VAT and total including VAT. Without VAT it ends at the excluding-VAT total. Click **Markups** to open **Hours & markups**. The app remembers whether the breakdown is open; it works in all four grid views and follows the chosen variant.
+Click the chevron on the total row below the estimate. It shows direct costs, markups (including legacy imported markups), rounding, total excluding VAT, total VAT and total including VAT. Without VAT it ends at the excluding-VAT total. Click **Markups** to open **Hours & markups**. The app remembers whether the breakdown is open; it works in UI-1, UI-2 and Simple and follows the chosen variant.
 
 The breakdown reads the calculated amounts; it does not change VAT or prices. Independently rounded display amounts can differ by one smallest currency unit when added.

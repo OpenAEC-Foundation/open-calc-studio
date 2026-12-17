@@ -91,7 +91,9 @@
     "quantityTitle": "Zobrazit nebo skrýt sloupec Množství",
     "quantityUi2Title": "V UI-2 se nepoužije: sloupec Hodiny zůstává vždy zobrazen",
     "optionSetName": "Sada voleb {{n}}",
-    "optionName": "Volba {{letter}}"
+    "optionName": "Volba {{letter}}",
+    "resourceType": "Druh",
+    "resourceTypeTitle": "Zobrazit nebo skrýt sloupec Druh"
   },
   "budget": {
     "rows": "Řádky",
@@ -245,7 +247,7 @@
   },
   "offerte": {
     "type": "TYP",
-    "particulier": "Soukromý",
+    "particulier": "Soukromý{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "Jednoduchá",
     "sections": "ODDÍLY",

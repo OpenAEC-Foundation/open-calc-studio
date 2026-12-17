@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "Sum",
+    "hours": "{{n}} h",
+    "rateUnused": "hourly wage not used: this line has no norm",
+    "empty": "Select a line to see its sum"
+  },
+  "tariefChoice": {
+    "title": "Rate group {{group}}",
+    "now": "This line uses the norm as consumption: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "With a rate group, the norm becomes hours per {{unit}}. What do you want?",
+    "separate": "Add a separate labour line",
+    "separateHint": "This line stays {{before}}. A labour line in hours with group {{group}} ({{rate}} per hour) is added below it. Under {{count}} you fill in the number of hours.",
+    "titleRate": "Own hourly wage {{rate}}",
+    "questionRate": "With an hourly wage the norm becomes hours per {{unit}}. What do you want?",
+    "separateHintRate": "This line stays {{before}}. Below it comes a labour line in hours with an hourly wage of {{rate}}. Enter the number of hours under {{count}}.",
+    "hours": "The norm becomes hours on this line",
+    "hoursHint": "{{type}} becomes {{qty}} × {{price}} = {{priced}}, labour {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Together {{after}}.",
+    "labourLine": "{{name}} (labour)"
+  },
   "columns": {
     "id": "ID",
     "type": "Type",
@@ -22,7 +42,7 @@
     "paragraph": "Paragraph",
     "norm": "Norm",
     "hours": "Hours",
-    "tarief": "Rate",
+    "tarief": "Hourly wage",
     "labour": "Labour",
     "material": "Material",
     "equipment": "Equipment",
@@ -30,7 +50,9 @@
     "subcontracting": "Subcontr.",
     "costsPerUnit": "Costs u/d",
     "subtotal": "Subtotal",
-    "branch": "Branch"
+    "branch": "Branch",
+    "resourceType": "Cost type",
+    "resourceTypeNone": "(none)"
   },
   "abbr": {
     "code": "code",
@@ -50,7 +72,7 @@
     "price": "price",
     "norm": "norm",
     "hours": "hrs",
-    "tarief": "rate",
+    "tarief": "wage",
     "labour": "lab",
     "material": "mat",
     "equipment": "equip",
@@ -58,7 +80,8 @@
     "subcontracting": "sub",
     "costsPerUnit": "c u/d",
     "subtotal": "subtot",
-    "branch": "branch"
+    "branch": "branch",
+    "resourceType": "cost type"
   },
   "tooltips": {
     "quantity": "Count (cnt)\nOn calculation lines and (monitoring) items\nDimensionless number",
@@ -74,16 +97,17 @@
     "paragraph": "Paragraph number",
     "wpPrice": "Price per unit / resource",
     "wpNorm": "Production rate",
-    "wpHours": "Hours (calculated: cnt × norm)",
-    "wpTarief": "Rate group (A/B/C)",
-    "wpLabour": "Labour costs\nSum of lines with resourceType=arbeid",
-    "wpMaterial": "Material costs\nSum of lines with resourceType=materiaal",
-    "wpEquipment": "Equipment costs\nSum of lines with resourceType=materieel",
-    "wpProvisionalSum": "Provisional sum costs\nSum of lines with resourceType=overig",
-    "wpSubcontracting": "Subcontracting costs\nSum of lines with resourceType=onderaannemer",
-    "wpCostsPerUnit": "Costs per unit/day",
+    "wpHours": "Labour hours\nline: cnt × norm, or the count for labour in hours without a norm\nitem: sum of its lines",
+    "wpTarief": "Hourly wage: group A, B or C (rate in Hours and markups), or type your own amount per hour",
+    "wpLabour": "Labour costs\nline: count × labour per unit; for type labour the price too\nempty for a subcontractor\nitem and +: sum of the lines below",
+    "wpMaterial": "Material costs\nline of type material or without a type: the amount minus the labour\nitem and +: sum of the lines below",
+    "wpEquipment": "Equipment costs\nline of type equipment: the amount minus the labour\nitem and +: sum of the lines below",
+    "wpProvisionalSum": "Provisional sum costs\nline of type other: the amount minus the labour\nitem and +: sum of the lines below",
+    "wpSubcontracting": "Subcontracting costs\nline of type subcontractor: the whole amount\nitem and +: sum of the lines below",
+    "wpCostsPerUnit": "Costs per unit\nline: price + labour per unit\nitem: amount ÷ count",
     "inschrijfVerrekenbaar": "Provisional sum\nV=Adjustable, A=Offer\nN=Not adjustable, F=Fictitious",
-    "branch": "Budget variant (branch) — main / extension / variant 1 etc."
+    "branch": "Budget variant (branch) — main / extension / variant 1 etc.",
+    "resourceType": "Type of the line: labour, material, equipment, subcontracting or provisional sum. Decides which column its cost goes to and whether it has hours."
   },
   "rowTypeAbbr": {
     "chapter": "chapt",
@@ -105,10 +129,10 @@
   "expand": "Expand",
   "collapse": "Collapse",
   "vat": {
-    "lowBadge": "VAT low",
-    "highBadge": "VAT high",
-    "lowBadgeTitle": "Low VAT rate — this component (incl. nested lines) counts towards the low-VAT base",
-    "highBadgeTitle": "High VAT rate (explicit) — override within a low-rated component"
+    "lowBadge": "{{taxName, tax:VAT}} low",
+    "highBadge": "{{taxName, tax:VAT}} high",
+    "lowBadgeTitle": "Low {{taxName, tax:VAT}} rate — this component (incl. nested lines) counts towards the low-{{taxName, tax:VAT}} base",
+    "highBadgeTitle": "High {{taxName, tax:VAT}} rate (explicit) — override within a low-rated component"
   },
   "row": {
     "dragHandleTitle": "Click to select the row; drag to move it (also to another chapter)"
@@ -120,16 +144,17 @@
     "removeExcelLink": "Remove Excel link",
     "linkQuantity": "🔗 Link quantity (spreadsheet/PDF/IFC)...",
     "removeQuantityLink": "Remove quantity link",
-    "vatInherit": "Inherit VAT rate (default high)",
-    "vatHigh": "High VAT rate",
-    "vatLow": "Low VAT rate"
+    "vatInherit": "Inherit {{taxName, tax:VAT}} rate (default high)",
+    "vatHigh": "High {{taxName, tax:VAT}} rate",
+    "vatLow": "Low {{taxName, tax:VAT}} rate"
   },
   "columnMenu": {
     "hideColumn": "Hide column “{{name}}”",
     "hideColumns": "Hide {{count}} columns",
     "cannotHide": "This column carries structural information and cannot be hidden",
     "showHide": "Show / hide columns",
-    "showAll": "Show all columns"
+    "showAll": "Show all columns",
+    "explain": "About the {{name}} column"
   },
   "findReplace": {
     "searchPlaceholder": "Find…",
@@ -196,10 +221,10 @@
     "totalColumns": "Total columns:",
     "totalCostPrice": "Total cost price:",
     "rounding": "Rounding",
-    "totalExclVatInclMarkups": "Total excl. VAT incl. markups:",
-    "totalInclVat": "Total price incl. VAT:",
+    "totalExclVatInclMarkups": "Total excl. {{taxName, tax:VAT}} incl. markups:",
+    "totalInclVat": "Total price incl. {{taxName, tax:VAT}}:",
     "noTailCosts": "No indirect costs configured",
-    "roundingStepTitle": "Step for automatic rounding of the total excl. VAT",
+    "roundingStepTitle": "Step for automatic rounding of the total excl. {{taxName, tax:VAT}}",
     "roundingNone": "no rounding",
     "roundTo1": "to {{amount}}",
     "roundTo10": "to {{amount}}",
@@ -209,17 +234,20 @@
     "roundingAmountTitle": "Enter a rounding amount (fixed closing entry); clear to round automatically",
     "over": "on",
     "basePlaceholder": "base",
-    "vatBaseComputedTitle": "Base calculated from the components marked as \"VAT low\" (right-click a row in the grid), pro rata incl. markups.",
-    "vatBaseManualTitle": "Base (amount excl. VAT) the low rate is applied to; the high rate applies to the remainder. Clear = no low-rated part. Tip: mark components via right-click → Low VAT rate.",
-    "finalAmountTitle": "Enter the final amount excl. VAT (incl. markups): the rounding automatically becomes the difference; clear to round automatically",
+    "vatBaseComputedTitle": "Base calculated from the components marked as \"{{taxName, tax:VAT}} low\" (right-click a row in the grid), pro rata incl. markups.",
+    "vatBaseManualTitle": "Base (amount excl. {{taxName, tax:VAT}}) the low rate is applied to; the high rate applies to the remainder. Clear = no low-rated part. Tip: mark components via right-click → Low {{taxName, tax:VAT}} rate.",
+    "finalAmountTitle": "Enter the final amount excl. {{taxName, tax:VAT}} (incl. markups): the rounding automatically becomes the difference; clear to round automatically",
     "noReducedRate": "{{country}} has no reduced {{name}} rate for construction: rows marked low pay {{rate}}%.",
     "roundingOff": "none",
-    "roundingCustom": "custom"
+    "roundingCustom": "custom",
+    "hoursAllFixed": "All hours in this chapter ({{fixed}}) are fixed: they have no norm, so they don't scale. Change the hours on the lines themselves.",
+    "hoursBelowFixed": "This chapter already has {{fixed}} hours without a norm (for example unit h with its own hourly wage). Those are not scaled, so type at least {{fixed}}."
   },
   "undo": {
+    "labourLine": "Add labour line",
     "moveRow": "Move row",
     "moveToChapter": "Move to chapter",
-    "vatRate": "VAT rate",
+    "vatRate": "{{taxName, tax:VAT}} rate",
     "excelLink": "Excel link",
     "quantityLink": "Quantity link",
     "pickCode": "Choose code",
@@ -233,8 +261,8 @@
     "totalHoursProrate": "Total hours pro rata",
     "tailPercentage": "Markup percentage",
     "roundingAuto": "Automatic rounding",
-    "vatBaseClear": "Clear VAT base",
-    "vatBaseSet": "Set VAT base",
+    "vatBaseClear": "Clear {{taxName, tax:VAT}} base",
+    "vatBaseSet": "Set {{taxName, tax:VAT}} base",
     "finalAmountSet": "Set final amount",
     "roundingStep": "Rounding step",
     "measurementLines": "Edit measurement lines"

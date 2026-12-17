@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "Izračun",
+    "hours": "{{n}} h",
+    "rateUnused": "satnica se ne računa: redak nema normu",
+    "empty": "Odaberite redak za prikaz izračuna"
+  },
+  "tariefChoice": {
+    "title": "Tarifna skupina {{group}}",
+    "now": "Ovaj redak koristi normu kao potrošnju: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "S tarifnom skupinom norma postaje sati po {{unit}}. Što želite učiniti?",
+    "separate": "Dodaj zaseban redak rada",
+    "separateHint": "Ovaj redak ostaje {{before}}. Ispod se dodaje redak rada u satima sa skupinom {{group}} ({{rate}} po satu). U {{count}} upisujete broj sati.",
+    "titleRate": "Vlastita satnica {{rate}}",
+    "questionRate": "Sa satnicom norma postaje sati po {{unit}}. Što želite?",
+    "separateHintRate": "Ovaj redak ostaje {{before}}. Ispod dolazi redak rada u satima sa satnicom {{rate}}. U {{count}} upisujete broj sati.",
+    "hours": "Norma postaje sati na ovom retku",
+    "hoursHint": "{{type}} postaje {{qty}} × {{price}} = {{priced}}, rad {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Ukupno {{after}}.",
+    "labourLine": "{{name}} (rad)"
+  },
   "columns": {
     "id": "ID",
     "type": "Vrsta",
@@ -22,7 +42,7 @@
     "paragraph": "Odjeljak",
     "norm": "Norma",
     "hours": "Sati",
-    "tarief": "Tarifa",
+    "tarief": "Satnica",
     "labour": "Rad",
     "material": "Materijal",
     "equipment": "Oprema",
@@ -30,7 +50,9 @@
     "subcontracting": "Podizv.",
     "costsPerUnit": "Trošak j/d",
     "subtotal": "Međuzbroj",
-    "branch": "Grana"
+    "branch": "Grana",
+    "resourceType": "Vrsta troška",
+    "resourceTypeNone": "(nema)"
   },
   "abbr": {
     "code": "šifra",
@@ -50,7 +72,7 @@
     "price": "cijena",
     "norm": "norma",
     "hours": "sati",
-    "tarief": "tarifa",
+    "tarief": "satn",
     "labour": "rad",
     "material": "mat",
     "equipment": "oprem",
@@ -58,7 +80,8 @@
     "subcontracting": "podiz",
     "costsPerUnit": "t j/d",
     "subtotal": "međuz",
-    "branch": "grana"
+    "branch": "grana",
+    "resourceType": "vrsta troška"
   },
   "tooltips": {
     "quantity": "Broj (broj)\nNa kalkulacijskim redcima i (kontrolnim) stavkama\nBezdimenzijski broj",
@@ -75,7 +98,7 @@
     "wpPrice": "Cijena po jedinici / resursu",
     "wpNorm": "Norma učinka",
     "wpHours": "Sati (izračunato: broj × norma)",
-    "wpTarief": "Tarifna skupina (A/B/C)",
+    "wpTarief": "Satnica: skupina A, B ili C (tarifa u Sati i dodaci) ili upišite vlastiti iznos po satu",
     "wpLabour": "Troškovi rada\nZbroj redaka s resourceType=arbeid",
     "wpMaterial": "Troškovi materijala\nZbroj redaka s resourceType=materiaal",
     "wpEquipment": "Troškovi opreme\nZbroj redaka s resourceType=materieel",
@@ -83,7 +106,8 @@
     "wpSubcontracting": "Troškovi podizvođenja\nZbroj redaka s resourceType=onderaannemer",
     "wpCostsPerUnit": "Troškovi po jedinici/danu",
     "inschrijfVerrekenbaar": "Predviđena stavka\nV=obračunsko, A=ponuda\nN=neobračunsko, F=fiktivno",
-    "branch": "Varijanta troškovnika (grana) — glavna / proširenje / varijanta 1 itd."
+    "branch": "Varijanta troškovnika (grana) — glavna / proširenje / varijanta 1 itd.",
+    "resourceType": "Vrsta stavke: rad, materijal, strojevi, podizvođač ili rezervirani iznos. Određuje u kojem je stupcu trošak i ima li stavka sate."
   },
   "rowTypeAbbr": {
     "chapter": "pogl ",
@@ -105,10 +129,10 @@
   "expand": "Proširi",
   "collapse": "Sažmi",
   "vat": {
-    "lowBadge": "PDV snižen",
-    "highBadge": "PDV opći",
-    "lowBadgeTitle": "Snižena stopa PDV-a — ovaj dio (uključujući ugniježđene retke) ulazi u osnovicu po sniženoj stopi",
-    "highBadgeTitle": "Opća stopa PDV-a (izričito) — iznimka unutar dijela sa sniženom stopom"
+    "lowBadge": "{{taxName, tax:PDV}} snižen",
+    "highBadge": "{{taxName, tax:PDV}} opći",
+    "lowBadgeTitle": "Snižena stopa {{taxName, tax:PDV}}-a — ovaj dio (uključujući ugniježđene retke) ulazi u osnovicu po sniženoj stopi",
+    "highBadgeTitle": "Opća stopa {{taxName, tax:PDV}}-a (izričito) — iznimka unutar dijela sa sniženom stopom"
   },
   "row": {
     "dragHandleTitle": "Kliknite za odabir retka; povucite za premještanje (i u drugo poglavlje)"
@@ -120,16 +144,17 @@
     "removeExcelLink": "Ukloni Excel poveznicu",
     "linkQuantity": "🔗 Poveži količinu (tablica/PDF/IFC)...",
     "removeQuantityLink": "Ukloni poveznicu količine",
-    "vatInherit": "Naslijedi stopu PDV-a (zadano opća)",
-    "vatHigh": "Opća stopa PDV-a",
-    "vatLow": "Snižena stopa PDV-a"
+    "vatInherit": "Naslijedi stopu {{taxName, tax:PDV}}-a (zadano opća)",
+    "vatHigh": "Opća stopa {{taxName, tax:PDV}}-a",
+    "vatLow": "Snižena stopa {{taxName, tax:PDV}}-a"
   },
   "columnMenu": {
     "hideColumn": "Sakrij stupac „{{name}}”",
     "hideColumns": "Sakrij {{count}} stupaca",
     "cannotHide": "Ovaj stupac nosi strukturne informacije i ne može se sakriti",
     "showHide": "Prikaži / sakrij stupce",
-    "showAll": "Prikaži sve stupce"
+    "showAll": "Prikaži sve stupce",
+    "explain": "Objašnjenje stupca {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Pronađi…",
@@ -196,10 +221,10 @@
     "totalColumns": "Ukupno po stupcima:",
     "totalCostPrice": "Ukupna cijena koštanja:",
     "rounding": "Zaokruživanje",
-    "totalExclVatInclMarkups": "Ukupno bez PDV-a s dodacima:",
-    "totalInclVat": "Ukupna cijena s PDV-om:",
+    "totalExclVatInclMarkups": "Ukupno bez {{taxName, tax:PDV}}-a s dodacima:",
+    "totalInclVat": "Ukupna cijena s {{taxName, tax:PDV}}-om:",
     "noTailCosts": "Neizravni troškovi nisu postavljeni",
-    "roundingStepTitle": "Korak automatskog zaokruživanja ukupnog iznosa bez PDV-a",
+    "roundingStepTitle": "Korak automatskog zaokruživanja ukupnog iznosa bez {{taxName, tax:PDV}}-a",
     "roundingNone": "bez zaokruživanja",
     "roundTo1": "na {{amount}}",
     "roundTo10": "na {{amount}}",
@@ -209,17 +234,20 @@
     "roundingAmountTitle": "Unesite iznos zaokruživanja (fiksna završna stavka); ostavite prazno za automatsko zaokruživanje",
     "over": "na",
     "basePlaceholder": "osnovica",
-    "vatBaseComputedTitle": "Osnovica izračunata iz dijelova označenih kao \"PDV snižen\" (desni klik na redak u tablici), razmjerno i uključujući dodatke.",
-    "vatBaseManualTitle": "Osnovica (iznos bez PDV-a) na koju se primjenjuje snižena stopa; opća stopa vrijedi za ostatak. Prazno = nema dijela po sniženoj stopi. Savjet: dijelove označite desnim klikom → Snižena stopa PDV-a.",
-    "finalAmountTitle": "Unesite konačni iznos bez PDV-a (s dodacima): zaokruživanje automatski postaje razlika; ostavite prazno za automatsko zaokruživanje",
+    "vatBaseComputedTitle": "Osnovica izračunata iz dijelova označenih kao \"{{taxName, tax:PDV}} snižen\" (desni klik na redak u tablici), razmjerno i uključujući dodatke.",
+    "vatBaseManualTitle": "Osnovica (iznos bez {{taxName, tax:PDV}}-a) na koju se primjenjuje snižena stopa; opća stopa vrijedi za ostatak. Prazno = nema dijela po sniženoj stopi. Savjet: dijelove označite desnim klikom → Snižena stopa {{taxName, tax:PDV}}-a.",
+    "finalAmountTitle": "Unesite konačni iznos bez {{taxName, tax:PDV}}-a (s dodacima): zaokruživanje automatski postaje razlika; ostavite prazno za automatsko zaokruživanje",
     "noReducedRate": "{{country}} nema sniženu stopu {{name}} za graditeljstvo: na retke označene sa „Snižena stopa PDV-a” primjenjuje se {{rate}} %.",
     "roundingOff": "bez",
-    "roundingCustom": "vlastito"
+    "roundingCustom": "vlastito",
+    "hoursAllFixed": "Svi sati u ovom poglavlju ({{fixed}}) su fiksni: nemaju normu, pa se ne skaliraju. Promijenite sate na samim stavkama.",
+    "hoursBelowFixed": "Ovo poglavlje već ima {{fixed}} sati bez norme (npr. jedinica h s vlastitom satnicom). Oni se ne skaliraju, pa upišite najmanje {{fixed}}."
   },
   "undo": {
+    "labourLine": "Dodaj redak rada",
     "moveRow": "Premještanje retka",
     "moveToChapter": "Premještanje u poglavlje",
-    "vatRate": "Stopa PDV-a",
+    "vatRate": "Stopa {{taxName, tax:PDV}}-a",
     "excelLink": "Excel poveznica",
     "quantityLink": "Poveznica količine",
     "pickCode": "Odabir šifre",
@@ -233,8 +261,8 @@
     "totalHoursProrate": "Ukupni sati razmjerno",
     "tailPercentage": "Postotak dodatka",
     "roundingAuto": "Automatsko zaokruživanje",
-    "vatBaseClear": "Brisanje osnovice PDV-a",
-    "vatBaseSet": "Postavljanje osnovice PDV-a",
+    "vatBaseClear": "Brisanje osnovice {{taxName, tax:PDV}}-a",
+    "vatBaseSet": "Postavljanje osnovice {{taxName, tax:PDV}}-a",
     "finalAmountSet": "Postavljanje konačnog iznosa",
     "roundingStep": "Korak zaokruživanja",
     "measurementLines": "Uredi retke izmjere"

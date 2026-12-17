@@ -90,7 +90,9 @@
     "quantityTitle": "Prikaži ili sakrij stupac Količina",
     "quantityUi2Title": "Nije primjenjivo u UI-2: stupac Sati uvijek ostaje",
     "optionSetName": "Skup opcija {{n}}",
-    "optionName": "Opcija {{letter}}"
+    "optionName": "Opcija {{letter}}",
+    "resourceType": "Vrsta troška",
+    "resourceTypeTitle": "Prikaži ili sakrij stupac Vrsta troška"
   },
   "budget": {
     "rows": "Redci",
@@ -243,7 +245,7 @@
   },
   "offerte": {
     "type": "VRSTA",
-    "particulier": "Privatni",
+    "particulier": "Pri{{taxName, tax:vat}}ni",
     "raw": "RAW",
     "eenvoudig": "Jednostavno",
     "sections": "ODJELJCI",

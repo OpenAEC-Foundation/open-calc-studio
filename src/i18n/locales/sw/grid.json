@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} saa/{{unit}}",
+  "sumBar": {
+    "label": "Hesabu",
+    "hours": "{{n}} saa",
+    "rateUnused": "mshahara wa saa hauhesabiwi: mstari huu hauna kipimo",
+    "empty": "Chagua mstari kuona hesabu yake"
+  },
+  "tariefChoice": {
+    "title": "Kundi la viwango {{group}}",
+    "now": "Mstari huu unatumia kiwango kama matumizi: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Kwa kundi la viwango, kiwango kinakuwa saa kwa kila {{unit}}. Unataka kufanya nini?",
+    "separate": "Ongeza mstari tofauti wa wafanyakazi",
+    "separateHint": "Mstari huu unabaki {{before}}. Chini yake unaongezwa mstari wa kazi kwa saa wenye kundi {{group}} ({{rate}} kwa saa). Kwenye {{count}} unajaza idadi ya saa.",
+    "titleRate": "Mshahara wako wa saa {{rate}}",
+    "questionRate": "Ukiwa na mshahara wa saa, kipimo kinakuwa saa kwa kila {{unit}}. Unataka nini?",
+    "separateHintRate": "Mstari huu unabaki {{before}}. Chini yake unakuja mstari wa kazi kwa saa wenye mshahara wa {{rate}} kwa saa. Jaza idadi ya saa kwenye {{count}}.",
+    "hours": "Kiwango kinakuwa saa kwenye mstari huu",
+    "hoursHint": "{{type}} inakuwa {{qty}} × {{price}} = {{priced}}, wafanyakazi {{qty}} × {{norm}} saa × {{rate}} = {{labour}}. Jumla {{after}}.",
+    "labourLine": "{{name}} (wafanyakazi)"
+  },
   "columns": {
     "id": "ID",
     "type": "Aina",
@@ -22,7 +42,7 @@
     "paragraph": "Fungu",
     "norm": "Kiwango",
     "hours": "Saa",
-    "tarief": "Kiwango cha malipo",
+    "tarief": "Mshahara/saa",
     "labour": "Wafanyakazi",
     "material": "Vifaa",
     "equipment": "Mitambo",
@@ -30,7 +50,9 @@
     "subcontracting": "Mkand. mdogo",
     "costsPerUnit": "Ghar./kipimo",
     "subtotal": "Jumla ndogo",
-    "branch": "Tawi"
+    "branch": "Tawi",
+    "resourceType": "Aina ya gharama",
+    "resourceTypeNone": "(hakuna)"
   },
   "abbr": {
     "code": "msimbo",
@@ -50,7 +72,7 @@
     "price": "bei",
     "norm": "kiwango",
     "hours": "saa",
-    "tarief": "kiwg",
+    "tarief": "mshahara",
     "labour": "kazi",
     "material": "vifaa",
     "equipment": "mitambo",
@@ -58,7 +80,8 @@
     "subcontracting": "mdogo",
     "costsPerUnit": "ghr/kp",
     "subtotal": "jml.ndg",
-    "branch": "tawi"
+    "branch": "tawi",
+    "resourceType": "aina ya gharama"
   },
   "tooltips": {
     "quantity": "Idadi (cnt)\nKwenye mistari ya kukokotoa na vipengele vya makadirio/ufuatiliaji\nNamba isiyo na kipimo",
@@ -75,7 +98,7 @@
     "wpPrice": "Bei kwa kipimo / kwa rasilimali",
     "wpNorm": "Kiwango cha uzalishaji",
     "wpHours": "Saa (hukokotolewa: cnt × kiwango)",
-    "wpTarief": "Kundi la viwango (A/B/C)",
+    "wpTarief": "Mshahara wa saa: kundi A, B au C (kiwango katika Saa na nyongeza), au andika kiasi chako kwa saa",
     "wpLabour": "Gharama za wafanyakazi\nJumla ya mistari yenye resourceType=arbeid",
     "wpMaterial": "Gharama za vifaa\nJumla ya mistari yenye resourceType=materiaal",
     "wpEquipment": "Gharama za mitambo\nJumla ya mistari yenye resourceType=materieel",
@@ -83,7 +106,8 @@
     "wpSubcontracting": "Gharama za mkandarasi mdogo\nJumla ya mistari yenye resourceType=onderaannemer",
     "wpCostsPerUnit": "Gharama kwa kipimo/siku",
     "inschrijfVerrekenbaar": "Kiasi cha akiba\nV=Inaweza kurekebishwa, A=Nukuu\nN=Haiwezi kurekebishwa, F=Ya kudhania",
-    "branch": "Toleo la makadirio (tawi) — main / upanuzi / toleo 1 n.k."
+    "branch": "Toleo la makadirio (tawi) — main / upanuzi / toleo 1 n.k.",
+    "resourceType": "Aina ya mstari: kazi, vifaa, mitambo, mkandarasi mdogo au kiasi cha akiba. Huamua gharama iko safu gani na kama mstari una saa."
   },
   "rowTypeAbbr": {
     "chapter": "sura ",
@@ -105,10 +129,10 @@
   "expand": "Panua",
   "collapse": "Kunja",
   "vat": {
-    "lowBadge": "VAT ndogo",
-    "highBadge": "VAT ya kawaida",
-    "lowBadgeTitle": "Kiwango cha chini cha VAT — kipengele hiki (pamoja na mistari yake) huhesabiwa katika msingi wa VAT ndogo",
-    "highBadgeTitle": "Kiwango cha kawaida cha VAT (kilichowekwa wazi) — hubatilisha ndani ya kipengele chenye kiwango cha chini"
+    "lowBadge": "{{taxName, tax:VAT}} ndogo",
+    "highBadge": "{{taxName, tax:VAT}} ya kawaida",
+    "lowBadgeTitle": "Kiwango cha chini cha {{taxName, tax:VAT}} — kipengele hiki (pamoja na mistari yake) huhesabiwa katika msingi wa {{taxName, tax:VAT}} ndogo",
+    "highBadgeTitle": "Kiwango cha kawaida cha {{taxName, tax:VAT}} (kilichowekwa wazi) — hubatilisha ndani ya kipengele chenye kiwango cha chini"
   },
   "row": {
     "dragHandleTitle": "Bofya kuchagua safu; buruta kuisogeza (pia hadi sura nyingine)"
@@ -120,16 +144,17 @@
     "removeExcelLink": "Ondoa kiungo cha Excel",
     "linkQuantity": "🔗 Unganisha kiasi (lahajedwali/PDF/IFC)...",
     "removeQuantityLink": "Ondoa kiungo cha kiasi",
-    "vatInherit": "Rithi kiwango cha VAT (chaguo-msingi: cha kawaida)",
-    "vatHigh": "Kiwango cha kawaida cha VAT",
-    "vatLow": "Kiwango cha chini cha VAT"
+    "vatInherit": "Rithi kiwango cha {{taxName, tax:VAT}} (chaguo-msingi: cha kawaida)",
+    "vatHigh": "Kiwango cha kawaida cha {{taxName, tax:VAT}}",
+    "vatLow": "Kiwango cha chini cha {{taxName, tax:VAT}}"
   },
   "columnMenu": {
     "hideColumn": "Ficha safu wima “{{name}}”",
     "hideColumns": "Ficha safu wima {{count}}",
     "cannotHide": "Safu wima hii ina taarifa za kimuundo na haiwezi kufichwa",
     "showHide": "Onyesha / ficha safu wima",
-    "showAll": "Onyesha safu wima zote"
+    "showAll": "Onyesha safu wima zote",
+    "explain": "Maelezo ya safu {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Tafuta…",
@@ -196,10 +221,10 @@
     "totalColumns": "Jumla za safu wima:",
     "totalCostPrice": "Jumla ya bei ya gharama:",
     "rounding": "Kuzungusha",
-    "totalExclVatInclMarkups": "Jumla bila VAT ikijumuisha nyongeza:",
-    "totalInclVat": "Bei ya jumla ikijumuisha VAT:",
+    "totalExclVatInclMarkups": "Jumla bila {{taxName, tax:VAT}} ikijumuisha nyongeza:",
+    "totalInclVat": "Bei ya jumla ikijumuisha {{taxName, tax:VAT}}:",
     "noTailCosts": "Hakuna gharama zisizo za moja kwa moja zilizosanidiwa",
-    "roundingStepTitle": "Hatua ya kuzungusha kiotomatiki jumla bila VAT",
+    "roundingStepTitle": "Hatua ya kuzungusha kiotomatiki jumla bila {{taxName, tax:VAT}}",
     "roundingNone": "bila kuzungusha",
     "roundTo1": "hadi {{amount}}",
     "roundTo10": "hadi {{amount}}",
@@ -209,17 +234,20 @@
     "roundingAmountTitle": "Weka kiasi cha kuzungusha (kiingizo maalum cha kufunga); futa ili kuzungusha kiotomatiki",
     "over": "juu ya",
     "basePlaceholder": "msingi",
-    "vatBaseComputedTitle": "Msingi umekokotolewa kutoka vipengele vilivyowekewa alama ya \"VAT ndogo\" (bofya kulia safu kwenye gridi), kwa uwiano na ikijumuisha nyongeza.",
-    "vatBaseManualTitle": "Msingi (kiasi bila VAT) ambacho kiwango cha chini hutumika juu yake; kiwango cha kawaida hutumika kwa kilichobaki. Futa = hakuna sehemu ya kiwango cha chini. Kidokezo: weka alama kwenye vipengele kwa kubofya kulia → Kiwango cha chini cha VAT.",
-    "finalAmountTitle": "Weka kiasi cha mwisho bila VAT (ikijumuisha nyongeza): kuzungusha kutakuwa tofauti kiotomatiki; futa ili kuzungusha kiotomatiki",
+    "vatBaseComputedTitle": "Msingi umekokotolewa kutoka vipengele vilivyowekewa alama ya \"{{taxName, tax:VAT}} ndogo\" (bofya kulia safu kwenye gridi), kwa uwiano na ikijumuisha nyongeza.",
+    "vatBaseManualTitle": "Msingi (kiasi bila {{taxName, tax:VAT}}) ambacho kiwango cha chini hutumika juu yake; kiwango cha kawaida hutumika kwa kilichobaki. Futa = hakuna sehemu ya kiwango cha chini. Kidokezo: weka alama kwenye vipengele kwa kubofya kulia → Kiwango cha chini cha {{taxName, tax:VAT}}.",
+    "finalAmountTitle": "Weka kiasi cha mwisho bila {{taxName, tax:VAT}} (ikijumuisha nyongeza): kuzungusha kutakuwa tofauti kiotomatiki; futa ili kuzungusha kiotomatiki",
     "noReducedRate": "{{country}} haina kiwango cha chini cha {{name}} kwa ujenzi: safu zilizowekwa alama \"Kiwango cha chini cha VAT\" hulipa {{rate}}%.",
     "roundingOff": "hakuna",
-    "roundingCustom": "chako"
+    "roundingCustom": "chako",
+    "hoursAllFixed": "Saa zote katika sura hii ({{fixed}}) ni za kudumu: hazina kawaida, kwa hivyo hazibadilishwi kwa uwiano. Badilisha saa kwenye mistari yenyewe.",
+    "hoursBelowFixed": "Sura hii tayari ina saa {{fixed}} bila kawaida (kwa mfano kipimo saa chenye ujira wake wa saa). Hizo hazibadilishwi kwa uwiano, kwa hivyo andika angalau {{fixed}}."
   },
   "undo": {
+    "labourLine": "Ongeza mstari wa wafanyakazi",
     "moveRow": "Sogeza safu",
     "moveToChapter": "Sogeza hadi sura",
-    "vatRate": "Kiwango cha VAT",
+    "vatRate": "Kiwango cha {{taxName, tax:VAT}}",
     "excelLink": "Kiungo cha Excel",
     "quantityLink": "Kiungo cha kiasi",
     "pickCode": "Chagua msimbo",
@@ -233,8 +261,8 @@
     "totalHoursProrate": "Jumla ya saa kwa uwiano",
     "tailPercentage": "Asilimia ya nyongeza",
     "roundingAuto": "Kuzungusha kiotomatiki",
-    "vatBaseClear": "Futa msingi wa VAT",
-    "vatBaseSet": "Weka msingi wa VAT",
+    "vatBaseClear": "Futa msingi wa {{taxName, tax:VAT}}",
+    "vatBaseSet": "Weka msingi wa {{taxName, tax:VAT}}",
     "finalAmountSet": "Weka kiasi cha mwisho",
     "roundingStep": "Hatua ya kuzungusha",
     "measurementLines": "Hariri mistari ya vipimo"

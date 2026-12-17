@@ -9,6 +9,7 @@ import { useVariantItems } from '@/hooks/useVariantItems';
 import { reducedRateUnavailable } from '@/services/project/projectCountry';
 import { countryName } from '@/utils/countries';
 import type { CostItem } from '@/types/costModel';
+import { isDirectHourLine, isNormHourLine, normHours } from '@/services/calculation/labourHours';
 
 /**
  * Full-content view for the "Hours & markups" tab, built from the app's own
@@ -96,22 +97,8 @@ function Name({ text }: { text: string }) {
   return <span className="hm-name" title={text}>{text}</span>;
 }
 
-/** Unit codes that mean hours ('uur' is the stored code; the rest come from imports). */
-const HOUR_UNITS = new Set(['uur', 'uren', 'u', 'h', 'hr', 'hrs', 'hour', 'hours', 'std', 'manuur', 'mu']);
-
 /** The rate groups the app calculates with; always listed, also when no line uses them yet. */
 const RATE_GROUPS = ['A', 'B', 'C'];
-
-/**
- * Labour entered directly in hours: a line without a production norm whose
- * unit is hours and that is labour (resource type or a rate group), such as
- * "Groundworker 14 h". Machine hours (equipment) do not count.
- */
-function isDirectHourLine(item: CostItem): boolean {
-  if (item.normQuantity) return false;
-  if (!HOUR_UNITS.has((item.unit ?? '').trim().toLowerCase().replace(/\.$/, ''))) return false;
-  return item.resourceType === 'arbeid' || (!!item.tariefGroep && item.resourceType !== 'materieel');
-}
 
 interface HoursGroup {
   /** Hours from production norms: these follow the group rate and can be rescaled. */
@@ -142,7 +129,7 @@ function useHoursByGroup() {
       const groep = item.tariefGroep || '-';
       const direct = isDirectHourLine(item);
       // Lines without hours (materials, equipment) stay out of the overview.
-      if (!direct && !item.normQuantity && groep === '-') continue;
+      if (!direct && !isNormHourLine(item) && groep === '-') continue;
       const g = group(groep);
       const qty = item.quantity ?? 0;
       if (direct) {
@@ -150,11 +137,9 @@ function useHoursByGroup() {
         // Own hourly wage; a labour resource priced in the price column counts with its line total.
         g.directBedrag += item.laborPrice ? qty * item.laborPrice : item.resourceType === 'arbeid' ? item.total : 0;
       } else {
-        const norm = item.normQuantity ?? 0;
-        const cap = item.normFactor ?? 1;
-        const uren = qty * norm / (cap || 1);
+        const uren = normHours(item);
         g.normUren += uren;
-        g.normBedrag += uren * g.tarief;
+        g.normBedrag += uren * (item.labourRate ?? g.tarief);
       }
     }
     // Lines without a rate group last: they are informative, not editable.
@@ -279,7 +264,9 @@ function UrenFullScreen() {
         {entries.map(([groep, val]) => {
           const uren = val.normUren + val.directUren;
           const bedrag = val.normBedrag + val.directBedrag;
-          // Only lines with their own hourly price: show the rate they actually use, so the row multiplies out.
+          // Alleen regels met een eigen prijs per uur: het groepstarief blijft
+          // aan te passen (#173), en grijs erachter staat wat die regels echt
+          // rekenen, zodat de rij toch klopt.
           const ownPriceOnly = val.directUren !== 0 && val.normUren === 0;
           return (
             <tr
@@ -311,9 +298,9 @@ function UrenFullScreen() {
                 ) : (formatNumber(uren) || dash)}
               </td>
               <td className="hm-num">
-                {ownPriceOnly ? (
-                  formatCurrency(val.directBedrag / val.directUren) || dash
-                ) : groep !== '-' ? (
+                {/* Het groepstarief is altijd aan te passen (#173); regels met een
+                    eigen prijs per uur rekenen met die prijs (zie de titel). */}
+                {groep !== '-' ? (
                   <input
                     type="text"
                     key={`tarief-${groep}-${val.tarief}-${getNumberLocale()}`}
@@ -329,6 +316,9 @@ function UrenFullScreen() {
                     }}
                   />
                 ) : dash}
+                {ownPriceOnly && groep !== '-' && (
+                  <span className="hm-own-rate" title={t('wpcalc.hoursDirectTitle')}>({formatCurrency(val.directBedrag / val.directUren)})</span>
+                )}
               </td>
               <td className="hm-num">{formatCurrency(bedrag) || dash}</td>
             </tr>

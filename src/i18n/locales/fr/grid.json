@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "Calcul",
+    "hours": "{{n}} h",
+    "rateUnused": "taux horaire non utilisé : cette ligne n'a pas de norme",
+    "empty": "Choisissez une ligne pour voir son calcul"
+  },
+  "tariefChoice": {
+    "title": "Groupe tarifaire {{group}}",
+    "now": "Cette ligne utilise la norme comme consommation : {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Avec un groupe tarifaire, la norme devient des heures par {{unit}}. Que voulez-vous faire ?",
+    "separate": "Ajouter une ligne de main-d'œuvre distincte",
+    "separateHint": "Cette ligne reste à {{before}}. Une ligne de main-d'œuvre en heures avec le groupe {{group}} ({{rate}} par heure) est ajoutée en dessous. Sous {{count}}, saisissez le nombre d'heures.",
+    "titleRate": "Taux horaire propre {{rate}}",
+    "questionRate": "Avec un taux horaire, la norme devient des heures par {{unit}}. Que voulez-vous ?",
+    "separateHintRate": "Cette ligne reste {{before}}. En dessous vient une ligne de main-d'œuvre en heures avec un taux horaire de {{rate}}. Saisissez le nombre d'heures dans {{count}}.",
+    "hours": "La norme devient des heures sur cette ligne",
+    "hoursHint": "{{type}} devient {{qty}} × {{price}} = {{priced}}, main-d'œuvre {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Total {{after}}.",
+    "labourLine": "{{name}} (main-d'œuvre)"
+  },
   "columns": {
     "id": "ID",
     "type": "Type",
@@ -22,7 +42,7 @@
     "paragraph": "Paragraphe",
     "norm": "Norme",
     "hours": "Heures",
-    "tarief": "Taux",
+    "tarief": "Taux horaire",
     "labour": "Main-d'œuvre",
     "material": "Matériaux",
     "equipment": "Matériel",
@@ -30,7 +50,9 @@
     "subcontracting": "Sous-trait.",
     "costsPerUnit": "Coût u/j",
     "subtotal": "Sous-total",
-    "branch": "Variante"
+    "branch": "Variante",
+    "resourceType": "Nature",
+    "resourceTypeNone": "(aucune)"
   },
   "abbr": {
     "code": "code",
@@ -58,7 +80,8 @@
     "subcontracting": "st",
     "costsPerUnit": "c u/j",
     "subtotal": "s-tot",
-    "branch": "var"
+    "branch": "var",
+    "resourceType": "nat."
   },
   "tooltips": {
     "quantity": "Nombre (nb)\nSur les lignes de calcul et les ouvrages (ou postes de suivi)\nNombre sans dimension",
@@ -75,7 +98,7 @@
     "wpPrice": "Prix par unité / ressource",
     "wpNorm": "Rendement",
     "wpHours": "Heures (calculées : nb × norme)",
-    "wpTarief": "Groupe tarifaire (A/B/C)",
+    "wpTarief": "Taux horaire : groupe A, B ou C (taux dans Heures et majorations), ou saisissez votre propre montant par heure",
     "wpLabour": "Coûts de main-d'œuvre\nSomme des lignes avec resourceType=arbeid",
     "wpMaterial": "Coûts de matériaux\nSomme des lignes avec resourceType=materiaal",
     "wpEquipment": "Coûts de matériel\nSomme des lignes avec resourceType=materieel",
@@ -83,7 +106,8 @@
     "wpSubcontracting": "Coûts de sous-traitance\nSomme des lignes avec resourceType=onderaannemer",
     "wpCostsPerUnit": "Coût par unité/jour",
     "inschrijfVerrekenbaar": "Provision\nV=Révisable, A=Offre\nN=Non révisable, F=Fictif",
-    "branch": "Variante de devis (branche) — principale / extension / variante 1, etc."
+    "branch": "Variante de devis (branche) — principale / extension / variante 1, etc.",
+    "resourceType": "Nature de la ligne : main-d’œuvre, matériau, matériel, sous-traitance ou somme provisionnelle. Détermine la colonne du coût et si la ligne a des heures."
   },
   "rowTypeAbbr": {
     "chapter": "lot  ",
@@ -105,10 +129,10 @@
   "expand": "Développer",
   "collapse": "Réduire",
   "vat": {
-    "lowBadge": "TVA réduite",
-    "highBadge": "TVA normale",
-    "lowBadgeTitle": "Taux de TVA réduit — cet ouvrage (lignes imbriquées incluses) entre dans la base au taux réduit",
-    "highBadgeTitle": "Taux de TVA normal (explicite) — dérogation au sein d'un ouvrage au taux réduit"
+    "lowBadge": "{{taxName, tax:TVA}} réduite",
+    "highBadge": "{{taxName, tax:TVA}} normale",
+    "lowBadgeTitle": "Taux de {{taxName, tax:TVA}} réduit — cet ouvrage (lignes imbriquées incluses) entre dans la base au taux réduit",
+    "highBadgeTitle": "Taux de {{taxName, tax:TVA}} normal (explicite) — dérogation au sein d'un ouvrage au taux réduit"
   },
   "row": {
     "dragHandleTitle": "Cliquez pour sélectionner la ligne ; glissez pour la déplacer (également vers un autre lot)"
@@ -120,16 +144,17 @@
     "removeExcelLink": "Supprimer le lien Excel",
     "linkQuantity": "🔗 Lier la quantité (feuille de calcul/PDF/IFC)…",
     "removeQuantityLink": "Supprimer le lien de quantité",
-    "vatInherit": "Hériter du taux de TVA (normal par défaut)",
-    "vatHigh": "Taux de TVA normal",
-    "vatLow": "Taux de TVA réduit"
+    "vatInherit": "Hériter du taux de {{taxName, tax:TVA}} (normal par défaut)",
+    "vatHigh": "Taux de {{taxName, tax:TVA}} normal",
+    "vatLow": "Taux de {{taxName, tax:TVA}} réduit"
   },
   "columnMenu": {
     "hideColumn": "Masquer la colonne « {{name}} »",
     "hideColumns": "Masquer {{count}} colonnes",
     "cannotHide": "Cette colonne porte des informations de structure et ne peut pas être masquée",
     "showHide": "Afficher / masquer des colonnes",
-    "showAll": "Afficher toutes les colonnes"
+    "showAll": "Afficher toutes les colonnes",
+    "explain": "Explication de la colonne {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Rechercher…",
@@ -196,10 +221,10 @@
     "totalColumns": "Total des colonnes :",
     "totalCostPrice": "Prix de revient total :",
     "rounding": "Arrondi",
-    "totalExclVatInclMarkups": "Total HT majorations incluses :",
-    "totalInclVat": "Prix total TTC :",
+    "totalExclVatInclMarkups": "Total HT majorations incluses :{{taxName, tax:__optional__}}",
+    "totalInclVat": "Prix total TTC :{{taxName, tax:__optional__}}",
     "noTailCosts": "Aucun frais indirect configuré",
-    "roundingStepTitle": "Incrément d'arrondi automatique du total HT",
+    "roundingStepTitle": "Incrément d'arrondi automatique du total HT{{taxName, tax:__optional__}}",
     "roundingNone": "pas d'arrondi",
     "roundTo1": "à {{amount}}",
     "roundTo10": "à {{amount}}",
@@ -209,17 +234,20 @@
     "roundingAmountTitle": "Saisissez un montant d'arrondi (écriture de clôture fixe) ; laissez vide pour arrondir automatiquement",
     "over": "sur",
     "basePlaceholder": "base",
-    "vatBaseComputedTitle": "Base calculée à partir des éléments marqués « TVA réduite » (clic droit sur une ligne de la grille), au prorata et majorations incluses.",
-    "vatBaseManualTitle": "Base (montant HT) à laquelle le taux réduit s'applique ; le taux normal s'applique au reste. Vide = aucune part au taux réduit. Astuce : marquez les éléments par clic droit → Taux de TVA réduit.",
-    "finalAmountTitle": "Saisissez le montant final HT (majorations incluses) : l'arrondi devient automatiquement la différence ; laissez vide pour arrondir automatiquement",
+    "vatBaseComputedTitle": "Base calculée à partir des éléments marqués « {{taxName, tax:TVA}} réduite » (clic droit sur une ligne de la grille), au prorata et majorations incluses.",
+    "vatBaseManualTitle": "Base (montant HT) à laquelle le taux réduit s'applique ; le taux normal s'applique au reste. Vide = aucune part au taux réduit. Astuce : marquez les éléments par clic droit → Taux de {{taxName, tax:TVA}} réduit.",
+    "finalAmountTitle": "Saisissez le montant final HT (majorations incluses) : l'arrondi devient automatiquement la différence ; laissez vide pour arrondir automatiquement{{taxName, tax:__optional__}}",
     "noReducedRate": "{{country}} n'a pas de taux réduit de {{name}} pour la construction : les lignes marquées « Taux de TVA réduit » sont soumises à {{rate}} %.",
     "roundingOff": "aucun",
-    "roundingCustom": "saisi"
+    "roundingCustom": "saisi",
+    "hoursAllFixed": "Toutes les heures de ce chapitre ({{fixed}}) sont fixes : elles n’ont pas de norme, donc elles ne sont pas mises à l’échelle. Modifiez les heures sur les lignes elles-mêmes.",
+    "hoursBelowFixed": "Ce chapitre a déjà {{fixed}} heures sans norme (par exemple unité h avec son propre taux horaire). Elles ne sont pas mises à l’échelle : saisissez au moins {{fixed}}."
   },
   "undo": {
+    "labourLine": "Ajouter une ligne de main-d'œuvre",
     "moveRow": "Déplacer la ligne",
     "moveToChapter": "Déplacer vers le lot",
-    "vatRate": "Taux de TVA",
+    "vatRate": "Taux de {{taxName, tax:TVA}}",
     "excelLink": "Lien Excel",
     "quantityLink": "Lien de quantité",
     "pickCode": "Choisir un code",
@@ -233,8 +261,8 @@
     "totalHoursProrate": "Total des heures au prorata",
     "tailPercentage": "Pourcentage de majoration",
     "roundingAuto": "Arrondi automatique",
-    "vatBaseClear": "Effacer la base de TVA",
-    "vatBaseSet": "Définir la base de TVA",
+    "vatBaseClear": "Effacer la base de {{taxName, tax:TVA}}",
+    "vatBaseSet": "Définir la base de {{taxName, tax:TVA}}",
     "finalAmountSet": "Définir le montant final",
     "roundingStep": "Incrément d'arrondi",
     "measurementLines": "Modifier les lignes de métré"

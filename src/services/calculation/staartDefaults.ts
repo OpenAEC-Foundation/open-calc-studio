@@ -84,8 +84,8 @@ export function synthesizeStaartItems(schedule: any): CostItem[] {
     makeStaartItem('staart_risico',      uiText("defaults.risk", "Risk:"), risicoPct, n++),
     makeStaartItem('staart_winst',       uiText("defaults.profit", "Profit:"), winstPct, n++),
     makeStaartItem('staart_verzekering', uiText("defaults.insurance", "Insurance:"), verzekeringPct, n++),
-    makeStaartItem('staart_btw_laag',    uiText("defaults.vatLow", "Low VAT:"), btwLaagPct, n++),
-    makeStaartItem('staart_btw',         uiText("defaults.vatHigh", "High VAT:"), btwPct, n++),
+    makeStaartItem('staart_btw_laag',    uiText("defaults.vatLow", "Low VAT:", { taxName: "__none__" }), btwLaagPct, n++),
+    makeStaartItem('staart_btw',         uiText("defaults.vatHigh", "High VAT:", { taxName: "__none__" }), btwPct, n++),
     makeStaartItem('staart_afronding',   uiText("defaults.rounding", "Rounding"), null, n++),
   ];
 }
@@ -103,7 +103,7 @@ export function ensureBtwLaagItem(items: CostItem[]): CostItem[] {
   const btwIdx = items.findIndex((i) => i.rowType === 'staart_btw');
   if (btwIdx < 0) return items;
   const btw = items[btwIdx];
-  const laag = makeStaartItem('staart_btw_laag', uiText("defaults.vatLow", "Low VAT:"), 9, btw.sortOrder);
+  const laag = makeStaartItem('staart_btw_laag', uiText("defaults.vatLow", "Low VAT:", { taxName: "__none__" }), 9, btw.sortOrder);
   // Direct vóór de hoog-regel; alles vanaf de hoog-regel schuift één plek op.
   return [
     ...items.slice(0, btwIdx),

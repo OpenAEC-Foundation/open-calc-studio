@@ -129,7 +129,7 @@ export function exportXmlBudget(schedule: CostSchedule, items: CostItem[], forma
   if (items.length !== src.snapshot.length || items.some((i, n) => shape(i) !== shape(src.snapshot[n]))) throw new Error('Added, removed, moved or reordered rows cannot be returned to this source template. Export a normalized CSV/XLSX instead.');
   for (const [index, item] of items.entries()) {
     for (const key of ['quantity','materialPrice'] as const) if (item[key] !== null && !Number.isFinite(item[key])) throw new Error(`Non-finite ${key} in ${item.code}`);
-    for (const key of ['branchId','resourceType','resourceLibraryId','tariefGroep','staartPercentage','btwTarief'] as const) if ((item[key] ?? null) !== (src.snapshot[index][key] ?? null)) throw new Error(`Unsupported change to ${key} in ${item.code}`);
+    for (const key of ['branchId','resourceType','resourceLibraryId','tariefGroep','labourRate','staartPercentage','btwTarief'] as const) if ((item[key] ?? null) !== (src.snapshot[index][key] ?? null)) throw new Error(`Unsupported change to ${key} in ${item.code}`);
   }
   const changed = items.filter((i,n) => core(i) !== core(src.snapshot[n]));
   if (!changed.length && schedule.name === src.scheduleSnapshot.name) return { text:src.source, warnings:[] };

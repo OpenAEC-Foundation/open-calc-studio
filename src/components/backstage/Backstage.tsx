@@ -38,6 +38,7 @@ import appIcon from '@/assets/app-icon.svg';
 import { useDialogFocus } from "@/hooks/useDialogFocus";
 import { topmostOpenDialog } from "@/help/contextTopic";
 import { loadHelpPanel } from "@/help/preload";
+import type { HelpRequest } from "@/help/helpNavigation";
 import "./Backstage.css";
 
 // The help page and its topic texts load on first use, not at start-up.
@@ -83,7 +84,7 @@ interface BackstageProps {
   onClose: () => void;
   onOpenSettings: () => void;
   /** Set to open straight on the help page (F1, a help link); a new object re-opens it. */
-  helpRequest?: { topicId?: string } | null;
+  helpRequest?: HelpRequest | null;
 }
 
 export default function Backstage({ open, onClose, onOpenSettings, helpRequest }: BackstageProps) {
@@ -841,7 +842,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
         )}
         {activePanel === "help" && (
           <Suspense fallback={null}>
-            <HelpPanel topicId={helpRequest?.topicId} onClose={onClose} standalone={helpOverDialog} />
+            <HelpPanel topicId={helpRequest?.topicId} place={helpRequest ?? undefined} onClose={onClose} standalone={helpOverDialog} />
           </Suspense>
         )}
         {activePanel === "about" && <AboutPanel />}

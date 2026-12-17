@@ -49,6 +49,14 @@ export function desktopState() {
 /** JSON-only action boundary. Dispatches the same store methods used by the UI. */
 export async function executeDesktopCommand(action: string, params: Record<string, unknown> = {}): Promise<unknown> {
   const store = useAppStore.getState();
+  if (action === 'project.setCountry') {
+    const { COUNTRY_CODES } = await import('@/utils/countries');
+    if (typeof params.country !== 'string' || (params.country !== '' && !(COUNTRY_CODES as readonly string[]).includes(params.country.toUpperCase()))) throw Error('A valid ISO country code is required.');
+    if (Object.keys(params).some(key => !['country', 'replaceOwnValues'].includes(key)) || (params.replaceOwnValues !== undefined && typeof params.replaceOwnValues !== 'boolean')) throw Error('Invalid country-change arguments.');
+    const { chooseProjectCountry } = await import('../project/projectCountry');
+    chooseProjectCountry(params.country.toUpperCase(), () => params.replaceOwnValues === true);
+    return { country: useAppStore.getState().schedule.country ?? null };
+  }
   if (action.startsWith('libraries.')) return (await import('../pricing/libraryCommands')).libraryCommand(action.slice(10), params);
   if (action.startsWith('pricing.')) return (await import('../pricing/priceUpdateCommands')).priceUpdateCommand(action.slice(8), params);
   if (action.startsWith('revisions.')) return (await import('../revisions/revisionCommands')).revisionCommand(action.slice(10), params);

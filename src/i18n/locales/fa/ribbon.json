@@ -89,7 +89,9 @@
     "quantityTitle": "نمایش یا پنهان کردن ستون «مقدار»",
     "quantityUi2Title": "در UI-2 کاربرد ندارد: ستون «ساعت» همیشه می‌ماند",
     "optionSetName": "مجموعه گزینه {{n}}",
-    "optionName": "گزینه {{letter}}"
+    "optionName": "گزینه {{letter}}",
+    "resourceType": "نوع هزینه",
+    "resourceTypeTitle": "نمایش یا پنهان کردن ستون نوع هزینه"
   },
   "budget": {
     "rows": "سطرها",
@@ -241,7 +243,7 @@
   },
   "offerte": {
     "type": "نوع",
-    "particulier": "کارفرمای خصوصی",
+    "particulier": "کارفرمای خصوصی{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "ساده",
     "sections": "بخش‌ها",

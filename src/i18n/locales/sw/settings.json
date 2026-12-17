@@ -40,6 +40,8 @@
     "assistant": "Msaidizi wa gumzo",
     "chatBubble": "Onyesha kitufe cha gumzo chini kulia",
     "chatBubbleHelp": "Ikizimwa, msaidizi anaendelea kupatikana katika eneo la kazi la “Prompt & Estimate”.",
+    "estimate": "Makadirio",
+    "sumBar": "Onyesha hesabu ya mstari uliochaguliwa chini ya gridi",
     "blueprint": "Blueprint",
     "highContrastDark": "Utofautishaji mkubwa mweusi",
     "highContrastLight": "Utofautishaji mkubwa mweupe"

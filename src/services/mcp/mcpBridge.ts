@@ -187,7 +187,7 @@ function handleMutation(mutation: McpMutation) {
 
       // Apply provided fields
       const fields = ['description', 'code', 'unit', 'quantity', 'normUnitPrice',
-        'normQuantity', 'normFactor', 'normDivisor', 'resourceType', 'tariefGroep'] as const;
+        'normQuantity', 'normFactor', 'normDivisor', 'resourceType', 'tariefGroep', 'labourRate'] as const;
       for (const field of fields) {
         if (data[field] !== undefined && data[field] !== null) {
           store.updateItem(newId, field, data[field] as string | number);
@@ -201,7 +201,7 @@ function handleMutation(mutation: McpMutation) {
       if (!id) break;
 
       const updateFields = ['description', 'code', 'unit', 'quantity', 'normUnitPrice',
-        'normQuantity', 'normFactor', 'normDivisor', 'resourceType', 'tariefGroep'] as const;
+        'normQuantity', 'normFactor', 'normDivisor', 'resourceType', 'tariefGroep', 'labourRate'] as const;
       for (const field of updateFields) {
         if (data[field] !== undefined) {
           store.updateItem(id, field, data[field] as string | number | null);

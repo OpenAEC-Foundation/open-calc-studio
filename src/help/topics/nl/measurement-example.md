@@ -15,8 +15,9 @@ Met dit voorbeeld volg je een gemeten hoeveelheid tot aan de directe kosten. Beg
 6. Voeg een rekenregel onder de post toe, met aantal `28` en prijs/middel `5`. Laat norm en loon leeg. Die regel draagt `28 × 5 = € 140` directe kosten bij. De `28` van de post vermenigvuldigt dit niet nogmaals: bij een post met onderliggende regels komt het bedrag uit die regels; de eenheidsprijs is het bedrag gedeeld door de posthoeveelheid. Dit zijn demonstratiewaarden.
 7. Klap onder het raster de totaalregel uit en controleer de stap van directe kosten naar opslagen, afronding en btw. Kies **Rapportage › Afmetingenstaat** voor de meetregels. Bewaar het native `.ifcCalc`-bestand om de regels en koppelingen later te kunnen bewerken.
 
-Onderliggende middelen met hetzelfde aantal als de post kunnen bij een
-hoeveelheidswijziging meeschalen. Controleer andere factoren zelf. Een bestaande
+Onderliggende middelen met hetzelfde aantal als de post schalen mee als de
+meetregels veranderen; ze tonen een **↑** in de cel van het aantal. Een `=` in
+een cel is alleen een rekenmachine en maakt geen verwijzing. Controleer andere factoren zelf. Een bestaande
 PDF-, IFC- of Excel-hoeveelheidskoppeling vervangen door meetregels vereist een
 bevestiging. Bewaar vooraf een kopie als je de oude bron wilt behouden.
 

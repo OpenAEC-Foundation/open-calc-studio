@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} jam/{{unit}}",
+  "sumBar": {
+    "label": "Perhitungan",
+    "hours": "{{n}} jam",
+    "rateUnused": "upah per jam tidak dihitung: baris ini tidak punya norma",
+    "empty": "Pilih baris untuk melihat perhitungannya"
+  },
+  "tariefChoice": {
+    "title": "Golongan tarif {{group}}",
+    "now": "Baris ini memakai norma sebagai konsumsi: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Dengan golongan tarif, norma menjadi jam per {{unit}}. Apa yang ingin Anda lakukan?",
+    "separate": "Tambah baris upah terpisah",
+    "separateHint": "Baris ini tetap {{before}}. Di bawahnya ditambahkan baris tenaga kerja dalam jam dengan grup {{group}} ({{rate}} per jam). Di {{count}} Anda isi jumlah jam.",
+    "titleRate": "Upah per jam sendiri {{rate}}",
+    "questionRate": "Dengan upah per jam, norma menjadi jam per {{unit}}. Apa yang Anda inginkan?",
+    "separateHintRate": "Baris ini tetap {{before}}. Di bawahnya muncul baris tenaga kerja dalam jam dengan upah {{rate}} per jam. Isi jumlah jam di {{count}}.",
+    "hours": "Norma menjadi jam pada baris ini",
+    "hoursHint": "{{type}} menjadi {{qty}} × {{price}} = {{priced}}, upah {{qty}} × {{norm}} jam × {{rate}} = {{labour}}. Total {{after}}.",
+    "labourLine": "{{name}} (upah)"
+  },
   "columns": {
     "id": "ID",
     "type": "Jenis",
@@ -22,7 +42,7 @@
     "paragraph": "Bagian",
     "norm": "Norma",
     "hours": "Jam",
-    "tarief": "Tarif",
+    "tarief": "Upah/jam",
     "labour": "Upah",
     "material": "Bahan",
     "equipment": "Peralatan",
@@ -30,7 +50,9 @@
     "subcontracting": "Subkon.",
     "costsPerUnit": "Biaya sat/hr",
     "subtotal": "Subtotal",
-    "branch": "Cabang"
+    "branch": "Cabang",
+    "resourceType": "Jenis biaya",
+    "resourceTypeNone": "(tidak ada)"
   },
   "abbr": {
     "code": "kode",
@@ -50,7 +72,7 @@
     "price": "harga",
     "norm": "norma",
     "hours": "jam",
-    "tarief": "tarif",
+    "tarief": "upah",
     "labour": "upah",
     "material": "bahan",
     "equipment": "alat",
@@ -58,7 +80,8 @@
     "subcontracting": "subk",
     "costsPerUnit": "b s/h",
     "subtotal": "subtot",
-    "branch": "cabang"
+    "branch": "cabang",
+    "resourceType": "jenis biaya"
   },
   "tooltips": {
     "quantity": "Banyak (byk)\nPada baris perhitungan dan pos (pengawasan)\nAngka tanpa satuan",
@@ -75,7 +98,7 @@
     "wpPrice": "Harga per satuan / sumber daya",
     "wpNorm": "Norma produksi",
     "wpHours": "Jam (dihitung: byk × norma)",
-    "wpTarief": "Golongan tarif (A/B/C)",
+    "wpTarief": "Upah per jam: grup A, B, atau C (tarif di Jam dan tambahan), atau ketik jumlah per jam Anda sendiri",
     "wpLabour": "Biaya upah\nJumlah baris dengan resourceType=arbeid",
     "wpMaterial": "Biaya bahan\nJumlah baris dengan resourceType=materiaal",
     "wpEquipment": "Biaya peralatan\nJumlah baris dengan resourceType=materieel",
@@ -83,7 +106,8 @@
     "wpSubcontracting": "Biaya subkontrak\nJumlah baris dengan resourceType=onderaannemer",
     "wpCostsPerUnit": "Biaya per satuan/hari",
     "inschrijfVerrekenbaar": "Biaya cadangan\nV=dapat diperhitungkan, A=penawaran\nN=tidak diperhitungkan, F=fiktif",
-    "branch": "Varian anggaran (cabang) — utama / perluasan / varian 1 dst."
+    "branch": "Varian anggaran (cabang) — utama / perluasan / varian 1 dst.",
+    "resourceType": "Jenis baris: upah, material, peralatan, subkontraktor, atau dana cadangan. Menentukan kolom biaya dan apakah baris memiliki jam."
   },
   "rowTypeAbbr": {
     "chapter": "bab  ",
@@ -105,10 +129,10 @@
   "expand": "Bentangkan",
   "collapse": "Ciutkan",
   "vat": {
-    "lowBadge": "PPN rendah",
-    "highBadge": "PPN normal",
-    "lowBadgeTitle": "Tarif PPN rendah — bagian ini (termasuk baris di bawahnya) masuk ke dasar pengenaan tarif rendah",
-    "highBadgeTitle": "Tarif PPN normal (eksplisit) — pengecualian di dalam bagian bertarif rendah"
+    "lowBadge": "{{taxName, tax:PPN}} rendah",
+    "highBadge": "{{taxName, tax:PPN}} normal",
+    "lowBadgeTitle": "Tarif {{taxName, tax:PPN}} rendah — bagian ini (termasuk baris di bawahnya) masuk ke dasar pengenaan tarif rendah",
+    "highBadgeTitle": "Tarif {{taxName, tax:PPN}} normal (eksplisit) — pengecualian di dalam bagian bertarif rendah"
   },
   "row": {
     "dragHandleTitle": "Klik untuk memilih baris; seret untuk memindahkannya (juga ke bab lain)"
@@ -120,16 +144,17 @@
     "removeExcelLink": "Hapus tautan Excel",
     "linkQuantity": "🔗 Tautkan volume (lembar kerja/PDF/IFC)...",
     "removeQuantityLink": "Hapus tautan volume",
-    "vatInherit": "Warisi tarif PPN (bawaan normal)",
-    "vatHigh": "Tarif PPN normal",
-    "vatLow": "Tarif PPN rendah"
+    "vatInherit": "Warisi tarif {{taxName, tax:PPN}} (bawaan normal)",
+    "vatHigh": "Tarif {{taxName, tax:PPN}} normal",
+    "vatLow": "Tarif {{taxName, tax:PPN}} rendah"
   },
   "columnMenu": {
     "hideColumn": "Sembunyikan kolom “{{name}}”",
     "hideColumns": "Sembunyikan {{count}} kolom",
     "cannotHide": "Kolom ini memuat informasi struktur dan tidak dapat disembunyikan",
     "showHide": "Tampilkan / sembunyikan kolom",
-    "showAll": "Tampilkan semua kolom"
+    "showAll": "Tampilkan semua kolom",
+    "explain": "Penjelasan kolom {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Temukan…",
@@ -196,10 +221,10 @@
     "totalColumns": "Total per kolom:",
     "totalCostPrice": "Total harga pokok:",
     "rounding": "Pembulatan",
-    "totalExclVatInclMarkups": "Total tanpa PPN termasuk biaya tambahan:",
-    "totalInclVat": "Harga total termasuk PPN:",
+    "totalExclVatInclMarkups": "Total tanpa {{taxName, tax:PPN}} termasuk biaya tambahan:",
+    "totalInclVat": "Harga total termasuk {{taxName, tax:PPN}}:",
     "noTailCosts": "Belum ada biaya tidak langsung yang diatur",
-    "roundingStepTitle": "Kelipatan pembulatan otomatis untuk total tanpa PPN",
+    "roundingStepTitle": "Kelipatan pembulatan otomatis untuk total tanpa {{taxName, tax:PPN}}",
     "roundingNone": "tanpa pembulatan",
     "roundTo1": "ke {{amount}}",
     "roundTo10": "ke {{amount}}",
@@ -209,17 +234,20 @@
     "roundingAmountTitle": "Masukkan nilai pembulatan (pos penutup tetap); kosongkan untuk membulatkan otomatis",
     "over": "atas",
     "basePlaceholder": "dasar",
-    "vatBaseComputedTitle": "Dasar dihitung dari bagian yang ditandai \"PPN rendah\" (klik kanan sebuah baris di tabel), secara proporsional termasuk biaya tambahan.",
-    "vatBaseManualTitle": "Dasar (nilai tanpa PPN) yang dikenai tarif rendah; tarif normal berlaku untuk sisanya. Kosong = tidak ada bagian bertarif rendah. Tip: tandai bagian lewat klik kanan → Tarif PPN rendah.",
-    "finalAmountTitle": "Masukkan nilai akhir tanpa PPN (termasuk biaya tambahan): pembulatan otomatis menjadi selisihnya; kosongkan untuk membulatkan otomatis",
+    "vatBaseComputedTitle": "Dasar dihitung dari bagian yang ditandai \"{{taxName, tax:PPN}} rendah\" (klik kanan sebuah baris di tabel), secara proporsional termasuk biaya tambahan.",
+    "vatBaseManualTitle": "Dasar (nilai tanpa {{taxName, tax:PPN}}) yang dikenai tarif rendah; tarif normal berlaku untuk sisanya. Kosong = tidak ada bagian bertarif rendah. Tip: tandai bagian lewat klik kanan → Tarif {{taxName, tax:PPN}} rendah.",
+    "finalAmountTitle": "Masukkan nilai akhir tanpa {{taxName, tax:PPN}} (termasuk biaya tambahan): pembulatan otomatis menjadi selisihnya; kosongkan untuk membulatkan otomatis",
     "noReducedRate": "{{country}} tidak memiliki tarif {{name}} rendah untuk konstruksi: baris yang ditandai \"Tarif PPN rendah\" dikenai {{rate}}%.",
     "roundingOff": "tidak ada",
-    "roundingCustom": "sendiri"
+    "roundingCustom": "sendiri",
+    "hoursAllFixed": "Semua jam di bab ini ({{fixed}}) bersifat tetap: tidak punya norma, jadi tidak diskalakan. Ubah jam pada barisnya sendiri.",
+    "hoursBelowFixed": "Bab ini sudah memiliki {{fixed}} jam tanpa norma (misalnya satuan jam dengan upah per jam sendiri). Jam itu tidak diskalakan, jadi ketik minimal {{fixed}}."
   },
   "undo": {
+    "labourLine": "Tambah baris upah",
     "moveRow": "Pindahkan baris",
     "moveToChapter": "Pindahkan ke bab",
-    "vatRate": "Tarif PPN",
+    "vatRate": "Tarif {{taxName, tax:PPN}}",
     "excelLink": "Tautan Excel",
     "quantityLink": "Tautan volume",
     "pickCode": "Pilih kode",
@@ -233,8 +261,8 @@
     "totalHoursProrate": "Total jam proporsional",
     "tailPercentage": "Persentase biaya tambahan",
     "roundingAuto": "Pembulatan otomatis",
-    "vatBaseClear": "Kosongkan dasar PPN",
-    "vatBaseSet": "Atur dasar PPN",
+    "vatBaseClear": "Kosongkan dasar {{taxName, tax:PPN}}",
+    "vatBaseSet": "Atur dasar {{taxName, tax:PPN}}",
     "finalAmountSet": "Atur nilai akhir",
     "roundingStep": "Kelipatan pembulatan",
     "measurementLines": "Edit baris pengukuran"

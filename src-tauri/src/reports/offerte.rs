@@ -13,7 +13,13 @@ struct BriefhoofdCallback {
 impl PageCallback for BriefhoofdCallback {
     fn on_page(&self, draw_list: &mut DrawList, page_num: usize, total_pages: usize, page_size: Size) {
         if let Some(ref bytes) = self.image_bytes {
-            draw_list.draw_image(bytes.clone(), Pt(0.0), Pt(0.0), page_size.width, page_size.height);
+            // A4 stationery is fitted and centred, never stretched on US paper.
+            let a4_w: Pt = Mm(210.0).into();
+            let a4_h: Pt = Mm(297.0).into();
+            let scale = (page_size.width.0 / a4_w.0).min(page_size.height.0 / a4_h.0);
+            let width = Pt(a4_w.0 * scale);
+            let height = Pt(a4_h.0 * scale);
+            draw_list.draw_image(bytes.clone(), Pt((page_size.width.0 - width.0) / 2.0), Pt((page_size.height.0 - height.0) / 2.0), width, height);
         }
         let right_edge = Pt(page_size.width.0 - Mm(20.0).0);
         let bottom = Pt(page_size.height.0 - Mm(12.0).0);
@@ -49,7 +55,7 @@ pub fn generate_bytes(request: &OfferteReportRequest) -> Result<Vec<u8>, String>
     let fonts = shared_font_registry();
     super::fonts::register_layout_fonts(&fonts)?;
 
-    let page = Size { width: Mm(210.0).into(), height: Mm(297.0).into() };
+    let page = super::generator::page_size_for(&request.page_size, "portrait");
     let margin_left: Pt = Mm(55.0).into();
     let margin_right: Pt = Mm(25.0).into();
     let margin_top: Pt = Mm(40.0).into();
@@ -394,6 +400,25 @@ mod tests {
             "labels": labels,
         }))
         .expect("OfferteReportRequest parsen")
+    }
+
+    #[test]
+    fn quotation_uses_the_selected_paper() {
+        for (paper, width, height) in [("A4", 210.0, 297.0), ("a3", 297.0, 420.0), ("letter", 215.9, 279.4), ("Tabloid", 279.4, 431.8)] {
+            let mut req = request(serde_json::json!({}));
+            req.page_size = paper.to_string();
+            let bytes = generate_bytes(&req).expect("quotation PDF");
+            let doc = lopdf::Document::load_mem(&bytes).expect("PDF parse");
+            for id in doc.get_pages().values() {
+                let page = doc.get_object(*id).unwrap().as_dict().unwrap();
+                let box_values = page.get(b"MediaBox").unwrap().as_array().unwrap();
+                let number = |value: &lopdf::Object| match value { lopdf::Object::Real(n) => *n, lopdf::Object::Integer(n) => *n as f32, _ => panic!("PDF number") };
+                let w: Pt = Mm(width).into();
+                let h: Pt = Mm(height).into();
+                assert!((number(&box_values[2]) - w.0).abs() < 0.1);
+                assert!((number(&box_values[3]) - h.0).abs() < 0.1);
+            }
+        }
     }
 
     #[test]

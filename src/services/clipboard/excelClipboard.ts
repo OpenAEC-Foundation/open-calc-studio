@@ -3,6 +3,9 @@
  * in TSV format so they can be pasted directly into Excel/Google Sheets.
  */
 import type { CostItem } from '@/types/costModel';
+import { regelHours } from '@/services/calculation/labourHours';
+import i18next from 'i18next';
+import { resourceTypeLabel } from '@/components/grid/resourceTypeLabel';
 import { formatNumber as fmtNumber, formatCurrency as fmtCurrency } from '@/utils/formatting';
 
 // In RTL-talen (ar, he, fa, ur) zet Intl een onzichtbaar richtingsteken
@@ -38,7 +41,7 @@ function getCellValue(item: CostItem, key: string): string {
  * Extract the display value of a grid cell given an item and column key.
  * Mirrors the logic in GridCell's getValue() but as a standalone utility.
  */
-export function getGridCellDisplayValue(item: CostItem, colKey: string): string {
+export function getGridCellDisplayValue(item: CostItem, colKey: string, postHours?: Map<string, number>): string {
   const rt = item.rowType;
   const isRegel = rt === 'regel';
   const isBgr = rt === 'begrotingspost';
@@ -73,12 +76,21 @@ export function getGridCellDisplayValue(item: CostItem, colKey: string): string 
       return isRegel ? formatNumber(item.normFactor) : '';
     case 'hoeveelheid':
     case 'uren': {
+      if (isRegel && colKey === 'uren') {
+        const h = regelHours(item);
+        return h ? formatNumber(h) : '';
+      }
       if (isRegel) {
         const qty = item.quantity ?? 0;
         const norm = item.normQuantity ?? 0;
         const cap = item.normFactor ?? 1;
         if (qty === 0 || norm === 0) return '';
         return formatNumber(qty * norm / (cap || 1));
+      }
+      // UI-2 Uren op een post: de som van de uren eronder (getPostHours).
+      if (colKey === 'uren' && (isBgr || isBwk)) {
+        const h = postHours?.get(item.id) ?? 0;
+        return h ? formatNumber(h) : '';
       }
       if (isBgr || isBwk || rt === 'tekstregel') return formatNumber(item.quantity);
       return '';
@@ -94,7 +106,10 @@ export function getGridCellDisplayValue(item: CostItem, colKey: string): string 
     case 'total':
       return formatCurrency(item.total);
     case 'tarief':
-      return isRegel ? (item.tariefGroep ?? '') : '';
+      // Eigen uurloon (#173) als getal, anders de groep: zoals in de cel.
+      return isRegel ? (item.labourRate != null ? formatNumber(item.labourRate) : (item.tariefGroep ?? '')) : '';
+    case 'resourceType':
+      return isRegel && item.resourceType ? resourceTypeLabel(item.resourceType, i18next.t.bind(i18next)) : '';
     default:
       return String((item as any)[colKey] ?? '');
   }

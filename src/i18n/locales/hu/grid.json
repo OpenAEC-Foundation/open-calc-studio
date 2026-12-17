@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} ó/{{unit}}",
+  "sumBar": {
+    "label": "Számítás",
+    "hours": "{{n}} ó",
+    "rateUnused": "az órabér nem számít: a sornak nincs normája",
+    "empty": "Válasszon sort a számítás megtekintéséhez"
+  },
+  "tariefChoice": {
+    "title": "{{group}} bércsoport",
+    "now": "Ez a sor a normát fogyasztásként számolja: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Bércsoporttal a norma óra/{{unit}} lesz. Mit szeretne tenni?",
+    "separate": "Külön munkadíjsor hozzáadása",
+    "separateHint": "Ez a sor {{before}} marad. Alá egy órában megadott munkadíjsor kerül {{group}} csoporttal ({{rate}} óránként). A(z) {{count}} oszlopba az órák számát írja.",
+    "titleRate": "Saját órabér {{rate}}",
+    "questionRate": "Órabérrel a norma óra / {{unit}} lesz. Mit szeretne?",
+    "separateHintRate": "Ez a sor {{before}} marad. Alá egy munkadíj-sor kerül órában, {{rate}} órabérrel. A(z) {{count}} mezőbe írja az órák számát.",
+    "hours": "A norma óra lesz ezen a soron",
+    "hoursHint": "{{type}}: {{qty}} × {{price}} = {{priced}}, munkadíj {{qty}} × {{norm}} ó × {{rate}} = {{labour}}. Összesen {{after}}.",
+    "labourLine": "{{name}} (munkadíj)"
+  },
   "columns": {
     "id": "ID",
     "type": "Típus",
@@ -22,7 +42,7 @@
     "paragraph": "Szakasz",
     "norm": "Norma",
     "hours": "Óra",
-    "tarief": "Bér",
+    "tarief": "Órabér",
     "labour": "Munkadíj",
     "material": "Anyag",
     "equipment": "Gép",
@@ -30,7 +50,9 @@
     "subcontracting": "Alváll.",
     "costsPerUnit": "Költség e/n",
     "subtotal": "Részösszeg",
-    "branch": "Ág"
+    "branch": "Ág",
+    "resourceType": "Fajta",
+    "resourceTypeNone": "(nincs)"
   },
   "abbr": {
     "code": "kód",
@@ -50,7 +72,7 @@
     "price": "ár",
     "norm": "norma",
     "hours": "óra",
-    "tarief": "bér",
+    "tarief": "órabér",
     "labour": "munk",
     "material": "anyag",
     "equipment": "gép",
@@ -58,7 +80,8 @@
     "subcontracting": "alv",
     "costsPerUnit": "k e/n",
     "subtotal": "rész",
-    "branch": "ág"
+    "branch": "ág",
+    "resourceType": "fajta"
   },
   "tooltips": {
     "quantity": "Darab (db)\nSzámítási sorokon és (ellenőrző) tételeken\nMértékegység nélküli szám",
@@ -75,7 +98,7 @@
     "wpPrice": "Ár egységenként / erőforrásonként",
     "wpNorm": "Teljesítménynorma",
     "wpHours": "Óra (számított: db × norma)",
-    "wpTarief": "Bércsoport (A/B/C)",
+    "wpTarief": "Órabér: A, B vagy C csoport (díj az Órák és pótlékok alatt), vagy írjon be saját óránkénti összeget",
     "wpLabour": "Munkadíjköltségek\nA resourceType=arbeid sorok összege",
     "wpMaterial": "Anyagköltségek\nA resourceType=materiaal sorok összege",
     "wpEquipment": "Gépköltségek\nA resourceType=materieel sorok összege",
@@ -83,7 +106,8 @@
     "wpSubcontracting": "Alvállalkozói költségek\nA resourceType=onderaannemer sorok összege",
     "wpCostsPerUnit": "Költség egységenként/naponta",
     "inschrijfVerrekenbaar": "Előirányzat\nV=Elszámolásos, A=Ajánlati\nN=Nem elszámolásos, F=Fiktív",
-    "branch": "Költségvetési változat (ág) — fő / bővítés / 1. változat stb."
+    "branch": "Költségvetési változat (ág) — fő / bővítés / 1. változat stb.",
+    "resourceType": "A sor fajtája: munkadíj, anyag, gép, alvállalkozás vagy tartalékkeret. Meghatározza, melyik oszlopba kerül a költség, és van-e a sornak órája."
   },
   "rowTypeAbbr": {
     "chapter": "fejez",
@@ -105,10 +129,10 @@
   "expand": "Kibontás",
   "collapse": "Összecsukás",
   "vat": {
-    "lowBadge": "Kedv. áfa",
-    "highBadge": "Normál áfa",
-    "lowBadgeTitle": "Kedvezményes áfakulcs — ez a rész (a beágyazott sorokkal együtt) a kedvezményes áfaalapba számít",
-    "highBadgeTitle": "Normál áfakulcs (kifejezetten) — felülbírálás egy kedvezményes kulcsú részen belül"
+    "lowBadge": "Kedv. {{taxName, tax:áfa}}",
+    "highBadge": "Normál {{taxName, tax:áfa}}",
+    "lowBadgeTitle": "Kedvezményes {{taxName, tax:áfa}}kulcs — ez a rész (a beágyazott sorokkal együtt) a kedvezményes {{taxName, tax:áfa}}alapba számít",
+    "highBadgeTitle": "Normál {{taxName, tax:áfa}}kulcs (kifejezetten) — felülbírálás egy kedvezményes kulcsú részen belül"
   },
   "row": {
     "dragHandleTitle": "Kattintson a sor kijelöléséhez; húzza a mozgatáshoz (akár másik fejezetbe is)"
@@ -120,16 +144,17 @@
     "removeExcelLink": "Excel-kapcsolat eltávolítása",
     "linkQuantity": "🔗 Mennyiség összekapcsolása (táblázat/PDF/IFC)...",
     "removeQuantityLink": "Mennyiség-kapcsolat eltávolítása",
-    "vatInherit": "Áfakulcs öröklése (alapértelmezés: normál)",
-    "vatHigh": "Normál áfakulcs",
-    "vatLow": "Kedvezményes áfakulcs"
+    "vatInherit": "{{taxName, tax:Áfa}}kulcs öröklése (alapértelmezés: normál)",
+    "vatHigh": "Normál {{taxName, tax:áfa}}kulcs",
+    "vatLow": "Kedvezményes {{taxName, tax:áfa}}kulcs"
   },
   "columnMenu": {
     "hideColumn": "A(z) „{{name}}” oszlop elrejtése",
     "hideColumns": "{{count}} oszlop elrejtése",
     "cannotHide": "Ez az oszlop szerkezeti információt hordoz, és nem rejthető el",
     "showHide": "Oszlopok megjelenítése / elrejtése",
-    "showAll": "Minden oszlop megjelenítése"
+    "showAll": "Minden oszlop megjelenítése",
+    "explain": "Magyarázat: {{name}} oszlop"
   },
   "findReplace": {
     "searchPlaceholder": "Keresés…",
@@ -196,10 +221,10 @@
     "totalColumns": "Oszlopösszegek:",
     "totalCostPrice": "Teljes önköltség:",
     "rounding": "Kerekítés",
-    "totalExclVatInclMarkups": "Összesen áfa nélkül, felárakkal:",
-    "totalInclVat": "Teljes ár áfával:",
+    "totalExclVatInclMarkups": "Összesen {{taxName, tax:áfa}} nélkül, felárakkal:",
+    "totalInclVat": "Teljes ár {{taxName, tax:áfával}}:",
     "noTailCosts": "Nincs beállított közvetett költség",
-    "roundingStepTitle": "Az áfa nélküli végösszeg automatikus kerekítésének lépésköze",
+    "roundingStepTitle": "Az {{taxName, tax:áfa}} nélküli végösszeg automatikus kerekítésének lépésköze",
     "roundingNone": "nincs kerekítés",
     "roundTo1": "kerekítés: {{amount}}",
     "roundTo10": "kerekítés: {{amount}}",
@@ -209,17 +234,20 @@
     "roundingAmountTitle": "Adjon meg kerekítési összeget (fix záró tétel); hagyja üresen az automatikus kerekítéshez",
     "over": "alap:",
     "basePlaceholder": "alap",
-    "vatBaseComputedTitle": "Az alapot a „Kedv. áfa” jelöléssel ellátott részekből (kattintson jobb gombbal egy sorra a táblázatban) arányosan, a felárakkal együtt számítjuk.",
-    "vatBaseManualTitle": "Az az alap (áfa nélküli összeg), amelyre a kedvezményes kulcs vonatkozik; a maradékra a normál kulcs érvényes. Üresen = nincs kedvezményes kulcsú rész. Tipp: a részeket jobb gomb → Kedvezményes áfakulcs paranccsal jelölje meg.",
-    "finalAmountTitle": "Adja meg a végleges összeget áfa nélkül (felárakkal): a kerekítés automatikusan a különbözet lesz; hagyja üresen az automatikus kerekítéshez",
+    "vatBaseComputedTitle": "Az alapot a „Kedv. {{taxName, tax:áfa}}” jelöléssel ellátott részekből (kattintson jobb gombbal egy sorra a táblázatban) arányosan, a felárakkal együtt számítjuk.",
+    "vatBaseManualTitle": "Az az alap ({{taxName, tax:áfa}} nélküli összeg), amelyre a kedvezményes kulcs vonatkozik; a maradékra a normál kulcs érvényes. Üresen = nincs kedvezményes kulcsú rész. Tipp: a részeket jobb gomb → Kedvezményes {{taxName, tax:áfa}}kulcs paranccsal jelölje meg.",
+    "finalAmountTitle": "Adja meg a végleges összeget {{taxName, tax:áfa}} nélkül (felárakkal): a kerekítés automatikusan a különbözet lesz; hagyja üresen az automatikus kerekítéshez",
     "noReducedRate": "{{country}} nem alkalmaz kedvezményes {{name}}-kulcsot az építőiparban: a „Kedvezményes áfakulcs” jelölésű sorokra {{rate}}% vonatkozik.",
     "roundingOff": "nincs",
-    "roundingCustom": "saját"
+    "roundingCustom": "saját",
+    "hoursAllFixed": "Ebben a fejezetben minden óra ({{fixed}}) fix: nincs normájuk, ezért nem skálázódnak. Az órákat magukon a soroknál módosítsa.",
+    "hoursBelowFixed": "Ebben a fejezetben már {{fixed}} óra van norma nélkül (pl. óra egység saját órabérrel). Ezek nem skálázódnak, ezért írjon be legalább {{fixed}} értéket."
   },
   "undo": {
+    "labourLine": "Munkadíjsor hozzáadása",
     "moveRow": "Sor mozgatása",
     "moveToChapter": "Áthelyezés fejezetbe",
-    "vatRate": "Áfakulcs",
+    "vatRate": "{{taxName, tax:Áfa}}kulcs",
     "excelLink": "Excel-kapcsolat",
     "quantityLink": "Mennyiség-kapcsolat",
     "pickCode": "Kód választása",
@@ -233,8 +261,8 @@
     "totalHoursProrate": "Összes óra arányosan",
     "tailPercentage": "Felárszázalék",
     "roundingAuto": "Automatikus kerekítés",
-    "vatBaseClear": "Áfaalap törlése",
-    "vatBaseSet": "Áfaalap beállítása",
+    "vatBaseClear": "{{taxName, tax:Áfa}}alap törlése",
+    "vatBaseSet": "{{taxName, tax:Áfa}}alap beállítása",
     "finalAmountSet": "Végösszeg beállítása",
     "roundingStep": "Kerekítési lépésköz",
     "measurementLines": "Felmérési sorok szerkesztése"

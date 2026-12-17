@@ -890,6 +890,16 @@
                             }
                           ]
                         },
+                        "labourRate": {
+                          "anyOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "type": "number"
+                            }
+                          ]
+                        },
                         "verrekenbaar": {
                           "anyOf": [
                             {
@@ -1074,6 +1084,11 @@
                           "properties": {
                             "source": {
                               "anyOf": [
+                                {
+                                  "enum": [
+                                    "post"
+                                  ]
+                                },
                                 {
                                   "enum": [
                                     "spreadsheet"
@@ -3512,6 +3527,11 @@
       "signature": "() => void",
       "parameters": []
     },
+    "toggleSoort": {
+      "group": "Ui",
+      "signature": "() => void",
+      "parameters": []
+    },
     "toggleReportShowQuantities": {
       "group": "Ui",
       "signature": "() => void",
@@ -3629,6 +3649,16 @@
               {
                 "enum": [
                   "A3"
+                ]
+              },
+              {
+                "enum": [
+                  "Letter"
+                ]
+              },
+              {
+                "enum": [
+                  "Tabloid"
                 ]
               }
             ]
@@ -4535,6 +4565,16 @@
                     }
                   ]
                 },
+                "labourRate": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ]
+                },
                 "verrekenbaar": {
                   "anyOf": [
                     {
@@ -4719,6 +4759,11 @@
                   "properties": {
                     "source": {
                       "anyOf": [
+                        {
+                          "enum": [
+                            "post"
+                          ]
+                        },
                         {
                           "enum": [
                             "spreadsheet"
@@ -6920,6 +6965,16 @@
                     }
                   ]
                 },
+                "labourRate": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ]
+                },
                 "verrekenbaar": {
                   "anyOf": [
                     {
@@ -7104,6 +7159,11 @@
                   "properties": {
                     "source": {
                       "anyOf": [
+                        {
+                          "enum": [
+                            "post"
+                          ]
+                        },
                         {
                           "enum": [
                             "spreadsheet"
@@ -8251,6 +8311,30 @@
               "lastCountry": {
                 "type": "string"
               },
+              "reportPageSize": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "A4"
+                    ]
+                  },
+                  {
+                    "enum": [
+                      "A3"
+                    ]
+                  },
+                  {
+                    "enum": [
+                      "Letter"
+                    ]
+                  },
+                  {
+                    "enum": [
+                      "Tabloid"
+                    ]
+                  }
+                ]
+              },
               "lastWorkspaceLayoutId": {
                 "anyOf": [
                   {
@@ -8262,6 +8346,20 @@
                 ]
               },
               "gridTotalsExpanded": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "enum": [
+                      true
+                    ]
+                  }
+                ]
+              },
+              "showSumBar": {
                 "anyOf": [
                   {
                     "enum": [
@@ -8299,7 +8397,8 @@
               "autoSave",
               "autoSaveInterval",
               "showChatBubble",
-              "recentFiles"
+              "recentFiles",
+              "showSumBar"
             ],
             "additionalProperties": false
           }
@@ -8581,6 +8680,30 @@
               "lastCountry": {
                 "type": "string"
               },
+              "reportPageSize": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "A4"
+                    ]
+                  },
+                  {
+                    "enum": [
+                      "A3"
+                    ]
+                  },
+                  {
+                    "enum": [
+                      "Letter"
+                    ]
+                  },
+                  {
+                    "enum": [
+                      "Tabloid"
+                    ]
+                  }
+                ]
+              },
               "lastWorkspaceLayoutId": {
                 "anyOf": [
                   {
@@ -8592,6 +8715,20 @@
                 ]
               },
               "gridTotalsExpanded": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "enum": [
+                      true
+                    ]
+                  }
+                ]
+              },
+              "showSumBar": {
                 "anyOf": [
                   {
                     "enum": [
@@ -9373,6 +9510,16 @@
                     }
                   ]
                 },
+                "labourRate": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ]
+                },
                 "verrekenbaar": {
                   "anyOf": [
                     {
@@ -9557,6 +9704,11 @@
                   "properties": {
                     "source": {
                       "anyOf": [
+                        {
+                          "enum": [
+                            "post"
+                          ]
+                        },
                         {
                           "enum": [
                             "spreadsheet"
@@ -10669,6 +10821,16 @@
                     }
                   ]
                 },
+                "labourRate": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ]
+                },
                 "verrekenbaar": {
                   "anyOf": [
                     {
@@ -10853,6 +11015,11 @@
                   "properties": {
                     "source": {
                       "anyOf": [
+                        {
+                          "enum": [
+                            "post"
+                          ]
+                        },
                         {
                           "enum": [
                             "spreadsheet"
@@ -14808,6 +14975,16 @@
                         }
                       ]
                     },
+                    "labourRate": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ]
+                    },
                     "verrekenbaar": {
                       "anyOf": [
                         {
@@ -14992,6 +15169,11 @@
                       "properties": {
                         "source": {
                           "anyOf": [
+                            {
+                              "enum": [
+                                "post"
+                              ]
+                            },
                             {
                               "enum": [
                                 "spreadsheet"
@@ -16144,6 +16326,16 @@
                                 }
                               ]
                             },
+                            "labourRate": {
+                              "anyOf": [
+                                {
+                                  "type": "null"
+                                },
+                                {
+                                  "type": "number"
+                                }
+                              ]
+                            },
                             "verrekenbaar": {
                               "anyOf": [
                                 {
@@ -16328,6 +16520,11 @@
                               "properties": {
                                 "source": {
                                   "anyOf": [
+                                    {
+                                      "enum": [
+                                        "post"
+                                      ]
+                                    },
                                     {
                                       "enum": [
                                         "spreadsheet"
@@ -18953,6 +19150,16 @@
                         }
                       ]
                     },
+                    "labourRate": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ]
+                    },
                     "verrekenbaar": {
                       "anyOf": [
                         {
@@ -19137,6 +19344,11 @@
                       "properties": {
                         "source": {
                           "anyOf": [
+                            {
+                              "enum": [
+                                "post"
+                              ]
+                            },
                             {
                               "enum": [
                                 "spreadsheet"
@@ -20289,6 +20501,16 @@
                                 }
                               ]
                             },
+                            "labourRate": {
+                              "anyOf": [
+                                {
+                                  "type": "null"
+                                },
+                                {
+                                  "type": "number"
+                                }
+                              ]
+                            },
                             "verrekenbaar": {
                               "anyOf": [
                                 {
@@ -20473,6 +20695,11 @@
                               "properties": {
                                 "source": {
                                   "anyOf": [
+                                    {
+                                      "enum": [
+                                        "post"
+                                      ]
+                                    },
                                     {
                                       "enum": [
                                         "spreadsheet"
@@ -25301,6 +25528,16 @@
                                   }
                                 ]
                               },
+                              "labourRate": {
+                                "anyOf": [
+                                  {
+                                    "type": "null"
+                                  },
+                                  {
+                                    "type": "number"
+                                  }
+                                ]
+                              },
                               "verrekenbaar": {
                                 "anyOf": [
                                   {
@@ -25485,6 +25722,11 @@
                                 "properties": {
                                   "source": {
                                     "anyOf": [
+                                      {
+                                        "enum": [
+                                          "post"
+                                        ]
+                                      },
                                       {
                                         "enum": [
                                           "spreadsheet"
@@ -28030,6 +28272,16 @@
                           }
                         ]
                       },
+                      "labourRate": {
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ]
+                      },
                       "verrekenbaar": {
                         "anyOf": [
                           {
@@ -28214,6 +28466,11 @@
                         "properties": {
                           "source": {
                             "anyOf": [
+                              {
+                                "enum": [
+                                  "post"
+                                ]
+                              },
                               {
                                 "enum": [
                                   "spreadsheet"
@@ -30415,6 +30672,16 @@
                         }
                       ]
                     },
+                    "labourRate": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ]
+                    },
                     "verrekenbaar": {
                       "anyOf": [
                         {
@@ -30599,6 +30866,11 @@
                       "properties": {
                         "source": {
                           "anyOf": [
+                            {
+                              "enum": [
+                                "post"
+                              ]
+                            },
                             {
                               "enum": [
                                 "spreadsheet"
@@ -31751,6 +32023,16 @@
                                 }
                               ]
                             },
+                            "labourRate": {
+                              "anyOf": [
+                                {
+                                  "type": "null"
+                                },
+                                {
+                                  "type": "number"
+                                }
+                              ]
+                            },
                             "verrekenbaar": {
                               "anyOf": [
                                 {
@@ -31935,6 +32217,11 @@
                               "properties": {
                                 "source": {
                                   "anyOf": [
+                                    {
+                                      "enum": [
+                                        "post"
+                                      ]
+                                    },
                                     {
                                       "enum": [
                                         "spreadsheet"
@@ -34629,6 +34916,16 @@
                                 }
                               ]
                             },
+                            "labourRate": {
+                              "anyOf": [
+                                {
+                                  "type": "null"
+                                },
+                                {
+                                  "type": "number"
+                                }
+                              ]
+                            },
                             "verrekenbaar": {
                               "anyOf": [
                                 {
@@ -34813,6 +35110,11 @@
                               "properties": {
                                 "source": {
                                   "anyOf": [
+                                    {
+                                      "enum": [
+                                        "post"
+                                      ]
+                                    },
                                     {
                                       "enum": [
                                         "spreadsheet"
@@ -35912,6 +36214,16 @@
                                 }
                               ]
                             },
+                            "labourRate": {
+                              "anyOf": [
+                                {
+                                  "type": "null"
+                                },
+                                {
+                                  "type": "number"
+                                }
+                              ]
+                            },
                             "verrekenbaar": {
                               "anyOf": [
                                 {
@@ -36096,6 +36408,11 @@
                               "properties": {
                                 "source": {
                                   "anyOf": [
+                                    {
+                                      "enum": [
+                                        "post"
+                                      ]
+                                    },
                                     {
                                       "enum": [
                                         "spreadsheet"
@@ -37320,6 +37637,16 @@
                         }
                       ]
                     },
+                    "labourRate": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ]
+                    },
                     "verrekenbaar": {
                       "anyOf": [
                         {
@@ -37504,6 +37831,11 @@
                       "properties": {
                         "source": {
                           "anyOf": [
+                            {
+                              "enum": [
+                                "post"
+                              ]
+                            },
                             {
                               "enum": [
                                 "spreadsheet"
@@ -38656,6 +38988,16 @@
                                 }
                               ]
                             },
+                            "labourRate": {
+                              "anyOf": [
+                                {
+                                  "type": "null"
+                                },
+                                {
+                                  "type": "number"
+                                }
+                              ]
+                            },
                             "verrekenbaar": {
                               "anyOf": [
                                 {
@@ -38840,6 +39182,11 @@
                               "properties": {
                                 "source": {
                                   "anyOf": [
+                                    {
+                                      "enum": [
+                                        "post"
+                                      ]
+                                    },
                                     {
                                       "enum": [
                                         "spreadsheet"
@@ -41534,6 +41881,16 @@
                                 }
                               ]
                             },
+                            "labourRate": {
+                              "anyOf": [
+                                {
+                                  "type": "null"
+                                },
+                                {
+                                  "type": "number"
+                                }
+                              ]
+                            },
                             "verrekenbaar": {
                               "anyOf": [
                                 {
@@ -41718,6 +42075,11 @@
                               "properties": {
                                 "source": {
                                   "anyOf": [
+                                    {
+                                      "enum": [
+                                        "post"
+                                      ]
+                                    },
                                     {
                                       "enum": [
                                         "spreadsheet"
@@ -42817,6 +43179,16 @@
                                 }
                               ]
                             },
+                            "labourRate": {
+                              "anyOf": [
+                                {
+                                  "type": "null"
+                                },
+                                {
+                                  "type": "number"
+                                }
+                              ]
+                            },
                             "verrekenbaar": {
                               "anyOf": [
                                 {
@@ -43001,6 +43373,11 @@
                               "properties": {
                                 "source": {
                                   "anyOf": [
+                                    {
+                                      "enum": [
+                                        "post"
+                                      ]
+                                    },
                                     {
                                       "enum": [
                                         "spreadsheet"

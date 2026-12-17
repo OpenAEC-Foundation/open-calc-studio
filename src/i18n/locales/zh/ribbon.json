@@ -89,7 +89,9 @@
     "quantityTitle": "显示或隐藏“数量”列",
     "quantityUi2Title": "不适用于 UI-2：“工时”列始终保留",
     "optionSetName": "选项组 {{n}}",
-    "optionName": "选项 {{letter}}"
+    "optionName": "选项 {{letter}}",
+    "resourceType": "成本类型",
+    "resourceTypeTitle": "显示或隐藏“成本类型”列"
   },
   "budget": {
     "rows": "行",
@@ -241,7 +243,7 @@
   },
   "offerte": {
     "type": "类型",
-    "particulier": "私人客户",
+    "particulier": "私人客户{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "简易",
     "sections": "章节",

@@ -89,7 +89,9 @@
     "quantityTitle": "পরিমাণ কলাম দেখান বা লুকান",
     "quantityUi2Title": "UI-2-এ প্রযোজ্য নয়: ঘণ্টা কলাম সবসময় থাকে",
     "optionSetName": "অপশন সেট {{n}}",
-    "optionName": "অপশন {{letter}}"
+    "optionName": "অপশন {{letter}}",
+    "resourceType": "খরচের ধরন",
+    "resourceTypeTitle": "খরচের ধরন কলাম দেখান বা লুকান"
   },
   "budget": {
     "rows": "সারি",
@@ -241,7 +243,7 @@
   },
   "offerte": {
     "type": "ধরন",
-    "particulier": "ব্যক্তিগত",
+    "particulier": "ব্যক্তিগত{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "সরল",
     "sections": "বিভাগ",

@@ -151,13 +151,13 @@
     "subtotal1": "உபமொத்தம் 1",
     "subtotal2": "உபமொத்தம் 2",
     "directCosts": "நேரடிச் செலவுகளின் உபமொத்தம் (செலவு விலை)",
-    "contractSumExclVat": "ஒப்பந்தத் தொகை (ஜிஎஸ்டி நீங்கலாக)",
-    "totalExclVat": "மொத்தம் (ஜிஎஸ்டி நீங்கலாக)",
-    "totalInclVat": "மொத்தம் (ஜிஎஸ்டி உட்பட)",
-    "vatLowPct": "குறைந்த ஜிஎஸ்டி {{pct}}%",
-    "vatPct": "ஜிஎஸ்டி {{pct}}%",
+    "contractSumExclVat": "ஒப்பந்தத் தொகை ({{taxName, tax:ஜிஎஸ்டி}} நீங்கலாக)",
+    "totalExclVat": "மொத்தம் ({{taxName, tax:ஜிஎஸ்டி}} நீங்கலாக)",
+    "totalInclVat": "மொத்தம் ({{taxName, tax:ஜிஎஸ்டி}} உட்பட)",
+    "vatLowPct": "குறைந்த {{taxName, tax:ஜிஎஸ்டி}} {{pct}}%",
+    "vatPct": "{{taxName, tax:ஜிஎஸ்டி}} {{pct}}%",
     "budgetTotal": "மதிப்பீட்டு மொத்தம்",
-    "budgetTotalExclVat": "மதிப்பீட்டு மொத்தம் (ஜிஎஸ்டி நீங்கலாக)"
+    "budgetTotalExclVat": "மதிப்பீட்டு மொத்தம் ({{taxName, tax:ஜிஎஸ்டி}} நீங்கலாக)"
   },
   "summary": {
     "title": "சுருக்கம்",
@@ -171,24 +171,24 @@
     "risk": "இடர்:",
     "profit": "லாபம்:",
     "insurance": "காப்பீடு:",
-    "vatLow": "குறைந்த ஜிஎஸ்டி:",
-    "vatHigh": "முழு ஜிஎஸ்டி:",
-    "totalExclVat": "மொத்தம் (ஜிஎஸ்டி நீங்கலாக):",
-    "totalInclVat": "மொத்த விலை (ஜிஎஸ்டி உட்பட):"
+    "vatLow": "குறைந்த {{taxName, tax:ஜிஎஸ்டி}}:",
+    "vatHigh": "முழு {{taxName, tax:ஜிஎஸ்டி}}:",
+    "totalExclVat": "மொத்தம் ({{taxName, tax:ஜிஎஸ்டி}} நீங்கலாக):",
+    "totalInclVat": "மொத்த விலை ({{taxName, tax:ஜிஎஸ்டி}} உட்பட):"
   },
   "staart": {
     "title": "மார்க்அப்",
     "allCosts": "அனைத்துச் செலவுகளும்",
     "transport": "(கொண்டு செல்லப்பட்டது)",
     "rounding": "வட்டமிடல்",
-    "totalExclVat": "மொத்தம் (ஜிஎஸ்டி நீங்கலாக)",
-    "vatBase": "ஜிஎஸ்டி அடிப்படை",
-    "vatBaseHigh": "முழு ஜிஎஸ்டி அடிப்படை",
-    "vatBaseLow": "குறைந்த ஜிஎஸ்டி அடிப்படை",
-    "vatHigh": "முழு ஜிஎஸ்டி",
-    "vatLow": "குறைந்த ஜிஎஸ்டி",
-    "totalVat": "மொத்த ஜிஎஸ்டி",
-    "totalInclVat": "மொத்தம் (ஜிஎஸ்டி உட்பட)"
+    "totalExclVat": "மொத்தம் ({{taxName, tax:ஜிஎஸ்டி}} நீங்கலாக)",
+    "vatBase": "{{taxName, tax:ஜிஎஸ்டி}} அடிப்படை",
+    "vatBaseHigh": "முழு {{taxName, tax:ஜிஎஸ்டி}} அடிப்படை",
+    "vatBaseLow": "குறைந்த {{taxName, tax:ஜிஎஸ்டி}} அடிப்படை",
+    "vatHigh": "முழு {{taxName, tax:ஜிஎஸ்டி}}",
+    "vatLow": "குறைந்த {{taxName, tax:ஜிஎஸ்டி}}",
+    "totalVat": "மொத்த {{taxName, tax:ஜிஎஸ்டி}}",
+    "totalInclVat": "மொத்தம் ({{taxName, tax:ஜிஎஸ்டி}} உட்பட)"
   },
   "footer": {
     "page": "பக்கம் {{page}} / {{total}}",
@@ -215,7 +215,7 @@
     "approval": "ஒப்புதல்:",
     "images": "[{{count}} படம்]",
     "totalOffer": "இந்தப் பணியை நாங்கள் இந்தத் தொகைக்குச் செய்து தர முடியும்: {{amount}}",
-    "inclVatNote": "இந்தத் தொகையில் ஜிஎஸ்டி ({{rate}}) அடங்கும்.",
-    "inclVatNoteMixed": "இந்தத் தொகையில் ஜிஎஸ்டி அடங்கும்."
+    "inclVatNote": "இந்தத் தொகையில் {{taxName, tax:ஜிஎஸ்டி}} ({{rate}}) அடங்கும்.",
+    "inclVatNoteMixed": "இந்தத் தொகையில் {{taxName, tax:ஜிஎஸ்டி}} அடங்கும்."
   }
 }

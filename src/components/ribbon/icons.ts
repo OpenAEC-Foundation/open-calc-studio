@@ -122,6 +122,8 @@ export const percentIcon = `<svg aria-hidden="true" fill="none" stroke="currentC
 export const libraryIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 6.5C10.5 5 8.5 4.5 4 4.5v13c4.5 0 6.5.5 8 2 1.5-1.5 3.5-2 8-2v-13c-4.5 0-6.5.5-8 2zm0 0v13"/></svg>`;
 /** Kolom Hoeveelheid tonen of verbergen. */
 export const quantityIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="round" d="M9.5 4l-2 16m9-16l-2 16M4.5 9h16m-17 6h16"/></svg>`;
+/** Kolom Soort: een label (soort van een regel). */
+export const resourceTypeIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linejoin="round" d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.5" stroke-width="1.5"/></svg>`;
 /** Inklappen tot een niveau: pijlen naar een lijn toe. */
 export const collapseIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M8 4l4 4 4-4M8 20l4-4 4 4"/></svg>`;
 /** Eenvoudige weergave: alleen regels, geen kolommenwoud. */
@@ -131,3 +133,5 @@ export const logoIcon = `<svg aria-hidden="true" fill="none" stroke="currentColo
 /** Papierformaat met de naam erin. */
 export const pageA4Icon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="1.5" stroke-width="2"/><text x="12" y="15" text-anchor="middle" font-size="7.5" font-weight="bold" fill="currentColor" stroke="none">A4</text></svg>`;
 export const pageA3Icon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="1.5" stroke-width="2"/><text x="12" y="15" text-anchor="middle" font-size="7.5" font-weight="bold" fill="currentColor" stroke="none">A3</text></svg>`;
+export const pageLetterIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="1.5" stroke-width="2"/><text x="12" y="14.5" text-anchor="middle" font-size="6" font-weight="bold" fill="currentColor" stroke="none">LTR</text></svg>`;
+export const pageTabloidIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="1.5" stroke-width="2"/><text x="12" y="14.5" text-anchor="middle" font-size="6" font-weight="bold" fill="currentColor" stroke="none">TAB</text></svg>`;

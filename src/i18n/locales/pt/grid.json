@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "Cálculo",
+    "hours": "{{n}} h",
+    "rateUnused": "o salário por hora não conta: esta linha não tem norma",
+    "empty": "Escolha uma linha para ver o cálculo"
+  },
+  "tariefChoice": {
+    "title": "Grupo tarifário {{group}}",
+    "now": "Esta linha usa a norma como consumo: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Com um grupo tarifário, a norma passa a ser horas por {{unit}}. O que pretende fazer?",
+    "separate": "Adicionar uma linha de mão de obra separada",
+    "separateHint": "Esta linha fica em {{before}}. Abaixo é adicionada uma linha de mão de obra em horas com o grupo {{group}} ({{rate}} por hora). Em {{count}} preenche o número de horas.",
+    "titleRate": "Salário por hora próprio {{rate}}",
+    "questionRate": "Com um salário por hora, a norma passa a ser horas por {{unit}}. O que pretende?",
+    "separateHintRate": "Esta linha fica em {{before}}. Por baixo surge uma linha de mão de obra em horas com um salário de {{rate}} por hora. Em {{count}} indica as horas.",
+    "hours": "A norma passa a ser horas nesta linha",
+    "hoursHint": "{{type}} passa a {{qty}} × {{price}} = {{priced}}, mão de obra {{qty}} × {{norm}} h × {{rate}} = {{labour}}. No total {{after}}.",
+    "labourLine": "{{name}} (mão de obra)"
+  },
   "columns": {
     "id": "ID",
     "type": "Tipo",
@@ -22,7 +42,7 @@
     "paragraph": "Parágrafo",
     "norm": "Norma",
     "hours": "Horas",
-    "tarief": "Tarifa",
+    "tarief": "Salário/hora",
     "labour": "Mão de obra",
     "material": "Materiais",
     "equipment": "Equipamento",
@@ -30,7 +50,9 @@
     "subcontracting": "Subempr.",
     "costsPerUnit": "Custo un/d",
     "subtotal": "Subtotal",
-    "branch": "Variante"
+    "branch": "Variante",
+    "resourceType": "Tipo de custo",
+    "resourceTypeNone": "(nenhum)"
   },
   "abbr": {
     "code": "cód",
@@ -50,7 +72,7 @@
     "price": "preço",
     "norm": "norma",
     "hours": "h",
-    "tarief": "taxa",
+    "tarief": "sal/h",
     "labour": "mo",
     "material": "mat",
     "equipment": "equip",
@@ -58,7 +80,8 @@
     "subcontracting": "sub",
     "costsPerUnit": "c un/d",
     "subtotal": "subtot",
-    "branch": "var"
+    "branch": "var",
+    "resourceType": "tipo de custo"
   },
   "tooltips": {
     "quantity": "Número (nº)\nEm linhas de cálculo e artigos (ou artigos de controlo)\nNúmero adimensional",
@@ -75,7 +98,7 @@
     "wpPrice": "Preço por unidade / recurso",
     "wpNorm": "Rendimento",
     "wpHours": "Horas (calculadas: nº × norma)",
-    "wpTarief": "Grupo tarifário (A/B/C)",
+    "wpTarief": "Salário por hora: grupo A, B ou C (tarifa em Horas e acréscimos), ou escreva o seu próprio valor por hora",
     "wpLabour": "Custos de mão de obra\nSoma das linhas com resourceType=arbeid",
     "wpMaterial": "Custos de materiais\nSoma das linhas com resourceType=materiaal",
     "wpEquipment": "Custos de equipamento\nSoma das linhas com resourceType=materieel",
@@ -83,7 +106,8 @@
     "wpSubcontracting": "Custos de subempreitada\nSoma das linhas com resourceType=onderaannemer",
     "wpCostsPerUnit": "Custo por unidade/dia",
     "inschrijfVerrekenbaar": "Verba\nV=Revisível, A=Proposta\nN=Não revisível, F=Fictício",
-    "branch": "Variante do orçamento (ramo) — principal / ampliação / variante 1, etc."
+    "branch": "Variante do orçamento (ramo) — principal / ampliação / variante 1, etc.",
+    "resourceType": "Tipo da linha: mão de obra, material, equipamento, subempreitada ou verba provisória. Decide em que coluna fica o custo e se a linha tem horas."
   },
   "rowTypeAbbr": {
     "chapter": "capít",
@@ -105,10 +129,10 @@
   "expand": "Expandir",
   "collapse": "Reduzir",
   "vat": {
-    "lowBadge": "IVA reduzido",
-    "highBadge": "IVA normal",
-    "lowBadgeTitle": "Taxa de IVA reduzida — este elemento (incluindo as linhas subordinadas) conta para a base à taxa reduzida",
-    "highBadgeTitle": "Taxa de IVA normal (explícita) — exceção dentro de um elemento à taxa reduzida"
+    "lowBadge": "{{taxName, tax:IVA}} reduzido",
+    "highBadge": "{{taxName, tax:IVA}} normal",
+    "lowBadgeTitle": "Taxa de {{taxName, tax:IVA}} reduzida — este elemento (incluindo as linhas subordinadas) conta para a base à taxa reduzida",
+    "highBadgeTitle": "Taxa de {{taxName, tax:IVA}} normal (explícita) — exceção dentro de um elemento à taxa reduzida"
   },
   "row": {
     "dragHandleTitle": "Clique para selecionar a linha; arraste para a mover (também para outro capítulo)"
@@ -120,16 +144,17 @@
     "removeExcelLink": "Remover a ligação ao Excel",
     "linkQuantity": "🔗 Ligar a quantidade (folha de cálculo/PDF/IFC)…",
     "removeQuantityLink": "Remover a ligação da quantidade",
-    "vatInherit": "Herdar a taxa de IVA (normal por predefinição)",
-    "vatHigh": "Taxa de IVA normal",
-    "vatLow": "Taxa de IVA reduzida"
+    "vatInherit": "Herdar a taxa de {{taxName, tax:IVA}} (normal por predefinição)",
+    "vatHigh": "Taxa de {{taxName, tax:IVA}} normal",
+    "vatLow": "Taxa de {{taxName, tax:IVA}} reduzida"
   },
   "columnMenu": {
     "hideColumn": "Ocultar a coluna «{{name}}»",
     "hideColumns": "Ocultar {{count}} colunas",
     "cannotHide": "Esta coluna contém informação estrutural e não pode ser ocultada",
     "showHide": "Mostrar / ocultar colunas",
-    "showAll": "Mostrar todas as colunas"
+    "showAll": "Mostrar todas as colunas",
+    "explain": "Explicação da coluna {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Localizar…",
@@ -196,10 +221,10 @@
     "totalColumns": "Total das colunas:",
     "totalCostPrice": "Preço de custo total:",
     "rounding": "Arredondamento",
-    "totalExclVatInclMarkups": "Total sem IVA, com majorações:",
-    "totalInclVat": "Preço total com IVA:",
+    "totalExclVatInclMarkups": "Total sem {{taxName, tax:IVA}}, com majorações:",
+    "totalInclVat": "Preço total com {{taxName, tax:IVA}}:",
     "noTailCosts": "Nenhum custo indireto configurado",
-    "roundingStepTitle": "Passo para o arredondamento automático do total sem IVA",
+    "roundingStepTitle": "Passo para o arredondamento automático do total sem {{taxName, tax:IVA}}",
     "roundingNone": "sem arredondamento",
     "roundTo1": "para {{amount}}",
     "roundTo10": "para {{amount}}",
@@ -209,17 +234,20 @@
     "roundingAmountTitle": "Introduza um valor de arredondamento (lançamento de fecho fixo); deixe vazio para arredondar automaticamente",
     "over": "sobre",
     "basePlaceholder": "base",
-    "vatBaseComputedTitle": "Base calculada a partir dos elementos marcados como «IVA reduzido» (clique com o botão direito numa linha da grelha), proporcionalmente e com as majorações incluídas.",
-    "vatBaseManualTitle": "Base (valor sem IVA) à qual se aplica a taxa reduzida; a taxa normal aplica-se ao restante. Vazio = nenhuma parte à taxa reduzida. Sugestão: marque os elementos com o botão direito → Taxa de IVA reduzida.",
-    "finalAmountTitle": "Introduza o valor final sem IVA (com majorações): o arredondamento passa automaticamente a ser a diferença; deixe vazio para arredondar automaticamente",
+    "vatBaseComputedTitle": "Base calculada a partir dos elementos marcados como «{{taxName, tax:IVA}} reduzido» (clique com o botão direito numa linha da grelha), proporcionalmente e com as majorações incluídas.",
+    "vatBaseManualTitle": "Base (valor sem {{taxName, tax:IVA}}) à qual se aplica a taxa reduzida; a taxa normal aplica-se ao restante. Vazio = nenhuma parte à taxa reduzida. Sugestão: marque os elementos com o botão direito → Taxa de {{taxName, tax:IVA}} reduzida.",
+    "finalAmountTitle": "Introduza o valor final sem {{taxName, tax:IVA}} (com majorações): o arredondamento passa automaticamente a ser a diferença; deixe vazio para arredondar automaticamente",
     "noReducedRate": "{{country}} não tem taxa reduzida de {{name}} para a construção: as linhas marcadas com «Taxa de IVA reduzida» pagam {{rate}}%.",
     "roundingOff": "nenhum",
-    "roundingCustom": "próprio"
+    "roundingCustom": "próprio",
+    "hoursAllFixed": "Todas as horas deste capítulo ({{fixed}}) são fixas: não têm norma, por isso não são escaladas. Altere as horas nas próprias linhas.",
+    "hoursBelowFixed": "Este capítulo já tem {{fixed}} horas sem norma (por exemplo, unidade h com salário próprio). Elas não são escaladas, por isso digite pelo menos {{fixed}}."
   },
   "undo": {
+    "labourLine": "Adicionar linha de mão de obra",
     "moveRow": "Mover a linha",
     "moveToChapter": "Mover para o capítulo",
-    "vatRate": "Taxa de IVA",
+    "vatRate": "Taxa de {{taxName, tax:IVA}}",
     "excelLink": "Ligação ao Excel",
     "quantityLink": "Ligação da quantidade",
     "pickCode": "Escolher código",
@@ -233,8 +261,8 @@
     "totalHoursProrate": "Total de horas proporcionalmente",
     "tailPercentage": "Percentagem de majoração",
     "roundingAuto": "Arredondamento automático",
-    "vatBaseClear": "Limpar a base de IVA",
-    "vatBaseSet": "Definir a base de IVA",
+    "vatBaseClear": "Limpar a base de {{taxName, tax:IVA}}",
+    "vatBaseSet": "Definir a base de {{taxName, tax:IVA}}",
     "finalAmountSet": "Definir o valor final",
     "roundingStep": "Passo de arredondamento",
     "measurementLines": "Editar linhas de medição"

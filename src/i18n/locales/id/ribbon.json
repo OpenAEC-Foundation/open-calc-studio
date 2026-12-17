@@ -89,7 +89,9 @@
     "quantityTitle": "Tampilkan atau sembunyikan kolom Volume",
     "quantityUi2Title": "Tidak berlaku di UI-2: kolom Jam selalu ditampilkan",
     "optionSetName": "Set opsi {{n}}",
-    "optionName": "Opsi {{letter}}"
+    "optionName": "Opsi {{letter}}",
+    "resourceType": "Jenis biaya",
+    "resourceTypeTitle": "Tampilkan atau sembunyikan kolom Jenis biaya"
   },
   "budget": {
     "rows": "Baris",
@@ -241,7 +243,7 @@
   },
   "offerte": {
     "type": "JENIS",
-    "particulier": "Perorangan",
+    "particulier": "Perorangan{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "Sederhana",
     "sections": "BAGIAN",

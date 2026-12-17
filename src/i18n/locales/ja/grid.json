@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "計算",
+    "hours": "{{n}} h",
+    "rateUnused": "時給は計算に入りません：この行には歩掛りがありません",
+    "empty": "行を選ぶと計算が表示されます"
+  },
+  "tariefChoice": {
+    "title": "賃金等級 {{group}}",
+    "now": "この行は歩掛を使用量として計算しています：{{qty}} × {{norm}} × {{price}} = {{before}}。",
+    "question": "賃金等級を設定すると、歩掛は {{unit}} あたりの工数になります。どうしますか？",
+    "separate": "別の労務行を追加",
+    "separateHint": "この行は {{before}} のままです。その下にグループ {{group}}（1時間あたり {{rate}}）の時間単位の労務行が追加されます。{{count}} に時間数を入力します。",
+    "titleRate": "独自の時給 {{rate}}",
+    "questionRate": "時給を使うと、歩掛りは {{unit}} あたりの時間になります。どうしますか？",
+    "separateHintRate": "この行は {{before}} のままです。その下に時給 {{rate}} の時間単位の労務行が入ります。時間数は {{count}} に入力します。",
+    "hours": "歩掛をこの行の工数にする",
+    "hoursHint": "{{type}}は {{qty}} × {{price}} = {{priced}}、労務費は {{qty}} × {{norm}} h × {{rate}} = {{labour}}。合計 {{after}}。",
+    "labourLine": "{{name}}（労務）"
+  },
   "columns": {
     "id": "ID",
     "type": "種類",
@@ -22,7 +42,7 @@
     "paragraph": "節",
     "norm": "歩掛",
     "hours": "工数",
-    "tarief": "等級",
+    "tarief": "時給",
     "labour": "労務費",
     "material": "材料費",
     "equipment": "機械経費",
@@ -30,7 +50,9 @@
     "subcontracting": "下請",
     "costsPerUnit": "単位/日原価",
     "subtotal": "小計",
-    "branch": "分岐"
+    "branch": "分岐",
+    "resourceType": "種別",
+    "resourceTypeNone": "（なし）"
   },
   "abbr": {
     "code": "コード",
@@ -50,7 +72,7 @@
     "price": "価格",
     "norm": "歩掛",
     "hours": "工数",
-    "tarief": "等級",
+    "tarief": "時給",
     "labour": "労務",
     "material": "材料",
     "equipment": "機械",
@@ -58,7 +80,8 @@
     "subcontracting": "下請",
     "costsPerUnit": "単/日",
     "subtotal": "小計",
-    "branch": "分岐"
+    "branch": "分岐",
+    "resourceType": "種別"
   },
   "tooltips": {
     "quantity": "個数\n計算行と（管理）内訳項目で使用\n単位のない数値",
@@ -75,7 +98,7 @@
     "wpPrice": "単位あたり／資源あたりの価格",
     "wpNorm": "歩掛",
     "wpHours": "工数（自動計算：個数 × 歩掛）",
-    "wpTarief": "賃金等級（A/B/C）",
+    "wpTarief": "時給：グループ A、B、C（単価は「時間と加算」で設定）、または1時間あたりの金額を直接入力",
     "wpLabour": "労務費\nresourceType=arbeid の行の合計",
     "wpMaterial": "材料費\nresourceType=materiaal の行の合計",
     "wpEquipment": "機械経費\nresourceType=materieel の行の合計",
@@ -83,7 +106,8 @@
     "wpSubcontracting": "下請費用\nresourceType=onderaannemer の行の合計",
     "wpCostsPerUnit": "単位あたり／1 日あたりの原価",
     "inschrijfVerrekenbaar": "予備費\nV=精算対象、A=見積\nN=精算対象外、F=仮計上",
-    "branch": "積算バリアント（分岐）— main／拡張／バリアント 1 など"
+    "branch": "積算バリアント（分岐）— main／拡張／バリアント 1 など",
+    "resourceType": "行の種別：労務、材料、機械、下請、暫定額。費用が入る列と、その行に時間があるかを決めます。"
   },
   "rowTypeAbbr": {
     "chapter": "工種",
@@ -105,10 +129,10 @@
   "expand": "展開",
   "collapse": "折りたたむ",
   "vat": {
-    "lowBadge": "軽減税率",
-    "highBadge": "標準税率",
-    "lowBadgeTitle": "軽減消費税率 — この部分（下位の行を含む）は軽減税率の課税標準に算入されます",
-    "highBadgeTitle": "標準消費税率（明示指定）— 軽減税率の部分内での上書き設定"
+    "lowBadge": "軽減税率{{taxName, tax:__optional__}}",
+    "highBadge": "標準税率{{taxName, tax:__optional__}}",
+    "lowBadgeTitle": "軽減{{taxName, tax:消費税}}率 — この部分（下位の行を含む）は軽減税率の課税標準に算入されます",
+    "highBadgeTitle": "標準{{taxName, tax:消費税}}率（明示指定）— 軽減税率の部分内での上書き設定"
   },
   "row": {
     "dragHandleTitle": "クリックで行を選択、ドラッグで移動できます（他の章へも移動可）"
@@ -120,16 +144,17 @@
     "removeExcelLink": "Excel リンクを解除",
     "linkQuantity": "🔗 数量をリンク（スプレッドシート/PDF/IFC）…",
     "removeQuantityLink": "数量リンクを解除",
-    "vatInherit": "消費税率を継承（既定は標準税率）",
-    "vatHigh": "標準消費税率",
-    "vatLow": "軽減消費税率"
+    "vatInherit": "{{taxName, tax:消費税}}率を継承（既定は標準税率）",
+    "vatHigh": "標準{{taxName, tax:消費税}}率",
+    "vatLow": "軽減{{taxName, tax:消費税}}率"
   },
   "columnMenu": {
     "hideColumn": "列「{{name}}」を非表示",
     "hideColumns": "{{count}} 列を非表示",
     "cannotHide": "この列は構成情報を含むため非表示にできません",
     "showHide": "列の表示／非表示",
-    "showAll": "すべての列を表示"
+    "showAll": "すべての列を表示",
+    "explain": "{{name}} 列の説明"
   },
   "findReplace": {
     "searchPlaceholder": "検索…",
@@ -196,10 +221,10 @@
     "totalColumns": "列の合計：",
     "totalCostPrice": "原価合計：",
     "rounding": "端数処理",
-    "totalExclVatInclMarkups": "合計（消費税抜き・諸経費込み）：",
-    "totalInclVat": "総額（消費税込み）：",
+    "totalExclVatInclMarkups": "合計（{{taxName, tax:消費税}}抜き・諸経費込み）：",
+    "totalInclVat": "総額（{{taxName, tax:消費税}}込み）：",
     "noTailCosts": "諸経費が設定されていません",
-    "roundingStepTitle": "消費税抜き合計の自動端数処理の単位",
+    "roundingStepTitle": "{{taxName, tax:消費税}}抜き合計の自動端数処理の単位",
     "roundingNone": "端数処理なし",
     "roundTo1": "{{amount}} 単位",
     "roundTo10": "{{amount}} 単位",
@@ -209,17 +234,20 @@
     "roundingAmountTitle": "端数調整額を入力します（固定の調整額）。空欄にすると自動で端数処理します",
     "over": "対象",
     "basePlaceholder": "課税標準",
-    "vatBaseComputedTitle": "課税標準は「軽減税率」と印を付けた部分（表で行を右クリック）から諸経費込みで比例計算されます。",
-    "vatBaseManualTitle": "軽減税率を適用する課税標準（消費税抜き金額）。残りには標準税率が適用されます。空欄 = 軽減税率の対象なし。ヒント：右クリック →「軽減消費税率」で印を付けられます。",
-    "finalAmountTitle": "最終金額（消費税抜き・諸経費込み）を入力すると、端数調整額が自動的に差額になります。空欄にすると自動で端数処理します",
+    "vatBaseComputedTitle": "課税標準は「軽減税率」と印を付けた部分（表で行を右クリック）から諸経費込みで比例計算されます。{{taxName, tax:__optional__}}",
+    "vatBaseManualTitle": "軽減税率を適用する課税標準（{{taxName, tax:消費税}}抜き金額）。残りには標準税率が適用されます。空欄 = 軽減税率の対象なし。ヒント：右クリック →「軽減{{taxName, tax:消費税}}率」で印を付けられます。",
+    "finalAmountTitle": "最終金額（{{taxName, tax:消費税}}抜き・諸経費込み）を入力すると、端数調整額が自動的に差額になります。空欄にすると自動で端数処理します",
     "noReducedRate": "{{country}} には建設向けの軽減{{name}}率がありません。「軽減消費税率」が付いた行には {{rate}}% が適用されます。",
     "roundingOff": "なし",
-    "roundingCustom": "手入力"
+    "roundingCustom": "手入力",
+    "hoursAllFixed": "この章の時間（{{fixed}}）はすべて固定です。標準がないため、比例配分されません。時間は各行で変更してください。",
+    "hoursBelowFixed": "この章には標準なしの時間がすでに {{fixed}} 時間あります（例：独自の時給を持つ単位「時間」）。これらは比例配分されないため、{{fixed}} 以上を入力してください。"
   },
   "undo": {
+    "labourLine": "労務行を追加",
     "moveRow": "行の移動",
     "moveToChapter": "章へ移動",
-    "vatRate": "消費税率",
+    "vatRate": "{{taxName, tax:消費税}}率",
     "excelLink": "Excel リンク",
     "quantityLink": "数量リンク",
     "pickCode": "コードの選択",
@@ -233,8 +261,8 @@
     "totalHoursProrate": "総工数を比例配分",
     "tailPercentage": "諸経費率",
     "roundingAuto": "自動端数処理",
-    "vatBaseClear": "課税標準をクリア",
-    "vatBaseSet": "課税標準の設定",
+    "vatBaseClear": "課税標準をクリア{{taxName, tax:__optional__}}",
+    "vatBaseSet": "課税標準の設定{{taxName, tax:__optional__}}",
     "finalAmountSet": "最終金額の設定",
     "roundingStep": "端数処理の単位",
     "measurementLines": "数量明細行を編集"

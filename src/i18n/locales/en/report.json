@@ -151,13 +151,13 @@
     "subtotal1": "Subtotal 1",
     "subtotal2": "Subtotal 2",
     "directCosts": "Subtotal direct costs (cost price)",
-    "contractSumExclVat": "Contract sum excl. VAT",
-    "totalExclVat": "Total excl. VAT",
-    "totalInclVat": "Total incl. VAT",
-    "vatLowPct": "VAT low {{pct}}%",
-    "vatPct": "VAT {{pct}}%",
+    "contractSumExclVat": "Contract sum excl. {{taxName, tax:VAT}}",
+    "totalExclVat": "Total excl. {{taxName, tax:VAT}}",
+    "totalInclVat": "Total incl. {{taxName, tax:VAT}}",
+    "vatLowPct": "{{taxName, tax:VAT}} low {{pct}}%",
+    "vatPct": "{{taxName, tax:VAT}} {{pct}}%",
     "budgetTotal": "Budget total",
-    "budgetTotalExclVat": "Budget total (excl. VAT)"
+    "budgetTotalExclVat": "Budget total (excl. {{taxName, tax:VAT}})"
   },
   "summary": {
     "title": "Summary",
@@ -171,24 +171,24 @@
     "risk": "Risk:",
     "profit": "Profit:",
     "insurance": "Insurance:",
-    "vatLow": "VAT low:",
-    "vatHigh": "VAT high:",
-    "totalExclVat": "Total excl. VAT:",
-    "totalInclVat": "Total price incl. VAT:"
+    "vatLow": "{{taxName, tax:VAT}} low:",
+    "vatHigh": "{{taxName, tax:VAT}} high:",
+    "totalExclVat": "Total excl. {{taxName, tax:VAT}}:",
+    "totalInclVat": "Total price incl. {{taxName, tax:VAT}}:"
   },
   "staart": {
     "title": "Markups",
     "allCosts": "All costs",
     "transport": "(Carried forward)",
     "rounding": "Rounding",
-    "totalExclVat": "Total excl. VAT",
-    "vatBase": "VAT base",
-    "vatBaseHigh": "VAT base high",
-    "vatBaseLow": "VAT base low",
-    "vatHigh": "VAT high",
-    "vatLow": "VAT low",
-    "totalVat": "Total VAT",
-    "totalInclVat": "Total incl. VAT"
+    "totalExclVat": "Total excl. {{taxName, tax:VAT}}",
+    "vatBase": "{{taxName, tax:VAT}} base",
+    "vatBaseHigh": "{{taxName, tax:VAT}} base high",
+    "vatBaseLow": "{{taxName, tax:VAT}} base low",
+    "vatHigh": "{{taxName, tax:VAT}} high",
+    "vatLow": "{{taxName, tax:VAT}} low",
+    "totalVat": "Total {{taxName, tax:VAT}}",
+    "totalInclVat": "Total incl. {{taxName, tax:VAT}}"
   },
   "footer": {
     "page": "Page {{page}} / {{total}}",
@@ -215,7 +215,7 @@
     "approval": "Agreed:",
     "images": "[{{count}} img.]",
     "totalOffer": "We can carry out this work for: {{amount}}",
-    "inclVatNote": "This amount includes VAT ({{rate}}).",
-    "inclVatNoteMixed": "This amount includes VAT."
+    "inclVatNote": "This amount includes {{taxName, tax:VAT}} ({{rate}}).",
+    "inclVatNoteMixed": "This amount includes {{taxName, tax:VAT}}."
   }
 }

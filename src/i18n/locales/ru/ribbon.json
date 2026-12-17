@@ -91,7 +91,9 @@
     "quantityTitle": "Показать или скрыть столбец «Объём»",
     "quantityUi2Title": "Неприменимо в UI-2: столбец «Часы» остаётся всегда",
     "optionSetName": "Набор опций {{n}}",
-    "optionName": "Опция {{letter}}"
+    "optionName": "Опция {{letter}}",
+    "resourceType": "Вид",
+    "resourceTypeTitle": "Показать или скрыть столбец Вид"
   },
   "budget": {
     "rows": "Строки",
@@ -245,7 +247,7 @@
   },
   "offerte": {
     "type": "ТИП",
-    "particulier": "Частный",
+    "particulier": "Частный{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "Простое",
     "sections": "РАЗДЕЛЫ",

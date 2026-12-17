@@ -15,15 +15,11 @@ export interface TourText {
 }
 
 export type TourTexts = Record<string, TourText> & {
-  /** Added to the first card when the tour opened the sample estimate itself. */
+  /** Added to the first card (the ribbon) when the tour opened the sample estimate itself. */
   sample: TourText;
 };
 
 const en: TourTexts = {
-  intro: {
-    title: 'A short tour',
-    text: 'A walk along the screen in about a minute, so you know where everything is. Nothing in your estimate changes. Continue with **{next}**, or stop with `Esc`.',
-  },
   sample: {
     title: '',
     text: 'No estimate was open, so the sample estimate has been opened to show you around.',
@@ -63,10 +59,6 @@ const en: TourTexts = {
 };
 
 const nl: TourTexts = {
-  intro: {
-    title: 'Een korte rondleiding',
-    text: 'Een rondje langs het scherm in ongeveer een minuut, zodat je weet waar alles staat. Er verandert niets aan je begroting. Ga verder met **{next}**, of stop met `Esc`.',
-  },
   sample: {
     title: '',
     text: 'Er stond geen begroting open; daarom is de voorbeeldbegroting geopend om je rond te leiden.',

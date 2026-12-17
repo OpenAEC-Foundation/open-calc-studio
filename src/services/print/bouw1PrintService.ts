@@ -1,3 +1,5 @@
+import { cssPageSize, paperMm } from './paperSizes';
+import type { PageSize } from '@/state/slices/uiSlice';
 import { printFontCss } from './browserPrint';
 ﻿/**
  * Bouw 1 style begroting report generator.
@@ -15,6 +17,7 @@ import { effectiveTarieven, getStaartBreakdown } from '@/services/calculation/ca
 import { isStagartRowType } from '@/types/costModel';
 import { makeReportContext, type ReportContext } from '@/i18n/reportI18n';
 import { formatReportDate } from '@/utils/localDate';
+import { regelHours } from '@/services/calculation/labourHours';
 
 function esc(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -121,9 +124,14 @@ function computeBouw1Rows(items: CostItem[], schedule: CostSchedule): Bouw1Row[]
     if (item.rowType === 'regel') {
       // Uren volgens de canonieke normformule: aantal × norm / capaciteit
       // (zoals calculator.ts en urenProrate.ts — normFactor is een deler).
-      uren = (item.quantity ?? 0) * (item.normQuantity ?? 0);
-      if (item.normFactor != null && item.normFactor !== 0) uren /= item.normFactor;
-      if (item.normDivisor != null && item.normDivisor !== 0) uren /= item.normDivisor;
+      // Kolom Uren: dezelfde regel als het grid en Uren & opslagen
+      // (labourHours.ts), dus ook arbeid direct in uren en geen beton- of %-norm.
+      uren = regelHours(item);
+      // De loon/materiaal-schatting hieronder (regel zonder soort) blijft de
+      // norm als uren nemen, zodat de bedragen per kolom niet verschuiven.
+      let normUren = (item.quantity ?? 0) * (item.normQuantity ?? 0);
+      if (item.normFactor != null && item.normFactor !== 0) normUren /= item.normFactor;
+      if (item.normDivisor != null && item.normDivisor !== 0) normUren /= item.normDivisor;
 
       // Get tarief for this row
       const tg = item.tariefGroep ?? 'A';
@@ -144,7 +152,7 @@ function computeBouw1Rows(items: CostItem[], schedule: CostSchedule): Bouw1Row[]
         // No resource type set: if has normUnitPrice, try to figure from pricing
         if (item.normUnitPrice != null && item.normUnitPrice > 0) {
           // Has a unit price set: materiaal-like
-          const laborPart = uren * tarief;
+          const laborPart = normUren * tarief;
           if (laborPart > 0) {
             loon = laborPart;
             materiaal = total - laborPart;
@@ -152,8 +160,8 @@ function computeBouw1Rows(items: CostItem[], schedule: CostSchedule): Bouw1Row[]
           } else {
             materiaal = total;
           }
-        } else if (uren > 0) {
-          loon = uren * tarief;
+        } else if (normUren > 0) {
+          loon = normUren * tarief;
           if (total > loon) {
             materiaal = total - loon;
           } else {
@@ -270,7 +278,8 @@ export function buildBouw1Html(
   includeActions: boolean,
   companyInfo?: CompanyInfo,
   logoDataUrl?: string,
-  ctx: ReportContext = makeReportContext(),
+  ctx: ReportContext = makeReportContext(undefined, schedule.country ?? null),
+  paperSize: PageSize = 'A4',
 ): string {
   const fx = makeBouw1Fmt(ctx);
   const { t } = ctx;
@@ -358,7 +367,7 @@ export function buildBouw1Html(
 <meta charset="UTF-8">
 <title>${esc(t('views.budget'))} - ${esc(schedule.projectName || schedule.name)}</title>
 <style>
-${getBouw1Styles()}
+${getBouw1Styles(paperSize)}
 </style>
 </head>
 <body>
@@ -742,7 +751,8 @@ function buildSummarySection(
   </div>`;
 }
 
-function getBouw1Styles(): string {
+function getBouw1Styles(paperSize: PageSize): string {
+  const columnScale = (paperMm(paperSize, 'landscape').width - 28) / (297 - 28);
   return `
 /* OpenAEC Style Book â€” Design Tokens */
 ${printFontCss()}
@@ -765,7 +775,7 @@ ${printFontCss()}
 }
 
 @page {
-  size: A4 landscape;
+  size: ${cssPageSize(paperSize, 'landscape')};
   margin: 10mm 8mm 14mm 8mm;
   @bottom-right { content: counter(page) " / " counter(pages); font-family: 'Inter', sans-serif; font-size: 7pt; color: var(--oaec-text-secondary); }
 }
@@ -828,29 +838,29 @@ body {
 }
 
 /* Column widths (landscape A4 ~ 277mm printable = ~785pt) */
-.col-hst { width: 22px; text-align: left; }
-.col-par { width: 22px; text-align: left; }
-.col-nr { width: 22px; text-align: left; }
+.col-hst { width: ${(30 * columnScale).toFixed(2)}px; text-align: left; }
+.col-par { width: ${(36 * columnScale).toFixed(2)}px; text-align: left; }
+.col-nr { width: ${(30 * columnScale).toFixed(2)}px; text-align: left; }
 .col-desc { width: auto; text-align: left; white-space: normal; word-wrap: break-word; }
-.col-qty { width: 42px; text-align: right; }
-.col-unit { width: 22px; text-align: center; }
-.col-price { width: 52px; text-align: right; }
-.col-norm { width: 36px; text-align: right; }
-.col-uren { width: 42px; text-align: right; }
-.col-tar { width: 18px; text-align: center; }
-.col-loon { width: 56px; text-align: right; }
-.col-mat { width: 56px; text-align: right; }
-.col-meel { width: 52px; text-align: right; }
-.col-stel { width: 52px; text-align: right; }
-.col-ond { width: 52px; text-align: right; }
-.col-keh { width: 52px; text-align: right; }
-.col-sub { width: 56px; text-align: right; }
-.col-tot { width: 56px; text-align: right; }
+.col-qty { width: ${(42 * columnScale).toFixed(2)}px; text-align: right; }
+.col-unit { width: ${(30 * columnScale).toFixed(2)}px; text-align: center; }
+.col-price { width: ${(52 * columnScale).toFixed(2)}px; text-align: right; }
+.col-norm { width: ${(44 * columnScale).toFixed(2)}px; text-align: right; }
+.col-uren { width: ${(42 * columnScale).toFixed(2)}px; text-align: right; }
+.col-tar { width: ${(34 * columnScale).toFixed(2)}px; text-align: center; }
+.col-loon { width: ${(58 * columnScale).toFixed(2)}px; text-align: right; }
+.col-mat { width: ${(58 * columnScale).toFixed(2)}px; text-align: right; }
+.col-meel { width: ${(58 * columnScale).toFixed(2)}px; text-align: right; }
+.col-stel { width: ${(58 * columnScale).toFixed(2)}px; text-align: right; }
+.col-ond { width: ${(58 * columnScale).toFixed(2)}px; text-align: right; }
+.col-keh { width: ${(58 * columnScale).toFixed(2)}px; text-align: right; }
+.col-sub { width: ${(58 * columnScale).toFixed(2)}px; text-align: right; }
+.col-tot { width: ${(58 * columnScale).toFixed(2)}px; text-align: right; }
 
 .num { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* Header row â€” amber accent stripe */
-.header-row th {
+.bouw1-grid .header-row th {
   background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%);
   border-top: 2px solid var(--oaec-accent);
   border-bottom: 1px solid var(--oaec-accent);
@@ -858,9 +868,14 @@ body {
   font-size: 6.5pt;
   padding: 3px 3px;
   text-align: left;
+  vertical-align: bottom;
   color: var(--oaec-text);
-  text-transform: uppercase;
-  letter-spacing: 0.2px;
+  /* Koppen breken af in plaats van "C…": vertalingen zijn langer dan de NL-afkortingen. */
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 .header-row th.col-qty,
 .header-row th.col-price,

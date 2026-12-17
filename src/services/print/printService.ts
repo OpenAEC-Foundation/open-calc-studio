@@ -5,6 +5,7 @@ import { getStaartBreakdown } from '@/services/calculation/calculator';
 import { buildBouw1Html } from './bouw1PrintService';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { getReportContext, type ReportContext } from '@/i18n/reportI18n';
+import { cssPageSize, paperMm } from './paperSizes';
 import { formatReportDate } from '@/utils/localDate';
 import { buildMeasurementSheet } from '@/services/measurement/measurementSheet';
 import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
@@ -228,14 +229,12 @@ function buildHtml(
   // template; de browser-print (zonder Tauri) valt terug op de Bouw 1
   // HTML-builder als vangnet.
   if (view === 'bouw1' || view === 'ibis' || view === 'directie') {
-    return buildBouw1Html(schedule, items, includeActions, companyInfo, logoDataUrl, ctx);
+    return buildBouw1Html(schedule, items, includeActions, companyInfo, logoDataUrl, ctx, paperSize);
   }
-  const pageSizeCss = `${paperSize} ${orientation}`;
+  const pageSizeCss = cssPageSize(paperSize, orientation);
   const title = getViewTitle(view, t);
   // Calculate content height per page for page-break visualization
-  const pageHeightMm = orientation === 'landscape'
-    ? (paperSize === 'A3' ? 297 : 210)
-    : (paperSize === 'A3' ? 420 : 297);
+  const pageHeightMm = paperMm(paperSize, orientation).height;
   const pageContentHeightMm = pageHeightMm - 35; // 15mm top + 20mm bottom margin
   let columns = getColumnsForView(view, t, showHoeveelheid);
   // Verrekenbaar-kolom is optioneel (rapport-eigenschap); default aan.
@@ -596,7 +595,7 @@ ${!includeActions ? `<script>
 
 /** Print in the current page, including sandboxed host frames with allow-modals. */
 export async function printBudget(schedule: CostSchedule, items: CostItem[], view: ReportView, showHoeveelheid = true, companyInfo?: CompanyInfo, logoDataUrl?: string, orientation: PageOrientation = 'landscape', paperSize: PageSize = 'A4'): Promise<void> {
-  const ctx = await getReportContext();
+  const ctx = await getReportContext(undefined, schedule.country ?? null);
   await printHtmlInPage(buildHtml(ctx, schedule, items, view, false, showHoeveelheid, companyInfo, logoDataUrl, orientation, paperSize));
 }
 
@@ -606,6 +605,6 @@ export async function printBudget(schedule: CostSchedule, items: CostItem[], vie
  * (bv. "nl" of "en"); weglaten = instelling `reportLocale` / interfacetaal.
  */
 export async function generatePrintHtml(schedule: CostSchedule, items: CostItem[], view: ReportView, showHoeveelheid = true, companyInfo?: CompanyInfo, logoDataUrl?: string, orientation: PageOrientation = 'landscape', paperSize: PageSize = 'A4', reportLocale?: string): Promise<string> {
-  const ctx = await getReportContext(reportLocale);
+  const ctx = await getReportContext(reportLocale, schedule.country ?? null);
   return buildHtml(ctx, schedule, items, view, false, showHoeveelheid, companyInfo, logoDataUrl, orientation, paperSize);
 }

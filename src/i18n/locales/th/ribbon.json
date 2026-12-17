@@ -89,7 +89,9 @@
     "quantityTitle": "แสดงหรือซ่อนคอลัมน์ปริมาณ",
     "quantityUi2Title": "ไม่ใช้ใน UI-2: คอลัมน์ชั่วโมงจะแสดงอยู่เสมอ",
     "optionSetName": "ชุดตัวเลือก {{n}}",
-    "optionName": "ตัวเลือก {{letter}}"
+    "optionName": "ตัวเลือก {{letter}}",
+    "resourceType": "ประเภทต้นทุน",
+    "resourceTypeTitle": "แสดงหรือซ่อนคอลัมน์ประเภทต้นทุน"
   },
   "budget": {
     "rows": "แถว",
@@ -241,7 +243,7 @@
   },
   "offerte": {
     "type": "ประเภท",
-    "particulier": "ลูกค้าทั่วไป",
+    "particulier": "ลูกค้าทั่วไป{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "แบบย่อ",
     "sections": "หัวข้อ",

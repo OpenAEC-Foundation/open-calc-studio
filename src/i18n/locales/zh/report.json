@@ -151,13 +151,13 @@
     "subtotal1": "小计 1",
     "subtotal2": "小计 2",
     "directCosts": "直接费小计（成本价）",
-    "contractSumExclVat": "合同总价（不含增值税）",
-    "totalExclVat": "合计（不含增值税）",
-    "totalInclVat": "合计（含增值税）",
-    "vatLowPct": "低税率增值税 {{pct}}%",
-    "vatPct": "增值税 {{pct}}%",
+    "contractSumExclVat": "合同总价（不含{{taxName, tax:增值税}}）",
+    "totalExclVat": "合计（不含{{taxName, tax:增值税}}）",
+    "totalInclVat": "合计（含{{taxName, tax:增值税}}）",
+    "vatLowPct": "低税率{{taxName, tax:增值税}} {{pct}}%",
+    "vatPct": "{{taxName, tax:增值税}} {{pct}}%",
     "budgetTotal": "预算合计",
-    "budgetTotalExclVat": "预算合计（不含增值税）"
+    "budgetTotalExclVat": "预算合计（不含{{taxName, tax:增值税}}）"
   },
   "summary": {
     "title": "汇总",
@@ -171,24 +171,24 @@
     "risk": "风险：",
     "profit": "利润：",
     "insurance": "保险：",
-    "vatLow": "低税率增值税：",
-    "vatHigh": "标准税率增值税：",
-    "totalExclVat": "合计（不含增值税）：",
-    "totalInclVat": "总价（含增值税）："
+    "vatLow": "低税率{{taxName, tax:增值税}}：",
+    "vatHigh": "标准税率{{taxName, tax:增值税}}：",
+    "totalExclVat": "合计（不含{{taxName, tax:增值税}}）：",
+    "totalInclVat": "总价（含{{taxName, tax:增值税}}）："
   },
   "staart": {
     "title": "取费",
     "allCosts": "全部费用",
     "transport": "（承前页）",
     "rounding": "舍入",
-    "totalExclVat": "合计（不含增值税）",
-    "vatBase": "增值税计税基数",
-    "vatBaseHigh": "标准税率计税基数",
-    "vatBaseLow": "低税率计税基数",
-    "vatHigh": "标准税率增值税",
-    "vatLow": "低税率增值税",
-    "totalVat": "增值税合计",
-    "totalInclVat": "合计（含增值税）"
+    "totalExclVat": "合计（不含{{taxName, tax:增值税}}）",
+    "vatBase": "{{taxName, tax:增值税}}计税基数",
+    "vatBaseHigh": "标准税率计税基数{{taxName, tax:__optional__}}",
+    "vatBaseLow": "低税率计税基数{{taxName, tax:__optional__}}",
+    "vatHigh": "标准税率{{taxName, tax:增值税}}",
+    "vatLow": "低税率{{taxName, tax:增值税}}",
+    "totalVat": "{{taxName, tax:增值税}}合计",
+    "totalInclVat": "合计（含{{taxName, tax:增值税}}）"
   },
   "footer": {
     "page": "第 {{page}} 页 / 共 {{total}} 页",
@@ -215,7 +215,7 @@
     "approval": "同意确认：",
     "images": "[{{count}} 张图片]",
     "totalOffer": "我方可按以下金额承接本项工程：{{amount}}",
-    "inclVatNote": "本金额已含增值税（{{rate}}）。",
-    "inclVatNoteMixed": "本金额已含增值税。"
+    "inclVatNote": "本金额已含{{taxName, tax:增值税}}（{{rate}}）。",
+    "inclVatNoteMixed": "本金额已含{{taxName, tax:增值税}}。"
   }
 }

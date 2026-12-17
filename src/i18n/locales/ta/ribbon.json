@@ -89,7 +89,9 @@
     "quantityTitle": "அளவு நெடுவரிசையைக் காட்டு அல்லது மறை",
     "quantityUi2Title": "UI-2 இல் பொருந்தாது: மணிநேர நெடுவரிசை எப்போதும் இருக்கும்",
     "optionSetName": "விருப்பத் தொகுப்பு {{n}}",
-    "optionName": "விருப்பம் {{letter}}"
+    "optionName": "விருப்பம் {{letter}}",
+    "resourceType": "செலவு வகை",
+    "resourceTypeTitle": "செலவு வகை நெடுவரிசையைக் காட்டு அல்லது மறை"
   },
   "budget": {
     "rows": "வரிசைகள்",
@@ -241,7 +243,7 @@
   },
   "offerte": {
     "type": "வகை",
-    "particulier": "தனிநபர்",
+    "particulier": "தனிநபர்{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "எளிமை",
     "sections": "பிரிவுகள்",

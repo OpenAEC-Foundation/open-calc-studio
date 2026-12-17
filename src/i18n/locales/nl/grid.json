@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} u/{{unit}}",
+  "sumBar": {
+    "label": "Som",
+    "hours": "{{n}} u",
+    "rateUnused": "uurloon telt niet mee: deze regel heeft geen norm",
+    "empty": "Kies een regel om de som te zien"
+  },
+  "tariefChoice": {
+    "title": "Tariefgroep {{group}}",
+    "now": "Deze regel rekent met de norm als verbruik: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Met een tariefgroep wordt de norm uren per {{unit}}. Wat wil je?",
+    "separate": "Aparte arbeidsregel toevoegen",
+    "separateHint": "Deze regel blijft {{before}}. Eronder komt een arbeidsregel in uren met groep {{group}} ({{rate}} per uur). Bij {{count}} vul je het aantal uren in.",
+    "titleRate": "Eigen uurloon {{rate}}",
+    "questionRate": "Met een uurloon wordt de norm uren per {{unit}}. Wat wil je?",
+    "separateHintRate": "Deze regel blijft {{before}}. Eronder komt een arbeidsregel in uren met een uurloon van {{rate}}. Bij {{count}} vul je het aantal uren in.",
+    "hours": "De norm wordt uren op deze regel",
+    "hoursHint": "{{type}} wordt {{qty}} × {{price}} = {{priced}}, loon {{qty}} × {{norm}} u × {{rate}} = {{labour}}. Samen {{after}}.",
+    "labourLine": "{{name}} (arbeid)"
+  },
   "columns": {
     "id": "ID",
     "type": "Type",
@@ -22,7 +42,7 @@
     "paragraph": "Paragraaf",
     "norm": "Norm",
     "hours": "Uren",
-    "tarief": "Tar.",
+    "tarief": "Uurloon",
     "labour": "Loon",
     "material": "Materiaal",
     "equipment": "Materieel",
@@ -30,7 +50,9 @@
     "subcontracting": "Onderaann.",
     "costsPerUnit": "Kosten e/d",
     "subtotal": "Subtotaal",
-    "branch": "Variant"
+    "branch": "Variant",
+    "resourceType": "Soort",
+    "resourceTypeNone": "(geen)"
   },
   "abbr": {
     "code": "code",
@@ -50,7 +72,7 @@
     "price": "prijs",
     "norm": "norm",
     "hours": "uren",
-    "tarief": "tar",
+    "tarief": "uurl",
     "labour": "loon",
     "material": "mat",
     "equipment": "matrl",
@@ -58,7 +80,8 @@
     "subcontracting": "oa",
     "costsPerUnit": "k e/d",
     "subtotal": "subtot",
-    "branch": "branch"
+    "branch": "branch",
+    "resourceType": "soort"
   },
   "tooltips": {
     "quantity": "Aantal (aant)\nOp rekenregel en (bewakings)post\nDimensieloos getal",
@@ -74,16 +97,17 @@
     "paragraph": "Paragraafnummer",
     "wpPrice": "Prijs per eenheid / middel",
     "wpNorm": "Productienorm",
-    "wpHours": "Uren (berekend: aant × norm)",
-    "wpTarief": "Tariefgroep (A/B/C)",
-    "wpLabour": "Loonkosten\nSom van regels met resourceType=arbeid",
-    "wpMaterial": "Materiaalkosten\nSom van regels met resourceType=materiaal",
-    "wpEquipment": "Materieelkosten\nSom van regels met resourceType=materieel",
-    "wpProvisionalSum": "Stelpostkosten\nSom van regels met resourceType=overig",
-    "wpSubcontracting": "Onderaannemingskosten\nSom van regels met resourceType=onderaannemer",
-    "wpCostsPerUnit": "Kosten per eenheid/dag",
+    "wpHours": "Arbeidsuren\nregel: aant × norm, of het aantal bij arbeid in uur zonder norm\npost: som van de regels",
+    "wpTarief": "Uurloon: groep A, B of C (tarief in Uren en opslagen), of typ een eigen bedrag per uur",
+    "wpLabour": "Loonkosten\nregel: aantal × loon per eenheid; bij soort arbeid ook de prijs\nbij een onderaannemer leeg\npost en +: som van de regels eronder",
+    "wpMaterial": "Materiaalkosten\nregel met soort materiaal of zonder soort: het bedrag min het loon\npost en +: som van de regels eronder",
+    "wpEquipment": "Materieelkosten\nregel met soort materieel: het bedrag min het loon\npost en +: som van de regels eronder",
+    "wpProvisionalSum": "Stelpostkosten\nregel met soort overig: het bedrag min het loon\npost en +: som van de regels eronder",
+    "wpSubcontracting": "Onderaannemingskosten\nregel met soort onderaannemer: het hele bedrag\npost en +: som van de regels eronder",
+    "wpCostsPerUnit": "Kosten per eenheid\nregel: prijs + loon per eenheid\npost: bedrag ÷ aantal",
     "inschrijfVerrekenbaar": "Stelpost\nV=Verrekenbaar, A=Aanbod\nN=Niet verrekenbaar, F=Fictief",
-    "branch": "Begrotingsvariant (branch) — main / aanbouw / variant 1 etc."
+    "branch": "Begrotingsvariant (branch) — main / aanbouw / variant 1 etc.",
+    "resourceType": "Soort van de rekenregel: arbeid, materiaal, materieel, onderaanneming of stelpost. Bepaalt in welke kolom het geld staat en of de regel uren heeft."
   },
   "rowTypeAbbr": {
     "chapter": "hfdst",
@@ -105,10 +129,10 @@
   "expand": "Uitklappen",
   "collapse": "Inklappen",
   "vat": {
-    "lowBadge": "btw laag",
-    "highBadge": "btw hoog",
-    "lowBadgeTitle": "Btw laag tarief — dit onderdeel (incl. onderliggende regels) telt mee in de lage btw-grondslag",
-    "highBadgeTitle": "Btw hoog tarief (expliciet) — override binnen een laag-belast onderdeel"
+    "lowBadge": "{{taxName, tax:btw}} laag",
+    "highBadge": "{{taxName, tax:btw}} hoog",
+    "lowBadgeTitle": "{{taxName, tax:Btw}} laag tarief — dit onderdeel (incl. onderliggende regels) telt mee in de lage {{taxName, tax:btw}}-grondslag",
+    "highBadgeTitle": "{{taxName, tax:Btw}} hoog tarief (expliciet) — override binnen een laag-belast onderdeel"
   },
   "row": {
     "dragHandleTitle": "Klik om de rij te selecteren; sleep om te verplaatsen (ook naar een ander hoofdstuk)"
@@ -120,16 +144,17 @@
     "removeExcelLink": "Verwijder Excel-link",
     "linkQuantity": "🔗 Hoeveelheid linken (spreadsheet/PDF/IFC)...",
     "removeQuantityLink": "Verwijder hoeveelheid-link",
-    "vatInherit": "Btw-tarief erven (standaard hoog)",
-    "vatHigh": "Btw hoog tarief",
-    "vatLow": "Btw laag tarief"
+    "vatInherit": "{{taxName, tax:Btw}}-tarief erven (standaard hoog)",
+    "vatHigh": "{{taxName, tax:Btw}} hoog tarief",
+    "vatLow": "{{taxName, tax:Btw}} laag tarief"
   },
   "columnMenu": {
     "hideColumn": "Verberg kolom “{{name}}”",
     "hideColumns": "Verberg {{count}} kolommen",
     "cannotHide": "Deze kolom is nodig voor de structuur en kan niet verborgen worden",
     "showHide": "Kolommen tonen / verbergen",
-    "showAll": "Alle kolommen tonen"
+    "showAll": "Alle kolommen tonen",
+    "explain": "Uitleg over kolom {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Zoeken…",
@@ -196,10 +221,10 @@
     "totalColumns": "Totaal kolommen:",
     "totalCostPrice": "Totaal kostprijs:",
     "rounding": "Afronding",
-    "totalExclVatInclMarkups": "Totaal excl. btw. incl. opslagen:",
-    "totalInclVat": "Totaalprijs incl. btw.:",
+    "totalExclVatInclMarkups": "Totaal excl. {{taxName, tax:btw}}. incl. opslagen:",
+    "totalInclVat": "Totaalprijs incl. {{taxName, tax:btw}}.:",
     "noTailCosts": "Geen staartkosten ingesteld",
-    "roundingStepTitle": "Stap voor automatisch afronden van het totaal excl. btw",
+    "roundingStepTitle": "Stap voor automatisch afronden van het totaal excl. {{taxName, tax:btw}}",
     "roundingNone": "niet afronden",
     "roundTo1": "op {{amount}}",
     "roundTo10": "op {{amount}}",
@@ -209,17 +234,20 @@
     "roundingAmountTitle": "Afrondingsbedrag invullen (vaste sluitpost); leegmaken = automatisch afronden",
     "over": "over",
     "basePlaceholder": "grondslag",
-    "vatBaseComputedTitle": "Grondslag berekend uit de onderdelen die als \"Btw laag\" zijn gemarkeerd (rechtermuisknop op een rij in het grid), pro rata incl. opslagen.",
-    "vatBaseManualTitle": "Grondslag (bedrag excl. btw) waarover het lage tarief rekent; het hoge tarief rekent over de rest. Leegmaken = geen laag-belast deel. Tip: markeer onderdelen via rechtermuisknop → Btw laag tarief.",
-    "finalAmountTitle": "Eindbedrag excl. btw (incl. opslagen) invullen: de afronding wordt automatisch het verschil; leegmaken = automatisch afronden",
+    "vatBaseComputedTitle": "Grondslag berekend uit de onderdelen die als \"{{taxName, tax:Btw}} laag\" zijn gemarkeerd (rechtermuisknop op een rij in het grid), pro rata incl. opslagen.",
+    "vatBaseManualTitle": "Grondslag (bedrag excl. {{taxName, tax:btw}}) waarover het lage tarief rekent; het hoge tarief rekent over de rest. Leegmaken = geen laag-belast deel. Tip: markeer onderdelen via rechtermuisknop → {{taxName, tax:Btw}} laag tarief.",
+    "finalAmountTitle": "Eindbedrag excl. {{taxName, tax:btw}} (incl. opslagen) invullen: de afronding wordt automatisch het verschil; leegmaken = automatisch afronden",
     "noReducedRate": "{{country}} heeft geen verlaagd {{name}}-tarief voor de bouw: rijen op laag betalen {{rate}}%.",
     "roundingOff": "geen",
-    "roundingCustom": "eigen"
+    "roundingCustom": "eigen",
+    "hoursAllFixed": "De uren in dit hoofdstuk ({{fixed}}) staan allemaal vast: ze hebben geen norm, dus ze schalen niet mee. Pas de uren op de regels zelf aan.",
+    "hoursBelowFixed": "Dit hoofdstuk heeft al {{fixed}} uur zonder norm (bijvoorbeeld eenheid uur met een eigen uurloon). Die schalen niet mee, dus typ minstens {{fixed}}."
   },
   "undo": {
+    "labourLine": "Arbeidsregel toevoegen",
     "moveRow": "Verplaats rij",
     "moveToChapter": "Verplaats naar hoofdstuk",
-    "vatRate": "Btw-tarief",
+    "vatRate": "{{taxName, tax:Btw}}-tarief",
     "excelLink": "Excel link",
     "quantityLink": "Hoeveelheid link",
     "pickCode": "Codering kiezen",
@@ -233,8 +261,8 @@
     "totalHoursProrate": "Totaal uren naar rato",
     "tailPercentage": "Staartpercentage",
     "roundingAuto": "Afronding automatisch",
-    "vatBaseClear": "Btw-grondslag wissen",
-    "vatBaseSet": "Btw-grondslag invullen",
+    "vatBaseClear": "{{taxName, tax:Btw}}-grondslag wissen",
+    "vatBaseSet": "{{taxName, tax:Btw}}-grondslag invullen",
     "finalAmountSet": "Eindbedrag invullen",
     "roundingStep": "Afrondingsstap",
     "measurementLines": "Meetregels bewerken"

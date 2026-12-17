@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} jam/{{unit}}",
+  "sumBar": {
+    "label": "Pengiraan",
+    "hours": "{{n}} jam",
+    "rateUnused": "upah sejam tidak dikira: baris ini tiada norma",
+    "empty": "Pilih baris untuk melihat pengiraan"
+  },
+  "tariefChoice": {
+    "title": "Kumpulan kadar {{group}}",
+    "now": "Baris ini menggunakan norma sebagai penggunaan: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Dengan kumpulan kadar, norma menjadi jam per {{unit}}. Apakah yang anda mahu lakukan?",
+    "separate": "Tambah baris buruh berasingan",
+    "separateHint": "Baris ini kekal {{before}}. Di bawahnya ditambah baris buruh dalam jam dengan kumpulan {{group}} ({{rate}} sejam). Di {{count}} anda isi bilangan jam.",
+    "titleRate": "Upah sejam sendiri {{rate}}",
+    "questionRate": "Dengan upah sejam, norma menjadi jam bagi setiap {{unit}}. Apa yang anda mahu?",
+    "separateHintRate": "Baris ini kekal {{before}}. Di bawahnya ada baris buruh dalam jam dengan upah {{rate}} sejam. Isi bilangan jam di {{count}}.",
+    "hours": "Norma menjadi jam pada baris ini",
+    "hoursHint": "{{type}} menjadi {{qty}} × {{price}} = {{priced}}, buruh {{qty}} × {{norm}} jam × {{rate}} = {{labour}}. Jumlah {{after}}.",
+    "labourLine": "{{name}} (buruh)"
+  },
   "columns": {
     "id": "ID",
     "type": "Jenis",
@@ -22,7 +42,7 @@
     "paragraph": "Seksyen",
     "norm": "Norma",
     "hours": "Jam",
-    "tarief": "Kadar",
+    "tarief": "Upah/jam",
     "labour": "Buruh",
     "material": "Bahan",
     "equipment": "Peralatan",
@@ -30,7 +50,9 @@
     "subcontracting": "Subkon.",
     "costsPerUnit": "Kos u/h",
     "subtotal": "Jumlah kecil",
-    "branch": "Cabang"
+    "branch": "Cabang",
+    "resourceType": "Jenis kos",
+    "resourceTypeNone": "(tiada)"
   },
   "abbr": {
     "code": "kod",
@@ -50,7 +72,7 @@
     "price": "harga",
     "norm": "norma",
     "hours": "jam",
-    "tarief": "kadar",
+    "tarief": "upah",
     "labour": "buruh",
     "material": "bahan",
     "equipment": "alat",
@@ -58,7 +80,8 @@
     "subcontracting": "subkn",
     "costsPerUnit": "k u/h",
     "subtotal": "jumkcl",
-    "branch": "cabang"
+    "branch": "cabang",
+    "resourceType": "jenis kos"
   },
   "tooltips": {
     "quantity": "Bilangan (bil)\nPada baris pengiraan dan butiran (pemantauan)\nNombor tanpa unit",
@@ -75,7 +98,7 @@
     "wpPrice": "Harga bagi setiap unit / sumber",
     "wpNorm": "Norma pengeluaran",
     "wpHours": "Jam (dikira: bil × norma)",
-    "wpTarief": "Kumpulan kadar (A/B/C)",
+    "wpTarief": "Upah sejam: kumpulan A, B atau C (kadar dalam Jam dan tambahan), atau taip jumlah sejam anda sendiri",
     "wpLabour": "Kos buruh\nHasil tambah baris dengan resourceType=arbeid",
     "wpMaterial": "Kos bahan\nHasil tambah baris dengan resourceType=materiaal",
     "wpEquipment": "Kos peralatan\nHasil tambah baris dengan resourceType=materieel",
@@ -83,7 +106,8 @@
     "wpSubcontracting": "Kos subkontrak\nHasil tambah baris dengan resourceType=onderaannemer",
     "wpCostsPerUnit": "Kos bagi setiap unit/hari",
     "inschrijfVerrekenbaar": "Wang peruntukan\nV=boleh dikira semula, A=tawaran\nN=tidak boleh dikira semula, F=fiktif",
-    "branch": "Varian anggaran (cabang) — utama / lanjutan / varian 1 dsb."
+    "branch": "Varian anggaran (cabang) — utama / lanjutan / varian 1 dsb.",
+    "resourceType": "Jenis baris: buruh, bahan, jentera, subkontraktor atau peruntukan sementara. Menentukan lajur kos dan sama ada baris mempunyai jam."
   },
   "rowTypeAbbr": {
     "chapter": "bab  ",
@@ -105,10 +129,10 @@
   "expand": "Kembangkan",
   "collapse": "Runtuhkan",
   "vat": {
-    "lowBadge": "SST rendah",
-    "highBadge": "SST biasa",
-    "lowBadgeTitle": "Kadar SST rendah — bahagian ini (termasuk baris di bawahnya) dikira ke dalam asas kadar rendah",
-    "highBadgeTitle": "Kadar SST biasa (nyata) — pengecualian dalam bahagian berkadar rendah"
+    "lowBadge": "{{taxName, tax:SST}} rendah",
+    "highBadge": "{{taxName, tax:SST}} biasa",
+    "lowBadgeTitle": "Kadar {{taxName, tax:SST}} rendah — bahagian ini (termasuk baris di bawahnya) dikira ke dalam asas kadar rendah",
+    "highBadgeTitle": "Kadar {{taxName, tax:SST}} biasa (nyata) — pengecualian dalam bahagian berkadar rendah"
   },
   "row": {
     "dragHandleTitle": "Klik untuk memilih baris; seret untuk mengalihkannya (juga ke bab lain)"
@@ -120,16 +144,17 @@
     "removeExcelLink": "Buang pautan Excel",
     "linkQuantity": "🔗 Pautkan kuantiti (hamparan/PDF/IFC)...",
     "removeQuantityLink": "Buang pautan kuantiti",
-    "vatInherit": "Warisi kadar SST (lalai biasa)",
-    "vatHigh": "Kadar SST biasa",
-    "vatLow": "Kadar SST rendah"
+    "vatInherit": "Warisi kadar {{taxName, tax:SST}} (lalai biasa)",
+    "vatHigh": "Kadar {{taxName, tax:SST}} biasa",
+    "vatLow": "Kadar {{taxName, tax:SST}} rendah"
   },
   "columnMenu": {
     "hideColumn": "Sembunyikan lajur “{{name}}”",
     "hideColumns": "Sembunyikan {{count}} lajur",
     "cannotHide": "Lajur ini membawa maklumat struktur dan tidak boleh disembunyikan",
     "showHide": "Papar / sembunyikan lajur",
-    "showAll": "Papar semua lajur"
+    "showAll": "Papar semua lajur",
+    "explain": "Penerangan lajur {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Cari…",
@@ -196,10 +221,10 @@
     "totalColumns": "Jumlah mengikut lajur:",
     "totalCostPrice": "Jumlah harga kos:",
     "rounding": "Pembundaran",
-    "totalExclVatInclMarkups": "Jumlah tanpa SST termasuk kos tambahan:",
-    "totalInclVat": "Harga keseluruhan termasuk SST:",
+    "totalExclVatInclMarkups": "Jumlah tanpa {{taxName, tax:SST}} termasuk kos tambahan:",
+    "totalInclVat": "Harga keseluruhan termasuk {{taxName, tax:SST}}:",
     "noTailCosts": "Tiada kos tidak langsung ditetapkan",
-    "roundingStepTitle": "Langkah pembundaran automatik bagi jumlah tanpa SST",
+    "roundingStepTitle": "Langkah pembundaran automatik bagi jumlah tanpa {{taxName, tax:SST}}",
     "roundingNone": "tanpa pembundaran",
     "roundTo1": "kepada {{amount}}",
     "roundTo10": "kepada {{amount}}",
@@ -209,17 +234,20 @@
     "roundingAmountTitle": "Masukkan amaun pembundaran (butiran penutup tetap); kosongkan untuk membundarkan secara automatik",
     "over": "atas",
     "basePlaceholder": "asas",
-    "vatBaseComputedTitle": "Asas dikira daripada bahagian yang ditanda sebagai \"SST rendah\" (klik kanan pada baris dalam jadual), secara berkadar termasuk kos tambahan.",
-    "vatBaseManualTitle": "Asas (amaun tanpa SST) yang dikenakan kadar rendah; kadar biasa terpakai untuk bakinya. Kosong = tiada bahagian berkadar rendah. Petua: tandakan bahagian melalui klik kanan → Kadar SST rendah.",
-    "finalAmountTitle": "Masukkan amaun akhir tanpa SST (termasuk kos tambahan): pembundaran secara automatik menjadi bezanya; kosongkan untuk membundarkan secara automatik",
+    "vatBaseComputedTitle": "Asas dikira daripada bahagian yang ditanda sebagai \"{{taxName, tax:SST}} rendah\" (klik kanan pada baris dalam jadual), secara berkadar termasuk kos tambahan.",
+    "vatBaseManualTitle": "Asas (amaun tanpa {{taxName, tax:SST}}) yang dikenakan kadar rendah; kadar biasa terpakai untuk bakinya. Kosong = tiada bahagian berkadar rendah. Petua: tandakan bahagian melalui klik kanan → Kadar {{taxName, tax:SST}} rendah.",
+    "finalAmountTitle": "Masukkan amaun akhir tanpa {{taxName, tax:SST}} (termasuk kos tambahan): pembundaran secara automatik menjadi bezanya; kosongkan untuk membundarkan secara automatik",
     "noReducedRate": "{{country}} tiada kadar {{name}} rendah untuk pembinaan: baris yang ditanda \"Kadar SST rendah\" dikenakan {{rate}}%.",
     "roundingOff": "tiada",
-    "roundingCustom": "sendiri"
+    "roundingCustom": "sendiri",
+    "hoursAllFixed": "Semua jam dalam bab ini ({{fixed}}) adalah tetap: tiada norma, jadi tidak diskalakan. Tukar jam pada baris itu sendiri.",
+    "hoursBelowFixed": "Bab ini sudah mempunyai {{fixed}} jam tanpa norma (contohnya unit jam dengan upah sejam sendiri). Jam itu tidak diskalakan, jadi taip sekurang-kurangnya {{fixed}}."
   },
   "undo": {
+    "labourLine": "Tambah baris buruh",
     "moveRow": "Alih baris",
     "moveToChapter": "Alih ke bab",
-    "vatRate": "Kadar SST",
+    "vatRate": "Kadar {{taxName, tax:SST}}",
     "excelLink": "Pautan Excel",
     "quantityLink": "Pautan kuantiti",
     "pickCode": "Pilih kod",
@@ -233,8 +261,8 @@
     "totalHoursProrate": "Jumlah jam secara berkadar",
     "tailPercentage": "Peratusan kos tambahan",
     "roundingAuto": "Pembundaran automatik",
-    "vatBaseClear": "Kosongkan asas SST",
-    "vatBaseSet": "Tetapkan asas SST",
+    "vatBaseClear": "Kosongkan asas {{taxName, tax:SST}}",
+    "vatBaseSet": "Tetapkan asas {{taxName, tax:SST}}",
     "finalAmountSet": "Tetapkan amaun akhir",
     "roundingStep": "Langkah pembundaran",
     "measurementLines": "Sunting baris ukuran"

@@ -42,7 +42,9 @@
     "highContrastLight": "High contrast light",
     "assistant": "Chat assistant",
     "chatBubble": "Show the chat button at the bottom right",
-    "chatBubbleHelp": "When switched off, the assistant stays available in the workspace Prompt & Estimate."
+    "chatBubbleHelp": "When switched off, the assistant stays available in the workspace Prompt & Estimate.",
+    "estimate": "Estimate",
+    "sumBar": "Show the sum of the selected line below the grid"
   },
   "grid": {
     "general": "Grid",

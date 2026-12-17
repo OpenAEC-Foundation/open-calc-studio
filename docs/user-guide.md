@@ -18,14 +18,14 @@ To install the app, pick the installer for your computer under [Downloads](../RE
   - [Guided estimate](#guided-estimate)
 - Estimating
   - [Rows and structure](#rows-and-structure)
+  - [Columns and calculations](#columns-and-calculations)
+  - [Columns in UI-2 and hours](#columns-in-ui-2-and-hours)
   - [Editing and undo](#editing-and-undo)
   - [Hours and markups](#hours-and-markups)
   - [Price libraries](#price-libraries)
   - [Measurement lines](#measurement-lines)
   - [Example: measure and price a wall](#example-measure-and-price-a-wall)
   - [Variants](#variants)
-  - [From planning to an estimate](#from-planning-to-an-estimate)
-  - [Spreadsheets and Excel links](#spreadsheets-and-excel-links)
   - [Execution: record the work per term](#execution-record-the-work-per-term)
   - [Reading the figures in Execution](#reading-the-figures-in-execution)
   - [Lock a term in Execution](#lock-a-term-in-execution)
@@ -35,6 +35,7 @@ To install the app, pick the installer for your computer under [Downloads](../RE
 - Files and exchange
   - [Save, open and recover](#save-open-and-recover)
   - [Importing files](#importing-files)
+  - [From planning to an estimate](#from-planning-to-an-estimate)
   - [Exporting files](#exporting-files)
   - [Price sources and updates](#price-sources-and-updates)
 - Reports
@@ -42,6 +43,7 @@ To install the app, pick the installer for your computer under [Downloads](../RE
 - Drawings and models
   - [Quantities from a building model (IFC)](#quantities-from-a-building-model-ifc)
   - [Measuring on a PDF drawing](#measuring-on-a-pdf-drawing)
+  - [Spreadsheets and Excel links](#spreadsheets-and-excel-links)
   - [Where a quantity comes from](#where-a-quantity-comes-from)
 - Review and assistant
   - [Checking the estimate in the Review center](#checking-the-estimate-in-the-review-center)
@@ -230,6 +232,127 @@ The **Structure** panel on the left shows the estimate as a tree. Click a row to
 
 When the cursor is on a text line or blank line, the ribbon gets an extra tab, **Text Formatting**. There you make the text **Bold**, **Italic** or **Underline**, **Larger** or **Smaller**, align it **Left**, **Center** or **Right**, or **Clear formatting**.
 
+## Columns and calculations
+
+Read this page to find out how the amount of a line comes about, or what a column in **UI-1** or **Simple** means. **UI-2** and the hours are in [Columns in UI-2 and hours](#columns-in-ui-2-and-hours).
+
+An estimate has one set of numbers. The displays **UI-1**, **UI-2** and **Simple** show them with different columns. Switch under **Budget › Display**. To hide a column, right-click its header.
+
+### Calculation line and item
+
+The labour per unit decides how a calculation line is calculated:
+
+| Calculation line | Amount |
+|---|---|
+| without a norm, or with labour per unit | Count × (price + labour per unit) |
+| with a norm, without labour | Count × norm ÷ capacity × price |
+
+With a norm and a rate group, the labour per unit is norm ÷ capacity × rate of the group. Without a norm a line keeps its own labour, even when the group rate changes. That labour comes from an import, the sample estimate or the **Labour per unit** field in [Guided estimate](#guided-estimate). An empty capacity counts as 1.
+
+An estimate item adds up the amounts of the lines below it. Without lines, or when they add up to nothing, it uses its own price: Count × price. The unit price of an item is amount ÷ count, so a different count on an item with lines only changes the unit price.
+
+#### Example
+
+In the sample estimate, the item **Excavate building pit** (92 m³) has two lines:
+
+| Line | Calculation | Amount |
+|---|---|---|
+| Excavator, equipment | 18 h × € 80 | € 1,440.00 |
+| Groundworker, labour, group B, no norm | 14 h × € 60 own labour | € 840.00 |
+| The item | € 1,440 + € 840 | € 2,280.00 |
+
+The unit price of the item is € 2,280 ÷ 92 = € 24.78 per m³. The groundworker line has no norm, so it keeps its € 60, even when group B has a different rate.
+
+### Columns in every display
+
+| Column | What you see | Editable on |
+|---|---|---|
+| **ID** | Sequence number of the row | — |
+| **Type** | Kind of row, abbreviated (not in Simple) | — |
+| **No.** | Number from the structure (01, 01.01); a top-level chapter shows its code. Double-click to pick a STABU or NL-SfB code for **Code** | — |
+| **Description** | The text of the row | every row |
+| **Count** | Typed, from measurement lines (**Σ**) or from a link | calculation line, item |
+| **Unit** | m², h, pcs and so on | calculation line, item, text line |
+| **Cost type** | Labour, Material, Equipment, Subcontractor or Provisional sum: decides which column the amount goes to and whether there are hours. Show or hide it with **Budget › Display › Cost type**. Unit h does not make a line Labour by itself | calculation line |
+| **Branch** | Only when [variants](#variants) are on | — |
+
+### UI-1
+
+UI-1 shows how a line is calculated from norm and capacity.
+
+| Column | What you see | Editable on |
+|---|---|---|
+| **Code** | Your own code, for example from an import | every row |
+| **Prod. rate** | Norm per unit, for example hours per m² | calculation line |
+| **Prod. cap.** | Capacity, which divides the norm | calculation line |
+| **Quantity** | Line: Count × norm ÷ capacity. Item: its count | item (changes the count) |
+| **Adj.** | V adjustable, A offer, N not adjustable, F fictitious | chapter |
+| **Price/resource** | Price per unit of the resource; on an item its own price | calculation line, item |
+| **Unit price** | Line: the amount of the line. Estimate item: amount ÷ count. Monitoring item: sum of its lines | — |
+| **Amount** | Item and chapter: sum of everything below; empty on a calculation line | — |
+
+The **Quantity** button under **Budget › Display** shows or hides the Quantity column.
+
+### Simple
+
+Next to the common columns, Simple only has **Code**, **Price**, **Unit price** and **Total**, with the same meaning as above. The **Cost type** column is here too: choose **Labour** and the amount counts as labour, not as material. You do not see a norm or labour here, but a line still uses them. If Count × Price is not the Unit price, look in UI-1 (norm and capacity) or UI-2 (labour).
+
+The tender schedule is not a display of the grid but a report: **Reports › Tender schedule**. See [Reports, printing and PDF](#reports-printing-and-pdf).
+
+## Columns in UI-2 and hours
+
+Read this page when you work in **UI-2**: the amount split by type of cost, and the labour hours. How the amount of a line comes about is in [Columns and calculations](#columns-and-calculations).
+
+In UI-2 a chapter row only shows its number, codes and description; its totals are on the **+** row below it. Only top-level chapters get such a row. A paragraph counts in the **+** row of its chapter.
+
+### Columns
+
+| Column | What you see | Editable on |
+|---|---|---|
+| **Ch.** | Code of the top-level chapter | chapter. Type in Ch. on a paragraph row to change the paragraph's code |
+| **Paragraph** | Code of the paragraph | — |
+| **Price** | Price per unit; on an item its own price | calculation line, item |
+| **Norm** | Hours or consumption per unit | calculation line |
+| **Hours** | Labour hours, see below | the **+** row |
+| **Hourly wage** | Group A, B or C (the cell also shows the amount, e.g. C · 82), your own amount per hour, or empty; group rates in [Hours and markups](#hours-and-markups) | calculation line |
+| **Labour** to **Subcontr.** | The amount, split by type | — |
+| **Costs u/d** | Amount ÷ count, for line and item | — |
+| **Subtotal** | Line: its amount. Budget item: amount ÷ count. Monitoring item: sum of its lines. **+**: sum of Labour to Subcontr. | — |
+| **Total** | Item: its amount. **+**: the amount of the chapter. Empty on a calculation line | — |
+
+### Labour, Material, Equipment, Provisional and Subcontr.
+
+Every calculation line splits its amount over these columns:
+
+- **Labour** is Count × labour per unit. For cost type **Labour** the price is in Labour too.
+- For cost type **Equipment** the price goes to Equipment, for **Provisional sum** to Provisional. For **Material** and for a line without a cost type it goes to Material.
+- For cost type **Subcontractor** the whole amount goes to Subcontr.
+
+You choose the cost type in the **Cost type** column, see [Columns and calculations](#columns-and-calculations). You can also double-click a calculation line in one of these columns: **Labour** makes it Labour, **Material** Material, **Equipment** Equipment, **Provisional** Provisional sum and **Subcontr.** Subcontractor.
+
+### Costs u/d
+
+On a calculation line, **Costs u/d** is the price plus the labour per unit. When the line has a norm and no labour, it is norm ÷ capacity × price. Count × Costs u/d is always the amount under **Subtotal**.
+
+### Hours
+
+| Calculation line | Hours |
+|---|---|
+| with a norm and a rate group (any cost type; the group gives the labour) | Count × norm ÷ capacity |
+| with a norm, without a rate group, cost type **Labour** | Count × norm ÷ capacity |
+| without a norm, unit h, cost type **Labour** (or a rate group and no cost type) | the count |
+| all other lines (Material, Equipment, Subcontractor or Provisional sum without a group; a norm without cost type or group, such as kg per m² from UI-1; Labour in m² without a norm) | empty |
+| item and the **+** row | sum of the hours below, within the active variant |
+
+On a calculation line or item you do not type hours: you change **Count** or **Norm**. On a chapter's **+** row you can type hours; the norms below are then scaled pro rata. How that works is in [Hours and markups](#hours-and-markups).
+
+### Why is my number like this?
+
+- **Hours on an item are not the count of the item.** An item of 28 m² with 6 labour hours below it shows 6 under Hours; the 28 is under Count.
+- **Typing a norm in UI-2** on a line without a cost type and without a rate group makes it Labour; the amount is then under Labour. If the line has a price, it calculates Count × norm × price.
+- **Unit h does not make a line Labour by itself.** When you hire equipment by the hour, choose cost type **Equipment**. Choose **Labour** on a line in hours without a price and without a norm, and it gets rate group A and norm 1 and uses the rate of group A.
+- **Σ under Count.** The count of the item comes from its [measurement lines](#measurement-lines); the hours come from the calculation lines.
+
 ## Editing and undo
 
 This page explains how to change values in the grid, copy and move rows, undo mistakes and find text in a large estimate.
@@ -288,13 +411,14 @@ Use the **Hours & markups** view to set the hourly rates, check the total hours 
 
 ### Hours overview
 
-The upper table lists the hours of all calculation lines, per rate group (A, B and C). You choose the rate group of a line in the **Rate** column of the grid (display **UI-2**).
+The upper table lists the hours of all calculation lines, per rate group (A, B and C). You choose the rate group of a line in the **Hourly wage** column of the grid (display **UI-2**).
 
-- **Hours** is the count times the norm of the lines in that group.
+- **Hours** are the labour hours of the lines in that group. Which lines have hours is explained in [Columns in UI-2 and hours](#columns-in-ui-2-and-hours).
 - **Rate** is the hourly rate of the group. Type a new rate and the labour cost of every line with a norm in that group is recalculated.
-- **Total** is hours times rate.
+- **Total** is hours times rate; a line with its own hourly wage counts with that wage.
+- Lines with hours but no rate group are in the **no group** row.
 
-You can also type a new number of hours for a group, or for the total. The program then scales the norms of the lines in proportion. This is handy when you want to land on a known number of hours.
+You can also type a new number of hours for a group or for the total, or on a chapter's **+** row in UI-2. The program then scales the norms of the lines in proportion. This is handy when you want to land on a known number of hours. Hours without a norm (unit h, own hourly wage) are not scaled: they count as a fixed part, and a total lower than that fixed part is ignored. When a group has such hours, you cannot type the hours of that group or the total here; type them on the **+** row in UI-2.
 
 ### Markups
 
@@ -323,7 +447,7 @@ The amount at the top of the screen, **Estimate · excl. VAT**, is the total exc
 
 ### Expand the grid total
 
-Click the chevron on the total row below the estimate. It shows direct costs, markups (including legacy imported markups), rounding, total excluding VAT, total VAT and total including VAT. Without VAT it ends at the excluding-VAT total. Click **Markups** to open **Hours & markups**. The app remembers whether the breakdown is open; it works in all four grid views and follows the chosen variant.
+Click the chevron on the total row below the estimate. It shows direct costs, markups (including legacy imported markups), rounding, total excluding VAT, total VAT and total including VAT. Without VAT it ends at the excluding-VAT total. Click **Markups** to open **Hours & markups**. The app remembers whether the breakdown is open; it works in UI-1, UI-2 and Simple and follows the chosen variant.
 
 The breakdown reads the calculated amounts; it does not change VAT or prices. Independently rounded display amounts can differ by one smallest currency unit when added.
 
@@ -419,8 +543,9 @@ Use this example to follow a measured quantity through to its direct cost. Start
 6. Add a calculation line under the item with count `28` and resource price `5`, leaving production norm and labour price empty. Its direct cost is `140`. The parent quantity does not multiply the child amount again: the item sums its children and divides that amount by its quantity to show a unit price. These numbers illustrate the calculation, not market prices.
 7. Expand the grid's total row to inspect markups, rounding and VAT. Choose **Reports › Measurements** to report measurement lines. Save the native `.ifcCalc` file to retain editable measurements and links.
 
-Child resources with the same count as the item can scale when its measurement
-quantity changes. Check other factors yourself. Replacing a linked PDF, IFC or
+Child resources with the same count as the item scale along when the
+measurement lines change; they show an **↑** in the quantity cell. An `=` in a
+cell is only a calculator and does not create a reference. Check other factors yourself. Replacing a linked PDF, IFC or
 Excel quantity with measurement lines asks for confirmation. Save a copy first
 if you need the earlier source.
 
@@ -476,83 +601,6 @@ Choose the active variant in the status bar and inspect its items and totals.
 `main` is shared; a variant also includes its ancestors. A destination that
 would hide an unchanged parent is disabled: select the parent too. Assigning
 moves existing rows; it does not duplicate them into other alternatives.
-
-## From planning to an estimate
-
-If you made a planning in Open Planner Studio, you can open it here as an estimate. Its phases and tasks become the structure of the estimate, and the people and resources assigned to a task become lines with hours and a rate.
-
-### Opening a planning
-
-1. Save the planning in Open Planner Studio. That gives an .ifc file.
-2. Here, choose **File › Open** and pick that file. **File › Import › From IFC file** works too.
-3. Read the **Import notices** window: it says what was read and what was not.
-
-The planning opens as a new estimate. An estimate you had open stays as it was.
-
-### What comes over from the planning
-
-| In the planning | In the estimate |
-| --- | --- |
-| Phase | Chapter, with the same numbering |
-| Task | Estimate item with a quantity of 1 lump sum |
-| Milestone | Text row "Milestone: …" with the date |
-| People, crew, subcontractor, equipment | Line with hours × rate |
-| Material | Line with quantity per day × working days |
-| Fixed amount | Line with that amount |
-
-Calc works out hours the way the planner does: units per day × working days × hours per working day from the planning's calendar. Two people on a task of 5 working days of 8 hours give 80 hours, not 5 × 24. How a line was worked out, and the duration and dates of the task, are under **Notes** in the **Properties** panel.
-
-The rate is on the line itself. If a resource has no rate in the planning, the amount of that line is 0 until you enter a price. A task without assigned people or resources stays an empty item.
-
-### What you still do yourself
-
-A planning says how long work takes, not how much you build. So add yourself:
-
-- the quantities of the work, such as m² or m³;
-- material prices;
-- markups and VAT, in [Hours and markups](#hours-and-markups).
-
-Relations between tasks, calendars, constraints, baselines and progress do not come over. If the planning already has progress, the hours are the planned hours of the whole task.
-
-### Only a CSV
-
-You can read a CSV export from Open Planner Studio with **File › Import › Excel / CSV**. Calc recognises the file and skips the column mapping. A CSV holds only the tasks, without people, hours or rates, so open the .ifc file when you can.
-
-## Spreadsheets and Excel links
-
-Sometimes a quantity needs a side calculation that does not fit in measurement lines: a reinforcement schedule, a mix ratio, a count from a table. For that the estimate has its own spreadsheets, and a quantity can be linked to a cell in such a sheet or in an Excel file.
-
-### Spreadsheets in the estimate
-
-The sheets are saved with the estimate.
-
-- Open them with **Spreadsheets** in the menu on the left, or with **New sheet** on the **Spreadsheet** tab.
-- Each sheet has its own tab at the bottom. Click **+** to add one; right-click a tab to **Rename** or **Delete** it.
-- Type values or formulas in the cells. The **Spreadsheet** tab has buttons for bold, alignment, number format, decimals and text size.
-- **Back to estimate** takes you back to the estimate.
-
-### Link a quantity to a cell
-
-1. In the estimate, right-click the item or line whose quantity you want to link.
-2. Choose **🔗 Link quantity (spreadsheet/PDF/IFC)...**.
-3. On the **Spreadsheet** tab of the window, choose the **Sheet** and type the **Cell reference**, for example A5.
-4. Check the **Value** shown and click **Link cell**.
-
-The quantity takes the value of the cell, and a link icon shows in the quantity column. When you change the cell later, the quantity follows. To see where a quantity comes from, see [Quantity origin](#where-a-quantity-comes-from).
-
-To undo the link, right-click the row and choose **Remove quantity link**.
-
-### Link a quantity to an Excel file
-
-1. Right-click the row and choose **Link to Excel...**.
-2. Click **Choose file...** and pick an Excel file (.xlsx, .xls, .ods or .csv).
-3. Choose the sheet, click the cell and click **Select**.
-
-The value of the cell becomes the quantity. A cell with an Excel error, or a formula that was never calculated in Excel, has no usable value: open the file in Excel, save it and choose again.
-
-When the Excel file changes, click **Update Excel** on the **Budget** tab to read all linked cells again. This button appears once the estimate has an Excel link, and reading the files again works in the desktop app.
-
-> Measurement lines and a linked quantity do not go together: linking a quantity removes the measurement lines of that item, after asking first.
 
 ## Execution: record the work per term
 
@@ -912,6 +960,47 @@ When something could not be read exactly, the **Import notices** window lists wh
 
 An Excel or CSV file can be at most 64 MB, 100,000 rows, 1,024 columns and two million cells, and reading may take at most 30 seconds. A file above these limits gives a message and nothing is imported. Split the file, or remove sheets and columns you do not need.
 
+## From planning to an estimate
+
+If you made a planning in Open Planner Studio, you can open it here as an estimate. Its phases and tasks become the structure of the estimate, and the people and resources assigned to a task become lines with hours and a rate.
+
+### Opening a planning
+
+1. Save the planning in Open Planner Studio. That gives an .ifc file.
+2. Here, choose **File › Open** and pick that file. **File › Import › From IFC file** works too.
+3. Read the **Import notices** window: it says what was read and what was not.
+
+The planning opens as a new estimate. An estimate you had open stays as it was.
+
+### What comes over from the planning
+
+| In the planning | In the estimate |
+| --- | --- |
+| Phase | Chapter, with the same numbering |
+| Task | Estimate item with a quantity of 1 lump sum |
+| Milestone | Text row "Milestone: …" with the date |
+| People, crew, subcontractor, equipment | Line with hours × rate |
+| Material | Line with quantity per day × working days |
+| Fixed amount | Line with that amount |
+
+Calc works out hours the way the planner does: units per day × working days × hours per working day from the planning's calendar. Two people on a task of 5 working days of 8 hours give 80 hours, not 5 × 24. How a line was worked out, and the duration and dates of the task, are under **Notes** in the **Properties** panel.
+
+The rate is on the line itself. If a resource has no rate in the planning, the amount of that line is 0 until you enter a price. A task without assigned people or resources stays an empty item.
+
+### What you still do yourself
+
+A planning says how long work takes, not how much you build. So add yourself:
+
+- the quantities of the work, such as m² or m³;
+- material prices;
+- markups and VAT, in [Hours and markups](#hours-and-markups).
+
+Relations between tasks, calendars, constraints, baselines and progress do not come over. If the planning already has progress, the hours are the planned hours of the whole task.
+
+### Only a CSV
+
+You can read a CSV export from Open Planner Studio with **File › Import › Excel / CSV**. Calc recognises the file and skips the column mapping. A CSV holds only the tasks, without people, hours or rates, so open the .ifc file when you can.
+
 ## Exporting files
 
 Use **File › Export** when someone else needs your estimate in their own program: a client, a contractor or a colleague who works with other software. To keep working on the estimate yourself, save it with **File › Save**; to hand over a document to read, make a PDF in [Reports](#reports-printing-and-pdf).
@@ -1016,7 +1105,7 @@ When the estimate has variants, the report shows only the chosen variant. See [V
 
 In the **Display** group:
 
-- **A4** or **A3**, and **Portrait** or **Landscape**, set the paper.
+- **A4**, **A3**, **Letter** or **Tabloid**, and **Portrait** or **Landscape**, set the paper.
 - **Logos** sets the logo on the left and right of the header: the default logo or your own.
 - **Properties** opens the report properties.
 
@@ -1039,6 +1128,13 @@ In the browser version both open the browser's print window, where you can also 
 ### Report language
 
 Reports can be in another language than the program, for example when your client speaks another language. Open **File › Preferences** and choose the **Report language** on the **General** tab. **Same as interface** follows the language of the program.
+
+
+### Paper size and tax name
+
+Choose **A4**, **A3**, **Letter** or **Tabloid** in the report ribbon. Your choice is remembered for the next session. Without a saved choice, a project/computer country of Mexico or the United States starts on Letter; other countries start on A4. Bouw 1, Bouw 2 and Client budget keep their landscape layout on the chosen sheet. Quotation PDFs use the chosen sheet in portrait; A4 stationery is fitted without stretching.
+
+Tax labels follow the project country, for example GST for Australia. The report uses its own project's country even when another document is active. Changing the tax name does not change percentages or prices. A known tax name is not a verified tax-rate preset; Mexico's IVA name alone does not set a rate.
 
 ## Quantities from a building model (IFC)
 
@@ -1115,13 +1211,49 @@ The quantity and unit of that row become the measured value and follow the measu
 
 For measuring by hand with dimensions in the estimate itself, see [Measurement lines](#measurement-lines).
 
+## Spreadsheets and Excel links
+
+Sometimes a quantity needs a side calculation that does not fit in measurement lines: a reinforcement schedule, a mix ratio, a count from a table. For that the estimate has its own spreadsheets, and a quantity can be linked to a cell in such a sheet or in an Excel file.
+
+### Spreadsheets in the estimate
+
+The sheets are saved with the estimate.
+
+- Open them with **Spreadsheets** in the menu on the left, or with **New sheet** on the **Spreadsheet** tab.
+- Each sheet has its own tab at the bottom. Click **+** to add one; right-click a tab to **Rename** or **Delete** it.
+- Type values or formulas in the cells. The **Spreadsheet** tab has buttons for bold, alignment, number format, decimals and text size.
+- **Back to estimate** takes you back to the estimate.
+
+### Link a quantity to a cell
+
+1. In the estimate, right-click the item or line whose quantity you want to link.
+2. Choose **🔗 Link quantity (spreadsheet/PDF/IFC)...**.
+3. On the **Spreadsheet** tab of the window, choose the **Sheet** and type the **Cell reference**, for example A5.
+4. Check the **Value** shown and click **Link cell**.
+
+The quantity takes the value of the cell, and a link icon shows in the quantity column. When you change the cell later, the quantity follows. To see where a quantity comes from, see [Quantity origin](#where-a-quantity-comes-from).
+
+To undo the link, right-click the row and choose **Remove quantity link**.
+
+### Link a quantity to an Excel file
+
+1. Right-click the row and choose **Link to Excel...**.
+2. Click **Choose file...** and pick an Excel file (.xlsx, .xls, .ods or .csv).
+3. Choose the sheet, click the cell and click **Select**.
+
+The value of the cell becomes the quantity. A cell with an Excel error, or a formula that was never calculated in Excel, has no usable value: open the file in Excel, save it and choose again.
+
+When the Excel file changes, click **Update Excel** on the **Budget** tab to read all linked cells again. This button appears once the estimate has an Excel link, and reading the files again works in the desktop app.
+
+> Measurement lines and a linked quantity do not go together: linking a quantity removes the measurement lines of that item, after asking first.
+
 ## Where a quantity comes from
 
 Use this page when you want to know where a number in the estimate comes from: typed by hand, measured on a drawing, taken from a model or calculated in a spreadsheet.
 
 ### Opening the quantity origin
 
-A row whose quantity is linked to a source shows a small link symbol in its quantity cell. A row whose quantity is the sum of its measurement lines shows a **Σ**.
+A row whose quantity is linked to a source shows a small link symbol in its quantity cell. A row whose quantity is the sum of its measurement lines shows a **Σ**. A calculation line with exactly the quantity of its item shows an **↑**: it follows the item when the measurement lines change. Type another number there and the symbol goes away; the line no longer follows the item.
 
 1. Click the symbol in the quantity cell.
 2. The window **Quantity origin** opens.
@@ -1130,7 +1262,7 @@ You also find the same card in the **Properties** panel on the right when you se
 
 ### What the card tells you
 
-The card shows the current quantity and a label for the kind of source: **Manual entry**, **PDF measurement**, **IFC quantity**, **Spreadsheet cell**, **External Excel reference** or **Measurement lines**. Below that, depending on the source:
+The card shows the current quantity and a label for the kind of source: **Manual entry**, **PDF measurement**, **IFC quantity**, **Spreadsheet cell**, **External Excel reference**, **Measurement lines** or **Follows the item**. Below that, depending on the source:
 
 - **Sources** lists the drawing and page, the model elements or the cell the quantity comes from.
 - **Calculation / reference** shows the formula or cell reference.
@@ -1428,7 +1560,7 @@ Something does not work the way you expect? Look for your problem below. Still s
 
 **Some ribbon buttons are missing on the right.** The window is too narrow for the ribbon. Click the arrow at the end of the ribbon, or scroll with the mouse wheel over it.
 
-**My columns look different from a colleague's.** The grid has three displays: **UI-1**, **UI-2** and **Simple**. Switch under **Budget › Display**.
+**My columns look different from a colleague's.** The grid has three displays: **UI-1**, **UI-2** and **Simple**. Switch under **Budget › Display**. What each column means is explained in [Columns and calculations](#columns-and-calculations).
 
 **Text is too small or too large.** Press `Ctrl+=` or `Ctrl+-`, or use the zoom controls at the right of the status bar. `Ctrl+0` goes back to 100%.
 

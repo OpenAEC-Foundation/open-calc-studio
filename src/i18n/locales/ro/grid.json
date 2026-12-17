@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "Calcul",
+    "hours": "{{n}} h",
+    "rateUnused": "tariful orar nu contează: rândul nu are normă",
+    "empty": "Alege un rând pentru a vedea calculul"
+  },
+  "tariefChoice": {
+    "title": "Grupă de tarif {{group}}",
+    "now": "Această linie folosește norma drept consum: {{qty}} × {{norm}} × {{price}} = {{before}}.",
+    "question": "Cu o grupă de tarif, norma devine ore pe {{unit}}. Ce doriți să faceți?",
+    "separate": "Adaugă o linie de manoperă separată",
+    "separateHint": "Această linie rămâne {{before}}. Dedesubt se adaugă o linie de manoperă în ore cu grupa {{group}} ({{rate}} pe oră). La {{count}} completezi numărul de ore.",
+    "titleRate": "Tarif orar propriu {{rate}}",
+    "questionRate": "Cu un tarif orar, norma devine ore pe {{unit}}. Ce vrei?",
+    "separateHintRate": "Acest rând rămâne {{before}}. Dedesubt apare un rând de manoperă în ore cu un tarif orar de {{rate}}. La {{count}} completezi numărul de ore.",
+    "hours": "Norma devine ore pe această linie",
+    "hoursHint": "{{type}} devine {{qty}} × {{price}} = {{priced}}, manoperă {{qty}} × {{norm}} h × {{rate}} = {{labour}}. Total {{after}}.",
+    "labourLine": "{{name}} (manoperă)"
+  },
   "columns": {
     "id": "ID",
     "type": "Tip",
@@ -22,7 +42,7 @@
     "paragraph": "Paragraf",
     "norm": "Normă",
     "hours": "Ore",
-    "tarief": "Tarif",
+    "tarief": "Tarif orar",
     "labour": "Manoperă",
     "material": "Materiale",
     "equipment": "Utilaje",
@@ -30,7 +50,9 @@
     "subcontracting": "Subantr.",
     "costsPerUnit": "Cost u/z",
     "subtotal": "Subtotal",
-    "branch": "Ramură"
+    "branch": "Ramură",
+    "resourceType": "Tip cost",
+    "resourceTypeNone": "(niciunul)"
   },
   "abbr": {
     "code": "cod",
@@ -58,7 +80,8 @@
     "subcontracting": "sub",
     "costsPerUnit": "c u/z",
     "subtotal": "subtot",
-    "branch": "ram"
+    "branch": "ram",
+    "resourceType": "tip cost"
   },
   "tooltips": {
     "quantity": "Bucăți (buc)\nPe liniile de calcul și pe articolele (de urmărire)\nNumăr adimensional",
@@ -75,7 +98,7 @@
     "wpPrice": "Preț pe unitate / pe resursă",
     "wpNorm": "Normă de producție",
     "wpHours": "Ore (calculate: buc × normă)",
-    "wpTarief": "Grupă de tarif (A/B/C)",
+    "wpTarief": "Tarif orar: grupa A, B sau C (tarif în Ore și adaosuri), sau scrie propria sumă pe oră",
     "wpLabour": "Cheltuieli de manoperă\nSuma liniilor cu resourceType=arbeid",
     "wpMaterial": "Cheltuieli cu materiale\nSuma liniilor cu resourceType=materiaal",
     "wpEquipment": "Cheltuieli cu utilaje\nSuma liniilor cu resourceType=materieel",
@@ -83,7 +106,8 @@
     "wpSubcontracting": "Cheltuieli de subantrepriză\nSuma liniilor cu resourceType=onderaannemer",
     "wpCostsPerUnit": "Cost pe unitate/zi",
     "inschrijfVerrekenbaar": "Sumă provizionată\nV=Decontabil, A=Ofertă\nN=Nedecontabil, F=Fictiv",
-    "branch": "Variantă de deviz (ramură) — principală / extindere / varianta 1 etc."
+    "branch": "Variantă de deviz (ramură) — principală / extindere / varianta 1 etc.",
+    "resourceType": "Tipul liniei: manoperă, material, utilaj, subantrepriză sau sumă provizorie. Decide în ce coloană intră costul și dacă linia are ore."
   },
   "rowTypeAbbr": {
     "chapter": "capit",
@@ -105,10 +129,10 @@
   "expand": "Extindere",
   "collapse": "Restrângere",
   "vat": {
-    "lowBadge": "TVA redus",
-    "highBadge": "TVA standard",
-    "lowBadgeTitle": "Cotă redusă de TVA — această parte (inclusiv liniile incluse) intră în baza cu TVA redus",
-    "highBadgeTitle": "Cotă standard de TVA (explicit) — excepție în interiorul unei părți cu cotă redusă"
+    "lowBadge": "{{taxName, tax:TVA}} redus",
+    "highBadge": "{{taxName, tax:TVA}} standard",
+    "lowBadgeTitle": "Cotă redusă de {{taxName, tax:TVA}} — această parte (inclusiv liniile incluse) intră în baza cu {{taxName, tax:TVA}} redus",
+    "highBadgeTitle": "Cotă standard de {{taxName, tax:TVA}} (explicit) — excepție în interiorul unei părți cu cotă redusă"
   },
   "row": {
     "dragHandleTitle": "Faceți clic pentru a selecta rândul; trageți pentru a-l muta (inclusiv în alt capitol)"
@@ -120,16 +144,17 @@
     "removeExcelLink": "Eliminare legătură Excel",
     "linkQuantity": "🔗 Legare cantitate (foaie de calcul/PDF/IFC)...",
     "removeQuantityLink": "Eliminare legătură cantitate",
-    "vatInherit": "Moștenire cotă TVA (implicit standard)",
-    "vatHigh": "Cotă standard de TVA",
-    "vatLow": "Cotă redusă de TVA"
+    "vatInherit": "Moștenire cotă {{taxName, tax:TVA}} (implicit standard)",
+    "vatHigh": "Cotă standard de {{taxName, tax:TVA}}",
+    "vatLow": "Cotă redusă de {{taxName, tax:TVA}}"
   },
   "columnMenu": {
     "hideColumn": "Ascundere coloană „{{name}}”",
     "hideColumns": "Ascundere a {{count}} coloane",
     "cannotHide": "Această coloană conține informații structurale și nu poate fi ascunsă",
     "showHide": "Afișare / ascundere coloane",
-    "showAll": "Afișare toate coloanele"
+    "showAll": "Afișare toate coloanele",
+    "explain": "Explicația coloanei {{name}}"
   },
   "findReplace": {
     "searchPlaceholder": "Găsire…",
@@ -196,10 +221,10 @@
     "totalColumns": "Totaluri pe coloane:",
     "totalCostPrice": "Preț de cost total:",
     "rounding": "Rotunjire",
-    "totalExclVatInclMarkups": "Total fără TVA, cu adaosuri:",
-    "totalInclVat": "Preț total cu TVA:",
+    "totalExclVatInclMarkups": "Total fără {{taxName, tax:TVA}}, cu adaosuri:",
+    "totalInclVat": "Preț total cu {{taxName, tax:TVA}}:",
     "noTailCosts": "Nu sunt configurate cheltuieli indirecte",
-    "roundingStepTitle": "Pasul de rotunjire automată a totalului fără TVA",
+    "roundingStepTitle": "Pasul de rotunjire automată a totalului fără {{taxName, tax:TVA}}",
     "roundingNone": "fără rotunjire",
     "roundTo1": "la {{amount}}",
     "roundTo10": "la {{amount}}",
@@ -209,17 +234,20 @@
     "roundingAmountTitle": "Introduceți o valoare de rotunjire (poziție finală fixă); lăsați gol pentru rotunjire automată",
     "over": "la",
     "basePlaceholder": "bază",
-    "vatBaseComputedTitle": "Baza este calculată din părțile marcate ca „TVA redus” (clic dreapta pe un rând din tabel), proporțional și cu adaosuri incluse.",
-    "vatBaseManualTitle": "Baza (valoare fără TVA) căreia i se aplică cota redusă; restului i se aplică cota standard. Gol = nicio parte cu cotă redusă. Sfat: marcați părțile prin clic dreapta → Cotă redusă de TVA.",
-    "finalAmountTitle": "Introduceți valoarea finală fără TVA (cu adaosuri): rotunjirea devine automat diferența; lăsați gol pentru rotunjire automată",
+    "vatBaseComputedTitle": "Baza este calculată din părțile marcate ca „{{taxName, tax:TVA}} redus” (clic dreapta pe un rând din tabel), proporțional și cu adaosuri incluse.",
+    "vatBaseManualTitle": "Baza (valoare fără {{taxName, tax:TVA}}) căreia i se aplică cota redusă; restului i se aplică cota standard. Gol = nicio parte cu cotă redusă. Sfat: marcați părțile prin clic dreapta → Cotă redusă de {{taxName, tax:TVA}}.",
+    "finalAmountTitle": "Introduceți valoarea finală fără {{taxName, tax:TVA}} (cu adaosuri): rotunjirea devine automat diferența; lăsați gol pentru rotunjire automată",
     "noReducedRate": "{{country}} nu are o cotă redusă de {{name}} pentru construcții: rândurile marcate cu „Cotă redusă de TVA” plătesc {{rate}}%.",
     "roundingOff": "fără",
-    "roundingCustom": "propriu"
+    "roundingCustom": "propriu",
+    "hoursAllFixed": "Toate orele din acest capitol ({{fixed}}) sunt fixe: nu au normă, deci nu se scalează. Modificați orele direct pe rânduri.",
+    "hoursBelowFixed": "Acest capitol are deja {{fixed}} ore fără normă (de exemplu unitatea h cu tarif orar propriu). Acestea nu se scalează, așa că introduceți cel puțin {{fixed}}."
   },
   "undo": {
+    "labourLine": "Adaugă linie de manoperă",
     "moveRow": "Mutare rând",
     "moveToChapter": "Mutare în capitol",
-    "vatRate": "Cotă TVA",
+    "vatRate": "Cotă {{taxName, tax:TVA}}",
     "excelLink": "Legătură Excel",
     "quantityLink": "Legătură cantitate",
     "pickCode": "Alegere cod",
@@ -233,8 +261,8 @@
     "totalHoursProrate": "Total ore proporțional",
     "tailPercentage": "Procent adaos",
     "roundingAuto": "Rotunjire automată",
-    "vatBaseClear": "Ștergere bază TVA",
-    "vatBaseSet": "Setare bază TVA",
+    "vatBaseClear": "Ștergere bază {{taxName, tax:TVA}}",
+    "vatBaseSet": "Setare bază {{taxName, tax:TVA}}",
     "finalAmountSet": "Setare valoare finală",
     "roundingStep": "Pas de rotunjire",
     "measurementLines": "Editează liniile de măsurătoare"

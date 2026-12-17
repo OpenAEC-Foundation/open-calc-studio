@@ -13,6 +13,7 @@ import { useGridEditing } from './useGridEditing';
 import { useAppStore } from '@/state/appStore';
 import { ROW_HEIGHT, getColumnWidth, getColumnsForView, hiddenByQuantityToggle, isCellEditable, isColumnHidden, isHoursColumn } from './gridConstants';
 import { GridTotals } from './GridTotals';
+import { GridSumBar } from './GridSumBar';
 import { isFooterRow, computeParentIds } from '@/services/grid/gridRows';
 import { computeResourceTotals } from '@/services/grid/resourceTotals';
 import { computeHideTotalSet } from '@/services/grid/hideTotal';
@@ -32,6 +33,7 @@ import { useVariantItems } from '@/hooks/useVariantItems';
 import { useEditingMeasurementPost } from './measurementEditing';
 import { MeasurementLinesBlock, MEASUREMENT_TRAILING, MEASUREMENT_VIEWS, measurementBlockHeight, measurementMinWidth } from './MeasurementLinesBlock';
 import { hasMeasurementLines } from '@/services/measurement/measurementLines';
+import TariefChoiceDialog from './TariefChoiceDialog';
 
 const HEADER_HEIGHT = ROW_HEIGHT * 2;
 
@@ -53,6 +55,7 @@ export const CostGrid: React.FC = () => {
     scrollTop,
     viewportHeight,
     showHoeveelheid,
+    showSoort,
     gridZoom,
     setGridZoom,
     setScrollTop,
@@ -141,11 +144,11 @@ export const CostGrid: React.FC = () => {
   const hiddenColumns = useAppStore((s) => s.hiddenColumns);
   const effectiveColumnWidths = useMemo(() => {
     return columns.map((col) => {
-      if (hiddenByQuantityToggle(col.key, gridView, showHoeveelheid)) return 0;
+      if (hiddenByQuantityToggle(col.key, gridView, showHoeveelheid, showSoort)) return 0;
       if (isColumnHidden(hiddenColumns, gridView, col.key)) return 0;
       return getColumnWidth(columnWidths, gridView, col);
     });
-  }, [columns, columnWidths, showHoeveelheid, hiddenColumns, gridView]);
+  }, [columns, columnWidths, showHoeveelheid, showSoort, hiddenColumns, gridView]);
 
   // Compute resource totals (only in wpcalc view)
   const resourceTotalsMap = useMemo(() => {
@@ -565,12 +568,14 @@ export const CostGrid: React.FC = () => {
   }, [getSelectedRowIndices, visibleItems, moveItems, pushHistory, items]);
 
   const isWpcalcView = gridView === 'wpcalc';
+  const showSumBar = useAppStore((s) => s.settings.showSumBar === true);
   // The grid is its own bottom-nav tab now; "Uren & Staart" is a separate
   // content view (UrenStaartView), so the grid always renders here.
   const showGrid = true;
 
   return (
     <div className={`cost-grid-wrapper${isWpcalcView ? ' grid-view-wpcalc-wrapper' : ''}`}>
+      <TariefChoiceDialog />
       <FindReplaceDialog
         open={showFindReplace}
         onClose={() => {
@@ -680,6 +685,7 @@ export const CostGrid: React.FC = () => {
           />
         )}
       </div>
+      {showSumBar && <GridSumBar item={visibleItems[activeRow]} />}
       <ExcelCellPicker
         open={!!excelPickerItem}
         initialLink={excelPickerItem?.excelLink}

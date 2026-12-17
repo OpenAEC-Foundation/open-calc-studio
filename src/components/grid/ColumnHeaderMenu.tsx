@@ -4,6 +4,8 @@ import type { GridColumn } from '@/types/costModel';
 import { useAppStore } from '@/state/appStore';
 import type { GridView } from '@/state/slices/uiSlice';
 import { hiddenByQuantityToggle, isColumnHideable, isColumnHidden } from './gridConstants';
+import { columnHelpTarget } from '@/help/columnHelp';
+import { requestHelp } from '@/help/helpNavigation';
 
 interface Props {
   x: number;
@@ -27,10 +29,13 @@ export const ColumnHeaderMenu: React.FC<Props> = ({ x, y, column, columns, selec
   // De lintknop Hoeveelheid verbergt dezelfde kolom langs een andere weg; het menu toont en herstelt beide.
   const showHoeveelheid = useAppStore((s) => s.showHoeveelheid);
   const toggleHoeveelheid = useAppStore((s) => s.toggleHoeveelheid);
-  const viaRibbon = (key: string) => hiddenByQuantityToggle(key, gridView as GridView, showHoeveelheid);
+  const showSoort = useAppStore((s) => s.showSoort);
+  const toggleSoort = useAppStore((s) => s.toggleSoort);
+  const viaRibbon = (key: string) => hiddenByQuantityToggle(key, gridView as GridView, showHoeveelheid, showSoort);
+  const showViaRibbon = (key: string) => (key === 'resourceType' ? toggleSoort() : toggleHoeveelheid());
   const isHidden = (key: string) => isColumnHidden(hiddenColumns, gridView, key) || viaRibbon(key);
   const show = (key: string) => {
-    if (viaRibbon(key)) toggleHoeveelheid();
+    if (viaRibbon(key)) showViaRibbon(key);
     if (isColumnHidden(hiddenColumns, gridView, key)) setColumnHidden(gridView, key, false);
   };
 
@@ -75,6 +80,19 @@ export const ColumnHeaderMenu: React.FC<Props> = ({ x, y, column, columns, selec
     <div ref={menuRef} className="grid-context-menu column-header-menu" style={{ left: x, top: y }}>
       <button
         className="grid-context-menu-item"
+        onClick={() => {
+          const target = columnHelpTarget(column.key, gridView);
+          requestHelp(target.topicId, { section: target.section, term: column.label });
+          onClose();
+        }}
+      >
+        <span>{t('columnMenu.explain', { name: column.label })}</span>
+      </button>
+
+      <div className="grid-context-menu-separator" />
+
+      <button
+        className="grid-context-menu-item"
         disabled={teVerbergen.length === 0}
         title={teVerbergen.length === 0 ? t('columnMenu.cannotHide') : undefined}
         onClick={() => {
@@ -112,7 +130,7 @@ export const ColumnHeaderMenu: React.FC<Props> = ({ x, y, column, columns, selec
         disabled={!anyHidden}
         onClick={() => {
           showAllColumns(gridView);
-          if (columns.some((c) => viaRibbon(c.key))) toggleHoeveelheid();
+          for (const c of columns) if (viaRibbon(c.key)) showViaRibbon(c.key);
           onClose();
         }}
       >

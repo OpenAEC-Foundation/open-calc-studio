@@ -151,13 +151,13 @@
     "subtotal1": "Delsumma 1",
     "subtotal2": "Delsumma 2",
     "directCosts": "Delsumma direkta kostnader (självkostnad)",
-    "contractSumExclVat": "Entreprenadsumma exkl. moms",
-    "totalExclVat": "Totalt exkl. moms",
-    "totalInclVat": "Totalt inkl. moms",
-    "vatLowPct": "Moms låg {{pct}} %",
-    "vatPct": "Moms {{pct}} %",
+    "contractSumExclVat": "Entreprenadsumma exkl. {{taxName, tax:moms}}",
+    "totalExclVat": "Totalt exkl. {{taxName, tax:moms}}",
+    "totalInclVat": "Totalt inkl. {{taxName, tax:moms}}",
+    "vatLowPct": "{{taxName, tax:Moms}} låg {{pct}} %",
+    "vatPct": "{{taxName, tax:Moms}} {{pct}} %",
     "budgetTotal": "Kalkyl totalt",
-    "budgetTotalExclVat": "Kalkyl totalt (exkl. moms)"
+    "budgetTotalExclVat": "Kalkyl totalt (exkl. {{taxName, tax:moms}})"
   },
   "summary": {
     "title": "Sammanställning",
@@ -171,24 +171,24 @@
     "risk": "Risk:",
     "profit": "Vinst:",
     "insurance": "Försäkring:",
-    "vatLow": "Moms låg:",
-    "vatHigh": "Moms hög:",
-    "totalExclVat": "Totalt exkl. moms:",
-    "totalInclVat": "Totalpris inkl. moms:"
+    "vatLow": "{{taxName, tax:Moms}} låg:",
+    "vatHigh": "{{taxName, tax:Moms}} hög:",
+    "totalExclVat": "Totalt exkl. {{taxName, tax:moms}}:",
+    "totalInclVat": "Totalpris inkl. {{taxName, tax:moms}}:"
   },
   "staart": {
     "title": "Påslag",
     "allCosts": "Alla kostnader",
     "transport": "(Transport)",
     "rounding": "Avrundning",
-    "totalExclVat": "Totalt exkl. moms",
-    "vatBase": "Momsunderlag",
-    "vatBaseHigh": "Momsunderlag hög",
-    "vatBaseLow": "Momsunderlag låg",
-    "vatHigh": "Moms hög",
-    "vatLow": "Moms låg",
-    "totalVat": "Total moms",
-    "totalInclVat": "Totalt inkl. moms"
+    "totalExclVat": "Totalt exkl. {{taxName, tax:moms}}",
+    "vatBase": "{{taxName, tax:Moms}}underlag",
+    "vatBaseHigh": "{{taxName, tax:Moms}}underlag hög",
+    "vatBaseLow": "{{taxName, tax:Moms}}underlag låg",
+    "vatHigh": "{{taxName, tax:Moms}} hög",
+    "vatLow": "{{taxName, tax:Moms}} låg",
+    "totalVat": "Total {{taxName, tax:moms}}",
+    "totalInclVat": "Totalt inkl. {{taxName, tax:moms}}"
   },
   "footer": {
     "page": "Sida {{page}} / {{total}}",
@@ -215,7 +215,7 @@
     "approval": "Godkänns:",
     "images": "[{{count}} bilder]",
     "totalOffer": "Vi kan utföra detta arbete för: {{amount}}",
-    "inclVatNote": "Beloppet inkluderar moms ({{rate}}).",
-    "inclVatNoteMixed": "Beloppet inkluderar moms."
+    "inclVatNote": "Beloppet inkluderar {{taxName, tax:moms}} ({{rate}}).",
+    "inclVatNoteMixed": "Beloppet inkluderar {{taxName, tax:moms}}."
   }
 }

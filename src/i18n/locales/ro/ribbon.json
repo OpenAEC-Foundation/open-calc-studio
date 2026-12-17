@@ -90,7 +90,9 @@
     "quantityTitle": "Afișează sau ascunde coloana Cantitate",
     "quantityUi2Title": "Nu se aplică în UI-2: coloana Ore rămâne întotdeauna",
     "optionSetName": "Set de opțiuni {{n}}",
-    "optionName": "Opțiunea {{letter}}"
+    "optionName": "Opțiunea {{letter}}",
+    "resourceType": "Tip cost",
+    "resourceTypeTitle": "Afișează sau ascunde coloana Tip cost"
   },
   "budget": {
     "rows": "Rânduri",
@@ -243,7 +245,7 @@
   },
   "offerte": {
     "type": "TIP",
-    "particulier": "Persoană fizică",
+    "particulier": "Persoană fizică{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "Simplă",
     "sections": "SECȚIUNI",

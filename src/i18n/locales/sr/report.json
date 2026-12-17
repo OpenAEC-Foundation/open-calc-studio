@@ -151,13 +151,13 @@
     "subtotal1": "Међузбир 1",
     "subtotal2": "Међузбир 2",
     "directCosts": "Међузбир директних трошкова (цена коштања)",
-    "contractSumExclVat": "Уговорена цена без ПДВ-а",
-    "totalExclVat": "Укупно без ПДВ-а",
-    "totalInclVat": "Укупно са ПДВ-ом",
-    "vatLowPct": "Снижени ПДВ {{pct}}%",
-    "vatPct": "ПДВ {{pct}}%",
+    "contractSumExclVat": "Уговорена цена без {{taxName, tax:ПДВ}}-а",
+    "totalExclVat": "Укупно без {{taxName, tax:ПДВ}}-а",
+    "totalInclVat": "Укупно са {{taxName, tax:ПДВ}}-ом",
+    "vatLowPct": "Снижени {{taxName, tax:ПДВ}} {{pct}}%",
+    "vatPct": "{{taxName, tax:ПДВ}} {{pct}}%",
     "budgetTotal": "Укупно предрачун",
-    "budgetTotalExclVat": "Укупно предрачун (без ПДВ-а)"
+    "budgetTotalExclVat": "Укупно предрачун (без {{taxName, tax:ПДВ}}-а)"
   },
   "summary": {
     "title": "Рекапитулација",
@@ -171,24 +171,24 @@
     "risk": "Ризик:",
     "profit": "Добит:",
     "insurance": "Осигурање:",
-    "vatLow": "Снижени ПДВ:",
-    "vatHigh": "Општи ПДВ:",
-    "totalExclVat": "Укупно без ПДВ-а:",
-    "totalInclVat": "Укупна цена са ПДВ-ом:"
+    "vatLow": "Снижени {{taxName, tax:ПДВ}}:",
+    "vatHigh": "Општи {{taxName, tax:ПДВ}}:",
+    "totalExclVat": "Укупно без {{taxName, tax:ПДВ}}-а:",
+    "totalInclVat": "Укупна цена са {{taxName, tax:ПДВ}}-ом:"
   },
   "staart": {
     "title": "Накнаде",
     "allCosts": "Сви трошкови",
     "transport": "(Пренос)",
     "rounding": "Заокруживање",
-    "totalExclVat": "Укупно без ПДВ-а",
-    "vatBase": "Основица ПДВ-а",
-    "vatBaseHigh": "Основица ПДВ-а – општа стопа",
-    "vatBaseLow": "Основица ПДВ-а – снижена стопа",
-    "vatHigh": "Општи ПДВ",
-    "vatLow": "Снижени ПДВ",
-    "totalVat": "Укупно ПДВ",
-    "totalInclVat": "Укупно са ПДВ-ом"
+    "totalExclVat": "Укупно без {{taxName, tax:ПДВ}}-а",
+    "vatBase": "Основица {{taxName, tax:ПДВ}}-а",
+    "vatBaseHigh": "Основица {{taxName, tax:ПДВ}}-а – општа стопа",
+    "vatBaseLow": "Основица {{taxName, tax:ПДВ}}-а – снижена стопа",
+    "vatHigh": "Општи {{taxName, tax:ПДВ}}",
+    "vatLow": "Снижени {{taxName, tax:ПДВ}}",
+    "totalVat": "Укупно {{taxName, tax:ПДВ}}",
+    "totalInclVat": "Укупно са {{taxName, tax:ПДВ}}-ом"
   },
   "footer": {
     "page": "Страна {{page}} / {{total}}",
@@ -215,7 +215,7 @@
     "approval": "Сагласан:",
     "images": "[{{count}} сл.]",
     "totalOffer": "Ове радове можемо да изведемо за: {{amount}}",
-    "inclVatNote": "Овај износ укључује ПДВ ({{rate}}).",
-    "inclVatNoteMixed": "Овај износ укључује ПДВ."
+    "inclVatNote": "Овај износ укључује {{taxName, tax:ПДВ}} ({{rate}}).",
+    "inclVatNoteMixed": "Овај износ укључује {{taxName, tax:ПДВ}}."
   }
 }

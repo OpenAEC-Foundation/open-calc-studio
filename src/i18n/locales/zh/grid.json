@@ -1,4 +1,24 @@
 {
+  "normHoursPer": "{{norm}} h/{{unit}}",
+  "sumBar": {
+    "label": "计算",
+    "hours": "{{n}} h",
+    "rateUnused": "时薪不计入：此行没有定额",
+    "empty": "选择一行以查看其计算"
+  },
+  "tariefChoice": {
+    "title": "费率组 {{group}}",
+    "now": "此行将定额作为消耗量计算：{{qty}} × {{norm}} × {{price}} = {{before}}。",
+    "question": "使用费率组后，定额变为每{{unit}}工时。您想怎么做？",
+    "separate": "添加单独的人工行",
+    "separateHint": "此行保持 {{before}}。其下方会添加一行按小时计的人工，组别 {{group}}（每小时 {{rate}}）。在 {{count}} 中填写小时数。",
+    "titleRate": "自定时薪 {{rate}}",
+    "questionRate": "使用时薪后，定额变为每{{unit}}的工时。您想怎么做？",
+    "separateHintRate": "此行保持 {{before}}。下方会添加一行按工时计、时薪为 {{rate}} 的人工行。在{{count}}中填写工时数。",
+    "hours": "定额变为此行的工时",
+    "hoursHint": "{{type}}变为 {{qty}} × {{price}} = {{priced}}，人工费 {{qty}} × {{norm}} h × {{rate}} = {{labour}}。合计 {{after}}。",
+    "labourLine": "{{name}}（人工）"
+  },
   "columns": {
     "id": "ID",
     "type": "类型",
@@ -22,7 +42,7 @@
     "paragraph": "节",
     "norm": "定额",
     "hours": "工时",
-    "tarief": "费率",
+    "tarief": "时薪",
     "labour": "人工费",
     "material": "材料费",
     "equipment": "机械费",
@@ -30,7 +50,9 @@
     "subcontracting": "分包",
     "costsPerUnit": "单位/日成本",
     "subtotal": "小计",
-    "branch": "分支"
+    "branch": "分支",
+    "resourceType": "成本类型",
+    "resourceTypeNone": "（无）"
   },
   "abbr": {
     "code": "编码",
@@ -50,7 +72,7 @@
     "price": "价格",
     "norm": "定额",
     "hours": "工时",
-    "tarief": "费率",
+    "tarief": "时薪",
     "labour": "人工",
     "material": "材料",
     "equipment": "机械",
@@ -58,7 +80,8 @@
     "subcontracting": "分包",
     "costsPerUnit": "单/日",
     "subtotal": "小计",
-    "branch": "分支"
+    "branch": "分支",
+    "resourceType": "成本类型"
   },
   "tooltips": {
     "quantity": "数量\n用于计算行和（监控）清单项\n无量纲数值",
@@ -75,7 +98,7 @@
     "wpPrice": "每单位／每项资源的价格",
     "wpNorm": "产量定额",
     "wpHours": "工时（自动计算：数量 × 定额）",
-    "wpTarief": "费率组（A/B/C）",
+    "wpTarief": "时薪：组别 A、B 或 C（费率在“工时与加价”中），或输入您自己的每小时金额",
     "wpLabour": "人工费\nresourceType=arbeid 的计算行合计",
     "wpMaterial": "材料费\nresourceType=materiaal 的计算行合计",
     "wpEquipment": "机械费\nresourceType=materieel 的计算行合计",
@@ -83,7 +106,8 @@
     "wpSubcontracting": "分包费用\nresourceType=onderaannemer 的计算行合计",
     "wpCostsPerUnit": "每单位／每日成本",
     "inschrijfVerrekenbaar": "暂列金额\nV=可调整，A=报价\nN=不可调整，F=虚拟",
-    "branch": "预算方案（分支）—— main／扩展／方案 1 等"
+    "branch": "预算方案（分支）—— main／扩展／方案 1 等",
+    "resourceType": "行的类型：人工、材料、机械、分包或暂定金额。决定费用所在的列以及该行是否有工时。"
   },
   "rowTypeAbbr": {
     "chapter": "章节",
@@ -105,10 +129,10 @@
   "expand": "展开",
   "collapse": "折叠",
   "vat": {
-    "lowBadge": "低税率",
-    "highBadge": "标准税率",
-    "lowBadgeTitle": "低增值税率 —— 本部分（含其下所有行）计入低税率计税基数",
-    "highBadgeTitle": "标准增值税率（显式指定）—— 在低税率部分内的覆盖设置"
+    "lowBadge": "低税率{{taxName, tax:__optional__}}",
+    "highBadge": "标准税率{{taxName, tax:__optional__}}",
+    "lowBadgeTitle": "低{{taxName, tax:增值税}}率 —— 本部分（含其下所有行）计入低税率计税基数",
+    "highBadgeTitle": "标准{{taxName, tax:增值税}}率（显式指定）—— 在低税率部分内的覆盖设置"
   },
   "row": {
     "dragHandleTitle": "点击选中该行；拖动可移动（也可移到其他章节）"
@@ -120,16 +144,17 @@
     "removeExcelLink": "移除 Excel 关联",
     "linkQuantity": "🔗 关联工程量（电子表格/PDF/IFC）…",
     "removeQuantityLink": "移除工程量关联",
-    "vatInherit": "继承增值税率（默认标准税率）",
-    "vatHigh": "标准增值税率",
-    "vatLow": "低增值税率"
+    "vatInherit": "继承{{taxName, tax:增值税}}率（默认标准税率）",
+    "vatHigh": "标准{{taxName, tax:增值税}}率",
+    "vatLow": "低{{taxName, tax:增值税}}率"
   },
   "columnMenu": {
     "hideColumn": "隐藏列“{{name}}”",
     "hideColumns": "隐藏 {{count}} 列",
     "cannotHide": "该列包含结构信息，无法隐藏",
     "showHide": "显示／隐藏列",
-    "showAll": "显示所有列"
+    "showAll": "显示所有列",
+    "explain": "“{{name}}”列说明"
   },
   "findReplace": {
     "searchPlaceholder": "查找…",
@@ -196,10 +221,10 @@
     "totalColumns": "各列合计：",
     "totalCostPrice": "成本价合计：",
     "rounding": "舍入",
-    "totalExclVatInclMarkups": "合计（不含增值税，含取费）：",
-    "totalInclVat": "总价（含增值税）：",
+    "totalExclVatInclMarkups": "合计（不含{{taxName, tax:增值税}}，含取费）：",
+    "totalInclVat": "总价（含{{taxName, tax:增值税}}）：",
     "noTailCosts": "未设置间接费",
-    "roundingStepTitle": "不含增值税合计的自动舍入步长",
+    "roundingStepTitle": "不含{{taxName, tax:增值税}}合计的自动舍入步长",
     "roundingNone": "不舍入",
     "roundTo1": "取整到 {{amount}}",
     "roundTo10": "取整到 {{amount}}",
@@ -209,17 +234,20 @@
     "roundingAmountTitle": "输入舍入金额（固定调整额）；清空则自动舍入",
     "over": "基于",
     "basePlaceholder": "基数",
-    "vatBaseComputedTitle": "基数由标记为“低税率”的部分（在表格中右键单击某行）按比例计算，含取费。",
-    "vatBaseManualTitle": "适用低税率的基数（不含增值税金额）；其余部分适用标准税率。清空 = 无低税率部分。提示：右键单击 → 低增值税率 来标记。",
-    "finalAmountTitle": "输入最终金额（不含增值税，含取费）：舍入额将自动取差额；清空则自动舍入",
+    "vatBaseComputedTitle": "基数由标记为“低税率”的部分（在表格中右键单击某行）按比例计算，含取费。{{taxName, tax:__optional__}}",
+    "vatBaseManualTitle": "适用低税率的基数（不含{{taxName, tax:增值税}}金额）；其余部分适用标准税率。清空 = 无低税率部分。提示：右键单击 → 低{{taxName, tax:增值税}}率 来标记。",
+    "finalAmountTitle": "输入最终金额（不含{{taxName, tax:增值税}}，含取费）：舍入额将自动取差额；清空则自动舍入",
     "noReducedRate": "{{country}} 没有适用于建筑业的{{name}}低税率：标记为“低增值税率”的行按 {{rate}}% 计税。",
     "roundingOff": "无",
-    "roundingCustom": "自定"
+    "roundingCustom": "自定",
+    "hoursAllFixed": "本章所有小时（{{fixed}}）均为固定值：没有定额，因此不会按比例调整。请在各行中直接修改小时数。",
+    "hoursBelowFixed": "本章已有 {{fixed}} 小时没有定额（例如带有自身小时工资的“小时”单位）。这些不会按比例调整，因此请至少输入 {{fixed}}。"
   },
   "undo": {
+    "labourLine": "添加人工行",
     "moveRow": "移动行",
     "moveToChapter": "移动到章节",
-    "vatRate": "增值税率",
+    "vatRate": "{{taxName, tax:增值税}}率",
     "excelLink": "Excel 关联",
     "quantityLink": "工程量关联",
     "pickCode": "选择编码",
@@ -233,8 +261,8 @@
     "totalHoursProrate": "总工时按比例分摊",
     "tailPercentage": "取费百分比",
     "roundingAuto": "自动舍入",
-    "vatBaseClear": "清除增值税基数",
-    "vatBaseSet": "设置增值税基数",
+    "vatBaseClear": "清除{{taxName, tax:增值税}}基数",
+    "vatBaseSet": "设置{{taxName, tax:增值税}}基数",
     "finalAmountSet": "设置最终金额",
     "roundingStep": "舍入步长",
     "measurementLines": "编辑计量明细行"

@@ -89,7 +89,9 @@
     "excelWarnings": "Warnings:",
     "excelUpToDate": "All values are already up to date",
     "optionSetName": "Option set {{n}}",
-    "optionName": "Option {{letter}}"
+    "optionName": "Option {{letter}}",
+    "resourceType": "Cost type",
+    "resourceTypeTitle": "Show or hide the Cost type column"
   },
   "budget": {
     "rows": "Rows",
@@ -241,7 +243,7 @@
   },
   "offerte": {
     "type": "TYPE",
-    "particulier": "Private",
+    "particulier": "Pri{{taxName, tax:vat}}e",
     "raw": "RAW",
     "eenvoudig": "Simple",
     "sections": "SECTIONS",

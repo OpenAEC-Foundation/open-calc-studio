@@ -92,6 +92,7 @@ export function buildExportRequest(
         sortOrder: item.sortOrder || 0,
         resourceType: item.resourceType,
         tariefGroep: item.tariefGroep,
+        labourRate: item.labourRate ?? null,
         // WpCalc kent geen productiecapaciteit: de norm daar is uren per
         // eenheid. Stuur daarom norm ÷ capaciteit mee, anders rekent de
         // export (kosteneh = prijs + norm × tarief) het loon te hoog.

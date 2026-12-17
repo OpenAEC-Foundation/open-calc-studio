@@ -8,11 +8,15 @@ import { loadHelpContent, loadedHelpContent } from '@/help/preload';
 import { getHostRoot } from '@/lib/hostRoot';
 import { HELP_SECTIONS } from '@/help/sections';
 import type { HelpTopic } from '@/help/types';
+import type { HelpRequest } from '@/help/helpNavigation';
+import { findHelpTarget } from '@/help/columnHelp';
 import './HelpPanel.css';
 
 interface HelpPanelProps {
   /** Topic to open on; changes while the panel is open switch to that topic. */
   topicId?: string;
+  /** Where to jump in that topic (a column's heading and row); a new object jumps again. */
+  place?: HelpRequest;
   /** Close the File menu (used before pointing at a button in the app). */
   onClose: () => void;
   /** Shown without the File menu around it (help asked from a dialog): the page brings its own close button. */
@@ -20,7 +24,7 @@ interface HelpPanelProps {
 }
 
 /** File → Help: search on top, contents on the left, the chosen topic on the right. */
-export default function HelpPanel({ topicId, onClose, standalone }: HelpPanelProps) {
+export default function HelpPanel({ topicId, place, onClose, standalone }: HelpPanelProps) {
   const { t, i18n } = useTranslation('help');
   const language = (i18n.language || 'en').split('-')[0];
 
@@ -47,6 +51,21 @@ export default function HelpPanel({ topicId, onClose, standalone }: HelpPanelPro
 
   const active = topics.find((topic) => topic.id === activeId) ?? topics[0];
   useEffect(() => { articleRef.current?.scrollTo?.({ top: 0 }); }, [active?.id, query]);
+
+  // "Uitleg over deze kolom": spring naar de rij of het kopje en laat het even oplichten.
+  useEffect(() => {
+    if (!place || (place.section == null && !place.term) || !active || active.id !== place.topicId) return;
+    let timer = 0;
+    const frame = requestAnimationFrame(() => {
+      const article = articleRef.current;
+      const target = article ? findHelpTarget(article, place.section, place.term) : null;
+      if (!target) return;
+      target.scrollIntoView?.({ block: 'center' });
+      target.classList.add('help-target');
+      timer = window.setTimeout(() => target.classList.remove('help-target'), 2400);
+    });
+    return () => { cancelAnimationFrame(frame); window.clearTimeout(timer); };
+  }, [place, active]);
 
   const openTopic = (id: string) => { setActiveId(id); setQuery(''); };
 

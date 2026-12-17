@@ -89,7 +89,9 @@
     "quantityTitle": "Mostrar u ocultar la columna Cantidad",
     "quantityUi2Title": "No aplicable en UI-2: la columna Horas siempre se mantiene",
     "optionSetName": "Conjunto de opciones {{n}}",
-    "optionName": "Opción {{letter}}"
+    "optionName": "Opción {{letter}}",
+    "resourceType": "Tipo de coste",
+    "resourceTypeTitle": "Mostrar u ocultar la columna Tipo de coste"
   },
   "budget": {
     "rows": "Líneas",
@@ -241,7 +243,7 @@
   },
   "offerte": {
     "type": "TIPO",
-    "particulier": "Particular",
+    "particulier": "Particular{{taxName, tax:__optional__}}",
     "raw": "RAW",
     "eenvoudig": "Sencilla",
     "sections": "SECCIONES",

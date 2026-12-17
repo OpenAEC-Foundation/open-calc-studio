@@ -6,6 +6,7 @@ import { useMoney } from "@/hooks/useMoney";
 import { estimateTotals } from '@/services/grid/estimateTotals';
 import { getColumnsForView } from "../grid/gridConstants";
 import { summarizeCellSelection, needsResourceTotals } from "../../services/grid/cellValue";
+import { getScopedPostHours } from "../../services/grid/postHours";
 import { computeResourceTotals } from "../../services/grid/resourceTotals";
 import "./StatusBar.css";
 import { useVariantItems } from '@/hooks/useVariantItems';
@@ -148,7 +149,7 @@ function SelectionSummary() {
       ? computeResourceTotals(items)
       : undefined;
 
-    const s = summarizeCellSelection(getGridRows(), columns, cellSelectionStart, cellSelectionEnd, rt);
+    const s = summarizeCellSelection(getGridRows(), columns, cellSelectionStart, cellSelectionEnd, rt, getScopedPostHours(items, useAppStore.getState().schedule));
     return s.count > 0 ? s : null;
   }, [items, gridView, branchesEnabled, cellSelectionStart, cellSelectionEnd, getGridRows]);
 

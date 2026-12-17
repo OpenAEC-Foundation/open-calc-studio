@@ -151,13 +151,13 @@
     "subtotal1": "Mezisoučet 1",
     "subtotal2": "Mezisoučet 2",
     "directCosts": "Mezisoučet přímých nákladů (vlastní náklady)",
-    "contractSumExclVat": "Cena díla bez DPH",
-    "totalExclVat": "Celkem bez DPH",
-    "totalInclVat": "Celkem včetně DPH",
-    "vatLowPct": "Snížená DPH {{pct}} %",
-    "vatPct": "DPH {{pct}} %",
+    "contractSumExclVat": "Cena díla bez {{taxName, tax:DPH}}",
+    "totalExclVat": "Celkem bez {{taxName, tax:DPH}}",
+    "totalInclVat": "Celkem včetně {{taxName, tax:DPH}}",
+    "vatLowPct": "Snížená {{taxName, tax:DPH}} {{pct}} %",
+    "vatPct": "{{taxName, tax:DPH}} {{pct}} %",
     "budgetTotal": "Rozpočet celkem",
-    "budgetTotalExclVat": "Rozpočet celkem (bez DPH)"
+    "budgetTotalExclVat": "Rozpočet celkem (bez {{taxName, tax:DPH}})"
   },
   "summary": {
     "title": "Rekapitulace",
@@ -171,24 +171,24 @@
     "risk": "Riziko:",
     "profit": "Zisk:",
     "insurance": "Pojištění:",
-    "vatLow": "Snížená DPH:",
-    "vatHigh": "Základní DPH:",
-    "totalExclVat": "Celkem bez DPH:",
-    "totalInclVat": "Celková cena včetně DPH:"
+    "vatLow": "Snížená {{taxName, tax:DPH}}:",
+    "vatHigh": "Základní {{taxName, tax:DPH}}:",
+    "totalExclVat": "Celkem bez {{taxName, tax:DPH}}:",
+    "totalInclVat": "Celková cena včetně {{taxName, tax:DPH}}:"
   },
   "staart": {
     "title": "Přirážky",
     "allCosts": "Všechny náklady",
     "transport": "(Převod)",
     "rounding": "Zaokrouhlení",
-    "totalExclVat": "Celkem bez DPH",
-    "vatBase": "Základ DPH",
-    "vatBaseHigh": "Základ DPH – základní sazba",
-    "vatBaseLow": "Základ DPH – snížená sazba",
-    "vatHigh": "Základní DPH",
-    "vatLow": "Snížená DPH",
-    "totalVat": "DPH celkem",
-    "totalInclVat": "Celkem včetně DPH"
+    "totalExclVat": "Celkem bez {{taxName, tax:DPH}}",
+    "vatBase": "Základ {{taxName, tax:DPH}}",
+    "vatBaseHigh": "Základ {{taxName, tax:DPH}} – základní sazba",
+    "vatBaseLow": "Základ {{taxName, tax:DPH}} – snížená sazba",
+    "vatHigh": "Základní {{taxName, tax:DPH}}",
+    "vatLow": "Snížená {{taxName, tax:DPH}}",
+    "totalVat": "{{taxName, tax:DPH}} celkem",
+    "totalInclVat": "Celkem včetně {{taxName, tax:DPH}}"
   },
   "footer": {
     "page": "Strana {{page}} / {{total}}",
@@ -215,7 +215,7 @@
     "approval": "Souhlasím:",
     "images": "[{{count}} obr.]",
     "totalOffer": "Tyto práce můžeme provést za: {{amount}}",
-    "inclVatNote": "Tato částka zahrnuje DPH ({{rate}}).",
-    "inclVatNoteMixed": "Tato částka zahrnuje DPH."
+    "inclVatNote": "Tato částka zahrnuje {{taxName, tax:DPH}} ({{rate}}).",
+    "inclVatNoteMixed": "Tato částka zahrnuje {{taxName, tax:DPH}}."
   }
 }
