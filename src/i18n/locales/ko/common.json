@@ -1328,6 +1328,7 @@
       "unreachable": "이 행은 상위 구조가 잘못되어 그리드에 표시할 수 없습니다."
     },
     "countryReplaceConfirm": "이 견적에는 자체 통화 또는 {{taxName, tax:부가세}}율이 있습니다. {{country}}의 값으로 바꾸시겠습니까?\n\n취소를 누르면 그대로 유지되고 국가만 바뀝니다.",
+    "countryCaptionConfirm": "{{taxName, tax:부가세}} 행에 직접 입력한 이름이 있습니다({{captions}}). {{country}}의 이름으로 바꿀까요?\n\n취소하면 직접 입력한 이름이 유지됩니다.",
     "countryChange": "견적 국가"
   },
   "review": {

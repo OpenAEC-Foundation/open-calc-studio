@@ -1328,6 +1328,7 @@
       "unreachable": "La riga ha una struttura padre non valida e non può essere mostrata nella griglia."
     },
     "countryReplaceConfirm": "Questo preventivo ha una propria valuta o proprie aliquote {{taxName, tax:IVA}}. Sostituirle con quelle di {{country}}?\n\n«Annulla» le mantiene; cambia solo il paese.",
+    "countryCaptionConfirm": "Le righe {{taxName, tax:IVA}} hanno una descrizione propria ({{captions}}). Sostituirla con quella di {{country}}?\n\nAnnulla mantiene la tua descrizione.",
     "countryChange": "Paese del preventivo"
   },
   "review": {

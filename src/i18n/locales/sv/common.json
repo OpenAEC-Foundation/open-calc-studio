@@ -1328,6 +1328,7 @@
       "unreachable": "Raden har en ogiltig överordnad struktur och kan inte visas i tabellen."
     },
     "countryReplaceConfirm": "Den här kalkylen har egen valuta eller egna {{taxName, tax:moms}}satser. Vill du ersätta dem med dem för {{country}}?\n\nAvbryt behåller dem; bara landet ändras.",
+    "countryCaptionConfirm": "{{taxName, tax:moms}}raderna har en egen text ({{captions}}). Ersätta den med texten för {{country}}?\n\nAvbryt behåller din egen text.",
     "countryChange": "Kalkylens land"
   },
   "review": {

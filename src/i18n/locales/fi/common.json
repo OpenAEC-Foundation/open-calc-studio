@@ -1328,6 +1328,7 @@
       "unreachable": "Rivillä on virheellinen ylärakenne, eikä sitä voi näyttää ruudukossa."
     },
     "countryReplaceConfirm": "Tällä arviolla on oma valuutta tai omat {{taxName, tax:alv}}-kannat. Kor{{taxName, tax:vat}}aanko ne maan {{country}} arvoilla?\n\nPeruuta säilyttää ne; vain maa vaihtuu.",
+    "countryCaptionConfirm": "{{taxName, tax:alv}}-riveillä on oma kuvaus ({{captions}}). Korvataanko se maan {{country}} kuvauksella?\n\nPeruuta säilyttää oman kuvauksesi.",
     "countryChange": "Arvion maa"
   },
   "review": {

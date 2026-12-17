@@ -1358,6 +1358,7 @@
       "versionConflict": "Not saved: someone else saved a newer version of this file in the meantime. Your changes are still here. Use Save as to keep them in a new file."
     },
     "countryReplaceConfirm": "This estimate has its own currency or {{taxName, tax:VAT}} rates. Replace them with those of {{country}}?\n\nCancel keeps them; only the country changes.",
+    "countryCaptionConfirm": "The {{taxName, tax:VAT}} rows have their own caption ({{captions}}). Replace it with the caption of {{country}}?\n\nCancel keeps your own caption.",
     "countryChange": "Country of the estimate"
   },
   "review": {

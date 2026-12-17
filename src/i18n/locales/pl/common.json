@@ -1332,6 +1332,7 @@
       "unreachable": "Wiersz ma nieprawidłową strukturę nadrzędną i nie może zostać pokazany w tabeli."
     },
     "countryReplaceConfirm": "Ten kosztorys ma własną walutę lub własne stawki {{taxName, tax:VAT}}. Zastąpić je wartościami dla kraju {{country}}?\n\n„Anuluj” je zachowuje; zmienia się tylko kraj.",
+    "countryCaptionConfirm": "Wiersze {{taxName, tax:VAT}} mają własny opis ({{captions}}). Zastąpić go opisem dla kraju {{country}}?\n\nAnuluj zachowuje Twój opis.",
     "countryChange": "Kraj kosztorysu"
   },
   "review": {

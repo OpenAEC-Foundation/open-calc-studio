@@ -1328,6 +1328,7 @@
       "unreachable": "Satırın üst yapısı geçersiz ve tabloda gösterilemiyor."
     },
     "countryReplaceConfirm": "Bu keşfin kendi para birimi veya {{taxName, tax:KDV}} oranları var. Bunlar {{country}} değerleriyle değiştirilsin mi?\n\n\"İptal\" bunları korur; yalnızca ülke değişir.",
+    "countryCaptionConfirm": "{{taxName, tax:KDV}} satırlarının kendi açıklaması var ({{captions}}). {{country}} açıklamasıyla değiştirilsin mi?\n\nİptal kendi açıklamanızı korur.",
     "countryChange": "Keşfin ülkesi"
   },
   "review": {

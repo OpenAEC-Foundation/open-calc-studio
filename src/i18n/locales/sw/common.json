@@ -1328,6 +1328,7 @@
       "unreachable": "Safu ina muundo batili wa kiwango cha juu na haiwezi kuonyeshwa kwenye gridi."
     },
     "countryReplaceConfirm": "Makadirio haya yana sarafu au viwango vyake vya {{taxName, tax:VAT}}. Je, vibadilishwe kwa vile vya {{country}}?\n\n\"Ghairi\" huvihifadhi; nchi pekee ndiyo hubadilika.",
+    "countryCaptionConfirm": "Safu za {{taxName, tax:VAT}} zina maelezo yake yenyewe ({{captions}}). Badilisha kwa maelezo ya {{country}}?\n\nGhairi huhifadhi maelezo yako.",
     "countryChange": "Nchi ya makadirio"
   },
   "review": {

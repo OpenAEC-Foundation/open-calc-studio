@@ -1328,6 +1328,7 @@
       "unreachable": "Baris ini mempunyai struktur induk yang tidak sah dan tidak dapat dipaparkan dalam grid."
     },
     "countryReplaceConfirm": "Anggaran ini mempunyai mata wang atau kadar {{taxName, tax:SST}} sendiri. Gantikan dengan yang bagi {{country}}?\n\nBatal mengekalkannya; hanya negara yang berubah.",
+    "countryCaptionConfirm": "Baris {{taxName, tax:SST}} mempunyai keterangan sendiri ({{captions}}). Gantikan dengan keterangan untuk {{country}}?\n\nBatal mengekalkan keterangan anda.",
     "countryChange": "Negara anggaran"
   },
   "review": {

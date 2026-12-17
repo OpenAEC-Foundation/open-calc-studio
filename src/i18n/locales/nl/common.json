@@ -1328,6 +1328,7 @@
       "unreachable": "De regel heeft een ongeldige bovenliggende structuur en kan niet in het raster worden getoond."
     },
     "countryReplaceConfirm": "Deze begroting heeft een eigen valuta of eigen {{taxName, tax:btw}}-tarieven. Vervangen door die van {{country}}?\n\nAnnuleren houdt ze; dan verandert alleen het land.",
+    "countryCaptionConfirm": "De {{taxName, tax:btw}}-regels hebben een eigen omschrijving ({{captions}}). Vervangen door de omschrijving van {{country}}?\n\nAnnuleren houdt je eigen omschrijving.",
     "countryChange": "Land van de begroting"
   },
   "review": {

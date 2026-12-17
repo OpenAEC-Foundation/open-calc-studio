@@ -1328,6 +1328,7 @@
       "unreachable": "A sor szülőszerkezete érvénytelen, ezért nem jeleníthető meg a táblázatban."
     },
     "countryReplaceConfirm": "Ennek a költségvetésnek saját pénzneme vagy {{taxName, tax:áfa}}kulcsai vannak. Lecseréli ezeket a(z) {{country}} értékeire?\n\nA „Mégse” megtartja őket; csak az ország változik.",
+    "countryCaptionConfirm": "Az {{taxName, tax:áfa}}soroknak saját megnevezésük van ({{captions}}). Lecseréli {{country}} megnevezésére?\n\nA Mégse megtartja a saját megnevezést.",
     "countryChange": "A költségvetés országa"
   },
   "review": {

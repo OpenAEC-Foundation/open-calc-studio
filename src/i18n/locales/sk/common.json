@@ -1332,6 +1332,7 @@
       "unreachable": "Riadok má neplatnú nadradenú štruktúru a v tabuľke sa nedá zobraziť."
     },
     "countryReplaceConfirm": "Tento rozpočet má vlastnú menu alebo sadzby {{taxName, tax:DPH}}. Nahradiť ich hodnotami pre krajinu {{country}}?\n\nTlačidlo „Zrušiť“ ich ponechá; zmení sa len krajina.",
+    "countryCaptionConfirm": "Riadky {{taxName, tax:DPH}} majú vlastný popis ({{captions}}). Nahradiť ho popisom pre {{country}}?\n\nZrušiť ponechá váš popis.",
     "countryChange": "Krajina rozpočtu"
   },
   "review": {

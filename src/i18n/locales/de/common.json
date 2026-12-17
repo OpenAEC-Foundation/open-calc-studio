@@ -1248,6 +1248,7 @@
     },
     "close": "Schließen",
     "countryReplaceConfirm": "Diese Kalkulation hat eine eigene Währung oder eigene {{taxName, tax:MwSt.}}-Sätze. Durch die von {{country}} ersetzen?\n\n„Abbrechen“ behält sie bei; nur das Land ändert sich.",
+    "countryCaptionConfirm": "Die {{taxName, tax:MwSt.}}-Zeilen haben eine eigene Bezeichnung ({{captions}}). Durch die Bezeichnung für {{country}} ersetzen?\n\n„Abbrechen“ behält Ihre eigene Bezeichnung.",
     "countryChange": "Land der Kalkulation"
   },
   "mobile": {

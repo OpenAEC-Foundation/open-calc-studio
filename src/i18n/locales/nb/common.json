@@ -1328,6 +1328,7 @@
       "unreachable": "Linjen har en ugyldig overordnet struktur og kan ikke vises i tabellen."
     },
     "countryReplaceConfirm": "Dette overslaget har egen valuta eller egne {{taxName, tax:mva.}}-satser. Vil du erstatte dem med satsene for {{country}}?\n\nAvbryt beholder dem; bare landet endres.",
+    "countryCaptionConfirm": "{{taxName, tax:mva.}}-radene har sin egen tekst ({{captions}}). Erstatte den med teksten for {{country}}?\n\nAvbryt beholder din egen tekst.",
     "countryChange": "Overslagets land"
   },
   "review": {

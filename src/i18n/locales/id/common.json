@@ -1328,6 +1328,7 @@
       "unreachable": "Baris ini memiliki struktur induk yang tidak valid dan tidak dapat ditampilkan di tabel."
     },
     "countryReplaceConfirm": "Estimasi ini memiliki mata uang atau tarif {{taxName, tax:PPN}} sendiri. Ganti dengan milik {{country}}?\n\nBatal mempertahankannya; hanya negaranya yang berubah.",
+    "countryCaptionConfirm": "Baris {{taxName, tax:PPN}} memiliki keterangan sendiri ({{captions}}). Ganti dengan keterangan untuk {{country}}?\n\nBatal mempertahankan keterangan Anda.",
     "countryChange": "Negara estimasi"
   },
   "review": {

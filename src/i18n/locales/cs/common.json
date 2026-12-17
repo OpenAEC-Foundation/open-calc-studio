@@ -1332,6 +1332,7 @@
       "unreachable": "Řádek má neplatnou nadřazenou strukturu a nelze jej v tabulce zobrazit."
     },
     "countryReplaceConfirm": "Tento rozpočet má vlastní měnu nebo sazby {{taxName, tax:DPH}}. Nahradit je hodnotami pro zemi {{country}}?\n\nTlačítko „Zrušit“ je ponechá; změní se jen země.",
+    "countryCaptionConfirm": "Řádky {{taxName, tax:DPH}} mají vlastní popis ({{captions}}). Nahradit ho popisem pro {{country}}?\n\nZrušit ponechá váš vlastní popis.",
     "countryChange": "Země rozpočtu"
   },
   "review": {

@@ -1328,6 +1328,7 @@
       "unreachable": "该行的上级结构无效，无法在表格中显示。"
     },
     "countryReplaceConfirm": "此估算有自己的货币或{{taxName, tax:增值税}}率。要替换为 {{country}} 的设置吗？\n\n点击“取消”则保留；仅更改国家/地区。",
+    "countryCaptionConfirm": "{{taxName, tax:增值税}}行有自定义名称（{{captions}}）。替换为 {{country}} 的名称？\n\n取消将保留您的自定义名称。",
     "countryChange": "估算的国家/地区"
   },
   "review": {

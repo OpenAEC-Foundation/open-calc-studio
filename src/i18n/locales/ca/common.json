@@ -1328,6 +1328,7 @@
       "unreachable": "La línia té una estructura de pares no vàlida i no es pot mostrar a la graella."
     },
     "countryReplaceConfirm": "Aquest pressupost té una moneda o uns tipus d'{{taxName, tax:IVA}} propis. Voleu substituir-los pels de {{country}}?\n\n«Cancel·la» els conserva; només canvia el país.",
+    "countryCaptionConfirm": "Les files d'{{taxName, tax:IVA}} tenen una descripció pròpia ({{captions}}). La voleu substituir per la de {{country}}?\n\n«Cancel·la» manté la vostra descripció.",
     "countryChange": "País del pressupost"
   },
   "review": {

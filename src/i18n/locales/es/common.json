@@ -1248,6 +1248,7 @@
       "unreachable": "La línea tiene una estructura de padres no válida y no se puede mostrar en la tabla."
     },
     "countryReplaceConfirm": "Este presupuesto tiene su propia moneda o sus propios tipos de {{taxName, tax:IVA}}. ¿Sustituirlos por los de {{country}}?\n\n«Cancelar» los conserva; solo cambia el país.",
+    "countryCaptionConfirm": "Las filas de {{taxName, tax:IVA}} tienen una descripción propia ({{captions}}). ¿Sustituirla por la de {{country}}?\n\n«Cancelar» conserva su descripción.",
     "countryChange": "País del presupuesto"
   },
   "mobile": {

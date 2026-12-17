@@ -1328,6 +1328,7 @@
       "unreachable": "Dòng có cấu trúc cha không hợp lệ nên không thể hiển thị trong bảng."
     },
     "countryReplaceConfirm": "Dự toán này có tiền tệ hoặc thuế suất {{taxName, tax:GTGT}} riêng. Thay bằng giá trị của {{country}}?\n\n\"Hủy\" sẽ giữ nguyên; chỉ quốc gia thay đổi.",
+    "countryCaptionConfirm": "Các dòng {{taxName, tax:GTGT}} có mô tả riêng ({{captions}}). Thay bằng mô tả của {{country}}?\n\nHủy sẽ giữ mô tả của bạn.",
     "countryChange": "Quốc gia của dự toán"
   },
   "review": {

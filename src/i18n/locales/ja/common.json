@@ -1328,6 +1328,7 @@
       "unreachable": "この行の親構造が無効なため、グリッドに表示できません。"
     },
     "countryReplaceConfirm": "この見積には独自の通貨または{{taxName, tax:消費税}}率が設定されています。{{country}} のものに置き換えますか？\n\n「キャンセル」を選ぶとそのまま残り、国だけが変わります。",
+    "countryCaptionConfirm": "{{taxName, tax:消費税}}の行には独自の名称があります（{{captions}}）。{{country}}の名称に置き換えますか？\n\nキャンセルすると独自の名称のままです。",
     "countryChange": "見積の国"
   },
   "review": {

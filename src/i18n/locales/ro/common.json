@@ -1330,6 +1330,7 @@
       "unreachable": "Rândul are o structură părinte nevalidă și nu poate fi afișat în tabel."
     },
     "countryReplaceConfirm": "Acest deviz are propria monedă sau propriile cote de {{taxName, tax:TVA}}. Le înlocuiți cu cele pentru {{country}}?\n\n„Anulare” le păstrează; se schimbă doar țara.",
+    "countryCaptionConfirm": "Rândurile de {{taxName, tax:TVA}} au o descriere proprie ({{captions}}). O înlocuiți cu cea pentru {{country}}?\n\nAnulare păstrează descrierea dvs.",
     "countryChange": "Țara devizului"
   },
   "review": {

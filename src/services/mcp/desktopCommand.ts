@@ -52,10 +52,14 @@ export async function executeDesktopCommand(action: string, params: Record<strin
   if (action === 'project.setCountry') {
     const { COUNTRY_CODES } = await import('@/utils/countries');
     if (typeof params.country !== 'string' || (params.country !== '' && !(COUNTRY_CODES as readonly string[]).includes(params.country.toUpperCase()))) throw Error('A valid ISO country code is required.');
-    if (Object.keys(params).some(key => !['country', 'replaceOwnValues'].includes(key)) || (params.replaceOwnValues !== undefined && typeof params.replaceOwnValues !== 'boolean')) throw Error('Invalid country-change arguments.');
+    if (Object.keys(params).some(key => !['country', 'replaceOwnValues', 'replaceOwnCaptions'].includes(key))
+      || (['replaceOwnValues', 'replaceOwnCaptions'] as const).some(key => params[key] !== undefined && typeof params[key] !== 'boolean')) throw Error('Invalid country-change arguments.');
     const { chooseProjectCountry } = await import('../project/projectCountry');
-    chooseProjectCountry(params.country.toUpperCase(), () => params.replaceOwnValues === true);
-    return { country: useAppStore.getState().schedule.country ?? null };
+    chooseProjectCountry(params.country.toUpperCase(), () => params.replaceOwnValues === true, () => params.replaceOwnCaptions === true);
+    // #178: tax rows with a caption the user wrote keep it unless asked; say which, so an agent need not guess.
+    const { ownTaxCaptions } = await import('../project/taxCaption');
+    const after = useAppStore.getState();
+    return { country: after.schedule.country ?? null, ownTaxCaptions: ownTaxCaptions(after.items).map(item => item.description) };
   }
   if (action.startsWith('libraries.')) return (await import('../pricing/libraryCommands')).libraryCommand(action.slice(10), params);
   if (action.startsWith('pricing.')) return (await import('../pricing/priceUpdateCommands')).priceUpdateCommand(action.slice(8), params);

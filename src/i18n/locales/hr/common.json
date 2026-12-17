@@ -1329,6 +1329,7 @@
       "unreachable": "Redak ima nevaljanu nadređenu strukturu i ne može se prikazati u tablici."
     },
     "countryReplaceConfirm": "Ovaj troškovnik ima vlastitu valutu ili stope {{taxName, tax:PDV}}-a. Zamijeniti ih onima za {{country}}?\n\n„Odustani” ih zadržava; mijenja se samo država.",
+    "countryCaptionConfirm": "Retci {{taxName, tax:PDV}}-a imaju vlastiti opis ({{captions}}). Zamijeniti ga opisom za {{country}}?\n\nOdustani zadržava vaš opis.",
     "countryChange": "Država troškovnika"
   },
   "review": {

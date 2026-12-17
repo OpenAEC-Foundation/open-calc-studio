@@ -1328,6 +1328,7 @@
       "unreachable": "A linha tem uma estrutura superior inválida e não pode ser mostrada na grelha."
     },
     "countryReplaceConfirm": "Este orçamento tem moeda ou taxas de {{taxName, tax:IVA}} próprias. Substituí-las pelas de {{country}}?\n\n«Cancelar» mantém-nas; só muda o país.",
+    "countryCaptionConfirm": "As linhas de {{taxName, tax:IVA}} têm uma descrição própria ({{captions}}). Substituí-la pela de {{country}}?\n\nCancelar mantém a sua descrição.",
     "countryChange": "País do orçamento"
   },
   "review": {

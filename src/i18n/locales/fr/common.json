@@ -1328,6 +1328,7 @@
       "unreachable": "La ligne a une structure parente non valide et ne peut pas être affichée dans la grille."
     },
     "countryReplaceConfirm": "Ce devis a sa propre devise ou ses propres taux de {{taxName, tax:TVA}}. Les remplacer par ceux de {{country}} ?\n\n« Annuler » les conserve ; seul le pays change.",
+    "countryCaptionConfirm": "Les lignes de {{taxName, tax:TVA}} ont leur propre libellé ({{captions}}). Le remplacer par celui de {{country}} ?\n\n« Annuler » conserve votre libellé.",
     "countryChange": "Pays du devis"
   },
   "review": {
