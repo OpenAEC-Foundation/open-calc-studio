@@ -1,5 +1,9 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (divisor from UI-1)",
+    "dropDivisor": "This line calculates with {{norm}} ÷ {{cap}} = {{shown}} per {{unit}}. The divisor {{cap}} comes from UI-1. With your new number the divisor goes away and it becomes {{typed}} per {{unit}}. Continue?"
+  },
   "sumBar": {
     "label": "Sum",
     "hours": "{{n}} h",
@@ -40,7 +44,7 @@
     "total": "Total",
     "chapterCode": "Ch.",
     "paragraph": "Paragraph",
-    "norm": "Norm",
+    "perUnit": "Per unit",
     "hours": "Hours",
     "tarief": "Hourly wage",
     "labour": "Labour",
@@ -70,7 +74,7 @@
     "chapterCode": "ch",
     "paragraph": "par",
     "price": "price",
-    "norm": "norm",
+    "perUnit": "p/unit",
     "hours": "hrs",
     "tarief": "wage",
     "labour": "lab",
@@ -96,7 +100,7 @@
     "chapterCode": "Chapter number",
     "paragraph": "Paragraph number",
     "wpPrice": "Price per unit / resource",
-    "wpNorm": "Production rate",
+    "wpNorm": "Per unit (norm)\nHours or consumption per unit of the line",
     "wpHours": "Labour hours\nline: cnt × norm, or the count for labour in hours without a norm\nitem: sum of its lines",
     "wpTarief": "Hourly wage: group A, B or C (rate in Hours and markups), or type your own amount per hour",
     "wpLabour": "Labour costs\nline: count × labour per unit; for type labour the price too\nempty for a subcontractor\nitem and +: sum of the lines below",

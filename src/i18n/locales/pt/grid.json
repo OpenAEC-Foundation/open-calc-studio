@@ -1,5 +1,9 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (divisor do UI-1)",
+    "dropDivisor": "Esta linha calcula com {{norm}} ÷ {{cap}} = {{shown}} por {{unit}}. O divisor {{cap}} vem do UI-1. Com o novo número o divisor desaparece e passa a {{typed}} por {{unit}}. Continuar?"
+  },
   "sumBar": {
     "label": "Cálculo",
     "hours": "{{n}} h",
@@ -40,7 +44,7 @@
     "total": "Total",
     "chapterCode": "Cap.",
     "paragraph": "Parágrafo",
-    "norm": "Norma",
+    "perUnit": "Por unidade",
     "hours": "Horas",
     "tarief": "Salário/hora",
     "labour": "Mão de obra",
@@ -70,7 +74,7 @@
     "chapterCode": "cap",
     "paragraph": "par",
     "price": "preço",
-    "norm": "norma",
+    "perUnit": "p/un",
     "hours": "h",
     "tarief": "sal/h",
     "labour": "mo",
@@ -96,7 +100,7 @@
     "chapterCode": "Número do capítulo",
     "paragraph": "Número do parágrafo",
     "wpPrice": "Preço por unidade / recurso",
-    "wpNorm": "Rendimento",
+    "wpNorm": "Por unidade (rendimento)\nHoras ou consumo por unidade da linha",
     "wpHours": "Horas (calculadas: nº × norma)",
     "wpTarief": "Salário por hora: grupo A, B ou C (tarifa em Horas e acréscimos), ou escreva o seu próprio valor por hora",
     "wpLabour": "Custos de mão de obra\nSoma das linhas com resourceType=arbeid",

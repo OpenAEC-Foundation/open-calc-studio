@@ -1,5 +1,9 @@
 {
   "normHoursPer": "{{norm}} sa/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (UI-1'den bölen)",
+    "dropDivisor": "Bu satır {{norm}} ÷ {{cap}} = {{unit}} başına {{shown}} ile hesaplıyor. Bölen {{cap}} UI-1'den geliyor. Yeni sayıyla bölen kalkar ve {{unit}} başına {{typed}} olur. Devam edilsin mi?"
+  },
   "sumBar": {
     "label": "Hesap",
     "hours": "{{n}} sa",
@@ -40,7 +44,7 @@
     "total": "Toplam",
     "chapterCode": "Bl.",
     "paragraph": "Paragraf",
-    "norm": "Norm",
+    "perUnit": "Birim başına",
     "hours": "Saat",
     "tarief": "Saat ücreti",
     "labour": "İşçilik",
@@ -70,7 +74,7 @@
     "chapterCode": "bl",
     "paragraph": "pgf",
     "price": "fiyat",
-    "norm": "norm",
+    "perUnit": "/brm",
     "hours": "saat",
     "tarief": "ücret",
     "labour": "işç",
@@ -96,7 +100,7 @@
     "chapterCode": "Bölüm numarası",
     "paragraph": "Paragraf numarası",
     "wpPrice": "Birim / kaynak başına fiyat",
-    "wpNorm": "Üretim normu",
+    "wpNorm": "Birim başına (norm)\nSatırın birimi başına saat veya tüketim",
     "wpHours": "Saat (hesaplanır: adet × norm)",
     "wpTarief": "Saat ücreti: A, B veya C grubu (ücret Saatler ve ekler altında) ya da saat başına kendi tutarınızı yazın",
     "wpLabour": "İşçilik giderleri\nresourceType=arbeid olan satırların toplamı",

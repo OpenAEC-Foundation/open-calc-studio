@@ -1,5 +1,9 @@
 {
   "normHoursPer": "{{norm}} ó/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (osztó az UI-1-ből)",
+    "dropDivisor": "Ez a sor ezzel számol: {{norm}} ÷ {{cap}} = {{shown}} / {{unit}}. A(z) {{cap}} osztó az UI-1-ből származik. Az új számmal az osztó megszűnik, és az érték {{typed}} / {{unit}} lesz. Folytatja?"
+  },
   "sumBar": {
     "label": "Számítás",
     "hours": "{{n}} ó",
@@ -40,7 +44,7 @@
     "total": "Végösszeg",
     "chapterCode": "Fej.",
     "paragraph": "Szakasz",
-    "norm": "Norma",
+    "perUnit": "Egységenként",
     "hours": "Óra",
     "tarief": "Órabér",
     "labour": "Munkadíj",
@@ -70,7 +74,7 @@
     "chapterCode": "fej",
     "paragraph": "szak",
     "price": "ár",
-    "norm": "norma",
+    "perUnit": "/egys",
     "hours": "óra",
     "tarief": "órabér",
     "labour": "munk",
@@ -96,7 +100,7 @@
     "chapterCode": "Fejezet száma",
     "paragraph": "Szakasz száma",
     "wpPrice": "Ár egységenként / erőforrásonként",
-    "wpNorm": "Teljesítménynorma",
+    "wpNorm": "Egységenként (norma)\nÓra vagy felhasználás a sor egységére",
     "wpHours": "Óra (számított: db × norma)",
     "wpTarief": "Órabér: A, B vagy C csoport (díj az Órák és pótlékok alatt), vagy írjon be saját óránkénti összeget",
     "wpLabour": "Munkadíjköltségek\nA resourceType=arbeid sorok összege",

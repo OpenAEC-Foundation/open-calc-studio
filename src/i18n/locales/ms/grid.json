@@ -1,5 +1,9 @@
 {
   "normHoursPer": "{{norm}} jam/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (pembahagi daripada UI-1)",
+    "dropDivisor": "Baris ini mengira dengan {{norm}} ÷ {{cap}} = {{shown}} setiap {{unit}}. Pembahagi {{cap}} datang daripada UI-1. Dengan nombor baharu, pembahagi dibuang dan menjadi {{typed}} setiap {{unit}}. Teruskan?"
+  },
   "sumBar": {
     "label": "Pengiraan",
     "hours": "{{n}} jam",
@@ -40,7 +44,7 @@
     "total": "Jumlah",
     "chapterCode": "Bab",
     "paragraph": "Seksyen",
-    "norm": "Norma",
+    "perUnit": "Setiap unit",
     "hours": "Jam",
     "tarief": "Upah/jam",
     "labour": "Buruh",
@@ -70,7 +74,7 @@
     "chapterCode": "bab",
     "paragraph": "seks",
     "price": "harga",
-    "norm": "norma",
+    "perUnit": "/unit",
     "hours": "jam",
     "tarief": "upah",
     "labour": "buruh",
@@ -96,7 +100,7 @@
     "chapterCode": "Nombor bab",
     "paragraph": "Nombor seksyen",
     "wpPrice": "Harga bagi setiap unit / sumber",
-    "wpNorm": "Norma pengeluaran",
+    "wpNorm": "Setiap unit (norma)\nJam atau penggunaan bagi setiap unit baris",
     "wpHours": "Jam (dikira: bil × norma)",
     "wpTarief": "Upah sejam: kumpulan A, B atau C (kadar dalam Jam dan tambahan), atau taip jumlah sejam anda sendiri",
     "wpLabour": "Kos buruh\nHasil tambah baris dengan resourceType=arbeid",

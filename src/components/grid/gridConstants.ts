@@ -72,7 +72,8 @@ const WPCALC_COLUMN_DEFS: ColumnDef[] = [
   { key: 'quantity', labelKey: 'columns.quantity', abbrKey: 'abbr.quantity', width: 70, minWidth: 45, editable: true, type: 'number', align: 'right' },
   { key: 'unit', labelKey: 'columns.unit', abbrKey: 'abbr.unit', width: 50, minWidth: 30, editable: true, type: 'unit-select', align: 'center' },
   { key: 'normUnitPrice', labelKey: 'columns.price', abbrKey: 'abbr.price', width: 70, minWidth: 50, editable: true, type: 'currency', align: 'right', tooltipKey: 'tooltips.wpPrice' },
-  { key: 'productienorm', labelKey: 'columns.norm', abbrKey: 'abbr.norm', width: 60, minWidth: 40, editable: true, type: 'number', align: 'right', tooltipKey: 'tooltips.wpNorm' },
+  // "Per eenheid" (#173): uren of verbruik per eenheid; toont norm ÷ capaciteit (perUnit.ts).
+  { key: 'productienorm', labelKey: 'columns.perUnit', abbrKey: 'abbr.perUnit', width: 80, minWidth: 40, editable: true, type: 'number', align: 'right', tooltipKey: 'tooltips.wpNorm' },
   { key: 'uren', labelKey: 'columns.hours', abbrKey: 'abbr.hours', width: 60, minWidth: 45, editable: true, type: 'number', align: 'right', tooltipKey: 'tooltips.wpHours' },
   { key: 'tarief', labelKey: 'columns.tarief', abbrKey: 'abbr.tarief', width: 80, minWidth: 55, editable: true, type: 'tarief-select', align: 'center', tooltipKey: 'tooltips.wpTarief' },
   { key: 'arbeidTotal', labelKey: 'columns.labour', abbrKey: 'abbr.labour', width: 80, minWidth: 50, editable: false, type: 'computed', align: 'right', tooltipKey: 'tooltips.wpLabour' },

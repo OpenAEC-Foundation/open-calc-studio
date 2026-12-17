@@ -1,5 +1,9 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}}（来自 UI-1 的除数）",
+    "dropDivisor": "此行按 {{norm}} ÷ {{cap}} = 每{{unit}} {{shown}} 计算。除数 {{cap}} 来自 UI-1。输入新数字后除数将被去掉，变为每{{unit}} {{typed}}。继续吗？"
+  },
   "sumBar": {
     "label": "计算",
     "hours": "{{n}} h",
@@ -40,7 +44,7 @@
     "total": "合计",
     "chapterCode": "章",
     "paragraph": "节",
-    "norm": "定额",
+    "perUnit": "每单位",
     "hours": "工时",
     "tarief": "时薪",
     "labour": "人工费",
@@ -70,7 +74,7 @@
     "chapterCode": "章",
     "paragraph": "节",
     "price": "价格",
-    "norm": "定额",
+    "perUnit": "每单位",
     "hours": "工时",
     "tarief": "时薪",
     "labour": "人工",
@@ -96,7 +100,7 @@
     "chapterCode": "章节号",
     "paragraph": "小节号",
     "wpPrice": "每单位／每项资源的价格",
-    "wpNorm": "产量定额",
+    "wpNorm": "每单位（定额）\n该行每单位的工时或消耗量",
     "wpHours": "工时（自动计算：数量 × 定额）",
     "wpTarief": "时薪：组别 A、B 或 C（费率在“工时与加价”中），或输入您自己的每小时金额",
     "wpLabour": "人工费\nresourceType=arbeid 的计算行合计",

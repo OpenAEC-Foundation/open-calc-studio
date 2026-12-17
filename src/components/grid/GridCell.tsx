@@ -17,6 +17,7 @@ import { effectiveTarieven } from '@/services/calculation/calculator';
 import { uiText } from '@/i18n/uiText';
 import { resourceTypeLabel } from './resourceTypeLabel';
 import { regelKostenEd } from '@/services/grid/cellValue';
+import { formatPerUnit, formatPerUnitPlain, hasNormDivisor, normDivisor, perUnitNorm } from '@/services/grid/perUnit';
 
 // Eén opzoektabel per items-lijst, gedeeld door alle cellen (geen find per cel).
 const itemIndex = new WeakMap<CostItem[], Map<string, CostItem>>();
@@ -172,8 +173,13 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
         // UI-2: een norm in uren zegt dat erbij ("0,5 u/m²"); een verbruiksnorm
         // (2 kg per m²) blijft een kaal getal. Zo zie je welke van de twee het is.
         // Een regel in uren (norm 1 u/u) houdt ook het kale getal.
-        if (gridView === 'wpcalc' && isNormHourLine(item) && item.unit !== 'uur') {
-          return t('grid:normHoursPer', { norm: formatNumber(item.normQuantity), unit: formatUnit(item.unit, t) });
+        if (gridView === 'wpcalc') {
+          // Per eenheid = norm ÷ capaciteit: UI-2 heeft geen kolom Capaciteit (#173).
+          const perUnit = perUnitNorm(item);
+          if (isNormHourLine(item) && item.unit !== 'uur') {
+            return t('grid:normHoursPer', { norm: formatPerUnit(perUnit), unit: formatUnit(item.unit, t) });
+          }
+          return formatPerUnit(perUnit);
         }
         return formatNumber(item.normQuantity);
       case 'productiecapaciteit':
@@ -312,8 +318,14 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
         // UI-2: zeg wat de norm hier is. Met loon zijn het uren per eenheid,
         // zonder loon verbruik (en geldt de prijs per eenheid van dat verbruik).
         if (!isRegel || !isWpc || !item.normQuantity) return column.tooltip ?? '';
-        if (isNormHourLine(item)) return t('common:tooltip.normHours', { unit: formatUnit(item.unit, t), hours: formatNumber(regelHours(item)) });
-        return t('common:tooltip.normUse', { unit: formatUnit(item.unit, t) });
+        {
+          const what = isNormHourLine(item)
+            ? t('common:tooltip.normHours', { unit: formatUnit(item.unit, t), hours: formatNumber(regelHours(item)) })
+            : t('common:tooltip.normUse', { unit: formatUnit(item.unit, t) });
+          // Met een deler uit UI-1: zeg waar het getal vandaan komt ("1 ÷ 10").
+          if (!hasNormDivisor(item)) return what;
+          return `${t('grid:perUnit.divisor', { norm: formatPerUnitPlain(item.normQuantity), cap: formatPerUnitPlain(normDivisor(item)) })}\n${what}`;
+        }
       case 'tarief': {
         // Eigen uurloon (#173): zeg dat het afwijkt, en van welke groep.
         if (isRegel && item.labourRate != null) {

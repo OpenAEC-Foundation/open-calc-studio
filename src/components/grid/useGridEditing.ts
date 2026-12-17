@@ -14,6 +14,7 @@ import { needsRateChoice, needsTariefChoice, tariefChoicePreview } from '@/servi
 import { formatUnit } from '@/i18n/formatUnit';
 import { resourceTypeLabel } from './resourceTypeLabel';
 import { askTariefChoice } from './TariefChoiceDialog';
+import { formatPerUnitPlain, hasNormDivisor, normDivisor, perUnitNorm } from '@/services/grid/perUnit';
 
 /**
  * Tariefgroep op een verbruiksregel (norm = kg per m²): eerst vragen wat je
@@ -166,6 +167,28 @@ export function useGridEditing() {
       // undo-stap, anders wist hij de redo-lijst (knownbug 46).
       if ((col.type === 'number' || col.type === 'currency')
         && parseNumericInput(value) === null && value.trim() !== '') return;
+
+      // UI-2 Per eenheid op een regel met een deler uit UI-1 (capaciteit ≠ 1):
+      // de cel toont norm ÷ deler, en wat je typt is de nieuwe waarde per
+      // eenheid. Dan vervalt de deler: eerst vragen, nooit stil (#173).
+      if (gridView === 'wpcalc' && col.key === 'productienorm' && item.rowType === 'regel' && hasNormDivisor(item)) {
+        const typed = parseNumericInput(value);
+        const shown = perUnitNorm(item);
+        if (typed != null && shown != null && Math.abs(typed - shown) < 1e-9) return;
+        // Leegmaken hoeft geen vraag: zonder norm doet de deler niets.
+        if (typed != null && item.normQuantity && !window.confirm(i18next.t('grid:perUnit.dropDivisor', {
+          norm: formatPerUnitPlain(item.normQuantity),
+          cap: formatPerUnitPlain(normDivisor(item)),
+          shown: formatPerUnitPlain(shown),
+          typed: formatPerUnitPlain(typed),
+          unit: formatUnit(item.unit, i18next.t.bind(i18next)),
+        }))) return;
+        pushHistory(items, i18next.t('grid:undo.editCell', { column: col.key }));
+        // Eerst de deler weg, dan de norm: de regels in updateItem zien zo de eindtoestand.
+        updateItem(item.id, 'normFactor', null);
+        updateItem(item.id, 'normQuantity', typed);
+        return;
+      }
 
       pushHistory(items, i18next.t('grid:undo.editCell', { column: col.key }));
 

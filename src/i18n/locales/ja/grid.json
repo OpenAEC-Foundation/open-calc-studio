@@ -1,5 +1,9 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}}（UI-1 の除数）",
+    "dropDivisor": "この行は {{norm}} ÷ {{cap}} = {{unit}} 当たり {{shown}} で計算しています。除数 {{cap}} は UI-1 から来ています。新しい数値を入れると除数はなくなり、{{unit}} 当たり {{typed}} になります。続行しますか？"
+  },
   "sumBar": {
     "label": "計算",
     "hours": "{{n}} h",
@@ -40,7 +44,7 @@
     "total": "合計",
     "chapterCode": "章",
     "paragraph": "節",
-    "norm": "歩掛",
+    "perUnit": "単位当たり",
     "hours": "工数",
     "tarief": "時給",
     "labour": "労務費",
@@ -70,7 +74,7 @@
     "chapterCode": "章",
     "paragraph": "節",
     "price": "価格",
-    "norm": "歩掛",
+    "perUnit": "単位当",
     "hours": "工数",
     "tarief": "時給",
     "labour": "労務",
@@ -96,7 +100,7 @@
     "chapterCode": "章番号",
     "paragraph": "節番号",
     "wpPrice": "単位あたり／資源あたりの価格",
-    "wpNorm": "歩掛",
+    "wpNorm": "単位当たり（歩掛）\n行の単位当たりの時間または使用量",
     "wpHours": "工数（自動計算：個数 × 歩掛）",
     "wpTarief": "時給：グループ A、B、C（単価は「時間と加算」で設定）、または1時間あたりの金額を直接入力",
     "wpLabour": "労務費\nresourceType=arbeid の行の合計",

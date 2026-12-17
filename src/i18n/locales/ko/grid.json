@@ -1,5 +1,9 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (UI-1의 나눗수)",
+    "dropDivisor": "이 행은 {{norm}} ÷ {{cap}} = {{unit}}당 {{shown}}(으)로 계산합니다. 나눗수 {{cap}}은(는) UI-1에서 왔습니다. 새 숫자를 입력하면 나눗수가 없어지고 {{unit}}당 {{typed}}이(가) 됩니다. 계속하시겠습니까?"
+  },
   "sumBar": {
     "label": "계산",
     "hours": "{{n}} h",
@@ -40,7 +44,7 @@
     "total": "합계",
     "chapterCode": "장",
     "paragraph": "절",
-    "norm": "품셈",
+    "perUnit": "단위당",
     "hours": "시간",
     "tarief": "시급",
     "labour": "노무비",
@@ -70,7 +74,7 @@
     "chapterCode": "장",
     "paragraph": "절",
     "price": "가격",
-    "norm": "품셈",
+    "perUnit": "단위당",
     "hours": "시간",
     "tarief": "시급",
     "labour": "노무",
@@ -96,7 +100,7 @@
     "chapterCode": "장 번호",
     "paragraph": "절 번호",
     "wpPrice": "단위당 / 자원당 가격",
-    "wpNorm": "품셈",
+    "wpNorm": "단위당 (품셈)\n행의 단위당 시간 또는 소요량",
     "wpHours": "시간(자동 계산: 개수 × 품셈)",
     "wpTarief": "시급: 그룹 A, B 또는 C(요율은 시간 및 할증에서), 또는 시간당 금액을 직접 입력",
     "wpLabour": "노무비\nresourceType=arbeid인 행의 합계",

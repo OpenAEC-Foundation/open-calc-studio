@@ -1,5 +1,9 @@
 {
   "normHoursPer": "{{norm}} giờ/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (số chia từ UI-1)",
+    "dropDivisor": "Dòng này tính với {{norm}} ÷ {{cap}} = {{shown}} trên mỗi {{unit}}. Số chia {{cap}} đến từ UI-1. Với số mới, số chia bị bỏ và thành {{typed}} trên mỗi {{unit}}. Tiếp tục?"
+  },
   "sumBar": {
     "label": "Phép tính",
     "hours": "{{n}} giờ",
@@ -40,7 +44,7 @@
     "total": "Tổng",
     "chapterCode": "Ch.",
     "paragraph": "Mục",
-    "norm": "Định mức",
+    "perUnit": "Trên đơn vị",
     "hours": "Giờ",
     "tarief": "Lương giờ",
     "labour": "Nhân công",
@@ -70,7 +74,7 @@
     "chapterCode": "ch",
     "paragraph": "mục",
     "price": "giá",
-    "norm": "đmức",
+    "perUnit": "/đv",
     "hours": "giờ",
     "tarief": "lương",
     "labour": "nc",
@@ -96,7 +100,7 @@
     "chapterCode": "Số hiệu chương",
     "paragraph": "Số hiệu mục",
     "wpPrice": "Giá trên một đơn vị / một nguồn lực",
-    "wpNorm": "Định mức sản xuất",
+    "wpNorm": "Trên đơn vị (định mức)\nGiờ hoặc mức tiêu hao trên mỗi đơn vị của dòng",
     "wpHours": "Giờ công (tính: cnt × định mức)",
     "wpTarief": "Lương giờ: nhóm A, B hoặc C (mức trong Giờ và phụ phí), hoặc nhập số tiền mỗi giờ của riêng bạn",
     "wpLabour": "Chi phí nhân công\nTổng các dòng có resourceType=arbeid",

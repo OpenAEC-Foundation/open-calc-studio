@@ -1,5 +1,9 @@
 {
   "normHoursPer": "{{norm}} t/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (divisor fra UI-1)",
+    "dropDivisor": "Denne linje regner med {{norm}} ÷ {{cap}} = {{shown}} pr. {{unit}}. Divisoren {{cap}} kommer fra UI-1. Med det nye tal bortfalder divisoren, og det bliver {{typed}} pr. {{unit}}. Fortsæt?"
+  },
   "sumBar": {
     "label": "Beregning",
     "hours": "{{n}} t",
@@ -40,7 +44,7 @@
     "total": "I alt",
     "chapterCode": "Kap.",
     "paragraph": "Afsnit",
-    "norm": "Norm",
+    "perUnit": "Pr. enhed",
     "hours": "Timer",
     "tarief": "Timeløn",
     "labour": "Arbejdsløn",
@@ -70,7 +74,7 @@
     "chapterCode": "kap",
     "paragraph": "afsn",
     "price": "pris",
-    "norm": "norm",
+    "perUnit": "pr. enh",
     "hours": "timer",
     "tarief": "løn",
     "labour": "løn",
@@ -96,7 +100,7 @@
     "chapterCode": "Kapitelnummer",
     "paragraph": "Afsnitsnummer",
     "wpPrice": "Pris pr. enhed / ressource",
-    "wpNorm": "Produktionsnorm",
+    "wpNorm": "Pr. enhed (norm)\nTimer eller forbrug pr. enhed på linjen",
     "wpHours": "Timer (beregnet: ant × norm)",
     "wpTarief": "Timeløn: gruppe A, B eller C (takst under Timer og tillæg), eller skriv dit eget beløb pr. time",
     "wpLabour": "Lønomkostninger\nSum af linjer med resourceType=arbeid",

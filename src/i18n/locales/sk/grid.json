@@ -1,5 +1,9 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (deliteľ z UI-1)",
+    "dropDivisor": "Tento riadok počíta s {{norm}} ÷ {{cap}} = {{shown}} na {{unit}}. Deliteľ {{cap}} pochádza z UI-1. S novým číslom deliteľ zanikne a bude to {{typed}} na {{unit}}. Pokračovať?"
+  },
   "sumBar": {
     "label": "Výpočet",
     "hours": "{{n}} h",
@@ -40,7 +44,7 @@
     "total": "Spolu",
     "chapterCode": "Kap.",
     "paragraph": "Oddiel",
-    "norm": "Norma",
+    "perUnit": "Na jednotku",
     "hours": "Hodiny",
     "tarief": "Hod. mzda",
     "labour": "Mzdy",
@@ -70,7 +74,7 @@
     "chapterCode": "kap",
     "paragraph": "odd",
     "price": "cena",
-    "norm": "norma",
+    "perUnit": "na j.",
     "hours": "hod",
     "tarief": "mzda",
     "labour": "mzdy",
@@ -96,7 +100,7 @@
     "chapterCode": "Číslo kapitoly",
     "paragraph": "Číslo oddielu",
     "wpPrice": "Cena za jednotku / zdroj",
-    "wpNorm": "Výkonová norma",
+    "wpNorm": "Na jednotku (norma)\nHodiny alebo spotreba na jednotku riadku",
     "wpHours": "Hodiny (vypočítané: poč × norma)",
     "wpTarief": "Hodinová mzda: skupina A, B alebo C (sadzba v Hodiny a prirážky), alebo zadajte vlastnú sumu za hodinu",
     "wpLabour": "Mzdové náklady\nSúčet riadkov s resourceType=arbeid",
