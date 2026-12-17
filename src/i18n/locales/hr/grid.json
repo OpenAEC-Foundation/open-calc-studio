@@ -1,5 +1,9 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (djelitelj iz UI-1)",
+    "dropDivisor": "Ova stavka računa s {{norm}} ÷ {{cap}} = {{shown}} po {{unit}}. Djelitelj {{cap}} dolazi iz UI-1. S novim brojem djelitelj otpada i postaje {{typed}} po {{unit}}. Nastaviti?"
+  },
   "sumBar": {
     "label": "Izračun",
     "hours": "{{n}} h",
@@ -40,7 +44,7 @@
     "total": "Ukupno",
     "chapterCode": "Pog.",
     "paragraph": "Odjeljak",
-    "norm": "Norma",
+    "perUnit": "Po jedinici",
     "hours": "Sati",
     "tarief": "Satnica",
     "labour": "Rad",
@@ -70,7 +74,7 @@
     "chapterCode": "pog",
     "paragraph": "odj",
     "price": "cijena",
-    "norm": "norma",
+    "perUnit": "po jed",
     "hours": "sati",
     "tarief": "satn",
     "labour": "rad",
@@ -96,7 +100,7 @@
     "chapterCode": "Broj poglavlja",
     "paragraph": "Broj odjeljka",
     "wpPrice": "Cijena po jedinici / resursu",
-    "wpNorm": "Norma učinka",
+    "wpNorm": "Po jedinici (norma)\nSati ili potrošnja po jedinici stavke",
     "wpHours": "Sati (izračunato: broj × norma)",
     "wpTarief": "Satnica: skupina A, B ili C (tarifa u Sati i dodaci) ili upišite vlastiti iznos po satu",
     "wpLabour": "Troškovi rada\nZbroj redaka s resourceType=arbeid",

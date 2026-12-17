@@ -6,6 +6,7 @@ import { formatUnit } from '@/i18n/formatUnit';
 import { formatMoneyKeepZero, formatNumberForEdit } from '@/utils/formatting';
 import { effectiveTarieven } from '@/services/calculation/calculator';
 import { useAppStore } from '@/state/appStore';
+import { hasNormDivisor, perUnitNorm } from '@/services/grid/perUnit';
 import { isContainerRowType } from '@/types/costModel';
 import type { CostItem } from '@/types/costModel';
 
@@ -89,6 +90,10 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
       if (eigen !== 0) return formatNumberForEdit(eigen);
     }
     if (isTarief && item.labourRate != null) return formatNumberForEdit(item.labourRate);
+    // UI-2 Per eenheid: de editor start met wat de cel toont (norm ÷ capaciteit).
+    if (gridView === 'wpcalc' && col.key === 'productienorm' && hasNormDivisor(item)) {
+      return formatNumberForEdit(perUnitNorm(item));
+    }
     if (raw === null || raw === undefined) return '';
     if (col.type === 'currency' || col.type === 'number' || col.type === 'computed') {
       // NL-notatie (komma), zodat een ongewijzigde commit exact round-tript;

@@ -1,5 +1,9 @@
 {
   "normHoursPer": "{{norm}} saa/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (kigawanyo kutoka UI-1)",
+    "dropDivisor": "Mstari huu unahesabu kwa {{norm}} ÷ {{cap}} = {{shown}} kwa kila {{unit}}. Kigawanyo {{cap}} kinatoka UI-1. Kwa namba mpya kigawanyo kinaondoka na inakuwa {{typed}} kwa kila {{unit}}. Endelea?"
+  },
   "sumBar": {
     "label": "Hesabu",
     "hours": "{{n}} saa",
@@ -40,7 +44,7 @@
     "total": "Jumla",
     "chapterCode": "Sura",
     "paragraph": "Fungu",
-    "norm": "Kiwango",
+    "perUnit": "Kwa kipimo",
     "hours": "Saa",
     "tarief": "Mshahara/saa",
     "labour": "Wafanyakazi",
@@ -70,7 +74,7 @@
     "chapterCode": "sura",
     "paragraph": "fungu",
     "price": "bei",
-    "norm": "kiwango",
+    "perUnit": "/kipimo",
     "hours": "saa",
     "tarief": "mshahara",
     "labour": "kazi",
@@ -96,7 +100,7 @@
     "chapterCode": "Namba ya sura",
     "paragraph": "Namba ya fungu",
     "wpPrice": "Bei kwa kipimo / kwa rasilimali",
-    "wpNorm": "Kiwango cha uzalishaji",
+    "wpNorm": "Kwa kipimo (kiwango)\nSaa au matumizi kwa kila kipimo cha mstari",
     "wpHours": "Saa (hukokotolewa: cnt × kiwango)",
     "wpTarief": "Mshahara wa saa: kundi A, B au C (kiwango katika Saa na nyongeza), au andika kiasi chako kwa saa",
     "wpLabour": "Gharama za wafanyakazi\nJumla ya mistari yenye resourceType=arbeid",

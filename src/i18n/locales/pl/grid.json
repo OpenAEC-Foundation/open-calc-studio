@@ -1,5 +1,9 @@
 {
   "normHoursPer": "{{norm}} godz./{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (dzielnik z UI-1)",
+    "dropDivisor": "Ta pozycja liczy z {{norm}} ÷ {{cap}} = {{shown}} na {{unit}}. Dzielnik {{cap}} pochodzi z UI-1. Po wpisaniu nowej liczby dzielnik znika i będzie {{typed}} na {{unit}}. Kontynuować?"
+  },
   "sumBar": {
     "label": "Obliczenie",
     "hours": "{{n}} godz.",
@@ -40,7 +44,7 @@
     "total": "Razem",
     "chapterCode": "Dz.",
     "paragraph": "Paragraf",
-    "norm": "Norma",
+    "perUnit": "Na jednostkę",
     "hours": "Godziny",
     "tarief": "Stawka/h",
     "labour": "Robocizna",
@@ -70,7 +74,7 @@
     "chapterCode": "dz",
     "paragraph": "par",
     "price": "cena",
-    "norm": "norma",
+    "perUnit": "na jedn",
     "hours": "godz",
     "tarief": "st/h",
     "labour": "rob",
@@ -96,7 +100,7 @@
     "chapterCode": "Numer działu",
     "paragraph": "Numer paragrafu",
     "wpPrice": "Cena za jednostkę / zasób",
-    "wpNorm": "Norma produkcji",
+    "wpNorm": "Na jednostkę (norma)\nGodziny lub zużycie na jednostkę pozycji",
     "wpHours": "Godziny (obliczane: licz × norma)",
     "wpTarief": "Stawka godzinowa: grupa A, B lub C (stawka w Godziny i narzuty) lub wpisz własną kwotę za godzinę",
     "wpLabour": "Koszty robocizny\nSuma nakładów o resourceType=arbeid",

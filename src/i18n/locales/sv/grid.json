@@ -1,5 +1,9 @@
 {
   "normHoursPer": "{{norm}} tim/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (divisor från UI-1)",
+    "dropDivisor": "Den här raden räknar med {{norm}} ÷ {{cap}} = {{shown}} per {{unit}}. Divisorn {{cap}} kommer från UI-1. Med det nya talet försvinner divisorn och det blir {{typed}} per {{unit}}. Fortsätta?"
+  },
   "sumBar": {
     "label": "Beräkning",
     "hours": "{{n}} tim",
@@ -40,7 +44,7 @@
     "total": "Totalt",
     "chapterCode": "Kap.",
     "paragraph": "Avsnitt",
-    "norm": "Norm",
+    "perUnit": "Per enhet",
     "hours": "Timmar",
     "tarief": "Timlön",
     "labour": "Arbetskostnad",
@@ -70,7 +74,7 @@
     "chapterCode": "kap",
     "paragraph": "avsn",
     "price": "pris",
-    "norm": "norm",
+    "perUnit": "p/enh",
     "hours": "tim",
     "tarief": "lön",
     "labour": "arb",
@@ -96,7 +100,7 @@
     "chapterCode": "Kapitelnummer",
     "paragraph": "Avsnittsnummer",
     "wpPrice": "Pris per enhet / resurs",
-    "wpNorm": "Produktionsnorm",
+    "wpNorm": "Per enhet (norm)\nTimmar eller förbrukning per enhet på raden",
     "wpHours": "Timmar (beräknat: ant × norm)",
     "wpTarief": "Timlön: grupp A, B eller C (taxa under Timmar och påslag), eller skriv ditt eget belopp per timme",
     "wpLabour": "Arbetskostnader\nSumma av rader med resourceType=arbeid",

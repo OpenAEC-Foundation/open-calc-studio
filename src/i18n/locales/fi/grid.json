@@ -1,5 +1,9 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (jakaja UI-1:stä)",
+    "dropDivisor": "Tämä rivi laskee arvolla {{norm}} ÷ {{cap}} = {{shown}} / {{unit}}. Jakaja {{cap}} tulee UI-1:stä. Uudella luvulla jakaja poistuu ja arvoksi tulee {{typed}} / {{unit}}. Jatketaanko?"
+  },
   "sumBar": {
     "label": "Laskelma",
     "hours": "{{n}} h",
@@ -40,7 +44,7 @@
     "total": "Yhteensä",
     "chapterCode": "Luku",
     "paragraph": "Kohta",
-    "norm": "Normi",
+    "perUnit": "Yksikköä kohti",
     "hours": "Tunnit",
     "tarief": "Tuntipalkka",
     "labour": "Työ",
@@ -70,7 +74,7 @@
     "chapterCode": "lk",
     "paragraph": "koh",
     "price": "hinta",
-    "norm": "normi",
+    "perUnit": "/yks",
     "hours": "tnt",
     "tarief": "palkka",
     "labour": "työ",
@@ -96,7 +100,7 @@
     "chapterCode": "Luvun numero",
     "paragraph": "Kohdan numero",
     "wpPrice": "Hinta per yksikkö / panos",
-    "wpNorm": "Tuotantonormi",
+    "wpNorm": "Yksikköä kohti (normi)\nTunnit tai kulutus rivin yksikköä kohti",
     "wpHours": "Tunnit (laskettu: lkm × normi)",
     "wpTarief": "Tuntipalkka: ryhmä A, B tai C (taksa kohdassa Tunnit ja lisät) tai kirjoita oma summa tunnilta",
     "wpLabour": "Työkustannukset\nRivien summa, joilla resourceType=arbeid",

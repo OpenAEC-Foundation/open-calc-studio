@@ -1,5 +1,9 @@
 {
   "normHoursPer": "{{norm}} Std./{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (Teiler aus UI-1)",
+    "dropDivisor": "Diese Zeile rechnet mit {{norm}} ÷ {{cap}} = {{shown}} je {{unit}}. Der Teiler {{cap}} stammt aus UI-1. Mit der neuen Zahl entfällt der Teiler, und es wird {{typed}} je {{unit}}. Fortfahren?"
+  },
   "sumBar": {
     "label": "Rechnung",
     "hours": "{{n}} Std.",
@@ -40,7 +44,7 @@
     "total": "Gesamt",
     "chapterCode": "Tit.",
     "paragraph": "Abschnitt",
-    "norm": "Norm",
+    "perUnit": "Je Einheit",
     "hours": "Stunden",
     "tarief": "Stundenlohn",
     "labour": "Lohn",
@@ -70,7 +74,7 @@
     "chapterCode": "tit",
     "paragraph": "abs",
     "price": "preis",
-    "norm": "norm",
+    "perUnit": "je Eh.",
     "hours": "std",
     "tarief": "lohn",
     "labour": "lohn",
@@ -96,7 +100,7 @@
     "chapterCode": "Titelnummer",
     "paragraph": "Abschnittsnummer",
     "wpPrice": "Preis je Einheit / Betriebsmittel",
-    "wpNorm": "Aufwandswert",
+    "wpNorm": "Je Einheit (Aufwandswert)\nStunden oder Verbrauch je Einheit der Zeile",
     "wpHours": "Stunden (berechnet: anz × Norm)",
     "wpTarief": "Stundenlohn: Gruppe A, B oder C (Satz unter Stunden und Zuschläge) oder eigenen Betrag pro Stunde eingeben",
     "wpLabour": "Lohnkosten\nSumme der Zeilen mit resourceType=arbeid",
