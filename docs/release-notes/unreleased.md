@@ -14,6 +14,10 @@ Volledige release-informatie: [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48
 - Automatisch opslaan gebruikt het ingestelde interval, ook als de
   instellingen na het starten laden of later wijzigen; eerder gold het
   interval van het moment van opstarten (knownbug 298).
+- De herstelbalk biedt het werk van een venster dat nog open is (een
+  losgemaakt tabblad, een tweede browsertabblad) niet meer aan als
+  "herstelbaar". Herstellen verdubbelde die begrotingen en Weggooien wiste
+  het herstelbestand van het andere venster (knownbug 119).
 
 ## 2026.51.0: hulp, varianten en totaalopbouw
 

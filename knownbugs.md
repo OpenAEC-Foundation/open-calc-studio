@@ -121,10 +121,14 @@ stand van `main` op die datum.
 
 ## Documenten, tabbladen, versies en herstel
 
-119. **Een ander open venster toont het live journaal van dit venster als "herstelbaar".**
-     `src/components/common/RecoveryBar.tsx:17`, `recovery.ts:14,39`. Een losgemaakt tabbladvenster of een tweede
-     browsertabblad biedt de live documenten van het hoofdvenster aan. Herstellen dupliceert ze; Weggooien wist het
-     live journaal. Voorstel: een levenssignaal per venster (heartbeat of `navigator.locks`). — S
+119. **De MCP-opdracht `recovery.list` toont ook het journaal van vensters die nog open zijn.**
+     `src/services/mcp/desktopCommand.ts:69-72` leest `listRecovery()` rechtstreeks, inclusief het eigen venster;
+     `recovery.restore` dupliceert zo'n live document en `recovery.discard` wist een live journaal. De herstelbalk
+     doet dit niet meer: elk venster houdt een Web Lock op zijn journaal-id vast (`holdRecoveryLock`) en de balk
+     toont alleen journalen zonder levend venster (`listAbandonedRecovery`, getest met nagebootste sloten). Nog
+     niet in echte vensters nagespeeld (losgemaakt tabblad op de desktop, twee browsertabbladen); een webview
+     zonder `navigator.locks` toont als voorheen alle andere journalen. Voorstel: `recovery.*` dezelfde lijst
+     laten gebruiken. — S
 
 ## Rapport, offerte en afdrukken
 
