@@ -102,7 +102,11 @@ interface Bc3Markups {
  * negatief of 100 en meer telt als niet genoemd: GG en BI worden 0, IVA null.
  */
 function parseKMarkups(fields: string[]): Bc3Markups {
-  const parts = (fields[1] ?? '').split('\\');
+  // CYPE schrijft het blok soms in veld 1 (`~K|0\13\6\\21|`): vijf
+  // subvelden en verder niets, waar een echt veld 1 er minstens acht heeft.
+  const field1 = (fields[0] ?? '').split('\\');
+  const shifted = !(fields[1] ?? '').trim() && field1.length === 5;
+  const parts = shifted ? field1 : (fields[1] ?? '').split('\\');
   const pct = (raw: string | undefined): number | null => {
     const s = (raw ?? '').trim();
     if (!s) return null;
@@ -1118,16 +1122,20 @@ function buildBc3Import(text: string): ImportResult {
   // wat het bestand niet noemt komt op 0 % (ook de IVA: Spanje en Mexico
   // verschillen), zodat het totaal gelijk blijft aan het bestand en de
   // gebruiker ze zelf kan invullen.
-  // GG en BI gaan in Spanje allebei over de PEM, niet over elkaar: daarom
-  // staartBasis 'kostprijs' (vlak), zoals bij BasCalc.
+  // GG en BI gaan in Spanje allebei over de hele PEM, niet over elkaar.
+  // Daarom staart_ak en staart_wr met staartBasis 'kostprijs', zoals bij
+  // BasCalc: die rekenen vlak over het totaal van de kolommen, ook de
+  // %-regels (medios auxiliares, costes indirectos) in de stelpostkolom.
+  // staart_abk zou die overslaan: die gaat alleen over loon, materiaal en
+  // materieel.
   const markup = (rowType: CostItem['rowType'], description: string, pct: number | null, flat = false): void => {
     add({
       rowType, description, unit: pct === null ? 'st' : '%', quantity: pct, staartPercentage: pct, depth: 0, parentId: null,
       ...(flat ? { staartBasis: 'kostprijs' as const } : {}),
     });
   };
-  markup('staart_abk', 'Gastos generales:', markups.generalExpenses, true);
-  markup('staart_winst', 'Beneficio industrial:', markups.profit, true);
+  markup('staart_ak', 'Gastos generales:', markups.generalExpenses, true);
+  markup('staart_wr', 'Beneficio industrial:', markups.profit, true);
   markup('staart_btw', 'IVA:', markups.vat ?? 0);
   markup('staart_afronding', 'Redondeo', null);
 

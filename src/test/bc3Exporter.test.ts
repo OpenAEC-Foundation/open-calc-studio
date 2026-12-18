@@ -362,11 +362,11 @@ describe('FIEBDC-3 export met afronding (#83)', () => {
 
   it('schrijft GG, BI en IVA in ~K veld 2, maar geen Nederlandse staart', () => {
     const imported = importBc3(CYPE_ROUNDING).items.map((i) => (
-      i.rowType === 'staart_abk' ? { ...i, staartPercentage: 13 }
-        : i.rowType === 'staart_winst' ? { ...i, staartPercentage: 6 }
+      i.rowType === 'staart_ak' ? { ...i, staartPercentage: 13 }
+        : i.rowType === 'staart_wr' ? { ...i, staartPercentage: 6 }
           : i.rowType === 'staart_btw' ? { ...i, staartPercentage: 10 } : i));
     expect(buildBc3(schedule(), recalculateItems(imported))).toContain(String.raw`\EUR\|0\13\6\\10|`);
-    const dutch = [...imported, { ...imported.find((i) => i.rowType === 'staart_abk')!, id: 'oa', rowType: 'staart_ak_oa' as const, staartPercentage: 9 }];
+    const dutch = [...imported, { ...imported.find((i) => i.rowType === 'staart_ak')!, id: 'oa', rowType: 'staart_ak_oa' as const, staartPercentage: 9 }];
     expect(buildBc3(schedule(), recalculateItems(dutch))).not.toContain('~K|');
   });
 });

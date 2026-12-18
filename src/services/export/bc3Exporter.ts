@@ -151,10 +151,12 @@ const kRecordFor = (r: PriceRounding, currency: string, ds: number | undefined):
   `~K|-9\\-9\\${ds ?? -9}\\-9\\${r.line}\\${r.unitPrice}\\${r.unitPrice}\\${r.total}\\${currency}\\|`;
 
 /**
- * ~K veld 2 (`CI\GG\BI\BAJA\IVA`) uit de opslagregels: GG = algemene
- * bedrijfskosten, BI = winst, IVA = btw. Alleen als elke opslag met een
- * percentage daarin past; een Nederlandse staart (AK over onderaanneming,
- * risico, garanties, …) laat zich zo niet schrijven en krijgt geen veld 2.
+ * ~K veld 2 (`CI\GG\BI\BAJA\IVA`) uit de opslagregels, zoals de BC3-import
+ * ze maakt: GG = staart_ak en BI = staart_wr, allebei vlak over de directe
+ * kosten (staartBasis 'kostprijs'), IVA = staart_btw. Alleen als elke opslag
+ * met een percentage daarin past; een Nederlandse staart (ABK, AK over
+ * onderaanneming, risico, winst, een opslag die op een andere opslag
+ * rekent, …) laat zich zo niet schrijven en krijgt geen veld 2.
  * CI blijft 0: die staat als %-regel in de posten.
  */
 function kCoefficientsOf(items: CostItem[]): string | null {
@@ -162,11 +164,14 @@ function kCoefficientsOf(items: CostItem[]): string | null {
   for (const it of items) {
     if (!it.rowType.startsWith('staart_') || it.rowType === 'staart_afronding') continue;
     const p = it.staartPercentage ?? 0;
-    if (it.rowType === 'staart_abk' || it.rowType === 'staart_winst' || it.rowType === 'staart_btw') pct.set(it.rowType, p);
+    const flat = it.staartBasis === 'kostprijs';
+    const fits = it.rowType === 'staart_btw'
+      || ((it.rowType === 'staart_ak' || it.rowType === 'staart_wr') && (flat || p === 0));
+    if (fits) pct.set(it.rowType, p);
     else if (p !== 0) return null;
   }
   if (pct.size === 0) return null;
-  return ['0', num(pct.get('staart_abk')), num(pct.get('staart_winst')), '', num(pct.get('staart_btw'))].join('\\');
+  return ['0', num(pct.get('staart_ak')), num(pct.get('staart_wr')), '', num(pct.get('staart_btw'))].join('\\');
 }
 
 export function buildBc3(schedule: CostSchedule, items: CostItem[], charset: Bc3Charset = 'ANSI'): string {
@@ -508,7 +513,9 @@ export function buildBc3(schedule: CostSchedule, items: CostItem[], charset: Bc3
   const coefficients = kCoefficientsOf(items);
   const kRecord = rounding ? [kRecordFor(rounding, currency, ds)]
     : ds !== undefined ? [`~K|-9\\-9\\${ds}\\-9\\2\\2\\2\\2\\${currency}\\|`]
-    : currency !== 'EUR' || coefficients ? [`~K|2\\2\\2\\3\\2\\2\\2\\2\\${currency}\\|`] : [];
+    : currency !== 'EUR' ? [`~K|2\\2\\2\\3\\2\\2\\2\\2\\${currency}\\|`]
+    // Alleen voor de opslagen: DS -9, zodat de meetstaat niet op 2 decimalen terugkomt.
+    : coefficients ? [`~K|2\\2\\-9\\3\\2\\2\\2\\2\\${currency}\\|`] : [];
   if (coefficients) kRecord[0] += `${coefficients}|`;
   return [header, ...kRecord, ...cLines, ...dRecords, ...mRecords, ...tRecords].join('\r\n') + '\r\n';
 }
