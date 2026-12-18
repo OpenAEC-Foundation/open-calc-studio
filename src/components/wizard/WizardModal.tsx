@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import './WizardModal.css';
 import Modal from '../common/Modal';
 import { getAllWizards, type WizardDefinition, type WizardResult } from '@/services/wizard/wizardRegistry';
-import { useAppStore } from '@/state/appStore';
+import { useAppStore, useAppStoreWithoutScroll } from '@/state/appStore';
 import { recalculateItems } from '@/services/calculation/calculator';
 import { formatUnit } from '@/i18n/formatUnit';
 import { useMoney } from '@/hooks/useMoney';
@@ -28,7 +28,7 @@ export default function WizardModal({ open, onClose }: WizardModalProps) {
   const [selectedWizard, setSelectedWizard] = useState<WizardDefinition | null>(null);
   const [paramValues, setParamValues] = useState<Record<string, number | string>>({});
   const [result, setResult] = useState<WizardResult | null>(null);
-  const { items, setItems, pushHistory } = useAppStore();
+  const { items, setItems, pushHistory } = useAppStoreWithoutScroll();
 
   const wizards = useMemo(() => getAllWizards(), []);
 

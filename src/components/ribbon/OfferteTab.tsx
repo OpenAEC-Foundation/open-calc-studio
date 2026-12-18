@@ -3,7 +3,7 @@ import RibbonButton from "./RibbonButton";
 import RibbonGroup from "./RibbonGroup";
 import { selectHelpProps } from "./ribbonCommands";
 import { reportIcon, settingsIcon, pdfExportIcon, printIcon, addChapterIcon, deleteIcon } from "./icons";
-import { useAppStore } from "../../state/appStore";
+import { useAppStore, useAppStoreWithoutScroll } from "../../state/appStore";
 import { outputCurrentReport } from "@/services/report/reportOutput";
 import { isTauriEnvironment } from "@/services/file/nativeFileService";
 import { getBuiltInTemplates, applyTemplate } from '@/services/offerte/templateService';
@@ -16,7 +16,7 @@ export default function OfferteTab() {
     offerte, setOfferteType, addSection, setActiveSectionId,
     activeSectionId, removeSection, createSnapshot,
     setActiveContentTab,
-  } = useAppStore();
+  } = useAppStoreWithoutScroll();
 
   const handleAddTechnisch = () => {
     const id = addSection('technisch');

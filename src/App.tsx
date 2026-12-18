@@ -49,7 +49,7 @@ import { StartSidebar } from "./components/welcome/StartSidebar";
 import "./components/welcome/StartSidebar.css";
 import { UrenStaartView } from "./components/grid/WpCalcBottomPanel";
 import { useQuantityLinkSync } from "./hooks/useQuantityLinkSync";
-import { useAppStore } from "./state/appStore";
+import { useAppStore, useAppStoreWithoutScroll } from "./state/appStore";
 import { deserializeProject } from "./services/file/fileService";
 import { openProjectJson } from "./services/file/openProject";
 import { useKeyboardShortcuts } from "./hooks/useKeyboardShortcuts";
@@ -139,7 +139,7 @@ function App() {
   useQuantityLinkSync();
   const [theme, setTheme] = useState<string>(localStore.getItem("ocs-theme") || "light");
   const hostedPresentation = useHostPresentation(settingsReady, setTheme);
-  const { showSchedulePanel, showPropertiesPanel, showChatPanel, activeContentTab, activeDialog, closeDialog, documents, splitView, splitDocumentId, setSplitDocumentId } = useAppStore();
+  const { showSchedulePanel, showPropertiesPanel, showChatPanel, activeContentTab, activeDialog, closeDialog, documents, splitView, splitDocumentId, setSplitDocumentId } = useAppStoreWithoutScroll();
   const activeSubSheetId = useAppStore((s) => s.activeSubSheetId);
   const subSheets = useAppStore((s) => s.subSheets);
 

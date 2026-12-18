@@ -4,6 +4,10 @@ Volledige release-informatie: [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48
 
 ## Nog niet uitgebracht
 
+- **Sneller bij grote begrotingen** (knownbugs 224 en 226): veel rijen tegelijk verwijderen, cellen leegmaken,
+  alles vervangen, opmaak of btw-tarief op een selectie en het bijwerken van gekoppelde hoeveelheden rekenen de
+  begroting nu één keer door in plaats van één keer per rij. Scrollen tekent alleen nog het grid opnieuw, niet
+  het lint, de statusbalk en de panelen.
 - **Export naar het externe databaseformaat (.calc):** de calculatiedatum is de
   datum van vandaag (was soms weken verschoven). Mislukt het schrijven van een
   regel, dan stopt de export met een melding en blijft een bestaand bestand

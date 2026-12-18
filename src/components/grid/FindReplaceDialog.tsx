@@ -19,6 +19,7 @@ export default function FindReplaceDialog({ open, onClose }: Props) {
   const { t } = useTranslation('grid');
   const items = useAppStore((s) => s.items);
   const updateItem = useAppStore((s) => s.updateItem);
+  const updateItems = useAppStore((s) => s.updateItems);
   const toggleCollapse = useAppStore(s => s.toggleCollapse);
   const pushHistory = useAppStore((s) => s.pushHistory);
   const setActiveCell = useAppStore((s) => s.setActiveCell);
@@ -100,10 +101,9 @@ export default function FindReplaceDialog({ open, onClose }: Props) {
     const targets = matches.filter((m) => m.field !== 'nr');
     if (targets.length === 0) return;
     pushHistory(items, t('undo.replaceAll', { count: targets.length }));
-    for (const m of targets) {
-      updateItem(m.id, m.field, m.text.replace(re, () => replaceWith));
-    }
-  }, [matches, query, replaceWith, items, pushHistory, updateItem, t]);
+    // Alle treffers in één keer: één herberekening (knownbug 224).
+    updateItems(targets.map((m) => ({ id: m.id, field: m.field, value: m.text.replace(re, () => replaceWith) })));
+  }, [matches, query, replaceWith, items, pushHistory, updateItems, t]);
 
   if (!open) return null;
 

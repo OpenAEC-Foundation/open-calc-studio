@@ -10,9 +10,8 @@ import i18next from '@/i18n/config';
 export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: string; rowType: string }[]) {
   const { activeRow, activeCol, isEditing, setActiveCell, setActiveCellExtend,
     getSelectedRowIndices, startEditing, stopEditing,
-    updateItem, pushHistory, items, copyItems, getGridRows, gridView,
-    cellSelectionStart, cellSelectionEnd, schedule, showHoeveelheid, showSoort, hiddenColumns } =
-    useAppStore();
+    updateItem, updateItems, pushHistory, items, copyItems, getGridRows, gridView,
+    cellSelectionStart, cellSelectionEnd, schedule, showHoeveelheid, showSoort, hiddenColumns } = useAppStore();
 
   // Mét branchesEnabled: kolomindices moeten gelijk lopen met het gerenderde grid.
   const columns = getColumnsForView(gridView, !!schedule.branchesEnabled);
@@ -223,16 +222,19 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
             const dropsLines = fieldKey === 'quantity' && targets.some((it) => it.measurementLines?.length);
             if (dropsLines && !window.confirm(i18next.t('grid:measurement.replaceConfirm'))) break;
             pushHistory(items, `Clear ${col.key}`);
+            // Alle cellen in één keer: één herberekening (knownbug 224).
+            const patches: Parameters<typeof updateItems>[0] = [];
             for (const it of targets) {
               // Zoals typen in de Prijs-kolom (useGridEditing): een geïmporteerd
               // materiaal-/loonbedrag van de post gaat mee, anders blijft de prijs staan.
               if (ownPostPrice(it)) {
-                if (it.materialPrice != null) updateItem(it.id, 'materialPrice', null);
-                if (it.laborPrice != null) updateItem(it.id, 'laborPrice', null);
+                if (it.materialPrice != null) patches.push({ id: it.id, field: 'materialPrice', value: null });
+                if (it.laborPrice != null) patches.push({ id: it.id, field: 'laborPrice', value: null });
               }
-              if (col.type === 'tarief-select' && it.labourRate != null) updateItem(it.id, 'labourRate', null);
-              updateItem(it.id, fieldKey, clearedValue);
+              if (col.type === 'tarief-select' && it.labourRate != null) patches.push({ id: it.id, field: 'labourRate', value: null });
+              patches.push({ id: it.id, field: fieldKey, value: clearedValue });
             }
+            updateItems(patches);
           }
           break;
         }
@@ -249,7 +251,7 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
       }
     },
     [activeRow, activeCol, isEditing, visibleRowCount, setActiveCell, setActiveCellExtend,
-      getSelectedRowIndices, startEditing, stopEditing, updateItem, pushHistory, items, visibleItems,
+      getSelectedRowIndices, startEditing, stopEditing, updateItem, updateItems, pushHistory, items, visibleItems,
       copyItems, getGridRows, columns, cellSelectionStart, cellSelectionEnd, editIfPossible, gridView, colVisible, visibleIndices, firstVisibleCol, lastVisibleCol]
   );
 

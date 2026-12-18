@@ -4796,6 +4796,22 @@
         }
       ]
     },
+    "deleteItems": {
+      "group": "CostItems",
+      "signature": "(ids: string[]) => void",
+      "parameters": [
+        {
+          "name": "ids",
+          "optional": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
     "updateItem": {
       "group": "CostItems",
       "signature": "(id: string, field: string, value: string | number | null | boolean | CostUnit | ExcelLink | QuantityLink) => void",
@@ -4967,6 +4983,187 @@
                 "additionalProperties": false
               }
             ]
+          }
+        }
+      ]
+    },
+    "updateItems": {
+      "group": "CostItems",
+      "signature": "(patches: { id: string; field: string; value: string | number | null | boolean | CostUnit | ExcelLink | QuantityLink }[]) => void",
+      "parameters": [
+        {
+          "name": "patches",
+          "optional": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "enum": [
+                        false
+                      ]
+                    },
+                    {
+                      "enum": [
+                        true
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "filePath": {
+                          "type": "string"
+                        },
+                        "sheet": {
+                          "type": "string"
+                        },
+                        "cell": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "filePath",
+                        "sheet",
+                        "cell"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "source": {
+                          "enum": [
+                            "spreadsheet"
+                          ]
+                        },
+                        "sheetId": {
+                          "type": "string"
+                        },
+                        "cellRef": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "source",
+                        "sheetId",
+                        "cellRef"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "source": {
+                          "enum": [
+                            "pdf"
+                          ]
+                        },
+                        "measurementId": {
+                          "type": "string"
+                        },
+                        "kind": {
+                          "anyOf": [
+                            {
+                              "enum": [
+                                "length"
+                              ]
+                            },
+                            {
+                              "enum": [
+                                "area"
+                              ]
+                            },
+                            {
+                              "enum": [
+                                "sum-length"
+                              ]
+                            },
+                            {
+                              "enum": [
+                                "sum-area"
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "source",
+                        "measurementId",
+                        "kind"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "source": {
+                          "enum": [
+                            "ifc"
+                          ]
+                        },
+                        "fragmentId": {
+                          "type": "string"
+                        },
+                        "quantity": {
+                          "anyOf": [
+                            {
+                              "enum": [
+                                "length"
+                              ]
+                            },
+                            {
+                              "enum": [
+                                "area"
+                              ]
+                            },
+                            {
+                              "enum": [
+                                "volume"
+                              ]
+                            },
+                            {
+                              "enum": [
+                                "count"
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "source",
+                        "fragmentId",
+                        "quantity"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "field",
+                "value"
+              ],
+              "additionalProperties": false
+            }
           }
         }
       ]

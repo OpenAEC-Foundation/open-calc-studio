@@ -1,7 +1,7 @@
 import appIcon from '../../assets/app-icon.svg';
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { useAppStore } from "../../state/appStore";
+import { useAppStore, useAppStoreWithoutScroll } from "../../state/appStore";
 import { useFileOperations } from "../../hooks/useFileOperations";
 import { allowsAccounts, allowsExternalServices } from "../../services/buildFlags";
 import { whenWindowFitted } from "../../services/system/fitWindow";
@@ -17,7 +17,7 @@ interface TitleBarProps {
 function TitleBar({ onSettingsClick, onFeedbackClick }: TitleBarProps) {
   const { t } = useTranslation();
   const { t: tHelp } = useTranslation("help");
-  const { undo, redo, setItems } = useAppStore();
+  const { undo, redo, setItems } = useAppStoreWithoutScroll();
   const { saveFile } = useFileOperations();
   // Staat er een rekenblad open, dan werken deze knoppen op dat blad (zoals
   // Ctrl+Z daar doet); anders op de begroting. Eerder bleven ze in een blad grijs.

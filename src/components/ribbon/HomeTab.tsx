@@ -16,7 +16,7 @@ import RibbonGroup from "./RibbonGroup";
 import RibbonButtonStack from "./RibbonButtonStack";
 import { helpProps } from "./ribbonCommands";
 import { clipboardIcon, cutIcon, copyIcon, undoIcon, redoIcon, addChapterIcon, addBegrotingspostIcon, addBewakingspostIcon, addRegelIcon, addTekstregelIcon, addWitregelIcon, addMeasurementLineIcon, deleteIcon, companyIcon, percentIcon, libraryIcon, quantityIcon, resourceTypeIcon, collapseIcon, viewSimpleIcon, viewStIcon, viewWpCalcIcon, exportIcon, trackChangesIcon, clearMarksIcon, rowHighlightIcon, cellHighlightIcon, branchIcon, optionSetIcon } from "./icons";
-import { useAppStore } from "../../state/appStore";
+import { useAppStore, useAppStoreWithoutScroll } from "../../state/appStore";
 import { updateAllExcelLinks } from "../../services/excel/excelLinkService";
 import { effectiveTarieven, recalculateItems } from "@/services/calculation/calculator";
 
@@ -27,14 +27,14 @@ export default function HomeTab() {
   const {
     canUndo, canRedo, undo, redo, setItems, undoStack,
     activeItemId, copyItems, cutItems, pasteItems, clipboardItems,
-    addItem, addChapter, moveItems, addBewakingspost, addTekstregel, addWitregel, insertRegelBelow, deleteItem, items, pushHistory,
+    addItem, addChapter, moveItems, addBewakingspost, addTekstregel, addWitregel, insertRegelBelow, deleteItems, items, pushHistory,
     collapseToLevel, scaleAllPrices,
     showHoeveelheid, toggleHoeveelheid, showSoort, toggleSoort,
     gridView, setGridView,
     schedule, toggleChangeTracking, clearChangeMarks, setChangeDisplayMode,
     toggleBranchesEnabled,
     setMeasurementLines, toggleCollapse, toggleMeasurementLines, setAllMeasurementLinesCollapsed,
-  } = useAppStore();
+  } = useAppStoreWithoutScroll();
 
   const trackingOn = !!schedule.changeTrackingSince;
   const changeDisplayMode = schedule.changeDisplayMode ?? 'row';
@@ -306,7 +306,7 @@ export default function HomeTab() {
   const handleDelete = () => {
     if (!selectedItems.length) return;
     pushHistory(items, tCommon('delete'));
-    for (const item of [...selectedItems].reverse()) deleteItem(item.id);
+    deleteItems(selectedItems.map((item) => item.id));
   };
 
   const hasExcelLinks = items.some(i => !!i.excelLink);

@@ -2,12 +2,12 @@ import { useTranslation } from "react-i18next";
 import RibbonButton from "./RibbonButton";
 import RibbonGroup from "./RibbonGroup";
 import { reportIcon } from "./icons";
-import { useAppStore } from "../../state/appStore";
+import { useAppStoreWithoutScroll } from "../../state/appStore";
 import { generateReport } from "../../services/report/reportGenerator";
 
 export default function IfcTab() {
   const { t } = useTranslation("ribbon");
-  const { schedule, items } = useAppStore();
+  const { schedule, items } = useAppStoreWithoutScroll();
 
   const handleGenerateReport = () => {
     const html = generateReport(schedule, items);
