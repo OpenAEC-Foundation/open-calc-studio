@@ -7,6 +7,8 @@ import { useFileOperations } from '@/hooks/useFileOperations';
 import { showUnsavedChangesDialog } from '@/components/common/UnsavedChangesDialog';
 import { isTauriEnvironment } from '@/services/file/nativeFileService';
 import { onWindowBridgeMessage, sendCloseDetached } from '@/services/windowBridge';
+import { useMenuKeyboard } from '@/hooks/useMenuKeyboard';
+import { uiText } from '@/i18n/uiText';
 
 interface TabContextMenu {
   x: number;
@@ -23,6 +25,7 @@ export const FileTabBar: React.FC = () => {
   const menuRef = useRef<HTMLDivElement>(null);
   const tabBarRef = useRef<HTMLDivElement>(null);
   const dragDocRef = useRef<DocumentTab | null>(null);
+  const onMenuKeyDown = useMenuKeyboard(menuRef, () => setContextMenu(null), !!contextMenu);
 
   const confirmAndClose = useCallback(async (id: string) => {
     const doc = useAppStore.getState().documents.find((d) => d.id === id);
@@ -280,7 +283,16 @@ export const FileTabBar: React.FC = () => {
           key={doc.id}
           className={`file-tab${doc.id === activeDocumentId ? ' active' : ''}`}
           draggable
+          aria-current={doc.id === activeDocumentId ? 'page' : undefined}
           onClick={() => setActiveDocument(doc.id)}
+          // Sluiten met het toetsenbord: Ctrl+W of Ctrl+F4 op het tabblad (of het contextmenu, Shift+F10).
+          onKeyDown={(e) => {
+            if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'w' || e.key === 'F4')) {
+              e.preventDefault();
+              e.stopPropagation();
+              void confirmAndClose(doc.id);
+            }
+          }}
           onMouseDown={(e) => handleMiddleClick(e, doc.id)}
           onContextMenu={(e) => handleContextMenu(e, doc.id)}
           onDragStart={(e) => handleDragStart(e, doc)}
@@ -289,9 +301,11 @@ export const FileTabBar: React.FC = () => {
           <span className="file-tab-label">
             {doc.fileName}
           </span>
-          {doc.isModified && <span className="file-tab-modified">{'\u25CF'}</span>}
+          {doc.isModified && <span className="file-tab-modified" role="img" aria-label={uiText('shell.unsaved', 'Unsaved changes')}>{'\u25CF'}</span>}
           <span
             className="file-tab-close"
+            title={t('closeTab')}
+            aria-hidden="true"
             onMouseDown={handleCloseMouseDown}
             onClick={(e) => handleClose(e, doc.id)}
           >
@@ -302,8 +316,8 @@ export const FileTabBar: React.FC = () => {
       {documents.length === 0 && (
         <span className="file-tab-hint">{t("noDocumentOpen")}</span>
       )}
-      <button className="file-tab-add" onClick={newFile} title={t("new")}>
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <button className="file-tab-add" onClick={newFile} title={t("new")} aria-label={t("new")}>
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
           <line x1="6" y1="2" x2="6" y2="10" />
           <line x1="2" y1="6" x2="10" y2="6" />
         </svg>
@@ -314,10 +328,15 @@ export const FileTabBar: React.FC = () => {
         <div
           ref={menuRef}
           className="grid-context-menu"
+          role="menu"
+          tabIndex={-1}
+          aria-label={contextDoc?.fileName}
           style={{ left: contextMenu.x, top: contextMenu.y }}
+          onKeyDown={onMenuKeyDown}
         >
           <button
             className="grid-context-menu-item"
+            role="menuitem"
             onClick={handleOpenInNewWindow}
             disabled={!canOpenInNewWindow}
             title={!canOpenInNewWindow ? (contextDoc?.filePath ? '' : t('saveFirst')) : ''}
@@ -326,13 +345,14 @@ export const FileTabBar: React.FC = () => {
           </button>
           <button
             className="grid-context-menu-item"
+            role="menuitem"
             onClick={handleViewBeside}
             disabled={!canViewBeside}
           >
             <span>{t('viewBeside')}</span>
           </button>
           <div className="grid-context-menu-separator" />
-          <button className="grid-context-menu-item" onClick={handleCloseTab}>
+          <button className="grid-context-menu-item" role="menuitem" onClick={handleCloseTab}>
             <span>{t('closeTab')}</span>
           </button>
         </div>

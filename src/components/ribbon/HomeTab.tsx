@@ -5,7 +5,8 @@ import { MEASUREMENT_VIEWS } from '@/components/grid/MeasurementLinesBlock';
 import { canHaveMeasurementLines, newMeasurementLine } from '@/services/measurement/measurementLines';
 import { uiText } from '@/i18n/uiText';
 import { getPortalTarget } from '@/lib/hostRoot';
-import { useState, useEffect, useRef } from "react";
+import { useMenuKeyboard } from '@/hooks/useMenuKeyboard';
+import { useState, useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import Modal from "../common/Modal";
@@ -73,6 +74,7 @@ export default function HomeTab() {
   const collapseWrapRef = useRef<HTMLDivElement>(null);
   const [showPriceDialog, setShowPriceDialog] = useState(false);
   const [pricePct, setPricePct] = useState('10');
+  const pricePctId = useId();
 
   const posBelow = (el: HTMLElement | null) => {
     if (!el) return { top: 130, left: 200 };
@@ -111,6 +113,12 @@ export default function HomeTab() {
   // klik-buiten-sluiter van de ene ziet de knop van de andere als binnen (knownbug 41).
   const [showUndoList, setShowUndoList] = useState(false);
   const [undoPos, setUndoPos] = useState<{ top: number; left: number } | null>(null);
+  // Toetsenbord: de focus gaat de lijst in, pijltjes lopen erdoor, Escape sluit
+  // en geeft de focus terug aan de knop (de lijsten staan in een portal).
+  const undoMenuRef = useRef<HTMLDivElement>(null);
+  const collapseMenuRef = useRef<HTMLDivElement>(null);
+  const onUndoMenuKeyDown = useMenuKeyboard(undoMenuRef, () => setShowUndoList(false), showUndoList && !!undoPos);
+  const onCollapseMenuKeyDown = useMenuKeyboard(collapseMenuRef, () => setShowCollapseList(false), showCollapseList && !!collapsePos);
   const handleUndoSteps = (n: number) => {
     for (let i = 0; i < n; i++) {
       const restored = undo();
@@ -391,16 +399,20 @@ export default function HomeTab() {
                 className="ribbon-undo-dropdown-toggle"
                 {...helpProps('home.undoList')}
                 title={t('home.undoMultipleTitle')}
+                aria-label={t('home.undoMultipleTitle')}
+                aria-haspopup="menu"
+                aria-expanded={showUndoList}
                 disabled={!canUndo()}
                 onClick={(e) => { setUndoPos(posBelow(e.currentTarget as HTMLElement)); setShowUndoList((v) => !v); setShowCollapseList(false); }}
               >▾</button>
               {showUndoList && undoPos && createPortal(
-                <div className="ribbon-undo-dropdown" style={{ position: 'fixed', top: undoPos.top, left: undoPos.left }}>
-                  <div className="ribbon-undo-dropdown-header">{t('home.undoUpTo')}</div>
+                <div className="ribbon-undo-dropdown" ref={undoMenuRef} role="menu" tabIndex={-1} aria-label={t('home.undoUpTo')} onKeyDown={onUndoMenuKeyDown} style={{ position: 'fixed', top: undoPos.top, left: undoPos.left }}>
+                  <div className="ribbon-undo-dropdown-header" aria-hidden="true">{t('home.undoUpTo')}</div>
                   {[...undoStack].reverse().slice(0, 15).map((entry, i) => (
                     <button
                       key={`${undoStack.length - i}-${entry.description}`}
                       className="ribbon-undo-dropdown-item"
+                      role="menuitem"
                       onClick={() => handleUndoSteps(i + 1)}
                     >
                       <span className="ribbon-undo-step">{i + 1}</span>
@@ -463,11 +475,12 @@ export default function HomeTab() {
                 label={t('home.collapse')}
                 title={t('home.collapseTitle')}
                 size="small"
+                menuOpen={showCollapseList}
                 onClick={() => { setCollapsePos(posBelow(collapseWrapRef.current)); setShowCollapseList((v) => !v); setShowUndoList(false); }}
               />
               {showCollapseList && collapsePos && createPortal(
-                <div className="ribbon-undo-dropdown" style={{ position: 'fixed', top: collapsePos.top, left: collapsePos.left }}>
-                  <div className="ribbon-undo-dropdown-header">{t('home.collapseTo')}</div>
+                <div className="ribbon-undo-dropdown" ref={collapseMenuRef} role="menu" tabIndex={-1} aria-label={t('home.collapseTo')} onKeyDown={onCollapseMenuKeyDown} style={{ position: 'fixed', top: collapsePos.top, left: collapsePos.left }}>
+                  <div className="ribbon-undo-dropdown-header" aria-hidden="true">{t('home.collapseTo')}</div>
                   {([
                     ['hoofdstuk', t('home.collapseChapters')],
                     ['paragraaf', t('home.collapseParagraphs')],
@@ -478,6 +491,7 @@ export default function HomeTab() {
                     <button
                       key={niveau}
                       className="ribbon-undo-dropdown-item"
+                      role="menuitem"
                       onClick={() => { collapseToLevel(niveau); setShowCollapseList(false); }}
                     >
                       {label}
@@ -491,6 +505,7 @@ export default function HomeTab() {
                     <button
                       key={String(fold)}
                       className="ribbon-undo-dropdown-item"
+                      role="menuitem"
                       onClick={() => { setAllMeasurementLinesCollapsed(fold); setShowCollapseList(false); }}
                     >
                       {label}
@@ -577,7 +592,7 @@ export default function HomeTab() {
 
       <Modal open={showPriceDialog} onClose={() => setShowPriceDialog(false)} title={t('home.priceDialogTitle')} className="rapport-props-dialog">
         <div className="rapport-props">
-          <label className="rapport-props-row">
+          <label className="rapport-props-row" htmlFor={pricePctId}>
             <span>
               <strong>{t('home.percentage')}</strong>
               <em>{t('home.percentageHelp')}</em>
@@ -586,6 +601,7 @@ export default function HomeTab() {
           <div className="price-scale-row">
             <input
               type="number"
+              id={pricePctId}
               step="0.1"
               value={pricePct}
               autoFocus

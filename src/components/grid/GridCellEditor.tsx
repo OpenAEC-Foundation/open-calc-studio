@@ -216,6 +216,7 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
         defaultValue={defaultVal}
         style={style}
         className="grid-cell-editor"
+        aria-label={col.label}
         onChange={(e) => {
           onCommit(item, colIndex, e.target.value);
           focusGridAfterEdit();
@@ -275,6 +276,7 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
         defaultValue={initialValue}
         style={{ ...editorStyle, height: taHeight, resize: 'vertical', whiteSpace: 'pre-wrap', lineHeight: '13px' }}
         className="grid-cell-editor grid-cell-editor-textarea"
+        aria-label={col.label}
         onBlur={(e) => {
           commitIfChanged(e.target.value);
           stopEditing();
@@ -347,6 +349,7 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
       defaultValue={initialValue}
       style={editorStyle}
       className="grid-cell-editor"
+      aria-label={col.label}
       onBlur={(e) => {
         if (pickedRef.current) return;
         commitIfChanged(e.target.value);

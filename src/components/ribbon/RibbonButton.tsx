@@ -8,6 +8,8 @@ interface RibbonButtonProps {
   title?: string;
   size?: "large" | "small" | "medium";
   active?: boolean;
+  /** For a button that opens a menu: whether that menu is open now. */
+  menuOpen?: boolean;
   disabled?: boolean;
   onClick?: () => void;
 }
@@ -19,6 +21,7 @@ export default function RibbonButton({
   title,
   size = "large",
   active,
+  menuOpen,
   disabled,
   onClick,
 }: RibbonButtonProps) {
@@ -29,6 +32,8 @@ export default function RibbonButton({
       data-help-id={helpId}
       // Aan/uit-knoppen melden hun stand ook aan een schermlezer.
       aria-pressed={active === undefined ? undefined : active}
+      aria-haspopup={menuOpen === undefined ? undefined : "menu"}
+      aria-expanded={menuOpen}
       disabled={disabled}
       onClick={onClick}
     >

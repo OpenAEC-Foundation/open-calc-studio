@@ -243,3 +243,9 @@
   opacity: 0.5;
   cursor: default;
 }
+
+/* Met het toetsenbord: de cel waar de focus staat is zichtbaar, ook als hij al gekozen is. */
+.excel-picker-cell:focus-visible {
+  outline: 2px solid var(--theme-text);
+  outline-offset: -2px;
+}

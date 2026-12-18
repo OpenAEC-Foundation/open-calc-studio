@@ -191,7 +191,7 @@ export default function Ribbon({ onFileTabClick }: RibbonProps) {
 
   return (
     <div className="ribbon-container">
-      <div className="ribbon-tabs" ref={tabsRef}>
+      <div className="ribbon-tabs" ref={tabsRef} role="tablist">
         <RibbonTab label={t("tabs.file")} isFileTab onClick={() => onFileTabClick?.()} />
         {TABS.map((tab) => (
           <RibbonTab

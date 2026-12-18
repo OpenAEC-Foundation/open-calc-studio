@@ -270,7 +270,7 @@ Staartkosten: ${staartItems.map(s => `${s.description} ${s.staartPercentage ?? '
     <div className={`chat-panel${embedded ? ' chat-panel-embedded' : ''}`} data-help-topic="assistant">
       <div className="chat-header">
         <div className="chat-header-titles">
-          <span className="chat-title">✨ {t('chat.title')}</span>
+          <span className="chat-title"><span aria-hidden="true">✨ </span>{t('chat.title')}</span>
           <span className="chat-subtitle" title={activeDocName}>{activeDocName ? t('chat.workingIn', { name: activeDocName }) : t('chat.noDocument')}</span>
         </div>
         {OPENAEC_ENABLED && accountsUser && aiCredits != null && (
@@ -281,8 +281,8 @@ Staartkosten: ${staartItems.map(s => `${s.description} ${s.staartPercentage ?? '
             {t('chat.tokens', { amount: aiCredits.toLocaleString(i18next.resolvedLanguage || 'en') })}
           </span>
         )}
-        <button className="chat-close chat-clear" type="button" onClick={() => clearChat(activeDocId)} disabled={!messages.length || pendingCount > 0} title={t('chat.clear')} aria-label={t('chat.clear')}>🗑</button>
-        {!embedded && <button className="chat-close" onClick={toggleChatPanel}>✕</button>}
+        <button className="chat-close chat-clear" type="button" onClick={() => clearChat(activeDocId)} disabled={!messages.length || pendingCount > 0} title={t('chat.clear')} aria-label={t('chat.clear')}><span aria-hidden="true">🗑</span></button>
+        {!embedded && <button className="chat-close" type="button" onClick={toggleChatPanel} title={t('close')} aria-label={t('close')}><span aria-hidden="true">✕</span></button>}
       </div>
       <div className="chat-messages">
         {messages.length === 0 && (
@@ -341,14 +341,18 @@ Staartkosten: ${staartItems.map(s => `${s.description} ${s.staartPercentage ?? '
           onChange={e => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder={pendingCount > 0 ? t('chat.placeholderPending', { count: pendingCount }) : t('chat.placeholder')}
+          aria-label={t('chat.title')}
           rows={2}
         />
         <button
           className="chat-send"
+          type="button"
           onClick={handleSend}
           disabled={!input.trim() || !activeDocId}
+          title={t('ribbon:offerte.send')}
+          aria-label={t('ribbon:offerte.send')}
         >
-          ➤
+          <span aria-hidden="true">➤</span>
         </button>
       </div>
     </div>
