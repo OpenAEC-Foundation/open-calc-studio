@@ -139,12 +139,14 @@ impl Cascade {
                 s.post = s.bedrag * pct;
             }
             "staart_afronding" => {
-                // Doelbedrag: precies op het gewenste excl-bedrag sluiten.
-                // Anders (vast bedrag of automatische stap): het bedrag dat
-                // de app al op de regel heeft gezet.
-                s.post = match si.staart_doelbedrag {
-                    Some(doel) => doel - self.cumulatief,
-                    None => si.total,
+                // Zelfde volgorde als de app: een vast bedrag gaat voor.
+                // Daarna het doelbedrag (precies op het gewenste excl-bedrag
+                // sluiten); anders (automatische stap) het bedrag dat de app
+                // al op de regel heeft gezet.
+                s.post = match (si.staart_vast_bedrag, si.staart_doelbedrag) {
+                    (Some(vast), _) => vast,
+                    (None, Some(doel)) => doel - self.cumulatief,
+                    (None, None) => si.total,
                 };
             }
             _ => {}
@@ -209,6 +211,20 @@ mod tests {
         let mut c = Cascade::new(kp, kp.totaal());
         assert!((c.apply(&its[1]).post - 50.0).abs() < 1e-9);
         assert!((c.apply(&its[2]).post + 3.5).abs() < 1e-9);
+    }
+
+    #[test]
+    fn afronding_vast_bedrag_gaat_voor_doelbedrag() {
+        // Beide gezet: de app rekent met het vaste bedrag.
+        let its = items(serde_json::json!([
+            { "id": "a", "rowType": "regel", "parentId": null, "total": 800.0, "resourceType": "arbeid" },
+            { "id": "b", "rowType": "staart_afronding", "parentId": null,
+              "staartVastBedrag": 7.5, "staartDoelbedrag": 850.0, "total": 7.5 },
+        ]));
+        let kp = kostprijs_kolommen(&its);
+        let mut c = Cascade::new(kp, kp.totaal());
+        assert!((c.apply(&its[1]).post - 7.5).abs() < 1e-9);
+        assert!((c.cumulatief - 807.5).abs() < 1e-9);
     }
 
     #[test]

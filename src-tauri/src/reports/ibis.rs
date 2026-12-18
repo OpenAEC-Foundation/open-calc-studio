@@ -54,6 +54,8 @@ struct IbisReportData {
     /// Rapportteksten in de rapporttaal (platte keys); het sjabloon valt per
     /// key terug op de Nederlandse tekst.
     labels: std::collections::HashMap<String, String>,
+    /// Taalcode van de rapporttaal voor `text(lang: …)` in het sjabloon.
+    lang: String,
 }
 
 #[derive(serde::Serialize)]
@@ -335,6 +337,7 @@ fn build_ibis_data(request: &ReportRequest) -> IbisReportData {
         },
         report_show_changes: show_changes,
         labels: request.labels.clone(),
+        lang: request.typst_lang(),
     }
 }
 
@@ -842,6 +845,16 @@ mod tests {
         assert!(pos("(Transport)") < pos("Afronding"));
         assert!(pos("Afronding") < pos("Winst"));
         assert_eq!(labels.iter().filter(|l| *l == "(Transport)").count(), 1);
+    }
+
+    #[test]
+    fn rapporttaal_gaat_mee_naar_het_sjabloon() {
+        let mut req = request("ibis", serde_json::json!({}));
+        assert_eq!(build_ibis_data(&req).lang, "nl");
+        req.language = Some("he".to_string());
+        assert_eq!(build_ibis_data(&req).lang, "he");
+        let pdf = generate_ibis_typst(&req).expect("Typst-compilatie");
+        assert_eq!(&pdf[0..4], b"%PDF");
     }
 
     #[test]

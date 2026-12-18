@@ -25,35 +25,7 @@ stand van `main` op die datum.
 
 ## Rekenen en totalen
 
-302. **Kengetallen en opgeslagen versies laten de opslagen oude stijl (ukk/ak/wr) en de afronding weg uit het
-     totaal excl. btw.** `src/components/report/ProjectInfoSettings.tsx:80` en `src/state/slices/versionSlice.ts:109`
-     gebruiken `getStaartBreakdown(...).aanneemsomExcl`, dat alleen het Bouw 1-model optelt (kostprijs + risico,
-     winst, verzekering). Bij BasCalc-imports is dat lager dan het gridtotaal; de afronding ontbreekt altijd,
-     terwijl het commentaar in `versionSlice.ts` zegt dat die erin zit. Dezelfde oorzaak als knownbug 193 (wizard,
-     opgelost met `aanneemsom + afronding`). Gezien in de code, niet in de app nagespeeld. Voorstel: één gedeelde
-     helper voor het totaal excl. btw. — S
-
 ## Tabel, invoer en bediening
-
-28. **"Kopiëren naar Excel" schrijft getallen met een decimale punt, dus Nederlandse Excel maakt van 12.5 een
-    datum.** `excelClipboard.ts:24-26` (`String(n)`; ook float-ruis, en 0 wordt leeg). Voorstel: dezelfde
-    opmaak gebruiken als `getGridCellDisplayValue`. — S
-
-42. **UI-3 ("eenvoudig") gebruikt de kolombreedtes van UI-1, gekoppeld op positie.**
-    `src/state/slices/viewSlice.ts:20,39-41`, `CostGrid.tsx:71-75,142`, `GridHeader.tsx:15-19,131`. Nagespeeld:
-    Omschrijving wordt 50px, Eenheid 380px, en een kolom verbreden in UI-3 verandert de breedtes van UI-1.
-    Voorstel: breedtes per kolomsleutel opslaan in plaats van per positie (lost ook #43 op). — B
-
-43. **Varianten aanzetten schuift elke breedte na de ID-kolom één plek op.**
-    `src/components/grid/gridConstants.ts:125-131` + de positie-arrays in `viewSlice.ts`. Nagespeeld: in UI-2
-    wordt Nr. 240px en Omschrijving 70px. `setColumnWidth` past ook de minimumbreedte van de verkeerde kolom
-    toe. Zie #42 voor het voorstel. — B
-
-270. **In UI-2 is de productiecapaciteit onzichtbaar, terwijl hij uren en loon deelt.** De WpCalc-kolommen
-    (`src/components/grid/gridConstants.ts`, `WPCALC_COLUMN_DEFS`) hebben geen kolom pcap; een capaciteit die in
-    UI-1 is ingevuld blijft wel meetellen. De tooltips "Uren" (`tooltips.wpHours`, `common:tooltip.hoursFormula`)
-    zeggen "aantal × norm", zonder de deling. Gevonden bij de fix van knownbug 9. Voorstel: pcap ook in UI-2
-    tonen (eventueel alleen als hij niet 1 is) en de tooltips aanvullen. — B
 
 ## Spreadsheets
 
@@ -121,48 +93,19 @@ stand van `main` op die datum.
 
 ## Documenten, tabbladen, versies en herstel
 
-119. **Een ander open venster toont het live journaal van dit venster als "herstelbaar".**
-     `src/components/common/RecoveryBar.tsx:17`, `recovery.ts:14,39`. Een losgemaakt tabbladvenster of een tweede
-     browsertabblad biedt de live documenten van het hoofdvenster aan. Herstellen dupliceert ze; Weggooien wist het
-     live journaal. Voorstel: een levenssignaal per venster (heartbeat of `navigator.locks`). — S
-
-298. **Het autosave-interval wordt één keer gelezen, vóór de instellingen geladen zijn** (latent).
-     `src/App.tsx:390-399`: `setInterval` gebruikt `settings.autoSaveInterval` op het moment van mounten
-     (dus de standaardwaarde), en het effect hangt alleen van `saveFileForClose` af. Een opgeslagen of later
-     gewijzigd interval werkt pas na een herstart, of niet. `autoSave` staat standaard uit en heeft geen UI
-     (zie 120); overgebleven uit knownbug 230, waarvan alleen de docs zijn rechtgezet. — S
+119. **De MCP-opdracht `recovery.list` toont ook het journaal van vensters die nog open zijn.**
+     `src/services/mcp/desktopCommand.ts:69-72` leest `listRecovery()` rechtstreeks, inclusief het eigen venster;
+     `recovery.restore` dupliceert zo'n live document en `recovery.discard` wist een live journaal. De herstelbalk
+     doet dit niet meer: elk venster houdt een Web Lock op zijn journaal-id vast (`holdRecoveryLock`) en de balk
+     toont alleen journalen zonder levend venster (`listAbandonedRecovery`, getest met nagebootste sloten). Nog
+     niet in echte vensters nagespeeld (losgemaakt tabblad op de desktop, twee browsertabbladen); een webview
+     zonder `navigator.locks` toont als voorheen alle andere journalen. Voorstel: `recovery.*` dezelfde lijst
+     laten gebruiken. — S
 
 ## Rapport, offerte en afdrukken
 
-122. **"Alleen hoofdstuktotalen" met Hoofdaanneming drukt in de PDF geen bedragen af.** Hoofdaanneming toont
-     bedragen alleen in de subtotalen van posten, en juist die posten worden weggefilterd
-     (`src-tauri/src/reports/generator.rs:743-806`, `"total" | "unitPrice" if use_chapter_subtotals`). Het
-     resultaat: hoofdstukregels met een lege bedragkolom en daarna alleen het eindtotaal. De HTML-afdruk
-     (`printService.ts`) is hersteld; Rust nog niet. Voorstel: toon bij alleen-hoofdstuktotalen `item.total` op
-     de hoofdstukregels. — B
-
-131. **Secties "Opties" komen nooit in de offerte-PDF; introteksten en regelomschrijvingen vallen weg.**
-     `src-tauri/src/reports/offerte.rs:81-88` en `243-300` behandelen alleen technisch/meerwerk/opdrachtgever/
-     vrij; `OfferteTab.tsx:219` en `OfferteView.tsx:167` maken wel `opties` aan. Tweede controle: klopt, maar
-     overdreven: technisch drukt intro en omschrijvingen wél af (`OfferteTab.tsx:24`). Voorstel: een tak voor
-     `opties` toevoegen; de introtekst en omschrijvingen afdrukken. — B
-
-132. **"Geldig voor N dagen" verdwijnt als de tekst van de voorwaarden leeg is.** `offerte.rs:122-136`. Afgeleid
-     uit de code. Voorstel: de alinea over de geldigheid uit het `voorwaarden`-blok halen. — S
-
 137. **De sjabloonkeuzelijst vervangt de hele offerte zonder bevestiging of undo** (`OfferteTab.tsx:309-320`).
      Met minder zekerheid gemeld. — S
-
-138. **In donkere modus blijft de achtergrond van `:root` mogelijk donker bij afdrukken op het web**
-     (`src/services/print/browserPrint.ts:27-30`; de printstijl zet alleen hoogte en overflow van `html` en
-     `body` terug). Niet getest. (Het eerste deel van dit punt, de witte totaalregel van het IFC-rapport, is
-     hersteld.) — S
-
-141. **De inhoud van de offerte-PDF begint 15 mm te hoog en valt over het briefhoofd.**
-     `src-tauri/src/reports/offerte.rs:58-59` maakt het frame met `Rect::new(margin_left, margin_bottom, …)`,
-     terwijl `openaec-layout` vanaf de bovenkant van de pagina meet. Dezelfde fout is in `generator.rs` al
-     hersteld (commit 45e8f0b), de offerte is toen overgeslagen. Nagespeeld: de eerste regel staat op 27,8 mm
-     in plaats van ongeveer 40 mm van de bovenrand. Voorstel: `margin_top` meegeven. — B
 
 142. **Een `<` in een alinea wist tekst in de PDF, en een gesplitste alinea verliest haar regeleinden.**
      `libs/openaec-reports` → `openaec-layout/src/paragraph.rs:79-91` (`strip_tags`) ziet alles van `<` tot `>`
@@ -179,30 +122,17 @@ stand van `main` op die datum.
      inspringing gemeten: in een kolom van 100 pt werd een regel ongeveer 121 pt breed. Voorstel: eerst op `'\n'`
      splitsen en per deel afbreken; vervolgregels mét inspringing meten. — B
 
-146. **Het percentage van een betalingstermijn in de offerte-PDF volgt de rapporttaal niet.** `offerte.rs:98`
-     formatteert met `{}`, wat `12.5%` geeft in een Nederlandse offerte. — S
-
-147. **Hoofdstukkoppen in de Bouw 1-PDF kunnen los onderaan een pagina blijven staan.** In
-     `tenants/bouw1/begroting.typ:107-109` staat de kop als losse `text()` vóór de tabel, zonder iets dat hem bij de
-     tabel houdt. Voorstel: `block(sticky: true)`. — S
-
 148. **In `openaec-layout` doen afbeeldingsuitlijning en zebrastrepen het niet goed.**
      `image_flowable.rs:125-126` rekent midden en rechts uit als `x + w/2 - w/2` en `x + w - w`, dus altijd `x`
      (alleen gebruikt door `openaec-core`/`gen_pdf`, niet door de app). In `table.rs` beginnen gesplitste tabellen
      na een paginawissel weer bij rij 0, wat alleen telt bij gestreepte tabelstijlen. — S
 
-283. **Losse regels zonder hoofdstuk verdwijnen uit de PDF-tabel bij "alleen hoofdstuktotalen"**, maar tellen
-     wel mee in het totaal (`shows_row`, `reports/mod.rs:60`); de "kostprijs"-regel in `generator.rs:835`
-     telt alleen hoofdstukken. Hoofdstuk 1000 + losse regel 500 toont 1000 en een totaal van 1500. — S
-
-284. **Afronding in de Rust-staart kiest `staartDoelbedrag` vóór `staartVastBedrag`**, de app andersom
-     (`staart.rs:140`). Alleen bereikbaar als beide gezet zijn (MCP of een bewerkt bestand). — S
-
-291. **`gen_pdf` (ontwikkeltool) maakt bij Bouw 1 een PDF zonder tekst op een schone checkout.**
-     `src-tauri/src/bin/gen_pdf.rs:186-197` laat openaec-core Arial uit `tenants/bouw1/fonts` lezen; die map
-     werd tot #99 door de app zelf gevuld. De app gebruikt het niet, maar de losse MCP-server wel: `export_pdf`
-     (`mcp-server/src/index.ts:1555`) roept `gen_pdf` aan, standaard met Bouw 1. Voorstel: naar Liberation Sans
-     laten wijzen of het Bouw 1-pad weghalen. — S
+304. **In de Bouw 1- en Bouw 2-PDF staat een losse regel zonder hoofdstuk onder het naastliggende hoofdstuk,
+     en zonder enig hoofdstuk staat er niets in de tabel.** `src-tauri/src/reports/bouw1.rs` en `ibis.rs`
+     (`build_bouw1_data`, `build_ibis_data`) verzamelen rijen per hoofdstuk van niveau 0: een losse regel vóór het
+     eerste hoofdstuk komt in dat hoofdstuk terecht, een losse regel erna in het laatste, buiten het subtotaal
+     van dat hoofdstuk. Is er geen hoofdstuk, dan worden de rijen niet afgedrukt; de totalen kloppen wel.
+     Gezien in de code bij de fix van knownbug 283. Voorstel: losse regels in een eigen blok zonder kop. — S
 
 292. **Rapporten in 6 talen tonen hun labels niet: ja, zh, ko, lo, hi en ta.** Geen ingebouwd lettertype
      heeft die schriften, en dat was vóór #99 op Windows ook al zo (Arial en Segoe UI evenmin). De labels en
@@ -212,12 +142,13 @@ stand van `main` op die datum.
      kiezen van zo'n rapporttaal. Lettertypen meeleveren kost veel: CJK alleen al is meer dan 15 MB. —
      B (cmap-vergelijking per rapporttaal)
 
-293. **Typst-rapporten zetten Arabische, Perzische, Urdu en Hebreeuwse regels links uitgelijnd en van links
-     naar rechts.** De woorden zelf zijn goed (aan elkaar, van rechts naar links), maar `begroting.typ` en
-     `ibis.typ` zetten geen `lang` of `dir`, en `reportI18n.ts:142` haalt de richtingstekens weg. Een label
-     met een Latijns stuk (zoals "Bouw 1") of een valuta met punt (د.إ.) staat daardoor in de verkeerde
-     volgorde voor wie van rechts naar links leest. Voorstel: `text(dir: rtl)` voor ar, fa, ur en he. — S
-     (uit de Typst-bronnen afgeleid, niet nagespeeld)
+293. **In Typst-rapporten in het Arabisch, Perzisch, Urdu en Hebreeuws kan een bedrag of getal met een
+     Latijns stuk in de verkeerde volgorde staan.** De regels en kolommen lopen nu van rechts naar links
+     (`begroting.typ` en `ibis.typ` zetten `text(lang: …)` uit de rapporttaal). Wat overblijft:
+     `src/i18n/reportI18n.ts` (`normalizeSpaces`) haalt de richtingstekens uit de bedrag- en procentpatronen,
+     zodat een valuta met punt (د.إ.) of een label met een Latijns stuk door het bidi-algoritme anders kan
+     komen te staan dan een lezer verwacht. Nagespeeld met een Nederlands bedragpatroon in een Arabisch
+     rapport: "€ 800,00" staat er als "800,00 €". Niet beoordeeld door iemand die een van deze talen leest. — S
 
 294. **openaec-layout-rapporten zetten Arabisch, Bengaals en Thai niet goed.** Werkbeschrijving, hoofd- en
      onderaanneming, inschrijfstaat, nacalculatie en offerte tekenen elk teken los, van links naar rechts
@@ -232,12 +163,12 @@ stand van `main` op die datum.
 
 ## IFC, PDF en hoeveelheden
 
-155. **De meegeleverde Open PDF Studio-plugin geeft nooit een PDF-hash mee, dus zijn imports worden nooit
-     geverifieerd.** `integrations/open-pdf-studio/index.js:13` tegen `src/services/pdf/pdfWorkspace.ts:65-66`.
-     Zonder opt-in krijg je de fout "no PDF hash"; met opt-in is elke hoeveelheid `verified: false` met een
-     reviewwaarschuwing. De tests zetten `sourceHash` met de hand. Tweede controle: klopt, maar overdreven; in
-     de UI is het alleen een bevestigingsvenster, een harde fout alleen via MCP/API (`pdfWorkspace.ts:69-71`),
-     ernst laag. Voorstel: laat de plugin de SHA-256 van de PDF berekenen en in `sourceHash` zetten. — B
+155. **De meegeleverde Open PDF Studio-plugin leest de PDF niet zelf uit de host.** De plugin
+     (`integrations/open-pdf-studio/index.js`) zet nu wel de SHA-256 als `sourceHash` in de export, maar van het
+     bestand dat de gebruiker in het paneel kiest: de plugin-API van de host geeft geen bytes of pad van het open
+     document. Kiest de gebruiker een andere PDF dan de geopende, dan klopt de hash bij dat andere bestand. Het
+     paneel is alleen in een test met een nagebootste host gedraaid, niet in Open PDF Studio zelf. Voorstel: de
+     hash uit de host halen zodra die de bytes of een hash van het open document aanbiedt. — S
 
 157. **Het PDF-tabblad verlaten en terugkomen gooit onafgemaakte punten weg.** De viewer wordt bij het
      verlaten ontkoppeld (`App.tsx`, `activeContentTab === 'pdf'`) en de punten staan in lokale state van
@@ -257,28 +188,6 @@ stand van `main` op die datum.
 
 ## Varianten
 
-161. **Je kunt een regel niet vanuit de interface in een variant zetten.** De kolom is `editable: true`
-     (`src/components/grid/gridConstants.ts:103`), maar `isCellEditable` (`:182-237`) heeft geen `'branch'`-case;
-     `useGridEditing.ts:57-61` zou bovendien naar `branch` (de naam) schrijven in plaats van naar `branchId`.
-     `branchId` is alleen via MCP of een bestand te zetten, dus het hele variantfilter heeft in de praktijk niets
-     om op te filteren. Nagespeeld. Voorstel: een `'branch'`-case met een keuzelijst van branch-id's, en een
-     keyMap-regel `branch → branchId`. — B
-
-162. **Een variant verwijderen laat zijn regels achter, verborgen maar nog meegeteld.** `removeBranch` in
-     `src/state/slices/costScheduleSlice.ts:130-152`. Nagespeeld: het hoofdstuktotaal blijft 150 terwijl het
-     grid 100 toont; in "Alle varianten" komt de regel terug met het label "main". Tweede controle: klopt, maar
-     het meetellen in grid en statusbalk is met de fix van 12/264 weg zolang varianten aan staan; ernst laag. Voorstel: de regels verwijderen of naar de bovenliggende
-     branch verplaatsen. — B
-
-163. **Nieuwe regels nemen de variant van hun ouder niet over, en het filter werkt per regel in plaats van per
-     deelboom.** `src/services/grid/variantScope.ts:9`; `addItem`/`addRegel`/`addChapter` in
-     `costItemsSlice.ts:167+`. Nagespeeld: een post onder een verborgen Alt-hoofdstuk verschijnt in het blok van
-     het vorige hoofdstuk. Voorstel: de `branchId` van de ouder overnemen en hele deelbomen verbergen. — B
-
-164. **Inspringen (Tab) kan een regel onder een ouder uit een verborgen variant zetten.** `indentItem` gebruikt
-     de volledige `state.items` (`costItemsSlice.ts:494-509`). Nagespeeld. Voorstel: de ouder kiezen uit de
-     op variant gefilterde broers en zussen (ook `outdentItem`/`moveItems` nakijken). — B
-
 ## Assistent, MCP en extensies
 
 187. **Bestandskoppeling werkt onbetrouwbaar** (`src-tauri/src/lib.rs:262-274`). Op macOS wordt
@@ -286,16 +195,6 @@ stand van `main` op die datum.
      800 ms, zodat het bij een koude start gemist kan worden. Een tweede dubbelklik start een tweede app-proces.
      Voorstel: `RunEvent::Opened` afhandelen; de frontend het wachtende pad laten ophalen zodra zijn listener
      klaar is; een single-instance-plugin gebruiken. — S
-
-188. **De Snap Layouts-popup van Windows 11 op de maximaliseerknop verschijnt nooit.**
-     `handleMaximizeHover` in `src/components/layout/TitleBar.tsx` (~135-145) roept
-     `plugin:decorum|show_snap_overlay` aan, maar de decorum-plugin is nooit toegevoegd (staat niet in
-     Cargo.toml/lib.rs); de fout wordt ingeslikt. Gezien in de code. Voorstel: `tauri-plugin-decorum` toevoegen,
-     of de dode hover-code weghalen. — S
-
-189. **Dubbelklikken op de titelbalk schakelt maximaliseren waarschijnlijk twee keer.** `TitleBar.tsx:158-161`
-     heeft een eigen `onDoubleClick` naast `data-tauri-drag-region`, terwijl Tauri's `drag.js` al zelf
-     schakelt. Afgeleid uit de code; nog nakijken in een echt venster. Voorstel: `onDoubleClick` weghalen. — S
 
 301. **Een extensie-ZIP met een data descriptor (bit 3) wordt niet gelezen.** `parseZipEntries` in
      `src/extensions/extensionService.ts` leest de gecomprimeerde grootte uit de local file header. Tools die
@@ -311,9 +210,12 @@ stand van `main` op die datum.
 
 ## Wizard, bibliotheek en prijzen
 
-194. **Verf is geprijsd per post (`ls`) in plaats van per liter** (data). `src/data/nl-price-library.json`
-     AF.005/AF.006, `defaultResourceLibrary.ts:107-108`. Voorstel: uitdrukken per m², of een eenheid liter
-     toevoegen. — S
+194. **Verf is geprijsd per post (`ls`) in plaats van per liter** (data). `src/data/price-libraries/NL.json`
+     (`NL.BOUW.AF.005`/`.006`, referentieprijs 8,50 en 14,00) en `src/data/defaultResourceLibrary.ts:107-108`. De
+     Engelse bibliotheek gebruikt m² zonder prijs. Er bestaat geen eenheid liter (`CostUnit`, `COST_UNITS` in
+     `gridConstants.ts`, `normalizeUnit`, de uitwisselformaten), en omrekenen naar m² vraagt een verbruik per m²
+     dat nergens in de data staat. Voorstel: een eenheid liter toevoegen, of een verbruik kiezen en per m²
+     prijzen. — S
 
 ## Weergave, mobiel en toegankelijkheid
 
@@ -361,16 +263,6 @@ stand van `main` op die datum.
 
 ## Prestaties
 
-222. **Rapportvoorbeeld en WPCalc-export bevriezen het venster.** `reports/mod.rs:443-471` en
-     `wpcalc_export.rs:556` zijn synchrone `fn`-commands die op de hoofdthread draaien. Voorstel: `async fn` +
-     `spawn_blocking`, zoals `save_project_atomic` al doet. — S
-
-223. **Undo-snapshots maken bij elke bewerking een diepe kopie van de hele begroting.** In
-     `src/state/slices/historySlice.ts:27`, `:38` en `:51` (`JSON.parse(JSON.stringify(items))`, inclusief de
-     wijzigingshistorie per post). Gemeten op een belaste machine (het groeipatroon is betrouwbaar): 1k: 17 ms,
-     5k: 70–100 ms, 20k: 490–680 ms per commit; 50 snapshots bij 20k ≈ +174 MB heap. Ernstig. Voorstel: de
-     `items`-referentie bewaren (de array wordt als immutable behandeld; eerst controleren op mutaties ter
-     plekke). — B
 
 224. **Bulkacties herberekenen de hele begroting één keer per regel.** Lussen die `updateItem`/`deleteItem`
      aanroepen in `useGridNavigation.ts:196-203`, `useKeyboardShortcuts.ts:107-109`,
@@ -386,9 +278,11 @@ stand van `main` op die datum.
      belaste machine). Voorstel: smalle selectors / `useShallow`, `scrollTop` lokaal in het grid, `getGridRows`
      cachen, `useMemo` voor het eindtotaal. — B (`getGridRows` gemeten), S (re-renders)
 
-227. **Elke bewerking heeft een hoge basiskost.** `recalculateItems` bij 20k: 56–128 ms (gemeten op een belaste
-     machine), inclusief `normalizeItemOrder` bij elke aanroep. Voorstel: de volgorde alleen normaliseren bij
-     structuurwijzigingen. — B
+227. **Elke bewerking rekent de hele begroting opnieuw door.** `recalculateItems` loopt bij elke wijziging alle
+     regels langs (kopie per regel, bedragen, optelling, staart, nummering). De volgorde wordt alleen nog
+     opnieuw opgebouwd als die niet klopt (`isCanonicalItemOrder`); dat scheelde bij 20k regels ongeveer een
+     kwart (gemeten: 13–15 ms naar ±10 ms per aanroep, op een andere machine dan de eerdere 56–128 ms). De rest
+     van de tijd is het rekenen zelf. Voorstel: alleen de gewijzigde post en zijn ouders doorrekenen. — B
 
 ## Teksten, vertalingen en documentatie
 
@@ -399,16 +293,11 @@ stand van `main` op die datum.
      nog "acceptance pending" (niet nagegaan of dat nog klopt); offline- en hosted-gebruikers zien alleen deze
      lijst. — B
 
-299. **De lijst cloudbestanden toont datum en tijd altijd in Nederlandse notatie.**
-     `src/components/backstage/CloudPanel.tsx:123-124` (`toLocaleDateString('nl-NL')`,
-     `toLocaleTimeString('nl-NL')`). Gezien in de code, bij de fix van knownbug 228 (zelfde fout in
-     `OfferteTab.tsx`). Voorstel: `i18n.language` gebruiken, zoals `PriceLibraryPanel.tsx:102`. — S
-
-300. **De offerteknop `ribbon:offerte.termijnen` zegt in veel talen "voorwaarden" in plaats van betaaltermijnen.**
-     EN "Terms", MS "Terma", BN, EL, HI, HU, TA en TR ook "voorwaarden/condities"; CS/SK "Termíny" betekent
-     eerder data of deadlines. De knop opent de betalingstermijnen (`__termijnen`). Gezien in de vertalingen bij
-     de fix van knownbug 245 (DE/PL). Voorstel: per taal het woord van
-     `common:workspace.quotationDefaults.payments` gebruiken (EN "Payment schedule"). — S
+300. **De offerteknop `ribbon:offerte.termijnen` zegt in het Kroatisch, Roemeens en Laotiaans mogelijk "data" of
+     "deadlines" in plaats van betaaltermijnen.** HR "Rokovi", RO "Termene", LO "ກຳນົດເວລາ". De knop opent de
+     betalingstermijnen (`__termijnen`). De talen uit de eerste melding (EN, MS, BN, EL, HI, HU, TA, TR, CS, SK)
+     gebruiken nu het woord van `common:workspace.quotationDefaults.payments`; deze drie zijn niet door een
+     spreker beoordeeld en daarom niet gewijzigd. — S
 
 ## Wensen en open taken (geen bug)
 
@@ -420,6 +309,3 @@ stand van `main` op die datum.
      het is gedocumenteerd (laatste waarde blijft staan, met een ⚠-tooltip). Alleen dat `sum-*` dan niet naar 0
      gaat, is discutabel. Voorstel: geef 0 terug voor `sum-*`-koppelingen als er geen metingen meer zijn. — B
 
-266. **Eenheid van 'uur' af laat de automatisch ingevulde tariefgroep, norm en arbeid staan.** Mogelijk
-     bewust. Nagespeeld. Voorstel: de automatisch ingevulde velden terugdraaien, of in elk geval de tariefgroep
-     leegmaken. — B

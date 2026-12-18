@@ -13,11 +13,14 @@ API op 9742 is een ander productoppervlak: zie [desktop API](api/README.md).
 | `GET /v1/tools` | Bearer | tools en JSON-inputschema's |
 | `POST /v1/tools/calculate_project` | Bearer | herberekend project en totalen |
 | `POST /v1/tools/get_project_totals` | Bearer | totalen |
+| `POST /v1/tools/list_cost_recipes` | Bearer | de meegeleverde kostenrecepten |
+| `POST /v1/tools/evaluate_cost_recipe` | Bearer | kosten van één bouwdeel uit zijn maten |
+| `POST /v1/tools/compare_cost_variants` | Bearer | varianten op volgorde van kosten, met de goedkoopste die voldoet |
 | `POST /mcp` | Bearer | stateless MCP Streamable HTTP met JSON-responses |
 
 Beide rekentools nemen `{ "project": <native-project-object> }` aan. Ze lezen
 geen serverpaden, benaderen geen desktop en bewaren geen bestanden. MCP biedt
-dezelfde twee tools; desktopmutaties en bestandsconversie horen bij de aparte
+dezelfde tools; desktopmutaties en bestandsconversie horen bij de aparte
 stdio-server. Er is geen claim dat alle desktopfunctionaliteit via deze
 cloudservice beschikbaar is.
 
@@ -44,6 +47,8 @@ daarna het voorbeeldproject ingepakt in `{"project": ...}` naar de rekentool.
 `npm run test:server` voert dit automatisch uit, inclusief een externe officiële
 MCP SDK-client en exacte vergelijking met de pure kern. Deel nooit de
 tijdelijke sleutel; verwijder `/tmp/ocs-api-key` na de test.
+
+De drie recept-tools staan beschreven in [kostenrecepten.md](kostenrecepten.md).
 
 ## Limieten en fouten
 

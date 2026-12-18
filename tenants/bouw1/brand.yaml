@@ -18,9 +18,9 @@ colors:
   grid: "#DCDCDC"
 
 fonts:
-  heading: "Arial-Bold"
-  body: "Arial"
-  italic: "Arial-Italic"
+  heading: "LiberationSans-Bold"
+  body: "LiberationSans"
+  italic: "LiberationSans-Italic"
 
 logos:
   main: "logos/logo.png"
@@ -58,17 +58,17 @@ footer:
 
 styles:
   Normal:
-    fontName: "Arial"
+    fontName: "LiberationSans"
     fontSize: 6.0
     leading: 8.0
     textColor: "#1A1A1A"
   Heading1:
-    fontName: "Arial"
+    fontName: "LiberationSans"
     fontSize: 10.0
     leading: 13.0
     textColor: "#1A1A1A"
   Heading2:
-    fontName: "Arial-Bold"
+    fontName: "LiberationSans-Bold"
     fontSize: 8.0
     leading: 10.0
     textColor: "#1A1A1A"
@@ -86,7 +86,7 @@ modules:
   table:
     header_bg: "#FFFFFF"
     header_text_color: "#1A1A1A"
-    body_font: "Arial"
+    body_font: "LiberationSans"
     body_size: 6.0
     header_size: 5.0
     grid_color: "#DCDCDC"

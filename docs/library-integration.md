@@ -62,6 +62,9 @@ gebruikt door de app en MCP-server. De oude MCP-kopie berekende voor de
 gewijzigde demo €43.180,00; de gedeelde kern komt op €41.711,06 inclusief btw.
 De overeenkomst is getest met de echte stdio MCP-server.
 
+`/core` rekent ook kostenrecepten: de kosten van één bouwdeel uit zijn maten,
+en varianten naast elkaar. Zie [kostenrecepten.md](kostenrecepten.md).
+
 ## Grenzen
 
 De directe React/mount-UI ondersteunt één instantie per pagina. Gebruik de nieuwe `/isolated`-ingang voor meerdere onafhankelijke instanties.

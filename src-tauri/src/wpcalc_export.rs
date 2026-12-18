@@ -682,14 +682,20 @@ fn export_via_temp(
 }
 
 /// Execute the export
+// Async met spawn_blocking: de export start een extern proces en mag het
+// venster niet bevriezen.
 #[tauri::command]
-pub fn export_wpcalc(
+pub async fn export_wpcalc(
     app: tauri::AppHandle,
     request: WpCalcExportRequest,
     output_path: String,
 ) -> Result<(), String> {
     let template = find_template(&app)?;
-    export_via_temp(&template, Path::new(&output_path), &request, run_ps_script)
+    tauri::async_runtime::spawn_blocking(move || {
+        export_via_temp(&template, Path::new(&output_path), &request, run_ps_script)
+    })
+    .await
+    .map_err(|e| e.to_string())?
 }
 
 #[cfg(test)]
