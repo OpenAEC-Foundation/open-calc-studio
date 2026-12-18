@@ -20,10 +20,10 @@ const schedule = () => ({ ...createDefaultSchedule(), name: 'Test', projectName:
 function budget(qty: number, price: number): CostItem[] {
   const chapter = makeCostItem({ rowType: 'chapter', code: '01', description: 'Hoofdstuk' });
   const post = makeCostItem({
-    rowType: 'begrotingspost', parentId: chapter.id, code: 'P1', description: 'Post', unit: 'm2', quantity: qty,
+    rowType: 'begrotingspost', parentId: chapter.id, code: 'P1', description: 'Post', unit: 'm²', quantity: qty,
   });
   const regel = makeCostItem({
-    rowType: 'regel', parentId: post.id, code: 'R1', description: 'Regel', unit: 'm2',
+    rowType: 'regel', parentId: post.id, code: 'R1', description: 'Regel', unit: 'm²',
     quantity: qty, normFactor: 1, normUnitPrice: price, resourceType: 'materiaal',
   });
   return recalculateItems([chapter, post, regel]);
