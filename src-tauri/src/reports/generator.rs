@@ -55,6 +55,56 @@ struct Col {
     width_mm: f64,
 }
 
+/// Kleinste breedte die de omschrijving houdt als getalkolommen groeien.
+const MIN_DESCRIPTION_MM: f64 = 35.0;
+
+/// Verbreedt de getalkolommen tot hun breedste cel op één regel past. De vaste
+/// breedtes zijn gekozen voor bedragen in euro's; een bedrag in een valuta met
+/// een lang teken of veel cijfers brak anders af over twee regels of liep de
+/// kolom ernaast in. De ruimte komt van de omschrijving, die minstens
+/// `MIN_DESCRIPTION_MM` houdt; is er niet genoeg, dan groeit elke kolom naar
+/// verhouding. `measure_mm` geeft de breedte van een celtekst inclusief de
+/// celopvulling.
+fn fit_amount_columns(
+    columns: &[Col],
+    widths_mm: &[f64],
+    rows: &[Vec<String>],
+    measure_mm: &mut dyn FnMut(&str) -> f64,
+) -> Vec<f64> {
+    let mut widths = widths_mm.to_vec();
+    let Some(desc_idx) = columns.iter().position(|c| c.key == "description") else {
+        return widths;
+    };
+    let mut extra = vec![0.0_f64; widths.len()];
+    for (i, col) in columns.iter().enumerate() {
+        if !matches!(col.key, "quantity" | "unitPrice" | "normUnitPrice" | "total") {
+            continue;
+        }
+        let needed = rows
+            .iter()
+            .filter_map(|r| r.get(i))
+            .filter(|t| !t.is_empty())
+            .map(|t| measure_mm(t))
+            .fold(0.0_f64, f64::max);
+        if needed > widths[i] {
+            extra[i] = needed - widths[i];
+        }
+    }
+    let wanted: f64 = extra.iter().sum();
+    if wanted <= 0.0 {
+        return widths;
+    }
+    let available = (widths[desc_idx] - MIN_DESCRIPTION_MM).max(0.0);
+    let share = if wanted > available { available / wanted } else { 1.0 };
+    let mut taken = 0.0;
+    for (i, e) in extra.iter().enumerate() {
+        widths[i] += e * share;
+        taken += e * share;
+    }
+    widths[desc_idx] -= taken;
+    widths
+}
+
 fn get_columns(view: &str, show_hoeveelheid: bool) -> Vec<Col> {
     let qty_keys: &[&str] = &["quantity", "unit", "unitPrice", "normUnitPrice"];
     let cols: Vec<Col> = match view {
@@ -748,6 +798,15 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
         }
     };
 
+    // Getalkolommen passend maken voor het breedste bedrag (vet gemeten: de
+    // subtotalen zijn vet en dus het breedst).
+    let mut measure_cell_mm = |text: &str| -> f64 {
+        let mut reg = fonts.lock().unwrap_or_else(|e| e.into_inner());
+        let Some(id) = reg.get(&table_style.header_font_name) else { return 0.0 };
+        let text_pt = f64::from(reg.text_width(id, text, table_style.font_size).0);
+        let pad_pt = f64::from(table_style.cell_padding.left.0 + table_style.cell_padding.right.0);
+        (text_pt + pad_pt + 1.0) * 25.4 / 72.0
+    };
     if clean_view && !filtered.is_empty() {
         // Eén doorlopende tabel in besteksopmaak: inspringende omschrijvingen,
         // hoofdstukken vet / paragrafen vet-cursief / opmerkingen cursief, en
@@ -853,8 +912,9 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
             }
         }
 
+        let fitted = fit_amount_columns(&columns, &col_widths, &body_rows, &mut measure_cell_mm);
         let table = Table::new(headers.clone(), body_rows)
-            .with_col_widths_mm(col_widths.clone())
+            .with_col_widths_mm(fitted)
             .with_style(table_style.clone())
             .with_row_overrides(overrides)
             .with_col_alignments(col_alignments.clone())
@@ -862,8 +922,9 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
         flowables.push(Box::new(table));
     } else {
         // Standard table for other views
+        let fitted = fit_amount_columns(&columns, &col_widths, &rows, &mut measure_cell_mm);
         let table = Table::new(headers.clone(), rows)
-            .with_col_widths_mm(col_widths.clone())
+            .with_col_widths_mm(fitted)
             .with_style(table_style.clone())
             .with_col_alignments(col_alignments.clone())
             .with_repeat_header(true);
@@ -1039,6 +1100,60 @@ mod tests {
             "labels": labels,
         }))
         .expect("ReportRequest parsen")
+    }
+
+    /// Een lang bedrag krijgt de ruimte van de omschrijving; korte bedragen
+    /// laten de vaste breedtes staan.
+    #[test]
+    fn getalkolommen_groeien_mee_met_het_breedste_bedrag() {
+        let cols = get_columns("hoofdaanneming", true);
+        let total = cols.iter().position(|c| c.key == "total").unwrap();
+        let desc = cols.iter().position(|c| c.key == "description").unwrap();
+        let base: Vec<f64> = cols.iter().map(|c| if c.width_mm == 0.0 { 80.0 } else { c.width_mm }).collect();
+        // 2 mm per teken, als eenvoudige maat.
+        let mut measure = |t: &str| t.chars().count() as f64 * 2.0;
+        let row = |amount: &str| {
+            let mut r = vec![String::new(); cols.len()];
+            r[desc] = "een heel lange omschrijving die niet meetelt voor de bedragkolom".into();
+            r[total] = amount.into();
+            r
+        };
+
+        let kort = fit_amount_columns(&cols, &base, &[row("€ 800,00")], &mut measure);
+        assert_eq!(kort, base);
+
+        let lang = fit_amount_columns(&cols, &base, &[row("€ 800,00"), row("MX$ 123.456.789,00")], &mut measure);
+        assert!((lang[total] - 36.0).abs() < 1e-9, "{:?}", lang);
+        assert!((lang[desc] - (80.0 - (36.0 - base[total]))).abs() < 1e-9, "{:?}", lang);
+        let som = |w: &[f64]| w.iter().sum::<f64>();
+        assert!((som(&lang) - som(&base)).abs() < 1e-9);
+    }
+
+    /// Is er te weinig ruimte, dan houdt de omschrijving haar minimum en blijft
+    /// de tabel even breed.
+    #[test]
+    fn omschrijving_houdt_een_minimumbreedte() {
+        let cols = get_columns("hoofdaanneming", true);
+        let total = cols.iter().position(|c| c.key == "total").unwrap();
+        let desc = cols.iter().position(|c| c.key == "description").unwrap();
+        let base: Vec<f64> = cols.iter().map(|c| if c.width_mm == 0.0 { 40.0 } else { c.width_mm }).collect();
+        let mut measure = |_: &str| 100.0;
+        let mut r = vec![String::new(); cols.len()];
+        r[total] = "x".into();
+        let w = fit_amount_columns(&cols, &base, &[r], &mut measure);
+        assert!((w[desc] - MIN_DESCRIPTION_MM).abs() < 1e-9, "{:?}", w);
+        assert!((w[total] - (base[total] + 5.0)).abs() < 1e-9, "{:?}", w);
+        assert!((w.iter().sum::<f64>() - base.iter().sum::<f64>()).abs() < 1e-9);
+    }
+
+    /// Het hele rapport bouwt ook met bedragen van twaalf cijfers.
+    #[test]
+    fn rapport_met_heel_grote_bedragen_bouwt() {
+        let mut lang = request("hoofdaanneming", serde_json::json!({}));
+        lang.items[0].total = 987_654_321_987.65;
+        lang.items[1].total = 987_654_321_987.65;
+        lang.items[1].unit_price = 98_765_432_198.76;
+        assert!(generate_bytes(&lang).is_ok());
     }
 
     #[test]

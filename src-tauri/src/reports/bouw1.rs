@@ -820,6 +820,32 @@ mod tests {
         assert_eq!(&pdf[0..4], b"%PDF");
     }
 
+    /// De sjablonen rekenen hun kolombreedtes uit op het breedste bedrag; dat
+    /// moet ook compileren met een lang valutateken en bedragen van twaalf
+    /// cijfers, en met een begroting zonder hoofdstukken.
+    #[test]
+    fn sjablonen_compileren_met_lange_bedragen() {
+        let mut req = request(serde_json::json!({}));
+        req.number_format = serde_json::from_value(serde_json::json!({
+            "decimal": ".", "group": ",", "currency": "MX$ {{n}}", "currencyNegative": "-MX$ {{n}}"
+        })).unwrap();
+        for item in &mut req.items {
+            item.total *= 1.0e9;
+            item.unit_price *= 1.0e6;
+        }
+        for leeg in [false, true] {
+            if leeg {
+                req.items.clear();
+            }
+            let pdf = generate_bouw1_typst(&req).expect("Bouw 1 met lange bedragen");
+            assert_eq!(&pdf[0..4], b"%PDF");
+            let mut ibis = req.clone();
+            ibis.report_view = "ibis".into();
+            let pdf = crate::reports::ibis::generate_ibis_typst(&ibis).expect("Bouw 2 met lange bedragen");
+            assert_eq!(&pdf[0..4], b"%PDF");
+        }
+    }
+
     #[test]
     fn sjabloon_compileert_met_en_zonder_labels() {
         for labels in [serde_json::json!({}), en_labels()] {
