@@ -4,6 +4,12 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
 
 ## 2026.51.1: kostenrecepten, bekende fouten en rapporten
 
+- **Kostenrecept in de app:** de knop **Kostenrecept** op het tabblad Begroting
+  rekent de kosten van één bouwdeel uit zijn maten en zet het als post met
+  regels in de begroting. Sets maten zijn als varianten te vergelijken en als
+  begrotingsvarianten te zetten. Eigen recepten importeer en exporteer je als
+  JSON-bestand; hetzelfde bestand werkt in de library, de rekenservice en de
+  MCP-server. De dialoog toetst niet of een ontwerp constructief voldoet.
 - **Sneller bij grote begrotingen** (knownbugs 224 en 226): veel rijen tegelijk verwijderen, cellen leegmaken,
   alles vervangen, opmaak of btw-tarief op een selectie en het bijwerken van gekoppelde hoeveelheden rekenen de
   begroting nu één keer door in plaats van één keer per rij. Scrollen tekent alleen nog het grid opnieuw, niet

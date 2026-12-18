@@ -84,7 +84,9 @@
     "optionSetName": "Seçenek kümesi {{n}}",
     "optionName": "Seçenek {{letter}}",
     "resourceType": "Maliyet türü",
-    "resourceTypeTitle": "Maliyet türü sütununu göster veya gizle"
+    "resourceTypeTitle": "Maliyet türü sütununu göster veya gizle",
+    "costRecipe": "Maliyet reçetesi",
+    "costRecipeTitle": "Bir yapı elemanının maliyetini ölçülerinden hesaplar ve keşfe yerleştirir"
   },
   "budget": {
     "rows": "Satırlar",

@@ -84,7 +84,9 @@
     "optionSetName": "Jeu d'options {{n}}",
     "optionName": "Option {{letter}}",
     "resourceType": "Nature",
-    "resourceTypeTitle": "Afficher ou masquer la colonne Nature"
+    "resourceTypeTitle": "Afficher ou masquer la colonne Nature",
+    "costRecipe": "Recette de coût",
+    "costRecipeTitle": "Calcule le coût d'un élément de construction à partir de ses dimensions et le place dans le devis"
   },
   "budget": {
     "rows": "Lignes",

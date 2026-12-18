@@ -84,7 +84,9 @@
     "optionSetName": "विकल्प समूह {{n}}",
     "optionName": "विकल्प {{letter}}",
     "resourceType": "लागत प्रकार",
-    "resourceTypeTitle": "लागत प्रकार कॉलम दिखाएँ या छिपाएँ"
+    "resourceTypeTitle": "लागत प्रकार कॉलम दिखाएँ या छिपाएँ",
+    "costRecipe": "लागत नुस्खा",
+    "costRecipeTitle": "एक भवन घटक की लागत उसके मापों से निकालें और उसे अनुमान में रखें"
   },
   "budget": {
     "rows": "पंक्तियाँ",

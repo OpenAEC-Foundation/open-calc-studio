@@ -84,7 +84,9 @@
     "optionSetName": "Optionsgruppe {{n}}",
     "optionName": "Option {{letter}}",
     "resourceType": "Art",
-    "resourceTypeTitle": "Spalte Art ein- oder ausblenden"
+    "resourceTypeTitle": "Spalte Art ein- oder ausblenden",
+    "costRecipe": "Kostenrezept",
+    "costRecipeTitle": "Kosten eines Bauteils aus seinen Maßen berechnen und in die Kalkulation einfügen"
   },
   "budget": {
     "rows": "Zeilen",

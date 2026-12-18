@@ -1,0 +1,221 @@
+/* Dialoog Kostenrecept: recepten | maten | kostenopbouw, daaronder de varianten. */
+.cost-recipe-modal {
+  min-width: 760px;
+  max-width: 980px;
+}
+
+.cost-recipe {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr) minmax(0, 1.25fr);
+  border-bottom: 1px solid var(--theme-border);
+  font-size: 13px;
+}
+
+.cost-recipe h3,
+.cost-recipe-variants h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--theme-text);
+}
+
+.cost-recipe-list,
+.cost-recipe-params {
+  border-inline-end: 1px solid var(--theme-border);
+}
+
+.cost-recipe-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 8px;
+}
+
+.cost-recipe-params,
+.cost-recipe-result,
+.cost-recipe-variants {
+  padding: 12px 14px;
+}
+
+.cost-recipe-heading {
+  padding: 6px 8px 4px;
+  font-size: 12px;
+  color: var(--theme-text-secondary);
+}
+
+.cost-recipe-item,
+.cost-recipe-action {
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--theme-text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.cost-recipe-action {
+  color: var(--theme-text-secondary);
+}
+
+.cost-recipe-item:hover,
+.cost-recipe-action:hover {
+  background: var(--theme-hover);
+}
+
+.cost-recipe-item.active {
+  background: var(--theme-hover);
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--theme-accent, #d97706);
+}
+
+.cost-recipe-description {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: var(--theme-text-secondary);
+}
+
+.cost-recipe-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 110px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.cost-recipe-field input,
+.cost-recipe-field select {
+  width: 100%;
+  height: 26px;
+  padding: 0 6px;
+  border: 1px solid var(--theme-border);
+  border-radius: 4px;
+  background: var(--theme-grid-input-bg, var(--theme-surface));
+  color: var(--theme-text);
+  font: inherit;
+}
+
+.cost-recipe-lines {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.cost-recipe-lines th {
+  padding: 3px 0;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--theme-text-secondary);
+  text-align: start;
+}
+
+.cost-recipe-lines td {
+  padding: 3px 0;
+}
+
+.cost-recipe-lines .num {
+  text-align: end;
+  white-space: nowrap;
+  padding-inline-start: 12px;
+}
+
+.cost-recipe-lines .muted {
+  color: var(--theme-text-secondary);
+}
+
+.cost-recipe-totals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.cost-recipe-totals > div {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 8px;
+  border: 1px solid var(--theme-border);
+  border-radius: 4px;
+}
+
+.cost-recipe-totals span {
+  font-size: 12px;
+  color: var(--theme-text-secondary);
+}
+
+.cost-recipe-totals strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cost-recipe-warning {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--theme-text-secondary);
+}
+
+.cost-recipe-mark {
+  color: var(--theme-accent, #d97706);
+}
+
+.cost-recipe-errors {
+  margin: 6px 0 0;
+  padding-inline-start: 18px;
+  font-size: 12px;
+  color: var(--theme-danger, #b91c1c);
+}
+
+.cost-recipe-variants-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cost-recipe-badge {
+  margin-inline-start: 8px;
+  padding: 1px 8px;
+  border: 1px solid var(--theme-accent, #d97706);
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.cost-recipe-x {
+  border: 0;
+  background: transparent;
+  color: var(--theme-text-secondary);
+  cursor: pointer;
+}
+
+.cost-recipe-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--theme-border);
+}
+
+.cost-recipe-buttons button,
+.cost-recipe-variants-head button {
+  padding: 6px 12px;
+  border: 1px solid var(--theme-border);
+  border-radius: 4px;
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.cost-recipe-buttons button.primary {
+  border-color: var(--theme-accent, #d97706);
+  background: var(--theme-accent, #d97706);
+  color: var(--theme-accent-text, #fff);
+}
+
+.cost-recipe-buttons button:disabled,
+.cost-recipe-variants-head button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

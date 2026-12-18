@@ -127,5 +127,33 @@
       "luecken_many": "{{count}} položiek obsahuje medzery na vyplnenie (Ausschreiber-/Bieterlücken); v poznámkach sú uvedené ako ____."
     },
     "plannerTitle": "Načítané z Open Planner Studio"
+  },
+  "costRecipe": {
+    "title": "Nákladový recept",
+    "recipes": "Recepty",
+    "builtIn": "Dodané",
+    "own": "Vlastné recepty",
+    "import": "Importovať…",
+    "export": "Exportovať",
+    "remove": "Odstrániť",
+    "dimensions": "Rozmery",
+    "breakdown": "Skladba nákladov",
+    "total": "Spolu",
+    "perUnit": "Na {{unit}}",
+    "hours": "Hodiny",
+    "indicative": "Orientačná cena z receptu. Pre vlastnú cenu pridajte položku do cenovej knižnice rozpočtu.",
+    "variants": "Varianty",
+    "addVariant": "Pridať tieto rozmery ako variant",
+    "variant": "Variant",
+    "difference": "Rozdiel",
+    "cheapest": "Najlacnejší",
+    "invalid": "Neplatné",
+    "removeVariant": "Odstrániť variant {{name}}",
+    "variantsHint": "Pridajte dve alebo viac sád rozmerov a uvidíte, ktorá stojí najmenej.",
+    "notChecked": "Varianty neboli staticky posúdené. Najlacnejší je najlacnejší iba z hľadiska nákladov.",
+    "insert": "Vložiť do rozpočtu",
+    "insertVariants": "Vložiť varianty ako varianty rozpočtu",
+    "undoInsert": "Nákladový recept: {{name}}",
+    "undoInsertVariants": "Nákladový recept: {{name}}, varianty: {{count}}"
   }
 }

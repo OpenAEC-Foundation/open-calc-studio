@@ -127,5 +127,33 @@
       "luecken_many": "{{count}} סעיפים מכילים שדות למילוי (Ausschreiber-/Bieterlücken); הם מופיעים כ-____ בהערות."
     },
     "plannerTitle": "יובא מ-Open Planner Studio"
+  },
+  "costRecipe": {
+    "title": "מתכון עלות",
+    "recipes": "מתכונים",
+    "builtIn": "מובנים",
+    "own": "מתכונים אישיים",
+    "import": "ייבוא…",
+    "export": "ייצוא",
+    "remove": "הסרה",
+    "dimensions": "מידות",
+    "breakdown": "פירוט עלויות",
+    "total": "סה\"כ",
+    "perUnit": "לכל {{unit}}",
+    "hours": "שעות",
+    "indicative": "מחיר מנחה מהמתכון. כדי להשתמש במחיר משלך, יש להוסיף את הפריט לספריית המחירים של האומדן.",
+    "variants": "חלופות",
+    "addVariant": "הוספת מידות אלה כחלופה",
+    "variant": "חלופה",
+    "difference": "הפרש",
+    "cheapest": "הזולה ביותר",
+    "invalid": "לא תקין",
+    "removeVariant": "הסרת החלופה {{name}}",
+    "variantsHint": "יש להוסיף שתי קבוצות מידות או יותר כדי לראות איזו עולה הכי פחות.",
+    "notChecked": "החלופות לא נבדקו מבחינה קונסטרוקטיבית. הזולה ביותר היא הזולה ביותר בעלות בלבד.",
+    "insert": "הצבה באומדן",
+    "insertVariants": "הצבת החלופות כחלופות אומדן",
+    "undoInsert": "מתכון עלות: {{name}}",
+    "undoInsertVariants": "מתכון עלות: {{name}}, {{count}} חלופות"
   }
 }

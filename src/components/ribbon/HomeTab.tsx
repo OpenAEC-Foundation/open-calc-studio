@@ -384,6 +384,8 @@ export default function HomeTab() {
             const parent = activeItem && ['chapter', 'begrotingspost', 'bewakingspost'].includes(activeItem.rowType) ? activeItem.id : activeItem?.parentId ?? null;
             useAppStore.getState().openResourcePicker(parent);
           }} />
+          <RibbonButton helpId="home.costRecipe" icon={optionSetIcon} label={t('home.costRecipe')} title={t('home.costRecipeTitle')}
+            onClick={() => useAppStore.getState().openDialog('costRecipe')} />
           <RibbonButton helpId="home.pricesPct"
             icon={percentIcon}
             label={t('home.pricesPct')}

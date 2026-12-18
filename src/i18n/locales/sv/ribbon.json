@@ -84,7 +84,9 @@
     "optionSetName": "Optionsgrupp {{n}}",
     "optionName": "Option {{letter}}",
     "resourceType": "Kostnadstyp",
-    "resourceTypeTitle": "Visa eller dölj kolumnen Kostnadstyp"
+    "resourceTypeTitle": "Visa eller dölj kolumnen Kostnadstyp",
+    "costRecipe": "Kostnadsrecept",
+    "costRecipeTitle": "Räkna ut kostnaden för en byggdel utifrån dess mått och lägg in den i kalkylen"
   },
   "budget": {
     "rows": "Rader",

@@ -113,5 +113,33 @@
       "luecken_other": "{{count}} positions contiennent des champs à compléter (Ausschreiber-/Bieterlücken) ; ils apparaissent comme ____ dans les notes."
     },
     "plannerTitle": "Importé depuis Open Planner Studio"
+  },
+  "costRecipe": {
+    "title": "Recette de coût",
+    "recipes": "Recettes",
+    "builtIn": "Fournies",
+    "own": "Recettes personnelles",
+    "import": "Importer…",
+    "export": "Exporter",
+    "remove": "Supprimer",
+    "dimensions": "Dimensions",
+    "breakdown": "Décomposition du coût",
+    "total": "Total",
+    "perUnit": "Par {{unit}}",
+    "hours": "Heures",
+    "indicative": "Prix indicatif issu de la recette. Ajoutez l'article à la bibliothèque de prix du devis pour utiliser votre propre prix.",
+    "variants": "Variantes",
+    "addVariant": "Ajouter ces dimensions comme variante",
+    "variant": "Variante",
+    "difference": "Écart",
+    "cheapest": "Moins chère",
+    "invalid": "Non valide",
+    "removeVariant": "Supprimer la variante {{name}}",
+    "variantsHint": "Ajoutez au moins deux jeux de dimensions pour voir lequel coûte le moins.",
+    "notChecked": "Les variantes n'ont pas été vérifiées sur le plan structurel. La moins chère ne l'est qu'en coût.",
+    "insert": "Placer dans le devis",
+    "insertVariants": "Placer les variantes comme variantes du devis",
+    "undoInsert": "Recette de coût : {{name}}",
+    "undoInsertVariants": "Recette de coût : {{name}}, {{count}} variantes"
   }
 }

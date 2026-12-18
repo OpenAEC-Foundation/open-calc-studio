@@ -84,7 +84,9 @@
     "optionSetName": "オプションセット {{n}}",
     "optionName": "オプション {{letter}}",
     "resourceType": "種別",
-    "resourceTypeTitle": "種別列の表示・非表示"
+    "resourceTypeTitle": "種別列の表示・非表示",
+    "costRecipe": "コストレシピ",
+    "costRecipeTitle": "1つの建築部位の費用を寸法から算出し、積算に配置します"
   },
   "budget": {
     "rows": "行",

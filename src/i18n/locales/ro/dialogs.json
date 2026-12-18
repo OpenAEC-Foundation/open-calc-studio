@@ -120,5 +120,33 @@
       "luecken_few": "{{count}} poziții conțin spații de completat (Ausschreiber-/Bieterlücken); apar ca ____ în note."
     },
     "plannerTitle": "Importat din Open Planner Studio"
+  },
+  "costRecipe": {
+    "title": "Rețetă de cost",
+    "recipes": "Rețete",
+    "builtIn": "Incluse",
+    "own": "Rețete proprii",
+    "import": "Import…",
+    "export": "Export",
+    "remove": "Eliminare",
+    "dimensions": "Dimensiuni",
+    "breakdown": "Structura costurilor",
+    "total": "Total",
+    "perUnit": "Per {{unit}}",
+    "hours": "Ore",
+    "indicative": "Preț orientativ din rețetă. Adăugați articolul în biblioteca de prețuri a devizului pentru a folosi prețul propriu.",
+    "variants": "Variante",
+    "addVariant": "Adăugare dimensiuni ca variantă",
+    "variant": "Variantă",
+    "difference": "Diferență",
+    "cheapest": "Cea mai ieftină",
+    "invalid": "Nevalidă",
+    "removeVariant": "Eliminare variantă {{name}}",
+    "variantsHint": "Adăugați două sau mai multe seturi de dimensiuni pentru a vedea care costă cel mai puțin.",
+    "notChecked": "Variantele nu au fost verificate structural. Cea mai ieftină este cea mai ieftină doar din punctul de vedere al costului.",
+    "insert": "Plasare în deviz",
+    "insertVariants": "Plasare variante ca variante de deviz",
+    "undoInsert": "Rețetă de cost: {{name}}",
+    "undoInsertVariants": "Rețetă de cost: {{name}}, variante: {{count}}"
   }
 }

@@ -84,7 +84,9 @@
     "optionSetName": "Bộ tùy chọn {{n}}",
     "optionName": "Tùy chọn {{letter}}",
     "resourceType": "Loại chi phí",
-    "resourceTypeTitle": "Hiện hoặc ẩn cột Loại chi phí"
+    "resourceTypeTitle": "Hiện hoặc ẩn cột Loại chi phí",
+    "costRecipe": "Công thức chi phí",
+    "costRecipeTitle": "Tính chi phí của một cấu kiện từ kích thước của nó và đưa vào dự toán"
   },
   "budget": {
     "rows": "Dòng",

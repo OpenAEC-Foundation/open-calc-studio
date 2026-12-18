@@ -113,5 +113,33 @@
       "luecken_other": "{{count}} 个项目包含待填写的空白（Ausschreiber-/Bieterlücken）；在备注中显示为 ____。"
     },
     "plannerTitle": "从 Open Planner Studio 读取"
+  },
+  "costRecipe": {
+    "title": "成本配方",
+    "recipes": "配方",
+    "builtIn": "内置",
+    "own": "自定义配方",
+    "import": "导入…",
+    "export": "导出",
+    "remove": "移除",
+    "dimensions": "尺寸",
+    "breakdown": "成本构成",
+    "total": "合计",
+    "perUnit": "每{{unit}}",
+    "hours": "工时",
+    "indicative": "来自配方的参考价。如需使用自己的价格，请将该物料添加到预算的价格库中。",
+    "variants": "方案",
+    "addVariant": "将这些尺寸添加为方案",
+    "variant": "方案",
+    "difference": "差额",
+    "cheapest": "最便宜",
+    "invalid": "无效",
+    "removeVariant": "移除方案 {{name}}",
+    "variantsHint": "添加两组或更多尺寸，查看哪一组成本最低。",
+    "notChecked": "这些方案未经结构验算。最便宜的方案只是成本最低。",
+    "insert": "放入预算",
+    "insertVariants": "将方案作为预算方案放入",
+    "undoInsert": "成本配方：{{name}}",
+    "undoInsertVariants": "成本配方：{{name}}，{{count}} 个方案"
   }
 }

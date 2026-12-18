@@ -57,7 +57,7 @@ using public sample data. [Screenshot sources](docs/screenshots/2026.45.0/README
 5. Save a native `.ifcCalc` project. In a standalone browser, saving downloads a copy;
    a hosted session saves through its site's storage contract.
 
-Preparing [2026.51.1](docs/release-notes/v2026.51.1.md): headless cost recipes, fixes from the list of known issues, and reports that fit long amounts. Signed release builds are pending.
+Preparing [2026.51.1](docs/release-notes/v2026.51.1.md): cost recipes, fixes from the list of known issues, and reports that fit long amounts. Signed release builds are pending.
 
 ## New in 2026.51.0
 

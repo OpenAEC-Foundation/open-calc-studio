@@ -113,5 +113,33 @@
       "luecken_other": "{{count}} positiota sisältää täytettäviä kohtia (Ausschreiber-/Bieterlücken); ne näkyvät muistiinpanoissa merkintänä ____."
     },
     "plannerTitle": "Luettu Open Planner Studio -sovelluksesta"
+  },
+  "costRecipe": {
+    "title": "Kustannusresepti",
+    "recipes": "Reseptit",
+    "builtIn": "Mukana toimitetut",
+    "own": "Omat reseptit",
+    "import": "Tuo…",
+    "export": "Vie",
+    "remove": "Poista",
+    "dimensions": "Mitat",
+    "breakdown": "Kustannuserittely",
+    "total": "Yhteensä",
+    "perUnit": "Per {{unit}}",
+    "hours": "Tunnit",
+    "indicative": "Reseptin ohjehinta. Lisää nimike kustannusarvion hintakirjastoon, jos haluat käyttää omaa hintaasi.",
+    "variants": "Variantit",
+    "addVariant": "Lisää nämä mitat varianttina",
+    "variant": "Variantti",
+    "difference": "Erotus",
+    "cheapest": "Edullisin",
+    "invalid": "Ei kelvollinen",
+    "removeVariant": "Poista variantti {{name}}",
+    "variantsHint": "Lisää vähintään kaksi mittasarjaa nähdäksesi, mikä niistä maksaa vähiten.",
+    "notChecked": "Varianttien rakenteita ei ole tarkistettu. Edullisin on edullisin vain kustannuksiltaan.",
+    "insert": "Lisää kustannusarvioon",
+    "insertVariants": "Lisää variantit kustannusarvion variantteina",
+    "undoInsert": "Kustannusresepti: {{name}}",
+    "undoInsertVariants": "Kustannusresepti: {{name}}, {{count}} varianttia"
   }
 }

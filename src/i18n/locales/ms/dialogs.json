@@ -113,5 +113,33 @@
       "luecken_other": "{{count}} item mengandungi ruang kosong untuk diisi (Ausschreiber-/Bieterlücken); dipaparkan sebagai ____ dalam nota."
     },
     "plannerTitle": "Dibaca daripada Open Planner Studio"
+  },
+  "costRecipe": {
+    "title": "Resipi kos",
+    "recipes": "Resipi",
+    "builtIn": "Disertakan",
+    "own": "Resipi sendiri",
+    "import": "Import…",
+    "export": "Eksport",
+    "remove": "Buang",
+    "dimensions": "Dimensi",
+    "breakdown": "Pecahan kos",
+    "total": "Jumlah",
+    "perUnit": "Setiap {{unit}}",
+    "hours": "Jam",
+    "indicative": "Harga panduan daripada resipi. Tambahkan artikel ke pustaka harga anggaran untuk menggunakan harga anda sendiri.",
+    "variants": "Varian",
+    "addVariant": "Tambah dimensi ini sebagai varian",
+    "variant": "Varian",
+    "difference": "Perbezaan",
+    "cheapest": "Termurah",
+    "invalid": "Tidak sah",
+    "removeVariant": "Buang varian {{name}}",
+    "variantsHint": "Tambah dua atau lebih set dimensi untuk melihat yang mana paling murah.",
+    "notChecked": "Varian belum disemak dari segi struktur. Yang termurah hanya termurah dari segi kos.",
+    "insert": "Letak dalam anggaran",
+    "insertVariants": "Letak varian sebagai varian anggaran",
+    "undoInsert": "Resipi kos: {{name}}",
+    "undoInsertVariants": "Resipi kos: {{name}}, {{count}} varian"
   }
 }

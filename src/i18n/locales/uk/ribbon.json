@@ -86,7 +86,9 @@
     "optionSetName": "Набір опцій {{n}}",
     "optionName": "Опція {{letter}}",
     "resourceType": "Вид",
-    "resourceTypeTitle": "Показати або сховати стовпець Вид"
+    "resourceTypeTitle": "Показати або сховати стовпець Вид",
+    "costRecipe": "Рецепт витрат",
+    "costRecipeTitle": "Розрахувати витрати на один будівельний елемент за його розмірами та помістити в кошторис"
   },
   "budget": {
     "rows": "Рядки",

@@ -113,5 +113,33 @@
       "luecken_other": "{{count}} positioner innehåller luckor att fylla i (Ausschreiber-/Bieterlücken); de visas som ____ i anteckningarna."
     },
     "plannerTitle": "Inläst från Open Planner Studio"
+  },
+  "costRecipe": {
+    "title": "Kostnadsrecept",
+    "recipes": "Recept",
+    "builtIn": "Medföljande",
+    "own": "Egna recept",
+    "import": "Import…",
+    "export": "Export",
+    "remove": "Ta bort",
+    "dimensions": "Mått",
+    "breakdown": "Kostnadsuppbyggnad",
+    "total": "Totalt",
+    "perUnit": "Per {{unit}}",
+    "hours": "Timmar",
+    "indicative": "Riktpris från receptet. Lägg artikeln i kalkylens prisbibliotek för att använda ditt eget pris.",
+    "variants": "Varianter",
+    "addVariant": "Lägg till dessa mått som variant",
+    "variant": "Variant",
+    "difference": "Skillnad",
+    "cheapest": "Billigast",
+    "invalid": "Inte giltig",
+    "removeVariant": "Ta bort variant {{name}}",
+    "variantsHint": "Lägg till två eller fler uppsättningar mått för att se vilken som kostar minst.",
+    "notChecked": "Varianterna är inte konstruktivt kontrollerade. Den billigaste är bara billigast i kostnad.",
+    "insert": "Lägg in i kalkyl",
+    "insertVariants": "Lägg in varianter som kalkylvarianter",
+    "undoInsert": "Kostnadsrecept: {{name}}",
+    "undoInsertVariants": "Kostnadsrecept: {{name}}, {{count}} varianter"
   }
 }

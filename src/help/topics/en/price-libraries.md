@@ -43,4 +43,19 @@ You can also do this through **File › Import**, under **Price library**.
 
 This changes all prices in the estimate: price per resource, material and labour. Markup percentages stay the same, and you can undo the change.
 
+## Work out an element with a cost recipe
+
+A cost recipe works out the cost of one building element from its dimensions, for example a timber joist floor or a pile.
+
+1. Put the cursor in the chapter where the item should go.
+2. On the **Budget** tab, click **Cost recipe**.
+3. Choose a recipe and fill in the dimensions. The cost breakdown follows as you type.
+4. Click **Place in estimate**. You get one estimate item with the lines of the recipe below it, as one undo step. After that they are ordinary lines.
+
+To compare designs, click **Add these dimensions as a variant** for each set of dimensions. The list shows them in order of cost. **Place variants as estimate variants** gives each one its own variant in the estimate.
+
+A line marked with * uses an indicative price from the recipe. Add the article to the price library for your own price. The recipe works out cost only; it does not check whether a design is strong enough.
+
+Under **Own recipes** you can import a recipe as a JSON file and export one. The same file works in the library, the calculation service and the MCP server.
+
 To check whether a newer catalogue has other prices, see [Price sources and updates](help:price-sources).

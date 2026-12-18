@@ -113,5 +113,33 @@
       "luecken_other": "{{count}} posities bevatten in te vullen Lücken (Ausschreiber-/Bieterlücken); die staan als ____ in de notities."
     },
     "plannerTitle": "Ingelezen uit Open Planner Studio"
+  },
+  "costRecipe": {
+    "title": "Kostenrecept",
+    "recipes": "Recepten",
+    "builtIn": "Meegeleverd",
+    "own": "Eigen recepten",
+    "import": "Importeren…",
+    "export": "Exporteren",
+    "remove": "Verwijderen",
+    "dimensions": "Maten",
+    "breakdown": "Kostenopbouw",
+    "total": "Totaal",
+    "perUnit": "Per {{unit}}",
+    "hours": "Uren",
+    "indicative": "Richtprijs uit het recept. Zet het artikel in de prijsbibliotheek van de begroting voor je eigen prijs.",
+    "variants": "Varianten",
+    "addVariant": "Deze maten als variant toevoegen",
+    "variant": "Variant",
+    "difference": "Verschil",
+    "cheapest": "Goedkoopst",
+    "invalid": "Niet geldig",
+    "removeVariant": "Variant {{name}} verwijderen",
+    "variantsHint": "Voeg twee of meer sets maten toe om te zien welke het minst kost.",
+    "notChecked": "De varianten zijn niet constructief getoetst. De goedkoopste is alleen de goedkoopste in kosten.",
+    "insert": "In begroting zetten",
+    "insertVariants": "Varianten als begrotingsvarianten zetten",
+    "undoInsert": "Kostenrecept: {{name}}",
+    "undoInsertVariants": "Kostenrecept: {{name}}, {{count}} varianten"
   }
 }

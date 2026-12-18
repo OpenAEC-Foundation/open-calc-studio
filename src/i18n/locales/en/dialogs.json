@@ -113,5 +113,33 @@
       "luecken_other": "{{count}} positions contain gaps to fill in (Ausschreiber-/Bieterlücken); they appear as ____ in the notes."
     },
     "plannerTitle": "Read from Open Planner Studio"
+  },
+  "costRecipe": {
+    "title": "Cost recipe",
+    "recipes": "Recipes",
+    "builtIn": "Included",
+    "own": "Own recipes",
+    "import": "Import…",
+    "export": "Export",
+    "remove": "Remove",
+    "dimensions": "Dimensions",
+    "breakdown": "Cost breakdown",
+    "total": "Total",
+    "perUnit": "Per {{unit}}",
+    "hours": "Hours",
+    "indicative": "Indicative price from the recipe. Add the article to the price library of the estimate for your own price.",
+    "variants": "Variants",
+    "addVariant": "Add these dimensions as a variant",
+    "variant": "Variant",
+    "difference": "Difference",
+    "cheapest": "Cheapest",
+    "invalid": "Not valid",
+    "removeVariant": "Remove variant {{name}}",
+    "variantsHint": "Add two or more sets of dimensions to see which one costs least.",
+    "notChecked": "The variants have not been checked structurally. The cheapest one is only the cheapest in cost.",
+    "insert": "Place in estimate",
+    "insertVariants": "Place variants as estimate variants",
+    "undoInsert": "Cost recipe: {{name}}",
+    "undoInsertVariants": "Cost recipe: {{name}}, {{count}} variants"
   }
 }

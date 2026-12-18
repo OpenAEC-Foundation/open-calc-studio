@@ -113,5 +113,33 @@
       "luecken_other": "{{count}} positioner indeholder felter, der skal udfyldes (Ausschreiber-/Bieterlücken); de vises som ____ i noterne."
     },
     "plannerTitle": "Indlæst fra Open Planner Studio"
+  },
+  "costRecipe": {
+    "title": "Omkostningsopskrift",
+    "recipes": "Opskrifter",
+    "builtIn": "Medfølgende",
+    "own": "Egne opskrifter",
+    "import": "Import…",
+    "export": "Eksport",
+    "remove": "Fjern",
+    "dimensions": "Mål",
+    "breakdown": "Omkostningsfordeling",
+    "total": "I alt",
+    "perUnit": "Pr. {{unit}}",
+    "hours": "Timer",
+    "indicative": "Vejledende pris fra opskriften. Læg varen i budgettets prisbibliotek for at bruge din egen pris.",
+    "variants": "Varianter",
+    "addVariant": "Tilføj disse mål som variant",
+    "variant": "Variant",
+    "difference": "Forskel",
+    "cheapest": "Billigst",
+    "invalid": "Ikke gyldig",
+    "removeVariant": "Fjern variant {{name}}",
+    "variantsHint": "Tilføj to eller flere sæt mål for at se, hvilket der koster mindst.",
+    "notChecked": "Varianterne er ikke kontrolleret konstruktivt. Den billigste er kun den billigste i omkostninger.",
+    "insert": "Indsæt i budget",
+    "insertVariants": "Indsæt varianter som budgetvarianter",
+    "undoInsert": "Omkostningsopskrift: {{name}}",
+    "undoInsertVariants": "Omkostningsopskrift: {{name}}, {{count}} varianter"
   }
 }

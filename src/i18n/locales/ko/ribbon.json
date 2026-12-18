@@ -84,7 +84,9 @@
     "optionSetName": "옵션 세트 {{n}}",
     "optionName": "옵션 {{letter}}",
     "resourceType": "비용 유형",
-    "resourceTypeTitle": "비용 유형 열 표시 또는 숨기기"
+    "resourceTypeTitle": "비용 유형 열 표시 또는 숨기기",
+    "costRecipe": "비용 레시피",
+    "costRecipeTitle": "한 건축 부위의 비용을 치수로 계산하여 내역서에 넣습니다"
   },
   "budget": {
     "rows": "행",

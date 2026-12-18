@@ -84,7 +84,9 @@
     "optionSetName": "Conjunto de opciones {{n}}",
     "optionName": "Opción {{letter}}",
     "resourceType": "Tipo de coste",
-    "resourceTypeTitle": "Mostrar u ocultar la columna Tipo de coste"
+    "resourceTypeTitle": "Mostrar u ocultar la columna Tipo de coste",
+    "costRecipe": "Receta de costes",
+    "costRecipeTitle": "Calcula el coste de un elemento constructivo a partir de sus dimensiones y lo pone en el presupuesto"
   },
   "budget": {
     "rows": "Líneas",
