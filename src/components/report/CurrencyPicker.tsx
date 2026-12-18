@@ -128,7 +128,9 @@ export const CurrencyPicker: React.FC<{
   const optionId = (index: number) => `${listId}-${index}`;
 
   return (
-    <div className="currency-picker">
+    // De lijst staat in een portal buiten de dialoog (aria-modal); aria-owns
+    // hangt hem voor hulptechnologie weer onder dit veld, binnen de dialoog.
+    <div className="currency-picker" aria-owns={open ? listId : undefined}>
       <input
         ref={inputRef}
         id={id}

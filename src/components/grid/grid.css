@@ -48,7 +48,7 @@ html.cursor-col-resizing * { cursor: col-resize !important; }
 
 .grid-header-resize {
   position: absolute;
-  right: 0;
+  inset-inline-end: 0; /* aan de eindkant van de kolom, ook bij rechts-naar-links */
   top: 0;
   bottom: 0;
   width: 4px;
@@ -530,7 +530,8 @@ select.grid-cell-editor option {
 /* Grid context menu — OpenAEC Style Book */
 .grid-context-menu {
   position: fixed;
-  z-index: 1000;
+  /* Boven het paneel met importwaarschuwingen (9000), onder de titelbalk (9999) en de dialogen (10000). */
+  z-index: 9500;
   min-width: 200px;
   background: var(--theme-surface);
   border: 1px solid var(--theme-border);
@@ -566,7 +567,7 @@ select.grid-cell-editor option {
 
 .grid-context-submenu {
   position: absolute;
-  left: 100%;
+  inset-inline-start: 100%; /* opent naar de eindkant, ook bij rechts-naar-links */
   top: 0;
   min-width: 180px;
   max-height: 300px;
@@ -580,11 +581,14 @@ select.grid-cell-editor option {
 }
 
 .grid-context-menu-shortcut {
-  margin-left: 24px;
+  margin-inline-start: 24px;
   font-size: 11px;
   font-family: var(--oa-font-mono);
   color: var(--theme-text-secondary);
 }
+
+.grid-context-menu-arrow { display: inline-block; }
+:dir(rtl) .grid-context-menu-arrow { transform: scaleX(-1); }
 
 .grid-context-menu-separator {
   height: 1px;

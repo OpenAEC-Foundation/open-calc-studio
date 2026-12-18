@@ -1,5 +1,5 @@
 import { eventInsideHost, toHostCoords } from '@/lib/hostRoot';
-import React, { useCallback, useRef, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useId, useRef, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import './grid.css';
 import { GridHeader } from './GridHeader';
@@ -11,6 +11,7 @@ import { useGridVirtualizer } from './useGridVirtualizer';
 import { useGridNavigation } from './useGridNavigation';
 import { useGridEditing } from './useGridEditing';
 import { useAppStore } from '@/state/appStore';
+import { uiText } from '@/i18n/uiText';
 import { ROW_HEIGHT, getColumnWidth, getColumnsForView, hiddenByQuantityToggle, isCellEditable, isColumnHidden, isHoursColumn } from './gridConstants';
 import { GridTotals } from './GridTotals';
 import { GridSumBar } from './GridSumBar';
@@ -40,6 +41,8 @@ const HEADER_HEIGHT = ROW_HEIGHT * 2;
 export const CostGrid: React.FC = () => {
   const { t, i18n } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
+  /** Voorvoegsel voor de id van de actieve cel (aria-activedescendant); er kunnen twee grids naast elkaar staan. */
+  const gridId = useId();
   // Zichtbare breedte van de grid (zonder panelen ernaast), voor het meetregel-tabelletje.
   const [containerWidth, setContainerWidth] = useState(0);
   const {
@@ -112,7 +115,11 @@ export const CostGrid: React.FC = () => {
   const handleContextMenu = useCallback(
     (e: React.MouseEvent) => {
       e.preventDefault();
-      const target = (e.target as HTMLElement).closest('[data-row-index]');
+      const underPointer = (e.target as HTMLElement).closest('[data-row-index]');
+      // Via het toetsenbord (Shift+F10, de menutoets) ligt er geen rij onder de
+      // muis: dan geldt de actieve rij, en opent het menu bij de actieve cel.
+      const byKeyboard = !underPointer && e.button !== 2;
+      const target = underPointer ?? (byKeyboard ? containerRef.current?.querySelector(`[data-row-index="${activeRow}"]`) : null);
       if (!target) return;
       const rowIndex = parseInt(target.getAttribute('data-row-index')!, 10);
       if (isNaN(rowIndex) || rowIndex < 0 || rowIndex >= visibleItems.length) return;
@@ -133,10 +140,11 @@ export const CostGrid: React.FC = () => {
       // delen CostGrid en GridContextMenu inmiddels dezelfde getGridRows-lijst.
       const clickedItem = visibleItems[rowIndex];
       if (!clickedItem) return;
-      const hc = toHostCoords(e.clientX, e.clientY);
+      const anchor = byKeyboard ? (target.querySelector('.grid-cell.active') ?? target).getBoundingClientRect() : null;
+      const hc = anchor ? toHostCoords(anchor.left, anchor.bottom) : toHostCoords(e.clientX, e.clientY);
       setContextMenu({ x: hc.x / zoomFactor, y: hc.y / zoomFactor, rowIndex, itemId: clickedItem.id });
     },
-    [visibleItems, setActiveCell, activeCol, selectionStart, selectionEnd, gridZoom]
+    [visibleItems, setActiveCell, activeRow, activeCol, selectionStart, selectionEnd, gridZoom]
   );
 
   // Effective column widths: hide 'hoeveelheid' column when toggle is off,
@@ -493,9 +501,14 @@ export const CostGrid: React.FC = () => {
           return;
         }
       }
+      // Shift+F10 en de menutoets openen het contextmenu van de actieve rij.
+      if (e.target === e.currentTarget && (e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10'))) {
+        handleContextMenu(e as unknown as React.MouseEvent);
+        return;
+      }
       handleKeyDown(e);
     },
-    [visibleItems.length, handleKeyDown, addItem, setActiveCell, startEditing]
+    [visibleItems.length, handleKeyDown, handleContextMenu, addItem, setActiveCell, startEditing]
   );
 
   // Drag-and-drop handlers
@@ -589,14 +602,19 @@ export const CostGrid: React.FC = () => {
         ref={containerRef}
         className={`cost-grid${isWpcalcView ? ' grid-view-wpcalc' : ''}`}
         tabIndex={0}
+        role="grid"
+        aria-label={uiText('budget', 'Estimate')}
+        aria-rowcount={visibleItems.length + 1}
+        aria-colcount={columns.length}
+        aria-activedescendant={visibleItems[activeRow] ? `${gridId}-active` : undefined}
         onKeyDown={handleContainerKeyDown}
         onScroll={handleScroll}
         onContextMenu={handleContextMenu}
         style={{ zoom: gridZoom / 100, display: showGrid ? undefined : 'none' }}
       >
         <GridHeader />
-        <div style={{ height: totalHeight, position: 'relative', width: effectiveColumnWidths.reduce((s, w) => s + (w ?? 0), 0) }}>
-          <div style={{ transform: `translateY(${offsetY}px)` }}>
+        <div role="presentation" style={{ height: totalHeight, position: 'relative', width: effectiveColumnWidths.reduce((s, w) => s + (w ?? 0), 0) }}>
+          <div role="presentation" style={{ transform: `translateY(${offsetY}px)` }}>
             {renderedRows.map(({ item, rowIndex, pinned }) => {
               const block = showsMeasurements(item);
               const indent = descriptionLeft + item.depth * 16 + 22;
@@ -604,6 +622,7 @@ export const CostGrid: React.FC = () => {
                 <React.Fragment key={item.id}>
                 {!pinned && <GridRow
                   item={item}
+                  gridId={gridId}
                   rowIndex={rowIndex}
                   activeRow={activeRow}
                   activeCol={activeCol}

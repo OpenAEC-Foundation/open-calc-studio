@@ -9,6 +9,7 @@ import { reducedRateUnavailable } from '@/services/project/projectCountry';
 import { countryName } from '@/utils/countries';
 import { assignBranch } from '@/services/grid/branchAssignment';
 import { formatNumberForEdit } from '@/utils/formatting';
+import { useMenuKeyboard } from '@/hooks/useMenuKeyboard';
 
 interface Props {
   x: number;
@@ -100,6 +101,7 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
     el.style.top = `${top}px`;
   }, [x, y]);
 
+  const onMenuKeyDown = useMenuKeyboard(menuRef, onClose);
   const schedule = useAppStore(s => s.schedule);
   const assignItemsToBranch = useAppStore(s => s.assignItemsToBranch);
 
@@ -288,6 +290,11 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
     [items, item.parentId]
   );
   const [showMoveSubmenu, setShowMoveSubmenu] = useState(false);
+  // Het submenu opent met de focus op zijn eerste item, als de focus in het menu staat.
+  useEffect(() => {
+    const root = menuRef.current;
+    if (showMoveSubmenu && root?.contains(document.activeElement)) root.querySelector<HTMLElement>('.grid-context-submenu [role="menuitem"]')?.focus();
+  }, [showMoveSubmenu]);
   const canMove = item.rowType !== 'chapter' && chapters.length > 0;
 
   const handleMoveToChapter = (chapterId: string) => {
@@ -358,7 +365,23 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
     <div
       ref={menuRef}
       className="grid-context-menu"
+      role="menu"
+      tabIndex={-1}
+      aria-label={[item.code || item.nr, item.description].filter(Boolean).join(' ') || undefined}
       style={{ left: x, top: y }}
+      onKeyDown={(e) => {
+        // In het submenu sluit Escape (of de pijl terug) eerst alleen het submenu.
+        const inSub = (e.target as HTMLElement).closest('.grid-context-submenu');
+        const back = getComputedStyle(e.currentTarget).direction === 'rtl' ? 'ArrowRight' : 'ArrowLeft';
+        if (inSub && (e.key === 'Escape' || e.key === back)) {
+          e.preventDefault();
+          e.stopPropagation();
+          setShowMoveSubmenu(false);
+          menuRef.current?.querySelector<HTMLElement>('[aria-haspopup="menu"]')?.focus();
+          return;
+        }
+        onMenuKeyDown(e);
+      }}
     >
       {schedule.branchesEnabled && !isFooterRow(item.id) && !item.rowType.startsWith('staart_') && (
         <label className="grid-branch-assignment">
@@ -383,27 +406,31 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
       )}
       {menuItems.map((mi, i) =>
         mi.label === '-' ? (
-          <div key={i} className="grid-context-menu-separator" />
+          <div key={i} className="grid-context-menu-separator" role="separator" />
         ) : (
           <button
             key={i}
             className={`grid-context-menu-item${(mi as any).hasSubmenu ? ' has-submenu' : ''}`}
+            role="menuitem"
+            aria-haspopup={(mi as any).hasSubmenu ? 'menu' : undefined}
+            aria-expanded={(mi as any).hasSubmenu ? showMoveSubmenu : undefined}
             disabled={mi.disabled}
             title={(mi as { title?: string }).title}
             onClick={mi.action}
           >
             <span>{mi.label}</span>
             {mi.shortcut && <span className="grid-context-menu-shortcut">{mi.shortcut}</span>}
-            {(mi as any).hasSubmenu && <span className="grid-context-menu-shortcut">▸</span>}
+            {(mi as any).hasSubmenu && <span className="grid-context-menu-shortcut grid-context-menu-arrow" aria-hidden="true">▸</span>}
           </button>
         )
       )}
       {showMoveSubmenu && (
-        <div className="grid-context-submenu" style={{ left: '100%', top: 0, position: 'absolute' }}>
+        <div className="grid-context-submenu" role="menu" aria-label={t('grid:contextMenu.moveTo')} style={{ insetInlineStart: '100%', top: 0, position: 'absolute' }}>
           {chapters.map(ch => (
             <button
               key={ch.id}
               className="grid-context-menu-item"
+              role="menuitem"
               onClick={() => handleMoveToChapter(ch.id)}
             >
               <span>{ch.code ? `${ch.code}. ` : ''}{ch.description}</span>

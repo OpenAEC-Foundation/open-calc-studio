@@ -4,6 +4,37 @@ Volledige release-informatie: [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48
 
 ## Nog niet uitgebracht
 
+- **Toegankelijkheid van het raster (knownbugs 199, 200):** het raster meldt
+  zich aan hulptechnologie als tabel met rijen, cellen, het aantal rijen en de
+  actieve cel; de editor draagt de kolomnaam. Het contextmenu opent met
+  Shift+F10 of de menutoets op de actieve rij. In het contextmenu, het
+  kolomkopmenu, het rijkleurmenu van een rekenblad en het menu van een
+  documenttabblad loop je met de pijltjes, Home en End; Escape sluit en zet de
+  focus terug.
+- **Lint (knownbug 202):** de lijsten bij Ongedaan maken en Inklappen openen
+  met de focus erin en werken met pijltjes en Escape; de knop "▾" heeft een
+  naam, en een linttabblad meldt of het gekozen is.
+- **Kiezers (knownbug 201):** in de kiezers voor een kostenregel en een
+  Excel-cel blijft Tab binnen de dialoog en annuleert Escape. Een Excel-cel
+  kies je nu ook met de pijltjes, zonder muis.
+- **Labels en knoppen (knownbugs 203, 204):** de velden van projectgegevens,
+  offertegegevens, ondertekening, wizard, voorkeuren en notities zijn aan hun
+  label gekoppeld. Knoppen met alleen een symbool (assistent, zoeken en
+  vervangen, documenttabbladen) hebben een naam. Een documenttabblad sluit je
+  met Ctrl+W of Ctrl+F4 als de focus op het tabblad staat.
+- **Getallen op de telefoon (knownbug 208):** `1,5` wordt ook bij punt-notatie
+  als 1,5 gelezen (en `1.5` bij komma-notatie), zolang het geen
+  duizendtalscheiding kan zijn. Op iOS toont een getalveld het
+  teksttoetsenbord, zodat een minteken mogelijk is.
+- **Werkruimtes (knownbug 210):** naast de lijst met opgeslagen werkruimtes
+  staat **Toepassen**, om de actieve werkruimte terug te zetten.
+- **Rechts-naar-links (knownbug 220):** de greep om een kolom te verbreden
+  zit aan de goede kant en sleept in de goede richting; het submenu van het
+  contextmenu en de scheidingslijnen in het lint spiegelen mee.
+- **Lagen (knownbug 218):** het contextmenu van het raster opent boven het
+  paneel met importwaarschuwingen.
+- **Valutakeuze (knownbug 285):** de lijst met valuta's hoort voor
+  hulptechnologie bij het veld in de dialoog.
 - **Rapporten, lange bedragen:** een bedrag met een lang valutateken of veel cijfers staat in de PDF weer op één regel in zijn eigen kolom. De getalkolommen groeien mee met het breedste bedrag; de ruimte komt van de omschrijving en van getalkolommen die over hebben. Rapporten in euro's blijven zoals ze waren.
 - **Versies:** het totaal excl. btw van een opgeslagen versie telt nu ook de opslagen oude stijl en de afronding mee, over de gekozen variant, zoals het totaal onder het grid.
 - **Rapporten, alleen hoofdstuktotalen:** Hoofdaanneming toont het bedrag nu op de hoofdstukregel in de PDF. Een losse regel zonder hoofdstuk blijft in de tabel staan (PDF en afdruk) en telt mee in "Subtotaal directe kosten" en het totaal.

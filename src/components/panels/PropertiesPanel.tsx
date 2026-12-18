@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
 import { formatCurrency, formatNumber } from '@/utils/formatting';
@@ -106,6 +106,7 @@ const ItemHistoryView: React.FC<{ history?: FieldChange[] }> = ({ history }) => 
 
 export const PropertiesPanel: React.FC = () => {
   const { t } = useTranslation();
+  const notesId = useId();
   const {
     activeRow, activeItemId, items, getGridRows, updateItem,
   } = useAppStore();
@@ -167,8 +168,9 @@ export const PropertiesPanel: React.FC = () => {
             <div className="prop-value">{item.code || '-'}</div>
           </div>
           <div style={{ marginBottom: 8 }}>
-            <div className="prop-label">{t('notes')}</div>
+            <label className="prop-label" htmlFor={notesId} style={{ display: 'block' }}>{t('notes')}</label>
             <textarea
+              id={notesId}
               className="prop-textarea"
               value={item.notes}
               onFocus={() => { notesEditStarted.current = false; }}

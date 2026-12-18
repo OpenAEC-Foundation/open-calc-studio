@@ -1,7 +1,7 @@
 import { blueprintTheme } from '@/utils/blueprintTheme';
 import { localStore } from '@/utils/browserStorage';
 import { setHostAttribute } from "@/lib/hostRoot";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useId, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import i18next from "i18next";
 import { LANGUAGES, changeLanguage } from "../../i18n/config";
@@ -79,6 +79,7 @@ interface SettingsDialogProps {
 export default function SettingsDialog({ open, onClose, theme, onThemeChange }: SettingsDialogProps) {
   const { t } = useTranslation("settings");
   const { t: tCommon } = useTranslation("common");
+  const fieldId = useId();
   const updateSettings = useAppStore((s) => s.updateSettings);
   const savedLocale = useAppStore((s) => s.settings.locale);
   const savedReportLocale = useAppStore((s) => s.settings.reportLocale);
@@ -141,8 +142,9 @@ export default function SettingsDialog({ open, onClose, theme, onThemeChange }: 
             <div className="settings-section">
               <h3>{t("general.application")}</h3>
               <div className="settings-row">
-                <span className="settings-label">{t("general.language")}</span>
+                <label className="settings-label" htmlFor={`${fieldId}-language`}>{t("general.language")}</label>
                 <select
+                  id={`${fieldId}-language`}
                   className="settings-select"
                   value={draftLang}
                   onChange={(e) => setDraftLang(e.target.value)}
@@ -154,8 +156,9 @@ export default function SettingsDialog({ open, onClose, theme, onThemeChange }: 
                 </select>
               </div>
               <div className="settings-row">
-                <span className="settings-label">{t("general.reportLanguage")}</span>
+                <label className="settings-label" htmlFor={`${fieldId}-report-language`}>{t("general.reportLanguage")}</label>
                 <select
+                  id={`${fieldId}-report-language`}
                   className="settings-select"
                   value={draftReportLang}
                   onChange={(e) => setDraftReportLang(e.target.value)}
@@ -189,8 +192,9 @@ export default function SettingsDialog({ open, onClose, theme, onThemeChange }: 
           )}
           {activeTab === "appearance" && (
             <div className="settings-section">
-              <h3>{t("appearance.theme")}</h3>
+              <h3 id={`${fieldId}-theme`}>{t("appearance.theme")}</h3>
               <select
+                aria-labelledby={`${fieldId}-theme`}
                 className="settings-select"
                 value={draftTheme}
                 onChange={(e) => setDraftTheme(e.target.value)}
