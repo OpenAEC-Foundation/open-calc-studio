@@ -167,6 +167,40 @@ export function parseNumber(raw: string | number | null | undefined): number {
   return parseAmount(raw).value;
 }
 
+/** Onleesbare getallen van de import die nu loopt; zie `withUnreadableNumbers`. */
+let unreadableNumbers: { count: number; example: string } | null = null;
+
+/**
+ * Als `parseNumber`, voor een hoeveelheid of bedrag uit het bestand: tekst die
+ * geen getal is wordt ook 0, maar telt mee voor de melding van
+ * `withUnreadableNumbers` (knownbug 278). Niet voor aftasten ("is dit een getal?").
+ */
+export function readNumber(raw: string | number | null | undefined): number {
+  const parsed = parseAmount(raw);
+  if (parsed.invalid && unreadableNumbers && unreadableNumbers.count++ === 0) unreadableNumbers.example = String(raw).trim();
+  return parsed.value;
+}
+
+/**
+ * Voer een import uit en voeg één melding toe als `readNumber` daarbij tekst
+ * tegenkwam die geen getal is. Alleen voor synchrone code: de telling geldt
+ * voor de aanroep die nu loopt.
+ */
+export function withUnreadableNumbers<T extends { warnings: string[] }>(run: () => T): T {
+  const outer = unreadableNumbers;
+  const log = { count: 0, example: '' };
+  unreadableNumbers = log;
+  try {
+    const result = run();
+    if (log.count > 0) {
+      result.warnings.push(uiText('diagnostics.unreadableNumbers', '{{count}} values could not be read as a number and were imported as 0 (for example "{{example}}").', { count: log.count, example: log.example }));
+    }
+    return result;
+  } finally {
+    unreadableNumbers = outer;
+  }
+}
+
 // ── eenheden ────────────────────────────────────────────────────────────────
 
 const UNIT_MAP: Record<string, CostUnit> = {

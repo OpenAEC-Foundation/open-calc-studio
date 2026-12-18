@@ -3,7 +3,7 @@
  * getalnormalisatie staan in `core.ts` (gedeeld met de binaire importers);
  * ze worden hier her-geëxporteerd zodat de XML-importers één bron hebben.
  */
-import { parseAmount, parseNumber } from './core';
+import { parseAmount, readNumber } from './core';
 
 export { makeCostItem, normalizeUnit, genId, genIfcGuid } from './core';
 
@@ -33,8 +33,9 @@ export function getDescendantText(el: Element | null | undefined, tag: string): 
   return found?.textContent?.trim() ?? '';
 }
 
+/** Getal uit een tag; onleesbare tekst wordt 0 en telt mee voor `withUnreadableNumbers`. */
 export function getNumber(el: Element | null | undefined, tag: string): number {
-  return parseNumber(getText(el, tag));
+  return readNumber(getText(el, tag));
 }
 
 /** Like getNumber but returns a fallback when the tag is missing or unparseable. */

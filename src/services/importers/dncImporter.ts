@@ -25,7 +25,7 @@ import { uiText } from '../../i18n/uiText';
  * net als bij de andere zware importeurs.
  */
 import type { CostItem, CostSchedule, ResourceType } from '@/types/costModel';
-import { makeCostItem, parseNumber, normalizeUnit, genId } from './core';
+import { makeCostItem, parseNumber, readNumber, withUnreadableNumbers, normalizeUnit, genId } from './core';
 import { decodeCp850 } from './cp850';
 export { decodeCp850 } from './cp850';
 
@@ -177,7 +177,7 @@ interface KuComponent {
  *     normQuantity = 1, prijs = de eenheidsprijs
  */
 function resourcesFromKu(ku: DbfRecord, uurloon: number): KuComponent[] {
-  const g1 = parseNumber(ku.GETAL1), g2 = parseNumber(ku.GETAL2), g3 = parseNumber(ku.GETAL3), g4 = parseNumber(ku.GETAL4);
+  const g1 = readNumber(ku.GETAL1), g2 = readNumber(ku.GETAL2), g3 = readNumber(ku.GETAL3), g4 = readNumber(ku.GETAL4);
   const out: KuComponent[] = [];
   // Ook negatieve bedragen (korting, verrekening) tellen mee (knownbug 90).
   if (g1 !== 0) out.push({ resourceType: 'arbeid', normQuantity: g1, normUnitPrice: uurloon });
@@ -193,6 +193,14 @@ function resourcesFromKu(ku: DbfRecord, uurloon: number): KuComponent[] {
  * getest kan worden.
  */
 export function buildDncImport(
+  tables: Record<string, DbfRecord[]>,
+  meta?: { projectName?: string },
+): DncImportResult {
+  // Onleesbare hoeveelheden en bedragen geven een melding (knownbug 278).
+  return withUnreadableNumbers(() => buildDncItems(tables, meta));
+}
+
+function buildDncItems(
   tables: Record<string, DbfRecord[]>,
   meta?: { projectName?: string },
 ): DncImportResult {
@@ -242,9 +250,9 @@ export function buildDncImport(
     const code2 = (kk.CODE2 || '').trim();
     const chapterId = ensureChapter(code2);
     const postId = genId();
-    const hoev = parseNumber(kk.HOEV1);
-    const tot1 = parseNumber(kk.TOT1), tot2 = parseNumber(kk.TOT2), tot3 = parseNumber(kk.TOT3), tot4 = parseNumber(kk.TOT4);
-    const totaal = parseNumber(kk.TOTAAL);
+    const hoev = readNumber(kk.HOEV1);
+    const tot1 = readNumber(kk.TOT1), tot2 = readNumber(kk.TOT2), tot3 = readNumber(kk.TOT3), tot4 = readNumber(kk.TOT4);
+    const totaal = readNumber(kk.TOTAAL);
 
     items.push(makeCostItem({
       id: postId, parentId: chapterId, sortOrder: sort++,
@@ -261,7 +269,7 @@ export function buildDncImport(
       // Detailregels uit KU (uniek gekoppeld) → exacte breakdown
       let rsort = 0;
       for (const ku of kuList) {
-        const qh = parseNumber(ku.HOEV1);
+        const qh = readNumber(ku.HOEV1);
         const comps = resourcesFromKu(ku, uurloon);
         const title = firstLine(ku.TITEL);
         if (comps.length === 0) {

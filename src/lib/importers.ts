@@ -58,7 +58,7 @@ export async function importBudget(data: ArrayBuffer, fileName: string): Promise
     case 'xls': return { ...(await import('../services/importers/bascalcImporter')).importBasCalcFile(data), warnings: [], format: 'bascalc' };
     case 'calc': case 'mdb': {
       (await import('./browserBuffer')).installBuffer();
-      return { ...(await import('../services/importers/wpcalcImporter')).importWpCalcFile(data), warnings: [], format: 'wpcalc' };
+      return { ...(await import('../services/importers/wpcalcImporter')).importWpCalcFile(data), format: 'wpcalc' };
     }
     case 'csv': case 'xlsx': {
       const { decodeCsvText, parseCsv, parseXlsxTabular, autoDetectMapping, buildFromMapping } = await import('../services/importers/genericTabularImporter');

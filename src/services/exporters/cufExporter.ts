@@ -68,7 +68,8 @@ function renderPost(post: CostItem, all: CostItem[], _warnings: string[]): XmlNo
 function renderRegel(regel: CostItem): XmlNode {
   return {
     tag: 'Regel',
-    attrs: { code: regel.code, omschrijving: regel.description },
+    // Het soort middel gaat mee, anders is elke regel na herimport "overig" (knownbug 103).
+    attrs: { code: regel.code, omschrijving: regel.description, ...(regel.resourceType ? { type: regel.resourceType } : {}) },
     children: [
       { tag: 'Hoeveelheid', children: [formatDutchPrecise(regel.quantity ?? 0)] },
       { tag: 'Eenheid',     children: [denormalizeUnit(regel.unit ?? 'st')] },

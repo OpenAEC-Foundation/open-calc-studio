@@ -14,7 +14,7 @@ import { readWorkbook } from '@/services/importers/safeWorkbook';
  */
 
 import type { CostItem, CostSchedule, CompanyInfo, Verrekenbaarheid } from '@/types/costModel';
-import { genIfcGuid, makeCostItem, normalizeUnit, parseNumber } from './core';
+import { genIfcGuid, makeCostItem, normalizeUnit, readNumber, withUnreadableNumbers } from './core';
 import { CURRENCY_CODES } from '@/utils/currencies';
 
 /**
@@ -24,8 +24,8 @@ import { CURRENCY_CODES } from '@/utils/currencies';
  */
 const CURRENCY_UNITS = new Set<string>(CURRENCY_CODES);
 
-/** Cel als getal: echte getallen direct, tekst via parseNumber ("€ 1.234,56"). */
-const cellNumber = (v: unknown): number => (typeof v === 'number' ? (Number.isFinite(v) ? v : 0) : parseNumber(String(v ?? '')));
+/** Cel als getal: echte getallen direct, tekst via readNumber ("€ 1.234,56"); onleesbare tekst wordt gemeld. */
+const cellNumber = (v: unknown): number => (typeof v === 'number' ? (Number.isFinite(v) ? v : 0) : readNumber(String(v ?? '')));
 
 function unspaceTitle(text: string): string {
   // "A A N V A N G S W E R K" → "AANVANGSWERK"
@@ -84,12 +84,20 @@ function getRowInfo(code: string): { rowType: 'chapter' | 'begrotingspost' | 'te
   return { rowType: 'begrotingspost', depth: 2 };
 }
 
-export async function importInschrijfstaatFile(buffer: ArrayBuffer): Promise<{
+interface InschrijfstaatImport {
   schedule: CostSchedule;
   items: CostItem[];
   companyInfo?: CompanyInfo;
-}> {
+  warnings: string[];
+}
+
+export async function importInschrijfstaatFile(buffer: ArrayBuffer): Promise<InschrijfstaatImport> {
   const XLSX = await import('xlsx');
+  // Onleesbare prijzen en bedragen geven een melding (knownbug 278).
+  return withUnreadableNumbers(() => readInschrijfstaat(XLSX, buffer));
+}
+
+function readInschrijfstaat(XLSX: typeof import('xlsx'), buffer: ArrayBuffer): InschrijfstaatImport {
   const wb = readWorkbook(buffer, { type: 'array' });
   const ws = wb.Sheets[wb.SheetNames[0]];
   const data: any[][] = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
@@ -266,5 +274,5 @@ export async function importInschrijfstaatFile(buffer: ArrayBuffer): Promise<{
     logoRight: '',
   } : undefined;
 
-  return { schedule, items, companyInfo };
+  return { schedule, items, companyInfo, warnings: [] };
 }
