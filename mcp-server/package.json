@@ -11,7 +11,8 @@
     "test:calculator": "node scripts/check-calculator.mjs",
     "test:exchange": "node scripts/check-exchange.mjs",
     "test:desktop": "node scripts/check-desktop.mjs",
-    "test:http": "node scripts/check-http.mjs"
+    "test:http": "node scripts/check-http.mjs",
+    "test:recipes": "node scripts/check-recipes.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.1",

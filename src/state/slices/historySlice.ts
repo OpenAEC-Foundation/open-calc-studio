@@ -4,6 +4,13 @@ import { effectiveTarieven } from '@/services/calculation/calculator';
 import { activeLibrariesOf, priceCountryOf } from '@/services/pricing/priceLibraries';
 
 interface HistoryEntry {
+  /**
+   * De stand zelf, geen kopie: de store vervangt posten en de lijst bij elke
+   * bewerking door nieuwe objecten en wijzigt een oude stand nooit ter plekke.
+   * Een diepe kopie per stap kostte bij grote begrotingen honderden
+   * milliseconden en veel geheugen (knownbug 223). Wie posten wel ter plekke
+   * wijzigt (extensies), geeft zelf een kopie mee.
+   */
   items: CostItem[];
   description: string;
   /**
@@ -104,7 +111,7 @@ export const createHistorySlice: StateCreator<HistorySlice> = (set, get) => ({
 
   pushHistory: (items, description, tarieven, extra) => {
     set((state) => ({
-      undoStack: [...state.undoStack.slice(-MAX_HISTORY + 1), { items: JSON.parse(JSON.stringify(items)), description, tarieven: tarieven ? { ...tarieven } : tarievenOf(state), ...definedExtra(extra) }],
+      undoStack: [...state.undoStack.slice(-MAX_HISTORY + 1), { items, description, tarieven: tarieven ? { ...tarieven } : tarievenOf(state), ...definedExtra(extra) }],
       redoStack: [],
     }));
   },
@@ -118,7 +125,7 @@ export const createHistorySlice: StateCreator<HistorySlice> = (set, get) => ({
     const back = swapScheduleExtra(state, entry);
     set((s: any) => ({
       undoStack: s.undoStack.slice(0, -1),
-      redoStack: [...s.redoStack, { items: JSON.parse(JSON.stringify(currentItems)), description: entry.description, tarieven: tarievenOf(s), ...definedExtra(back) }],
+      redoStack: [...s.redoStack, { items: currentItems, description: entry.description, tarieven: tarievenOf(s), ...definedExtra(back) }],
     }));
     restoreTarieven(set, entry);
     markActiveModified(state);
@@ -134,7 +141,7 @@ export const createHistorySlice: StateCreator<HistorySlice> = (set, get) => ({
     const back = swapScheduleExtra(state, entry);
     set((s: any) => ({
       redoStack: s.redoStack.slice(0, -1),
-      undoStack: [...s.undoStack, { items: JSON.parse(JSON.stringify(currentItems)), description: entry.description, tarieven: tarievenOf(s), ...definedExtra(back) }],
+      undoStack: [...s.undoStack, { items: currentItems, description: entry.description, tarieven: tarievenOf(s), ...definedExtra(back) }],
     }));
     restoreTarieven(set, entry);
     markActiveModified(state);
