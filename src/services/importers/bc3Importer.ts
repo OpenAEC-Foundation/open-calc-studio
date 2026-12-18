@@ -22,7 +22,7 @@
  * De praktijk wijkt op een aantal punten af van de specificatie; zie de
  * opmerkingen bij `keyOf`, `isContainer`, `decodeBc3` en de variantafhandeling.
  */
-import { makeCostItem, parseNumber, readNumber, withUnreadableNumbers, normalizeUnit, knownUnit, normalizeCurrencyCode, genId } from './core';
+import { makeCostItem, parseNumber, readNumber, withUnreadableNumbers, knownUnit, normalizeCurrencyCode, genId, unknownUnitsWarning } from './core';
 import { decodeCp850 } from './cp850';
 import { decodeWindows1252 } from './windows1252';
 import type { ImportResult, ImportWarningCode } from './types';
@@ -72,6 +72,7 @@ interface Bc3Data {
   currency?: string;                   // DIVISA uit ~K (ISO 4217), als aanwezig
   rounding: PriceRounding;             // decimalen uit ~K, anders de FIEBDC-standaard (#83)
   indirectCosts: number;               // CI uit ~K veld 2, in procenten (0 = geen)
+  markups: Bc3Markups;                 // GG, BI en IVA uit ~K veld 2
   measurementDecimals?: number;        // DS uit ~K (#139), alleen als die afwijkt van de standaard 3
 }
 
@@ -84,6 +85,35 @@ function parseKIndirectCosts(fields: string[]): number {
   if (!raw) return 0;
   const ci = parseNumber(raw);
   return Number.isFinite(ci) && ci > 0 && ci < 100 ? ci : 0;
+}
+
+/** Opslagen van een Spaanse begroting uit ~K veld 2, in procenten. */
+interface Bc3Markups {
+  /** GG, gastos generales: over de uitvoeringskosten (PEM). 0 = geen. */
+  generalExpenses: number;
+  /** BI, beneficio industrial: winst. 0 = geen. */
+  profit: number;
+  /** IVA; null als het bestand er geen noemt. */
+  vat: number | null;
+}
+
+/**
+ * GG, BI en IVA uit ~K veld 2 (`CI\GG\BI\BAJA\IVA`). Leeg, onleesbaar,
+ * negatief of 100 en meer telt als niet genoemd: GG en BI worden 0, IVA null.
+ */
+function parseKMarkups(fields: string[]): Bc3Markups {
+  // CYPE schrijft het blok soms in veld 1 (`~K|0\13\6\\21|`): vijf
+  // subvelden en verder niets, waar een echt veld 1 er minstens acht heeft.
+  const field1 = (fields[0] ?? '').split('\\');
+  const shifted = !(fields[1] ?? '').trim() && field1.length === 5;
+  const parts = shifted ? field1 : (fields[1] ?? '').split('\\');
+  const pct = (raw: string | undefined): number | null => {
+    const s = (raw ?? '').trim();
+    if (!s) return null;
+    const n = parseNumber(s);
+    return Number.isFinite(n) && n >= 0 && n < 100 ? n : null;
+  };
+  return { generalExpenses: pct(parts[1]) ?? 0, profit: pct(parts[2]) ?? 0, vat: pct(parts[4]) };
 }
 
 /** Code van de regel die de indirecte kosten in een post draagt. */
@@ -210,15 +240,34 @@ function conceptSummary(c: Bc3Concept): string {
   return `${(space > SUMMARY_MAX / 2 ? cut.slice(0, space) : cut).trimEnd()}…`;
 }
 
-/** Spaanse eenheden die normalizeUnit niet kent (na verwijdering van een slotpunt). */
+/**
+ * Spaanse eenheden die normalizeUnit niet kent (na verwijdering van een
+ * slotpunt). `jor` (jornada) is een werkdag, zoals in prijzenbanken voor
+ * huur van materieel per dag.
+ */
 const BC3_UNITS: Record<string, CostUnit> = {
   ud: 'st', u: 'st', un: 'st', ut: 'st', ml: 'm', pa: 'post', mes: 'mnd',
   h: 'uur', hr: 'uur', t: 'ton', tn: 'ton', tm: 'ton', d: 'dgn',
+  'día': 'dgn', dia: 'dgn', jor: 'dgn', jornada: 'dgn', semana: 'week',
 };
-function bc3Unit(raw: string): CostUnit {
-  const s = raw.trim().toLowerCase().replace(/\.+$/, '');
-  return BC3_UNITS[s] ?? normalizeUnit(s);
+
+/**
+ * Eenheid van een concept. Leeg wordt `st`. Een eenheid die de app niet kent
+ * (`mil`, `mata`, `est`, …) blijft zoals in het bestand, net als bij GAEB, in
+ * plaats van stilzwijgend `st` te worden: dan klopt de omschrijving bij de
+ * hoeveelheid en ziet de gebruiker dat er iets te controleren valt.
+ */
+function bc3Unit(raw: string): { unit: CostUnit; known: boolean } {
+  const kept = raw.trim();
+  const s = kept.toLowerCase().replace(/\.+$/, '');
+  if (!s) return { unit: 'st', known: true };
+  const mapped = BC3_UNITS[s] ?? knownUnit(s);
+  if (mapped) return { unit: mapped, known: true };
+  return { unit: kept as CostUnit, known: false };
 }
+
+/** Millar: een prijs per duizend stuks. */
+const MILLAR_UNITS = new Set(['mu', 'mud', 'millar', 'mil']);
 
 const RESOURCE_BY_TYPE: Record<string, ResourceType> = {
   '1': 'arbeid',       // mano de obra
@@ -309,6 +358,7 @@ function parseBc3(text: string): Bc3Data {
     // Zonder ~K gelden de standaarddecimalen van FIEBDC-3: alles op centen.
     rounding: { ...FIEBDC_DEFAULT_ROUNDING },
     indirectCosts: 0,
+    markups: { generalExpenses: 0, profit: 0, vat: null },
   };
 
   const variantsOf = (key: string): Bc3Concept[] => {
@@ -481,6 +531,7 @@ function parseBc3(text: string): Bc3Data {
         // is de valuta.
         data.rounding = parseKRounding(fields);
         data.indirectCosts = parseKIndirectCosts(fields);
+        data.markups = parseKMarkups(fields);
         data.measurementDecimals = parseKMeasurementDecimals(fields);
         for (const f of [fields[0], fields[2]]) {
           const code = (f ?? '').split('\\').map((v) => normalizeCurrencyCode(v)).find(Boolean);
@@ -525,7 +576,7 @@ export function importBc3(text: string): ImportResult {
 
 function buildBc3Import(text: string): ImportResult {
   const data = parseBc3(text);
-  const { variants, order, measurements, measured, rounding, indirectCosts, measurementLines, measurementDecimals } = data;
+  const { variants, order, measurements, measured, rounding, indirectCosts, markups, measurementLines, measurementDecimals } = data;
   const items: CostItem[] = [];
 
   /**
@@ -542,6 +593,14 @@ function buildBc3Import(text: string): ImportResult {
     codes.push(params ? { code, params } : { code });
   };
   let sort = 0;
+
+  /** Onbekende eenheden blijven staan; ze komen samen in één melding. */
+  const unknownUnits = new Set<string>();
+  const unitOf = (raw: string): CostUnit => {
+    const { unit, known } = bc3Unit(raw);
+    if (!known) unknownUnits.add(unit);
+    return unit;
+  };
 
   const add = (partial: Partial<CostItem> & { rowType: CostItem['rowType'] }): CostItem => {
     const item = makeCostItem({ sortOrder: sort++, ...partial });
@@ -746,7 +805,7 @@ function buildBc3Import(text: string): ImportResult {
         depth,
         code: plainCode(c.code),
         description: summaryOf(c),
-        unit: bc3Unit(c.unit),
+        unit: unitOf(c.unit),
         quantity: norm === 0 ? 0 : postQty,
         normQuantity: norm,
         normFactor: 1,
@@ -826,7 +885,7 @@ function buildBc3Import(text: string): ImportResult {
       depth: depth + 1,
       code: `${plainCode(c.code)}.CD`,
       description: summaryOf(c),
-      unit: bc3Unit(c.unit),
+      unit: unitOf(c.unit),
       quantity: qty,
       normQuantity: 1,
       normFactor: 1,
@@ -898,7 +957,7 @@ function buildBc3Import(text: string): ImportResult {
       depth,
       code: plainCode(c.code),
       description: summaryOf(c),
-      unit: bc3Unit(c.unit),
+      unit: unitOf(c.unit),
       quantity: qty,
       normUnitPrice: c.children.length > 0 ? null : c.price,
       notes: c.text ?? '',
@@ -990,7 +1049,7 @@ function buildBc3Import(text: string): ImportResult {
           depth: 1,
           code: c.code,
           description: summaryOf(c),
-          unit: bc3Unit(c.unit),
+          unit: unitOf(c.unit),
           quantity: 1,
           normUnitPrice: c.price,
           notes: c.text ?? '',
@@ -1053,6 +1112,33 @@ function buildBc3Import(text: string): ImportResult {
     );
   }
 
+  const unitWarning = unknownUnitsWarning(unknownUnits);
+  if (unitWarning) {
+    warn('unknownUnits', unitWarning, { count: unknownUnits.size, examples: Array.from(unknownUnits).slice(0, 8).join(', ') });
+  }
+
+  // Opslagen onder de begroting. Zonder deze regels is het opslagenblok leeg
+  // en valt er niets aan te passen. GG en BI komen uit ~K, net als de IVA;
+  // wat het bestand niet noemt komt op 0 % (ook de IVA: Spanje en Mexico
+  // verschillen), zodat het totaal gelijk blijft aan het bestand en de
+  // gebruiker ze zelf kan invullen.
+  // GG en BI gaan in Spanje allebei over de hele PEM, niet over elkaar.
+  // Daarom staart_ak en staart_wr met staartBasis 'kostprijs', zoals bij
+  // BasCalc: die rekenen vlak over het totaal van de kolommen, ook de
+  // %-regels (medios auxiliares, costes indirectos) in de stelpostkolom.
+  // staart_abk zou die overslaan: die gaat alleen over loon, materiaal en
+  // materieel.
+  const markup = (rowType: CostItem['rowType'], description: string, pct: number | null, flat = false): void => {
+    add({
+      rowType, description, unit: pct === null ? 'st' : '%', quantity: pct, staartPercentage: pct, depth: 0, parentId: null,
+      ...(flat ? { staartBasis: 'kostprijs' as const } : {}),
+    });
+  };
+  markup('staart_ak', 'Gastos generales:', markups.generalExpenses, true);
+  markup('staart_wr', 'Beneficio industrial:', markups.profit, true);
+  markup('staart_btw', 'IVA:', markups.vat ?? 0);
+  markup('staart_afronding', 'Redondeo', null);
+
   // Waarschuwingen ontdubbelen: één regel per soort probleem is genoeg. De
   // codes gaan index-voor-index mee, zodat beide lijsten gelijk blijven lopen.
   const seen = new Set<string>();
@@ -1080,6 +1166,10 @@ function buildBc3Import(text: string): ImportResult {
       description: titleConcept?.text ?? '',
       // Valuta alleen als het bestand hem noemt; anders geldt de standaard (EUR).
       ...(data.currency ? { currency: data.currency } : {}),
+      // Het oude 3-opslagmodel (rapporten, export) volgt de staartregels.
+      uitvoeringskosten: markups.generalExpenses,
+      algemeneKosten: 0,
+      winstRisico: markups.profit,
       // Een BC3-bestand rekent volgens FIEBDC-3: altijd een afrondingsregel,
       // uit ~K of de standaard (#83).
       priceRounding: { ...rounding },
@@ -1253,7 +1343,7 @@ export function bc3PriceList(text: string): Bc3PriceList {
    */
   const unitAndPrice = (c: Bc3Concept): { unit: CostUnit | string; price: number } => {
     const s = c.unit.trim().toLowerCase().replace(/\.+$/, '');
-    if (s === 'mu' || s === 'mud' || s === 'millar') return { unit: 'st', price: c.price / 1000 };
+    if (MILLAR_UNITS.has(s)) return { unit: 'st', price: c.price / 1000 };
     if (!s) return { unit: 'st', price: c.price };
     return { unit: BC3_UNITS[s] ?? knownUnit(s) ?? c.unit.trim(), price: c.price };
   };

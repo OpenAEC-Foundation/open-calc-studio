@@ -150,6 +150,30 @@ export type Bc3Charset = 'ANSI' | 'UTF-8';
 const kRecordFor = (r: PriceRounding, currency: string, ds: number | undefined): string =>
   `~K|-9\\-9\\${ds ?? -9}\\-9\\${r.line}\\${r.unitPrice}\\${r.unitPrice}\\${r.total}\\${currency}\\|`;
 
+/**
+ * ~K veld 2 (`CI\GG\BI\BAJA\IVA`) uit de opslagregels, zoals de BC3-import
+ * ze maakt: GG = staart_ak en BI = staart_wr, allebei vlak over de directe
+ * kosten (staartBasis 'kostprijs'), IVA = staart_btw. Alleen als elke opslag
+ * met een percentage daarin past; een Nederlandse staart (ABK, AK over
+ * onderaanneming, risico, winst, een opslag die op een andere opslag
+ * rekent, …) laat zich zo niet schrijven en krijgt geen veld 2.
+ * CI blijft 0: die staat als %-regel in de posten.
+ */
+function kCoefficientsOf(items: CostItem[]): string | null {
+  const pct = new Map<string, number>();
+  for (const it of items) {
+    if (!it.rowType.startsWith('staart_') || it.rowType === 'staart_afronding') continue;
+    const p = it.staartPercentage ?? 0;
+    const flat = it.staartBasis === 'kostprijs';
+    const fits = it.rowType === 'staart_btw'
+      || ((it.rowType === 'staart_ak' || it.rowType === 'staart_wr') && (flat || p === 0));
+    if (fits) pct.set(it.rowType, p);
+    else if (p !== 0) return null;
+  }
+  if (pct.size === 0) return null;
+  return ['0', num(pct.get('staart_ak')), num(pct.get('staart_wr')), '', num(pct.get('staart_btw'))].join('\\');
+}
+
 export function buildBc3(schedule: CostSchedule, items: CostItem[], charset: Bc3Charset = 'ANSI'): string {
   /**
    * Afrondingsregel van de begroting (#83). Is hij er, dan rekent de
@@ -484,9 +508,15 @@ export function buildBc3(schedule: CostSchedule, items: CostItem[], charset: Bc3
   // krijgen -9: die ronden wij niet af, dus een lezer ook niet.
   const currency = /^[A-Z]{3}$/.test(schedule.currency ?? '') ? schedule.currency! : 'EUR';
   const ds = schedule.measurementDecimals === undefined ? undefined : measurementDecimalsOf(schedule);
+  // Opslagen die in ~K passen (GG, BI, IVA) gaan in veld 2, zodat ze een
+  // BC3-rondreis overleven; dan is er altijd een ~K.
+  const coefficients = kCoefficientsOf(items);
   const kRecord = rounding ? [kRecordFor(rounding, currency, ds)]
     : ds !== undefined ? [`~K|-9\\-9\\${ds}\\-9\\2\\2\\2\\2\\${currency}\\|`]
-    : currency === 'EUR' ? [] : [`~K|2\\2\\2\\3\\2\\2\\2\\2\\${currency}\\|`];
+    : currency !== 'EUR' ? [`~K|2\\2\\2\\3\\2\\2\\2\\2\\${currency}\\|`]
+    // Alleen voor de opslagen: DS -9, zodat de meetstaat niet op 2 decimalen terugkomt.
+    : coefficients ? [`~K|2\\2\\-9\\3\\2\\2\\2\\2\\${currency}\\|`] : [];
+  if (coefficients) kRecord[0] += `${coefficients}|`;
   return [header, ...kRecord, ...cLines, ...dRecords, ...mRecords, ...tRecords].join('\r\n') + '\r\n';
 }
 

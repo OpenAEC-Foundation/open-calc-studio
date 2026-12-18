@@ -30,114 +30,114 @@
     "hash": "9ec0de41f826166fdefa609cea7772586d952931b5c5ed2465343df8d18a2df8"
   },
   "verification/bc3/BCCA2023_V02.bc3": {
-    "lines": 63204,
-    "grand": 9837557.94,
-    "hash": "35c93de1d43658e8858663f0a0d32553a545c4b91f9a15ee587e2d4d36bdd812"
+    "lines": 63208,
+    "grand": 11903445.0411,
+    "hash": "1cb3ccd6eefda47bed84b2fcf62596f250a65c5e5ec6b7c986facb2330c96e55"
   },
   "verification/bc3/corsam_presupuesto.bc3": {
-    "lines": 118,
+    "lines": 122,
     "grand": 887295.45,
-    "hash": "cf47c0e81ff163f1f8d82c2c64a1230922856ddaba3f132fc645ad01970673ac"
+    "hash": "5fb5da45b19c36993def3d605b24e2fa502179774c60f5ec731613c33a2cf425"
   },
   "verification/bc3/fjht_018-12.bc3": {
-    "lines": 207,
+    "lines": 211,
     "grand": 434687.42,
-    "hash": "17d098027f22cff7064c19bf729696bb11aea056a68d7974ebde774dce410cf6"
+    "hash": "88256200c3935491e4d64575767d3c05c6176f46659884af23262e5318a4ca37"
   },
   "verification/bc3/fjht_018-12_con_resumen.bc3": {
-    "lines": 207,
+    "lines": 211,
     "grand": 434687.42,
-    "hash": "17d098027f22cff7064c19bf729696bb11aea056a68d7974ebde774dce410cf6"
+    "hash": "88256200c3935491e4d64575767d3c05c6176f46659884af23262e5318a4ca37"
   },
   "verification/bc3/fjht_prueba.bc3": {
-    "lines": 6,
+    "lines": 10,
     "grand": 42.5,
-    "hash": "761d0d3172b9e6e8e96d76c1d372d9dcaa9cd86103258b2cf5ce5f26974e8b8d"
+    "hash": "8f4dcbf806b29d1accfabb11284dc88cecc8d4799efafc4bc1a2a6a9df7fedbd"
   },
   "verification/bc3/fjht_vua1.bc3": {
-    "lines": 1809,
+    "lines": 1813,
     "grand": 181876.88,
-    "hash": "7dd61a36886180c84b65e94cca265baf863e9b02241b7296914909c4245512b9"
+    "hash": "aeeed4c0ea192ee57c93f0acb1054544cc42473875d2df8122a8a08073e131af"
   },
   "verification/bc3/pycost_guadix.bc3": {
-    "lines": 2773,
+    "lines": 2777,
     "grand": 1474155953.07,
-    "hash": "576c1af0b9153934951511494d3d56e403facc32aed70ed1e666ed72937351f4"
+    "hash": "9d78b8189147afd2ddb31887dee1ee44960b62e5b773f2a5ba129251487ffb4f"
   },
   "verification/bc3/pycost_measurement_outside_chapter.bc3": {
-    "lines": 80,
+    "lines": 84,
     "grand": 261179.49,
-    "hash": "a188d3544258e42bcc246526580b9ec5b5beebe95cd9e1b7c5e7d2fb570c64ec"
+    "hash": "b404f19733e15bd88a86289c119d95e5bce154dd39f348ac912dc4a572b6384a"
   },
   "verification/bc3/pycost_planta.bc3": {
-    "lines": 351,
+    "lines": 355,
     "grand": 119237095,
-    "hash": "ab77754b8a6e16a64e72d22b1a8332f48dae6b7f59cdda25cc7e9a321112ce04"
+    "hash": "1ab71325b264595160303cf1fcaea39b7d30fb0e3e35f9f7e04706115ab7ef18"
   },
   "verification/bc3/pycost_pp.bc3": {
-    "lines": 1,
+    "lines": 5,
     "grand": 0,
-    "hash": "ced883367cc8c6e2d4e471bc17db860f1612ff922bfad83225493495dc2f9dcc"
+    "hash": "2cd9514705a80ae95cfbaf3656ee63e69340fd473af7a6ebb075e15f01273a27"
   },
   "verification/bc3/pycost_ref_write_01.bc3": {
-    "lines": 114,
-    "grand": 1356965.04,
-    "hash": "7b70a5e9508fd5c6330b56cb190fc682d79b20d0e207f7094cdae5884af666da"
+    "lines": 118,
+    "grand": 1614788.3976,
+    "hash": "2b2893a36c699f20164f8b90f9f8b211f5b23082dd24764036bcb1dd674db2f7"
   },
   "verification/bc3/pycost_sch_base.bc3": {
-    "lines": 895,
+    "lines": 899,
     "grand": 1403378626.4,
-    "hash": "5b0e9b8169eda4ce38a6f3b1b34aefa7cf55a0a035c13b83cf6e0fc1bb6b3bb5"
+    "hash": "0b2cfdfe13a38edb38db315ce59cfb82d3d49c92eb4fd71c3651daf5d36888a4"
   },
   "verification/bc3/pycost_sispre_PUEBLA-EE.bc3": {
-    "lines": 430,
+    "lines": 434,
     "grand": 23766552.78,
-    "hash": "c99b72e80293e31c6e62ae3225bdf3b5c51d106caf13289c71e67dc8e32b88ec"
+    "hash": "74cafd8a284c3c5c8c06f467ba9bb9cbb9dc3cfa0193b390e4184244474317df"
   },
   "verification/bc3/pycost_sispre_murcia5.bc3": {
-    "lines": 2155,
+    "lines": 2159,
     "grand": 845180005.12,
-    "hash": "223ca59be0e73927d241cc3429273c967f8e295273670fd66ad6eef9107fe78c"
+    "hash": "32b28f43ce6757a030159f7799268a48092f100a554e5343287e0196a96ba9f2"
   },
   "verification/bc3/pycost_sispre_puebla-oc.bc3": {
-    "lines": 1453,
+    "lines": 1457,
     "grand": 32520828.68,
-    "hash": "17f2ba7f50b6a03a50527e13915109dfa6ccec478c0e3aa43c2b3a960a767487"
+    "hash": "e9d3627715585d96c01682dc9bf0217f601f332aec67dd24279ee5fc1ce0c84e"
   },
   "verification/bc3/pycost_test_file_05.bc3": {
-    "lines": 988,
-    "grand": 697444.6,
-    "hash": "f47a19c8dac0c09315bd3f4ca47bd312708d9e6f371cba4dcdf1593d4cd9ca44"
+    "lines": 992,
+    "grand": 1004250.480887,
+    "hash": "23d6218deb606bcb5d39dd81d6469d2fd237d8c70776a9c69fb42ac58706bf39"
   },
   "verification/bc3/pycost_test_file_06.bc3": {
-    "lines": 10,
-    "grand": 2.2,
-    "hash": "b889eef449427481837e0394578dbc8c02a35628b9a43baf22e28914be9ac6e7"
+    "lines": 14,
+    "grand": 2.662412,
+    "hash": "f6936f46fb697acd13aadd9d5cd317af86ccffc08ada5e104c9b12192764013f"
   },
   "verification/bc3/pycost_test_file_11.bc3": {
-    "lines": 31,
-    "grand": 974.42,
-    "hash": "581188f89a65913be6be379433307e114db20f3f3966e227fc33fe9f721c0d99"
+    "lines": 35,
+    "grand": 1403.067358,
+    "hash": "2d971a65cbfe30584d8ccd0b368fc727585ed0ba72afefd0229d48567095b5d0"
   },
   "verification/bc3/pycost_test_parametric_02.bc3": {
-    "lines": 1,
+    "lines": 5,
     "grand": 0,
-    "hash": "0b4d5a899d94d9f3e7ee300520b734c31649fee7a9f935903ddd9da70a2ef274"
+    "hash": "9825b3b0cad222fd2ee1c89ac1d447f17101ffae72b802bfdaa5c8b852f52dca"
   },
   "verification/bc3/synthetisch-voorbeeld.bc3": {
-    "lines": 5,
+    "lines": 9,
     "grand": 119.5,
-    "hash": "d5f658ebfb100142858ed95eb01cc0f6073ca3db9b3c01059e8bd1f381311313"
+    "hash": "91976a83c07e37309e83dee0a51dc66e07574bf8f3fc068ef8401ad1453dd14b"
   },
   "verification/bc3/tocbim_FirstStreet_corridor_PRES.bc3": {
-    "lines": 15,
-    "grand": 162087.66,
-    "hash": "76ec4eadaec047b8628d8abc27dc2e82757f793c591780d675c0bf68be30648e"
+    "lines": 19,
+    "grand": 192884.3154,
+    "hash": "3df98e778ab81d39a287e815112c2125d9556fdc4bda13e7ef0a8956763d09fa"
   },
   "verification/bc3/tocbim_MVC-Brises.bc3": {
-    "lines": 575,
+    "lines": 579,
     "grand": 0,
-    "hash": "9854c3ebaf3fc97a83de27d60c7709b3f90dbf032ead021cd12cdc55908aa361"
+    "hash": "700b9b6699bce60743583faaa73650e767054cb9cf191cf8c8be02fee48ea4a2"
   },
   "cuf": {
     "lines": 2,

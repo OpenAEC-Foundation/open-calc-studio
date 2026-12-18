@@ -64,7 +64,7 @@ describe('FIEBDC-3 (.bc3) export', () => {
     expect(text).not.toMatch(/\d\.\d{16,}/);
     expect(text).not.toMatch(/\d{7,}\.\d{10,}/);
     expect(getKostprijs(second)).toBeCloseTo(getKostprijs(first), 6);
-    expect(second.map((i) => i.total.toFixed(2))).toEqual(first.map((i) => i.total.toFixed(2)));
+    expect(second.filter((i) => !i.rowType.startsWith('staart_')).map((i) => i.total.toFixed(2))).toEqual(first.map((i) => i.total.toFixed(2)));
   });
 
   it('schrijft geen exponentnotatie voor heel kleine of heel grote getallen', () => {
@@ -356,8 +356,18 @@ describe('FIEBDC-3 export met afronding (#83)', () => {
   });
 
   it('schrijft zonder regel geen ~K voor een begroting in euro', () => {
-    const items = recalculateItems(importBc3(CYPE_ROUNDING).items);
+    const items = recalculateItems(importBc3(CYPE_ROUNDING).items.filter((i) => !i.rowType.startsWith('staart_')));
     expect(buildBc3(schedule(), items)).not.toContain('~K|');
+  });
+
+  it('schrijft GG, BI en IVA in ~K veld 2, maar geen Nederlandse staart', () => {
+    const imported = importBc3(CYPE_ROUNDING).items.map((i) => (
+      i.rowType === 'staart_ak' ? { ...i, staartPercentage: 13 }
+        : i.rowType === 'staart_wr' ? { ...i, staartPercentage: 6 }
+          : i.rowType === 'staart_btw' ? { ...i, staartPercentage: 10 } : i));
+    expect(buildBc3(schedule(), recalculateItems(imported))).toContain(String.raw`\EUR\|0\13\6\\10|`);
+    const dutch = [...imported, { ...imported.find((i) => i.rowType === 'staart_ak')!, id: 'oa', rowType: 'staart_ak_oa' as const, staartPercentage: 9 }];
+    expect(buildBc3(schedule(), recalculateItems(dutch))).not.toContain('~K|');
   });
 });
 
