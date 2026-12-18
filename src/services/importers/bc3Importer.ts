@@ -22,7 +22,7 @@
  * De praktijk wijkt op een aantal punten af van de specificatie; zie de
  * opmerkingen bij `keyOf`, `isContainer`, `decodeBc3` en de variantafhandeling.
  */
-import { makeCostItem, parseNumber, normalizeUnit, knownUnit, normalizeCurrencyCode, genId } from './core';
+import { makeCostItem, parseNumber, readNumber, withUnreadableNumbers, normalizeUnit, knownUnit, normalizeCurrencyCode, genId } from './core';
 import { decodeCp850 } from './cp850';
 import { decodeWindows1252 } from './windows1252';
 import type { ImportResult, ImportWarningCode } from './types';
@@ -361,7 +361,7 @@ function parseBc3(text: string): Bc3Data {
           // Sommige schrijvers laten een regeleinde in de korte omschrijving
           // staan; de omschrijving is bij ons één regel.
           summary: (fields[2] ?? '').replace(/\s*\r?\n\s*/g, ' ').trim(),
-          price: parseNumber(priceRaw),
+          price: readNumber(priceRaw),
           date: (fields[4] ?? '').split('\\')[0].trim(),
           type: conceptType,
           isRoot: /##\s*$/.test(code),
@@ -415,8 +415,8 @@ function parseBc3(text: string): Bc3Data {
           const yieldRaw = (parts[i + 2] ?? '').trim();
           parent.children.push({
             key: keyOf(code),
-            factor: factorRaw ? parseNumber(factorRaw) : 1,
-            yield_: yieldRaw ? parseNumber(yieldRaw) : 1,
+            factor: factorRaw ? readNumber(factorRaw) : 1,
+            yield_: yieldRaw ? readNumber(yieldRaw) : 1,
           });
         }
         break;
@@ -432,7 +432,7 @@ function parseBc3(text: string): Bc3Data {
         const ref = (fields[0] ?? '').split('\\').map((c) => keyOf(c)).filter(Boolean);
         const childKey = ref[ref.length - 1];
         if (!childKey) break;
-        const total = parseNumber(fields[2] ?? '');
+        const total = readNumber(fields[2] ?? '');
         const parentKey = ref.length > 1 ? ref[ref.length - 2] : '';
         const pos = (fields[1] ?? '').split('\\').map((p) => p.trim()).filter(Boolean);
         const index = pos.length > 0 ? Number.parseInt(pos[pos.length - 1], 10) : Number.NaN;
@@ -519,6 +519,11 @@ const priceExample = (code: string, declared: number, computed: number): string 
 };
 
 export function importBc3(text: string): ImportResult {
+  // Onleesbare prijzen, factoren en meettotalen geven een melding (knownbug 278).
+  return withUnreadableNumbers(() => buildBc3Import(text));
+}
+
+function buildBc3Import(text: string): ImportResult {
   const data = parseBc3(text);
   const { variants, order, measurements, measured, rounding, indirectCosts, measurementLines, measurementDecimals } = data;
   const items: CostItem[] = [];

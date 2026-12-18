@@ -1,5 +1,6 @@
 import { uiText } from '../../i18n/uiText';
 import { parseXml, getText, getNumber, children, normalizeUnit, makeCostItem } from './xmlHelpers';
+import { withUnreadableNumbers } from './core';
 import type { ImportResult } from './types';
 import type { CostItem } from '@/types/costModel';
 
@@ -8,6 +9,10 @@ import type { CostItem } from '@/types/costModel';
  * Structure: Begroting → Hoofdstuk → [Element →] Activiteit.
  */
 export function importTradxml(xml: string): ImportResult {
+  return withUnreadableNumbers(() => readTradxml(xml));
+}
+
+function readTradxml(xml: string): ImportResult {
   const doc = parseXml(xml);
   const root = doc.documentElement;
   const warnings: string[] = [];

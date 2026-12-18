@@ -8,6 +8,7 @@ import {
   genId,
   genIfcGuid,
 } from './xmlHelpers';
+import { withUnreadableNumbers } from './core';
 import type { ImportResult } from './types';
 import type { CostItem } from '@/types/costModel';
 
@@ -23,7 +24,7 @@ import type { CostItem } from '@/types/costModel';
 export function importRsx(xml: string): ImportResult {
   const doc = parseXml(xml);
   const isRealRaw = doc.getElementsByTagName('dl22.vsub.compleet').length > 0;
-  return isRealRaw ? importRealRaw(doc) : importSimpleRsx(doc);
+  return withUnreadableNumbers(() => (isRealRaw ? importRealRaw(doc) : importSimpleRsx(doc)));
 }
 
 // ── Eenvoudig/synthetisch schema ────────────────────────────────────────────

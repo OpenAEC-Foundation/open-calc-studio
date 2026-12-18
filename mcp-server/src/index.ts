@@ -36,6 +36,7 @@ import { exportCuf } from '../../src/services/exporters/cufExporter';
 import { exportTradxml } from '../../src/services/exporters/tradxmlExporter';
 import { exportRsx } from '../../src/services/exporters/rsxExporter';
 import { parseCsv, parseXlsxTabular, autoDetectMapping, buildFromMapping, summarizeCells, TARGET_FIELDS, type ColumnMapping, type TabularData } from '../../src/services/importers/genericTabularImporter';
+import { applyTypedCellValues } from '../../src/state/slices/subSheetSlice';
 import type { CostItem, PriceRounding } from '../../src/types/costModel';
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -2003,6 +2004,12 @@ server.tool("remove_sheet", "Remove a spreadsheet.", {
   } catch (e: unknown) { return err((e as Error).message); }
 });
 
+/** Zelfde regels als de app: getalnotatie, formules berekend, opmaak behouden (knownbug 303). */
+function setShadowCellValues(sheet: SubSheet, values: Record<string, string>): void {
+  type AppCells = Parameters<typeof applyTypedCellValues>[0];
+  sheet.cells = applyTypedCellValues(sheet.cells as AppCells, values) as Record<string, SubSheetCell>;
+}
+
 server.tool("set_cell", "Set a single cell value in a spreadsheet. ref is e.g. 'A1'. Value may be a number, plain string, or '=...' formula.", {
   sheetId: z.string().describe("Sheet id"),
   ref: z.string().describe("Cell reference (A1, B2, ...)"),
@@ -2012,10 +2019,7 @@ server.tool("set_cell", "Set a single cell value in a spreadsheet. ref is e.g. '
     ensureShadowFromBudget();
     const s = shadow.sheets.find(x => x.id === sheetId);
     if (!s) throw new Error(`Sheet "${sheetId}" not found`);
-    const cell: SubSheetCell = { value };
-    const n = parseFloat(value);
-    if (!isNaN(n) && !value.startsWith('=')) cell.computed = n;
-    s.cells[ref.toUpperCase()] = cell;
+    setShadowCellValues(s, { [ref.toUpperCase()]: value });
     sendBridgeMutation("set_cell", { sheetId, ref: ref.toUpperCase(), value });
     return ok({ success: true, sheetId, ref: ref.toUpperCase(), value });
   } catch (e: unknown) { return err((e as Error).message); }
@@ -2045,13 +2049,9 @@ server.tool("set_cells_batch", "Set multiple cells in one call. Useful for bulk 
     ensureShadowFromBudget();
     const s = shadow.sheets.find(x => x.id === sheetId);
     if (!s) throw new Error(`Sheet "${sheetId}" not found`);
-    for (const c of cells) {
-      const ref = c.ref.toUpperCase();
-      const cell: SubSheetCell = { value: c.value };
-      const n = parseFloat(c.value);
-      if (!isNaN(n) && !c.value.startsWith('=')) cell.computed = n;
-      s.cells[ref] = cell;
-    }
+    const values: Record<string, string> = {};
+    for (const c of cells) values[c.ref.toUpperCase()] = c.value;
+    setShadowCellValues(s, values);
     sendBridgeMutation("set_cells_batch", { sheetId, cells: cells.map(c => ({ ref: c.ref.toUpperCase(), value: c.value })) });
     return ok({ success: true, sheetId, written: cells.length });
   } catch (e: unknown) { return err((e as Error).message); }

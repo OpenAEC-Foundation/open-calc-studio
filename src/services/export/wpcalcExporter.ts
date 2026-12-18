@@ -73,6 +73,7 @@ export function buildExportRequest(
       // De staart zoals hij nu in de app staat, niet de staartRows van een
       // eerdere WpCalc-import (knownbug 272).
       staartRows: buildStaartRows(items),
+      valuta: valutaFieldText(schedule.currency),
     },
     items: items
       .filter((item) => !item.rowType.startsWith('staart_'))
@@ -107,6 +108,16 @@ export function buildExportRequest(
         }
       : null,
   };
+}
+
+/**
+ * Tekst voor `calculaties.valuta`. Dat veld is twee tekens breed, dus een
+ * ISO-code past er niet in: euro en gulden gaan mee als het teken dat de
+ * import terugleest, elke andere valuta blijft leeg (knownbug 273).
+ */
+function valutaFieldText(currency: string | null | undefined): string {
+  const code = (currency ?? '').trim().toUpperCase();
+  return code === 'EUR' ? '€' : code === 'NLG' ? 'fl' : '';
 }
 
 /** WpCalc-label en itemtype per staartsoort (1 = over de kolommen, 2 = over de kostprijs, 64 = btw, 128 = afronding). */

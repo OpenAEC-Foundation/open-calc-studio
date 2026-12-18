@@ -19,6 +19,7 @@ import MDBReader from 'mdb-reader';
 import type { CostItem, CostSchedule, CompanyInfo, ResourceType, StagartRow } from '@/types/costModel';
 import { ensureBtwLaagItem, makeStaartItem } from '@/services/calculation/staartDefaults';
 import { safeCurrency } from '@/utils/formatting';
+import { uiText } from '@/i18n/uiText';
 import { effectiveTarieven } from '@/services/calculation/calculator';
 import { makeCostItem, normalizeUnit, genId, genIfcGuid } from './core';
 
@@ -75,6 +76,22 @@ export function classifyWpCalcStaartLabel(label: string | null | undefined): Sta
   if (l.includes('garantie')) return 'garanties';
   if (l.includes('werkvoorbereiding')) return 'wvpm';
   return null;
+}
+
+/**
+ * Meldingen voor staartregels die de import niet kent en dus weglaat
+ * (knownbug 280): per label één keer. Totaalregels (itemtype 4 en 32, of
+ * "totaal" in het label) zijn geen opslag en geven geen melding.
+ */
+export function staartLabelWarnings(rows: ReadonlyArray<{ omschrijving: string | null; itemtype: number }>): string[] {
+  const unknown = new Set<string>();
+  for (const row of rows) {
+    const label = (row.omschrijving ?? '').trim();
+    if (!label || row.itemtype === 4 || row.itemtype === 32 || /tota+l/i.test(label)) continue;
+    if (!classifyWpCalcStaartLabel(label)) unknown.add(label);
+  }
+  return [...unknown].map((label) =>
+    uiText("diagnostics.cufImporter.surchargeWasNotImportedItIsUnsupported", "Surcharge \"{{p0}}\" was not imported: it is unsupported by the OCS model.", { p0: label }));
 }
 
 /** Omschrijvingen van de staartregels na import. */
@@ -171,6 +188,8 @@ export function importWpCalcFile(buffer: ArrayBuffer): {
   schedule: CostSchedule;
   items: CostItem[];
   companyInfo: CompanyInfo;
+  /** Wat niet is overgenomen, zoals staartregels met een onbekend label. */
+  warnings: string[];
 } {
   // mdb-reader requires a Buffer with .copy() — use the polyfill
   const B = (globalThis as any).Buffer;
@@ -524,7 +543,7 @@ export function importWpCalcFile(buffer: ArrayBuffer): {
 
   // Net als bij het openen van een bestand: naast btw hoog een btw-laagregel
   // (zonder grondslag, dus € 0).
-  return { schedule, items: ensureBtwLaagItem(items), companyInfo };
+  return { schedule, items: ensureBtwLaagItem(items), companyInfo, warnings: staartLabelWarnings(staartRows) };
 }
 
 function findParentId(

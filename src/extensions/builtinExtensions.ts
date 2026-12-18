@@ -228,6 +228,7 @@ export function registerBuiltinExtensions(): void {
         schedule: result.schedule,
         items: recalculateItems(result.items, undefined, result.schedule?.priceRounding, result.schedule?.measurementDecimals),
         companyInfo: result.companyInfo,
+        warnings: result.warnings,
       };
     },
   });
@@ -281,6 +282,7 @@ export function registerBuiltinExtensions(): void {
         schedule: result.schedule,
         items: recalculateItems(result.items, undefined, result.schedule?.priceRounding, result.schedule?.measurementDecimals),
         companyInfo: result.companyInfo,
+        warnings: result.warnings,
       };
     },
   });

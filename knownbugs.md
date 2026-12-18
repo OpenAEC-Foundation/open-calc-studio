@@ -38,10 +38,6 @@ stand van `main` op die datum.
 
 ## Bestanden, import en export
 
-66. **`calculatiedatum` in de WPCalc-export klopt niet.** `wpcalc_export.rs:539-552` rekent met jaren van 365
-    dagen en maanden van 30 dagen: 2026-11-06 wordt `11/24/2026` en 2026-12-31 wordt `01/14/2027`. Voorstel:
-    `chrono::Local::now().format("%m/%d/%Y")`. — S
-
 77. **GAEB-Bedarfspositionen (`Provis WithoutTotal`) en alternatieven (`ALNGroupNo`) tellen mee in het totaal**,
     zonder enige markering (`gaebImporter.ts:73-80`). Minder zeker dan de andere importpunten. — S
 
@@ -56,13 +52,11 @@ stand van `main` op die datum.
     (`bascalcImporter.ts:228-236`); bij `cn`-regels is m arbeid en h materieel (`mapResourceType`, r.27-31).
     Nog controleren met een echt bestand. — S
 
-103. **CUF: de staart en het soort middel gaan verloren bij opnieuw importeren.** Subhoofdstukken en `<Regel>`s
-     komen sinds de fix wel terug (`knownbugsCufTradxml103-274.test.ts`), maar `<Staart>` (`cufExporter.ts:20-33`)
-     wordt nooit teruggelezen, en `<Regel>` krijgt geen `type`-attribuut (`cufExporter.ts:renderRegel`), zodat
-     elke regel na herimport "overig" is. De staart stond al in de bevestigde melding; het soort middel heb ik
-     alleen in de code gezien.
-     Voorstel: de exporter `<Middel type=…>` laten schrijven (prijs per eenheid) en de staart als
-     schema-percentages teruglezen. — B (staart), S (soort middel)
+103. **CUF: de staart komt terug met alleen soort, omschrijving en percentage.** `<Staart>` wordt sinds de fix
+     weer ingelezen en `<Regel>` draagt het soort middel (`knownbugsCufStaart103.test.ts`), maar de export
+     (`cufExporter.ts`) schrijft per opslag alleen het percentage. De grondslag (`staartBasis`), de btw-laag-
+     grondslag en een vast bedrag of doelbedrag van de afronding gaan dus verloren bij opnieuw importeren.
+     Gezien in de code. — S
 
 269. **Oude CUF: Middel-regels per eenheid geven na herberekenen een te laag posttotaal.**
     `src/services/importers/cufImporter.ts`, `addRegel`. Sinds de fix voor #96 worden Middel-regels vaste bedragen
@@ -71,25 +65,23 @@ stand van `main` op die datum.
     € 22,50. Niet te controleren zonder echt bestand. (#97 is opgelost: een oude CUF-post neemt de hoeveelheid,
     eenheid en prijs van zijn Middel niet meer over.) Gevonden in de review van PR #70. — S
 
-271. **WpCalc-export meldt "OK" ook als losse INSERTs mislukken.** Het PowerShell-script in
-    `src-tauri/src/wpcalc_export.rs` stopt niet bij fouten, dus regels kunnen ontbreken zonder melding.
-    (Gaat de database helemaal niet open, dan stopt het script nu wel met een fout.)
-    Gevonden bij de fix van knownbug 64. Voorstel: fouten tellen en melden; `$ErrorActionPreference='Stop'`
-    pas na een test met echte bestanden. — B
+273. **De .calc-export schrijft alleen euro en gulden in `calculaties.valuta`.** Het veld is in het sjabloon
+    twee tekens breed, dus een ISO-code past er niet in. De export schrijft `€` of `fl` (wat de import
+    terugleest); bij elke andere valuta blijft het veld leeg en leest de import het bestand als euro, zonder
+    melding. Nagespeeld met het sjabloon. Open: een melding bij het exporteren van een andere valuta. — B
 
-273. **WpCalc-export vult het veld `calculaties.valuta` niet.** De import leest het sinds de valutafix wel;
-    de export schrijft geen valuta (Rust-kant). Gevonden bij de valutafix. — B
+278. **Een deel van de importers leest onleesbare bedragen nog stil als 0.** BC3 (prijs, factor, rendement,
+    meettotaal), DNC (KK/KU), inschrijfstaat en de XML-hulpfunctie `getNumber` (TradXML, RSX, het eigen
+    CUF-schema) melden het nu (`readNumber`/`withUnreadableNumbers` in `core.ts`). Nog stil: het standaard
+    CUF-schema (`attrNum` in `cufImporter.ts`), BMEcat (`parseFloat`), XTB (`Number(...)`), de BC3-meetregels en
+    `~K`, en de DNC-tabellen VT/VD/VU. Gezien in de code. — S
 
-278. **Andere importers lezen onleesbare bedragen nog stil als 0.** Alleen de generieke import
-    (`genericTabularImporter.ts`) waarschuwt; BC3, DNC, inschrijfstaat en de XML-hulpfuncties gebruiken
-    `parseNumber` (`core.ts`) zonder melding. Rest van knownbug 82. Gevonden in de review van de valutafix. — B
-
-280. **WpCalc-import zonder herkende staartlabels geeft geen btw-regel en geen melding.** Een label dat
-    `classifyWpCalcStaartLabel` (`wpcalcImporter.ts`) niet kent, valt stil weg; zonder btw-regel is incl.
-    btw gelijk aan excl. btw. "B.T.W.", "Omzetbelasting", "VAT" en "Risicoverzekering" worden inmiddels
-    herkend; andere Engelse teksten niet. Ook: een label met "totaal" valt weg, en een tweede regel van
-    dezelfde soort telt niet mee. Open: een melding bij onbekende labels (de import heeft nog geen
-    meldingenkanaal) en wat er met dubbele soorten moet. Gevonden in de review van knownbug 88. — B
+280. **.calc-import: een staartregel met "totaal" in het label of een tweede regel van dezelfde soort valt
+    stil weg.** Een onbekend label geeft nu een melding (`staartLabelWarnings` in `wpcalcImporter.ts`), en
+    "B.T.W.", "Omzetbelasting", "VAT" en "Risicoverzekering" worden herkend. Nog open: een opslag met "totaal"
+    of "total" in het label, of met itemtype 4 of 32, wordt als totaalregel gezien en zonder melding
+    overgeslagen; van twee regels van dezelfde soort telt alleen de eerste, ook zonder melding. Wat er met
+    dubbele soorten moet, is een productvraag. — B
 
 ## Documenten, tabbladen, versies en herstel
 
@@ -175,11 +167,6 @@ stand van `main` op die datum.
      `PdfViewer.tsx`. (Het terugspringen naar pagina 1 of naar een oud doel is opgelost.) Productvraag: moeten
      halve metingen een tabwissel overleven? Zo ja, de punten in de store bewaren. — S
 
-296. **IFC-export schrijft heel kleine of heel grote getallen als ongeldige STEP-REAL.**
-     `formatStepFloat` (`src/services/ifc/ifcHelpers.ts`) gebruikt `toString()`: 1e-7 wordt `1e-7.`, 2.5e-7
-     blijft `2.5e-7` en 1e21 wordt `1e+21.`; STEP verwacht iets als `1.E-07`. Nagespeeld in Node. Komt alleen
-     voor bij extreme waarden. Voorstel: exponent omzetten naar de STEP-vorm (`1.E-07`). — B
-
 297. **IFC-export hangt de posten met `IfcRelNests` aan de `IfcCostSchedule`.** `ifcCostGenerator.ts`
      (onderaan, "Top-level items nested under schedule"). Voor zover bekend verwacht IFC4/IFC4X3 dat posten via
      `IfcRelAssignsToControl` aan een kostenschema hangen en alleen onderling met `IfcRelNests` genest zijn.
@@ -196,17 +183,12 @@ stand van `main` op die datum.
      Voorstel: `RunEvent::Opened` afhandelen; de frontend het wachtende pad laten ophalen zodra zijn listener
      klaar is; een single-instance-plugin gebruiken. — S
 
-301. **Een extensie-ZIP met een data descriptor (bit 3) wordt niet gelezen.** `parseZipEntries` in
-     `src/extensions/extensionService.ts` leest de gecomprimeerde grootte uit de local file header. Tools die
-     streamend inpakken (bit 3 gezet) zetten daar 0 en schrijven de grootte pas na de data, dus de parser leest
-     een leeg bestand en stopt bij de volgende "header". Gezien in de code, niet nagespeeld met zo'n ZIP.
-     Voorstel: de groottes uit de central directory lezen, of de bestaande xlsx/JSZip-bibliotheek gebruiken. — S
-303. **De losse MCP-server houdt eigen celwaarden bij die afwijken van de app.** `set_cell` en `set_cells_batch` in
-     `mcp-server/src/index.ts:2092-2142` zetten `computed` met `parseFloat` (`6,66` wordt 6, `1.234,56` wordt
-     1.234), rekenen formules niet uit en vervangen de hele cel (opmaak weg). `get_cell` (`:2110`) leest die kopie,
-     dus de assistent ziet andere waarden dan de app toont. De app zelf rekent sinds de fix van punt 52 en 276 wel
-     goed. Gezien in de code, niet nagespeeld. Voorstel: dezelfde getalnotatie en formule-evaluatie gebruiken als
-     `subSheetSlice.ts`, of de waarden uit de app opvragen. — S
+303. **De losse MCP-server kent de getalnotatie van de app niet.** `set_cell` en `set_cells_batch`
+     (`mcp-server/src/index.ts`) lezen getallen nu zoals de app, rekenen formules door en houden de opmaak
+     (`applyTypedCellValues` in `subSheetSlice.ts`), maar altijd in de notatie 1.234,56. Staat de app op
+     1,234.56, dan leest de app `1,250` als 1250 en de eigen kopie van de server als 1,25, en ziet `get_cell`
+     een andere waarde dan de app toont. Gezien in de code, niet nagespeeld. Voorstel: de notatie of de
+     berekende waarden bij de app opvragen. — S
 
 ## Wizard, bibliotheek en prijzen
 
