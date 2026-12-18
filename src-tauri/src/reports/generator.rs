@@ -185,6 +185,29 @@ fn fmt_bedrag(nf: &NumberFormat, value: f64) -> String {
     nf.opt_number(Some(value))
 }
 
+fn chapter_totals_only(request: &ReportRequest) -> bool {
+    request.schedule.report_chapter_totals_only.unwrap_or(false)
+}
+
+/// Bedragcel ("total" of "unitPrice") op een hoofdstukregel in de
+/// besteksopmaak. Hoofdaanneming toont bedragen in de subtotalen per
+/// paragraaf en laat de hoofdstukregel leeg; met "alleen hoofdstuktotalen"
+/// zijn er geen posten en dus geen subtotalen, dan staat het bedrag op de
+/// hoofdstukregel zelf.
+fn chapter_amount_cell(request: &ReportRequest, item: &CostItem, key: &str) -> String {
+    let subtotals_below = request.report_view == "hoofdaanneming" && !chapter_totals_only(request);
+    match key {
+        "total" if !subtotals_below => fmt_bedrag(&request.number_format, item.total),
+        _ => String::new(),
+    }
+}
+
+/// Totaal van de getoonde tabel: de regels op het hoogste niveau, dus ook
+/// losse regels zonder hoofdstuk.
+fn shown_total(rows: &[&CostItem]) -> f64 {
+    rows.iter().filter(|i| i.parent_id.is_none()).map(|i| i.total).sum()
+}
+
 /// Inspring in de omschrijving-kolom per hiërarchie-diepte.
 fn indent_for(depth: u32) -> String {
     "  ".repeat(depth as usize)
@@ -676,7 +699,9 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
         || request.report_view == "inschrijfstaat";
     let use_chapter_subtotals = request.report_view == "hoofdaanneming";
     // Rapportoptie: alleen subtotaal-bedragen tonen (hoeveelheden blijven)
+    // (niet bij alleen hoofdstuktotalen: dan zijn er geen subtotaalregels)
     let hide_line_amounts = use_chapter_subtotals
+        && !chapter_totals_only(request)
         && request.schedule.report_amounts_subtotals_only.unwrap_or(false);
     let has_total_col = columns.iter().any(|c| c.key == "total");
 
@@ -775,10 +800,7 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
                         "description" => {
                             format!("{}{}", indent_for(item.depth), item.description)
                         }
-                        // Hoofdaanneming: geen bedragen naast hoofdstukregels —
-                        // die staan in de subtotalen per paragraaf.
-                        "total" | "unitPrice" if use_chapter_subtotals => String::new(),
-                        "total" => fmt_bedrag(nf, item.total),
+                        "total" | "unitPrice" => chapter_amount_cell(request, item, col.key),
                         // S-kolom (V/N) alleen op posten, niet op hoofdstukken
                         "verrekenbaar" => String::new(),
                         key => get_cell_value(request, item, key),
@@ -852,11 +874,9 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
     if show_staart {
         flowables.push(Box::new(Spacer::from_mm(4.0)));
 
-        // Kostprijs subtotal
-        let kostprijs: f64 = filtered.iter()
-            .filter(|i| i.row_type == "chapter" && i.depth == 0)
-            .map(|i| i.total)
-            .sum();
+        // Kostprijs subtotal: alle directe kosten, ook losse regels zonder
+        // hoofdstuk (zoals het totaal in de app).
+        let kostprijs: f64 = super::direct_totaal(&request.items);
 
         flowables.push(Box::new(Paragraph::new(
             &format!("{}: {}", request.lbl("totals.directCosts", "Subtotaal directe kosten (Kostprijs)"), nf.currency(kostprijs)),
@@ -963,10 +983,7 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
         }
     } else if has_total_col {
         // Simple total row for views without staart
-        let grand_total: f64 = filtered.iter()
-            .filter(|i| i.row_type == "chapter" && i.depth == 0)
-            .map(|i| i.total)
-            .sum();
+        let grand_total: f64 = shown_total(&filtered);
 
         if grand_total != 0.0 {
             flowables.push(Box::new(Spacer::from_mm(4.0)));
@@ -1045,6 +1062,39 @@ mod tests {
         // Niet-vertaalde keys vallen terug op Nederlands
         assert!(heads.contains(&"Hoeveelheid"));
         assert_eq!(get_cell_value(&en, &en.items[1], "unit"), "h");
+    }
+
+    #[test]
+    fn alleen_hoofdstuktotalen_toont_bedrag_op_hoofdstukregel() {
+        // Hoofdaanneming: het bedrag staat in het subtotaal onder de posten.
+        let mut req = request("hoofdaanneming", serde_json::json!({}));
+        assert_eq!(chapter_amount_cell(&req, &req.items[0], "total"), "");
+        // Zonder posten is er geen subtotaal: bedrag op de hoofdstukregel.
+        req.schedule.report_chapter_totals_only = Some(true);
+        assert_eq!(chapter_amount_cell(&req, &req.items[0], "total"), "800,00");
+        assert_eq!(chapter_amount_cell(&req, &req.items[0], "unitPrice"), "");
+        // Andere besteksrapporten tonen het hoofdstukbedrag altijd.
+        let ins = request("inschrijfstaat", serde_json::json!({}));
+        assert_eq!(chapter_amount_cell(&ins, &ins.items[0], "total"), "800,00");
+        assert_eq!(&generate_bytes(&req).expect("PDF")[0..4], b"%PDF");
+    }
+
+    #[test]
+    fn losse_regel_zonder_hoofdstuk_telt_mee_in_tabeltotaal() {
+        let mut req = request("onderaanneming", serde_json::json!({}));
+        req.items.push(serde_json::from_value(serde_json::json!({
+            "id": "los", "description": "losse post", "rowType": "begrotingspost",
+            "depth": 0, "parentId": null, "total": 500.0
+        })).unwrap());
+        req.schedule.report_chapter_totals_only = Some(true);
+        let filtered: Vec<&CostItem> = filter_items(&req.items, &req.report_view)
+            .into_iter()
+            .filter(|i| req.shows_row(i))
+            .collect();
+        // Hoofdstuk 800 + losse post 500: beide in de tabel, totaal 1300.
+        assert_eq!(filtered.iter().map(|i| i.id.as_str()).collect::<Vec<_>>(), ["ch1", "los"]);
+        assert_eq!(shown_total(&filtered), 1300.0);
+        assert_eq!(crate::reports::direct_totaal(&req.items), 1300.0);
     }
 
     #[test]

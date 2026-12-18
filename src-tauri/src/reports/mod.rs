@@ -61,10 +61,14 @@ impl ReportRequest {
     }
 
     /// Of `item` als rij in de rapporttabel komt. Met "alleen
-    /// hoofdstuktotalen" alleen hoofdstukken; de staartberekening gebruikt
-    /// altijd alle regels (kostprijskolommen, btw-markering).
+    /// hoofdstuktotalen" alleen hoofdstukken, plus losse regels zonder
+    /// hoofdstuk (die tellen in het totaal en horen dus zichtbaar te zijn);
+    /// de staartberekening gebruikt altijd alle regels (kostprijskolommen,
+    /// btw-markering).
     pub fn shows_row(&self, item: &CostItem) -> bool {
-        !self.schedule.report_chapter_totals_only.unwrap_or(false) || item.row_type == "chapter"
+        !self.schedule.report_chapter_totals_only.unwrap_or(false)
+            || item.row_type == "chapter"
+            || item.parent_id.is_none()
     }
 }
 
@@ -265,6 +269,10 @@ pub struct CostItem {
     /// Alleen op staart_afronding: aanneemsom-doelbedrag (vaste sluitpost).
     #[serde(default)]
     pub staart_doelbedrag: Option<f64>,
+    /// Alleen op staart_afronding: handmatig vast afrondingsbedrag; gaat
+    /// vóór het doelbedrag (zoals in de app).
+    #[serde(default)]
+    pub staart_vast_bedrag: Option<f64>,
     /// Alleen op staart_btw_laag: grondslag (excl. btw) voor het lage tarief.
     #[serde(default)]
     pub staart_btw_basis: Option<f64>,
@@ -585,6 +593,22 @@ mod label_tests {
         en.insert("totals.empty".to_string(), String::new());
         assert_eq!(label(&en, "totals.totalExclVat", "Totaal excl. BTW"), "Total excl. VAT");
         assert_eq!(label(&en, "totals.empty", "Leeg"), "Leeg");
+    }
+
+    #[test]
+    fn losse_regel_zonder_hoofdstuk_blijft_bij_alleen_hoofdstuktotalen() {
+        let req: ReportRequest = serde_json::from_value(serde_json::json!({
+            "schedule": { "name": "Test", "reportChapterTotalsOnly": true },
+            "items": [
+                { "id": "h", "rowType": "chapter", "parentId": null, "total": 1000.0 },
+                { "id": "p", "rowType": "begrotingspost", "parentId": "h", "total": 1000.0 },
+                { "id": "los", "rowType": "begrotingspost", "parentId": null, "total": 500.0 }
+            ],
+            "reportView": "hoofdaanneming"
+        }))
+        .unwrap();
+        let shown: Vec<&str> = req.items.iter().filter(|i| req.shows_row(i)).map(|i| i.id.as_str()).collect();
+        assert_eq!(shown, ["h", "los"]);
     }
 
     #[test]
