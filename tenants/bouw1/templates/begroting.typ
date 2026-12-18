@@ -13,6 +13,11 @@
   if v == none or v == "" { nl } else { v }
 }
 
+// Rapporttaal. Typst leidt de leesrichting af uit de taal: Arabisch,
+// Perzisch, Urdu en Hebreeuws lopen van rechts naar links. Uitlijning in dit
+// sjabloon is daarom `start`/`end` in plaats van links/rechts.
+#set text(lang: data.at("lang", default: "nl"))
+
 // Page setup: dynamic size and orientation from data
 // Papier: a4, a3, letter of tabloid (de app stuurt de naam in kleine letters).
 #let page-size = (a3: "a3", letter: "us-letter", tabloid: "us-tabloid").at(data.at("page_size", default: "a4"), default: "a4")
@@ -28,7 +33,7 @@
     block(width: 100%, {
       grid(
         columns: (60pt, 1fr, 60pt),
-        align: (left, center, right),
+        align: (start, center, end),
         image("logo-left.png", width: 60pt),
         {
           set text(size: 6.5pt)
@@ -36,7 +41,7 @@
             columns: (auto, auto),
             column-gutter: 3pt,
             row-gutter: 1.5pt,
-            align: (right, left),
+            align: (end, start),
             text(L("meta.sequenceNo", "Volgnr.") + ":"), text(data.project_number),
             text(L("meta.forAttentionOf", "T.b.v.") + ":"), text(data.client),
             text(L("meta.project", "Project") + ":"), text(data.project_name),
@@ -67,7 +72,7 @@
 #set text(font: "Liberation Sans", size: 6pt, fill: rgb("#000"))
 
 // Right-align helper
-#let rcell(content) = align(right, content)
+#let rcell(content) = align(end, content)
 
 // Column widths: use fractional units matching reference proportions.
 // De Memo-kolom is verwijderd (was altijd leeg) en het Nr-veld is verbreed,
@@ -102,15 +107,16 @@
 // Format a cell value, right-aligning numeric columns
 #let fmt-cell(idx, val, bold: false) = {
   let content = if bold { text(weight: "bold", val) } else { val }
-  if idx in right-cols { align(right, content) } else { content }
+  if idx in right-cols { align(end, content) } else { content }
 }
 
 // === Header is now rendered via page header (repeats on every page) ===
 
 // Render a chapter section
 #let render-chapter(chapter) = {
-  // Chapter title
-  text(size: 10pt, chapter.title)
+  // Chapter title; sticky houdt de kop bij de tabel eronder, zodat hij niet
+  // los onderaan een pagina blijft staan.
+  block(sticky: true, text(size: 10pt, chapter.title))
   v(2pt)
 
   // Chapter table
@@ -118,14 +124,14 @@
     columns: col-widths,
     stroke: none,
     inset: (x: 1pt, y: 1.5pt),
-    align: left,
+    align: start,
 
     // Header row (repeats on page breaks)
     table.header(
       table.hline(stroke: 0.5pt + rgb("#000")),
       ..headers.enumerate().map(((idx, h)) => table.cell({
           set text(size: 5pt)
-          if idx in right-cols { align(right, h) } else { h }
+          if idx in right-cols { align(end, h) } else { h }
         },
       )),
       table.hline(stroke: 0.5pt + rgb("#000")),
@@ -186,7 +192,7 @@
       table.hline(stroke: 0.5pt + rgb("#000")),
       ..tot-headers.enumerate().map(((idx, h)) => table.cell({
           set text(size: 5pt)
-          if idx >= 2 { align(right, h) } else { h }
+          if idx >= 2 { align(end, h) } else { h }
         },
       )),
       table.hline(stroke: 0.5pt + rgb("#000")),
@@ -197,7 +203,7 @@
       (
         ..vals.enumerate().map(((idx, v)) => table.cell({
             let content = if row.is_bold { text(weight: "bold", v) } else { v }
-            if idx >= 2 { align(right, content) } else { content }
+            if idx >= 2 { align(end, content) } else { content }
           },
         )),
         table.hline(stroke: 0.5pt + rgb("#b0b0b0")),
@@ -209,7 +215,7 @@
 // === Main document ===
 
 // Rapportdatum (alleen op eerste pagina, rechtsboven in body)
-#align(right)[#text(size: 7pt, weight: "bold")[#(L("meta.date", "Datum") + ":") #data.at("report_date", default: "")]]
+#align(end)[#text(size: 7pt, weight: "bold")[#(L("meta.date", "Datum") + ":") #data.at("report_date", default: "")]]
 #v(2pt)
 
 // Chapters

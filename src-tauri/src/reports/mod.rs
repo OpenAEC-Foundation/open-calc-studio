@@ -38,6 +38,11 @@ pub struct ReportRequest {
     /// (€ 1.234,56 en DD-MM-JJJJ).
     #[serde(default)]
     pub number_format: NumberFormat,
+    /// Rapporttaal als taalcode ("nl", "ar", "pt-BR"). De Typst-sjablonen
+    /// zetten er de taal en daarmee de leesrichting mee (rechts-naar-links
+    /// voor ar, fa, ur en he). Afwezig = Nederlands.
+    #[serde(default)]
+    pub language: Option<String>,
     /// Afmetingenstaat (#45), door de app uitgerekend; alleen bij
     /// `report_view == "afmetingenstaat"`. Zie measurements.rs.
     #[serde(default)]
@@ -58,6 +63,18 @@ impl ReportRequest {
     /// Eenheidscode (st, uur, m², …) in de rapporttaal; onbekend = ongewijzigd.
     pub fn unit(&self, code: &str) -> String {
         unit_label(&self.labels, code)
+    }
+
+    /// Taalcode voor Typst (`text(lang: …)`): het eerste deel van de
+    /// rapporttaal, in kleine letters. Typst leidt de leesrichting af uit de
+    /// taal. Geen (geldige) taal = "nl", zoals de standaardteksten.
+    pub fn typst_lang(&self) -> String {
+        let base = self.language.as_deref().unwrap_or("").split(['-', '_']).next().unwrap_or("").to_ascii_lowercase();
+        if (2..=3).contains(&base.len()) && base.chars().all(|c| c.is_ascii_lowercase()) {
+            base
+        } else {
+            "nl".to_string()
+        }
     }
 
     /// Of `item` als rij in de rapporttabel komt. Met "alleen
@@ -593,6 +610,19 @@ mod label_tests {
         en.insert("totals.empty".to_string(), String::new());
         assert_eq!(label(&en, "totals.totalExclVat", "Totaal excl. BTW"), "Total excl. VAT");
         assert_eq!(label(&en, "totals.empty", "Leeg"), "Leeg");
+    }
+
+    #[test]
+    fn typst_lang_is_het_eerste_deel_van_de_rapporttaal() {
+        let mut req: ReportRequest = serde_json::from_value(serde_json::json!({
+            "schedule": { "name": "Test" }, "items": [], "reportView": "bouw1"
+        }))
+        .unwrap();
+        assert_eq!(req.typst_lang(), "nl");
+        for (language, expected) in [("ar", "ar"), ("pt-BR", "pt"), ("zh-TW", "zh"), ("HE", "he"), ("", "nl"), ("x", "nl"), ("e1", "nl")] {
+            req.language = Some(language.to_string());
+            assert_eq!(req.typst_lang(), expected, "{language}");
+        }
     }
 
     #[test]

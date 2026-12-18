@@ -14,6 +14,11 @@
   if v == none or v == "" { nl } else { v }
 }
 
+// Rapporttaal. Typst leidt de leesrichting af uit de taal: Arabisch,
+// Perzisch, Urdu en Hebreeuws lopen van rechts naar links. Uitlijning in dit
+// sjabloon is daarom `start`/`end` in plaats van links/rechts.
+#set text(lang: data.at("lang", default: "nl"))
+
 // Page setup: dynamic size and orientation from data
 // Papier: a4, a3, letter of tabloid (de app stuurt de naam in kleine letters).
 #let page-size = (a3: "a3", letter: "us-letter", tabloid: "us-tabloid").at(data.at("page_size", default: "a4"), default: "a4")
@@ -38,14 +43,14 @@
     block(width: 100%, {
       grid(
         columns: (1fr, 70pt),
-        align: (left, right),
+        align: (start, end),
         // Left: project header block
         {
           grid(
             columns: (auto, auto),
             column-gutter: 4pt,
             row-gutter: 1.2pt,
-            align: (left, left),
+            align: (start, start),
             text(weight: "bold", L("meta.documentName", "Documentnaam")), text(data.at("document_name", default: "")),
             text(weight: "bold", L("meta.project", "Project")), text(data.project_name),
             text(weight: "bold", L("meta.projectNumber", "Projectnummer")), text(data.project_number),
@@ -55,7 +60,7 @@
             columns: (auto, auto, 14pt, auto, auto),
             column-gutter: 4pt,
             row-gutter: 1.2pt,
-            align: (left, left, left, left, left),
+            align: (start, start, start, start, start),
             text(weight: "bold", L("meta.referenceDate", "Peildatum") + ":"), text(data.at("report_date", default: "")), [],
               text(weight: "bold", L("meta.client", "Opdrachtgever") + ":"), text(data.client),
             text(weight: "bold", L("meta.estimator", "Calculator")), text(data.author), [],
@@ -75,7 +80,7 @@
     v(2pt)
     grid(
       columns: (1fr, auto),
-      align: (left, right),
+      align: (start, end),
       text(size: 6pt, data.at("document_name", default: "")),
       text(size: 7pt, L("footer.pageOf", "Pagina: {{page}} van {{total}}")
         .replace("{{page}}", str(counter(page).get().first()))
@@ -131,7 +136,7 @@
 
 #let fmt-cell(idx, val, bold: false) = {
   let content = if bold { text(weight: "bold", val) } else { val }
-  if idx in right-cols { align(right, content) }
+  if idx in right-cols { align(end, content) }
   else if idx in center-cols { align(center, content) }
   else { content }
 }
@@ -142,7 +147,7 @@
     columns: col-widths,
     stroke: none,
     inset: (x: 1.5pt, y: 1.4pt),
-    align: left,
+    align: start,
 
     // Header row (repeats on page breaks)
     table.header(
@@ -151,7 +156,7 @@
         fill: rgb("#e8eef0"),
         {
           set text(size: 5pt, weight: "bold")
-          if idx in right-cols { align(right, h) }
+          if idx in right-cols { align(end, h) }
           else if idx in center-cols { align(center, h) }
           else { h }
         },
@@ -231,7 +236,7 @@
       table.hline(stroke: 0.5pt + rgb("#000")),
       ..tot-headers.enumerate().map(((idx, h)) => table.cell({
           set text(size: 5pt, weight: "bold")
-          if idx >= 2 { align(right, h) } else { h }
+          if idx >= 2 { align(end, h) } else { h }
         },
       )),
       table.hline(stroke: 0.5pt + rgb("#000")),
@@ -246,7 +251,7 @@
           fill: if row.is_bold { col-subtotal } else { none },
           {
             let content = if row.is_bold { text(weight: "bold", v) } else { v }
-            if idx >= 2 { align(right, content) }
+            if idx >= 2 { align(end, content) }
             else if idx == 0 { align(center, content) }
             else { content }
           },
