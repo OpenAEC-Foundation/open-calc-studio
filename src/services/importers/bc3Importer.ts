@@ -72,6 +72,7 @@ interface Bc3Data {
   currency?: string;                   // DIVISA uit ~K (ISO 4217), als aanwezig
   rounding: PriceRounding;             // decimalen uit ~K, anders de FIEBDC-standaard (#83)
   indirectCosts: number;               // CI uit ~K veld 2, in procenten (0 = geen)
+  markups: Bc3Markups;                 // GG, BI en IVA uit ~K veld 2
   measurementDecimals?: number;        // DS uit ~K (#139), alleen als die afwijkt van de standaard 3
 }
 
@@ -84,6 +85,31 @@ function parseKIndirectCosts(fields: string[]): number {
   if (!raw) return 0;
   const ci = parseNumber(raw);
   return Number.isFinite(ci) && ci > 0 && ci < 100 ? ci : 0;
+}
+
+/** Opslagen van een Spaanse begroting uit ~K veld 2, in procenten. */
+interface Bc3Markups {
+  /** GG, gastos generales: over de uitvoeringskosten (PEM). 0 = geen. */
+  generalExpenses: number;
+  /** BI, beneficio industrial: winst. 0 = geen. */
+  profit: number;
+  /** IVA; null als het bestand er geen noemt. */
+  vat: number | null;
+}
+
+/**
+ * GG, BI en IVA uit ~K veld 2 (`CI\GG\BI\BAJA\IVA`). Leeg, onleesbaar,
+ * negatief of 100 en meer telt als niet genoemd: GG en BI worden 0, IVA null.
+ */
+function parseKMarkups(fields: string[]): Bc3Markups {
+  const parts = (fields[1] ?? '').split('\\');
+  const pct = (raw: string | undefined): number | null => {
+    const s = (raw ?? '').trim();
+    if (!s) return null;
+    const n = parseNumber(s);
+    return Number.isFinite(n) && n >= 0 && n < 100 ? n : null;
+  };
+  return { generalExpenses: pct(parts[1]) ?? 0, profit: pct(parts[2]) ?? 0, vat: pct(parts[4]) };
 }
 
 /** Code van de regel die de indirecte kosten in een post draagt. */
@@ -328,6 +354,7 @@ function parseBc3(text: string): Bc3Data {
     // Zonder ~K gelden de standaarddecimalen van FIEBDC-3: alles op centen.
     rounding: { ...FIEBDC_DEFAULT_ROUNDING },
     indirectCosts: 0,
+    markups: { generalExpenses: 0, profit: 0, vat: null },
   };
 
   const variantsOf = (key: string): Bc3Concept[] => {
@@ -500,6 +527,7 @@ function parseBc3(text: string): Bc3Data {
         // is de valuta.
         data.rounding = parseKRounding(fields);
         data.indirectCosts = parseKIndirectCosts(fields);
+        data.markups = parseKMarkups(fields);
         data.measurementDecimals = parseKMeasurementDecimals(fields);
         for (const f of [fields[0], fields[2]]) {
           const code = (f ?? '').split('\\').map((v) => normalizeCurrencyCode(v)).find(Boolean);
@@ -544,7 +572,7 @@ export function importBc3(text: string): ImportResult {
 
 function buildBc3Import(text: string): ImportResult {
   const data = parseBc3(text);
-  const { variants, order, measurements, measured, rounding, indirectCosts, measurementLines, measurementDecimals } = data;
+  const { variants, order, measurements, measured, rounding, indirectCosts, markups, measurementLines, measurementDecimals } = data;
   const items: CostItem[] = [];
 
   /**
@@ -1085,6 +1113,24 @@ function buildBc3Import(text: string): ImportResult {
     warn('unknownUnits', unitWarning, { count: unknownUnits.size, examples: Array.from(unknownUnits).slice(0, 8).join(', ') });
   }
 
+  // Opslagen onder de begroting. Zonder deze regels is het opslagenblok leeg
+  // en valt er niets aan te passen. GG en BI komen uit ~K, net als de IVA;
+  // wat het bestand niet noemt komt op 0 % (ook de IVA: Spanje en Mexico
+  // verschillen), zodat het totaal gelijk blijft aan het bestand en de
+  // gebruiker ze zelf kan invullen.
+  // GG en BI gaan in Spanje allebei over de PEM, niet over elkaar: daarom
+  // staartBasis 'kostprijs' (vlak), zoals bij BasCalc.
+  const markup = (rowType: CostItem['rowType'], description: string, pct: number | null, flat = false): void => {
+    add({
+      rowType, description, unit: pct === null ? 'st' : '%', quantity: pct, staartPercentage: pct, depth: 0, parentId: null,
+      ...(flat ? { staartBasis: 'kostprijs' as const } : {}),
+    });
+  };
+  markup('staart_abk', 'Gastos generales:', markups.generalExpenses, true);
+  markup('staart_winst', 'Beneficio industrial:', markups.profit, true);
+  markup('staart_btw', 'IVA:', markups.vat ?? 0);
+  markup('staart_afronding', 'Redondeo', null);
+
   // Waarschuwingen ontdubbelen: één regel per soort probleem is genoeg. De
   // codes gaan index-voor-index mee, zodat beide lijsten gelijk blijven lopen.
   const seen = new Set<string>();
@@ -1112,6 +1158,10 @@ function buildBc3Import(text: string): ImportResult {
       description: titleConcept?.text ?? '',
       // Valuta alleen als het bestand hem noemt; anders geldt de standaard (EUR).
       ...(data.currency ? { currency: data.currency } : {}),
+      // Het oude 3-opslagmodel (rapporten, export) volgt de staartregels.
+      uitvoeringskosten: markups.generalExpenses,
+      algemeneKosten: 0,
+      winstRisico: markups.profit,
       // Een BC3-bestand rekent volgens FIEBDC-3: altijd een afrondingsregel,
       // uit ~K of de standaard (#83).
       priceRounding: { ...rounding },

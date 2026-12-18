@@ -150,6 +150,25 @@ export type Bc3Charset = 'ANSI' | 'UTF-8';
 const kRecordFor = (r: PriceRounding, currency: string, ds: number | undefined): string =>
   `~K|-9\\-9\\${ds ?? -9}\\-9\\${r.line}\\${r.unitPrice}\\${r.unitPrice}\\${r.total}\\${currency}\\|`;
 
+/**
+ * ~K veld 2 (`CI\GG\BI\BAJA\IVA`) uit de opslagregels: GG = algemene
+ * bedrijfskosten, BI = winst, IVA = btw. Alleen als elke opslag met een
+ * percentage daarin past; een Nederlandse staart (AK over onderaanneming,
+ * risico, garanties, …) laat zich zo niet schrijven en krijgt geen veld 2.
+ * CI blijft 0: die staat als %-regel in de posten.
+ */
+function kCoefficientsOf(items: CostItem[]): string | null {
+  const pct = new Map<string, number>();
+  for (const it of items) {
+    if (!it.rowType.startsWith('staart_') || it.rowType === 'staart_afronding') continue;
+    const p = it.staartPercentage ?? 0;
+    if (it.rowType === 'staart_abk' || it.rowType === 'staart_winst' || it.rowType === 'staart_btw') pct.set(it.rowType, p);
+    else if (p !== 0) return null;
+  }
+  if (pct.size === 0) return null;
+  return ['0', num(pct.get('staart_abk')), num(pct.get('staart_winst')), '', num(pct.get('staart_btw'))].join('\\');
+}
+
 export function buildBc3(schedule: CostSchedule, items: CostItem[], charset: Bc3Charset = 'ANSI'): string {
   /**
    * Afrondingsregel van de begroting (#83). Is hij er, dan rekent de
@@ -484,9 +503,13 @@ export function buildBc3(schedule: CostSchedule, items: CostItem[], charset: Bc3
   // krijgen -9: die ronden wij niet af, dus een lezer ook niet.
   const currency = /^[A-Z]{3}$/.test(schedule.currency ?? '') ? schedule.currency! : 'EUR';
   const ds = schedule.measurementDecimals === undefined ? undefined : measurementDecimalsOf(schedule);
+  // Opslagen die in ~K passen (GG, BI, IVA) gaan in veld 2, zodat ze een
+  // BC3-rondreis overleven; dan is er altijd een ~K.
+  const coefficients = kCoefficientsOf(items);
   const kRecord = rounding ? [kRecordFor(rounding, currency, ds)]
     : ds !== undefined ? [`~K|-9\\-9\\${ds}\\-9\\2\\2\\2\\2\\${currency}\\|`]
-    : currency === 'EUR' ? [] : [`~K|2\\2\\2\\3\\2\\2\\2\\2\\${currency}\\|`];
+    : currency !== 'EUR' || coefficients ? [`~K|2\\2\\2\\3\\2\\2\\2\\2\\${currency}\\|`] : [];
+  if (coefficients) kRecord[0] += `${coefficients}|`;
   return [header, ...kRecord, ...cLines, ...dRecords, ...mRecords, ...tRecords].join('\r\n') + '\r\n';
 }
 
