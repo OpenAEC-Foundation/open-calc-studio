@@ -2,6 +2,26 @@
 
 Volledige release-informatie: [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46.1.md) · [2026.46.0](v2026.46.0.md).
 
+## Nog niet uitgebracht
+
+- **Export naar het externe databaseformaat (.calc):** de calculatiedatum is de
+  datum van vandaag (was soms weken verschoven). Mislukt het schrijven van een
+  regel, dan stopt de export met een melding en blijft een bestaand bestand
+  ongemoeid, in plaats van een onvolledig bestand als gelukt te melden. Het
+  valutaveld wordt gevuld voor euro en gulden.
+- **CUF-XML:** de staart (soort, omschrijving, percentage) en het soort middel
+  van een regel komen terug als je een eigen export opnieuw importeert.
+- **Import:** tekst op de plek van een getal (bijvoorbeeld "n.v.t." als prijs)
+  geeft nu ook bij BC3, DNC, inschrijfstaat, TradXML, RSX en het eigen
+  CUF-schema een melding in plaats van stil 0 te worden.
+- **Import uit het externe databaseformaat (.calc):** een staartregel met een
+  onbekend label geeft een melding in plaats van stil weg te vallen.
+- **Extensies:** een extensie-ZIP die streamend is ingepakt (met een data
+  descriptor) wordt nu gelezen.
+- **MCP-server (los):** `set_cell` en `set_cells_batch` lezen `6,66` en
+  `1.234,56` als getal, rekenen formules door en laten de opmaak van de cel
+  staan, zoals de app.
+
 ## 2026.51.0: hulp, varianten en totaalopbouw
 
 - **Varianten (#150):** selecteer een of meer rijen en kies via de
