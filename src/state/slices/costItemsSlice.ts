@@ -545,6 +545,17 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
               updated.normQuantity = 1;
             }
           }
+          // Andersom (knownbug 266): de eenheid gaat van uur af terwijl groep A en
+          // norm 1 er nog precies zo staan als hierboven ingevuld. Dan vervallen
+          // ze weer, met het loon dat eruit kwam. Een zelf gekozen groep, norm,
+          // uurloon of prijs blijft staan.
+          if (field === 'unit' && item.rowType === 'regel' && item.unit === 'uur' && updated.unit !== 'uur'
+            && item.resourceType === 'arbeid' && item.tariefGroep === 'A' && item.normQuantity === 1
+            && item.labourRate == null && !item.normFactor && !item.normUnitPrice && !item.materialPrice) {
+            updated.tariefGroep = null;
+            updated.normQuantity = null;
+            updated.laborPrice = null;
+          }
           // Uurloon kiezen op een arbeidsregel in uren zonder norm (#173): het
           // uurloon wordt de prijs. Anders telde het niet mee (20 uur × de oude
           // prijs) en leek groep A toch gekozen. De oude prijs vervalt, de norm
