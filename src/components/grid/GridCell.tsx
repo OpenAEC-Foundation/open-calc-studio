@@ -175,8 +175,6 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
         // (2 kg per m²) blijft een kaal getal. Zo zie je welke van de twee het is.
         // Een regel in uren (norm 1 u/u) houdt ook het kale getal.
         if (gridView === 'wpcalc') {
-          // Arbeid met uurloon in m² zonder uren per m²: zeg wat er ontbreekt (#173).
-          if (missingHoursPerUnit(item)) return t('grid:normHoursPer', { norm: '?', unit: formatUnit(item.unit, t) });
           // Per eenheid = norm ÷ capaciteit: UI-2 heeft geen kolom Capaciteit (#173).
           const perUnit = perUnitNorm(item);
           if (isNormHourLine(item) && item.unit !== 'uur') {

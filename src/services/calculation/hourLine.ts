@@ -4,7 +4,8 @@
  *
  * - In uren is dat 1 uur per uur: de regel wordt een uurregel en de prijs is
  *   het uurloon (UI-2 vraagt eerst als er al een prijs stond).
- * - In m² of een andere eenheid valt het niet te raden: UI-2 toont "? u/m²".
+ * - In m² of een andere eenheid valt het niet te raden: Per eenheid blijft
+ *   leeg en de uitleg bij de cel zegt wat er ontbreekt.
  *
  * Materiaal of materieel met een uurloon blijft zoals het is (#165): wie
  * materieel per uur huurt, wil er geen loon bij.

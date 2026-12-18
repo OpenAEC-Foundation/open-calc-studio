@@ -206,11 +206,11 @@ describe('UI-2 labour with a wage but no Per unit (#173)', () => {
     expect(regelParts(item(id)).total).toBeCloseTo(10 * groupA());
   });
 
-  it('in m² the hours cannot be guessed: Per unit shows "? h/m²" and the amount stays', async () => {
+  it('in m² the hours cannot be guessed: Per unit stays empty, its tooltip says what is missing, the amount stays', async () => {
     const id = lineWith('m2', 'arbeid', 'A');
     expect(regelParts(item(id)).total).toBe(50);
     const cell = await cellOf('productienorm', id);
-    expect(cell.text).toMatch(/^\? h\//);
+    expect(cell.text).toBe('');
     expect(cell.title).toContain('Fill in how many hours per');
   });
 });
