@@ -1,8 +1,8 @@
 # Open Calc Studio — releasehistorie en voorbereiding
 
-Volledige release-informatie: [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46.1.md) · [2026.46.0](v2026.46.0.md).
+Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46.1.md) · [2026.46.0](v2026.46.0.md).
 
-## Nog niet uitgebracht
+## 2026.51.1: kostenrecepten, bekende fouten en rapporten
 
 - **Sneller bij grote begrotingen** (knownbugs 224 en 226): veel rijen tegelijk verwijderen, cellen leegmaken,
   alles vervangen, opmaak of btw-tarief op een selectie en het bijwerken van gekoppelde hoeveelheden rekenen de
