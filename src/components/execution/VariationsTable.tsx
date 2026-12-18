@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatNumberForEdit, getNumberLocale, parseLocaleNumber } from '@/utils/formatting';
 import { parseLocalIsoDate } from '@/utils/localDate';
-import type { ChapterProgress, ExecutionRow, ExecutionStatement } from '@/services/execution/executionStatement';
+import type { ExecutionRow, ExecutionStatement } from '@/services/execution/executionStatement';
 import { agreeOrder, contractDeviations, nextVariationNumber, orderAmount, type ContractLevel } from '@/services/execution/variations';
 import type { ContractBaseline, ExecutionData, VariationOrder } from '@/types/costModel';
 import { isSaveKey } from './entryKeys';
@@ -51,19 +51,21 @@ const DEVIATIONS_SHOWN = 12;
 
 export const VariationsTable: React.FC<{
   execution: ExecutionData;
-  /** The statement of the latest term: the chapters and their amounts as they stand now. */
+  /** The statement of the estimate of today: the chapters and their amounts as they stand now. */
   statement: ExecutionStatement;
-  /** The latest term at contract level. */
+  /** The same at contract level, every agreed order counted. */
   level: ContractLevel;
-  chapters: readonly ChapterProgress[];
+  /** The level with another list of orders (see `contractLevel`). */
+  levelFor: (orders: VariationOrder[]) => ContractLevel;
   money: (value: number) => string;
   onVariations: (orders: VariationOrder[]) => void;
-}> = ({ execution, statement, level, chapters, money, onVariations }) => {
+}> = ({ execution, statement, level, levelFor, money, onVariations }) => {
   const { t } = useTranslation();
   const { t: tr } = useTranslation('report');
   const orders = execution.variations ?? [];
   const baseline = execution.baseline;
   const deviations = contractDeviations(execution, statement);
+  const chapters = useMemo(() => statement.rows.filter(row => row.kind === 'chapter'), [statement.rows]);
 
   const tableRef = useRef<HTMLTableElement>(null);
   /** Set by the button that adds an order: its description gets the focus. */
@@ -85,13 +87,16 @@ export const VariationsTable: React.FC<{
       && !window.confirm(t('execution.variationContractConfirm', { chapter: [chapter.code, chapter.description].filter(Boolean).join(' ') }))) return;
     linkTo(id, chapterId);
   };
-  const linkTo = (id: string, chapterId: string) => onVariations(orders.map(order => {
-    if (order.id !== id) return order;
-    const { chapterId: _chapter, amount: _amount, ...rest } = order;
-    const linked: VariationOrder = chapterId ? { ...rest, chapterId } : rest;
-    // An agreed order gets the amount of its new chapter.
-    return linked.chapterId && linked.approvedOn ? agreeOrder(linked, linked.approvedOn, statement.rows, level.factor) : linked;
-  }));
+  const linkTo = (id: string, chapterId: string) => {
+    const next = orders.map((order): VariationOrder => {
+      if (order.id !== id) return order;
+      const { chapterId: _chapter, amount: _amount, ...rest } = order;
+      return chapterId ? { ...rest, chapterId } : rest;
+    });
+    // An agreed order gets the amount of its new chapter, at the factor once that chapter is no contract work.
+    const factor = levelFor(next).factor;
+    onVariations(next.map(order => (order.id === id && order.chapterId && order.approvedOn ? agreeOrder(order, order.approvedOn, statement.rows, factor) : order)));
+  };
   const agree = (id: string, date: string) => onVariations(orders.map(order => (order.id === id ? agreeOrder(order, date, statement.rows, level.factor) : order)));
   /** An agreed order goes only when you say so. */
   const remove = (order: VariationOrder, name: string) => {
@@ -106,7 +111,7 @@ export const VariationsTable: React.FC<{
   const dateFormat = new Intl.DateTimeFormat(getNumberLocale(), { day: 'numeric', month: 'short', year: 'numeric' });
   const baselineDay = parseLocalIsoDate(baseline?.date);
   const used = new Set(orders.map(order => order.chapterId).filter(Boolean));
-  const option = (candidate: ChapterProgress, order: VariationOrder) => (
+  const option = (candidate: ExecutionRow, order: VariationOrder) => (
     <option key={candidate.id} value={candidate.id} disabled={candidate.id !== order.chapterId && used.has(candidate.id)}>
       {[candidate.code, candidate.description].filter(Boolean).join(' ')}
     </option>

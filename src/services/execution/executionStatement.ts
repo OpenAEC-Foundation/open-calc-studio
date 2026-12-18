@@ -462,6 +462,7 @@ export function lockTerm(data: ExecutionData, termId: string, items: readonly Co
       rows, missing: statement.missing, factor: level.factor, variations: level.variations,
       value: { toDate: level.toDate, term: level.term, variationWork: level.variationWork },
     };
+    if (level.counted.length > 0) lock.orders = level.counted;
     if (level.excluded.length > 0) lock.excluded = level.excluded;
     if (level.approved.length > 0) lock.approved = level.approved;
     if (terms.vatPercent !== undefined) lock.vatPercent = terms.vatPercent;

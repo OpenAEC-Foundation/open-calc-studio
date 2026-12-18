@@ -753,10 +753,10 @@ export interface ExecutionData {
    */
   settleBy?: 'milestones';
   /**
-   * The contract as agreed (meer- en minderwerk): laid down by hand, or with
-   * the first term that is locked. From then on the contract sum and the way
-   * direct costs turn into contract level stay, so work added later never
-   * thins out the value of the rest.
+   * The contract as agreed (meer- en minderwerk): laid down with the first
+   * term that is locked. It tells which posts changed since without a
+   * variation order; the factor of an open term still follows the estimate
+   * of today (see `contractLevel`).
    */
   baseline?: ContractBaseline;
   /** Variation orders: work added to or taken off the contract after it was agreed. */
@@ -871,6 +871,8 @@ export interface ExecutionLock extends PaymentTerms {
   excluded?: string[];
   /** Chapters of the orders agreed that day: their work counts next to a milestone schedule too. */
   approved?: string[];
+  /** The variation orders that counted that day, by id. */
+  orders?: string[];
   /** The value of the work then, at contract level: up to and including the term, in the term, and of the agreed orders alone. */
   value?: { toDate: number; term: number; variationWork: number };
 }

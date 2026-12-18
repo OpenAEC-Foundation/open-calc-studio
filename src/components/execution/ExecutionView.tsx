@@ -37,7 +37,8 @@ import './execution.css';
 function commitExecution(next: ExecutionData) {
   const state = useAppStore.getState();
   state.pushHistory(state.items, uiText('shell.execution', 'Execution'), undefined, { execution: state.schedule.execution ?? null });
-  state.setSchedule({ execution: next.terms.length > 0 || next.milestones?.length ? next : undefined });
+  // Without terms the orders and the contract laid down stay too.
+  state.setSchedule({ execution: next.terms.length > 0 || next.milestones?.length || next.variations?.length || next.baseline ? next : undefined });
   state.updateDocument(state.activeDocumentId, { isModified: true });
 }
 
@@ -522,13 +523,16 @@ export const ExecutionView: React.FC = () => {
   const markNote = useCallback((key: 'pending' | 'agreed', name: string) => t(key === 'pending' ? 'execution.orderPending' : 'execution.orderAgreed', { number: name }), [t]);
   const marks = useMemo(() => orderMarks(execution.variations ?? [], level, statement.rows, markNote), [execution.variations, level, statement.rows, markNote]);
   const overviewMarks = useMemo(() => (overview ? orderMarks(execution.variations ?? [], overview.level, overview.rows, markNote) : NO_MARKS), [execution.variations, overview, markNote]);
-  // The variation orders stand as they are now: after the latest term.
-  const latestId = latest?.id ?? null;
+  // The orders and the milestones stand as they are now: on the estimate of today, every agreed order counted,
+  // also when the latest term is locked.
   const now = useMemo(() => {
-    if (mode !== 'variations') return null;
-    const latestStatement = latestId === termId ? statement : buildExecutionStatement(items, execution, latestId);
-    return { statement: latestStatement, level: contractLevel(execution, latestId, latestStatement, todaySum, estimated) };
-  }, [mode, items, execution, latestId, termId, statement, todaySum, estimated]);
+    if (mode !== 'variations' && mode !== 'milestones') return null;
+    const live = buildExecutionStatement(items, execution, null);
+    return { statement: live, level: contractLevel(execution, null, live, todaySum, estimated) };
+  }, [mode, items, execution, todaySum, estimated]);
+  /** The level with another list of orders: a chapter that becomes an order leaves the contract work, and the factor moves. */
+  const levelFor = useCallback((orders: VariationOrder[]) => (now ? contractLevel({ ...execution, variations: orders }, null, now.statement, todaySum, estimated) : level),
+    [now, execution, todaySum, estimated, level]);
   const locked = term?.locked;
   // Locked, or below a locked term: to read.
   const frozen = isFrozen(execution, termId);
@@ -837,10 +841,10 @@ export const ExecutionView: React.FC = () => {
       )}
 
       {mode === 'variations' && now ? (
-        <VariationsTable execution={execution} statement={now.statement} level={now.level} chapters={chapters} money={moneyKeepZero}
+        <VariationsTable execution={execution} statement={now.statement} level={now.level} levelFor={levelFor} money={moneyKeepZero}
           onVariations={(next) => commitExecution(setVariations(storedExecution(), next))} />
       ) : mode === 'milestones' ? (
-        <MilestonesTable execution={execution} numbers={numbers} chapters={chapters} contractSum={todaySum} money={moneyKeepZero} termTitle={termLabel}
+        <MilestonesTable execution={execution} numbers={numbers} chapters={chapters} contractSum={now?.level.contractSum ?? todaySum} money={moneyKeepZero} termTitle={termLabel}
           onMilestones={(milestones) => commitExecution(setMilestones(storedExecution(), milestones))}
           onReach={(milestoneId, reachedIn) => commitExecution(reachMilestone(storedExecution(), milestoneId, reachedIn))}
           onSettleBy={(by) => commitExecution(setSettleBy(storedExecution(), by))} />

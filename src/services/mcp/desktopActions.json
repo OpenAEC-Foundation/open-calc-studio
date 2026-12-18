@@ -2488,6 +2488,12 @@
                                 "type": "string"
                               }
                             },
+                            "orders": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
                             "value": {
                               "type": "object",
                               "properties": {
@@ -7785,6 +7791,12 @@
                                   }
                                 },
                                 "approved": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "orders": {
                                   "type": "array",
                                   "items": {
                                     "type": "string"
@@ -17924,6 +17936,12 @@
                                     "type": "string"
                                   }
                                 },
+                                "orders": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
                                 "value": {
                                   "type": "object",
                                   "properties": {
@@ -22094,6 +22112,12 @@
                                   }
                                 },
                                 "approved": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "orders": {
                                   "type": "array",
                                   "items": {
                                     "type": "string"
@@ -27121,6 +27145,12 @@
                                     }
                                   },
                                   "approved": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "orders": {
                                     "type": "array",
                                     "items": {
                                       "type": "string"
@@ -33616,6 +33646,12 @@
                                   }
                                 },
                                 "approved": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "orders": {
                                   "type": "array",
                                   "items": {
                                     "type": "string"
@@ -40581,6 +40617,12 @@
                                   }
                                 },
                                 "approved": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "orders": {
                                   "type": "array",
                                   "items": {
                                     "type": "string"

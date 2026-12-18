@@ -66,8 +66,10 @@ const stringList = (raw: unknown): string[] | undefined =>
   (Array.isArray(raw) ? [...new Set(raw.filter((id): id is string => typeof id === 'string' && !!id))] : undefined);
 
 /** What a lock kept of the contract and the orders, read from a file; nothing when it kept none. */
-export function readLockContract(r: Record<string, unknown>): Pick<ExecutionLock, 'factor' | 'variations' | 'excluded' | 'approved' | 'value'> {
-  const kept: Pick<ExecutionLock, 'factor' | 'variations' | 'excluded' | 'approved' | 'value'> = {};
+export function readLockContract(r: Record<string, unknown>): Pick<ExecutionLock, 'factor' | 'variations' | 'excluded' | 'approved' | 'value' | 'orders'> {
+  const kept: Pick<ExecutionLock, 'factor' | 'variations' | 'excluded' | 'approved' | 'value' | 'orders'> = {};
+  const counted = stringList(r.orders);
+  if (counted) kept.orders = counted;
   const value = r.value as Record<string, unknown> | null | undefined;
   if (value && typeof value === 'object' && finite(value.toDate) && finite(value.term) && finite(value.variationWork)) {
     kept.value = { toDate: value.toDate, term: value.term, variationWork: value.variationWork };
@@ -138,6 +140,8 @@ export interface ContractLevel {
   /** Chapters of orders not agreed, and of agreed ones. */
   excluded: string[];
   approved: string[];
+  /** The orders that count in the term, by id. */
+  counted: string[];
 }
 
 /** An order at contract level: the amount agreed, or else its chapter in direct costs times the factor. */
@@ -202,12 +206,21 @@ export function contractLevel(data: ExecutionData, termId: string | null, statem
       term: (totals.termAmount - out.term) * factor,
       variationWork: chapterSums(rows, new Set(approved)).toDate * factor,
     };
-    return { contractSum: lock.contractSum, variations, sumAfter: lock.contractSum + variations, factor, ...value, excluded, approved };
+    return { contractSum: lock.contractSum, variations, sumAfter: lock.contractSum + variations, factor, ...value, excluded, approved, counted: lock.orders ?? [] };
   }
   const orders = data.variations ?? [];
   const periodEnd = data.terms[index]?.periodEnd;
-  const before = index > 0 ? data.terms[index - 1].periodEnd : undefined;
   const counting = orders.filter(order => orderCounts(order, periodEnd));
+  // Whether the term before counted an order already: what it was locked with, or the day of agreement against its period.
+  const previous = index > 0 ? data.terms[index - 1] : undefined;
+  const countedBefore = (order: VariationOrder): boolean => {
+    if (!previous) return false;
+    const kept = previous.locked;
+    if (!kept) return orderCounts(order, previous.periodEnd);
+    if (kept.orders) return kept.orders.includes(order.id);
+    return order.chapterId ? (kept.approved ?? []).includes(order.chapterId) : orderCounts(order, previous.periodEnd);
+  };
+  const present = new Set(rows.filter(row => row.kind === 'chapter').map(row => row.id));
   const contractSum = openContractSum(today, estimated, rows, totals.budgetAmount, orders);
   const all = chapterSums(rows, chapterIds(orders, null));
   const base = totals.budgetAmount - all.budget;
@@ -219,23 +232,28 @@ export function contractLevel(data: ExecutionData, termId: string | null, statem
   for (const order of counting) {
     const amount = orderAmount(order, rows, factor);
     variations += amount;
+    // An order that comes in with this term brings all its work so far into it.
+    const fresh = index >= 0 && !countedBefore(order);
     let done: number, now: number;
-    if (order.chapterId) {
+    if (order.chapterId && present.has(order.chapterId)) {
       const chapter = chapterSums(rows, new Set([order.chapterId]));
       const scale = chapter.budget !== 0 ? amount / chapter.budget : factor;
       done = chapter.toDate * scale;
-      now = chapter.term * scale;
+      now = fresh ? done : chapter.term * scale;
     } else {
-      // A bare amount is billed whole, in the term the client agreed in.
+      // A bare amount (or one whose chapter is gone) is billed whole, in the term the client agreed in.
       done = amount;
-      now = index < 0 || (index > 0 && orderCounts(order, before)) ? 0 : amount;
+      now = fresh ? amount : 0;
     }
     toDate += done;
     term += now;
     variationWork += done;
   }
   const inChapters = (agreed: boolean) => [...new Set(orders.filter(order => order.chapterId && counting.includes(order) === agreed).map(order => order.chapterId!))];
-  return { contractSum, variations, sumAfter: contractSum + variations, factor, toDate, term, variationWork, excluded: inChapters(false), approved: inChapters(true) };
+  return {
+    contractSum, variations, sumAfter: contractSum + variations, factor, toDate, term, variationWork,
+    excluded: inChapters(false), approved: inChapters(true), counted: counting.map(order => order.id),
+  };
 }
 
 /**

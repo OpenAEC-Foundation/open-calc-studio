@@ -152,9 +152,19 @@ describe('meer- en minderwerk (issue #46)', () => {
     expect(levelOf(two, items, 't1').toDate).toBeCloseTo(2400);
     const second = levelOf(two, items, 't2');
     expect(second.variations).toBeCloseTo(1500);
-    // The wall of term 1 and the bare 300 both come in with term 2.
+    // The wall of term 1 (600) and the bare 300 both come in with term 2, also in what the term adds.
     expect(second.toDate).toBeCloseTo(3300);
-    expect(second.term).toBeCloseTo(300);
+    expect(second.term).toBeCloseTo(900);
+    expect(second.counted).toEqual(['v1', 'v2']);
+    // Locked, term 1 keeps which orders it counted; term 2 then still takes them in.
+    const locked = lockTerm(two, 't1', items, agreed, '2026-11-01');
+    expect(locked.terms[0].locked!.orders).toBeUndefined();
+    expect(levelOf(locked, items, 't2').term).toBeCloseTo(900);
+  });
+
+  it('an agreed order whose chapter is gone is billed as an amount', () => {
+    const data = setVariations({ terms: [{ ...oneTerm.terms[0], quantities: { a: 40 } }] }, [order({ chapterId: 'gone', amount: 500, approvedOn: '2026-10-15' })]);
+    expect(levelOf(data, sampleItems())).toMatchObject({ variations: 500, toDate: 2900, variationWork: 500 });
   });
 
   it('without an agreed sum the estimate total holds the orders once', () => {
