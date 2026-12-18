@@ -153,6 +153,15 @@ function findInsertIndex(items: CostItem[], parentId: string | null, afterItemId
   return items.length;
 }
 
+/**
+ * Een nieuwe rij hoort bij de variant van zijn ouder (knownbug 163); zonder
+ * ouder, of onder een ouder zonder variant, krijgt hij er geen.
+ */
+function withParentBranch(item: CostItem, items: CostItem[]): CostItem {
+  const branchId = item.parentId ? items.find((i) => i.id === item.parentId)?.branchId : undefined;
+  return branchId ? { ...item, branchId } : item;
+}
+
 function createDefaultItem(parentId: string | null, sortOrder: number, depth: number, rowType: RowType = 'begrotingspost'): CostItem {
   return {
     id: generateId(),
@@ -272,7 +281,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     const siblings = state.items.filter((i) => i.parentId === parentId);
     const depth = parentId ? (state.items.find((i) => i.id === parentId)?.depth ?? 0) + 1 : 0;
     const sortOrder = afterIndex !== undefined ? afterIndex + 1 : siblings.length;
-    const newItem = createDefaultItem(parentId, sortOrder, depth);
+    const newItem = withParentBranch(createDefaultItem(parentId, sortOrder, depth), state.items);
 
     // Insert at correct position in flat array
     let insertIndex = state.items.length;
@@ -306,7 +315,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
       description: i18next.t('newChapter', { defaultValue: 'New chapter' }),
     };
     const newItems = [...state.items];
-    newItems.splice(findInsertIndex(state.items, parentId, afterItemId), 0, newItem);
+    newItems.splice(findInsertIndex(state.items, parentId, afterItemId), 0, withParentBranch(newItem, state.items));
     set({ items: recalculateItems(newItems, undefined, priceRounding(), measurementDecimals()) });
     markModified();
     return newItem.id;
@@ -323,7 +332,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
       description: i18next.t('newMonitorPost', { defaultValue: 'New monitoring item' }),
     };
     const newItems = [...state.items];
-    newItems.splice(findInsertIndex(state.items, parentId, afterItemId), 0, newItem);
+    newItems.splice(findInsertIndex(state.items, parentId, afterItemId), 0, withParentBranch(newItem, state.items));
     set({ items: recalculateItems(newItems, undefined, priceRounding(), measurementDecimals()) });
     markModified();
     return newItem.id;
@@ -340,7 +349,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
       description: i18next.t('newCalculationRule', { defaultValue: 'New calculation line' }),
     };
     const newItems = [...state.items];
-    newItems.splice(findInsertIndex(state.items, parentId, afterItemId), 0, newItem);
+    newItems.splice(findInsertIndex(state.items, parentId, afterItemId), 0, withParentBranch(newItem, state.items));
     set({ items: recalculateItems(newItems, undefined, priceRounding(), measurementDecimals()) });
     markModified();
     return newItem.id;
@@ -395,7 +404,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
       description: '',
     };
     const newItems = [...state.items];
-    newItems.splice(findInsertIndex(state.items, parentId, afterItemId), 0, newItem);
+    newItems.splice(findInsertIndex(state.items, parentId, afterItemId), 0, withParentBranch(newItem, state.items));
     set({ items: recalculateItems(newItems, undefined, priceRounding(), measurementDecimals()) });
     markModified();
     return newItem.id;
@@ -409,7 +418,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
       description: '',
     };
     const newItems = [...state.items];
-    newItems.splice(findInsertIndex(state.items, parentId, afterItemId), 0, newItem);
+    newItems.splice(findInsertIndex(state.items, parentId, afterItemId), 0, withParentBranch(newItem, state.items));
     set({ items: recalculateItems(newItems, undefined, priceRounding(), measurementDecimals()) });
     markModified();
     return newItem.id;
@@ -789,7 +798,10 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     const state = get();
     const item = state.items.find((i) => i.id === id);
     if (!item) return;
-    const siblings = state.items.filter((i) => i.parentId === item.parentId);
+    // Alleen broers en zussen uit de gekozen variant: anders komt de rij onder
+    // een ouder die niet te zien is en verdwijnt hij uit beeld (knownbug 164).
+    const scope = visibleIdsOf(state as unknown as { items: CostItem[]; schedule?: CostSchedule });
+    const siblings = state.items.filter((i) => i.parentId === item.parentId && (i.id === id || !scope || scope.has(i.id)));
     const idx = siblings.findIndex((s) => s.id === id);
     if (idx <= 0) return;
     const newParent = siblings[idx - 1];
