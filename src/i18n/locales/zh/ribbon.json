@@ -84,7 +84,9 @@
     "optionSetName": "选项组 {{n}}",
     "optionName": "选项 {{letter}}",
     "resourceType": "成本类型",
-    "resourceTypeTitle": "显示或隐藏“成本类型”列"
+    "resourceTypeTitle": "显示或隐藏“成本类型”列",
+    "costRecipe": "成本配方",
+    "costRecipeTitle": "根据尺寸计算一个建筑构件的成本并放入预算"
   },
   "budget": {
     "rows": "行",

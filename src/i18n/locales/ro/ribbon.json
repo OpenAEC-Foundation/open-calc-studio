@@ -85,7 +85,9 @@
     "optionSetName": "Set de opțiuni {{n}}",
     "optionName": "Opțiunea {{letter}}",
     "resourceType": "Tip cost",
-    "resourceTypeTitle": "Afișează sau ascunde coloana Tip cost"
+    "resourceTypeTitle": "Afișează sau ascunde coloana Tip cost",
+    "costRecipe": "Rețetă de cost",
+    "costRecipeTitle": "Calculează costul unui element de construcție din dimensiunile sale și îl plasează în deviz"
   },
   "budget": {
     "rows": "Rânduri",

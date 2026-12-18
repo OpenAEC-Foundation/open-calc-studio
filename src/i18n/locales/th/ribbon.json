@@ -84,7 +84,9 @@
     "optionSetName": "ชุดตัวเลือก {{n}}",
     "optionName": "ตัวเลือก {{letter}}",
     "resourceType": "ประเภทต้นทุน",
-    "resourceTypeTitle": "แสดงหรือซ่อนคอลัมน์ประเภทต้นทุน"
+    "resourceTypeTitle": "แสดงหรือซ่อนคอลัมน์ประเภทต้นทุน",
+    "costRecipe": "สูตรต้นทุน",
+    "costRecipeTitle": "คำนวณต้นทุนขององค์ประกอบอาคารหนึ่งชิ้นจากขนาด แล้ววางในประมาณราคา"
   },
   "budget": {
     "rows": "แถว",

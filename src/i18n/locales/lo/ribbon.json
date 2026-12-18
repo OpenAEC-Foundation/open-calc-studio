@@ -86,7 +86,9 @@
     "optionSetName": "ຊຸດຕົວເລືອກ {{n}}",
     "optionName": "ຕົວເລືອກ {{letter}}",
     "resourceType": "ປະເພດຄ່າໃຊ້ຈ່າຍ",
-    "resourceTypeTitle": "ສະແດງ ຫຼື ເຊື່ອງຖັນປະເພດຄ່າໃຊ້ຈ່າຍ"
+    "resourceTypeTitle": "ສະແດງ ຫຼື ເຊື່ອງຖັນປະເພດຄ່າໃຊ້ຈ່າຍ",
+    "costRecipe": "ສູດຕົ້ນທຶນ",
+    "costRecipeTitle": "ຄິດໄລ່ຕົ້ນທຶນຂອງອົງປະກອບອາຄານໜຶ່ງຈາກຂະໜາດຂອງມັນ ແລະ ໃສ່ໃນງົບປະມານ"
   },
   "budget": {
     "rows": "ແຖວ",

@@ -113,5 +113,33 @@
       "luecken_other": "Vipengele {{count}} vina nafasi za kujaza (Ausschreiber-/Bieterlücken); zinaonekana kama ____ kwenye maelezo."
     },
     "plannerTitle": "Imesomwa kutoka Open Planner Studio"
+  },
+  "costRecipe": {
+    "title": "Resipi ya gharama",
+    "recipes": "Resipi",
+    "builtIn": "Zilizojumuishwa",
+    "own": "Resipi binafsi",
+    "import": "Ingiza…",
+    "export": "Hamisha",
+    "remove": "Ondoa",
+    "dimensions": "Vipimo",
+    "breakdown": "Mchanganuo wa gharama",
+    "total": "Jumla",
+    "perUnit": "Kwa kila {{unit}}",
+    "hours": "Saa",
+    "indicative": "Bei elekezi kutoka kwenye resipi. Ongeza bidhaa kwenye maktaba ya bei ya makadirio ili kutumia bei yako mwenyewe.",
+    "variants": "Matoleo",
+    "addVariant": "Ongeza vipimo hivi kama toleo",
+    "variant": "Toleo",
+    "difference": "Tofauti",
+    "cheapest": "Nafuu zaidi",
+    "invalid": "Si halali",
+    "removeVariant": "Ondoa toleo {{name}}",
+    "variantsHint": "Ongeza seti mbili au zaidi za vipimo ili kuona ipi ina gharama ndogo zaidi.",
+    "notChecked": "Matoleo hayajakaguliwa kimuundo. Lililo nafuu zaidi ni nafuu kwa gharama tu.",
+    "insert": "Weka kwenye makadirio",
+    "insertVariants": "Weka matoleo kama matoleo ya makadirio",
+    "undoInsert": "Resipi ya gharama: {{name}}",
+    "undoInsertVariants": "Resipi ya gharama: {{name}}, matoleo {{count}}"
   }
 }

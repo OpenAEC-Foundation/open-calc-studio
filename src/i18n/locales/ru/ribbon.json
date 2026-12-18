@@ -86,7 +86,9 @@
     "optionSetName": "Набор опций {{n}}",
     "optionName": "Опция {{letter}}",
     "resourceType": "Вид",
-    "resourceTypeTitle": "Показать или скрыть столбец Вид"
+    "resourceTypeTitle": "Показать или скрыть столбец Вид",
+    "costRecipe": "Рецепт затрат",
+    "costRecipeTitle": "Рассчитать затраты на один строительный элемент по его размерам и поместить в смету"
   },
   "budget": {
     "rows": "Строки",

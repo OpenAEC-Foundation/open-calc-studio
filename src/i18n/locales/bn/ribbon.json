@@ -84,7 +84,9 @@
     "optionSetName": "অপশন সেট {{n}}",
     "optionName": "অপশন {{letter}}",
     "resourceType": "খরচের ধরন",
-    "resourceTypeTitle": "খরচের ধরন কলাম দেখান বা লুকান"
+    "resourceTypeTitle": "খরচের ধরন কলাম দেখান বা লুকান",
+    "costRecipe": "খরচের রেসিপি",
+    "costRecipeTitle": "একটি নির্মাণ উপাদানের মাপ থেকে তার খরচ হিসাব করুন এবং প্রাক্কলনে বসান"
   },
   "budget": {
     "rows": "সারি",

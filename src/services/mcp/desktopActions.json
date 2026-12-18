@@ -2825,6 +2825,11 @@
               },
               {
                 "enum": [
+                  "costRecipe"
+                ]
+              },
+              {
+                "enum": [
                   "priceUpdates"
                 ]
               },

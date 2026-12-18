@@ -84,7 +84,9 @@
     "optionSetName": "Набор опции {{n}}",
     "optionName": "Опция {{letter}}",
     "resourceType": "Вид",
-    "resourceTypeTitle": "Показване или скриване на колона Вид"
+    "resourceTypeTitle": "Показване или скриване на колона Вид",
+    "costRecipe": "Рецепта за разходи",
+    "costRecipeTitle": "Изчислете разходите за един строителен елемент от размерите му и го поставете в сметката"
   },
   "budget": {
     "rows": "Редове",

@@ -85,7 +85,9 @@
     "optionSetName": "Skup opcija {{n}}",
     "optionName": "Opcija {{letter}}",
     "resourceType": "Vrsta troška",
-    "resourceTypeTitle": "Prikaži ili sakrij stupac Vrsta troška"
+    "resourceTypeTitle": "Prikaži ili sakrij stupac Vrsta troška",
+    "costRecipe": "Troškovni recept",
+    "costRecipeTitle": "Izračunajte trošak jednog građevnog elementa iz njegovih dimenzija i stavite ga u troškovnik"
   },
   "budget": {
     "rows": "Redci",

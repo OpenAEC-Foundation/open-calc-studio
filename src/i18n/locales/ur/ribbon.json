@@ -84,7 +84,9 @@
     "optionSetName": "اختیارات کا سیٹ {{n}}",
     "optionName": "اختیار {{letter}}",
     "resourceType": "لاگت کی قسم",
-    "resourceTypeTitle": "لاگت کی قسم کالم دکھائیں یا چھپائیں"
+    "resourceTypeTitle": "لاگت کی قسم کالم دکھائیں یا چھپائیں",
+    "costRecipe": "لاگت کا نسخہ",
+    "costRecipeTitle": "ایک تعمیراتی جزو کی لاگت اس کی پیمائشوں سے نکالیں اور اسے تخمینے میں رکھیں"
   },
   "budget": {
     "rows": "سطریں",

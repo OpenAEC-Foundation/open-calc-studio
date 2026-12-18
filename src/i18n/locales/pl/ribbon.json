@@ -86,7 +86,9 @@
     "optionSetName": "Zestaw opcji {{n}}",
     "optionName": "Opcja {{letter}}",
     "resourceType": "Rodzaj",
-    "resourceTypeTitle": "Pokaż lub ukryj kolumnę Rodzaj"
+    "resourceTypeTitle": "Pokaż lub ukryj kolumnę Rodzaj",
+    "costRecipe": "Receptura kosztowa",
+    "costRecipeTitle": "Oblicz koszt jednego elementu budowlanego na podstawie jego wymiarów i wstaw go do kosztorysu"
   },
   "budget": {
     "rows": "Wiersze",

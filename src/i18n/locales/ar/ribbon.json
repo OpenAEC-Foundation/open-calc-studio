@@ -88,7 +88,9 @@
     "optionSetName": "مجموعة خيارات {{n}}",
     "optionName": "خيار {{letter}}",
     "resourceType": "نوع التكلفة",
-    "resourceTypeTitle": "إظهار عمود نوع التكلفة أو إخفاؤه"
+    "resourceTypeTitle": "إظهار عمود نوع التكلفة أو إخفاؤه",
+    "costRecipe": "وصفة التكلفة",
+    "costRecipeTitle": "احسب تكلفة عنصر بناء واحد من أبعاده وأدرجه في التقدير"
   },
   "budget": {
     "rows": "الصفوف",

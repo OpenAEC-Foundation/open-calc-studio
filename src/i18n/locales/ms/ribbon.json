@@ -84,7 +84,9 @@
     "optionSetName": "Set pilihan {{n}}",
     "optionName": "Pilihan {{letter}}",
     "resourceType": "Jenis kos",
-    "resourceTypeTitle": "Tunjuk atau sembunyikan lajur Jenis kos"
+    "resourceTypeTitle": "Tunjuk atau sembunyikan lajur Jenis kos",
+    "costRecipe": "Resipi kos",
+    "costRecipeTitle": "Kira kos satu elemen bangunan daripada dimensinya dan letakkannya dalam anggaran"
   },
   "budget": {
     "rows": "Baris",

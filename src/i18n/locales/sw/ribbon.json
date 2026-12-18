@@ -84,7 +84,9 @@
     "optionSetName": "Seti ya chaguo {{n}}",
     "optionName": "Chaguo {{letter}}",
     "resourceType": "Aina ya gharama",
-    "resourceTypeTitle": "Onyesha au ficha safu ya Aina ya gharama"
+    "resourceTypeTitle": "Onyesha au ficha safu ya Aina ya gharama",
+    "costRecipe": "Resipi ya gharama",
+    "costRecipeTitle": "Kokotoa gharama ya kipengele kimoja cha jengo kutokana na vipimo vyake na ukiweke kwenye makadirio"
   },
   "budget": {
     "rows": "Safu",

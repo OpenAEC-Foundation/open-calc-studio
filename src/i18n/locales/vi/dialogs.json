@@ -113,5 +113,33 @@
       "luecken_other": "{{count}} hạng mục có chỗ trống cần điền (Ausschreiber-/Bieterlücken); chúng hiển thị là ____ trong ghi chú."
     },
     "plannerTitle": "Đã đọc từ Open Planner Studio"
+  },
+  "costRecipe": {
+    "title": "Công thức chi phí",
+    "recipes": "Công thức",
+    "builtIn": "Có sẵn",
+    "own": "Công thức riêng",
+    "import": "Nhập…",
+    "export": "Xuất",
+    "remove": "Gỡ bỏ",
+    "dimensions": "Kích thước",
+    "breakdown": "Cơ cấu chi phí",
+    "total": "Tổng",
+    "perUnit": "Mỗi {{unit}}",
+    "hours": "Giờ công",
+    "indicative": "Giá tham khảo từ công thức. Thêm vật tư vào thư viện giá của dự toán để dùng giá riêng của bạn.",
+    "variants": "Phương án",
+    "addVariant": "Thêm các kích thước này làm phương án",
+    "variant": "Phương án",
+    "difference": "Chênh lệch",
+    "cheapest": "Rẻ nhất",
+    "invalid": "Không hợp lệ",
+    "removeVariant": "Gỡ bỏ phương án {{name}}",
+    "variantsHint": "Thêm hai bộ kích thước trở lên để xem bộ nào có chi phí thấp nhất.",
+    "notChecked": "Các phương án chưa được kiểm tra về kết cấu. Phương án rẻ nhất chỉ là rẻ nhất về chi phí.",
+    "insert": "Đưa vào dự toán",
+    "insertVariants": "Đưa các phương án vào làm phương án dự toán",
+    "undoInsert": "Công thức chi phí: {{name}}",
+    "undoInsertVariants": "Công thức chi phí: {{name}}, {{count}} phương án"
   }
 }

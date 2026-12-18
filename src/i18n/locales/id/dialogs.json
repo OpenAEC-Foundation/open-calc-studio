@@ -113,5 +113,33 @@
       "luecken_other": "{{count}} item berisi bagian kosong untuk diisi (Ausschreiber-/Bieterlücken); ditampilkan sebagai ____ di catatan."
     },
     "plannerTitle": "Dibaca dari Open Planner Studio"
+  },
+  "costRecipe": {
+    "title": "Resep biaya",
+    "recipes": "Resep",
+    "builtIn": "Bawaan",
+    "own": "Resep sendiri",
+    "import": "Impor…",
+    "export": "Ekspor",
+    "remove": "Hapus",
+    "dimensions": "Ukuran",
+    "breakdown": "Rincian biaya",
+    "total": "Total",
+    "perUnit": "Per {{unit}}",
+    "hours": "Jam",
+    "indicative": "Harga acuan dari resep. Tambahkan barang ke pustaka harga anggaran untuk memakai harga Anda sendiri.",
+    "variants": "Varian",
+    "addVariant": "Tambahkan ukuran ini sebagai varian",
+    "variant": "Varian",
+    "difference": "Selisih",
+    "cheapest": "Termurah",
+    "invalid": "Tidak valid",
+    "removeVariant": "Hapus varian {{name}}",
+    "variantsHint": "Tambahkan dua atau lebih set ukuran untuk melihat mana yang paling murah.",
+    "notChecked": "Varian belum diperiksa secara struktural. Yang termurah hanya termurah dari segi biaya.",
+    "insert": "Masukkan ke anggaran",
+    "insertVariants": "Masukkan varian sebagai varian anggaran",
+    "undoInsert": "Resep biaya: {{name}}",
+    "undoInsertVariants": "Resep biaya: {{name}}, {{count}} varian"
   }
 }

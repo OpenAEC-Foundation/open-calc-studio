@@ -86,7 +86,9 @@
     "optionSetName": "Sada volieb {{n}}",
     "optionName": "Voľba {{letter}}",
     "resourceType": "Druh",
-    "resourceTypeTitle": "Zobraziť alebo skryť stĺpec Druh"
+    "resourceTypeTitle": "Zobraziť alebo skryť stĺpec Druh",
+    "costRecipe": "Nákladový recept",
+    "costRecipeTitle": "Vypočíta náklady jedného stavebného prvku z jeho rozmerov a vloží ho do rozpočtu"
   },
   "budget": {
     "rows": "Riadky",

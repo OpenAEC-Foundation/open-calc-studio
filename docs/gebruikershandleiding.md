@@ -484,6 +484,21 @@ Dit kan ook via **Bestand › Importeren**, onder **Prijsbibliotheek**.
 
 Dit verandert alle prijzen in de begroting: prijs per middel, materiaal en arbeid. De staartpercentages blijven gelijk, en je kunt het ongedaan maken.
 
+### Een bouwdeel uitrekenen met een kostenrecept
+
+Een kostenrecept rekent de kosten van één bouwdeel uit zijn maten, bijvoorbeeld een houten balklaag of een paal.
+
+1. Zet de cursor in het hoofdstuk waar de post moet komen.
+2. Klik op het tabblad **Begroting** op **Kostenrecept**.
+3. Kies een recept en vul de maten in. De kostenopbouw rekent mee terwijl je typt.
+4. Klik op **In begroting zetten**. Je krijgt één begrotingspost met de regels van het recept eronder, als één ongedaan-stap. Daarna zijn het gewone regels.
+
+Wil je ontwerpen vergelijken, klik dan bij elke set maten op **Deze maten als variant toevoegen**. De lijst toont ze op volgorde van kosten. Met **Varianten als begrotingsvarianten zetten** krijgt elke variant zijn eigen variant in de begroting.
+
+Een regel met een * gebruikt een richtprijs uit het recept. Zet het artikel in de prijsbibliotheek voor je eigen prijs. Het recept rekent alleen kosten; het toetst niet of een ontwerp sterk genoeg is.
+
+Onder **Eigen recepten** kun je een recept als JSON-bestand importeren en exporteren. Hetzelfde bestand werkt in de library, de rekenservice en de MCP-server.
+
 Wil je weten of een nieuwere catalogus andere prijzen heeft, kijk dan bij [Prijsbronnen en updates](#prijsbronnen-en-updates).
 
 ## Meetregels

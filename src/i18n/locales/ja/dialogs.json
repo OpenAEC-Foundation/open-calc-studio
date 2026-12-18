@@ -113,5 +113,33 @@
       "luecken_other": "{{count}} 件の項目に記入すべき空欄（Ausschreiber-/Bieterlücken）があります。メモでは ____ と表示されます。"
     },
     "plannerTitle": "Open Planner Studio から読み込み"
+  },
+  "costRecipe": {
+    "title": "コストレシピ",
+    "recipes": "レシピ",
+    "builtIn": "付属",
+    "own": "自作レシピ",
+    "import": "インポート…",
+    "export": "エクスポート",
+    "remove": "削除",
+    "dimensions": "寸法",
+    "breakdown": "費用内訳",
+    "total": "合計",
+    "perUnit": "{{unit}}あたり",
+    "hours": "工数",
+    "indicative": "レシピによる参考価格です。独自の価格を使うには、積算の価格ライブラリに品目を追加してください。",
+    "variants": "バリアント",
+    "addVariant": "この寸法をバリアントとして追加",
+    "variant": "バリアント",
+    "difference": "差額",
+    "cheapest": "最安",
+    "invalid": "無効",
+    "removeVariant": "バリアント {{name}} を削除",
+    "variantsHint": "寸法を2組以上追加すると、どれが最も安いかを比較できます。",
+    "notChecked": "バリアントは構造的に検証されていません。最安とは費用が最も低いという意味にすぎません。",
+    "insert": "積算に配置",
+    "insertVariants": "バリアントを積算バリアントとして配置",
+    "undoInsert": "コストレシピ: {{name}}",
+    "undoInsertVariants": "コストレシピ: {{name}}、{{count}} バリアント"
   }
 }

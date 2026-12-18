@@ -86,7 +86,9 @@
     "optionSetName": "Sada voleb {{n}}",
     "optionName": "Volba {{letter}}",
     "resourceType": "Druh",
-    "resourceTypeTitle": "Zobrazit nebo skrýt sloupec Druh"
+    "resourceTypeTitle": "Zobrazit nebo skrýt sloupec Druh",
+    "costRecipe": "Nákladový recept",
+    "costRecipeTitle": "Vypočítá náklady jednoho stavebního prvku z jeho rozměrů a vloží jej do rozpočtu"
   },
   "budget": {
     "rows": "Řádky",

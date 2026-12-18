@@ -141,9 +141,38 @@ curl -s -X POST "$API/v1/tools/compare_cost_variants" \
         {"name":"290","parameters":{"schacht":"290","L":12},"feasible":true}]}'
 ```
 
+## In de app
+
+Op het tabblad **Begroting** staat de knop **Kostenrecept**. De dialoog toont
+links de recepten, in het midden de maten en rechts de kostenopbouw, die
+meerekent terwijl je typt.
+
+- **In begroting zetten** maakt één begrotingspost met de regels van het recept
+  eronder, in het hoofdstuk van de cursor, als één ongedaan-stap. Daarna zijn
+  het gewone regels.
+- **Deze maten als variant toevoegen** zet de huidige maten in de lijst
+  Varianten, op volgorde van kosten per eenheid. **Varianten als
+  begrotingsvarianten zetten** geeft elke geldige variant een eigen variant in
+  de begroting, met zijn eigen post. Ongedaan maken haalt de posten weg; de
+  aangemaakte varianten blijven in de variantenlijst staan.
+- De prijzen komen eerst uit de prijsbibliotheek van de begroting (op
+  artikelcode), dan uit het recept. Een regel met een richtprijs uit het recept
+  heeft een *.
+- **Eigen recepten:** importeer een recept als JSON-bestand en exporteer het
+  gekozen recept. Eigen recepten staan op deze computer (in de opslag van de
+  browser of de app), niet in het begrotingsbestand. Hetzelfde bestand werkt in
+  de library (`recipe`-argument), de rekenservice en de MCP-server.
+
+De dialoog toetst niet of een variant constructief voldoet; dat komt van de
+berekening die de variant heeft getoetst (`feasible` in de API).
+
+Voor wie zelf invoegt: `recipeEstimateItems(evaluation, plek, ids)` geeft de
+post en regels met eigen id's, en `recipePlacementFor(items, rijId)` de plek in
+het hoofdstuk van een rij. Beide staan in `/core`.
+
 ## Nog niet
 
-- Recepten in de app zelf kiezen en in een begroting zetten (de uitkomst heeft
-  de regels al in `items`).
-- Eigen recepten bewaren in een bibliotheek.
+- Een recept in de app bewerken of maken; dat gaat via het JSON-bestand.
+- Eigen recepten in het begrotingsbestand of in een gedeelde bibliotheek.
+- De teksten van de meegeleverde recepten in andere talen dan Nederlands.
 - Milieukosten naast geld.

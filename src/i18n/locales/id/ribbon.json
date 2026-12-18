@@ -84,7 +84,9 @@
     "optionSetName": "Set opsi {{n}}",
     "optionName": "Opsi {{letter}}",
     "resourceType": "Jenis biaya",
-    "resourceTypeTitle": "Tampilkan atau sembunyikan kolom Jenis biaya"
+    "resourceTypeTitle": "Tampilkan atau sembunyikan kolom Jenis biaya",
+    "costRecipe": "Resep biaya",
+    "costRecipeTitle": "Hitung biaya satu elemen bangunan dari ukurannya dan masukkan ke anggaran"
   },
   "budget": {
     "rows": "Baris",

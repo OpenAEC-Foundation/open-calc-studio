@@ -84,7 +84,9 @@
     "optionSetName": "{{n}}. opciócsoport",
     "optionName": "{{letter}} opció",
     "resourceType": "Fajta",
-    "resourceTypeTitle": "A Fajta oszlop megjelenítése vagy elrejtése"
+    "resourceTypeTitle": "A Fajta oszlop megjelenítése vagy elrejtése",
+    "costRecipe": "Költségrecept",
+    "costRecipeTitle": "Egy épületelem költségének kiszámítása a méreteiből és elhelyezése a költségvetésben"
   },
   "budget": {
     "rows": "Sorok",

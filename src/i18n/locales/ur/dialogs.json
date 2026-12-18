@@ -113,5 +113,33 @@
       "luecken_other": "{{count}} آئٹمز میں پُر کرنے کے خالی خانے ہیں (Ausschreiber-/Bieterlücken)؛ نوٹس میں یہ ____ کے طور پر نظر آتے ہیں۔"
     },
     "plannerTitle": "Open Planner Studio سے درآمد شدہ"
+  },
+  "costRecipe": {
+    "title": "لاگت کا نسخہ",
+    "recipes": "نسخے",
+    "builtIn": "شامل شدہ",
+    "own": "اپنے نسخے",
+    "import": "درآمد…",
+    "export": "برآمد",
+    "remove": "ہٹائیں",
+    "dimensions": "پیمائشیں",
+    "breakdown": "لاگت کی تفصیل",
+    "total": "کل",
+    "perUnit": "فی {{unit}}",
+    "hours": "گھنٹے",
+    "indicative": "نسخے سے اشاراتی قیمت۔ اپنی قیمت کے لیے آئٹم کو تخمینے کی قیمت لائبریری میں شامل کریں۔",
+    "variants": "متبادل",
+    "addVariant": "ان پیمائشوں کو متبادل کے طور پر شامل کریں",
+    "variant": "متبادل",
+    "difference": "فرق",
+    "cheapest": "سب سے سستا",
+    "invalid": "درست نہیں",
+    "removeVariant": "متبادل {{name}} ہٹائیں",
+    "variantsHint": "دو یا زیادہ پیمائشوں کے سیٹ شامل کریں تاکہ معلوم ہو کہ کون سا سب سے کم لاگت کا ہے۔",
+    "notChecked": "متبادلات کی ساختی جانچ نہیں کی گئی۔ سب سے سستا صرف لاگت میں سب سے سستا ہے۔",
+    "insert": "تخمینے میں رکھیں",
+    "insertVariants": "متبادلات کو تخمینے کے متبادلات کے طور پر رکھیں",
+    "undoInsert": "لاگت کا نسخہ: {{name}}",
+    "undoInsertVariants": "لاگت کا نسخہ: {{name}}، {{count}} متبادل"
   }
 }

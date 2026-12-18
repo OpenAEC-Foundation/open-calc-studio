@@ -84,7 +84,9 @@
     "optionSetName": "Option set {{n}}",
     "optionName": "Option {{letter}}",
     "resourceType": "Cost type",
-    "resourceTypeTitle": "Show or hide the Cost type column"
+    "resourceTypeTitle": "Show or hide the Cost type column",
+    "costRecipe": "Cost recipe",
+    "costRecipeTitle": "Work out the cost of one building element from its dimensions and place it in the estimate"
   },
   "budget": {
     "rows": "Rows",
