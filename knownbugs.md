@@ -25,14 +25,6 @@ stand van `main` op die datum.
 
 ## Rekenen en totalen
 
-302. **Kengetallen en opgeslagen versies laten de opslagen oude stijl (ukk/ak/wr) en de afronding weg uit het
-     totaal excl. btw.** `src/components/report/ProjectInfoSettings.tsx:80` en `src/state/slices/versionSlice.ts:109`
-     gebruiken `getStaartBreakdown(...).aanneemsomExcl`, dat alleen het Bouw 1-model optelt (kostprijs + risico,
-     winst, verzekering). Bij BasCalc-imports is dat lager dan het gridtotaal; de afronding ontbreekt altijd,
-     terwijl het commentaar in `versionSlice.ts` zegt dat die erin zit. Dezelfde oorzaak als knownbug 193 (wizard,
-     opgelost met `aanneemsom + afronding`). Gezien in de code, niet in de app nagespeeld. Voorstel: één gedeelde
-     helper voor het totaal excl. btw. — S
-
 ## Tabel, invoer en bediening
 
 ## Spreadsheets
@@ -112,35 +104,8 @@ stand van `main` op die datum.
 
 ## Rapport, offerte en afdrukken
 
-122. **"Alleen hoofdstuktotalen" met Hoofdaanneming drukt in de PDF geen bedragen af.** Hoofdaanneming toont
-     bedragen alleen in de subtotalen van posten, en juist die posten worden weggefilterd
-     (`src-tauri/src/reports/generator.rs:743-806`, `"total" | "unitPrice" if use_chapter_subtotals`). Het
-     resultaat: hoofdstukregels met een lege bedragkolom en daarna alleen het eindtotaal. De HTML-afdruk
-     (`printService.ts`) is hersteld; Rust nog niet. Voorstel: toon bij alleen-hoofdstuktotalen `item.total` op
-     de hoofdstukregels. — B
-
-131. **Secties "Opties" komen nooit in de offerte-PDF; introteksten en regelomschrijvingen vallen weg.**
-     `src-tauri/src/reports/offerte.rs:81-88` en `243-300` behandelen alleen technisch/meerwerk/opdrachtgever/
-     vrij; `OfferteTab.tsx:219` en `OfferteView.tsx:167` maken wel `opties` aan. Tweede controle: klopt, maar
-     overdreven: technisch drukt intro en omschrijvingen wél af (`OfferteTab.tsx:24`). Voorstel: een tak voor
-     `opties` toevoegen; de introtekst en omschrijvingen afdrukken. — B
-
-132. **"Geldig voor N dagen" verdwijnt als de tekst van de voorwaarden leeg is.** `offerte.rs:122-136`. Afgeleid
-     uit de code. Voorstel: de alinea over de geldigheid uit het `voorwaarden`-blok halen. — S
-
 137. **De sjabloonkeuzelijst vervangt de hele offerte zonder bevestiging of undo** (`OfferteTab.tsx:309-320`).
      Met minder zekerheid gemeld. — S
-
-138. **In donkere modus blijft de achtergrond van `:root` mogelijk donker bij afdrukken op het web**
-     (`src/services/print/browserPrint.ts:27-30`; de printstijl zet alleen hoogte en overflow van `html` en
-     `body` terug). Niet getest. (Het eerste deel van dit punt, de witte totaalregel van het IFC-rapport, is
-     hersteld.) — S
-
-141. **De inhoud van de offerte-PDF begint 15 mm te hoog en valt over het briefhoofd.**
-     `src-tauri/src/reports/offerte.rs:58-59` maakt het frame met `Rect::new(margin_left, margin_bottom, …)`,
-     terwijl `openaec-layout` vanaf de bovenkant van de pagina meet. Dezelfde fout is in `generator.rs` al
-     hersteld (commit 45e8f0b), de offerte is toen overgeslagen. Nagespeeld: de eerste regel staat op 27,8 mm
-     in plaats van ongeveer 40 mm van de bovenrand. Voorstel: `margin_top` meegeven. — B
 
 142. **Een `<` in een alinea wist tekst in de PDF, en een gesplitste alinea verliest haar regeleinden.**
      `libs/openaec-reports` → `openaec-layout/src/paragraph.rs:79-91` (`strip_tags`) ziet alles van `<` tot `>`
@@ -157,30 +122,17 @@ stand van `main` op die datum.
      inspringing gemeten: in een kolom van 100 pt werd een regel ongeveer 121 pt breed. Voorstel: eerst op `'\n'`
      splitsen en per deel afbreken; vervolgregels mét inspringing meten. — B
 
-146. **Het percentage van een betalingstermijn in de offerte-PDF volgt de rapporttaal niet.** `offerte.rs:98`
-     formatteert met `{}`, wat `12.5%` geeft in een Nederlandse offerte. — S
-
-147. **Hoofdstukkoppen in de Bouw 1-PDF kunnen los onderaan een pagina blijven staan.** In
-     `tenants/bouw1/begroting.typ:107-109` staat de kop als losse `text()` vóór de tabel, zonder iets dat hem bij de
-     tabel houdt. Voorstel: `block(sticky: true)`. — S
-
 148. **In `openaec-layout` doen afbeeldingsuitlijning en zebrastrepen het niet goed.**
      `image_flowable.rs:125-126` rekent midden en rechts uit als `x + w/2 - w/2` en `x + w - w`, dus altijd `x`
      (alleen gebruikt door `openaec-core`/`gen_pdf`, niet door de app). In `table.rs` beginnen gesplitste tabellen
      na een paginawissel weer bij rij 0, wat alleen telt bij gestreepte tabelstijlen. — S
 
-283. **Losse regels zonder hoofdstuk verdwijnen uit de PDF-tabel bij "alleen hoofdstuktotalen"**, maar tellen
-     wel mee in het totaal (`shows_row`, `reports/mod.rs:60`); de "kostprijs"-regel in `generator.rs:835`
-     telt alleen hoofdstukken. Hoofdstuk 1000 + losse regel 500 toont 1000 en een totaal van 1500. — S
-
-284. **Afronding in de Rust-staart kiest `staartDoelbedrag` vóór `staartVastBedrag`**, de app andersom
-     (`staart.rs:140`). Alleen bereikbaar als beide gezet zijn (MCP of een bewerkt bestand). — S
-
-291. **`gen_pdf` (ontwikkeltool) maakt bij Bouw 1 een PDF zonder tekst op een schone checkout.**
-     `src-tauri/src/bin/gen_pdf.rs:186-197` laat openaec-core Arial uit `tenants/bouw1/fonts` lezen; die map
-     werd tot #99 door de app zelf gevuld. De app gebruikt het niet, maar de losse MCP-server wel: `export_pdf`
-     (`mcp-server/src/index.ts:1555`) roept `gen_pdf` aan, standaard met Bouw 1. Voorstel: naar Liberation Sans
-     laten wijzen of het Bouw 1-pad weghalen. — S
+304. **In de Bouw 1- en Bouw 2-PDF staat een losse regel zonder hoofdstuk onder het naastliggende hoofdstuk,
+     en zonder enig hoofdstuk staat er niets in de tabel.** `src-tauri/src/reports/bouw1.rs` en `ibis.rs`
+     (`build_bouw1_data`, `build_ibis_data`) verzamelen rijen per hoofdstuk van niveau 0: een losse regel vóór het
+     eerste hoofdstuk komt in dat hoofdstuk terecht, een losse regel erna in het laatste, buiten het subtotaal
+     van dat hoofdstuk. Is er geen hoofdstuk, dan worden de rijen niet afgedrukt; de totalen kloppen wel.
+     Gezien in de code bij de fix van knownbug 283. Voorstel: losse regels in een eigen blok zonder kop. — S
 
 292. **Rapporten in 6 talen tonen hun labels niet: ja, zh, ko, lo, hi en ta.** Geen ingebouwd lettertype
      heeft die schriften, en dat was vóór #99 op Windows ook al zo (Arial en Segoe UI evenmin). De labels en
@@ -190,12 +142,13 @@ stand van `main` op die datum.
      kiezen van zo'n rapporttaal. Lettertypen meeleveren kost veel: CJK alleen al is meer dan 15 MB. —
      B (cmap-vergelijking per rapporttaal)
 
-293. **Typst-rapporten zetten Arabische, Perzische, Urdu en Hebreeuwse regels links uitgelijnd en van links
-     naar rechts.** De woorden zelf zijn goed (aan elkaar, van rechts naar links), maar `begroting.typ` en
-     `ibis.typ` zetten geen `lang` of `dir`, en `reportI18n.ts:142` haalt de richtingstekens weg. Een label
-     met een Latijns stuk (zoals "Bouw 1") of een valuta met punt (د.إ.) staat daardoor in de verkeerde
-     volgorde voor wie van rechts naar links leest. Voorstel: `text(dir: rtl)` voor ar, fa, ur en he. — S
-     (uit de Typst-bronnen afgeleid, niet nagespeeld)
+293. **In Typst-rapporten in het Arabisch, Perzisch, Urdu en Hebreeuws kan een bedrag of getal met een
+     Latijns stuk in de verkeerde volgorde staan.** De regels en kolommen lopen nu van rechts naar links
+     (`begroting.typ` en `ibis.typ` zetten `text(lang: …)` uit de rapporttaal). Wat overblijft:
+     `src/i18n/reportI18n.ts` (`normalizeSpaces`) haalt de richtingstekens uit de bedrag- en procentpatronen,
+     zodat een valuta met punt (د.إ.) of een label met een Latijns stuk door het bidi-algoritme anders kan
+     komen te staan dan een lezer verwacht. Nagespeeld met een Nederlands bedragpatroon in een Arabisch
+     rapport: "€ 800,00" staat er als "800,00 €". Niet beoordeeld door iemand die een van deze talen leest. — S
 
 294. **openaec-layout-rapporten zetten Arabisch, Bengaals en Thai niet goed.** Werkbeschrijving, hoofd- en
      onderaanneming, inschrijfstaat, nacalculatie en offerte tekenen elk teken los, van links naar rechts
@@ -328,9 +281,6 @@ stand van `main` op die datum.
 
 ## Prestaties
 
-222. **Rapportvoorbeeld en WPCalc-export bevriezen het venster.** `reports/mod.rs:443-471` en
-     `wpcalc_export.rs:556` zijn synchrone `fn`-commands die op de hoofdthread draaien. Voorstel: `async fn` +
-     `spawn_blocking`, zoals `save_project_atomic` al doet. — S
 
 224. **Bulkacties herberekenen de hele begroting één keer per regel.** Lussen die `updateItem`/`deleteItem`
      aanroepen in `useGridNavigation.ts:196-203`, `useKeyboardShortcuts.ts:107-109`,
@@ -361,16 +311,11 @@ stand van `main` op die datum.
      nog "acceptance pending" (niet nagegaan of dat nog klopt); offline- en hosted-gebruikers zien alleen deze
      lijst. — B
 
-299. **De lijst cloudbestanden toont datum en tijd altijd in Nederlandse notatie.**
-     `src/components/backstage/CloudPanel.tsx:123-124` (`toLocaleDateString('nl-NL')`,
-     `toLocaleTimeString('nl-NL')`). Gezien in de code, bij de fix van knownbug 228 (zelfde fout in
-     `OfferteTab.tsx`). Voorstel: `i18n.language` gebruiken, zoals `PriceLibraryPanel.tsx:102`. — S
-
-300. **De offerteknop `ribbon:offerte.termijnen` zegt in veel talen "voorwaarden" in plaats van betaaltermijnen.**
-     EN "Terms", MS "Terma", BN, EL, HI, HU, TA en TR ook "voorwaarden/condities"; CS/SK "Termíny" betekent
-     eerder data of deadlines. De knop opent de betalingstermijnen (`__termijnen`). Gezien in de vertalingen bij
-     de fix van knownbug 245 (DE/PL). Voorstel: per taal het woord van
-     `common:workspace.quotationDefaults.payments` gebruiken (EN "Payment schedule"). — S
+300. **De offerteknop `ribbon:offerte.termijnen` zegt in het Kroatisch, Roemeens en Laotiaans mogelijk "data" of
+     "deadlines" in plaats van betaaltermijnen.** HR "Rokovi", RO "Termene", LO "ກຳນົດເວລາ". De knop opent de
+     betalingstermijnen (`__termijnen`). De talen uit de eerste melding (EN, MS, BN, EL, HI, HU, TA, TR, CS, SK)
+     gebruiken nu het woord van `common:workspace.quotationDefaults.payments`; deze drie zijn niet door een
+     spreker beoordeeld en daarom niet gewijzigd. — S
 
 ## Wensen en open taken (geen bug)
 

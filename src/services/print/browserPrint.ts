@@ -26,6 +26,7 @@ export async function printHtmlInPage(html: string): Promise<void> {
   const style = document.createElement('style');
   style.media = 'print';
   style.textContent = [...parsed.querySelectorAll('style')].map(el => el.textContent).join('\n') + `
+    :root { background:#fff !important; color-scheme:light !important; }
     html, body { height:auto !important; overflow:visible !important; }
     body > :not(.ocs-print-root) { display:none !important; }
     .ocs-print-root { display:block !important; }`;

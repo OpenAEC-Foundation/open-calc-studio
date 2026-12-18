@@ -68,6 +68,7 @@ export function reportRequestItems(items: CostItem[]) {
     staartPercentage: item.staartPercentage,
     staartBasis: item.staartBasis ?? null,
     staartDoelbedrag: item.staartDoelbedrag ?? null,
+    staartVastBedrag: item.staartVastBedrag ?? null,
     // Btw: per-onderdeel tarief en de handmatige laag-grondslag
     staartBtwBasis: item.staartBtwBasis ?? null,
     btwTarief: item.btwTarief ?? null,

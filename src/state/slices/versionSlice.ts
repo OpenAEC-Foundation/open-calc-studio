@@ -1,7 +1,8 @@
 import { uiText } from '../../i18n/uiText';
 import type { StateCreator } from 'zustand';
 import type { ProjectSnapshot, SnapshotDiff, CostItem } from '@/types/costModel';
-import { getStaartBreakdown } from '@/services/calculation/calculator';
+import { estimateTotals } from '@/services/grid/estimateTotals';
+import { variantCalculatedItems } from '@/services/grid/variantTotals';
 
 function genId(): string {
   return `snap_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
@@ -104,9 +105,11 @@ export const createVersionSlice: StateCreator<VersionSlice> = (set, get) => {
     const now = new Date();
     const defaultLabel = label || uiText('versions.version', "Version {{p0}}", { p0: fmtDate(now) });
 
-    // Aanneemsom excl. btw, dus inclusief de staart (opslagen, risico, winst,
-    // afronding); voorheen alleen de som van de hoofdstukken (directe kosten).
-    const totaalExclBtw = getStaartBreakdown(state.items as CostItem[]).aanneemsomExcl;
+    // Totaal excl. btw zoals het grid en de projectgegevens het tonen
+    // (estimateTotals): directe kosten, alle opslagen (ook ukk/ak/wr) en de
+    // afronding, over de gekozen variant.
+    const items = state.items as CostItem[];
+    const totaalExclBtw = estimateTotals(state.schedule ? variantCalculatedItems(items, state.schedule) : items).excl;
 
     const snapshot: ProjectSnapshot = {
       id: genId(),

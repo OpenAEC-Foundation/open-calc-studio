@@ -4,6 +4,16 @@ Volledige release-informatie: [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48
 
 ## Nog niet uitgebracht
 
+- **Versies:** het totaal excl. btw van een opgeslagen versie telt nu ook de opslagen oude stijl en de afronding mee, over de gekozen variant, zoals het totaal onder het grid.
+- **Rapporten, alleen hoofdstuktotalen:** Hoofdaanneming toont het bedrag nu op de hoofdstukregel in de PDF. Een losse regel zonder hoofdstuk blijft in de tabel staan (PDF en afdruk) en telt mee in "Subtotaal directe kosten" en het totaal.
+- **Rapporten, afronding:** staat op de afrondingsregel zowel een vast bedrag als een doelbedrag, dan rekent de PDF met het vaste bedrag, net als de app.
+- **Offerte-PDF:** de inhoud begint onder het briefhoofd (40 mm van de bovenrand). Secties "Opties" worden afgedrukt; meerwerk en "door opdrachtgever" drukken hun introtekst af en vrije secties de omschrijving per onderdeel. "Geldig voor N dagen" staat er ook zonder voorwaardentekst. Het percentage van een betalingstermijn volgt de notatie van de rapporttaal (12,5%).
+- **Bouw 1- en Bouw 2-PDF:** in het Arabisch, Perzisch, Urdu en Hebreeuws lopen tekst en kolommen van rechts naar links. In de Bouw 1-PDF blijft een hoofdstukkop bij zijn tabel en staat hij niet meer los onderaan een pagina.
+- **Rapportvoorbeeld en export:** PDF-rapporten, het voorbeeld en de database-export rekenen op de achtergrond; het venster blijft reageren.
+- **Afdrukken op het web:** in donkere modus is de pagina-achtergrond bij afdrukken wit.
+- **OpenAEC Cloud:** datum en tijd in de bestandslijst volgen de taal van de app.
+- **Offerte:** de knop voor de betalingstermijnen heet in het Engels "Payment schedule" en zegt ook in het Maleis, Bengaals, Grieks, Hindi, Hongaars, Tamil, Turks, Tsjechisch en Slowaaks niet meer "voorwaarden" of "data".
+- **Ontwikkeltool `gen_pdf`:** de standaardhuisstijl gebruikt het meegeleverde lettertype Liberation Sans, zodat de PDF op een schone checkout tekst bevat.
 - **Sneller bewerken van grote begrotingen:** een ongedaan-stap bewaart de
   stand zelf in plaats van er een volledige kopie van te maken. Bij 20.000
   regels kostte dat per bewerking tientallen tot honderden milliseconden en

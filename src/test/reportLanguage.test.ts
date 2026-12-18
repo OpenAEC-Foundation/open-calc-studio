@@ -176,6 +176,12 @@ describe('rapportlabels voor de Rust/Typst-generators', () => {
     expect(es.labels['units.uur']).toBe('h');
   });
 
+  it('getReportRequestLocale stuurt de taalcode mee voor de leesrichting (knownbug 293)', async () => {
+    for (const lang of ['ar', 'fa', 'ur', 'he', 'es']) {
+      expect((await getReportRequestLocale(lang)).language).toBe(lang);
+    }
+  });
+
   it('en- en nl-report.json hebben exact dezelfde keys', () => {
     expect(flatKeys(nlReport).sort()).toEqual(flatKeys(enReport).sort());
   });
