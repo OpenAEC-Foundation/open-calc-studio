@@ -10,6 +10,8 @@ const colToField = columnFieldKey;
 
 interface Props {
   item: CostItem;
+  /** Voorvoegsel voor de id van de actieve cel, waar het grid met aria-activedescendant naar wijst. */
+  gridId?: string;
   rowIndex: number;
   activeRow: number;
   activeCol: number;
@@ -45,7 +47,7 @@ interface Props {
 }
 
 export const GridRow: React.FC<Props> = React.memo(
-  ({ item, rowIndex, activeRow, activeCol, isSelected, isChanged, changeMode, changedFields, hideTotal, hasChildren, isChapterFooter, rowHeight, columns, columnWidths, resourceTotals, cellSelectionMinRow, cellSelectionMaxRow, cellSelectionMinCol, cellSelectionMaxCol, dropHintPosition, isDragging, onCellClick, onCellDoubleClick, onCellMouseDown, onCellMouseEnter, onToggleCollapse, onAddRow, onPointerDownRow }) => {
+  ({ item, gridId, rowIndex, activeRow, activeCol, isSelected, isChanged, changeMode, changedFields, hideTotal, hasChildren, isChapterFooter, rowHeight, columns, columnWidths, resourceTotals, cellSelectionMinRow, cellSelectionMaxRow, cellSelectionMinCol, cellSelectionMaxCol, dropHintPosition, isDragging, onCellClick, onCellDoubleClick, onCellMouseDown, onCellMouseEnter, onToggleCollapse, onAddRow, onPointerDownRow }) => {
     const { t } = useTranslation();
     const isActiveRow = rowIndex === activeRow;
     // Cel-modus: alleen de gewijzigde cellen kleuren; rij-modus: de hele regel.
@@ -75,11 +77,15 @@ export const GridRow: React.FC<Props> = React.memo(
         className={className}
         data-row-index={rowIndex}
         data-grid-item-id={item.id}
+        role="row"
+        aria-rowindex={rowIndex + 2}
+        aria-selected={isSelected || undefined}
         style={{ height: rowHeight, position: 'relative', width: rowWidth, minWidth: rowWidth }}
       >
         {canDrag && onPointerDownRow && (
           <div
             className="grid-row-drag-handle"
+            aria-hidden="true"
             onPointerDown={(e) => onPointerDownRow(e, rowIndex, item.id)}
             onClick={(e) => { e.stopPropagation(); onCellClick(rowIndex, 0, e.shiftKey); }}
             title={t('grid:row.dragHandleTitle')}
@@ -103,6 +109,11 @@ export const GridRow: React.FC<Props> = React.memo(
           return (
             <div
               key={col.key}
+              role="gridcell"
+              aria-colindex={colIndex + 1}
+              aria-hidden={(columnWidths[colIndex] ?? col.width) === 0 || undefined}
+              id={gridId && isActiveRow && colIndex === activeCol ? `${gridId}-active` : undefined}
+              aria-selected={(isActiveRow && colIndex === activeCol) || isCellInSelection || undefined}
               onClick={(e) => onCellClick(rowIndex, colIndex, e.shiftKey)}
               onDoubleClick={() => onCellDoubleClick(rowIndex, colIndex)}
               onMouseDown={(e) => { if (e.button === 0) onCellMouseDown(rowIndex, colIndex, e.shiftKey); }}
@@ -130,6 +141,7 @@ export const GridRow: React.FC<Props> = React.memo(
           <button
             className="grid-row-add-btn"
             title={t('addRow')}
+            aria-label={t('addRow')}
             onClick={(e) => { e.stopPropagation(); onAddRow(rowIndex); }}
           >+</button>
         )}

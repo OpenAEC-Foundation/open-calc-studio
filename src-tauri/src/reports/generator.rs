@@ -55,6 +55,56 @@ struct Col {
     width_mm: f64,
 }
 
+/// Kleinste breedte die de omschrijving houdt als getalkolommen groeien.
+const MIN_DESCRIPTION_MM: f64 = 35.0;
+
+/// Verbreedt de getalkolommen tot hun breedste cel op één regel past. De vaste
+/// breedtes zijn gekozen voor bedragen in euro's; een bedrag in een valuta met
+/// een lang teken of veel cijfers brak anders af over twee regels of liep de
+/// kolom ernaast in. De ruimte komt van de omschrijving, die minstens
+/// `MIN_DESCRIPTION_MM` houdt; is er niet genoeg, dan groeit elke kolom naar
+/// verhouding. `measure_mm` geeft de breedte van een celtekst inclusief de
+/// celopvulling.
+fn fit_amount_columns(
+    columns: &[Col],
+    widths_mm: &[f64],
+    rows: &[Vec<String>],
+    measure_mm: &mut dyn FnMut(&str) -> f64,
+) -> Vec<f64> {
+    let mut widths = widths_mm.to_vec();
+    let Some(desc_idx) = columns.iter().position(|c| c.key == "description") else {
+        return widths;
+    };
+    let mut extra = vec![0.0_f64; widths.len()];
+    for (i, col) in columns.iter().enumerate() {
+        if !matches!(col.key, "quantity" | "unitPrice" | "normUnitPrice" | "total") {
+            continue;
+        }
+        let needed = rows
+            .iter()
+            .filter_map(|r| r.get(i))
+            .filter(|t| !t.is_empty())
+            .map(|t| measure_mm(t))
+            .fold(0.0_f64, f64::max);
+        if needed > widths[i] {
+            extra[i] = needed - widths[i];
+        }
+    }
+    let wanted: f64 = extra.iter().sum();
+    if wanted <= 0.0 {
+        return widths;
+    }
+    let available = (widths[desc_idx] - MIN_DESCRIPTION_MM).max(0.0);
+    let share = if wanted > available { available / wanted } else { 1.0 };
+    let mut taken = 0.0;
+    for (i, e) in extra.iter().enumerate() {
+        widths[i] += e * share;
+        taken += e * share;
+    }
+    widths[desc_idx] -= taken;
+    widths
+}
+
 fn get_columns(view: &str, show_hoeveelheid: bool) -> Vec<Col> {
     let qty_keys: &[&str] = &["quantity", "unit", "unitPrice", "normUnitPrice"];
     let cols: Vec<Col> = match view {
@@ -183,6 +233,29 @@ fn row_font_for(item: &CostItem) -> Option<RowOverride> {
 /// (zoals de referentie-opmaak), lege string bij 0.
 fn fmt_bedrag(nf: &NumberFormat, value: f64) -> String {
     nf.opt_number(Some(value))
+}
+
+fn chapter_totals_only(request: &ReportRequest) -> bool {
+    request.schedule.report_chapter_totals_only.unwrap_or(false)
+}
+
+/// Bedragcel ("total" of "unitPrice") op een hoofdstukregel in de
+/// besteksopmaak. Hoofdaanneming toont bedragen in de subtotalen per
+/// paragraaf en laat de hoofdstukregel leeg; met "alleen hoofdstuktotalen"
+/// zijn er geen posten en dus geen subtotalen, dan staat het bedrag op de
+/// hoofdstukregel zelf.
+fn chapter_amount_cell(request: &ReportRequest, item: &CostItem, key: &str) -> String {
+    let subtotals_below = request.report_view == "hoofdaanneming" && !chapter_totals_only(request);
+    match key {
+        "total" if !subtotals_below => fmt_bedrag(&request.number_format, item.total),
+        _ => String::new(),
+    }
+}
+
+/// Totaal van de getoonde tabel: de regels op het hoogste niveau, dus ook
+/// losse regels zonder hoofdstuk.
+fn shown_total(rows: &[&CostItem]) -> f64 {
+    rows.iter().filter(|i| i.parent_id.is_none()).map(|i| i.total).sum()
 }
 
 /// Inspring in de omschrijving-kolom per hiërarchie-diepte.
@@ -676,7 +749,9 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
         || request.report_view == "inschrijfstaat";
     let use_chapter_subtotals = request.report_view == "hoofdaanneming";
     // Rapportoptie: alleen subtotaal-bedragen tonen (hoeveelheden blijven)
+    // (niet bij alleen hoofdstuktotalen: dan zijn er geen subtotaalregels)
     let hide_line_amounts = use_chapter_subtotals
+        && !chapter_totals_only(request)
         && request.schedule.report_amounts_subtotals_only.unwrap_or(false);
     let has_total_col = columns.iter().any(|c| c.key == "total");
 
@@ -723,6 +798,15 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
         }
     };
 
+    // Getalkolommen passend maken voor het breedste bedrag (vet gemeten: de
+    // subtotalen zijn vet en dus het breedst).
+    let mut measure_cell_mm = |text: &str| -> f64 {
+        let mut reg = fonts.lock().unwrap_or_else(|e| e.into_inner());
+        let Some(id) = reg.get(&table_style.header_font_name) else { return 0.0 };
+        let text_pt = f64::from(reg.text_width(id, text, table_style.font_size).0);
+        let pad_pt = f64::from(table_style.cell_padding.left.0 + table_style.cell_padding.right.0);
+        (text_pt + pad_pt + 1.0) * 25.4 / 72.0
+    };
     if clean_view && !filtered.is_empty() {
         // Eén doorlopende tabel in besteksopmaak: inspringende omschrijvingen,
         // hoofdstukken vet / paragrafen vet-cursief / opmerkingen cursief, en
@@ -775,10 +859,7 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
                         "description" => {
                             format!("{}{}", indent_for(item.depth), item.description)
                         }
-                        // Hoofdaanneming: geen bedragen naast hoofdstukregels —
-                        // die staan in de subtotalen per paragraaf.
-                        "total" | "unitPrice" if use_chapter_subtotals => String::new(),
-                        "total" => fmt_bedrag(nf, item.total),
+                        "total" | "unitPrice" => chapter_amount_cell(request, item, col.key),
                         // S-kolom (V/N) alleen op posten, niet op hoofdstukken
                         "verrekenbaar" => String::new(),
                         key => get_cell_value(request, item, key),
@@ -831,8 +912,9 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
             }
         }
 
+        let fitted = fit_amount_columns(&columns, &col_widths, &body_rows, &mut measure_cell_mm);
         let table = Table::new(headers.clone(), body_rows)
-            .with_col_widths_mm(col_widths.clone())
+            .with_col_widths_mm(fitted)
             .with_style(table_style.clone())
             .with_row_overrides(overrides)
             .with_col_alignments(col_alignments.clone())
@@ -840,8 +922,9 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
         flowables.push(Box::new(table));
     } else {
         // Standard table for other views
+        let fitted = fit_amount_columns(&columns, &col_widths, &rows, &mut measure_cell_mm);
         let table = Table::new(headers.clone(), rows)
-            .with_col_widths_mm(col_widths.clone())
+            .with_col_widths_mm(fitted)
             .with_style(table_style.clone())
             .with_col_alignments(col_alignments.clone())
             .with_repeat_header(true);
@@ -852,11 +935,9 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
     if show_staart {
         flowables.push(Box::new(Spacer::from_mm(4.0)));
 
-        // Kostprijs subtotal
-        let kostprijs: f64 = filtered.iter()
-            .filter(|i| i.row_type == "chapter" && i.depth == 0)
-            .map(|i| i.total)
-            .sum();
+        // Kostprijs subtotal: alle directe kosten, ook losse regels zonder
+        // hoofdstuk (zoals het totaal in de app).
+        let kostprijs: f64 = super::direct_totaal(&request.items);
 
         flowables.push(Box::new(Paragraph::new(
             &format!("{}: {}", request.lbl("totals.directCosts", "Subtotaal directe kosten (Kostprijs)"), nf.currency(kostprijs)),
@@ -963,10 +1044,7 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
         }
     } else if has_total_col {
         // Simple total row for views without staart
-        let grand_total: f64 = filtered.iter()
-            .filter(|i| i.row_type == "chapter" && i.depth == 0)
-            .map(|i| i.total)
-            .sum();
+        let grand_total: f64 = shown_total(&filtered);
 
         if grand_total != 0.0 {
             flowables.push(Box::new(Spacer::from_mm(4.0)));
@@ -1024,6 +1102,60 @@ mod tests {
         .expect("ReportRequest parsen")
     }
 
+    /// Een lang bedrag krijgt de ruimte van de omschrijving; korte bedragen
+    /// laten de vaste breedtes staan.
+    #[test]
+    fn getalkolommen_groeien_mee_met_het_breedste_bedrag() {
+        let cols = get_columns("hoofdaanneming", true);
+        let total = cols.iter().position(|c| c.key == "total").unwrap();
+        let desc = cols.iter().position(|c| c.key == "description").unwrap();
+        let base: Vec<f64> = cols.iter().map(|c| if c.width_mm == 0.0 { 80.0 } else { c.width_mm }).collect();
+        // 2 mm per teken, als eenvoudige maat.
+        let mut measure = |t: &str| t.chars().count() as f64 * 2.0;
+        let row = |amount: &str| {
+            let mut r = vec![String::new(); cols.len()];
+            r[desc] = "een heel lange omschrijving die niet meetelt voor de bedragkolom".into();
+            r[total] = amount.into();
+            r
+        };
+
+        let kort = fit_amount_columns(&cols, &base, &[row("€ 800,00")], &mut measure);
+        assert_eq!(kort, base);
+
+        let lang = fit_amount_columns(&cols, &base, &[row("€ 800,00"), row("MX$ 123.456.789,00")], &mut measure);
+        assert!((lang[total] - 36.0).abs() < 1e-9, "{:?}", lang);
+        assert!((lang[desc] - (80.0 - (36.0 - base[total]))).abs() < 1e-9, "{:?}", lang);
+        let som = |w: &[f64]| w.iter().sum::<f64>();
+        assert!((som(&lang) - som(&base)).abs() < 1e-9);
+    }
+
+    /// Is er te weinig ruimte, dan houdt de omschrijving haar minimum en blijft
+    /// de tabel even breed.
+    #[test]
+    fn omschrijving_houdt_een_minimumbreedte() {
+        let cols = get_columns("hoofdaanneming", true);
+        let total = cols.iter().position(|c| c.key == "total").unwrap();
+        let desc = cols.iter().position(|c| c.key == "description").unwrap();
+        let base: Vec<f64> = cols.iter().map(|c| if c.width_mm == 0.0 { 40.0 } else { c.width_mm }).collect();
+        let mut measure = |_: &str| 100.0;
+        let mut r = vec![String::new(); cols.len()];
+        r[total] = "x".into();
+        let w = fit_amount_columns(&cols, &base, &[r], &mut measure);
+        assert!((w[desc] - MIN_DESCRIPTION_MM).abs() < 1e-9, "{:?}", w);
+        assert!((w[total] - (base[total] + 5.0)).abs() < 1e-9, "{:?}", w);
+        assert!((w.iter().sum::<f64>() - base.iter().sum::<f64>()).abs() < 1e-9);
+    }
+
+    /// Het hele rapport bouwt ook met bedragen van twaalf cijfers.
+    #[test]
+    fn rapport_met_heel_grote_bedragen_bouwt() {
+        let mut lang = request("hoofdaanneming", serde_json::json!({}));
+        lang.items[0].total = 987_654_321_987.65;
+        lang.items[1].total = 987_654_321_987.65;
+        lang.items[1].unit_price = 98_765_432_198.76;
+        assert!(generate_bytes(&lang).is_ok());
+    }
+
     #[test]
     fn kolomkoppen_titels_en_eenheden_volgen_labels() {
         let nl = request("inschrijfstaat", serde_json::json!({}));
@@ -1045,6 +1177,39 @@ mod tests {
         // Niet-vertaalde keys vallen terug op Nederlands
         assert!(heads.contains(&"Hoeveelheid"));
         assert_eq!(get_cell_value(&en, &en.items[1], "unit"), "h");
+    }
+
+    #[test]
+    fn alleen_hoofdstuktotalen_toont_bedrag_op_hoofdstukregel() {
+        // Hoofdaanneming: het bedrag staat in het subtotaal onder de posten.
+        let mut req = request("hoofdaanneming", serde_json::json!({}));
+        assert_eq!(chapter_amount_cell(&req, &req.items[0], "total"), "");
+        // Zonder posten is er geen subtotaal: bedrag op de hoofdstukregel.
+        req.schedule.report_chapter_totals_only = Some(true);
+        assert_eq!(chapter_amount_cell(&req, &req.items[0], "total"), "800,00");
+        assert_eq!(chapter_amount_cell(&req, &req.items[0], "unitPrice"), "");
+        // Andere besteksrapporten tonen het hoofdstukbedrag altijd.
+        let ins = request("inschrijfstaat", serde_json::json!({}));
+        assert_eq!(chapter_amount_cell(&ins, &ins.items[0], "total"), "800,00");
+        assert_eq!(&generate_bytes(&req).expect("PDF")[0..4], b"%PDF");
+    }
+
+    #[test]
+    fn losse_regel_zonder_hoofdstuk_telt_mee_in_tabeltotaal() {
+        let mut req = request("onderaanneming", serde_json::json!({}));
+        req.items.push(serde_json::from_value(serde_json::json!({
+            "id": "los", "description": "losse post", "rowType": "begrotingspost",
+            "depth": 0, "parentId": null, "total": 500.0
+        })).unwrap());
+        req.schedule.report_chapter_totals_only = Some(true);
+        let filtered: Vec<&CostItem> = filter_items(&req.items, &req.report_view)
+            .into_iter()
+            .filter(|i| req.shows_row(i))
+            .collect();
+        // Hoofdstuk 800 + losse post 500: beide in de tabel, totaal 1300.
+        assert_eq!(filtered.iter().map(|i| i.id.as_str()).collect::<Vec<_>>(), ["ch1", "los"]);
+        assert_eq!(shown_total(&filtered), 1300.0);
+        assert_eq!(crate::reports::direct_totaal(&req.items), 1300.0);
     }
 
     #[test]

@@ -42,10 +42,12 @@ export const GridHeader: React.FC = () => {
       const column = columns[index];
       const startWidth = getColumnWidth(columnWidths, gridView, column);
       resizing.current = { column, startX, startWidth };
+      const rtl = getComputedStyle(e.currentTarget as HTMLElement).direction === 'rtl';
 
       const handleMouseMove = (me: MouseEvent) => {
         if (!resizing.current) return;
-        const diff = me.clientX - resizing.current.startX;
+        // Rechts-naar-links: de greep zit aan de linkerkant van de kolom, dus naar links slepen maakt breder.
+        const diff = (me.clientX - resizing.current.startX) * (rtl ? -1 : 1);
         setColumnWidth(resizing.current.column, resizing.current.startWidth + diff);
       };
 
@@ -116,13 +118,16 @@ export const GridHeader: React.FC = () => {
     return s + getColumnWidth(columnWidths, gridView, col);
   }, 0);
   return (
-    <div className="grid-header" style={{ height: headerHeight, width: headerWidth, minWidth: headerWidth }}>
+    <div className="grid-header" role="row" aria-rowindex={1} style={{ height: headerHeight, width: headerWidth, minWidth: headerWidth }}>
       {columns.map((col, i) => {
         const hidden = isHidden(col);
         return (
           <div
             key={col.key}
             className={`grid-header-cell${selectedColumns.includes(col.key) ? ' is-selected' : ''}`}
+            role="columnheader"
+            aria-colindex={i + 1}
+            aria-hidden={hidden || undefined}
             style={{ width: hidden ? 0 : getColumnWidth(columnWidths, gridView, col), padding: hidden ? 0 : undefined, borderRightWidth: hidden ? 0 : undefined, height: headerHeight, overflow: 'hidden', position: 'relative' }}
             title={col.tooltip}
             onClick={(e) => handleHeaderClick(e, col)}
@@ -132,6 +137,7 @@ export const GridHeader: React.FC = () => {
             {col.abbr && <span className="grid-header-abbr">({col.abbr})</span>}
             <div
               className="grid-header-resize"
+              aria-hidden="true"
               onMouseDown={(e) => handleMouseDown(e, i)}
               onDoubleClick={(e) => { e.stopPropagation(); autoFitColumn(i); }}
             />

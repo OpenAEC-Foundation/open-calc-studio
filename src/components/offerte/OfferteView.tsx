@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
 import CostItemPicker from '@/components/common/CostItemPicker';
@@ -10,6 +10,7 @@ import './OfferteView.css';
 
 export function OfferteView() {
   const { t } = useTranslation('common');
+  const fieldId = useId();
   const offerte = useAppStore(s => s.offerte);
   const activeSectionId = useAppStore(s => s.activeSectionId);
   const setActiveSectionId = useAppStore(s => s.setActiveSectionId);
@@ -183,24 +184,24 @@ export function OfferteView() {
             <div className="offerte-meta-editor">
               <h3>{t("offerte.quotationDetails")}</h3>
               <div className="offerte-form-grid">
-                <label>{t("offerte.quotationNumber")}</label>
-                <input value={offerte.offerteNummer} onChange={e => setOfferteField({ offerteNummer: e.target.value })} placeholder="AC247" />
-                <label>{t("offerte.date")}</label>
-                <input type="date" value={offerte.offerteDatum} onChange={e => setOfferteField({ offerteDatum: e.target.value })} />
-                <label>{t("offerte.validityDays")}</label>
-                <ValidityDaysInput value={offerte.geldigheid} onChange={geldigheid => setOfferteField({ geldigheid })} />
+                <label htmlFor={`${fieldId}-number`}>{t("offerte.quotationNumber")}</label>
+                <input id={`${fieldId}-number`} value={offerte.offerteNummer} onChange={e => setOfferteField({ offerteNummer: e.target.value })} placeholder="AC247" />
+                <label htmlFor={`${fieldId}-date`}>{t("offerte.date")}</label>
+                <input id={`${fieldId}-date`} type="date" value={offerte.offerteDatum} onChange={e => setOfferteField({ offerteDatum: e.target.value })} />
+                <label htmlFor={`${fieldId}-validity`}>{t("offerte.validityDays")}</label>
+                <ValidityDaysInput id={`${fieldId}-validity`} value={offerte.geldigheid} onChange={geldigheid => setOfferteField({ geldigheid })} />
               </div>
 
               <h4>{t("offerte.addressee")}</h4>
               <div className="offerte-form-grid">
-                <label>{t("offerte.name")}</label>
-                <input value={offerte.geadresseerde.naam} onChange={e => setGeadresseerde({ naam: e.target.value })} />
-                <label>{t("offerte.address")}</label>
-                <input value={offerte.geadresseerde.adres} onChange={e => setGeadresseerde({ adres: e.target.value })} />
-                <label>{t("offerte.postalCode")}</label>
-                <input value={offerte.geadresseerde.postcode} onChange={e => setGeadresseerde({ postcode: e.target.value })} />
-                <label>{t("offerte.city")}</label>
-                <input value={offerte.geadresseerde.plaats} onChange={e => setGeadresseerde({ plaats: e.target.value })} />
+                <label htmlFor={`${fieldId}-name`}>{t("offerte.name")}</label>
+                <input id={`${fieldId}-name`} value={offerte.geadresseerde.naam} onChange={e => setGeadresseerde({ naam: e.target.value })} />
+                <label htmlFor={`${fieldId}-address`}>{t("offerte.address")}</label>
+                <input id={`${fieldId}-address`} value={offerte.geadresseerde.adres} onChange={e => setGeadresseerde({ adres: e.target.value })} />
+                <label htmlFor={`${fieldId}-postalCode`}>{t("offerte.postalCode")}</label>
+                <input id={`${fieldId}-postalCode`} value={offerte.geadresseerde.postcode} onChange={e => setGeadresseerde({ postcode: e.target.value })} />
+                <label htmlFor={`${fieldId}-city`}>{t("offerte.city")}</label>
+                <input id={`${fieldId}-city`} value={offerte.geadresseerde.plaats} onChange={e => setGeadresseerde({ plaats: e.target.value })} />
               </div>
 
               <h4>{t("offerte.coverLetter")}</h4>
@@ -590,14 +591,14 @@ export function OfferteView() {
               <h3>{t("offerte.signature")}</h3>
               {offerte.ondertekening.map((o, idx) => (
                 <div key={idx} className="offerte-form-grid">
-                  <label>{t("offerte.name")}</label>
-                  <input value={o.naam} onChange={e => updateOndertekenaar(idx, { naam: e.target.value })} />
-                  <label>{t("offerte.function")}</label>
-                  <input value={o.functie} onChange={e => updateOndertekenaar(idx, { functie: e.target.value })} />
-                  <label>{t("offerte.emailLabel")}</label>
-                  <input value={o.email} onChange={e => updateOndertekenaar(idx, { email: e.target.value })} />
-                  <label>{t("offerte.phoneLabel")}</label>
-                  <input value={o.telefoon} onChange={e => updateOndertekenaar(idx, { telefoon: e.target.value })} />
+                  <label htmlFor={`${fieldId}-signer${idx}-name`}>{t("offerte.name")}</label>
+                  <input id={`${fieldId}-signer${idx}-name`} value={o.naam} onChange={e => updateOndertekenaar(idx, { naam: e.target.value })} />
+                  <label htmlFor={`${fieldId}-signer${idx}-function`}>{t("offerte.function")}</label>
+                  <input id={`${fieldId}-signer${idx}-function`} value={o.functie} onChange={e => updateOndertekenaar(idx, { functie: e.target.value })} />
+                  <label htmlFor={`${fieldId}-signer${idx}-email`}>{t("offerte.emailLabel")}</label>
+                  <input id={`${fieldId}-signer${idx}-email`} value={o.email} onChange={e => updateOndertekenaar(idx, { email: e.target.value })} />
+                  <label htmlFor={`${fieldId}-signer${idx}-phone`}>{t("offerte.phoneLabel")}</label>
+                  <input id={`${fieldId}-signer${idx}-phone`} value={o.telefoon} onChange={e => updateOndertekenaar(idx, { telefoon: e.target.value })} />
                 </div>
               ))}
             </div>
@@ -643,10 +644,11 @@ export function OfferteView() {
  * positief geheel getal: een negatieve waarde liet de PDF-export mislukken
  * (knownbug 134).
  */
-function ValidityDaysInput({ value, onChange }: { value: number; onChange: (days: number) => void }) {
+function ValidityDaysInput({ id, value, onChange }: { id?: string; value: number; onChange: (days: number) => void }) {
   const [draft, setDraft] = useState<string | null>(null);
   return (
     <input
+      id={id}
       type="number"
       min={1}
       step={1}

@@ -1,8 +1,9 @@
-import { useState, useMemo } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { findMatchingCostItems } from '@/services/offerte/costItemMatcher';
 import { useAppStore } from '@/state/appStore';
 import { formatCurrency } from '@/utils/formatting';
+import { useDialogFocus } from '@/hooks/useDialogFocus';
 import './Modal.css';
 import './CostItemPicker.css';
 
@@ -25,6 +26,10 @@ export default function CostItemPicker({
   const items = useAppStore(s => s.items);
   const [search, setSearch] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(currentLinkedId);
+  const titleId = useId();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  // Tab blijft in de dialoog, Escape annuleert, de focus gaat terug naar waar hij vandaan kwam.
+  useDialogFocus(dialogRef, open, onCancel);
 
   const suggestions = useMemo(() =>
     findMatchingCostItems(offerteOnderdeel, offerteOmschrijving, items, linkedChapterId),
@@ -44,16 +49,17 @@ export default function CostItemPicker({
 
   return (
     <div className="modal-overlay modal-open">
-      <div className="modal-dialog modal-dialog-open cost-picker-dialog">
+      <div ref={dialogRef} tabIndex={-1} className="modal-dialog modal-dialog-open cost-picker-dialog" role="dialog" aria-modal="true" aria-labelledby={titleId}>
         <div className="modal-header">
-          <span className="modal-title">{t('costItemPicker.title')}</span>
-          <button className="modal-close" onClick={onCancel}>&times;</button>
+          <span className="modal-title" id={titleId}>{t('costItemPicker.title')}</span>
+          <button className="modal-close" aria-label={t('common:close')} onClick={onCancel}>&times;</button>
         </div>
 
         <div className="cost-picker-search">
           <input
             type="text"
             placeholder={t('costItemPicker.searchPlaceholder')}
+            aria-label={t('costItemPicker.searchPlaceholder')}
             value={search}
             onChange={e => setSearch(e.target.value)}
             autoFocus
@@ -68,6 +74,7 @@ export default function CostItemPicker({
                 <button
                   key={s.costItemId}
                   className={`cost-picker-item${selectedId === s.costItemId ? ' selected' : ''}`}
+                  aria-pressed={selectedId === s.costItemId}
                   onClick={() => setSelectedId(s.costItemId)}
                 >
                   <span className="cost-picker-badge">{Math.round(s.score * 100)}%</span>
@@ -86,6 +93,7 @@ export default function CostItemPicker({
               <button
                 key={item.id}
                 className={`cost-picker-item${selectedId === item.id ? ' selected' : ''} depth-${Math.min(item.depth, 4)}`}
+                aria-pressed={selectedId === item.id}
                 onClick={() => setSelectedId(item.id)}
               >
                 <span className="cost-picker-code">{item.code || item.nr}</span>

@@ -2,6 +2,7 @@ import { APP_VERSION } from './version.js';
 import { createHttpMcp } from './httpTransport';
 import { registerAppTools } from './appTools';
 import { registerCalcTools } from './calcTools';
+import { registerRecipeTools } from './recipeTools';
 import { importIfcx } from '../../src/services/importers/ifcxImporter';
 import { generateOpenaecIfcx } from '../../src/services/ifc/openaecIfcxGenerator';
 import { generateIfcxJson } from '../../src/services/ifc/ifcxJsonGenerator';
@@ -965,6 +966,7 @@ const server = new McpServer({
 
 registerAppTools(server, loadProjectFile);
 registerCalcTools(server);
+registerRecipeTools(server);
 
 // â”€â”€ Resources â”€â”€
 
@@ -991,6 +993,7 @@ server.tool('get_capabilities', 'List supported exchange formats and known MCP l
   importTools: ['import_excel_csv', 'import_cuf_xml', 'import_tradxml', 'import_rsx', 'import_zsx', 'import_nsx', 'apply_gaeb_x84'],
   exportFiles: ['.bc3', '.onlv', '.cuf', 'TRADXML', '.rsx'],
   otherExports: ['export_pdf', 'export_ifc', 'export_ifcx'],
+  costRecipes: ['list_cost_recipes', 'evaluate_cost_recipe', 'compare_cost_variants'],
   limitations: [
     'GAEB X84 requires a matching X83 budget and is applied as a price overlay.',
     'GAEB import does not preserve every annex, alternative or free-text field; GAEB export is unavailable.',

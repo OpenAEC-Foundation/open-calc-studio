@@ -21,6 +21,97 @@ Volledige release-informatie: [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48
 - **MCP-server (los):** `set_cell` en `set_cells_batch` lezen `6,66` en
   `1.234,56` als getal, rekenen formules door en laten de opmaak van de cel
   staan, zoals de app.
+- **Toegankelijkheid van het raster (knownbugs 199, 200):** het raster meldt
+  zich aan hulptechnologie als tabel met rijen, cellen, het aantal rijen en de
+  actieve cel; de editor draagt de kolomnaam. Het contextmenu opent met
+  Shift+F10 of de menutoets op de actieve rij. In het contextmenu, het
+  kolomkopmenu, het rijkleurmenu van een rekenblad en het menu van een
+  documenttabblad loop je met de pijltjes, Home en End; Escape sluit en zet de
+  focus terug.
+- **Lint (knownbug 202):** de lijsten bij Ongedaan maken en Inklappen openen
+  met de focus erin en werken met pijltjes en Escape; de knop "▾" heeft een
+  naam, en een linttabblad meldt of het gekozen is.
+- **Kiezers (knownbug 201):** in de kiezers voor een kostenregel en een
+  Excel-cel blijft Tab binnen de dialoog en annuleert Escape. Een Excel-cel
+  kies je nu ook met de pijltjes, zonder muis.
+- **Labels en knoppen (knownbugs 203, 204):** de velden van projectgegevens,
+  offertegegevens, ondertekening, wizard, voorkeuren en notities zijn aan hun
+  label gekoppeld. Knoppen met alleen een symbool (assistent, zoeken en
+  vervangen, documenttabbladen) hebben een naam. Een documenttabblad sluit je
+  met Ctrl+W of Ctrl+F4 als de focus op het tabblad staat.
+- **Getallen op de telefoon (knownbug 208):** `1,5` wordt ook bij punt-notatie
+  als 1,5 gelezen (en `1.5` bij komma-notatie), zolang het geen
+  duizendtalscheiding kan zijn. Op iOS toont een getalveld het
+  teksttoetsenbord, zodat een minteken mogelijk is.
+- **Werkruimtes (knownbug 210):** naast de lijst met opgeslagen werkruimtes
+  staat **Toepassen**, om de actieve werkruimte terug te zetten.
+- **Rechts-naar-links (knownbug 220):** de greep om een kolom te verbreden
+  zit aan de goede kant en sleept in de goede richting; het submenu van het
+  contextmenu en de scheidingslijnen in het lint spiegelen mee.
+- **Lagen (knownbug 218):** het contextmenu van het raster opent boven het
+  paneel met importwaarschuwingen.
+- **Valutakeuze (knownbug 285):** de lijst met valuta's hoort voor
+  hulptechnologie bij het veld in de dialoog.
+- **Rapporten, lange bedragen:** een bedrag met een lang valutateken of veel cijfers staat in de PDF weer op één regel in zijn eigen kolom. De getalkolommen groeien mee met het breedste bedrag; de ruimte komt van de omschrijving en van getalkolommen die over hebben. Rapporten in euro's blijven zoals ze waren.
+- **Versies:** het totaal excl. btw van een opgeslagen versie telt nu ook de opslagen oude stijl en de afronding mee, over de gekozen variant, zoals het totaal onder het grid.
+- **Rapporten, alleen hoofdstuktotalen:** Hoofdaanneming toont het bedrag nu op de hoofdstukregel in de PDF. Een losse regel zonder hoofdstuk blijft in de tabel staan (PDF en afdruk) en telt mee in "Subtotaal directe kosten" en het totaal.
+- **Rapporten, afronding:** staat op de afrondingsregel zowel een vast bedrag als een doelbedrag, dan rekent de PDF met het vaste bedrag, net als de app.
+- **Offerte-PDF:** de inhoud begint onder het briefhoofd (40 mm van de bovenrand). Secties "Opties" worden afgedrukt; meerwerk en "door opdrachtgever" drukken hun introtekst af en vrije secties de omschrijving per onderdeel. "Geldig voor N dagen" staat er ook zonder voorwaardentekst. Het percentage van een betalingstermijn volgt de notatie van de rapporttaal (12,5%).
+- **Bouw 1- en Bouw 2-PDF:** in het Arabisch, Perzisch, Urdu en Hebreeuws lopen tekst en kolommen van rechts naar links. In de Bouw 1-PDF blijft een hoofdstukkop bij zijn tabel en staat hij niet meer los onderaan een pagina.
+- **Rapportvoorbeeld en export:** PDF-rapporten, het voorbeeld en de database-export rekenen op de achtergrond; het venster blijft reageren.
+- **Afdrukken op het web:** in donkere modus is de pagina-achtergrond bij afdrukken wit.
+- **OpenAEC Cloud:** datum en tijd in de bestandslijst volgen de taal van de app.
+- **Offerte:** de knop voor de betalingstermijnen heet in het Engels "Payment schedule" en zegt ook in het Maleis, Bengaals, Grieks, Hindi, Hongaars, Tamil, Turks, Tsjechisch en Slowaaks niet meer "voorwaarden" of "data".
+- **Ontwikkeltool `gen_pdf`:** de standaardhuisstijl gebruikt het meegeleverde lettertype Liberation Sans, zodat de PDF op een schone checkout tekst bevat.
+- **Sneller bewerken van grote begrotingen:** een ongedaan-stap bewaart de
+  stand zelf in plaats van er een volledige kopie van te maken. Bij 20.000
+  regels kostte dat per bewerking tientallen tot honderden milliseconden en
+  veel geheugen (knownbug 223).
+- Bij een bewerking die de structuur niet wijzigt (een prijs, een aantal, een
+  tekst) bouwt de herberekening de volgorde van de regels niet meer opnieuw
+  op; dat gebeurt alleen nog als de volgorde niet klopt (knownbug 227).
+- Automatisch opslaan gebruikt het ingestelde interval, ook als de
+  instellingen na het starten laden of later wijzigen; eerder gold het
+  interval van het moment van opstarten (knownbug 298).
+- De herstelbalk biedt het werk van een venster dat nog open is (een
+  losgemaakt tabblad, een tweede browsertabblad) niet meer aan als
+  "herstelbaar". Herstellen verdubbelde die begrotingen en Weggooien wiste
+  het herstelbestand van het andere venster (knownbug 119).
+- **PDF-metingen uit Open PDF Studio:** de meegeleverde extensie (0.2.0)
+  vraagt om de opgeslagen PDF in plaats van een ingetypte bestandsnaam en zet
+  de SHA-256 van dat bestand in de export. De import controleert daarmee dat
+  de metingen bij precies die PDF horen; een andere revisie wordt geweigerd
+  en de waarschuwing "geen PDF-hash" vervalt (knownbug 155).
+- **Titelbalk (desktop):** dubbelklikken op de titelbalk schakelt het
+  maximaliseren nog maar één keer; de app deed dat ook nog eens naast de
+  ingebouwde afhandeling van het sleepgebied (knownbug 189). De code die bij
+  de maximaliseerknop een niet-geïnstalleerde plugin aanriep is weg
+  (knownbug 188); de Snap Layouts-popup van Windows 11 verscheen daar al niet.
+- **Variant verwijderen** (knownbug 162): de rijen van de verwijderde variant
+  (en van zijn sub-varianten) gaan naar de variant erboven. Ze bleven eerst
+  achter zonder bestaande variant: verborgen, maar nog meegeteld.
+- **Varianten per deelboom** (knownbugs 163 en 164): een rij onder een ouder
+  uit een niet-gekozen variant is zelf ook verborgen en telt niet mee. Een
+  nieuwe rij neemt de variant van zijn ouder over. Inspringen (Tab) kiest de
+  ouder alleen uit de rijen die je ziet.
+- **Kolom Variant** (knownbug 161): alleen-lezen; toewijzen gaat via de
+  rechtermuisknop (**Toewijzen aan variant**).
+- **Kopiëren naar Excel** (knownbug 28): getallen volgen de getalnotatie van
+  de app (decimale komma in het Nederlands), zonder scheidingsteken voor
+  duizendtallen en zonder afrondruis; een bedrag van 0 blijft 0.
+- **Eenheid van uur af** (knownbug 266): op een arbeidsregel vervallen de
+  automatisch ingevulde tariefgroep A en norm 1 weer als je een andere
+  eenheid kiest. Een zelf gekozen groep, norm, uurloon of prijs blijft staan.
+- **Kostenrecepten:** de kosten van één bouwdeel uit zijn maten, zonder
+  scherm. Meegeleverd: houten balklaag, prefab betonpaal en stalen buispaal;
+  een eigen recept kan als JSON. Meerdere ontwerpvarianten komen op volgorde
+  van kosten terug, met de goedkoopste die constructief voldoet. Beschikbaar
+  in de library (`/core`), de headless rekenservice en de MCP-server
+  (`list_cost_recipes`, `evaluate_cost_recipe`, `compare_cost_variants`).
+  De meegeleverde prijzen en normen zijn richtwaarden: geef eigen prijzen mee
+  voor een aanbieding. Zie `docs/kostenrecepten.md`.
+- **MCP-controle op Windows:** `npm --prefix mcp-server run test:http` vond de
+  gebundelde server niet door een verkeerd opgebouwd pad.
 
 ## 2026.51.0: hulp, varianten en totaalopbouw
 

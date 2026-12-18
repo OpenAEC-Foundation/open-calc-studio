@@ -228,8 +228,9 @@ export default function StatusBar() {
       <div className="status-bar-center">
         {branchesEnabled && branches.length > 0 && (
           <div className="status-item">
-            <span className="status-item-label">🌿 {t('statusBar.variant')}</span>
+            <span className="status-item-label"><span aria-hidden="true">🌿 </span>{t('statusBar.variant')}</span>
             <select
+              aria-label={t('statusBar.variant')}
               style={{ fontSize: 11, padding: '1px 4px', border: '1px solid var(--theme-border)', borderRadius: 3, background: 'var(--theme-surface)', color: 'var(--theme-text)' }}
               value={activeBranchId ?? ''}
               onChange={(e) => setActiveBranch(e.target.value || undefined)}

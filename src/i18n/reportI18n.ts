@@ -211,15 +211,17 @@ export function reportNumberFormat(intlLocale: string, currency: string = "EUR")
 
 /**
  * Wat elk Rust-rapportverzoek meekrijgt voor de rapporttaal: de teksten
- * (`labels`) en de notatie (`numberFormat`).
+ * (`labels`), de notatie (`numberFormat`) en de taalcode (`language`). Met de
+ * taalcode zetten de Typst-sjablonen de leesrichting: rechts-naar-links voor
+ * Arabisch, Perzisch, Urdu en Hebreeuws.
  */
 export async function getReportRequestLocale(
   reportLocale?: string,
   currency?: string,
   country: string | null = currentTaxCountry(),
-): Promise<{ labels: Record<string, string>; numberFormat: ReportNumberFormat }> {
+): Promise<{ labels: Record<string, string>; numberFormat: ReportNumberFormat; language: string }> {
   const lang = resolveReportLanguage(reportLocale);
-  return { labels: await getReportLabels(lang, country), numberFormat: reportNumberFormat(intlLocaleFor(lang), currency) };
+  return { labels: await getReportLabels(lang, country), numberFormat: reportNumberFormat(intlLocaleFor(lang), currency), language: lang };
 }
 
 // Een rapporttaal die afwijkt van de interface moet ook voor de synchrone

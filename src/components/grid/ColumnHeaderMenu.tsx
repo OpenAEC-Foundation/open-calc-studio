@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useId, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { GridColumn } from '@/types/costModel';
 import { useAppStore } from '@/state/appStore';
@@ -6,6 +6,7 @@ import type { GridView } from '@/state/slices/uiSlice';
 import { hiddenByQuantityToggle, isColumnHideable, isColumnHidden } from './gridConstants';
 import { columnHelpTarget } from '@/help/columnHelp';
 import { requestHelp } from '@/help/helpNavigation';
+import { useMenuKeyboard } from '@/hooks/useMenuKeyboard';
 
 interface Props {
   x: number;
@@ -23,6 +24,8 @@ interface Props {
 export const ColumnHeaderMenu: React.FC<Props> = ({ x, y, column, columns, selectedColumns = [], gridView, onClose }) => {
   const { t } = useTranslation('grid');
   const menuRef = useRef<HTMLDivElement>(null);
+  const onMenuKeyDown = useMenuKeyboard(menuRef, onClose);
+  const groupId = useId();
   const hiddenColumns = useAppStore((s) => s.hiddenColumns);
   const setColumnHidden = useAppStore((s) => s.setColumnHidden);
   const showAllColumns = useAppStore((s) => s.showAllColumns);
@@ -77,9 +80,10 @@ export const ColumnHeaderMenu: React.FC<Props> = ({ x, y, column, columns, selec
     : t('columnMenu.hideColumn', { name: columns.find((c) => c.key === teVerbergen[0])?.label ?? column.label });
 
   return (
-    <div ref={menuRef} className="grid-context-menu column-header-menu" style={{ left: x, top: y }}>
+    <div ref={menuRef} className="grid-context-menu column-header-menu" role="menu" tabIndex={-1} aria-label={column.label} style={{ left: x, top: y }} onKeyDown={onMenuKeyDown}>
       <button
         className="grid-context-menu-item"
+        role="menuitem"
         onClick={() => {
           const target = columnHelpTarget(column.key, gridView);
           requestHelp(target.topicId, { section: target.section, term: column.label });
@@ -93,6 +97,7 @@ export const ColumnHeaderMenu: React.FC<Props> = ({ x, y, column, columns, selec
 
       <button
         className="grid-context-menu-item"
+        role="menuitem"
         disabled={teVerbergen.length === 0}
         title={teVerbergen.length === 0 ? t('columnMenu.cannotHide') : undefined}
         onClick={() => {
@@ -106,14 +111,16 @@ export const ColumnHeaderMenu: React.FC<Props> = ({ x, y, column, columns, selec
 
       <div className="grid-context-menu-separator" />
 
-      <div className="column-header-menu-section-title">{t('columnMenu.showHide')}</div>
-      <div className="column-header-menu-list">
+      <div className="column-header-menu-section-title" id={groupId}>{t('columnMenu.showHide')}</div>
+      <div className="column-header-menu-list" role="group" aria-labelledby={groupId}>
         {toggleable.map((c) => {
           const hidden = isHidden(c.key);
           return (
             <label key={c.key} className="column-header-menu-check">
               <input
                 type="checkbox"
+                role="menuitemcheckbox"
+                aria-checked={!hidden}
                 checked={!hidden}
                 onChange={() => (hidden ? show(c.key) : setColumnHidden(gridView, c.key, true))}
               />
@@ -127,6 +134,7 @@ export const ColumnHeaderMenu: React.FC<Props> = ({ x, y, column, columns, selec
 
       <button
         className="grid-context-menu-item"
+        role="menuitem"
         disabled={!anyHidden}
         onClick={() => {
           showAllColumns(gridView);

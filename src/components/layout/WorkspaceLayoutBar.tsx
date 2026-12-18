@@ -9,7 +9,7 @@ import { uiText } from '@/i18n/uiText';
 const EMPTY_LAYOUTS: WorkspaceLayout[] = [];
 
 export function WorkspaceLayoutBar() {
-  useTranslation();
+  const { t } = useTranslation();
   const saved = useAppStore(s => s.settings.workspaceLayouts ?? EMPTY_LAYOUTS);
   const active = useAppStore(s => s.activeWorkspaceLayoutId);
   const apply = useAppStore(s => s.applyWorkspaceLayout);
@@ -32,6 +32,8 @@ export function WorkspaceLayoutBar() {
       <option value="">{uiText('layouts.savedList', 'Saved workspaces')}</option>
       {saved.map(layout => <option key={layout.id} value={layout.id}>{layout.name}</option>)}
     </select>
+    {/* Dezelfde optie opnieuw kiezen geeft geen change: een eigen knop zet de actieve werkruimte terug. */}
+    {custom && <button type="button" className="oa-button oa-button--quiet oa-button--compact" title={custom.name} onClick={() => { apply(custom.id); setMessage(''); }}>{t('apply')}</button>}
     {secondScreenAvailable() && <button type="button" className="oa-button oa-button--quiet oa-button--compact" onClick={() => { void openCompanionWindow().catch(error => setMessage((error as Error).message)); }}>{uiText('companion.open', 'Second screen')}</button>}
     {message && <span className="workspace-layout-message" role="status">{message}</span>}
     <details className="workspace-layout-editor">

@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ProjectInfo } from '@/types/costModel';
 import { ImageUploader } from './ImageUploader';
@@ -12,13 +13,14 @@ const AANHEF_TYPES = ['dhr', 'mevr', 'fam', 'dhr/mevr'];
 
 export function ProjectInfoEditor({ projectInfo, onChange }: ProjectInfoEditorProps) {
   const { t } = useTranslation();
+  const fieldId = useId();
   return (
     <div className="offerte-project-info">
       <h3>{t('projectInfo.title')}</h3>
 
       <div className="offerte-form-grid">
-        <label>{t('projectInfo.projectType')}</label>
-        <select
+        <label htmlFor={`${fieldId}-type`}>{t('projectInfo.projectType')}</label>
+        <select id={`${fieldId}-type`}
           value={projectInfo.projectType}
           onChange={(e) => onChange({ projectType: e.target.value })}
         >
@@ -26,41 +28,41 @@ export function ProjectInfoEditor({ projectInfo, onChange }: ProjectInfoEditorPr
           {PROJECT_TYPES.map(p => <option key={p} value={p}>{p.charAt(0).toUpperCase() + p.slice(1)}</option>)}
         </select>
 
-        <label>{t('projectInfo.architect')}</label>
-        <input
+        <label htmlFor={`${fieldId}-architect`}>{t('projectInfo.architect')}</label>
+        <input id={`${fieldId}-architect`}
           type="text"
           value={projectInfo.architect}
           onChange={(e) => onChange({ architect: e.target.value })}
           placeholder={t('projectInfo.architectPlaceholder')}
         />
 
-        <label>{t('projectInfo.location')}</label>
-        <input
+        <label htmlFor={`${fieldId}-location`}>{t('projectInfo.location')}</label>
+        <input id={`${fieldId}-location`}
           type="text"
           value={projectInfo.locatie}
           onChange={(e) => onChange({ locatie: e.target.value })}
           placeholder={t('projectInfo.locationPlaceholder')}
         />
 
-        <label>{t('projectInfo.buildMethod')}</label>
-        <input
+        <label htmlFor={`${fieldId}-method`}>{t('projectInfo.buildMethod')}</label>
+        <input id={`${fieldId}-method`}
           type="text"
           value={projectInfo.bouwmethode}
           onChange={(e) => onChange({ bouwmethode: e.target.value })}
           placeholder={t('projectInfo.buildMethodPlaceholder')}
         />
 
-        <label>{t('projectInfo.drawings')}</label>
-        <input
+        <label htmlFor={`${fieldId}-drawings`}>{t('projectInfo.drawings')}</label>
+        <input id={`${fieldId}-drawings`}
           type="text"
           value={projectInfo.tekeningSoort}
           onChange={(e) => onChange({ tekeningSoort: e.target.value })}
           placeholder={t('projectInfo.drawingsPlaceholder')}
         />
 
-        <label>{t('projectInfo.salutation')}</label>
+        <label htmlFor={`${fieldId}-salutation`}>{t('projectInfo.salutation')}</label>
         <div style={{ display: 'flex', gap: 8 }}>
-          <select
+          <select id={`${fieldId}-salutation`}
             value={projectInfo.aanhefType}
             onChange={(e) => onChange({ aanhefType: e.target.value })}
             style={{ width: 80 }}
@@ -72,6 +74,7 @@ export function ProjectInfoEditor({ projectInfo, onChange }: ProjectInfoEditorPr
             value={projectInfo.aanhefNaam}
             onChange={(e) => onChange({ aanhefNaam: e.target.value })}
             placeholder={t('projectInfo.firstName')}
+            aria-label={t('projectInfo.firstName')}
             style={{ flex: 1 }}
           />
         </div>

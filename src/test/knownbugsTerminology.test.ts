@@ -92,6 +92,16 @@ describe('tender schedule export (knownbug 246)', () => {
   });
 });
 
+describe('payment schedule button (knownbug 300)', () => {
+  // De knop opent de betalingstermijnen, niet de voorwaarden.
+  it.each(['en', 'ms', 'bn', 'el', 'hi', 'hu', 'ta', 'tr', 'cs', 'sk'])('%s uses the word for the payment schedule', (lang) => {
+    expect(text(lang, 'ribbon:offerte.termijnen')).toBe(text(lang, 'common:workspace.quotationDefaults.payments'));
+  });
+  it('English no longer says "Terms"', () => {
+    expect(text('en', 'ribbon:offerte.termijnen')).toBe('Payment schedule');
+  });
+});
+
 describe('reporting group label (knownbug 247)', () => {
   it.each(['cs', 'sk'])('%s is translated', (lang) => {
     expect(text(lang, 'ribbon:rapportage.reporting')).not.toBe('Reporting');
