@@ -110,13 +110,7 @@ export const createSubSheetSlice: StateCreator<SubSheetSlice> = (set, get) => {
     edit((s) => ({
       subSheets: s.subSheets.map((ss) => {
         if (ss.id !== sheetId) return ss;
-        const cells = { ...ss.cells };
-        for (const [cellRef, value] of Object.entries(values)) {
-          cells[cellRef] = withTypedValue(ss.cells[cellRef], value);
-        }
-        // Formulas are evaluated by recalcSheetCells, together with every
-        // formula that depends on these cells (knownbugs #47).
-        return { ...ss, cells: recalcSheetCells(cells) };
+        return { ...ss, cells: applyTypedCellValues(ss.cells, values) };
       }),
     }));
   },
@@ -286,6 +280,22 @@ function withTypedValue(prev: SubSheetCell | undefined, value: string): SubSheet
     if (n !== null) cell.computed = n;
   }
   return cell;
+}
+
+/**
+ * Ingetypte waarden in een blad zetten: getalnotatie van de app, opmaak
+ * behouden, en elke formule die ervan afhangt opnieuw berekend (knownbug 47).
+ * Zonder store, zodat de losse MCP-server dezelfde regels volgt (knownbug 303).
+ */
+export function applyTypedCellValues(
+  cells: Record<string, SubSheetCell>,
+  values: Record<string, string>,
+): Record<string, SubSheetCell> {
+  const next = { ...cells };
+  for (const [cellRef, value] of Object.entries(values)) {
+    next[cellRef] = withTypedValue(cells[cellRef], value);
+  }
+  return recalcSheetCells(next);
 }
 
 // ── Border preset helpers ──
