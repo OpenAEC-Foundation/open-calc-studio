@@ -2,6 +2,13 @@
 
 Volledige release-informatie: [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46.1.md) · [2026.46.0](v2026.46.0.md).
 
+## Nog niet uitgebracht
+
+- **Sneller bewerken van grote begrotingen:** een ongedaan-stap bewaart de
+  stand zelf in plaats van er een volledige kopie van te maken. Bij 20.000
+  regels kostte dat per bewerking tientallen tot honderden milliseconden en
+  veel geheugen (knownbug 223).
+
 ## 2026.51.0: hulp, varianten en totaalopbouw
 
 - **Varianten (#150):** selecteer een of meer rijen en kies via de
