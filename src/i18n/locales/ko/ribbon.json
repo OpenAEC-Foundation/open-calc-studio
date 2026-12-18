@@ -3,18 +3,11 @@
     "file": "파일",
     "home": "내역서",
     "budget": "내역서",
-    "ifc": "IFC",
     "view": "보기",
     "rapportage": "보고서",
     "offerte": "견적서",
     "spreadsheet": "스프레드시트",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "텍스트 서식"
-  },
-  "placeholders": {
-    "viewer3d": "3D IFC 뷰어 — .ifc 파일을 캔버스로 끌어다 놓거나 \"IFC 열기…\"를 클릭하세요",
-    "pdf": "측정 도구가 있는 PDF 뷰어 — PDF를 열고 길이/면적 도구를 사용하세요"
   },
   "home": {
     "clipboard": "클립보드",
@@ -104,13 +97,6 @@
     "indent": "수준 내리기",
     "outdent": "수준 올리기"
   },
-  "ifc": {
-    "exchange": "교환",
-    "exportIfc": "IFC 내보내기",
-    "importIfc": "IFC 가져오기",
-    "report": "보고서",
-    "generateReport": "생성"
-  },
   "rapportage": {
     "printing": "인쇄",
     "print": "인쇄",
@@ -119,6 +105,7 @@
     "pdfExport": "PDF 내보내기",
     "excelExport": "Excel 내보내기",
     "ifcExport": "IFC 내보내기",
+    "htmlExport": "HTML 내보내기",
     "reports": "보고서",
     "clientBudget": "발주처용 내역서",
     "internalBudget": "내부용",

@@ -3,18 +3,11 @@
     "file": "Fichier",
     "home": "Devis",
     "budget": "Devis",
-    "ifc": "IFC",
     "view": "Affichage",
     "rapportage": "Rapports",
     "offerte": "Offre",
     "spreadsheet": "Feuille de calcul",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Mise en forme du texte"
-  },
-  "placeholders": {
-    "viewer3d": "Visionneuse IFC 3D — glissez un fichier .ifc sur la zone de travail ou cliquez sur « Ouvrir un IFC… »",
-    "pdf": "Visionneuse PDF avec outils de métré — ouvrez un PDF et utilisez les outils de longueur/surface"
   },
   "home": {
     "clipboard": "Presse-papiers",
@@ -104,13 +97,6 @@
     "indent": "Abaisser le niveau",
     "outdent": "Remonter le niveau"
   },
-  "ifc": {
-    "exchange": "Échange",
-    "exportIfc": "Export IFC",
-    "importIfc": "Import IFC",
-    "report": "Rapport",
-    "generateReport": "Générer"
-  },
   "rapportage": {
     "printing": "Impression",
     "print": "Imprimer",
@@ -119,6 +105,7 @@
     "pdfExport": "Export PDF",
     "excelExport": "Export Excel",
     "ifcExport": "Export IFC",
+    "htmlExport": "Export HTML",
     "reports": "Rapports",
     "clientBudget": "Estimation maître d'ouvrage",
     "internalBudget": "Interne",

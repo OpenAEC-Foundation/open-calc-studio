@@ -3,18 +3,11 @@
     "file": "Soubor",
     "home": "Rozpočet",
     "budget": "Rozpočet",
-    "ifc": "IFC",
     "view": "Zobrazení",
     "rapportage": "Sestavy",
     "offerte": "Nabídka",
     "spreadsheet": "Tabulka",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Formát textu"
-  },
-  "placeholders": {
-    "viewer3d": "3D prohlížeč IFC — přetáhněte soubor .ifc na plochu nebo klikněte na „Otevřít IFC...“",
-    "pdf": "Prohlížeč PDF s měřicími nástroji — otevřete PDF a použijte nástroje pro délku/plochu"
   },
   "home": {
     "clipboard": "Schránka",
@@ -106,13 +99,6 @@
     "indent": "Zvětšit odsazení",
     "outdent": "Zmenšit odsazení"
   },
-  "ifc": {
-    "exchange": "Výměna",
-    "exportIfc": "Export IFC",
-    "importIfc": "Import IFC",
-    "report": "Sestava",
-    "generateReport": "Generovat"
-  },
   "rapportage": {
     "printing": "Tisk",
     "print": "Tisk",
@@ -121,6 +107,7 @@
     "pdfExport": "Export PDF",
     "excelExport": "Export Excel",
     "ifcExport": "Export IFC",
+    "htmlExport": "Export HTML",
     "reports": "Sestavy",
     "clientBudget": "Rozpočet pro investora",
     "internalBudget": "Interní",

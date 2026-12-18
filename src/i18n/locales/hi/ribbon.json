@@ -3,18 +3,11 @@
     "file": "फ़ाइल",
     "home": "अनुमान",
     "budget": "अनुमान",
-    "ifc": "IFC",
     "view": "दृश्य",
     "rapportage": "रिपोर्ट",
     "offerte": "कोटेशन",
     "spreadsheet": "स्प्रेडशीट",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "पाठ स्वरूपण"
-  },
-  "placeholders": {
-    "viewer3d": "3D IFC व्यूअर — कोई .ifc फ़ाइल कैनवास पर खींचें या \"IFC खोलें...\" पर क्लिक करें",
-    "pdf": "माप उपकरणों सहित PDF व्यूअर — कोई PDF खोलें और लंबाई/क्षेत्रफल के लिए उपकरण उपयोग करें"
   },
   "home": {
     "clipboard": "क्लिपबोर्ड",
@@ -104,13 +97,6 @@
     "indent": "दाएँ खिसकाएँ",
     "outdent": "बाएँ खिसकाएँ"
   },
-  "ifc": {
-    "exchange": "आदान-प्रदान",
-    "exportIfc": "IFC निर्यात",
-    "importIfc": "IFC आयात",
-    "report": "रिपोर्ट",
-    "generateReport": "बनाएँ"
-  },
   "rapportage": {
     "printing": "प्रिंट",
     "print": "प्रिंट",
@@ -119,6 +105,7 @@
     "pdfExport": "PDF निर्यात",
     "excelExport": "Excel निर्यात",
     "ifcExport": "IFC निर्यात",
+    "htmlExport": "HTML निर्यात",
     "reports": "रिपोर्ट",
     "clientBudget": "ग्राहक अनुमान",
     "internalBudget": "आंतरिक",

@@ -2,7 +2,6 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import RibbonTab from "./RibbonTab";
 import HomeTab from "./HomeTab";
-import IfcTab from "./IfcTab";
 import RapportageTab from "./RapportageTab";
 import OfferteTab from "./OfferteTab";
 import SpreadsheetTab from "./SpreadsheetTab";
@@ -100,7 +99,7 @@ export default function Ribbon({ onFileTabClick }: RibbonProps) {
     setActiveTab(newTab);
     setAnimating(true);
     // Ribbon tabs only swap the command groups; the content view is driven by
-    // the bottom navigation bar (Data | Uren & Staart | Rapport | Spreadsheet | IFC).
+    // the workspace navigation on the left (WorkspaceNavigation).
   }, [activeTab]);
 
   useEffect(() => {
@@ -182,9 +181,6 @@ export default function Ribbon({ onFileTabClick }: RibbonProps) {
       case "rapportage": return <RapportageTab />;
       case "offerte": return <OfferteTab />;
       case "spreadsheet": return <SpreadsheetTab />;
-      case "viewer3d": return <div className="ribbon-content"><div style={{ padding: 12, fontSize: 12, color: 'var(--theme-text-muted)' }}>{t('placeholders.viewer3d')}</div></div>;
-      case "pdf": return <div className="ribbon-content"><div style={{ padding: 12, fontSize: 12, color: 'var(--theme-text-muted)' }}>{t('placeholders.pdf')}</div></div>;
-      case "ifc": return <IfcTab />;
       case "tekstopmaak": return <TekstopmaakTab />;
     }
   };

@@ -3,18 +3,11 @@
     "file": "Αρχείο",
     "home": "Προϋπολογισμός",
     "budget": "Προϋπολογισμός",
-    "ifc": "IFC",
     "view": "Προβολή",
     "rapportage": "Αναφορές",
     "offerte": "Προσφορά",
     "spreadsheet": "Φύλλο υπολογισμού",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Μορφοποίηση κειμένου"
-  },
-  "placeholders": {
-    "viewer3d": "Πρόγραμμα προβολής 3D IFC — σύρετε ένα αρχείο .ifc στον καμβά ή κάντε κλικ στο \"Άνοιγμα IFC...\"",
-    "pdf": "Πρόγραμμα προβολής PDF με εργαλεία μέτρησης — ανοίξτε ένα PDF και χρησιμοποιήστε τα εργαλεία για μήκος/εμβαδόν"
   },
   "home": {
     "clipboard": "Πρόχειρο",
@@ -104,13 +97,6 @@
     "indent": "Αύξηση εσοχής",
     "outdent": "Μείωση εσοχής"
   },
-  "ifc": {
-    "exchange": "Ανταλλαγή",
-    "exportIfc": "Εξαγωγή IFC",
-    "importIfc": "Εισαγωγή IFC",
-    "report": "Αναφορά",
-    "generateReport": "Δημιουργία"
-  },
   "rapportage": {
     "printing": "Εκτύπωση",
     "print": "Εκτύπωση",
@@ -119,6 +105,7 @@
     "pdfExport": "Εξαγωγή PDF",
     "excelExport": "Εξαγωγή Excel",
     "ifcExport": "Εξαγωγή IFC",
+    "htmlExport": "Εξαγωγή HTML",
     "reports": "Αναφορές",
     "clientBudget": "Προϋπολογισμός κυρίου του έργου",
     "internalBudget": "Εσωτερική",

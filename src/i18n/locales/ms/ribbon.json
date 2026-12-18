@@ -3,18 +3,11 @@
     "file": "Fail",
     "home": "Anggaran",
     "budget": "Anggaran",
-    "ifc": "IFC",
     "view": "Papar",
     "rapportage": "Laporan",
     "offerte": "Sebut harga",
     "spreadsheet": "Hamparan",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Format teks"
-  },
-  "placeholders": {
-    "viewer3d": "Pemapar IFC 3D — seret fail .ifc ke atas kanvas atau klik \"Buka IFC...\"",
-    "pdf": "Pemapar PDF dengan alat ukur — buka PDF dan gunakan alat untuk panjang/luas"
   },
   "home": {
     "clipboard": "Papan keratan",
@@ -104,13 +97,6 @@
     "indent": "Inden",
     "outdent": "Nyahinden"
   },
-  "ifc": {
-    "exchange": "Pertukaran data",
-    "exportIfc": "Eksport IFC",
-    "importIfc": "Import IFC",
-    "report": "Laporan",
-    "generateReport": "Jana"
-  },
   "rapportage": {
     "printing": "Percetakan",
     "print": "Cetak",
@@ -119,6 +105,7 @@
     "pdfExport": "Eksport PDF",
     "excelExport": "Eksport Excel",
     "ifcExport": "Eksport IFC",
+    "htmlExport": "Eksport HTML",
     "reports": "Laporan",
     "clientBudget": "Anggaran klien",
     "internalBudget": "Dalaman",

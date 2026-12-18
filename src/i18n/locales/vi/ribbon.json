@@ -3,18 +3,11 @@
     "file": "Tệp",
     "home": "Dự toán",
     "budget": "Dự toán",
-    "ifc": "IFC",
     "view": "Xem",
     "rapportage": "Báo cáo",
     "offerte": "Báo giá",
     "spreadsheet": "Trang tính",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Định dạng văn bản"
-  },
-  "placeholders": {
-    "viewer3d": "Trình xem IFC 3D — kéo một tệp .ifc vào vùng làm việc hoặc bấm \"Mở IFC...\"",
-    "pdf": "Trình xem PDF có công cụ đo — mở một tệp PDF và dùng công cụ đo chiều dài/diện tích"
   },
   "home": {
     "clipboard": "Bộ nhớ tạm",
@@ -104,13 +97,6 @@
     "indent": "Tăng cấp lùi",
     "outdent": "Giảm cấp lùi"
   },
-  "ifc": {
-    "exchange": "Trao đổi dữ liệu",
-    "exportIfc": "Xuất IFC",
-    "importIfc": "Nhập IFC",
-    "report": "Báo cáo",
-    "generateReport": "Tạo"
-  },
   "rapportage": {
     "printing": "In",
     "print": "In",
@@ -119,6 +105,7 @@
     "pdfExport": "Xuất PDF",
     "excelExport": "Xuất Excel",
     "ifcExport": "Xuất IFC",
+    "htmlExport": "Xuất HTML",
     "reports": "Báo cáo",
     "clientBudget": "Dự toán cho chủ đầu tư",
     "internalBudget": "Nội bộ",

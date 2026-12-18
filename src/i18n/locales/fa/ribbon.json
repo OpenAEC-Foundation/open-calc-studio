@@ -3,18 +3,11 @@
     "file": "فایل",
     "home": "برآورد",
     "budget": "برآورد",
-    "ifc": "IFC",
     "view": "نما",
     "rapportage": "گزارش‌ها",
     "offerte": "پیشنهاد قیمت",
     "spreadsheet": "صفحه‌گسترده",
-    "viewer3d": "سه‌بعدی",
-    "pdf": "PDF",
     "tekstopmaak": "قالب‌بندی متن"
-  },
-  "placeholders": {
-    "viewer3d": "نمایشگر سه‌بعدی IFC — فایل ‎.ifc را روی بوم بکشید یا «باز کردن IFC...» را بزنید",
-    "pdf": "نمایشگر PDF با ابزارهای اندازه‌گیری — فایل PDF را باز کنید و از ابزارها برای طول/مساحت استفاده کنید"
   },
   "home": {
     "clipboard": "کلیپ‌بورد",
@@ -104,13 +97,6 @@
     "indent": "افزایش تورفتگی",
     "outdent": "کاهش تورفتگی"
   },
-  "ifc": {
-    "exchange": "تبادل",
-    "exportIfc": "خروجی IFC",
-    "importIfc": "ورودی IFC",
-    "report": "گزارش",
-    "generateReport": "ساخت"
-  },
   "rapportage": {
     "printing": "چاپ",
     "print": "چاپ",
@@ -119,6 +105,7 @@
     "pdfExport": "خروجی PDF",
     "excelExport": "خروجی Excel",
     "ifcExport": "خروجی IFC",
+    "htmlExport": "خروجی HTML",
     "reports": "گزارش‌ها",
     "clientBudget": "برآورد کارفرما",
     "internalBudget": "داخلی",

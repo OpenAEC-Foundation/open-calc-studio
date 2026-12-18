@@ -3,18 +3,11 @@
     "file": "Plik",
     "home": "Kosztorys",
     "budget": "Kosztorys",
-    "ifc": "IFC",
     "view": "Widok",
     "rapportage": "Raporty",
     "offerte": "Oferta",
     "spreadsheet": "Arkusz",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Formatowanie tekstu"
-  },
-  "placeholders": {
-    "viewer3d": "Przeglądarka 3D IFC — przeciągnij plik .ifc na obszar roboczy lub kliknij „Otwórz IFC...”",
-    "pdf": "Przeglądarka PDF z narzędziami pomiarowymi — otwórz PDF i użyj narzędzi do długości/powierzchni"
   },
   "home": {
     "clipboard": "Schowek",
@@ -106,13 +99,6 @@
     "indent": "Zwiększ wcięcie",
     "outdent": "Zmniejsz wcięcie"
   },
-  "ifc": {
-    "exchange": "Wymiana",
-    "exportIfc": "Eksport IFC",
-    "importIfc": "Import IFC",
-    "report": "Raport",
-    "generateReport": "Generuj"
-  },
   "rapportage": {
     "printing": "Drukowanie",
     "print": "Drukuj",
@@ -121,6 +107,7 @@
     "pdfExport": "Eksport PDF",
     "excelExport": "Eksport Excel",
     "ifcExport": "Eksport IFC",
+    "htmlExport": "Eksport HTML",
     "reports": "Raporty",
     "clientBudget": "Kosztorys inwestorski",
     "internalBudget": "Wewnętrzny",

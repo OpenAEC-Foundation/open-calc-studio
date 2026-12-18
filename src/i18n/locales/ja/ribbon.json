@@ -3,18 +3,11 @@
     "file": "ファイル",
     "home": "積算",
     "budget": "積算",
-    "ifc": "IFC",
     "view": "表示",
     "rapportage": "帳票",
     "offerte": "見積書",
     "spreadsheet": "スプレッドシート",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "文字書式"
-  },
-  "placeholders": {
-    "viewer3d": "3D IFC ビューアー — .ifc ファイルをキャンバスにドラッグするか「IFC を開く…」をクリックしてください",
-    "pdf": "計測ツール付き PDF ビューアー — PDF を開いて長さ／面積ツールをご利用ください"
   },
   "home": {
     "clipboard": "クリップボード",
@@ -104,13 +97,6 @@
     "indent": "レベルを下げる",
     "outdent": "レベルを上げる"
   },
-  "ifc": {
-    "exchange": "データ交換",
-    "exportIfc": "IFC 書き出し",
-    "importIfc": "IFC 読み込み",
-    "report": "帳票",
-    "generateReport": "作成"
-  },
   "rapportage": {
     "printing": "印刷",
     "print": "印刷",
@@ -119,6 +105,7 @@
     "pdfExport": "PDF 書き出し",
     "excelExport": "Excel 書き出し",
     "ifcExport": "IFC 書き出し",
+    "htmlExport": "HTML 書き出し",
     "reports": "帳票",
     "clientBudget": "発注者向け積算",
     "internalBudget": "社内用",

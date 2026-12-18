@@ -3,18 +3,11 @@
     "file": "Fitxer",
     "home": "Pressupost",
     "budget": "Pressupost",
-    "ifc": "IFC",
     "view": "Visualització",
     "rapportage": "Informes",
     "offerte": "Oferta",
     "spreadsheet": "Full de càlcul",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Format del text"
-  },
-  "placeholders": {
-    "viewer3d": "Visualitzador IFC 3D — arrossegueu un fitxer .ifc al llenç o feu clic a «Obre un IFC...»",
-    "pdf": "Visualitzador de PDF amb eines d'amidament — obriu un PDF i feu servir les eines de longitud/superfície"
   },
   "home": {
     "clipboard": "Porta-retalls",
@@ -104,13 +97,6 @@
     "indent": "Augmenta el sagnat",
     "outdent": "Redueix el sagnat"
   },
-  "ifc": {
-    "exchange": "Intercanvi",
-    "exportIfc": "Exporta IFC",
-    "importIfc": "Importa IFC",
-    "report": "Informe",
-    "generateReport": "Genera"
-  },
   "rapportage": {
     "printing": "Imprimeix",
     "print": "Imprimeix",
@@ -119,6 +105,7 @@
     "pdfExport": "Exporta a PDF",
     "excelExport": "Exporta a Excel",
     "ifcExport": "Exporta a IFC",
+    "htmlExport": "Exporta a HTML",
     "reports": "Informes",
     "clientBudget": "Pressupost per al client",
     "internalBudget": "Intern",

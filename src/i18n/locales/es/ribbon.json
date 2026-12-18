@@ -3,18 +3,11 @@
     "file": "Archivo",
     "home": "Presupuesto",
     "budget": "Presupuesto",
-    "ifc": "IFC",
     "view": "Ver",
     "rapportage": "Informes",
     "offerte": "Oferta",
     "spreadsheet": "Hoja de cálculo",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Formato de texto"
-  },
-  "placeholders": {
-    "viewer3d": "Visor IFC 3D — arrastre un archivo .ifc al lienzo o haga clic en \"Abrir IFC...\"",
-    "pdf": "Visor de PDF con herramientas de medición — abra un PDF y use las herramientas de longitud/superficie"
   },
   "home": {
     "clipboard": "Portapapeles",
@@ -104,13 +97,6 @@
     "indent": "Aumentar sangría",
     "outdent": "Reducir sangría"
   },
-  "ifc": {
-    "exchange": "Intercambio",
-    "exportIfc": "Exportar IFC",
-    "importIfc": "Importar IFC",
-    "report": "Informe",
-    "generateReport": "Generar"
-  },
   "rapportage": {
     "printing": "Imprimir",
     "print": "Imprimir",
@@ -119,6 +105,7 @@
     "pdfExport": "Exportar a PDF",
     "excelExport": "Exportar a Excel",
     "ifcExport": "Exportar a IFC",
+    "htmlExport": "Exportar a HTML",
     "reports": "Informes",
     "clientBudget": "Presupuesto para el cliente",
     "internalBudget": "Interno",

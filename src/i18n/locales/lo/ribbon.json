@@ -3,18 +3,11 @@
     "file": "ໄຟລ໌",
     "home": "ແຜນງົບປະມານ",
     "budget": "ແຜນງົບປະມານ",
-    "ifc": "IFC",
     "view": "ມຸມມອງ",
     "rapportage": "ບົດລາຍງານ",
     "offerte": "ໃບສະເໜີລາຄາ",
     "spreadsheet": "ຕາຕະລາງຄິດໄລ່",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "ການຈັດຮູບແບບຂໍ້ຄວາມ"
-  },
-  "placeholders": {
-    "viewer3d": "ຕົວສະແດງຜົນ 3D IFC — ລາກໄຟລ໌ .ifc ມາວາງໃສ່ພື້ນທີ່ເຮັດວຽກ ຫຼື ກົດ \"ເປີດ IFC...\"",
-    "pdf": "ຕົວສະແດງຜົນ PDF ພ້ອມເຄື່ອງມືວັດແທກ — ເປີດໄຟລ໌ PDF ແລ້ວໃຊ້ເຄື່ອງມືສຳລັບແທກລວງຍາວ/ເນື້ອທີ່"
   },
   "home": {
     "clipboard": "ຄລິບບອດ",
@@ -106,13 +99,6 @@
     "indent": "ຫຍໍ້ໜ້າເຂົ້າ",
     "outdent": "ຫຍໍ້ໜ້າອອກ"
   },
-  "ifc": {
-    "exchange": "ແລກປ່ຽນຂໍ້ມູນ",
-    "exportIfc": "ສົ່ງອອກ IFC",
-    "importIfc": "ນຳເຂົ້າ IFC",
-    "report": "ບົດລາຍງານ",
-    "generateReport": "ສ້າງລາຍງານ"
-  },
   "rapportage": {
     "printing": "ການພິມ",
     "print": "ພິມ",
@@ -121,6 +107,7 @@
     "pdfExport": "ສົ່ງອອກ PDF",
     "excelExport": "ສົ່ງອອກ Excel",
     "ifcExport": "ສົ່ງອອກ IFC",
+    "htmlExport": "ສົ່ງອອກ HTML",
     "reports": "ບົດລາຍງານ",
     "clientBudget": "ງົບປະມານລູກຄ້າ",
     "internalBudget": "ພາຍໃນ",

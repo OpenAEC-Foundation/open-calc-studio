@@ -3,18 +3,11 @@
     "file": "Ficheiro",
     "home": "Orçamento",
     "budget": "Orçamento",
-    "ifc": "IFC",
     "view": "Ver",
     "rapportage": "Relatórios",
     "offerte": "Proposta",
     "spreadsheet": "Folha de cálculo",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Formatação de texto"
-  },
-  "placeholders": {
-    "viewer3d": "Visualizador IFC 3D — arraste um ficheiro .ifc para a área de trabalho ou clique em «Abrir IFC…»",
-    "pdf": "Visualizador de PDF com ferramentas de medição — abra um PDF e utilize as ferramentas de comprimento/área"
   },
   "home": {
     "clipboard": "Área de transferência",
@@ -104,13 +97,6 @@
     "indent": "Aumentar avanço",
     "outdent": "Diminuir avanço"
   },
-  "ifc": {
-    "exchange": "Intercâmbio",
-    "exportIfc": "Exportar IFC",
-    "importIfc": "Importar IFC",
-    "report": "Relatório",
-    "generateReport": "Gerar"
-  },
   "rapportage": {
     "printing": "Impressão",
     "print": "Imprimir",
@@ -119,6 +105,7 @@
     "pdfExport": "Exportar PDF",
     "excelExport": "Exportar Excel",
     "ifcExport": "Exportar IFC",
+    "htmlExport": "Exportar HTML",
     "reports": "Relatórios",
     "clientBudget": "Estimativa do dono de obra",
     "internalBudget": "Interno",

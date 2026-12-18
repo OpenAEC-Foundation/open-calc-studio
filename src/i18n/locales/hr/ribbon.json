@@ -3,18 +3,11 @@
     "file": "Datoteka",
     "home": "Troškovnik",
     "budget": "Troškovnik",
-    "ifc": "IFC",
     "view": "Prikaz",
     "rapportage": "Izvještaji",
     "offerte": "Ponuda",
     "spreadsheet": "Proračunska tablica",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Oblikovanje teksta"
-  },
-  "placeholders": {
-    "viewer3d": "3D IFC preglednik — povucite .ifc datoteku na platno ili kliknite \"Otvori IFC...\"",
-    "pdf": "PDF preglednik s alatima za mjerenje — otvorite PDF i koristite alate za duljinu/površinu"
   },
   "home": {
     "clipboard": "Međuspremnik",
@@ -105,13 +98,6 @@
     "indent": "Uvuci",
     "outdent": "Izvuci"
   },
-  "ifc": {
-    "exchange": "Razmjena",
-    "exportIfc": "IFC izvoz",
-    "importIfc": "IFC uvoz",
-    "report": "Izvještaj",
-    "generateReport": "Generiraj"
-  },
   "rapportage": {
     "printing": "Ispis",
     "print": "Ispiši",
@@ -120,6 +106,7 @@
     "pdfExport": "PDF izvoz",
     "excelExport": "Excel izvoz",
     "ifcExport": "IFC izvoz",
+    "htmlExport": "HTML izvoz",
     "reports": "Izvještaji",
     "clientBudget": "Troškovnik za naručitelja",
     "internalBudget": "Interni",
