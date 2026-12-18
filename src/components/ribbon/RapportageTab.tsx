@@ -173,12 +173,11 @@ export default function RapportageTab() {
 
         <RibbonGroup label={t("rapportage.export")}>
           <RibbonButton helpId="reports.pdfExport" icon={pdfExportIcon} label={t("rapportage.pdfExport")} onClick={() => void handleOutput('export')} />
+          {/* Short names: the group label already says Export; the full name is the tooltip. */}
           <RibbonButtonStack>
-            <RibbonButton helpId="reports.excelExport" icon={excelExportIcon} label={t("rapportage.excelExport")} size="small" onClick={handleExcelExport} />
-            <RibbonButton helpId="reports.ifcExport" icon={exportIcon} label={t("rapportage.ifcExport")} size="small" onClick={handleIfcExport} />
-          </RibbonButtonStack>
-          <RibbonButtonStack>
-            <RibbonButton helpId="reports.htmlExport" icon={exportIcon} label={t("rapportage.htmlExport")} size="small" onClick={handleHtmlExport} />
+            <RibbonButton helpId="reports.excelExport" icon={excelExportIcon} label="Excel" title={t("rapportage.excelExport")} size="small" onClick={handleExcelExport} />
+            <RibbonButton helpId="reports.ifcExport" icon={exportIcon} label="IFC" title={t("rapportage.ifcExport")} size="small" onClick={handleIfcExport} />
+            <RibbonButton helpId="reports.htmlExport" icon={exportIcon} label="HTML" title={t("rapportage.htmlExport")} size="small" onClick={handleHtmlExport} />
           </RibbonButtonStack>
         </RibbonGroup>
       </div>

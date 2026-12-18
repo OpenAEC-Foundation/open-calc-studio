@@ -132,9 +132,9 @@ export const RIBBON_COMMANDS = {
   'reports.logos': reports(reportDisplay, r('rapportage.logos')),
   'reports.print': reports(r('rapportage.printing'), r('rapportage.print'), { shortcut: ['mod', 'P'] }),
   'reports.pdfExport': reports(r('rapportage.export'), r('rapportage.pdfExport')),
-  'reports.excelExport': reports(r('rapportage.export'), r('rapportage.excelExport')),
-  'reports.ifcExport': reports(r('rapportage.export'), r('rapportage.ifcExport')),
-  'reports.htmlExport': reports(r('rapportage.export'), r('rapportage.htmlExport')),
+  'reports.excelExport': reports(r('rapportage.export'), literal('Excel'), { keywords: words('rapportage.excelExport') }),
+  'reports.ifcExport': reports(r('rapportage.export'), literal('IFC'), { keywords: words('rapportage.ifcExport') }),
+  'reports.htmlExport': reports(r('rapportage.export'), literal('HTML'), { keywords: words('rapportage.htmlExport') }),
 
   // Spreadsheet
   'sheet.new': sheet(sheets, r('spreadsheet.newSheet')),
