@@ -7,6 +7,7 @@ import { formatMoneyKeepZero, formatNumberForEdit } from '@/utils/formatting';
 import { effectiveTarieven } from '@/services/calculation/calculator';
 import { useAppStore } from '@/state/appStore';
 import { hasNormDivisor, perUnitNorm } from '@/services/grid/perUnit';
+import { priceIsHourlyRate, regelHourlyRate } from '@/services/calculation/regelParts';
 import { isContainerRowType } from '@/types/costModel';
 import type { CostItem } from '@/types/costModel';
 
@@ -90,6 +91,10 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
       if (eigen !== 0) return formatNumberForEdit(eigen);
     }
     if (isTarief && item.labourRate != null) return formatNumberForEdit(item.labourRate);
+    // UI-2 Prijs op een regel met uurloon: de editor start met het uurloon (#173).
+    if (gridView === 'wpcalc' && col.key === 'normUnitPrice' && priceIsHourlyRate(item)) {
+      return formatNumberForEdit(regelHourlyRate(item, effectiveTarieven(schedule)) ?? null);
+    }
     // UI-2 Per eenheid: de editor start met wat de cel toont (norm ÷ capaciteit).
     if (gridView === 'wpcalc' && col.key === 'productienorm' && hasNormDivisor(item)) {
       return formatNumberForEdit(perUnitNorm(item));

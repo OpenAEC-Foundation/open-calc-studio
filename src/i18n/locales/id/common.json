@@ -328,6 +328,12 @@
     "quantityFormula": "vol = banyak × nprod / kprod\nvol = {{qty}} × {{norm}} / {{cap}}\nvol = {{result}}",
     "quantityDirect": "vol = Banyak\nvol = {{qty}}",
     "materialPricePerUnit": "harga = harga bahan per satuan\nharga = {{price}}",
+
+    "priceGroupRate": "harga = upah per jam grup {{group}} = {{rate}} per jam\nKetik jumlah untuk upah per jam sendiri.",
+
+    "priceOwnRate": "harga = upah per jam sendiri = {{rate}} per jam\nKetik A, B, atau C di {{column}} untuk tarif grup.",
+
+    "priceAddsToRate": "Perhatian: harga ini ditambahkan ke upah per jam.",
     "resourcePrice": "hsd = harga per sumber daya\nhsd = {{price}}",
     "laborFormula": "upah = harga upah × volume\nupah = {{laborPrice}} × {{qty}}\nupah = {{result}}",
     "materialFormula": "bahan = harga × volume\nbahan = {{price}} × {{qty}}\nbahan = {{result}}",

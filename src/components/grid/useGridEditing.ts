@@ -15,6 +15,7 @@ import { formatUnit } from '@/i18n/formatUnit';
 import { resourceTypeLabel } from './resourceTypeLabel';
 import { askTariefChoice } from './TariefChoiceDialog';
 import { formatPerUnitPlain, hasNormDivisor, normDivisor, perUnitNorm } from '@/services/grid/perUnit';
+import { priceIsHourlyRate, regelHourlyRate } from '@/services/calculation/regelParts';
 
 /**
  * Tariefgroep op een verbruiksregel (norm = kg per m²): eerst vragen wat je
@@ -187,6 +188,28 @@ export function useGridEditing() {
         // Eerst de deler weg, dan de norm: de regels in updateItem zien zo de eindtoestand.
         updateItem(item.id, 'normFactor', null);
         updateItem(item.id, 'normQuantity', typed);
+        return;
+      }
+
+      // UI-2 Prijs op een regel met uurloon (#173): de cel toont het uurloon.
+      // Een bedrag typen is een eigen uurloon, net als in de kolom Uurloon;
+      // leegmaken haalt het uurloon weg. Er komt geen tweede prijs bij.
+      if (gridView === 'wpcalc' && col.key === 'normUnitPrice' && priceIsHourlyRate(item)) {
+        const typed = parseNumericInput(value);
+        const rate = regelHourlyRate(item, effectiveTarieven(schedule));
+        if (typed === null) {
+          pushHistory(items, i18next.t('grid:undo.editCell', { column: col.key }));
+          // Eerst het eigen loon, dan de groep: pas als beide weg zijn vervalt het loon.
+          if (item.labourRate != null) updateItem(item.id, 'labourRate', null);
+          if (item.tariefGroep) updateItem(item.id, 'tariefGroep', null);
+          return;
+        }
+        // Een uurloon van 0 of minder telt niet, zoals in de kolom Uurloon.
+        const own = Math.round(typed * 100) / 100;
+        if (own <= 0 || (rate != null && Math.abs(own - rate) < 1e-9)) return;
+        pushHistory(items, i18next.t('grid:undo.editCell', { column: col.key }));
+        updateItem(item.id, 'labourRate', own);
+        if (item.tariefGroep) updateItem(item.id, 'tariefGroep', null);
         return;
       }
 

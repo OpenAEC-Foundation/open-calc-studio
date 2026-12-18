@@ -328,6 +328,12 @@
     "quantityFormula": "объём = кол × пнорм / пкап\nобъём = {{qty}} × {{norm}} / {{cap}}\nобъём = {{result}}",
     "quantityDirect": "объём = Количество\nобъём = {{qty}}",
     "materialPricePerUnit": "цена = цена материала за единицу\nцена = {{price}}",
+
+    "priceGroupRate": "цена = часовая ставка группы {{group}} = {{rate}} в час\nВведите сумму для собственной часовой ставки.",
+
+    "priceOwnRate": "цена = собственная часовая ставка = {{rate}} в час\nВведите A, B или C в {{column}} для ставки группы.",
+
+    "priceAddsToRate": "Внимание: эта цена прибавляется к часовой ставке.",
     "resourcePrice": "цнрес = цена за ресурс\nцнрес = {{price}}",
     "laborFormula": "труд = цена труда × объём\nтруд = {{laborPrice}} × {{qty}}\nтруд = {{result}}",
     "materialFormula": "мат = цена × объём\nмат = {{price}} × {{qty}}\nмат = {{result}}",

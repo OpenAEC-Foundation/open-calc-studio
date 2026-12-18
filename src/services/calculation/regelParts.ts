@@ -25,6 +25,25 @@ export function hasHourlyRate(item: Pick<CostItem, 'tariefGroep' | 'labourRate'>
 }
 
 /**
+ * UI-2 (#173): een regel die met een uurloon rekent en geen eigen prijs heeft.
+ * Daar ís de Prijs het uurloon, zodat je elke regel leest als
+ * Aantal × Per eenheid × Prijs. Een regel met prijs én uurloon (oude
+ * begrotingen, imports) blijft zoals hij is: daar telt de prijs bij het loon op.
+ */
+export function priceIsHourlyRate(
+  item: Pick<CostItem, 'rowType' | 'tariefGroep' | 'labourRate' | 'normQuantity' | 'normUnitPrice'>,
+): boolean {
+  return item.rowType === 'regel' && hasHourlyRate(item) && !!item.normQuantity && !item.normUnitPrice;
+}
+
+/** Een regel met een uurloon én een eigen prijs: die twee tellen op. */
+export function priceAddsToRate(
+  item: Pick<CostItem, 'rowType' | 'tariefGroep' | 'labourRate' | 'normQuantity' | 'normUnitPrice'>,
+): boolean {
+  return item.rowType === 'regel' && hasHourlyRate(item) && !!item.normQuantity && !!item.normUnitPrice;
+}
+
+/**
  * Uurloon van een regel: het eigen uurloon als dat er is, anders het tarief
  * van de groep. `undefined` als de regel geen van beide heeft.
  */

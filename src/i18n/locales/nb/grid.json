@@ -99,7 +99,7 @@
     "total": "Beløp (beløp)\nlinje: = epris\nstyringspost: Σ beløp for linjene\npost: Σ beløp for styringspostene\nkapittel: Σ beløp for underlinjene",
     "chapterCode": "Kapittelnummer",
     "paragraph": "Avsnittsnummer",
-    "wpPrice": "Pris per enhet / ressurs",
+    "wpPrice": "Pris per enhet / ressurs; på en linje med timelønn: timelønnen",
     "wpNorm": "Per enhet (norm)\nTimer eller forbruk per enhet på linjen",
     "wpHours": "Timer (beregnet: ant × norm)",
     "wpTarief": "Timelønn: gruppe A, B eller C (sats under Timer og påslag), eller skriv ditt eget beløp per time",

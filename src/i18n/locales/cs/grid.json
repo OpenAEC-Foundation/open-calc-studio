@@ -99,7 +99,7 @@
     "total": "Částka (částka)\nkalk. řádek: = jcena\nkontrolní položka: Σ částka kalk. řádků\nrozpočtová položka: Σ částka kontrolních položek\nkapitola: Σ částka podřízených",
     "chapterCode": "Číslo kapitoly",
     "paragraph": "Číslo oddílu",
-    "wpPrice": "Cena za jednotku / zdroj",
+    "wpPrice": "Cena za jednotku / zdroj; na řádku s hodinovou mzdou: hodinová mzda",
     "wpNorm": "Na jednotku (norma)\nHodiny nebo spotřeba na jednotku řádku",
     "wpHours": "Hodiny (vypočteno: poč × norma)",
     "wpTarief": "Hodinová mzda: skupina A, B nebo C (sazba v Hodiny a přirážky), nebo zadejte vlastní částku za hodinu",

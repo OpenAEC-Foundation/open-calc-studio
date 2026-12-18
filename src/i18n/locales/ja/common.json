@@ -328,6 +328,12 @@
     "quantityFormula": "数量 = 個数 × 歩掛 / 能力\n数量 = {{qty}} × {{norm}} / {{cap}}\n数量 = {{result}}",
     "quantityDirect": "数量 = 個数\n数量 = {{qty}}",
     "materialPricePerUnit": "価格 = 単位あたり材料単価\n価格 = {{price}}",
+
+    "priceGroupRate": "価格 = グループ {{group}} の時給 = 1時間あたり {{rate}}\n独自の時給にするには金額を入力します。",
+
+    "priceOwnRate": "価格 = 独自の時給 = 1時間あたり {{rate}}\nグループの時給にするには {{column}} に A、B、C を入力します。",
+
+    "priceAddsToRate": "注意: この価格は時給に加算されます。",
     "resourcePrice": "資単 = 資源あたり単価\n資単 = {{price}}",
     "laborFormula": "労務費 = 労務単価 × 数量\n労務費 = {{laborPrice}} × {{qty}}\n労務費 = {{result}}",
     "materialFormula": "材料費 = 価格 × 数量\n材料費 = {{price}} × {{qty}}\n材料費 = {{result}}",

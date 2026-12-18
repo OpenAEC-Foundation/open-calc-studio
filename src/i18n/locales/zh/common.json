@@ -328,6 +328,12 @@
     "quantityFormula": "工程量 = 数量 × 定额 / 产能\n工程量 = {{qty}} × {{norm}} / {{cap}}\n工程量 = {{result}}",
     "quantityDirect": "工程量 = 数量\n工程量 = {{qty}}",
     "materialPricePerUnit": "价格 = 每单位材料价\n价格 = {{price}}",
+
+    "priceGroupRate": "价格 = {{group}} 组时薪 = 每小时 {{rate}}\n输入金额以使用自定义时薪。",
+
+    "priceOwnRate": "价格 = 自定义时薪 = 每小时 {{rate}}\n在 {{column}} 中输入 A、B 或 C 以使用组费率。",
+
+    "priceAddsToRate": "注意：此价格会加到时薪上。",
     "resourcePrice": "资源价 = 每项资源单价\n资源价 = {{price}}",
     "laborFormula": "人工费 = 人工单价 × 工程量\n人工费 = {{laborPrice}} × {{qty}}\n人工费 = {{result}}",
     "materialFormula": "材料费 = 价格 × 工程量\n材料费 = {{price}} × {{qty}}\n材料费 = {{result}}",

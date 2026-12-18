@@ -99,7 +99,7 @@
     "total": "Suma (suma)\nkalk. riadok: = jcena\nkontrolná položka: Σ suma kalk. riadkov\nrozpočtová položka: Σ suma kontrolných položiek\nkapitola: Σ suma podriadených",
     "chapterCode": "Číslo kapitoly",
     "paragraph": "Číslo oddielu",
-    "wpPrice": "Cena za jednotku / zdroj",
+    "wpPrice": "Cena za jednotku / zdroj; na riadku s hodinovou mzdou: hodinová mzda",
     "wpNorm": "Na jednotku (norma)\nHodiny alebo spotreba na jednotku riadku",
     "wpHours": "Hodiny (vypočítané: poč × norma)",
     "wpTarief": "Hodinová mzda: skupina A, B alebo C (sadzba v Hodiny a prirážky), alebo zadajte vlastnú sumu za hodinu",

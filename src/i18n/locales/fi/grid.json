@@ -99,7 +99,7 @@
     "total": "Summa (summa)\nrivi: = yks.h\nseurantanimike: Σ rivien summa\nkustannusnimike: Σ seurantanimikkeiden summa\nluku: Σ alanimikkeiden summa",
     "chapterCode": "Luvun numero",
     "paragraph": "Kohdan numero",
-    "wpPrice": "Hinta per yksikkö / panos",
+    "wpPrice": "Hinta per yksikkö / panos; tuntipalkkarivillä: tuntipalkka",
     "wpNorm": "Yksikköä kohti (normi)\nTunnit tai kulutus rivin yksikköä kohti",
     "wpHours": "Tunnit (laskettu: lkm × normi)",
     "wpTarief": "Tuntipalkka: ryhmä A, B tai C (taksa kohdassa Tunnit ja lisät) tai kirjoita oma summa tunnilta",

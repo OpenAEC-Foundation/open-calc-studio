@@ -99,7 +99,7 @@
     "total": "Összeg (összeg)\nsor: = egyár\nellenőrző tétel: Σ sorok összege\ntétel: Σ ellenőrző tételek összege\nfejezet: Σ altételek összege",
     "chapterCode": "Fejezet száma",
     "paragraph": "Szakasz száma",
-    "wpPrice": "Ár egységenként / erőforrásonként",
+    "wpPrice": "Ár egységenként / erőforrásonként; órabéres sorban: az órabér",
     "wpNorm": "Egységenként (norma)\nÓra vagy felhasználás a sor egységére",
     "wpHours": "Óra (számított: db × norma)",
     "wpTarief": "Órabér: A, B vagy C csoport (díj az Órák és pótlékok alatt), vagy írjon be saját óránkénti összeget",

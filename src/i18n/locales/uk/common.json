@@ -328,6 +328,12 @@
     "quantityFormula": "обсяг = к-сть × пнорм / пкап\nобсяг = {{qty}} × {{norm}} / {{cap}}\nобсяг = {{result}}",
     "quantityDirect": "обсяг = Кількість\nобсяг = {{qty}}",
     "materialPricePerUnit": "ціна = ціна матеріалу за одиницю\nціна = {{price}}",
+
+    "priceGroupRate": "ціна = погодинна ставка групи {{group}} = {{rate}} за годину\nВведіть суму для власної погодинної ставки.",
+
+    "priceOwnRate": "ціна = власна погодинна ставка = {{rate}} за годину\nВведіть A, B або C у {{column}} для ставки групи.",
+
+    "priceAddsToRate": "Увага: ця ціна додається до погодинної ставки.",
     "resourcePrice": "цнрес = ціна за ресурс\nцнрес = {{price}}",
     "laborFormula": "праця = ціна праці × обсяг\nпраця = {{laborPrice}} × {{qty}}\nпраця = {{result}}",
     "materialFormula": "мат = ціна × обсяг\nмат = {{price}} × {{qty}}\nмат = {{result}}",

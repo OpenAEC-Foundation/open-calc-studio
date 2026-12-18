@@ -99,7 +99,7 @@
     "total": "Betrag (betr)\nZeile: = ep\nTeilleistung: Σ Betrag der Zeilen\nPosition: Σ Betrag der Teilleistungen\nTitel: Σ Betrag der Unterzeilen",
     "chapterCode": "Titelnummer",
     "paragraph": "Abschnittsnummer",
-    "wpPrice": "Preis je Einheit / Betriebsmittel",
+    "wpPrice": "Preis je Einheit / Betriebsmittel; auf einer Zeile mit Stundenlohn: der Stundenlohn",
     "wpNorm": "Je Einheit (Aufwandswert)\nStunden oder Verbrauch je Einheit der Zeile",
     "wpHours": "Stunden (berechnet: anz × Norm)",
     "wpTarief": "Stundenlohn: Gruppe A, B oder C (Satz unter Stunden und Zuschläge) oder eigenen Betrag pro Stunde eingeben",

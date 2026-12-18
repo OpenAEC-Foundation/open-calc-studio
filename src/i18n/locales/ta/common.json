@@ -328,6 +328,12 @@
     "quantityFormula": "அளவு = எண் × உ.வி / உ.கொ\nஅளவு = {{qty}} × {{norm}} / {{cap}}\nஅளவு = {{result}}",
     "quantityDirect": "அளவு = எண்\nஅளவு = {{qty}}",
     "materialPricePerUnit": "விலை = ஒரு அலகுக்கான பொருள் விலை\nவிலை = {{price}}",
+
+    "priceGroupRate": "விலை = குழு {{group}} மணிநேர ஊதியம் = மணிக்கு {{rate}}\nசொந்த மணிநேர ஊதியத்திற்கு ஒரு தொகையை உள்ளிடவும்.",
+
+    "priceOwnRate": "விலை = சொந்த மணிநேர ஊதியம் = மணிக்கு {{rate}}\nகுழு விகிதத்திற்கு {{column}} இல் A, B அல்லது C உள்ளிடவும்.",
+
+    "priceAddsToRate": "கவனிக்க: இந்த விலை மணிநேர ஊதியத்துடன் கூட்டப்படும்.",
     "resourcePrice": "வ.வி = ஒரு வளத்திற்கான விலை\nவ.வி = {{price}}",
     "laborFormula": "கூலி = கூலி விலை × அளவு\nகூலி = {{laborPrice}} × {{qty}}\nகூலி = {{result}}",
     "materialFormula": "பொருள் = விலை × அளவு\nபொருள் = {{price}} × {{qty}}\nபொருள் = {{result}}",

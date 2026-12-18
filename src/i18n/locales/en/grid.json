@@ -99,7 +99,7 @@
     "total": "Amount (amt)\nline: = unitpr\nmonitoring item: Σ line amount\nestimate item: Σ monitoring item amount\nchapter: Σ child amount",
     "chapterCode": "Chapter number",
     "paragraph": "Paragraph number",
-    "wpPrice": "Price per unit / resource",
+    "wpPrice": "Price per unit / resource; on a line with an hourly wage: the wage",
     "wpNorm": "Per unit (norm)\nHours or consumption per unit of the line",
     "wpHours": "Labour hours\nline: cnt × norm, or the count for labour in hours without a norm\nitem: sum of its lines",
     "wpTarief": "Hourly wage: group A, B or C (rate in Hours and markups), or type your own amount per hour",

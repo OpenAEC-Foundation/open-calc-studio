@@ -328,6 +328,12 @@
     "quantityFormula": "수량 = 개수 × 품셈 / 능력\n수량 = {{qty}} × {{norm}} / {{cap}}\n수량 = {{result}}",
     "quantityDirect": "수량 = 개수\n수량 = {{qty}}",
     "materialPricePerUnit": "가격 = 단위당 재료 단가\n가격 = {{price}}",
+
+    "priceGroupRate": "가격 = {{group}} 그룹 시급 = 시간당 {{rate}}\n자체 시급을 쓰려면 금액을 입력하세요.",
+
+    "priceOwnRate": "가격 = 자체 시급 = 시간당 {{rate}}\n그룹 시급을 쓰려면 {{column}}에 A, B 또는 C를 입력하세요.",
+
+    "priceAddsToRate": "주의: 이 가격은 시급에 더해집니다.",
     "resourcePrice": "자원가 = 자원당 단가\n자원가 = {{price}}",
     "laborFormula": "노무비 = 노무 단가 × 수량\n노무비 = {{laborPrice}} × {{qty}}\n노무비 = {{result}}",
     "materialFormula": "재료비 = 가격 × 수량\n재료비 = {{price}} × {{qty}}\n재료비 = {{result}}",

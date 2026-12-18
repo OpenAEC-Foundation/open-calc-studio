@@ -328,6 +328,12 @@
     "quantityFormula": "পরিমাণ = সংখ্যা × উ.হার / উ.ক্ষম\nপরিমাণ = {{qty}} × {{norm}} / {{cap}}\nপরিমাণ = {{result}}",
     "quantityDirect": "পরিমাণ = সংখ্যা\nপরিমাণ = {{qty}}",
     "materialPricePerUnit": "দাম = প্রতি এককে সামগ্রীর দর\nদাম = {{price}}",
+
+    "priceGroupRate": "মূল্য = গ্রুপ {{group}}-এর ঘণ্টা-মজুরি = ঘণ্টায় {{rate}}\nনিজস্ব ঘণ্টা-মজুরির জন্য একটি অঙ্ক লিখুন।",
+
+    "priceOwnRate": "মূল্য = নিজস্ব ঘণ্টা-মজুরি = ঘণ্টায় {{rate}}\nগ্রুপ হারের জন্য {{column}}-এ A, B বা C লিখুন।",
+
+    "priceAddsToRate": "লক্ষ্য করুন: এই মূল্য ঘণ্টা-মজুরির সাথে যোগ হয়।",
     "resourcePrice": "রি.দর = প্রতি রিসোর্সের দর\nরি.দর = {{price}}",
     "laborFormula": "শ্রম = শ্রমের দর × পরিমাণ\nশ্রম = {{laborPrice}} × {{qty}}\nশ্রম = {{result}}",
     "materialFormula": "সামগ্রী = দাম × পরিমাণ\nসামগ্রী = {{price}} × {{qty}}\nসামগ্রী = {{result}}",

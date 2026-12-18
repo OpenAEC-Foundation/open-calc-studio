@@ -99,7 +99,7 @@
     "total": "Iznos (iznos)\nredak: = jedcij\nkontrolna stavka: Σ iznosa redaka\ntroškovnička stavka: Σ iznosa kontrolnih stavki\npoglavlje: Σ iznosa podstavki",
     "chapterCode": "Broj poglavlja",
     "paragraph": "Broj odjeljka",
-    "wpPrice": "Cijena po jedinici / resursu",
+    "wpPrice": "Cijena po jedinici / resursu; na stavci sa satnicom: satnica",
     "wpNorm": "Po jedinici (norma)\nSati ili potrošnja po jedinici stavke",
     "wpHours": "Sati (izračunato: broj × norma)",
     "wpTarief": "Satnica: skupina A, B ili C (tarifa u Sati i dodaci) ili upišite vlastiti iznos po satu",

@@ -328,6 +328,12 @@
     "quantityFormula": "medic = cant × rend / cap\nmedic = {{qty}} × {{norm}} / {{cap}}\nmedic = {{result}}",
     "quantityDirect": "medic = Cantidad\nmedic = {{qty}}",
     "materialPricePerUnit": "precio = precio del material por unidad\nprecio = {{price}}",
+
+    "priceGroupRate": "precio = salario por hora del grupo {{group}} = {{rate}} por hora\nEscriba un importe para un salario por hora propio.",
+
+    "priceOwnRate": "precio = salario por hora propio = {{rate}} por hora\nEscriba A, B o C en {{column}} para la tarifa del grupo.",
+
+    "priceAddsToRate": "Atención: este precio se suma al salario por hora.",
     "resourcePrice": "pr.rec = precio por recurso\npr.rec = {{price}}",
     "laborFormula": "m.o. = precio m.o. × medición\nm.o. = {{laborPrice}} × {{qty}}\nm.o. = {{result}}",
     "materialFormula": "material = precio × medición\nmaterial = {{price}} × {{qty}}\nmaterial = {{result}}",

@@ -99,7 +99,7 @@
     "total": "Valoare (val)\nlinie: = prun\narticol de urmărire: Σ valoare linii\narticol: Σ valoare articole de urmărire\ncapitol: Σ valoare subarticole",
     "chapterCode": "Număr de capitol",
     "paragraph": "Număr de paragraf",
-    "wpPrice": "Preț pe unitate / pe resursă",
+    "wpPrice": "Preț pe unitate / pe resursă; pe un rând cu tarif orar: tariful orar",
     "wpNorm": "Pe unitate (normă)\nOre sau consum pe unitatea rândului",
     "wpHours": "Ore (calculate: buc × normă)",
     "wpTarief": "Tarif orar: grupa A, B sau C (tarif în Ore și adaosuri), sau scrie propria sumă pe oră",

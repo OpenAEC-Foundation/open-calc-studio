@@ -99,7 +99,7 @@
     "total": "Amaun (amaun)\nbaris: = hunit\nbutiran pemantauan: Σ amaun baris\nbutiran anggaran: Σ amaun butiran pemantauan\nbab: Σ amaun subbutiran",
     "chapterCode": "Nombor bab",
     "paragraph": "Nombor seksyen",
-    "wpPrice": "Harga bagi setiap unit / sumber",
+    "wpPrice": "Harga bagi setiap unit / sumber; pada baris dengan upah sejam: upah sejam",
     "wpNorm": "Setiap unit (norma)\nJam atau penggunaan bagi setiap unit baris",
     "wpHours": "Jam (dikira: bil × norma)",
     "wpTarief": "Upah sejam: kumpulan A, B atau C (kadar dalam Jam dan tambahan), atau taip jumlah sejam anda sendiri",

@@ -328,6 +328,12 @@
     "quantityFormula": "колич = брой × пнорма / пкап\nколич = {{qty}} × {{norm}} / {{cap}}\nколич = {{result}}",
     "quantityDirect": "колич = Брой\nколич = {{qty}}",
     "materialPricePerUnit": "цена = цена на материала за единица\nцена = {{price}}",
+
+    "priceGroupRate": "цена = часова ставка на група {{group}} = {{rate}} на час\nВъведете сума за собствена часова ставка.",
+
+    "priceOwnRate": "цена = собствена часова ставка = {{rate}} на час\nВъведете A, B или C в {{column}} за груповата ставка.",
+
+    "priceAddsToRate": "Внимание: тази цена се добавя към часовата ставка.",
     "resourcePrice": "цнрес = цена за ресурс\nцнрес = {{price}}",
     "laborFormula": "труд = цена на труда × количество\nтруд = {{laborPrice}} × {{qty}}\nтруд = {{result}}",
     "materialFormula": "мат = цена × количество\nмат = {{price}} × {{qty}}\nмат = {{result}}",

@@ -1,4 +1,4 @@
-import { isDirectModel, regelParts } from '@/services/calculation/regelParts';
+import { isDirectModel, priceAddsToRate, priceIsHourlyRate, regelHourlyRate, regelParts } from '@/services/calculation/regelParts';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CostItem } from '@/types/costModel';
@@ -215,6 +215,11 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
       case 'verrekenbaar':
         return rt === 'chapter' ? (item.verrekenbaar ?? '') : '';
       case 'normUnitPrice': {
+        // UI-2 (#173): op een regel met uurloon en zonder eigen prijs ís de
+        // prijs het uurloon. Dan lees je ook deze regel als Aantal × Per eenheid × Prijs.
+        if (isRegel && gridView === 'wpcalc' && priceIsHourlyRate(item)) {
+          return formatCurrency(regelHourlyRate(item, effectiveTarieven({ tarieven: eigenTarieven })) ?? null, currency);
+        }
         if (isRegel) return formatCurrency(item.normUnitPrice, currency);
         if (isBgr || isBwk) {
           // Eigen prijs van een (bewakings)post: prijs/middel, plus een
@@ -341,6 +346,16 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
         return t('common:tooltip.tarief', { group: item.tariefGroep, rate: fmtC(rate), unit: formatUnit(item.unit, t), norm: fmtN(perUnit), labour: fmtC(perUnit * rate) });
       }
       case 'normUnitPrice':
+        if (isRegel && isWpc && priceIsHourlyRate(item)) {
+          if (item.labourRate != null) return t('common:tooltip.priceOwnRate', { rate: fmtC(item.labourRate), column: t('grid:columns.tarief') });
+          const groupRate = effectiveTarieven({ tarieven: eigenTarieven })[item.tariefGroep ?? ''] ?? 0;
+          return t('common:tooltip.priceGroupRate', { group: item.tariefGroep, rate: fmtC(groupRate) });
+        }
+        // Oude regel met prijs én uurloon: zeg dat ze optellen (#173).
+        if (isRegel && isWpc && priceAddsToRate(item)) {
+          return `${t('common:tooltip.materialPricePerUnit', { price: fmtC(item.normUnitPrice) })}
+${t('common:tooltip.priceAddsToRate')}`;
+        }
         if (isRegel && isWpc) return t('common:tooltip.materialPricePerUnit', { price: fmtC(item.normUnitPrice) });
         return isRegel ? t('common:tooltip.resourcePrice', { price: fmtC(item.normUnitPrice) }) : '';
       case 'arbeidTotal': {

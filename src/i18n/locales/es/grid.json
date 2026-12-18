@@ -99,7 +99,7 @@
     "total": "Importe (imp)\nlínea: = pr.uni\npartida de control: Σ importe de las líneas\npartida: Σ importe de las partidas de control\ncapítulo: Σ importe de los elementos hijos",
     "chapterCode": "Número de capítulo",
     "paragraph": "Número de apartado",
-    "wpPrice": "Precio por unidad / recurso",
+    "wpPrice": "Precio por unidad / recurso; en una línea con salario por hora: el salario por hora",
     "wpNorm": "Por unidad (rendimiento)\nHoras o consumo por unidad de la línea",
     "wpHours": "Horas (calculadas: cant × rend)",
     "wpTarief": "Salario por hora: grupo A, B o C (tarifa en Horas y recargos), o escribe tu propio importe por hora",

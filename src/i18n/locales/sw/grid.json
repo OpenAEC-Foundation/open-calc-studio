@@ -99,7 +99,7 @@
     "total": "Kiasi cha fedha (amt)\nmstari: = unitpr\nkipengele cha ufuatiliaji: Σ fedha za mistari\nkipengele cha makadirio: Σ fedha za vipengele vya ufuatiliaji\nsura: Σ fedha za vipengele vidogo",
     "chapterCode": "Namba ya sura",
     "paragraph": "Namba ya fungu",
-    "wpPrice": "Bei kwa kipimo / kwa rasilimali",
+    "wpPrice": "Bei kwa kipimo / kwa rasilimali; kwenye mstari wenye mshahara wa saa: mshahara wa saa",
     "wpNorm": "Kwa kipimo (kiwango)\nSaa au matumizi kwa kila kipimo cha mstari",
     "wpHours": "Saa (hukokotolewa: cnt × kiwango)",
     "wpTarief": "Mshahara wa saa: kundi A, B au C (kiwango katika Saa na nyongeza), au andika kiasi chako kwa saa",

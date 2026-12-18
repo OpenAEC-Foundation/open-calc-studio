@@ -392,6 +392,12 @@
     "quantityFormula": "qty = count × pnorm / pcap\nqty = {{qty}} × {{norm}} / {{cap}}\nqty = {{result}}",
     "quantityDirect": "qty = Count\nqty = {{qty}}",
     "materialPricePerUnit": "price = material price per unit\nprice = {{price}}",
+
+    "priceGroupRate": "price = hourly wage of group {{group}} = {{rate}} per hour\nType an amount for an own hourly wage.",
+
+    "priceOwnRate": "price = own hourly wage = {{rate}} per hour\nType A, B or C in {{column}} for the group rate.",
+
+    "priceAddsToRate": "Note: this price is added to the hourly wage.",
     "resourcePrice": "rscpr = price per resource\nrscpr = {{price}}",
     "laborFormula": "labour = labour per unit × quantity\nlabour = {{laborPrice}} × {{qty}}\nlabour = {{result}}",
     "materialFormula": "material = price × quantity\nmaterial = {{price}} × {{qty}}\nmaterial = {{result}}",

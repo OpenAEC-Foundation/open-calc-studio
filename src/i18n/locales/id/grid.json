@@ -99,7 +99,7 @@
     "total": "Jumlah (jml)\nbaris: = hsat\npos pengawasan: Σ jumlah baris\npos anggaran: Σ jumlah pos pengawasan\nbab: Σ jumlah subitem",
     "chapterCode": "Nomor bab",
     "paragraph": "Nomor bagian",
-    "wpPrice": "Harga per satuan / sumber daya",
+    "wpPrice": "Harga per satuan / sumber daya; pada baris dengan upah per jam: upah per jam",
     "wpNorm": "Per satuan (norma)\nJam atau pemakaian per satuan baris",
     "wpHours": "Jam (dihitung: byk × norma)",
     "wpTarief": "Upah per jam: grup A, B, atau C (tarif di Jam dan tambahan), atau ketik jumlah per jam Anda sendiri",

@@ -328,6 +328,12 @@
     "quantityFormula": "menny = db × tnorm / tkap\nmenny = {{qty}} × {{norm}} / {{cap}}\nmenny = {{result}}",
     "quantityDirect": "menny = Darab\nmenny = {{qty}}",
     "materialPricePerUnit": "ár = anyagár egységenként\nár = {{price}}",
+
+    "priceGroupRate": "ár = a(z) {{group}} csoport órabére = {{rate}} óránként\nÍrjon be összeget saját órabérhez.",
+
+    "priceOwnRate": "ár = saját órabér = {{rate}} óránként\nÍrjon A, B vagy C betűt a(z) {{column}} oszlopba a csoport órabéréhez.",
+
+    "priceAddsToRate": "Figyelem: ez az ár hozzáadódik az órabérhez.",
     "resourcePrice": "erfár = ár erőforrásonként\nerfár = {{price}}",
     "laborFormula": "munkadíj = munkadíj-ár × mennyiség\nmunkadíj = {{laborPrice}} × {{qty}}\nmunkadíj = {{result}}",
     "materialFormula": "anyag = ár × mennyiség\nanyag = {{price}} × {{qty}}\nanyag = {{result}}",

@@ -99,7 +99,7 @@
     "total": "Bedrag (bedrag)\nregel: = ehprs\nbwkps: Σ regel bedrag\nbgrps: Σ bwkps bedrag\nhfdst: Σ onderliggende bedrag",
     "chapterCode": "Hoofdstuknummer",
     "paragraph": "Paragraafnummer",
-    "wpPrice": "Prijs per eenheid / middel",
+    "wpPrice": "Prijs per eenheid / middel; op een regel met uurloon: het uurloon",
     "wpNorm": "Per eenheid (norm)\nUren of verbruik per eenheid van de regel",
     "wpHours": "Arbeidsuren\nregel: aant × norm, of het aantal bij arbeid in uur zonder norm\npost: som van de regels",
     "wpTarief": "Uurloon: groep A, B of C (tarief in Uren en opslagen), of typ een eigen bedrag per uur",

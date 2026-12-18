@@ -328,6 +328,12 @@
     "quantityFormula": "qtd = nº × rend / cprod\nqtd = {{qty}} × {{norm}} / {{cap}}\nqtd = {{result}}",
     "quantityDirect": "qtd = Número\nqtd = {{qty}}",
     "materialPricePerUnit": "preço = preço dos materiais por unidade\npreço = {{price}}",
+
+    "priceGroupRate": "preço = salário por hora do grupo {{group}} = {{rate}} por hora\nDigite um valor para um salário por hora próprio.",
+
+    "priceOwnRate": "preço = salário por hora próprio = {{rate}} por hora\nDigite A, B ou C em {{column}} para a tarifa do grupo.",
+
+    "priceAddsToRate": "Atenção: este preço soma-se ao salário por hora.",
     "resourcePrice": "prrec = preço por recurso\nprrec = {{price}}",
     "laborFormula": "mo = preço MO × quantidade\nmo = {{laborPrice}} × {{qty}}\nmo = {{result}}",
     "materialFormula": "materiais = preço × quantidade\nmateriais = {{price}} × {{qty}}\nmateriais = {{result}}",

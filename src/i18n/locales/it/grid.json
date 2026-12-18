@@ -99,7 +99,7 @@
     "total": "Importo (imp)\nriga: = pu\nvoce di controllo: Σ importi delle righe\nvoce di computo: Σ importi delle voci di controllo\ncapitolo: Σ importi degli elementi figli",
     "chapterCode": "Numero di capitolo",
     "paragraph": "Numero di paragrafo",
-    "wpPrice": "Prezzo per unità / risorsa",
+    "wpPrice": "Prezzo per unità / risorsa; su una riga con paga oraria: la paga oraria",
     "wpNorm": "Per unità (norma)\nOre o consumo per unità della riga",
     "wpHours": "Ore (calcolate: num × norma)",
     "wpTarief": "Paga oraria: gruppo A, B o C (tariffa in Ore e ricarichi), oppure digita un importo orario proprio",

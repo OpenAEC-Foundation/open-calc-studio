@@ -99,7 +99,7 @@
     "total": "Thành tiền (amt)\ndòng tính toán: = unitpr\nmục theo dõi: Σ thành tiền các dòng tính toán\ncông tác: Σ thành tiền các mục theo dõi\nchương: Σ thành tiền các mục con",
     "chapterCode": "Số hiệu chương",
     "paragraph": "Số hiệu mục",
-    "wpPrice": "Giá trên một đơn vị / một nguồn lực",
+    "wpPrice": "Giá trên một đơn vị / một nguồn lực; trên dòng có lương theo giờ: lương theo giờ",
     "wpNorm": "Trên đơn vị (định mức)\nGiờ hoặc mức tiêu hao trên mỗi đơn vị của dòng",
     "wpHours": "Giờ công (tính: cnt × định mức)",
     "wpTarief": "Lương giờ: nhóm A, B hoặc C (mức trong Giờ và phụ phí), hoặc nhập số tiền mỗi giờ của riêng bạn",

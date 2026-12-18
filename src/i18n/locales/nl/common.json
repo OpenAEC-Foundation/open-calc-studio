@@ -362,6 +362,12 @@
     "quantityFormula": "hoev = aant × pnorm / pcap\nhoev = {{qty}} × {{norm}} / {{cap}}\nhoev = {{result}}",
     "quantityDirect": "hoev = Aantal\nhoev = {{qty}}",
     "materialPricePerUnit": "prijs = materiaalprijs per eenheid\nprijs = {{price}}",
+
+    "priceGroupRate": "prijs = uurloon groep {{group}} = {{rate}} per uur\nTyp een bedrag voor een eigen uurloon.",
+
+    "priceOwnRate": "prijs = eigen uurloon = {{rate}} per uur\nTyp A, B of C in {{column}} voor het groepstarief.",
+
+    "priceAddsToRate": "Let op: deze prijs telt op bij het uurloon.",
     "resourcePrice": "pmddl = prijs per middel\npmddl = {{price}}",
     "laborFormula": "loon = loon per eenheid × aantal\nloon = {{laborPrice}} × {{qty}}\nloon = {{result}}",
     "materialFormula": "materiaal = prijs × aantal\nmateriaal = {{price}} × {{qty}}\nmateriaal = {{result}}",

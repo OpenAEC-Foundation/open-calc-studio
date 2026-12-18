@@ -99,7 +99,7 @@
     "total": "Kwota (kwota)\nnakład: = cenaj\npozycja kontrolna: Σ kwota nakładów\npozycja kosztorysowa: Σ kwota pozycji kontrolnych\ndział: Σ kwota pozycji podrzędnych",
     "chapterCode": "Numer działu",
     "paragraph": "Numer paragrafu",
-    "wpPrice": "Cena za jednostkę / zasób",
+    "wpPrice": "Cena za jednostkę / zasób; w pozycji ze stawką godzinową: stawka godzinowa",
     "wpNorm": "Na jednostkę (norma)\nGodziny lub zużycie na jednostkę pozycji",
     "wpHours": "Godziny (obliczane: licz × norma)",
     "wpTarief": "Stawka godzinowa: grupa A, B lub C (stawka w Godziny i narzuty) lub wpisz własną kwotę za godzinę",
