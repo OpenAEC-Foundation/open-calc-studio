@@ -299,9 +299,12 @@ stand van `main` op die datum.
 
 ## Wizard, bibliotheek en prijzen
 
-194. **Verf is geprijsd per post (`ls`) in plaats van per liter** (data). `src/data/nl-price-library.json`
-     AF.005/AF.006, `defaultResourceLibrary.ts:107-108`. Voorstel: uitdrukken per m², of een eenheid liter
-     toevoegen. — S
+194. **Verf is geprijsd per post (`ls`) in plaats van per liter** (data). `src/data/price-libraries/NL.json`
+     (`NL.BOUW.AF.005`/`.006`, referentieprijs 8,50 en 14,00) en `src/data/defaultResourceLibrary.ts:107-108`. De
+     Engelse bibliotheek gebruikt m² zonder prijs. Er bestaat geen eenheid liter (`CostUnit`, `COST_UNITS` in
+     `gridConstants.ts`, `normalizeUnit`, de uitwisselformaten), en omrekenen naar m² vraagt een verbruik per m²
+     dat nergens in de data staat. Voorstel: een eenheid liter toevoegen, of een verbruik kiezen en per m²
+     prijzen. — S
 
 ## Weergave, mobiel en toegankelijkheid
 
