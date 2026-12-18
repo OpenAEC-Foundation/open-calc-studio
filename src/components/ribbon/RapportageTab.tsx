@@ -176,6 +176,8 @@ export default function RapportageTab() {
           <RibbonButtonStack>
             <RibbonButton helpId="reports.excelExport" icon={excelExportIcon} label={t("rapportage.excelExport")} size="small" onClick={handleExcelExport} />
             <RibbonButton helpId="reports.ifcExport" icon={exportIcon} label={t("rapportage.ifcExport")} size="small" onClick={handleIfcExport} />
+          </RibbonButtonStack>
+          <RibbonButtonStack>
             <RibbonButton helpId="reports.htmlExport" icon={exportIcon} label={t("rapportage.htmlExport")} size="small" onClick={handleHtmlExport} />
           </RibbonButtonStack>
         </RibbonGroup>
