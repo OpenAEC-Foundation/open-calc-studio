@@ -126,12 +126,6 @@ stand van `main` op die datum.
      browsertabblad biedt de live documenten van het hoofdvenster aan. Herstellen dupliceert ze; Weggooien wist het
      live journaal. Voorstel: een levenssignaal per venster (heartbeat of `navigator.locks`). — S
 
-298. **Het autosave-interval wordt één keer gelezen, vóór de instellingen geladen zijn** (latent).
-     `src/App.tsx:390-399`: `setInterval` gebruikt `settings.autoSaveInterval` op het moment van mounten
-     (dus de standaardwaarde), en het effect hangt alleen van `saveFileForClose` af. Een opgeslagen of later
-     gewijzigd interval werkt pas na een herstart, of niet. `autoSave` staat standaard uit en heeft geen UI
-     (zie 120); overgebleven uit knownbug 230, waarvan alleen de docs zijn rechtgezet. — S
-
 ## Rapport, offerte en afdrukken
 
 122. **"Alleen hoofdstuktotalen" met Hoofdaanneming drukt in de PDF geen bedragen af.** Hoofdaanneming toont

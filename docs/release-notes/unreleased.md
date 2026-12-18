@@ -11,6 +11,9 @@ Volledige release-informatie: [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48
 - Bij een bewerking die de structuur niet wijzigt (een prijs, een aantal, een
   tekst) bouwt de herberekening de volgorde van de regels niet meer opnieuw
   op; dat gebeurt alleen nog als de volgorde niet klopt (knownbug 227).
+- Automatisch opslaan gebruikt het ingestelde interval, ook als de
+  instellingen na het starten laden of later wijzigen; eerder gold het
+  interval van het moment van opstarten (knownbug 298).
 
 ## 2026.51.0: hulp, varianten en totaalopbouw
 
