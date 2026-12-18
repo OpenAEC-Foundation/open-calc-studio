@@ -8,6 +8,9 @@ Volledige release-informatie: [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48
   stand zelf in plaats van er een volledige kopie van te maken. Bij 20.000
   regels kostte dat per bewerking tientallen tot honderden milliseconden en
   veel geheugen (knownbug 223).
+- Bij een bewerking die de structuur niet wijzigt (een prijs, een aantal, een
+  tekst) bouwt de herberekening de volgorde van de regels niet meer opnieuw
+  op; dat gebeurt alleen nog als de volgorde niet klopt (knownbug 227).
 
 ## 2026.51.0: hulp, varianten en totaalopbouw
 

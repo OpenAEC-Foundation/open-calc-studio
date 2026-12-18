@@ -397,9 +397,11 @@ stand van `main` op die datum.
      belaste machine). Voorstel: smalle selectors / `useShallow`, `scrollTop` lokaal in het grid, `getGridRows`
      cachen, `useMemo` voor het eindtotaal. — B (`getGridRows` gemeten), S (re-renders)
 
-227. **Elke bewerking heeft een hoge basiskost.** `recalculateItems` bij 20k: 56–128 ms (gemeten op een belaste
-     machine), inclusief `normalizeItemOrder` bij elke aanroep. Voorstel: de volgorde alleen normaliseren bij
-     structuurwijzigingen. — B
+227. **Elke bewerking rekent de hele begroting opnieuw door.** `recalculateItems` loopt bij elke wijziging alle
+     regels langs (kopie per regel, bedragen, optelling, staart, nummering). De volgorde wordt alleen nog
+     opnieuw opgebouwd als die niet klopt (`isCanonicalItemOrder`); dat scheelde bij 20k regels ongeveer een
+     kwart (gemeten: 13–15 ms naar ±10 ms per aanroep, op een andere machine dan de eerdere 56–128 ms). De rest
+     van de tijd is het rekenen zelf. Voorstel: alleen de gewijzigde post en zijn ouders doorrekenen. — B
 
 ## Teksten, vertalingen en documentatie
 
