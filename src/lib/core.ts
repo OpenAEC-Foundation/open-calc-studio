@@ -24,6 +24,14 @@ export type { PriceUpdatePlan, PriceUpdateRow, PriceUpdateStatus } from '../serv
 export { compareIfcRevisions } from '../services/revisions/ifcRevisions';
 export type { IfcRevisionDifference } from '../services/revisions/ifcRevisions';
 export type { BudgetReviewReport, BudgetReviewIssue, BudgetReviewContext, ReviewCode, ReviewCategory, ReviewFilter } from '../services/review/budgetReview';
+export {
+  evaluateRecipe, compareRecipeVariants, listRecipes, getRecipe, validateRecipe, evaluateFormula, RecipeFormulaError,
+} from '../services/recipes';
+export type {
+  CostRecipe, RecipeParameter, RecipeParameterOption, RecipeDerived, RecipeComponent, RecipeLabour,
+  RecipeConstraint, RecipeClassification, RecipeContext, RecipeIssue, RecipeIssueCode, RecipeLine,
+  RecipeEvaluation, RecipeVariantInput, RecipeVariantResult, RecipeComparison, RecipeValue,
+} from '../services/recipes';
 export type {
   ProjectFile, CostItem, CostSchedule, CompanyInfo, CostUnit, RowType,
   ResourceType, SubSheet, SpreadsheetsData,

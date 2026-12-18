@@ -19,6 +19,16 @@ Volledige release-informatie: [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48
 - **Eenheid van uur af** (knownbug 266): op een arbeidsregel vervallen de
   automatisch ingevulde tariefgroep A en norm 1 weer als je een andere
   eenheid kiest. Een zelf gekozen groep, norm, uurloon of prijs blijft staan.
+- **Kostenrecepten:** de kosten van één bouwdeel uit zijn maten, zonder
+  scherm. Meegeleverd: houten balklaag, prefab betonpaal en stalen buispaal;
+  een eigen recept kan als JSON. Meerdere ontwerpvarianten komen op volgorde
+  van kosten terug, met de goedkoopste die constructief voldoet. Beschikbaar
+  in de library (`/core`), de headless rekenservice en de MCP-server
+  (`list_cost_recipes`, `evaluate_cost_recipe`, `compare_cost_variants`).
+  De meegeleverde prijzen en normen zijn richtwaarden: geef eigen prijzen mee
+  voor een aanbieding. Zie `docs/kostenrecepten.md`.
+- **MCP-controle op Windows:** `npm --prefix mcp-server run test:http` vond de
+  gebundelde server niet door een verkeerd opgebouwd pad.
 
 ## 2026.51.0: hulp, varianten en totaalopbouw
 
