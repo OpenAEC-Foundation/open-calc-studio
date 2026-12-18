@@ -115,10 +115,15 @@ const SIMPLE_COLUMN_DEFS: ColumnDef[] = [
   { key: 'total', labelKey: 'columns.total', abbrKey: 'abbr.total', width: 110, minWidth: 70, editable: true, type: 'computed', align: 'right' },
 ];
 
-/** Branch column (shown leftmost when branchesEnabled) */
+/**
+ * Branch column (shown leftmost when branchesEnabled). Alleen-lezen: de cel
+ * toont de naam van de variant, het veld is `branchId`. Toewijzen gaat via
+ * het rechtsklikmenu (assignItemsToBranch), dat ook de onderliggende rijen
+ * meeneemt (knownbug 161).
+ */
 const BRANCH_COLUMN_DEF: ColumnDef = {
   key: 'branch', labelKey: 'columns.branch', abbrKey: 'abbr.branch', width: 100, minWidth: 60,
-  editable: true, type: 'text', align: 'left',
+  editable: false, type: 'text', align: 'left',
   tooltipKey: 'tooltips.branch',
 };
 

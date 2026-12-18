@@ -4,6 +4,21 @@ Volledige release-informatie: [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48
 
 ## Nog niet uitgebracht
 
+- **Variant verwijderen** (knownbug 162): de rijen van de verwijderde variant
+  (en van zijn sub-varianten) gaan naar de variant erboven. Ze bleven eerst
+  achter zonder bestaande variant: verborgen, maar nog meegeteld.
+- **Varianten per deelboom** (knownbugs 163 en 164): een rij onder een ouder
+  uit een niet-gekozen variant is zelf ook verborgen en telt niet mee. Een
+  nieuwe rij neemt de variant van zijn ouder over. Inspringen (Tab) kiest de
+  ouder alleen uit de rijen die je ziet.
+- **Kolom Variant** (knownbug 161): alleen-lezen; toewijzen gaat via de
+  rechtermuisknop (**Toewijzen aan variant**).
+- **Kopiëren naar Excel** (knownbug 28): getallen volgen de getalnotatie van
+  de app (decimale komma in het Nederlands), zonder scheidingsteken voor
+  duizendtallen en zonder afrondruis; een bedrag van 0 blijft 0.
+- **Eenheid van uur af** (knownbug 266): op een arbeidsregel vervallen de
+  automatisch ingevulde tariefgroep A en norm 1 weer als je een andere
+  eenheid kiest. Een zelf gekozen groep, norm, uurloon of prijs blijft staan.
 - **Kostenrecepten:** de kosten van één bouwdeel uit zijn maten, zonder
   scherm. Meegeleverd: houten balklaag, prefab betonpaal en stalen buispaal;
   een eigen recept kan als JSON. Meerdere ontwerpvarianten komen op volgorde
