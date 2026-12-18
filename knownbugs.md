@@ -35,26 +35,6 @@ stand van `main` op die datum.
 
 ## Tabel, invoer en bediening
 
-28. **"Kopiëren naar Excel" schrijft getallen met een decimale punt, dus Nederlandse Excel maakt van 12.5 een
-    datum.** `excelClipboard.ts:24-26` (`String(n)`; ook float-ruis, en 0 wordt leeg). Voorstel: dezelfde
-    opmaak gebruiken als `getGridCellDisplayValue`. — S
-
-42. **UI-3 ("eenvoudig") gebruikt de kolombreedtes van UI-1, gekoppeld op positie.**
-    `src/state/slices/viewSlice.ts:20,39-41`, `CostGrid.tsx:71-75,142`, `GridHeader.tsx:15-19,131`. Nagespeeld:
-    Omschrijving wordt 50px, Eenheid 380px, en een kolom verbreden in UI-3 verandert de breedtes van UI-1.
-    Voorstel: breedtes per kolomsleutel opslaan in plaats van per positie (lost ook #43 op). — B
-
-43. **Varianten aanzetten schuift elke breedte na de ID-kolom één plek op.**
-    `src/components/grid/gridConstants.ts:125-131` + de positie-arrays in `viewSlice.ts`. Nagespeeld: in UI-2
-    wordt Nr. 240px en Omschrijving 70px. `setColumnWidth` past ook de minimumbreedte van de verkeerde kolom
-    toe. Zie #42 voor het voorstel. — B
-
-270. **In UI-2 is de productiecapaciteit onzichtbaar, terwijl hij uren en loon deelt.** De WpCalc-kolommen
-    (`src/components/grid/gridConstants.ts`, `WPCALC_COLUMN_DEFS`) hebben geen kolom pcap; een capaciteit die in
-    UI-1 is ingevuld blijft wel meetellen. De tooltips "Uren" (`tooltips.wpHours`, `common:tooltip.hoursFormula`)
-    zeggen "aantal × norm", zonder de deling. Gevonden bij de fix van knownbug 9. Voorstel: pcap ook in UI-2
-    tonen (eventueel alleen als hij niet 1 is) en de tooltips aanvullen. — B
-
 ## Spreadsheets
 
 56. **Het verwijderen van een deelspreadsheet is niet ongedaan te maken.** `removeSubSheet` legt wel een stap
@@ -255,28 +235,6 @@ stand van `main` op die datum.
 
 ## Varianten
 
-161. **Je kunt een regel niet vanuit de interface in een variant zetten.** De kolom is `editable: true`
-     (`src/components/grid/gridConstants.ts:103`), maar `isCellEditable` (`:182-237`) heeft geen `'branch'`-case;
-     `useGridEditing.ts:57-61` zou bovendien naar `branch` (de naam) schrijven in plaats van naar `branchId`.
-     `branchId` is alleen via MCP of een bestand te zetten, dus het hele variantfilter heeft in de praktijk niets
-     om op te filteren. Nagespeeld. Voorstel: een `'branch'`-case met een keuzelijst van branch-id's, en een
-     keyMap-regel `branch → branchId`. — B
-
-162. **Een variant verwijderen laat zijn regels achter, verborgen maar nog meegeteld.** `removeBranch` in
-     `src/state/slices/costScheduleSlice.ts:130-152`. Nagespeeld: het hoofdstuktotaal blijft 150 terwijl het
-     grid 100 toont; in "Alle varianten" komt de regel terug met het label "main". Tweede controle: klopt, maar
-     het meetellen in grid en statusbalk is met de fix van 12/264 weg zolang varianten aan staan; ernst laag. Voorstel: de regels verwijderen of naar de bovenliggende
-     branch verplaatsen. — B
-
-163. **Nieuwe regels nemen de variant van hun ouder niet over, en het filter werkt per regel in plaats van per
-     deelboom.** `src/services/grid/variantScope.ts:9`; `addItem`/`addRegel`/`addChapter` in
-     `costItemsSlice.ts:167+`. Nagespeeld: een post onder een verborgen Alt-hoofdstuk verschijnt in het blok van
-     het vorige hoofdstuk. Voorstel: de `branchId` van de ouder overnemen en hele deelbomen verbergen. — B
-
-164. **Inspringen (Tab) kan een regel onder een ouder uit een verborgen variant zetten.** `indentItem` gebruikt
-     de volledige `state.items` (`costItemsSlice.ts:494-509`). Nagespeeld. Voorstel: de ouder kiezen uit de
-     op variant gefilterde broers en zussen (ook `outdentItem`/`moveItems` nakijken). — B
-
 ## Assistent, MCP en extensies
 
 187. **Bestandskoppeling werkt onbetrouwbaar** (`src-tauri/src/lib.rs:262-274`). Op macOS wordt
@@ -424,6 +382,3 @@ stand van `main` op die datum.
      het is gedocumenteerd (laatste waarde blijft staan, met een ⚠-tooltip). Alleen dat `sum-*` dan niet naar 0
      gaat, is discutabel. Voorstel: geef 0 terug voor `sum-*`-koppelingen als er geen metingen meer zijn. — B
 
-266. **Eenheid van 'uur' af laat de automatisch ingevulde tariefgroep, norm en arbeid staan.** Mogelijk
-     bewust. Nagespeeld. Voorstel: de automatisch ingevulde velden terugdraaien, of in elk geval de tariefgroep
-     leegmaken. — B

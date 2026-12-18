@@ -1,5 +1,5 @@
 import { COST_ROW_TYPES } from '../src/types/costModel.ts';
-import { calculateProject, getStaartBreakdown } from '../src/lib/core.ts';
+import { calculateProject, getStaartBreakdown, listRecipes, getRecipe, validateRecipe, evaluateRecipe, compareRecipeVariants } from '../src/lib/core.ts';
 const rowTypes = new Set(COST_ROW_TYPES);
 const numberFields = ['quantity','normQuantity','normFactor','normDivisor','normUnitPrice','laborPrice','materialPrice','unitPrice','total','staartPercentage','staartDoelbedrag','staartVastBedrag','staartAfrondingStap','staartBtwBasis'];
 class ApiError extends Error { constructor(status, code, message) { super(message); this.status = status; this.code = code; } }
@@ -36,14 +36,85 @@ export const projectSchema = {
     } },
   },
 };
+// Cost recipes: the cost build-up of one building element as a function of its dimensions.
+const parameterValues = { type: 'object', additionalProperties: { type: ['number', 'string'] }, maxProperties: 100, description: 'Parameter values that differ from the recipe defaults.' };
+const recipeArguments = {
+  recipeId: { type: 'string', description: 'Id of a built-in recipe (see list_cost_recipes). Use this or "recipe".' },
+  recipe: { type: 'object', additionalProperties: true, description: 'An own recipe in the same form as the built-in ones.' },
+  prices: { type: 'object', additionalProperties: { type: 'number' }, maxProperties: 5000, description: 'Own prices per unit, by price-list article code or by component id. Without these the indicative prices of the recipe are used.' },
+  tarieven: { type: 'object', additionalProperties: { type: 'number' }, maxProperties: 26, description: 'Hourly rates per tariff group (A, B, C).' },
+  amountDecimals: { type: 'integer', minimum: 0, maximum: 6, description: 'Round line amounts half-up to this many decimals. Omitted: not rounded.' },
+};
+const projectTools = ['calculate_project', 'get_project_totals'];
 export const tools = [
   { name: 'calculate_project', description: 'Recalculate an inline native estimate with the same calculator as the desktop; returns project and totals.',
     inputSchema: { type: 'object', properties: { project: projectSchema }, required: ['project'], additionalProperties: false } },
   { name: 'get_project_totals', description: 'Calculate and summarize an inline estimate without changing it.',
     inputSchema: { type: 'object', properties: { project: projectSchema }, required: ['project'], additionalProperties: false } },
+  { name: 'list_cost_recipes', description: 'List the built-in cost recipes (timber joist floor, precast concrete pile, steel tube pile) with their parameters, formulas and components.',
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false } },
+  { name: 'evaluate_cost_recipe', description: 'Calculate the direct cost of one building element from its dimensions: lines per resource, labour hours, total and cost per unit. "valid" is false when a price is missing, a formula fails or a constraint is not met; such a result must not be used.',
+    inputSchema: { type: 'object', properties: { ...recipeArguments, parameters: parameterValues, includeItems: { type: 'boolean', description: 'Also return the result as estimate rows (a post with its lines).' } }, additionalProperties: false } },
+  { name: 'compare_cost_variants', description: 'Calculate several design variants of the same building element and rank them by cost. Pass "feasible": false for a variant that fails its structural checks; it is then never the cheapest. Returns the cheapest valid variant that passes.',
+    inputSchema: { type: 'object', required: ['variants'], additionalProperties: false, properties: { ...recipeArguments,
+      variants: { type: 'array', minItems: 1, maxItems: 500, items: { type: 'object', required: ['name'], additionalProperties: false,
+        properties: { name: { type: 'string', minLength: 1 }, parameters: parameterValues, feasible: { type: 'boolean' } } } },
+      rankBy: { type: 'string', enum: ['costPerUnit', 'total'] } } } },
 ];
+function finiteNumbers(value, code, what) {
+  if (value == null) return undefined;
+  if (typeof value !== 'object' || Array.isArray(value) || Object.values(value).some(v => typeof v !== 'number' || !Number.isFinite(v) || Math.abs(v) > 1e15)) throw new ApiError(400, code, `${what} must be finite numbers.`);
+  return value;
+}
+function parametersOf(value) {
+  if (value == null) return {};
+  if (typeof value !== 'object' || Array.isArray(value) || Object.values(value).some(v => (typeof v !== 'number' || !Number.isFinite(v)) && typeof v !== 'string')) throw new ApiError(400, 'INVALID_PARAMETERS', 'Parameters must be numbers or text.');
+  return value;
+}
+function recipeOf(args) {
+  if ((args.recipeId == null) === (args.recipe == null)) throw new ApiError(400, 'INVALID_ARGUMENTS', 'Give either recipeId or recipe.');
+  if (args.recipeId != null) {
+    const recipe = typeof args.recipeId === 'string' ? getRecipe(args.recipeId) : undefined;
+    if (!recipe) throw new ApiError(404, 'UNKNOWN_RECIPE', 'Unknown cost recipe.');
+    return recipe;
+  }
+  const errors = validateRecipe(args.recipe);
+  if (errors.length) throw new ApiError(400, 'INVALID_RECIPE', errors.slice(0, 10).join(' '));
+  return args.recipe;
+}
+function contextOf(args) {
+  if (args.amountDecimals != null && (!Number.isInteger(args.amountDecimals) || args.amountDecimals < 0 || args.amountDecimals > 6)) throw new ApiError(400, 'INVALID_ARGUMENTS', 'amountDecimals must be 0 to 6.');
+  return { prices: finiteNumbers(args.prices, 'INVALID_PRICE', 'Prices'), tarieven: finiteNumbers(args.tarieven, 'INVALID_TARIFF', 'Tariffs'), amountDecimals: args.amountDecimals };
+}
+function withoutItems(evaluation, keep) {
+  if (keep) return evaluation;
+  const { items, ...rest } = evaluation;
+  return rest;
+}
+function executeRecipeTool(name, args) {
+  const allowed = new Set(Object.keys(tools.find(tool => tool.name === name).inputSchema.properties));
+  if (Object.keys(args).some(key => !allowed.has(key))) throw new ApiError(400, 'INVALID_ARGUMENTS', 'Unknown argument.');
+  if (name === 'list_cost_recipes') return { recipes: listRecipes() };
+  const recipe = recipeOf(args), context = contextOf(args);
+  if (name === 'evaluate_cost_recipe') return { result: withoutItems(evaluateRecipe(recipe, parametersOf(args.parameters), context), args.includeItems === true) };
+  if (!Array.isArray(args.variants) || args.variants.length < 1 || args.variants.length > 500) throw new ApiError(400, 'INVALID_VARIANTS', 'Give 1 to 500 variants.');
+  if (args.rankBy != null && args.rankBy !== 'costPerUnit' && args.rankBy !== 'total') throw new ApiError(400, 'INVALID_ARGUMENTS', 'rankBy must be costPerUnit or total.');
+  const names = new Set();
+  const variants = args.variants.map(v => {
+    if (!v || typeof v !== 'object' || typeof v.name !== 'string' || !v.name || names.has(v.name) || (v.feasible != null && typeof v.feasible !== 'boolean')) throw new ApiError(400, 'INVALID_VARIANTS', 'Each variant needs a unique name; feasible is true or false.');
+    names.add(v.name);
+    return { name: v.name, parameters: parametersOf(v.parameters), ...(v.feasible == null ? {} : { feasible: v.feasible }) };
+  });
+  const comparison = compareRecipeVariants(recipe, variants, context, args.rankBy ?? 'costPerUnit');
+  return { result: { ...comparison, variants: comparison.variants.map(v => ({ ...v, evaluation: withoutItems(v.evaluation, false) })) } };
+}
 export function executeTool(name, args) {
   if (!tools.some(tool => tool.name === name)) throw new ApiError(404, 'UNKNOWN_TOOL', 'Unknown calculation tool.');
+  if (!projectTools.includes(name)) {
+    if (args == null) args = {};
+    if (typeof args !== 'object' || Array.isArray(args)) throw new ApiError(400, 'INVALID_ARGUMENTS', 'Arguments must be an object.');
+    return executeRecipeTool(name, args);
+  }
   if (!args || typeof args !== 'object' || Array.isArray(args) || Object.keys(args).some(key => key !== 'project')) throw new ApiError(400, 'INVALID_ARGUMENTS', 'Only inline project data is accepted; server paths and desktop commands are not available.');
   const calculated = calculateProject(validateProject(args.project));
   for (const item of calculated.items) if (!Number.isFinite(item.total) || !Number.isFinite(item.unitPrice)) throw new ApiError(422, 'CALCULATION_OVERFLOW', 'The calculated amount is outside the numeric range.');
