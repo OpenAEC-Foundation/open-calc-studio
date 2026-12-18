@@ -13,6 +13,7 @@ import { GridCell } from '@/components/grid/GridCell';
 import { effectiveTarieven } from '@/services/calculation/calculator';
 import { priceAddsToRate, priceIsHourlyRate, regelParts } from '@/services/calculation/regelParts';
 import type { CostItem } from '@/types/costModel';
+import { askHourLine, convertToHourLine, withHourLineEdit } from '@/components/grid/hourLineChoice';
 import i18next from '@/i18n/config';
 
 const initial = useAppStore.getState();
@@ -212,6 +213,97 @@ describe('UI-2 labour with a wage but no Per unit (#173)', () => {
     const cell = await cellOf('productienorm', id);
     expect(cell.text).toBe('');
     expect(cell.title).toContain('Fill in how many hours per');
+  });
+});
+
+describe('UI-2 hour line: the paths Fable found (#173)', () => {
+  /** Regel van 10 eenheden; eerst prijs/loon, dan eenheid, zoals in lineWith. */
+  function mk(fields: Partial<Omit<CostItem, 'unit'>> & { unit?: string }): string {
+    const id = s().addRegel(item(line).parentId!)!;
+    const { unit, tariefGroep, labourRate, ...rest } = fields;
+    s().updateItem(id, 'quantity', 10);
+    for (const [k, v] of Object.entries(rest)) s().updateItem(id, k, v as never);
+    if (unit) s().updateItem(id, 'unit', unit);
+    if (labourRate != null) s().updateItem(id, 'labourRate', labourRate);
+    if (tariefGroep) s().updateItem(id, 'tariefGroep', tariefGroep);
+    useAppStore.setState({ undoStack: [], redoStack: [] });
+    return id;
+  }
+
+  it('declining on the wage path changes nothing', async () => {
+    const id = mk({ resourceType: 'arbeid', normUnitPrice: 5, unit: 'uur' });
+    vi.spyOn(window, 'confirm').mockReturnValue(false);
+    await act(async () => commit(item(id), colOf('tarief'), '50'));
+    expect(item(id).labourRate ?? null).toBeNull();
+    expect(item(id).normUnitPrice).toBe(5);
+    expect(s().undoStack).toHaveLength(0);
+  });
+
+  it('declining on the unit path keeps the unit', async () => {
+    const id = mk({ resourceType: 'arbeid', normUnitPrice: 5, unit: 'm2', tariefGroep: 'A' });
+    vi.spyOn(window, 'confirm').mockReturnValue(false);
+    await act(async () => commit(item(id), colOf('unit'), 'uur'));
+    expect(item(id).unit).toBe('m2');
+    expect(item(id).normUnitPrice).toBe(5);
+  });
+
+  it('undo brings the price back in one step', async () => {
+    // In act(): anders werkt de grid-hook nog met de regels van vóór deze regel (undo-snapshot).
+    let id = '';
+    await act(async () => { id = mk({ resourceType: 'materiaal', normUnitPrice: 5, unit: 'uur', tariefGroep: 'A' }); });
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    await act(async () => commit(item(id), colOf('resourceType'), 'arbeid'));
+    expect(item(id).normQuantity).toBe(1);
+    const back = s().undo();
+    if (back) s().setItems(back);
+    expect(item(id).normUnitPrice).toBe(5);
+    expect(item(id).resourceType).toBe('materiaal');
+    expect(item(id).normQuantity ?? null).toBeNull();
+  });
+
+  it('a line with only a labour amount asks too, and loses it only after yes', async () => {
+    const id = mk({ resourceType: 'materiaal', laborPrice: 7, unit: 'uur', tariefGroep: 'A' });
+    const ask = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    await act(async () => commit(item(id), colOf('resourceType'), 'arbeid'));
+    expect(ask).toHaveBeenCalledOnce();
+    expect(item(id).laborPrice).toBe(groupA());
+    expect(item(id).normQuantity).toBe(1);
+  });
+
+  it('the double-click path (askHourLine + convertToHourLine) asks and converts the same way', () => {
+    const id = mk({ resourceType: 'materiaal', normUnitPrice: 5, unit: 'uur', tariefGroep: 'A' });
+    const ask = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    const choice = askHourLine(item(id), withHourLineEdit(item(id), 'resource-select', 'arbeid'), s().schedule);
+    expect(choice).toBe('convert');
+    expect(ask).toHaveBeenCalledOnce();
+    s().updateItem(id, 'resourceType', 'arbeid');
+    convertToHourLine(id);
+    expect(item(id).normQuantity).toBe(1);
+    expect(item(id).normUnitPrice ?? null).toBeNull();
+    expect(regelParts(item(id)).total).toBeCloseTo(10 * groupA());
+  });
+
+  it('outside the grid (panel, assistant, MCP) a wage never drops a price silently', () => {
+    const id = mk({ resourceType: 'arbeid', normUnitPrice: 5, unit: 'uur' });
+    s().updateItem(id, 'labourRate', 50);
+    expect(item(id).normUnitPrice).toBe(5);
+    expect(item(id).normQuantity ?? null).toBeNull();
+  });
+
+  it('without a price the store still makes it an hour line by itself', () => {
+    const id = mk({ resourceType: 'arbeid', unit: 'm2' });
+    s().updateItem(id, 'labourRate', 50);
+    s().updateItem(id, 'unit', 'uur');
+    expect(item(id).normQuantity).toBe(1);
+    // Een eigen uurloon krijgt er geen groep A bij.
+    expect(item(id).tariefGroep ?? null).toBeNull();
+    expect(regelParts(item(id)).total).toBe(500);
+  });
+
+  it('an imported hour unit ("uren") works like uur', () => {
+    const id = mk({ resourceType: 'arbeid', unit: 'uren' });
+    expect(item(id).tariefGroep).toBe('A');
+    expect(item(id).normQuantity).toBe(1);
   });
 });
 

@@ -16,7 +16,7 @@ import { resourceTypeLabel } from './resourceTypeLabel';
 import { askTariefChoice } from './TariefChoiceDialog';
 import { formatPerUnitPlain, hasNormDivisor, normDivisor, perUnitNorm } from '@/services/grid/perUnit';
 import { priceIsHourlyRate, regelHourlyRate } from '@/services/calculation/regelParts';
-import { shouldBeHourLine } from '@/services/calculation/hourLine';
+import { askHourLine, convertToHourLine, withHourLineEdit } from './hourLineChoice';
 
 /**
  * Tariefgroep op een verbruiksregel (norm = kg per m²): eerst vragen wat je
@@ -82,21 +82,6 @@ async function chooseTarief(item: CostItem, target: string | number): Promise<vo
   const row = after.getGridRows().findIndex((r) => r.id === newId);
   const qtyCol = getColumnsForView(after.gridView, !!after.schedule.branchesEnabled).findIndex((c) => c.key === 'quantity');
   if (row >= 0 && qtyCol >= 0) after.setActiveCell(row, qtyCol, newId);
-}
-
-/**
- * De regel zoals hij na deze Soort-, Eenheid- of Uurloon-keuze wordt, voor de
- * vraag of hij een uurregel wordt. `undefined` = ongeldige invoer.
- */
-function withHourLineEdit(item: CostItem, type: string, value: string): CostItem | undefined {
-  if (type === 'resource-select') return { ...item, resourceType: (value || null) as CostItem['resourceType'] };
-  if (type === 'unit-select') return { ...item, unit: value as CostUnit };
-  const choice = parseTariefInput(value);
-  if (!choice) return undefined;
-  // Een uurloon op een regel zonder soort maakt hem arbeid (updateItem).
-  const resourceType = item.resourceType || 'arbeid';
-  if (choice.kind === 'rate') return { ...item, resourceType, labourRate: choice.rate, tariefGroep: null };
-  return { ...item, resourceType, labourRate: null, tariefGroep: choice.group };
 }
 
 export function useGridEditing() {
@@ -232,20 +217,8 @@ export function useGridEditing() {
       // UI-2: wordt de regel arbeid in uren met een uurloon maar zonder Per
       // eenheid, in welke volgorde je ook kiest, dan is dat 1 uur per uur en
       // wordt het uurloon de prijs (#173). Een oude prijs vervalt: eerst vragen.
-      let toHourLine = false;
-      if (gridView === 'wpcalc' && item.rowType === 'regel'
-        && (col.type === 'resource-select' || col.type === 'unit-select' || col.type === 'tarief-select')) {
-        const after = withHourLineEdit(item, col.type, value);
-        if (after && shouldBeHourLine(after)) {
-          const price = item.normUnitPrice || item.materialPrice || 0;
-          if (price > 0 && !window.confirm(i18next.t('grid:hourLine.priceBecomesRate', {
-            price: formatCurrency(price, schedule.currency),
-            rate: formatCurrency(regelHourlyRate(after, effectiveTarieven(schedule)) ?? 0, schedule.currency),
-            column: i18next.t('grid:columns.perUnit'),
-          }))) return;
-          toHourLine = true;
-        }
-      }
+      const hourLine = gridView === 'wpcalc' ? askHourLine(item, withHourLineEdit(item, col.type, value), schedule) : 'none';
+      if (hourLine === 'cancel') return;
 
       pushHistory(items, i18next.t('grid:undo.editCell', { column: col.key }));
 
@@ -304,16 +277,7 @@ export function useGridEditing() {
           break;
       }
 
-      if (toHourLine) {
-        // Prijs weg, dan Per eenheid 1: dan rekent het loon uit norm × uurloon.
-        const now = useAppStore.getState().items.find((i) => i.id === item.id);
-        if (now && now.normQuantity == null) {
-          if (now.normUnitPrice != null) updateItem(item.id, 'normUnitPrice', null);
-          if (now.materialPrice != null) updateItem(item.id, 'materialPrice', null);
-          if (now.laborPrice != null) updateItem(item.id, 'laborPrice', null);
-          updateItem(item.id, 'normQuantity', 1);
-        }
-      }
+      if (hourLine === 'convert') convertToHourLine(item.id);
     },
     [columns, updateItem, pushHistory, items, gridView, prorateUrenForChapter, schedule]
   );
