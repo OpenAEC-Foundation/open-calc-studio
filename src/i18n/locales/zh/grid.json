@@ -4,6 +4,10 @@
     "divisor": "{{norm}} ÷ {{cap}}（来自 UI-1 的除数）",
     "dropDivisor": "此行按 {{norm}} ÷ {{cap}} = 每{{unit}} {{shown}} 计算。除数 {{cap}} 来自 UI-1。输入新数字后除数将被去掉，变为每{{unit}} {{typed}}。继续吗？"
   },
+  "hourLine": {
+    "priceBecomesRate": "此行原价为 {{price}}。作为按小时计的人工，时薪（每小时 {{rate}}）将成为价格，{{column}} 变为 1。是否继续？",
+    "missingNorm": "请填写每 {{unit}} 需要多少小时。只有这样时薪才会计入。"
+  },
   "sumBar": {
     "label": "计算",
     "hours": "{{n}} h",

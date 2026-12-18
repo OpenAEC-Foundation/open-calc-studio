@@ -4,6 +4,10 @@
     "divisor": "{{norm}} ÷ {{cap}} (dělitel z UI-1)",
     "dropDivisor": "Tento řádek počítá s {{norm}} ÷ {{cap}} = {{shown}} na {{unit}}. Dělitel {{cap}} pochází z UI-1. S novým číslem dělitel zanikne a bude to {{typed}} na {{unit}}. Pokračovat?"
   },
+  "hourLine": {
+    "priceBecomesRate": "Tento řádek měl cenu {{price}}. Jako práce v hodinách se cenou stane hodinová mzda ({{rate}} za hodinu) a {{column}} bude 1. Pokračovat?",
+    "missingNorm": "Zadejte, kolik hodin na {{unit}}. Teprve pak se hodinová mzda započítá."
+  },
   "sumBar": {
     "label": "Výpočet",
     "hours": "{{n}} h",

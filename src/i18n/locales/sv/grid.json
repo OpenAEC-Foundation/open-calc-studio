@@ -4,6 +4,10 @@
     "divisor": "{{norm}} ÷ {{cap}} (divisor från UI-1)",
     "dropDivisor": "Den här raden räknar med {{norm}} ÷ {{cap}} = {{shown}} per {{unit}}. Divisorn {{cap}} kommer från UI-1. Med det nya talet försvinner divisorn och det blir {{typed}} per {{unit}}. Fortsätta?"
   },
+  "hourLine": {
+    "priceBecomesRate": "Den här raden hade priset {{price}}. Som arbete i timmar blir timlönen ({{rate}} per timme) priset, och {{column}} blir 1. Fortsätta?",
+    "missingNorm": "Fyll i hur många timmar per {{unit}}. Först då räknas timlönen."
+  },
   "sumBar": {
     "label": "Beräkning",
     "hours": "{{n}} tim",

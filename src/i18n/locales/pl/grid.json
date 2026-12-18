@@ -4,6 +4,10 @@
     "divisor": "{{norm}} ÷ {{cap}} (dzielnik z UI-1)",
     "dropDivisor": "Ta pozycja liczy z {{norm}} ÷ {{cap}} = {{shown}} na {{unit}}. Dzielnik {{cap}} pochodzi z UI-1. Po wpisaniu nowej liczby dzielnik znika i będzie {{typed}} na {{unit}}. Kontynuować?"
   },
+  "hourLine": {
+    "priceBecomesRate": "Ta pozycja miała cenę {{price}}. Jako robocizna w godzinach stawka godzinowa ({{rate}} za godzinę) staje się ceną, a {{column}} wynosi 1. Kontynuować?",
+    "missingNorm": "Wpisz, ile godzin na {{unit}}. Dopiero wtedy stawka godzinowa się liczy."
+  },
   "sumBar": {
     "label": "Obliczenie",
     "hours": "{{n}} godz.",

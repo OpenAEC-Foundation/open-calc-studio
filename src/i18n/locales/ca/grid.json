@@ -4,6 +4,10 @@
     "divisor": "{{norm}} ÷ {{cap}} (divisor d'UI-1)",
     "dropDivisor": "Aquesta línia calcula amb {{norm}} ÷ {{cap}} = {{shown}} per {{unit}}. El divisor {{cap}} ve d'UI-1. Amb el nou número el divisor desapareix i passa a {{typed}} per {{unit}}. Voleu continuar?"
   },
+  "hourLine": {
+    "priceBecomesRate": "Aquesta línia tenia preu {{price}}. Com a mà d’obra en hores, el sou per hora ({{rate}} per hora) passa a ser el preu, i {{column}} passa a 1. Voleu continuar?",
+    "missingNorm": "Indiqueu quantes hores per {{unit}}. Només llavors compta el sou per hora."
+  },
   "sumBar": {
     "label": "Càlcul",
     "hours": "{{n}} h",

@@ -4,6 +4,10 @@
     "divisor": "{{norm}} ÷ {{cap}} (împărțitor din UI-1)",
     "dropDivisor": "Acest rând calculează cu {{norm}} ÷ {{cap}} = {{shown}} pe {{unit}}. Împărțitorul {{cap}} vine din UI-1. Cu noul număr împărțitorul dispare și devine {{typed}} pe {{unit}}. Continuați?"
   },
+  "hourLine": {
+    "priceBecomesRate": "Acest rând avea prețul {{price}}. Ca manoperă în ore, tariful orar ({{rate}} pe oră) devine prețul, iar {{column}} devine 1. Continuați?",
+    "missingNorm": "Introduceți câte ore pe {{unit}}. Abia atunci tariful orar contează."
+  },
   "sumBar": {
     "label": "Calcul",
     "hours": "{{n}} h",

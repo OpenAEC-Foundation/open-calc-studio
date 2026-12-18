@@ -4,6 +4,10 @@
     "divisor": "{{norm}} ÷ {{cap}} (divisor fra UI-1)",
     "dropDivisor": "Denne linje regner med {{norm}} ÷ {{cap}} = {{shown}} pr. {{unit}}. Divisoren {{cap}} kommer fra UI-1. Med det nye tal bortfalder divisoren, og det bliver {{typed}} pr. {{unit}}. Fortsæt?"
   },
+  "hourLine": {
+    "priceBecomesRate": "Denne linje havde prisen {{price}}. Som arbejde i timer bliver timelønnen ({{rate}} pr. time) prisen, og {{column}} bliver 1. Fortsæt?",
+    "missingNorm": "Angiv hvor mange timer pr. {{unit}}. Først da tæller timelønnen med."
+  },
   "sumBar": {
     "label": "Beregning",
     "hours": "{{n}} t",

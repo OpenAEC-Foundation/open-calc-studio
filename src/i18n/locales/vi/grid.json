@@ -4,6 +4,10 @@
     "divisor": "{{norm}} ÷ {{cap}} (số chia từ UI-1)",
     "dropDivisor": "Dòng này tính với {{norm}} ÷ {{cap}} = {{shown}} trên mỗi {{unit}}. Số chia {{cap}} đến từ UI-1. Với số mới, số chia bị bỏ và thành {{typed}} trên mỗi {{unit}}. Tiếp tục?"
   },
+  "hourLine": {
+    "priceBecomesRate": "Dòng này có giá {{price}}. Là nhân công tính theo giờ, lương theo giờ ({{rate}} mỗi giờ) trở thành giá, và {{column}} thành 1. Tiếp tục?",
+    "missingNorm": "Nhập số giờ cho mỗi {{unit}}. Khi đó lương theo giờ mới được tính."
+  },
   "sumBar": {
     "label": "Phép tính",
     "hours": "{{n}} giờ",

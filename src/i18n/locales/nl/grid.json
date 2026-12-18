@@ -4,6 +4,10 @@
     "divisor": "{{norm}} ÷ {{cap}} (deler uit UI-1)",
     "dropDivisor": "Deze regel rekent met {{norm}} ÷ {{cap}} = {{shown}} per {{unit}}. De deler {{cap}} komt uit UI-1. Met je nieuwe getal vervalt de deler en wordt het {{typed}} per {{unit}}. Doorgaan?"
   },
+  "hourLine": {
+    "priceBecomesRate": "Deze regel had prijs {{price}}. Als arbeid in uren wordt het uurloon ({{rate}} per uur) de prijs, en {{column}} wordt 1. Doorgaan?",
+    "missingNorm": "Vul in hoeveel uur per {{unit}}. Pas dan telt het uurloon mee."
+  },
   "sumBar": {
     "label": "Som",
     "hours": "{{n}} u",

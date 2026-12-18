@@ -4,6 +4,10 @@
     "divisor": "{{norm}} ÷ {{cap}}（UI-1 の除数）",
     "dropDivisor": "この行は {{norm}} ÷ {{cap}} = {{unit}} 当たり {{shown}} で計算しています。除数 {{cap}} は UI-1 から来ています。新しい数値を入れると除数はなくなり、{{unit}} 当たり {{typed}} になります。続行しますか？"
   },
+  "hourLine": {
+    "priceBecomesRate": "この行の価格は {{price}} でした。時間単位の労務として、時給（1時間あたり {{rate}}）が価格になり、{{column}} は 1 になります。続行しますか？",
+    "missingNorm": "{{unit}} あたりの時間を入力してください。そうすると時給が計算に入ります。"
+  },
   "sumBar": {
     "label": "計算",
     "hours": "{{n}} h",

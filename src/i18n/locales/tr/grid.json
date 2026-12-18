@@ -4,6 +4,10 @@
     "divisor": "{{norm}} ÷ {{cap}} (UI-1'den bölen)",
     "dropDivisor": "Bu satır {{norm}} ÷ {{cap}} = {{unit}} başına {{shown}} ile hesaplıyor. Bölen {{cap}} UI-1'den geliyor. Yeni sayıyla bölen kalkar ve {{unit}} başına {{typed}} olur. Devam edilsin mi?"
   },
+  "hourLine": {
+    "priceBecomesRate": "Bu satırın fiyatı {{price}} idi. Saatlik işçilik olarak saat ücreti (saatte {{rate}}) fiyat olur ve {{column}} 1 olur. Devam edilsin mi?",
+    "missingNorm": "{{unit}} başına kaç saat olduğunu girin. Ancak o zaman saat ücreti hesaba katılır."
+  },
   "sumBar": {
     "label": "Hesap",
     "hours": "{{n}} sa",

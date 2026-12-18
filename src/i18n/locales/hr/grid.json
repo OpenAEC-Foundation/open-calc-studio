@@ -4,6 +4,10 @@
     "divisor": "{{norm}} ÷ {{cap}} (djelitelj iz UI-1)",
     "dropDivisor": "Ova stavka računa s {{norm}} ÷ {{cap}} = {{shown}} po {{unit}}. Djelitelj {{cap}} dolazi iz UI-1. S novim brojem djelitelj otpada i postaje {{typed}} po {{unit}}. Nastaviti?"
   },
+  "hourLine": {
+    "priceBecomesRate": "Ova stavka imala je cijenu {{price}}. Kao rad u satima satnica ({{rate}} po satu) postaje cijena, a {{column}} postaje 1. Nastaviti?",
+    "missingNorm": "Upišite koliko sati po {{unit}}. Tek tada se satnica računa."
+  },
   "sumBar": {
     "label": "Izračun",
     "hours": "{{n}} h",

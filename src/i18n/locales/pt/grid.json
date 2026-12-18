@@ -4,6 +4,10 @@
     "divisor": "{{norm}} ÷ {{cap}} (divisor do UI-1)",
     "dropDivisor": "Esta linha calcula com {{norm}} ÷ {{cap}} = {{shown}} por {{unit}}. O divisor {{cap}} vem do UI-1. Com o novo número o divisor desaparece e passa a {{typed}} por {{unit}}. Continuar?"
   },
+  "hourLine": {
+    "priceBecomesRate": "Esta linha tinha preço {{price}}. Como mão de obra em horas, o salário por hora ({{rate}} por hora) passa a ser o preço, e {{column}} passa a 1. Continuar?",
+    "missingNorm": "Indique quantas horas por {{unit}}. Só então o salário por hora conta."
+  },
   "sumBar": {
     "label": "Cálculo",
     "hours": "{{n}} h",

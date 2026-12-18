@@ -4,6 +4,10 @@
     "divisor": "{{norm}} ÷ {{cap}} (jakaja UI-1:stä)",
     "dropDivisor": "Tämä rivi laskee arvolla {{norm}} ÷ {{cap}} = {{shown}} / {{unit}}. Jakaja {{cap}} tulee UI-1:stä. Uudella luvulla jakaja poistuu ja arvoksi tulee {{typed}} / {{unit}}. Jatketaanko?"
   },
+  "hourLine": {
+    "priceBecomesRate": "Tämän rivin hinta oli {{price}}. Tuntityönä tuntipalkasta ({{rate}} tunnilta) tulee hinta, ja {{column}} on 1. Jatketaanko?",
+    "missingNorm": "Anna, montako tuntia yksikköä {{unit}} kohti. Vasta silloin tuntipalkka lasketaan mukaan."
+  },
   "sumBar": {
     "label": "Laskelma",
     "hours": "{{n}} h",

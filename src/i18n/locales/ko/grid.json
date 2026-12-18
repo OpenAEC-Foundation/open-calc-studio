@@ -4,6 +4,10 @@
     "divisor": "{{norm}} ÷ {{cap}} (UI-1의 나눗수)",
     "dropDivisor": "이 행은 {{norm}} ÷ {{cap}} = {{unit}}당 {{shown}}(으)로 계산합니다. 나눗수 {{cap}}은(는) UI-1에서 왔습니다. 새 숫자를 입력하면 나눗수가 없어지고 {{unit}}당 {{typed}}이(가) 됩니다. 계속하시겠습니까?"
   },
+  "hourLine": {
+    "priceBecomesRate": "이 행의 가격은 {{price}}였습니다. 시간 단위 노무로서 시급(시간당 {{rate}})이 가격이 되고 {{column}}은(는) 1이 됩니다. 계속하시겠습니까?",
+    "missingNorm": "{{unit}}당 몇 시간인지 입력하세요. 그래야 시급이 반영됩니다."
+  },
   "sumBar": {
     "label": "계산",
     "hours": "{{n}} h",

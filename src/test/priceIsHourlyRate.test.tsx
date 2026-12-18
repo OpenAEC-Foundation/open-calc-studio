@@ -5,7 +5,7 @@
  */
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useAppStore } from '@/state/appStore';
 import { useGridEditing } from '@/components/grid/useGridEditing';
 import { getColumnsForView } from '@/components/grid/gridConstants';
@@ -27,19 +27,20 @@ let line: string;
 let commit: (item: CostItem, col: number, value: string) => void = () => {};
 function EditHarness() { commit = useGridEditing().commitEdit; return null; }
 
-/** De Prijs-cel van de regel: tekst en uitleg. */
-async function priceCell(): Promise<{ text: string; title: string }> {
+/** Een cel van de regel: tekst en uitleg. */
+async function cellOf(key: string, id = line): Promise<{ text: string; title: string }> {
   const cellNode = document.createElement('div'); document.body.append(cellNode);
   const cellRoot = createRoot(cellNode);
-  const column = columns()[colOf('normUnitPrice')];
+  const column = columns()[colOf(key)];
   await act(async () => cellRoot.render(
-    <GridCell item={item(line)} column={column} colWidth={70} rowIndex={0} isActive={false} hideTotal={false} />,
+    <GridCell item={item(id)} column={column} colWidth={70} rowIndex={0} isActive={false} hideTotal={false} />,
   ));
   const cell = cellNode.querySelector('[title]') ?? cellNode.firstElementChild!;
   const out = { text: cellNode.textContent ?? '', title: cell.getAttribute('title') ?? '' };
   await act(async () => cellRoot.unmount()); cellNode.remove();
   return out;
 }
+const priceCell = () => cellOf('normUnitPrice');
 
 beforeEach(async () => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -58,7 +59,7 @@ beforeEach(async () => {
   node = document.createElement('div'); document.body.append(node); root = createRoot(node);
   await act(async () => root.render(<EditHarness />));
 });
-afterEach(async () => { await act(async () => root.unmount()); node.remove(); });
+afterEach(async () => { await act(async () => root.unmount()); node.remove(); vi.restoreAllMocks(); });
 
 describe('priceIsHourlyRate', () => {
   const base = { rowType: 'regel' as const, tariefGroep: 'A' as const, labourRate: null, normQuantity: 1, normUnitPrice: null };
@@ -136,6 +137,84 @@ describe('UI-2 Price on a line with an hourly wage', () => {
   });
 });
 
+describe('UI-2 labour with a wage but no Per unit (#173)', () => {
+  /** Een regel van 10 eenheden met prijs 5 en zonder Per eenheid. */
+  function lineWith(unit: string, resourceType: string | null, group: 'A' | null = null): string {
+    const id = s().addRegel(item(line).parentId!)!;
+    if (resourceType) s().updateItem(id, 'resourceType', resourceType);
+    s().updateItem(id, 'quantity', 10);
+    // Eerst de prijs: uur + arbeid zonder prijs krijgt anders vanzelf groep A en norm 1.
+    s().updateItem(id, 'normUnitPrice', 5);
+    s().updateItem(id, 'unit', unit);
+    if (group) s().updateItem(id, 'tariefGroep', group);
+    useAppStore.setState({ undoStack: [], redoStack: [] });
+    return id;
+  }
+
+  it('materiaal in hours with group A stays as it was: the wage does not count', async () => {
+    const id = lineWith('uur', 'materiaal');
+    const ask = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    await act(async () => commit(item(id), colOf('tarief'), 'A'));
+    expect(ask).not.toHaveBeenCalled();
+    expect(item(id).tariefGroep).toBe('A');
+    expect(item(id).normQuantity ?? null).toBeNull();
+    expect(regelParts(item(id)).total).toBe(50);
+  });
+
+  it('Type to Arbeid asks first; yes makes it 1 hour per hour with the wage as the price', async () => {
+    const id = lineWith('uur', 'materiaal', 'A');
+    const ask = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    await act(async () => commit(item(id), colOf('resourceType'), 'arbeid'));
+    expect(ask).toHaveBeenCalledOnce();
+    expect(ask.mock.calls[0][0]).toContain('Per unit');
+    const it = item(id);
+    expect(it.resourceType).toBe('arbeid');
+    expect(it.normQuantity).toBe(1);
+    expect(it.normUnitPrice ?? null).toBeNull();
+    expect(regelParts(it).total).toBeCloseTo(10 * groupA());
+    expect(priceIsHourlyRate(it)).toBe(true);
+    expect(s().undoStack).toHaveLength(1);
+  });
+
+  it('no keeps the line as it was, without an undo step', async () => {
+    const id = lineWith('uur', 'materiaal', 'A');
+    vi.spyOn(window, 'confirm').mockReturnValue(false);
+    await act(async () => commit(item(id), colOf('resourceType'), 'arbeid'));
+    expect(item(id).resourceType).toBe('materiaal');
+    expect(item(id).normUnitPrice).toBe(5);
+    expect(s().undoStack).toHaveLength(0);
+  });
+
+  it('the other order: a wage on a labour line in hours with a price also asks first', async () => {
+    const id = lineWith('uur', 'arbeid');
+    // Uur + arbeid met een prijs krijgt geen groep vanzelf.
+    expect(item(id).tariefGroep ?? null).toBeNull();
+    const ask = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    await act(async () => commit(item(id), colOf('tarief'), '50'));
+    expect(ask).toHaveBeenCalledOnce();
+    expect(item(id).labourRate).toBe(50);
+    expect(item(id).normQuantity).toBe(1);
+    expect(regelParts(item(id)).total).toBe(500);
+  });
+
+  it('unit to uur on a labour line with a wage asks too', async () => {
+    const id = lineWith('m2', 'arbeid', 'A');
+    const ask = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    await act(async () => commit(item(id), colOf('unit'), 'uur'));
+    expect(ask).toHaveBeenCalledOnce();
+    expect(item(id).normQuantity).toBe(1);
+    expect(regelParts(item(id)).total).toBeCloseTo(10 * groupA());
+  });
+
+  it('in m² the hours cannot be guessed: Per unit shows "? h/m²" and the amount stays', async () => {
+    const id = lineWith('m2', 'arbeid', 'A');
+    expect(regelParts(item(id)).total).toBe(50);
+    const cell = await cellOf('productienorm', id);
+    expect(cell.text).toMatch(/^\? h\//);
+    expect(cell.title).toContain('Fill in how many hours per');
+  });
+});
+
 describe('UI-1 is unchanged', () => {
   it('Price is the resource price there, also on a line with a wage', async () => {
     s().setGridView('st');
@@ -144,5 +223,20 @@ describe('UI-1 is unchanged', () => {
     expect(item(line).normUnitPrice).toBe(7);
     expect(item(line).tariefGroep).toBe('A');
     expect(item(line).labourRate ?? null).toBeNull();
+  });
+
+  it('Type to Arbeid on a priced line with a wage asks nothing and changes nothing else', async () => {
+    s().setGridView('st');
+    await act(async () => root.render(<EditHarness />));
+    const id = s().addRegel(item(line).parentId!)!;
+    s().updateItem(id, 'resourceType', 'materiaal');
+    s().updateItem(id, 'unit', 'uur');
+    s().updateItem(id, 'normUnitPrice', 5);
+    s().updateItem(id, 'tariefGroep', 'A');
+    const ask = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    await act(async () => commit(item(id), colOf('resourceType'), 'arbeid'));
+    expect(ask).not.toHaveBeenCalled();
+    expect(item(id).normUnitPrice).toBe(5);
+    expect(item(id).normQuantity ?? null).toBeNull();
   });
 });
