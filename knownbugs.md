@@ -317,65 +317,47 @@ stand van `main` op die datum.
 
 ## Weergave, mobiel en toegankelijkheid
 
-199. **Schermlezers krijgen geen informatie uit het hoofdgrid.** `CostGrid.tsx:501-509`, `GridCell.tsx:338`,
-     GridRow, `GridCellEditor.tsx:252`. Afgeleid uit de code, niet in de app getest. Voorstel:
-     `role=grid/row/gridcell`, `aria-rowcount`/`aria-rowindex`, `aria-activedescendant` en een label op de
-     editor. — S
+199. **Het hoofdgrid is niet met een schermlezer getest, en niet alles valt binnen de rijen en cellen.** Het
+     grid heeft nu `role=grid/row/gridcell`, `aria-rowcount`/`aria-rowindex`, `aria-activedescendant` en een
+     label op de editor (`CostGrid.tsx`, `GridRow.tsx`, `GridHeader.tsx`, `GridCellEditor.tsx`). Wat overblijft:
+     de knop "+" per rij staat als knop direct in de rij, en de meetregels onder een post en de totaalregel
+     vallen buiten de rijstructuur. Afgeleid uit de code; voorlezen is niet in de app getest. — S
 
-200. **Het contextmenu van het grid is niet met het toetsenbord te openen of te bedienen.** `CostGrid.tsx:105-111`
-     (Shift+F10 op de container → `closest()` geeft null), `GridContextMenu.tsx:264-298`,
-     `ColumnHeaderMenu.tsx:37-50`, `SubSheetRowContextMenu.tsx:28` (sluit bij mouseleave, geen Escape). Afgeleid
-     uit de code, niet in de app getest. Voorstel: `activeRow` als anker; `role=menu`, pijltjestoetsen en de
-     focus teruggeven. — S
+200. **Het kolomkopmenu en het rijkleurmenu van een rekenblad zijn niet met het toetsenbord te openen.** De
+     menu's zelf werken nu met pijltjes en Escape, en het contextmenu van het grid opent met Shift+F10 of de
+     menutoets op de actieve rij. Maar een kolomkop (`GridHeader.tsx`) en de rijkop van een rekenblad
+     (`SubSheetEditor.tsx`) krijgen geen focus, dus hun menu vraagt nog een muis; het rijkleurmenu sluit ook
+     nog bij mouseleave (`SubSheetRowContextMenu.tsx`). Afgeleid uit de code, niet in de app getest. — S
 
-201. **Drie kiezers gebruiken geen `Modal`/`useDialogFocus`.** `CostItemPicker.tsx:46-50`,
-     `ExcelCellPicker.tsx:145-149` (cellen werken alleen met `onClick`, dus een Excel-koppeling vraagt een muis)
-     en `ResourcePicker.tsx:140-151`. Afgeleid uit de code, niet in de app getest. Voorstel: ze op `<Modal>`
-     zetten; de cellen focusbaar maken; een listbox voor de resourceregels. — S
+203. **In de offerte-editor hebben de velden in tabellen en secties geen gekoppeld label.**
+     `OfferteView.tsx` (ongeveer regel 88-580: sectiekeuze, tekstvakken, eigenschappen, lagen, betalingstermijnen,
+     garanties); de kolomkop staat er wel boven, maar hoort niet bij het veld. De losse formuliervelden
+     (projectgegevens, offertegegevens, ondertekening, wizard, voorkeuren, eigenschappenpaneel, statusbalk) zijn
+     gekoppeld met `useId()` + `htmlFor`. Afgeleid uit de code, niet in de app getest. Voorstel: `aria-label`
+     met de kolomnaam per cel. — S
 
-202. **Lintkeuzelijsten zijn niet met het toetsenbord bereikbaar en de aan/uit-stand wordt niet voorgelezen.**
-     `HomeTab.tsx:288-310` en `:349-376` (in een portal, geen Escape, "▾" zonder label); `RibbonButton.tsx:21`
-     (geen `aria-pressed`); `RibbonTab.tsx` (geen `aria-selected`). Afgeleid uit de code, niet in de app
-     getest. — S
-
-203. **Labels zijn niet aan hun velden gekoppeld (~40 velden).** `ProjectInfoEditor.tsx:20-70`,
-     `OfferteView.tsx:181-198`, `WizardModal.tsx:110-140`, `SettingsDialog.tsx:110-150`, `HomeTab.tsx:455-470`,
-     `PropertiesPanel.tsx:159-165`, `StatusBar.tsx:224`. Afgeleid uit de code, niet in de app getest. Voorstel:
-     `useId()` + `htmlFor`. — S
-
-204. **Knoppen met alleen een symbool hebben geen goede naam; een tabblad sluiten kan niet met het
-     toetsenbord.** `ChatPanel.tsx:262,321`; `FindReplaceDialog.tsx:120-125` (het aantal treffers heeft
-     `role=status` nodig); `FileTabBar.tsx:287-294` ("●" wordt voorgelezen als "black circle", sluiten-"×" is een
-     span, geen Ctrl+W/Ctrl+F4). Afgeleid uit de code, niet in de app getest. — S
-
-208. **Getalvelden op de telefoon: geen mintoets op iOS, en `1,250` wordt stil gelezen als 1250.**
-     `MobileWorkspace.tsx:88, 91, 92` (`inputMode="decimal"`), `numberInput.ts:5`. Afgeleid uit de code.
-     Voorstel: `inputMode="text"` met een pattern; het andere scheidingsteken accepteren als het geen
-     duizendtalscheiding kan zijn. — S
-
-210. **Een opgeslagen werkruimte die al actief is, kun je niet opnieuw toepassen via de keuzelijst.** Dezelfde
-     optie opnieuw kiezen vuurt geen `change` af (`src/components/layout/WorkspaceLayoutBar.tsx:33`). Gezien in
-     de code. Voorstel: een actie "Toepassen"/"Herstellen", of de select na elke toepassing terugzetten. — S
+208. **Getalvelden op de telefoon: `1,250` bij punt-notatie (en `1.250` bij komma-notatie) wordt stil gelezen
+     als 1250.** `MobileWorkspace.tsx`, `numberInput.ts` (`parseKeypadNumber`). Het andere scheidingsteken telt
+     nu als decimaalteken waar het geen duizendtalscheiding kan zijn (`1,5`, `0,250`), en iOS krijgt het
+     teksttoetsenbord zodat er een mintoets is. Wat overblijft is het dubbelzinnige geval: precies drie cijfers
+     achter het andere teken leest de app volgens de ingestelde getalnotatie, zonder melding. Het toetsenbord op
+     iOS is niet op een toestel getest. Voorstel: bij zo'n invoer het gelezen getal tonen vóór het opslaan. — S
 
 213. **Een ingebouwde werkruimte-indeling wist zonder melding verborgen kolommen, rasterweergave en zoom.**
      `workspaceSlice.ts:22`, `:38-40`. Nagespeeld; mogelijk bewust. Voorstel: `gridView`, `hiddenColumns` en
      `gridZoom` buiten de ingebouwde indelingen houden. — B
 
-218. **ResourcePicker, RevisionDialog en PriceUpdateDialog liggen onder andere zwevende UI.**
-     `.resource-picker-overlay { z-index: 200 }` (`panels.css:192`, niet geportaled); de chat (1000),
-     Backstage (1000), de importwaarschuwingen (9000) en de titelbalk (9999) liggen erboven. Ook opent het
-     contextmenu van het grid (1000) onder het paneel met importwaarschuwingen. Gezien in de code. Voorstel: de
-     Modal-laag gebruiken (10000, geportaled), en één gedeelde z-index-schaal. — S
+218. **Er is geen gedeelde z-index-schaal, en drie dialogen staan niet in een portal.** ResourcePicker,
+     RevisionDialog en PriceUpdateDialog liggen op de laag van de dialogen (`.resource-picker-overlay`, 10000),
+     en het contextmenu van het grid (9500) ligt boven het paneel met importwaarschuwingen (9000). Maar de
+     waarden staan los in een tiental CSS-bestanden (chat 1000, Backstage 1000, titelbalk 9999, Modal 10000), en
+     deze drie dialogen worden op hun plek in de boom getekend in plaats van via de portal van `Modal`. Gezien in
+     de code. Voorstel: één gedeelde z-index-schaal (CSS-variabelen) en de Modal-laag voor alle dialogen. — S
 
-220. **RTL: de greep om kolommen te verbreden en het submenu van het contextmenu spiegelen niet.**
-     `grid.css:49-56` met `GridHeader.tsx:50` (`diff` wordt niet omgekeerd; GridHeader.tsx wordt op dit moment
-     omgebouwd; meenemen bij dat werk), `grid.css:492-494` met `GridContextMenu.tsx:287` (`left: 100%`),
-     `grid.css:508` en `Ribbon.css:181-189`. Gezien in de code. Voorstel: logische CSS-eigenschappen, en `diff`
-     omkeren in RTL. — S
-
-285. **De valutalijst staat buiten de dialoog (portal), waardoor VoiceOver de opties mogelijk niet voorleest**
-     (`CurrencyPicker.tsx`; de dialoog heeft `aria-modal="true"`). Met toetsenbord en muis werkt hij gewoon.
-     Gevonden in de review van de valutakeuze. — S
+285. **De valutalijst staat buiten de dialoog (portal); of VoiceOver de opties voorleest is niet getest**
+     (`CurrencyPicker.tsx`; de dialoog heeft `aria-modal="true"`). Het veld wijst de lijst nu aan met
+     `aria-owns`, zodat hij voor hulptechnologie binnen de dialoog hoort; dat is niet met VoiceOver nagegaan.
+     Met toetsenbord en muis werkt hij gewoon. — S
 
 ## Prestaties
 
