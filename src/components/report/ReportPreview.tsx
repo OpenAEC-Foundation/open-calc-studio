@@ -1,7 +1,7 @@
 import './report.css';
 import React, { useRef, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppStore } from '@/state/appStore';
+import { useAppStore, useAppStoreWithoutScroll } from '@/state/appStore';
 import { measurementSheetFor, reportRequestItems, reportRequestSchedule } from '@/services/print/reportRequest';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { getReportRequestLocale } from '@/i18n/reportI18n';
@@ -26,7 +26,7 @@ export const ReportPreview: React.FC = () => {
   const {
     schedule, items, reportView, reportShowQuantities, toggleReportShowQuantities, companyInfo,
     pageOrientation, pageSize, includeCover, includeSummary, setSchedule,
-  } = useAppStore();
+  } = useAppStoreWithoutScroll();
 
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);

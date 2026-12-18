@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import i18next from 'i18next';
-import { useAppStore } from '@/state/appStore';
+import { useAppStore, useAppStoreWithoutScroll } from '@/state/appStore';
 import { useFileOperations } from './useFileOperations';
 import { copyItemsToExcel } from '@/services/clipboard/excelClipboard';
 import { selectedGridItems } from '@/services/grid/selectedItems';
@@ -44,7 +44,7 @@ export function useKeyboardShortcuts(options: { onOpenSettings?: () => void } = 
     insertRegelBelow, undo, redo, setItems, items, pushHistory,
     activeRow, activeCol,
     copyItems, cutItems, pasteItems, clipboardItems,
-  } = useAppStore();
+  } = useAppStoreWithoutScroll();
   const { newFile, saveFile, saveFileAs, openFile } = useFileOperations();
 
   useEffect(() => {

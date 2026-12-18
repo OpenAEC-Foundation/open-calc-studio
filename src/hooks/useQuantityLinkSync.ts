@@ -11,10 +11,11 @@ export function useQuantityLinkSync() {
   const subSheets = useAppStore(s => s.subSheets);
   const pdfWorkspace = useAppStore(s => s.schedule.pdfWorkspace);
   const ifcQuantities = useAppStore(s => s.ifcQuantities);
-  const updateItem = useAppStore(s => s.updateItem);
+  const updateItems = useAppStore(s => s.updateItems);
 
   useEffect(() => {
     const pdf = createPdfQuantityResolver(pdfWorkspace);
+    const patches: Parameters<typeof updateItems>[0] = [];
     for (const item of items) {
       const link = item.quantityLink;
       if (!link) continue;
@@ -36,9 +37,11 @@ export function useQuantityLinkSync() {
       }
 
       if (newValue !== null && isFinite(newValue) && newValue !== item.quantity) {
-        updateItem(item.id, 'quantity', newValue);
+        patches.push({ id: item.id, field: 'quantity', value: newValue });
       }
     }
+    // Alle gekoppelde hoeveelheden in één keer: één herberekening (knownbug 224).
+    updateItems(patches);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [subSheets, ifcQuantities, pdfWorkspace]);
 }

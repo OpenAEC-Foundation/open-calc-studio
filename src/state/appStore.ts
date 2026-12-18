@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { useShallow } from 'zustand/react/shallow';
 import i18next from 'i18next';
 import { setTaxCountryGetter } from '@/i18n/taxLabels';
 import { pdfQuantities } from '@/services/pdf/pdfWorkspace';
@@ -108,4 +109,21 @@ subscribeOwnLibraries(rebuildResourceLibrary);
 // Debug: expose store on window in dev mode
 if (import.meta.env.DEV) {
   (window as any).__APP_STORE__ = useAppStore;
+}
+
+/**
+ * De hele store, behalve de scrollpositie van het grid. Voor onderdelen die
+ * veel velden gebruiken maar niet meescrollen: scrollen schrijft bij elk
+ * scroll-event in de store, en wie de hele store volgt (`useAppStore()`)
+ * tekende dan elke keer opnieuw (knownbug 226). Elke andere wijziging komt
+ * gewoon door.
+ */
+export function useAppStoreWithoutScroll(): Omit<AppStore, 'scrollTop'> {
+  return useAppStore(useShallow(withoutScroll));
+}
+
+function withoutScroll(state: AppStore): Omit<AppStore, 'scrollTop'> {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { scrollTop, ...rest } = state;
+  return rest;
 }

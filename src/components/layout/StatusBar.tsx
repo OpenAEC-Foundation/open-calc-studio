@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { useAppStore } from "../../state/appStore";
+import { useAppStore, useAppStoreWithoutScroll } from "../../state/appStore";
 import { formatCurrency, formatNumber } from "../../utils/formatting";
 import { useMoney } from "@/hooks/useMoney";
 import { estimateTotals } from '@/services/grid/estimateTotals';
@@ -199,7 +199,7 @@ function UiZoomControl() {
 export default function StatusBar() {
   const { t } = useTranslation();
   const money = useMoney();
-  const { items, activeRow, activeCol, schedule, setActiveBranch } = useAppStore();
+  const { items, activeRow, activeCol, schedule, setActiveBranch } = useAppStoreWithoutScroll();
   const scopedItems = useVariantItems();
   const totals = estimateTotals(scopedItems);
   const grandTotal = totals.incl;

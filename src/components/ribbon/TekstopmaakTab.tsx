@@ -32,7 +32,7 @@ export default function TekstopmaakTab() {
   const activeRow = useAppStore((s) => s.activeRow);
   const getGridRows = useAppStore((s) => s.getGridRows);
   const getSelectedRowIndices = useAppStore((s) => s.getSelectedRowIndices);
-  const updateItem = useAppStore((s) => s.updateItem);
+  const updateItems = useAppStore((s) => s.updateItems);
   const pushHistory = useAppStore((s) => s.pushHistory);
 
   // Alle geselecteerde tekstregels, zodat je in één keer een blok opmaakt.
@@ -53,35 +53,33 @@ export default function TekstopmaakTab() {
   const eerste = doelen[0];
   const uit = doelen.length === 0;
 
-  const pas = (label: string, fn: (item: CostItem) => void) => {
+  type Velden = Record<string, string | number | boolean | null>;
+  // Alle rijen in één keer: één herberekening (knownbug 224).
+  const pas = (label: string, fn: (item: CostItem) => Velden) => {
     if (uit) return;
     pushHistory(items, label);
-    for (const it of doelen) fn(it);
+    updateItems(doelen.flatMap((it) => Object.entries(fn(it)).map(([field, value]) => ({ id: it.id, field, value }))));
   };
 
   const toggle = (veld: 'textBold' | 'textItalic' | 'textUnderline', label: string) => {
     const nieuw = !eerste?.[veld];
-    pas(label, (it) => updateItem(it.id, veld, nieuw));
+    pas(label, () => ({ [veld]: nieuw }));
   };
 
   const zetUitlijning = (waarde: 'left' | 'center' | 'right') =>
-    pas(t('tekstopmaak.histAlign'), (it) => updateItem(it.id, 'textAlign', waarde));
+    pas(t('tekstopmaak.histAlign'), () => ({ textAlign: waarde }));
 
   const stapGrootte = (delta: number) =>
     pas(t('tekstopmaak.histSize'), (it) => {
       const huidig = it.textSize ?? STANDAARD_SIZE;
       const nieuw = Math.max(MIN_SIZE, Math.min(MAX_SIZE, huidig + delta));
-      updateItem(it.id, 'textSize', nieuw);
+      return { textSize: nieuw };
     });
 
   const wisOpmaak = () =>
-    pas(t('tekstopmaak.clearFormat'), (it) => {
-      updateItem(it.id, 'textBold', false);
-      updateItem(it.id, 'textItalic', false);
-      updateItem(it.id, 'textUnderline', false);
-      updateItem(it.id, 'textAlign', 'left');
-      updateItem(it.id, 'textSize', null);
-    });
+    pas(t('tekstopmaak.clearFormat'), () => ({
+      textBold: false, textItalic: false, textUnderline: false, textAlign: 'left', textSize: null,
+    }));
 
   return (
     <div className="ribbon-content">

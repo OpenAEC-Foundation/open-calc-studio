@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppStore } from '@/state/appStore';
+import { useAppStore, useAppStoreWithoutScroll } from '@/state/appStore';
 import { copyItemsToExcel } from '@/services/clipboard/excelClipboard';
 import { isFooterRow } from '@/services/grid/gridRows';
 import { canHaveMeasurementLines, hasMeasurementLines, newMeasurementLine } from '@/services/measurement/measurementLines';
@@ -27,7 +27,7 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
   const {
     items,
     addRegel,
-    deleteItem,
+    deleteItems,
     copyItems,
     pasteItems,
     clipboardItems,
@@ -37,10 +37,11 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
     getGridRows,
     getSelectedRowIndices,
     updateItem,
+    updateItems,
     setMeasurementLines,
     toggleCollapse,
     gridView,
-  } = useAppStore();
+  } = useAppStoreWithoutScroll();
 
   // De gerenderde rijenlijst (incl. footers) — selectie-indices zijn
   // grid-indices en moeten op DEZE lijst gemapt worden.
@@ -155,9 +156,7 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
     // For single selection, use `item` (resolved by itemId — always correct).
     // For multi-select, use selectedItems array.
     const itemsToDelete = hasMultipleSelected ? selectedItems : [item];
-    for (let i = itemsToDelete.length - 1; i >= 0; i--) {
-      deleteItem(itemsToDelete[i].id);
-    }
+    deleteItems(itemsToDelete.map((it) => it.id));
     onClose();
   };
 
@@ -275,11 +274,9 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
   const handleSetBtwTarief = (tarief: 'hoog' | 'laag' | null) => {
     pushHistory(items, t('grid:undo.vatRate'));
     const targets = hasMultipleSelected ? selectedItems : [item];
-    for (const it of targets) {
-      if (['chapter', 'begrotingspost', 'bewakingspost', 'regel'].includes(it.rowType)) {
-        updateItem(it.id, 'btwTarief', tarief);
-      }
-    }
+    updateItems(targets
+      .filter((it) => ['chapter', 'begrotingspost', 'bewakingspost', 'regel'].includes(it.rowType))
+      .map((it) => ({ id: it.id, field: 'btwTarief', value: tarief })));
     onClose();
   };
   const btwCheck = (v: 'hoog' | 'laag' | null) => ((item.btwTarief ?? null) === v ? '✓ ' : ' ');

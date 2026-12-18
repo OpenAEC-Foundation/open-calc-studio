@@ -246,19 +246,16 @@ stand van `main` op die datum.
 ## Prestaties
 
 
-224. **Bulkacties herberekenen de hele begroting één keer per regel.** Lussen die `updateItem`/`deleteItem`
-     aanroepen in `useGridNavigation.ts:196-203`, `useKeyboardShortcuts.ts:107-109`,
-     `GridContextMenu.tsx:123-124,207-209`, `FindReplaceDialog.tsx:98-101`, `useQuantityLinkSync.ts:38-39`,
-     TekstopmaakTab en `useGridEditing.ts:79-82`. Gemeten op een belaste machine: 50 regels verwijderen bij 20k
-     ≈ 11 s; 50 cellen leegmaken ≈ 27 s (ook zonder de belasting minstens zo'n 4,5 s). Voorstel:
-     `updateItems(patches[])` / `deleteItems(ids[])` met één herberekening. — B
-
-226. **Scrollen of de cursor verplaatsen rendert de hele app opnieuw en bouwt de rijenlijst opnieuw op.**
-     `useAppStore()` zonder selector in `App.tsx:136`, `useKeyboardShortcuts.ts:21-25`, `HomeTab.tsx:29`,
-     `CostGrid.tsx:37-60`, `StatusBar.tsx:197` en andere; `scrollTop` wordt bij elk scroll-event in de store
-     geschreven; `HomeTab.tsx:132` roept de niet-gecachete `getGridRows()` aan (20k ≈ 59 ms, gemeten op een
-     belaste machine). Voorstel: smalle selectors / `useShallow`, `scrollTop` lokaal in het grid, `getGridRows`
-     cachen, `useMemo` voor het eindtotaal. — B (`getGridRows` gemeten), S (re-renders)
+226. **De cursor verplaatsen rendert de hele app opnieuw en bouwt de rijenlijst opnieuw op.** Scrollen doet dat
+     niet meer: onderdelen buiten het grid volgen de store zonder de scrollpositie
+     (`useAppStoreWithoutScroll` in `appStore.ts`), dus een scroll-event tekent alleen het grid opnieuw. Elke
+     andere wijziging, ook een andere actieve cel, tekent die onderdelen nog wel opnieuw, omdat ze de hele store
+     volgen; `HomeTab.tsx` roept daarbij de niet-gecachete `getGridRows()` aan (20k ≈ 59 ms, gemeten op een
+     belaste machine). Smalle selectors per onderdeel zijn niet zomaar veilig: verschillende onderdelen roepen
+     tijdens het tekenen store-functies aan (`getGridRows`, `canUndo`) of lezen `useAppStore.getState()`, en
+     missen dan wijzigingen die ze niet zelf volgen. Voorstel: per onderdeel de velden kiezen die het echt
+     gebruikt en de afgeleide waarden als selector ophalen; `getGridRows` cachen; `useMemo` voor het
+     eindtotaal. — B (`getGridRows` gemeten), S (re-renders bij een andere cel)
 
 227. **Elke bewerking rekent de hele begroting opnieuw door.** `recalculateItems` loopt bij elke wijziging alle
      regels langs (kopie per regel, bedragen, optelling, staart, nummering). De volgorde wordt alleen nog

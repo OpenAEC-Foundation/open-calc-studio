@@ -6,7 +6,7 @@ import { pickHostFile } from '@/components/common/HostFileDialog';
 import { useCallback } from 'react';
 import { documentChangedSince, serializeDocument } from '@/services/file/documentSnapshot';
 import { useTranslation } from 'react-i18next';
-import { useAppStore } from '@/state/appStore';
+import { useAppStore, useAppStoreWithoutScroll } from '@/state/appStore';
 import { openImportResult, openProjectInStore, openProjectJson } from '@/services/file/openProject';
 import { deserializeProject } from '@/services/file/fileService';
 import {
@@ -161,7 +161,7 @@ export function useFileOperations() {
     setCompanyInfo,
     addDocument,
     settings, updateSettings,
-  } = useAppStore();
+  } = useAppStoreWithoutScroll();
 
   const addToRecentFiles = useCallback((filePath: string) => {
     const current = settings.recentFiles ?? [];
