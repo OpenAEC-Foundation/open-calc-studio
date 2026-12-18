@@ -57,6 +57,7 @@ Volledige release-informatie: [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48
 - **Valutakeuze (knownbug 285):** de lijst met valuta's hoort voor
   hulptechnologie bij het veld in de dialoog.
 - **Rapporten, lange bedragen:** een bedrag met een lang valutateken of veel cijfers staat in de PDF weer op één regel in zijn eigen kolom. De getalkolommen groeien mee met het breedste bedrag; de ruimte komt van de omschrijving en van getalkolommen die over hebben. Rapporten in euro's blijven zoals ze waren.
+- **Afdrukken via de browser, lange bedragen (Bouw 1, IBIS, Directie):** een groot bedrag, bijvoorbeeld in pesos, wordt niet meer met "…" afgekapt. De getalkolom wordt breder en de omschrijving geeft ruimte af; alleen bij uitzonderlijk grote bedragen worden de getallen iets kleiner. Kolomkoppen mogen over twee regels lopen.
 - **Versies:** het totaal excl. btw van een opgeslagen versie telt nu ook de opslagen oude stijl en de afronding mee, over de gekozen variant, zoals het totaal onder het grid.
 - **Rapporten, alleen hoofdstuktotalen:** Hoofdaanneming toont het bedrag nu op de hoofdstukregel in de PDF. Een losse regel zonder hoofdstuk blijft in de tabel staan (PDF en afdruk) en telt mee in "Subtotaal directe kosten" en het totaal.
 - **Rapporten, afronding:** staat op de afrondingsregel zowel een vast bedrag als een doelbedrag, dan rekent de PDF met het vaste bedrag, net als de app.

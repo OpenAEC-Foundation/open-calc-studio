@@ -429,7 +429,9 @@ body { font-family: 'Inter', 'Segoe UI', sans-serif; font-size: 9pt; color: #363
 .meta { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 2px 16px; margin-bottom: 12px; font-size: 9pt; }
 .meta .label { color: #A1A1AA; font-weight: 500; text-transform: uppercase; font-size: 7.5pt; letter-spacing: 0.3px; }
 table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
-thead th { background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%); border-top: 2px solid #D97706; border-bottom: 1px solid #D97706; border-left: none; border-right: none; padding: 5px 6px; text-align: left; font-weight: 600; font-size: 8pt; white-space: nowrap; text-transform: uppercase; letter-spacing: 0.2px; color: #36363E; }
+thead th { background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%); border-top: 2px solid #D97706; border-bottom: 1px solid #D97706; border-left: none; border-right: none; padding: 5px 6px; text-align: left; vertical-align: bottom; font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: 0.2px; color: #36363E; }
+/* Koppen mogen omslaan, zodat smalle getalkolommen niet door een lange kop
+   breder worden dan nodig (#161). */
 th.number, td.number, td.amount { text-align: right; font-variant-numeric: tabular-nums; }
 th.nr, td.nr { text-align: left; width: 35px; color: #A1A1AA; }
 th.code { width: 70px; }
