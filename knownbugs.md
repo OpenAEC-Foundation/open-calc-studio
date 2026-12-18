@@ -230,12 +230,12 @@ stand van `main` op die datum.
 
 ## IFC, PDF en hoeveelheden
 
-155. **De meegeleverde Open PDF Studio-plugin geeft nooit een PDF-hash mee, dus zijn imports worden nooit
-     geverifieerd.** `integrations/open-pdf-studio/index.js:13` tegen `src/services/pdf/pdfWorkspace.ts:65-66`.
-     Zonder opt-in krijg je de fout "no PDF hash"; met opt-in is elke hoeveelheid `verified: false` met een
-     reviewwaarschuwing. De tests zetten `sourceHash` met de hand. Tweede controle: klopt, maar overdreven; in
-     de UI is het alleen een bevestigingsvenster, een harde fout alleen via MCP/API (`pdfWorkspace.ts:69-71`),
-     ernst laag. Voorstel: laat de plugin de SHA-256 van de PDF berekenen en in `sourceHash` zetten. — B
+155. **De meegeleverde Open PDF Studio-plugin leest de PDF niet zelf uit de host.** De plugin
+     (`integrations/open-pdf-studio/index.js`) zet nu wel de SHA-256 als `sourceHash` in de export, maar van het
+     bestand dat de gebruiker in het paneel kiest: de plugin-API van de host geeft geen bytes of pad van het open
+     document. Kiest de gebruiker een andere PDF dan de geopende, dan klopt de hash bij dat andere bestand. Het
+     paneel is alleen in een test met een nagebootste host gedraaid, niet in Open PDF Studio zelf. Voorstel: de
+     hash uit de host halen zodra die de bytes of een hash van het open document aanbiedt. — S
 
 157. **Het PDF-tabblad verlaten en terugkomen gooit onafgemaakte punten weg.** De viewer wordt bij het
      verlaten ontkoppeld (`App.tsx`, `activeContentTab === 'pdf'`) en de punten staan in lokale state van

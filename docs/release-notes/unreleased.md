@@ -18,6 +18,11 @@ Volledige release-informatie: [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48
   losgemaakt tabblad, een tweede browsertabblad) niet meer aan als
   "herstelbaar". Herstellen verdubbelde die begrotingen en Weggooien wiste
   het herstelbestand van het andere venster (knownbug 119).
+- **PDF-metingen uit Open PDF Studio:** de meegeleverde extensie (0.2.0)
+  vraagt om de opgeslagen PDF in plaats van een ingetypte bestandsnaam en zet
+  de SHA-256 van dat bestand in de export. De import controleert daarmee dat
+  de metingen bij precies die PDF horen; een andere revisie wordt geweigerd
+  en de waarschuwing "geen PDF-hash" vervalt (knownbug 155).
 
 ## 2026.51.0: hulp, varianten en totaalopbouw
 
