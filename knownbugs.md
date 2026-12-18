@@ -285,16 +285,6 @@ stand van `main` op die datum.
      Voorstel: `RunEvent::Opened` afhandelen; de frontend het wachtende pad laten ophalen zodra zijn listener
      klaar is; een single-instance-plugin gebruiken. — S
 
-188. **De Snap Layouts-popup van Windows 11 op de maximaliseerknop verschijnt nooit.**
-     `handleMaximizeHover` in `src/components/layout/TitleBar.tsx` (~135-145) roept
-     `plugin:decorum|show_snap_overlay` aan, maar de decorum-plugin is nooit toegevoegd (staat niet in
-     Cargo.toml/lib.rs); de fout wordt ingeslikt. Gezien in de code. Voorstel: `tauri-plugin-decorum` toevoegen,
-     of de dode hover-code weghalen. — S
-
-189. **Dubbelklikken op de titelbalk schakelt maximaliseren waarschijnlijk twee keer.** `TitleBar.tsx:158-161`
-     heeft een eigen `onDoubleClick` naast `data-tauri-drag-region`, terwijl Tauri's `drag.js` al zelf
-     schakelt. Afgeleid uit de code; nog nakijken in een echt venster. Voorstel: `onDoubleClick` weghalen. — S
-
 301. **Een extensie-ZIP met een data descriptor (bit 3) wordt niet gelezen.** `parseZipEntries` in
      `src/extensions/extensionService.ts` leest de gecomprimeerde grootte uit de local file header. Tools die
      streamend inpakken (bit 3 gezet) zetten daar 0 en schrijven de grootte pas na de data, dus de parser leest

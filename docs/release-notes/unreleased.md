@@ -23,6 +23,11 @@ Volledige release-informatie: [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48
   de SHA-256 van dat bestand in de export. De import controleert daarmee dat
   de metingen bij precies die PDF horen; een andere revisie wordt geweigerd
   en de waarschuwing "geen PDF-hash" vervalt (knownbug 155).
+- **Titelbalk (desktop):** dubbelklikken op de titelbalk schakelt het
+  maximaliseren nog maar één keer; de app deed dat ook nog eens naast de
+  ingebouwde afhandeling van het sleepgebied (knownbug 189). De code die bij
+  de maximaliseerknop een niet-geïnstalleerde plugin aanriep is weg
+  (knownbug 188); de Snap Layouts-popup van Windows 11 verscheen daar al niet.
 
 ## 2026.51.0: hulp, varianten en totaalopbouw
 
