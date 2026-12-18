@@ -72,7 +72,9 @@ export function createExtensionApi(
       },
       pushHistory(label: string) {
         const store = useAppStore.getState();
-        store.pushHistory(store.items, label);
+        // Een kopie: getItems() geeft de posten zelf terug, en een extensie
+        // mag die ter plekke wijzigen voordat ze recalculate() aanroept.
+        store.pushHistory(structuredClone(store.items), label);
       },
     },
 

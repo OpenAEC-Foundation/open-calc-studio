@@ -12,7 +12,7 @@ import { normalizeMeasurementDecimals } from '../measurement/measurementLines';
  * verplaats-/invoeglogica lezen de array sequentieel en zijn alleen correct
  * als deze volgorde klopt. Importeurs en de MCP-bridge voegen items echter
  * plat (achteraan) toe; daarom normaliseert recalculateItems de volgorde bij
- * elke herberekening.
+ * elke herberekening waarin die niet al klopt (zie isCanonicalItemOrder).
  *
  * Regels:
  * - sibling-volgorde = bestaande relatieve array-volgorde (stabiel; respecteert
@@ -66,6 +66,44 @@ export function normalizeItemOrder(items: CostItem[]): CostItem[] {
   return [...ordered, ...staart];
 }
 
+/**
+ * Staat de lijst al in de canonieke volgorde, met kloppende `depth` en
+ * `sortOrder`? Dan verandert `normalizeItemOrder` er niets aan en kan
+ * `recalculateItems` het hergroeperen overslaan (knownbug 227): de meeste
+ * bewerkingen wijzigen een waarde, niet de structuur.
+ *
+ * Eén doorloop met de keten van open ouders. Bij twijfel `false` (wees, kring,
+ * dubbele id, staartregel niet achteraan, ontbrekende parentId): dan
+ * normaliseert de aanroeper gewoon, dus `false` is altijd veilig.
+ */
+export function isCanonicalItemOrder(items: CostItem[]): boolean {
+  const openIds: string[] = [];
+  // Aantal al geziene kinderen per open ouder; index 0 is het hoogste niveau.
+  const childCounts: number[] = [0];
+  const seen = new Set<string>();
+  let inStaart = false;
+  for (const item of items) {
+    if (item.parentId === undefined) return false;
+    if (isStagartRowType(item.rowType)) { inStaart = true; continue; }
+    if (inStaart) return false;
+    if (seen.has(item.id)) return false;
+    seen.add(item.id);
+    if (item.parentId === null) {
+      openIds.length = 0;
+    } else {
+      while (openIds.length > 0 && openIds[openIds.length - 1] !== item.parentId) openIds.pop();
+      if (openIds.length === 0) return false;
+    }
+    const depth = openIds.length;
+    childCounts.length = depth + 1;
+    if (item.depth !== depth || item.sortOrder !== childCounts[depth]) return false;
+    childCounts[depth]++;
+    openIds.push(item.id);
+    childCounts.push(0);
+  }
+  return true;
+}
+
 /** Uurtarieven als het schema er (nog) geen heeft, zoals een nieuwe begroting. */
 export const DEFAULT_TARIEVEN: Readonly<Record<string, number>> = Object.freeze({ A: 64, B: 43, C: 82 });
 
@@ -96,7 +134,10 @@ export function recalculateItems(
   const rounding = normalizePriceRounding(priceRounding);
   // Meetregels met verwijzingen (#45) eerst: die kunnen hoeveelheden veranderen.
   const resolved = resolveMeasurementReferences(items, normalizeMeasurementDecimals(measurementDecimals));
-  const result = normalizeItemOrder(resolved.map(item => ({ ...item })));
+  // Altijd kopieën: de stappen hieronder schrijven in de posten. De volgorde
+  // alleen opnieuw opbouwen als die niet al klopt (knownbug 227).
+  const copies = resolved.map(item => ({ ...item }));
+  const result = isCanonicalItemOrder(copies) ? copies : normalizeItemOrder(copies);
 
   // Recompute laborPrice from tariefGroep + tarieven when tarieven are provided.
   // Alleen voor regels mét een productienorm: laborPrice = norm ÷ capaciteit ×

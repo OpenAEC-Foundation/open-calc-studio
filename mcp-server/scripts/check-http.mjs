@@ -2,12 +2,13 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:net';
 import { once } from 'node:events';
+import { fileURLToPath } from 'node:url';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 
 const reserve = createServer(); reserve.listen(0, '127.0.0.1'); await once(reserve, 'listening');
 const port = reserve.address().port; await new Promise(resolve => reserve.close(resolve));
-const child = spawn(process.execPath, [new URL('../dist/ocs-mcp.mjs', import.meta.url).pathname], {
+const child = spawn(process.execPath, [fileURLToPath(new URL('../dist/ocs-mcp.mjs', import.meta.url))], {
   env: { ...process.env, OCS_DISABLE_BRIDGE: '1', OCS_MCP_TRANSPORT: 'http', OCS_MCP_HOST: '127.0.0.1', OCS_MCP_PORT: String(port), OCS_MCP_TOKEN: 'integration-only-token' },
   stdio: ['ignore', 'ignore', 'pipe'],
 });
