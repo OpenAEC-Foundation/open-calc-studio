@@ -3,18 +3,11 @@
     "file": "ไฟล์",
     "home": "ประมาณราคา",
     "budget": "ประมาณราคา",
-    "ifc": "IFC",
     "view": "มุมมอง",
     "rapportage": "รายงาน",
     "offerte": "ใบเสนอราคา",
     "spreadsheet": "สเปรดชีต",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "จัดรูปแบบข้อความ"
-  },
-  "placeholders": {
-    "viewer3d": "โปรแกรมดู IFC แบบ 3 มิติ — ลากไฟล์ .ifc มาวางบนพื้นที่ทำงาน หรือคลิก \"เปิด IFC...\"",
-    "pdf": "โปรแกรมดู PDF พร้อมเครื่องมือวัด — เปิดไฟล์ PDF แล้วใช้เครื่องมือวัดความยาว/พื้นที่"
   },
   "home": {
     "clipboard": "คลิปบอร์ด",
@@ -104,13 +97,6 @@
     "indent": "เพิ่มระดับย่อย",
     "outdent": "ลดระดับย่อย"
   },
-  "ifc": {
-    "exchange": "แลกเปลี่ยนข้อมูล",
-    "exportIfc": "ส่งออก IFC",
-    "importIfc": "นำเข้า IFC",
-    "report": "รายงาน",
-    "generateReport": "สร้าง"
-  },
   "rapportage": {
     "printing": "พิมพ์",
     "print": "พิมพ์",
@@ -119,6 +105,7 @@
     "pdfExport": "ส่งออก PDF",
     "excelExport": "ส่งออก Excel",
     "ifcExport": "ส่งออก IFC",
+    "htmlExport": "ส่งออก HTML",
     "reports": "รายงาน",
     "clientBudget": "ประมาณราคาสำหรับเจ้าของงาน",
     "internalBudget": "ภายใน",

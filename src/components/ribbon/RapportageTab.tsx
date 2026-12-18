@@ -32,6 +32,7 @@ import "./rapportProps.css";
 import { useAppStore, useAppStoreWithoutScroll } from "../../state/appStore";
 import { outputCurrentReport } from "@/services/report/reportOutput";
 import { generateIfcCostFile } from "../../services/ifc/ifcCostGenerator";
+import { generateReport } from "../../services/report/reportGenerator";
 import type { ReportView } from "../../state/slices/uiSlice";
 import type { RibbonCommandId } from "./ribbonCommands";
 
@@ -75,6 +76,18 @@ export default function RapportageTab() {
     const a = document.createElement("a");
     a.href = url;
     a.download = `${schedule.name || "begroting"}.ifc`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  /** Self-contained HTML report of the estimate; opens in any browser. */
+  const handleHtmlExport = () => {
+    const html = generateReport(schedule, items);
+    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${schedule.name || "begroting"}-rapport.html`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -160,9 +173,11 @@ export default function RapportageTab() {
 
         <RibbonGroup label={t("rapportage.export")}>
           <RibbonButton helpId="reports.pdfExport" icon={pdfExportIcon} label={t("rapportage.pdfExport")} onClick={() => void handleOutput('export')} />
+          {/* Short names: the group label already says Export; the full name is the tooltip. */}
           <RibbonButtonStack>
-            <RibbonButton helpId="reports.excelExport" icon={excelExportIcon} label={t("rapportage.excelExport")} size="small" onClick={handleExcelExport} />
-            <RibbonButton helpId="reports.ifcExport" icon={exportIcon} label={t("rapportage.ifcExport")} size="small" onClick={handleIfcExport} />
+            <RibbonButton helpId="reports.excelExport" icon={excelExportIcon} label="Excel" title={t("rapportage.excelExport")} size="small" onClick={handleExcelExport} />
+            <RibbonButton helpId="reports.ifcExport" icon={exportIcon} label="IFC" title={t("rapportage.ifcExport")} size="small" onClick={handleIfcExport} />
+            <RibbonButton helpId="reports.htmlExport" icon={exportIcon} label="HTML" title={t("rapportage.htmlExport")} size="small" onClick={handleHtmlExport} />
           </RibbonButtonStack>
         </RibbonGroup>
       </div>

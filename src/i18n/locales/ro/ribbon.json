@@ -3,18 +3,11 @@
     "file": "Fișier",
     "home": "Deviz",
     "budget": "Deviz",
-    "ifc": "IFC",
     "view": "Vizualizare",
     "rapportage": "Rapoarte",
     "offerte": "Ofertă",
     "spreadsheet": "Foaie de calcul",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Formatare text"
-  },
-  "placeholders": {
-    "viewer3d": "Vizualizator 3D IFC — trageți un fișier .ifc pe zona de lucru sau faceți clic pe „Deschidere IFC...”",
-    "pdf": "Vizualizator PDF cu instrumente de măsurare — deschideți un PDF și folosiți instrumentele pentru lungime/suprafață"
   },
   "home": {
     "clipboard": "Clipboard",
@@ -105,13 +98,6 @@
     "indent": "Creștere indentare",
     "outdent": "Reducere indentare"
   },
-  "ifc": {
-    "exchange": "Schimb de date",
-    "exportIfc": "Export IFC",
-    "importIfc": "Import IFC",
-    "report": "Raport",
-    "generateReport": "Generare"
-  },
   "rapportage": {
     "printing": "Tipărire",
     "print": "Tipărire",
@@ -120,6 +106,7 @@
     "pdfExport": "Export PDF",
     "excelExport": "Export Excel",
     "ifcExport": "Export IFC",
+    "htmlExport": "Export HTML",
     "reports": "Rapoarte",
     "clientBudget": "Deviz pentru beneficiar",
     "internalBudget": "Intern",

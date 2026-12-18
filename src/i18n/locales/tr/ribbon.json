@@ -3,18 +3,11 @@
     "file": "Dosya",
     "home": "Keşif",
     "budget": "Keşif",
-    "ifc": "IFC",
     "view": "Görünüm",
     "rapportage": "Raporlar",
     "offerte": "Teklif",
     "spreadsheet": "Hesap tablosu",
-    "viewer3d": "3B",
-    "pdf": "PDF",
     "tekstopmaak": "Metin biçimlendirme"
-  },
-  "placeholders": {
-    "viewer3d": "3B IFC görüntüleyici — bir .ifc dosyasını tuvale sürükleyin veya \"IFC aç...\" düğmesine tıklayın",
-    "pdf": "Ölçüm araçlı PDF görüntüleyici — bir PDF açın ve uzunluk/alan için araçları kullanın"
   },
   "home": {
     "clipboard": "Pano",
@@ -104,13 +97,6 @@
     "indent": "Girinti artır",
     "outdent": "Girinti azalt"
   },
-  "ifc": {
-    "exchange": "Değişim",
-    "exportIfc": "IFC dışa aktar",
-    "importIfc": "IFC içe aktar",
-    "report": "Rapor",
-    "generateReport": "Oluştur"
-  },
   "rapportage": {
     "printing": "Yazdırma",
     "print": "Yazdır",
@@ -119,6 +105,7 @@
     "pdfExport": "PDF dışa aktar",
     "excelExport": "Excel dışa aktar",
     "ifcExport": "IFC dışa aktar",
+    "htmlExport": "HTML dışa aktar",
     "reports": "Raporlar",
     "clientBudget": "İşveren keşfi",
     "internalBudget": "Dahili",

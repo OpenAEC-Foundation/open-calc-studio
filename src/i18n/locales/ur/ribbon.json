@@ -3,18 +3,11 @@
     "file": "فائل",
     "home": "تخمینہ",
     "budget": "تخمینہ",
-    "ifc": "IFC",
     "view": "منظر",
     "rapportage": "رپورٹس",
     "offerte": "قیمت کی پیشکش",
     "spreadsheet": "اسپریڈ شیٹ",
-    "viewer3d": "تھری ڈی",
-    "pdf": "PDF",
     "tekstopmaak": "متن کی آرائش"
-  },
-  "placeholders": {
-    "viewer3d": "تھری ڈی IFC ویوَر — ‎.ifc فائل کینوس پر گھسیٹیں یا ”IFC کھولیں...“ پر کلک کریں",
-    "pdf": "پیمائشی اوزار کے ساتھ PDF ویوَر — PDF کھولیں اور لمبائی/رقبے کے لیے اوزار استعمال کریں"
   },
   "home": {
     "clipboard": "کلپ بورڈ",
@@ -104,13 +97,6 @@
     "indent": "اندر کریں",
     "outdent": "باہر کریں"
   },
-  "ifc": {
-    "exchange": "تبادلہ",
-    "exportIfc": "IFC برآمد",
-    "importIfc": "IFC درآمد",
-    "report": "رپورٹ",
-    "generateReport": "تیار کریں"
-  },
   "rapportage": {
     "printing": "پرنٹنگ",
     "print": "پرنٹ",
@@ -119,6 +105,7 @@
     "pdfExport": "PDF برآمد",
     "excelExport": "Excel برآمد",
     "ifcExport": "IFC برآمد",
+    "htmlExport": "HTML برآمد",
     "reports": "رپورٹس",
     "clientBudget": "کلائنٹ کا تخمینہ",
     "internalBudget": "داخلی",

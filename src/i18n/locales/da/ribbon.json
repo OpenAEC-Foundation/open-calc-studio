@@ -3,18 +3,11 @@
     "file": "Filer",
     "home": "Budget",
     "budget": "Budget",
-    "ifc": "IFC",
     "view": "Vis",
     "rapportage": "Rapporter",
     "offerte": "Tilbud",
     "spreadsheet": "Regneark",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Tekstformatering"
-  },
-  "placeholders": {
-    "viewer3d": "3D IFC-fremviser — træk en .ifc-fil ind på lærredet, eller klik på “Åbn IFC …”",
-    "pdf": "PDF-fremviser med måleværktøjer — åbn en PDF, og brug værktøjerne til længde/areal"
   },
   "home": {
     "clipboard": "Udklipsholder",
@@ -104,13 +97,6 @@
     "indent": "Ryk ind",
     "outdent": "Ryk ud"
   },
-  "ifc": {
-    "exchange": "Udveksling",
-    "exportIfc": "IFC-eksport",
-    "importIfc": "IFC-import",
-    "report": "Rapport",
-    "generateReport": "Generer"
-  },
   "rapportage": {
     "printing": "Udskriv",
     "print": "Udskriv",
@@ -119,6 +105,7 @@
     "pdfExport": "PDF-eksport",
     "excelExport": "Excel-eksport",
     "ifcExport": "IFC-eksport",
+    "htmlExport": "HTML-eksport",
     "reports": "Rapporter",
     "clientBudget": "Bygherrebudget",
     "internalBudget": "Internt",

@@ -3,18 +3,11 @@
     "file": "Faili",
     "home": "Makadirio",
     "budget": "Makadirio",
-    "ifc": "IFC",
     "view": "Mwonekano",
     "rapportage": "Ripoti",
     "offerte": "Nukuu ya bei",
     "spreadsheet": "Lahajedwali",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Umbizo la maandishi"
-  },
-  "placeholders": {
-    "viewer3d": "Kitazamaji cha IFC cha 3D — buruta faili ya .ifc kwenye eneo la kazi au bofya \"Fungua IFC...\"",
-    "pdf": "Kitazamaji cha PDF chenye zana za kupima — fungua PDF kisha tumia zana za urefu/eneo"
   },
   "home": {
     "clipboard": "Ubao wa kunakili",
@@ -104,13 +97,6 @@
     "indent": "Sogeza ndani",
     "outdent": "Sogeza nje"
   },
-  "ifc": {
-    "exchange": "Ubadilishanaji",
-    "exportIfc": "Hamisha IFC",
-    "importIfc": "Ingiza IFC",
-    "report": "Ripoti",
-    "generateReport": "Tengeneza"
-  },
   "rapportage": {
     "printing": "Chapisha",
     "print": "Chapisha",
@@ -119,6 +105,7 @@
     "pdfExport": "Hamisha PDF",
     "excelExport": "Hamisha Excel",
     "ifcExport": "Hamisha IFC",
+    "htmlExport": "Hamisha HTML",
     "reports": "Ripoti",
     "clientBudget": "Makadirio ya mteja",
     "internalBudget": "Ya ndani",

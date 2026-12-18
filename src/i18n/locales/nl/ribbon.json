@@ -3,18 +3,11 @@
     "file": "Bestand",
     "home": "Begroting",
     "budget": "Begroting",
-    "ifc": "IFC",
     "view": "Beeld",
     "rapportage": "Rapportage",
     "offerte": "Offerte",
     "spreadsheet": "Spreadsheet",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Tekstopmaak"
-  },
-  "placeholders": {
-    "viewer3d": "3D IFC Viewer — sleep een .ifc bestand naar het canvas of klik \"Open IFC...\"",
-    "pdf": "PDF Viewer met meetfuncties — open een PDF en gebruik de tools voor lengte/oppervlak"
   },
   "home": {
     "clipboard": "Klembord",
@@ -104,13 +97,6 @@
     "indent": "Inspringen",
     "outdent": "Uitspringen"
   },
-  "ifc": {
-    "exchange": "Uitwisseling",
-    "exportIfc": "IFC Export",
-    "importIfc": "IFC Import",
-    "report": "Rapport",
-    "generateReport": "Genereer"
-  },
   "rapportage": {
     "printing": "Afdrukken",
     "print": "Afdrukken",
@@ -119,6 +105,7 @@
     "pdfExport": "PDF Export",
     "excelExport": "Excel Export",
     "ifcExport": "IFC Export",
+    "htmlExport": "HTML Export",
     "reports": "Rapportages",
     "clientBudget": "Opdrachtgever",
     "internalBudget": "Intern",

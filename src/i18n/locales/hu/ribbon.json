@@ -3,18 +3,11 @@
     "file": "Fájl",
     "home": "Költségvetés",
     "budget": "Költségvetés",
-    "ifc": "IFC",
     "view": "Nézet",
     "rapportage": "Jelentések",
     "offerte": "Árajánlat",
     "spreadsheet": "Táblázat",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Szövegformázás"
-  },
-  "placeholders": {
-    "viewer3d": "3D IFC-megjelenítő — húzzon egy .ifc fájlt a vászonra, vagy kattintson az \"IFC megnyitása...\" gombra",
-    "pdf": "PDF-megjelenítő mérőeszközökkel — nyisson meg egy PDF-et, és használja a hossz-/területmérő eszközöket"
   },
   "home": {
     "clipboard": "Vágólap",
@@ -104,13 +97,6 @@
     "indent": "Behúzás növelése",
     "outdent": "Behúzás csökkentése"
   },
-  "ifc": {
-    "exchange": "Adatcsere",
-    "exportIfc": "IFC exportálás",
-    "importIfc": "IFC importálás",
-    "report": "Jelentés",
-    "generateReport": "Létrehozás"
-  },
   "rapportage": {
     "printing": "Nyomtatás",
     "print": "Nyomtatás",
@@ -119,6 +105,7 @@
     "pdfExport": "PDF exportálás",
     "excelExport": "Excel exportálás",
     "ifcExport": "IFC exportálás",
+    "htmlExport": "HTML exportálás",
     "reports": "Jelentések",
     "clientBudget": "Megrendelői költségvetés",
     "internalBudget": "Belső",

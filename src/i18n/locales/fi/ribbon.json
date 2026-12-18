@@ -3,18 +3,11 @@
     "file": "Tiedosto",
     "home": "Kustannusarvio",
     "budget": "Kustannusarvio",
-    "ifc": "IFC",
     "view": "Näytä",
     "rapportage": "Raportit",
     "offerte": "Tarjous",
     "spreadsheet": "Taulukko",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Tekstin muotoilu"
-  },
-  "placeholders": {
-    "viewer3d": "3D IFC -katselin — vedä .ifc-tiedosto piirtoalueelle tai napsauta \"Avaa IFC...\"",
-    "pdf": "PDF-katselin mittaustyökaluilla — avaa PDF ja mittaa pituuksia tai pinta-aloja"
   },
   "home": {
     "clipboard": "Leikepöytä",
@@ -104,13 +97,6 @@
     "indent": "Sisennä",
     "outdent": "Vähennä sisennystä"
   },
-  "ifc": {
-    "exchange": "Tiedonsiirto",
-    "exportIfc": "IFC-vienti",
-    "importIfc": "IFC-tuonti",
-    "report": "Raportti",
-    "generateReport": "Luo"
-  },
   "rapportage": {
     "printing": "Tulostus",
     "print": "Tulosta",
@@ -119,6 +105,7 @@
     "pdfExport": "PDF-vienti",
     "excelExport": "Excel-vienti",
     "ifcExport": "IFC-vienti",
+    "htmlExport": "HTML-vienti",
     "reports": "Raportit",
     "clientBudget": "Tilaajan kustannusarvio",
     "internalBudget": "Sisäinen",

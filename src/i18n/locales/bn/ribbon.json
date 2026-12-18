@@ -3,18 +3,11 @@
     "file": "ফাইল",
     "home": "প্রাক্কলন",
     "budget": "প্রাক্কলন",
-    "ifc": "IFC",
     "view": "দৃশ্য",
     "rapportage": "রিপোর্ট",
     "offerte": "কোটেশন",
     "spreadsheet": "স্প্রেডশিট",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "টেক্সট ফরম্যাটিং"
-  },
-  "placeholders": {
-    "viewer3d": "3D IFC ভিউয়ার — ক্যানভাসে একটি .ifc ফাইল টেনে আনুন বা \"IFC খুলুন...\" ক্লিক করুন",
-    "pdf": "পরিমাপ টুলসহ PDF ভিউয়ার — একটি PDF খুলুন এবং দৈর্ঘ্য/ক্ষেত্রফলের জন্য টুল ব্যবহার করুন"
   },
   "home": {
     "clipboard": "ক্লিপবোর্ড",
@@ -104,13 +97,6 @@
     "indent": "ভিতরে সরান",
     "outdent": "বাইরে সরান"
   },
-  "ifc": {
-    "exchange": "বিনিময়",
-    "exportIfc": "IFC রপ্তানি",
-    "importIfc": "IFC আমদানি",
-    "report": "রিপোর্ট",
-    "generateReport": "তৈরি করুন"
-  },
   "rapportage": {
     "printing": "প্রিন্ট",
     "print": "প্রিন্ট",
@@ -119,6 +105,7 @@
     "pdfExport": "PDF রপ্তানি",
     "excelExport": "Excel রপ্তানি",
     "ifcExport": "IFC রপ্তানি",
+    "htmlExport": "HTML রপ্তানি",
     "reports": "রিপোর্ট",
     "clientBudget": "ক্লায়েন্ট প্রাক্কলন",
     "internalBudget": "অভ্যন্তরীণ",

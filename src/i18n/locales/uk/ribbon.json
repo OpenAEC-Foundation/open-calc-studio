@@ -3,18 +3,11 @@
     "file": "Файл",
     "home": "Кошторис",
     "budget": "Кошторис",
-    "ifc": "IFC",
     "view": "Вигляд",
     "rapportage": "Звіти",
     "offerte": "Пропозиція",
     "spreadsheet": "Таблиця",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Форматування тексту"
-  },
-  "placeholders": {
-    "viewer3d": "Перегляд 3D IFC — перетягніть файл .ifc на полотно або натисніть «Відкрити IFC...»",
-    "pdf": "Перегляд PDF з інструментами вимірювання — відкрийте PDF і скористайтеся інструментами довжини/площі"
   },
   "home": {
     "clipboard": "Буфер обміну",
@@ -106,13 +99,6 @@
     "indent": "Збільшити відступ",
     "outdent": "Зменшити відступ"
   },
-  "ifc": {
-    "exchange": "Обмін",
-    "exportIfc": "Експорт IFC",
-    "importIfc": "Імпорт IFC",
-    "report": "Звіт",
-    "generateReport": "Створити"
-  },
   "rapportage": {
     "printing": "Друк",
     "print": "Друк",
@@ -121,6 +107,7 @@
     "pdfExport": "Експорт PDF",
     "excelExport": "Експорт Excel",
     "ifcExport": "Експорт IFC",
+    "htmlExport": "Експорт HTML",
     "reports": "Звіти",
     "clientBudget": "Кошторис замовника",
     "internalBudget": "Внутрішній",

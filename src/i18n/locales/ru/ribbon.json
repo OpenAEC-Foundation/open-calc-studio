@@ -3,18 +3,11 @@
     "file": "Файл",
     "home": "Смета",
     "budget": "Смета",
-    "ifc": "IFC",
     "view": "Вид",
     "rapportage": "Отчёты",
     "offerte": "Предложение",
     "spreadsheet": "Таблица",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Форматирование текста"
-  },
-  "placeholders": {
-    "viewer3d": "Просмотр 3D IFC — перетащите файл .ifc на холст или нажмите «Открыть IFC...»",
-    "pdf": "Просмотр PDF с инструментами измерения — откройте PDF и используйте инструменты длины/площади"
   },
   "home": {
     "clipboard": "Буфер обмена",
@@ -106,13 +99,6 @@
     "indent": "Увеличить отступ",
     "outdent": "Уменьшить отступ"
   },
-  "ifc": {
-    "exchange": "Обмен",
-    "exportIfc": "Экспорт IFC",
-    "importIfc": "Импорт IFC",
-    "report": "Отчёт",
-    "generateReport": "Создать"
-  },
   "rapportage": {
     "printing": "Печать",
     "print": "Печать",
@@ -121,6 +107,7 @@
     "pdfExport": "Экспорт PDF",
     "excelExport": "Экспорт Excel",
     "ifcExport": "Экспорт IFC",
+    "htmlExport": "Экспорт HTML",
     "reports": "Отчёты",
     "clientBudget": "Смета заказчика",
     "internalBudget": "Внутренний",

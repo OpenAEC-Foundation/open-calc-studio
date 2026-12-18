@@ -3,18 +3,11 @@
     "file": "קובץ",
     "home": "אומדן",
     "budget": "אומדן",
-    "ifc": "IFC",
     "view": "תצוגה",
     "rapportage": "דוחות",
     "offerte": "הצעת מחיר",
     "spreadsheet": "גיליון אלקטרוני",
-    "viewer3d": "תלת-ממד",
-    "pdf": "PDF",
     "tekstopmaak": "עיצוב טקסט"
-  },
-  "placeholders": {
-    "viewer3d": "מציג IFC תלת-ממדי — יש לגרור קובץ ‎.ifc אל אזור התצוגה או ללחוץ \"פתיחת IFC...\"",
-    "pdf": "מציג PDF עם כלי מדידה — יש לפתוח קובץ PDF ולהשתמש בכלים לאורך/שטח"
   },
   "home": {
     "clipboard": "לוח",
@@ -106,13 +99,6 @@
     "indent": "הגדלת כניסה",
     "outdent": "הקטנת כניסה"
   },
-  "ifc": {
-    "exchange": "החלפת נתונים",
-    "exportIfc": "ייצוא IFC",
-    "importIfc": "ייבוא IFC",
-    "report": "דוח",
-    "generateReport": "יצירה"
-  },
   "rapportage": {
     "printing": "הדפסה",
     "print": "הדפסה",
@@ -121,6 +107,7 @@
     "pdfExport": "ייצוא PDF",
     "excelExport": "ייצוא Excel",
     "ifcExport": "ייצוא IFC",
+    "htmlExport": "ייצוא HTML",
     "reports": "דוחות",
     "clientBudget": "אומדן ללקוח",
     "internalBudget": "פנימי",

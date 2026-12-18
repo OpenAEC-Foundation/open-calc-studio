@@ -3,18 +3,11 @@
     "file": "Datei",
     "home": "Kalkulation",
     "budget": "Kalkulation",
-    "ifc": "IFC",
     "view": "Ansicht",
     "rapportage": "Berichte",
     "offerte": "Angebot",
     "spreadsheet": "Tabelle",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Textformatierung"
-  },
-  "placeholders": {
-    "viewer3d": "3D-IFC-Viewer — ziehen Sie eine .ifc-Datei auf die Zeichenfläche oder klicken Sie auf „IFC öffnen …“",
-    "pdf": "PDF-Viewer mit Messwerkzeugen — öffnen Sie ein PDF und nutzen Sie die Werkzeuge für Länge/Fläche"
   },
   "home": {
     "clipboard": "Zwischenablage",
@@ -80,7 +73,7 @@
     "variants": "Varianten",
     "variantsOnTitle": "Kalkulationsvarianten sind aktiv. Zum Ausschalten klicken.",
     "variantsOffTitle": "Kalkulationsvarianten aktivieren (Varianten/Optionen je Zeile)",
-    "optionSet": "Options\u00adgruppe",
+    "optionSet": "Options­gruppe",
     "optionSetTitle": "Eine Optionsgruppe (Variantengruppe) mit zwei Optionen anlegen",
     "excelGroup": "Excel",
     "updateExcel": "Excel aktualisieren",
@@ -104,13 +97,6 @@
     "indent": "Einrücken",
     "outdent": "Ausrücken"
   },
-  "ifc": {
-    "exchange": "Austausch",
-    "exportIfc": "IFC-Export",
-    "importIfc": "IFC-Import",
-    "report": "Bericht",
-    "generateReport": "Erstellen"
-  },
   "rapportage": {
     "printing": "Drucken",
     "print": "Drucken",
@@ -119,6 +105,7 @@
     "pdfExport": "PDF-Export",
     "excelExport": "Excel-Export",
     "ifcExport": "IFC-Export",
+    "htmlExport": "HTML-Export",
     "reports": "Berichte",
     "clientBudget": "Bauherrenkalkulation",
     "internalBudget": "Intern",

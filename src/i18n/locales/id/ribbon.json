@@ -3,18 +3,11 @@
     "file": "Berkas",
     "home": "Anggaran",
     "budget": "Anggaran",
-    "ifc": "IFC",
     "view": "Tampilan",
     "rapportage": "Laporan",
     "offerte": "Penawaran",
     "spreadsheet": "Lembar kerja",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Format teks"
-  },
-  "placeholders": {
-    "viewer3d": "Penampil IFC 3D — seret berkas .ifc ke kanvas atau klik \"Buka IFC...\"",
-    "pdf": "Penampil PDF dengan alat ukur — buka PDF lalu gunakan alat untuk panjang/luas"
   },
   "home": {
     "clipboard": "Papan klip",
@@ -104,13 +97,6 @@
     "indent": "Tambah indentasi",
     "outdent": "Kurangi indentasi"
   },
-  "ifc": {
-    "exchange": "Pertukaran",
-    "exportIfc": "Ekspor IFC",
-    "importIfc": "Impor IFC",
-    "report": "Laporan",
-    "generateReport": "Buat"
-  },
   "rapportage": {
     "printing": "Pencetakan",
     "print": "Cetak",
@@ -119,6 +105,7 @@
     "pdfExport": "Ekspor PDF",
     "excelExport": "Ekspor Excel",
     "ifcExport": "Ekspor IFC",
+    "htmlExport": "Ekspor HTML",
     "reports": "Laporan",
     "clientBudget": "Anggaran pemberi tugas",
     "internalBudget": "Internal",

@@ -3,18 +3,11 @@
     "file": "Файл",
     "home": "Сметка",
     "budget": "Сметка",
-    "ifc": "IFC",
     "view": "Изглед",
     "rapportage": "Отчети",
     "offerte": "Оферта",
     "spreadsheet": "Таблица",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Форматиране на текст"
-  },
-  "placeholders": {
-    "viewer3d": "3D IFC преглед — плъзнете .ifc файл върху платното или щракнете „Отвори IFC...“",
-    "pdf": "PDF преглед с инструменти за измерване — отворете PDF и използвайте инструментите за дължина/площ"
   },
   "home": {
     "clipboard": "Клипборд",
@@ -104,13 +97,6 @@
     "indent": "Увеличи отстъпа",
     "outdent": "Намали отстъпа"
   },
-  "ifc": {
-    "exchange": "Обмен",
-    "exportIfc": "IFC експорт",
-    "importIfc": "IFC импорт",
-    "report": "Отчет",
-    "generateReport": "Създай"
-  },
   "rapportage": {
     "printing": "Печат",
     "print": "Печат",
@@ -119,6 +105,7 @@
     "pdfExport": "PDF експорт",
     "excelExport": "Excel експорт",
     "ifcExport": "IFC експорт",
+    "htmlExport": "HTML експорт",
     "reports": "Отчети",
     "clientBudget": "Сметка за възложителя",
     "internalBudget": "Вътрешна",

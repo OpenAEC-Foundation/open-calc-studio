@@ -3,18 +3,11 @@
     "file": "Arkiv",
     "home": "Kalkyl",
     "budget": "Kalkyl",
-    "ifc": "IFC",
     "view": "Visa",
     "rapportage": "Rapporter",
     "offerte": "Offert",
     "spreadsheet": "Kalkylblad",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Textformatering"
-  },
-  "placeholders": {
-    "viewer3d": "3D IFC-visare — dra en .ifc-fil till ytan eller klicka på ”Öppna IFC …”",
-    "pdf": "PDF-visare med mätverktyg — öppna en PDF och använd verktygen för längd/area"
   },
   "home": {
     "clipboard": "Urklipp",
@@ -104,13 +97,6 @@
     "indent": "Öka indrag",
     "outdent": "Minska indrag"
   },
-  "ifc": {
-    "exchange": "Utbyte",
-    "exportIfc": "IFC-export",
-    "importIfc": "IFC-import",
-    "report": "Rapport",
-    "generateReport": "Generera"
-  },
   "rapportage": {
     "printing": "Utskrift",
     "print": "Skriv ut",
@@ -119,6 +105,7 @@
     "pdfExport": "PDF-export",
     "excelExport": "Excel-export",
     "ifcExport": "IFC-export",
+    "htmlExport": "HTML-export",
     "reports": "Rapporter",
     "clientBudget": "Beställarkalkyl",
     "internalBudget": "Internt",

@@ -13,7 +13,7 @@ import { uiText } from '@/i18n/uiText';
  */
 
 /** All tabs in screen order. */
-export const RIBBON_TABS = ['home', 'offerte', 'rapportage', 'spreadsheet', 'viewer3d', 'pdf', 'ifc', 'tekstopmaak'] as const;
+export const RIBBON_TABS = ['home', 'offerte', 'rapportage', 'spreadsheet', 'tekstopmaak'] as const;
 export type RibbonTabId = (typeof RIBBON_TABS)[number];
 /** Contextual: only shows while the cursor is on a text or blank line. */
 export const CONTEXT_TABS: readonly RibbonTabId[] = ['tekstopmaak'];
@@ -132,8 +132,9 @@ export const RIBBON_COMMANDS = {
   'reports.logos': reports(reportDisplay, r('rapportage.logos')),
   'reports.print': reports(r('rapportage.printing'), r('rapportage.print'), { shortcut: ['mod', 'P'] }),
   'reports.pdfExport': reports(r('rapportage.export'), r('rapportage.pdfExport')),
-  'reports.excelExport': reports(r('rapportage.export'), r('rapportage.excelExport')),
-  'reports.ifcExport': reports(r('rapportage.export'), r('rapportage.ifcExport')),
+  'reports.excelExport': reports(r('rapportage.export'), literal('Excel'), { keywords: words('rapportage.excelExport') }),
+  'reports.ifcExport': reports(r('rapportage.export'), literal('IFC'), { keywords: words('rapportage.ifcExport') }),
+  'reports.htmlExport': reports(r('rapportage.export'), literal('HTML'), { keywords: words('rapportage.htmlExport') }),
 
   // Spreadsheet
   'sheet.new': sheet(sheets, r('spreadsheet.newSheet')),
@@ -150,9 +151,6 @@ export const RIBBON_COMMANDS = {
   'sheet.decimalUp': sheet(sheetNumber, r('spreadsheet.decimalUp')),
   'sheet.decimalDown': sheet(sheetNumber, r('spreadsheet.decimalDown')),
   'sheet.textSize': sheet(r('spreadsheet.textSize'), r('spreadsheet.textSize')),
-
-  // IFC
-  'ifc.generateReport': { tab: 'ifc', group: r('ifc.report'), label: r('ifc.generateReport') },
 
   // Quotation (experimental)
   'quote.particulier': quote(quoteType, r('offerte.particulier')),
