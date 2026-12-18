@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useAppStore } from '@/state/appStore';
-import { captureRecovery, listRecovery, recoveryAvailable, removeRecovery, restoreRecovery, writeRecovery, recoveryWindowId, type RecoveryRecord } from '@/services/file/recovery';
+import { captureRecovery, holdRecoveryLock, listAbandonedRecovery, recoveryAvailable, removeRecovery, restoreRecovery, writeRecovery, recoveryWindowId, type RecoveryRecord } from '@/services/file/recovery';
 import { uiText } from '@/i18n/uiText';
 import { completeLegacyDraftMigration } from '@/components/mobile/mobileDraft';
 
@@ -14,7 +14,9 @@ export function RecoveryBar() {
   useEffect(() => {
     if (!recoveryAvailable()) return;
     let disposed = false, timer: ReturnType<typeof setTimeout> | undefined, pendingSince = 0;
-    void listRecovery().then(result => { if (!disposed) setRecords(result.filter(record => record.id !== id)); }).catch(e => { if (!disposed) setError(String(e)); });
+    // Eerst het eigen levenssignaal, dan alleen journalen van vensters die er niet meer zijn (knownbug 119).
+    holdRecoveryLock(id);
+    void listAbandonedRecovery(id).then(result => { if (!disposed) setRecords(result); }).catch(e => { if (!disposed) setError(String(e)); });
     const flush = () => {
       if (timer) clearTimeout(timer); pendingSince = 0;
       // Capture now, then serialize commits so an older write cannot win a race.

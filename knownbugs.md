@@ -101,16 +101,14 @@ stand van `main` op die datum.
 
 ## Documenten, tabbladen, versies en herstel
 
-119. **Een ander open venster toont het live journaal van dit venster als "herstelbaar".**
-     `src/components/common/RecoveryBar.tsx:17`, `recovery.ts:14,39`. Een losgemaakt tabbladvenster of een tweede
-     browsertabblad biedt de live documenten van het hoofdvenster aan. Herstellen dupliceert ze; Weggooien wist het
-     live journaal. Voorstel: een levenssignaal per venster (heartbeat of `navigator.locks`). — S
-
-298. **Het autosave-interval wordt één keer gelezen, vóór de instellingen geladen zijn** (latent).
-     `src/App.tsx:390-399`: `setInterval` gebruikt `settings.autoSaveInterval` op het moment van mounten
-     (dus de standaardwaarde), en het effect hangt alleen van `saveFileForClose` af. Een opgeslagen of later
-     gewijzigd interval werkt pas na een herstart, of niet. `autoSave` staat standaard uit en heeft geen UI
-     (zie 120); overgebleven uit knownbug 230, waarvan alleen de docs zijn rechtgezet. — S
+119. **De MCP-opdracht `recovery.list` toont ook het journaal van vensters die nog open zijn.**
+     `src/services/mcp/desktopCommand.ts:69-72` leest `listRecovery()` rechtstreeks, inclusief het eigen venster;
+     `recovery.restore` dupliceert zo'n live document en `recovery.discard` wist een live journaal. De herstelbalk
+     doet dit niet meer: elk venster houdt een Web Lock op zijn journaal-id vast (`holdRecoveryLock`) en de balk
+     toont alleen journalen zonder levend venster (`listAbandonedRecovery`, getest met nagebootste sloten). Nog
+     niet in echte vensters nagespeeld (losgemaakt tabblad op de desktop, twee browsertabbladen); een webview
+     zonder `navigator.locks` toont als voorheen alle andere journalen. Voorstel: `recovery.*` dezelfde lijst
+     laten gebruiken. — S
 
 ## Rapport, offerte en afdrukken
 
@@ -212,12 +210,12 @@ stand van `main` op die datum.
 
 ## IFC, PDF en hoeveelheden
 
-155. **De meegeleverde Open PDF Studio-plugin geeft nooit een PDF-hash mee, dus zijn imports worden nooit
-     geverifieerd.** `integrations/open-pdf-studio/index.js:13` tegen `src/services/pdf/pdfWorkspace.ts:65-66`.
-     Zonder opt-in krijg je de fout "no PDF hash"; met opt-in is elke hoeveelheid `verified: false` met een
-     reviewwaarschuwing. De tests zetten `sourceHash` met de hand. Tweede controle: klopt, maar overdreven; in
-     de UI is het alleen een bevestigingsvenster, een harde fout alleen via MCP/API (`pdfWorkspace.ts:69-71`),
-     ernst laag. Voorstel: laat de plugin de SHA-256 van de PDF berekenen en in `sourceHash` zetten. — B
+155. **De meegeleverde Open PDF Studio-plugin leest de PDF niet zelf uit de host.** De plugin
+     (`integrations/open-pdf-studio/index.js`) zet nu wel de SHA-256 als `sourceHash` in de export, maar van het
+     bestand dat de gebruiker in het paneel kiest: de plugin-API van de host geeft geen bytes of pad van het open
+     document. Kiest de gebruiker een andere PDF dan de geopende, dan klopt de hash bij dat andere bestand. Het
+     paneel is alleen in een test met een nagebootste host gedraaid, niet in Open PDF Studio zelf. Voorstel: de
+     hash uit de host halen zodra die de bytes of een hash van het open document aanbiedt. — S
 
 157. **Het PDF-tabblad verlaten en terugkomen gooit onafgemaakte punten weg.** De viewer wordt bij het
      verlaten ontkoppeld (`App.tsx`, `activeContentTab === 'pdf'`) en de punten staan in lokale state van
@@ -245,16 +243,6 @@ stand van `main` op die datum.
      Voorstel: `RunEvent::Opened` afhandelen; de frontend het wachtende pad laten ophalen zodra zijn listener
      klaar is; een single-instance-plugin gebruiken. — S
 
-188. **De Snap Layouts-popup van Windows 11 op de maximaliseerknop verschijnt nooit.**
-     `handleMaximizeHover` in `src/components/layout/TitleBar.tsx` (~135-145) roept
-     `plugin:decorum|show_snap_overlay` aan, maar de decorum-plugin is nooit toegevoegd (staat niet in
-     Cargo.toml/lib.rs); de fout wordt ingeslikt. Gezien in de code. Voorstel: `tauri-plugin-decorum` toevoegen,
-     of de dode hover-code weghalen. — S
-
-189. **Dubbelklikken op de titelbalk schakelt maximaliseren waarschijnlijk twee keer.** `TitleBar.tsx:158-161`
-     heeft een eigen `onDoubleClick` naast `data-tauri-drag-region`, terwijl Tauri's `drag.js` al zelf
-     schakelt. Afgeleid uit de code; nog nakijken in een echt venster. Voorstel: `onDoubleClick` weghalen. — S
-
 301. **Een extensie-ZIP met een data descriptor (bit 3) wordt niet gelezen.** `parseZipEntries` in
      `src/extensions/extensionService.ts` leest de gecomprimeerde grootte uit de local file header. Tools die
      streamend inpakken (bit 3 gezet) zetten daar 0 en schrijven de grootte pas na de data, dus de parser leest
@@ -269,9 +257,12 @@ stand van `main` op die datum.
 
 ## Wizard, bibliotheek en prijzen
 
-194. **Verf is geprijsd per post (`ls`) in plaats van per liter** (data). `src/data/nl-price-library.json`
-     AF.005/AF.006, `defaultResourceLibrary.ts:107-108`. Voorstel: uitdrukken per m², of een eenheid liter
-     toevoegen. — S
+194. **Verf is geprijsd per post (`ls`) in plaats van per liter** (data). `src/data/price-libraries/NL.json`
+     (`NL.BOUW.AF.005`/`.006`, referentieprijs 8,50 en 14,00) en `src/data/defaultResourceLibrary.ts:107-108`. De
+     Engelse bibliotheek gebruikt m² zonder prijs. Er bestaat geen eenheid liter (`CostUnit`, `COST_UNITS` in
+     `gridConstants.ts`, `normalizeUnit`, de uitwisselformaten), en omrekenen naar m² vraagt een verbruik per m²
+     dat nergens in de data staat. Voorstel: een eenheid liter toevoegen, of een verbruik kiezen en per m²
+     prijzen. — S
 
 ## Weergave, mobiel en toegankelijkheid
 
@@ -341,13 +332,6 @@ stand van `main` op die datum.
      `wpcalc_export.rs:556` zijn synchrone `fn`-commands die op de hoofdthread draaien. Voorstel: `async fn` +
      `spawn_blocking`, zoals `save_project_atomic` al doet. — S
 
-223. **Undo-snapshots maken bij elke bewerking een diepe kopie van de hele begroting.** In
-     `src/state/slices/historySlice.ts:27`, `:38` en `:51` (`JSON.parse(JSON.stringify(items))`, inclusief de
-     wijzigingshistorie per post). Gemeten op een belaste machine (het groeipatroon is betrouwbaar): 1k: 17 ms,
-     5k: 70–100 ms, 20k: 490–680 ms per commit; 50 snapshots bij 20k ≈ +174 MB heap. Ernstig. Voorstel: de
-     `items`-referentie bewaren (de array wordt als immutable behandeld; eerst controleren op mutaties ter
-     plekke). — B
-
 224. **Bulkacties herberekenen de hele begroting één keer per regel.** Lussen die `updateItem`/`deleteItem`
      aanroepen in `useGridNavigation.ts:196-203`, `useKeyboardShortcuts.ts:107-109`,
      `GridContextMenu.tsx:123-124,207-209`, `FindReplaceDialog.tsx:98-101`, `useQuantityLinkSync.ts:38-39`,
@@ -362,9 +346,11 @@ stand van `main` op die datum.
      belaste machine). Voorstel: smalle selectors / `useShallow`, `scrollTop` lokaal in het grid, `getGridRows`
      cachen, `useMemo` voor het eindtotaal. — B (`getGridRows` gemeten), S (re-renders)
 
-227. **Elke bewerking heeft een hoge basiskost.** `recalculateItems` bij 20k: 56–128 ms (gemeten op een belaste
-     machine), inclusief `normalizeItemOrder` bij elke aanroep. Voorstel: de volgorde alleen normaliseren bij
-     structuurwijzigingen. — B
+227. **Elke bewerking rekent de hele begroting opnieuw door.** `recalculateItems` loopt bij elke wijziging alle
+     regels langs (kopie per regel, bedragen, optelling, staart, nummering). De volgorde wordt alleen nog
+     opnieuw opgebouwd als die niet klopt (`isCanonicalItemOrder`); dat scheelde bij 20k regels ongeveer een
+     kwart (gemeten: 13–15 ms naar ±10 ms per aanroep, op een andere machine dan de eerdere 56–128 ms). De rest
+     van de tijd is het rekenen zelf. Voorstel: alleen de gewijzigde post en zijn ouders doorrekenen. — B
 
 ## Teksten, vertalingen en documentatie
 

@@ -4,6 +4,30 @@ Volledige release-informatie: [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48
 
 ## Nog niet uitgebracht
 
+- **Sneller bewerken van grote begrotingen:** een ongedaan-stap bewaart de
+  stand zelf in plaats van er een volledige kopie van te maken. Bij 20.000
+  regels kostte dat per bewerking tientallen tot honderden milliseconden en
+  veel geheugen (knownbug 223).
+- Bij een bewerking die de structuur niet wijzigt (een prijs, een aantal, een
+  tekst) bouwt de herberekening de volgorde van de regels niet meer opnieuw
+  op; dat gebeurt alleen nog als de volgorde niet klopt (knownbug 227).
+- Automatisch opslaan gebruikt het ingestelde interval, ook als de
+  instellingen na het starten laden of later wijzigen; eerder gold het
+  interval van het moment van opstarten (knownbug 298).
+- De herstelbalk biedt het werk van een venster dat nog open is (een
+  losgemaakt tabblad, een tweede browsertabblad) niet meer aan als
+  "herstelbaar". Herstellen verdubbelde die begrotingen en Weggooien wiste
+  het herstelbestand van het andere venster (knownbug 119).
+- **PDF-metingen uit Open PDF Studio:** de meegeleverde extensie (0.2.0)
+  vraagt om de opgeslagen PDF in plaats van een ingetypte bestandsnaam en zet
+  de SHA-256 van dat bestand in de export. De import controleert daarmee dat
+  de metingen bij precies die PDF horen; een andere revisie wordt geweigerd
+  en de waarschuwing "geen PDF-hash" vervalt (knownbug 155).
+- **Titelbalk (desktop):** dubbelklikken op de titelbalk schakelt het
+  maximaliseren nog maar één keer; de app deed dat ook nog eens naast de
+  ingebouwde afhandeling van het sleepgebied (knownbug 189). De code die bij
+  de maximaliseerknop een niet-geïnstalleerde plugin aanriep is weg
+  (knownbug 188); de Snap Layouts-popup van Windows 11 verscheen daar al niet.
 - **Variant verwijderen** (knownbug 162): de rijen van de verwijderde variant
   (en van zijn sub-varianten) gaan naar de variant erboven. Ze bleven eerst
   achter zonder bestaande variant: verborgen, maar nog meegeteld.

@@ -1,7 +1,14 @@
 // Open PDF Studio plugin API v2026.39. No network or private host imports.
 let panel;
-export function measurementExport(annotations, fileName) {
-  if (!fileName?.trim().toLowerCase().endsWith('.pdf')) throw new Error('Vul de exacte PDF-bestandsnaam in, inclusief .pdf.');
+/** SHA-256 van de PDF-bytes als hex: dezelfde waarde als de bron-ID van die PDF in Open Calc Studio. */
+export async function pdfSha256(file) {
+  const digest = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
+  return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+}
+/** `sourceHash` (SHA-256 van de PDF) laat Open Calc Studio controleren dat de metingen bij precies die PDF horen. */
+export function measurementExport(annotations, fileName, sourceHash) {
+  if (!fileName?.trim().toLowerCase().endsWith('.pdf')) throw new Error('Kies de opgeslagen PDF (een bestand dat op .pdf eindigt).');
+  if (sourceHash != null && !/^[0-9a-f]{64}$/.test(sourceHash)) throw new Error('De hash van de PDF is ongeldig. Kies de opgeslagen PDF opnieuw.');
   const measurements = annotations.filter(a => ['measureDistance', 'measureArea', 'measurePerimeter'].includes(a.type));
   const seen = new Set();
   for (const a of measurements) {
@@ -10,7 +17,7 @@ export function measurementExport(annotations, fileName) {
     }
     seen.add(a.id);
   }
-  return { format: 'open-pdf-studio-measurements', version: 1, fileName: fileName.trim(), exportedAt: new Date().toISOString(), annotations: structuredClone(measurements) };
+  return { format: 'open-pdf-studio-measurements', version: 1, fileName: fileName.trim(), ...(sourceHash ? { sourceHash } : {}), exportedAt: new Date().toISOString(), annotations: structuredClone(measurements) };
 }
 export function activate(api) {
   if (panel) return;
@@ -18,9 +25,9 @@ export function activate(api) {
   panel = document.createElement('details');
   Object.assign(panel.style, { position: 'fixed', bottom: '36px', left: '18px', zIndex: '800', width: '300px', padding: '10px', background: 'var(--theme-surface, white)', color: 'var(--theme-text, #222)', border: '1px solid #bbb', borderRadius: '6px', boxShadow: '0 2px 12px #0003', font: '12px sans-serif' });
   const title = document.createElement('summary'); title.textContent = 'Open Calc — metingen exporteren'; panel.append(title);
-  const help = document.createElement('p'); help.textContent = 'Sla de PDF op. Vul de exacte bestandsnaam in en controleer de schaal vóór export. Importeer het JSON-bestand bij dezelfde PDF in Open Calc Studio.'; panel.append(help);
-  const label = document.createElement('label'); label.textContent = 'PDF-bestandsnaam';
-  const input = document.createElement('input'); input.placeholder = 'plattegrond.pdf'; input.style.width = '100%'; label.append(input); panel.append(label);
+  const help = document.createElement('p'); help.textContent = 'Sla de PDF op. Kies hieronder dat opgeslagen bestand en controleer de schaal vóór export. Importeer het JSON-bestand bij dezelfde PDF in Open Calc Studio; die controleert aan de hand van de inhoud dat het dezelfde PDF is.'; panel.append(help);
+  const label = document.createElement('label'); label.textContent = 'Opgeslagen PDF';
+  const input = document.createElement('input'); input.type = 'file'; input.accept = '.pdf,application/pdf'; input.style.width = '100%'; label.append(input); panel.append(label);
   const confirmed = document.createElement('input'); confirmed.type = 'checkbox';
   const calibration = document.createElement('label'); calibration.style.display = 'block'; calibration.append(confirmed, ' Ik heb de schaal en de tekening gecontroleerd.'); panel.append(calibration);
   const button = document.createElement('button'); button.textContent = 'Metingen naar Open Calc'; panel.append(button);
@@ -29,7 +36,10 @@ export function activate(api) {
     try {
       if (!api.getPageCount()) throw new Error('Open eerst een PDF.');
       if (!confirmed.checked) throw new Error('Controleer en bevestig eerst de schaal.');
-      const data = measurementExport(api.getAnnotations(), input.value);
+      const file = input.files?.[0];
+      if (!file) throw new Error('Kies eerst de opgeslagen PDF.');
+      // De hash komt uit het bestand zelf, zodat een andere revisie met dezelfde naam bij het importeren wordt geweigerd.
+      const data = measurementExport(api.getAnnotations(), file.name, await pdfSha256(file));
       const json = JSON.stringify(data, null, 2);
       const invoke = window.__TAURI__?.core?.invoke;
       if (invoke) {

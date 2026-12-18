@@ -24,7 +24,7 @@ import Backstage from "./components/backstage/Backstage";
 import SettingsDialog, { applyTheme, followSystemTheme } from "./components/settings/SettingsDialog";
 import FeedbackDialog from "./components/common/FeedbackDialog";
 import UnsavedChangesDialog, { registerUnsavedDialogSetter, handleUnsavedResult, showUnsavedChangesDialog, isUnsavedDialogOpen } from "./components/common/UnsavedChangesDialog";
-import { shouldAutoSave } from "./services/file/autoSave";
+import { shouldAutoSave, startAutoSaveTimer } from "./services/file/autoSave";
 import { FileTabBar } from "./components/layout/FileTabBar";
 import { CostGrid } from "./components/grid/CostGrid";
 import { ReportPreview } from "./components/report/ReportPreview";
@@ -364,18 +364,18 @@ function App() {
   // Intercept window close and show 3-button dialog if unsaved changes
   const { saveFile: saveFileForClose, newFile, openFile } = useFileOperations();
 
-  // Autosave: sla het actieve document elke 2 minuten stil op als het is
+  // Autosave: sla het actieve document op het ingestelde interval stil op als het is
   // gewijzigd én al een bestandspad heeft. Nooit een Opslaan-als-dialoog
   // (documenten zonder pad worden overgeslagen); alleen in de desktop-app.
   useEffect(() => {
     if (!('__TAURI_INTERNALS__' in window)) return;
-    const id = setInterval(() => {
+    // Het interval volgt de instellingen, ook als die later laden of wijzigen (knownbug 298).
+    return startAutoSaveTimer(useAppStore, () => {
       // Alleen native bestanden en niet tijdens "Opslaan / Niet opslaan" (knownbugs 120, 281).
       if (shouldAutoSave(useAppStore.getState(), closingWindow.current || isUnsavedDialogOpen())) {
         void saveFileForClose();
       }
-    }, Math.max(30_000, useAppStore.getState().settings.autoSaveInterval || 120_000));
-    return () => clearInterval(id);
+    });
   }, [saveFileForClose]);
   useEffect(() => {
     let unlisten: (() => void) | undefined;
