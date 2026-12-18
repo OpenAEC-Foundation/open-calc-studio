@@ -222,17 +222,48 @@ export interface ZipEntry {
   data: Uint8Array;
 }
 
+/**
+ * Plek van elke local file header en de gecomprimeerde grootte, uit de central
+ * directory achteraan het bestand. Een ZIP die streamend is ingepakt (bit 3)
+ * heeft in de local file header grootte 0 en schrijft de echte grootte pas na
+ * de data; alleen de central directory klopt dan (knownbug 301). `null` als
+ * er geen (leesbare) central directory is.
+ */
+function readZipCentralDirectory(view: DataView): { offset: number; compSize: number }[] | null {
+  const size = view.byteLength;
+  // End of central directory: 22 bytes plus een commentaar van hooguit 65535 bytes.
+  let end = -1;
+  for (let i = size - 22; i >= Math.max(0, size - 22 - 0xffff); i--) {
+    if (view.getUint32(i, true) === 0x06054b50) { end = i; break; }
+  }
+  if (end < 0) return null;
+  const count = view.getUint16(end + 10, true);
+  let pos = view.getUint32(end + 16, true);
+  const files: { offset: number; compSize: number }[] = [];
+  for (let i = 0; i < count; i++) {
+    if (pos + 46 > size || view.getUint32(pos, true) !== 0x02014b50) return null;
+    const offset = view.getUint32(pos + 42, true);
+    if (offset + 30 > size) return null;
+    files.push({ offset, compSize: view.getUint32(pos + 20, true) });
+    pos += 46 + view.getUint16(pos + 28, true) + view.getUint16(pos + 30, true) + view.getUint16(pos + 32, true);
+  }
+  return files.length > 0 ? files : null;
+}
+
 async function parseZipEntries(buffer: ArrayBuffer): Promise<ZipEntry[]> {
   const view = new DataView(buffer);
   const entries: ZipEntry[] = [];
-  let offset = 0;
+  // Met een central directory volgen we die; anders de local file headers achter elkaar.
+  const central = readZipCentralDirectory(view);
+  let index = 0;
+  let offset = central ? central[0]?.offset ?? buffer.byteLength : 0;
 
   while (offset < buffer.byteLength - 4) {
     const sig = view.getUint32(offset, true);
     if (sig !== 0x04034b50) break; // Local file header signature
 
     const method = view.getUint16(offset + 8, true);
-    const compSize = view.getUint32(offset + 18, true);
+    const compSize = central ? central[index].compSize : view.getUint32(offset + 18, true);
     // const uncompSize = view.getUint32(offset + 22, true);
     const nameLen = view.getUint16(offset + 26, true);
     const extraLen = view.getUint16(offset + 28, true);
@@ -278,7 +309,8 @@ async function parseZipEntries(buffer: ArrayBuffer): Promise<ZipEntry[]> {
       entries.push({ name, data });
     }
 
-    offset = dataOffset + compSize;
+    index++;
+    offset = central ? central[index]?.offset ?? buffer.byteLength : dataOffset + compSize;
   }
 
   return entries;
