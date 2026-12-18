@@ -493,35 +493,46 @@ pub struct OfferteProjectInfo {
     pub bouwmethode: String,
 }
 
-#[tauri::command]
-pub fn generate_pdf_report(request: ReportRequest, output_path: String) -> Result<(), String> {
-    generator::generate(&request, &output_path).map_err(|e| e.to_string())
+/// Draai rapportwerk op een achtergrondthread. Een synchroon command loopt
+/// op de hoofdthread en bevriest het venster zolang het rapport rekent.
+async fn off_main_thread<T: Send + 'static>(
+    work: impl FnOnce() -> Result<T, String> + Send + 'static,
+) -> Result<T, String> {
+    tauri::async_runtime::spawn_blocking(work).await.map_err(|e| e.to_string())?
 }
 
 #[tauri::command]
-pub fn generate_pdf_preview(request: ReportRequest) -> Result<Vec<u8>, String> {
-    generator::generate_bytes(&request)
+pub async fn generate_pdf_report(request: ReportRequest, output_path: String) -> Result<(), String> {
+    off_main_thread(move || generator::generate(&request, &output_path)).await
 }
 
 #[tauri::command]
-pub fn generate_ibis_report(request: ReportRequest, output_path: String) -> Result<(), String> {
-    let pdf = ibis::generate_ibis_typst(&request)?;
-    std::fs::write(std::path::Path::new(&output_path), pdf).map_err(|e| e.to_string())
+pub async fn generate_pdf_preview(request: ReportRequest) -> Result<Vec<u8>, String> {
+    off_main_thread(move || generator::generate_bytes(&request)).await
 }
 
 #[tauri::command]
-pub fn generate_ibis_preview(request: ReportRequest) -> Result<Vec<u8>, String> {
-    ibis::generate_ibis_typst(&request)
+pub async fn generate_ibis_report(request: ReportRequest, output_path: String) -> Result<(), String> {
+    off_main_thread(move || {
+        let pdf = ibis::generate_ibis_typst(&request)?;
+        std::fs::write(std::path::Path::new(&output_path), pdf).map_err(|e| e.to_string())
+    })
+    .await
 }
 
 #[tauri::command]
-pub fn generate_offerte_pdf(request: OfferteReportRequest, output_path: String) -> Result<(), String> {
-    offerte::generate(&request, &output_path).map_err(|e| e.to_string())
+pub async fn generate_ibis_preview(request: ReportRequest) -> Result<Vec<u8>, String> {
+    off_main_thread(move || ibis::generate_ibis_typst(&request)).await
 }
 
 #[tauri::command]
-pub fn generate_offerte_preview(request: OfferteReportRequest) -> Result<Vec<u8>, String> {
-    offerte::generate_bytes(&request).map_err(|e| e.to_string())
+pub async fn generate_offerte_pdf(request: OfferteReportRequest, output_path: String) -> Result<(), String> {
+    off_main_thread(move || offerte::generate(&request, &output_path)).await
+}
+
+#[tauri::command]
+pub async fn generate_offerte_preview(request: OfferteReportRequest) -> Result<Vec<u8>, String> {
+    off_main_thread(move || offerte::generate_bytes(&request)).await
 }
 
 /// Directe kosten (excl. staart) onder het lage btw-tarief, op basis van de
