@@ -72,6 +72,14 @@ not a certified GAEB round-trip implementation. X84 is a price-only overlay,
 not a standalone budget. Proprietary `.ost`/`.osp`, `.dcf` and `.xpwe` files
 are not supported.
 
+### Cost recipes
+
+`list_cost_recipes`, `evaluate_cost_recipe` and `compare_cost_variants` calculate the direct cost of one
+building element (timber joist floor, precast concrete pile, steel tube pile, or an own recipe) from its
+dimensions, and rank design variants by cost. No budget needs to be open. A variant passed with
+`"feasible": false` is never the cheapest. The built-in prices and labour norms are indicative; pass own
+`prices`. See [docs/kostenrecepten.md](../docs/kostenrecepten.md).
+
 ### `export_pdf`
 
 Generate a PDF report from the standalone server's current project. Call
