@@ -4,8 +4,8 @@ import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { useAppStore } from '@/state/appStore';
 import { loadLocale } from '@/i18n/config';
 import { makeReportContext } from '@/i18n/reportI18n';
-import { amountInWordsEs, integerInWordsEs } from '@/services/report/amountInWordsEs';
-import { buildProjectDocument, priceParts, toCents, type ProjectDocument } from '@/services/report/projectDocuments';
+import { amountInWordsEs, integerInWordsEs, toCents } from '@/services/report/amountInWordsEs';
+import { buildProjectDocument, priceParts, type ProjectDocument } from '@/services/report/projectDocuments';
 import { countryHasProjectDocuments, isProjectDocumentView } from '@/services/report/projectDocumentViews';
 import { projectDocumentFor } from '@/services/print/reportRequest';
 import { printHtmlNow } from '@/services/print/printService';
@@ -44,7 +44,8 @@ describe('amount in Spanish words', () => {
     expect(toCents(1.005)).toBe(1.01);
     expect(toCents(0.145)).toBe(0.15);
     expect(toCents(1e-7)).toBe(0);
-    expect(toCents(-2.675)).toBe(-2.67);
+    expect(toCents(-2.675)).toBe(-2.68);
+    expect(amountInWordsEs(1e12)).toBe('UN BILLÓN DE EUROS');
     expect(integerInWordsEs(16)).toBe('dieciséis');
     expect(integerInWordsEs(22)).toBe('veintidós');
   });
@@ -177,6 +178,50 @@ describe('project documents (#161)', () => {
     const parts = priceParts(item(p), s().items);
     expect(parts.find((x) => x.key === 'labour')?.amount).toBe(20);
     expect(parts.some((x) => x.key === 'rest')).toBe(false);
+  });
+
+  it('includes standalone rows once and derives their unit prices from their totals', () => {
+    const line = { ...item(material), quantity: 2, total: 30, unitPrice: 30, parentId: chapter };
+    const root = { ...line, id: 'root', parentId: null };
+    const items = [{ ...item(chapter), total: 30 }, line, root];
+    const doc = buildProjectDocument('presupuestoMediciones', items, s().schedule, ctx());
+    expect(doc.rows.filter(r => r.kind === 'item').map(r => r.cells.slice(8))).toEqual([
+      ['2,00', '15,00', '30,00'], ['2,00', '15,00', '30,00'],
+    ]);
+    expect(doc.rows.find(r => r.kind === 'grandTotal')?.cells[10]).toBe('60,00');
+    const prices = buildProjectDocument('cuadroPrecios2', items, s().schedule, ctx());
+    expect(prices.rows.filter(r => r.kind === 'part').map(r => r.cells[3])).toEqual(['15,00', '15,00']);
+  });
+
+  it('explains the measurement and warns when the estimate uses a different quantity', () => {
+    const doc = buildProjectDocument('presupuestoMediciones', [{
+      ...item(post), parentId: null, quantity: 10, measurementColumns: [{ key: 'e', name: 'Factor' }],
+      measurementLines: [{ id: 'line', description: '', count: 2, length: null, width: null, height: null, expression: 'a+e', extra: { e: 3 } }],
+    }], s().schedule, ctx());
+    expect(doc.rows.find(r => r.kind === 'line')?.cells[2]).toBe('[= a+e] · Factor × 3,00');
+    const total = doc.rows.find(r => r.kind === 'itemTotal')!;
+    expect(total.cells[2]).toContain('difiere');
+    expect(total.cells.slice(7, 9)).toEqual(['5,00', '10,00']);
+  });
+
+  it('keeps figures, words and parts in agreement at half cents', () => {
+    const p = { ...item(post), parentId: null, unitPrice: 1.005, quantity: 1, total: 1.005 };
+    const one = buildProjectDocument('cuadroPrecios1', [p], s().schedule, ctx());
+    expect(one.rows[0].cells[3]).toBe('1,01');
+    expect(one.rows[1].cells[2]).toBe('UN EURO CON UN CÉNTIMO');
+    const two = buildProjectDocument('cuadroPrecios2', [p], s().schedule, ctx());
+    expect(two.rows.filter(r => ['part', 'itemTotal'].includes(r.kind)).map(r => r.cells[3])).toEqual(['1,01', '1,01']);
+  });
+
+  it('does not divide a monitoring post child price twice', () => {
+    const p = s().addBewakingspost(chapter);
+    s().updateItem(p, 'quantity', 2);
+    const child = s().addRegel(p);
+    s().updateItem(child, 'resourceType', 'arbeid');
+    s().updateItem(child, 'quantity', 4);
+    s().updateItem(child, 'normUnitPrice', 25);
+    expect(item(p).unitPrice).toBeGreaterThan(0);
+    expect(priceParts(item(p), s().items)).toEqual([{ key: 'labour', amount: item(p).unitPrice }]);
   });
 
   it('price list no. 2: without a quantity only the total', () => {

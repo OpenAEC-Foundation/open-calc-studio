@@ -13,11 +13,9 @@ import type { CostItem, CostSchedule } from '@/types/costModel';
 import { isStagartRowType } from '@/types/costModel';
 import type { ReportContext } from '@/i18n/reportI18n';
 import { computeKostprijsBreakdown } from '@/services/calculation/calculator';
-import { measurementDecimalsOf, measurementDisplayDecimals } from '@/services/measurement/measurementLines';
+import { measurementDecimalsOf, measurementDisplayDecimals, measurementSum, quantityMatchesLines } from '@/services/measurement/measurementLines';
 import { measurementSheetLines } from '@/services/measurement/measurementSheet';
 import { amountInWordsEs, toCents } from './amountInWordsEs';
-
-export { toCents };
 
 import type { ProjectDocumentView } from './projectDocumentViews';
 
@@ -70,6 +68,12 @@ function outline(items: readonly CostItem[]): Node[] {
   const walk = (parentId: string | null): Node[] => (children.get(parentId) ?? []).flatMap((item): Node[] => {
     if (item.rowType === 'chapter') return [{ item, children: walk(item.id) }];
     if (isPost(item)) return [{ item, children: [] }];
+    // Een losse rekenregel heeft in het grid het regelbedrag als unitPrice.
+    // Alleen hier, buiten een post, is hij zelf een partida.
+    if (item.rowType === 'regel') {
+      const unitPrice = item.quantity ? item.total / item.quantity : item.unitPrice;
+      return [{ item: { ...item, unitPrice }, children: [] }];
+    }
     return [];
   });
   return walk(null);
@@ -177,12 +181,23 @@ export function buildProjectDocument(
           rows.push({ kind: 'subtotal', depth, cells: row });
           continue;
         }
-        row[2] = line.description;
+        const formula = line.shape ? t(`measurements.shapes.${line.shape}`)
+          : line.expression ? `[= ${line.expression}]` : '';
+        const extras = line.extras.map(({ name, value }) => `${name} × ${fmt.measure(value)}`);
+        row[2] = [line.description, formula, ...extras].filter(Boolean).join(' · ');
         row[3] = fmt.count(line.count); row[4] = fmt.measure(line.length); row[5] = fmt.measure(line.width); row[6] = fmt.measure(line.height);
         row[7] = fmt.measure(line.value);
         rows.push({ kind: 'line', depth, cells: row });
       }
-      if (lines.length) { const total = blank(); amounts(total); rows.push({ kind: 'itemTotal', depth, cells: total }); }
+      if (lines.length) {
+        const total = blank();
+        amounts(total);
+        if (!quantityMatchesLines(item, decimals)) {
+          total[2] = t('measurements.quantityDiffers', { quantity: fmt.measure(item.quantity ?? 0), unit: ctx.unit(item.unit) });
+          total[7] = fmt.measure(measurementSum(item.measurementLines ?? [], decimals));
+        }
+        rows.push({ kind: 'itemTotal', depth, cells: total });
+      }
       rows.push({ kind: 'spacer', depth, cells: blank() });
     };
     tree.forEach((node) => visit(node, 0));
@@ -240,23 +255,24 @@ const PART_LABELS: Record<PricePart['key'], string> = {
  */
 export function priceParts(post: CostItem, items: readonly CostItem[]): PricePart[] {
   // Een bewakingspost telt de bedragen van zijn regels als prijs op: niet delen.
-  const quantity = post.rowType === 'bewakingspost' ? 1 : post.quantity ?? 0;
-  if (!quantity) return [];
   const rows = descendants(items, post.id);
+  const childTotal = rows.reduce((sum, row) =>
+    row.parentId === post.id && !isStagartRowType(row.rowType) ? sum + row.total : sum, 0);
+  const quantity = post.rowType === 'bewakingspost' && childTotal !== 0 ? 1 : post.quantity ?? 0;
+  if (!quantity) return [];
   const breakdown = computeKostprijsBreakdown([post, ...rows]);
-  const cents = toCents;
   const parts: PricePart[] = [
-    { key: 'labour', amount: cents(breakdown.loon / quantity) },
-    { key: 'equipment', amount: cents(breakdown.materieel / quantity) },
-    { key: 'material', amount: cents(breakdown.materiaal / quantity) },
+    { key: 'labour', amount: toCents(breakdown.loon / quantity) },
+    { key: 'equipment', amount: toCents(breakdown.materieel / quantity) },
+    { key: 'material', amount: toCents(breakdown.materiaal / quantity) },
   ];
   const known = parts.reduce((sum, part) => sum + part.amount, 0);
-  const rest = cents(toCents(post.unitPrice) - known);
+  const rest = toCents(toCents(post.unitPrice) - known);
   // Hooguit een halve cent per afgerond deel: dat is afronding, geen eigen
   // kostensoort. Die gaat naar het grootste deel in plaats van een regel
   // "Resto de obra -0,01".
   const largest = parts.reduce((a, b) => (Math.abs(b.amount) > Math.abs(a.amount) ? b : a));
-  if (rest !== 0 && Math.abs(rest) <= 0.005 * parts.length + 1e-9 && largest.amount !== 0) largest.amount = cents(largest.amount + rest);
+  if (rest !== 0 && Math.abs(rest) <= 0.005 * parts.length + 1e-9 && largest.amount !== 0) largest.amount = toCents(largest.amount + rest);
   else if (rest !== 0) parts.push({ key: 'rest', amount: rest });
   return parts.filter((part) => part.amount !== 0);
 }

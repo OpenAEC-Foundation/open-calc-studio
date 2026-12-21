@@ -32,14 +32,16 @@ function apocope(words: string): string {
   return words.replace(/veintiuno$/, 'veintiún').replace(/uno$/, 'un');
 }
 
-/** Hele getallen tot onder de 10^12, in woorden (voor een mannelijk zelfstandig naamwoord: "un", "veintiún"). */
+/** Hele getallen in woorden voor een mannelijk zelfstandig naamwoord. */
 export function integerInWordsEs(n: number): string {
   const value = Math.floor(Math.abs(n));
   if (value === 0) return 'cero';
-  const millions = Math.floor(value / 1_000_000);
+  const billions = Math.floor(value / 1_000_000_000_000);
+  const millions = Math.floor((value % 1_000_000_000_000) / 1_000_000);
   const thousands = Math.floor((value % 1_000_000) / 1000);
   const rest = value % 1000;
   const parts: string[] = [];
+  if (billions) parts.push(billions === 1 ? 'un billón' : `${integerInWordsEs(billions)} billones`);
   if (millions) {
     parts.push(millions === 1 ? 'un millón' : `${apocope(integerInWordsEs(millions))} millones`);
   }
@@ -50,15 +52,10 @@ export function integerInWordsEs(n: number): string {
   return parts.join(' ');
 }
 
-/**
- * Op centen afgerond zoals de cijfers het tonen: via de exponent, niet x * 100
- * (1,005 * 100 is 100,4999…, dus 1,005 zou anders 1,00 worden).
- */
+// Dezelfde afronding als de afdruk, ook voor negatieve halve centen.
+const decimalPrice = new Intl.NumberFormat('en-US', { useGrouping: false, maximumFractionDigits: 2 });
 export function toCents(value: number): number {
-  if (!Number.isFinite(value)) return 0;
-  const text = String(value);
-  if (text.includes('e')) return Math.round(value * 100) / 100;
-  return Number(`${Math.round(Number(`${text}e2`))}e-2`);
+  return Number.isFinite(value) ? Number(decimalPrice.format(value)) || 0 : 0;
 }
 
 /** Een bedrag in woorden met de munt: euro, peso, dollar; een andere munt met zijn code. */
