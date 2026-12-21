@@ -452,6 +452,8 @@
     "country": "Negara",
     "countryHelp": "Menentukan pustaka harga, mata uang, dan {{taxName, tax:PPN}} estimasi ini. Masing-masing masih bisa diubah sendiri setelahnya.",
     "countryNone": "Belum diatur",
+    "countrySearch": "Ketik nama negara",
+    "countryNoMatch": "Negara tidak ditemukan",
     "countryNoTax": "Tidak ada tarif {{taxName, tax:PPN}} nasional yang diketahui untuk {{country}}: baris {{taxName, tax:PPN}} tetap seperti apa adanya. Pustaka harga dan mata uang tetap mengikuti negara."
   },
   "contract": {

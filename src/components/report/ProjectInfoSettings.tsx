@@ -10,7 +10,7 @@ import { MeasurementSettings } from './MeasurementSettings';
 import { ProjectDataCard, figuresIcon, projectIcon } from './ProjectDataCard';
 import { estimateTotals } from '@/services/grid/estimateTotals';
 import { createDefaultProjectProperties } from '@/types/costModel';
-import { countryName, countryOptions } from '@/utils/countries';
+import { countryName, countryPickerOptions, filterCountryOptions } from '@/utils/countries';
 import { taxDefaultsOf } from '@/data/country-defaults';
 import { chooseProjectCountry, projectCountryOf } from '@/services/project/projectCountry';
 
@@ -83,7 +83,8 @@ export const ProjectInfoSettings: React.FC = () => {
   const options = useMemo(() => currencyOptions(safeCurrency(schedule.currency), i18n.language), [schedule.currency, i18n.language]);
   // Country (#115): one list, by name in the app language.
   const country = projectCountryOf(schedule);
-  const countries = useMemo(() => countryOptions([], country ?? 'NL', i18n.language).rest, [country, i18n.language]);
+  const countries = useMemo(() => countryPickerOptions(country ?? '', i18n.language, t('projectInfo.countryNone')), [country, i18n.language, t]);
+  const countryTexts = useMemo(() => ({ search: t('projectInfo.countrySearch'), noMatch: t('projectInfo.countryNoMatch'), list: t('projectInfo.country') }), [t]);
   const updateProjectProperty = useAppStore(s => s.updateProjectProperty);
   const addProjectProperty = useAppStore(s => s.addProjectProperty);
   const removeProjectProperty = useAppStore(s => s.removeProjectProperty);
@@ -134,10 +135,8 @@ export const ProjectInfoSettings: React.FC = () => {
         </div>
         <div style={{ marginTop: 10 }}>
           <label className="prop-label" htmlFor="project-country">{t('projectInfo.country')}</label>
-          <select id="project-country" className="prop-input" value={country ?? ''} aria-describedby="project-country-help" onChange={(e) => chooseProjectCountry(e.target.value)}>
-            <option value="">{t('projectInfo.countryNone')}</option>
-            {countries.map(o => <option key={o.code} value={o.code}>{o.label}</option>)}
-          </select>
+          {/* Typeable like the currency: a country is chosen only on Enter or a click, not on every typed letter. */}
+          <CurrencyPicker id="project-country" value={country ?? ''} options={countries} onChange={(code) => chooseProjectCountry(code)} describedBy="project-country-help" texts={countryTexts} shortList={false} filter={filterCountryOptions} />
           <div id="project-country-help" style={{ marginTop: 4, color: 'var(--theme-text-secondary)', fontSize: 11 }}>
             {country && !taxDefaultsOf(country)
               ? t('projectInfo.countryNoTax', { country: countryName(country, i18n.language) })

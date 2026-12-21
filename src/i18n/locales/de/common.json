@@ -452,6 +452,8 @@
     "country": "Land",
     "countryHelp": "Legt Preisbibliothek, Währung und {{taxName, tax:MwSt.}} dieser Kalkulation fest. Sie können jedes davon nachträglich noch einzeln ändern.",
     "countryNone": "Nicht festgelegt",
+    "countrySearch": "Land eingeben",
+    "countryNoMatch": "Kein Land gefunden",
     "countryNoTax": "Für {{country}} ist kein nationaler {{taxName, tax:MwSt.}}-Satz bekannt: Die {{taxName, tax:MwSt.}}-Zeilen bleiben unverändert. Preisbibliothek und Währung folgen jedoch dem Land."
   },
   "contract": {

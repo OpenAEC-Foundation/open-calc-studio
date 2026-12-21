@@ -452,6 +452,8 @@
     "country": "Pays",
     "countryHelp": "Définit la bibliothèque de prix, la devise et la {{taxName, tax:TVA}} de ce devis. Vous pouvez encore modifier chacun d'eux par la suite.",
     "countryNone": "Non défini",
+    "countrySearch": "Saisissez un pays",
+    "countryNoMatch": "Aucun pays trouvé",
     "countryNoTax": "Aucun taux de {{taxName, tax:TVA}} national connu pour {{country}} : les lignes de {{taxName, tax:TVA}} restent inchangées. La bibliothèque de prix et la devise suivent en revanche le pays."
   },
   "contract": {

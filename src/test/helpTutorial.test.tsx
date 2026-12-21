@@ -128,6 +128,22 @@ describe('the steps of "Your first estimate"', () => {
     expect(s().documents.slice(-1)[0]?.fileName).toBe('Practice estimate 2');
   });
 
+  it('after an estimate in another country, choosing the Netherlands still asks nothing', () => {
+    // A new estimate starts in the country chosen last: Belgium has 6 % low VAT, Spain 10 %, Britain pounds.
+    for (const last of ['BE', 'ES', 'GB']) {
+      s().updateSettings({ lastCountry: last });
+      openPracticeEstimate();
+      expect(currentEstimate().schedule.country, last).toBeUndefined();
+      expect(currentEstimate().schedule.currency, last).toBe('EUR');
+      const ask = vi.spyOn(window, 'confirm');
+      chooseProjectCountry('NL');
+      expect(ask, last).not.toHaveBeenCalled();
+      const vat = (row: string) => s().items.find((item) => item.rowType === row)?.staartPercentage;
+      expect([vat('staart_btw'), vat('staart_btw_laag')], last).toEqual([21, 9]);
+      ask.mockRestore();
+    }
+  });
+
   it('"Show me" does each step so that the app sees it, one undo step at a time', () => {
     openPracticeEstimate();
     for (const [n, step] of checked.entries()) {
@@ -600,7 +616,7 @@ describe('the exercise card', () => {
   it('gives the first task as points that are ticked off; Next waits and says which point is next', async () => {
     await begin();
     expect(title()).toBe('Project data');
-    expect(points()).toEqual(['–Click Project details on the tab Budget.', '–Type Jansen extension under Project name.', '–Type Mrs Jansen under Client.', '–Choose Netherlands under Country.']);
+    expect(points()).toEqual(['–Click Project details on the tab Budget.', '–Type Jansen extension under Project name.', '–Type Mrs Jansen under Client.', '–Type Netherlands under Country and choose it.']);
     // What to type stands out.
     expect([...card()!.querySelectorAll('.help-tutorial-task code')].map((el) => el.textContent)).toEqual(['Jansen extension', 'Mrs Jansen', 'Netherlands']);
     // Nothing is reported while the step is open; the hint on the Next button is the first open point.

@@ -29,8 +29,9 @@ const store = () => useAppStore.getState();
 
 /** The country of the job: Mrs Jansen lives in the Netherlands, so 21 % VAT and euros. */
 const PRACTICE_COUNTRY = 'NL';
-const TAX_ROWS: ReadonlySet<string> = new Set(['staart_btw', 'staart_btw_laag']);
 /** Chooses the country as the project window does, without its questions (the practice estimate has nothing of its own to keep). */
+/** What the app holds for an estimate without a country (APP_DEFAULTS in countryPlan). */
+const NO_COUNTRY_TAX = { currency: 'EUR', high: 21, low: 9 } as const;
 const setPracticeCountry = () => chooseProjectCountry(PRACTICE_COUNTRY, () => true, () => true);
 
 /** The estimate that is open right now, as the checks see it. */
@@ -1054,11 +1055,16 @@ export function openPracticeEstimate(): string {
   for (let n = 2; taken.has(fileName); n++) fileName = `${base} ${n}`;
   store().addDocument({ id, filePath: null, fileName, isModified: false, items: createDefaultItems() });
   // The markups start at 0, so the total at the bottom is what the cards add up plus VAT; a later exercise sets them.
-  // (After addDocument: a new estimate gets the rates of its country there.) The VAT stays: choosing the
-  // country in the first exercise sets it, and a VAT of 0 would make the app ask whether to replace it.
-  store().setItems(store().items.map((item) => item.rowType.startsWith('staart_') && !TAX_ROWS.has(item.rowType) && item.quantity !== null ? { ...item, quantity: 0, staartPercentage: 0 } : item));
-  // No country yet: the first exercise chooses it.
-  store().setSchedule({ country: undefined });
+  // (After addDocument: a new estimate gets the rates and currency of the country chosen last there.)
+  // No country yet: the first exercise chooses it. The VAT and currency go back to what the app holds for
+  // an estimate without a country (21 % / 9 %, euro). Otherwise the VAT of the last country (6 % in Belgium,
+  // 10 % in Spain) counts as changed by hand, and choosing the Netherlands asks whether to replace it.
+  store().setItems(store().items.map((item) => {
+    if (item.rowType === 'staart_btw') return { ...item, staartPercentage: NO_COUNTRY_TAX.high };
+    if (item.rowType === 'staart_btw_laag') return { ...item, staartPercentage: NO_COUNTRY_TAX.low };
+    return item.rowType.startsWith('staart_') && item.quantity !== null ? { ...item, quantity: 0, staartPercentage: 0 } : item;
+  }));
+  store().setSchedule({ country: undefined, currency: NO_COUNTRY_TAX.currency });
   store().updateDocument(id, { isModified: false });
   return id;
 }

@@ -3,6 +3,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CurrencyPicker } from '@/components/report/CurrencyPicker';
 import { currencyOptions, MAIN_CURRENCY_CODES } from '@/utils/currencies';
+import { countryPickerOptions, filterCountryOptions } from '@/utils/countries';
 import i18next from '@/i18n/config';
 
 // Issue #81: valutakeuze met zoeken, ook met het toetsenbord.
@@ -127,5 +128,41 @@ describe('CurrencyPicker', () => {
   it('een geïmporteerde code buiten de lijst blijft staan', async () => {
     await act(async () => root.render(<Harness initial="XAU" language="es" />));
     expect(field().value).toMatch(/^XAU/);
+  });
+});
+
+describe('CurrencyPicker as the country choice', () => {
+  function Countries({ initial }: { initial: string }) {
+    const [value, setValue] = useState(initial);
+    return <CurrencyPicker id="cur" value={value} options={countryPickerOptions(value, 'nl', 'Niet ingesteld')} onChange={(code) => { onChange(code); setValue(code); }}
+      texts={{ search: 'Typ een land', noMatch: 'Geen land gevonden', list: 'Land' }} shortList={false} filter={filterCountryOptions} />;
+  }
+
+  it('chooses only on Enter: typing letters changes nothing yet', async () => {
+    await act(async () => root.render(<Countries initial="" />));
+    expect(field().value).toBe('Niet ingesteld');
+    expect(field().placeholder).toBe('Typ een land');
+    await type('ned');
+    expect(onChange).not.toHaveBeenCalled();
+    expect(options()[0]?.textContent).toBe('Nederland');
+    await key('Enter');
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange).toHaveBeenCalledWith('NL');
+    expect(field().value).toBe('Nederland');
+  });
+
+  it('a name that starts with the letters comes before a code, the English name and the code also find it', () => {
+    const all = countryPickerOptions('', 'nl', 'Niet ingesteld');
+    expect(filterCountryOptions(all, 'ne')[0]?.code).toBe('NL');
+    expect(filterCountryOptions(all, 'belg')[0]?.code).toBe('BE');
+    expect(filterCountryOptions(all, 'germany')[0]?.code).toBe('DE');
+    expect(filterCountryOptions(all, 'MX')[0]?.code).toBe('MX');
+  });
+
+  it('shows the whole list without a "show all" row, "not set" first', async () => {
+    await act(async () => root.render(<Countries initial="NL" />));
+    await act(async () => field().click());
+    expect(options()[0]?.textContent).toBe('Niet ingesteld');
+    expect(options().length).toBeGreaterThan(200);
   });
 });

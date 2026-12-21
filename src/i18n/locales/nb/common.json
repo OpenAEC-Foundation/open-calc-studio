@@ -452,6 +452,8 @@
     "country": "Land",
     "countryHelp": "Bestemmer prisbiblioteket, valutaen og {{taxName, tax:mva.}} for dette overslaget. Du kan fortsatt endre hver av dem etterpå.",
     "countryNone": "Ikke angitt",
+    "countrySearch": "Skriv inn et land",
+    "countryNoMatch": "Fant ikke noe land",
     "countryNoTax": "Ingen kjent nasjonal {{taxName, tax:mva.}}-sats for {{country}}: {{taxName, tax:mva.}}-radene forblir uendret. Prisbiblioteket og valutaen følger likevel landet."
   },
   "contract": {

@@ -454,6 +454,8 @@
     "country": "Kraj",
     "countryHelp": "Określa bibliotekę cen, walutę i {{taxName, tax:VAT}} tego kosztorysu. Każde z nich możesz później jeszcze zmienić osobno.",
     "countryNone": "Nie ustawiono",
+    "countrySearch": "Wpisz kraj",
+    "countryNoMatch": "Nie znaleziono kraju",
     "countryNoTax": "Brak znanej krajowej stawki {{taxName, tax:VAT}} dla kraju {{country}}: wiersze {{taxName, tax:VAT}} pozostają bez zmian. Biblioteka cen i waluta są jednak dostosowywane do kraju."
   },
   "contract": {

@@ -35,7 +35,13 @@ export const CurrencyPicker: React.FC<{
   options: CurrencyOption[];
   onChange: (code: string) => void;
   describedBy?: string;
-}> = ({ id, value, options, onChange, describedBy }) => {
+  /** Teksten voor een andere lijst dan valuta (de landkeuze); standaard die van valuta. */
+  texts?: { search: string; noMatch: string; list: string };
+  /** false: geen korte lijst met "Alle tonen", altijd alles (de landkeuze). */
+  shortList?: boolean;
+  /** Eigen zoekvolgorde; standaard die van valuta (code eerst). */
+  filter?: (options: CurrencyOption[], query: string) => CurrencyOption[];
+}> = ({ id, value, options, onChange, describedBy, texts, shortList = true, filter = filterCurrencyOptions }) => {
   const { t } = useTranslation();
   const listId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -47,10 +53,10 @@ export const CurrencyPicker: React.FC<{
   const [active, setActive] = useState(0);
   const searching = !!query?.trim();
   // Korte lijst met als extra laatste rij "Alle valuta's tonen" (index filtered.length).
-  const collapsed = !searching && !showAll;
+  const collapsed = shortList && !searching && !showAll;
   const filtered = useMemo(
-    () => searching ? filterCurrencyOptions(options, query ?? '') : showAll ? options : mainCurrencyOptions(options, value),
-    [options, query, searching, showAll, value],
+    () => searching ? filter(options, query ?? '') : showAll || !shortList ? options : mainCurrencyOptions(options, value),
+    [options, query, searching, showAll, value, shortList, filter],
   );
   const rowCount = filtered.length + (collapsed ? 1 : 0);
   const selected = options.find(o => o.code === value);
@@ -143,7 +149,7 @@ export const CurrencyPicker: React.FC<{
         aria-describedby={describedBy}
         autoComplete="off"
         spellCheck={false}
-        placeholder={t('projectInfo.currencySearch')}
+        placeholder={texts?.search ?? t('projectInfo.currencySearch')}
         value={query ?? selected?.label ?? value}
         onFocus={(e) => e.target.select()}
         // Na een muisklik heft de browser de selectie van onFocus weer op.
@@ -159,12 +165,12 @@ export const CurrencyPicker: React.FC<{
           role="listbox"
           className="currency-picker-list"
           style={position ?? undefined}
-          aria-label={t('projectInfo.currency')}
+          aria-label={texts?.list ?? t('projectInfo.currency')}
           // Klikken in de lijst (ook op de rand, de schuifbalk of "geen treffers")
           // mag het veld niet laten blurren, anders sluit de lijst.
           onMouseDown={(e) => e.preventDefault()}
         >
-          {filtered.length === 0 && <li className="currency-picker-empty" role="presentation">{t('projectInfo.currencyNoMatch')}</li>}
+          {filtered.length === 0 && <li className="currency-picker-empty" role="presentation">{texts?.noMatch ?? t('projectInfo.currencyNoMatch')}</li>}
           {filtered.map((o, index) => (
             <li
               key={o.code}

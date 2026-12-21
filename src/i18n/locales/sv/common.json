@@ -452,6 +452,8 @@
     "country": "Land",
     "countryHelp": "Bestämmer prisbiblioteket, valutan och {{taxName, tax:moms}}en för den här kalkylen. Du kan fortfarande ändra var och en av dem efteråt.",
     "countryNone": "Inte angivet",
+    "countrySearch": "Skriv ett land",
+    "countryNoMatch": "Inget land hittades",
     "countryNoTax": "Ingen känd nationell {{taxName, tax:moms}}sats för {{country}}: {{taxName, tax:moms}}raderna förblir oförändrade. Prisbiblioteket och valutan följer däremot landet."
   },
   "contract": {

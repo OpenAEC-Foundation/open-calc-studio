@@ -452,6 +452,8 @@
     "country": "Land",
     "countryHelp": "Bestemmer prisbiblioteket, valutaen og {{taxName, tax:moms}}en for dette overslag. Du kan stadig ændre hver af dem bagefter.",
     "countryNone": "Ikke angivet",
+    "countrySearch": "Skriv et land",
+    "countryNoMatch": "Intet land fundet",
     "countryNoTax": "Ingen kendt national {{taxName, tax:moms}}sats for {{country}}: {{taxName, tax:moms}}rækkerne forbliver uændrede. Prisbiblioteket og valutaen følger dog landet."
   },
   "contract": {

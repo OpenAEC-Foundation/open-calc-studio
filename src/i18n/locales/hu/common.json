@@ -452,6 +452,8 @@
     "country": "Ország",
     "countryHelp": "Meghatározza a költségvetés árkönyvtárát, pénznemét és áfáját. Ezek mindegyike később külön is módosítható.{{taxName, tax:__optional__}}",
     "countryNone": "Nincs beállítva",
+    "countrySearch": "Írjon be egy országot",
+    "countryNoMatch": "Nem található ország",
     "countryNoTax": "{{country}} esetében nem ismert országos {{taxName, tax:áfa}}kulcs: az {{taxName, tax:áfa}}sorok változatlanok maradnak. Az árkönyvtár és a pénznem viszont követi az országot."
   },
   "contract": {

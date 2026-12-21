@@ -452,6 +452,8 @@
     "country": "국가",
     "countryHelp": "이 견적의 가격 라이브러리, 통화, {{taxName, tax:부가세}}를 정합니다. 각 항목은 나중에 따로 변경할 수 있습니다.",
     "countryNone": "설정 안 함",
+    "countrySearch": "국가 입력",
+    "countryNoMatch": "국가를 찾을 수 없습니다",
     "countryNoTax": "{{country}}의 국가 {{taxName, tax:부가세}}율을 알 수 없습니다. {{taxName, tax:부가세}} 행은 그대로 유지됩니다. 가격 라이브러리와 통화는 국가를 따릅니다."
   },
   "contract": {
