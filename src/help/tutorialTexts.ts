@@ -54,7 +54,7 @@ const en: Record<string, TutorialText> = {
         text: 'Mrs Jansen calls. Her kitchen is too small now that the grandchildren come for dinner every Sunday. She wants an extension of 6 by 4 metres, but money is tight. Will it fit her budget?\n\nYou work that out, starting with the floor. Stuck? **{show}** does the step for you.',
       },
       project: {
-        title: 'Project data',
+        title: 'Project details',
         text: 'Every estimate starts with whom it is for.',
         tasks: {
           open: 'Click **{projectData}** on the tab **{home}**.',
@@ -66,7 +66,7 @@ const en: Record<string, TutorialText> = {
       },
       chapter: {
         title: 'A chapter',
-        text: 'An extension starts with its floor.',
+        text: 'An extension starts with its floor. What you type counts after Enter.',
         tasks: {
           add: 'Click **{chapter}**.',
           name: 'Type `{exChapter}` as its description.',
@@ -106,7 +106,7 @@ const en: Record<string, TutorialText> = {
       },
       total: {
         title: 'The total',
-        text: 'The concrete costs 432: the first figure for Mrs Jansen. It counts up into the item, the chapter and the total at the bottom: 522.72 with 21 % VAT. The markups are at 0 here; they come in a later tutorial.\n\nYou save a real estimate with `Ctrl+S`. You can close this practice estimate.',
+        text: 'The concrete costs 432: the first figure for Mrs Jansen. It counts up into the item, the chapter and the total at the bottom: 522.72 with 21 % VAT. The markups are at 0 here; they come in a later tutorial.\n\nYou save a real estimate with `Ctrl+S`; this practice estimate needs no saving. Next come the walls.',
       },
     },
   },
@@ -125,7 +125,7 @@ const en: Record<string, TutorialText> = {
       },
       post: {
         title: 'An item for the walls',
-        text: 'The walls get a chapter of their own.',
+        text: 'The walls get a chapter of their own, with one item.',
         tasks: {
           add: 'Click **{chapter}**.',
           chapter: 'Type `{exChapter}` as its description.',
@@ -154,9 +154,9 @@ const en: Record<string, TutorialText> = {
       },
       sides: {
         title: 'The side walls',
-        text: 'Two walls of 4 m long and 2.5 m high, so the count is 2.',
+        text: 'Two walls of 4 m long and 2.5 m high, so the count is 2. Width stays empty.',
         tasks: {
-          add: 'Click **{addLine}** under the measurement lines.',
+          add: 'Click **{addLine}** under the measurement lines (not in the ribbon).',
           name: 'Type `{exSides}` as its description.',
           sizes: 'Type `2` under **{count}**, `4` under **{length}** and `2.5` under **{height}**.',
         },
@@ -164,9 +164,9 @@ const en: Record<string, TutorialText> = {
       },
       door: {
         title: 'The sliding door',
-        text: 'The opening is 3 m long and 2 m high. A count of −1 takes it off.',
+        text: 'The opening is 3 m long, 2 m high. A count of −1 takes it off. Width stays empty.',
         tasks: {
-          add: 'Click **{addLine}**.',
+          add: 'Click **{addLine}** under the measurement lines (not in the ribbon).',
           name: 'Type `{exDoor}` as its description.',
           sizes: 'Type `-1` under **{count}**, `3` under **{length}** and `2` under **{height}**.',
         },
@@ -196,7 +196,7 @@ const en: Record<string, TutorialText> = {
       },
       total: {
         title: 'The walls are measured',
-        text: 'The bricks cost 1,305. Change a measurement line and the quantity changes with it, and so does the line, which follows the item (↑).\n\nThe sliding door itself still has to go in: that is the next tutorial.',
+        text: 'The bricks cost 1,305. Change a measurement line and the quantity of the item changes with it. The calculation line goes along: the arrow ↑ at its quantity means it follows the item.\n\nThe sliding door itself still has to go in: that is the next tutorial.',
       },
     },
   },
@@ -213,7 +213,7 @@ const en: Record<string, TutorialText> = {
     steps: {
       intro: {
         title: 'The door itself',
-        text: 'The sliding door is off the walls, but it still has to go in. You do not type its price: you take it from the price library.\n\nWhile this tutorial runs, the library has a small practice list with prices.',
+        text: 'The sliding door is taken off the brickwork, but the door itself is not in the estimate yet. You do not type its price: you take it from the price library.\n\nWhile this tutorial runs, the library has a small practice list with prices.',
       },
       post: {
         title: 'A second item in the chapter',
@@ -240,7 +240,7 @@ const en: Record<string, TutorialText> = {
       },
       total: {
         title: 'The door is in',
-        text: 'The door costs 2,450, from one source: change the price in the library, and the price update finds this line.\n\nIn the next tutorial the bricklayer and the markups go in.',
+        text: 'The door costs 2,450. When its price in the library changes later, you can have this line updated.\n\nIn the next tutorial the bricklayer and the markups go in.',
       },
     },
   },
@@ -276,7 +276,7 @@ const en: Record<string, TutorialText> = {
           quantity: 'Type `{exArea}` under **{quantity}**.',
           unit: 'Choose `m²` under **{unit}**.',
           perUnit: 'Type `{exPerUnit}` under **{perUnit}**.',
-          group: 'Choose `A` under **{hourlyWage}**: group A, now {rateA} an hour.',
+          group: 'Choose `A` under **{hourlyWage}**. A is a wage group: every line with A uses the same hourly rate, now {rateA}.',
         },
         done: '29 × 0.8 = 23.2 hours × {rateA} (group A).',
       },
@@ -290,17 +290,17 @@ const en: Record<string, TutorialText> = {
           type: 'Choose `{labour}` under **{costType}**.',
           unit: 'Choose `{hourUnit}` under **{unit}**.',
           quantity: 'Type `{exFittingHours}` under **{quantity}**.',
-          group: 'Choose `A` under **{hourlyWage}**.',
+          group: 'Look under **{hourlyWage}**: it should say `A`, and it does so by itself.',
         },
         done: 'A labour line in hours gets group A by itself: 4 hours × {rateA}.',
       },
       rate: {
-        title: 'The hourly rate',
-        text: 'Group A is the bricklayer, now {rateA} an hour. The rate goes for every line in it.',
+        title: 'The rate of group A',
+        text: 'Group A is your craftsmen, now {rateA} an hour. Yours cost 55: every line in A uses it.',
         tasks: {
           line: 'The line for the work is not right yet. **{show}** puts it right.',
           open: 'Click **{hoursView}** on the left.',
-          rate: 'Type `{exRate}` under **{rate}** for group A.',
+          rate: 'Type `{exRate}` under **{rate}** for group A and press Enter.',
         },
         done: 'See the row of group A: 23.2 + 4 = 27.2 hours × 55 = 1,496, for both lines at once.',
       },
@@ -311,6 +311,7 @@ const en: Record<string, TutorialText> = {
           overhead: 'Type `{exOverhead}` at **{overhead}**: office, van and tools.',
           profit: 'Type `{exProfit}` at **{profit}**: what the contractor earns.',
         },
+        done: '5,683 + 8 % = 6,137.64. The profit goes on top of that: + 5 % = 6,444.52.',
       },
       vat: {
         title: 'The VAT',
@@ -333,8 +334,8 @@ const en: Record<string, TutorialText> = {
       },
       open: {
         title: 'The report',
-        text: 'The report for the client is the contract sum.',
-        web: 'The report for the client is the contract sum. The browser does not show it here: **{file} → {filePrint}** does.',
+        text: 'The report for the client is called **{clientReport}**: the contract sum per chapter.',
+        web: 'The report for the client is called **{clientReport}**. The browser does not show it here: **{file} → {filePrint}** does.',
         tasks: {
           view: 'Click **{reportsView}** on the left.',
           report: 'Click **{clientReport}** on the tab **{reportsTab}**. The button that is already shaded is the report open now.',
@@ -342,8 +343,8 @@ const en: Record<string, TutorialText> = {
       },
       total: {
         title: 'It fits',
-        text: 'The extension costs 7,797.87 including VAT, and Mrs Jansen has 8,000: it fits, just. **{print}** saves the report as a PDF to send her.\n\nThat was the last tutorial: you have made a whole estimate.',
-        web: 'The extension costs 7,797.87 including VAT, and Mrs Jansen has 8,000: it fits, just. In the browser you see and print the report with **{file} → {filePrint}**.\n\nThat was the last tutorial: you have made a whole estimate.',
+        text: 'Floor, walls and door cost 7,797.87 including VAT, and Mrs Jansen has 8,000: it fits, just. **{print}** opens the report as a PDF, to save and send her.\n\nThat was the last tutorial: you have made a whole estimate.',
+        web: 'Floor, walls and door cost 7,797.87 including VAT, and Mrs Jansen has 8,000: it fits, just. In the browser you see and print the report with **{file} → {filePrint}**.\n\nThat was the last tutorial: you have made a whole estimate.',
       },
     },
   },
@@ -376,7 +377,7 @@ const nl: Record<string, TutorialText> = {
       },
       chapter: {
         title: 'Een hoofdstuk',
-        text: 'Een aanbouw begint bij de vloer.',
+        text: 'Een aanbouw begint bij de vloer. Wat je typt, telt pas na Enter.',
         tasks: {
           add: 'Klik op **{chapter}**.',
           name: 'Typ `{exChapter}` als omschrijving.',
@@ -416,7 +417,7 @@ const nl: Record<string, TutorialText> = {
       },
       total: {
         title: 'Het totaal',
-        text: 'Het beton kost 432: het eerste bedrag voor mevrouw Jansen. Het telt door in de post, het hoofdstuk en het totaal onderaan: 522,72 met 21 % btw. De opslagen staan hier op 0; die komen in een latere oefening.\n\nEen echte begroting sla je op met `Ctrl+S`. Deze oefenbegroting kun je sluiten.',
+        text: 'Het beton kost 432: het eerste bedrag voor mevrouw Jansen. Het telt door in de post, het hoofdstuk en het totaal onderaan: 522,72 met 21 % btw. De opslagen staan hier op 0; die komen in een latere oefening.\n\nEen echte begroting sla je op met `Ctrl+S`; deze oefenbegroting hoef je niet te bewaren. Hierna komen de muren.',
       },
     },
   },
@@ -431,11 +432,11 @@ const nl: Record<string, TutorialText> = {
     steps: {
       intro: {
         title: 'De muren',
-        text: 'De vloer staat: 432. Mevrouw Jansen belt weer: "En de muren? Ik wil graag een grote schuifpui naar de tuin."\n\nJe meet de muren één voor één op, en trekt de pui eraf: daar komen geen stenen.',
+        text: 'De vloer staat erin: 432. Mevrouw Jansen belt weer: "En de muren? Ik wil graag een grote schuifpui naar de tuin."\n\nJe meet de muren één voor één op, en trekt de pui eraf: daar komen geen stenen.',
       },
       post: {
         title: 'Een post voor de muren',
-        text: 'De muren krijgen een eigen hoofdstuk.',
+        text: 'De muren krijgen een eigen hoofdstuk, met één post.',
         tasks: {
           add: 'Klik op **{chapter}**.',
           chapter: 'Typ `{exChapter}` als omschrijving.',
@@ -464,9 +465,9 @@ const nl: Record<string, TutorialText> = {
       },
       sides: {
         title: 'De zijwanden',
-        text: 'Twee muren van 4 m lang en 2,5 m hoog, dus het aantal is 2.',
+        text: 'Twee muren van 4 m lang en 2,5 m hoog, dus het aantal is 2. Breedte blijft leeg.',
         tasks: {
-          add: 'Klik op **{addLine}** onder de meetregels.',
+          add: 'Klik op **{addLine}** onder de meetregels (niet in het lint).',
           name: 'Typ `{exSides}` als omschrijving.',
           sizes: 'Typ `2` bij **{count}**, `4` bij **{length}** en `2,5` bij **{height}**.',
         },
@@ -474,9 +475,9 @@ const nl: Record<string, TutorialText> = {
       },
       door: {
         title: 'De schuifpui',
-        text: 'Het gat is 3 m lang en 2 m hoog. Aantal −1 trekt het eraf.',
+        text: 'Het gat is 3 m lang en 2 m hoog. Aantal −1 trekt het eraf. Breedte blijft leeg.',
         tasks: {
-          add: 'Klik op **{addLine}**.',
+          add: 'Klik op **{addLine}** onder de meetregels (niet in het lint).',
           name: 'Typ `{exDoor}` als omschrijving.',
           sizes: 'Typ `-1` bij **{count}**, `3` bij **{length}** en `2` bij **{height}**.',
         },
@@ -506,7 +507,7 @@ const nl: Record<string, TutorialText> = {
       },
       total: {
         title: 'De muren zijn gemeten',
-        text: 'De stenen kosten 1.305. Pas je een meetregel aan, dan verandert de hoeveelheid mee, en de regel ook: die volgt de post (↑).\n\nDe schuifpui zelf moet er nog in: dat is de volgende oefening.',
+        text: 'De stenen kosten 1.305. Pas je een meetregel aan, dan verandert de hoeveelheid van de post mee. De rekenregel gaat ook mee: het pijltje ↑ bij zijn aantal betekent dat hij de post volgt.\n\nDe schuifpui zelf moet er nog in: dat is de volgende oefening.',
       },
     },
   },
@@ -517,13 +518,13 @@ const nl: Record<string, TutorialText> = {
       floor: 'Vloer', chapter: 'Wanden', post: 'Gevelmetselwerk', bricks: 'Stenen en mortel',
       back: 'Achterwand', sides: 'Zijwanden', door: 'Schuifpui',
       article: 'Schuifpui kunststof 3000 × 2000 mm', search: 'schuifpui',
-      others: 'Kozijn kunststof 1000 × 1500 mm|Voordeur compleet|Hefschuifpui hout 4000 × 2400 mm',
+      others: 'Kozijn kunststof 1000 × 1500 mm|Voordeur compleet|Hefschuifdeur hout 4000 × 2400 mm',
       category: 'Oefenbibliotheek',
     },
     steps: {
       intro: {
         title: 'De pui zelf',
-        text: 'De schuifpui is van de muren af, maar hij moet er nog wel in. Zijn prijs typ je niet: die haal je uit de prijsbibliotheek.\n\nZolang deze oefening loopt, staat er een kleine oefenlijst met prijzen in de bibliotheek.',
+        text: 'De schuifpui is van het metselwerk afgetrokken, maar staat zelf nog niet in de begroting. Zijn prijs typ je niet: die haal je uit de prijsbibliotheek.\n\nZolang deze oefening loopt, staat er een kleine oefenlijst met prijzen in de bibliotheek.',
       },
       post: {
         title: 'Een tweede post in het hoofdstuk',
@@ -550,7 +551,7 @@ const nl: Record<string, TutorialText> = {
       },
       total: {
         title: 'De pui zit erin',
-        text: 'De pui kost 2.450, uit één bron: verandert de prijs in de bibliotheek, dan vindt Prijzen bijwerken deze regel.\n\nIn de volgende oefening komen de metselaar en de opslagen erbij.',
+        text: 'De pui kost 2.450. Verandert de prijs later in de bibliotheek, dan kun je deze regel laten bijwerken.\n\nIn de volgende oefening komen de metselaar en de opslagen erbij.',
       },
     },
   },
@@ -586,7 +587,7 @@ const nl: Record<string, TutorialText> = {
           quantity: 'Typ `{exArea}` bij **{quantity}**.',
           unit: 'Kies `m²` bij **{unit}**.',
           perUnit: 'Typ `{exPerUnit}` bij **{perUnit}**.',
-          group: 'Kies `A` bij **{hourlyWage}**: groep A, nu {rateA} per uur.',
+          group: 'Kies `A` bij **{hourlyWage}**. A is een loongroep: elke regel met A rekent met hetzelfde uurloon, nu {rateA}.',
         },
         done: '29 × 0,8 = 23,2 uur × {rateA} (groep A).',
       },
@@ -600,17 +601,17 @@ const nl: Record<string, TutorialText> = {
           type: 'Kies `{labour}` bij **{costType}**.',
           unit: 'Kies `{hourUnit}` bij **{unit}**.',
           quantity: 'Typ `{exFittingHours}` bij **{quantity}**.',
-          group: 'Kies `A` bij **{hourlyWage}**.',
+          group: 'Kijk bij **{hourlyWage}**: daar hoort `A` te staan, en dat gaat vanzelf.',
         },
         done: 'Een arbeidsregel in uren krijgt vanzelf groep A: 4 uur × {rateA}.',
       },
       rate: {
-        title: 'Het uurloon',
-        text: 'Groep A is de metselaar, nu {rateA} per uur. Dat geldt voor elke regel in de groep.',
+        title: 'Het tarief van groep A',
+        text: 'Groep A zijn je vakmensen, nu {rateA} per uur. Bij jou is dat 55, voor elke regel in A.',
         tasks: {
           line: 'De regel voor het werk klopt nog niet. **{show}** zet hem goed.',
           open: 'Klik links op **{hoursView}**.',
-          rate: 'Typ `{exRate}` bij **{rate}** van groep A.',
+          rate: 'Typ `{exRate}` bij **{rate}** van groep A en druk op Enter.',
         },
         done: 'Kijk naar de rij van groep A: 23,2 + 4 = 27,2 uur × 55 = 1.496, voor beide regels tegelijk.',
       },
@@ -621,6 +622,7 @@ const nl: Record<string, TutorialText> = {
           overhead: 'Typ `{exOverhead}` bij **{overhead}**: kantoor, bus en gereedschap.',
           profit: 'Typ `{exProfit}` bij **{profit}**: wat de aannemer verdient.',
         },
+        done: '5.683 + 8 % = 6.137,64. De winst komt daar overheen: + 5 % = 6.444,52.',
       },
       vat: {
         title: 'De btw',
@@ -643,8 +645,8 @@ const nl: Record<string, TutorialText> = {
       },
       open: {
         title: 'Het rapport',
-        text: 'Het rapport voor de opdrachtgever is de aanneemsom.',
-        web: 'Het rapport voor de opdrachtgever is de aanneemsom. In de browser zie je het hier niet, wel via **{file} → {filePrint}**.',
+        text: 'Het rapport voor de klant heet **{clientReport}**: de aanneemsom per hoofdstuk.',
+        web: 'Het rapport voor de klant heet **{clientReport}**. In de browser zie je het hier niet, wel via **{file} → {filePrint}**.',
         tasks: {
           view: 'Klik links op **{reportsView}**.',
           report: 'Klik op **{clientReport}** op het tabblad **{reportsTab}**. De knop die al gekleurd is, is het rapport dat nu openstaat.',
@@ -652,8 +654,8 @@ const nl: Record<string, TutorialText> = {
       },
       total: {
         title: 'Het past',
-        text: 'De aanbouw kost 7.797,87 inclusief btw, en mevrouw Jansen heeft 8.000: het past, net. Met **{print}** bewaar je het rapport als PDF om haar te sturen.\n\nDat was de laatste oefening: je hebt een hele begroting gemaakt.',
-        web: 'De aanbouw kost 7.797,87 inclusief btw, en mevrouw Jansen heeft 8.000: het past, net. In de browser bekijk en print je het rapport via **{file} → {filePrint}**.\n\nDat was de laatste oefening: je hebt een hele begroting gemaakt.',
+        text: 'Vloer, muren en pui kosten 7.797,87 inclusief btw, en mevrouw Jansen heeft 8.000: het past, net. **{print}** opent het rapport als PDF; die kun je bewaren en haar sturen.\n\nDat was de laatste oefening: je hebt een hele begroting gemaakt.',
+        web: 'Vloer, muren en pui kosten 7.797,87 inclusief btw, en mevrouw Jansen heeft 8.000: het past, net. In de browser bekijk en print je het rapport via **{file} → {filePrint}**.\n\nDat was de laatste oefening: je hebt een hele begroting gemaakt.',
       },
     },
   },

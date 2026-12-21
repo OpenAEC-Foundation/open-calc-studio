@@ -1,6 +1,7 @@
 import i18next from 'i18next';
 import { useAppStore } from '@/state/appStore';
-import { createDefaultItems } from '@/data/defaultBudget';
+import { createDefaultItems, createDefaultSchedule } from '@/data/defaultBudget';
+import { newEstimatePriceCountry } from '@/services/pricing/priceLibraries';
 import { getHostRoot, getPortalTarget } from '@/lib/hostRoot';
 import type { CostItem, MeasurementLine, ResourceLibraryItem, RowType } from '@/types/costModel';
 import { newMeasurementLine } from '@/services/measurement/measurementLines';
@@ -30,8 +31,7 @@ const store = () => useAppStore.getState();
 /** The country of the job: Mrs Jansen lives in the Netherlands, so 21 % VAT and euros. */
 const PRACTICE_COUNTRY = 'NL';
 /** Chooses the country as the project window does, without its questions (the practice estimate has nothing of its own to keep). */
-/** What the app holds for an estimate without a country (APP_DEFAULTS in countryPlan). */
-const NO_COUNTRY_TAX = { currency: 'EUR', high: 21, low: 9 } as const;
+const TAX_ROWS: ReadonlySet<string> = new Set(['staart_btw', 'staart_btw_laag']);
 const setPracticeCountry = () => {
   // Choosing a country also makes it the one new estimates start with: not for the practice country.
   const lastCountry = store().settings?.lastCountry;
@@ -810,7 +810,8 @@ const fittingDone = (estimate: TutorialEstimate, examples: TutorialExamples) => 
 
 /** The fitting line, right in every field; the app gives a labour line in hours group A and a norm of 1 itself. */
 function ensureFittingLine(examples: TutorialExamples): string {
-  ensureDoorLine({ ...examples, door: examples.door });
+  // The door line is the one of the library tutorial: its examples name the article.
+  ensureDoorLine(tutorialText('library', i18next.language || 'en')?.examples ?? examples);
   const { post, line, lineNamed } = fitting(currentEstimate(), examples);
   const id = line?.id ?? store().addRegel(post!.id);
   const state = store();
@@ -1056,18 +1057,17 @@ export function openPracticeEstimate(): string {
   const taken = new Set(store().documents.map((doc) => doc.fileName));
   let fileName = base;
   for (let n = 2; taken.has(fileName); n++) fileName = `${base} ${n}`;
-  store().addDocument({ id, filePath: null, fileName, isModified: false, items: createDefaultItems() });
+  // With its own schedule: a new estimate otherwise starts in the country chosen last, with that country's
+  // markup rows (Spain and Mexico have others), VAT and currency. The practice estimate has no country yet
+  // (the first exercise chooses it) and the rows the cards name: the app's own, 21 % / 9 % VAT, euro.
+  store().addDocument({
+    id, filePath: null, fileName, isModified: false, items: createDefaultItems(),
+    schedule: { ...createDefaultSchedule(), priceCountry: newEstimatePriceCountry(i18next.language) },
+  });
   // The markups start at 0, so the total at the bottom is what the cards add up plus VAT; a later exercise sets them.
-  // (After addDocument: a new estimate gets the rates and currency of the country chosen last there.)
-  // No country yet: the first exercise chooses it. The VAT and currency go back to what the app holds for
-  // an estimate without a country (21 % / 9 %, euro). Otherwise the VAT of the last country (6 % in Belgium,
-  // 10 % in Spain) counts as changed by hand, and choosing the Netherlands asks whether to replace it.
-  store().setItems(store().items.map((item) => {
-    if (item.rowType === 'staart_btw') return { ...item, staartPercentage: NO_COUNTRY_TAX.high };
-    if (item.rowType === 'staart_btw_laag') return { ...item, staartPercentage: NO_COUNTRY_TAX.low };
-    return item.rowType.startsWith('staart_') && item.quantity !== null ? { ...item, quantity: 0, staartPercentage: 0 } : item;
-  }));
-  store().setSchedule({ country: undefined, currency: NO_COUNTRY_TAX.currency });
+  store().setItems(store().items.map((item) => (
+    item.rowType.startsWith('staart_') && !TAX_ROWS.has(item.rowType) && item.quantity !== null ? { ...item, quantity: 0, staartPercentage: 0 } : item
+  )));
   store().updateDocument(id, { isModified: false });
   return id;
 }

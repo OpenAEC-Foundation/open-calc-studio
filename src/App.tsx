@@ -214,8 +214,7 @@ function App() {
   // The tour of the screen, started from the welcome below and from the help page.
   const [tourOpen, setTourOpen] = useState(false);
   useEffect(() => onTourRequest(() => setTourOpen(true)), []);
-  // An exercise of the help, started from the help page. One at a time: a
-  // request while one runs is ignored.
+  // A tutorial of the help, started from the help page or the ribbon. One at a time.
   const [tutorialId, setTutorialId] = useState<string | null>(null);
   // A new request replaces a running tutorial (the help can start another one while one runs).
   useEffect(() => onTutorialRequest((id) => setTutorialId(id)), []);

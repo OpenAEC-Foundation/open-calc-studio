@@ -139,7 +139,7 @@ describe('the steps of "Your first estimate"', () => {
 
   it('after an estimate in another country, choosing the Netherlands still asks nothing', () => {
     // A new estimate starts in the country chosen last: Belgium has 6 % low VAT, Spain 10 %, Britain pounds.
-    for (const last of ['BE', 'ES', 'GB']) {
+    for (const last of ['BE', 'ES', 'MX', 'GB']) {
       s().updateSettings({ lastCountry: last });
       openPracticeEstimate();
       expect(currentEstimate().schedule.country, last).toBeUndefined();
@@ -150,6 +150,24 @@ describe('the steps of "Your first estimate"', () => {
       const vat = (row: string) => s().items.find((item) => item.rowType === row)?.staartPercentage;
       expect([vat('staart_btw'), vat('staart_btw_laag')], last).toEqual([21, 9]);
       ask.mockRestore();
+    }
+  });
+
+  it('has the markup rows the cards name, also when new estimates start in Spain or Mexico', () => {
+    const hours = tutorialSteps('hours');
+    const words = tutorialText('hours', 'en')!.examples;
+    for (const last of ['ES', 'MX']) {
+      s().updateSettings({ lastCountry: last });
+      openPracticeEstimate();
+      prepareTutorial('hours', 'en');
+      // Every step of the hours tutorial can be done: "Show me" finds the overhead and profit rows.
+      for (const step of hours.filter((each) => each.show)) {
+        step.show!(words);
+        expect(openTask(step, currentEstimate(), words), `${last}/${step.id}`).toBeNull();
+      }
+      const vat = s().items.find((item) => item.rowType === 'staart_btw')!;
+      expect(estimateTotals(s().items).excl + vat.total, last).toBeCloseTo(7797.87, 2);
+      expect(s().settings.lastCountry, last).toBe(last);
     }
   });
 
@@ -569,6 +587,10 @@ describe('the steps of "The quotation"', () => {
     }
     expect(s().items.find((item) => item.rowType === 'staart_btw_laag')?.total ?? 0).toBe(0);
     expect(tutorialSteps('hours').map((step) => step.id).slice(-3)).toEqual(['markups', 'vat', 'total']);
+    // The markups card shows the sum in between: the profit goes over the amount with the overhead.
+    expect(tutorialText('hours', 'en')!.steps.markups.done).toContain(`${money(5683 * 1.08, 'en-GB')}`);
+    expect(tutorialText('hours', 'en')!.steps.markups.done).toContain(money(excl, 'en-GB'));
+    expect(tutorialText('hours', 'nl')!.steps.markups.done).toContain(money(5683 * 1.08, 'nl-NL'));
     for (const step of checked) expect(missing(step.id), step.id).not.toBeNull();
   });
 
@@ -632,7 +654,7 @@ describe('the exercise card', () => {
 
   it('gives the first task as points that are ticked off; Next waits and says which point is next', async () => {
     await begin();
-    expect(title()).toBe('Project data');
+    expect(title()).toBe('Project details');
     expect(points()).toEqual(['–Click Project details on the tab Budget.', '–Type Jansen extension under Project name.', '–Type Mrs Jansen under Client.', '–Type Netherlands under Country and choose it.']);
     // What to type stands out.
     expect([...card()!.querySelectorAll('.help-tutorial-task code')].map((el) => el.textContent)).toEqual(['Jansen extension', 'Mrs Jansen', 'Netherlands']);
@@ -653,7 +675,7 @@ describe('the exercise card', () => {
     vi.useFakeTimers();
     expect(tip().classList.contains('help-tutorial-hint--show')).toBe(false);
     await click('Next');
-    expect(title()).toBe('Project data');
+    expect(title()).toBe('Project details');
     expect(tip().classList.contains('help-tutorial-hint--show')).toBe(true);
     await act(async () => { vi.advanceTimersByTime(NUDGE_MS); });
     expect(tip().classList.contains('help-tutorial-hint--show')).toBe(false);
@@ -705,7 +727,7 @@ describe('the exercise card', () => {
     await begin(onClose);
     // The test moves the clock itself, so a slow machine cannot run the wait out early.
     vi.useFakeTimers();
-    const titles = ['Project data', 'A chapter', 'An estimate item', 'A calculation line', 'Quantity, unit and price'];
+    const titles = ['Project details', 'A chapter', 'An estimate item', 'A calculation line', 'Quantity, unit and price'];
     for (const expected of titles) {
       expect(title()).toBe(expected);
       expect(nextOff()).toBe(true);
@@ -821,6 +843,7 @@ describe('the exercise card', () => {
     const onClose = vi.fn();
     const asked: string[] = [];
     const stop = onTutorialRequest((next) => asked.push(next));
+    s().addDocument({ id: 'own', fileName: 'Own work' });
     await begin(onClose);
     // Not on a card halfway.
     expect(button('Next tutorial')).toBeUndefined();
@@ -838,6 +861,7 @@ describe('the exercise card', () => {
     expect(asked).toEqual([TUTORIALS[1].id]);
     // The finished practice estimate goes: the next tutorial builds its result again in its own.
     expect(practice()).toBeUndefined();
+    expect(s().activeDocumentId).toBe('own');
   });
 
   it('in the browser the report tutorial says where the report is; in the desktop app it points at the preview', async () => {
@@ -852,10 +876,53 @@ describe('the exercise card', () => {
       await act(async () => root.render(<HelpTutorial id="report" onClose={() => {}} />));
       await wait(0);
       await click('Next');
+      expect(card()?.textContent).toContain('The report for the client is called');
       expect(card()?.textContent).not.toContain('browser');
     } finally {
       delete (window as { __TAURI_INTERNALS__?: unknown }).__TAURI_INTERNALS__;
     }
+  });
+
+  it('a country chosen in the practice estimate does not become the country of new estimates; one chosen in your own does', async () => {
+    s().updateSettings({ lastCountry: 'BE' });
+    s().addDocument({ id: 'own', fileName: 'Own work' });
+    await act(async () => root.render(<HelpTutorial id={FIRST} onClose={() => {}} />));
+    await wait(0);
+    // By hand, as the project window does: put back at once, not only when the tutorial ends.
+    await act(async () => { chooseProjectCountry('NL'); });
+    expect(currentEstimate().schedule.country).toBe('NL');
+    expect(s().settings.lastCountry).toBe('BE');
+    // In your own estimate the choice counts.
+    await act(async () => { s().setActiveDocument('own'); });
+    await act(async () => { chooseProjectCountry('DE', () => true); });
+    expect(s().settings.lastCountry).toBe('DE');
+    await act(async () => root.unmount());
+    expect(s().settings.lastCountry).toBe('DE');
+    root = createRoot(node);
+  });
+
+  it('another tutorial started meanwhile takes the untouched practice estimate away, and you stay where you were', async () => {
+    s().addDocument({ id: 'own', fileName: 'Own work' });
+    await act(async () => root.render(<HelpTutorial id={FIRST} onClose={() => {}} />));
+    await wait(0);
+    expect(practice()).toBeDefined();
+    await act(async () => { requestTutorial('measurement'); });
+    expect(practice()).toBeUndefined();
+    expect(s().activeDocumentId).toBe('own');
+  });
+
+  it('the cross while you are in another estimate leaves you there', async () => {
+    s().addDocument({ id: 'x', fileName: 'X' });
+    s().addDocument({ id: 'y', fileName: 'Y' });
+    s().setActiveDocument('x');
+    const onClose = vi.fn();
+    await act(async () => root.render(<HelpTutorial id={FIRST} onClose={onClose} />));
+    await wait(0);
+    await act(async () => { s().setActiveDocument('y'); });
+    await act(async () => cross().click());
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(practice()).toBeUndefined();
+    expect(s().activeDocumentId).toBe('y');
   });
 
   it('the report tutorial keeps its practice estimate after the last card: the report on screen stays that one', async () => {

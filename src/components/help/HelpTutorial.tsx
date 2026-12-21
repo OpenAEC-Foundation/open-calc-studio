@@ -7,7 +7,7 @@ import type { ContentTab } from '@/state/slices/uiSlice';
 import { requestRibbonTab } from '@/components/ribbon/ribbonCommands';
 import { renderInline } from '@/components/welcome/renderMarkdown';
 import { revealInScrollAreas } from '@/help/commands';
-import { TUTORIALS, openTask, requestTutorial, type TutorialEstimate, type TutorialExamples, type TutorialStep } from '@/help/tutorial';
+import { TUTORIALS, onTutorialRequest, openTask, requestTutorial, type TutorialEstimate, type TutorialExamples, type TutorialStep } from '@/help/tutorial';
 import { addPracticeLibrary, fillTutorialText, inDesktopApp, openPracticeEstimate, prepareTutorial, tutorialRoots, tutorialSteps } from '@/help/tutorialSteps';
 import { tutorialText } from '@/help/tutorialTexts';
 import { pageBox, pageScale, type Box } from './HelpTour';
@@ -150,14 +150,17 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
     }
     setPracticeId(started.current.practice);
   }, []);
-  // Choosing the Netherlands in the practice estimate also makes it the country new estimates start with;
-  // afterwards new estimates start in the country of before again.
+  // Choosing the Netherlands in the practice estimate also makes it the country new estimates start with.
+  // That is put back at once (not at the end: the app may be closed halfway), and only for a choice made
+  // in the practice estimate: a country chosen in your own estimate meanwhile stays.
   useEffect(() => {
-    const lastCountry = useAppStore.getState().settings?.lastCountry;
-    return () => {
-      const state = useAppStore.getState();
-      if (state.settings?.lastCountry !== lastCountry) state.updateSettings({ lastCountry });
-    };
+    let reverting = false;
+    return useAppStore.subscribe((state, previous) => {
+      const before = previous.settings?.lastCountry;
+      if (reverting || state.settings?.lastCountry === before || state.activeDocumentId !== started.current?.practice) return;
+      reverting = true;
+      try { state.updateSettings({ lastCountry: before }); } finally { reverting = false; }
+    });
   }, []);
   // The practice library of an exercise is only there while it runs.
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -176,6 +179,17 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
   const done = !!step && inPractice && missing === null;
 
   const ended = useRef(false);
+  /** Closes the practice estimate; you go back to the estimate of before only when you were in the practice one. */
+  const removePractice = useCallback((onlyUntouched: boolean) => {
+    const practice = started.current;
+    const state = useAppStore.getState();
+    const doc = practice && state.documents.find((d) => d.id === practice.practice);
+    if (!practice || !doc || (onlyUntouched && doc.isModified)) return;
+    const wasActive = state.activeDocumentId === practice.practice;
+    state.removeDocument(practice.practice);
+    const after = useAppStore.getState();
+    if (wasActive && after.documents.some((d) => d.id === practice.before)) after.setActiveDocument(practice.before);
+  }, []);
   const end = useCallback((completed: boolean) => {
     ended.current = true;
     const state = useAppStore.getState();
@@ -185,15 +199,16 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
     }
     // A practice estimate in which nothing was done is not worth keeping, when you stop halfway. After the
     // last card it stays: the report tutorial changes nothing in the estimate, and its report is still on screen.
-    const practice = started.current;
-    const doc = practice && state.documents.find((d) => d.id === practice.practice);
-    if (!completed && practice && doc && !doc.isModified) {
-      state.removeDocument(practice.practice);
-      const after = useAppStore.getState();
-      if (after.documents.some((d) => d.id === practice.before)) after.setActiveDocument(practice.before);
-    }
+    if (!completed) removePractice(true);
     onClose();
-  }, [id, onClose]);
+  }, [id, onClose, removePractice]);
+  // Another tutorial is started while this one runs (from the help): it takes over, and this one's
+  // practice estimate goes when nothing was done in it.
+  useEffect(() => onTutorialRequest((next) => {
+    if (next === id || ended.current) return;
+    ended.current = true;
+    removePractice(true);
+  }), [id, removePractice]);
 
   // The practice estimate was closed: the exercise has nothing to work in.
   const wasOpen = useRef(false);
@@ -342,13 +357,7 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
     step.leave?.();
     end(true);
     // The next tutorial builds this result again in its own practice estimate: no pile of practice tabs.
-    const practice = started.current;
-    const state = useAppStore.getState();
-    if (practice && state.documents.some((doc) => doc.id === practice.practice)) {
-      state.removeDocument(practice.practice);
-      const after = useAppStore.getState();
-      if (after.documents.some((doc) => doc.id === practice.before)) after.setActiveDocument(practice.before);
-    }
+    removePractice(false);
     requestTutorial(following.id);
   };
   // Back to the card before: its points stay ticked off when they are still done.
