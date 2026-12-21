@@ -144,6 +144,7 @@
     "invalid": "Nevalidă",
     "removeVariant": "Eliminare variantă {{name}}",
     "variantsHint": "Adăugați două sau mai multe seturi de dimensiuni pentru a vedea care costă cel mai puțin.",
+    "standardVariant": "Dimensiuni standard",
     "insert": "Plasare în deviz",
     "insertVariants": "Plasare variante ca variante de deviz",
     "undoInsert": "Rețetă de cost: {{name}}",

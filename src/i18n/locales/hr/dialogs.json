@@ -144,6 +144,7 @@
     "invalid": "Nije valjano",
     "removeVariant": "Ukloni varijantu {{name}}",
     "variantsHint": "Dodajte dva ili više skupova dimenzija da vidite koji košta najmanje.",
+    "standardVariant": "Standardne mjere",
     "insert": "Stavi u troškovnik",
     "insertVariants": "Stavi varijante kao varijante troškovnika",
     "undoInsert": "Troškovni recept: {{name}}",

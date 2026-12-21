@@ -151,6 +151,7 @@
     "invalid": "לא תקין",
     "removeVariant": "הסרת החלופה {{name}}",
     "variantsHint": "יש להוסיף שתי קבוצות מידות או יותר כדי לראות איזו עולה הכי פחות.",
+    "standardVariant": "מידות רגילות",
     "insert": "הצבה באומדן",
     "insertVariants": "הצבת החלופות כחלופות אומדן",
     "undoInsert": "מתכון עלות: {{name}}",

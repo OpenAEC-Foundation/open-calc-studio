@@ -137,6 +137,7 @@
     "invalid": "Ikke gyldig",
     "removeVariant": "Fjern variant {{name}}",
     "variantsHint": "Legg til to eller flere sett med mål for å se hvilket som koster minst.",
+    "standardVariant": "Standardmål",
     "insert": "Sett inn i kalkyle",
     "insertVariants": "Sett inn varianter som kalkylevarianter",
     "undoInsert": "Kostnadsoppskrift: {{name}}",

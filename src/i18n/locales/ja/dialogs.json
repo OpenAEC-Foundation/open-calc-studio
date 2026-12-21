@@ -137,6 +137,7 @@
     "invalid": "無効",
     "removeVariant": "バリアント {{name}} を削除",
     "variantsHint": "寸法を2組以上追加すると、どれが最も安いかを比較できます。",
+    "standardVariant": "標準寸法",
     "insert": "積算に配置",
     "insertVariants": "バリアントを積算バリアントとして配置",
     "undoInsert": "コストレシピ: {{name}}",

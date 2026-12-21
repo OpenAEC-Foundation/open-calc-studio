@@ -46,18 +46,24 @@ function parametersOf(recipe: CostRecipe, fields: FieldValues, comma: boolean): 
 }
 
 /**
- * Korte naam van een variant: de waarden die van de standaard afwijken
- * ("h 221, C18"); wijkt er niets af, dan alle maten.
+ * Leesbare naam van een variant: de maten die van de standaard afwijken
+ * ("Balkhoogte 221 mm, Sterkteklasse C18"); wijkt er niets af, dan `standard`.
  */
-function variantName(recipe: CostRecipe, fields: FieldValues, comma: boolean): string {
+function variantName(recipe: CostRecipe, fields: FieldValues, comma: boolean, unit: (u: string) => string, standard: string): string {
   const defaults = defaultFields(recipe, comma);
-  const part = (p: RecipeParameter) => (p.type === 'number' ? `${p.key} ${fields[p.key]}` : fields[p.key]);
+  const part = (p: RecipeParameter) => {
+    const value = fields[p.key] ?? '';
+    if (p.type === 'select') return `${p.label} ${p.options?.find((o) => o.value === value)?.label ?? value}`;
+    return p.unit ? `${p.label} ${value} ${unit(p.unit)}` : `${p.label} ${value}`;
+  };
   const changed = recipe.parameters.filter((p) => fields[p.key] !== defaults[p.key]);
-  return (changed.length > 0 ? changed : recipe.parameters.filter((p) => p.type === 'number')).map(part).join(', ');
+  return changed.length > 0 ? changed.map(part).join(', ') : standard;
 }
 
 export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProps) {
-  const { t } = useTranslation(['dialogs', 'common', 'grid']);
+  const { t, i18n } = useTranslation(['dialogs', 'common', 'grid']);
+  // Meegeleverde recepten en meldingen: Nederlands, of anders (voorlopig) Engels.
+  const language = i18n.language;
   const fieldId = useId();
   const fileInput = useRef<HTMLInputElement>(null);
   const money = useMoney({ keepZero: true });
@@ -65,7 +71,7 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
   const schedule = useAppStore((s) => s.schedule);
   const resourceLibrary = useAppStore((s) => s.resourceLibrary);
 
-  const builtIn = useMemo(() => listRecipes(), []);
+  const builtIn = useMemo(() => listRecipes(language), [language]);
   const [own, setOwn] = useState<CostRecipe[]>(() => loadOwnRecipes());
   const [selectedId, setSelectedId] = useState<string>(builtIn[0]?.id ?? '');
   const recipe = useMemo(() => [...builtIn, ...own].find((r) => r.id === selectedId) ?? builtIn[0], [builtIn, own, selectedId]);
@@ -74,8 +80,8 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
   const [importErrors, setImportErrors] = useState<string[]>([]);
 
   const context: RecipeContext = useMemo(
-    () => ({ priceLibrary: resourceLibrary, tarieven: effectiveTarieven(schedule) }),
-    [resourceLibrary, schedule],
+    () => ({ priceLibrary: resourceLibrary, tarieven: effectiveTarieven(schedule), language }),
+    [resourceLibrary, schedule, language],
   );
   const parameters = useMemo(() => (recipe ? parametersOf(recipe, fields, comma) : {}), [recipe, fields, comma]);
   const evaluation = useMemo(() => (recipe ? evaluateRecipe(recipe, parameters, context) : null), [recipe, parameters, context]);
@@ -102,7 +108,7 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
   const otherCurrency = recipeCurrency !== estimateCurrency;
 
   const addVariant = () => {
-    const name = variantName(recipe, fields, comma);
+    const name = variantName(recipe, fields, comma, (u) => formatUnit(u, t), t('dialogs:costRecipe.standardVariant'));
     setVariants((list) => [...list.filter((v) => v.name !== name), { name, parameters }]);
   };
 
@@ -324,7 +330,6 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
       </section>
 
       <div className="modal-footer">
-        <button type="button" className="modal-btn modal-btn-secondary" onClick={onClose}>{t('common:cancel')}</button>
         <button type="button" className="modal-btn modal-btn-secondary" onClick={insertVariants} disabled={!comparison || !comparison.variants.some((v) => v.evaluation.valid)}>{t('dialogs:costRecipe.insertVariants')}</button>
         <button type="button" className="modal-btn modal-btn-primary" onClick={insert} disabled={!evaluation.valid}>{t('dialogs:costRecipe.insert')}</button>
       </div>

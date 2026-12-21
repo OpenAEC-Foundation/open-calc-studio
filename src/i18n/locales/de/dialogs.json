@@ -137,6 +137,7 @@
     "invalid": "Nicht gültig",
     "removeVariant": "Variante {{name}} entfernen",
     "variantsHint": "Zwei oder mehr Maßsätze hinzufügen, um zu sehen, welcher am wenigsten kostet.",
+    "standardVariant": "Standardmaße",
     "insert": "In Kalkulation einfügen",
     "insertVariants": "Varianten als Kalkulationsvarianten einfügen",
     "undoInsert": "Kostenrezept: {{name}}",

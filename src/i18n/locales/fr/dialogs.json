@@ -137,6 +137,7 @@
     "invalid": "Non valide",
     "removeVariant": "Supprimer la variante {{name}}",
     "variantsHint": "Ajoutez au moins deux jeux de dimensions pour voir lequel coûte le moins.",
+    "standardVariant": "Dimensions standard",
     "insert": "Placer dans le devis",
     "insertVariants": "Placer les variantes comme variantes du devis",
     "undoInsert": "Recette de coût : {{name}}",

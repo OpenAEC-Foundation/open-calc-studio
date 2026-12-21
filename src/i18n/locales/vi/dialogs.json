@@ -137,6 +137,7 @@
     "invalid": "Không hợp lệ",
     "removeVariant": "Gỡ bỏ phương án {{name}}",
     "variantsHint": "Thêm hai bộ kích thước trở lên để xem bộ nào có chi phí thấp nhất.",
+    "standardVariant": "Kích thước tiêu chuẩn",
     "insert": "Đưa vào dự toán",
     "insertVariants": "Đưa các phương án vào làm phương án dự toán",
     "undoInsert": "Công thức chi phí: {{name}}",

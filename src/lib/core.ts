@@ -25,7 +25,7 @@ export { compareIfcRevisions } from '../services/revisions/ifcRevisions';
 export type { IfcRevisionDifference } from '../services/revisions/ifcRevisions';
 export type { BudgetReviewReport, BudgetReviewIssue, BudgetReviewContext, ReviewCode, ReviewCategory, ReviewFilter } from '../services/review/budgetReview';
 export {
-  evaluateRecipe, compareRecipeVariants, listRecipes, getRecipe, validateRecipe, evaluateFormula, RecipeFormulaError,
+  evaluateRecipe, compareRecipeVariants, listRecipes, getRecipe, localizeRecipe, applyRecipeTexts, validateRecipe, evaluateFormula, RecipeFormulaError,
   recipeEstimateItems, recipePlacementFor, parseRecipeFile, recipeFileText,
 } from '../services/recipes';
 export type {

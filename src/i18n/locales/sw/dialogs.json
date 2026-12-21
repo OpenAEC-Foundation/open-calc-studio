@@ -137,6 +137,7 @@
     "invalid": "Si halali",
     "removeVariant": "Ondoa toleo {{name}}",
     "variantsHint": "Ongeza seti mbili au zaidi za vipimo ili kuona ipi ina gharama ndogo zaidi.",
+    "standardVariant": "Vipimo vya kawaida",
     "insert": "Weka kwenye makadirio",
     "insertVariants": "Weka matoleo kama matoleo ya makadirio",
     "undoInsert": "Resipi ya gharama: {{name}}",

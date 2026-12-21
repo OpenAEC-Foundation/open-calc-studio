@@ -90,19 +90,19 @@ describe('kostenrecept: dialoog', () => {
     const text = () => document.querySelector('.cost-recipe-result')!.textContent!;
     expect(text()).toContain('1,063.62');
     expect(text()).toContain('54.71');
-    await type(field('Balkhoogte'), '221');
+    await type(field('Joist depth'), '221');
     const hoger = evaluateRecipe(recipe, { h: 221 });
     expect(hoger.total).toBeCloseTo(1101.69, 2);
     expect(text()).toContain('1,101.69');
   });
 
   it('een ongeldige maat geeft een melding en blokkeert het invoegen', async () => {
-    await type(field('Balkhoogte'), 'x');
+    await type(field('Joist depth'), 'x');
     expect(document.querySelector('.cost-recipe-result [role="alert"]')!.textContent).toContain('not a number');
     expect(button('Place in estimate').disabled).toBe(true);
-    await type(field('Balkbreedte'), '300');
-    await type(field('Balkhoogte'), '196');
-    expect(document.querySelector('.cost-recipe-result [role="alert"]')!.textContent).toContain('breedte is groter dan de hoogte');
+    await type(field('Joist width'), '300');
+    await type(field('Joist depth'), '196');
+    expect(document.querySelector('.cost-recipe-result [role="alert"]')!.textContent).toContain('the width is greater than the depth');
   });
 
   it('zet het recept in het hoofdstuk van de cursor, als één ongedaan-stap', async () => {
@@ -110,7 +110,7 @@ describe('kostenrecept: dialoog', () => {
     await act(async () => store().setActiveCell(1, 0));
     await click(button('Place in estimate'));
     expect(closed).toBe(1);
-    const post = store().items.find((i) => i.description === 'Houten balklaag')!;
+    const post = store().items.find((i) => i.description === 'Timber joist floor')!;
     expect(post).toMatchObject({ rowType: 'begrotingspost', parentId: 'h1' });
     expect(post.total).toBeCloseTo(1063.615, 3);
     expect(store().items.filter((i) => i.parentId === post.id)).toHaveLength(5);
@@ -122,21 +122,22 @@ describe('kostenrecept: dialoog', () => {
 
   it('vergelijkt varianten en zet ze als varianten van de begroting', async () => {
     await click(button('Add these dimensions as a variant'));
-    await type(field('Balkhoogte'), '221');
+    await type(field('Joist depth'), '221');
     await click(button('Add these dimensions as a variant'));
     const rows = [...document.querySelectorAll('.cost-recipe-variants tbody tr')].map((r) => r.textContent!);
     expect(rows).toHaveLength(2);
     expect(rows[0]).toContain('Cheapest');
     expect(rows[0]).toContain('54.71');
-    expect(rows[1]).toContain('h 221');
+    expect(rows[0]).toContain('Standard dimensions');
+    expect(rows[1]).toContain('Joist depth 221 mm');
     expect(rows[1]).toContain('+ 3.6%');
 
     await click(button('Place variants as estimate variants'));
     const { schedule, items } = store();
     expect(schedule.branchesEnabled).toBe(true);
     const names = (schedule.branches ?? []).map((b) => b.name);
-    expect(names).toContain('h 221');
-    const posts = items.filter((i) => i.rowType === 'begrotingspost' && i.description.startsWith('Houten balklaag: '));
+    expect(names).toContain('Joist depth 221 mm');
+    const posts = items.filter((i) => i.rowType === 'begrotingspost' && i.description.startsWith('Timber joist floor: '));
     expect(posts).toHaveLength(2);
     for (const post of posts) {
       expect((schedule.branches ?? []).some((b) => b.id === post.branchId)).toBe(true);
@@ -148,7 +149,7 @@ describe('kostenrecept: dialoog', () => {
     store().setItems(store().undo()!);
     expect(store().schedule.branchesEnabled).toBe(false);
     expect(store().schedule.branches ?? []).toEqual([]);
-    expect(store().items.some((i) => i.description.startsWith('Houten balklaag: '))).toBe(false);
+    expect(store().items.some((i) => i.description.startsWith('Timber joist floor: '))).toBe(false);
     store().setItems(store().redo()!);
     expect(store().schedule.branchesEnabled).toBe(true);
     expect(store().schedule.branches).toEqual(withVariants);
@@ -159,6 +160,18 @@ describe('kostenrecept: dialoog', () => {
     expect(note()).not.toContain('MXN');
     await act(async () => store().setSchedule({ currency: 'MXN' }));
     expect(note()).toContain('in EUR; the estimate is in MXN');
+  });
+
+  it('toont de meegeleverde recepten en meldingen in het Nederlands of anders Engels', async () => {
+    const text = () => document.querySelector('.cost-recipe')!.textContent!;
+    expect(text()).toContain('Timber joist floor');
+    await type(field('Joist depth'), '20');
+    expect(document.querySelector('.cost-recipe-result [role="alert"]')!.textContent).toBe('Joist depth: 20 is below the minimum 50.');
+    await act(async () => { await i18next.changeLanguage('nl'); });
+    expect(text()).toContain('Houten balklaag');
+    expect(document.querySelector('.cost-recipe-result [role="alert"]')!.textContent).toBe('Balkhoogte: 20 is kleiner dan het minimum 50.');
+    await act(async () => { await i18next.changeLanguage('de'); });
+    expect(text()).toContain('Timber joist floor');
   });
 
   it('markeert elke regel met een richtwaarde', () => {

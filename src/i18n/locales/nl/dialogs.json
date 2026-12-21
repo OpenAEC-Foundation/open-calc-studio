@@ -137,6 +137,7 @@
     "invalid": "Niet geldig",
     "removeVariant": "Variant {{name}} verwijderen",
     "variantsHint": "Voeg twee of meer sets maten toe om te zien welke het minst kost.",
+    "standardVariant": "Standaardmaten",
     "insert": "In begroting zetten",
     "insertVariants": "Varianten als begrotingsvarianten zetten",
     "undoInsert": "Kostenrecept: {{name}}",

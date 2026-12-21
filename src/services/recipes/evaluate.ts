@@ -13,6 +13,7 @@ import type { CostItem, ResourceType } from '../../types/costModel';
 import { DEFAULT_TARIEVEN, recalculateItems } from '../calculation/calculator';
 import { isValidDecimals, roundHalfUp } from '../calculation/priceRounding';
 import { evaluateFormula, evaluateNumber, type RecipeValue } from './expression';
+import { recipeMessages, type RecipeMessages } from './messages';
 import type {
   CostRecipe, RecipeComparison, RecipeComponent, RecipeContext, RecipeEvaluation,
   RecipeIssue, RecipeLine, RecipeVariantInput, RecipeVariantResult,
@@ -29,30 +30,31 @@ function resolveParameters(
   recipe: CostRecipe,
   given: Record<string, number | string>,
   issues: RecipeIssue[],
+  m: RecipeMessages,
 ): { values: Record<string, number | string>; scope: Record<string, RecipeValue> } {
   const values: Record<string, number | string> = {};
   const scope: Record<string, RecipeValue> = {};
   const known = new Set(recipe.parameters.map(p => p.key));
   for (const key of Object.keys(given)) {
-    if (!known.has(key)) issues.push({ code: 'UNKNOWN_PARAMETER', severity: 'error', message: `The recipe has no parameter "${key}".` });
+    if (!known.has(key)) issues.push({ code: 'UNKNOWN_PARAMETER', severity: 'error', message: m.unknownParameter(key) });
   }
   for (const p of recipe.parameters) {
     const raw = Object.prototype.hasOwnProperty.call(given, p.key) ? given[p.key] : p.default;
     if (p.type === 'number') {
       const n = typeof raw === 'number' ? raw : Number(raw);
       if (typeof raw === 'string' && raw.trim() === '' || !Number.isFinite(n)) {
-        issues.push({ code: 'INVALID_PARAMETER', severity: 'error', message: `${p.label}: "${raw}" is not a number.` });
+        issues.push({ code: 'INVALID_PARAMETER', severity: 'error', message: m.notANumber(p.label, String(raw)) });
         continue;
       }
-      if (p.min != null && n < p.min) issues.push({ code: 'INVALID_PARAMETER', severity: 'error', message: `${p.label}: ${n} is below the minimum ${p.min}.` });
-      if (p.max != null && n > p.max) issues.push({ code: 'INVALID_PARAMETER', severity: 'error', message: `${p.label}: ${n} is above the maximum ${p.max}.` });
+      if (p.min != null && n < p.min) issues.push({ code: 'INVALID_PARAMETER', severity: 'error', message: m.belowMinimum(p.label, n, p.min) });
+      if (p.max != null && n > p.max) issues.push({ code: 'INVALID_PARAMETER', severity: 'error', message: m.aboveMaximum(p.label, n, p.max) });
       values[p.key] = n;
       scope[p.key] = n;
     } else {
       const s = String(raw);
       const option = p.options?.find(o => o.value === s);
       if (p.options && !option) {
-        issues.push({ code: 'INVALID_PARAMETER', severity: 'error', message: `${p.label}: "${s}" is not one of ${p.options.map(o => o.value).join(', ')}.` });
+        issues.push({ code: 'INVALID_PARAMETER', severity: 'error', message: m.notAnOption(p.label, s, p.options.map(o => o.value)) });
         continue;
       }
       values[p.key] = s;
@@ -109,7 +111,8 @@ export function evaluateRecipe(
   context: RecipeContext = {},
 ): RecipeEvaluation {
   const issues: RecipeIssue[] = [];
-  const { values, scope } = resolveParameters(recipe, parameters, issues);
+  const m = recipeMessages(context.language);
+  const { values, scope } = resolveParameters(recipe, parameters, issues, m);
   const derived: Record<string, RecipeValue> = {};
   const blocked = issues.some(i => i.severity === 'error');
 
@@ -147,14 +150,14 @@ export function evaluateRecipe(
           if (on === false || on === 0 || on === '') continue;
         }
         const base = evaluateNumber(component.quantity, scope);
-        if (base < 0) { fail('NEGATIVE_QUANTITY', `the quantity is negative (${base}).`); continue; }
+        if (base < 0) { fail('NEGATIVE_QUANTITY', m.negativeQuantity(base)); continue; }
 
         if (component.labour) {
           const hours = base * evaluateNumber(component.labour.hoursPerUnit, scope);
           const override = context.prices?.[component.id];
           const rate = typeof override === 'number' ? override
             : component.labour.rate ?? (component.labour.tariefGroep ? tarieven[component.labour.tariefGroep] : undefined);
-          if (rate == null || !Number.isFinite(rate)) { fail('MISSING_PRICE', 'no hourly rate.'); continue; }
+          if (rate == null || !Number.isFinite(rate)) { fail('MISSING_PRICE', m.noHourlyRate); continue; }
           const priceSource = typeof override === 'number' ? 'override' : component.labour.rate != null ? 'recipe' : 'tariff';
           priced.push({
             component, quantity: hours, unitPrice: rate, hours, priceSource,
@@ -179,7 +182,7 @@ export function evaluateRecipe(
           unitPrice = evaluateNumber(component.price, scope); indicative = recipeIndicative;
         }
         if (unitPrice === undefined) {
-          fail('MISSING_PRICE', component.priceRef ? `article ${component.priceRef} is not in the price list.` : 'no price.');
+          fail('MISSING_PRICE', component.priceRef ? m.notInPriceList(component.priceRef) : m.noPrice);
           continue;
         }
         priced.push({ component, quantity, unitPrice, hours: 0, priceSource, indicative });
@@ -194,13 +197,13 @@ export function evaluateRecipe(
     // Na een fout in de maten of een tussenwaarde ontbreken namen; dan geen tweede, verwarrende fout.
     if (!blocked && !issues.some(i => i.code === 'FORMULA_ERROR' && !i.component)) outputQuantity = evaluateNumber(recipe.outputQuantity, scope);
   } catch (e) {
-    issues.push({ code: 'FORMULA_ERROR', severity: 'error', message: `Output quantity: ${message(e)}` });
+    issues.push({ code: 'FORMULA_ERROR', severity: 'error', message: `${m.outputQuantity}: ${message(e)}` });
   }
 
   if (priced.some(p => p.indicative)) {
     issues.push({
       code: 'INDICATIVE_PRICE', severity: 'warning',
-      message: 'Some prices or labour norms are indicative (from the recipe or a reference price). Supply your own before using the amounts in a quotation.',
+      message: m.indicative,
     });
   }
 
@@ -250,7 +253,7 @@ export function evaluateRecipe(
     };
   });
   const total = lines.reduce((sum, l) => sum + l.amount, 0);
-  if (!Number.isFinite(total)) issues.push({ code: 'FORMULA_ERROR', severity: 'error', message: 'The amount is outside the numeric range.' });
+  if (!Number.isFinite(total)) issues.push({ code: 'FORMULA_ERROR', severity: 'error', message: m.outOfRange });
   const valid = !issues.some(i => i.severity === 'error');
 
   return {
@@ -285,7 +288,7 @@ export function compareRecipeVariants(
   const results: RecipeVariantResult[] = variants.map(v => {
     const evaluation = evaluateRecipe(recipe, v.parameters ?? {}, context);
     if (v.feasible === false) {
-      evaluation.issues.push({ code: 'NOT_FEASIBLE', severity: 'warning', message: 'This variant does not pass its structural checks.' });
+      evaluation.issues.push({ code: 'NOT_FEASIBLE', severity: 'warning', message: recipeMessages(context.language).notFeasible });
     }
     return { name: v.name, feasible: v.feasible ?? null, rank: null, difference: null, evaluation };
   });

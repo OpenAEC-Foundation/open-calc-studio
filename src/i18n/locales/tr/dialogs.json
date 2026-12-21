@@ -137,6 +137,7 @@
     "invalid": "Geçerli değil",
     "removeVariant": "{{name}} varyantını kaldır",
     "variantsHint": "Hangisinin en az maliyetli olduğunu görmek için iki veya daha fazla ölçü seti ekleyin.",
+    "standardVariant": "Standart ölçüler",
     "insert": "Keşfe yerleştir",
     "insertVariants": "Varyantları keşif varyantları olarak yerleştir",
     "undoInsert": "Maliyet reçetesi: {{name}}",

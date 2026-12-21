@@ -137,6 +137,7 @@
     "invalid": "Not valid",
     "removeVariant": "Remove variant {{name}}",
     "variantsHint": "Add two or more sets of dimensions to see which one costs least.",
+    "standardVariant": "Standard dimensions",
     "insert": "Place in estimate",
     "insertVariants": "Place variants as estimate variants",
     "undoInsert": "Cost recipe: {{name}}",

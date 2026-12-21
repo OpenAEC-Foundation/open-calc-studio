@@ -117,6 +117,8 @@ export interface RecipeContext {
    * een begroting rondt die af volgens haar eigen regel.
    */
   amountDecimals?: number;
+  /** Taal van de meldingen: `nl` = Nederlands, anders Engels. */
+  language?: string;
 }
 
 export type RecipeIssueCode =

@@ -137,6 +137,7 @@
     "invalid": "No vàlida",
     "removeVariant": "Suprimeix la variant {{name}}",
     "variantsHint": "Afegeix dos o més conjunts de dimensions per veure quin costa menys.",
+    "standardVariant": "Mesures estàndard",
     "insert": "Posa al pressupost",
     "insertVariants": "Posa les variants com a variants del pressupost",
     "undoInsert": "Recepta de costos: {{name}}",

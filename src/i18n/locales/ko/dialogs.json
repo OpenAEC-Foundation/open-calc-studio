@@ -137,6 +137,7 @@
     "invalid": "유효하지 않음",
     "removeVariant": "대안 {{name}} 제거",
     "variantsHint": "치수 세트를 두 개 이상 추가하면 어느 것이 가장 저렴한지 볼 수 있습니다.",
+    "standardVariant": "표준 치수",
     "insert": "내역서에 넣기",
     "insertVariants": "대안을 내역서 대안으로 넣기",
     "undoInsert": "비용 레시피: {{name}}",

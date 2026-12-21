@@ -32,6 +32,10 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
   begroting in een andere valuta dan het recept (euro), dan zegt het venster
   dat. Het venster heeft de opbouw van de rest van de app gekregen (tabel met
   dubbel onderstreept totaal, eenheden naast de maten, F1 opent de hulp).
+  De meegeleverde recepten en hun meldingen zijn in het Nederlands, en in elke
+  andere taal voorlopig in het Engels (voorheen altijd Nederlands met Engelse
+  meldingen). Een variant heet nu naar wat er anders is, bijvoorbeeld
+  "Balkhoogte 221 mm", of "Standaardmaten".
 
 ## 2026.51.1: kostenrecepten, bekende fouten en rapporten
 

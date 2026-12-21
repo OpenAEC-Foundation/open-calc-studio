@@ -47,6 +47,11 @@ const vergelijking = compareRecipeVariants(recept, [
 // vergelijking.cheapest: de naam van de goedkoopste variant die voldoet
 ```
 
+De meegeleverde recepten zijn Nederlands. `getRecipe(id, 'en')` en
+`listRecipes('en')` geven ze met Engelse teksten (elke taal behalve `nl` krijgt
+voorlopig Engels); het rekenen blijft gelijk. Met `language: 'nl'` in de
+context zijn de meldingen Nederlands, anders Engels.
+
 `/core` werkt in Node.js, een worker of een server: geen DOM, geen React, geen
 Tauri. `evaluateRecipe` verandert het recept en de parameters niet.
 

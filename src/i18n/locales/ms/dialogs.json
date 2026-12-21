@@ -137,6 +137,7 @@
     "invalid": "Tidak sah",
     "removeVariant": "Buang varian {{name}}",
     "variantsHint": "Tambah dua atau lebih set dimensi untuk melihat yang mana paling murah.",
+    "standardVariant": "Ukuran standard",
     "insert": "Letak dalam anggaran",
     "insertVariants": "Letak varian sebagai varian anggaran",
     "undoInsert": "Resipi kos: {{name}}",

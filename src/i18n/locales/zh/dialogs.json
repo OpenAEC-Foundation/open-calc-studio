@@ -137,6 +137,7 @@
     "invalid": "无效",
     "removeVariant": "移除方案 {{name}}",
     "variantsHint": "添加两组或更多尺寸，查看哪一组成本最低。",
+    "standardVariant": "标准尺寸",
     "insert": "放入预算",
     "insertVariants": "将方案作为预算方案放入",
     "undoInsert": "成本配方：{{name}}",

@@ -137,6 +137,7 @@
     "invalid": "Non valida",
     "removeVariant": "Rimuovi la variante {{name}}",
     "variantsHint": "Aggiungi due o più serie di dimensioni per vedere quale costa meno.",
+    "standardVariant": "Dimensioni standard",
     "insert": "Inserisci nel computo",
     "insertVariants": "Inserisci le varianti come varianti del computo",
     "undoInsert": "Ricetta di costo: {{name}}",

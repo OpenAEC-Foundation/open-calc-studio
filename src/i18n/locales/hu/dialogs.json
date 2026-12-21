@@ -137,6 +137,7 @@
     "invalid": "Nem érvényes",
     "removeVariant": "{{name}} változat eltávolítása",
     "variantsHint": "Adjon hozzá két vagy több méretkészletet, hogy lássa, melyik kerül a legkevesebbe.",
+    "standardVariant": "Alapméretek",
     "insert": "Elhelyezés a költségvetésben",
     "insertVariants": "Változatok elhelyezése költségvetés-változatként",
     "undoInsert": "Költségrecept: {{name}}",

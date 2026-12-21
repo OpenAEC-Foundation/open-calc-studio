@@ -151,6 +151,7 @@
     "invalid": "Neplatné",
     "removeVariant": "Odebrat variantu {{name}}",
     "variantsHint": "Přidejte dvě nebo více sad rozměrů a uvidíte, která stojí nejméně.",
+    "standardVariant": "Standardní rozměry",
     "insert": "Vložit do rozpočtu",
     "insertVariants": "Vložit varianty jako varianty rozpočtu",
     "undoInsert": "Nákladový recept: {{name}}",

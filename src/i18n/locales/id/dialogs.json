@@ -137,6 +137,7 @@
     "invalid": "Tidak valid",
     "removeVariant": "Hapus varian {{name}}",
     "variantsHint": "Tambahkan dua atau lebih set ukuran untuk melihat mana yang paling murah.",
+    "standardVariant": "Ukuran standar",
     "insert": "Masukkan ke anggaran",
     "insertVariants": "Masukkan varian sebagai varian anggaran",
     "undoInsert": "Resep biaya: {{name}}",

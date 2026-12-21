@@ -218,6 +218,36 @@ describe('comparing variants', () => {
   });
 });
 
+describe('recipe languages', () => {
+  it('built-in recipes in English for every language but Dutch; the sums stay the same', () => {
+    const nl = getRecipe('houten-balklaag', 'nl')!;
+    const en = getRecipe('houten-balklaag', 'en')!;
+    const de = getRecipe('houten-balklaag', 'de')!;
+    expect(nl.name).toBe('Houten balklaag');
+    expect(en.name).toBe('Timber joist floor');
+    expect(de.name).toBe('Timber joist floor');
+    expect(en.parameters.find(p => p.key === 'plaat')!.options!.map(o => o.label)).toEqual(['None', 'Board 18 mm']);
+    expect(evaluateRecipe(en).total).toBeCloseTo(evaluateRecipe(nl).total, 9);
+    expect(evaluateRecipe(en).lines.map(l => l.description)).toContain('Placing and fixing joists');
+    // Elke tekst van elk meegeleverd recept heeft een Engelse versie.
+    for (const r of listRecipes()) {
+      const english = getRecipe(r.id, 'en')!;
+      expect(validateRecipe(english)).toEqual([]);
+      expect(english.name).not.toBe(r.name);
+      english.parameters.forEach((p, i) => expect(p.label, p.key).not.toBe(r.parameters[i].label));
+      english.components.forEach((c, i) => expect(c.description, c.id).not.toBe(r.components[i].description));
+      (english.constraints ?? []).forEach((c, i) => expect(c.message).not.toBe(r.constraints![i].message));
+    }
+  });
+
+  it('messages in Dutch or English', () => {
+    const r = recipe('houten-balklaag');
+    expect(evaluateRecipe(r, { hoh: 50 }, { language: 'nl' }).issues[0].message).toBe('Hart-op-hartafstand: 50 is kleiner dan het minimum 200.');
+    expect(evaluateRecipe(r, { L: 0.25 }, { language: 'nl' }).issues[0].message).toBe('Overspanning: 0,25 is kleiner dan het minimum 0,5.');
+    expect(evaluateRecipe(r, { hoh: 50 }, { language: 'fr' }).issues[0].message).toBe('Hart-op-hartafstand: 50 is below the minimum 200.');
+  });
+});
+
 describe('recipes from outside', () => {
   it('rejects a recipe that cannot be calculated', () => {
     expect(validateRecipe(null)).toHaveLength(1);

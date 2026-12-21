@@ -137,6 +137,7 @@
     "invalid": "Ei kelvollinen",
     "removeVariant": "Poista variantti {{name}}",
     "variantsHint": "Lisää vähintään kaksi mittasarjaa nähdäksesi, mikä niistä maksaa vähiten.",
+    "standardVariant": "Vakiomitat",
     "insert": "Lisää kustannusarvioon",
     "insertVariants": "Lisää variantit kustannusarvion variantteina",
     "undoInsert": "Kustannusresepti: {{name}}",

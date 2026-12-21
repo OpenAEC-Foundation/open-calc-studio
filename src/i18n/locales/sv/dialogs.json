@@ -137,6 +137,7 @@
     "invalid": "Inte giltig",
     "removeVariant": "Ta bort variant {{name}}",
     "variantsHint": "Lägg till två eller fler uppsättningar mått för att se vilken som kostar minst.",
+    "standardVariant": "Standardmått",
     "insert": "Lägg in i kalkyl",
     "insertVariants": "Lägg in varianter som kalkylvarianter",
     "undoInsert": "Kostnadsrecept: {{name}}",
