@@ -1045,7 +1045,8 @@ th.split-col-unit { text-align: center; }
 .measurement-surcharge-base {
   grid-column: span 3;
   color: var(--theme-text-secondary);
-  padding: 0 5px;
+  padding-inline: 12px 5px;
+  font-size: 10px;
   font-variant-numeric: tabular-nums;
   overflow: hidden;
   white-space: nowrap;
