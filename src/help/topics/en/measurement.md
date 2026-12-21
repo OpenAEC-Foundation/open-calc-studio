@@ -23,13 +23,37 @@ Measurement lines belong to an estimate item or a monitoring item. They are avai
 - A line with one filled field counts that number as typed.
 - Type a negative number for a deduction, such as a window opening in a wall.
 - The **Total** of all lines becomes the quantity of the item.
-- Under **Shape** you can choose a triangle, circle, cylinder and other shapes. The shape is multiplied by the count; for round shapes the diameter goes under **Length**.
+- Under **Line type** you can choose a triangle, circle, cylinder and other shapes. The shape is multiplied by the count; for round shapes the diameter goes under **Length**.
 - Type a line formula such as `=a*b*c/2` in the description, where a is the count, b the length, c the width and d the height.
-- Type `=` in a field and click a field of this or another item to refer to it.
+- Type `=` in a field to calculate with other lines or items; see below.
 
 You can paste a block from Excel into the lines: the columns are read as description, count, length, width and height.
 
 If you change the item quantity by hand, a warning shows that it differs from the total of the lines. Click **Use total** to take the total again.
+
+## Surcharge, such as cutting waste
+
+To add a percentage on top of the lines, such as 10% cutting waste on floor joists, use a surcharge line.
+
+1. Add a new line below the others.
+2. Click the **Line type** button before the description and choose **Surcharge %**.
+3. **Count** defaults to 10%. To change it to 20%, type `20` or `20%`.
+
+The line adds that percentage of all regular lines above it. A deduction, such as an opening, is subtracted first. For `10 % of 44.00 m`, the result is 4.40. If the lines above total zero, the surcharge is zero too. It updates when you change a line above. Subtotals and other surcharge lines do not count, so 10% cutting waste and 5% overlap are both taken over the same total.
+
+## Calculate with other lines
+
+Type `=` in a field and click what you want to use. The reference appears in brackets in the field and follows its source when that changes.
+
+| You click | In the field | Meaning |
+|---|---|---|
+| a field of this item | `[R1.L]` | the length of line 1 |
+| the **Partial** (result) of a line | `[R3]` | what line 3 adds up to |
+| another item | `[21.01.003]` | the quantity of that item |
+
+Drag across fields or partials to add them up: that gives `=SUM([R1]:[R3])`. Shift-click works too. Type `MIN` and `MAX` yourself. Empty fields and lines with only a description do not count.
+
+If the factor belongs to each line separately, use an own column instead. Click **+** in the header of the table, name the column, for example *Waste*, and fill in a factor per line, such as `1.1`. An own column multiplies the result of the line. An item has at most four own columns.
 
 ## Decimals
 

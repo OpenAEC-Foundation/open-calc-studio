@@ -232,6 +232,13 @@ export interface MeasurementLine {
    * niet mee in de hoeveelheid.
    */
   subtotal?: 'partial' | 'cumulative';
+  /**
+   * Toeslagregel (#198), zoals zaagverlies: dit percentage van de som van de
+   * gewone regels erboven. Het aantal is dan het percentage als factor (0,1)
+   * en de lengte die som, allebei bijgehouden door `applySurcharges`; zo
+   * leest een BC3-programma of een oudere versie een gewone regel.
+   */
+  surcharge?: number;
 }
 
 /** Eén vastgelegde veldwijziging op een CostItem (zie itemHistory.ts). */

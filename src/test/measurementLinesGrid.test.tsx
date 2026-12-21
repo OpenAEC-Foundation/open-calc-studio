@@ -533,6 +533,30 @@ describe('standaardvormen (#132)', () => {
     useAppStore.setState({ items: s().items.map((i) => (i.id === 'p' ? { ...i, unit: u } : i)) });
   });
 
+  it('toont de grondslag met eenheid en accepteert toeslagen met en zonder procentteken', async () => {
+    await lines({ id: 'l1', length: 46 }, { id: 'l2', count: -2 }, { id: 'l3', description: 'Zaagverlies' });
+    await act(async () => { shapeButton('l3').click(); });
+    await act(async () => { option('Surcharge %').click(); });
+    const input = cell('l3', 'count');
+    expect(shapeButton('l3').textContent).toBe('%');
+    expect(shapeButton('l3').title).toBe('Surcharge · % of the lines above');
+    expect(shapeButton('l3').getAttribute('aria-label')).toBe('Line type: Surcharge %');
+    expect(cell('l3', 'description').value).toBe('Zaagverlies');
+    expect(input.value).toBe('10');
+    expect(input.parentElement!.textContent).toBe('%');
+    expect(block()!.querySelector('.measurement-surcharge-base')!.textContent).toContain('of 44.00 m²');
+    expect(post().quantity).toBeCloseTo(48.4);
+    await type(input, '20%');
+    expect(post().quantity).toBeCloseTo(52.8);
+    await type(input, '12.5 %');
+    expect(post().quantity).toBeCloseTo(49.5);
+    await type(input, '5');
+    expect(post().quantity).toBeCloseTo(46.2);
+    await type(cell('l1', 'length'), '2');
+    expect(block()!.querySelector('.measurement-surcharge-base')!.textContent).toBe('Lines above total 0');
+    expect(post().quantity).toBe(0);
+  });
+
   it('een vorm kiezen zet de formule op die regel; een leeg aantal wordt 1', async () => {
     await unit('m³');
     await lines(
@@ -547,7 +571,7 @@ describe('standaardvormen (#132)', () => {
     // Had de regel geen formule, dan blijft de regel eronder zoals hij was (zoals bij een regelformule).
     expect(l2.expression).toBeUndefined();
     expect(post().quantity).toBeCloseTo(0.377 + 2.4, 3);
-    expect(shapeButton('l1').textContent).toBe('Cylinder');
+    expect(shapeButton('l1').title).toContain('Cylinder');
     // Breedte telt niet mee voor een cilinder; de lengte is de diameter.
     expect(cell('l1', 'width').classList.contains('measurement-unused')).toBe(true);
     expect(cell('l1', 'length').placeholder).toBe('ø');
@@ -559,9 +583,11 @@ describe('standaardvormen (#132)', () => {
       { id: 'l2', count: 2, length: 2, width: 3, expression: 'a*b*c/2' },
       { id: 'l3', count: 1, length: 2, width: 1, expression: 'a*b^2' },
     );
-    // Eerste regel van de reeks: icoon met naam; de regel eronder alleen het icoon.
-    expect(shapeButton('l1').textContent).toBe('Triangle');
-    expect(shapeButton('l2').textContent).toBe('');
+    for (const id of ['l1', 'l2']) {
+      expect(shapeButton(id).textContent).toBe('');
+      expect(shapeButton(id).querySelector('svg')).not.toBeNull();
+      expect(shapeButton(id).getAttribute('aria-label')).toContain('Triangle');
+    }
     await act(async () => { shapeButton('l1').click(); });
     await act(async () => { option('Circle').click(); });
     expect(post().measurementLines!.map((l) => l.expression)).toEqual(['a*p*b*b/4', 'a*p*b*b/4', 'a*b^2']);
@@ -613,10 +639,16 @@ describe('standaardvormen (#132)', () => {
   it('openen met het toetsenbord zet de focus in de lijst; pijltjes en Enter kiezen', async () => {
     await lines({ id: 'l1', count: 1, length: 2, width: 3 });
     const btn = shapeButton('l1');
+    expect(btn.title).toBe('Choose a line type');
     await act(async () => { btn.focus(); btn.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })); });
     const focused = () => document.activeElement as HTMLElement;
     expect(focused().classList.contains('measurement-shape-option')).toBe(true);
-    // Standaard staat bovenaan; één omlaag is de driehoek.
+    expect(focused()).toBe(option('Standard'));
+    expect(document.querySelector('.measurement-shape-option')).toBe(option('Surcharge %'));
+    await act(async () => { focused().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true })); });
+    expect(focused()).toBe(option('Surcharge %'));
+    await act(async () => { focused().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })); });
+    expect(focused()).toBe(option('Standard'));
     await act(async () => { focused().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })); });
     expect(focused().textContent).toContain('Triangle');
     await act(async () => { focused().click(); });
@@ -658,7 +690,7 @@ describe('standaardvormen (#132)', () => {
     await lines({ id: 'l1', count: 1, length: 2, width: 1, expression: 'a*b^2' }, { id: 'l2', count: 1, length: 2, width: 3, expression: 'a*b*c/2' });
     expect(node.querySelector('[data-ml="p:l1:shape"]')).toBeNull();
     expect(node.querySelector('[data-ml="p:l1:expression"]')).not.toBeNull();
-    expect(shapeButton('l2').textContent).toBe('Triangle');
+    expect(shapeButton('l2').getAttribute('aria-label')).toContain('Triangle');
     expect(node.querySelector('[data-ml="p:l2:expression"]')).toBeNull();
   });
 

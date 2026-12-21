@@ -47,6 +47,8 @@ export interface ExchangedMeasurementLine {
   formulas?: Partial<Record<MeasurementCell, string>>;
   expression?: string;
   subtotal?: 'partial' | 'cumulative';
+  /** Toeslagregel (#198): het percentage; aantal en lengte staan er als getal bij. */
+  surcharge?: number;
   /**
    * Uitkomst van de regel (bij een tussentotaal: wat het toont). Ontbreekt als
    * die niet eindig is (overloop bij absurde maten). Wordt bij lezen genegeerd.
@@ -90,6 +92,7 @@ export function exportMeasurementLines(lines: readonly MeasurementLine[], decima
     if (Object.keys(formulas).length > 0) out.formulas = formulas;
     if (line.expression) out.expression = line.expression;
     if (line.subtotal) out.subtotal = line.subtotal;
+    if (num(line.surcharge) !== null && !line.subtotal) out.surcharge = line.surcharge;
     const value = line.subtotal ? subtotalValue(lines, index, decimals) : lineValue(line, decimals);
     if (Number.isFinite(value)) out.value = value;
     return out;
@@ -143,6 +146,7 @@ export const IFCX_MEASUREMENT_SCHEMAS = {
               },
               expression: { dataType: 'String', optional: true },
               subtotal: { dataType: 'Enum', optional: true, enumRestrictions: { options: ['partial', 'cumulative'] } },
+              surcharge: { dataType: 'Real', optional: true },
               value: { dataType: 'Real', optional: true },
             },
           },
@@ -210,6 +214,7 @@ export function importMeasurementLines(raw: unknown, columns?: readonly Measurem
     const expression = typeof r.expression === 'string' ? normalizeLineExpression(r.expression) : null;
     if (expression) line.expression = expression;
     if (r.subtotal === 'partial' || r.subtotal === 'cumulative') line.subtotal = r.subtotal;
+    else if (num(r.surcharge) !== null) line.surcharge = num(r.surcharge)!;
     lines.push(line);
   }
   return lines.length > 0 ? lines : undefined;
