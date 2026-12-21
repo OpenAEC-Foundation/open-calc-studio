@@ -191,6 +191,7 @@ export default function RapportageTab() {
           <label className="rapport-props-row" title={t('rapportage.propShowQuantitiesHelp')}>
             <input
               type="checkbox"
+              title={t('rapportage.propShowQuantitiesHelp')}
               checked={reportShowQuantities}
               onChange={toggleReportShowQuantities}
             />
@@ -201,6 +202,7 @@ export default function RapportageTab() {
           <label className="rapport-props-row" title={t('rapportage.propMarkChangesHelp')}>
             <input
               type="checkbox"
+              title={t('rapportage.propMarkChangesHelp')}
               checked={!!schedule.reportShowChanges}
               onChange={() => setReportShowChanges(!schedule.reportShowChanges)}
             />
@@ -211,6 +213,7 @@ export default function RapportageTab() {
           <label className="rapport-props-row" title={t('rapportage.propChapterTotalsOnlyHelp')}>
             <input
               type="checkbox"
+              title={t('rapportage.propChapterTotalsOnlyHelp')}
               checked={!!schedule.reportChapterTotalsOnly}
               onChange={() => setSchedule({ reportChapterTotalsOnly: !schedule.reportChapterTotalsOnly })}
             />
@@ -221,6 +224,7 @@ export default function RapportageTab() {
           <label className="rapport-props-row" title={t('rapportage.propShowVerrekenbaarHelp')}>
             <input
               type="checkbox"
+              title={t('rapportage.propShowVerrekenbaarHelp')}
               checked={schedule.reportShowVerrekenbaar !== false}
               onChange={() => setSchedule({ reportShowVerrekenbaar: schedule.reportShowVerrekenbaar === false ? undefined : false })}
             />
@@ -231,6 +235,7 @@ export default function RapportageTab() {
           <label className="rapport-props-row" title={t('rapportage.propAmountsSubtotalsOnlyHelp')}>
             <input
               type="checkbox"
+              title={t('rapportage.propAmountsSubtotalsOnlyHelp')}
               checked={!!schedule.reportAmountsSubtotalsOnly}
               onChange={() => setSchedule({ reportAmountsSubtotalsOnly: !schedule.reportAmountsSubtotalsOnly })}
             />
@@ -238,8 +243,8 @@ export default function RapportageTab() {
               <strong>{t('rapportage.propAmountsSubtotalsOnly')}</strong>
             </span>
           </label>
-          <div className="rapport-props-row" style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-            <span style={{ minWidth: 120 }} title={t('rapportage.propHeaderHelp')}>
+          <div className="rapport-props-row" title={t('rapportage.propHeaderHelp')} style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <span style={{ minWidth: 120 }}>
               <strong>{t('rapportage.propHeader')}</strong>
             </span>
             <label style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 11 }}>

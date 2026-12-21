@@ -956,7 +956,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
                     </div>
                   </button>
                   {extensionImporters.map((imp) => (
-                    <button key={imp.id} className="bs-panel-option" title={imp.description || ''} onClick={() => handleExtensionImport(imp.id)}>
+                    <button key={imp.id} className="bs-panel-option" title={imp.description || undefined} onClick={() => handleExtensionImport(imp.id)}>
                       <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: imp.icon || ICONS.import }} />
                       <div className="bs-panel-option-text">
                         <strong>{imp.name}</strong>
