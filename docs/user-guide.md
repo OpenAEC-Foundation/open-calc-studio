@@ -1092,12 +1092,12 @@ The Review center checks the variant you are working in, including rows that are
 | **PDF source identity unverified** | Check | Imported measurements could not be matched to the drawing for certain. Compare drawing and revision. |
 | **External Excel reference not checked** | Info | Just a reminder that the Excel file outside the estimate was not looked at. |
 
-Errors come first in the list, then checks, then information.
+Issues are grouped by kind under one heading, with the count behind it. Errors come first, then checks, then information. Each row shows the quantity in the estimate, the value from the source and the difference between them; the difference is only shown when both use the same unit.
 
 ### Working through the issues
 
-1. Use the buttons **All**, **Prices**, **Sources** and **Units** to narrow the list.
-2. Click an issue. On the right you see what is wrong, the row, its current quantity and, for source issues, the value of the source and the [quantity origin](#where-a-quantity-comes-from).
+1. Narrow the list by clicking **All**, **Prices**, **Sources** or **Units** at the top. The number below is the count of issues; **Rows affected** tells how many estimate rows have at least one issue.
+2. Click a row in the table. On the right you see what is wrong, which row it is about and, for source issues, which source the quantity comes from (see [quantity origin](#where-a-quantity-comes-from)).
 3. Click **Show row** to jump to that row in the estimate and fix it there.
 4. Click **Back to review center** in the bar above the estimate to return to the list.
 
@@ -1105,7 +1105,7 @@ When you have fixed a row, its issue disappears from the list by itself.
 
 ### Other checks from here
 
-At the top of the Review center you also find **Review price updates**, to read a newer version of a price catalogue and choose which price changes to take over; prices you changed yourself are kept (see [Price libraries](#price-libraries)), and **Compare source revisions**, to compare an old and a new version of a drawing or model and see which linked rows change.
+At the top right of the Review center you also find **Review price updates**, to read a newer version of a price catalogue and choose which price changes to take over; prices you changed yourself are kept (see [Price libraries](#price-libraries)), and **Compare source revisions**, to compare an old and a new version of a drawing or model and see which linked rows change.
 
 ## The estimating assistant
 

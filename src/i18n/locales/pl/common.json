@@ -1383,7 +1383,6 @@
     "title": "Centrum przeglądu",
     "badge": "Uwagi z przeglądu: {{count}}",
     "summary": "{{count}} uwag w {{affected}} z {{rows}} wierszy kosztorysu",
-    "scope": "Sprawdza aktywny wariant, łącznie ze zwiniętymi wierszami.",
     "filterLabel": "Kategoria przeglądu",
     "filters": {
       "all": "Wszystkie",
@@ -1393,14 +1392,10 @@
     },
     "issueList": "Uwagi z przeglądu",
     "details": "Wybrana uwaga",
-    "open": "Otwórz",
     "row": "Wiersz kosztorysu",
-    "quantity": "Bieżąca ilość",
-    "sourceValue": "Wartość źródłowa",
     "showRow": "Pokaż wiersz {{number}}",
     "back": "Powrót do centrum przeglądu",
     "selected": "Wybrano z przeglądu: wiersz {{number}}",
-    "readOnly": "Te kontrole nie zmieniają ilości ani cen. Ceny rynkowe i zewnętrzne pliki Excel nie są weryfikowane.",
     "empty": "Te kontrole nie wykryły żadnych uwag.",
     "emptyFilter": "Brak uwag w tej kategorii.",
     "showMore": "Pokaż więcej (pozostało {{count}})",
@@ -1437,7 +1432,16 @@
         "detail": "Eksport pomiarów nie ma zweryfikowanego skrótu PDF. Sprawdź rysunek i rewizję przed użyciem tej ilości."
       }
     },
-    "mobile": "Przegląd"
+    "mobile": "Przegląd",
+    "affected": "Dotknięte wiersze",
+    "ofRows": "z {{rows}}",
+    "columns": {
+      "row": "Wiersz",
+      "description": "Opis",
+      "estimate": "Kosztorys",
+      "source": "Źródło",
+      "difference": "Różnica"
+    }
   },
   "shell": {
     "review": "Centrum przeglądu"

@@ -1379,7 +1379,6 @@
     "title": "Controlecentrum",
     "badge": "{{count}} controlemeldingen",
     "summary": "{{count}} meldingen in {{affected}} van {{rows}} begrotingsregels",
-    "scope": "Controleert de actieve variant, inclusief ingeklapte regels.",
     "filterLabel": "Type controle",
     "filters": {
       "all": "Alles",
@@ -1389,14 +1388,10 @@
     },
     "issueList": "Controlemeldingen",
     "details": "Geselecteerde melding",
-    "open": "Openstaand",
     "row": "Begrotingsregel",
-    "quantity": "Huidige hoeveelheid",
-    "sourceValue": "Bronwaarde",
     "showRow": "Toon regel {{number}}",
     "back": "Terug naar controlecentrum",
     "selected": "Geselecteerd vanuit controle: regel {{number}}",
-    "readOnly": "Deze controles wijzigen geen hoeveelheden of prijzen. Marktprijzen en externe Excel-bestanden worden niet geverifieerd.",
     "empty": "Geen meldingen gevonden met deze controles.",
     "emptyFilter": "Geen meldingen in deze categorie.",
     "showMore": "Meer tonen (nog {{count}})",
@@ -1433,7 +1428,16 @@
         "detail": "Deze meetexport bevat geen gecontroleerde PDF-hash. Controleer de tekening en revisie voordat je de hoeveelheid gebruikt."
       }
     },
-    "mobile": "Controle"
+    "mobile": "Controle",
+    "affected": "Regels geraakt",
+    "ofRows": "van {{rows}}",
+    "columns": {
+      "row": "Regel",
+      "description": "Omschrijving",
+      "estimate": "Begroting",
+      "source": "Bron",
+      "difference": "Verschil"
+    }
   },
   "shell": {
     "review": "Controlecentrum"

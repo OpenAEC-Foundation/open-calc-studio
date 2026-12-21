@@ -1379,7 +1379,6 @@
     "title": "Centre de contrôle",
     "badge": "{{count}} points à contrôler",
     "summary": "{{count}} points dans {{affected}} des {{rows}} lignes de devis",
-    "scope": "Contrôle la variante active, lignes réduites comprises.",
     "filterLabel": "Catégorie de contrôle",
     "filters": {
       "all": "Tous",
@@ -1389,14 +1388,10 @@
     },
     "issueList": "Points à contrôler",
     "details": "Point sélectionné",
-    "open": "Ouvrir",
     "row": "Ligne de devis",
-    "quantity": "Quantité actuelle",
-    "sourceValue": "Valeur source",
     "showRow": "Afficher la ligne {{number}}",
     "back": "Retour au centre de contrôle",
     "selected": "Sélectionné depuis le contrôle : ligne {{number}}",
-    "readOnly": "Ces contrôles ne modifient ni les quantités ni les prix. Les prix du marché et les fichiers Excel externes ne sont pas vérifiés.",
     "empty": "Aucun point relevé par ces contrôles.",
     "emptyFilter": "Aucun point dans cette catégorie.",
     "showMore": "Afficher plus ({{count}} restants)",
@@ -1433,7 +1428,16 @@
         "detail": "L'export des mesures n'a pas de hachage PDF vérifié. Vérifiez le plan et la révision avant d'utiliser la quantité."
       }
     },
-    "mobile": "Contrôle"
+    "mobile": "Contrôle",
+    "affected": "Lignes concernées",
+    "ofRows": "sur {{rows}}",
+    "columns": {
+      "row": "Ligne",
+      "description": "Description",
+      "estimate": "Devis",
+      "source": "Source",
+      "difference": "Écart"
+    }
   },
   "shell": {
     "review": "Centre de contrôle"

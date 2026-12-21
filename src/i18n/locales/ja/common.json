@@ -1379,7 +1379,6 @@
     "title": "レビューセンター",
     "badge": "レビュー項目 {{count}} 件",
     "summary": "積算行 {{rows}} 行中 {{affected}} 行に {{count}} 件の項目",
-    "scope": "折りたたまれた行を含め、アクティブなバリアントを検査します。",
     "filterLabel": "レビュー区分",
     "filters": {
       "all": "すべて",
@@ -1389,14 +1388,10 @@
     },
     "issueList": "レビュー項目",
     "details": "選択中の項目",
-    "open": "開く",
     "row": "積算行",
-    "quantity": "現在の数量",
-    "sourceValue": "ソース値",
     "showRow": "行 {{number}} を表示",
     "back": "レビューセンターに戻る",
     "selected": "レビューから選択：行 {{number}}",
-    "readOnly": "これらの検査では数量や価格は変更されません。市場価格と外部 Excel ファイルは検証しません。",
     "empty": "これらの検査で問題は見つかりませんでした。",
     "emptyFilter": "この区分には項目がありません。",
     "showMore": "さらに表示（残り {{count}} 件）",
@@ -1433,7 +1428,16 @@
         "detail": "計測エクスポートに検証済みの PDF ハッシュがありません。数量を使用する前に図面と改訂版を確認してください。"
       }
     },
-    "mobile": "レビュー"
+    "mobile": "レビュー",
+    "affected": "該当する行",
+    "ofRows": "{{rows}} 行中",
+    "columns": {
+      "row": "行",
+      "description": "説明",
+      "estimate": "見積",
+      "source": "ソース",
+      "difference": "差異"
+    }
   },
   "shell": {
     "review": "レビューセンター"

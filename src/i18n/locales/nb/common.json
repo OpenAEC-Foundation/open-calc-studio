@@ -1379,7 +1379,6 @@
     "title": "Kontrollsenter",
     "badge": "{{count}} kontrollpunkter",
     "summary": "{{count}} kontrollpunkter i {{affected}} av {{rows}} kalkylelinjer",
-    "scope": "Kontrollerer den aktive varianten, inkludert skjulte linjer.",
     "filterLabel": "Kontrollkategori",
     "filters": {
       "all": "Alle",
@@ -1389,14 +1388,10 @@
     },
     "issueList": "Kontrollpunkter",
     "details": "Valgt kontrollpunkt",
-    "open": "Åpne",
     "row": "Kalkylelinje",
-    "quantity": "Gjeldende mengde",
-    "sourceValue": "Kildeverdi",
     "showRow": "Vis linje {{number}}",
     "back": "Tilbake til kontrollsenteret",
     "selected": "Valgt fra kontrollen: linje {{number}}",
-    "readOnly": "Disse kontrollene endrer ikke mengder eller priser. Markedspriser og eksterne Excel-filer verifiseres ikke.",
     "empty": "Kontrollene fant ingen avvik.",
     "emptyFilter": "Ingen kontrollpunkter i denne kategorien.",
     "showMore": "Vis flere ({{count}} gjenstår)",
@@ -1433,7 +1428,16 @@
         "detail": "Måleeksporten har ingen bekreftet PDF-hash. Kontroller tegningen og revisjonen før du bruker mengden."
       }
     },
-    "mobile": "Kontroll"
+    "mobile": "Kontroll",
+    "affected": "Berørte linjer",
+    "ofRows": "av {{rows}}",
+    "columns": {
+      "row": "Linje",
+      "description": "Beskrivelse",
+      "estimate": "Kalkyle",
+      "source": "Kilde",
+      "difference": "Differanse"
+    }
   },
   "shell": {
     "review": "Kontrollsenter"

@@ -1379,7 +1379,6 @@
     "title": "审核中心",
     "badge": "{{count}} 个审核问题",
     "summary": "{{rows}} 个预算行中有 {{affected}} 行存在 {{count}} 个问题",
-    "scope": "检查活动方案，包括已折叠的行。",
     "filterLabel": "审核类别",
     "filters": {
       "all": "全部",
@@ -1389,14 +1388,10 @@
     },
     "issueList": "审核问题",
     "details": "选中的问题",
-    "open": "打开",
     "row": "预算行",
-    "quantity": "当前工程量",
-    "sourceValue": "来源值",
     "showRow": "显示第 {{number}} 行",
     "back": "返回审核中心",
     "selected": "从审核中选中：第 {{number}} 行",
-    "readOnly": "这些检查不会更改工程量或价格。不会核实市场价格和外部 Excel 文件。",
     "empty": "这些检查未发现问题。",
     "emptyFilter": "此类别中没有问题。",
     "showMore": "显示更多（还剩 {{count}} 个）",
@@ -1433,7 +1428,16 @@
         "detail": "该测量导出没有经验证的 PDF 哈希值。使用此工程量前请复核图纸和版本。"
       }
     },
-    "mobile": "审核"
+    "mobile": "审核",
+    "affected": "受影响的行",
+    "ofRows": "共 {{rows}} 行",
+    "columns": {
+      "row": "行",
+      "description": "描述",
+      "estimate": "预算",
+      "source": "来源",
+      "difference": "差异"
+    }
   },
   "shell": {
     "review": "审核中心"

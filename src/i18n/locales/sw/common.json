@@ -1379,7 +1379,6 @@
     "title": "Kituo cha ukaguzi",
     "badge": "Masuala {{count}} ya ukaguzi",
     "summary": "Masuala {{count}} katika safu {{affected}} kati ya {{rows}} za makadirio",
-    "scope": "Hukagua toleo linalotumika, pamoja na safu zilizokunjwa.",
     "filterLabel": "Kategoria ya ukaguzi",
     "filters": {
       "all": "Zote",
@@ -1389,14 +1388,10 @@
     },
     "issueList": "Masuala ya ukaguzi",
     "details": "Suala lililochaguliwa",
-    "open": "Fungua",
     "row": "Safu ya makadirio",
-    "quantity": "Kiasi cha sasa",
-    "sourceValue": "Thamani ya chanzo",
     "showRow": "Onyesha safu {{number}}",
     "back": "Rudi kwenye kituo cha ukaguzi",
     "selected": "Imechaguliwa kutoka ukaguzi: safu {{number}}",
-    "readOnly": "Ukaguzi huu haubadilishi viasi wala bei. Bei za soko na faili za Excel za nje hazithibitishwi.",
     "empty": "Hakuna masuala yaliyopatikana na ukaguzi huu.",
     "emptyFilter": "Hakuna masuala katika kategoria hii.",
     "showMore": "Onyesha zaidi ({{count}} zimebaki)",
@@ -1433,7 +1428,16 @@
         "detail": "Uhamishaji wa vipimo hauna hashi ya PDF iliyothibitishwa. Pitia mchoro na marudio kabla ya kutumia kiasi."
       }
     },
-    "mobile": "Ukaguzi"
+    "mobile": "Ukaguzi",
+    "affected": "Mistari iliyoathirika",
+    "ofRows": "kati ya {{rows}}",
+    "columns": {
+      "row": "Mstari",
+      "description": "Maelezo",
+      "estimate": "Makadirio",
+      "source": "Chanzo",
+      "difference": "Tofauti"
+    }
   },
   "shell": {
     "review": "Kituo cha ukaguzi"

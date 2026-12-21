@@ -1379,7 +1379,6 @@
     "title": "Pusat semakan",
     "badge": "{{count}} isu semakan",
     "summary": "{{count}} isu dalam {{affected}} daripada {{rows}} baris anggaran",
-    "scope": "Menyemak varian aktif, termasuk baris yang diruntuhkan.",
     "filterLabel": "Kategori semakan",
     "filters": {
       "all": "Semua",
@@ -1389,14 +1388,10 @@
     },
     "issueList": "Isu semakan",
     "details": "Isu dipilih",
-    "open": "Buka",
     "row": "Baris anggaran",
-    "quantity": "Kuantiti semasa",
-    "sourceValue": "Nilai sumber",
     "showRow": "Papar baris {{number}}",
     "back": "Kembali ke pusat semakan",
     "selected": "Dipilih daripada semakan: baris {{number}}",
-    "readOnly": "Semakan ini tidak mengubah kuantiti atau harga. Harga pasaran dan fail Excel luaran tidak disahkan.",
     "empty": "Tiada isu ditemui oleh semakan ini.",
     "emptyFilter": "Tiada isu dalam kategori ini.",
     "showMore": "Papar lagi (baki {{count}})",
@@ -1433,7 +1428,16 @@
         "detail": "Eksport ukuran tiada cincang PDF yang disahkan. Semak lukisan dan revisi sebelum menggunakan kuantiti tersebut."
       }
     },
-    "mobile": "Semakan"
+    "mobile": "Semakan",
+    "affected": "Baris terjejas",
+    "ofRows": "daripada {{rows}}",
+    "columns": {
+      "row": "Baris",
+      "description": "Keterangan",
+      "estimate": "Anggaran",
+      "source": "Sumber",
+      "difference": "Perbezaan"
+    }
   },
   "shell": {
     "review": "Pusat semakan"

@@ -1379,7 +1379,6 @@
     "title": "Centro de revisão",
     "badge": "{{count}} questões de revisão",
     "summary": "{{count}} questões em {{affected}} de {{rows}} linhas do orçamento",
-    "scope": "Verifica a variante ativa, incluindo as linhas reduzidas.",
     "filterLabel": "Categoria de revisão",
     "filters": {
       "all": "Todas",
@@ -1389,14 +1388,10 @@
     },
     "issueList": "Questões de revisão",
     "details": "Questão selecionada",
-    "open": "Abrir",
     "row": "Linha do orçamento",
-    "quantity": "Quantidade atual",
-    "sourceValue": "Valor de origem",
     "showRow": "Mostrar a linha {{number}}",
     "back": "Voltar ao centro de revisão",
     "selected": "Selecionada a partir da revisão: linha {{number}}",
-    "readOnly": "Estas verificações não alteram quantidades nem preços. Os preços de mercado e os ficheiros Excel externos não são verificados.",
     "empty": "Estas verificações não encontraram questões.",
     "emptyFilter": "Nenhuma questão nesta categoria.",
     "showMore": "Mostrar mais ({{count}} restantes)",
@@ -1433,7 +1428,16 @@
         "detail": "A exportação de medições não tem um hash de PDF verificado. Reveja o desenho e a revisão antes de utilizar a quantidade."
       }
     },
-    "mobile": "Revisão"
+    "mobile": "Revisão",
+    "affected": "Linhas afetadas",
+    "ofRows": "de {{rows}}",
+    "columns": {
+      "row": "Linha",
+      "description": "Descrição",
+      "estimate": "Orçamento",
+      "source": "Fonte",
+      "difference": "Diferença"
+    }
   },
   "shell": {
     "review": "Centro de revisão"

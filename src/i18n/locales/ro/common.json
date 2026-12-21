@@ -1381,7 +1381,6 @@
     "title": "Centru de verificare",
     "badge": "{{count}} probleme de verificat",
     "summary": "{{count}} probleme în {{affected}} din {{rows}} rânduri de deviz",
-    "scope": "Verifică varianta activă, inclusiv rândurile restrânse.",
     "filterLabel": "Categorie de verificare",
     "filters": {
       "all": "Toate",
@@ -1391,14 +1390,10 @@
     },
     "issueList": "Probleme de verificat",
     "details": "Problema selectată",
-    "open": "Deschidere",
     "row": "Rând de deviz",
-    "quantity": "Cantitatea curentă",
-    "sourceValue": "Valoarea sursei",
     "showRow": "Afișare rândul {{number}}",
     "back": "Înapoi la centrul de verificare",
     "selected": "Selectat din verificare: rândul {{number}}",
-    "readOnly": "Aceste verificări nu modifică cantitățile sau prețurile. Prețurile pieței și fișierele Excel externe nu sunt verificate.",
     "empty": "Aceste verificări nu au găsit nicio problemă.",
     "emptyFilter": "Nicio problemă în această categorie.",
     "showMore": "Afișare mai multe ({{count}} rămase)",
@@ -1435,7 +1430,16 @@
         "detail": "Exportul de măsurători nu are un hash PDF verificat. Verificați planșa și revizia înainte de a folosi cantitatea."
       }
     },
-    "mobile": "Verificare"
+    "mobile": "Verificare",
+    "affected": "Rânduri afectate",
+    "ofRows": "din {{rows}}",
+    "columns": {
+      "row": "Rând",
+      "description": "Descriere",
+      "estimate": "Deviz",
+      "source": "Sursă",
+      "difference": "Diferență"
+    }
   },
   "shell": {
     "review": "Centru de verificare"

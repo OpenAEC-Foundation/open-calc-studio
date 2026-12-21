@@ -1409,7 +1409,6 @@
     "title": "Review center",
     "badge": "{{count}} review issues",
     "summary": "{{count}} issues in {{affected}} of {{rows}} estimate rows",
-    "scope": "Checks the active variant, including collapsed rows.",
     "filterLabel": "Review category",
     "filters": {
       "all": "All",
@@ -1419,14 +1418,10 @@
     },
     "issueList": "Review issues",
     "details": "Selected issue",
-    "open": "Open",
     "row": "Estimate row",
-    "quantity": "Current quantity",
-    "sourceValue": "Source value",
     "showRow": "Show row {{number}}",
     "back": "Back to review center",
     "selected": "Selected from review: row {{number}}",
-    "readOnly": "These checks do not change quantities or prices. Market prices and external Excel files are not verified.",
     "empty": "No issues found by these checks.",
     "emptyFilter": "No issues in this category.",
     "showMore": "Show more ({{count}} remaining)",
@@ -1463,7 +1458,16 @@
         "detail": "The measurement export has no verified PDF hash. Review the drawing and revision before using the quantity."
       }
     },
-    "mobile": "Review"
+    "mobile": "Review",
+    "affected": "Rows affected",
+    "ofRows": "of {{rows}}",
+    "columns": {
+      "row": "Row",
+      "description": "Description",
+      "estimate": "Estimate",
+      "source": "Source",
+      "difference": "Difference"
+    }
   },
   "shell": {
     "review": "Review center"

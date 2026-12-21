@@ -42,7 +42,7 @@ export function QuantityOriginCard({ item, onNavigate, allowNavigate = true }: {
       {!!source.elementIds?.length && <span>{source.elementIds.map(id => `#${id}`).join(', ')}</span>}
       {allowNavigate && origin.source === 'pdf' && origin.status !== 'missing' && <button type="button" className="oa-button oa-button--quiet oa-button--compact" onClick={() => void navigate(index)}>{uiText('origin.open', 'Open source')}</button>}
     </li>)}</ul></details>}
-    {origin.formula && <div><span className="oa-mono-label">{uiText('origin.formula', 'Calculation / reference')}</span><code>{origin.formula}</code></div>}
+    {origin.formula && origin.formula !== origin.label && <div><span className="oa-mono-label">{uiText('origin.formula', 'Calculation / reference')}</span><code>{origin.formula}</code></div>}
     {origin.captured?.capturedAt && <p className="oa-secondary">{uiText('origin.captured', 'Linked on {{date}} · source value {{value}} {{unit}}', { date: new Date(origin.captured.capturedAt).toLocaleString(i18n.language || 'en'), value: number(origin.captured.value), unit: origin.captured.unit })}</p>}
     {allowNavigate && item.quantityLink && origin.source !== 'pdf' && origin.status !== 'missing' && <button type="button" className="oa-button" onClick={() => void navigate(0)}>{uiText('origin.open', 'Open source')}</button>}
     {error && <p role="alert">{error}</p>}

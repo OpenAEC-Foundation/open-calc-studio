@@ -1379,7 +1379,6 @@
     "title": "İnceleme merkezi",
     "badge": "{{count}} inceleme bulgusu",
     "summary": "{{rows}} keşif satırının {{affected}} tanesinde {{count}} bulgu",
-    "scope": "Daraltılmış satırlar dahil etkin varyantı denetler.",
     "filterLabel": "İnceleme kategorisi",
     "filters": {
       "all": "Tümü",
@@ -1389,14 +1388,10 @@
     },
     "issueList": "İnceleme bulguları",
     "details": "Seçili bulgu",
-    "open": "Aç",
     "row": "Keşif satırı",
-    "quantity": "Geçerli miktar",
-    "sourceValue": "Kaynak değeri",
     "showRow": "Satır {{number}} göster",
     "back": "İnceleme merkezine dön",
     "selected": "İncelemeden seçildi: satır {{number}}",
-    "readOnly": "Bu denetimler miktarları veya fiyatları değiştirmez. Piyasa fiyatları ve harici Excel dosyaları doğrulanmaz.",
     "empty": "Bu denetimlerde bulgu saptanmadı.",
     "emptyFilter": "Bu kategoride bulgu yok.",
     "showMore": "Daha fazla göster ({{count}} kaldı)",
@@ -1433,7 +1428,16 @@
         "detail": "Ölçüm dışa aktarımında doğrulanmış PDF özeti (hash) yok. Miktarı kullanmadan önce çizimi ve revizyonu inceleyin."
       }
     },
-    "mobile": "İnceleme"
+    "mobile": "İnceleme",
+    "affected": "Etkilenen satırlar",
+    "ofRows": "/ {{rows}}",
+    "columns": {
+      "row": "Satır",
+      "description": "Açıklama",
+      "estimate": "Keşif",
+      "source": "Kaynak",
+      "difference": "Fark"
+    }
   },
   "shell": {
     "review": "İnceleme merkezi"

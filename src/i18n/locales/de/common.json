@@ -1379,7 +1379,6 @@
     "title": "Prüfzentrum",
     "badge": "{{count}} Prüfhinweise",
     "summary": "{{count}} Hinweise in {{affected}} von {{rows}} Kalkulationszeilen",
-    "scope": "Prüft die aktive Variante, einschließlich eingeklappter Zeilen.",
     "filterLabel": "Prüfkategorie",
     "filters": {
       "all": "Alle",
@@ -1389,14 +1388,10 @@
     },
     "issueList": "Prüfhinweise",
     "details": "Ausgewählter Hinweis",
-    "open": "Öffnen",
     "row": "Kalkulationszeile",
-    "quantity": "Aktuelle Menge",
-    "sourceValue": "Quellwert",
     "showRow": "Zeile {{number}} anzeigen",
     "back": "Zurück zum Prüfzentrum",
     "selected": "Aus der Prüfung ausgewählt: Zeile {{number}}",
-    "readOnly": "Diese Prüfungen ändern keine Mengen oder Preise. Marktpreise und externe Excel-Dateien werden nicht geprüft.",
     "empty": "Diese Prüfungen haben keine Hinweise ergeben.",
     "emptyFilter": "Keine Hinweise in dieser Kategorie.",
     "showMore": "Mehr anzeigen ({{count}} weitere)",
@@ -1433,7 +1428,16 @@
         "detail": "Der Messungsexport hat keinen geprüften PDF-Hash. Prüfen Sie Zeichnung und Revision, bevor Sie die Menge verwenden."
       }
     },
-    "mobile": "Prüfung"
+    "mobile": "Prüfung",
+    "affected": "Betroffene Zeilen",
+    "ofRows": "von {{rows}}",
+    "columns": {
+      "row": "Zeile",
+      "description": "Beschreibung",
+      "estimate": "Kalkulation",
+      "source": "Quelle",
+      "difference": "Differenz"
+    }
   },
   "shell": {
     "review": "Prüfzentrum"

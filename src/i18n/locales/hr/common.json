@@ -1380,7 +1380,6 @@
     "title": "Centar za provjeru",
     "badge": "{{count}} nalaza provjere",
     "summary": "{{count}} nalaza u {{affected}} od {{rows}} redaka troškovnika",
-    "scope": "Provjerava aktivnu varijantu, uključujući sažete retke.",
     "filterLabel": "Kategorija provjere",
     "filters": {
       "all": "Sve",
@@ -1390,14 +1389,10 @@
     },
     "issueList": "Nalazi provjere",
     "details": "Odabrani nalaz",
-    "open": "Otvori",
     "row": "Redak troškovnika",
-    "quantity": "Trenutačna količina",
-    "sourceValue": "Izvorna vrijednost",
     "showRow": "Prikaži redak {{number}}",
     "back": "Natrag u centar za provjeru",
     "selected": "Odabrano iz provjere: redak {{number}}",
-    "readOnly": "Ove provjere ne mijenjaju količine ni cijene. Tržišne cijene i vanjske Excel datoteke se ne provjeravaju.",
     "empty": "Ove provjere nisu pronašle nalaze.",
     "emptyFilter": "Nema nalaza u ovoj kategoriji.",
     "showMore": "Prikaži više (još {{count}})",
@@ -1434,7 +1429,16 @@
         "detail": "Izvoz mjerenja nema provjereni PDF hash. Pregledajte nacrt i reviziju prije korištenja količine."
       }
     },
-    "mobile": "Provjera"
+    "mobile": "Provjera",
+    "affected": "Zahvaćeni redci",
+    "ofRows": "od {{rows}}",
+    "columns": {
+      "row": "Redak",
+      "description": "Opis",
+      "estimate": "Troškovnik",
+      "source": "Izvor",
+      "difference": "Razlika"
+    }
   },
   "shell": {
     "review": "Centar za provjeru"

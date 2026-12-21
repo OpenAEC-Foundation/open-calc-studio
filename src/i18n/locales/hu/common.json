@@ -1379,7 +1379,6 @@
     "title": "Ellenőrzőközpont",
     "badge": "{{count}} ellenőrzési probléma",
     "summary": "{{count}} probléma {{affected}} / {{rows}} költségvetési sorban",
-    "scope": "Az aktív változatot ellenőrzi, az összecsukott sorokkal együtt.",
     "filterLabel": "Ellenőrzési kategória",
     "filters": {
       "all": "Mind",
@@ -1389,14 +1388,10 @@
     },
     "issueList": "Ellenőrzési problémák",
     "details": "Kijelölt probléma",
-    "open": "Megnyitás",
     "row": "Költségvetési sor",
-    "quantity": "Jelenlegi mennyiség",
-    "sourceValue": "Forrásérték",
     "showRow": "{{number}}. sor megjelenítése",
     "back": "Vissza az ellenőrzőközpontba",
     "selected": "Kijelölve az ellenőrzésből: {{number}}. sor",
-    "readOnly": "Ezek az ellenőrzések nem módosítják a mennyiségeket vagy az árakat. A piaci árak és a külső Excel-fájlok nem kerülnek ellenőrzésre.",
     "empty": "Az ellenőrzések nem találtak problémát.",
     "emptyFilter": "Ebben a kategóriában nincs probléma.",
     "showMore": "Továbbiak ({{count}} hátravan)",
@@ -1433,7 +1428,16 @@
         "detail": "A mérésexportnak nincs ellenőrzött PDF-hash-e. A mennyiség használata előtt ellenőrizze a rajzot és a revíziót."
       }
     },
-    "mobile": "Ellenőrzés"
+    "mobile": "Ellenőrzés",
+    "affected": "Érintett sorok",
+    "ofRows": "/ {{rows}}",
+    "columns": {
+      "row": "Sor",
+      "description": "Leírás",
+      "estimate": "Költségvetés",
+      "source": "Forrás",
+      "difference": "Eltérés"
+    }
   },
   "shell": {
     "review": "Ellenőrzőközpont"

@@ -1383,7 +1383,6 @@
     "title": "Kontrolné centrum",
     "badge": "{{count}} kontrolných zistení",
     "summary": "{{count}} zistení v {{affected}} z {{rows}} riadkov rozpočtu",
-    "scope": "Kontroluje aktívny variant vrátane zbalených riadkov.",
     "filterLabel": "Kategória kontroly",
     "filters": {
       "all": "Všetko",
@@ -1393,14 +1392,10 @@
     },
     "issueList": "Kontrolné zistenia",
     "details": "Vybrané zistenie",
-    "open": "Otvoriť",
     "row": "Riadok rozpočtu",
-    "quantity": "Aktuálne množstvo",
-    "sourceValue": "Zdrojová hodnota",
     "showRow": "Zobraziť riadok {{number}}",
     "back": "Späť do kontrolného centra",
     "selected": "Vybrané z kontroly: riadok {{number}}",
-    "readOnly": "Tieto kontroly nemenia množstvá ani ceny. Trhové ceny a externé súbory Excel sa neoverujú.",
     "empty": "Tieto kontroly nenašli žiadne zistenia.",
     "emptyFilter": "V tejto kategórii nie sú žiadne zistenia.",
     "showMore": "Zobraziť viac (zostáva {{count}})",
@@ -1437,7 +1432,16 @@
         "detail": "Export meraní nemá overený hash PDF. Pred použitím množstva skontrolujte výkres a revíziu."
       }
     },
-    "mobile": "Kontrola"
+    "mobile": "Kontrola",
+    "affected": "Dotknuté riadky",
+    "ofRows": "z {{rows}}",
+    "columns": {
+      "row": "Riadok",
+      "description": "Popis",
+      "estimate": "Rozpočet",
+      "source": "Zdroj",
+      "difference": "Rozdiel"
+    }
   },
   "shell": {
     "review": "Kontrolné centrum"
