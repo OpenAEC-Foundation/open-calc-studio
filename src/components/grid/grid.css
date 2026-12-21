@@ -197,7 +197,7 @@ html.cursor-col-resizing * { cursor: col-resize !important; }
   container-type: inline-size;
 }
 .hm-page {
-  max-width: 1280px;
+  /* Fills the view: on a large screen the panels grow instead of leaving empty sides. */
   margin: 0 auto;
   display: flex;
   flex-direction: column;
