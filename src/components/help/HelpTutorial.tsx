@@ -244,7 +244,12 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
     const size = { width: card.offsetWidth, height: card.offsetHeight };
     const view = { width: window.innerWidth / scale, height: window.innerHeight / scale };
     const rtl = getComputedStyle(card).direction === 'rtl';
-    const next = cornerPlace(size, view, rtl, box && !inDialog ? box : null);
+    // The corner sits above the bars at the bottom (the sheet tabs and the status bar), not over them.
+    const floor = [...document.querySelectorAll<HTMLElement>('.subsheet-tab-bar, .status-bar')]
+      .map((bar) => bar.getBoundingClientRect())
+      .filter((rect) => rect.height > 0 && rect.top > window.innerHeight / 2)
+      .reduce((top, rect) => Math.min(top, rect.top / scale), view.height);
+    const next = cornerPlace(size, { width: view.width, height: floor }, rtl, box && !inDialog ? box : null);
     setPosition((current) => (current && current.top === next.top && current.left === next.left ? current : next));
     // A dragged card keeps its place, but never ends up outside the window (a taller card, a smaller window).
     setMoved((current) => {

@@ -485,6 +485,18 @@ describe('the steps of "Hours and markups"', () => {
     s().updateItem(line.id, 'labourRate', null);
     s().updateItem(line.id, 'tariefGroep', 'A');
     expect(missing('values')).toBeNull();
+    // The fitting of the door: typed as hours, the app puts it in group A itself.
+    expect(missing('fitting')).toBe('select');
+    const door = find('Sliding door')!;
+    s().setActiveCell(0, 0, door.id);
+    const fit = s().addRegel(door.id);
+    s().updateItem(fit, 'description', 'Fitting the door');
+    s().updateItem(fit, 'resourceType', 'arbeid');
+    s().updateItem(fit, 'unit', 'uur');
+    expect(missing('fitting')).toBe('quantity');
+    s().updateItem(fit, 'quantity', 4);
+    expect(missing('fitting')).toBeNull();
+    expect(find('Fitting the door')).toMatchObject({ tariefGroep: 'A', normQuantity: 1 });
     // The hours screen: open it, then the rate.
     expect(missing('rate')).toBe('open');
     s().setActiveContentTab('urenstaart');
@@ -492,7 +504,46 @@ describe('the steps of "Hours and markups"', () => {
     s().updateTarieven({ A: 55, B: 43, C: 82 });
     expect(missing('rate')).toBeNull();
     expect(find('Bricklaying')!.total).toBeCloseTo(1276, 2);
+    expect(find('Fitting the door')!.total).toBeCloseTo(220, 2);
     expect(missing('markups')).toBe('overhead');
+  });
+});
+
+describe('the steps of "The quotation"', () => {
+  const steps = tutorialSteps('report');
+  const checked = steps.filter((step) => step.tasks);
+  const byId = Object.fromEntries(steps.map((step) => [step.id, step]));
+  const en = tutorialText('report', 'en')!.examples;
+  const missing = (id: string) => openTask(byId[id], currentEstimate(), en);
+
+  it('starts from the whole estimate, and its price is the one on the last card', () => {
+    openPracticeEstimate();
+    prepareTutorial('report', 'en');
+    const vat = s().items.find((item) => item.rowType === 'staart_btw')!;
+    const incl = estimateTotals(s().items).excl + vat.total;
+    const money = (value: number, locale: string) => value.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    expect(tutorialText('report', 'en')!.steps.total.text, `incl ${incl}`).toContain(money(incl, 'en-GB'));
+    expect(tutorialText('report', 'nl')!.steps.total.text).toContain(money(incl, 'nl-NL'));
+    expect(incl).toBeLessThan(8000);
+    for (const step of checked) expect(missing(step.id), step.id).not.toBeNull();
+  });
+
+  it('asks for the client report with only the chapter totals, and "Show me" does it', () => {
+    openPracticeEstimate();
+    prepareTutorial('report', 'en');
+    expect(missing('open')).toBe('view');
+    s().setActiveContentTab('rapport');
+    s().setReportView('werkbeschrijving');
+    expect(missing('open')).toBe('report');
+    s().setReportView('hoofdaanneming');
+    expect(missing('open')).toBeNull();
+    expect(missing('short')).toBe('subtotals');
+    byId.short.show!(en);
+    expect(missing('short')).toBeNull();
+    s().setReportView('werkbeschrijving');
+    expect(missing('short')).toBe('report');
+    byId.open.show!(en);
+    expect(missing('open')).toBeNull();
   });
 });
 

@@ -6,9 +6,11 @@ import type { CostItem, MeasurementLine, ResourceLibraryItem, RowType } from '@/
 import { newMeasurementLine } from '@/services/measurement/measurementLines';
 import { effectiveTarieven } from '@/services/calculation/calculator';
 import { perUnitNorm } from '@/services/grid/perUnit';
+import { formatUnit } from '@/i18n/formatUnit';
 import { fillTourText } from './tour';
 import type { TutorialEstimate, TutorialExamples, TutorialFinder, TutorialStep, TutorialTask } from './tutorial';
 import { tutorialText } from './tutorialTexts';
+import { requestRibbonTab } from '@/components/ribbon/ribbonCommands';
 
 /**
  * The steps of the exercises (see `tutorial.ts`). A check reads the estimate,
@@ -697,6 +699,9 @@ const HOURS_PER_M2 = 0.8;
 const HOUR_RATE = 55;
 const HOUR_GROUP = 'A';
 const LABOUR_TYPE = 'arbeid';
+/** Fitting the sliding door: 4 hours, typed as hours (unit uur), so the app puts the line in group A. */
+const FITTING_HOURS = 4;
+const HOUR_UNIT = 'uur';
 const OVERHEAD = { rowType: 'staart_abk', percentage: 8 } as const;
 const PROFIT = { rowType: 'staart_winst', percentage: 5 } as const;
 /** Mrs Jansen is a private client: her price includes VAT, 21 % on building work. */
@@ -758,6 +763,43 @@ function ensureLabourLine(examples: TutorialExamples): string {
   return id;
 }
 
+/** The fitting line under the door item: the one with its name, else the first line there that is not from the library. */
+function fitting(estimate: TutorialEstimate, examples: TutorialExamples): { post?: CostItem; postNamed: boolean; line?: CostItem; lineNamed: boolean } {
+  const job = door(estimate, examples);
+  const rows = job.postNamed ? estimate.items.filter((row) => row.parentId === job.post?.id && row.rowType === 'regel' && row.resourceLibraryId !== DOOR_ARTICLE) : [];
+  const named = rows.find((row) => sameWords(row.description, examples.fitting));
+  return { post: job.post, postNamed: job.postNamed, line: named ?? rows[0], lineNamed: !!named };
+}
+const fittingCell = (pick: (job: ReturnType<typeof fitting>) => CostItem | undefined, column: string): TutorialFinder => (root, estimate, examples) => {
+  const id = pick(fitting(estimate, examples))?.id;
+  const row = id ? [...root.querySelectorAll('[data-grid-item-id]')].find((el) => el.getAttribute('data-grid-item-id') === id) : null;
+  return row?.querySelector(`[data-col="${column}"]`) ?? null;
+};
+const fittingRow: TutorialFinder = (root, estimate, examples) => {
+  const id = fitting(estimate, examples).line?.id;
+  return id ? [...root.querySelectorAll('[data-grid-item-id]')].find((el) => el.getAttribute('data-grid-item-id') === id) : null;
+};
+const fittingDone = (estimate: TutorialEstimate, examples: TutorialExamples) => {
+  const { line, lineNamed } = fitting(estimate, examples);
+  return !!line && lineNamed && line.resourceType === LABOUR_TYPE && sameNumber(line.quantity, FITTING_HOURS) && line.unit === HOUR_UNIT && line.tariefGroep === HOUR_GROUP;
+};
+
+/** The fitting line, right in every field; the app gives a labour line in hours group A and a norm of 1 itself. */
+function ensureFittingLine(examples: TutorialExamples): string {
+  ensureDoorLine({ ...examples, door: examples.door });
+  const { post, line, lineNamed } = fitting(currentEstimate(), examples);
+  const id = line?.id ?? store().addRegel(post!.id);
+  const state = store();
+  if (!lineNamed) state.updateItem(id, 'description', examples.fitting);
+  const now = () => currentEstimate().items.find((row) => row.id === id)!;
+  if (now().resourceType !== LABOUR_TYPE) state.updateItem(id, 'resourceType', LABOUR_TYPE);
+  if (now().unit !== HOUR_UNIT) state.updateItem(id, 'unit', HOUR_UNIT);
+  if (!sameNumber(now().quantity, FITTING_HOURS)) state.updateItem(id, 'quantity', FITTING_HOURS);
+  if (now().tariefGroep !== HOUR_GROUP) state.updateItem(id, 'tariefGroep', HOUR_GROUP);
+  if (now().normQuantity == null) state.updateItem(id, 'normQuantity', 1);
+  return id;
+}
+
 const labourDone = (estimate: TutorialEstimate, examples: TutorialExamples) => {
   const { line, lineNamed } = labour(estimate, examples);
   return !!line && lineNamed && line.resourceType === LABOUR_TYPE && sameNumber(line.quantity, WALL_AREA)
@@ -812,18 +854,47 @@ const HOURS: readonly TutorialStep[] = [
     },
   },
   {
+    id: 'fitting',
+    ribbonTab: 'home',
+    view: 'grid',
+    targets: [button('home.calculationRule')],
+    result: [fittingRow],
+    tasks: (() => {
+      const named = (estimate: TutorialEstimate, examples: TutorialExamples) => { const job = fitting(estimate, examples); return job.lineNamed ? job.line : undefined; };
+      return [
+        {
+          id: 'select',
+          targets: [fittingCell((job) => job.post, 'description')],
+          done: (estimate, examples) => { const job = fitting(estimate, examples); return job.postNamed && (!!job.line || selected() === job.post?.id); },
+        },
+        { id: 'add', targets: [button('home.calculationRule')], done: (estimate, examples) => !!fitting(estimate, examples).line },
+        { id: 'name', targets: [fittingCell((job) => job.line, 'description')], done: (estimate, examples) => fitting(estimate, examples).lineNamed },
+        { id: 'type', targets: [fittingCell((job) => job.line, 'resourceType')], done: (estimate, examples) => named(estimate, examples)?.resourceType === LABOUR_TYPE },
+        { id: 'unit', targets: [fittingCell((job) => job.line, 'unit')], done: (estimate, examples) => named(estimate, examples)?.unit === HOUR_UNIT },
+        { id: 'quantity', targets: [fittingCell((job) => job.line, 'quantity')], done: (estimate, examples) => sameNumber(named(estimate, examples)?.quantity, FITTING_HOURS) },
+        // The app chooses group A itself for a labour line in hours; only when it did not, choose it.
+        { id: 'group', targets: [fittingCell((job) => job.line, 'tarief')], done: (estimate, examples) => named(estimate, examples)?.tariefGroep === HOUR_GROUP },
+      ] as TutorialTask[];
+    })(),
+    show: (examples) => {
+      undoable(String(i18next.t('tutorialShow', { ns: 'help' })));
+      store().revealItem(ensureFittingLine(examples));
+    },
+  },
+  {
     id: 'rate',
     targets: [css('[data-help-id="nav.hours"]')],
     // Done: the whole row of group A, where hours × rate = amount stand side by side.
     result: [(root) => root.querySelector(`[data-rate-group="${HOUR_GROUP}"]`)?.closest('tr')],
     tasks: [
-      { id: 'line', repair: true, done: (estimate, examples) => labourDone(estimate, examples) },
+      { id: 'line', repair: true, done: (estimate, examples) => labourDone(estimate, examples) && fittingDone(estimate, examples) },
       { id: 'open', targets: [css('[data-help-id="nav.hours"]')], done: (estimate) => sameNumber(rateOf(estimate, HOUR_GROUP), HOUR_RATE) || inView('urenstaart') },
       { id: 'rate', targets: [css(`[data-rate-group="${HOUR_GROUP}"]`)], done: (estimate) => sameNumber(rateOf(estimate, HOUR_GROUP), HOUR_RATE) },
     ],
     show: (examples) => {
       undoable(String(i18next.t('tutorialShow', { ns: 'help' })));
       ensureLabourLine(examples);
+      ensureFittingLine(examples);
       store().updateTarieven({ ...effectiveTarieven(store().schedule), [HOUR_GROUP]: HOUR_RATE });
       store().setActiveContentTab('urenstaart');
     },
@@ -847,6 +918,45 @@ const HOURS: readonly TutorialStep[] = [
     },
   },
   { id: 'total', view: 'urenstaart', targets: [css('.hm-markup-table')] },
+];
+
+/* ---------- Exercise 5: the quotation ---------- */
+
+/** The report for the client: the contract sum (Hoofdaanneming), with only the chapter totals. */
+const CLIENT_REPORT = 'hoofdaanneming';
+
+const REPORT: readonly TutorialStep[] = [
+  { id: 'intro', view: 'grid' },
+  {
+    id: 'open',
+    ribbonTab: 'rapportage',
+    targets: [css('[data-help-id="nav.report"]')],
+    result: [css('.report-toolbar')],
+    tasks: [
+      { id: 'view', targets: [css('[data-help-id="nav.report"]')], done: () => inView('rapport') },
+      { id: 'report', targets: [button(`reports.${CLIENT_REPORT}`)], done: () => store().reportView === CLIENT_REPORT },
+    ],
+    show: () => {
+      store().setActiveContentTab('rapport');
+      store().setReportView(CLIENT_REPORT);
+      requestRibbonTab('rapportage');
+    },
+  },
+  {
+    id: 'short',
+    view: 'rapport',
+    targets: [css('[data-report-option="subtotals"]')],
+    result: [css('[data-report-option="subtotals"]')],
+    tasks: [
+      { id: 'report', repair: true, done: () => store().reportView === CLIENT_REPORT },
+      { id: 'subtotals', targets: [css('[data-report-option="subtotals"]')], done: (estimate) => !!estimate.schedule?.reportAmountsSubtotalsOnly },
+    ],
+    show: () => {
+      store().setReportView(CLIENT_REPORT);
+      store().setSchedule({ reportAmountsSubtotalsOnly: true });
+    },
+  },
+  { id: 'total', view: 'rapport', targets: [css('.report-print-btn')] },
 ];
 
 /**
@@ -885,6 +995,18 @@ const PREPARE: Record<string, (language: string) => void> = {
     PREPARE.library(language);
     ensureDoorLine(tutorialText('library', language)!.examples);
   },
+  report: (language) => {
+    PREPARE.hours(language);
+    const examples = tutorialText('hours', language)!.examples;
+    ensureLabourLine(examples);
+    ensureFittingLine(examples);
+    const state = store();
+    state.updateTarieven({ ...effectiveTarieven(state.schedule), [HOUR_GROUP]: HOUR_RATE });
+    for (const markup of [OVERHEAD, PROFIT, VAT]) {
+      const row = markupOf(currentEstimate(), markup.rowType);
+      if (row) state.updateItem(row.id, 'staartPercentage', markup.percentage);
+    }
+  },
 };
 
 /** Puts the result of the earlier exercises in the practice estimate that was just opened. */
@@ -901,6 +1023,7 @@ const STEPS: Record<string, readonly TutorialStep[]> = {
   measurement: MEASUREMENT,
   library: LIBRARY,
   hours: HOURS,
+  report: REPORT,
 };
 
 /** The steps of an exercise; empty for an unknown id. */
@@ -958,7 +1081,13 @@ export function tutorialLabels(): Record<string, string> {
     // The rate of group A as it is now in the open estimate (64 in a new one), as the app writes amounts.
     rateA: new Intl.NumberFormat(i18next.language || 'en', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(effectiveTarieven(store().schedule).A ?? 0),
     hoursView: t('common', 'workspace.shell.hours'),
+    hourUnit: formatUnit('uur'),
     // (The Dutch label has a soft hyphen for the ribbon: not on a card.)
+    reportsView: t('common', 'workspace.shell.report'),
+    reportsTab: t('ribbon', 'tabs.rapportage'),
+    clientReport: t('ribbon', 'rapportage.viewHoofdaanneming'),
+    subtotalsOnly: t('common', 'report.subtotalsOnly'),
+    print: t('common', 'print'),
     priceLibrary: t('common', 'workspace.pricing.library').replace(/\u00AD/g, ''),
     rate: t('common', 'wpcalc.headerRate'),
     group: t('common', 'wpcalc.headerGroup'),

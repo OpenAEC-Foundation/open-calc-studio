@@ -142,7 +142,7 @@ export const ReportPreview: React.FC = () => {
           {t('quantities')}
         </label>
         {reportView === 'hoofdaanneming' && (
-          <label className="report-toolbar-check" title={t('report.subtotalsOnlyTooltip')}>
+          <label className="report-toolbar-check" data-report-option="subtotals" title={t('report.subtotalsOnlyTooltip')}>
             <input
               type="checkbox"
               checked={!!schedule.reportAmountsSubtotalsOnly}

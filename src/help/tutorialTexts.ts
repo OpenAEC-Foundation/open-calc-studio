@@ -248,6 +248,7 @@ const en: Record<string, TutorialText> = {
       floor: 'Floor', chapter: 'Walls', post: 'Brick facade', bricks: 'Bricks and mortar',
       back: 'Back wall', sides: 'Side walls', door: 'Sliding door',
       line: 'Bricklaying', area: '29', perUnit: '0.8', rate: '55', overhead: '8', profit: '5', vat: '21',
+      fitting: 'Fitting the door', fittingHours: '4',
     },
     steps: {
       intro: {
@@ -276,6 +277,20 @@ const en: Record<string, TutorialText> = {
         },
         done: '29 × 0.8 = 23.2 hours × {rateA} (group A).',
       },
+      fitting: {
+        title: 'Fitting the door',
+        text: 'The door does not fit itself either: 4 hours. Here you type the hours straight in.',
+        tasks: {
+          select: 'Click the item `{exDoor}`.',
+          add: 'Click **{line}**.',
+          name: 'Type `{exFitting}` as its description.',
+          type: 'Choose `{labour}` under **{costType}**.',
+          unit: 'Choose `{hourUnit}` under **{unit}**.',
+          quantity: 'Type `{exFittingHours}` under **{quantity}**.',
+          group: 'Choose `A` under **{hourlyWage}**.',
+        },
+        done: 'A labour line in hours gets group A by itself: 4 hours × {rateA}.',
+      },
       rate: {
         title: 'The hourly rate',
         text: 'Group A is the bricklayer, now {rateA} an hour. The rate goes for every line in it.',
@@ -284,7 +299,7 @@ const en: Record<string, TutorialText> = {
           open: 'Click **{hoursView}** on the left.',
           rate: 'Type `{exRate}` under **{rate}** for group A.',
         },
-        done: 'See the row of group A: 23.2 hours × 55 = 1,276. The line Bricklaying in the estimate now says the same.',
+        done: 'See the row of group A: 23.2 + 4 = 27.2 hours × 55 = 1,496, for both lines at once.',
       },
       markups: {
         title: 'The markups',
@@ -297,7 +312,38 @@ const en: Record<string, TutorialText> = {
       },
       total: {
         title: 'What it costs',
-        text: 'Floor 432, bricks 1,305, the door 2,450 and bricklaying 1,276: 5,463 of direct costs. With the markups that is 6,195.04, and with VAT 7,496.00: the price for Mrs Jansen.\n\nIn the next exercise you make the quotation for Mrs Jansen.',
+        text: 'Floor 432, bricks 1,305, the door 2,450 and 27.2 hours of work 1,496: 5,683 of direct costs. With the markups that is 6,444.52, and with VAT 7,797.87: the price for Mrs Jansen.\n\nIn the next exercise you make the quotation for Mrs Jansen.',
+      },
+    },
+  },
+  report: {
+    title: 'The quotation',
+    summary: 'Mrs Jansen wants the price on paper. You make the report for her, short and with the price including VAT.',
+    examples: { budget: '8,000' },
+    steps: {
+      intro: {
+        title: 'Will it fit?',
+        text: 'Mrs Jansen has saved 8,000 for the extension. She asks for the price on paper.\n\nThe estimate is done; now the report for her.',
+      },
+      open: {
+        title: 'The report',
+        text: 'The report for the client is the contract sum.',
+        tasks: {
+          view: 'Click **{reportsView}** on the left.',
+          report: 'Click **{clientReport}** on the tab **{reportsTab}**.',
+        },
+      },
+      short: {
+        title: 'Short and clear',
+        text: 'Mrs Jansen does not need every line: the chapters are enough.',
+        tasks: {
+          report: 'The report is another one. **{show}** chooses it again.',
+          subtotals: 'Tick **{subtotalsOnly}** above the report.',
+        },
+      },
+      total: {
+        title: 'It fits',
+        text: 'The extension costs 7,797.87 including VAT, and Mrs Jansen has 8,000: it fits, just. **{print}** saves the report as a PDF to send her.\n\nThat was the last exercise: you have made a whole estimate.',
       },
     },
   },
@@ -514,6 +560,7 @@ const nl: Record<string, TutorialText> = {
       floor: 'Vloer', chapter: 'Wanden', post: 'Gevelmetselwerk', bricks: 'Stenen en mortel',
       back: 'Achterwand', sides: 'Zijwanden', door: 'Schuifpui',
       line: 'Metselen', area: '29', perUnit: '0,8', rate: '55', overhead: '8', profit: '5', vat: '21',
+      fitting: 'Pui plaatsen', fittingHours: '4',
     },
     steps: {
       intro: {
@@ -542,6 +589,20 @@ const nl: Record<string, TutorialText> = {
         },
         done: '29 × 0,8 = 23,2 uur × {rateA} (groep A).',
       },
+      fitting: {
+        title: 'De pui plaatsen',
+        text: 'De pui zet zichzelf er ook niet in: 4 uur. Hier typ je de uren direct.',
+        tasks: {
+          select: 'Klik op de post `{exDoor}`.',
+          add: 'Klik op **{line}**.',
+          name: 'Typ `{exFitting}` als omschrijving.',
+          type: 'Kies `{labour}` bij **{costType}**.',
+          unit: 'Kies `{hourUnit}` bij **{unit}**.',
+          quantity: 'Typ `{exFittingHours}` bij **{quantity}**.',
+          group: 'Kies `A` bij **{hourlyWage}**.',
+        },
+        done: 'Een arbeidsregel in uren krijgt vanzelf groep A: 4 uur × {rateA}.',
+      },
       rate: {
         title: 'Het uurloon',
         text: 'Groep A is de metselaar, nu {rateA} per uur. Dat geldt voor elke regel in de groep.',
@@ -550,7 +611,7 @@ const nl: Record<string, TutorialText> = {
           open: 'Klik links op **{hoursView}**.',
           rate: 'Typ `{exRate}` bij **{rate}** van groep A.',
         },
-        done: 'Kijk naar de rij van groep A: 23,2 uur × 55 = 1.276. Dat staat nu ook bij Metselen in de begroting.',
+        done: 'Kijk naar de rij van groep A: 23,2 + 4 = 27,2 uur × 55 = 1.496, voor beide regels tegelijk.',
       },
       markups: {
         title: 'De opslagen',
@@ -563,7 +624,38 @@ const nl: Record<string, TutorialText> = {
       },
       total: {
         title: 'Wat het kost',
-        text: 'Vloer 432, stenen 1.305, de pui 2.450 en metselen 1.276: 5.463 aan directe kosten. Met de opslagen is dat 6.195,04, en met btw 7.496,00: de prijs voor mevrouw Jansen.\n\nIn de volgende oefening maak je de offerte voor mevrouw Jansen.',
+        text: 'Vloer 432, stenen 1.305, de pui 2.450 en 27,2 uur werk 1.496: 5.683 aan directe kosten. Met de opslagen is dat 6.444,52, en met btw 7.797,87: de prijs voor mevrouw Jansen.\n\nIn de volgende oefening maak je de offerte voor mevrouw Jansen.',
+      },
+    },
+  },
+  report: {
+    title: 'De offerte',
+    summary: 'Mevrouw Jansen wil de prijs op papier. Je maakt het rapport voor haar, kort en met de prijs inclusief btw.',
+    examples: { budget: '8.000' },
+    steps: {
+      intro: {
+        title: 'Past het?',
+        text: 'Mevrouw Jansen heeft 8.000 gespaard voor de aanbouw. Ze vraagt de prijs op papier.\n\nDe begroting is klaar; nu het rapport voor haar.',
+      },
+      open: {
+        title: 'Het rapport',
+        text: 'Het rapport voor de opdrachtgever is de aanneemsom.',
+        tasks: {
+          view: 'Klik links op **{reportsView}**.',
+          report: 'Klik op **{clientReport}** op het tabblad **{reportsTab}**.',
+        },
+      },
+      short: {
+        title: 'Kort en duidelijk',
+        text: 'Mevrouw Jansen hoeft niet elke regel te zien: de hoofdstukken zijn genoeg.',
+        tasks: {
+          report: 'Er staat een ander rapport. **{show}** kiest het weer.',
+          subtotals: 'Vink **{subtotalsOnly}** aan boven het rapport.',
+        },
+      },
+      total: {
+        title: 'Het past',
+        text: 'De aanbouw kost 7.797,87 inclusief btw, en mevrouw Jansen heeft 8.000: het past, net. Met **{print}** bewaar je het rapport als PDF om haar te sturen.\n\nDat was de laatste oefening: je hebt een hele begroting gemaakt.',
       },
     },
   },
