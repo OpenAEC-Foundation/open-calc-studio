@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
-import { currencySymbol, formatCurrency, formatNumber, formatNumberForEdit, parseLocaleNumber, safeCurrency } from '@/utils/formatting';
+import { currencySymbol, formatCurrency, formatCurrencyKeepZero, formatNumber, formatNumberForEdit, parseLocaleNumber, safeCurrency } from '@/utils/formatting';
 import { currencyOptions } from '@/utils/currencies';
 import { CurrencyPicker } from './CurrencyPicker';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
@@ -95,7 +95,8 @@ export const ProjectInfoSettings: React.FC = () => {
   const totalIncl = staart.incl;
 
   const currency = safeCurrency(schedule.currency);
-  const money = (v: number) => `${currencySymbol(currency)} ${formatCurrency(v, currency)}`;
+  // A total next to its currency sign: 0 is "€ 0,00", not a bare "€".
+  const money = (v: number) => `${currencySymbol(currency)} ${formatCurrencyKeepZero(v, currency)}`;
   const projectSummary = [schedule.projectName, schedule.projectNumber, schedule.client].filter(v => v?.trim()).join(' · ');
   const figuresSummary = projectProperties.filter(p => p.value != null && p.value > 0).map(p => `${p.name} ${formatNumber(p.value)} ${p.unit}`.trim()).join(' · ');
 

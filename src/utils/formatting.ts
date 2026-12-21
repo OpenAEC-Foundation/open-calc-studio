@@ -84,6 +84,15 @@ export function formatCurrency(value: number | null, currency?: string | null): 
   return formatDecimals(value, currency ? currencyDigits(currency) : 2);
 }
 
+/**
+ * Als formatCurrency, maar 0 blijft "0,00": voor een los bedrag naast een
+ * valutateken (een totaal), waar leeg alleen "€" zou laten staan.
+ */
+export function formatCurrencyKeepZero(value: number | null | undefined, currency?: string | null): string {
+  const digits = currency ? currencyDigits(currency) : 2;
+  return plainMinus(formatter(numberLocale, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value ?? 0));
+}
+
 /** Geldige ISO 4217-code, anders EUR. */
 export function safeCurrency(code: string | null | undefined): string {
   const upper = (code ?? '').trim().toUpperCase();
