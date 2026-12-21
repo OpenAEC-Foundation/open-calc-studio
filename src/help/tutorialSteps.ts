@@ -45,7 +45,10 @@ const plain = (text: string | null | undefined) => (text ?? '').trim().replace(/
 const sameWords = (text: string | null | undefined, wanted: string) => plain(text) === plain(wanted);
 const sameNumber = (value: number | null | undefined, wanted: number) => typeof value === 'number' && Math.abs(value - wanted) < 0.005;
 
-/** The example of the cards: 3.6 m³ of concrete (6 × 4 m, 15 cm thick) at 120 per m³. */
+/** The example of the cards: a floor of 24 m² (6 × 4 m), 15 cm thick, so 3.6 m³ of concrete at 120 per m³. */
+const EXAMPLE_AREA = 24;
+const EXAMPLE_AREA_UNIT = 'm²';
+const EXAMPLE_TYPE = 'materiaal';
 const EXAMPLE_QUANTITY = 3.6;
 const EXAMPLE_UNIT = 'm³';
 const EXAMPLE_PRICE = 120;
@@ -84,6 +87,11 @@ function progress(estimate: TutorialEstimate, examples: TutorialExamples): Progr
   };
 }
 
+/** The item of the job, once it has its name. */
+const jobItem = (estimate: TutorialEstimate, examples: TutorialExamples) => {
+  const job = progress(estimate, examples);
+  return job.itemNamed ? job.item : undefined;
+};
 /** The calculation line of the job, once it has its name. */
 const jobLine = (estimate: TutorialEstimate, examples: TutorialExamples) => {
   const job = progress(estimate, examples);
@@ -95,6 +103,13 @@ const clientNamed = ({ schedule }: TutorialEstimate, examples: TutorialExamples)
 const css = (selector: string): TutorialFinder => (root) => root.querySelector(selector);
 /** A ribbon button, by its id in the button finder of the help. */
 const button = (helpId: string): TutorialFinder => css(`[data-help-id="${helpId}"]`);
+/** One cell of the row of a cost item, by its column; the cell is what you click or type in. */
+const cellOf = (pick: (progress: Progress) => CostItem | undefined, column: string): TutorialFinder => (root, estimate, examples) => {
+  const row = rowOf(pick)(root, estimate, examples);
+  return row?.querySelector(`[data-col="${column}"]`) ?? null;
+};
+/** The row that is selected right now (the row the ribbon buttons work on). */
+const selected = () => store().activeItemId;
 /** The row of a cost item in the estimate grid. */
 const rowOf = (pick: (progress: Progress) => CostItem | undefined): TutorialFinder => (root, estimate, examples) => {
   const id = pick(progress(estimate, examples))?.id;
@@ -114,12 +129,15 @@ function ensureChapter(examples: TutorialExamples): string {
   return id;
 }
 
+/** The item of the job, with its name and its area (the floor is 24 m²). */
 function ensureItem(examples: TutorialExamples): string {
   const chapterId = ensureChapter(examples);
   const { item, itemNamed } = progress(currentEstimate(), examples);
-  if (item && itemNamed) return item.id;
   const id = item?.id ?? store().addItem(chapterId);
-  store().updateItem(id, 'description', examples.item);
+  if (!item || !itemNamed) store().updateItem(id, 'description', examples.item);
+  const now = currentEstimate().items.find((row) => row.id === id);
+  if (!sameNumber(now?.quantity, EXAMPLE_AREA)) store().updateItem(id, 'quantity', EXAMPLE_AREA);
+  if (now?.unit !== EXAMPLE_AREA_UNIT) store().updateItem(id, 'unit', EXAMPLE_AREA_UNIT);
   return id;
 }
 
@@ -163,8 +181,8 @@ const FIRST_ESTIMATE: readonly TutorialStep[] = [
     targets: [rowOf((job) => job.chapter), button('home.chapter')],
     result: [rowOf((job) => job.chapter)],
     tasks: [
-      { id: 'add', done: (estimate, examples) => !!progress(estimate, examples).chapter },
-      { id: 'name', done: (estimate, examples) => progress(estimate, examples).chapterNamed },
+      { id: 'add', targets: [button('home.chapter')], done: (estimate, examples) => !!progress(estimate, examples).chapter },
+      { id: 'name', targets: [cellOf((job) => job.chapter, 'description')], done: (estimate, examples) => progress(estimate, examples).chapterNamed },
     ],
     show: (examples) => {
       undoable(common('newChapter'));
@@ -178,8 +196,17 @@ const FIRST_ESTIMATE: readonly TutorialStep[] = [
     targets: [rowOf((job) => job.item), button('home.budgetPost')],
     result: [rowOf((job) => job.item)],
     tasks: [
-      { id: 'add', done: (estimate, examples) => { const job = progress(estimate, examples); return job.chapterNamed && !!job.item; } },
-      { id: 'name', done: (estimate, examples) => progress(estimate, examples).itemNamed },
+      // The button puts the item under the row that is selected, so first the chapter.
+      {
+        id: 'select',
+        targets: [cellOf((job) => job.chapter, 'description')],
+        done: (estimate, examples) => { const job = progress(estimate, examples); return job.chapterNamed && (!!job.item || selected() === job.chapter?.id); },
+      },
+      { id: 'add', targets: [button('home.budgetPost')], done: (estimate, examples) => { const job = progress(estimate, examples); return job.chapterNamed && !!job.item; } },
+      { id: 'name', targets: [cellOf((job) => job.item, 'description')], done: (estimate, examples) => progress(estimate, examples).itemNamed },
+      // The floor is measured in m²; a new item starts as pieces.
+      { id: 'quantity', targets: [cellOf((job) => job.item, 'quantity')], done: (estimate, examples) => sameNumber(jobItem(estimate, examples)?.quantity, EXAMPLE_AREA) },
+      { id: 'unit', targets: [cellOf((job) => job.item, 'unit')], done: (estimate, examples) => jobItem(estimate, examples)?.unit === EXAMPLE_AREA_UNIT },
     ],
     show: (examples) => {
       undoable(common('newBudgetPost'));
@@ -193,8 +220,13 @@ const FIRST_ESTIMATE: readonly TutorialStep[] = [
     targets: [rowOf((job) => job.line), button('home.calculationRule')],
     result: [rowOf((job) => job.line)],
     tasks: [
-      { id: 'add', done: (estimate, examples) => { const job = progress(estimate, examples); return job.itemNamed && !!job.line; } },
-      { id: 'name', done: (estimate, examples) => progress(estimate, examples).lineNamed },
+      {
+        id: 'select',
+        targets: [cellOf((job) => job.item, 'description')],
+        done: (estimate, examples) => { const job = progress(estimate, examples); return job.itemNamed && (!!job.line || selected() === job.item?.id); },
+      },
+      { id: 'add', targets: [button('home.calculationRule')], done: (estimate, examples) => { const job = progress(estimate, examples); return job.itemNamed && !!job.line; } },
+      { id: 'name', targets: [cellOf((job) => job.line, 'description')], done: (estimate, examples) => progress(estimate, examples).lineNamed },
     ],
     show: (examples) => {
       undoable(common('newCalculationRule'));
@@ -208,15 +240,18 @@ const FIRST_ESTIMATE: readonly TutorialStep[] = [
     result: [rowOf((job) => job.line)],
     tasks: [
       { id: 'line', repair: true, done: (estimate, examples) => !!jobLine(estimate, examples) },
-      { id: 'quantity', done: (estimate, examples) => sameNumber(jobLine(estimate, examples)?.quantity, EXAMPLE_QUANTITY) },
-      { id: 'unit', done: (estimate, examples) => jobLine(estimate, examples)?.unit === EXAMPLE_UNIT },
+      // In the order of the columns: Cost type, Count, Unit, Price.
+      { id: 'type', targets: [cellOf((job) => job.line, 'resourceType')], done: (estimate, examples) => jobLine(estimate, examples)?.resourceType === EXAMPLE_TYPE },
+      { id: 'quantity', targets: [cellOf((job) => job.line, 'quantity')], done: (estimate, examples) => sameNumber(jobLine(estimate, examples)?.quantity, EXAMPLE_QUANTITY) },
+      { id: 'unit', targets: [cellOf((job) => job.line, 'unit')], done: (estimate, examples) => jobLine(estimate, examples)?.unit === EXAMPLE_UNIT },
       // The amount, not a price field: it is what the row shows, whichever column the price was typed in.
-      { id: 'price', done: (estimate, examples) => sameNumber(jobLine(estimate, examples)?.total, EXAMPLE_AMOUNT) },
+      { id: 'price', targets: [cellOf((job) => job.line, 'normUnitPrice')], done: (estimate, examples) => sameNumber(jobLine(estimate, examples)?.total, EXAMPLE_AMOUNT) },
     ],
     show: (examples) => {
       undoable(String(i18next.t('tutorialShow', { ns: 'help' })));
       const id = ensureLine(examples);
       const state = store();
+      state.updateItem(id, 'resourceType', EXAMPLE_TYPE);
       state.updateItem(id, 'quantity', EXAMPLE_QUANTITY);
       state.updateItem(id, 'unit', EXAMPLE_UNIT);
       state.updateItem(id, 'normUnitPrice', EXAMPLE_PRICE);
@@ -267,6 +302,8 @@ export function tutorialLabels(): Record<string, string> {
     quantity: t('grid', 'columns.quantity'),
     unit: t('grid', 'columns.unit'),
     price: t('grid', 'columns.price'),
+    costType: t('grid', 'columns.resourceType'),
+    material: t('dialogs', 'resourceTypes.materiaal'),
     next: t('help', 'tourNext'),
     show: t('help', 'tutorialShow'),
   };

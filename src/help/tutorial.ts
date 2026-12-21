@@ -36,6 +36,8 @@ export interface TutorialTask {
   done: (estimate: TutorialEstimate, examples: TutorialExamples) => boolean;
   /** Something an earlier step left that was removed since; only listed while it is missing. */
   repair?: boolean;
+  /** The part this point is about (a button, a cell); while it is the open point the ring goes there. */
+  targets?: readonly TutorialFinder[];
 }
 
 export interface TutorialStep {

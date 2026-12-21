@@ -44,7 +44,7 @@ const en: Record<string, TutorialText> = {
     examples: {
       project: 'Jansen extension', client: 'Mrs Jansen',
       chapter: 'Floor', item: 'Concrete floor', line: 'Concrete',
-      quantity: '3.6', price: '120',
+      area: '24', quantity: '3.6', price: '120',
     },
     steps: {
       intro: {
@@ -71,25 +71,30 @@ const en: Record<string, TutorialText> = {
       },
       item: {
         title: 'An estimate item',
-        text: 'The chapter gets an item for the concrete floor.',
+        text: 'The chapter gets an item for the concrete floor of 6 × 4 m.',
         tasks: {
-          add: 'Click the chapter and then **{item}**.',
+          select: 'Click the chapter `{exChapter}`.',
+          add: 'Click **{item}**; the item goes into that chapter.',
           name: 'Type `{exItem}` as its description.',
+          quantity: 'Type `{exArea}` under **{quantity}**.',
+          unit: 'Choose `m²` under **{unit}**.',
         },
       },
       line: {
         title: 'A calculation line',
         text: 'What an item costs is in its calculation lines.',
         tasks: {
-          add: 'Click the item and then **{line}**.',
+          select: 'Click the item `{exItem}`.',
+          add: 'Click **{line}**.',
           name: 'Type `{exLine}` as its description.',
         },
       },
       values: {
         title: 'Quantity, unit and price',
-        text: 'The floor is 6 × 4 m and 15 cm thick: 3.6 m³ of concrete, at 120 per m³.',
+        text: 'The floor is 15 cm thick: 24 × 0.15 = 3.6 m³ of concrete, at 120 per m³.',
         tasks: {
           line: 'The calculation line is gone. **{show}** puts it back.',
+          type: 'Choose `{material}` under **{costType}**.',
           quantity: 'Type `{exQuantity}` under **{quantity}**.',
           unit: 'Choose `m³` under **{unit}**.',
           price: 'Type `{exPrice}` under **{price}**.',
@@ -111,7 +116,7 @@ const nl: Record<string, TutorialText> = {
     examples: {
       project: 'Aanbouw Jansen', client: 'Mevrouw Jansen',
       chapter: 'Vloer', item: 'Betonvloer', line: 'Betonmortel',
-      quantity: '3,6', price: '120',
+      area: '24', quantity: '3,6', price: '120',
     },
     steps: {
       intro: {
@@ -138,25 +143,30 @@ const nl: Record<string, TutorialText> = {
       },
       item: {
         title: 'Een begrotingspost',
-        text: 'In het hoofdstuk komt een post voor de betonvloer.',
+        text: 'In het hoofdstuk komt een post voor de betonvloer van 6 × 4 m.',
         tasks: {
-          add: 'Klik op het hoofdstuk en dan op **{item}**.',
+          select: 'Klik op het hoofdstuk `{exChapter}`.',
+          add: 'Klik op **{item}**; de post komt in dat hoofdstuk.',
           name: 'Typ `{exItem}` als omschrijving.',
+          quantity: 'Typ `{exArea}` bij **{quantity}**.',
+          unit: 'Kies `m²` bij **{unit}**.',
         },
       },
       line: {
         title: 'Een rekenregel',
         text: 'Wat een post kost, staat in zijn rekenregels.',
         tasks: {
-          add: 'Klik op de post en dan op **{line}**.',
+          select: 'Klik op de post `{exItem}`.',
+          add: 'Klik op **{line}**.',
           name: 'Typ `{exLine}` als omschrijving.',
         },
       },
       values: {
         title: 'Aantal, eenheid en prijs',
-        text: 'De vloer is 6 × 4 m en 15 cm dik: 3,6 m³ beton, voor 120 per m³.',
+        text: 'De vloer is 15 cm dik: 24 × 0,15 = 3,6 m³ beton, voor 120 per m³.',
         tasks: {
           line: 'De rekenregel is weg. **{show}** zet hem terug.',
+          type: 'Kies `{material}` bij **{costType}**.',
           quantity: 'Typ `{exQuantity}` bij **{quantity}**.',
           unit: 'Kies `m³` bij **{unit}**.',
           price: 'Typ `{exPrice}` bij **{price}**.',

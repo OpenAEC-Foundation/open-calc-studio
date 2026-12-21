@@ -203,7 +203,10 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
     const estimate = estimateNow();
     setSeen((step.tasks ?? []).map((task) => (task.done(estimate, examples) ? '1' : '0')).join(''));
     const stepDone = !!step.tasks && openTask(step, estimate, examples) === null;
-    const target = (stepDone ? findPart(step.result, estimate, examples) : null) ?? findPart(step.targets, estimate, examples);
+    // The part of the open point first (the cell to type in), else the part of the step.
+    const open = stepDone ? undefined : step.tasks?.find((task) => !task.done(estimate, examples));
+    const target = (stepDone ? findPart(step.result, estimate, examples) : null)
+      ?? findPart(open?.targets, estimate, examples) ?? findPart(step.targets, estimate, examples);
     const rect = target ? visiblePart(target) : null;
     const next = rect ? pageBox(rect, zoom) : null;
     setBox((current) => (sameBox(current, next) ? current : next));

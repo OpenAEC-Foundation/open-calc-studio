@@ -142,13 +142,14 @@ describe('the steps of "Your first estimate"', () => {
     const line = items.find((item) => item.rowType === 'regel')!;
     expect([chapter.description, post.description, line.description]).toEqual(['Floor', 'Concrete floor', 'Concrete']);
     expect([post.parentId, line.parentId]).toEqual([chapter.id, post.id]);
-    expect(line).toMatchObject({ quantity: 3.6, unit: 'm³', normUnitPrice: 120 });
+    expect(post).toMatchObject({ quantity: 24, unit: 'm²' });
+    expect(line).toMatchObject({ resourceType: 'materiaal', quantity: 3.6, unit: 'm³', normUnitPrice: 120 });
     expect(line.total).toBeCloseTo(432, 2);
     expect(chapter.total).toBeCloseTo(432, 2);
     expect(s().documents.find((doc) => doc.id === s().activeDocumentId)?.isModified).toBe(true);
     // The last "Show me" is one step back.
     s().setItems(s().undo()!);
-    expect(missing('values')).toBe('quantity');
+    expect(missing('values')).toBe('type');
     expect(currentEstimate().items.some((item) => item.rowType === 'regel')).toBe(true);
   });
 
@@ -197,14 +198,27 @@ describe('the steps of "Your first estimate"', () => {
     s().updateItem(chapter, 'description', 'Floor');
     expect(missing('chapter')).toBeNull();
 
+    // First the chapter is selected: the button puts the item under the selected row.
+    s().setActiveCell(0, 0, 'somewhere-else');
+    expect(missing('item')).toBe('select');
+    s().setActiveCell(0, 0, chapter);
+    expect(missing('item')).toBe('add');
     // An item outside the chapter does not count.
     s().addItem(null);
     expect(missing('item')).toBe('add');
     const post = s().addItem(chapter);
     expect(missing('item')).toBe('name');
     s().updateItem(post, 'description', 'Concrete floor');
+    // A new item counts in pieces; the floor is 24 m².
+    expect(missing('item')).toBe('quantity');
+    s().updateItem(post, 'quantity', 24);
+    expect(missing('item')).toBe('unit');
+    s().updateItem(post, 'unit', 'm²');
     expect(missing('item')).toBeNull();
 
+    s().setActiveCell(0, 0, chapter);
+    expect(missing('line')).toBe('select');
+    s().setActiveCell(0, 0, post);
     expect(missing('line')).toBe('add');
     expect(missing('values')).toBe('line');
     const line = s().addRegel(post);
@@ -212,6 +226,8 @@ describe('the steps of "Your first estimate"', () => {
     s().updateItem(line, 'description', 'Concrete');
     expect(missing('line')).toBeNull();
 
+    expect(missing('values')).toBe('type');
+    s().updateItem(line, 'resourceType', 'materiaal');
     expect(missing('values')).toBe('quantity');
     s().updateItem(line, 'quantity', 5);
     expect(missing('values')).toBe('quantity');
@@ -226,7 +242,7 @@ describe('the steps of "Your first estimate"', () => {
 
     // Renaming the chapter afterwards opens the steps that stand on it again.
     s().updateItem(chapter, 'description', 'Roof');
-    expect([missing('chapter'), missing('item'), missing('values')]).toEqual(['name', 'add', 'line']);
+    expect([missing('chapter'), missing('item'), missing('values')]).toEqual(['name', 'select', 'line']);
   });
 });
 
