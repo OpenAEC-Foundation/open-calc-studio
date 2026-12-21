@@ -452,7 +452,14 @@
     "country": "国",
     "countryHelp": "この見積の価格ライブラリ、通貨、{{taxName, tax:消費税}}を設定します。それぞれ後から個別に変更することもできます。",
     "countryNone": "未設定",
-    "countryNoTax": "{{country}} の国内標準の{{taxName, tax:消費税}}率は登録されていないため、{{taxName, tax:消費税}}の行はそのままです。価格ライブラリと通貨は国に合わせて変わります。"
+    "countryNoTax": "{{country}} の国内標準の{{taxName, tax:消費税}}率は登録されていないため、{{taxName, tax:消費税}}の行はそのままです。価格ライブラリと通貨は国に合わせて変わります。",
+    "yourCompany": "貴社",
+    "companyStreet": "住所",
+    "companyPostalCode": "郵便番号",
+    "companyCity": "市区町村",
+    "companyDefaultsHelp": "新規積算はこの情報で始まります。積算ごとに工事情報で変更できます。",
+    "companyFillFromDefaults": "環境設定の会社情報を使用",
+    "companyRemember": "工事情報での変更を新規積算用に記憶する"
   },
   "contract": {
     "title": "契約",
@@ -857,7 +864,10 @@
       "gaebBidderIntro": "GAEB 入札には提出する会社名が記載されます。この情報は会社情報とともに保存されます。",
       "gaebPostalCode": "郵便番号",
       "gaebCity": "市区町村",
-      "gaebExport": "入札をエクスポート"
+      "gaebExport": "入札をエクスポート",
+      "gaebBidderCheck": "入札は次の名義で提出されます:",
+      "gaebBidderChange": "変更",
+      "gaebWarnings": "エクスポートする前に確認してください:"
     },
     "chat": {
       "apply": "積算に適用",

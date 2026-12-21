@@ -9,7 +9,8 @@
     "files": "파일",
     "shortcuts": "단축키",
     "plugins": "플러그인",
-    "about": "정보"
+    "about": "정보",
+    "company": "회사"
   },
   "general": {
     "application": "애플리케이션",

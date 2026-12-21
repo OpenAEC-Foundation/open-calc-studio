@@ -452,7 +452,14 @@
     "country": "Quốc gia",
     "countryHelp": "Xác định thư viện giá, tiền tệ và {{taxName, tax:thuế GTGT}} của dự toán này. Sau đó bạn vẫn có thể thay đổi riêng từng mục.",
     "countryNone": "Chưa đặt",
-    "countryNoTax": "Không có thuế suất {{taxName, tax:GTGT}} quốc gia nào được biết cho {{country}}: các dòng {{taxName, tax:GTGT}} được giữ nguyên. Tuy nhiên thư viện giá và tiền tệ vẫn theo quốc gia."
+    "countryNoTax": "Không có thuế suất {{taxName, tax:GTGT}} quốc gia nào được biết cho {{country}}: các dòng {{taxName, tax:GTGT}} được giữ nguyên. Tuy nhiên thư viện giá và tiền tệ vẫn theo quốc gia.",
+    "yourCompany": "Công ty của bạn",
+    "companyStreet": "Địa chỉ",
+    "companyPostalCode": "Mã bưu chính",
+    "companyCity": "Thành phố",
+    "companyDefaultsHelp": "Dự toán mới bắt đầu với các thông tin này. Bạn có thể đổi cho từng dự toán trong Thông tin dự án.",
+    "companyFillFromDefaults": "Dùng công ty từ Tùy chọn",
+    "companyRemember": "Ghi nhớ thay đổi trong Thông tin dự án cho dự toán mới"
   },
   "contract": {
     "title": "Hợp đồng",
@@ -857,7 +864,10 @@
       "gaebBidderIntro": "Chào giá GAEB nêu tên công ty nộp chào giá. Các thông tin này được lưu cùng thông tin công ty của bạn.",
       "gaebPostalCode": "Mã bưu chính",
       "gaebCity": "Thành phố",
-      "gaebExport": "Xuất chào giá"
+      "gaebExport": "Xuất chào giá",
+      "gaebBidderCheck": "Hồ sơ dự thầu được nộp dưới tên:",
+      "gaebBidderChange": "Thay đổi",
+      "gaebWarnings": "Kiểm tra trước khi xuất:"
     },
     "chat": {
       "apply": "Áp dụng vào dự toán",

@@ -25,7 +25,7 @@ Met **Bestand › Exporteren** geef je je begroting door aan iemand die met een 
 
 Een Duitse aanbesteding komt als GAEB X83-bestand. Importeer het via **Bestand › Importeren › GAEB DA XML**, prijs de posten en kies dan **GAEB-aanbieding (.x84)**. Open Calc Studio bewaart de X83 in je begrotingsbestand, zodat de aanbieding precies zijn positienummers, volgorde en indeling krijgt.
 
-- Voor de export vraagt een venster naar de inschrijver: bedrijfsnaam, adres, postcode en plaats. Een GAEB-aanbieding moet die noemen. Wat je invult wordt bewaard voor de volgende keer.
+- Voor de export toont een venster de inschrijver: jouw bedrijf uit **Projectgegevens** of **Voorkeuren**. Klopt het, klik dan op **Aanbieding exporteren**, of op **Wijzigen** om het aan te passen. Een GAEB-aanbieding moet bedrijfsnaam, adres, postcode en plaats noemen; ontbreekt er een, dan vraagt het venster erom. Wat je invult wordt bij je bedrijfsgegevens bewaard. Daaronder toont het venster wat je moet nalopen, zoals posten zonder prijs, voordat je op **Aanbieding exporteren** klikt.
 - Je opslagen (AK, W&R, afronding) worden naar rato over de eenheidsprijzen verdeeld. Een GAEB-aanbieding kent alleen eenheidsprijzen.
 - Alternatieven, stelposten zonder totaal en vervallen posten krijgen een prijs, maar tellen niet mee in het totaal van de aanbieding.
 - Posten zonder prijs staan zonder prijs in de aanbieding; de melding na de export noemt ze.

@@ -454,7 +454,14 @@
     "country": "Kraj",
     "countryHelp": "Określa bibliotekę cen, walutę i {{taxName, tax:VAT}} tego kosztorysu. Każde z nich możesz później jeszcze zmienić osobno.",
     "countryNone": "Nie ustawiono",
-    "countryNoTax": "Brak znanej krajowej stawki {{taxName, tax:VAT}} dla kraju {{country}}: wiersze {{taxName, tax:VAT}} pozostają bez zmian. Biblioteka cen i waluta są jednak dostosowywane do kraju."
+    "countryNoTax": "Brak znanej krajowej stawki {{taxName, tax:VAT}} dla kraju {{country}}: wiersze {{taxName, tax:VAT}} pozostają bez zmian. Biblioteka cen i waluta są jednak dostosowywane do kraju.",
+    "yourCompany": "Twoja firma",
+    "companyStreet": "Adres",
+    "companyPostalCode": "Kod pocztowy",
+    "companyCity": "Miejscowość",
+    "companyDefaultsHelp": "Nowe kosztorysy zaczynają się od tych danych. Dla każdego kosztorysu możesz je zmienić w Danych projektu.",
+    "companyFillFromDefaults": "Użyj firmy z Preferencji",
+    "companyRemember": "Zapamiętaj zmiany w Danych projektu dla nowych kosztorysów"
   },
   "contract": {
     "title": "Umowa",
@@ -859,7 +866,10 @@
       "gaebBidderIntro": "Oferta GAEB wskazuje firmę, która ją składa. Te dane są zapisywane razem z danymi Twojej firmy.",
       "gaebPostalCode": "Kod pocztowy",
       "gaebCity": "Miasto",
-      "gaebExport": "Eksportuj ofertę"
+      "gaebExport": "Eksportuj ofertę",
+      "gaebBidderCheck": "Oferta jest składana w imieniu:",
+      "gaebBidderChange": "Zmień",
+      "gaebWarnings": "Sprawdź przed eksportem:"
     },
     "chat": {
       "apply": "Zastosuj w kosztorysie",

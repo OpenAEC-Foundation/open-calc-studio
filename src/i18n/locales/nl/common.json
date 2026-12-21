@@ -486,7 +486,14 @@
     "country": "Land",
     "countryHelp": "Bepaalt de prijsbibliotheek, valuta en {{taxName, tax:btw}} van deze begroting. Elk daarvan kun je daarna nog zelf aanpassen.",
     "countryNone": "Niet ingesteld",
-    "countryNoTax": "Voor {{country}} is geen landelijk {{taxName, tax:btw}}-tarief bekend: de {{taxName, tax:btw}}-regels blijven zoals ze zijn. Prijsbibliotheek en valuta volgen het land wel."
+    "countryNoTax": "Voor {{country}} is geen landelijk {{taxName, tax:btw}}-tarief bekend: de {{taxName, tax:btw}}-regels blijven zoals ze zijn. Prijsbibliotheek en valuta volgen het land wel.",
+    "yourCompany": "Jouw bedrijf",
+    "companyStreet": "Adres",
+    "companyPostalCode": "Postcode",
+    "companyCity": "Plaats",
+    "companyDefaultsHelp": "Nieuwe begrotingen starten met deze gegevens. Per begroting pas je ze aan in Projectgegevens.",
+    "companyFillFromDefaults": "Bedrijf uit Voorkeuren gebruiken",
+    "companyRemember": "Wijzigingen in Projectgegevens onthouden voor nieuwe begrotingen"
   },
   "contract": {
     "title": "Contract",
@@ -857,7 +864,10 @@
       "gaebBidderIntro": "Een GAEB-aanbieding noemt het bedrijf dat haar indient. Deze gegevens worden bij je bedrijfsgegevens bewaard.",
       "gaebPostalCode": "Postcode",
       "gaebCity": "Plaats",
-      "gaebExport": "Aanbieding exporteren"
+      "gaebExport": "Aanbieding exporteren",
+      "gaebBidderCheck": "De aanbieding gaat uit op naam van:",
+      "gaebBidderChange": "Wijzigen",
+      "gaebWarnings": "Controleer voor je exporteert:"
     },
     "chat": {
       "apply": "Toepassen in begroting",

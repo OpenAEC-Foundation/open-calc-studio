@@ -452,7 +452,14 @@
     "country": "Land",
     "countryHelp": "Bestemmer prisbiblioteket, valutaen og {{taxName, tax:mva.}} for dette overslaget. Du kan fortsatt endre hver av dem etterpå.",
     "countryNone": "Ikke angitt",
-    "countryNoTax": "Ingen kjent nasjonal {{taxName, tax:mva.}}-sats for {{country}}: {{taxName, tax:mva.}}-radene forblir uendret. Prisbiblioteket og valutaen følger likevel landet."
+    "countryNoTax": "Ingen kjent nasjonal {{taxName, tax:mva.}}-sats for {{country}}: {{taxName, tax:mva.}}-radene forblir uendret. Prisbiblioteket og valutaen følger likevel landet.",
+    "yourCompany": "Firmaet ditt",
+    "companyStreet": "Adresse",
+    "companyPostalCode": "Postnummer",
+    "companyCity": "Poststed",
+    "companyDefaultsHelp": "Nye kalkyler starter med disse opplysningene. Du kan endre dem per kalkyle i Prosjektopplysninger.",
+    "companyFillFromDefaults": "Bruk firmaet fra Innstillinger",
+    "companyRemember": "Husk endringer i Prosjektopplysninger for nye kalkyler"
   },
   "contract": {
     "title": "Kontrakt",
@@ -857,7 +864,10 @@
       "gaebBidderIntro": "Et GAEB-tilbud oppgir firmaet som leverer det. Disse opplysningene lagres sammen med firmaopplysningene dine.",
       "gaebPostalCode": "Postnummer",
       "gaebCity": "By",
-      "gaebExport": "Eksporter tilbud"
+      "gaebExport": "Eksporter tilbud",
+      "gaebBidderCheck": "Tilbudet gis i navnet til:",
+      "gaebBidderChange": "Endre",
+      "gaebWarnings": "Kontroller før du eksporterer:"
     },
     "chat": {
       "apply": "Bruk i kalkylen",

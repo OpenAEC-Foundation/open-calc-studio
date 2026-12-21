@@ -452,7 +452,14 @@
     "country": "Ülke",
     "countryHelp": "Bu keşfin fiyat kitaplığını, para birimini ve {{taxName, tax:KDV}}'sini belirler. Her birini daha sonra ayrı ayrı değiştirebilirsiniz.",
     "countryNone": "Ayarlanmadı",
-    "countryNoTax": "{{country}} için bilinen bir ulusal {{taxName, tax:KDV}} oranı yok: {{taxName, tax:KDV}} satırları olduğu gibi kalır. Fiyat kitaplığı ve para birimi ise ülkeyi izler."
+    "countryNoTax": "{{country}} için bilinen bir ulusal {{taxName, tax:KDV}} oranı yok: {{taxName, tax:KDV}} satırları olduğu gibi kalır. Fiyat kitaplığı ve para birimi ise ülkeyi izler.",
+    "yourCompany": "Firmanız",
+    "companyStreet": "Adres",
+    "companyPostalCode": "Posta kodu",
+    "companyCity": "Şehir",
+    "companyDefaultsHelp": "Yeni keşifler bu bilgilerle başlar. Her keşif için Proje bilgileri bölümünden değiştirebilirsiniz.",
+    "companyFillFromDefaults": "Tercihler'deki firmayı kullan",
+    "companyRemember": "Proje bilgilerinde yapılan değişiklikleri yeni keşifler için hatırla"
   },
   "contract": {
     "title": "Sözleşme",
@@ -857,7 +864,10 @@
       "gaebBidderIntro": "Bir GAEB teklifi, onu sunan firmayı belirtir. Bu bilgiler firma bilgilerinizle birlikte kaydedilir.",
       "gaebPostalCode": "Posta kodu",
       "gaebCity": "Şehir",
-      "gaebExport": "Teklifi dışa aktar"
+      "gaebExport": "Teklifi dışa aktar",
+      "gaebBidderCheck": "Teklif şu adla verilir:",
+      "gaebBidderChange": "Değiştir",
+      "gaebWarnings": "Dışa aktarmadan önce kontrol edin:"
     },
     "chat": {
       "apply": "Keşfe uygula",

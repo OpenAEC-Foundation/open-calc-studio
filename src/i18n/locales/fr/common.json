@@ -452,7 +452,14 @@
     "country": "Pays",
     "countryHelp": "Définit la bibliothèque de prix, la devise et la {{taxName, tax:TVA}} de ce devis. Vous pouvez encore modifier chacun d'eux par la suite.",
     "countryNone": "Non défini",
-    "countryNoTax": "Aucun taux de {{taxName, tax:TVA}} national connu pour {{country}} : les lignes de {{taxName, tax:TVA}} restent inchangées. La bibliothèque de prix et la devise suivent en revanche le pays."
+    "countryNoTax": "Aucun taux de {{taxName, tax:TVA}} national connu pour {{country}} : les lignes de {{taxName, tax:TVA}} restent inchangées. La bibliothèque de prix et la devise suivent en revanche le pays.",
+    "yourCompany": "Votre entreprise",
+    "companyStreet": "Adresse",
+    "companyPostalCode": "Code postal",
+    "companyCity": "Ville",
+    "companyDefaultsHelp": "Les nouveaux devis démarrent avec ces informations. Vous pouvez les modifier pour chaque devis dans Informations du projet.",
+    "companyFillFromDefaults": "Utiliser l'entreprise des Préférences",
+    "companyRemember": "Mémoriser les modifications faites dans Informations du projet pour les nouveaux devis"
   },
   "contract": {
     "title": "Contrat",
@@ -857,7 +864,10 @@
       "gaebBidderIntro": "Une offre GAEB indique l'entreprise qui la soumet. Ces informations sont enregistrées avec les données de votre entreprise.",
       "gaebPostalCode": "Code postal",
       "gaebCity": "Ville",
-      "gaebExport": "Exporter l'offre"
+      "gaebExport": "Exporter l'offre",
+      "gaebBidderCheck": "L'offre est remise au nom de :",
+      "gaebBidderChange": "Modifier",
+      "gaebWarnings": "Vérifiez avant d'exporter :"
     },
     "chat": {
       "apply": "Appliquer au devis",

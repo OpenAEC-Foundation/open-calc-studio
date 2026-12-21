@@ -452,7 +452,14 @@
     "country": "Nchi",
     "countryHelp": "Huweka maktaba ya bei, sarafu na {{taxName, tax:VAT}} ya makadirio haya. Bado unaweza kubadilisha kila kimoja baadaye.",
     "countryNone": "Haijawekwa",
-    "countryNoTax": "Hakuna kiwango cha kitaifa cha {{taxName, tax:VAT}} kinachojulikana kwa {{country}}: safu za {{taxName, tax:VAT}} zinabaki kama zilivyo. Maktaba ya bei na sarafu hufuata nchi."
+    "countryNoTax": "Hakuna kiwango cha kitaifa cha {{taxName, tax:VAT}} kinachojulikana kwa {{country}}: safu za {{taxName, tax:VAT}} zinabaki kama zilivyo. Maktaba ya bei na sarafu hufuata nchi.",
+    "yourCompany": "Kampuni yako",
+    "companyStreet": "Anwani",
+    "companyPostalCode": "Msimbo wa posta",
+    "companyCity": "Jiji",
+    "companyDefaultsHelp": "Makadirio mapya huanza na maelezo haya. Unaweza kuyabadilisha kwa kila makadirio katika Maelezo ya mradi.",
+    "companyFillFromDefaults": "Tumia kampuni kutoka Mapendeleo",
+    "companyRemember": "Kumbuka mabadiliko yaliyofanywa katika Maelezo ya mradi kwa makadirio mapya"
   },
   "contract": {
     "title": "Mkataba",
@@ -857,7 +864,10 @@
       "gaebBidderIntro": "Zabuni ya GAEB hutaja kampuni inayoiwasilisha. Maelezo haya huhifadhiwa pamoja na maelezo ya kampuni yako.",
       "gaebPostalCode": "Msimbo wa posta",
       "gaebCity": "Jiji",
-      "gaebExport": "Hamisha zabuni"
+      "gaebExport": "Hamisha zabuni",
+      "gaebBidderCheck": "Zabuni inawasilishwa kwa jina la:",
+      "gaebBidderChange": "Badilisha",
+      "gaebWarnings": "Kagua kabla ya kusafirisha:"
     },
     "chat": {
       "apply": "Tumia kwenye makadirio",

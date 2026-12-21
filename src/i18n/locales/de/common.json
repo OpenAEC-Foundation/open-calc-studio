@@ -452,7 +452,14 @@
     "country": "Land",
     "countryHelp": "Legt Preisbibliothek, Währung und {{taxName, tax:MwSt.}} dieser Kalkulation fest. Sie können jedes davon nachträglich noch einzeln ändern.",
     "countryNone": "Nicht festgelegt",
-    "countryNoTax": "Für {{country}} ist kein nationaler {{taxName, tax:MwSt.}}-Satz bekannt: Die {{taxName, tax:MwSt.}}-Zeilen bleiben unverändert. Preisbibliothek und Währung folgen jedoch dem Land."
+    "countryNoTax": "Für {{country}} ist kein nationaler {{taxName, tax:MwSt.}}-Satz bekannt: Die {{taxName, tax:MwSt.}}-Zeilen bleiben unverändert. Preisbibliothek und Währung folgen jedoch dem Land.",
+    "yourCompany": "Ihr Unternehmen",
+    "companyStreet": "Anschrift",
+    "companyPostalCode": "PLZ",
+    "companyCity": "Ort",
+    "companyDefaultsHelp": "Neue Kalkulationen beginnen mit diesen Angaben. Pro Kalkulation ändern Sie sie in den Projektdaten.",
+    "companyFillFromDefaults": "Unternehmen aus den Einstellungen übernehmen",
+    "companyRemember": "Änderungen in den Projektdaten für neue Kalkulationen übernehmen"
   },
   "contract": {
     "title": "Vertrag",
@@ -995,7 +1002,10 @@
       "gaebBidderIntro": "Ein GAEB-Angebot nennt die Firma, die es abgibt. Diese Angaben werden bei Ihren Firmendaten gespeichert.",
       "gaebPostalCode": "Postleitzahl",
       "gaebCity": "Ort",
-      "gaebExport": "Angebot exportieren"
+      "gaebExport": "Angebot exportieren",
+      "gaebBidderCheck": "Das Angebot wird abgegeben im Namen von:",
+      "gaebBidderChange": "Ändern",
+      "gaebWarnings": "Vor dem Export prüfen:"
     },
     "chat": {
       "apply": "In Kalkulation übernehmen",

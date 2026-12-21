@@ -452,7 +452,14 @@
     "country": "Negara",
     "countryHelp": "Menentukan pustaka harga, mata uang, dan {{taxName, tax:PPN}} estimasi ini. Masing-masing masih bisa diubah sendiri setelahnya.",
     "countryNone": "Belum diatur",
-    "countryNoTax": "Tidak ada tarif {{taxName, tax:PPN}} nasional yang diketahui untuk {{country}}: baris {{taxName, tax:PPN}} tetap seperti apa adanya. Pustaka harga dan mata uang tetap mengikuti negara."
+    "countryNoTax": "Tidak ada tarif {{taxName, tax:PPN}} nasional yang diketahui untuk {{country}}: baris {{taxName, tax:PPN}} tetap seperti apa adanya. Pustaka harga dan mata uang tetap mengikuti negara.",
+    "yourCompany": "Perusahaan Anda",
+    "companyStreet": "Alamat",
+    "companyPostalCode": "Kode pos",
+    "companyCity": "Kota",
+    "companyDefaultsHelp": "Anggaran baru dimulai dengan data ini. Anda dapat mengubahnya per anggaran di Rincian proyek.",
+    "companyFillFromDefaults": "Gunakan perusahaan dari Preferensi",
+    "companyRemember": "Ingat perubahan di Rincian proyek untuk anggaran baru"
   },
   "contract": {
     "title": "Kontrak",
@@ -857,7 +864,10 @@
       "gaebBidderIntro": "Penawaran GAEB mencantumkan perusahaan yang mengajukannya. Data ini disimpan bersama data perusahaan Anda.",
       "gaebPostalCode": "Kode pos",
       "gaebCity": "Kota",
-      "gaebExport": "Ekspor penawaran"
+      "gaebExport": "Ekspor penawaran",
+      "gaebBidderCheck": "Penawaran diajukan atas nama:",
+      "gaebBidderChange": "Ubah",
+      "gaebWarnings": "Periksa sebelum mengekspor:"
     },
     "chat": {
       "apply": "Terapkan ke anggaran",

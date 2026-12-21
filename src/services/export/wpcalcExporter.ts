@@ -11,6 +11,7 @@
 
 import type { CostItem, CostSchedule, CompanyInfo, StagartRow, StaartItemBreakdown } from '@/types/costModel';
 import { isTauriEnvironment } from '@/services/file/nativeFileService';
+import { companyPostalLine } from '@/services/company/companyDetails';
 import { computeKostprijsBreakdown, computeStaartItemBreakdowns, effectiveTarieven } from '@/services/calculation/calculator';
 
 /**
@@ -104,7 +105,7 @@ export function buildExportRequest(
       ? {
           name: companyInfo.name || '',
           postalAddress: companyInfo.postalAddress || '',
-          postalCity: companyInfo.postalCity || '',
+          postalCity: companyPostalLine(companyInfo),
         }
       : null,
   };

@@ -454,7 +454,14 @@
     "country": "מדינה",
     "countryHelp": "קובע את ספריית המחירים, המטבע וה{{taxName, tax:מע\"מ}} של אומדן זה. עדיין אפשר לשנות כל אחד מהם בנפרד לאחר מכן.",
     "countryNone": "לא נקבע",
-    "countryNoTax": "לא ידוע שיעור {{taxName, tax:מע\"מ}} ארצי עבור {{country}}: שורות ה{{taxName, tax:מע\"מ}} נשארות כפי שהן. ספריית המחירים והמטבע כן עוקבים אחר המדינה."
+    "countryNoTax": "לא ידוע שיעור {{taxName, tax:מע\"מ}} ארצי עבור {{country}}: שורות ה{{taxName, tax:מע\"מ}} נשארות כפי שהן. ספריית המחירים והמטבע כן עוקבים אחר המדינה.",
+    "yourCompany": "החברה שלך",
+    "companyStreet": "כתובת",
+    "companyPostalCode": "מיקוד",
+    "companyCity": "עיר",
+    "companyDefaultsHelp": "אומדנים חדשים מתחילים עם פרטים אלה. אפשר לשנות אותם לכל אומדן בפרטי הפרויקט.",
+    "companyFillFromDefaults": "שימוש בחברה מההעדפות",
+    "companyRemember": "זכור שינויים שבוצעו בפרטי הפרויקט עבור אומדנים חדשים"
   },
   "contract": {
     "title": "חוזה",
@@ -859,7 +866,10 @@
       "gaebBidderIntro": "הצעת GAEB מציינת את החברה שמגישה אותה. פרטים אלה נשמרים יחד עם פרטי החברה שלכם.",
       "gaebPostalCode": "מיקוד",
       "gaebCity": "עיר",
-      "gaebExport": "ייצוא הצעה"
+      "gaebExport": "ייצוא הצעה",
+      "gaebBidderCheck": "ההצעה מוגשת בשם:",
+      "gaebBidderChange": "שינוי",
+      "gaebWarnings": "בדקו לפני הייצוא:"
     },
     "chat": {
       "apply": "החלה על האומדן",

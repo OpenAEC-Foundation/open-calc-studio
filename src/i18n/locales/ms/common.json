@@ -452,7 +452,14 @@
     "country": "Negara",
     "countryHelp": "Menetapkan pustaka harga, mata wang dan {{taxName, tax:SST}} anggaran ini. Anda masih boleh menukar setiap satunya kemudian.",
     "countryNone": "Tidak ditetapkan",
-    "countryNoTax": "Tiada kadar {{taxName, tax:SST}} kebangsaan yang diketahui untuk {{country}}: baris {{taxName, tax:SST}} kekal seperti sedia ada. Pustaka harga dan mata wang tetap mengikut negara."
+    "countryNoTax": "Tiada kadar {{taxName, tax:SST}} kebangsaan yang diketahui untuk {{country}}: baris {{taxName, tax:SST}} kekal seperti sedia ada. Pustaka harga dan mata wang tetap mengikut negara.",
+    "yourCompany": "Syarikat anda",
+    "companyStreet": "Alamat",
+    "companyPostalCode": "Poskod",
+    "companyCity": "Bandar",
+    "companyDefaultsHelp": "Anggaran baharu bermula dengan butiran ini. Anda boleh mengubahnya bagi setiap anggaran dalam Maklumat projek.",
+    "companyFillFromDefaults": "Guna syarikat daripada Keutamaan",
+    "companyRemember": "Ingat perubahan dalam Maklumat projek untuk anggaran baharu"
   },
   "contract": {
     "title": "Kontrak",
@@ -857,7 +864,10 @@
       "gaebBidderIntro": "Tawaran GAEB menamakan syarikat yang mengemukakannya. Butiran ini disimpan bersama butiran syarikat anda.",
       "gaebPostalCode": "Poskod",
       "gaebCity": "Bandar",
-      "gaebExport": "Eksport tawaran"
+      "gaebExport": "Eksport tawaran",
+      "gaebBidderCheck": "Bida dikemukakan atas nama:",
+      "gaebBidderChange": "Tukar",
+      "gaebWarnings": "Semak sebelum mengeksport:"
     },
     "chat": {
       "apply": "Guna pada anggaran",

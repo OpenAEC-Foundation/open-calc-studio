@@ -453,7 +453,14 @@
     "country": "Țară",
     "countryHelp": "Stabilește biblioteca de prețuri, moneda și {{taxName, tax:TVA}}-ul acestui deviz. Fiecare dintre ele poate fi modificată separat și ulterior.",
     "countryNone": "Nesetată",
-    "countryNoTax": "Nu se cunoaște nicio cotă națională de {{taxName, tax:TVA}} pentru {{country}}: rândurile de {{taxName, tax:TVA}} rămân neschimbate. Biblioteca de prețuri și moneda urmează însă țara."
+    "countryNoTax": "Nu se cunoaște nicio cotă națională de {{taxName, tax:TVA}} pentru {{country}}: rândurile de {{taxName, tax:TVA}} rămân neschimbate. Biblioteca de prețuri și moneda urmează însă țara.",
+    "yourCompany": "Compania dvs.",
+    "companyStreet": "Adresă",
+    "companyPostalCode": "Cod poștal",
+    "companyCity": "Localitate",
+    "companyDefaultsHelp": "Devizele noi pornesc cu aceste date. Le puteți modifica pentru fiecare deviz în Date proiect.",
+    "companyFillFromDefaults": "Folosește compania din Preferințe",
+    "companyRemember": "Reține modificările din Date proiect pentru devizele noi"
   },
   "contract": {
     "title": "Contract",
@@ -858,7 +865,10 @@
       "gaebBidderIntro": "O ofertă GAEB indică firma care o depune. Aceste date se salvează împreună cu datele firmei dvs.",
       "gaebPostalCode": "Cod poștal",
       "gaebCity": "Oraș",
-      "gaebExport": "Exportă oferta"
+      "gaebExport": "Exportă oferta",
+      "gaebBidderCheck": "Oferta se depune în numele:",
+      "gaebBidderChange": "Modifică",
+      "gaebWarnings": "Verificați înainte de export:"
     },
     "chat": {
       "apply": "Aplicare în deviz",

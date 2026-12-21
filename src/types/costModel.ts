@@ -414,6 +414,8 @@ export interface StaartItemBreakdown {
 export interface CompanyInfo {
   name: string;
   postalAddress: string;
+  /** Postcode apart van de plaats; afwezig in bestanden van daarvoor (dan staat hij in postalCity). */
+  postalCode?: string;
   postalCity: string;
   visitAddress: string;
   visitCity: string;

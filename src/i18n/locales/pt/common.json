@@ -452,7 +452,14 @@
     "country": "País",
     "countryHelp": "Define a biblioteca de preços, a moeda e o {{taxName, tax:IVA}} deste orçamento. Depois ainda pode alterar cada um deles separadamente.",
     "countryNone": "Não definido",
-    "countryNoTax": "Não é conhecida nenhuma taxa de {{taxName, tax:IVA}} nacional para {{country}}: as linhas de {{taxName, tax:IVA}} ficam como estão. A biblioteca de preços e a moeda seguem, no entanto, o país."
+    "countryNoTax": "Não é conhecida nenhuma taxa de {{taxName, tax:IVA}} nacional para {{country}}: as linhas de {{taxName, tax:IVA}} ficam como estão. A biblioteca de preços e a moeda seguem, no entanto, o país.",
+    "yourCompany": "A sua empresa",
+    "companyStreet": "Morada",
+    "companyPostalCode": "Código postal",
+    "companyCity": "Localidade",
+    "companyDefaultsHelp": "Os novos orçamentos começam com estes dados. Pode alterá-los em cada orçamento em Dados da obra.",
+    "companyFillFromDefaults": "Usar a empresa das Definições",
+    "companyRemember": "Lembrar as alterações feitas em Dados da obra para novos orçamentos"
   },
   "contract": {
     "title": "Contrato",
@@ -857,7 +864,10 @@
       "gaebBidderIntro": "Uma proposta GAEB indica a empresa que a submete. Estes dados são guardados com os dados da sua empresa.",
       "gaebPostalCode": "Código postal",
       "gaebCity": "Cidade",
-      "gaebExport": "Exportar proposta"
+      "gaebExport": "Exportar proposta",
+      "gaebBidderCheck": "A proposta é apresentada em nome de:",
+      "gaebBidderChange": "Alterar",
+      "gaebWarnings": "Verifique antes de exportar:"
     },
     "chat": {
       "apply": "Aplicar ao orçamento",

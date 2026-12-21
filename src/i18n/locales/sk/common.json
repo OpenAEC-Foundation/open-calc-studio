@@ -454,7 +454,14 @@
     "country": "Krajina",
     "countryHelp": "Určuje cenovú knižnicu, menu a {{taxName, tax:DPH}} tohto rozpočtu. Každú z nich možno neskôr ešte zmeniť samostatne.",
     "countryNone": "Nenastavené",
-    "countryNoTax": "Pre krajinu {{country}} nie je známa žiadna národná sadzba {{taxName, tax:DPH}}: riadky {{taxName, tax:DPH}} zostávajú bez zmeny. Cenová knižnica a mena sa však riadia krajinou."
+    "countryNoTax": "Pre krajinu {{country}} nie je známa žiadna národná sadzba {{taxName, tax:DPH}}: riadky {{taxName, tax:DPH}} zostávajú bez zmeny. Cenová knižnica a mena sa však riadia krajinou.",
+    "yourCompany": "Vaša firma",
+    "companyStreet": "Adresa",
+    "companyPostalCode": "PSČ",
+    "companyCity": "Mesto",
+    "companyDefaultsHelp": "Nové rozpočty začínajú s týmito údajmi. Pri každom rozpočte ich môžete zmeniť v Údajoch projektu.",
+    "companyFillFromDefaults": "Použiť firmu z Predvolieb",
+    "companyRemember": "Pamätať si zmeny v Údajoch projektu pre nové rozpočty"
   },
   "contract": {
     "title": "Zmluva",
@@ -859,7 +866,10 @@
       "gaebBidderIntro": "Ponuka GAEB uvádza firmu, ktorá ju predkladá. Tieto údaje sa uložia spolu s údajmi o vašej firme.",
       "gaebPostalCode": "PSČ",
       "gaebCity": "Mesto",
-      "gaebExport": "Exportovať ponuku"
+      "gaebExport": "Exportovať ponuku",
+      "gaebBidderCheck": "Ponuka sa podáva v mene:",
+      "gaebBidderChange": "Zmeniť",
+      "gaebWarnings": "Skontrolujte pred exportom:"
     },
     "chat": {
       "apply": "Použiť v rozpočte",
