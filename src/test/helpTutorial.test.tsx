@@ -707,7 +707,7 @@ describe('the exercise card', () => {
     }
     // Back goes one card back, with its points still ticked off; the first card has no Back.
     expect(title()).toBe('The total');
-    await click('Back');
+    await act(async () => card()!.querySelector<HTMLButtonElement>('button[aria-label="Back"]')!.click());
     expect(title()).toBe('Quantity, unit and price');
     expect(nextOff()).toBe(false);
     await click('Next');
@@ -763,7 +763,7 @@ describe('the exercise card', () => {
     expect(s().items.some((item) => item.id === chapter)).toBe(true);
     expect(button('Next')).toBeUndefined();
     expect(button('Show me')).toBeUndefined();
-    expect(card()?.textContent).toContain('The exercise continues in the practice estimate.');
+    expect(card()?.textContent).toContain('The tutorial continues in the practice estimate.');
     await click('Back to the practice estimate');
     expect(s().activeDocumentId).toBe(practice()?.id);
     expect(nextOff()).toBe(true);
@@ -878,7 +878,7 @@ describe('starting an exercise', () => {
     const ribbon = document.createElement('div'); ribbon.className = 'ribbon-tabs'; document.body.append(ribbon);
     await act(async () => root.render(<HelpPanel topicId="first-estimate" onClose={onClose} />));
     const nav = [...node.querySelectorAll<HTMLButtonElement>('.help-nav button')];
-    expect(nav[0].textContent).toBe('Exercises');
+    expect(nav[0].textContent).toBe('Tutorials');
     // The topic page offers its exercise.
     const offer = node.querySelector('.help-exercise-offer')!;
     expect(offer.textContent).toContain('about 4 minutes');
@@ -887,7 +887,7 @@ describe('starting an exercise', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
     // The list, with what is done.
     await act(async () => nav[0].click());
-    expect(node.querySelector('.help-article-title')?.textContent).toBe('Exercises');
+    expect(node.querySelector('.help-article-title')?.textContent).toBe('Tutorials');
     const row = node.querySelector('.help-exercise')!;
     expect(row.querySelector('.help-exercise-title')?.textContent).toBe('Your first estimate');
     expect(row.querySelector('.help-exercise-meta')?.textContent).toBe('About 4 minutes');
@@ -906,7 +906,7 @@ describe('starting an exercise', () => {
   it('offers no exercise without a ribbon (phone layout) or over a dialog', async () => {
     await loadHelpContent();
     await act(async () => root.render(<HelpPanel topicId="first-estimate" onClose={() => {}} />));
-    expect(node.querySelector('.help-nav button')?.textContent).not.toBe('Exercises');
+    expect(node.querySelector('.help-nav button')?.textContent).not.toBe('Tutorials');
     expect(node.querySelector('.help-exercise-offer')).toBeNull();
     const ribbon = document.createElement('div'); ribbon.className = 'ribbon-tabs'; document.body.append(ribbon);
     await act(async () => root.render(<HelpPanel topicId="first-estimate" onClose={() => {}} standalone />));

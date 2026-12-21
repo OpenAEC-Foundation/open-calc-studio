@@ -381,7 +381,8 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
             )}
             <div className="help-tour-actions help-tutorial-actions">
               {index > 0 && (
-                <button type="button" className="help-tutorial-back" onClick={back}>{t('tourBack')}</button>
+                // Only an arrow, so it takes as little room as possible; the name is for the pointer and screen readers.
+                <button type="button" className="help-tutorial-back" onClick={back} aria-label={t('tourBack')} title={t('tourBack')}>‹</button>
               )}
               {step.show && (
                 <button type="button" className="help-tour-btn" disabled={done || showing} onClick={showMe}>{t('tutorialShow')}</button>

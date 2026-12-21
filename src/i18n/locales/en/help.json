@@ -36,16 +36,16 @@
   "welcomeNo": "No, thanks",
   "tutorialShow": "Show me",
   "tutorialStop": "Stop",
-  "tutorialElsewhere": "The exercise continues in the practice estimate.",
+  "tutorialElsewhere": "The tutorial continues in the practice estimate.",
   "tutorialBack": "Back to the practice estimate",
   "tutorialEstimate": "Practice estimate",
   "tutorialsHeading": "Practice",
-  "tutorialsTitle": "Exercises",
+  "tutorialsTitle": "Tutorials",
   "tutorialsIntro": "You do the steps yourself, in a separate practice estimate. Nothing changes in your own work. Stuck? {{show}} does the step for you.",
   "tutorialMinutes": "About {{n}} minutes",
   "tutorialCompleted": "done",
   "tutorialStart": "Start",
   "tutorialAgain": "Again",
-  "tutorialOffer": "Rather do it yourself? This page is also an exercise of about {{n}} minutes.",
-  "tutorialOfferStart": "Start exercise"
+  "tutorialOffer": "Rather do it yourself? This page is also a tutorial of about {{n}} minutes.",
+  "tutorialOfferStart": "Start tutorial"
 }

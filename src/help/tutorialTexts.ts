@@ -104,7 +104,7 @@ const en: Record<string, TutorialText> = {
       },
       total: {
         title: 'The total',
-        text: 'The concrete costs 432: the first figure for Mrs Jansen. It counts up into the item, the chapter and the total at the bottom: 522.72 with 21 % VAT. The markups are at 0 here; they come in a later exercise.\n\nYou save a real estimate with `Ctrl+S`. You can close this practice estimate.',
+        text: 'The concrete costs 432: the first figure for Mrs Jansen. It counts up into the item, the chapter and the total at the bottom: 522.72 with 21 % VAT. The markups are at 0 here; they come in a later tutorial.\n\nYou save a real estimate with `Ctrl+S`. You can close this practice estimate.',
       },
     },
   },
@@ -194,7 +194,7 @@ const en: Record<string, TutorialText> = {
       },
       total: {
         title: 'The walls are measured',
-        text: 'The bricks cost 1,305. Change a measurement line and the quantity changes with it, and so does the line, which follows the item (↑).\n\nThe sliding door itself still has to go in: that is the next exercise.',
+        text: 'The bricks cost 1,305. Change a measurement line and the quantity changes with it, and so does the line, which follows the item (↑).\n\nThe sliding door itself still has to go in: that is the next tutorial.',
       },
     },
   },
@@ -211,7 +211,7 @@ const en: Record<string, TutorialText> = {
     steps: {
       intro: {
         title: 'The door itself',
-        text: 'The sliding door is off the walls, but it still has to go in. You do not type its price: you take it from the price library.\n\nWhile this exercise runs, the library has a small practice list with prices.',
+        text: 'The sliding door is off the walls, but it still has to go in. You do not type its price: you take it from the price library.\n\nWhile this tutorial runs, the library has a small practice list with prices.',
       },
       post: {
         title: 'A second item in the chapter',
@@ -238,7 +238,7 @@ const en: Record<string, TutorialText> = {
       },
       total: {
         title: 'The door is in',
-        text: 'The door costs 2,450, from one source: change the price in the library, and the price update finds this line.\n\nIn the next exercise the bricklayer and the markups go in.',
+        text: 'The door costs 2,450, from one source: change the price in the library, and the price update finds this line.\n\nIn the next tutorial the bricklayer and the markups go in.',
       },
     },
   },
@@ -312,7 +312,7 @@ const en: Record<string, TutorialText> = {
       },
       total: {
         title: 'What it costs',
-        text: 'Floor 432, bricks 1,305, the door 2,450 and 27.2 hours of work 1,496: 5,683 of direct costs. With the markups that is 6,444.52, and with VAT 7,797.87: the price for Mrs Jansen.\n\nIn the next exercise you make the quotation for Mrs Jansen.',
+        text: 'Floor 432, bricks 1,305, the door 2,450 and 27.2 hours of work 1,496: 5,683 of direct costs. With the markups that is 6,444.52, and with VAT 7,797.87: the price for Mrs Jansen.\n\nIn the next tutorial you make the quotation for Mrs Jansen.',
       },
     },
   },
@@ -343,7 +343,7 @@ const en: Record<string, TutorialText> = {
       },
       total: {
         title: 'It fits',
-        text: 'The extension costs 7,797.87 including VAT, and Mrs Jansen has 8,000: it fits, just. **{print}** saves the report as a PDF to send her.\n\nThat was the last exercise: you have made a whole estimate.',
+        text: 'The extension costs 7,797.87 including VAT, and Mrs Jansen has 8,000: it fits, just. **{print}** saves the report as a PDF to send her.\n\nThat was the last tutorial: you have made a whole estimate.',
       },
     },
   },
