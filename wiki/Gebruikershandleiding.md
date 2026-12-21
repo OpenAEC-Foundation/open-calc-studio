@@ -61,7 +61,7 @@ Open een bestand via Bestand → Openen of recente bestanden. Kies bij sluiten b
 
 Ondersteunde routes omvatten onder meer WPCalc/BasCalc, IBIS-TRAD, IFC-kostenstructuren, BC3, ÖNORM, CUF/RAW en GAEB DA XML. Enkele importers, zoals WpCalc, BasCalc, IBIS-TRAD (`.xtb`) en STABU (`.dnc`), zijn ingebouwde extensies: ontbreekt er een onder Bestand → Importeren, kijk dan of hij onder Bestand → Extensies is uitgezet. Gehoste builds hebben geen paneel Extensies. Een gewoon IFC-model bevat niet noodzakelijk een kostenbegroting. Zie [internationale bestandsuitwisseling](Bestandsuitwisseling) voor de precieze grenzen; niet elk formaat bewaart alle functies.
 
-Bij GAEB importeer je eerst een `.x83`-bestek. Een `.x84`-aanbieding bevat hoofdzakelijk prijzen en kan pas daarna via **GAEB-aanbieding (.x84)** op dezelfde positienummers worden toegepast. Bewaar het resultaat onder een nieuwe `.ifcCalc`-naam. Controleer de importwaarschuwingen en de totalen: bijlagen, alternatieven en bepaalde tekstvelden komen nog niet volledig mee. GAEB-export is er nog niet.
+Bij GAEB importeer je eerst een `.x83`-bestek. Een `.x84`-aanbieding bevat hoofdzakelijk prijzen en kan pas daarna via **GAEB-aanbieding (.x84)** op dezelfde positienummers worden toegepast. Bewaar het resultaat onder een nieuwe `.ifcCalc`-naam. Controleer de importwaarschuwingen en de totalen: bijlagen, alternatieven en bepaalde tekstvelden komen nog niet volledig mee. Je eigen aanbieding exporteer je met **Exporteren → GAEB-aanbieding (.x84)** op het bewaarde X83-bestek.
 
 Gebruik Bestand → Exporteren voor uitwisseling. Controleer de export ook in het ontvangende programma.
 
@@ -87,7 +87,7 @@ De Nederlandse prijsbibliotheek bevat startgegevens, geen gegarandeerd actuele m
 
 ## MCP-server
 
-De meegeleverde MCP-server laat een MCP-client begrotingen openen, bewerken, berekenen en een aantal formaten importeren of exporteren. De desktopapp schrijft bij de start een configuratiebestand naar `~/.claude/open-calc-studio-mcp.json`; daarvoor moet Node.js beschikbaar zijn. De `app_*`-tools bedienen de draaiende app, inclusief PDF-metingen en IFC-Lite-selectie en hoeveelhedenovername; `app_list_actions` beschrijft de functies en parameters. GAEB-export is nog niet geïmplementeerd. Vraag in de MCP-client `get_capabilities` op voor de actuele lijst. Zie [MCP-server](MCP-server).
+De meegeleverde MCP-server laat een MCP-client begrotingen openen, bewerken, berekenen en een aantal formaten importeren of exporteren. De desktopapp schrijft bij de start een configuratiebestand naar `~/.claude/open-calc-studio-mcp.json`; daarvoor moet Node.js beschikbaar zijn. De `app_*`-tools bedienen de draaiende app, inclusief PDF-metingen en IFC-Lite-selectie en hoeveelhedenovername; `app_list_actions` beschrijft de functies en parameters. Een GAEB-aanbieding schrijf je met `export_gaeb_x84`. Vraag in de MCP-client `get_capabilities` op voor de actuele lijst. Zie [MCP-server](MCP-server).
 
 ## Sneltoetsen en hulp
 

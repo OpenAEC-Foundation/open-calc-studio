@@ -277,6 +277,8 @@ export interface CostSchedule {
   /** Explicit direct-cost exchange: do not synthesize Dutch staart on load. */
   directCostsOnly?: boolean;
   budgetExchange?: import('../services/exchange/types').BudgetExchangeSource;
+  /** GAEB X83 the estimate was imported from: the template for the X84 bid (#197). */
+  gaebSource?: import('../services/export/gaebX84Exporter').GaebSource;
   /** Embedded PDFs, calibrated geometry and external measurement provenance. */
   pdfWorkspace?: import('./pdfWorkspace').PdfWorkspace;
   ifcTakeoff?: import('../services/ifc/ifcTakeoff').IfcTakeoff;

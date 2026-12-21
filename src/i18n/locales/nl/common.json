@@ -847,7 +847,17 @@
     },
     "export": {
       "back": "Terug naar {{format}}",
-      "sourceHelp": "Schrijf ondersteunde wijzigingen terug naar het bronbestand."
+      "sourceHelp": "Schrijf ondersteunde wijzigingen terug naar het bronbestand.",
+      "gaebX84FileType": "GAEB X84-aanbieding",
+      "gaebX83FileType": "GAEB X83-bestek",
+      "gaebX84PickX83": "Aan deze begroting hangt geen GAEB X83. Kies het X83-bestek waarop de aanbieding antwoordt.",
+      "gaebX84": "GAEB-aanbieding (.x84)",
+      "gaebX84Help": "Geprijsde aanbieding op het GAEB X83-bestek, met zijn positienummers en indeling.",
+      "gaebBidderTitle": "Inschrijver voor de GAEB-aanbieding",
+      "gaebBidderIntro": "Een GAEB-aanbieding noemt het bedrijf dat haar indient. Deze gegevens worden bij je bedrijfsgegevens bewaard.",
+      "gaebPostalCode": "Postcode",
+      "gaebCity": "Plaats",
+      "gaebExport": "Aanbieding exporteren"
     },
     "chat": {
       "apply": "Toepassen in begroting",
@@ -947,6 +957,21 @@
       "fileService": {
         "thisFileUsesANewerIfcCalcFormat": "Dit bestand gebruikt een nieuwer .ifcCalc-formaat ({{p0}}) dan deze app ondersteunt (t/m {{p1}}). Werk Open Calc Studio bij om het te openen."
       },
+      "gaebX84": {
+        "noSource": "Een X84-aanbieding hoort bij het GAEB X83-bestek waarop ze antwoordt. Importeer eerst de X83, of kies hem bij het exporteren.",
+        "notX83": "Een X84-aanbieding kan alleen op een GAEB X83-bestek worden geschreven (dit bestand is fase {{p0}}).",
+        "version": "GAEB DA XML-versie {{p0}} wordt niet ondersteund voor X84-export (wel: 3.1, 3.2, 3.3).",
+        "lots": "Deze X83 is in percelen verdeeld (LotGrp); X84-export van percelen kan nog niet.",
+        "bidder": "Een GAEB-aanbieding moet de inschrijver noemen. Vul eerst bedrijfsnaam, adres en plaats in bij de rapportinstellingen.",
+        "currency": "De X83 is in {{p0}} en de begroting in {{p1}}. Prijzen worden niet omgerekend; zet de valuta van de begroting eerst op {{p0}}.",
+        "markups": "Opslagen en afronding ({{p0}}%) zijn naar rato in de eenheidsprijzen verwerkt; een GAEB-aanbieding kent alleen eenheidsprijzen.",
+        "extraItem": "Post {{p0}} staat niet in het X83-bestek en zit niet in de aanbieding.",
+        "unpriced": "{{p0}} posten hebben geen eenheidsprijs en staan zonder prijs in de aanbieding: {{p1}}",
+        "quantity": "De hoeveelheid wijkt af van de X83 bij {{p0}}. De aanbieding rekent met de hoeveelheid uit het bestek.",
+        "freeQuantity": "Bij {{p0}} kiest de inschrijver de hoeveelheid (vrije hoeveelheid), maar de begroting heeft er geen. Vul daar een hoeveelheid in.",
+        "markupItems": "{{p0}} toeslagposten staan in de aanbieding met hun grondslag, maar zonder toeslagpercentage.",
+        "addressShortened": "Het adres van de inschrijver is langer dan GAEB toestaat (40 tekens) en is ingekort."
+      },
       "gaebImporter": {
         "notAGAEBDAXMLFile": "Geen GAEB DA XML-bestand.",
         "gaebExchangePhaseIsNotSupportedAs": "GAEB-uitwisselfase {{p0}} wordt niet als bestek ondersteund.",
@@ -964,7 +989,8 @@
         "gaebX84ContainsNoUsableUnitPrices": "GAEB X84 bevat geen bruikbare eenheidsprijzen.",
         "theEstimateContainsDuplicateItemNumber": "Begroting bevat dubbel positienummer {{p0}}.",
         "gaebX84ItemIsMissingFromThe": "GAEB X84-positie {{p0}} ontbreekt in de huidige begroting. Importeer eerst het bijbehorende X83-bestek.",
-        "gaebX84ItemHasCalculationLinesDo": "GAEB X84-positie {{p0}} heeft rekenregels; zet de aanbiedingsprijs niet over bestaande samenstellingen heen."
+        "gaebX84ItemHasCalculationLinesDo": "GAEB X84-positie {{p0}} heeft rekenregels; zet de aanbiedingsprijs niet over bestaande samenstellingen heen.",
+        "outsideTotal": "{{p0}} GAEB-posten zijn alternatieven, stelposten zonder totaal of vervallen posten ({{p1}}). Ze tellen hier mee in het begrotingstotaal; een X84-aanbieding laat ze buiten haar totaal."
       },
       "tradxmlImporter": {
         "tradxmlContainsNoChapters": "TRADXML bevat geen hoofdstukken."

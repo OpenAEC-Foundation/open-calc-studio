@@ -44,6 +44,9 @@ try {
   const priced = await call('apply_gaeb_x84', { filePath: x84Path });
   assert.equal(priced.pricedCount, 1);
   assert.equal((await call('get_items')).items.find(i => i.rowType === 'begrotingspost').total, 1818.75);
+  const bid = await call('export_gaeb_x84', { outputPath: join(tmp, 'bid.x84'), bidder: { name: 'Bau GmbH', street: 'Hauptstr. 1', postalCode: '70327', city: 'Stuttgart' } });
+  assert.equal(bid.total, 1818.75);
+  assert.match(await readFile(join(tmp, 'bid.x84'), 'utf8'), /<DP>84<\/DP>[\s\S]*<UP>145\.500<\/UP>/);
   const unsafeSave = await client.callTool({ name: 'save_budget', arguments: {} });
   assert.equal(unsafeSave.isError, true, 'imported GAEB must not be overwritten by native JSON');
   assert.match(await readFile(x83Path, 'utf8'), /^<\?xml/);

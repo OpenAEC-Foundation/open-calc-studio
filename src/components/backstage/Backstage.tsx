@@ -40,6 +40,8 @@ import { topmostOpenDialog } from "@/help/contextTopic";
 import { loadHelpPanel } from "@/help/preload";
 import type { HelpRequest } from "@/help/helpNavigation";
 import "./Backstage.css";
+import GaebBidderDialog from "./GaebBidderDialog";
+import type { GaebBidder } from "@/services/export/gaebX84Exporter";
 
 // The help page and its topic texts load on first use, not at start-up.
 const HelpPanel = lazy(loadHelpPanel);
@@ -92,6 +94,8 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
   const { t: tHelp } = useTranslation("help");
   const [activePanel, setActivePanel] = useState<string>("none");
   const [visible, setVisible] = useState(false);
+  /** Open bidder dialog of a GAEB X84 export (#197); x83 only when the estimate has none embedded. */
+  const [gaebExport, setGaebExport] = useState<{ x83?: string; initial: GaebBidder } | null>(null);
   const [animating, setAnimating] = useState(false);
 
   useEffect(() => {
@@ -717,6 +721,11 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
       return;
     }
 
+    await saveExportText(result.xml, result.warnings, defaultPath, ext, formatLabel);
+  };
+
+  /** Write an exported XML file (save dialog on desktop, download in the browser), then show its warnings. */
+  const saveExportText = async (xml: string, warnings: string[], defaultPath: string, ext: string, formatLabel: string) => {
     try {
       if (isTauriEnvironment()) {
         const { save } = await import('@tauri-apps/plugin-dialog');
@@ -726,9 +735,9 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
           filters: [{ name: formatLabel, extensions: [ext] }],
         });
         if (!picked) return;
-        await writeTextFile(picked as string, result.xml);
+        await writeTextFile(picked as string, xml);
       } else {
-        const blob = new Blob([result.xml], { type: 'application/xml' });
+        const blob = new Blob([xml], { type: 'application/xml' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -736,12 +745,80 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
         a.click();
         URL.revokeObjectURL(url);
       }
-      if (result.warnings.length > 0) {
-        console.warn(`[Export ${formatLabel}] ${result.warnings.length} waarschuwingen:`, result.warnings);
-        alert(result.warnings.join('\n'));
+      if (warnings.length > 0) {
+        console.warn(`[Export ${formatLabel}] ${warnings.length} waarschuwingen:`, warnings);
+        alert(warnings.join('\n'));
       }
     } catch (err: any) {
       console.error(`[Export ${formatLabel}] failed:`, err);
+      alert(t('exportPanel.exportFailed', { error: err?.message || err }));
+    }
+  };
+
+  /**
+   * GAEB X84 bid (#197): written on the X83 the estimate came from. An
+   * estimate without an embedded X83 (imported before #197) asks for it.
+   * Then the bidder dialog asks who submits the bid (prefilled from the
+   * company details); the export runs when that is confirmed.
+   */
+  const handleGaebX84Export = async () => {
+    const pickX83 = async (): Promise<string | null> => {
+      if (isTauriEnvironment()) {
+        const { openTextFileNative } = await import('../../services/file/nativeFileService');
+        return (await openTextFileNative(uiText('export.gaebX83FileType', 'GAEB X83 bill of quantities'), ['x83']))?.content ?? null;
+      }
+      return new Promise((resolve) => {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = '.x83';
+        input.onchange = () => {
+          const file = input.files?.[0];
+          if (!file) { resolve(null); return; }
+          file.text().then(resolve, () => resolve(null));
+        };
+        input.click();
+      });
+    };
+    try {
+      let x83: string | undefined;
+      if (!schedule.gaebSource) {
+        alert(uiText('export.gaebX84PickX83', 'This estimate has no GAEB X83 attached. Choose the X83 bill of quantities the bid answers.'));
+        const picked = await pickX83();
+        if (!picked) return;
+        x83 = picked;
+      }
+      const { exportGaebX84, bidderFromCompany } = await import('@/services/export/gaebX84Exporter');
+      // Eerst controleren wat niet aan de inschrijver ligt (fase, versie, valuta), dan pas de inschrijver vragen.
+      exportGaebX84({ schedule, items, x83, bidder: { name: '-', street: '-', postalCode: '', city: '-' } });
+      setGaebExport({ x83, initial: bidderFromCompany(companyInfo) });
+    } catch (err: any) {
+      console.error('[Export GAEB X84] failed:', err);
+      alert(t('exportPanel.exportFailed', { error: err?.message || err }));
+    }
+  };
+
+  const finishGaebX84Export = async (bidder: GaebBidder) => {
+    const pending = gaebExport;
+    setGaebExport(null);
+    if (!pending) return;
+    // Wat je invulde gaat terug naar de bedrijfsgegevens, zodat het de volgende keer klaarstaat.
+    const store = useAppStore.getState();
+    store.setCompanyInfo({
+      ...store.companyInfo,
+      name: bidder.name.trim(),
+      postalAddress: bidder.street.trim(),
+      postalCity: [bidder.postalCode.trim(), bidder.city.trim()].filter(Boolean).join(' '),
+      phone: bidder.phone?.trim() ?? store.companyInfo.phone,
+      email: bidder.email?.trim() ?? store.companyInfo.email,
+    });
+    onClose();
+    try {
+      const { exportGaebX84 } = await import('@/services/export/gaebX84Exporter');
+      const result = exportGaebX84({ schedule, items, x83: pending.x83, bidder, appVersion: __APP_VERSION__ });
+      const baseName = (schedule.gaebSource?.fileName || schedule.projectName || schedule.name || 'angebot').replace(/\.(x83|ifcCalc|ifcx|ocs)$/i, '');
+      await saveExportText(result.xml, result.warnings, `${baseName}.x84`, 'x84', uiText('export.gaebX84FileType', 'GAEB X84 bid'));
+    } catch (err: any) {
+      console.error('[Export GAEB X84] failed:', err);
       alert(t('exportPanel.exportFailed', { error: err?.message || err }));
     }
   };
@@ -1045,6 +1122,12 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
         {activePanel === "export" && (
           <div className="bs-panel" data-help-topic="export">
             <h2 className="bs-panel-title">{t("exportPanel.title")}</h2>
+            <GaebBidderDialog
+              open={!!gaebExport}
+              initial={gaebExport?.initial ?? { name: '', street: '', postalCode: '', city: '' }}
+              onCancel={() => setGaebExport(null)}
+              onConfirm={(bidder) => void finishGaebX84Export(bidder)}
+            />
             <div className="bs-panel-options">
               <button className="bs-panel-option" onClick={handleExportIfc}>
                 <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.export }} />
@@ -1091,6 +1174,17 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
                 <div className="bs-panel-option-text">
                   <strong>FIEBDC-3 (.bc3)</strong>
                   <span>{t("exportPanel.bc3Desc")}</span>
+                </div>
+              </button>
+              <button
+                className="bs-panel-option"
+                data-export="gaeb-x84"
+                onClick={() => void handleGaebX84Export()}
+              >
+                <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.export }} />
+                <div className="bs-panel-option-text">
+                  <strong>{uiText('export.gaebX84', 'GAEB bid (.x84)')}</strong>
+                  <span>{uiText('export.gaebX84Help', 'Priced bid on the GAEB X83 bill of quantities, with its item numbers and structure.')}</span>
                 </div>
               </button>
               <button

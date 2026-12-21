@@ -61,6 +61,10 @@ Or via Claude Desktop / claude code config:
   `.onlv`/`.onlb`, and GAEB DA XML `.x81`/`.x82`/`.x83`/`.x86`/`.x87`.
 - `apply_gaeb_x84`: apply prices from an X84 offer to matching positions in
   an open X83 budget; unmatched or ambiguous positions fail without edits.
+- `export_gaeb_x84`: write a priced X84 bid on the X83 the open budget was
+  imported from (same item numbers, IDs and structure; markups spread over the
+  unit prices; alternatives and contingency items out of the totals). The bidder
+  comes from the company details unless passed. Never overwrites a file.
 - `export_exchange_file`: write a **new** `.bc3`, `.onlv`, `.cuf`, TRADXML or
   `.rsx` file. Existing output files are never overwritten.
 - `save_budget`: save the working project as native JSON only. Opening an

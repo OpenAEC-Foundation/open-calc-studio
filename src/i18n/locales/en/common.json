@@ -873,7 +873,17 @@
     },
     "export": {
       "back": "Back to {{format}}",
-      "sourceHelp": "Write supported changes back to the source file."
+      "sourceHelp": "Write supported changes back to the source file.",
+      "gaebX84FileType": "GAEB X84 bid",
+      "gaebX83FileType": "GAEB X83 bill of quantities",
+      "gaebX84PickX83": "This estimate has no GAEB X83 attached. Choose the X83 bill of quantities the bid answers.",
+      "gaebX84": "GAEB bid (.x84)",
+      "gaebX84Help": "Priced bid on the GAEB X83 bill of quantities, with its item numbers and structure.",
+      "gaebBidderTitle": "Bidder for the GAEB bid",
+      "gaebBidderIntro": "A GAEB bid names the company that submits it. These details are saved with your company details.",
+      "gaebPostalCode": "Postal code",
+      "gaebCity": "City",
+      "gaebExport": "Export bid"
     },
     "chat": {
       "apply": "Apply to estimate",
@@ -973,6 +983,21 @@
       "fileService": {
         "thisFileUsesANewerIfcCalcFormat": "This file uses a newer .ifcCalc format ({{p0}}) than this app supports (up to {{p1}}). Update Open Calc Studio to open it."
       },
+      "gaebX84": {
+        "noSource": "An X84 bid needs the GAEB X83 bill of quantities it answers. Import the X83 first, or choose it when exporting.",
+        "notX83": "An X84 bid can only be written on a GAEB X83 bill of quantities (this file is phase {{p0}}).",
+        "version": "GAEB DA XML version {{p0}} is not supported for X84 export (supported: 3.1, 3.2, 3.3).",
+        "lots": "This X83 is split into lots (LotGrp); X84 export of lots is not supported yet.",
+        "bidder": "A GAEB bid must name the bidder. Fill in the company name, address and city in the report settings first.",
+        "currency": "The X83 is in {{p0}} and the estimate in {{p1}}. Prices are not converted; set the estimate currency to {{p0}} first.",
+        "markups": "Markups and rounding ({{p0}}%) are spread over the unit prices; a GAEB bid has unit prices only.",
+        "extraItem": "Item {{p0}} is not in the X83 bill of quantities and is not in the bid.",
+        "unpriced": "{{p0}} items have no unit price and are in the bid without a price: {{p1}}",
+        "quantity": "The quantity differs from the X83 at {{p0}}. The bid uses the tender quantity.",
+        "freeQuantity": "The bidder chooses the quantity at {{p0}} (free quantity), but the estimate has none. Enter a quantity there.",
+        "markupItems": "{{p0}} markup items are in the bid with their base amount but without a markup rate.",
+        "addressShortened": "The bidder address is longer than GAEB allows (40 characters) and was shortened."
+      },
       "gaebImporter": {
         "notAGAEBDAXMLFile": "Not a GAEB DA XML file.",
         "gaebExchangePhaseIsNotSupportedAs": "GAEB exchange phase {{p0}} is not supported as a bill of quantities.",
@@ -990,7 +1015,8 @@
         "gaebX84ContainsNoUsableUnitPrices": "GAEB X84 contains no usable unit prices.",
         "theEstimateContainsDuplicateItemNumber": "The estimate contains duplicate item number {{p0}}.",
         "gaebX84ItemIsMissingFromThe": "GAEB X84 item {{p0}} is missing from the current estimate. Import the matching X83 file first.",
-        "gaebX84ItemHasCalculationLinesDo": "GAEB X84 item {{p0}} has calculation lines; do not overwrite an existing composition with a bid price."
+        "gaebX84ItemHasCalculationLinesDo": "GAEB X84 item {{p0}} has calculation lines; do not overwrite an existing composition with a bid price.",
+        "outsideTotal": "{{p0}} GAEB items are alternatives, contingency items without total or omitted items ({{p1}}). They count in the estimate total here; an X84 bid leaves them out of its total."
       },
       "tradxmlImporter": {
         "tradxmlContainsNoChapters": "TRADXML contains no chapters."

@@ -31,6 +31,7 @@ import { importBc3File } from '../../src/services/importers/bc3Importer';
 import { importOnlvFile } from '../../src/services/importers/onlvImporter';
 import { applyGaebX84, importGaeb } from '../../src/services/importers/gaebImporter';
 import { buildBc3Bytes } from '../../src/services/export/bc3Exporter';
+import { bidderFromCompany, exportGaebX84 } from '../../src/services/export/gaebX84Exporter';
 import { exportOnlv } from '../../src/services/export/onlvExporter';
 import { exportCuf } from '../../src/services/exporters/cufExporter';
 import { exportTradxml } from '../../src/services/exporters/tradxmlExporter';
@@ -939,7 +940,7 @@ async function loadProjectFile(filePath: string): Promise<{ project: ProjectFile
       : ext === '.onlv' || ext === '.onlb' ? importOnlvFile(data)
       : ext === '.cuf' ? importCufXml(buffer.toString('utf-8'))
       : ext === '.rsx' ? importRsxXml(buffer.toString('utf-8'))
-      : importGaeb(buffer.toString('utf-8'));
+      : importGaeb(buffer.toString('utf-8'), basename(filePath));
     const now = new Date().toISOString();
     return {
       project: {
@@ -991,12 +992,12 @@ server.tool('get_capabilities', 'List supported exchange formats and known MCP l
   native: ['.ifcCalc', '.ocs', '.json', '.ifcx'],
   importFiles: ['.xtb', '.calc', '.mdb', '.bc3', '.cuf', '.rsx', '.onlv', '.onlb', '.x81', '.x82', '.x83', '.x86', '.x87'],
   importTools: ['import_excel_csv', 'import_cuf_xml', 'import_tradxml', 'import_rsx', 'import_zsx', 'import_nsx', 'apply_gaeb_x84'],
-  exportFiles: ['.bc3', '.onlv', '.cuf', 'TRADXML', '.rsx'],
+  exportFiles: ['.bc3', '.onlv', '.cuf', 'TRADXML', '.rsx', '.x84 (export_gaeb_x84)'],
   otherExports: ['export_pdf', 'export_ifc', 'export_ifcx'],
   costRecipes: ['list_cost_recipes', 'evaluate_cost_recipe', 'compare_cost_variants'],
   limitations: [
     'GAEB X84 requires a matching X83 budget and is applied as a price overlay.',
-    'GAEB import does not preserve every annex, alternative or free-text field; GAEB export is unavailable.',
+    'GAEB import does not preserve every annex, alternative or free-text field. GAEB export is an X84 bid on the X83 the budget came from (export_gaeb_x84); X81/X83/X86 export is unavailable.',
     'Desktop functions, PDF editing and IFC-Lite selection/takeoff use app_* tools and require the running app. Call app_list_actions for their catalogue.',
     'SIA 451/CRBX, PriMus DCF/XPWE and On-Screen Takeoff OST/OSP are unsupported.',
   ],
@@ -1370,6 +1371,28 @@ server.tool("export_exchange_file", "Write the current budget to a new BC3, ÖNO
     }
     writeFileSync(out, bytes, { flag: 'wx' });
     return ok({ success: true, format, filePath: out, byteCount: bytes.byteLength, warnings });
+  } catch (e: unknown) { return err((e as Error).message); }
+});
+
+server.tool("export_gaeb_x84", "Write a priced GAEB X84 bid on the GAEB X83 bill of quantities the current budget was imported from: same item numbers, IDs and structure; markups spread over the unit prices; alternatives and contingency items left out of the totals. The bidder comes from the company details unless given. Does not overwrite an existing file.", {
+  outputPath: z.string().describe('Absolute path for the new .x84 file'),
+  x83Path: z.string().optional().describe('The X83 the bid answers; only needed when the budget has no embedded X83 (imported before this tool existed)'),
+  bidder: z.object({
+    name: z.string(), street: z.string(), postalCode: z.string(), city: z.string(),
+    contact: z.string().optional(), phone: z.string().optional(), email: z.string().optional(),
+  }).optional().describe('Bidder name and address; default: the company details of the budget'),
+}, async ({ outputPath, x83Path, bidder }) => {
+  try {
+    const b = req();
+    const out = resolve(outputPath);
+    if (existsSync(out)) throw new Error(`Bestand bestaat al: ${out}`);
+    const result = exportGaebX84({
+      schedule: b.schedule, items: b.items,
+      x83: x83Path ? readFileSync(resolve(x83Path), 'utf-8') : undefined,
+      bidder: bidder ?? bidderFromCompany(b.project.companyInfo),
+    });
+    writeFileSync(out, result.xml, { flag: 'wx' });
+    return ok({ success: true, filePath: out, total: result.total, pricedCount: result.pricedCount, unpricedCodes: result.unpricedCodes, warnings: result.warnings });
   } catch (e: unknown) { return err((e as Error).message); }
 });
 

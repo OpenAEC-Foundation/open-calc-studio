@@ -15,13 +15,44 @@ importeer eerst het bijbehorende X83-bestek en kies daarna **GAEB-aanbieding
 (.x84)** om de prijzen op exact overeenkomende positienummers toe te passen.
 Ontbrekende of dubbele positienummers veroorzaken een fout voordat iets wijzigt.
 Bewaar het oorspronkelijke GAEB-bestand: bijlagen, alternatieven en sommige
-vrije tekstvelden worden niet volledig meegenomen. Een GAEB-export is nog niet
-beschikbaar; de importer is niet BVBS-gecertificeerd.
+vrije tekstvelden worden niet volledig meegenomen. De importer is niet
+BVBS-gecertificeerd.
 
-De MCP-server biedt dezelfde volgorde via `open_budget` en `apply_gaeb_x84`.
-Gebruik `save_budget` met een nieuw `.ifcCalc`-pad om het resultaat als native
-project te bewaren. `export_exchange_file` biedt BC3, ONLV, CUF, TRADXML en
-RSX aan, maar geen GAEB-export.
+### Eigen aanbieding: X84-export (#197)
+
+Een geïmporteerde X83 gaat mee in het `.ifcCalc`-bestand (`schedule.gaebSource`).
+**Exporteren → GAEB-aanbieding (.x84)** schrijft daarop een geprijsde aanbieding
+(fase 84):
+
+| Wat | Hoe |
+| --- | --- |
+| Structuur, OZ (`RNoPart`, `RNoIndex`), ID's, volgorde, `BoQBkdn`, valuta | Ongewijzigd uit de X83 |
+| Versie en namespace | Zoals de X83: 3.1 (`200407`), 3.2 of 3.3 (`DA84/3.x`) |
+| Eenheidsprijs (`UP`), bedrag (`IT`) | Uit de begroting; de staart zonder btw (AK, W&R, afronding) naar rato erin |
+| Hoeveelheid (`Qty`) | Alleen bij een freie Menge (`QtyTBD`), uit de begroting; anders telt de X83-hoeveelheid |
+| Teksten, eenheden, kenmerken | Niet in de X84 (volgens "Regeln für DA84") |
+| Alternatieven (`ALNSerNo` ≠ 0), Bedarfspositionen ohne GB, vervallen posten (`NotAppl`) | Wel een prijs, niet in de totalen |
+| Toeslagposten (`MarkupItem`) | Grondslag (`ITMarkup`) volgens `MarkupType`; geen toeslagsatz |
+| Totalen | Per `BoQCtgy` en in `BoQInfo` (`Totals/Total`, netto) |
+| Inschrijver (`CTR`) | Gevraagd bij de export, bewaard in de bedrijfsgegevens |
+
+Grenzen: geen kortingen, geen toeslagsatz, geen percelen (`LotGrp` wordt
+geweigerd), geen bijlagen of bieterteksten. Een begroting met een andere valuta
+dan de X83 wordt geweigerd. Een begroting die vóór #197 is geïmporteerd heeft
+geen X83 in zich: de export vraagt dan om het bestand en koppelt op positienummer.
+
+Controle: `src/test/gaebX84Export.test.ts` (eigen schema-geldig X83 3.3 met
+meerdere niveaus en bijzondere posten, en round-trip X83 → X84 → prijsovername)
+en `python scripts/validate-gaeb.py BESTAND --xsd-dir MAP` tegen de officiële
+XSD's (niet in de repo; met `GAEB_XSD_DIR` draait de schematest mee). Uitvoer is
+geldig bevonden tegen de X84-schema's 3.2 en 3.3, en tegen 3.1 met het officiële
+GAEB-voorbeeld 2008-001; de bedragen kwamen overeen met de X84 van dat voorbeeld,
+op kortingen en toeslagsätze na.
+
+De MCP-server biedt dezelfde volgorde via `open_budget` en `apply_gaeb_x84`, en
+`export_gaeb_x84` voor de eigen aanbieding. Gebruik `save_budget` met een nieuw
+`.ifcCalc`-pad om het resultaat als native project te bewaren.
+`export_exchange_file` biedt BC3, ONLV, CUF, TRADXML en RSX aan.
 
 ## Grenzen van de koppelingen
 

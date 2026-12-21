@@ -1,0 +1,88 @@
+/* Inschrijver voor een GAEB X84-aanbieding (#197). Vlak: tekst, lijnen, gewicht. */
+.gaeb-bidder-dialog {
+  width: 440px;
+  max-width: 90vw;
+}
+
+.gaeb-bidder-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 16px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--theme-dialog-content-text);
+}
+
+.gaeb-bidder-body p {
+  margin: 0 0 4px;
+}
+
+.gaeb-bidder-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.gaeb-bidder-row span {
+  font-size: 12px;
+  color: var(--theme-text-muted);
+}
+
+.gaeb-bidder-row input {
+  padding: 5px 8px;
+  font-size: 13px;
+  font-family: var(--oa-font-body);
+  background: var(--theme-dialog-input-bg);
+  color: var(--theme-dialog-content-text);
+  border: 1px solid var(--theme-dialog-input-border);
+  border-radius: 3px;
+}
+
+.gaeb-bidder-pair {
+  display: flex;
+  gap: 8px;
+}
+
+.gaeb-bidder-pair .gaeb-bidder-row:first-child {
+  flex: 0 0 120px;
+}
+
+.gaeb-bidder-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 8px -16px 0;
+  padding: 8px 16px;
+  border-top: 1px solid var(--theme-dialog-border);
+  background: var(--theme-dialog-sidebar-bg);
+}
+
+.gaeb-bidder-footer button {
+  padding: 6px 20px;
+  min-width: 80px;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: var(--oa-font-body);
+  background: var(--theme-btn-secondary-bg);
+  color: var(--theme-btn-secondary-text);
+  border: 1.5px solid var(--theme-dialog-input-border);
+  border-radius: 3px;
+  cursor: default;
+}
+
+.gaeb-bidder-footer button:hover:not(:disabled) {
+  background: var(--theme-btn-secondary-hover-bg);
+}
+
+.gaeb-bidder-footer button[type='submit'] {
+  background: var(--theme-btn-primary-bg);
+  color: var(--theme-btn-primary-text, #fff);
+  border-color: var(--theme-btn-primary-bg);
+}
+
+.gaeb-bidder-footer button:disabled {
+  opacity: 0.5;
+}

@@ -688,7 +688,7 @@ The panel is split into groups, and the group decides what happens with the file
 | **GAEB DA XML (.x83)** | German bills of quantities |
 | **XPWE / XC4** | Italian and Czech estimates; the source file is kept so you can export back to it |
 
-**Into the open estimate** adds to the estimate you have open. **GAEB offer (.x84)** puts bid prices into the open X83 bill of quantities, so open that one first.
+**Into the open estimate** adds to the estimate you have open. **GAEB offer (.x84)** puts bid prices into the open X83 bill of quantities, so open that one first. An imported X83 stays inside your estimate file; you need it for your own bid, see [Exporting files](#exporting-files).
 
 **Price library** keeps a price list on this computer for every estimate, without making an estimate: **Price list (Excel / CSV / JSON / BC3)**, **Price list (ZSX)** and **Price catalog (BMEcat/DICO)**. See [Price libraries](#price-libraries).
 
@@ -763,10 +763,22 @@ Use **File › Export** when someone else needs your estimate in their own progr
 | **Export tender schedule (.xlsx)** | An Excel workbook with the priced schedule, to send or to edit in Excel |
 | **CUF-XML** | The Dutch calculation exchange format, read by Ibis, Kraan, ArchiCalc and WpCalc. The recommended choice for exchange in the Netherlands |
 | **FIEBDC-3 (.bc3)** | The Spanish exchange format, with chapters, partidas and decompositions |
+| **GAEB bid (.x84)** | A priced bid for a German tender: your unit prices on the GAEB X83 bill of quantities you were sent |
 | **ÖNORM A 2063 (.onlv)** | The Austrian exchange format, with Leistungsgruppen, sub-groups and positions |
 | **IBIS-TRAD XML** | Experimental: only the basic structure |
 | **RAW RSX** | Dutch civil engineering (CROW GWW); limited |
 | **WPCalc (.calc)** | A WPCalc database for exchange with WpCalc. Only in the desktop app |
+
+### A GAEB bid (.x84)
+
+A German tender comes as a GAEB X83 file. Import it with **File › Import › GAEB DA XML**, price the items, then choose **GAEB bid (.x84)**. Open Calc Studio keeps the X83 in your estimate file, so the bid gets exactly its item numbers, order and structure.
+
+- Before the export, a window asks for the bidder: company name, address, postal code and city. A GAEB bid must name them. What you fill in is kept for the next time.
+- Your markups (overheads, profit, rounding) are spread over the unit prices. A GAEB bid has unit prices only.
+- Alternatives, contingency items without total and omitted items get a price, but do not count in the bid total.
+- Items without a price are in the bid without a price; the message after the export lists them.
+- Markup items (Zuschlagspositionen) get their base amount, but no markup rate.
+- An estimate imported before this option existed has no X83 inside. The export then asks you to choose the X83 file.
 
 When the estimate was imported from an XPWE or XC4 file, an extra option **Back to XPWE** or **Back to XC4** appears. It writes the supported changes back into the source file.
 
