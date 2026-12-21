@@ -34,13 +34,6 @@
   color: var(--theme-text);
 }
 
-.rapport-props-row em {
-  font-style: normal;
-  font-size: 11px;
-  color: var(--theme-text-secondary);
-  line-height: 1.4;
-}
-
 /* Prijzen-% dialoog */
 .price-scale-row {
   display: flex;

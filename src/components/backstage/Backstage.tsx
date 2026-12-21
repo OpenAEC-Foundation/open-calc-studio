@@ -856,110 +856,123 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
                 <h3 className="bs-panel-group-title" id="bs-import-estimate">{t("importPanel.groupEstimate")}</h3>
                 <p className="bs-panel-group-hint">{t("importPanel.groupEstimateHint")}</p>
                 <div className="bs-panel-options">
-                  <button className="bs-panel-option" title={t("importPanel.fromTemplateDesc")} onClick={handleImportIfc}>
+                  <button className="bs-panel-option" onClick={handleImportIfc}>
                     <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.import }} />
                     <div className="bs-panel-option-text">
                       <strong>{t("importPanel.fromTemplate")}</strong>
+                      <span>{t("importPanel.fromTemplateDesc")}</span>
                     </div>
                   </button>
                   <button
-                    className="bs-panel-option" title={t("importPanel.cufDesc")}
+                    className="bs-panel-option"
                     onClick={() => void handleXmlImport('CUF-XML', ['cuf', 'xml'], importCuf)}
                   >
                     <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.import }} />
                     <div className="bs-panel-option-text">
                       <strong>CUF-XML</strong>
+                      <span>{t("importPanel.cufDesc")}</span>
                     </div>
                   </button>
                   <button
-                    className="bs-panel-option" title={t("importPanel.excelCsvDesc")}
+                    className="bs-panel-option"
                     onClick={() => void handleGenericImport()}
                   >
                     <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.import }} />
                     <div className="bs-panel-option-text">
                       <strong>Excel / CSV</strong>
+                      <span>{t("importPanel.excelCsvDesc")}</span>
                     </div>
                   </button>
                   <button
-                    className="bs-panel-option" title={t("importPanel.stabuDesc")}
+                    className="bs-panel-option"
                     onClick={() => void handleXmlImport(t('importPanel.stabuTitle'), ['s01'], importS01)}
                   >
                     <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.import }} />
                     <div className="bs-panel-option-text">
                       <strong>{t("importPanel.stabuTitle")}</strong>
+                      <span>{t("importPanel.stabuDesc")}</span>
                     </div>
                   </button>
                   <button
-                    className="bs-panel-option" title={t("importPanel.sufxDesc")}
+                    className="bs-panel-option"
                     onClick={() => void handleXmlImport('STABU SUFX', ['sufx', 'xml'], importSufx)}
                   >
                     <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.import }} />
                     <div className="bs-panel-option-text">
                       <strong>STABU SUFX</strong>
+                      <span>{t("importPanel.sufxDesc")}</span>
                     </div>
                   </button>
                   <button
-                    className="bs-panel-option" title={t("importPanel.tradDesc")}
+                    className="bs-panel-option"
                     onClick={() => void handleXmlImport('IBIS-TRAD XML', ['xml'], importTradxml)}
                   >
                     <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.import }} />
                     <div className="bs-panel-option-text">
                       <strong>IBIS-TRAD XML</strong>
+                      <span>{t("importPanel.tradDesc")}</span>
                     </div>
                   </button>
                   <button
-                    className="bs-panel-option" title={t("importPanel.rsxDesc")}
+                    className="bs-panel-option"
                     onClick={() => void handleXmlImport('RAW RSX', ['rsx', 'xml'], importRsx)}
                   >
                     <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.import }} />
                     <div className="bs-panel-option-text">
                       <strong>RAW RSX (CROW GWW)</strong>
+                      <span>{t("importPanel.rsxDesc")}</span>
                     </div>
                   </button>
                   <button
-                    className="bs-panel-option" title={t("importPanel.rsuDesc")}
+                    className="bs-panel-option"
                     onClick={() => void handleXmlImport('RAW RSU (legacy)', ['rsu', 'xml'], importRsu)}
                   >
                     <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.import }} />
                     <div className="bs-panel-option-text">
                       <strong>RAW RSU (legacy)</strong>
+                      <span>{t("importPanel.rsuDesc")}</span>
                     </div>
                   </button>
-                  <button className="bs-panel-option" title={t("importPanel.bc3Desc")} onClick={() => void handleBc3Import()}>
+                  <button className="bs-panel-option" onClick={() => void handleBc3Import()}>
                     <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.import }} />
                     <div className="bs-panel-option-text">
                       <strong>FIEBDC-3 (.bc3)</strong>
+                      <span>{t("importPanel.bc3Desc")}</span>
                     </div>
                   </button>
                   <button
-                    className="bs-panel-option" title={t("importPanel.onlvDesc")}
+                    className="bs-panel-option"
                     onClick={() => void handleXmlImport('ÖNORM A 2063', ['onlv', 'onlb'], importOnlv)}
                   >
                     <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.import }} />
                     <div className="bs-panel-option-text">
                       <strong>ÖNORM A 2063 (.onlv, .onlb)</strong>
+                      <span>{t("importPanel.onlvDesc")}</span>
                     </div>
                   </button>
                   <button
-                    className="bs-panel-option" title={uiText("import.gaebHelp", "Import a German bill of quantities; X84 prices require the matching X83 file.")}
+                    className="bs-panel-option"
                     onClick={() => void handleXmlImport('GAEB DA XML', ['x81', 'x82', 'x83', 'x84', 'x86', 'x87'], importGaeb)}
                   >
                     <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.import }} />
                     <div className="bs-panel-option-text">
                       <strong>GAEB DA XML (.x83)</strong>
+                      <span>{uiText("import.gaebHelp", "Import a German bill of quantities; X84 prices require the matching X83 file.")}</span>
                     </div>
                   </button>
-                  <button className="bs-panel-option" title={uiText("import.xmlHelp", "Italian and Czech estimates, retaining the source file for export.")} onClick={() => void handleXmlImport('XPWE / XC4', ['xpwe', 'xc4', 'xml'], importXmlBudget)}>
+                  <button className="bs-panel-option" onClick={() => void handleXmlImport('XPWE / XC4', ['xpwe', 'xc4', 'xml'], importXmlBudget)}>
                     <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.import }} />
                     <div className="bs-panel-option-text">
                       <strong>XPWE / XC4</strong>
+                      <span>{uiText("import.xmlHelp", "Italian and Czech estimates, retaining the source file for export.")}</span>
                     </div>
                   </button>
                   {extensionImporters.map((imp) => (
-                    <button key={imp.id} className="bs-panel-option" title={imp.description || undefined} onClick={() => handleExtensionImport(imp.id)}>
+                    <button key={imp.id} className="bs-panel-option" onClick={() => handleExtensionImport(imp.id)}>
                       <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: imp.icon || ICONS.import }} />
                       <div className="bs-panel-option-text">
                         <strong>{imp.name}</strong>
+                        <span>{imp.description || ''}</span>
                       </div>
                     </button>
                   ))}
@@ -969,10 +982,11 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
                 <h3 className="bs-panel-group-title" id="bs-import-open">{t("importPanel.groupOpenEstimate")}</h3>
                 <p className="bs-panel-group-hint">{t("importPanel.groupOpenEstimateHint")}</p>
                 <div className="bs-panel-options">
-                  <button className="bs-panel-option" title={uiText("import.offerHelp", "Apply bid prices to the open X83 bill of quantities.")} onClick={() => void handleGaebOffer()}>
+                  <button className="bs-panel-option" onClick={() => void handleGaebOffer()}>
                     <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.import }} />
                     <div className="bs-panel-option-text">
                       <strong>{uiText("import.offer", "GAEB offer (.x84)")}</strong>
+                      <span>{uiText("import.offerHelp", "Apply bid prices to the open X83 bill of quantities.")}</span>
                     </div>
                   </button>
                 </div>
@@ -981,28 +995,31 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
                 <h3 className="bs-panel-group-title" id="bs-import-library">{t("importPanel.groupLibrary")}</h3>
                 <p className="bs-panel-group-hint">{t("importPanel.groupLibraryHint")}</p>
                 <div className="bs-panel-options">
-                  <button className="bs-panel-option" title={t("importPanel.libraryTableDesc")} data-library-import onClick={handleLibraryFileImport}>
+                  <button className="bs-panel-option" data-library-import onClick={handleLibraryFileImport}>
                     <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.import }} />
                     <div className="bs-panel-option-text">
                       <strong>{t("importPanel.libraryTableTitle")}</strong>
+                      <span>{t("importPanel.libraryTableDesc")}</span>
                     </div>
                   </button>
                   <button
-                    className="bs-panel-option" title={t("importPanel.zsxDesc")}
+                    className="bs-panel-option"
                     onClick={() => void handleZsxImport()}
                   >
                     <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.import }} />
                     <div className="bs-panel-option-text">
                       <strong>{t("importPanel.zsxTitle")}</strong>
+                      <span>{t("importPanel.zsxDesc")}</span>
                     </div>
                   </button>
                   <button
-                    className="bs-panel-option" title={t("importPanel.bmecatDesc")}
+                    className="bs-panel-option"
                     onClick={() => void handleBmecatImport()}
                   >
                     <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.import }} />
                     <div className="bs-panel-option-text">
                       <strong>{t("importPanel.bmecatTitle")}</strong>
+                      <span>{t("importPanel.bmecatDesc")}</span>
                     </div>
                   </button>
                 </div>
@@ -1011,12 +1028,13 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
                 <h3 className="bs-panel-group-title" id="bs-import-other">{t("importPanel.groupOther")}</h3>
                 <div className="bs-panel-options">
                   <button
-                    className="bs-panel-option" title={t("importPanel.nsxDesc")}
+                    className="bs-panel-option"
                     onClick={() => void handleNsxImport()}
                   >
                     <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.import }} />
                     <div className="bs-panel-option-text">
                       <strong>{t("importPanel.nsxTitle")}</strong>
+                      <span>{t("importPanel.nsxDesc")}</span>
                     </div>
                   </button>
                 </div>
@@ -1028,37 +1046,41 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
           <div className="bs-panel" data-help-topic="export">
             <h2 className="bs-panel-title">{t("exportPanel.title")}</h2>
             <div className="bs-panel-options">
-              <button className="bs-panel-option" title={t("exportPanel.asHtmlDesc")} onClick={handleExportIfc}>
+              <button className="bs-panel-option" onClick={handleExportIfc}>
                 <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.export }} />
                 <div className="bs-panel-option-text">
                   <strong>{t("exportPanel.asHtml")}</strong>
+                  <span>{t("exportPanel.asHtmlDesc")}</span>
                 </div>
               </button>
-              <button className="bs-panel-option" title={t("exportPanel.asImageDesc")} onClick={handleExportInschrijfstaat}>
+              <button className="bs-panel-option" onClick={handleExportInschrijfstaat}>
                 <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.export }} />
                 <div className="bs-panel-option-text">
                   <strong>{t("exportInschrijfstaat")}</strong>
+                  <span>{t("exportPanel.asImageDesc")}</span>
                 </div>
               </button>
               {schedule.budgetExchange && (
-                <button className="bs-panel-option" title={uiText("export.sourceHelp", "Write supported changes back to the source file.")} onClick={() => void handleXmlExport(schedule.budgetExchange!.format, 'XPWE / XC4')}>
+                <button className="bs-panel-option" onClick={() => void handleXmlExport(schedule.budgetExchange!.format, 'XPWE / XC4')}>
                   <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.export }} />
                   <div className="bs-panel-option-text">
                     <strong>{uiText("export.back", "Back to {{format}}", { format: schedule.budgetExchange.format.toUpperCase() })}</strong>
+                    <span>{uiText("export.sourceHelp", "Write supported changes back to the source file.")}</span>
                   </div>
                 </button>
               )}
               <button
-                className="bs-panel-option" title={t("exportPanel.cufDesc")}
+                className="bs-panel-option"
                 onClick={() => void handleXmlExport('cuf', 'CUF-XML')}
               >
                 <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.export }} />
                 <div className="bs-panel-option-text">
                   <strong>CUF-XML</strong>
+                  <span>{t("exportPanel.cufDesc")}</span>
                 </div>
               </button>
               <button
-                className="bs-panel-option" title={t("exportPanel.bc3Desc")}
+                className="bs-panel-option"
                 onClick={async () => {
                   const { exportBc3 } = await import('@/services/export/bc3Exporter');
                   exportBc3(schedule, items);
@@ -1068,40 +1090,45 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
                 <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.export }} />
                 <div className="bs-panel-option-text">
                   <strong>FIEBDC-3 (.bc3)</strong>
+                  <span>{t("exportPanel.bc3Desc")}</span>
                 </div>
               </button>
               <button
-                className="bs-panel-option" title={t("exportPanel.onlvDesc")}
+                className="bs-panel-option"
                 onClick={() => void handleXmlExport('onlv', 'ÖNORM A 2063')}
               >
                 <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.export }} />
                 <div className="bs-panel-option-text">
                   <strong>ÖNORM A 2063 (.onlv)</strong>
+                  <span>{t("exportPanel.onlvDesc")}</span>
                 </div>
               </button>
               <button
-                className="bs-panel-option" title={t("exportPanel.tradDesc")}
+                className="bs-panel-option"
                 onClick={() => void handleXmlExport('tradxml', 'IBIS-TRAD XML')}
               >
                 <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.export }} />
                 <div className="bs-panel-option-text">
                   <strong>IBIS-TRAD XML</strong>
+                  <span>{t("exportPanel.tradDesc")}</span>
                 </div>
               </button>
               <button
-                className="bs-panel-option" title={t("exportPanel.rsxDesc")}
+                className="bs-panel-option"
                 onClick={() => void handleXmlExport('rsx', 'RAW RSX')}
               >
                 <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.export }} />
                 <div className="bs-panel-option-text">
                   <strong>RAW RSX</strong>
+                  <span>{t("exportPanel.rsxDesc")}</span>
                 </div>
               </button>
               {isTauriEnvironment() && (
-                <button className="bs-panel-option" title={t("exportPanel.asWpCalcDesc")} onClick={handleExportWpCalc}>
+                <button className="bs-panel-option" onClick={handleExportWpCalc}>
                   <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>' }} />
                   <div className="bs-panel-option-text">
                     <strong>{t("exportPanel.asWpCalc")}</strong>
+                    <span>{t("exportPanel.asWpCalcDesc")}</span>
                   </div>
                 </button>
               )}

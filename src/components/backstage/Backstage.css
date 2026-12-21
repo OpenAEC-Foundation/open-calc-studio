@@ -362,7 +362,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 10px 16px;
+  padding: 14px 16px;
   background: var(--theme-surface);
   border: 1px solid var(--theme-border);
   border-radius: 6px;

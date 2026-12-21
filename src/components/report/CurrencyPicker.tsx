@@ -35,7 +35,8 @@ export const CurrencyPicker: React.FC<{
   options: CurrencyOption[];
   onChange: (code: string) => void;
   describedBy?: string;
-}> = ({ id, value, options, onChange, describedBy }) => {
+  title?: string;
+}> = ({ id, value, options, onChange, describedBy, title }) => {
   const { t } = useTranslation();
   const listId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -141,6 +142,7 @@ export const CurrencyPicker: React.FC<{
         aria-autocomplete="list"
         aria-activedescendant={open && active < rowCount ? optionId(active) : undefined}
         aria-describedby={describedBy}
+        title={title}
         autoComplete="off"
         spellCheck={false}
         placeholder={t('projectInfo.currencySearch')}

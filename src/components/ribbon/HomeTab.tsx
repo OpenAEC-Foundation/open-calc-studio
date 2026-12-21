@@ -594,16 +594,16 @@ export default function HomeTab() {
 
       <Modal open={showPriceDialog} onClose={() => setShowPriceDialog(false)} title={t('home.priceDialogTitle')} className="rapport-props-dialog">
         <div className="rapport-props">
-          <label className="rapport-props-row" htmlFor={pricePctId}>
+          <label className="rapport-props-row" htmlFor={pricePctId} title={t('home.percentageHelp')}>
             <span>
               <strong>{t('home.percentage')}</strong>
-              <em>{t('home.percentageHelp')}</em>
             </span>
           </label>
           <div className="price-scale-row">
             <input
               type="number"
               id={pricePctId}
+              title={t('home.percentageHelp')}
               step="0.1"
               value={pricePct}
               autoFocus
