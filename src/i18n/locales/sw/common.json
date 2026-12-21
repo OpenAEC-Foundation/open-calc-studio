@@ -328,12 +328,9 @@
     "quantityFormula": "kiasi = idadi × pnorm / pcap\nkiasi = {{qty}} × {{norm}} / {{cap}}\nkiasi = {{result}}",
     "quantityDirect": "kiasi = Idadi\nkiasi = {{qty}}",
     "materialPricePerUnit": "bei = bei ya kifaa kwa kipimo\nbei = {{price}}",
-
     "priceGroupRate": "bei = mshahara wa saa wa kundi {{group}} = {{rate}} kwa saa\nAndika kiasi kwa mshahara wako wa saa.",
-
     "priceOwnRate": "bei = mshahara wako wa saa = {{rate}} kwa saa\nAndika A, B au C kwenye {{column}} kwa kiwango cha kundi.",
-
-    "priceAddsToRate": "Angalia: bei hii inaongezwa kwenye mshahara wa saa.",
+    "priceAddsToRate": "Angalia: kazi (saa × mshahara wa saa) inaongezwa juu ya bei hii.",
     "resourcePrice": "rscpr = bei kwa rasilimali\nrscpr = {{price}}",
     "laborFormula": "wafanyakazi = bei ya wafanyakazi × kiasi\nwafanyakazi = {{laborPrice}} × {{qty}}\nwafanyakazi = {{result}}",
     "materialFormula": "vifaa = bei × kiasi\nvifaa = {{price}} × {{qty}}\nvifaa = {{result}}",

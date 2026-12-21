@@ -332,12 +332,9 @@
     "quantityFormula": "الكمية = العدد × معدل الإنتاج / طاقة الإنتاج\nالكمية = {{qty}} × {{norm}} / {{cap}}\nالكمية = {{result}}",
     "quantityDirect": "الكمية = العدد\nالكمية = {{qty}}",
     "materialPricePerUnit": "السعر = سعر المادة لكل وحدة\nالسعر = {{price}}",
-
     "priceGroupRate": "السعر = أجر ساعة المجموعة {{group}} = {{rate}} للساعة\nاكتب مبلغًا لأجر ساعة خاص.",
-
     "priceOwnRate": "السعر = أجر ساعة خاص = {{rate}} للساعة\nاكتب A أو B أو C في {{column}} لأجر المجموعة.",
-
-    "priceAddsToRate": "تنبيه: هذا السعر يُضاف إلى أجر الساعة.",
+    "priceAddsToRate": "تنبيه: يُضاف الأجر (الساعات × أجر الساعة) فوق هذا السعر.",
     "resourcePrice": "سعر المورد = السعر لكل مورد\nسعر المورد = {{price}}",
     "laborFormula": "العمالة = سعر العمالة × الكمية\nالعمالة = {{laborPrice}} × {{qty}}\nالعمالة = {{result}}",
     "materialFormula": "المواد = السعر × الكمية\nالمواد = {{price}} × {{qty}}\nالمواد = {{result}}",

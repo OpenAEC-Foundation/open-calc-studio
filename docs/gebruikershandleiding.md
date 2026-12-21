@@ -306,7 +306,7 @@ Een hoofdstukrij toont in UI-2 alleen nummer, codes en omschrijving; zijn totale
 | **Hst** | Code van het hoofdstuk bovenaan | hoofdstuk. Typ je op een paragraafrij in Hst, dan verandert de code van de paragraaf |
 | **Paragraaf** | Code van de paragraaf | — |
 | **Prijs** | Prijs per eenheid; op een post de eigen prijs. Op een regel met uurloon en zonder eigen prijs is de prijs het uurloon: typ je hier een bedrag, dan wordt dat het eigen uurloon | rekenregel, post |
-| **Per eenheid** | De norm: uren of verbruik per eenheid (bijv. 0,5 u/m²). Heeft de regel een capaciteit uit UI-1, dan staat hier norm ÷ capaciteit. Is het leeg op een arbeidsregel met uurloon in m² of een andere eenheid, dan telt het uurloon nog niet mee: vul de uren per eenheid in. Arbeid in uren met een uurloon krijgt vanzelf 1 | rekenregel |
+| **Per eenheid** | De norm: uren of verbruik per eenheid (bijv. 0,5 u/m²). Heeft de regel een capaciteit uit UI-1, dan staat hier norm ÷ capaciteit. Is het leeg op een arbeidsregel in m² (of een andere eenheid dan uur) met een uurloon, dan telt het uurloon nog niet mee: vul de uren per eenheid in. Arbeid in uren met een uurloon krijgt vanzelf 1; stond er al een prijs, dan vraagt de app eerst of die mag vervallen | rekenregel |
 | **Uren** | Arbeidsuren, zie hieronder | regel **+** |
 | **Uurloon** | Groep A, B of C (de cel toont ook het bedrag, bijv. C · 82), een eigen bedrag per uur, of leeg; groepstarieven in [Uren en opslagen](#uren-en-opslagen) | rekenregel |
 | **Loon** t/m **Onderaann.** | Het bedrag, verdeeld naar soort | — |

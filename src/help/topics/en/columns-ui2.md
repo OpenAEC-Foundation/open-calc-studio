@@ -16,7 +16,7 @@ In UI-2 a chapter row only shows its number, codes and description; its totals a
 | **Ch.** | Code of the top-level chapter | chapter. Type in Ch. on a paragraph row to change the paragraph's code |
 | **Paragraph** | Code of the paragraph | — |
 | **Price** | Price per unit; on an item its own price. On a line with an hourly wage and no price of its own, the price is the hourly wage: an amount typed here becomes the line's own hourly wage | calculation line, item |
-| **Per unit** | The norm: hours or consumption per unit (e.g. 0.5 h/m²). When the line has a capacity from UI-1, this shows norm ÷ capacity. When it is empty on a labour line with an hourly wage in m² or another unit, the wage does not count yet: fill in the hours per unit. Labour in hours with a wage gets 1 by itself | calculation line |
+| **Per unit** | The norm: hours or consumption per unit (e.g. 0.5 h/m²). When the line has a capacity from UI-1, this shows norm ÷ capacity. When it is empty on a labour line in m² (or another unit than hours) with an hourly wage, the wage does not count yet: fill in the hours per unit. Labour in hours with a wage gets 1 by itself; if the line already had a price, the app first asks whether it may go | calculation line |
 | **Hours** | Labour hours, see below | the **+** row |
 | **Hourly wage** | Group A, B or C (the cell also shows the amount, e.g. C · 82), your own amount per hour, or empty; group rates in [Hours and markups](help:hours-and-markups) | calculation line |
 | **Labour** to **Subcontr.** | The amount, split by type | — |

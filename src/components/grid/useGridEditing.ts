@@ -206,8 +206,10 @@ export function useGridEditing() {
           return;
         }
         // Een uurloon van 0 of minder telt niet, zoals in de kolom Uurloon.
+        // Het bedrag dat de cel al toont (op centen) verandert ook niets, ook
+        // niet bij een groepstarief met meer decimalen.
         const own = Math.round(typed * 100) / 100;
-        if (own <= 0 || (rate != null && Math.abs(own - rate) < 1e-9)) return;
+        if (own <= 0 || (rate != null && Math.abs(own - Math.round(rate * 100) / 100) < 1e-9)) return;
         pushHistory(items, i18next.t('grid:undo.editCell', { column: col.key }));
         updateItem(item.id, 'labourRate', own);
         if (item.tariefGroep) updateItem(item.id, 'tariefGroep', null);

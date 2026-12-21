@@ -328,12 +328,9 @@
     "quantityFormula": "kl = số lượng × pnorm / pcap\nkl = {{qty}} × {{norm}} / {{cap}}\nkl = {{result}}",
     "quantityDirect": "kl = Số lượng\nkl = {{qty}}",
     "materialPricePerUnit": "giá = giá vật liệu trên một đơn vị\ngiá = {{price}}",
-
     "priceGroupRate": "giá = lương theo giờ của nhóm {{group}} = {{rate}} mỗi giờ\nNhập số tiền để dùng lương theo giờ riêng.",
-
     "priceOwnRate": "giá = lương theo giờ riêng = {{rate}} mỗi giờ\nNhập A, B hoặc C vào {{column}} để dùng mức của nhóm.",
-
-    "priceAddsToRate": "Lưu ý: giá này được cộng vào lương theo giờ.",
+    "priceAddsToRate": "Lưu ý: tiền công (giờ × lương theo giờ) được cộng thêm vào giá này.",
     "resourcePrice": "rscpr = giá trên một nguồn lực\nrscpr = {{price}}",
     "laborFormula": "nhân công = giá nhân công × khối lượng\nnhân công = {{laborPrice}} × {{qty}}\nnhân công = {{result}}",
     "materialFormula": "vật liệu = giá × khối lượng\nvật liệu = {{price}} × {{qty}}\nvật liệu = {{result}}",

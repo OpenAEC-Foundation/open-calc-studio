@@ -328,12 +328,9 @@
     "quantityFormula": "kuan = bil × nprod / kprod\nkuan = {{qty}} × {{norm}} / {{cap}}\nkuan = {{result}}",
     "quantityDirect": "kuan = Bilangan\nkuan = {{qty}}",
     "materialPricePerUnit": "harga = harga bahan seunit\nharga = {{price}}",
-
     "priceGroupRate": "harga = upah sejam kumpulan {{group}} = {{rate}} sejam\nTaip amaun untuk upah sejam sendiri.",
-
     "priceOwnRate": "harga = upah sejam sendiri = {{rate}} sejam\nTaip A, B atau C dalam {{column}} untuk kadar kumpulan.",
-
-    "priceAddsToRate": "Perhatian: harga ini ditambah kepada upah sejam.",
+    "priceAddsToRate": "Perhatian: upah kerja (jam × upah sejam) ditambah di atas harga ini.",
     "resourcePrice": "hsum = harga setiap sumber\nhsum = {{price}}",
     "laborFormula": "buruh = harga buruh × kuantiti\nburuh = {{laborPrice}} × {{qty}}\nburuh = {{result}}",
     "materialFormula": "bahan = harga × kuantiti\nbahan = {{price}} × {{qty}}\nbahan = {{result}}",

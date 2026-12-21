@@ -330,12 +330,9 @@
     "quantityFormula": "ilość = liczba × pnorm / pwyd\nilość = {{qty}} × {{norm}} / {{cap}}\nilość = {{result}}",
     "quantityDirect": "ilość = Liczba\nilość = {{qty}}",
     "materialPricePerUnit": "cena = cena materiału za jednostkę\ncena = {{price}}",
-
     "priceGroupRate": "cena = stawka godzinowa grupy {{group}} = {{rate}} za godzinę\nWpisz kwotę, aby ustawić własną stawkę godzinową.",
-
     "priceOwnRate": "cena = własna stawka godzinowa = {{rate}} za godzinę\nWpisz A, B lub C w {{column}}, aby użyć stawki grupy.",
-
-    "priceAddsToRate": "Uwaga: ta cena dodaje się do stawki godzinowej.",
+    "priceAddsToRate": "Uwaga: robocizna (godziny × stawka godzinowa) dolicza się do tej ceny.",
     "resourcePrice": "cenaz = cena za zasób\ncenaz = {{price}}",
     "laborFormula": "robocizna = cena robocizny × ilość\nrobocizna = {{laborPrice}} × {{qty}}\nrobocizna = {{result}}",
     "materialFormula": "materiał = cena × ilość\nmateriał = {{price}} × {{qty}}\nmateriał = {{result}}",

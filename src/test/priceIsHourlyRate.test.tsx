@@ -15,6 +15,8 @@ import { priceAddsToRate, priceIsHourlyRate, regelParts } from '@/services/calcu
 import type { CostItem } from '@/types/costModel';
 import { askHourLine, convertToHourLine, withHourLineEdit } from '@/components/grid/hourLineChoice';
 import i18next from '@/i18n/config';
+import { useGridNavigation } from '@/components/grid/useGridNavigation';
+import { missingHoursPerUnit } from '@/services/calculation/hourLine';
 import { getGridCellNumber, summarizeCellSelection } from '@/services/grid/cellValue';
 import { getGridCellDisplayValue } from '@/services/clipboard/excelClipboard';
 
@@ -133,7 +135,7 @@ describe('UI-2 Price on a line with an hourly wage', () => {
     expect(regelParts(item(line)).total).toBe(20 * (5 + groupA()));
     const cell = await priceCell();
     expect(cell.text).toContain('5.00');
-    expect(cell.title).toContain('added to the hourly wage');
+    expect(cell.title).toContain('is added on top of this price');
     await act(async () => commit(item(line), colOf('normUnitPrice'), '6'));
     expect(item(line).normUnitPrice).toBe(6);
     expect(item(line).tariefGroep).toBe('A');
@@ -335,6 +337,94 @@ describe('UI-2 copy and selection sum take the wage the Price cell shows (#173)'
   it('a line with a price and a wage keeps its price', () => {
     s().updateItem(line, 'normUnitPrice', 5);
     expect(getGridCellNumber(item(line), 'normUnitPrice', undefined, undefined, rates())).toBe(5);
+  });
+});
+
+describe('UI-2: the second review (#173)', () => {
+  /** Regel van 10 eenheden; eerst prijs/norm, dan eenheid, dan uurloon. */
+  function fresh(fields: Partial<Omit<CostItem, 'unit'>> & { unit?: string }): string {
+    const id = s().addRegel(item(line).parentId!)!;
+    const { unit, tariefGroep, labourRate, ...rest } = fields;
+    s().updateItem(id, 'quantity', 10);
+    for (const [k, v] of Object.entries(rest)) s().updateItem(id, k, v as never);
+    if (unit) s().updateItem(id, 'unit', unit);
+    if (labourRate != null) s().updateItem(id, 'labourRate', labourRate);
+    if (tariefGroep) s().updateItem(id, 'tariefGroep', tariefGroep);
+    useAppStore.setState({ undoStack: [], redoStack: [] });
+    return id;
+  }
+  let navKeyDown: (e: React.KeyboardEvent) => void = () => {};
+  function NavHarness() {
+    const rows = s().getGridRows();
+    navKeyDown = useGridNavigation(rows.length, rows).handleKeyDown;
+    return null;
+  }
+  const del = { key: 'Delete', ctrlKey: false, metaKey: false, shiftKey: false, altKey: false, preventDefault() {} } as React.KeyboardEvent;
+
+  it('a wage on a line without a Type but with a price: yes makes it labour and an hour line', async () => {
+    const id = fresh({ normUnitPrice: 45, unit: 'uur' });
+    const ask = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    await act(async () => root.render(<EditHarness />));
+    await act(async () => commit(item(id), colOf('tarief'), 'A'));
+    expect(ask).toHaveBeenCalledTimes(1);
+    expect(item(id).resourceType).toBe('arbeid');
+    expect(item(id).normQuantity).toBe(1);
+    expect(item(id).normUnitPrice ?? null).toBeNull();
+    expect(regelParts(item(id)).total).toBe(10 * groupA());
+    expect(s().undoStack).toHaveLength(1);
+  });
+
+  it('a negative price (a credit) is not dropped without asking', async () => {
+    const id = fresh({ resourceType: 'arbeid', normUnitPrice: -10, unit: 'm2', tariefGroep: 'A' });
+    const ask = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    await act(async () => root.render(<EditHarness />));
+    await act(async () => commit(item(id), colOf('unit'), 'uur'));
+    expect(ask).toHaveBeenCalledTimes(1);
+    expect(item(id).unit).toBe('m2');
+    expect(item(id).normUnitPrice).toBe(-10);
+  });
+
+  it('without a unit the Per unit tooltip does not ask for hours per nothing', () => {
+    const base = { rowType: 'regel', resourceType: 'arbeid', tariefGroep: 'A', labourRate: null, normQuantity: null } as const;
+    expect(missingHoursPerUnit({ ...base, unit: '' as CostItem['unit'] })).toBe(false);
+    expect(missingHoursPerUnit({ ...base, unit: 'm²' as CostItem['unit'] })).toBe(true);
+  });
+
+  it('retyping the shown amount of a group rate with more decimals keeps the group', async () => {
+    useAppStore.setState({ schedule: { ...s().schedule, tarieven: { A: 45.555, B: 43, C: 82 } } });
+    await act(async () => root.render(<EditHarness />));
+    await act(async () => commit(item(line), colOf('normUnitPrice'), '45.56'));
+    expect(item(line).tariefGroep).toBe('A');
+    expect(item(line).labourRate ?? null).toBeNull();
+    expect(s().undoStack).toHaveLength(0);
+  });
+
+  it('the #173 example: 10 m² × 0.5 h/m² × wage; typing in Price sets the wage', async () => {
+    const id = fresh({ resourceType: 'arbeid', normQuantity: 0.5, unit: 'm2', tariefGroep: 'A' });
+    expect(priceIsHourlyRate(item(id))).toBe(true);
+    expect((await cellOf('normUnitPrice', id)).text).toContain(String(groupA()));
+    expect(regelParts(item(id)).total).toBeCloseTo(10 * 0.5 * groupA());
+    await act(async () => root.render(<EditHarness />));
+    await act(async () => commit(item(id), colOf('normUnitPrice'), '50'));
+    expect(item(id).labourRate).toBe(50);
+    expect(item(id).normUnitPrice ?? null).toBeNull();
+    expect(regelParts(item(id)).total).toBeCloseTo(250);
+  });
+
+  it('a price plus a wage: the labour (hours × wage) comes on top of the price, as the tooltip says', () => {
+    const id = fresh({ resourceType: 'arbeid', normQuantity: 0.5, normUnitPrice: 5, unit: 'm2', tariefGroep: 'A' });
+    expect(priceAddsToRate(item(id))).toBe(true);
+    expect(regelParts(item(id)).total).toBeCloseTo(10 * (5 + 0.5 * groupA()));
+  });
+
+  it('Delete on Price removes the own wage first, then the group, in one undo step', async () => {
+    const id = fresh({ resourceType: 'arbeid', normQuantity: 0.5, unit: 'm2', labourRate: 50 });
+    s().setActiveCell(s().getGridRows().findIndex((r) => r.id === id), colOf('normUnitPrice'), id);
+    await act(async () => root.render(<NavHarness />));
+    await act(async () => navKeyDown(del));
+    expect(item(id).labourRate ?? null).toBeNull();
+    expect(item(id).normUnitPrice ?? null).toBeNull();
+    expect(s().undoStack).toHaveLength(1);
   });
 });
 

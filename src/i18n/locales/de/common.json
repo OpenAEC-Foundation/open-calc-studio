@@ -328,12 +328,9 @@
     "quantityFormula": "Mge = Anz × aufw / kap\nMge = {{qty}} × {{norm}} / {{cap}}\nMge = {{result}}",
     "quantityDirect": "Mge = Anzahl\nMge = {{qty}}",
     "materialPricePerUnit": "Preis = Materialpreis je Einheit\nPreis = {{price}}",
-
     "priceGroupRate": "Preis = Stundenlohn Gruppe {{group}} = {{rate}} je Stunde\nGeben Sie einen Betrag für einen eigenen Stundenlohn ein.",
-
     "priceOwnRate": "Preis = eigener Stundenlohn = {{rate}} je Stunde\nGeben Sie A, B oder C in {{column}} ein für den Gruppensatz.",
-
-    "priceAddsToRate": "Achtung: Dieser Preis wird zum Stundenlohn addiert.",
+    "priceAddsToRate": "Achtung: Der Lohn (Stunden × Stundenlohn) kommt zu diesem Preis hinzu.",
     "resourcePrice": "BmPr = Preis je Betriebsmittel\nBmPr = {{price}}",
     "laborFormula": "Lohn = Lohnpreis × Menge\nLohn = {{laborPrice}} × {{qty}}\nLohn = {{result}}",
     "materialFormula": "Material = Preis × Menge\nMaterial = {{price}} × {{qty}}\nMaterial = {{result}}",

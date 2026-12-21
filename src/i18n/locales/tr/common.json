@@ -328,12 +328,9 @@
     "quantityFormula": "mik = adet \u00D7 ünorm / ükap\nmik = {{qty}} \u00D7 {{norm}} / {{cap}}\nmik = {{result}}",
     "quantityDirect": "mik = Adet\nmik = {{qty}}",
     "materialPricePerUnit": "fiyat = birim malzeme fiyatı\nfiyat = {{price}}",
-
     "priceGroupRate": "fiyat = {{group}} grubunun saat ücreti = saatte {{rate}}\nKendi saat ücretiniz için bir tutar yazın.",
-
     "priceOwnRate": "fiyat = kendi saat ücreti = saatte {{rate}}\nGrup ücreti için {{column}} sütununa A, B veya C yazın.",
-
-    "priceAddsToRate": "Dikkat: bu fiyat saat ücretine eklenir.",
+    "priceAddsToRate": "Dikkat: işçilik (saat × saat ücreti) bu fiyatın üzerine eklenir.",
     "resourcePrice": "kynfy = kaynak başına fiyat\nkynfy = {{price}}",
     "laborFormula": "işçilik = işçilik fiyatı \u00D7 miktar\nişçilik = {{laborPrice}} \u00D7 {{qty}}\nişçilik = {{result}}",
     "materialFormula": "malzeme = fiyat \u00D7 miktar\nmalzeme = {{price}} \u00D7 {{qty}}\nmalzeme = {{result}}",

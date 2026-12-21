@@ -328,12 +328,9 @@
     "quantityFormula": "колич = број × пнорма / пкап\nколич = {{qty}} × {{norm}} / {{cap}}\nколич = {{result}}",
     "quantityDirect": "колич = Број\nколич = {{qty}}",
     "materialPricePerUnit": "цена = цена материјала по јединици\nцена = {{price}}",
-
     "priceGroupRate": "цена = сатница групе {{group}} = {{rate}} по сату\nУнесите износ за сопствену сатницу.",
-
     "priceOwnRate": "цена = сопствена сатница = {{rate}} по сату\nУнесите A, B или C у {{column}} за сатницу групе.",
-
-    "priceAddsToRate": "Пажња: ова цена се додаје сатници.",
+    "priceAddsToRate": "Пажња: рад (сати × сатница) додаје се на ову цену.",
     "resourcePrice": "цнрес = цена по ресурсу\nцнрес = {{price}}",
     "laborFormula": "рад = цена рада × количина\nрад = {{laborPrice}} × {{qty}}\nрад = {{result}}",
     "materialFormula": "мат = цена × количина\nмат = {{price}} × {{qty}}\nмат = {{result}}",

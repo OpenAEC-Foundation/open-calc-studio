@@ -328,12 +328,9 @@
     "quantityFormula": "kol = broj × nučin / kapuč\nkol = {{qty}} × {{norm}} / {{cap}}\nkol = {{result}}",
     "quantityDirect": "kol = Broj\nkol = {{qty}}",
     "materialPricePerUnit": "cijena = cijena materijala po jedinici\ncijena = {{price}}",
-
     "priceGroupRate": "cijena = satnica grupe {{group}} = {{rate}} po satu\nUpišite iznos za vlastitu satnicu.",
-
     "priceOwnRate": "cijena = vlastita satnica = {{rate}} po satu\nUpišite A, B ili C u {{column}} za satnicu grupe.",
-
-    "priceAddsToRate": "Pažnja: ova se cijena dodaje satnici.",
+    "priceAddsToRate": "Pažnja: rad (sati × satnica) dodaje se na ovu cijenu.",
     "resourcePrice": "cijres = cijena po resursu\ncijres = {{price}}",
     "laborFormula": "rad = cijena rada × količina\nrad = {{laborPrice}} × {{qty}}\nrad = {{result}}",
     "materialFormula": "materijal = cijena × količina\nmaterijal = {{price}} × {{qty}}\nmaterijal = {{result}}",

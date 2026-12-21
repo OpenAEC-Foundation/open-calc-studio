@@ -328,12 +328,9 @@
     "quantityFormula": "ปริมาณ = จำนวน × pnorm / pcap\nปริมาณ = {{qty}} × {{norm}} / {{cap}}\nปริมาณ = {{result}}",
     "quantityDirect": "ปริมาณ = จำนวน\nปริมาณ = {{qty}}",
     "materialPricePerUnit": "ราคา = ราคาวัสดุต่อหน่วย\nราคา = {{price}}",
-
     "priceGroupRate": "ราคา = ค่าแรงรายชั่วโมงกลุ่ม {{group}} = {{rate}} ต่อชั่วโมง\nพิมพ์จำนวนเงินเพื่อใช้ค่าแรงรายชั่วโมงของคุณเอง",
-
     "priceOwnRate": "ราคา = ค่าแรงรายชั่วโมงของคุณเอง = {{rate}} ต่อชั่วโมง\nพิมพ์ A, B หรือ C ใน {{column}} เพื่อใช้อัตราของกลุ่ม",
-
-    "priceAddsToRate": "หมายเหตุ: ราคานี้บวกเพิ่มจากค่าแรงรายชั่วโมง",
+    "priceAddsToRate": "หมายเหตุ: ค่าแรง (ชั่วโมง × ค่าแรงรายชั่วโมง) บวกเพิ่มจากราคานี้",
     "resourcePrice": "rscpr = ราคาต่อทรัพยากร\nrscpr = {{price}}",
     "laborFormula": "ค่าแรง = ราคาค่าแรง × ปริมาณ\nค่าแรง = {{laborPrice}} × {{qty}}\nค่าแรง = {{result}}",
     "materialFormula": "ค่าวัสดุ = ราคา × ปริมาณ\nค่าวัสดุ = {{price}} × {{qty}}\nค่าวัสดุ = {{result}}",

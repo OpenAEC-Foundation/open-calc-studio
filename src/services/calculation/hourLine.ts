@@ -25,7 +25,10 @@ export function shouldBeHourLine(item: HourLineFields): boolean {
   return labourWithRateNoNorm(item) && isHourUnit(item.unit);
 }
 
-/** Arbeid met een uurloon in een andere eenheid dan uren, zonder Per eenheid: de uren ontbreken. */
+/**
+ * Arbeid met een uurloon in een andere eenheid dan uren, zonder Per eenheid:
+ * de uren ontbreken. Zonder eenheid valt er nog niets te zeggen.
+ */
 export function missingHoursPerUnit(item: HourLineFields): boolean {
-  return labourWithRateNoNorm(item) && !isHourUnit(item.unit);
+  return labourWithRateNoNorm(item) && !!String(item.unit ?? '').trim() && !isHourUnit(item.unit);
 }

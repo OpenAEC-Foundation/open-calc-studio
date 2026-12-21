@@ -328,12 +328,9 @@
     "quantityFormula": "qtà = num × rend / cprod\nqtà = {{qty}} × {{norm}} / {{cap}}\nqtà = {{result}}",
     "quantityDirect": "qtà = Numero\nqtà = {{qty}}",
     "materialPricePerUnit": "prezzo = prezzo materiali per unità\nprezzo = {{price}}",
-
     "priceGroupRate": "prezzo = paga oraria del gruppo {{group}} = {{rate}} all’ora\nDigitare un importo per una paga oraria propria.",
-
     "priceOwnRate": "prezzo = paga oraria propria = {{rate}} all’ora\nDigitare A, B o C in {{column}} per la tariffa del gruppo.",
-
-    "priceAddsToRate": "Attenzione: questo prezzo si somma alla paga oraria.",
+    "priceAddsToRate": "Attenzione: la manodopera (ore × paga oraria) si somma a questo prezzo.",
     "resourcePrice": "przri = prezzo per risorsa\nprzri = {{price}}",
     "laborFormula": "mdo = prezzo mdo × quantità\nmdo = {{laborPrice}} × {{qty}}\nmdo = {{result}}",
     "materialFormula": "materiali = prezzo × quantità\nmateriali = {{price}} × {{qty}}\nmateriali = {{result}}",

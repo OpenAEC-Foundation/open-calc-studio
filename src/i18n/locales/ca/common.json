@@ -328,12 +328,9 @@
     "quantityFormula": "amid = quant × rend / cap.pr\namid = {{qty}} × {{norm}} / {{cap}}\namid = {{result}}",
     "quantityDirect": "amid = Quantitat\namid = {{qty}}",
     "materialPricePerUnit": "preu = preu del material per unitat\npreu = {{price}}",
-
     "priceGroupRate": "preu = sou per hora del grup {{group}} = {{rate}} per hora\nEscriviu un import per a un sou per hora propi.",
-
     "priceOwnRate": "preu = sou per hora propi = {{rate}} per hora\nEscriviu A, B o C a {{column}} per a la tarifa del grup.",
-
-    "priceAddsToRate": "Atenció: aquest preu se suma al sou per hora.",
+    "priceAddsToRate": "Atenció: la mà d’obra (hores × sou per hora) se suma a aquest preu.",
     "resourcePrice": "pr.rec = preu per recurs\npr.rec = {{price}}",
     "laborFormula": "m.o. = preu m.o. × amidament\nm.o. = {{laborPrice}} × {{qty}}\nm.o. = {{result}}",
     "materialFormula": "material = preu × amidament\nmaterial = {{price}} × {{qty}}\nmaterial = {{result}}",

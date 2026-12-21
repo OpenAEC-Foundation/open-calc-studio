@@ -328,12 +328,9 @@
     "quantityFormula": "mgd = antal × pnorm / pkap\nmgd = {{qty}} × {{norm}} / {{cap}}\nmgd = {{result}}",
     "quantityDirect": "mgd = Antal\nmgd = {{qty}}",
     "materialPricePerUnit": "pris = materialepris pr. enhed\npris = {{price}}",
-
     "priceGroupRate": "pris = timeløn for gruppe {{group}} = {{rate}} pr. time\nSkriv et beløb for en egen timeløn.",
-
     "priceOwnRate": "pris = egen timeløn = {{rate}} pr. time\nSkriv A, B eller C i {{column}} for gruppesatsen.",
-
-    "priceAddsToRate": "Bemærk: denne pris lægges oven i timelønnen.",
+    "priceAddsToRate": "Bemærk: lønnen (timer × timeløn) lægges oven i denne pris.",
     "resourcePrice": "respr = pris pr. ressource\nrespr = {{price}}",
     "laborFormula": "løn = lønpris × mængde\nløn = {{laborPrice}} × {{qty}}\nløn = {{result}}",
     "materialFormula": "materiale = pris × mængde\nmateriale = {{price}} × {{qty}}\nmateriale = {{result}}",

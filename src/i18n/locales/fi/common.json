@@ -328,12 +328,9 @@
     "quantityFormula": "määrä = lkm × tnorm / tkap\nmäärä = {{qty}} × {{norm}} / {{cap}}\nmäärä = {{result}}",
     "quantityDirect": "määrä = Lukumäärä\nmäärä = {{qty}}",
     "materialPricePerUnit": "hinta = materiaalin yksikköhinta\nhinta = {{price}}",
-
     "priceGroupRate": "hinta = ryhmän {{group}} tuntipalkka = {{rate}} tunnilta\nKirjoita summa omaa tuntipalkkaa varten.",
-
     "priceOwnRate": "hinta = oma tuntipalkka = {{rate}} tunnilta\nKirjoita A, B tai C sarakkeeseen {{column}} ryhmän palkkaa varten.",
-
-    "priceAddsToRate": "Huom: tämä hinta lisätään tuntipalkkaan.",
+    "priceAddsToRate": "Huom: työ (tunnit × tuntipalkka) lisätään tämän hinnan päälle.",
     "resourcePrice": "pan.h = hinta per panos\npan.h = {{price}}",
     "laborFormula": "työ = työn hinta × määrä\ntyö = {{laborPrice}} × {{qty}}\ntyö = {{result}}",
     "materialFormula": "materiaali = hinta × määrä\nmateriaali = {{price}} × {{qty}}\nmateriaali = {{result}}",
