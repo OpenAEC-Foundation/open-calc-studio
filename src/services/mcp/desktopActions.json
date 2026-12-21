@@ -7725,6 +7725,36 @@
                     ]
                   }
                 ]
+              },
+              "reportLogoDefaults": {
+                "type": "object",
+                "properties": {
+                  "logoLeft": {
+                    "type": "string"
+                  },
+                  "logoRight": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "logoLeft",
+                  "logoRight"
+                ],
+                "additionalProperties": false
+              },
+              "reportLogoRemember": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "enum": [
+                      true
+                    ]
+                  }
+                ]
               }
             },
             "required": [
@@ -8116,6 +8146,36 @@
                 "additionalProperties": false
               },
               "companyRemember": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "enum": [
+                      true
+                    ]
+                  }
+                ]
+              },
+              "reportLogoDefaults": {
+                "type": "object",
+                "properties": {
+                  "logoLeft": {
+                    "type": "string"
+                  },
+                  "logoRight": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "logoLeft",
+                  "logoRight"
+                ],
+                "additionalProperties": false
+              },
+              "reportLogoRemember": {
                 "anyOf": [
                   {
                     "enum": [
