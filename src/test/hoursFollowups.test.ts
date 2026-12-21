@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { fixedUrenForChapter } from '@/services/calculation/urenProrate';
 import { regelKostenEd } from '@/services/grid/cellValue';
 import { reportRequestItems } from '@/services/print/reportRequest';
-import { recalculateItems } from '@/services/calculation/calculator';
+import { effectiveTarieven, recalculateItems } from '@/services/calculation/calculator';
+import { followsPostQuantity, measurementSum } from '@/services/measurement/measurementLines';
 import { useAppStore } from '@/state/appStore';
 import { applyActies } from '@/services/assistant/assistantActions';
 import type { CostItem } from '@/types/costModel';
@@ -78,20 +79,44 @@ describe('assistent: norm zonder soort', () => {
   });
 });
 
-// #168: in de voorbeeldbegrotingen staat geen verborgen eigen uurloon meer.
-// Het uurloon staat bij Prijs, zodat niemand het een tweede keer invult.
+// #168: in de voorbeeldbegrotingen staat geen verborgen eigen uurloon.
+// De arbeid rekent met het uurloon van tariefgroep A (60), dat op één plek staat:
+// een urenregel (14 uur) en een normregel (0,75 uur per m²) die de post volgt.
 describe('voorbeeldbegrotingen (#168)', () => {
   for (const lang of ['nl', 'en', 'pt']) {
-    it(`${lang}: geen eigen uurloon naast een tariefgroep zonder norm, en de bedragen blijven gelijk`, async () => {
+    const load = async (): Promise<{ items: CostItem[]; schedule: { tarieven?: Record<string, number>; measurementDecimals?: number } }> => {
       const { loadSampleBudgetText } = await import('@/services/file/sampleBudget');
       const doc = JSON.parse(await loadSampleBudgetText(lang));
-      const items: CostItem[] = doc.costItems ?? doc.items;
+      return { items: doc.costItems ?? doc.items, schedule: doc.schedule };
+    };
+
+    it(`${lang}: arbeid rekent met tariefgroep A, zonder eigen uurloon, en de bedragen kloppen`, async () => {
+      const { items, schedule } = await load();
       const regels = items.filter((i) => i.rowType === 'regel');
       expect(regels.filter((i) => i.laborPrice && i.normQuantity == null)).toEqual([]);
-      const uurloon = regels.filter((i) => i.resourceType === 'arbeid' && i.unit === 'uur' && i.normQuantity == null);
-      expect(uurloon.map((i) => [i.quantity, i.normUnitPrice, i.tariefGroep ?? null])).toEqual([[14, 60, null], [82, 60, null]]);
-      const herrekend = recalculateItems(items);
-      for (const r of uurloon) expect(herrekend.find((i) => i.id === r.id)?.total).toBe(r.total);
+      const arbeid = regels.filter((i) => i.resourceType === 'arbeid');
+      expect(arbeid.map((i) => [i.quantity, i.unit, i.normQuantity, i.tariefGroep ?? null, i.labourRate ?? null, i.normUnitPrice]))
+        .toEqual([[14, 'uur', 1, 'A', null, null], [86, 'm²', 0.75, 'A', null, null]]);
+      expect(schedule.tarieven?.A).toBe(60);
+      expect(arbeid.map((i) => i.total)).toEqual([840, 3870]);
+      const herrekend = recalculateItems(items, effectiveTarieven(schedule), undefined, schedule.measurementDecimals);
+      for (const r of arbeid) expect(herrekend.find((i) => i.id === r.id)?.total).toBe(r.total);
+      // De post van de wanden: materiaal 3.268 + arbeid 3.870.
+      expect(herrekend.find((i) => i.code === '23.01')?.total).toBe(7138);
+    });
+
+    it(`${lang}: de meetregels tellen op tot de hoeveelheid van de post, en de regels eronder volgen`, async () => {
+      const { items } = await load();
+      const gemeten = items.filter((i) => i.measurementLines?.length);
+      expect(gemeten.map((i) => [i.code, i.quantity, i.measurementLines!.length])).toEqual([['01.01', 92, 2], ['23.01', 86, 5]]);
+      for (const post of gemeten) {
+        expect(measurementSum(post.measurementLines)).toBe(post.quantity);
+        expect(post.measurementLines!.every((line) => line.description.trim() !== '')).toBe(true);
+      }
+      // Onder de wanden volgen het hout en de timmerman de 86 m² van de post.
+      const wanden = gemeten[1];
+      const volgers = items.filter((i) => i.parentId === wanden.id && followsPostQuantity(i, wanden));
+      expect(volgers.length).toBe(2);
     });
   }
 });

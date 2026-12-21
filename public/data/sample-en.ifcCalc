@@ -16,6 +16,11 @@
     "uitvoeringskosten": 6,
     "algemeneKosten": 9,
     "winstRisico": 5,
+    "tarieven": {
+      "A": 60,
+      "B": 43,
+      "C": 82
+    },
     "projectProperties": []
   },
   "items": [
@@ -73,7 +78,25 @@
       "resourceType": null,
       "resourceLibraryId": null,
       "verrekenbaar": null,
-      "tariefGroep": null
+      "tariefGroep": null,
+      "measurementLines": [
+        {
+          "id": "m-0101-1",
+          "description": "House",
+          "count": 1,
+          "length": 10,
+          "width": 8,
+          "height": 1
+        },
+        {
+          "id": "m-0101-2",
+          "description": "Storage room",
+          "count": 1,
+          "length": 4,
+          "width": 3,
+          "height": 1
+        }
+      ]
     },
     {
       "id": "en-r01",
@@ -112,7 +135,7 @@
       "unit": "uur",
       "quantity": 14,
       "materialPrice": null,
-      "laborPrice": null,
+      "laborPrice": 60,
       "unitPrice": 60,
       "total": 840,
       "isCollapsed": false,
@@ -122,14 +145,14 @@
       "rowType": "regel",
       "staartPercentage": null,
       "nr": "",
-      "normQuantity": null,
-      "normFactor": null,
+      "normQuantity": 1,
+      "normFactor": 1,
       "normDivisor": null,
-      "normUnitPrice": 60,
+      "normUnitPrice": null,
       "resourceType": "arbeid",
       "resourceLibraryId": null,
       "verrekenbaar": null,
-      "tariefGroep": null
+      "tariefGroep": "A"
     },
     {
       "id": "en-ch02",
@@ -281,8 +304,8 @@
       "quantity": 86,
       "materialPrice": null,
       "laborPrice": null,
-      "unitPrice": 95,
-      "total": 8170,
+      "unitPrice": 83,
+      "total": 7138,
       "isCollapsed": false,
       "depth": 1,
       "notes": "",
@@ -297,7 +320,49 @@
       "resourceType": null,
       "resourceLibraryId": null,
       "verrekenbaar": null,
-      "tariefGroep": null
+      "tariefGroep": null,
+      "measurementLines": [
+        {
+          "id": "m-2301-1",
+          "description": "Front and rear wall",
+          "count": 2,
+          "length": 10,
+          "width": null,
+          "height": 2.7
+        },
+        {
+          "id": "m-2301-2",
+          "description": "Side walls",
+          "count": 2,
+          "length": 8,
+          "width": null,
+          "height": 2.7
+        },
+        {
+          "id": "m-2301-3",
+          "description": "Sliding door",
+          "count": -1,
+          "length": 3,
+          "width": null,
+          "height": 2.2
+        },
+        {
+          "id": "m-2301-4",
+          "description": "Front door",
+          "count": -1,
+          "length": 1,
+          "width": null,
+          "height": 2.3
+        },
+        {
+          "id": "m-2301-5",
+          "description": "Windows",
+          "count": -2,
+          "length": 1,
+          "width": null,
+          "height": 1.15
+        }
+      ]
     },
     {
       "id": "en-r05",
@@ -333,12 +398,12 @@
       "sortOrder": 11,
       "code": "",
       "description": "Carpenter",
-      "unit": "uur",
-      "quantity": 82,
+      "unit": "m²",
+      "quantity": 86,
       "materialPrice": null,
-      "laborPrice": null,
-      "unitPrice": 60,
-      "total": 4920,
+      "laborPrice": 45,
+      "unitPrice": 45,
+      "total": 3870,
       "isCollapsed": false,
       "depth": 2,
       "notes": "",
@@ -346,14 +411,14 @@
       "rowType": "regel",
       "staartPercentage": null,
       "nr": "",
-      "normQuantity": null,
-      "normFactor": null,
+      "normQuantity": 0.75,
+      "normFactor": 1,
       "normDivisor": null,
-      "normUnitPrice": 60,
+      "normUnitPrice": null,
       "resourceType": "arbeid",
       "resourceLibraryId": null,
       "verrekenbaar": null,
-      "tariefGroep": null
+      "tariefGroep": "A"
     },
     {
       "id": "en-ch04",
