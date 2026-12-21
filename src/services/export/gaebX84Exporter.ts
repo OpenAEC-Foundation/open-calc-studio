@@ -137,6 +137,9 @@ export function bidderFromCompany(company: Partial<CompanyInfo> | null | undefin
 
 interface Priced { up: number | null; it: number | null; qty: number | null; counted: boolean; id: string }
 
+/** The VersDate of each supported version (the dates in the official XSD file names). */
+const VERS_DATES: Record<string, string> = { '3.1': '2009-12', '3.2': '2013-10', '3.3': '2021-05' };
+
 export function exportGaebX84(input: GaebX84Input): GaebX84Result {
   const { schedule, items, bidder } = input;
   const source = input.x83 ?? schedule.gaebSource?.source;
@@ -147,12 +150,14 @@ export function exportGaebX84(input: GaebX84Input): GaebX84Result {
   const phase = value(award, 'DP');
   if (phase !== '83') throw new Error(uiText('diagnostics.gaebX84.notX83', 'An X84 bid can only be written on a GAEB X83 bill of quantities (this file is phase {{p0}}).', { p0: phase || '?' }));
   const info = childElement(root, 'GAEBInfo');
-  const version = value(info, 'Version');
+  // Version from GAEBInfo, else from the namespace (DA83/3.3; 200407 = 3.1): GAEBInfo is optional.
+  const nsVersion = (root.attrs.xmlns ?? '').match(/\/DA8\d\/(3\.\d)$/)?.[1] ?? ((root.attrs.xmlns ?? '').endsWith('/200407') ? '3.1' : '');
+  const version = value(info, 'Version') || nsVersion;
   if (!SUPPORTED_VERSIONS.includes(version)) throw new Error(uiText('diagnostics.gaebX84.version', 'GAEB DA XML version {{p0}} is not supported for X84 export (supported: 3.1, 3.2, 3.3).', { p0: version || '?' }));
   const boq = childElement(award, 'BoQ');
   const body = childElement(boq, 'BoQBody');
   const boqInfo = childElement(boq, 'BoQInfo');
-  if (!boq || !body || !boqInfo) throw new Error(uiText('diagnostics.gaebImporter.theGAEBFileHasNoBoQBody', 'The GAEB file has no BoQBody.'));
+  if (!boq || !body) throw new Error(uiText('diagnostics.gaebImporter.theGAEBFileHasNoBoQBody', 'The GAEB file has no BoQBody.'));
   if (childElements(boq, 'LotGrp').length) throw new Error(uiText('diagnostics.gaebX84.lots', 'This X83 is split into lots (LotGrp); X84 export of lots is not supported yet.'));
   if (!bidder.name.trim() || !bidder.street.trim() || !bidder.city.trim()) {
     throw new Error(uiText('diagnostics.gaebX84.bidder', 'A GAEB bid must name the bidder. Fill in the company name, address and city in the report settings first.'));
@@ -315,7 +320,7 @@ export function exportGaebX84(input: GaebX84Input): GaebX84Result {
 
   const gaebInfo = el('GAEBInfo', [
     text('Version', version),
-    text('VersDate', value(info, 'VersDate')),
+    text('VersDate', value(info, 'VersDate') || VERS_DATES[version]),
     text('Date', date),
     text('Time', time),
     text('ProgSystem', 'Open Calc Studio'),
