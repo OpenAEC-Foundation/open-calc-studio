@@ -29,7 +29,7 @@ Issues are grouped by kind under one heading, with the count behind it. Errors c
 ## Working through the issues
 
 1. Narrow the list by clicking **All**, **Prices**, **Sources** or **Units** at the top. The number below is the count of issues; **Rows affected** tells how many estimate rows have at least one issue.
-2. Click a row in the table. On the right you see what is wrong, the row, its current quantity and, for source issues, the value of the source and the [quantity origin](help:quantity-origin).
+2. Click a row in the table. On the right you see what is wrong, which row it is about and, for source issues, which source the quantity comes from (see [quantity origin](help:quantity-origin)).
 3. Click **Show row** to jump to that row in the estimate and fix it there.
 4. Click **Back to review center** in the bar above the estimate to return to the list.
 

@@ -3,11 +3,33 @@ import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
 import type { BudgetReviewIssue, ReviewCode, ReviewFilter } from '@/services/review/budgetReview';
 import { useBudgetReview } from './useBudgetReview';
-import { QuantityOriginCard } from '@/components/common/QuantityOriginCard';
+import { getQuantityOrigin } from '@/services/quantity/quantityOrigin';
+import { uiText } from '@/i18n/uiText';
 import './ReviewCenter.css';
 import { getNumberLocale } from '@/utils/formatting';
 
 const categories: ReviewFilter[] = ['all', 'price', 'source', 'unit'];
+
+type IssueSource = NonNullable<BudgetReviewIssue['source']>;
+const fileName = (path: string) => path.split(/[\\/]/).pop() ?? path;
+/** De bron in gewone woorden: "Blad · cel" in plaats van "Blad!Cel", en van een bestand alleen de naam. */
+function sourceName(source: IssueSource): string {
+  if (source.source !== 'spreadsheet' && source.source !== 'excel') return source.label;
+  const at = source.label.lastIndexOf('!');
+  const cell = at < 0 ? source.label : `${source.label.slice(0, at)} · ${source.label.slice(at + 1)}`;
+  const file = source.source === 'excel' ? fileName(source.sources[0]?.name ?? '') : '';
+  return [file, cell].filter(Boolean).join(' · ');
+}
+/** Soort bron, naam en (bij een tekening of model) het bestand en de pagina. */
+function sourceLine(source: IssueSource): string {
+  const parts = [uiText(`origin.kind.${source.source}`, source.source), sourceName(source)];
+  if (source.source === 'pdf' || source.source === 'ifc') {
+    const first = source.sources[0];
+    if (source.sources.length > 1) parts.push(uiText('origin.sources', 'Sources ({{count}})', { count: source.sources.length }));
+    else if (first) parts.push(fileName(first.name), first.page ? uiText('origin.page', 'Page {{page}}', { page: first.page }) : '');
+  }
+  return parts.filter(Boolean).join(' · ');
+}
 
 /** Meldingen van dezelfde soort onder één kop, in de volgorde waarin ze binnenkomen (fouten eerst). */
 function groupByCode(issues: BudgetReviewIssue[]) {
@@ -20,8 +42,9 @@ function groupByCode(issues: BudgetReviewIssue[]) {
 }
 
 export function ReviewCenter({ onOpenItem }: { onOpenItem?: (itemId: string) => void } = {}) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const report = useBudgetReview();
+  const schedule = useAppStore(s => s.schedule), subSheets = useAppStore(s => s.subSheets), ifcQuantities = useAppStore(s => s.ifcQuantities);
   const filter = useAppStore(s => s.reviewFilter), selected = useAppStore(s => s.reviewIssueId);
   const items = useAppStore(s => s.items), documentId = useAppStore(s => s.activeDocumentId);
   const [error, setError] = useState(''), [limit, setLimit] = useState(100);
@@ -52,7 +75,10 @@ export function ReviewCenter({ onOpenItem }: { onOpenItem?: (itemId: string) => 
     catch (error) { setError((error as Error).message); }
   }
   const shown = filtered.slice(0, limit);
-  const footer = <footer className="review-footer">{t('review.readOnly')}</footer>;
+  // Alleen voor de gekozen melding: de formule en het moment van koppelen staan niet in het rapport.
+  const origin = issue?.source && item ? getQuantityOrigin(item, { schedule, subSheets, ifcQuantities, items }) : null;
+  const formula = origin && origin.formula !== origin.label && (origin.source === 'ifc' || origin.formula.startsWith('=') || origin.label.startsWith('Σ')) ? origin.formula : '';
+  const captured = origin?.captured?.capturedAt && (issue?.code === 'different-quantity' || issue?.code === 'missing-source') ? origin.captured : null;
   return <section className="review-center" aria-label={t('review.title')}>
     <div className="review-page">
       <header className="review-heading">
@@ -75,8 +101,8 @@ export function ReviewCenter({ onOpenItem }: { onOpenItem?: (itemId: string) => 
         </div>
       </div>
 
-      {filtered.length === 0 ? <><div className="oa-panel review-empty-panel"><p className="review-empty" role="status">{t(report.counts.all ? 'review.emptyFilter' : 'review.empty')}</p></div>{footer}</> : <div className="review-content">
-        <div className="review-main"><div className="oa-panel review-list">
+      {filtered.length === 0 ? <div className="oa-panel review-empty-panel"><p className="review-empty" role="status">{t(report.counts.all ? 'review.emptyFilter' : 'review.empty')}</p></div> : <div className="review-content">
+        <div className="oa-panel review-list">
           <table className="oa-table review-table" aria-label={t('review.issueList')}>
             <colgroup><col className="review-col-row" /><col /><col className="review-col-amount" /><col className="review-col-amount" /><col className="review-col-diff" /></colgroup>
             <thead><tr>
@@ -91,7 +117,7 @@ export function ReviewCenter({ onOpenItem }: { onOpenItem?: (itemId: string) => 
                 </th></tr>
                 {group.issues.map(entry => <tr key={entry.id} aria-selected={issue?.id === entry.id} onClick={() => select(entry)}>
                   <td><button type="button" className="review-issue oa-number" aria-pressed={issue?.id === entry.id} aria-label={`${t(`review.messages.${entry.code}.title`)}: ${entry.number || '—'} ${entry.description}`} onClick={event => { event.stopPropagation(); select(entry); }}>{entry.number || '—'}</button></td>
-                  <td className="review-description"><span>{entry.description || t('noDescription')}</span>{entry.source?.label && <small>{entry.source.label}</small>}</td>
+                  <td className="review-description"><span>{entry.description || t('noDescription')}</span>{entry.source && sourceName(entry.source) && <small>{sourceName(entry.source)}</small>}</td>
                   <td className="review-num oa-number">{amount(entry.quantity, entry.unit)}</td>
                   <td className="review-num oa-number">{sourceAmount(entry)}</td>
                   <td className="review-num oa-number review-col-diff">{difference(entry)}</td>
@@ -100,16 +126,18 @@ export function ReviewCenter({ onOpenItem }: { onOpenItem?: (itemId: string) => 
             </tbody>
           </table>
           {filtered.length > limit && <div className="review-more"><button type="button" className="oa-button oa-button--quiet" onClick={() => setLimit(value => value + 100)}>{t('review.showMore', { count: filtered.length - limit })}</button></div>}
-        </div>{footer}</div>
+        </div>
 
         {issue && item && <section className="oa-panel review-detail" aria-label={t('review.details')}>
           <div className="review-detail-header"><h3 className="review-panel-title">{t(`review.messages.${issue.code}.title`)}</h3></div>
+          <p className="review-explain">{t(`review.messages.${issue.code}.detail`)}</p>
           <dl className="review-props">
             <div><dt>{t('review.row')}</dt><dd>{issue.number || '—'} · {issue.description || t('noDescription')}</dd></div>
+            {issue.source && <div><dt>{t('review.columns.source')}</dt><dd title={issue.source.sources[0]?.name}>{sourceLine(issue.source)}</dd></div>}
+            {formula && <div><dt>{uiText('origin.formula', 'Calculation / reference')}</dt><dd className="review-formula">{formula}</dd></div>}
           </dl>
-          <p className="review-explain">{t(`review.messages.${issue.code}.detail`)}</p>
+          {captured && <p className="review-note">{uiText('origin.captured', 'Linked on {{date}} · source value {{value}} {{unit}}', { date: new Date(captured.capturedAt!).toLocaleDateString(i18n.language || 'en'), value: number(captured.value), unit: captured.unit || item.unit })}</p>}
           <button type="button" className="oa-button oa-button--primary" onClick={openItem}>{t('review.showRow', { number: issue.number || '—' })}</button>
-          {issue.category !== 'price' && <QuantityOriginCard key={item.id} item={item} allowNavigate={false} />}
           {error && <p role="alert">{error}</p>}
         </section>}
       </div>}

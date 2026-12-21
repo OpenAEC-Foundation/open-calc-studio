@@ -24,8 +24,7 @@ button.review-figure[aria-pressed="true"] { background:var(--oa-selected); box-s
 .review-figure-of { font:var(--oa-size-body) / 1 var(--oa-font-numbers); color:var(--oa-text-secondary); }
 
 .review-content { display:grid; grid-template-columns:minmax(0, 1.7fr) minmax(260px, 1fr); gap:14px; align-items:start; }
-.review-main, .review-list, .review-detail { min-width:0; }
-.review-main { display:flex; flex-direction:column; gap:10px; }
+.review-list, .review-detail { min-width:0; }
 
 /* De tabel: per soort melding een kop op een lijn, de regels eronder ingesprongen. */
 .review-table { table-layout:fixed; }
@@ -64,30 +63,18 @@ col.review-col-diff { width:104px; }
 .review-detail { position:sticky; top:0; display:flex; flex-direction:column; align-items:stretch; }
 .review-detail-header { display:flex; align-items:center; min-height:38px; padding:0 16px; border-bottom:1px solid var(--oa-border); }
 .review-panel-title { margin:0; font:var(--oa-weight-semibold) 13px / 18px var(--oa-font-body); }
-.review-props { margin:0; }
+.review-props { margin:0; border-top:1px solid var(--oa-border); }
 .review-props > div { display:grid; grid-template-columns:120px minmax(0, 1fr); gap:12px; align-items:center; padding:10px 16px; line-height:18px; border-bottom:1px solid var(--oa-border); }
 .review-props dt { color:var(--oa-text-secondary); }
 .review-props dd { margin:0; overflow-wrap:anywhere; }
 .review-explain { margin:14px 16px; line-height:1.6; color:var(--oa-text-secondary); }
-.review-detail > .oa-button { align-self:flex-start; margin:0 16px 16px; }
-.review-detail > .quantity-origin-card { margin:0 10px 10px; }
+.review-formula { font-family:var(--oa-font-mono); font-size:var(--oa-size-label); }
+.review-note { margin:12px 16px 0; color:var(--oa-text-secondary); }
+.review-detail > .oa-button { align-self:flex-start; margin:16px; }
 .review-detail > [role="alert"] { margin:0 16px 16px; color:var(--oa-error); }
 
-/* Herkomst van de hoeveelheid: in dit paneel een gewone sectie, geen kaart in een kaart. */
-.review-detail .quantity-origin-card { gap:8px; margin:0; padding:14px 16px 16px; border:0; border-top:1px solid var(--oa-border); border-radius:0; background:none; }
-.review-detail .quantity-origin-card h3 { margin:0; font:var(--oa-weight-semibold) 13px / 18px var(--oa-font-body); letter-spacing:normal; text-transform:none; }
-.review-detail .quantity-origin-value { font:var(--oa-weight-semibold) var(--oa-size-body) / 1.4 var(--oa-font-numbers); text-align:left; }
-.review-detail .quantity-origin-card .oa-chip { justify-self:start; padding:0; border:0; background:none; color:var(--oa-text-secondary); font:var(--oa-size-body) / 1.4 var(--oa-font-body); letter-spacing:normal; text-transform:none; }
-.review-detail .quantity-origin-card .oa-mono-label { color:var(--oa-text-secondary); font:var(--oa-size-body) / 1.4 var(--oa-font-body); letter-spacing:normal; text-transform:none; }
-.review-detail .quantity-origin-card li { margin:4px 0; padding:0; background:none; border-radius:0; }
-/* Het interne kenmerk van de bron zegt een calculator niets. */
-.review-detail .quantity-origin-card li code { display:none; }
-.review-detail .quantity-origin-card ul { margin:4px 0 0; }
-/* De uitleg boven zegt het al. */
-.review-detail .quantity-origin-warning { display:none; }
 .review-empty-panel { padding:0 16px; }
 .review-empty { margin:0; padding:20px 0; color:var(--oa-text-secondary); }
-.review-footer { padding:0 2px; color:var(--oa-text-secondary); font-size:var(--oa-size-label); line-height:1.6; }
 
 .review-return-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:6px 16px; border-bottom:1px solid var(--oa-border); background:var(--oa-selected); color:var(--oa-text); flex-wrap:wrap; }
 .workspace-review-count { margin-left:auto; padding:1px 5px; border-radius:var(--oa-radius-small); background:var(--oa-selected); color:var(--oa-accent-text); font:500 11px / 1.5 var(--oa-font-mono); }

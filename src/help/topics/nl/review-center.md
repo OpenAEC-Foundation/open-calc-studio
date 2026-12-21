@@ -29,7 +29,7 @@ De meldingen staan per soort onder één kop, met het aantal erachter. Fouten st
 ## De meldingen afwerken
 
 1. Maak de lijst kleiner door bovenin op **Alles**, **Prijzen**, **Bronnen** of **Eenheden** te klikken. Het getal eronder is het aantal meldingen; **Regels geraakt** zegt hoeveel begrotingsregels minstens één melding hebben.
-2. Klik op een regel in de tabel. Rechts zie je wat er mis is, de regel, de huidige hoeveelheid en bij bronmeldingen ook de bronwaarde en de [herkomst van de hoeveelheid](help:quantity-origin).
+2. Klik op een regel in de tabel. Rechts zie je wat er mis is, om welke regel het gaat en bij bronmeldingen uit welke bron de hoeveelheid komt (zie [herkomst van de hoeveelheid](help:quantity-origin)).
 3. Klik op **Toon regel** om naar die regel in de begroting te springen en hem daar te verbeteren.
 4. Klik op **Terug naar controlecentrum** in de balk boven de begroting om terug te gaan naar de lijst.
 
