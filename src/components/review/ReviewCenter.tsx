@@ -32,10 +32,15 @@ export function ReviewCenter({ onOpenItem }: { onOpenItem?: (itemId: string) => 
   const locale = `${getNumberLocale()}-u-nu-latn`;
   const number = (value: number | null | undefined, digits = 6) => value == null || !Number.isFinite(value) ? '—' : value.toLocaleString(locale, { maximumFractionDigits: digits });
   const amount = (value: number | null | undefined, unit?: string) => value == null || !Number.isFinite(value) ? '—' : `${number(value, 3)}${unit ? ` ${unit}` : ''}`;
-  /** Alleen een verschil als beide kanten een getal in dezelfde eenheid zijn: geen stille omrekening. */
+  /** Bronwaarde alleen waar de bron echt iets levert; bij een ontbrekende bron of
+   * ongecontroleerde Excel is het de bewaarde hoeveelheid, en dat zou een vals verschil 0 geven.
+   * Een rekenbladcel heeft geen eenheid: die telt in de eenheid van de regel. */
+  const sourceAmount = (entry: BudgetReviewIssue) => entry.source && (entry.code === 'different-quantity' || entry.code === 'unit-mismatch' || entry.code === 'unverified-source')
+    ? amount(entry.source.value, entry.source.unit || entry.unit) : '—';
+  /** Alleen een verschil als de bron afwijkt en beide kanten dezelfde eenheid hebben: geen stille omrekening. */
   const difference = (entry: BudgetReviewIssue) => {
     const source = entry.source;
-    if (!source || entry.quantity == null || source.value == null || !Number.isFinite(source.value) || (source.unit && source.unit !== entry.unit)) return '—';
+    if (entry.code !== 'different-quantity' || !source || entry.quantity == null || source.value == null || !Number.isFinite(source.value) || (source.unit && source.unit !== entry.unit)) return '—';
     const diff = source.value - entry.quantity;
     if (Math.abs(diff) < 1e-9) return '0';
     return `${diff > 0 ? '+' : '−'}${number(Math.abs(diff), 3)}`;
@@ -47,6 +52,7 @@ export function ReviewCenter({ onOpenItem }: { onOpenItem?: (itemId: string) => 
     catch (error) { setError((error as Error).message); }
   }
   const shown = filtered.slice(0, limit);
+  const footer = <footer className="review-footer">{t('review.readOnly')}</footer>;
   return <section className="review-center" aria-label={t('review.title')}>
     <div className="review-page">
       <header className="review-heading">
@@ -69,8 +75,8 @@ export function ReviewCenter({ onOpenItem }: { onOpenItem?: (itemId: string) => 
         </div>
       </div>
 
-      {filtered.length === 0 ? <div className="oa-panel review-empty-panel"><p className="review-empty" role="status">{t(report.counts.all ? 'review.emptyFilter' : 'review.empty')}</p></div> : <div className="review-content">
-        <div className="oa-panel review-list">
+      {filtered.length === 0 ? <><div className="oa-panel review-empty-panel"><p className="review-empty" role="status">{t(report.counts.all ? 'review.emptyFilter' : 'review.empty')}</p></div>{footer}</> : <div className="review-content">
+        <div className="review-main"><div className="oa-panel review-list">
           <table className="oa-table review-table" aria-label={t('review.issueList')}>
             <colgroup><col className="review-col-row" /><col /><col className="review-col-amount" /><col className="review-col-amount" /><col className="review-col-diff" /></colgroup>
             <thead><tr>
@@ -87,21 +93,19 @@ export function ReviewCenter({ onOpenItem }: { onOpenItem?: (itemId: string) => 
                   <td><button type="button" className="review-issue oa-number" aria-pressed={issue?.id === entry.id} aria-label={`${t(`review.messages.${entry.code}.title`)}: ${entry.number || '—'} ${entry.description}`} onClick={event => { event.stopPropagation(); select(entry); }}>{entry.number || '—'}</button></td>
                   <td className="review-description"><span>{entry.description || t('noDescription')}</span>{entry.source?.label && <small>{entry.source.label}</small>}</td>
                   <td className="review-num oa-number">{amount(entry.quantity, entry.unit)}</td>
-                  <td className="review-num oa-number">{entry.source ? amount(entry.source.value, entry.source.unit) : '—'}</td>
+                  <td className="review-num oa-number">{sourceAmount(entry)}</td>
                   <td className="review-num oa-number review-col-diff">{difference(entry)}</td>
                 </tr>)}
               </Fragment>)}
             </tbody>
           </table>
           {filtered.length > limit && <div className="review-more"><button type="button" className="oa-button oa-button--quiet" onClick={() => setLimit(value => value + 100)}>{t('review.showMore', { count: filtered.length - limit })}</button></div>}
-        </div>
+        </div>{footer}</div>
 
         {issue && item && <section className="oa-panel review-detail" aria-label={t('review.details')}>
           <div className="review-detail-header"><h3 className="review-panel-title">{t(`review.messages.${issue.code}.title`)}</h3></div>
           <dl className="review-props">
             <div><dt>{t('review.row')}</dt><dd>{issue.number || '—'} · {issue.description || t('noDescription')}</dd></div>
-            <div><dt>{t('review.quantity')}</dt><dd className="oa-number">{number(item.quantity)} {item.unit}</dd></div>
-            {issue.source && <div><dt>{t('review.sourceValue')}</dt><dd className="oa-number">{number(issue.source.value)} {issue.source.unit}</dd></div>}
           </dl>
           <p className="review-explain">{t(`review.messages.${issue.code}.detail`)}</p>
           <button type="button" className="oa-button oa-button--primary" onClick={openItem}>{t('review.showRow', { number: issue.number || '—' })}</button>
@@ -109,7 +113,6 @@ export function ReviewCenter({ onOpenItem }: { onOpenItem?: (itemId: string) => 
           {error && <p role="alert">{error}</p>}
         </section>}
       </div>}
-      <footer className="review-footer">{t('review.readOnly')}</footer>
     </div>
   </section>;
 }
