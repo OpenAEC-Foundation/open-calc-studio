@@ -5,7 +5,7 @@ import HelpTutorial, { NUDGE_MS, SHOW_MS, cornerPlace } from '@/components/help/
 import HelpPanel from '@/components/backstage/HelpPanel';
 import { loadHelpContent } from '@/help/preload';
 import { TUTORIALS, onTutorialRequest, openTask, requestTutorial, tutorialOfTopic } from '@/help/tutorial';
-import { currentEstimate, fillTutorialText, openPracticeEstimate, tutorialLabels, tutorialSteps } from '@/help/tutorialSteps';
+import { currentEstimate, fillTutorialText, openPracticeEstimate, prepareTutorial, tutorialLabels, tutorialSteps } from '@/help/tutorialSteps';
 import { TUTORIAL_LANGUAGES, tutorialText } from '@/help/tutorialTexts';
 import { useAppStore } from '@/state/appStore';
 import i18next from '@/i18n/config';
@@ -243,6 +243,88 @@ describe('the steps of "Your first estimate"', () => {
     // Renaming the chapter afterwards opens the steps that stand on it again.
     s().updateItem(chapter, 'description', 'Roof');
     expect([missing('chapter'), missing('item'), missing('values')]).toEqual(['name', 'select', 'line']);
+  });
+});
+
+describe('the steps of "Measuring the walls"', () => {
+  const steps = tutorialSteps('measurement');
+  const checked = steps.filter((step) => step.tasks);
+  const byId = Object.fromEntries(steps.map((step) => [step.id, step]));
+  const en = tutorialText('measurement', 'en')!.examples;
+  const missing = (id: string) => openTask(byId[id], currentEstimate(), en);
+  const start = () => { const id = openPracticeEstimate(); prepareTutorial('measurement', 'en'); return id; };
+  const wallsPost = () => currentEstimate().items.find((item) => item.description === 'Brick facade')!;
+
+  it('starts from the floor of the first exercise, in a practice estimate that counts as untouched', () => {
+    const id = start();
+    const { items, schedule } = currentEstimate();
+    expect(schedule).toMatchObject({ projectName: 'Jansen extension', client: 'Mrs Jansen' });
+    expect(items.find((item) => item.rowType === 'chapter')?.description).toBe('Floor');
+    expect(items.find((item) => item.rowType === 'regel')?.total).toBeCloseTo(432, 2);
+    expect(s().documents.find((doc) => doc.id === id)?.isModified).toBe(false);
+    // The floor chapter is not taken for the walls.
+    for (const step of checked) expect(missing(step.id), step.id).not.toBeNull();
+    expect(missing('post')).toBe('add');
+  });
+
+  it('"Show me" does each step so that the app sees it', () => {
+    start();
+    for (const [n, step] of checked.entries()) {
+      expect(missing(step.id), `${step.id} before`).not.toBeNull();
+      step.show!(en);
+      expect(missing(step.id), `${step.id} after`).toBeNull();
+      for (const earlier of checked.slice(0, n)) expect(missing(earlier.id), `${earlier.id} after ${step.id}`).toBeNull();
+    }
+    const post = wallsPost();
+    expect(post.measurementLines?.map((line) => [line.description, line.count, line.length, line.width, line.height])).toEqual([
+      ['Back wall', 1, 6, null, 2.5], ['Side walls', 2, 4, null, 2.5], ['Sliding door', -1, 3, null, 2],
+    ]);
+    expect(post).toMatchObject({ quantity: 29, unit: 'm²' });
+    const line = currentEstimate().items.find((item) => item.parentId === post.id)!;
+    expect(line).toMatchObject({ description: 'Bricks and mortar', resourceType: 'materiaal', quantity: 29, unit: 'm²', normUnitPrice: 45 });
+    expect(line.total).toBeCloseTo(1305, 2);
+    // The floor is still there, in its own chapter.
+    expect(currentEstimate().items.filter((item) => item.rowType === 'chapter').map((item) => item.description)).toEqual(['Floor', 'Walls']);
+  });
+
+  it('a later "Show me" also makes the walls before it', () => {
+    start();
+    byId.values.show!(en);
+    for (const step of checked) expect(missing(step.id), step.id).toBeNull();
+  });
+
+  it('checks each measurement line on its own words and sizes, in the order of the columns', () => {
+    start();
+    byId.start.show!(en);
+    expect(missing('back')).toBe('name');
+    const post = wallsPost();
+    const line = post.measurementLines![0];
+    const set = (patch: object, index = 0) => {
+      const lines = [...wallsPost().measurementLines!];
+      lines[index] = { ...lines[index], ...patch };
+      s().setMeasurementLines(post.id, lines);
+    };
+    set({ description: 'back WALL ' });
+    expect(missing('back')).toBe('sizes');
+    expect(byId.back.tasks!.find((task) => task.id === 'sizes')).toBeTruthy();
+    set({ count: 1, length: 6, height: 2.5, width: 3 });
+    // A width makes it a volume: it stays empty.
+    expect(missing('back')).toBe('sizes');
+    set({ width: null });
+    expect(missing('back')).toBeNull();
+    expect(line.id).toBe(wallsPost().measurementLines![0].id);
+    // The second wall first needs its own line.
+    expect(missing('sides')).toBe('add');
+    s().setMeasurementLines(post.id, [...wallsPost().measurementLines!, { ...wallsPost().measurementLines![0], id: 'x', description: '', count: null, length: null, height: null }]);
+    expect(missing('sides')).toBe('name');
+    set({ description: 'Side walls', count: 2, length: 4, height: 2.5 }, 1);
+    expect(missing('sides')).toBeNull();
+    expect(wallsPost().quantity).toBeCloseTo(35, 2);
+    // The calculation line waits until the lines add up to 29.
+    byId.door.show!(en);
+    expect(wallsPost().quantity).toBeCloseTo(29, 2);
+    set({ count: 1 }, 2);
+    expect(missing('line')).toBe('sum');
   });
 });
 

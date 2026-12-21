@@ -8,7 +8,7 @@ import { requestRibbonTab } from '@/components/ribbon/ribbonCommands';
 import { renderInline } from '@/components/welcome/renderMarkdown';
 import { revealInScrollAreas } from '@/help/commands';
 import { TUTORIALS, openTask, type TutorialEstimate, type TutorialExamples, type TutorialStep } from '@/help/tutorial';
-import { fillTutorialText, openPracticeEstimate, tutorialRoots, tutorialSteps } from '@/help/tutorialSteps';
+import { fillTutorialText, openPracticeEstimate, prepareTutorial, tutorialRoots, tutorialSteps } from '@/help/tutorialSteps';
 import { tutorialText } from '@/help/tutorialTexts';
 import { pageBox, pageScale, type Box } from './HelpTour';
 import './HelpTour.css';
@@ -145,6 +145,8 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
     if (!started.current) {
       const before = useAppStore.getState().activeDocumentId;
       started.current = { practice: openPracticeEstimate(), before };
+      // A later exercise goes on from the result of the ones before it.
+      prepareTutorial(id, i18n.language || 'en');
     }
     setPracticeId(started.current.practice);
   }, []);

@@ -12,6 +12,9 @@
   touch-action: none;
 }
 
+/* The name of the step stands apart from the line with the exercise above it. */
+.help-tutorial-card .help-tour-title { margin-top: 8px; }
+
 
 .help-tutorial-ring {
   position: fixed;

@@ -78,6 +78,7 @@ export interface TutorialInfo {
 /** The exercises in the order the help lists them. */
 export const TUTORIALS: readonly TutorialInfo[] = [
   { id: 'first-estimate', topic: 'first-estimate', minutes: 4 },
+  { id: 'measurement', topic: 'measurement', minutes: 5 },
 ];
 
 export function tutorialOfTopic(topicId: string | undefined): TutorialInfo | undefined {

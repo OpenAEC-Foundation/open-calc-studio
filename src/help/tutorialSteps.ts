@@ -2,9 +2,11 @@ import i18next from 'i18next';
 import { useAppStore } from '@/state/appStore';
 import { createDefaultItems } from '@/data/defaultBudget';
 import { getHostRoot, getPortalTarget } from '@/lib/hostRoot';
-import type { CostItem, RowType } from '@/types/costModel';
+import type { CostItem, MeasurementLine, RowType } from '@/types/costModel';
+import { newMeasurementLine } from '@/services/measurement/measurementLines';
 import { fillTourText } from './tour';
-import type { TutorialEstimate, TutorialExamples, TutorialFinder, TutorialStep } from './tutorial';
+import type { TutorialEstimate, TutorialExamples, TutorialFinder, TutorialStep, TutorialTask } from './tutorial';
+import { tutorialText } from './tutorialTexts';
 
 /**
  * The steps of the exercises (see `tutorial.ts`). A check reads the estimate,
@@ -261,8 +263,295 @@ const FIRST_ESTIMATE: readonly TutorialStep[] = [
   { id: 'total', view: 'grid', targets: [css('.grid-totals')] },
 ];
 
+/* ---------- Exercise 2: measuring the walls ---------- */
+
+/** The walls of the extension: 6 m at the back, two sides of 4 m, 2.5 m high, less a sliding door of 3 × 2 m: 29 m². */
+const WALLS = [
+  { key: 'back', count: 1, length: 6, height: 2.5 },
+  { key: 'sides', count: 2, length: 4, height: 2.5 },
+  { key: 'door', count: -1, length: 3, height: 2 },
+] as const;
+type WallKey = typeof WALLS[number]['key'];
+const WALL_AREA = 29;
+const WALL_UNIT = 'm²';
+const BRICK_PRICE = 45;
+
+interface WallProgress {
+  chapter?: CostItem;
+  chapterNamed: boolean;
+  post?: CostItem;
+  postNamed: boolean;
+  /** The measurement lines of the post, in order. */
+  lines: readonly MeasurementLine[];
+  line?: CostItem;
+  lineNamed: boolean;
+}
+
+function walls(estimate: TutorialEstimate, examples: TutorialExamples): WallProgress {
+  const pick = (rows: readonly CostItem[], name: string) => {
+    const named = rows.find((row) => sameWords(row.description, name));
+    return { row: named ?? rows[0], named: !!named };
+  };
+  const under = (parent: CostItem | undefined, rowType: RowType) =>
+    parent ? estimate.items.filter((row) => row.parentId === parent.id && row.rowType === rowType) : [];
+  // The chapter of the floor is the first exercise; any other chapter can become the walls.
+  const chapter = pick(estimate.items.filter((row) => row.rowType === 'chapter' && !sameWords(row.description, examples.floor)), examples.chapter);
+  const post = pick(under(chapter.row, 'begrotingspost'), examples.post);
+  const postNamed = chapter.named && post.named;
+  const line = pick(under(post.row, 'regel'), examples.line);
+  return {
+    chapter: chapter.row, chapterNamed: chapter.named,
+    post: post.row, postNamed,
+    lines: postNamed ? post.row?.measurementLines ?? [] : [],
+    line: line.row, lineNamed: postNamed && line.named,
+  };
+}
+
+/** The measurement line of a wall: the one with its name, else the one in its place. */
+function wallLine(job: WallProgress, examples: TutorialExamples, key: WallKey): MeasurementLine | undefined {
+  const index = WALLS.findIndex((wall) => wall.key === key);
+  const others = WALLS.filter((wall) => wall.key !== key).map((wall) => examples[wall.key]);
+  return job.lines.find((line) => sameWords(line.description, examples[key]))
+    ?? job.lines.filter((line) => !others.some((name) => sameWords(line.description, name)))[index - WALLS.slice(0, index).filter((wall) => job.lines.some((line) => sameWords(line.description, examples[wall.key]))).length];
+}
+
+/** The fields of a wall that are not right yet, in the order of the columns. */
+function wrongFields(line: MeasurementLine | undefined, key: WallKey): string[] {
+  const wall = WALLS.find((each) => each.key === key)!;
+  if (!line) return ['count', 'length', 'height'];
+  return [
+    !sameNumber(line.count, wall.count) && 'count',
+    !sameNumber(line.length, wall.length) && 'length',
+    line.width !== null && line.width !== undefined && 'width',
+    !sameNumber(line.height, wall.height) && 'height',
+  ].filter(Boolean) as string[];
+}
+
+/** A cell of the measurement table of the walls post. */
+const measurementCell = (key: WallKey, field: (line: MeasurementLine | undefined) => string | undefined): TutorialFinder => (root, estimate, examples) => {
+  const job = walls(estimate, examples);
+  const line = wallLine(job, examples, key);
+  const name = field(line);
+  return job.post && line && name ? root.querySelector(`[data-ml="${job.post.id}:${line.id}:${name}"]`) : null;
+};
+const addLineButton: TutorialFinder = (root, estimate, examples) => {
+  const post = walls(estimate, examples).post;
+  return post ? root.querySelector(`[data-measurement-post="${post.id}"] .measurement-add`) : null;
+};
+const wallCell = (pick: (job: WallProgress) => CostItem | undefined, column: string): TutorialFinder => (root, estimate, examples) => {
+  const id = pick(walls(estimate, examples))?.id;
+  const row = id ? [...root.querySelectorAll('[data-grid-item-id]')].find((el) => el.getAttribute('data-grid-item-id') === id) : null;
+  return row?.querySelector(`[data-col="${column}"]`) ?? null;
+};
+const wallRow = (pick: (job: WallProgress) => CostItem | undefined): TutorialFinder => (root, estimate, examples) => {
+  const id = pick(walls(estimate, examples))?.id;
+  return id ? [...root.querySelectorAll('[data-grid-item-id]')].find((el) => el.getAttribute('data-grid-item-id') === id) : null;
+};
+
+function ensureWallsChapter(examples: TutorialExamples): string {
+  const { chapter, chapterNamed } = walls(currentEstimate(), examples);
+  if (chapter && chapterNamed) return chapter.id;
+  const id = chapter?.id ?? store().addChapter(null);
+  store().updateItem(id, 'description', examples.chapter);
+  return id;
+}
+
+function ensureWallsPost(examples: TutorialExamples): string {
+  const chapterId = ensureWallsChapter(examples);
+  const { post, postNamed } = walls(currentEstimate(), examples);
+  const id = post?.id ?? store().addItem(chapterId);
+  if (!post || !postNamed) store().updateItem(id, 'description', examples.post);
+  if (currentEstimate().items.find((row) => row.id === id)?.unit !== WALL_UNIT) store().updateItem(id, 'unit', WALL_UNIT);
+  return id;
+}
+
+/** The measurement lines up to and including `upTo`, as the cards ask for them; lines you typed right stay as they are. */
+function ensureWalls(examples: TutorialExamples, upTo: WallKey | null): string {
+  const postId = ensureWallsPost(examples);
+  const job = walls(currentEstimate(), examples);
+  const count = upTo ? WALLS.findIndex((wall) => wall.key === upTo) + 1 : 0;
+  const wanted = WALLS.slice(0, count).map((wall) => {
+    const line = wallLine(job, examples, wall.key);
+    return {
+      ...(line ?? newMeasurementLine()),
+      description: examples[wall.key], count: wall.count, length: wall.length, width: null, height: wall.height,
+    } as MeasurementLine;
+  });
+  // Meetregel makes the first, still empty line.
+  const lines = wanted.length ? wanted : job.lines.length ? [...job.lines] : [newMeasurementLine()];
+  store().setMeasurementLines(postId, lines);
+  return postId;
+}
+
+function ensureWallLine(examples: TutorialExamples): string {
+  const postId = ensureWalls(examples, 'door');
+  const { line, lineNamed } = walls(currentEstimate(), examples);
+  if (line && lineNamed) return line.id;
+  const id = line?.id ?? store().addRegel(postId);
+  store().updateItem(id, 'description', examples.line);
+  return id;
+}
+
+const wallTasks = (key: WallKey, first: boolean): TutorialTask[] => {
+  const index = WALLS.findIndex((wall) => wall.key === key);
+  return [
+    ...(first ? [] : [{
+      id: 'add',
+      targets: [addLineButton],
+      done: (estimate: TutorialEstimate, examples: TutorialExamples) => walls(estimate, examples).lines.length > index,
+    }]),
+    {
+      id: 'name',
+      targets: [measurementCell(key, () => 'description')],
+      done: (estimate: TutorialEstimate, examples: TutorialExamples) => walls(estimate, examples).lines.some((line) => sameWords(line.description, examples[key])),
+    },
+    {
+      id: 'sizes',
+      targets: [measurementCell(key, (line) => wrongFields(line, key)[0])],
+      done: (estimate: TutorialEstimate, examples: TutorialExamples) => {
+        const line = walls(estimate, examples).lines.find((each) => sameWords(each.description, examples[key]));
+        return !!line && wrongFields(line, key).length === 0;
+      },
+    },
+  ];
+};
+
+const MEASUREMENT: readonly TutorialStep[] = [
+  { id: 'intro', view: 'grid' },
+  {
+    id: 'post',
+    ribbonTab: 'home',
+    view: 'grid',
+    targets: [button('home.chapter')],
+    result: [wallRow((job) => job.post)],
+    tasks: [
+      { id: 'add', targets: [button('home.chapter')], done: (estimate, examples) => !!walls(estimate, examples).chapter },
+      { id: 'chapter', targets: [wallCell((job) => job.chapter, 'description')], done: (estimate, examples) => walls(estimate, examples).chapterNamed },
+      {
+        id: 'select',
+        targets: [wallCell((job) => job.chapter, 'description')],
+        done: (estimate, examples) => { const job = walls(estimate, examples); return job.chapterNamed && (!!job.post || selected() === job.chapter?.id); },
+      },
+      { id: 'item', targets: [button('home.budgetPost')], done: (estimate, examples) => { const job = walls(estimate, examples); return job.chapterNamed && !!job.post; } },
+      { id: 'name', targets: [wallCell((job) => job.post, 'description')], done: (estimate, examples) => walls(estimate, examples).postNamed },
+      { id: 'unit', targets: [wallCell((job) => job.post, 'unit')], done: (estimate, examples) => { const job = walls(estimate, examples); return job.postNamed && job.post?.unit === WALL_UNIT; } },
+    ],
+    show: (examples) => {
+      undoable(common('newBudgetPost'));
+      store().revealItem(ensureWallsPost(examples));
+    },
+  },
+  {
+    id: 'start',
+    ribbonTab: 'home',
+    view: 'grid',
+    targets: [button('home.measurementLine')],
+    result: [css('[data-measurement-post]')],
+    tasks: [
+      {
+        id: 'select',
+        targets: [wallCell((job) => job.post, 'description')],
+        done: (estimate, examples) => { const job = walls(estimate, examples); return job.postNamed && (job.lines.length > 0 || selected() === job.post?.id); },
+      },
+      { id: 'add', targets: [button('home.measurementLine')], done: (estimate, examples) => walls(estimate, examples).lines.length > 0 },
+    ],
+    show: (examples) => {
+      undoable(String(i18next.t('tutorialShow', { ns: 'help' })));
+      store().revealItem(ensureWalls(examples, null));
+    },
+  },
+  ...WALLS.map((wall, index): TutorialStep => ({
+    id: wall.key,
+    view: 'grid',
+    targets: [index === 0 ? css('[data-measurement-post]') : addLineButton],
+    result: [css('[data-measurement-post]')],
+    tasks: wallTasks(wall.key, index === 0),
+    show: (examples) => {
+      undoable(String(i18next.t('tutorialShow', { ns: 'help' })));
+      store().revealItem(ensureWalls(examples, wall.key));
+    },
+  })),
+  {
+    id: 'line',
+    ribbonTab: 'home',
+    view: 'grid',
+    targets: [button('home.calculationRule')],
+    result: [wallRow((job) => job.line)],
+    tasks: [
+      // The sum of the lines: an extra line with a number in it would make it something else.
+      { id: 'sum', repair: true, done: (estimate, examples) => { const job = walls(estimate, examples); return job.postNamed && sameNumber(job.post?.quantity, WALL_AREA); } },
+      {
+        id: 'select',
+        targets: [wallCell((job) => job.post, 'description')],
+        done: (estimate, examples) => { const job = walls(estimate, examples); return job.postNamed && (!!job.line || selected() === job.post?.id); },
+      },
+      { id: 'add', targets: [button('home.calculationRule')], done: (estimate, examples) => { const job = walls(estimate, examples); return job.postNamed && !!job.line; } },
+      { id: 'name', targets: [wallCell((job) => job.line, 'description')], done: (estimate, examples) => walls(estimate, examples).lineNamed },
+    ],
+    show: (examples) => {
+      undoable(common('newCalculationRule'));
+      store().revealItem(ensureWallLine(examples));
+    },
+  },
+  {
+    id: 'values',
+    view: 'grid',
+    targets: [wallRow((job) => job.line)],
+    result: [wallRow((job) => job.line)],
+    tasks: (() => {
+      const named = (estimate: TutorialEstimate, examples: TutorialExamples) => { const job = walls(estimate, examples); return job.lineNamed ? job.line : undefined; };
+      return [
+        { id: 'line', repair: true, done: (estimate, examples) => !!named(estimate, examples) },
+        { id: 'type', targets: [wallCell((job) => job.line, 'resourceType')], done: (estimate, examples) => named(estimate, examples)?.resourceType === EXAMPLE_TYPE },
+        { id: 'quantity', targets: [wallCell((job) => job.line, 'quantity')], done: (estimate, examples) => sameNumber(named(estimate, examples)?.quantity, WALL_AREA) },
+        { id: 'unit', targets: [wallCell((job) => job.line, 'unit')], done: (estimate, examples) => named(estimate, examples)?.unit === WALL_UNIT },
+        { id: 'price', targets: [wallCell((job) => job.line, 'normUnitPrice')], done: (estimate, examples) => sameNumber(named(estimate, examples)?.total, WALL_AREA * BRICK_PRICE) },
+      ] as TutorialTask[];
+    })(),
+    show: (examples) => {
+      undoable(String(i18next.t('tutorialShow', { ns: 'help' })));
+      const id = ensureWallLine(examples);
+      const state = store();
+      state.updateItem(id, 'resourceType', EXAMPLE_TYPE);
+      state.updateItem(id, 'quantity', WALL_AREA);
+      state.updateItem(id, 'unit', WALL_UNIT);
+      state.updateItem(id, 'normUnitPrice', BRICK_PRICE);
+      state.revealItem(id);
+    },
+  },
+  { id: 'total', view: 'grid', targets: [wallRow((job) => job.post)] },
+];
+
+/**
+ * What an exercise starts from: the result of the exercises before it, made
+ * without asking, so you can start any exercise. The practice estimate then
+ * counts as untouched: stopping right away removes it again.
+ */
+const PREPARE: Record<string, (language: string) => void> = {
+  measurement: (language) => {
+    const first = tutorialText('first-estimate', language)!.examples;
+    const state = store();
+    state.setSchedule({ projectName: first.project, client: first.client });
+    const id = ensureLine(first);
+    state.updateItem(id, 'resourceType', EXAMPLE_TYPE);
+    state.updateItem(id, 'quantity', EXAMPLE_QUANTITY);
+    state.updateItem(id, 'unit', EXAMPLE_UNIT);
+    state.updateItem(id, 'normUnitPrice', EXAMPLE_PRICE);
+  },
+};
+
+/** Puts the result of the earlier exercises in the practice estimate that was just opened. */
+export function prepareTutorial(id: string, language: string): void {
+  const prepare = PREPARE[id];
+  if (!prepare) return;
+  prepare(language);
+  const state = store();
+  state.updateDocument(state.activeDocumentId, { isModified: false });
+}
+
 const STEPS: Record<string, readonly TutorialStep[]> = {
   'first-estimate': FIRST_ESTIMATE,
+  measurement: MEASUREMENT,
 };
 
 /** The steps of an exercise; empty for an unknown id. */
@@ -303,6 +592,12 @@ export function tutorialLabels(): Record<string, string> {
     unit: t('grid', 'columns.unit'),
     price: t('grid', 'columns.price'),
     costType: t('grid', 'columns.resourceType'),
+    measurementLine: t('ribbon', 'home.measurementLine'),
+    addLine: t('grid', 'measurement.addLine'),
+    count: t('grid', 'measurement.count'),
+    length: t('grid', 'measurement.length'),
+    width: t('grid', 'measurement.width'),
+    height: t('grid', 'measurement.height'),
     material: t('dialogs', 'resourceTypes.materiaal'),
     next: t('help', 'tourNext'),
     show: t('help', 'tutorialShow'),

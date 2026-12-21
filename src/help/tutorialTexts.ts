@@ -107,6 +107,96 @@ const en: Record<string, TutorialText> = {
       },
     },
   },
+  measurement: {
+    title: 'Measuring the walls',
+    summary: 'Mrs Jansen asks what the walls cost. You measure them with measurement lines, take off the sliding door and price the brickwork.',
+    examples: {
+      floor: 'Floor', chapter: 'Walls', post: 'Brick facade',
+      back: 'Back wall', sides: 'Side walls', door: 'Sliding door',
+      line: 'Bricks and mortar', area: '29', price: '45',
+    },
+    steps: {
+      intro: {
+        title: 'The walls',
+        text: 'The floor is in: 432. Mrs Jansen calls again: "And the walls? I would like a big sliding door to the garden."\n\nYou measure the walls wall by wall, and take off the door: no bricks go there.',
+      },
+      post: {
+        title: 'An item for the walls',
+        text: 'The walls get a chapter of their own.',
+        tasks: {
+          add: 'Click **{chapter}**.',
+          chapter: 'Type `{exChapter}` as its description.',
+          select: 'Click the chapter `{exChapter}`.',
+          item: 'Click **{item}**.',
+          name: 'Type `{exPost}` as its description.',
+          unit: 'Choose `m²` under **{unit}**.',
+        },
+      },
+      start: {
+        title: 'Measurement lines',
+        text: 'Measurement lines add up the quantity of the item for you.',
+        tasks: {
+          select: 'Click the item `{exPost}`.',
+          add: 'Click **{measurementLine}**.',
+        },
+      },
+      back: {
+        title: 'The back wall',
+        text: 'The back wall is 6 m long and 2.5 m high. Width stays empty.',
+        tasks: {
+          name: 'Type `{exBack}` as its description.',
+          sizes: 'Type `1` under **{count}**, `6` under **{length}** and `2.5` under **{height}**.',
+        },
+        done: '1 × 6 × 2.5 = 15 m².',
+      },
+      sides: {
+        title: 'The side walls',
+        text: 'Two walls of 4 m long and 2.5 m high, so the count is 2.',
+        tasks: {
+          add: 'Click **{addLine}** under the measurement lines.',
+          name: 'Type `{exSides}` as its description.',
+          sizes: 'Type `2` under **{count}**, `4` under **{length}** and `2.5` under **{height}**.',
+        },
+        done: '2 × 4 × 2.5 = 20 m².',
+      },
+      door: {
+        title: 'The sliding door',
+        text: 'The door is 3 m wide and 2 m high. A count of −1 takes it off.',
+        tasks: {
+          add: 'Click **{addLine}**.',
+          name: 'Type `{exDoor}` as its description.',
+          sizes: 'Type `-1` under **{count}**, `3` under **{length}** and `2` under **{height}**.',
+        },
+        done: '15 + 20 − 6 = 29 m²: the quantity of the item.',
+      },
+      line: {
+        title: 'A calculation line',
+        text: 'Now the bricks and mortar for those 29 m².',
+        tasks: {
+          sum: 'The measurement lines do not add up to 29 m². **{show}** puts them right.',
+          select: 'Click the item `{exPost}`.',
+          add: 'Click **{line}**.',
+          name: 'Type `{exLine}` as its description.',
+        },
+      },
+      values: {
+        title: 'Quantity, unit and price',
+        text: 'Bricks and mortar cost 45 per m² of wall.',
+        tasks: {
+          line: 'The calculation line is gone. **{show}** puts it back.',
+          type: 'Choose `{material}` under **{costType}**.',
+          quantity: 'Type `{exArea}` under **{quantity}**.',
+          unit: 'Choose `m²` under **{unit}**.',
+          price: 'Type `{exPrice}` under **{price}**.',
+        },
+        done: '29 × 45 = 1,305.',
+      },
+      total: {
+        title: 'The walls are measured',
+        text: 'The bricks cost 1,305. Change a measurement line and the quantity changes with it, and so does the line, which follows the item (↑).\n\nWho lays the bricks, and what that costs, comes in the next exercise.',
+      },
+    },
+  },
 };
 
 const nl: Record<string, TutorialText> = {
@@ -176,6 +266,96 @@ const nl: Record<string, TutorialText> = {
       total: {
         title: 'Het totaal',
         text: 'Het beton kost 432: het eerste bedrag voor mevrouw Jansen. Het telt door in de post, het hoofdstuk en het totaal onderaan, waar ook de opslagen in zitten.\n\nEen echte begroting sla je op met `Ctrl+S`. Deze oefenbegroting kun je sluiten.',
+      },
+    },
+  },
+  measurement: {
+    title: 'Meten met meetregels',
+    summary: 'Mevrouw Jansen vraagt wat de muren kosten. Je meet ze op met meetregels, trekt de schuifpui eraf en begroot het metselwerk.',
+    examples: {
+      floor: 'Vloer', chapter: 'Wanden', post: 'Gevelmetselwerk',
+      back: 'Achterwand', sides: 'Zijwanden', door: 'Schuifpui',
+      line: 'Stenen en mortel', area: '29', price: '45',
+    },
+    steps: {
+      intro: {
+        title: 'De muren',
+        text: 'De vloer staat: 432. Mevrouw Jansen belt weer: "En de muren? Ik wil graag een grote schuifpui naar de tuin."\n\nJe meet de muren één voor één op, en trekt de pui eraf: daar komen geen stenen.',
+      },
+      post: {
+        title: 'Een post voor de muren',
+        text: 'De muren krijgen een eigen hoofdstuk.',
+        tasks: {
+          add: 'Klik op **{chapter}**.',
+          chapter: 'Typ `{exChapter}` als omschrijving.',
+          select: 'Klik op het hoofdstuk `{exChapter}`.',
+          item: 'Klik op **{item}**.',
+          name: 'Typ `{exPost}` als omschrijving.',
+          unit: 'Kies `m²` bij **{unit}**.',
+        },
+      },
+      start: {
+        title: 'Meetregels',
+        text: 'Meetregels tellen de hoeveelheid van de post voor je op.',
+        tasks: {
+          select: 'Klik op de post `{exPost}`.',
+          add: 'Klik op **{measurementLine}**.',
+        },
+      },
+      back: {
+        title: 'De achterwand',
+        text: 'De achterwand is 6 m lang en 2,5 m hoog. Breedte blijft leeg.',
+        tasks: {
+          name: 'Typ `{exBack}` als omschrijving.',
+          sizes: 'Typ `1` bij **{count}**, `6` bij **{length}** en `2,5` bij **{height}**.',
+        },
+        done: '1 × 6 × 2,5 = 15 m².',
+      },
+      sides: {
+        title: 'De zijwanden',
+        text: 'Twee muren van 4 m lang en 2,5 m hoog, dus het aantal is 2.',
+        tasks: {
+          add: 'Klik op **{addLine}** onder de meetregels.',
+          name: 'Typ `{exSides}` als omschrijving.',
+          sizes: 'Typ `2` bij **{count}**, `4` bij **{length}** en `2,5` bij **{height}**.',
+        },
+        done: '2 × 4 × 2,5 = 20 m².',
+      },
+      door: {
+        title: 'De schuifpui',
+        text: 'De pui is 3 m breed en 2 m hoog. Aantal −1 trekt hem eraf.',
+        tasks: {
+          add: 'Klik op **{addLine}**.',
+          name: 'Typ `{exDoor}` als omschrijving.',
+          sizes: 'Typ `-1` bij **{count}**, `3` bij **{length}** en `2` bij **{height}**.',
+        },
+        done: '15 + 20 − 6 = 29 m²: de hoeveelheid van de post.',
+      },
+      line: {
+        title: 'Een rekenregel',
+        text: 'Nu de stenen en mortel voor die 29 m².',
+        tasks: {
+          sum: 'De meetregels komen niet op 29 m². **{show}** zet ze goed.',
+          select: 'Klik op de post `{exPost}`.',
+          add: 'Klik op **{line}**.',
+          name: 'Typ `{exLine}` als omschrijving.',
+        },
+      },
+      values: {
+        title: 'Aantal, eenheid en prijs',
+        text: 'Stenen en mortel kosten 45 per m² muur.',
+        tasks: {
+          line: 'De rekenregel is weg. **{show}** zet hem terug.',
+          type: 'Kies `{material}` bij **{costType}**.',
+          quantity: 'Typ `{exArea}` bij **{quantity}**.',
+          unit: 'Kies `m²` bij **{unit}**.',
+          price: 'Typ `{exPrice}` bij **{price}**.',
+        },
+        done: '29 × 45 = 1.305.',
+      },
+      total: {
+        title: 'De muren zijn gemeten',
+        text: 'De stenen kosten 1.305. Pas je een meetregel aan, dan verandert de hoeveelheid mee, en de regel ook: die volgt de post (↑).\n\nWie de stenen legt, en wat dat kost, komt in de volgende oefening.',
       },
     },
   },
