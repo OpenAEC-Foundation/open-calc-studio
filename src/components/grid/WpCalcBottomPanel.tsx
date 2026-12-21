@@ -605,7 +605,11 @@ function StaartFullScreen() {
           <tr key={r.key} className="hm-in">
             <td><Name text={plainLabel(r.item.description)} /></td>
             <td className="hm-num">{pctInput(r.item)}</td>
-            <td className="hm-num hm-muted">{base(r.item)}</td>
+            <td className="hm-num hm-muted">
+              {base(r.item)}
+              {/* On the direct costs, not on the row above (#161, Spanish GG/BI): the base says so. */}
+              {r.item.staartBasis === 'kostprijs' && <div className="hm-note hm-base-note">{t('wpcalc.directCosts')}</div>}
+            </td>
             <td className="hm-num">{amount(r.item.total)}</td>
           </tr>
         );
