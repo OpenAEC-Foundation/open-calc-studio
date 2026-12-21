@@ -37,9 +37,9 @@ To add a percentage on top of the lines, such as 10% cutting waste on floor jois
 
 1. Add a new line below the others.
 2. Click the **Shape** button before the description and choose **Surcharge %**.
-3. Enter the percentage under **Count**, for example `10`.
+3. **Count** defaults to 10%. To change it to 20%, type `20` or `20%`.
 
-The line adds that percentage of all regular lines above it. A deduction, such as an opening, is subtracted first. Under **Length** you see the total the surcharge is taken over; it follows any change to the lines above. Subtotals and other surcharge lines do not count, so 10% cutting waste and 5% overlap are both taken over the same total.
+The line adds that percentage of all regular lines above it. A deduction, such as an opening, is subtracted first. The calculation appears next to the percentage, for example `10 % × 44.00 m = 4.40`. It updates when you change a line above. Subtotals and other surcharge lines do not count, so 10% cutting waste and 5% overlap are both taken over the same total.
 
 ## Calculate with other lines
 

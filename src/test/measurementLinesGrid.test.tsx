@@ -533,6 +533,23 @@ describe('standaardvormen (#132)', () => {
     useAppStore.setState({ items: s().items.map((i) => (i.id === 'p' ? { ...i, unit: u } : i)) });
   });
 
+  it('toont de grondslag met eenheid en accepteert toeslagen met en zonder procentteken', async () => {
+    await lines({ id: 'l1', length: 46 }, { id: 'l2', count: -2 }, { id: 'l3', description: 'Zaagverlies' });
+    await act(async () => { shapeButton('l3').click(); });
+    await act(async () => { option('Surcharge %').click(); });
+    const input = cell('l3', 'count');
+    expect(input.value).toBe('10');
+    expect(input.parentElement!.textContent).toBe('%');
+    expect(block()!.querySelector('.measurement-surcharge-base')!.textContent).toContain('× 44.00 m²');
+    expect(post().quantity).toBeCloseTo(48.4);
+    await type(input, '20%');
+    expect(post().quantity).toBeCloseTo(52.8);
+    await type(input, '12.5 %');
+    expect(post().quantity).toBeCloseTo(49.5);
+    await type(input, '5');
+    expect(post().quantity).toBeCloseTo(46.2);
+  });
+
   it('een vorm kiezen zet de formule op die regel; een leeg aantal wordt 1', async () => {
     await unit('m³');
     await lines(
@@ -616,7 +633,12 @@ describe('standaardvormen (#132)', () => {
     await act(async () => { btn.focus(); btn.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })); });
     const focused = () => document.activeElement as HTMLElement;
     expect(focused().classList.contains('measurement-shape-option')).toBe(true);
-    // Standaard staat bovenaan; één omlaag is de driehoek.
+    expect(focused()).toBe(option('Standard'));
+    expect(document.querySelector('.measurement-shape-option')).toBe(option('Surcharge %'));
+    await act(async () => { focused().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true })); });
+    expect(focused()).toBe(option('Surcharge %'));
+    await act(async () => { focused().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })); });
+    expect(focused()).toBe(option('Standard'));
     await act(async () => { focused().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })); });
     expect(focused().textContent).toContain('Triangle');
     await act(async () => { focused().click(); });

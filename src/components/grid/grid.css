@@ -1036,7 +1036,17 @@ th.split-col-unit { text-align: center; }
 .measurement-shape-option .measurement-shape-percent { grid-area: icon; }
 .measurement-shape-option-separated { border-top: 1px solid var(--theme-border); }
 /* De som waar een toeslagregel over gaat: berekend, niet te typen. */
-.measurement-surcharge-base { color: var(--theme-text-secondary); padding: 0 5px; }
+.measurement-percent { display: flex; align-items: center; padding-right: 4px; cursor: text; }
+.measurement-percent > span { color: var(--theme-text-secondary); }
+.measurement-surcharge-base {
+  grid-column: span 3;
+  color: var(--theme-text-secondary);
+  padding: 0 5px;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
 .measurement-shape-option-name { grid-area: name; }
 .measurement-shape-option-formula { grid-area: formula; color: var(--theme-text-secondary); font-size: 11px; font-weight: 400; }
 .measurement-shape-option-unit { grid-area: unit; color: var(--theme-text-secondary); font-weight: 400; text-align: end; }

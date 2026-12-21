@@ -44,7 +44,7 @@ export const MeasurementShapeMenu: React.FC<{
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const [position, setPosition] = useState<React.CSSProperties | null>(null);
-  const options: MenuOption[] = [undefined, ...MEASUREMENT_SHAPES, ...(onPickSurcharge ? ['surcharge' as const] : [])];
+  const options: MenuOption[] = [...(onPickSurcharge ? ['surcharge' as const] : []), undefined, ...MEASUREMENT_SHAPES];
   const current: MenuOption = surcharge ? 'surcharge' : shape;
   const name = (s: MenuOption) => (s === 'surcharge' ? t('grid:measurement.surcharge')
     : s ? t(`grid:measurement.shapes.${s.key}`) : t('grid:measurement.shapeStandard'));
@@ -169,7 +169,7 @@ export const MeasurementShapeMenu: React.FC<{
                 aria-checked={keyOf(option) === keyOf(current)}
                 data-index={index}
                 tabIndex={index === active ? 0 : -1}
-                className={`measurement-shape-option${keyOf(option) === keyOf(current) ? ' measurement-shape-current' : ''}${option === 'surcharge' ? ' measurement-shape-option-separated' : ''}`}
+                className={`measurement-shape-option${keyOf(option) === keyOf(current) ? ' measurement-shape-current' : ''}${onPickSurcharge && option === undefined ? ' measurement-shape-option-separated' : ''}`}
                 onMouseEnter={() => setActive(index)}
                 onClick={() => pick(option)}
               >

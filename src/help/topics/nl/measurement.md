@@ -37,9 +37,9 @@ Wil je een percentage bovenop de regels, zoals 10% zaagverlies op een balklaag, 
 
 1. Voeg onder de regels een nieuwe regel toe.
 2. Klik op het knopje **Vorm** vóór de omschrijving en kies **Toeslag %**.
-3. Vul bij **Aant.** het percentage in, bijvoorbeeld `10`.
+3. Bij **Aant.** staat al 10%. Voor 20% typ je `20` of `20%`.
 
-De regel telt dat percentage van alle gewone regels erboven op. Een aftrek, zoals een sparing, gaat er eerst af. Bij **Lengte** zie je de som waar de toeslag over gaat; die rekent vanzelf mee als je een regel erboven verandert. Tussentotalen en andere toeslagregels tellen niet mee, dus 10% zaagverlies en 5% overlap gaan allebei over dezelfde som.
+De regel telt dat percentage van alle gewone regels erboven op. Een aftrek, zoals een sparing, gaat er eerst af. Naast het percentage zie je de berekening, bijvoorbeeld `10 % × 44,00 m = 4,40`. Verander je een regel erboven, dan rekent de toeslag vanzelf mee. Tussentotalen en andere toeslagregels tellen niet mee, dus 10% zaagverlies en 5% overlap gaan allebei over dezelfde som.
 
 ## Rekenen met andere regels
 

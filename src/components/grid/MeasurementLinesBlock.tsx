@@ -738,30 +738,34 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
             if (isSurchargeLine(line)) {
               if (field === 'count') {
                 return (
-                  <NumberCell
-                    key={field}
-                    dataKey={`${item.id}:${line.id}:${field}`}
-                    value={line.surcharge ?? null}
-                    format={(v) => (v == null ? '' : `${fmtCount(v)} %`)}
-                    hint={t('grid:measurement.surcharge')}
-                    ariaLabel={t('grid:measurement.surcharge')}
-                    onCommit={(value) => {
-                      const live = current()[index];
-                      if (!live || value === live.surcharge) return;
-                      commit(current().map((l, i) => (i === index ? setSurcharge(l, value ?? 0) : l)));
-                    }}
-                    onEnter={() => nextLine(index, field)}
-                    onPasteBlock={(text) => pasteBlock(line.id, field, text)}
-                  />
+                  <label key={field} className="measurement-percent" dir="ltr">
+                    <NumberCell
+                      percentage
+                      dataKey={`${item.id}:${line.id}:${field}`}
+                      value={line.surcharge ?? null}
+                      format={fmtCount}
+                      hint={t('grid:measurement.surcharge')}
+                      ariaLabel={t('grid:measurement.surcharge')}
+                      onCommit={(value) => {
+                        const live = current()[index];
+                        if (!live || value === live.surcharge) return;
+                        commit(current().map((l, i) => (i === index ? setSurcharge(l, value ?? 0) : l)));
+                      }}
+                      onEnter={() => nextLine(index, field)}
+                      onPasteBlock={(text) => pasteBlock(line.id, field, text)}
+                    />
+                    <span aria-hidden="true">%</span>
+                  </label>
                 );
               }
               if (field === 'length') {
                 return (
-                  <span key={field} className="num measurement-surcharge-base" title={t('grid:measurement.surchargeBase')}>
-                    {fmt(line.length ?? 0)}
+                  <span key={field} className="measurement-surcharge-base" title={t('grid:measurement.surchargeBase')}>
+                    × {fmt(line.length ?? 0)} {item.unit}
                   </span>
                 );
               }
+              if (field === 'width' || field === 'height') return null;
               return <span key={field} className={isMeasurementColumnKey(field) ? 'measurement-column-cell' : undefined} />;
             }
             // Bij een vorm: vakken die niet meetellen zijn vaag, bij ronde vormen is de lengte de diameter.
@@ -814,7 +818,7 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
             return isMeasurementColumnKey(field) ? <span key={field} className="measurement-column-cell">{cell}</span> : cell;
           })}
           {/* Onder de + van de kopregel. */}
-          <span />
+          <span className="measurement-add-column-cell">{isSurchargeLine(line) ? '=' : null}</span>
           {/* Parcial: wat de regel oplevert; Subtotal: alleen op een tussentotaalregel.
               Tijdens een formule aan te klikken als verwijzing naar de hele regel, `[R3]` (#198). */}
           <span
@@ -1059,6 +1063,7 @@ const NumberCell: React.FC<CellProps & {
   formula?: string;
   /** Telt niet mee voor de vorm van de regel (#132). */
   unused?: boolean;
+  percentage?: boolean;
   placeholder?: string;
   hint?: string;
   /** Het vak heeft een verwijzing (#45): 'ok', of 'problem' als de bron weg is of er een kring is. */
@@ -1076,7 +1081,7 @@ const NumberCell: React.FC<CellProps & {
   /** Een formule (met `=`) die niet te lezen is: de melding onder het tabelletje. */
   onInvalid?: () => void;
   onCommit: (value: number | null, formula: string | undefined) => void;
-}> = ({ dataKey, ariaLabel, value, format, formula, unused, placeholder, hint, reference, pointed, pointTarget, pointRange, onDraft, onCommitText, onInvalid, onCommit, onEnter, onPasteBlock }) => {
+}> = ({ dataKey, ariaLabel, value, format, formula, unused, percentage, placeholder, hint, reference, pointed, pointTarget, pointRange, onDraft, onCommitText, onInvalid, onCommit, onEnter, onPasteBlock }) => {
   const [draft, setDraftState] = useState<string | null>(null);
   const cancelled = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -1275,7 +1280,10 @@ const NumberCell: React.FC<CellProps & {
         setDraft(keepText.current ?? editText);
         keepText.current = null;
       }}
-      onChange={(e) => { lastInsert.current = null; setDraft(e.target.value); }}
+      onChange={(e) => {
+        lastInsert.current = null;
+        setDraft(percentage ? e.target.value.replace(/\s*%\s*$/, '') : e.target.value);
+      }}
       onPaste={pasteHandler(cancelled, onPasteBlock)}
       onBlur={finish}
       onKeyDown={(e) => {
