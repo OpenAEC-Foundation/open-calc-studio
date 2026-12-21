@@ -166,7 +166,13 @@
     "lineColor": "สีเส้น",
     "lineColorTitle": "สีของเส้นเน้นในหัวกระดาษ",
     "default": "ค่าเริ่มต้น",
-    "excelExportFailed": "ส่งออก Excel"
+    "excelExportFailed": "ส่งออก Excel",
+    "projectGroup": "โครงการ",
+    "projectDocuments": "เอกสารโครงการ",
+    "projectDocumentsTitle": "เอกสารโครงการของสเปนและเม็กซิโก: ประมาณการพร้อมการวัดปริมาณ และบัญชีราคาฉบับที่ 1 และ 2",
+    "docPresupuestoMediciones": "ประมาณการและการวัดปริมาณ",
+    "docCuadroPrecios1": "บัญชีราคาฉบับที่ 1",
+    "docCuadroPrecios2": "บัญชีราคาฉบับที่ 2"
   },
   "view": {
     "zoom": "ย่อ/ขยาย",

@@ -179,5 +179,15 @@
     "totalOffer": "ພວກເຮົາສາມາດດຳເນີນວຽກນີ້ໃນມູນຄ່າ: {{amount}}",
     "inclVatNote": "ຈຳນວນເງິນນີ້ແມ່ນລວມ{{taxName, tax:ອາກອນ}}ມູນຄ່າເພີ່ມ ({{rate}}) ແລ້ວ.",
     "inclVatNoteMixed": "ຈຳນວນເງິນນີ້ແມ່ນລວມ{{taxName, tax:ອາກອນ}}ມູນຄ່າເພີ່ມແລ້ວ."
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "ການປະເມີນ ແລະ ການວັດແທກ",
+    "cuadroPrecios1": "ລາຍການລາຄາສະບັບທີ 1",
+    "cuadroPrecios2": "ລາຍການລາຄາສະບັບທີ 2",
+    "partial": "ບາງສ່ວນ",
+    "chapterTotal": "ລວມ {{name}}",
+    "total": "ລວມຕົ້ນທຶນໂດຍກົງ",
+    "rest": "ຄ່າໃຊ້ຈ່າຍອື່ນ",
+    "itemTotal": "ລວມລາຍການ"
   }
 }

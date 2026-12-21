@@ -179,5 +179,15 @@
     "totalOffer": "Vi kan udføre dette arbejde for: {{amount}}",
     "inclVatNote": "Beløbet er inklusive {{taxName, tax:moms}} ({{rate}}).",
     "inclVatNoteMixed": "Beløbet er inklusive {{taxName, tax:moms}}."
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "Overslag med opmåling",
+    "cuadroPrecios1": "Prisliste nr. 1",
+    "cuadroPrecios2": "Prisliste nr. 2",
+    "partial": "Delresultat",
+    "chapterTotal": "I alt {{name}}",
+    "total": "Direkte omkostninger i alt",
+    "rest": "Øvrige omkostninger",
+    "itemTotal": "Post i alt"
   }
 }

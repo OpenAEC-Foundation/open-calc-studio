@@ -179,5 +179,15 @@
     "totalOffer": "Мы можем выполнить эти работы за: {{amount}}",
     "inclVatNote": "Эта сумма включает {{taxName, tax:НДС}} ({{rate}}).",
     "inclVatNoteMixed": "Эта сумма включает {{taxName, tax:НДС}}."
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "Смета с обмерами",
+    "cuadroPrecios1": "Прейскурант № 1",
+    "cuadroPrecios2": "Прейскурант № 2",
+    "partial": "Частичный итог",
+    "chapterTotal": "Итого {{name}}",
+    "total": "Итого прямые затраты",
+    "rest": "Прочие затраты",
+    "itemTotal": "Итого по позиции"
   }
 }

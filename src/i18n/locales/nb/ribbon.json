@@ -166,7 +166,13 @@
     "lineColor": "Linjefarge",
     "lineColorTitle": "Farge på aksentlinjen i toppteksten",
     "default": "Standard",
-    "excelExportFailed": "Excel-eksport"
+    "excelExportFailed": "Excel-eksport",
+    "projectGroup": "Prosjekt",
+    "projectDocuments": "Prosjektdokumenter",
+    "projectDocumentsTitle": "Spanske og meksikanske prosjektdokumenter: kalkyle med mengdeberegning og prislister nr. 1 og nr. 2",
+    "docPresupuestoMediciones": "Kalkyle med mengdeberegning",
+    "docCuadroPrecios1": "Prisliste nr. 1",
+    "docCuadroPrecios2": "Prisliste nr. 2"
   },
   "view": {
     "zoom": "Zoom",

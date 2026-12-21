@@ -166,7 +166,13 @@
     "lineColor": "رنگ خط",
     "lineColorTitle": "رنگ خط تأکید سربرگ",
     "default": "پیش‌فرض",
-    "excelExportFailed": "خروجی Excel"
+    "excelExportFailed": "خروجی Excel",
+    "projectGroup": "پروژه",
+    "projectDocuments": "اسناد پروژه",
+    "projectDocumentsTitle": "اسناد پروژه اسپانیا و مکزیک: برآورد با متره و فهرست‌های بهای شماره ۱ و ۲",
+    "docPresupuestoMediciones": "برآورد و متره",
+    "docCuadroPrecios1": "فهرست بها شماره ۱",
+    "docCuadroPrecios2": "فهرست بها شماره ۲"
   },
   "view": {
     "zoom": "بزرگ‌نمایی",

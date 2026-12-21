@@ -166,7 +166,13 @@
     "lineColor": "Vonal színe",
     "lineColorTitle": "A fejléc kiemelővonalának színe",
     "default": "Alapértelmezett",
-    "excelExportFailed": "Excel exportálás"
+    "excelExportFailed": "Excel exportálás",
+    "projectGroup": "Projekt",
+    "projectDocuments": "Projektdokumentumok",
+    "projectDocumentsTitle": "Spanyol és mexikói projektdokumentumok: költségvetés felmértékkel és 1. és 2. számú árjegyzék",
+    "docPresupuestoMediciones": "Költségvetés felmértékkel",
+    "docCuadroPrecios1": "1. számú árjegyzék",
+    "docCuadroPrecios2": "2. számú árjegyzék"
   },
   "view": {
     "zoom": "Nagyítás",

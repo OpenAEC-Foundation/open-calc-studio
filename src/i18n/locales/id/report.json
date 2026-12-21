@@ -179,5 +179,15 @@
     "totalOffer": "Kami dapat melaksanakan pekerjaan ini dengan harga: {{amount}}",
     "inclVatNote": "Harga ini sudah termasuk {{taxName, tax:PPN}} ({{rate}}).",
     "inclVatNoteMixed": "Harga ini sudah termasuk {{taxName, tax:PPN}}."
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "RAB dan volume",
+    "cuadroPrecios1": "Daftar harga no. 1",
+    "cuadroPrecios2": "Daftar harga no. 2",
+    "partial": "Parsial",
+    "chapterTotal": "Total {{name}}",
+    "total": "Total biaya langsung",
+    "rest": "Biaya lainnya",
+    "itemTotal": "Total item"
   }
 }

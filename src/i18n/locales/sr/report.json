@@ -179,5 +179,15 @@
     "totalOffer": "Ове радове можемо да изведемо за: {{amount}}",
     "inclVatNote": "Овај износ укључује {{taxName, tax:ПДВ}} ({{rate}}).",
     "inclVatNoteMixed": "Овај износ укључује {{taxName, tax:ПДВ}}."
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "Предмер и предрачун",
+    "cuadroPrecios1": "Ценовник бр. 1",
+    "cuadroPrecios2": "Ценовник бр. 2",
+    "partial": "Делимични резултат",
+    "chapterTotal": "Укупно {{name}}",
+    "total": "Укупно директни трошкови",
+    "rest": "Остали трошкови",
+    "itemTotal": "Укупно позиција"
   }
 }

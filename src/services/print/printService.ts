@@ -11,6 +11,7 @@ import { buildMeasurementSheet } from '@/services/measurement/measurementSheet';
 import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
 import { MEASUREMENT_SHEET_COLUMNS, MEASUREMENT_SHEET_CSS, measurementSheetRowsHtml } from './measurementSheetHtml';
 import { reportShowsSettlementMarks } from '@/services/project/settlementMarks';
+import { buildProjectDocument, isProjectDocumentView, PROJECT_DOCUMENT_CSS, projectDocumentRowsHtml } from '@/services/report/projectDocuments';
 
 function escapeHtml(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -107,6 +108,11 @@ function getColumnsForView(view: ReportView, t: ReportContext['t'], showHoeveelh
         { key: 'unitPrice', label: t('columns.unitPrice'), cssClass: 'number' },
         { key: 'total', label: t('columns.amount'), cssClass: 'number' },
       ]);
+    case 'presupuestoMediciones':
+    case 'cuadroPrecios1':
+    case 'cuadroPrecios2':
+      // Eigen kolommen per document (buildProjectDocument).
+      return [];
     case 'afmetingenstaat':
       return MEASUREMENT_SHEET_COLUMNS.map(c => ({ key: c.key, label: t(c.labelKey), cssClass: c.cssClass }));
     case 'bouw1':
@@ -133,13 +139,17 @@ function getViewTitle(view: ReportView, t: ReportContext['t']): string {
     case 'directie': return t('views.directie');
     case 'offerte': return t('views.offerte');
     case 'afmetingenstaat': return t('views.afmetingenstaat');
+    case 'presupuestoMediciones':
+    case 'cuadroPrecios1':
+    case 'cuadroPrecios2':
+      return t(`projectDocs.${view}`);
   }
 }
 
 /** Determine which items are visible for a given view */
 function filterItems(items: CostItem[], view: ReportView): CostItem[] {
   // De afmetingenstaat heeft eigen rijen (measurementSheetRowsHtml).
-  if (view === 'afmetingenstaat') return [];
+  if (view === 'afmetingenstaat' || isProjectDocumentView(view)) return [];
   let filtered = items.filter(item => !item.rowType.startsWith('staart_') && item.rowType !== 'witregel');
 
   if (view === 'werkbeschrijving') {
@@ -211,7 +221,8 @@ function buildHtml(
   // statusbalk); zonder gekozen variant blijven de regels ongewijzigd.
   // De afmetingenstaat negeert "alleen hoofdstuktotalen": hij gaat over de posten.
   const variantItems = variantCalculatedItems(itemsIn, schedule);
-  const items = view === 'afmetingenstaat' ? variantItems : itemsForReport(schedule, variantItems);
+  // Net zo de Spaanse projectdocumenten (#161): die tonen altijd de partidas.
+  const items = view === 'afmetingenstaat' || isProjectDocumentView(view) ? variantItems : itemsForReport(schedule, variantItems);
   // Bouw 1 view uses its own dedicated builder (always landscape).
   // IBIS-stijl en directiebegroting renderen als PDF via de Rust/Typst-
   // template; de browser-print (zonder Tauri) valt terug op de Bouw 1
@@ -224,7 +235,10 @@ function buildHtml(
   // Calculate content height per page for page-break visualization
   const pageHeightMm = paperMm(paperSize, orientation).height;
   const pageContentHeightMm = pageHeightMm - 35; // 15mm top + 20mm bottom margin
-  let columns = getColumnsForView(view, t, showHoeveelheid);
+  const projectDocument = isProjectDocumentView(view) ? buildProjectDocument(view, items, schedule, ctx) : null;
+  let columns = projectDocument
+    ? projectDocument.columns.map(c => ({ key: c.key, label: c.label, cssClass: c.align === 'right' ? 'number' : c.key === 'description' ? 'desc' : c.key }))
+    : getColumnsForView(view, t, showHoeveelheid);
   // Verrekenbaar-kolom is optioneel (rapport-eigenschap); default aan, behalve in Spanje en Mexico (#161).
   if (!reportShowsSettlementMarks(schedule)) {
     columns = columns.filter(c => c.key !== 'verrekenbaar');
@@ -344,6 +358,7 @@ function buildHtml(
   // Subtotaal van de laatste paragraaf
   tableRows += flushSubtotal();
 
+  if (projectDocument) tableRows = projectDocumentRowsHtml(projectDocument);
   if (view === 'afmetingenstaat') tableRows = measurementSheetRowsHtml(buildMeasurementSheet(items, measurementDecimalsOf(schedule)), ctx);
 
   // Staartkosten section (only for views with total column)
@@ -480,6 +495,7 @@ tr.even td { background: transparent; }
 .total-row td { background: transparent; border-top: 1px solid #36363E; }
 ` : ''}
 ${view === 'afmetingenstaat' ? MEASUREMENT_SHEET_CSS : ''}
+${projectDocument ? PROJECT_DOCUMENT_CSS : ''}
 /* Page break indicator (preview only) */
 .page-break-line { display: none; }
 ${!includeActions ? `

@@ -179,5 +179,15 @@
     "totalOffer": "ہم یہ کام اس رقم میں انجام دے سکتے ہیں: {{amount}}",
     "inclVatNote": "اس رقم میں ویلیو ایڈڈ {{taxName, tax:ٹیکس}} ({{rate}}) شامل ہے۔",
     "inclVatNoteMixed": "اس رقم میں ویلیو ایڈڈ {{taxName, tax:ٹیکس}} شامل ہے۔"
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "تخمینہ اور پیمائش",
+    "cuadroPrecios1": "قیمتوں کی فہرست نمبر 1",
+    "cuadroPrecios2": "قیمتوں کی فہرست نمبر 2",
+    "partial": "جزوی",
+    "chapterTotal": "کل {{name}}",
+    "total": "کل براہ راست لاگت",
+    "rest": "دیگر اخراجات",
+    "itemTotal": "کل آئٹم"
   }
 }

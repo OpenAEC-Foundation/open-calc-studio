@@ -1,0 +1,189 @@
+// #161: Spanish project documents — estimate with measurements and the price
+// lists no. 1 (price in words) and no. 2 (price broken down).
+import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { useAppStore } from '@/state/appStore';
+import { loadLocale } from '@/i18n/config';
+import { makeReportContext } from '@/i18n/reportI18n';
+import { amountInWordsEs, integerInWordsEs } from '@/services/report/amountInWordsEs';
+import { buildProjectDocument, priceParts, type ProjectDocument } from '@/services/report/projectDocuments';
+import { countryHasProjectDocuments, isProjectDocumentView } from '@/services/report/projectDocumentViews';
+import { projectDocumentFor } from '@/services/print/reportRequest';
+import { printHtmlNow } from '@/services/print/printService';
+
+const s = () => useAppStore.getState();
+
+describe('amount in Spanish words', () => {
+  it.each([
+    [18.45, 'DIECIOCHO EUROS CON CUARENTA Y CINCO CÉNTIMOS'],
+    [1, 'UN EURO'],
+    [21, 'VEINTIÚN EUROS'],
+    [100, 'CIEN EUROS'],
+    [571, 'QUINIENTOS SETENTA Y UN EUROS'],
+    [1001.01, 'MIL UN EUROS CON UN CÉNTIMO'],
+    [21500, 'VEINTIÚN MIL QUINIENTOS EUROS'],
+    [100000, 'CIEN MIL EUROS'],
+    [2_000_000, 'DOS MILLONES DE EUROS'],
+    [1_234_567.89, 'UN MILLÓN DOSCIENTOS TREINTA Y CUATRO MIL QUINIENTOS SESENTA Y SIETE EUROS CON OCHENTA Y NUEVE CÉNTIMOS'],
+    [0.5, 'CERO EUROS CON CINCUENTA CÉNTIMOS'],
+    [-3, 'MENOS TRES EUROS'],
+  ])('%s EUR', (value, words) => {
+    expect(amountInWordsEs(value, 'EUR')).toBe(words);
+  });
+
+  it('writes pesos the Mexican way and other currencies with their code', () => {
+    expect(amountInWordsEs(18.45, 'MXN')).toBe('DIECIOCHO PESOS 45/100 M.N.');
+    expect(amountInWordsEs(1, 'MXN')).toBe('UN PESO 00/100 M.N.');
+    expect(amountInWordsEs(2.1, 'USD')).toBe('DOS DÓLARES CON DIEZ CENTAVOS');
+    expect(amountInWordsEs(7.05, 'GBP')).toBe('SIETE GBP 05/100');
+  });
+
+  it('rounds to cents first', () => {
+    expect(amountInWordsEs(9.999, 'EUR')).toBe('DIEZ EUROS');
+    expect(integerInWordsEs(16)).toBe('dieciséis');
+    expect(integerInWordsEs(22)).toBe('veintidós');
+  });
+});
+
+describe('which documents and where', () => {
+  it('offers them in Spain and Mexico only', () => {
+    expect(countryHasProjectDocuments('ES')).toBe(true);
+    expect(countryHasProjectDocuments('mx')).toBe(true);
+    expect(countryHasProjectDocuments('NL')).toBe(false);
+    expect(countryHasProjectDocuments(null)).toBe(false);
+    expect(isProjectDocumentView('cuadroPrecios1')).toBe(true);
+    expect(isProjectDocumentView('bouw1')).toBe(false);
+  });
+});
+
+describe('project documents (#161)', () => {
+  let chapter: string;
+  let post: string;
+  let labour: string;
+  let material: string;
+
+  beforeAll(async () => {
+    await loadLocale('es');
+  });
+
+  beforeEach(() => {
+    s().resetSchedule();
+    s().setItems([]);
+    s().setSchedule({ country: 'ES', currency: 'EUR' });
+    chapter = s().addChapter(null);
+    s().updateItem(chapter, 'code', '01');
+    s().updateItem(chapter, 'description', 'MOVIMIENTO DE TIERRAS');
+    post = s().addItem(chapter);
+    s().updateItem(post, 'code', '01.01');
+    s().updateItem(post, 'description', 'Excavación en zanja');
+    s().updateItem(post, 'unit', 'm³');
+    s().updateItem(post, 'notes', 'Excavación en zanja en terreno compacto,\ncon medios mecánicos.');
+    s().updateItem(post, 'quantity', 10);
+    labour = s().addRegel(post);
+    s().updateItem(labour, 'resourceType', 'arbeid');
+    s().updateItem(labour, 'quantity', 4);
+    s().updateItem(labour, 'normUnitPrice', 25);
+    material = s().addRegel(post);
+    s().updateItem(material, 'resourceType', 'materiaal');
+    s().updateItem(material, 'quantity', 3);
+    s().updateItem(material, 'normUnitPrice', 15.5);
+  });
+
+  const ctx = () => makeReportContext('es', 'ES');
+  const build = (view: 'presupuestoMediciones' | 'cuadroPrecios1' | 'cuadroPrecios2') =>
+    buildProjectDocument(view, s().items, s().schedule, ctx());
+  const kinds = (doc: ProjectDocument) => doc.rows.map((r) => r.kind);
+  const item = (id: string) => s().items.find((i) => i.id === id)!;
+
+  it('estimate and measurements: chapter, item, long text, lines, totals', () => {
+    s().setMeasurementLines(post, [
+      { id: 'a', description: 'Zanja norte', count: 1, length: 12, width: 0.6, height: 0.8 },
+      { id: 'b', description: 'Zanja sur', count: 1, length: 9.5, width: 0.6, height: 0.8 },
+    ]);
+    const doc = build('presupuestoMediciones');
+    expect(doc.title).toBe('Presupuesto y mediciones');
+    expect(doc.columns.map((c) => c.key)).toEqual(['code', 'unit', 'description', 'count', 'length', 'width', 'height', 'partial', 'quantity', 'price', 'amount']);
+    expect(kinds(doc)).toEqual(['chapter', 'item', 'text', 'text', 'line', 'line', 'itemTotal', 'spacer', 'chapterTotal', 'grandTotal']);
+    const p = item(post);
+    const [, head, text1, , north, , total, , chapterTotal, grand] = doc.rows;
+    expect(head.cells.slice(0, 3)).toEqual(['01.01', 'm³', 'Excavación en zanja']);
+    // With measurement lines the amounts sit on the line below them.
+    expect(head.cells[10]).toBe('');
+    expect(text1.cells[2]).toBe('Excavación en zanja en terreno compacto,');
+    expect(north.cells.slice(2, 8)).toEqual(['Zanja norte', '1', '12,00', '0,60', '0,80', '5,76']);
+    expect(total.cells[8]).toBe(new Intl.NumberFormat('es', { minimumFractionDigits: 2, maximumFractionDigits: 3 }).format(p.quantity!));
+    expect(total.cells[10]).toBe(new Intl.NumberFormat('es', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(p.total));
+    expect(chapterTotal.cells[2]).toBe('Total 01 MOVIMIENTO DE TIERRAS');
+    expect(grand.cells[2]).toBe('Total presupuesto de ejecución material');
+    expect(grand.cells[10]).toBe(chapterTotal.cells[10]);
+    expect(doc.empty).toBeNull();
+  });
+
+  it('estimate and measurements: an item without lines carries its amounts on its own row', () => {
+    const doc = build('presupuestoMediciones');
+    const head = doc.rows.find((r) => r.kind === 'item')!;
+    expect(head.cells[9]).not.toBe('');
+    expect(head.cells[10]).not.toBe('');
+    expect(kinds(doc)).not.toContain('itemTotal');
+  });
+
+  it('price list no. 1: the price in figures and in words', () => {
+    const doc = build('cuadroPrecios1');
+    expect(doc.title).toBe('Cuadro de precios nº 1');
+    expect(kinds(doc)).toEqual(['chapter', 'item', 'words']);
+    const price = item(post).unitPrice;
+    expect(doc.rows[1].cells[3]).toBe(new Intl.NumberFormat('es', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(price));
+    expect(doc.rows[2].cells[2]).toBe(amountInWordsEs(price, 'EUR'));
+  });
+
+  it('price list no. 2: the parts add up to the price', () => {
+    const p = item(post);
+    const parts = priceParts(p, s().items);
+    expect(parts.find((x) => x.key === 'labour')?.amount).toBeCloseTo(item(labour).total / 10, 2);
+    expect(parts.find((x) => x.key === 'material')?.amount).toBeCloseTo(item(material).total / 10, 2);
+    expect(parts.reduce((sum, x) => sum + x.amount, 0)).toBeCloseTo(Math.round(p.unitPrice * 100) / 100, 2);
+    const doc = build('cuadroPrecios2');
+    expect(kinds(doc)).toEqual(['chapter', 'item', ...parts.map(() => 'part'), 'itemTotal', 'spacer']);
+    expect(doc.rows[2].cells[2]).toBe('Mano de obra');
+    expect(doc.rows.find((r) => r.kind === 'itemTotal')!.cells[2]).toBe('Total partida');
+  });
+
+  it('price list no. 2: a rounding cent goes into the largest part, not into a rest line', () => {
+    // 150 / 8.4 = 17.857 and 793.78 / 8.4 = 94.497: rounded they add up to one cent more than 112.35.
+    s().setItems([]);
+    const ch = s().addChapter(null);
+    const p = s().addItem(ch);
+    s().updateItem(p, 'quantity', 8.4);
+    const l = s().addRegel(p); s().updateItem(l, 'resourceType', 'arbeid'); s().updateItem(l, 'quantity', 6); s().updateItem(l, 'normUnitPrice', 25);
+    const m = s().addRegel(p); s().updateItem(m, 'resourceType', 'materiaal'); s().updateItem(m, 'quantity', 8.6); s().updateItem(m, 'normUnitPrice', 92.3);
+    const parts = priceParts(item(p), s().items);
+    expect(parts.map((x) => x.key)).toEqual(['labour', 'material']);
+    expect(parts.reduce((sum, x) => sum + x.amount, 0)).toBeCloseTo(Math.round(item(p).unitPrice * 100) / 100, 6);
+  });
+
+  it('price list no. 2: without a quantity only the total', () => {
+    s().updateItem(post, 'quantity', 0);
+    expect(priceParts(item(post), s().items)).toEqual([]);
+  });
+
+  it('says so when there is nothing to show', () => {
+    s().setItems([]);
+    const doc = build('cuadroPrecios1');
+    expect(doc.rows).toEqual([]);
+    expect(doc.empty).toBeTruthy();
+  });
+
+  it('goes to the PDF request only for these views', async () => {
+    expect(await projectDocumentFor('bouw1', s().items, s().schedule)).toBeNull();
+    const doc = await projectDocumentFor('cuadroPrecios1', s().items, s().schedule);
+    expect(doc?.rows.some((r) => r.kind === 'words')).toBe(true);
+  });
+
+  it('prints in the browser with the same rows', () => {
+    const html = printHtmlNow(s().schedule, s().items, 'cuadroPrecios1', true, undefined, 'portrait', 'A4');
+    expect(html).toContain('pd-words');
+    expect(html).toContain(amountInWordsEs(item(post).unitPrice, 'EUR'));
+    // No markups or totals block under a price list.
+    expect(html).not.toContain('<tr class="total-row">');
+    expect(html).not.toContain('<tr class="subtotal-row">');
+  });
+});

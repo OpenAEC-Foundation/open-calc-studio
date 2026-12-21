@@ -168,7 +168,13 @@
     "lineColor": "Barva linky",
     "lineColorTitle": "Barva zvýrazňující linky v záhlaví",
     "default": "Výchozí",
-    "excelExportFailed": "Export Excel"
+    "excelExportFailed": "Export Excel",
+    "projectGroup": "Projekt",
+    "projectDocuments": "Projektové dokumenty",
+    "projectDocumentsTitle": "Španělské a mexické projektové dokumenty: rozpočet s výkazem výměr a ceníky č. 1 a č. 2",
+    "docPresupuestoMediciones": "Rozpočet s výkazem výměr",
+    "docCuadroPrecios1": "Ceník č. 1",
+    "docCuadroPrecios2": "Ceník č. 2"
   },
   "view": {
     "zoom": "Přiblížení",

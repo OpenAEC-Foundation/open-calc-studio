@@ -166,7 +166,13 @@
     "lineColor": "Warna garis",
     "lineColorTitle": "Warna garis aksen kepala halaman",
     "default": "Bawaan",
-    "excelExportFailed": "Ekspor Excel"
+    "excelExportFailed": "Ekspor Excel",
+    "projectGroup": "Proyek",
+    "projectDocuments": "Dokumen proyek",
+    "projectDocumentsTitle": "Dokumen proyek Spanyol dan Meksiko: RAB dengan perhitungan volume dan daftar harga no. 1 dan no. 2",
+    "docPresupuestoMediciones": "RAB dan volume",
+    "docCuadroPrecios1": "Daftar harga no. 1",
+    "docCuadroPrecios2": "Daftar harga no. 2"
   },
   "view": {
     "zoom": "Zoom",

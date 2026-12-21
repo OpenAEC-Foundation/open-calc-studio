@@ -72,6 +72,12 @@ function sheetLine(lines: readonly MeasurementLine[], index: number, decimals: n
   };
 }
 
+/** De meetregels van één post zoals de afmetingenstaat ze toont (ook voor de Spaanse projectdocumenten, #161). */
+export function measurementSheetLines(item: CostItem, decimals: number = MEASUREMENT_DECIMALS, decimalMark: ',' | '.' = decimalSeparator()): MeasurementSheetLine[] {
+  const lines = item.measurementLines ?? [];
+  return lines.map((_, index) => sheetLine(lines, index, decimals, item.measurementColumns ?? [], decimalMark));
+}
+
 /**
  * De afmetingenstaat van `items` (in documentvolgorde, al gefilterd op de
  * gekozen variant): alleen posten met meetregels, elk voorafgegaan door de
@@ -122,7 +128,7 @@ export function buildMeasurementSheet(items: readonly CostItem[], decimals: numb
       sum: measurementSum(lines, decimals),
       quantityMatches: quantityMatchesLines(item, decimals),
       decimals,
-      lines: lines.map((_, index) => sheetLine(lines, index, decimals, item.measurementColumns ?? [], decimalMark)),
+      lines: measurementSheetLines(item, decimals, decimalMark),
     });
   }
   return entries;

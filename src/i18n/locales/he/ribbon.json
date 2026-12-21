@@ -168,7 +168,13 @@
     "lineColor": "צבע הקו",
     "lineColorTitle": "צבע קו ההדגשה בכותרת העליונה",
     "default": "ברירת מחדל",
-    "excelExportFailed": "ייצוא Excel"
+    "excelExportFailed": "ייצוא Excel",
+    "projectGroup": "פרויקט",
+    "projectDocuments": "מסמכי פרויקט",
+    "projectDocumentsTitle": "מסמכי פרויקט ספרדיים ומקסיקניים: אומדן עם כתב כמויות ומחירונים מס׳ 1 ומס׳ 2",
+    "docPresupuestoMediciones": "אומדן וכתב כמויות",
+    "docCuadroPrecios1": "מחירון מס׳ 1",
+    "docCuadroPrecios2": "מחירון מס׳ 2"
   },
   "view": {
     "zoom": "מרחק מתצוגה",

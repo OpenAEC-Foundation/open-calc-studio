@@ -179,5 +179,15 @@
     "totalOffer": "เราสามารถดำเนินงานนี้ได้ในราคา: {{amount}}",
     "inclVatNote": "จำนวนเงินนี้รวม{{taxName, tax:ภาษีมูลค่าเพิ่ม}} ({{rate}}) แล้ว",
     "inclVatNoteMixed": "จำนวนเงินนี้รวม{{taxName, tax:ภาษีมูลค่าเพิ่ม}}แล้ว"
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "ประมาณการและการวัดปริมาณ",
+    "cuadroPrecios1": "บัญชีราคาฉบับที่ 1",
+    "cuadroPrecios2": "บัญชีราคาฉบับที่ 2",
+    "partial": "ย่อย",
+    "chapterTotal": "รวม {{name}}",
+    "total": "รวมต้นทุนทางตรง",
+    "rest": "ค่าใช้จ่ายอื่น",
+    "itemTotal": "รวมรายการ"
   }
 }

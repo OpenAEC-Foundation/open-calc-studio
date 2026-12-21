@@ -166,7 +166,13 @@
     "lineColor": "Lijnkleur",
     "lineColorTitle": "Kleur van de koptekst-accentlijn",
     "default": "Standaard",
-    "excelExportFailed": "Excel export"
+    "excelExportFailed": "Excel export",
+    "projectGroup": "Project",
+    "projectDocuments": "Projectdocumenten",
+    "projectDocumentsTitle": "Spaanse en Mexicaanse projectdocumenten: begroting met meetstaat en prijzenlijsten nr. 1 en nr. 2",
+    "docPresupuestoMediciones": "Begroting met meetstaat",
+    "docCuadroPrecios1": "Prijzenlijst nr. 1",
+    "docCuadroPrecios2": "Prijzenlijst nr. 2"
   },
   "view": {
     "zoom": "Zoom",

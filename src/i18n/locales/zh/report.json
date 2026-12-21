@@ -179,5 +179,15 @@
     "totalOffer": "我方可按以下金额承接本项工程：{{amount}}",
     "inclVatNote": "本金额已含{{taxName, tax:增值税}}（{{rate}}）。",
     "inclVatNoteMixed": "本金额已含{{taxName, tax:增值税}}。"
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "预算及工程量",
+    "cuadroPrecios1": "第 1 号单价表",
+    "cuadroPrecios2": "第 2 号单价表",
+    "partial": "部分值",
+    "chapterTotal": "{{name}} 合计",
+    "total": "直接费合计",
+    "rest": "其他费用",
+    "itemTotal": "项目合计"
   }
 }

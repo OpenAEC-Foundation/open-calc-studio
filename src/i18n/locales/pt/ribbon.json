@@ -166,7 +166,13 @@
     "lineColor": "Cor da linha",
     "lineColorTitle": "Cor da linha de destaque do cabeçalho",
     "default": "Predefinido",
-    "excelExportFailed": "Exportação para Excel"
+    "excelExportFailed": "Exportação para Excel",
+    "projectGroup": "Projeto",
+    "projectDocuments": "Documentos do projeto",
+    "projectDocumentsTitle": "Documentos de projeto espanhóis e mexicanos: orçamento com medições e quadros de preços n.º 1 e n.º 2",
+    "docPresupuestoMediciones": "Orçamento e medições",
+    "docCuadroPrecios1": "Quadro de preços n.º 1",
+    "docCuadroPrecios2": "Quadro de preços n.º 2"
   },
   "view": {
     "zoom": "Zoom",

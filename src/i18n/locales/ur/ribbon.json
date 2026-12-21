@@ -166,7 +166,13 @@
     "lineColor": "لکیر کا رنگ",
     "lineColorTitle": "سرِ صفحہ کی نمایاں لکیر کا رنگ",
     "default": "ڈیفالٹ",
-    "excelExportFailed": "Excel برآمد"
+    "excelExportFailed": "Excel برآمد",
+    "projectGroup": "منصوبہ",
+    "projectDocuments": "منصوبے کی دستاویزات",
+    "projectDocumentsTitle": "ہسپانوی اور میکسیکن منصوبے کی دستاویزات: پیمائش کے ساتھ تخمینہ اور قیمتوں کی فہرستیں نمبر 1 اور نمبر 2",
+    "docPresupuestoMediciones": "تخمینہ اور پیمائش",
+    "docCuadroPrecios1": "قیمتوں کی فہرست نمبر 1",
+    "docCuadroPrecios2": "قیمتوں کی فہرست نمبر 2"
   },
   "view": {
     "zoom": "زوم",

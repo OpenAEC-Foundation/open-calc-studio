@@ -179,5 +179,15 @@
     "totalOffer": "Voimme toteuttaa nämä työt hintaan: {{amount}}",
     "inclVatNote": "Summa sisältää arvonlisäveron ({{rate}}).{{taxName, tax:__optional__}}",
     "inclVatNoteMixed": "Summa sisältää arvonlisäveron.{{taxName, tax:__optional__}}"
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "Kustannusarvio ja määrät",
+    "cuadroPrecios1": "Hinnasto nro 1",
+    "cuadroPrecios2": "Hinnasto nro 2",
+    "partial": "Osatulos",
+    "chapterTotal": "Yhteensä {{name}}",
+    "total": "Välittömät kustannukset yhteensä",
+    "rest": "Muut kustannukset",
+    "itemTotal": "Nimike yhteensä"
   }
 }

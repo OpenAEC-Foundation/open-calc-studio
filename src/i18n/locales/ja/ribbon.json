@@ -166,7 +166,13 @@
     "lineColor": "線の色",
     "lineColorTitle": "ヘッダーのアクセント線の色",
     "default": "既定",
-    "excelExportFailed": "Excel 書き出し"
+    "excelExportFailed": "Excel 書き出し",
+    "projectGroup": "プロジェクト",
+    "projectDocuments": "プロジェクト書類",
+    "projectDocumentsTitle": "スペイン・メキシコのプロジェクト書類：数量付き見積書と単価表 No.1・No.2",
+    "docPresupuestoMediciones": "見積書と数量",
+    "docCuadroPrecios1": "単価表 No.1",
+    "docCuadroPrecios2": "単価表 No.2"
   },
   "view": {
     "zoom": "ズーム",

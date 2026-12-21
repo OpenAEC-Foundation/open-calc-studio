@@ -23,6 +23,13 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
   te zetten in Voorkeuren). Postcode en plaats zijn nu
   aparte velden. De GAEB-aanbieding vraagt alleen nog "klopt dit?" met
   **Wijzigen** ernaast, tenzij er iets ontbreekt.
+- **Spaanse projectdocumenten** (#161): bij een begroting voor Spanje of Mexico
+  heeft het tabblad Rapportage de knop **Projectdocumenten** met *Presupuesto y
+  mediciones* (posten met lange omschrijving, meetregels en bedragen per
+  hoofdstuk), *Cuadro de precios nº 1* (eenheidsprijs in cijfers en in Spaanse
+  letters, pesos op de Mexicaanse manier) en *Cuadro de precios nº 2* (prijs
+  verdeeld over loon, materieel, materiaal en de rest). Als PDF in de
+  desktop-app en via de printfunctie in de browser.
 - **Spanje en Mexico** (#161): een begroting met een van deze landen verbergt de
   kolom Verrekenbaarheid (V/A/N/F, voorheen "Verr.") in het raster en in de rapporten, want daar regelt het
   contract dat voor alle posten tegelijk. Terughalen kan via het kolomkopmenu of

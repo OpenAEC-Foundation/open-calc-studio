@@ -179,5 +179,15 @@
     "totalOffer": "يمكننا تنفيذ هذه الأعمال مقابل: {{amount}}",
     "inclVatNote": "يشمل هذا المبلغ {{taxName, tax:ضريبة القيمة المضافة}} ({{rate}}).",
     "inclVatNoteMixed": "يشمل هذا المبلغ {{taxName, tax:ضريبة القيمة المضافة}}."
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "الميزانية والقياسات",
+    "cuadroPrecios1": "جدول الأسعار رقم 1",
+    "cuadroPrecios2": "جدول الأسعار رقم 2",
+    "partial": "جزئي",
+    "chapterTotal": "إجمالي {{name}}",
+    "total": "إجمالي التكاليف المباشرة",
+    "rest": "تكاليف أخرى",
+    "itemTotal": "إجمالي البند"
   }
 }

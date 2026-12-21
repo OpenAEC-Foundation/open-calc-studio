@@ -886,6 +886,18 @@ Klik op het tabblad **Rapportage**, in de groep **Rapportage**, op het rapport d
 
 Heeft de begroting varianten, dan toont het rapport alleen de gekozen variant. Zie [Varianten](#varianten).
 
+#### Projectdocumenten voor Spanje en Mexico
+
+Is het land van de begroting Spanje of Mexico, dan staat in de groep **Project** de knop **Projectdocumenten**. Die opent een lijst:
+
+| Document | Wat het toont |
+| --- | --- |
+| **Begroting met meetstaat** (*Presupuesto y mediciones*) | Per hoofdstuk elke post met zijn lange omschrijving, meetregels, hoeveelheid, prijs en bedrag, de hoofdstuktotalen en het totaal van de directe kosten |
+| **Prijzenlijst nr. 1** (*Cuadro de precios nº 1*) | De eenheidsprijs van elke post in cijfers en in letters, in het Spaans |
+| **Prijzenlijst nr. 2** (*Cuadro de precios nº 2*) | De eenheidsprijs van elke post verdeeld over loon, materieel, materiaal en de rest |
+
+Prijzenlijst nr. 2 verdeelt de prijs over de hoeveelheid van de post. Een post zonder hoeveelheid toont alleen zijn totaal.
+
 ### Instellingen
 
 In de groep **Weergave**:

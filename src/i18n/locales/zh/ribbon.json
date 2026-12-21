@@ -166,7 +166,13 @@
     "lineColor": "线条颜色",
     "lineColorTitle": "页眉强调线的颜色",
     "default": "默认",
-    "excelExportFailed": "Excel 导出"
+    "excelExportFailed": "Excel 导出",
+    "projectGroup": "项目",
+    "projectDocuments": "项目文件",
+    "projectDocumentsTitle": "西班牙和墨西哥项目文件：含工程量的预算及第 1、2 号单价表",
+    "docPresupuestoMediciones": "预算及工程量",
+    "docCuadroPrecios1": "第 1 号单价表",
+    "docCuadroPrecios2": "第 2 号单价表"
   },
   "view": {
     "zoom": "缩放",

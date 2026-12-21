@@ -166,7 +166,13 @@
     "lineColor": "Warna garis",
     "lineColorTitle": "Warna garis aksen pengepala",
     "default": "Lalai",
-    "excelExportFailed": "Eksport Excel"
+    "excelExportFailed": "Eksport Excel",
+    "projectGroup": "Projek",
+    "projectDocuments": "Dokumen projek",
+    "projectDocumentsTitle": "Dokumen projek Sepanyol dan Mexico: anggaran dengan pengukuran dan senarai harga no. 1 dan no. 2",
+    "docPresupuestoMediciones": "Anggaran dan pengukuran",
+    "docCuadroPrecios1": "Senarai harga no. 1",
+    "docCuadroPrecios2": "Senarai harga no. 2"
   },
   "view": {
     "zoom": "Zum",

@@ -166,7 +166,13 @@
     "lineColor": "Rangi ya mstari",
     "lineColorTitle": "Rangi ya mstari wa msisitizo kichwani",
     "default": "Chaguo-msingi",
-    "excelExportFailed": "Uhamishaji wa Excel"
+    "excelExportFailed": "Uhamishaji wa Excel",
+    "projectGroup": "Mradi",
+    "projectDocuments": "Nyaraka za mradi",
+    "projectDocumentsTitle": "Nyaraka za mradi za Hispania na Meksiko: makadirio pamoja na vipimo na orodha za bei Na. 1 na Na. 2",
+    "docPresupuestoMediciones": "Makadirio na vipimo",
+    "docCuadroPrecios1": "Orodha ya bei Na. 1",
+    "docCuadroPrecios2": "Orodha ya bei Na. 2"
   },
   "view": {
     "zoom": "Kuza",

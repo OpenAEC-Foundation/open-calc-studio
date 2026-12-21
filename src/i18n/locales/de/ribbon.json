@@ -166,7 +166,13 @@
     "lineColor": "Linienfarbe",
     "lineColorTitle": "Farbe der Akzentlinie in der Kopfzeile",
     "default": "Standard",
-    "excelExportFailed": "Excel-Export"
+    "excelExportFailed": "Excel-Export",
+    "projectGroup": "Projekt",
+    "projectDocuments": "Projektunterlagen",
+    "projectDocumentsTitle": "Spanische und mexikanische Projektunterlagen: Kostenanschlag mit Aufmaß und Preislisten Nr. 1 und Nr. 2",
+    "docPresupuestoMediciones": "Kostenanschlag mit Aufmaß",
+    "docCuadroPrecios1": "Preisliste Nr. 1",
+    "docCuadroPrecios2": "Preisliste Nr. 2"
   },
   "view": {
     "zoom": "Zoom",

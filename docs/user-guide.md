@@ -885,6 +885,18 @@ On the **Reports** tab, in the **Reporting** group, click the report you need. T
 
 When the estimate has variants, the report shows only the chosen variant. See [Variants](#variants).
 
+#### Project documents for Spain and Mexico
+
+When the estimate's country is Spain or Mexico, the **Project** group has the button **Project documents**. It opens a list:
+
+| Document | What it shows |
+| --- | --- |
+| **Estimate and measurements** (*Presupuesto y mediciones*) | Per chapter each item with its long text, its measurement lines, quantity, price and amount, the chapter totals and the total direct costs |
+| **Price list no. 1** (*Cuadro de precios nº 1*) | The unit price of each item in figures and in words, in Spanish |
+| **Price list no. 2** (*Cuadro de precios nº 2*) | The unit price of each item split into labour, equipment, materials and the rest |
+
+Price list no. 2 splits the price over the item's quantity. An item without a quantity shows only its total.
+
 ### Options
 
 In the **Display** group:

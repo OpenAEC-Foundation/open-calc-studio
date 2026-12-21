@@ -179,5 +179,15 @@
     "totalOffer": "ما می‌توانیم این کارها را با این مبلغ انجام دهیم: {{amount}}",
     "inclVatNote": "این مبلغ شامل {{taxName, tax:مالیات بر ارزش افزوده}} ({{rate}}) است.",
     "inclVatNoteMixed": "این مبلغ شامل {{taxName, tax:مالیات بر ارزش افزوده}} است."
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "برآورد و متره",
+    "cuadroPrecios1": "فهرست بها شماره ۱",
+    "cuadroPrecios2": "فهرست بها شماره ۲",
+    "partial": "جزئی",
+    "chapterTotal": "جمع {{name}}",
+    "total": "جمع هزینه‌های مستقیم",
+    "rest": "سایر هزینه‌ها",
+    "itemTotal": "جمع ردیف"
   }
 }

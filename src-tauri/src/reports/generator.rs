@@ -29,6 +29,10 @@ fn today_str() -> String {
 
 /// Titel van de rapportview in de rapporttaal (Nederlands zonder labels).
 fn view_title(request: &ReportRequest) -> &str {
+    // Spaanse projectdocumenten (#161) brengen hun titel in de rapporttaal mee.
+    if let Some(doc) = request.project_document.as_ref().filter(|d| !d.title.is_empty()) {
+        return &doc.title;
+    }
     match request.report_view.as_str() {
         "werkbeschrijving" => request.lbl("views.werkbeschrijving", "Werkbeschrijving"),
         "hoofdaanneming" => request.lbl("views.hoofdaanneming", "Hoofdaanneming"),
@@ -718,6 +722,25 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
     // interne opmaak (amber koprij); geen staart of totaalregel.
     if request.report_view == "afmetingenstaat" {
         super::measurements::push_flowables(request, &mut flowables, content_width_mm, TableStyleConfig {
+            header_background: Some(Color::rgb(254, 243, 199)),
+            header_text_color: Color::rgb(54, 54, 62),
+            grid_color: Color::rgb(231, 229, 228),
+            grid_width: Pt(0.0),
+            row_backgrounds: vec![None],
+            cell_padding: Padding::new(Pt(1.5), Pt(3.0), Pt(1.5), Pt(3.0)),
+            font_name: "LiberationSans".to_string(),
+            header_font_name: "LiberationSans-Bold".to_string(),
+            font_size: Pt(7.5),
+            header_font_size: Pt(7.0),
+            header_rule: true,
+        });
+        return doc.build_to_bytes(flowables).map_err(|e| e.to_string());
+    }
+
+    // Spaanse projectdocumenten (#161): de app levert de rijen, in dezelfde
+    // interne opmaak als de afmetingenstaat; geen staart of totaalregel.
+    if let Some(project_document) = &request.project_document {
+        super::project_document::push_flowables(project_document, request, &mut flowables, content_width_mm, TableStyleConfig {
             header_background: Some(Color::rgb(254, 243, 199)),
             header_text_color: Color::rgb(54, 54, 62),
             grid_color: Color::rgb(231, 229, 228),

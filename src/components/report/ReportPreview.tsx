@@ -2,7 +2,7 @@ import './report.css';
 import React, { useRef, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore, useAppStoreWithoutScroll } from '@/state/appStore';
-import { measurementSheetFor, reportRequestItems, reportRequestSchedule } from '@/services/print/reportRequest';
+import { measurementSheetFor, projectDocumentFor, reportRequestItems, reportRequestSchedule } from '@/services/print/reportRequest';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { getReportRequestLocale } from '@/i18n/reportI18n';
 import ProgressModal from '@/components/common/ProgressModal';
@@ -81,6 +81,7 @@ export const ReportPreview: React.FC = () => {
           items: reportRequestItems(reportItems),
           reportView,
           measurementSheet: measurementSheetFor(reportView, reportItems, schedule),
+          projectDocument: await projectDocumentFor(reportView, reportItems, schedule),
           pageSize,
           pageOrientation,
           showHoeveelheid: reportShowQuantities,
