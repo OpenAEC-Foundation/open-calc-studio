@@ -35,6 +35,7 @@ import { generateIfcCostFile } from "../../services/ifc/ifcCostGenerator";
 import { generateReport } from "../../services/report/reportGenerator";
 import type { ReportView } from "../../state/slices/uiSlice";
 import type { RibbonCommandId } from "./ribbonCommands";
+import { reportShowsSettlementMarks } from "../../services/project/settlementMarks";
 
 const REPORT_VIEWS: { value: ReportView; helpId: RibbonCommandId; labelKey: string; icon: string; titleKey: string }[] = [
   { value: 'werkbeschrijving', helpId: 'reports.werkbeschrijving', labelKey: 'rapportage.viewWerkbeschrijving', icon: reportWerkbeschrijvingIcon, titleKey: 'rapportage.viewWerkbeschrijvingTitle' },
@@ -225,8 +226,8 @@ export default function RapportageTab() {
             <input
               type="checkbox"
               title={t('rapportage.propShowVerrekenbaarHelp')}
-              checked={schedule.reportShowVerrekenbaar !== false}
-              onChange={() => setSchedule({ reportShowVerrekenbaar: schedule.reportShowVerrekenbaar === false ? undefined : false })}
+              checked={reportShowsSettlementMarks(schedule)}
+              onChange={() => setSchedule({ reportShowVerrekenbaar: !reportShowsSettlementMarks(schedule) })}
             />
             <span>
               <strong>{t('rapportage.propShowVerrekenbaar')}</strong>

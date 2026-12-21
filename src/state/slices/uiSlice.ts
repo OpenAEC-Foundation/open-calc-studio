@@ -149,8 +149,8 @@ export const createUiSlice: StateCreator<UiSlice> = (set, get) => ({
     set((s) => {
       const key = `${gridView}:${colKey}`;
       const next = { ...s.hiddenColumns };
-      if (hidden) next[key] = true;
-      else delete next[key];
+      // Shown is kept as `false`: it overrules a country that hides the column by default.
+      next[key] = hidden;
       return { hiddenColumns: next };
     }),
   showAllColumns: (gridView) =>

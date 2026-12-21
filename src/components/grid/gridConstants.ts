@@ -1,6 +1,7 @@
 import i18next from 'i18next';
 import type { GridColumn } from '@/types/costModel';
 import type { GridView } from '@/state/slices/uiSlice';
+import { countryHidesSettlementMarks } from '@/services/project/settlementMarks';
 
 export const ROW_HEIGHT = 24;
 export const OVERSCAN = 10;
@@ -213,13 +214,25 @@ export function isColumnHideable(colKey: string): boolean {
   return !NON_HIDEABLE_COLUMNS.has(colKey);
 }
 
-/** Whether a column is currently hidden in the given view. */
+/**
+ * Whether a column is currently hidden in the given view. The user's own
+ * choice (hidden or shown) wins; without one, the estimate's country decides
+ * for the settlement column (#161: hidden in Spain and Mexico).
+ */
 export function isColumnHidden(
   hiddenColumns: Record<string, boolean>,
   gridView: string,
   colKey: string,
+  country?: string | null,
 ): boolean {
-  return !!hiddenColumns[`${gridView}:${colKey}`];
+  const own = hiddenColumns[`${gridView}:${colKey}`];
+  if (own !== undefined) return own;
+  return hiddenByCountry(colKey, country);
+}
+
+/** Hidden only because of the estimate's country, not by the user. */
+export function hiddenByCountry(colKey: string, country: string | null | undefined): boolean {
+  return colKey === 'verrekenbaar' && countryHidesSettlementMarks(country);
 }
 
 /** Sleutel van een versleepte kolombreedte in ViewSlice.columnWidths. */

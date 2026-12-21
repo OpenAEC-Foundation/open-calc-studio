@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { GridColumn } from '@/types/costModel';
 import { useAppStore } from '@/state/appStore';
 import type { GridView } from '@/state/slices/uiSlice';
-import { hiddenByQuantityToggle, isColumnHideable, isColumnHidden } from './gridConstants';
+import { hiddenByCountry, hiddenByQuantityToggle, isColumnHideable, isColumnHidden } from './gridConstants';
 import { columnHelpTarget } from '@/help/columnHelp';
 import { requestHelp } from '@/help/helpNavigation';
 import { useMenuKeyboard } from '@/hooks/useMenuKeyboard';
@@ -27,6 +27,7 @@ export const ColumnHeaderMenu: React.FC<Props> = ({ x, y, column, columns, selec
   const onMenuKeyDown = useMenuKeyboard(menuRef, onClose);
   const groupId = useId();
   const hiddenColumns = useAppStore((s) => s.hiddenColumns);
+  const country = useAppStore((s) => s.schedule.country);
   const setColumnHidden = useAppStore((s) => s.setColumnHidden);
   const showAllColumns = useAppStore((s) => s.showAllColumns);
   // De lintknop Hoeveelheid verbergt dezelfde kolom langs een andere weg; het menu toont en herstelt beide.
@@ -36,10 +37,10 @@ export const ColumnHeaderMenu: React.FC<Props> = ({ x, y, column, columns, selec
   const toggleSoort = useAppStore((s) => s.toggleSoort);
   const viaRibbon = (key: string) => hiddenByQuantityToggle(key, gridView as GridView, showHoeveelheid, showSoort);
   const showViaRibbon = (key: string) => (key === 'resourceType' ? toggleSoort() : toggleHoeveelheid());
-  const isHidden = (key: string) => isColumnHidden(hiddenColumns, gridView, key) || viaRibbon(key);
+  const isHidden = (key: string) => isColumnHidden(hiddenColumns, gridView, key, country) || viaRibbon(key);
   const show = (key: string) => {
     if (viaRibbon(key)) showViaRibbon(key);
-    if (isColumnHidden(hiddenColumns, gridView, key)) setColumnHidden(gridView, key, false);
+    if (isColumnHidden(hiddenColumns, gridView, key, country)) setColumnHidden(gridView, key, false);
   };
 
   // Close on outside click / Escape
@@ -138,7 +139,11 @@ export const ColumnHeaderMenu: React.FC<Props> = ({ x, y, column, columns, selec
         disabled={!anyHidden}
         onClick={() => {
           showAllColumns(gridView);
-          for (const c of columns) if (viaRibbon(c.key)) showViaRibbon(c.key);
+          for (const c of columns) {
+            if (viaRibbon(c.key)) showViaRibbon(c.key);
+            // A column the country hides by default (#161) needs an explicit "shown".
+            if (hiddenByCountry(c.key, country)) setColumnHidden(gridView, c.key, false);
+          }
           onClose();
         }}
       >
