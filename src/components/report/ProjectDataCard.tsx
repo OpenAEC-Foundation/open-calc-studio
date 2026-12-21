@@ -3,7 +3,8 @@ import React, { useState } from 'react';
 /**
  * Collapsible card in the project data dialog (Project, Contract, Key figures).
  * The header shows an icon, the title and, while collapsed, a one-line summary
- * of what is filled in. The user's open/closed choice is remembered per card.
+ * of what is filled in. The user's open/closed choice is remembered per card,
+ * unless the card says otherwise (`remember={false}`).
  */
 
 const storageKey = (id: string) => `ocs.projectData.open.${id}`;
@@ -23,14 +24,20 @@ export const ProjectDataCard: React.FC<{
   summary?: string;
   /** Used until the user opens or closes the card. */
   defaultOpen: boolean;
+  /**
+   * False: the card starts from `defaultOpen` every time the dialog opens, so a
+   * card someone once closed does not stay closed. Default true.
+   */
+  remember?: boolean;
   className?: string;
   children: React.ReactNode;
-}> = ({ id, icon, title, summary, defaultOpen, className, children }) => {
-  const [open, setOpen] = useState(() => storedOpen(id) ?? defaultOpen);
+}> = ({ id, icon, title, summary, defaultOpen, remember = true, className, children }) => {
+  const [open, setOpen] = useState(() => (remember ? storedOpen(id) : null) ?? defaultOpen);
   const onToggle = (e: React.SyntheticEvent<HTMLDetailsElement>) => {
     const next = e.currentTarget.open;
     if (next === open) return;
     setOpen(next);
+    if (!remember) return;
     try { window.localStorage.setItem(storageKey(id), next ? '1' : '0'); } catch { /* private mode: not remembered */ }
   };
   return (

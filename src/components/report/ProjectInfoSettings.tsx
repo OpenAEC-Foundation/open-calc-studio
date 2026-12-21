@@ -114,7 +114,9 @@ export const ProjectInfoSettings: React.FC = () => {
         </div>
       </div>
 
-      <ProjectDataCard id="project" icon={projectIcon} title={t('project')} defaultOpen>
+      {/* Name, client and country are what everyone comes here for (and what the
+          first tutorial asks for): this card is open each time the dialog opens. */}
+      <ProjectDataCard id="project" icon={projectIcon} title={t('project')} defaultOpen remember={false}>
         <div style={{ marginBottom: 10 }}>
           <label className="prop-label" htmlFor="pd-project-name">{t('projectName')}</label>
           <input id="pd-project-name" className="prop-input" value={schedule.projectName} onChange={(e) => setSchedule({ projectName: e.target.value })} placeholder={t('projectName')} />
