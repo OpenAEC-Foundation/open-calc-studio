@@ -9,6 +9,8 @@ import { childElement, childElements, parseLiteXml, textContent, type XElement }
 import { a2063TextLines, a2063Unit } from './onlvImporter';
 import type { ImportResult } from './types';
 import type { CostItem, CostUnit } from '@/types/costModel';
+import { createDefaultItems } from '@/data/defaultBudget';
+import { planCountryChange } from '@/services/project/countryPlan';
 
 const value = (el: XElement | null, name: string): string => textContent(childElement(el, name)).trim();
 const number = (raw: string): number | null => {
@@ -122,7 +124,22 @@ export function importGaeb(xml: string, fileName?: string): ImportResult {
   const currency = normalizeCurrencyCode(value(project, 'Cur') || value(childElement(award, 'AwardInfo'), 'Cur')) ?? 'EUR';
   // Het X83-bestek gaat mee in het project: daarop schrijft de X84-export de aanbieding (#197).
   const gaebSource = phase === '83' ? { version: 1 as const, source: xml, fileName, references } : undefined;
-  return { schedule: { name, projectName: name, currency, ...(gaebSource ? { gaebSource } : {}) }, items: builder.items, warnings, format: 'gaeb' };
+  // De staart van een nieuwe begroting, zodat er opslagen in te vullen zijn (#197). Opslagen
+  // op 0 %: een bestek zegt niets over jouw opslagen, en die komen in de X84-eenheidsprijzen.
+  // Btw volgens Duitsland (GAEB is de Duitse standaard); de valuta blijft die van het bestand.
+  const staart = createDefaultItems().map(item =>
+    item.staartPercentage !== null && item.rowType !== 'staart_btw' && item.rowType !== 'staart_btw_laag'
+      ? { ...item, staartPercentage: 0, quantity: 0 } : item);
+  const german = planCountryChange({ currency }, staart, 'DE', undefined);
+  return {
+    schedule: {
+      name, projectName: name, currency, country: 'DE',
+      uitvoeringskosten: 0, algemeneKosten: 0, winstRisico: 0,
+      ...(gaebSource ? { gaebSource } : {}),
+    },
+    items: [...builder.items, ...(german.items ?? staart)],
+    warnings, format: 'gaeb',
+  };
 }
 
 /** Apply an X84 offer to the already imported X83 BoQ, preserving its texts and quantities. */

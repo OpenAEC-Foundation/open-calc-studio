@@ -1487,6 +1487,36 @@
                 ],
                 "additionalProperties": false
               },
+              "gaebSource": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "enum": [
+                      1
+                    ]
+                  },
+                  "source": {
+                    "type": "string"
+                  },
+                  "fileName": {
+                    "type": "string"
+                  },
+                  "references": {
+                    "type": "object",
+                    "properties": {},
+                    "required": [],
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "version",
+                  "source",
+                  "references"
+                ],
+                "additionalProperties": false
+              },
               "pdfWorkspace": {
                 "type": "object",
                 "properties": {
@@ -16176,6 +16206,36 @@
                     ],
                     "additionalProperties": false
                   },
+                  "gaebSource": {
+                    "type": "object",
+                    "properties": {
+                      "version": {
+                        "enum": [
+                          1
+                        ]
+                      },
+                      "source": {
+                        "type": "string"
+                      },
+                      "fileName": {
+                        "type": "string"
+                      },
+                      "references": {
+                        "type": "object",
+                        "properties": {},
+                        "required": [],
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "version",
+                      "source",
+                      "references"
+                    ],
+                    "additionalProperties": false
+                  },
                   "pdfWorkspace": {
                     "type": "object",
                     "properties": {
@@ -19900,6 +19960,36 @@
                       "directCostsOnly",
                       "snapshot",
                       "scheduleSnapshot"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "gaebSource": {
+                    "type": "object",
+                    "properties": {
+                      "version": {
+                        "enum": [
+                          1
+                        ]
+                      },
+                      "source": {
+                        "type": "string"
+                      },
+                      "fileName": {
+                        "type": "string"
+                      },
+                      "references": {
+                        "type": "object",
+                        "properties": {},
+                        "required": [],
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "version",
+                      "source",
+                      "references"
                     ],
                     "additionalProperties": false
                   },
@@ -24479,6 +24569,36 @@
                         "directCostsOnly",
                         "snapshot",
                         "scheduleSnapshot"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "gaebSource": {
+                      "type": "object",
+                      "properties": {
+                        "version": {
+                          "enum": [
+                            1
+                          ]
+                        },
+                        "source": {
+                          "type": "string"
+                        },
+                        "fileName": {
+                          "type": "string"
+                        },
+                        "references": {
+                          "type": "object",
+                          "properties": {},
+                          "required": [],
+                          "additionalProperties": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "version",
+                        "source",
+                        "references"
                       ],
                       "additionalProperties": false
                     },
@@ -30526,6 +30646,36 @@
                       "directCostsOnly",
                       "snapshot",
                       "scheduleSnapshot"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "gaebSource": {
+                    "type": "object",
+                    "properties": {
+                      "version": {
+                        "enum": [
+                          1
+                        ]
+                      },
+                      "source": {
+                        "type": "string"
+                      },
+                      "fileName": {
+                        "type": "string"
+                      },
+                      "references": {
+                        "type": "object",
+                        "properties": {},
+                        "required": [],
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "version",
+                      "source",
+                      "references"
                     ],
                     "additionalProperties": false
                   },
@@ -37043,6 +37193,36 @@
                       "directCostsOnly",
                       "snapshot",
                       "scheduleSnapshot"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "gaebSource": {
+                    "type": "object",
+                    "properties": {
+                      "version": {
+                        "enum": [
+                          1
+                        ]
+                      },
+                      "source": {
+                        "type": "string"
+                      },
+                      "fileName": {
+                        "type": "string"
+                      },
+                      "references": {
+                        "type": "object",
+                        "properties": {},
+                        "required": [],
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "version",
+                      "source",
+                      "references"
                     ],
                     "additionalProperties": false
                   },

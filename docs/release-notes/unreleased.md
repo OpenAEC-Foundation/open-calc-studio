@@ -14,6 +14,8 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
   gaat daarvoor mee in het begrotingsbestand. Een OZ-index (bv. `0030A`) komt
   bij de import nu ook in de code. De import meldt welke posten alternatieven of
   stelposten zijn: in de begroting tellen ze (nog) mee in het totaal.
+  Een GAEB-import krijgt de opslagregels van een nieuwe begroting (op 0 %, in
+  te vullen) en de Duitse btw; voorheen had zo'n begroting geen opslagregels.
 
 ## 2026.51.1: kostenrecepten, bekende fouten en rapporten
 
