@@ -2,16 +2,18 @@ import i18next from 'i18next';
 import { useAppStore } from '@/state/appStore';
 import { createDefaultItems } from '@/data/defaultBudget';
 import { getHostRoot, getPortalTarget } from '@/lib/hostRoot';
-import type { CostItem } from '@/types/costModel';
+import type { CostItem, RowType } from '@/types/costModel';
 import { fillTourText } from './tour';
-import type { TutorialEstimate, TutorialFinder, TutorialStep } from './tutorial';
+import type { TutorialEstimate, TutorialExamples, TutorialFinder, TutorialStep } from './tutorial';
 
 /**
  * The steps of the exercises (see `tutorial.ts`). A check reads the estimate,
  * never a click, and "Show me" goes through the store actions the ribbon
- * buttons use, so both stay true when a button moves. A "Show me" also makes
- * whatever an earlier step should have left behind, so it works after the user
- * removed a row, and a later exercise can start from the result of this one.
+ * buttons use, so both stay true when a button moves. A check is strict: it
+ * wants the words and numbers of the job, and says which one is still missing.
+ * A "Show me" also makes whatever an earlier step should have left behind, so
+ * it works after the user removed a row, and a later exercise can start from
+ * the result of this one.
  */
 
 const store = () => useAppStore.getState();
@@ -37,73 +39,108 @@ const find = (selector: string): HTMLElement | null => {
   return null;
 };
 
+/** Words are compared the way a person reads them: capitals and extra spaces do not matter. */
+const plain = (text: string | null | undefined) => (text ?? '').trim().replace(/\s+/g, ' ').toLocaleLowerCase();
+const sameWords = (text: string | null | undefined, wanted: string) => plain(text) === plain(wanted);
+const sameNumber = (value: number | null | undefined, wanted: number) => typeof value === 'number' && Math.abs(value - wanted) < 0.005;
+
+/** The example of the cards: 3.6 m³ of concrete (6 × 4 m, 15 cm thick) at 120 per m³. */
+const EXAMPLE_QUANTITY = 3.6;
+const EXAMPLE_UNIT = 'm³';
+const EXAMPLE_PRICE = 120;
+const EXAMPLE_AMOUNT = EXAMPLE_QUANTITY * EXAMPLE_PRICE;
+
+/**
+ * How far the job is: the chapter, the item in it and the line under that.
+ * Each is the row with the right name; while that is not there yet, the first
+ * row in its place, so a card can point at the row that still needs its name.
+ */
+interface Progress {
+  chapter?: CostItem;
+  chapterNamed: boolean;
+  item?: CostItem;
+  itemNamed: boolean;
+  line?: CostItem;
+  lineNamed: boolean;
+}
+
+function progress(estimate: TutorialEstimate, examples: TutorialExamples): Progress {
+  const pick = (rows: readonly CostItem[], name: string) => {
+    const named = rows.find((row) => sameWords(row.description, name));
+    return { row: named ?? rows[0], named: !!named };
+  };
+  const under = (parent: CostItem | undefined, rowType: RowType) =>
+    parent ? estimate.items.filter((row) => row.parentId === parent.id && row.rowType === rowType) : [];
+
+  const chapter = pick(estimate.items.filter((row) => row.rowType === 'chapter'), examples.chapter);
+  const item = pick(under(chapter.row, 'begrotingspost'), examples.item);
+  const line = pick(under(item.row, 'regel'), examples.line);
+  const itemNamed = chapter.named && item.named;
+  return {
+    chapter: chapter.row, chapterNamed: chapter.named,
+    item: item.row, itemNamed,
+    line: line.row, lineNamed: itemNamed && line.named,
+  };
+}
+
 const css = (selector: string): TutorialFinder => (root) => root.querySelector(selector);
 /** A ribbon button, by its id in the button finder of the help. */
 const button = (helpId: string): TutorialFinder => css(`[data-help-id="${helpId}"]`);
 /** The row of a cost item in the estimate grid. */
-const rowOf = (pick: (estimate: TutorialEstimate) => CostItem | undefined): TutorialFinder => (root, estimate) => {
-  const id = pick(estimate)?.id;
+const rowOf = (pick: (progress: Progress) => CostItem | undefined): TutorialFinder => (root, estimate, examples) => {
+  const id = pick(progress(estimate, examples))?.id;
   return id ? [...root.querySelectorAll('[data-grid-item-id]')].find((row) => row.getAttribute('data-grid-item-id') === id) : null;
 };
-
-const parentOf = (estimate: TutorialEstimate, item: CostItem) => estimate.items.find((other) => other.id === item.parentId);
-const isPost = (item: CostItem | undefined) => item?.rowType === 'begrotingspost' || item?.rowType === 'bewakingspost';
-
-const chapterOf = (estimate: TutorialEstimate) => estimate.items.find((item) => item.rowType === 'chapter');
-const itemOf = (estimate: TutorialEstimate) =>
-  estimate.items.find((item) => item.rowType === 'begrotingspost' && parentOf(estimate, item)?.rowType === 'chapter');
-const lineOf = (estimate: TutorialEstimate) =>
-  estimate.items.find((item) => item.rowType === 'regel' && isPost(parentOf(estimate, item)));
-const pricedLineOf = (estimate: TutorialEstimate) =>
-  estimate.items.find((item) => item.rowType === 'regel' && (item.quantity ?? 0) > 0 && item.total > 0);
 
 /** One undo step for what "Show me" is about to do, named like the button would name it. */
 const undoable = (label: string) => store().pushHistory(store().items, label);
 const common = (key: string) => String(i18next.t(key, { ns: 'common' }));
 
-function ensureChapter(examples: Record<string, string>): string {
-  const found = chapterOf(currentEstimate());
-  if (found) return found.id;
-  const id = store().addChapter(null);
+/** Makes the row when it is not there and gives it the name of the job; a row with another name is renamed. */
+function ensureChapter(examples: TutorialExamples): string {
+  const { chapter, chapterNamed } = progress(currentEstimate(), examples);
+  if (chapter && chapterNamed) return chapter.id;
+  const id = chapter?.id ?? store().addChapter(null);
   store().updateItem(id, 'description', examples.chapter);
   return id;
 }
 
-function ensureItem(examples: Record<string, string>): string {
-  const found = itemOf(currentEstimate());
-  if (found) return found.id;
-  const id = store().addItem(ensureChapter(examples));
+function ensureItem(examples: TutorialExamples): string {
+  const chapterId = ensureChapter(examples);
+  const { item, itemNamed } = progress(currentEstimate(), examples);
+  if (item && itemNamed) return item.id;
+  const id = item?.id ?? store().addItem(chapterId);
   store().updateItem(id, 'description', examples.item);
   return id;
 }
 
-function ensureLine(examples: Record<string, string>): string {
-  const found = lineOf(currentEstimate());
-  if (found) return found.id;
-  const id = store().addRegel(ensureItem(examples));
+function ensureLine(examples: TutorialExamples): string {
+  const itemId = ensureItem(examples);
+  const { line, lineNamed } = progress(currentEstimate(), examples);
+  if (line && lineNamed) return line.id;
+  const id = line?.id ?? store().addRegel(itemId);
   store().updateItem(id, 'description', examples.line);
   return id;
 }
 
-/** The example of the cards: 3.6 m³ of concrete at 120 per m³. */
-const EXAMPLE_QUANTITY = 3.6;
-const EXAMPLE_PRICE = 120;
-
 const FIRST_ESTIMATE: readonly TutorialStep[] = [
+  // The job, and how an exercise works; the work starts on the next card.
+  { id: 'intro', view: 'grid', centre: true },
   {
     id: 'project',
     ribbonTab: 'home',
     view: 'grid',
     targets: [css('.project-data-dialog'), button('home.projectData')],
     result: [css('.project-data-dialog'), button('home.projectData')],
-    done: ({ schedule }) => !!schedule.projectName?.trim() && !!schedule.client?.trim(),
+    missing: ({ schedule }, examples) => {
+      if (!sameWords(schedule.projectName, examples.project)) return 'name';
+      if (!sameWords(schedule.client, examples.client)) return 'client';
+      return null;
+    },
     show: (examples) => {
       if (!find('.project-data-dialog')) find('[data-help-id="home.projectData"]')?.click();
       const state = store();
-      state.setSchedule({
-        projectName: state.schedule.projectName?.trim() || examples.project,
-        client: state.schedule.client?.trim() || examples.client,
-      });
+      state.setSchedule({ projectName: examples.project, client: examples.client });
       state.updateDocument(state.activeDocumentId, { isModified: true });
     },
     leave: () => find('.project-data-dialog .modal-close-btn')?.click(),
@@ -112,9 +149,13 @@ const FIRST_ESTIMATE: readonly TutorialStep[] = [
     id: 'chapter',
     ribbonTab: 'home',
     view: 'grid',
-    targets: [button('home.chapter')],
-    result: [rowOf(chapterOf)],
-    done: (estimate) => !!chapterOf(estimate),
+    // The button; once there is a chapter, the row that still needs its name.
+    targets: [rowOf((job) => job.chapter), button('home.chapter')],
+    result: [rowOf((job) => job.chapter)],
+    missing: (estimate, examples) => {
+      const { chapter, chapterNamed } = progress(estimate, examples);
+      return !chapter ? 'none' : !chapterNamed ? 'name' : null;
+    },
     show: (examples) => {
       undoable(common('newChapter'));
       store().revealItem(ensureChapter(examples));
@@ -124,9 +165,12 @@ const FIRST_ESTIMATE: readonly TutorialStep[] = [
     id: 'item',
     ribbonTab: 'home',
     view: 'grid',
-    targets: [button('home.budgetPost')],
-    result: [rowOf(itemOf)],
-    done: (estimate) => !!itemOf(estimate),
+    targets: [rowOf((job) => job.item), button('home.budgetPost')],
+    result: [rowOf((job) => job.item)],
+    missing: (estimate, examples) => {
+      const { chapterNamed, item, itemNamed } = progress(estimate, examples);
+      return !chapterNamed || !item ? 'none' : !itemNamed ? 'name' : null;
+    },
     show: (examples) => {
       undoable(common('newBudgetPost'));
       store().revealItem(ensureItem(examples));
@@ -136,9 +180,12 @@ const FIRST_ESTIMATE: readonly TutorialStep[] = [
     id: 'line',
     ribbonTab: 'home',
     view: 'grid',
-    targets: [button('home.calculationRule')],
-    result: [rowOf(lineOf)],
-    done: (estimate) => !!lineOf(estimate),
+    targets: [rowOf((job) => job.line), button('home.calculationRule')],
+    result: [rowOf((job) => job.line)],
+    missing: (estimate, examples) => {
+      const { itemNamed, line, lineNamed } = progress(estimate, examples);
+      return !itemNamed || !line ? 'none' : !lineNamed ? 'name' : null;
+    },
     show: (examples) => {
       undoable(common('newCalculationRule'));
       store().revealItem(ensureLine(examples));
@@ -147,15 +194,23 @@ const FIRST_ESTIMATE: readonly TutorialStep[] = [
   {
     id: 'values',
     view: 'grid',
-    targets: [rowOf(lineOf), css('.cost-grid')],
-    result: [rowOf(pricedLineOf)],
-    done: (estimate) => !!pricedLineOf(estimate),
+    targets: [rowOf((job) => job.line), css('.cost-grid')],
+    result: [rowOf((job) => job.line)],
+    missing: (estimate, examples) => {
+      const { line, lineNamed } = progress(estimate, examples);
+      if (!line || !lineNamed) return 'line';
+      if (!sameNumber(line.quantity, EXAMPLE_QUANTITY)) return 'quantity';
+      if (line.unit !== EXAMPLE_UNIT) return 'unit';
+      // The amount, not a price field: it is what the row shows, whichever column the price was typed in.
+      if (!sameNumber(line.total, EXAMPLE_AMOUNT)) return 'price';
+      return null;
+    },
     show: (examples) => {
       undoable(String(i18next.t('tutorialShow', { ns: 'help' })));
       const id = ensureLine(examples);
       const state = store();
       state.updateItem(id, 'quantity', EXAMPLE_QUANTITY);
-      state.updateItem(id, 'unit', 'm³');
+      state.updateItem(id, 'unit', EXAMPLE_UNIT);
       state.updateItem(id, 'normUnitPrice', EXAMPLE_PRICE);
       state.revealItem(id);
     },
@@ -205,11 +260,12 @@ export function tutorialLabels(): Record<string, string> {
     unit: t('grid', 'columns.unit'),
     price: t('grid', 'columns.price'),
     next: t('help', 'tourNext'),
+    show: t('help', 'tutorialShow'),
   };
 }
 
 /** Fill the `{name}` and `{exName}` places of an exercise text; an unknown name stays as written. */
-export function fillTutorialText(text: string, examples: Record<string, string>): string {
+export function fillTutorialText(text: string, examples: TutorialExamples): string {
   const filled: Record<string, string> = tutorialLabels();
   for (const [name, value] of Object.entries(examples)) filled[`ex${name[0].toUpperCase()}${name.slice(1)}`] = value;
   return fillTourText(text, filled);

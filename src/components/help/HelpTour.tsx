@@ -65,6 +65,27 @@ export function placeCard(box: Box | null, card: { width: number; height: number
   return { top: clamp(box.top + box.height - card.height - 2 * GAP, GAP, maxTop), left: centredLeft };
 }
 
+/**
+ * How much the page is scaled where the cards are drawn. The interface zoom of
+ * the browser version is a CSS zoom on the page: a measured place is then in
+ * screen pixels, while a `position: fixed` part is placed in the unscaled
+ * pixels of the page, so at 90% a ring drawn at the measured place lands left
+ * of and above its part. Dividing a measured place by this number puts it
+ * right. Measured on a part that is on screen (the card itself), so it is 1
+ * wherever a place needs no correction: no zoom, or the desktop app, which
+ * zooms the whole webview.
+ */
+export function pageScale(probe: HTMLElement | null): number {
+  if (!probe || !probe.offsetWidth) return 1;
+  const scale = probe.getBoundingClientRect().width / probe.offsetWidth;
+  return Number.isFinite(scale) && scale > 0 ? scale : 1;
+}
+
+/** A measured place and size, in the pixels a `position: fixed` part is placed in. */
+export function pageBox(rect: { top: number; left: number; width: number; height: number }, scale: number): Box {
+  return { top: rect.top / scale, left: rect.left / scale, width: rect.width / scale, height: rect.height / scale };
+}
+
 /** Bring a view to the front; nothing happens when it already is. */
 function showView(tab: ContentTab, subSheetId: string | null = null): void {
   const state = useAppStore.getState();
@@ -93,6 +114,7 @@ export default function HelpTour({ onClose, onLoadSample }: HelpTourProps) {
   const [openedSample, setOpenedSample] = useState(false);
   const [box, setBox] = useState<Box | null>(null);
   const [position, setPosition] = useState<{ top: number; left: number } | null>(null);
+  const [scale, setScale] = useState(1);
 
   // Get the screen ready, then keep the steps whose part is on screen.
   const loadSample = useRef(onLoadSample);
@@ -138,8 +160,10 @@ export default function HelpTour({ onClose, onLoadSample }: HelpTourProps) {
   const measure = useCallback(() => {
     if (!step) return;
     const rect = findTarget(step)?.getBoundingClientRect();
-    const next = rect ? { top: rect.top, left: rect.left, width: rect.width, height: rect.height } : null;
+    const zoom = pageScale(cardRef.current);
+    const next = rect ? pageBox(rect, zoom) : null;
     setBox((current) => (sameBox(current, next) ? current : next));
+    setScale(zoom);
   }, [step]);
 
   // Open the view and the ribbon tab of this step, point at its part, and
@@ -168,9 +192,9 @@ export default function HelpTour({ onClose, onLoadSample }: HelpTourProps) {
   useLayoutEffect(() => {
     const card = cardRef.current;
     if (!card || !step) return;
-    const next = placeCard(box, { width: card.offsetWidth, height: card.offsetHeight }, { width: window.innerWidth, height: window.innerHeight });
+    const next = placeCard(box, { width: card.offsetWidth, height: card.offsetHeight }, { width: window.innerWidth / scale, height: window.innerHeight / scale });
     setPosition((current) => (current && current.top === next.top && current.left === next.left ? current : next));
-  }, [box, step, i18n.language]);
+  }, [box, step, scale, i18n.language]);
 
   const finish = useCallback(() => {
     const before = viewBefore.current;

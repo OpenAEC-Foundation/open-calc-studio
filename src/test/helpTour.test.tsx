@@ -1,7 +1,7 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import HelpTour, { placeCard } from '@/components/help/HelpTour';
+import HelpTour, { pageBox, pageScale, placeCard } from '@/components/help/HelpTour';
 import { TOUR_STEPS, fillTourText, onTourRequest, requestTour, tourLabels, tourSteps } from '@/help/tour';
 import { TOUR_LANGUAGES, tourTexts } from '@/help/tourTexts';
 import { useAppStore } from '@/state/appStore';
@@ -117,6 +117,16 @@ describe('placing the card', () => {
   });
   it('is in the middle without a part', () => {
     expect(placeCard(null, size, view)).toEqual({ top: 270, left: 330 });
+  });
+  it('corrects a measured place for the interface zoom of the browser version', () => {
+    // At 90% a card of 340 wide measures 306 on screen.
+    const probe = (layout: number, onScreen: number) => ({ offsetWidth: layout, getBoundingClientRect: () => ({ width: onScreen }) }) as unknown as HTMLElement;
+    expect(pageScale(probe(340, 306))).toBeCloseTo(0.9, 6);
+    expect(pageScale(probe(340, 340))).toBe(1);
+    // Nothing to measure on (no card yet, no layout): no correction.
+    expect(pageScale(null)).toBe(1);
+    expect(pageScale(probe(0, 0))).toBe(1);
+    expect(pageBox({ top: 54, left: 900, width: 63, height: 59.4 }, 0.9)).toEqual({ top: 54 / 0.9, left: 900 / 0.9, width: 63 / 0.9, height: 59.4 / 0.9 });
   });
 });
 

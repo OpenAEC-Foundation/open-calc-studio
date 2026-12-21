@@ -9,8 +9,11 @@ import { getHostRoot } from '@/lib/hostRoot';
  * exercise teaches how estimating works. Each step has a check that looks at
  * the estimate itself, so it does not matter how you got there (button, key
  * or right-click), and "Show me" does the step for you through the same store
- * actions as the buttons. The steps are in `tutorialSteps.ts`, the words in
- * `tutorialTexts.ts`; `HelpTutorial` shows the card.
+ * actions as the buttons. An exercise is one small job (an extension for Mrs
+ * Jansen) and it is strict about it: a step asks for the words and numbers of
+ * that job, so everyone ends on the same estimate and no number is a guess.
+ * The steps are in `tutorialSteps.ts`, the words in `tutorialTexts.ts`;
+ * `HelpTutorial` shows the card.
  */
 
 /** What a check looks at: the rows and the project data of the practice estimate. */
@@ -19,8 +22,11 @@ export interface TutorialEstimate {
   schedule: CostSchedule;
 }
 
-/** Finds a part of the screen; gets the estimate so it can find a row by its id. */
-export type TutorialFinder = (root: ParentNode, estimate: TutorialEstimate) => Element | null | undefined;
+/** The words and numbers of the job, in the language of the cards (see `tutorialTexts.ts`). */
+export type TutorialExamples = Record<string, string>;
+
+/** Finds a part of the screen; gets the estimate and the job so it can find a row by what is in it. */
+export type TutorialFinder = (root: ParentNode, estimate: TutorialEstimate, examples: TutorialExamples) => Element | null | undefined;
 
 export interface TutorialStep {
   id: string;
@@ -32,14 +38,18 @@ export interface TutorialStep {
   ribbonTab?: RibbonTabId;
   /** View the step happens in; the exercise opens it. */
   view?: ContentTab;
-  /** True once the result is in the estimate. Without a check the step is a card to read. */
-  done?: (estimate: TutorialEstimate) => boolean;
-  /** "Show me": does the step in the practice estimate, with the example words of the texts. */
-  show?: (examples: Record<string, string>) => void;
+  /**
+   * What the estimate still lacks for this step: the name of a hint in the
+   * texts of the step (shown over the Next button), or null once the result
+   * is there. Without a check the step is a card to read.
+   */
+  missing?: (estimate: TutorialEstimate, examples: TutorialExamples) => string | null;
+  /** "Show me": does the step in the practice estimate, with the words and numbers of the job. */
+  show?: (examples: TutorialExamples) => void;
   /** Tidies up before the next step (closes the dialog the step was about). */
   leave?: () => void;
-  /** Where the card goes: next to the part (default) or in the corner, clear of a dialog. */
-  card?: 'corner';
+  /** A card to read before the work starts: in the middle of the window instead of a corner. */
+  centre?: boolean;
 }
 
 export interface TutorialInfo {

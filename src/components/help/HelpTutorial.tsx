@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { getPortalTarget } from '@/lib/hostRoot';
@@ -7,10 +7,10 @@ import type { ContentTab } from '@/state/slices/uiSlice';
 import { requestRibbonTab } from '@/components/ribbon/ribbonCommands';
 import { renderInline } from '@/components/welcome/renderMarkdown';
 import { revealInScrollAreas } from '@/help/commands';
-import { TUTORIALS, type TutorialEstimate, type TutorialStep } from '@/help/tutorial';
+import { TUTORIALS, type TutorialEstimate, type TutorialExamples, type TutorialStep } from '@/help/tutorial';
 import { fillTutorialText, openPracticeEstimate, tutorialRoots, tutorialSteps } from '@/help/tutorialSteps';
 import { tutorialText } from '@/help/tutorialTexts';
-import { placeCard, type Box } from './HelpTour';
+import { pageBox, pageScale, placeCard, type Box } from './HelpTour';
 import './HelpTour.css';
 import './HelpTutorial.css';
 
@@ -24,19 +24,51 @@ interface HelpTutorialProps {
 const FOLLOW_MS = 250;
 /** "Show me" first lights up the button, then does the step, so you see what leads to what (ms). */
 export const SHOW_MS = 450;
+/** A click on Next that cannot go on yet shows the hint for this long (ms). */
+export const NUDGE_MS = 3000;
 const EDGE = 24;
+const NO_EXAMPLES: TutorialExamples = {};
 
 /** The first of these parts that is on screen right now. */
-function findPart(finders: TutorialStep['targets'], estimate: TutorialEstimate): HTMLElement | null {
+function findPart(finders: TutorialStep['targets'], estimate: TutorialEstimate, examples: TutorialExamples): HTMLElement | null {
   for (const find of finders ?? []) {
     for (const root of tutorialRoots()) {
-      const element = find(root, estimate);
+      const element = find(root, estimate, examples);
       if (!(element instanceof HTMLElement)) continue;
       const rect = element.getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0) return element;
     }
   }
   return null;
+}
+
+/**
+ * The part of an element you can see: a row of the estimate is wider than the
+ * grid it scrolls in, and a ring around all of it would run off the screen and
+ * over the panels beside the grid. Null when nothing of it is in view.
+ */
+function visiblePart(element: HTMLElement): { top: number; left: number; width: number; height: number } | null {
+  const rect = element.getBoundingClientRect();
+  let { top, left, right, bottom } = rect;
+  for (let parent = element.parentElement; parent; parent = parent.parentElement) {
+    const style = getComputedStyle(parent);
+    if ((style.overflowX || 'visible') === 'visible' && (style.overflowY || 'visible') === 'visible') continue;
+    const frame = parent.getBoundingClientRect();
+    if (!frame.width || !frame.height) continue;
+    top = Math.max(top, frame.top); left = Math.max(left, frame.left);
+    right = Math.min(right, frame.right); bottom = Math.min(bottom, frame.bottom);
+  }
+  top = Math.max(top, 0); left = Math.max(left, 0);
+  right = Math.min(right, window.innerWidth); bottom = Math.min(bottom, window.innerHeight);
+  return right > left && bottom > top ? { top, left, width: right - left, height: bottom - top } : null;
+}
+
+/** A place for the card that keeps all of it inside the window. */
+function keepInView(place: { top: number; left: number }, card: { width: number; height: number }, view: { width: number; height: number }): { top: number; left: number } {
+  return {
+    top: Math.max(0, Math.min(place.top, view.height - card.height)),
+    left: Math.max(0, Math.min(place.left, view.width - card.width)),
+  };
 }
 
 const sameBox = (a: Box | null, b: Box | null) =>
@@ -49,26 +81,36 @@ function showView(tab: ContentTab): void {
   state.setActiveContentTab(tab);
 }
 
+const estimateNow = (): TutorialEstimate => ({ items: useAppStore.getState().items, schedule: useAppStore.getState().schedule });
+
 /**
  * An exercise: a card that gives one task at a time while you do the work
  * yourself in a practice estimate. Unlike the tour it does not cover the app:
  * you click the ribbon and type in the estimate, and a ring shows which part
  * the task is about. The card moves on only when the estimate shows the task
- * is done, by you or by "Show me", which does it for you.
+ * is done, by you or by "Show me", which does it for you. Until then the Next
+ * button says, when you point at it or click it, what to do next. The card
+ * can be dragged by its heading when it is in the way.
  */
 export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
   const { t, i18n } = useTranslation('help');
   const titleId = useId();
+  const hintId = useId();
   const cardRef = useRef<HTMLElement>(null);
   const steps = tutorialSteps(id);
   const words = tutorialText(id, i18n.language || 'en');
+  const examples = words?.examples ?? NO_EXAMPLES;
 
   const [index, setIndex] = useState(0);
   const [practiceId, setPracticeId] = useState<string | null>(null);
   const [showing, setShowing] = useState(false);
   const [box, setBox] = useState<Box | null>(null);
   const [inDialog, setInDialog] = useState(false);
+  const [scale, setScale] = useState(1);
   const [position, setPosition] = useState<{ top: number; left: number } | null>(null);
+  // Where you dragged the card; it stays there for the rest of the exercise.
+  const [moved, setMoved] = useState<{ top: number; left: number } | null>(null);
+  const [nudge, setNudge] = useState(false);
 
   const items = useAppStore((s) => s.items);
   const schedule = useAppStore((s) => s.schedule);
@@ -89,8 +131,9 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
   const last = index === steps.length - 1;
   const inPractice = !!practiceId && activeDocumentId === practiceId;
   // A check only counts in the practice estimate: another estimate that happens
-  // to have a chapter must not tick the task off.
-  const done = !!step && inPractice && (step.done ? step.done({ items, schedule }) : true);
+  // to have the same chapter must not tick the task off.
+  const missing = step?.missing ? step.missing({ items, schedule }, examples) : null;
+  const done = !!step && inPractice && missing === null;
 
   const ended = useRef(false);
   const end = useCallback((completed: boolean) => {
@@ -128,21 +171,24 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
   }, [step, practiceId]);
 
   // Point at the part of the task, or at its result once it is done, and
-  // follow it: a new row and a dialog appear a moment after the action.
+  // follow it: a new row and a dialog appear a moment after the action. The
+  // place is corrected for the interface zoom (see `pageScale`).
   const measure = useCallback(() => {
+    const zoom = pageScale(cardRef.current);
+    setScale(zoom);
     if (!step || !inPractice) { setBox(null); setInDialog(false); return; }
-    const estimate = { items: useAppStore.getState().items, schedule: useAppStore.getState().schedule };
-    const stepDone = step.done ? step.done(estimate) : false;
-    const target = (stepDone ? findPart(step.result, estimate) : null) ?? findPart(step.targets, estimate);
-    const rect = target?.getBoundingClientRect();
-    const next = rect ? { top: rect.top, left: rect.left, width: rect.width, height: rect.height } : null;
+    const estimate = estimateNow();
+    const stepDone = !!step.missing && step.missing(estimate, examples) === null;
+    const target = (stepDone ? findPart(step.result, estimate, examples) : null) ?? findPart(step.targets, estimate, examples);
+    const rect = target ? visiblePart(target) : null;
+    const next = rect ? pageBox(rect, zoom) : null;
     setBox((current) => (sameBox(current, next) ? current : next));
     setInDialog(!!target?.closest('.modal-dialog'));
-  }, [step, inPractice]);
+  }, [step, inPractice, examples]);
 
   useLayoutEffect(() => {
     if (!step) return;
-    const target = findPart(step.targets, { items: useAppStore.getState().items, schedule: useAppStore.getState().schedule });
+    const target = findPart(step.targets, estimateNow(), examples);
     if (target) revealInScrollAreas(target);
     measure();
     const follow = setInterval(measure, FOLLOW_MS);
@@ -153,7 +199,7 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
       window.removeEventListener('resize', measure);
       window.removeEventListener('scroll', measure, true);
     };
-  }, [step, measure]);
+  }, [step, measure, examples]);
   // A change in the estimate may be the step getting done: look again at once.
   useLayoutEffect(() => { measure(); }, [items, schedule, measure]);
 
@@ -163,24 +209,58 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
     const card = cardRef.current;
     if (!card || !step) return;
     const size = { width: card.offsetWidth, height: card.offsetHeight };
-    const view = { width: window.innerWidth, height: window.innerHeight };
+    const view = { width: window.innerWidth / scale, height: window.innerHeight / scale };
     const rtl = getComputedStyle(card).direction === 'rtl';
     const corner = {
       top: Math.max(EDGE, view.height - size.height - EDGE),
       left: rtl ? EDGE : Math.max(EDGE, view.width - size.width - EDGE),
     };
-    const next = box && !inDialog ? placeCard(box, size, view) : corner;
+    const next = step.centre ? placeCard(null, size, view) : box && !inDialog ? placeCard(box, size, view) : corner;
     setPosition((current) => (current && current.top === next.top && current.left === next.left ? current : next));
-  }, [box, inDialog, step, done, showing, i18n.language]);
+    // A dragged card keeps its place, but never ends up outside the window (a taller card, a smaller window).
+    setMoved((current) => {
+      if (!current) return current;
+      const kept = keepInView(current, size, view);
+      return kept.top === current.top && kept.left === current.left ? current : kept;
+    });
+  }, [box, inDialog, scale, step, done, showing, i18n.language]);
+
+  // Dragging: by the heading, so the text of the card can still be selected.
+  const drag = useRef<{ dx: number; dy: number } | null>(null);
+  const dragStart = (event: ReactPointerEvent<HTMLElement>) => {
+    const card = cardRef.current;
+    if (event.button !== 0 || !card) return;
+    const rect = card.getBoundingClientRect();
+    drag.current = { dx: event.clientX - rect.left, dy: event.clientY - rect.top };
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+    event.preventDefault();
+  };
+  const dragMove = (event: ReactPointerEvent<HTMLElement>) => {
+    const card = cardRef.current;
+    if (!drag.current || !card) return;
+    const zoom = pageScale(card);
+    setMoved(keepInView(
+      { top: (event.clientY - drag.current.dy) / zoom, left: (event.clientX - drag.current.dx) / zoom },
+      { width: card.offsetWidth, height: card.offsetHeight },
+      { width: window.innerWidth / zoom, height: window.innerHeight / zoom },
+    ));
+  };
+  const dragEnd = () => { drag.current = null; };
 
   const showTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(() => () => { if (showTimer.current) clearTimeout(showTimer.current); }, []);
+  const nudgeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => {
+    if (showTimer.current) clearTimeout(showTimer.current);
+    if (nudgeTimer.current) clearTimeout(nudgeTimer.current);
+  }, []);
+  // The hint of a click belongs to the step and the state it was about.
+  useEffect(() => { setNudge(false); }, [index, missing]);
 
   if (!step || !words || !practiceId || !practiceOpen) return null;
 
-  const examples = words.examples;
   const text = words.steps[step.id];
   const fill = (value: string | undefined) => fillTutorialText(value ?? '', examples);
+  const hint = inPractice && missing ? fill(text?.hints?.[missing]) : '';
 
   const showMe = () => {
     if (!step.show || showing || done) return;
@@ -197,11 +277,19 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
     }, SHOW_MS);
   };
   const next = () => {
-    if (!done) return;
+    if (!done) {
+      // Not yet: say why, also where pointing at a button shows nothing (touch).
+      setNudge(true);
+      if (nudgeTimer.current) clearTimeout(nudgeTimer.current);
+      nudgeTimer.current = setTimeout(() => { nudgeTimer.current = null; setNudge(false); }, NUDGE_MS);
+      return;
+    }
     step.leave?.();
     if (last) end(true);
     else setIndex(index + 1);
   };
+  // The cross stops the exercise; on the last card there is nothing left to do, so it counts as done.
+  const close = () => end(last && done);
 
   return createPortal(
     <>
@@ -216,35 +304,58 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
         ref={cardRef}
         aria-labelledby={titleId}
         data-help-topic={TUTORIALS.find((tutorial) => tutorial.id === id)?.topic}
-        style={position ? { top: position.top, left: position.left } : { top: 0, left: 0, visibility: 'hidden' }}
+        style={position ? { top: (moved ?? position).top, left: (moved ?? position).left } : { top: 0, left: 0, visibility: 'hidden' }}
       >
-        <div className="help-tour-count">{words.title} · {t('tourStep', { n: index + 1, total: steps.length })}</div>
-        <h2 id={titleId} className="help-tour-title">{fill(text?.title)}</h2>
+        <button type="button" className="help-tour-close" aria-label={t('tutorialStop')} title={t('tutorialStop')} onClick={close}>&times;</button>
+        {/* The heading is the handle to drag the card by; a double click puts the card back. */}
+        <div
+          className="help-tutorial-handle"
+          onPointerDown={dragStart}
+          onPointerMove={dragMove}
+          onPointerUp={dragEnd}
+          onPointerCancel={dragEnd}
+          onDoubleClick={() => setMoved(null)}
+        >
+          <div className="help-tour-count">{words.title} · {t('tourStep', { n: index + 1, total: steps.length })}</div>
+          <h2 id={titleId} className="help-tour-title">{fill(text?.title)}</h2>
+        </div>
         {inPractice ? (
           <>
             {fill(text?.text).split(/\n{2,}/).map((paragraph, n) => (
-              <p key={n} className="help-tour-text">{renderInline(paragraph)}</p>
-            ))}
-            {step.done && (
-              <p className={`help-tutorial-state${done ? ' help-tutorial-state--done' : ''}`} role="status">
-                {done ? renderInline(`✓ ${fill(text?.done)}`) : t('tutorialTodo')}
+              <p key={n} className="help-tour-text">
+                {paragraph.split('\n').map((line, m) => <Fragment key={m}>{m > 0 && <br />}{renderInline(line)}</Fragment>)}
               </p>
+            ))}
+            {step.missing && done && (
+              <p className="help-tutorial-state" role="status">{renderInline(`✓ ${fill(text?.done)}`)}</p>
             )}
             <div className="help-tour-actions help-tutorial-actions">
-              {!last && <button type="button" className="help-tutorial-stop" onClick={() => end(false)}>{t('tutorialStop')}</button>}
               {step.show && (
                 <button type="button" className="help-tour-btn" disabled={done || showing} onClick={showMe}>{t('tutorialShow')}</button>
               )}
-              <button type="button" className="help-tour-btn help-tour-primary" disabled={!done} onClick={next}>
-                {last ? t('tourDone') : t('tourNext')}
-              </button>
+              {/* Not `disabled`: the button must take the pointer and the keyboard, so it can say what is missing. */}
+              <span className="help-tutorial-next">
+                <button
+                  type="button"
+                  className="help-tour-btn help-tour-primary"
+                  aria-disabled={!done || undefined}
+                  aria-describedby={hint ? hintId : undefined}
+                  onClick={next}
+                >
+                  {last ? t('tourDone') : t('tourNext')}
+                </button>
+                {hint && (
+                  <span id={hintId} role="tooltip" className={`help-tutorial-hint${nudge ? ' help-tutorial-hint--show' : ''}`}>
+                    {renderInline(hint)}
+                  </span>
+                )}
+              </span>
             </div>
           </>
         ) : (
           <>
             <p className="help-tour-text">{t('tutorialElsewhere')}</p>
             <div className="help-tour-actions help-tutorial-actions">
-              <button type="button" className="help-tutorial-stop" onClick={() => end(false)}>{t('tutorialStop')}</button>
               <button type="button" className="help-tour-btn help-tour-primary" onClick={() => useAppStore.getState().setActiveDocument(practiceId)}>
                 {t('tutorialBack')}
               </button>
