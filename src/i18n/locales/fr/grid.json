@@ -4,6 +4,10 @@
     "divisor": "{{norm}} ÷ {{cap}} (diviseur venant d'UI-1)",
     "dropDivisor": "Cette ligne calcule avec {{norm}} ÷ {{cap}} = {{shown}} par {{unit}}. Le diviseur {{cap}} vient d'UI-1. Avec le nouveau nombre, le diviseur disparaît et la valeur devient {{typed}} par {{unit}}. Continuer ?"
   },
+  "hourLine": {
+    "priceBecomesRate": "Cette ligne avait le prix {{price}}. En main-d’œuvre à l’heure, le taux horaire ({{rate}} par heure) devient le prix et {{column}} passe à 1. Continuer ?",
+    "missingNorm": "Indiquez combien d’heures par {{unit}}. Ce n’est qu’alors que le taux horaire compte."
+  },
   "sumBar": {
     "label": "Calcul",
     "hours": "{{n}} h",
@@ -99,7 +103,7 @@
     "total": "Montant (mont)\nligne : = pu\nposte de suivi : Σ montants des lignes\nouvrage : Σ montants des postes de suivi\nlot : Σ montants des sous-éléments",
     "chapterCode": "Numéro de lot",
     "paragraph": "Numéro de paragraphe",
-    "wpPrice": "Prix par unité / ressource",
+    "wpPrice": "Prix par unité / ressource ; sur une ligne avec taux horaire : le taux horaire",
     "wpNorm": "Par unité (norme)\nHeures ou consommation par unité de la ligne",
     "wpHours": "Heures (calculées : nb × norme)",
     "wpTarief": "Taux horaire : groupe A, B ou C (taux dans Heures et majorations), ou saisissez votre propre montant par heure",

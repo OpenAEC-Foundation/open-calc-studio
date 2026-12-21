@@ -4,6 +4,10 @@
     "divisor": "{{norm}} ÷ {{cap}} (Teiler aus UI-1)",
     "dropDivisor": "Diese Zeile rechnet mit {{norm}} ÷ {{cap}} = {{shown}} je {{unit}}. Der Teiler {{cap}} stammt aus UI-1. Mit der neuen Zahl entfällt der Teiler, und es wird {{typed}} je {{unit}}. Fortfahren?"
   },
+  "hourLine": {
+    "priceBecomesRate": "Diese Zeile hatte den Preis {{price}}. Als Arbeit in Stunden wird der Stundenlohn ({{rate}} je Stunde) zum Preis, und {{column}} wird 1. Fortfahren?",
+    "missingNorm": "Geben Sie an, wie viele Stunden je {{unit}}. Erst dann zählt der Stundenlohn."
+  },
   "sumBar": {
     "label": "Rechnung",
     "hours": "{{n}} Std.",
@@ -99,7 +103,7 @@
     "total": "Betrag (betr)\nZeile: = ep\nTeilleistung: Σ Betrag der Zeilen\nPosition: Σ Betrag der Teilleistungen\nTitel: Σ Betrag der Unterzeilen",
     "chapterCode": "Titelnummer",
     "paragraph": "Abschnittsnummer",
-    "wpPrice": "Preis je Einheit / Betriebsmittel",
+    "wpPrice": "Preis je Einheit / Betriebsmittel; auf einer Zeile mit Stundenlohn: der Stundenlohn",
     "wpNorm": "Je Einheit (Aufwandswert)\nStunden oder Verbrauch je Einheit der Zeile",
     "wpHours": "Stunden (berechnet: anz × Norm)",
     "wpTarief": "Stundenlohn: Gruppe A, B oder C (Satz unter Stunden und Zuschläge) oder eigenen Betrag pro Stunde eingeben",

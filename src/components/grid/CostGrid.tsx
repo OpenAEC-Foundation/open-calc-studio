@@ -36,6 +36,7 @@ import { useEditingMeasurementPost } from './measurementEditing';
 import { MeasurementLinesBlock, MEASUREMENT_TRAILING, MEASUREMENT_VIEWS, measurementBlockHeight, measurementMinWidth } from './MeasurementLinesBlock';
 import { hasMeasurementLines } from '@/services/measurement/measurementLines';
 import TariefChoiceDialog from './TariefChoiceDialog';
+import { askHourLine, convertToHourLine, withHourLineEdit } from './hourLineChoice';
 
 const HEADER_HEIGHT = ROW_HEIGHT * 2;
 
@@ -349,8 +350,13 @@ export const CostGrid: React.FC = () => {
 
       // In wpcalc view: double-click on resource column sets resourceType
       if (gridView === 'wpcalc' && item.rowType === 'regel' && RESOURCE_COL_MAP[colDef.key]) {
+        // Wordt het arbeid in uren met een uurloon: zelfde vraag als bij typen (#173).
+        const resourceType = RESOURCE_COL_MAP[colDef.key];
+        const hourLine = askHourLine(item, withHourLineEdit(item, 'resource-select', resourceType), useAppStore.getState().schedule);
+        if (hourLine === 'cancel') return;
         pushHistory(items, t('changeResourceType'));
-        updateItem(item.id, 'resourceType', RESOURCE_COL_MAP[colDef.key]);
+        updateItem(item.id, 'resourceType', resourceType);
+        if (hourLine === 'convert') convertToHourLine(item.id);
         return;
       }
 

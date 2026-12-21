@@ -1,4 +1,4 @@
-import { regelParts } from '@/services/calculation/regelParts';
+import { priceIsHourlyRate, regelHourlyRate, regelParts } from '@/services/calculation/regelParts';
 import type { CostItem, GridColumn } from '@/types/costModel';
 import { isFooterRow } from './gridRows';
 import { regelHours } from '@/services/calculation/labourHours';
@@ -26,7 +26,12 @@ export function getGridCellNumber(
   colKey: string,
   resourceTotals?: Record<string, number>,
   /** Uren per post (getPostHours): de kolom Uren toont op een post die som. */
-  postHours?: Map<string, number>
+  postHours?: Map<string, number>,
+  /**
+   * Alleen in UI-2: de uurlonen per groep. Dan geeft Prijs op een regel met
+   * uurloon het uurloon, net als de cel (#173).
+   */
+  wpRates?: Record<string, number>
 ): number | null {
   const rt = item.rowType;
   const isRegel = rt === 'regel';
@@ -62,6 +67,7 @@ export function getGridCellNumber(
     }
 
     case 'normUnitPrice': {
+      if (isRegel && wpRates && priceIsHourlyRate(item)) return regelHourlyRate(item, wpRates) ?? null;
       if (isRegel) return item.normUnitPrice ?? null;
       if (isBgr || isBwk) {
         // Eigen prijs van een (bewakings)post: prijs/middel plus een
@@ -148,7 +154,9 @@ export function summarizeCellSelection(
   start: { row: number; col: number },
   end: { row: number; col: number },
   resourceTotalsMap?: Map<string, Record<string, number>>,
-  postHours?: Map<string, number>
+  postHours?: Map<string, number>,
+  /** Alleen in UI-2: uurlonen per groep (zie getGridCellNumber). */
+  wpRates?: Record<string, number>
 ): SelectionSummary {
   const minRow = Math.min(start.row, end.row);
   const maxRow = Math.max(start.row, end.row);
@@ -167,7 +175,7 @@ export function summarizeCellSelection(
     for (let c = minCol; c <= maxCol; c++) {
       const col = columns[c];
       if (!col) continue;
-      const val = getGridCellNumber(item, col.key, resourceTotalsMap?.get(item.id), postHours);
+      const val = getGridCellNumber(item, col.key, resourceTotalsMap?.get(item.id), postHours, wpRates);
       if (val == null || !isFinite(val)) continue;
       count++;
       sum += val;

@@ -4,6 +4,10 @@
     "divisor": "{{norm}} ÷ {{cap}} (divisor fra UI-1)",
     "dropDivisor": "Denne linjen regner med {{norm}} ÷ {{cap}} = {{shown}} per {{unit}}. Divisoren {{cap}} kommer fra UI-1. Med det nye tallet faller divisoren bort, og det blir {{typed}} per {{unit}}. Fortsette?"
   },
+  "hourLine": {
+    "priceBecomesRate": "Denne linjen hadde prisen {{price}}. Som arbeid i timer blir timelønnen ({{rate}} per time) prisen, og {{column}} blir 1. Fortsette?",
+    "missingNorm": "Fyll inn hvor mange timer per {{unit}}. Først da teller timelønnen."
+  },
   "sumBar": {
     "label": "Beregning",
     "hours": "{{n}} t",
@@ -99,7 +103,7 @@
     "total": "Beløp (beløp)\nlinje: = epris\nstyringspost: Σ beløp for linjene\npost: Σ beløp for styringspostene\nkapittel: Σ beløp for underlinjene",
     "chapterCode": "Kapittelnummer",
     "paragraph": "Avsnittsnummer",
-    "wpPrice": "Pris per enhet / ressurs",
+    "wpPrice": "Pris per enhet / ressurs; på en linje med timelønn: timelønnen",
     "wpNorm": "Per enhet (norm)\nTimer eller forbruk per enhet på linjen",
     "wpHours": "Timer (beregnet: ant × norm)",
     "wpTarief": "Timelønn: gruppe A, B eller C (sats under Timer og påslag), eller skriv ditt eget beløp per time",

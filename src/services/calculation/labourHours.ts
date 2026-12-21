@@ -31,7 +31,7 @@ import type { CostItem } from '@/types/costModel';
 /** Eenheden die uren betekenen ('uur' is de opgeslagen code; de rest komt uit imports). */
 export const HOUR_UNITS: ReadonlySet<string> = new Set(['uur', 'uren', 'u', 'h', 'hr', 'hrs', 'hour', 'hours', 'std', 'manuur', 'mu']);
 
-function isHourUnit(unit: string | null | undefined): boolean {
+export function isHourUnit(unit: string | null | undefined): boolean {
   return HOUR_UNITS.has((unit ?? '').trim().toLowerCase().replace(/\.$/, ''));
 }
 

@@ -4,6 +4,10 @@
     "divisor": "{{norm}} ÷ {{cap}} (kigawanyo kutoka UI-1)",
     "dropDivisor": "Mstari huu unahesabu kwa {{norm}} ÷ {{cap}} = {{shown}} kwa kila {{unit}}. Kigawanyo {{cap}} kinatoka UI-1. Kwa namba mpya kigawanyo kinaondoka na inakuwa {{typed}} kwa kila {{unit}}. Endelea?"
   },
+  "hourLine": {
+    "priceBecomesRate": "Mstari huu ulikuwa na bei {{price}}. Kama kazi kwa saa, mshahara wa saa ({{rate}} kwa saa) unakuwa bei, na {{column}} inakuwa 1. Endelea?",
+    "missingNorm": "Jaza saa ngapi kwa kila {{unit}}. Hapo tu ndipo mshahara wa saa unahesabiwa."
+  },
   "sumBar": {
     "label": "Hesabu",
     "hours": "{{n}} saa",
@@ -99,7 +103,7 @@
     "total": "Kiasi cha fedha (amt)\nmstari: = unitpr\nkipengele cha ufuatiliaji: Σ fedha za mistari\nkipengele cha makadirio: Σ fedha za vipengele vya ufuatiliaji\nsura: Σ fedha za vipengele vidogo",
     "chapterCode": "Namba ya sura",
     "paragraph": "Namba ya fungu",
-    "wpPrice": "Bei kwa kipimo / kwa rasilimali",
+    "wpPrice": "Bei kwa kipimo / kwa rasilimali; kwenye mstari wenye mshahara wa saa: mshahara wa saa",
     "wpNorm": "Kwa kipimo (kiwango)\nSaa au matumizi kwa kila kipimo cha mstari",
     "wpHours": "Saa (hukokotolewa: cnt × kiwango)",
     "wpTarief": "Mshahara wa saa: kundi A, B au C (kiwango katika Saa na nyongeza), au andika kiasi chako kwa saa",

@@ -4,6 +4,10 @@
     "divisor": "{{norm}} ÷ {{cap}} (divisor d'UI-1)",
     "dropDivisor": "Aquesta línia calcula amb {{norm}} ÷ {{cap}} = {{shown}} per {{unit}}. El divisor {{cap}} ve d'UI-1. Amb el nou número el divisor desapareix i passa a {{typed}} per {{unit}}. Voleu continuar?"
   },
+  "hourLine": {
+    "priceBecomesRate": "Aquesta línia tenia preu {{price}}. Com a mà d’obra en hores, el sou per hora ({{rate}} per hora) passa a ser el preu, i {{column}} passa a 1. Voleu continuar?",
+    "missingNorm": "Indiqueu quantes hores per {{unit}}. Només llavors compta el sou per hora."
+  },
   "sumBar": {
     "label": "Càlcul",
     "hours": "{{n}} h",
@@ -99,7 +103,7 @@
     "total": "Import (imp)\nlínia: = pr.uni\npartida de control: Σ import de les línies\npartida: Σ import de les partides de control\ncapítol: Σ import dels elements fills",
     "chapterCode": "Número de capítol",
     "paragraph": "Número d'apartat",
-    "wpPrice": "Preu per unitat / recurs",
+    "wpPrice": "Preu per unitat / recurs; en una línia amb sou per hora: el sou per hora",
     "wpNorm": "Per unitat (rendiment)\nHores o consum per unitat de la línia",
     "wpHours": "Hores (calculades: quant × rend)",
     "wpTarief": "Sou per hora: grup A, B o C (tarifa a Hores i recàrrecs), o escriu el teu propi import per hora",

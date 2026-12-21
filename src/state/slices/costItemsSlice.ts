@@ -1,5 +1,5 @@
 import { hasHourlyRate } from '@/services/calculation/regelParts';
-import { HOUR_UNITS } from '@/services/calculation/labourHours';
+import { isHourUnit } from '@/services/calculation/labourHours';
 import type { StateCreator } from 'zustand';
 import { assignBranch } from '@/services/grid/branchAssignment';
 import { uiText } from '@/i18n/uiText';
@@ -262,11 +262,14 @@ function applyFieldUpdate(item: any, field: string, value: ItemFieldValue, s: an
     // Alleen op een regel zonder norm en zonder prijs: anders rekent de
     // tariefgroep een uurloon bij en verandert het totaal (knownbugs 5), of
     // wordt een bewuste norm 0 een 1 (knownbugs 6).
+    // Elke schrijfwijze van uren telt (uur, uren, u., h): zo werken geïmporteerde
+    // regels hetzelfde als met de keuze uit de lijst.
     if ((field === 'unit' || field === 'resourceType') && item.rowType === 'regel'
-      && updated.unit === 'uur' && updated.resourceType === 'arbeid') {
+      && isHourUnit(updated.unit) && updated.resourceType === 'arbeid') {
       const heeftPrijs = !!(updated.normUnitPrice || updated.materialPrice || updated.laborPrice);
       if (updated.normQuantity == null && !heeftPrijs) {
-        if (!updated.tariefGroep) updated.tariefGroep = 'A';
+        // Met een eigen uurloon geen groep erbij: dat uurloon geldt al.
+        if (!updated.tariefGroep && updated.labourRate == null) updated.tariefGroep = 'A';
         updated.normQuantity = 1;
       }
     }
@@ -274,7 +277,8 @@ function applyFieldUpdate(item: any, field: string, value: ItemFieldValue, s: an
     // norm 1 er nog precies zo staan als hierboven ingevuld. Dan vervallen
     // ze weer, met het loon dat eruit kwam. Een zelf gekozen groep, norm,
     // uurloon of prijs blijft staan.
-    if (field === 'unit' && item.rowType === 'regel' && item.unit === 'uur' && updated.unit !== 'uur'
+    const leavesHours = field === 'unit' && item.rowType === 'regel' && isHourUnit(item.unit) && !isHourUnit(updated.unit);
+    if (leavesHours
       && item.resourceType === 'arbeid' && item.tariefGroep === 'A' && item.normQuantity === 1
       && item.labourRate == null && !item.normFactor && !item.normUnitPrice && !item.materialPrice) {
       updated.tariefGroep = null;
@@ -282,17 +286,16 @@ function applyFieldUpdate(item: any, field: string, value: ItemFieldValue, s: an
       updated.laborPrice = null;
     }
     // Uurloon kiezen op een arbeidsregel in uren zonder norm (#173): het
-    // uurloon wordt de prijs. Anders telde het niet mee (20 uur × de oude
-    // prijs) en leek groep A toch gekozen. De oude prijs vervalt, de norm
-    // wordt 1 (zichtbaar); Ctrl+Z zet het terug. Materieel in uren blijft
-    // buiten schot (#165), net als een regel in m² zonder norm.
+    // uurloon wordt de prijs, met norm 1 (zichtbaar). Anders telde het niet
+    // mee en leek groep A toch gekozen. Alleen zonder prijs: een prijs laat
+    // de app nooit stil vallen. Het grid vraagt dat eerst en zet dan zelf om
+    // (convertToHourLine); paneel, assistent en MCP laten de prijs staan.
+    // Materieel in uren blijft buiten schot (#165), net als een regel in m².
     if ((field === 'tariefGroep' || field === 'labourRate') && value != null && value !== ''
       && item.rowType === 'regel' && (!updated.resourceType || updated.resourceType === 'arbeid')
-      && HOUR_UNITS.has(String(updated.unit ?? '').trim().toLowerCase()) && updated.normQuantity == null) {
+      && isHourUnit(updated.unit) && updated.normQuantity == null
+      && !updated.normUnitPrice && !updated.materialPrice && !updated.laborPrice) {
       updated.normQuantity = 1;
-      updated.normUnitPrice = null;
-      updated.materialPrice = null;
-      updated.laborPrice = null;
       if (!updated.resourceType) updated.resourceType = 'arbeid';
     }
     return updated;

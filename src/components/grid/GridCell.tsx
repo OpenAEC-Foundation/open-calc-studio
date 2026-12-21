@@ -1,4 +1,4 @@
-import { isDirectModel, regelParts } from '@/services/calculation/regelParts';
+import { isDirectModel, priceAddsToRate, priceIsHourlyRate, regelHourlyRate, regelParts } from '@/services/calculation/regelParts';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CostItem } from '@/types/costModel';
@@ -14,6 +14,7 @@ import { getPostHours } from '@/services/grid/postHours';
 import { useVariantItems } from '@/hooks/useVariantItems';
 import { isDirectHourLine, isNormHourLine, regelHours } from '@/services/calculation/labourHours';
 import { effectiveTarieven } from '@/services/calculation/calculator';
+import { missingHoursPerUnit } from '@/services/calculation/hourLine';
 import { uiText } from '@/i18n/uiText';
 import { resourceTypeLabel } from './resourceTypeLabel';
 import { regelKostenEd } from '@/services/grid/cellValue';
@@ -215,6 +216,11 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
       case 'verrekenbaar':
         return rt === 'chapter' ? (item.verrekenbaar ?? '') : '';
       case 'normUnitPrice': {
+        // UI-2 (#173): op een regel met uurloon en zonder eigen prijs ís de
+        // prijs het uurloon. Dan lees je ook deze regel als Aantal × Per eenheid × Prijs.
+        if (isRegel && gridView === 'wpcalc' && priceIsHourlyRate(item)) {
+          return formatCurrency(regelHourlyRate(item, effectiveTarieven({ tarieven: eigenTarieven })) ?? null, currency);
+        }
         if (isRegel) return formatCurrency(item.normUnitPrice, currency);
         if (isBgr || isBwk) {
           // Eigen prijs van een (bewakings)post: prijs/middel, plus een
@@ -317,6 +323,7 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
       case 'productienorm':
         // UI-2: zeg wat de norm hier is. Met loon zijn het uren per eenheid,
         // zonder loon verbruik (en geldt de prijs per eenheid van dat verbruik).
+        if (isRegel && isWpc && missingHoursPerUnit(item)) return t('grid:hourLine.missingNorm', { unit: formatUnit(item.unit, t) });
         if (!isRegel || !isWpc || !item.normQuantity) return column.tooltip ?? '';
         {
           const what = isNormHourLine(item)
@@ -341,6 +348,16 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
         return t('common:tooltip.tarief', { group: item.tariefGroep, rate: fmtC(rate), unit: formatUnit(item.unit, t), norm: fmtN(perUnit), labour: fmtC(perUnit * rate) });
       }
       case 'normUnitPrice':
+        if (isRegel && isWpc && priceIsHourlyRate(item)) {
+          if (item.labourRate != null) return t('common:tooltip.priceOwnRate', { rate: fmtC(item.labourRate), column: t('grid:columns.tarief') });
+          const groupRate = effectiveTarieven({ tarieven: eigenTarieven })[item.tariefGroep ?? ''] ?? 0;
+          return t('common:tooltip.priceGroupRate', { group: item.tariefGroep, rate: fmtC(groupRate) });
+        }
+        // Oude regel met prijs én uurloon: zeg dat ze optellen (#173).
+        if (isRegel && isWpc && priceAddsToRate(item)) {
+          return `${t('common:tooltip.materialPricePerUnit', { price: fmtC(item.normUnitPrice) })}
+${t('common:tooltip.priceAddsToRate')}`;
+        }
         if (isRegel && isWpc) return t('common:tooltip.materialPricePerUnit', { price: fmtC(item.normUnitPrice) });
         return isRegel ? t('common:tooltip.resourcePrice', { price: fmtC(item.normUnitPrice) }) : '';
       case 'arbeidTotal': {
@@ -424,6 +441,9 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
   const isDescCol = column.key === 'description';
   const isHoeveelheidCol = (isHoursColumn(column.key) || column.key === 'quantity') && !isPostHoursCell;
   const showExcelIcon = isHoeveelheidCol && !!item.excelLink;
+  // UI-2 Prijs die het uurloon is (#173): hetzelfde kettinkje als bij een
+  // Excel-koppeling, want het bedrag komt uit de kolom Uurloon.
+  const showRateLinkIcon = column.key === 'normUnitPrice' && gridView === 'wpcalc' && isRegel && priceIsHourlyRate(item);
   const showQuantityLinkIcon = isHoeveelheidCol && !!item.quantityLink;
   // Hoeveelheid uit meetregels (#96): Σ, met de herkomst achter een klik.
   // Alleen in de eigen hoeveelheidskolom van de post: de kolommen
@@ -481,8 +501,8 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
           <span className="grid-collapse-spacer" aria-hidden="true" />
         )
       )}
-      {showExcelIcon && (
-        <svg className="grid-excel-link-icon" width="10" height="10" viewBox="0 0 16 16" fill="currentColor">
+      {(showExcelIcon || showRateLinkIcon) && (
+        <svg className={`grid-excel-link-icon${showRateLinkIcon ? ' grid-rate-link-icon' : ''}`} width="10" height="10" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
           <path d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1.002 1.002 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4.018 4.018 0 0 1-.128-1.287z"/>
           <path d="M11.286 9.458 12.657 8.086a3 3 0 0 0-4.243-4.243L6.586 5.672A3 3 0 0 0 7.414 10.5l.586-.586a1.002 1.002 0 0 0 .154-.199 2 2 0 0 1-.861-3.337L9.12 4.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287z"/>
         </svg>

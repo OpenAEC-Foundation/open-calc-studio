@@ -15,6 +15,8 @@ import { formatUnit } from '@/i18n/formatUnit';
 import { resourceTypeLabel } from './resourceTypeLabel';
 import { askTariefChoice } from './TariefChoiceDialog';
 import { formatPerUnitPlain, hasNormDivisor, normDivisor, perUnitNorm } from '@/services/grid/perUnit';
+import { priceIsHourlyRate, regelHourlyRate } from '@/services/calculation/regelParts';
+import { askHourLine, convertToHourLine, withHourLineEdit } from './hourLineChoice';
 
 /**
  * Tariefgroep op een verbruiksregel (norm = kg per m²): eerst vragen wat je
@@ -190,6 +192,36 @@ export function useGridEditing() {
         return;
       }
 
+      // UI-2 Prijs op een regel met uurloon (#173): de cel toont het uurloon.
+      // Een bedrag typen is een eigen uurloon, net als in de kolom Uurloon;
+      // leegmaken haalt het uurloon weg. Er komt geen tweede prijs bij.
+      if (gridView === 'wpcalc' && col.key === 'normUnitPrice' && priceIsHourlyRate(item)) {
+        const typed = parseNumericInput(value);
+        const rate = regelHourlyRate(item, effectiveTarieven(schedule));
+        if (typed === null) {
+          pushHistory(items, i18next.t('grid:undo.editCell', { column: col.key }));
+          // Eerst het eigen loon, dan de groep: pas als beide weg zijn vervalt het loon.
+          if (item.labourRate != null) updateItem(item.id, 'labourRate', null);
+          if (item.tariefGroep) updateItem(item.id, 'tariefGroep', null);
+          return;
+        }
+        // Een uurloon van 0 of minder telt niet, zoals in de kolom Uurloon.
+        // Het bedrag dat de cel al toont (op centen) verandert ook niets, ook
+        // niet bij een groepstarief met meer decimalen.
+        const own = Math.round(typed * 100) / 100;
+        if (own <= 0 || (rate != null && Math.abs(own - Math.round(rate * 100) / 100) < 1e-9)) return;
+        pushHistory(items, i18next.t('grid:undo.editCell', { column: col.key }));
+        updateItem(item.id, 'labourRate', own);
+        if (item.tariefGroep) updateItem(item.id, 'tariefGroep', null);
+        return;
+      }
+
+      // UI-2: wordt de regel arbeid in uren met een uurloon maar zonder Per
+      // eenheid, in welke volgorde je ook kiest, dan is dat 1 uur per uur en
+      // wordt het uurloon de prijs (#173). Een oude prijs vervalt: eerst vragen.
+      const hourLine = gridView === 'wpcalc' ? askHourLine(item, withHourLineEdit(item, col.type, value), schedule) : 'none';
+      if (hourLine === 'cancel') return;
+
       pushHistory(items, i18next.t('grid:undo.editCell', { column: col.key }));
 
       const fieldKey = columnFieldKey(col.key);
@@ -246,6 +278,8 @@ export function useGridEditing() {
           updateItem(item.id, 'resourceType', value || null);
           break;
       }
+
+      if (hourLine === 'convert') convertToHourLine(item.id);
     },
     [columns, updateItem, pushHistory, items, gridView, prorateUrenForChapter, schedule]
   );
