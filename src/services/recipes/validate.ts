@@ -21,6 +21,7 @@ export function validateRecipe(input: unknown): string[] {
     if (typeof r[field] !== 'string' || !r[field]) errors.push(`"${field}" must be a non-empty text.`);
   }
   if (!COST_UNITS.has(r.unit as string)) errors.push(`"unit" must be one of ${[...COST_UNITS].join(', ')}.`);
+  if (r.currency != null && (typeof r.currency !== 'string' || !/^[A-Z]{3}$/.test(r.currency))) errors.push('"currency" must be a three-letter currency code such as EUR.');
   if (!isFormula(r.outputQuantity)) errors.push('"outputQuantity" must be a number or a formula.');
 
   const names = new Set<string>();

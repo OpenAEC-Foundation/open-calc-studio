@@ -98,6 +98,8 @@ export interface CostRecipe {
    */
   priceStatus?: 'indicative' | 'verified';
   priceDate?: string;
+  /** Valuta van de prijzen en bedragen in het recept (ISO 4217); zonder: EUR. */
+  currency?: string;
 }
 
 /** Prijzen en tarieven waarmee een recept gerekend wordt. */
@@ -141,6 +143,12 @@ export interface RecipeLine {
   /** Uren van deze regel (0 als het geen arbeid is). */
   hours: number;
   priceSource: 'override' | 'priceList' | 'recipe' | 'tariff';
+  /**
+   * Richtwaarde: de prijs komt uit het recept of is een referentieprijs uit de
+   * prijsbibliotheek, of (arbeid) de uren per eenheid komen uit het recept.
+   * Geldt niet als het recept `priceStatus: 'verified'` heeft.
+   */
+  indicative: boolean;
   priceRef?: string;
 }
 

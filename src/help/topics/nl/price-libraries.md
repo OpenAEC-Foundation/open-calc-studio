@@ -54,7 +54,7 @@ Een kostenrecept rekent de kosten van één bouwdeel uit zijn maten, bijvoorbeel
 
 Wil je ontwerpen vergelijken, klik dan bij elke set maten op **Deze maten als variant toevoegen**. De lijst toont ze op volgorde van kosten. Met **Varianten als begrotingsvarianten zetten** krijgt elke variant zijn eigen variant in de begroting.
 
-Een regel met een * gebruikt een richtprijs uit het recept. Zet het artikel in de prijsbibliotheek voor je eigen prijs. Het recept rekent alleen kosten; het toetst niet of een ontwerp sterk genoeg is.
+Een regel met een * gebruikt een richtwaarde: een prijs of arbeidsnorm uit het recept, of een referentieprijs uit de bibliotheek. Geef je eigen prijs in de prijsbibliotheek. De meegeleverde recepten rekenen in euro's; is de begroting in een andere valuta, dan zegt het venster dat. Het recept rekent alleen kosten; het toetst niet of een ontwerp sterk genoeg is.
 
 Onder **Eigen recepten** kun je een recept als JSON-bestand importeren en exporteren. Hetzelfde bestand werkt in de library, de rekenservice en de MCP-server.
 

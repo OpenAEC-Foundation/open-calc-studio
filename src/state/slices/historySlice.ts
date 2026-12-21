@@ -1,5 +1,5 @@
 import type { StateCreator } from 'zustand';
-import type { CostItem } from '@/types/costModel';
+import type { Branch, CostItem } from '@/types/costModel';
 import { effectiveTarieven } from '@/services/calculation/calculator';
 import { activeLibrariesOf, priceCountryOf } from '@/services/pricing/priceLibraries';
 
@@ -32,9 +32,15 @@ interface HistoryEntry {
    * ze wijzigt (#139). `null` = geen instelling (de standaard 3).
    */
   measurementDecimals?: number | null;
+  /**
+   * Varianten vóór deze stap; alleen gezet als de stap varianten toevoegt of
+   * aanzet (kostenrecept als varianten invoegen). `null` = er waren er geen.
+   */
+  branches?: Branch[] | null;
+  branchesEnabled?: boolean;
 }
 
-type ScheduleExtra = Pick<HistoryEntry, 'currency' | 'priceCountry' | 'priceLibraries' | 'country' | 'measurementDecimals'>;
+type ScheduleExtra = Pick<HistoryEntry, 'currency' | 'priceCountry' | 'priceLibraries' | 'country' | 'measurementDecimals' | 'branches' | 'branchesEnabled'>;
 
 /**
  * Zet valuta en land van de prijsbibliotheek terug en geeft de huidige terug
@@ -51,6 +57,14 @@ function swapScheduleExtra(state: any, entry: HistoryEntry): ScheduleExtra {
     back.measurementDecimals = state.schedule?.measurementDecimals ?? null;
     restore.measurementDecimals = entry.measurementDecimals ?? undefined;
   }
+  if (entry.branches !== undefined) {
+    back.branches = state.schedule?.branches ? [...state.schedule.branches] : null;
+    restore.branches = entry.branches ? [...entry.branches] : undefined;
+  }
+  if (entry.branchesEnabled !== undefined) {
+    back.branchesEnabled = state.schedule?.branchesEnabled === true;
+    restore.branchesEnabled = entry.branchesEnabled;
+  }
   // '' in de stap = geen land; in het schema staat dan niets.
   const country = entry.country !== undefined ? { country: entry.country || undefined } : {};
   if (entry.country !== undefined) back.country = typeof state.schedule?.country === 'string' ? state.schedule.country : '';
@@ -66,6 +80,8 @@ function definedExtra(extra: ScheduleExtra | undefined): ScheduleExtra {
   if (extra?.priceLibraries !== undefined) out.priceLibraries = [...extra.priceLibraries];
   if (extra?.country !== undefined) out.country = extra.country;
   if (extra?.measurementDecimals !== undefined) out.measurementDecimals = extra.measurementDecimals;
+  if (extra?.branches !== undefined) out.branches = extra.branches ? [...extra.branches] : null;
+  if (extra?.branchesEnabled !== undefined) out.branchesEnabled = extra.branchesEnabled;
   return out;
 }
 

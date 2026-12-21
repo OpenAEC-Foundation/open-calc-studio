@@ -1,62 +1,54 @@
-/* Dialoog Kostenrecept: recepten | maten | kostenopbouw, daaronder de varianten. */
+/* Dialoog Kostenrecept: recepten | maten | kostenopbouw, daaronder de varianten.
+   Dezelfde opbouw als de rest van de app: lijnen, ruimte en gewicht; kleur
+   alleen voor invoervelden en echte toestand. Knoppen: .modal-footer / .modal-btn. */
 .cost-recipe-modal {
-  min-width: 760px;
-  max-width: 980px;
+  width: min(1000px, calc(100vw - 16px));
 }
 
 .cost-recipe {
   display: grid;
-  grid-template-columns: 180px minmax(0, 1fr) minmax(0, 1.25fr);
-  border-bottom: 1px solid var(--theme-border);
-  font-size: 13px;
+  grid-template-columns: 170px minmax(0, 0.9fr) minmax(0, 1.3fr);
+  border-bottom: 1px solid var(--theme-dialog-border);
+  font-size: 12px;
+  color: var(--theme-text);
 }
 
 .cost-recipe h3,
 .cost-recipe-variants h3 {
   margin: 0 0 8px;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: var(--oa-weight-semibold, 600);
   color: var(--theme-text);
 }
 
 .cost-recipe-list,
 .cost-recipe-params {
-  border-inline-end: 1px solid var(--theme-border);
+  border-inline-end: 1px solid var(--theme-dialog-border);
 }
 
+/* ── Recepten ── */
 .cost-recipe-list {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 10px 8px;
-}
-
-.cost-recipe-params,
-.cost-recipe-result,
-.cost-recipe-variants {
-  padding: 12px 14px;
+  padding: 8px 0;
+  background: var(--theme-surface);
 }
 
 .cost-recipe-heading {
-  padding: 6px 8px 4px;
-  font-size: 12px;
+  padding: 8px 12px 3px;
+  font-size: 11px;
   color: var(--theme-text-secondary);
 }
 
 .cost-recipe-item,
 .cost-recipe-action {
-  padding: 6px 8px;
+  padding: 4px 12px;
   border: 0;
-  border-radius: 4px;
   background: transparent;
   color: var(--theme-text);
   font: inherit;
   text-align: start;
-  cursor: pointer;
-}
-
-.cost-recipe-action {
-  color: var(--theme-text-secondary);
+  cursor: default;
 }
 
 .cost-recipe-item:hover,
@@ -66,48 +58,83 @@
 
 .cost-recipe-item.active {
   background: var(--theme-hover);
-  font-weight: 600;
-  box-shadow: inset 2px 0 0 var(--theme-accent, #d97706);
+  font-weight: var(--oa-weight-semibold, 600);
+}
+
+.cost-recipe-file {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--theme-dialog-border);
+}
+
+.cost-recipe-action {
+  color: var(--theme-text-secondary);
+}
+
+/* ── Maten ── */
+.cost-recipe-params,
+.cost-recipe-result,
+.cost-recipe-variants {
+  padding: 12px 14px;
 }
 
 .cost-recipe-description {
-  margin: 0 0 8px;
-  font-size: 12px;
+  margin: 0 0 10px;
   color: var(--theme-text-secondary);
+  line-height: 1.4;
 }
 
 .cost-recipe-field {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 110px;
+  grid-template-columns: minmax(0, 1fr) 96px 34px;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 6px;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.cost-recipe-field label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .cost-recipe-field input,
 .cost-recipe-field select {
   width: 100%;
-  height: 26px;
+  height: 24px;
   padding: 0 6px;
   border: 1px solid var(--theme-border);
-  border-radius: 4px;
+  border-radius: 3px;
   background: var(--theme-grid-input-bg, var(--theme-surface));
   color: var(--theme-text);
   font: inherit;
 }
 
+.cost-recipe-field input {
+  text-align: end;
+  font-family: var(--oa-font-numbers, inherit);
+  font-variant-numeric: tabular-nums;
+}
+
+.cost-recipe-unit {
+  color: var(--theme-text-secondary);
+}
+
+/* ── Tabellen: kostenopbouw en varianten ── */
 .cost-recipe-lines {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
 }
 
 .cost-recipe-lines th {
-  padding: 3px 0;
-  font-size: 12px;
+  padding: 3px 0 4px;
+  border-bottom: 1px solid var(--theme-dialog-border);
   font-weight: 400;
   color: var(--theme-text-secondary);
   text-align: start;
+  white-space: nowrap;
 }
 
 .cost-recipe-lines td {
@@ -115,55 +142,61 @@
 }
 
 .cost-recipe-lines .num {
+  padding-inline-start: 12px;
   text-align: end;
   white-space: nowrap;
-  padding-inline-start: 12px;
+  font-family: var(--oa-font-numbers, inherit);
+  font-variant-numeric: tabular-nums;
 }
 
-.cost-recipe-lines .muted {
+.cost-recipe-lines th.num {
+  font-family: inherit;
+}
+
+.cost-recipe-lines .muted,
+.cost-recipe-lines tr.muted td {
   color: var(--theme-text-secondary);
 }
 
-.cost-recipe-totals {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 10px;
+/* Totaal op één lijn, dubbel onderstreept; daaronder rustig de kengetallen. */
+.cost-recipe-breakdown tfoot td {
+  padding-top: 2px;
+  padding-bottom: 2px;
 }
 
-.cost-recipe-totals > div {
-  display: flex;
-  flex-direction: column;
-  padding: 6px 8px;
-  border: 1px solid var(--theme-border);
-  border-radius: 4px;
+.cost-recipe-breakdown tr.cost-recipe-total td {
+  padding-top: 5px;
+  padding-bottom: 4px;
+  border-top: 1px solid var(--oa-border-strong, var(--theme-text-secondary));
+  border-bottom: 3px double var(--oa-border-strong, var(--theme-text-secondary));
+  font-weight: var(--oa-weight-semibold, 600);
 }
 
-.cost-recipe-totals span {
-  font-size: 12px;
+.cost-recipe-breakdown tr.cost-recipe-total + tr td {
+  padding-top: 6px;
+}
+
+.cost-recipe-note {
+  margin: 10px 0 0;
   color: var(--theme-text-secondary);
-}
-
-.cost-recipe-totals strong {
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.cost-recipe-warning {
-  margin: 8px 0 0;
-  font-size: 12px;
-  color: var(--theme-text-secondary);
+  line-height: 1.4;
 }
 
 .cost-recipe-mark {
-  color: var(--theme-accent, #d97706);
+  color: var(--theme-text-secondary);
 }
 
 .cost-recipe-errors {
-  margin: 6px 0 0;
-  padding-inline-start: 18px;
-  font-size: 12px;
+  margin: 4px 0 0;
+  padding-inline-start: 16px;
   color: var(--theme-danger, #b91c1c);
+  line-height: 1.4;
+}
+
+/* ── Varianten ── */
+.cost-recipe-variants {
+  font-size: 12px;
+  color: var(--theme-text);
 }
 
 .cost-recipe-variants-head {
@@ -171,51 +204,47 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  margin-bottom: 4px;
 }
 
-.cost-recipe-badge {
+.cost-recipe-variants-head h3 {
+  margin: 0;
+}
+
+.cost-recipe-best td {
+  font-weight: var(--oa-weight-semibold, 600);
+}
+
+.cost-recipe-best-label {
   margin-inline-start: 8px;
-  padding: 1px 8px;
-  border: 1px solid var(--theme-accent, #d97706);
-  border-radius: 10px;
-  font-size: 12px;
+  font-weight: 400;
+  color: var(--theme-text-secondary);
 }
 
 .cost-recipe-x {
   border: 0;
   background: transparent;
   color: var(--theme-text-secondary);
-  cursor: pointer;
-}
-
-.cost-recipe-buttons {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  padding: 10px 14px;
-  border-top: 1px solid var(--theme-border);
-}
-
-.cost-recipe-buttons button,
-.cost-recipe-variants-head button {
-  padding: 6px 12px;
-  border: 1px solid var(--theme-border);
-  border-radius: 4px;
-  background: var(--theme-surface);
-  color: var(--theme-text);
   font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.cost-recipe-buttons button.primary {
-  border-color: var(--theme-accent, #d97706);
-  background: var(--theme-accent, #d97706);
-  color: var(--theme-accent-text, #fff);
-}
-
-.cost-recipe-buttons button:disabled,
-.cost-recipe-variants-head button:disabled {
-  opacity: 0.5;
   cursor: default;
+}
+
+.cost-recipe-x:hover {
+  color: var(--theme-text);
+}
+
+.cost-recipe-modal .modal-btn-secondary:disabled {
+  opacity: 0.5;
+}
+
+/* Smal venster: de drie kolommen onder elkaar. */
+@media (max-width: 760px) {
+  .cost-recipe {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cost-recipe-list,
+  .cost-recipe-params {
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--theme-dialog-border);
+  }
 }

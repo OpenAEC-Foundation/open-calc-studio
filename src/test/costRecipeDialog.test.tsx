@@ -142,5 +142,27 @@ describe('kostenrecept: dialoog', () => {
       expect((schedule.branches ?? []).some((b) => b.id === post.branchId)).toBe(true);
       for (const regel of items.filter((i) => i.parentId === post.id)) expect(regel.branchId).toBe(post.branchId);
     }
+
+    // Ongedaan maken haalt ook de gemaakte varianten weg en zet varianten weer uit; opnieuw zet ze terug.
+    const withVariants = schedule.branches;
+    store().setItems(store().undo()!);
+    expect(store().schedule.branchesEnabled).toBe(false);
+    expect(store().schedule.branches ?? []).toEqual([]);
+    expect(store().items.some((i) => i.description.startsWith('Houten balklaag: '))).toBe(false);
+    store().setItems(store().redo()!);
+    expect(store().schedule.branchesEnabled).toBe(true);
+    expect(store().schedule.branches).toEqual(withVariants);
+  });
+
+  it('meldt het als de begroting een andere valuta heeft dan het recept', async () => {
+    const note = () => [...document.querySelectorAll('.cost-recipe-result [role="note"]')].map((n) => n.textContent).join(' ');
+    expect(note()).not.toContain('MXN');
+    await act(async () => store().setSchedule({ currency: 'MXN' }));
+    expect(note()).toContain('in EUR; the estimate is in MXN');
+  });
+
+  it('markeert elke regel met een richtwaarde', () => {
+    const marks = document.querySelectorAll('.cost-recipe-result tbody .cost-recipe-mark');
+    expect(marks).toHaveLength(evaluateRecipe(getRecipe('houten-balklaag')!).lines.length);
   });
 });

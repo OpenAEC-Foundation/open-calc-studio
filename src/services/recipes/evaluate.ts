@@ -63,12 +63,18 @@ function resolveParameters(
   return { values, scope };
 }
 
-function priceFromList(ctx: RecipeContext, code: string): number | undefined {
+/**
+ * Prijs uit `prices` of de prijsbibliotheek. Een referentieprijs (geen eigen
+ * prijs in de bibliotheek) is een richtprijs: `indicative`.
+ */
+function priceFromList(ctx: RecipeContext, code: string): { price: number; indicative: boolean } | undefined {
   const direct = ctx.prices?.[code];
-  if (typeof direct === 'number' && Number.isFinite(direct)) return direct;
+  if (typeof direct === 'number' && Number.isFinite(direct)) return { price: direct, indicative: false };
   const article = ctx.priceLibrary?.find(a => a.code === code);
-  const price = article?.defaultUnitPrice ?? article?.referenceUnitPrice;
-  return typeof price === 'number' && Number.isFinite(price) ? price : undefined;
+  const own = article?.defaultUnitPrice;
+  if (typeof own === 'number' && Number.isFinite(own)) return { price: own, indicative: false };
+  const reference = article?.referenceUnitPrice;
+  return typeof reference === 'number' && Number.isFinite(reference) ? { price: reference, indicative: true } : undefined;
 }
 
 function baseItem(id: string, parentId: string | null, sortOrder: number, depth: number): CostItem {
@@ -89,6 +95,7 @@ interface PricedComponent {
   unitPrice: number;
   hours: number;
   priceSource: RecipeLine['priceSource'];
+  indicative: boolean;
 }
 
 /**
@@ -127,7 +134,8 @@ export function evaluateRecipe(
 
   const tarieven = { ...DEFAULT_TARIEVEN, ...(context.tarieven ?? {}) };
   const priced: PricedComponent[] = [];
-  let usedRecipePrice = false;
+  // Prijzen en arbeidsnormen uit een recept zonder geverifieerde prijzen zijn richtwaarden.
+  const recipeIndicative = recipe.priceStatus !== 'verified';
 
   if (!issues.some(i => i.code === 'FORMULA_ERROR' || i.code === 'INVALID_PARAMETER' || i.code === 'UNKNOWN_PARAMETER')) {
     for (const component of recipe.components) {
@@ -147,9 +155,11 @@ export function evaluateRecipe(
           const rate = typeof override === 'number' ? override
             : component.labour.rate ?? (component.labour.tariefGroep ? tarieven[component.labour.tariefGroep] : undefined);
           if (rate == null || !Number.isFinite(rate)) { fail('MISSING_PRICE', 'no hourly rate.'); continue; }
+          const priceSource = typeof override === 'number' ? 'override' : component.labour.rate != null ? 'recipe' : 'tariff';
           priced.push({
-            component, quantity: hours, unitPrice: rate, hours,
-            priceSource: typeof override === 'number' ? 'override' : component.labour.rate != null ? 'recipe' : 'tariff',
+            component, quantity: hours, unitPrice: rate, hours, priceSource,
+            // De uren per eenheid komen altijd uit het recept, ook met een eigen uurloon.
+            indicative: recipeIndicative,
           });
           continue;
         }
@@ -159,18 +169,20 @@ export function evaluateRecipe(
         const override = context.prices?.[component.id];
         let unitPrice: number | undefined;
         let priceSource: RecipeLine['priceSource'] = 'recipe';
+        let indicative = false;
+        const listed = component.priceRef ? priceFromList(context, component.priceRef) : undefined;
         if (typeof override === 'number' && Number.isFinite(override)) {
           unitPrice = override; priceSource = 'override';
-        } else if (component.priceRef && priceFromList(context, component.priceRef) !== undefined) {
-          unitPrice = priceFromList(context, component.priceRef); priceSource = 'priceList';
+        } else if (listed) {
+          unitPrice = listed.price; priceSource = 'priceList'; indicative = listed.indicative;
         } else if (component.price != null) {
-          unitPrice = evaluateNumber(component.price, scope); usedRecipePrice = true;
+          unitPrice = evaluateNumber(component.price, scope); indicative = recipeIndicative;
         }
         if (unitPrice === undefined) {
           fail('MISSING_PRICE', component.priceRef ? `article ${component.priceRef} is not in the price list.` : 'no price.');
           continue;
         }
-        priced.push({ component, quantity, unitPrice, hours: 0, priceSource });
+        priced.push({ component, quantity, unitPrice, hours: 0, priceSource, indicative });
       } catch (e) {
         fail('FORMULA_ERROR', message(e));
       }
@@ -179,15 +191,16 @@ export function evaluateRecipe(
 
   let outputQuantity = 0;
   try {
-    if (!issues.some(i => i.code === 'FORMULA_ERROR' && !i.component)) outputQuantity = evaluateNumber(recipe.outputQuantity, scope);
+    // Na een fout in de maten of een tussenwaarde ontbreken namen; dan geen tweede, verwarrende fout.
+    if (!blocked && !issues.some(i => i.code === 'FORMULA_ERROR' && !i.component)) outputQuantity = evaluateNumber(recipe.outputQuantity, scope);
   } catch (e) {
     issues.push({ code: 'FORMULA_ERROR', severity: 'error', message: `Output quantity: ${message(e)}` });
   }
 
-  if (usedRecipePrice && recipe.priceStatus !== 'verified') {
+  if (priced.some(p => p.indicative)) {
     issues.push({
       code: 'INDICATIVE_PRICE', severity: 'warning',
-      message: 'Some prices come from the recipe and are indicative. Supply your own prices before using the amounts in a quotation.',
+      message: 'Some prices or labour norms are indicative (from the recipe or a reference price). Supply your own before using the amounts in a quotation.',
     });
   }
 
@@ -232,6 +245,7 @@ export function evaluateRecipe(
       amount,
       hours: p.hours,
       priceSource: p.priceSource,
+      indicative: p.indicative,
       ...(p.component.priceRef ? { priceRef: p.component.priceRef } : {}),
     };
   });
