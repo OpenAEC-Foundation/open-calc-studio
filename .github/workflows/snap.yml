@@ -65,7 +65,7 @@ jobs:
       contents: write
     env:
       # Job-level zodat de gated publish-stap er in `if:` naar kan verwijzen.
-      SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+      SNAPCRAFT_STORE_CREDENTIALS: ${{ (github.event_name == 'workflow_dispatch' || secrets.SNAP_STABLE_CREDENTIALS == '') && secrets.SNAPCRAFT_STORE_CREDENTIALS || '' }}
 
     steps:
       - uses: actions/checkout@v5
