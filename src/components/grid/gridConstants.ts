@@ -1,6 +1,9 @@
 import i18next from 'i18next';
 import type { GridColumn } from '@/types/costModel';
 import type { GridView } from '@/state/slices/uiSlice';
+import { hiddenByCountry } from '@/services/project/settlementMarks';
+
+export { hiddenByCountry };
 
 export const ROW_HEIGHT = 24;
 export const OVERSCAN = 10;
@@ -52,7 +55,7 @@ const GRID_COLUMN_DEFS: ColumnDef[] = [
   { key: 'productienorm', labelKey: 'columns.productienorm', abbrKey: 'abbr.productienorm', width: 80, minWidth: 50, editable: true, type: 'number', align: 'center', tooltipKey: 'tooltips.productienorm' },
   { key: 'productiecapaciteit', labelKey: 'columns.productiecapaciteit', abbrKey: 'abbr.productiecapaciteit', width: 80, minWidth: 50, editable: true, type: 'number', align: 'center', tooltipKey: 'tooltips.productiecapaciteit' },
   { key: 'hoeveelheid', labelKey: 'columns.hoeveelheid', abbrKey: 'abbr.hoeveelheid', width: 90, minWidth: 60, editable: true, type: 'number', align: 'center', tooltipKey: 'tooltips.hoeveelheid' },
-  { key: 'verrekenbaar', labelKey: 'columns.verrekenbaar', abbrKey: 'abbr.verrekenbaar', width: 32, minWidth: 28, editable: true, type: 'vn-select', align: 'center', tooltipKey: 'tooltips.verrekenbaar' },
+  { key: 'verrekenbaar', labelKey: 'columns.verrekenbaar', abbrKey: 'abbr.verrekenbaar', width: 130, minWidth: 28, editable: true, type: 'vn-select', align: 'center', tooltipKey: 'tooltips.verrekenbaar' },
   { key: 'normUnitPrice', labelKey: 'columns.normUnitPrice', abbrKey: 'abbr.normUnitPrice', width: 100, minWidth: 60, editable: true, type: 'currency', align: 'center', tooltipKey: 'tooltips.normUnitPrice' },
   { key: 'unitPrice', labelKey: 'columns.unitPrice', abbrKey: 'abbr.unitPrice', width: 100, minWidth: 60, editable: false, type: 'computed', align: 'center', tooltipKey: 'tooltips.unitPrice' },
   { key: 'total', labelKey: 'columns.amount', abbrKey: 'abbr.amount', width: 110, minWidth: 70, editable: true, type: 'computed', align: 'center', tooltipKey: 'tooltips.total' },
@@ -213,14 +216,22 @@ export function isColumnHideable(colKey: string): boolean {
   return !NON_HIDEABLE_COLUMNS.has(colKey);
 }
 
-/** Whether a column is currently hidden in the given view. */
+/**
+ * Whether a column is currently hidden in the given view. The user's own
+ * choice (hidden or shown) wins; without one, the estimate's country decides
+ * for the settlement column (#161: hidden in Spain and Mexico).
+ */
 export function isColumnHidden(
   hiddenColumns: Record<string, boolean>,
   gridView: string,
   colKey: string,
+  country?: string | null,
 ): boolean {
-  return !!hiddenColumns[`${gridView}:${colKey}`];
+  const own = hiddenColumns[`${gridView}:${colKey}`];
+  if (own !== undefined) return own;
+  return hiddenByCountry(colKey, country);
 }
+
 
 /** Sleutel van een versleepte kolombreedte in ViewSlice.columnWidths. */
 export function columnWidthKey(gridView: string, colKey: string): string {

@@ -18,6 +18,7 @@ export const GridHeader: React.FC = () => {
   const showHoeveelheid = useAppStore((s) => s.showHoeveelheid);
   const showSoort = useAppStore((s) => s.showSoort);
   const hiddenColumns = useAppStore((s) => s.hiddenColumns);
+  const country = useAppStore((s) => s.schedule.country);
   const selectedColumns = useAppStore((s) => s.selectedColumns);
   const selectColumn = useAppStore((s) => s.selectColumn);
   const resizing = useRef<{ column: GridColumn; startX: number; startWidth: number } | null>(null);
@@ -31,8 +32,8 @@ export const GridHeader: React.FC = () => {
   // hoeveelheid toggle is off.
   const isHidden = useCallback(
     (col: GridColumn) =>
-      hiddenByQuantityToggle(col.key, gridView, showHoeveelheid, showSoort) || isColumnHidden(hiddenColumns, gridView, col.key),
-    [showHoeveelheid, showSoort, hiddenColumns, gridView]
+      hiddenByQuantityToggle(col.key, gridView, showHoeveelheid, showSoort) || isColumnHidden(hiddenColumns, gridView, col.key, country),
+    [showHoeveelheid, showSoort, hiddenColumns, gridView, country]
   );
 
   const handleMouseDown = useCallback(

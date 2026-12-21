@@ -10,6 +10,7 @@
  */
 import { regelHours } from '@/services/calculation/labourHours';
 import type { CostItem, CostSchedule } from '@/types/costModel';
+import { reportShowsSettlementMarks } from '@/services/project/settlementMarks';
 import { buildMeasurementSheet, type MeasurementSheetEntry } from '@/services/measurement/measurementSheet';
 import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
 
@@ -39,7 +40,8 @@ export function reportRequestSchedule(schedule: CostSchedule) {
     tarieven: schedule.tarieven,
     staartRows: schedule.staartRows || null,
     reportShowChanges: schedule.reportShowChanges ?? false,
-    reportShowVerrekenbaar: schedule.reportShowVerrekenbaar ?? null,
+    // Always explicit: Rust shows the column when this is missing, but Spain and Mexico hide it by default (#161).
+    reportShowVerrekenbaar: reportShowsSettlementMarks(schedule),
     reportAmountsSubtotalsOnly: schedule.reportAmountsSubtotalsOnly ?? false,
     reportChapterTotalsOnly: schedule.reportChapterTotalsOnly ?? false,
     reportHeaderHeightMm: schedule.reportHeaderHeightMm ?? null,
