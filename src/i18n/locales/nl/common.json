@@ -928,7 +928,8 @@
     },
     "files": {
       "noImporter": "Geen importer gevonden voor .{{extension}} bestanden",
-      "openFailed": "Kan bestand niet openen: {{error}}"
+      "openFailed": "Kan bestand niet openen: {{error}}",
+      "reading": "{{name}} inlezen…"
     },
     "summary": {
       "siteCosts": "UKK",

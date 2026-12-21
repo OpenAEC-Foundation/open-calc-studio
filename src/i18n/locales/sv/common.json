@@ -928,7 +928,8 @@
     },
     "files": {
       "noImporter": "Ingen importfunktion hittades för .{{extension}}-filer",
-      "openFailed": "Filen kan inte öppnas: {{error}}"
+      "openFailed": "Filen kan inte öppnas: {{error}}",
+      "reading": "Läser in {{name}}…"
     },
     "summary": {
       "siteCosts": "Arbetsplatskostnader",

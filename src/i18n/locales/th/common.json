@@ -928,7 +928,8 @@
     },
     "files": {
       "noImporter": "ไม่พบตัวนำเข้าสำหรับไฟล์ .{{extension}}",
-      "openFailed": "ไม่สามารถเปิดไฟล์: {{error}}"
+      "openFailed": "ไม่สามารถเปิดไฟล์: {{error}}",
+      "reading": "กำลังอ่าน {{name}}…"
     },
     "summary": {
       "siteCosts": "ค่าใช้จ่ายหน้างาน",

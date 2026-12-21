@@ -928,7 +928,8 @@
     },
     "files": {
       "noImporter": "Fant ingen importmodul for .{{extension}}-filer",
-      "openFailed": "Kan ikke åpne filen: {{error}}"
+      "openFailed": "Kan ikke åpne filen: {{error}}",
+      "reading": "Leser inn {{name}}…"
     },
     "summary": {
       "siteCosts": "Rigg og drift",

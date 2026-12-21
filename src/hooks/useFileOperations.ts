@@ -17,6 +17,7 @@ import {
   showError,
 } from '@/services/file/nativeFileService';
 import { showImportWarnings } from '@/components/common/ImportWarningsDialog';
+import { withReadingFile } from '@/components/common/BusyIndicator';
 
 /** De gebruiker sloot het koppelvenster van een Excel-import: geen foutmelding. */
 function isImportCancelled(err: unknown): boolean {
@@ -92,8 +93,13 @@ const NATIVE_OPEN_EXTS = ['ifccalc', 'ifcx', 'ocs', 'json'];
  * inhoud van een native bestand. Gooit bij een fout.
  */
 export async function openDesktopFile(filePath: string, text?: string): Promise<void> {
-  const ext = filePath.split('.').pop()?.toLowerCase() || '';
   const fullName = filePath.replace(/\\/g, '/').split('/').pop() || filePath;
+  // A large file (an 18 MB BC3) takes seconds: say so, or the app looks frozen (#190).
+  await withReadingFile(fullName, () => readDesktopFile(filePath, fullName, text));
+}
+
+async function readDesktopFile(filePath: string, fullName: string, text?: string): Promise<void> {
+  const ext = filePath.split('.').pop()?.toLowerCase() || '';
   const baseName = fullName.replace(/\.[^.]+$/, '');
   if (NATIVE_OPEN_EXTS.includes(ext)) {
     const content = text ?? await (await import('@tauri-apps/plugin-fs')).readTextFile(filePath);
@@ -352,34 +358,38 @@ export function useFileOperations() {
       const file = (e.target as HTMLInputElement).files?.[0];
       if (!file) return;
       try {
-        const ext = file.name.split('.').pop()?.toLowerCase() || '';
-        // Import-formaten (binair én tekst) via de geregistreerde importeurs.
-        const imp = useAppStore.getState().extensionImporters.find(
-          i => i.fileExtensions.some(fe => fe.replace(/^\./, '') === ext),
-        );
-        if (imp) {
-          const importResult = await imp.handler(file);
-          const id = crypto.randomUUID();
-          addDocument({ id, filePath: null, fileName: file.name.replace(/\.[^.]+$/, ''), isModified: false, items: importResult.items, schedule: importResult.schedule });
-          if (importResult.companyInfo) setCompanyInfo(importResult.companyInfo);
-          showImportWarnings(importResult, file.name);
-          return;
-        }
-        // Een planning of kostenplan in IFC is tekst, maar geen native project (#155).
-        if (ext === 'ifc') {
-          const importResult = await (await import('@/lib/importers')).importBudget(await file.arrayBuffer(), file.name);
-          openImportResult(importResult, file.name.replace(/\.[^.]+$/, ''));
-          showImportWarnings(importResult, file.name);
-          return;
-        }
-        const fileName = file.name.replace(/\.(ifcCalc|ifcx|ocs|json)$/i, '');
-        openProjectJson(await file.text(), fileName);
+        await withReadingFile(file.name, () => openBrowserFile(file));
       } catch (err) {
         if (isImportCancelled(err)) return;
         await showError(`Failed to open file: ${err}`);
       }
     };
     input.click();
+  }
+
+  async function openBrowserFile(file: File): Promise<void> {
+    const ext = file.name.split('.').pop()?.toLowerCase() || '';
+    // Import-formaten (binair én tekst) via de geregistreerde importeurs.
+    const imp = useAppStore.getState().extensionImporters.find(
+      i => i.fileExtensions.some(fe => fe.replace(/^\./, '') === ext),
+    );
+    if (imp) {
+      const importResult = await imp.handler(file);
+      const id = crypto.randomUUID();
+      addDocument({ id, filePath: null, fileName: file.name.replace(/\.[^.]+$/, ''), isModified: false, items: importResult.items, schedule: importResult.schedule });
+      if (importResult.companyInfo) setCompanyInfo(importResult.companyInfo);
+      showImportWarnings(importResult, file.name);
+      return;
+    }
+    // Een planning of kostenplan in IFC is tekst, maar geen native project (#155).
+    if (ext === 'ifc') {
+      const importResult = await (await import('@/lib/importers')).importBudget(await file.arrayBuffer(), file.name);
+      openImportResult(importResult, file.name.replace(/\.[^.]+$/, ''));
+      showImportWarnings(importResult, file.name);
+      return;
+    }
+    const fileName = file.name.replace(/\.(ifcCalc|ifcx|ocs|json)$/i, '');
+    openProjectJson(await file.text(), fileName);
   }
 
   return { newFile, saveFile, saveFileAs, openFile, openRecentFile };

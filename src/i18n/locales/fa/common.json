@@ -928,7 +928,8 @@
     },
     "files": {
       "noImporter": "ورودی‌گیری برای فایل‌های ‎.{{extension}} یافت نشد",
-      "openFailed": "فایل باز نمی‌شود: {{error}}"
+      "openFailed": "فایل باز نمی‌شود: {{error}}",
+      "reading": "در حال خواندن {{name}}…"
     },
     "summary": {
       "siteCosts": "هزینه‌های کارگاه",

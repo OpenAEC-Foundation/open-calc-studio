@@ -930,7 +930,8 @@
     },
     "files": {
       "noImporter": "Pre súbory .{{extension}} sa nenašiel žiadny importér",
-      "openFailed": "Súbor sa nedá otvoriť: {{error}}"
+      "openFailed": "Súbor sa nedá otvoriť: {{error}}",
+      "reading": "Načítava sa {{name}}…"
     },
     "summary": {
       "siteCosts": "Náklady staveniska",

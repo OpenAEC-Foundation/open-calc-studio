@@ -928,7 +928,8 @@
     },
     "files": {
       "noImporter": "Nije pronađen uvoznik za .{{extension}} datoteke",
-      "openFailed": "Datoteku nije moguće otvoriti: {{error}}"
+      "openFailed": "Datoteku nije moguće otvoriti: {{error}}",
+      "reading": "Učitavanje {{name}}…"
     },
     "summary": {
       "siteCosts": "Troškovi gradilišta",

@@ -930,7 +930,8 @@
     },
     "files": {
       "noImporter": "Pro soubory .{{extension}} nebyl nalezen žádný importér",
-      "openFailed": "Soubor nelze otevřít: {{error}}"
+      "openFailed": "Soubor nelze otevřít: {{error}}",
+      "reading": "Načítání {{name}}…"
     },
     "summary": {
       "siteCosts": "Náklady stavby",

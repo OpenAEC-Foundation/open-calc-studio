@@ -1,0 +1,43 @@
+/* Reading-a-file notice (#190): plain box at the bottom, below dialogs (Modal.css uses 10000). */
+.busy-indicator {
+  position: fixed;
+  left: 50%;
+  bottom: 48px;
+  transform: translateX(-50%);
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(560px, calc(100vw - 32px));
+  padding: 10px 16px;
+  background: var(--theme-dialog-bg);
+  border: 1px solid var(--theme-dialog-border);
+  border-radius: 4px;
+  box-shadow: var(--theme-dialog-shadow);
+  font-family: var(--oa-font-body);
+  font-size: 13px;
+  color: var(--theme-text);
+  pointer-events: none;
+}
+
+.busy-indicator-spinner {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--theme-border);
+  border-top-color: var(--theme-accent, #D97706);
+  border-radius: 50%;
+  animation: busy-indicator-spin 0.8s linear infinite;
+}
+
+.busy-indicator-message {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@keyframes busy-indicator-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .busy-indicator-spinner { animation-duration: 2.4s; }
+}

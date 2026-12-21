@@ -928,7 +928,8 @@
     },
     "files": {
       "noImporter": "Nem található importáló a .{{extension}} fájlokhoz",
-      "openFailed": "A fájl nem nyitható meg: {{error}}"
+      "openFailed": "A fájl nem nyitható meg: {{error}}",
+      "reading": "{{name}} beolvasása…"
     },
     "summary": {
       "siteCosts": "Építéshelyi költségek",

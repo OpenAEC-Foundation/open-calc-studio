@@ -928,7 +928,8 @@
     },
     "files": {
       "noImporter": ".{{extension}} 파일용 가져오기 도구를 찾을 수 없습니다",
-      "openFailed": "파일을 열 수 없습니다: {{error}}"
+      "openFailed": "파일을 열 수 없습니다: {{error}}",
+      "reading": "{{name}} 읽는 중…"
     },
     "summary": {
       "siteCosts": "현장 경비",

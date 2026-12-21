@@ -929,7 +929,8 @@
     },
     "files": {
       "noImporter": "Nu s-a găsit niciun importator pentru fișierele .{{extension}}",
-      "openFailed": "Fișierul nu poate fi deschis: {{error}}"
+      "openFailed": "Fișierul nu poate fi deschis: {{error}}",
+      "reading": "Se citește {{name}}…"
     },
     "summary": {
       "siteCosts": "Cheltuieli de șantier",

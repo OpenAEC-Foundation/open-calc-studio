@@ -928,7 +928,8 @@
     },
     "files": {
       "noImporter": "Tiada pengimport ditemui untuk fail .{{extension}}",
-      "openFailed": "Tidak dapat membuka fail: {{error}}"
+      "openFailed": "Tidak dapat membuka fail: {{error}}",
+      "reading": "Membaca {{name}}…"
     },
     "summary": {
       "siteCosts": "Kos tapak",

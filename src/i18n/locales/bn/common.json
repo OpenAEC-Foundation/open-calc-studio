@@ -928,7 +928,8 @@
     },
     "files": {
       "noImporter": ".{{extension}} ফাইলের জন্য কোনো ইমপোর্টার পাওয়া যায়নি",
-      "openFailed": "ফাইল খোলা যায়নি: {{error}}"
+      "openFailed": "ফাইল খোলা যায়নি: {{error}}",
+      "reading": "{{name}} পড়া হচ্ছে…"
     },
     "summary": {
       "siteCosts": "সাইট খরচ",

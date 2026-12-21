@@ -932,7 +932,8 @@
     },
     "files": {
       "noImporter": "لم يتم العثور على مستورد لملفات .{{extension}}",
-      "openFailed": "تعذّر فتح الملف: {{error}}"
+      "openFailed": "تعذّر فتح الملف: {{error}}",
+      "reading": "جارٍ قراءة {{name}}…"
     },
     "summary": {
       "siteCosts": "تكاليف الموقع",

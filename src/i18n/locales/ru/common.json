@@ -928,7 +928,8 @@
     },
     "files": {
       "noImporter": "Не найден импортёр для файлов .{{extension}}",
-      "openFailed": "Не удалось открыть файл: {{error}}"
+      "openFailed": "Не удалось открыть файл: {{error}}",
+      "reading": "Чтение {{name}}…"
     },
     "summary": {
       "siteCosts": "Расходы на стройплощадку",

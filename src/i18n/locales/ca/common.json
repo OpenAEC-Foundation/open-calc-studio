@@ -928,7 +928,8 @@
     },
     "files": {
       "noImporter": "No s'ha trobat cap importador per a fitxers .{{extension}}",
-      "openFailed": "No es pot obrir el fitxer: {{error}}"
+      "openFailed": "No es pot obrir el fitxer: {{error}}",
+      "reading": "Llegint {{name}}…"
     },
     "summary": {
       "siteCosts": "Costos d'obra",

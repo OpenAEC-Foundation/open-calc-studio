@@ -928,7 +928,8 @@
     },
     "files": {
       "noImporter": "Није пронађен увозник за .{{extension}} датотеке",
-      "openFailed": "Датотека се не може отворити: {{error}}"
+      "openFailed": "Датотека се не може отворити: {{error}}",
+      "reading": "Учитавање {{name}}…"
     },
     "summary": {
       "siteCosts": "Трошкови градилишта",
