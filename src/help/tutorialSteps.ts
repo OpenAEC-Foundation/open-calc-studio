@@ -134,7 +134,7 @@ function ensureLine(examples: TutorialExamples): string {
 
 const FIRST_ESTIMATE: readonly TutorialStep[] = [
   // The job, and how an exercise works; the work starts on the next card.
-  { id: 'intro', view: 'grid', centre: true },
+  { id: 'intro', view: 'grid' },
   {
     id: 'project',
     ribbonTab: 'home',

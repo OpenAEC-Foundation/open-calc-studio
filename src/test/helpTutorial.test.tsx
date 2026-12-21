@@ -1,7 +1,7 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import HelpTutorial, { NUDGE_MS, SHOW_MS } from '@/components/help/HelpTutorial';
+import HelpTutorial, { NUDGE_MS, SHOW_MS, cornerPlace } from '@/components/help/HelpTutorial';
 import HelpPanel from '@/components/backstage/HelpPanel';
 import { loadHelpContent } from '@/help/preload';
 import { TUTORIALS, onTutorialRequest, openTask, requestTutorial, tutorialOfTopic } from '@/help/tutorial';
@@ -63,8 +63,8 @@ describe('exercise texts', () => {
           const text = words.steps[step.id];
           expect(text.title, `${language}/${step.id}`).toBeTruthy();
           expect(text.text, `${language}/${step.id}`).toBeTruthy();
-          // A step with tasks has a point for each and a word for when all are done; a card to read has neither.
-          expect(!!text.done, `${language}/${step.id}`).toBe(!!step.tasks);
+          // A step with tasks has a point for each; a card to read has no points and no closing line.
+          if (!step.tasks) expect(text.done, `${language}/${step.id}`).toBeUndefined();
           expect(Object.keys(text.tasks ?? {}), `${language}/${step.id}`).toEqual((step.tasks ?? []).map((task) => task.id));
           // The app checks for the words of the job, so a card never offers them as a mere example.
           for (const value of [text.text, ...Object.values(text.tasks ?? {})]) expect(value, `${language}/${step.id}`).not.toMatch(/for example|bijvoorbeeld/i);
@@ -240,7 +240,19 @@ describe('the exercise card', () => {
   /** Past the introduction, at the first task. */
   const begin = async (onClose = () => {}) => { await start(onClose); await click('Next'); };
 
-  it('opens a practice estimate and starts with the job, on a card in the middle', async () => {
+  it('has one place: the lower corner, and just above the part when it would cover it', () => {
+    const card = { width: 340, height: 200 }, view = { width: 1000, height: 700 };
+    expect(cornerPlace(card, view, false, null)).toEqual({ top: 476, left: 636 });
+    expect(cornerPlace(card, view, true, null)).toEqual({ top: 476, left: 24 });
+    // A ribbon button far away: the corner.
+    expect(cornerPlace(card, view, false, { top: 60, left: 900, width: 70, height: 60 })).toEqual({ top: 476, left: 636 });
+    // The total at the bottom: just above it.
+    expect(cornerPlace(card, view, false, { top: 640, left: 200, width: 800, height: 24 })).toEqual({ top: 432, left: 636 });
+    // A part as tall as the window (a dialog): no room above, so the corner.
+    expect(cornerPlace(card, view, false, { top: 8, left: 500, width: 520, height: 680 })).toEqual({ top: 476, left: 636 });
+  });
+
+  it('opens a practice estimate and starts with the job', async () => {
     await start();
     expect(practice()?.id).toBe(s().activeDocumentId);
     expect(card()?.querySelector('.help-tour-count')?.textContent).toBe('Your first estimate · Step 1 of 7');
@@ -342,7 +354,6 @@ describe('the exercise card', () => {
       await act(async () => { vi.advanceTimersByTime(SHOW_MS - 1); });
       expect(nextOff()).toBe(true);
       await act(async () => { vi.advanceTimersByTime(1); });
-      expect(state()).toBeTruthy();
       expect(card()!.querySelectorAll('.help-tutorial-task:not([data-done])')).toHaveLength(0);
       expect(hint()).toBeUndefined();
       expect(button('Show me').disabled).toBe(true);
@@ -367,13 +378,20 @@ describe('the exercise card', () => {
     await click('Next');
     expect(title()).toBe('A chapter');
     expect(hint()).toBe('Click Chapter.');
+    // The pointer is still on Next: its hint waits until the pointer has left the button once.
+    const next = card()!.querySelector('.help-tutorial-next')!;
+    expect(next.classList.contains('help-tutorial-next--quiet')).toBe(true);
+    await act(async () => { next.dispatchEvent(new MouseEvent('pointerout', { bubbles: true, relatedTarget: document.body })); next.dispatchEvent(new MouseEvent('pointerleave', { bubbles: false })); });
+    expect(next.classList.contains('help-tutorial-next--quiet')).toBe(false);
     let chapter = '';
     await act(async () => { chapter = s().addChapter(null); });
     expect(nextOff()).toBe(true);
     expect(points()).toEqual(['✓Click Chapter.', '–Type Floor as its description.']);
     expect(hint()).toBe('Type Floor as its description.');
     await act(async () => { s().updateItem(chapter, 'description', 'floor'); });
-    expect(state()).toBe('The chapter is in the estimate.');
+    // Nothing to add once the points are ticked: no closing line.
+    expect(points()).toEqual(['✓Click Chapter.', '✓Type Floor as its description.']);
+    expect(state()).toBeUndefined();
     expect(nextOff()).toBe(false);
     // Undo it and the task is open again.
     await act(async () => { s().deleteItem(chapter); });

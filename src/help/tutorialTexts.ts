@@ -23,7 +23,7 @@ export interface TutorialStepText {
   text: string;
   /** The points of the step, per task id of `tutorialSteps.ts`. */
   tasks?: Record<string, string>;
-  /** Shown once all points are ticked off. */
+  /** Shown once all points are ticked off, only when it adds something (what Next does, what the line works out as). */
   done?: string;
 }
 
@@ -68,7 +68,6 @@ const en: Record<string, TutorialText> = {
           add: 'Click **{chapter}**.',
           name: 'Type `{exChapter}` as its description.',
         },
-        done: 'The chapter is in the estimate.',
       },
       item: {
         title: 'An estimate item',
@@ -77,7 +76,6 @@ const en: Record<string, TutorialText> = {
           add: 'Click the chapter and then **{item}**.',
           name: 'Type `{exItem}` as its description.',
         },
-        done: 'The item is in the chapter.',
       },
       line: {
         title: 'A calculation line',
@@ -86,7 +84,6 @@ const en: Record<string, TutorialText> = {
           add: 'Click the item and then **{line}**.',
           name: 'Type `{exLine}` as its description.',
         },
-        done: 'The calculation line is under the item.',
       },
       values: {
         title: 'Quantity, unit and price',
@@ -138,7 +135,6 @@ const nl: Record<string, TutorialText> = {
           add: 'Klik op **{chapter}**.',
           name: 'Typ `{exChapter}` als omschrijving.',
         },
-        done: 'Het hoofdstuk staat in de begroting.',
       },
       item: {
         title: 'Een begrotingspost',
@@ -147,7 +143,6 @@ const nl: Record<string, TutorialText> = {
           add: 'Klik op het hoofdstuk en dan op **{item}**.',
           name: 'Typ `{exItem}` als omschrijving.',
         },
-        done: 'De post staat in het hoofdstuk.',
       },
       line: {
         title: 'Een rekenregel',
@@ -156,7 +151,6 @@ const nl: Record<string, TutorialText> = {
           add: 'Klik op de post en dan op **{line}**.',
           name: 'Typ `{exLine}` als omschrijving.',
         },
-        done: 'De rekenregel staat onder de post.',
       },
       values: {
         title: 'Aantal, eenheid en prijs',

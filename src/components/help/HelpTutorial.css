@@ -108,8 +108,10 @@
   background: color-mix(in srgb, var(--theme-content-bg) 22%, transparent);
   font-size: 12px;
 }
-.help-tutorial-next:hover .help-tutorial-hint,
-.help-tutorial-next:focus-within .help-tutorial-hint,
+/* Pointing at the button, or reaching it with the keyboard (not a mouse click,
+   which leaves the focus on it); right after Next it stays quiet. */
+.help-tutorial-next:not(.help-tutorial-next--quiet):hover .help-tutorial-hint,
+.help-tutorial-next:has(:focus-visible) .help-tutorial-hint,
 .help-tutorial-hint--show {
   visibility: visible;
   opacity: 1;

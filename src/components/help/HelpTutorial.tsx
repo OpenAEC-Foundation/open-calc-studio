@@ -10,7 +10,7 @@ import { revealInScrollAreas } from '@/help/commands';
 import { TUTORIALS, openTask, type TutorialEstimate, type TutorialExamples, type TutorialStep } from '@/help/tutorial';
 import { fillTutorialText, openPracticeEstimate, tutorialRoots, tutorialSteps } from '@/help/tutorialSteps';
 import { tutorialText } from '@/help/tutorialTexts';
-import { pageBox, pageScale, placeCard, type Box } from './HelpTour';
+import { pageBox, pageScale, type Box } from './HelpTour';
 import './HelpTour.css';
 import './HelpTutorial.css';
 
@@ -63,6 +63,20 @@ function visiblePart(element: HTMLElement): { top: number; left: number; width: 
   return right > left && bottom > top ? { top, left, width: right - left, height: bottom - top } : null;
 }
 
+/**
+ * The fixed place of the card: the lower corner (left in a right-to-left
+ * language). When the part the step points at lies under that place, the card
+ * goes just above the part instead, if it fits there.
+ */
+export function cornerPlace(card: { width: number; height: number }, view: { width: number; height: number }, rtl: boolean, part: Box | null): { top: number; left: number } {
+  const left = rtl ? EDGE : Math.max(EDGE, view.width - card.width - EDGE);
+  const top = Math.max(EDGE, view.height - card.height - EDGE);
+  const covers = !!part && part.left < left + card.width && part.left + part.width > left
+    && part.top < top + card.height && part.top + part.height > top;
+  if (covers && part.top - 8 - card.height >= EDGE) return { top: part.top - 8 - card.height, left };
+  return { top, left };
+}
+
 /** A place for the card that keeps all of it inside the window. */
 function keepInView(place: { top: number; left: number }, card: { width: number; height: number }, view: { width: number; height: number }): { top: number; left: number } {
   return {
@@ -112,6 +126,9 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
   // Where you dragged the card; it stays there for the rest of the exercise.
   const [moved, setMoved] = useState<{ top: number; left: number } | null>(null);
   const [nudge, setNudge] = useState(false);
+  // After Next the pointer is still on the button of the new step; its hint
+  // waits until the pointer has left the button once.
+  const [quiet, setQuiet] = useState(false);
   // Which tasks were done at the last look at the screen. A task can be about
   // the screen (a dialog that is open), which no change in the estimate
   // announces; a change here draws the card again.
@@ -210,19 +227,16 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
   // A change in the estimate may be the step getting done: look again at once.
   useLayoutEffect(() => { measure(); }, [items, schedule, measure]);
 
-  // Next to the part; in the corner when the part is a dialog (the card would
-  // sit on its fields) or when there is no part to stand next to.
+  // One place for every card: the lower corner, so it does not hop around and
+  // your eye knows where to look. Only when it would cover the part the step is
+  // about (the total at the bottom), it moves up just above that part.
   useLayoutEffect(() => {
     const card = cardRef.current;
     if (!card || !step) return;
     const size = { width: card.offsetWidth, height: card.offsetHeight };
     const view = { width: window.innerWidth / scale, height: window.innerHeight / scale };
     const rtl = getComputedStyle(card).direction === 'rtl';
-    const corner = {
-      top: Math.max(EDGE, view.height - size.height - EDGE),
-      left: rtl ? EDGE : Math.max(EDGE, view.width - size.width - EDGE),
-    };
-    const next = step.centre ? placeCard(null, size, view) : box && !inDialog ? placeCard(box, size, view) : corner;
+    const next = cornerPlace(size, view, rtl, box && !inDialog ? box : null);
     setPosition((current) => (current && current.top === next.top && current.left === next.left ? current : next));
     // A dragged card keeps its place, but never ends up outside the window (a taller card, a smaller window).
     setMoved((current) => {
@@ -230,7 +244,7 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
       const kept = keepInView(current, size, view);
       return kept.top === current.top && kept.left === current.left ? current : kept;
     });
-  }, [box, inDialog, scale, step, done, showing, i18n.language]);
+  }, [box, inDialog, scale, step, done, showing, tasks.length, i18n.language]);
 
   // Dragging: by the heading, so the text of the card can still be selected.
   const drag = useRef<{ dx: number; dy: number } | null>(null);
@@ -262,6 +276,7 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
   }, []);
   // The hint of a click belongs to the step and the state it was about.
   useEffect(() => { setNudge(false); }, [index, missing]);
+  useEffect(() => { setQuiet(index > 0); }, [index]);
 
   if (!step || !words || !practiceId || !practiceOpen) return null;
 
@@ -350,7 +365,7 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
                 <button type="button" className="help-tour-btn" disabled={done || showing} onClick={showMe}>{t('tutorialShow')}</button>
               )}
               {/* Not `disabled`: the button must take the pointer and the keyboard, so it can say what is missing. */}
-              <span className="help-tutorial-next">
+              <span className={`help-tutorial-next${quiet ? ' help-tutorial-next--quiet' : ''}`} onPointerLeave={() => setQuiet(false)}>
                 <button
                   type="button"
                   className="help-tour-btn help-tour-primary"

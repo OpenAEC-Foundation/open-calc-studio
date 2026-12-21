@@ -58,8 +58,6 @@ export interface TutorialStep {
   show?: (examples: TutorialExamples) => void;
   /** Tidies up before the next step (closes the dialog the step was about). */
   leave?: () => void;
-  /** A card to read before the work starts: in the middle of the window instead of a corner. */
-  centre?: boolean;
 }
 
 /** The first task of the step that is still open; null when the step is done or is a card to read. */
