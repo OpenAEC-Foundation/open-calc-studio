@@ -133,20 +133,20 @@ export const ProjectInfoSettings: React.FC = () => {
         </div>
         <div style={{ marginTop: 10 }}>
           <label className="prop-label" htmlFor="project-country">{t('projectInfo.country')}</label>
-          <select id="project-country" className="prop-input" value={country ?? ''} aria-describedby="project-country-help" onChange={(e) => chooseProjectCountry(e.target.value)}>
+          <select id="project-country" className="prop-input" value={country ?? ''} title={t('projectInfo.countryHelp')} aria-describedby={country && !taxDefaultsOf(country) ? 'project-country-help' : undefined} onChange={(e) => chooseProjectCountry(e.target.value)}>
             <option value="">{t('projectInfo.countryNone')}</option>
             {countries.map(o => <option key={o.code} value={o.code}>{o.label}</option>)}
           </select>
-          <div id="project-country-help" style={{ marginTop: 4, color: 'var(--theme-text-secondary)', fontSize: 11 }}>
-            {country && !taxDefaultsOf(country)
-              ? t('projectInfo.countryNoTax', { country: countryName(country, i18n.language) })
-              : t('projectInfo.countryHelp')}
-          </div>
+          {/* Only the warning stays visible; the general explanation is the select's hover text. */}
+          {country && !taxDefaultsOf(country) && (
+            <div id="project-country-help" style={{ marginTop: 4, color: 'var(--theme-text-secondary)', fontSize: 11 }}>
+              {t('projectInfo.countryNoTax', { country: countryName(country, i18n.language) })}
+            </div>
+          )}
         </div>
         <div style={{ marginTop: 10 }}>
           <label className="prop-label" htmlFor="project-currency">{t('projectInfo.currency')}</label>
-          <CurrencyPicker id="project-currency" value={safeCurrency(schedule.currency)} options={options} onChange={changeCurrency} describedBy={schedule.budgetExchange ? 'project-currency-help project-currency-warning' : 'project-currency-help'} />
-          <div id="project-currency-help" style={{ marginTop: 4, color: 'var(--theme-text-secondary)', fontSize: 11 }}>{t('projectInfo.currencyHelp')}</div>
+          <CurrencyPicker id="project-currency" value={safeCurrency(schedule.currency)} options={options} onChange={changeCurrency} describedBy={schedule.budgetExchange ? 'project-currency-warning' : undefined} title={t('projectInfo.currencyHelp')} />
           {schedule.budgetExchange && (
             // Terug-exporteren naar het bronbestand weigert een andere valuta (xmlBudget.ts).
             <div id="project-currency-warning" role="note" style={{ marginTop: 6, paddingLeft: 6, borderLeft: '3px solid var(--theme-accent)', color: 'var(--theme-text)', fontSize: 11 }}>

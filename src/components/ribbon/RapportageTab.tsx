@@ -188,65 +188,64 @@ export default function RapportageTab() {
 
       <Modal open={showProps} onClose={() => setShowProps(false)} title={t('rapportage.propsModalTitle')} className="rapport-props-dialog">
         <div className="rapport-props">
-          <label className="rapport-props-row">
+          <label className="rapport-props-row" title={t('rapportage.propShowQuantitiesHelp')}>
             <input
               type="checkbox"
+              title={t('rapportage.propShowQuantitiesHelp')}
               checked={reportShowQuantities}
               onChange={toggleReportShowQuantities}
             />
             <span>
               <strong>{t('rapportage.propShowQuantities')}</strong>
-              <em>{t('rapportage.propShowQuantitiesHelp')}</em>
             </span>
           </label>
-          <label className="rapport-props-row">
+          <label className="rapport-props-row" title={t('rapportage.propMarkChangesHelp')}>
             <input
               type="checkbox"
+              title={t('rapportage.propMarkChangesHelp')}
               checked={!!schedule.reportShowChanges}
               onChange={() => setReportShowChanges(!schedule.reportShowChanges)}
             />
             <span>
               <strong>{t('rapportage.propMarkChanges')}</strong>
-              <em>{t('rapportage.propMarkChangesHelp')}</em>
             </span>
           </label>
-          <label className="rapport-props-row">
+          <label className="rapport-props-row" title={t('rapportage.propChapterTotalsOnlyHelp')}>
             <input
               type="checkbox"
+              title={t('rapportage.propChapterTotalsOnlyHelp')}
               checked={!!schedule.reportChapterTotalsOnly}
               onChange={() => setSchedule({ reportChapterTotalsOnly: !schedule.reportChapterTotalsOnly })}
             />
             <span>
               <strong>{t('rapportage.propChapterTotalsOnly')}</strong>
-              <em>{t('rapportage.propChapterTotalsOnlyHelp')}</em>
             </span>
           </label>
-          <label className="rapport-props-row">
+          <label className="rapport-props-row" title={t('rapportage.propShowVerrekenbaarHelp')}>
             <input
               type="checkbox"
+              title={t('rapportage.propShowVerrekenbaarHelp')}
               checked={schedule.reportShowVerrekenbaar !== false}
               onChange={() => setSchedule({ reportShowVerrekenbaar: schedule.reportShowVerrekenbaar === false ? undefined : false })}
             />
             <span>
               <strong>{t('rapportage.propShowVerrekenbaar')}</strong>
-              <em>{t('rapportage.propShowVerrekenbaarHelp')}</em>
             </span>
           </label>
-          <label className="rapport-props-row">
+          <label className="rapport-props-row" title={t('rapportage.propAmountsSubtotalsOnlyHelp')}>
             <input
               type="checkbox"
+              title={t('rapportage.propAmountsSubtotalsOnlyHelp')}
               checked={!!schedule.reportAmountsSubtotalsOnly}
               onChange={() => setSchedule({ reportAmountsSubtotalsOnly: !schedule.reportAmountsSubtotalsOnly })}
             />
             <span>
               <strong>{t('rapportage.propAmountsSubtotalsOnly')}</strong>
-              <em>{t('rapportage.propAmountsSubtotalsOnlyHelp')}</em>
             </span>
           </label>
-          <div className="rapport-props-row" style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+          <div className="rapport-props-row" title={t('rapportage.propHeaderHelp')} style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
             <span style={{ minWidth: 120 }}>
               <strong>{t('rapportage.propHeader')}</strong>
-              <em style={{ display: 'block' }}>{t('rapportage.propHeaderHelp')}</em>
             </span>
             <label style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 11 }}>
               {t('rapportage.height')}
