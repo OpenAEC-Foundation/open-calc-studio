@@ -9,6 +9,7 @@ import { addPracticeLibrary, currentEstimate, fillTutorialText, openPracticeEsti
 import { TUTORIAL_LANGUAGES, tutorialText } from '@/help/tutorialTexts';
 import { useAppStore } from '@/state/appStore';
 import { estimateTotals } from '@/services/grid/estimateTotals';
+import { chooseProjectCountry } from '@/services/project/projectCountry';
 import i18next from '@/i18n/config';
 
 const initial = useAppStore.getState();
@@ -147,6 +148,9 @@ describe('the steps of "Your first estimate"', () => {
     expect(line).toMatchObject({ resourceType: 'materiaal', quantity: 3.6, unit: 'm³', normUnitPrice: 120 });
     expect(line.total).toBeCloseTo(432, 2);
     expect(chapter.total).toBeCloseTo(432, 2);
+    // Only VAT on top, as the last card says: the country came with the project data.
+    const vat = s().items.find((item) => item.rowType === 'staart_btw')!;
+    expect(estimateTotals(s().items).excl + vat.total).toBeCloseTo(522.72, 2);
     expect(s().documents.find((doc) => doc.id === s().activeDocumentId)?.isModified).toBe(true);
     // The last "Show me" is one step back.
     s().setItems(s().undo()!);
@@ -186,6 +190,12 @@ describe('the steps of "Your first estimate"', () => {
     s().setSchedule({ projectName: '  jansen   EXTENSION ' });
     expect(missing('project')).toBe('client');
     s().setSchedule({ client: 'Mrs Jansen' });
+    // The country sets the VAT; choosing it asks nothing in the practice estimate.
+    expect(missing('project')).toBe('country');
+    const ask = vi.spyOn(window, 'confirm');
+    chooseProjectCountry('NL');
+    expect(ask).not.toHaveBeenCalled();
+    expect(s().items.find((item) => item.rowType === 'staart_btw')?.staartPercentage).toBe(21);
     expect(missing('project')).toBeNull();
     // Closing the window afterwards does not open the step again.
     dialog.remove();
@@ -358,7 +368,7 @@ describe('the steps of "Measuring the walls"', () => {
     s().setGridView('inschrijfstaat');
     start();
     expect(s().gridView).toBe('wpcalc');
-    const markups = currentEstimate().items.filter((item) => item.rowType.startsWith('staart_') && item.quantity !== null);
+    const markups = currentEstimate().items.filter((item) => item.rowType.startsWith('staart_') && !item.rowType.startsWith('staart_btw') && item.quantity !== null);
     expect(markups.length).toBeGreaterThan(0);
     expect(markups.every((item) => item.quantity === 0)).toBe(true);
   });
@@ -590,9 +600,9 @@ describe('the exercise card', () => {
   it('gives the first task as points that are ticked off; Next waits and says which point is next', async () => {
     await begin();
     expect(title()).toBe('Project data');
-    expect(points()).toEqual(['–Click Project details on the tab Budget.', '–Type Jansen extension under Project name.', '–Type Mrs Jansen under Client.']);
+    expect(points()).toEqual(['–Click Project details on the tab Budget.', '–Type Jansen extension under Project name.', '–Type Mrs Jansen under Client.', '–Choose Netherlands under Country.']);
     // What to type stands out.
-    expect([...card()!.querySelectorAll('.help-tutorial-task code')].map((el) => el.textContent)).toEqual(['Jansen extension', 'Mrs Jansen']);
+    expect([...card()!.querySelectorAll('.help-tutorial-task code')].map((el) => el.textContent)).toEqual(['Jansen extension', 'Mrs Jansen', 'Netherlands']);
     // Nothing is reported while the step is open; the hint on the Next button is the first open point.
     expect(state()).toBeUndefined();
     expect(nextOff()).toBe(true);
@@ -617,12 +627,14 @@ describe('the exercise card', () => {
     // The hint follows what you do: one point at a time.
     await click('Next');
     await act(async () => { s().setSchedule({ projectName: 'Jansen extension' }); });
-    expect(points().map((point) => point![0])).toEqual(['✓', '✓', '–']);
+    expect(points().map((point) => point![0])).toEqual(['✓', '✓', '–', '–']);
     expect(tip().textContent).toBe('Type Mrs Jansen under Client.');
     expect(tip().classList.contains('help-tutorial-hint--show')).toBe(false);
     await act(async () => { s().setSchedule({ client: 'Mrs Jansen' }); });
-    expect(points().map((point) => point![0])).toEqual(['✓', '✓', '✓']);
-    expect(state()).toBe('Country and currency are in this window too, for later. Next closes it.');
+    expect(points().map((point) => point![0])).toEqual(['✓', '✓', '✓', '–']);
+    await act(async () => { chooseProjectCountry('NL'); });
+    expect(points().map((point) => point![0])).toEqual(['✓', '✓', '✓', '✓']);
+    expect(state()).toBe('The country sets the VAT: 21 % in the Netherlands. Next closes the window.');
     expect(card()!.querySelector('.help-tutorial-hint')).toBeNull();
     expect(nextOff()).toBe(false);
   });

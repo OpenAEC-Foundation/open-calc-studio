@@ -7,6 +7,8 @@ import { newMeasurementLine } from '@/services/measurement/measurementLines';
 import { effectiveTarieven } from '@/services/calculation/calculator';
 import { perUnitNorm } from '@/services/grid/perUnit';
 import { formatUnit } from '@/i18n/formatUnit';
+import { chooseProjectCountry, projectCountryOf } from '@/services/project/projectCountry';
+import { countryName } from '@/utils/countries';
 import { fillTourText } from './tour';
 import type { TutorialEstimate, TutorialExamples, TutorialFinder, TutorialStep, TutorialTask } from './tutorial';
 import { tutorialText } from './tutorialTexts';
@@ -24,6 +26,12 @@ import { requestRibbonTab } from '@/components/ribbon/ribbonCommands';
  */
 
 const store = () => useAppStore.getState();
+
+/** The country of the job: Mrs Jansen lives in the Netherlands, so 21 % VAT and euros. */
+const PRACTICE_COUNTRY = 'NL';
+const TAX_ROWS: ReadonlySet<string> = new Set(['staart_btw', 'staart_btw_laag']);
+/** Chooses the country as the project window does, without its questions (the practice estimate has nothing of its own to keep). */
+const setPracticeCountry = () => chooseProjectCountry(PRACTICE_COUNTRY, () => true, () => true);
 
 /** The estimate that is open right now, as the checks see it. */
 export function currentEstimate(): TutorialEstimate {
@@ -170,11 +178,14 @@ const FIRST_ESTIMATE: readonly TutorialStep[] = [
       { id: 'open', done: (estimate, examples) => !!find('.project-data-dialog') || (projectNamed(estimate, examples) && clientNamed(estimate, examples)) },
       { id: 'name', done: projectNamed },
       { id: 'client', done: clientNamed },
+      // The country sets the VAT (and the currency): 21 % in the Netherlands.
+      { id: 'country', done: (estimate) => projectCountryOf(estimate.schedule) === PRACTICE_COUNTRY },
     ],
     show: (examples) => {
       if (!find('.project-data-dialog')) find('[data-help-id="home.projectData"]')?.click();
       const state = store();
       state.setSchedule({ projectName: examples.project, client: examples.client });
+      setPracticeCountry();
       state.updateDocument(state.activeDocumentId, { isModified: true });
     },
     leave: () => find('.project-data-dialog .modal-close-btn')?.click(),
@@ -907,11 +918,10 @@ const HOURS: readonly TutorialStep[] = [
     tasks: [
       { id: 'overhead', targets: [css(`[data-markup="${OVERHEAD.rowType}"]`)], done: (estimate) => sameNumber(markupOf(estimate, OVERHEAD.rowType)?.staartPercentage, OVERHEAD.percentage) },
       { id: 'profit', targets: [css(`[data-markup="${PROFIT.rowType}"]`)], done: (estimate) => sameNumber(markupOf(estimate, PROFIT.rowType)?.staartPercentage, PROFIT.percentage) },
-      { id: 'vat', targets: [css(`[data-markup="${VAT.rowType}"]`)], done: (estimate) => sameNumber(markupOf(estimate, VAT.rowType)?.staartPercentage, VAT.percentage) },
     ],
     show: () => {
       undoable(String(i18next.t('tutorialShow', { ns: 'help' })));
-      for (const markup of [OVERHEAD, PROFIT, VAT]) {
+      for (const markup of [OVERHEAD, PROFIT]) {
         const row = markupOf(currentEstimate(), markup.rowType);
         if (row) store().updateItem(row.id, 'staartPercentage', markup.percentage);
       }
@@ -968,6 +978,7 @@ const PREPARE: Record<string, (language: string) => void> = {
   measurement: (language) => {
     const first = tutorialText('first-estimate', language)!.examples;
     const state = store();
+    setPracticeCountry();
     // Measurement lines are not in the tender view (Inschrijfstaat).
     // (The views of MEASUREMENT_VIEWS in MeasurementLinesBlock, not imported: that pulls in the grid.)
     if (!['st', 'wpcalc', 'simple'].includes(state.gridView)) state.setGridView('wpcalc');
@@ -1042,9 +1053,12 @@ export function openPracticeEstimate(): string {
   let fileName = base;
   for (let n = 2; taken.has(fileName); n++) fileName = `${base} ${n}`;
   store().addDocument({ id, filePath: null, fileName, isModified: false, items: createDefaultItems() });
-  // The markups and taxes start at 0, so the total at the bottom is what the cards add up; a later exercise sets them.
-  // (After addDocument: a new estimate gets the rates of its country there.)
-  store().setItems(store().items.map((item) => item.rowType.startsWith('staart_') && item.quantity !== null ? { ...item, quantity: 0, staartPercentage: 0 } : item));
+  // The markups start at 0, so the total at the bottom is what the cards add up plus VAT; a later exercise sets them.
+  // (After addDocument: a new estimate gets the rates of its country there.) The VAT stays: choosing the
+  // country in the first exercise sets it, and a VAT of 0 would make the app ask whether to replace it.
+  store().setItems(store().items.map((item) => item.rowType.startsWith('staart_') && !TAX_ROWS.has(item.rowType) && item.quantity !== null ? { ...item, quantity: 0, staartPercentage: 0 } : item));
+  // No country yet: the first exercise chooses it.
+  store().setSchedule({ country: undefined });
   store().updateDocument(id, { isModified: false });
   return id;
 }
@@ -1081,6 +1095,8 @@ export function tutorialLabels(): Record<string, string> {
     // The rate of group A as it is now in the open estimate (64 in a new one), as the app writes amounts.
     rateA: new Intl.NumberFormat(i18next.language || 'en', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(effectiveTarieven(store().schedule).A ?? 0),
     hoursView: t('common', 'workspace.shell.hours'),
+    country: t('common', 'projectInfo.country'),
+    netherlands: countryName(PRACTICE_COUNTRY, i18next.language || 'en'),
     hourUnit: formatUnit('uur'),
     // (The Dutch label has a soft hyphen for the ribbon: not on a card.)
     reportsView: t('common', 'workspace.shell.report'),

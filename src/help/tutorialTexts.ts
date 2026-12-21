@@ -58,8 +58,9 @@ const en: Record<string, TutorialText> = {
           open: 'Click **{projectData}** on the tab **{home}**.',
           name: 'Type `{exProject}` under **{projectName}**.',
           client: 'Type `{exClient}` under **{client}**.',
+          country: 'Choose `{netherlands}` under **{country}**.',
         },
-        done: 'Country and currency are in this window too, for later. **{next}** closes it.',
+        done: 'The country sets the VAT: 21 % in the Netherlands. **{next}** closes the window.',
       },
       chapter: {
         title: 'A chapter',
@@ -103,7 +104,7 @@ const en: Record<string, TutorialText> = {
       },
       total: {
         title: 'The total',
-        text: 'The concrete costs 432: the first figure for Mrs Jansen. It counts up into the item, the chapter and the total at the bottom. The markups are at 0 here; they come in a later exercise.\n\nYou save a real estimate with `Ctrl+S`. You can close this practice estimate.',
+        text: 'The concrete costs 432: the first figure for Mrs Jansen. It counts up into the item, the chapter and the total at the bottom: 522.72 with 21 % VAT. The markups are at 0 here; they come in a later exercise.\n\nYou save a real estimate with `Ctrl+S`. You can close this practice estimate.',
       },
     },
   },
@@ -303,11 +304,10 @@ const en: Record<string, TutorialText> = {
       },
       markups: {
         title: 'The markups',
-        text: 'They were 0 here. Now the contractor\'s share goes on top, and the VAT.',
+        text: 'They were 0 here. Now the contractor\'s share goes on top; the VAT came with the country.',
         tasks: {
           overhead: 'Type `{exOverhead}` at **{overhead}**: office, van and tools.',
           profit: 'Type `{exProfit}` at **{profit}**: what the contractor earns.',
-          vat: 'Type `{exVat}` at **{vat}**: Mrs Jansen pays VAT.',
         },
       },
       total: {
@@ -330,7 +330,7 @@ const en: Record<string, TutorialText> = {
         text: 'The report for the client is the contract sum.',
         tasks: {
           view: 'Click **{reportsView}** on the left.',
-          report: 'Click **{clientReport}** on the tab **{reportsTab}**.',
+          report: 'Click **{clientReport}** on the tab **{reportsTab}**. The button that is already shaded is the report open now.',
         },
       },
       short: {
@@ -370,8 +370,9 @@ const nl: Record<string, TutorialText> = {
           open: 'Klik op het tabblad **{home}** op **{projectData}**.',
           name: 'Typ `{exProject}` bij **{projectName}**.',
           client: 'Typ `{exClient}` bij **{client}**.',
+          country: 'Kies `{netherlands}` bij **{country}**.',
         },
-        done: 'Land en valuta staan ook in dit venster, voor later. **{next}** sluit het.',
+        done: 'Het land zet de btw goed: 21 % in Nederland. **{next}** sluit het venster.',
       },
       chapter: {
         title: 'Een hoofdstuk',
@@ -415,7 +416,7 @@ const nl: Record<string, TutorialText> = {
       },
       total: {
         title: 'Het totaal',
-        text: 'Het beton kost 432: het eerste bedrag voor mevrouw Jansen. Het telt door in de post, het hoofdstuk en het totaal onderaan. De opslagen staan hier op 0; die komen in een latere oefening.\n\nEen echte begroting sla je op met `Ctrl+S`. Deze oefenbegroting kun je sluiten.',
+        text: 'Het beton kost 432: het eerste bedrag voor mevrouw Jansen. Het telt door in de post, het hoofdstuk en het totaal onderaan: 522,72 met 21 % btw. De opslagen staan hier op 0; die komen in een latere oefening.\n\nEen echte begroting sla je op met `Ctrl+S`. Deze oefenbegroting kun je sluiten.',
       },
     },
   },
@@ -615,11 +616,10 @@ const nl: Record<string, TutorialText> = {
       },
       markups: {
         title: 'De opslagen',
-        text: 'Die stonden hier op 0. Nu komt het deel van de aannemer erbij, en de btw.',
+        text: 'Die stonden hier op 0. Nu komt het deel van de aannemer erbij; de btw kwam met het land.',
         tasks: {
           overhead: 'Typ `{exOverhead}` bij **{overhead}**: kantoor, bus en gereedschap.',
           profit: 'Typ `{exProfit}` bij **{profit}**: wat de aannemer verdient.',
-          vat: 'Typ `{exVat}` bij **{vat}**: mevrouw Jansen betaalt btw.',
         },
       },
       total: {
@@ -642,7 +642,7 @@ const nl: Record<string, TutorialText> = {
         text: 'Het rapport voor de opdrachtgever is de aanneemsom.',
         tasks: {
           view: 'Klik links op **{reportsView}**.',
-          report: 'Klik op **{clientReport}** op het tabblad **{reportsTab}**.',
+          report: 'Klik op **{clientReport}** op het tabblad **{reportsTab}**. De knop die al gekleurd is, is het rapport dat nu openstaat.',
         },
       },
       short: {
