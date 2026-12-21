@@ -257,7 +257,7 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
                   <tbody>
                     {evaluation.lines.map((line) => (
                       <tr key={line.id}>
-                        <td title={resourceTypeLabel(line.resourceType, t)}>{line.description}{line.indicative && <span className="cost-recipe-mark" aria-hidden="true"> *</span>}</td>
+                        <td title={resourceTypeLabel(line.resourceType, t)}>{line.description}{line.indicative && <span className="cost-recipe-mark" aria-hidden="true">{"\u00a0*"}</span>}</td>
                         <td className="num">{quantity(line.quantity)} {formatUnit(line.unit, t)}</td>
                         <td className="num muted">{money(line.unitPrice)}</td>
                         <td className="num">{money(line.amount)}</td>
