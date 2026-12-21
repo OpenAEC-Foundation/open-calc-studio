@@ -295,7 +295,8 @@ function walls(estimate: TutorialEstimate, examples: TutorialExamples): WallProg
   const under = (parent: CostItem | undefined, rowType: RowType) =>
     parent ? estimate.items.filter((row) => row.parentId === parent.id && row.rowType === rowType) : [];
   // The chapter of the floor is the first exercise; any other chapter can become the walls.
-  const chapter = pick(estimate.items.filter((row) => row.rowType === 'chapter' && !sameWords(row.description, examples.floor)), examples.chapter);
+  const floor = examples.floor ?? tutorialText('first-estimate', 'en')!.examples.chapter;
+  const chapter = pick(estimate.items.filter((row) => row.rowType === 'chapter' && !sameWords(row.description, floor)), examples.chapter);
   const post = pick(under(chapter.row, 'begrotingspost'), examples.post);
   const postNamed = chapter.named && post.named;
   const line = pick(under(post.row, 'regel'), examples.line);
@@ -319,6 +320,8 @@ function wallLine(job: WallProgress, examples: TutorialExamples, key: WallKey): 
 function wrongFields(line: MeasurementLine | undefined, key: WallKey): string[] {
   const wall = WALLS.find((each) => each.key === key)!;
   if (!line) return ['count', 'length', 'height'];
+  // A formula for the whole line, or a subtotal, is not a wall: Show me makes it plain again.
+  if (line.expression || line.subtotal || (line.extra && Object.keys(line.extra).length)) return ['count'];
   return [
     !sameNumber(line.count, wall.count) && 'count',
     !sameNumber(line.length, wall.length) && 'length',
@@ -365,21 +368,27 @@ function ensureWallsPost(examples: TutorialExamples): string {
   return id;
 }
 
-/** The measurement lines up to and including `upTo`, as the cards ask for them; lines you typed right stay as they are. */
+/**
+ * The measurement lines up to and including `upTo`, as the cards ask for them.
+ * Each is made plain (no formula, shape or subtotal, which would change what
+ * it adds up to) and keeps its place; a wall of a later card that you already
+ * typed stays. Anything else goes, so the lines add up to what the cards say.
+ */
 function ensureWalls(examples: TutorialExamples, upTo: WallKey | null): string {
   const postId = ensureWallsPost(examples);
   const job = walls(currentEstimate(), examples);
   const count = upTo ? WALLS.findIndex((wall) => wall.key === upTo) + 1 : 0;
-  const wanted = WALLS.slice(0, count).map((wall) => {
-    const line = wallLine(job, examples, wall.key);
-    return {
-      ...(line ?? newMeasurementLine()),
-      description: examples[wall.key], count: wall.count, length: wall.length, width: null, height: wall.height,
-    } as MeasurementLine;
-  });
+  const wanted = WALLS.slice(0, count).map((wall): MeasurementLine => ({
+    id: wallLine(job, examples, wall.key)?.id ?? newMeasurementLine().id,
+    description: examples[wall.key], count: wall.count, length: wall.length, width: null, height: wall.height,
+  }));
+  const later = WALLS.slice(count)
+    .map((wall) => job.lines.find((line) => sameWords(line.description, examples[wall.key])))
+    .filter((line): line is MeasurementLine => !!line && !wanted.some((each) => each.id === line.id));
   // Meetregel makes the first, still empty line.
-  const lines = wanted.length ? wanted : job.lines.length ? [...job.lines] : [newMeasurementLine()];
-  store().setMeasurementLines(postId, lines);
+  const lines = wanted.length ? [...wanted, ...later] : job.lines.length ? [...job.lines] : [newMeasurementLine()];
+  const post = currentEstimate().items.find((row) => row.id === postId);
+  store().setMeasurementLines(postId, lines, post?.measurementColumns?.length ? [] : undefined);
   return postId;
 }
 
@@ -470,6 +479,11 @@ const MEASUREMENT: readonly TutorialStep[] = [
       undoable(String(i18next.t('tutorialShow', { ns: 'help' })));
       store().revealItem(ensureWalls(examples, wall.key));
     },
+    // After the last wall the lines fold in: the item shows the 29 m² they add up to.
+    leave: index === WALLS.length - 1 ? () => {
+      const post = walls(currentEstimate(), tutorialText('measurement', i18next.language || 'en')!.examples).post;
+      if (post?.measurementLines?.length && !post.measurementLinesCollapsed) store().toggleMeasurementLines(post.id);
+    } : undefined,
   })),
   {
     id: 'line',
@@ -531,6 +545,9 @@ const PREPARE: Record<string, (language: string) => void> = {
   measurement: (language) => {
     const first = tutorialText('first-estimate', language)!.examples;
     const state = store();
+    // Measurement lines are not in the tender view (Inschrijfstaat).
+    // (The views of MEASUREMENT_VIEWS in MeasurementLinesBlock, not imported: that pulls in the grid.)
+    if (!['st', 'wpcalc', 'simple'].includes(state.gridView)) state.setGridView('wpcalc');
     state.setSchedule({ projectName: first.project, client: first.client });
     const id = ensureLine(first);
     state.updateItem(id, 'resourceType', EXAMPLE_TYPE);
@@ -570,6 +587,10 @@ export function openPracticeEstimate(): string {
   let fileName = base;
   for (let n = 2; taken.has(fileName); n++) fileName = `${base} ${n}`;
   store().addDocument({ id, filePath: null, fileName, isModified: false, items: createDefaultItems() });
+  // The markups and taxes start at 0, so the total at the bottom is what the cards add up; a later exercise sets them.
+  // (After addDocument: a new estimate gets the rates of its country there.)
+  store().setItems(store().items.map((item) => item.rowType.startsWith('staart_') && item.quantity !== null ? { ...item, quantity: 0, staartPercentage: 0 } : item));
+  store().updateDocument(id, { isModified: false });
   return id;
 }
 

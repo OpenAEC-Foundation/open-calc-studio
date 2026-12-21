@@ -325,6 +325,41 @@ describe('the steps of "Measuring the walls"', () => {
     expect(wallsPost().quantity).toBeCloseTo(29, 2);
     set({ count: 1 }, 2);
     expect(missing('line')).toBe('sum');
+    // "Show me" makes the lines plain again: a formula would keep the sum wrong.
+    set({ expression: '100' }, 0);
+    expect(missing('back')).toBe('sizes');
+    byId.line.show!(en);
+    expect(missing('line')).toBeNull();
+    expect(wallsPost().measurementLines!.some((each) => each.expression)).toBe(false);
+  });
+
+  it('"Show me" on a wall keeps a later wall you already typed', () => {
+    start();
+    byId.start.show!(en);
+    const post = wallsPost();
+    const door = { id: 'door', description: 'Sliding door', count: -1, length: 3, width: null, height: 2 };
+    s().setMeasurementLines(post.id, [...wallsPost().measurementLines!, door]);
+    byId.sides.show!(en);
+    expect(wallsPost().measurementLines!.map((line) => line.description)).toEqual(['Back wall', 'Side walls', 'Sliding door']);
+    expect(missing('door')).toBeNull();
+  });
+
+  it('folds the lines in when you go on from the last wall', () => {
+    start();
+    byId.door.show!(en);
+    expect(wallsPost().measurementLinesCollapsed).toBeFalsy();
+    byId.door.leave!();
+    expect(wallsPost().measurementLinesCollapsed).toBe(true);
+    expect(wallsPost().quantity).toBeCloseTo(29, 2);
+  });
+
+  it('starts in a view with measurement lines, and with the markups at 0', () => {
+    s().setGridView('inschrijfstaat');
+    start();
+    expect(s().gridView).toBe('wpcalc');
+    const markups = currentEstimate().items.filter((item) => item.rowType.startsWith('staart_') && item.quantity !== null);
+    expect(markups.length).toBeGreaterThan(0);
+    expect(markups.every((item) => item.quantity === 0)).toBe(true);
   });
 });
 
@@ -458,6 +493,12 @@ describe('the exercise card', () => {
       expect(nextOff()).toBe(false);
       await click('Next');
     }
+    // Back goes one card back, with its points still ticked off; the first card has no Back.
+    expect(title()).toBe('The total');
+    await click('Back');
+    expect(title()).toBe('Quantity, unit and price');
+    expect(nextOff()).toBe(false);
+    await click('Next');
     // The last card is one to read: nothing to check, nothing to show.
     expect(title()).toBe('The total');
     expect(state()).toBeUndefined();

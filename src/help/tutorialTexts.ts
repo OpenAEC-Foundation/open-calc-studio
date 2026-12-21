@@ -103,7 +103,7 @@ const en: Record<string, TutorialText> = {
       },
       total: {
         title: 'The total',
-        text: 'The concrete costs 432: the first figure for Mrs Jansen. It counts up into the item, the chapter and the total at the bottom, which also holds the markups.\n\nYou save a real estimate with `Ctrl+S`. You can close this practice estimate.',
+        text: 'The concrete costs 432: the first figure for Mrs Jansen. It counts up into the item, the chapter and the total at the bottom. The markups are at 0 here; they come in a later exercise.\n\nYou save a real estimate with `Ctrl+S`. You can close this practice estimate.',
       },
     },
   },
@@ -161,13 +161,13 @@ const en: Record<string, TutorialText> = {
       },
       door: {
         title: 'The sliding door',
-        text: 'The door is 3 m wide and 2 m high. A count of −1 takes it off.',
+        text: 'The opening is 3 m long and 2 m high. A count of −1 takes it off.',
         tasks: {
           add: 'Click **{addLine}**.',
           name: 'Type `{exDoor}` as its description.',
           sizes: 'Type `-1` under **{count}**, `3` under **{length}** and `2` under **{height}**.',
         },
-        done: '15 + 20 − 6 = 29 m²: the quantity of the item.',
+        done: '15 + 20 − 6 = 29 m²: the door is off. **{next}** folds the lines in; the item keeps the 29 m².',
       },
       line: {
         title: 'A calculation line',
@@ -265,7 +265,7 @@ const nl: Record<string, TutorialText> = {
       },
       total: {
         title: 'Het totaal',
-        text: 'Het beton kost 432: het eerste bedrag voor mevrouw Jansen. Het telt door in de post, het hoofdstuk en het totaal onderaan, waar ook de opslagen in zitten.\n\nEen echte begroting sla je op met `Ctrl+S`. Deze oefenbegroting kun je sluiten.',
+        text: 'Het beton kost 432: het eerste bedrag voor mevrouw Jansen. Het telt door in de post, het hoofdstuk en het totaal onderaan. De opslagen staan hier op 0; die komen in een latere oefening.\n\nEen echte begroting sla je op met `Ctrl+S`. Deze oefenbegroting kun je sluiten.',
       },
     },
   },
@@ -323,13 +323,13 @@ const nl: Record<string, TutorialText> = {
       },
       door: {
         title: 'De schuifpui',
-        text: 'De pui is 3 m breed en 2 m hoog. Aantal −1 trekt hem eraf.',
+        text: 'Het gat is 3 m lang en 2 m hoog. Aantal −1 trekt het eraf.',
         tasks: {
           add: 'Klik op **{addLine}**.',
           name: 'Typ `{exDoor}` als omschrijving.',
           sizes: 'Typ `-1` bij **{count}**, `3` bij **{length}** en `2` bij **{height}**.',
         },
-        done: '15 + 20 − 6 = 29 m²: de hoeveelheid van de post.',
+        done: '15 + 20 − 6 = 29 m²: de pui is eraf. **{next}** klapt de meetregels in; de post houdt de 29 m².',
       },
       line: {
         title: 'Een rekenregel',

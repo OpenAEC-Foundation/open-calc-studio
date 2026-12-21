@@ -315,15 +315,21 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
     if (last) end(true);
     else setIndex(index + 1);
   };
+  // Back to the card before: its points stay ticked off when they are still done.
+  const back = () => { setNudge(false); setQuiet(false); setIndex(index - 1); };
   // The cross stops the exercise; on the last card there is nothing left to do, so it counts as done.
   const close = () => end(last && done);
+  // A row or cell of the grid is a thin strip between other rows: the ring hugs it and tints it, instead of reaching into the rows around it.
+  const thin = !!box && box.height <= 32;
+  const padX = thin ? 2 : 4;
+  const padY = thin ? 1 : 4;
 
   return createPortal(
     <>
       {box && inPractice && (
         <div
-          className={`help-tutorial-ring${showing ? ' help-tutorial-ring--press' : ''}`}
-          style={{ top: box.top - 4, left: box.left - 4, width: box.width + 8, height: box.height + 8 }}
+          className={`help-tutorial-ring${thin ? ' help-tutorial-ring--line' : ''}${showing ? ' help-tutorial-ring--press' : ''}`}
+          style={{ top: box.top - padY, left: box.left - padX, width: box.width + 2 * padX, height: box.height + 2 * padY }}
         />
       )}
       <section
@@ -366,6 +372,9 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
               <p className="help-tutorial-state" role="status">{renderInline(fill(text.done))}</p>
             )}
             <div className="help-tour-actions help-tutorial-actions">
+              {index > 0 && (
+                <button type="button" className="help-tutorial-back" onClick={back}>{t('tourBack')}</button>
+              )}
               {step.show && (
                 <button type="button" className="help-tour-btn" disabled={done || showing} onClick={showMe}>{t('tutorialShow')}</button>
               )}

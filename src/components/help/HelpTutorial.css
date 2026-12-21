@@ -24,6 +24,10 @@
   pointer-events: none;
   transition: top 0.2s ease, left 0.2s ease, width 0.2s ease, height 0.2s ease;
 }
+.help-tutorial-ring--line {
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--theme-accent) 8%, transparent);
+}
 /* "Show me": the part lights up before the app does the step. */
 .help-tutorial-ring--press { animation: help-tutorial-press 0.45s ease-out; }
 @keyframes help-tutorial-press {
@@ -64,6 +68,19 @@
 }
 
 .help-tutorial-actions { align-items: center; }
+/* Back to the card before: small, at the far side, so Next stays the way on. */
+.help-tutorial-back {
+  margin-inline-end: auto;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--theme-text-secondary);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.help-tutorial-back:hover { color: var(--theme-text); text-decoration: underline; }
+.help-tutorial-back:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 2px; }
 .help-tutorial-actions .help-tour-btn:disabled,
 .help-tutorial-actions .help-tour-btn[aria-disabled="true"] { opacity: 0.45; }
 .help-tutorial-actions .help-tour-btn:disabled:hover { background: transparent; }
