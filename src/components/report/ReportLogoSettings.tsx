@@ -1,92 +1,110 @@
-import React, { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
-import { createThumbnail } from '@/services/offerte/imageService';
+import { isTauriEnvironment } from '@/services/file/nativeFileService';
+import { createThumbnail, createOfferteImageFromPath } from '@/services/offerte/imageService';
+import './ReportLogoSettings.css';
 
-/**
- * Logo-instellingen voor de rapportage: keuze standaard/eigen logo + upload van
- * een logo links/rechts. Zelfstandig (leest/schrijft de store) zodat het zowel
- * in een dialoog vanuit het Rapportage-lint getoond kan worden. Voorheen stond
- * dit in het eigenschappen-paneel.
- */
-export const ReportLogoSettings: React.FC = () => {
+type Side = 'logoLeft' | 'logoRight';
+
+function LogoField({ side, label }: { side: Side; label: string }) {
   const { t } = useTranslation();
-  const companyInfo = useAppStore(s => s.companyInfo);
-  const setCompanyInfo = useAppStore(s => s.setCompanyInfo);
-  const schedule = useAppStore(s => s.schedule);
-  const setSchedule = useAppStore(s => s.setSchedule);
+  const logo = useAppStore(s => s.companyInfo[side]);
+  const input = useRef<HTMLInputElement>(null);
+  const [failedFile, setFailedFile] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [removed, setRemoved] = useState('');
+  const action = logo ? t('reportLogo.remove') : t('undo');
 
-  const logoLeftRef = useRef<HTMLInputElement>(null);
-  const logoRightRef = useRef<HTMLInputElement>(null);
+  function updateLogo(value: string) {
+    const state = useAppStore.getState();
+    state.setCompanyInfo({ ...state.companyInfo, [side]: value });
+    state.updateDocument(state.activeDocumentId, { isModified: true });
+    setRemoved(value ? '' : logo);
+    setFailedFile('');
+  }
 
-  const handleLogoSelect = async (side: 'logoLeft' | 'logoRight') => {
-    try {
-      const { open } = await import('@tauri-apps/plugin-dialog');
-      const selected = await open({ multiple: false, filters: [{ name: t('images'), extensions: ['jpg', 'jpeg', 'png', 'webp'] }] });
-      if (selected) {
-        const { createOfferteImageFromPath } = await import('@/services/offerte/imageService');
-        const img = await createOfferteImageFromPath(selected as string);
-        setCompanyInfo({ ...companyInfo, [side]: img.thumbnail });
-      }
-    } catch {
-      (side === 'logoLeft' ? logoLeftRef : logoRightRef).current?.click();
+  async function choose(file?: File) {
+    if (!file && !isTauriEnvironment()) {
+      input.current?.click();
+      return;
     }
-  };
-
-  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>, side: 'logoLeft' | 'logoRight') => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const thumbnail = await createThumbnail(file);
-    setCompanyInfo({ ...companyInfo, [side]: thumbnail });
-    e.target.value = '';
-  };
+    const documentId = useAppStore.getState().activeDocumentId;
+    setBusy(true);
+    try {
+      let thumbnail: string;
+      if (file) {
+        thumbnail = await createThumbnail(file);
+      } else {
+        const { open } = await import('@tauri-apps/plugin-dialog');
+        const path = await open({ multiple: false, filters: [{ name: t('images'), extensions: ['jpg', 'jpeg', 'png', 'webp'] }] });
+        if (!path) return;
+        thumbnail = (await createOfferteImageFromPath(path)).thumbnail;
+      }
+      if (useAppStore.getState().activeDocumentId === documentId) updateLogo(thumbnail);
+    } catch {
+      setFailedFile(file?.name ?? label);
+    } finally {
+      setBusy(false);
+    }
+  }
 
   return (
-    <div style={{ fontSize: 12 }}>
-      <div style={{ marginBottom: 12 }}>
-        <div className="prop-label">{t('reportLogo.title')}</div>
-        <select
-          className="prop-input"
-          value={schedule.reportLogoPreset ?? 'bouw1'}
-          onChange={(e) => setSchedule({ reportLogoPreset: e.target.value as 'bouw1' | 'custom' })}
-        >
-          <option value="bouw1">{t('reportLogo.standard')}</option>
-          <option value="custom">{t('reportLogo.custom')}</option>
-        </select>
+    <div className="report-logo-field" role="group" aria-label={label}>
+      <strong>{label}</strong>
+      <div className="report-logo-frame">
+        <div className="report-logo-preview">
+          {logo ? (
+            <img src={logo.startsWith('data:') ? logo : `data:image/png;base64,${logo}`} alt={label} />
+          ) : (
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              strokeWidth="1.4" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <circle cx="8" cy="9" r="1.5" />
+              <path d="m3 17 5-4 3 2 5-5 5 5" />
+            </svg>
+          )}
+        </div>
+        <div className="report-logo-actions">
+          <button type="button" disabled={busy} onClick={() => void choose()}
+            aria-label={`${t('reportLogo.choose')} — ${label}`}>
+            {t('reportLogo.choose')}…
+          </button>
+          {(logo || removed) && (
+            <button type="button" className={logo ? 'report-logo-remove' : 'report-logo-undo'}
+              title={action} aria-label={`${action} — ${label}`}
+              disabled={busy} onClick={() => updateLogo(logo ? '' : removed)}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                {logo ? (
+                  <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7" />
+                ) : (
+                  <path d="M9 4 3 10l6 6M3 10h11a6 6 0 0 1 6 6v3" />
+                )}
+              </svg>
+            </button>
+          )}
+        </div>
       </div>
-
-      <div style={{ display: 'flex', gap: 8 }}>
-        {(['logoLeft', 'logoRight'] as const).map(side => (
-          <div key={side} style={{ flex: 1 }}>
-            <div className="prop-label">{side === 'logoLeft' ? t('reportLogo.left') : t('reportLogo.right')}</div>
-            <div
-              style={{
-                height: 64, border: '1px dashed var(--theme-border)', borderRadius: 4,
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                cursor: 'pointer', background: 'var(--theme-surface)', overflow: 'hidden',
-              }}
-              onClick={() => handleLogoSelect(side)}
-            >
-              {companyInfo[side] ? (
-                <img src={companyInfo[side]} alt={side} style={{ maxWidth: '100%', maxHeight: '100%' }} />
-              ) : (
-                <span style={{ fontSize: 10, color: 'var(--theme-text-muted)' }}>{t('reportLogo.choose')}</span>
-              )}
-            </div>
-            {companyInfo[side] && (
-              <button
-                style={{ fontSize: 10, background: 'none', border: 'none', color: 'var(--theme-danger-color, #dc2626)', cursor: 'pointer', marginTop: 2, padding: 0 }}
-                onClick={(e) => { e.stopPropagation(); setCompanyInfo({ ...companyInfo, [side]: '' }); }}
-              >{t('reportLogo.remove')}</button>
-            )}
-            <input
-              ref={side === 'logoLeft' ? logoLeftRef : logoRightRef}
-              type="file" accept="image/*" style={{ display: 'none' }}
-              onChange={(e) => handleFileChange(e, side)}
-            />
-          </div>
-        ))}
-      </div>
+      {failedFile && <div role="alert">{t('workspace.files.openFailed', { error: failedFile })}</div>}
+      <input ref={input} hidden type="file" accept=".jpg,.jpeg,.png,.webp"
+        onChange={event => {
+          const file = event.currentTarget.files?.[0];
+          event.currentTarget.value = '';
+          if (file) void choose(file);
+        }}
+      />
     </div>
   );
-};
+}
+
+export function ReportLogoSettings() {
+  const { t } = useTranslation();
+  const documentId = useAppStore(s => s.activeDocumentId);
+  return (
+    <div key={documentId} className="report-logo-settings">
+      <LogoField side="logoLeft" label={t('reportLogo.left')} />
+      <LogoField side="logoRight" label={t('reportLogo.right')} />
+    </div>
+  );
+}

@@ -182,7 +182,7 @@ export default function RapportageTab() {
         </RibbonGroup>
       </div>
 
-      <Modal open={showLogos} onClose={() => setShowLogos(false)} title={t('rapportage.logosModalTitle')}>
+      <Modal className="report-logo-dialog" open={showLogos} onClose={() => setShowLogos(false)} title={t('rapportage.logosModalTitle')}>
         <ReportLogoSettings />
       </Modal>
 
