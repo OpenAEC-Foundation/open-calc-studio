@@ -118,9 +118,8 @@ export function ReviewCenter({ onOpenItem }: { onOpenItem?: (itemId: string) => 
                 {group.issues.map(entry => <tr key={entry.id} aria-selected={issue?.id === entry.id} onClick={() => select(entry)}>
                   <td><button type="button" className="review-issue oa-number" aria-pressed={issue?.id === entry.id} aria-label={`${t(`review.messages.${entry.code}.title`)}: ${entry.number || '—'} ${entry.description}`} onClick={event => { event.stopPropagation(); select(entry); }}>{entry.number || '—'}</button></td>
                   <td className="review-description"><span>{entry.description || t('noDescription')}</span>{entry.source && sourceName(entry.source) && <small>{sourceName(entry.source)}</small>}</td>
-                  <td className="review-num oa-number">{amount(entry.quantity, entry.unit)}</td>
-                  <td className="review-num oa-number">{sourceAmount(entry)}</td>
-                  <td className="review-num oa-number review-col-diff">{difference(entry)}</td>
+                  {([['estimate', amount(entry.quantity, entry.unit)], ['source', sourceAmount(entry)], ['difference', difference(entry)]] as const).map(([column, value]) =>
+                    <td key={column} className={`review-num oa-number${column === 'difference' ? ' review-col-diff' : ''}`} data-label={t(`review.columns.${column}`)} data-empty={value === '—' || undefined}>{value}</td>)}
                 </tr>)}
               </Fragment>)}
             </tbody>

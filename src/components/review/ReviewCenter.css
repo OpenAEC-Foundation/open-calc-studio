@@ -87,7 +87,9 @@ col.review-col-diff { width:104px; }
   .review-content { grid-template-columns:minmax(0, 1fr); }
   .review-detail { position:static; }
   /* Smallere getalkolommen en de bron op een eigen regel: de omschrijving houdt haar ruimte. */
-  .review-col-row { width:76px; }
+  .review-col-row { width:88px; }
+  /* Twee regels (omschrijving + bron) krijgen lucht boven en onder. */
+  .review-table td { padding-top:10px; padding-bottom:10px; line-height:18px; }
   .review-col-amount { width:100px; }
   col.review-col-diff { width:84px; }
   .review-table td:first-child { padding-left:16px; }
@@ -100,16 +102,26 @@ col.review-col-diff { width:104px; }
   .review-filters .review-figure:nth-child(n + 3) { box-shadow:-1px 0 0 var(--oa-border), 0 -1px 0 var(--oa-border); }
   .review-filters .review-figure:nth-child(3) { box-shadow:0 -1px 0 var(--oa-border); }
   .review-figures > .review-figure { box-shadow:0 -1px 0 var(--oa-border); }
-  /* Breedte 0 in plaats van verbergen: de groepskop beslaat vijf kolommen, en een
-     verborgen kolom zou als lege strook rechts terugkomen. */
-  col.review-col-diff { width:0; }
-  .review-table :is(th, td).review-col-diff { padding:0; overflow:hidden; font-size:0; }
-  .review-col-amount { width:78px; }
-  .review-table :is(th, td) { padding-left:6px; padding-right:6px; }
-  .review-table :is(th, td):first-child, .review-table .review-group th { padding-left:12px; }
-  .review-table :is(th, td):nth-last-child(2) { padding-right:12px; }
-  .review-table thead th { letter-spacing:0; }
-  .review-col-row { width:58px; }
+  /* Telefoon: geen kolommen meer, maar per melding een blokje. Bovenaan nummer en
+     omschrijving, daaronder de bron en de getallen met hun naam erboven. Lege getallen
+     ("—") vallen weg, zodat een prijsmelding alleen de hoeveelheid toont. */
+  .review-table, .review-table tbody { display:block; }
+  .review-table colgroup, .review-table thead { display:none; }
+  .review-table tbody tr { display:grid; grid-template-columns:72px minmax(0, 1fr); column-gap:12px; row-gap:8px; padding:12px 16px 14px; border-bottom:1px solid var(--oa-border); }
+  .review-table tbody tr.review-group { display:block; padding:0; border-bottom:0; }
+  .review-table tbody tr.review-group th { display:block; padding:22px 16px 10px; line-height:18px; }
+  .review-table tbody tr.review-group:first-child th { padding-top:14px; }
+  .review-table tbody tr:has(+ tr.review-group), .review-table tbody tr:last-child { border-bottom:0; }
+  .review-table tbody td { display:block; height:auto; padding:0; border:0; line-height:18px; }
+  .review-table tbody td:first-child { padding:0; }
+  .review-table .review-description { grid-column:2; }
+  .review-description > small { display:block; margin:2px 0 0; }
+  .review-table .review-issue { line-height:18px; }
+  .review-table tbody td.review-num { grid-column:2; display:flex; justify-content:space-between; gap:12px; text-align:right; }
+  .review-table tbody td.review-num::before { content:attr(data-label); color:var(--oa-text-secondary); font-family:var(--oa-font-body); }
+  .review-table tbody td.review-num + td.review-num { margin-top:-4px; }
+  .review-table tbody td.review-num[data-empty] { display:none; }
+  .review-table tbody tr[aria-selected="true"] { box-shadow:inset 3px 0 var(--oa-selected-bar); }
 }
 @media(max-width:480px) { .review-center { padding:10px; } }
 /* De regel zelf is het raakvlak; het nummer erin hoeft niet 44 px hoog. */
