@@ -2,7 +2,9 @@
    daaronder de meldingen als tabel en de gekozen melding rechts. */
 .review-center { flex:1; min-height:0; overflow:auto; padding:16px 20px; color:var(--oa-text); background:var(--theme-bg, var(--oa-surface)); font-family:var(--oa-font-body); font-size:var(--oa-size-body); container-type:inline-size; }
 .review-page { display:flex; flex-direction:column; gap:14px; }
-.review-center .oa-panel { border-radius:var(--oa-radius-medium); overflow:hidden; }
+/* Op mobiel scrolt de werkruimte al. Houd de panelen zelf buiten de scrollketen. */
+.mobile-main > .review-center { overflow:visible; }
+.review-center .oa-panel { border-radius:var(--oa-radius-medium); overflow:clip; }
 
 .review-heading { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; }
 .review-title { margin:0; font:var(--oa-weight-semibold) 15px / 1.3 var(--oa-font-body); }
@@ -59,8 +61,13 @@ col.review-col-diff { width:104px; }
 .review-description > small { margin-left:10px; color:var(--oa-text-secondary); font-size:inherit; line-height:inherit; }
 .review-more { padding:10px 16px; border-top:1px solid var(--oa-border); }
 
-/* Gekozen melding: blijft in beeld bij een lange lijst. */
-.review-detail { position:sticky; top:0; display:flex; flex-direction:column; align-items:stretch; }
+/* Alleen op een ruim scherm blijft de gekozen melding naast de lijst staan. */
+.review-detail { display:flex; flex-direction:column; align-items:stretch; }
+@media (min-height: 800px) {
+  @container (min-width: 1200px) {
+    .review-detail { position:sticky; top:0; }
+  }
+}
 .review-detail-header { display:flex; align-items:center; min-height:38px; padding:0 16px; border-bottom:1px solid var(--oa-border); }
 .review-panel-title { margin:0; font:var(--oa-weight-semibold) 13px / 18px var(--oa-font-body); }
 .review-props { margin:0; border-top:1px solid var(--oa-border); }
@@ -85,7 +92,6 @@ col.review-col-diff { width:104px; }
 /* Smaller: de gekozen melding onder de tabel. */
 @container (max-width: 900px) {
   .review-content { grid-template-columns:minmax(0, 1fr); }
-  .review-detail { position:static; }
   /* Smallere getalkolommen en de bron op een eigen regel: de omschrijving houdt haar ruimte. */
   .review-col-row { width:88px; }
   /* Twee regels (omschrijving + bron) krijgen lucht boven en onder. */
