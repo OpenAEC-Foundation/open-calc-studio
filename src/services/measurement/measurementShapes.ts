@@ -105,7 +105,8 @@ export function shapeOfLine(line: Pick<MeasurementLine, 'expression' | 'subtotal
  * zou de nieuwe driehoek niets opleveren.
  */
 export function applyShape(line: MeasurementLine, shape: MeasurementShape | undefined): MeasurementLine {
-  const { expression: _old, ...rest } = line;
+  // Een toeslagregel (#198) wordt een gewone regel met dezelfde getallen.
+  const { expression: _old, surcharge: _surcharge, ...rest } = line;
   if (!shape) return rest;
   return { ...rest, expression: shape.expression, count: line.count ?? 1 };
 }

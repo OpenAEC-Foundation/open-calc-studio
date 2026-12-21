@@ -5,6 +5,7 @@ import { parseNumericInput } from '@/utils/numericInput';
 import { decimalSeparator, formatDecimals, formatNumberForEdit } from '@/utils/formatting';
 import {
   MAX_MEASUREMENT_COLUMNS,
+  DEFAULT_SURCHARGE,
   MEASUREMENT_FIELDS,
   addMeasurementColumn,
   cellValue,
@@ -13,9 +14,11 @@ import {
   columnNameProblem,
   isClipboardBlock,
   isMeasurementColumnKey,
+  isSurchargeLine,
   lineValue,
   measurementCells,
   removeMeasurementColumn,
+  setSurcharge,
   withCellValue,
   measurementDecimalsOf,
   measurementDisplayDecimals,
@@ -293,6 +296,18 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
       updateItem(item.id, 'unit', to);
       setPasteNotice({ text: t('grid:measurement.shapeUnitChanged', { from, to }), lines: current(), unit: to });
     }
+  };
+
+  /**
+   * Een regel tot toeslagregel maken (#198): standaard 10 % van de regels
+   * erboven. De eenheid van de post blijft; een lege omschrijving wordt "Toeslag".
+   */
+  const makeSurcharge = (index: number) => {
+    const line = current()[index];
+    if (!line || line.subtotal) return;
+    const description = line.description.trim() ? line.description : t('grid:measurement.surchargeName');
+    commit(current().map((l, i) => (i === index ? setSurcharge({ ...applyShape(l, undefined), description }, DEFAULT_SURCHARGE) : l)));
+    focusCell(line.id, 'count');
   };
 
   const removeLine = (index: number) => {
@@ -684,8 +699,10 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
                 dataKey={`${item.id}:${line.id}:shape`}
                 shape={shapeOfLine(line)}
                 warning={unitWarning(line)}
-                showName={previousExpression(lines, index) !== line.expression}
+                showName={isSurchargeLine(line) || previousExpression(lines, index) !== line.expression}
                 onPick={(shape) => setShape(index, shape)}
+                surcharge={isSurchargeLine(line)}
+                onPickSurcharge={() => makeSurcharge(index)}
               />
             )}
             {!line.subtotal && line.expression && !shapeOfLine(line) && (
@@ -717,6 +734,36 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
           </span>
           {cells.map((field) => {
             if (line.subtotal) return <span key={field} className={isMeasurementColumnKey(field) ? 'measurement-column-cell' : undefined} />;
+            // Toeslagregel (#198): het percentage bij Aant., de som erboven bij Lengte, verder niets.
+            if (isSurchargeLine(line)) {
+              if (field === 'count') {
+                return (
+                  <NumberCell
+                    key={field}
+                    dataKey={`${item.id}:${line.id}:${field}`}
+                    value={line.surcharge ?? null}
+                    format={(v) => (v == null ? '' : `${fmtCount(v)} %`)}
+                    hint={t('grid:measurement.surcharge')}
+                    ariaLabel={t('grid:measurement.surcharge')}
+                    onCommit={(value) => {
+                      const live = current()[index];
+                      if (!live || value === live.surcharge) return;
+                      commit(current().map((l, i) => (i === index ? setSurcharge(l, value ?? 0) : l)));
+                    }}
+                    onEnter={() => nextLine(index, field)}
+                    onPasteBlock={(text) => pasteBlock(line.id, field, text)}
+                  />
+                );
+              }
+              if (field === 'length') {
+                return (
+                  <span key={field} className="num measurement-surcharge-base" title={t('grid:measurement.surchargeBase')}>
+                    {fmt(line.length ?? 0)}
+                  </span>
+                );
+              }
+              return <span key={field} className={isMeasurementColumnKey(field) ? 'measurement-column-cell' : undefined} />;
+            }
             // Bij een vorm: vakken die niet meetellen zijn vaag, bij ronde vormen is de lengte de diameter.
             // Een eigen kolom telt bij een vorm altijd mee (hij vermenigvuldigt de uitkomst).
             const shape = shapeOfLine(line);

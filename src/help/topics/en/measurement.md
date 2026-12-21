@@ -31,6 +31,16 @@ You can paste a block from Excel into the lines: the columns are read as descrip
 
 If you change the item quantity by hand, a warning shows that it differs from the total of the lines. Click **Use total** to take the total again.
 
+## Surcharge, such as cutting waste
+
+To add a percentage on top of the lines, such as 10% cutting waste on floor joists, use a surcharge line.
+
+1. Add a new line below the others.
+2. Click the **Shape** button before the description and choose **Surcharge %**.
+3. Enter the percentage under **Count**, for example `10`.
+
+The line adds that percentage of all regular lines above it. A deduction, such as an opening, is subtracted first. Under **Length** you see the total the surcharge is taken over; it follows any change to the lines above. Subtotals and other surcharge lines do not count, so 10% cutting waste and 5% overlap are both taken over the same total.
+
 ## Calculate with other lines
 
 Type `=` in a field and click what you want to use. The reference appears in brackets in the field and follows its source when that changes.
@@ -42,14 +52,6 @@ Type `=` in a field and click what you want to use. The reference appears in bra
 | another item | `[21.01.003]` | the quantity of that item |
 
 Drag across fields or partials to add them up: that gives `=SUM([R1]:[R3])`. Shift-click works too. Type `MIN` and `MAX` yourself. Empty fields and lines with only a description do not count.
-
-**Example: cutting waste.** You measure floor joists in running metres and want to add 10% cutting waste.
-
-1. Put the joists on lines 1 to 3.
-2. Add a line with the description *Cutting waste 10%* and count `0.1`.
-3. Type `=` under **Length** and drag across the partials of lines 1 to 3. Press Enter.
-
-The line now adds 10% of the lines above it, and the item total includes it.
 
 If the factor belongs to each line separately, use an own column instead. Click **+** in the header of the table, name the column, for example *Waste*, and fill in a factor per line, such as `1.1`. An own column multiplies the result of the line. An item has at most four own columns.
 

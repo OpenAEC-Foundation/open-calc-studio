@@ -14,6 +14,10 @@ function readableFormula(text: string, names: Record<'L' | 'B' | 'H', string>): 
   return text.replace(/\b[LBH]\b/g, (m) => names[m as 'L' | 'B' | 'H']);
 }
 
+/** Een keuze in de lijst: de gewone regel (`undefined`), een vorm, of een toeslagregel (#198). */
+type MenuOption = MeasurementShape | undefined | 'surcharge';
+const keyOf = (o: MenuOption): string => (o === 'surcharge' ? 'surcharge' : o?.key ?? 'standard');
+
 /**
  * Knopje vóór de omschrijving van een meetregel (#132): toont de vorm van de
  * regel en opent een lijst om er een te kiezen. "Standaard" is de gewone
@@ -29,29 +33,41 @@ export const MeasurementShapeMenu: React.FC<{
   /** Naam van de vorm naast het icoon (op de eerste regel van een reeks met dezelfde vorm). */
   showName: boolean;
   onPick: (shape: MeasurementShape | undefined) => void;
-}> = ({ dataKey, shape, warning, showName, onPick }) => {
+  /** De regel is een toeslagregel (#198): het knopje toont %. */
+  surcharge?: boolean;
+  /** "Toeslag %" gekozen. */
+  onPickSurcharge?: () => void;
+}> = ({ dataKey, shape, warning, showName, onPick, surcharge, onPickSurcharge }) => {
   const { t } = useTranslation();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const [position, setPosition] = useState<React.CSSProperties | null>(null);
-  const options: (MeasurementShape | undefined)[] = [undefined, ...MEASUREMENT_SHAPES];
-  const name = (s: MeasurementShape | undefined) => (s ? t(`grid:measurement.shapes.${s.key}`) : t('grid:measurement.shapeStandard'));
+  const options: MenuOption[] = [undefined, ...MEASUREMENT_SHAPES, ...(onPickSurcharge ? ['surcharge' as const] : [])];
+  const current: MenuOption = surcharge ? 'surcharge' : shape;
+  const name = (s: MenuOption) => (s === 'surcharge' ? t('grid:measurement.surcharge')
+    : s ? t(`grid:measurement.shapes.${s.key}`) : t('grid:measurement.shapeStandard'));
   const columns = { L: t('grid:measurement.length'), B: t('grid:measurement.width'), H: t('grid:measurement.height') };
-  const formula = (s: MeasurementShape | undefined) => readableFormula(s ? s.readable : STANDARD_READABLE, columns);
+  const formula = (s: MenuOption) => (s === 'surcharge' ? t('grid:measurement.surchargeFormula')
+    : readableFormula(s ? s.readable : STANDARD_READABLE, columns));
+  const icon = (s: MenuOption) => (s === 'surcharge'
+    ? <span className="measurement-shape-percent" aria-hidden="true">%</span>
+    : <MeasurementShapeIcon shape={s?.key ?? 'standard'} />);
 
   const openMenu = () => {
-    setActive(Math.max(0, options.findIndex((o) => o?.key === shape?.key)));
+    setActive(Math.max(0, options.findIndex((o) => keyOf(o) === keyOf(current))));
     setOpen(true);
   };
   const close = (focusButton = true) => {
     setOpen(false);
     if (focusButton) buttonRef.current?.focus();
   };
-  const pick = (option: MeasurementShape | undefined) => {
+  const pick = (option: MenuOption) => {
     close();
-    if (option?.key !== shape?.key) onPick(option);
+    if (keyOf(option) === keyOf(current)) return;
+    if (option === 'surcharge') onPickSurcharge?.();
+    else onPick(option);
   };
 
   useLayoutEffect(() => {
@@ -113,27 +129,27 @@ export const MeasurementShapeMenu: React.FC<{
     }
   };
 
-  const label = shape ? name(shape) : t('grid:measurement.shapeChoose');
+  const label = current ? name(current) : t('grid:measurement.shapeChoose');
   return (
     <>
       <button
         ref={buttonRef}
         type="button"
-        className={`measurement-shape${shape ? ' measurement-shape-set' : ''}${warning ? ' measurement-shape-warn' : ''}`}
+        className={`measurement-shape${current ? ' measurement-shape-set' : ''}${warning ? ' measurement-shape-warn' : ''}`}
         data-ml={dataKey}
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label={`${t('grid:measurement.shape')}: ${shape ? name(shape) : name(undefined)}`}
+        aria-label={`${t('grid:measurement.shape')}: ${name(current)}`}
         title={[
-          shape ? `${label}: ${formula(shape)}` : '',
+          current ? `${label}: ${formula(current)}` : '',
           warning ?? '',
           t('grid:measurement.shapeChoose'),
         ].filter(Boolean).join(' · ')}
         onClick={() => (open ? close() : openMenu())}
         onKeyDown={(e) => { if (e.key === 'ArrowDown' && !open) { e.preventDefault(); openMenu(); } }}
       >
-        <MeasurementShapeIcon shape={shape?.key ?? 'standard'} />
-        {shape && showName && <span className="measurement-shape-name">{name(shape)}</span>}
+        {icon(current)}
+        {current && showName && <span className="measurement-shape-name">{name(current)}</span>}
       </button>
       {open && position && createPortal(
         <div
@@ -147,20 +163,20 @@ export const MeasurementShapeMenu: React.FC<{
           {options.map((option, index) => {
             return (
               <button
-                key={option?.key ?? 'standard'}
+                key={keyOf(option)}
                 type="button"
                 role="menuitemradio"
-                aria-checked={option?.key === shape?.key}
+                aria-checked={keyOf(option) === keyOf(current)}
                 data-index={index}
                 tabIndex={index === active ? 0 : -1}
-                className={`measurement-shape-option${option?.key === shape?.key ? ' measurement-shape-current' : ''}`}
+                className={`measurement-shape-option${keyOf(option) === keyOf(current) ? ' measurement-shape-current' : ''}${option === 'surcharge' ? ' measurement-shape-option-separated' : ''}`}
                 onMouseEnter={() => setActive(index)}
                 onClick={() => pick(option)}
               >
-                <MeasurementShapeIcon shape={option?.key ?? 'standard'} />
+                {icon(option)}
                 <span className="measurement-shape-option-name">{name(option)}</span>
                 <span className="measurement-shape-option-formula">{formula(option)}</span>
-                <span className="measurement-shape-option-unit">{option?.unit ?? ''}</span>
+                <span className="measurement-shape-option-unit">{option && option !== 'surcharge' ? option.unit : ''}</span>
               </button>
             );
           })}

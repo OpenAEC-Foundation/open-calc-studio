@@ -35,8 +35,13 @@ import {
   MEASUREMENT_COLUMN_KEYS,
   MEASUREMENT_DECIMALS,
   MEASUREMENT_FIELDS,
+  applySurcharges,
   cellValue,
+  hasSurchargeLines,
+  isSurchargeLine,
   lineValue,
+  sumMeasurementValues,
+  withSurchargeBase,
   columnNameKey,
   measurementCells,
   measurementSum,
@@ -213,6 +218,12 @@ function lineDependencies(formula: string | undefined, post: Pick<CostItem, 'mea
 export function postHasReferences(item: Pick<CostItem, 'measurementLines'>): boolean {
   return !!item.measurementLines?.some((l) => !l.subtotal && lineHasReferences(l));
 }
+
+/**
+ * Of een post doorgerekend moet worden: verwijzingen, of toeslagregels (#198)
+ * die de regels erboven volgen.
+ */
+const needsResolve = (item: Pick<CostItem, 'measurementLines'>): boolean => postHasReferences(item) || hasSurchargeLines(item);
 
 const isPost = (item: CostItem | undefined): item is CostItem =>
   !!item && (item.rowType === 'begrotingspost' || item.rowType === 'bewakingspost');
@@ -590,7 +601,7 @@ const postKey = (postId: string) => `P${SEP}${postId}`;
  * dezelfde lijst terug.
  */
 export function resolveMeasurementReferences(items: CostItem[], decimals: number = MEASUREMENT_DECIMALS): CostItem[] {
-  if (!items.some(postHasReferences)) return items;
+  if (!items.some(needsResolve)) return items;
   const byId = new Map(items.map((i) => [i.id, i]));
   const fieldValues = new Map<string, number>();
   const postQuantities = new Map<string, number>();
@@ -599,7 +610,7 @@ export function resolveMeasurementReferences(items: CostItem[], decimals: number
   // laatste waarde; anders liep de waarde bij elke herberekening verder op.
   const cyclic = new Set<string>();
   for (const post of items) {
-    if (!isPost(post) || !postHasReferences(post)) continue;
+    if (!isPost(post) || !needsResolve(post)) continue;
     for (const line of post.measurementLines!) {
       if (line.subtotal) continue;
       for (const field of measurementCells(post)) {
@@ -611,7 +622,7 @@ export function resolveMeasurementReferences(items: CostItem[], decimals: number
   const quantityOf = (postId: string): number | undefined => {
     const post = byId.get(postId);
     if (!isPost(post)) return undefined;
-    if (!postHasReferences(post)) return post.quantity ?? 0;
+    if (!needsResolve(post)) return post.quantity ?? 0;
     const memo = postQuantities.get(postId);
     if (memo !== undefined) return memo;
     const key = postKey(postId);
@@ -687,18 +698,27 @@ export function resolveMeasurementReferences(items: CostItem[], decimals: number
     if (memo !== undefined) return memo;
     if (visiting.has(key)) return lineValue(line, decimals);
     visiting.add(key);
-    const value = lineValue(resolvedLine(post, line), decimals);
+    let value: number;
+    if (isSurchargeLine(line)) {
+      // Een toeslagregel (#198): zijn percentage van de gewone regels erboven.
+      const lines = post.measurementLines!;
+      const above = lines.slice(0, lines.indexOf(line)).filter((l) => !l.subtotal && !isSurchargeLine(l));
+      value = lineValue(withSurchargeBase(line, sumMeasurementValues(above.map((l) => resultOf(post, l)), decimals)), decimals);
+    } else {
+      value = lineValue(resolvedLine(post, line), decimals);
+    }
     visiting.delete(key);
     fieldValues.set(key, value);
     return value;
   };
 
   /** De regels van een post met de vakken met verwijzing opnieuw uitgerekend. */
-  const linesOf = (post: CostItem): MeasurementLine[] => (post.measurementLines ?? []).map((line) => resolvedLine(post, line));
+  const linesOf = (post: CostItem): MeasurementLine[] =>
+    applySurcharges((post.measurementLines ?? []).map((line) => resolvedLine(post, line)), decimals);
 
   const changed = new Map<string, { lines: MeasurementLine[]; oldQty: number | null; newQty: number }>();
   for (const post of items) {
-    if (!isPost(post) || !postHasReferences(post)) continue;
+    if (!isPost(post) || !needsResolve(post)) continue;
     const lines = linesOf(post);
     const newQty = quantityOf(post.id) ?? measurementSum(lines, decimals);
     const linesChanged = lines.some((l, i) => l !== post.measurementLines![i]);
@@ -815,8 +835,14 @@ function reachesItself(byId: Map<string, CostItem>, postId: string, lineId: stri
     const post = byId.get(pId);
     // De uitkomst van een regel (#198) hangt af van de vakken met verwijzing in die regel.
     if (f === LINE_RESULT) {
-      const line = post?.measurementLines?.find((l) => l.id === lId);
+      const lines = post?.measurementLines ?? [];
+      const index = lines.findIndex((l) => l.id === lId);
+      const line = lines[index];
       if (!post || !line || line.subtotal) return [];
+      // Een toeslagregel hangt af van de uitkomsten van de gewone regels erboven.
+      if (isSurchargeLine(line)) {
+        return lines.slice(0, index).filter((l) => !l.subtotal && !isSurchargeLine(l)).map((l) => fieldKey(pId, l.id, LINE_RESULT));
+      }
       return measurementCells(post).filter((c) => hasReferences(line.formulas?.[c])).map((c) => fieldKey(pId, lId, c));
     }
     const formula = post?.measurementLines?.find((l) => l.id === lId)?.formulas?.[f];

@@ -31,6 +31,16 @@ Je kunt een blok uit Excel in de regels plakken: de kolommen worden gelezen als 
 
 Verander je de hoeveelheid van de post met de hand, dan zie je een waarschuwing dat die afwijkt van de som van de regels. Klik op **Totaal overnemen** om de som weer te gebruiken.
 
+## Toeslag, zoals zaagverlies
+
+Wil je een percentage bovenop de regels, zoals 10% zaagverlies op een balklaag, gebruik dan een toeslagregel.
+
+1. Voeg onder de regels een nieuwe regel toe.
+2. Klik op het knopje **Vorm** vóór de omschrijving en kies **Toeslag %**.
+3. Vul bij **Aant.** het percentage in, bijvoorbeeld `10`.
+
+De regel telt dat percentage van alle gewone regels erboven op. Een aftrek, zoals een sparing, gaat er eerst af. Bij **Lengte** zie je de som waar de toeslag over gaat; die rekent vanzelf mee als je een regel erboven verandert. Tussentotalen en andere toeslagregels tellen niet mee, dus 10% zaagverlies en 5% overlap gaan allebei over dezelfde som.
+
 ## Rekenen met andere regels
 
 Typ `=` in een vak en klik op wat je wilt gebruiken. De verwijzing komt tussen haken in het vak, en rekent mee als de bron verandert.
@@ -42,14 +52,6 @@ Typ `=` in een vak en klik op wat je wilt gebruiken. De verwijzing komt tussen h
 | een andere post | `[21.01.003]` | de hoeveelheid van die post |
 
 Sleep over vakken of uitkomsten om ze op te tellen: dat geeft `=SUM([R1]:[R3])`. Shift-klik werkt ook. `MIN` en `MAX` typ je zelf. Lege vakken en regels met alleen een omschrijving tellen niet mee.
-
-**Voorbeeld: zaagverlies.** Je meet een balklaag in strekkende meters en wilt 10% zaagverlies erbij.
-
-1. Zet de balken op de regels 1 tot en met 3.
-2. Voeg een regel toe met omschrijving *Zaagverlies 10%* en aantal `0,1`.
-3. Typ `=` bij **Lengte** en sleep over de uitkomsten van regel 1 tot en met 3. Druk op Enter.
-
-De regel levert nu 10% van de regels erboven op, en de som van de post telt dat mee.
 
 Hoort de factor bij elke regel apart, gebruik dan een eigen kolom. Klik op **+** in de kop van het tabelletje, geef de kolom een naam zoals *Verlies* en vul per regel een factor in, zoals `1,1`. Een eigen kolom vermenigvuldigt de uitkomst van de regel. Een post heeft hoogstens vier eigen kolommen.
 
