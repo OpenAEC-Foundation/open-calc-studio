@@ -4,7 +4,7 @@ import type { ReportView, PageOrientation, PageSize } from '@/state/slices/uiSli
 import { getStaartBreakdown } from '@/services/calculation/calculator';
 import { buildBouw1Html } from './bouw1PrintService';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
-import { getReportContext, type ReportContext } from '@/i18n/reportI18n';
+import { getReportContext, makeReportContext, type ReportContext } from '@/i18n/reportI18n';
 import { cssPageSize, paperMm } from './paperSizes';
 import { formatReportDate } from '@/utils/localDate';
 import { buildMeasurementSheet } from '@/services/measurement/measurementSheet';
@@ -581,6 +581,15 @@ ${!includeActions ? `<script>
 export async function printBudget(schedule: CostSchedule, items: CostItem[], view: ReportView, showHoeveelheid = true, companyInfo?: CompanyInfo, logoDataUrl?: string, orientation: PageOrientation = 'landscape', paperSize: PageSize = 'A4'): Promise<void> {
   const ctx = await getReportContext(undefined, schedule.country ?? null);
   await printHtmlInPage(buildHtml(ctx, schedule, items, view, false, showHoeveelheid, companyInfo, logoDataUrl, orientation, paperSize));
+}
+
+/**
+ * The print HTML at once, in the report language as far as it is loaded. For
+ * the browser's own print, which does not wait (#207); everything else uses
+ * the versions that fetch the language first.
+ */
+export function printHtmlNow(schedule: CostSchedule, items: CostItem[], view: ReportView, showHoeveelheid = true, companyInfo?: CompanyInfo, orientation: PageOrientation = 'landscape', paperSize: PageSize = 'A4'): string {
+  return buildHtml(makeReportContext(undefined, schedule.country ?? null), schedule, items, view, false, showHoeveelheid, companyInfo, undefined, orientation, paperSize);
 }
 
 /**
