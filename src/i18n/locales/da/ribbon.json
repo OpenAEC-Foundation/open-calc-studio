@@ -144,7 +144,7 @@
     "properties": "Egenskaber",
     "propertiesTitle": "Rapportegenskaber: mængder til/fra, fremhævning af ændringer",
     "logos": "Logoer",
-    "logosTitle": "Indstil logoer til rapporterne (standard eller eget logo til venstre/højre)",
+    "logosTitle": "Indstil logoer til rapporterne (venstre/højre)",
     "logosModalTitle": "Rapportlogoer",
     "propsModalTitle": "Rapportegenskaber",
     "propShowQuantities": "Vis mængder",

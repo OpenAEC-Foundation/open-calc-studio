@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
 import { isTauriEnvironment } from '@/services/file/nativeFileService';
-import { createThumbnail, createOfferteImageFromPath } from '@/services/offerte/imageService';
+import { createLogoImage, createLogoImageFromPath } from '@/services/offerte/imageService';
 import './ReportLogoSettings.css';
 
 type Side = 'logoLeft' | 'logoRight';
@@ -34,12 +34,12 @@ function LogoField({ side, label }: { side: Side; label: string }) {
     try {
       let thumbnail: string;
       if (file) {
-        thumbnail = await createThumbnail(file);
+        thumbnail = await createLogoImage(file);
       } else {
         const { open } = await import('@tauri-apps/plugin-dialog');
         const path = await open({ multiple: false, filters: [{ name: t('images'), extensions: ['jpg', 'jpeg', 'png', 'webp'] }] });
         if (!path) return;
-        thumbnail = (await createOfferteImageFromPath(path)).thumbnail;
+        thumbnail = await createLogoImageFromPath(path);
       }
       if (useAppStore.getState().activeDocumentId === documentId) updateLogo(thumbnail);
     } catch {

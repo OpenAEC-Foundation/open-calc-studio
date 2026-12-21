@@ -146,7 +146,7 @@
     "properties": "Vlastnosti",
     "propertiesTitle": "Vlastnosti sestavy: množství zap./vyp., zvýraznění změn",
     "logos": "Loga",
-    "logosTitle": "Nastavení log pro sestavy (standardní nebo vlastní logo vlevo/vpravo)",
+    "logosTitle": "Nastavení log pro sestavy (vlevo/vpravo)",
     "logosModalTitle": "Loga v sestavách",
     "propsModalTitle": "Vlastnosti sestavy",
     "propShowQuantities": "Zobrazit množství",

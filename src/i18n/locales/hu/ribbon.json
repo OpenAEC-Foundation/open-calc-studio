@@ -144,7 +144,7 @@
     "properties": "Tulajdonságok",
     "propertiesTitle": "Jelentés tulajdonságai: mennyiségek be/ki, módosítások kiemelése",
     "logos": "Logók",
-    "logosTitle": "Logók beállítása a jelentésekhez (alapértelmezett vagy egyéni logó bal/jobb oldalon)",
+    "logosTitle": "Logók beállítása a jelentésekhez (bal/jobb oldalon)",
     "logosModalTitle": "Jelentés logói",
     "propsModalTitle": "Jelentés tulajdonságai",
     "propShowQuantities": "Mennyiségek megjelenítése",

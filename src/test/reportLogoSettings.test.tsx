@@ -3,10 +3,10 @@ import { createRoot } from 'react-dom/client';
 import { expect, it, vi } from 'vitest';
 import { ReportLogoSettings } from '@/components/report/ReportLogoSettings';
 import { useAppStore } from '@/state/appStore';
-import { createThumbnail } from '@/services/offerte/imageService';
+import { createLogoImage } from '@/services/offerte/imageService';
 
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
-vi.mock('@/services/offerte/imageService', () => ({ createThumbnail: vi.fn() }));
+vi.mock('@/services/offerte/imageService', () => ({ createLogoImage: vi.fn(), createLogoImageFromPath: vi.fn() }));
 
 it('replaces and removes the left logo independently and marks the document modified', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
@@ -23,7 +23,7 @@ it('replaces and removes the left logo independently and marks the document modi
     const input = left.querySelector('input')!;
     const file = new File(['test'], 'logo.png');
     Object.defineProperty(input, 'files', { value: [file] });
-    vi.mocked(createThumbnail).mockResolvedValue('data:image/png;base64,CCCC');
+    vi.mocked(createLogoImage).mockResolvedValue('data:image/png;base64,CCCC');
     await act(async () => { input.dispatchEvent(new Event('change', { bubbles: true })); });
     expect(left.querySelector('img')).toHaveAttribute('src', 'data:image/png;base64,CCCC');
     expect(useAppStore.getState().documents.find(d => d.id === 'logos')?.isModified).toBe(true);

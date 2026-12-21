@@ -144,7 +144,7 @@
     "properties": "Properti",
     "propertiesTitle": "Properti laporan: volume aktif/nonaktif, sorotan perubahan",
     "logos": "Logo",
-    "logosTitle": "Atur logo untuk laporan (standar atau logo sendiri di kiri/kanan)",
+    "logosTitle": "Atur logo untuk laporan (kiri/kanan)",
     "logosModalTitle": "Logo laporan",
     "propsModalTitle": "Properti laporan",
     "propShowQuantities": "Tampilkan volume",

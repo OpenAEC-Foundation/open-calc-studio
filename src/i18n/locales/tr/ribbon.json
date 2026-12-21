@@ -144,7 +144,7 @@
     "properties": "Özellikler",
     "propertiesTitle": "Rapor özellikleri: miktarlar açık/kapalı, değişiklik vurguları",
     "logos": "Logolar",
-    "logosTitle": "Raporlar için logoları yapılandır (varsayılan veya özel logo, sol/sağ)",
+    "logosTitle": "Raporlar için logoları yapılandır (sol/sağ)",
     "logosModalTitle": "Rapor logoları",
     "propsModalTitle": "Rapor özellikleri",
     "propShowQuantities": "Miktarları göster",

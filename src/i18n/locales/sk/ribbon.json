@@ -146,7 +146,7 @@
     "properties": "Vlastnosti",
     "propertiesTitle": "Vlastnosti zostavy: množstvá zap./vyp., zvýraznenie zmien",
     "logos": "Logá",
-    "logosTitle": "Nastavenie lôg pre zostavy (štandardné alebo vlastné logo vľavo/vpravo)",
+    "logosTitle": "Nastavenie lôg pre zostavy (vľavo/vpravo)",
     "logosModalTitle": "Logá v zostavách",
     "propsModalTitle": "Vlastnosti zostavy",
     "propShowQuantities": "Zobraziť množstvá",
