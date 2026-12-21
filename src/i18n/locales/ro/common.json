@@ -1435,7 +1435,16 @@
         "detail": "Exportul de măsurători nu are un hash PDF verificat. Verificați planșa și revizia înainte de a folosi cantitatea."
       }
     },
-    "mobile": "Verificare"
+    "mobile": "Verificare",
+    "affected": "Rânduri afectate",
+    "ofRows": "din {{rows}}",
+    "columns": {
+      "row": "Rând",
+      "description": "Descriere",
+      "estimate": "Deviz",
+      "source": "Sursă",
+      "difference": "Diferență"
+    }
   },
   "shell": {
     "review": "Centru de verificare"

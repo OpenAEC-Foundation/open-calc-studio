@@ -1433,7 +1433,16 @@
         "detail": "Der Messungsexport hat keinen geprüften PDF-Hash. Prüfen Sie Zeichnung und Revision, bevor Sie die Menge verwenden."
       }
     },
-    "mobile": "Prüfung"
+    "mobile": "Prüfung",
+    "affected": "Betroffene Zeilen",
+    "ofRows": "von {{rows}}",
+    "columns": {
+      "row": "Zeile",
+      "description": "Beschreibung",
+      "estimate": "Kalkulation",
+      "source": "Quelle",
+      "difference": "Differenz"
+    }
   },
   "shell": {
     "review": "Prüfzentrum"

@@ -1433,7 +1433,16 @@
         "detail": "Eksport ukuran tiada cincang PDF yang disahkan. Semak lukisan dan revisi sebelum menggunakan kuantiti tersebut."
       }
     },
-    "mobile": "Semakan"
+    "mobile": "Semakan",
+    "affected": "Baris terjejas",
+    "ofRows": "daripada {{rows}}",
+    "columns": {
+      "row": "Baris",
+      "description": "Keterangan",
+      "estimate": "Anggaran",
+      "source": "Sumber",
+      "difference": "Perbezaan"
+    }
   },
   "shell": {
     "review": "Pusat semakan"

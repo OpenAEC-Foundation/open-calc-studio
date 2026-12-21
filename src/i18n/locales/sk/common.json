@@ -1437,7 +1437,16 @@
         "detail": "Export meraní nemá overený hash PDF. Pred použitím množstva skontrolujte výkres a revíziu."
       }
     },
-    "mobile": "Kontrola"
+    "mobile": "Kontrola",
+    "affected": "Dotknuté riadky",
+    "ofRows": "z {{rows}}",
+    "columns": {
+      "row": "Riadok",
+      "description": "Popis",
+      "estimate": "Rozpočet",
+      "source": "Zdroj",
+      "difference": "Rozdiel"
+    }
   },
   "shell": {
     "review": "Kontrolné centrum"

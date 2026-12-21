@@ -1433,7 +1433,16 @@
         "detail": "L'export des mesures n'a pas de hachage PDF vérifié. Vérifiez le plan et la révision avant d'utiliser la quantité."
       }
     },
-    "mobile": "Contrôle"
+    "mobile": "Contrôle",
+    "affected": "Lignes concernées",
+    "ofRows": "sur {{rows}}",
+    "columns": {
+      "row": "Ligne",
+      "description": "Description",
+      "estimate": "Devis",
+      "source": "Source",
+      "difference": "Écart"
+    }
   },
   "shell": {
     "review": "Centre de contrôle"

@@ -1433,7 +1433,16 @@
         "detail": "Deze meetexport bevat geen gecontroleerde PDF-hash. Controleer de tekening en revisie voordat je de hoeveelheid gebruikt."
       }
     },
-    "mobile": "Controle"
+    "mobile": "Controle",
+    "affected": "Regels geraakt",
+    "ofRows": "van {{rows}}",
+    "columns": {
+      "row": "Regel",
+      "description": "Omschrijving",
+      "estimate": "Begroting",
+      "source": "Bron",
+      "difference": "Verschil"
+    }
   },
   "shell": {
     "review": "Controlecentrum"

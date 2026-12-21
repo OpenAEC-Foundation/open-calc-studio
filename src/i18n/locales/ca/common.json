@@ -1433,7 +1433,16 @@
         "detail": "L'exportació d'amidaments no té cap resum (hash) del PDF verificat. Reviseu el plànol i la revisió abans de fer servir l'amidament."
       }
     },
-    "mobile": "Revisió"
+    "mobile": "Revisió",
+    "affected": "Files afectades",
+    "ofRows": "de {{rows}}",
+    "columns": {
+      "row": "Fila",
+      "description": "Descripció",
+      "estimate": "Pressupost",
+      "source": "Origen",
+      "difference": "Diferència"
+    }
   },
   "shell": {
     "review": "Centre de revisió"

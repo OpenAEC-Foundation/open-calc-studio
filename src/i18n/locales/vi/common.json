@@ -1433,7 +1433,16 @@
         "detail": "Bản xuất phép đo không có mã băm PDF đã xác minh. Hãy xem lại bản vẽ và bản sửa đổi trước khi dùng khối lượng."
       }
     },
-    "mobile": "Rà soát"
+    "mobile": "Rà soát",
+    "affected": "Dòng bị ảnh hưởng",
+    "ofRows": "trên {{rows}}",
+    "columns": {
+      "row": "Dòng",
+      "description": "Mô tả",
+      "estimate": "Dự toán",
+      "source": "Nguồn",
+      "difference": "Chênh lệch"
+    }
   },
   "shell": {
     "review": "Trung tâm rà soát"

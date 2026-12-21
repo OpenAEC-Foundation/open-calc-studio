@@ -1433,7 +1433,16 @@
         "detail": "Uhamishaji wa vipimo hauna hashi ya PDF iliyothibitishwa. Pitia mchoro na marudio kabla ya kutumia kiasi."
       }
     },
-    "mobile": "Ukaguzi"
+    "mobile": "Ukaguzi",
+    "affected": "Mistari iliyoathirika",
+    "ofRows": "kati ya {{rows}}",
+    "columns": {
+      "row": "Mstari",
+      "description": "Maelezo",
+      "estimate": "Makadirio",
+      "source": "Chanzo",
+      "difference": "Tofauti"
+    }
   },
   "shell": {
     "review": "Kituo cha ukaguzi"

@@ -1433,7 +1433,16 @@
         "detail": "Målingseksporten har ingen verificeret PDF-hash. Gennemgå tegning og revision, før du bruger mængden."
       }
     },
-    "mobile": "Kontrol"
+    "mobile": "Kontrol",
+    "affected": "Berørte linjer",
+    "ofRows": "af {{rows}}",
+    "columns": {
+      "row": "Linje",
+      "description": "Beskrivelse",
+      "estimate": "Overslag",
+      "source": "Kilde",
+      "difference": "Forskel"
+    }
   },
   "shell": {
     "review": "Kontrolcenter"

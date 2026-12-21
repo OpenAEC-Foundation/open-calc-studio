@@ -1433,7 +1433,16 @@
         "detail": "Mätningsexporten saknar verifierad PDF-hash. Granska ritning och revision innan du använder mängden."
       }
     },
-    "mobile": "Granska"
+    "mobile": "Granska",
+    "affected": "Berörda rader",
+    "ofRows": "av {{rows}}",
+    "columns": {
+      "row": "Rad",
+      "description": "Beskrivning",
+      "estimate": "Kalkyl",
+      "source": "Källa",
+      "difference": "Skillnad"
+    }
   },
   "shell": {
     "review": "Granskningscenter"

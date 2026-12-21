@@ -1433,7 +1433,16 @@
         "detail": "Måleeksporten har ingen bekreftet PDF-hash. Kontroller tegningen og revisjonen før du bruker mengden."
       }
     },
-    "mobile": "Kontroll"
+    "mobile": "Kontroll",
+    "affected": "Berørte linjer",
+    "ofRows": "av {{rows}}",
+    "columns": {
+      "row": "Linje",
+      "description": "Beskrivelse",
+      "estimate": "Kalkyle",
+      "source": "Kilde",
+      "difference": "Differanse"
+    }
   },
   "shell": {
     "review": "Kontrollsenter"

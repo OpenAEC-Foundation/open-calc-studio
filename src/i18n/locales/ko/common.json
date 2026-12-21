@@ -1433,7 +1433,16 @@
         "detail": "측정값 내보내기에 확인된 PDF 해시가 없습니다. 수량을 사용하기 전에 도면과 개정판을 검토하세요."
       }
     },
-    "mobile": "검토"
+    "mobile": "검토",
+    "affected": "해당 행",
+    "ofRows": "{{rows}}개 중",
+    "columns": {
+      "row": "행",
+      "description": "설명",
+      "estimate": "견적",
+      "source": "출처",
+      "difference": "차이"
+    }
   },
   "shell": {
     "review": "검토 센터"

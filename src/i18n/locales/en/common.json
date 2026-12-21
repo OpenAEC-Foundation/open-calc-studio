@@ -1463,7 +1463,16 @@
         "detail": "The measurement export has no verified PDF hash. Review the drawing and revision before using the quantity."
       }
     },
-    "mobile": "Review"
+    "mobile": "Review",
+    "affected": "Rows affected",
+    "ofRows": "of {{rows}}",
+    "columns": {
+      "row": "Row",
+      "description": "Description",
+      "estimate": "Estimate",
+      "source": "Source",
+      "difference": "Difference"
+    }
   },
   "shell": {
     "review": "Review center"

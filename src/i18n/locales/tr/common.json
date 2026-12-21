@@ -1433,7 +1433,16 @@
         "detail": "Ölçüm dışa aktarımında doğrulanmış PDF özeti (hash) yok. Miktarı kullanmadan önce çizimi ve revizyonu inceleyin."
       }
     },
-    "mobile": "İnceleme"
+    "mobile": "İnceleme",
+    "affected": "Etkilenen satırlar",
+    "ofRows": "/ {{rows}}",
+    "columns": {
+      "row": "Satır",
+      "description": "Açıklama",
+      "estimate": "Keşif",
+      "source": "Kaynak",
+      "difference": "Fark"
+    }
   },
   "shell": {
     "review": "İnceleme merkezi"

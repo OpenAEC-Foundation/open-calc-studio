@@ -1437,7 +1437,16 @@
         "detail": "Eksport pomiarów nie ma zweryfikowanego skrótu PDF. Sprawdź rysunek i rewizję przed użyciem tej ilości."
       }
     },
-    "mobile": "Przegląd"
+    "mobile": "Przegląd",
+    "affected": "Dotknięte wiersze",
+    "ofRows": "z {{rows}}",
+    "columns": {
+      "row": "Wiersz",
+      "description": "Opis",
+      "estimate": "Kosztorys",
+      "source": "Źródło",
+      "difference": "Różnica"
+    }
   },
   "shell": {
     "review": "Centrum przeglądu"

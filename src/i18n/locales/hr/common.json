@@ -1434,7 +1434,16 @@
         "detail": "Izvoz mjerenja nema provjereni PDF hash. Pregledajte nacrt i reviziju prije korištenja količine."
       }
     },
-    "mobile": "Provjera"
+    "mobile": "Provjera",
+    "affected": "Zahvaćeni redci",
+    "ofRows": "od {{rows}}",
+    "columns": {
+      "row": "Redak",
+      "description": "Opis",
+      "estimate": "Troškovnik",
+      "source": "Izvor",
+      "difference": "Razlika"
+    }
   },
   "shell": {
     "review": "Centar za provjeru"

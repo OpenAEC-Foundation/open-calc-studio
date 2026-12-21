@@ -1433,7 +1433,16 @@
         "detail": "A mérésexportnak nincs ellenőrzött PDF-hash-e. A mennyiség használata előtt ellenőrizze a rajzot és a revíziót."
       }
     },
-    "mobile": "Ellenőrzés"
+    "mobile": "Ellenőrzés",
+    "affected": "Érintett sorok",
+    "ofRows": "/ {{rows}}",
+    "columns": {
+      "row": "Sor",
+      "description": "Leírás",
+      "estimate": "Költségvetés",
+      "source": "Forrás",
+      "difference": "Eltérés"
+    }
   },
   "shell": {
     "review": "Ellenőrzőközpont"

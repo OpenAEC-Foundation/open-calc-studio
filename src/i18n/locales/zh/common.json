@@ -1433,7 +1433,16 @@
         "detail": "该测量导出没有经验证的 PDF 哈希值。使用此工程量前请复核图纸和版本。"
       }
     },
-    "mobile": "审核"
+    "mobile": "审核",
+    "affected": "受影响的行",
+    "ofRows": "共 {{rows}} 行",
+    "columns": {
+      "row": "行",
+      "description": "描述",
+      "estimate": "预算",
+      "source": "来源",
+      "difference": "差异"
+    }
   },
   "shell": {
     "review": "审核中心"

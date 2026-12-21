@@ -1433,7 +1433,16 @@
         "detail": "Mittausviennillä ei ole vahvistettua PDF-tiivistettä. Tarkista piirustus ja revisio ennen määrän käyttöä."
       }
     },
-    "mobile": "Tarkistus"
+    "mobile": "Tarkistus",
+    "affected": "Rivejä koskee",
+    "ofRows": "/ {{rows}}",
+    "columns": {
+      "row": "Rivi",
+      "description": "Kuvaus",
+      "estimate": "Arvio",
+      "source": "Lähde",
+      "difference": "Ero"
+    }
   },
   "shell": {
     "review": "Tarkistuskeskus"

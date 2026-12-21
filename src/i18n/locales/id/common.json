@@ -1433,7 +1433,16 @@
         "detail": "Ekspor pengukuran ini tidak memiliki hash PDF yang terverifikasi. Periksa gambar dan revisinya sebelum menggunakan volume ini."
       }
     },
-    "mobile": "Pemeriksaan"
+    "mobile": "Pemeriksaan",
+    "affected": "Baris terdampak",
+    "ofRows": "dari {{rows}}",
+    "columns": {
+      "row": "Baris",
+      "description": "Uraian",
+      "estimate": "Estimasi",
+      "source": "Sumber",
+      "difference": "Selisih"
+    }
   },
   "shell": {
     "review": "Pusat pemeriksaan"

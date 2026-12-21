@@ -1433,7 +1433,16 @@
         "detail": "L'esportazione delle misurazioni non ha un hash PDF verificato. Controlla il disegno e la revisione prima di usare la quantità."
       }
     },
-    "mobile": "Revisione"
+    "mobile": "Revisione",
+    "affected": "Righe interessate",
+    "ofRows": "di {{rows}}",
+    "columns": {
+      "row": "Riga",
+      "description": "Descrizione",
+      "estimate": "Preventivo",
+      "source": "Fonte",
+      "difference": "Differenza"
+    }
   },
   "shell": {
     "review": "Centro di revisione"
