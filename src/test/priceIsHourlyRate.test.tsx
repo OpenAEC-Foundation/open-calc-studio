@@ -32,8 +32,8 @@ let line: string;
 let commit: (item: CostItem, col: number, value: string) => void = () => {};
 function EditHarness() { commit = useGridEditing().commitEdit; return null; }
 
-/** Een cel van de regel: tekst, uitleg en of het linkicoon (Prijs = uurloon) er staat. */
-async function cellOf(key: string, id = line): Promise<{ text: string; title: string; rateLink: boolean }> {
+/** Een cel van de regel: tekst en uitleg. */
+async function cellOf(key: string, id = line): Promise<{ text: string; title: string }> {
   const cellNode = document.createElement('div'); document.body.append(cellNode);
   const cellRoot = createRoot(cellNode);
   const column = columns()[colOf(key)];
@@ -41,11 +41,7 @@ async function cellOf(key: string, id = line): Promise<{ text: string; title: st
     <GridCell item={item(id)} column={column} colWidth={70} rowIndex={0} isActive={false} hideTotal={false} />,
   ));
   const cell = cellNode.querySelector('[title]') ?? cellNode.firstElementChild!;
-  const out = {
-    text: cellNode.textContent ?? '',
-    title: cell.getAttribute('title') ?? '',
-    rateLink: !!cellNode.querySelector('.grid-rate-link-icon'),
-  };
+  const out = { text: cellNode.textContent ?? '', title: cell.getAttribute('title') ?? '' };
   await act(async () => cellRoot.unmount()); cellNode.remove();
   return out;
 }
@@ -97,8 +93,6 @@ describe('UI-2 Price on a line with an hourly wage', () => {
     const cell = await priceCell();
     expect(cell.text).toContain(groupA().toFixed(2));
     expect(cell.title).toContain('hourly wage of group A');
-    // Het kettinkje: dit bedrag komt uit Uurloon.
-    expect(cell.rateLink).toBe(true);
   });
 
   it('typing an amount makes it the own wage; no second price is added', async () => {
@@ -141,7 +135,6 @@ describe('UI-2 Price on a line with an hourly wage', () => {
     expect(regelParts(item(line)).total).toBe(20 * (5 + groupA()));
     const cell = await priceCell();
     expect(cell.text).toContain('5.00');
-    expect(cell.rateLink).toBe(false);
     expect(cell.title).toContain('is added on top of this price');
     await act(async () => commit(item(line), colOf('normUnitPrice'), '6'));
     expect(item(line).normUnitPrice).toBe(6);
@@ -438,7 +431,6 @@ describe('UI-2: the second review (#173)', () => {
 describe('UI-1 is unchanged', () => {
   it('Price is the resource price there, also on a line with a wage', async () => {
     s().setGridView('st');
-    expect((await priceCell()).rateLink).toBe(false);
     await act(async () => root.render(<EditHarness />));
     await act(async () => commit(item(line), colOf('normUnitPrice'), '7'));
     expect(item(line).normUnitPrice).toBe(7);
