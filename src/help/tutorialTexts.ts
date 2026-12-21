@@ -8,23 +8,23 @@
  * line starts a new paragraph. Name things as the app shows them and check
  * each sentence against the running app.
  *
- * An exercise, not a tour: each card gives one task in a sentence or two, and
- * lists what to type on lines of its own (a single line break starts a new
- * line). The exercise is one small job and the cards say exactly what to
- * type: no "for example", because the app checks for these words and numbers
- * (see `tutorialSteps.ts`) and nobody should have to guess what it wants. The
- * story of the job is on the first card, so the cards after it stay short. A
- * hint says what to do next; it shows over the Next button while the step is
- * not done, so it is written as the next thing to do.
+ * An exercise, not a tour: a card has one short sentence that says why, and
+ * then the things to do as points, one action each. The card ticks a point
+ * off when the app sees it done, and the Next button shows the first open
+ * point as its hint, so write a point as the thing to do. The exercise is one
+ * small job and the points say exactly what to type: no "for example",
+ * because the app checks for these words and numbers (see `tutorialSteps.ts`)
+ * and nobody should have to guess what it wants. The story of the job is on
+ * the first card, so the cards after it stay short.
  */
 export interface TutorialStepText {
   title: string;
-  /** The task. */
+  /** One or two sentences: why this step. A card to read has only this. */
   text: string;
-  /** Shown once the app sees the result in the estimate. */
+  /** The points of the step, per task id of `tutorialSteps.ts`. */
+  tasks?: Record<string, string>;
+  /** Shown once all points are ticked off. */
   done?: string;
-  /** What to do next, per name the check of the step returns. */
-  hints?: Record<string, string>;
 }
 
 export interface TutorialText {
@@ -53,50 +53,51 @@ const en: Record<string, TutorialText> = {
       },
       project: {
         title: 'Project data',
-        text: 'Click **{projectData}** on the tab **{home}** and fill in:\n\n**{projectName}** `{exProject}`\n**{client}** `{exClient}`',
-        done: 'Right. Country and currency are in this window too, for later. **{next}** closes it.',
-        hints: {
+        text: 'Every estimate starts with whom it is for.',
+        tasks: {
+          open: 'Click **{projectData}** on the tab **{home}**.',
           name: 'Type `{exProject}` under **{projectName}**.',
           client: 'Type `{exClient}` under **{client}**.',
         },
+        done: 'Country and currency are in this window too, for later. **{next}** closes it.',
       },
       chapter: {
         title: 'A chapter',
-        text: 'An extension starts with its floor. Click **{chapter}** and type `{exChapter}` as its description.',
-        done: 'The chapter is in the estimate.',
-        hints: {
-          none: 'Click **{chapter}** first.',
-          name: 'Type `{exChapter}` as the description of the chapter.',
+        text: 'An extension starts with its floor.',
+        tasks: {
+          add: 'Click **{chapter}**.',
+          name: 'Type `{exChapter}` as its description.',
         },
+        done: 'The chapter is in the estimate.',
       },
       item: {
         title: 'An estimate item',
-        text: 'The chapter gets an item for the concrete floor. Click the chapter, then **{item}**, and type `{exItem}`.',
-        done: 'The item is in the chapter.',
-        hints: {
-          none: 'Click the chapter and then **{item}**.',
-          name: 'Type `{exItem}` as the description of the item.',
+        text: 'The chapter gets an item for the concrete floor.',
+        tasks: {
+          add: 'Click the chapter and then **{item}**.',
+          name: 'Type `{exItem}` as its description.',
         },
+        done: 'The item is in the chapter.',
       },
       line: {
         title: 'A calculation line',
-        text: 'What an item costs is in its calculation lines. Click the item, then **{line}**, and type `{exLine}`.',
-        done: 'The calculation line is under the item.',
-        hints: {
-          none: 'Click the item and then **{line}**.',
-          name: 'Type `{exLine}` as the description of the calculation line.',
+        text: 'What an item costs is in its calculation lines.',
+        tasks: {
+          add: 'Click the item and then **{line}**.',
+          name: 'Type `{exLine}` as its description.',
         },
+        done: 'The calculation line is under the item.',
       },
       values: {
         title: 'Quantity, unit and price',
-        text: 'The floor is 6 × 4 m and 15 cm thick: 3.6 m³ of concrete, at 120 per m³. Fill in on the calculation line:\n\n**{quantity}** `{exQuantity}`\n**{unit}** `m³`\n**{price}** `{exPrice}`',
-        done: '3.6 × 120 = 432.',
-        hints: {
+        text: 'The floor is 6 × 4 m and 15 cm thick: 3.6 m³ of concrete, at 120 per m³.',
+        tasks: {
           line: 'The calculation line is gone. **{show}** puts it back.',
           quantity: 'Type `{exQuantity}` under **{quantity}**.',
           unit: 'Choose `m³` under **{unit}**.',
           price: 'Type `{exPrice}` under **{price}**.',
         },
+        done: '3.6 × 120 = 432.',
       },
       total: {
         title: 'The total',
@@ -122,50 +123,51 @@ const nl: Record<string, TutorialText> = {
       },
       project: {
         title: 'Projectgegevens',
-        text: 'Klik op het tabblad **{home}** op **{projectData}** en vul in:\n\n**{projectName}** `{exProject}`\n**{client}** `{exClient}`',
-        done: 'Klopt. Land en valuta staan ook in dit venster, voor later. **{next}** sluit het.',
-        hints: {
+        text: 'Elke begroting begint met voor wie hij is.',
+        tasks: {
+          open: 'Klik op het tabblad **{home}** op **{projectData}**.',
           name: 'Typ `{exProject}` bij **{projectName}**.',
           client: 'Typ `{exClient}` bij **{client}**.',
         },
+        done: 'Land en valuta staan ook in dit venster, voor later. **{next}** sluit het.',
       },
       chapter: {
         title: 'Een hoofdstuk',
-        text: 'Een aanbouw begint bij de vloer. Klik op **{chapter}** en typ als omschrijving `{exChapter}`.',
-        done: 'Het hoofdstuk staat in de begroting.',
-        hints: {
-          none: 'Klik eerst op **{chapter}**.',
-          name: 'Typ `{exChapter}` als omschrijving van het hoofdstuk.',
+        text: 'Een aanbouw begint bij de vloer.',
+        tasks: {
+          add: 'Klik op **{chapter}**.',
+          name: 'Typ `{exChapter}` als omschrijving.',
         },
+        done: 'Het hoofdstuk staat in de begroting.',
       },
       item: {
         title: 'Een begrotingspost',
-        text: 'In het hoofdstuk komt een post voor de betonvloer. Klik op het hoofdstuk, dan op **{item}**, en typ `{exItem}`.',
-        done: 'De post staat in het hoofdstuk.',
-        hints: {
-          none: 'Klik op het hoofdstuk en dan op **{item}**.',
-          name: 'Typ `{exItem}` als omschrijving van de post.',
+        text: 'In het hoofdstuk komt een post voor de betonvloer.',
+        tasks: {
+          add: 'Klik op het hoofdstuk en dan op **{item}**.',
+          name: 'Typ `{exItem}` als omschrijving.',
         },
+        done: 'De post staat in het hoofdstuk.',
       },
       line: {
         title: 'Een rekenregel',
-        text: 'Wat een post kost, staat in zijn rekenregels. Klik op de post, dan op **{line}**, en typ `{exLine}`.',
-        done: 'De rekenregel staat onder de post.',
-        hints: {
-          none: 'Klik op de post en dan op **{line}**.',
-          name: 'Typ `{exLine}` als omschrijving van de rekenregel.',
+        text: 'Wat een post kost, staat in zijn rekenregels.',
+        tasks: {
+          add: 'Klik op de post en dan op **{line}**.',
+          name: 'Typ `{exLine}` als omschrijving.',
         },
+        done: 'De rekenregel staat onder de post.',
       },
       values: {
         title: 'Aantal, eenheid en prijs',
-        text: 'De vloer is 6 × 4 m en 15 cm dik: 3,6 m³ beton, voor 120 per m³. Vul op de rekenregel in:\n\n**{quantity}** `{exQuantity}`\n**{unit}** `m³`\n**{price}** `{exPrice}`',
-        done: '3,6 × 120 = 432.',
-        hints: {
+        text: 'De vloer is 6 × 4 m en 15 cm dik: 3,6 m³ beton, voor 120 per m³.',
+        tasks: {
           line: 'De rekenregel is weg. **{show}** zet hem terug.',
           quantity: 'Typ `{exQuantity}` bij **{quantity}**.',
           unit: 'Kies `m³` bij **{unit}**.',
           price: 'Typ `{exPrice}` bij **{price}**.',
         },
+        done: '3,6 × 120 = 432.',
       },
       total: {
         title: 'Het totaal',

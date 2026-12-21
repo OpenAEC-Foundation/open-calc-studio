@@ -28,6 +28,16 @@ export type TutorialExamples = Record<string, string>;
 /** Finds a part of the screen; gets the estimate and the job so it can find a row by what is in it. */
 export type TutorialFinder = (root: ParentNode, estimate: TutorialEstimate, examples: TutorialExamples) => Element | null | undefined;
 
+/** One thing to do in a step: a point on the card, with the check that ticks it off. */
+export interface TutorialTask {
+  /** Name of its text in the texts of the step. */
+  id: string;
+  /** True once this is in the practice estimate (or, for opening a dialog, on screen). */
+  done: (estimate: TutorialEstimate, examples: TutorialExamples) => boolean;
+  /** Something an earlier step left that was removed since; only listed while it is missing. */
+  repair?: boolean;
+}
+
 export interface TutorialStep {
   id: string;
   /** The part to point at while the step is still to do; the first one on screen wins. */
@@ -39,17 +49,22 @@ export interface TutorialStep {
   /** View the step happens in; the exercise opens it. */
   view?: ContentTab;
   /**
-   * What the estimate still lacks for this step: the name of a hint in the
-   * texts of the step (shown over the Next button), or null once the result
-   * is there. Without a check the step is a card to read.
+   * The things to do in this step, in the order the card lists them. Each has
+   * its own check, so the card ticks them off one by one; the step is done
+   * when all are. Without tasks the step is a card to read.
    */
-  missing?: (estimate: TutorialEstimate, examples: TutorialExamples) => string | null;
+  tasks?: readonly TutorialTask[];
   /** "Show me": does the step in the practice estimate, with the words and numbers of the job. */
   show?: (examples: TutorialExamples) => void;
   /** Tidies up before the next step (closes the dialog the step was about). */
   leave?: () => void;
   /** A card to read before the work starts: in the middle of the window instead of a corner. */
   centre?: boolean;
+}
+
+/** The first task of the step that is still open; null when the step is done or is a card to read. */
+export function openTask(step: TutorialStep, estimate: TutorialEstimate, examples: TutorialExamples): string | null {
+  return step.tasks?.find((task) => !task.done(estimate, examples))?.id ?? null;
 }
 
 export interface TutorialInfo {

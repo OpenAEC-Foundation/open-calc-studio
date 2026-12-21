@@ -1,4 +1,4 @@
-import { Fragment, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { getPortalTarget } from '@/lib/hostRoot';
@@ -7,7 +7,7 @@ import type { ContentTab } from '@/state/slices/uiSlice';
 import { requestRibbonTab } from '@/components/ribbon/ribbonCommands';
 import { renderInline } from '@/components/welcome/renderMarkdown';
 import { revealInScrollAreas } from '@/help/commands';
-import { TUTORIALS, type TutorialEstimate, type TutorialExamples, type TutorialStep } from '@/help/tutorial';
+import { TUTORIALS, openTask, type TutorialEstimate, type TutorialExamples, type TutorialStep } from '@/help/tutorial';
 import { fillTutorialText, openPracticeEstimate, tutorialRoots, tutorialSteps } from '@/help/tutorialSteps';
 import { tutorialText } from '@/help/tutorialTexts';
 import { pageBox, pageScale, placeCard, type Box } from './HelpTour';
@@ -87,10 +87,11 @@ const estimateNow = (): TutorialEstimate => ({ items: useAppStore.getState().ite
  * An exercise: a card that gives one task at a time while you do the work
  * yourself in a practice estimate. Unlike the tour it does not cover the app:
  * you click the ribbon and type in the estimate, and a ring shows which part
- * the task is about. The card moves on only when the estimate shows the task
- * is done, by you or by "Show me", which does it for you. Until then the Next
- * button says, when you point at it or click it, what to do next. The card
- * can be dragged by its heading when it is in the way.
+ * the task is about. A step is a few points to do; the card ticks each one off
+ * when the estimate shows it, and moves on only when all are done, by you or
+ * by "Show me", which does the step for you. Until then the Next button says,
+ * when you point at it or click it, which point comes next. The card can be
+ * dragged by its heading when it is in the way.
  */
 export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
   const { t, i18n } = useTranslation('help');
@@ -111,6 +112,10 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
   // Where you dragged the card; it stays there for the rest of the exercise.
   const [moved, setMoved] = useState<{ top: number; left: number } | null>(null);
   const [nudge, setNudge] = useState(false);
+  // Which tasks were done at the last look at the screen. A task can be about
+  // the screen (a dialog that is open), which no change in the estimate
+  // announces; a change here draws the card again.
+  const [, setSeen] = useState('');
 
   const items = useAppStore((s) => s.items);
   const schedule = useAppStore((s) => s.schedule);
@@ -132,7 +137,8 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
   const inPractice = !!practiceId && activeDocumentId === practiceId;
   // A check only counts in the practice estimate: another estimate that happens
   // to have the same chapter must not tick the task off.
-  const missing = step?.missing ? step.missing({ items, schedule }, examples) : null;
+  const tasks = (step?.tasks ?? []).map((task) => ({ id: task.id, repair: !!task.repair, done: inPractice && task.done({ items, schedule }, examples) }));
+  const missing = tasks.find((task) => !task.done)?.id ?? null;
   const done = !!step && inPractice && missing === null;
 
   const ended = useRef(false);
@@ -178,7 +184,8 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
     setScale(zoom);
     if (!step || !inPractice) { setBox(null); setInDialog(false); return; }
     const estimate = estimateNow();
-    const stepDone = !!step.missing && step.missing(estimate, examples) === null;
+    setSeen((step.tasks ?? []).map((task) => (task.done(estimate, examples) ? '1' : '0')).join(''));
+    const stepDone = !!step.tasks && openTask(step, estimate, examples) === null;
     const target = (stepDone ? findPart(step.result, estimate, examples) : null) ?? findPart(step.targets, estimate, examples);
     const rect = target ? visiblePart(target) : null;
     const next = rect ? pageBox(rect, zoom) : null;
@@ -260,7 +267,7 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
 
   const text = words.steps[step.id];
   const fill = (value: string | undefined) => fillTutorialText(value ?? '', examples);
-  const hint = inPractice && missing ? fill(text?.hints?.[missing]) : '';
+  const hint = inPractice && missing ? fill(text?.tasks?.[missing]) : '';
 
   const showMe = () => {
     if (!step.show || showing || done) return;
@@ -322,12 +329,21 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
         {inPractice ? (
           <>
             {fill(text?.text).split(/\n{2,}/).map((paragraph, n) => (
-              <p key={n} className="help-tour-text">
-                {paragraph.split('\n').map((line, m) => <Fragment key={m}>{m > 0 && <br />}{renderInline(line)}</Fragment>)}
-              </p>
+              <p key={n} className="help-tour-text">{renderInline(paragraph)}</p>
             ))}
-            {step.missing && done && (
-              <p className="help-tutorial-state" role="status">{renderInline(`✓ ${fill(text?.done)}`)}</p>
+            {tasks.length > 0 && (
+              <ul className="help-tutorial-tasks">
+                {/* A repair is only worth a line while there is something to repair. */}
+                {tasks.filter((task) => !(task.repair && task.done)).map((task) => (
+                  <li key={task.id} className={`help-tutorial-task${task.done ? ' help-tutorial-task--done' : ''}`} data-done={task.done || undefined}>
+                    <span className="help-tutorial-mark" aria-hidden="true">{task.done ? '✓' : '–'}</span>
+                    <span>{renderInline(fill(text?.tasks?.[task.id]))}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {tasks.length > 0 && done && text?.done && (
+              <p className="help-tutorial-state" role="status">{renderInline(fill(text.done))}</p>
             )}
             <div className="help-tour-actions help-tutorial-actions">
               {step.show && (

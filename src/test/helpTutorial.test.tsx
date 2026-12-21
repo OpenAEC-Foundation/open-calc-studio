@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import HelpTutorial, { NUDGE_MS, SHOW_MS } from '@/components/help/HelpTutorial';
 import HelpPanel from '@/components/backstage/HelpPanel';
 import { loadHelpContent } from '@/help/preload';
-import { TUTORIALS, onTutorialRequest, requestTutorial, tutorialOfTopic } from '@/help/tutorial';
+import { TUTORIALS, onTutorialRequest, openTask, requestTutorial, tutorialOfTopic } from '@/help/tutorial';
 import { currentEstimate, fillTutorialText, openPracticeEstimate, tutorialLabels, tutorialSteps } from '@/help/tutorialSteps';
 import { TUTORIAL_LANGUAGES, tutorialText } from '@/help/tutorialTexts';
 import { useAppStore } from '@/state/appStore';
@@ -23,7 +23,7 @@ beforeEach(async () => {
 afterEach(async () => {
   await act(async () => root.unmount());
   node.remove();
-  document.querySelectorAll('.ribbon-tabs, [data-help-id]').forEach((el) => el.remove());
+  document.querySelectorAll('.ribbon-tabs, [data-help-id], .project-data-dialog').forEach((el) => el.remove());
   vi.useRealTimers();
   vi.restoreAllMocks();
 });
@@ -38,6 +38,10 @@ const state = () => card()?.querySelector('.help-tutorial-state')?.textContent;
 const nextOff = () => button('Next').getAttribute('aria-disabled') === 'true';
 const hint = () => card()?.querySelector('.help-tutorial-hint')?.textContent;
 const cross = () => card()!.querySelector<HTMLButtonElement>('.help-tour-close')!;
+/** The points of the step: a dash while open, a tick once done. */
+const points = () => [...(card()?.querySelectorAll<HTMLElement>('.help-tutorial-task') ?? [])].map((el) => el.textContent);
+/** The window of the first step, as far as the exercise looks at it: that it is open. */
+const openProjectWindow = () => { const el = document.createElement('div'); el.className = 'project-data-dialog'; document.body.append(el); return el; };
 /** "Show me", and the moment the app takes before it does the step. */
 const showMe = async () => { await click('Show me'); await wait(SHOW_MS + 60); };
 
@@ -59,12 +63,14 @@ describe('exercise texts', () => {
           const text = words.steps[step.id];
           expect(text.title, `${language}/${step.id}`).toBeTruthy();
           expect(text.text, `${language}/${step.id}`).toBeTruthy();
-          // A step the app checks says what it saw and what it misses; a card to read has nothing to report.
-          expect(!!text.done, `${language}/${step.id}`).toBe(!!step.missing);
-          expect(!!text.hints, `${language}/${step.id}`).toBe(!!step.missing);
+          // A step with tasks has a point for each and a word for when all are done; a card to read has neither.
+          expect(!!text.done, `${language}/${step.id}`).toBe(!!step.tasks);
+          expect(Object.keys(text.tasks ?? {}), `${language}/${step.id}`).toEqual((step.tasks ?? []).map((task) => task.id));
           // The app checks for the words of the job, so a card never offers them as a mere example.
-          expect(text.text, `${language}/${step.id}`).not.toMatch(/for example|bijvoorbeeld/i);
-          for (const value of [text.title, text.text, text.done ?? '', ...Object.values(text.hints ?? {})]) {
+          for (const value of [text.text, ...Object.values(text.tasks ?? {})]) expect(value, `${language}/${step.id}`).not.toMatch(/for example|bijvoorbeeld/i);
+          // Short: the story is on the first card, a step is one sentence and its points.
+          if (step.tasks) expect(text.text.length, `${language}/${step.id}`).toBeLessThanOrEqual(90);
+          for (const value of [text.title, text.text, text.done ?? '', ...Object.values(text.tasks ?? {})]) {
             expect(fillTutorialText(value, words.examples), `${language}/${step.id}`).not.toMatch(/\{\w+\}/);
           }
         }
@@ -75,9 +81,9 @@ describe('exercise texts', () => {
   it('names the buttons as the app shows them', async () => {
     await i18next.changeLanguage('nl');
     expect(tutorialLabels()).toMatchObject({ home: 'Begroting', chapter: 'Hoofdstuk', projectData: 'Projectgegevens', quantity: 'Aantal', price: 'Prijs' });
-    const text = fillTutorialText(tutorialText(FIRST, 'nl')!.steps.chapter.text, examplesOf('nl'));
-    expect(text).toContain('**Hoofdstuk**');
-    expect(text).toContain('typ als omschrijving `Vloer`');
+    const chapter = tutorialText(FIRST, 'nl')!.steps.chapter.tasks!;
+    expect(fillTutorialText(chapter.add, examplesOf('nl'))).toBe('Klik op **Hoofdstuk**.');
+    expect(fillTutorialText(chapter.name, examplesOf('nl'))).toBe('Typ `Vloer` als omschrijving.');
   });
 
   it('another language gets the English words with its own button names', async () => {
@@ -98,10 +104,11 @@ describe('exercise texts', () => {
 
 describe('the steps of "Your first estimate"', () => {
   const steps = tutorialSteps(FIRST);
-  const checked = steps.filter((step) => step.missing);
+  const checked = steps.filter((step) => step.tasks);
   const byId = Object.fromEntries(steps.map((step) => [step.id, step]));
   const en = examplesOf('en');
-  const missing = (id: string) => byId[id].missing!(currentEstimate(), en);
+  /** The first point of the step that is still open. */
+  const missing = (id: string) => openTask(byId[id], currentEstimate(), en);
 
   it('a fresh practice estimate has nothing done, and it is a new estimate next to what was open', () => {
     s().addDocument({ id: 'own', fileName: 'Own work' });
@@ -111,12 +118,9 @@ describe('the steps of "Your first estimate"', () => {
     expect(s().documents.find((doc) => doc.id === id)?.isModified).toBe(false);
     // The usual markups are there, as in every new estimate; no chapter yet.
     expect(s().items.some((item) => item.rowType.startsWith('staart_'))).toBe(true);
-    // Every step says what is missing, in words the texts have (both languages).
-    for (const step of checked) {
-      const name = missing(step.id);
-      expect(name, step.id).not.toBeNull();
-      for (const language of TUTORIAL_LANGUAGES) expect(tutorialText(FIRST, language)!.steps[step.id].hints?.[name!], `${language}/${step.id}/${name}`).toBeTruthy();
-    }
+    // Every step has something left to do, and a card to read has not.
+    for (const step of checked) expect(missing(step.id), step.id).not.toBeNull();
+    expect(openTask(byId.intro, currentEstimate(), en)).toBeNull();
     // A second one gets its own name.
     openPracticeEstimate();
     expect(s().documents.slice(-1)[0]?.fileName).toBe('Practice estimate 2');
@@ -170,6 +174,9 @@ describe('the steps of "Your first estimate"', () => {
 
   it('is strict about the job and says, one thing at a time, what is still missing', () => {
     openPracticeEstimate();
+    // The window must be open first; that is seen on screen, not in the estimate.
+    expect(missing('project')).toBe('open');
+    const dialog = openProjectWindow();
     // Capitals and extra spaces do not matter; other words do.
     expect(missing('project')).toBe('name');
     s().setSchedule({ projectName: 'Shed' });
@@ -178,8 +185,11 @@ describe('the steps of "Your first estimate"', () => {
     expect(missing('project')).toBe('client');
     s().setSchedule({ client: 'Mrs Jansen' });
     expect(missing('project')).toBeNull();
+    // Closing the window afterwards does not open the step again.
+    dialog.remove();
+    expect(missing('project')).toBeNull();
 
-    expect(missing('chapter')).toBe('none');
+    expect(missing('chapter')).toBe('add');
     const chapter = s().addChapter(null);
     expect(missing('chapter')).toBe('name');
     s().updateItem(chapter, 'description', 'Walls');
@@ -189,13 +199,13 @@ describe('the steps of "Your first estimate"', () => {
 
     // An item outside the chapter does not count.
     s().addItem(null);
-    expect(missing('item')).toBe('none');
+    expect(missing('item')).toBe('add');
     const post = s().addItem(chapter);
     expect(missing('item')).toBe('name');
     s().updateItem(post, 'description', 'Concrete floor');
     expect(missing('item')).toBeNull();
 
-    expect(missing('line')).toBe('none');
+    expect(missing('line')).toBe('add');
     expect(missing('values')).toBe('line');
     const line = s().addRegel(post);
     expect(missing('line')).toBe('name');
@@ -216,7 +226,7 @@ describe('the steps of "Your first estimate"', () => {
 
     // Renaming the chapter afterwards opens the steps that stand on it again.
     s().updateItem(chapter, 'description', 'Roof');
-    expect([missing('chapter'), missing('item'), missing('values')]).toEqual(['name', 'none', 'line']);
+    expect([missing('chapter'), missing('item'), missing('values')]).toEqual(['name', 'add', 'line']);
   });
 });
 
@@ -248,35 +258,44 @@ describe('the exercise card', () => {
     expect(button('Stop')).toBeUndefined();
   });
 
-  it('gives the first task; Next waits and says what to do, on pointing at it and on a click', async () => {
+  it('gives the first task as points that are ticked off; Next waits and says which point is next', async () => {
     await begin();
     expect(title()).toBe('Project data');
-    // What to type is on lines of its own.
-    const lines = [...card()!.querySelectorAll('.help-tour-text')].slice(-1)[0];
-    expect(lines.querySelectorAll('br')).toHaveLength(1);
-    expect([...lines.querySelectorAll('code')].map((el) => el.textContent)).toEqual(['Jansen extension', 'Mrs Jansen']);
-    // Nothing is reported while the step is open; the hint is on the Next button.
+    expect(points()).toEqual(['–Click Project details on the tab Budget.', '–Type Jansen extension under Project name.', '–Type Mrs Jansen under Client.']);
+    // What to type stands out.
+    expect([...card()!.querySelectorAll('.help-tutorial-task code')].map((el) => el.textContent)).toEqual(['Jansen extension', 'Mrs Jansen']);
+    // Nothing is reported while the step is open; the hint on the Next button is the first open point.
     expect(state()).toBeUndefined();
     expect(nextOff()).toBe(true);
-    const tip = card()!.querySelector('.help-tutorial-hint')!;
-    expect(tip.textContent).toBe('Type Jansen extension under Project name.');
-    expect(tip.getAttribute('role')).toBe('tooltip');
-    expect(button('Next').getAttribute('aria-describedby')).toBe(tip.id);
+    const tip = () => card()!.querySelector('.help-tutorial-hint')!;
+    expect(tip().textContent).toBe('Click Project details on the tab Budget.');
+    expect(tip().getAttribute('role')).toBe('tooltip');
+    expect(button('Next').getAttribute('aria-describedby')).toBe(tip().id);
     expect(button('Show me').disabled).toBe(false);
+    // The window opens: the card sees it at its next look at the screen and ticks the point off.
+    openProjectWindow();
+    await wait(320);
+    expect(points()[0]).toBe('✓Click Project details on the tab Budget.');
+    expect(tip().textContent).toBe('Type Jansen extension under Project name.');
     // A click does not move on; it shows the hint for a moment (there is no pointing on a touch screen).
     vi.useFakeTimers();
-    expect(tip.classList.contains('help-tutorial-hint--show')).toBe(false);
+    expect(tip().classList.contains('help-tutorial-hint--show')).toBe(false);
     await click('Next');
     expect(title()).toBe('Project data');
-    expect(tip.classList.contains('help-tutorial-hint--show')).toBe(true);
+    expect(tip().classList.contains('help-tutorial-hint--show')).toBe(true);
     await act(async () => { vi.advanceTimersByTime(NUDGE_MS); });
-    expect(tip.classList.contains('help-tutorial-hint--show')).toBe(false);
-    // The hint follows what you do: one thing at a time.
+    expect(tip().classList.contains('help-tutorial-hint--show')).toBe(false);
+    // The hint follows what you do: one point at a time.
     await click('Next');
     await act(async () => { s().setSchedule({ projectName: 'Jansen extension' }); });
-    const now = card()!.querySelector('.help-tutorial-hint')!;
-    expect(now.textContent).toBe('Type Mrs Jansen under Client.');
-    expect(now.classList.contains('help-tutorial-hint--show')).toBe(false);
+    expect(points().map((point) => point![0])).toEqual(['✓', '✓', '–']);
+    expect(tip().textContent).toBe('Type Mrs Jansen under Client.');
+    expect(tip().classList.contains('help-tutorial-hint--show')).toBe(false);
+    await act(async () => { s().setSchedule({ client: 'Mrs Jansen' }); });
+    expect(points().map((point) => point![0])).toEqual(['✓', '✓', '✓']);
+    expect(state()).toBe('Country and currency are in this window too, for later. Next closes it.');
+    expect(card()!.querySelector('.help-tutorial-hint')).toBeNull();
+    expect(nextOff()).toBe(false);
   });
 
   it('can be dragged by its heading, stays inside the window, and a double click puts it back', async () => {
@@ -323,7 +342,8 @@ describe('the exercise card', () => {
       await act(async () => { vi.advanceTimersByTime(SHOW_MS - 1); });
       expect(nextOff()).toBe(true);
       await act(async () => { vi.advanceTimersByTime(1); });
-      expect(state()).toMatch(/^✓ /);
+      expect(state()).toBeTruthy();
+      expect(card()!.querySelectorAll('.help-tutorial-task:not([data-done])')).toHaveLength(0);
       expect(hint()).toBeUndefined();
       expect(button('Show me').disabled).toBe(true);
       expect(nextOff()).toBe(false);
@@ -346,13 +366,14 @@ describe('the exercise card', () => {
     await showMe();
     await click('Next');
     expect(title()).toBe('A chapter');
-    expect(hint()).toBe('Click Chapter first.');
+    expect(hint()).toBe('Click Chapter.');
     let chapter = '';
     await act(async () => { chapter = s().addChapter(null); });
     expect(nextOff()).toBe(true);
-    expect(hint()).toBe('Type Floor as the description of the chapter.');
+    expect(points()).toEqual(['✓Click Chapter.', '–Type Floor as its description.']);
+    expect(hint()).toBe('Type Floor as its description.');
     await act(async () => { s().updateItem(chapter, 'description', 'floor'); });
-    expect(state()).toBe('✓ The chapter is in the estimate.');
+    expect(state()).toBe('The chapter is in the estimate.');
     expect(nextOff()).toBe(false);
     // Undo it and the task is open again.
     await act(async () => { s().deleteItem(chapter); });
@@ -461,7 +482,8 @@ describe('the exercise card', () => {
     expect(card()?.textContent).toContain('Mevrouw Jansen belt.');
     await act(async () => button('Volgende').click());
     expect(title()).toBe('Projectgegevens');
-    expect(hint()).toBe('Typ Aanbouw Jansen bij Projectnaam.');
+    expect(hint()).toBe('Klik op het tabblad Begroting op Projectgegevens.');
+    expect(points()[1]).toBe('–Typ Aanbouw Jansen bij Projectnaam.');
     expect(button('Laat zien')).toBeTruthy();
     expect(cross().getAttribute('aria-label')).toBe('Stoppen');
     expect(s().documents.slice(-1)[0]?.fileName).toBe('Oefenbegroting');

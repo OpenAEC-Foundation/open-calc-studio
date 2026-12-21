@@ -9,8 +9,9 @@ import type { TutorialEstimate, TutorialExamples, TutorialFinder, TutorialStep }
 /**
  * The steps of the exercises (see `tutorial.ts`). A check reads the estimate,
  * never a click, and "Show me" goes through the store actions the ribbon
- * buttons use, so both stay true when a button moves. A check is strict: it
- * wants the words and numbers of the job, and says which one is still missing.
+ * buttons use, so both stay true when a button moves. A step is a short list
+ * of tasks, each with its own check. A check is strict: it wants the words and
+ * numbers of the job.
  * A "Show me" also makes whatever an earlier step should have left behind, so
  * it works after the user removed a row, and a later exercise can start from
  * the result of this one.
@@ -83,6 +84,14 @@ function progress(estimate: TutorialEstimate, examples: TutorialExamples): Progr
   };
 }
 
+/** The calculation line of the job, once it has its name. */
+const jobLine = (estimate: TutorialEstimate, examples: TutorialExamples) => {
+  const job = progress(estimate, examples);
+  return job.lineNamed ? job.line : undefined;
+};
+const projectNamed = ({ schedule }: TutorialEstimate, examples: TutorialExamples) => sameWords(schedule.projectName, examples.project);
+const clientNamed = ({ schedule }: TutorialEstimate, examples: TutorialExamples) => sameWords(schedule.client, examples.client);
+
 const css = (selector: string): TutorialFinder => (root) => root.querySelector(selector);
 /** A ribbon button, by its id in the button finder of the help. */
 const button = (helpId: string): TutorialFinder => css(`[data-help-id="${helpId}"]`);
@@ -132,11 +141,12 @@ const FIRST_ESTIMATE: readonly TutorialStep[] = [
     view: 'grid',
     targets: [css('.project-data-dialog'), button('home.projectData')],
     result: [css('.project-data-dialog'), button('home.projectData')],
-    missing: ({ schedule }, examples) => {
-      if (!sameWords(schedule.projectName, examples.project)) return 'name';
-      if (!sameWords(schedule.client, examples.client)) return 'client';
-      return null;
-    },
+    tasks: [
+      // Opening the window leaves nothing in the estimate; with both fields right it must have been open.
+      { id: 'open', done: (estimate, examples) => !!find('.project-data-dialog') || (projectNamed(estimate, examples) && clientNamed(estimate, examples)) },
+      { id: 'name', done: projectNamed },
+      { id: 'client', done: clientNamed },
+    ],
     show: (examples) => {
       if (!find('.project-data-dialog')) find('[data-help-id="home.projectData"]')?.click();
       const state = store();
@@ -152,10 +162,10 @@ const FIRST_ESTIMATE: readonly TutorialStep[] = [
     // The button; once there is a chapter, the row that still needs its name.
     targets: [rowOf((job) => job.chapter), button('home.chapter')],
     result: [rowOf((job) => job.chapter)],
-    missing: (estimate, examples) => {
-      const { chapter, chapterNamed } = progress(estimate, examples);
-      return !chapter ? 'none' : !chapterNamed ? 'name' : null;
-    },
+    tasks: [
+      { id: 'add', done: (estimate, examples) => !!progress(estimate, examples).chapter },
+      { id: 'name', done: (estimate, examples) => progress(estimate, examples).chapterNamed },
+    ],
     show: (examples) => {
       undoable(common('newChapter'));
       store().revealItem(ensureChapter(examples));
@@ -167,10 +177,10 @@ const FIRST_ESTIMATE: readonly TutorialStep[] = [
     view: 'grid',
     targets: [rowOf((job) => job.item), button('home.budgetPost')],
     result: [rowOf((job) => job.item)],
-    missing: (estimate, examples) => {
-      const { chapterNamed, item, itemNamed } = progress(estimate, examples);
-      return !chapterNamed || !item ? 'none' : !itemNamed ? 'name' : null;
-    },
+    tasks: [
+      { id: 'add', done: (estimate, examples) => { const job = progress(estimate, examples); return job.chapterNamed && !!job.item; } },
+      { id: 'name', done: (estimate, examples) => progress(estimate, examples).itemNamed },
+    ],
     show: (examples) => {
       undoable(common('newBudgetPost'));
       store().revealItem(ensureItem(examples));
@@ -182,10 +192,10 @@ const FIRST_ESTIMATE: readonly TutorialStep[] = [
     view: 'grid',
     targets: [rowOf((job) => job.line), button('home.calculationRule')],
     result: [rowOf((job) => job.line)],
-    missing: (estimate, examples) => {
-      const { itemNamed, line, lineNamed } = progress(estimate, examples);
-      return !itemNamed || !line ? 'none' : !lineNamed ? 'name' : null;
-    },
+    tasks: [
+      { id: 'add', done: (estimate, examples) => { const job = progress(estimate, examples); return job.itemNamed && !!job.line; } },
+      { id: 'name', done: (estimate, examples) => progress(estimate, examples).lineNamed },
+    ],
     show: (examples) => {
       undoable(common('newCalculationRule'));
       store().revealItem(ensureLine(examples));
@@ -196,15 +206,13 @@ const FIRST_ESTIMATE: readonly TutorialStep[] = [
     view: 'grid',
     targets: [rowOf((job) => job.line), css('.cost-grid')],
     result: [rowOf((job) => job.line)],
-    missing: (estimate, examples) => {
-      const { line, lineNamed } = progress(estimate, examples);
-      if (!line || !lineNamed) return 'line';
-      if (!sameNumber(line.quantity, EXAMPLE_QUANTITY)) return 'quantity';
-      if (line.unit !== EXAMPLE_UNIT) return 'unit';
+    tasks: [
+      { id: 'line', repair: true, done: (estimate, examples) => !!jobLine(estimate, examples) },
+      { id: 'quantity', done: (estimate, examples) => sameNumber(jobLine(estimate, examples)?.quantity, EXAMPLE_QUANTITY) },
+      { id: 'unit', done: (estimate, examples) => jobLine(estimate, examples)?.unit === EXAMPLE_UNIT },
       // The amount, not a price field: it is what the row shows, whichever column the price was typed in.
-      if (!sameNumber(line.total, EXAMPLE_AMOUNT)) return 'price';
-      return null;
-    },
+      { id: 'price', done: (estimate, examples) => sameNumber(jobLine(estimate, examples)?.total, EXAMPLE_AMOUNT) },
+    ],
     show: (examples) => {
       undoable(String(i18next.t('tutorialShow', { ns: 'help' })));
       const id = ensureLine(examples);

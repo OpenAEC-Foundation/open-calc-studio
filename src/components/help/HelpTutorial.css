@@ -29,10 +29,35 @@
   100% { box-shadow: 0 0 0 2px var(--theme-accent); }
 }
 
-/* What the app saw once the step is done. */
+/* The points of a step: a dash while open, a tick once the app sees it done. */
+.help-tutorial-tasks {
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.help-tutorial-task {
+  display: flex;
+  gap: 8px;
+  padding: 2px 0;
+}
+.help-tutorial-mark {
+  flex: 0 0 12px;
+  text-align: center;
+  color: var(--theme-text-secondary);
+}
+.help-tutorial-task--done { color: var(--theme-text-secondary); }
+.help-tutorial-task--done .help-tutorial-mark { color: var(--theme-text); font-weight: 600; }
+.help-tutorial-task code {
+  padding: 1px 4px;
+  border: 1px solid var(--theme-border);
+  border-radius: 3px;
+  font-size: 12px;
+}
+
+/* What the app has to add once the step is done. */
 .help-tutorial-state {
   margin: 0 0 8px;
-  font-size: 12px;
+  color: var(--theme-text-secondary);
 }
 
 .help-tutorial-actions { align-items: center; }
