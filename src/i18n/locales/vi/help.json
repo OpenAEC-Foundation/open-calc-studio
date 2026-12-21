@@ -47,5 +47,6 @@
   "tutorialStart": "Bắt đầu",
   "tutorialAgain": "Làm lại",
   "tutorialOffer": "Bạn muốn tự làm thử? Trang này cũng có dạng bài tập khoảng {{n}} phút.",
-  "tutorialOfferStart": "Bắt đầu bài tập"
+  "tutorialOfferStart": "Bắt đầu bài tập",
+  "tutorialNext": "Bài tập tiếp theo"
 }

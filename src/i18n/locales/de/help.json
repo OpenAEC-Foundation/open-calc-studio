@@ -47,5 +47,6 @@
   "tutorialStart": "Starten",
   "tutorialAgain": "Noch einmal",
   "tutorialOffer": "Lieber selbst ausprobieren? Diese Seite gibt es auch als Übung von etwa {{n}} Minuten.",
-  "tutorialOfferStart": "Übung starten"
+  "tutorialOfferStart": "Übung starten",
+  "tutorialNext": "Nächste Übung"
 }

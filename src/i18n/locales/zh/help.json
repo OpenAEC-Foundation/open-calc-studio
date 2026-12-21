@@ -47,5 +47,6 @@
   "tutorialStart": "开始",
   "tutorialAgain": "再来一次",
   "tutorialOffer": "想亲自动手试试？本页也提供约 {{n}} 分钟的练习。",
-  "tutorialOfferStart": "开始练习"
+  "tutorialOfferStart": "开始练习",
+  "tutorialNext": "下一个练习"
 }

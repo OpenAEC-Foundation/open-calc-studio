@@ -47,5 +47,6 @@
   "tutorialStart": "शुरू करें",
   "tutorialAgain": "फिर से",
   "tutorialOffer": "खुद करके देखना चाहेंगे? यह पृष्ठ लगभग {{n}} मिनट के अभ्यास के रूप में भी उपलब्ध है।",
-  "tutorialOfferStart": "अभ्यास शुरू करें"
+  "tutorialOfferStart": "अभ्यास शुरू करें",
+  "tutorialNext": "अगला अभ्यास"
 }

@@ -47,5 +47,6 @@
   "tutorialStart": "Pornește",
   "tutorialAgain": "Din nou",
   "tutorialOffer": "Preferați să încercați singur? Această pagină există și ca exercițiu de aproximativ {{n}} minute.",
-  "tutorialOfferStart": "Pornește exercițiul"
+  "tutorialOfferStart": "Pornește exercițiul",
+  "tutorialNext": "Exercițiul următor"
 }

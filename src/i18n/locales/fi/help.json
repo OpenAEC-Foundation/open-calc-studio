@@ -47,5 +47,6 @@
   "tutorialStart": "Aloita",
   "tutorialAgain": "Uudelleen",
   "tutorialOffer": "Haluatko mieluummin kokeilla itse? Tämä sivu on myös noin {{n}} minuutin harjoituksena.",
-  "tutorialOfferStart": "Aloita harjoitus"
+  "tutorialOfferStart": "Aloita harjoitus",
+  "tutorialNext": "Seuraava harjoitus"
 }

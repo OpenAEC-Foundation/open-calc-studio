@@ -47,5 +47,6 @@
   "tutorialStart": "Başlat",
   "tutorialAgain": "Yeniden",
   "tutorialOffer": "Kendiniz denemek ister misiniz? Bu sayfa yaklaşık {{n}} dakikalık bir alıştırma olarak da var.",
-  "tutorialOfferStart": "Alıştırmayı başlat"
+  "tutorialOfferStart": "Alıştırmayı başlat",
+  "tutorialNext": "Sonraki alıştırma"
 }

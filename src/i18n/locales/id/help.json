@@ -47,5 +47,6 @@
   "tutorialStart": "Mulai",
   "tutorialAgain": "Ulangi",
   "tutorialOffer": "Lebih suka mencoba sendiri? Halaman ini juga tersedia sebagai latihan sekitar {{n}} menit.",
-  "tutorialOfferStart": "Mulai latihan"
+  "tutorialOfferStart": "Mulai latihan",
+  "tutorialNext": "Latihan berikutnya"
 }

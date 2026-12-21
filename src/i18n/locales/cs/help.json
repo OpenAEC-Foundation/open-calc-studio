@@ -47,5 +47,6 @@
   "tutorialStart": "Spustit",
   "tutorialAgain": "Znovu",
   "tutorialOffer": "Chcete si to raději vyzkoušet sami? Tato stránka existuje také jako cvičení na asi {{n}} min.",
-  "tutorialOfferStart": "Spustit cvičení"
+  "tutorialOfferStart": "Spustit cvičení",
+  "tutorialNext": "Další cvičení"
 }

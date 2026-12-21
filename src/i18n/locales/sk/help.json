@@ -47,5 +47,6 @@
   "tutorialStart": "Spustiť",
   "tutorialAgain": "Znova",
   "tutorialOffer": "Chcete si to radšej vyskúšať sami? Táto stránka existuje aj ako cvičenie na asi {{n}} min.",
-  "tutorialOfferStart": "Spustiť cvičenie"
+  "tutorialOfferStart": "Spustiť cvičenie",
+  "tutorialNext": "Ďalšie cvičenie"
 }

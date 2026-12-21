@@ -47,5 +47,6 @@
   "tutorialStart": "ເລີ່ມ",
   "tutorialAgain": "ອີກຄັ້ງ",
   "tutorialOffer": "ຢາກລອງເຮັດເອງບໍ? ໜ້ານີ້ມີໃນຮູບແບບແບບຝຶກຫັດປະມານ {{n}} ນາທີເຊັ່ນກັນ.",
-  "tutorialOfferStart": "ເລີ່ມແບບຝຶກຫັດ"
+  "tutorialOfferStart": "ເລີ່ມແບບຝຶກຫັດ",
+  "tutorialNext": "ບົດຝຶກຫັດຕໍ່ໄປ"
 }

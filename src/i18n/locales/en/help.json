@@ -47,5 +47,6 @@
   "tutorialStart": "Start",
   "tutorialAgain": "Again",
   "tutorialOffer": "Rather do it yourself? This page is also a tutorial of about {{n}} minutes.",
-  "tutorialOfferStart": "Start tutorial"
+  "tutorialOfferStart": "Start tutorial",
+  "tutorialNext": "Next tutorial"
 }

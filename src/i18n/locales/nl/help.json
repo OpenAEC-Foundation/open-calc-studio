@@ -47,5 +47,6 @@
   "tutorialStart": "Starten",
   "tutorialAgain": "Opnieuw",
   "tutorialOffer": "Liever zelf doen? Deze pagina is er ook als oefening van ongeveer {{n}} minuten.",
-  "tutorialOfferStart": "Oefening starten"
+  "tutorialOfferStart": "Oefening starten",
+  "tutorialNext": "Volgende oefening"
 }

@@ -47,5 +47,6 @@
   "tutorialStart": "Indítás",
   "tutorialAgain": "Újra",
   "tutorialOffer": "Inkább saját maga próbálná ki? Ez az oldal körülbelül {{n}} perces gyakorlatként is elérhető.",
-  "tutorialOfferStart": "Gyakorlat indítása"
+  "tutorialOfferStart": "Gyakorlat indítása",
+  "tutorialNext": "Következő gyakorlat"
 }

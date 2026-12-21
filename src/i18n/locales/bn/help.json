@@ -47,5 +47,6 @@
   "tutorialStart": "শুরু করুন",
   "tutorialAgain": "আবার",
   "tutorialOffer": "নিজে করে দেখতে চান? এই পৃষ্ঠাটি প্রায় {{n}} মিনিটের অনুশীলনী হিসেবেও আছে।",
-  "tutorialOfferStart": "অনুশীলনী শুরু করুন"
+  "tutorialOfferStart": "অনুশীলনী শুরু করুন",
+  "tutorialNext": "পরবর্তী অনুশীলন"
 }

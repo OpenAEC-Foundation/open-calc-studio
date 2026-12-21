@@ -47,5 +47,6 @@
   "tutorialStart": "開始",
   "tutorialAgain": "もう一度",
   "tutorialOffer": "ご自身で試してみますか？このページは約 {{n}} 分の演習としても用意されています。",
-  "tutorialOfferStart": "演習を開始"
+  "tutorialOfferStart": "演習を開始",
+  "tutorialNext": "次の練習"
 }

@@ -47,5 +47,6 @@
   "tutorialStart": "ابدأ",
   "tutorialAgain": "مرة أخرى",
   "tutorialOffer": "هل تفضّل أن تجرب بنفسك؟ هذه الصفحة متاحة أيضًا كتمرين مدته نحو {{n}} دقائق.",
-  "tutorialOfferStart": "ابدأ التمرين"
+  "tutorialOfferStart": "ابدأ التمرين",
+  "tutorialNext": "التمرين التالي"
 }

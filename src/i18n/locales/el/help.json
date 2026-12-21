@@ -47,5 +47,6 @@
   "tutorialStart": "Έναρξη",
   "tutorialAgain": "Ξανά",
   "tutorialOffer": "Προτιμάτε να το κάνετε μόνοι σας; Αυτή η σελίδα υπάρχει και ως άσκηση περίπου {{n}} λεπτών.",
-  "tutorialOfferStart": "Έναρξη άσκησης"
+  "tutorialOfferStart": "Έναρξη άσκησης",
+  "tutorialNext": "Επόμενη άσκηση"
 }

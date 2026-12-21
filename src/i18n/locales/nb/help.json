@@ -47,5 +47,6 @@
   "tutorialStart": "Start",
   "tutorialAgain": "På nytt",
   "tutorialOffer": "Vil du heller prøve selv? Denne siden finnes også som en øvelse på omtrent {{n}} minutter.",
-  "tutorialOfferStart": "Start øvelsen"
+  "tutorialOfferStart": "Start øvelsen",
+  "tutorialNext": "Neste øvelse"
 }

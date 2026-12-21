@@ -698,7 +698,7 @@ function App() {
       )}
       {tutorialId && (
         <Suspense fallback={null}>
-          <HelpTutorial id={tutorialId} onClose={() => setTutorialId(null)} />
+          <HelpTutorial key={tutorialId} id={tutorialId} onClose={() => setTutorialId(null)} />
         </Suspense>
       )}
       {welcomeOpen && (

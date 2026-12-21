@@ -47,5 +47,6 @@
   "tutorialStart": "התחלה",
   "tutorialAgain": "שוב",
   "tutorialOffer": "מעדיפים לנסות בעצמכם? הדף הזה קיים גם כתרגיל של כ-{{n}} דקות.",
-  "tutorialOfferStart": "התחלת התרגיל"
+  "tutorialOfferStart": "התחלת התרגיל",
+  "tutorialNext": "התרגיל הבא"
 }

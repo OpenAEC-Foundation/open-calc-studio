@@ -7,7 +7,7 @@ import type { ContentTab } from '@/state/slices/uiSlice';
 import { requestRibbonTab } from '@/components/ribbon/ribbonCommands';
 import { renderInline } from '@/components/welcome/renderMarkdown';
 import { revealInScrollAreas } from '@/help/commands';
-import { TUTORIALS, openTask, type TutorialEstimate, type TutorialExamples, type TutorialStep } from '@/help/tutorial';
+import { TUTORIALS, openTask, requestTutorial, type TutorialEstimate, type TutorialExamples, type TutorialStep } from '@/help/tutorial';
 import { addPracticeLibrary, fillTutorialText, openPracticeEstimate, prepareTutorial, tutorialRoots, tutorialSteps } from '@/help/tutorialSteps';
 import { tutorialText } from '@/help/tutorialTexts';
 import { pageBox, pageScale, type Box } from './HelpTour';
@@ -156,6 +156,9 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
 
   const step = steps[index] as TutorialStep | undefined;
   const last = index === steps.length - 1;
+  // On the last card, the tutorial after this one can start at once.
+  const following = TUTORIALS[TUTORIALS.findIndex((tutorial) => tutorial.id === id) + 1];
+  const followingTitle = following ? tutorialText(following.id, i18n.language || 'en')?.title : undefined;
   const inPractice = !!practiceId && activeDocumentId === practiceId;
   // A check only counts in the practice estimate: another estimate that happens
   // to have the same chapter must not tick the task off.
@@ -323,6 +326,13 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
     if (last) end(true);
     else setIndex(index + 1);
   };
+  // This one counts as done; the next one opens its own practice estimate.
+  const startFollowing = () => {
+    if (!following || !done) return;
+    step.leave?.();
+    end(true);
+    requestTutorial(following.id);
+  };
   // Back to the card before: its points stay ticked off when they are still done.
   const back = () => { setNudge(false); setQuiet(false); setIndex(index - 1); };
   // The cross stops the exercise; on the last card there is nothing left to do, so it counts as done.
@@ -386,6 +396,9 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
               )}
               {step.show && (
                 <button type="button" className="help-tour-btn" disabled={done || showing} onClick={showMe}>{t('tutorialShow')}</button>
+              )}
+              {last && done && following && (
+                <button type="button" className="help-tour-btn" title={followingTitle} onClick={startFollowing}>{t('tutorialNext')}</button>
               )}
               {/* Not `disabled`: the button must take the pointer and the keyboard, so it can say what is missing. */}
               <span className={`help-tutorial-next${quiet ? ' help-tutorial-next--quiet' : ''}`} onPointerLeave={() => setQuiet(false)}>

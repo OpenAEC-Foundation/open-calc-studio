@@ -61,6 +61,7 @@ const history = r('home.history');
 const homeDisplay = r('home.display');
 const changes = r('home.changesGroup');
 const project = r('home.projectGroup');
+const helpGroup = r('home.helpGroup');
 const reporting = r('rapportage.reporting');
 const reportDisplay = r('rapportage.display');
 const sheets = r('spreadsheet.sheets');
@@ -109,6 +110,7 @@ export const RIBBON_COMMANDS = {
   'home.projectData': home(project, r('home.projectData')),
   'home.variants': home(project, r('home.variants')),
   'home.optionSet': home(project, r('home.optionSet')),
+  'home.tutorials': home(helpGroup, r('home.tutorials')),
   'home.updateExcel': home(r('home.excelGroup'), r('home.updateExcel'), {
     available: () => useAppStore.getState().items.some((item) => !!item.excelLink),
   }),

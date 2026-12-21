@@ -47,5 +47,6 @@
   "tutorialStart": "தொடங்கு",
   "tutorialAgain": "மீண்டும்",
   "tutorialOffer": "நீங்களே செய்து பார்க்க விரும்புகிறீர்களா? இந்தப் பக்கம் சுமார் {{n}} நிமிடப் பயிற்சியாகவும் உள்ளது.",
-  "tutorialOfferStart": "பயிற்சியைத் தொடங்கு"
+  "tutorialOfferStart": "பயிற்சியைத் தொடங்கு",
+  "tutorialNext": "அடுத்த பயிற்சி"
 }

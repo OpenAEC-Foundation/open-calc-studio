@@ -47,5 +47,6 @@
   "tutorialStart": "Pokreni",
   "tutorialAgain": "Ponovno",
   "tutorialOffer": "Radije biste sami isprobali? Ova stranica postoji i kao vježba od oko {{n}} min.",
-  "tutorialOfferStart": "Pokreni vježbu"
+  "tutorialOfferStart": "Pokreni vježbu",
+  "tutorialNext": "Sljedeća vježba"
 }

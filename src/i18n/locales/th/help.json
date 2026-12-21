@@ -47,5 +47,6 @@
   "tutorialStart": "เริ่ม",
   "tutorialAgain": "อีกครั้ง",
   "tutorialOffer": "อยากลองทำเองใช่ไหม หน้านี้มีในรูปแบบแบบฝึกหัดประมาณ {{n}} นาทีด้วย",
-  "tutorialOfferStart": "เริ่มแบบฝึกหัด"
+  "tutorialOfferStart": "เริ่มแบบฝึกหัด",
+  "tutorialNext": "แบบฝึกหัดถัดไป"
 }

@@ -47,5 +47,6 @@
   "tutorialStart": "Anza",
   "tutorialAgain": "Tena",
   "tutorialOffer": "Ungependa kujaribu mwenyewe? Ukurasa huu pia upo kama zoezi la takriban dakika {{n}}.",
-  "tutorialOfferStart": "Anza zoezi"
+  "tutorialOfferStart": "Anza zoezi",
+  "tutorialNext": "Zoezi linalofuata"
 }

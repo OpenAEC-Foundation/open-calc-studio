@@ -47,5 +47,6 @@
   "tutorialStart": "시작",
   "tutorialAgain": "다시",
   "tutorialOffer": "직접 해 보시겠어요? 이 페이지는 약 {{n}}분짜리 연습 과제로도 제공됩니다.",
-  "tutorialOfferStart": "연습 시작"
+  "tutorialOfferStart": "연습 시작",
+  "tutorialNext": "다음 연습"
 }

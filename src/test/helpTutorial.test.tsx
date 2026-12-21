@@ -800,6 +800,27 @@ describe('the exercise card', () => {
     expect(s().settings.tutorialsDone).toBeUndefined();
   });
 
+  it('the last card offers the next tutorial: this one counts as done and the next one is asked for', async () => {
+    const onClose = vi.fn();
+    const asked: string[] = [];
+    const stop = onTutorialRequest((next) => asked.push(next));
+    await begin(onClose);
+    // Not on a card halfway.
+    expect(button('Next tutorial')).toBeUndefined();
+    const en = examplesOf('en');
+    for (const step of steps.filter((each) => each.show)) {
+      await act(async () => { step.show!(en); });
+      await click('Next');
+    }
+    expect(title()).toBe('The total');
+    expect(button('Next tutorial').title).toBe(tutorialText(TUTORIALS[1].id, 'en')!.title);
+    await click('Next tutorial');
+    stop();
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(s().settings.tutorialsDone).toEqual([FIRST]);
+    expect(asked).toEqual([TUTORIALS[1].id]);
+  });
+
   it('the cross on the last card counts as done: nothing was left to do', async () => {
     const onClose = vi.fn();
     await begin(onClose);

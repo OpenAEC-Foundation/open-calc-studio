@@ -47,5 +47,6 @@
   "tutorialStart": "شروع",
   "tutorialAgain": "دوباره",
   "tutorialOffer": "ترجیح می‌دهید خودتان امتحان کنید؟ این صفحه به‌صورت تمرینی حدوداً {{n}} دقیقه‌ای هم موجود است.",
-  "tutorialOfferStart": "شروع تمرین"
+  "tutorialOfferStart": "شروع تمرین",
+  "tutorialNext": "تمرین بعدی"
 }

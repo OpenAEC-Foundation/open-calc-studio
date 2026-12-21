@@ -12,12 +12,12 @@ import { loadHelpContent, loadedHelpContent } from '@/help/preload';
 import { getHostRoot } from '@/lib/hostRoot';
 import { HELP_SECTIONS } from '@/help/sections';
 import type { HelpTopic } from '@/help/types';
-import type { HelpRequest } from '@/help/helpNavigation';
+import { TUTORIALS_TOPIC, type HelpRequest } from '@/help/helpNavigation';
 import { findHelpTarget } from '@/help/columnHelp';
 import './HelpPanel.css';
 
 /** Not a topic: the page that lists the exercises. */
-const EXERCISES = '@exercises';
+const EXERCISES = TUTORIALS_TOPIC;
 
 interface HelpPanelProps {
   /** Topic to open on; changes while the panel is open switch to that topic. */
