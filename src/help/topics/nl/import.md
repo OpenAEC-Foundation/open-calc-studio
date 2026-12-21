@@ -26,7 +26,7 @@ Het paneel is in groepen verdeeld, en de groep bepaalt wat er met het bestand ge
 | **GAEB DA XML (.x83)** | Duitse bestekken |
 | **XPWE / XC4** | Italiaanse en Tsjechische begrotingen; het bronbestand blijft bewaard, zodat je ernaar terug kunt exporteren |
 
-**In de open begroting** voegt toe aan de begroting die je open hebt. **GAEB-aanbieding (.x84)** zet biedprijzen in het geopende X83-bestek, dus open dat eerst.
+**In de open begroting** voegt toe aan de begroting die je open hebt. **GAEB-aanbieding (.x84)** zet biedprijzen in het geopende X83-bestek, dus open dat eerst. Een geïmporteerde X83 blijft in je begrotingsbestand; die heb je nodig voor je eigen aanbieding, zie [Bestanden exporteren](help:export).
 
 **Prijsbibliotheek** bewaart een prijslijst op deze computer voor elke begroting, zonder een begroting te maken: **Prijslijst (Excel / CSV / JSON / BC3)**, **Prijslijst (ZSX)** en **Prijscatalogus (BMEcat/DICO)**. Zie [Prijsbibliotheken](help:price-libraries).
 

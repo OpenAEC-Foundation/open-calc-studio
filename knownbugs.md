@@ -40,6 +40,8 @@ stand van `main` op die datum.
 
 77. **GAEB-Bedarfspositionen (`Provis WithoutTotal`) en alternatieven (`ALNGroupNo`) tellen mee in het totaal**,
     zonder enige markering (`gaebImporter.ts:73-80`). Minder zeker dan de andere importpunten. — S
+    *Deels opgelost in #197:* de import meldt nu welke posten het zijn, en de X84-export laat ze buiten het
+    totaal. In de begroting zelf tellen ze nog mee: daarvoor ontbreekt een "niet in totaal"-kenmerk op een post.
 
 91. **DNC: de terugvalsamenvatting negeert mogelijk `TOT3` (materieel).** `dncImporter.ts:298-302`. Gezien
     bij het nalopen van de negatieve KU-bedragen #90; nog controleren met een echt bestand. — S

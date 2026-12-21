@@ -713,7 +713,7 @@ Het paneel is in groepen verdeeld, en de groep bepaalt wat er met het bestand ge
 | **GAEB DA XML (.x83)** | Duitse bestekken |
 | **XPWE / XC4** | Italiaanse en Tsjechische begrotingen; het bronbestand blijft bewaard, zodat je ernaar terug kunt exporteren |
 
-**In de open begroting** voegt toe aan de begroting die je open hebt. **GAEB-aanbieding (.x84)** zet biedprijzen in het geopende X83-bestek, dus open dat eerst.
+**In de open begroting** voegt toe aan de begroting die je open hebt. **GAEB-aanbieding (.x84)** zet biedprijzen in het geopende X83-bestek, dus open dat eerst. Een geïmporteerde X83 blijft in je begrotingsbestand; die heb je nodig voor je eigen aanbieding, zie [Bestanden exporteren](#bestanden-exporteren).
 
 **Prijsbibliotheek** bewaart een prijslijst op deze computer voor elke begroting, zonder een begroting te maken: **Prijslijst (Excel / CSV / JSON / BC3)**, **Prijslijst (ZSX)** en **Prijscatalogus (BMEcat/DICO)**. Zie [Prijsbibliotheken](#prijsbibliotheken).
 
@@ -788,10 +788,22 @@ Met **Bestand › Exporteren** geef je je begroting door aan iemand die met een 
 | **Export Inschrijfstaat (.xlsx)** | Een Excel-werkmap met de geprijsde staat, om te versturen of in Excel te bewerken |
 | **CUF-XML** | Het Nederlandse uitwisselformaat voor calculaties, te lezen door Ibis, Kraan, ArchiCalc en WpCalc. De aanbevolen keuze voor uitwisseling in Nederland |
 | **FIEBDC-3 (.bc3)** | Het Spaanse uitwisselformaat, met hoofdstukken, partida's en decomposities |
+| **GAEB-aanbieding (.x84)** | Een geprijsde aanbieding voor een Duitse aanbesteding: jouw eenheidsprijzen op het GAEB X83-bestek dat je kreeg |
 | **ÖNORM A 2063 (.onlv)** | Het Oostenrijkse uitwisselformaat, met Leistungsgruppen, subgroepen en posities |
 | **IBIS-TRAD XML** | Experimenteel: alleen de basisstructuur |
 | **RAW RSX** | Grond-, weg- en waterbouw (CROW GWW); beperkt |
 | **WPCalc (.calc)** | Een WPCalc-database voor uitwisseling met WpCalc. Alleen in de desktop-app |
+
+### Een GAEB-aanbieding (.x84)
+
+Een Duitse aanbesteding komt als GAEB X83-bestand. Importeer het via **Bestand › Importeren › GAEB DA XML**, prijs de posten en kies dan **GAEB-aanbieding (.x84)**. Open Calc Studio bewaart de X83 in je begrotingsbestand, zodat de aanbieding precies zijn positienummers, volgorde en indeling krijgt.
+
+- Voor de export vraagt een venster naar de inschrijver: bedrijfsnaam, adres, postcode en plaats. Een GAEB-aanbieding moet die noemen. Wat je invult wordt bewaard voor de volgende keer.
+- Je opslagen (AK, W&R, afronding) worden naar rato over de eenheidsprijzen verdeeld. Een GAEB-aanbieding kent alleen eenheidsprijzen.
+- Alternatieven, stelposten zonder totaal en vervallen posten krijgen een prijs, maar tellen niet mee in het totaal van de aanbieding.
+- Posten zonder prijs staan zonder prijs in de aanbieding; de melding na de export noemt ze.
+- Toeslagposten (Zuschlagspositionen) krijgen hun grondslag, maar geen toeslagpercentage.
+- Een begroting die is ingelezen voordat deze keuze bestond, heeft geen X83 in zich. De export vraagt dan om het X83-bestand.
 
 Is de begroting ingelezen uit een XPWE- of XC4-bestand, dan verschijnt er een extra keuze **Terug naar XPWE** of **Terug naar XC4**. Die schrijft de ondersteunde wijzigingen terug in het bronbestand.
 

@@ -847,7 +847,17 @@
     },
     "export": {
       "back": "{{format}} dosyasına geri yaz",
-      "sourceHelp": "Desteklenen değişiklikleri kaynak dosyaya geri yaz."
+      "sourceHelp": "Desteklenen değişiklikleri kaynak dosyaya geri yaz.",
+      "gaebX84FileType": "GAEB X84 teklifi",
+      "gaebX83FileType": "GAEB X83 metraj cetveli",
+      "gaebX84PickX83": "Bu maliyet tahmininde ekli bir GAEB X83 yok. Teklifin yanıt verdiği X83 metraj cetvelini seçin.",
+      "gaebX84": "GAEB teklifi (.x84)",
+      "gaebX84Help": "GAEB X83 metraj cetveli üzerinde fiyatlandırılmış teklif; poz numaraları ve yapısıyla birlikte.",
+      "gaebBidderTitle": "GAEB teklifinin teklif vereni",
+      "gaebBidderIntro": "Bir GAEB teklifi, onu sunan firmayı belirtir. Bu bilgiler firma bilgilerinizle birlikte kaydedilir.",
+      "gaebPostalCode": "Posta kodu",
+      "gaebCity": "Şehir",
+      "gaebExport": "Teklifi dışa aktar"
     },
     "chat": {
       "apply": "Keşfe uygula",
@@ -947,6 +957,21 @@
       "fileService": {
         "thisFileUsesANewerIfcCalcFormat": "Bu dosya, bu uygulamanın desteklediğinden ({{p1}} sürümüne kadar) daha yeni bir .ifcCalc biçimi ({{p0}}) kullanıyor. Açmak için Open Calc Studio'yu güncelleyin."
       },
+      "gaebX84": {
+        "noSource": "Bir X84 teklifi, yanıt verdiği GAEB X83 metraj cetveline ihtiyaç duyar. Önce X83'ü içe aktarın veya dışa aktarırken seçin.",
+        "notX83": "Bir X84 teklifi yalnızca GAEB X83 metraj cetveli üzerine yazılabilir (bu dosya {{p0}} aşamasında).",
+        "version": "GAEB DA XML sürüm {{p0}}, X84 dışa aktarımı için desteklenmiyor (desteklenen: 3.1, 3.2, 3.3).",
+        "lots": "Bu X83 partilere ayrılmış (LotGrp); partilerin X84 olarak dışa aktarımı henüz desteklenmiyor.",
+        "bidder": "Bir GAEB teklifinde teklif veren belirtilmelidir. Önce rapor ayarlarında firma adını, adresi ve şehri doldurun.",
+        "currency": "X83 {{p0}}, maliyet tahmini {{p1}} para biriminde. Fiyatlar dönüştürülmez; önce maliyet tahmininin para birimini {{p0}} yapın.",
+        "markups": "Ek oranlar ve yuvarlama ({{p0}}%) birim fiyatlara dağıtılır; bir GAEB teklifinde yalnızca birim fiyatlar bulunur.",
+        "extraItem": "{{p0}} pozu X83 metraj cetvelinde yok ve teklifte yer almıyor.",
+        "unpriced": "{{p0}} pozun birim fiyatı yok ve teklifte fiyatsız yer alıyor: {{p1}}",
+        "quantity": "Miktar, {{p0}} konumunda X83'ten farklı. Teklif, ihale miktarını kullanır.",
+        "freeQuantity": "Teklif veren, {{p0}} konumunda miktarı kendisi seçer (serbest miktar), ancak maliyet tahmininde miktar yok. Oraya bir miktar girin.",
+        "markupItems": "{{p0}} ek oran pozu, teklifte temel tutarıyla ancak ek oranı olmadan yer alıyor.",
+        "addressShortened": "Teklif verenin adresi GAEB'in izin verdiğinden (40 karakter) uzun ve kısaltıldı."
+      },
       "gaebImporter": {
         "notAGAEBDAXMLFile": "Bu bir GAEB DA XML dosyası değil.",
         "gaebExchangePhaseIsNotSupportedAs": "GAEB değişim aşaması {{p0}} metraj cetveli olarak desteklenmiyor.",
@@ -964,7 +989,8 @@
         "gaebX84ContainsNoUsableUnitPrices": "GAEB X84 kullanılabilir birim fiyat içermiyor.",
         "theEstimateContainsDuplicateItemNumber": "Keşif yinelenen poz numarası {{p0}} içeriyor.",
         "gaebX84ItemIsMissingFromThe": "GAEB X84 pozu {{p0}} geçerli keşifte yok. Önce eşleşen X83 dosyasını içe aktarın.",
-        "gaebX84ItemHasCalculationLinesDo": "GAEB X84 pozu {{p0}} hesap satırları içeriyor; mevcut bir bileşimin üzerine teklif fiyatı yazmayın."
+        "gaebX84ItemHasCalculationLinesDo": "GAEB X84 pozu {{p0}} hesap satırları içeriyor; mevcut bir bileşimin üzerine teklif fiyatı yazmayın.",
+        "outsideTotal": "{{p0}} GAEB pozu alternatif, toplamsız ihtiyat pozu veya atlanmış poz ({{p1}}). Burada maliyet tahmininin toplamına dahil edilir; X84 teklifi bunları kendi toplamının dışında tutar."
       },
       "tradxmlImporter": {
         "tradxmlContainsNoChapters": "TRADXML bölüm içermiyor."

@@ -26,7 +26,7 @@ The panel is split into groups, and the group decides what happens with the file
 | **GAEB DA XML (.x83)** | German bills of quantities |
 | **XPWE / XC4** | Italian and Czech estimates; the source file is kept so you can export back to it |
 
-**Into the open estimate** adds to the estimate you have open. **GAEB offer (.x84)** puts bid prices into the open X83 bill of quantities, so open that one first.
+**Into the open estimate** adds to the estimate you have open. **GAEB offer (.x84)** puts bid prices into the open X83 bill of quantities, so open that one first. An imported X83 stays inside your estimate file; you need it for your own bid, see [Exporting files](help:export).
 
 **Price library** keeps a price list on this computer for every estimate, without making an estimate: **Price list (Excel / CSV / JSON / BC3)**, **Price list (ZSX)** and **Price catalog (BMEcat/DICO)**. See [Price libraries](help:price-libraries).
 

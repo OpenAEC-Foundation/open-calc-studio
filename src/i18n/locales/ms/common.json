@@ -847,7 +847,17 @@
     },
     "export": {
       "back": "Kembali ke {{format}}",
-      "sourceHelp": "Tulis semula perubahan yang disokong ke fail sumber."
+      "sourceHelp": "Tulis semula perubahan yang disokong ke fail sumber.",
+      "gaebX84FileType": "Tawaran GAEB X84",
+      "gaebX83FileType": "Senarai kuantiti GAEB X83",
+      "gaebX84PickX83": "Anggaran ini tiada GAEB X83 dilampirkan. Pilih senarai kuantiti X83 yang dijawab oleh tawaran.",
+      "gaebX84": "Tawaran GAEB (.x84)",
+      "gaebX84Help": "Tawaran berharga pada senarai kuantiti GAEB X83, lengkap dengan nombor butiran dan strukturnya.",
+      "gaebBidderTitle": "Pembida untuk tawaran GAEB",
+      "gaebBidderIntro": "Tawaran GAEB menamakan syarikat yang mengemukakannya. Butiran ini disimpan bersama butiran syarikat anda.",
+      "gaebPostalCode": "Poskod",
+      "gaebCity": "Bandar",
+      "gaebExport": "Eksport tawaran"
     },
     "chat": {
       "apply": "Guna pada anggaran",
@@ -947,6 +957,21 @@
       "fileService": {
         "thisFileUsesANewerIfcCalcFormat": "Fail ini menggunakan format .ifcCalc yang lebih baharu ({{p0}}) daripada yang disokong oleh aplikasi ini (sehingga {{p1}}). Kemas kini Open Calc Studio untuk membukanya."
       },
+      "gaebX84": {
+        "noSource": "Tawaran X84 memerlukan senarai kuantiti GAEB X83 yang dijawabnya. Import X83 dahulu, atau pilihnya semasa mengeksport.",
+        "notX83": "Tawaran X84 hanya boleh ditulis pada senarai kuantiti GAEB X83 (fail ini berada pada fasa {{p0}}).",
+        "version": "GAEB DA XML versi {{p0}} tidak disokong untuk eksport X84 (disokong: 3.1, 3.2, 3.3).",
+        "lots": "X83 ini dibahagikan kepada lot (LotGrp); eksport X84 untuk lot belum disokong.",
+        "bidder": "Tawaran GAEB mesti menamakan pembida. Isi nama syarikat, alamat dan bandar dalam tetapan laporan dahulu.",
+        "currency": "X83 dalam {{p0}} dan anggaran dalam {{p1}}. Harga tidak ditukar; tetapkan mata wang anggaran kepada {{p0}} dahulu.",
+        "markups": "Kenaikan dan pembundaran ({{p0}}%) diagihkan pada harga seunit; tawaran GAEB hanya mengandungi harga seunit.",
+        "extraItem": "Butiran {{p0}} tiada dalam senarai kuantiti X83 dan tiada dalam tawaran.",
+        "unpriced": "{{p0}} butiran tiada harga seunit dan berada dalam tawaran tanpa harga: {{p1}}",
+        "quantity": "Kuantiti berbeza daripada X83 pada {{p0}}. Tawaran menggunakan kuantiti tender.",
+        "freeQuantity": "Pembida memilih kuantiti pada {{p0}} (kuantiti bebas), tetapi anggaran tiada kuantiti. Masukkan kuantiti di sana.",
+        "markupItems": "{{p0}} butiran kenaikan berada dalam tawaran dengan jumlah asasnya tetapi tanpa kadar kenaikan.",
+        "addressShortened": "Alamat pembida lebih panjang daripada yang dibenarkan GAEB (40 aksara) dan telah dipendekkan."
+      },
       "gaebImporter": {
         "notAGAEBDAXMLFile": "Bukan fail GAEB DA XML.",
         "gaebExchangePhaseIsNotSupportedAs": "Fasa pertukaran GAEB {{p0}} tidak disokong sebagai senarai kuantiti.",
@@ -964,7 +989,8 @@
         "gaebX84ContainsNoUsableUnitPrices": "GAEB X84 tidak mengandungi harga seunit yang boleh digunakan.",
         "theEstimateContainsDuplicateItemNumber": "Anggaran mengandungi nombor butiran berulang {{p0}}.",
         "gaebX84ItemIsMissingFromThe": "Butiran GAEB X84 {{p0}} tiada dalam anggaran semasa. Import fail X83 yang sepadan terlebih dahulu.",
-        "gaebX84ItemHasCalculationLinesDo": "Butiran GAEB X84 {{p0}} mempunyai baris pengiraan; jangan tulis ganti komposisi sedia ada dengan harga bidaan."
+        "gaebX84ItemHasCalculationLinesDo": "Butiran GAEB X84 {{p0}} mempunyai baris pengiraan; jangan tulis ganti komposisi sedia ada dengan harga bidaan.",
+        "outsideTotal": "{{p0}} butiran GAEB ialah alternatif, butiran luar jangka tanpa jumlah atau butiran yang ditinggalkan ({{p1}}). Di sini ia dikira dalam jumlah anggaran; tawaran X84 mengecualikannya daripada jumlahnya."
       },
       "tradxmlImporter": {
         "tradxmlContainsNoChapters": "TRADXML tidak mengandungi bab."

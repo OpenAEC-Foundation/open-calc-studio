@@ -847,7 +847,17 @@
     },
     "export": {
       "back": "写回 {{format}}",
-      "sourceHelp": "将支持的更改写回源文件。"
+      "sourceHelp": "将支持的更改写回源文件。",
+      "gaebX84FileType": "GAEB X84 报价",
+      "gaebX83FileType": "GAEB X83 工程量清单",
+      "gaebX84PickX83": "此估算没有关联的 GAEB X83。请选择报价所响应的 X83 工程量清单。",
+      "gaebX84": "GAEB 报价（.x84）",
+      "gaebX84Help": "在 GAEB X83 工程量清单上填入单价的报价，保留其项目编号和结构。",
+      "gaebBidderTitle": "GAEB 报价的投标人",
+      "gaebBidderIntro": "GAEB 报价会注明提交报价的公司。这些信息会与您的公司信息一起保存。",
+      "gaebPostalCode": "邮政编码",
+      "gaebCity": "城市",
+      "gaebExport": "导出报价"
     },
     "chat": {
       "apply": "应用到预算",
@@ -947,6 +957,21 @@
       "fileService": {
         "thisFileUsesANewerIfcCalcFormat": "此文件使用的 .ifcCalc 格式版本（{{p0}}）高于本应用支持的版本（最高 {{p1}}）。请更新 Open Calc Studio 后再打开。"
       },
+      "gaebX84": {
+        "noSource": "X84 报价需要它所响应的 GAEB X83 工程量清单。请先导入 X83，或在导出时选择它。",
+        "notX83": "X84 报价只能写在 GAEB X83 工程量清单上（此文件处于阶段 {{p0}}）。",
+        "version": "导出 X84 不支持 GAEB DA XML 版本 {{p0}}（支持：3.1、3.2、3.3）。",
+        "lots": "此 X83 已分为多个标段（LotGrp）；暂不支持标段的 X84 导出。",
+        "bidder": "GAEB 报价必须注明投标人。请先在报告设置中填写公司名称、地址和城市。",
+        "currency": "X83 使用 {{p0}}，估算使用 {{p1}}。价格不会换算；请先将估算币种设为 {{p0}}。",
+        "markups": "加价和取整（{{p0}}%）已分摊到单价中；GAEB 报价只包含单价。",
+        "extraItem": "项目 {{p0}} 不在 X83 工程量清单中，也不在报价中。",
+        "unpriced": "{{p0}} 个项目没有单价，在报价中不带价格：{{p1}}",
+        "quantity": "{{p0}} 处的数量与 X83 不同。报价使用招标数量。",
+        "freeQuantity": "{{p0}} 处的数量由投标人自行选择（自由数量），但估算中没有数量。请在该处输入数量。",
+        "markupItems": "{{p0}} 个加价项目在报价中带有基础金额，但没有加价率。",
+        "addressShortened": "投标人地址超过 GAEB 允许的长度（40 个字符），已被缩短。"
+      },
       "gaebImporter": {
         "notAGAEBDAXMLFile": "不是 GAEB DA XML 文件。",
         "gaebExchangePhaseIsNotSupportedAs": "GAEB 交换阶段 {{p0}} 不支持作为工程量清单。",
@@ -964,7 +989,8 @@
         "gaebX84ContainsNoUsableUnitPrices": "GAEB X84 不包含可用的单价。",
         "theEstimateContainsDuplicateItemNumber": "预算中包含重复的清单项编号 {{p0}}。",
         "gaebX84ItemIsMissingFromThe": "当前预算中缺少 GAEB X84 清单项 {{p0}}。请先导入对应的 X83 文件。",
-        "gaebX84ItemHasCalculationLinesDo": "GAEB X84 清单项 {{p0}} 含有计算行；不会用投标价格覆盖现有的组价。"
+        "gaebX84ItemHasCalculationLinesDo": "GAEB X84 清单项 {{p0}} 含有计算行；不会用投标价格覆盖现有的组价。",
+        "outsideTotal": "{{p0}} 个 GAEB 项目是备选项、无合计的暂定项或被省略的项目（{{p1}}）。在此它们计入估算合计；X84 报价则将其排除在合计之外。"
       },
       "tradxmlImporter": {
         "tradxmlContainsNoChapters": "TRADXML 不包含任何章节。"

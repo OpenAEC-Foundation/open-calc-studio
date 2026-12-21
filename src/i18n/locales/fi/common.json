@@ -847,7 +847,17 @@
     },
     "export": {
       "back": "Takaisin muotoon {{format}}",
-      "sourceHelp": "Kirjoita tuetut muutokset takaisin lähdetiedostoon."
+      "sourceHelp": "Kirjoita tuetut muutokset takaisin lähdetiedostoon.",
+      "gaebX84FileType": "GAEB X84 -tarjous",
+      "gaebX83FileType": "GAEB X83 -määräluettelo",
+      "gaebX84PickX83": "Tähän kustannusarvioon ei ole liitetty GAEB X83 -tiedostoa. Valitse X83-määräluettelo, johon tarjous vastaa.",
+      "gaebX84": "GAEB-tarjous (.x84)",
+      "gaebX84Help": "Hinnoiteltu tarjous GAEB X83 -määräluettelon pohjalle, nimikenumeroineen ja rakenteineen.",
+      "gaebBidderTitle": "GAEB-tarjouksen tarjoaja",
+      "gaebBidderIntro": "GAEB-tarjouksessa mainitaan sen jättävä yritys. Nämä tiedot tallennetaan yrityksesi tietojen yhteyteen.",
+      "gaebPostalCode": "Postinumero",
+      "gaebCity": "Kaupunki",
+      "gaebExport": "Vie tarjous"
     },
     "chat": {
       "apply": "Käytä kustannusarvioon",
@@ -947,6 +957,21 @@
       "fileService": {
         "thisFileUsesANewerIfcCalcFormat": "Tämä tiedosto käyttää uudempaa .ifcCalc-muotoa ({{p0}}) kuin tämä sovellus tukee (enintään {{p1}}). Päivitä Open Calc Studio avataksesi sen."
       },
+      "gaebX84": {
+        "noSource": "X84-tarjous tarvitsee GAEB X83 -määräluettelon, johon se vastaa. Tuo X83 ensin tai valitse se viennin yhteydessä.",
+        "notX83": "X84-tarjous voidaan kirjoittaa vain GAEB X83 -määräluettelon pohjalle (tämä tiedosto on vaiheessa {{p0}}).",
+        "version": "GAEB DA XML -versiota {{p0}} ei tueta X84-viennissä (tuetut: 3.1, 3.2, 3.3).",
+        "lots": "Tämä X83 on jaettu eriin (LotGrp); erien X84-vientiä ei vielä tueta.",
+        "bidder": "GAEB-tarjouksessa on oltava tarjoaja. Täytä ensin yrityksen nimi, osoite ja kaupunki raporttiasetuksissa.",
+        "currency": "X83 on valuutassa {{p0}} ja kustannusarvio valuutassa {{p1}}. Hintoja ei muunneta; aseta ensin kustannusarvion valuutaksi {{p0}}.",
+        "markups": "Lisät ja pyöristys ({{p0}}%) jaetaan yksikköhinnoille; GAEB-tarjouksessa on vain yksikköhintoja.",
+        "extraItem": "Nimike {{p0}} ei ole X83-määräluettelossa eikä sitä ole tarjouksessa.",
+        "unpriced": "{{p0}} nimikkeellä ei ole yksikköhintaa, ja ne ovat tarjouksessa ilman hintaa: {{p1}}",
+        "quantity": "Määrä poikkeaa X83:sta kohdassa {{p0}}. Tarjous käyttää tarjouspyynnön määrää.",
+        "freeQuantity": "Tarjoaja valitsee määrän kohdassa {{p0}} (vapaa määrä), mutta kustannusarviossa ei ole sitä. Syötä määrä sinne.",
+        "markupItems": "{{p0}} lisänimikettä on tarjouksessa perussummineen mutta ilman lisäprosenttia.",
+        "addressShortened": "Tarjoajan osoite on pidempi kuin GAEB sallii (40 merkkiä), ja se lyhennettiin."
+      },
       "gaebImporter": {
         "notAGAEBDAXMLFile": "Ei GAEB DA XML -tiedosto.",
         "gaebExchangePhaseIsNotSupportedAs": "GAEB-vaihtovaihetta {{p0}} ei tueta määräluettelona.",
@@ -964,7 +989,8 @@
         "gaebX84ContainsNoUsableUnitPrices": "GAEB X84 ei sisällä käyttökelpoisia yksikköhintoja.",
         "theEstimateContainsDuplicateItemNumber": "Kustannusarvio sisältää kaksinkertaisen nimikenumeron {{p0}}.",
         "gaebX84ItemIsMissingFromThe": "GAEB X84 -nimike {{p0}} puuttuu nykyisestä kustannusarviosta. Tuo ensin vastaava X83-tiedosto.",
-        "gaebX84ItemHasCalculationLinesDo": "GAEB X84 -nimikkeellä {{p0}} on laskentarivejä; älä korvaa olemassa olevaa koostumusta tarjoushinnalla."
+        "gaebX84ItemHasCalculationLinesDo": "GAEB X84 -nimikkeellä {{p0}} on laskentarivejä; älä korvaa olemassa olevaa koostumusta tarjoushinnalla.",
+        "outsideTotal": "{{p0}} GAEB-nimikettä on vaihtoehtoja, varanimikkeitä ilman summaa tai pois jätettyjä nimikkeitä ({{p1}}). Ne lasketaan tässä kustannusarvion summaan; X84-tarjous jättää ne summastaan pois."
       },
       "tradxmlImporter": {
         "tradxmlContainsNoChapters": "TRADXML ei sisällä lukuja."

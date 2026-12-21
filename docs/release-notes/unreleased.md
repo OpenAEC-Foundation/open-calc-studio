@@ -2,6 +2,21 @@
 
 Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46.1.md) · [2026.46.0](v2026.46.0.md).
 
+## Nog niet uitgebracht
+
+- **GAEB-aanbieding (.x84)** (#197): op een geïmporteerd Duits X83-bestek
+  schrijf je nu je eigen geprijsde aanbieding, via **Exporteren → GAEB-aanbieding
+  (.x84)** en in de MCP-server als `export_gaeb_x84`. De aanbieding houdt de
+  positienummers, ID's, volgorde en indeling van het bestek; opslagen worden over
+  de eenheidsprijzen verdeeld; alternatieven, Bedarfspositionen ohne GB en
+  vervallen posten tellen niet mee in het totaal. Een venster vraagt de
+  inschrijver (naam en adres) en bewaart die bij de bedrijfsgegevens. Het X83
+  gaat daarvoor mee in het begrotingsbestand. Een OZ-index (bv. `0030A`) komt
+  bij de import nu ook in de code. De import meldt welke posten alternatieven of
+  stelposten zijn: in de begroting tellen ze (nog) mee in het totaal.
+  Een GAEB-import krijgt de opslagregels van een nieuwe begroting (op 0 %, in
+  te vullen) en de Duitse btw; voorheen had zo'n begroting geen opslagregels.
+
 ## 2026.51.1: kostenrecepten, bekende fouten en rapporten
 
 - **Kostenrecept in de app:** de knop **Kostenrecept** op het tabblad Begroting

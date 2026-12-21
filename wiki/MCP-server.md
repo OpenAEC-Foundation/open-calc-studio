@@ -15,7 +15,7 @@ Ontwikkelaars kunnen de server ook vanuit de broncode starten; zie de [technisch
 3. Bewaar een geïmporteerd bestand met `save_budget` onder een **nieuw** `.ifcCalc`-pad. De bron wordt niet automatisch overschreven.
 4. Gebruik desgewenst `export_exchange_file` voor een nieuw BC3-, ONLV-, CUF-, TRADXML- of RSX-bestand. Een bestaand uitvoerbestand wordt niet overschreven.
 
-Voor een Duitse aanbieding: open eerst het passende GAEB X83-bestek met `open_budget`, voer dan `apply_gaeb_x84` uit met het X84-bestand en controleer de gewijzigde prijzen. Pas daarna bewaar je het project als native bestand. Bij een ontbrekend of dubbel positienummer worden geen gedeeltelijke wijzigingen toegepast.
+Voor een Duitse aanbieding: open eerst het passende GAEB X83-bestek met `open_budget`, voer dan `apply_gaeb_x84` uit met het X84-bestand en controleer de gewijzigde prijzen. Pas daarna bewaar je het project als native bestand. Bij een ontbrekend of dubbel positienummer worden geen gedeeltelijke wijzigingen toegepast. Je eigen aanbieding schrijf je met `export_gaeb_x84` (uitvoerpad, en zo nodig de inschrijver); die gebruikt het X83-bestek dat bij het openen is bewaard.
 
 ## Controlecentrum bedienen
 

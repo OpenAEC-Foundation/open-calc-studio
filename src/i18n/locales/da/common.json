@@ -847,7 +847,17 @@
     },
     "export": {
       "back": "Tilbage til {{format}}",
-      "sourceHelp": "Skriv understøttede ændringer tilbage til kildefilen."
+      "sourceHelp": "Skriv understøttede ændringer tilbage til kildefilen.",
+      "gaebX84FileType": "GAEB X84-tilbud",
+      "gaebX83FileType": "GAEB X83-tilbudsliste",
+      "gaebX84PickX83": "Dette budget har ingen GAEB X83 knyttet til sig. Vælg den X83-tilbudsliste, som tilbuddet besvarer.",
+      "gaebX84": "GAEB-tilbud (.x84)",
+      "gaebX84Help": "Prissat tilbud på GAEB X83-tilbudslisten med dens postnumre og struktur.",
+      "gaebBidderTitle": "Tilbudsgiver på GAEB-tilbuddet",
+      "gaebBidderIntro": "Et GAEB-tilbud angiver den virksomhed, der afgiver det. Disse oplysninger gemmes sammen med dine virksomhedsoplysninger.",
+      "gaebPostalCode": "Postnummer",
+      "gaebCity": "By",
+      "gaebExport": "Eksportér tilbud"
     },
     "chat": {
       "apply": "Anvend på budgettet",
@@ -947,6 +957,21 @@
       "fileService": {
         "thisFileUsesANewerIfcCalcFormat": "Denne fil bruger et nyere .ifcCalc-format ({{p0}}), end dette program understøtter (op til {{p1}}). Opdater Open Calc Studio for at åbne den."
       },
+      "gaebX84": {
+        "noSource": "Et X84-tilbud kræver den GAEB X83-tilbudsliste, som det besvarer. Importér først X83, eller vælg den ved eksport.",
+        "notX83": "Et X84-tilbud kan kun skrives på en GAEB X83-tilbudsliste (denne fil er i fase {{p0}}).",
+        "version": "GAEB DA XML-version {{p0}} understøttes ikke til X84-eksport (understøttet: 3.1, 3.2, 3.3).",
+        "lots": "Denne X83 er delt i partier (LotGrp); X84-eksport af partier understøttes endnu ikke.",
+        "bidder": "Et GAEB-tilbud skal angive tilbudsgiveren. Udfyld først firmanavn, adresse og by i rapportindstillingerne.",
+        "currency": "X83 er i {{p0}} og budgettet i {{p1}}. Priserne omregnes ikke; sæt først budgettets valuta til {{p0}}.",
+        "markups": "Tillæg og afrunding ({{p0}}%) er fordelt på enhedspriserne; et GAEB-tilbud har kun enhedspriser.",
+        "extraItem": "Post {{p0}} findes ikke i X83-tilbudslisten og er ikke med i tilbuddet.",
+        "unpriced": "{{p0}} poster har ingen enhedspris og er med i tilbuddet uden pris: {{p1}}",
+        "quantity": "Mængden afviger fra X83 ved {{p0}}. Tilbuddet bruger udbudsmængden.",
+        "freeQuantity": "Tilbudsgiveren vælger mængden ved {{p0}} (fri mængde), men budgettet har ingen. Indtast en mængde der.",
+        "markupItems": "{{p0}} tillægsposter er med i tilbuddet med deres grundbeløb, men uden tillægssats.",
+        "addressShortened": "Tilbudsgiverens adresse er længere, end GAEB tillader (40 tegn), og blev forkortet."
+      },
       "gaebImporter": {
         "notAGAEBDAXMLFile": "Ikke en GAEB DA XML-fil.",
         "gaebExchangePhaseIsNotSupportedAs": "GAEB-udvekslingsfase {{p0}} understøttes ikke som tilbudsliste.",
@@ -964,7 +989,8 @@
         "gaebX84ContainsNoUsableUnitPrices": "GAEB X84 indeholder ingen brugbare enhedspriser.",
         "theEstimateContainsDuplicateItemNumber": "Budgettet indeholder det dublerede postnummer {{p0}}.",
         "gaebX84ItemIsMissingFromThe": "GAEB X84-posten {{p0}} mangler i det aktuelle budget. Importér først den tilhørende X83-fil.",
-        "gaebX84ItemHasCalculationLinesDo": "GAEB X84-posten {{p0}} har beregningslinjer; overskriv ikke en eksisterende sammensætning med en tilbudspris."
+        "gaebX84ItemHasCalculationLinesDo": "GAEB X84-posten {{p0}} har beregningslinjer; overskriv ikke en eksisterende sammensætning med en tilbudspris.",
+        "outsideTotal": "{{p0}} GAEB-poster er alternativer, eventualposter uden sum eller udeladte poster ({{p1}}). De tæller her med i budgettets sum; et X84-tilbud udelader dem fra sin sum."
       },
       "tradxmlImporter": {
         "tradxmlContainsNoChapters": "TRADXML indeholder ingen kapitler."
