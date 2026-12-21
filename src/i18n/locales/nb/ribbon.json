@@ -9,6 +9,9 @@
     "spreadsheet": "Regneark",
     "tekstopmaak": "Tekstformatering"
   },
+  "find": {
+    "label": "Søk i kalkylen"
+  },
   "home": {
     "clipboard": "Utklippstavle",
     "paste": "Lim inn",

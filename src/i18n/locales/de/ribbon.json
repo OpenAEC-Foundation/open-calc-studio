@@ -9,6 +9,9 @@
     "spreadsheet": "Tabelle",
     "tekstopmaak": "Textformatierung"
   },
+  "find": {
+    "label": "In Kalkulation suchen"
+  },
   "home": {
     "clipboard": "Zwischenablage",
     "paste": "Einfügen",

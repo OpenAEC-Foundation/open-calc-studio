@@ -9,6 +9,9 @@
     "spreadsheet": "Lembar kerja",
     "tekstopmaak": "Format teks"
   },
+  "find": {
+    "label": "Cari di anggaran"
+  },
   "home": {
     "clipboard": "Papan klip",
     "paste": "Tempel",

@@ -9,6 +9,9 @@
     "spreadsheet": "สเปรดชีต",
     "tekstopmaak": "จัดรูปแบบข้อความ"
   },
+  "find": {
+    "label": "ค้นหาในประมาณการ"
+  },
   "home": {
     "clipboard": "คลิปบอร์ด",
     "paste": "วาง",

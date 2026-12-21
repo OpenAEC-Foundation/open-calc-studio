@@ -9,6 +9,9 @@
     "spreadsheet": "Arkusz",
     "tekstopmaak": "Formatowanie tekstu"
   },
+  "find": {
+    "label": "Szukaj w kosztorysie"
+  },
   "home": {
     "clipboard": "Schowek",
     "paste": "Wklej",

@@ -9,6 +9,9 @@
     "spreadsheet": "விரிதாள்",
     "tekstopmaak": "உரை வடிவமைப்பு"
   },
+  "find": {
+    "label": "மதிப்பீட்டில் தேடு"
+  },
   "home": {
     "clipboard": "கிளிப்போர்டு",
     "paste": "ஒட்டு",

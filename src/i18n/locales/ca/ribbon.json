@@ -9,6 +9,9 @@
     "spreadsheet": "Full de càlcul",
     "tekstopmaak": "Format del text"
   },
+  "find": {
+    "label": "Cerca al pressupost"
+  },
   "home": {
     "clipboard": "Porta-retalls",
     "paste": "Enganxa",

@@ -9,6 +9,9 @@
     "spreadsheet": "स्प्रेडशीट",
     "tekstopmaak": "पाठ स्वरूपण"
   },
+  "find": {
+    "label": "अनुमान में खोजें"
+  },
   "home": {
     "clipboard": "क्लिपबोर्ड",
     "paste": "पेस्ट",

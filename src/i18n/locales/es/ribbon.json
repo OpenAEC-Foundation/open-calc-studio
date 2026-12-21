@@ -9,6 +9,9 @@
     "spreadsheet": "Hoja de cálculo",
     "tekstopmaak": "Formato de texto"
   },
+  "find": {
+    "label": "Buscar en el presupuesto"
+  },
   "home": {
     "clipboard": "Portapapeles",
     "paste": "Pegar",

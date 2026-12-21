@@ -9,6 +9,9 @@
     "spreadsheet": "Таблица",
     "tekstopmaak": "Форматирование текста"
   },
+  "find": {
+    "label": "Поиск в смете"
+  },
   "home": {
     "clipboard": "Буфер обмена",
     "paste": "Вставить",

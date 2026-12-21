@@ -7,6 +7,7 @@ import { GridRow } from './GridRow';
 import { GridCellEditor } from './GridCellEditor';
 import { GridContextMenu } from './GridContextMenu';
 import FindReplaceDialog from './FindReplaceDialog';
+import { useFindRequest } from './findRequest';
 import { useGridVirtualizer } from './useGridVirtualizer';
 import { useGridNavigation } from './useGridNavigation';
 import { useGridEditing } from './useGridEditing';
@@ -478,6 +479,8 @@ export const CostGrid: React.FC = () => {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
+  // De zoekknop in de lint (#190).
+  useFindRequest(() => setShowFindReplace(true));
 
   const insertRegelBelow = useAppStore((s) => s.insertRegelBelow);
   const handleAddRow = useCallback(

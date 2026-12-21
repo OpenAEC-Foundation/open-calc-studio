@@ -9,6 +9,9 @@
     "spreadsheet": "스프레드시트",
     "tekstopmaak": "텍스트 서식"
   },
+  "find": {
+    "label": "견적에서 찾기"
+  },
   "home": {
     "clipboard": "클립보드",
     "paste": "붙여넣기",

@@ -9,6 +9,9 @@
     "spreadsheet": "Táblázat",
     "tekstopmaak": "Szövegformázás"
   },
+  "find": {
+    "label": "Keresés a költségvetésben"
+  },
   "home": {
     "clipboard": "Vágólap",
     "paste": "Beillesztés",

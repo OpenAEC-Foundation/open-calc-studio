@@ -9,6 +9,9 @@
     "spreadsheet": "スプレッドシート",
     "tekstopmaak": "文字書式"
   },
+  "find": {
+    "label": "見積内を検索"
+  },
   "home": {
     "clipboard": "クリップボード",
     "paste": "貼り付け",

@@ -9,6 +9,9 @@
     "spreadsheet": "Feuille de calcul",
     "tekstopmaak": "Mise en forme du texte"
   },
+  "find": {
+    "label": "Rechercher dans le devis"
+  },
   "home": {
     "clipboard": "Presse-papiers",
     "paste": "Coller",

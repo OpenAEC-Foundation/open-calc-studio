@@ -9,6 +9,9 @@
     "spreadsheet": "Таблица",
     "tekstopmaak": "Форматиране на текст"
   },
+  "find": {
+    "label": "Търсене в сметката"
+  },
   "home": {
     "clipboard": "Клипборд",
     "paste": "Постави",
