@@ -9,7 +9,7 @@ import {
   ownLibraryLoadError, removeOwnLibrary, renameOwnLibrary, saveOwnLibrary, setOwnLibraryBackend, subscribeOwnLibraries, tauriFileBackend,
   type OwnLibraryBackend,
 } from '@/services/pricing/ownLibraries';
-import { looksLikePriceList, OwnLibraryFileError, prepareOwnLibrary, prepareOwnLibraryFromTable } from '@/services/pricing/ownLibraryImport';
+import { looksLikePriceList, OwnLibraryFileError, prepareOwnLibrary, prepareOwnLibraryFromTable, readOwnLibraryTable, type LibraryColumnMapping } from '@/services/pricing/ownLibraryImport';
 import { parseCsv } from '@/services/importers/genericTabularImporter';
 import { builtInLibraryItems, PRICE_LIBRARY_COUNTRIES } from '@/services/pricing/priceLibraries';
 import { PRICE_LIBRARY_FILES } from '@/data/price-libraries';
@@ -121,7 +121,52 @@ describe('import a library file', () => {
 
   it('says an estimate XML is not a price list, instead of "no resources"', () => {
     const cuf = '<?xml version="1.0"?><CUF><Begroting><Post><Omschrijving>Metselwerk</Omschrijving></Post></Begroting></CUF>';
-    expect(() => prepareOwnLibrary('begroting.xml', cuf)).toThrow('This XML file is not a BMEcat catalogue or ZSX price list. Is it an estimate (CUF, GAEB, RSX, …)? Open it with Import → New estimate.');
+    expect(() => prepareOwnLibrary('begroting.xml', cuf)).toThrow('Open Calc Studio cannot read this XML file as a price list: it has no list of articles in a format we know. Is it an estimate (CUF, GAEB, RSX, …)? Open it with Import → New estimate. Is it a price list from a supplier? Send it to us with Send Feedback, so we can add the format.');
+  });
+
+  // #203: a builders' merchant's own article export, in no format we know.
+  const merchantXml = `<?xml version="1.0" encoding="UTF-8"?>
+<Artikelbestand klant="K000001">
+  <Kop><Datum>2026-12-01</Datum></Kop>
+  <Artikelen>
+    <Artikel nummer="100200">
+      <Omschrijving>Vuren regel 22x50 mm</Omschrijving>
+      <Eenheid>m1</Eenheid>
+      <Prijs soort="bruto">1.95</Prijs>
+      <Prijs soort="netto">1.45</Prijs>
+      <Groep><Naam>Hout</Naam></Groep>
+    </Artikel>
+    <Artikel nummer="100300">
+      <Omschrijving>Gipsplaat 12,5 mm</Omschrijving>
+      <Eenheid>m2</Eenheid>
+      <Prijs soort="bruto">6.10</Prijs>
+      <Prijs soort="netto">4.80</Prijs>
+      <Groep><Naam>Plaatmateriaal</Naam></Groep>
+    </Artikel>
+  </Artikelen>
+</Artikelbestand>`;
+
+  it('reads any XML list of articles as a table, one row per repeating element', () => {
+    const table = readOwnLibraryTable('120_artikelen.xml', merchantXml);
+    expect(table?.headers).toEqual(['nummer', 'Omschrijving', 'Eenheid', 'Prijs[1]', 'Prijs[1]/@soort', 'Prijs[2]', 'Prijs[2]/@soort', 'Naam']);
+    expect(table?.rows[1]).toEqual(['100300', 'Gipsplaat 12,5 mm', 'm2', '6.10', 'bruto', '4.80', 'netto', 'Plaatmateriaal']);
+    // ZSX, BMEcat and estimates are not read as such a table.
+    expect(readOwnLibraryTable('wholesaler.xml', bmecat)).toBeNull();
+    expect(readOwnLibraryTable('begroting.xml', '<CUF><Begroting><Post><Omschrijving>A</Omschrijving></Post><Post><Omschrijving>B</Omschrijving></Post></Begroting></CUF>')).toBeNull();
+  });
+
+  it('turns that table into a library with the columns the user picked', () => {
+    const columnMapping: LibraryColumnMapping = ['code', 'description', 'unit', 'ignore', 'ignore', 'unitPrice', 'ignore', 'category'];
+    const { library, items } = prepareOwnLibrary('120_artikelen.xml', merchantXml, { columnMapping });
+    expect(library.origin).toBe('table');
+    expect(items.map(i => [i.code, i.description, i.unit, i.defaultUnitPrice, i.category])).toEqual([
+      ['100200', 'Vuren regel 22x50 mm', 'm', 1.45, 'Hout'],
+      ['100300', 'Gipsplaat 12,5 mm', 'm²', 4.8, 'Plaatmateriaal'],
+    ]);
+  });
+
+  it('XML without any list still says why it cannot be read', () => {
+    expect(() => prepareOwnLibrary('leeg.xml', '<Artikelbestand><Kop><Datum>2026-12-01</Datum></Kop></Artikelbestand>')).toThrow('it has no list of articles in a format we know');
   });
 
   it('turns a table that was already read into a library, as the file itself would', () => {
