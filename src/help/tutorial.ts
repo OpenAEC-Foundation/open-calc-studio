@@ -79,6 +79,7 @@ export interface TutorialInfo {
 export const TUTORIALS: readonly TutorialInfo[] = [
   { id: 'first-estimate', topic: 'first-estimate', minutes: 4 },
   { id: 'measurement', topic: 'measurement', minutes: 5 },
+  { id: 'library', topic: 'price-libraries', minutes: 4 },
   { id: 'hours', topic: 'hours-and-markups', minutes: 5 },
 ];
 

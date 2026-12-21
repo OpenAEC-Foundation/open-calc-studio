@@ -193,7 +193,51 @@ const en: Record<string, TutorialText> = {
       },
       total: {
         title: 'The walls are measured',
-        text: 'The bricks cost 1,305. Change a measurement line and the quantity changes with it, and so does the line, which follows the item (↑).\n\nWho lays the bricks, and what that costs, comes in the next exercise.',
+        text: 'The bricks cost 1,305. Change a measurement line and the quantity changes with it, and so does the line, which follows the item (↑).\n\nThe sliding door itself still has to go in: that is the next exercise.',
+      },
+    },
+  },
+  library: {
+    title: 'From the price library',
+    summary: 'The sliding door still has to go in. You give it its own item in the walls chapter and take the door from the price library.',
+    examples: {
+      floor: 'Floor', chapter: 'Walls', post: 'Brick facade', bricks: 'Bricks and mortar',
+      back: 'Back wall', sides: 'Side walls', door: 'Sliding door',
+      article: 'Sliding door uPVC 3000 × 2000 mm', search: 'sliding',
+      others: 'Window frame uPVC 1000 × 1500 mm|Front door complete|Lift-and-slide door timber 4000 × 2400 mm',
+      category: 'Practice library',
+    },
+    steps: {
+      intro: {
+        title: 'The door itself',
+        text: 'The sliding door is off the walls, but it still has to go in. You do not type its price: you take it from the price library.\n\nWhile this exercise runs, the library has a small practice list with prices.',
+      },
+      post: {
+        title: 'A second item in the chapter',
+        text: 'A chapter holds as many items as you need: the door goes next to the brickwork.',
+        tasks: {
+          select: 'Click the chapter `{exChapter}`.',
+          add: 'Click **{item}**.',
+          name: 'Type `{exDoor}` as its description.',
+          quantity: 'Type `1` under **{quantity}**.',
+          unit: 'Choose `st` under **{unit}**.',
+        },
+      },
+      pick: {
+        title: 'From the library',
+        text: 'The library puts the line in with its code, unit and price.',
+        tasks: {
+          post: 'The item for the door is not right yet. **{show}** puts it right.',
+          select: 'Click the item `{exDoor}`.',
+          open: 'Click **{priceLibrary}**.',
+          pick: 'Type `{exSearch}` and double-click **{exArticle}**.',
+          quantity: 'Type `1` under **{quantity}**.',
+        },
+        done: '1 × 2,450 = 2,450.',
+      },
+      total: {
+        title: 'The door is in',
+        text: 'The door costs 2,450, from one source: change the price in the library, and the price update finds this line.\n\nIn the next exercise the bricklayer and the markups go in.',
       },
     },
   },
@@ -253,7 +297,7 @@ const en: Record<string, TutorialText> = {
       },
       total: {
         title: 'What it costs',
-        text: 'Floor 432, bricks 1,305 and bricklaying 1,276: 3,013 of direct costs. With the markups that is 3,416.74, and with VAT 4,134.26: the price for Mrs Jansen.\n\nIn the next exercise you make the quotation for Mrs Jansen.',
+        text: 'Floor 432, bricks 1,305, the door 2,450 and bricklaying 1,276: 5,463 of direct costs. With the markups that is 6,195.04, and with VAT 7,496.00: the price for Mrs Jansen.\n\nIn the next exercise you make the quotation for Mrs Jansen.',
       },
     },
   },
@@ -415,7 +459,51 @@ const nl: Record<string, TutorialText> = {
       },
       total: {
         title: 'De muren zijn gemeten',
-        text: 'De stenen kosten 1.305. Pas je een meetregel aan, dan verandert de hoeveelheid mee, en de regel ook: die volgt de post (↑).\n\nWie de stenen legt, en wat dat kost, komt in de volgende oefening.',
+        text: 'De stenen kosten 1.305. Pas je een meetregel aan, dan verandert de hoeveelheid mee, en de regel ook: die volgt de post (↑).\n\nDe schuifpui zelf moet er nog in: dat is de volgende oefening.',
+      },
+    },
+  },
+  library: {
+    title: 'Uit de prijsbibliotheek',
+    summary: 'De schuifpui moet er nog in. Je geeft hem een eigen post in het hoofdstuk Wanden en haalt de pui uit de prijsbibliotheek.',
+    examples: {
+      floor: 'Vloer', chapter: 'Wanden', post: 'Gevelmetselwerk', bricks: 'Stenen en mortel',
+      back: 'Achterwand', sides: 'Zijwanden', door: 'Schuifpui',
+      article: 'Schuifpui kunststof 3000 × 2000 mm', search: 'schuifpui',
+      others: 'Kozijn kunststof 1000 × 1500 mm|Voordeur compleet|Hefschuifpui hout 4000 × 2400 mm',
+      category: 'Oefenbibliotheek',
+    },
+    steps: {
+      intro: {
+        title: 'De pui zelf',
+        text: 'De schuifpui is van de muren af, maar hij moet er nog wel in. Zijn prijs typ je niet: die haal je uit de prijsbibliotheek.\n\nZolang deze oefening loopt, staat er een kleine oefenlijst met prijzen in de bibliotheek.',
+      },
+      post: {
+        title: 'Een tweede post in het hoofdstuk',
+        text: 'Een hoofdstuk heeft zoveel posten als nodig: de pui komt naast het metselwerk.',
+        tasks: {
+          select: 'Klik op het hoofdstuk `{exChapter}`.',
+          add: 'Klik op **{item}**.',
+          name: 'Typ `{exDoor}` als omschrijving.',
+          quantity: 'Typ `1` bij **{quantity}**.',
+          unit: 'Kies `st` bij **{unit}**.',
+        },
+      },
+      pick: {
+        title: 'Uit de bibliotheek',
+        text: 'De bibliotheek zet de regel erin met code, eenheid en prijs.',
+        tasks: {
+          post: 'De post voor de pui klopt nog niet. **{show}** zet hem goed.',
+          select: 'Klik op de post `{exDoor}`.',
+          open: 'Klik op **{priceLibrary}**.',
+          pick: 'Typ `{exSearch}` en dubbelklik op **{exArticle}**.',
+          quantity: 'Typ `1` bij **{quantity}**.',
+        },
+        done: '1 × 2.450 = 2.450.',
+      },
+      total: {
+        title: 'De pui zit erin',
+        text: 'De pui kost 2.450, uit één bron: verandert de prijs in de bibliotheek, dan vindt Prijzen bijwerken deze regel.\n\nIn de volgende oefening komen de metselaar en de opslagen erbij.',
       },
     },
   },
@@ -475,7 +563,7 @@ const nl: Record<string, TutorialText> = {
       },
       total: {
         title: 'Wat het kost',
-        text: 'Vloer 432, stenen 1.305 en metselen 1.276: 3.013 aan directe kosten. Met de opslagen is dat 3.416,74, en met btw 4.134,26: de prijs voor mevrouw Jansen.\n\nIn de volgende oefening maak je de offerte voor mevrouw Jansen.',
+        text: 'Vloer 432, stenen 1.305, de pui 2.450 en metselen 1.276: 5.463 aan directe kosten. Met de opslagen is dat 6.195,04, en met btw 7.496,00: de prijs voor mevrouw Jansen.\n\nIn de volgende oefening maak je de offerte voor mevrouw Jansen.',
       },
     },
   },

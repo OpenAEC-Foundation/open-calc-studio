@@ -5,7 +5,7 @@ import HelpTutorial, { NUDGE_MS, SHOW_MS, cornerPlace } from '@/components/help/
 import HelpPanel from '@/components/backstage/HelpPanel';
 import { loadHelpContent } from '@/help/preload';
 import { TUTORIALS, onTutorialRequest, openTask, requestTutorial, tutorialOfTopic } from '@/help/tutorial';
-import { currentEstimate, fillTutorialText, openPracticeEstimate, prepareTutorial, tutorialLabels, tutorialSteps } from '@/help/tutorialSteps';
+import { addPracticeLibrary, currentEstimate, fillTutorialText, openPracticeEstimate, prepareTutorial, tutorialLabels, tutorialSteps } from '@/help/tutorialSteps';
 import { TUTORIAL_LANGUAGES, tutorialText } from '@/help/tutorialTexts';
 import { useAppStore } from '@/state/appStore';
 import { estimateTotals } from '@/services/grid/estimateTotals';
@@ -364,6 +364,66 @@ describe('the steps of "Measuring the walls"', () => {
   });
 });
 
+describe('the steps of "From the price library"', () => {
+  const steps = tutorialSteps('library');
+  const checked = steps.filter((step) => step.tasks);
+  const byId = Object.fromEntries(steps.map((step) => [step.id, step]));
+  const en = tutorialText('library', 'en')!.examples;
+  const missing = (id: string) => openTask(byId[id], currentEstimate(), en);
+  const start = () => { const id = openPracticeEstimate(); prepareTutorial('library', 'en'); return id; };
+
+  it('has a practice library only while the exercise runs, with priced articles', () => {
+    const before = s().resourceLibrary.length;
+    const stop = addPracticeLibrary('library', 'en');
+    const practice = s().resourceLibrary.filter((item) => item.id.startsWith('practice-'));
+    expect(practice.map((item) => item.description)).toContain('Sliding door uPVC 3000 × 2000 mm');
+    expect(practice.every((item) => (item.defaultUnitPrice ?? 0) > 0)).toBe(true);
+    expect(s().resourceLibrary.length).toBe(before + practice.length);
+    stop();
+    expect(s().resourceLibrary.length).toBe(before);
+    // Other exercises do not get it.
+    addPracticeLibrary('hours', 'en')();
+    expect(s().resourceLibrary.length).toBe(before);
+  });
+
+  it('starts from the walls, and "Show me" does each step', () => {
+    start();
+    for (const step of checked) expect(missing(step.id), step.id).not.toBeNull();
+    expect(missing('post')).toBe('select');
+    for (const [n, step] of checked.entries()) {
+      step.show!(en);
+      expect(missing(step.id), `${step.id} after`).toBeNull();
+      for (const earlier of checked.slice(0, n)) expect(missing(earlier.id), `${earlier.id} after ${step.id}`).toBeNull();
+    }
+    const items = currentEstimate().items;
+    const chapter = items.find((item) => item.description === 'Walls')!;
+    expect(items.filter((item) => item.parentId === chapter.id).map((item) => item.description)).toEqual(['Brick facade', 'Sliding door']);
+    const line = items.find((item) => item.resourceLibraryId === 'practice-door')!;
+    expect(line).toMatchObject({ description: 'Sliding door uPVC 3000 × 2000 mm', unit: 'st', normUnitPrice: 2450 });
+    expect(line.total).toBeCloseTo(2450, 2);
+    expect(s().resourcePickerOpen).toBe(false);
+  });
+
+  it('the brickwork item does not count as the door, and the line must come from the library', () => {
+    start();
+    const chapter = currentEstimate().items.find((item) => item.description === 'Walls')!;
+    s().setActiveCell(0, 0, chapter.id);
+    expect(missing('post')).toBe('add');
+    const post = s().addItem(chapter.id);
+    s().updateItem(post, 'description', 'Sliding door');
+    s().updateItem(post, 'quantity', 1);
+    expect(missing('post')).toBeNull();
+    // A typed line with the same words is not from the library.
+    const typed = s().addRegel(post);
+    s().updateItem(typed, 'description', 'Sliding door uPVC 3000 × 2000 mm');
+    s().updateItem(typed, 'normUnitPrice', 2450);
+    s().setActiveCell(0, 0, post);
+    expect(missing('pick')).toBe('open');
+    s().openResourcePicker(post);
+    expect(missing('pick')).toBe('pick');
+  });
+});
+
 describe('the steps of "Hours and markups"', () => {
   const steps = tutorialSteps('hours');
   const checked = steps.filter((step) => step.tasks);
@@ -378,7 +438,7 @@ describe('the steps of "Hours and markups"', () => {
     expect(find('Bricks and mortar')?.total).toBeCloseTo(1305, 2);
     expect(find('Brick facade')?.measurementLinesCollapsed).toBe(true);
     expect(s().documents.find((doc) => doc.id === id)?.isModified).toBe(false);
-    expect(estimateTotals(s().items).excl).toBeCloseTo(432 + 1305, 2);
+    expect(estimateTotals(s().items).excl).toBeCloseTo(432 + 1305 + 2450, 2);
     for (const step of checked) expect(missing(step.id), step.id).not.toBeNull();
     // The bricks line is not taken for the work.
     expect(missing('line')).toBe('select');

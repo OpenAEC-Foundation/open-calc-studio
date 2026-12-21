@@ -2,7 +2,7 @@ import i18next from 'i18next';
 import { useAppStore } from '@/state/appStore';
 import { createDefaultItems } from '@/data/defaultBudget';
 import { getHostRoot, getPortalTarget } from '@/lib/hostRoot';
-import type { CostItem, MeasurementLine, RowType } from '@/types/costModel';
+import type { CostItem, MeasurementLine, ResourceLibraryItem, RowType } from '@/types/costModel';
 import { newMeasurementLine } from '@/services/measurement/measurementLines';
 import { effectiveTarieven } from '@/services/calculation/calculator';
 import { perUnitNorm } from '@/services/grid/perUnit';
@@ -538,7 +538,159 @@ const MEASUREMENT: readonly TutorialStep[] = [
   { id: 'total', view: 'grid', targets: [wallRow((job) => job.post)] },
 ];
 
-/* ---------- Exercise 3: hours and markups ---------- */
+/* ---------- Exercise 3: from the price library ---------- */
+
+/**
+ * A small practice library: only in the list while an exercise runs (see
+ * `addPracticeLibrary`), with real prices, so a line from it is complete.
+ * The names are in the language of the cards (`examples.article` and
+ * `examples.others`, separated by `|`).
+ */
+const PRACTICE_PREFIX = 'practice-';
+const DOOR_ARTICLE = `${PRACTICE_PREFIX}door`;
+const DOOR_PRICE = 2450;
+const DOOR_UNIT = 'st';
+const PRACTICE_OTHERS = [
+  { price: 640, unit: 'st' }, { price: 1150, unit: 'st' }, { price: 4800, unit: 'st' },
+] as const;
+
+function practiceLibrary(examples: TutorialExamples): ResourceLibraryItem[] {
+  const others = (examples.others ?? '').split('|');
+  const item = (n: number, description: string, price: number, unit: string): ResourceLibraryItem => ({
+    id: n === 0 ? DOOR_ARTICLE : `${PRACTICE_PREFIX}${n}`, code: `PRACTICE.0${n + 1}`, description,
+    unit: unit as ResourceLibraryItem['unit'], resourceType: 'materiaal', defaultUnitPrice: price, category: examples.category,
+    catalogueId: 'practice', catalogueVersion: '1', source: examples.category,
+  });
+  return [item(0, examples.article, DOOR_PRICE, DOOR_UNIT), ...PRACTICE_OTHERS.map((other, n) => item(n + 1, others[n] ?? '', other.price, other.unit))];
+}
+
+/** Puts the practice library in the list for an exercise that needs it; gives the way to take it out again. */
+export function addPracticeLibrary(id: string, language: string): () => void {
+  const words = tutorialText(id, language);
+  if (!words?.examples.article) return () => {};
+  const state = store();
+  state.setResourceLibrary([...practiceLibrary(words.examples), ...state.resourceLibrary.filter((item) => !item.id.startsWith(PRACTICE_PREFIX))]);
+  return () => store().setResourceLibrary(store().resourceLibrary.filter((item) => !item.id.startsWith(PRACTICE_PREFIX)));
+}
+
+interface DoorProgress {
+  chapter?: CostItem;
+  chapterNamed: boolean;
+  post?: CostItem;
+  postNamed: boolean;
+  /** The line under the door item that came from the practice library. */
+  line?: CostItem;
+}
+
+/** The door item in the walls chapter: the one with its name, else the first item there that is not the brickwork. */
+function door(estimate: TutorialEstimate, examples: TutorialExamples): DoorProgress {
+  const job = walls(estimate, wallExamples(examples));
+  const posts = job.chapterNamed ? estimate.items.filter((row) => row.parentId === job.chapter?.id && row.rowType === 'begrotingspost' && !sameWords(row.description, examples.post)) : [];
+  const named = posts.find((row) => sameWords(row.description, examples.door));
+  const post = named ?? posts[0];
+  const line = named ? estimate.items.find((row) => row.parentId === post?.id && row.rowType === 'regel' && row.resourceLibraryId === DOOR_ARTICLE) : undefined;
+  return { chapter: job.chapter, chapterNamed: job.chapterNamed, post, postNamed: !!named, line };
+}
+const doorCell = (pick: (job: DoorProgress) => CostItem | undefined, column: string): TutorialFinder => (root, estimate, examples) => {
+  const id = pick(door(estimate, examples))?.id;
+  const row = id ? [...root.querySelectorAll('[data-grid-item-id]')].find((el) => el.getAttribute('data-grid-item-id') === id) : null;
+  return row?.querySelector(`[data-col="${column}"]`) ?? null;
+};
+const doorRow = (pick: (job: DoorProgress) => CostItem | undefined): TutorialFinder => (root, estimate, examples) => {
+  const id = pick(door(estimate, examples))?.id;
+  return id ? [...root.querySelectorAll('[data-grid-item-id]')].find((el) => el.getAttribute('data-grid-item-id') === id) : null;
+};
+
+function ensureDoorPost(examples: TutorialExamples): string {
+  ensureWallsDone(examples);
+  const { chapter, post, postNamed } = door(currentEstimate(), examples);
+  const id = post?.id ?? store().addItem(chapter!.id);
+  const state = store();
+  if (!postNamed) state.updateItem(id, 'description', examples.door);
+  const now = () => currentEstimate().items.find((row) => row.id === id)!;
+  if (!sameNumber(now().quantity, 1)) state.updateItem(id, 'quantity', 1);
+  if (now().unit !== DOOR_UNIT) state.updateItem(id, 'unit', DOOR_UNIT);
+  return id;
+}
+
+/** The door line as the library makes it (see ResourcePicker.handleSelect). */
+function ensureDoorLine(examples: TutorialExamples): string {
+  const postId = ensureDoorPost(examples);
+  const existing = door(currentEstimate(), examples).line;
+  if (existing) return existing.id;
+  const article = practiceLibrary(examples)[0];
+  const state = store();
+  const id = state.addRegel(postId);
+  state.updateItem(id, 'code', article.code);
+  state.updateItem(id, 'description', article.description);
+  state.updateItem(id, 'unit', article.unit);
+  state.updateItem(id, 'resourceType', article.resourceType);
+  state.updateItem(id, 'resourceLibraryId', article.id);
+  state.updateItem(id, 'tariefGroep', null);
+  state.updateItem(id, 'laborPrice', null);
+  state.updateItem(id, 'normUnitPrice', DOOR_PRICE);
+  state.updateItem(id, 'normQuantity', 1);
+  state.updateItem(id, 'normFactor', 1);
+  if (!sameNumber(currentEstimate().items.find((row) => row.id === id)?.quantity, 1)) state.updateItem(id, 'quantity', 1);
+  return id;
+}
+
+const doorPostDone = (estimate: TutorialEstimate, examples: TutorialExamples) => {
+  const job = door(estimate, examples);
+  return job.postNamed && sameNumber(job.post?.quantity, 1) && job.post?.unit === DOOR_UNIT;
+};
+
+const LIBRARY: readonly TutorialStep[] = [
+  { id: 'intro', view: 'grid' },
+  {
+    id: 'post',
+    ribbonTab: 'home',
+    view: 'grid',
+    targets: [button('home.budgetPost')],
+    result: [doorRow((job) => job.post)],
+    tasks: [
+      {
+        id: 'select',
+        targets: [doorCell((job) => job.chapter, 'description')],
+        done: (estimate, examples) => { const job = door(estimate, examples); return job.chapterNamed && (!!job.post || selected() === job.chapter?.id); },
+      },
+      { id: 'add', targets: [button('home.budgetPost')], done: (estimate, examples) => !!door(estimate, examples).post },
+      { id: 'name', targets: [doorCell((job) => job.post, 'description')], done: (estimate, examples) => door(estimate, examples).postNamed },
+      { id: 'quantity', targets: [doorCell((job) => job.post, 'quantity')], done: (estimate, examples) => { const job = door(estimate, examples); return job.postNamed && sameNumber(job.post?.quantity, 1); } },
+      { id: 'unit', targets: [doorCell((job) => job.post, 'unit')], done: (estimate, examples) => { const job = door(estimate, examples); return job.postNamed && job.post?.unit === DOOR_UNIT; } },
+    ],
+    show: (examples) => {
+      undoable(common('newBudgetPost'));
+      store().revealItem(ensureDoorPost(examples));
+    },
+  },
+  {
+    id: 'pick',
+    ribbonTab: 'home',
+    view: 'grid',
+    targets: [button('home.priceLibrary')],
+    result: [doorRow((job) => job.line)],
+    tasks: [
+      { id: 'post', repair: true, done: (estimate, examples) => doorPostDone(estimate, examples) },
+      {
+        id: 'select',
+        targets: [doorCell((job) => job.post, 'description')],
+        done: (estimate, examples) => { const job = door(estimate, examples); return !!job.line || store().resourcePickerOpen || (job.postNamed && selected() === job.post?.id); },
+      },
+      { id: 'open', targets: [button('home.priceLibrary')], done: (estimate, examples) => !!door(estimate, examples).line || store().resourcePickerOpen },
+      { id: 'pick', targets: [css(`[data-resource-id="${DOOR_ARTICLE}"]`), css('.resource-picker-search input')], done: (estimate, examples) => !!door(estimate, examples).line },
+      { id: 'quantity', targets: [doorCell((job) => job.line, 'quantity')], done: (estimate, examples) => sameNumber(door(estimate, examples).line?.total, DOOR_PRICE) },
+    ],
+    show: (examples) => {
+      undoable(String(i18next.t('dialogs:undo.addResource')));
+      store().closeResourcePicker();
+      store().revealItem(ensureDoorLine(examples));
+    },
+  },
+  { id: 'total', view: 'grid', targets: [doorRow((job) => job.post)] },
+];
+
+/* ---------- Exercise 4: hours and markups ---------- */
 
 /** The bricklayer: 0.8 hours per m² of wall, at 55 an hour, and markups of 8 % overheads and 5 % profit. */
 const HOURS_PER_M2 = 0.8;
@@ -716,9 +868,9 @@ const PREPARE: Record<string, (language: string) => void> = {
     state.updateItem(id, 'unit', EXAMPLE_UNIT);
     state.updateItem(id, 'normUnitPrice', EXAMPLE_PRICE);
   },
-  hours: (language) => {
+  library: (language) => {
     PREPARE.measurement(language);
-    const examples = tutorialText('hours', language)!.examples;
+    const examples = tutorialText('library', language)!.examples;
     const state = store();
     const id = ensureWallLine(wallExamples(examples));
     state.updateItem(id, 'resourceType', EXAMPLE_TYPE);
@@ -728,6 +880,10 @@ const PREPARE: Record<string, (language: string) => void> = {
     // The measurement lines folded in, as exercise 2 leaves them.
     const post = walls(currentEstimate(), wallExamples(examples)).post;
     if (post && !post.measurementLinesCollapsed) state.toggleMeasurementLines(post.id);
+  },
+  hours: (language) => {
+    PREPARE.library(language);
+    ensureDoorLine(tutorialText('library', language)!.examples);
   },
 };
 
@@ -743,6 +899,7 @@ export function prepareTutorial(id: string, language: string): void {
 const STEPS: Record<string, readonly TutorialStep[]> = {
   'first-estimate': FIRST_ESTIMATE,
   measurement: MEASUREMENT,
+  library: LIBRARY,
   hours: HOURS,
 };
 
@@ -801,6 +958,8 @@ export function tutorialLabels(): Record<string, string> {
     // The rate of group A as it is now in the open estimate (64 in a new one), as the app writes amounts.
     rateA: new Intl.NumberFormat(i18next.language || 'en', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(effectiveTarieven(store().schedule).A ?? 0),
     hoursView: t('common', 'workspace.shell.hours'),
+    // (The Dutch label has a soft hyphen for the ribbon: not on a card.)
+    priceLibrary: t('common', 'workspace.pricing.library').replace(/\u00AD/g, ''),
     rate: t('common', 'wpcalc.headerRate'),
     group: t('common', 'wpcalc.headerGroup'),
     overhead: t('common', 'workspace.defaults.generalOverhead').replace(/:\s*$/, ''),

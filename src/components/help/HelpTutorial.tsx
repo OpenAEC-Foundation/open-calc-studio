@@ -8,7 +8,7 @@ import { requestRibbonTab } from '@/components/ribbon/ribbonCommands';
 import { renderInline } from '@/components/welcome/renderMarkdown';
 import { revealInScrollAreas } from '@/help/commands';
 import { TUTORIALS, openTask, type TutorialEstimate, type TutorialExamples, type TutorialStep } from '@/help/tutorial';
-import { fillTutorialText, openPracticeEstimate, prepareTutorial, tutorialRoots, tutorialSteps } from '@/help/tutorialSteps';
+import { addPracticeLibrary, fillTutorialText, openPracticeEstimate, prepareTutorial, tutorialRoots, tutorialSteps } from '@/help/tutorialSteps';
 import { tutorialText } from '@/help/tutorialTexts';
 import { pageBox, pageScale, type Box } from './HelpTour';
 import './HelpTour.css';
@@ -150,6 +150,9 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
     }
     setPracticeId(started.current.practice);
   }, []);
+  // The practice library of an exercise is only there while it runs.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => addPracticeLibrary(id, i18n.language || 'en'), [id]);
 
   const step = steps[index] as TutorialStep | undefined;
   const last = index === steps.length - 1;

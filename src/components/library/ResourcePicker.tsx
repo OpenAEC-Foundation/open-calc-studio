@@ -282,6 +282,7 @@ export const ResourcePicker: React.FC = () => {
                     aria-selected={idx === selectedIndex}
                     aria-disabled={item.unitSupported === false || undefined}
                     data-index={idx}
+                    data-resource-id={item.id}
                     className={`resource-picker-row${idx === selectedIndex ? ' selected' : ''}${item.unitSupported === false ? ' blocked' : ''}`}
                     onClick={() => setSelectedIndex(idx)}
                     onDoubleClick={() => handleSelect(item)}
