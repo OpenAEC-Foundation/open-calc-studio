@@ -320,7 +320,7 @@
       "width": "W",
       "height": "H"
     },
-    "refHint": "Type = and click a field of this item, or another item, to refer to it",
+    "refHint": "Type = and click a field or a result of this item, or another item, to refer to it",
     "refLineHint": "{{ref}}: line {{line}}, {{field}}",
     "refRangeHint": "{{range}}: lines {{first}} to {{last}}",
     "refFunctionsHint": "Type = and drag across fields to add them up: {{example}}. Shift-click works too. Type MIN and MAX yourself.",

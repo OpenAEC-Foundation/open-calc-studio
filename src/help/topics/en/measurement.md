@@ -25,11 +25,33 @@ Measurement lines belong to an estimate item or a monitoring item. They are avai
 - The **Total** of all lines becomes the quantity of the item.
 - Under **Shape** you can choose a triangle, circle, cylinder and other shapes. The shape is multiplied by the count; for round shapes the diameter goes under **Length**.
 - Type a line formula such as `=a*b*c/2` in the description, where a is the count, b the length, c the width and d the height.
-- Type `=` in a field and click a field of this or another item to refer to it.
+- Type `=` in a field to calculate with other lines or items; see below.
 
 You can paste a block from Excel into the lines: the columns are read as description, count, length, width and height.
 
 If you change the item quantity by hand, a warning shows that it differs from the total of the lines. Click **Use total** to take the total again.
+
+## Calculate with other lines
+
+Type `=` in a field and click what you want to use. The reference appears in brackets in the field and follows its source when that changes.
+
+| You click | In the field | Meaning |
+|---|---|---|
+| a field of this item | `[R1.L]` | the length of line 1 |
+| the **Partial** (result) of a line | `[R3]` | what line 3 adds up to |
+| another item | `[21.01.003]` | the quantity of that item |
+
+Drag across fields or partials to add them up: that gives `=SUM([R1]:[R3])`. Shift-click works too. Type `MIN` and `MAX` yourself. Empty fields and lines with only a description do not count.
+
+**Example: cutting waste.** You measure floor joists in running metres and want to add 10% cutting waste.
+
+1. Put the joists on lines 1 to 3.
+2. Add a line with the description *Cutting waste 10%* and count `0.1`.
+3. Type `=` under **Length** and drag across the partials of lines 1 to 3. Press Enter.
+
+The line now adds 10% of the lines above it, and the item total includes it.
+
+If the factor belongs to each line separately, use an own column instead. Click **+** in the header of the table, name the column, for example *Waste*, and fill in a factor per line, such as `1.1`. An own column multiplies the result of the line. An item has at most four own columns.
 
 ## Decimals
 

@@ -25,11 +25,33 @@ Meetregels horen bij een begrotingspost of een bewakingspost. Je hebt ze in de w
 - De **Som** van alle regels wordt de hoeveelheid van de post.
 - Onder **Vorm** kies je een driehoek, cirkel, cilinder en andere vormen. Elke vorm telt maal het aantal; bij ronde vormen vul je de diameter in bij **Lengte**.
 - Typ een regelformule zoals `=a*b*c/2` in de omschrijving: a is het aantal, b de lengte, c de breedte en d de hoogte.
-- Typ `=` in een vak en klik op een vak van deze of een andere post om ernaar te verwijzen.
+- Typ `=` in een vak om te rekenen met andere regels of posten; zie hieronder.
 
 Je kunt een blok uit Excel in de regels plakken: de kolommen worden gelezen als omschrijving, aantal, lengte, breedte en hoogte.
 
 Verander je de hoeveelheid van de post met de hand, dan zie je een waarschuwing dat die afwijkt van de som van de regels. Klik op **Totaal overnemen** om de som weer te gebruiken.
+
+## Rekenen met andere regels
+
+Typ `=` in een vak en klik op wat je wilt gebruiken. De verwijzing komt tussen haken in het vak, en rekent mee als de bron verandert.
+
+| Je klikt op | In het vak | Betekent |
+|---|---|---|
+| een vak van deze post | `[R1.L]` | de lengte van regel 1 |
+| de **Uitkomst** van een regel | `[R3]` | wat regel 3 oplevert |
+| een andere post | `[21.01.003]` | de hoeveelheid van die post |
+
+Sleep over vakken of uitkomsten om ze op te tellen: dat geeft `=SUM([R1]:[R3])`. Shift-klik werkt ook. `MIN` en `MAX` typ je zelf. Lege vakken en regels met alleen een omschrijving tellen niet mee.
+
+**Voorbeeld: zaagverlies.** Je meet een balklaag in strekkende meters en wilt 10% zaagverlies erbij.
+
+1. Zet de balken op de regels 1 tot en met 3.
+2. Voeg een regel toe met omschrijving *Zaagverlies 10%* en aantal `0,1`.
+3. Typ `=` bij **Lengte** en sleep over de uitkomsten van regel 1 tot en met 3. Druk op Enter.
+
+De regel levert nu 10% van de regels erboven op, en de som van de post telt dat mee.
+
+Hoort de factor bij elke regel apart, gebruik dan een eigen kolom. Klik op **+** in de kop van het tabelletje, geef de kolom een naam zoals *Verlies* en vul per regel een factor in, zoals `1,1`. Een eigen kolom vermenigvuldigt de uitkomst van de regel. Een post heeft hoogstens vier eigen kolommen.
 
 ## Decimalen
 

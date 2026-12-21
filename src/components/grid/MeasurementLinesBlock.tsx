@@ -32,6 +32,7 @@ import { MeasurementShapeMenu } from './MeasurementShapeMenu';
 import { releaseEditingMeasurementPost, setEditingMeasurementPost } from './measurementEditing';
 import {
   DEFAULT_REFERENCE_CODES,
+  LINE_RESULT,
   displayToFormula,
   formulaParts,
   formulaToDisplay,
@@ -46,6 +47,7 @@ import {
   wouldCreateCycle,
   type ReferenceCodes,
   type ReferenceContext,
+  type ReferenceField,
 } from '@/services/measurement/measurementRefs';
 import type { TFunction } from 'i18next';
 import type { CostItem, MeasurementCell, MeasurementColumn, MeasurementColumnKey, MeasurementLine } from '@/types/costModel';
@@ -194,8 +196,9 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
   const liveColumns = (): MeasurementColumn[] =>
     useAppStore.getState().items.find((i) => i.id === item.id)?.measurementColumns ?? [];
   /** Naam van een vak in de taal van de app, of de naam van de eigen kolom. */
-  const cellLabel = (cell: MeasurementCell): string =>
-    isMeasurementColumnKey(cell) ? columns.find((c) => c.key === cell)?.name ?? cell : t(`grid:measurement.${cell}`);
+  const cellLabel = (cell: ReferenceField): string =>
+    cell === LINE_RESULT ? t('grid:measurement.partial')
+      : isMeasurementColumnKey(cell) ? columns.find((c) => c.key === cell)?.name ?? cell : t(`grid:measurement.${cell}`);
   /** Regels en eigen kolommen samen vastleggen: één stap in ongedaan maken. */
   const commitColumns = (next: MeasurementLine[], nextColumns: MeasurementColumn[]) => {
     pushHistory(useAppStore.getState().items, t('grid:measurement.columnUndo'));
@@ -427,10 +430,13 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
     const cell = el.closest<HTMLElement>('[data-ml]');
     if (cell) {
       const parts = (cell.dataset.ml ?? '').split(':');
-      const targetField = parts.pop() as MeasurementCell;
+      const targetField = parts.pop() as ReferenceField;
       const targetLine = parts.pop();
       const live = liveColumns();
-      if (parts.join(':') !== item.id || !targetLine || !measurementCells({ measurementColumns: live }).includes(targetField)) return undefined;
+      if (parts.join(':') !== item.id || !targetLine) return undefined;
+      // De uitkomst van een regel (#198), behalve die van de eigen regel: die hangt van dit vak af.
+      if (targetField === LINE_RESULT ? targetLine === lineId
+        : !measurementCells({ measurementColumns: live }).includes(targetField)) return undefined;
       if (targetLine === lineId && targetField === field) return undefined;
       const lines = current();
       if (lines.find((l) => l.id === targetLine)?.subtotal) return undefined;
@@ -461,6 +467,9 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
     const to = pointTarget(lineId, field)(el);
     const isCell = (node: HTMLElement) => !!node.closest('[data-ml]');
     if (!from || !to || !isCell(anchor) || !isCell(el)) return undefined;
+    // Van een uitkomst naar een vak (of andersom) is geen reeks (#198): dan alleen dit vak.
+    const isResult = (node: HTMLElement) => !!node.closest('[data-ml]')?.getAttribute('data-ml')?.endsWith(`:${LINE_RESULT}`);
+    if (isResult(anchor) !== isResult(el)) return to;
     return from === to ? from : `${from}:${to}`;
   };
 
@@ -759,8 +768,12 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
           })}
           {/* Onder de + van de kopregel. */}
           <span />
-          {/* Parcial: wat de regel oplevert; Subtotal: alleen op een tussentotaalregel. */}
-          <span className="num measurement-value">{line.subtotal ? '' : fmt(lineValue(line, decimals))}</span>
+          {/* Parcial: wat de regel oplevert; Subtotal: alleen op een tussentotaalregel.
+              Tijdens een formule aan te klikken als verwijzing naar de hele regel, `[R3]` (#198). */}
+          <span
+            className={`num measurement-value${pointed.has(`${line.id}:${LINE_RESULT}`) ? ' measurement-pointed' : ''}`}
+            data-ml={line.subtotal ? undefined : `${item.id}:${line.id}:${LINE_RESULT}`}
+          >{line.subtotal ? '' : fmt(lineValue(line, decimals))}</span>
           <span className="num measurement-value">{line.subtotal ? fmt(subtotalValue(lines, index, decimals)) : ''}</span>
           <button
             type="button"

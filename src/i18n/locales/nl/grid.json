@@ -320,7 +320,7 @@
       "width": "B",
       "height": "H"
     },
-    "refHint": "Typ = en klik op een vak van deze post of op een andere post om ernaar te verwijzen",
+    "refHint": "Typ = en klik op een vak of een uitkomst van deze post, of op een andere post, om ernaar te verwijzen",
     "refLineHint": "{{ref}}: regel {{line}}, {{field}}",
     "refRangeHint": "{{range}}: regel {{first}} t/m {{last}}",
     "refFunctionsHint": "Typ = en sleep over vakken om op te tellen: {{example}}. Shift-klik werkt ook. MIN en MAX typ je zelf.",

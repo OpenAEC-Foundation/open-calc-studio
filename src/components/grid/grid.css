@@ -937,6 +937,8 @@ th.split-col-unit { text-align: center; }
 }
 /* Waar de formule die nu getypt wordt naar verwijst, zoals in Excel: een doorgetrokken rand. */
 .measurement-input.measurement-pointed { border: 1px solid var(--theme-accent); }
+/* De uitkomst van een regel als verwijzing (#198, `[R3]`): dezelfde rand, binnen het vak. */
+.measurement-value.measurement-pointed { outline: 1px solid var(--theme-accent); outline-offset: -1px; }
 /* Omschrijving met regelformule (#45): de formule als knopje vóór de tekst. */
 .measurement-desc { display: flex; align-items: center; gap: 3px; min-width: 0; }
 .measurement-desc > .measurement-input { flex: 1 1 auto; }
