@@ -166,7 +166,13 @@
     "lineColor": "கோட்டின் நிறம்",
     "lineColorTitle": "தலைப்புப் பகுதியின் அழுத்தக் கோட்டின் நிறம்",
     "default": "இயல்புநிலை",
-    "excelExportFailed": "Excel ஏற்றுமதி"
+    "excelExportFailed": "Excel ஏற்றுமதி",
+    "projectGroup": "திட்டம்",
+    "projectDocuments": "திட்ட ஆவணங்கள்",
+    "projectDocumentsTitle": "ஸ்பானிஷ் மற்றும் மெக்சிகன் திட்ட ஆவணங்கள்: அளவீடுகளுடன் மதிப்பீடு மற்றும் விலைப் பட்டியல் எண் 1, எண் 2",
+    "docPresupuestoMediciones": "மதிப்பீடு மற்றும் அளவீடுகள்",
+    "docCuadroPrecios1": "விலைப் பட்டியல் எண் 1",
+    "docCuadroPrecios2": "விலைப் பட்டியல் எண் 2"
   },
   "view": {
     "zoom": "பெரிதாக்கம்",

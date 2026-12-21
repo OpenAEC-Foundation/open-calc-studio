@@ -167,7 +167,13 @@
     "lineColor": "Боја линије",
     "lineColorTitle": "Боја акцентне линије заглавља",
     "default": "Подразумевано",
-    "excelExportFailed": "Excel извоз"
+    "excelExportFailed": "Excel извоз",
+    "projectGroup": "Пројекат",
+    "projectDocuments": "Пројектни документи",
+    "projectDocumentsTitle": "Шпански и мексички пројектни документи: предмер и предрачун и ценовници бр. 1 и бр. 2",
+    "docPresupuestoMediciones": "Предмер и предрачун",
+    "docCuadroPrecios1": "Ценовник бр. 1",
+    "docCuadroPrecios2": "Ценовник бр. 2"
   },
   "view": {
     "zoom": "Увеличање",

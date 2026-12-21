@@ -166,7 +166,13 @@
     "lineColor": "Viivan väri",
     "lineColorTitle": "Ylätunnisteen korostusviivan väri",
     "default": "Oletus",
-    "excelExportFailed": "Excel-vienti"
+    "excelExportFailed": "Excel-vienti",
+    "projectGroup": "Projekti",
+    "projectDocuments": "Projektiasiakirjat",
+    "projectDocumentsTitle": "Espanjalaiset ja meksikolaiset projektiasiakirjat: määrälaskelma ja hinnastot nro 1 ja nro 2",
+    "docPresupuestoMediciones": "Kustannusarvio ja määrät",
+    "docCuadroPrecios1": "Hinnasto nro 1",
+    "docCuadroPrecios2": "Hinnasto nro 2"
   },
   "view": {
     "zoom": "Zoomaus",

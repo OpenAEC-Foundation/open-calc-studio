@@ -6,6 +6,7 @@ mod bouw1;
 mod ibis;
 mod staart;
 pub mod measurements;
+pub mod project_document;
 
 use serde::Deserialize;
 use std::collections::HashMap;
@@ -47,6 +48,11 @@ pub struct ReportRequest {
     /// `report_view == "afmetingenstaat"`. Zie measurements.rs.
     #[serde(default)]
     pub measurement_sheet: Option<Vec<measurements::MeasurementSheetEntry>>,
+    /// Spaans projectdocument (#161), door de app opgebouwd; alleen bij de
+    /// views presupuestoMediciones, cuadroPrecios1 en cuadroPrecios2. Zie
+    /// project_document.rs.
+    #[serde(default)]
+    pub project_document: Option<project_document::ProjectDocument>,
 }
 
 impl ReportRequest {

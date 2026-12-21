@@ -179,5 +179,15 @@
     "totalOffer": "আমরা এই কাজটি এই মূল্যে সম্পন্ন করতে পারি: {{amount}}",
     "inclVatNote": "এই অঙ্কে {{taxName, tax:ভ্যাট}} ({{rate}}) অন্তর্ভুক্ত।",
     "inclVatNoteMixed": "এই অঙ্কে {{taxName, tax:ভ্যাট}} অন্তর্ভুক্ত।"
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "প্রাক্কলন ও পরিমাপ",
+    "cuadroPrecios1": "মূল্য তালিকা নং ১",
+    "cuadroPrecios2": "মূল্য তালিকা নং ২",
+    "partial": "আংশিক",
+    "chapterTotal": "মোট {{name}}",
+    "total": "মোট প্রত্যক্ষ ব্যয়",
+    "rest": "অন্যান্য ব্যয়",
+    "itemTotal": "আইটেম মোট"
   }
 }

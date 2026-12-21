@@ -179,5 +179,15 @@
     "totalOffer": "Podemos executar estes trabalhos por: {{amount}}",
     "inclVatNote": "Este valor inclui {{taxName, tax:IVA}} ({{rate}}).",
     "inclVatNoteMixed": "Este valor inclui {{taxName, tax:IVA}}."
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "Orçamento e medições",
+    "cuadroPrecios1": "Quadro de preços n.º 1",
+    "cuadroPrecios2": "Quadro de preços n.º 2",
+    "partial": "Parcial",
+    "chapterTotal": "Total {{name}}",
+    "total": "Total de custos diretos",
+    "rest": "Outros custos",
+    "itemTotal": "Total do artigo"
   }
 }

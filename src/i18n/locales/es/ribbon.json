@@ -166,7 +166,13 @@
     "lineColor": "Color de la línea",
     "lineColorTitle": "Color de la línea de acento del encabezado",
     "default": "Predeterminado",
-    "excelExportFailed": "Exportación a Excel"
+    "excelExportFailed": "Exportación a Excel",
+    "projectGroup": "Proyecto",
+    "projectDocuments": "Documentos del proyecto",
+    "projectDocumentsTitle": "Documentos del proyecto para España y México: presupuesto y mediciones y cuadros de precios nº 1 y nº 2",
+    "docPresupuestoMediciones": "Presupuesto y mediciones",
+    "docCuadroPrecios1": "Cuadro de precios nº 1",
+    "docCuadroPrecios2": "Cuadro de precios nº 2"
   },
   "view": {
     "zoom": "Zoom",

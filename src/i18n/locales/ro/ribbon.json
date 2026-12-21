@@ -167,7 +167,13 @@
     "lineColor": "Culoarea liniei",
     "lineColorTitle": "Culoarea liniei de accent din antet",
     "default": "Implicit",
-    "excelExportFailed": "Export Excel"
+    "excelExportFailed": "Export Excel",
+    "projectGroup": "Proiect",
+    "projectDocuments": "Documente de proiect",
+    "projectDocumentsTitle": "Documente de proiect spaniole și mexicane: deviz cu antemăsurătoare și liste de prețuri nr. 1 și nr. 2",
+    "docPresupuestoMediciones": "Deviz cu antemăsurătoare",
+    "docCuadroPrecios1": "Listă de prețuri nr. 1",
+    "docCuadroPrecios2": "Listă de prețuri nr. 2"
   },
   "view": {
     "zoom": "Zoom",

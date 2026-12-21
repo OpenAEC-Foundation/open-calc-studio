@@ -45,6 +45,8 @@ beforeEach(async () => {
   // Controls that only show in some states: the Excel group and the sheet picker.
   s.updateItem(post, 'excelLink', { filePath: 'C:/x.xlsx', sheet: 'Blad1', cell: 'A1' });
   s.addSubSheet();
+  // The Spanish project documents (#161) only show for Spain and Mexico.
+  s.setSchedule({ country: 'ES' });
   // requestAnimationFrame on a real timer, so faking setTimeout does not stall it.
   vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => realSetTimeout(() => callback(0), 0));
   vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
@@ -126,6 +128,8 @@ describe('listCommands', () => {
     expect(listCommands().some((c) => c.id.startsWith('quote.'))).toBe(false);
     useAppStore.getState().updateItem(post, 'excelLink', null);
     expect(listCommands().some((c) => c.id === 'home.updateExcel')).toBe(false);
+    useAppStore.getState().setSchedule({ country: 'NL' });
+    expect(listCommands().some((c) => c.id === 'reports.projectDocuments')).toBe(false);
   });
 });
 

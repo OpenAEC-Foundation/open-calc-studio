@@ -179,5 +179,15 @@
     "totalOffer": "Possiamo eseguire questi lavori per: {{amount}}",
     "inclVatNote": "L'importo è comprensivo di {{taxName, tax:IVA}} ({{rate}}).",
     "inclVatNoteMixed": "L'importo è comprensivo di {{taxName, tax:IVA}}."
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "Computo metrico estimativo",
+    "cuadroPrecios1": "Elenco prezzi n. 1",
+    "cuadroPrecios2": "Elenco prezzi n. 2",
+    "partial": "Parziale",
+    "chapterTotal": "Totale {{name}}",
+    "total": "Totale costi diretti",
+    "rest": "Altri costi",
+    "itemTotal": "Totale voce"
   }
 }

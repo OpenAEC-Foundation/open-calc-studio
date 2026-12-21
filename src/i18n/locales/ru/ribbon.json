@@ -168,7 +168,13 @@
     "lineColor": "Цвет линии",
     "lineColorTitle": "Цвет акцентной линии колонтитула",
     "default": "По умолчанию",
-    "excelExportFailed": "Экспорт Excel"
+    "excelExportFailed": "Экспорт Excel",
+    "projectGroup": "Проект",
+    "projectDocuments": "Документы проекта",
+    "projectDocumentsTitle": "Испанские и мексиканские документы проекта: смета с обмерами и прейскуранты № 1 и № 2",
+    "docPresupuestoMediciones": "Смета с обмерами",
+    "docCuadroPrecios1": "Прейскурант № 1",
+    "docCuadroPrecios2": "Прейскурант № 2"
   },
   "view": {
     "zoom": "Масштаб",

@@ -166,7 +166,13 @@
     "lineColor": "Χρώμα γραμμής",
     "lineColorTitle": "Χρώμα της γραμμής τονισμού της κεφαλίδας",
     "default": "Προεπιλογή",
-    "excelExportFailed": "Εξαγωγή Excel"
+    "excelExportFailed": "Εξαγωγή Excel",
+    "projectGroup": "Έργο",
+    "projectDocuments": "Έγγραφα έργου",
+    "projectDocumentsTitle": "Ισπανικά και μεξικανικά έγγραφα έργου: προϋπολογισμός με επιμετρήσεις και τιμολόγια αρ. 1 και αρ. 2",
+    "docPresupuestoMediciones": "Προϋπολογισμός και επιμετρήσεις",
+    "docCuadroPrecios1": "Τιμολόγιο αρ. 1",
+    "docCuadroPrecios2": "Τιμολόγιο αρ. 2"
   },
   "view": {
     "zoom": "Ζουμ",

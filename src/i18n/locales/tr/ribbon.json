@@ -166,7 +166,13 @@
     "lineColor": "Çizgi rengi",
     "lineColorTitle": "Üst bilgi vurgu çizgisinin rengi",
     "default": "Varsayılan",
-    "excelExportFailed": "Excel dışa aktarma"
+    "excelExportFailed": "Excel dışa aktarma",
+    "projectGroup": "Proje",
+    "projectDocuments": "Proje belgeleri",
+    "projectDocumentsTitle": "İspanya ve Meksika proje belgeleri: metrajlı keşif ve 1 ve 2 numaralı fiyat listeleri",
+    "docPresupuestoMediciones": "Metrajlı keşif",
+    "docCuadroPrecios1": "Fiyat listesi no. 1",
+    "docCuadroPrecios2": "Fiyat listesi no. 2"
   },
   "view": {
     "zoom": "Yakınlaştırma",

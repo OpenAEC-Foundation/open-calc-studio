@@ -179,5 +179,15 @@
     "totalOffer": "Ove radove možemo izvesti za: {{amount}}",
     "inclVatNote": "Ovaj iznos uključuje {{taxName, tax:PDV}} ({{rate}}).",
     "inclVatNoteMixed": "Ovaj iznos uključuje {{taxName, tax:PDV}}."
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "Troškovnik s izmjerama",
+    "cuadroPrecios1": "Cjenik br. 1",
+    "cuadroPrecios2": "Cjenik br. 2",
+    "partial": "Djelomični rezultat",
+    "chapterTotal": "Ukupno {{name}}",
+    "total": "Ukupno izravni troškovi",
+    "rest": "Ostali troškovi",
+    "itemTotal": "Ukupno stavka"
   }
 }

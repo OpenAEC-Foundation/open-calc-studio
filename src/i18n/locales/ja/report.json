@@ -179,5 +179,15 @@
     "totalOffer": "本工事は次の金額にて承ります：{{amount}}",
     "inclVatNote": "本金額には{{taxName, tax:消費税}}（{{rate}}）が含まれています。",
     "inclVatNoteMixed": "本金額には{{taxName, tax:消費税}}が含まれています。"
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "見積書と数量",
+    "cuadroPrecios1": "単価表 No.1",
+    "cuadroPrecios2": "単価表 No.2",
+    "partial": "小計値",
+    "chapterTotal": "{{name}} 合計",
+    "total": "直接費 合計",
+    "rest": "その他費用",
+    "itemTotal": "項目合計"
   }
 }

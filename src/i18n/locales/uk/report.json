@@ -179,5 +179,15 @@
     "totalOffer": "Ми можемо виконати ці роботи за: {{amount}}",
     "inclVatNote": "Ця сума включає {{taxName, tax:ПДВ}} ({{rate}}).",
     "inclVatNoteMixed": "Ця сума включає {{taxName, tax:ПДВ}}."
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "Кошторис з обмірами",
+    "cuadroPrecios1": "Прейскурант № 1",
+    "cuadroPrecios2": "Прейскурант № 2",
+    "partial": "Частковий підсумок",
+    "chapterTotal": "Разом {{name}}",
+    "total": "Разом прямі витрати",
+    "rest": "Інші витрати",
+    "itemTotal": "Разом за позицією"
   }
 }

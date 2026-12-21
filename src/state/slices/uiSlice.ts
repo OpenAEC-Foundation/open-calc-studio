@@ -40,7 +40,9 @@ export function initialContentTab(): ContentTab {
   return saved && RESTORABLE_VIEWS.includes(saved) ? saved : 'grid';
 }
 export type ReportMode = 'client' | 'internal';
-export type ReportView = 'werkbeschrijving' | 'hoofdaanneming' | 'onderaanneming' | 'inschrijfstaat' | 'nacalculatie' | 'bouw1' | 'ibis' | 'directie' | 'offerte' | 'afmetingenstaat';
+export type ReportView = 'werkbeschrijving' | 'hoofdaanneming' | 'onderaanneming' | 'inschrijfstaat' | 'nacalculatie' | 'bouw1' | 'ibis' | 'directie' | 'offerte' | 'afmetingenstaat'
+  // Spaanse projectdocumenten (#161), alleen in het lint bij Spanje en Mexico.
+  | 'presupuestoMediciones' | 'cuadroPrecios1' | 'cuadroPrecios2';
 export type PageOrientation = 'portrait' | 'landscape';
 /** Papierformaat van de rapporten; maten in services/print/paperSizes.ts. */
 export type PageSize = 'A4' | 'A3' | 'Letter' | 'Tabloid';

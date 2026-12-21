@@ -168,7 +168,13 @@
     "lineColor": "Kolor linii",
     "lineColorTitle": "Kolor linii akcentu w nagłówku",
     "default": "Domyślne",
-    "excelExportFailed": "Eksport Excel"
+    "excelExportFailed": "Eksport Excel",
+    "projectGroup": "Projekt",
+    "projectDocuments": "Dokumenty projektu",
+    "projectDocumentsTitle": "Hiszpańskie i meksykańskie dokumenty projektu: kosztorys z przedmiarem i cenniki nr 1 i nr 2",
+    "docPresupuestoMediciones": "Kosztorys z przedmiarem",
+    "docCuadroPrecios1": "Cennik nr 1",
+    "docCuadroPrecios2": "Cennik nr 2"
   },
   "view": {
     "zoom": "Powiększenie",

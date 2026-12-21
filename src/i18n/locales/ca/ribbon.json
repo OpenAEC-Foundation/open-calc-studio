@@ -166,7 +166,13 @@
     "lineColor": "Color de la línia",
     "lineColorTitle": "Color de la línia d'accent de la capçalera",
     "default": "Predeterminat",
-    "excelExportFailed": "Exportació a Excel"
+    "excelExportFailed": "Exportació a Excel",
+    "projectGroup": "Projecte",
+    "projectDocuments": "Documents del projecte",
+    "projectDocumentsTitle": "Documents del projecte per a Espanya i Mèxic: pressupost i amidaments i quadres de preus núm. 1 i núm. 2",
+    "docPresupuestoMediciones": "Pressupost i amidaments",
+    "docCuadroPrecios1": "Quadre de preus núm. 1",
+    "docCuadroPrecios2": "Quadre de preus núm. 2"
   },
   "view": {
     "zoom": "Zoom",

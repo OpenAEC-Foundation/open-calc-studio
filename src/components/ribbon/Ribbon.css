@@ -434,6 +434,10 @@
 .ribbon-undo-dropdown-item:hover {
   background: var(--theme-hover);
 }
+/* Het gekozen document in de lijst Projectdocumenten (#161). */
+.ribbon-undo-dropdown-item.active {
+  font-weight: 600;
+}
 .ribbon-undo-step {
   min-width: 18px;
   text-align: right;

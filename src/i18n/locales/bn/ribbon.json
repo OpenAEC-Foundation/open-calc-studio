@@ -166,7 +166,13 @@
     "lineColor": "রেখার রং",
     "lineColorTitle": "হেডারের অ্যাকসেন্ট রেখার রং",
     "default": "ডিফল্ট",
-    "excelExportFailed": "Excel রপ্তানি"
+    "excelExportFailed": "Excel রপ্তানি",
+    "projectGroup": "প্রকল্প",
+    "projectDocuments": "প্রকল্পের নথি",
+    "projectDocumentsTitle": "স্প্যানিশ ও মেক্সিকান প্রকল্পের নথি: পরিমাপসহ প্রাক্কলন এবং মূল্য তালিকা নং ১ ও নং ২",
+    "docPresupuestoMediciones": "প্রাক্কলন ও পরিমাপ",
+    "docCuadroPrecios1": "মূল্য তালিকা নং ১",
+    "docCuadroPrecios2": "মূল্য তালিকা নং ২"
   },
   "view": {
     "zoom": "জুম",

@@ -166,7 +166,13 @@
     "lineColor": "Linjefärg",
     "lineColorTitle": "Färg på sidhuvudets accentlinje",
     "default": "Standard",
-    "excelExportFailed": "Excel-export"
+    "excelExportFailed": "Excel-export",
+    "projectGroup": "Projekt",
+    "projectDocuments": "Projekthandlingar",
+    "projectDocumentsTitle": "Spanska och mexikanska projekthandlingar: kalkyl med mängdförteckning och prislistor nr 1 och nr 2",
+    "docPresupuestoMediciones": "Kalkyl med mängdförteckning",
+    "docCuadroPrecios1": "Prislista nr 1",
+    "docCuadroPrecios2": "Prislista nr 2"
   },
   "view": {
     "zoom": "Zoom",

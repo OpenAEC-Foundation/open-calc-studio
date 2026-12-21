@@ -167,7 +167,13 @@
     "lineColor": "Boja crte",
     "lineColorTitle": "Boja naglasne crte u zaglavlju",
     "default": "Zadano",
-    "excelExportFailed": "Izvoz u Excel"
+    "excelExportFailed": "Izvoz u Excel",
+    "projectGroup": "Projekt",
+    "projectDocuments": "Projektni dokumenti",
+    "projectDocumentsTitle": "Španjolski i meksički projektni dokumenti: troškovnik s izmjerama i cjenici br. 1 i br. 2",
+    "docPresupuestoMediciones": "Troškovnik s izmjerama",
+    "docCuadroPrecios1": "Cjenik br. 1",
+    "docCuadroPrecios2": "Cjenik br. 2"
   },
   "view": {
     "zoom": "Zumiranje",

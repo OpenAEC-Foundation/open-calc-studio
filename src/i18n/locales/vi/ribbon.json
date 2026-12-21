@@ -166,7 +166,13 @@
     "lineColor": "Màu đường kẻ",
     "lineColorTitle": "Màu của đường nhấn ở đầu trang",
     "default": "Mặc định",
-    "excelExportFailed": "Xuất Excel"
+    "excelExportFailed": "Xuất Excel",
+    "projectGroup": "Dự án",
+    "projectDocuments": "Hồ sơ dự án",
+    "projectDocumentsTitle": "Hồ sơ dự án Tây Ban Nha và Mexico: dự toán kèm đo bóc khối lượng và bảng giá số 1 và số 2",
+    "docPresupuestoMediciones": "Dự toán và khối lượng",
+    "docCuadroPrecios1": "Bảng giá số 1",
+    "docCuadroPrecios2": "Bảng giá số 2"
   },
   "view": {
     "zoom": "Thu phóng",

@@ -55,6 +55,9 @@ export const reportBouw1Icon = `<svg aria-hidden="true" fill="none" stroke="curr
 export const reportBouw2Icon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" stroke-width="2"/><text x="12" y="16.5" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor" stroke="none">2</text></svg>`;
 
 /** Directiebegroting — het overzicht voor de directie. */
+// Spaanse projectdocumenten (#161): twee bladen op elkaar, het bovenste met regels.
+export const reportProjectDocumentsIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M8 5.5V4.5A1.5 1.5 0 019.5 3h8A1.5 1.5 0 0119 4.5v12a1.5 1.5 0 01-1.5 1.5H17" stroke-width="1.5" stroke-linecap="round"/><rect x="5" y="6" width="12" height="15" rx="1.5" stroke-width="2"/><line x1="8" y1="10.5" x2="14" y2="10.5" stroke-width="1.5" stroke-linecap="round"/><line x1="8" y1="13.5" x2="14" y2="13.5" stroke-width="1.5" stroke-linecap="round"/><line x1="8" y1="16.5" x2="12" y2="16.5" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+
 export const reportDirectieIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" stroke-width="2"/><path d="M12 7.2l1.6 3.24 3.57.52-2.58 2.52.61 3.56L12 15.36l-3.2 1.68.61-3.56-2.58-2.52 3.57-.52z" stroke-width="1.3" stroke-linejoin="round"/></svg>`;
 
 // ── Tekstopmaak ────────────────────────────────────────────────

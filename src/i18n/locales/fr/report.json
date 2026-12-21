@@ -179,5 +179,15 @@
     "totalOffer": "Nous pouvons réaliser ces travaux pour : {{amount}}",
     "inclVatNote": "Ce montant s'entend {{taxName, tax:TVA}} comprise ({{rate}}).",
     "inclVatNoteMixed": "Ce montant s'entend {{taxName, tax:TVA}} comprise."
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "Devis et métré",
+    "cuadroPrecios1": "Bordereau de prix n° 1",
+    "cuadroPrecios2": "Bordereau de prix n° 2",
+    "partial": "Partiel",
+    "chapterTotal": "Total {{name}}",
+    "total": "Total des coûts directs",
+    "rest": "Autres coûts",
+    "itemTotal": "Total de l'article"
   }
 }

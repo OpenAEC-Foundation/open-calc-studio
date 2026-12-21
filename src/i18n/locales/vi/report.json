@@ -179,5 +179,15 @@
     "totalOffer": "Chúng tôi có thể thực hiện công việc này với giá: {{amount}}",
     "inclVatNote": "Số tiền này đã bao gồm {{taxName, tax:thuế GTGT}} ({{rate}}).",
     "inclVatNoteMixed": "Số tiền này đã bao gồm {{taxName, tax:thuế GTGT}}."
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "Dự toán và khối lượng",
+    "cuadroPrecios1": "Bảng giá số 1",
+    "cuadroPrecios2": "Bảng giá số 2",
+    "partial": "Từng phần",
+    "chapterTotal": "Tổng {{name}}",
+    "total": "Tổng chi phí trực tiếp",
+    "rest": "Chi phí khác",
+    "itemTotal": "Tổng hạng mục"
   }
 }

@@ -166,7 +166,13 @@
     "lineColor": "Couleur du filet",
     "lineColorTitle": "Couleur du filet d'accentuation de l'en-tête",
     "default": "Par défaut",
-    "excelExportFailed": "Export Excel"
+    "excelExportFailed": "Export Excel",
+    "projectGroup": "Projet",
+    "projectDocuments": "Documents du projet",
+    "projectDocumentsTitle": "Documents de projet espagnols et mexicains : devis avec métré et bordereaux de prix n° 1 et n° 2",
+    "docPresupuestoMediciones": "Devis et métré",
+    "docCuadroPrecios1": "Bordereau de prix n° 1",
+    "docCuadroPrecios2": "Bordereau de prix n° 2"
   },
   "view": {
     "zoom": "Zoom",

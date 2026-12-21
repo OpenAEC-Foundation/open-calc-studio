@@ -170,7 +170,13 @@
     "lineColor": "لون الخط",
     "lineColorTitle": "لون خط التمييز في الترويسة",
     "default": "افتراضي",
-    "excelExportFailed": "تصدير Excel"
+    "excelExportFailed": "تصدير Excel",
+    "projectGroup": "المشروع",
+    "projectDocuments": "مستندات المشروع",
+    "projectDocumentsTitle": "مستندات المشروع الإسبانية والمكسيكية: الميزانية مع الكميات وجدولا الأسعار رقم 1 ورقم 2",
+    "docPresupuestoMediciones": "الميزانية والقياسات",
+    "docCuadroPrecios1": "جدول الأسعار رقم 1",
+    "docCuadroPrecios2": "جدول الأسعار رقم 2"
   },
   "view": {
     "zoom": "التكبير",
