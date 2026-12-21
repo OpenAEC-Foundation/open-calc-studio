@@ -12,6 +12,11 @@ export function countryHidesSettlementMarks(country: string | null | undefined):
   return !!country && WITHOUT_MARKS.has(country.toUpperCase());
 }
 
+/** The settlement column is hidden only because of the estimate's country, not by the user. */
+export function hiddenByCountry(colKey: string, country: string | null | undefined): boolean {
+  return colKey === 'verrekenbaar' && countryHidesSettlementMarks(country);
+}
+
 /** Whether the reports show the settlement column: the user's choice, else the country's default. */
 export function reportShowsSettlementMarks(schedule: Pick<CostSchedule, 'reportShowVerrekenbaar' | 'country'>): boolean {
   return schedule.reportShowVerrekenbaar ?? !countryHidesSettlementMarks(schedule.country);

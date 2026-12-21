@@ -1,7 +1,9 @@
 import i18next from 'i18next';
 import type { GridColumn } from '@/types/costModel';
 import type { GridView } from '@/state/slices/uiSlice';
-import { countryHidesSettlementMarks } from '@/services/project/settlementMarks';
+import { hiddenByCountry } from '@/services/project/settlementMarks';
+
+export { hiddenByCountry };
 
 export const ROW_HEIGHT = 24;
 export const OVERSCAN = 10;
@@ -230,10 +232,6 @@ export function isColumnHidden(
   return hiddenByCountry(colKey, country);
 }
 
-/** Hidden only because of the estimate's country, not by the user. */
-export function hiddenByCountry(colKey: string, country: string | null | undefined): boolean {
-  return colKey === 'verrekenbaar' && countryHidesSettlementMarks(country);
-}
 
 /** Sleutel van een versleepte kolombreedte in ViewSlice.columnWidths. */
 export function columnWidthKey(gridView: string, colKey: string): string {

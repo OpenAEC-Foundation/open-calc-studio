@@ -278,7 +278,7 @@ UI-1 laat zien hoe een regel uit norm en capaciteit rekent.
 | **Prod.norm** | Norm per eenheid, bijvoorbeeld uren per m² | rekenregel |
 | **Prod.cap.** | Capaciteit, de deler van de norm | rekenregel |
 | **Hoeveelheid** | Regel: Aantal × norm ÷ capaciteit. Post: het aantal | post (wijzigt het aantal) |
-| **Verr.** | V verrekenbaar, A aanbod, N niet verrekenbaar, F fictief | hoofdstuk |
+| **Verrekenbaarheid** | V verrekenbaar, A aanbod, N niet verrekenbaar, F fictief | hoofdstuk |
 | **Prijs/middel** | Prijs per eenheid middel; op een post de eigen prijs | rekenregel, post |
 | **Eenheidsprijs** | Regel: het bedrag van de regel. Begrotingspost: bedrag ÷ aantal. Bewakingspost: som van de regels | — |
 | **Bedrag** | Post en hoofdstuk: som van alles eronder; leeg op een rekenregel | — |

@@ -1,5 +1,6 @@
 import type { StateCreator } from 'zustand';
 import { normalizePageSize } from '@/services/print/paperSizes';
+import { hiddenByCountry } from '@/services/project/settlementMarks';
 import { applyUiZoom, clampUiZoom, loadUiZoom, nextUiZoom, saveUiZoom } from '@/services/system/uiZoom';
 import { localStore } from '@/utils/browserStorage';
 
@@ -110,6 +111,22 @@ export interface UiSlice {
   setSplitDocumentId: (id: string | null) => void;
 }
 
+/** Country of the open estimate (the schedule lives in another slice of the same store). */
+const countryOf = (get: () => unknown) => (get() as { schedule?: { country?: string } }).schedule?.country;
+
+/**
+ * hiddenColumns with the user's choice for one column. "Shown" is only stored
+ * (as `false`) when the estimate's country hides the column by default (#161);
+ * otherwise the key goes, so the choice does not follow into other estimates.
+ */
+function withColumnChoice(hiddenColumns: Record<string, boolean>, key: string, hidden: boolean, hiddenByCountry: boolean): Record<string, boolean> {
+  const next = { ...hiddenColumns };
+  if (hidden) next[key] = true;
+  else if (hiddenByCountry) next[key] = false;
+  else delete next[key];
+  return next;
+}
+
 export const createUiSlice: StateCreator<UiSlice> = (set, get) => ({
   pdfPage: 1, pdfZoom: 1.5, pdfTool: 'pan', ifcSplitPercent: 50,
   setPdfPage: (page) => set({pdfPage: Math.max(1, Math.floor(page))}),
@@ -140,19 +157,14 @@ export const createUiSlice: StateCreator<UiSlice> = (set, get) => ({
   toggleColumnHidden: (gridView, colKey) =>
     set((s) => {
       const key = `${gridView}:${colKey}`;
-      const next = { ...s.hiddenColumns };
-      if (next[key]) delete next[key];
-      else next[key] = true;
-      return { hiddenColumns: next };
+      const byCountry = hiddenByCountry(colKey, countryOf(get));
+      const hidden = s.hiddenColumns[key] ?? byCountry;
+      return { hiddenColumns: withColumnChoice(s.hiddenColumns, key, !hidden, byCountry) };
     }),
   setColumnHidden: (gridView, colKey, hidden) =>
-    set((s) => {
-      const key = `${gridView}:${colKey}`;
-      const next = { ...s.hiddenColumns };
-      // Shown is kept as `false`: it overrules a country that hides the column by default.
-      next[key] = hidden;
-      return { hiddenColumns: next };
-    }),
+    set((s) => ({
+      hiddenColumns: withColumnChoice(s.hiddenColumns, `${gridView}:${colKey}`, hidden, hiddenByCountry(colKey, countryOf(get))),
+    })),
   showAllColumns: (gridView) =>
     set((s) => {
       const prefix = `${gridView}:`;
@@ -160,6 +172,8 @@ export const createUiSlice: StateCreator<UiSlice> = (set, get) => ({
       for (const k of Object.keys(s.hiddenColumns)) {
         if (!k.startsWith(prefix)) next[k] = s.hiddenColumns[k];
       }
+      // A column the estimate's country hides by default (#161) needs an explicit "shown".
+      if (hiddenByCountry('verrekenbaar', countryOf(get))) next[`${prefix}verrekenbaar`] = false;
       return { hiddenColumns: next };
     }),
   setPageOrientation: (pageOrientation) => set({ pageOrientation }),

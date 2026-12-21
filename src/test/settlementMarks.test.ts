@@ -28,11 +28,31 @@ describe('settlement column per country (#161)', () => {
     expect(hiddenByCountry('verrekenbaar', 'MX')).toBe(true);
   });
 
-  it('showing a column is remembered, so it overrules the country', () => {
-    useAppStore.setState({ hiddenColumns: {} });
-    useAppStore.getState().setColumnHidden('wpcalc', 'verrekenbaar', false);
-    const hidden = useAppStore.getState().hiddenColumns;
-    expect(isColumnHidden(hidden, 'wpcalc', 'verrekenbaar', 'ES')).toBe(false);
+  const withCountry = (country: string | undefined) =>
+    useAppStore.setState((s) => ({ hiddenColumns: {}, schedule: { ...s.schedule, country } }));
+  const shownIn = (country: string) => !isColumnHidden(useAppStore.getState().hiddenColumns, 'st', 'verrekenbaar', country);
+
+  it('in Spain, showing the column is remembered, so it overrules the country', () => {
+    withCountry('ES');
+    useAppStore.getState().setColumnHidden('st', 'verrekenbaar', false);
+    expect(shownIn('ES')).toBe(true);
+  });
+
+  it('elsewhere, showing a column stores nothing, so it does not follow into a Spanish estimate', () => {
+    withCountry('NL');
+    useAppStore.getState().setColumnHidden('st', 'verrekenbaar', true);
+    useAppStore.getState().setColumnHidden('st', 'verrekenbaar', false);
+    expect(useAppStore.getState().hiddenColumns).toEqual({});
+  });
+
+  it('toggle and "show all" (also used by the assistant and MCP) bring it back in Spain', () => {
+    withCountry('ES');
+    useAppStore.getState().toggleColumnHidden('st', 'verrekenbaar');
+    expect(shownIn('ES')).toBe(true);
+    useAppStore.getState().toggleColumnHidden('st', 'verrekenbaar');
+    expect(shownIn('ES')).toBe(false);
+    useAppStore.getState().showAllColumns('st');
+    expect(shownIn('ES')).toBe(true);
   });
 
   it('reports: off by default in Spain, on elsewhere, the choice in Reports wins', () => {

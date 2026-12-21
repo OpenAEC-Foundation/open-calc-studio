@@ -24,12 +24,15 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
   aparte velden. De GAEB-aanbieding vraagt alleen nog "klopt dit?" met
   **Wijzigen** ernaast, tenzij er iets ontbreekt.
 - **Spanje en Mexico** (#161): een begroting met een van deze landen verbergt de
-  kolom Verr. (V/A/N/F) in het raster en in de rapporten, want daar regelt het
+  kolom Verrekenbaarheid (V/A/N/F, voorheen "Verr.") in het raster en in de rapporten, want daar regelt het
   contract dat voor alle posten tegelijk. Terughalen kan via het kolomkopmenu of
   het vinkje in Rapportage. In het opslagenpaneel staat onder de grondslag
   "Directe kosten" als een opslag over de directe kosten rekent in plaats van
   over de regel erboven, zoals de Spaanse gastos generales en het beneficio
   industrial.
+- **Kolom Verrekenbaarheid voluit:** in het raster (UI-1) heette de kolom met
+  V/A/N/F "Verr." en was hij zo smal dat je alleen "V…" zag. De kop staat nu
+  voluit, in elke taal, en de kolom is standaard breed genoeg.
 
 ## 2026.51.1: kostenrecepten, bekende fouten en rapporten
 

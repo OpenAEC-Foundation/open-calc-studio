@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { GridColumn } from '@/types/costModel';
 import { useAppStore } from '@/state/appStore';
 import type { GridView } from '@/state/slices/uiSlice';
-import { hiddenByCountry, hiddenByQuantityToggle, isColumnHideable, isColumnHidden } from './gridConstants';
+import { hiddenByQuantityToggle, isColumnHideable, isColumnHidden } from './gridConstants';
 import { columnHelpTarget } from '@/help/columnHelp';
 import { requestHelp } from '@/help/helpNavigation';
 import { useMenuKeyboard } from '@/hooks/useMenuKeyboard';
@@ -139,11 +139,7 @@ export const ColumnHeaderMenu: React.FC<Props> = ({ x, y, column, columns, selec
         disabled={!anyHidden}
         onClick={() => {
           showAllColumns(gridView);
-          for (const c of columns) {
-            if (viaRibbon(c.key)) showViaRibbon(c.key);
-            // A column the country hides by default (#161) needs an explicit "shown".
-            if (hiddenByCountry(c.key, country)) setColumnHidden(gridView, c.key, false);
-          }
+          for (const c of columns) if (viaRibbon(c.key)) showViaRibbon(c.key);
           onClose();
         }}
       >
