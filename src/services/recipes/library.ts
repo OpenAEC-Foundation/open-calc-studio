@@ -154,13 +154,124 @@ const STALEN_BUISPAAL: CostRecipe = {
 
 const BUILT_IN: readonly CostRecipe[] = [HOUTEN_BALKLAAG, PREFAB_BETONPAAL, STALEN_BUISPAAL];
 
-/** De meegeleverde recepten. */
-export function listRecipes(): CostRecipe[] {
-  return BUILT_IN.map(r => structuredClone(r));
+/** Teksten van een recept in een andere taal; wat ontbreekt blijft zoals het is. */
+export interface RecipeTexts {
+  name?: string;
+  description?: string;
+  parameters?: Record<string, { label?: string; options?: Record<string, string> }>;
+  derived?: Record<string, string>;
+  components?: Record<string, string>;
+  /** Meldingen van de voorwaarden, in dezelfde volgorde als in het recept. */
+  constraints?: string[];
 }
 
-/** Eén meegeleverd recept, of `undefined`. */
-export function getRecipe(id: string): CostRecipe | undefined {
+/**
+ * Engelse teksten van de meegeleverde recepten. De recepten zelf zijn
+ * Nederlands; elke andere taal dan Nederlands krijgt (voorlopig) Engels.
+ */
+const ENGLISH: Readonly<Record<string, RecipeTexts>> = {
+  'houten-balklaag': {
+    name: 'Timber joist floor',
+    description: 'Joists on two supports with fixings and optional floor boarding. Cost per m² of floor.',
+    parameters: {
+      L: { label: 'Span' },
+      B: { label: 'Floor width across the joists' },
+      b: { label: 'Joist width' },
+      h: { label: 'Joist depth' },
+      hoh: { label: 'Centre-to-centre spacing' },
+      a_opl: { label: 'Bearing length per end' },
+      sterkteklasse: { label: 'Strength class' },
+      plaat: { label: 'Floor boarding', options: { geen: 'None', plaat18: 'Board 18 mm' } },
+    },
+    derived: {
+      A_vloer: 'Floor area', n_balk: 'Number of joists', L_balk: 'Joist length incl. bearings',
+      L_handel: 'Commercial length', V_hout: 'Timber volume',
+    },
+    components: {
+      balken: 'Joists', bevestiging: 'Bearing fixings', plaat: 'Floor boarding 18 mm',
+      'arbeid-balken': 'Placing and fixing joists', 'arbeid-plaat': 'Laying floor boarding',
+    },
+    constraints: [
+      'The joist lies on its side: the width is greater than the depth.',
+      'The centre-to-centre spacing is not greater than the joist width.',
+    ],
+  },
+  'prefab-betonpaal': {
+    name: 'Precast concrete pile',
+    description: 'Driven precast concrete pile with a square shaft: supply, driving and cutting off pile heads. Cost per pile.',
+    parameters: {
+      schacht: { label: 'Shaft' },
+      L: { label: 'Pile length' },
+      n: { label: 'Number of piles' },
+      aanvoer: { label: 'Mobilising the piling rig' },
+    },
+    derived: { L_tot: 'Total pile length', uur_paal: 'Driving time per pile' },
+    components: {
+      paal: 'Precast concrete pile', heien: 'Piling rig with crew', snellen: 'Cutting off pile heads',
+      aanvoer: 'Mobilising the piling rig',
+    },
+  },
+  'stalen-buispaal': {
+    name: 'Steel tube pile',
+    description: 'Steel tube pile with base plate, optionally filled with concrete: supply, welding and installing. Cost per pile.',
+    parameters: {
+      D: { label: 'Outside diameter' },
+      t: { label: 'Wall thickness' },
+      L: { label: 'Pile length' },
+      n: { label: 'Number of piles' },
+      L_buis: { label: 'Delivered tube length' },
+      vulling: { label: 'Concrete filling', options: { ja: 'Filled with concrete', nee: 'Not filled' } },
+      aanvoer: { label: 'Mobilising the rig' },
+    },
+    derived: {
+      G_m: 'Mass per metre', G_staal: 'Steel weight', V_beton: 'Concrete volume',
+      n_las: 'Splice welds per pile', uur_paal: 'Installation time per pile',
+    },
+    components: {
+      buis: 'Steel tube', voetplaat: 'Welded base plate', koppellas: 'Splice weld',
+      inbrengen: 'Rig with crew', beton: 'Concrete filling C30/37', aanvoer: 'Mobilising the rig',
+    },
+    constraints: ['The wall thickness is too large for the diameter.'],
+  },
+};
+
+/** Zet de teksten van een recept in een andere taal; rekenen en id's blijven gelijk. */
+export function applyRecipeTexts(recipe: CostRecipe, texts: RecipeTexts | undefined): CostRecipe {
+  if (!texts) return recipe;
+  return {
+    ...recipe,
+    name: texts.name ?? recipe.name,
+    description: texts.description ?? recipe.description,
+    parameters: recipe.parameters.map(p => {
+      const t = texts.parameters?.[p.key];
+      return {
+        ...p,
+        label: t?.label ?? p.label,
+        ...(p.options ? { options: p.options.map(o => ({ ...o, ...(t?.options?.[o.value] ? { label: t.options[o.value] } : {}) })) } : {}),
+      };
+    }),
+    derived: recipe.derived?.map(d => ({ ...d, label: texts.derived?.[d.key] ?? d.label })),
+    components: recipe.components.map(c => ({ ...c, description: texts.components?.[c.id] ?? c.description })),
+    constraints: recipe.constraints?.map((c, i) => ({ ...c, message: texts.constraints?.[i] ?? c.message })),
+  };
+}
+
+/**
+ * Een meegeleverd recept in de taal van de gebruiker: Nederlands voor `nl…`,
+ * anders Engels. Een eigen recept (of een onbekend id) blijft zoals het is.
+ */
+export function localizeRecipe(recipe: CostRecipe, language: string | undefined): CostRecipe {
+  if (language?.toLowerCase().startsWith('nl')) return recipe;
+  return applyRecipeTexts(recipe, ENGLISH[recipe.id]);
+}
+
+/** De meegeleverde recepten; met `language` in die taal (Nederlands of Engels). */
+export function listRecipes(language?: string): CostRecipe[] {
+  return BUILT_IN.map(r => structuredClone(language === undefined ? r : localizeRecipe(r, language)));
+}
+
+/** Eén meegeleverd recept, of `undefined`; met `language` in die taal (Nederlands of Engels). */
+export function getRecipe(id: string, language?: string): CostRecipe | undefined {
   const recipe = BUILT_IN.find(r => r.id === id);
-  return recipe ? structuredClone(recipe) : undefined;
+  return recipe ? structuredClone(language === undefined ? recipe : localizeRecipe(recipe, language)) : undefined;
 }

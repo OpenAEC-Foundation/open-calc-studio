@@ -497,7 +497,7 @@ A cost recipe works out the cost of one building element from its dimensions, fo
 
 To compare designs, click **Add these dimensions as a variant** for each set of dimensions. The list shows them in order of cost. **Place variants as estimate variants** gives each one its own variant in the estimate.
 
-A line marked with * uses an indicative price from the recipe. Add the article to the price library for your own price. The recipe works out cost only; it does not check whether a design is strong enough.
+A line marked with * uses an indicative value: a price or labour norm from the recipe, or a reference price from the library. Enter your own price in the price library. The included recipes calculate in euros; if the estimate uses another currency, the dialog says so. The recipe works out cost only; it does not check whether a design is strong enough.
 
 Under **Own recipes** you can import a recipe as a JSON file and export one. The same file works in the library, the calculation service and the MCP server.
 

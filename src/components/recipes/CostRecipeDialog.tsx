@@ -1,5 +1,6 @@
 import { useId, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import '@/components/common/ExcelCellPicker.css'; // gedeelde .modal-footer / .modal-btn
 import './CostRecipeDialog.css';
 import Modal from '../common/Modal';
 import { useAppStore } from '@/state/appStore';
@@ -15,6 +16,7 @@ import { formatUnit } from '@/i18n/formatUnit';
 import { formatDecimals, getNumberLocale } from '@/utils/formatting';
 import { formatInputNumber, parseLocaleNumber, usesDecimalComma } from '@/utils/numberInput';
 import { resourceTypeLabel } from '@/components/grid/resourceTypeLabel';
+import { isTauriEnvironment } from '@/services/file/nativeFileService';
 
 interface CostRecipeDialogProps {
   open: boolean;
@@ -44,18 +46,24 @@ function parametersOf(recipe: CostRecipe, fields: FieldValues, comma: boolean): 
 }
 
 /**
- * Korte naam van een variant: de waarden die van de standaard afwijken
- * ("h 221, C18"); wijkt er niets af, dan alle maten.
+ * Leesbare naam van een variant: de maten die van de standaard afwijken
+ * ("Balkhoogte 221 mm, Sterkteklasse C18"); wijkt er niets af, dan `standard`.
  */
-function variantName(recipe: CostRecipe, fields: FieldValues, comma: boolean): string {
+function variantName(recipe: CostRecipe, fields: FieldValues, comma: boolean, unit: (u: string) => string, standard: string): string {
   const defaults = defaultFields(recipe, comma);
-  const part = (p: RecipeParameter) => (p.type === 'number' ? `${p.key} ${fields[p.key]}` : fields[p.key]);
+  const part = (p: RecipeParameter) => {
+    const value = fields[p.key] ?? '';
+    if (p.type === 'select') return `${p.label} ${p.options?.find((o) => o.value === value)?.label ?? value}`;
+    return p.unit ? `${p.label} ${value} ${unit(p.unit)}` : `${p.label} ${value}`;
+  };
   const changed = recipe.parameters.filter((p) => fields[p.key] !== defaults[p.key]);
-  return (changed.length > 0 ? changed : recipe.parameters.filter((p) => p.type === 'number')).map(part).join(', ');
+  return changed.length > 0 ? changed.map(part).join(', ') : standard;
 }
 
 export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProps) {
-  const { t } = useTranslation(['dialogs', 'common']);
+  const { t, i18n } = useTranslation(['dialogs', 'common', 'grid']);
+  // Meegeleverde recepten en meldingen: Nederlands, of anders (voorlopig) Engels.
+  const language = i18n.language;
   const fieldId = useId();
   const fileInput = useRef<HTMLInputElement>(null);
   const money = useMoney({ keepZero: true });
@@ -63,7 +71,7 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
   const schedule = useAppStore((s) => s.schedule);
   const resourceLibrary = useAppStore((s) => s.resourceLibrary);
 
-  const builtIn = useMemo(() => listRecipes(), []);
+  const builtIn = useMemo(() => listRecipes(language), [language]);
   const [own, setOwn] = useState<CostRecipe[]>(() => loadOwnRecipes());
   const [selectedId, setSelectedId] = useState<string>(builtIn[0]?.id ?? '');
   const recipe = useMemo(() => [...builtIn, ...own].find((r) => r.id === selectedId) ?? builtIn[0], [builtIn, own, selectedId]);
@@ -72,8 +80,8 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
   const [importErrors, setImportErrors] = useState<string[]>([]);
 
   const context: RecipeContext = useMemo(
-    () => ({ priceLibrary: resourceLibrary, tarieven: effectiveTarieven(schedule) }),
-    [resourceLibrary, schedule],
+    () => ({ priceLibrary: resourceLibrary, tarieven: effectiveTarieven(schedule), language }),
+    [resourceLibrary, schedule, language],
   );
   const parameters = useMemo(() => (recipe ? parametersOf(recipe, fields, comma) : {}), [recipe, fields, comma]);
   const evaluation = useMemo(() => (recipe ? evaluateRecipe(recipe, parameters, context) : null), [recipe, parameters, context]);
@@ -92,16 +100,27 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
   };
 
   const errors = evaluation.issues.filter((i) => i.severity === 'error');
-  const indicative = evaluation.issues.some((i) => i.code === 'INDICATIVE_PRICE');
+  const indicative = evaluation.lines.some((line) => line.indicative);
   const isOwn = own.some((r) => r.id === recipe.id);
+  // De bedragen in een recept staan in zijn eigen valuta (de meegeleverde in EUR).
+  const recipeCurrency = recipe.currency ?? 'EUR';
+  const estimateCurrency = schedule.currency || 'EUR';
+  const otherCurrency = recipeCurrency !== estimateCurrency;
 
   const addVariant = () => {
-    const name = variantName(recipe, fields, comma);
+    const name = variantName(recipe, fields, comma, (u) => formatUnit(u, t), t('dialogs:costRecipe.standardVariant'));
     setVariants((list) => [...list.filter((v) => v.name !== name), { name, parameters }]);
   };
 
-  /** Zet één of meer doorgerekende recepten als post met regels in de begroting: één ongedaan-stap. */
-  const place = (entries: { evaluation: NonNullable<typeof evaluation>; description: string; branchId?: string }[], undoLabel: string) => {
+  /**
+   * Zet één of meer doorgerekende recepten als post met regels in de begroting: één ongedaan-stap.
+   * `before`: de varianten vóór deze stap, als de stap varianten heeft gemaakt; ongedaan maken zet die terug.
+   */
+  const place = (
+    entries: { evaluation: NonNullable<typeof evaluation>; description: string; branchId?: string }[],
+    undoLabel: string,
+    before?: { branches: NonNullable<typeof schedule.branches> | null; branchesEnabled: boolean },
+  ) => {
     const state = useAppStore.getState();
     // De cursor kan op een rij staan zonder dat die als actieve post is vastgelegd.
     const activeId = state.activeItemId ?? state.getGridRows()[state.activeRow]?.id ?? null;
@@ -111,7 +130,7 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
       { ...placement, description: entry.description, branchId: entry.branchId },
       { id: () => crypto.randomUUID(), ifcGuid: generateIfcGuid },
     ));
-    state.pushHistory(state.items, undoLabel);
+    state.pushHistory(state.items, undoLabel, undefined, before);
     state.setItems([...state.items, ...rows]);
     const after = useAppStore.getState();
     after.updateDocument(after.activeDocumentId, { isModified: true });
@@ -129,13 +148,17 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
     const valid = comparison.variants.filter((v) => v.evaluation.valid);
     if (valid.length === 0) return;
     const state = useAppStore.getState();
+    const before = {
+      branches: state.schedule.branches ? [...state.schedule.branches] : null,
+      branchesEnabled: state.schedule.branchesEnabled === true,
+    };
     if (!state.schedule.branchesEnabled) state.toggleBranchesEnabled();
     const entries = valid.map((v) => ({
       evaluation: v.evaluation,
       description: `${recipe.name}: ${v.name}`,
       branchId: useAppStore.getState().addBranch(v.name, null),
     }));
-    place(entries, t('dialogs:costRecipe.undoInsertVariants', { name: recipe.name, count: entries.length }));
+    place(entries, t('dialogs:costRecipe.undoInsertVariants', { name: recipe.name, count: entries.length }), before);
   };
 
   const importFile = async (file: File | undefined) => {
@@ -147,11 +170,24 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
     select(result.recipe);
   };
 
-  const exportFile = () => {
+  const exportFile = async () => {
+    const fileName = `${recipe.id}.json`;
+    // In de desktop-app doet een browserdownload niets: daar een opslaan-venster.
+    if (isTauriEnvironment()) {
+      try {
+        const { save } = await import('@tauri-apps/plugin-dialog');
+        const { writeTextFile } = await import('@tauri-apps/plugin-fs');
+        const picked = await save({ defaultPath: fileName, filters: [{ name: 'JSON', extensions: ['json'] }] });
+        if (picked) await writeTextFile(picked as string, recipeFileText(recipe));
+      } catch (err) {
+        setImportErrors([err instanceof Error ? err.message : String(err)]);
+      }
+      return;
+    }
     const url = URL.createObjectURL(new Blob([recipeFileText(recipe)], { type: 'application/json' }));
     const link = document.createElement('a');
     link.href = url;
-    link.download = `${recipe.id}.json`;
+    link.download = fileName;
     link.click();
     URL.revokeObjectURL(url);
   };
@@ -165,7 +201,7 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
   const best = comparison?.variants.find((v) => v.rank === 1);
 
   return (
-    <Modal open={open} onClose={onClose} title={t('dialogs:costRecipe.title')} className="cost-recipe-modal">
+    <Modal open={open} onClose={onClose} title={t('dialogs:costRecipe.title')} className="cost-recipe-modal" helpTopic="price-libraries">
       <div className="cost-recipe">
         <nav className="cost-recipe-list" aria-label={t('dialogs:costRecipe.recipes')}>
           <div className="cost-recipe-heading">{t('dialogs:costRecipe.builtIn')}</div>
@@ -178,9 +214,11 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
           ))}
           <input ref={fileInput} type="file" accept=".json,application/json" hidden
             onChange={(e) => { void importFile(e.target.files?.[0]); e.target.value = ''; }} />
-          <button type="button" className="cost-recipe-action" onClick={() => fileInput.current?.click()}>{t('dialogs:costRecipe.import')}</button>
-          <button type="button" className="cost-recipe-action" onClick={exportFile}>{t('dialogs:costRecipe.export')}</button>
-          {isOwn && <button type="button" className="cost-recipe-action" onClick={remove}>{t('dialogs:costRecipe.remove')}</button>}
+          <div className="cost-recipe-file">
+            <button type="button" className="cost-recipe-action" onClick={() => fileInput.current?.click()}>{t('dialogs:costRecipe.import')}</button>
+            <button type="button" className="cost-recipe-action" onClick={() => { void exportFile(); }}>{t('dialogs:costRecipe.export')}</button>
+            {isOwn && <button type="button" className="cost-recipe-action" onClick={remove}>{t('dialogs:costRecipe.remove')}</button>}
+          </div>
           {importErrors.length > 0 && (
             <ul className="cost-recipe-errors" role="alert">
               {importErrors.slice(0, 5).map((message) => <li key={message}>{message}</li>)}
@@ -193,16 +231,16 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
           {recipe.description && <p className="cost-recipe-description">{recipe.description}</p>}
           {recipe.parameters.map((p) => {
             const id = `${fieldId}-${p.key}`;
-            const label = p.unit ? `${p.label} (${p.unit})` : p.label;
             const set = (value: string) => setFields((current) => ({ ...current, [p.key]: value }));
             return (
               <div className="cost-recipe-field" key={p.key}>
-                <label htmlFor={id}>{label}</label>
+                <label htmlFor={id}>{p.label}</label>
                 {p.type === 'select'
                   ? <select id={id} value={fields[p.key] ?? ''} onChange={(e) => set(e.target.value)}>
                       {(p.options ?? []).map((o) => <option key={o.value} value={o.value}>{o.label ?? o.value}</option>)}
                     </select>
                   : <input id={id} inputMode="decimal" value={fields[p.key] ?? ''} onChange={(e) => set(e.target.value)} />}
+                <span className="cost-recipe-unit">{p.unit ? formatUnit(p.unit, t) : ''}</span>
               </div>
             );
           })}
@@ -213,23 +251,42 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
           {errors.length > 0
             ? <ul className="cost-recipe-errors" role="alert">{errors.map((issue, index) => <li key={index}>{issue.message}</li>)}</ul>
             : <>
-                <table className="cost-recipe-lines">
+                <table className="cost-recipe-lines cost-recipe-breakdown">
+                  <thead>
+                    <tr>
+                      <th>{t('common:description')}</th>
+                      <th className="num">{t('common:quantity')}</th>
+                      <th className="num">{t('common:unitPrice')}</th>
+                      <th className="num">{t('grid:columns.amount')}</th>
+                    </tr>
+                  </thead>
                   <tbody>
                     {evaluation.lines.map((line) => (
                       <tr key={line.id}>
-                        <td title={resourceTypeLabel(line.resourceType, t)}>{line.description}{line.priceSource === 'recipe' && <span className="cost-recipe-mark" aria-hidden="true"> *</span>}</td>
-                        <td className="num muted">{quantity(line.quantity)} {formatUnit(line.unit, t)}</td>
+                        <td title={resourceTypeLabel(line.resourceType, t)}>{line.description}{line.indicative && <span className="cost-recipe-mark" aria-hidden="true">{"\u00a0*"}</span>}</td>
+                        <td className="num">{quantity(line.quantity)} {formatUnit(line.unit, t)}</td>
+                        <td className="num muted">{money(line.unitPrice)}</td>
                         <td className="num">{money(line.amount)}</td>
                       </tr>
                     ))}
                   </tbody>
+                  <tfoot>
+                    <tr className="cost-recipe-total">
+                      <td colSpan={3}>{t('dialogs:costRecipe.total')}</td>
+                      <td className="num">{money(evaluation.total)}</td>
+                    </tr>
+                    <tr>
+                      <td colSpan={3}>{t('dialogs:costRecipe.perUnit', { unit: formatUnit(evaluation.unit, t) })}</td>
+                      <td className="num">{evaluation.costPerUnit == null ? '' : money(evaluation.costPerUnit)}</td>
+                    </tr>
+                    <tr className="muted">
+                      <td colSpan={3}>{t('dialogs:costRecipe.hours')}</td>
+                      <td className="num">{formatDecimals(evaluation.labourHours, 1, 2)}</td>
+                    </tr>
+                  </tfoot>
                 </table>
-                <div className="cost-recipe-totals">
-                  <div><span>{t('dialogs:costRecipe.total')}</span><strong>{money(evaluation.total)}</strong></div>
-                  <div><span>{t('dialogs:costRecipe.perUnit', { unit: formatUnit(evaluation.unit, t) })}</span><strong>{evaluation.costPerUnit == null ? '' : money(evaluation.costPerUnit)}</strong></div>
-                  <div><span>{t('dialogs:costRecipe.hours')}</span><strong>{formatDecimals(evaluation.labourHours, 1, 2)}</strong></div>
-                </div>
-                {indicative && <p className="cost-recipe-warning" role="note">* {t('dialogs:costRecipe.indicative')}</p>}
+                {indicative && <p className="cost-recipe-note" role="note">* {t('dialogs:costRecipe.indicative')}</p>}
+                {otherCurrency && <p className="cost-recipe-note" role="note">{t('dialogs:costRecipe.otherCurrency', { recipe: recipeCurrency, estimate: estimateCurrency })}</p>}
               </>}
         </section>
       </div>
@@ -237,7 +294,7 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
       <section className="cost-recipe-variants" aria-label={t('dialogs:costRecipe.variants')}>
         <div className="cost-recipe-variants-head">
           <h3>{t('dialogs:costRecipe.variants')}</h3>
-          <button type="button" onClick={addVariant} disabled={!evaluation.valid}>{t('dialogs:costRecipe.addVariant')}</button>
+          <button type="button" className="modal-btn modal-btn-secondary" onClick={addVariant} disabled={!evaluation.valid}>{t('dialogs:costRecipe.addVariant')}</button>
         </div>
         {comparison
           ? <table className="cost-recipe-lines">
@@ -252,8 +309,8 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
               </thead>
               <tbody>
                 {comparison.variants.map((v) => (
-                  <tr key={v.name}>
-                    <td>{v.name}{v.rank === 1 && <span className="cost-recipe-badge">{t('dialogs:costRecipe.cheapest')}</span>}</td>
+                  <tr key={v.name} className={v.rank === 1 ? 'cost-recipe-best' : undefined}>
+                    <td>{v.name}{v.rank === 1 && <span className="cost-recipe-best-label">{t('dialogs:costRecipe.cheapest')}</span>}</td>
                     <td className="num">{v.evaluation.valid ? money(v.evaluation.total) : ''}</td>
                     <td className="num">{v.evaluation.costPerUnit == null ? '' : money(v.evaluation.costPerUnit)}</td>
                     <td className="num muted">
@@ -270,12 +327,11 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
               </tbody>
             </table>
           : <p className="cost-recipe-description">{t('dialogs:costRecipe.variantsHint')}</p>}
-        {comparison && !comparison.allChecked && <p className="cost-recipe-description">{t('dialogs:costRecipe.notChecked')}</p>}
       </section>
 
-      <div className="cost-recipe-buttons">
-        <button type="button" onClick={insertVariants} disabled={!comparison || !comparison.variants.some((v) => v.evaluation.valid)}>{t('dialogs:costRecipe.insertVariants')}</button>
-        <button type="button" className="primary" onClick={insert} disabled={!evaluation.valid}>{t('dialogs:costRecipe.insert')}</button>
+      <div className="modal-footer">
+        <button type="button" className="modal-btn modal-btn-secondary" onClick={insertVariants} disabled={!comparison || !comparison.variants.some((v) => v.evaluation.valid)}>{t('dialogs:costRecipe.insertVariants')}</button>
+        <button type="button" className="modal-btn modal-btn-primary" onClick={insert} disabled={!evaluation.valid}>{t('dialogs:costRecipe.insert')}</button>
       </div>
     </Modal>
   );

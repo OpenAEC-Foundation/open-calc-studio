@@ -17,10 +17,13 @@ script of een assistent. Er hoeft geen begroting open te staan.
 | `prefab-betonpaal` | Paal leveren, heien, koppen snellen | paal | `schacht`, lengte `L`, aantal `n` |
 | `stalen-buispaal` | Buis, voetplaat, koppellas, inbrengen, naar keuze betonvulling | paal | diameter `D`, wanddikte `t`, lengte `L`, aantal `n`, `vulling` |
 
-**De prijzen en arbeidsnormen in deze recepten zijn richtwaarden zonder bron.**
-Ze zijn bruikbaar om varianten van hetzelfde bouwdeel onderling te vergelijken.
-Elke uitkomst die er gebruik van maakt krijgt de melding `INDICATIVE_PRICE`.
-Voor een aanbieding geef je eigen prijzen mee.
+**De prijzen en arbeidsnormen in deze recepten zijn richtwaarden zonder bron,
+in euro's.** Ze zijn bruikbaar om varianten van hetzelfde bouwdeel onderling te
+vergelijken. Een regel die een richtwaarde gebruikt heeft `indicative: true`:
+een prijs uit het recept, een referentieprijs uit de prijsbibliotheek (geen
+eigen prijs), of bij arbeid de uren per eenheid uit het recept. Dan krijgt de
+uitkomst ook de melding `INDICATIVE_PRICE`. Voor een aanbieding geef je eigen
+prijzen mee.
 
 ## Als library
 
@@ -43,6 +46,11 @@ const vergelijking = compareRecipeVariants(recept, [
 ]);
 // vergelijking.cheapest: de naam van de goedkoopste variant die voldoet
 ```
+
+De meegeleverde recepten zijn Nederlands. `getRecipe(id, 'en')` en
+`listRecipes('en')` geven ze met Engelse teksten (elke taal behalve `nl` krijgt
+voorlopig Engels); het rekenen blijft gelijk. Met `language: 'nl'` in de
+context zijn de meldingen Nederlands, anders Engels.
 
 `/core` werkt in Node.js, een worker of een server: geen DOM, geen React, geen
 Tauri. `evaluateRecipe` verandert het recept en de parameters niet.
@@ -110,6 +118,9 @@ Een recept is gegevens (JSON), geen code:
   arbeid); `condition` laat een onderdeel alleen meedoen als de formule waar is.
   Arbeid heeft `labour` met `hoursPerUnit` en een `tariefGroep` of `rate`.
 - `constraints`: moet waar zijn, anders is de variant ongeldig.
+- `currency`: valuta van de prijzen in het recept (`EUR` als je het weglaat).
+  De app meldt het als de begroting een andere valuta heeft; omrekenen doet
+  het recept niet.
 
 Controleer een recept van buiten met `validateRecipe(recept)`: een lege lijst
 betekent bruikbaar.

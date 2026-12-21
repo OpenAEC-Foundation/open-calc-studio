@@ -112,6 +112,33 @@ describe('built-in cost recipes', () => {
     expect(line(fromLibrary, 'plaat').unitPrice).toBe(16);
   });
 
+  it('marks every indicative value: recipe price, reference price and labour norm', () => {
+    const defaults = evaluateRecipe(recipe('houten-balklaag'));
+    expect(defaults.lines.every(l => l.indicative)).toBe(true);
+
+    // Eigen prijs in de bibliotheek: geen richtwaarde; alleen een referentieprijs: wel.
+    const own = evaluateRecipe(recipe('houten-balklaag'), {}, {
+      priceLibrary: [{ code: 'NL.BOUW.H.002', defaultUnitPrice: 18, referenceUnitPrice: 14 }],
+    });
+    expect(line(own, 'plaat').indicative).toBe(false);
+    const reference = evaluateRecipe(recipe('houten-balklaag'), {}, {
+      priceLibrary: [{ code: 'NL.BOUW.H.002', defaultUnitPrice: null, referenceUnitPrice: 14 }],
+    });
+    expect(line(reference, 'plaat').indicative).toBe(true);
+
+    // Alle prijzen en uurlonen zelf gegeven: de uren per meter komen nog uit het recept.
+    const allPrices = evaluateRecipe(recipe('houten-balklaag'), {}, {
+      prices: { balken: 600, bevestiging: 5, 'NL.BOUW.H.002': 18, 'arbeid-balken': 70, 'arbeid-plaat': 70 },
+    });
+    expect(allPrices.lines.filter(l => l.indicative).map(l => l.id)).toEqual(['arbeid-balken', 'arbeid-plaat']);
+    expect(allPrices.issues.map(i => i.code)).toEqual(['INDICATIVE_PRICE']);
+
+    // Een recept met geverifieerde prijzen en normen heeft geen richtwaarden.
+    const verified = evaluateRecipe({ ...recipe('prefab-betonpaal'), priceStatus: 'verified' });
+    expect(verified.lines.some(l => l.indicative)).toBe(false);
+    expect(verified.issues).toEqual([]);
+  });
+
   it('rounds line amounts half-up when asked, and totals the rounded lines', () => {
     const e = evaluateRecipe(recipe('houten-balklaag'), {}, { amountDecimals: 2 });
     expect(line(e, 'balken').amount).toBe(298.5);
@@ -125,6 +152,8 @@ describe('built-in cost recipes', () => {
     expect(outOfRange.valid).toBe(false);
     expect(outOfRange.costPerUnit).toBeNull();
     expect(outOfRange.issues[0].code).toBe('INVALID_PARAMETER');
+    // Alleen de echte fout, geen tweede over een tussenwaarde die daardoor ontbreekt.
+    expect(outOfRange.issues.filter(i => i.severity === 'error')).toHaveLength(1);
 
     expect(evaluateRecipe(recipe('houten-balklaag'), { onbekend: 1 }).issues[0].code).toBe('UNKNOWN_PARAMETER');
     expect(evaluateRecipe(recipe('houten-balklaag'), { sterkteklasse: 'C99' }).valid).toBe(false);
@@ -189,6 +218,36 @@ describe('comparing variants', () => {
   });
 });
 
+describe('recipe languages', () => {
+  it('built-in recipes in English for every language but Dutch; the sums stay the same', () => {
+    const nl = getRecipe('houten-balklaag', 'nl')!;
+    const en = getRecipe('houten-balklaag', 'en')!;
+    const de = getRecipe('houten-balklaag', 'de')!;
+    expect(nl.name).toBe('Houten balklaag');
+    expect(en.name).toBe('Timber joist floor');
+    expect(de.name).toBe('Timber joist floor');
+    expect(en.parameters.find(p => p.key === 'plaat')!.options!.map(o => o.label)).toEqual(['None', 'Board 18 mm']);
+    expect(evaluateRecipe(en).total).toBeCloseTo(evaluateRecipe(nl).total, 9);
+    expect(evaluateRecipe(en).lines.map(l => l.description)).toContain('Placing and fixing joists');
+    // Elke tekst van elk meegeleverd recept heeft een Engelse versie.
+    for (const r of listRecipes()) {
+      const english = getRecipe(r.id, 'en')!;
+      expect(validateRecipe(english)).toEqual([]);
+      expect(english.name).not.toBe(r.name);
+      english.parameters.forEach((p, i) => expect(p.label, p.key).not.toBe(r.parameters[i].label));
+      english.components.forEach((c, i) => expect(c.description, c.id).not.toBe(r.components[i].description));
+      (english.constraints ?? []).forEach((c, i) => expect(c.message).not.toBe(r.constraints![i].message));
+    }
+  });
+
+  it('messages in Dutch or English', () => {
+    const r = recipe('houten-balklaag');
+    expect(evaluateRecipe(r, { hoh: 50 }, { language: 'nl' }).issues[0].message).toBe('Hart-op-hartafstand: 50 is kleiner dan het minimum 200.');
+    expect(evaluateRecipe(r, { L: 0.25 }, { language: 'nl' }).issues[0].message).toBe('Overspanning: 0,25 is kleiner dan het minimum 0,5.');
+    expect(evaluateRecipe(r, { hoh: 50 }, { language: 'fr' }).issues[0].message).toBe('Hart-op-hartafstand: 50 is below the minimum 200.');
+  });
+});
+
 describe('recipes from outside', () => {
   it('rejects a recipe that cannot be calculated', () => {
     expect(validateRecipe(null)).toHaveLength(1);
@@ -199,5 +258,7 @@ describe('recipes from outside', () => {
     const reserved = { ...recipe('prefab-betonpaal') };
     reserved.parameters = [...reserved.parameters, { key: 'max', label: 'x', type: 'number', default: 1 }];
     expect(validateRecipe(reserved).some(e => e.includes('reserved'))).toBe(true);
+    expect(validateRecipe({ ...recipe('prefab-betonpaal'), currency: 'euro' }).some(e => e.includes('"currency"'))).toBe(true);
+    expect(validateRecipe({ ...recipe('prefab-betonpaal'), currency: 'MXN' })).toEqual([]);
   });
 });

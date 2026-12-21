@@ -34,6 +34,19 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
   V/A/N/F "Verr." en was hij zo smal dat je alleen "V…" zag. De kop staat nu
   voluit, in elke taal, en de kolom is standaard breed genoeg.
 
+- **Kostenrecept, reparaties:** na **Varianten als begrotingsvarianten
+  zetten** haalt Ongedaan maken nu ook de gemaakte varianten weg. Een * staat
+  nu ook bij referentieprijzen uit de prijsbibliotheek en bij arbeidsnormen uit
+  het recept. Een maat buiten het bereik geeft geen tweede, onbegrijpelijke
+  fout meer. Exporteren opent in de desktop-app een opslaan-venster. Is de
+  begroting in een andere valuta dan het recept (euro), dan zegt het venster
+  dat. Het venster heeft de opbouw van de rest van de app gekregen (tabel met
+  dubbel onderstreept totaal, eenheden naast de maten, F1 opent de hulp).
+  De meegeleverde recepten en hun meldingen zijn in het Nederlands, en in elke
+  andere taal voorlopig in het Engels (voorheen altijd Nederlands met Engelse
+  meldingen). Een variant heet nu naar wat er anders is, bijvoorbeeld
+  "Balkhoogte 221 mm", of "Standaardmaten".
+
 ## 2026.51.1: kostenrecepten, bekende fouten en rapporten
 
 - **Kostenrecept in de app:** de knop **Kostenrecept** op het tabblad Begroting
