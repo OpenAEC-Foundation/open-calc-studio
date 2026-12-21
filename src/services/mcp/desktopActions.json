@@ -1281,6 +1281,9 @@
                                     ]
                                   }
                                 ]
+                              },
+                              "surcharge": {
+                                "type": "number"
                               }
                             },
                             "required": [
@@ -4454,6 +4457,9 @@
                             ]
                           }
                         ]
+                      },
+                      "surcharge": {
+                        "type": "number"
                       }
                     },
                     "required": [
@@ -5271,6 +5277,9 @@
                           ]
                         }
                       ]
+                    },
+                    "surcharge": {
+                      "type": "number"
                     }
                   },
                   "required": [
@@ -7051,6 +7060,9 @@
                             ]
                           }
                         ]
+                      },
+                      "surcharge": {
+                        "type": "number"
                       }
                     },
                     "required": [
@@ -9154,6 +9166,9 @@
                             ]
                           }
                         ]
+                      },
+                      "surcharge": {
+                        "type": "number"
                       }
                     },
                     "required": [
@@ -10465,6 +10480,9 @@
                             ]
                           }
                         ]
+                      },
+                      "surcharge": {
+                        "type": "number"
                       }
                     },
                     "required": [
@@ -14619,6 +14637,9 @@
                                 ]
                               }
                             ]
+                          },
+                          "surcharge": {
+                            "type": "number"
                           }
                         },
                         "required": [
@@ -15970,6 +15991,9 @@
                                         ]
                                       }
                                     ]
+                                  },
+                                  "surcharge": {
+                                    "type": "number"
                                   }
                                 },
                                 "required": [
@@ -18346,6 +18370,9 @@
                                 ]
                               }
                             ]
+                          },
+                          "surcharge": {
+                            "type": "number"
                           }
                         },
                         "required": [
@@ -19697,6 +19724,9 @@
                                         ]
                                       }
                                     ]
+                                  },
+                                  "surcharge": {
+                                    "type": "number"
                                   }
                                 },
                                 "required": [
@@ -24276,6 +24306,9 @@
                                           ]
                                         }
                                       ]
+                                    },
+                                    "surcharge": {
+                                      "type": "number"
                                     }
                                   },
                                   "required": [
@@ -26572,6 +26605,9 @@
                                   ]
                                 }
                               ]
+                            },
+                            "surcharge": {
+                              "type": "number"
                             }
                           },
                           "required": [
@@ -28972,6 +29008,9 @@
                                 ]
                               }
                             ]
+                          },
+                          "surcharge": {
+                            "type": "number"
                           }
                         },
                         "required": [
@@ -30323,6 +30362,9 @@
                                         ]
                                       }
                                     ]
+                                  },
+                                  "surcharge": {
+                                    "type": "number"
                                   }
                                 },
                                 "required": [
@@ -32768,6 +32810,9 @@
                                         ]
                                       }
                                     ]
+                                  },
+                                  "surcharge": {
+                                    "type": "number"
                                   }
                                 },
                                 "required": [
@@ -34066,6 +34111,9 @@
                                         ]
                                       }
                                     ]
+                                  },
+                                  "surcharge": {
+                                    "type": "number"
                                   }
                                 },
                                 "required": [
@@ -35489,6 +35537,9 @@
                                 ]
                               }
                             ]
+                          },
+                          "surcharge": {
+                            "type": "number"
                           }
                         },
                         "required": [
@@ -36840,6 +36891,9 @@
                                         ]
                                       }
                                     ]
+                                  },
+                                  "surcharge": {
+                                    "type": "number"
                                   }
                                 },
                                 "required": [
@@ -39285,6 +39339,9 @@
                                         ]
                                       }
                                     ]
+                                  },
+                                  "surcharge": {
+                                    "type": "number"
                                   }
                                 },
                                 "required": [
@@ -40583,6 +40640,9 @@
                                         ]
                                       }
                                     ]
+                                  },
+                                  "surcharge": {
+                                    "type": "number"
                                   }
                                 },
                                 "required": [

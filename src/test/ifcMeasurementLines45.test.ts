@@ -79,7 +79,8 @@ describe('#45: meetregels door IfcX', () => {
     expect(schema.dataType).toBe('Array');
     const fields = schema.arrayRestrictions.value.objectRestrictions.values;
     // e–h: de eigen kolommen van de post (#139).
-    expect(Object.keys(fields).sort()).toEqual(['count', 'description', 'e', 'expression', 'f', 'formulas', 'g', 'h', 'height', 'length', 'subtotal', 'value', 'width']);
+    expect(Object.keys(fields).sort()).toEqual(['count', 'description', 'e', 'expression', 'f', 'formulas', 'g', 'h', 'height', 'length', 'subtotal', 'surcharge', 'value', 'width']);
+    expect(fields.surcharge).toMatchObject({ dataType: 'Real', optional: true });
     expect(doc.schemas['ifcx::ocs::measurementLinesCollapsed'].value.dataType).toBe('Boolean');
     // Elk attribuut van elke regel past in het schema.
     const post = ifcxNode(doc, 'CostSchedules', '01', '01.01');
