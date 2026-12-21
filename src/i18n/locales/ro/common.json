@@ -1376,7 +1376,14 @@
     },
     "countryReplaceConfirm": "Acest deviz are propria monedă sau propriile cote de {{taxName, tax:TVA}}. Le înlocuiți cu cele pentru {{country}}?\n\n„Anulare” le păstrează; se schimbă doar țara.",
     "countryCaptionConfirm": "Rândurile de {{taxName, tax:TVA}} au o descriere proprie ({{captions}}). O înlocuiți cu cea pentru {{country}}?\n\nAnulare păstrează descrierea dvs.",
-    "countryChange": "Țara devizului"
+    "countryChange": "Țara devizului",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "Centru de verificare",

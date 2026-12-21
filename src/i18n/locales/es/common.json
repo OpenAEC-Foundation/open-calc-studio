@@ -1294,7 +1294,14 @@
     },
     "countryReplaceConfirm": "Este presupuesto tiene su propia moneda o sus propios tipos de {{taxName, tax:IVA}}. ¿Sustituirlos por los de {{country}}?\n\n«Cancelar» los conserva; solo cambia el país.",
     "countryCaptionConfirm": "Las filas de {{taxName, tax:IVA}} tienen una descripción propia ({{captions}}). ¿Sustituirla por la de {{country}}?\n\n«Cancelar» conserva su descripción.",
-    "countryChange": "País del presupuesto"
+    "countryChange": "País del presupuesto",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "mobile": {
     "subtitle": "Presupuesto móvil",

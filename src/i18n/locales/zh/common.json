@@ -1374,7 +1374,14 @@
     },
     "countryReplaceConfirm": "此估算有自己的货币或{{taxName, tax:增值税}}率。要替换为 {{country}} 的设置吗？\n\n点击“取消”则保留；仅更改国家/地区。",
     "countryCaptionConfirm": "{{taxName, tax:增值税}}行有自定义名称（{{captions}}）。替换为 {{country}} 的名称？\n\n取消将保留您的自定义名称。",
-    "countryChange": "估算的国家/地区"
+    "countryChange": "估算的国家/地区",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "审核中心",

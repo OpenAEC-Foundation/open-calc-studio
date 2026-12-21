@@ -45,7 +45,7 @@ import { restoreMobileDraft } from "./components/mobile/mobileDraft";
 const ThreeDViewer = lazy(() => import("./components/viewers/ThreeDViewer").then(m => ({ default: m.ThreeDViewer })));
 const HelpTour = lazy(() => import("./components/help/HelpTour"));
 const WelcomeDialog = lazy(() => import("./components/help/WelcomeDialog"));
-const HelpTutorial = lazy(() => import("./components/help/HelpTutorial"));
+const HelpTutorial = lazy(loadHelpTutorial);
 const PdfViewer = lazy(() => import("./components/viewers/PdfViewer").then(m => ({ default: m.PdfViewer })));
 import { StartSidebar } from "./components/welcome/StartSidebar";
 import "./components/welcome/StartSidebar.css";
@@ -59,7 +59,8 @@ import { onHelpRequest, type HelpRequest } from "./help/helpNavigation";
 import { onTourRequest } from "./help/tour";
 import { onTutorialRequest } from "./help/tutorial";
 import { isAutomatedBrowser, welcomeDue } from "./help/welcome";
-import { preloadHelpWhenIdle } from "./help/preload";
+import { loadHelpTutorial, preloadHelpWhenIdle } from "./help/preload";
+import { LoadFailureBoundary } from "./components/common/LoadFailureBoundary";
 import { installBrowserPrintFallback } from "./services/print/browserPrintFallback";
 import { fileNameFromPath, openDesktopFiles, useFileOperations } from "./hooks/useFileOperations";
 import { loadAllExtensions } from "./extensions";
@@ -698,19 +699,25 @@ function App() {
         helpRequest={helpRequest}
       />
       {tourOpen && (
-        <Suspense fallback={null}>
-          <HelpTour onClose={() => setTourOpen(false)} onLoadSample={openSampleBudget} />
-        </Suspense>
+        <LoadFailureBoundary onClose={() => setTourOpen(false)}>
+          <Suspense fallback={null}>
+            <HelpTour onClose={() => setTourOpen(false)} onLoadSample={openSampleBudget} />
+          </Suspense>
+        </LoadFailureBoundary>
       )}
       {tutorialId && (
-        <Suspense fallback={null}>
-          <HelpTutorial key={tutorialId} id={tutorialId} onClose={() => setTutorialId(null)} />
-        </Suspense>
+        <LoadFailureBoundary key={tutorialId} onClose={() => setTutorialId(null)}>
+          <Suspense fallback={null}>
+            <HelpTutorial key={tutorialId} id={tutorialId} onClose={() => setTutorialId(null)} />
+          </Suspense>
+        </LoadFailureBoundary>
       )}
       {welcomeOpen && (
-        <Suspense fallback={null}>
-          <WelcomeDialog onTour={() => answerWelcome(true)} onClose={() => answerWelcome(false)} />
-        </Suspense>
+        <LoadFailureBoundary onClose={() => answerWelcome(false)}>
+          <Suspense fallback={null}>
+            <WelcomeDialog onTour={() => answerWelcome(true)} onClose={() => answerWelcome(false)} />
+          </Suspense>
+        </LoadFailureBoundary>
       )}
       <SettingsDialog
         open={settingsOpen}

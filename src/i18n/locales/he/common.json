@@ -1378,7 +1378,14 @@
     },
     "countryReplaceConfirm": "לאומדן זה יש מטבע או שיעורי {{taxName, tax:מע\"מ}} משלו. להחליף אותם באלה של {{country}}?\n\n\"ביטול\" שומר עליהם; רק המדינה משתנה.",
     "countryCaptionConfirm": "לשורות ה{{taxName, tax:מע\"מ}} יש תיאור משלהן ({{captions}}). להחליף אותו בתיאור של {{country}}?\n\n\"ביטול\" שומר את התיאור שלך.",
-    "countryChange": "מדינת האומדן"
+    "countryChange": "מדינת האומדן",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "מרכז הבקרה",

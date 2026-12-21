@@ -1374,7 +1374,14 @@
     },
     "countryReplaceConfirm": "Estimasi ini memiliki mata uang atau tarif {{taxName, tax:PPN}} sendiri. Ganti dengan milik {{country}}?\n\nBatal mempertahankannya; hanya negaranya yang berubah.",
     "countryCaptionConfirm": "Baris {{taxName, tax:PPN}} memiliki keterangan sendiri ({{captions}}). Ganti dengan keterangan untuk {{country}}?\n\nBatal mempertahankan keterangan Anda.",
-    "countryChange": "Negara estimasi"
+    "countryChange": "Negara estimasi",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "Pusat pemeriksaan",

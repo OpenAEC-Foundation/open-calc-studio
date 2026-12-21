@@ -1374,7 +1374,14 @@
     },
     "countryReplaceConfirm": "Aquest pressupost té una moneda o uns tipus d'{{taxName, tax:IVA}} propis. Voleu substituir-los pels de {{country}}?\n\n«Cancel·la» els conserva; només canvia el país.",
     "countryCaptionConfirm": "Les files d'{{taxName, tax:IVA}} tenen una descripció pròpia ({{captions}}). La voleu substituir per la de {{country}}?\n\n«Cancel·la» manté la vostra descripció.",
-    "countryChange": "País del pressupost"
+    "countryChange": "País del pressupost",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "Centre de revisió",

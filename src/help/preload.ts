@@ -8,10 +8,12 @@
  */
 type HelpContent = typeof import('./content');
 type HelpPanelModule = typeof import('@/components/backstage/HelpPanel');
+type HelpTutorialModule = typeof import('@/components/help/HelpTutorial');
 
 let content: Promise<HelpContent> | null = null;
 let loadedContent: HelpContent | null = null;
 let panel: Promise<HelpPanelModule> | null = null;
+let tutorial: Promise<HelpTutorialModule> | null = null;
 
 /** The topic texts; one request however often it is asked. A failed request is tried again next time. */
 export function loadHelpContent(): Promise<HelpContent> {
@@ -34,6 +36,17 @@ export function loadHelpPanel(): Promise<HelpPanelModule> {
   return panel;
 }
 
+/**
+ * The tutorial card. Fetched with the help, so a tutorial still opens after the
+ * website got a new version: that removes the files of the old one, and a page
+ * that was already open would ask for a card file that is gone ("Failed to
+ * fetch dynamically imported module").
+ */
+export function loadHelpTutorial(): Promise<HelpTutorialModule> {
+  tutorial ??= import('@/components/help/HelpTutorial').catch((error) => { tutorial = null; throw error; });
+  return tutorial;
+}
+
 /** How long after the start the help is fetched when the browser cannot tell that it is idle (ms). */
 const QUIET_AFTER_MS = 3000;
 
@@ -42,7 +55,10 @@ const QUIET_AFTER_MS = 3000;
  * app closed before the moment came).
  */
 export function preloadHelpWhenIdle(): () => void {
-  const fetchAll = () => { void loadHelpPanel().catch(() => { /* fetched again on the first open */ }); };
+  const fetchAll = () => {
+    void loadHelpPanel().catch(() => { /* fetched again on the first open */ });
+    void loadHelpTutorial().catch(() => { /* fetched again when a tutorial starts */ });
+  };
   if (typeof requestIdleCallback === 'function') {
     const handle = requestIdleCallback(fetchAll, { timeout: 2 * QUIET_AFTER_MS });
     return () => cancelIdleCallback(handle);

@@ -1382,7 +1382,14 @@
     },
     "countryReplaceConfirm": "لهذا التقدير عملة أو معدلات {{taxName, tax:ضريبة}} قيمة مضافة خاصة به. هل تريد استبدالها بتلك الخاصة بـ {{country}}؟\n\nيؤدي «إلغاء» إلى الإبقاء عليها؛ ويتغير البلد فقط.",
     "countryCaptionConfirm": "لصفوف {{taxName, tax:ضريبة القيمة المضافة}} وصف خاص ({{captions}}). هل تريد استبداله بوصف {{country}}؟\n\n«إلغاء» يحتفظ بوصفك الخاص.",
-    "countryChange": "بلد التقدير"
+    "countryChange": "بلد التقدير",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "مركز المراجعة",

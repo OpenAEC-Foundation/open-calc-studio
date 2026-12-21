@@ -1374,7 +1374,14 @@
     },
     "countryReplaceConfirm": "Makadirio haya yana sarafu au viwango vyake vya {{taxName, tax:VAT}}. Je, vibadilishwe kwa vile vya {{country}}?\n\n\"Ghairi\" huvihifadhi; nchi pekee ndiyo hubadilika.",
     "countryCaptionConfirm": "Safu za {{taxName, tax:VAT}} zina maelezo yake yenyewe ({{captions}}). Badilisha kwa maelezo ya {{country}}?\n\nGhairi huhifadhi maelezo yako.",
-    "countryChange": "Nchi ya makadirio"
+    "countryChange": "Nchi ya makadirio",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "Kituo cha ukaguzi",

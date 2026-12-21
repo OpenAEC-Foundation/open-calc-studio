@@ -1378,7 +1378,14 @@
     },
     "countryReplaceConfirm": "Ten kosztorys ma własną walutę lub własne stawki {{taxName, tax:VAT}}. Zastąpić je wartościami dla kraju {{country}}?\n\n„Anuluj” je zachowuje; zmienia się tylko kraj.",
     "countryCaptionConfirm": "Wiersze {{taxName, tax:VAT}} mają własny opis ({{captions}}). Zastąpić go opisem dla kraju {{country}}?\n\nAnuluj zachowuje Twój opis.",
-    "countryChange": "Kraj kosztorysu"
+    "countryChange": "Kraj kosztorysu",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "Centrum przeglądu",

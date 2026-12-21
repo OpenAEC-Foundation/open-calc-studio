@@ -1374,7 +1374,14 @@
     },
     "countryReplaceConfirm": "इस अनुमान की अपनी मुद्रा या {{taxName, tax:जीएसटी}} दरें हैं। क्या उन्हें {{country}} की दरों से बदलें?\n\n\"रद्द करें\" उन्हें बनाए रखता है; केवल देश बदलता है।",
     "countryCaptionConfirm": "{{taxName, tax:जीएसटी}} पंक्तियों का अपना विवरण है ({{captions}})। क्या इसे {{country}} के विवरण से बदलें?\n\nरद्द करने पर आपका अपना विवरण बना रहेगा।",
-    "countryChange": "अनुमान का देश"
+    "countryChange": "अनुमान का देश",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "समीक्षा केंद्र",

@@ -1374,7 +1374,14 @@
     },
     "countryReplaceConfirm": "Dette overslag har sin egen valuta eller egne {{taxName, tax:moms}}satser. Vil du erstatte dem med dem for {{country}}?\n\nAnnuller beholder dem; kun landet ændres.",
     "countryCaptionConfirm": "{{taxName, tax:moms}}rækkerne har deres egen tekst ({{captions}}). Erstat den med teksten for {{country}}?\n\nAnnuller beholder din egen tekst.",
-    "countryChange": "Overslagets land"
+    "countryChange": "Overslagets land",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "Kontrolcenter",

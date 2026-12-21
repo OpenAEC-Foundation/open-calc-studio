@@ -1375,7 +1375,14 @@
     },
     "countryReplaceConfirm": "ການຄາດຄະເນນີ້ມີສະກຸນເງິນ ຫຼື ອັດຕາ {{taxName, tax:ອມພ.}} ຂອງຕົນເອງ. ແທນທີ່ດ້ວຍຂອງ {{country}} ບໍ?\n\n\"ຍົກເລີກ\" ຈະຮັກສາໄວ້; ປ່ຽນແຕ່ປະເທດເທົ່ານັ້ນ.",
     "countryCaptionConfirm": "ແຖວ {{taxName, tax:ອມພ.}} ມີຄຳອະທິບາຍຂອງຕົນເອງ ({{captions}}). ປ່ຽນເປັນຄຳອະທິບາຍຂອງ {{country}} ບໍ?\n\nຍົກເລີກ ຈະຮັກສາຄຳອະທິບາຍຂອງທ່ານໄວ້.",
-    "countryChange": "ປະເທດຂອງການຄາດຄະເນ"
+    "countryChange": "ປະເທດຂອງການຄາດຄະເນ",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "ສູນກວດສອບ",

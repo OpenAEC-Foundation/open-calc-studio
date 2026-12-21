@@ -1374,7 +1374,14 @@
     },
     "countryReplaceConfirm": "Ce devis a sa propre devise ou ses propres taux de {{taxName, tax:TVA}}. Les remplacer par ceux de {{country}} ?\n\n« Annuler » les conserve ; seul le pays change.",
     "countryCaptionConfirm": "Les lignes de {{taxName, tax:TVA}} ont leur propre libellé ({{captions}}). Le remplacer par celui de {{country}} ?\n\n« Annuler » conserve votre libellé.",
-    "countryChange": "Pays du devis"
+    "countryChange": "Pays du devis",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "Centre de contrôle",

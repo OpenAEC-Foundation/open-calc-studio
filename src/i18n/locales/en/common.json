@@ -1404,7 +1404,14 @@
     },
     "countryReplaceConfirm": "This estimate has its own currency or {{taxName, tax:VAT}} rates. Replace them with those of {{country}}?\n\nCancel keeps them; only the country changes.",
     "countryCaptionConfirm": "The {{taxName, tax:VAT}} rows have their own caption ({{captions}}). Replace it with the caption of {{country}}?\n\nCancel keeps your own caption.",
-    "countryChange": "Country of the estimate"
+    "countryChange": "Country of the estimate",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "Review center",

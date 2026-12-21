@@ -1374,7 +1374,14 @@
     },
     "countryReplaceConfirm": "این برآورد واحد پول یا نرخ‌های {{taxName, tax:مالیات}} خودش را دارد. آن‌ها با موارد {{country}} جایگزین شوند؟\n\n«لغو» آن‌ها را نگه می‌دارد؛ فقط کشور تغییر می‌کند.",
     "countryCaptionConfirm": "ردیف‌های {{taxName, tax:مالیات بر ارزش افزوده}} شرح خودشان را دارند ({{captions}}). با شرح {{country}} جایگزین شود؟\n\n«لغو» شرح خودتان را نگه می‌دارد.",
-    "countryChange": "کشور برآورد"
+    "countryChange": "کشور برآورد",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "مرکز بازبینی",

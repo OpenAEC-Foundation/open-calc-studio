@@ -1374,7 +1374,14 @@
     },
     "countryReplaceConfirm": "ประมาณการนี้มีสกุลเงินหรืออัตรา{{taxName, tax:ภาษีมูลค่าเพิ่ม}}ของตัวเอง ต้องการแทนที่ด้วยค่าของ {{country}} หรือไม่\n\n\"ยกเลิก\" จะเก็บค่าเดิมไว้ และเปลี่ยนเฉพาะประเทศ",
     "countryCaptionConfirm": "แถว{{taxName, tax:ภาษีมูลค่าเพิ่ม}}มีคำอธิบายของตัวเอง ({{captions}}) ต้องการแทนที่ด้วยคำอธิบายของ {{country}} หรือไม่\n\nยกเลิก จะคงคำอธิบายของคุณไว้",
-    "countryChange": "ประเทศของประมาณการ"
+    "countryChange": "ประเทศของประมาณการ",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "ศูนย์ตรวจทาน",

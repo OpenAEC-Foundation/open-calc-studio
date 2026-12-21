@@ -1374,7 +1374,14 @@
     },
     "countryReplaceConfirm": "Dự toán này có tiền tệ hoặc thuế suất {{taxName, tax:GTGT}} riêng. Thay bằng giá trị của {{country}}?\n\n\"Hủy\" sẽ giữ nguyên; chỉ quốc gia thay đổi.",
     "countryCaptionConfirm": "Các dòng {{taxName, tax:GTGT}} có mô tả riêng ({{captions}}). Thay bằng mô tả của {{country}}?\n\nHủy sẽ giữ mô tả của bạn.",
-    "countryChange": "Quốc gia của dự toán"
+    "countryChange": "Quốc gia của dự toán",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "Trung tâm rà soát",

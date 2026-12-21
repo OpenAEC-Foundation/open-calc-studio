@@ -1374,7 +1374,14 @@
     },
     "countryReplaceConfirm": "Anggaran ini mempunyai mata wang atau kadar {{taxName, tax:SST}} sendiri. Gantikan dengan yang bagi {{country}}?\n\nBatal mengekalkannya; hanya negara yang berubah.",
     "countryCaptionConfirm": "Baris {{taxName, tax:SST}} mempunyai keterangan sendiri ({{captions}}). Gantikan dengan keterangan untuk {{country}}?\n\nBatal mengekalkan keterangan anda.",
-    "countryChange": "Negara anggaran"
+    "countryChange": "Negara anggaran",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "Pusat semakan",

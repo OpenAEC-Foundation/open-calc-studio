@@ -1374,7 +1374,14 @@
     },
     "countryReplaceConfirm": "இந்த மதிப்பீட்டுக்கு சொந்த நாணயம் அல்லது {{taxName, tax:ஜிஎஸ்டி}} விகிதங்கள் உள்ளன. அவற்றை {{country}} இன் மதிப்புகளால் மாற்றவா?\n\n\"ரத்துசெய்\" அவற்றை வைத்திருக்கும்; நாடு மட்டுமே மாறும்.",
     "countryCaptionConfirm": "{{taxName, tax:ஜிஎஸ்டி}} வரிசைகளுக்குச் சொந்த விளக்கம் உள்ளது ({{captions}}). {{country}} விளக்கத்தால் மாற்றவா?\n\nரத்துசெய் உங்கள் சொந்த விளக்கத்தை வைத்திருக்கும்.",
-    "countryChange": "மதிப்பீட்டின் நாடு"
+    "countryChange": "மதிப்பீட்டின் நாடு",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "சரிபார்ப்பு மையம்",

@@ -1374,7 +1374,14 @@
     },
     "countryReplaceConfirm": "Deze begroting heeft een eigen valuta of eigen {{taxName, tax:btw}}-tarieven. Vervangen door die van {{country}}?\n\nAnnuleren houdt ze; dan verandert alleen het land.",
     "countryCaptionConfirm": "De {{taxName, tax:btw}}-regels hebben een eigen omschrijving ({{captions}}). Vervangen door de omschrijving van {{country}}?\n\nAnnuleren houdt je eigen omschrijving.",
-    "countryChange": "Land van de begroting"
+    "countryChange": "Land van de begroting",
+    "loadFailure": {
+      "title": "Dit onderdeel kon niet laden",
+      "newVersion": "Er is net een nieuwe versie van Open Calc Studio online gezet. Bewaar je werk en herlaad de pagina om dit te openen.",
+      "other": "Controleer je verbinding en probeer het opnieuw. Gebeurt het steeds, bewaar dan je werk en herlaad de pagina.",
+      "reload": "Pagina herladen",
+      "close": "Sluiten"
+    }
   },
   "review": {
     "title": "Controlecentrum",

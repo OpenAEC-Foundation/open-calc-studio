@@ -1374,7 +1374,14 @@
     },
     "countryReplaceConfirm": "この見積には独自の通貨または{{taxName, tax:消費税}}率が設定されています。{{country}} のものに置き換えますか？\n\n「キャンセル」を選ぶとそのまま残り、国だけが変わります。",
     "countryCaptionConfirm": "{{taxName, tax:消費税}}の行には独自の名称があります（{{captions}}）。{{country}}の名称に置き換えますか？\n\nキャンセルすると独自の名称のままです。",
-    "countryChange": "見積の国"
+    "countryChange": "見積の国",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "レビューセンター",

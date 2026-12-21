@@ -1376,7 +1376,14 @@
     },
     "countryReplaceConfirm": "Цей кошторис має власну валюту або ставки {{taxName, tax:ПДВ}}. Замінити їх значеннями для країни {{country}}?\n\n«Скасувати» зберігає їх; змінюється лише країна.",
     "countryCaptionConfirm": "Рядки {{taxName, tax:ПДВ}} мають власну назву ({{captions}}). Замінити її назвою для країни {{country}}?\n\n«Скасувати» зберігає вашу назву.",
-    "countryChange": "Країна кошторису"
+    "countryChange": "Країна кошторису",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "Центр перевірки",

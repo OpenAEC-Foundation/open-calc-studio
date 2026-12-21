@@ -1376,7 +1376,14 @@
     },
     "countryReplaceConfirm": "У этой сметы собственная валюта или ставки {{taxName, tax:НДС}}. Заменить их значениями для страны {{country}}?\n\n«Отмена» сохраняет их; меняется только страна.",
     "countryCaptionConfirm": "У строк {{taxName, tax:НДС}} есть собственное название ({{captions}}). Заменить его названием для страны {{country}}?\n\n«Отмена» сохраняет ваше название.",
-    "countryChange": "Страна сметы"
+    "countryChange": "Страна сметы",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "Центр проверки",

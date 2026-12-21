@@ -1374,7 +1374,14 @@
     },
     "countryReplaceConfirm": "Bu keşfin kendi para birimi veya {{taxName, tax:KDV}} oranları var. Bunlar {{country}} değerleriyle değiştirilsin mi?\n\n\"İptal\" bunları korur; yalnızca ülke değişir.",
     "countryCaptionConfirm": "{{taxName, tax:KDV}} satırlarının kendi açıklaması var ({{captions}}). {{country}} açıklamasıyla değiştirilsin mi?\n\nİptal kendi açıklamanızı korur.",
-    "countryChange": "Keşfin ülkesi"
+    "countryChange": "Keşfin ülkesi",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "İnceleme merkezi",

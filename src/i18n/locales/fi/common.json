@@ -1374,7 +1374,14 @@
     },
     "countryReplaceConfirm": "Tällä arviolla on oma valuutta tai omat {{taxName, tax:alv}}-kannat. Kor{{taxName, tax:vat}}aanko ne maan {{country}} arvoilla?\n\nPeruuta säilyttää ne; vain maa vaihtuu.",
     "countryCaptionConfirm": "{{taxName, tax:alv}}-riveillä on oma kuvaus ({{captions}}). Korvataanko se maan {{country}} kuvauksella?\n\nPeruuta säilyttää oman kuvauksesi.",
-    "countryChange": "Arvion maa"
+    "countryChange": "Arvion maa",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "Tarkistuskeskus",

@@ -1378,7 +1378,14 @@
     },
     "countryReplaceConfirm": "Tento rozpočet má vlastní měnu nebo sazby {{taxName, tax:DPH}}. Nahradit je hodnotami pro zemi {{country}}?\n\nTlačítko „Zrušit“ je ponechá; změní se jen země.",
     "countryCaptionConfirm": "Řádky {{taxName, tax:DPH}} mají vlastní popis ({{captions}}). Nahradit ho popisem pro {{country}}?\n\nZrušit ponechá váš vlastní popis.",
-    "countryChange": "Země rozpočtu"
+    "countryChange": "Země rozpočtu",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "Kontrolní centrum",
