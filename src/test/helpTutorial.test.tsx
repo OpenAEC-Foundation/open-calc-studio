@@ -840,6 +840,24 @@ describe('the exercise card', () => {
     expect(practice()).toBeUndefined();
   });
 
+  it('the report tutorial keeps its practice estimate after the last card: the report on screen stays that one', async () => {
+    s().addDocument({ id: 'own', fileName: 'Own work' });
+    const onClose = vi.fn();
+    await act(async () => root.render(<HelpTutorial id="report" onClose={onClose} />));
+    await wait(0);
+    await click('Next');
+    // Opening the report changes the screen, not the estimate: it still counts as untouched.
+    await act(async () => { s().setActiveContentTab('rapport'); s().setReportView('hoofdaanneming'); });
+    await wait(300);
+    await click('Next');
+    expect(title()).toBe('It fits');
+    expect(practice()?.isModified).toBe(false);
+    await click('Done');
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(practice()).toBeDefined();
+    expect(s().activeDocumentId).toBe(practice()!.id);
+  });
+
   it('the cross on the last card counts as done: nothing was left to do', async () => {
     const onClose = vi.fn();
     await begin(onClose);

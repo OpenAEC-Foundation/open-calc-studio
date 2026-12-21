@@ -183,10 +183,11 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
       const before = state.settings.tutorialsDone ?? [];
       if (!before.includes(id)) state.updateSettings({ tutorialsDone: [...before, id] });
     }
-    // A practice estimate in which nothing was done is not worth keeping.
+    // A practice estimate in which nothing was done is not worth keeping, when you stop halfway. After the
+    // last card it stays: the report tutorial changes nothing in the estimate, and its report is still on screen.
     const practice = started.current;
     const doc = practice && state.documents.find((d) => d.id === practice.practice);
-    if (practice && doc && !doc.isModified) {
+    if (!completed && practice && doc && !doc.isModified) {
       state.removeDocument(practice.practice);
       const after = useAppStore.getState();
       if (after.documents.some((d) => d.id === practice.before)) after.setActiveDocument(practice.before);
