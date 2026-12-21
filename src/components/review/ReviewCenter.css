@@ -13,15 +13,15 @@
 /* Kerncijfers: vier filters en het aantal geraakte regels, één rij van vijf. */
 .oa-panel.review-figures { display:grid; grid-template-columns:4fr 1fr; }
 .review-filters { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); }
-.review-figure { display:grid; gap:4px; align-content:start; min-width:0; padding:10px 16px; border:0; border-radius:0; background:none; color:var(--oa-text); font:inherit; text-align:left; box-shadow:-1px 0 0 var(--oa-border); }
+.review-figure { display:grid; gap:4px; align-content:center; min-width:0; padding:12px 16px; border:0; border-radius:0; background:none; color:var(--oa-text); font:inherit; text-align:left; box-shadow:-1px 0 0 var(--oa-border); }
 .review-filters .review-figure:first-child { box-shadow:none; }
 button.review-figure { cursor:pointer; }
 button.review-figure:hover { background:var(--oa-hover); }
 button.review-figure[aria-pressed="true"] { background:var(--oa-selected); box-shadow:-1px 0 0 var(--oa-border), inset 0 -2px var(--oa-selected-bar); }
 .review-filters button.review-figure:first-child[aria-pressed="true"] { box-shadow:inset 0 -2px var(--oa-selected-bar); }
-.review-figure-label { color:var(--oa-text-secondary); }
-.review-figure-value { font:var(--oa-weight-semibold) 16px / 1.3 var(--oa-font-numbers); font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.review-figure-of { font:var(--oa-size-body) var(--oa-font-body); color:var(--oa-text-secondary); }
+.review-figure-label { line-height:16px; color:var(--oa-text-secondary); }
+.review-figure-value { font:var(--oa-weight-semibold) 16px / 20px var(--oa-font-numbers); font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.review-figure-of { font:var(--oa-size-body) / 1 var(--oa-font-numbers); color:var(--oa-text-secondary); }
 
 .review-content { display:grid; grid-template-columns:minmax(0, 1.7fr) minmax(260px, 1fr); gap:14px; align-items:start; }
 .review-main, .review-list, .review-detail { min-width:0; }
@@ -36,33 +36,36 @@ col.review-col-diff { width:104px; }
 .review-table thead th { height:34px; }
 .review-table :is(th, td):first-child { padding-left:16px; }
 .review-table :is(th, td):last-child { padding-right:16px; }
-/* Ruimte boven en onder gelijk, zodat de tekst midden in de (gekozen) regel staat. */
-.review-table td { height:auto; padding-top:10px; padding-bottom:10px; line-height:16px; vertical-align:top; cursor:pointer; }
+/* Elke cel midden in de regel: vaste hoogte, en alles op dezelfde regelhoogte, zodat
+   tekst en getallen (twee lettertypes) op één lijn staan. Een lange omschrijving mag
+   doorlopen; de getallen blijven dan in het midden. */
+.review-table td { height:36px; padding-top:6px; padding-bottom:6px; line-height:16px; vertical-align:middle; cursor:pointer; }
 .review-table td:first-child { padding-left:28px; }
 /* Een groep eindigt op witruimte, niet op nog een lijn. */
 .review-table tr:has(+ tr.review-group) td, .review-table tbody tr:last-child td { border-bottom:0; }
 .review-num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
 .review-table th.review-num { text-align:right; }
-.review-table .review-group th { height:auto; padding:22px 16px 9px; border-bottom:1px solid var(--oa-border); font:var(--oa-weight-semibold) var(--oa-size-body) / 1.4 var(--oa-font-body); letter-spacing:normal; text-transform:none; color:var(--oa-text); text-align:left; }
-.review-table tbody tr.review-group:first-child th { padding-top:14px; }
+.review-table .review-group th { height:auto; padding:24px 16px 12px; vertical-align:middle; border-bottom:1px solid var(--oa-border); font:var(--oa-weight-semibold) var(--oa-size-body) / 16px var(--oa-font-body); letter-spacing:normal; text-transform:none; color:var(--oa-text); text-align:left; }
+/* De eerste kop staat tussen twee lijnen: precies in het midden. */
+.review-table tbody tr.review-group:first-child th { padding-top:12px; }
 .review-table tbody tr.review-group:hover { background:none; }
 .review-group-count, .review-group-sep { font-weight:var(--oa-weight-regular); color:var(--oa-text-secondary); }
 .review-severity-error { color:var(--oa-error); }
 .review-severity-warning { color:var(--oa-accent-text); }
 .review-severity-info { color:var(--oa-text-secondary); }
-.review-issue { padding:0; border:0; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+.review-issue { display:block; width:100%; margin:0; padding:0; border:0; background:none; color:inherit; font:inherit; line-height:16px; text-align:left; cursor:pointer; }
 .review-issue:focus-visible { outline:2px solid var(--oa-focus, var(--oa-selected-bar)); outline-offset:2px; }
 .review-description { overflow-wrap:break-word; }
 /* De bron achter de omschrijving, zodat elke regel even hoog is. */
-.review-description > small { margin-left:10px; color:var(--oa-text-secondary); font-size:inherit; }
+.review-description > small { margin-left:10px; color:var(--oa-text-secondary); font-size:inherit; line-height:inherit; }
 .review-more { padding:10px 16px; border-top:1px solid var(--oa-border); }
 
 /* Gekozen melding: blijft in beeld bij een lange lijst. */
 .review-detail { position:sticky; top:0; display:flex; flex-direction:column; align-items:stretch; }
 .review-detail-header { display:flex; align-items:center; min-height:38px; padding:0 16px; border-bottom:1px solid var(--oa-border); }
-.review-panel-title { margin:0; font:var(--oa-weight-semibold) 13px / 1.3 var(--oa-font-body); }
+.review-panel-title { margin:0; font:var(--oa-weight-semibold) 13px / 18px var(--oa-font-body); }
 .review-props { margin:0; }
-.review-props > div { display:grid; grid-template-columns:120px minmax(0, 1fr); gap:12px; padding:10px 16px; border-bottom:1px solid var(--oa-border); }
+.review-props > div { display:grid; grid-template-columns:120px minmax(0, 1fr); gap:12px; align-items:center; padding:10px 16px; line-height:18px; border-bottom:1px solid var(--oa-border); }
 .review-props dt { color:var(--oa-text-secondary); }
 .review-props dd { margin:0; overflow-wrap:anywhere; }
 .review-explain { margin:14px 16px; line-height:1.6; color:var(--oa-text-secondary); }
@@ -72,7 +75,7 @@ col.review-col-diff { width:104px; }
 
 /* Herkomst van de hoeveelheid: in dit paneel een gewone sectie, geen kaart in een kaart. */
 .review-detail .quantity-origin-card { gap:8px; margin:0; padding:14px 16px 16px; border:0; border-top:1px solid var(--oa-border); border-radius:0; background:none; }
-.review-detail .quantity-origin-card h3 { margin:0; font:var(--oa-weight-semibold) 13px / 1.3 var(--oa-font-body); letter-spacing:normal; text-transform:none; }
+.review-detail .quantity-origin-card h3 { margin:0; font:var(--oa-weight-semibold) 13px / 18px var(--oa-font-body); letter-spacing:normal; text-transform:none; }
 .review-detail .quantity-origin-value { font:var(--oa-weight-semibold) var(--oa-size-body) / 1.4 var(--oa-font-numbers); text-align:left; }
 .review-detail .quantity-origin-card .oa-chip { justify-self:start; padding:0; border:0; background:none; color:var(--oa-text-secondary); font:var(--oa-size-body) / 1.4 var(--oa-font-body); letter-spacing:normal; text-transform:none; }
 .review-detail .quantity-origin-card .oa-mono-label { color:var(--oa-text-secondary); font:var(--oa-size-body) / 1.4 var(--oa-font-body); letter-spacing:normal; text-transform:none; }
@@ -96,6 +99,12 @@ col.review-col-diff { width:104px; }
 @container (max-width: 900px) {
   .review-content { grid-template-columns:minmax(0, 1fr); }
   .review-detail { position:static; }
+  /* Smallere getalkolommen en de bron op een eigen regel: de omschrijving houdt haar ruimte. */
+  .review-col-row { width:76px; }
+  .review-col-amount { width:100px; }
+  col.review-col-diff { width:84px; }
+  .review-table td:first-child { padding-left:16px; }
+  .review-description > small { display:block; margin:0; }
 }
 /* Smal (telefoon): kerncijfers in twee rijen, het verschil valt weg. */
 @container (max-width: 560px) {
@@ -114,7 +123,6 @@ col.review-col-diff { width:104px; }
   .review-table :is(th, td):nth-last-child(2) { padding-right:12px; }
   .review-table thead th { letter-spacing:0; }
   .review-col-row { width:58px; }
-  .review-description > small { display:block; margin:2px 0 0; }
 }
 @media(max-width:480px) { .review-center { padding:10px; } }
 /* De regel zelf is het raakvlak; het nummer erin hoeft niet 44 px hoog. */
