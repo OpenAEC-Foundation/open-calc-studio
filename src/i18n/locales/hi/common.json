@@ -918,7 +918,8 @@
     },
     "files": {
       "noImporter": ".{{extension}} फ़ाइलों के लिए कोई आयातक नहीं मिला",
-      "openFailed": "फ़ाइल नहीं खोली जा सकी: {{error}}"
+      "openFailed": "फ़ाइल नहीं खोली जा सकी: {{error}}",
+      "reading": "{{name}} पढ़ी जा रही है…"
     },
     "summary": {
       "siteCosts": "साइट लागत",

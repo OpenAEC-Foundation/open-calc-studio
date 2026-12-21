@@ -918,7 +918,8 @@
     },
     "files": {
       "noImporter": "未找到 .{{extension}} 文件的导入器",
-      "openFailed": "无法打开文件：{{error}}"
+      "openFailed": "无法打开文件：{{error}}",
+      "reading": "正在读取 {{name}}…"
     },
     "summary": {
       "siteCosts": "现场费用",

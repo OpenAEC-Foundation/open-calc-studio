@@ -944,7 +944,8 @@
     },
     "files": {
       "noImporter": "No importer found for .{{extension}} files",
-      "openFailed": "Cannot open file: {{error}}"
+      "openFailed": "Cannot open file: {{error}}",
+      "reading": "Reading {{name}}…"
     },
     "summary": {
       "siteCosts": "Site costs",

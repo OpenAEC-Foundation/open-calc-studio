@@ -918,7 +918,8 @@
     },
     "files": {
       "noImporter": "Tuontityökalua ei löytynyt .{{extension}}-tiedostoille",
-      "openFailed": "Tiedostoa ei voi avata: {{error}}"
+      "openFailed": "Tiedostoa ei voi avata: {{error}}",
+      "reading": "Luetaan {{name}}…"
     },
     "summary": {
       "siteCosts": "Työmaakustannukset",

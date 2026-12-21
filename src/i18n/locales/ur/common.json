@@ -918,7 +918,8 @@
     },
     "files": {
       "noImporter": ".{{extension}} فائلوں کے لیے کوئی درآمد کنندہ نہیں ملا",
-      "openFailed": "فائل نہیں کھل سکی: {{error}}"
+      "openFailed": "فائل نہیں کھل سکی: {{error}}",
+      "reading": "{{name}} پڑھی جا رہی ہے…"
     },
     "summary": {
       "siteCosts": "سائٹ اخراجات",

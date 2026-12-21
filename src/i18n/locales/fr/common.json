@@ -918,7 +918,8 @@
     },
     "files": {
       "noImporter": "Aucun importateur trouvé pour les fichiers .{{extension}}",
-      "openFailed": "Impossible d'ouvrir le fichier : {{error}}"
+      "openFailed": "Impossible d'ouvrir le fichier : {{error}}",
+      "reading": "Lecture de {{name}}…"
     },
     "summary": {
       "siteCosts": "Frais de chantier",

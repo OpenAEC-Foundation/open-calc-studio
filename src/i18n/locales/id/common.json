@@ -918,7 +918,8 @@
     },
     "files": {
       "noImporter": "Tidak ada pengimpor untuk berkas .{{extension}}",
-      "openFailed": "Tidak dapat membuka berkas: {{error}}"
+      "openFailed": "Tidak dapat membuka berkas: {{error}}",
+      "reading": "Membaca {{name}}…"
     },
     "summary": {
       "siteCosts": "Biaya lapangan",

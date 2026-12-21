@@ -919,7 +919,8 @@
     },
     "files": {
       "noImporter": "ບໍ່ພົບຕົວນຳເຂົ້າສຳລັບໄຟລ໌ .{{extension}}",
-      "openFailed": "ບໍ່ສາມາດເປີດໄຟລ໌: {{error}}"
+      "openFailed": "ບໍ່ສາມາດເປີດໄຟລ໌: {{error}}",
+      "reading": "ກຳລັງອ່ານ {{name}}…"
     },
     "summary": {
       "siteCosts": "ຄ່າໃຊ້ຈ່າຍສະໜາມ",

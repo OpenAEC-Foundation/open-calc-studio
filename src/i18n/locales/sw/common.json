@@ -918,7 +918,8 @@
     },
     "files": {
       "noImporter": "Hakuna kiingizaji kilichopatikana kwa faili za .{{extension}}",
-      "openFailed": "Imeshindwa kufungua faili: {{error}}"
+      "openFailed": "Imeshindwa kufungua faili: {{error}}",
+      "reading": "Inasoma {{name}}…"
     },
     "summary": {
       "siteCosts": "Gharama za eneo la ujenzi",

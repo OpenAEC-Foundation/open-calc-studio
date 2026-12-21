@@ -920,7 +920,8 @@
     },
     "files": {
       "noImporter": "Nie znaleziono importera dla plików .{{extension}}",
-      "openFailed": "Nie można otworzyć pliku: {{error}}"
+      "openFailed": "Nie można otworzyć pliku: {{error}}",
+      "reading": "Wczytywanie {{name}}…"
     },
     "summary": {
       "siteCosts": "Koszty budowy",

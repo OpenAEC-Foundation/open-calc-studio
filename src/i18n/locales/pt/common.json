@@ -918,7 +918,8 @@
     },
     "files": {
       "noImporter": "Nenhum importador encontrado para ficheiros .{{extension}}",
-      "openFailed": "Não é possível abrir o ficheiro: {{error}}"
+      "openFailed": "Não é possível abrir o ficheiro: {{error}}",
+      "reading": "A ler {{name}}…"
     },
     "summary": {
       "siteCosts": "Custos de estaleiro",

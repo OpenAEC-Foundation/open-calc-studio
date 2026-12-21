@@ -918,7 +918,8 @@
     },
     "files": {
       "noImporter": "Ingen importfunktion fundet til .{{extension}}-filer",
-      "openFailed": "Filen kan ikke åbnes: {{error}}"
+      "openFailed": "Filen kan ikke åbnes: {{error}}",
+      "reading": "Indlæser {{name}}…"
     },
     "summary": {
       "siteCosts": "Byggepladsomkostninger",

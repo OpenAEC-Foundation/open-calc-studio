@@ -1056,7 +1056,8 @@
     },
     "files": {
       "noImporter": "Kein Importer für .{{extension}}-Dateien gefunden",
-      "openFailed": "Datei kann nicht geöffnet werden: {{error}}"
+      "openFailed": "Datei kann nicht geöffnet werden: {{error}}",
+      "reading": "{{name}} wird eingelesen…"
     },
     "summary": {
       "siteCosts": "Baustellengemeinkosten",

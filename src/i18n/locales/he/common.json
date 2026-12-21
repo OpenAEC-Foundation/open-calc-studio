@@ -920,7 +920,8 @@
     },
     "files": {
       "noImporter": "לא נמצא מייבא לקובצי .{{extension}}",
-      "openFailed": "לא ניתן לפתוח את הקובץ: {{error}}"
+      "openFailed": "לא ניתן לפתוח את הקובץ: {{error}}",
+      "reading": "קורא את {{name}}…"
     },
     "summary": {
       "siteCosts": "עלויות אתר",

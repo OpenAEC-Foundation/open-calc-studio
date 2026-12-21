@@ -918,7 +918,8 @@
     },
     "files": {
       "noImporter": ".{{extension}} dosyaları için içe aktarıcı bulunamadı",
-      "openFailed": "Dosya açılamıyor: {{error}}"
+      "openFailed": "Dosya açılamıyor: {{error}}",
+      "reading": "{{name}} okunuyor…"
     },
     "summary": {
       "siteCosts": "Şantiye giderleri",

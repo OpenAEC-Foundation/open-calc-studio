@@ -32,6 +32,7 @@ import { installOwnLibrary, ownLibraryImportedMessage } from '@/services/pricing
 import type { PreparedOwnLibrary } from '@/services/pricing/ownLibraryImport';
 import { askLibraryColumnMapping } from '@/components/library/askLibraryColumnMapping';
 import { importOwnLibraryFile } from '@/components/library/importOwnLibraryFile';
+import { withReadingFile } from '@/components/common/BusyIndicator';
 import { rememberLibraryMapping } from '@/services/pricing/libraryColumnMappings';
 import { OPENAEC_ENABLED, USER_EXTENSIONS_ENABLED, allowsExternalServices } from "../../services/buildFlags";
 import appIcon from '@/assets/app-icon.svg';
@@ -239,7 +240,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
           const res = await openTextFileNative(imp.name, extensions);
           if (!res) return;
           const file = new File([res.content], res.path.split(/[\\/]/).pop() || 'import', { type: 'text/plain' });
-          const result = await imp.handler(file);
+          const result = await withReadingFile(file.name, () => imp.handler(file));
           const name = (res.path.split(/[\\/]/).pop() || '').replace(/\.[^.]+$/, '');
           loadImportResult(result, name);
         } else {
@@ -247,7 +248,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
           if (!res) return;
           const name = (res.path.split(/[\\/]/).pop() || '').replace(/\.[^.]+$/, '');
           const file = new File([res.data], name);
-          const result = await imp.handler(file);
+          const result = await withReadingFile(file.name, () => imp.handler(file));
           loadImportResult(result, name);
         }
       } else {
@@ -259,7 +260,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
           const file = (e.target as HTMLInputElement).files?.[0];
           if (!file) return;
           try {
-            const result = await imp.handler(file);
+            const result = await withReadingFile(file.name, () => imp.handler(file));
             const name = file.name.replace(/\.[^.]+$/, '');
             loadImportResult(result, name);
           } catch (err: any) {

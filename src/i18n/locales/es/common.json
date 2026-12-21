@@ -1015,7 +1015,8 @@
     },
     "files": {
       "noImporter": "No se ha encontrado ningún importador para archivos .{{extension}}",
-      "openFailed": "No se puede abrir el archivo: {{error}}"
+      "openFailed": "No se puede abrir el archivo: {{error}}",
+      "reading": "Leyendo {{name}}…"
     },
     "summary": {
       "siteCosts": "Costes de obra",

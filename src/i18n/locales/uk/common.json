@@ -918,7 +918,8 @@
     },
     "files": {
       "noImporter": "Не знайдено імпортера для файлів .{{extension}}",
-      "openFailed": "Не вдалося відкрити файл: {{error}}"
+      "openFailed": "Не вдалося відкрити файл: {{error}}",
+      "reading": "Читання {{name}}…"
     },
     "summary": {
       "siteCosts": "Витрати на будмайданчик",

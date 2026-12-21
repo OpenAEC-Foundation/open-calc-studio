@@ -918,7 +918,8 @@
     },
     "files": {
       "noImporter": "Nessun importatore trovato per i file .{{extension}}",
-      "openFailed": "Impossibile aprire il file: {{error}}"
+      "openFailed": "Impossibile aprire il file: {{error}}",
+      "reading": "Lettura di {{name}}…"
     },
     "summary": {
       "siteCosts": "Costi di cantiere",
