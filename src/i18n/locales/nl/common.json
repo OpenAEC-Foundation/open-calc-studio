@@ -513,7 +513,9 @@
     "left": "Logo links",
     "right": "Logo rechts",
     "choose": "Kies logo",
-    "remove": "Verwijder"
+    "remove": "Verwijder",
+    "settings": "Instellingen",
+    "remember": "Logo's gebruiken voor nieuwe begrotingen"
   },
   "chat": {
     "welcome": "Hallo! Ik kijk mee in de geopende begroting. Stel een vraag (\"wat is het duurste hoofdstuk?\") of geef een opdracht (\"verhoog de betonbakken naar 14 stuks\", \"voeg onder 21.01 een regel toe…\"). Voorgestelde wijzigingen kun je eerst bekijken en daarna toepassen of verwerpen.",

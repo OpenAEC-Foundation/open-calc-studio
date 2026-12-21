@@ -479,7 +479,9 @@
     "left": "Logo til venstre",
     "right": "Logo til højre",
     "choose": "Vælg logo",
-    "remove": "Fjern"
+    "remove": "Fjern",
+    "settings": "Indstillinger",
+    "remember": "Brug disse logoer til nye overslag"
   },
   "chat": {
     "welcome": "Hej! Jeg er **OpenAEC-kalkulationsassistenten**, og jeg følger med i det budget, der er åbent lige nu. Stil et spørgsmål (“hvilket kapitel er dyrest?”) eller giv en instruktion (“forøg betonkarrene til 14 stk.”, “tilføj en linje under 21.01 …”) — jeg foretager ændringerne direkte i dokumentet, med fortryd som sikkerhedsnet. Du er velkommen til at stille flere spørgsmål på én gang.",

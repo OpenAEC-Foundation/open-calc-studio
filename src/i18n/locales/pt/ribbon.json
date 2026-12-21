@@ -144,7 +144,7 @@
     "properties": "Propriedades",
     "propertiesTitle": "Propriedades do relatório: quantidades sim/não, realce de alterações",
     "logos": "Logótipos",
-    "logosTitle": "Configurar os logótipos dos relatórios (logótipo padrão ou personalizado à esquerda/direita)",
+    "logosTitle": "Configurar os logótipos dos relatórios (à esquerda/direita)",
     "logosModalTitle": "Logótipos dos relatórios",
     "propsModalTitle": "Propriedades do relatório",
     "propShowQuantities": "Mostrar as quantidades",

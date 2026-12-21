@@ -543,7 +543,9 @@
     "left": "Logo left",
     "right": "Logo right",
     "choose": "Choose logo",
-    "remove": "Remove"
+    "remove": "Remove",
+    "settings": "Settings",
+    "remember": "Use these logos for new estimates"
   },
   "chat": {
     "welcome": "Hello! I follow the estimate that is currently open. Ask a question (\"what is the most expensive chapter?\") or give an instruction (\"increase the concrete tubs to 14 pieces\", \"add a row under 21.01…\"). You can review proposed changes before applying or discarding them.",

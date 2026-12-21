@@ -481,7 +481,9 @@
     "left": "Logo po lewej",
     "right": "Logo po prawej",
     "choose": "Wybierz logo",
-    "remove": "Usuń"
+    "remove": "Usuń",
+    "settings": "Ustawienia",
+    "remember": "Używaj tych logo w nowych kosztorysach"
   },
   "chat": {
     "welcome": "Witaj! Jestem **asystentem kosztorysowym OpenAEC** i śledzę na bieżąco otwarty kosztorys. Zadaj pytanie („który dział jest najdroższy?”) lub wydaj polecenie („zwiększ liczbę kadzi betonowych do 14 sztuk”, „dodaj wiersz pod 21.01…”) — zmiany wprowadzam bezpośrednio w dokumencie, a cofnięcie zawsze pozostaje dostępne. Możesz spokojnie zadać kilka pytań naraz.",

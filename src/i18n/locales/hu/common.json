@@ -479,7 +479,9 @@
     "left": "Logó balra",
     "right": "Logó jobbra",
     "choose": "Logó választása",
-    "remove": "Eltávolítás"
+    "remove": "Eltávolítás",
+    "settings": "Beállítások",
+    "remember": "Ezek a logók legyenek az új költségvetésekben"
   },
   "chat": {
     "welcome": "Üdvözlöm! Én vagyok az **OpenAEC költségvetési asszisztens**, és követem a most megnyitott költségvetést. Tegyen fel kérdést (\"melyik a legdrágább fejezet?\") vagy adjon utasítást (\"növeld a betonkádakat 14 darabra\", \"szúrj be egy sort a 21.01 alá…\") — a módosításokat közvetlenül a dokumentumban hajtom végre, a visszavonás pedig biztonsági háló. Nyugodtan tegyen fel több kérdést egyszerre.",

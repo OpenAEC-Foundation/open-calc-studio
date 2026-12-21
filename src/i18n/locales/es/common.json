@@ -479,7 +479,9 @@
     "left": "Logotipo a la izquierda",
     "right": "Logotipo a la derecha",
     "choose": "Elegir logotipo",
-    "remove": "Quitar"
+    "remove": "Quitar",
+    "settings": "Ajustes",
+    "remember": "Usar estos logotipos en los nuevos presupuestos"
   },
   "chat": {
     "welcome": "¡Hola! Soy el **asistente de presupuestos de OpenAEC** y sigo el presupuesto que tiene abierto. Hágame una pregunta (\"¿cuál es el capítulo más caro?\") o deme una instrucción (\"sube las cubetas de hormigón a 14 unidades\", \"añade una línea debajo de 21.01…\"): aplico los cambios directamente en el documento, con deshacer como red de seguridad. Puede hacer varias preguntas a la vez.",

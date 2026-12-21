@@ -144,7 +144,7 @@
     "properties": "属性",
     "propertiesTitle": "报表属性：工程量开／关、修订高亮",
     "logos": "标识",
-    "logosTitle": "配置报表标识（默认或自定义标识，居左／居右）",
+    "logosTitle": "配置报表标识（居左／居右）",
     "logosModalTitle": "报表标识",
     "propsModalTitle": "报表属性",
     "propShowQuantities": "显示工程量",

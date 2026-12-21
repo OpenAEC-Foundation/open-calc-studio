@@ -479,7 +479,9 @@
     "left": "Logotyp till vänster",
     "right": "Logotyp till höger",
     "choose": "Välj logotyp",
-    "remove": "Ta bort"
+    "remove": "Ta bort",
+    "settings": "Inställningar",
+    "remember": "Använd dessa logotyper för nya kalkyler"
   },
   "chat": {
     "welcome": "Hej! Jag är **OpenAEC:s kalkylassistent** och följer med i den kalkyl som är öppen just nu. Ställ en fråga (”vilket kapitel är dyrast?”) eller ge en instruktion (”öka betongkaren till 14 stycken”, ”lägg till en rad under 21.01 …”) — jag gör ändringarna direkt i dokumentet, med ångra som skyddsnät. Du får gärna ställa flera frågor på en gång.",

@@ -479,7 +479,9 @@
     "left": "Logo til venstre",
     "right": "Logo til høyre",
     "choose": "Velg logo",
-    "remove": "Fjern"
+    "remove": "Fjern",
+    "settings": "Innstillinger",
+    "remember": "Bruk disse logoene for nye overslag"
   },
   "chat": {
     "welcome": "Hei! Jeg er **OpenAEC-kalkyleassistenten**, og jeg følger med i kalkylen som er åpen nå. Still et spørsmål («hvilket kapittel er dyrest?») eller gi en instruksjon («øk betongkarene til 14 stk.», «legg til en linje under 21.01 …») — jeg gjør endringene direkte i dokumentet, med angre som sikkerhetsnett. Du kan gjerne stille flere spørsmål samtidig.",

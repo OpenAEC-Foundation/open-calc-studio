@@ -479,7 +479,9 @@
     "left": "Logo bên trái",
     "right": "Logo bên phải",
     "choose": "Chọn logo",
-    "remove": "Xóa"
+    "remove": "Xóa",
+    "settings": "Cài đặt",
+    "remember": "Dùng các logo này cho dự toán mới"
   },
   "chat": {
     "welcome": "Xin chào! Tôi là **trợ lý lập dự toán OpenAEC** và tôi theo dõi bản dự toán đang mở. Hãy đặt câu hỏi (\"chương nào tốn kém nhất?\") hoặc ra lệnh (\"tăng số bồn bê tông lên 14 cái\", \"thêm một dòng dưới 21.01…\") — tôi áp dụng thay đổi trực tiếp vào tài liệu, với chức năng hoàn tác làm lưới an toàn. Bạn có thể hỏi nhiều câu cùng lúc.",

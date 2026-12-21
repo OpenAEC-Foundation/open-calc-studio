@@ -479,7 +479,9 @@
     "left": "Logotip lijevo",
     "right": "Logotip desno",
     "choose": "Odaberi logotip",
-    "remove": "Ukloni"
+    "remove": "Ukloni",
+    "settings": "Postavke",
+    "remember": "Koristi ove logotipe za nove troškovnike"
   },
   "chat": {
     "welcome": "Pozdrav! Ja sam **OpenAEC asistent za troškovnike** i pratim troškovnik koji je trenutačno otvoren. Postavite pitanje (\"koje je poglavlje najskuplje?\") ili dajte uputu (\"povećaj betonske kade na 14 komada\", \"dodaj redak ispod 21.01…\") — promjene primjenjujem izravno u dokumentu, uz poništavanje kao sigurnosnu mrežu. Slobodno postavite više pitanja odjednom.",

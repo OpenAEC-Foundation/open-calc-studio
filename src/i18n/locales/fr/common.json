@@ -479,7 +479,9 @@
     "left": "Logo à gauche",
     "right": "Logo à droite",
     "choose": "Choisir un logo",
-    "remove": "Supprimer"
+    "remove": "Supprimer",
+    "settings": "Paramètres",
+    "remember": "Utiliser ces logos pour les nouvelles estimations"
   },
   "chat": {
     "welcome": "Bonjour ! Je suis l'**assistant d'estimation OpenAEC** et je suis le devis actuellement ouvert. Posez une question (« quel est le lot le plus cher ? ») ou donnez une instruction (« passe les bacs béton à 14 pièces », « ajoute une ligne sous 21.01… ») — j'applique les modifications directement dans le document, avec l'annulation comme filet de sécurité. N'hésitez pas à poser plusieurs questions à la fois.",

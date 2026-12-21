@@ -3,6 +3,7 @@
 }
 
 .report-logo-settings {
+  position: relative;
   flex: none;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
@@ -85,4 +86,45 @@
 .report-logo-actions button:disabled {
   cursor: wait;
   opacity: 0.6;
+}
+
+/* Gear on the line of the logo labels, at the right edge (#192). */
+.report-logo-gear {
+  position: absolute;
+  top: 13px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--theme-text-muted);
+  cursor: pointer;
+}
+
+.report-logo-gear:hover,
+.report-logo-gear[aria-expanded="true"] {
+  color: var(--theme-dialog-content-text);
+  background: var(--theme-btn-secondary-hover-bg);
+}
+
+.report-logo-gear:focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 1px;
+}
+
+.report-logo-options {
+  grid-column: 1 / -1;
+  padding-top: 12px;
+  border-top: 1px solid var(--theme-border);
+}
+
+.report-logo-options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
 }

@@ -480,7 +480,9 @@
     "left": "Logo în stânga",
     "right": "Logo în dreapta",
     "choose": "Alegere logo",
-    "remove": "Eliminare"
+    "remove": "Eliminare",
+    "settings": "Setări",
+    "remember": "Folosește aceste logouri pentru devizele noi"
   },
   "chat": {
     "welcome": "Bună ziua! Sunt **asistentul de devize OpenAEC** și urmăresc devizul deschis în acest moment. Puneți o întrebare („care este cel mai scump capitol?”) sau dați o instrucțiune („mărește cuvele de beton la 14 bucăți”, „adaugă un rând sub 21.01…”) — aplic modificările direct în document, cu anularea ca plasă de siguranță. Puteți pune mai multe întrebări deodată.",

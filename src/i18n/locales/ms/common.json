@@ -479,7 +479,9 @@
     "left": "Logo di kiri",
     "right": "Logo di kanan",
     "choose": "Pilih logo",
-    "remove": "Buang"
+    "remove": "Buang",
+    "settings": "Tetapan",
+    "remember": "Gunakan logo ini untuk anggaran baharu"
   },
   "chat": {
     "welcome": "Helo! Saya **pembantu anggaran OpenAEC** dan saya mengikuti anggaran yang sedang dibuka. Ajukan soalan (\"bab manakah yang paling mahal?\") atau berikan arahan (\"naikkan tab konkrit kepada 14 unit\", \"tambah baris di bawah 21.01…\") — saya menerapkan perubahan terus dalam dokumen, dengan fungsi buat asal sebagai jaring keselamatan. Anda boleh bertanya beberapa soalan sekali gus.",

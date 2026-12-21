@@ -144,7 +144,7 @@
     "properties": "Ominaisuudet",
     "propertiesTitle": "Raportin ominaisuudet: määrät päälle/pois, muutoskorostukset",
     "logos": "Logot",
-    "logosTitle": "Määritä raporttien logot (vakio tai oma logo vasemmalla/oikealla)",
+    "logosTitle": "Määritä raporttien logot (vasemmalla/oikealla)",
     "logosModalTitle": "Raportin logot",
     "propsModalTitle": "Raportin ominaisuudet",
     "propShowQuantities": "Näytä määrät",

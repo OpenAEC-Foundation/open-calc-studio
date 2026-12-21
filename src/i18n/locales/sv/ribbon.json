@@ -144,7 +144,7 @@
     "properties": "Egenskaper",
     "propertiesTitle": "Rapportegenskaper: mängder på/av, markering av ändringar",
     "logos": "Logotyper",
-    "logosTitle": "Ställ in logotyper för rapporterna (standard eller egen logotyp till vänster/höger)",
+    "logosTitle": "Ställ in logotyper för rapporterna (vänster/höger)",
     "logosModalTitle": "Rapportlogotyper",
     "propsModalTitle": "Rapportegenskaper",
     "propShowQuantities": "Visa mängder",

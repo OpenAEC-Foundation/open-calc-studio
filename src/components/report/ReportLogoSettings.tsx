@@ -2,7 +2,8 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
 import { isTauriEnvironment } from '@/services/file/nativeFileService';
-import { createThumbnail, createOfferteImageFromPath } from '@/services/offerte/imageService';
+import { createLogoImage, createLogoImageFromPath } from '@/services/offerte/imageService';
+import { rememberLogos, setRememberLogos } from '@/services/company/rememberLogos';
 import './ReportLogoSettings.css';
 
 type Side = 'logoLeft' | 'logoRight';
@@ -20,6 +21,7 @@ function LogoField({ side, label }: { side: Side; label: string }) {
     const state = useAppStore.getState();
     state.setCompanyInfo({ ...state.companyInfo, [side]: value });
     state.updateDocument(state.activeDocumentId, { isModified: true });
+    rememberLogos();
     setRemoved(value ? '' : logo);
     setFailedFile('');
   }
@@ -34,12 +36,12 @@ function LogoField({ side, label }: { side: Side; label: string }) {
     try {
       let thumbnail: string;
       if (file) {
-        thumbnail = await createThumbnail(file);
+        thumbnail = await createLogoImage(file);
       } else {
         const { open } = await import('@tauri-apps/plugin-dialog');
         const path = await open({ multiple: false, filters: [{ name: t('images'), extensions: ['jpg', 'jpeg', 'png', 'webp'] }] });
         if (!path) return;
-        thumbnail = (await createOfferteImageFromPath(path)).thumbnail;
+        thumbnail = await createLogoImageFromPath(path);
       }
       if (useAppStore.getState().activeDocumentId === documentId) updateLogo(thumbnail);
     } catch {
@@ -101,10 +103,29 @@ function LogoField({ side, label }: { side: Side; label: string }) {
 export function ReportLogoSettings() {
   const { t } = useTranslation();
   const documentId = useAppStore(s => s.activeDocumentId);
+  const remember = useAppStore(s => !!s.settings.reportLogoRemember);
+  const [showOptions, setShowOptions] = useState(false);
   return (
     <div key={documentId} className="report-logo-settings">
+      <button type="button" className="report-logo-gear" aria-expanded={showOptions}
+        aria-controls="report-logo-options" title={t('reportLogo.settings')} aria-label={t('reportLogo.settings')}
+        onClick={() => setShowOptions(v => !v)}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
+        </svg>
+      </button>
       <LogoField side="logoLeft" label={t('reportLogo.left')} />
       <LogoField side="logoRight" label={t('reportLogo.right')} />
+      {showOptions && (
+        <div id="report-logo-options" className="report-logo-options">
+          <label>
+            <input type="checkbox" checked={remember} onChange={e => setRememberLogos(e.target.checked)} />
+            {t('reportLogo.remember')}
+          </label>
+        </div>
+      )}
     </div>
   );
 }
