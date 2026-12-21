@@ -33,5 +33,20 @@
   "welcomeTitle": "Vítejte v Open Calc Studio",
   "welcomeText": "Jste tu poprvé? Krátká prohlídka vám asi za minutu ukáže, kde co najdete. Ve vašem rozpočtu se nic nezmění.",
   "welcomeLater": "Prohlídku můžete spustit i později, přes {{help}}.",
-  "welcomeNo": "Ne, děkuji"
+  "welcomeNo": "Ne, děkuji",
+  "tutorialShow": "Ukázat",
+  "tutorialStop": "Ukončit",
+  "tutorialElsewhere": "Cvičení pokračuje ve cvičném rozpočtu.",
+  "tutorialBack": "Zpět do cvičného rozpočtu",
+  "tutorialEstimate": "Cvičný rozpočet",
+  "tutorialsHeading": "Procvičování",
+  "tutorialsTitle": "Cvičení",
+  "tutorialsIntro": "Kroky provádíte sami, v samostatném cvičném rozpočtu. Ve vaší vlastní práci se nic nezmění. Nevíte si rady? {{show}} provede krok za vás.",
+  "tutorialMinutes": "Asi {{n}} min",
+  "tutorialCompleted": "hotovo",
+  "tutorialStart": "Spustit",
+  "tutorialAgain": "Znovu",
+  "tutorialOffer": "Chcete si to raději vyzkoušet sami? Tato stránka existuje také jako cvičení na asi {{n}} min.",
+  "tutorialOfferStart": "Spustit cvičení",
+  "tutorialNext": "Další cvičení"
 }

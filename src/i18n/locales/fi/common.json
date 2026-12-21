@@ -452,6 +452,8 @@
     "country": "Maa",
     "countryHelp": "Määrittää tämän arvion hintakirjaston, valuutan ja {{taxName, tax:alv}}in. Voit vielä muuttaa kutakin niistä erikseen jälkikäteen.",
     "countryNone": "Ei asetettu",
+    "countrySearch": "Kirjoita maa",
+    "countryNoMatch": "Maata ei löytynyt",
     "countryNoTax": "Maalle {{country}} ei tunneta kansallista {{taxName, tax:alv}}-kantaa: {{taxName, tax:alv}}-rivit pysyvät ennallaan. Hintakirjasto ja valuutta kuitenkin seuraa{{taxName, tax:vat}} maata.",
     "yourCompany": "Yrityksesi",
     "companyStreet": "Osoite",

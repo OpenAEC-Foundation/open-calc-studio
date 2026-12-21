@@ -15,7 +15,8 @@ import RibbonButton from "./RibbonButton";
 import RibbonGroup from "./RibbonGroup";
 import RibbonButtonStack from "./RibbonButtonStack";
 import { helpProps } from "./ribbonCommands";
-import { clipboardIcon, cutIcon, copyIcon, undoIcon, redoIcon, addChapterIcon, addBegrotingspostIcon, addBewakingspostIcon, addRegelIcon, addTekstregelIcon, addWitregelIcon, addMeasurementLineIcon, deleteIcon, companyIcon, percentIcon, libraryIcon, quantityIcon, resourceTypeIcon, collapseIcon, viewSimpleIcon, viewStIcon, viewWpCalcIcon, exportIcon, trackChangesIcon, clearMarksIcon, rowHighlightIcon, cellHighlightIcon, branchIcon, optionSetIcon } from "./icons";
+import { clipboardIcon, cutIcon, copyIcon, undoIcon, redoIcon, addChapterIcon, addBegrotingspostIcon, addBewakingspostIcon, addRegelIcon, addTekstregelIcon, addWitregelIcon, addMeasurementLineIcon, deleteIcon, companyIcon, percentIcon, libraryIcon, quantityIcon, resourceTypeIcon, collapseIcon, viewSimpleIcon, viewStIcon, viewWpCalcIcon, exportIcon, trackChangesIcon, clearMarksIcon, rowHighlightIcon, cellHighlightIcon, branchIcon, optionSetIcon, tutorialsIcon } from "./icons";
+import { requestHelp, TUTORIALS_TOPIC } from "@/help/helpNavigation";
 import { useAppStore, useAppStoreWithoutScroll } from "../../state/appStore";
 import { updateAllExcelLinks } from "../../services/excel/excelLinkService";
 import { effectiveTarieven, recalculateItems } from "@/services/calculation/calculator";
@@ -577,6 +578,15 @@ export default function HomeTab() {
             label={t('home.optionSet')}
             title={t('home.optionSetTitle')}
             onClick={handleCreateOptieSet}
+          />
+        </RibbonGroup>
+
+        <RibbonGroup label={t('home.helpGroup')}>
+          <RibbonButton helpId="home.tutorials"
+            icon={tutorialsIcon}
+            label={t('home.tutorials')}
+            title={t('home.tutorialsTitle')}
+            onClick={() => requestHelp(TUTORIALS_TOPIC)}
           />
         </RibbonGroup>
 

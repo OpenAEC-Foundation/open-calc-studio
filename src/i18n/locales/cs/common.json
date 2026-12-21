@@ -454,6 +454,8 @@
     "country": "Země",
     "countryHelp": "Určuje cenovou knihovnu, měnu a {{taxName, tax:DPH}} tohoto rozpočtu. Každou z nich lze později ještě změnit samostatně.",
     "countryNone": "Nenastaveno",
+    "countrySearch": "Napište zemi",
+    "countryNoMatch": "Žádná země nenalezena",
     "countryNoTax": "Pro zemi {{country}} není známa žádná národní sazba {{taxName, tax:DPH}}: řádky {{taxName, tax:DPH}} zůstanou beze změny. Cenová knihovna a měna se však podle země řídí.",
     "yourCompany": "Vaše firma",
     "companyStreet": "Adresa",

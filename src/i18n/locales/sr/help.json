@@ -33,5 +33,20 @@
   "welcomeTitle": "Добро дошли у Open Calc Studio",
   "welcomeText": "Нови сте овде? Кратак обилазак за отприлике минут показује где се шта налази. У вашем предрачуну ништа се не мења.",
   "welcomeLater": "Обилазак можете покренути и касније, преко {{help}}.",
-  "welcomeNo": "Не, хвала"
+  "welcomeNo": "Не, хвала",
+  "tutorialShow": "Прикажи",
+  "tutorialStop": "Заустави",
+  "tutorialElsewhere": "Вежба се наставља у предрачуну за вежбу.",
+  "tutorialBack": "Назад на предрачун за вежбу",
+  "tutorialEstimate": "Предрачун за вежбу",
+  "tutorialsHeading": "Вежбање",
+  "tutorialsTitle": "Вежбе",
+  "tutorialsIntro": "Кораке радите сами, у засебном предрачуну за вежбу. У вашем раду ништа се не мења. Заглавили сте? {{show}} уради корак уместо вас.",
+  "tutorialMinutes": "Око {{n}} мин",
+  "tutorialCompleted": "урађено",
+  "tutorialStart": "Покрени",
+  "tutorialAgain": "Поново",
+  "tutorialOffer": "Радије бисте сами пробали? Ова страница постоји и као вежба од око {{n}} мин.",
+  "tutorialOfferStart": "Покрени вежбу",
+  "tutorialNext": "Следећа вежба"
 }

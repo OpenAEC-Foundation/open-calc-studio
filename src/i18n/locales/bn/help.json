@@ -33,5 +33,20 @@
   "welcomeTitle": "Open Calc Studio-তে স্বাগতম",
   "welcomeText": "এখানে নতুন? একটি ছোট ট্যুর প্রায় এক মিনিটে দেখায় কোথায় কী আছে। আপনার প্রাক্কলনে কিছুই বদলায় না।",
   "welcomeLater": "আপনি পরে {{help}} থেকেও ট্যুরটি শুরু করতে পারেন।",
-  "welcomeNo": "না, ধন্যবাদ"
+  "welcomeNo": "না, ধন্যবাদ",
+  "tutorialShow": "আমাকে দেখান",
+  "tutorialStop": "থামান",
+  "tutorialElsewhere": "অনুশীলনটি অনুশীলন প্রাক্কলনে চলছে।",
+  "tutorialBack": "অনুশীলন প্রাক্কলনে ফিরুন",
+  "tutorialEstimate": "অনুশীলন প্রাক্কলন",
+  "tutorialsHeading": "অনুশীলন",
+  "tutorialsTitle": "অনুশীলনী",
+  "tutorialsIntro": "ধাপগুলো আপনি নিজেই করেন, একটি আলাদা অনুশীলন প্রাক্কলনে। আপনার নিজের কাজে কিছুই বদলায় না। আটকে গেছেন? {{show}} আপনার হয়ে ধাপটি করে দেয়।",
+  "tutorialMinutes": "প্রায় {{n}} মিনিট",
+  "tutorialCompleted": "সম্পন্ন",
+  "tutorialStart": "শুরু করুন",
+  "tutorialAgain": "আবার",
+  "tutorialOffer": "নিজে করে দেখতে চান? এই পৃষ্ঠাটি প্রায় {{n}} মিনিটের অনুশীলনী হিসেবেও আছে।",
+  "tutorialOfferStart": "অনুশীলনী শুরু করুন",
+  "tutorialNext": "পরবর্তী অনুশীলন"
 }

@@ -454,6 +454,8 @@
     "country": "Krajina",
     "countryHelp": "Určuje cenovú knižnicu, menu a {{taxName, tax:DPH}} tohto rozpočtu. Každú z nich možno neskôr ešte zmeniť samostatne.",
     "countryNone": "Nenastavené",
+    "countrySearch": "Napíšte krajinu",
+    "countryNoMatch": "Nenašla sa žiadna krajina",
     "countryNoTax": "Pre krajinu {{country}} nie je známa žiadna národná sadzba {{taxName, tax:DPH}}: riadky {{taxName, tax:DPH}} zostávajú bez zmeny. Cenová knižnica a mena sa však riadia krajinou.",
     "yourCompany": "Vaša firma",
     "companyStreet": "Adresa",

@@ -452,6 +452,8 @@
     "country": "Nchi",
     "countryHelp": "Huweka maktaba ya bei, sarafu na {{taxName, tax:VAT}} ya makadirio haya. Bado unaweza kubadilisha kila kimoja baadaye.",
     "countryNone": "Haijawekwa",
+    "countrySearch": "Andika nchi",
+    "countryNoMatch": "Hakuna nchi iliyopatikana",
     "countryNoTax": "Hakuna kiwango cha kitaifa cha {{taxName, tax:VAT}} kinachojulikana kwa {{country}}: safu za {{taxName, tax:VAT}} zinabaki kama zilivyo. Maktaba ya bei na sarafu hufuata nchi.",
     "yourCompany": "Kampuni yako",
     "companyStreet": "Anwani",

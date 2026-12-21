@@ -33,5 +33,20 @@
   "welcomeTitle": "Selamat datang di Open Calc Studio",
   "welcomeText": "Baru di sini? Tur singkat menunjukkan dalam sekitar satu menit di mana semuanya berada. Tidak ada yang berubah pada estimasi Anda.",
   "welcomeLater": "Anda juga dapat mengikuti tur nanti, melalui {{help}}.",
-  "welcomeNo": "Tidak, terima kasih"
+  "welcomeNo": "Tidak, terima kasih",
+  "tutorialShow": "Tunjukkan",
+  "tutorialStop": "Berhenti",
+  "tutorialElsewhere": "Latihan berlanjut di estimasi latihan.",
+  "tutorialBack": "Kembali ke estimasi latihan",
+  "tutorialEstimate": "Estimasi latihan",
+  "tutorialsHeading": "Berlatih",
+  "tutorialsTitle": "Latihan",
+  "tutorialsIntro": "Anda mengerjakan langkah-langkahnya sendiri, di estimasi latihan terpisah. Tidak ada yang berubah pada pekerjaan Anda. Buntu? {{show}} mengerjakan langkah itu untuk Anda.",
+  "tutorialMinutes": "Sekitar {{n}} menit",
+  "tutorialCompleted": "selesai",
+  "tutorialStart": "Mulai",
+  "tutorialAgain": "Ulangi",
+  "tutorialOffer": "Lebih suka mencoba sendiri? Halaman ini juga tersedia sebagai latihan sekitar {{n}} menit.",
+  "tutorialOfferStart": "Mulai latihan",
+  "tutorialNext": "Latihan berikutnya"
 }

@@ -452,6 +452,8 @@
     "country": "Država",
     "countryHelp": "Određuje knjižnicu cijena, valutu i {{taxName, tax:PDV}} ovog troškovnika. Svaku od tih postavki i dalje možete naknadno zasebno promijeniti.",
     "countryNone": "Nije postavljeno",
+    "countrySearch": "Upišite državu",
+    "countryNoMatch": "Nije pronađena nijedna država",
     "countryNoTax": "Za {{country}} nije poznata nacionalna stopa {{taxName, tax:PDV}}-a: retci {{taxName, tax:PDV}}-a ostaju nepromijenjeni. Knjižnica cijena i valuta ipak prate državu.",
     "yourCompany": "Vaša tvrtka",
     "companyStreet": "Adresa",

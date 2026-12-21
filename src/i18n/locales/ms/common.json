@@ -452,6 +452,8 @@
     "country": "Negara",
     "countryHelp": "Menetapkan pustaka harga, mata wang dan {{taxName, tax:SST}} anggaran ini. Anda masih boleh menukar setiap satunya kemudian.",
     "countryNone": "Tidak ditetapkan",
+    "countrySearch": "Taip nama negara",
+    "countryNoMatch": "Tiada negara ditemui",
     "countryNoTax": "Tiada kadar {{taxName, tax:SST}} kebangsaan yang diketahui untuk {{country}}: baris {{taxName, tax:SST}} kekal seperti sedia ada. Pustaka harga dan mata wang tetap mengikut negara.",
     "yourCompany": "Syarikat anda",
     "companyStreet": "Alamat",

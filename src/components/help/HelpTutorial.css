@@ -1,0 +1,147 @@
+/* An exercise: the card of the tour, but the app stays in use. So there is no
+   dimming layer, only a ring around the part the task is about. Both sit above
+   dialogs, because a task can be inside one. */
+.help-tutorial-card { z-index: 10040; }
+
+/* The heading of the card is the handle to drag it by. */
+.help-tutorial-handle {
+  margin: -16px -18px 0;
+  padding: 16px 18px 0;
+  cursor: move;
+  user-select: none;
+  touch-action: none;
+}
+
+/* The name of the step stands apart from the line with the exercise above it. */
+.help-tutorial-card .help-tour-title { margin-top: 8px; }
+
+
+.help-tutorial-ring {
+  position: fixed;
+  z-index: 10039;
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px var(--theme-accent);
+  pointer-events: none;
+  transition: top 0.2s ease, left 0.2s ease, width 0.2s ease, height 0.2s ease;
+}
+.help-tutorial-ring--line {
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--theme-accent) 8%, transparent);
+}
+/* "Show me": the part lights up before the app does the step. */
+.help-tutorial-ring--press { animation: help-tutorial-press 0.45s ease-out; }
+@keyframes help-tutorial-press {
+  0% { box-shadow: 0 0 0 2px var(--theme-accent); }
+  50% { box-shadow: 0 0 0 6px var(--theme-accent); }
+  100% { box-shadow: 0 0 0 2px var(--theme-accent); }
+}
+
+/* The points of a step: a dash while open, a tick once the app sees it done. */
+.help-tutorial-tasks {
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.help-tutorial-task {
+  display: flex;
+  gap: 8px;
+  padding: 2px 0;
+}
+.help-tutorial-mark {
+  flex: 0 0 12px;
+  text-align: center;
+  color: var(--theme-text-secondary);
+}
+.help-tutorial-task--done { color: var(--theme-text-secondary); }
+.help-tutorial-task--done .help-tutorial-mark { color: var(--theme-text); font-weight: 600; }
+.help-tutorial-task code {
+  padding: 1px 4px;
+  border: 1px solid var(--theme-border);
+  border-radius: 3px;
+  font-size: 12px;
+}
+
+/* What the app has to add once the step is done. */
+.help-tutorial-state {
+  margin: 0 0 8px;
+  color: var(--theme-text-secondary);
+}
+
+.help-tutorial-actions { align-items: center; }
+/* Back to the card before: small, at the far side, so Next stays the way on. */
+.help-tutorial-back {
+  margin-inline-end: auto;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--theme-text-secondary);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.help-tutorial-back:hover { color: var(--theme-text); background: var(--theme-hover, rgba(127, 127, 127, 0.12)); }
+.help-tutorial-back:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 2px; }
+.help-tutorial-actions .help-tour-btn:disabled,
+.help-tutorial-actions .help-tour-btn[aria-disabled="true"] { opacity: 0.45; }
+.help-tutorial-actions .help-tour-btn:disabled:hover { background: transparent; }
+.help-tutorial-actions .help-tour-primary[aria-disabled="true"]:hover { background: var(--theme-accent); filter: none; }
+
+/* Next, with the hint that says what is still missing. The hint sits over the
+   button and shows when you point at the button or reach it with the keyboard. */
+.help-tutorial-next {
+  position: relative;
+  display: inline-flex;
+}
+.help-tutorial-hint {
+  position: absolute;
+  bottom: calc(100% + 9px);
+  inset-inline-end: 0;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 240px;
+  padding: 7px 10px;
+  border-radius: 5px;
+  background: var(--theme-text);
+  color: var(--theme-content-bg);
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: start;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+/* A small arrow down to the button the hint belongs to. */
+.help-tutorial-hint::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  inset-inline-end: 26px;
+  border: 5px solid transparent;
+  border-top-color: var(--theme-text);
+}
+.help-tutorial-hint code {
+  padding: 0 4px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--theme-content-bg) 22%, transparent);
+  font-size: 12px;
+}
+/* Pointing at the button, or reaching it with the keyboard (not a mouse click,
+   which leaves the focus on it); right after Next it stays quiet. */
+.help-tutorial-next:not(.help-tutorial-next--quiet):hover .help-tutorial-hint,
+.help-tutorial-next:has(:focus-visible) .help-tutorial-hint,
+.help-tutorial-hint--show {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .help-tutorial-ring { transition: none; }
+  .help-tutorial-ring--press { animation: none; }
+  .help-tutorial-hint { transition: none; transform: none; }
+}

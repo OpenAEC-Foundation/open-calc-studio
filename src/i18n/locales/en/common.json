@@ -516,6 +516,8 @@
     "country": "Country",
     "countryHelp": "Sets the price library, currency and {{taxName, tax:VAT}} of this estimate. You can still change each of them afterwards.",
     "countryNone": "Not set",
+    "countrySearch": "Type a country",
+    "countryNoMatch": "No country found",
     "countryNoTax": "No national {{taxName, tax:VAT}} rate known for {{country}}: the {{taxName, tax:VAT}} rows stay as they are. The price library and currency do follow the country.",
     "yourCompany": "Your company",
     "companyStreet": "Address",

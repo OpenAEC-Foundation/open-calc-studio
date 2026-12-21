@@ -33,5 +33,20 @@
   "welcomeTitle": "Tervetuloa Open Calc Studioon",
   "welcomeText": "Uusi täällä? Lyhyt esittelykierros näyttää noin minuutissa, missä kaikki on. Kustannusarvioosi ei tule muutoksia.",
   "welcomeLater": "Voit tehdä kierroksen myös myöhemmin kohdasta {{help}}.",
-  "welcomeNo": "Ei kiitos"
+  "welcomeNo": "Ei kiitos",
+  "tutorialShow": "Näytä",
+  "tutorialStop": "Lopeta",
+  "tutorialElsewhere": "Harjoitus jatkuu harjoituskustannusarviossa.",
+  "tutorialBack": "Takaisin harjoituskustannusarvioon",
+  "tutorialEstimate": "Harjoituskustannusarvio",
+  "tutorialsHeading": "Harjoittele",
+  "tutorialsTitle": "Harjoitukset",
+  "tutorialsIntro": "Teet vaiheet itse erillisessä harjoituskustannusarviossa. Omaan työhösi ei tule muutoksia. Jäitkö jumiin? {{show}} tekee vaiheen puolestasi.",
+  "tutorialMinutes": "Noin {{n}} minuuttia",
+  "tutorialCompleted": "tehty",
+  "tutorialStart": "Aloita",
+  "tutorialAgain": "Uudelleen",
+  "tutorialOffer": "Haluatko mieluummin kokeilla itse? Tämä sivu on myös noin {{n}} minuutin harjoituksena.",
+  "tutorialOfferStart": "Aloita harjoitus",
+  "tutorialNext": "Seuraava harjoitus"
 }

@@ -33,5 +33,20 @@
   "welcomeTitle": "Open Calc Studio へようこそ",
   "welcomeText": "初めてご利用ですか？短いツアーで、どこに何があるかを約 1 分でご案内します。見積の内容は変更されません。",
   "welcomeLater": "ツアーは後から {{help}} でも開始できます。",
-  "welcomeNo": "いいえ、結構です"
+  "welcomeNo": "いいえ、結構です",
+  "tutorialShow": "やって見せる",
+  "tutorialStop": "中止",
+  "tutorialElsewhere": "演習は練習用の見積で続きます。",
+  "tutorialBack": "練習用の見積に戻る",
+  "tutorialEstimate": "練習用の見積",
+  "tutorialsHeading": "練習",
+  "tutorialsTitle": "演習",
+  "tutorialsIntro": "手順は、別に用意された練習用の見積でご自身で行います。ご自身の作業内容は変更されません。行き詰まったときは、{{show}} が手順を代わりに実行します。",
+  "tutorialMinutes": "約 {{n}} 分",
+  "tutorialCompleted": "完了",
+  "tutorialStart": "開始",
+  "tutorialAgain": "もう一度",
+  "tutorialOffer": "ご自身で試してみますか？このページは約 {{n}} 分の演習としても用意されています。",
+  "tutorialOfferStart": "演習を開始",
+  "tutorialNext": "次の練習"
 }

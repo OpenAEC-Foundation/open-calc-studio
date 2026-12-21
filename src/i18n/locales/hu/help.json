@@ -33,5 +33,20 @@
   "welcomeTitle": "Üdvözli az Open Calc Studio",
   "welcomeText": "Új itt? Egy rövid bemutató körülbelül egy perc alatt megmutatja, mi hol található. A költségvetésében semmi sem változik.",
   "welcomeLater": "A bemutatót később is elindíthatja innen: {{help}}.",
-  "welcomeNo": "Köszönöm, nem"
+  "welcomeNo": "Köszönöm, nem",
+  "tutorialShow": "Mutasd meg",
+  "tutorialStop": "Leállítás",
+  "tutorialElsewhere": "A gyakorlat a gyakorló költségvetésben folytatódik.",
+  "tutorialBack": "Vissza a gyakorló költségvetéshez",
+  "tutorialEstimate": "Gyakorló költségvetés",
+  "tutorialsHeading": "Gyakorlás",
+  "tutorialsTitle": "Gyakorlatok",
+  "tutorialsIntro": "A lépéseket Ön végzi el, egy külön gyakorló költségvetésben. A saját munkájában semmi sem változik. Elakadt? A {{show}} gomb elvégzi a lépést Ön helyett.",
+  "tutorialMinutes": "Körülbelül {{n}} perc",
+  "tutorialCompleted": "kész",
+  "tutorialStart": "Indítás",
+  "tutorialAgain": "Újra",
+  "tutorialOffer": "Inkább saját maga próbálná ki? Ez az oldal körülbelül {{n}} perces gyakorlatként is elérhető.",
+  "tutorialOfferStart": "Gyakorlat indítása",
+  "tutorialNext": "Következő gyakorlat"
 }

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { formatNumber, formatCurrency, parseNlNumber } from '@/utils/formatting';
+import { formatNumber, formatCurrency, formatCurrencyKeepZero, parseNlNumber } from '@/utils/formatting';
 
 describe('formatNumber', () => {
   it('returns empty string for null', () => {
@@ -34,6 +34,14 @@ describe('formatCurrency', () => {
     const result = formatCurrency(1500.50);
     // formatCurrency uses plain number formatting (no euro sign)
     expect(result).toBe('1.500,50');
+  });
+});
+
+describe('formatCurrencyKeepZero', () => {
+  it('writes 0 as an amount, with the decimals of the currency', () => {
+    expect(formatCurrencyKeepZero(0, 'EUR')).toMatch(/^0[.,]00$/);
+    expect(formatCurrencyKeepZero(0, 'JPY')).toBe('0');
+    expect(formatCurrencyKeepZero(1234.5, 'EUR')).toBe(formatCurrency(1234.5, 'EUR'));
   });
 });
 

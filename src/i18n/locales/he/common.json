@@ -454,6 +454,8 @@
     "country": "מדינה",
     "countryHelp": "קובע את ספריית המחירים, המטבע וה{{taxName, tax:מע\"מ}} של אומדן זה. עדיין אפשר לשנות כל אחד מהם בנפרד לאחר מכן.",
     "countryNone": "לא נקבע",
+    "countrySearch": "הקלידו מדינה",
+    "countryNoMatch": "לא נמצאה מדינה",
     "countryNoTax": "לא ידוע שיעור {{taxName, tax:מע\"מ}} ארצי עבור {{country}}: שורות ה{{taxName, tax:מע\"מ}} נשארות כפי שהן. ספריית המחירים והמטבע כן עוקבים אחר המדינה.",
     "yourCompany": "החברה שלך",
     "companyStreet": "כתובת",

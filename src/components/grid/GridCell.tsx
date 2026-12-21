@@ -448,6 +448,7 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
     <div
       className={`grid-cell${isActive ? ' active' : ''}${isCellSelected ? ' cell-selected' : ''}${alignClass}${isChapterBold ? ' bold' : ''}${column.key === 'rowType' ? ' type-cell' : ''}${isWitregel && isDescCol ? ' witregel-desc' : ''}${editable ? ' editable-value' : ''}${isDescCol ? ' col-description' : ''}${isDerivedSum ? ' derived-sum' : ''}${isChangedCell ? ' changed-cell' : ''}${colWidth === 0 ? ' is-hidden' : ''}`}
       title={cellTooltip || undefined}
+      data-col={column.key}
       style={{
         width: colWidth,
         minHeight: 24,

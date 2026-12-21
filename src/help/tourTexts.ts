@@ -54,7 +54,7 @@ const en: TourTexts = {
   },
   help: {
     title: 'Help',
-    text: 'Press `F1` or click **{help}** for help on the screen you are in. You can take this tour again there.',
+    text: 'Press `F1` or click **{help}** for help on the screen you are in. There you also find this tour, and exercises in which you build an estimate yourself.',
   },
 };
 
@@ -93,7 +93,7 @@ const nl: TourTexts = {
   },
   help: {
     title: 'Hulp',
-    text: 'Druk op `F1` of klik op **{help}** voor hulp bij het scherm waar je bent. Daar kun je deze rondleiding ook opnieuw doen.',
+    text: 'Druk op `F1` of klik op **{help}** voor hulp bij het scherm waar je bent. Daar vind je ook deze rondleiding, en oefeningen waarin je zelf een begroting maakt.',
   },
 };
 

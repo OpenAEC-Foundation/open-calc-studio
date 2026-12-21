@@ -33,5 +33,20 @@
   "welcomeTitle": "مرحبًا بك في Open Calc Studio",
   "welcomeText": "هل أنت جديد هنا؟ جولة قصيرة تعرض لك في نحو دقيقة أين يوجد كل شيء. لن يتغير شيء في تقديرك.",
   "welcomeLater": "يمكنك أيضًا القيام بالجولة لاحقًا من {{help}}.",
-  "welcomeNo": "لا، شكرًا"
+  "welcomeNo": "لا، شكرًا",
+  "tutorialShow": "أرني",
+  "tutorialStop": "إيقاف",
+  "tutorialElsewhere": "يستمر التمرين في تقدير التدريب.",
+  "tutorialBack": "العودة إلى تقدير التدريب",
+  "tutorialEstimate": "تقدير التدريب",
+  "tutorialsHeading": "تدريب",
+  "tutorialsTitle": "تمارين",
+  "tutorialsIntro": "تنفّذ الخطوات بنفسك في تقدير تدريب منفصل. لن يتغير شيء في عملك. هل تعثّرت؟ {{show}} ينفّذ الخطوة عنك.",
+  "tutorialMinutes": "نحو {{n}} دقائق",
+  "tutorialCompleted": "تم",
+  "tutorialStart": "ابدأ",
+  "tutorialAgain": "مرة أخرى",
+  "tutorialOffer": "هل تفضّل أن تجرب بنفسك؟ هذه الصفحة متاحة أيضًا كتمرين مدته نحو {{n}} دقائق.",
+  "tutorialOfferStart": "ابدأ التمرين",
+  "tutorialNext": "التمرين التالي"
 }

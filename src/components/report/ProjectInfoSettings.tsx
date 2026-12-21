@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
-import { currencySymbol, formatCurrency, formatNumber, formatNumberForEdit, parseLocaleNumber, safeCurrency } from '@/utils/formatting';
+import { currencySymbol, formatCurrency, formatCurrencyKeepZero, formatNumber, formatNumberForEdit, parseLocaleNumber, safeCurrency } from '@/utils/formatting';
 import { currencyOptions } from '@/utils/currencies';
 import { CurrencyPicker } from './CurrencyPicker';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
@@ -11,7 +11,7 @@ import { MeasurementSettings } from './MeasurementSettings';
 import { ProjectDataCard, figuresIcon, projectIcon } from './ProjectDataCard';
 import { estimateTotals } from '@/services/grid/estimateTotals';
 import { createDefaultProjectProperties } from '@/types/costModel';
-import { countryName, countryOptions } from '@/utils/countries';
+import { countryName, countryPickerOptions, filterCountryOptions } from '@/utils/countries';
 import { taxDefaultsOf } from '@/data/country-defaults';
 import { chooseProjectCountry, projectCountryOf } from '@/services/project/projectCountry';
 
@@ -84,7 +84,8 @@ export const ProjectInfoSettings: React.FC = () => {
   const options = useMemo(() => currencyOptions(safeCurrency(schedule.currency), i18n.language), [schedule.currency, i18n.language]);
   // Country (#115): one list, by name in the app language.
   const country = projectCountryOf(schedule);
-  const countries = useMemo(() => countryOptions([], country ?? 'NL', i18n.language).rest, [country, i18n.language]);
+  const countries = useMemo(() => countryPickerOptions(country ?? '', i18n.language, t('projectInfo.countryNone')), [country, i18n.language, t]);
+  const countryTexts = useMemo(() => ({ search: t('projectInfo.countrySearch'), noMatch: t('projectInfo.countryNoMatch'), list: t('projectInfo.country') }), [t]);
   const updateProjectProperty = useAppStore(s => s.updateProjectProperty);
   const addProjectProperty = useAppStore(s => s.addProjectProperty);
   const removeProjectProperty = useAppStore(s => s.removeProjectProperty);
@@ -96,7 +97,8 @@ export const ProjectInfoSettings: React.FC = () => {
   const totalIncl = staart.incl;
 
   const currency = safeCurrency(schedule.currency);
-  const money = (v: number) => `${currencySymbol(currency)} ${formatCurrency(v, currency)}`;
+  // A total next to its currency sign: 0 is "€ 0,00", not a bare "€".
+  const money = (v: number) => `${currencySymbol(currency)} ${formatCurrencyKeepZero(v, currency)}`;
   const figuresSummary = projectProperties.filter(p => p.value != null && p.value > 0).map(p => `${p.name} ${formatNumber(p.value)} ${p.unit}`.trim()).join(' · ');
 
   return (
@@ -133,11 +135,9 @@ export const ProjectInfoSettings: React.FC = () => {
         </div>
         <div style={{ marginTop: 10 }}>
           <label className="prop-label" htmlFor="project-country">{t('projectInfo.country')}</label>
-          <select id="project-country" className="prop-input" autoComplete="off" value={country ?? ''} title={t('projectInfo.countryHelp')} aria-describedby={country && !taxDefaultsOf(country) ? 'project-country-help' : undefined} onChange={(e) => chooseProjectCountry(e.target.value)}>
-            <option value="">{t('projectInfo.countryNone')}</option>
-            {countries.map(o => <option key={o.code} value={o.code}>{o.label}</option>)}
-          </select>
-          {/* Only the warning stays visible; the general explanation is the select's hover text. */}
+          {/* Typeable like the currency: a country is chosen only on Enter or a click, not on every typed letter. */}
+          <CurrencyPicker id="project-country" value={country ?? ''} options={countries} onChange={(code) => chooseProjectCountry(code)} title={t('projectInfo.countryHelp')} describedBy={country && !taxDefaultsOf(country) ? 'project-country-help' : undefined} texts={countryTexts} shortList={false} filter={filterCountryOptions} />
+          {/* Only the warning stays visible; the general explanation is the field's hover text. */}
           {country && !taxDefaultsOf(country) && (
             <div id="project-country-help" style={{ marginTop: 4, color: 'var(--theme-text-secondary)', fontSize: 11 }}>
               {t('projectInfo.countryNoTax', { country: countryName(country, i18n.language) })}

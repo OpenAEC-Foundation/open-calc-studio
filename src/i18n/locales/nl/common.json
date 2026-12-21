@@ -486,6 +486,8 @@
     "country": "Land",
     "countryHelp": "Bepaalt de prijsbibliotheek, valuta en {{taxName, tax:btw}} van deze begroting. Elk daarvan kun je daarna nog zelf aanpassen.",
     "countryNone": "Niet ingesteld",
+    "countrySearch": "Typ een land",
+    "countryNoMatch": "Geen land gevonden",
     "countryNoTax": "Voor {{country}} is geen landelijk {{taxName, tax:btw}}-tarief bekend: de {{taxName, tax:btw}}-regels blijven zoals ze zijn. Prijsbibliotheek en valuta volgen het land wel.",
     "yourCompany": "Jouw bedrijf",
     "companyStreet": "Adres",

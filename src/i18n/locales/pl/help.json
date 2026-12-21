@@ -33,5 +33,20 @@
   "welcomeTitle": "Witamy w Open Calc Studio",
   "welcomeText": "Jesteś tu pierwszy raz? Krótki przewodnik pokaże w około minutę, gdzie co się znajduje. W kosztorysie nic się nie zmieni.",
   "welcomeLater": "Przewodnik można też uruchomić później, z menu {{help}}.",
-  "welcomeNo": "Nie, dziękuję"
+  "welcomeNo": "Nie, dziękuję",
+  "tutorialShow": "Pokaż",
+  "tutorialStop": "Zakończ",
+  "tutorialElsewhere": "Ćwiczenie jest kontynuowane w kosztorysie ćwiczebnym.",
+  "tutorialBack": "Wróć do kosztorysu ćwiczebnego",
+  "tutorialEstimate": "Kosztorys ćwiczebny",
+  "tutorialsHeading": "Ćwiczenia",
+  "tutorialsTitle": "Ćwiczenia",
+  "tutorialsIntro": "Kroki wykonujesz samodzielnie, w osobnym kosztorysie ćwiczebnym. W Twojej własnej pracy nic się nie zmienia. Nie wiesz, co dalej? {{show}} wykona krok za Ciebie.",
+  "tutorialMinutes": "Około {{n}} min",
+  "tutorialCompleted": "zrobione",
+  "tutorialStart": "Rozpocznij",
+  "tutorialAgain": "Jeszcze raz",
+  "tutorialOffer": "Wolisz spróbować samodzielnie? Ta strona jest też dostępna jako ćwiczenie na około {{n}} min.",
+  "tutorialOfferStart": "Rozpocznij ćwiczenie",
+  "tutorialNext": "Następne ćwiczenie"
 }
