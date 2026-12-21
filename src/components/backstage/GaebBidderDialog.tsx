@@ -41,7 +41,7 @@ export default function GaebBidderDialog({ open, initial, warnings = [], onCance
       <form className="gaeb-bidder-body" onSubmit={(e) => { e.preventDefault(); if (complete) onConfirm(bidder); }}>
         {editing ? (
           <>
-            <p>{uiText('export.gaebBidderIntro', 'A GAEB bid names the company that submits it. These details are saved with your company details.')}</p>
+            <p className="gaeb-bidder-lead">{uiText('export.gaebBidderIntro', 'A GAEB bid names the company that submits it. These details are saved with your company details.')}</p>
             {field('name', t('company'), true, 160)}
             {field('street', t('projectInfo.companyStreet'), true, 40)}
             <div className="gaeb-bidder-pair">
@@ -53,24 +53,26 @@ export default function GaebBidderDialog({ open, initial, warnings = [], onCance
           </>
         ) : (
           <>
-            <p>{uiText('export.gaebBidderCheck', 'The bid is submitted in the name of:')}</p>
-            <address className="gaeb-bidder-summary">
-              <strong>{bidder.name}</strong>
-              <span>{bidder.street}</span>
-              <span>{bidder.postalCode} {bidder.city}</span>
-              {bidder.phone && <span>{bidder.phone}</span>}
-              {bidder.email && <span>{bidder.email}</span>}
-            </address>
+            <p className="gaeb-bidder-lead">{uiText('export.gaebBidderCheck', 'The bid is submitted in the name of:')}</p>
+            <div className="gaeb-bidder-summary">
+              <address>
+                <strong>{bidder.name}</strong>
+                <span>{bidder.street}</span>
+                <span>{bidder.postalCode} {bidder.city}</span>
+                {bidder.phone && <span>{bidder.phone}</span>}
+                {bidder.email && <span>{bidder.email}</span>}
+              </address>
+              <button type="button" className="gaeb-bidder-change" onClick={() => setEditing(true)}>{uiText('export.gaebBidderChange', 'Change')}</button>
+            </div>
           </>
         )}
         {warnings.length > 0 && (
           <div className="gaeb-bidder-warnings">
-            <strong>{uiText('export.gaebWarnings', 'Check before you export:')}</strong>
+            <div className="gaeb-bidder-warnings__head">{uiText('export.gaebWarnings', 'Check before you export:')}</div>
             <ul>{warnings.map((w) => <li key={w}>{w}</li>)}</ul>
           </div>
         )}
         <div className="gaeb-bidder-footer">
-          {!editing && <button type="button" className="gaeb-bidder-change" onClick={() => setEditing(true)}>{uiText('export.gaebBidderChange', 'Change')}</button>}
           <button type="button" onClick={onCancel}>{t('cancel')}</button>
           <button type="submit" disabled={!complete} autoFocus={!editing}>{uiText('export.gaebExport', 'Export bid')}</button>
         </div>

@@ -7,15 +7,20 @@
 .gaeb-bidder-body {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 16px 16px 0;
+  gap: 10px;
+  padding: 18px 20px 0;
   font-size: 13px;
   line-height: 1.5;
   color: var(--theme-dialog-content-text);
 }
 
 .gaeb-bidder-body p {
-  margin: 0 0 4px;
+  margin: 0;
+}
+
+.gaeb-bidder-lead {
+  font-size: 12px;
+  color: var(--theme-text-muted);
 }
 
 .gaeb-bidder-row {
@@ -54,8 +59,8 @@
   display: flex;
   justify-content: flex-end;
   gap: 8px;
-  margin: 8px -16px 0;
-  padding: 8px 16px;
+  margin: 10px -20px 0;
+  padding: 10px 20px;
   border-top: 1px solid var(--theme-dialog-border);
   background: var(--theme-dialog-sidebar-bg);
 }
@@ -87,34 +92,57 @@
   opacity: 0.5;
 }
 
-/* "Klopt dit?": the company as an address block, no fields. */
+/* "Klopt dit?": the company as an address, Change beside it as a text button. */
 .gaeb-bidder-summary {
   display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.gaeb-bidder-summary address {
+  display: flex;
   flex-direction: column;
-  padding: 4px 0 8px;
-  line-height: 1.6;
   font-style: normal;
+  line-height: 1.6;
 }
 
-.gaeb-bidder-footer .gaeb-bidder-change {
-  margin-right: auto;
+.gaeb-bidder-summary strong {
+  font-weight: 600;
 }
 
-/* What the export will report, above the buttons: a rule and text, no colour. */
+.gaeb-bidder-change {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  color: var(--theme-link-color, var(--theme-focus-color));
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+/* What the export will report: below a rule, muted, no colour. */
 .gaeb-bidder-warnings {
-  margin-top: 4px;
-  padding-top: 8px;
+  padding-top: 10px;
   border-top: 1px solid var(--theme-dialog-border);
   font-size: 12px;
+  color: var(--theme-text-muted);
+}
+
+.gaeb-bidder-warnings__head {
+  font-weight: 600;
+  color: var(--theme-dialog-content-text);
 }
 
 .gaeb-bidder-warnings ul {
   margin: 4px 0 0;
-  padding-left: 18px;
-  max-height: 160px;
+  padding-left: 16px;
+  max-height: 140px;
   overflow-y: auto;
 }
 
 .gaeb-bidder-warnings li + li {
-  margin-top: 2px;
+  margin-top: 3px;
 }
