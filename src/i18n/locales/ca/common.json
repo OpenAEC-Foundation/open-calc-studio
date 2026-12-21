@@ -454,7 +454,14 @@
     "countryNone": "Sense definir",
     "countrySearch": "Escriviu un país",
     "countryNoMatch": "No s'ha trobat cap país",
-    "countryNoTax": "No es coneix cap tipus d'{{taxName, tax:IVA}} nacional per a {{country}}: les files d'{{taxName, tax:IVA}} es mantenen com estan. La biblioteca de preus i la moneda sí que segueixen el país."
+    "countryNoTax": "No es coneix cap tipus d'{{taxName, tax:IVA}} nacional per a {{country}}: les files d'{{taxName, tax:IVA}} es mantenen com estan. La biblioteca de preus i la moneda sí que segueixen el país.",
+    "yourCompany": "La vostra empresa",
+    "companyStreet": "Adreça",
+    "companyPostalCode": "Codi postal",
+    "companyCity": "Població",
+    "companyDefaultsHelp": "Els pressupostos nous comencen amb aquestes dades. Podeu canviar-les per a cada pressupost a Dades del projecte.",
+    "companyFillFromDefaults": "Utilitza l'empresa de Preferències",
+    "companyRemember": "Recorda els canvis fets a Dades del projecte per als pressupostos nous"
   },
   "contract": {
     "title": "Contracte",
@@ -474,7 +481,9 @@
     "left": "Logotip a l'esquerra",
     "right": "Logotip a la dreta",
     "choose": "Trieu un logotip",
-    "remove": "Suprimeix"
+    "remove": "Suprimeix",
+    "settings": "Configuració",
+    "remember": "Fes servir aquests logotips als pressupostos nous"
   },
   "chat": {
     "welcome": "Hola! Soc l'**assistent de pressupostos d'OpenAEC** i segueixo el pressupost que teniu obert. Feu-me una pregunta (\"quin és el capítol més car?\") o doneu-me una instrucció (\"apuja les cubetes de formigó a 14 unitats\", \"afegeix una línia sota 21.01…\"): aplico els canvis directament al document, amb l'opció de desfer com a xarxa de seguretat. Podeu fer diverses preguntes alhora.",
@@ -849,7 +858,20 @@
     },
     "export": {
       "back": "Torna a {{format}}",
-      "sourceHelp": "Escriu els canvis compatibles al fitxer d'origen."
+      "sourceHelp": "Escriu els canvis compatibles al fitxer d'origen.",
+      "gaebX84FileType": "Oferta GAEB X84",
+      "gaebX83FileType": "Estat d'amidaments GAEB X83",
+      "gaebX84PickX83": "Aquest pressupost no té cap X83 GAEB associat. Trieu l'estat d'amidaments X83 al qual respon l'oferta.",
+      "gaebX84": "Oferta GAEB (.x84)",
+      "gaebX84Help": "Oferta amb preus sobre l'estat d'amidaments GAEB X83, amb els seus números de partida i la seva estructura.",
+      "gaebBidderTitle": "Ofertant de l'oferta GAEB",
+      "gaebBidderIntro": "Una oferta GAEB indica l'empresa que la presenta. Aquestes dades es desen amb les dades de la vostra empresa.",
+      "gaebPostalCode": "Codi postal",
+      "gaebCity": "Ciutat",
+      "gaebExport": "Exporta l'oferta",
+      "gaebBidderCheck": "L'oferta es presenta en nom de:",
+      "gaebBidderChange": "Canvia",
+      "gaebWarnings": "Comprova abans d'exportar:"
     },
     "chat": {
       "apply": "Aplica al pressupost",
@@ -910,7 +932,8 @@
     },
     "files": {
       "noImporter": "No s'ha trobat cap importador per a fitxers .{{extension}}",
-      "openFailed": "No es pot obrir el fitxer: {{error}}"
+      "openFailed": "No es pot obrir el fitxer: {{error}}",
+      "reading": "Llegint {{name}}…"
     },
     "summary": {
       "siteCosts": "Costos d'obra",
@@ -949,6 +972,21 @@
       "fileService": {
         "thisFileUsesANewerIfcCalcFormat": "Aquest fitxer utilitza un format .ifcCalc més recent ({{p0}}) del que admet aquesta aplicació (fins a {{p1}}). Actualitzeu Open Calc Studio per obrir-lo."
       },
+      "gaebX84": {
+        "noSource": "Una oferta X84 necessita l'estat d'amidaments GAEB X83 al qual respon. Importeu primer l'X83 o trieu-lo en exportar.",
+        "notX83": "Una oferta X84 només es pot escriure sobre un estat d'amidaments GAEB X83 (aquest fitxer és a la fase {{p0}}).",
+        "version": "La versió {{p0}} de GAEB DA XML no s'admet per a l'exportació X84 (admeses: 3.1, 3.2, 3.3).",
+        "lots": "Aquest X83 està dividit en lots (LotGrp); l'exportació X84 de lots encara no s'admet.",
+        "bidder": "Una oferta GAEB ha d'indicar l'ofertant. Ompliu primer el nom de l'empresa, l'adreça i la ciutat a la configuració de l'informe.",
+        "currency": "L'X83 és en {{p0}} i el pressupost en {{p1}}. Els preus no es converteixen; establiu primer la moneda del pressupost a {{p0}}.",
+        "markups": "Els recàrrecs i l'arrodoniment ({{p0}}%) es reparteixen entre els preus unitaris; una oferta GAEB només conté preus unitaris.",
+        "extraItem": "La partida {{p0}} no és a l'estat d'amidaments X83 i no és a l'oferta.",
+        "unpriced": "{{p0}} partides no tenen preu unitari i són a l'oferta sense preu: {{p1}}",
+        "quantity": "La quantitat difereix de l'X83 a {{p0}}. L'oferta fa servir la quantitat de la licitació.",
+        "freeQuantity": "L'ofertant tria la quantitat a {{p0}} (quantitat lliure), però el pressupost no en té cap. Introduïu-hi una quantitat.",
+        "markupItems": "{{p0}} partides de recàrrec són a l'oferta amb el seu import base però sense percentatge de recàrrec.",
+        "addressShortened": "L'adreça de l'ofertant supera la longitud permesa per GAEB (40 caràcters) i s'ha escurçat."
+      },
       "gaebImporter": {
         "notAGAEBDAXMLFile": "No és un fitxer GAEB DA XML.",
         "gaebExchangePhaseIsNotSupportedAs": "La fase d'intercanvi GAEB {{p0}} no s'admet com a estat d'amidaments.",
@@ -966,7 +1004,8 @@
         "gaebX84ContainsNoUsableUnitPrices": "GAEB X84 no conté cap preu unitari utilitzable.",
         "theEstimateContainsDuplicateItemNumber": "El pressupost conté el número de partida duplicat {{p0}}.",
         "gaebX84ItemIsMissingFromThe": "La partida GAEB X84 {{p0}} no existeix al pressupost actual. Importeu primer el fitxer X83 corresponent.",
-        "gaebX84ItemHasCalculationLinesDo": "La partida GAEB X84 {{p0}} té línies de càlcul; no sobreescriviu una descomposició existent amb un preu d'oferta."
+        "gaebX84ItemHasCalculationLinesDo": "La partida GAEB X84 {{p0}} té línies de càlcul; no sobreescriviu una descomposició existent amb un preu d'oferta.",
+        "outsideTotal": "{{p0}} partides GAEB són alternatives, partides eventuals sense total o partides omeses ({{p1}}). Aquí compten en el total del pressupost; una oferta X84 les deixa fora del seu total."
       },
       "tradxmlImporter": {
         "tradxmlContainsNoChapters": "TRADXML no conté cap capítol."

@@ -78,8 +78,8 @@ describe('contract block in the project data dialog', () => {
 
   it('every block is a collapsible section; only the project starts open while the rest is empty', () => {
     const cards = [...node.querySelectorAll<HTMLDetailsElement>('details.pd-card')];
-    // Project, cost groups, contract, measurement sheet (#139).
-    expect(cards.map(c => c.open)).toEqual([true, false, false, false]);
+    // Project, cost groups, contract, your company (#197 follow-up), measurement sheet (#139).
+    expect(cards.map(c => c.open)).toEqual([true, false, false, false, false]);
     expect(node.querySelectorAll('.pd-total').length).toBe(2);
   });
 

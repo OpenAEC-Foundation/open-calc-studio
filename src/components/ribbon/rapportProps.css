@@ -6,7 +6,7 @@
 .rapport-props {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
   padding: 16px;
 }
 
@@ -32,13 +32,6 @@
   font-size: 12px;
   font-weight: 600;
   color: var(--theme-text);
-}
-
-.rapport-props-row em {
-  font-style: normal;
-  font-size: 11px;
-  color: var(--theme-text-secondary);
-  line-height: 1.4;
 }
 
 /* Prijzen-% dialoog */

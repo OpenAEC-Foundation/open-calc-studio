@@ -9,6 +9,9 @@
     "spreadsheet": "Full de càlcul",
     "tekstopmaak": "Format del text"
   },
+  "find": {
+    "label": "Cerca al pressupost"
+  },
   "home": {
     "clipboard": "Porta-retalls",
     "paste": "Enganxa",
@@ -144,7 +147,7 @@
     "properties": "Propietats",
     "propertiesTitle": "Propietats de l'informe: amidaments sí/no, ressaltat de canvis",
     "logos": "Logotips",
-    "logosTitle": "Configureu els logotips dels informes (estàndard o personalitzat, esquerra/dreta)",
+    "logosTitle": "Configureu els logotips dels informes (esquerra/dreta)",
     "logosModalTitle": "Logotips de l'informe",
     "propsModalTitle": "Propietats de l'informe",
     "propShowQuantities": "Mostra els amidaments",

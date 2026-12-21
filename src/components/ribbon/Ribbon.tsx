@@ -9,6 +9,7 @@ import TekstopmaakTab, { isOpmaakbareRegel } from "./TekstopmaakTab";
 import { useAppStore } from "@/state/appStore";
 import { uiText } from "@/i18n/uiText";
 import { RIBBON_TABS, CONTEXT_TABS, EXPERIMENTAL_TABS, SHOW_RIBBON_TAB_EVENT, experimentalTabsHidden, isRibbonTab, type RibbonTabId } from "./ribbonCommands";
+import { requestFind } from "@/components/grid/findRequest";
 import "./Ribbon.css";
 
 interface RibbonProps {
@@ -23,6 +24,9 @@ const BASE_TABS = (experimentalTabsHidden()
   : ALL_TABS
 ).filter((t) => !CONTEXT_TABS.includes(t));
 type TabId = RibbonTabId;
+
+const findShortcut = () =>
+  typeof navigator !== "undefined" && /Mac|iPhone|iPad/i.test(navigator.userAgent) ? "⌘F" : "Ctrl+F";
 
 export default function Ribbon({ onFileTabClick }: RibbonProps) {
   const { t, i18n } = useTranslation("ribbon");
@@ -197,6 +201,18 @@ export default function Ribbon({ onFileTabClick }: RibbonProps) {
             onClick={() => switchTab(tab)}
           />
         ))}
+        {/* Zoeken in de begroting, altijd in beeld (#190); opent het venster van Ctrl+F. */}
+        <button
+          type="button"
+          className="ribbon-find-btn"
+          onClick={requestFind}
+          aria-label={t("find.label")}
+          title={`${t("find.label")} (${findShortcut()})`}
+        >
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+            <circle cx="6.5" cy="6.5" r="4.5" /><path d="m10 10 4.5 4.5" />
+          </svg>
+        </button>
         <div className="ribbon-tab-border" ref={borderRef} />
         <div className="ribbon-tab-gap" ref={gapRef} />
       </div>

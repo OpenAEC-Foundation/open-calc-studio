@@ -9,6 +9,9 @@
     "spreadsheet": "גיליון אלקטרוני",
     "tekstopmaak": "עיצוב טקסט"
   },
+  "find": {
+    "label": "חיפוש בהצעת המחיר"
+  },
   "home": {
     "clipboard": "לוח",
     "paste": "הדבקה",
@@ -146,7 +149,7 @@
     "properties": "מאפיינים",
     "propertiesTitle": "מאפייני הדוח: כמויות מוצגות/מוסתרות, הדגשת שינויים",
     "logos": "לוגואים",
-    "logosTitle": "הגדרת הלוגואים לדוחות (לוגו סטנדרטי או מותאם, ימין/שמאל)",
+    "logosTitle": "הגדרת הלוגואים לדוחות (ימין/שמאל)",
     "logosModalTitle": "לוגואים בדוח",
     "propsModalTitle": "מאפייני הדוח",
     "propShowQuantities": "הצגת כמויות",

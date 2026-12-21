@@ -10,6 +10,7 @@ import { formatReportDate } from '@/utils/localDate';
 import { buildMeasurementSheet } from '@/services/measurement/measurementSheet';
 import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
 import { MEASUREMENT_SHEET_COLUMNS, MEASUREMENT_SHEET_CSS, measurementSheetRowsHtml } from './measurementSheetHtml';
+import { reportShowsSettlementMarks } from '@/services/project/settlementMarks';
 
 function escapeHtml(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -224,8 +225,8 @@ function buildHtml(
   const pageHeightMm = paperMm(paperSize, orientation).height;
   const pageContentHeightMm = pageHeightMm - 35; // 15mm top + 20mm bottom margin
   let columns = getColumnsForView(view, t, showHoeveelheid);
-  // Verrekenbaar-kolom is optioneel (rapport-eigenschap); default aan.
-  if (schedule.reportShowVerrekenbaar === false) {
+  // Verrekenbaar-kolom is optioneel (rapport-eigenschap); default aan, behalve in Spanje en Mexico (#161).
+  if (!reportShowsSettlementMarks(schedule)) {
     columns = columns.filter(c => c.key !== 'verrekenbaar');
   }
   const colCount = columns.length;

@@ -2,6 +2,38 @@
 
 Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46.1.md) · [2026.46.0](v2026.46.0.md).
 
+## Nog niet uitgebracht
+
+- **GAEB-aanbieding (.x84)** (#197): op een geïmporteerd Duits X83-bestek
+  schrijf je nu je eigen geprijsde aanbieding, via **Exporteren → GAEB-aanbieding
+  (.x84)** en in de MCP-server als `export_gaeb_x84`. De aanbieding houdt de
+  positienummers, ID's, volgorde en indeling van het bestek; opslagen worden over
+  de eenheidsprijzen verdeeld; alternatieven, Bedarfspositionen ohne GB en
+  vervallen posten tellen niet mee in het totaal. Een venster vraagt de
+  inschrijver (naam en adres) en bewaart die bij de bedrijfsgegevens. Het X83
+  gaat daarvoor mee in het begrotingsbestand. Een OZ-index (bv. `0030A`) komt
+  bij de import nu ook in de code. De import meldt welke posten alternatieven of
+  stelposten zijn: in de begroting tellen ze (nog) mee in het totaal.
+  Een GAEB-import krijgt de opslagregels van een nieuwe begroting (op 0 %, in
+  te vullen) en de Duitse btw; voorheen had zo'n begroting geen opslagregels.
+- **Bedrijfsgegevens** (vervolg op #197): je eigen bedrijf (naam, adres, postcode,
+  plaats, telefoon, e-mail) vul je één keer in onder **Voorkeuren → Bedrijf**; elke
+  nieuwe begroting start ermee. Per begroting pas je het aan in het ingeklapte
+  blok **Jouw bedrijf** in **Projectgegevens**; dat wordt ook onthouden (uit
+  te zetten in Voorkeuren). Postcode en plaats zijn nu
+  aparte velden. De GAEB-aanbieding vraagt alleen nog "klopt dit?" met
+  **Wijzigen** ernaast, tenzij er iets ontbreekt.
+- **Spanje en Mexico** (#161): een begroting met een van deze landen verbergt de
+  kolom Verrekenbaarheid (V/A/N/F, voorheen "Verr.") in het raster en in de rapporten, want daar regelt het
+  contract dat voor alle posten tegelijk. Terughalen kan via het kolomkopmenu of
+  het vinkje in Rapportage. In het opslagenpaneel staat onder de grondslag
+  "Directe kosten" als een opslag over de directe kosten rekent in plaats van
+  over de regel erboven, zoals de Spaanse gastos generales en het beneficio
+  industrial.
+- **Kolom Verrekenbaarheid voluit:** in het raster (UI-1) heette de kolom met
+  V/A/N/F "Verr." en was hij zo smal dat je alleen "V…" zag. De kop staat nu
+  voluit, in elke taal, en de kolom is standaard breed genoeg.
+
 ## 2026.51.1: kostenrecepten, bekende fouten en rapporten
 
 - **Kostenrecept in de app:** de knop **Kostenrecept** op het tabblad Begroting

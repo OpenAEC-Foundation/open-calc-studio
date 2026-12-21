@@ -9,6 +9,9 @@
     "spreadsheet": "Spreadsheet",
     "tekstopmaak": "Text Formatting"
   },
+  "find": {
+    "label": "Find in estimate"
+  },
   "home": {
     "clipboard": "Clipboard",
     "paste": "Paste",
@@ -144,7 +147,7 @@
     "properties": "Properties",
     "propertiesTitle": "Report properties: quantities on/off, change highlights",
     "logos": "Logos",
-    "logosTitle": "Configure logos for the reports (default or custom logo left/right)",
+    "logosTitle": "Configure logos for the reports (left/right)",
     "logosModalTitle": "Report logos",
     "propsModalTitle": "Report properties",
     "propShowQuantities": "Show quantities",

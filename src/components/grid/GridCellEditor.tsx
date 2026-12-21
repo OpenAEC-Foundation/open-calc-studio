@@ -34,7 +34,7 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
   const editableCols = columns.map((c, i) => ({ ...c, index: i })).filter(c =>
     isCellEditable(c.key, item.rowType, gridView)
     && !hiddenByQuantityToggle(c.key, gridView, showHoeveelheid, showSoort)
-    && !isColumnHidden(hiddenColumns, gridView, c.key));
+    && !isColumnHidden(hiddenColumns, gridView, c.key, schedule.country));
 
   const isWitregelDesc = item.rowType === 'witregel' && col.key === 'description';
   // Tekstregels bewerken met terugloop (textarea): een enkelregel-input

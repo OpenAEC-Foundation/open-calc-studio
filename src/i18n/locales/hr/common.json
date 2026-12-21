@@ -454,7 +454,14 @@
     "countryNone": "Nije postavljeno",
     "countrySearch": "Upišite državu",
     "countryNoMatch": "Nije pronađena nijedna država",
-    "countryNoTax": "Za {{country}} nije poznata nacionalna stopa {{taxName, tax:PDV}}-a: retci {{taxName, tax:PDV}}-a ostaju nepromijenjeni. Knjižnica cijena i valuta ipak prate državu."
+    "countryNoTax": "Za {{country}} nije poznata nacionalna stopa {{taxName, tax:PDV}}-a: retci {{taxName, tax:PDV}}-a ostaju nepromijenjeni. Knjižnica cijena i valuta ipak prate državu.",
+    "yourCompany": "Vaša tvrtka",
+    "companyStreet": "Adresa",
+    "companyPostalCode": "Poštanski broj",
+    "companyCity": "Grad",
+    "companyDefaultsHelp": "Novi troškovnici počinju s ovim podacima. Za svaki troškovnik možete ih promijeniti u Podaci o projektu.",
+    "companyFillFromDefaults": "Koristi tvrtku iz Postavki",
+    "companyRemember": "Zapamti promjene u Podacima o projektu za nove troškovnike"
   },
   "contract": {
     "title": "Ugovor",
@@ -474,7 +481,9 @@
     "left": "Logotip lijevo",
     "right": "Logotip desno",
     "choose": "Odaberi logotip",
-    "remove": "Ukloni"
+    "remove": "Ukloni",
+    "settings": "Postavke",
+    "remember": "Koristi ove logotipe za nove troškovnike"
   },
   "chat": {
     "welcome": "Pozdrav! Ja sam **OpenAEC asistent za troškovnike** i pratim troškovnik koji je trenutačno otvoren. Postavite pitanje (\"koje je poglavlje najskuplje?\") ili dajte uputu (\"povećaj betonske kade na 14 komada\", \"dodaj redak ispod 21.01…\") — promjene primjenjujem izravno u dokumentu, uz poništavanje kao sigurnosnu mrežu. Slobodno postavite više pitanja odjednom.",
@@ -849,7 +858,20 @@
     },
     "export": {
       "back": "Natrag u {{format}}",
-      "sourceHelp": "Zapišite podržane promjene natrag u izvornu datoteku."
+      "sourceHelp": "Zapišite podržane promjene natrag u izvornu datoteku.",
+      "gaebX84FileType": "GAEB X84 ponuda",
+      "gaebX83FileType": "GAEB X83 popis radova",
+      "gaebX84PickX83": "Ovaj troškovnik nema priložen GAEB X83. Odaberite X83 popis radova na koji ponuda odgovara.",
+      "gaebX84": "GAEB ponuda (.x84)",
+      "gaebX84Help": "Cijenjena ponuda na GAEB X83 popisu radova, s njegovim brojevima stavki i strukturom.",
+      "gaebBidderTitle": "Ponuditelj GAEB ponude",
+      "gaebBidderIntro": "GAEB ponuda navodi tvrtku koja je podnosi. Ti se podaci spremaju zajedno s podacima vaše tvrtke.",
+      "gaebPostalCode": "Poštanski broj",
+      "gaebCity": "Grad",
+      "gaebExport": "Izvezi ponudu",
+      "gaebBidderCheck": "Ponuda se podnosi u ime:",
+      "gaebBidderChange": "Promijeni",
+      "gaebWarnings": "Provjerite prije izvoza:"
     },
     "chat": {
       "apply": "Primijeni na troškovnik",
@@ -910,7 +932,8 @@
     },
     "files": {
       "noImporter": "Nije pronađen uvoznik za .{{extension}} datoteke",
-      "openFailed": "Datoteku nije moguće otvoriti: {{error}}"
+      "openFailed": "Datoteku nije moguće otvoriti: {{error}}",
+      "reading": "Učitavanje {{name}}…"
     },
     "summary": {
       "siteCosts": "Troškovi gradilišta",
@@ -949,6 +972,21 @@
       "fileService": {
         "thisFileUsesANewerIfcCalcFormat": "Ova datoteka koristi noviji .ifcCalc format ({{p0}}) od onog koji ova aplikacija podržava (do {{p1}}). Ažurirajte Open Calc Studio da biste je otvorili."
       },
+      "gaebX84": {
+        "noSource": "X84 ponuda treba X83 popis radova GAEB na koji odgovara. Najprije uvezite X83 ili ga odaberite pri izvozu.",
+        "notX83": "X84 ponuda može se zapisati samo na GAEB X83 popis radova (ova je datoteka u fazi {{p0}}).",
+        "version": "GAEB DA XML verzija {{p0}} nije podržana za X84 izvoz (podržano: 3.1, 3.2, 3.3).",
+        "lots": "Ovaj X83 podijeljen je na dijelove (LotGrp); X84 izvoz dijelova još nije podržan.",
+        "bidder": "GAEB ponuda mora navesti ponuditelja. Najprije unesite naziv tvrtke, adresu i grad u postavkama izvješća.",
+        "currency": "X83 je u valuti {{p0}}, a troškovnik u {{p1}}. Cijene se ne pretvaraju; najprije postavite valutu troškovnika na {{p0}}.",
+        "markups": "Dodaci i zaokruživanje ({{p0}}%) raspoređeni su na jedinične cijene; GAEB ponuda sadrži samo jedinične cijene.",
+        "extraItem": "Stavke {{p0}} nema u X83 popisu radova i nije u ponudi.",
+        "unpriced": "{{p0}} stavki nema jediničnu cijenu i u ponudi je bez cijene: {{p1}}",
+        "quantity": "Količina se kod {{p0}} razlikuje od X83. Ponuda koristi količinu iz natječaja.",
+        "freeQuantity": "Ponuditelj bira količinu kod {{p0}} (slobodna količina), ali je troškovnik nema. Unesite je ondje.",
+        "markupItems": "{{p0}} stavki dodataka u ponudi je s osnovnim iznosom, ali bez stope dodatka.",
+        "addressShortened": "Adresa ponuditelja dulja je nego što GAEB dopušta (40 znakova) i skraćena je."
+      },
       "gaebImporter": {
         "notAGAEBDAXMLFile": "Nije GAEB DA XML datoteka.",
         "gaebExchangePhaseIsNotSupportedAs": "GAEB faza razmjene {{p0}} nije podržana kao popis radova.",
@@ -966,7 +1004,8 @@
         "gaebX84ContainsNoUsableUnitPrices": "GAEB X84 ne sadrži upotrebljive jedinične cijene.",
         "theEstimateContainsDuplicateItemNumber": "Troškovnik sadrži dvostruki broj stavke {{p0}}.",
         "gaebX84ItemIsMissingFromThe": "GAEB X84 stavka {{p0}} nedostaje u trenutačnom troškovniku. Najprije uvezite odgovarajuću X83 datoteku.",
-        "gaebX84ItemHasCalculationLinesDo": "GAEB X84 stavka {{p0}} ima kalkulacijske retke; ne prepisujte postojeći sastav ponudbenom cijenom."
+        "gaebX84ItemHasCalculationLinesDo": "GAEB X84 stavka {{p0}} ima kalkulacijske retke; ne prepisujte postojeći sastav ponudbenom cijenom.",
+        "outsideTotal": "{{p0}} GAEB stavki jesu alternative, eventualne stavke bez zbroja ili izostavljene stavke ({{p1}}). Ovdje se ubrajaju u ukupni iznos troškovnika; X84 ponuda ih izostavlja iz svog zbroja."
       },
       "tradxmlImporter": {
         "tradxmlContainsNoChapters": "TRADXML ne sadrži poglavlja."

@@ -9,6 +9,9 @@
     "spreadsheet": "スプレッドシート",
     "tekstopmaak": "文字書式"
   },
+  "find": {
+    "label": "見積内を検索"
+  },
   "home": {
     "clipboard": "クリップボード",
     "paste": "貼り付け",
@@ -144,7 +147,7 @@
     "properties": "プロパティ",
     "propertiesTitle": "帳票プロパティ：数量の表示切替、変更の強調表示",
     "logos": "ロゴ",
-    "logosTitle": "帳票のロゴを設定します（標準またはカスタムロゴ、左／右）",
+    "logosTitle": "帳票のロゴを設定します（左／右）",
     "logosModalTitle": "帳票ロゴ",
     "propsModalTitle": "帳票プロパティ",
     "propShowQuantities": "数量を表示",

@@ -1,0 +1,52 @@
+/* Your own company (#197 follow-up). Plain: label above the field, no decoration. */
+.company-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.company-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.company-field label {
+  font-size: 11px;
+  color: var(--theme-text-secondary, var(--theme-text-muted));
+}
+
+.company-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 5px 8px;
+  font-size: 12px;
+  font-family: var(--oa-font-body);
+  background: var(--theme-dialog-input-bg, var(--theme-grid-input-bg));
+  color: var(--theme-dialog-input-text, var(--theme-text));
+  border: 1.5px solid var(--theme-dialog-input-border, var(--theme-border));
+  border-radius: 4px;
+  outline: none;
+}
+
+.company-field input:focus {
+  border-color: var(--theme-focus-color);
+}
+
+.company-fields__pair {
+  display: flex;
+  gap: 8px;
+}
+
+.company-fields__pair:not(.company-fields__pair--even) .company-field:first-child {
+  flex: 0 0 110px;
+}
+
+/* Project details: the line below the fields about the default for new estimates. */
+.company-card__default {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--theme-text-secondary);
+}

@@ -9,6 +9,9 @@
     "spreadsheet": "Hoja de cálculo",
     "tekstopmaak": "Formato de texto"
   },
+  "find": {
+    "label": "Buscar en el presupuesto"
+  },
   "home": {
     "clipboard": "Portapapeles",
     "paste": "Pegar",
@@ -144,7 +147,7 @@
     "properties": "Propiedades",
     "propertiesTitle": "Propiedades del informe: mediciones sí/no, resaltado de cambios",
     "logos": "Logotipos",
-    "logosTitle": "Configurar los logotipos de los informes (estándar o personalizado, izquierda/derecha)",
+    "logosTitle": "Configurar los logotipos de los informes (izquierda/derecha)",
     "logosModalTitle": "Logotipos del informe",
     "propsModalTitle": "Propiedades del informe",
     "propShowQuantities": "Mostrar mediciones",

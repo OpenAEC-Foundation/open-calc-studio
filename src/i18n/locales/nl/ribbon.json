@@ -9,6 +9,9 @@
     "spreadsheet": "Spreadsheet",
     "tekstopmaak": "Tekstopmaak"
   },
+  "find": {
+    "label": "Zoeken in begroting"
+  },
   "home": {
     "clipboard": "Klembord",
     "paste": "Plakken",
@@ -144,7 +147,7 @@
     "properties": "Eigenschappen",
     "propertiesTitle": "Rapport-eigenschappen: hoeveelheden aan/uit, wijzigingsmarkeringen",
     "logos": "Logo's",
-    "logosTitle": "Logo's voor de rapportage instellen (standaard of eigen logo links/rechts)",
+    "logosTitle": "Logo's voor de rapportage instellen (links/rechts)",
     "logosModalTitle": "Logo's rapportage",
     "propsModalTitle": "Rapport-eigenschappen",
     "propShowQuantities": "Hoeveelheden tonen",

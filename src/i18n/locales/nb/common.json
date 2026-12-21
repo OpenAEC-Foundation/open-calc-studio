@@ -454,7 +454,14 @@
     "countryNone": "Ikke angitt",
     "countrySearch": "Skriv inn et land",
     "countryNoMatch": "Fant ikke noe land",
-    "countryNoTax": "Ingen kjent nasjonal {{taxName, tax:mva.}}-sats for {{country}}: {{taxName, tax:mva.}}-radene forblir uendret. Prisbiblioteket og valutaen følger likevel landet."
+    "countryNoTax": "Ingen kjent nasjonal {{taxName, tax:mva.}}-sats for {{country}}: {{taxName, tax:mva.}}-radene forblir uendret. Prisbiblioteket og valutaen følger likevel landet.",
+    "yourCompany": "Firmaet ditt",
+    "companyStreet": "Adresse",
+    "companyPostalCode": "Postnummer",
+    "companyCity": "Poststed",
+    "companyDefaultsHelp": "Nye kalkyler starter med disse opplysningene. Du kan endre dem per kalkyle i Prosjektopplysninger.",
+    "companyFillFromDefaults": "Bruk firmaet fra Innstillinger",
+    "companyRemember": "Husk endringer i Prosjektopplysninger for nye kalkyler"
   },
   "contract": {
     "title": "Kontrakt",
@@ -474,7 +481,9 @@
     "left": "Logo til venstre",
     "right": "Logo til høyre",
     "choose": "Velg logo",
-    "remove": "Fjern"
+    "remove": "Fjern",
+    "settings": "Innstillinger",
+    "remember": "Bruk disse logoene for nye overslag"
   },
   "chat": {
     "welcome": "Hei! Jeg er **OpenAEC-kalkyleassistenten**, og jeg følger med i kalkylen som er åpen nå. Still et spørsmål («hvilket kapittel er dyrest?») eller gi en instruksjon («øk betongkarene til 14 stk.», «legg til en linje under 21.01 …») — jeg gjør endringene direkte i dokumentet, med angre som sikkerhetsnett. Du kan gjerne stille flere spørsmål samtidig.",
@@ -849,7 +858,20 @@
     },
     "export": {
       "back": "Tilbake til {{format}}",
-      "sourceHelp": "Skriv støttede endringer tilbake til kildefilen."
+      "sourceHelp": "Skriv støttede endringer tilbake til kildefilen.",
+      "gaebX84FileType": "GAEB X84-tilbud",
+      "gaebX83FileType": "GAEB X83-mengdebeskrivelse",
+      "gaebX84PickX83": "Denne kalkylen har ingen GAEB X83 knyttet til seg. Velg den X83-mengdebeskrivelsen tilbudet besvarer.",
+      "gaebX84": "GAEB-tilbud (.x84)",
+      "gaebX84Help": "Priset tilbud på GAEB X83-mengdebeskrivelsen, med postnumre og struktur.",
+      "gaebBidderTitle": "Tilbyder for GAEB-tilbudet",
+      "gaebBidderIntro": "Et GAEB-tilbud oppgir firmaet som leverer det. Disse opplysningene lagres sammen med firmaopplysningene dine.",
+      "gaebPostalCode": "Postnummer",
+      "gaebCity": "By",
+      "gaebExport": "Eksporter tilbud",
+      "gaebBidderCheck": "Tilbudet gis i navnet til:",
+      "gaebBidderChange": "Endre",
+      "gaebWarnings": "Kontroller før du eksporterer:"
     },
     "chat": {
       "apply": "Bruk i kalkylen",
@@ -910,7 +932,8 @@
     },
     "files": {
       "noImporter": "Fant ingen importmodul for .{{extension}}-filer",
-      "openFailed": "Kan ikke åpne filen: {{error}}"
+      "openFailed": "Kan ikke åpne filen: {{error}}",
+      "reading": "Leser inn {{name}}…"
     },
     "summary": {
       "siteCosts": "Rigg og drift",
@@ -949,6 +972,21 @@
       "fileService": {
         "thisFileUsesANewerIfcCalcFormat": "Denne filen bruker et nyere .ifcCalc-format ({{p0}}) enn denne appen støtter (opptil {{p1}}). Oppdater Open Calc Studio for å åpne den."
       },
+      "gaebX84": {
+        "noSource": "Et X84-tilbud trenger den GAEB X83-mengdebeskrivelsen det besvarer. Importer X83 først, eller velg den ved eksport.",
+        "notX83": "Et X84-tilbud kan bare skrives på en GAEB X83-mengdebeskrivelse (denne filen er i fase {{p0}}).",
+        "version": "GAEB DA XML-versjon {{p0}} støttes ikke for X84-eksport (støttet: 3.1, 3.2, 3.3).",
+        "lots": "Denne X83 er delt i partier (LotGrp); X84-eksport av partier støttes ikke ennå.",
+        "bidder": "Et GAEB-tilbud må oppgi tilbyderen. Fyll først ut firmanavn, adresse og by i rapportinnstillingene.",
+        "currency": "X83 er i {{p0}} og kalkylen i {{p1}}. Prisene konverteres ikke; sett først kalkylens valuta til {{p0}}.",
+        "markups": "Påslag og avrunding ({{p0}}%) er fordelt på enhetsprisene; et GAEB-tilbud har bare enhetspriser.",
+        "extraItem": "Post {{p0}} finnes ikke i X83-mengdebeskrivelsen og er ikke med i tilbudet.",
+        "unpriced": "{{p0}} poster har ingen enhetspris og er med i tilbudet uten pris: {{p1}}",
+        "quantity": "Mengden avviker fra X83 ved {{p0}}. Tilbudet bruker utlysningsmengden.",
+        "freeQuantity": "Tilbyderen velger mengden ved {{p0}} (fri mengde), men kalkylen har ingen. Legg inn en mengde der.",
+        "markupItems": "{{p0}} påslagsposter er med i tilbudet med grunnbeløpet, men uten påslagssats.",
+        "addressShortened": "Tilbyderens adresse er lengre enn GAEB tillater (40 tegn) og ble forkortet."
+      },
       "gaebImporter": {
         "notAGAEBDAXMLFile": "Ikke en GAEB DA XML-fil.",
         "gaebExchangePhaseIsNotSupportedAs": "GAEB-utvekslingsfase {{p0}} støttes ikke som mengdebeskrivelse.",
@@ -966,7 +1004,8 @@
         "gaebX84ContainsNoUsableUnitPrices": "GAEB X84 inneholder ingen brukbare enhetspriser.",
         "theEstimateContainsDuplicateItemNumber": "Kalkylen inneholder duplisert postnummer {{p0}}.",
         "gaebX84ItemIsMissingFromThe": "GAEB X84-post {{p0}} mangler i den gjeldende kalkylen. Importer den tilhørende X83-filen først.",
-        "gaebX84ItemHasCalculationLinesDo": "GAEB X84-post {{p0}} har beregningslinjer; ikke overskriv en eksisterende sammensetning med en tilbudspris."
+        "gaebX84ItemHasCalculationLinesDo": "GAEB X84-post {{p0}} har beregningslinjer; ikke overskriv en eksisterende sammensetning med en tilbudspris.",
+        "outsideTotal": "{{p0}} GAEB-poster er alternativer, påløpsposter uten sum eller utelatte poster ({{p1}}). De teller her med i kalkylens sum; et X84-tilbud utelater dem fra sin sum."
       },
       "tradxmlImporter": {
         "tradxmlContainsNoChapters": "TRADXML inneholder ingen kapitler."

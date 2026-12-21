@@ -41,7 +41,8 @@ export const CurrencyPicker: React.FC<{
   shortList?: boolean;
   /** Eigen zoekvolgorde; standaard die van valuta (code eerst). */
   filter?: (options: CurrencyOption[], query: string) => CurrencyOption[];
-}> = ({ id, value, options, onChange, describedBy, texts, shortList = true, filter = filterCurrencyOptions }) => {
+  title?: string;
+}> = ({ id, value, options, onChange, describedBy, title, texts, shortList = true, filter = filterCurrencyOptions }) => {
   const { t } = useTranslation();
   const listId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -147,6 +148,7 @@ export const CurrencyPicker: React.FC<{
         aria-autocomplete="list"
         aria-activedescendant={open && active < rowCount ? optionId(active) : undefined}
         aria-describedby={describedBy}
+        title={title}
         autoComplete="off"
         spellCheck={false}
         placeholder={texts?.search ?? t('projectInfo.currencySearch')}

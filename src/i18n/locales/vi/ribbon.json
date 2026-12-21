@@ -9,6 +9,9 @@
     "spreadsheet": "Trang tính",
     "tekstopmaak": "Định dạng văn bản"
   },
+  "find": {
+    "label": "Tìm trong dự toán"
+  },
   "home": {
     "clipboard": "Bộ nhớ tạm",
     "paste": "Dán",
@@ -144,7 +147,7 @@
     "properties": "Thuộc tính",
     "propertiesTitle": "Thuộc tính báo cáo: bật/tắt khối lượng, tô sáng thay đổi",
     "logos": "Logo",
-    "logosTitle": "Cấu hình logo cho báo cáo (mặc định hoặc logo tùy chỉnh bên trái/phải)",
+    "logosTitle": "Cấu hình logo cho báo cáo (bên trái/phải)",
     "logosModalTitle": "Logo trong báo cáo",
     "propsModalTitle": "Thuộc tính báo cáo",
     "propShowQuantities": "Hiện khối lượng",

@@ -280,7 +280,7 @@ UI-1 laat zien hoe een regel uit norm en capaciteit rekent.
 | **Prod.norm** | Norm per eenheid, bijvoorbeeld uren per m² | rekenregel |
 | **Prod.cap.** | Capaciteit, de deler van de norm | rekenregel |
 | **Hoeveelheid** | Regel: Aantal × norm ÷ capaciteit. Post: het aantal | post (wijzigt het aantal) |
-| **Verr.** | V verrekenbaar, A aanbod, N niet verrekenbaar, F fictief | hoofdstuk |
+| **Verrekenbaarheid** | V verrekenbaar, A aanbod, N niet verrekenbaar, F fictief | hoofdstuk |
 | **Prijs/middel** | Prijs per eenheid middel; op een post de eigen prijs | rekenregel, post |
 | **Eenheidsprijs** | Regel: het bedrag van de regel. Begrotingspost: bedrag ÷ aantal. Bewakingspost: som van de regels | — |
 | **Bedrag** | Post en hoofdstuk: som van alles eronder; leeg op een rekenregel | — |
@@ -523,13 +523,37 @@ Meetregels horen bij een begrotingspost of een bewakingspost. Je hebt ze in de w
 - Een regel met één ingevuld vak telt dat getal zoals je het typte.
 - Typ een negatief getal voor een aftrek, zoals een kozijnsparing in een wand.
 - De **Som** van alle regels wordt de hoeveelheid van de post.
-- Onder **Vorm** kies je een driehoek, cirkel, cilinder en andere vormen. Elke vorm telt maal het aantal; bij ronde vormen vul je de diameter in bij **Lengte**.
+- Onder **Regeltype** kies je een driehoek, cirkel, cilinder en andere vormen. Elke vorm telt maal het aantal; bij ronde vormen vul je de diameter in bij **Lengte**.
 - Typ een regelformule zoals `=a*b*c/2` in de omschrijving: a is het aantal, b de lengte, c de breedte en d de hoogte.
-- Typ `=` in een vak en klik op een vak van deze of een andere post om ernaar te verwijzen.
+- Typ `=` in een vak om te rekenen met andere regels of posten; zie hieronder.
 
 Je kunt een blok uit Excel in de regels plakken: de kolommen worden gelezen als omschrijving, aantal, lengte, breedte en hoogte.
 
 Verander je de hoeveelheid van de post met de hand, dan zie je een waarschuwing dat die afwijkt van de som van de regels. Klik op **Totaal overnemen** om de som weer te gebruiken.
+
+### Toeslag, zoals zaagverlies
+
+Wil je een percentage bovenop de regels, zoals 10% zaagverlies op een balklaag, gebruik dan een toeslagregel.
+
+1. Voeg onder de regels een nieuwe regel toe.
+2. Klik op het knopje **Regeltype** vóór de omschrijving en kies **Toeslag %**.
+3. Bij **Aant.** staat al 10%. Voor 20% typ je `20` of `20%`.
+
+De regel telt dat percentage van alle gewone regels erboven op. Een aftrek, zoals een sparing, gaat er eerst af. Bij `10 % van 44,00 m` staat er 4,40 bij **Uitkomst**. Is de som erboven nul, dan komt er niets bij. Verander je een regel erboven, dan rekent de toeslag vanzelf mee. Tussentotalen en andere toeslagregels tellen niet mee, dus 10% zaagverlies en 5% overlap gaan allebei over dezelfde som.
+
+### Rekenen met andere regels
+
+Typ `=` in een vak en klik op wat je wilt gebruiken. De verwijzing komt tussen haken in het vak, en rekent mee als de bron verandert.
+
+| Je klikt op | In het vak | Betekent |
+|---|---|---|
+| een vak van deze post | `[R1.L]` | de lengte van regel 1 |
+| de **Uitkomst** van een regel | `[R3]` | wat regel 3 oplevert |
+| een andere post | `[21.01.003]` | de hoeveelheid van die post |
+
+Sleep over vakken of uitkomsten om ze op te tellen: dat geeft `=SUM([R1]:[R3])`. Shift-klik werkt ook. `MIN` en `MAX` typ je zelf. Lege vakken en regels met alleen een omschrijving tellen niet mee.
+
+Hoort de factor bij elke regel apart, gebruik dan een eigen kolom. Klik op **+** in de kop van het tabelletje, geef de kolom een naam zoals *Verlies* en vul per regel een factor in, zoals `1,1`. Een eigen kolom vermenigvuldigt de uitkomst van de regel. Een post heeft hoogstens vier eigen kolommen.
 
 ### Decimalen
 
@@ -691,7 +715,7 @@ Het paneel is in groepen verdeeld, en de groep bepaalt wat er met het bestand ge
 | **GAEB DA XML (.x83)** | Duitse bestekken |
 | **XPWE / XC4** | Italiaanse en Tsjechische begrotingen; het bronbestand blijft bewaard, zodat je ernaar terug kunt exporteren |
 
-**In de open begroting** voegt toe aan de begroting die je open hebt. **GAEB-aanbieding (.x84)** zet biedprijzen in het geopende X83-bestek, dus open dat eerst.
+**In de open begroting** voegt toe aan de begroting die je open hebt. **GAEB-aanbieding (.x84)** zet biedprijzen in het geopende X83-bestek, dus open dat eerst. Een geïmporteerde X83 blijft in je begrotingsbestand; die heb je nodig voor je eigen aanbieding, zie [Bestanden exporteren](#bestanden-exporteren).
 
 **Prijsbibliotheek** bewaart een prijslijst op deze computer voor elke begroting, zonder een begroting te maken: **Prijslijst (Excel / CSV / JSON / BC3)**, **Prijslijst (ZSX)** en **Prijscatalogus (BMEcat/DICO)**. Zie [Prijsbibliotheken](#prijsbibliotheken).
 
@@ -766,10 +790,22 @@ Met **Bestand › Exporteren** geef je je begroting door aan iemand die met een 
 | **Export Inschrijfstaat (.xlsx)** | Een Excel-werkmap met de geprijsde staat, om te versturen of in Excel te bewerken |
 | **CUF-XML** | Het Nederlandse uitwisselformaat voor calculaties, te lezen door Ibis, Kraan, ArchiCalc en WpCalc. De aanbevolen keuze voor uitwisseling in Nederland |
 | **FIEBDC-3 (.bc3)** | Het Spaanse uitwisselformaat, met hoofdstukken, partida's en decomposities |
+| **GAEB-aanbieding (.x84)** | Een geprijsde aanbieding voor een Duitse aanbesteding: jouw eenheidsprijzen op het GAEB X83-bestek dat je kreeg |
 | **ÖNORM A 2063 (.onlv)** | Het Oostenrijkse uitwisselformaat, met Leistungsgruppen, subgroepen en posities |
 | **IBIS-TRAD XML** | Experimenteel: alleen de basisstructuur |
 | **RAW RSX** | Grond-, weg- en waterbouw (CROW GWW); beperkt |
 | **WPCalc (.calc)** | Een WPCalc-database voor uitwisseling met WpCalc. Alleen in de desktop-app |
+
+### Een GAEB-aanbieding (.x84)
+
+Een Duitse aanbesteding komt als GAEB X83-bestand. Importeer het via **Bestand › Importeren › GAEB DA XML**, prijs de posten en kies dan **GAEB-aanbieding (.x84)**. Open Calc Studio bewaart de X83 in je begrotingsbestand, zodat de aanbieding precies zijn positienummers, volgorde en indeling krijgt.
+
+- Voor de export toont een venster de inschrijver: jouw bedrijf uit **Projectgegevens** of **Voorkeuren**. Klopt het, klik dan op **Aanbieding exporteren**, of op **Wijzigen** om het aan te passen. Een GAEB-aanbieding moet bedrijfsnaam, adres, postcode en plaats noemen; ontbreekt er een, dan vraagt het venster erom. Wat je invult wordt bij je bedrijfsgegevens bewaard. Daaronder toont het venster wat je moet nalopen, zoals posten zonder prijs, voordat je op **Aanbieding exporteren** klikt.
+- Je opslagen (AK, W&R, afronding) worden naar rato over de eenheidsprijzen verdeeld. Een GAEB-aanbieding kent alleen eenheidsprijzen.
+- Alternatieven, stelposten zonder totaal en vervallen posten krijgen een prijs, maar tellen niet mee in het totaal van de aanbieding.
+- Posten zonder prijs staan zonder prijs in de aanbieding; de melding na de export noemt ze.
+- Toeslagposten (Zuschlagspositionen) krijgen hun grondslag, maar geen toeslagpercentage.
+- Een begroting die is ingelezen voordat deze keuze bestond, heeft geen X83 in zich. De export vraagt dan om het X83-bestand.
 
 Is de begroting ingelezen uit een XPWE- of XC4-bestand, dan verschijnt er een extra keuze **Terug naar XPWE** of **Terug naar XC4**. Die schrijft de ondersteunde wijzigingen terug in het bronbestand.
 
@@ -855,7 +891,7 @@ Heeft de begroting varianten, dan toont het rapport alleen de gekozen variant. Z
 In de groep **Weergave**:
 
 - **A4**, **A3**, **Letter** of **Tabloid**, en **Staand** of **Liggend**, bepalen het papier.
-- **Logo's** stelt het logo links en rechts in de koptekst in: het standaardlogo of je eigen logo.
+- **Logo's** stelt je eigen logo's in (PNG, JPG of WebP). Het rechter logo staat rechtsboven op elk rapport; het linker logo komt alleen op Bouw 1. De logo's worden met de begroting bewaard. Met het tandwieltje in het venster kun je ze ook voor nieuwe begrotingen gebruiken.
 - **Eigenschappen** opent de rapport-eigenschappen.
 
 In **Rapport-eigenschappen** kies je:
@@ -1176,6 +1212,11 @@ Open **Voorkeuren** onderaan de navigatie links, via **Bestand › Voorkeuren**,
 - **Thema**: **Systeem** volgt de licht- of donkerinstelling van je computer. Je kunt ook kiezen voor **Licht**, **Donker**, **Blueprint**, **Hoog contrast donker** of **Hoog contrast licht**.
 - **Chatknop rechtsonder tonen**: zet dit uit als je de assistent niet gebruikt. Hij blijft bereikbaar via **Prompt & Begroot** (zie [De calculatieassistent](#de-calculatieassistent)).
 
+**Bedrijf**
+
+- Je eigen bedrijf: naam, adres, postcode, plaats, telefoon en e-mail. Elke nieuwe begroting start met deze gegevens. Rapporten en uitwisselbestanden, zoals een GAEB-aanbieding, gebruiken ze.
+- **Wijzigingen in Projectgegevens onthouden voor nieuwe begrotingen** (staat standaard aan): pas je je bedrijf aan in een begroting, dan wordt dat ook het bedrijf hier. Zet het uit als je soms een begroting maakt voor een ander bedrijf.
+
 **Over** toont het versienummer; handig als je een probleem meldt.
 
 Alles groter of kleiner maken doe je met de zoom in de statusbalk; zie [Je weg vinden](#je-weg-vinden-weergaven-werkplekken-en-zoom).
@@ -1191,6 +1232,12 @@ Het land bepaalt de prijsbibliotheek, de valuta en de btw van deze begroting. El
 **Valuta** verandert alleen hoe bedragen worden getoond: bedragen worden niet omgerekend.
 
 In hetzelfde venster vul je ook projectnaam en -nummer, opdrachtgever en rapportdatum in, en de **Projectkengetallen** zoals de BVO. Het aantal decimalen voor meetregels stel je daar in onder **Afmetingenstaat** (zie [Afmetingenstaat](#meetregels)).
+
+### Jouw bedrijf in één begroting
+
+In **Projectgegevens** staat onder **Contract** het blok **Jouw bedrijf**. Het is eerst ingeklapt. Het toont het bedrijf van deze begroting. Een nieuwe begroting krijgt het bedrijf uit **Voorkeuren**. Wat je hier aanpast wordt ook onthouden voor nieuwe begrotingen, tenzij je dat in **Voorkeuren › Bedrijf** hebt uitgezet.
+
+Heeft deze begroting geen bedrijf, bijvoorbeeld in een bestand uit een oudere versie, dan biedt het blok **Bedrijf uit Voorkeuren gebruiken** aan.
 
 ## Inloggen en OpenAEC Cloud
 

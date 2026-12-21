@@ -9,6 +9,9 @@
     "spreadsheet": "Arkusz",
     "tekstopmaak": "Formatowanie tekstu"
   },
+  "find": {
+    "label": "Szukaj w kosztorysie"
+  },
   "home": {
     "clipboard": "Schowek",
     "paste": "Wklej",
@@ -146,7 +149,7 @@
     "properties": "Właściwości",
     "propertiesTitle": "Właściwości raportu: ilości wł./wył., wyróżnianie zmian",
     "logos": "Logo",
-    "logosTitle": "Skonfiguruj logo w raportach (standardowe lub własne, po lewej/prawej)",
+    "logosTitle": "Skonfiguruj logo w raportach (po lewej/prawej)",
     "logosModalTitle": "Logo w raportach",
     "propsModalTitle": "Właściwości raportu",
     "propShowQuantities": "Pokaż ilości",

@@ -23,6 +23,10 @@
  * Verdwijnt het begin of het eind, dan krimpt de reeks naar de regel ernaast
  * (`shrinkRanges`). De functienamen zijn in elke taal Engels; tussen de
  * delen staat een `;` (een `,` mag ook getypt worden).
+ *
+ * De uitkomst van een hele regel (#198): `[R3]`, bewaard als
+ * `{r:<regel-id>:result}`, en een reeks daarvan `=SUM([R1]:[R4])`. Zo telt
+ * een regel "Zaagverlies 10%" met aantal 0,1 de regels erboven op.
  */
 import type { CostItem, MeasurementCell, MeasurementColumn, MeasurementLine } from '@/types/costModel';
 import { parseFormulaNumber } from '@/utils/numericInput';
@@ -31,7 +35,13 @@ import {
   MEASUREMENT_COLUMN_KEYS,
   MEASUREMENT_DECIMALS,
   MEASUREMENT_FIELDS,
+  applySurcharges,
   cellValue,
+  hasSurchargeLines,
+  isSurchargeLine,
+  lineValue,
+  sumMeasurementValues,
+  withSurchargeBase,
   columnNameKey,
   measurementCells,
   measurementSum,
@@ -40,17 +50,27 @@ import {
 } from './measurementLines';
 
 /**
+ * Waar een verwijzing naar een regel naar wijst: een vak (een vaste maat of
+ * een eigen kolom, #139) of de uitkomst van de hele regel (`result`, #198).
+ */
+export type ReferenceField = MeasurementCell | 'result';
+
+/** De uitkomst van een hele regel (#198): `[R3]`. */
+export const LINE_RESULT = 'result' as const;
+
+/**
  * Een vak is een vaste maat of een eigen kolom van de post (#139, `e`–`h`).
- * Naar een eigen kolom wordt verwezen met zijn naam: `[R1.Verlies]`.
+ * Naar een eigen kolom wordt verwezen met zijn naam: `[R1.Verlies]`; naar de
+ * uitkomst van een regel zonder vak: `[R3]` (#198).
  */
 export type ReferenceTarget =
-  | { kind: 'line'; lineId: string; field: MeasurementCell }
+  | { kind: 'line'; lineId: string; field: ReferenceField }
   | { kind: 'post'; itemId: string };
 
-/** Eén vak van een meetregel. */
+/** Eén vak van een meetregel, of de uitkomst van de regel. */
 export interface LineCell {
   lineId: string;
-  field: MeasurementCell;
+  field: ReferenceField;
 }
 
 /** Alle vakken in volgorde, voor een post waarvan de kolommen niet bekend zijn. */
@@ -82,12 +102,12 @@ export interface ReferenceCodes {
 
 export const DEFAULT_REFERENCE_CODES: ReferenceCodes = { line: 'R', count: 'C', length: 'L', width: 'W', height: 'H' };
 
-const TOKEN = /\{(?:r:([^{}]+):(count|length|width|height|[efgh])|p:([^{}]+))\}/g;
+const TOKEN = /\{(?:r:([^{}]+):(count|length|width|height|result|[efgh])|p:([^{}]+))\}/g;
 
 function targetOf(match: RegExpExecArray | string[]): ReferenceTarget {
   return match[3] !== undefined
     ? { kind: 'post', itemId: match[3] }
-    : { kind: 'line', lineId: match[1], field: match[2] as MeasurementCell };
+    : { kind: 'line', lineId: match[1], field: match[2] as ReferenceField };
 }
 
 /** Of een vakformule verwijzingen bevat. */
@@ -101,7 +121,7 @@ export function formulaReferences(formula: string | undefined): ReferenceTarget[
   return [...formula!.matchAll(TOKEN)].map(targetOf);
 }
 
-const RANGE = /\{r:([^{}]+):(count|length|width|height|[efgh])\}\s*:\s*\{r:([^{}]+):(count|length|width|height|[efgh])\}/g;
+const RANGE = /\{r:([^{}]+):(count|length|width|height|result|[efgh])\}\s*:\s*\{r:([^{}]+):(count|length|width|height|result|[efgh])\}/g;
 /** Of er een reeks in een formule staat (snelle toets vóór RANGE). */
 const hasRange = (formula: string | undefined): boolean => !!formula && /\}\s*:\s*\{/.test(formula);
 
@@ -118,8 +138,8 @@ function cleanFormulaText(text: string): string {
 export function formulaRanges(formula: string | undefined): ReferenceRange[] {
   if (!hasReferences(formula) || !hasRange(formula)) return [];
   return [...formula!.matchAll(RANGE)].map((m) => ({
-    from: { lineId: m[1], field: m[2] as MeasurementCell },
-    to: { lineId: m[3], field: m[4] as MeasurementCell },
+    from: { lineId: m[1], field: m[2] as ReferenceField },
+    to: { lineId: m[3], field: m[4] as ReferenceField },
   }));
 }
 
@@ -137,8 +157,8 @@ export function formulaParts(formula: string | undefined): FormulaPart[] {
       // Het begin van de reeks levert de reeks op, het eind slaan we over.
       if (m.index === range.index) {
         parts.push({ kind: 'range', range: {
-          from: { lineId: range[1], field: range[2] as MeasurementCell },
-          to: { lineId: range[3], field: range[4] as MeasurementCell },
+          from: { lineId: range[1], field: range[2] as ReferenceField },
+          to: { lineId: range[3], field: range[4] as ReferenceField },
         } });
       } else r++;
       continue;
@@ -164,8 +184,16 @@ export function rangeCells(
   const i = all.findIndex((l) => l.id === range.from.lineId);
   const j = all.findIndex((l) => l.id === range.to.lineId);
   if (i < 0 || j < 0) return undefined;
-  const fi = order.indexOf(range.from.field);
-  const fj = order.indexOf(range.to.field);
+  // Uitkomsten van regels (#198): `[R1]:[R4]`. Een uitkomst en een vak door elkaar is geen reeks.
+  const fromResult = range.from.field === LINE_RESULT;
+  if (fromResult !== (range.to.field === LINE_RESULT)) return undefined;
+  if (fromResult) {
+    const results: LineCell[] = [];
+    for (let k = Math.min(i, j); k <= Math.max(i, j); k++) if (!all[k].subtotal) results.push({ lineId: all[k].id, field: LINE_RESULT });
+    return results;
+  }
+  const fi = order.indexOf(range.from.field as MeasurementCell);
+  const fj = order.indexOf(range.to.field as MeasurementCell);
   // Een kolom die er niet (meer) is: de reeks mist zijn begin of eind.
   if (fi < 0 || fj < 0) return undefined;
   const fields = order.slice(Math.min(fi, fj), Math.max(fi, fj) + 1);
@@ -191,12 +219,25 @@ export function postHasReferences(item: Pick<CostItem, 'measurementLines'>): boo
   return !!item.measurementLines?.some((l) => !l.subtotal && lineHasReferences(l));
 }
 
+/**
+ * Of een post doorgerekend moet worden: verwijzingen, of toeslagregels (#198)
+ * die de regels erboven volgen.
+ */
+const needsResolve = (item: Pick<CostItem, 'measurementLines'>): boolean => postHasReferences(item) || hasSurchargeLines(item);
+
 const isPost = (item: CostItem | undefined): item is CostItem =>
   !!item && (item.rowType === 'begrotingspost' || item.rowType === 'bewakingspost');
 
-/** Of de post dit vak heeft: een vaste maat altijd, een eigen kolom alleen als hij er (nog) is. */
-const hasCell = (post: Pick<CostItem, 'measurementColumns'>, field: MeasurementCell): boolean =>
-  MEASUREMENT_FIELDS.includes(field as never) || !!post.measurementColumns?.some((c) => c.key === field);
+/** Of de post dit vak heeft: een vaste maat en de uitkomst altijd, een eigen kolom alleen als hij er (nog) is. */
+const hasCell = (post: Pick<CostItem, 'measurementColumns'>, field: ReferenceField): boolean =>
+  field === LINE_RESULT || MEASUREMENT_FIELDS.includes(field as never) || !!post.measurementColumns?.some((c) => c.key === field);
+
+/**
+ * Een regel zonder enig getal en zonder regelformule: een opmerking. Zijn
+ * uitkomst telt in een reeks niet mee (voor MIN en MAX), net als een leeg vak.
+ */
+const isBlankLine = (line: MeasurementLine): boolean =>
+  !line.expression && ALL_CELLS.every((f) => cellValue(line, f) == null && !line.formulas?.[f]);
 
 /** Getal zonder exponent ("1e-7" leest de rekenaar niet). */
 function plainNumber(n: number): string {
@@ -212,7 +253,7 @@ type FormulaToken =
 
 /** De bewaarde formule (punt als decimaalteken) in stukjes; `null` bij iets onbekends. */
 function tokenizeFormula(body: string): FormulaToken[] | null {
-  const ref = /\{(?:r:([^{}]+):(count|length|width|height|[efgh])|p:([^{}]+))\}/y;
+  const ref = /\{(?:r:([^{}]+):(count|length|width|height|result|[efgh])|p:([^{}]+))\}/y;
   const num = /\d+(?:\.\d*)?|\.\d+/y;
   const word = /[A-Za-z]+/y;
   const tokens: FormulaToken[] = [];
@@ -359,7 +400,8 @@ export interface ReferenceContext {
 }
 
 /** De code van een vak in een verwijzing: die van de maat ("L"), of de naam van de eigen kolom (#139). */
-function cellCode(field: MeasurementCell, codes: ReferenceCodes, columns: readonly MeasurementColumn[] | undefined): string | undefined {
+function cellCode(field: ReferenceField, codes: ReferenceCodes, columns: readonly MeasurementColumn[] | undefined): string | undefined {
+  if (field === LINE_RESULT) return undefined;
   if (MEASUREMENT_FIELDS.includes(field as never)) return codes[field as keyof ReferenceCodes];
   return columns?.find((c) => c.key === field)?.name;
 }
@@ -373,16 +415,18 @@ function cellByCode(code: string, codes: ReferenceCodes, columns: readonly Measu
 
 /**
  * De code van een regelverwijzing zoals de gebruiker hem ziet ("[R1.L]",
- * "[R1.Verlies]"), of undefined als de regel of de eigen kolom er niet is.
+ * "[R1.Verlies]", of "[R1]" voor de uitkomst van de regel), of undefined als
+ * de regel of de eigen kolom er niet is.
  */
 export function lineReferenceLabel(
   lines: readonly Pick<MeasurementLine, 'id'>[] | undefined,
   lineId: string,
-  field: MeasurementCell,
+  field: ReferenceField,
   codes: ReferenceCodes,
   columns?: readonly MeasurementColumn[],
 ): string | undefined {
   const index = (lines ?? []).findIndex((l) => l.id === lineId);
+  if (field === LINE_RESULT) return index < 0 ? undefined : `[${codes.line}${index + 1}]`;
   const code = cellCode(field, codes, columns);
   return index < 0 || !code ? undefined : `[${codes.line}${index + 1}.${code}]`;
 }
@@ -445,6 +489,8 @@ export function displayToFormula(
   const lines = ctx.post.measurementLines ?? [];
   // Na het regelnummer de code van de maat, of de naam van een eigen kolom (#139, mag spaties hebben).
   const linePattern = new RegExp(`^${escapeRegExp(ctx.codes.line)}\\s*(\\d+)\\s*[.:]\\s*(.+)$`, 'iu');
+  // Alleen de regel (#198): de uitkomst van de hele regel, `[R3]`.
+  const resultPattern = new RegExp(`^${escapeRegExp(ctx.codes.line)}\\s*(\\d+)$`, 'iu');
   const posts = ctx.items.filter(isPost);
 
   let out = '';
@@ -457,6 +503,15 @@ export function displayToFormula(
     const ref = m[1].trim();
     const keptToken = kept.get(`[${ref.replace(/\s+/g, '')}]`);
     if (keptToken) { out += keptToken; continue; }
+    const resultMatch = resultPattern.exec(ref);
+    if (resultMatch) {
+      const line = lines[Number(resultMatch[1]) - 1];
+      if (!line || line.subtotal) return { error: 'unknown', ref: m[0] };
+      // De eigen regel: zijn uitkomst hangt van dit vak af.
+      if (line.id === cell.lineId) return { error: 'self', ref: m[0] };
+      out += `{r:${line.id}:${LINE_RESULT}}`;
+      continue;
+    }
     const lineMatch = linePattern.exec(ref);
     const field = lineMatch ? cellByCode(lineMatch[2], ctx.codes, ctx.post.measurementColumns) : undefined;
     if (lineMatch && field) {
@@ -475,6 +530,8 @@ export function displayToFormula(
   const rest = canonicalSegment(trimmed.slice(last), ctx.decimal);
   if (rest === null) return { error: 'invalid' };
   out += rest;
+  // Een reeks van een uitkomst (`[R1]`) naar een vak (`[R2.L]`) of andersom betekent niets (#198).
+  if (formulaRanges(out).some((r) => (r.from.field === LINE_RESULT) !== (r.to.field === LINE_RESULT))) return { error: 'invalid' };
   // Klopt de vorm? Elke verwijzing als 1 (of 2, voor een deling door een verschil).
   if (evaluateReferenceFormula(out, () => 1, () => [1]) === null && evaluateReferenceFormula(out, () => 2, () => [2]) === null) {
     return { error: 'invalid' };
@@ -532,7 +589,7 @@ function functionCommasToSemicolons(text: string): string {
 
 // Sleutels voor de rekengraaf; het teken U+0001 komt niet in een id voor, zodat een post-id als "p" niet botst.
 const SEP = '\u0001';
-const fieldKey = (postId: string, lineId: string, field: MeasurementCell) => `F${SEP}${postId}${SEP}${lineId}${SEP}${field}`;
+const fieldKey = (postId: string, lineId: string, field: ReferenceField) => `F${SEP}${postId}${SEP}${lineId}${SEP}${field}`;
 const postKey = (postId: string) => `P${SEP}${postId}`;
 
 /**
@@ -544,7 +601,7 @@ const postKey = (postId: string) => `P${SEP}${postId}`;
  * dezelfde lijst terug.
  */
 export function resolveMeasurementReferences(items: CostItem[], decimals: number = MEASUREMENT_DECIMALS): CostItem[] {
-  if (!items.some(postHasReferences)) return items;
+  if (!items.some(needsResolve)) return items;
   const byId = new Map(items.map((i) => [i.id, i]));
   const fieldValues = new Map<string, number>();
   const postQuantities = new Map<string, number>();
@@ -553,7 +610,7 @@ export function resolveMeasurementReferences(items: CostItem[], decimals: number
   // laatste waarde; anders liep de waarde bij elke herberekening verder op.
   const cyclic = new Set<string>();
   for (const post of items) {
-    if (!isPost(post) || !postHasReferences(post)) continue;
+    if (!isPost(post) || !needsResolve(post)) continue;
     for (const line of post.measurementLines!) {
       if (line.subtotal) continue;
       for (const field of measurementCells(post)) {
@@ -565,7 +622,7 @@ export function resolveMeasurementReferences(items: CostItem[], decimals: number
   const quantityOf = (postId: string): number | undefined => {
     const post = byId.get(postId);
     if (!isPost(post)) return undefined;
-    if (!postHasReferences(post)) return post.quantity ?? 0;
+    if (!needsResolve(post)) return post.quantity ?? 0;
     const memo = postQuantities.get(postId);
     if (memo !== undefined) return memo;
     const key = postKey(postId);
@@ -578,11 +635,12 @@ export function resolveMeasurementReferences(items: CostItem[], decimals: number
     return q;
   };
 
-  const fieldOf = (post: CostItem, lineId: string, field: MeasurementCell): number | undefined => {
+  const fieldOf = (post: CostItem, lineId: string, field: ReferenceField): number | undefined => {
     const line = post.measurementLines?.find((l) => l.id === lineId);
     if (!line || line.subtotal) return undefined;
     // Een eigen kolom die weggehaald is (#139): een ontbrekende bron.
     if (!hasCell(post, field)) return undefined;
+    if (field === LINE_RESULT) return resultOf(post, line);
     const formula = line.formulas?.[field];
     if (!hasReferences(formula)) return cellValue(line, field) ?? 0;
     const key = fieldKey(post.id, lineId, field);
@@ -599,8 +657,9 @@ export function resolveMeasurementReferences(items: CostItem[], decimals: number
         const values: number[] = [];
         for (const cell of cells) {
           const source = post.measurementLines!.find((l) => l.id === cell.lineId)!;
-          // Een leeg vak telt niet mee (voor MIN en MAX), zoals in Excel.
-          if (cellValue(source, cell.field) == null && !hasReferences(source.formulas?.[cell.field])) continue;
+          // Een leeg vak telt niet mee (voor MIN en MAX), zoals in Excel; een opmerkingsregel ook niet (#198).
+          if (cell.field === LINE_RESULT ? isBlankLine(source)
+            : cellValue(source, cell.field) == null && !hasReferences(source.formulas?.[cell.field])) continue;
           const cv = fieldOf(post, cell.lineId, cell.field);
           if (cv === undefined) return undefined;
           values.push(cv);
@@ -615,8 +674,8 @@ export function resolveMeasurementReferences(items: CostItem[], decimals: number
     return value;
   };
 
-  /** De regels van een post met de vakken met verwijzing opnieuw uitgerekend. */
-  const linesOf = (post: CostItem): MeasurementLine[] => (post.measurementLines ?? []).map((line) => {
+  /** Een regel met de vakken met verwijzing opnieuw uitgerekend. */
+  const resolvedLine = (post: CostItem, line: MeasurementLine): MeasurementLine => {
     if (line.subtotal) return line;
     let next = line;
     for (const field of measurementCells(post)) {
@@ -626,11 +685,40 @@ export function resolveMeasurementReferences(items: CostItem[], decimals: number
       if (v !== undefined && (old == null || !sameQuantity(v, old))) next = withCellValue(next, field, v);
     }
     return next;
-  });
+  };
+
+  /**
+   * De uitkomst van een hele regel (#198), met zijn vakken doorgerekend.
+   * Hangt de regel via een kring van zichzelf af (alleen uit een bestand van
+   * buiten), dan telt zijn laatste uitkomst.
+   */
+  const resultOf = (post: CostItem, line: MeasurementLine): number => {
+    const key = fieldKey(post.id, line.id, LINE_RESULT);
+    const memo = fieldValues.get(key);
+    if (memo !== undefined) return memo;
+    if (visiting.has(key)) return lineValue(line, decimals);
+    visiting.add(key);
+    let value: number;
+    if (isSurchargeLine(line)) {
+      // Een toeslagregel (#198): zijn percentage van de gewone regels erboven.
+      const lines = post.measurementLines!;
+      const above = lines.slice(0, lines.indexOf(line)).filter((l) => !l.subtotal && !isSurchargeLine(l));
+      value = lineValue(withSurchargeBase(line, sumMeasurementValues(above.map((l) => resultOf(post, l)), decimals)), decimals);
+    } else {
+      value = lineValue(resolvedLine(post, line), decimals);
+    }
+    visiting.delete(key);
+    fieldValues.set(key, value);
+    return value;
+  };
+
+  /** De regels van een post met de vakken met verwijzing opnieuw uitgerekend. */
+  const linesOf = (post: CostItem): MeasurementLine[] =>
+    applySurcharges((post.measurementLines ?? []).map((line) => resolvedLine(post, line)), decimals);
 
   const changed = new Map<string, { lines: MeasurementLine[]; oldQty: number | null; newQty: number }>();
   for (const post of items) {
-    if (!isPost(post) || !postHasReferences(post)) continue;
+    if (!isPost(post) || !needsResolve(post)) continue;
     const lines = linesOf(post);
     const newQty = quantityOf(post.id) ?? measurementSum(lines, decimals);
     const linesChanged = lines.some((l, i) => l !== post.measurementLines![i]);
@@ -743,8 +831,20 @@ function reachesItself(byId: Map<string, CostItem>, postId: string, lineId: stri
         .filter((f) => hasReferences(l.formulas?.[f]))
         .map((f) => fieldKey(post.id, l.id, f))));
     }
-    const [, pId, lId, f] = key.split(SEP) as [string, string, string, MeasurementCell];
+    const [, pId, lId, f] = key.split(SEP) as [string, string, string, ReferenceField];
     const post = byId.get(pId);
+    // De uitkomst van een regel (#198) hangt af van de vakken met verwijzing in die regel.
+    if (f === LINE_RESULT) {
+      const lines = post?.measurementLines ?? [];
+      const index = lines.findIndex((l) => l.id === lId);
+      const line = lines[index];
+      if (!post || !line || line.subtotal) return [];
+      // Een toeslagregel hangt af van de uitkomsten van de gewone regels erboven.
+      if (isSurchargeLine(line)) {
+        return lines.slice(0, index).filter((l) => !l.subtotal && !isSurchargeLine(l)).map((l) => fieldKey(pId, l.id, LINE_RESULT));
+      }
+      return measurementCells(post).filter((c) => hasReferences(line.formulas?.[c])).map((c) => fieldKey(pId, lId, c));
+    }
     const formula = post?.measurementLines?.find((l) => l.id === lId)?.formulas?.[f];
     return lineDependencies(formula, post)
       .map((t) => (t.kind === 'post' ? postKey(t.itemId) : fieldKey(pId, t.lineId, t.field)));
@@ -851,12 +951,12 @@ export function referencedCellsInText(
   columns?: readonly MeasurementColumn[],
 ): Set<string> {
   const cells = new Set<string>();
-  // De code van een maat, of de naam van een eigen kolom (#139).
-  const ref = String.raw`\[\s*${escapeRegExp(codes.line)}\s*(\d+)\s*[.:]\s*([^\]]+?)\s*\]`;
+  // De code van een maat, of de naam van een eigen kolom (#139); zonder code de uitkomst van de regel (#198).
+  const ref = String.raw`\[\s*${escapeRegExp(codes.line)}\s*(\d+)\s*(?:[.:]\s*([^\]]+?))?\s*\]`;
   const pattern = new RegExp(String.raw`${ref}(?:\s*:\s*${ref})?`, 'giu');
-  const cellOf = (nr: string, code: string): LineCell | undefined => {
+  const cellOf = (nr: string, code: string | undefined): LineCell | undefined => {
     const line = lines[Number(nr) - 1];
-    const field = cellByCode(code, codes, columns);
+    const field = code === undefined ? LINE_RESULT : cellByCode(code, codes, columns);
     return line && field ? { lineId: line.id, field } : undefined;
   };
   for (const m of text.matchAll(pattern)) {

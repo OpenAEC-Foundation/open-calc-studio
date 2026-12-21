@@ -21,6 +21,7 @@
  */
 
 import type { CostItem, CostSchedule, CompanyInfo } from '@/types/costModel';
+import { companyPostalLine } from '@/services/company/companyDetails';
 
 function spaceOutTitle(text: string): string {
   return text.split('').join(' ');
@@ -78,7 +79,7 @@ export function buildInschrijfstaatRows(
   // Rows 3-5: Company info
   rows.push(['vk', '', companyInfo?.name || '', '', '', '', '', '', '', '']);
   rows.push(['vk', '', companyInfo?.postalAddress || '', '', '', '', '', '', '', '']);
-  rows.push(['vk', '', companyInfo?.postalCity || '', '', '', '', '', '', '', '']);
+  rows.push(['vk', '', companyPostalLine(companyInfo), '', '', '', '', '', '', '']);
   // Row 6: empty
   rows.push(['vk', '', '', '', '', '', '', '', '', '']);
   // Row 7: Title

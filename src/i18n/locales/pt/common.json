@@ -454,7 +454,14 @@
     "countryNone": "Não definido",
     "countrySearch": "Digite um país",
     "countryNoMatch": "Nenhum país encontrado",
-    "countryNoTax": "Não é conhecida nenhuma taxa de {{taxName, tax:IVA}} nacional para {{country}}: as linhas de {{taxName, tax:IVA}} ficam como estão. A biblioteca de preços e a moeda seguem, no entanto, o país."
+    "countryNoTax": "Não é conhecida nenhuma taxa de {{taxName, tax:IVA}} nacional para {{country}}: as linhas de {{taxName, tax:IVA}} ficam como estão. A biblioteca de preços e a moeda seguem, no entanto, o país.",
+    "yourCompany": "A sua empresa",
+    "companyStreet": "Morada",
+    "companyPostalCode": "Código postal",
+    "companyCity": "Localidade",
+    "companyDefaultsHelp": "Os novos orçamentos começam com estes dados. Pode alterá-los em cada orçamento em Dados da obra.",
+    "companyFillFromDefaults": "Usar a empresa das Definições",
+    "companyRemember": "Lembrar as alterações feitas em Dados da obra para novos orçamentos"
   },
   "contract": {
     "title": "Contrato",
@@ -474,7 +481,9 @@
     "left": "Logótipo à esquerda",
     "right": "Logótipo à direita",
     "choose": "Escolher logótipo",
-    "remove": "Remover"
+    "remove": "Remover",
+    "settings": "Definições",
+    "remember": "Usar estes logótipos nos novos orçamentos"
   },
   "chat": {
     "welcome": "Olá! Sou o **assistente de orçamentação OpenAEC** e acompanho o orçamento que está aberto. Faça uma pergunta («qual é o capítulo mais caro?») ou dê uma instrução («aumenta os tanques de betão para 14 unidades», «acrescenta uma linha por baixo de 21.01…») — aplico as alterações diretamente no documento, com a anulação como rede de segurança. Pode fazer várias perguntas de uma só vez.",
@@ -849,7 +858,20 @@
     },
     "export": {
       "back": "Voltar a {{format}}",
-      "sourceHelp": "Escrever as alterações suportadas de volta no ficheiro de origem."
+      "sourceHelp": "Escrever as alterações suportadas de volta no ficheiro de origem.",
+      "gaebX84FileType": "Proposta GAEB X84",
+      "gaebX83FileType": "Mapa de quantidades GAEB X83",
+      "gaebX84PickX83": "Esta estimativa não tem nenhum X83 GAEB associado. Escolha o mapa de quantidades X83 a que a proposta responde.",
+      "gaebX84": "Proposta GAEB (.x84)",
+      "gaebX84Help": "Proposta com preços sobre o mapa de quantidades GAEB X83, com os seus números de artigo e a sua estrutura.",
+      "gaebBidderTitle": "Proponente da proposta GAEB",
+      "gaebBidderIntro": "Uma proposta GAEB indica a empresa que a submete. Estes dados são guardados com os dados da sua empresa.",
+      "gaebPostalCode": "Código postal",
+      "gaebCity": "Cidade",
+      "gaebExport": "Exportar proposta",
+      "gaebBidderCheck": "A proposta é apresentada em nome de:",
+      "gaebBidderChange": "Alterar",
+      "gaebWarnings": "Verifique antes de exportar:"
     },
     "chat": {
       "apply": "Aplicar ao orçamento",
@@ -910,7 +932,8 @@
     },
     "files": {
       "noImporter": "Nenhum importador encontrado para ficheiros .{{extension}}",
-      "openFailed": "Não é possível abrir o ficheiro: {{error}}"
+      "openFailed": "Não é possível abrir o ficheiro: {{error}}",
+      "reading": "A ler {{name}}…"
     },
     "summary": {
       "siteCosts": "Custos de estaleiro",
@@ -949,6 +972,21 @@
       "fileService": {
         "thisFileUsesANewerIfcCalcFormat": "Este ficheiro utiliza um formato .ifcCalc mais recente ({{p0}}) do que esta aplicação suporta (até {{p1}}). Atualize o Open Calc Studio para o abrir."
       },
+      "gaebX84": {
+        "noSource": "Uma proposta X84 precisa do mapa de quantidades GAEB X83 a que responde. Importe primeiro o X83 ou escolha-o ao exportar.",
+        "notX83": "Uma proposta X84 só pode ser escrita sobre um mapa de quantidades GAEB X83 (este ficheiro está na fase {{p0}}).",
+        "version": "A versão {{p0}} do GAEB DA XML não é suportada para exportação X84 (suportadas: 3.1, 3.2, 3.3).",
+        "lots": "Este X83 está dividido em lotes (LotGrp); a exportação X84 de lotes ainda não é suportada.",
+        "bidder": "Uma proposta GAEB tem de indicar o proponente. Preencha primeiro o nome da empresa, a morada e a cidade nas definições do relatório.",
+        "currency": "O X83 está em {{p0}} e a estimativa em {{p1}}. Os preços não são convertidos; defina primeiro a moeda da estimativa como {{p0}}.",
+        "markups": "Os acréscimos e o arredondamento ({{p0}}%) são distribuídos pelos preços unitários; uma proposta GAEB só tem preços unitários.",
+        "extraItem": "O artigo {{p0}} não está no mapa de quantidades X83 e não está na proposta.",
+        "unpriced": "{{p0}} artigos não têm preço unitário e estão na proposta sem preço: {{p1}}",
+        "quantity": "A quantidade difere do X83 em {{p0}}. A proposta usa a quantidade do concurso.",
+        "freeQuantity": "O proponente escolhe a quantidade em {{p0}} (quantidade livre), mas a estimativa não tem nenhuma. Introduza lá uma quantidade.",
+        "markupItems": "{{p0}} artigos de acréscimo estão na proposta com o seu valor base mas sem percentagem de acréscimo.",
+        "addressShortened": "A morada do proponente excede o comprimento permitido pelo GAEB (40 caracteres) e foi encurtada."
+      },
       "gaebImporter": {
         "notAGAEBDAXMLFile": "Não é um ficheiro GAEB DA XML.",
         "gaebExchangePhaseIsNotSupportedAs": "A fase de intercâmbio GAEB {{p0}} não é suportada como mapa de quantidades.",
@@ -966,7 +1004,8 @@
         "gaebX84ContainsNoUsableUnitPrices": "O GAEB X84 não contém preços unitários utilizáveis.",
         "theEstimateContainsDuplicateItemNumber": "O orçamento contém o número de artigo duplicado {{p0}}.",
         "gaebX84ItemIsMissingFromThe": "O artigo GAEB X84 {{p0}} não existe no orçamento atual. Importe primeiro o ficheiro X83 correspondente.",
-        "gaebX84ItemHasCalculationLinesDo": "O artigo GAEB X84 {{p0}} tem linhas de cálculo; não substitua uma composição existente por um preço de proposta."
+        "gaebX84ItemHasCalculationLinesDo": "O artigo GAEB X84 {{p0}} tem linhas de cálculo; não substitua uma composição existente por um preço de proposta.",
+        "outsideTotal": "{{p0}} artigos GAEB são alternativas, artigos eventuais sem total ou artigos omitidos ({{p1}}). Aqui contam no total da estimativa; uma proposta X84 exclui-os do seu total."
       },
       "tradxmlImporter": {
         "tradxmlContainsNoChapters": "O TRADXML não contém capítulos."

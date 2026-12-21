@@ -44,6 +44,14 @@ export interface AppSettings {
   welcomeSeen?: boolean;
   /** Exercises of the help the user has finished (ids of `TUTORIALS`); the help marks them as done. */
   tutorialsDone?: string[];
+  /** Your own company: every new estimate starts with it (#197 follow-up). */
+  companyDefaults?: import('@/services/company/companyDetails').CompanyDefaults;
+  /** Changes to your company in an estimate also become the default. Unset = on. */
+  companyRemember?: boolean;
+  /** New estimates start with these report logos (#192). Only kept while `reportLogoRemember` is on. */
+  reportLogoDefaults?: { logoLeft: string; logoRight: string };
+  /** Report logos chosen in an estimate become the logos of new estimates. Unset = off. */
+  reportLogoRemember?: boolean;
 }
 
 const SETTINGS_KEY = 'settings';

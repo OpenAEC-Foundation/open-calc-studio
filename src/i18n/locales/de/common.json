@@ -454,7 +454,14 @@
     "countryNone": "Nicht festgelegt",
     "countrySearch": "Land eingeben",
     "countryNoMatch": "Kein Land gefunden",
-    "countryNoTax": "Für {{country}} ist kein nationaler {{taxName, tax:MwSt.}}-Satz bekannt: Die {{taxName, tax:MwSt.}}-Zeilen bleiben unverändert. Preisbibliothek und Währung folgen jedoch dem Land."
+    "countryNoTax": "Für {{country}} ist kein nationaler {{taxName, tax:MwSt.}}-Satz bekannt: Die {{taxName, tax:MwSt.}}-Zeilen bleiben unverändert. Preisbibliothek und Währung folgen jedoch dem Land.",
+    "yourCompany": "Ihr Unternehmen",
+    "companyStreet": "Anschrift",
+    "companyPostalCode": "PLZ",
+    "companyCity": "Ort",
+    "companyDefaultsHelp": "Neue Kalkulationen beginnen mit diesen Angaben. Pro Kalkulation ändern Sie sie in den Projektdaten.",
+    "companyFillFromDefaults": "Unternehmen aus den Einstellungen übernehmen",
+    "companyRemember": "Änderungen in den Projektdaten für neue Kalkulationen übernehmen"
   },
   "contract": {
     "title": "Vertrag",
@@ -474,7 +481,9 @@
     "left": "Logo links",
     "right": "Logo rechts",
     "choose": "Logo wählen",
-    "remove": "Entfernen"
+    "remove": "Entfernen",
+    "settings": "Einstellungen",
+    "remember": "Diese Logos für neue Kalkulationen verwenden"
   },
   "chat": {
     "welcome": "Hallo! Ich bin der **OpenAEC-Kalkulationsassistent** und verfolge die gerade geöffnete Kalkulation mit. Stellen Sie eine Frage („welcher Titel ist der teuerste?“) oder geben Sie eine Anweisung („erhöhe die Betonwannen auf 14 Stück“, „füge eine Zeile unter 21.01 ein …“) — ich übernehme Änderungen direkt im Dokument, mit Rückgängig als Sicherheitsnetz. Sie dürfen gerne mehrere Fragen auf einmal stellen.",
@@ -574,6 +583,21 @@
       "fileService": {
         "thisFileUsesANewerIfcCalcFormat": "Diese Datei verwendet ein neueres .ifcCalc-Format ({{p0}}), als diese App unterstützt (bis {{p1}}). Aktualisieren Sie Open Calc Studio, um sie zu öffnen."
       },
+      "gaebX84": {
+        "noSource": "Ein X84-Angebot gehört zu dem GAEB-X83-Leistungsverzeichnis, auf das es antwortet. Importieren Sie zuerst die X83 oder wählen Sie sie beim Export.",
+        "notX83": "Ein X84-Angebot kann nur auf ein GAEB-X83-Leistungsverzeichnis geschrieben werden (diese Datei hat die Phase {{p0}}).",
+        "version": "GAEB DA XML Version {{p0}} wird für den X84-Export nicht unterstützt (unterstützt: 3.1, 3.2, 3.3).",
+        "lots": "Diese X83 ist in Lose geteilt (LotGrp); der X84-Export von Losen ist noch nicht möglich.",
+        "bidder": "Ein GAEB-Angebot muss den Bieter nennen. Tragen Sie zuerst Firmenname, Anschrift und Ort in den Berichtseinstellungen ein.",
+        "currency": "Die X83 ist in {{p0}}, die Kalkulation in {{p1}}. Preise werden nicht umgerechnet; stellen Sie die Währung der Kalkulation zuerst auf {{p0}}.",
+        "markups": "Zuschläge und Rundung ({{p0}}%) sind anteilig in die Einheitspreise eingerechnet; ein GAEB-Angebot kennt nur Einheitspreise.",
+        "extraItem": "Position {{p0}} steht nicht im X83-Leistungsverzeichnis und ist nicht im Angebot.",
+        "unpriced": "{{p0}} Positionen haben keinen Einheitspreis und stehen ohne Preis im Angebot: {{p1}}",
+        "quantity": "Die Menge weicht bei {{p0}} von der X83 ab. Das Angebot rechnet mit der LV-Menge.",
+        "freeQuantity": "Bei {{p0}} wählt der Bieter die Menge (freie Menge), aber die Kalkulation hat keine. Tragen Sie dort eine Menge ein.",
+        "markupItems": "{{p0}} Zuschlagspositionen stehen mit ihrem Zuschlagsbetrag im Angebot, aber ohne Zuschlagssatz.",
+        "addressShortened": "Die Anschrift des Bieters ist länger, als GAEB erlaubt (40 Zeichen), und wurde gekürzt."
+      },
       "gaebImporter": {
         "notAGAEBDAXMLFile": "Keine GAEB-DA-XML-Datei.",
         "gaebExchangePhaseIsNotSupportedAs": "GAEB-Austauschphase {{p0}} wird nicht als Leistungsverzeichnis unterstützt.",
@@ -591,7 +615,8 @@
         "gaebX84ContainsNoUsableUnitPrices": "GAEB X84 enthält keine verwendbaren Einheitspreise.",
         "theEstimateContainsDuplicateItemNumber": "Die Kalkulation enthält die doppelte Positionsnummer {{p0}}.",
         "gaebX84ItemIsMissingFromThe": "GAEB-X84-Position {{p0}} fehlt in der aktuellen Kalkulation. Importieren Sie zuerst die passende X83-Datei.",
-        "gaebX84ItemHasCalculationLinesDo": "GAEB-X84-Position {{p0}} hat Kalkulationszeilen; eine vorhandene Aufgliederung wird nicht mit einem Angebotspreis überschrieben."
+        "gaebX84ItemHasCalculationLinesDo": "GAEB-X84-Position {{p0}} hat Kalkulationszeilen; eine vorhandene Aufgliederung wird nicht mit einem Angebotspreis überschrieben.",
+        "outsideTotal": "{{p0}} GAEB-Positionen sind Wahlpositionen, Bedarfspositionen ohne GB oder entfallene Positionen ({{p1}}). Hier zählen sie in der Kalkulationssumme mit; ein X84-Angebot lässt sie aus seiner Summe heraus."
       },
       "tradxmlImporter": {
         "tradxmlContainsNoChapters": "TRADXML enthält keine Titel."
@@ -971,7 +996,20 @@
     "remove": "Entfernen",
     "export": {
       "back": "Zurück zu {{format}}",
-      "sourceHelp": "Unterstützte Änderungen in die Quelldatei zurückschreiben."
+      "sourceHelp": "Unterstützte Änderungen in die Quelldatei zurückschreiben.",
+      "gaebX84FileType": "GAEB-X84-Angebot",
+      "gaebX83FileType": "GAEB-X83-Leistungsverzeichnis",
+      "gaebX84PickX83": "An dieser Kalkulation hängt keine GAEB-X83. Wählen Sie das X83-Leistungsverzeichnis, auf das das Angebot antwortet.",
+      "gaebX84": "GAEB-Angebot (.x84)",
+      "gaebX84Help": "Bepreistes Angebot auf das GAEB-X83-Leistungsverzeichnis, mit dessen Ordnungszahlen und Gliederung.",
+      "gaebBidderTitle": "Bieter für das GAEB-Angebot",
+      "gaebBidderIntro": "Ein GAEB-Angebot nennt die Firma, die es abgibt. Diese Angaben werden bei Ihren Firmendaten gespeichert.",
+      "gaebPostalCode": "Postleitzahl",
+      "gaebCity": "Ort",
+      "gaebExport": "Angebot exportieren",
+      "gaebBidderCheck": "Das Angebot wird abgegeben im Namen von:",
+      "gaebBidderChange": "Ändern",
+      "gaebWarnings": "Vor dem Export prüfen:"
     },
     "chat": {
       "apply": "In Kalkulation übernehmen",
@@ -1032,7 +1070,8 @@
     },
     "files": {
       "noImporter": "Kein Importer für .{{extension}}-Dateien gefunden",
-      "openFailed": "Datei kann nicht geöffnet werden: {{error}}"
+      "openFailed": "Datei kann nicht geöffnet werden: {{error}}",
+      "reading": "{{name}} wird eingelesen…"
     },
     "summary": {
       "siteCosts": "Baustellengemeinkosten",

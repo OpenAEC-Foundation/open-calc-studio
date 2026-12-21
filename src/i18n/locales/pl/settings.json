@@ -9,7 +9,8 @@
     "files": "Pliki",
     "shortcuts": "Skróty klawiszowe",
     "plugins": "Wtyczki",
-    "about": "O programie"
+    "about": "O programie",
+    "company": "Firma"
   },
   "general": {
     "application": "Aplikacja",

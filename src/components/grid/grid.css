@@ -937,6 +937,8 @@ th.split-col-unit { text-align: center; }
 }
 /* Waar de formule die nu getypt wordt naar verwijst, zoals in Excel: een doorgetrokken rand. */
 .measurement-input.measurement-pointed { border: 1px solid var(--theme-accent); }
+/* De uitkomst van een regel als verwijzing (#198, `[R3]`): dezelfde rand, binnen het vak. */
+.measurement-value.measurement-pointed { outline: 1px solid var(--theme-accent); outline-offset: -1px; }
 /* Omschrijving met regelformule (#45): de formule als knopje vóór de tekst. */
 .measurement-desc { display: flex; align-items: center; gap: 3px; min-width: 0; }
 .measurement-desc > .measurement-input { flex: 1 1 auto; }
@@ -963,13 +965,13 @@ th.split-col-unit { text-align: center; }
 .measurement-desc > .measurement-expr-input { flex: 0 1 60%; font-variant-numeric: tabular-nums; }
 .measurement-expr-input[aria-invalid="true"],
 .measurement-expr-input[aria-invalid="true"]:focus { border-color: var(--theme-danger-color, #c62828); }
-/* Vorm van de regel (#132): icoon, op de eerste regel van een reeks met de naam. */
+/* Een vaste plek voor het icoon houdt de omschrijvingen onder elkaar. */
 .measurement-shape {
-  flex: none;
+  box-sizing: border-box;
+  flex: 0 0 22px;
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  max-width: 50%;
+  justify-content: center;
   height: 18px;
   padding: 0 3px;
   border: 1px solid transparent;
@@ -990,7 +992,6 @@ th.split-col-unit { text-align: center; }
 .measurement-shape-set { color: var(--theme-accent); }
 .measurement-shape:hover,
 .measurement-shape:focus-visible { border-color: var(--theme-accent); outline: none; }
-.measurement-shape-name { overflow: hidden; text-overflow: ellipsis; }
 .measurement-unused { opacity: 0.35; }
 .measurement-shape-menu {
   z-index: 10000;
@@ -1029,6 +1030,28 @@ th.split-col-unit { text-align: center; }
 .measurement-shape-option:focus { outline: none; background: var(--theme-hover); }
 .measurement-shape-current { font-weight: 600; color: var(--theme-accent); }
 .measurement-shape-option svg { grid-area: icon; }
+/* Toeslagregel (#198): een % in plaats van een vormicoon, met een lijn erboven in de lijst. */
+.measurement-shape-percent { flex: none; width: 14px; text-align: center; font-weight: 600; font-size: 12px; line-height: 14px; }
+.measurement-shape-option .measurement-shape-percent { grid-area: icon; }
+.measurement-shape-option-separated { border-top: 1px solid var(--theme-border); }
+/* De som waar een toeslagregel over gaat: berekend, niet te typen. */
+.measurement-percent { display: flex; align-items: center; padding-right: 4px; cursor: text; }
+.measurement-percent,
+.measurement-percent > .measurement-input,
+.measurement-shape .measurement-shape-percent {
+  color: color-mix(in srgb, var(--oa-brand-signal-orange, #ea580c) 72%, var(--theme-text));
+  font-weight: 600;
+}
+.measurement-surcharge-base {
+  grid-column: span 3;
+  color: var(--theme-text-secondary);
+  padding-inline: 12px 5px;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
 .measurement-shape-option-name { grid-area: name; }
 .measurement-shape-option-formula { grid-area: formula; color: var(--theme-text-secondary); font-size: 11px; font-weight: 400; }
 .measurement-shape-option-unit { grid-area: unit; color: var(--theme-text-secondary); font-weight: 400; text-align: end; }

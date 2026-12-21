@@ -21,6 +21,33 @@
   overflow: visible;
 }
 
+/* Find button at the right of the tab bar (#190): opens find & replace of the estimate. */
+.ribbon-find-btn {
+  margin-left: auto;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 22px;
+  padding: 0;
+  color: var(--theme-ribbon-text);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  cursor: default;
+}
+
+.ribbon-find-btn:hover {
+  background: var(--theme-ribbon-tab-hover);
+  color: var(--theme-ribbon-text-hover);
+}
+
+.ribbon-find-btn:focus-visible {
+  outline: 1px solid var(--theme-accent);
+  outline-offset: 1px;
+}
+
 /* Animated border that slides between tabs */
 .ribbon-tab-border {
   position: absolute;

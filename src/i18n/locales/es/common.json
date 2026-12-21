@@ -454,7 +454,14 @@
     "countryNone": "Sin definir",
     "countrySearch": "Escriba un país",
     "countryNoMatch": "No se encontró ningún país",
-    "countryNoTax": "No se conoce ningún tipo de {{taxName, tax:IVA}} nacional para {{country}}: las filas de {{taxName, tax:IVA}} se quedan como están. La biblioteca de precios y la moneda sí siguen al país."
+    "countryNoTax": "No se conoce ningún tipo de {{taxName, tax:IVA}} nacional para {{country}}: las filas de {{taxName, tax:IVA}} se quedan como están. La biblioteca de precios y la moneda sí siguen al país.",
+    "yourCompany": "Su empresa",
+    "companyStreet": "Dirección",
+    "companyPostalCode": "Código postal",
+    "companyCity": "Ciudad",
+    "companyDefaultsHelp": "Los presupuestos nuevos empiezan con estos datos. Puede cambiarlos en cada presupuesto en Datos del proyecto.",
+    "companyFillFromDefaults": "Usar la empresa de Preferencias",
+    "companyRemember": "Recordar los cambios hechos en Datos del proyecto para los presupuestos nuevos"
   },
   "contract": {
     "title": "Contrato",
@@ -474,7 +481,9 @@
     "left": "Logotipo a la izquierda",
     "right": "Logotipo a la derecha",
     "choose": "Elegir logotipo",
-    "remove": "Quitar"
+    "remove": "Quitar",
+    "settings": "Ajustes",
+    "remember": "Usar estos logotipos en los nuevos presupuestos"
   },
   "chat": {
     "welcome": "¡Hola! Soy el **asistente de presupuestos de OpenAEC** y sigo el presupuesto que tiene abierto. Hágame una pregunta (\"¿cuál es el capítulo más caro?\") o deme una instrucción (\"sube las cubetas de hormigón a 14 unidades\", \"añade una línea debajo de 21.01…\"): aplico los cambios directamente en el documento, con deshacer como red de seguridad. Puede hacer varias preguntas a la vez.",
@@ -570,6 +579,21 @@
       "fileService": {
         "thisFileUsesANewerIfcCalcFormat": "Este archivo usa un formato .ifcCalc más reciente ({{p0}}) que el admitido por esta aplicación (hasta {{p1}}). Actualice Open Calc Studio para abrirlo."
       },
+      "gaebX84": {
+        "noSource": "Una oferta X84 necesita el estado de mediciones GAEB X83 al que responde. Importe primero el X83 o elíjalo al exportar.",
+        "notX83": "Una oferta X84 solo puede escribirse sobre un estado de mediciones GAEB X83 (este archivo está en la fase {{p0}}).",
+        "version": "La versión {{p0}} de GAEB DA XML no es compatible con la exportación X84 (compatibles: 3.1, 3.2, 3.3).",
+        "lots": "Este X83 está dividido en lotes (LotGrp); la exportación X84 de lotes aún no es compatible.",
+        "bidder": "Una oferta GAEB debe indicar el licitador. Rellene primero el nombre de la empresa, la dirección y la ciudad en los ajustes del informe.",
+        "currency": "El X83 está en {{p0}} y el presupuesto en {{p1}}. Los precios no se convierten; establezca primero la moneda del presupuesto en {{p0}}.",
+        "markups": "Los recargos y el redondeo ({{p0}}%) se reparten entre los precios unitarios; una oferta GAEB solo contiene precios unitarios.",
+        "extraItem": "La partida {{p0}} no está en el estado de mediciones X83 y no se incluye en la oferta.",
+        "unpriced": "{{p0}} partidas no tienen precio unitario y se incluyen en la oferta sin precio: {{p1}}",
+        "quantity": "La cantidad difiere del X83 en {{p0}}. La oferta usa la cantidad de la licitación.",
+        "freeQuantity": "El licitador elige la cantidad en {{p0}} (cantidad libre), pero el presupuesto no tiene ninguna. Introduzca allí una cantidad.",
+        "markupItems": "{{p0}} partidas de recargo se incluyen en la oferta con su importe base pero sin porcentaje de recargo.",
+        "addressShortened": "La dirección del licitador supera la longitud permitida por GAEB (40 caracteres) y se ha acortado."
+      },
       "gaebImporter": {
         "notAGAEBDAXMLFile": "No es un archivo GAEB DA XML.",
         "gaebExchangePhaseIsNotSupportedAs": "La fase de intercambio GAEB {{p0}} no se admite como estado de mediciones.",
@@ -587,7 +611,8 @@
         "gaebX84ContainsNoUsableUnitPrices": "GAEB X84 no contiene precios unitarios utilizables.",
         "theEstimateContainsDuplicateItemNumber": "El presupuesto contiene el número de partida duplicado {{p0}}.",
         "gaebX84ItemIsMissingFromThe": "La partida GAEB X84 {{p0}} no existe en el presupuesto actual. Importe primero el archivo X83 correspondiente.",
-        "gaebX84ItemHasCalculationLinesDo": "La partida GAEB X84 {{p0}} tiene líneas de cálculo; no sobrescriba una descomposición existente con un precio ofertado."
+        "gaebX84ItemHasCalculationLinesDo": "La partida GAEB X84 {{p0}} tiene líneas de cálculo; no sobrescriba una descomposición existente con un precio ofertado.",
+        "outsideTotal": "{{p0}} partidas GAEB son alternativas, partidas eventuales sin total o partidas omitidas ({{p1}}). Aquí cuentan en el total del presupuesto; una oferta X84 las excluye de su total."
       },
       "tradxmlImporter": {
         "tradxmlContainsNoChapters": "TRADXML no contiene capítulos."
@@ -930,7 +955,20 @@
     },
     "export": {
       "back": "Volver a {{format}}",
-      "sourceHelp": "Escribir los cambios admitidos de vuelta en el archivo de origen."
+      "sourceHelp": "Escribir los cambios admitidos de vuelta en el archivo de origen.",
+      "gaebX84FileType": "Oferta GAEB X84",
+      "gaebX83FileType": "Estado de mediciones GAEB X83",
+      "gaebX84PickX83": "Este presupuesto no tiene ningún X83 GAEB asociado. Elija el estado de mediciones X83 al que responde la oferta.",
+      "gaebX84": "Oferta GAEB (.x84)",
+      "gaebX84Help": "Oferta con precios sobre el estado de mediciones GAEB X83, con sus números de partida y su estructura.",
+      "gaebBidderTitle": "Licitador de la oferta GAEB",
+      "gaebBidderIntro": "Una oferta GAEB indica la empresa que la presenta. Estos datos se guardan junto con los datos de su empresa.",
+      "gaebPostalCode": "Código postal",
+      "gaebCity": "Ciudad",
+      "gaebExport": "Exportar oferta",
+      "gaebBidderCheck": "La oferta se presenta a nombre de:",
+      "gaebBidderChange": "Cambiar",
+      "gaebWarnings": "Comprueba antes de exportar:"
     },
     "chat": {
       "apply": "Aplicar al presupuesto",
@@ -991,7 +1029,8 @@
     },
     "files": {
       "noImporter": "No se ha encontrado ningún importador para archivos .{{extension}}",
-      "openFailed": "No se puede abrir el archivo: {{error}}"
+      "openFailed": "No se puede abrir el archivo: {{error}}",
+      "reading": "Leyendo {{name}}…"
     },
     "summary": {
       "siteCosts": "Costes de obra",

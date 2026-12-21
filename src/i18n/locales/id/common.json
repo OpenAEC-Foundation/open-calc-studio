@@ -454,7 +454,14 @@
     "countryNone": "Belum diatur",
     "countrySearch": "Ketik nama negara",
     "countryNoMatch": "Negara tidak ditemukan",
-    "countryNoTax": "Tidak ada tarif {{taxName, tax:PPN}} nasional yang diketahui untuk {{country}}: baris {{taxName, tax:PPN}} tetap seperti apa adanya. Pustaka harga dan mata uang tetap mengikuti negara."
+    "countryNoTax": "Tidak ada tarif {{taxName, tax:PPN}} nasional yang diketahui untuk {{country}}: baris {{taxName, tax:PPN}} tetap seperti apa adanya. Pustaka harga dan mata uang tetap mengikuti negara.",
+    "yourCompany": "Perusahaan Anda",
+    "companyStreet": "Alamat",
+    "companyPostalCode": "Kode pos",
+    "companyCity": "Kota",
+    "companyDefaultsHelp": "Anggaran baru dimulai dengan data ini. Anda dapat mengubahnya per anggaran di Rincian proyek.",
+    "companyFillFromDefaults": "Gunakan perusahaan dari Preferensi",
+    "companyRemember": "Ingat perubahan di Rincian proyek untuk anggaran baru"
   },
   "contract": {
     "title": "Kontrak",
@@ -474,7 +481,9 @@
     "left": "Logo kiri",
     "right": "Logo kanan",
     "choose": "Pilih logo",
-    "remove": "Hapus"
+    "remove": "Hapus",
+    "settings": "Pengaturan",
+    "remember": "Gunakan logo ini untuk estimasi baru"
   },
   "chat": {
     "welcome": "Halo! Saya **asisten anggaran OpenAEC** dan saya mengikuti anggaran yang sedang terbuka. Ajukan pertanyaan (\"bab mana yang paling mahal?\") atau berikan instruksi (\"naikkan bak beton menjadi 14 buah\", \"tambahkan baris di bawah 21.01…\") — saya menerapkan perubahan langsung di dokumen, dengan fungsi urungkan sebagai pengaman. Silakan ajukan beberapa pertanyaan sekaligus.",
@@ -849,7 +858,20 @@
     },
     "export": {
       "back": "Kembali ke {{format}}",
-      "sourceHelp": "Tulis kembali perubahan yang didukung ke berkas sumber."
+      "sourceHelp": "Tulis kembali perubahan yang didukung ke berkas sumber.",
+      "gaebX84FileType": "Penawaran GAEB X84",
+      "gaebX83FileType": "Daftar kuantitas GAEB X83",
+      "gaebX84PickX83": "Anggaran ini tidak memiliki GAEB X83 terlampir. Pilih daftar kuantitas X83 yang dijawab oleh penawaran.",
+      "gaebX84": "Penawaran GAEB (.x84)",
+      "gaebX84Help": "Penawaran berharga pada daftar kuantitas GAEB X83, lengkap dengan nomor pos dan strukturnya.",
+      "gaebBidderTitle": "Penawar untuk penawaran GAEB",
+      "gaebBidderIntro": "Penawaran GAEB mencantumkan perusahaan yang mengajukannya. Data ini disimpan bersama data perusahaan Anda.",
+      "gaebPostalCode": "Kode pos",
+      "gaebCity": "Kota",
+      "gaebExport": "Ekspor penawaran",
+      "gaebBidderCheck": "Penawaran diajukan atas nama:",
+      "gaebBidderChange": "Ubah",
+      "gaebWarnings": "Periksa sebelum mengekspor:"
     },
     "chat": {
       "apply": "Terapkan ke anggaran",
@@ -910,7 +932,8 @@
     },
     "files": {
       "noImporter": "Tidak ada pengimpor untuk berkas .{{extension}}",
-      "openFailed": "Tidak dapat membuka berkas: {{error}}"
+      "openFailed": "Tidak dapat membuka berkas: {{error}}",
+      "reading": "Membaca {{name}}…"
     },
     "summary": {
       "siteCosts": "Biaya lapangan",
@@ -949,6 +972,21 @@
       "fileService": {
         "thisFileUsesANewerIfcCalcFormat": "Berkas ini menggunakan format .ifcCalc yang lebih baru ({{p0}}) daripada yang didukung aplikasi ini (hingga {{p1}}). Perbarui Open Calc Studio untuk membukanya."
       },
+      "gaebX84": {
+        "noSource": "Penawaran X84 memerlukan daftar kuantitas GAEB X83 yang dijawabnya. Impor X83 terlebih dahulu, atau pilih saat mengekspor.",
+        "notX83": "Penawaran X84 hanya dapat ditulis pada daftar kuantitas GAEB X83 (berkas ini berada di fase {{p0}}).",
+        "version": "GAEB DA XML versi {{p0}} tidak didukung untuk ekspor X84 (didukung: 3.1, 3.2, 3.3).",
+        "lots": "X83 ini dibagi menjadi beberapa paket (LotGrp); ekspor X84 untuk paket belum didukung.",
+        "bidder": "Penawaran GAEB harus mencantumkan penawar. Isi dahulu nama perusahaan, alamat, dan kota di pengaturan laporan.",
+        "currency": "X83 berada dalam {{p0}} dan anggaran dalam {{p1}}. Harga tidak dikonversi; atur dahulu mata uang anggaran ke {{p0}}.",
+        "markups": "Markup dan pembulatan ({{p0}}%) disebar ke harga satuan; penawaran GAEB hanya berisi harga satuan.",
+        "extraItem": "Pos {{p0}} tidak ada di daftar kuantitas X83 dan tidak ada di penawaran.",
+        "unpriced": "{{p0}} pos tidak memiliki harga satuan dan masuk penawaran tanpa harga: {{p1}}",
+        "quantity": "Kuantitas berbeda dari X83 pada {{p0}}. Penawaran memakai kuantitas tender.",
+        "freeQuantity": "Penawar memilih kuantitas pada {{p0}} (kuantitas bebas), tetapi anggaran tidak memilikinya. Masukkan kuantitas di sana.",
+        "markupItems": "{{p0}} pos markup masuk penawaran dengan jumlah dasarnya tetapi tanpa tarif markup.",
+        "addressShortened": "Alamat penawar lebih panjang dari yang diizinkan GAEB (40 karakter) dan telah dipersingkat."
+      },
       "gaebImporter": {
         "notAGAEBDAXMLFile": "Bukan berkas GAEB DA XML.",
         "gaebExchangePhaseIsNotSupportedAs": "Fase pertukaran GAEB {{p0}} tidak didukung sebagai daftar kuantitas.",
@@ -966,7 +1004,8 @@
         "gaebX84ContainsNoUsableUnitPrices": "GAEB X84 tidak berisi harga satuan yang dapat digunakan.",
         "theEstimateContainsDuplicateItemNumber": "Anggaran berisi nomor pos ganda {{p0}}.",
         "gaebX84ItemIsMissingFromThe": "Pos GAEB X84 {{p0}} tidak ada dalam anggaran saat ini. Impor berkas X83 yang sesuai terlebih dahulu.",
-        "gaebX84ItemHasCalculationLinesDo": "Pos GAEB X84 {{p0}} memiliki baris perhitungan; jangan menimpa komposisi yang ada dengan harga penawaran."
+        "gaebX84ItemHasCalculationLinesDo": "Pos GAEB X84 {{p0}} memiliki baris perhitungan; jangan menimpa komposisi yang ada dengan harga penawaran.",
+        "outsideTotal": "{{p0}} pos GAEB adalah alternatif, pos cadangan tanpa total, atau pos yang dihilangkan ({{p1}}). Di sini pos tersebut dihitung dalam total anggaran; penawaran X84 mengecualikannya dari totalnya."
       },
       "tradxmlImporter": {
         "tradxmlContainsNoChapters": "TRADXML tidak berisi bab."

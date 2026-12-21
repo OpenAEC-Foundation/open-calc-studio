@@ -282,7 +282,7 @@ UI-1 shows how a line is calculated from norm and capacity.
 | **Prod. rate** | Norm per unit, for example hours per m² | calculation line |
 | **Prod. cap.** | Capacity, which divides the norm | calculation line |
 | **Quantity** | Line: Count × norm ÷ capacity. Item: its count | item (changes the count) |
-| **Adj.** | V adjustable, A offer, N not adjustable, F fictitious | chapter |
+| **Adjustability** | V adjustable, A offer, N not adjustable, F fictitious | chapter |
 | **Price/resource** | Price per unit of the resource; on an item its own price | calculation line, item |
 | **Unit price** | Line: the amount of the line. Estimate item: amount ÷ count. Monitoring item: sum of its lines | — |
 | **Amount** | Item and chapter: sum of everything below; empty on a calculation line | — |
@@ -525,13 +525,37 @@ Measurement lines belong to an estimate item or a monitoring item. They are avai
 - A line with one filled field counts that number as typed.
 - Type a negative number for a deduction, such as a window opening in a wall.
 - The **Total** of all lines becomes the quantity of the item.
-- Under **Shape** you can choose a triangle, circle, cylinder and other shapes. The shape is multiplied by the count; for round shapes the diameter goes under **Length**.
+- Under **Line type** you can choose a triangle, circle, cylinder and other shapes. The shape is multiplied by the count; for round shapes the diameter goes under **Length**.
 - Type a line formula such as `=a*b*c/2` in the description, where a is the count, b the length, c the width and d the height.
-- Type `=` in a field and click a field of this or another item to refer to it.
+- Type `=` in a field to calculate with other lines or items; see below.
 
 You can paste a block from Excel into the lines: the columns are read as description, count, length, width and height.
 
 If you change the item quantity by hand, a warning shows that it differs from the total of the lines. Click **Use total** to take the total again.
+
+### Surcharge, such as cutting waste
+
+To add a percentage on top of the lines, such as 10% cutting waste on floor joists, use a surcharge line.
+
+1. Add a new line below the others.
+2. Click the **Line type** button before the description and choose **Surcharge %**.
+3. **Count** defaults to 10%. To change it to 20%, type `20` or `20%`.
+
+The line adds that percentage of all regular lines above it. A deduction, such as an opening, is subtracted first. For `10 % of 44.00 m`, the result is 4.40. If the lines above total zero, the surcharge is zero too. It updates when you change a line above. Subtotals and other surcharge lines do not count, so 10% cutting waste and 5% overlap are both taken over the same total.
+
+### Calculate with other lines
+
+Type `=` in a field and click what you want to use. The reference appears in brackets in the field and follows its source when that changes.
+
+| You click | In the field | Meaning |
+|---|---|---|
+| a field of this item | `[R1.L]` | the length of line 1 |
+| the **Partial** (result) of a line | `[R3]` | what line 3 adds up to |
+| another item | `[21.01.003]` | the quantity of that item |
+
+Drag across fields or partials to add them up: that gives `=SUM([R1]:[R3])`. Shift-click works too. Type `MIN` and `MAX` yourself. Empty fields and lines with only a description do not count.
+
+If the factor belongs to each line separately, use an own column instead. Click **+** in the header of the table, name the column, for example *Waste*, and fill in a factor per line, such as `1.1`. An own column multiplies the result of the line. An item has at most four own columns.
 
 ### Decimals
 
@@ -690,7 +714,7 @@ The panel is split into groups, and the group decides what happens with the file
 | **GAEB DA XML (.x83)** | German bills of quantities |
 | **XPWE / XC4** | Italian and Czech estimates; the source file is kept so you can export back to it |
 
-**Into the open estimate** adds to the estimate you have open. **GAEB offer (.x84)** puts bid prices into the open X83 bill of quantities, so open that one first.
+**Into the open estimate** adds to the estimate you have open. **GAEB offer (.x84)** puts bid prices into the open X83 bill of quantities, so open that one first. An imported X83 stays inside your estimate file; you need it for your own bid, see [Exporting files](#exporting-files).
 
 **Price library** keeps a price list on this computer for every estimate, without making an estimate: **Price list (Excel / CSV / JSON / BC3)**, **Price list (ZSX)** and **Price catalog (BMEcat/DICO)**. See [Price libraries](#price-libraries).
 
@@ -765,10 +789,22 @@ Use **File › Export** when someone else needs your estimate in their own progr
 | **Export tender schedule (.xlsx)** | An Excel workbook with the priced schedule, to send or to edit in Excel |
 | **CUF-XML** | The Dutch calculation exchange format, read by Ibis, Kraan, ArchiCalc and WpCalc. The recommended choice for exchange in the Netherlands |
 | **FIEBDC-3 (.bc3)** | The Spanish exchange format, with chapters, partidas and decompositions |
+| **GAEB bid (.x84)** | A priced bid for a German tender: your unit prices on the GAEB X83 bill of quantities you were sent |
 | **ÖNORM A 2063 (.onlv)** | The Austrian exchange format, with Leistungsgruppen, sub-groups and positions |
 | **IBIS-TRAD XML** | Experimental: only the basic structure |
 | **RAW RSX** | Dutch civil engineering (CROW GWW); limited |
 | **WPCalc (.calc)** | A WPCalc database for exchange with WpCalc. Only in the desktop app |
+
+### A GAEB bid (.x84)
+
+A German tender comes as a GAEB X83 file. Import it with **File › Import › GAEB DA XML**, price the items, then choose **GAEB bid (.x84)**. Open Calc Studio keeps the X83 in your estimate file, so the bid gets exactly its item numbers, order and structure.
+
+- Before the export, a window shows the bidder: your company from **Project details** or **Preferences**. Check it and click **Export bid**, or **Change** to adjust it. A GAEB bid must name the company, address, postal code and city; when one of them is missing, the window asks for it. What you fill in is kept with your company details. Below that, the window lists what to check, such as items without a price, before you click **Export bid**.
+- Your markups (overheads, profit, rounding) are spread over the unit prices. A GAEB bid has unit prices only.
+- Alternatives, contingency items without total and omitted items get a price, but do not count in the bid total.
+- Items without a price are in the bid without a price; the message after the export lists them.
+- Markup items (Zuschlagspositionen) get their base amount, but no markup rate.
+- An estimate imported before this option existed has no X83 inside. The export then asks you to choose the X83 file.
 
 When the estimate was imported from an XPWE or XC4 file, an extra option **Back to XPWE** or **Back to XC4** appears. It writes the supported changes back into the source file.
 
@@ -854,7 +890,7 @@ When the estimate has variants, the report shows only the chosen variant. See [V
 In the **Display** group:
 
 - **A4**, **A3**, **Letter** or **Tabloid**, and **Portrait** or **Landscape**, set the paper.
-- **Logos** sets the logo on the left and right of the header: the default logo or your own.
+- **Logos** sets your own logos (PNG, JPG or WebP). The right logo appears top right on every report; the left logo only appears on Bouw 1. The logos are saved with the estimate. With the gear in the window you can also use them for new estimates.
 - **Properties** opens the report properties.
 
 In **Report properties** you choose:
@@ -1175,6 +1211,11 @@ Open **Preferences** at the bottom of the navigation on the left, through **File
 - **Theme**: **System** follows the light or dark setting of your computer. You can also choose **Light**, **Dark**, **Blueprint**, **High contrast dark** or **High contrast light**.
 - **Show the chat button at the bottom right**: switch this off if you do not use the assistant. It stays available in **Prompt & Estimate** (see [The estimating assistant](#the-estimating-assistant)).
 
+**Company**
+
+- Your own company: name, address, postal code, city, phone and email. Every new estimate starts with these details. Reports and exchange files, such as a GAEB bid, use them.
+- **Remember changes made in Project details for new estimates** (on by default): when you change your company in an estimate, that becomes the company here too. Switch it off when you sometimes make an estimate for another company.
+
 **About** shows the version number, which is useful when you report a problem.
 
 To make everything larger or smaller, use the zoom in the status bar; see [Finding your way](#finding-your-way-views-workspaces-and-zoom).
@@ -1190,6 +1231,12 @@ The country sets the price library, the currency and the VAT of this estimate. Y
 **Currency** only changes how amounts are shown: amounts are not converted.
 
 In the same window you fill in the project name and number, the client and the report date, and the **Project key figures** such as the gross floor area. The number of decimal places for measurement lines is set under **Measurement sheet** in that window too (see [Measurement lines](#measurement-lines)).
+
+### Your company in one estimate
+
+In **Project details**, below **Contract**, is the **Your company** card. It starts closed. It shows the company of this estimate. A new estimate gets the company from **Preferences**. What you change here is also remembered for new estimates, unless you switched that off in **Preferences › Company**.
+
+When this estimate has no company, for example in a file from an older version, the card offers **Use the company from Preferences**.
 
 ## Signing in and OpenAEC Cloud
 

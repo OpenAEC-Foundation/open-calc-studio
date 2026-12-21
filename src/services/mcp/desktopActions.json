@@ -93,6 +93,653 @@
         }
       ]
     },
+    "setPdfPage": {
+      "group": "Ui",
+      "signature": "(page: number) => void",
+      "parameters": [
+        {
+          "name": "page",
+          "optional": false,
+          "schema": {
+            "type": "number"
+          }
+        }
+      ]
+    },
+    "setPdfZoom": {
+      "group": "Ui",
+      "signature": "(zoom: number) => void",
+      "parameters": [
+        {
+          "name": "zoom",
+          "optional": false,
+          "schema": {
+            "type": "number"
+          }
+        }
+      ]
+    },
+    "setPdfTool": {
+      "group": "Ui",
+      "signature": "(tool: 'pan' | 'length' | 'area' | 'calibrate') => void",
+      "parameters": [
+        {
+          "name": "tool",
+          "optional": false,
+          "schema": {
+            "anyOf": [
+              {
+                "enum": [
+                  "length"
+                ]
+              },
+              {
+                "enum": [
+                  "area"
+                ]
+              },
+              {
+                "enum": [
+                  "pan"
+                ]
+              },
+              {
+                "enum": [
+                  "calibrate"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "setIfcSplitPercent": {
+      "group": "Ui",
+      "signature": "(percent: number) => void",
+      "parameters": [
+        {
+          "name": "percent",
+          "optional": false,
+          "schema": {
+            "type": "number"
+          }
+        }
+      ]
+    },
+    "setTheme": {
+      "group": "Ui",
+      "signature": "(theme: ThemeName) => void",
+      "parameters": [
+        {
+          "name": "theme",
+          "optional": false,
+          "schema": {
+            "anyOf": [
+              {
+                "enum": [
+                  "default"
+                ]
+              },
+              {
+                "enum": [
+                  "light"
+                ]
+              },
+              {
+                "enum": [
+                  "dark"
+                ]
+              },
+              {
+                "enum": [
+                  "blue"
+                ]
+              },
+              {
+                "enum": [
+                  "amber-navy"
+                ]
+              },
+              {
+                "enum": [
+                  "warm-ember"
+                ]
+              },
+              {
+                "enum": [
+                  "highContrast"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "openDialog": {
+      "group": "Ui",
+      "signature": "(dialog: DialogType) => void",
+      "parameters": [
+        {
+          "name": "dialog",
+          "optional": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "enum": [
+                  "settings"
+                ]
+              },
+              {
+                "enum": [
+                  "about"
+                ]
+              },
+              {
+                "enum": [
+                  "company"
+                ]
+              },
+              {
+                "enum": [
+                  "wizard"
+                ]
+              },
+              {
+                "enum": [
+                  "costRecipe"
+                ]
+              },
+              {
+                "enum": [
+                  "priceUpdates"
+                ]
+              },
+              {
+                "enum": [
+                  "revisions"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "closeDialog": {
+      "group": "Ui",
+      "signature": "() => void",
+      "parameters": []
+    },
+    "setActiveContentTab": {
+      "group": "Ui",
+      "signature": "(tab: ContentTab) => void",
+      "parameters": [
+        {
+          "name": "tab",
+          "optional": false,
+          "schema": {
+            "anyOf": [
+              {
+                "enum": [
+                  "wizard"
+                ]
+              },
+              {
+                "enum": [
+                  "grid"
+                ]
+              },
+              {
+                "enum": [
+                  "review"
+                ]
+              },
+              {
+                "enum": [
+                  "promptBudget"
+                ]
+              },
+              {
+                "enum": [
+                  "urenstaart"
+                ]
+              },
+              {
+                "enum": [
+                  "rapport"
+                ]
+              },
+              {
+                "enum": [
+                  "ifc"
+                ]
+              },
+              {
+                "enum": [
+                  "offerte"
+                ]
+              },
+              {
+                "enum": [
+                  "spreadsheet"
+                ]
+              },
+              {
+                "enum": [
+                  "viewer3d"
+                ]
+              },
+              {
+                "enum": [
+                  "pdf"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "setReportMode": {
+      "group": "Ui",
+      "signature": "(mode: ReportMode) => void",
+      "parameters": [
+        {
+          "name": "mode",
+          "optional": false,
+          "schema": {
+            "anyOf": [
+              {
+                "enum": [
+                  "client"
+                ]
+              },
+              {
+                "enum": [
+                  "internal"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "setReportView": {
+      "group": "Ui",
+      "signature": "(view: ReportView) => void",
+      "parameters": [
+        {
+          "name": "view",
+          "optional": false,
+          "schema": {
+            "anyOf": [
+              {
+                "enum": [
+                  "offerte"
+                ]
+              },
+              {
+                "enum": [
+                  "werkbeschrijving"
+                ]
+              },
+              {
+                "enum": [
+                  "hoofdaanneming"
+                ]
+              },
+              {
+                "enum": [
+                  "onderaanneming"
+                ]
+              },
+              {
+                "enum": [
+                  "inschrijfstaat"
+                ]
+              },
+              {
+                "enum": [
+                  "nacalculatie"
+                ]
+              },
+              {
+                "enum": [
+                  "bouw1"
+                ]
+              },
+              {
+                "enum": [
+                  "ibis"
+                ]
+              },
+              {
+                "enum": [
+                  "directie"
+                ]
+              },
+              {
+                "enum": [
+                  "afmetingenstaat"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "toggleSchedulePanel": {
+      "group": "Ui",
+      "signature": "() => void",
+      "parameters": []
+    },
+    "togglePropertiesPanel": {
+      "group": "Ui",
+      "signature": "() => void",
+      "parameters": []
+    },
+    "toggleChatPanel": {
+      "group": "Ui",
+      "signature": "() => void",
+      "parameters": []
+    },
+    "toggleHoeveelheid": {
+      "group": "Ui",
+      "signature": "() => void",
+      "parameters": []
+    },
+    "toggleSoort": {
+      "group": "Ui",
+      "signature": "() => void",
+      "parameters": []
+    },
+    "toggleReportShowQuantities": {
+      "group": "Ui",
+      "signature": "() => void",
+      "parameters": []
+    },
+    "toggleColumnHidden": {
+      "group": "Ui",
+      "signature": "(gridView: string, colKey: string) => void",
+      "parameters": [
+        {
+          "name": "gridView",
+          "optional": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "colKey",
+          "optional": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "setColumnHidden": {
+      "group": "Ui",
+      "signature": "(gridView: string, colKey: string, hidden: boolean) => void",
+      "parameters": [
+        {
+          "name": "gridView",
+          "optional": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "colKey",
+          "optional": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "hidden",
+          "optional": false,
+          "schema": {
+            "anyOf": [
+              {
+                "enum": [
+                  false
+                ]
+              },
+              {
+                "enum": [
+                  true
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "showAllColumns": {
+      "group": "Ui",
+      "signature": "(gridView: string) => void",
+      "parameters": [
+        {
+          "name": "gridView",
+          "optional": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "setPageOrientation": {
+      "group": "Ui",
+      "signature": "(orientation: PageOrientation) => void",
+      "parameters": [
+        {
+          "name": "orientation",
+          "optional": false,
+          "schema": {
+            "anyOf": [
+              {
+                "enum": [
+                  "portrait"
+                ]
+              },
+              {
+                "enum": [
+                  "landscape"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "setPageSize": {
+      "group": "Ui",
+      "signature": "(size: PageSize) => void",
+      "parameters": [
+        {
+          "name": "size",
+          "optional": false,
+          "schema": {
+            "anyOf": [
+              {
+                "enum": [
+                  "A4"
+                ]
+              },
+              {
+                "enum": [
+                  "A3"
+                ]
+              },
+              {
+                "enum": [
+                  "Letter"
+                ]
+              },
+              {
+                "enum": [
+                  "Tabloid"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "setGridView": {
+      "group": "Ui",
+      "signature": "(view: GridView) => void",
+      "parameters": [
+        {
+          "name": "view",
+          "optional": false,
+          "schema": {
+            "anyOf": [
+              {
+                "enum": [
+                  "inschrijfstaat"
+                ]
+              },
+              {
+                "enum": [
+                  "st"
+                ]
+              },
+              {
+                "enum": [
+                  "wpcalc"
+                ]
+              },
+              {
+                "enum": [
+                  "simple"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "setContextMenuPos": {
+      "group": "Ui",
+      "signature": "(pos: { x: number; y: number } | null) => void",
+      "parameters": [
+        {
+          "name": "pos",
+          "optional": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "setGridZoom": {
+      "group": "Ui",
+      "signature": "(zoom: number) => void",
+      "parameters": [
+        {
+          "name": "zoom",
+          "optional": false,
+          "schema": {
+            "type": "number"
+          }
+        }
+      ]
+    },
+    "setUiZoom": {
+      "group": "Ui",
+      "signature": "(zoom: number) => void",
+      "parameters": [
+        {
+          "name": "zoom",
+          "optional": false,
+          "schema": {
+            "type": "number"
+          }
+        }
+      ]
+    },
+    "stepUiZoom": {
+      "group": "Ui",
+      "signature": "(richting: 1 | -1) => void",
+      "parameters": [
+        {
+          "name": "richting",
+          "optional": false,
+          "schema": {
+            "anyOf": [
+              {
+                "enum": [
+                  1
+                ]
+              },
+              {
+                "enum": [
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "toggleIncludeCover": {
+      "group": "Offerte",
+      "signature": "() => void",
+      "parameters": []
+    },
+    "toggleIncludeSummary": {
+      "group": "Offerte",
+      "signature": "() => void",
+      "parameters": []
+    },
+    "toggleSplitView": {
+      "group": "Ui",
+      "signature": "() => void",
+      "parameters": []
+    },
+    "setSplitDocumentId": {
+      "group": "Ui",
+      "signature": "(id: string | null) => void",
+      "parameters": [
+        {
+          "name": "id",
+          "optional": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        }
+      ]
+    },
     "setSchedule": {
       "group": "CostSchedule",
       "signature": "(schedule: Partial<CostSchedule>) => void",
@@ -1086,7 +1733,7 @@
                               "anyOf": [
                                 {
                                   "enum": [
-                                    "post"
+                                    "ifc"
                                   ]
                                 },
                                 {
@@ -1101,7 +1748,7 @@
                                 },
                                 {
                                   "enum": [
-                                    "ifc"
+                                    "post"
                                   ]
                                 },
                                 {
@@ -1281,6 +1928,9 @@
                                     ]
                                   }
                                 ]
+                              },
+                              "surcharge": {
+                                "type": "number"
                               }
                             },
                             "required": [
@@ -1484,6 +2134,36 @@
                   "directCostsOnly",
                   "snapshot",
                   "scheduleSnapshot"
+                ],
+                "additionalProperties": false
+              },
+              "gaebSource": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "enum": [
+                      1
+                    ]
+                  },
+                  "source": {
+                    "type": "string"
+                  },
+                  "fileName": {
+                    "type": "string"
+                  },
+                  "references": {
+                    "type": "object",
+                    "properties": {},
+                    "required": [],
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "version",
+                  "source",
+                  "references"
                 ],
                 "additionalProperties": false
               },
@@ -2669,653 +3349,6 @@
         }
       ]
     },
-    "setPdfPage": {
-      "group": "Ui",
-      "signature": "(page: number) => void",
-      "parameters": [
-        {
-          "name": "page",
-          "optional": false,
-          "schema": {
-            "type": "number"
-          }
-        }
-      ]
-    },
-    "setPdfZoom": {
-      "group": "Ui",
-      "signature": "(zoom: number) => void",
-      "parameters": [
-        {
-          "name": "zoom",
-          "optional": false,
-          "schema": {
-            "type": "number"
-          }
-        }
-      ]
-    },
-    "setPdfTool": {
-      "group": "Ui",
-      "signature": "(tool: 'pan' | 'length' | 'area' | 'calibrate') => void",
-      "parameters": [
-        {
-          "name": "tool",
-          "optional": false,
-          "schema": {
-            "anyOf": [
-              {
-                "enum": [
-                  "length"
-                ]
-              },
-              {
-                "enum": [
-                  "area"
-                ]
-              },
-              {
-                "enum": [
-                  "pan"
-                ]
-              },
-              {
-                "enum": [
-                  "calibrate"
-                ]
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "setIfcSplitPercent": {
-      "group": "Ui",
-      "signature": "(percent: number) => void",
-      "parameters": [
-        {
-          "name": "percent",
-          "optional": false,
-          "schema": {
-            "type": "number"
-          }
-        }
-      ]
-    },
-    "setTheme": {
-      "group": "Ui",
-      "signature": "(theme: ThemeName) => void",
-      "parameters": [
-        {
-          "name": "theme",
-          "optional": false,
-          "schema": {
-            "anyOf": [
-              {
-                "enum": [
-                  "default"
-                ]
-              },
-              {
-                "enum": [
-                  "light"
-                ]
-              },
-              {
-                "enum": [
-                  "dark"
-                ]
-              },
-              {
-                "enum": [
-                  "blue"
-                ]
-              },
-              {
-                "enum": [
-                  "amber-navy"
-                ]
-              },
-              {
-                "enum": [
-                  "warm-ember"
-                ]
-              },
-              {
-                "enum": [
-                  "highContrast"
-                ]
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "openDialog": {
-      "group": "Ui",
-      "signature": "(dialog: DialogType) => void",
-      "parameters": [
-        {
-          "name": "dialog",
-          "optional": false,
-          "schema": {
-            "anyOf": [
-              {
-                "type": "null"
-              },
-              {
-                "enum": [
-                  "settings"
-                ]
-              },
-              {
-                "enum": [
-                  "about"
-                ]
-              },
-              {
-                "enum": [
-                  "company"
-                ]
-              },
-              {
-                "enum": [
-                  "wizard"
-                ]
-              },
-              {
-                "enum": [
-                  "costRecipe"
-                ]
-              },
-              {
-                "enum": [
-                  "priceUpdates"
-                ]
-              },
-              {
-                "enum": [
-                  "revisions"
-                ]
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "closeDialog": {
-      "group": "Ui",
-      "signature": "() => void",
-      "parameters": []
-    },
-    "setActiveContentTab": {
-      "group": "Ui",
-      "signature": "(tab: ContentTab) => void",
-      "parameters": [
-        {
-          "name": "tab",
-          "optional": false,
-          "schema": {
-            "anyOf": [
-              {
-                "enum": [
-                  "spreadsheet"
-                ]
-              },
-              {
-                "enum": [
-                  "pdf"
-                ]
-              },
-              {
-                "enum": [
-                  "ifc"
-                ]
-              },
-              {
-                "enum": [
-                  "wizard"
-                ]
-              },
-              {
-                "enum": [
-                  "grid"
-                ]
-              },
-              {
-                "enum": [
-                  "review"
-                ]
-              },
-              {
-                "enum": [
-                  "promptBudget"
-                ]
-              },
-              {
-                "enum": [
-                  "urenstaart"
-                ]
-              },
-              {
-                "enum": [
-                  "rapport"
-                ]
-              },
-              {
-                "enum": [
-                  "offerte"
-                ]
-              },
-              {
-                "enum": [
-                  "viewer3d"
-                ]
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "setReportMode": {
-      "group": "Ui",
-      "signature": "(mode: ReportMode) => void",
-      "parameters": [
-        {
-          "name": "mode",
-          "optional": false,
-          "schema": {
-            "anyOf": [
-              {
-                "enum": [
-                  "client"
-                ]
-              },
-              {
-                "enum": [
-                  "internal"
-                ]
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "setReportView": {
-      "group": "Ui",
-      "signature": "(view: ReportView) => void",
-      "parameters": [
-        {
-          "name": "view",
-          "optional": false,
-          "schema": {
-            "anyOf": [
-              {
-                "enum": [
-                  "bouw1"
-                ]
-              },
-              {
-                "enum": [
-                  "offerte"
-                ]
-              },
-              {
-                "enum": [
-                  "werkbeschrijving"
-                ]
-              },
-              {
-                "enum": [
-                  "hoofdaanneming"
-                ]
-              },
-              {
-                "enum": [
-                  "onderaanneming"
-                ]
-              },
-              {
-                "enum": [
-                  "inschrijfstaat"
-                ]
-              },
-              {
-                "enum": [
-                  "nacalculatie"
-                ]
-              },
-              {
-                "enum": [
-                  "ibis"
-                ]
-              },
-              {
-                "enum": [
-                  "directie"
-                ]
-              },
-              {
-                "enum": [
-                  "afmetingenstaat"
-                ]
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "toggleSchedulePanel": {
-      "group": "Ui",
-      "signature": "() => void",
-      "parameters": []
-    },
-    "togglePropertiesPanel": {
-      "group": "Ui",
-      "signature": "() => void",
-      "parameters": []
-    },
-    "toggleChatPanel": {
-      "group": "Ui",
-      "signature": "() => void",
-      "parameters": []
-    },
-    "toggleHoeveelheid": {
-      "group": "Ui",
-      "signature": "() => void",
-      "parameters": []
-    },
-    "toggleSoort": {
-      "group": "Ui",
-      "signature": "() => void",
-      "parameters": []
-    },
-    "toggleReportShowQuantities": {
-      "group": "Ui",
-      "signature": "() => void",
-      "parameters": []
-    },
-    "toggleColumnHidden": {
-      "group": "Ui",
-      "signature": "(gridView: string, colKey: string) => void",
-      "parameters": [
-        {
-          "name": "gridView",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "colKey",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        }
-      ]
-    },
-    "setColumnHidden": {
-      "group": "Ui",
-      "signature": "(gridView: string, colKey: string, hidden: boolean) => void",
-      "parameters": [
-        {
-          "name": "gridView",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "colKey",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "hidden",
-          "optional": false,
-          "schema": {
-            "anyOf": [
-              {
-                "enum": [
-                  false
-                ]
-              },
-              {
-                "enum": [
-                  true
-                ]
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "showAllColumns": {
-      "group": "Ui",
-      "signature": "(gridView: string) => void",
-      "parameters": [
-        {
-          "name": "gridView",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        }
-      ]
-    },
-    "setPageOrientation": {
-      "group": "Ui",
-      "signature": "(orientation: PageOrientation) => void",
-      "parameters": [
-        {
-          "name": "orientation",
-          "optional": false,
-          "schema": {
-            "anyOf": [
-              {
-                "enum": [
-                  "portrait"
-                ]
-              },
-              {
-                "enum": [
-                  "landscape"
-                ]
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "setPageSize": {
-      "group": "Ui",
-      "signature": "(size: PageSize) => void",
-      "parameters": [
-        {
-          "name": "size",
-          "optional": false,
-          "schema": {
-            "anyOf": [
-              {
-                "enum": [
-                  "A4"
-                ]
-              },
-              {
-                "enum": [
-                  "A3"
-                ]
-              },
-              {
-                "enum": [
-                  "Letter"
-                ]
-              },
-              {
-                "enum": [
-                  "Tabloid"
-                ]
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "setGridView": {
-      "group": "Ui",
-      "signature": "(view: GridView) => void",
-      "parameters": [
-        {
-          "name": "view",
-          "optional": false,
-          "schema": {
-            "anyOf": [
-              {
-                "enum": [
-                  "st"
-                ]
-              },
-              {
-                "enum": [
-                  "inschrijfstaat"
-                ]
-              },
-              {
-                "enum": [
-                  "wpcalc"
-                ]
-              },
-              {
-                "enum": [
-                  "simple"
-                ]
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "setContextMenuPos": {
-      "group": "Ui",
-      "signature": "(pos: { x: number; y: number } | null) => void",
-      "parameters": [
-        {
-          "name": "pos",
-          "optional": false,
-          "schema": {
-            "anyOf": [
-              {
-                "type": "null"
-              },
-              {
-                "type": "object",
-                "properties": {
-                  "x": {
-                    "type": "number"
-                  },
-                  "y": {
-                    "type": "number"
-                  }
-                },
-                "required": [
-                  "x",
-                  "y"
-                ],
-                "additionalProperties": false
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "setGridZoom": {
-      "group": "Ui",
-      "signature": "(zoom: number) => void",
-      "parameters": [
-        {
-          "name": "zoom",
-          "optional": false,
-          "schema": {
-            "type": "number"
-          }
-        }
-      ]
-    },
-    "setUiZoom": {
-      "group": "Ui",
-      "signature": "(zoom: number) => void",
-      "parameters": [
-        {
-          "name": "zoom",
-          "optional": false,
-          "schema": {
-            "type": "number"
-          }
-        }
-      ]
-    },
-    "stepUiZoom": {
-      "group": "Ui",
-      "signature": "(richting: 1 | -1) => void",
-      "parameters": [
-        {
-          "name": "richting",
-          "optional": false,
-          "schema": {
-            "anyOf": [
-              {
-                "enum": [
-                  1
-                ]
-              },
-              {
-                "enum": [
-                  -1
-                ]
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "toggleIncludeCover": {
-      "group": "Offerte",
-      "signature": "() => void",
-      "parameters": []
-    },
-    "toggleIncludeSummary": {
-      "group": "Offerte",
-      "signature": "() => void",
-      "parameters": []
-    },
-    "toggleSplitView": {
-      "group": "Ui",
-      "signature": "() => void",
-      "parameters": []
-    },
-    "setSplitDocumentId": {
-      "group": "Ui",
-      "signature": "(id: string | null) => void",
-      "parameters": [
-        {
-          "name": "id",
-          "optional": false,
-          "schema": {
-            "anyOf": [
-              {
-                "type": "null"
-              },
-              {
-                "type": "string"
-              }
-            ]
-          }
-        }
-      ]
-    },
     "setItems": {
       "group": "CostItems",
       "signature": "(items: CostItem[]) => void",
@@ -4259,7 +4292,7 @@
                       "anyOf": [
                         {
                           "enum": [
-                            "post"
+                            "ifc"
                           ]
                         },
                         {
@@ -4274,7 +4307,7 @@
                         },
                         {
                           "enum": [
-                            "ifc"
+                            "post"
                           ]
                         },
                         {
@@ -4454,6 +4487,9 @@
                             ]
                           }
                         ]
+                      },
+                      "surcharge": {
+                        "type": "number"
                       }
                     },
                     "required": [
@@ -5271,6 +5307,9 @@
                           ]
                         }
                       ]
+                    },
+                    "surcharge": {
+                      "type": "number"
                     }
                   },
                   "required": [
@@ -6856,7 +6895,7 @@
                       "anyOf": [
                         {
                           "enum": [
-                            "post"
+                            "ifc"
                           ]
                         },
                         {
@@ -6871,7 +6910,7 @@
                         },
                         {
                           "enum": [
-                            "ifc"
+                            "post"
                           ]
                         },
                         {
@@ -7051,6 +7090,9 @@
                             ]
                           }
                         ]
+                      },
+                      "surcharge": {
+                        "type": "number"
                       }
                     },
                     "required": [
@@ -7392,21 +7434,6 @@
                       "anyOf": [
                         {
                           "enum": [
-                            "spreadsheet"
-                          ]
-                        },
-                        {
-                          "enum": [
-                            "pdf"
-                          ]
-                        },
-                        {
-                          "enum": [
-                            "ifc"
-                          ]
-                        },
-                        {
-                          "enum": [
                             "wizard"
                           ]
                         },
@@ -7437,12 +7464,27 @@
                         },
                         {
                           "enum": [
+                            "ifc"
+                          ]
+                        },
+                        {
+                          "enum": [
                             "offerte"
                           ]
                         },
                         {
                           "enum": [
+                            "spreadsheet"
+                          ]
+                        },
+                        {
+                          "enum": [
                             "viewer3d"
+                          ]
+                        },
+                        {
+                          "enum": [
+                            "pdf"
                           ]
                         }
                       ]
@@ -7502,12 +7544,12 @@
                       "anyOf": [
                         {
                           "enum": [
-                            "st"
+                            "inschrijfstaat"
                           ]
                         },
                         {
                           "enum": [
-                            "inschrijfstaat"
+                            "st"
                           ]
                         },
                         {
@@ -7632,6 +7674,75 @@
                 ]
               },
               "welcomeSeen": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "enum": [
+                      true
+                    ]
+                  }
+                ]
+              },
+              "companyDefaults": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "postalAddress": {
+                    "type": "string"
+                  },
+                  "postalCode": {
+                    "type": "string"
+                  },
+                  "postalCity": {
+                    "type": "string"
+                  },
+                  "phone": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              "companyRemember": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "enum": [
+                      true
+                    ]
+                  }
+                ]
+              },
+              "reportLogoDefaults": {
+                "type": "object",
+                "properties": {
+                  "logoLeft": {
+                    "type": "string"
+                  },
+                  "logoRight": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "logoLeft",
+                  "logoRight"
+                ],
+                "additionalProperties": false
+              },
+              "reportLogoRemember": {
                 "anyOf": [
                   {
                     "enum": [
@@ -7756,21 +7867,6 @@
                       "anyOf": [
                         {
                           "enum": [
-                            "spreadsheet"
-                          ]
-                        },
-                        {
-                          "enum": [
-                            "pdf"
-                          ]
-                        },
-                        {
-                          "enum": [
-                            "ifc"
-                          ]
-                        },
-                        {
-                          "enum": [
                             "wizard"
                           ]
                         },
@@ -7801,12 +7897,27 @@
                         },
                         {
                           "enum": [
+                            "ifc"
+                          ]
+                        },
+                        {
+                          "enum": [
                             "offerte"
                           ]
                         },
                         {
                           "enum": [
+                            "spreadsheet"
+                          ]
+                        },
+                        {
+                          "enum": [
                             "viewer3d"
+                          ]
+                        },
+                        {
+                          "enum": [
+                            "pdf"
                           ]
                         }
                       ]
@@ -7866,12 +7977,12 @@
                       "anyOf": [
                         {
                           "enum": [
-                            "st"
+                            "inschrijfstaat"
                           ]
                         },
                         {
                           "enum": [
-                            "inschrijfstaat"
+                            "st"
                           ]
                         },
                         {
@@ -7996,6 +8107,75 @@
                 ]
               },
               "welcomeSeen": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "enum": [
+                      true
+                    ]
+                  }
+                ]
+              },
+              "companyDefaults": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "postalAddress": {
+                    "type": "string"
+                  },
+                  "postalCode": {
+                    "type": "string"
+                  },
+                  "postalCity": {
+                    "type": "string"
+                  },
+                  "phone": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              "companyRemember": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "enum": [
+                      true
+                    ]
+                  }
+                ]
+              },
+              "reportLogoDefaults": {
+                "type": "object",
+                "properties": {
+                  "logoLeft": {
+                    "type": "string"
+                  },
+                  "logoRight": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "logoLeft",
+                  "logoRight"
+                ],
+                "additionalProperties": false
+              },
+              "reportLogoRemember": {
                 "anyOf": [
                   {
                     "enum": [
@@ -8959,7 +9139,7 @@
                       "anyOf": [
                         {
                           "enum": [
-                            "post"
+                            "ifc"
                           ]
                         },
                         {
@@ -8974,7 +9154,7 @@
                         },
                         {
                           "enum": [
-                            "ifc"
+                            "post"
                           ]
                         },
                         {
@@ -9154,6 +9334,9 @@
                             ]
                           }
                         ]
+                      },
+                      "surcharge": {
+                        "type": "number"
                       }
                     },
                     "required": [
@@ -10270,7 +10453,7 @@
                       "anyOf": [
                         {
                           "enum": [
-                            "post"
+                            "ifc"
                           ]
                         },
                         {
@@ -10285,7 +10468,7 @@
                         },
                         {
                           "enum": [
-                            "ifc"
+                            "post"
                           ]
                         },
                         {
@@ -10465,6 +10648,9 @@
                             ]
                           }
                         ]
+                      },
+                      "surcharge": {
+                        "type": "number"
                       }
                     },
                     "required": [
@@ -10662,6 +10848,9 @@
                 "type": "string"
               },
               "postalAddress": {
+                "type": "string"
+              },
+              "postalCode": {
                 "type": "string"
               },
               "postalCity": {
@@ -14424,7 +14613,7 @@
                           "anyOf": [
                             {
                               "enum": [
-                                "post"
+                                "ifc"
                               ]
                             },
                             {
@@ -14439,7 +14628,7 @@
                             },
                             {
                               "enum": [
-                                "ifc"
+                                "post"
                               ]
                             },
                             {
@@ -14619,6 +14808,9 @@
                                 ]
                               }
                             ]
+                          },
+                          "surcharge": {
+                            "type": "number"
                           }
                         },
                         "required": [
@@ -15775,7 +15967,7 @@
                                   "anyOf": [
                                     {
                                       "enum": [
-                                        "post"
+                                        "ifc"
                                       ]
                                     },
                                     {
@@ -15790,7 +15982,7 @@
                                     },
                                     {
                                       "enum": [
-                                        "ifc"
+                                        "post"
                                       ]
                                     },
                                     {
@@ -15970,6 +16162,9 @@
                                         ]
                                       }
                                     ]
+                                  },
+                                  "surcharge": {
+                                    "type": "number"
                                   }
                                 },
                                 "required": [
@@ -16173,6 +16368,36 @@
                       "directCostsOnly",
                       "snapshot",
                       "scheduleSnapshot"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "gaebSource": {
+                    "type": "object",
+                    "properties": {
+                      "version": {
+                        "enum": [
+                          1
+                        ]
+                      },
+                      "source": {
+                        "type": "string"
+                      },
+                      "fileName": {
+                        "type": "string"
+                      },
+                      "references": {
+                        "type": "object",
+                        "properties": {},
+                        "required": [],
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "version",
+                      "source",
+                      "references"
                     ],
                     "additionalProperties": false
                   },
@@ -18151,7 +18376,7 @@
                           "anyOf": [
                             {
                               "enum": [
-                                "post"
+                                "ifc"
                               ]
                             },
                             {
@@ -18166,7 +18391,7 @@
                             },
                             {
                               "enum": [
-                                "ifc"
+                                "post"
                               ]
                             },
                             {
@@ -18346,6 +18571,9 @@
                                 ]
                               }
                             ]
+                          },
+                          "surcharge": {
+                            "type": "number"
                           }
                         },
                         "required": [
@@ -19502,7 +19730,7 @@
                                   "anyOf": [
                                     {
                                       "enum": [
-                                        "post"
+                                        "ifc"
                                       ]
                                     },
                                     {
@@ -19517,7 +19745,7 @@
                                     },
                                     {
                                       "enum": [
-                                        "ifc"
+                                        "post"
                                       ]
                                     },
                                     {
@@ -19697,6 +19925,9 @@
                                         ]
                                       }
                                     ]
+                                  },
+                                  "surcharge": {
+                                    "type": "number"
                                   }
                                 },
                                 "required": [
@@ -19900,6 +20131,36 @@
                       "directCostsOnly",
                       "snapshot",
                       "scheduleSnapshot"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "gaebSource": {
+                    "type": "object",
+                    "properties": {
+                      "version": {
+                        "enum": [
+                          1
+                        ]
+                      },
+                      "source": {
+                        "type": "string"
+                      },
+                      "fileName": {
+                        "type": "string"
+                      },
+                      "references": {
+                        "type": "object",
+                        "properties": {},
+                        "required": [],
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "version",
+                      "source",
+                      "references"
                     ],
                     "additionalProperties": false
                   },
@@ -24081,7 +24342,7 @@
                                     "anyOf": [
                                       {
                                         "enum": [
-                                          "post"
+                                          "ifc"
                                         ]
                                       },
                                       {
@@ -24096,7 +24357,7 @@
                                       },
                                       {
                                         "enum": [
-                                          "ifc"
+                                          "post"
                                         ]
                                       },
                                       {
@@ -24276,6 +24537,9 @@
                                           ]
                                         }
                                       ]
+                                    },
+                                    "surcharge": {
+                                      "type": "number"
                                     }
                                   },
                                   "required": [
@@ -24479,6 +24743,36 @@
                         "directCostsOnly",
                         "snapshot",
                         "scheduleSnapshot"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "gaebSource": {
+                      "type": "object",
+                      "properties": {
+                        "version": {
+                          "enum": [
+                            1
+                          ]
+                        },
+                        "source": {
+                          "type": "string"
+                        },
+                        "fileName": {
+                          "type": "string"
+                        },
+                        "references": {
+                          "type": "object",
+                          "properties": {},
+                          "required": [],
+                          "additionalProperties": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "version",
+                        "source",
+                        "references"
                       ],
                       "additionalProperties": false
                     },
@@ -26377,7 +26671,7 @@
                             "anyOf": [
                               {
                                 "enum": [
-                                  "post"
+                                  "ifc"
                                 ]
                               },
                               {
@@ -26392,7 +26686,7 @@
                               },
                               {
                                 "enum": [
-                                  "ifc"
+                                  "post"
                                 ]
                               },
                               {
@@ -26572,6 +26866,9 @@
                                   ]
                                 }
                               ]
+                            },
+                            "surcharge": {
+                              "type": "number"
                             }
                           },
                           "required": [
@@ -28777,7 +29074,7 @@
                           "anyOf": [
                             {
                               "enum": [
-                                "post"
+                                "ifc"
                               ]
                             },
                             {
@@ -28792,7 +29089,7 @@
                             },
                             {
                               "enum": [
-                                "ifc"
+                                "post"
                               ]
                             },
                             {
@@ -28972,6 +29269,9 @@
                                 ]
                               }
                             ]
+                          },
+                          "surcharge": {
+                            "type": "number"
                           }
                         },
                         "required": [
@@ -30128,7 +30428,7 @@
                                   "anyOf": [
                                     {
                                       "enum": [
-                                        "post"
+                                        "ifc"
                                       ]
                                     },
                                     {
@@ -30143,7 +30443,7 @@
                                     },
                                     {
                                       "enum": [
-                                        "ifc"
+                                        "post"
                                       ]
                                     },
                                     {
@@ -30323,6 +30623,9 @@
                                         ]
                                       }
                                     ]
+                                  },
+                                  "surcharge": {
+                                    "type": "number"
                                   }
                                 },
                                 "required": [
@@ -30526,6 +30829,36 @@
                       "directCostsOnly",
                       "snapshot",
                       "scheduleSnapshot"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "gaebSource": {
+                    "type": "object",
+                    "properties": {
+                      "version": {
+                        "enum": [
+                          1
+                        ]
+                      },
+                      "source": {
+                        "type": "string"
+                      },
+                      "fileName": {
+                        "type": "string"
+                      },
+                      "references": {
+                        "type": "object",
+                        "properties": {},
+                        "required": [],
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "version",
+                      "source",
+                      "references"
                     ],
                     "additionalProperties": false
                   },
@@ -32573,7 +32906,7 @@
                                   "anyOf": [
                                     {
                                       "enum": [
-                                        "post"
+                                        "ifc"
                                       ]
                                     },
                                     {
@@ -32588,7 +32921,7 @@
                                     },
                                     {
                                       "enum": [
-                                        "ifc"
+                                        "post"
                                       ]
                                     },
                                     {
@@ -32768,6 +33101,9 @@
                                         ]
                                       }
                                     ]
+                                  },
+                                  "surcharge": {
+                                    "type": "number"
                                   }
                                 },
                                 "required": [
@@ -33871,7 +34207,7 @@
                                   "anyOf": [
                                     {
                                       "enum": [
-                                        "post"
+                                        "ifc"
                                       ]
                                     },
                                     {
@@ -33886,7 +34222,7 @@
                                     },
                                     {
                                       "enum": [
-                                        "ifc"
+                                        "post"
                                       ]
                                     },
                                     {
@@ -34066,6 +34402,9 @@
                                         ]
                                       }
                                     ]
+                                  },
+                                  "surcharge": {
+                                    "type": "number"
                                   }
                                 },
                                 "required": [
@@ -35294,7 +35633,7 @@
                           "anyOf": [
                             {
                               "enum": [
-                                "post"
+                                "ifc"
                               ]
                             },
                             {
@@ -35309,7 +35648,7 @@
                             },
                             {
                               "enum": [
-                                "ifc"
+                                "post"
                               ]
                             },
                             {
@@ -35489,6 +35828,9 @@
                                 ]
                               }
                             ]
+                          },
+                          "surcharge": {
+                            "type": "number"
                           }
                         },
                         "required": [
@@ -36645,7 +36987,7 @@
                                   "anyOf": [
                                     {
                                       "enum": [
-                                        "post"
+                                        "ifc"
                                       ]
                                     },
                                     {
@@ -36660,7 +37002,7 @@
                                     },
                                     {
                                       "enum": [
-                                        "ifc"
+                                        "post"
                                       ]
                                     },
                                     {
@@ -36840,6 +37182,9 @@
                                         ]
                                       }
                                     ]
+                                  },
+                                  "surcharge": {
+                                    "type": "number"
                                   }
                                 },
                                 "required": [
@@ -37043,6 +37388,36 @@
                       "directCostsOnly",
                       "snapshot",
                       "scheduleSnapshot"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "gaebSource": {
+                    "type": "object",
+                    "properties": {
+                      "version": {
+                        "enum": [
+                          1
+                        ]
+                      },
+                      "source": {
+                        "type": "string"
+                      },
+                      "fileName": {
+                        "type": "string"
+                      },
+                      "references": {
+                        "type": "object",
+                        "properties": {},
+                        "required": [],
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "version",
+                      "source",
+                      "references"
                     ],
                     "additionalProperties": false
                   },
@@ -39090,7 +39465,7 @@
                                   "anyOf": [
                                     {
                                       "enum": [
-                                        "post"
+                                        "ifc"
                                       ]
                                     },
                                     {
@@ -39105,7 +39480,7 @@
                                     },
                                     {
                                       "enum": [
-                                        "ifc"
+                                        "post"
                                       ]
                                     },
                                     {
@@ -39285,6 +39660,9 @@
                                         ]
                                       }
                                     ]
+                                  },
+                                  "surcharge": {
+                                    "type": "number"
                                   }
                                 },
                                 "required": [
@@ -40388,7 +40766,7 @@
                                   "anyOf": [
                                     {
                                       "enum": [
-                                        "post"
+                                        "ifc"
                                       ]
                                     },
                                     {
@@ -40403,7 +40781,7 @@
                                     },
                                     {
                                       "enum": [
-                                        "ifc"
+                                        "post"
                                       ]
                                     },
                                     {
@@ -40583,6 +40961,9 @@
                                         ]
                                       }
                                     ]
+                                  },
+                                  "surcharge": {
+                                    "type": "number"
                                   }
                                 },
                                 "required": [

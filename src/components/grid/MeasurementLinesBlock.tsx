@@ -5,6 +5,7 @@ import { parseNumericInput } from '@/utils/numericInput';
 import { decimalSeparator, formatDecimals, formatNumberForEdit } from '@/utils/formatting';
 import {
   MAX_MEASUREMENT_COLUMNS,
+  DEFAULT_SURCHARGE,
   MEASUREMENT_FIELDS,
   addMeasurementColumn,
   cellValue,
@@ -13,9 +14,11 @@ import {
   columnNameProblem,
   isClipboardBlock,
   isMeasurementColumnKey,
+  isSurchargeLine,
   lineValue,
   measurementCells,
   removeMeasurementColumn,
+  setSurcharge,
   withCellValue,
   measurementDecimalsOf,
   measurementDisplayDecimals,
@@ -32,6 +35,7 @@ import { MeasurementShapeMenu } from './MeasurementShapeMenu';
 import { releaseEditingMeasurementPost, setEditingMeasurementPost } from './measurementEditing';
 import {
   DEFAULT_REFERENCE_CODES,
+  LINE_RESULT,
   displayToFormula,
   formulaParts,
   formulaToDisplay,
@@ -46,6 +50,7 @@ import {
   wouldCreateCycle,
   type ReferenceCodes,
   type ReferenceContext,
+  type ReferenceField,
 } from '@/services/measurement/measurementRefs';
 import type { TFunction } from 'i18next';
 import type { CostItem, MeasurementCell, MeasurementColumn, MeasurementColumnKey, MeasurementLine } from '@/types/costModel';
@@ -194,8 +199,9 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
   const liveColumns = (): MeasurementColumn[] =>
     useAppStore.getState().items.find((i) => i.id === item.id)?.measurementColumns ?? [];
   /** Naam van een vak in de taal van de app, of de naam van de eigen kolom. */
-  const cellLabel = (cell: MeasurementCell): string =>
-    isMeasurementColumnKey(cell) ? columns.find((c) => c.key === cell)?.name ?? cell : t(`grid:measurement.${cell}`);
+  const cellLabel = (cell: ReferenceField): string =>
+    cell === LINE_RESULT ? t('grid:measurement.partial')
+      : isMeasurementColumnKey(cell) ? columns.find((c) => c.key === cell)?.name ?? cell : t(`grid:measurement.${cell}`);
   /** Regels en eigen kolommen samen vastleggen: één stap in ongedaan maken. */
   const commitColumns = (next: MeasurementLine[], nextColumns: MeasurementColumn[]) => {
     pushHistory(useAppStore.getState().items, t('grid:measurement.columnUndo'));
@@ -290,6 +296,18 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
       updateItem(item.id, 'unit', to);
       setPasteNotice({ text: t('grid:measurement.shapeUnitChanged', { from, to }), lines: current(), unit: to });
     }
+  };
+
+  /**
+   * Een regel tot toeslagregel maken (#198): standaard 10 % van de regels
+   * erboven. De eenheid van de post blijft; een lege omschrijving wordt "Toeslag".
+   */
+  const makeSurcharge = (index: number) => {
+    const line = current()[index];
+    if (!line || line.subtotal) return;
+    const description = line.description.trim() ? line.description : t('grid:measurement.surchargeName');
+    commit(current().map((l, i) => (i === index ? setSurcharge({ ...applyShape(l, undefined), description }, DEFAULT_SURCHARGE) : l)));
+    focusCell(line.id, 'count');
   };
 
   const removeLine = (index: number) => {
@@ -427,10 +445,13 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
     const cell = el.closest<HTMLElement>('[data-ml]');
     if (cell) {
       const parts = (cell.dataset.ml ?? '').split(':');
-      const targetField = parts.pop() as MeasurementCell;
+      const targetField = parts.pop() as ReferenceField;
       const targetLine = parts.pop();
       const live = liveColumns();
-      if (parts.join(':') !== item.id || !targetLine || !measurementCells({ measurementColumns: live }).includes(targetField)) return undefined;
+      if (parts.join(':') !== item.id || !targetLine) return undefined;
+      // De uitkomst van een regel (#198), behalve die van de eigen regel: die hangt van dit vak af.
+      if (targetField === LINE_RESULT ? targetLine === lineId
+        : !measurementCells({ measurementColumns: live }).includes(targetField)) return undefined;
       if (targetLine === lineId && targetField === field) return undefined;
       const lines = current();
       if (lines.find((l) => l.id === targetLine)?.subtotal) return undefined;
@@ -461,6 +482,9 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
     const to = pointTarget(lineId, field)(el);
     const isCell = (node: HTMLElement) => !!node.closest('[data-ml]');
     if (!from || !to || !isCell(anchor) || !isCell(el)) return undefined;
+    // Van een uitkomst naar een vak (of andersom) is geen reeks (#198): dan alleen dit vak.
+    const isResult = (node: HTMLElement) => !!node.closest('[data-ml]')?.getAttribute('data-ml')?.endsWith(`:${LINE_RESULT}`);
+    if (isResult(anchor) !== isResult(el)) return to;
     return from === to ? from : `${from}:${to}`;
   };
 
@@ -676,8 +700,9 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
                 dataKey={`${item.id}:${line.id}:shape`}
                 shape={shapeOfLine(line)}
                 warning={unitWarning(line)}
-                showName={previousExpression(lines, index) !== line.expression}
                 onPick={(shape) => setShape(index, shape)}
+                surcharge={isSurchargeLine(line)}
+                onPickSurcharge={() => makeSurcharge(index)}
               />
             )}
             {!line.subtotal && line.expression && !shapeOfLine(line) && (
@@ -709,6 +734,42 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
           </span>
           {cells.map((field) => {
             if (line.subtotal) return <span key={field} className={isMeasurementColumnKey(field) ? 'measurement-column-cell' : undefined} />;
+            // Toeslagregel (#198): het percentage bij Aant., de som erboven bij Lengte, verder niets.
+            if (isSurchargeLine(line)) {
+              if (field === 'count') {
+                return (
+                  <label key={field} className="measurement-percent" dir="ltr">
+                    <NumberCell
+                      percentage
+                      dataKey={`${item.id}:${line.id}:${field}`}
+                      value={line.surcharge ?? null}
+                      format={fmtCount}
+                      hint={t('grid:measurement.surcharge')}
+                      ariaLabel={t('grid:measurement.surcharge')}
+                      onCommit={(value) => {
+                        const live = current()[index];
+                        if (!live || value === live.surcharge) return;
+                        commit(current().map((l, i) => (i === index ? setSurcharge(l, value ?? 0) : l)));
+                      }}
+                      onEnter={() => nextLine(index, field)}
+                      onPasteBlock={(text) => pasteBlock(line.id, field, text)}
+                    />
+                    <span aria-hidden="true">%</span>
+                  </label>
+                );
+              }
+              if (field === 'length') {
+                return (
+                  <span key={field} className="measurement-surcharge-base" title={t('grid:measurement.surchargeBase')}>
+                    {line.length
+                      ? t('grid:measurement.surchargeOf', { base: `${fmt(line.length)} ${item.unit ?? ''}`.trim() })
+                      : t('grid:measurement.surchargeZero')}
+                  </span>
+                );
+              }
+              if (field === 'width' || field === 'height') return null;
+              return <span key={field} className={isMeasurementColumnKey(field) ? 'measurement-column-cell' : undefined} />;
+            }
             // Bij een vorm: vakken die niet meetellen zijn vaag, bij ronde vormen is de lengte de diameter.
             // Een eigen kolom telt bij een vorm altijd mee (hij vermenigvuldigt de uitkomst).
             const shape = shapeOfLine(line);
@@ -760,8 +821,12 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
           })}
           {/* Onder de + van de kopregel. */}
           <span />
-          {/* Parcial: wat de regel oplevert; Subtotal: alleen op een tussentotaalregel. */}
-          <span className="num measurement-value">{line.subtotal ? '' : fmt(lineValue(line, decimals))}</span>
+          {/* Parcial: wat de regel oplevert; Subtotal: alleen op een tussentotaalregel.
+              Tijdens een formule aan te klikken als verwijzing naar de hele regel, `[R3]` (#198). */}
+          <span
+            className={`num measurement-value${pointed.has(`${line.id}:${LINE_RESULT}`) ? ' measurement-pointed' : ''}`}
+            data-ml={line.subtotal ? undefined : `${item.id}:${line.id}:${LINE_RESULT}`}
+          >{line.subtotal ? '' : fmt(lineValue(line, decimals))}</span>
           <span className="num measurement-value">{line.subtotal ? fmt(subtotalValue(lines, index, decimals)) : ''}</span>
           <button
             type="button"
@@ -1000,6 +1065,7 @@ const NumberCell: React.FC<CellProps & {
   formula?: string;
   /** Telt niet mee voor de vorm van de regel (#132). */
   unused?: boolean;
+  percentage?: boolean;
   placeholder?: string;
   hint?: string;
   /** Het vak heeft een verwijzing (#45): 'ok', of 'problem' als de bron weg is of er een kring is. */
@@ -1017,7 +1083,7 @@ const NumberCell: React.FC<CellProps & {
   /** Een formule (met `=`) die niet te lezen is: de melding onder het tabelletje. */
   onInvalid?: () => void;
   onCommit: (value: number | null, formula: string | undefined) => void;
-}> = ({ dataKey, ariaLabel, value, format, formula, unused, placeholder, hint, reference, pointed, pointTarget, pointRange, onDraft, onCommitText, onInvalid, onCommit, onEnter, onPasteBlock }) => {
+}> = ({ dataKey, ariaLabel, value, format, formula, unused, percentage, placeholder, hint, reference, pointed, pointTarget, pointRange, onDraft, onCommitText, onInvalid, onCommit, onEnter, onPasteBlock }) => {
   const [draft, setDraftState] = useState<string | null>(null);
   const cancelled = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -1216,7 +1282,10 @@ const NumberCell: React.FC<CellProps & {
         setDraft(keepText.current ?? editText);
         keepText.current = null;
       }}
-      onChange={(e) => { lastInsert.current = null; setDraft(e.target.value); }}
+      onChange={(e) => {
+        lastInsert.current = null;
+        setDraft(percentage ? e.target.value.replace(/\s*%\s*$/, '') : e.target.value);
+      }}
       onPaste={pasteHandler(cancelled, onPasteBlock)}
       onBlur={finish}
       onKeyDown={(e) => {

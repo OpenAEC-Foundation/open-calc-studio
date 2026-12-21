@@ -9,6 +9,9 @@
     "spreadsheet": "Lahajedwali",
     "tekstopmaak": "Umbizo la maandishi"
   },
+  "find": {
+    "label": "Tafuta kwenye makadirio"
+  },
   "home": {
     "clipboard": "Ubao wa kunakili",
     "paste": "Bandika",
@@ -144,7 +147,7 @@
     "properties": "Sifa",
     "propertiesTitle": "Sifa za ripoti: viasi washa/zima, uangaziaji wa mabadiliko",
     "logos": "Nembo",
-    "logosTitle": "Sanidi nembo za ripoti (chaguo-msingi au nembo maalum kushoto/kulia)",
+    "logosTitle": "Sanidi nembo za ripoti (kushoto/kulia)",
     "logosModalTitle": "Nembo za ripoti",
     "propsModalTitle": "Sifa za ripoti",
     "propShowQuantities": "Onyesha viasi",

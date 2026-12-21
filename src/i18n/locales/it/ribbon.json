@@ -9,6 +9,9 @@
     "spreadsheet": "Foglio di calcolo",
     "tekstopmaak": "Formattazione del testo"
   },
+  "find": {
+    "label": "Cerca nel preventivo"
+  },
   "home": {
     "clipboard": "Appunti",
     "paste": "Incolla",
@@ -144,7 +147,7 @@
     "properties": "Proprietà",
     "propertiesTitle": "Proprietà del report: quantità sì/no, evidenziazione delle modifiche",
     "logos": "Loghi",
-    "logosTitle": "Configura i loghi dei report (logo standard o personalizzato a sinistra/destra)",
+    "logosTitle": "Configura i loghi dei report (a sinistra/destra)",
     "logosModalTitle": "Loghi dei report",
     "propsModalTitle": "Proprietà del report",
     "propShowQuantities": "Mostra le quantità",

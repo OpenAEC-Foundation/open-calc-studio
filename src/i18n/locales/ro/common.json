@@ -455,7 +455,14 @@
     "countryNone": "Nesetată",
     "countrySearch": "Tastați o țară",
     "countryNoMatch": "Nicio țară găsită",
-    "countryNoTax": "Nu se cunoaște nicio cotă națională de {{taxName, tax:TVA}} pentru {{country}}: rândurile de {{taxName, tax:TVA}} rămân neschimbate. Biblioteca de prețuri și moneda urmează însă țara."
+    "countryNoTax": "Nu se cunoaște nicio cotă națională de {{taxName, tax:TVA}} pentru {{country}}: rândurile de {{taxName, tax:TVA}} rămân neschimbate. Biblioteca de prețuri și moneda urmează însă țara.",
+    "yourCompany": "Compania dvs.",
+    "companyStreet": "Adresă",
+    "companyPostalCode": "Cod poștal",
+    "companyCity": "Localitate",
+    "companyDefaultsHelp": "Devizele noi pornesc cu aceste date. Le puteți modifica pentru fiecare deviz în Date proiect.",
+    "companyFillFromDefaults": "Folosește compania din Preferințe",
+    "companyRemember": "Reține modificările din Date proiect pentru devizele noi"
   },
   "contract": {
     "title": "Contract",
@@ -475,7 +482,9 @@
     "left": "Logo în stânga",
     "right": "Logo în dreapta",
     "choose": "Alegere logo",
-    "remove": "Eliminare"
+    "remove": "Eliminare",
+    "settings": "Setări",
+    "remember": "Folosește aceste logouri pentru devizele noi"
   },
   "chat": {
     "welcome": "Bună ziua! Sunt **asistentul de devize OpenAEC** și urmăresc devizul deschis în acest moment. Puneți o întrebare („care este cel mai scump capitol?”) sau dați o instrucțiune („mărește cuvele de beton la 14 bucăți”, „adaugă un rând sub 21.01…”) — aplic modificările direct în document, cu anularea ca plasă de siguranță. Puteți pune mai multe întrebări deodată.",
@@ -850,7 +859,20 @@
     },
     "export": {
       "back": "Înapoi la {{format}}",
-      "sourceHelp": "Scrieți modificările acceptate înapoi în fișierul sursă."
+      "sourceHelp": "Scrieți modificările acceptate înapoi în fișierul sursă.",
+      "gaebX84FileType": "Ofertă GAEB X84",
+      "gaebX83FileType": "Listă de cantități GAEB X83",
+      "gaebX84PickX83": "Acest deviz nu are atașat niciun X83 GAEB. Alegeți lista de cantități X83 la care răspunde oferta.",
+      "gaebX84": "Ofertă GAEB (.x84)",
+      "gaebX84Help": "Ofertă cu prețuri pe lista de cantități GAEB X83, cu numerele de articol și structura ei.",
+      "gaebBidderTitle": "Ofertantul ofertei GAEB",
+      "gaebBidderIntro": "O ofertă GAEB indică firma care o depune. Aceste date se salvează împreună cu datele firmei dvs.",
+      "gaebPostalCode": "Cod poștal",
+      "gaebCity": "Oraș",
+      "gaebExport": "Exportă oferta",
+      "gaebBidderCheck": "Oferta se depune în numele:",
+      "gaebBidderChange": "Modifică",
+      "gaebWarnings": "Verificați înainte de export:"
     },
     "chat": {
       "apply": "Aplicare în deviz",
@@ -911,7 +933,8 @@
     },
     "files": {
       "noImporter": "Nu s-a găsit niciun importator pentru fișierele .{{extension}}",
-      "openFailed": "Fișierul nu poate fi deschis: {{error}}"
+      "openFailed": "Fișierul nu poate fi deschis: {{error}}",
+      "reading": "Se citește {{name}}…"
     },
     "summary": {
       "siteCosts": "Cheltuieli de șantier",
@@ -950,6 +973,21 @@
       "fileService": {
         "thisFileUsesANewerIfcCalcFormat": "Acest fișier folosește un format .ifcCalc mai nou ({{p0}}) decât acceptă această aplicație (până la {{p1}}). Actualizați Open Calc Studio pentru a-l deschide."
       },
+      "gaebX84": {
+        "noSource": "O ofertă X84 are nevoie de lista de cantități GAEB X83 la care răspunde. Importați mai întâi X83 sau alegeți-l la export.",
+        "notX83": "O ofertă X84 poate fi scrisă doar pe o listă de cantități GAEB X83 (acest fișier este în faza {{p0}}).",
+        "version": "Versiunea {{p0}} a GAEB DA XML nu este acceptată pentru exportul X84 (acceptate: 3.1, 3.2, 3.3).",
+        "lots": "Acest X83 este împărțit în loturi (LotGrp); exportul X84 al loturilor nu este încă acceptat.",
+        "bidder": "O ofertă GAEB trebuie să numească ofertantul. Completați mai întâi numele firmei, adresa și orașul în setările raportului.",
+        "currency": "X83 este în {{p0}}, iar devizul în {{p1}}. Prețurile nu se convertesc; setați mai întâi moneda devizului la {{p0}}.",
+        "markups": "Majorările și rotunjirea ({{p0}}%) sunt distribuite pe prețurile unitare; o ofertă GAEB conține doar prețuri unitare.",
+        "extraItem": "Articolul {{p0}} nu se află în lista de cantități X83 și nu este în ofertă.",
+        "unpriced": "{{p0}} articole nu au preț unitar și sunt în ofertă fără preț: {{p1}}",
+        "quantity": "Cantitatea diferă de X83 la {{p0}}. Oferta folosește cantitatea din licitație.",
+        "freeQuantity": "Ofertantul alege cantitatea la {{p0}} (cantitate liberă), dar devizul nu are niciuna. Introduceți acolo o cantitate.",
+        "markupItems": "{{p0}} articole de majorare sunt în ofertă cu suma lor de bază, dar fără rată de majorare.",
+        "addressShortened": "Adresa ofertantului este mai lungă decât permite GAEB (40 de caractere) și a fost scurtată."
+      },
       "gaebImporter": {
         "notAGAEBDAXMLFile": "Nu este un fișier GAEB DA XML.",
         "gaebExchangePhaseIsNotSupportedAs": "Faza de schimb GAEB {{p0}} nu este acceptată ca listă de cantități.",
@@ -967,7 +1005,8 @@
         "gaebX84ContainsNoUsableUnitPrices": "GAEB X84 nu conține prețuri unitare utilizabile.",
         "theEstimateContainsDuplicateItemNumber": "Devizul conține numărul de articol duplicat {{p0}}.",
         "gaebX84ItemIsMissingFromThe": "Articolul GAEB X84 {{p0}} lipsește din devizul curent. Importați mai întâi fișierul X83 corespunzător.",
-        "gaebX84ItemHasCalculationLinesDo": "Articolul GAEB X84 {{p0}} are linii de calcul; nu suprascrieți o compoziție existentă cu un preț de ofertă."
+        "gaebX84ItemHasCalculationLinesDo": "Articolul GAEB X84 {{p0}} are linii de calcul; nu suprascrieți o compoziție existentă cu un preț de ofertă.",
+        "outsideTotal": "{{p0}} articole GAEB sunt alternative, articole eventuale fără total sau articole omise ({{p1}}). Aici se includ în totalul devizului; o ofertă X84 le lasă în afara totalului ei."
       },
       "tradxmlImporter": {
         "tradxmlContainsNoChapters": "TRADXML nu conține capitole."

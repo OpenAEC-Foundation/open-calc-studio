@@ -454,7 +454,14 @@
     "countryNone": "Inte angivet",
     "countrySearch": "Skriv ett land",
     "countryNoMatch": "Inget land hittades",
-    "countryNoTax": "Ingen känd nationell {{taxName, tax:moms}}sats för {{country}}: {{taxName, tax:moms}}raderna förblir oförändrade. Prisbiblioteket och valutan följer däremot landet."
+    "countryNoTax": "Ingen känd nationell {{taxName, tax:moms}}sats för {{country}}: {{taxName, tax:moms}}raderna förblir oförändrade. Prisbiblioteket och valutan följer däremot landet.",
+    "yourCompany": "Ditt företag",
+    "companyStreet": "Adress",
+    "companyPostalCode": "Postnummer",
+    "companyCity": "Ort",
+    "companyDefaultsHelp": "Nya kalkyler börjar med dessa uppgifter. Du kan ändra dem per kalkyl i Projektuppgifter.",
+    "companyFillFromDefaults": "Använd företaget från Inställningar",
+    "companyRemember": "Kom ihåg ändringar i Projektuppgifter för nya kalkyler"
   },
   "contract": {
     "title": "Kontrakt",
@@ -474,7 +481,9 @@
     "left": "Logotyp till vänster",
     "right": "Logotyp till höger",
     "choose": "Välj logotyp",
-    "remove": "Ta bort"
+    "remove": "Ta bort",
+    "settings": "Inställningar",
+    "remember": "Använd dessa logotyper för nya kalkyler"
   },
   "chat": {
     "welcome": "Hej! Jag är **OpenAEC:s kalkylassistent** och följer med i den kalkyl som är öppen just nu. Ställ en fråga (”vilket kapitel är dyrast?”) eller ge en instruktion (”öka betongkaren till 14 stycken”, ”lägg till en rad under 21.01 …”) — jag gör ändringarna direkt i dokumentet, med ångra som skyddsnät. Du får gärna ställa flera frågor på en gång.",
@@ -849,7 +858,20 @@
     },
     "export": {
       "back": "Tillbaka till {{format}}",
-      "sourceHelp": "Skriv tillbaka ändringar som stöds till källfilen."
+      "sourceHelp": "Skriv tillbaka ändringar som stöds till källfilen.",
+      "gaebX84FileType": "GAEB X84-anbud",
+      "gaebX83FileType": "GAEB X83-mängdförteckning",
+      "gaebX84PickX83": "Den här kalkylen har ingen GAEB X83 kopplad. Välj den X83-mängdförteckning som anbudet besvarar.",
+      "gaebX84": "GAEB-anbud (.x84)",
+      "gaebX84Help": "Prissatt anbud på GAEB X83-mängdförteckningen, med dess postnummer och struktur.",
+      "gaebBidderTitle": "Anbudsgivare för GAEB-anbudet",
+      "gaebBidderIntro": "Ett GAEB-anbud anger företaget som lämnar det. Uppgifterna sparas tillsammans med dina företagsuppgifter.",
+      "gaebPostalCode": "Postnummer",
+      "gaebCity": "Ort",
+      "gaebExport": "Exportera anbud",
+      "gaebBidderCheck": "Anbudet lämnas i namnet på:",
+      "gaebBidderChange": "Ändra",
+      "gaebWarnings": "Kontrollera innan du exporterar:"
     },
     "chat": {
       "apply": "Tillämpa i kalkylen",
@@ -910,7 +932,8 @@
     },
     "files": {
       "noImporter": "Ingen importfunktion hittades för .{{extension}}-filer",
-      "openFailed": "Filen kan inte öppnas: {{error}}"
+      "openFailed": "Filen kan inte öppnas: {{error}}",
+      "reading": "Läser in {{name}}…"
     },
     "summary": {
       "siteCosts": "Arbetsplatskostnader",
@@ -949,6 +972,21 @@
       "fileService": {
         "thisFileUsesANewerIfcCalcFormat": "Den här filen använder ett nyare .ifcCalc-format ({{p0}}) än vad den här appen stöder (upp till {{p1}}). Uppdatera Open Calc Studio för att öppna den."
       },
+      "gaebX84": {
+        "noSource": "Ett X84-anbud behöver den GAEB X83-mängdförteckning det besvarar. Importera X83 först eller välj den vid export.",
+        "notX83": "Ett X84-anbud kan bara skrivas på en GAEB X83-mängdförteckning (den här filen är i fas {{p0}}).",
+        "version": "GAEB DA XML-version {{p0}} stöds inte för X84-export (stöds: 3.1, 3.2, 3.3).",
+        "lots": "Den här X83 är uppdelad i partier (LotGrp); X84-export av partier stöds inte ännu.",
+        "bidder": "Ett GAEB-anbud måste ange anbudsgivaren. Fyll först i företagsnamn, adress och ort i rapportinställningarna.",
+        "currency": "X83 är i {{p0}} och kalkylen i {{p1}}. Priserna räknas inte om; ställ först in kalkylens valuta på {{p0}}.",
+        "markups": "Påslag och avrundning ({{p0}}%) fördelas på styckepriserna; ett GAEB-anbud har bara styckepriser.",
+        "extraItem": "Post {{p0}} finns inte i X83-mängdförteckningen och ingår inte i anbudet.",
+        "unpriced": "{{p0}} poster saknar styckepris och ingår i anbudet utan pris: {{p1}}",
+        "quantity": "Mängden avviker från X83 vid {{p0}}. Anbudet använder förfrågningsmängden.",
+        "freeQuantity": "Anbudsgivaren väljer mängden vid {{p0}} (fri mängd), men kalkylen har ingen. Ange en mängd där.",
+        "markupItems": "{{p0}} påslagsposter ingår i anbudet med sitt grundbelopp men utan påslagssats.",
+        "addressShortened": "Anbudsgivarens adress är längre än GAEB tillåter (40 tecken) och förkortades."
+      },
       "gaebImporter": {
         "notAGAEBDAXMLFile": "Inte en GAEB DA XML-fil.",
         "gaebExchangePhaseIsNotSupportedAs": "GAEB-utbytesfas {{p0}} stöds inte som mängdförteckning.",
@@ -966,7 +1004,8 @@
         "gaebX84ContainsNoUsableUnitPrices": "GAEB X84 innehåller inga användbara enhetspriser.",
         "theEstimateContainsDuplicateItemNumber": "Kalkylen innehåller dubblerat postnummer {{p0}}.",
         "gaebX84ItemIsMissingFromThe": "GAEB X84-post {{p0}} saknas i den aktuella kalkylen. Importera först den matchande X83-filen.",
-        "gaebX84ItemHasCalculationLinesDo": "GAEB X84-post {{p0}} har kalkylrader; skriv inte över en befintlig sammansättning med ett anbudspris."
+        "gaebX84ItemHasCalculationLinesDo": "GAEB X84-post {{p0}} har kalkylrader; skriv inte över en befintlig sammansättning med ett anbudspris.",
+        "outsideTotal": "{{p0}} GAEB-poster är alternativ, förbehållsposter utan summa eller uteslutna poster ({{p1}}). De räknas här in i kalkylens summa; ett X84-anbud utelämnar dem från sin summa."
       },
       "tradxmlImporter": {
         "tradxmlContainsNoChapters": "TRADXML innehåller inga kapitel."

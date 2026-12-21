@@ -9,6 +9,9 @@
     "spreadsheet": "Tabelle",
     "tekstopmaak": "Textformatierung"
   },
+  "find": {
+    "label": "In Kalkulation suchen"
+  },
   "home": {
     "clipboard": "Zwischenablage",
     "paste": "Einfügen",
@@ -144,7 +147,7 @@
     "properties": "Eigenschaften",
     "propertiesTitle": "Berichtseigenschaften: Mengen ein/aus, Änderungshervorhebungen",
     "logos": "Logos",
-    "logosTitle": "Logos für die Berichte einstellen (Standard oder eigenes Logo links/rechts)",
+    "logosTitle": "Logos für die Berichte einstellen (links/rechts)",
     "logosModalTitle": "Berichtslogos",
     "propsModalTitle": "Berichtseigenschaften",
     "propShowQuantities": "Mengen anzeigen",

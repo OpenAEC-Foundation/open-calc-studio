@@ -18,8 +18,8 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
   // Verborgen kolommen (kolommenu of lintknop Hoeveelheid) zijn 0 px breed: de toetsen slaan ze over.
   const colVisible = useCallback((i: number) => {
     const col = columns[i];
-    return !!col && !hiddenByQuantityToggle(col.key, gridView, showHoeveelheid, showSoort) && !isColumnHidden(hiddenColumns, gridView, col.key);
-  }, [columns, gridView, showHoeveelheid, showSoort, hiddenColumns]);
+    return !!col && !hiddenByQuantityToggle(col.key, gridView, showHoeveelheid, showSoort) && !isColumnHidden(hiddenColumns, gridView, col.key, schedule.country);
+  }, [columns, gridView, showHoeveelheid, showSoort, hiddenColumns, schedule.country]);
   const visibleIndices = columns.map((_, i) => i).filter(colVisible);
   const firstVisibleCol = visibleIndices[0] ?? 0;
   const lastVisibleCol = visibleIndices[visibleIndices.length - 1] ?? columns.length - 1;

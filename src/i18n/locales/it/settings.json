@@ -9,7 +9,8 @@
     "files": "File",
     "shortcuts": "Scorciatoie",
     "plugins": "Plugin",
-    "about": "Informazioni"
+    "about": "Informazioni",
+    "company": "Azienda"
   },
   "general": {
     "application": "Applicazione",

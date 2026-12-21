@@ -9,6 +9,9 @@
     "spreadsheet": "Hamparan",
     "tekstopmaak": "Format teks"
   },
+  "find": {
+    "label": "Cari dalam anggaran"
+  },
   "home": {
     "clipboard": "Papan keratan",
     "paste": "Tampal",
@@ -144,7 +147,7 @@
     "properties": "Sifat",
     "propertiesTitle": "Sifat laporan: kuantiti hidup/mati, serlahan perubahan",
     "logos": "Logo",
-    "logosTitle": "Tetapkan logo untuk laporan (standard atau logo sendiri di kiri/kanan)",
+    "logosTitle": "Tetapkan logo untuk laporan (kiri/kanan)",
     "logosModalTitle": "Logo laporan",
     "propsModalTitle": "Sifat laporan",
     "propShowQuantities": "Papar kuantiti",

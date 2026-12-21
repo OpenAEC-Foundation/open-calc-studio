@@ -7,6 +7,7 @@ import { GridRow } from './GridRow';
 import { GridCellEditor } from './GridCellEditor';
 import { GridContextMenu } from './GridContextMenu';
 import FindReplaceDialog from './FindReplaceDialog';
+import { useFindRequest } from './findRequest';
 import { useGridVirtualizer } from './useGridVirtualizer';
 import { useGridNavigation } from './useGridNavigation';
 import { useGridEditing } from './useGridEditing';
@@ -150,13 +151,14 @@ export const CostGrid: React.FC = () => {
   // Effective column widths: hide 'hoeveelheid' column when toggle is off,
   // and hide any column the user has hidden via the column header menu.
   const hiddenColumns = useAppStore((s) => s.hiddenColumns);
+  const country = useAppStore((s) => s.schedule.country);
   const effectiveColumnWidths = useMemo(() => {
     return columns.map((col) => {
       if (hiddenByQuantityToggle(col.key, gridView, showHoeveelheid, showSoort)) return 0;
-      if (isColumnHidden(hiddenColumns, gridView, col.key)) return 0;
+      if (isColumnHidden(hiddenColumns, gridView, col.key, country)) return 0;
       return getColumnWidth(columnWidths, gridView, col);
     });
-  }, [columns, columnWidths, showHoeveelheid, showSoort, hiddenColumns, gridView]);
+  }, [columns, columnWidths, showHoeveelheid, showSoort, hiddenColumns, gridView, country]);
 
   // Compute resource totals (only in wpcalc view)
   const resourceTotalsMap = useMemo(() => {
@@ -478,6 +480,8 @@ export const CostGrid: React.FC = () => {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
+  // De zoekknop in de lint (#190).
+  useFindRequest(() => setShowFindReplace(true));
 
   const insertRegelBelow = useAppStore((s) => s.insertRegelBelow);
   const handleAddRow = useCallback(

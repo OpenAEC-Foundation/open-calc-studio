@@ -57,7 +57,7 @@ UI-1 shows how a line is calculated from norm and capacity.
 | **Prod. rate** | Norm per unit, for example hours per m² | calculation line |
 | **Prod. cap.** | Capacity, which divides the norm | calculation line |
 | **Quantity** | Line: Count × norm ÷ capacity. Item: its count | item (changes the count) |
-| **Adj.** | V adjustable, A offer, N not adjustable, F fictitious | chapter |
+| **Adjustability** | V adjustable, A offer, N not adjustable, F fictitious | chapter |
 | **Price/resource** | Price per unit of the resource; on an item its own price | calculation line, item |
 | **Unit price** | Line: the amount of the line. Estimate item: amount ÷ count. Monitoring item: sum of its lines | — |
 | **Amount** | Item and chapter: sum of everything below; empty on a calculation line | — |

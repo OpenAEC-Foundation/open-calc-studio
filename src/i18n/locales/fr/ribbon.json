@@ -9,6 +9,9 @@
     "spreadsheet": "Feuille de calcul",
     "tekstopmaak": "Mise en forme du texte"
   },
+  "find": {
+    "label": "Rechercher dans le devis"
+  },
   "home": {
     "clipboard": "Presse-papiers",
     "paste": "Coller",
@@ -144,7 +147,7 @@
     "properties": "Propriétés",
     "propertiesTitle": "Propriétés du rapport : quantités oui/non, mise en évidence des modifications",
     "logos": "Logos",
-    "logosTitle": "Configurer les logos des rapports (logo standard ou personnalisé à gauche/à droite)",
+    "logosTitle": "Configurer les logos des rapports (à gauche/à droite)",
     "logosModalTitle": "Logos des rapports",
     "propsModalTitle": "Propriétés du rapport",
     "propShowQuantities": "Afficher les quantités",

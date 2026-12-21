@@ -1,0 +1,130 @@
+.modal-dialog.report-logo-dialog {
+  width: min(540px, 94vw);
+}
+
+.report-logo-settings {
+  position: relative;
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 14px 18px;
+  padding: 18px 20px 14px;
+  color: var(--theme-dialog-content-text);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.report-logo-field strong {
+  font-weight: 600;
+}
+
+.report-logo-frame {
+  margin-top: 8px;
+  border: 1px solid var(--theme-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.report-logo-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 112px;
+  box-sizing: border-box;
+  padding: 14px;
+  color: var(--theme-text-muted);
+  background: var(--theme-surface);
+}
+
+.report-logo-preview img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.report-logo-actions {
+  display: flex;
+  border-top: 1px solid var(--theme-border);
+}
+
+.report-logo-actions button {
+  display: grid;
+  place-items: center;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.report-logo-actions button:first-child {
+  flex: 1;
+}
+
+.report-logo-actions button + button {
+  flex: 0 0 38px;
+  border-inline-start: 1px solid var(--theme-border);
+}
+
+.report-logo-actions button:hover {
+  background: var(--theme-btn-secondary-hover-bg);
+}
+
+.report-logo-actions .report-logo-remove:hover,
+.report-logo-field [role="alert"] {
+  color: color-mix(in srgb, #e53935 68%, var(--theme-dialog-content-text));
+  background: color-mix(in srgb, #e53935 9%, transparent);
+}
+
+.report-logo-actions button:focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: -2px;
+}
+
+.report-logo-actions button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+/* Gear on the line of the logo labels, at the right edge (#192). */
+.report-logo-gear {
+  position: absolute;
+  top: 13px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--theme-text-muted);
+  cursor: pointer;
+}
+
+.report-logo-gear:hover,
+.report-logo-gear[aria-expanded="true"] {
+  color: var(--theme-dialog-content-text);
+  background: var(--theme-btn-secondary-hover-bg);
+}
+
+.report-logo-gear:focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 1px;
+}
+
+.report-logo-options {
+  grid-column: 1 / -1;
+  padding-top: 12px;
+  border-top: 1px solid var(--theme-border);
+}
+
+.report-logo-options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}

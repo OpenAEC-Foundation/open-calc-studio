@@ -454,7 +454,14 @@
     "countryNone": "未設定",
     "countrySearch": "国名を入力",
     "countryNoMatch": "国が見つかりません",
-    "countryNoTax": "{{country}} の国内標準の{{taxName, tax:消費税}}率は登録されていないため、{{taxName, tax:消費税}}の行はそのままです。価格ライブラリと通貨は国に合わせて変わります。"
+    "countryNoTax": "{{country}} の国内標準の{{taxName, tax:消費税}}率は登録されていないため、{{taxName, tax:消費税}}の行はそのままです。価格ライブラリと通貨は国に合わせて変わります。",
+    "yourCompany": "貴社",
+    "companyStreet": "住所",
+    "companyPostalCode": "郵便番号",
+    "companyCity": "市区町村",
+    "companyDefaultsHelp": "新規積算はこの情報で始まります。積算ごとに工事情報で変更できます。",
+    "companyFillFromDefaults": "環境設定の会社情報を使用",
+    "companyRemember": "工事情報での変更を新規積算用に記憶する"
   },
   "contract": {
     "title": "契約",
@@ -474,7 +481,9 @@
     "left": "ロゴ左",
     "right": "ロゴ右",
     "choose": "ロゴを選択",
-    "remove": "削除"
+    "remove": "削除",
+    "settings": "設定",
+    "remember": "新しい見積にこのロゴを使う"
   },
   "chat": {
     "welcome": "こんにちは。**OpenAEC 積算アシスタント** です。現在開いている積算の内容を把握しています。質問（「いちばん高い章はどれ？」）や指示（「コンクリート槽を 14 個に増やして」「21.01 の下に行を追加して…」）をどうぞ。変更はドキュメントに直接反映し、元に戻すこともできます。複数の質問をまとめてお尋ねいただいても構いません。",
@@ -849,7 +858,20 @@
     },
     "export": {
       "back": "{{format}} に書き戻す",
-      "sourceHelp": "対応している変更を元ファイルに書き戻します。"
+      "sourceHelp": "対応している変更を元ファイルに書き戻します。",
+      "gaebX84FileType": "GAEB X84 入札",
+      "gaebX83FileType": "GAEB X83 数量明細書",
+      "gaebX84PickX83": "この見積には GAEB X83 が関連付けられていません。入札の対象となる X83 数量明細書を選択してください。",
+      "gaebX84": "GAEB 入札（.x84）",
+      "gaebX84Help": "GAEB X83 数量明細書に単価を付けた入札。項目番号と構成を引き継ぎます。",
+      "gaebBidderTitle": "GAEB 入札の入札者",
+      "gaebBidderIntro": "GAEB 入札には提出する会社名が記載されます。この情報は会社情報とともに保存されます。",
+      "gaebPostalCode": "郵便番号",
+      "gaebCity": "市区町村",
+      "gaebExport": "入札をエクスポート",
+      "gaebBidderCheck": "入札は次の名義で提出されます:",
+      "gaebBidderChange": "変更",
+      "gaebWarnings": "エクスポートする前に確認してください:"
     },
     "chat": {
       "apply": "積算に適用",
@@ -910,7 +932,8 @@
     },
     "files": {
       "noImporter": ".{{extension}} ファイル用のインポーターが見つかりません",
-      "openFailed": "ファイルを開けません：{{error}}"
+      "openFailed": "ファイルを開けません：{{error}}",
+      "reading": "{{name}} を読み込み中…"
     },
     "summary": {
       "siteCosts": "現場経費",
@@ -949,6 +972,21 @@
       "fileService": {
         "thisFileUsesANewerIfcCalcFormat": "このファイルは、このアプリが対応する .ifcCalc 形式（{{p1}} まで）より新しい形式（{{p0}}）を使用しています。開くには Open Calc Studio を更新してください。"
       },
+      "gaebX84": {
+        "noSource": "X84 入札には、それが対象とする GAEB X83 数量明細書が必要です。先に X83 をインポートするか、エクスポート時に選択してください。",
+        "notX83": "X84 入札は GAEB X83 数量明細書にのみ作成できます（このファイルはフェーズ {{p0}} です）。",
+        "version": "GAEB DA XML バージョン {{p0}} は X84 エクスポートに対応していません（対応: 3.1、3.2、3.3）。",
+        "lots": "この X83 はロット（LotGrp）に分割されています。ロットの X84 エクスポートにはまだ対応していません。",
+        "bidder": "GAEB 入札には入札者名が必要です。先にレポート設定で会社名、住所、市区町村を入力してください。",
+        "currency": "X83 の通貨は {{p0}}、見積は {{p1}} です。価格は換算されません。先に見積の通貨を {{p0}} に設定してください。",
+        "markups": "諸経費と丸め（{{p0}}%）は単価に配分されます。GAEB 入札には単価のみが含まれます。",
+        "extraItem": "項目 {{p0}} は X83 数量明細書にないため、入札に含まれません。",
+        "unpriced": "{{p0}} 件の項目に単価がなく、価格なしで入札に含まれています: {{p1}}",
+        "quantity": "{{p0}} の数量が X83 と異なります。入札では入札案内の数量を使用します。",
+        "freeQuantity": "{{p0}} の数量は入札者が選択します（自由数量）が、見積には数量がありません。そこに数量を入力してください。",
+        "markupItems": "{{p0}} 件の諸経費項目が、基準額はありますが諸経費率なしで入札に含まれています。",
+        "addressShortened": "入札者の住所が GAEB の許容長（40 文字）を超えているため、短縮しました。"
+      },
       "gaebImporter": {
         "notAGAEBDAXMLFile": "GAEB DA XML ファイルではありません。",
         "gaebExchangePhaseIsNotSupportedAs": "GAEB 交換フェーズ {{p0}} は数量明細書として対応していません。",
@@ -966,7 +1004,8 @@
         "gaebX84ContainsNoUsableUnitPrices": "GAEB X84 に使用可能な単価が含まれていません。",
         "theEstimateContainsDuplicateItemNumber": "積算に重複した項目番号 {{p0}} が含まれています。",
         "gaebX84ItemIsMissingFromThe": "GAEB X84 項目 {{p0}} は現在の積算にありません。先に対応する X83 ファイルをインポートしてください。",
-        "gaebX84ItemHasCalculationLinesDo": "GAEB X84 項目 {{p0}} には計算行があります。既存の内訳構成を入札価格で上書きしないでください。"
+        "gaebX84ItemHasCalculationLinesDo": "GAEB X84 項目 {{p0}} には計算行があります。既存の内訳構成を入札価格で上書きしないでください。",
+        "outsideTotal": "{{p0}} 件の GAEB 項目は代替案、合計のない予備項目、または省略された項目です（{{p1}}）。ここでは見積の合計に含まれますが、X84 入札では合計から除外されます。"
       },
       "tradxmlImporter": {
         "tradxmlContainsNoChapters": "TRADXML に章が含まれていません。"

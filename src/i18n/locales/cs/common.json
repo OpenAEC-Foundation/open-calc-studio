@@ -456,7 +456,14 @@
     "countryNone": "Nenastaveno",
     "countrySearch": "Napište zemi",
     "countryNoMatch": "Žádná země nenalezena",
-    "countryNoTax": "Pro zemi {{country}} není známa žádná národní sazba {{taxName, tax:DPH}}: řádky {{taxName, tax:DPH}} zůstanou beze změny. Cenová knihovna a měna se však podle země řídí."
+    "countryNoTax": "Pro zemi {{country}} není známa žádná národní sazba {{taxName, tax:DPH}}: řádky {{taxName, tax:DPH}} zůstanou beze změny. Cenová knihovna a měna se však podle země řídí.",
+    "yourCompany": "Vaše firma",
+    "companyStreet": "Adresa",
+    "companyPostalCode": "PSČ",
+    "companyCity": "Město",
+    "companyDefaultsHelp": "Nové rozpočty začínají s těmito údaji. U každého rozpočtu je můžete změnit v Údajích projektu.",
+    "companyFillFromDefaults": "Použít firmu z Předvoleb",
+    "companyRemember": "Pamatovat si změny v Údajích projektu pro nové rozpočty"
   },
   "contract": {
     "title": "Smlouva",
@@ -476,7 +483,9 @@
     "left": "Logo vlevo",
     "right": "Logo vpravo",
     "choose": "Vybrat logo",
-    "remove": "Odebrat"
+    "remove": "Odebrat",
+    "settings": "Nastavení",
+    "remember": "Použít tato loga pro nové rozpočty"
   },
   "chat": {
     "welcome": "Dobrý den! Jsem **rozpočtový asistent OpenAEC** a sleduji rozpočet, který máte právě otevřený. Položte otázku („která kapitola je nejdražší?“) nebo zadejte pokyn („zvyš betonové vany na 14 kusů“, „přidej řádek pod 21.01…“) — změny provádím přímo v dokumentu, přičemž krok zpět je vždy k dispozici. Klidně se ptejte na několik věcí najednou.",
@@ -851,7 +860,20 @@
     },
     "export": {
       "back": "Zpět do {{format}}",
-      "sourceHelp": "Zapsat podporované změny zpět do zdrojového souboru."
+      "sourceHelp": "Zapsat podporované změny zpět do zdrojového souboru.",
+      "gaebX84FileType": "Nabídka GAEB X84",
+      "gaebX83FileType": "Výkaz výměr GAEB X83",
+      "gaebX84PickX83": "K tomuto rozpočtu není připojen žádný GAEB X83. Zvolte výkaz výměr X83, na který nabídka odpovídá.",
+      "gaebX84": "Nabídka GAEB (.x84)",
+      "gaebX84Help": "Oceněná nabídka na výkaz výměr GAEB X83 s jeho čísly položek a strukturou.",
+      "gaebBidderTitle": "Uchazeč nabídky GAEB",
+      "gaebBidderIntro": "Nabídka GAEB uvádí firmu, která ji podává. Tyto údaje se uloží spolu s údaji o vaší firmě.",
+      "gaebPostalCode": "PSČ",
+      "gaebCity": "Město",
+      "gaebExport": "Exportovat nabídku",
+      "gaebBidderCheck": "Nabídka se podává jménem:",
+      "gaebBidderChange": "Změnit",
+      "gaebWarnings": "Zkontrolujte před exportem:"
     },
     "chat": {
       "apply": "Použít v rozpočtu",
@@ -912,7 +934,8 @@
     },
     "files": {
       "noImporter": "Pro soubory .{{extension}} nebyl nalezen žádný importér",
-      "openFailed": "Soubor nelze otevřít: {{error}}"
+      "openFailed": "Soubor nelze otevřít: {{error}}",
+      "reading": "Načítání {{name}}…"
     },
     "summary": {
       "siteCosts": "Náklady stavby",
@@ -951,6 +974,21 @@
       "fileService": {
         "thisFileUsesANewerIfcCalcFormat": "Tento soubor používá novější formát .ifcCalc ({{p0}}), než tato aplikace podporuje (do {{p1}}). Chcete-li jej otevřít, aktualizujte Open Calc Studio."
       },
+      "gaebX84": {
+        "noSource": "Nabídka X84 potřebuje výkaz výměr GAEB X83, na který odpovídá. Nejprve importujte X83 nebo jej zvolte při exportu.",
+        "notX83": "Nabídku X84 lze zapsat pouze na výkaz výměr GAEB X83 (tento soubor je ve fázi {{p0}}).",
+        "version": "Verze GAEB DA XML {{p0}} není pro export X84 podporována (podporováno: 3.1, 3.2, 3.3).",
+        "lots": "Tento X83 je rozdělen na části (LotGrp); export X84 částí zatím není podporován.",
+        "bidder": "Nabídka GAEB musí uvádět uchazeče. Nejprve vyplňte v nastavení sestavy název firmy, adresu a město.",
+        "currency": "X83 je v {{p0}} a rozpočet v {{p1}}. Ceny se nepřevádějí; nejprve nastavte měnu rozpočtu na {{p0}}.",
+        "markups": "Přirážky a zaokrouhlení ({{p0}}%) jsou rozloženy do jednotkových cen; nabídka GAEB obsahuje pouze jednotkové ceny.",
+        "extraItem": "Položka {{p0}} není ve výkazu výměr X83 a není v nabídce.",
+        "unpriced": "{{p0}} položek nemá jednotkovou cenu a je v nabídce bez ceny: {{p1}}",
+        "quantity": "Množství se u {{p0}} liší od X83. Nabídka používá množství ze zadání.",
+        "freeQuantity": "Uchazeč volí množství u {{p0}} (volné množství), ale rozpočet žádné nemá. Zadejte tam množství.",
+        "markupItems": "{{p0}} položek přirážek je v nabídce se základní částkou, ale bez sazby přirážky.",
+        "addressShortened": "Adresa uchazeče je delší, než GAEB povoluje (40 znaků), a byla zkrácena."
+      },
       "gaebImporter": {
         "notAGAEBDAXMLFile": "Není to soubor GAEB DA XML.",
         "gaebExchangePhaseIsNotSupportedAs": "Fáze výměny GAEB {{p0}} není podporována jako výkaz výměr.",
@@ -968,7 +1006,8 @@
         "gaebX84ContainsNoUsableUnitPrices": "GAEB X84 neobsahuje žádné použitelné jednotkové ceny.",
         "theEstimateContainsDuplicateItemNumber": "Rozpočet obsahuje duplicitní číslo položky {{p0}}.",
         "gaebX84ItemIsMissingFromThe": "Položka GAEB X84 {{p0}} v aktuálním rozpočtu chybí. Nejprve importujte odpovídající soubor X83.",
-        "gaebX84ItemHasCalculationLinesDo": "Položka GAEB X84 {{p0}} má kalkulační řádky; nepřepisujte existující skladbu nabídkovou cenou."
+        "gaebX84ItemHasCalculationLinesDo": "Položka GAEB X84 {{p0}} má kalkulační řádky; nepřepisujte existující skladbu nabídkovou cenou.",
+        "outsideTotal": "{{p0}} položek GAEB jsou alternativy, eventuální položky bez součtu nebo vynechané položky ({{p1}}). Zde se počítají do celkové částky rozpočtu; nabídka X84 je ze svého součtu vynechává."
       },
       "tradxmlImporter": {
         "tradxmlContainsNoChapters": "TRADXML neobsahuje žádné kapitoly."
