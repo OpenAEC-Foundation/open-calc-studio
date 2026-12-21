@@ -51,7 +51,6 @@ export function ReviewCenter({ onOpenItem }: { onOpenItem?: (itemId: string) => 
     <div className="review-page">
       <header className="review-heading">
         <h2 className="review-title">{t('review.title')}</h2>
-        <span className="review-scope">{t('review.scope')}</span>
         <div className="review-actions">
           <button type="button" className="review-link" onClick={() => useAppStore.getState().openDialog('priceUpdates')}>{t('workspace.pricing.updates')}</button>
           <button type="button" className="review-link" onClick={() => useAppStore.getState().openDialog('revisions')}>{t('workspace.revisions.title')}</button>

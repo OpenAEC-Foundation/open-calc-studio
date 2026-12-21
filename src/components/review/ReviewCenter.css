@@ -6,8 +6,7 @@
 
 .review-heading { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; }
 .review-title { margin:0; font:var(--oa-weight-semibold) 15px / 1.3 var(--oa-font-body); }
-.review-scope { flex:1; min-width:0; color:var(--oa-text-secondary); }
-.review-actions { display:flex; gap:4px; }
+.review-actions { display:flex; gap:4px; margin-left:auto; }
 .review-link { padding:4px 6px; border:0; background:none; color:var(--oa-text); font:inherit; text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--oa-border-strong); cursor:pointer; border-radius:var(--oa-radius-small); }
 .review-link:hover { background:var(--oa-hover); }
 
@@ -32,11 +31,12 @@ button.review-figure[aria-pressed="true"] { background:var(--oa-selected); box-s
 .review-col-row { width:84px; }
 .review-col-amount { width:112px; }
 col.review-col-diff { width:88px; }
-.review-table td { height:auto; padding-top:5px; padding-bottom:5px; vertical-align:top; cursor:pointer; }
+/* Ruimte boven en onder gelijk, zodat de tekst midden in de (gekozen) regel staat. */
+.review-table td { height:auto; padding-top:8px; padding-bottom:8px; line-height:16px; vertical-align:top; cursor:pointer; }
 .review-table td:first-child { padding-left:20px; }
 .review-num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
 .review-table th.review-num { text-align:right; }
-.review-group th { height:auto; padding:10px 8px 5px; border-top:1px solid var(--oa-border-strong); border-bottom:1px solid var(--oa-border); font:var(--oa-weight-semibold) var(--oa-size-body) / 1.4 var(--oa-font-body); letter-spacing:normal; text-transform:none; color:var(--oa-text); text-align:left; }
+.review-group th { height:auto; padding:12px 8px 7px; border-top:1px solid var(--oa-border-strong); border-bottom:1px solid var(--oa-border); font:var(--oa-weight-semibold) var(--oa-size-body) / 1.4 var(--oa-font-body); letter-spacing:normal; text-transform:none; color:var(--oa-text); text-align:left; }
 .review-table tbody tr.review-group:first-child th { border-top:0; }
 .review-table tbody tr.review-group:hover { background:none; }
 .review-group-count, .review-group-sep { font-weight:var(--oa-weight-regular); color:var(--oa-text-secondary); }
@@ -47,7 +47,7 @@ col.review-col-diff { width:88px; }
 .review-issue:focus-visible { outline:2px solid var(--oa-focus, var(--oa-selected-bar)); outline-offset:2px; }
 .review-description { overflow-wrap:anywhere; }
 .review-description > span, .review-description > small { display:block; }
-.review-description > small { color:var(--oa-text-secondary); font-size:var(--oa-size-label); }
+.review-description > small { margin-top:2px; color:var(--oa-text-secondary); font-size:var(--oa-size-label); line-height:14px; }
 .review-more { padding:8px; border-top:1px solid var(--oa-border); }
 
 /* Gekozen melding: blijft in beeld bij een lange lijst. */
@@ -65,7 +65,7 @@ col.review-col-diff { width:88px; }
 
 .review-empty-panel { padding:0 16px; }
 .review-empty { margin:0; padding:20px 0; color:var(--oa-text-secondary); }
-.review-footer { color:var(--oa-text-secondary); font-size:var(--oa-size-label); }
+.review-footer { margin-top:8px; padding:0 2px; color:var(--oa-text-secondary); font-size:var(--oa-size-label); line-height:1.6; }
 
 .review-return-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:6px 16px; border-bottom:1px solid var(--oa-border); background:var(--oa-selected); color:var(--oa-text); flex-wrap:wrap; }
 .workspace-review-count { margin-left:auto; padding:1px 5px; border-radius:var(--oa-radius-small); background:var(--oa-selected); color:var(--oa-accent-text); font:500 11px / 1.5 var(--oa-font-mono); }
