@@ -34,7 +34,7 @@ Een geïmporteerde X83 gaat mee in het `.ifcCalc`-bestand (`schedule.gaebSource`
 | Alternatieven (`ALNSerNo` ≠ 0), Bedarfspositionen ohne GB, vervallen posten (`NotAppl`) | Wel een prijs, niet in de totalen |
 | Toeslagposten (`MarkupItem`) | Grondslag (`ITMarkup`) volgens `MarkupType`; geen toeslagsatz |
 | Totalen | Per `BoQCtgy` en in `BoQInfo` (`Totals/Total`, netto) |
-| Inschrijver (`CTR`) | Gevraagd bij de export, bewaard in de bedrijfsgegevens |
+| Inschrijver (`CTR`) | Uit je bedrijfsgegevens (Voorkeuren of Projectgegevens); bij de export bevestigd of aangevuld |
 
 Grenzen: geen kortingen, geen toeslagsatz, geen percelen (`LotGrp` wordt
 geweigerd), geen bijlagen of bieterteksten. Een begroting met een andere valuta

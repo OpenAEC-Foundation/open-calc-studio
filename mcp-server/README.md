@@ -9,7 +9,7 @@ plus file operations, PDF measurement editing and IFC-Lite selection/takeoff.
 Use [the desktop MCP guide](../docs/mcp-desktop.md) for exact workflows.
 The existing unprefixed tools operate on a separate in-memory file project;
 use `app_*` consistently when working on the live desktop document.
-Unsupported vendor formats and GAEB export remain unsupported.
+Unsupported vendor formats and GAEB exports other than the X84 bid remain unsupported.
 
 The server also offers the nine `calc_*` tools of the SuperCloud assistant
 (`window.__OPDS_APP__` in the hosted build) under the same names:
@@ -72,8 +72,10 @@ Or via Claude Desktop / claude code config:
 
 GAEB import currently covers the BoQ hierarchy, item descriptions, units,
 quantities and unit prices. It warns about fields it cannot preserve; it is
-not a certified GAEB round-trip implementation. X84 is a price-only overlay,
-not a standalone budget. Proprietary `.ost`/`.osp`, `.dcf` and `.xpwe` files
+not a certified GAEB round-trip implementation. An imported X84 is a price-only
+overlay, not a standalone budget. `export_gaeb_x84` writes a bid on the X83 of
+the open budget (GAEB DA XML 3.1, 3.2 or 3.3) with its item numbers, IDs and
+structure; discounts, a markup rate and lots (`LotGrp`) are not supported. Proprietary `.ost`/`.osp`, `.dcf` and `.xpwe` files
 are not supported.
 
 ### Cost recipes
