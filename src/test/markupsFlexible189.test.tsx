@@ -77,6 +77,21 @@ describe('moveMarkup (#189)', () => {
   });
 });
 
+describe('moveMarkup keeps a markup in its block (#189)', () => {
+  beforeEach(() => load([
+    line(1000),
+    markup('staart_abk', 'General overheads:', 6, 0),
+    markup('staart_winst', 'Profit:', 5, 1),
+  ]));
+
+  it('does not move a markup across the cost price', () => {
+    const before = store().items;
+    store().moveMarkup(byName('Profit:').id, byName('General overheads:').id, 'before');
+    store().moveMarkup(byName('General overheads:').id, byName('Profit:').id, 'after');
+    expect(store().items).toBe(before);
+  });
+});
+
 describe('markupBlocks (#189)', () => {
   const m = (rowType: RowType, n: number) => markup(rowType, rowType, 5, n);
 

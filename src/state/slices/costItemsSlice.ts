@@ -912,6 +912,10 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     const target = items.find((i) => i.id === targetId);
     // Markups only: tax and rounding keep their fixed place below them.
     if (!moving || !target || !isMarkupRow(moving) || !isMarkupRow(target)) return;
+    // A markup stays in its block (inside the cost price or on top of it), as in the
+    // panel; only an estimate that is already mixed (an odd import) is free.
+    const blocks = markupBlocks(items);
+    if (!blocks.mixed && blocks.inCostPrice(moving) !== blocks.inCostPrice(target)) return;
     // Markup rows stay at the end of the array in their own order (see
     // normalizeItemOrder); that order is the order the markups are calculated in.
     const markups = items.filter((i) => isStagartRowType(i.rowType) && i.id !== id);
