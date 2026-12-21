@@ -3,7 +3,7 @@ import { fixedUrenForChapter } from '@/services/calculation/urenProrate';
 import { regelKostenEd } from '@/services/grid/cellValue';
 import { reportRequestItems } from '@/services/print/reportRequest';
 import { effectiveTarieven, recalculateItems } from '@/services/calculation/calculator';
-import { followsPostQuantity, measurementSum } from '@/services/measurement/measurementLines';
+import { measurementSum } from '@/services/measurement/measurementLines';
 import { useAppStore } from '@/state/appStore';
 import { applyActies } from '@/services/assistant/assistantActions';
 import type { CostItem } from '@/types/costModel';
@@ -81,7 +81,7 @@ describe('assistent: norm zonder soort', () => {
 
 // #168: in de voorbeeldbegrotingen staat geen verborgen eigen uurloon.
 // De arbeid rekent met het uurloon van tariefgroep A (60), dat op één plek staat:
-// een urenregel (14 uur) en een normregel (0,75 uur per m²) die de post volgt.
+// een urenregel (14 uur) en een normregel (0,75 uur per m²) voor de wanden.
 describe('voorbeeldbegrotingen (#168)', () => {
   for (const lang of ['nl', 'en', 'pt']) {
     const load = async (): Promise<{ items: CostItem[]; schedule: { tarieven?: Record<string, number>; measurementDecimals?: number } }> => {
@@ -105,18 +105,15 @@ describe('voorbeeldbegrotingen (#168)', () => {
       expect(herrekend.find((i) => i.code === '23.01')?.total).toBe(7138);
     });
 
-    it(`${lang}: de meetregels tellen op tot de hoeveelheid van de post, en de regels eronder volgen`, async () => {
+    it(`${lang}: alleen de bouwput heeft twee meetregels die samen 92 m³ opleveren`, async () => {
       const { items } = await load();
       const gemeten = items.filter((i) => i.measurementLines?.length);
-      expect(gemeten.map((i) => [i.code, i.quantity, i.measurementLines!.length])).toEqual([['01.01', 92, 2], ['23.01', 86, 5]]);
-      for (const post of gemeten) {
-        expect(measurementSum(post.measurementLines)).toBe(post.quantity);
-        expect(post.measurementLines!.every((line) => line.description.trim() !== '')).toBe(true);
-      }
-      // Onder de wanden volgen het hout en de timmerman de 86 m² van de post.
-      const wanden = gemeten[1];
-      const volgers = items.filter((i) => i.parentId === wanden.id && followsPostQuantity(i, wanden));
-      expect(volgers.length).toBe(2);
+      expect(gemeten.map((i) => i.code)).toEqual(['01.01']);
+      const bouwput = gemeten[0];
+      expect(bouwput.quantity).toBe(92);
+      expect(bouwput.measurementLines).toHaveLength(2);
+      expect(measurementSum(bouwput.measurementLines)).toBe(bouwput.quantity);
+      expect(bouwput.measurementLines!.every((line) => line.description.trim() !== '')).toBe(true);
     });
   }
 });

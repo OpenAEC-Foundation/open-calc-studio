@@ -131,14 +131,7 @@
       "rowType": "begrotingspost", "staartPercentage": null, "nr": "",
       "normQuantity": null, "normFactor": null, "normDivisor": null,
       "normUnitPrice": null, "resourceType": null, "resourceLibraryId": null,
-      "verrekenbaar": null, "tariefGroep": null,
-      "measurementLines": [
-        { "id": "m-2301-1", "description": "Voor- en achtergevel", "count": 2, "length": 10, "width": null, "height": 2.7 },
-        { "id": "m-2301-2", "description": "Zijgevels", "count": 2, "length": 8, "width": null, "height": 2.7 },
-        { "id": "m-2301-3", "description": "Schuifpui", "count": -1, "length": 3, "width": null, "height": 2.2 },
-        { "id": "m-2301-4", "description": "Voordeur", "count": -1, "length": 1, "width": null, "height": 2.3 },
-        { "id": "m-2301-5", "description": "Ramen", "count": -2, "length": 1, "width": null, "height": 1.15 }
-      ]
+      "verrekenbaar": null, "tariefGroep": null
     },
     {
       "id": "r05", "parentId": "p03", "sortOrder": 10,

@@ -320,49 +320,7 @@
       "resourceType": null,
       "resourceLibraryId": null,
       "verrekenbaar": null,
-      "tariefGroep": null,
-      "measurementLines": [
-        {
-          "id": "m-2301-1",
-          "description": "Parede frontal e traseira",
-          "count": 2,
-          "length": 10,
-          "width": null,
-          "height": 2.7
-        },
-        {
-          "id": "m-2301-2",
-          "description": "Paredes laterais",
-          "count": 2,
-          "length": 8,
-          "width": null,
-          "height": 2.7
-        },
-        {
-          "id": "m-2301-3",
-          "description": "Porta de correr",
-          "count": -1,
-          "length": 3,
-          "width": null,
-          "height": 2.2
-        },
-        {
-          "id": "m-2301-4",
-          "description": "Porta de entrada",
-          "count": -1,
-          "length": 1,
-          "width": null,
-          "height": 2.3
-        },
-        {
-          "id": "m-2301-5",
-          "description": "Janelas",
-          "count": -2,
-          "length": 1,
-          "width": null,
-          "height": 1.15
-        }
-      ]
+      "tariefGroep": null
     },
     {
       "id": "en-r05",
