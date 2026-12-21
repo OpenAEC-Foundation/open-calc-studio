@@ -296,13 +296,26 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     showImportedLibrary({ ...prepared, warnings: [] });
   };
 
+  /**
+   * #203: an .xml price list that is neither ZSX nor BMEcat (a supplier's own
+   * article export) goes the way of Import → Price list: read as a table of
+   * its repeating element, with the column dialog. When that finds no list
+   * either, the user gets the message why.
+   */
+  const importOtherXmlPriceList = async (xml: string, fileName: string): Promise<boolean> => {
+    if (!/\.xml$/i.test(fileName)) return false;
+    const prepared = await importOwnLibraryFile(new File([xml], fileName, { type: 'text/xml' }));
+    if (prepared) showImportedLibrary(prepared);
+    return true;
+  };
+
   const handleZsxImport = useCallback(async () => {
     onClose();
     const applyResult = async (xml: string, fileName: string) => {
       try {
         const result = importZsx(xml);
         if (result.resources.length === 0) {
-          alert(t('importPanel.zsxNoResources', { fileName }));
+          if (!await importOtherXmlPriceList(xml, fileName)) alert(t('importPanel.zsxNoResources', { fileName }));
           return;
         }
         await importAsOwnLibrary(xml, fileName, result, 'zsx');
@@ -506,7 +519,10 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     const applyResult = async (xml: string, fileName: string) => {
       try {
         const result = importBmecat(xml);
-        if (result.resources.length === 0) { alert(t('importPanel.bmecatNoResources', { fileName })); return; }
+        if (result.resources.length === 0) {
+          if (!await importOtherXmlPriceList(xml, fileName)) alert(t('importPanel.bmecatNoResources', { fileName }));
+          return;
+        }
         await importAsOwnLibrary(xml, fileName, result, 'bmecat');
       } catch (err: any) {
         console.error('[Import BMEcat] failed:', err);

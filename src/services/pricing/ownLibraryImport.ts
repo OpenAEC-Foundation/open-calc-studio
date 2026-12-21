@@ -9,6 +9,7 @@ import { decodeCsvText, parseCsv, parseXlsxTabular, autoDetectMapping, type Tabu
 import { importBmecat } from '@/services/importers/bmecatImporter';
 import { importZsx } from '@/services/importers/zsxImporter';
 import { bc3PriceList, decodeBc3 } from '@/services/importers/bc3Importer';
+import { xmlRecordTable } from '@/services/importers/xmlRecordTable';
 import { parseAmount } from '@/services/importers/core';
 import { parseLibraryJson } from './libraryJson';
 import { isBuiltInCatalogueId } from './priceLibraries';
@@ -35,8 +36,15 @@ export const LIBRARY_COLUMN_FIELDS = ['ignore', 'code', 'description', 'unit', '
 export type LibraryColumnField = typeof LIBRARY_COLUMN_FIELDS[number];
 export type LibraryColumnMapping = LibraryColumnField[];
 
-/** Parse once for a column preview; JSON and supplier XML do not need a mapping. */
+/**
+ * Parse once for a column preview; JSON, BC3, BMEcat and ZSX do not need a
+ * mapping. Other XML is read as a table of its repeating element (#203).
+ */
 export function readOwnLibraryTable(fileName: string, content: string | ArrayBuffer | Uint8Array): TabularData | null {
+  if (/\.xml$/i.test(fileName)) {
+    const xml = typeof content === 'string' ? content : new TextDecoder().decode(content);
+    return xmlKind(xml) === 'records' ? xmlRecordTable(xml, fileName) : null;
+  }
   if (/\.xlsx?$/i.test(fileName)) {
     if (typeof content === 'string') throw invalid('expected a binary Excel file.');
     return parseXlsxTabular(content, fileName);
@@ -139,9 +147,9 @@ function fromJson(content: string, fileName: string): Draft {
 
 // Column headers on top of the generic table import (code, description, unit, price).
 const EXTRA_HEADERS: { field: 'code' | 'description' | 'unitPrice' | 'type' | 'category' | 'priceDate' | 'source' | 'currency' | 'vatBasis'; pattern: RegExp }[] = [
-  { field: 'code', pattern: /^(id|itemcode|itemno|item|artikel|articlecode|articleno)$/ },
+  { field: 'code', pattern: /^(id|itemcode|itemno|item|artikel|articlecode|articleno|articlenumber|artikelnummer|artnr|nummer|bestelnummer|bestelnr|sku)$/ },
   { field: 'description', pattern: /^(name|title|itemname|resource)$/ },
-  { field: 'unitPrice', pattern: /^(rate|unitrate|defaultunitprice|cost|unitcost|kosten)$/ },
+  { field: 'unitPrice', pattern: /^(rate|unitrate|defaultunitprice|cost|unitcost|kosten|nettoprijs|netto|inkoopprijs)$/ },
   { field: 'type', pattern: /^(type|resourcetype|soort|middelsoort|tipo)$/ },
   { field: 'category', pattern: /^(category|categorie|group|groep|chapter|hoofdstuk|categoria|section)$/ },
   { field: 'priceDate', pattern: /^(pricedate|prijsdatum|date|datum|peildatum)$/ },
@@ -292,21 +300,48 @@ function fromBc3(text: string, fileName: string): { draft: Draft; warnings: stri
   };
 }
 
-/** A ZSX price list is XML with <Middel> elements; other XML is read as BMEcat. */
+/** A ZSX price list is XML with <Middel> elements. */
 const looksLikeZsx = (xml: string) => /<Middel[\s>/]/.test(xml);
+const looksLikeBmecat = (xml: string) => /<(ARTICLE|PRODUCT)[\s>/]/.test(xml);
+/** The estimate XML formats Calc imports: CUF, GAEB, ÖNORM, RAW RSX/RSU, Trad, XPWE, XC4. */
+const looksLikeEstimate = (xml: string) =>
+  /<(?:[\w-]+:)?(CUF|BEGROTING|BUNDELING|Begroting|GAEB|onlv|onlb|PweDocumento|XC4)[\s>/]/.test(xml) || /<dl22\./.test(xml);
+
+/**
+ * Which reader an XML price list needs: ZSX, BMEcat/DICO, or (#203) any other
+ * list of repeating records, read as a table. 'unknown' = no list in it.
+ */
+export function xmlKind(xml: string): 'zsx' | 'bmecat' | 'records' | 'unknown' {
+  if (looksLikeZsx(xml)) return 'zsx';
+  if (looksLikeBmecat(xml)) return 'bmecat';
+  // An estimate is a list too, but not a price list: leave it to the message
+  // that points to Import → New estimate.
+  if (looksLikeEstimate(xml)) return 'unknown';
+  try {
+    return xmlRecordTable(xml, '') ? 'records' : 'unknown';
+  } catch {
+    return 'unknown';
+  }
+}
+
+/** The origin of an XML file; an unknown one goes to BMEcat, which explains what is wrong. */
+function xmlOrigin(xml: string): OwnLibraryOrigin {
+  const kind = xmlKind(xml);
+  return kind === 'zsx' ? 'zsx' : kind === 'records' ? 'table' : 'bmecat';
+}
 
 function originOf(ext: string, text: () => string): OwnLibraryOrigin {
   if (ext === 'xlsx' || ext === 'xls' || ext === 'csv' || ext === 'tsv' || ext === 'txt') return 'table';
   if (ext === 'zsx') return 'zsx';
   if (ext === 'bmecat') return 'bmecat';
-  if (ext === 'xml') return looksLikeZsx(text()) ? 'zsx' : 'bmecat';
+  if (ext === 'xml') return xmlOrigin(text());
   if (ext === 'bc3') return 'bc3';
   if (ext === 'json') return 'json';
   // No known extension: sniff.
   const content = text();
   if (/^﻿?\s*~V\|/.test(content)) return 'bc3';
   if (!content.trimStart().startsWith('<')) return 'json';
-  return looksLikeZsx(content) ? 'zsx' : 'bmecat';
+  return xmlOrigin(content);
 }
 
 /** Read a file into an own library. Throws a message for the user on a bad file. */
@@ -318,14 +353,14 @@ export function prepareOwnLibrary(fileName: string, content: string | ArrayBuffe
   let warnings: string[] = [];
   try {
     if (origin === 'table') {
-      const table = readOwnLibraryTable(fileName, content);
+      const table = readOwnLibraryTable(fileName, content) ?? (ext === 'xml' ? null : xmlRecordTable(asText(), fileName));
       if (!table) throw invalid('Unsupported table format.');
       draft = fromTable(table, fileName, options.columnMapping);
     } else if (origin === 'bmecat') {
       const xml = asText();
       // Any XML that is not ZSX lands here; one without articles is most
       // likely an estimate (CUF, GAEB, RSX, ...), so point to the right import.
-      if (!/<(ARTICLE|PRODUCT)[\s>/]/.test(xml)) throw new OwnLibraryFileError(uiText('pricing.ownNotPriceXml', 'This XML file is not a BMEcat catalogue or ZSX price list. Is it an estimate (CUF, GAEB, RSX, …)? Open it with Import → New estimate.'));
+      if (!looksLikeBmecat(xml)) throw new OwnLibraryFileError(uiText('pricing.ownNotPriceXml', 'Open Calc Studio cannot read this XML file as a price list: it has no list of articles in a format we know. Is it an estimate (CUF, GAEB, RSX, …)? Open it with Import → New estimate. Is it a price list from a supplier? Send it to us with Send Feedback, so we can add the format.'));
       ({ draft, warnings } = fromSupplierXml(importBmecat(xml), fileName));
     } else if (origin === 'bc3') {
       ({ draft, warnings } = fromBc3(typeof content === 'string' ? content : decodeBc3(bytesOf(content)), fileName));

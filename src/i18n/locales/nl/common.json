@@ -802,7 +802,7 @@
       "ownNotFound": "De eigen bibliotheek die bijgewerkt moet worden, staat niet meer op deze computer.",
       "looksLikePriceList": "Dit lijkt een prijslijst: codes en prijzen, geen hoeveelheden.",
       "importAsLibrary": "Importeer als prijsbibliotheek",
-      "ownNotPriceXml": "Dit XML-bestand is geen BMEcat-catalogus of ZSX-prijslijst. Is het een begroting (CUF, GAEB, RSX, …)? Open het via Importeren → Nieuwe begroting.",
+      "ownNotPriceXml": "Open Calc Studio kan dit XML-bestand niet als prijslijst lezen: er staat geen lijst met artikelen in die we kennen. Is het een begroting (CUF, GAEB, RSX, …)? Open het via Importeren → Nieuwe begroting. Is het een prijslijst van een leverancier? Stuur het ons via Feedback verzenden, dan voegen we het formaat toe.",
       "ownBc3NoConcepts": "geen ~C-records gevonden; is dit een BC3-bestand?",
       "ownBc3Negative": "Weggelaten omdat de prijs negatief is ({{n}}): {{codes}}",
       "ownBc3Unpriced": "Zonder prijs geïmporteerd omdat de prijs in het bestand 0 is ({{n}}): {{codes}}",
