@@ -18,7 +18,7 @@ The labour per unit decides how a calculation line is calculated:
 | without a norm, or with labour per unit | Count × (price + labour per unit) |
 | with a norm, without labour | Count × norm ÷ capacity × price |
 
-With a norm and a rate group, the labour per unit is norm ÷ capacity × rate of the group. Without a norm a line keeps its own labour, even when the group rate changes. That labour comes from an import, the sample estimate or the **Labour per unit** field in [Guided estimate](help:calculation-wizard). An empty capacity counts as 1.
+With a norm and a rate group, the labour per unit is norm ÷ capacity × rate of the group. Without a norm a line keeps its own labour, even when the group rate changes. That labour comes from an import or the **Labour per unit** field in [Guided estimate](help:calculation-wizard). An empty capacity counts as 1.
 
 An estimate item adds up the amounts of the lines below it. Without lines, or when they add up to nothing, it uses its own price: Count × price. The unit price of an item is amount ÷ count, so a different count on an item with lines only changes the unit price.
 
@@ -29,10 +29,10 @@ In the sample estimate, the item **Excavate building pit** (92 m³) has two line
 | Line | Calculation | Amount |
 |---|---|---|
 | Excavator, equipment | 18 h × € 80 | € 1,440.00 |
-| Groundworker, labour, group B, no norm | 14 h × € 60 own labour | € 840.00 |
+| Groundworker, labour, group A | 14 h × € 60 hourly wage of group A | € 840.00 |
 | The item | € 1,440 + € 840 | € 2,280.00 |
 
-The unit price of the item is € 2,280 ÷ 92 = € 24.78 per m³. The groundworker line has no norm, so it keeps its € 60, even when group B has a different rate.
+The unit price of the item is € 2,280 ÷ 92 = € 24.78 per m³. The groundworker line uses the hourly wage of group A. Change it under **Hours & markups** and this line changes with it.
 
 ## Columns in every display
 
