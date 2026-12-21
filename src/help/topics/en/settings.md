@@ -2,7 +2,7 @@
 title: Preferences and project settings
 section: workspace
 order: 20
-keywords: settings, options, language, dutch, english, theme, dark mode, colours, number format, comma, decimal point, country, currency, vat, tax, decimals
+keywords: settings, options, company, company details, address, postal code, language, dutch, english, theme, dark mode, colours, number format, comma, decimal point, country, currency, vat, tax, decimals
 ---
 
 Use this page when you want to change the language, the colours or the way numbers look, or set the country, currency and VAT of an estimate.
@@ -24,6 +24,10 @@ Open **Preferences** at the bottom of the navigation on the left, through **File
 - **Theme**: **System** follows the light or dark setting of your computer. You can also choose **Light**, **Dark**, **Blueprint**, **High contrast dark** or **High contrast light**.
 - **Show the chat button at the bottom right**: switch this off if you do not use the assistant. It stays available in **Prompt & Estimate** (see [The estimating assistant](help:assistant)).
 
+**Company**
+
+- Your own company: name, address, postal code, city, phone and email. Every new estimate starts with these details. Reports and exchange files, such as a GAEB bid, use them.
+
 **About** shows the version number, which is useful when you report a problem.
 
 To make everything larger or smaller, use the zoom in the status bar; see [Finding your way](help:workspaces).
@@ -39,3 +43,10 @@ The country sets the price library, the currency and the VAT of this estimate. Y
 **Currency** only changes how amounts are shown: amounts are not converted.
 
 In the same window you fill in the project name and number, the client and the report date, and the **Project key figures** such as the gross floor area. The number of decimal places for measurement lines is set under **Measurement sheet** in that window too (see [Measurement lines](help:measurement)).
+
+## Your company in one estimate
+
+At the bottom of **Project details** is the **Your company** card. It starts closed. It shows the company of this estimate. A new estimate gets the company from **Preferences**; here you change it for this estimate only.
+
+- **Use for new estimates** saves what you see here as the company in **Preferences**.
+- **Use the company from Preferences** appears when this estimate has no company, for example in a file from an older version.

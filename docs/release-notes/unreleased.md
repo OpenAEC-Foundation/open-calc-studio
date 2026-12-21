@@ -16,6 +16,12 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
   stelposten zijn: in de begroting tellen ze (nog) mee in het totaal.
   Een GAEB-import krijgt de opslagregels van een nieuwe begroting (op 0 %, in
   te vullen) en de Duitse btw; voorheen had zo'n begroting geen opslagregels.
+- **Bedrijfsgegevens** (vervolg op #197): je eigen bedrijf (naam, adres, postcode,
+  plaats, telefoon, e-mail) vul je één keer in onder **Voorkeuren → Bedrijf**; elke
+  nieuwe begroting start ermee. Per begroting pas je het aan in het ingeklapte
+  blok **Jouw bedrijf** onderaan **Projectgegevens**. Postcode en plaats zijn nu
+  aparte velden. De GAEB-aanbieding vraagt alleen nog "klopt dit?" met
+  **Wijzigen** ernaast, tenzij er iets ontbreekt.
 
 ## 2026.51.1: kostenrecepten, bekende fouten en rapporten
 

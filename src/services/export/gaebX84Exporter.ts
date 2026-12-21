@@ -31,6 +31,7 @@ import { buildXml, type XmlNode } from '@/services/exporters/xmlBuilder';
 import { childElement, childElements, parseLiteXml, textContent, type XElement } from '@/services/importers/liteXml';
 import { getStaartBreakdown } from '@/services/calculation/calculator';
 import { gaebCode } from '@/services/importers/gaebImporter';
+import { companyPostal, splitPostalCity } from '@/services/company/companyDetails';
 
 /** Het X83-bestek waaruit de begroting komt, bewaard in het project (#197). */
 export interface GaebSource {
@@ -114,17 +115,12 @@ function nameLines(name: string): string[] {
   return lines.slice(0, 4);
 }
 
-/** "1234 AB Plaats", "70327 Stuttgart", "Stuttgart" → postcode en plaats. */
-export function splitPostalCity(raw: string): { postalCode: string; city: string } {
-  const s = raw.trim();
-  const m = s.match(/^((?:[A-Z]{1,2}-)?\d{4,5}(?:\s?[A-Z]{2})?)\s+(.+)$/i);
-  return m ? { postalCode: m[1].trim(), city: m[2].trim() } : { postalCode: '', city: s };
-}
+export { splitPostalCity };
 
 /** De inschrijver uit de bedrijfsgegevens van het rapport. */
 export function bidderFromCompany(company: Partial<CompanyInfo> | null | undefined): GaebBidder {
   const c = company ?? {};
-  const { postalCode, city } = splitPostalCity(c.postalCity || c.visitCity || '');
+  const { postalCode, city } = c.postalCity?.trim() || c.postalCode?.trim() ? companyPostal(c) : splitPostalCity(c.visitCity || '');
   return {
     name: (c.name ?? '').trim(),
     street: (c.postalAddress || c.visitAddress || '').trim(),

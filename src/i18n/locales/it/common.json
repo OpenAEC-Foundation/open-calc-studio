@@ -452,7 +452,15 @@
     "country": "Paese",
     "countryHelp": "Imposta la libreria prezzi, la valuta e l'{{taxName, tax:IVA}} di questo preventivo. Puoi comunque modificare ciascuno di essi in seguito.",
     "countryNone": "Non impostato",
-    "countryNoTax": "Nessuna aliquota {{taxName, tax:IVA}} nazionale nota per {{country}}: le righe {{taxName, tax:IVA}} restano invariate. La libreria prezzi e la valuta seguono invece il paese."
+    "countryNoTax": "Nessuna aliquota {{taxName, tax:IVA}} nazionale nota per {{country}}: le righe {{taxName, tax:IVA}} restano invariate. La libreria prezzi e la valuta seguono invece il paese.",
+    "yourCompany": "La tua azienda",
+    "companyStreet": "Indirizzo",
+    "companyPostalCode": "CAP",
+    "companyCity": "Città",
+    "companyDefaultsHelp": "I nuovi computi partono con questi dati. Puoi modificarli per ogni computo in Dati del progetto.",
+    "companyFillFromDefaults": "Usa l'azienda dalle Preferenze",
+    "companyIsDefault": "I nuovi computi partono con questi dati.",
+    "companySaveDefault": "Usa per i nuovi computi"
   },
   "contract": {
     "title": "Contratto",
@@ -857,7 +865,9 @@
       "gaebBidderIntro": "Un'offerta GAEB indica l'azienda che la presenta. Questi dati vengono salvati insieme ai dati della tua azienda.",
       "gaebPostalCode": "CAP",
       "gaebCity": "Città",
-      "gaebExport": "Esporta offerta"
+      "gaebExport": "Esporta offerta",
+      "gaebBidderCheck": "L'offerta viene presentata a nome di:",
+      "gaebBidderChange": "Modifica"
     },
     "chat": {
       "apply": "Applica al computo",

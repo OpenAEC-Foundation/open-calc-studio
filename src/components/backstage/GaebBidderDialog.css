@@ -86,3 +86,16 @@
 .gaeb-bidder-footer button:disabled {
   opacity: 0.5;
 }
+
+/* "Klopt dit?": the company as an address block, no fields. */
+.gaeb-bidder-summary {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0 8px;
+  line-height: 1.6;
+  font-style: normal;
+}
+
+.gaeb-bidder-footer .gaeb-bidder-change {
+  margin-right: auto;
+}

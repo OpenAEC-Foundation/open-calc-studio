@@ -9,7 +9,8 @@
     "files": "Filer",
     "shortcuts": "Genveje",
     "plugins": "Plugins",
-    "about": "Om"
+    "about": "Om",
+    "company": "Virksomhed"
   },
   "general": {
     "application": "Program",

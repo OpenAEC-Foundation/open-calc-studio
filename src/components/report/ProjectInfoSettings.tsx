@@ -6,6 +6,7 @@ import { currencyOptions } from '@/utils/currencies';
 import { CurrencyPicker } from './CurrencyPicker';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { ContractSettings } from './ContractSettings';
+import { CompanyDetailsCard } from './CompanyDetailsCard';
 import { MeasurementSettings } from './MeasurementSettings';
 import { ProjectDataCard, figuresIcon, projectIcon } from './ProjectDataCard';
 import { estimateTotals } from '@/services/grid/estimateTotals';
@@ -198,6 +199,8 @@ export const ProjectInfoSettings: React.FC = () => {
         </table>
         <button className="metrics-add-btn" onClick={addProjectProperty} title={t('projectInfo.addKeyFigure')}>+ {t('projectInfo.addKeyFigure')}</button>
       </ProjectDataCard>
+
+      <CompanyDetailsCard />
     </div>
   );
 };

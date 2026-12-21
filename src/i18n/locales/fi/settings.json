@@ -9,7 +9,8 @@
     "files": "Tiedostot",
     "shortcuts": "Pikanäppäimet",
     "plugins": "Liitännäiset",
-    "about": "Tietoja"
+    "about": "Tietoja",
+    "company": "Yritys"
   },
   "general": {
     "application": "Sovellus",

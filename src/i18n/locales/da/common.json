@@ -452,7 +452,15 @@
     "country": "Land",
     "countryHelp": "Bestemmer prisbiblioteket, valutaen og {{taxName, tax:moms}}en for dette overslag. Du kan stadig ændre hver af dem bagefter.",
     "countryNone": "Ikke angivet",
-    "countryNoTax": "Ingen kendt national {{taxName, tax:moms}}sats for {{country}}: {{taxName, tax:moms}}rækkerne forbliver uændrede. Prisbiblioteket og valutaen følger dog landet."
+    "countryNoTax": "Ingen kendt national {{taxName, tax:moms}}sats for {{country}}: {{taxName, tax:moms}}rækkerne forbliver uændrede. Prisbiblioteket og valutaen følger dog landet.",
+    "yourCompany": "Din virksomhed",
+    "companyStreet": "Adresse",
+    "companyPostalCode": "Postnummer",
+    "companyCity": "By",
+    "companyDefaultsHelp": "Nye budgetter starter med disse oplysninger. Du kan ændre dem for hvert budget i Projektoplysninger.",
+    "companyFillFromDefaults": "Brug virksomheden fra Indstillinger",
+    "companyIsDefault": "Nye budgetter starter med disse oplysninger.",
+    "companySaveDefault": "Brug til nye budgetter"
   },
   "contract": {
     "title": "Kontrakt",
@@ -857,7 +865,9 @@
       "gaebBidderIntro": "Et GAEB-tilbud angiver den virksomhed, der afgiver det. Disse oplysninger gemmes sammen med dine virksomhedsoplysninger.",
       "gaebPostalCode": "Postnummer",
       "gaebCity": "By",
-      "gaebExport": "Eksportér tilbud"
+      "gaebExport": "Eksportér tilbud",
+      "gaebBidderCheck": "Tilbuddet afgives i navn af:",
+      "gaebBidderChange": "Skift"
     },
     "chat": {
       "apply": "Anvend på budgettet",

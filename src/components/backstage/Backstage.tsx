@@ -42,6 +42,7 @@ import type { HelpRequest } from "@/help/helpNavigation";
 import "./Backstage.css";
 import GaebBidderDialog from "./GaebBidderDialog";
 import type { GaebBidder } from "@/services/export/gaebX84Exporter";
+import { companyDefaultsOf, sameCompanyDetails, withCompanyDefaults } from "@/services/company/companyDetails";
 
 // The help page and its topic texts load on first use, not at start-up.
 const HelpPanel = lazy(loadHelpPanel);
@@ -790,7 +791,8 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
       const { exportGaebX84, bidderFromCompany } = await import('@/services/export/gaebX84Exporter');
       // Eerst controleren wat niet aan de inschrijver ligt (fase, versie, valuta), dan pas de inschrijver vragen.
       exportGaebX84({ schedule, items, x83, bidder: { name: '-', street: '-', postalCode: '', city: '-' } });
-      setGaebExport({ x83, initial: bidderFromCompany(companyInfo) });
+      // An estimate without a company (an older file) offers the one from the preferences.
+      setGaebExport({ x83, initial: bidderFromCompany(withCompanyDefaults(companyInfo, settings.companyDefaults)) });
     } catch (err: any) {
       console.error('[Export GAEB X84] failed:', err);
       alert(t('exportPanel.exportFailed', { error: err?.message || err }));
@@ -801,16 +803,21 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     const pending = gaebExport;
     setGaebExport(null);
     if (!pending) return;
-    // Wat je invulde gaat terug naar de bedrijfsgegevens, zodat het de volgende keer klaarstaat.
+    // Wat je invulde gaat terug naar de bedrijfsgegevens, zodat het de volgende keer klaarstaat;
+    // de eerste keer ook naar de voorkeuren, als standaard voor nieuwe begrotingen.
     const store = useAppStore.getState();
-    store.setCompanyInfo({
+    const company = {
       ...store.companyInfo,
       name: bidder.name.trim(),
       postalAddress: bidder.street.trim(),
-      postalCity: [bidder.postalCode.trim(), bidder.city.trim()].filter(Boolean).join(' '),
+      postalCode: bidder.postalCode.trim(),
+      postalCity: bidder.city.trim(),
       phone: bidder.phone?.trim() ?? store.companyInfo.phone,
       email: bidder.email?.trim() ?? store.companyInfo.email,
-    });
+    };
+    store.setCompanyInfo(company);
+    if (!sameCompanyDetails(company, store.companyInfo)) store.updateDocument(store.activeDocumentId, { isModified: true });
+    if (!store.settings.companyDefaults?.name) store.updateSettings({ companyDefaults: companyDefaultsOf(company) });
     onClose();
     try {
       const { exportGaebX84 } = await import('@/services/export/gaebX84Exporter');

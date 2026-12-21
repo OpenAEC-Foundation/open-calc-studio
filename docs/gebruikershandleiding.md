@@ -798,7 +798,7 @@ Met **Bestand › Exporteren** geef je je begroting door aan iemand die met een 
 
 Een Duitse aanbesteding komt als GAEB X83-bestand. Importeer het via **Bestand › Importeren › GAEB DA XML**, prijs de posten en kies dan **GAEB-aanbieding (.x84)**. Open Calc Studio bewaart de X83 in je begrotingsbestand, zodat de aanbieding precies zijn positienummers, volgorde en indeling krijgt.
 
-- Voor de export vraagt een venster naar de inschrijver: bedrijfsnaam, adres, postcode en plaats. Een GAEB-aanbieding moet die noemen. Wat je invult wordt bewaard voor de volgende keer.
+- Voor de export toont een venster de inschrijver: jouw bedrijf uit **Projectgegevens** of **Voorkeuren**. Klopt het, klik dan op **Aanbieding exporteren**, of op **Wijzigen** om het aan te passen. Een GAEB-aanbieding moet bedrijfsnaam, adres, postcode en plaats noemen; ontbreekt er een, dan vraagt het venster erom. Wat je invult wordt bij je bedrijfsgegevens bewaard.
 - Je opslagen (AK, W&R, afronding) worden naar rato over de eenheidsprijzen verdeeld. Een GAEB-aanbieding kent alleen eenheidsprijzen.
 - Alternatieven, stelposten zonder totaal en vervallen posten krijgen een prijs, maar tellen niet mee in het totaal van de aanbieding.
 - Posten zonder prijs staan zonder prijs in de aanbieding; de melding na de export noemt ze.
@@ -1210,6 +1210,10 @@ Open **Voorkeuren** onderaan de navigatie links, via **Bestand › Voorkeuren**,
 - **Thema**: **Systeem** volgt de licht- of donkerinstelling van je computer. Je kunt ook kiezen voor **Licht**, **Donker**, **Blueprint**, **Hoog contrast donker** of **Hoog contrast licht**.
 - **Chatknop rechtsonder tonen**: zet dit uit als je de assistent niet gebruikt. Hij blijft bereikbaar via **Prompt & Begroot** (zie [De calculatieassistent](#de-calculatieassistent)).
 
+**Bedrijf**
+
+- Je eigen bedrijf: naam, adres, postcode, plaats, telefoon en e-mail. Elke nieuwe begroting start met deze gegevens. Rapporten en uitwisselbestanden, zoals een GAEB-aanbieding, gebruiken ze.
+
 **Over** toont het versienummer; handig als je een probleem meldt.
 
 Alles groter of kleiner maken doe je met de zoom in de statusbalk; zie [Je weg vinden](#je-weg-vinden-weergaven-werkplekken-en-zoom).
@@ -1225,6 +1229,13 @@ Het land bepaalt de prijsbibliotheek, de valuta en de btw van deze begroting. El
 **Valuta** verandert alleen hoe bedragen worden getoond: bedragen worden niet omgerekend.
 
 In hetzelfde venster vul je ook projectnaam en -nummer, opdrachtgever en rapportdatum in, en de **Projectkengetallen** zoals de BVO. Het aantal decimalen voor meetregels stel je daar in onder **Afmetingenstaat** (zie [Afmetingenstaat](#meetregels)).
+
+### Jouw bedrijf in één begroting
+
+Onderaan **Projectgegevens** staat het blok **Jouw bedrijf**. Het is eerst ingeklapt. Het toont het bedrijf van deze begroting. Een nieuwe begroting krijgt het bedrijf uit **Voorkeuren**; hier pas je het aan voor alleen deze begroting.
+
+- **Gebruiken voor nieuwe begrotingen** bewaart wat je hier ziet als het bedrijf in **Voorkeuren**.
+- **Bedrijf uit Voorkeuren gebruiken** verschijnt als deze begroting geen bedrijf heeft, bijvoorbeeld in een bestand uit een oudere versie.
 
 ## Inloggen en OpenAEC Cloud
 

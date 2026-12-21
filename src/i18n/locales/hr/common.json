@@ -452,7 +452,15 @@
     "country": "Država",
     "countryHelp": "Određuje knjižnicu cijena, valutu i {{taxName, tax:PDV}} ovog troškovnika. Svaku od tih postavki i dalje možete naknadno zasebno promijeniti.",
     "countryNone": "Nije postavljeno",
-    "countryNoTax": "Za {{country}} nije poznata nacionalna stopa {{taxName, tax:PDV}}-a: retci {{taxName, tax:PDV}}-a ostaju nepromijenjeni. Knjižnica cijena i valuta ipak prate državu."
+    "countryNoTax": "Za {{country}} nije poznata nacionalna stopa {{taxName, tax:PDV}}-a: retci {{taxName, tax:PDV}}-a ostaju nepromijenjeni. Knjižnica cijena i valuta ipak prate državu.",
+    "yourCompany": "Vaša tvrtka",
+    "companyStreet": "Adresa",
+    "companyPostalCode": "Poštanski broj",
+    "companyCity": "Grad",
+    "companyDefaultsHelp": "Novi troškovnici počinju s ovim podacima. Za svaki troškovnik možete ih promijeniti u Podaci o projektu.",
+    "companyFillFromDefaults": "Koristi tvrtku iz Postavki",
+    "companyIsDefault": "Novi troškovnici počinju s ovim podacima.",
+    "companySaveDefault": "Koristi za nove troškovnike"
   },
   "contract": {
     "title": "Ugovor",
@@ -857,7 +865,9 @@
       "gaebBidderIntro": "GAEB ponuda navodi tvrtku koja je podnosi. Ti se podaci spremaju zajedno s podacima vaše tvrtke.",
       "gaebPostalCode": "Poštanski broj",
       "gaebCity": "Grad",
-      "gaebExport": "Izvezi ponudu"
+      "gaebExport": "Izvezi ponudu",
+      "gaebBidderCheck": "Ponuda se podnosi u ime:",
+      "gaebBidderChange": "Promijeni"
     },
     "chat": {
       "apply": "Primijeni na troškovnik",

@@ -452,7 +452,15 @@
     "country": "Land",
     "countryHelp": "Bestämmer prisbiblioteket, valutan och {{taxName, tax:moms}}en för den här kalkylen. Du kan fortfarande ändra var och en av dem efteråt.",
     "countryNone": "Inte angivet",
-    "countryNoTax": "Ingen känd nationell {{taxName, tax:moms}}sats för {{country}}: {{taxName, tax:moms}}raderna förblir oförändrade. Prisbiblioteket och valutan följer däremot landet."
+    "countryNoTax": "Ingen känd nationell {{taxName, tax:moms}}sats för {{country}}: {{taxName, tax:moms}}raderna förblir oförändrade. Prisbiblioteket och valutan följer däremot landet.",
+    "yourCompany": "Ditt företag",
+    "companyStreet": "Adress",
+    "companyPostalCode": "Postnummer",
+    "companyCity": "Ort",
+    "companyDefaultsHelp": "Nya kalkyler börjar med dessa uppgifter. Du kan ändra dem per kalkyl i Projektuppgifter.",
+    "companyFillFromDefaults": "Använd företaget från Inställningar",
+    "companyIsDefault": "Nya kalkyler börjar med dessa uppgifter.",
+    "companySaveDefault": "Använd för nya kalkyler"
   },
   "contract": {
     "title": "Kontrakt",
@@ -857,7 +865,9 @@
       "gaebBidderIntro": "Ett GAEB-anbud anger företaget som lämnar det. Uppgifterna sparas tillsammans med dina företagsuppgifter.",
       "gaebPostalCode": "Postnummer",
       "gaebCity": "Ort",
-      "gaebExport": "Exportera anbud"
+      "gaebExport": "Exportera anbud",
+      "gaebBidderCheck": "Anbudet lämnas i namnet på:",
+      "gaebBidderChange": "Ändra"
     },
     "chat": {
       "apply": "Tillämpa i kalkylen",

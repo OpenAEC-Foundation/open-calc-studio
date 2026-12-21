@@ -797,7 +797,7 @@ Use **File › Export** when someone else needs your estimate in their own progr
 
 A German tender comes as a GAEB X83 file. Import it with **File › Import › GAEB DA XML**, price the items, then choose **GAEB bid (.x84)**. Open Calc Studio keeps the X83 in your estimate file, so the bid gets exactly its item numbers, order and structure.
 
-- Before the export, a window asks for the bidder: company name, address, postal code and city. A GAEB bid must name them. What you fill in is kept for the next time.
+- Before the export, a window shows the bidder: your company from **Project details** or **Preferences**. Check it and click **Export bid**, or **Change** to adjust it. A GAEB bid must name the company, address, postal code and city; when one of them is missing, the window asks for it. What you fill in is kept with your company details.
 - Your markups (overheads, profit, rounding) are spread over the unit prices. A GAEB bid has unit prices only.
 - Alternatives, contingency items without total and omitted items get a price, but do not count in the bid total.
 - Items without a price are in the bid without a price; the message after the export lists them.
@@ -1209,6 +1209,10 @@ Open **Preferences** at the bottom of the navigation on the left, through **File
 - **Theme**: **System** follows the light or dark setting of your computer. You can also choose **Light**, **Dark**, **Blueprint**, **High contrast dark** or **High contrast light**.
 - **Show the chat button at the bottom right**: switch this off if you do not use the assistant. It stays available in **Prompt & Estimate** (see [The estimating assistant](#the-estimating-assistant)).
 
+**Company**
+
+- Your own company: name, address, postal code, city, phone and email. Every new estimate starts with these details. Reports and exchange files, such as a GAEB bid, use them.
+
 **About** shows the version number, which is useful when you report a problem.
 
 To make everything larger or smaller, use the zoom in the status bar; see [Finding your way](#finding-your-way-views-workspaces-and-zoom).
@@ -1224,6 +1228,13 @@ The country sets the price library, the currency and the VAT of this estimate. Y
 **Currency** only changes how amounts are shown: amounts are not converted.
 
 In the same window you fill in the project name and number, the client and the report date, and the **Project key figures** such as the gross floor area. The number of decimal places for measurement lines is set under **Measurement sheet** in that window too (see [Measurement lines](#measurement-lines)).
+
+### Your company in one estimate
+
+At the bottom of **Project details** is the **Your company** card. It starts closed. It shows the company of this estimate. A new estimate gets the company from **Preferences**; here you change it for this estimate only.
+
+- **Use for new estimates** saves what you see here as the company in **Preferences**.
+- **Use the company from Preferences** appears when this estimate has no company, for example in a file from an older version.
 
 ## Signing in and OpenAEC Cloud
 

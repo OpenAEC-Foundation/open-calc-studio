@@ -452,7 +452,15 @@
     "country": "Maa",
     "countryHelp": "Määrittää tämän arvion hintakirjaston, valuutan ja {{taxName, tax:alv}}in. Voit vielä muuttaa kutakin niistä erikseen jälkikäteen.",
     "countryNone": "Ei asetettu",
-    "countryNoTax": "Maalle {{country}} ei tunneta kansallista {{taxName, tax:alv}}-kantaa: {{taxName, tax:alv}}-rivit pysyvät ennallaan. Hintakirjasto ja valuutta kuitenkin seuraa{{taxName, tax:vat}} maata."
+    "countryNoTax": "Maalle {{country}} ei tunneta kansallista {{taxName, tax:alv}}-kantaa: {{taxName, tax:alv}}-rivit pysyvät ennallaan. Hintakirjasto ja valuutta kuitenkin seuraa{{taxName, tax:vat}} maata.",
+    "yourCompany": "Yrityksesi",
+    "companyStreet": "Osoite",
+    "companyPostalCode": "Postinumero",
+    "companyCity": "Postitoimipaikka",
+    "companyDefaultsHelp": "Uudet kustannusarviot alkavat näillä tiedoilla. Voit muuttaa niitä kustannusarviokohtaisesti kohdassa Projektin tiedot.",
+    "companyFillFromDefaults": "Käytä yritystä Asetuksista",
+    "companyIsDefault": "Uudet kustannusarviot alkavat näillä tiedoilla.",
+    "companySaveDefault": "Käytä uusissa kustannusarvioissa"
   },
   "contract": {
     "title": "Sopimus",
@@ -857,7 +865,9 @@
       "gaebBidderIntro": "GAEB-tarjouksessa mainitaan sen jättävä yritys. Nämä tiedot tallennetaan yrityksesi tietojen yhteyteen.",
       "gaebPostalCode": "Postinumero",
       "gaebCity": "Kaupunki",
-      "gaebExport": "Vie tarjous"
+      "gaebExport": "Vie tarjous",
+      "gaebBidderCheck": "Tarjous annetaan seuraavan nimissä:",
+      "gaebBidderChange": "Muuta"
     },
     "chat": {
       "apply": "Käytä kustannusarvioon",

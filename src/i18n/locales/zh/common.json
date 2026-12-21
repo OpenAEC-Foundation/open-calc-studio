@@ -452,7 +452,15 @@
     "country": "国家/地区",
     "countryHelp": "设置此估算的价格库、货币和{{taxName, tax:增值税}}。之后仍可分别单独更改。",
     "countryNone": "未设置",
-    "countryNoTax": "{{country}} 没有已知的全国{{taxName, tax:增值税}}率：{{taxName, tax:增值税}}行保持不变。价格库和货币仍会随国家/地区变化。"
+    "countryNoTax": "{{country}} 没有已知的全国{{taxName, tax:增值税}}率：{{taxName, tax:增值税}}行保持不变。价格库和货币仍会随国家/地区变化。",
+    "yourCompany": "贵公司",
+    "companyStreet": "地址",
+    "companyPostalCode": "邮政编码",
+    "companyCity": "城市",
+    "companyDefaultsHelp": "新建预算将以这些信息开头。可在项目信息中为每个预算单独修改。",
+    "companyFillFromDefaults": "使用首选项中的公司",
+    "companyIsDefault": "新建预算将以这些信息开头。",
+    "companySaveDefault": "用于新建预算"
   },
   "contract": {
     "title": "合同",
@@ -857,7 +865,9 @@
       "gaebBidderIntro": "GAEB 报价会注明提交报价的公司。这些信息会与您的公司信息一起保存。",
       "gaebPostalCode": "邮政编码",
       "gaebCity": "城市",
-      "gaebExport": "导出报价"
+      "gaebExport": "导出报价",
+      "gaebBidderCheck": "投标以以下名义提交:",
+      "gaebBidderChange": "更改"
     },
     "chat": {
       "apply": "应用到预算",

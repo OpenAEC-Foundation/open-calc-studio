@@ -516,7 +516,15 @@
     "country": "Country",
     "countryHelp": "Sets the price library, currency and {{taxName, tax:VAT}} of this estimate. You can still change each of them afterwards.",
     "countryNone": "Not set",
-    "countryNoTax": "No national {{taxName, tax:VAT}} rate known for {{country}}: the {{taxName, tax:VAT}} rows stay as they are. The price library and currency do follow the country."
+    "countryNoTax": "No national {{taxName, tax:VAT}} rate known for {{country}}: the {{taxName, tax:VAT}} rows stay as they are. The price library and currency do follow the country.",
+    "yourCompany": "Your company",
+    "companyStreet": "Address",
+    "companyPostalCode": "Postal code",
+    "companyCity": "City",
+    "companyDefaultsHelp": "New estimates start with these details. You can change them per estimate in Project details.",
+    "companyFillFromDefaults": "Use the company from Preferences",
+    "companyIsDefault": "New estimates start with these details.",
+    "companySaveDefault": "Use for new estimates"
   },
   "contract": {
     "title": "Contract",
@@ -883,7 +891,9 @@
       "gaebBidderIntro": "A GAEB bid names the company that submits it. These details are saved with your company details.",
       "gaebPostalCode": "Postal code",
       "gaebCity": "City",
-      "gaebExport": "Export bid"
+      "gaebExport": "Export bid",
+      "gaebBidderCheck": "The bid is submitted in the name of:",
+      "gaebBidderChange": "Change"
     },
     "chat": {
       "apply": "Apply to estimate",

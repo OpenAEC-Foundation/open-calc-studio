@@ -42,6 +42,8 @@ export interface AppSettings {
    * (#156). See loadSettings for installations from before the welcome.
    */
   welcomeSeen?: boolean;
+  /** Your own company: every new estimate starts with it (#197 follow-up). */
+  companyDefaults?: import('@/services/company/companyDetails').CompanyDefaults;
 }
 
 const SETTINGS_KEY = 'settings';

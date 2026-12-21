@@ -452,7 +452,15 @@
     "country": "Ország",
     "countryHelp": "Meghatározza a költségvetés árkönyvtárát, pénznemét és áfáját. Ezek mindegyike később külön is módosítható.{{taxName, tax:__optional__}}",
     "countryNone": "Nincs beállítva",
-    "countryNoTax": "{{country}} esetében nem ismert országos {{taxName, tax:áfa}}kulcs: az {{taxName, tax:áfa}}sorok változatlanok maradnak. Az árkönyvtár és a pénznem viszont követi az országot."
+    "countryNoTax": "{{country}} esetében nem ismert országos {{taxName, tax:áfa}}kulcs: az {{taxName, tax:áfa}}sorok változatlanok maradnak. Az árkönyvtár és a pénznem viszont követi az országot.",
+    "yourCompany": "Az Ön cége",
+    "companyStreet": "Cím",
+    "companyPostalCode": "Irányítószám",
+    "companyCity": "Város",
+    "companyDefaultsHelp": "Az új költségvetések ezekkel az adatokkal indulnak. Költségvetésenként módosíthatja őket a Projektadatokban.",
+    "companyFillFromDefaults": "A cég átvétele a Beállításokból",
+    "companyIsDefault": "Az új költségvetések ezekkel az adatokkal indulnak.",
+    "companySaveDefault": "Használat új költségvetésekhez"
   },
   "contract": {
     "title": "Szerződés",
@@ -857,7 +865,9 @@
       "gaebBidderIntro": "A GAEB ajánlat megnevezi az azt benyújtó vállalkozást. Ezeket az adatokat a cége adataival együtt mentjük.",
       "gaebPostalCode": "Irányítószám",
       "gaebCity": "Város",
-      "gaebExport": "Ajánlat exportálása"
+      "gaebExport": "Ajánlat exportálása",
+      "gaebBidderCheck": "Az ajánlat benyújtója:",
+      "gaebBidderChange": "Módosítás"
     },
     "chat": {
       "apply": "Alkalmazás a költségvetésre",
