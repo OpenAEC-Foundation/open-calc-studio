@@ -128,6 +128,15 @@ describe('the steps of "Your first estimate"', () => {
     expect(s().documents.slice(-1)[0]?.fileName).toBe('Practice estimate 2');
   });
 
+  it('a later tutorial keeps the country new estimates start with, and undo does not take its start apart', () => {
+    s().updateSettings({ lastCountry: 'BE' });
+    openPracticeEstimate();
+    prepareTutorial('hours', 'en');
+    expect(currentEstimate().schedule.country).toBe('NL');
+    expect(s().settings.lastCountry).toBe('BE');
+    expect(s().undoStack).toHaveLength(0);
+  });
+
   it('after an estimate in another country, choosing the Netherlands still asks nothing', () => {
     // A new estimate starts in the country chosen last: Belgium has 6 % low VAT, Spain 10 %, Britain pounds.
     for (const last of ['BE', 'ES', 'GB']) {
@@ -819,6 +828,8 @@ describe('the exercise card', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
     expect(s().settings.tutorialsDone).toEqual([FIRST]);
     expect(asked).toEqual([TUTORIALS[1].id]);
+    // The finished practice estimate goes: the next tutorial builds its result again in its own.
+    expect(practice()).toBeUndefined();
   });
 
   it('the cross on the last card counts as done: nothing was left to do', async () => {

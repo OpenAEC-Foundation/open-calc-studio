@@ -150,6 +150,15 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
     }
     setPracticeId(started.current.practice);
   }, []);
+  // Choosing the Netherlands in the practice estimate also makes it the country new estimates start with;
+  // afterwards new estimates start in the country of before again.
+  useEffect(() => {
+    const lastCountry = useAppStore.getState().settings?.lastCountry;
+    return () => {
+      const state = useAppStore.getState();
+      if (state.settings?.lastCountry !== lastCountry) state.updateSettings({ lastCountry });
+    };
+  }, []);
   // The practice library of an exercise is only there while it runs.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => addPracticeLibrary(id, i18n.language || 'en'), [id]);
@@ -331,6 +340,14 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
     if (!following || !done) return;
     step.leave?.();
     end(true);
+    // The next tutorial builds this result again in its own practice estimate: no pile of practice tabs.
+    const practice = started.current;
+    const state = useAppStore.getState();
+    if (practice && state.documents.some((doc) => doc.id === practice.practice)) {
+      state.removeDocument(practice.practice);
+      const after = useAppStore.getState();
+      if (after.documents.some((doc) => doc.id === practice.before)) after.setActiveDocument(practice.before);
+    }
     requestTutorial(following.id);
   };
   // Back to the card before: its points stay ticked off when they are still done.

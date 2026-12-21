@@ -221,7 +221,7 @@ const en: Record<string, TutorialText> = {
           add: 'Click **{item}**.',
           name: 'Type `{exDoor}` as its description.',
           quantity: 'Type `1` under **{quantity}**.',
-          unit: 'Choose `st` under **{unit}**.',
+          unit: 'Choose `{pieceUnit}` under **{unit}**.',
         },
       },
       pick: {
@@ -533,7 +533,7 @@ const nl: Record<string, TutorialText> = {
           add: 'Klik op **{item}**.',
           name: 'Typ `{exDoor}` als omschrijving.',
           quantity: 'Typ `1` bij **{quantity}**.',
-          unit: 'Kies `st` bij **{unit}**.',
+          unit: 'Kies `{pieceUnit}` bij **{unit}**.',
         },
       },
       pick: {

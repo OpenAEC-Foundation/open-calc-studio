@@ -32,7 +32,12 @@ const PRACTICE_COUNTRY = 'NL';
 /** Chooses the country as the project window does, without its questions (the practice estimate has nothing of its own to keep). */
 /** What the app holds for an estimate without a country (APP_DEFAULTS in countryPlan). */
 const NO_COUNTRY_TAX = { currency: 'EUR', high: 21, low: 9 } as const;
-const setPracticeCountry = () => chooseProjectCountry(PRACTICE_COUNTRY, () => true, () => true);
+const setPracticeCountry = () => {
+  // Choosing a country also makes it the one new estimates start with: not for the practice country.
+  const lastCountry = store().settings?.lastCountry;
+  chooseProjectCountry(PRACTICE_COUNTRY, () => true, () => true);
+  if (store().settings?.lastCountry !== lastCountry) store().updateSettings({ lastCountry });
+};
 
 /** The estimate that is open right now, as the checks see it. */
 export function currentEstimate(): TutorialEstimate {
@@ -791,9 +796,13 @@ const fittingRow: TutorialFinder = (root, estimate, examples) => {
   const id = fitting(estimate, examples).line?.id;
   return id ? [...root.querySelectorAll('[data-grid-item-id]')].find((el) => el.getAttribute('data-grid-item-id') === id) : null;
 };
+/** Hours at the group rate: group A, no own wage, one hour per hour (else the card's 27.2 × 55 is not what the line costs). */
+const fittingRateRight = (line: CostItem) => line.tariefGroep === HOUR_GROUP && line.labourRate == null && sameNumber(perUnitNorm(line), 1);
+
 const fittingDone = (estimate: TutorialEstimate, examples: TutorialExamples) => {
   const { line, lineNamed } = fitting(estimate, examples);
-  return !!line && lineNamed && line.resourceType === LABOUR_TYPE && sameNumber(line.quantity, FITTING_HOURS) && line.unit === HOUR_UNIT && line.tariefGroep === HOUR_GROUP;
+  return !!line && lineNamed && line.resourceType === LABOUR_TYPE && sameNumber(line.quantity, FITTING_HOURS) && line.unit === HOUR_UNIT
+    && fittingRateRight(line);
 };
 
 /** The fitting line, right in every field; the app gives a labour line in hours group A and a norm of 1 itself. */
@@ -807,8 +816,8 @@ function ensureFittingLine(examples: TutorialExamples): string {
   if (now().resourceType !== LABOUR_TYPE) state.updateItem(id, 'resourceType', LABOUR_TYPE);
   if (now().unit !== HOUR_UNIT) state.updateItem(id, 'unit', HOUR_UNIT);
   if (!sameNumber(now().quantity, FITTING_HOURS)) state.updateItem(id, 'quantity', FITTING_HOURS);
-  if (now().tariefGroep !== HOUR_GROUP) state.updateItem(id, 'tariefGroep', HOUR_GROUP);
-  if (now().normQuantity == null) state.updateItem(id, 'normQuantity', 1);
+  if (!sameNumber(perUnitNorm(now()), 1)) { state.updateItem(id, 'normFactor', 1); state.updateItem(id, 'normQuantity', 1); }
+  if (now().tariefGroep !== HOUR_GROUP || now().labourRate != null) { state.updateItem(id, 'labourRate', null); state.updateItem(id, 'tariefGroep', HOUR_GROUP); }
   return id;
 }
 
@@ -885,7 +894,7 @@ const HOURS: readonly TutorialStep[] = [
         { id: 'unit', targets: [fittingCell((job) => job.line, 'unit')], done: (estimate, examples) => named(estimate, examples)?.unit === HOUR_UNIT },
         { id: 'quantity', targets: [fittingCell((job) => job.line, 'quantity')], done: (estimate, examples) => sameNumber(named(estimate, examples)?.quantity, FITTING_HOURS) },
         // The app chooses group A itself for a labour line in hours; only when it did not, choose it.
-        { id: 'group', targets: [fittingCell((job) => job.line, 'tarief')], done: (estimate, examples) => named(estimate, examples)?.tariefGroep === HOUR_GROUP },
+        { id: 'group', targets: [fittingCell((job) => job.line, 'tarief')], done: (estimate, examples) => { const line = named(estimate, examples); return !!line && fittingRateRight(line); } },
       ] as TutorialTask[];
     })(),
     show: (examples) => {
@@ -1026,6 +1035,8 @@ export function prepareTutorial(id: string, language: string): void {
   const prepare = PREPARE[id];
   if (!prepare) return;
   prepare(language);
+  // What was built is the starting point: undo does not take it apart (the country choice pushed a step).
+  useAppStore.setState({ undoStack: [], redoStack: [] });
   const state = store();
   state.updateDocument(state.activeDocumentId, { isModified: false });
 }
@@ -1104,6 +1115,7 @@ export function tutorialLabels(): Record<string, string> {
     country: t('common', 'projectInfo.country'),
     netherlands: countryName(PRACTICE_COUNTRY, i18next.language || 'en'),
     hourUnit: formatUnit('uur'),
+    pieceUnit: formatUnit(DOOR_UNIT),
     // (The Dutch label has a soft hyphen for the ribbon: not on a card.)
     reportsView: t('common', 'workspace.shell.report'),
     reportsTab: t('ribbon', 'tabs.rapportage'),

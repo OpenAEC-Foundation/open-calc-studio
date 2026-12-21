@@ -86,7 +86,7 @@ export function countryPickerOptions(current: string, language: string, noneLabe
 /**
  * Typing in the country choice: names that start with what was typed come
  * first ("ne" finds Nederland before Niger's code NE), then a word in a name,
- * then an exact code ("BE"), then a name that contains it. Otherwise the list
+ * then an exact code ("BE"), then a name that contains it, and "not set" last. Otherwise the list
  * keeps its order.
  */
 export function filterCountryOptions<T extends { code: string; label: string; search: string }>(options: T[], query: string): T[] {
@@ -94,6 +94,8 @@ export function filterCountryOptions<T extends { code: string; label: string; se
   if (!q) return options;
   const rank = (o: T): number => {
     const label = searchable(o.label);
+    // "Not set" comes after every country: "ni" is Nigeria, not "Niet ingesteld", so Enter does not clear the country.
+    if (!o.code) return label.startsWith(q) ? 4 : -1;
     if (label.startsWith(q)) return 0;
     if (o.search.split(/[\s\-()]+/).some(word => word.startsWith(q))) return 1;
     if (o.code.toLowerCase() === q) return 2;

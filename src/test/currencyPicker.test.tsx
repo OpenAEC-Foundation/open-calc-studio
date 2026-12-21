@@ -157,6 +157,11 @@ describe('CurrencyPicker as the country choice', () => {
     expect(filterCountryOptions(all, 'belg')[0]?.code).toBe('BE');
     expect(filterCountryOptions(all, 'germany')[0]?.code).toBe('DE');
     expect(filterCountryOptions(all, 'MX')[0]?.code).toBe('MX');
+    // "Niet ingesteld" starts with "ni" too, but a country comes first; it is still there, last.
+    const ni = filterCountryOptions(all, 'ni');
+    expect(ni[0]?.code).not.toBe('');
+    expect(ni[ni.length - 1]?.code).toBe('');
+    expect(filterCountryOptions(all, 'niet')[0]?.code).toBe('');
   });
 
   it('shows the whole list without a "show all" row, "not set" first', async () => {

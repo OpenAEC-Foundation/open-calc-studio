@@ -217,7 +217,8 @@ function App() {
   // An exercise of the help, started from the help page. One at a time: a
   // request while one runs is ignored.
   const [tutorialId, setTutorialId] = useState<string | null>(null);
-  useEffect(() => onTutorialRequest((id) => setTutorialId((current) => current ?? id)), []);
+  // A new request replaces a running tutorial (the help can start another one while one runs).
+  useEffect(() => onTutorialRequest((id) => setTutorialId(id)), []);
   // The welcome of a first start: offers the tour, once per installation.
   const [sampleOpenedAtStart, setSampleOpenedAtStart] = useState(false);
   const [welcomeOpen, setWelcomeOpen] = useState(false);
