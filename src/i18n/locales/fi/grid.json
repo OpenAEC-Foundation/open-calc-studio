@@ -4,6 +4,10 @@
     "divisor": "{{norm}} ÷ {{cap}} (jakaja UI-1:stä)",
     "dropDivisor": "Tämä rivi laskee arvolla {{norm}} ÷ {{cap}} = {{shown}} / {{unit}}. Jakaja {{cap}} tulee UI-1:stä. Uudella luvulla jakaja poistuu ja arvoksi tulee {{typed}} / {{unit}}. Jatketaanko?"
   },
+  "hourLine": {
+    "priceBecomesRate": "Tämän rivin hinta oli {{price}}. Tuntityönä tuntipalkasta ({{rate}} tunnilta) tulee hinta, ja {{column}} on 1. Jatketaanko?",
+    "missingNorm": "Anna, montako tuntia yksikköä {{unit}} kohti. Vasta silloin tuntipalkka lasketaan mukaan."
+  },
   "sumBar": {
     "label": "Laskelma",
     "hours": "{{n}} h",
@@ -99,7 +103,7 @@
     "total": "Summa (summa)\nrivi: = yks.h\nseurantanimike: Σ rivien summa\nkustannusnimike: Σ seurantanimikkeiden summa\nluku: Σ alanimikkeiden summa",
     "chapterCode": "Luvun numero",
     "paragraph": "Kohdan numero",
-    "wpPrice": "Hinta per yksikkö / panos",
+    "wpPrice": "Hinta per yksikkö / panos; tuntipalkkarivillä: tuntipalkka",
     "wpNorm": "Yksikköä kohti (normi)\nTunnit tai kulutus rivin yksikköä kohti",
     "wpHours": "Tunnit (laskettu: lkm × normi)",
     "wpTarief": "Tuntipalkka: ryhmä A, B tai C (taksa kohdassa Tunnit ja lisät) tai kirjoita oma summa tunnilta",

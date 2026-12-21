@@ -4,6 +4,10 @@
     "divisor": "{{norm}} ÷ {{cap}} (pembagi dari UI-1)",
     "dropDivisor": "Baris ini menghitung dengan {{norm}} ÷ {{cap}} = {{shown}} per {{unit}}. Pembagi {{cap}} berasal dari UI-1. Dengan angka baru, pembagi dihapus dan menjadi {{typed}} per {{unit}}. Lanjutkan?"
   },
+  "hourLine": {
+    "priceBecomesRate": "Baris ini berharga {{price}}. Sebagai tenaga kerja dalam jam, upah per jam ({{rate}} per jam) menjadi harga, dan {{column}} menjadi 1. Lanjutkan?",
+    "missingNorm": "Isi berapa jam per {{unit}}. Baru setelah itu upah per jam dihitung."
+  },
   "sumBar": {
     "label": "Perhitungan",
     "hours": "{{n}} jam",
@@ -99,7 +103,7 @@
     "total": "Jumlah (jml)\nbaris: = hsat\npos pengawasan: Σ jumlah baris\npos anggaran: Σ jumlah pos pengawasan\nbab: Σ jumlah subitem",
     "chapterCode": "Nomor bab",
     "paragraph": "Nomor bagian",
-    "wpPrice": "Harga per satuan / sumber daya",
+    "wpPrice": "Harga per satuan / sumber daya; pada baris dengan upah per jam: upah per jam",
     "wpNorm": "Per satuan (norma)\nJam atau pemakaian per satuan baris",
     "wpHours": "Jam (dihitung: byk × norma)",
     "wpTarief": "Upah per jam: grup A, B, atau C (tarif di Jam dan tambahan), atau ketik jumlah per jam Anda sendiri",

@@ -4,6 +4,10 @@
     "divisor": "{{norm}} ÷ {{cap}} (divisor from UI-1)",
     "dropDivisor": "This line calculates with {{norm}} ÷ {{cap}} = {{shown}} per {{unit}}. The divisor {{cap}} comes from UI-1. With your new number the divisor goes away and it becomes {{typed}} per {{unit}}. Continue?"
   },
+  "hourLine": {
+    "priceBecomesRate": "This line has price {{price}}. As labour in hours it goes: the hourly wage ({{rate}} per hour) becomes the price, and {{column}} becomes 1. Continue?",
+    "missingNorm": "Fill in how many hours per {{unit}}. Only then does the hourly wage count."
+  },
   "sumBar": {
     "label": "Sum",
     "hours": "{{n}} h",
@@ -99,7 +103,7 @@
     "total": "Amount (amt)\nline: = unitpr\nmonitoring item: Σ line amount\nestimate item: Σ monitoring item amount\nchapter: Σ child amount",
     "chapterCode": "Chapter number",
     "paragraph": "Paragraph number",
-    "wpPrice": "Price per unit / resource",
+    "wpPrice": "Price per unit / resource; on a line with an hourly wage: the wage",
     "wpNorm": "Per unit (norm)\nHours or consumption per unit of the line",
     "wpHours": "Labour hours\nline: cnt × norm, or the count for labour in hours without a norm\nitem: sum of its lines",
     "wpTarief": "Hourly wage: group A, B or C (rate in Hours and markups), or type your own amount per hour",

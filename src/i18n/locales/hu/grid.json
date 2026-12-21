@@ -4,6 +4,10 @@
     "divisor": "{{norm}} ÷ {{cap}} (osztó az UI-1-ből)",
     "dropDivisor": "Ez a sor ezzel számol: {{norm}} ÷ {{cap}} = {{shown}} / {{unit}}. A(z) {{cap}} osztó az UI-1-ből származik. Az új számmal az osztó megszűnik, és az érték {{typed}} / {{unit}} lesz. Folytatja?"
   },
+  "hourLine": {
+    "priceBecomesRate": "Ennek a sornak {{price}} volt az ára. Órás munkaként az órabér ({{rate}} óránként) lesz az ár, és a(z) {{column}} értéke 1 lesz. Folytatja?",
+    "missingNorm": "Adja meg, hány óra jut egy {{unit}} egységre. Csak ekkor számít az órabér."
+  },
   "sumBar": {
     "label": "Számítás",
     "hours": "{{n}} ó",
@@ -99,7 +103,7 @@
     "total": "Összeg (összeg)\nsor: = egyár\nellenőrző tétel: Σ sorok összege\ntétel: Σ ellenőrző tételek összege\nfejezet: Σ altételek összege",
     "chapterCode": "Fejezet száma",
     "paragraph": "Szakasz száma",
-    "wpPrice": "Ár egységenként / erőforrásonként",
+    "wpPrice": "Ár egységenként / erőforrásonként; órabéres sorban: az órabér",
     "wpNorm": "Egységenként (norma)\nÓra vagy felhasználás a sor egységére",
     "wpHours": "Óra (számított: db × norma)",
     "wpTarief": "Órabér: A, B vagy C csoport (díj az Órák és pótlékok alatt), vagy írjon be saját óránkénti összeget",

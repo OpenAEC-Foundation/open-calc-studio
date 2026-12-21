@@ -4,6 +4,10 @@
     "divisor": "{{norm}} ÷ {{cap}} (deler uit UI-1)",
     "dropDivisor": "Deze regel rekent met {{norm}} ÷ {{cap}} = {{shown}} per {{unit}}. De deler {{cap}} komt uit UI-1. Met je nieuwe getal vervalt de deler en wordt het {{typed}} per {{unit}}. Doorgaan?"
   },
+  "hourLine": {
+    "priceBecomesRate": "Deze regel heeft prijs {{price}}. Als arbeid in uren vervalt die: het uurloon ({{rate}} per uur) wordt de prijs, en {{column}} wordt 1. Doorgaan?",
+    "missingNorm": "Vul in hoeveel uur per {{unit}}. Pas dan telt het uurloon mee."
+  },
   "sumBar": {
     "label": "Som",
     "hours": "{{n}} u",
@@ -99,7 +103,7 @@
     "total": "Bedrag (bedrag)\nregel: = ehprs\nbwkps: Σ regel bedrag\nbgrps: Σ bwkps bedrag\nhfdst: Σ onderliggende bedrag",
     "chapterCode": "Hoofdstuknummer",
     "paragraph": "Paragraafnummer",
-    "wpPrice": "Prijs per eenheid / middel",
+    "wpPrice": "Prijs per eenheid / middel; op een regel met uurloon: het uurloon",
     "wpNorm": "Per eenheid (norm)\nUren of verbruik per eenheid van de regel",
     "wpHours": "Arbeidsuren\nregel: aant × norm, of het aantal bij arbeid in uur zonder norm\npost: som van de regels",
     "wpTarief": "Uurloon: groep A, B of C (tarief in Uren en opslagen), of typ een eigen bedrag per uur",

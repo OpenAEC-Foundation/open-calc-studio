@@ -8,6 +8,7 @@ import { getColumnsForView } from "../grid/gridConstants";
 import { summarizeCellSelection, needsResourceTotals } from "../../services/grid/cellValue";
 import { getScopedPostHours } from "../../services/grid/postHours";
 import { computeResourceTotals } from "../../services/grid/resourceTotals";
+import { effectiveTarieven } from "../../services/calculation/calculator";
 import "./StatusBar.css";
 import { useVariantItems } from '@/hooks/useVariantItems';
 
@@ -149,7 +150,10 @@ function SelectionSummary() {
       ? computeResourceTotals(items)
       : undefined;
 
-    const s = summarizeCellSelection(getGridRows(), columns, cellSelectionStart, cellSelectionEnd, rt, getScopedPostHours(items, useAppStore.getState().schedule));
+    const schedule = useAppStore.getState().schedule;
+    // UI-2: Prijs op een regel met uurloon telt als het uurloon, zoals je het ziet (#173).
+    const wpRates = gridView === 'wpcalc' ? effectiveTarieven(schedule) : undefined;
+    const s = summarizeCellSelection(getGridRows(), columns, cellSelectionStart, cellSelectionEnd, rt, getScopedPostHours(items, schedule), wpRates);
     return s.count > 0 ? s : null;
   }, [items, gridView, branchesEnabled, cellSelectionStart, cellSelectionEnd, getGridRows]);
 

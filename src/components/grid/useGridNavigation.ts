@@ -1,7 +1,9 @@
 import { useCallback } from 'react';
 import { useAppStore } from '@/state/appStore';
 import { columnFieldKey, getColumnsForView, hiddenByQuantityToggle, isCellEditable, isColumnHidden } from './gridConstants';
-import type { CostUnit } from '@/types/costModel';
+import type { CostItem, CostUnit } from '@/types/costModel';
+import { priceIsHourlyRate } from '@/services/calculation/regelParts';
+import { effectiveTarieven } from '@/services/calculation/calculator';
 import { copyItemsToExcel, getGridCellDisplayValue, tsvCell } from '@/services/clipboard/excelClipboard';
 import { getScopedPostHours } from '@/services/grid/postHours';
 import { isFooterRow } from '@/services/grid/gridRows';
@@ -55,7 +57,10 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
           const maxCol = Math.max(cellSelectionStart.col, cellSelectionEnd.col);
 
           const lines: string[] = [];
-          const postHours = getScopedPostHours(useAppStore.getState().items, useAppStore.getState().schedule);
+          const { items: allItems, schedule } = useAppStore.getState();
+          const postHours = getScopedPostHours(allItems, schedule);
+          // UI-2: Prijs op een regel met uurloon is het uurloon, ook op het klembord (#173).
+          const wpRates = gridView === 'wpcalc' ? effectiveTarieven(schedule) : undefined;
           for (let r = minRow; r <= maxRow; r++) {
             if (r < 0 || r >= visible.length) continue;
             const item = visible[r];
@@ -63,7 +68,7 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
             const cells: string[] = [];
             for (let c = minCol; c <= maxCol; c++) {
               if (c < 0 || c >= columns.length) { cells.push(''); continue; }
-              cells.push(tsvCell(getGridCellDisplayValue(item, columns[c].key, postHours)));
+              cells.push(tsvCell(getGridCellDisplayValue(item, columns[c].key, postHours, wpRates)));
             }
             lines.push(cells.join('\t'));
           }
@@ -206,6 +211,9 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
             if (clearedValue === undefined) break;
             const ownPostPrice = (it: { rowType: string }) => fieldKey === 'normUnitPrice'
               && (it.rowType === 'begrotingspost' || it.rowType === 'bewakingspost');
+            // UI-2 Prijs die het uurloon toont (#173): wissen haalt het uurloon weg,
+            // zoals leegmaken in de cel (useGridEditing).
+            const rateAsPrice = (it: CostItem) => gridView === 'wpcalc' && fieldKey === 'normUnitPrice' && priceIsHourlyRate(it);
             const targets = getSelectedRowIndices()
               .filter((i) => i >= 0 && i < visibleItems.length)
               .map((i) => items.find((it) => it.id === visibleItems[i].id))
@@ -213,6 +221,7 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
               .filter((it) => {
                 const cur = (it as unknown as Record<string, unknown>)[fieldKey];
                 if (ownPostPrice(it)) return cur != null || it.materialPrice != null || it.laborPrice != null;
+                if (rateAsPrice(it)) return true;
                 // Tar. wissen wist ook een eigen uurloon (#173).
                 if (col.type === 'tarief-select' && it.labourRate != null) return true;
                 return clearedValue === null ? cur != null : (cur ?? '') !== clearedValue;
@@ -230,6 +239,12 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
               if (ownPostPrice(it)) {
                 if (it.materialPrice != null) patches.push({ id: it.id, field: 'materialPrice', value: null });
                 if (it.laborPrice != null) patches.push({ id: it.id, field: 'laborPrice', value: null });
+              }
+              if (rateAsPrice(it)) {
+                // Eerst het eigen loon, dan de groep: pas als beide weg zijn vervalt het loon.
+                if (it.labourRate != null) patches.push({ id: it.id, field: 'labourRate', value: null });
+                if (it.tariefGroep) patches.push({ id: it.id, field: 'tariefGroep', value: null });
+                continue;
               }
               if (col.type === 'tarief-select' && it.labourRate != null) patches.push({ id: it.id, field: 'labourRate', value: null });
               patches.push({ id: it.id, field: fieldKey, value: clearedValue });
