@@ -249,7 +249,18 @@
     "roundingOff": "yok",
     "roundingCustom": "özel",
     "hoursAllFixed": "Bu bölümdeki tüm saatler ({{fixed}}) sabittir: normları yoktur, bu yüzden ölçeklenmezler. Saatleri satırların kendisinde değiştirin.",
-    "hoursBelowFixed": "Bu bölümde zaten normsuz {{fixed}} saat var (örneğin kendi saat ücretiyle saat birimi). Bunlar ölçeklenmez, bu yüzden en az {{fixed}} yazın."
+    "hoursBelowFixed": "Bu bölümde zaten normsuz {{fixed}} saat var (örneğin kendi saat ücretiyle saat birimi). Bunlar ölçeklenmez, bu yüzden en az {{fixed}} yazın.",
+    "dragTitle": "Sürükleyin veya ok tuşları: sırayı değiştir",
+    "nameTitle": "Ek maliyetin adı",
+    "baseTitle": "Bu ek maliyetin neyin üzerinden hesaplandığı",
+    "addMarkup": "Ek maliyet ekle",
+    "removeMarkup": "Ek maliyeti kaldır",
+    "newMarkup": "Yeni ek maliyet",
+    "baseWithAbove": "Üstteki ek maliyetler dahil",
+    "addMarkupDirect": "Ek maliyet: Doğrudan maliyetler",
+    "addMarkupCostPrice": "Ek maliyet: Maliyet bedeli",
+    "baseOwnCosts": "Doğrudan maliyetler (− Taşeronluk, Karşılık tutarları)",
+    "baseWithoutAbove": "Üstteki ek maliyetler hariç"
   },
   "undo": {
     "labourLine": "İşçilik satırı ekle",
@@ -273,7 +284,10 @@
     "vatBaseSet": "{{taxName, tax:KDV}} matrahını ayarla",
     "finalAmountSet": "Nihai tutarı ayarla",
     "roundingStep": "Yuvarlama adımı",
-    "measurementLines": "Metraj satırlarını düzenle"
+    "measurementLines": "Metraj satırlarını düzenle",
+    "markupName": "Ek maliyet adı",
+    "markupBase": "Ek maliyet matrahı",
+    "markupOrder": "Ek maliyet sırası"
   },
   "pdfLinkMissing": "PDF kaynak ölçümü eksik; son bilinen miktar korunur. Ölçümü yeniden bağlayın.",
   "measurement": {

@@ -249,7 +249,18 @@
     "roundingOff": "fără",
     "roundingCustom": "propriu",
     "hoursAllFixed": "Toate orele din acest capitol ({{fixed}}) sunt fixe: nu au normă, deci nu se scalează. Modificați orele direct pe rânduri.",
-    "hoursBelowFixed": "Acest capitol are deja {{fixed}} ore fără normă (de exemplu unitatea h cu tarif orar propriu). Acestea nu se scalează, așa că introduceți cel puțin {{fixed}}."
+    "hoursBelowFixed": "Acest capitol are deja {{fixed}} ore fără normă (de exemplu unitatea h cu tarif orar propriu). Acestea nu se scalează, așa că introduceți cel puțin {{fixed}}.",
+    "dragTitle": "Trageți sau săgeți: schimbați ordinea",
+    "nameTitle": "Numele adaosului",
+    "baseTitle": "La ce se calculează acest adaos",
+    "addMarkup": "Adaugă adaos",
+    "removeMarkup": "Elimină adaosul",
+    "newMarkup": "Adaos nou",
+    "baseWithAbove": "Cu adaosurile de deasupra",
+    "addMarkupDirect": "Adaos la costuri directe",
+    "addMarkupCostPrice": "Adaos la preț de cost",
+    "baseOwnCosts": "Costuri directe fără subcontractare și sume provizorii",
+    "baseWithoutAbove": "Fără adaosurile de deasupra"
   },
   "undo": {
     "labourLine": "Adaugă linie de manoperă",
@@ -273,7 +284,10 @@
     "vatBaseSet": "Setare bază {{taxName, tax:TVA}}",
     "finalAmountSet": "Setare valoare finală",
     "roundingStep": "Pas de rotunjire",
-    "measurementLines": "Editează liniile de măsurătoare"
+    "measurementLines": "Editează liniile de măsurătoare",
+    "markupName": "Nume adaos",
+    "markupBase": "Bază adaos",
+    "markupOrder": "Ordinea adaosurilor"
   },
   "pdfLinkMissing": "Măsurătoarea sursă din PDF lipsește; ultima cantitate cunoscută este păstrată. Legați din nou măsurătoarea.",
   "measurement": {

@@ -167,11 +167,26 @@ function kCoefficientsOf(items: CostItem[]): string | null {
     const flat = it.staartBasis === 'kostprijs';
     const fits = it.rowType === 'staart_btw'
       || ((it.rowType === 'staart_ak' || it.rowType === 'staart_wr') && (flat || p === 0));
-    if (fits) pct.set(it.rowType, p);
-    else if (p !== 0) return null;
+    if (fits) {
+      // A second markup of the same kind with a percentage (#189) has no field of its own.
+      if (p !== 0 && pct.get(it.rowType)) return null;
+      pct.set(it.rowType, pct.get(it.rowType) || p);
+    } else if (p !== 0) return null;
   }
   if (pct.size === 0) return null;
   return ['0', num(pct.get('staart_ak')), num(pct.get('staart_wr')), '', num(pct.get('staart_btw'))].join('\\');
+}
+
+/**
+ * True when the estimate has markups the way BC3 writes them (a GG or BI row on
+ * the direct costs), but they do not all fit ~K field 2, for instance because of
+ * an own markup next to them (#189). The file then has no markups at all, and the
+ * person exporting should hear that.
+ */
+export function bc3MarkupsLeftOut(items: CostItem[]): boolean {
+  const spanishStyle = items.some((it) =>
+    (it.rowType === 'staart_ak' || it.rowType === 'staart_wr') && it.staartBasis === 'kostprijs' && (it.staartPercentage ?? 0) !== 0);
+  return spanishStyle && kCoefficientsOf(items) === null;
 }
 
 export function buildBc3(schedule: CostSchedule, items: CostItem[], charset: Bc3Charset = 'ANSI'): string {

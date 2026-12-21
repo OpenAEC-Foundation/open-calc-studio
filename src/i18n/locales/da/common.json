@@ -864,6 +864,7 @@
       "sourceHelp": "Skriv understøttede ændringer tilbage til kildefilen.",
       "gaebX84FileType": "GAEB X84-tilbud",
       "gaebX83FileType": "GAEB X83-tilbudsliste",
+      "bc3MarkupsLeftOut": "Tillæggene står ikke i BC3-filen. BC3 har kun én procent for generalomkostninger og én for fortjeneste af de direkte omkostninger; dette overslag har andre tillæg.",
       "gaebX84PickX83": "Dette budget har ingen GAEB X83 knyttet til sig. Vælg den X83-tilbudsliste, som tilbuddet besvarer.",
       "gaebX84": "GAEB-tilbud (.x84)",
       "gaebX84Help": "Prissat tilbud på GAEB X83-tilbudslisten med dens postnumre og struktur.",

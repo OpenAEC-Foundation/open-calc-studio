@@ -249,7 +249,18 @@
     "roundingOff": "なし",
     "roundingCustom": "手入力",
     "hoursAllFixed": "この章の時間（{{fixed}}）はすべて固定です。標準がないため、比例配分されません。時間は各行で変更してください。",
-    "hoursBelowFixed": "この章には標準なしの時間がすでに {{fixed}} 時間あります（例：独自の時給を持つ単位「時間」）。これらは比例配分されないため、{{fixed}} 以上を入力してください。"
+    "hoursBelowFixed": "この章には標準なしの時間がすでに {{fixed}} 時間あります（例：独自の時給を持つ単位「時間」）。これらは比例配分されないため、{{fixed}} 以上を入力してください。",
+    "dragTitle": "ドラッグまたは矢印キーで順序を変更",
+    "nameTitle": "加算の名前",
+    "baseTitle": "この加算の計算基準",
+    "addMarkup": "加算を追加",
+    "removeMarkup": "加算を削除",
+    "newMarkup": "新しい加算",
+    "baseWithAbove": "上の加算を含める",
+    "addMarkupDirect": "加算: 直接費",
+    "addMarkupCostPrice": "加算: 原価",
+    "baseOwnCosts": "直接費 (− 下請, 予備費)",
+    "baseWithoutAbove": "上の加算を含めない"
   },
   "undo": {
     "labourLine": "労務行を追加",
@@ -273,7 +284,10 @@
     "vatBaseSet": "課税標準の設定{{taxName, tax:__optional__}}",
     "finalAmountSet": "最終金額の設定",
     "roundingStep": "端数処理の単位",
-    "measurementLines": "数量明細行を編集"
+    "measurementLines": "数量明細行を編集",
+    "markupName": "加算の名前",
+    "markupBase": "加算の基準",
+    "markupOrder": "加算の順序"
   },
   "pdfLinkMissing": "PDF ソースの計測が見つかりません。最後に取得した数量を保持しています。計測を再リンクしてください。",
   "measurement": {

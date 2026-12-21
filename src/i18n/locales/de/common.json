@@ -1002,6 +1002,7 @@
       "sourceHelp": "Unterstützte Änderungen in die Quelldatei zurückschreiben.",
       "gaebX84FileType": "GAEB-X84-Angebot",
       "gaebX83FileType": "GAEB-X83-Leistungsverzeichnis",
+      "bc3MarkupsLeftOut": "Die Zuschläge stehen nicht in der BC3-Datei. BC3 kennt nur einen Prozentsatz für Gemeinkosten und einen für Gewinn auf die direkten Kosten; diese Kalkulation hat andere Zuschläge.",
       "gaebX84PickX83": "An dieser Kalkulation hängt keine GAEB-X83. Wählen Sie das X83-Leistungsverzeichnis, auf das das Angebot antwortet.",
       "gaebX84": "GAEB-Angebot (.x84)",
       "gaebX84Help": "Bepreistes Angebot auf das GAEB-X83-Leistungsverzeichnis, mit dessen Ordnungszahlen und Gliederung.",

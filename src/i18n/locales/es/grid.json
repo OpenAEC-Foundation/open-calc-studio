@@ -249,7 +249,18 @@
     "roundingOff": "ninguno",
     "roundingCustom": "propio",
     "hoursAllFixed": "Todas las horas de este capítulo ({{fixed}}) son fijas: no tienen norma, así que no se escalan. Cambie las horas en las propias líneas.",
-    "hoursBelowFixed": "Este capítulo ya tiene {{fixed}} horas sin norma (por ejemplo, unidad h con salario propio). No se escalan, así que escriba al menos {{fixed}}."
+    "hoursBelowFixed": "Este capítulo ya tiene {{fixed}} horas sin norma (por ejemplo, unidad h con salario propio). No se escalan, así que escriba al menos {{fixed}}.",
+    "dragTitle": "Arrastrar o flechas: cambiar el orden",
+    "nameTitle": "Nombre del recargo",
+    "baseTitle": "Sobre qué se calcula este recargo",
+    "addMarkup": "Añadir recargo",
+    "removeMarkup": "Eliminar recargo",
+    "newMarkup": "Nuevo recargo",
+    "baseWithAbove": "Con recargos anteriores",
+    "addMarkupDirect": "Recargo sobre costes directos",
+    "addMarkupCostPrice": "Recargo sobre precio de coste",
+    "baseOwnCosts": "Costes directos sin subcontratación ni partidas provisionales",
+    "baseWithoutAbove": "Sin recargos anteriores"
   },
   "undo": {
     "labourLine": "Añadir línea de mano de obra",
@@ -273,7 +284,10 @@
     "vatBaseSet": "Definir la base del {{taxName, tax:IVA}}",
     "finalAmountSet": "Definir el importe final",
     "roundingStep": "Escalón de redondeo",
-    "measurementLines": "Editar líneas de medición"
+    "measurementLines": "Editar líneas de medición",
+    "markupName": "Nombre del recargo",
+    "markupBase": "Base del recargo",
+    "markupOrder": "Orden de los recargos"
   },
   "pdfLinkMissing": "Falta la medición de origen en el PDF; se conserva la última medición conocida. Vuelva a vincular la medición.",
   "measurement": {

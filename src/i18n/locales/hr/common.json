@@ -864,6 +864,7 @@
       "sourceHelp": "Zapišite podržane promjene natrag u izvornu datoteku.",
       "gaebX84FileType": "GAEB X84 ponuda",
       "gaebX83FileType": "GAEB X83 popis radova",
+      "bc3MarkupsLeftOut": "Dodaci nisu u BC3 datoteci. BC3 ima samo jedan postotak općih troškova i jedan postotak dobiti na izravne troškove; ovaj troškovnik ima druge dodatke.",
       "gaebX84PickX83": "Ovaj troškovnik nema priložen GAEB X83. Odaberite X83 popis radova na koji ponuda odgovara.",
       "gaebX84": "GAEB ponuda (.x84)",
       "gaebX84Help": "Cijenjena ponuda na GAEB X83 popisu radova, s njegovim brojevima stavki i strukturom.",

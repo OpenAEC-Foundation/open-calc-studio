@@ -249,7 +249,18 @@
     "roundingOff": "aucun",
     "roundingCustom": "saisi",
     "hoursAllFixed": "Toutes les heures de ce chapitre ({{fixed}}) sont fixes : elles n’ont pas de norme, donc elles ne sont pas mises à l’échelle. Modifiez les heures sur les lignes elles-mêmes.",
-    "hoursBelowFixed": "Ce chapitre a déjà {{fixed}} heures sans norme (par exemple unité h avec son propre taux horaire). Elles ne sont pas mises à l’échelle : saisissez au moins {{fixed}}."
+    "hoursBelowFixed": "Ce chapitre a déjà {{fixed}} heures sans norme (par exemple unité h avec son propre taux horaire). Elles ne sont pas mises à l’échelle : saisissez au moins {{fixed}}.",
+    "dragTitle": "Glisser ou flèches : changer l'ordre",
+    "nameTitle": "Nom de la majoration",
+    "baseTitle": "Base de calcul de cette majoration",
+    "addMarkup": "Ajouter une majoration",
+    "removeMarkup": "Supprimer la majoration",
+    "newMarkup": "Nouvelle majoration",
+    "baseWithAbove": "Avec les majorations au-dessus",
+    "addMarkupDirect": "Majoration sur coûts directs",
+    "addMarkupCostPrice": "Majoration sur prix de revient",
+    "baseOwnCosts": "Coûts directs sans sous-traitance ni sommes provisionnelles",
+    "baseWithoutAbove": "Sans les majorations au-dessus"
   },
   "undo": {
     "labourLine": "Ajouter une ligne de main-d'œuvre",
@@ -273,7 +284,10 @@
     "vatBaseSet": "Définir la base de {{taxName, tax:TVA}}",
     "finalAmountSet": "Définir le montant final",
     "roundingStep": "Incrément d'arrondi",
-    "measurementLines": "Modifier les lignes de métré"
+    "measurementLines": "Modifier les lignes de métré",
+    "markupName": "Nom de la majoration",
+    "markupBase": "Base de la majoration",
+    "markupOrder": "Ordre des majorations"
   },
   "pdfLinkMissing": "La mesure source PDF est manquante ; la dernière quantité connue est conservée. Reliez la mesure.",
   "measurement": {

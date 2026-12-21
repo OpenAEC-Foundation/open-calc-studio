@@ -249,7 +249,18 @@
     "roundingOff": "없음",
     "roundingCustom": "직접",
     "hoursAllFixed": "이 장의 모든 시간({{fixed}})은 고정되어 있습니다. 기준이 없으므로 비례 조정되지 않습니다. 시간은 각 행에서 직접 변경하세요.",
-    "hoursBelowFixed": "이 장에는 이미 기준 없는 시간이 {{fixed}}시간 있습니다(예: 자체 시급이 있는 단위 시간). 이 시간은 비례 조정되지 않으므로 최소 {{fixed}}을(를) 입력하세요."
+    "hoursBelowFixed": "이 장에는 이미 기준 없는 시간이 {{fixed}}시간 있습니다(예: 자체 시급이 있는 단위 시간). 이 시간은 비례 조정되지 않으므로 최소 {{fixed}}을(를) 입력하세요.",
+    "dragTitle": "끌거나 화살표 키로 순서 변경",
+    "nameTitle": "가산 항목 이름",
+    "baseTitle": "이 가산 항목의 계산 기준",
+    "addMarkup": "가산 항목 추가",
+    "removeMarkup": "가산 항목 삭제",
+    "newMarkup": "새 가산 항목",
+    "baseWithAbove": "위 가산 항목 포함",
+    "addMarkupDirect": "가산 항목: 직접비",
+    "addMarkupCostPrice": "가산 항목: 원가",
+    "baseOwnCosts": "직접비 (− 하도급, 잠정 금액)",
+    "baseWithoutAbove": "위 가산 항목 제외"
   },
   "undo": {
     "labourLine": "노무 행 추가",
@@ -273,7 +284,10 @@
     "vatBaseSet": "과세표준 설정{{taxName, tax:__optional__}}",
     "finalAmountSet": "최종 금액 설정",
     "roundingStep": "반올림 단위",
-    "measurementLines": "수량 산출 행 편집"
+    "measurementLines": "수량 산출 행 편집",
+    "markupName": "가산 항목 이름",
+    "markupBase": "가산 기준",
+    "markupOrder": "가산 순서"
   },
   "pdfLinkMissing": "PDF 원본 측정값이 없어 마지막으로 알려진 수량을 유지합니다. 측정을 다시 연결하세요.",
   "measurement": {

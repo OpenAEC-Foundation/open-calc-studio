@@ -864,6 +864,7 @@
       "sourceHelp": "Escriu els canvis compatibles al fitxer d'origen.",
       "gaebX84FileType": "Oferta GAEB X84",
       "gaebX83FileType": "Estat d'amidaments GAEB X83",
+      "bc3MarkupsLeftOut": "Els recàrrecs no són al fitxer BC3. BC3 només admet un percentatge de despeses generals i un de benefici industrial sobre els costos directes; aquest pressupost té altres recàrrecs.",
       "gaebX84PickX83": "Aquest pressupost no té cap X83 GAEB associat. Trieu l'estat d'amidaments X83 al qual respon l'oferta.",
       "gaebX84": "Oferta GAEB (.x84)",
       "gaebX84Help": "Oferta amb preus sobre l'estat d'amidaments GAEB X83, amb els seus números de partida i la seva estructura.",

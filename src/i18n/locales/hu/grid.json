@@ -249,7 +249,18 @@
     "roundingOff": "nincs",
     "roundingCustom": "saját",
     "hoursAllFixed": "Ebben a fejezetben minden óra ({{fixed}}) fix: nincs normájuk, ezért nem skálázódnak. Az órákat magukon a soroknál módosítsa.",
-    "hoursBelowFixed": "Ebben a fejezetben már {{fixed}} óra van norma nélkül (pl. óra egység saját órabérrel). Ezek nem skálázódnak, ezért írjon be legalább {{fixed}} értéket."
+    "hoursBelowFixed": "Ebben a fejezetben már {{fixed}} óra van norma nélkül (pl. óra egység saját órabérrel). Ezek nem skálázódnak, ezért írjon be legalább {{fixed}} értéket.",
+    "dragTitle": "Húzás vagy nyílbillentyűk: sorrend módosítása",
+    "nameTitle": "A pótlék neve",
+    "baseTitle": "Miből számolódik ez a pótlék",
+    "addMarkup": "Pótlék hozzáadása",
+    "removeMarkup": "Pótlék törlése",
+    "newMarkup": "Új pótlék",
+    "baseWithAbove": "A fenti pótlékokkal",
+    "addMarkupDirect": "Pótlék: Közvetlen költségek",
+    "addMarkupCostPrice": "Pótlék: Önköltség",
+    "baseOwnCosts": "Közvetlen költségek (− Alvállalkozás, Tartalékkeretek)",
+    "baseWithoutAbove": "A fenti pótlékok nélkül"
   },
   "undo": {
     "labourLine": "Munkadíjsor hozzáadása",
@@ -273,7 +284,10 @@
     "vatBaseSet": "{{taxName, tax:Áfa}}alap beállítása",
     "finalAmountSet": "Végösszeg beállítása",
     "roundingStep": "Kerekítési lépésköz",
-    "measurementLines": "Felmérési sorok szerkesztése"
+    "measurementLines": "Felmérési sorok szerkesztése",
+    "markupName": "Pótlék neve",
+    "markupBase": "Pótlék alapja",
+    "markupOrder": "Pótlékok sorrendje"
   },
   "pdfLinkMissing": "A PDF-forrásmérés hiányzik; az utolsó ismert mennyiség megmarad. Kapcsolja össze újra a mérést.",
   "measurement": {

@@ -249,7 +249,18 @@
     "roundingOff": "ingen",
     "roundingCustom": "eget",
     "hoursAllFixed": "Alle timene i dette kapittelet ({{fixed}}) er faste: de har ingen norm, så de skaleres ikke. Endre timene på selve linjene.",
-    "hoursBelowFixed": "Dette kapittelet har allerede {{fixed}} timer uten norm (f.eks. enhet time med egen timelønn). De skaleres ikke, så skriv minst {{fixed}}."
+    "hoursBelowFixed": "Dette kapittelet har allerede {{fixed}} timer uten norm (f.eks. enhet time med egen timelønn). De skaleres ikke, så skriv minst {{fixed}}.",
+    "dragTitle": "Dra eller piltaster: endre rekkefølge",
+    "nameTitle": "Navn på påslaget",
+    "baseTitle": "Hva dette påslaget beregnes av",
+    "addMarkup": "Legg til påslag",
+    "removeMarkup": "Fjern påslag",
+    "newMarkup": "Nytt påslag",
+    "baseWithAbove": "Med påslag over",
+    "addMarkupDirect": "Påslag på direkte kostnader",
+    "addMarkupCostPrice": "Påslag på selvkost",
+    "baseOwnCosts": "Direkte kostnader uten underentreprise og avsatte beløp",
+    "baseWithoutAbove": "Uten påslag over"
   },
   "undo": {
     "labourLine": "Legg til lønnslinje",
@@ -273,7 +284,10 @@
     "vatBaseSet": "Angi {{taxName, tax:mva.}}-grunnlag",
     "finalAmountSet": "Angi sluttbeløp",
     "roundingStep": "Avrundingstrinn",
-    "measurementLines": "Rediger målelinjer"
+    "measurementLines": "Rediger målelinjer",
+    "markupName": "Navn påslag",
+    "markupBase": "Grunnlag påslag",
+    "markupOrder": "Rekkefølge påslag"
   },
   "pdfLinkMissing": "PDF-kildemålingen mangler; den siste kjente mengden beholdes. Koble målingen på nytt.",
   "measurement": {

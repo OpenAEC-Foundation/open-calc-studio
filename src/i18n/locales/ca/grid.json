@@ -249,7 +249,18 @@
     "roundingOff": "cap",
     "roundingCustom": "propi",
     "hoursAllFixed": "Totes les hores d’aquest capítol ({{fixed}}) són fixes: no tenen norma, per tant no s’escalen. Canvieu les hores a les mateixes línies.",
-    "hoursBelowFixed": "Aquest capítol ja té {{fixed}} hores sense norma (per exemple unitat h amb sou propi). No s’escalen, així que escriviu com a mínim {{fixed}}."
+    "hoursBelowFixed": "Aquest capítol ja té {{fixed}} hores sense norma (per exemple unitat h amb sou propi). No s’escalen, així que escriviu com a mínim {{fixed}}.",
+    "dragTitle": "Arrossega o fletxes: canvia l'ordre",
+    "nameTitle": "Nom del recàrrec",
+    "baseTitle": "Sobre què es calcula aquest recàrrec",
+    "addMarkup": "Afegeix recàrrec",
+    "removeMarkup": "Elimina recàrrec",
+    "newMarkup": "Nou recàrrec",
+    "baseWithAbove": "Amb recàrrecs anteriors",
+    "addMarkupDirect": "Recàrrec sobre costos directes",
+    "addMarkupCostPrice": "Recàrrec sobre preu de cost",
+    "baseOwnCosts": "Costos directes sense subcontractació ni partides provisionals",
+    "baseWithoutAbove": "Sense recàrrecs anteriors"
   },
   "undo": {
     "labourLine": "Afegeix una línia de mà d'obra",
@@ -273,7 +284,10 @@
     "vatBaseSet": "Definició de la base de l'{{taxName, tax:IVA}}",
     "finalAmountSet": "Definició de l'import final",
     "roundingStep": "Esglaó d'arrodoniment",
-    "measurementLines": "Edita les línies d'amidament"
+    "measurementLines": "Edita les línies d'amidament",
+    "markupName": "Nom del recàrrec",
+    "markupBase": "Base del recàrrec",
+    "markupOrder": "Ordre dels recàrrecs"
   },
   "pdfLinkMissing": "Falta l'amidament d'origen del PDF; es conserva el darrer amidament conegut. Torneu a enllaçar l'amidament.",
   "measurement": {

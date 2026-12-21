@@ -249,7 +249,18 @@
     "roundingOff": "geen",
     "roundingCustom": "eigen",
     "hoursAllFixed": "De uren in dit hoofdstuk ({{fixed}}) staan allemaal vast: ze hebben geen norm, dus ze schalen niet mee. Pas de uren op de regels zelf aan.",
-    "hoursBelowFixed": "Dit hoofdstuk heeft al {{fixed}} uur zonder norm (bijvoorbeeld eenheid uur met een eigen uurloon). Die schalen niet mee, dus typ minstens {{fixed}}."
+    "hoursBelowFixed": "Dit hoofdstuk heeft al {{fixed}} uur zonder norm (bijvoorbeeld eenheid uur met een eigen uurloon). Die schalen niet mee, dus typ minstens {{fixed}}.",
+    "dragTitle": "Slepen of pijltjestoetsen: volgorde veranderen",
+    "nameTitle": "Naam van de opslag",
+    "baseTitle": "Waarover deze opslag rekent",
+    "addMarkup": "Opslag toevoegen",
+    "removeMarkup": "Opslag verwijderen",
+    "newMarkup": "Nieuwe opslag",
+    "baseWithAbove": "Met opslagen erboven",
+    "addMarkupDirect": "Opslag op directe kosten",
+    "addMarkupCostPrice": "Opslag op kostprijs",
+    "baseOwnCosts": "Directe kosten zonder onderaanneming en stelposten",
+    "baseWithoutAbove": "Zonder opslagen erboven"
   },
   "undo": {
     "labourLine": "Arbeidsregel toevoegen",
@@ -273,7 +284,10 @@
     "vatBaseSet": "{{taxName, tax:Btw}}-grondslag invullen",
     "finalAmountSet": "Eindbedrag invullen",
     "roundingStep": "Afrondingsstap",
-    "measurementLines": "Meetregels bewerken"
+    "measurementLines": "Meetregels bewerken",
+    "markupName": "Naam opslag",
+    "markupBase": "Grondslag opslag",
+    "markupOrder": "Volgorde opslagen"
   },
   "pdfLinkMissing": "PDF-bronmeting ontbreekt; de laatst bekende hoeveelheid blijft staan. Koppel de meting opnieuw.",
   "measurement": {

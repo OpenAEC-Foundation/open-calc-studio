@@ -249,7 +249,18 @@
     "roundingOff": "brak",
     "roundingCustom": "własne",
     "hoursAllFixed": "Wszystkie godziny w tym rozdziale ({{fixed}}) są stałe: nie mają normy, więc nie są skalowane. Zmień godziny w samych wierszach.",
-    "hoursBelowFixed": "Ten rozdział ma już {{fixed}} godz. bez normy (np. jednostka h z własną stawką godzinową). Nie są one skalowane, więc wpisz co najmniej {{fixed}}."
+    "hoursBelowFixed": "Ten rozdział ma już {{fixed}} godz. bez normy (np. jednostka h z własną stawką godzinową). Nie są one skalowane, więc wpisz co najmniej {{fixed}}.",
+    "dragTitle": "Przeciągnij lub strzałki: zmień kolejność",
+    "nameTitle": "Nazwa narzutu",
+    "baseTitle": "Od czego liczony jest ten narzut",
+    "addMarkup": "Dodaj narzut",
+    "removeMarkup": "Usuń narzut",
+    "newMarkup": "Nowy narzut",
+    "baseWithAbove": "Z narzutami powyżej",
+    "addMarkupDirect": "Narzut: Koszty bezpośrednie",
+    "addMarkupCostPrice": "Narzut: Koszt własny",
+    "baseOwnCosts": "Koszty bezpośrednie (− Podwykonawstwo, Kwoty rezerwowe)",
+    "baseWithoutAbove": "Bez narzutów powyżej"
   },
   "undo": {
     "labourLine": "Dodaj wiersz robocizny",
@@ -273,7 +284,10 @@
     "vatBaseSet": "Ustawienie podstawy {{taxName, tax:VAT}}",
     "finalAmountSet": "Ustawienie kwoty końcowej",
     "roundingStep": "Krok zaokrąglenia",
-    "measurementLines": "Edytuj wiersze obmiaru"
+    "measurementLines": "Edytuj wiersze obmiaru",
+    "markupName": "Nazwa narzutu",
+    "markupBase": "Podstawa narzutu",
+    "markupOrder": "Kolejność narzutów"
   },
   "pdfLinkMissing": "Brak źródłowego pomiaru PDF; zachowano ostatnią znaną ilość. Powiąż pomiar ponownie.",
   "measurement": {

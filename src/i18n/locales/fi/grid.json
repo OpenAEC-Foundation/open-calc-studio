@@ -249,7 +249,18 @@
     "roundingOff": "ei",
     "roundingCustom": "oma",
     "hoursAllFixed": "Kaikki tämän luvun tunnit ({{fixed}}) ovat kiinteitä: niillä ei ole normia, joten niitä ei skaalata. Muuta tunnit itse riveillä.",
-    "hoursBelowFixed": "Tässä luvussa on jo {{fixed}} tuntia ilman normia (esim. yksikkö h omalla tuntipalkalla). Niitä ei skaalata, joten kirjoita vähintään {{fixed}}."
+    "hoursBelowFixed": "Tässä luvussa on jo {{fixed}} tuntia ilman normia (esim. yksikkö h omalla tuntipalkalla). Niitä ei skaalata, joten kirjoita vähintään {{fixed}}.",
+    "dragTitle": "Vedä tai nuolinäppäimet: muuta järjestystä",
+    "nameTitle": "Lisän nimi",
+    "baseTitle": "Mistä tämä lisä lasketaan",
+    "addMarkup": "Lisää lisä",
+    "removeMarkup": "Poista lisä",
+    "newMarkup": "Uusi lisä",
+    "baseWithAbove": "Yllä olevien lisien kanssa",
+    "addMarkupDirect": "Lisä: Välittömät kustannukset",
+    "addMarkupCostPrice": "Lisä: Omakustannushinta",
+    "baseOwnCosts": "Välittömät kustannukset (− Aliurakointi, Varaukset)",
+    "baseWithoutAbove": "Ilman yllä olevia lisiä"
   },
   "undo": {
     "labourLine": "Lisää työrivi",
@@ -273,7 +284,10 @@
     "vatBaseSet": "Aseta {{taxName, tax:alv}}-peruste",
     "finalAmountSet": "Aseta lopullinen summa",
     "roundingStep": "Pyöristystarkkuus",
-    "measurementLines": "Muokkaa mittarivejä"
+    "measurementLines": "Muokkaa mittarivejä",
+    "markupName": "Lisän nimi",
+    "markupBase": "Lisän peruste",
+    "markupOrder": "Lisien järjestys"
   },
   "pdfLinkMissing": "PDF-lähdemittaus puuttuu; viimeinen tunnettu määrä säilytetään. Linkitä mittaus uudelleen.",
   "measurement": {

@@ -864,6 +864,7 @@
       "sourceHelp": "Tulis kembali perubahan yang didukung ke berkas sumber.",
       "gaebX84FileType": "Penawaran GAEB X84",
       "gaebX83FileType": "Daftar kuantitas GAEB X83",
+      "bc3MarkupsLeftOut": "Tambahan biaya tidak ada di berkas BC3. BC3 hanya memuat satu persentase biaya umum dan satu persentase laba atas biaya langsung; estimasi ini memiliki tambahan biaya lain.",
       "gaebX84PickX83": "Anggaran ini tidak memiliki GAEB X83 terlampir. Pilih daftar kuantitas X83 yang dijawab oleh penawaran.",
       "gaebX84": "Penawaran GAEB (.x84)",
       "gaebX84Help": "Penawaran berharga pada daftar kuantitas GAEB X83, lengkap dengan nomor pos dan strukturnya.",

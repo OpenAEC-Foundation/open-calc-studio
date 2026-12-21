@@ -249,7 +249,18 @@
     "roundingOff": "không",
     "roundingCustom": "tự nhập",
     "hoursAllFixed": "Tất cả số giờ trong chương này ({{fixed}}) là cố định: chúng không có định mức nên không được điều chỉnh theo tỷ lệ. Hãy sửa số giờ ngay trên các dòng.",
-    "hoursBelowFixed": "Chương này đã có {{fixed}} giờ không có định mức (ví dụ đơn vị giờ với đơn giá giờ riêng). Số giờ đó không được điều chỉnh theo tỷ lệ, vì vậy hãy nhập ít nhất {{fixed}}."
+    "hoursBelowFixed": "Chương này đã có {{fixed}} giờ không có định mức (ví dụ đơn vị giờ với đơn giá giờ riêng). Số giờ đó không được điều chỉnh theo tỷ lệ, vì vậy hãy nhập ít nhất {{fixed}}.",
+    "dragTitle": "Kéo hoặc dùng phím mũi tên để đổi thứ tự",
+    "nameTitle": "Tên khoản phụ phí",
+    "baseTitle": "Khoản phụ phí này tính trên cơ sở nào",
+    "addMarkup": "Thêm phụ phí",
+    "removeMarkup": "Xóa phụ phí",
+    "newMarkup": "Phụ phí mới",
+    "baseWithAbove": "Gồm phụ phí phía trên",
+    "addMarkupDirect": "Phụ phí trên chi phí trực tiếp",
+    "addMarkupCostPrice": "Phụ phí trên giá thành",
+    "baseOwnCosts": "Chi phí trực tiếp không gồm thầu phụ và khoản tạm tính",
+    "baseWithoutAbove": "Không gồm phụ phí phía trên"
   },
   "undo": {
     "labourLine": "Thêm dòng nhân công",
@@ -273,7 +284,10 @@
     "vatBaseSet": "Đặt cơ sở tính {{taxName, tax:thuế GTGT}}",
     "finalAmountSet": "Đặt số tiền cuối cùng",
     "roundingStep": "Bước làm tròn",
-    "measurementLines": "Sửa dòng đo bóc"
+    "measurementLines": "Sửa dòng đo bóc",
+    "markupName": "Tên phụ phí",
+    "markupBase": "Cơ sở phụ phí",
+    "markupOrder": "Thứ tự phụ phí"
   },
   "pdfLinkMissing": "Thiếu phép đo nguồn PDF; khối lượng cuối cùng đã biết được giữ lại. Hãy liên kết lại phép đo.",
   "measurement": {

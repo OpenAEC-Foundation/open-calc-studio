@@ -864,6 +864,7 @@
       "sourceHelp": "Schrijf ondersteunde wijzigingen terug naar het bronbestand.",
       "gaebX84FileType": "GAEB X84-aanbieding",
       "gaebX83FileType": "GAEB X83-bestek",
+      "bc3MarkupsLeftOut": "De opslagen staan niet in het BC3-bestand. BC3 kent alleen één percentage algemene kosten en één percentage winst over de directe kosten; deze begroting heeft andere opslagen.",
       "gaebX84PickX83": "Aan deze begroting hangt geen GAEB X83. Kies het X83-bestek waarop de aanbieding antwoordt.",
       "gaebX84": "GAEB-aanbieding (.x84)",
       "gaebX84Help": "Geprijsde aanbieding op het GAEB X83-bestek, met zijn positienummers en indeling.",
