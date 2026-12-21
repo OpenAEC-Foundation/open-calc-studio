@@ -79,6 +79,7 @@ export interface TutorialInfo {
 export const TUTORIALS: readonly TutorialInfo[] = [
   { id: 'first-estimate', topic: 'first-estimate', minutes: 4 },
   { id: 'measurement', topic: 'measurement', minutes: 5 },
+  { id: 'hours', topic: 'hours-and-markups', minutes: 5 },
 ];
 
 export function tutorialOfTopic(topicId: string | undefined): TutorialInfo | undefined {

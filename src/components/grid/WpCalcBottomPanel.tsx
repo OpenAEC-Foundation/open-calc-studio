@@ -305,6 +305,7 @@ function UrenFullScreen() {
                     type="text"
                     key={`tarief-${groep}-${val.tarief}-${getNumberLocale()}`}
                     className="oa-field oa-field--compact hm-input tarief-input"
+                    data-rate-group={groep}
                     defaultValue={formatDecimals(val.tarief, 2) || '0'}
                     aria-label={`${t('wpcalc.headerRate')} ${groep}`}
                     onBlur={(e) => handleTariefChange(groep, e.target.value, (formatDecimals(val.tarief, 2) || '0'))}
@@ -577,6 +578,7 @@ function StaartFullScreen() {
       key={`pct-${item.id}-${item.staartPercentage}-${getNumberLocale()}`}
       type="text"
       className="oa-field oa-field--compact hm-input hm-input-pct"
+      data-markup={item.rowType}
       aria-label={`${plainLabel(item.description)} %`}
       defaultValue={formatNumberForEdit(item.staartPercentage ?? 0) || '0'}
       onBlur={e => handlePercentageChange(item.id, e.target, item.staartPercentage)}

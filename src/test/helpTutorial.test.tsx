@@ -8,6 +8,7 @@ import { TUTORIALS, onTutorialRequest, openTask, requestTutorial, tutorialOfTopi
 import { currentEstimate, fillTutorialText, openPracticeEstimate, prepareTutorial, tutorialLabels, tutorialSteps } from '@/help/tutorialSteps';
 import { TUTORIAL_LANGUAGES, tutorialText } from '@/help/tutorialTexts';
 import { useAppStore } from '@/state/appStore';
+import { estimateTotals } from '@/services/grid/estimateTotals';
 import i18next from '@/i18n/config';
 
 const initial = useAppStore.getState();
@@ -360,6 +361,78 @@ describe('the steps of "Measuring the walls"', () => {
     const markups = currentEstimate().items.filter((item) => item.rowType.startsWith('staart_') && item.quantity !== null);
     expect(markups.length).toBeGreaterThan(0);
     expect(markups.every((item) => item.quantity === 0)).toBe(true);
+  });
+});
+
+describe('the steps of "Hours and markups"', () => {
+  const steps = tutorialSteps('hours');
+  const checked = steps.filter((step) => step.tasks);
+  const byId = Object.fromEntries(steps.map((step) => [step.id, step]));
+  const en = tutorialText('hours', 'en')!.examples;
+  const missing = (id: string) => openTask(byId[id], currentEstimate(), en);
+  const start = () => { const id = openPracticeEstimate(); prepareTutorial('hours', 'en'); return id; };
+  const find = (name: string) => currentEstimate().items.find((item) => item.description === name);
+
+  it('starts from the floor and the walls, folded in, untouched', () => {
+    const id = start();
+    expect(find('Bricks and mortar')?.total).toBeCloseTo(1305, 2);
+    expect(find('Brick facade')?.measurementLinesCollapsed).toBe(true);
+    expect(s().documents.find((doc) => doc.id === id)?.isModified).toBe(false);
+    expect(estimateTotals(s().items).excl).toBeCloseTo(432 + 1305, 2);
+    for (const step of checked) expect(missing(step.id), step.id).not.toBeNull();
+    // The bricks line is not taken for the work.
+    expect(missing('line')).toBe('select');
+  });
+
+  it('"Show me" does each step so that the app sees it, and the sums are the ones on the cards', () => {
+    start();
+    for (const [n, step] of checked.entries()) {
+      expect(missing(step.id), `${step.id} before`).not.toBeNull();
+      step.show!(en);
+      expect(missing(step.id), `${step.id} after`).toBeNull();
+      for (const earlier of checked.slice(0, n)) expect(missing(earlier.id), `${earlier.id} after ${step.id}`).toBeNull();
+    }
+    const line = find('Bricklaying')!;
+    expect(line).toMatchObject({ resourceType: 'arbeid', quantity: 29, unit: 'm²', normQuantity: 0.8, tariefGroep: 'A' });
+    expect(line.total).toBeCloseTo(1276, 2);
+    expect(s().activeContentTab).toBe('urenstaart');
+    const total = estimateTotals(s().items).excl;
+    const vat = s().items.find((item) => item.rowType === 'staart_btw')!;
+    expect(vat.staartPercentage).toBe(21);
+    const incl = total + vat.total;
+    const money = (value: number, locale: string) => value.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    expect(tutorialText('hours', 'en')!.steps.total.text, `incl ${incl}`).toContain(money(incl, 'en-GB'));
+    expect(tutorialText('hours', 'nl')!.steps.total.text).toContain(money(incl, 'nl-NL'));
+    // The closing card names this total.
+    const words = (language: string) => tutorialText('hours', language)!.steps.total.text;
+    expect(words('en')).toContain(total.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+    expect(words('nl')).toContain(total.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+  });
+
+  it('is strict about the line and asks for group A, not an own wage', () => {
+    start();
+    byId.line.show!(en);
+    expect(missing('values')).toBe('type');
+    const line = find('Bricklaying')!;
+    s().updateItem(line.id, 'resourceType', 'arbeid');
+    s().updateItem(line.id, 'quantity', 29);
+    s().updateItem(line.id, 'unit', 'm²');
+    expect(missing('values')).toBe('perUnit');
+    s().updateItem(line.id, 'normQuantity', 0.8);
+    expect(missing('values')).toBe('group');
+    s().updateItem(line.id, 'labourRate', 55);
+    expect(missing('values')).toBe('group');
+    s().updateItem(line.id, 'labourRate', null);
+    s().updateItem(line.id, 'tariefGroep', 'A');
+    expect(missing('values')).toBeNull();
+    // The hours screen: open it, then the rate.
+    expect(missing('rate')).toBe('open');
+    s().setActiveContentTab('urenstaart');
+    expect(missing('rate')).toBe('rate');
+    s().updateTarieven({ A: 55, B: 43, C: 82 });
+    expect(missing('rate')).toBeNull();
+    expect(find('Bricklaying')!.total).toBeCloseTo(1276, 2);
+    expect(missing('markups')).toBe('overhead');
   });
 });
 

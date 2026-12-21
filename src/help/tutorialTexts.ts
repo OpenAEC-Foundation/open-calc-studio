@@ -197,6 +197,66 @@ const en: Record<string, TutorialText> = {
       },
     },
   },
+  hours: {
+    title: 'Hours and markups',
+    summary: 'Someone has to lay the bricks. You add the bricklayer\'s hours, set the hourly rate and the markups, and see what the extension costs.',
+    examples: {
+      floor: 'Floor', chapter: 'Walls', post: 'Brick facade', bricks: 'Bricks and mortar',
+      back: 'Back wall', sides: 'Side walls', door: 'Sliding door',
+      line: 'Bricklaying', area: '29', perUnit: '0.8', rate: '55', overhead: '8', profit: '5', vat: '21',
+    },
+    steps: {
+      intro: {
+        title: 'Who lays the bricks?',
+        text: 'Mrs Jansen asks: "So the walls cost 1,305?" Not yet: that is only the bricks. A bricklayer lays them, and the contractor wants to earn something too.\n\nYou add the hours, then the markups.',
+      },
+      line: {
+        title: 'A line for the work',
+        text: 'The work goes on its own line, under the walls.',
+        tasks: {
+          select: 'Click the item `{exPost}`.',
+          add: 'Click **{line}**.',
+          name: 'Type `{exLine}` as its description.',
+        },
+      },
+      values: {
+        title: 'Hours per m²',
+        text: 'A bricklayer needs 0.8 hours for each m² of wall.',
+        tasks: {
+          line: 'The line for the work is gone. **{show}** puts it back.',
+          type: 'Choose `{labour}` under **{costType}**.',
+          quantity: 'Type `{exArea}` under **{quantity}**.',
+          unit: 'Choose `m²` under **{unit}**.',
+          perUnit: 'Type `{exPerUnit}` under **{perUnit}**.',
+          group: 'Choose `A` under **{hourlyWage}**: group A, now {rateA} an hour.',
+        },
+        done: '29 × 0.8 = 23.2 hours × {rateA} (group A).',
+      },
+      rate: {
+        title: 'The hourly rate',
+        text: 'Group A is the bricklayer, now {rateA} an hour. The rate goes for every line in it.',
+        tasks: {
+          line: 'The line for the work is not right yet. **{show}** puts it right.',
+          open: 'Click **{hoursView}** on the left.',
+          rate: 'Type `{exRate}` under **{rate}** for group A.',
+        },
+        done: 'See the row of group A: 23.2 hours × 55 = 1,276. The line Bricklaying in the estimate now says the same.',
+      },
+      markups: {
+        title: 'The markups',
+        text: 'They were 0 here. Now the contractor\'s share goes on top, and the VAT.',
+        tasks: {
+          overhead: 'Type `{exOverhead}` at **{overhead}**: office, van and tools.',
+          profit: 'Type `{exProfit}` at **{profit}**: what the contractor earns.',
+          vat: 'Type `{exVat}` at **{vat}**: Mrs Jansen pays VAT.',
+        },
+      },
+      total: {
+        title: 'What it costs',
+        text: 'Floor 432, bricks 1,305 and bricklaying 1,276: 3,013 of direct costs. With the markups that is 3,416.74, and with VAT 4,134.26: the price for Mrs Jansen.\n\nIn the next exercise you make the quotation for Mrs Jansen.',
+      },
+    },
+  },
 };
 
 const nl: Record<string, TutorialText> = {
@@ -356,6 +416,66 @@ const nl: Record<string, TutorialText> = {
       total: {
         title: 'De muren zijn gemeten',
         text: 'De stenen kosten 1.305. Pas je een meetregel aan, dan verandert de hoeveelheid mee, en de regel ook: die volgt de post (↑).\n\nWie de stenen legt, en wat dat kost, komt in de volgende oefening.',
+      },
+    },
+  },
+  hours: {
+    title: 'Uren en opslagen',
+    summary: 'Iemand moet de stenen leggen. Je zet de uren van de metselaar erin, het uurloon en de opslagen, en ziet wat de aanbouw kost.',
+    examples: {
+      floor: 'Vloer', chapter: 'Wanden', post: 'Gevelmetselwerk', bricks: 'Stenen en mortel',
+      back: 'Achterwand', sides: 'Zijwanden', door: 'Schuifpui',
+      line: 'Metselen', area: '29', perUnit: '0,8', rate: '55', overhead: '8', profit: '5', vat: '21',
+    },
+    steps: {
+      intro: {
+        title: 'Wie legt de stenen?',
+        text: 'Mevrouw Jansen vraagt: "Dus de muren kosten 1.305?" Nog niet: dat zijn alleen de stenen. Een metselaar legt ze, en de aannemer wil er ook iets aan verdienen.\n\nJe zet eerst de uren erin, dan de opslagen.',
+      },
+      line: {
+        title: 'Een regel voor het werk',
+        text: 'Het werk krijgt een eigen regel, onder de muren.',
+        tasks: {
+          select: 'Klik op de post `{exPost}`.',
+          add: 'Klik op **{line}**.',
+          name: 'Typ `{exLine}` als omschrijving.',
+        },
+      },
+      values: {
+        title: 'Uren per m²',
+        text: 'Een metselaar doet 0,8 uur over elke m² muur.',
+        tasks: {
+          line: 'De regel voor het werk is weg. **{show}** zet hem terug.',
+          type: 'Kies `{labour}` bij **{costType}**.',
+          quantity: 'Typ `{exArea}` bij **{quantity}**.',
+          unit: 'Kies `m²` bij **{unit}**.',
+          perUnit: 'Typ `{exPerUnit}` bij **{perUnit}**.',
+          group: 'Kies `A` bij **{hourlyWage}**: groep A, nu {rateA} per uur.',
+        },
+        done: '29 × 0,8 = 23,2 uur × {rateA} (groep A).',
+      },
+      rate: {
+        title: 'Het uurloon',
+        text: 'Groep A is de metselaar, nu {rateA} per uur. Dat geldt voor elke regel in de groep.',
+        tasks: {
+          line: 'De regel voor het werk klopt nog niet. **{show}** zet hem goed.',
+          open: 'Klik links op **{hoursView}**.',
+          rate: 'Typ `{exRate}` bij **{rate}** van groep A.',
+        },
+        done: 'Kijk naar de rij van groep A: 23,2 uur × 55 = 1.276. Dat staat nu ook bij Metselen in de begroting.',
+      },
+      markups: {
+        title: 'De opslagen',
+        text: 'Die stonden hier op 0. Nu komt het deel van de aannemer erbij, en de btw.',
+        tasks: {
+          overhead: 'Typ `{exOverhead}` bij **{overhead}**: kantoor, bus en gereedschap.',
+          profit: 'Typ `{exProfit}` bij **{profit}**: wat de aannemer verdient.',
+          vat: 'Typ `{exVat}` bij **{vat}**: mevrouw Jansen betaalt btw.',
+        },
+      },
+      total: {
+        title: 'Wat het kost',
+        text: 'Vloer 432, stenen 1.305 en metselen 1.276: 3.013 aan directe kosten. Met de opslagen is dat 3.416,74, en met btw 4.134,26: de prijs voor mevrouw Jansen.\n\nIn de volgende oefening maak je de offerte voor mevrouw Jansen.',
       },
     },
   },

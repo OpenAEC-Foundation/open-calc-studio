@@ -4,6 +4,8 @@ import { createDefaultItems } from '@/data/defaultBudget';
 import { getHostRoot, getPortalTarget } from '@/lib/hostRoot';
 import type { CostItem, MeasurementLine, RowType } from '@/types/costModel';
 import { newMeasurementLine } from '@/services/measurement/measurementLines';
+import { effectiveTarieven } from '@/services/calculation/calculator';
+import { perUnitNorm } from '@/services/grid/perUnit';
 import { fillTourText } from './tour';
 import type { TutorialEstimate, TutorialExamples, TutorialFinder, TutorialStep, TutorialTask } from './tutorial';
 import { tutorialText } from './tutorialTexts';
@@ -536,6 +538,165 @@ const MEASUREMENT: readonly TutorialStep[] = [
   { id: 'total', view: 'grid', targets: [wallRow((job) => job.post)] },
 ];
 
+/* ---------- Exercise 3: hours and markups ---------- */
+
+/** The bricklayer: 0.8 hours per m² of wall, at 55 an hour, and markups of 8 % overheads and 5 % profit. */
+const HOURS_PER_M2 = 0.8;
+const HOUR_RATE = 55;
+const HOUR_GROUP = 'A';
+const LABOUR_TYPE = 'arbeid';
+const OVERHEAD = { rowType: 'staart_abk', percentage: 8 } as const;
+const PROFIT = { rowType: 'staart_winst', percentage: 5 } as const;
+/** Mrs Jansen is a private client: her price includes VAT, 21 % on building work. */
+const VAT = { rowType: 'staart_btw', percentage: 21 } as const;
+
+/** The examples of exercise 2, in the language of the cards: the walls this exercise goes on from. */
+const wallExamples = (examples: TutorialExamples): TutorialExamples => ({
+  floor: examples.floor, chapter: examples.chapter, post: examples.post, line: examples.bricks,
+  ...Object.fromEntries(WALLS.map((wall) => [wall.key, examples[wall.key] ?? ''])),
+});
+
+interface LabourProgress {
+  post?: CostItem;
+  postNamed: boolean;
+  line?: CostItem;
+  lineNamed: boolean;
+}
+
+/** The labour line under the walls item: the one with its name, else the first line that is not the bricks. */
+function labour(estimate: TutorialEstimate, examples: TutorialExamples): LabourProgress {
+  const job = walls(estimate, wallExamples(examples));
+  const rows = job.postNamed ? estimate.items.filter((row) => row.parentId === job.post?.id && row.rowType === 'regel' && !sameWords(row.description, examples.bricks)) : [];
+  const named = rows.find((row) => sameWords(row.description, examples.line));
+  return { post: job.post, postNamed: job.postNamed, line: named ?? rows[0], lineNamed: !!named };
+}
+const labourCell = (pick: (job: LabourProgress) => CostItem | undefined, column: string): TutorialFinder => (root, estimate, examples) => {
+  const id = pick(labour(estimate, examples))?.id;
+  const row = id ? [...root.querySelectorAll('[data-grid-item-id]')].find((el) => el.getAttribute('data-grid-item-id') === id) : null;
+  return row?.querySelector(`[data-col="${column}"]`) ?? null;
+};
+const labourRow: TutorialFinder = (root, estimate, examples) => {
+  const id = labour(estimate, examples).line?.id;
+  return id ? [...root.querySelectorAll('[data-grid-item-id]')].find((el) => el.getAttribute('data-grid-item-id') === id) : null;
+};
+const markupOf = (estimate: TutorialEstimate, rowType: string) => estimate.items.find((row) => row.rowType === rowType);
+const rateOf = (estimate: TutorialEstimate, group: string) => effectiveTarieven(estimate.schedule)[group];
+const inView = (tab: string) => store().activeContentTab === tab;
+
+/** The walls of exercise 2, with their bricks line; gives the walls item. */
+function ensureWallsDone(examples: TutorialExamples): string {
+  const wall = wallExamples(examples);
+  ensureWallLine(wall);
+  return walls(currentEstimate(), wall).post!.id;
+}
+
+/** The line of the bricklayer, right in every field; what you typed right stays. */
+function ensureLabourLine(examples: TutorialExamples): string {
+  const postId = ensureWallsDone(examples);
+  const { line, lineNamed } = labour(currentEstimate(), examples);
+  const id = line?.id ?? store().addRegel(postId);
+  const state = store();
+  if (!line || !lineNamed) state.updateItem(id, 'description', examples.line);
+  const now = () => currentEstimate().items.find((row) => row.id === id)!;
+  if (now().resourceType !== LABOUR_TYPE) state.updateItem(id, 'resourceType', LABOUR_TYPE);
+  if (!sameNumber(now().quantity, WALL_AREA)) state.updateItem(id, 'quantity', WALL_AREA);
+  if (now().unit !== WALL_UNIT) state.updateItem(id, 'unit', WALL_UNIT);
+  if (!sameNumber(perUnitNorm(now()), HOURS_PER_M2)) { state.updateItem(id, 'normFactor', 1); state.updateItem(id, 'normQuantity', HOURS_PER_M2); }
+  if (now().tariefGroep !== HOUR_GROUP || now().labourRate != null) { state.updateItem(id, 'labourRate', null); state.updateItem(id, 'tariefGroep', HOUR_GROUP); }
+  return id;
+}
+
+const labourDone = (estimate: TutorialEstimate, examples: TutorialExamples) => {
+  const { line, lineNamed } = labour(estimate, examples);
+  return !!line && lineNamed && line.resourceType === LABOUR_TYPE && sameNumber(line.quantity, WALL_AREA)
+    && line.unit === WALL_UNIT && sameNumber(perUnitNorm(line), HOURS_PER_M2) && line.tariefGroep === HOUR_GROUP && line.labourRate == null;
+};
+
+const HOURS: readonly TutorialStep[] = [
+  { id: 'intro', view: 'grid' },
+  {
+    id: 'line',
+    ribbonTab: 'home',
+    view: 'grid',
+    targets: [button('home.calculationRule')],
+    result: [labourRow],
+    tasks: [
+      {
+        id: 'select',
+        targets: [labourCell((job) => job.post, 'description')],
+        done: (estimate, examples) => { const job = labour(estimate, examples); return job.postNamed && (!!job.line || selected() === job.post?.id); },
+      },
+      { id: 'add', targets: [button('home.calculationRule')], done: (estimate, examples) => !!labour(estimate, examples).line },
+      { id: 'name', targets: [labourCell((job) => job.line, 'description')], done: (estimate, examples) => labour(estimate, examples).lineNamed },
+    ],
+    show: (examples) => {
+      undoable(common('newCalculationRule'));
+      const postId = ensureWallsDone(examples);
+      const { line, lineNamed } = labour(currentEstimate(), examples);
+      const id = line?.id ?? store().addRegel(postId);
+      if (!lineNamed) store().updateItem(id, 'description', examples.line);
+      store().revealItem(id);
+    },
+  },
+  {
+    id: 'values',
+    view: 'grid',
+    targets: [labourRow],
+    result: [labourRow],
+    tasks: (() => {
+      const named = (estimate: TutorialEstimate, examples: TutorialExamples) => { const job = labour(estimate, examples); return job.lineNamed ? job.line : undefined; };
+      return [
+        { id: 'line', repair: true, done: (estimate, examples) => !!named(estimate, examples) },
+        { id: 'type', targets: [labourCell((job) => job.line, 'resourceType')], done: (estimate, examples) => named(estimate, examples)?.resourceType === LABOUR_TYPE },
+        { id: 'quantity', targets: [labourCell((job) => job.line, 'quantity')], done: (estimate, examples) => sameNumber(named(estimate, examples)?.quantity, WALL_AREA) },
+        { id: 'unit', targets: [labourCell((job) => job.line, 'unit')], done: (estimate, examples) => named(estimate, examples)?.unit === WALL_UNIT },
+        { id: 'perUnit', targets: [labourCell((job) => job.line, 'productienorm')], done: (estimate, examples) => { const line = named(estimate, examples); return !!line && sameNumber(perUnitNorm(line), HOURS_PER_M2); } },
+        { id: 'group', targets: [labourCell((job) => job.line, 'tarief')], done: (estimate, examples) => { const line = named(estimate, examples); return line?.tariefGroep === HOUR_GROUP && line.labourRate == null; } },
+      ] as TutorialTask[];
+    })(),
+    show: (examples) => {
+      undoable(String(i18next.t('tutorialShow', { ns: 'help' })));
+      store().revealItem(ensureLabourLine(examples));
+    },
+  },
+  {
+    id: 'rate',
+    targets: [css('[data-help-id="nav.hours"]')],
+    // Done: the whole row of group A, where hours × rate = amount stand side by side.
+    result: [(root) => root.querySelector(`[data-rate-group="${HOUR_GROUP}"]`)?.closest('tr')],
+    tasks: [
+      { id: 'line', repair: true, done: (estimate, examples) => labourDone(estimate, examples) },
+      { id: 'open', targets: [css('[data-help-id="nav.hours"]')], done: (estimate) => sameNumber(rateOf(estimate, HOUR_GROUP), HOUR_RATE) || inView('urenstaart') },
+      { id: 'rate', targets: [css(`[data-rate-group="${HOUR_GROUP}"]`)], done: (estimate) => sameNumber(rateOf(estimate, HOUR_GROUP), HOUR_RATE) },
+    ],
+    show: (examples) => {
+      undoable(String(i18next.t('tutorialShow', { ns: 'help' })));
+      ensureLabourLine(examples);
+      store().updateTarieven({ ...effectiveTarieven(store().schedule), [HOUR_GROUP]: HOUR_RATE });
+      store().setActiveContentTab('urenstaart');
+    },
+  },
+  {
+    id: 'markups',
+    view: 'urenstaart',
+    targets: [css(`[data-markup="${OVERHEAD.rowType}"]`)],
+    result: [css('.hm-markup-table')],
+    tasks: [
+      { id: 'overhead', targets: [css(`[data-markup="${OVERHEAD.rowType}"]`)], done: (estimate) => sameNumber(markupOf(estimate, OVERHEAD.rowType)?.staartPercentage, OVERHEAD.percentage) },
+      { id: 'profit', targets: [css(`[data-markup="${PROFIT.rowType}"]`)], done: (estimate) => sameNumber(markupOf(estimate, PROFIT.rowType)?.staartPercentage, PROFIT.percentage) },
+      { id: 'vat', targets: [css(`[data-markup="${VAT.rowType}"]`)], done: (estimate) => sameNumber(markupOf(estimate, VAT.rowType)?.staartPercentage, VAT.percentage) },
+    ],
+    show: () => {
+      undoable(String(i18next.t('tutorialShow', { ns: 'help' })));
+      for (const markup of [OVERHEAD, PROFIT, VAT]) {
+        const row = markupOf(currentEstimate(), markup.rowType);
+        if (row) store().updateItem(row.id, 'staartPercentage', markup.percentage);
+      }
+    },
+  },
+  { id: 'total', view: 'urenstaart', targets: [css('.hm-markup-table')] },
+];
+
 /**
  * What an exercise starts from: the result of the exercises before it, made
  * without asking, so you can start any exercise. The practice estimate then
@@ -555,6 +716,19 @@ const PREPARE: Record<string, (language: string) => void> = {
     state.updateItem(id, 'unit', EXAMPLE_UNIT);
     state.updateItem(id, 'normUnitPrice', EXAMPLE_PRICE);
   },
+  hours: (language) => {
+    PREPARE.measurement(language);
+    const examples = tutorialText('hours', language)!.examples;
+    const state = store();
+    const id = ensureWallLine(wallExamples(examples));
+    state.updateItem(id, 'resourceType', EXAMPLE_TYPE);
+    state.updateItem(id, 'quantity', WALL_AREA);
+    state.updateItem(id, 'unit', WALL_UNIT);
+    state.updateItem(id, 'normUnitPrice', BRICK_PRICE);
+    // The measurement lines folded in, as exercise 2 leaves them.
+    const post = walls(currentEstimate(), wallExamples(examples)).post;
+    if (post && !post.measurementLinesCollapsed) state.toggleMeasurementLines(post.id);
+  },
 };
 
 /** Puts the result of the earlier exercises in the practice estimate that was just opened. */
@@ -569,6 +743,7 @@ export function prepareTutorial(id: string, language: string): void {
 const STEPS: Record<string, readonly TutorialStep[]> = {
   'first-estimate': FIRST_ESTIMATE,
   measurement: MEASUREMENT,
+  hours: HOURS,
 };
 
 /** The steps of an exercise; empty for an unknown id. */
@@ -620,6 +795,18 @@ export function tutorialLabels(): Record<string, string> {
     width: t('grid', 'measurement.width'),
     height: t('grid', 'measurement.height'),
     material: t('dialogs', 'resourceTypes.materiaal'),
+    labour: t('dialogs', 'resourceTypes.arbeid'),
+    perUnit: t('grid', 'columns.perUnit'),
+    hourlyWage: t('grid', 'columns.tarief'),
+    // The rate of group A as it is now in the open estimate (64 in a new one), as the app writes amounts.
+    rateA: new Intl.NumberFormat(i18next.language || 'en', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(effectiveTarieven(store().schedule).A ?? 0),
+    hoursView: t('common', 'workspace.shell.hours'),
+    rate: t('common', 'wpcalc.headerRate'),
+    group: t('common', 'wpcalc.headerGroup'),
+    overhead: t('common', 'workspace.defaults.generalOverhead').replace(/:\s*$/, ''),
+    profit: t('common', 'workspace.defaults.profit').replace(/:\s*$/, ''),
+    // The VAT row as the estimate names it (its country's tax name).
+    vat: (store().items.find((row) => row.rowType === 'staart_btw')?.description ?? '').replace(/\s*:\s*$/, ''),
     next: t('help', 'tourNext'),
     show: t('help', 'tutorialShow'),
   };
