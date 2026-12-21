@@ -30,14 +30,12 @@ export const MeasurementShapeMenu: React.FC<{
   shape: MeasurementShape | undefined;
   /** Eenheid klopt waarschijnlijk niet met de post: het icoon wordt oranje, met deze uitleg. */
   warning: string | undefined;
-  /** Naam van de vorm naast het icoon (op de eerste regel van een reeks met dezelfde vorm). */
-  showName: boolean;
   onPick: (shape: MeasurementShape | undefined) => void;
   /** De regel is een toeslagregel (#198): het knopje toont %. */
   surcharge?: boolean;
   /** "Toeslag %" gekozen. */
   onPickSurcharge?: () => void;
-}> = ({ dataKey, shape, warning, showName, onPick, surcharge, onPickSurcharge }) => {
+}> = ({ dataKey, shape, warning, onPick, surcharge, onPickSurcharge }) => {
   const { t } = useTranslation();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -129,7 +127,9 @@ export const MeasurementShapeMenu: React.FC<{
     }
   };
 
-  const label = current ? name(current) : t('grid:measurement.shapeChoose');
+  const tooltip = current === 'surcharge'
+    ? `${t('grid:measurement.surchargeName')} · ${formula(current)}`
+    : current ? `${name(current)}: ${formula(current)}` : t('grid:measurement.shapeChoose');
   return (
     <>
       <button
@@ -140,16 +140,11 @@ export const MeasurementShapeMenu: React.FC<{
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={`${t('grid:measurement.shape')}: ${name(current)}`}
-        title={[
-          current ? `${label}: ${formula(current)}` : '',
-          warning ?? '',
-          t('grid:measurement.shapeChoose'),
-        ].filter(Boolean).join(' · ')}
+        title={[tooltip, warning].filter(Boolean).join(' · ')}
         onClick={() => (open ? close() : openMenu())}
         onKeyDown={(e) => { if (e.key === 'ArrowDown' && !open) { e.preventDefault(); openMenu(); } }}
       >
         {icon(current)}
-        {current && showName && <span className="measurement-shape-name">{name(current)}</span>}
       </button>
       {open && position && createPortal(
         <div

@@ -699,7 +699,6 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
                 dataKey={`${item.id}:${line.id}:shape`}
                 shape={shapeOfLine(line)}
                 warning={unitWarning(line)}
-                showName={isSurchargeLine(line) || previousExpression(lines, index) !== line.expression}
                 onPick={(shape) => setShape(index, shape)}
                 surcharge={isSurchargeLine(line)}
                 onPickSurcharge={() => makeSurcharge(index)}
@@ -761,7 +760,9 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
               if (field === 'length') {
                 return (
                   <span key={field} className="measurement-surcharge-base" title={t('grid:measurement.surchargeBase')}>
-                    × {fmt(line.length ?? 0)} {item.unit}
+                    {line.length
+                      ? t('grid:measurement.surchargeOf', { base: `${fmt(line.length)} ${item.unit ?? ''}`.trim() })
+                      : t('grid:measurement.surchargeZero')}
                   </span>
                 );
               }
@@ -818,7 +819,7 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
             return isMeasurementColumnKey(field) ? <span key={field} className="measurement-column-cell">{cell}</span> : cell;
           })}
           {/* Onder de + van de kopregel. */}
-          <span className="measurement-add-column-cell">{isSurchargeLine(line) ? '=' : null}</span>
+          <span />
           {/* Parcial: wat de regel oplevert; Subtotal: alleen op een tussentotaalregel.
               Tijdens een formule aan te klikken als verwijzing naar de hele regel, `[R3]` (#198). */}
           <span

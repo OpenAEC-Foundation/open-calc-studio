@@ -23,7 +23,7 @@ Measurement lines belong to an estimate item or a monitoring item. They are avai
 - A line with one filled field counts that number as typed.
 - Type a negative number for a deduction, such as a window opening in a wall.
 - The **Total** of all lines becomes the quantity of the item.
-- Under **Shape** you can choose a triangle, circle, cylinder and other shapes. The shape is multiplied by the count; for round shapes the diameter goes under **Length**.
+- Under **Line type** you can choose a triangle, circle, cylinder and other shapes. The shape is multiplied by the count; for round shapes the diameter goes under **Length**.
 - Type a line formula such as `=a*b*c/2` in the description, where a is the count, b the length, c the width and d the height.
 - Type `=` in a field to calculate with other lines or items; see below.
 
@@ -36,10 +36,10 @@ If you change the item quantity by hand, a warning shows that it differs from th
 To add a percentage on top of the lines, such as 10% cutting waste on floor joists, use a surcharge line.
 
 1. Add a new line below the others.
-2. Click the **Shape** button before the description and choose **Surcharge %**.
+2. Click the **Line type** button before the description and choose **Surcharge %**.
 3. **Count** defaults to 10%. To change it to 20%, type `20` or `20%`.
 
-The line adds that percentage of all regular lines above it. A deduction, such as an opening, is subtracted first. The calculation appears next to the percentage, for example `10 % × 44.00 m = 4.40`. It updates when you change a line above. Subtotals and other surcharge lines do not count, so 10% cutting waste and 5% overlap are both taken over the same total.
+The line adds that percentage of all regular lines above it. A deduction, such as an opening, is subtracted first. For `10 % of 44.00 m`, the result is 4.40. If the lines above total zero, the surcharge is zero too. It updates when you change a line above. Subtotals and other surcharge lines do not count, so 10% cutting waste and 5% overlap are both taken over the same total.
 
 ## Calculate with other lines
 

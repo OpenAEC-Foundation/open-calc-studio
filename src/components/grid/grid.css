@@ -965,13 +965,13 @@ th.split-col-unit { text-align: center; }
 .measurement-desc > .measurement-expr-input { flex: 0 1 60%; font-variant-numeric: tabular-nums; }
 .measurement-expr-input[aria-invalid="true"],
 .measurement-expr-input[aria-invalid="true"]:focus { border-color: var(--theme-danger-color, #c62828); }
-/* Vorm van de regel (#132): icoon, op de eerste regel van een reeks met de naam. */
+/* Een vaste plek voor het icoon houdt de omschrijvingen onder elkaar. */
 .measurement-shape {
-  flex: none;
+  box-sizing: border-box;
+  flex: 0 0 22px;
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  max-width: 50%;
+  justify-content: center;
   height: 18px;
   padding: 0 3px;
   border: 1px solid transparent;
@@ -992,7 +992,6 @@ th.split-col-unit { text-align: center; }
 .measurement-shape-set { color: var(--theme-accent); }
 .measurement-shape:hover,
 .measurement-shape:focus-visible { border-color: var(--theme-accent); outline: none; }
-.measurement-shape-name { overflow: hidden; text-overflow: ellipsis; }
 .measurement-unused { opacity: 0.35; }
 .measurement-shape-menu {
   z-index: 10000;
@@ -1037,7 +1036,12 @@ th.split-col-unit { text-align: center; }
 .measurement-shape-option-separated { border-top: 1px solid var(--theme-border); }
 /* De som waar een toeslagregel over gaat: berekend, niet te typen. */
 .measurement-percent { display: flex; align-items: center; padding-right: 4px; cursor: text; }
-.measurement-percent > span { color: var(--theme-text-secondary); }
+.measurement-percent,
+.measurement-percent > .measurement-input,
+.measurement-shape .measurement-shape-percent {
+  color: color-mix(in srgb, var(--oa-brand-signal-orange, #ea580c) 72%, var(--theme-text));
+  font-weight: 600;
+}
 .measurement-surcharge-base {
   grid-column: span 3;
   color: var(--theme-text-secondary);
