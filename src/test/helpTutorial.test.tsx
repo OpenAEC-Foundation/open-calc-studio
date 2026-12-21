@@ -72,7 +72,7 @@ describe('exercise texts', () => {
           for (const value of [text.text, ...Object.values(text.tasks ?? {})]) expect(value, `${language}/${step.id}`).not.toMatch(/for example|bijvoorbeeld/i);
           // Short: the story is on the first card, a step is one sentence and its points.
           if (step.tasks) expect(text.text.length, `${language}/${step.id}`).toBeLessThanOrEqual(90);
-          for (const value of [text.title, text.text, text.done ?? '', ...Object.values(text.tasks ?? {})]) {
+          for (const value of [text.title, text.text, text.web ?? '', text.done ?? '', ...Object.values(text.tasks ?? {})]) {
             expect(fillTutorialText(value, words.examples), `${language}/${step.id}`).not.toMatch(/\{\w+\}/);
           }
         }
@@ -838,6 +838,24 @@ describe('the exercise card', () => {
     expect(asked).toEqual([TUTORIALS[1].id]);
     // The finished practice estimate goes: the next tutorial builds its result again in its own.
     expect(practice()).toBeUndefined();
+  });
+
+  it('in the browser the report tutorial says where the report is; in the desktop app it points at the preview', async () => {
+    await act(async () => root.render(<HelpTutorial id="report" onClose={() => {}} />));
+    await wait(0);
+    await click('Next');
+    expect(card()?.textContent).toContain('The browser does not show it here: File → Print does.');
+    await act(async () => root.unmount());
+    (window as { __TAURI_INTERNALS__?: unknown }).__TAURI_INTERNALS__ = {};
+    try {
+      root = createRoot(node);
+      await act(async () => root.render(<HelpTutorial id="report" onClose={() => {}} />));
+      await wait(0);
+      await click('Next');
+      expect(card()?.textContent).not.toContain('browser');
+    } finally {
+      delete (window as { __TAURI_INTERNALS__?: unknown }).__TAURI_INTERNALS__;
+    }
   });
 
   it('the report tutorial keeps its practice estimate after the last card: the report on screen stays that one', async () => {

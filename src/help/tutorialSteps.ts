@@ -120,6 +120,9 @@ const jobLine = (estimate: TutorialEstimate, examples: TutorialExamples) => {
 const projectNamed = ({ schedule }: TutorialEstimate, examples: TutorialExamples) => sameWords(schedule.projectName, examples.project);
 const clientNamed = ({ schedule }: TutorialEstimate, examples: TutorialExamples) => sameWords(schedule.client, examples.client);
 
+/** The desktop app (Tauri) has the report preview; the browser does not. */
+export const inDesktopApp = (): boolean => !!(window as { __TAURI_INTERNALS__?: unknown }).__TAURI_INTERNALS__;
+
 const css = (selector: string): TutorialFinder => (root) => root.querySelector(selector);
 /** A ribbon button, by its id in the button finder of the help. */
 const button = (helpId: string): TutorialFinder => css(`[data-help-id="${helpId}"]`);
@@ -964,7 +967,8 @@ const REPORT: readonly TutorialStep[] = [
       requestRibbonTab('rapportage');
     },
   },
-  { id: 'total', view: 'rapport', targets: [css('.report-print-btn')] },
+  // The print button of the preview only works in the desktop app; in the browser the card names File → Print instead.
+  { id: 'total', view: 'rapport', targets: [(root) => (inDesktopApp() ? root.querySelector('.report-print-btn') : null)] },
 ];
 
 /**
@@ -1103,6 +1107,8 @@ export function tutorialLabels(): Record<string, string> {
     country: t('common', 'projectInfo.country'),
     netherlands: countryName(PRACTICE_COUNTRY, i18next.language || 'en'),
     hourUnit: formatUnit('uur'),
+    file: t('backstage', 'file'),
+    filePrint: t('backstage', 'print'),
     pieceUnit: formatUnit(DOOR_UNIT),
     // (The Dutch label has a soft hyphen for the ribbon: not on a card.)
     reportsView: t('common', 'workspace.shell.report'),

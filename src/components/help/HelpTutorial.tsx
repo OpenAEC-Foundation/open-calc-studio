@@ -8,7 +8,7 @@ import { requestRibbonTab } from '@/components/ribbon/ribbonCommands';
 import { renderInline } from '@/components/welcome/renderMarkdown';
 import { revealInScrollAreas } from '@/help/commands';
 import { TUTORIALS, openTask, requestTutorial, type TutorialEstimate, type TutorialExamples, type TutorialStep } from '@/help/tutorial';
-import { addPracticeLibrary, fillTutorialText, openPracticeEstimate, prepareTutorial, tutorialRoots, tutorialSteps } from '@/help/tutorialSteps';
+import { addPracticeLibrary, fillTutorialText, inDesktopApp, openPracticeEstimate, prepareTutorial, tutorialRoots, tutorialSteps } from '@/help/tutorialSteps';
 import { tutorialText } from '@/help/tutorialTexts';
 import { pageBox, pageScale, type Box } from './HelpTour';
 import './HelpTour.css';
@@ -390,7 +390,7 @@ export default function HelpTutorial({ id, onClose }: HelpTutorialProps) {
         </div>
         {inPractice ? (
           <>
-            {fill(text?.text).split(/\n{2,}/).map((paragraph, n) => (
+            {fill(!inDesktopApp() && text?.web ? text.web : text?.text).split(/\n{2,}/).map((paragraph, n) => (
               <p key={n} className="help-tour-text">{renderInline(paragraph)}</p>
             ))}
             {tasks.length > 0 && (

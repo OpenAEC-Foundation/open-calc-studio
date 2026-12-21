@@ -25,6 +25,8 @@ export interface TutorialStepText {
   tasks?: Record<string, string>;
   /** Shown once all points are ticked off, only when it adds something (what Next does, what the line works out as). */
   done?: string;
+  /** In place of `text` in the browser, where the step shows something only the desktop app has (the report preview). */
+  web?: string;
 }
 
 export interface TutorialText {
@@ -332,6 +334,7 @@ const en: Record<string, TutorialText> = {
       open: {
         title: 'The report',
         text: 'The report for the client is the contract sum.',
+        web: 'The report for the client is the contract sum. The browser does not show it here: **{file} → {filePrint}** does.',
         tasks: {
           view: 'Click **{reportsView}** on the left.',
           report: 'Click **{clientReport}** on the tab **{reportsTab}**. The button that is already shaded is the report open now.',
@@ -340,6 +343,7 @@ const en: Record<string, TutorialText> = {
       total: {
         title: 'It fits',
         text: 'The extension costs 7,797.87 including VAT, and Mrs Jansen has 8,000: it fits, just. **{print}** saves the report as a PDF to send her.\n\nThat was the last tutorial: you have made a whole estimate.',
+        web: 'The extension costs 7,797.87 including VAT, and Mrs Jansen has 8,000: it fits, just. In the browser you see and print the report with **{file} → {filePrint}**.\n\nThat was the last tutorial: you have made a whole estimate.',
       },
     },
   },
@@ -640,6 +644,7 @@ const nl: Record<string, TutorialText> = {
       open: {
         title: 'Het rapport',
         text: 'Het rapport voor de opdrachtgever is de aanneemsom.',
+        web: 'Het rapport voor de opdrachtgever is de aanneemsom. In de browser zie je het hier niet, wel via **{file} → {filePrint}**.',
         tasks: {
           view: 'Klik links op **{reportsView}**.',
           report: 'Klik op **{clientReport}** op het tabblad **{reportsTab}**. De knop die al gekleurd is, is het rapport dat nu openstaat.',
@@ -648,6 +653,7 @@ const nl: Record<string, TutorialText> = {
       total: {
         title: 'Het past',
         text: 'De aanbouw kost 7.797,87 inclusief btw, en mevrouw Jansen heeft 8.000: het past, net. Met **{print}** bewaar je het rapport als PDF om haar te sturen.\n\nDat was de laatste oefening: je hebt een hele begroting gemaakt.',
+        web: 'De aanbouw kost 7.797,87 inclusief btw, en mevrouw Jansen heeft 8.000: het past, net. In de browser bekijk en print je het rapport via **{file} → {filePrint}**.\n\nDat was de laatste oefening: je hebt een hele begroting gemaakt.',
       },
     },
   },
