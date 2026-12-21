@@ -304,11 +304,15 @@ const en: Record<string, TutorialText> = {
       },
       markups: {
         title: 'The markups',
-        text: 'They were 0 here. Now the contractor\'s share goes on top; the VAT came with the country.',
+        text: 'They were 0 here. Now the contractor\'s share goes on top.',
         tasks: {
           overhead: 'Type `{exOverhead}` at **{overhead}**: office, van and tools.',
           profit: 'Type `{exProfit}` at **{profit}**: what the contractor earns.',
         },
+      },
+      vat: {
+        title: 'The VAT',
+        text: 'Nothing to do here: the VAT came with the country you chose. **{vat}** is 21 % over everything above it, 6,444.52: that is 1,353.35.\n\n**{vatLow}** (9 %) stays empty: nothing in this estimate falls under the low rate.',
       },
       total: {
         title: 'What it costs',
@@ -318,7 +322,7 @@ const en: Record<string, TutorialText> = {
   },
   report: {
     title: 'The quotation',
-    summary: 'Mrs Jansen wants the price on paper. You make the report for her, short and with the price including VAT.',
+    summary: 'Mrs Jansen wants the price on paper. You make the report for her, with the price including VAT.',
     examples: { budget: '8,000' },
     steps: {
       intro: {
@@ -331,14 +335,6 @@ const en: Record<string, TutorialText> = {
         tasks: {
           view: 'Click **{reportsView}** on the left.',
           report: 'Click **{clientReport}** on the tab **{reportsTab}**. The button that is already shaded is the report open now.',
-        },
-      },
-      short: {
-        title: 'Short and clear',
-        text: 'Mrs Jansen does not need every line: the chapters are enough.',
-        tasks: {
-          report: 'The report is another one. **{show}** chooses it again.',
-          subtotals: 'Tick **{subtotalsOnly}** above the report.',
         },
       },
       total: {
@@ -616,11 +612,15 @@ const nl: Record<string, TutorialText> = {
       },
       markups: {
         title: 'De opslagen',
-        text: 'Die stonden hier op 0. Nu komt het deel van de aannemer erbij; de btw kwam met het land.',
+        text: 'Die stonden hier op 0. Nu komt het deel van de aannemer erbij.',
         tasks: {
           overhead: 'Typ `{exOverhead}` bij **{overhead}**: kantoor, bus en gereedschap.',
           profit: 'Typ `{exProfit}` bij **{profit}**: wat de aannemer verdient.',
         },
+      },
+      vat: {
+        title: 'De btw',
+        text: 'Hier hoef je niets te doen: de btw kwam met het land dat je koos. **{vat}** is 21 % over alles erboven, 6.444,52: dat is 1.353,35.\n\n**{vatLow}** (9 %) blijft leeg: niets in deze begroting valt onder het lage tarief.',
       },
       total: {
         title: 'Wat het kost',
@@ -630,7 +630,7 @@ const nl: Record<string, TutorialText> = {
   },
   report: {
     title: 'De offerte',
-    summary: 'Mevrouw Jansen wil de prijs op papier. Je maakt het rapport voor haar, kort en met de prijs inclusief btw.',
+    summary: 'Mevrouw Jansen wil de prijs op papier. Je maakt het rapport voor haar, met de prijs inclusief btw.',
     examples: { budget: '8.000' },
     steps: {
       intro: {
@@ -643,14 +643,6 @@ const nl: Record<string, TutorialText> = {
         tasks: {
           view: 'Klik links op **{reportsView}**.',
           report: 'Klik op **{clientReport}** op het tabblad **{reportsTab}**. De knop die al gekleurd is, is het rapport dat nu openstaat.',
-        },
-      },
-      short: {
-        title: 'Kort en duidelijk',
-        text: 'Mevrouw Jansen hoeft niet elke regel te zien: de hoofdstukken zijn genoeg.',
-        tasks: {
-          report: 'Er staat een ander rapport. **{show}** kiest het weer.',
-          subtotals: 'Vink **{subtotalsOnly}** aan boven het rapport.',
         },
       },
       total: {

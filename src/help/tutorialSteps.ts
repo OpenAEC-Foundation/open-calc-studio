@@ -937,6 +937,8 @@ const HOURS: readonly TutorialStep[] = [
       }
     },
   },
+  // A card to read: the VAT came with the country, here is where it sits and what it is calculated over.
+  { id: 'vat', view: 'urenstaart', targets: [(root) => root.querySelector(`[data-markup="${VAT.rowType}"]`)?.closest('tr')] },
   { id: 'total', view: 'urenstaart', targets: [css('.hm-markup-table')] },
 ];
 
@@ -960,20 +962,6 @@ const REPORT: readonly TutorialStep[] = [
       store().setActiveContentTab('rapport');
       store().setReportView(CLIENT_REPORT);
       requestRibbonTab('rapportage');
-    },
-  },
-  {
-    id: 'short',
-    view: 'rapport',
-    targets: [css('[data-report-option="subtotals"]')],
-    result: [css('[data-report-option="subtotals"]')],
-    tasks: [
-      { id: 'report', repair: true, done: () => store().reportView === CLIENT_REPORT },
-      { id: 'subtotals', targets: [css('[data-report-option="subtotals"]')], done: (estimate) => !!estimate.schedule?.reportAmountsSubtotalsOnly },
-    ],
-    show: () => {
-      store().setReportView(CLIENT_REPORT);
-      store().setSchedule({ reportAmountsSubtotalsOnly: true });
     },
   },
   { id: 'total', view: 'rapport', targets: [css('.report-print-btn')] },
@@ -1120,7 +1108,6 @@ export function tutorialLabels(): Record<string, string> {
     reportsView: t('common', 'workspace.shell.report'),
     reportsTab: t('ribbon', 'tabs.rapportage'),
     clientReport: t('ribbon', 'rapportage.viewHoofdaanneming'),
-    subtotalsOnly: t('common', 'report.subtotalsOnly'),
     print: t('common', 'print'),
     priceLibrary: t('common', 'workspace.pricing.library').replace(/\u00AD/g, ''),
     rate: t('common', 'wpcalc.headerRate'),
@@ -1129,6 +1116,7 @@ export function tutorialLabels(): Record<string, string> {
     profit: t('common', 'workspace.defaults.profit').replace(/:\s*$/, ''),
     // The VAT row as the estimate names it (its country's tax name).
     vat: (store().items.find((row) => row.rowType === 'staart_btw')?.description ?? '').replace(/\s*:\s*$/, ''),
+    vatLow: (store().items.find((row) => row.rowType === 'staart_btw_laag')?.description ?? '').replace(/\s*:\s*$/, ''),
     next: t('help', 'tourNext'),
     show: t('help', 'tutorialShow'),
   };

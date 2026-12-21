@@ -81,7 +81,7 @@ export const TUTORIALS: readonly TutorialInfo[] = [
   { id: 'measurement', topic: 'measurement', minutes: 5 },
   { id: 'library', topic: 'price-libraries', minutes: 4 },
   { id: 'hours', topic: 'hours-and-markups', minutes: 5 },
-  { id: 'report', topic: 'reports', minutes: 3 },
+  { id: 'report', topic: 'reports', minutes: 2 },
 ];
 
 export function tutorialOfTopic(topicId: string | undefined): TutorialInfo | undefined {

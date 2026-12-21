@@ -560,10 +560,19 @@ describe('the steps of "The quotation"', () => {
     expect(tutorialText('report', 'en')!.steps.total.text, `incl ${incl}`).toContain(money(incl, 'en-GB'));
     expect(tutorialText('report', 'nl')!.steps.total.text).toContain(money(incl, 'nl-NL'));
     expect(incl).toBeLessThan(8000);
+    // The VAT card of the hours tutorial names what the VAT is calculated over and what it comes to; the low rate has nothing.
+    const excl = estimateTotals(s().items).excl;
+    for (const [language, locale] of [['en', 'en-GB'], ['nl', 'nl-NL']] as const) {
+      const card = tutorialText('hours', language)!.steps.vat.text;
+      expect(card, language).toContain(money(excl, locale));
+      expect(card, language).toContain(money(vat.total, locale));
+    }
+    expect(s().items.find((item) => item.rowType === 'staart_btw_laag')?.total ?? 0).toBe(0);
+    expect(tutorialSteps('hours').map((step) => step.id).slice(-3)).toEqual(['markups', 'vat', 'total']);
     for (const step of checked) expect(missing(step.id), step.id).not.toBeNull();
   });
 
-  it('asks for the client report with only the chapter totals, and "Show me" does it', () => {
+  it('asks for the client report, and "Show me" opens it', () => {
     openPracticeEstimate();
     prepareTutorial('report', 'en');
     expect(missing('open')).toBe('view');
@@ -572,11 +581,10 @@ describe('the steps of "The quotation"', () => {
     expect(missing('open')).toBe('report');
     s().setReportView('hoofdaanneming');
     expect(missing('open')).toBeNull();
-    expect(missing('short')).toBe('subtotals');
-    byId.short.show!(en);
-    expect(missing('short')).toBeNull();
+    // Nothing is ticked for her: every item keeps its amount.
+    expect(currentEstimate().schedule.reportAmountsSubtotalsOnly).toBeFalsy();
     s().setReportView('werkbeschrijving');
-    expect(missing('short')).toBe('report');
+    expect(missing('open')).toBe('report');
     byId.open.show!(en);
     expect(missing('open')).toBeNull();
   });
