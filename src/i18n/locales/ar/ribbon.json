@@ -9,6 +9,9 @@
     "spreadsheet": "جدول بيانات",
     "tekstopmaak": "تنسيق النص"
   },
+  "find": {
+    "label": "بحث في المقايسة"
+  },
   "home": {
     "clipboard": "الحافظة",
     "paste": "لصق",

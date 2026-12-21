@@ -9,6 +9,9 @@
     "spreadsheet": "Tabulka",
     "tekstopmaak": "Formát textu"
   },
+  "find": {
+    "label": "Hledat v rozpočtu"
+  },
   "home": {
     "clipboard": "Schránka",
     "paste": "Vložit",

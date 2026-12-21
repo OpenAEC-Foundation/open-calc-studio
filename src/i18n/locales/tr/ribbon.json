@@ -9,6 +9,9 @@
     "spreadsheet": "Hesap tablosu",
     "tekstopmaak": "Metin biçimlendirme"
   },
+  "find": {
+    "label": "Keşifte ara"
+  },
   "home": {
     "clipboard": "Pano",
     "paste": "Yapıştır",

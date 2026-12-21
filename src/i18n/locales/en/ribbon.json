@@ -9,6 +9,9 @@
     "spreadsheet": "Spreadsheet",
     "tekstopmaak": "Text Formatting"
   },
+  "find": {
+    "label": "Find in estimate"
+  },
   "home": {
     "clipboard": "Clipboard",
     "paste": "Paste",

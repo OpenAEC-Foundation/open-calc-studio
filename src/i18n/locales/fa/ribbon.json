@@ -9,6 +9,9 @@
     "spreadsheet": "صفحه‌گسترده",
     "tekstopmaak": "قالب‌بندی متن"
   },
+  "find": {
+    "label": "جستجو در برآورد"
+  },
   "home": {
     "clipboard": "کلیپ‌بورد",
     "paste": "چسباندن",

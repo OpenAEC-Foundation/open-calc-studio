@@ -9,6 +9,9 @@
     "spreadsheet": "Kalkylblad",
     "tekstopmaak": "Textformatering"
   },
+  "find": {
+    "label": "Sök i kalkylen"
+  },
   "home": {
     "clipboard": "Urklipp",
     "paste": "Klistra in",

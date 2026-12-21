@@ -9,6 +9,9 @@
     "spreadsheet": "স্প্রেডশিট",
     "tekstopmaak": "টেক্সট ফরম্যাটিং"
   },
+  "find": {
+    "label": "প্রাক্কলনে খুঁজুন"
+  },
   "home": {
     "clipboard": "ক্লিপবোর্ড",
     "paste": "পেস্ট",

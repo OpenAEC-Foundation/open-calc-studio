@@ -9,6 +9,9 @@
     "spreadsheet": "גיליון אלקטרוני",
     "tekstopmaak": "עיצוב טקסט"
   },
+  "find": {
+    "label": "חיפוש בהצעת המחיר"
+  },
   "home": {
     "clipboard": "לוח",
     "paste": "הדבקה",

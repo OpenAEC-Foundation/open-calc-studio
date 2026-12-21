@@ -9,6 +9,9 @@
     "spreadsheet": "Foglio di calcolo",
     "tekstopmaak": "Formattazione del testo"
   },
+  "find": {
+    "label": "Cerca nel preventivo"
+  },
   "home": {
     "clipboard": "Appunti",
     "paste": "Incolla",

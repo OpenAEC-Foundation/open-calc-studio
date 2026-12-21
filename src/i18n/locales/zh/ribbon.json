@@ -9,6 +9,9 @@
     "spreadsheet": "电子表格",
     "tekstopmaak": "文本格式"
   },
+  "find": {
+    "label": "在预算中查找"
+  },
   "home": {
     "clipboard": "剪贴板",
     "paste": "粘贴",

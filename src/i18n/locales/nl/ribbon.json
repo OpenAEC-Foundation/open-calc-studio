@@ -9,6 +9,9 @@
     "spreadsheet": "Spreadsheet",
     "tekstopmaak": "Tekstopmaak"
   },
+  "find": {
+    "label": "Zoeken in begroting"
+  },
   "home": {
     "clipboard": "Klembord",
     "paste": "Plakken",

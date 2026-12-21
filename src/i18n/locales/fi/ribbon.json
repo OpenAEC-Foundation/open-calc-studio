@@ -9,6 +9,9 @@
     "spreadsheet": "Taulukko",
     "tekstopmaak": "Tekstin muotoilu"
   },
+  "find": {
+    "label": "Etsi laskelmasta"
+  },
   "home": {
     "clipboard": "Leikepöytä",
     "paste": "Liitä",

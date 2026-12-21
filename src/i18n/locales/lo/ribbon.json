@@ -9,6 +9,9 @@
     "spreadsheet": "ຕາຕະລາງຄິດໄລ່",
     "tekstopmaak": "ການຈັດຮູບແບບຂໍ້ຄວາມ"
   },
+  "find": {
+    "label": "ຊອກຫາໃນການປະເມີນ"
+  },
   "home": {
     "clipboard": "ຄລິບບອດ",
     "paste": "ວາງ",

@@ -9,6 +9,9 @@
     "spreadsheet": "Folha de cálculo",
     "tekstopmaak": "Formatação de texto"
   },
+  "find": {
+    "label": "Procurar no orçamento"
+  },
   "home": {
     "clipboard": "Área de transferência",
     "paste": "Colar",

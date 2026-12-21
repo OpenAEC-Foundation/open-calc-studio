@@ -9,6 +9,9 @@
     "spreadsheet": "Proračunska tablica",
     "tekstopmaak": "Oblikovanje teksta"
   },
+  "find": {
+    "label": "Traži u troškovniku"
+  },
   "home": {
     "clipboard": "Međuspremnik",
     "paste": "Zalijepi",

@@ -9,6 +9,9 @@
     "spreadsheet": "Foaie de calcul",
     "tekstopmaak": "Formatare text"
   },
+  "find": {
+    "label": "Caută în deviz"
+  },
   "home": {
     "clipboard": "Clipboard",
     "paste": "Lipire",

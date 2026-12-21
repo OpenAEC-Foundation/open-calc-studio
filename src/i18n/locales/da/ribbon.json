@@ -9,6 +9,9 @@
     "spreadsheet": "Regneark",
     "tekstopmaak": "Tekstformatering"
   },
+  "find": {
+    "label": "Søg i overslaget"
+  },
   "home": {
     "clipboard": "Udklipsholder",
     "paste": "Indsæt",

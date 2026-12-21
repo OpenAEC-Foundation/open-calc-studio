@@ -9,6 +9,9 @@
     "spreadsheet": "Табела",
     "tekstopmaak": "Обликовање текста"
   },
+  "find": {
+    "label": "Претражи предмер"
+  },
   "home": {
     "clipboard": "Остава",
     "paste": "Налепи",

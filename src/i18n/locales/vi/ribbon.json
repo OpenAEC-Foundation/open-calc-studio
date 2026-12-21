@@ -9,6 +9,9 @@
     "spreadsheet": "Trang tính",
     "tekstopmaak": "Định dạng văn bản"
   },
+  "find": {
+    "label": "Tìm trong dự toán"
+  },
   "home": {
     "clipboard": "Bộ nhớ tạm",
     "paste": "Dán",
