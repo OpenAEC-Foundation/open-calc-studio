@@ -1,5 +1,6 @@
-// #161: a markup on the direct costs (Spanish GG and BI, staartBasis
-// 'kostprijs') says so under its base amount; a stacked markup does not.
+// #161 / #189: a markup on the direct costs (Spanish GG and BI, staartBasis
+// 'kostprijs') shows that in its base choice. Since #189 there is no extra
+// "Direct costs" note under the amount any more (Berend found it noisy).
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -32,11 +33,15 @@ describe('markups panel: base note for markups on the direct costs (#161)', () =
     node.remove();
   });
 
+  // Since #189 the name is a field.
   const rowOf = (name: string) =>
-    [...node.querySelectorAll('tr')].find((tr) => tr.querySelector('td')?.textContent?.includes(name));
+    [...node.querySelectorAll('tr')].find((tr) => tr.querySelector<HTMLInputElement>('.hm-input-name')?.value === name);
 
-  it('shows "Direct costs" under the base of a markup on the direct costs only', () => {
-    expect(rowOf('Gastos generales')?.querySelector('.hm-base-note')?.textContent).toBe('Direct costs');
-    expect(rowOf('Profit')?.querySelector('.hm-base-note')).toBeNull();
+  it('shows the base as a choice, without a note under the amount', () => {
+    const gg = rowOf('Gastos generales');
+    const profit = rowOf('Profit');
+    expect(gg?.querySelector<HTMLSelectElement>('.hm-base-select')?.value).toBe('kostprijs');
+    expect(profit?.querySelector<HTMLSelectElement>('.hm-base-select')?.value).not.toBe('kostprijs');
+    expect(node.querySelector('.hm-base-note')).toBeNull();
   });
 });

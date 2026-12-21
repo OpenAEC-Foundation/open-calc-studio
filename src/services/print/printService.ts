@@ -2,6 +2,7 @@ import { printFontCss, printHtmlInPage } from './browserPrint';
 import type { CostItem, CostSchedule, CompanyInfo } from '@/types/costModel';
 import type { ReportView, PageOrientation, PageSize } from '@/state/slices/uiSlice';
 import { getStaartBreakdown } from '@/services/calculation/calculator';
+import { markupBlocks } from '@/services/calculation/markupBlocks';
 import { buildBouw1Html } from './bouw1PrintService';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { getReportContext, makeReportContext, type ReportContext } from '@/i18n/reportI18n';
@@ -372,6 +373,11 @@ function buildHtml(
 
     if (view === 'nacalculatie') {
       const staartItems = items.filter(item => item.rowType.startsWith('staart_'));
+      // "Subtotal 1" and "Subtotal 2" are the steps of the old three-step tail (BasCalc:
+      // UKK, AK, W&R, in that order). With other markups, or another order (#189), those
+      // sums are not the running total at that row, so they are left out.
+      const markupTypes: string[] = markupBlocks(staartItems).markups.map(item => item.rowType);
+      const classicTail = ['staart_ukk', 'staart_ak', 'staart_wr'].filter(type => markupTypes.includes(type)).join() === markupTypes.join();
       for (const item of staartItems) {
         if (item.rowType === 'staart_afronding') {
           tableRows += `<tr class="staart-row">
@@ -386,6 +392,7 @@ function buildHtml(
           </tr>`;
         }
 
+        if (!classicTail) continue;
         if (item.rowType === 'staart_ukk') {
           tableRows += `<tr class="subtotal-row">
             <td colspan="${totalLabelColspan}" class="total-label">${escapeHtml(t('totals.subtotal1'))}</td>

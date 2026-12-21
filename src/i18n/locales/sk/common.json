@@ -866,6 +866,7 @@
       "sourceHelp": "Zapísať podporované zmeny späť do zdrojového súboru.",
       "gaebX84FileType": "Ponuka GAEB X84",
       "gaebX83FileType": "Výkaz výmer GAEB X83",
+      "bc3MarkupsLeftOut": "Prirážky nie sú v súbore BC3. BC3 má len jedno percento réžie a jedno percento zisku z priamych nákladov; tento rozpočet má iné prirážky.",
       "gaebX84PickX83": "K tomuto rozpočtu nie je pripojený žiadny GAEB X83. Vyberte výkaz výmer X83, na ktorý ponuka odpovedá.",
       "gaebX84": "Ponuka GAEB (.x84)",
       "gaebX84Help": "Ocenená ponuka na výkaz výmer GAEB X83 s jeho číslami položiek a štruktúrou.",

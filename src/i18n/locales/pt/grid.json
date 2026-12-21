@@ -249,7 +249,18 @@
     "roundingOff": "nenhum",
     "roundingCustom": "próprio",
     "hoursAllFixed": "Todas as horas deste capítulo ({{fixed}}) são fixas: não têm norma, por isso não são escaladas. Altere as horas nas próprias linhas.",
-    "hoursBelowFixed": "Este capítulo já tem {{fixed}} horas sem norma (por exemplo, unidade h com salário próprio). Elas não são escaladas, por isso digite pelo menos {{fixed}}."
+    "hoursBelowFixed": "Este capítulo já tem {{fixed}} horas sem norma (por exemplo, unidade h com salário próprio). Elas não são escaladas, por isso digite pelo menos {{fixed}}.",
+    "dragTitle": "Arraste ou setas: alterar a ordem",
+    "nameTitle": "Nome do acréscimo",
+    "baseTitle": "Sobre o que este acréscimo é calculado",
+    "addMarkup": "Adicionar acréscimo",
+    "removeMarkup": "Remover acréscimo",
+    "newMarkup": "Novo acréscimo",
+    "baseWithAbove": "Com acréscimos acima",
+    "addMarkupDirect": "Acréscimo sobre custos diretos",
+    "addMarkupCostPrice": "Acréscimo sobre preço de custo",
+    "baseOwnCosts": "Custos diretos sem subempreitada nem verbas provisórias",
+    "baseWithoutAbove": "Sem acréscimos acima"
   },
   "undo": {
     "labourLine": "Adicionar linha de mão de obra",
@@ -273,7 +284,10 @@
     "vatBaseSet": "Definir a base de {{taxName, tax:IVA}}",
     "finalAmountSet": "Definir o valor final",
     "roundingStep": "Passo de arredondamento",
-    "measurementLines": "Editar linhas de medição"
+    "measurementLines": "Editar linhas de medição",
+    "markupName": "Nome do acréscimo",
+    "markupBase": "Base do acréscimo",
+    "markupOrder": "Ordem dos acréscimos"
   },
   "pdfLinkMissing": "A medição de origem no PDF está em falta; a última quantidade conhecida é mantida. Volte a ligar a medição.",
   "measurement": {

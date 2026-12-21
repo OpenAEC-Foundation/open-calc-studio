@@ -1194,7 +1194,10 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
               <button
                 className="bs-panel-option"
                 onClick={async () => {
-                  const { exportBc3 } = await import('@/services/export/bc3Exporter');
+                  const { exportBc3, bc3MarkupsLeftOut } = await import('@/services/export/bc3Exporter');
+                  if (bc3MarkupsLeftOut(items)) {
+                    alert(uiText('export.bc3MarkupsLeftOut', 'The markups are not in the BC3 file. BC3 holds only one overheads percentage and one profit percentage on the direct costs; this estimate has other markups.'));
+                  }
                   exportBc3(schedule, items);
                   onClose();
                 }}

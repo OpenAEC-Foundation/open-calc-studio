@@ -249,7 +249,18 @@
     "roundingOff": "ingen",
     "roundingCustom": "eget",
     "hoursAllFixed": "Alle timer i dette kapitel ({{fixed}}) er faste: de har ingen norm, så de skaleres ikke. Ret timerne på selve linjerne.",
-    "hoursBelowFixed": "Dette kapitel har allerede {{fixed}} timer uden norm (f.eks. enhed time med egen timeløn). De skaleres ikke, så skriv mindst {{fixed}}."
+    "hoursBelowFixed": "Dette kapitel har allerede {{fixed}} timer uden norm (f.eks. enhed time med egen timeløn). De skaleres ikke, så skriv mindst {{fixed}}.",
+    "dragTitle": "Træk eller piletaster: skift rækkefølge",
+    "nameTitle": "Tillæggets navn",
+    "baseTitle": "Hvad dette tillæg beregnes af",
+    "addMarkup": "Tilføj tillæg",
+    "removeMarkup": "Fjern tillæg",
+    "newMarkup": "Nyt tillæg",
+    "baseWithAbove": "Med tillæg ovenfor",
+    "addMarkupDirect": "Tillæg på direkte omkostninger",
+    "addMarkupCostPrice": "Tillæg på kostpris",
+    "baseOwnCosts": "Direkte omkostninger uden underentreprise og reguleringsbeløb",
+    "baseWithoutAbove": "Uden tillæg ovenfor"
   },
   "undo": {
     "labourLine": "Tilføj lønlinje",
@@ -273,7 +284,10 @@
     "vatBaseSet": "Angiv {{taxName, tax:moms}}grundlag",
     "finalAmountSet": "Angiv slutbeløb",
     "roundingStep": "Afrundingstrin",
-    "measurementLines": "Rediger opmålingslinjer"
+    "measurementLines": "Rediger opmålingslinjer",
+    "markupName": "Navn tillæg",
+    "markupBase": "Grundlag tillæg",
+    "markupOrder": "Rækkefølge tillæg"
   },
   "pdfLinkMissing": "PDF-kildemålingen mangler; den sidst kendte mængde er bevaret. Forbind målingen igen.",
   "measurement": {

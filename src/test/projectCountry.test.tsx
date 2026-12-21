@@ -172,18 +172,31 @@ describe('low tax row without a reduced rate', () => {
       setNumberLocale(null);
     });
 
-    it('is greyed out with the reason in Australia, and works as usual in the Netherlands', async () => {
+    it('is left out in Australia, and works as usual in the Netherlands', async () => {
+      chooseProjectCountry('AU');
+      await act(async () => root!.render(<UrenStaartView />));
+      // No reduced rate and nothing on it: no row (#189).
+      expect(node.textContent).not.toContain('GST low');
+      expect(node.textContent).toContain('GST');
+
+      chooseProjectCountry('NL');
+      await act(async () => root!.render(<UrenStaartView />));
+      expect(node.querySelector('tr[aria-disabled="true"]')).toBeNull();
+      expect(node.textContent).toContain('Btw low');
+    });
+
+    it('stays, greyed out with the reason, while rows are still marked low', async () => {
+      const store = useAppStore.getState();
+      const id = store.addItem(null);
+      store.updateItem(id, 'quantity', 1);
+      store.updateItem(id, 'materialPrice', 1000);
+      store.updateItem(id, 'btwTarief', 'laag');
       chooseProjectCountry('AU');
       await act(async () => root!.render(<UrenStaartView />));
       const low = node.querySelector('tr[aria-disabled="true"]');
       expect(low?.textContent).toContain('GST low');
       expect(low?.textContent).toContain('Australia has no reduced GST rate for construction: rows marked low pay 10%.');
       expect(low?.querySelector('input')).toBeNull();
-
-      chooseProjectCountry('NL');
-      await act(async () => root!.render(<UrenStaartView />));
-      expect(node.querySelector('tr[aria-disabled="true"]')).toBeNull();
-      expect(node.textContent).toContain('Btw low');
     });
   });
 });

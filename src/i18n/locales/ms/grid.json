@@ -249,7 +249,18 @@
     "roundingOff": "tiada",
     "roundingCustom": "sendiri",
     "hoursAllFixed": "Semua jam dalam bab ini ({{fixed}}) adalah tetap: tiada norma, jadi tidak diskalakan. Tukar jam pada baris itu sendiri.",
-    "hoursBelowFixed": "Bab ini sudah mempunyai {{fixed}} jam tanpa norma (contohnya unit jam dengan upah sejam sendiri). Jam itu tidak diskalakan, jadi taip sekurang-kurangnya {{fixed}}."
+    "hoursBelowFixed": "Bab ini sudah mempunyai {{fixed}} jam tanpa norma (contohnya unit jam dengan upah sejam sendiri). Jam itu tidak diskalakan, jadi taip sekurang-kurangnya {{fixed}}.",
+    "dragTitle": "Seret atau kekunci anak panah: tukar susunan",
+    "nameTitle": "Nama tambahan kos",
+    "baseTitle": "Asas pengiraan tambahan kos ini",
+    "addMarkup": "Tambah tambahan kos",
+    "removeMarkup": "Buang tambahan kos",
+    "newMarkup": "Tambahan kos baharu",
+    "baseWithAbove": "Dengan tambahan kos di atas",
+    "addMarkupDirect": "Tambahan kos atas kos langsung",
+    "addMarkupCostPrice": "Tambahan kos atas harga kos",
+    "baseOwnCosts": "Kos langsung tanpa subkontrak dan jumlah peruntukan",
+    "baseWithoutAbove": "Tanpa tambahan kos di atas"
   },
   "undo": {
     "labourLine": "Tambah baris buruh",
@@ -273,7 +284,10 @@
     "vatBaseSet": "Tetapkan asas {{taxName, tax:SST}}",
     "finalAmountSet": "Tetapkan amaun akhir",
     "roundingStep": "Langkah pembundaran",
-    "measurementLines": "Sunting baris ukuran"
+    "measurementLines": "Sunting baris ukuran",
+    "markupName": "Nama tambahan kos",
+    "markupBase": "Asas tambahan kos",
+    "markupOrder": "Susunan tambahan kos"
   },
   "pdfLinkMissing": "Ukuran sumber PDF tiada; kuantiti terakhir yang diketahui dikekalkan. Pautkan semula ukuran tersebut.",
   "measurement": {

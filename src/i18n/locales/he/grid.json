@@ -249,7 +249,18 @@
     "roundingOff": "ללא",
     "roundingCustom": "משלך",
     "hoursAllFixed": "כל השעות בפרק זה ({{fixed}}) קבועות: אין להן נורמה, ולכן הן אינן משתנות יחסית. שנו את השעות בשורות עצמן.",
-    "hoursBelowFixed": "בפרק זה כבר יש {{fixed}} שעות ללא נורמה (למשל יחידת שעה עם שכר שעתי משלה). הן אינן משתנות יחסית, לכן הקלידו לפחות {{fixed}}."
+    "hoursBelowFixed": "בפרק זה כבר יש {{fixed}} שעות ללא נורמה (למשל יחידת שעה עם שכר שעתי משלה). הן אינן משתנות יחסית, לכן הקלידו לפחות {{fixed}}.",
+    "dragTitle": "גררו או חצים: שינוי הסדר",
+    "nameTitle": "שם התוספת",
+    "baseTitle": "על מה מחושבת תוספת זו",
+    "addMarkup": "הוספת תוספת",
+    "removeMarkup": "הסרת תוספת",
+    "newMarkup": "תוספת חדשה",
+    "baseWithAbove": "עם התוספות שמעל",
+    "addMarkupDirect": "תוספת על עלויות ישירות",
+    "addMarkupCostPrice": "תוספת על מחיר עלות",
+    "baseOwnCosts": "עלויות ישירות (− קבלנות משנה, סכומים זמניים)",
+    "baseWithoutAbove": "ללא התוספות שמעל"
   },
   "undo": {
     "labourLine": "הוספת שורת עבודה",
@@ -273,7 +284,10 @@
     "vatBaseSet": "קביעת בסיס ה{{taxName, tax:מע\"מ}}",
     "finalAmountSet": "קביעת הסכום הסופי",
     "roundingStep": "צעד העיגול",
-    "measurementLines": "עריכת שורות מדידה"
+    "measurementLines": "עריכת שורות מדידה",
+    "markupName": "שם תוספת",
+    "markupBase": "בסיס תוספת",
+    "markupOrder": "סדר תוספות"
   },
   "pdfLinkMissing": "מדידת מקור ה-PDF חסרה; הכמות הידועה האחרונה נשמרת. יש לקשר את המדידה מחדש.",
   "measurement": {

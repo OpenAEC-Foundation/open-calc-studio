@@ -4,6 +4,9 @@ import type { StateCreator } from 'zustand';
 import { assignBranch } from '@/services/grid/branchAssignment';
 import { uiText } from '@/i18n/uiText';
 import type { CostItem, CostSchedule, CostUnit, RowType, ExcelLink, QuantityLink, MeasurementLine, MeasurementColumn } from '@/types/costModel';
+import { isStagartRowType } from '@/types/costModel';
+import { makeStaartItem } from '@/services/calculation/staartDefaults';
+import { isMarkupRow, markupBlocks, ownMarkupType } from '@/services/calculation/markupBlocks';
 import i18next from 'i18next';
 import { recalculateItems, effectiveTarieven } from '@/services/calculation/calculator';
 import { withVariantTotals } from '@/services/grid/variantTotals';
@@ -71,6 +74,18 @@ export interface CostItemsSlice {
   /** Assign selected rows and all descendants as one undoable edit (#150). */
   assignItemsToBranch: (ids: string[], branchId: string) => void;
   moveItems: (ids: string[], targetId: string, position: 'before' | 'after' | 'inside') => void;
+  /**
+   * Moves a markup before or after another markup (#189); not tax or rounding rows.
+   * Markups are calculated from top to bottom, so this changes the cascade.
+   */
+  moveMarkup: (id: string, targetId: string, position: 'before' | 'after') => void;
+  /**
+   * Adds a markup of 0 % (#189) and returns its id. By default below the other
+   * markups, above rounding and tax, calculated on everything above it. With
+   * `inCostPrice` it goes below the markups that make the cost price and is
+   * calculated on the direct costs. The person can change the base afterwards.
+   */
+  addMarkup: (description: string, inCostPrice?: boolean) => string;
   indentItem: (id: string) => void;
   outdentItem: (id: string) => void;
   toggleCollapse: (id: string) => void;
@@ -860,6 +875,66 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     set({ items: recalculateItems(newItems, undefined, priceRounding(), measurementDecimals()) });
     markModified();
     selectMovedRows(topLevelMovers);
+  },
+
+  addMarkup: (description, inCostPrice = false) => {
+    const items: CostItem[] = get().items;
+    const tail = items.filter((i) => isStagartRowType(i.rowType));
+    const blocks = markupBlocks(tail);
+    // Below the last markup of its block; rounding and tax rows keep their place after it.
+    const above = inCostPrice ? blocks.markups[blocks.costPriceRows - 1] : blocks.markups[blocks.markups.length - 1];
+    const at = above ? tail.indexOf(above) + 1 : 0;
+    // staart_ukk and staart_wr are the plain "percentage of a base" rows: an estimate can
+    // hold several of them, and reports and exports print them under their own name.
+    const added: CostItem = {
+      ...makeStaartItem(ownMarkupType(inCostPrice), description, 0, 0),
+      staartBasis: inCostPrice ? 'kostprijs' : null,
+    };
+    tail.splice(at, 0, added);
+    const first = Math.min(9000, ...tail.filter((i) => i !== added).map((i) => i.sortOrder ?? 0));
+    const renumbered = tail.map((i, n) => (i.sortOrder === first + n ? i : { ...i, sortOrder: first + n }));
+    set((s: any) => ({
+      items: recalculateItems(
+        [...s.items.filter((i: CostItem) => !isStagartRowType(i.rowType)), ...renumbered],
+        effectiveTarieven(s.schedule),
+        s.schedule?.priceRounding,
+        s.schedule?.measurementDecimals,
+      ),
+    }));
+    markModified();
+    return added.id;
+  },
+
+  moveMarkup: (id, targetId, position) => {
+    if (id === targetId) return;
+    const items: CostItem[] = get().items;
+    const moving = items.find((i) => i.id === id);
+    const target = items.find((i) => i.id === targetId);
+    // Markups only: tax and rounding keep their fixed place below them.
+    if (!moving || !target || !isMarkupRow(moving) || !isMarkupRow(target)) return;
+    // A markup stays in its block (inside the cost price or on top of it), as in the
+    // panel; only an estimate that is already mixed (an odd import) is free.
+    const blocks = markupBlocks(items);
+    if (!blocks.mixed && blocks.inCostPrice(moving) !== blocks.inCostPrice(target)) return;
+    // Markup rows stay at the end of the array in their own order (see
+    // normalizeItemOrder); that order is the order the markups are calculated in.
+    const markups = items.filter((i) => isStagartRowType(i.rowType) && i.id !== id);
+    const at = markups.findIndex((i) => i.id === targetId) + (position === 'after' ? 1 : 0);
+    markups.splice(at, 0, moving);
+    // sortOrder follows, for readers of saved files and exports.
+    const first = Math.min(...markups.map((i) => i.sortOrder ?? 0));
+    const renumbered = markups.map((i, n) => (i.sortOrder === first + n ? i : { ...i, sortOrder: first + n }));
+    const before = items.filter((i) => isStagartRowType(i.rowType));
+    if (renumbered.every((i, n) => i.id === before[n].id)) return;
+    set((s: any) => ({
+      items: recalculateItems(
+        [...s.items.filter((i: CostItem) => !isStagartRowType(i.rowType)), ...renumbered],
+        effectiveTarieven(s.schedule),
+        s.schedule?.priceRounding,
+        s.schedule?.measurementDecimals,
+      ),
+    }));
+    markModified();
   },
 
   indentItem: (id) => {

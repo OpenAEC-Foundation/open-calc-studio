@@ -249,7 +249,18 @@
     "roundingOff": "hakuna",
     "roundingCustom": "chako",
     "hoursAllFixed": "Saa zote katika sura hii ({{fixed}}) ni za kudumu: hazina kawaida, kwa hivyo hazibadilishwi kwa uwiano. Badilisha saa kwenye mistari yenyewe.",
-    "hoursBelowFixed": "Sura hii tayari ina saa {{fixed}} bila kawaida (kwa mfano kipimo saa chenye ujira wake wa saa). Hizo hazibadilishwi kwa uwiano, kwa hivyo andika angalau {{fixed}}."
+    "hoursBelowFixed": "Sura hii tayari ina saa {{fixed}} bila kawaida (kwa mfano kipimo saa chenye ujira wake wa saa). Hizo hazibadilishwi kwa uwiano, kwa hivyo andika angalau {{fixed}}.",
+    "dragTitle": "Buruta au vitufe vya mishale: badilisha mpangilio",
+    "nameTitle": "Jina la nyongeza",
+    "baseTitle": "Nyongeza hii inahesabiwa juu ya nini",
+    "addMarkup": "Ongeza nyongeza",
+    "removeMarkup": "Ondoa nyongeza",
+    "newMarkup": "Nyongeza mpya",
+    "baseWithAbove": "Pamoja na nyongeza zilizo juu",
+    "addMarkupDirect": "Nyongeza juu ya gharama za moja kwa moja",
+    "addMarkupCostPrice": "Nyongeza juu ya bei ya gharama",
+    "baseOwnCosts": "Gharama za moja kwa moja bila ukandarasi mdogo na kiasi cha akiba",
+    "baseWithoutAbove": "Bila nyongeza zilizo juu"
   },
   "undo": {
     "labourLine": "Ongeza mstari wa wafanyakazi",
@@ -273,7 +284,10 @@
     "vatBaseSet": "Weka msingi wa {{taxName, tax:VAT}}",
     "finalAmountSet": "Weka kiasi cha mwisho",
     "roundingStep": "Hatua ya kuzungusha",
-    "measurementLines": "Hariri mistari ya vipimo"
+    "measurementLines": "Hariri mistari ya vipimo",
+    "markupName": "Jina la nyongeza",
+    "markupBase": "Msingi wa nyongeza",
+    "markupOrder": "Mpangilio wa nyongeza"
   },
   "pdfLinkMissing": "Kipimo cha chanzo cha PDF hakipo; kiasi cha mwisho kinachojulikana kimehifadhiwa. Unganisha kipimo tena.",
   "measurement": {

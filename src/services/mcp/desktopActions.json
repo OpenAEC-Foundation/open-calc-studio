@@ -5456,6 +5456,75 @@
         }
       ]
     },
+    "moveMarkup": {
+      "group": "CostItems",
+      "signature": "(id: string, targetId: string, position: 'before' | 'after') => void",
+      "parameters": [
+        {
+          "name": "id",
+          "optional": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "targetId",
+          "optional": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "position",
+          "optional": false,
+          "schema": {
+            "anyOf": [
+              {
+                "enum": [
+                  "before"
+                ]
+              },
+              {
+                "enum": [
+                  "after"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "addMarkup": {
+      "group": "CostItems",
+      "signature": "(description: string, inCostPrice?: boolean) => string",
+      "parameters": [
+        {
+          "name": "description",
+          "optional": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "inCostPrice",
+          "optional": true,
+          "schema": {
+            "anyOf": [
+              {
+                "enum": [
+                  false
+                ]
+              },
+              {
+                "enum": [
+                  true
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
     "indentItem": {
       "group": "CostItems",
       "signature": "(id: string) => void",

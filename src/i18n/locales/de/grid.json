@@ -249,7 +249,18 @@
     "roundingOff": "keine",
     "roundingCustom": "eigen",
     "hoursAllFixed": "Alle Stunden in diesem Kapitel ({{fixed}}) sind fest: Sie haben keine Norm und werden daher nicht skaliert. Ändern Sie die Stunden in den Zeilen selbst.",
-    "hoursBelowFixed": "Dieses Kapitel hat bereits {{fixed}} Stunden ohne Norm (z. B. Einheit Std. mit eigenem Stundenlohn). Diese werden nicht skaliert, geben Sie also mindestens {{fixed}} ein."
+    "hoursBelowFixed": "Dieses Kapitel hat bereits {{fixed}} Stunden ohne Norm (z. B. Einheit Std. mit eigenem Stundenlohn). Diese werden nicht skaliert, geben Sie also mindestens {{fixed}} ein.",
+    "dragTitle": "Ziehen oder Pfeiltasten: Reihenfolge ändern",
+    "nameTitle": "Name des Zuschlags",
+    "baseTitle": "Worauf dieser Zuschlag berechnet wird",
+    "addMarkup": "Zuschlag hinzufügen",
+    "removeMarkup": "Zuschlag entfernen",
+    "newMarkup": "Neuer Zuschlag",
+    "baseWithAbove": "Mit Zuschlägen darüber",
+    "addMarkupDirect": "Zuschlag auf Direkte Kosten",
+    "addMarkupCostPrice": "Zuschlag auf Selbstkosten",
+    "baseOwnCosts": "Direkte Kosten ohne Nachunternehmer und Bedarfspositionen",
+    "baseWithoutAbove": "Ohne Zuschläge darüber"
   },
   "undo": {
     "labourLine": "Lohnzeile hinzufügen",
@@ -273,7 +284,10 @@
     "vatBaseSet": "{{taxName, tax:MwSt.}}-Grundlage setzen",
     "finalAmountSet": "Endbetrag setzen",
     "roundingStep": "Rundungsschritt",
-    "measurementLines": "Aufmaßzeilen bearbeiten"
+    "measurementLines": "Aufmaßzeilen bearbeiten",
+    "markupName": "Name Zuschlag",
+    "markupBase": "Basis Zuschlag",
+    "markupOrder": "Reihenfolge Zuschläge"
   },
   "pdfLinkMissing": "Die PDF-Quellmessung fehlt; die letzte bekannte Menge bleibt erhalten. Verknüpfen Sie die Messung erneut.",
   "measurement": {

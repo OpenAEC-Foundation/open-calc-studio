@@ -1,10 +1,11 @@
 import { estimateTotals } from '@/services/grid/estimateTotals';
-import { useLayoutEffect, useMemo, useRef, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
 import { currencySymbol, formatCurrency, formatNumber, formatNumberForEdit, formatDecimals, formatMoneyKeepZero, formatMoneyWhole, getNumberLocale, parseLocaleNumber } from '@/utils/formatting';
 import { parseNumericInput } from '@/utils/numericInput';
-import { computeBtwLaagDirect, computeKostprijsBreakdown, effectiveTarieven, getStaartBreakdown } from '@/services/calculation/calculator';
+import { computeBtwLaagDirect, computeKostprijsBreakdown, computeStaartItemBreakdowns, effectiveTarieven, getStaartBreakdown } from '@/services/calculation/calculator';
+import { isMarkupRow, markupBlocks } from '@/services/calculation/markupBlocks';
 import { useVariantItems } from '@/hooks/useVariantItems';
 import { reducedRateUnavailable } from '@/services/project/projectCountry';
 import { countryName } from '@/utils/countries';
@@ -162,10 +163,13 @@ function KeyFigures() {
   const figures = useMemo(() => {
     const totals = estimateTotals(scopedItems);
     const breakdown = getStaartBreakdown(scopedItems);
-    const hasPhase1 = scopedItems.some((i) => PHASE1_TYPES.includes(i.rowType));
+    // The same cost price as in the markups table: direct costs plus the markups that belong to it.
+    const { markups, costPriceRows } = markupBlocks(scopedItems);
     return {
       direct: breakdown.totaalKolommen,
-      costPrice: hasPhase1 ? breakdown.kostprijsBouw1 : null,
+      costPrice: costPriceRows > 0
+        ? breakdown.totaalKolommen + markups.slice(0, costPriceRows).reduce((s, i) => s + i.total, 0)
+        : null,
       excl: totals.excl,
       incl: totals.hasVat ? totals.incl : null,
     };
@@ -402,15 +406,20 @@ function DirectCostsCard() {
   );
 }
 
-const PHASE1_TYPES = ['staart_ak_oa', 'staart_abk', 'staart_garanties', 'staart_wvpm'];
-const PHASE2_TYPES = ['staart_risico', 'staart_winst', 'staart_verzekering'];
-// Legacy types (ukk/ak/wr) horen ín de excl.-btw-cascade, niet erachter.
-const LEGACY_TYPES = ['staart_ukk', 'staart_ak', 'staart_wr'];
+/** Overheads calculated on the direct costs without provisional sums and subcontracting (labour, material, equipment). */
+const COST_COLUMN_TYPES = ['staart_abk', 'staart_garanties', 'staart_wvpm'];
+/**
+ * Markups that can be on the direct costs or on the amount above them
+ * (CostItem.staartBasis). The overhead on subcontracting is always on the
+ * subcontracting itself.
+ */
+const hasBaseChoice = (item: CostItem) => isMarkupRow(item) && item.rowType !== 'staart_ak_oa';
 
 type StaartRow =
   | { kind: 'lead'; key: string; label: string; total: number }
   | { kind: 'subtotal'; key: string; label: string; total: number }
-  | { kind: 'pct'; key: string; item: CostItem }
+  | { kind: 'pct'; key: string; item: CostItem; markup?: boolean }
+  | { kind: 'add'; key: string; inCostPrice: boolean }
   | { kind: 'rounding'; key: string; item: CostItem }
   | { kind: 'excl'; key: string; id: string; total: number }
   | { kind: 'vatLow'; key: string; item: CostItem }
@@ -423,15 +432,27 @@ function StaartFullScreen() {
   const schedule = useAppStore((s) => s.schedule);
   const currency = schedule.currency;
   const amountHeader = useAmountHeader();
-  // A country without a reduced rate for construction (#115): the low row is
-  // greyed out and says why; rows marked low pay the standard rate.
+  // A country without a reduced rate for construction (#115): no low row, or, while rows are
+  // still marked low, a greyed-out one that says why; those rows pay the standard rate.
   const noReducedRate = reducedRateUnavailable(schedule, items, i18n.language);
   const noReducedRateText = noReducedRate
     ? t('grid:staart.noReducedRate', { country: countryName(noReducedRate.country, i18n.language), name: noReducedRate.name, rate: formatNumberForEdit(noReducedRate.rate) })
     : '';
   const updateItem = useAppStore((s) => s.updateItem);
   const pushHistory = useAppStore((s) => s.pushHistory);
+  const moveMarkup = useAppStore((s) => s.moveMarkup);
+  const addMarkup = useAppStore((s) => s.addMarkup);
+  const deleteItem = useAppStore((s) => s.deleteItem);
+  /** A markup just added: its name gets the cursor, ready to be typed over. */
+  const [newId, setNewId] = useState<string | null>(null);
+  /** The markup being dragged, and where it would land. */
+  const [dragId, setDragId] = useState<string | null>(null);
+  /** The handle being held: a drag starts once the pointer has moved a little. */
+  const held = useRef<{ id: string; startY: number; dragging: boolean } | null>(null);
+  const [drop, setDrop] = useState<{ id: string; position: 'before' | 'after' } | null>(null);
+  const tableRef = useRef<HTMLTableElement>(null);
 
+  const lowRateMissing = !!noReducedRate;
   const scopedItems = useVariantItems();
   const rows = useMemo<StaartRow[]>(() => {
     const staartItems = scopedItems.filter(i => i.rowType.startsWith('staart_'));
@@ -444,20 +465,23 @@ function StaartFullScreen() {
       const out: StaartRow[] = [];
       out.push({ kind: 'lead', key: 'direct', label: t('wpcalc.directCosts'), total: kp });
 
-      // Stap 1: over de directe kosten (totaal kolommen)
-      const phase1 = PHASE1_TYPES.map(find).filter((i): i is CostItem => !!i);
-      if (phase1.length > 0) {
-        for (const item of phase1) out.push({ kind: 'pct', key: item.id, item });
-        const kostprijs = kp + phase1.reduce((s, i) => s + i.total, 0);
-        out.push({ kind: 'subtotal', key: 'costPrice', label: t('wpcalc.costPrice'), total: kostprijs });
-      }
+      // The markups in the order they are calculated in, top to bottom (#189): first the ones
+      // that belong to the cost price, then "Cost price", then the ones on top of it. Each
+      // block ends with a line to add a markup there.
+      const { markups, costPriceRows } = markupBlocks(staartItems);
+      markups.forEach((item, n) => {
+        out.push({ kind: 'pct', key: item.id, item, markup: true });
+        if (n === costPriceRows - 1) {
+          out.push({ kind: 'add', key: 'add-cost-price', inCostPrice: true });
+          const kostprijs = kp + markups.slice(0, costPriceRows).reduce((s, i) => s + i.total, 0);
+          out.push({ kind: 'subtotal', key: 'costPrice', label: t('wpcalc.costPrice'), total: kostprijs });
+        }
+      });
+      out.push({ kind: 'add', key: 'add', inCostPrice: false });
 
-      // Stap 2: over de kostprijs, plus de oude opslagtypes en de afronding
-      const phase2 = [...PHASE2_TYPES, ...LEGACY_TYPES].map(find).filter((i): i is CostItem => !!i);
       // Afronding hoort ín het excl.-blok (vóór het excl.-subtotaal); het
       // bedrag is invulbaar als vaste sluitpost.
       const afrItem = find('staart_afronding');
-      for (const item of phase2) out.push({ kind: 'pct', key: item.id, item });
       if (afrItem) out.push({ kind: 'rounding', key: afrItem.id, item: afrItem });
 
       // Totaal excl. btw = kostprijs + opslagen + afronding. Dit is hét
@@ -471,7 +495,10 @@ function StaartFullScreen() {
       const btwLaagItem = find('staart_btw_laag');
       const btwItem = find('staart_btw');
       if (btwItem || btwLaagItem) {
-        if (btwLaagItem) out.push({ kind: 'vatLow', key: btwLaagItem.id, item: btwLaagItem });
+        // A country without a reduced rate for construction (#115): no row for it. Only when
+        // rows are still marked low does it stay, greyed out, so the tax rows add up.
+        const hideLow = lowRateMissing && Math.round((btwLaagItem?.total ?? 0) * 100) === 0;
+        if (btwLaagItem && !hideLow) out.push({ kind: 'vatLow', key: btwLaagItem.id, item: btwLaagItem });
         if (btwItem) out.push({ kind: 'pct', key: btwItem.id, item: btwItem });
         out.push({ kind: 'final', key: 'incl', label: t('wpcalc.totalIncl'), total: aanneemsomExcl + (btwItem?.total ?? 0) + (btwLaagItem?.total ?? 0) });
       }
@@ -486,7 +513,7 @@ function StaartFullScreen() {
       }));
     }
     return [];
-  }, [scopedItems, schedule, t]);
+  }, [scopedItems, schedule, t, lowRateMissing]);
 
   const handlePercentageChange = (id: string, input: HTMLInputElement, current: number | null) => {
     // "5%" en "5 %" zijn hier gewoon 5: sinds de strikte getallezer (knownbug 18)
@@ -504,6 +531,140 @@ function StaartFullScreen() {
       updateItem(id, 'quantity', num);
     }
   };
+
+  // A new name for a markup (#189). Empty or unchanged: the old name stays.
+  // Names keep their trailing colon when they had one: the reports print it.
+  const handleNameChange = (item: CostItem, input: HTMLInputElement) => {
+    const old = plainLabel(item.description);
+    // A colon typed at the end is not part of the name: the stored one stays.
+    const name = input.value.replace(/[\s:]+$/, '').trim();
+    if (!name || name === old) { input.value = old; return; }
+    pushHistory(items, t('grid:undo.markupName'));
+    updateItem(item.id, 'description', /:\s*$/.test(item.description) ? `${name}:` : name);
+  };
+
+  const handleBaseChange = (item: CostItem, value: string) => {
+    pushHistory(items, t('grid:undo.markupBase'));
+    updateItem(item.id, 'staartBasis', value === 'kostprijs' ? 'kostprijs' : null);
+  };
+
+  // What each markup would be calculated on, either way: its own amount for the base it has
+  // now, and the amount it would get with the other base. The list shows both.
+  const baseAmounts = useMemo(() => {
+    const out = new Map<string, { flat: number; stacked: number }>();
+    for (const item of scopedItems) {
+      if (!item.rowType.startsWith('staart_') || !hasBaseChoice(item)) continue;
+      const flat = item.staartBasis === 'kostprijs';
+      const own = item.staartItemBreakdown?.bedrag ?? 0;
+      const other = computeStaartItemBreakdowns(
+        scopedItems.map(i => (i.id === item.id ? { ...i, staartBasis: flat ? null : 'kostprijs' as const } : i)),
+      ).find(i => i.id === item.id)?.staartItemBreakdown?.bedrag ?? 0;
+      out.set(item.id, flat ? { flat: own, stacked: other } : { flat: other, stacked: own });
+    }
+    return out;
+  }, [scopedItems]);
+  /**
+   * The costs a markup is calculated on, in words. The overheads on the cost columns
+   * leave provisional sums and subcontracting out; the other markups take all direct costs.
+   */
+  const baseCosts = (item: CostItem) =>
+    COST_COLUMN_TYPES.includes(item.rowType) ? t('grid:staart.baseOwnCosts') : t('wpcalc.directCosts');
+  /** The two choices, short: those costs without or with the markups above. The amount says the rest. */
+  const baseChoice = (stacked: boolean) => t(stacked ? 'grid:staart.baseWithAbove' : 'grid:staart.baseWithoutAbove');
+  const baseOption = (item: CostItem, stacked: boolean) => {
+    const amounts = baseAmounts.get(item.id);
+    const shown = amounts ? formatCurrency(stacked ? amounts.stacked : amounts.flat) : '';
+    return shown ? `${baseChoice(stacked)} — ${shown}` : baseChoice(stacked);
+  };
+
+  const handleAdd = (inCostPrice: boolean) => {
+    pushHistory(items, t('grid:staart.addMarkup'));
+    // With the colon the reports print after a markup name, like the standard markups.
+    setNewId(addMarkup(`${t('grid:staart.newMarkup')}:`, inCostPrice));
+  };
+  useEffect(() => {
+    if (!newId) return;
+    const input = tableRef.current?.querySelector<HTMLInputElement>(`[data-markup-name="${newId}"]`);
+    if (!input) return;
+    input.focus();
+    input.select();
+    setNewId(null);
+  }, [newId, rows]);
+
+  const handleRemove = (item: CostItem) => {
+    pushHistory(items, t('grid:staart.removeMarkup'));
+    deleteItem(item.id);
+  };
+
+  const blocks = useMemo(() => markupBlocks(scopedItems), [scopedItems]);
+  const markupIds = blocks.markups.map(i => i.id);
+  /**
+   * A markup stays in its own block: one that belongs to the cost price cannot go
+   * below "Cost price", and the others cannot go above it. (Rounding and tax are
+   * no place to drop on at all.) In an estimate where the blocks are already mixed,
+   * as an import can be, every place is allowed.
+   */
+  const canMove = (id: string, targetId: string, position: 'before' | 'after') => {
+    if (id === targetId) return false;
+    const from = markupIds.indexOf(id), to = markupIds.indexOf(targetId);
+    if (from < 0 || to < 0) return false;
+    // Dropped where it already is.
+    if (to - from === (position === 'before' ? 1 : -1)) return false;
+    return blocks.mixed || blocks.inCostPrice(blocks.markups[from]) === blocks.inCostPrice(blocks.markups[to]);
+  };
+  const move = (id: string, targetId: string, position: 'before' | 'after') => {
+    if (!canMove(id, targetId, position)) return;
+    pushHistory(items, t('grid:undo.markupOrder'));
+    moveMarkup(id, targetId, position);
+  };
+  // Keyboard: arrow up/down on the handle moves the markup one place; the handle keeps focus.
+  const onGripKey = (id: string) => (e: KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === 'Escape' && held.current) { endDrag(); return; }
+    if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+    e.preventDefault();
+    const n = markupIds.indexOf(id);
+    const up = e.key === 'ArrowUp';
+    const neighbour = markupIds[up ? n - 1 : n + 1];
+    if (!neighbour) return;
+    move(id, neighbour, up ? 'before' : 'after');
+    requestAnimationFrame(() => tableRef.current?.querySelector<HTMLButtonElement>(`[data-grip="${id}"]`)?.focus());
+  };
+  // Dragging by the handle, with pointer events: HTML5 drag and drop does not work in the
+  // desktop app's webview while the native file drop is on (see CostGrid and useTreeDrag).
+  const dropAt = (y: number) => {
+    for (const row of tableRef.current?.querySelectorAll<HTMLTableRowElement>('tr[data-markup-row]') ?? []) {
+      const box = row.getBoundingClientRect();
+      if (y >= box.top && y < box.bottom) {
+        return { id: row.dataset.markupRow!, position: y < box.top + box.height / 2 ? 'before' as const : 'after' as const };
+      }
+    }
+    return null;
+  };
+  const endDrag = () => { held.current = null; setDragId(null); setDrop(null); };
+  const gripPointer = (id: string) => ({
+    onPointerDown: (e: PointerEvent<HTMLButtonElement>) => {
+      if (e.button !== 0) return;
+      e.currentTarget.setPointerCapture?.(e.pointerId);
+      held.current = { id, startY: e.clientY, dragging: false };
+    },
+    onPointerMove: (e: PointerEvent<HTMLButtonElement>) => {
+      const h = held.current;
+      if (!h) return;
+      if (!h.dragging && Math.abs(e.clientY - h.startY) < 4) return;
+      if (!h.dragging) { h.dragging = true; setDragId(h.id); }
+      // A drop line only where this markup may go.
+      const at = dropAt(e.clientY);
+      const next = at && canMove(h.id, at.id, at.position) ? at : null;
+      if (next?.id !== drop?.id || next?.position !== drop?.position) setDrop(next);
+    },
+    onPointerUp: (e: PointerEvent<HTMLButtonElement>) => {
+      const h = held.current;
+      const at = h?.dragging ? dropAt(e.clientY) : null;
+      endDrag();
+      if (h && at) move(h.id, at.id, at.position);
+    },
+    onPointerCancel: endDrag,
+  });
 
   // Afronding invullen: het getypte bedrag wordt een vaste sluitpost;
   // leegmaken schakelt terug naar automatisch afronden. Ongewijzigde tekst
@@ -567,8 +728,12 @@ function StaartFullScreen() {
   };
   /** Amount fields show the amount as the table does (1.234,56); empty when zero, so a placeholder shows. */
   const editText = (v: number) => (Math.round(v * 100) === 0 ? '' : formatCurrency(v));
+  // Enter commits once: leaving the field does it (its blur handler); a field that does
+  // not have the focus gets the commit directly. Both at once made two undo steps.
   const onEnter = (commit: (input: HTMLInputElement) => void) => (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') { commit(e.currentTarget); e.currentTarget.blur(); }
+    if (e.key !== 'Enter') return;
+    if (document.activeElement === e.currentTarget) e.currentTarget.blur();
+    else commit(e.currentTarget);
   };
 
   const pctInput = (item: CostItem) => item.staartPercentage == null ? null : (
@@ -602,17 +767,91 @@ function StaartFullScreen() {
             <td className="hm-num">{formatCurrency(r.total)}</td>
           </tr>
         );
-      case 'pct':
+      case 'pct': {
+        const item = r.item;
+        if (!r.markup) {
+          return (
+            <tr key={r.key} className="hm-in">
+              <td><Name text={plainLabel(item.description)} /></td>
+              <td className="hm-num">{pctInput(item)}</td>
+              <td className="hm-num hm-muted">{base(item)}</td>
+              <td className="hm-num">{amount(item.total)}</td>
+            </tr>
+          );
+        }
+        // A markup (#189): its own name, its place in the order and what it is calculated on.
+        const name = plainLabel(item.description);
+        const flat = item.staartBasis === 'kostprijs';
+        const dropClass = drop?.id === item.id && dragId !== item.id ? ` hm-drop-${drop.position}` : '';
         return (
-          <tr key={r.key} className="hm-in">
-            <td><Name text={plainLabel(r.item.description)} /></td>
-            <td className="hm-num">{pctInput(r.item)}</td>
-            <td className="hm-num hm-muted">
-              {base(r.item)}
-              {/* On the direct costs, not on the row above (#161, Spanish GG/BI): the base says so. */}
-              {r.item.staartBasis === 'kostprijs' && <div className="hm-note hm-base-note">{t('wpcalc.directCosts')}</div>}
+          <tr key={r.key} data-markup-row={item.id} className={`hm-in hm-markup${dragId === item.id ? ' hm-dragging' : ''}${dropClass}`}>
+            <td>
+              <div className="hm-markup-name">
+                <button
+                  type="button"
+                  className="hm-grip"
+                  data-grip={item.id}
+                  title={t('grid:staart.dragTitle')}
+                  aria-label={`${t('grid:staart.dragTitle')}: ${name}`}
+                  {...gripPointer(item.id)}
+                  onKeyDown={onGripKey(item.id)}
+                >⋮⋮</button>
+                <input
+                  key={`name-${item.id}-${item.description}`}
+                  data-markup-name={item.id}
+                  type="text"
+                  className="oa-field oa-field--compact hm-input hm-input-name"
+                  defaultValue={name}
+                  title={name}
+                  aria-label={t('grid:staart.nameTitle')}
+                  onBlur={e => handleNameChange(item, e.target)}
+                  onKeyDown={e => {
+                    if (e.key === 'Enter') onEnter(input => handleNameChange(item, input))(e);
+                    else if (e.key === 'Escape') { e.currentTarget.value = name; e.currentTarget.blur(); }
+                  }}
+                />
+                <button
+                  type="button"
+                  className="hm-remove"
+                  title={t('grid:staart.removeMarkup')}
+                  aria-label={`${t('grid:staart.removeMarkup')}: ${name}`}
+                  onClick={() => handleRemove(item)}
+                >×</button>
+              </div>
             </td>
-            <td className="hm-num">{amount(r.item.total)}</td>
+            <td className="hm-num">{pctInput(item)}</td>
+            <td className="hm-num hm-muted">
+              {hasBaseChoice(item) ? (
+                // The amount is the list: point at it to choose what the markup is calculated on.
+                // The list itself is invisible; it names each base and the amount that goes with it.
+                <span className="hm-base">
+                  {base(item) || dash}
+                  <select
+                    className="hm-base-select"
+                    title={`${t('grid:staart.baseTitle')}: ${baseCosts(item)} · ${baseChoice(!flat)}`}
+                    value={flat ? 'kostprijs' : 'cumulatief'}
+                    aria-label={`${t('grid:staart.baseTitle')}: ${name}`}
+                    onChange={e => handleBaseChange(item, e.target.value)}
+                  >
+                    <option value="kostprijs">{baseOption(item, false)}</option>
+                    <option value="cumulatief">{baseOption(item, true)}</option>
+                  </select>
+                </span>
+              ) : base(item)}
+            </td>
+            <td className="hm-num">{amount(item.total)}</td>
+          </tr>
+        );
+      }
+      case 'add':
+        return (
+          <tr key={r.key} className="hm-in hm-add">
+            <td colSpan={4}>
+              <button type="button" className="hm-add-button" data-in-cost-price={r.inCostPrice || undefined} onClick={() => handleAdd(r.inCostPrice)}>
+                + {r.inCostPrice ? t('grid:staart.addMarkupDirect')
+                  : blocks.costPriceRows > 0 ? t('grid:staart.addMarkupCostPrice') : t('grid:staart.addMarkup')}
+              </button>
+            </td>
           </tr>
         );
       case 'rounding': {
@@ -755,7 +994,7 @@ function StaartFullScreen() {
 
   return (
     <Panel title={t('wpcalc.markups')} hint={t('wpcalc.markupsHint')}>
-    <table className="oa-table hm-table hm-markup-table">
+    <table className="oa-table hm-table hm-markup-table" ref={tableRef}>
       <colgroup>
         <col />
         <col className="hm-col-pct" />

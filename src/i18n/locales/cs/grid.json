@@ -249,7 +249,18 @@
     "roundingOff": "žádné",
     "roundingCustom": "vlastní",
     "hoursAllFixed": "Všechny hodiny v této kapitole ({{fixed}}) jsou pevné: nemají normu, takže se nepřepočítávají. Změňte hodiny přímo na řádcích.",
-    "hoursBelowFixed": "Tato kapitola už má {{fixed}} hodin bez normy (např. jednotka h s vlastní hodinovou mzdou). Ty se nepřepočítávají, zadejte proto alespoň {{fixed}}."
+    "hoursBelowFixed": "Tato kapitola už má {{fixed}} hodin bez normy (např. jednotka h s vlastní hodinovou mzdou). Ty se nepřepočítávají, zadejte proto alespoň {{fixed}}.",
+    "dragTitle": "Přetáhněte nebo šipky: změnit pořadí",
+    "nameTitle": "Název přirážky",
+    "baseTitle": "Z čeho se tato přirážka počítá",
+    "addMarkup": "Přidat přirážku",
+    "removeMarkup": "Odebrat přirážku",
+    "newMarkup": "Nová přirážka",
+    "baseWithAbove": "S přirážkami výše",
+    "addMarkupDirect": "Přirážka: Přímé náklady",
+    "addMarkupCostPrice": "Přirážka: Vlastní náklady",
+    "baseOwnCosts": "Přímé náklady (− Subdodávky, Rezervy)",
+    "baseWithoutAbove": "Bez přirážek výše"
   },
   "undo": {
     "labourLine": "Přidat řádek mezd",
@@ -273,7 +284,10 @@
     "vatBaseSet": "Nastavení základu {{taxName, tax:DPH}}",
     "finalAmountSet": "Nastavení konečné částky",
     "roundingStep": "Krok zaokrouhlení",
-    "measurementLines": "Upravit řádky výměr"
+    "measurementLines": "Upravit řádky výměr",
+    "markupName": "Název přirážky",
+    "markupBase": "Základ přirážky",
+    "markupOrder": "Pořadí přirážek"
   },
   "pdfLinkMissing": "Zdrojové měření PDF chybí; poslední známé množství zůstává zachováno. Propojte měření znovu.",
   "measurement": {

@@ -249,7 +249,18 @@
     "roundingOff": "nessuno",
     "roundingCustom": "proprio",
     "hoursAllFixed": "Tutte le ore di questo capitolo ({{fixed}}) sono fisse: non hanno norma, quindi non vengono scalate. Modifica le ore sulle righe stesse.",
-    "hoursBelowFixed": "Questo capitolo ha già {{fixed}} ore senza norma (ad esempio unità h con paga oraria propria). Non vengono scalate, quindi digita almeno {{fixed}}."
+    "hoursBelowFixed": "Questo capitolo ha già {{fixed}} ore senza norma (ad esempio unità h con paga oraria propria). Non vengono scalate, quindi digita almeno {{fixed}}.",
+    "dragTitle": "Trascina o frecce: cambia l'ordine",
+    "nameTitle": "Nome della maggiorazione",
+    "baseTitle": "Su cosa si calcola questa maggiorazione",
+    "addMarkup": "Aggiungi maggiorazione",
+    "removeMarkup": "Rimuovi maggiorazione",
+    "newMarkup": "Nuova maggiorazione",
+    "baseWithAbove": "Con maggiorazioni sopra",
+    "addMarkupDirect": "Maggiorazione su costi diretti",
+    "addMarkupCostPrice": "Maggiorazione su costo di produzione",
+    "baseOwnCosts": "Costi diretti senza subappalto né somme a disposizione",
+    "baseWithoutAbove": "Senza maggiorazioni sopra"
   },
   "undo": {
     "labourLine": "Aggiungi riga di manodopera",
@@ -273,7 +284,10 @@
     "vatBaseSet": "Imposta la base {{taxName, tax:IVA}}",
     "finalAmountSet": "Imposta l'importo finale",
     "roundingStep": "Passo di arrotondamento",
-    "measurementLines": "Modifica righe di misura"
+    "measurementLines": "Modifica righe di misura",
+    "markupName": "Nome maggiorazione",
+    "markupBase": "Base maggiorazione",
+    "markupOrder": "Ordine maggiorazioni"
   },
   "pdfLinkMissing": "La misurazione di origine PDF è mancante; l'ultima quantità nota viene conservata. Ricollega la misurazione.",
   "measurement": {

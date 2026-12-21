@@ -249,7 +249,18 @@
     "roundingOff": "bez",
     "roundingCustom": "vlastito",
     "hoursAllFixed": "Svi sati u ovom poglavlju ({{fixed}}) su fiksni: nemaju normu, pa se ne skaliraju. Promijenite sate na samim stavkama.",
-    "hoursBelowFixed": "Ovo poglavlje već ima {{fixed}} sati bez norme (npr. jedinica h s vlastitom satnicom). Oni se ne skaliraju, pa upišite najmanje {{fixed}}."
+    "hoursBelowFixed": "Ovo poglavlje već ima {{fixed}} sati bez norme (npr. jedinica h s vlastitom satnicom). Oni se ne skaliraju, pa upišite najmanje {{fixed}}.",
+    "dragTitle": "Povucite ili strelice: promjena redoslijeda",
+    "nameTitle": "Naziv dodatka",
+    "baseTitle": "Na što se ovaj dodatak obračunava",
+    "addMarkup": "Dodaj dodatak",
+    "removeMarkup": "Ukloni dodatak",
+    "newMarkup": "Novi dodatak",
+    "baseWithAbove": "S dodacima iznad",
+    "addMarkupDirect": "Dodatak: Izravni troškovi",
+    "addMarkupCostPrice": "Dodatak: Cijena koštanja",
+    "baseOwnCosts": "Izravni troškovi (− Podugovaranje, Rezervirani iznosi)",
+    "baseWithoutAbove": "Bez dodataka iznad"
   },
   "undo": {
     "labourLine": "Dodaj redak rada",
@@ -273,7 +284,10 @@
     "vatBaseSet": "Postavljanje osnovice {{taxName, tax:PDV}}-a",
     "finalAmountSet": "Postavljanje konačnog iznosa",
     "roundingStep": "Korak zaokruživanja",
-    "measurementLines": "Uredi retke izmjere"
+    "measurementLines": "Uredi retke izmjere",
+    "markupName": "Naziv dodatka",
+    "markupBase": "Osnovica dodatka",
+    "markupOrder": "Redoslijed dodataka"
   },
   "pdfLinkMissing": "Nedostaje izvorno PDF mjerenje; zadržana je zadnja poznata količina. Ponovno povežite mjerenje.",
   "measurement": {

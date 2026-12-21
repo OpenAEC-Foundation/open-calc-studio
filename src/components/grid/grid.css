@@ -305,6 +305,88 @@ html.cursor-col-resizing * { cursor: col-resize !important; }
 .hm-table tr.hm-excl td { height: 36px; }
 select.oa-field.hm-select { width: 100%; max-width: 180px; padding-left: 6px; padding-right: 18px; background-position: calc(100% - 10px) 10px, calc(100% - 6px) 10px; }
 
+/* Markups (#189). The name is a field that reads as plain text until pointed at; its text
+   lines up with the other rows (20px), so the field and the drag handle reach into the gutter. */
+.hm-markup-name { position: relative; display: flex; align-items: center; gap: 2px; min-width: 0; margin-left: -9px; }
+.hm-grip {
+  position: absolute;
+  left: -10px;
+  width: 10px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--oa-text-secondary);
+  font-size: 11px;
+  letter-spacing: -2px;
+  cursor: grab;
+  touch-action: none;
+}
+/* While a markup is dragged: no text selection, and the closed hand everywhere in the table. */
+.hm-table:has(tr.hm-dragging) { user-select: none; cursor: grabbing; }
+.hm-table:has(tr.hm-dragging) .hm-grip { cursor: grabbing; }
+.hm-grip:hover { color: var(--oa-text); }
+.hm-input.hm-input-name { flex: 1; min-width: 0; text-align: start; font-family: inherit; }
+.hm-input.hm-input-name:not(:hover):not(:focus) { border-color: transparent; background: transparent; }
+/* Remove: shows when the row is pointed at or has the focus; always on touch screens. */
+.hm-remove {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--oa-radius-medium);
+  background: none;
+  color: var(--oa-text-secondary);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+}
+.hm-table tr.hm-markup:hover .hm-remove, .hm-table tr.hm-markup:focus-within .hm-remove { opacity: 1; pointer-events: auto; }
+.hm-remove:hover { color: var(--oa-error); }
+@media (hover: none) { .hm-remove { opacity: 1; pointer-events: auto; } }
+/* The base amount is a list to choose from: a plain number with a small arrow in the cell
+   padding, so the numbers still line up. The real list lies invisible on top of it. */
+.hm-base { position: relative; display: inline-block; margin-right: -12px; padding-right: 12px; border-radius: var(--oa-radius-medium); }
+.hm-base::after {
+  content: '';
+  position: absolute;
+  right: 3px;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin-top: -4px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+  opacity: 0.7;
+}
+.hm-base:hover { color: var(--oa-text); }
+.hm-base:hover::after { opacity: 1; }
+.hm-base:focus-within { outline: 2px solid var(--oa-focus); outline-offset: 1px; color: var(--oa-text); }
+.hm-base-select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: pointer;
+  font: var(--oa-weight-regular) var(--oa-size-body) / 1.4 var(--oa-font-body);
+}
+.hm-base-select option { background: var(--oa-raised); color: var(--oa-text); }
+/* Add a markup: a plain line below the markups. */
+.hm-table tbody tr.hm-add:hover { background: none; }
+.hm-add-button { padding: 0; border: 0; background: none; color: var(--oa-text-secondary); font: inherit; cursor: pointer; }
+.hm-add-button:hover, .hm-add-button:focus-visible { color: var(--oa-text); text-decoration: underline; }
+.hm-table tr.hm-dragging td { opacity: 0.5; }
+.hm-table tr.hm-drop-before td { box-shadow: inset 0 2px 0 var(--oa-accent); }
+.hm-table tr.hm-drop-after td { box-shadow: inset 0 -2px 0 var(--oa-accent); }
+
 .grid-cell-editor-textarea {
   font-family: inherit;
   font-size: inherit;

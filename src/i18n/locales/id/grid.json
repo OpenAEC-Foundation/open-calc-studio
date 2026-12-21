@@ -249,7 +249,18 @@
     "roundingOff": "tidak ada",
     "roundingCustom": "sendiri",
     "hoursAllFixed": "Semua jam di bab ini ({{fixed}}) bersifat tetap: tidak punya norma, jadi tidak diskalakan. Ubah jam pada barisnya sendiri.",
-    "hoursBelowFixed": "Bab ini sudah memiliki {{fixed}} jam tanpa norma (misalnya satuan jam dengan upah per jam sendiri). Jam itu tidak diskalakan, jadi ketik minimal {{fixed}}."
+    "hoursBelowFixed": "Bab ini sudah memiliki {{fixed}} jam tanpa norma (misalnya satuan jam dengan upah per jam sendiri). Jam itu tidak diskalakan, jadi ketik minimal {{fixed}}.",
+    "dragTitle": "Seret atau tombol panah: ubah urutan",
+    "nameTitle": "Nama tambahan biaya",
+    "baseTitle": "Dasar perhitungan tambahan biaya ini",
+    "addMarkup": "Tambah tambahan biaya",
+    "removeMarkup": "Hapus tambahan biaya",
+    "newMarkup": "Tambahan biaya baru",
+    "baseWithAbove": "Dengan tambahan biaya di atas",
+    "addMarkupDirect": "Tambahan biaya atas biaya langsung",
+    "addMarkupCostPrice": "Tambahan biaya atas harga pokok",
+    "baseOwnCosts": "Biaya langsung tanpa subkontrak dan jumlah sementara",
+    "baseWithoutAbove": "Tanpa tambahan biaya di atas"
   },
   "undo": {
     "labourLine": "Tambah baris upah",
@@ -273,7 +284,10 @@
     "vatBaseSet": "Atur dasar {{taxName, tax:PPN}}",
     "finalAmountSet": "Atur nilai akhir",
     "roundingStep": "Kelipatan pembulatan",
-    "measurementLines": "Edit baris pengukuran"
+    "measurementLines": "Edit baris pengukuran",
+    "markupName": "Nama tambahan biaya",
+    "markupBase": "Dasar tambahan biaya",
+    "markupOrder": "Urutan tambahan biaya"
   },
   "pdfLinkMissing": "Pengukuran sumber PDF hilang; volume terakhir yang diketahui dipertahankan. Tautkan kembali pengukurannya.",
   "measurement": {

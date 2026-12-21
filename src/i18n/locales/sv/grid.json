@@ -249,7 +249,18 @@
     "roundingOff": "ingen",
     "roundingCustom": "eget",
     "hoursAllFixed": "Alla timmar i det här kapitlet ({{fixed}}) är fasta: de har ingen norm, så de skalas inte. Ändra timmarna på själva raderna.",
-    "hoursBelowFixed": "Det här kapitlet har redan {{fixed}} timmar utan norm (t.ex. enhet tim med egen timlön). De skalas inte, så skriv minst {{fixed}}."
+    "hoursBelowFixed": "Det här kapitlet har redan {{fixed}} timmar utan norm (t.ex. enhet tim med egen timlön). De skalas inte, så skriv minst {{fixed}}.",
+    "dragTitle": "Dra eller piltangenter: ändra ordning",
+    "nameTitle": "Påslagets namn",
+    "baseTitle": "Vad detta påslag beräknas på",
+    "addMarkup": "Lägg till påslag",
+    "removeMarkup": "Ta bort påslag",
+    "newMarkup": "Nytt påslag",
+    "baseWithAbove": "Med påslag ovanför",
+    "addMarkupDirect": "Påslag på direkta kostnader",
+    "addMarkupCostPrice": "Påslag på självkostnad",
+    "baseOwnCosts": "Direkta kostnader utan underentreprenad och reserverade belopp",
+    "baseWithoutAbove": "Utan påslag ovanför"
   },
   "undo": {
     "labourLine": "Lägg till arbetsrad",
@@ -273,7 +284,10 @@
     "vatBaseSet": "Ange {{taxName, tax:moms}}underlag",
     "finalAmountSet": "Ange slutbelopp",
     "roundingStep": "Avrundningssteg",
-    "measurementLines": "Redigera mätrader"
+    "measurementLines": "Redigera mätrader",
+    "markupName": "Namn påslag",
+    "markupBase": "Underlag påslag",
+    "markupOrder": "Ordning påslag"
   },
   "pdfLinkMissing": "PDF-källmätningen saknas; den senast kända mängden behålls. Koppla mätningen på nytt.",
   "measurement": {

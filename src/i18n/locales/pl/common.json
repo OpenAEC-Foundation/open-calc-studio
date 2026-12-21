@@ -866,6 +866,7 @@
       "sourceHelp": "Zapisz obsługiwane zmiany z powrotem do pliku źródłowego.",
       "gaebX84FileType": "Oferta GAEB X84",
       "gaebX83FileType": "Przedmiar GAEB X83",
+      "bc3MarkupsLeftOut": "Narzutów nie ma w pliku BC3. BC3 zawiera tylko jeden procent kosztów ogólnych i jeden procent zysku od kosztów bezpośrednich; ten kosztorys ma inne narzuty.",
       "gaebX84PickX83": "Ten kosztorys nie ma dołączonego GAEB X83. Wybierz przedmiar X83, na który odpowiada oferta.",
       "gaebX84": "Oferta GAEB (.x84)",
       "gaebX84Help": "Wyceniona oferta na przedmiarze GAEB X83 z jego numerami pozycji i strukturą.",

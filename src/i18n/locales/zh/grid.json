@@ -249,7 +249,18 @@
     "roundingOff": "无",
     "roundingCustom": "自定",
     "hoursAllFixed": "本章所有小时（{{fixed}}）均为固定值：没有定额，因此不会按比例调整。请在各行中直接修改小时数。",
-    "hoursBelowFixed": "本章已有 {{fixed}} 小时没有定额（例如带有自身小时工资的“小时”单位）。这些不会按比例调整，因此请至少输入 {{fixed}}。"
+    "hoursBelowFixed": "本章已有 {{fixed}} 小时没有定额（例如带有自身小时工资的“小时”单位）。这些不会按比例调整，因此请至少输入 {{fixed}}。",
+    "dragTitle": "拖动或使用方向键更改顺序",
+    "nameTitle": "加价项名称",
+    "baseTitle": "此加价项的计算基数",
+    "addMarkup": "添加加价项",
+    "removeMarkup": "删除加价项",
+    "newMarkup": "新加价项",
+    "baseWithAbove": "含上方加价项",
+    "addMarkupDirect": "加价项：直接费",
+    "addMarkupCostPrice": "加价项：成本价",
+    "baseOwnCosts": "直接费 (− 分包, 暂定金额)",
+    "baseWithoutAbove": "不含上方加价项"
   },
   "undo": {
     "labourLine": "添加人工行",
@@ -273,7 +284,10 @@
     "vatBaseSet": "设置{{taxName, tax:增值税}}基数",
     "finalAmountSet": "设置最终金额",
     "roundingStep": "舍入步长",
-    "measurementLines": "编辑计量明细行"
+    "measurementLines": "编辑计量明细行",
+    "markupName": "加价项名称",
+    "markupBase": "加价项基数",
+    "markupOrder": "加价项顺序"
   },
   "pdfLinkMissing": "PDF 来源测量缺失；已保留最后已知的工程量。请重新关联测量。",
   "measurement": {

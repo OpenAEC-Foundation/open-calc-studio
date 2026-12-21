@@ -893,17 +893,19 @@ export function getStaartBreakdown(items: CostItem[]): StaartBreakdown {
   let btwAmount = 0, btwPercentage = 0, btwGrondslag = 0;
   let btwLaagAmount = 0, btwLaagPercentage = 0, btwLaagGrondslag = 0;
 
+  // Amounts add up: an estimate can hold more than one markup of a kind
+  // (#189, own markups are staart_ukk and staart_wr rows). The percentage is the last one's.
   for (const item of items) {
-    if (item.rowType === 'staart_ukk') { ukkAmount = item.total; ukkPercentage = item.staartPercentage ?? 0; }
-    if (item.rowType === 'staart_ak') { akAmount = item.total; akPercentage = item.staartPercentage ?? 0; }
-    if (item.rowType === 'staart_wr') { wrAmount = item.total; wrPercentage = item.staartPercentage ?? 0; }
-    if (item.rowType === 'staart_ak_oa') { akOaAmount = item.total; akOaPercentage = item.staartPercentage ?? 0; }
-    if (item.rowType === 'staart_abk') { abkAmount = item.total; abkPercentage = item.staartPercentage ?? 0; }
-    if (item.rowType === 'staart_garanties') { garantiesAmount = item.total; garantiesPercentage = item.staartPercentage ?? 0; }
-    if (item.rowType === 'staart_wvpm') { wvpmAmount = item.total; wvpmPercentage = item.staartPercentage ?? 0; }
-    if (item.rowType === 'staart_risico') { risicoAmount = item.total; risicoPercentage = item.staartPercentage ?? 0; }
-    if (item.rowType === 'staart_winst') { winstAmount = item.total; winstPercentage = item.staartPercentage ?? 0; }
-    if (item.rowType === 'staart_verzekering') { verzekeringAmount = item.total; verzekeringPercentage = item.staartPercentage ?? 0; }
+    if (item.rowType === 'staart_ukk') { ukkAmount += item.total; ukkPercentage = item.staartPercentage ?? 0; }
+    if (item.rowType === 'staart_ak') { akAmount += item.total; akPercentage = item.staartPercentage ?? 0; }
+    if (item.rowType === 'staart_wr') { wrAmount += item.total; wrPercentage = item.staartPercentage ?? 0; }
+    if (item.rowType === 'staart_ak_oa') { akOaAmount += item.total; akOaPercentage = item.staartPercentage ?? 0; }
+    if (item.rowType === 'staart_abk') { abkAmount += item.total; abkPercentage = item.staartPercentage ?? 0; }
+    if (item.rowType === 'staart_garanties') { garantiesAmount += item.total; garantiesPercentage = item.staartPercentage ?? 0; }
+    if (item.rowType === 'staart_wvpm') { wvpmAmount += item.total; wvpmPercentage = item.staartPercentage ?? 0; }
+    if (item.rowType === 'staart_risico') { risicoAmount += item.total; risicoPercentage = item.staartPercentage ?? 0; }
+    if (item.rowType === 'staart_winst') { winstAmount += item.total; winstPercentage = item.staartPercentage ?? 0; }
+    if (item.rowType === 'staart_verzekering') { verzekeringAmount += item.total; verzekeringPercentage = item.staartPercentage ?? 0; }
     if (item.rowType === 'staart_btw') { btwAmount = item.total; btwPercentage = item.staartPercentage ?? 0; btwGrondslag = item.staartItemBreakdown?.bedrag ?? 0; }
     if (item.rowType === 'staart_btw_laag') { btwLaagAmount = item.total; btwLaagPercentage = item.staartPercentage ?? 0; btwLaagGrondslag = item.staartItemBreakdown?.bedrag ?? 0; }
     if (item.rowType === 'staart_afronding') { afronding = item.total; }
