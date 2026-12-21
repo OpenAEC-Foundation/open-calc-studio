@@ -459,8 +459,7 @@
     "companyCity": "Poststed",
     "companyDefaultsHelp": "Nye kalkyler starter med disse opplysningene. Du kan endre dem per kalkyle i Prosjektopplysninger.",
     "companyFillFromDefaults": "Bruk firmaet fra Innstillinger",
-    "companyIsDefault": "Nye kalkyler starter med disse opplysningene.",
-    "companySaveDefault": "Bruk for nye kalkyler"
+    "companyRemember": "Husk endringer i Prosjektopplysninger for nye kalkyler"
   },
   "contract": {
     "title": "Kontrakt",

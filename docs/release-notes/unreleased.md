@@ -19,7 +19,8 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
 - **Bedrijfsgegevens** (vervolg op #197): je eigen bedrijf (naam, adres, postcode,
   plaats, telefoon, e-mail) vul je één keer in onder **Voorkeuren → Bedrijf**; elke
   nieuwe begroting start ermee. Per begroting pas je het aan in het ingeklapte
-  blok **Jouw bedrijf** onderaan **Projectgegevens**. Postcode en plaats zijn nu
+  blok **Jouw bedrijf** in **Projectgegevens**; dat wordt ook onthouden (uit
+  te zetten in Voorkeuren). Postcode en plaats zijn nu
   aparte velden. De GAEB-aanbieding vraagt alleen nog "klopt dit?" met
   **Wijzigen** ernaast, tenzij er iets ontbreekt.
 

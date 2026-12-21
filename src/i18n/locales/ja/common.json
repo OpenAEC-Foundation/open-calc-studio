@@ -459,8 +459,7 @@
     "companyCity": "市区町村",
     "companyDefaultsHelp": "新規積算はこの情報で始まります。積算ごとに工事情報で変更できます。",
     "companyFillFromDefaults": "環境設定の会社情報を使用",
-    "companyIsDefault": "新規積算はこの情報で始まります。",
-    "companySaveDefault": "新規積算に使用"
+    "companyRemember": "工事情報での変更を新規積算用に記憶する"
   },
   "contract": {
     "title": "契約",

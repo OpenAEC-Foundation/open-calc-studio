@@ -97,6 +97,8 @@ export default function SettingsDialog({ open, onClose, theme, onThemeChange }: 
   const [draftLang, setDraftLang] = useState(() => draftLanguage(savedLocale));
   const savedCompany = useAppStore((s) => s.settings.companyDefaults);
   const [draftCompany, setDraftCompany] = useState<CompanyDefaults>(() => companyDefaultsOf(savedCompany));
+  const savedRemember = useAppStore((s) => s.settings.companyRemember !== false);
+  const [draftRemember, setDraftRemember] = useState(savedRemember);
   const originalTheme = useRef(theme);
 
   useEffect(() => {
@@ -109,8 +111,9 @@ export default function SettingsDialog({ open, onClose, theme, onThemeChange }: 
       setDraftSumBar(savedSumBar);
       setDraftNumberFormat(savedNumberFormat);
       setDraftCompany(companyDefaultsOf(savedCompany));
+      setDraftRemember(savedRemember);
     }
-  }, [open, theme, savedLocale, savedReportLocale, savedChatBubble, savedSumBar, savedNumberFormat, savedCompany]);
+  }, [open, theme, savedLocale, savedReportLocale, savedChatBubble, savedSumBar, savedNumberFormat, savedCompany, savedRemember]);
 
   const handleCancel = () => {
     setDraftTheme(originalTheme.current);
@@ -121,7 +124,7 @@ export default function SettingsDialog({ open, onClose, theme, onThemeChange }: 
     onThemeChange(draftTheme);
     applyTheme(draftTheme);
     changeLanguage(draftLang);
-    updateSettings({ locale: draftLang, reportLocale: draftReportLang, numberFormat: draftNumberFormat, showChatBubble: draftChatBubble, showSumBar: draftSumBar, companyDefaults: companyDefaultsOf(draftCompany) });
+    updateSettings({ locale: draftLang, reportLocale: draftReportLang, numberFormat: draftNumberFormat, showChatBubble: draftChatBubble, showSumBar: draftSumBar, companyDefaults: companyDefaultsOf(draftCompany), companyRemember: draftRemember });
     onClose();
   };
 
@@ -231,6 +234,10 @@ export default function SettingsDialog({ open, onClose, theme, onThemeChange }: 
                 {tCommon("projectInfo.companyDefaultsHelp")}
               </p>
               <CompanyFields value={draftCompany} onChange={setDraftCompany} />
+              <label className="settings-row settings-check" style={{ marginTop: 12 }}>
+                <input type="checkbox" name="companyRemember" checked={draftRemember} onChange={(e) => setDraftRemember(e.target.checked)} />
+                <span className="settings-label">{tCommon("projectInfo.companyRemember")}</span>
+              </label>
             </div>
           )}
           {activeTab === "about" && (

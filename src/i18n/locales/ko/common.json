@@ -459,8 +459,7 @@
     "companyCity": "도시",
     "companyDefaultsHelp": "새 내역서는 이 정보로 시작합니다. 내역서마다 공사 정보에서 변경할 수 있습니다.",
     "companyFillFromDefaults": "환경 설정의 회사 사용",
-    "companyIsDefault": "새 내역서는 이 정보로 시작합니다.",
-    "companySaveDefault": "새 내역서에 사용"
+    "companyRemember": "공사 정보에서 변경한 내용을 새 내역서에 기억"
   },
   "contract": {
     "title": "계약",

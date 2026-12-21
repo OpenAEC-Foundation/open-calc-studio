@@ -459,8 +459,7 @@
     "companyCity": "Città",
     "companyDefaultsHelp": "I nuovi computi partono con questi dati. Puoi modificarli per ogni computo in Dati del progetto.",
     "companyFillFromDefaults": "Usa l'azienda dalle Preferenze",
-    "companyIsDefault": "I nuovi computi partono con questi dati.",
-    "companySaveDefault": "Usa per i nuovi computi"
+    "companyRemember": "Ricorda le modifiche fatte in Dati del progetto per i nuovi computi"
   },
   "contract": {
     "title": "Contratto",

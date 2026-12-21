@@ -27,6 +27,7 @@ Open **Voorkeuren** onderaan de navigatie links, via **Bestand › Voorkeuren**,
 **Bedrijf**
 
 - Je eigen bedrijf: naam, adres, postcode, plaats, telefoon en e-mail. Elke nieuwe begroting start met deze gegevens. Rapporten en uitwisselbestanden, zoals een GAEB-aanbieding, gebruiken ze.
+- **Wijzigingen in Projectgegevens onthouden voor nieuwe begrotingen** (staat standaard aan): pas je je bedrijf aan in een begroting, dan wordt dat ook het bedrijf hier. Zet het uit als je soms een begroting maakt voor een ander bedrijf.
 
 **Over** toont het versienummer; handig als je een probleem meldt.
 
@@ -46,7 +47,6 @@ In hetzelfde venster vul je ook projectnaam en -nummer, opdrachtgever en rapport
 
 ## Jouw bedrijf in één begroting
 
-Onderaan **Projectgegevens** staat het blok **Jouw bedrijf**. Het is eerst ingeklapt. Het toont het bedrijf van deze begroting. Een nieuwe begroting krijgt het bedrijf uit **Voorkeuren**; hier pas je het aan voor alleen deze begroting.
+In **Projectgegevens** staat onder **Contract** het blok **Jouw bedrijf**. Het is eerst ingeklapt. Het toont het bedrijf van deze begroting. Een nieuwe begroting krijgt het bedrijf uit **Voorkeuren**. Wat je hier aanpast wordt ook onthouden voor nieuwe begrotingen, tenzij je dat in **Voorkeuren › Bedrijf** hebt uitgezet.
 
-- **Gebruiken voor nieuwe begrotingen** bewaart wat je hier ziet als het bedrijf in **Voorkeuren**.
-- **Bedrijf uit Voorkeuren gebruiken** verschijnt als deze begroting geen bedrijf heeft, bijvoorbeeld in een bestand uit een oudere versie.
+Heeft deze begroting geen bedrijf, bijvoorbeeld in een bestand uit een oudere versie, dan biedt het blok **Bedrijf uit Voorkeuren gebruiken** aan.

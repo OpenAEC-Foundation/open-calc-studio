@@ -15,11 +15,13 @@ export function CompanyFields({ value, onChange, autoFocus }: {
 }) {
   const { t } = useTranslation('common');
   const id = useId();
-  const field = (key: keyof CompanyDefaults, label: string, max: number, type = 'text', autoComplete?: string) => (
+  const field = (key: keyof CompanyDefaults, label: string, max: number, type = 'text') => (
     <div className="company-field">
       <label htmlFor={`${id}-${key}`}>{label}</label>
       <input
-        id={`${id}-${key}`} type={type} value={value[key] ?? ''} maxLength={max} autoComplete={autoComplete}
+        id={`${id}-${key}`} type={type} value={value[key] ?? ''} maxLength={max}
+        // No address autofill: the browser would also fill the project Country next to it (and ask about VAT).
+        autoComplete="off"
         autoFocus={autoFocus && key === 'name'}
         onChange={(e) => onChange({ ...value, [key]: e.target.value })}
       />
@@ -27,15 +29,15 @@ export function CompanyFields({ value, onChange, autoFocus }: {
   );
   return (
     <div className="company-fields">
-      {field('name', t('company'), 160, 'text', 'organization')}
-      {field('postalAddress', t('projectInfo.companyStreet'), 40, 'text', 'street-address')}
+      {field('name', t('company'), 160, 'text')}
+      {field('postalAddress', t('projectInfo.companyStreet'), 40, 'text')}
       <div className="company-fields__pair">
-        {field('postalCode', t('projectInfo.companyPostalCode'), 20, 'text', 'postal-code')}
-        {field('postalCity', t('projectInfo.companyCity'), 40, 'text', 'address-level2')}
+        {field('postalCode', t('projectInfo.companyPostalCode'), 20, 'text')}
+        {field('postalCity', t('projectInfo.companyCity'), 40, 'text')}
       </div>
       <div className="company-fields__pair company-fields__pair--even">
-        {field('phone', t('phone'), 30, 'tel', 'tel')}
-        {field('email', t('email'), 256, 'email', 'email')}
+        {field('phone', t('phone'), 30, 'tel')}
+        {field('email', t('email'), 256, 'email')}
       </div>
     </div>
   );

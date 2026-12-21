@@ -493,8 +493,7 @@
     "companyCity": "Plaats",
     "companyDefaultsHelp": "Nieuwe begrotingen starten met deze gegevens. Per begroting pas je ze aan in Projectgegevens.",
     "companyFillFromDefaults": "Bedrijf uit Voorkeuren gebruiken",
-    "companyIsDefault": "Nieuwe begrotingen starten met deze gegevens.",
-    "companySaveDefault": "Gebruiken voor nieuwe begrotingen"
+    "companyRemember": "Wijzigingen in Projectgegevens onthouden voor nieuwe begrotingen"
   },
   "contract": {
     "title": "Contract",

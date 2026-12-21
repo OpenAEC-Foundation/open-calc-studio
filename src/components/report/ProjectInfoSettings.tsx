@@ -134,7 +134,7 @@ export const ProjectInfoSettings: React.FC = () => {
         </div>
         <div style={{ marginTop: 10 }}>
           <label className="prop-label" htmlFor="project-country">{t('projectInfo.country')}</label>
-          <select id="project-country" className="prop-input" value={country ?? ''} title={t('projectInfo.countryHelp')} aria-describedby={country && !taxDefaultsOf(country) ? 'project-country-help' : undefined} onChange={(e) => chooseProjectCountry(e.target.value)}>
+          <select id="project-country" className="prop-input" autoComplete="off" value={country ?? ''} title={t('projectInfo.countryHelp')} aria-describedby={country && !taxDefaultsOf(country) ? 'project-country-help' : undefined} onChange={(e) => chooseProjectCountry(e.target.value)}>
             <option value="">{t('projectInfo.countryNone')}</option>
             {countries.map(o => <option key={o.code} value={o.code}>{o.label}</option>)}
           </select>
@@ -158,6 +158,8 @@ export const ProjectInfoSettings: React.FC = () => {
       </ProjectDataCard>
 
       <ContractSettings />
+
+      <CompanyDetailsCard />
 
       <MeasurementSettings />
 
@@ -199,8 +201,6 @@ export const ProjectInfoSettings: React.FC = () => {
         </table>
         <button className="metrics-add-btn" onClick={addProjectProperty} title={t('projectInfo.addKeyFigure')}>+ {t('projectInfo.addKeyFigure')}</button>
       </ProjectDataCard>
-
-      <CompanyDetailsCard />
     </div>
   );
 };

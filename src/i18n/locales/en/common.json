@@ -523,8 +523,7 @@
     "companyCity": "City",
     "companyDefaultsHelp": "New estimates start with these details. You can change them per estimate in Project details.",
     "companyFillFromDefaults": "Use the company from Preferences",
-    "companyIsDefault": "New estimates start with these details.",
-    "companySaveDefault": "Use for new estimates"
+    "companyRemember": "Remember changes made in Project details for new estimates"
   },
   "contract": {
     "title": "Contract",

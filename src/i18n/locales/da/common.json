@@ -459,8 +459,7 @@
     "companyCity": "By",
     "companyDefaultsHelp": "Nye budgetter starter med disse oplysninger. Du kan ændre dem for hvert budget i Projektoplysninger.",
     "companyFillFromDefaults": "Brug virksomheden fra Indstillinger",
-    "companyIsDefault": "Nye budgetter starter med disse oplysninger.",
-    "companySaveDefault": "Brug til nye budgetter"
+    "companyRemember": "Husk ændringer i Projektoplysninger til nye budgetter"
   },
   "contract": {
     "title": "Kontrakt",

@@ -459,8 +459,7 @@
     "companyCity": "Ville",
     "companyDefaultsHelp": "Les nouveaux devis démarrent avec ces informations. Vous pouvez les modifier pour chaque devis dans Informations du projet.",
     "companyFillFromDefaults": "Utiliser l'entreprise des Préférences",
-    "companyIsDefault": "Les nouveaux devis démarrent avec ces informations.",
-    "companySaveDefault": "Utiliser pour les nouveaux devis"
+    "companyRemember": "Mémoriser les modifications faites dans Informations du projet pour les nouveaux devis"
   },
   "contract": {
     "title": "Contrat",

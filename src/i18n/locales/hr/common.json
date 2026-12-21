@@ -459,8 +459,7 @@
     "companyCity": "Grad",
     "companyDefaultsHelp": "Novi troškovnici počinju s ovim podacima. Za svaki troškovnik možete ih promijeniti u Podaci o projektu.",
     "companyFillFromDefaults": "Koristi tvrtku iz Postavki",
-    "companyIsDefault": "Novi troškovnici počinju s ovim podacima.",
-    "companySaveDefault": "Koristi za nove troškovnike"
+    "companyRemember": "Zapamti promjene u Podacima o projektu za nove troškovnike"
   },
   "contract": {
     "title": "Ugovor",

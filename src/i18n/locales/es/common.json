@@ -459,8 +459,7 @@
     "companyCity": "Ciudad",
     "companyDefaultsHelp": "Los presupuestos nuevos empiezan con estos datos. Puede cambiarlos en cada presupuesto en Datos del proyecto.",
     "companyFillFromDefaults": "Usar la empresa de Preferencias",
-    "companyIsDefault": "Los presupuestos nuevos empiezan con estos datos.",
-    "companySaveDefault": "Usar para presupuestos nuevos"
+    "companyRemember": "Recordar los cambios hechos en Datos del proyecto para los presupuestos nuevos"
   },
   "contract": {
     "title": "Contrato",

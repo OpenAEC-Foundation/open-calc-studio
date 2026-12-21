@@ -459,8 +459,7 @@
     "companyCity": "Postitoimipaikka",
     "companyDefaultsHelp": "Uudet kustannusarviot alkavat näillä tiedoilla. Voit muuttaa niitä kustannusarviokohtaisesti kohdassa Projektin tiedot.",
     "companyFillFromDefaults": "Käytä yritystä Asetuksista",
-    "companyIsDefault": "Uudet kustannusarviot alkavat näillä tiedoilla.",
-    "companySaveDefault": "Käytä uusissa kustannusarvioissa"
+    "companyRemember": "Muista Projektin tiedot -kohtaan tehdyt muutokset uusissa kustannusarvioissa"
   },
   "contract": {
     "title": "Sopimus",

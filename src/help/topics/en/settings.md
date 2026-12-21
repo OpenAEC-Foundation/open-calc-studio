@@ -27,6 +27,7 @@ Open **Preferences** at the bottom of the navigation on the left, through **File
 **Company**
 
 - Your own company: name, address, postal code, city, phone and email. Every new estimate starts with these details. Reports and exchange files, such as a GAEB bid, use them.
+- **Remember changes made in Project details for new estimates** (on by default): when you change your company in an estimate, that becomes the company here too. Switch it off when you sometimes make an estimate for another company.
 
 **About** shows the version number, which is useful when you report a problem.
 
@@ -46,7 +47,6 @@ In the same window you fill in the project name and number, the client and the r
 
 ## Your company in one estimate
 
-At the bottom of **Project details** is the **Your company** card. It starts closed. It shows the company of this estimate. A new estimate gets the company from **Preferences**; here you change it for this estimate only.
+In **Project details**, below **Contract**, is the **Your company** card. It starts closed. It shows the company of this estimate. A new estimate gets the company from **Preferences**. What you change here is also remembered for new estimates, unless you switched that off in **Preferences › Company**.
 
-- **Use for new estimates** saves what you see here as the company in **Preferences**.
-- **Use the company from Preferences** appears when this estimate has no company, for example in a file from an older version.
+When this estimate has no company, for example in a file from an older version, the card offers **Use the company from Preferences**.

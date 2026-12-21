@@ -461,8 +461,7 @@
     "companyCity": "עיר",
     "companyDefaultsHelp": "אומדנים חדשים מתחילים עם פרטים אלה. אפשר לשנות אותם לכל אומדן בפרטי הפרויקט.",
     "companyFillFromDefaults": "שימוש בחברה מההעדפות",
-    "companyIsDefault": "אומדנים חדשים מתחילים עם פרטים אלה.",
-    "companySaveDefault": "שימוש באומדנים חדשים"
+    "companyRemember": "זכור שינויים שבוצעו בפרטי הפרויקט עבור אומדנים חדשים"
   },
   "contract": {
     "title": "חוזה",

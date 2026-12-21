@@ -75,18 +75,36 @@ describe('company details (#197 follow-up)', () => {
     expect(useAppStore.getState().settings.companyDefaults).toBeUndefined();
     await act(async () => button(i18next.t('save')).click());
     expect(useAppStore.getState().settings.companyDefaults).toEqual({ name: 'Bau GmbH', postalCode: '70327' });
+    expect(useAppStore.getState().settings.companyRemember).toBe(true);
   });
 
-  it('Project details: edit the company of this estimate and make it the default', async () => {
+  it('Project details: changes to your company become the default when you leave the fields', async () => {
     useAppStore.setState({ settings: { ...defaultSettings, companyDefaults: DEFAULTS } });
     await act(async () => root.render(<CompanyDetailsCard />));
     await act(async () => button(i18next.t('projectInfo.companyFillFromDefaults')).click());
     expect(useAppStore.getState().companyInfo).toMatchObject(DEFAULTS);
-    expect(document.body.textContent).toContain(i18next.t('projectInfo.companyIsDefault'));
-    await type(inputFor(i18next.t('projectInfo.companyCity')), 'Rotterdam');
+    expect(buttons().length).toBe(0);
+    const city = inputFor(i18next.t('projectInfo.companyCity'));
+    await type(city, 'Rotterdam');
     expect(useAppStore.getState().companyInfo.postalCity).toBe('Rotterdam');
-    await act(async () => button(i18next.t('projectInfo.companySaveDefault')).click());
+    expect(useAppStore.getState().settings.companyDefaults?.postalCity).toBe('Delft');
+    await act(async () => { city.focus(); city.blur(); });
     expect(useAppStore.getState().settings.companyDefaults?.postalCity).toBe('Rotterdam');
+  });
+
+  it('Project details: nothing is remembered when switched off, or when you only looked', async () => {
+    useAppStore.setState({ settings: { ...defaultSettings, companyDefaults: DEFAULTS }, companyInfo: { ...defaultCompanyInfo, name: 'Collega BV' } });
+    await act(async () => root.render(<CompanyDetailsCard />));
+    await act(async () => root.unmount());
+    expect(useAppStore.getState().settings.companyDefaults?.name).toBe(DEFAULTS.name);
+    root = createRoot(node);
+    useAppStore.setState({ settings: { ...defaultSettings, companyDefaults: DEFAULTS, companyRemember: false } });
+    await act(async () => root.render(<CompanyDetailsCard />));
+    const name = inputFor(i18next.t('company'));
+    await type(name, 'Ander BV');
+    await act(async () => { name.focus(); name.blur(); });
+    expect(useAppStore.getState().companyInfo.name).toBe('Ander BV');
+    expect(useAppStore.getState().settings.companyDefaults?.name).toBe(DEFAULTS.name);
   });
 
   it('the GAEB bid asks "is this right?" when the company is complete, and the fields when it is not', async () => {

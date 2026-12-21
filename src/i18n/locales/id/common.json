@@ -459,8 +459,7 @@
     "companyCity": "Kota",
     "companyDefaultsHelp": "Anggaran baru dimulai dengan data ini. Anda dapat mengubahnya per anggaran di Rincian proyek.",
     "companyFillFromDefaults": "Gunakan perusahaan dari Preferensi",
-    "companyIsDefault": "Anggaran baru dimulai dengan data ini.",
-    "companySaveDefault": "Gunakan untuk anggaran baru"
+    "companyRemember": "Ingat perubahan di Rincian proyek untuk anggaran baru"
   },
   "contract": {
     "title": "Kontrak",

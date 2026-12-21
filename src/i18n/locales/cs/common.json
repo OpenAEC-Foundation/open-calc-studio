@@ -461,8 +461,7 @@
     "companyCity": "Město",
     "companyDefaultsHelp": "Nové rozpočty začínají s těmito údaji. U každého rozpočtu je můžete změnit v Údajích projektu.",
     "companyFillFromDefaults": "Použít firmu z Předvoleb",
-    "companyIsDefault": "Nové rozpočty začínají s těmito údaji.",
-    "companySaveDefault": "Použít pro nové rozpočty"
+    "companyRemember": "Pamatovat si změny v Údajích projektu pro nové rozpočty"
   },
   "contract": {
     "title": "Smlouva",

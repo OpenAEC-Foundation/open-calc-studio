@@ -459,8 +459,7 @@
     "companyCity": "Bandar",
     "companyDefaultsHelp": "Anggaran baharu bermula dengan butiran ini. Anda boleh mengubahnya bagi setiap anggaran dalam Maklumat projek.",
     "companyFillFromDefaults": "Guna syarikat daripada Keutamaan",
-    "companyIsDefault": "Anggaran baharu bermula dengan butiran ini.",
-    "companySaveDefault": "Guna untuk anggaran baharu"
+    "companyRemember": "Ingat perubahan dalam Maklumat projek untuk anggaran baharu"
   },
   "contract": {
     "title": "Kontrak",

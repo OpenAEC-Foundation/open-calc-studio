@@ -459,8 +459,7 @@
     "companyCity": "Jiji",
     "companyDefaultsHelp": "Makadirio mapya huanza na maelezo haya. Unaweza kuyabadilisha kwa kila makadirio katika Maelezo ya mradi.",
     "companyFillFromDefaults": "Tumia kampuni kutoka Mapendeleo",
-    "companyIsDefault": "Makadirio mapya huanza na maelezo haya.",
-    "companySaveDefault": "Tumia kwa makadirio mapya"
+    "companyRemember": "Kumbuka mabadiliko yaliyofanywa katika Maelezo ya mradi kwa makadirio mapya"
   },
   "contract": {
     "title": "Mkataba",

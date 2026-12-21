@@ -461,8 +461,7 @@
     "companyCity": "Miejscowość",
     "companyDefaultsHelp": "Nowe kosztorysy zaczynają się od tych danych. Dla każdego kosztorysu możesz je zmienić w Danych projektu.",
     "companyFillFromDefaults": "Użyj firmy z Preferencji",
-    "companyIsDefault": "Nowe kosztorysy zaczynają się od tych danych.",
-    "companySaveDefault": "Użyj dla nowych kosztorysów"
+    "companyRemember": "Zapamiętaj zmiany w Danych projektu dla nowych kosztorysów"
   },
   "contract": {
     "title": "Umowa",

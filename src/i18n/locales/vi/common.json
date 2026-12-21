@@ -459,8 +459,7 @@
     "companyCity": "Thành phố",
     "companyDefaultsHelp": "Dự toán mới bắt đầu với các thông tin này. Bạn có thể đổi cho từng dự toán trong Thông tin dự án.",
     "companyFillFromDefaults": "Dùng công ty từ Tùy chọn",
-    "companyIsDefault": "Dự toán mới bắt đầu với các thông tin này.",
-    "companySaveDefault": "Dùng cho dự toán mới"
+    "companyRemember": "Ghi nhớ thay đổi trong Thông tin dự án cho dự toán mới"
   },
   "contract": {
     "title": "Hợp đồng",

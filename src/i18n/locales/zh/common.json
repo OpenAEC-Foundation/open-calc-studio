@@ -459,8 +459,7 @@
     "companyCity": "城市",
     "companyDefaultsHelp": "新建预算将以这些信息开头。可在项目信息中为每个预算单独修改。",
     "companyFillFromDefaults": "使用首选项中的公司",
-    "companyIsDefault": "新建预算将以这些信息开头。",
-    "companySaveDefault": "用于新建预算"
+    "companyRemember": "记住在项目信息中所做的更改，用于新建预算"
   },
   "contract": {
     "title": "合同",

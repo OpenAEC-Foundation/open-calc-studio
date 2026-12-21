@@ -459,8 +459,7 @@
     "companyCity": "Localidade",
     "companyDefaultsHelp": "Os novos orçamentos começam com estes dados. Pode alterá-los em cada orçamento em Dados da obra.",
     "companyFillFromDefaults": "Usar a empresa das Definições",
-    "companyIsDefault": "Os novos orçamentos começam com estes dados.",
-    "companySaveDefault": "Usar para novos orçamentos"
+    "companyRemember": "Lembrar as alterações feitas em Dados da obra para novos orçamentos"
   },
   "contract": {
     "title": "Contrato",

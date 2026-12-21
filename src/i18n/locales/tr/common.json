@@ -459,8 +459,7 @@
     "companyCity": "Şehir",
     "companyDefaultsHelp": "Yeni keşifler bu bilgilerle başlar. Her keşif için Proje bilgileri bölümünden değiştirebilirsiniz.",
     "companyFillFromDefaults": "Tercihler'deki firmayı kullan",
-    "companyIsDefault": "Yeni keşifler bu bilgilerle başlar.",
-    "companySaveDefault": "Yeni keşifler için kullan"
+    "companyRemember": "Proje bilgilerinde yapılan değişiklikleri yeni keşifler için hatırla"
   },
   "contract": {
     "title": "Sözleşme",

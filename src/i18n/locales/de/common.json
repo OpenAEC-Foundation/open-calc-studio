@@ -459,8 +459,7 @@
     "companyCity": "Ort",
     "companyDefaultsHelp": "Neue Kalkulationen beginnen mit diesen Angaben. Pro Kalkulation ändern Sie sie in den Projektdaten.",
     "companyFillFromDefaults": "Unternehmen aus den Einstellungen übernehmen",
-    "companyIsDefault": "Neue Kalkulationen beginnen mit diesen Angaben.",
-    "companySaveDefault": "Für neue Kalkulationen verwenden"
+    "companyRemember": "Änderungen in den Projektdaten für neue Kalkulationen übernehmen"
   },
   "contract": {
     "title": "Vertrag",

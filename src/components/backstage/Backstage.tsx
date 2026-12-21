@@ -42,7 +42,8 @@ import type { HelpRequest } from "@/help/helpNavigation";
 import "./Backstage.css";
 import GaebBidderDialog from "./GaebBidderDialog";
 import type { GaebBidder } from "@/services/export/gaebX84Exporter";
-import { companyDefaultsOf, sameCompanyDetails, withCompanyDefaults } from "@/services/company/companyDetails";
+import { sameCompanyDetails, withCompanyDefaults } from "@/services/company/companyDetails";
+import { rememberCompany } from "@/services/company/rememberCompany";
 
 // The help page and its topic texts load on first use, not at start-up.
 const HelpPanel = lazy(loadHelpPanel);
@@ -803,8 +804,8 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     const pending = gaebExport;
     setGaebExport(null);
     if (!pending) return;
-    // Wat je invulde gaat terug naar de bedrijfsgegevens, zodat het de volgende keer klaarstaat;
-    // de eerste keer ook naar de voorkeuren, als standaard voor nieuwe begrotingen.
+    // Wat je invulde gaat terug naar de bedrijfsgegevens, zodat het de volgende keer klaarstaat,
+    // en (tenzij "onthouden" uit staat) naar de voorkeuren, als standaard voor nieuwe begrotingen.
     const store = useAppStore.getState();
     const company = {
       ...store.companyInfo,
@@ -817,7 +818,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     };
     store.setCompanyInfo(company);
     if (!sameCompanyDetails(company, store.companyInfo)) store.updateDocument(store.activeDocumentId, { isModified: true });
-    if (!store.settings.companyDefaults?.name) store.updateSettings({ companyDefaults: companyDefaultsOf(company) });
+    rememberCompany();
     onClose();
     try {
       const { exportGaebX84 } = await import('@/services/export/gaebX84Exporter');

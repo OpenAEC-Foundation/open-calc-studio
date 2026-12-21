@@ -459,8 +459,7 @@
     "companyCity": "Població",
     "companyDefaultsHelp": "Els pressupostos nous comencen amb aquestes dades. Podeu canviar-les per a cada pressupost a Dades del projecte.",
     "companyFillFromDefaults": "Utilitza l'empresa de Preferències",
-    "companyIsDefault": "Els pressupostos nous comencen amb aquestes dades.",
-    "companySaveDefault": "Utilitza per als pressupostos nous"
+    "companyRemember": "Recorda els canvis fets a Dades del projecte per als pressupostos nous"
   },
   "contract": {
     "title": "Contracte",

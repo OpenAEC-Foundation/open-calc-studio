@@ -460,8 +460,7 @@
     "companyCity": "Localitate",
     "companyDefaultsHelp": "Devizele noi pornesc cu aceste date. Le puteți modifica pentru fiecare deviz în Date proiect.",
     "companyFillFromDefaults": "Folosește compania din Preferințe",
-    "companyIsDefault": "Devizele noi pornesc cu aceste date.",
-    "companySaveDefault": "Folosește pentru devize noi"
+    "companyRemember": "Reține modificările din Date proiect pentru devizele noi"
   },
   "contract": {
     "title": "Contract",

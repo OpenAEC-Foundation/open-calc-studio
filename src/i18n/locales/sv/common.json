@@ -459,8 +459,7 @@
     "companyCity": "Ort",
     "companyDefaultsHelp": "Nya kalkyler börjar med dessa uppgifter. Du kan ändra dem per kalkyl i Projektuppgifter.",
     "companyFillFromDefaults": "Använd företaget från Inställningar",
-    "companyIsDefault": "Nya kalkyler börjar med dessa uppgifter.",
-    "companySaveDefault": "Använd för nya kalkyler"
+    "companyRemember": "Kom ihåg ändringar i Projektuppgifter för nya kalkyler"
   },
   "contract": {
     "title": "Kontrakt",
