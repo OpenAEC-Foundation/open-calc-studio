@@ -481,7 +481,9 @@
     "left": "Logo vľavo",
     "right": "Logo vpravo",
     "choose": "Vybrať logo",
-    "remove": "Odstrániť"
+    "remove": "Odstrániť",
+    "settings": "Nastavenia",
+    "remember": "Použiť tieto logá pre nové rozpočty"
   },
   "chat": {
     "welcome": "Dobrý deň! Som **rozpočtový asistent OpenAEC** a sledujem rozpočet, ktorý máte práve otvorený. Položte otázku („ktorá kapitola je najdrahšia?“) alebo zadajte pokyn („zvýš betónové vane na 14 kusov“, „pridaj riadok pod 21.01…“) — zmeny robím priamo v dokumente, pričom krok späť je vždy k dispozícii. Pokojne sa pýtajte na viac vecí naraz.",

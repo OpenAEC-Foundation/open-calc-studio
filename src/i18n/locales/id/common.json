@@ -479,7 +479,9 @@
     "left": "Logo kiri",
     "right": "Logo kanan",
     "choose": "Pilih logo",
-    "remove": "Hapus"
+    "remove": "Hapus",
+    "settings": "Pengaturan",
+    "remember": "Gunakan logo ini untuk estimasi baru"
   },
   "chat": {
     "welcome": "Halo! Saya **asisten anggaran OpenAEC** dan saya mengikuti anggaran yang sedang terbuka. Ajukan pertanyaan (\"bab mana yang paling mahal?\") atau berikan instruksi (\"naikkan bak beton menjadi 14 buah\", \"tambahkan baris di bawah 21.01…\") — saya menerapkan perubahan langsung di dokumen, dengan fungsi urungkan sebagai pengaman. Silakan ajukan beberapa pertanyaan sekaligus.",

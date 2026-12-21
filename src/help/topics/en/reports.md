@@ -29,7 +29,7 @@ When the estimate has variants, the report shows only the chosen variant. See [V
 In the **Display** group:
 
 - **A4**, **A3**, **Letter** or **Tabloid**, and **Portrait** or **Landscape**, set the paper.
-- **Logos** sets your own logos (PNG, JPG or WebP). The right logo appears top right on every report; the left logo only appears on Bouw 1. The logos are saved with the estimate.
+- **Logos** sets your own logos (PNG, JPG or WebP). The right logo appears top right on every report; the left logo only appears on Bouw 1. The logos are saved with the estimate. With the gear in the window you can also use them for new estimates.
 - **Properties** opens the report properties.
 
 In **Report properties** you choose:

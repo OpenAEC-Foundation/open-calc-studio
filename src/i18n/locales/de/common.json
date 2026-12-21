@@ -479,7 +479,9 @@
     "left": "Logo links",
     "right": "Logo rechts",
     "choose": "Logo wählen",
-    "remove": "Entfernen"
+    "remove": "Entfernen",
+    "settings": "Einstellungen",
+    "remember": "Diese Logos für neue Kalkulationen verwenden"
   },
   "chat": {
     "welcome": "Hallo! Ich bin der **OpenAEC-Kalkulationsassistent** und verfolge die gerade geöffnete Kalkulation mit. Stellen Sie eine Frage („welcher Titel ist der teuerste?“) oder geben Sie eine Anweisung („erhöhe die Betonwannen auf 14 Stück“, „füge eine Zeile unter 21.01 ein …“) — ich übernehme Änderungen direkt im Dokument, mit Rückgängig als Sicherheitsnetz. Sie dürfen gerne mehrere Fragen auf einmal stellen.",

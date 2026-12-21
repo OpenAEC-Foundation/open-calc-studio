@@ -29,7 +29,7 @@ Heeft de begroting varianten, dan toont het rapport alleen de gekozen variant. Z
 In de groep **Weergave**:
 
 - **A4**, **A3**, **Letter** of **Tabloid**, en **Staand** of **Liggend**, bepalen het papier.
-- **Logo's** stelt je eigen logo's in (PNG, JPG of WebP). Het rechter logo staat rechtsboven op elk rapport; het linker logo komt alleen op Bouw 1. De logo's worden met de begroting bewaard.
+- **Logo's** stelt je eigen logo's in (PNG, JPG of WebP). Het rechter logo staat rechtsboven op elk rapport; het linker logo komt alleen op Bouw 1. De logo's worden met de begroting bewaard. Met het tandwieltje in het venster kun je ze ook voor nieuwe begrotingen gebruiken.
 - **Eigenschappen** opent de rapport-eigenschappen.
 
 In **Rapport-eigenschappen** kies je:

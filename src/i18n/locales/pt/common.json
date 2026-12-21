@@ -479,7 +479,9 @@
     "left": "Logótipo à esquerda",
     "right": "Logótipo à direita",
     "choose": "Escolher logótipo",
-    "remove": "Remover"
+    "remove": "Remover",
+    "settings": "Definições",
+    "remember": "Usar estes logótipos nos novos orçamentos"
   },
   "chat": {
     "welcome": "Olá! Sou o **assistente de orçamentação OpenAEC** e acompanho o orçamento que está aberto. Faça uma pergunta («qual é o capítulo mais caro?») ou dê uma instrução («aumenta os tanques de betão para 14 unidades», «acrescenta uma linha por baixo de 21.01…») — aplico as alterações diretamente no documento, com a anulação como rede de segurança. Pode fazer várias perguntas de uma só vez.",

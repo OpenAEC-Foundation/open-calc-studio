@@ -1,4 +1,5 @@
 import type { CompanyInfo } from '@/types/costModel';
+import type { AppSettings } from '@/utils/settings';
 
 /**
  * Your own company (the one that makes the estimate). Kept per estimate in
@@ -64,4 +65,11 @@ export function withCompanyDefaults(info: CompanyInfo, defaults: CompanyDefaults
   const filled: CompanyInfo = { ...info };
   for (const key of COMPANY_DEFAULT_FIELDS) filled[key] = defaults[key] ?? '';
   return filled;
+}
+
+/** The report logos for a new estimate, when remembered (#192, see rememberLogos.ts). */
+export function withLogoDefaults(info: CompanyInfo, settings: Partial<AppSettings> | undefined): CompanyInfo {
+  const logos = settings?.reportLogoRemember ? settings.reportLogoDefaults : undefined;
+  if (!logos) return info;
+  return { ...info, logoLeft: logos.logoLeft ?? '', logoRight: logos.logoRight ?? '' };
 }

@@ -479,7 +479,9 @@
     "left": "Logo vasemmalla",
     "right": "Logo oikealla",
     "choose": "Valitse logo",
-    "remove": "Poista"
+    "remove": "Poista",
+    "settings": "Asetukset",
+    "remember": "Käytä näitä logoja uusissa laskelmissa"
   },
   "chat": {
     "welcome": "Hei! Olen **OpenAEC-kustannuslaskenta-avustaja** ja seuraan avoinna olevaa kustannusarviota. Esitä kysymys (\"mikä on kallein luku?\") tai anna ohje (\"nosta betonialtaat 14 kappaleeseen\", \"lisää rivi kohdan 21.01 alle…\") — teen muutokset suoraan asiakirjaan, ja kumoaminen toimii turvaverkkona. Voit kysyä useita asioita kerralla.",

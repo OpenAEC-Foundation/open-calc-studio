@@ -479,7 +479,9 @@
     "left": "Logotip a l'esquerra",
     "right": "Logotip a la dreta",
     "choose": "Trieu un logotip",
-    "remove": "Suprimeix"
+    "remove": "Suprimeix",
+    "settings": "Configuració",
+    "remember": "Fes servir aquests logotips als pressupostos nous"
   },
   "chat": {
     "welcome": "Hola! Soc l'**assistent de pressupostos d'OpenAEC** i segueixo el pressupost que teniu obert. Feu-me una pregunta (\"quin és el capítol més car?\") o doneu-me una instrucció (\"apuja les cubetes de formigó a 14 unitats\", \"afegeix una línia sota 21.01…\"): aplico els canvis directament al document, amb l'opció de desfer com a xarxa de seguretat. Podeu fer diverses preguntes alhora.",

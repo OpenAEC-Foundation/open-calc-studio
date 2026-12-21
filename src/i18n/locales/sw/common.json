@@ -479,7 +479,9 @@
     "left": "Nembo kushoto",
     "right": "Nembo kulia",
     "choose": "Chagua nembo",
-    "remove": "Ondoa"
+    "remove": "Ondoa",
+    "settings": "Mipangilio",
+    "remember": "Tumia nembo hizi kwa makadirio mapya"
   },
   "chat": {
     "welcome": "Habari! Mimi ni **msaidizi wa makadirio wa OpenAEC** na ninafuatilia makadirio yaliyofunguliwa sasa. Uliza swali (\"ni sura ipi ghali zaidi?\") au toa maagizo (\"ongeza matangi ya zege hadi vipande 14\", \"ongeza safu chini ya 21.01…\") — natumia mabadiliko moja kwa moja kwenye hati, na kitendo cha kutendua kipo kama kinga. Unaweza kuuliza maswali kadhaa kwa wakati mmoja.",

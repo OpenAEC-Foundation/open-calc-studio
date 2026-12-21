@@ -479,7 +479,9 @@
     "left": "Logo a sinistra",
     "right": "Logo a destra",
     "choose": "Scegli il logo",
-    "remove": "Rimuovi"
+    "remove": "Rimuovi",
+    "settings": "Impostazioni",
+    "remember": "Usa questi loghi per i nuovi preventivi"
   },
   "chat": {
     "welcome": "Ciao! Sono l'**assistente di computo OpenAEC** e seguo il computo attualmente aperto. Fai una domanda («qual è il capitolo più caro?») oppure dai un'istruzione («porta le vasche in calcestruzzo a 14 pezzi», «aggiungi una riga sotto 21.01…») — applico le modifiche direttamente nel documento, con l'annullamento come rete di sicurezza. Puoi tranquillamente fare più domande insieme.",

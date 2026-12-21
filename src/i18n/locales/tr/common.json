@@ -479,7 +479,9 @@
     "left": "Logo solda",
     "right": "Logo sağda",
     "choose": "Logo seç",
-    "remove": "Kaldır"
+    "remove": "Kaldır",
+    "settings": "Ayarlar",
+    "remember": "Bu logoları yeni keşiflerde kullan"
   },
   "chat": {
     "welcome": "Merhaba! Ben **OpenAEC keşif asistanıyım** ve şu anda açık olan keşfi takip ediyorum. Bir soru sorun (\"en pahalı bölüm hangisi?\") veya bir talimat verin (\"beton kalıpları 14 adede çıkar\", \"21.01'in altına bir satır ekle…\") — değişiklikleri doğrudan belgede uygularım, güvence olarak geri alma vardır. Aynı anda birden fazla soru sorabilirsiniz.",

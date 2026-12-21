@@ -8,7 +8,7 @@ import { createDefaultSchedule } from '@/data/defaultBudget';
 import { effectiveTarieven, recalculateItems } from '@/services/calculation/calculator';
 import type { AppStore } from '../appStore';
 import { defaultCompanyInfo } from './companySlice';
-import { withCompanyDefaults } from '@/services/company/companyDetails';
+import { withCompanyDefaults, withLogoDefaults } from '@/services/company/companyDetails';
 import { createDefaultOfferte } from './offerteSlice';
 import { createDefaultProjectInfo } from '@/types/costModel';
 
@@ -88,8 +88,8 @@ export const createDocumentSlice: StateCreator<DocumentSlice> = (set, get) => ({
       items: recalculated,
       schedule: newDoc.schedule,
       ...documentContext(newDoc),
-      // Your own company from the preferences; an import or file that names one sets it afterwards.
-      ...(newDoc.context?.companyInfo ? {} : { companyInfo: withCompanyDefaults({ ...defaultCompanyInfo }, state.settings?.companyDefaults) }),
+      // Your own company and report logos from the preferences; an import or file that names one sets it afterwards.
+      ...(newDoc.context?.companyInfo ? {} : { companyInfo: withLogoDefaults(withCompanyDefaults({ ...defaultCompanyInfo }, state.settings?.companyDefaults), state.settings) }),
     } as any);
   },
 
