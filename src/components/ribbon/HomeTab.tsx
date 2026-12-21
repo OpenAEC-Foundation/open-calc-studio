@@ -612,7 +612,7 @@ export default function HomeTab() {
               className="price-scale-input"
             />
             <span className="price-scale-pct">%</span>
-            <button className="cmd-btn cmd-btn-primary" disabled={!validPercentage} onClick={handleScalePrices}>{t('home.apply')}</button>
+            <button className="cmd-btn cmd-btn-primary" title={t('home.percentageHelp')} disabled={!validPercentage} onClick={handleScalePrices}>{t('home.apply')}</button>
           </div>
         </div>
       </Modal>
