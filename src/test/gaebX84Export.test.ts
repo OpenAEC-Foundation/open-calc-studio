@@ -227,7 +227,7 @@ describe('GAEB X84 export (#197)', () => {
     const minimal = '<?xml version="1.0"?><GAEB xmlns="http://www.gaeb.de/GAEB_DA_XML/DA83/3.3"><PrjInfo><NamePrj>Bridge</NamePrj><Cur>EUR</Cur></PrjInfo><Award><DP>83</DP><BoQ><BoQBody><BoQCtgy RNoPart="01"><LblTx>Concrete</LblTx><BoQBody><Itemlist><Item RNoPart="0010"><Qty>12.5</Qty><QU>m3</QU><Description><CompleteText><OutlineText><OutlTxt><TextOutlTxt><p>Concrete C30</p></TextOutlTxt></OutlTxt></OutlineText></CompleteText></Description></Item></Itemlist></BoQBody></BoQCtgy></BoQBody></BoQ></Award></GAEB>';
     const { schedule, items } = importGaeb(minimal, 'bridge.x83');
     const withPrice = recalculateItems(items.map((i) => i.code === '01.0010' ? { ...i, materialPrice: 145.5, unitPrice: 145.5 } : i));
-    const { xml } = exportGaebX84({ schedule, items: withPrice, bidder: BIDDER, now: NOW });
+    const { xml } = exportGaebX84({ schedule: schedule as CostSchedule, items: withPrice, bidder: BIDDER, now: NOW });
     expect(xml).toContain('xmlns="http://www.gaeb.de/GAEB_DA_XML/DA84/3.3"');
     expect(xml).toMatch(/<Version>3\.3<\/Version>\s*<VersDate>2021-05<\/VersDate>/);
     expect(xml).toMatch(/<DP>84<\/DP>[\s\S]*<UP>145\.500<\/UP>/);
