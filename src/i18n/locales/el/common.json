@@ -866,7 +866,8 @@
       "gaebCity": "Πόλη",
       "gaebExport": "Εξαγωγή προσφοράς",
       "gaebBidderCheck": "Η προσφορά υποβάλλεται στο όνομα:",
-      "gaebBidderChange": "Αλλαγή"
+      "gaebBidderChange": "Αλλαγή",
+      "gaebWarnings": "Ελέγξτε πριν την εξαγωγή:"
     },
     "chat": {
       "apply": "Εφαρμογή στον προϋπολογισμό",

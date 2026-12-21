@@ -866,7 +866,8 @@
       "gaebCity": "Jiji",
       "gaebExport": "Hamisha zabuni",
       "gaebBidderCheck": "Zabuni inawasilishwa kwa jina la:",
-      "gaebBidderChange": "Badilisha"
+      "gaebBidderChange": "Badilisha",
+      "gaebWarnings": "Kagua kabla ya kusafirisha:"
     },
     "chat": {
       "apply": "Tumia kwenye makadirio",

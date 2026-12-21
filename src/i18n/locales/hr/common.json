@@ -866,7 +866,8 @@
       "gaebCity": "Grad",
       "gaebExport": "Izvezi ponudu",
       "gaebBidderCheck": "Ponuda se podnosi u ime:",
-      "gaebBidderChange": "Promijeni"
+      "gaebBidderChange": "Promijeni",
+      "gaebWarnings": "Provjerite prije izvoza:"
     },
     "chat": {
       "apply": "Primijeni na troškovnik",

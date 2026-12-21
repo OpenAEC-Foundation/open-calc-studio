@@ -25,7 +25,7 @@ Use **File › Export** when someone else needs your estimate in their own progr
 
 A German tender comes as a GAEB X83 file. Import it with **File › Import › GAEB DA XML**, price the items, then choose **GAEB bid (.x84)**. Open Calc Studio keeps the X83 in your estimate file, so the bid gets exactly its item numbers, order and structure.
 
-- Before the export, a window shows the bidder: your company from **Project details** or **Preferences**. Check it and click **Export bid**, or **Change** to adjust it. A GAEB bid must name the company, address, postal code and city; when one of them is missing, the window asks for it. What you fill in is kept with your company details.
+- Before the export, a window shows the bidder: your company from **Project details** or **Preferences**. Check it and click **Export bid**, or **Change** to adjust it. A GAEB bid must name the company, address, postal code and city; when one of them is missing, the window asks for it. What you fill in is kept with your company details. Below that, the window lists what to check, such as items without a price, before you click **Export bid**.
 - Your markups (overheads, profit, rounding) are spread over the unit prices. A GAEB bid has unit prices only.
 - Alternatives, contingency items without total and omitted items get a price, but do not count in the bid total.
 - Items without a price are in the bid without a price; the message after the export lists them.

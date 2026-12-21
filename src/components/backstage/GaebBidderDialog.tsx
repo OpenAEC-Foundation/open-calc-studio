@@ -9,6 +9,8 @@ interface Props {
   open: boolean;
   /** Voorinvulling uit de bedrijfsgegevens. */
   initial: GaebBidder;
+  /** What the export will report (no price, changed quantity ...), shown before Export. */
+  warnings?: string[];
   onCancel: () => void;
   onConfirm: (bidder: GaebBidder) => void;
 }
@@ -21,7 +23,7 @@ const isComplete = (b: GaebBidder) => !!(b.name.trim() && b.street.trim() && b.p
  * "Wijzigen", toont het de velden. Naam, adres, postcode en plaats zijn
  * verplicht in het GAEB-schema; wat je invult gaat terug naar je bedrijfsgegevens.
  */
-export default function GaebBidderDialog({ open, initial, onCancel, onConfirm }: Props) {
+export default function GaebBidderDialog({ open, initial, warnings = [], onCancel, onConfirm }: Props) {
   const { t } = useTranslation('common');
   const [bidder, setBidder] = useState<GaebBidder>(initial);
   const [editing, setEditing] = useState(!isComplete(initial));
@@ -60,6 +62,12 @@ export default function GaebBidderDialog({ open, initial, onCancel, onConfirm }:
               {bidder.email && <span>{bidder.email}</span>}
             </address>
           </>
+        )}
+        {warnings.length > 0 && (
+          <div className="gaeb-bidder-warnings">
+            <strong>{uiText('export.gaebWarnings', 'Check before you export:')}</strong>
+            <ul>{warnings.map((w) => <li key={w}>{w}</li>)}</ul>
+          </div>
         )}
         <div className="gaeb-bidder-footer">
           {!editing && <button type="button" className="gaeb-bidder-change" onClick={() => setEditing(true)}>{uiText('export.gaebBidderChange', 'Change')}</button>}

@@ -866,7 +866,8 @@
       "gaebCity": "도시",
       "gaebExport": "입찰 내보내기",
       "gaebBidderCheck": "입찰은 다음 명의로 제출됩니다:",
-      "gaebBidderChange": "변경"
+      "gaebBidderChange": "변경",
+      "gaebWarnings": "내보내기 전에 확인하세요:"
     },
     "chat": {
       "apply": "내역서에 적용",

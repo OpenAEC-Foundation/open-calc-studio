@@ -868,7 +868,8 @@
       "gaebCity": "Mesto",
       "gaebExport": "Exportovať ponuku",
       "gaebBidderCheck": "Ponuka sa podáva v mene:",
-      "gaebBidderChange": "Zmeniť"
+      "gaebBidderChange": "Zmeniť",
+      "gaebWarnings": "Skontrolujte pred exportom:"
     },
     "chat": {
       "apply": "Použiť v rozpočte",

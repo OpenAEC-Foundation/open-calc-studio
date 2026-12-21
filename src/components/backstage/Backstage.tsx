@@ -97,7 +97,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
   const [activePanel, setActivePanel] = useState<string>("none");
   const [visible, setVisible] = useState(false);
   /** Open bidder dialog of a GAEB X84 export (#197); x83 only when the estimate has none embedded. */
-  const [gaebExport, setGaebExport] = useState<{ x83?: string; initial: GaebBidder } | null>(null);
+  const [gaebExport, setGaebExport] = useState<{ x83?: string; initial: GaebBidder; warnings: string[] } | null>(null);
   const [animating, setAnimating] = useState(false);
 
   useEffect(() => {
@@ -791,9 +791,10 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
       }
       const { exportGaebX84, bidderFromCompany } = await import('@/services/export/gaebX84Exporter');
       // Eerst controleren wat niet aan de inschrijver ligt (fase, versie, valuta), dan pas de inschrijver vragen.
-      exportGaebX84({ schedule, items, x83, bidder: { name: '-', street: '-', postalCode: '', city: '-' } });
+      // De waarschuwingen (geen prijs, andere hoeveelheid ...) staan dan al in hetzelfde venster, vóór Exporteren.
+      const { warnings } = exportGaebX84({ schedule, items, x83, bidder: { name: '-', street: '-', postalCode: '', city: '-' } });
       // An estimate without a company (an older file) offers the one from the preferences.
-      setGaebExport({ x83, initial: bidderFromCompany(withCompanyDefaults(companyInfo, settings.companyDefaults)) });
+      setGaebExport({ x83, warnings, initial: bidderFromCompany(withCompanyDefaults(companyInfo, settings.companyDefaults)) });
     } catch (err: any) {
       console.error('[Export GAEB X84] failed:', err);
       alert(t('exportPanel.exportFailed', { error: err?.message || err }));
@@ -824,7 +825,9 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
       const { exportGaebX84 } = await import('@/services/export/gaebX84Exporter');
       const result = exportGaebX84({ schedule, items, x83: pending.x83, bidder, appVersion: __APP_VERSION__ });
       const baseName = (schedule.gaebSource?.fileName || schedule.projectName || schedule.name || 'angebot').replace(/\.(x83|ifcCalc|ifcx|ocs)$/i, '');
-      await saveExportText(result.xml, result.warnings, `${baseName}.x84`, 'x84', uiText('export.gaebX84FileType', 'GAEB X84 bid'));
+      // Wat het venster al toonde, niet nog eens als melding na het opslaan.
+      const unseen = result.warnings.filter((w) => !pending.warnings.includes(w));
+      await saveExportText(result.xml, unseen, `${baseName}.x84`, 'x84', uiText('export.gaebX84FileType', 'GAEB X84 bid'));
     } catch (err: any) {
       console.error('[Export GAEB X84] failed:', err);
       alert(t('exportPanel.exportFailed', { error: err?.message || err }));
@@ -1133,6 +1136,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
             <GaebBidderDialog
               open={!!gaebExport}
               initial={gaebExport?.initial ?? { name: '', street: '', postalCode: '', city: '' }}
+              warnings={gaebExport?.warnings ?? []}
               onCancel={() => setGaebExport(null)}
               onConfirm={(bidder) => void finishGaebX84Export(bidder)}
             />

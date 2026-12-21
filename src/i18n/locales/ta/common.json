@@ -866,7 +866,8 @@
       "gaebCity": "நகரம்",
       "gaebExport": "ஏலத்தை ஏற்றுமதி செய்",
       "gaebBidderCheck": "ஏலம் இவரது பெயரில் சமர்ப்பிக்கப்படுகிறது:",
-      "gaebBidderChange": "மாற்று"
+      "gaebBidderChange": "மாற்று",
+      "gaebWarnings": "ஏற்றுமதி செய்வதற்கு முன் சரிபார்க்கவும்:"
     },
     "chat": {
       "apply": "மதிப்பீட்டில் பயன்படுத்து",

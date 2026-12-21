@@ -866,7 +866,8 @@
       "gaebCity": "শহর",
       "gaebExport": "দরপ্রস্তাব রপ্তানি করুন",
       "gaebBidderCheck": "দরপত্র জমা দেওয়া হচ্ছে যার নামে:",
-      "gaebBidderChange": "পরিবর্তন"
+      "gaebBidderChange": "পরিবর্তন",
+      "gaebWarnings": "এক্সপোর্ট করার আগে যাচাই করুন:"
     },
     "chat": {
       "apply": "প্রাক্কলনে প্রয়োগ করুন",

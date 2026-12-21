@@ -866,7 +866,8 @@
       "gaebCity": "Cidade",
       "gaebExport": "Exportar proposta",
       "gaebBidderCheck": "A proposta é apresentada em nome de:",
-      "gaebBidderChange": "Alterar"
+      "gaebBidderChange": "Alterar",
+      "gaebWarnings": "Verifique antes de exportar:"
     },
     "chat": {
       "apply": "Aplicar ao orçamento",

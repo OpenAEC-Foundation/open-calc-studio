@@ -866,7 +866,8 @@
       "gaebCity": "Város",
       "gaebExport": "Ajánlat exportálása",
       "gaebBidderCheck": "Az ajánlat benyújtója:",
-      "gaebBidderChange": "Módosítás"
+      "gaebBidderChange": "Módosítás",
+      "gaebWarnings": "Exportálás előtt ellenőrizze:"
     },
     "chat": {
       "apply": "Alkalmazás a költségvetésre",

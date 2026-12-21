@@ -866,7 +866,8 @@
       "gaebCity": "城市",
       "gaebExport": "导出报价",
       "gaebBidderCheck": "投标以以下名义提交:",
-      "gaebBidderChange": "更改"
+      "gaebBidderChange": "更改",
+      "gaebWarnings": "导出前请检查:"
     },
     "chat": {
       "apply": "应用到预算",

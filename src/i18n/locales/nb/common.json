@@ -866,7 +866,8 @@
       "gaebCity": "By",
       "gaebExport": "Eksporter tilbud",
       "gaebBidderCheck": "Tilbudet gis i navnet til:",
-      "gaebBidderChange": "Endre"
+      "gaebBidderChange": "Endre",
+      "gaebWarnings": "Kontroller før du eksporterer:"
     },
     "chat": {
       "apply": "Bruk i kalkylen",

@@ -866,7 +866,8 @@
       "gaebCity": "Город",
       "gaebExport": "Экспортировать предложение",
       "gaebBidderCheck": "Предложение подаётся от имени:",
-      "gaebBidderChange": "Изменить"
+      "gaebBidderChange": "Изменить",
+      "gaebWarnings": "Проверьте перед экспортом:"
     },
     "chat": {
       "apply": "Применить к смете",

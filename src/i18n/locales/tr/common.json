@@ -866,7 +866,8 @@
       "gaebCity": "Şehir",
       "gaebExport": "Teklifi dışa aktar",
       "gaebBidderCheck": "Teklif şu adla verilir:",
-      "gaebBidderChange": "Değiştir"
+      "gaebBidderChange": "Değiştir",
+      "gaebWarnings": "Dışa aktarmadan önce kontrol edin:"
     },
     "chat": {
       "apply": "Keşfe uygula",

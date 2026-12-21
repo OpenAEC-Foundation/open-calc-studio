@@ -866,7 +866,8 @@
       "gaebCity": "Місто",
       "gaebExport": "Експортувати пропозицію",
       "gaebBidderCheck": "Пропозиція подається від імені:",
-      "gaebBidderChange": "Змінити"
+      "gaebBidderChange": "Змінити",
+      "gaebWarnings": "Перевірте перед експортом:"
     },
     "chat": {
       "apply": "Застосувати до кошторису",

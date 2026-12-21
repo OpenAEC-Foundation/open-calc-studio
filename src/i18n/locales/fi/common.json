@@ -866,7 +866,8 @@
       "gaebCity": "Kaupunki",
       "gaebExport": "Vie tarjous",
       "gaebBidderCheck": "Tarjous annetaan seuraavan nimissä:",
-      "gaebBidderChange": "Muuta"
+      "gaebBidderChange": "Muuta",
+      "gaebWarnings": "Tarkista ennen vientiä:"
     },
     "chat": {
       "apply": "Käytä kustannusarvioon",

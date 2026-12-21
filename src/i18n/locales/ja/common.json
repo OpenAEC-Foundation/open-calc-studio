@@ -866,7 +866,8 @@
       "gaebCity": "市区町村",
       "gaebExport": "入札をエクスポート",
       "gaebBidderCheck": "入札は次の名義で提出されます:",
-      "gaebBidderChange": "変更"
+      "gaebBidderChange": "変更",
+      "gaebWarnings": "エクスポートする前に確認してください:"
     },
     "chat": {
       "apply": "積算に適用",

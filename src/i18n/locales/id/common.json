@@ -866,7 +866,8 @@
       "gaebCity": "Kota",
       "gaebExport": "Ekspor penawaran",
       "gaebBidderCheck": "Penawaran diajukan atas nama:",
-      "gaebBidderChange": "Ubah"
+      "gaebBidderChange": "Ubah",
+      "gaebWarnings": "Periksa sebelum mengekspor:"
     },
     "chat": {
       "apply": "Terapkan ke anggaran",

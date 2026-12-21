@@ -866,7 +866,8 @@
       "gaebCity": "Ciutat",
       "gaebExport": "Exporta l'oferta",
       "gaebBidderCheck": "L'oferta es presenta en nom de:",
-      "gaebBidderChange": "Canvia"
+      "gaebBidderChange": "Canvia",
+      "gaebWarnings": "Comprova abans d'exportar:"
     },
     "chat": {
       "apply": "Aplica al pressupost",

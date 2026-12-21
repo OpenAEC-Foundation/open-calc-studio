@@ -866,7 +866,8 @@
       "gaebCity": "Град",
       "gaebExport": "Извези понуду",
       "gaebBidderCheck": "Понуда се подноси у име:",
-      "gaebBidderChange": "Промени"
+      "gaebBidderChange": "Промени",
+      "gaebWarnings": "Проверите пре извоза:"
     },
     "chat": {
       "apply": "Примени на предрачун",

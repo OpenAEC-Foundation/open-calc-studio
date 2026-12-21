@@ -866,7 +866,8 @@
       "gaebCity": "शहर",
       "gaebExport": "प्रस्ताव निर्यात करें",
       "gaebBidderCheck": "बोली इस नाम से जमा की जाती है:",
-      "gaebBidderChange": "बदलें"
+      "gaebBidderChange": "बदलें",
+      "gaebWarnings": "एक्सपोर्ट करने से पहले जाँचें:"
     },
     "chat": {
       "apply": "अनुमान पर लागू करें",

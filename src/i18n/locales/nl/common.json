@@ -866,7 +866,8 @@
       "gaebCity": "Plaats",
       "gaebExport": "Aanbieding exporteren",
       "gaebBidderCheck": "De aanbieding gaat uit op naam van:",
-      "gaebBidderChange": "Wijzigen"
+      "gaebBidderChange": "Wijzigen",
+      "gaebWarnings": "Controleer voor je exporteert:"
     },
     "chat": {
       "apply": "Toepassen in begroting",

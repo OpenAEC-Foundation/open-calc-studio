@@ -866,7 +866,8 @@
       "gaebCity": "Ort",
       "gaebExport": "Exportera anbud",
       "gaebBidderCheck": "Anbudet lämnas i namnet på:",
-      "gaebBidderChange": "Ändra"
+      "gaebBidderChange": "Ändra",
+      "gaebWarnings": "Kontrollera innan du exporterar:"
     },
     "chat": {
       "apply": "Tillämpa i kalkylen",

@@ -124,6 +124,13 @@ describe('company details (#197 follow-up)', () => {
     expect(button('Export bid').disabled).toBe(true);
   });
 
+  it('the GAEB bid shows what the export will report before Export', async () => {
+    const full = { name: 'Bau GmbH', street: 'Hauptstr. 1', postalCode: '70327', city: 'Stuttgart' };
+    await act(async () => root.render(<GaebBidderDialog open initial={full} warnings={['9 items have no unit price.']} onCancel={vi.fn()} onConfirm={vi.fn()} />));
+    expect(document.querySelector('.gaeb-bidder-warnings')?.textContent).toContain('9 items have no unit price.');
+    expect(button('Export bid').disabled).toBe(false);
+  });
+
   it('exchange formats with one field get postcode and city together', () => {
     const rows = buildInschrijfstaatRows(createDefaultSchedule(), [], { ...defaultCompanyInfo, postalCode: '1234 AB', postalCity: 'Delft' });
     expect(rows[5][2]).toBe('1234 AB Delft');

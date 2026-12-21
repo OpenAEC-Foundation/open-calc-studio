@@ -868,7 +868,8 @@
       "gaebCity": "עיר",
       "gaebExport": "ייצוא הצעה",
       "gaebBidderCheck": "ההצעה מוגשת בשם:",
-      "gaebBidderChange": "שינוי"
+      "gaebBidderChange": "שינוי",
+      "gaebWarnings": "בדקו לפני הייצוא:"
     },
     "chat": {
       "apply": "החלה על האומדן",

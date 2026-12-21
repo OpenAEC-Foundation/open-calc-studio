@@ -867,7 +867,8 @@
       "gaebCity": "Oraș",
       "gaebExport": "Exportă oferta",
       "gaebBidderCheck": "Oferta se depune în numele:",
-      "gaebBidderChange": "Modifică"
+      "gaebBidderChange": "Modifică",
+      "gaebWarnings": "Verificați înainte de export:"
     },
     "chat": {
       "apply": "Aplicare în deviz",

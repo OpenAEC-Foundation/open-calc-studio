@@ -870,7 +870,8 @@
       "gaebCity": "المدينة",
       "gaebExport": "تصدير العرض",
       "gaebBidderCheck": "يُقدَّم العرض باسم:",
-      "gaebBidderChange": "تغيير"
+      "gaebBidderChange": "تغيير",
+      "gaebWarnings": "تحقق قبل التصدير:"
     },
     "chat": {
       "apply": "تطبيق على التقدير",

@@ -1004,7 +1004,8 @@
       "gaebCity": "Ort",
       "gaebExport": "Angebot exportieren",
       "gaebBidderCheck": "Das Angebot wird abgegeben im Namen von:",
-      "gaebBidderChange": "Ändern"
+      "gaebBidderChange": "Ändern",
+      "gaebWarnings": "Vor dem Export prüfen:"
     },
     "chat": {
       "apply": "In Kalkulation übernehmen",

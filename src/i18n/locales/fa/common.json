@@ -866,7 +866,8 @@
       "gaebCity": "شهر",
       "gaebExport": "خروجی پیشنهاد",
       "gaebBidderCheck": "پیشنهاد به نام این شخص ارائه می‌شود:",
-      "gaebBidderChange": "تغییر"
+      "gaebBidderChange": "تغییر",
+      "gaebWarnings": "پیش از خروجی گرفتن بررسی کنید:"
     },
     "chat": {
       "apply": "اعمال در برآورد",

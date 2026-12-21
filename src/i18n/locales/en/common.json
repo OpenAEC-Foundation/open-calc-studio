@@ -892,7 +892,8 @@
       "gaebCity": "City",
       "gaebExport": "Export bid",
       "gaebBidderCheck": "The bid is submitted in the name of:",
-      "gaebBidderChange": "Change"
+      "gaebBidderChange": "Change",
+      "gaebWarnings": "Check before you export:"
     },
     "chat": {
       "apply": "Apply to estimate",

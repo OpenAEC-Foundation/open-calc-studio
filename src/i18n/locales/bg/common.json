@@ -866,7 +866,8 @@
       "gaebCity": "Град",
       "gaebExport": "Експортиране на офертата",
       "gaebBidderCheck": "Офертата се подава от името на:",
-      "gaebBidderChange": "Промяна"
+      "gaebBidderChange": "Промяна",
+      "gaebWarnings": "Проверете преди експортиране:"
     },
     "chat": {
       "apply": "Приложи към сметката",

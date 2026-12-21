@@ -867,7 +867,8 @@
       "gaebCity": "ເມືອງ",
       "gaebExport": "ສົ່ງອອກໃບສະເໜີລາຄາ",
       "gaebBidderCheck": "ການສະເໜີລາຄາຍື່ນໃນນາມ:",
-      "gaebBidderChange": "ປ່ຽນ"
+      "gaebBidderChange": "ປ່ຽນ",
+      "gaebWarnings": "ກວດສອບກ່ອນສົ່ງອອກ:"
     },
     "chat": {
       "apply": "ນຳໃຊ້ກັບງົບປະມານ",

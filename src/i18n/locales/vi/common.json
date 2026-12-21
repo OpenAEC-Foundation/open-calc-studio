@@ -866,7 +866,8 @@
       "gaebCity": "Thành phố",
       "gaebExport": "Xuất chào giá",
       "gaebBidderCheck": "Hồ sơ dự thầu được nộp dưới tên:",
-      "gaebBidderChange": "Thay đổi"
+      "gaebBidderChange": "Thay đổi",
+      "gaebWarnings": "Kiểm tra trước khi xuất:"
     },
     "chat": {
       "apply": "Áp dụng vào dự toán",

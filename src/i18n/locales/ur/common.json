@@ -866,7 +866,8 @@
       "gaebCity": "شہر",
       "gaebExport": "پیشکش برآمد کریں",
       "gaebBidderCheck": "پیشکش اس کے نام پر جمع کی جاتی ہے:",
-      "gaebBidderChange": "تبدیل کریں"
+      "gaebBidderChange": "تبدیل کریں",
+      "gaebWarnings": "برآمد کرنے سے پہلے جانچ لیں:"
     },
     "chat": {
       "apply": "تخمینے پر لاگو کریں",

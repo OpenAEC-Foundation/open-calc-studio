@@ -866,7 +866,8 @@
       "gaebCity": "Bandar",
       "gaebExport": "Eksport tawaran",
       "gaebBidderCheck": "Bida dikemukakan atas nama:",
-      "gaebBidderChange": "Tukar"
+      "gaebBidderChange": "Tukar",
+      "gaebWarnings": "Semak sebelum mengeksport:"
     },
     "chat": {
       "apply": "Guna pada anggaran",
