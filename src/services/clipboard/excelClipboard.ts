@@ -4,6 +4,7 @@
  */
 import type { CostItem } from '@/types/costModel';
 import { regelHours } from '@/services/calculation/labourHours';
+import { priceIsHourlyRate, regelHourlyRate } from '@/services/calculation/regelParts';
 import i18next from 'i18next';
 import { resourceTypeLabel } from '@/components/grid/resourceTypeLabel';
 import { decimalSeparator, formatNumber as fmtNumber, formatCurrency as fmtCurrency } from '@/utils/formatting';
@@ -56,7 +57,13 @@ function getCellValue(item: CostItem, key: string): string {
  * Extract the display value of a grid cell given an item and column key.
  * Mirrors the logic in GridCell's getValue() but as a standalone utility.
  */
-export function getGridCellDisplayValue(item: CostItem, colKey: string, postHours?: Map<string, number>): string {
+export function getGridCellDisplayValue(
+  item: CostItem,
+  colKey: string,
+  postHours?: Map<string, number>,
+  /** Alleen in UI-2: uurlonen per groep, zodat Prijs het uurloon geeft zoals de cel (#173). */
+  wpRates?: Record<string, number>,
+): string {
   const rt = item.rowType;
   const isRegel = rt === 'regel';
   const isBgr = rt === 'begrotingspost';
@@ -115,6 +122,7 @@ export function getGridCellDisplayValue(item: CostItem, colKey: string, postHour
     case 'verrekenbaar':
       return rt === 'chapter' ? (item.verrekenbaar ?? '') : '';
     case 'normUnitPrice':
+      if (isRegel && wpRates && priceIsHourlyRate(item)) return formatCurrency(regelHourlyRate(item, wpRates) ?? null);
       return isRegel ? formatCurrency(item.normUnitPrice) : '';
     case 'unitPrice':
       return (isRegel || isBwk || isBgr) ? formatCurrency(item.unitPrice) : '';

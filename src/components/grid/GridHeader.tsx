@@ -7,6 +7,7 @@ import { ColumnHeaderMenu } from './ColumnHeaderMenu';
 import type { GridColumn } from '@/types/costModel';
 import { getGridCellDisplayValue } from '@/services/clipboard/excelClipboard';
 import { getScopedPostHours } from '@/services/grid/postHours';
+import { effectiveTarieven } from '@/services/calculation/calculator';
 
 export const GridHeader: React.FC = () => {
   // useTranslation zorgt óók voor een herrender bij taalwissel, zodat
@@ -76,9 +77,11 @@ export const GridHeader: React.FC = () => {
     const isDesc = col.key === 'description';
     let widest = 0;
     ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-    const postHours = getScopedPostHours(useAppStore.getState().items, useAppStore.getState().schedule);
+    const { items, schedule } = useAppStore.getState();
+    const postHours = getScopedPostHours(items, schedule);
+    const wpRates = gridView === 'wpcalc' ? effectiveTarieven(schedule) : undefined;
     for (const item of useAppStore.getState().getGridRows()) {
-      const text = getGridCellDisplayValue(item, col.key, postHours);
+      const text = getGridCellDisplayValue(item, col.key, postHours, wpRates);
       if (!text) continue;
       // Omschrijving: inspringing per niveau plus ruimte voor de inklapknop.
       const indent = isDesc ? (item.depth ?? 0) * 16 + 4 + 18 : 0;
@@ -88,7 +91,7 @@ export const GridHeader: React.FC = () => {
     widest = Math.max(widest, ctx.measureText(col.abbr ? `${col.label} (${col.abbr})` : col.label).width);
     const padding = 4 + 4 + 2; // celopvulling links en rechts, plus de rand
     setColumnWidth(col, Math.min(600, Math.ceil(widest + padding)));
-  }, [columns, setColumnWidth]);
+  }, [columns, setColumnWidth, gridView]);
 
   const zichtbareKeys = columns.filter((c) => !isHidden(c)).map((c) => c.key);
 

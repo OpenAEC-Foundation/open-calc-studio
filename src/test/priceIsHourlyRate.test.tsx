@@ -15,6 +15,8 @@ import { priceAddsToRate, priceIsHourlyRate, regelParts } from '@/services/calcu
 import type { CostItem } from '@/types/costModel';
 import { askHourLine, convertToHourLine, withHourLineEdit } from '@/components/grid/hourLineChoice';
 import i18next from '@/i18n/config';
+import { getGridCellNumber, summarizeCellSelection } from '@/services/grid/cellValue';
+import { getGridCellDisplayValue } from '@/services/clipboard/excelClipboard';
 
 const initial = useAppStore.getState();
 const s = () => useAppStore.getState();
@@ -304,6 +306,35 @@ describe('UI-2 hour line: the paths Fable found (#173)', () => {
     const id = mk({ resourceType: 'arbeid', unit: 'uren' });
     expect(item(id).tariefGroep).toBe('A');
     expect(item(id).normQuantity).toBe(1);
+  });
+});
+
+describe('UI-2 copy and selection sum take the wage the Price cell shows (#173)', () => {
+  const rates = () => effectiveTarieven(s().schedule);
+
+  it('copying gives the wage; without the UI-2 rates it stays the stored price', () => {
+    expect(getGridCellNumber(item(line), 'normUnitPrice', undefined, undefined, rates())).toBe(groupA());
+    expect(getGridCellNumber(item(line), 'normUnitPrice')).toBeNull();
+    expect(getGridCellDisplayValue(item(line), 'normUnitPrice', undefined, rates())).toContain(String(groupA()));
+    expect(getGridCellDisplayValue(item(line), 'normUnitPrice')).not.toContain(String(groupA()));
+  });
+
+  it('the selection sum counts the wage once', () => {
+    const col = colOf('normUnitPrice');
+    const sum = summarizeCellSelection([item(line)], columns(), { row: 0, col }, { row: 0, col }, undefined, undefined, rates());
+    expect(sum.count).toBe(1);
+    expect(sum.sum).toBe(groupA());
+    expect(sum.currency).toBe(true);
+  });
+
+  it('an own wage is copied as the own wage', () => {
+    s().updateItem(line, 'labourRate', 71.5);
+    expect(getGridCellNumber(item(line), 'normUnitPrice', undefined, undefined, rates())).toBe(71.5);
+  });
+
+  it('a line with a price and a wage keeps its price', () => {
+    s().updateItem(line, 'normUnitPrice', 5);
+    expect(getGridCellNumber(item(line), 'normUnitPrice', undefined, undefined, rates())).toBe(5);
   });
 });
 

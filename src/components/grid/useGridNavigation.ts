@@ -3,6 +3,7 @@ import { useAppStore } from '@/state/appStore';
 import { columnFieldKey, getColumnsForView, hiddenByQuantityToggle, isCellEditable, isColumnHidden } from './gridConstants';
 import type { CostItem, CostUnit } from '@/types/costModel';
 import { priceIsHourlyRate } from '@/services/calculation/regelParts';
+import { effectiveTarieven } from '@/services/calculation/calculator';
 import { copyItemsToExcel, getGridCellDisplayValue, tsvCell } from '@/services/clipboard/excelClipboard';
 import { getScopedPostHours } from '@/services/grid/postHours';
 import { isFooterRow } from '@/services/grid/gridRows';
@@ -56,7 +57,10 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
           const maxCol = Math.max(cellSelectionStart.col, cellSelectionEnd.col);
 
           const lines: string[] = [];
-          const postHours = getScopedPostHours(useAppStore.getState().items, useAppStore.getState().schedule);
+          const { items: allItems, schedule } = useAppStore.getState();
+          const postHours = getScopedPostHours(allItems, schedule);
+          // UI-2: Prijs op een regel met uurloon is het uurloon, ook op het klembord (#173).
+          const wpRates = gridView === 'wpcalc' ? effectiveTarieven(schedule) : undefined;
           for (let r = minRow; r <= maxRow; r++) {
             if (r < 0 || r >= visible.length) continue;
             const item = visible[r];
@@ -64,7 +68,7 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
             const cells: string[] = [];
             for (let c = minCol; c <= maxCol; c++) {
               if (c < 0 || c >= columns.length) { cells.push(''); continue; }
-              cells.push(tsvCell(getGridCellDisplayValue(item, columns[c].key, postHours)));
+              cells.push(tsvCell(getGridCellDisplayValue(item, columns[c].key, postHours, wpRates)));
             }
             lines.push(cells.join('\t'));
           }
