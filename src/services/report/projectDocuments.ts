@@ -15,7 +15,9 @@ import type { ReportContext } from '@/i18n/reportI18n';
 import { computeKostprijsBreakdown } from '@/services/calculation/calculator';
 import { measurementDecimalsOf, measurementDisplayDecimals } from '@/services/measurement/measurementLines';
 import { measurementSheetLines } from '@/services/measurement/measurementSheet';
-import { amountInWordsEs } from './amountInWordsEs';
+import { amountInWordsEs, toCents } from './amountInWordsEs';
+
+export { toCents };
 
 import type { ProjectDocumentView } from './projectDocumentViews';
 
@@ -205,15 +207,17 @@ export function buildProjectDocument(
     }
     posts++;
     if (view === 'cuadroPrecios1') {
-      rows.push({ kind: 'item', depth, cells: [item.code, ctx.unit(item.unit), item.description, fmt.money(item.unitPrice)] });
-      rows.push({ kind: 'words', depth, cells: ['', '', amountInWordsEs(item.unitPrice, currency), ''] });
+      // Eén keer op centen afronden: cijfers en letters moeten precies gelijk zijn.
+      const price = toCents(item.unitPrice);
+      rows.push({ kind: 'item', depth, cells: [item.code, ctx.unit(item.unit), item.description, fmt.money(price)] });
+      rows.push({ kind: 'words', depth, cells: ['', '', amountInWordsEs(price, currency), ''] });
       return;
     }
     rows.push({ kind: 'item', depth, cells: [item.code, ctx.unit(item.unit), item.description, ''] });
     for (const part of priceParts(item, items)) {
       rows.push({ kind: 'part', depth, cells: ['', '', t(PART_LABELS[part.key]), fmt.money(part.amount)] });
     }
-    rows.push({ kind: 'itemTotal', depth, cells: ['', '', t('projectDocs.itemTotal'), fmt.money(item.unitPrice)] });
+    rows.push({ kind: 'itemTotal', depth, cells: ['', '', t('projectDocs.itemTotal'), fmt.money(toCents(item.unitPrice))] });
     rows.push({ kind: 'spacer', depth, cells: ['', '', '', ''] });
   };
   tree.forEach((node) => visit(node, 0));
@@ -235,18 +239,19 @@ const PART_LABELS: Record<PricePart['key'], string> = {
  * Zonder hoeveelheid valt er niets te delen: dan alleen het totaal.
  */
 export function priceParts(post: CostItem, items: readonly CostItem[]): PricePart[] {
-  const quantity = post.quantity ?? 0;
+  // Een bewakingspost telt de bedragen van zijn regels als prijs op: niet delen.
+  const quantity = post.rowType === 'bewakingspost' ? 1 : post.quantity ?? 0;
   if (!quantity) return [];
   const rows = descendants(items, post.id);
-  const breakdown = computeKostprijsBreakdown(rows.length ? rows : [post]);
-  const cents = (value: number) => Math.round(value * 100) / 100;
+  const breakdown = computeKostprijsBreakdown([post, ...rows]);
+  const cents = toCents;
   const parts: PricePart[] = [
     { key: 'labour', amount: cents(breakdown.loon / quantity) },
     { key: 'equipment', amount: cents(breakdown.materieel / quantity) },
     { key: 'material', amount: cents(breakdown.materiaal / quantity) },
   ];
   const known = parts.reduce((sum, part) => sum + part.amount, 0);
-  const rest = cents(cents(post.unitPrice) - known);
+  const rest = cents(toCents(post.unitPrice) - known);
   // Hooguit een halve cent per afgerond deel: dat is afronding, geen eigen
   // kostensoort. Die gaat naar het grootste deel in plaats van een regel
   // "Resto de obra -0,01".

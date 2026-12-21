@@ -423,6 +423,21 @@
                 "enum": [
                   "afmetingenstaat"
                 ]
+              },
+              {
+                "enum": [
+                  "presupuestoMediciones"
+                ]
+              },
+              {
+                "enum": [
+                  "cuadroPrecios1"
+                ]
+              },
+              {
+                "enum": [
+                  "cuadroPrecios2"
+                ]
               }
             ]
           }

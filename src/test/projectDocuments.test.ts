@@ -5,7 +5,7 @@ import { useAppStore } from '@/state/appStore';
 import { loadLocale } from '@/i18n/config';
 import { makeReportContext } from '@/i18n/reportI18n';
 import { amountInWordsEs, integerInWordsEs } from '@/services/report/amountInWordsEs';
-import { buildProjectDocument, priceParts, type ProjectDocument } from '@/services/report/projectDocuments';
+import { buildProjectDocument, priceParts, toCents, type ProjectDocument } from '@/services/report/projectDocuments';
 import { countryHasProjectDocuments, isProjectDocumentView } from '@/services/report/projectDocumentViews';
 import { projectDocumentFor } from '@/services/print/reportRequest';
 import { printHtmlNow } from '@/services/print/printService';
@@ -39,6 +39,12 @@ describe('amount in Spanish words', () => {
 
   it('rounds to cents first', () => {
     expect(amountInWordsEs(9.999, 'EUR')).toBe('DIEZ EUROS');
+    // Half a cent the way the figures show it (1.005 * 100 is 100.49999…).
+    expect(amountInWordsEs(1.005, 'EUR')).toBe('UN EURO CON UN CÉNTIMO');
+    expect(toCents(1.005)).toBe(1.01);
+    expect(toCents(0.145)).toBe(0.15);
+    expect(toCents(1e-7)).toBe(0);
+    expect(toCents(-2.675)).toBe(-2.67);
     expect(integerInWordsEs(16)).toBe('dieciséis');
     expect(integerInWordsEs(22)).toBe('veintidós');
   });
@@ -158,6 +164,19 @@ describe('project documents (#161)', () => {
     const parts = priceParts(item(p), s().items);
     expect(parts.map((x) => x.key)).toEqual(['labour', 'material']);
     expect(parts.reduce((sum, x) => sum + x.amount, 0)).toBeCloseTo(Math.round(item(p).unitPrice * 100) / 100, 6);
+  });
+
+  it('price list no. 2: a post on its own price with only a text row under it is still split', () => {
+    s().setItems([]);
+    const ch = s().addChapter(null);
+    const p = s().addItem(ch);
+    s().updateItem(p, 'quantity', 10);
+    s().updateItem(p, 'laborPrice', 20);
+    s().updateItem(p, 'normUnitPrice', 5);
+    s().addTekstregel(p);
+    const parts = priceParts(item(p), s().items);
+    expect(parts.find((x) => x.key === 'labour')?.amount).toBe(20);
+    expect(parts.some((x) => x.key === 'rest')).toBe(false);
   });
 
   it('price list no. 2: without a quantity only the total', () => {

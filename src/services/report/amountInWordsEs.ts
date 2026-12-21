@@ -50,9 +50,20 @@ export function integerInWordsEs(n: number): string {
   return parts.join(' ');
 }
 
+/**
+ * Op centen afgerond zoals de cijfers het tonen: via de exponent, niet x * 100
+ * (1,005 * 100 is 100,4999…, dus 1,005 zou anders 1,00 worden).
+ */
+export function toCents(value: number): number {
+  if (!Number.isFinite(value)) return 0;
+  const text = String(value);
+  if (text.includes('e')) return Math.round(value * 100) / 100;
+  return Number(`${Math.round(Number(`${text}e2`))}e-2`);
+}
+
 /** Een bedrag in woorden met de munt: euro, peso, dollar; een andere munt met zijn code. */
 export function amountInWordsEs(amount: number, currency: string = 'EUR'): string {
-  const cents = Math.round(Math.abs(amount) * 100);
+  const cents = Math.round(toCents(Math.abs(amount)) * 100);
   const whole = Math.floor(cents / 100);
   const fraction = cents % 100;
   const sign = amount < 0 && cents > 0 ? 'menos ' : '';

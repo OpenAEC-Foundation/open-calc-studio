@@ -61,7 +61,8 @@ export default function RapportageTab() {
   const [showProps, setShowProps] = useState(false);
   // Spaanse projectdocumenten (#161): één knop met een lijst, alleen bij Spanje en Mexico.
   // De lijst staat in een portal: het lint knipt alles af wat eronder uitsteekt.
-  const showProjectDocuments = countryHasProjectDocuments(schedule.country);
+  // Ook als zo'n document nog gekozen is na een landwissel: anders blijft het zonder knop in beeld.
+  const showProjectDocuments = countryHasProjectDocuments(schedule.country) || isProjectDocumentView(reportView);
   const [docsPos, setDocsPos] = useState<{ top: number; left: number } | null>(null);
   const docsWrapRef = useRef<HTMLDivElement>(null);
   const docsMenuRef = useRef<HTMLDivElement>(null);
