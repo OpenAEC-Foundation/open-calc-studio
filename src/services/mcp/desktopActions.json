@@ -7687,6 +7687,12 @@
                   }
                 ]
               },
+              "tutorialsDone": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
               "companyDefaults": {
                 "type": "object",
                 "properties": {
@@ -8119,6 +8125,12 @@
                     ]
                   }
                 ]
+              },
+              "tutorialsDone": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
               },
               "companyDefaults": {
                 "type": "object",
