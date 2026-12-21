@@ -1,7 +1,7 @@
 import { useAppStore } from '@/state/appStore';
 import { isTauriEnvironment, nativeDialogDefaultPath } from '@/services/file/nativeFileService';
 import { exportPdf } from '@/services/mcp/apiExports';
-import { printBudget } from '@/services/print/printService';
+import { printBudget, printHtmlNow } from '@/services/print/printService';
 import { uiText } from '@/i18n/uiText';
 import type { ReportView } from '@/state/slices/uiSlice';
 
@@ -33,4 +33,15 @@ export async function outputCurrentReport(mode: 'print' | 'export', view?: Repor
   await exportPdf({ outputPath, reportView });
   const { openPath } = await import('@tauri-apps/plugin-opener');
   await openPath(outputPath);
+}
+
+/**
+ * The current report as print HTML, at once: for the browser's own print in the
+ * web version, which does not wait (#207). Null when there is nothing to hand
+ * over: no estimate open, or a report that only the desktop application makes.
+ */
+export function currentReportHtml(): string | null {
+  const state = useAppStore.getState();
+  if (!state.documents.some(doc => doc.id === state.activeDocumentId) || state.reportView === 'offerte') return null;
+  return printHtmlNow(state.schedule, state.items, state.reportView, state.reportShowQuantities, state.companyInfo, state.pageOrientation, state.pageSize);
 }

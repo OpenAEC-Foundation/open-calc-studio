@@ -63,6 +63,14 @@ export function useKeyboardShortcuts(options: { onOpenSettings?: () => void } = 
       const isInInput = !!target?.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]');
       const inDialog = !!target?.closest('[role="dialog"], [role="alertdialog"], .modal-dialog, .backstage-overlay');
       const inGrid = !!target?.closest('.cost-grid-wrapper') && ['grid', 'viewer3d'].includes(useAppStore.getState().activeContentTab);
+      // Ctrl+P prints the chosen report wherever the cursor is, also in a dialog.
+      // Left to the browser it prints the screen (#207). Same route as the print
+      // button in the ribbon: with the report options (quantities, company details, paper).
+      if (ctrl && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'p') {
+        e.preventDefault();
+        import('../services/report/reportOutput').then(({ outputCurrentReport }) => outputCurrentReport('print')).catch(error => alert(String(error)));
+        return;
+      }
       // Text editors own undo and clipboard; dialogs own their keyboard scope.
       if (inDialog || (isInInput && ctrl && ['z', 'y'].includes(e.key.toLowerCase()))) return;
 
@@ -129,10 +137,6 @@ export function useKeyboardShortcuts(options: { onOpenSettings?: () => void } = 
       } else if (ctrl && !e.altKey && e.key === ',' && openSettings.current) {
         e.preventDefault();
         openSettings.current();
-      } else if (letter('p')) {
-        e.preventDefault();
-        // Dezelfde route als de printknop in het lint: met de rapportopties (hoeveelheden, bedrijfsgegevens, papier).
-        import('../services/report/reportOutput').then(({ outputCurrentReport }) => outputCurrentReport('print')).catch(error => alert(String(error)));
       } else if (ctrl && e.key === 'Enter' && inGrid && !isInInput) {
         e.preventDefault();
         // Nieuwe regel direct onder het actieve item — op identiteit, en via

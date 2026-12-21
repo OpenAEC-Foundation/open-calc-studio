@@ -302,6 +302,11 @@ export function MobileWorkspace() {
     if (id) setEditingId(id);
   }
 
+  /** The report last chosen under Reports, with its paper size and logos: the same route as Ctrl+P. */
+  function printReport() {
+    import('@/services/report/reportOutput').then(({ outputCurrentReport }) => outputCurrentReport('print')).catch(error => alert(String(error)));
+  }
+
   return <div className="mobile-workspace">
     <header className="mobile-header">
       <div className="mobile-brand"><img src={appIcon} alt="" /><div><strong>Open Calc Studio <small>v{__APP_VERSION__}</small></strong><small>{t('mobile.subtitle')}</small></div>{/* Bewust Engels: het paneel van het gedeelde script is Engelstalig en verwijst naar "Statistics". */}{statistics && <button type="button" className="mobile-statistics" aria-controls="analytics-consent" aria-expanded={statistics.expanded} onClick={statistics.toggle}>Statistics</button>}</div>
@@ -312,6 +317,7 @@ export function MobileWorkspace() {
         <button type="button" onClick={newFile}>{t('mobile.new')}</button>
         <button type="button" onClick={() => void openFile()}>{t('open')}</button>
         <button type="button" className="mobile-primary" disabled={!activeDoc} onClick={() => void saveFile()}>{t('save')}</button>
+        <button type="button" disabled={!activeDoc} onClick={printReport}>{t('print')}</button>
         {activeDoc?.hostFile?.readOnly && <button type="button" onClick={() => void saveFileAs()}>{t('saveAs')}</button>}
       </div>
     </header>
