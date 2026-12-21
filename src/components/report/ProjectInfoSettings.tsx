@@ -97,7 +97,6 @@ export const ProjectInfoSettings: React.FC = () => {
 
   const currency = safeCurrency(schedule.currency);
   const money = (v: number) => `${currencySymbol(currency)} ${formatCurrency(v, currency)}`;
-  const projectSummary = [schedule.projectName, schedule.projectNumber, schedule.client].filter(v => v?.trim()).join(' · ');
   const figuresSummary = projectProperties.filter(p => p.value != null && p.value > 0).map(p => `${p.name} ${formatNumber(p.value)} ${p.unit}`.trim()).join(' · ');
 
   return (
@@ -113,7 +112,7 @@ export const ProjectInfoSettings: React.FC = () => {
         </div>
       </div>
 
-      <ProjectDataCard id="project" icon={projectIcon} title={t('project')} summary={projectSummary} defaultOpen>
+      <ProjectDataCard id="project" icon={projectIcon} title={t('project')} defaultOpen>
         <div style={{ marginBottom: 10 }}>
           <label className="prop-label" htmlFor="pd-project-name">{t('projectName')}</label>
           <input id="pd-project-name" className="prop-input" value={schedule.projectName} onChange={(e) => setSchedule({ projectName: e.target.value })} placeholder={t('projectName')} />

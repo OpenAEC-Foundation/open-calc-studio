@@ -4,7 +4,7 @@ import { rememberCompany } from '@/services/company/rememberCompany';
 import { useAppStore } from '@/state/appStore';
 import { CompanyFields } from '@/components/common/CompanyFields';
 import {
-  COMPANY_DEFAULT_FIELDS, companyDefaultsOf, companyPostal, hasCompanyDetails, withCompanyDefaults,
+  COMPANY_DEFAULT_FIELDS, companyDefaultsOf, hasCompanyDetails, withCompanyDefaults,
   type CompanyDefaults,
 } from '@/services/company/companyDetails';
 import { ProjectDataCard, companyIcon } from './ProjectDataCard';
@@ -39,9 +39,8 @@ export function CompanyDetailsCard() {
     state.updateDocument(state.activeDocumentId, { isModified: true });
   };
 
-  const summary = [companyInfo.name?.trim(), companyPostal(companyInfo).city].filter(Boolean).join(' · ');
   return (
-    <ProjectDataCard id="company" icon={companyIcon} title={t('projectInfo.yourCompany')} summary={summary} defaultOpen={false}>
+    <ProjectDataCard id="company" icon={companyIcon} title={t('projectInfo.yourCompany')} defaultOpen={false}>
       {/* Saved to the preferences on leaving the fields, not on every key. */}
       <div onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) remember(); }}>
         <CompanyFields value={companyDefaultsOf(companyInfo)} onChange={save} />
