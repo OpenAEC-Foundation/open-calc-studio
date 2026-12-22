@@ -118,9 +118,9 @@ describe('more project documents (#161)', () => {
     expect(labels.some((l) => l.startsWith('IVA'))).toBe(true);
     const grand = doc.rows.find((r) => r.kind === 'grandTotal')!;
     expect(parse(grand.cells[2])).toBeCloseTo(getGrandTotal(s().items), 2);
-    // Every amount above the grand total adds up to it.
+    // Every amount above the grand total adds up to it, to the cent, as printed.
     const above = doc.rows.slice(1, doc.rows.indexOf(grand)).filter((r) => r.kind === 'line' || r === doc.rows[1]);
-    expect(above.reduce((sum, r) => sum + parse(r.cells[2]), 0)).toBeCloseTo(parse(grand.cells[2]), 1);
+    expect(above.reduce((sum, r) => sum + parse(r.cells[2]), 0)).toBeCloseTo(parse(grand.cells[2]), 2);
     expect(doc.rows[doc.rows.length - 1].cells[1]).toContain(amountInWordsEs(toCents(getGrandTotal(s().items)), 'EUR'));
   });
 
@@ -146,6 +146,36 @@ describe('more project documents (#161)', () => {
     const doc = build('justificacionPrecios');
     expect(kinds(doc)).toEqual(['chapter', 'item', 'part', 'part', 'itemTotal', 'spacer']);
     expect(doc.rows.find((r) => r.kind === 'itemTotal')!.cells[5]).toBe('50,00');
+  });
+
+  it('a line with a price and a wage on a norm is material plus labour in hours', () => {
+    s().updateItem(material, 'normQuantity', 0.4);
+    s().updateItem(material, 'laborPrice', 25);
+    const m = item(material);
+    const wage = m.laborPrice!;
+    const norm = m.normQuantity! / (m.normFactor || 1);
+    const just = build('justificacionPrecios');
+    const labourRow = just.rows.find((r) => r.cells[2] === 'Arena · Mano de obra')!;
+    // 3 units × 0.4 h = 1.2 h for 10 m³ = 0.12 h per m³ at the hourly wage.
+    expect(labourRow.cells[3]).toBe('0,120');
+    expect(labourRow.cells[4]).toBe(money(wage / norm));
+    expect(just.rows.find((r) => r.kind === 'itemTotal')!.cells[5]).toBe(money(item(post).unitPrice));
+    expect(just.rows.some((r) => r.cells[2] === 'Resto de obra')).toBe(false);
+    const list = build('listadoRecursos');
+    const material2 = list.rows.find((r) => r.cells[2] === 'Arena' && r.cells[4] === '15,50')!;
+    expect(material2.cells[5]).toBe(money(3 * 15.5));
+    const labour2 = list.rows.find((r) => r.cells[2] === 'Arena' && r !== material2)!;
+    expect(labour2.cells[3]).toBe('1,20');
+    expect(labour2.cells[5]).toBe(money(3 * wage));
+  });
+
+  it('price justification: what the lines leave unexplained shows as a rest', () => {
+    s().updateItem(material, 'quantity', 0);
+    s().updateItem(post, 'materialPrice', 50);
+    const doc = build('justificacionPrecios');
+    const price = item(post).unitPrice;
+    const shown = doc.rows.filter((r) => r.kind === 'line' || r.kind === 'part').reduce((sum, r) => sum + parse(r.cells[5]), 0);
+    expect(shown).toBeCloseTo(Math.round(price * 100) / 100, 2);
   });
 
   it('resource list: resources added up per kind, with a total', () => {

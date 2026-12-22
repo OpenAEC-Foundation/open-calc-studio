@@ -317,7 +317,8 @@ function summaryDocument(doc: DocContext): ProjectDocument {
   ];
   const percent = new Intl.NumberFormat(ctx.intlLocale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const rows: ProjectDocumentRow[] = [];
-  const directCosts = tree.reduce((sum, node) => sum + node.item.total, 0);
+  // Op papier telt alles op zoals het er staat: elk bedrag op centen, de totalen uit die bedragen.
+  const directCosts = toCents(tree.reduce((sum, node) => sum + toCents(node.item.total), 0));
   const share = (amount: number) => (directCosts ? percent.format(amount / directCosts * 100) : '');
 
   for (const node of tree) {
@@ -336,10 +337,10 @@ function summaryDocument(doc: DocContext): ProjectDocument {
   const taxes = tail.filter(isTax);
   const rate = (item: CostItem) => (item.rowType === 'staart_afronding' || item.staartPercentage == null ? '' : percent.format(item.staartPercentage));
   const tailRow = (item: CostItem): ProjectDocumentRow =>
-    ({ kind: 'line', depth: 0, cells: ['', item.description, fmt.money(item.total), rate(item)] });
+    ({ kind: 'line', depth: 0, cells: ['', item.description, fmt.money(toCents(item.total)), rate(item)] });
 
-  const exclTax = directCosts + markups.reduce((sum, item) => sum + item.total, 0);
-  const total = exclTax + taxes.reduce((sum, item) => sum + item.total, 0);
+  const exclTax = toCents(directCosts + markups.reduce((sum, item) => sum + toCents(item.total), 0));
+  const total = toCents(exclTax + taxes.reduce((sum, item) => sum + toCents(item.total), 0));
   const pemKind: ProjectDocumentRowKind = tail.length ? 'chapterTotal' : 'grandTotal';
   rows.push({ kind: pemKind, depth: 0, cells: ['', t('projectDocs.total'), fmt.money(directCosts), ''] });
   rows.push(...markups.map(tailRow));
@@ -359,11 +360,38 @@ function priceComponents(items: readonly CostItem[], post: CostItem): CostItem[]
   return items.filter((item) => item.parentId === post.id && (item.rowType === 'regel' || isPost(item)));
 }
 
-/** Hoeveel van het middel een regel in totaal gebruikt en tegen welke prijs; samen precies het regelbedrag. */
-function resourceUse(item: CostItem): { quantity: number; price: number } {
-  if (item.rowType !== 'regel') return { quantity: item.quantity ?? 0, price: item.unitPrice };
+interface ResourceUse { group: ResourceGroup; labourPart: boolean; quantity: number; price: number; amount: number }
+
+/**
+ * Welke middelen een regel in totaal gebruikt, met hoeveelheid en prijs;
+ * samen precies het regelbedrag. Een regel met zowel een prijs als loon is
+ * twee middelen: het materiaal (of materieel) en de arbeid. Heeft het loon
+ * een norm, dan telt de arbeid in uren tegen het uurloon.
+ */
+function resourceUses(item: CostItem): ResourceUse[] {
+  const group = resourceGroup(item);
+  if (item.rowType !== 'regel') {
+    return [{ group, labourPart: false, quantity: item.quantity ?? 0, price: item.unitPrice, amount: item.total }];
+  }
   const parts = regelParts(item);
-  return { quantity: (item.quantity ?? 0) * parts.yieldPerUnit, price: parts.resourcePrice };
+  const quantity = item.quantity ?? 0;
+  if (!parts.direct) return [{ group, labourPart: false, quantity: quantity * parts.yieldPerUnit, price: parts.resourcePrice, amount: item.total }];
+  const price = item.normUnitPrice ?? 0;
+  const wage = item.laborPrice ?? 0;
+  const norm = (item.normQuantity ?? 0) / (item.normFactor || 1);
+  // Een arbeidsregel is één middel: met een norm in uren, de prijs per uur volgt uit het bedrag.
+  if (group === 'labour') {
+    const hours = norm && wage ? quantity * norm : quantity;
+    return [{ group, labourPart: false, quantity: hours, price: hours ? item.total / hours : price + wage, amount: item.total }];
+  }
+  const uses: ResourceUse[] = [];
+  if (price) uses.push({ group, labourPart: false, quantity, price, amount: parts.purchaseAmount });
+  if (wage) {
+    uses.push(norm
+      ? { group: 'labour', labourPart: group !== 'labour', quantity: quantity * norm, price: wage / norm, amount: parts.labourAmount }
+      : { group: 'labour', labourPart: group !== 'labour', quantity, price: wage, amount: parts.labourAmount });
+  }
+  return uses;
 }
 
 /**
@@ -383,6 +411,7 @@ function justificationDocument(doc: DocContext): ProjectDocument {
     { key: 'amount', label: t('columns.amount'), widthMm: 22, align: 'right' },
   ];
   const yieldFormat = new Intl.NumberFormat(ctx.intlLocale, { minimumFractionDigits: 3, maximumFractionDigits: 4 });
+  // Elk middel van een regel apart: materiaal en arbeid, de arbeid in uren als er een norm is.
   const rows: ProjectDocumentRow[] = [];
   let posts = 0;
   const visit = (node: Node, depth: number) => {
@@ -400,25 +429,30 @@ function justificationDocument(doc: DocContext): ProjectDocument {
     // Een bewakingspost telt de bedragen van zijn regels als prijs op: niet delen.
     const perUnit = item.rowType === 'bewakingspost' && childTotal !== 0 ? 1 : item.quantity ?? 0;
     let explained = 0;
+    let printed = 0;
     if (perUnit && components.length) {
       for (const component of components) {
-        const use = resourceUse(component);
-        const amount = toCents(component.total / perUnit);
-        explained += amount;
-        rows.push({ kind: 'line', depth, cells: [
-          component.code, ctx.unit(component.unit), component.description,
-          yieldFormat.format(use.quantity / perUnit), fmt.money(use.price), fmt.money(amount),
-        ] });
+        for (const use of resourceUses(component)) {
+          const amount = toCents(use.amount / perUnit);
+          explained += amount;
+          printed++;
+          const label = use.labourPart ? `${component.description} · ${t('columns.labour')}` : component.description;
+          rows.push({ kind: 'line', depth, cells: [
+            component.code, ctx.unit(use.labourPart ? 'u' : component.unit), label,
+            yieldFormat.format(use.quantity / perUnit), fmt.money(use.price), fmt.money(amount),
+          ] });
+        }
       }
     } else {
       // Geen regels: de prijs van de post zelf, uitgesplitst zoals in nº 2.
       for (const part of priceParts(item, items)) {
         explained += part.amount;
+        printed++;
         rows.push({ kind: 'part', depth, cells: ['', '', t(PART_LABELS[part.key]), '', '', fmt.money(part.amount)] });
       }
     }
     const rest = toCents(unitPrice - explained);
-    if (rest !== 0 && explained !== 0) rows.push({ kind: 'part', depth, cells: ['', '', t('projectDocs.rest'), '', '', fmt.money(rest)] });
+    if (rest !== 0 && printed > 0) rows.push({ kind: 'part', depth, cells: ['', '', t('projectDocs.rest'), '', '', fmt.money(rest)] });
     rows.push({ kind: 'itemTotal', depth, cells: ['', '', t('projectDocs.itemTotal'), '', '', fmt.money(unitPrice)] });
     rows.push({ kind: 'spacer', depth, cells: ['', '', '', '', '', ''] });
   };
@@ -463,15 +497,18 @@ function resourceDocument(doc: DocContext): ProjectDocument {
   const groups = new Map<ResourceGroup, Map<string, Entry>>();
   for (const item of items) {
     if (item.rowType !== 'regel' || item.percentageBase || item.total === 0) continue;
-    const use = resourceUse(item);
-    const price = toCents(use.price);
-    const key = [item.code, item.description, item.unit, price].join('\u0000');
-    const group = groups.get(resourceGroup(item)) ?? new Map<string, Entry>();
-    groups.set(resourceGroup(item), group);
-    const entry = group.get(key) ?? { code: item.code, unit: item.unit, description: item.description, price, quantity: 0, amount: 0 };
-    entry.quantity += use.quantity;
-    entry.amount += item.total;
-    group.set(key, entry);
+    for (const use of resourceUses(item)) {
+      if (!use.amount) continue;
+      const price = toCents(use.price);
+      const unit = use.labourPart ? 'u' : item.unit;
+      const key = [item.code, item.description, unit, price].join('\u0000');
+      const group = groups.get(use.group) ?? new Map<string, Entry>();
+      groups.set(use.group, group);
+      const entry = group.get(key) ?? { code: item.code, unit, description: item.description, price, quantity: 0, amount: 0 };
+      entry.quantity += use.quantity;
+      entry.amount += use.amount;
+      group.set(key, entry);
+    }
   }
   const rows: ProjectDocumentRow[] = [];
   let total = 0;
