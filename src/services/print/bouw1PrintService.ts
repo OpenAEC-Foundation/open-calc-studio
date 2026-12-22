@@ -13,8 +13,10 @@ import { printFontCss } from './browserPrint';
  */
 
 import type { CostItem, CostSchedule, CompanyInfo } from '@/types/costModel';
-import { effectiveTarieven, getStaartBreakdown } from '@/services/calculation/calculator';
+import { computeKostprijsBreakdown, effectiveTarieven, getStaartBreakdown } from '@/services/calculation/calculator';
 import { isStagartRowType } from '@/types/costModel';
+import { markupBlocks } from '@/services/calculation/markupBlocks';
+import { markupCaption } from './markupCaption';
 import { makeReportContext, type ReportContext } from '@/i18n/reportI18n';
 import { formatReportDate } from '@/utils/localDate';
 import { regelHours } from '@/services/calculation/labourHours';
@@ -246,32 +248,6 @@ function computeBouw1Rows(items: CostItem[], schedule: CostSchedule): Bouw1Row[]
   return rows;
 }
 
-/** Column totals for summary page */
-interface ColumnTotals {
-  uren: number;
-  loon: number;
-  materiaal: number;
-  materieel: number;
-  stelpost: number;
-  ondaann: number;
-}
-
-function computeColumnTotals(items: CostItem[], schedule: CostSchedule): ColumnTotals {
-  const rows = computeBouw1Rows(items, schedule);
-  // Only sum top-level chapters
-  const topLevelRows = rows.filter(r => r.item.parentId === null && r.item.rowType === 'chapter');
-  let uren = 0, loon = 0, materiaal = 0, materieel = 0, stelpost = 0, ondaann = 0;
-  for (const r of topLevelRows) {
-    uren += r.uren;
-    loon += r.loon;
-    materiaal += r.materiaal;
-    materieel += r.materieel;
-    stelpost += r.stelpost;
-    ondaann += r.ondaann;
-  }
-  return { uren, loon, materiaal, materieel, stelpost, ondaann };
-}
-
 export function buildBouw1Html(
   schedule: CostSchedule,
   items: CostItem[],
@@ -287,7 +263,6 @@ export function buildBouw1Html(
   const bouw1Rows = computeBouw1Rows(items, schedule);
   const hasStaart = items.some(item => isStagartRowType(item.rowType));
   const breakdown = hasStaart ? getStaartBreakdown(items) : null;
-  const colTotals = computeColumnTotals(items, schedule);
 
   const companyName = companyInfo?.name || t('headings.companyNamePlaceholder');
   const companyAddress = [companyInfo?.visitAddress, companyInfo?.visitCity].filter(Boolean).join(' - ');
@@ -340,7 +315,7 @@ export function buildBouw1Html(
   }
 
   // Summary section
-  let summaryHtml = buildSummarySection(colTotals, breakdown, hasStaart, fx, items);
+  let summaryHtml = buildSummarySection(breakdown, hasStaart, fx, items);
 
   const actionsHtml = includeActions
     ? `<div class="print-actions">
@@ -608,7 +583,6 @@ function buildChapterSubtotalRow(chapterDR: Bouw1Row, fx: Bouw1Fmt): string {
 }
 
 function buildSummarySection(
-  colTotals: ColumnTotals,
   breakdown: ReturnType<typeof getStaartBreakdown> | null,
   hasStaart: boolean,
   fx: Bouw1Fmt,
@@ -618,62 +592,49 @@ function buildSummarySection(
   const fmtNLForce = fx.force;
   const lbl = (key: string) => esc(t(key));
 
-  // Opslagen oude stijl (BasCalc-imports: ukk, ak, w&r) staan niet in de vaste
-  // Bouw 1-regels hieronder. Toon ze als eigen regel en tel ze mee, anders is
-  // het totaal excl. btw lager dan in het grid (knownbug 128).
-  const legacyRow = (item: CostItem) => `
+  // De opslagen zoals Uren & opslagen ze toont (#220): elke opslagregel van de
+  // begroting, in zijn volgorde, met zijn naam, grondslag en de bedragen die de
+  // rekenkern al gaf. Zo telt ook een staart oude stijl mee (knownbug 128).
+  const blocks = markupBlocks(items);
+  // De kolommen waarover de opslagen rekenen, net als in de desktop-PDF.
+  const kolommen = computeKostprijsBreakdown(items);
+  const markupRow = (item: CostItem) => {
+    const bd = item.staartItemBreakdown;
+    return `
       <tr>
-        <td>${esc(item.description || '')}</td>
+        <td>${esc(markupCaption(item, t))}</td>
         <td class="num">${fx.pct(item.staartPercentage ?? 0)}</td>
-        <td colspan="5"></td>
-        <td class="num">${fx.num(item.staartItemBreakdown?.bedrag ?? null)}</td>
+        <td class="num">${fx.num(bd?.loon ?? null)}</td>
+        <td class="num">${fx.num(bd?.materiaal ?? null)}</td>
+        <td class="num">${fx.num(bd?.materieel ?? null)}</td>
+        <td class="num">${fx.num(bd?.stelpost ?? null)}</td>
+        <td class="num">${fx.num(bd?.onderaanneming ?? null)}</td>
+        <td class="num">${fmtNLForce(bd?.bedrag ?? 0)}</td>
         <td class="num">${fmtNLForce(item.total)}</td>
         <td></td>
       </tr>`;
-  const legacyRows = (rowTypes: string[]) => items
-    .filter(i => rowTypes.includes(i.rowType) && i.total !== 0)
-    .map(legacyRow).join('');
-  const legacyKostprijs = (breakdown?.ukkAmount ?? 0) + (breakdown?.akAmount ?? 0);
-  const kostprijs = breakdown?.kostprijs ?? (colTotals.loon + colTotals.materiaal + colTotals.materieel + colTotals.stelpost + colTotals.ondaann);
-  const akBasis = colTotals.loon + colTotals.materiaal + colTotals.materieel;
-
-  // Opslag-percentages én -bedragen komen uit de staart-breakdown: die is
-  // afgeleid uit de daadwerkelijke staart-items (dus inclusief door de
-  // gebruiker aangepaste percentages). Alleen als er geen staart is
-  // (breakdown === null) vallen we terug op de standaard-percentages.
-
-  // AK over onderaanneming
-  const akOndPct = breakdown?.akOaPercentage ?? 9;
-  const akOndAmount = breakdown?.akOaAmount ?? colTotals.ondaann * (akOndPct / 100);
-
-  // Algemene bedrijfskosten (over loon + materiaal + materieel)
-  const akPct = breakdown?.abkPercentage ?? 6;
-  const akAmount = breakdown?.abkAmount ?? akBasis * (akPct / 100);
-
-  // Garanties
-  const garantiePct = breakdown?.garantiesPercentage ?? 2;
-  const garantieAmount = breakdown?.garantiesAmount ?? akBasis * (garantiePct / 100);
-
-  // Werkvoorbereiding & projectmanagement
-  const wvPct = breakdown?.wvpmPercentage ?? 2;
-  const wvAmount = breakdown?.wvpmAmount ?? akBasis * (wvPct / 100);
-
-  const totaalKostprijs = breakdown
-    ? breakdown.kostprijsBouw1 + legacyKostprijs
-    : (kostprijs + akOndAmount + akAmount + garantieAmount + wvAmount);
-
-  // Risico, winst, verzekering
-  const risicoPct = breakdown?.risicoPercentage ?? 3;
-  const winstPct = breakdown?.winstPercentage ?? 5;
-  const verzekeringPct = breakdown?.verzekeringPercentage ?? 0.5;
-
-  const risico = breakdown?.risicoAmount ?? totaalKostprijs * (risicoPct / 100);
-  const winst = breakdown?.winstAmount ?? totaalKostprijs * (winstPct / 100);
-  const verzekering = breakdown?.verzekeringAmount ?? totaalKostprijs * (verzekeringPct / 100);
-
-  // aanneemsom = aanneemsomExcl plus de opslagen oude stijl
-  const totaalExclBtw = breakdown?.aanneemsom ?? (totaalKostprijs + risico + winst + verzekering);
-  const btwPct = breakdown?.btwPercentage ?? 21;
+  };
+  const costPriceMarkups = blocks.markups.slice(0, blocks.costPriceRows);
+  const otherMarkups = blocks.markups.slice(blocks.costPriceRows);
+  const directCosts = kolommen.loon + kolommen.materiaal + kolommen.materieel + kolommen.stelpost + kolommen.onderaanneming;
+  const kostprijs = breakdown?.kostprijs ?? directCosts;
+  const plus = (column: 'loon' | 'materiaal' | 'materieel' | 'stelpost' | 'onderaanneming') =>
+    costPriceMarkups.reduce((sum, i) => sum + (i.staartItemBreakdown?.[column] ?? 0), 0);
+  // Net als in Uren & opslagen: geen regel "Kostprijs" zonder kostprijsblok.
+  const costPriceRow = blocks.costPriceRows === 0 ? '' : `
+      <tr class="summary-kostprijs">
+        <td>${lbl('summary.totalCostPrice')}</td>
+        <td></td>
+        <td class="num">${fmtNLForce(kolommen.loon + plus('loon'))}</td>
+        <td class="num">${fmtNLForce(kolommen.materiaal + plus('materiaal'))}</td>
+        <td class="num">${fmtNLForce(kolommen.materieel + plus('materieel'))}</td>
+        <td class="num">${fmtNLForce(kolommen.stelpost + plus('stelpost'))}</td>
+        <td class="num">${fmtNLForce(kolommen.onderaanneming + plus('onderaanneming'))}</td>
+        <td></td>
+        <td></td>
+        <td class="num">${fmtNLForce(costPriceMarkups.reduce((sum, i) => sum + i.total, kostprijs))}</td>
+      </tr>`;
+  const btwPct = breakdown?.btwPercentage ?? 0;
 
   return `
   <div class="summary-section">
@@ -698,114 +659,26 @@ function buildSummarySection(
       <tr>
         <td>${lbl('summary.columnTotals')}</td>
         <td></td>
-        <td class="num">${fmtNLForce(colTotals.loon)}</td>
-        <td class="num">${fmtNLForce(colTotals.materiaal)}</td>
-        <td class="num">${fmtNLForce(colTotals.materieel)}</td>
-        <td class="num">${fmtNLForce(colTotals.stelpost)}</td>
-        <td class="num">${fmtNLForce(colTotals.ondaann)}</td>
+        <td class="num">${fmtNLForce(kolommen.loon)}</td>
+        <td class="num">${fmtNLForce(kolommen.materiaal)}</td>
+        <td class="num">${fmtNLForce(kolommen.materieel)}</td>
+        <td class="num">${fmtNLForce(kolommen.stelpost)}</td>
+        <td class="num">${fmtNLForce(kolommen.onderaanneming)}</td>
         <td></td>
         <td></td>
         <td></td>
       </tr>
 
-      <tr>
-        <td>${lbl('summary.overheadSubcontract')}</td>
-        <td class="num">${fx.pct(akOndPct)}</td>
-        <td></td><td></td><td></td><td></td>
-        <td class="num">${fmtNLForce(akOndAmount)}</td>
-        <td></td>
-        <td class="num">${fmtNLForce(akOndAmount)}</td>
-        <td></td>
-      </tr>
-
-      <tr>
-        <td>${lbl('summary.generalOverhead')}</td>
-        <td class="num">${fx.pct(akPct)}</td>
-        <td class="num">${fmtNLForce(colTotals.loon * akPct / 100)}</td>
-        <td class="num">${fmtNLForce(colTotals.materiaal * akPct / 100)}</td>
-        <td class="num">${fmtNLForce(colTotals.materieel * akPct / 100)}</td>
-        <td></td><td></td>
-        <td class="num">${fmtNLForce(akAmount)}</td>
-        <td></td>
-        <td></td>
-      </tr>
-
-      <tr>
-        <td>${lbl('summary.guarantees')}</td>
-        <td class="num">${fx.pct(garantiePct)}</td>
-        <td class="num">${fmtNLForce(colTotals.loon * garantiePct / 100)}</td>
-        <td class="num">${fmtNLForce(colTotals.materiaal * garantiePct / 100)}</td>
-        <td class="num">${fmtNLForce(colTotals.materieel * garantiePct / 100)}</td>
-        <td></td><td></td>
-        <td class="num">${fmtNLForce(garantieAmount)}</td>
-        <td></td>
-        <td></td>
-      </tr>
-
-      <tr>
-        <td>${lbl('summary.preparation')}</td>
-        <td class="num">${fx.pct(wvPct)}</td>
-        <td class="num">${fmtNLForce(colTotals.loon * wvPct / 100)}</td>
-        <td class="num">${fmtNLForce(colTotals.materiaal * wvPct / 100)}</td>
-        <td class="num">${fmtNLForce(colTotals.materieel * wvPct / 100)}</td>
-        <td></td><td></td>
-        <td class="num">${fmtNLForce(wvAmount)}</td>
-        <td></td>
-        <td></td>
-      </tr>
-
-      ${legacyRows(['staart_ukk', 'staart_ak'])}
-
-      <tr class="summary-kostprijs">
-        <td>${lbl('summary.totalCostPrice')}</td>
-        <td></td>
-        <td class="num">${fmtNLForce(colTotals.loon * (1 + akPct / 100 + garantiePct / 100 + wvPct / 100))}</td>
-        <td class="num">${fmtNLForce(colTotals.materiaal * (1 + akPct / 100 + garantiePct / 100 + wvPct / 100))}</td>
-        <td class="num">${fmtNLForce(colTotals.materieel * (1 + akPct / 100 + garantiePct / 100 + wvPct / 100))}</td>
-        <td class="num">${fmtNLForce(colTotals.stelpost)}</td>
-        <td class="num">${fmtNLForce(colTotals.ondaann + akOndAmount)}</td>
-        <td></td>
-        <td></td>
-        <td></td>
-      </tr>
-
-      <tr>
-        <td>${lbl('summary.risk')}</td>
-        <td class="num">${fx.pct(risicoPct)}</td>
-        <td colspan="4"></td>
-        <td></td>
-        <td class="num">${fmtNLForce(totaalKostprijs)}</td>
-        <td class="num">${fmtNLForce(risico)}</td>
-        <td></td>
-      </tr>
-
-      <tr>
-        <td>${lbl('summary.profit')}</td>
-        <td class="num">${fx.pct(winstPct)}</td>
-        <td colspan="4"></td>
-        <td></td>
-        <td class="num">${fmtNLForce(totaalKostprijs)}</td>
-        <td class="num">${fmtNLForce(winst)}</td>
-        <td></td>
-      </tr>
-
-      <tr>
-        <td>${lbl('summary.insurance')}</td>
-        <td class="num">${fx.pct(verzekeringPct)}</td>
-        <td colspan="4"></td>
-        <td></td>
-        <td class="num">${fmtNLForce(totaalKostprijs)}</td>
-        <td class="num">${fmtNLForce(verzekering)}</td>
-        <td></td>
-      </tr>
-      ${legacyRows(['staart_wr'])}
+      ${costPriceMarkups.map(markupRow).join('')}
+      ${costPriceRow}
+      ${otherMarkups.map(markupRow).join('')}
 
       ${(() => {
         // Excl-eindbedrag (incl. afronding); btw uit de breakdown zodat de
         // hoog/laag-verdeling van de staart-items 1-op-1 wordt overgenomen.
         const exclEind = hasStaart && breakdown
           ? breakdown.aanneemsom + breakdown.afronding
-          : totaalExclBtw;
+          : kostprijs;
         const btwLaagGrondslag = breakdown?.btwLaagGrondslag ?? 0;
         const btwLaagPct = breakdown?.btwLaagPercentage ?? 9;
         const btwLaag = breakdown?.btwLaagAmount ?? 0;
