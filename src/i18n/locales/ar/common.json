@@ -1405,6 +1405,41 @@
     }
   },
   "review": {
+    "offers": {
+      "title": "مقارنة العروض",
+      "intro": "أضف عروض المقاولين من الباطن أو الموردين (BC3 أو Excel أو CSV أو ملف تقدير آخر). تُربط البنود بالرمز، ويُسعَّر كل عرض على كميات التقدير.",
+      "add": "إضافة عرض…",
+      "reading": "جارٍ قراءة العرض…",
+      "mappingIntro": "اربط الرمز وسعر الوحدة على الأقل.",
+      "mappingRequired": "اربط عمود الرمز أولاً",
+      "noLines": "لم يُعثر على بنود مسعّرة برمز في {{file}}.",
+      "readFailed": "تعذّرت قراءة العرض: {{error}}",
+      "downloadExcel": "تنزيل Excel",
+      "downloadCsv": "تنزيل CSV",
+      "downloadFailed": "تعذّر حفظ الجدول: {{error}}",
+      "empty": "لا توجد عروض بعد.",
+      "choose": "اختيار",
+      "chosen": "مُختار",
+      "remove": "إزالة العرض {{name}}",
+      "total": "الإجمالي",
+      "notPriced": "بلا سعر: {{count}}",
+      "lowest": "أدنى عرض كامل",
+      "status": {
+        "missing": "بلا سعر",
+        "unit": "وحدة مختلفة",
+        "ambiguous": "رمز غير فريد"
+      },
+      "columns": {
+        "item": "البند",
+        "chapter": "الفصل",
+        "code": "الرمز",
+        "unit": "الوحدة",
+        "quantity": "الكمية",
+        "offeredQuantity": "الكمية المعروضة",
+        "unitPrice": "سعر الوحدة",
+        "amount": "المبلغ بكمية التقدير"
+      }
+    },
     "title": "مركز المراجعة",
     "badge": "{{count}} مسألة للمراجعة",
     "summary": "{{count}} مسألة في {{affected}} من {{rows}} صف تقدير",

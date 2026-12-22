@@ -1397,6 +1397,41 @@
     }
   },
   "review": {
+    "offers": {
+      "title": "Sammenlign tilbud",
+      "intro": "Tilføj tilbud fra underentreprenører eller leverandører (BC3, Excel, CSV eller en anden kalkulation). Linjer matches på kode, og hvert tilbud prissættes på kalkulationens mængder.",
+      "add": "Tilføj tilbud…",
+      "reading": "Læser tilbuddet…",
+      "mappingIntro": "Tilknyt mindst kode og enhedspris.",
+      "mappingRequired": "Tilknyt først kodekolonnen",
+      "noLines": "Ingen prissatte linjer med kode fundet i {{file}}.",
+      "readFailed": "Tilbuddet kunne ikke læses: {{error}}",
+      "downloadExcel": "Download Excel",
+      "downloadCsv": "Download CSV",
+      "downloadFailed": "Tabellen kunne ikke gemmes: {{error}}",
+      "empty": "Ingen tilbud endnu.",
+      "choose": "Vælg",
+      "chosen": "Valgt",
+      "remove": "Fjern tilbud {{name}}",
+      "total": "I alt",
+      "notPriced": "Uden pris: {{count}}",
+      "lowest": "Laveste komplette tilbud",
+      "status": {
+        "missing": "Uden pris",
+        "unit": "Anden enhed",
+        "ambiguous": "Koden er ikke entydig"
+      },
+      "columns": {
+        "item": "Post",
+        "chapter": "Kapitel",
+        "code": "Kode",
+        "unit": "Enhed",
+        "quantity": "Mængde",
+        "offeredQuantity": "Tilbudt mængde",
+        "unitPrice": "Enhedspris",
+        "amount": "Beløb ved kalkulationens mængde"
+      }
+    },
     "title": "Kontrolcenter",
     "badge": "{{count}} kontrolpunkter",
     "summary": "{{count}} kontrolpunkter i {{affected}} af {{rows}} budgetlinjer",

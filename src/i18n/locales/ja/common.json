@@ -1397,6 +1397,41 @@
     }
   },
   "review": {
+    "offers": {
+      "title": "見積の比較",
+      "intro": "下請業者や仕入先の見積（BC3、Excel、CSV、その他の積算ファイル）を追加します。行はコードで照合され、各見積は積算の数量で評価されます。",
+      "add": "見積を追加…",
+      "reading": "見積を読み込み中…",
+      "mappingIntro": "少なくともコードと単価を対応付けてください。",
+      "mappingRequired": "先にコード列を対応付けてください",
+      "noLines": "{{file}} にコード付きの単価行が見つかりません。",
+      "readFailed": "見積を読み込めませんでした: {{error}}",
+      "downloadExcel": "Excelをダウンロード",
+      "downloadCsv": "CSVをダウンロード",
+      "downloadFailed": "表を保存できませんでした: {{error}}",
+      "empty": "まだ見積がありません。",
+      "choose": "選択",
+      "chosen": "選択済み",
+      "remove": "見積 {{name}} を削除",
+      "total": "合計",
+      "notPriced": "単価なし: {{count}}",
+      "lowest": "最安の完全な見積",
+      "status": {
+        "missing": "単価なし",
+        "unit": "単位が異なる",
+        "ambiguous": "コードが一意でない"
+      },
+      "columns": {
+        "item": "項目",
+        "chapter": "章",
+        "code": "コード",
+        "unit": "単位",
+        "quantity": "数量",
+        "offeredQuantity": "見積数量",
+        "unitPrice": "単価",
+        "amount": "積算数量での金額"
+      }
+    },
     "title": "レビューセンター",
     "badge": "レビュー項目 {{count}} 件",
     "summary": "積算行 {{rows}} 行中 {{affected}} 行に {{count}} 件の項目",

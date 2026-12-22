@@ -1397,6 +1397,41 @@
     }
   },
   "review": {
+    "offers": {
+      "title": "Vertaa tarjouksia",
+      "intro": "Lisää aliurakoitsijoiden tai toimittajien tarjouksia (BC3, Excel, CSV tai muu laskelma). Rivit yhdistetään koodilla, ja jokainen tarjous hinnoitellaan laskelman määrillä.",
+      "add": "Lisää tarjous…",
+      "reading": "Luetaan tarjousta…",
+      "mappingIntro": "Yhdistä vähintään koodi ja yksikköhinta.",
+      "mappingRequired": "Yhdistä ensin koodisarake",
+      "noLines": "Tiedostosta {{file}} ei löytynyt hinnoiteltuja rivejä koodilla.",
+      "readFailed": "Tarjousta ei voitu lukea: {{error}}",
+      "downloadExcel": "Lataa Excel",
+      "downloadCsv": "Lataa CSV",
+      "downloadFailed": "Taulukkoa ei voitu tallentaa: {{error}}",
+      "empty": "Ei vielä tarjouksia.",
+      "choose": "Valitse",
+      "chosen": "Valittu",
+      "remove": "Poista tarjous {{name}}",
+      "total": "Yhteensä",
+      "notPriced": "Ilman hintaa: {{count}}",
+      "lowest": "Edullisin täydellinen tarjous",
+      "status": {
+        "missing": "Ilman hintaa",
+        "unit": "Eri yksikkö",
+        "ambiguous": "Koodi ei ole yksilöllinen"
+      },
+      "columns": {
+        "item": "Nimike",
+        "chapter": "Luku",
+        "code": "Koodi",
+        "unit": "Yksikkö",
+        "quantity": "Määrä",
+        "offeredQuantity": "Tarjottu määrä",
+        "unitPrice": "Yksikköhinta",
+        "amount": "Summa laskelman määrällä"
+      }
+    },
     "title": "Tarkistuskeskus",
     "badge": "{{count}} tarkistushuomiota",
     "summary": "{{count}} huomiota {{affected}} / {{rows}} kustannusarviorivillä",

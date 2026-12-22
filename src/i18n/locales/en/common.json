@@ -1427,6 +1427,41 @@
     }
   },
   "review": {
+    "offers": {
+      "title": "Compare offers",
+      "intro": "Add offers from subcontractors or suppliers: a BC3, Excel, CSV or other estimate file. Lines are matched to the estimate by code, and every offer is priced on the estimate quantities, so the totals compare like for like.",
+      "add": "Add offer…",
+      "reading": "Reading the offer…",
+      "mappingIntro": "Link at least the code and the unit price. Lines are matched to the estimate by their code.",
+      "mappingRequired": "Link the code column first",
+      "noLines": "No priced lines with a code found in {{file}}.",
+      "readFailed": "The offer could not be read: {{error}}",
+      "downloadExcel": "Download Excel",
+      "downloadCsv": "Download CSV",
+      "downloadFailed": "The table could not be saved: {{error}}",
+      "empty": "No offers yet. Add the first one with \"Add offer…\".",
+      "choose": "Choose",
+      "chosen": "Chosen",
+      "remove": "Remove offer {{name}}",
+      "total": "Total",
+      "notPriced": "Not priced: {{count}}",
+      "lowest": "Lowest complete offer",
+      "status": {
+        "missing": "Not priced",
+        "unit": "Other unit",
+        "ambiguous": "Code not unique"
+      },
+      "columns": {
+        "item": "Item",
+        "chapter": "Chapter",
+        "code": "Code",
+        "unit": "Unit",
+        "quantity": "Quantity",
+        "offeredQuantity": "Offered quantity",
+        "unitPrice": "Unit price",
+        "amount": "Amount at estimate quantity"
+      }
+    },
     "title": "Review center",
     "badge": "{{count}} review issues",
     "summary": "{{count}} issues in {{affected}} of {{rows}} estimate rows",

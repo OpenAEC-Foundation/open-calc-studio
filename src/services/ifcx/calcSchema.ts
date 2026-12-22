@@ -16,9 +16,9 @@
  * productiecapaciteit waar het verbruik door gedeeld wordt.
  */
 import type {
-  BetalingsTermijn, Branch, CellBorder, CellBorders, CompanyInfo, ContractInfo, CostItem, CostSchedule, ExcelLink,
+  BetalingsTermijn, Branch, CellBorder, CellBorders, CompanyInfo, ContractInfo, CostItem, CostSchedule, EstimateOffer, ExcelLink,
   FieldChange, Garantie, MeasurementCell, MeasurementColumn, MeasurementColumnKey, MeasurementLine,
-  OfferteDocument, OfferteGeadresseerde, OfferteImage, OfferteMaterialLayer, OfferteProperty, OfferteSection,
+  OfferLine, OfferteDocument, OfferteGeadresseerde, OfferteImage, OfferteMaterialLayer, OfferteProperty, OfferteSection,
   OfferteSectionItem, Ondertekenaar, PriceOrigin, PriceRounding, ProjectFile, ProjectInfo, ProjectProperty,
   ProjectSnapshot, ResourceLibraryItem, ResourceType, RowType, StaartItemBreakdown, StagartRow, SubSheet, SubSheetCell, WorkReference,
 } from '@/types/costModel';
@@ -426,9 +426,23 @@ const schedulePdf = whole<CostSchedule>()('openaec::calc::pdfWorkspace', 'pdfWor
   activeSourceId: nullable('active', reference('pdf')),
 }, ['sources']) as unknown as Codec<PdfWorkspace>);
 
+/** Offers from subcontractors or suppliers, compared with the estimate (#161). */
+const scheduleOffers = whole<CostSchedule>()('openaec::calc::offers', 'offers', list(object<EstimateOffer>('offer', {
+  id: required('id', text, ''),
+  name: required('name', text, ''),
+  chosen: optional('chosen', flag),
+  lines: defaulted('lines', list(object<OfferLine>('offerLine', {
+    code: required('code', text, ''),
+    path: defaulted('chapterPath', text, ''),
+    unit: defaulted('unit', text, ''),
+    quantity: nullable('quantity', real),
+    price: nullable('unitPrice', real),
+  })), []),
+})));
+
 export const SCHEDULE_ATTRIBUTES = [
   scheduleCore, scheduleRates, scheduleLegacyMarkups, scheduleDecimals, scheduleVariants, scheduleChanges, scheduleReport,
-  scheduleImportedMarkups, scheduleGaeb, scheduleTakeoff, schedulePdf,
+  scheduleImportedMarkups, scheduleGaeb, scheduleTakeoff, schedulePdf, scheduleOffers,
 ] as const;
 export const SCHEDULE_KEY = scheduleCore.key;
 

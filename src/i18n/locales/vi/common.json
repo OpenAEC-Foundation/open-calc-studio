@@ -1397,6 +1397,41 @@
     }
   },
   "review": {
+    "offers": {
+      "title": "So sánh báo giá",
+      "intro": "Thêm báo giá của nhà thầu phụ hoặc nhà cung cấp (BC3, Excel, CSV hoặc tệp dự toán khác). Các dòng được khớp theo mã và mỗi báo giá được tính theo khối lượng của dự toán.",
+      "add": "Thêm báo giá…",
+      "reading": "Đang đọc báo giá…",
+      "mappingIntro": "Liên kết ít nhất mã và đơn giá.",
+      "mappingRequired": "Hãy liên kết cột mã trước",
+      "noLines": "Không tìm thấy dòng có mã và giá trong {{file}}.",
+      "readFailed": "Không thể đọc báo giá: {{error}}",
+      "downloadExcel": "Tải Excel",
+      "downloadCsv": "Tải CSV",
+      "downloadFailed": "Không thể lưu bảng: {{error}}",
+      "empty": "Chưa có báo giá.",
+      "choose": "Chọn",
+      "chosen": "Đã chọn",
+      "remove": "Xóa báo giá {{name}}",
+      "total": "Tổng",
+      "notPriced": "Không có giá: {{count}}",
+      "lowest": "Báo giá đầy đủ thấp nhất",
+      "status": {
+        "missing": "Không có giá",
+        "unit": "Đơn vị khác",
+        "ambiguous": "Mã không duy nhất"
+      },
+      "columns": {
+        "item": "Hạng mục",
+        "chapter": "Chương",
+        "code": "Mã",
+        "unit": "Đơn vị",
+        "quantity": "Khối lượng",
+        "offeredQuantity": "Khối lượng báo giá",
+        "unitPrice": "Đơn giá",
+        "amount": "Thành tiền theo khối lượng dự toán"
+      }
+    },
     "title": "Trung tâm rà soát",
     "badge": "{{count}} vấn đề cần rà soát",
     "summary": "{{count}} vấn đề trong {{affected}} trên {{rows}} dòng dự toán",

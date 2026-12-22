@@ -81,6 +81,11 @@ export function fullSchedule(id: string): Required<CostSchedule> {
     reportLogoPreset: 'custom', changeTrackingSince: '2026-12-01T00:00:00.000Z', changeDisplayMode: 'cell', reportShowChanges: true,
     reportChapterTotalsOnly: false, reportShowVerrekenbaar: false, reportAmountsSubtotalsOnly: true, reportHeaderHeightMm: 9.5, reportHeaderLineColor: '#D97706',
     priceRounding: { line: 3, unitPrice: 2, total: 0 }, measurementDecimals: 0,
+    offers: [
+      { id: 'offer-1', name: 'Subcontractor A.xlsx', chosen: true, lines: [
+        { code: '01.01', path: '01', unit: 'm²', quantity: 12.5, price: 31.4 }, { code: 'B2', path: '', unit: '', quantity: null, price: null }] },
+      { id: 'offer-2', name: 'Supplier B.bc3', lines: [] },
+    ],
     pdfWorkspace: { version: 1, activeSourceId: 'pdf-1', sources: [
       { id: 'pdf-1', fileName: 'plattegrond.pdf', dataBase64: 'JVBERi0=', pageScales: { 1: 35.28, 2: 17.6 },
         measurements: [{ id: 'm-1', label: 'Vloer', type: 'area', page: 2, value: 12.5, points: [{ x: 0, y: 1.5 }, { x: 10, y: 0 }], mmPerPoint: null, origin: 'open-pdf-studio', annotationId: 'a-1', originalAnnotation: { type: 'polygon', nested: [1, null, { x: 'y' }] }, sourceVerified: true }],

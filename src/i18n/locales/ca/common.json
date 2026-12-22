@@ -1397,6 +1397,41 @@
     }
   },
   "review": {
+    "offers": {
+      "title": "Comparar ofertes",
+      "intro": "Afegiu ofertes de subcontractistes o proveïdors: un fitxer BC3, Excel, CSV o un altre pressupost. Les línies s'enllacen amb el pressupost pel codi i cada oferta es valora amb els amidaments del pressupost, de manera que els totals són comparables.",
+      "add": "Afegir oferta…",
+      "reading": "S'està llegint l'oferta…",
+      "mappingIntro": "Enllaceu almenys el codi i el preu unitari. Les línies s'enllacen pel seu codi.",
+      "mappingRequired": "Enllaceu primer la columna del codi",
+      "noLines": "No s'han trobat línies amb codi i preu a {{file}}.",
+      "readFailed": "No s'ha pogut llegir l'oferta: {{error}}",
+      "downloadExcel": "Baixar Excel",
+      "downloadCsv": "Baixar CSV",
+      "downloadFailed": "No s'ha pogut desar la taula: {{error}}",
+      "empty": "Encara no hi ha ofertes. Afegiu la primera amb \"Afegir oferta…\".",
+      "choose": "Triar",
+      "chosen": "Triada",
+      "remove": "Treure l'oferta {{name}}",
+      "total": "Total",
+      "notPriced": "Sense preu: {{count}}",
+      "lowest": "Oferta completa més baixa",
+      "status": {
+        "missing": "Sense preu",
+        "unit": "Una altra unitat",
+        "ambiguous": "Codi no únic"
+      },
+      "columns": {
+        "item": "Partida",
+        "chapter": "Capítol",
+        "code": "Codi",
+        "unit": "Unitat",
+        "quantity": "Quantitat",
+        "offeredQuantity": "Quantitat oferta",
+        "unitPrice": "Preu unitari",
+        "amount": "Import amb l'amidament del pressupost"
+      }
+    },
     "title": "Centre de revisió",
     "badge": "{{count}} incidències de revisió",
     "summary": "{{count}} incidències en {{affected}} de {{rows}} línies del pressupost",

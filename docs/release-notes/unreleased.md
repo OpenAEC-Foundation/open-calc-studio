@@ -4,6 +4,12 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
 
 ## Nog niet uitgebracht
 
+- **Offertes vergelijken** (#161, idee en eerste versie van Juan): in het
+  controlecentrum zet **Offertes vergelijken** offertes van onderaannemers of
+  leveranciers (BC3, Excel, CSV of een ander begrotingsbestand) naast de
+  begroting. Regels worden op code gekoppeld en elke offerte wordt geprijsd op de
+  hoeveelheden van de begroting. Je kunt één offerte als gekozen markeren en de
+  tabel downloaden als Excel of CSV. De offertes worden met het project opgeslagen.
 - **Andere programma's hebben een sleutel nodig** (#236): een AI-assistent of
   script dat met de open app werkt, moet nu een sleutel laten zien die bij elke
   start nieuw is. De MCP-server zoekt de

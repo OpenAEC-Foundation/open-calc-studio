@@ -704,6 +704,62 @@
         }
       }
     },
+    "openaec::calc::offers": {
+      "value": {
+        "dataType": "Array",
+        "arrayRestrictions": {
+          "value": {
+            "dataType": "Object",
+            "objectRestrictions": {
+              "values": {
+                "id": {
+                  "dataType": "String"
+                },
+                "name": {
+                  "dataType": "String"
+                },
+                "chosen": {
+                  "dataType": "Boolean",
+                  "optional": true
+                },
+                "lines": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "value": {
+                      "dataType": "Object",
+                      "objectRestrictions": {
+                        "values": {
+                          "code": {
+                            "dataType": "String"
+                          },
+                          "chapterPath": {
+                            "dataType": "String",
+                            "optional": true
+                          },
+                          "unit": {
+                            "dataType": "String",
+                            "optional": true
+                          },
+                          "quantity": {
+                            "dataType": "Real",
+                            "optional": true
+                          },
+                          "unitPrice": {
+                            "dataType": "Real",
+                            "optional": true
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "optional": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "openaec::calc::pdfSource": {
       "value": {
         "dataType": "Object",

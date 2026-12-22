@@ -1401,6 +1401,41 @@
     }
   },
   "review": {
+    "offers": {
+      "title": "Porovnat nabídky",
+      "intro": "Přidejte nabídky subdodavatelů nebo dodavatelů (BC3, Excel, CSV nebo jiný rozpočet). Řádky se párují podle kódu a každá nabídka se ocení na množstvích rozpočtu.",
+      "add": "Přidat nabídku…",
+      "reading": "Načítání nabídky…",
+      "mappingIntro": "Propojte alespoň kód a jednotkovou cenu.",
+      "mappingRequired": "Nejprve propojte sloupec s kódem",
+      "noLines": "V {{file}} nebyly nalezeny řádky s kódem a cenou.",
+      "readFailed": "Nabídku nelze načíst: {{error}}",
+      "downloadExcel": "Stáhnout Excel",
+      "downloadCsv": "Stáhnout CSV",
+      "downloadFailed": "Tabulku nelze uložit: {{error}}",
+      "empty": "Zatím žádné nabídky.",
+      "choose": "Vybrat",
+      "chosen": "Vybraná",
+      "remove": "Odebrat nabídku {{name}}",
+      "total": "Celkem",
+      "notPriced": "Bez ceny: {{count}}",
+      "lowest": "Nejnižší úplná nabídka",
+      "status": {
+        "missing": "Bez ceny",
+        "unit": "Jiná jednotka",
+        "ambiguous": "Kód není jedinečný"
+      },
+      "columns": {
+        "item": "Položka",
+        "chapter": "Kapitola",
+        "code": "Kód",
+        "unit": "Jednotka",
+        "quantity": "Množství",
+        "offeredQuantity": "Nabízené množství",
+        "unitPrice": "Jednotková cena",
+        "amount": "Částka při množství rozpočtu"
+      }
+    },
     "title": "Kontrolní centrum",
     "badge": "{{count}} kontrolních nálezů",
     "summary": "{{count}} nálezů v {{affected}} z {{rows}} řádků rozpočtu",

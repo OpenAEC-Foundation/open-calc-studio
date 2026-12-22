@@ -1397,6 +1397,41 @@
     }
   },
   "review": {
+    "offers": {
+      "title": "Offertes vergelijken",
+      "intro": "Voeg offertes van onderaannemers of leveranciers toe: een BC3-, Excel-, CSV- of ander begrotingsbestand. Regels worden op code aan de begroting gekoppeld en elke offerte wordt geprijsd op de hoeveelheden van de begroting, zodat de totalen gelijk te vergelijken zijn.",
+      "add": "Offerte toevoegen…",
+      "reading": "Offerte inlezen…",
+      "mappingIntro": "Koppel minstens de code en de eenheidsprijs. Regels worden op hun code aan de begroting gekoppeld.",
+      "mappingRequired": "Koppel eerst de kolom met de code",
+      "noLines": "Geen geprijsde regels met een code gevonden in {{file}}.",
+      "readFailed": "De offerte kon niet worden gelezen: {{error}}",
+      "downloadExcel": "Excel downloaden",
+      "downloadCsv": "CSV downloaden",
+      "downloadFailed": "De tabel kon niet worden opgeslagen: {{error}}",
+      "empty": "Nog geen offertes. Voeg de eerste toe met \"Offerte toevoegen…\".",
+      "choose": "Kiezen",
+      "chosen": "Gekozen",
+      "remove": "Offerte {{name}} verwijderen",
+      "total": "Totaal",
+      "notPriced": "Niet geprijsd: {{count}}",
+      "lowest": "Laagste complete offerte",
+      "status": {
+        "missing": "Niet geprijsd",
+        "unit": "Andere eenheid",
+        "ambiguous": "Code niet uniek"
+      },
+      "columns": {
+        "item": "Post",
+        "chapter": "Hoofdstuk",
+        "code": "Code",
+        "unit": "Eenheid",
+        "quantity": "Hoeveelheid",
+        "offeredQuantity": "Aangeboden hoeveelheid",
+        "unitPrice": "Eenheidsprijs",
+        "amount": "Bedrag op begrote hoeveelheid"
+      }
+    },
     "title": "Controlecentrum",
     "badge": "{{count}} controlemeldingen",
     "summary": "{{count}} meldingen in {{affected}} van {{rows}} begrotingsregels",
