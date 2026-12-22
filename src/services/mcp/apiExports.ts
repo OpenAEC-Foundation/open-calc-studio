@@ -80,11 +80,11 @@ export async function exportPdf(data: Record<string, unknown>): Promise<string> 
 }
 
 export async function exportIfc(data: Record<string, unknown>): Promise<string> {
-  const { schedule, items, offerte } = useAppStore.getState();
+  const { schedule, items, offerte, projectInfo } = useAppStore.getState();
   if (!schedule || items.length === 0) throw new Error('no budget loaded');
   const outputPath = await resolveOutputPath(data.outputPath ?? data.output_path, schedule.name || 'begroting', 'ifc');
   const { writeTextFile } = await import('@tauri-apps/plugin-fs');
-  await writeTextFile(outputPath, generateIfcCostFile(schedule, items, offerte));
+  await writeTextFile(outputPath, generateIfcCostFile({ ...schedule, projectInfo }, items, offerte));
   return outputPath;
 }
 

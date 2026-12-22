@@ -69,7 +69,7 @@ export function choice<T extends string>(names: Record<T, string>): Codec<T> {
   return {
     description: { dataType: 'Enum', enumRestrictions: { options: [...back.keys()] } },
     // Een programma dat de naam uit het schema gebruikt (`material`) bedoelt dezelfde keuze.
-    write: (v) => (Object.hasOwn(names, v) ? names[v] : back.has(v) ? v : undefined),
+    write: (v) => (Object.prototype.hasOwnProperty.call(names, v) ? names[v] : back.has(v) ? v : undefined),
     read: (raw) => (typeof raw === 'string' ? back.get(raw) : undefined),
   };
 }
