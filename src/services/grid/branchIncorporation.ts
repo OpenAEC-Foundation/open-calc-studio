@@ -42,8 +42,8 @@ export function planIncorporation(items: CostItem[], branches: Branch[], branchI
   for (let id: string | null | undefined = branchId; id && id !== 'main' && byId.has(id) && !seen.has(id); id = byId.get(id)?.parentId) {
     seen.add(id);
     incorporated.push(id);
-    const parent = byId.get(id)?.parentId;
-    if (parent && parent !== 'main') for (const sibling of childrenOf.get(parent) ?? []) if (sibling !== id) discardRoots.push(sibling);
+    const parent: string | null | undefined = byId.get(id)?.parentId;
+    if (parent && parent !== 'main') for (const sibling of (childrenOf.get(parent) ?? []) as string[]) if (sibling !== id) discardRoots.push(sibling);
   }
   const discarded = new Set<string>();
   const stack = [...discardRoots];
