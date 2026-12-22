@@ -25,6 +25,7 @@ import { encodeWindows1252, fitsWindows1252 } from '@/services/importers/windows
 import { normalizePriceRounding, roundHalfUp } from '@/services/calculation/priceRounding';
 import { evaluateLineExpression, normalizeLineExpression } from '@/services/measurement/lineExpression';
 import { foldMeasurementColumns, measurementDecimalsOf } from '@/services/measurement/measurementLines';
+import { looseLinesAsItems } from '@/services/exporters/looseLines';
 
 /**
  * Getal als BC3-tekst: punt als decimaalteken, geen exponentnotatie, geen
