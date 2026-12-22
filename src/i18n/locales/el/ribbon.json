@@ -169,10 +169,15 @@
     "excelExportFailed": "Εξαγωγή Excel",
     "projectGroup": "Έργο",
     "projectDocuments": "Έγγραφα έργου",
-    "projectDocumentsTitle": "Ισπανικά και μεξικανικά έγγραφα έργου: προϋπολογισμός με επιμετρήσεις και τιμολόγια αρ. 1 και αρ. 2",
+    "projectDocumentsTitle": "Έγγραφα έργου για Ισπανία και Μεξικό: επιμετρήσεις, προϋπολογισμός, περίληψη, τιμολόγια, αιτιολόγηση τιμών και κατάλογος πόρων",
     "docPresupuestoMediciones": "Προϋπολογισμός και επιμετρήσεις",
     "docCuadroPrecios1": "Τιμολόγιο αρ. 1",
-    "docCuadroPrecios2": "Τιμολόγιο αρ. 2"
+    "docCuadroPrecios2": "Τιμολόγιο αρ. 2",
+    "docMediciones": "Επιμετρήσεις",
+    "docPresupuesto": "Προϋπολογισμός",
+    "docResumen": "Περίληψη προϋπολογισμού",
+    "docJustificacionPrecios": "Αιτιολόγηση τιμών",
+    "docListadoRecursos": "Κατάλογος πόρων"
   },
   "view": {
     "zoom": "Ζουμ",

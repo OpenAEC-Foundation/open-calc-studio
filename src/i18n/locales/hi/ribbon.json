@@ -169,10 +169,15 @@
     "excelExportFailed": "Excel निर्यात",
     "projectGroup": "परियोजना",
     "projectDocuments": "परियोजना दस्तावेज़",
-    "projectDocumentsTitle": "स्पेनिश और मैक्सिकन परियोजना दस्तावेज़: माप सहित प्राक्कलन और दर सूची सं. 1 और सं. 2",
+    "projectDocumentsTitle": "स्पेन और मेक्सिको के परियोजना दस्तावेज़: माप, अनुमान, सारांश, मूल्य सूचियाँ, मूल्य औचित्य और संसाधन सूची",
     "docPresupuestoMediciones": "प्राक्कलन और माप",
     "docCuadroPrecios1": "दर सूची सं. 1",
-    "docCuadroPrecios2": "दर सूची सं. 2"
+    "docCuadroPrecios2": "दर सूची सं. 2",
+    "docMediciones": "माप",
+    "docPresupuesto": "अनुमान",
+    "docResumen": "अनुमान का सारांश",
+    "docJustificacionPrecios": "मूल्य औचित्य",
+    "docListadoRecursos": "संसाधन सूची"
   },
   "view": {
     "zoom": "ज़ूम",

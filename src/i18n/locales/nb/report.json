@@ -188,6 +188,14 @@
     "chapterTotal": "Sum {{name}}",
     "total": "Sum direkte kostnader",
     "rest": "Andre kostnader",
-    "itemTotal": "Sum post"
+    "itemTotal": "Sum post",
+    "mediciones": "Mengdeberegning",
+    "presupuesto": "Kalkyle",
+    "resumen": "Sammendrag av kalkyle",
+    "justificacionPrecios": "Prisbegrunnelse",
+    "listadoRecursos": "Ressursliste",
+    "amountInWords": "Kalkylen utgjør {{words}}",
+    "otherResources": "Øvrige ressurser",
+    "resourcesTotal": "Sum ressurser"
   }
 }

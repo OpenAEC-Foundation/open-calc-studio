@@ -3,6 +3,7 @@ import { normalizePageSize } from '@/services/print/paperSizes';
 import { hiddenByCountry } from '@/services/project/settlementMarks';
 import { applyUiZoom, clampUiZoom, loadUiZoom, nextUiZoom, saveUiZoom } from '@/services/system/uiZoom';
 import { localStore } from '@/utils/browserStorage';
+import type { ProjectDocumentView } from '@/services/report/projectDocumentViews';
 
 const PROPERTIES_KEY = 'ocs-properties-open';
 /** Onder deze breedte (ook na inzoomen) start Eigenschappen dicht, als er nog geen keuze is. */
@@ -42,7 +43,7 @@ export function initialContentTab(): ContentTab {
 export type ReportMode = 'client' | 'internal';
 export type ReportView = 'werkbeschrijving' | 'hoofdaanneming' | 'onderaanneming' | 'inschrijfstaat' | 'nacalculatie' | 'bouw1' | 'ibis' | 'directie' | 'offerte' | 'afmetingenstaat'
   // Spaanse projectdocumenten (#161), alleen in het lint bij Spanje en Mexico.
-  | 'presupuestoMediciones' | 'cuadroPrecios1' | 'cuadroPrecios2';
+  | ProjectDocumentView;
 export type PageOrientation = 'portrait' | 'landscape';
 /** Papierformaat van de rapporten; maten in services/print/paperSizes.ts. */
 export type PageSize = 'A4' | 'A3' | 'Letter' | 'Tabloid';

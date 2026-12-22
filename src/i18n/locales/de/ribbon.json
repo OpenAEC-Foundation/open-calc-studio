@@ -169,10 +169,15 @@
     "excelExportFailed": "Excel-Export",
     "projectGroup": "Projekt",
     "projectDocuments": "Projektunterlagen",
-    "projectDocumentsTitle": "Spanische und mexikanische Projektunterlagen: Kostenanschlag mit Aufmaß und Preislisten Nr. 1 und Nr. 2",
+    "projectDocumentsTitle": "Projektunterlagen für Spanien und Mexiko: Aufmaß, Kostenvoranschlag, Zusammenfassung, Preislisten, Preisbegründung und Ressourcenliste",
     "docPresupuestoMediciones": "Kostenanschlag mit Aufmaß",
     "docCuadroPrecios1": "Preisliste Nr. 1",
-    "docCuadroPrecios2": "Preisliste Nr. 2"
+    "docCuadroPrecios2": "Preisliste Nr. 2",
+    "docMediciones": "Aufmaß",
+    "docPresupuesto": "Kostenvoranschlag",
+    "docResumen": "Zusammenfassung des Kostenvoranschlags",
+    "docJustificacionPrecios": "Preisbegründung",
+    "docListadoRecursos": "Ressourcenliste"
   },
   "view": {
     "zoom": "Zoom",

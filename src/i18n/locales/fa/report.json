@@ -188,6 +188,14 @@
     "chapterTotal": "جمع {{name}}",
     "total": "جمع هزینه‌های مستقیم",
     "rest": "سایر هزینه‌ها",
-    "itemTotal": "جمع ردیف"
+    "itemTotal": "جمع ردیف",
+    "mediciones": "متره",
+    "presupuesto": "برآورد",
+    "resumen": "خلاصه برآورد",
+    "justificacionPrecios": "توجیه قیمت",
+    "listadoRecursos": "فهرست منابع",
+    "amountInWords": "برآورد معادل {{words}} است",
+    "otherResources": "سایر منابع",
+    "resourcesTotal": "جمع منابع"
   }
 }

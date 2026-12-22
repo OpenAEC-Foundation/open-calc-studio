@@ -169,10 +169,15 @@
     "excelExportFailed": "Esportazione Excel",
     "projectGroup": "Progetto",
     "projectDocuments": "Documenti di progetto",
-    "projectDocumentsTitle": "Documenti di progetto spagnoli e messicani: computo metrico estimativo ed elenchi prezzi n. 1 e n. 2",
+    "projectDocumentsTitle": "Documenti di progetto per Spagna e Messico: misurazioni, preventivo, riepilogo, elenchi prezzi, giustificazione dei prezzi ed elenco delle risorse",
     "docPresupuestoMediciones": "Computo metrico estimativo",
     "docCuadroPrecios1": "Elenco prezzi n. 1",
-    "docCuadroPrecios2": "Elenco prezzi n. 2"
+    "docCuadroPrecios2": "Elenco prezzi n. 2",
+    "docMediciones": "Misurazioni",
+    "docPresupuesto": "Preventivo",
+    "docResumen": "Riepilogo del preventivo",
+    "docJustificacionPrecios": "Giustificazione dei prezzi",
+    "docListadoRecursos": "Elenco delle risorse"
   },
   "view": {
     "zoom": "Zoom",

@@ -188,6 +188,14 @@
     "chapterTotal": "Total {{name}}",
     "total": "Total de custos diretos",
     "rest": "Outros custos",
-    "itemTotal": "Total do artigo"
+    "itemTotal": "Total do artigo",
+    "mediciones": "Medições",
+    "presupuesto": "Orçamento",
+    "resumen": "Resumo do orçamento",
+    "justificacionPrecios": "Justificação de preços",
+    "listadoRecursos": "Lista de recursos",
+    "amountInWords": "O orçamento ascende a {{words}}",
+    "otherResources": "Outros recursos",
+    "resourcesTotal": "Total de recursos"
   }
 }

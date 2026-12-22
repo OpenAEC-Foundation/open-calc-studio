@@ -169,10 +169,15 @@
     "excelExportFailed": "Eksport Excel",
     "projectGroup": "Projek",
     "projectDocuments": "Dokumen projek",
-    "projectDocumentsTitle": "Dokumen projek Sepanyol dan Mexico: anggaran dengan pengukuran dan senarai harga no. 1 dan no. 2",
+    "projectDocumentsTitle": "Dokumen projek Sepanyol dan Mexico: ukuran, anggaran, ringkasan, senarai harga, justifikasi harga dan senarai sumber",
     "docPresupuestoMediciones": "Anggaran dan pengukuran",
     "docCuadroPrecios1": "Senarai harga no. 1",
-    "docCuadroPrecios2": "Senarai harga no. 2"
+    "docCuadroPrecios2": "Senarai harga no. 2",
+    "docMediciones": "Ukuran",
+    "docPresupuesto": "Anggaran",
+    "docResumen": "Ringkasan anggaran",
+    "docJustificacionPrecios": "Justifikasi harga",
+    "docListadoRecursos": "Senarai sumber"
   },
   "view": {
     "zoom": "Zum",

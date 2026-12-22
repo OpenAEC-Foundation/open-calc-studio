@@ -169,10 +169,15 @@
     "excelExportFailed": "Excel export",
     "projectGroup": "Project",
     "projectDocuments": "Project documents",
-    "projectDocumentsTitle": "Spanish and Mexican project documents: estimate with measurements and price lists no. 1 and no. 2",
+    "projectDocumentsTitle": "Spanish and Mexican project documents: measurements, estimate, summary, price lists, price justification and resource list",
     "docPresupuestoMediciones": "Estimate and measurements",
     "docCuadroPrecios1": "Price list no. 1",
-    "docCuadroPrecios2": "Price list no. 2"
+    "docCuadroPrecios2": "Price list no. 2",
+    "docMediciones": "Measurements",
+    "docPresupuesto": "Estimate",
+    "docResumen": "Estimate summary",
+    "docJustificacionPrecios": "Price justification",
+    "docListadoRecursos": "Resource list"
   },
   "view": {
     "zoom": "Zoom",

@@ -44,8 +44,12 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
   mediciones* (posten met lange omschrijving, meetregels en bedragen per
   hoofdstuk), *Cuadro de precios nº 1* (eenheidsprijs in cijfers en in Spaanse
   letters, pesos op de Mexicaanse manier) en *Cuadro de precios nº 2* (prijs
-  verdeeld over loon, materieel, materiaal en de rest). Als PDF in de
-  desktop-app en via de printfunctie in de browser.
+  verdeeld over loon, materieel, materiaal en de rest). Daarbij ook
+  *Mediciones* (zonder prijzen), *Presupuesto* (zonder meetregels), *Resumen de
+  presupuesto* (hoofdstukken, opslagen, btw en het eindbedrag in letters),
+  *Justificación de precios* (de regels van elke prijs per eenheid) en *Listado
+  de recursos* (alle middelen per soort opgeteld). Als PDF in de desktop-app en
+  via de printfunctie in de browser.
 - **Spanje en Mexico** (#161): een begroting met een van deze landen verbergt de
   kolom Verrekenbaarheid (V/A/N/F, voorheen "Verr.") in het raster en in de rapporten, want daar regelt het
   contract dat voor alle posten tegelijk. Terughalen kan via het kolomkopmenu of

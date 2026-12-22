@@ -188,6 +188,14 @@
     "chapterTotal": "Jumla {{name}}",
     "total": "Jumla ya gharama za moja kwa moja",
     "rest": "Gharama nyingine",
-    "itemTotal": "Jumla ya kipengee"
+    "itemTotal": "Jumla ya kipengee",
+    "mediciones": "Vipimo",
+    "presupuesto": "Makadirio",
+    "resumen": "Muhtasari wa makadirio",
+    "justificacionPrecios": "Uhalalishaji wa bei",
+    "listadoRecursos": "Orodha ya rasilimali",
+    "amountInWords": "Makadirio yanafikia {{words}}",
+    "otherResources": "Rasilimali nyingine",
+    "resourcesTotal": "Jumla ya rasilimali"
   }
 }

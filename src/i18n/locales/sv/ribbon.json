@@ -169,10 +169,15 @@
     "excelExportFailed": "Excel-export",
     "projectGroup": "Projekt",
     "projectDocuments": "Projekthandlingar",
-    "projectDocumentsTitle": "Spanska och mexikanska projekthandlingar: kalkyl med mängdförteckning och prislistor nr 1 och nr 2",
+    "projectDocumentsTitle": "Projektdokument för Spanien och Mexiko: mängdförteckning, kalkyl, sammanfattning, prislistor, prismotivering och resurslista",
     "docPresupuestoMediciones": "Kalkyl med mängdförteckning",
     "docCuadroPrecios1": "Prislista nr 1",
-    "docCuadroPrecios2": "Prislista nr 2"
+    "docCuadroPrecios2": "Prislista nr 2",
+    "docMediciones": "Mängdförteckning",
+    "docPresupuesto": "Kalkyl",
+    "docResumen": "Sammanfattning av kalkyl",
+    "docJustificacionPrecios": "Prismotivering",
+    "docListadoRecursos": "Resurslista"
   },
   "view": {
     "zoom": "Zoom",

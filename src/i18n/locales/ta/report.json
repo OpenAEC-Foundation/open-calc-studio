@@ -188,6 +188,14 @@
     "chapterTotal": "மொத்தம் {{name}}",
     "total": "மொத்த நேரடி செலவுகள்",
     "rest": "பிற செலவுகள்",
-    "itemTotal": "உருப்படி மொத்தம்"
+    "itemTotal": "உருப்படி மொத்தம்",
+    "mediciones": "அளவீடுகள்",
+    "presupuesto": "மதிப்பீடு",
+    "resumen": "மதிப்பீட்டுச் சுருக்கம்",
+    "justificacionPrecios": "விலை நியாயப்படுத்தல்",
+    "listadoRecursos": "வள பட்டியல்",
+    "amountInWords": "மதிப்பீடு {{words}} ஆகும்",
+    "otherResources": "பிற வளங்கள்",
+    "resourcesTotal": "மொத்த வளங்கள்"
   }
 }

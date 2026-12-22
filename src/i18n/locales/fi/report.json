@@ -188,6 +188,14 @@
     "chapterTotal": "Yhteensä {{name}}",
     "total": "Välittömät kustannukset yhteensä",
     "rest": "Muut kustannukset",
-    "itemTotal": "Nimike yhteensä"
+    "itemTotal": "Nimike yhteensä",
+    "mediciones": "Määrälaskenta",
+    "presupuesto": "Kustannusarvio",
+    "resumen": "Kustannusarvion yhteenveto",
+    "justificacionPrecios": "Hintaperustelut",
+    "listadoRecursos": "Resurssiluettelo",
+    "amountInWords": "Kustannusarvio on yhteensä {{words}}",
+    "otherResources": "Muut resurssit",
+    "resourcesTotal": "Resurssit yhteensä"
   }
 }

@@ -170,10 +170,15 @@
     "excelExportFailed": "Export Excel",
     "projectGroup": "Proiect",
     "projectDocuments": "Documente de proiect",
-    "projectDocumentsTitle": "Documente de proiect spaniole și mexicane: deviz cu antemăsurătoare și liste de prețuri nr. 1 și nr. 2",
+    "projectDocumentsTitle": "Documente de proiect pentru Spania și Mexic: măsurători, deviz, recapitulație, liste de prețuri, justificarea prețurilor și lista de resurse",
     "docPresupuestoMediciones": "Deviz cu antemăsurătoare",
     "docCuadroPrecios1": "Listă de prețuri nr. 1",
-    "docCuadroPrecios2": "Listă de prețuri nr. 2"
+    "docCuadroPrecios2": "Listă de prețuri nr. 2",
+    "docMediciones": "Măsurători",
+    "docPresupuesto": "Deviz",
+    "docResumen": "Recapitulația devizului",
+    "docJustificacionPrecios": "Justificarea prețurilor",
+    "docListadoRecursos": "Lista de resurse"
   },
   "view": {
     "zoom": "Zoom",

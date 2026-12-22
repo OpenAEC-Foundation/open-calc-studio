@@ -188,6 +188,14 @@
     "chapterTotal": "Summa {{name}}",
     "total": "Summa direkta kostnader",
     "rest": "Övriga kostnader",
-    "itemTotal": "Summa post"
+    "itemTotal": "Summa post",
+    "mediciones": "Mängdförteckning",
+    "presupuesto": "Kalkyl",
+    "resumen": "Sammanfattning av kalkyl",
+    "justificacionPrecios": "Prismotivering",
+    "listadoRecursos": "Resurslista",
+    "amountInWords": "Kalkylen uppgår till {{words}}",
+    "otherResources": "Övriga resurser",
+    "resourcesTotal": "Summa resurser"
   }
 }

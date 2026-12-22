@@ -188,6 +188,14 @@
     "chapterTotal": "کل {{name}}",
     "total": "کل براہ راست لاگت",
     "rest": "دیگر اخراجات",
-    "itemTotal": "کل آئٹم"
+    "itemTotal": "کل آئٹم",
+    "mediciones": "پیمائش",
+    "presupuesto": "تخمینہ",
+    "resumen": "تخمینے کا خلاصہ",
+    "justificacionPrecios": "قیمتوں کا جواز",
+    "listadoRecursos": "وسائل کی فہرست",
+    "amountInWords": "تخمینہ {{words}} بنتا ہے",
+    "otherResources": "دیگر وسائل",
+    "resourcesTotal": "کل وسائل"
   }
 }

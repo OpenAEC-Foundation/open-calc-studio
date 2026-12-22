@@ -188,6 +188,14 @@
     "chapterTotal": "ລວມ {{name}}",
     "total": "ລວມຕົ້ນທຶນໂດຍກົງ",
     "rest": "ຄ່າໃຊ້ຈ່າຍອື່ນ",
-    "itemTotal": "ລວມລາຍການ"
+    "itemTotal": "ລວມລາຍການ",
+    "mediciones": "ການວັດແທກ",
+    "presupuesto": "ການປະເມີນລາຄາ",
+    "resumen": "ສະຫຼຸບການປະເມີນລາຄາ",
+    "justificacionPrecios": "ການຊີ້ແຈງລາຄາ",
+    "listadoRecursos": "ລາຍການຊັບພະຍາກອນ",
+    "amountInWords": "ການປະເມີນລາຄາເປັນຈຳນວນ {{words}}",
+    "otherResources": "ຊັບພະຍາກອນອື່ນໆ",
+    "resourcesTotal": "ຊັບພະຍາກອນທັງໝົດ"
   }
 }

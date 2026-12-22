@@ -188,6 +188,14 @@
     "chapterTotal": "Σύνολο {{name}}",
     "total": "Σύνολο άμεσου κόστους",
     "rest": "Λοιπά έξοδα",
-    "itemTotal": "Σύνολο άρθρου"
+    "itemTotal": "Σύνολο άρθρου",
+    "mediciones": "Επιμετρήσεις",
+    "presupuesto": "Προϋπολογισμός",
+    "resumen": "Περίληψη προϋπολογισμού",
+    "justificacionPrecios": "Αιτιολόγηση τιμών",
+    "listadoRecursos": "Κατάλογος πόρων",
+    "amountInWords": "Ο προϋπολογισμός ανέρχεται σε {{words}}",
+    "otherResources": "Λοιποί πόροι",
+    "resourcesTotal": "Σύνολο πόρων"
   }
 }

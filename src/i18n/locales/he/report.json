@@ -188,6 +188,14 @@
     "chapterTotal": "סה״כ {{name}}",
     "total": "סה״כ עלויות ישירות",
     "rest": "עלויות אחרות",
-    "itemTotal": "סה״כ סעיף"
+    "itemTotal": "סה״כ סעיף",
+    "mediciones": "כתב כמויות",
+    "presupuesto": "אומדן",
+    "resumen": "סיכום האומדן",
+    "justificacionPrecios": "הצדקת מחירים",
+    "listadoRecursos": "רשימת משאבים",
+    "amountInWords": "האומדן עומד על {{words}}",
+    "otherResources": "משאבים אחרים",
+    "resourcesTotal": "סך כל המשאבים"
   }
 }

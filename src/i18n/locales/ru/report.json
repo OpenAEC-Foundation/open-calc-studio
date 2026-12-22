@@ -188,6 +188,14 @@
     "chapterTotal": "Итого {{name}}",
     "total": "Итого прямые затраты",
     "rest": "Прочие затраты",
-    "itemTotal": "Итого по позиции"
+    "itemTotal": "Итого по позиции",
+    "mediciones": "Ведомость объёмов работ",
+    "presupuesto": "Смета",
+    "resumen": "Сводка по смете",
+    "justificacionPrecios": "Обоснование цен",
+    "listadoRecursos": "Перечень ресурсов",
+    "amountInWords": "Смета составляет {{words}}",
+    "otherResources": "Прочие ресурсы",
+    "resourcesTotal": "Всего ресурсов"
   }
 }

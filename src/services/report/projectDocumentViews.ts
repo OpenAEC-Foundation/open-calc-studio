@@ -3,7 +3,10 @@
  * ze aanbiedt. Los van projectDocuments.ts, zodat het lint en de helpzoeker
  * de rekenkant niet hoeven te laden.
  */
-export const PROJECT_DOCUMENT_VIEWS = ['presupuestoMediciones', 'cuadroPrecios1', 'cuadroPrecios2'] as const;
+export const PROJECT_DOCUMENT_VIEWS = [
+  'mediciones', 'presupuestoMediciones', 'presupuesto', 'resumen',
+  'cuadroPrecios1', 'cuadroPrecios2', 'justificacionPrecios', 'listadoRecursos',
+] as const;
 export type ProjectDocumentView = (typeof PROJECT_DOCUMENT_VIEWS)[number];
 
 export function isProjectDocumentView(view: unknown): view is ProjectDocumentView {

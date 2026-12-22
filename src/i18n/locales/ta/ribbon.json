@@ -169,10 +169,15 @@
     "excelExportFailed": "Excel ஏற்றுமதி",
     "projectGroup": "திட்டம்",
     "projectDocuments": "திட்ட ஆவணங்கள்",
-    "projectDocumentsTitle": "ஸ்பானிஷ் மற்றும் மெக்சிகன் திட்ட ஆவணங்கள்: அளவீடுகளுடன் மதிப்பீடு மற்றும் விலைப் பட்டியல் எண் 1, எண் 2",
+    "projectDocumentsTitle": "ஸ்பெயின் மற்றும் மெக்சிகோவுக்கான திட்ட ஆவணங்கள்: அளவீடுகள், மதிப்பீடு, சுருக்கம், விலைப் பட்டியல்கள், விலை நியாயப்படுத்தல் மற்றும் வள பட்டியல்",
     "docPresupuestoMediciones": "மதிப்பீடு மற்றும் அளவீடுகள்",
     "docCuadroPrecios1": "விலைப் பட்டியல் எண் 1",
-    "docCuadroPrecios2": "விலைப் பட்டியல் எண் 2"
+    "docCuadroPrecios2": "விலைப் பட்டியல் எண் 2",
+    "docMediciones": "அளவீடுகள்",
+    "docPresupuesto": "மதிப்பீடு",
+    "docResumen": "மதிப்பீட்டுச் சுருக்கம்",
+    "docJustificacionPrecios": "விலை நியாயப்படுத்தல்",
+    "docListadoRecursos": "வள பட்டியல்"
   },
   "view": {
     "zoom": "பெரிதாக்கம்",

@@ -173,10 +173,15 @@
     "excelExportFailed": "تصدير Excel",
     "projectGroup": "المشروع",
     "projectDocuments": "مستندات المشروع",
-    "projectDocumentsTitle": "مستندات المشروع الإسبانية والمكسيكية: الميزانية مع الكميات وجدولا الأسعار رقم 1 ورقم 2",
+    "projectDocumentsTitle": "مستندات المشروع لإسبانيا والمكسيك: القياسات، التقدير، الملخص، جداول الأسعار، تبرير الأسعار وقائمة الموارد",
     "docPresupuestoMediciones": "الميزانية والقياسات",
     "docCuadroPrecios1": "جدول الأسعار رقم 1",
-    "docCuadroPrecios2": "جدول الأسعار رقم 2"
+    "docCuadroPrecios2": "جدول الأسعار رقم 2",
+    "docMediciones": "القياسات",
+    "docPresupuesto": "التقدير",
+    "docResumen": "ملخص التقدير",
+    "docJustificacionPrecios": "تبرير الأسعار",
+    "docListadoRecursos": "قائمة الموارد"
   },
   "view": {
     "zoom": "التكبير",

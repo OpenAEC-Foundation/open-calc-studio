@@ -188,6 +188,14 @@
     "chapterTotal": "Total {{name}}",
     "total": "Total presupuesto de ejecución material",
     "rest": "Resto de obra",
-    "itemTotal": "Total partida"
+    "itemTotal": "Total partida",
+    "mediciones": "Mediciones",
+    "presupuesto": "Presupuesto",
+    "resumen": "Resumen de presupuesto",
+    "justificacionPrecios": "Justificación de precios",
+    "listadoRecursos": "Listado de recursos",
+    "amountInWords": "Asciende el presupuesto a la expresada cantidad de {{words}}",
+    "otherResources": "Otros",
+    "resourcesTotal": "Total recursos"
   }
 }

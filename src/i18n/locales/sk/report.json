@@ -188,6 +188,14 @@
     "chapterTotal": "Spolu {{name}}",
     "total": "Spolu priame náklady",
     "rest": "Ostatné náklady",
-    "itemTotal": "Spolu položka"
+    "itemTotal": "Spolu položka",
+    "mediciones": "Výkaz výmer",
+    "presupuesto": "Rozpočet",
+    "resumen": "Rekapitulácia rozpočtu",
+    "justificacionPrecios": "Zdôvodnenie cien",
+    "listadoRecursos": "Zoznam zdrojov",
+    "amountInWords": "Rozpočet predstavuje {{words}}",
+    "otherResources": "Ostatné zdroje",
+    "resourcesTotal": "Spolu zdroje"
   }
 }
