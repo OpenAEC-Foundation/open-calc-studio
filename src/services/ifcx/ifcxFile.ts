@@ -1,14 +1,13 @@
 import type { IfcxSource, ProjectFile } from '@/types/costModel';
 import { uiText } from '@/i18n/uiText';
+import { isIfcxPath } from '@/services/file/ownFormat';
 import { deserializeProject } from '@/services/file/fileService';
 import { TOTALS_KEY } from './calcSchema';
 import { isWrittenRight, mergeIfcx } from './lossless';
+import { lostFields } from './lostFields';
 import { calcIfcxToProject, isCalcIfcx, openedPaths } from './readProject';
 import { isNewerSchema, SCHEMA_IMPORT } from './schemaOf';
 import { projectToIfcx, type IfcxDocument } from './writeProject';
-
-/** `.ifcx` op schijf is IFCX; de andere eigen extensies zijn het `.ifcCalc`-formaat. */
-export const isIfcxPath = (path: string): boolean => /\.ifcx$/i.test(path);
 
 export const withoutMark = (text: string): string => (text.startsWith('\uFEFF') ? text.slice(1) : text);
 
@@ -16,20 +15,25 @@ export const withoutMark = (text: string): string => (text.startsWith('\uFEFF') 
 export interface FileToWrite { content: string; ifcxSource?: IfcxSource }
 
 /**
- * De inhoud voor een bestand met deze naam. `json` is het project zoals `serializeProject` het
- * geeft, eventueel met `ifcxSource`: het IFCX-bestand waar het uit komt. Een `.ifcx` houdt alles
- * wat daarin stond; een `.ifcCalc` neemt dat bestand mee als er gegevens van andere software in staan.
+ * De inhoud voor een `.ifcx`-bestand; een andere naam is een fout, want Calc bewaart niets anders (#244).
+ * `json` is het project zoals `serializeProject` het geeft, eventueel met `ifcxSource`: het
+ * IFCX-bestand waar het uit komt. Alles wat daarin stond blijft staan.
  * `onDisk` is wat er nu op die plek staat: een ander programma kan het intussen hebben opgeslagen.
  */
 export function fileToWrite(path: string, json: string, onDisk?: string): FileToWrite {
-  if (isIfcxPath(path)) {
-    const { ifcxSource, ...project } = deserializeProject(json);
-    return ifcxSource ? saveInto(latest(ifcxSource, onDisk), project) : writeAnew(project);
-  }
-  if (!json.includes('"ifcxSource"')) return { content: json };
+  if (!isIfcxPath(path)) throw new Error(uiText('files.ifcxNameOnly', 'An estimate is saved as an .ifcx file. Choose a name that ends in .ifcx.'));
+  const { ifcxSource, ...project } = deserializeProject(json);
+  return ifcxSource ? saveInto(latest(ifcxSource, onDisk), project) : writeAnew(project);
+}
+
+/**
+ * De projectgegevens voor een programma waar Calc in zit; dat is geen bestandsformaat. Het geopende
+ * IFCX-bestand gaat mee als er gegevens van andere software in staan.
+ */
+export function projectDataFor(json: string): string {
+  if (!json.includes('"ifcxSource"')) return json;
   const { ifcxSource, ...project } = JSON.parse(json) as ProjectFile;
-  if (!ifcxSource) return { content: json };
-  return { content: hasForeignContent(ifcxSource.text) ? json : JSON.stringify(project, null, 2), ifcxSource };
+  return !ifcxSource || hasForeignContent(ifcxSource.text) ? json : JSON.stringify(project, null, 2);
 }
 
 export const fileContentFor = (path: string, json: string): string => fileToWrite(path, json).content;
@@ -41,8 +45,14 @@ export const withIfcxSource = (json: string, source: IfcxSource | undefined): st
 function writeAnew(project: ProjectFile): FileToWrite {
   const doc = projectToIfcx(project);
   const content = JSON.stringify(doc, null, 2);
+  // Een begroting uit een ouder bestand of een import: alles moet in het nieuwe bestand staan (#244).
+  const lost = lostFields(project, calcIfcxToProject(JSON.parse(content)));
+  if (lost.length > 0) throw notKept(lost);
   return { content, ifcxSource: { text: content, base: untimed(doc) } };
 }
+
+const notKept = (fields: string[]) => new Error(uiText('files.ifcxNotKept',
+  'Not saved: these data would be lost in the .ifcx file: {{fields}}. No file has been changed.', { fields: fields.join(', ') }));
 
 const documentOf = (doc: IfcxDocument) => doc.data.find((node) => 'openaec::calc::document' in (node?.attributes ?? {}))
   ?.attributes['openaec::calc::document'] as { formatVersion?: string; modifiedAt?: string } | undefined;
@@ -83,6 +93,10 @@ function saveInto(source: IfcxSource, project: ProjectFile): FileToWrite {
   const opened = JSON.parse(withoutMark(source.text)) as IfcxDocument;
   const plain = (doc: IfcxDocument) => JSON.parse(JSON.stringify(doc)) as IfcxDocument;
   const ours = plain(projectToIfcx(project, { opened: openedPaths(opened) }));
+  // Ook na de eerste keer opslaan kan er iets bij komen wat niet in het bestand past.
+  // Vóór de vergelijking hieronder: die ziet een onbekend veld niet als wijziging.
+  const unfit = lostFields(project, calcIfcxToProject(ours));
+  if (unfit.length > 0) throw notKept(unfit);
   const base = untimed(ours);
   if (source.base === base) return { content: source.text, ifcxSource: source };
 
@@ -97,7 +111,8 @@ function saveInto(source: IfcxSource, project: ProjectFile): FileToWrite {
   // Liever een fout dan verlies: het nieuwe bestand moet geven wat de tool toont.
   const result = read(JSON.parse(withoutMark(content)) as IfcxDocument);
   if (!isWrittenRight(result, ours) && !(calc && isWrittenRight(result, ours, known, read(opened)))) {
-    throw new Error(uiText('files.ifcxNotKept', 'Not saved: data of other software in this .ifcx file would be lost. Use Save as and choose .ifcCalc.'));
+    const lost = lostFields(project, calcIfcxToProject(JSON.parse(withoutMark(content))));
+    throw notKept(lost.length > 0 ? lost : ['openaec::calc']);
   }
   return { content, ifcxSource: { text: content, base } };
 }
@@ -150,13 +165,12 @@ function findForeignContent(text: string): boolean {
 }
 
 /**
- * Mag Opslaan dit geopende bestand vervangen? Een `.ifcx` altijd: wat Calc niet kent blijft staan.
- * IFCX onder een andere naam (`.json`) niet, want dan zou het bestand van formaat wisselen.
+ * Mag Opslaan dit geopende bestand vervangen? Alleen als het al IFCX is: wat Calc niet kent blijft
+ * staan. Een ouder bestand blijft zoals het is, ook als het de naam `.ifcx` kreeg (#244).
  */
 export function canSaveInPlace(path: string, content: string): boolean {
-  let doc: { data?: unknown; schedule?: unknown };
-  try { doc = JSON.parse(withoutMark(content)); } catch { return true; }
-  return isIfcxPath(path) || !!doc?.schedule || !Array.isArray(doc?.data);
+  if (!isIfcxPath(path)) return false;
+  try { return Array.isArray(JSON.parse(withoutMark(content))?.data); } catch { return false; }
 }
 
 /** Een compleet Calc-project in deze tekst: IFCX of het eigen formaat. */

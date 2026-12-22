@@ -1,4 +1,4 @@
-import { isNativeSavePath } from './desktopFiles';
+import { isIfcxPath } from './ownFormat';
 import type { AppStore } from '@/state/appStore';
 
 /**
@@ -11,7 +11,7 @@ import type { AppStore } from '@/state/appStore';
 export function shouldAutoSave(state: Pick<AppStore, 'settings' | 'documents' | 'activeDocumentId'>, unsavedPromptOpen: boolean): boolean {
   if (!state.settings.autoSave || unsavedPromptOpen) return false;
   const doc = state.documents.find((d) => d.id === state.activeDocumentId);
-  return !!(doc?.isModified && doc.filePath && isNativeSavePath(doc.filePath));
+  return !!(doc?.isModified && doc.filePath && isIfcxPath(doc.filePath));
 }
 
 /** Tijd tussen twee pogingen in ms: de instelling, minstens 30 seconden; zonder instelling 2 minuten. */

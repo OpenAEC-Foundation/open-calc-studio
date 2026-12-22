@@ -32,7 +32,8 @@ description: |
   - IFC 4.x (IfcCostSchedule/IfcCostItem) import and export
   - CUF-XML, TRADXML, and RAW RSX export
   - Excel (.xlsx) import
-  - Its own open, human-readable format (.ocs / .ifcCalc)
+  - Saves complete estimates as open, human-readable IFCX (.ifcx); older
+    .ifcCalc and .ocs files still open
 
   Reporting:
   - Seven report views (work description, main contract, subcontract,

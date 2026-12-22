@@ -20,7 +20,7 @@ BVBS-gecertificeerd.
 
 ### Eigen aanbieding: X84-export (#197)
 
-Een geïmporteerde X83 gaat mee in het `.ifcCalc`-bestand (`schedule.gaebSource`).
+Een geïmporteerde X83 gaat mee in het `.ifcx`-bestand (`schedule.gaebSource` in het projectmodel).
 **Exporteren → GAEB-aanbieding (.x84)** schrijft daarop een geprijsde aanbieding
 (fase 84):
 
@@ -51,7 +51,7 @@ op kortingen en toeslagsätze na.
 
 De MCP-server biedt dezelfde volgorde via `open_budget` en `apply_gaeb_x84`, en
 `export_gaeb_x84` voor de eigen aanbieding. Gebruik `save_budget` met een nieuw
-`.ifcCalc`-pad om het resultaat als native project te bewaren.
+`.ifcx`-pad om het resultaat als complete begroting te bewaren.
 `export_exchange_file` biedt BC3, ONLV, CUF, TRADXML en RSX aan.
 
 ## Grenzen van de koppelingen

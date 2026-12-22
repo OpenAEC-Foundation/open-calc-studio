@@ -947,7 +947,8 @@
       "openFailed": "A fájl nem nyitható meg: {{error}}",
       "reading": "{{name}} beolvasása…",
       "ifcxNoEstimate": "Ebben a fájlban még nincs költségvetés. Amit készít, ebbe mentjük, és minden, ami már benne van, megmarad.",
-      "ifcxNotKept": "Nincs mentve: más szoftverek adatai elvesznének ebből az .ifcx fájlból. Használja a Mentés másként parancsot, és válassza az .ifcCalc formátumot.",
+      "ifcxNotKept": "Nincs mentve: ezek az adatok elvesznének az .ifcx fájlban: {{fields}}. Egyetlen fájl sem módosult.",
+      "ifcxNameOnly": "A költségvetés .ifcx fájlként menthető. Olyan nevet válasszon, amely .ifcx végződésű.",
       "ifcxIncomplete": "Ez az IFCX fájl hiányos: egy költségvetés részeit tartalmazza, de magát a költségvetést nem.",
       "ifcxChanged": "Nincs mentve: egy másik program módosította a költségvetést ebben a fájlban, miután megnyitotta. Mentse a saját változatát más néven."
     },

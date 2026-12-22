@@ -4,6 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useAppStore } from '@/state/appStore';
 import { serializeProject } from '@/services/file/fileService';
 import { createDefaultSchedule } from '@/data/defaultBudget';
+import { toIfcxPath } from '@/services/file/ownFormat';
+import { fileContentFor } from '@/services/ifcx/ifcxFile';
 import type { SubSheet } from '@/types/costModel';
 
 // Desktop (Tauri) nagebootst: bestanden komen uit deze map.
@@ -14,6 +16,11 @@ vi.mock('@tauri-apps/plugin-fs', () => ({
     const bytes = disk.get(path);
     if (!bytes) throw Error(`missing ${path}`);
     return new TextDecoder().decode(bytes);
+  },
+  readFile: async (path: string) => {
+    const bytes = disk.get(path);
+    if (!bytes) throw Error(`missing ${path}`);
+    return bytes;
   },
 }));
 vi.mock('@/services/file/nativeFileService', async (importOriginal) => {
@@ -32,7 +39,7 @@ vi.mock('@/services/file/nativeFileService', async (importOriginal) => {
 });
 
 const { useFileOperations } = await import('@/hooks/useFileOperations');
-const { toIfcCalcPath, openDesktopFiles } = await import('@/services/file/desktopFiles');
+const { openDesktopFiles } = await import('@/services/file/desktopFiles');
 const { projectContentKey, serializeDocument } = await import('@/services/file/documentSnapshot');
 const { showError } = await import('@/services/file/nativeFileService');
 
@@ -90,24 +97,24 @@ describe('Een .calc met native JSON houdt zijn spreadsheets (knownbug 62)', () =
 
 describe('Voorgestelde opslagnaam bij een punt in de naam (knownbug 63)', () => {
   it('knipt alleen een bekende extensie weg', () => {
-    expect(toIfcCalcPath(null, 'Begroting v1.2')).toBe('Begroting v1.2.ifcCalc');
-    expect(toIfcCalcPath(null, 'Begroting v1.2.xls')).toBe('Begroting v1.2.ifcCalc');
-    expect(toIfcCalcPath('C:\\p\\Begroting v1.2', null)).toBe('C:\\p\\Begroting v1.2.ifcCalc');
-    expect(toIfcCalcPath('C:\\p\\Begroting v1.2.xls', null)).toBe('C:\\p\\Begroting v1.2.ifcCalc');
+    expect(toIfcxPath(null, 'Begroting v1.2')).toBe('Begroting v1.2.ifcx');
+    expect(toIfcxPath(null, 'Begroting v1.2.xls')).toBe('Begroting v1.2.ifcx');
+    expect(toIfcxPath('C:\\p\\Begroting v1.2', null)).toBe('C:\\p\\Begroting v1.2.ifcx');
+    expect(toIfcxPath('C:\\p\\Begroting v1.2.xls', null)).toBe('C:\\p\\Begroting v1.2.ifcx');
   });
 });
 
 describe('Opslaan bewaart aanmaakdatum en actief spreadsheet (knownbugs 110, 111)', () => {
   it('houdt createdAt van het geopende bestand', async () => {
-    disk.set('C:/p/project.ifcCalc', enc(projectJson({ createdAt: '2020-01-02T03:04:05.000Z' })));
-    await act(async () => { await ops.openRecentFile('C:/p/project.ifcCalc'); });
+    disk.set('C:/p/project.ifcx', enc(fileContentFor('a.ifcx', projectJson({ createdAt: '2020-01-02T03:04:05.000Z' }))));
+    await act(async () => { await ops.openRecentFile('C:/p/project.ifcx'); });
     await act(async () => { await ops.saveFile(); });
     expect(saved).toHaveLength(1);
     expect(JSON.parse(saved[0]).createdAt).toBe('2020-01-02T03:04:05.000Z');
   });
 
   it('houdt createdAt van een nieuw document gelijk bij elke opslag', async () => {
-    s().addDocument({ id: 'nieuw', filePath: 'C:/p/nieuw.ifcCalc', fileName: 'nieuw', items: [] });
+    s().addDocument({ id: 'nieuw', filePath: 'C:/p/nieuw.ifcx', fileName: 'nieuw', items: [] });
     await act(async () => { await ops.saveFile(); });
     await new Promise((r) => setTimeout(r, 5));
     await act(async () => { await ops.saveFile(); });
@@ -116,15 +123,15 @@ describe('Opslaan bewaart aanmaakdatum en actief spreadsheet (knownbugs 110, 111
   });
 
   it('bewaart en herstelt het actieve spreadsheet', async () => {
-    disk.set('C:/p/project.ifcCalc', enc(projectJson()));
-    await act(async () => { await ops.openRecentFile('C:/p/project.ifcCalc'); });
+    disk.set('C:/p/project.ifcx', enc(fileContentFor('a.ifcx', projectJson())));
+    await act(async () => { await ops.openRecentFile('C:/p/project.ifcx'); });
     s().setActiveSubSheet('s2');
     await act(async () => { await ops.saveFile(); });
     expect(JSON.parse(saved[0]).spreadsheets.activeSheetId).toBe('s2');
     expect(s().documents.find((d) => d.id === s().activeDocumentId)?.isModified).toBe(false);
 
-    disk.set('C:/p/project2.ifcCalc', enc(saved[0]));
-    await act(async () => { await ops.openRecentFile('C:/p/project2.ifcCalc'); });
+    disk.set('C:/p/project2.ifcx', enc(fileContentFor('a.ifcx', saved[0])));
+    await act(async () => { await ops.openRecentFile('C:/p/project2.ifcx'); });
     expect(s().activeSubSheetId).toBe('s2');
   });
 });
@@ -147,15 +154,15 @@ describe('Slepen en dubbelklikken openen via hetzelfde pad (review knownbugs 61,
   });
 
   it('meldt een bestand dat niet te openen is', async () => {
-    await act(async () => { await openDesktopFiles(['C:/p/weg.ifcCalc']); });
+    await act(async () => { await openDesktopFiles(['C:/p/weg.ifcx']); });
     expect(showError).toHaveBeenCalledOnce();
   });
 });
 
 describe('Een ander spreadsheet kiezen is geen inhoudswijziging (review knownbug 111)', () => {
   it('houdt dezelfde inhoudssleutel na een tabbladwissel', async () => {
-    disk.set('C:/p/project.ifcCalc', enc(projectJson()));
-    await act(async () => { await ops.openRecentFile('C:/p/project.ifcCalc'); });
+    disk.set('C:/p/project.ifcx', enc(fileContentFor('a.ifcx', projectJson())));
+    await act(async () => { await ops.openRecentFile('C:/p/project.ifcx'); });
     const key = () => {
       const state = s();
       return projectContentKey(serializeDocument(state, state.documents.find((d) => d.id === state.activeDocumentId)!));

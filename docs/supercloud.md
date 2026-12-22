@@ -17,7 +17,8 @@ De laatste acceptatie blijft op de echte werkplek nodig:
 | Echt basispad en sandbox/CSP | Voorbeeld, bibliotheek, icoon, fonts en WASM laden zonder console/CSP-fout |
 | IFC openen en afdrukken | Geen netwerk buiten de eigen app/brug; afdrukken zonder popup |
 | `initialFileId`, locale/thema en assistent | Juiste bestand en stijl; geen eigen zwevende assistent; elf `calc_*`-tools |
-| IFCX-uitwisseling openen en opslaan | Nieuwe `.ifcCalc` naast het bronbestand, nooit native JSON over de IFCX-bron |
+| IFCX-uitwisseling openen en opslaan | Zelfde `.ifcx`-bestand in een nieuwe versie; gegevens van andere software blijven staan |
+| Oude `.ifcCalc` of `.ocs` openen en opslaan | Nieuw `.ifcx`-bestand ernaast; het oude bestand blijft ongewijzigd |
 
 #73 blijft open tot deze omgevingstests én de openbare containerpublicatie
 (#35) bewezen zijn. De releasenotities onderscheiden die controles van de
@@ -68,16 +69,24 @@ na appstart verschijnen; een event versnelt detectie, daarnaast controleert
 de app elke 250 ms op vervanging. Na het laden van instellingen verschijnen
 de hostbestanden onder Recent. `initialFileId` opent het startbestand.
 
-Een ander formaat dan `.ifcCalc` opent via de importers als nieuwe begroting;
-het eerste Opslaan maakt een `.ifcCalc`-bestand ernaast en schrijft nooit over
-de bron.
+De app bewaart een begroting alleen als `.ifcx` (#244). **De host moet de extensie
+`.ifcx` toestaan in de map waar de begrotingen staan**, ook als daar tot nu toe
+alleen `.ifcCalc` mocht. `save` krijgt altijd een `name` die op `.ifcx` eindigt.
+
+Een `.ifcx`-bestand wordt in hetzelfde hostbestand opgeslagen, met `id` en
+`expectedVersion`. Een ouder `.ifcCalc`-, `.ocs`- of `.json`-bestand opent gewoon,
+maar het eerste Opslaan gaat zonder `id` naar de host: die maakt een nieuw
+`.ifcx`-bestand en het oude blijft staan. Hetzelfde geldt voor een `.ifcx` uit
+2026.51 of ouder dat nog de inhoud van een `.ifcCalc` heeft, en voor andere
+formaten, die via de importers als nieuwe begroting openen. De host mag een
+bestaand bestand met dezelfde naam daarbij niet stil vervangen.
 
 Optioneel biedt de host `settings` aan (`get`, `set`, `delete`, per sleutel een
 JSON-waarde). De instellingen van de app (`src/utils/store.ts`) lopen dan via de
 host, want een opaque frame heeft geen blijvende opslag. Zonder `settings` blijft
 alles zoals het was.
 
-Nieuw maakt een lokale begroting; Opslaan stuurt het native JSON als bytes
+Nieuw maakt een lokale begroting; Opslaan stuurt de IFCX-tekst als bytes
 naar `save`. Bij het eerste opslaan of Opslaan als ontbreekt `id`, zodat de
 host een nieuw bestand kan maken. Bij overschrijven gaat de geopende versie
 mee als `expectedVersion`. De host moet een verouderde versie afwijzen,

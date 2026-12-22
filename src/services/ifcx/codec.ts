@@ -39,20 +39,24 @@ export interface Codec<T> {
 
 const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 
-const primitive = <T>(dataType: ValueDescription['dataType'], ok: (v: unknown) => boolean): Codec<T> => ({
+const primitive = <T>(dataType: ValueDescription['dataType'], ok: (v: unknown) => boolean, convert = (v: unknown) => v): Codec<T> => ({
   description: { dataType },
   // Een getal dat geen getal is (NaN, oneindig) of een verkeerd type gaat niet mee.
-  write: (v) => (ok(v) ? v : undefined),
+  write: (v) => { const value = convert(v); return ok(value) ? value : undefined; },
   read: (raw) => (ok(raw) ? (raw as T) : undefined),
 });
 
 const isText = (v: unknown) => typeof v === 'string';
 const isNumber = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
 
-export const text = primitive<string>('String', isText);
+/** Via MCP of uit een ouder bestand komt soms `"12"` voor een getal of `12` voor een code: zelfde waarde, ander type. */
+const asText = (v: unknown) => (isNumber(v) ? String(v) : v);
+const asNumber = (v: unknown) => (isText(v) && (v as string).trim() !== '' ? Number(v) : v);
+
+export const text = primitive<string>('String', isText, asText);
 export const dateTime = primitive<string>('DateTime', isText);
-export const real = primitive<number>('Real', isNumber);
-export const integer = primitive<number>('Integer', isNumber);
+export const real = primitive<number>('Real', isNumber, asNumber);
+export const integer = primitive<number>('Integer', isNumber, asNumber);
 export const flag = primitive<boolean>('Boolean', (v) => typeof v === 'boolean');
 /** Tekst waarvan Calc het type nauwer kent (bijvoorbeeld een eenheid). */
 export const textAs = <T extends string>() => text as unknown as Codec<T>;
@@ -64,7 +68,8 @@ export function choice<T extends string>(names: Record<T, string>): Codec<T> {
   const back = new Map(Object.entries<string>(names).map(([native, name]) => [name, native as T]));
   return {
     description: { dataType: 'Enum', enumRestrictions: { options: [...back.keys()] } },
-    write: (v) => names[v],
+    // Een programma dat de naam uit het schema gebruikt (`material`) bedoelt dezelfde keuze.
+    write: (v) => (Object.prototype.hasOwnProperty.call(names, v) ? names[v] : back.has(v) ? v : undefined),
     read: (raw) => (typeof raw === 'string' ? back.get(raw) : undefined),
   };
 }

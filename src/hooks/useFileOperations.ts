@@ -8,7 +8,7 @@ import { documentChangedSince, serializeDocument } from '@/services/file/documen
 import { useTranslation } from 'react-i18next';
 import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import { openImportResult, openProjectJson } from '@/services/file/openProject';
-import { fileNameFromPath, isImportCancelled, isNativeSavePath, openDesktopFile, saveDocumentTo, toIfcCalcPath } from '@/services/file/desktopFiles';
+import { fileNameFromPath, isImportCancelled, openDesktopFile, saveDocumentTo } from '@/services/file/desktopFiles';
 import { addRecentFile } from '@/services/file/recentFiles';
 import {
   isTauriEnvironment,
@@ -19,6 +19,7 @@ import {
 import { showImportWarnings } from '@/components/common/ImportWarningsDialog';
 import type { DocumentTab } from '@/types/costModel';
 import { fileToWrite, withIfcxSource } from '@/services/ifcx/ifcxFile';
+import { OWN_OPEN_ACCEPT, isIfcxPath, toIfcxPath, withoutOwnExtension } from '@/services/file/ownFormat';
 import { withReadingFile } from '@/components/common/BusyIndicator';
 import { confirmIfcxSchema } from '@/components/common/NewerSchemaDialog';
 
@@ -72,19 +73,18 @@ export function useFileOperations() {
       return;
     }
 
-    if (doc.filePath && isNativeSavePath(doc.filePath) && isTauriEnvironment()) {
+    if (doc.filePath && isIfcxPath(doc.filePath) && isTauriEnvironment()) {
       try {
         await saveDocumentTo(activeId, doc.filePath);
       } catch (err) {
         await showError(`Failed to save: ${err}`);
       }
     } else if (isTauriEnvironment()) {
-      // Geen (native) pad — bv. een import uit .xls/.xtb: NOOIT het
-      // bronbestand overschrijven met OCS-JSON, maar Opslaan-als tonen
-      // met .ifcCalc als standaard.
-      const defaultPath = toIfcCalcPath(doc.filePath, doc.fileName);
+      // Geen .ifcx — een import (.xls/.xtb) of een begroting uit een ouder formaat:
+      // het bronbestand blijft zoals het is, Opslaan vraagt om een nieuw .ifcx-bestand (#244).
+      const defaultPath = toIfcxPath(doc.filePath, doc.fileName);
       try {
-        const savedPath = await saveFileAsNative(withIfcxSource(json, doc.ifcxSource), defaultPath, (ifcxSource) => updateDocument(activeId, { ifcxSource }));
+        const savedPath = await saveFileAsNative(withIfcxSource(json, doc.ifcxSource), defaultPath, (ifcxSource) => updateDocument(activeId, { ifcxSource }), doc.filePath);
         if (savedPath) {
           updateDocument(activeId, {
             filePath: savedPath,
@@ -114,10 +114,8 @@ export function useFileOperations() {
     // Zelfde serialisatie als de controle op wijzigingen: met de aanmaakdatum
     // van het bestand en het actieve spreadsheet (knownbugs 110, 111).
     const json = serializeDocument(state, doc);
-    // Prefer the active tab's folder + filename, but always with .ifcCalc als
-    // standaardformaat — ook als het document uit een import (.xls/.xtb/…)
-    // komt. Opslaan-als schrijft immers altijd het native OCS-formaat.
-    const defaultPath = toIfcCalcPath(doc.filePath, doc.fileName);
+    // De map en naam van het tabblad, altijd met .ifcx: iets anders bewaart Calc niet (#244).
+    const defaultPath = toIfcxPath(doc.filePath, doc.fileName);
 
     if (getSiteHost()) {
       try { await saveHostedFile(activeId, true); } catch (err) { await showError(`Failed to save: ${err instanceof Error ? err.message : JSON.stringify(err)}`); }
@@ -125,7 +123,7 @@ export function useFileOperations() {
     }
     if (isTauriEnvironment()) {
       try {
-        const savedPath = await saveFileAsNative(withIfcxSource(json, doc.ifcxSource), defaultPath, (ifcxSource) => updateDocument(activeId, { ifcxSource }));
+        const savedPath = await saveFileAsNative(withIfcxSource(json, doc.ifcxSource), defaultPath, (ifcxSource) => updateDocument(activeId, { ifcxSource }), doc.filePath);
         if (savedPath) {
           updateDocument(activeId, {
             filePath: savedPath,
@@ -187,17 +185,12 @@ export function useFileOperations() {
   // ─── Browser fallbacks ───
   /** Opslaan in de browser: het bestand downloaden. */
   async function browserDownload(json: string, doc: DocumentTab) {
-    // Een begroting uit een .ifcx gaat weer als .ifcx terug, met alles wat andere software erin zette (#235).
-    const native = toIfcCalcPath(null, doc.fileName || 'begroting');
-    let name = doc.openedAsIfcx ? native.replace(/\.ifcCalc$/, '.ifcx') : native;
+    const name = toIfcxPath(null, doc.fileName);
     let file: ReturnType<typeof fileToWrite>;
     try { file = fileToWrite(name, withIfcxSource(json, doc.ifcxSource)); }
     catch (err) {
       await showError(`Failed to save: ${err instanceof Error ? err.message : err}`);
-      if (name === native) return;
-      // In de browser is er geen bestandstype te kiezen: geef de begroting dan als .ifcCalc.
-      name = native;
-      file = fileToWrite(name, withIfcxSource(json, doc.ifcxSource));
+      return;
     }
     const blob = new Blob([file.content], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -215,7 +208,7 @@ export function useFileOperations() {
   function openFileBrowser() {
     const input = document.createElement('input');
     input.type = 'file';
-    input.accept = '.ifcCalc,.ifcx,.ocs,.json,.calc,.mdb,.xls,.xlsx,.xtb,.rsx,.dnc,.bc3,.onlv,.onlb,.ifc';
+    input.accept = OWN_OPEN_ACCEPT + ',.calc,.mdb,.xls,.xlsx,.xtb,.rsx,.dnc,.bc3,.onlv,.onlb,.ifc';
     input.style.display = 'none';
     document.body.appendChild(input);
     input.addEventListener('cancel', () => input.remove(), { once: true });
@@ -254,7 +247,7 @@ export function useFileOperations() {
       showImportWarnings(importResult, file.name);
       return;
     }
-    const fileName = file.name.replace(/\.(ifcCalc|ifcx|ocs|json)$/i, '');
+    const fileName = withoutOwnExtension(file.name);
     // Met het bytevolgordeteken, als dat er staat: opslaan zonder wijziging geeft dan dezelfde bytes.
     const content = new TextDecoder('utf-8', { ignoreBOM: true }).decode(await file.arrayBuffer());
     if (await confirmIfcxSchema(content, file.name)) openProjectJson(content, fileName, null, (result) => showImportWarnings(result, file.name));

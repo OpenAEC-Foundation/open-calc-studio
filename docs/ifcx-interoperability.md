@@ -1,6 +1,7 @@
 # IFCX interoperability
 
-Calc writes its complete project as IFCX against the shared schema in
+`.ifcx` is the only file format Calc saves an estimate in (#244). It writes the
+complete project as IFCX against the shared schema in
 [ifcx-schema](https://github.com/OpenAEC-Foundation/ifcx-schema): everything Calc
 needs under `openaec::calc::…`, and next to it the shared cost profile
 (`openaec::cost::estimateItem`) on every priced post, so other tools can read the
@@ -11,7 +12,10 @@ estimate changed: nodes, attributes, links and schemas of other tools, unknown
 fields and every digit of a number stay, and a file saved without a change is the
 same byte for byte. An `.ifcx` of another tool without an estimate opens with a
 message, and the estimate is saved next to what is already there. Files in Calc's own format from before the
-shared schema (`ifcx::cost::…` / `ifcx::ocs::…`, up to 2026.51) stay readable.
+shared schema (`ifcx::cost::…` / `ifcx::ocs::…`, up to 2026.51) stay readable, and so do
+the former `.ifcCalc` and `.ocs` files. The first save of such a file asks for a name and
+makes a new `.ifcx` file; the original is not changed. If a value would not survive, saving
+stops with a message that names the fields and nothing is written.
 
 ## Shared work
 
@@ -110,7 +114,7 @@ npx esbuild verification/ifcx-import-probe.ts --bundle --platform=node --format=
 node /tmp/ocs-ifcx-probe.mjs /path/to/estimates.ifcx /path/to/elements.ifcx
 ```
 
-The probe checks the production importer, recalculation, native serialization,
+The probe checks the production importer, recalculation, project serialization,
 reopening and retention of quantity provenance. This does not verify the
 geometry, validate the model's measurements or certify its illustrative rates.
 
@@ -123,7 +127,7 @@ Sources: [proposal and maintainer discussion](https://github.com/OpenAEC-Foundat
 ## Browser verification
 
 The independently authored two-wall fixture was opened through the normal web
-file picker on 11 November and saved as `.ifcCalc`. The saved file retained
+file picker on 11 November and saved as `.ifcCalc`, the format of that version. The saved file retained
 `/estimates/walls`, 3.333333 m³, all three source references, source rate 250 and
 amount 833.33. No model geometry was loaded or certified.
 

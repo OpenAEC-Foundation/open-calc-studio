@@ -29,7 +29,10 @@ export interface IsolatedStudio {
   readonly iframe: HTMLIFrameElement;
   readonly ready: Promise<void>;
   update(props: IsolatedProps): Promise<void>;
+  /** The current document as project data; not a file format. */
   getProjectJson(): Promise<string>;
+  /** The text for an `.ifcx` file with the current document. */
+  getProjectIfcx(): Promise<string>;
   /** Opens the file as a new estimate; resolves with the import warnings and, for spreadsheets, the cell diagnostics. */
   importBudget(data: ArrayBuffer, fileName: string): Promise<IsolatedImportResult>;
   unmount(): void;
@@ -102,6 +105,7 @@ export function mountIsolated(host: HTMLElement, options: IsolatedOptions): Isol
     iframe, ready,
     update: (next) => request<void>('update', next),
     getProjectJson: () => request<string>('export'),
+    getProjectIfcx: () => request<string>('exportIfcx'),
     importBudget: (data, fileName) => request<IsolatedImportResult>('import', { data, fileName }),
     unmount() {
       if (disposed) return;

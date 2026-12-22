@@ -7,7 +7,7 @@ import { desktopAuthorization } from '../src/desktopKey.ts';
 const endpoint = process.env.OCS_DESKTOP_API_URL;
 if (!['http://127.0.0.1:19742', 'http://127.0.0.1:29742'].includes(endpoint)) throw Error('Only run against an isolated test desktop.');
 const root = resolve(fileURLToPath(new URL('../..', import.meta.url)));
-const sample = JSON.parse(await readFile(join(root, 'public/data/voorbeeld.ifcCalc'), 'utf8'));
+const sample = JSON.parse(await readFile(join(root, 'test/fixtures/legacy/voorbeeld.ifcCalc'), 'utf8'));
 const template = sample.items.find(item => item.rowType === 'regel'), chapter = sample.items.find(item => item.rowType === 'chapter');
 const authorization = desktopAuthorization(Number(new URL(endpoint).port));
 async function command(action, params = {}) {

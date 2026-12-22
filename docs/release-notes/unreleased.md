@@ -4,6 +4,15 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
 
 ## Nog niet uitgebracht
 
+- **Een begroting wordt alleen nog als `.ifcx` opgeslagen** (#244): Opslaan,
+  Opslaan als, de download in de browser, de cloud en de MCP-server schrijven geen
+  `.ifcCalc` en `.ocs` meer. Oude bestanden openen nog gewoon. De eerste keer opslaan
+  vraagt om een naam (voorstel: dezelfde naam met `.ifcx`) en maakt een nieuw bestand;
+  het oude blijft zoals het was. Zou er iets verloren gaan, dan stopt het opslaan met
+  een melding die de gegevens noemt en wordt er niets geschreven. Voor wie Calc
+  inbouwt: `getProjectIfcx()` geeft de tekst voor een `.ifcx`-bestand, en de
+  converters heten nu `convertToIfcx` en `convertFromProject`. Een eigen host moet
+  `.ifcx` toestaan in de map met begrotingen.
 - **Andere programma's hebben een sleutel nodig** (#236): een AI-assistent of
   script dat met de open app werkt, moet nu een sleutel laten zien die bij elke
   start nieuw is. De MCP-server zoekt de
@@ -15,20 +24,20 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
   `calc_command_run`, ook een begroting openen en opslaan. De namen, zoals
   `row.add`, blijven gelijk; zie
   [de lijst](../commands.md). De bestaande MCP-tools werken gewoon door.
-- **Het hele project als IFCX (.ifcx):** opslaan met de extensie `.ifcx`
-  (bestandstype **IFCX (IFC5)** bij **Opslaan als**) schrijft nu echte IFCX
+- **Het hele project als IFCX (.ifcx):** opslaan schrijft nu echte IFCX
   volgens het gedeelde OpenAEC-schema, met alles erin: regels, meetstaten,
   opslagen, varianten, offerte, spreadsheets, tekeningen en momentopnamen.
   Openen geeft hetzelfde project terug. Geprijsde posten dragen ook het gedeelde
   kostenprofiel, zodat bijvoorbeeld de IFCX Explorer ze leest. Voorheen was een
   `.ifcx`-bestand een kopie van het `.ifcCalc`-formaat, en miste de export in het
   IFC-tabblad een deel van het project. **Let op:** een `.ifcx` uit deze versie
-  opent niet volledig in 2026.51 of ouder; `.ifcCalc` blijft het gewone werkbestand.
+  opent niet volledig in 2026.51 of ouder; werk je met anderen aan dezelfde
+  begroting, werk dan allemaal bij.
   In de MCP-server werkt dit via `save_budget` met een `.ifcx`-pad.
 - **Niets gaat verloren in een `.ifcx`** (#235): openen en opslaan zonder
   wijziging verandert geen byte. Na een wijziging verandert alleen wat je zelf
   veranderde; gegevens van andere programma's, velden van een nieuwere versie en
-  elk cijfer van een getal blijven staan, ook via `.ifcCalc` en na herstel. Een
+  elk cijfer van een getal blijven staan, ook na herstel. Een
   `.ifcx` van een ander programma zonder begroting opent met een melding en kan
   de begroting erbij krijgen. Een beschadigd bestand geeft een fout in plaats van
   een lege begroting. De knop voor het gedeelde kostenprofiel heet nu

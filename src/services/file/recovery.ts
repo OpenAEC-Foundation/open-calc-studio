@@ -6,7 +6,7 @@ import { openProjectInStore } from './openProject';
 
 export interface RecoveryRecord {
   version: 1; id: string; savedAt: string; activeIndex: number;
-  documents: { fileName: string; originalPath: string | null; json: string; ifcxSource?: IfcxSource; openedAsIfcx?: boolean }[];
+  documents: { fileName: string; originalPath: string | null; json: string; ifcxSource?: IfcxSource }[];
 }
 const DB = 'ocs-project-recovery-v1';
 const STORE = 'windows';
@@ -113,7 +113,7 @@ export function captureRecovery(id: string): RecoveryRecord | null {
   const documents = state.documents.filter(d => d.isModified || !d.untouchedSample);
   return { version: 1, id, savedAt: new Date().toISOString(), activeIndex: Math.max(0, documents.findIndex(d => d.id === state.activeDocumentId)),
     documents: documents.map(doc => ({ fileName: doc.fileName, originalPath: doc.filePath, json: recoveryJson(state, doc),
-      ...(doc.ifcxSource ? { ifcxSource: doc.ifcxSource, openedAsIfcx: doc.openedAsIfcx } : {}) })) };
+      ...(doc.ifcxSource ? { ifcxSource: doc.ifcxSource } : {}) })) };
 }
 export async function writeRecovery(record: RecoveryRecord): Promise<void> {
   if (record.version !== 1 || !record.documents.length || typeof record.id !== 'string') throw Error('Invalid recovery record.');
@@ -130,7 +130,7 @@ export function restoreRecovery(record: RecoveryRecord): string[] {
   });
   const ids = projects.map((project, index) => {
     const id = openProjectInStore(project, record.documents[index].fileName, null);
-    useAppStore.getState().updateDocument(id, { isModified: true, ifcxSource: record.documents[index].ifcxSource, openedAsIfcx: record.documents[index].openedAsIfcx });
+    useAppStore.getState().updateDocument(id, { isModified: true, ifcxSource: record.documents[index].ifcxSource });
     return id;
   });
   useAppStore.getState().setActiveDocument(ids[record.activeIndex] ?? ids[0]);

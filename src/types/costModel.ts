@@ -447,6 +447,10 @@ export interface CompanyInfo {
   phone: string;
   fax: string;
   email: string;
+  /** Alleen via MCP in te vullen (`update_company_info`). */
+  kvk?: string;
+  btw?: string;
+  iban?: string;
   logoLeft: string;   // base64 encoded PNG (leeg = standaard logo)
   logoRight: string;  // base64 encoded PNG (leeg = standaard logo)
 }
@@ -554,14 +558,12 @@ export interface DocumentTab {
   isModified: boolean;
   /** @internal Host identity is managed by the adapter, not by MCP arguments. */
   hostFile?: { id: string; version: string | number; readOnly: boolean };
-  /** @internal Original file metadata retained for lossless host saves. */
+  /** @internal Data of the opened older or hosted file that the app does not show, kept for saving. */
   hostProject?: ProjectFile;
   /** @internal Per-tab UI/history context; use the individual store actions. */
   context?: Omit<DocumentData, 'items' | 'schedule'>;
   /** @internal The IFCX file this document came from; saving keeps everything in it that Calc does not know (#235). */
   ifcxSource?: IfcxSource;
-  /** @internal Opened from IFCX without a path to save to (browser): the download is `.ifcx` again. */
-  openedAsIfcx?: boolean;
   /** @internal `createdAt` of the opened project file, written back on save (knownbug 110). */
   createdAt?: string;
   /** @internal The bundled sample, never edited or saved; `updateDocument` drops this with the first change. */

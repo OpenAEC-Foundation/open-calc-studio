@@ -44,7 +44,7 @@ export interface AccountsSlice {
   accountsLoadUser: () => Promise<void>;
   /** Haal bestandslijst + opslag-info op. */
   cloudRefresh: () => Promise<void>;
-  /** Sla de huidige begroting als .ifcCalc op in de cloud (optioneel in een map, met eigen naam). */
+  /** Sla de huidige begroting als .ifcx op in de cloud (optioneel in een map, met eigen naam). */
   cloudUploadCurrent: (path?: string[], fileName?: string) => Promise<void>;
   cloudDownload: (id: string) => Promise<string>;
   cloudDelete: (id: string) => Promise<void>;
@@ -120,12 +120,14 @@ export const createAccountsSlice: StateCreator<AccountsSlice> = (set, get) => ({
 
   cloudUploadCurrent: async (path?: string[], fileName?: string) => {
     const s = get() as any;
-    const { serializeProject } = await import('@/services/file/fileService');
     const { fileContentFor, withIfcxSource } = await import('@/services/ifcx/ifcxFile');
-    const source = s.documents?.find((doc: { id: string }) => doc.id === s.activeDocumentId)?.ifcxSource;
-    const content = fileContentFor('.ifcCalc', withIfcxSource(serializeProject(s.schedule, s.items, s.companyInfo, s.subSheets, s.offerte), source));
+    const { serializeDocument } = await import('@/services/file/documentSnapshot');
+    const { toIfcxPath } = await import('@/services/file/ownFormat');
+    const doc = s.documents.find((d: { id: string }) => d.id === s.activeDocumentId);
+    // Dezelfde inhoud als Opslaan, dus ook de versies.
     const base = (fileName?.trim() || s.schedule?.name || s.schedule?.projectName || 'begroting') as string;
-    const cleanBase = `${base.replace(/\.(ifcCalc|ocs|json)$/i, '')}.ifcCalc`;
+    const cleanBase = toIfcxPath(null, base);
+    const content = fileContentFor(cleanBase, withIfcxSource(serializeDocument(s, doc), doc.ifcxSource));
     // Mappen via "/"-prefix — werkt zodra het platform paden in namen toestaat.
     const fullName = path && path.length ? `${path.join('/')}/${cleanBase}` : cleanBase;
     const storage = await tauriInvoke<StorageInfo>('accounts_upload_file', { fileName: fullName, content });

@@ -14,7 +14,7 @@ validation; it also writes the generated block of the report).
 | --- | --- | --- |
 | `LB-SCHOKO_V2021.onlb` (117 KB) | Small demo Leistungsbuch ("Schokolade") published by NEVARIS Bausoftware GmbH as sample data in its public API client repository (https://github.com/NEVARISBausoftwareGmbH/http-api-client-libs, `DemoApps/KopiereOnLbUndOnLvElementeConsoleApp/Daten/`); namespace 2021-03-01. Unmodified copy. | 1 lg, 2 ulg, 2 grundtexte, 5 folgepositionen; every kind of gap (`al`, `bl`, `blo`), a Rechenwert (`rw`), a parameter list with pictogram, a grafiktabelle and grafiklinks |
 | `export/lb-schoko-lv.onlv` (14 KB) | Written by the round-trip test: a priced LV built from LB-SCHOKO, exported by Open Calc Studio (`kostenschaetzungs-lv`, namespace 2021-03-01) | Example of our output; valid against `onlv.xsd` |
-| `export/voorbeeld.onlv` (17 KB) | Written by the round-trip test: the OCS example estimate `public/data/voorbeeld.ifcCalc` exported as .onlv | Example of our output for an estimate with resource rows and overheads |
+| `export/voorbeeld.onlv` (17 KB) | Written by the round-trip test: the OCS example estimate `test/fixtures/legacy/voorbeeld.ifcCalc` exported as .onlv | Example of our output for an estimate with resource rows and overheads |
 
 ## Outside the repository (too large; the tests skip them when absent)
 
