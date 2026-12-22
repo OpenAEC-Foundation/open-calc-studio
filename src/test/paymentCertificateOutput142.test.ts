@@ -106,9 +106,9 @@ describe('payment certificate on its way out (issue #142)', () => {
   });
 
   describe('agreed extra work next to milestones (issue #46)', () => {
-    /** 30% reached in term 1 and 30% in term 2; 1000 of extra work agreed in term 2. */
+    /** 30% reached in term 1 and 30% in term 2; 1000 of extra work agreed and done in term 2. */
     const byMilestones: ExecutionData = {
-      terms: [{ ...twoTerms.terms[0], milestones: ['m1'] }, { ...twoTerms.terms[1], milestones: ['m2'] }],
+      terms: [{ ...twoTerms.terms[0], milestones: ['m1'] }, { ...twoTerms.terms[1], milestones: ['m2'], orderShares: { v1: 1 } }],
       milestones: [{ id: 'm1', description: 'Begane grondvloer', percent: 30 }, { id: 'm2', description: 'Ruwbouw gereed', percent: 30 }],
       settleBy: 'milestones',
       variations: [{ id: 'v1', number: 'MW-01', description: 'Extra raam', amount: 1000, approvedOn: '2026-11-10' }],
@@ -122,7 +122,7 @@ describe('payment certificate on its way out (issue #142)', () => {
       const lines = await linesOf(byMilestones);
       expect(lines.slice(0, 7)).toEqual([
         ['Aanneemsom excl. BTW', '', 8400],
-        ['Meer- en minderwerk, akkoord', '', 1000],
+        ['Meerwerk MW-01 Extra raam', '100%', 1000],
         ['Aanneemsom na wijzigingen', '', 9400],
         // 60% of 8400.
         ['Bereikte mijlpalen t/m deze termijn', '60%', 5040],

@@ -110,9 +110,9 @@ describe('report "Stand van het werk" on its way out (issue #142)', () => {
     s().setSchedule({ execution: { ...twoTerms, variations: [order] } });
     expect(await print()).toMatch(/Aanneemsom excl\. BTW 7\.000,00/);
 
-    s().setSchedule({ execution: { ...twoTerms, variations: [{ ...order, approvedOn: '2026-11-10' }] } });
+    s().setSchedule({ execution: { ...twoTerms, variations: [{ ...order, approvedOn: '2026-11-10' }], terms: [twoTerms.terms[0], { ...twoTerms.terms[1], orderShares: { v1: 1 } }] } });
     const direct = await print();
-    expect(direct).toMatch(/Totaal · Directe kosten 7\.000,00 2\.000,00 2\.250,00 4\.250,00 60,7% Aanneemsom na wijzigingen 7\.500,00 2\.000,00 2\.750,00 4\.750,00 63,3%/);
+    expect(direct).toMatch(/Totaal · Directe kosten 7\.000,00 2\.000,00 2\.250,00 4\.250,00 60,7% Meer- en minderwerk, akkoord MW-01 Extra raam · Meerwerk 500,00 0,00 500,00 500,00 100% Aanneemsom na wijzigingen 7\.500,00 2\.000,00 2\.750,00 4\.750,00 63,3%/);
     expect(direct).not.toContain('Aanneemsom excl. BTW');
     const request = await pdfRequest();
     expect(request.progressReport!.variations).toBe(true);
@@ -121,7 +121,7 @@ describe('report "Stand van het werk" on its way out (issue #142)', () => {
     s().setReportProgressAtContract(true);
     const atContract = await print();
     // The order is a line of its own, so the lines add up to the sum after changes.
-    expect(atContract).toMatch(/MW-01 Extra raam 500,00 0,00 500,00 500,00 100% Aanneemsom na wijzigingen 7\.500,00/);
+    expect(atContract).toMatch(/MW-01 Extra raam · Meerwerk 500,00 0,00 500,00 500,00 100% Aanneemsom na wijzigingen 7\.500,00/);
     expect(atContract).not.toContain('Aanneemsom excl. BTW');
   });
 
