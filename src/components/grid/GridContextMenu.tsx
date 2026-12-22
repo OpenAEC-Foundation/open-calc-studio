@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import { copyItemsToExcel } from '@/services/clipboard/excelClipboard';
 import { isFooterRow } from '@/services/grid/gridRows';
+import { variantItems } from '@/services/grid/variantScope';
 import { canHaveMeasurementLines, hasMeasurementLines, newMeasurementLine } from '@/services/measurement/measurementLines';
 import { MEASUREMENT_VIEWS } from './MeasurementLinesBlock';
 import { reducedRateUnavailable } from '@/services/project/projectCountry';
@@ -276,10 +277,11 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
   };
 
   // Een post met regels bewaren als eigen recept (#233); regels mogen ook onder een bewakingspost staan.
-  const canSaveRecipe = !!onSaveRecipe && !hasMultipleSelected && item.rowType === 'begrotingspost' && items.some((line) => {
-    if (line.rowType !== 'regel' || !line.parentId) return false;
-    return line.parentId === item.id || items.find((parent) => parent.id === line.parentId)?.parentId === item.id;
-  });
+  const canSaveRecipe = !!onSaveRecipe && !hasMultipleSelected && item.rowType === 'begrotingspost' && (() => {
+    const active = variantItems(items, schedule);
+    const parents = new Set([item.id, ...active.filter((row) => row.parentId === item.id).map((row) => row.id)]);
+    return active.some((line) => line.rowType === 'regel' && !!line.parentId && parents.has(line.parentId));
+  })();
 
   // Btw-tarief per onderdeel: hoofdstukken, posten en regels. Kinderen erven
   // het tarief van hun ouder (default hoog).

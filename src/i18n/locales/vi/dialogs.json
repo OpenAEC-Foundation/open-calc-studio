@@ -149,10 +149,13 @@
     "inRecipe": "Trong công thức",
     "follows": "Thay đổi theo",
     "fixed": "Cố định",
-    "frozen": "Các dòng phần trăm này trở thành số tiền cố định: {{names}}.",
+    "frozen": "Các dòng phần trăm này được lưu dưới dạng số tiền, không phải phần trăm: {{names}}.",
     "noQuantity": "Hạng mục này chưa có khối lượng. Hãy nhập trước; công thức cần nó để tính lượng cho mỗi đơn vị.",
     "unknownUnit": "Công thức không nhận ra đơn vị này: {{units}}. Hãy chọn một đơn vị trong danh sách trước.",
     "saved": "Đã lưu trong Công thức riêng. Chèn bằng Công thức chi phí.",
-    "ratio": "{{quantity}} mỗi {{unit}}"
+    "ratio": "{{quantity}} mỗi {{unit}}",
+    "noLines": "Hạng mục này không có dòng hoặc đơn giá nào để lưu.",
+    "notStored": "Chưa lưu: trình duyệt này không thể lưu công thức.",
+    "replaces": "Đã có công thức riêng với tên này. Lưu sẽ thay thế công thức đó."
   }
 }

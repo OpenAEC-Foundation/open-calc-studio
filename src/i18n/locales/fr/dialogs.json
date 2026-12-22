@@ -149,10 +149,13 @@
     "inRecipe": "Dans la recette",
     "follows": "Suit",
     "fixed": "Fixe",
-    "frozen": "Ces lignes en pourcentage deviennent un montant fixe : {{names}}.",
+    "frozen": "Ces lignes en pourcentage sont enregistrées comme montant, pas comme pourcentage : {{names}}.",
     "noQuantity": "Ce poste n'a pas de quantité. Saisissez-la d'abord ; la recette en a besoin pour calculer la quantité par unité.",
     "unknownUnit": "Une recette ne connaît pas cette unité : {{units}}. Choisissez d'abord une unité dans la liste.",
     "saved": "Enregistrée dans Recettes personnelles. Insérez-la avec Recette de coût.",
-    "ratio": "{{quantity}} par {{unit}}"
+    "ratio": "{{quantity}} par {{unit}}",
+    "noLines": "Ce poste n'a ni ligne ni prix à enregistrer.",
+    "notStored": "Non enregistrée : ce navigateur ne peut pas stocker la recette.",
+    "replaces": "Une recette personnelle porte déjà ce nom. L'enregistrement la remplace."
   }
 }

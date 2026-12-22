@@ -149,10 +149,13 @@
     "inRecipe": "Kwenye resipi",
     "follows": "Hufuata",
     "fixed": "Isiyobadilika",
-    "frozen": "Mistari hii ya asilimia inakuwa kiasi kisichobadilika: {{names}}.",
+    "frozen": "Mistari hii ya asilimia huhifadhiwa kama kiasi cha fedha, si asilimia: {{names}}.",
     "noQuantity": "Kipengele hiki hakina kiasi. Kijaze kwanza; resipi inakihitaji kukokotoa kiasi kwa kila kipimo.",
     "unknownUnit": "Resipi haitambui kipimo hiki: {{units}}. Chagua kwanza kipimo kutoka kwenye orodha.",
     "saved": "Imehifadhiwa kwenye Resipi binafsi. Iingize kwa Resipi ya gharama.",
-    "ratio": "{{quantity}} kwa kila {{unit}}"
+    "ratio": "{{quantity}} kwa kila {{unit}}",
+    "noLines": "Kipengele hiki hakina mistari au bei ya kuhifadhi.",
+    "notStored": "Haijahifadhiwa: kivinjari hiki hakiwezi kutunza resipi.",
+    "replaces": "Tayari kuna resipi binafsi yenye jina hili. Kuhifadhi kutaibadilisha."
   }
 }

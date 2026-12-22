@@ -149,10 +149,13 @@
     "inRecipe": "Dalam resipi",
     "follows": "Mengikut",
     "fixed": "Tetap",
-    "frozen": "Baris peratusan ini menjadi amaun tetap: {{names}}.",
+    "frozen": "Baris peratusan ini disimpan sebagai amaun, bukan peratusan: {{names}}.",
     "noQuantity": "Item ini tiada kuantiti. Isikan dahulu; resipi memerlukannya untuk mengira kuantiti seunit.",
     "unknownUnit": "Resipi tidak mengenali unit ini: {{units}}. Pilih unit daripada senarai dahulu.",
     "saved": "Disimpan di Resipi sendiri. Masukkannya dengan Resipi kos.",
-    "ratio": "{{quantity}} setiap {{unit}}"
+    "ratio": "{{quantity}} setiap {{unit}}",
+    "noLines": "Item ini tiada baris atau harga untuk disimpan.",
+    "notStored": "Tidak disimpan: pelayar ini tidak dapat menyimpan resipi.",
+    "replaces": "Sudah ada resipi sendiri dengan nama ini. Menyimpan akan menggantikannya."
   }
 }

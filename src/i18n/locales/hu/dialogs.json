@@ -149,10 +149,13 @@
     "inRecipe": "A receptben",
     "follows": "Követi",
     "fixed": "Rögzített",
-    "frozen": "Ezek a százalékos sorok rögzített összeggé válnak: {{names}}.",
+    "frozen": "Ezek a százalékos sorok összegként kerülnek mentésre, nem százalékként: {{names}}.",
     "noQuantity": "Ennek a tételnek nincs mennyisége. Először adja meg; a recept ebből számolja az egységenkénti mennyiséget.",
     "unknownUnit": "A recept nem ismeri ezt az egységet: {{units}}. Először válasszon egységet a listából.",
     "saved": "Elmentve a Saját receptek közé. Beszúrás a Költségrecept paranccsal.",
-    "ratio": "{{quantity}} egységenként ({{unit}})"
+    "ratio": "{{quantity}} egységenként ({{unit}})",
+    "noLines": "Ennek a tételnek nincs menthető sora vagy ára.",
+    "notStored": "Nincs elmentve: ez a böngésző nem tudja tárolni a receptet.",
+    "replaces": "Már van saját recept ezzel a névvel. A mentés lecseréli."
   }
 }

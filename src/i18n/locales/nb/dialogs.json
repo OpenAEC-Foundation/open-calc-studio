@@ -149,10 +149,13 @@
     "inRecipe": "I oppskriften",
     "follows": "Følger med",
     "fixed": "Fast",
-    "frozen": "Disse prosentlinjene blir et fast beløp: {{names}}.",
+    "frozen": "Disse prosentlinjene lagres som et beløp, ikke som en prosent: {{names}}.",
     "noQuantity": "Denne posten har ingen mengde. Fyll den inn først; oppskriften trenger den for å regne ut mengden per enhet.",
     "unknownUnit": "En oppskrift kjenner ikke denne enheten: {{units}}. Velg først en enhet fra listen.",
     "saved": "Lagret under Egne oppskrifter. Sett den inn med Kostnadsoppskrift.",
-    "ratio": "{{quantity}} per {{unit}}"
+    "ratio": "{{quantity}} per {{unit}}",
+    "noLines": "Denne posten har ingen linjer eller pris å lagre.",
+    "notStored": "Ikke lagret: denne nettleseren kan ikke oppbevare oppskriften.",
+    "replaces": "Det finnes allerede en egen oppskrift med dette navnet. Lagring erstatter den."
   }
 }

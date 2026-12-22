@@ -507,19 +507,21 @@ Wil je ontwerpen vergelijken, klik dan bij elke set maten op **Deze maten als va
 
 Een regel met een * gebruikt een richtwaarde: een prijs of arbeidsnorm uit het recept, of een referentieprijs uit de bibliotheek. Geef je eigen prijs in de prijsbibliotheek. De meegeleverde recepten rekenen in euro's; is de begroting in een andere valuta, dan zegt het venster dat. Het recept rekent alleen kosten; het toetst niet of een ontwerp sterk genoeg is.
 
+Wil je weten of een nieuwere catalogus andere prijzen heeft, kijk dan bij [Prijsbronnen en updates](#prijsbronnen-en-updates).
+
 #### Een eigen recept maken van een post
 
 Heb je een post die je vaker gebruikt, bijvoorbeeld in een moederbegroting, bewaar die dan als recept.
 
 1. Klik met rechts op de post en kies **Bewaren als recept…**. Dit staat er alleen bij een post met regels.
 2. Kies per regel of hij meerekent. **Per m** (de eenheid van de post) rekent mee met het aantal; **Vast** blijft gelijk, zoals een eenmalige aanvoer.
-3. Klik op **Opslaan**. Het recept staat nu bij **Eigen recepten** in het venster **Kostenrecept**, op deze computer.
+3. Klik op **Opslaan**. Het recept staat nu bij **Eigen recepten** in het venster **Kostenrecept**, op deze computer. Een recept met dezelfde naam wordt vervangen.
 
-Zet je het recept in een begroting, dan volgen de regels het aantal van de post. Ze hebben een pijltje ↑. Verander je 25 m in 50 m, dan verdubbelen ze. Typ je zelf een ander aantal in een regel, dan volgt die regel niet meer. De regels van de meegeleverde recepten volgen niet; voeg zo'n recept opnieuw in als de maten veranderen.
+De prijzen zijn die van de dag waarop je het recept bewaart; het venster toont die datum. Een procentregel gaat mee als bedrag. Codes, notities, tekstregels en een laag btw-tarief gaan niet mee; controleer het btw-tarief na het invoegen.
+
+Zet je het recept in een begroting, dan volgen de regels het aantal van de post. Ze hebben een pijltje ↑. Verander je 25 m in 50 m, dan verdubbelen ze; regels op **Vast** blijven gelijk. Typ je zelf een ander aantal in een regel, dan volgt die regel niet meer. De regels van de meegeleverde recepten volgen niet; voeg zo'n recept opnieuw in als de maten veranderen.
 
 Onder **Eigen recepten** kun je een recept als JSON-bestand importeren en exporteren. Hetzelfde bestand werkt in de library, de rekenservice en de MCP-server.
-
-Wil je weten of een nieuwere catalogus andere prijzen heeft, kijk dan bij [Prijsbronnen en updates](#prijsbronnen-en-updates).
 
 ## Meetregels
 
@@ -1075,7 +1077,7 @@ Deze pagina is voor als je wilt weten waar een getal in de begroting vandaan kom
 
 ### De herkomst openen
 
-Een regel waarvan de hoeveelheid aan een bron gekoppeld is, heeft een klein koppelteken in de cel van de hoeveelheid. Een regel waarvan de hoeveelheid de som van zijn meetregels is, toont een **Σ**. Een rekenregel met precies het aantal van zijn post toont een **↑**: die volgt de post als de meetregels veranderen. Typ je daar een ander getal, dan verdwijnt het teken en volgt de regel de post niet meer.
+Een regel waarvan de hoeveelheid aan een bron gekoppeld is, heeft een klein koppelteken in de cel van de hoeveelheid. Een regel waarvan de hoeveelheid de som van zijn meetregels is, toont een **Σ**. Een rekenregel met precies het aantal van zijn post toont een **↑**: die volgt de post als de meetregels veranderen. Typ je daar een ander getal, dan verdwijnt het teken en volgt de regel de post niet meer. Regels uit een eigen kostenrecept tonen ook een **↑**: die volgen de post met een vaste verhouding, zoals 0,6 m² per m, ook zonder meetregels.
 
 1. Klik op het teken in de cel van de hoeveelheid.
 2. Het venster **Herkomst hoeveelheid** gaat open.

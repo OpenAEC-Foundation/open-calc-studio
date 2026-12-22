@@ -149,10 +149,13 @@
     "inRecipe": "In het recept",
     "follows": "Rekent mee",
     "fixed": "Vast",
-    "frozen": "Deze procentregels worden een vast bedrag: {{names}}.",
+    "frozen": "Deze procentregels bewaart het recept als bedrag, niet als percentage: {{names}}.",
     "noQuantity": "Deze post heeft geen aantal. Vul dat eerst in; het recept heeft het nodig voor de hoeveelheid per eenheid.",
     "unknownUnit": "Een recept kent deze eenheid niet: {{units}}. Kies eerst een eenheid uit de lijst.",
     "saved": "Bewaard bij Eigen recepten. Zet het in een begroting met Kostenrecept op het tabblad Begroting.",
-    "ratio": "{{quantity}} per {{unit}}"
+    "ratio": "{{quantity}} per {{unit}}",
+    "noLines": "Deze post heeft geen regels of prijs om te bewaren.",
+    "notStored": "Niet bewaard: deze browser kan het recept niet opslaan.",
+    "replaces": "Je hebt al een recept met deze naam. Opslaan vervangt het."
   }
 }

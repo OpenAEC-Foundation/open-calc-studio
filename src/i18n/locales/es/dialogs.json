@@ -149,10 +149,13 @@
     "inRecipe": "En la receta",
     "follows": "Se ajusta",
     "fixed": "Fijo",
-    "frozen": "Estas líneas de porcentaje pasan a ser un importe fijo: {{names}}.",
-    "noQuantity": "Esta partida no tiene medición. Introdúzcala primero; la receta la necesita para calcular la cantidad por unidad.",
-    "unknownUnit": "Una receta no conoce esta unidad: {{units}}. Elija primero una unidad de la lista.",
-    "saved": "Guardada en Recetas propias. Insértela con Receta de costes.",
-    "ratio": "{{quantity}} por {{unit}}"
+    "frozen": "Estas líneas de porcentaje se guardan como importe, no como porcentaje: {{names}}.",
+    "noQuantity": "Esta partida no tiene medición. Introdúcela primero; la receta la necesita para calcular la cantidad por unidad.",
+    "unknownUnit": "Una receta no conoce esta unidad: {{units}}. Elige primero una unidad de la lista.",
+    "saved": "Guardada en Recetas propias. Insértala con Receta de costes.",
+    "ratio": "{{quantity}} por {{unit}}",
+    "noLines": "Esta partida no tiene líneas ni precio que guardar.",
+    "notStored": "No se ha guardado: este navegador no puede almacenar la receta.",
+    "replaces": "Ya tienes una receta propia con este nombre. Al guardar, se sustituye."
   }
 }

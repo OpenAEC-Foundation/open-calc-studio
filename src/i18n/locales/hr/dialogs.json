@@ -156,10 +156,13 @@
     "inRecipe": "U receptu",
     "follows": "Preračunava se",
     "fixed": "Fiksno",
-    "frozen": "Ovi postotni redci postaju fiksni iznos: {{names}}.",
+    "frozen": "Ovi postotni redci spremaju se kao iznos, a ne kao postotak: {{names}}.",
     "noQuantity": "Ova stavka nema količinu. Prvo je unesite; recept je treba za izračun količine po jedinici.",
     "unknownUnit": "Recept ne poznaje ovu jedinicu: {{units}}. Prvo odaberite jedinicu s popisa.",
     "saved": "Spremljeno u Vlastiti recepti. Umetnite ga naredbom Troškovni recept.",
-    "ratio": "{{quantity}} po {{unit}}"
+    "ratio": "{{quantity}} po {{unit}}",
+    "noLines": "Ova stavka nema redaka ni cijene za spremanje.",
+    "notStored": "Nije spremljeno: ovaj preglednik ne može pohraniti recept.",
+    "replaces": "Već postoji vlastiti recept s tim nazivom. Spremanje ga zamjenjuje."
   }
 }

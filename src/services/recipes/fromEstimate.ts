@@ -6,7 +6,7 @@
  * Zuiver rekenwerk; kiezen en bewaren doet de app. Bij het aantal van de post
  * geeft het recept hetzelfde bedrag als de post (de rekenkern onafgerond).
  */
-import type { CostItem, CostUnit, ResourceType } from '../../types/costModel';
+import { isStagartRowType, type CostItem, type CostUnit, type ResourceType } from '../../types/costModel';
 import { regelParts, hasHourlyRate } from '../calculation/regelParts';
 import { matchUnit } from '../importers/core';
 import type { CostRecipe, RecipeComponent, RecipeLabour } from './types';
@@ -35,7 +35,7 @@ export type PostRecipeProblem =
   | 'unknownUnit';
 
 export type PostRecipeResult =
-  | { recipe: CostRecipe; /** Per onderdeel van het recept het id van de regel waar het uit komt. */ sources: string[]; /** Omschrijving van opslagregels die een vast bedrag per eenheid zijn geworden. */ frozenPercentages: string[] }
+  | { recipe: CostRecipe; /** Per onderdeel van het recept het id van de regel waar het uit komt. */ sources: string[]; /** Omschrijving van opslagregels die een bedrag zijn geworden in plaats van een percentage. */ frozenPercentages: string[] }
   | { problem: PostRecipeProblem; units?: string[] };
 
 const QUANTITY = 'aantal';
@@ -88,7 +88,9 @@ export function recipeFromPost(items: readonly CostItem[], postId: string, optio
 
   const addLine = (line: CostItem) => {
     const amount = line.quantity ?? 0;
-    const type = line.resourceType ?? 'overig';
+    // Een lege kostensoort telt in de begroting als materiaal; onderaanneming blijft één kolom, ook het loondeel.
+    const type = line.resourceType ?? 'materiaal';
+    const labourType = type === 'onderaannemer' ? type : 'arbeid';
     const parts = regelParts(line);
     if (line.percentageBase) {
       // Een opslag over de regels erboven kan een recept niet: het bedrag per eenheid gaat mee.
@@ -99,18 +101,18 @@ export function recipeFromPost(items: readonly CostItem[], postId: string, optio
     const nup = line.normUnitPrice ?? 0;
     if (hasHourlyRate(line) && line.normQuantity && parts.direct) {
       const rate = line.labourRate != null ? { rate: line.labourRate } : { tariefGroep: line.tariefGroep! };
-      add(line, 'arbeid', 'uur', amount, { labour: { hoursPerUnit: clean(line.normQuantity / (line.normFactor || 1)), ...rate } });
+      add(line, labourType, 'uur', amount, { labour: { hoursPerUnit: clean(line.normQuantity / (line.normFactor || 1)), ...rate } });
       // Een oude regel met prijs én uurloon: de prijs telt daar bij het loon op.
-      if (nup) add(line, type === 'arbeid' ? 'materiaal' : type, unitOf(line.unit), amount, { price: nup });
+      if (nup) add(line, type, unitOf(line.unit), amount, { price: nup });
       return;
     }
     if (parts.direct) {
       const labour = line.laborPrice ?? 0;
-      if (labour && nup && type !== 'arbeid') {
+      if (labour && nup && type !== labourType && type !== 'arbeid') {
         add(line, type, unitOf(line.unit), amount, { price: nup });
         add(line, 'arbeid', unitOf(line.unit), amount, { price: labour });
       } else {
-        add(line, labour && !nup ? 'arbeid' : type, unitOf(line.unit), amount, { price: nup + labour });
+        add(line, labour && !nup ? labourType : type, unitOf(line.unit), amount, { price: nup + labour });
       }
       return;
     }
@@ -122,7 +124,11 @@ export function recipeFromPost(items: readonly CostItem[], postId: string, optio
   /** Een post die op zijn eigen prijs rekent. */
   const addOwnPrice = (item: CostItem) => {
     const amount = item.quantity ?? 0;
-    const own: [ResourceType, number][] = [['overig', item.normUnitPrice ?? 0], ['materiaal', item.materialPrice ?? 0], ['arbeid', item.laborPrice ?? 0]];
+    const type = item.resourceType ?? 'materiaal';
+    const own: [ResourceType, number][] = [
+      [type, (item.normUnitPrice ?? 0) + (item.materialPrice ?? 0)],
+      [type === 'onderaannemer' ? type : 'arbeid', item.laborPrice ?? 0],
+    ];
     for (const [type, price] of own) if (price) add(item, type, unitOf(item.unit), amount, { price });
   };
 
@@ -132,7 +138,7 @@ export function recipeFromPost(items: readonly CostItem[], postId: string, optio
     seen.add(item.id);
     const rows = children.get(item.id) ?? [];
     // Zoals de calculator: leveren de rijen eronder niets op, dan telt de eigen prijs.
-    const ownCounts = item.total !== 0 && rows.every((row) => !row.total);
+    const ownCounts = item.total !== 0 && rows.reduce((sum, row) => sum + (isStagartRowType(row.rowType) ? 0 : row.total ?? 0), 0) === 0;
     if (ownCounts) { addOwnPrice(item); return; }
     for (const row of rows) {
       if (row.rowType === 'regel') addLine(row);

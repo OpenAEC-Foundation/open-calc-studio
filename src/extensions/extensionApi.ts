@@ -1,3 +1,4 @@
+import { keepChangedQuantities } from '@/services/calculation/perUnitQuantity';
 import { localStore } from '@/utils/browserStorage';
 /**
  * Creates a scoped API instance for each extension.
@@ -70,7 +71,8 @@ export function createExtensionApi(
       },
       setItems(items: any[]) {
         // Kopieën: de extensie kan haar eigen objecten daarna nog wijzigen.
-        useAppStore.getState().setItems(items.map((item) => ({ ...item })));
+        const store = useAppStore.getState();
+        store.setItems(keepChangedQuantities(items.map((item) => ({ ...item })), store.items));
       },
       setSchedule(schedule: any) {
         useAppStore.getState().setSchedule(schedule);
@@ -78,7 +80,7 @@ export function createExtensionApi(
       recalculate() {
         const store = useAppStore.getState();
         // Ter plekke gewijzigde posten uit getItems() horen erbij.
-        const items = lent?.from === store.items ? lent.items.map((item) => ({ ...item })) : store.items;
+        const items = lent?.from === store.items ? keepChangedQuantities(lent.items.map((item) => ({ ...item })), store.items) : store.items;
         store.setItems(recalculateItems(items, undefined, store.schedule.priceRounding, store.schedule.measurementDecimals));
       },
       pushHistory(label: string) {

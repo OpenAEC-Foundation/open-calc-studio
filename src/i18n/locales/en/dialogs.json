@@ -149,10 +149,13 @@
     "inRecipe": "In the recipe",
     "follows": "Follows",
     "fixed": "Fixed",
-    "frozen": "These percentage lines become a fixed amount: {{names}}.",
+    "frozen": "These percentage lines are stored as an amount, not as a percentage: {{names}}.",
     "noQuantity": "This item has no quantity. Enter one first; the recipe needs it to work out the amount per unit.",
     "unknownUnit": "A recipe does not know this unit: {{units}}. Choose a unit from the list first.",
     "saved": "Saved under Own recipes. Place it with Cost recipe on the Budget tab.",
-    "ratio": "{{quantity}} per {{unit}}"
+    "ratio": "{{quantity}} per {{unit}}",
+    "noLines": "This item has no lines or price to save.",
+    "notStored": "Not saved: this browser cannot store the recipe.",
+    "replaces": "You already have a recipe with this name. Saving replaces it."
   }
 }

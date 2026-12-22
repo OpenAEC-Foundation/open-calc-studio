@@ -135,7 +135,8 @@ van een begrotingspost om naar één eenheid van die post: bij 25 m balk met 15 
 bekisting wordt dat 0,6 m² per m. De regels krijgen `followsOutput`; de regels in
 `fixedIds` (eenmalige aanvoer) houden hun aantal. Bewakingsposten gaan op in
 hun regels, tekstregels gaan niet mee, en een procentuele opslagregel wordt een
-vast bedrag per eenheid (`frozenPercentages`).
+bedrag in plaats van een percentage (`frozenPercentages`). Codes, notities en het
+btw-tarief gaan niet mee.
 
 ### Formules
 

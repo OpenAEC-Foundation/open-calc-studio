@@ -149,10 +149,13 @@
     "inRecipe": "Reseptissä",
     "follows": "Seuraa määrää",
     "fixed": "Kiinteä",
-    "frozen": "Näistä prosenttiriveistä tulee kiinteä summa: {{names}}.",
+    "frozen": "Nämä prosenttirivit tallennetaan summana, ei prosenttina: {{names}}.",
     "noQuantity": "Tällä nimikkeellä ei ole määrää. Anna se ensin; resepti tarvitsee sen yksikkökohtaisen määrän laskemiseen.",
     "unknownUnit": "Resepti ei tunne tätä yksikköä: {{units}}. Valitse ensin yksikkö luettelosta.",
     "saved": "Tallennettu kohtaan Omat reseptit. Lisää se Kustannusresepti-toiminnolla.",
-    "ratio": "{{quantity}} per {{unit}}"
+    "ratio": "{{quantity}} per {{unit}}",
+    "noLines": "Tällä nimikkeellä ei ole tallennettavia rivejä eikä hintaa.",
+    "notStored": "Ei tallennettu: tämä selain ei voi säilyttää reseptiä.",
+    "replaces": "Tämänniminen oma resepti on jo olemassa. Tallennus korvaa sen."
   }
 }

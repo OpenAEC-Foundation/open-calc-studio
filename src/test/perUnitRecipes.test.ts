@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { CostItem } from '@/types/costModel';
-import { recalculateItems } from '@/services/calculation/calculator';
+import { computeKostprijsBreakdown, recalculateItems } from '@/services/calculation/calculator';
+import { keepChangedQuantities } from '@/services/calculation/perUnitQuantity';
 import { generateIfcCostFile } from '@/services/ifc/ifcCostGenerator';
 import { parseIfcCostFile } from '@/services/ifc/ifcCostParser';
 import { newMeasurementLine } from '@/services/measurement/measurementLines';
@@ -78,6 +79,38 @@ describe('een post als recept (#233)', () => {
       row('b', 'balk', 'regel', { quantity: 4, unit: 'm', laborPrice: 3, normUnitPrice: 2, resourceType: 'materiaal' }),
     ], TARIEVEN);
     expect(evaluateRecipe(made(both).recipe, { aantal: 4 }, { tarieven: TARIEVEN }).total).toBeCloseTo(totalOf(both, 'balk'), 8);
+  });
+
+  it('de kostensoorten blijven gelijk, ook zonder kostensoort en bij onderaanneming', () => {
+    const items = recalculateItems([
+      row('balk', null, 'begrotingspost', { quantity: 10, unit: 'm' }),
+      row('leeg', 'balk', 'regel', { quantity: 10, unit: 'm', normUnitPrice: 5, resourceType: null }),
+      row('leegloon', 'balk', 'regel', { quantity: 10, unit: 'm', normQuantity: 0.5, tariefGroep: 'A', resourceType: null }),
+      row('oa', 'balk', 'regel', { quantity: 10, unit: 'm', normQuantity: 0.5, labourRate: 50, normUnitPrice: 7, resourceType: 'onderaannemer' }),
+      row('oa2', 'balk', 'regel', { quantity: 10, unit: 'm', laborPrice: 4, normUnitPrice: 6, resourceType: 'onderaannemer' }),
+      row('arbeid', 'balk', 'regel', { quantity: 10, unit: 'm', normQuantity: 0.5, labourRate: 50, normUnitPrice: 3, resourceType: 'arbeid' }),
+      row('huur', 'balk', 'regel', { quantity: 10, unit: 'm', laborPrice: 4, normUnitPrice: 6, resourceType: 'materieel' }),
+    ], TARIEVEN);
+    const back = computeKostprijsBreakdown(evaluateRecipe(made(items).recipe, { aantal: 10 }, { tarieven: TARIEVEN }).items);
+    for (const [key, value] of Object.entries(computeKostprijsBreakdown(items))) expect([key, back[key as keyof typeof back]]).toEqual([key, expect.closeTo(value, 8)]);
+  });
+
+  it('regels die samen 0 zijn: de eigen prijs van de post telt', () => {
+    const items = recalculateItems([
+      row('balk', null, 'begrotingspost', { quantity: 4, unit: 'm', normUnitPrice: 25 }),
+      row('plus', 'balk', 'regel', { quantity: 1, unit: 'st', normUnitPrice: 10 }),
+      row('min', 'balk', 'regel', { quantity: -1, unit: 'st', normUnitPrice: 10 }),
+    ], TARIEVEN);
+    expect(totalOf(items, 'balk')).toBe(100);
+    expect(evaluateRecipe(made(items).recipe, { aantal: 4 }).total).toBeCloseTo(100, 8);
+  });
+
+  it('invoegen bij aantal 0 bewaart de verhouding; een vaste regel krijgt er geen', () => {
+    const placed = evaluateRecipe(made().recipe, { aantal: 0 }, { tarieven: TARIEVEN }).items;
+    const later = recalculateItems(placed.map((i) => (i.rowType === 'begrotingspost' ? { ...i, quantity: 50 } : i)), TARIEVEN);
+    expect(later.find((i) => i.description === 'bekisting')!.quantity).toBe(30);
+    expect(later.find((i) => i.description === 'aanvoer')).toMatchObject({ quantity: 1 });
+    expect(later.find((i) => i.description === 'aanvoer')!.quantityPerParent).toBeUndefined();
   });
 
   it('zegt waarom het niet kan', () => {
@@ -164,6 +197,19 @@ describe('regels volgen het aantal van hun post (#233)', () => {
     const origin = getQuantityOrigin(find('bekisting'), { schedule: store().schedule, items: store().items } as never);
     expect(origin).toMatchObject({ source: 'post', value: 15, unit: 'm²', unitMismatch: false });
     expect(getQuantityOrigin(find('aanvoer'), { schedule: store().schedule, items: store().items } as never).source).toBe('manual');
+  });
+
+  it('een koppeling wint van de verhouding', () => {
+    const linked = store().items.map((i) => (i.description === 'bekisting' ? { ...i, quantity: 99, quantityLink: { source: 'pdf' as const, measurementId: 'x', kind: 'area' as const } } : i));
+    expect(recalculateItems(linked, TARIEVEN).find((i) => i.description === 'bekisting')!.quantity).toBe(99);
+  });
+
+  it('een aantal dat een extensie rechtstreeks zet blijft staan; meegeschaalde regels blijven volgen', () => {
+    const before = store().items;
+    const own = keepChangedQuantities(before.map((i) => (i.description === 'bekisting' ? { ...i, quantity: 99 } : i)), before);
+    expect(recalculateItems(own, TARIEVEN).find((i) => i.description === 'bekisting')!.quantity).toBe(99);
+    const scaled = keepChangedQuantities(before.map((i) => (i.rowType === 'begrotingspost' ? { ...i, quantity: 50 } : i.description === 'bekisting' ? { ...i, quantity: 30 } : i)), before);
+    expect(scaled.find((i) => i.description === 'bekisting')!.quantityPerParent).toBe(0.6);
   });
 
   it('een IFC-bestand bewaart de verhouding', () => {

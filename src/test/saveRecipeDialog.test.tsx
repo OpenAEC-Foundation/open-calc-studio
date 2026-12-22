@@ -7,6 +7,7 @@ import { GridContextMenu } from '@/components/grid/GridContextMenu';
 import { useAppStore } from '@/state/appStore';
 import { makeCostItem } from '@/services/importers/core';
 import { evaluateRecipe } from '@/services/recipes';
+import { getQuantityOrigin } from '@/services/quantity/quantityOrigin';
 import { loadOwnRecipes } from '@/services/recipes/ownRecipes';
 import type { CostItem } from '@/types/costModel';
 import i18next from '@/i18n/config';
@@ -62,6 +63,58 @@ describe('Bewaren als recept', () => {
     const [recipe] = loadOwnRecipes();
     expect(recipe.name).toBe('Funderingsbalk');
     expect(evaluateRecipe(recipe, { aantal: 50 }).lines.map((l) => l.quantity)).toEqual([30, 1]);
+  });
+
+  it('nog eens bewaren onder dezelfde naam vervangt het recept, met een melding vooraf', async () => {
+    await render(<SaveRecipeDialog key="1" post={post()} onClose={() => {}} />);
+    expect(document.querySelector('[role="note"]')).toBeNull();
+    await click(button('Opslaan')!);
+    await render(<SaveRecipeDialog key="2" post={post()} onClose={() => {}} />);
+    expect(document.querySelector('[role="note"]')?.textContent).toContain('vervangt');
+    await click(button('Opslaan')!);
+    expect(loadOwnRecipes()).toHaveLength(1);
+  });
+
+  it('zegt niet dat het bewaard is als de opslag weigert', async () => {
+    const refuse = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('quota'); });
+    await render(<SaveRecipeDialog post={post()} onClose={() => {}} />);
+    await click(button('Opslaan')!);
+    refuse.mockRestore();
+    expect(document.querySelector('[role="status"]')).toBeNull();
+    expect(document.querySelector('[role="alert"]')?.textContent).toContain('Niet bewaard');
+    expect(button('Opslaan')).toBeDefined();
+  });
+
+  it('een dubbelklik op Opslaan sluit het venster niet', async () => {
+    const onClose = vi.fn();
+    await render(<SaveRecipeDialog post={post()} onClose={onClose} />);
+    await click(button('Opslaan')!);
+    const close = [...document.querySelectorAll<HTMLButtonElement>('.save-recipe-footer button')][0];
+    await act(async () => { close.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 2 })); });
+    expect(onClose).not.toHaveBeenCalled();
+    await act(async () => { close.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 })); });
+    expect(onClose).toHaveBeenCalledOnce();
+  });
+
+  it('procentregels als bedrag, een regel met prijs en loon als twee delen met één keuze, een minregel negatief', async () => {
+    store().setItems([
+      ...store().items,
+      makeCostItem({ id: 'mix', rowType: 'regel', parentId: 'balk', depth: 2, description: 'Metselen', quantity: 25, unit: 'm', normUnitPrice: 2, laborPrice: 3, resourceType: 'materiaal' }),
+      makeCostItem({ id: 'min', rowType: 'regel', parentId: 'balk', depth: 2, description: 'Aftrek', quantity: -5, unit: 'm', normUnitPrice: 1, resourceType: 'materiaal' }),
+      makeCostItem({ id: 'pct', rowType: 'regel', parentId: 'balk', depth: 2, description: 'Opslag', quantity: 25, unit: '%', normQuantity: 0.1, percentageBase: 'running', resourceType: 'materiaal' }),
+    ]);
+    await render(<SaveRecipeDialog post={post()} onClose={() => {}} />);
+    const rows = cells();
+    expect(rows.slice(2, 5).map((r) => [r[0], r[1]])).toEqual([['Metselen (Materiaal)', '25 m'], ['Metselen (Arbeid)', '25 m'], ['Aftrek', '-5 m']]);
+    expect(rows[5][1]).toContain('€');
+    expect(rows[5][2]).toMatch(/€.*per m/);
+    expect(document.querySelectorAll('.save-recipe-follows select')).toHaveLength(5);
+    expect(document.querySelector('[role="note"]')?.textContent).toContain('Opslag');
+  });
+
+  it('de herkomst van een regel die volgt toont de verhouding', () => {
+    const items = store().items.map((i) => (i.id === 'bekisting' ? { ...i, quantityPerParent: 0.6 } : i));
+    expect(getQuantityOrigin(items.find((i) => i.id === 'bekisting')!, { schedule: store().schedule, subSheets: [], items }).formula).toBe('0,6 m² per m');
   });
 
   it('zegt wat er moet als de post geen aantal heeft', async () => {

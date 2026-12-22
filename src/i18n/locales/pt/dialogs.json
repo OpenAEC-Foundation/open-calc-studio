@@ -149,10 +149,13 @@
     "inRecipe": "Na receita",
     "follows": "Acompanha",
     "fixed": "Fixo",
-    "frozen": "Estas linhas de percentagem passam a ser um valor fixo: {{names}}.",
+    "frozen": "Estas linhas de percentagem são guardadas como valor, não como percentagem: {{names}}.",
     "noQuantity": "Este item não tem quantidade. Introduza-a primeiro; a receita precisa dela para calcular a quantidade por unidade.",
     "unknownUnit": "Uma receita não conhece esta unidade: {{units}}. Escolha primeiro uma unidade da lista.",
     "saved": "Guardada em Receitas próprias. Insira-a com Receita de custo.",
-    "ratio": "{{quantity}} por {{unit}}"
+    "ratio": "{{quantity}} por {{unit}}",
+    "noLines": "Este item não tem linhas nem preço para guardar.",
+    "notStored": "Não guardada: este navegador não consegue armazenar a receita.",
+    "replaces": "Já existe uma receita própria com este nome. Ao guardar, é substituída."
   }
 }

@@ -149,10 +149,13 @@
     "inRecipe": "A la recepta",
     "follows": "S'ajusta",
     "fixed": "Fix",
-    "frozen": "Aquestes línies de percentatge passen a ser un import fix: {{names}}.",
+    "frozen": "Aquestes línies de percentatge es desen com a import, no com a percentatge: {{names}}.",
     "noQuantity": "Aquesta partida no té amidament. Introduïu-lo primer; la recepta el necessita per calcular la quantitat per unitat.",
     "unknownUnit": "Una recepta no coneix aquesta unitat: {{units}}. Trieu primer una unitat de la llista.",
     "saved": "Desada a Receptes pròpies. Inseriu-la amb Recepta de costos.",
-    "ratio": "{{quantity}} per {{unit}}"
+    "ratio": "{{quantity}} per {{unit}}",
+    "noLines": "Aquesta partida no té línies ni preu per desar.",
+    "notStored": "No s'ha desat: aquest navegador no pot emmagatzemar la recepta.",
+    "replaces": "Ja hi ha una recepta pròpia amb aquest nom. En desar, se substituirà."
   }
 }

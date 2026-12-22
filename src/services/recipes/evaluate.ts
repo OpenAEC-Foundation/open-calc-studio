@@ -214,12 +214,19 @@ export function evaluateRecipe(
     rowType: 'begrotingspost', description: recipe.name, unit: recipe.unit,
     quantity: outputQuantity > 0 ? outputQuantity : null,
   };
+  // Bij aantal 0 is er niets te delen. Is het aantal van de post gewoon een maat van het recept, dan komt de
+  // verhouding uit dezelfde berekening bij 1, zodat de regels gaan meetellen zodra de post een aantal krijgt.
+  const outputKey = String(recipe.outputQuantity);
+  const atOne = outputQuantity === 0 && values[outputKey] === 0 && priced.some(p => p.component.followsOutput)
+    ? new Map(evaluateRecipe(recipe, { ...values, [outputKey]: 1 }, context).lines.map(l => [l.id, l.quantity]))
+    : null;
+  const perOutput = (p: PricedComponent) => (outputQuantity > 0 ? p.quantity / outputQuantity : atOne?.get(p.component.id));
   const regels: CostItem[] = priced.map((p, index) => ({
     ...baseItem(`${postId}:${p.component.id}`, postId, index + 1, 1),
     description: p.component.description,
     unit: p.component.labour ? 'uur' : p.component.unit,
     quantity: p.quantity,
-    ...(p.component.followsOutput && outputQuantity > 0 ? { quantityPerParent: Number((p.quantity / outputQuantity).toPrecision(12)) } : {}),
+    ...(p.component.followsOutput && perOutput(p) !== undefined ? { quantityPerParent: Number(perOutput(p)!.toPrecision(12)) } : {}),
     normUnitPrice: p.unitPrice,
     resourceType: p.component.resourceType,
     tariefGroep: p.priceSource === 'tariff' ? p.component.labour?.tariefGroep ?? null : null,

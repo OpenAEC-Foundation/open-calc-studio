@@ -8,10 +8,12 @@
  */
 import type { CostItem } from '../../types/costModel';
 
-type PerUnitFields = Pick<CostItem, 'rowType' | 'quantityPerParent'>;
+type PerUnitFields = Pick<CostItem, 'rowType' | 'quantityPerParent' | 'quantityLink' | 'excelLink'>;
 
+/** Een regel met een koppeling krijgt zijn aantal uit die bron, niet van de post. */
 export function hasQuantityPerParent<T extends PerUnitFields>(item: T): item is T & { quantityPerParent: number } {
-  return item.rowType === 'regel' && typeof item.quantityPerParent === 'number' && Number.isFinite(item.quantityPerParent);
+  return item.rowType === 'regel' && typeof item.quantityPerParent === 'number' && Number.isFinite(item.quantityPerParent)
+    && !item.quantityLink && !item.excelLink;
 }
 
 /** Verhouding × aantal, zonder float-ruis (0,1 × 3 is 0,3). */
@@ -24,6 +26,24 @@ export function withoutQuantityPerParent<T extends Pick<CostItem, 'quantityPerPa
   if (item.quantityPerParent === undefined) return item;
   const { quantityPerParent: _gone, ...rest } = item;
   return rest as T;
+}
+
+/**
+ * Voor code die aantallen rechtstreeks in de rijen zet (een extensie): een
+ * regel met een ander aantal dan in `before` houdt dat en volgt niet meer,
+ * tenzij het nieuwe aantal precies bij de verhouding past.
+ */
+export function keepChangedQuantities(items: CostItem[], before: readonly CostItem[]): CostItem[] {
+  if (!items.some(hasQuantityPerParent)) return items;
+  const old = new Map(before.map((item) => [item.id, item]));
+  const now = new Map(items.map((item) => [item.id, item]));
+  return items.map((item) => {
+    if (!hasQuantityPerParent(item)) return item;
+    const previous = old.get(item.id);
+    if (!previous || previous.quantity === item.quantity || previous.quantityPerParent !== item.quantityPerParent) return item;
+    const post = item.parentId ? now.get(item.parentId) : undefined;
+    return item.quantity === quantityFromPost(item.quantityPerParent, post?.quantity) ? item : withoutQuantityPerParent(item);
+  });
 }
 
 /** De regels met een verhouding op het aantal van hun post; zonder wijziging komt dezelfde lijst terug. */

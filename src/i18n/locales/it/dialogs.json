@@ -149,10 +149,13 @@
     "inRecipe": "Nella ricetta",
     "follows": "Si adegua",
     "fixed": "Fisso",
-    "frozen": "Queste righe percentuali diventano un importo fisso: {{names}}.",
+    "frozen": "Queste righe percentuali vengono salvate come importo, non come percentuale: {{names}}.",
     "noQuantity": "Questa voce non ha una quantità. Inseriscila prima; serve alla ricetta per calcolare la quantità per unità.",
     "unknownUnit": "Una ricetta non conosce questa unità: {{units}}. Scegli prima un'unità dall'elenco.",
     "saved": "Salvata in Ricette personali. Inseriscila con Ricetta di costo.",
-    "ratio": "{{quantity}} per {{unit}}"
+    "ratio": "{{quantity}} per {{unit}}",
+    "noLines": "Questa voce non ha righe né un prezzo da salvare.",
+    "notStored": "Non salvata: questo browser non può conservare la ricetta.",
+    "replaces": "Esiste già una ricetta personale con questo nome. Salvando la sostituisci."
   }
 }

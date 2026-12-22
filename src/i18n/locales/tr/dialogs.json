@@ -149,10 +149,13 @@
     "inRecipe": "Reçetede",
     "follows": "Orantılı",
     "fixed": "Sabit",
-    "frozen": "Bu yüzde satırları sabit tutara dönüşür: {{names}}.",
+    "frozen": "Bu yüzde satırları yüzde olarak değil, tutar olarak kaydedilir: {{names}}.",
     "noQuantity": "Bu kalemin miktarı yok. Önce miktarı girin; reçete, birim başına miktarı bununla hesaplar.",
     "unknownUnit": "Reçete bu birimi tanımıyor: {{units}}. Önce listeden bir birim seçin.",
     "saved": "Kendi reçeteleriniz altına kaydedildi. Maliyet reçetesi ile ekleyin.",
-    "ratio": "{{quantity}} {{unit}} başına"
+    "ratio": "{{quantity}} {{unit}} başına",
+    "noLines": "Bu kalemde kaydedilecek satır veya fiyat yok.",
+    "notStored": "Kaydedilmedi: bu tarayıcı reçeteyi saklayamıyor.",
+    "replaces": "Bu adda bir reçeteniz zaten var. Kaydederseniz onun yerine geçer."
   }
 }

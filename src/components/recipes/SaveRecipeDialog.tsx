@@ -7,10 +7,13 @@ import type { CostItem } from '@/types/costModel';
 import { useAppStore } from '@/state/appStore';
 import { variantItems } from '@/services/grid/variantScope';
 import { effectiveTarieven } from '@/services/calculation/calculator';
-import { evaluateRecipe, recipeFromPost } from '@/services/recipes';
-import { saveOwnRecipe } from '@/services/recipes/ownRecipes';
+import { evaluateRecipe, recipeFromPost, validateRecipe } from '@/services/recipes';
+import type { RecipeLine } from '@/services/recipes';
+import { loadOwnRecipes, saveOwnRecipe } from '@/services/recipes/ownRecipes';
 import { formatUnit } from '@/i18n/formatUnit';
 import { formatDecimals } from '@/utils/formatting';
+import { useMoney } from '@/hooks/useMoney';
+import { resourceTypeLabel } from '@/components/grid/resourceTypeLabel';
 
 interface SaveRecipeDialogProps {
   post: CostItem;
@@ -25,7 +28,12 @@ export default function SaveRecipeDialog({ post, onClose }: SaveRecipeDialogProp
   const schedule = useAppStore((s) => s.schedule);
   const [name, setName] = useState(post.description);
   const [fixedIds, setFixedIds] = useState<ReadonlySet<string>>(new Set());
-  const [recipeId] = useState(() => `own-${crypto.randomUUID()}`);
+  const money = useMoney({ keepZero: true });
+  const [newId] = useState(() => `own-${crypto.randomUUID()}`);
+  const [own] = useState(() => loadOwnRecipes());
+  // Dezelfde naam nog eens bewaren vervangt het recept; anders staan er twee gelijke namen in de lijst.
+  const existing = own.find((r) => r.name.trim().toLowerCase() === name.trim().toLowerCase());
+  const recipeId = existing?.id ?? newId;
   const [message, setMessage] = useState<{ text: string; error: boolean } | null>(null);
   const saved = message !== null && !message.error;
 
@@ -42,12 +50,24 @@ export default function SaveRecipeDialog({ post, onClose }: SaveRecipeDialogProp
     const at = (aantal: number) => new Map(evaluateRecipe(result.recipe, { aantal }, { tarieven: effectiveTarieven(schedule) }).lines.map((line) => [line.id, line]));
     const now = at(postQuantity);
     const one = at(1);
-    return result.recipe.components.map((component, index) => ({
-      component, sourceId: result.sources[index], now: now.get(component.id), one: one.get(component.id),
-    }));
-  }, [result, postQuantity, schedule]);
+    const percentages = new Set(items.filter((item) => item.percentageBase).map((item) => item.id));
+    return result.recipe.components.map((component, index) => {
+      const sourceId = result.sources[index];
+      return {
+        component, sourceId, now: now.get(component.id), one: one.get(component.id),
+        percentage: percentages.has(sourceId),
+        // Een regel met prijs én loon wordt twee onderdelen: samen één keuze.
+        first: result.sources.indexOf(sourceId) === index,
+        split: result.sources.filter((id) => id === sourceId).length > 1,
+      };
+    });
+  }, [result, postQuantity, schedule, items]);
 
   const amount = (value: number | undefined, unit: string) => `${formatDecimals(value ?? 0, 0, 4) || '0'} ${formatUnit(unit, t)}`;
+  /** Een minregel heeft in het recept een negatieve prijs; hier staat hij zoals in de begroting. */
+  const shown = (line: RecipeLine | undefined, unit: string, percentage: boolean) => (percentage
+    ? money(line?.amount ?? 0)
+    : amount((line?.quantity ?? 0) * ((line?.unitPrice ?? 0) < 0 ? -1 : 1), unit));
   const postUnit = formatUnit(recipe?.unit ?? post.unit, t);
 
   const setFixed = (id: string, fixed: boolean) => setFixedIds((current) => {
@@ -58,12 +78,15 @@ export default function SaveRecipeDialog({ post, onClose }: SaveRecipeDialogProp
 
   const save = () => {
     if (!recipe) return;
+    // Een ongeldig recept valt bij het laden weg; dan liever nu een melding.
+    const errors = validateRecipe(recipe);
+    if (errors.length > 0) { setMessage({ text: errors[0], error: true }); return; }
     try {
       saveOwnRecipe(recipe);
       setMessage({ text: t('dialogs:saveRecipe.saved'), error: false });
-    } catch (err) {
-      // Bijvoorbeeld een volle opslag van de browser.
-      setMessage({ text: err instanceof Error ? err.message : String(err), error: true });
+    } catch {
+      // Geen opslag toegestaan, of de opslag van de browser is vol.
+      setMessage({ text: t('dialogs:saveRecipe.notStored'), error: true });
     }
   };
 
@@ -71,7 +94,7 @@ export default function SaveRecipeDialog({ post, onClose }: SaveRecipeDialogProp
   if ('problem' in result) {
     problem = result.problem === 'unknownUnit'
       ? t('dialogs:saveRecipe.unknownUnit', { units: result.units?.join(', ') })
-      : t('dialogs:saveRecipe.noQuantity');
+      : t(result.problem === 'noLines' ? 'dialogs:saveRecipe.noLines' : 'dialogs:saveRecipe.noQuantity');
   }
 
   return (
@@ -81,42 +104,43 @@ export default function SaveRecipeDialog({ post, onClose }: SaveRecipeDialogProp
           ? <p className="save-recipe-problem" role="alert">{problem}</p>
           : <>
               <div className="cost-recipe-field save-recipe-name">
-                <label htmlFor={`${fieldId}-name`}>{t('common:description')}</label>
+                <label htmlFor={`${fieldId}-name`}>{t('common:offerte.name')}</label>
                 <input id={`${fieldId}-name`} value={name} disabled={saved} onChange={(e) => setName(e.target.value)} />
                 <span className="cost-recipe-unit">{t('dialogs:costRecipe.perUnit', { unit: postUnit })}</span>
               </div>
               <table className="cost-recipe-lines">
                 <thead>
                   <tr>
-                    <th>{t('common:description')}</th>
+                    <th>{t('common:review.columns.row')}</th>
                     <th className="num">{t('dialogs:saveRecipe.now', { quantity: amount(postQuantity, recipe.unit) })}</th>
                     <th className="num">{t('dialogs:saveRecipe.inRecipe')}</th>
                     <th className="save-recipe-follows">{t('dialogs:saveRecipe.follows')}</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {lines.map(({ component, sourceId, now, one }) => {
+                  {lines.map(({ component, sourceId, now, one, percentage, first, split }) => {
                     const unit = one?.unit ?? component.unit;
                     const fixed = !component.followsOutput;
                     return (
                       <tr key={component.id}>
-                        <td>{component.description}</td>
-                        <td className="num">{amount(now?.quantity, unit)}</td>
+                        <td>{component.description}{split && ` (${resourceTypeLabel(component.resourceType, t)})`}</td>
+                        <td className="num">{shown(now, unit, percentage)}</td>
                         <td className="num">{fixed
-                          ? amount(one?.quantity, unit)
-                          : t('dialogs:saveRecipe.ratio', { quantity: amount(one?.quantity, unit), unit: postUnit })}</td>
+                          ? shown(one, unit, percentage)
+                          : t('dialogs:saveRecipe.ratio', { quantity: shown(one, unit, percentage), unit: postUnit })}</td>
                         <td className="save-recipe-follows">
-                          <select aria-label={`${t('dialogs:saveRecipe.follows')}: ${component.description}`} value={fixed ? 'fixed' : 'follows'} disabled={saved}
+                          {first && <select aria-label={`${t('dialogs:saveRecipe.follows')}: ${component.description}`} value={fixed ? 'fixed' : 'follows'} disabled={saved}
                             onChange={(e) => setFixed(sourceId, e.target.value === 'fixed')}>
                             <option value="follows">{t('dialogs:costRecipe.perUnit', { unit: postUnit })}</option>
                             <option value="fixed">{t('dialogs:saveRecipe.fixed')}</option>
-                          </select>
+                          </select>}
                         </td>
                       </tr>
                     );
                   })}
                 </tbody>
               </table>
+              {existing && !saved && <p className="cost-recipe-note" role="note">{t('dialogs:saveRecipe.replaces')}</p>}
               {'frozenPercentages' in result && result.frozenPercentages.length > 0 && (
                 <p className="cost-recipe-note" role="note">{t('dialogs:saveRecipe.frozen', { names: result.frozenPercentages.join(', ') })}</p>
               )}
@@ -125,7 +149,7 @@ export default function SaveRecipeDialog({ post, onClose }: SaveRecipeDialogProp
       <div className="modal-footer save-recipe-footer">
         {message && <span className={message.error ? 'save-recipe-problem' : undefined} role={message.error ? 'alert' : 'status'}>{message.text}</span>}
         {saved || problem
-          ? <button type="button" className="modal-btn modal-btn-primary" onClick={onClose}>{t('common:close')}</button>
+          ? <button type="button" className="modal-btn modal-btn-primary" onClick={(e) => { if (e.detail < 2) onClose(); /* de tweede klik van een dubbelklik op Opslaan */ }}>{t('common:close')}</button>
           : <button type="button" className="modal-btn modal-btn-primary" onClick={save} disabled={!name.trim()}>{t('common:save')}</button>}
       </div>
     </Modal>
