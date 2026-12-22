@@ -5,6 +5,7 @@ import { createDefaultItem, findInsertIndex, patchedItems, withParentBranch } fr
 import { effectiveTarieven, recalculateItems } from '@/services/calculation/calculator';
 import { hasHourlyRate } from '@/services/calculation/regelParts';
 import { selectedGridItems } from '@/services/grid/selectedItems';
+import { variantItems } from '@/services/grid/variantScope';
 import { variantCalculatedItems, withVariantTotals } from '@/services/grid/variantTotals';
 import { MEASUREMENT_FIELDS, canHaveMeasurementLines, hasMeasurementLines, isSurchargeLine, measurementDecimalsOf, newMeasurementLine } from '@/services/measurement/measurementLines';
 import { capturePriceOrigin } from '@/services/pricing/priceUpdates';
@@ -225,7 +226,10 @@ function outdent(items: CostItem[]): void {
 function paste({ atId }: { atId?: string }) {
   const { items: before, clipboardItems, clipboardMode, activeItemId } = store();
   if (!clipboardItems.length) fail('there is nothing to paste; edit.copy and edit.cut take rows.');
-  if (atId !== undefined) useAppStore.setState({ activeItemId: find(atId).id });
+  if (atId !== undefined) {
+    if (!variantItems(before, store().schedule).includes(find(atId))) fail(`row ${atId} is in a variant that is not on the screen (variant.activate).`);
+    useAppStore.setState({ activeItemId: atId });
+  }
   // Cut rows keep their id; copies get a new one.
   const moved = new Set(clipboardMode === 'cut' ? clipboardItems.map(item => item.id) : []), there = new Set(before.map(item => item.id));
   store().pasteItems();
