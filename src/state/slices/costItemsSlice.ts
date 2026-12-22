@@ -642,6 +642,15 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
       const item = get().items.find((i) => i.id === id);
       if (item && item.rowType !== 'chapter') return;
     }
+    // Een notitie telt nergens in mee (rekenen, nummering, verwijzingen,
+    // varianten): dan hoeft de begroting niet doorgerekend te worden.
+    if (field === 'notes') {
+      set((s: any) => ({
+        items: s.items.map((item: any) => item.id === id ? applyFieldUpdate(item, field, value, s, getCachedOsUsername(), Date.now()) : item),
+      }));
+      markModified();
+      return;
+    }
     const state = get() as any;
     const tarieven = (field === 'tariefGroep' || field === 'normQuantity')
       ? effectiveTarieven(state.schedule)

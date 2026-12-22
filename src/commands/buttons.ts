@@ -55,11 +55,12 @@ const HOLDS_RESOURCES: readonly CostItem['rowType'][] = ['begrotingspost', 'bewa
  */
 export function placeAtCursor(kind: NewRowKind, itemId: string | null): Place | null {
   const { items } = useAppStore.getState();
-  const byId = new Map(items.map(item => [item.id, item]));
-  const active = itemId ? byId.get(itemId) : undefined;
+  // The ribbon asks this at every cell move: look up the few rows above, not a map of all of them.
+  const rowOf = (id: string | null) => id ? items.find(item => item.id === id) : undefined;
+  const active = rowOf(itemId);
   /** The row itself and those it is in, from the inside out. */
   const path: CostItem[] = [];
-  for (let at = active; at && !path.includes(at); at = at.parentId ? byId.get(at.parentId) : undefined) path.push(at);
+  for (let at = active; at && !path.includes(at); at = rowOf(at.parentId)) path.push(at);
 
   const rows: NewRow[] = [{ kind }];
   const after = (row: CostItem): Place => ({ rows, ...(row.parentId ? { parentId: row.parentId } : {}), afterId: row.id });
