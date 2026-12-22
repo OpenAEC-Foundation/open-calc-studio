@@ -19,7 +19,7 @@ import {
 import { showImportWarnings } from '@/components/common/ImportWarningsDialog';
 import type { DocumentTab } from '@/types/costModel';
 import { fileToWrite, withIfcxSource } from '@/services/ifcx/ifcxFile';
-import { OWN_OPEN_ACCEPT, OWN_OPEN_EXTENSIONS, isIfcxPath, isOwnFile, toIfcxPath, withoutOwnExtension } from '@/services/file/ownFormat';
+import { OWN_OPEN_ACCEPT, isIfcxPath, toIfcxPath, withoutOwnExtension } from '@/services/file/ownFormat';
 import { withReadingFile } from '@/components/common/BusyIndicator';
 import { confirmIfcxSchema } from '@/components/common/NewerSchemaDialog';
 
