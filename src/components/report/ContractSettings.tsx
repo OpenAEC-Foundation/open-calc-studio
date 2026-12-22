@@ -56,7 +56,10 @@ const NumberField: React.FC<{
   );
 };
 
-export const ContractSettings: React.FC = () => {
+export const ContractSettings: React.FC<{
+  /** Opened from the payment certificate, to say who signs it. */
+  atSigning?: boolean;
+}> = ({ atSigning = false }) => {
   const { t } = useTranslation();
   const schedule = useAppStore(s => s.schedule);
   const items = useAppStore(s => s.items);
@@ -83,7 +86,7 @@ export const ContractSettings: React.FC = () => {
 
   return (
     // Collapsed until something is entered: most estimates have no contract (yet).
-    <ProjectDataCard id="contract" className="contract-settings" icon={contractIcon} title={t('contract.title')} summary={filledIn} defaultOpen={hasContractInfo(schedule.contract)}>
+    <ProjectDataCard id="contract" className="contract-settings" icon={contractIcon} title={t('contract.title')} summary={filledIn} defaultOpen={atSigning || hasContractInfo(schedule.contract)} remember={!atSigning}>
       <p className="contract-settings__intro">{t('contract.intro')}</p>
       <div className="contract-settings__grid">
         {field('contract-contractor', t('contract.contractor'),
@@ -103,7 +106,7 @@ export const ContractSettings: React.FC = () => {
         </div>
       </div>
       {/* Who signs the payment certificate, and whether it gets boxes to sign. */}
-      <h4 className="contract-settings__sub">{t('contract.signing')}</h4>
+      <h4 className="contract-settings__sub" ref={(heading) => { if (atSigning) heading?.scrollIntoView?.({ block: 'nearest' }); }}>{t('contract.signing')}</h4>
       <div className="contract-settings__grid">
         {field('contract-sign-contractor', t('contract.signContractor'),
           <input id="contract-sign-contractor" className="prop-input" value={contract.signContractor ?? ''} onChange={(e) => update({ signContractor: e.target.value })} />)}

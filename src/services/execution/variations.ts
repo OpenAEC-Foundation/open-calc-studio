@@ -85,6 +85,7 @@ export function readVariations(raw: unknown): VariationOrder[] {
       const prices = Object.fromEntries(Object.entries(e.prices as Record<string, unknown>).filter((entry): entry is [string, number] => finite(entry[1])));
       if (Object.keys(prices).length > 0) order.prices = prices;
     }
+    if (order.chapterId && order.worth !== undefined && finite(e.direct)) order.direct = e.direct;
     if (order.droppedId && finite(e.droppedQuantity) && e.droppedQuantity >= 0) {
       order.droppedQuantity = e.droppedQuantity;
       if (order.approvedOn && finite(e.droppedOf) && e.droppedOf > 0) order.droppedOf = e.droppedOf;
@@ -176,17 +177,18 @@ export function postsInChapters(rows: readonly ExecutionRow[], ids: ReadonlySet<
  * direct costs. Without a contract laid down a post is either, whole. A post of
  * the contract is paid up to the quantity agreed; what the estimate has more of
  * it by now, and a post that came later, is extra work once an order holds it.
+ * `agreed` is what the extra work costs per unit when that was agreed on.
  */
-export function splitPost(row: ExecutionRow): { contract: Sums; extra: Sums } {
+export function splitPost(row: ExecutionRow, agreed?: number): { contract: Sums; extra: Sums } {
   const whole: Sums = { budget: row.budgetAmount, toDate: row.toDateAmount };
   const none: Sums = { budget: 0, toDate: 0 };
   if (row.kind !== 'post' || row.inContract === undefined) return { contract: whole, extra: whole };
-  if (!row.inContract) return { contract: none, extra: whole };
+  if (!row.inContract) return { contract: none, extra: agreed === undefined ? whole : { budget: row.budgetQuantity * agreed, toDate: row.toDate * agreed } };
   const share = row.budgetQuantity !== 0 ? row.toDate / row.budgetQuantity : 0;
   const contract: Sums = { budget: row.budgetAmount, toDate: row.budgetAmount * Math.min(1, share) };
   const more = (row.estimateQuantity ?? row.budgetQuantity) - row.budgetQuantity;
   if (more * (Math.sign(row.budgetQuantity) || 1) <= 0) return { contract, extra: none };
-  const price = row.estimatePrice ?? row.unitPrice;
+  const price = agreed ?? row.estimatePrice ?? row.unitPrice;
   return { contract, extra: { budget: more * price, toDate: share > 1 || row.budgetQuantity === 0 ? (row.toDate - row.budgetQuantity) * price : 0 } };
 }
 
@@ -200,9 +202,6 @@ interface OrderWork {
 
 /** What a post costs per unit today. */
 const priceNow = (row: ExecutionPostRow) => (row.inContract ? row.estimatePrice : undefined) ?? row.unitPrice;
-
-/** The same work at the price it had the day the client agreed. */
-const atPrice = (sums: Sums, now: number, agreed: number | undefined): Sums => (agreed === undefined || now === 0 || agreed === now ? sums : { budget: sums.budget * agreed / now, toDate: sums.toDate * agreed / now });
 
 function orderWork(rows: readonly ExecutionRow[], orders: readonly VariationOrder[]): OrderWork {
   const byRow = new Map<string, VariationOrder>();
@@ -222,9 +221,10 @@ function orderWork(rows: readonly ExecutionRow[], orders: readonly VariationOrde
       work.of.set(own.id, { budget: 0, toDate: 0, ...(row.kind === 'post' ? { quantity: row.budgetQuantity, done: row.toDate } : {}) });
     }
     if (row.kind === 'chapter') { above.push({ depth: row.depth, order }); continue; }
-    const { contract, extra } = splitPost(row);
+    // Extra work at the price it had the day the client agreed.
+    const { contract, extra } = splitPost(row, order?.prices?.[row.id]);
     const count = (sums: Sums | undefined, part: Sums) => { if (sums) { sums.budget += part.budget; sums.toDate += part.toDate; } };
-    if (order) count(work.of.get(order.id), order.chapterId ? atPrice(extra, priceNow(row), order.prices?.[row.id]) : contract);
+    if (order) count(work.of.get(order.id), order.chapterId ? extra : contract);
     if (!order?.chapterId || row.inContract) count(work.contract, contract);
   }
   return work;
@@ -313,14 +313,14 @@ const cents = (value: number) => Math.round(value * 100) / 100;
  * a dropped post the quantity that goes.
  */
 export function agreeOrder(order: VariationOrder, date: string, rows: readonly ExecutionRow[], factor: number, orders: readonly VariationOrder[] = []): VariationOrder {
-  const { approvedOn: day, worth, droppedOf, prices, ...rest } = order;
+  const { approvedOn: day, worth, droppedOf, prices, direct, ...rest } = order;
   const rowId = order.chapterId ?? order.droppedId;
   const row = rowId ? rows.find(candidate => candidate.id === rowId) : undefined;
   const present = !!row;
   const left = order.droppedId ? openQuantity(row) : undefined;
   const { amount: _amount, ...open } = rest;
   // Agreed already: the worth of that day stands, also when the row changed since.
-  const kept = day ? { ...(worth !== undefined ? { worth } : {}), ...(droppedOf !== undefined ? { droppedOf } : {}), ...(prices ? { prices } : {}) } : {};
+  const kept = day ? { ...(worth !== undefined ? { worth } : {}), ...(droppedOf !== undefined ? { droppedOf } : {}), ...(prices ? { prices } : {}), ...(direct !== undefined ? { direct } : {}) } : {};
   const proposed = present ? cents(orderAmount({ ...open, ...kept }, rows, factor, orders)) : undefined;
   if (!date) {
     const back = present && rest.amount === proposed ? open : rest;
@@ -341,6 +341,7 @@ export function agreeOrder(order: VariationOrder, date: string, rows: readonly E
     const own = orderWork(rows, orders.some(other => other.id === order.id) ? orders : [order, ...orders]).of.get(order.id);
     if (own && (order.droppedId || own.budget !== 0)) agreed.worth = own.budget * factor;
     if (own && order.chapterId && own.budget !== 0) {
+      agreed.direct = own.budget;
       const row = rows.find(candidate => candidate.id === order.chapterId);
       const posts = row?.kind === 'post' ? [row] : postsOfOrder(order, rows);
       agreed.prices = Object.fromEntries(posts.filter(post => priceNow(post) !== 0).map(post => [post.id, priceNow(post)]));
@@ -471,9 +472,10 @@ export function contractLevel(data: ExecutionData, termId: string | null, statem
   let variations = 0, variationWork = 0, dropped = 0;
   const orderValues: OrderValue[] = [];
   const finished: string[] = [];
+  const exactRest = (order: VariationOrder, own: Sums | undefined, amount: number) => (worthKept(order) ?? (own?.budget ?? 0) * factor) + amount;
   /** What is left to bill of dropped work once the order is off it. */
   const restOf = (order: VariationOrder, own: Sums | undefined, amount: number) => {
-    const rest = (worthKept(order) ?? (own?.budget ?? 0) * factor) + amount;
+    const rest = exactRest(order, own, amount);
     // The amount is in whole cents, the worth is not.
     return Math.abs(rest) < 0.006 ? 0 : rest;
   };
@@ -507,6 +509,8 @@ export function contractLevel(data: ExecutionData, termId: string | null, statem
         value.toDate = Math.min(stays, own.toDate * factor) + (Math.abs(extra) < 0.006 ? 0 : extra);
         value.keptQuantity = Math.max(0, Math.round(((order.droppedOf ?? own.quantity!) - order.droppedQuantity!) * 1e6) / 1e6);
       } else value.toDate = own && own.budget !== 0 && rest > 0 ? Math.min(rest, own.toDate * factor) : rest;
+      // The amount is in whole cents and the worth is not: that part of a cent is billed too, or a few orders together leave a cent nobody can bill.
+      if (rest === 0) value.toDate += exactRest(order, own, amount);
       variationWork += amount;
       dropped += amount;
       toDate += value.toDate;
@@ -518,11 +522,11 @@ export function contractLevel(data: ExecutionData, termId: string | null, statem
     // so work that is added to the estimate later does not take back what was billed.
     // Nothing filled in on its posts yet, for they got their price only later: then what was filled in on the order itself stands.
     const filledIn = isMore(order, rows) && orderShare(data, index, order.id) !== undefined;
-    const onPosts = own && own.budget !== 0 && !filledIn && (own.toDate !== 0 || orderBooked(data, index, order, rows));
-    if (own && onPosts) {
-      const share = order.worth && factor !== 0 ? own.toDate * factor / order.worth : own.toDate / own.budget;
-      value.toDate = amount * Math.min(1, share);
-    } else if (order.chapterId || amount > 0) value.toDate = amount * Math.min(1, orderShare(data, index, order.id) ?? billedShare(data, index, order.id));
+    const whole = order.direct ?? (order.worth && factor !== 0 ? order.worth / factor : own?.budget ?? 0);
+    if (own && whole !== 0 && (own.budget !== 0 || own.toDate !== 0) && !filledIn && (own.toDate !== 0 || orderBooked(data, index, order, rows))) {
+      // More taken back than was done leaves nothing done, not less than that.
+      value.toDate = amount * Math.min(1, Math.max(0, own.toDate / whole));
+    } else if (order.chapterId || amount > 0) value.toDate = amount * Math.min(1, Math.max(0, orderShare(data, index, order.id) ?? billedShare(data, index, order.id)));
     toDate += value.toDate;
     variationWork += value.toDate;
     orderValues.push(value);
@@ -618,11 +622,13 @@ export interface ContractRowValue { budget: number; toDate: number }
  * rows add up to the sum after changes and the value of the work: contract
  * work at the factor, the work of an order in step with its amount, work of
  * orders that do not count at nothing. `loose` are the orders without a row,
- * each with the amount its line comes to.
+ * each with the amount its line comes to. `orders` are the ones of the project:
+ * the prices agreed on say how an amount is spread over its posts.
  */
-export function contractRows(rows: readonly ExecutionRow[], level: ContractLevel): { values: Map<string, ContractRowValue>; loose: OrderValue[] } {
+export function contractRows(rows: readonly ExecutionRow[], level: ContractLevel, orders: readonly VariationOrder[] = []): { values: Map<string, ContractRowValue>; loose: OrderValue[] } {
   const values = new Map<string, ContractRowValue>();
   const byRow = new Map(level.orderValues.filter(order => order.rowId).map(order => [order.rowId!, order]));
+  const prices = new Map(orders.map(order => [order.id, order.prices]));
   const excluded = new Set(level.excluded);
   // The posts of each order first: its amounts are spread over them.
   type OrderOwner = { kind: 'order'; order: OrderValue; amount: number; budget: number; toDate: number; open: number; on: string[] };
@@ -646,7 +652,7 @@ export function contractRows(rows: readonly ExecutionRow[], level: ContractLevel
       above.push({ depth: row.depth, owner, id: row.id });
       continue;
     }
-    const { contract: agreed, extra } = splitPost(row);
+    const { contract: agreed, extra } = splitPost(row, owner.kind === 'order' ? prices.get(owner.order.id)?.[row.id] : undefined);
     const dropped = owner.kind === 'order' && owner.order.rest !== undefined;
     const part = owner.kind === 'contract' || dropped ? agreed : extra;
     const chapters = above.map(entry => entry.id);

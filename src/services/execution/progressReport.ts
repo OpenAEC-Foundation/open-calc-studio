@@ -136,8 +136,8 @@ export function buildProgressReport(
     budgetAmount: contract.sumAfter, previousAmount: previous, termAmount: contract.toDate - previous, toDateAmount: contract.toDate,
     share: contract.sumAfter !== 0 && share !== null ? contract.toDate / contract.sumAfter : share,
   };
-  const atLevel = level === 'contract' ? contractRows(statement.rows, contract) : null;
-  const earlier = level === 'contract' && before && contractBefore ? contractRows(before.rows, contractBefore) : null;
+  const atLevel = level === 'contract' ? contractRows(statement.rows, contract, data.variations) : null;
+  const earlier = level === 'contract' && before && contractBefore ? contractRows(before.rows, contractBefore, data.variations) : null;
   const shareAt = (value: { budget: number; toDate: number }, row: ExecutionRow) => (value.budget !== 0 ? value.toDate / value.budget : contract.factor === 0 ? progressOf(row) : null);
   const split = (value: { budget: number; toDate: number }, past: number) =>
     ({ budgetAmount: value.budget, previousAmount: past, termAmount: value.toDate - past, toDateAmount: value.toDate });

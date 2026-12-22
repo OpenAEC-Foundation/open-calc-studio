@@ -15,16 +15,18 @@ import {
   updateTerm, visibleRows,
   type ExecutionChapterRow, type ExecutionPostRow, type ExecutionRow, type ExecutionStatement, type PostFilter,
 } from '@/services/execution/executionStatement';
-import { canRelayBaseline, contractDeviations, contractLevel, extraWorkIn, postsInChapters, postsOfOrder, rowsOfOrders, setVariations, withOrderNames, withoutDropped, withoutExtra, type ContractLevel } from '@/services/execution/variations';
+import { canRelayBaseline, contractDeviations, contractLevel, extraWorkIn, isLessWork, postsInChapters, postsOfOrder, rowsOfOrders, setVariations, withOrderNames, withoutDropped, withoutExtra, type ContractLevel } from '@/services/execution/variations';
 import { localIsoDate, parseLocalIsoDate } from '@/utils/localDate';
 import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
 import type { ExecutionData, ExecutionTerm, MeasurementLine, VariationOrder } from '@/types/costModel';
 import { uiText } from '@/i18n/uiText';
+import { FIRST_DAY, LAST_DAY, unfinishedDate } from './dateInput';
 import { historyKey, isSaveKey, moveInColumn, onChoiceKeys, stepHistory } from './entryKeys';
 import { MilestoneRows } from './MilestoneRows';
 import { commitExecution, storedExecution } from './orderActions';
 import { TermPanel } from './TermPanel';
 import { ChapterName, Chevron, levelShare, percentText, PostName, Remaining, TermsTable } from './TermsTable';
+import { parseAmount } from './parseAmount';
 import { RowMenu } from './RowMenu';
 import { VariationsList, type OrderRequest } from './VariationsList';
 import { TermLinesRow } from './TermLinesRow';
@@ -87,7 +89,7 @@ const EntryField: React.FC<{
     if (!text.trim()) {
       if (onClear) onClear(); else onCommit(0);
     } else {
-      const typed = percent ? parsePercent(text, parseLocaleNumber) : parseLocaleNumber(text.trim());
+      const typed = percent ? parsePercent(text, parseLocaleNumber) : column === 'amount' ? parseAmount(text) : parseLocaleNumber(text.trim());
       if (typed === null) { setInvalid(true); return false; }
       onCommit(tidy(typed));
     }
@@ -123,14 +125,17 @@ const EntryField: React.FC<{
 const DateField: React.FC<{ label: string; value: string | undefined; min?: string; max?: string; invalid: boolean; disabled?: boolean; onCommit: (value: string) => void }> = ({ label, value, min, max, invalid, disabled, onCommit }) => {
   const [text, setText] = useState(value ?? '');
   useEffect(() => { setText(value ?? ''); }, [value]);
-  const commit = () => { if (text !== (value ?? '')) onCommit(text); };
+  /** A date that is not whole puts back what was there, so the period does not go by it. */
+  const commit = (input: HTMLInputElement) => {
+    if (unfinishedDate(input)) { input.value = value ?? ''; setText(value ?? ''); } else if (text !== (value ?? '')) onCommit(text);
+  };
   return (
     <label className="exec-popover-field">
       <span>{label}</span>
       {/* Without an upper limit a fifth digit in the year makes a date nothing can read. */}
-      <input className="oa-field oa-field--compact" type="date" value={text} min={min} max={max ?? '9999-12-31'} aria-invalid={invalid || undefined} disabled={disabled}
-        onChange={(e) => setText(e.target.value)} onBlur={commit}
-        onKeyDown={(e) => { if (e.key === 'Enter' || isSaveKey(e)) commit(); }} />
+      <input className="oa-field oa-field--compact" type="date" value={text} min={min ?? FIRST_DAY} max={max ?? LAST_DAY} aria-invalid={invalid || undefined} disabled={disabled}
+        onChange={(e) => setText(e.target.value)} onBlur={(e) => commit(e.currentTarget)}
+        onKeyDown={(e) => { if (e.key === 'Enter' || isSaveKey(e)) commit(e.currentTarget); }} />
     </label>
   );
 };
@@ -407,6 +412,13 @@ export const ExecutionView: React.FC = () => {
     if (active instanceof HTMLElement && active.closest('.exec-popover')) active.blur();
     setEditing(false);
   }, []);
+  /** After a button that goes away with what it does, the focus goes on at the tab of the term. */
+  const focusTab = useRef(false);
+  useEffect(() => {
+    if (!focusTab.current) return;
+    focusTab.current = false;
+    activeTabRef.current?.focus();
+  });
   useEffect(() => {
     if (!editing) return undefined;
     const outside = (e: MouseEvent) => {
@@ -561,7 +573,8 @@ export const ExecutionView: React.FC = () => {
     const data = storedExecution();
     const added = addTerm(data, id, nextPeriod(data, localIsoDate()));
     // With the first term the contract is laid down: what changes in the estimate after it is extra or omitted work.
-    commitExecution(added.baseline && data.terms.length > 0 ? added : layContract(added, items, todaySum, estimated, localIsoDate()));
+    // One that is there already (an order hangs on it) stays: laying it down again is a choice of its own.
+    commitExecution(added.baseline ? added : layContract(added, items, todaySum, estimated, localIsoDate()));
     setPickedId(id);
     setMode('entry');
     // A new term starts with its name and period.
@@ -581,6 +594,8 @@ export const ExecutionView: React.FC = () => {
     const state = useAppStore.getState();
     const own = order.chapterId ?? order.droppedId;
     if (own && state.items.some(item => item.id === own)) { state.revealItem(own); return; }
+    // Dropped work that is gone has no place there, and a term that can no longer change makes none.
+    if (frozen || isLessWork(order)) return;
     const kept = storedExecution();
     const data = kept.baseline ? kept : layContract(kept, items, todaySum, estimated, localIsoDate());
     state.pushHistory(state.items, uiText('shell.execution', 'Execution'), undefined, { execution: state.schedule.execution ?? null });
@@ -618,6 +633,7 @@ export const ExecutionView: React.FC = () => {
   /** Opening a term again drops the prices kept with it, so it asks first. */
   const unlock = () => {
     if (!term || !window.confirm(t('execution.unlockConfirm', { number: termNumber }))) return;
+    focusTab.current = true;
     commitExecution(unlockTerm(storedExecution(), term.id));
   };
   useEffect(() => {
@@ -711,7 +727,8 @@ export const ExecutionView: React.FC = () => {
           const detail = periodAndName(candidate);
           return (
             <button key={candidate.id} ref={activeTabRef} type="button" role="tab" className="exec-tab" aria-selected aria-label={label} title={detailsLabel}
-              aria-haspopup="dialog" aria-expanded={editing} tabIndex={0} onClick={toggleDetails}>
+              aria-haspopup="dialog" aria-expanded={editing} tabIndex={0} onClick={toggleDetails}
+              onKeyDown={(e) => { if (e.key === 'Escape' && editing) { e.stopPropagation(); closeDetails(); } }}>
               {name}{detail && <span className="exec-tab-period">{detail}</span>}<Chevron />
             </button>
           );
@@ -733,14 +750,15 @@ export const ExecutionView: React.FC = () => {
       )}
     </React.Fragment>
   ));
-  /** A share of the order is that share of its posts, as they were the day the client agreed. */
-  const onWorkShare = (order: VariationOrder, share: number) => {
+  /** A share of the order is that share of its posts, as they were the day the client agreed; null when nothing of it is done in this term. */
+  const onWorkShare = (order: VariationOrder, share: number | null) => {
     const data = storedExecution();
     const current = data.terms.find(candidate => candidate.id === termId);
     if (!current || isFrozen(data, current.id)) return;
     const posts = postsOfOrder(order, statement.rows);
-    const today = posts.reduce((sum, row) => sum + row.budgetQuantity * (order.prices?.[row.id] ?? row.unitPrice), 0) * level.factor;
-    const entries = shareEntries(posts, order.worth && today ? share * order.worth / today : share, current.quantities, tidy);
+    const today = posts.reduce((sum, row) => sum + row.budgetQuantity * (order.prices?.[row.id] ?? row.unitPrice), 0);
+    const entries = share === null ? Object.fromEntries(posts.filter(row => current.quantities[row.id]).map(row => [row.id, 0]))
+      : shareEntries(posts, order.direct && today ? share * order.direct / today : share, current.quantities, tidy);
     for (const id of Object.keys(entries)) if (current.lines?.[id]) delete entries[id];
     if (Object.keys(entries).length > 0) commitExecution(setTermQuantities(data, current.id, entries));
   };
@@ -767,8 +785,12 @@ export const ExecutionView: React.FC = () => {
   const billed = certificate && execution.terms.slice(0, execution.terms.indexOf(term) + 1).some(candidate => termMilestones(execution, candidate.id))
     ? { before: certificate.previous, toDate: certificate.valueToDate } : { before, toDate: level.toDate };
   // The contract pays a post up to the quantity agreed; more of it is billed once it is extra work.
-  const beyond = frozen || milestoneBasis ? [] : todo.rows.filter(row => row.kind === 'post' && row.inContract && !marks.dropped.has(row.id) && row.budgetQuantity > 0 && row.toDate - row.budgetQuantity > 1e-6
-    && !(execution.variations ?? []).some(order => order.chapterId === row.id && level.counted.includes(order.id)));
+  const beyond = frozen || milestoneBasis ? [] : todo.rows.filter(row => {
+    if (row.kind !== 'post' || !row.inContract || marks.dropped.has(row.id) || row.budgetQuantity <= 0) return false;
+    // With an order for more of it, up to what the estimate has now.
+    const more = (execution.variations ?? []).some(order => order.chapterId === row.id && level.counted.includes(order.id));
+    return row.toDate - (more ? row.estimateQuantity ?? row.budgetQuantity : row.budgetQuantity) > 1e-6;
+  });
   const beyondNames = [...beyond.slice(0, 3).map(row => [row.code, row.description].filter(Boolean).join(' ')), ...(beyond.length > 3 ? ['…'] : [])].join(', ');
   const deviationCount = frozen ? 0 : contractDeviations(execution, statement).length;
   /** The report of this term; it follows the term picked here. */
@@ -843,8 +865,8 @@ export const ExecutionView: React.FC = () => {
           onKeyDown={(e) => {
             if (e.key !== 'Escape') return;
             e.stopPropagation();
+            focusTab.current = true;
             closeDetails();
-            activeTabRef.current?.focus();
           }}>
           <label className="exec-popover-field">
             <span>{t('execution.termName')}</span>
@@ -861,7 +883,7 @@ export const ExecutionView: React.FC = () => {
             {frozen
               ? <span />
               : <button type="button" className="oa-button oa-button--quiet oa-button--compact exec-delete" onClick={deleteTerm}>{t('execution.removeTerm')}</button>}
-            <button type="button" className="oa-button oa-button--compact" onClick={closeDetails}>{t('close')}</button>
+            <button type="button" className="oa-button oa-button--compact" onClick={() => { focusTab.current = true; closeDetails(); }}>{t('close')}</button>
           </div>
         </div>
       )}
@@ -878,7 +900,7 @@ export const ExecutionView: React.FC = () => {
           {earlier && !locked && (
             <p>
               {t('execution.earlierTerm')}
-              <button type="button" className="oa-button oa-button--quiet oa-button--compact" onClick={() => setPickedId(null)}>{t('execution.toLatestTerm')}</button>
+              <button type="button" className="oa-button oa-button--quiet oa-button--compact" onClick={() => { focusTab.current = true; setPickedId(null); }}>{t('execution.toLatestTerm')}</button>
             </p>
           )}
           {reversed && <p>{t('execution.periodReversed')}</p>}

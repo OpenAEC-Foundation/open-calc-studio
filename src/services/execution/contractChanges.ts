@@ -55,8 +55,28 @@ export interface ContractChanges {
   after: number;
 }
 
-/** Reports that go by the term, or list work without a total under it: they get every row there is. */
-const ALL_ROWS = new Set(['standvanhetwerk', 'termijnstaat', 'afmetingenstaat', 'werkbeschrijving']);
+/** Reports that go by the term: they get every row there is. */
+const BY_TERM = new Set(['standvanhetwerk', 'termijnstaat']);
+/** Reports that say what is to be done, without a sum under it: agreed extra work belongs in them, other extra work does not. */
+const WORK_LISTS = new Set(['afmetingenstaat', 'werkbeschrijving']);
+
+/**
+ * A post of the contract with the quantity agreed, where an order for extra
+ * work holds what the estimate has more of it by now. The lines of its price
+ * are quantities for the whole post, so they go along in proportion.
+ */
+function withContractQuantity(items: readonly CostItem[], quantities: ReadonlyMap<string, number>): CostItem[] {
+  const shares = new Map<string, number>();
+  return items.map(item => {
+    const agreed = quantities.get(item.id);
+    const share = agreed !== undefined ? (item.quantity ? agreed / item.quantity : 1) : item.parentId ? shares.get(item.parentId) : undefined;
+    if (share === undefined) return item;
+    shares.set(item.id, share);
+    // What was measured is the quantity of now.
+    const { measurementLines: _lines, ...rest } = item;
+    return { ...rest, quantity: agreed ?? (item.quantity === null ? null : item.quantity * share) };
+  });
+}
 
 /**
  * The rows a report about the estimate prints, and what comes after its total.
@@ -64,24 +84,29 @@ const ALL_ROWS = new Set(['standvanhetwerk', 'termijnstaat', 'afmetingenstaat', 
  * is left. `items` are the rows of the chosen variant with their totals.
  */
 export function contractDocument(reportView: string, items: CostItem[], schedule: Scope): { items: CostItem[]; changes: ContractChanges | null } {
-  const found = ALL_ROWS.has(reportView) ? null : agreedLevel(items, schedule);
+  const found = BY_TERM.has(reportView) ? null : agreedLevel(items, schedule);
   if (!found) return { items, changes: null };
   const { data, level } = found;
   const posts = data.baseline!.posts;
   const parents = new Map(items.map(item => [item.id, item.parentId]));
-  const extra = new Set(data.variations!.map(order => order.chapterId).filter((id): id is string => !!id && !posts[id]));
+  const listsWork = WORK_LISTS.has(reportView);
+  const out = data.variations!.filter(order => !listsWork || !order.approvedOn).map(order => order.chapterId).filter((id): id is string => !!id);
+  const extra = new Set(out.filter(id => !posts[id]));
+  // A measurement sheet shows what was measured: cut down to the quantity agreed, the post would lose its lines.
+  const more = new Map(out.filter(id => posts[id] && reportView !== 'afmetingenstaat').map(id => [id, posts[id].quantity]));
   // Work of the contract that stands in a chapter of extra work keeps that chapter, and itself.
   const kept = new Set<string>();
   for (const item of items) {
     if (!posts[item.id]) continue;
     for (let id: string | null | undefined = item.id; id && !kept.has(id); id = parents.get(id)) kept.add(id);
   }
-  const away = new Set<string>();
-  for (const item of items) {
-    // Rows come after what they stand under; what is below work of the contract belongs to that work.
-    if (!kept.has(item.id) && (extra.has(item.id) || (!!item.parentId && (away.has(item.parentId) || (extra.has(item.parentId) && !posts[item.parentId]))))) away.add(item.id);
-  }
-  const rows = away.size > 0 ? recalculateItems(items.filter(item => !away.has(item.id)), undefined, schedule.priceRounding, schedule.measurementDecimals) : items;
+  // Rows come after what they stand under; what is below work of the contract belongs to that work.
+  const inExtra = new Set<string>();
+  for (const item of items) if (!posts[item.id] && (extra.has(item.id) || (!!item.parentId && inExtra.has(item.parentId)))) inExtra.add(item.id);
+  const left = inExtra.size > 0 ? items.filter(item => !inExtra.has(item.id) || kept.has(item.id)) : items;
+  const rows = inExtra.size === 0 && more.size === 0 ? items
+    : recalculateItems(more.size > 0 ? withContractQuantity(left, more) : left, undefined, schedule.priceRounding, schedule.measurementDecimals);
+  if (listsWork) return { items: rows, changes: null };
   const orders = level.orderValues.filter(order => Math.abs(order.amount) >= 0.005)
     .map(order => ({ label: [order.number.trim(), order.description.trim()].filter(Boolean).join(' '), amount: order.amount }));
   if (orders.length === 0) return { items: rows, changes: null };

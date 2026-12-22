@@ -924,6 +924,10 @@
                           }
                         },
                         "optional": true
+                      },
+                      "agreedDirectCosts": {
+                        "dataType": "Real",
+                        "optional": true
                       }
                     }
                   }

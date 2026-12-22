@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { getNumberLocale } from '@/utils/formatting';
 import { parseLocalIsoDate } from '@/utils/localDate';
+import { FIRST_DAY, LAST_DAY, unfinishedDate } from './dateInput';
 import { historyKey, isSaveKey, moveToField, stepHistory } from './entryKeys';
 import './agreedDate.css';
 
@@ -19,7 +20,7 @@ const IDLE_KEYS = ['Enter', 'Tab', 'Escape', 'Shift', 'Control', 'Alt', 'AltGrap
  * the space bar and Alt+Down. Picked with the mouse it is stored at once, typed
  * when you leave it or press Enter.
  */
-export const AgreedDate: React.FC<{ value: string | undefined; label: string; onCommit: (value: string) => void }> = ({ value, label, onCommit }) => {
+export const AgreedDate: React.FC<{ value: string | undefined; label: string; /** False when it was not stored after all: the field then shows what was there. */ onCommit: (value: string) => boolean }> = ({ value, label, onCommit }) => {
   const [text, setText] = useState(value ?? '');
   /** Reached or changed with the keyboard: then the field itself shows, with the part you are typing in. */
   const [byKeyboard, setByKeyboard] = useState(false);
@@ -29,18 +30,18 @@ export const AgreedDate: React.FC<{ value: string | undefined; label: string; on
   const dateFormat = useMemo(() => new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }), [locale]);
   useEffect(() => { setText(value ?? ''); }, [value]);
   const day = parseLocalIsoDate(text) ?? parseLocalIsoDate(value);
-  const commit = (next = text) => { if (next !== (value ?? '')) onCommit(next); };
+  const back = (input: HTMLInputElement) => { input.value = value ?? ''; setText(value ?? ''); };
+  const commit = (input: HTMLInputElement, next = text) => { if (next !== (value ?? '') && !onCommit(next)) back(input); };
   /** A date that is not whole reads as no date: put back what was there, so an agreed order does not come undone by it. */
   const leave = (input: HTMLInputElement) => {
-    if (!input.validity.badInput) { commit(); return; }
-    input.value = value ?? '';
-    setText(value ?? '');
+    if (unfinishedDate(input)) back(input);
+    else commit(input);
   };
   return (
     <span className={`exec-agreed-date${byKeyboard ? ' is-typing' : ''}`}>
       <span aria-hidden="true">{day ? dateFormat.format(day) : value}</span>
-      <input className="exec-variation-date" type="date" aria-label={label} value={text} max="9999-12-31"
-        onChange={(e) => { setText(e.target.value); if (!typing.current) commit(e.target.value); }}
+      <input className="exec-variation-date" type="date" aria-label={label} value={text} min={FIRST_DAY} max={LAST_DAY}
+        onChange={(e) => { setText(e.target.value); if (!typing.current) commit(e.currentTarget, e.target.value); }}
         onPointerDown={() => { typing.current = false; pointer.current = true; setByKeyboard(false); }}
         onFocus={() => { if (!pointer.current) setByKeyboard(true); }}
         onClick={(e) => {

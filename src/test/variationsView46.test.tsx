@@ -295,6 +295,35 @@ describe('variation orders in the execution view (issue #46)', () => {
     expect((await menu('21')).map(item => item.disabled)).toEqual([true, false, false]);
   });
 
+  it('dropped work that is gone from the estimate has no way there, and stays omitted work', async () => {
+    await act(async () => s().setSchedule({ execution: { ...oneTerm, baseline: { date: '2026-10-01', contractSum: 8400, directTotal: 7000, posts: { a: { quantity: 100, price: 50, under: 'h1' }, b: { quantity: 10, price: 200, under: 'h1' } } },
+      variations: [{ id: 'v1', number: 'MW-01', description: 'Vloer', less: true, droppedId: 'b', amount: -2400, worth: 2400, approvedOn: '2026-10-15' }] } }));
+    await openOrders();
+    expect(rows()[0].querySelector('.exec-order-estimate')).not.toBeNull();
+    await act(async () => s().deleteItem('b'));
+    expect(rows()[0].querySelector('.exec-order-estimate')).toBeNull();
+    expect(execution().variations![0]).toMatchObject({ droppedId: 'b', amount: -2400 });
+  });
+
+  it('an emptied percentage is nothing done in this term, and typing what is there changes nothing', async () => {
+    await act(async () => s().setSchedule({ execution: { ...oneTerm, variations: [order()] } }));
+    await openOrders();
+    await agreeOn('2026-10-15');
+    const share = () => rows()[0].querySelector<HTMLInputElement>('.exec-order-share input')!;
+    expect(share().value).toBe('50');
+    await type(share(), '');
+    expect(execution().terms[0].quantities).toEqual({ a: 40 });
+    const before = s().schedule.execution;
+    await type(rows()[0].querySelector<HTMLInputElement>('.exec-item-number')!, 'MW-01 ');
+    expect(s().schedule.execution).toBe(before);
+  });
+
+  it('the panel leads to who signs the payment certificate', async () => {
+    await act(async () => button('Ondertekening termijnstaat')!.click());
+    await vi.waitFor(() => expect(document.querySelector('#contract-sign-contractor')).not.toBeNull());
+    expect(document.querySelector<HTMLDetailsElement>('details.contract-settings')!.open).toBe(true);
+  });
+
   it('extra work whose chapter was deleted goes on as an amount', async () => {
     await act(async () => s().setSchedule({ execution: { ...oneTerm, variations: [order({ chapterId: 'weg' })] } }));
     await openOrders();

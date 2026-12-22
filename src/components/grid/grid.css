@@ -602,6 +602,7 @@ select.grid-cell-editor option {
 
 /* Dropped by an order the client agreed to: still there to read, and not to do. */
 .grid-cell.is-dropped { color: var(--oa-text-secondary); }
+.grid-cell.is-dropped.col-description { text-decoration: line-through; }
 .grid-extra-work {
   display: grid;
   place-items: center;

@@ -12,7 +12,10 @@ export const storedExecution = () => readExecution(useAppStore.getState().schedu
 /** Stores the terms as one undoable step and marks the document modified. The work of an order in the estimate takes over its number and name. */
 export function commitExecution(next: ExecutionData) {
   const state = useAppStore.getState();
-  const patches = orderItemPatches(storedExecution(), next, state.items);
+  const before = storedExecution();
+  const patches = orderItemPatches(before, next, state.items);
+  // The same as is stored (a space typed after a name): nothing to undo, nothing changed.
+  if (patches.length === 0 && JSON.stringify(before) === JSON.stringify(next)) return;
   state.pushHistory(state.items, uiText('shell.execution', 'Execution'), undefined, { execution: state.schedule.execution ?? null });
   // Without terms the orders and the contract laid down stay too.
   state.setSchedule({ execution: next.terms.length > 0 || next.milestones?.length || next.variations?.length || next.baseline ? next : undefined });
@@ -68,5 +71,7 @@ export function makeContractWork(itemId: string) {
   const items = useAppStore.getState().items;
   const name = [order.number, items.find(item => item.id === itemId)?.description || order.description].filter(Boolean).join(' ');
   if (!window.confirm(i18next.t('execution.makeContractWorkConfirm', { name }))) return;
-  commitExecution(intoContract(setVariations(data, data.variations!.filter(other => other.id !== order.id)), items, itemId));
+  // The number of the order goes with it (see `orderItemPatches`): the contract does not keep it as a code.
+  const plain = items.map(item => (item.id === itemId && item.code?.trim() === order.number.trim() ? { ...item, code: '' } : item));
+  commitExecution(intoContract(setVariations(data, data.variations!.filter(other => other.id !== order.id)), plain, itemId));
 }

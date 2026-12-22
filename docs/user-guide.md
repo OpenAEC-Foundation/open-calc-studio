@@ -26,12 +26,13 @@ To install the app, pick the installer for your computer under [Downloads](../RE
   - [Measurement lines](#measurement-lines)
   - [Example: measure and price a wall](#example-measure-and-price-a-wall)
   - [Variants](#variants)
-  - [Execution: record the work per term](#execution-record-the-work-per-term)
+- Execution
+  - [Terms: how far the work is](#terms-how-far-the-work-is)
+  - [Milestones: the client pays in fixed parts](#milestones-the-client-pays-in-fixed-parts)
+  - [Extra and omitted work](#extra-and-omitted-work)
+  - [Reports for the client in Execution](#reports-for-the-client-in-execution)
+  - [Lock a term](#lock-a-term)
   - [Reading the figures in Execution](#reading-the-figures-in-execution)
-  - [Lock a term in Execution](#lock-a-term-in-execution)
-  - [Payment certificate for a term](#payment-certificate-for-a-term)
-  - [Milestone schedule: settle per milestone](#milestone-schedule-settle-per-milestone)
-  - [Keep track of variations in Execution](#keep-track-of-variations-in-execution)
 - Files and exchange
   - [Save, open and recover](#save-open-and-recover)
   - [Importing files](#importing-files)
@@ -652,7 +653,7 @@ Choose the active variant in the status bar and inspect its items and totals.
 would hide an unchanged parent is disabled: select the parent too. Assigning
 moves existing rows; it does not duplicate them into other alternatives.
 
-## Execution: record the work per term
+## Terms: how far the work is
 
 Use this page once the work has started and you want to record, per period, how far each item is. You fill in a percentage, a quantity or an amount per item, and the app shows what the work done is worth. The estimate itself does not change.
 
@@ -670,7 +671,9 @@ The app proposes the period: up to today, starting the day after the previous te
 
 Each term is a tab above the table. Click the tab of the term you are in to change its name or period again. **Delete term** in the same panel removes the term and its quantities, after a confirmation; `Ctrl+Z` brings it back.
 
-To the right of the table is the **Payment certificate** panel: what the client pays for the term. There you also keep track of milestones and variations; see [Payment certificate for a term](#payment-certificate-for-a-term).
+To the right of the table is the **Payment certificate** panel: what the client pays for the term; see [Reports for the client in Execution](#reports-for-the-client-in-execution). At the bottom of the table you add [extra and omitted work](#extra-and-omitted-work) and [milestones](#milestones-the-client-pays-in-fixed-parts).
+
+The first term also keeps the estimate as the contract. What you change in the estimate later does not change what was agreed.
 
 ### Fill in the work done
 
@@ -686,7 +689,7 @@ Every item has four fields. Fill in the one you know; the others follow.
 - `Enter` or the down arrow stores the value and moves to the item below; the up arrow stores it and moves up. Clicking elsewhere stores it too. `Esc` puts back what was there, as long as you are still in the field.
 - Make a field empty to record nothing for this term; the item stays where the earlier terms left it. A `0` in **%** or **Qty** is different: this term then takes off what earlier terms recorded.
 - Text the app cannot read stays in the field, marked, and nothing is stored.
-- The **%** field is switched off for an item with nothing estimated, and **Amount** for an item without a price. On work that is dropped entirely you fill in nothing more; see [Keep track of variations in Execution](#keep-track-of-variations-in-execution).
+- The **%** field is switched off for an item with nothing estimated, and **Amount** for an item without a price. On work that is dropped entirely you fill in nothing more; see [Extra and omitted work](#extra-and-omitted-work).
 - `Ctrl+Z` undoes the last change.
 
 #### A whole chapter at once
@@ -717,19 +720,163 @@ The list in the top left corner of the table chooses which items you see: **All 
 
 ### Change an earlier term
 
-Click the tab of an earlier term to correct it. A line above the table reminds you that a change there shifts the totals of later terms. **Go to latest term** takes you back. A locked term cannot be changed: see [Lock a term in Execution](#lock-a-term-in-execution).
+Click the tab of an earlier term to correct it. A line above the table reminds you that a change there shifts the totals of later terms. **Go to latest term** takes you back. A locked term cannot be changed: see [Lock a term](#lock-a-term).
 
 What the columns and totals mean is explained in [Reading the figures in Execution](#reading-the-figures-in-execution).
 
+## Milestones: the client pays in fixed parts
+
+Use milestones when you agreed fixed payments with the client, for example 30% once the roof is on. The client then pays per milestone reached, not by how far the work is.
+
+### Enter the milestones
+
+1. Open **Execution** and click a term.
+2. Click **Add milestone** at the bottom of the table. The heading **Milestones** appears with a first row.
+3. Type a name and the percentage of the contract sum, or type the amount. The other one follows.
+4. Click **Add milestone** for the next one.
+
+Below the rows you see what is **Left to divide**. Together the milestones have to come to 100%.
+
+The milestones apply to the whole project. If other terms are still open, the app asks first, because their amounts change too.
+
+### A milestone is reached
+
+Open the term in which it was reached and tick **Reached**. The amount counts in that term at once. You always tick it yourself: the app does not do it for you, also when all the work is complete.
+
+In the other terms the row shows in which term it was reached. A milestone counts in one term only.
+
+### Change, remove or stop
+
+- The **×** behind the name removes a milestone.
+- The **×** behind the heading **Milestones** goes back to paying by the state of the work. Your list is kept: **Use milestones** brings it back.
+- Once a term is locked, you can no longer switch between the two ways of paying. A milestone that was settled in a locked term stays as it is.
+
+### Together with extra and omitted work
+
+Extra work comes on top of the milestones, by how far it is. Omitted work goes off. If more goes off than the term brings in, the rest comes off the next term. See [Extra and omitted work](#extra-and-omitted-work).
+
+You can keep filling in how far the items are. It does not change what the client pays, but you see it in the table and in the report **Progress**.
+
+## Extra and omitted work
+
+During construction work is added or dropped. Record it here, so the client pays for what was agreed: no more and no less.
+
+With the first term the app keeps the estimate as the contract. What changes in the estimate after that does not touch the contract sum by itself. It counts once it is extra or omitted work **and** the client has agreed.
+
+### Add extra work
+
+1. Open **Execution** and click a term.
+2. Click **Extra work** at the bottom of the table.
+3. Type a description and the amount.
+4. Tick **Agreed** once the client has agreed. The day appears next to it; click it if the client agreed earlier.
+5. In the column **%** under **Total complete**, fill in how far the extra work is. It starts at 0%.
+
+#### Work out the amount in the estimate
+
+Click the icon in the amount field: **Work out in the estimate**. The app makes a chapter for it, where you calculate the work like any other. The amount follows until the client agrees; from then on the agreed amount stands. The same icon takes you back to it later.
+
+Is the work already in the estimate? Right-click the new row, in the estimate or in **Execution**, and choose **This is extra work**. When only the quantity of an item went up, choose **Extra quantity is extra work** in **Execution**.
+
+### Record omitted work
+
+1. Right-click the item or the chapter in the table and choose **Drop as omitted work**. A row appears with the name and the amount.
+2. For an item, fill in how much of it is dropped, for example 5 of the 10 m². If you fill in nothing, everything that is not done yet is dropped.
+3. Tick **Agreed** once the client has agreed.
+
+A whole chapter is dropped at once. When only part of a chapter is dropped, make a row for each item: then the client sees exactly what goes. For a discount without an item, click **Omitted work**, leave **Dropped** on **discount, no item** and type the amount.
+
+### From which term it counts
+
+Agreed work counts from the term in which the client agreed. When the day falls after the term you have open, the row says so, for example **For term 2**.
+
+Work without a tick counts nowhere, and is not on any report for the client.
+
+### Messages above and below the table
+
+- **More done than agreed**: you filled in more than the contract holds. The surplus is only paid when you make extra work of it.
+- **Items that differ from the contract without an order**: the estimate changed, but nothing was agreed about it. Right-click the item to make extra or omitted work of it.
+- Did you start the first term too early? As long as no term is locked, right-click a row and choose **Set the contract again**.
+
+### Locked terms
+
+A locked term keeps the extra and omitted work of that day. If you withdraw an agreement that was already billed, the difference goes into the next term; the app asks first. See [Lock a term](#lock-a-term).
+
+## Reports for the client in Execution
+
+For every term there are two reports: the **Certificate** says what the client pays, and **Progress** shows how far each item is.
+
+### Make a report
+
+1. Fill in the term. See [Terms: how far the work is](#terms-how-far-the-work-is).
+2. Click **Open payment certificate** in the panel on the right. On the **Reports** tab both reports are in the group **Execution**.
+3. Choose the term in the bar above the report.
+4. Click **PDF Export** or **Print**.
+
+As long as the term is open, the certificate says that the amounts may still change. [Lock the term](#lock-a-term) when you send it: then that line is gone.
+
+### The payment certificate
+
+| Line | What it is |
+| --- | --- |
+| **Contract sum excl. VAT** | What was agreed at the start |
+| **Extra work** and **Omitted work** | Every agreed order with its number, name and amount |
+| **Contract sum after variations** | What the client pays for the whole project |
+| **Value of the work up to and including this term** | What is done so far. With milestones: **Milestones reached up to this term** |
+| **Less: previous terms** | What was billed in earlier terms |
+| **This term** | What this term adds |
+| **Less: retention** and **Less: advance payment settled** | What the client keeps back, and the part of the advance that is settled |
+| **Payable excl. VAT**, **VAT** and **Payable incl. VAT** | What the client pays for this term |
+
+A line that does not apply is left out. The panel next to the table has the same lines and follows while you type.
+
+### Contract sum, retention, advance and signing
+
+You fill these in once for the project: **Budget › Project details**, card **Contract**. The button **Signing the payment certificate** in the panel opens the same card. There you enter who signs and where. Tick **Print boxes to sign** for two lines to sign under the certificate.
+
+The advance is settled in step with the work: when 40% of the contract work is done, 40% of it is settled. Paying back the retention at the end is not in the app yet.
+
+### Progress
+
+**Progress** has every item with its estimated amount and what is done, extra work by name, and dropped work marked as **dropped**. Tick **At contract sum level** above the report for amounts with the markups. **Excel Export** saves the same lines as an Excel file.
+
+### Extra work in the other reports
+
+The reports of the estimate, such as the quotation, show the work of the contract. Extra and omitted work the client agreed to stands under the total, line by line, with the contract sum after it. Extra work without an agreement is not on them.
+
+An exchange file for another program, such as IFC or BC3, holds the whole estimate, so with all extra work in it.
+
+## Lock a term
+
+Lock a term once its figures have gone to the client, for example with the invoice. From then on nothing in it changes any more.
+
+### Lock
+
+1. Open **Execution** and click the tab of the term.
+2. Click **Lock** at the bottom of the panel on the right. If the panel is folded, click the bar **Payment certificate** first.
+
+Earlier terms that are still open are locked too; the app asks first. The tab gets a padlock, and a line above the table says since when the term is locked.
+
+### What a locked term does
+
+- You can no longer change its figures, name and period, and you cannot delete it.
+- The table and the reports stay as they were that day, also when the estimate, the contract sum or the extra work changes later.
+- A next term takes off exactly what this one billed.
+
+### Unlock
+
+Click the tab of the term, then **Unlock** in the panel, and confirm. You can then change the term again. It keeps counting with the prices of the contract.
+
+Only the latest locked term can be opened: unlock later terms first. `Ctrl+Z` undoes locking and unlocking.
+
 ## Reading the figures in Execution
 
-This page explains what the columns and totals in **Execution** mean, and how the amounts relate to the contract sum. Filling in a term is explained in [Execution: record the work per term](#execution-record-the-work-per-term).
+This page explains what the columns and totals in **Execution** mean, and how the amounts relate to the contract sum. Filling in a term is explained in [Terms: how far the work is](#terms-how-far-the-work-is).
 
 ### The columns
 
 | Group | What it shows |
 | --- | --- |
-| **Estimated** | Quantity, unit, unit price and amount from the estimate |
+| **Estimated** | Quantity, unit, unit price and amount of the contract: the estimate as it was with the first term |
 | **Previous terms** | How far the item was before this term, as a percentage |
 | **This term** | The amount this term alone adds |
 | **Total complete** | The state up to and including this term: percentage, quantity and amount |
@@ -741,14 +888,14 @@ When more is done than was estimated, **Still to do** drops below zero and is sh
 
 ### What the amounts are
 
-The amount of an item is the value of the work done at the prices of the estimate, without markups. It is not what was spent: the app does not know your invoices or hours.
+The amount of an item is the value of the work done at the prices of the contract, without markups. It is not what was spent: the app does not know your invoices or hours.
 
 ### The two total rows
 
 - **Total · Direct costs** adds up the items: the value of the work at estimate prices.
-- **Contract sum excl. VAT** shows the same progress at the level the client pays at, so with the markups. With agreed variations this row is called **Contract sum after variations**, also in the report **Progress**. The app converts the direct costs in proportion to the contract sum.
+- **Contract sum excl. VAT** shows the same progress at the level the client pays at, so with the markups. With agreed extra or omitted work this row is called **Contract sum after variations**, also in the report **Progress**. The app converts the direct costs in proportion to the contract sum.
 
-As long as you have not entered a contract sum, the view uses the total of the estimate excluding VAT, with markups and rounding: the amount **Estimate · excl. VAT** at the top of the screen. To enter the agreed sum, go to **Budget › Project details**, open the **Contract** card and fill in **Contract sum excl. VAT (€)**; the sign is that of your currency. Make the field empty to follow the estimate again.
+If you have not entered a contract sum, the total of the estimate counts, excluding VAT, with markups and rounding, as it was with the first term. To enter the agreed sum, go to **Budget › Project details**, open the **Contract** card and fill in **Contract sum excl. VAT (€)**; the sign is that of your currency.
 
 ### All terms next to each other
 
@@ -756,177 +903,7 @@ Click **All terms**, the first tab, to see every term in one table: the estimate
 
 ### Items that left the estimate
 
-When an item with recorded quantities is deleted from the estimate, or is not part of the chosen variant, a line above the table says how many such items there are. They no longer count in the amounts.
-
-## Lock a term in Execution
-
-Lock a term once its figures have gone to the client, for example with the invoice. A locked term keeps the estimated quantities and prices of that day, so its figures and its report stay the same when the estimate changes later.
-
-### Lock a term
-
-1. Open **Execution** and click the tab of the term.
-2. At the top of the **Payment certificate** panel on the right, click **Lock**. If the panel is folded, click the bar with that name first.
-
-Earlier terms that are still open are locked too; the app asks first. The tab of a locked term shows a padlock, and a line above the table says since when it is locked.
-
-### What a locked term does
-
-- Its fields, name and period can no longer be changed, and it cannot be deleted.
-- The table and the reports **Progress** and **Certificate** show the items, estimated quantities, prices and contract sum of the day it was locked. An item that was deleted from the estimate afterwards is still there.
-- A term after it that is still open follows the estimate of today, also in what it shows for the earlier terms. After a price change the two can therefore differ.
-
-### Open a locked term again
-
-Click the tab of the term, then **Unlock**, above the table or in the panel, and confirm. The term then follows the estimate of today again; the figures of the day it was locked are gone. Only the latest locked term can be opened: with a later term locked, unlock that one first. `Ctrl+Z` undoes locking and unlocking.
-
-How to fill in a term is explained in [Execution: record the work per term](#execution-record-the-work-per-term).
-
-## Payment certificate for a term
-
-Use the payment certificate when you invoice a term: one page that shows what the client owes for it. The figures come from **Execution** and from the contract data of the project.
-
-### Make the certificate
-
-1. Fill in the term in **Execution**. See [Execution: record the work per term](#execution-record-the-work-per-term).
-2. In the **Payment certificate** panel on the right, click **Open payment certificate**. The report is also on the **Reports** tab, in the **Execution** group next to **Export**.
-3. To see another term, choose it in the bar above the report.
-4. Click **PDF Export** or **Print**.
-
-In **Execution** the panel stands where **Properties** is in the other views, and follows while you fill in the term. What is to pay is always at the top. Below it come the parts: **Milestones** for paying in fixed parts, **Variations**, and **Calculation** with the same lines as the payment certificate. Click a heading to fold that part out or in; the app remembers your choice.
-
-The double arrow at the top right folds the whole panel to a bar at the side; click that bar to open it again. Drag its left edge to make it wider or narrower.
-
-### What the lines mean
-
-| Line | What it is |
-| --- | --- |
-| **Contract sum excl. VAT** | The agreed sum, or the total of the estimate when none is entered |
-| **Variations, agreed** and **Contract sum after variations** | What was added or dropped with the client's agreement, and the sum that then applies |
-| **Value of the work up to and including this term** | The share of the work that is done, taken of the contract sum |
-| **Less: previous terms** | The value of the work up to the term before this one, before retention and advance |
-| **This term** | The difference: what this term adds |
-| **Less: retention** | The amount withheld from this term, at the percentage in the contract |
-| **Less: advance payment settled** | The part of the advance that is settled in this term |
-| **Payable excl. VAT** | This term less retention and advance |
-| **VAT** and **Payable incl. VAT** | VAT in the proportion the estimate has it, and the amount to pay |
-
-Retention and advance come from **Budget › Project details**, card **Contract**: **Retention per certificate (%)** and **Advance payment excl. VAT (€)**. Lines that do not apply are left out. The advance is settled in step with the contract work: when 40% of that is done, 40% of the advance is settled. Dropped work does not count for it, and neither does extra work. Retention is not paid back yet: a final statement that releases it is still made outside Open Calc Studio.
-
-When you agreed fixed payments per milestone and entered milestones in the panel, the certificate counts with the line **Milestones reached up to this term**. Variations then have a line of their own below it: **Variations up to this term**. See [Milestone schedule: settle per milestone](#milestone-schedule-settle-per-milestone).
-
-### Contract number and signing
-
-A **Contract number** from the **Contract** card is printed above the certificate, in front of the term. Under **Signing the payment certificate** in the same card you enter who signs and where: **On behalf of the contractor**, **On behalf of the client** and **Place**. Tick **Print boxes to sign** for place, date and two lines to sign under the certificate. A locked term gets the date it was locked, an open term today's date.
-
-### Provisional or final
-
-While the term is open the certificate is provisional and follows every change in the estimate. A line under the table says so; once the term is locked that line is gone. Lock the term when you send the certificate; see [Lock a term in Execution](#lock-a-term-in-execution). The next term then takes this one off as it stood, also when prices or the contract sum change later.
-
-## Milestone schedule: settle per milestone
-
-Use a milestone schedule when you agreed fixed payments with the client: a share of the contract sum once a milestone is reached. The payment certificate then counts with the milestones reached, not with the measured state of the work.
-
-### Enter the schedule
-
-1. Open **Execution** and click a term. The **Payment certificate** panel is on the right. If it is folded, click the bar with that name.
-2. Click the heading **Milestones** and then **Add milestone**. From now on the client pays in fixed parts, and the first milestone is ready to fill in.
-3. Type the name and the percentage of the contract sum, or type the amount. The other one follows.
-4. Click **Add milestone** for the next one. Below the list you see how much is left to divide.
-
-The milestones apply to the whole project. When other terms are still open, the app asks first whether to go on: their amounts change too. So lock a term that was already invoiced. To go back to paying by the state of the work, click **Stop using milestones** below the list. The list is kept; **Use milestones** brings it back.
-
-### A milestone is reached
-
-Open the term the milestone was reached in and tick it. The amount follows at once. A milestone belongs to one term at most: the column **Reached** says which.
-
-### A milestone that belongs to a chapter
-
-Click the arrow in front of the milestone and choose a chapter of the estimate under **Belongs to**. Below it you then see how far that chapter is after the term you have open. The app never ticks a milestone by itself.
-
-Leave a milestone that does not go with one chapter, such as "on signing" or "wind and watertight", on **none**. **Remove milestone** is under the same arrow.
-
-### What the payment certificate does
-
-| Without milestones: by the state of the work | With milestones: in fixed parts |
-| --- | --- |
-| Value of the measured work up to the term | Percentage of the milestones reached up to the term, taken of the contract sum |
-| Line **Value of the work up to and including this term** | Line **Milestones reached up to this term**, and below it **Variations up to this term** if there are any |
-
-Previous terms, retention, advance and VAT work the same; see [Payment certificate for a term](#payment-certificate-for-a-term). Agreed variations come on top of the milestones or go off; see [Keep track of variations in Execution](#keep-track-of-variations-in-execution).
-
-The table in **Execution** and the report **Progress** keep showing the measured progress.
-
-### Locked terms
-
-A locked term keeps its milestones and the schedule of that day. A milestone on a locked term cannot be changed or removed; unlock the term first. See [Lock a term in Execution](#lock-a-term-in-execution).
-
-## Keep track of variations in Execution
-
-During construction, work is added or dropped. In **Execution** you record that as variations. Only what the client agreed to counts on the payment certificate.
-
-### Add a variation
-
-1. Open **Execution** and click a term. If there is none yet, click **New term**.
-2. In the **Payment certificate** panel on the right, click the heading **Variations** if that part is folded.
-3. Click **Extra work** when work is added, or **Omitted work** when work is dropped. A line is added, with its details below it.
-4. Type a description.
-5. Under **Work in estimate**, choose the work it is about, or leave **none, amount at once** and type the amount.
-6. Tick the line once the client has agreed. Only then does it count.
-
-The arrow in front of a line folds its details out or in. There you also change the number and the kind, and **Counts** says whether and from when it counts. **Remove variation** is there too; if the client agreed already, the app asks first.
-
-When you tick a line, the app fills in today as the date. If the client agreed earlier, change the date under **Agreed by client**.
-
-When you choose work from the estimate, the app proposes the amount. The agreement fixes it. If another price was agreed, type it in the amount. If you clear the tick again, the proposed amount is released; a price you typed yourself stays.
-
-#### Extra work: put it in a chapter of its own
-
-Is the extra work in the estimate too? Put it in a chapter of its own there and choose that chapter, otherwise it counts twice. You fill in its progress in the terms like any other work. If the chapter has no prices, the agreed amount counts at once.
-
-As long as no term is locked, the app does not know yet what is contract work. It then asks for every chapter you choose whether it is extra work. If there is only extra work in it, confirm with OK. Once the first term is locked, the list shows the chapters that are **New since the contract** at the top, and the app only asks for **Contract work**: as extra work that counts on top of the contract sum.
-
-#### Omitted work: point at the work that is dropped
-
-For omitted work, choose the item or chapter that is dropped. Once agreed, that work comes off exactly once, whatever you do with the item afterwards: leave it, make it smaller or delete it. An amount of omitted work is always a deduction, with or without a minus sign.
-
-Was part of the work already done? Fill that in on the term **before** you tick the agreement. Then only what was not done yet comes off.
-
-If work is left after the deduction, it says **partly dropped**. The rest is paid by its progress, and you can keep filling that in. If all of it is **dropped**, you can no longer fill anything in on it.
-
-### What you see in the term
-
-- After the name of a chapter or item it says which variation it belongs to, for example **VO-01 · agreed**. Extra work without agreement is grey: **not agreed yet, does not count**.
-- Omitted work says **dropped once agreed**, and after that **dropped** or **partly dropped**.
-- In the panel, every agreed line says from which term it counts. What is not agreed yet is added up below the list.
-- Under **Calculation** in the panel there are two more lines: **Variations, agreed** and **Contract sum after variations**.
-
-### What the payment certificate does
-
-| Once agreed | What counts in the term |
-| --- | --- |
-| Extra work with a chapter | The fixed amount, in step with the progress of the chapter |
-| Omitted work that points at dropped work | Only what is left, by its progress; at once when the item was deleted |
-| Amount at once | The whole amount |
-
-It counts from the term the date of agreement falls in; the last day of the period still belongs to it. A term without a period takes everything that is agreed. If the date falls after the term you have open, it says **Agreed after this term, counts later**.
-
-The advance is settled in step with the contract work, without the work that is dropped; extra work does not change it. See [Payment certificate for a term](#payment-certificate-for-a-term).
-
-If the client pays by milestones, agreed variations come on top or go off: extra work with a chapter by its progress, everything else at once. If the deduction for dropped work is larger than what the term brings in, the rest comes off the next term.
-
-### Deviations from the contract
-
-When you lock the first term, the app keeps the estimate of that moment: every item with its quantity and price. If the estimate differs from it later without a variation, a message appears above the table. The **Variations** button behind it takes you to that part of the panel.
-
-Click the line with the number of items there to see them: a new item, another quantity, another price, or an item that is no longer in the estimate. It also says on which day the contract estimate was kept.
-
-A contract sum you filled in does not change because of it: it is spread over the items that are there now. If you agreed extra or omitted work with the client, add it as a variation.
-
-If no contract sum is filled in, the app counts with the estimate total without the chapters of extra work.
-
-### Locked terms
-
-A locked term counts with the variations as they stood that day, and only shows the ones that count in it. What you add or change later counts from the first open term on. See [Lock a term in Execution](#lock-a-term-in-execution).
+An item of the contract that you delete from the estimate stays in this table: the client still pays for it until you record it as [omitted work](#extra-and-omitted-work). An item that came later and is gone again is no longer in the table; when quantities were recorded on it, a line above the table says so.
 
 ## Save, open and recover
 
@@ -1191,7 +1168,7 @@ On the **Reports** tab, in the **Reporting** group, click the report you need. *
 
 When the estimate has variants, the report shows only the chosen variant. See [Variants](#variants).
 
-**Progress** and **Certificate** are about one term from [Execution: record the work per term](#execution-record-the-work-per-term). In the bar above the report you choose the term. For **Progress**, tick **At contract sum level** to show the amounts with the markups instead of in direct costs; with that report open, **Excel Export** saves it as an Excel file with the same lines and amounts. The lines of the certificate are explained in [Payment certificate for a term](#payment-certificate-for-a-term).
+**Progress** and **Certificate** are about one term from [Terms: how far the work is](#terms-how-far-the-work-is). In the bar above the report you choose the term. For **Progress**, tick **At contract sum level** to show the amounts with the markups instead of in direct costs; with that report open, **Excel Export** saves it as an Excel file with the same lines and amounts. The lines of the certificate are explained in [Reports for the client in Execution](#reports-for-the-client-in-execution).
 
 #### Project documents for Spain and Mexico
 

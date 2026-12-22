@@ -26,7 +26,7 @@ On the **Reports** tab, in the **Reporting** group, click the report you need. *
 
 When the estimate has variants, the report shows only the chosen variant. See [Variants](help:variants).
 
-**Progress** and **Certificate** are about one term from [Execution: record the work per term](help:execution). In the bar above the report you choose the term. For **Progress**, tick **At contract sum level** to show the amounts with the markups instead of in direct costs; with that report open, **Excel Export** saves it as an Excel file with the same lines and amounts. The lines of the certificate are explained in [Payment certificate for a term](help:execution-certificate).
+**Progress** and **Certificate** are about one term from [Terms: how far the work is](help:execution). In the bar above the report you choose the term. For **Progress**, tick **At contract sum level** to show the amounts with the markups instead of in direct costs; with that report open, **Excel Export** saves it as an Excel file with the same lines and amounts. The lines of the certificate are explained in [Reports for the client in Execution](help:execution-certificate).
 
 ### Project documents for Spain and Mexico
 

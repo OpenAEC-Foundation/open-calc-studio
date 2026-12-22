@@ -1,7 +1,9 @@
 import React, { useContext, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
+import Modal from '@/components/common/Modal';
 import { SidePanelContext } from '@/components/layout/sidePanelSlot';
+import { ContractSettings } from '@/components/report/ContractSettings';
 import { localStore } from '@/utils/browserStorage';
 import { formatDecimals, getNumberLocale } from '@/utils/formatting';
 import { parseLocalIsoDate } from '@/utils/localDate';
@@ -69,6 +71,7 @@ export const TermPanel: React.FC<{
   const byMilestones = !!termMilestones(execution, term.id);
   const slot = useContext(SidePanelContext);
   const [open, setOpen] = useState(startsOpen);
+  const [contractOpen, setContractOpen] = useState(false);
   const [width, setWidth] = useState(() => clampWidth(Number(localStore.getItem(WIDTH_KEY)) || DEFAULT_WIDTH));
   const onWidth = slot?.onWidth;
   useEffect(() => { onWidth?.(open ? width : 0); return () => onWidth?.(0); }, [onWidth, open, width]);
@@ -106,7 +109,7 @@ export const TermPanel: React.FC<{
   const payable = lines[lines.length - 1];
   // The calculation in the order it is made: the contract (its sum, with the agreed changes), the work up to this term
   // (less the earlier terms: this term), and what is paid of it (retention, advance and VAT: the amount to pay).
-  const contractEnd = certificate.variations ? 3 : 1;
+  const contractEnd = Math.max(1, lines.findIndex(line => line.label === sumAfter) + 1);
   const workEnd = lines.findIndex(line => line.strong) + 1;
   const groups = [lines.slice(0, contractEnd), lines.slice(contractEnd, workEnd), lines.slice(workEnd)].filter(group => group.length > 0);
   // What the contract still holds after this term; more work than the contract has nothing left.
@@ -149,13 +152,18 @@ export const TermPanel: React.FC<{
         <section className="exec-panel-calculation" data-section="calculation" aria-labelledby={headingId}>
           <h3 id={headingId} className="exec-panel-heading">{t('execution.calculation')}</h3>
           {groups.map((group, index) => (
-            <dl key={group[0].label} className="exec-panel-lines">
+            <dl key={index} className="exec-panel-lines">
               {/* The sum after changes closes off its own lines, as the other results do. */}
-              {group.map(line => (
-                <div key={line.label} className={line.strong || line.label === sumAfter ? 'exec-panel-strong' : undefined} title={index === 0 && line === lines[0] && estimated && !term.locked ? t('execution.noAgreedSum') : undefined}><dt>{line.label}{line.share && <span>{line.share}</span>}</dt><dd>{money(line.amount)}</dd></div>
+              {group.map((line, at) => (
+                <div key={at} className={line.strong || line.label === sumAfter ? 'exec-panel-strong' : undefined} title={index === 0 && line === lines[0] && estimated && !term.locked ? t('execution.noAgreedSum') : undefined}><dt>{line.label}{line.share && <span>{line.share}</span>}</dt><dd>{money(line.amount)}</dd></div>
               ))}
             </dl>
           ))}
+          {/* Who signs is part of the contract data; the way there stands where it is needed. */}
+          <button type="button" className="oa-button oa-button--quiet oa-button--compact exec-panel-link" onClick={() => setContractOpen(true)}>{t('contract.signing')}</button>
+          <Modal open={contractOpen} onClose={() => setContractOpen(false)} title={t('home.projectData')} className="project-data-dialog" helpTopic="execution-certificate">
+            <ContractSettings atSigning />
+          </Modal>
         </section>
       </div>
       <div className="exec-panel-actions">

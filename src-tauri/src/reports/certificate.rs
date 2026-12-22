@@ -310,7 +310,7 @@ pub(crate) fn push_flowables(
         ))));
         return;
     };
-    flowables.push(Box::new(Paragraph::new(&term_line(request, certificate), ParagraphStyle {
+    flowables.push(Box::new(Paragraph::new(crate::reports::literal(&term_line(request, certificate)), ParagraphStyle {
         font_size: Pt(9.0),
         leading: Pt(12.0),
         bold: true,

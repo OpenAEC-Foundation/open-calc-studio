@@ -164,6 +164,7 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 /* The row you are typing in, marked as the active row of the grid. */
 .oa-table.exec-table tbody tr:focus-within { background: var(--oa-selected); }
 .oa-table.exec-table tbody tr:focus-within > td:first-child { box-shadow: inset 3px 0 var(--oa-selected-bar); }
+.oa-table.exec-table tbody tr:focus-within > td:first-child:dir(rtl) { box-shadow: inset -3px 0 var(--oa-selected-bar); }
 
 /* All terms next to each other: one header row. */
 .oa-table.exec-table.exec-terms thead th { top: 0; }
@@ -211,9 +212,10 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 .exec-quantity::placeholder { color: var(--oa-text-disabled); font-weight: var(--oa-weight-regular); }
 .exec-quantity:hover { border-color: var(--oa-border-strong); }
 .exec-table .exec-quantity:focus { outline: none; border-color: var(--oa-focus); background: var(--oa-raised); color: var(--oa-text); }
-.exec-quantity[aria-invalid="true"] { border-color: var(--oa-error); }
 .exec-quantity:disabled { color: var(--oa-text-disabled); }
 [data-oa-theme^="high-contrast"] .exec-quantity { border-color: var(--oa-border); }
+/* What could not be read is marked at once, also while the field has the focus. */
+.exec-table .exec-quantity[aria-invalid="true"], .exec-table .exec-quantity[aria-invalid="true"]:focus { border-color: var(--oa-error); }
 .exec-table .exec-quantity.exec-over, .exec-table .exec-quantity.exec-over:focus { color: var(--oa-warning); font-weight: var(--oa-weight-semibold); }
 .exec-over { color: var(--oa-warning); font-weight: var(--oa-weight-semibold); }
 
@@ -308,7 +310,7 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 .exec-quantity.exec-item-number { width: 64px; padding-inline: 6px; text-align: start; color: var(--oa-text-secondary); }
 .oa-table.exec-table td.exec-order-name { padding-block: 0; padding-inline: 2px 0; }
 /* Work that counts for nothing in this term reads grey; dropped work is struck through as well. */
-.oa-table.exec-table tr.exec-variation-open > td, .oa-table.exec-table tr.exec-variation-open .exec-chapter-note { color: var(--oa-text-disabled); }
+.oa-table.exec-table tr.exec-variation-open > td, .oa-table.exec-table tr.exec-variation-open .exec-chapter-note { color: var(--oa-text-secondary); }
 .oa-table.exec-table tr.exec-row-gone > td.exec-code, .oa-table.exec-table tr.exec-row-gone > td.exec-description { text-decoration: line-through; }
 /* Nothing is filled in on dropped work: its empty fields say nothing. */
 .oa-table.exec-table tr.exec-row-gone .exec-quantity::placeholder { color: transparent; }
@@ -411,6 +413,8 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 /* A group of lines; the next one stands apart from it, by the same room every time. */
 .exec-panel-lines { margin: 0; }
 .exec-panel-lines + .exec-panel-lines { margin-top: 10px; }
+/* The way to who signs: in line with the text of the sheet, not a button of the panel. */
+.exec-panel-link.oa-button { margin-top: 10px; padding-inline: 0; min-height: 24px; color: var(--oa-text-secondary); text-decoration: underline; text-underline-offset: 2px; }
 /* The percentage stands next to the amount it leads to, as in the columns of the certificate. */
 .exec-panel-lines dt { display: flex; flex: 1; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
 .exec-panel-lines dt > span { flex-shrink: 0; color: var(--oa-text-secondary); font-family: var(--oa-font-numbers); font-variant-numeric: tabular-nums; }
@@ -431,3 +435,5 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 .exec-name-part > :first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .exec-name-part > :last-child { flex-shrink: 0; color: var(--oa-text-secondary); font-weight: var(--oa-weight-regular); }
 .exec-name-part .grid-collapse-btn, .exec-name-part .grid-collapse-spacer { vertical-align: middle; margin-right: 0; margin-inline-end: 2px; }
+/* Read from right to left the panel stands on the left: its edge to drag is on the other side. */
+.exec-panel .right-panel-resize:dir(rtl) { left: auto; right: -3px; }

@@ -10,12 +10,14 @@ describe('the day the client agreed (issue #46)', () => {
   let host: HTMLDivElement;
   let root: Root;
   const stored = vi.fn();
+  /** What the one who asks says: false keeps the day there was. */
+  let accepts = true;
   const Row = () => {
     const [value, setValue] = useState('2026-12-22');
     return (
       <table><tbody className="exec-order"><tr><td>
         <input id="before" />
-        <AgreedDate value={value} label="Akkoord" onCommit={(next) => { stored(next); setValue(next); }} />
+        <AgreedDate value={value} label="Akkoord" onCommit={(next) => { stored(next); if (accepts) setValue(next); return accepts; }} />
         <input id="after" />
       </td></tr></tbody></table>
     );
@@ -50,6 +52,7 @@ describe('the day the client agreed (issue #46)', () => {
     (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
     await i18next.changeLanguage('nl');
     stored.mockClear();
+    accepts = true;
     host = document.createElement('div');
     document.body.append(host);
     root = createRoot(host);
@@ -135,6 +138,25 @@ describe('the day the client agreed (issue #46)', () => {
     await halfTyped();
     await act(async () => field().blur());
     expect(stored).not.toHaveBeenCalled();
+    expect([field().value, shown()]).toEqual(['2026-12-22', '22 dec 2026']);
+  });
+
+  it('so does a year of two digits, which the browser reads as the year 26', async () => {
+    await focus();
+    await press('5');
+    await enterDate('0026-12-22');
+    await act(async () => field().blur());
+    expect(stored).not.toHaveBeenCalled();
+    expect([field().value, shown()]).toEqual(['2026-12-22', '22 dec 2026']);
+  });
+
+  it('not stored after all, it shows the day there was and does not ask again', async () => {
+    accepts = false;
+    await focus();
+    await press('Delete');
+    await enterDate('');
+    await press('Enter');
+    expect(stored.mock.calls).toEqual([['']]);
     expect([field().value, shown()]).toEqual(['2026-12-22', '22 dec 2026']);
   });
 

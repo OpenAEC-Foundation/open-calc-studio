@@ -1,7 +1,7 @@
 ---
-title: Uitvoering: de stand van het werk per termijn
-section: estimate
-order: 80
+title: Termijnen: hoe ver is het werk
+section: execution
+order: 10
 keywords: voortgang, termijn, meetregels, meetstaat, opmeten, periode, maand, termijnstaat, stand van het werk, procent gereed, gereed, uitgevoerd, afrekenen, betaling, bouwplaats, uitvoering
 ---
 
@@ -21,7 +21,9 @@ Het programma stelt de periode voor: tot en met vandaag, te beginnen op de dag n
 
 Elke termijn is een tabblad boven de tabel. Klik op het tabblad van de termijn waarin je werkt om de naam of de periode weer te wijzigen. Met **Termijn verwijderen** in hetzelfde paneel haal je de termijn en zijn hoeveelheden weg, na een bevestiging; met `Ctrl+Z` haal je hem terug.
 
-Rechts van de tabel staat het paneel **Termijnstaat**: wat de opdrachtgever voor de termijn betaalt. Daar houd je ook mijlpalen en meer- en minderwerk bij; zie [Termijnstaat: wat de opdrachtgever voor een termijn betaalt](help:execution-certificate).
+Rechts van de tabel staat het paneel **Termijnstaat**: wat de opdrachtgever voor de termijn betaalt; zie [Rapporten voor de opdrachtgever in Uitvoering](help:execution-certificate). Onderaan de tabel voeg je [meer- en minderwerk](help:execution-variations) en [mijlpalen](help:execution-milestones) toe.
+
+Bij de eerste termijn wordt de begroting ook bewaard als het contract. Wat je later in de begroting verandert, verandert niet wat er is afgesproken.
 
 ## Het uitgevoerde werk invullen
 
@@ -37,7 +39,7 @@ Elke post heeft vier velden. Vul het veld in dat je weet; de andere rekenen mee.
 - `Enter` of pijl omlaag slaat de waarde op en gaat naar de post eronder; pijl omhoog slaat op en gaat naar de post erboven. Ergens anders klikken slaat ook op. `Esc` zet terug wat er stond, zolang je nog in het veld staat.
 - Maak een veld leeg om voor deze termijn niets vast te leggen; de post blijft dan staan waar hij na de eerdere termijnen stond. Een `0` in **%** of **Hoev.** is iets anders: dan boekt deze termijn af wat eerdere termijnen hadden vastgelegd.
 - Tekst die het programma niet kan lezen blijft gemarkeerd in het veld staan, en er wordt niets opgeslagen.
-- Het veld **%** is uitgeschakeld bij een post waarvoor niets begroot is, en **Bedrag** bij een post zonder prijs. Op werk dat helemaal vervallen is vul je niets meer in; zie [Meer- en minderwerk bijhouden in Uitvoering](help:execution-variations).
+- Het veld **%** is uitgeschakeld bij een post waarvoor niets begroot is, en **Bedrag** bij een post zonder prijs. Op werk dat helemaal vervallen is vul je niets meer in; zie [Meer- en minderwerk](help:execution-variations).
 - Met `Ctrl+Z` maak je de laatste wijziging ongedaan.
 
 ### Een heel hoofdstuk in één keer
@@ -68,6 +70,6 @@ Met de lijst linksboven in de tabel kies je welke posten je ziet: **Alle posten*
 
 ## Een eerdere termijn wijzigen
 
-Klik op het tabblad van een eerdere termijn om die te verbeteren. Boven de tabel staat dan dat een wijziging daar doorschuift in de totalen van de latere termijnen. Met **Naar laatste termijn** ga je terug. Een vastgezette termijn kun je niet wijzigen: zie [Een termijn vastzetten in Uitvoering](help:execution-lock).
+Klik op het tabblad van een eerdere termijn om die te verbeteren. Boven de tabel staat dan dat een wijziging daar doorschuift in de totalen van de latere termijnen. Met **Naar laatste termijn** ga je terug. Een vastgezette termijn kun je niet wijzigen: zie [Een termijn vastzetten](help:execution-lock).
 
 Wat de kolommen en totalen betekenen, lees je in [De cijfers in Uitvoering lezen](help:execution-figures).

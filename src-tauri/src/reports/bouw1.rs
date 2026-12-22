@@ -492,7 +492,17 @@ fn build_bouw1_data(request: &ReportRequest) -> Bouw1ReportData {
 
         Some(Bouw1Totalen { rows: all_rows })
     } else {
-        None
+        // Zonder staart: alleen de regels van het meer- en minderwerk, als die er zijn.
+        let all_rows: Vec<Bouw1TotalenRow> = request.contract_change_lines_after(f64::INFINITY).into_iter().map(|(label, value, strong)| Bouw1TotalenRow {
+            label,
+            percentage: String::new(),
+            loon: String::new(), materiaal: String::new(), materieel: String::new(),
+            stelpost: String::new(), ond_aann: String::new(), bedrag: String::new(),
+            post: String::new(),
+            totaal: nf.currency(value),
+            is_bold: strong,
+        }).collect();
+        if all_rows.is_empty() { None } else { Some(Bouw1Totalen { rows: all_rows }) }
     };
 
     // Rapportdatum in de notatie van de rapporttaal; zonder datum: vandaag

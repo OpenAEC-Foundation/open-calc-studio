@@ -1,7 +1,7 @@
 ---
-title: Execution: record the work per term
-section: estimate
-order: 80
+title: Terms: how far the work is
+section: execution
+order: 10
 keywords: progress, term, measurement lines, measuring, take-off, period, month, instalment, interim valuation, percent complete, work done, state of the work, payment, settle, site, construction, completed
 ---
 
@@ -21,7 +21,9 @@ The app proposes the period: up to today, starting the day after the previous te
 
 Each term is a tab above the table. Click the tab of the term you are in to change its name or period again. **Delete term** in the same panel removes the term and its quantities, after a confirmation; `Ctrl+Z` brings it back.
 
-To the right of the table is the **Payment certificate** panel: what the client pays for the term. There you also keep track of milestones and variations; see [Payment certificate for a term](help:execution-certificate).
+To the right of the table is the **Payment certificate** panel: what the client pays for the term; see [Reports for the client in Execution](help:execution-certificate). At the bottom of the table you add [extra and omitted work](help:execution-variations) and [milestones](help:execution-milestones).
+
+The first term also keeps the estimate as the contract. What you change in the estimate later does not change what was agreed.
 
 ## Fill in the work done
 
@@ -37,7 +39,7 @@ Every item has four fields. Fill in the one you know; the others follow.
 - `Enter` or the down arrow stores the value and moves to the item below; the up arrow stores it and moves up. Clicking elsewhere stores it too. `Esc` puts back what was there, as long as you are still in the field.
 - Make a field empty to record nothing for this term; the item stays where the earlier terms left it. A `0` in **%** or **Qty** is different: this term then takes off what earlier terms recorded.
 - Text the app cannot read stays in the field, marked, and nothing is stored.
-- The **%** field is switched off for an item with nothing estimated, and **Amount** for an item without a price. On work that is dropped entirely you fill in nothing more; see [Keep track of variations in Execution](help:execution-variations).
+- The **%** field is switched off for an item with nothing estimated, and **Amount** for an item without a price. On work that is dropped entirely you fill in nothing more; see [Extra and omitted work](help:execution-variations).
 - `Ctrl+Z` undoes the last change.
 
 ### A whole chapter at once
@@ -68,6 +70,6 @@ The list in the top left corner of the table chooses which items you see: **All 
 
 ## Change an earlier term
 
-Click the tab of an earlier term to correct it. A line above the table reminds you that a change there shifts the totals of later terms. **Go to latest term** takes you back. A locked term cannot be changed: see [Lock a term in Execution](help:execution-lock).
+Click the tab of an earlier term to correct it. A line above the table reminds you that a change there shifts the totals of later terms. **Go to latest term** takes you back. A locked term cannot be changed: see [Lock a term](help:execution-lock).
 
 What the columns and totals mean is explained in [Reading the figures in Execution](help:execution-figures).

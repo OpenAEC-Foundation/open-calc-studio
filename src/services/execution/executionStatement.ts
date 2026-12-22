@@ -543,13 +543,15 @@ export function lockTerm(data: ExecutionData, termId: string, items: readonly Co
   // The first lock lays the contract down as it stands, if that was not done with the first term.
   const laid = (): ExecutionData => {
     const statement = buildExecutionStatement(items, data, termId);
+    // Nothing with a price in the estimate yet: then there is no contract to lay down.
+    if (statement.totals.budgetAmount === 0) return data;
     return { ...data, baseline: makeBaseline(data, statement, contractLevel(data, termId, statement, terms.contractSum, terms.estimated).contractSum, date) };
   };
   const withContract: ExecutionData = data.baseline ? data : laid();
   const byId = new Map((withContract.baseline ? withContractPosts(items, withContract.baseline).items : items).map(item => [item.id, item]));
-  const copy = (term: ExecutionTerm): ExecutionLock => {
-    const statement = buildExecutionStatement(items, withContract, term.id);
-    const level = contractLevel(withContract, term.id, statement, terms.contractSum, terms.estimated);
+  const copy = (before: ExecutionData, term: ExecutionTerm): ExecutionLock => {
+    const statement = buildExecutionStatement(items, before, term.id);
+    const level = contractLevel(before, term.id, statement, terms.contractSum, terms.estimated);
     const chapters = new Set(statement.rows.filter(row => row.kind === 'chapter').map(row => row.id));
     const under = (id: string): string | undefined => {
       const seen = new Set<string>();
@@ -579,7 +581,9 @@ export function lockTerm(data: ExecutionData, termId: string, items: readonly Co
     if (data.settleBy === 'milestones' && data.milestones?.length) lock.milestones = data.milestones.map(milestone => ({ ...milestone }));
     return lock;
   };
-  return { ...withContract, terms: withContract.terms.map((term, at) => (at > index || term.locked ? term : { ...term, locked: copy(term) })) };
+  // One after the other, as if each was locked by itself: what a term settled holds for the ones after it.
+  return withContract.terms.slice(0, index + 1).reduce((before, term) => (term.locked ? before
+    : { ...before, terms: before.terms.map(other => (other.id === term.id ? { ...other, locked: copy(before, term) } : other)) }), withContract);
 }
 
 /**

@@ -1,45 +1,48 @@
 ---
-title: Payment certificate for a term
-section: estimate
-order: 83
-keywords: payment certificate, interim payment, invoice, term, retention, advance payment, VAT, amount to pay, value of the work, valuation, settle
+title: Reports for the client in Execution
+section: execution
+order: 40
+keywords: payment certificate, certificate, progress, report, interim payment, invoice, term, retention, advance payment, VAT, amount to pay, value of the work, valuation, settle, signature, sign
 ---
 
-Use the payment certificate when you invoice a term: one page that shows what the client owes for it. The figures come from **Execution** and from the contract data of the project.
+For every term there are two reports: the **Certificate** says what the client pays, and **Progress** shows how far each item is.
 
-## Make the certificate
+## Make a report
 
-1. Fill in the term in **Execution**. See [Execution: record the work per term](help:execution).
-2. In the **Payment certificate** panel on the right, click **Open payment certificate**. The report is also on the **Reports** tab, in the **Execution** group next to **Export**.
-3. To see another term, choose it in the bar above the report.
+1. Fill in the term. See [Terms: how far the work is](help:execution).
+2. Click **Open payment certificate** in the panel on the right. On the **Reports** tab both reports are in the group **Execution**.
+3. Choose the term in the bar above the report.
 4. Click **PDF Export** or **Print**.
 
-In **Execution** the panel stands where **Properties** is in the other views, and follows while you fill in the term. What is to pay is always at the top. Below it come the parts: **Milestones** for paying in fixed parts, **Variations**, and **Calculation** with the same lines as the payment certificate. Click a heading to fold that part out or in; the app remembers your choice.
+As long as the term is open, the certificate says that the amounts may still change. [Lock the term](help:execution-lock) when you send it: then that line is gone.
 
-The double arrow at the top right folds the whole panel to a bar at the side; click that bar to open it again. Drag its left edge to make it wider or narrower.
-
-## What the lines mean
+## The payment certificate
 
 | Line | What it is |
 | --- | --- |
-| **Contract sum excl. VAT** | The agreed sum, or the total of the estimate when none is entered |
-| **Variations, agreed** and **Contract sum after variations** | What was added or dropped with the client's agreement, and the sum that then applies |
-| **Value of the work up to and including this term** | The share of the work that is done, taken of the contract sum |
-| **Less: previous terms** | The value of the work up to the term before this one, before retention and advance |
-| **This term** | The difference: what this term adds |
-| **Less: retention** | The amount withheld from this term, at the percentage in the contract |
-| **Less: advance payment settled** | The part of the advance that is settled in this term |
-| **Payable excl. VAT** | This term less retention and advance |
-| **VAT** and **Payable incl. VAT** | VAT in the proportion the estimate has it, and the amount to pay |
+| **Contract sum excl. VAT** | What was agreed at the start |
+| **Extra work** and **Omitted work** | Every agreed order with its number, name and amount |
+| **Contract sum after variations** | What the client pays for the whole project |
+| **Value of the work up to and including this term** | What is done so far. With milestones: **Milestones reached up to this term** |
+| **Less: previous terms** | What was billed in earlier terms |
+| **This term** | What this term adds |
+| **Less: retention** and **Less: advance payment settled** | What the client keeps back, and the part of the advance that is settled |
+| **Payable excl. VAT**, **VAT** and **Payable incl. VAT** | What the client pays for this term |
 
-Retention and advance come from **Budget › Project details**, card **Contract**: **Retention per certificate (%)** and **Advance payment excl. VAT (€)**. Lines that do not apply are left out. The advance is settled in step with the contract work: when 40% of that is done, 40% of the advance is settled. Dropped work does not count for it, and neither does extra work. Retention is not paid back yet: a final statement that releases it is still made outside Open Calc Studio.
+A line that does not apply is left out. The panel next to the table has the same lines and follows while you type.
 
-When you agreed fixed payments per milestone and entered milestones in the panel, the certificate counts with the line **Milestones reached up to this term**. Variations then have a line of their own below it: **Variations up to this term**. See [Milestone schedule: settle per milestone](help:execution-milestones).
+## Contract sum, retention, advance and signing
 
-## Contract number and signing
+You fill these in once for the project: **Budget › Project details**, card **Contract**. The button **Signing the payment certificate** in the panel opens the same card. There you enter who signs and where. Tick **Print boxes to sign** for two lines to sign under the certificate.
 
-A **Contract number** from the **Contract** card is printed above the certificate, in front of the term. Under **Signing the payment certificate** in the same card you enter who signs and where: **On behalf of the contractor**, **On behalf of the client** and **Place**. Tick **Print boxes to sign** for place, date and two lines to sign under the certificate. A locked term gets the date it was locked, an open term today's date.
+The advance is settled in step with the work: when 40% of the contract work is done, 40% of it is settled. Paying back the retention at the end is not in the app yet.
 
-## Provisional or final
+## Progress
 
-While the term is open the certificate is provisional and follows every change in the estimate. A line under the table says so; once the term is locked that line is gone. Lock the term when you send the certificate; see [Lock a term in Execution](help:execution-lock). The next term then takes this one off as it stood, also when prices or the contract sum change later.
+**Progress** has every item with its estimated amount and what is done, extra work by name, and dropped work marked as **dropped**. Tick **At contract sum level** above the report for amounts with the markups. **Excel Export** saves the same lines as an Excel file.
+
+## Extra work in the other reports
+
+The reports of the estimate, such as the quotation, show the work of the contract. Extra and omitted work the client agreed to stands under the total, line by line, with the contract sum after it. Extra work without an agreement is not on them.
+
+An exchange file for another program, such as IFC or BC3, holds the whole estimate, so with all extra work in it.

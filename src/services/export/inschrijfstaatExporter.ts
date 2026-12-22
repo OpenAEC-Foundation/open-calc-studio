@@ -22,6 +22,8 @@
 
 import type { CostItem, CostSchedule, CompanyInfo } from '@/types/costModel';
 import { companyPostalLine } from '@/services/company/companyDetails';
+import { contractDocument } from '@/services/execution/contractChanges';
+import { variantCalculatedItems } from '@/services/grid/variantTotals';
 
 function spaceOutTitle(text: string): string {
   return text.split('').join(' ');
@@ -214,7 +216,8 @@ export async function exportInschrijfstaatAsync(
   companyInfo?: CompanyInfo | null,
 ): Promise<Blob> {
   const XLSX = await import('xlsx');
-  const rows = buildInschrijfstaatRows(schedule, items, companyInfo);
+  // Zoals de pdf: alleen het werk van het contract, van de gekozen variant (#46).
+  const rows = buildInschrijfstaatRows(schedule, contractDocument('inschrijfstaat', variantCalculatedItems(items, schedule), schedule).items, companyInfo);
 
   const wb = XLSX.utils.book_new();
   const ws = XLSX.utils.aoa_to_sheet(rows);

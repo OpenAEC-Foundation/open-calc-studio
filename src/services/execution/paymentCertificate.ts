@@ -101,6 +101,8 @@ export function buildPaymentCertificate(items: readonly CostItem[], data: Execut
   let level: ContractLevel = contractLevel(data, data.terms[0].id, statement, today.contractSum, today.estimated);
   let valueToDate = 0, previous = 0, thisTerm = 0, variationWork = 0, advance = 0, settled = 0;
   let takenOff = { toDate: 0, before: 0 };
+  // What the extra work came to in the term before: that is billed on its own, next to the milestones.
+  let extraBefore = 0;
   for (let at = 0; at <= index; at++) {
     const id = data.terms[at].id;
     terms = termPaymentTerms(data, id, today);
@@ -110,8 +112,9 @@ export function buildPaymentCertificate(items: readonly CostItem[], data: Execut
     const milestones = termMilestones(data, id);
     // Agreed variation work is billed by its progress, also next to a milestone schedule.
     const reached = milestones ? round(level.contractSum * milestoneShare(milestones, data, id)) : 0;
-    const due = reached + level.variationWork;
-    valueToDate = round(milestones ? Math.max(due, Math.min(previous, due - level.dropped, level.contractSum + level.variationWork)) : level.toDate);
+    const extra = level.variationWork - level.dropped;
+    valueToDate = round(milestones ? Math.max(reached + level.dropped, Math.min(previous - extraBefore, reached, level.contractSum + level.dropped)) + extra : level.toDate);
+    extraBefore = extra;
     variationWork = milestones ? round(valueToDate - reached) : 0;
     takenOff = { toDate: milestones ? round(variationWork - (level.variationWork - level.dropped)) : round(level.dropped), before: takenOff.toDate };
     thisTerm = round(valueToDate - previous);

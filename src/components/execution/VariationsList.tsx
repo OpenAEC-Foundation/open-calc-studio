@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useAppStore } from '@/state/appStore';
 import { localStore } from '@/utils/browserStorage';
 import { formatDecimals, getNumberLocale } from '@/utils/formatting';
 import { localIsoDate, parseLocalIsoDate } from '@/utils/localDate';
@@ -78,7 +79,7 @@ export const VariationsList: React.FC<{
   /** How far the work of an order without work in the estimate is, up to this term; null: not filled in. */
   onShare: (orderId: string, share: number | null) => void;
   /** The same for an order whose work is in the estimate: its posts go to that share. */
-  onWorkShare: (order: VariationOrder, share: number) => void;
+  onWorkShare: (order: VariationOrder, share: number | null) => void;
   /** The rows of the posts an order holds, to fill in. */
   work: (order: VariationOrder) => React.ReactNode;
   /** Brings you to the work of an order in the estimate, and makes a place for it there first when it has none. */
@@ -192,12 +193,14 @@ export const VariationsList: React.FC<{
     const end = execution.terms[at]?.periodEnd;
     return end && end < today ? end : today;
   };
-  const agree = (id: string, date: string) => {
+  /** False when you would rather not take the agreement back. */
+  const agree = (id: string, date: string): boolean => {
     const order = orders.find(candidate => candidate.id === id);
     const from = order ? countsFrom(execution, order) : null;
     // Billed on a term that is locked: taking the agreement back changes the next one.
-    if (order && !date && from !== null && execution.terms[from].locked && !window.confirm(t('execution.variationWithdrawConfirm', { name: [order.number, order.description.trim()].filter(Boolean).join(' '), number: numbers[from] }))) return;
+    if (order && !date && from !== null && execution.terms[from].locked && !window.confirm(t('execution.variationWithdrawConfirm', { name: [order.number, order.description.trim()].filter(Boolean).join(' '), number: numbers[from] }))) return false;
     setAgreed(id, date);
+    return true;
   };
   const setAgreed = (id: string, date: string) => onVariations(orders.map(order => (order.id === id ? agreeOrder(order, date, statement.rows, level.factor, orders) : order)));
   /** An agreed order goes only when you say so. */
@@ -246,8 +249,11 @@ export const VariationsList: React.FC<{
     if (from === null) return t(execution.terms.length > 0 ? 'execution.countsNext' : 'execution.countsFirst');
     const term = t('execution.term', { number: numbers[from] });
     // A chapter without prices has no progress to bill by: its order counts at once, as a bare amount does.
+    // How far it is comes from the order: more of a post of the contract starts where that post ends.
+    const value = level.orderValues.find(candidate => candidate.id === order.id);
+    const done = value && value.amount !== 0 ? value.toDate / value.amount : (row && progressOf(row)) ?? 0;
     return order.chapterId && row && (row.budgetAmount !== 0 || !order.amount)
-      ? t('execution.countsFrom', { term, percent: `${formatDecimals((progressOf(row) ?? 0) * 100, 0, 1) || '0'}%` })
+      ? t('execution.countsFrom', { term, percent: `${formatDecimals(done * 100, 0, 1) || '0'}%` })
       : t('execution.countsIn', { term });
   };
   const dateFormat = new Intl.DateTimeFormat(getNumberLocale(), { day: 'numeric', month: 'short', year: 'numeric' });
@@ -326,7 +332,8 @@ export const VariationsList: React.FC<{
   const percent = (part: number, whole: number) => (whole !== 0 ? `${formatDecimals(part / whole * 100, 0, 1) || '0'}%` : '');
   /** The share typed on an order: a number of percents, with or without the sign. */
   const setShare = (order: VariationOrder, text: string): boolean => {
-    if (!text.trim()) { onShare(order.id, null); return true; }
+    // Emptied: nothing of it in this term, on the order or on its posts.
+    if (!text.trim()) { if (sharedOnOrder(order, statement.rows)) onShare(order.id, null); else onWorkShare(order, null); return true; }
     const value = parseAmount(text.replace('%', ''));
     // More than was agreed is another agreement: then the amount goes up.
     if (value === null || value < 0 || value > 100) return false;
@@ -363,7 +370,7 @@ export const VariationsList: React.FC<{
 
   return (
     <>
-      {!none && <tbody ref={rootRef} className="exec-orders-head" data-section="orders">
+      {!none && <tbody ref={rootRef} className="exec-orders-head" data-section="orders" data-help-topic="execution-variations">
         <tr className="exec-chapter exec-orders-band">
           <td className="exec-code" />
           <td className="exec-description" colSpan={4} style={{ paddingInlineStart: 4 }}>
@@ -383,6 +390,8 @@ export const VariationsList: React.FC<{
         const less = isLessWork(order);
         const own = order.chapterId ?? order.droppedId;
         const row = statement.rows.find(candidate => candidate.id === own);
+        // Work of the contract that is gone from the estimate still has a row here.
+        const inEstimate = !!row && useAppStore.getState().items.some(item => item.id === row.id);
         const expanded = !frozen && openId === order.id;
         const from = countsFrom(execution, order);
         // Ticked and yet not in this term: the row says which term it is for.
@@ -414,7 +423,7 @@ export const VariationsList: React.FC<{
         const quantity = row?.kind !== 'post' ? undefined : less ? order.droppedQuantity ?? openQuantity(row) : row.inContract === false ? row.budgetQuantity : (row.estimateQuantity ?? row.budgetQuantity) - row.budgetQuantity;
         const typed = done !== null && !frozen && !less && whole > 0 && (sharedOnOrder(order, statement.rows) || held > 0);
         return (
-          <tbody key={order.id} className={['exec-order', expanded && 'is-open', !order.approvedOn && 'is-waiting'].filter(Boolean).join(' ')}>
+          <tbody key={order.id} className={['exec-order', expanded && 'is-open', !order.approvedOn && 'is-waiting'].filter(Boolean).join(' ')} data-help-topic="execution-variations">
             <tr>
               <td className="exec-code exec-order-code">
                 <Field className="exec-quantity exec-item-number" value={order.number} label={`${t('execution.variationNumber')}: ${name}`} disabled={frozen}
@@ -454,7 +463,7 @@ export const VariationsList: React.FC<{
               {/* Nothing typed: what the work in the estimate comes to. */}
               <td className="exec-input exec-order-amount">
                 {/* The way to its work in the estimate, with all the columns there are; work that is only an amount gets its place there first. */}
-                {(row || (!less && !frozen)) && (
+                {(inEstimate || (!less && !frozen)) && (
                   <button type="button" className={`exec-order-estimate${row ? ' is-linked' : ''}`} title={estimateText} aria-label={`${estimateText}: ${name}`} onClick={() => onWorkOut(order)}><ExtraWorkIcon less={less} /></button>
                 )}
                 <Field value={setAt === 0 && order.amount === undefined ? '' : formatDecimals(setAt, 2) || '0'} display={money(setAt)} label={`${tr('columns.amount')}: ${name}`} disabled={frozen}

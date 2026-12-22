@@ -1126,12 +1126,14 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
 
     // Meer- en minderwerk met akkoord, onder het totaal van de begroting (#46).
     if show_staart || has_total_col {
-        for (index, (label, amount, strong)) in request.contract_change_lines().into_iter().enumerate() {
+        // Met opslagen staat de aanneemsom er al boven, anders de som van de getoonde regels.
+        let change_lines = if show_staart { request.contract_change_lines() } else { request.contract_change_lines_after(shown_total(&filtered)) };
+        for (index, (label, amount, strong)) in change_lines.into_iter().enumerate() {
             if index == 0 {
                 flowables.push(Box::new(Spacer::from_mm(3.0)));
             }
             flowables.push(Box::new(Paragraph::new(
-                &format!("{}: {}", label, nf.currency(amount)),
+                &format!("{}: {}", crate::reports::literal(&label), nf.currency(amount)),
                 ParagraphStyle {
                     font_size: Pt(if strong { 9.0 } else { 8.0 }),
                     leading: Pt(if strong { 12.0 } else { 11.0 }),

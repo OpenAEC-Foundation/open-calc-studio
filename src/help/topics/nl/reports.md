@@ -26,7 +26,7 @@ Klik op het tabblad **Rapportage**, in de groep **Rapportage**, op het rapport d
 
 Heeft de begroting varianten, dan toont het rapport alleen de gekozen variant. Zie [Varianten](help:variants).
 
-**Stand werk** en **Termijnstaat** gaan over één termijn uit [Uitvoering: de stand van het werk per termijn](help:execution). In de balk boven het rapport kies je de termijn. Bij **Stand werk** vink je **Op niveau aanneemsom** aan om de bedragen met de opslagen te tonen in plaats van in directe kosten; staat dat rapport open, dan slaat **Excel Export** het op als Excel-bestand met dezelfde regels en bedragen. De regels van de termijnstaat staan in [Termijnstaat: wat de opdrachtgever voor een termijn betaalt](help:execution-certificate).
+**Stand werk** en **Termijnstaat** gaan over één termijn uit [Termijnen: hoe ver is het werk](help:execution). In de balk boven het rapport kies je de termijn. Bij **Stand werk** vink je **Op niveau aanneemsom** aan om de bedragen met de opslagen te tonen in plaats van in directe kosten; staat dat rapport open, dan slaat **Excel Export** het op als Excel-bestand met dezelfde regels en bedragen. De regels van de termijnstaat staan in [Rapporten voor de opdrachtgever in Uitvoering](help:execution-certificate).
 
 ### Projectdocumenten voor Spanje en Mexico
 

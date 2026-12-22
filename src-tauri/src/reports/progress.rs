@@ -272,6 +272,11 @@ pub(crate) fn table_rows(request: &ReportRequest, report: &ProgressReport) -> (V
         }
     }
 
+    if report.rows.is_empty() {
+        rows.push(note(request.lbl("progress.noPosts", "Deze begroting heeft nog geen posten.").to_string()));
+        overrides.push(Some(italic()));
+    }
+
     // Met akkoord gegeven meer- en minderwerk is het de som na wijzigingen, en zo heet hij dan.
     let contract_label = if report.variations {
         request.lbl("certificate.contractSumAfter", "Aanneemsom na wijzigingen").to_string()
@@ -328,7 +333,7 @@ pub(crate) fn push_flowables(
         ))));
         return;
     };
-    flowables.push(Box::new(Paragraph::new(&term_line(request, report), ParagraphStyle {
+    flowables.push(Box::new(Paragraph::new(crate::reports::literal(&term_line(request, report)), ParagraphStyle {
         font_size: Pt(9.0),
         leading: Pt(12.0),
         bold: true,

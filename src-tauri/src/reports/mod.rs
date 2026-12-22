@@ -120,8 +120,23 @@ impl ReportRequest {
             out.push((self.lbl("totals.contractSumExclVat", "Aanneemsom excl. BTW").to_string(), sum, false));
         }
         out.extend(changes.orders.iter().map(|order| (self.order_label(order.amount, &[&order.label]), order.amount, false)));
-        out.push((self.lbl("certificate.contractSumAfter", "Aanneemsom na wijzigingen").to_string(), changes.after, true));
+        out.push((self.lbl("totals.contractSumAfterExclVat", "Aanneemsom na wijzigingen excl. BTW").to_string(), changes.after, true));
         out
+    }
+
+    /// Als [`contract_change_lines`](Self::contract_change_lines), voor een
+    /// rapport met `total` als bedrag erboven. Is dat niet de aanneemsom (bv.
+    /// directe kosten zonder opslagen), dan staat die er eerst bij, zodat de
+    /// regels optellen.
+    pub fn contract_change_lines_after(&self, total: f64) -> Vec<(String, f64, bool)> {
+        let mut lines = self.contract_change_lines();
+        if let Some(changes) = self.contract_changes.as_ref().filter(|c| c.contract_sum.is_none()) {
+            let sum = changes.after - changes.orders.iter().map(|order| order.amount).sum::<f64>();
+            if (sum - total).abs() >= 0.01 {
+                lines.insert(0, (self.lbl("totals.contractSumExclVat", "Aanneemsom excl. BTW").to_string(), sum, false));
+            }
+        }
+        lines
     }
 
     /// Eenheidscode (st, uur, m², …) in de rapporttaal; onbekend = ongewijzigd.
@@ -151,6 +166,12 @@ impl ReportRequest {
             || item.row_type == "chapter"
             || item.parent_id.is_none()
     }
+}
+
+/// Getypte tekst voor een alinea: die leest `<` als het begin van opmaak en
+/// laat alles tot `>` weg ("Wand <100 mm" verloor zijn bedrag).
+pub fn literal(text: &str) -> String {
+    text.replace('<', "\u{2039}").replace('>', "\u{203a}")
 }
 
 /// Zoek een rapporttekst op; ontbreekt hij (of is hij leeg), dan de
@@ -723,6 +744,25 @@ mod label_tests {
         assert_eq!(label_fmt(&en, "footer.page", "Pagina {{page}} / {{total}}", &[("page", "2"), ("total", "5")]), "Page 2 of 5");
         let empty = HashMap::new();
         assert_eq!(label_fmt(&empty, "footer.page", "Pagina {{page}} / {{total}}", &[("page", "2"), ("total", "5")]), "Pagina 2 / 5");
+    }
+
+    #[test]
+    fn meer_en_minderwerk_telt_op_vanaf_de_aanneemsom() {
+        let req: ReportRequest = serde_json::from_value(serde_json::json!({
+            "schedule": { "name": "Test" }, "items": [], "reportView": "onderaanneming",
+            "contractChanges": { "contractSum": null, "orders": [{ "label": "VO-01 Wand", "amount": 1200.0 }], "after": 9600.0 }
+        }))
+        .unwrap();
+        // Het bedrag erboven is de aanneemsom: die staat er niet nog eens.
+        assert_eq!(req.contract_change_lines_after(8400.0).len(), 2);
+        // Directe kosten erboven, of niets: dan eerst de aanneemsom.
+        for total in [8000.0, f64::INFINITY] {
+            let lines = req.contract_change_lines_after(total);
+            assert_eq!(lines[0], ("Aanneemsom excl. BTW".to_string(), 8400.0, false));
+            assert_eq!(lines[1], ("Meerwerk VO-01 Wand".to_string(), 1200.0, false));
+            assert_eq!(lines[2], ("Aanneemsom na wijzigingen excl. BTW".to_string(), 9600.0, true));
+        }
+        assert_eq!(literal("Wand <100 mm"), "Wand \u{2039}100 mm");
     }
 
     #[test]

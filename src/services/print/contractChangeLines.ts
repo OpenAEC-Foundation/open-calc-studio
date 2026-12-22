@@ -12,6 +12,6 @@ export function contractChangeLines(changes: ContractChanges | null, t: ReportCo
   return [
     ...(changes.contractSum !== null ? [{ label: t('totals.contractSumExclVat'), amount: changes.contractSum, strong: false }] : []),
     ...changes.orders.map(({ label, amount }) => ({ label: orderLabel(t, amount, label), amount, strong: false })),
-    { label: t('certificate.contractSumAfter'), amount: changes.after, strong: true },
+    { label: t('totals.contractSumAfterExclVat'), amount: changes.after, strong: true },
   ];
 }

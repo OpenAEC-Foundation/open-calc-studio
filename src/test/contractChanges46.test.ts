@@ -6,6 +6,9 @@ import { buildExecutionStatement, layContract, setTermQuantities } from '@/servi
 import { buildPaymentCertificate } from '@/services/execution/paymentCertificate';
 import { buildProgressReport } from '@/services/execution/progressReport';
 import { agreeOrder, setVariations } from '@/services/execution/variations';
+import * as XLSX from 'xlsx';
+import { exportInschrijfstaatAsync } from '@/services/export/inschrijfstaatExporter';
+import { generateReport } from '@/services/report/reportGenerator';
 import { contractChangeLines } from '@/services/print/contractChangeLines';
 import { paymentCertificateLines } from '@/services/print/paymentCertificateHtml';
 import { estimateTotals } from '@/services/grid/estimateTotals';
@@ -50,7 +53,7 @@ describe('what was agreed stands apart from what is estimated (issue #46)', () =
     expect(items.map(item => item.id)).toEqual(['h1', 'a', 'b', 'ak']);
     expect(estimateTotals(items).excl).toBeCloseTo(8400);
     expect(contractChangeLines(changes, t).map(line => [line.label, Math.round(line.amount), line.strong])).toEqual([
-      ['certificate.extraWork VO-01 Extra wand', 1200, false], ['certificate.omittedWork VO-02 Vloer', -2400, false], ['certificate.contractSumAfter', 7200, true],
+      ['certificate.extraWork VO-01 Extra wand', 1200, false], ['certificate.omittedWork VO-02 Vloer', -2400, false], ['totals.contractSumAfterExclVat', 7200, true],
     ]);
     // Not agreed yet: out of the report, and nothing said about it.
     const open = contractDocument('hoofdaanneming', now, schedule(order({ chapterId: 'h2' })));
@@ -64,6 +67,54 @@ describe('what was agreed stands apart from what is estimated (issue #46)', () =
   it('says the contract sum when the estimate comes to something else by now', () => {
     const dearer = estimate(chapter('h1', '21', 'BETONWERK'), post('a', 'h1', 100, 60, 'Wand'), base[2], ...extra);
     expect(contractDocument('bouw1', dearer, schedule(more)).changes!.contractSum).toBeCloseTo(8400);
+  });
+
+  it('more of a post of the contract is extra work: a report prints the quantity agreed', () => {
+    const bigger = estimate(base[0], post('a', 'h1', 150, 50, 'Wand'), base[2]);
+    const pending = contractDocument('hoofdaanneming', bigger, schedule(order({ chapterId: 'a' })));
+    expect(pending.items.find(item => item.id === 'a')).toMatchObject({ quantity: 100, total: 5000 });
+    expect(estimateTotals(pending.items).excl).toBeCloseTo(8400);
+    expect(pending.changes).toBeNull();
+    const agreed = agreeOrder(order({ chapterId: 'a' }), '2026-10-10', buildExecutionStatement(bigger, laid, 't1').rows, 1.2);
+    const document = contractDocument('hoofdaanneming', bigger, schedule(agreed));
+    expect(estimateTotals(document.items).excl).toBeCloseTo(8400);
+    expect(document.changes).toMatchObject({ contractSum: null, orders: [{ amount: 3000 }], after: 11400 });
+  });
+
+  it('so does a post that is made of lines, whose quantities are for the whole post', () => {
+    const lines = (quantity: number) => estimate(base[0], { ...post('a', 'h1', quantity, 0, 'Wand'), materialPrice: null },
+      makeCostItem({ id: 'r', description: 'Blokken', rowType: 'regel', depth: 2, parentId: 'a', quantity, normUnitPrice: 50 }), base[2]);
+    const contract = layContract(terms, lines(100), 8400, true, '2026-10-01');
+    const { items } = contractDocument('bouw1', lines(150), { execution: setVariations(contract, [order({ chapterId: 'a' })]) } as unknown as CostSchedule);
+    expect(items.find(item => item.id === 'r')).toMatchObject({ quantity: 100, total: 5000 });
+    expect(items.find(item => item.id === 'a')).toMatchObject({ quantity: 100, unitPrice: 50, total: 5000 });
+  });
+
+  it('new work deep in a chapter of extra work is left out, also next to work of the contract', () => {
+    const nested = estimate(base[0], base[1], extra[0], { ...chapter('s', '1', 'Sub'), parentId: 'h2', depth: 1 }, { ...post('b', 's', 10, 200, 'Vloer'), depth: 2 }, { ...post('c', 's', 10, 100, 'Extra wand'), depth: 2 });
+    const { items } = contractDocument('hoofdaanneming', nested, schedule(order({ chapterId: 'h2' })));
+    expect(items.map(item => item.id)).toEqual(['h1', 'a', 'h2', 's', 'b', 'ak']);
+  });
+
+  it('a list of the work has the extra work that is agreed, and not what is still open', () => {
+    expect(contractDocument('werkbeschrijving', now, schedule(more))).toEqual({ items: now, changes: null });
+    expect(contractDocument('werkbeschrijving', now, schedule(order({ chapterId: 'h2' }))).items.map(item => item.id)).toEqual(['h1', 'a', 'b', 'ak']);
+    // More of a measured post: the measurement sheet keeps its lines.
+    const measured = estimate(base[0], { ...post('a', 'h1', 150, 50, 'Wand'), measurementLines: [{ id: 'm', description: '', count: 150 }] } as unknown as CostItem, base[2]);
+    expect(contractDocument('afmetingenstaat', measured, schedule(order({ chapterId: 'a' }))).items).toBe(measured);
+  });
+
+  it('the report as a web page and the tender schedule leave open extra work out', async () => {
+    const project = (...orders: VariationOrder[]) => ({ ...schedule(...orders), name: 'Test', description: '', predefinedType: '', projectName: '', projectNumber: '', client: '', author: '' }) as unknown as CostSchedule;
+    const open = generateReport(project(order({ chapterId: 'h2' })), now);
+    expect(open).not.toContain('Extra wand');
+    const page = generateReport(project({ ...more, description: 'Wand <100' }), now);
+    expect(page).toContain('VO-01');
+    expect(page).toMatch(/9[.,]600[.,]00/);
+    const workbook = XLSX.read(await (await exportInschrijfstaatAsync(project(more), now)).arrayBuffer());
+    const cells = JSON.stringify(XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]], { header: 1 }));
+    expect(cells).toContain('Vloer');
+    expect(cells).not.toContain('Extra wand');
   });
 
   it('the payment certificate has every order by name', () => {

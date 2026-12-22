@@ -588,6 +588,7 @@ const projectExecution = whole<CostSchedule>()('openaec::calc::execution', 'exec
     droppedQuantity: optional('omittedQuantity', real),
     droppedOf: optional('omittedItemQuantity', real),
     prices: optional('agreedDirectUnitCosts', dictionary('item', 'directUnitCost', real)),
+    direct: optional('agreedDirectCosts', real),
   }))),
 }));
 

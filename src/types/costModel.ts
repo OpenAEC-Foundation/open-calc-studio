@@ -861,6 +861,8 @@ export interface VariationOrder {
   worth?: number;
   /** Extra work: the direct costs per unit of its posts the day the client agreed. What is done is measured by those, so another price in the estimate bills nothing. */
   prices?: Record<string, number>;
+  /** Extra work: `worth` in direct costs. What is done is a share of this, so another contract sum bills nothing either. */
+  direct?: number;
   /**
    * Less work that points at a post: how much of it is dropped, in its unit.
    * Unset while the order is open = everything that is not done yet; fixed the
