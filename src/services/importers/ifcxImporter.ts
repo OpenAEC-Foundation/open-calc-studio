@@ -44,7 +44,7 @@ export function importIfcx(jsonText: string): ImportResult {
 
   let doc: { data?: IfcxNode[] };
   try {
-    doc = JSON.parse(jsonText);
+    doc = JSON.parse(jsonText.startsWith('\uFEFF') ? jsonText.slice(1) : jsonText);
   } catch {
     throw new Error(uiText("diagnostics.ifcxImporter.invalidIfcxFileNotValidJSON", "Invalid ifcx file: not valid JSON."));
   }

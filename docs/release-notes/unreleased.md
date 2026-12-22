@@ -19,9 +19,15 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
   `.ifcx`-bestand een kopie van het `.ifcCalc`-formaat, en miste de export in het
   IFC-tabblad een deel van het project. **Let op:** een `.ifcx` uit deze versie
   opent niet volledig in 2026.51 of ouder; `.ifcCalc` blijft het gewone werkbestand.
-  Heeft een ander programma iets aan het bestand toegevoegd, dan opent het als
-  nieuwe begroting en wordt het origineel niet overschreven. In de MCP-server
-  werkt dit via `save_budget` met een `.ifcx`-pad.
+  In de MCP-server werkt dit via `save_budget` met een `.ifcx`-pad.
+- **Niets gaat verloren in een `.ifcx`** (#235): openen en opslaan zonder
+  wijziging verandert geen byte. Na een wijziging verandert alleen wat je zelf
+  veranderde; gegevens van andere programma's, velden van een nieuwere versie en
+  elk cijfer van een getal blijven staan, ook via `.ifcCalc` en na herstel. Een
+  `.ifcx` van een ander programma zonder begroting opent met een melding en kan
+  de begroting erbij krijgen. Een beschadigd bestand geeft een fout in plaats van
+  een lege begroting. De knop voor het gedeelde kostenprofiel heet nu
+  **Download uittreksel (OpenAEC IFCX)**, want daar staat niet alles in.
 - **Schemaversie zichtbaar** (#222): **Bestand › Over** toont welke versie van het
   IFCX-schema het programma gebruikt, en **Recente bestanden** de versie van elk
   `.ifcx`-bestand. Bij een bestand met een nieuwere versie vraagt het programma
@@ -259,7 +265,7 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
   waarvan de eigen prijs het totaal draagt niet meer; een tariefgroep zonder
   tarief telt niet als prijs.
 - **Gedeeld OpenAEC-kostenprofiel (#69):** Calc schrijft
-  `openaec::cost::estimateItem` (IFC data → Download (OpenAEC IFCX), of MCP
+  `openaec::cost::estimateItem` (IFC data → Download uittreksel (OpenAEC IFCX), of MCP
   `export_ifcx` met `profile: "openaec"`) en leest vrije posten met een inline
   hoeveelheid. Voorstel voor de gedeelde afspraak in
   [IFCX-interoperabiliteit](../ifcx-interoperability.md).

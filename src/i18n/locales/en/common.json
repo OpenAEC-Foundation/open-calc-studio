@@ -971,7 +971,11 @@
       "ifcxSchemaNewer": "This file uses a newer schema version than this version of Calc. You may not see everything that is in it.",
       "noImporter": "No importer found for .{{extension}} files",
       "openFailed": "Cannot open file: {{error}}",
-      "reading": "Reading {{name}}…"
+      "reading": "Reading {{name}}…",
+      "ifcxNoEstimate": "There is no estimate in this file yet. What you make is saved in it, and everything already in the file stays.",
+      "ifcxNotKept": "Not saved: data of other software in this .ifcx file would be lost. Use Save as and choose .ifcCalc.",
+      "ifcxIncomplete": "This IFCX file is incomplete: it holds parts of an estimate, but not the estimate itself.",
+      "ifcxChanged": "Not saved: another program changed the estimate in this file after you opened it. Save your version under another name."
     },
     "summary": {
       "siteCosts": "Site costs",
@@ -1494,5 +1498,7 @@
     "default": "default",
     "help": "Line results and the total are rounded to this many decimal places. Numbers you type stay as you typed them. Also applies to the printout and BC3.",
     "undo": "Measurement sheet: decimal places"
-  }
+  },
+  "downloadExtract": "Download extract (OpenAEC IFCX)",
+  "downloadExtractHint": "Only the priced items with their direct costs, for other programs. Save as .ifcx for the whole project."
 }

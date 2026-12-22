@@ -945,7 +945,11 @@
       "ifcxSchemaNewer": "Ez a fájl újabb sémaverziót használ, mint a Calc ezen verziója. Előfordulhat, hogy nem látható a teljes tartalom.",
       "noImporter": "Nem található importáló a .{{extension}} fájlokhoz",
       "openFailed": "A fájl nem nyitható meg: {{error}}",
-      "reading": "{{name}} beolvasása…"
+      "reading": "{{name}} beolvasása…",
+      "ifcxNoEstimate": "Ebben a fájlban még nincs költségvetés. Amit készít, ebbe mentjük, és minden, ami már benne van, megmarad.",
+      "ifcxNotKept": "Nincs mentve: más szoftverek adatai elvesznének ebből az .ifcx fájlból. Használja a Mentés másként parancsot, és válassza az .ifcCalc formátumot.",
+      "ifcxIncomplete": "Ez az IFCX fájl hiányos: egy költségvetés részeit tartalmazza, de magát a költségvetést nem.",
+      "ifcxChanged": "Nincs mentve: egy másik program módosította a költségvetést ebben a fájlban, miután megnyitotta. Mentse a saját változatát más néven."
     },
     "summary": {
       "siteCosts": "Építéshelyi költségek",
@@ -1494,5 +1498,7 @@
     "default": "alapértelmezett",
     "help": "A sorok eredményei és az összeg ennyi tizedesjegyre kerekítődnek. A beírt számok úgy maradnak, ahogy beírta őket. A nyomtatásra és a BC3-ra is vonatkozik.",
     "undo": "Felmérési napló: tizedesjegyek"
-  }
+  },
+  "downloadExtract": "Kivonat letöltése (OpenAEC IFCX)",
+  "downloadExtractHint": "Csak az árazott tételek a közvetlen költségeikkel, más programok számára. A teljes projekthez mentse .ifcx formátumban."
 }

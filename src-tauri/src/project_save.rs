@@ -23,11 +23,11 @@ fn write_replacement(path: &Path, content: &[u8]) -> Result<(), String> {
 
 fn save(path: &Path, content: &str) -> Result<(), String> {
     if content.len() > 512 * 1024 * 1024 { return Err("Project exceeds 512 MiB".into()); }
-    // Validate before touching the destination or its previous version.
-    let project: serde_json::Value = serde_json::from_str(content).map_err(|e| e.to_string())?;
-    // The native project, or the same project as IFCX (a `.ifcx` path).
+    // Validate before touching the destination or its previous version. A byte order mark the file had stays (#235).
+    let project: serde_json::Value = serde_json::from_str(content.strip_prefix('\u{feff}').unwrap_or(content)).map_err(|e| e.to_string())?;
+    // The native project, or an IFCX file (a `.ifcx` path), which another tool may have made.
     let native = project["items"].is_array() && project["schedule"].is_object();
-    let ifcx = project["data"].as_array().is_some_and(|nodes| !nodes.is_empty()) && project["header"]["ifcxVersion"].is_string();
+    let ifcx = project["data"].is_array() && path.extension().is_some_and(|e| e.eq_ignore_ascii_case("ifcx"));
     if !native && !ifcx { return Err("Invalid project".into()); }
     if path.exists() {
         if fs::metadata(path).map_err(|e| e.to_string())?.permissions().readonly() { return Err("The project is read-only. Use Save as.".into()); }
@@ -62,6 +62,9 @@ mod tests {
         let ifcx = r#"{"header":{"ifcxVersion":"ifcx_alpha"},"data":[{"path":"p"}]}"#;
         save(&dir.join("estimate.ifcx"), ifcx).unwrap();
         assert_eq!(fs::read_to_string(dir.join("estimate.ifcx")).unwrap(), ifcx);
+        let marked = format!("\u{feff}{ifcx}");
+        save(&dir.join("estimate.ifcx"), &marked).unwrap();
+        assert_eq!(fs::read_to_string(dir.join("estimate.ifcx")).unwrap(), marked);
         fs::remove_dir_all(dir).unwrap();
     }
 }

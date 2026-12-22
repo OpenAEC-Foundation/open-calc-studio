@@ -1083,7 +1083,11 @@
       "ifcxSchemaNewer": "Diese Datei verwendet eine neuere Schemaversion als diese Calc-Version. Möglicherweise wird nicht der gesamte Inhalt angezeigt.",
       "noImporter": "Kein Importer für .{{extension}}-Dateien gefunden",
       "openFailed": "Datei kann nicht geöffnet werden: {{error}}",
-      "reading": "{{name}} wird eingelesen…"
+      "reading": "{{name}} wird eingelesen…",
+      "ifcxNoEstimate": "In dieser Datei gibt es noch keine Kalkulation. Was Sie erstellen, wird darin gespeichert, und alles Vorhandene bleibt erhalten.",
+      "ifcxNotKept": "Nicht gespeichert: Daten anderer Software in dieser .ifcx-Datei würden verloren gehen. Verwenden Sie Speichern unter und wählen Sie .ifcCalc.",
+      "ifcxIncomplete": "Diese IFCX-Datei ist unvollständig: Sie enthält Teile einer Kalkulation, aber nicht die Kalkulation selbst.",
+      "ifcxChanged": "Nicht gespeichert: Ein anderes Programm hat die Kalkulation in dieser Datei geändert, nachdem Sie sie geöffnet haben. Speichern Sie Ihre Version unter einem anderen Namen."
     },
     "summary": {
       "siteCosts": "Baustellengemeinkosten",
@@ -1494,5 +1498,7 @@
     "default": "Standard",
     "help": "Zeilenergebnisse und die Summe werden auf so viele Nachkommastellen gerundet. Selbst eingegebene Zahlen bleiben, wie sie sind. Gilt auch für den Ausdruck und BC3.",
     "undo": "Aufmaß: Nachkommastellen"
-  }
+  },
+  "downloadExtract": "Auszug herunterladen (OpenAEC IFCX)",
+  "downloadExtractHint": "Nur die bepreisten Positionen mit ihren direkten Kosten, für andere Programme. Für das ganze Projekt als .ifcx speichern."
 }

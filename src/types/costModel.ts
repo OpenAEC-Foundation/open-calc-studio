@@ -513,6 +513,15 @@ export interface ProjectFile {
   brandSlug?: string;            // Referentie naar huisstijl (bijv. 'bouw1', 'custom')
   createdAt: string;
   modifiedAt: string;
+  /** Het IFCX-bestand waar dit project uit komt, zodat gegevens van andere software bewaard blijven (#235). */
+  ifcxSource?: IfcxSource;
+}
+
+export interface IfcxSource {
+  /** De tekst van het bestand zoals het geopend of het laatst opgeslagen is. */
+  text: string;
+  /** Wat Calc direct daarna zou schrijven; verschilt dat niet, dan is er niets gewijzigd. */
+  base?: string;
 }
 
 // ── Versioning / Snapshots ──
@@ -549,6 +558,10 @@ export interface DocumentTab {
   hostProject?: ProjectFile;
   /** @internal Per-tab UI/history context; use the individual store actions. */
   context?: Omit<DocumentData, 'items' | 'schedule'>;
+  /** @internal The IFCX file this document came from; saving keeps everything in it that Calc does not know (#235). */
+  ifcxSource?: IfcxSource;
+  /** @internal Opened from IFCX without a path to save to (browser): the download is `.ifcx` again. */
+  openedAsIfcx?: boolean;
   /** @internal `createdAt` of the opened project file, written back on save (knownbug 110). */
   createdAt?: string;
   /** @internal The bundled sample, never edited or saved; `updateDocument` drops this with the first change. */

@@ -12,7 +12,7 @@ import { projectToIfcx, serializeIfcx } from '@/services/ifcx/writeProject';
 import { generateOpenaecIfcx } from '@/services/ifc/openaecIfcxGenerator';
 import { toIfcGlobalId } from '@/services/ifc/ifcHelpers';
 import { getKostprijs, recalculateItems } from '@/services/calculation/calculator';
-import { canSaveInPlace, fileContentFor } from '@/services/ifcx/ifcxFile';
+import { canSaveInPlace, fileContentFor, hasForeignContent } from '@/services/ifcx/ifcxFile';
 import { isIfcxExchangeJson } from '@/services/importers/ifcxDetection';
 import { importIfcx } from '@/services/importers/ifcxImporter';
 import { importBudget } from '@/lib/importers';
@@ -159,39 +159,44 @@ describe('compleet project in IFCX', () => {
     expect(fileContentFor('begroting.ifcCalc', json)).toBe(json);
   });
 
-  it('Opslaan vervangt een bestand alleen als er niets van een ander in staat', () => {
+  it('ziet of er iets van een ander in een bestand staat', () => {
     const own = () => projectToIfcx(fullProject());
-    const save = (change: (doc: any) => void, path = 'a.ifcx') => { const doc = own(); change(doc); return canSaveInPlace(path, JSON.stringify(doc)); };
-    expect(save(() => {})).toBe(true);
+    const onlyOurs = (change: (doc: any) => void) => { const doc = own(); change(doc); return !hasForeignContent(JSON.stringify(doc)); };
+    expect(onlyOurs(() => {})).toBe(true);
+    expect(onlyOurs((doc) => doc.data.push({ path: 'wand', attributes: { 'openaec::label': 'Wand' } }))).toBe(false);
+    expect(onlyOurs((doc) => { doc.data[1].attributes['openaec::planner::task'] = { id: 'x' }; })).toBe(false);
+    expect(onlyOurs((doc) => { doc.data[1].attributes['openaec::links'] = [{ relation: 'plans', target: 'x' }]; })).toBe(false);
+    // Een aangepaste of onbekende waarde binnen een bekend attribuut.
+    expect(onlyOurs((doc) => { doc.data.find((n: any) => n.attributes['openaec::cost::estimateItem']).attributes['openaec::cost::estimateItem'].rate = 123456; })).toBe(false);
+    expect(onlyOurs((doc) => { doc.data.find((n: any) => n.attributes['openaec::calc::price']).attributes['openaec::calc::price'].nieuwVeld = 1; })).toBe(false);
+    expect(onlyOurs((doc) => { doc.data.find((n: any) => n.attributes['openaec::calc::estimateLine']).attributes['openaec::calc::estimateLine'].kind = 'markupNew'; })).toBe(false);
+    // Buiten `data`, en een lege knoop.
+    expect(onlyOurs((doc) => { doc.header.license = 'CC'; })).toBe(false);
+    expect(onlyOurs((doc) => { doc.extra = {}; })).toBe(false);
+    expect(onlyOurs((doc) => { doc.data.push(null); })).toBe(false);
+    expect(onlyOurs((doc) => { doc.imports = [null]; })).toBe(false);
+    // Een oudere formaatversie van Calc zelf is geen vreemde inhoud.
+    expect(onlyOurs((doc) => { doc.data[0].attributes['openaec::calc::document'].formatVersion = '2.3.0'; })).toBe(true);
+    expect(onlyOurs((doc) => { doc.data.push({ path: doc.data[1].path, attributes: {} }); })).toBe(false);
+    expect(onlyOurs((doc) => doc.imports.push({ uri: 'https://voorbeeld.nl/model.ifcx' }))).toBe(false);
+  });
+
+  it('Opslaan vervangt een .ifcx, maar geen IFCX onder een andere naam', () => {
+    const text = serializeIfcx(fullProject());
+    expect(canSaveInPlace('a.ifcx', text)).toBe(true);
     expect(canSaveInPlace('a.ifcx', JSON.stringify(fullProject()))).toBe(true);
     // Als .json opgeslagen IFCX zou anders ongemerkt van formaat wisselen.
-    expect(save(() => {}, 'a.json')).toBe(false);
-    expect(save((doc) => doc.data.push({ path: 'wand', attributes: { 'openaec::label': 'Wand' } }))).toBe(false);
-    expect(save((doc) => { doc.data[1].attributes['openaec::planner::task'] = { id: 'x' }; })).toBe(false);
-    expect(save((doc) => { doc.data[1].attributes['openaec::links'] = [{ relation: 'plans', target: 'x' }]; })).toBe(false);
-    // Een aangepaste of onbekende waarde binnen een bekend attribuut.
-    expect(save((doc) => { doc.data.find((n: any) => n.attributes['openaec::cost::estimateItem']).attributes['openaec::cost::estimateItem'].rate = 123456; })).toBe(false);
-    expect(save((doc) => { doc.data.find((n: any) => n.attributes['openaec::calc::price']).attributes['openaec::calc::price'].nieuwVeld = 1; })).toBe(false);
-    expect(save((doc) => { doc.data.find((n: any) => n.attributes['openaec::calc::estimateLine']).attributes['openaec::calc::estimateLine'].kind = 'markupNew'; })).toBe(false);
-    // Buiten `data`, en een lege knoop.
-    expect(save((doc) => { doc.header.license = 'CC'; })).toBe(false);
-    expect(save((doc) => { doc.extra = {}; })).toBe(false);
-    expect(save((doc) => { doc.data.push(null); })).toBe(false);
-    expect(save((doc) => { doc.imports = [null]; })).toBe(false);
-    // Een oudere formaatversie van Calc zelf is geen vreemde inhoud.
-    expect(save((doc) => { doc.data[0].attributes['openaec::calc::document'].formatVersion = '2.3.0'; })).toBe(true);
-    expect(save((doc) => { doc.data.push({ path: doc.data[1].path, attributes: {} }); })).toBe(false);
-    expect(save((doc) => doc.imports.push({ uri: 'https://voorbeeld.nl/model.ifcx' }))).toBe(false);
+    expect(canSaveInPlace('a.json', text)).toBe(false);
   });
 
   it.each([
     ['een GlobalId die bij het lezen wordt hersteld', (p: ProjectFile) => { p.schedule.ifcGuid = 'XEKm7QhhQTFEvhs2QvhNfR'; p.items[0].ifcGuid = 'ch0100000000000000001'; }],
     ['een post zonder eenheid', (p: ProjectFile) => { p.items.find((i) => i.rowType === 'begrotingspost')!.unit = undefined as never; }],
     ['een begroting zonder id', (p: ProjectFile) => { p.schedule.id = ''; }],
-  ])('een bestand van Calc zelf blijft op zijn plek op te slaan: %s', (_name, change) => {
+  ])('een bestand van Calc zelf heeft niets van een ander: %s', (_name, change) => {
     const project = sample('voorbeeld');
     change(project);
-    expect(canSaveInPlace('a.ifcx', fileContentFor('a.ifcx', JSON.stringify(project)))).toBe(true);
+    expect(hasForeignContent(fileContentFor('a.ifcx', JSON.stringify(project)))).toBe(false);
   });
 
   it('zegt per regelsoort wat het bedrag is, zodat een ander het kan narekenen', () => {

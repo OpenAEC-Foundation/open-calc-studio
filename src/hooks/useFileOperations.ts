@@ -12,11 +12,14 @@ import { deserializeProject } from '@/services/file/fileService';
 import {
   isTauriEnvironment,
   openFileNative,
+  readProjectText,
   saveFileAsNative,
   saveFileToPath,
   showError,
 } from '@/services/file/nativeFileService';
 import { showImportWarnings } from '@/components/common/ImportWarningsDialog';
+import type { DocumentTab } from '@/types/costModel';
+import { fileToWrite, withIfcxSource } from '@/services/ifcx/ifcxFile';
 import { withReadingFile } from '@/components/common/BusyIndicator';
 import { confirmIfcxSchema } from '@/components/common/NewerSchemaDialog';
 
@@ -110,10 +113,10 @@ async function readDesktopFile(filePath: string, fullName: string, text?: string
   const ext = filePath.split('.').pop()?.toLowerCase() || '';
   const baseName = fullName.replace(/\.[^.]+$/, '');
   if (NATIVE_OPEN_EXTS.includes(ext)) {
-    const content = text ?? await (await import('@tauri-apps/plugin-fs')).readTextFile(filePath);
+    const content = text ?? await readProjectText(filePath);
     if (!await confirmIfcxSchema(content, fullName)) throw openCancelled();
     // Naam zonder extensie, ook bij .ifcCalc (zoals dubbelklikken en slepen dat al deden).
-    openProjectJson(content, baseName, filePath);
+    openProjectJson(content, baseName, filePath, (result) => showImportWarnings(result, fullName));
     return;
   }
   const { readBinaryFileByPath } = await import('@/services/file/nativeFileService');
@@ -228,7 +231,7 @@ export function useFileOperations() {
 
     if (doc.filePath && isNativeSavePath(doc.filePath) && isTauriEnvironment()) {
       try {
-        await saveFileToPath(doc.filePath, json);
+        await saveFileToPath(doc.filePath, withIfcxSource(json, doc.ifcxSource), (ifcxSource) => updateDocument(activeId, { ifcxSource }));
         updateDocument(activeId, { isModified: documentChangedSince(useAppStore.getState(), activeId, json) });
       } catch (err) {
         await showError(`Failed to save: ${err}`);
@@ -239,7 +242,7 @@ export function useFileOperations() {
       // met .ifcCalc als standaard.
       const defaultPath = toIfcCalcPath(doc.filePath, doc.fileName);
       try {
-        const savedPath = await saveFileAsNative(json, defaultPath);
+        const savedPath = await saveFileAsNative(withIfcxSource(json, doc.ifcxSource), defaultPath, (ifcxSource) => updateDocument(activeId, { ifcxSource }));
         if (savedPath) {
           updateDocument(activeId, {
             filePath: savedPath,
@@ -253,8 +256,7 @@ export function useFileOperations() {
       }
     } else {
       // Browser fallback
-      browserDownload(json, doc.fileName || 'begroting');
-      updateDocument(activeId, { isModified: false });
+      await browserDownload(json, doc);
     }
   }, [updateDocument, addToRecentFiles]);
 
@@ -281,7 +283,7 @@ export function useFileOperations() {
     }
     if (isTauriEnvironment()) {
       try {
-        const savedPath = await saveFileAsNative(json, defaultPath);
+        const savedPath = await saveFileAsNative(withIfcxSource(json, doc.ifcxSource), defaultPath, (ifcxSource) => updateDocument(activeId, { ifcxSource }));
         if (savedPath) {
           updateDocument(activeId, {
             filePath: savedPath,
@@ -294,8 +296,7 @@ export function useFileOperations() {
         await showError(`Failed to save: ${err}`);
       }
     } else {
-      browserDownload(json, doc.fileName || 'begroting');
-      updateDocument(activeId, { isModified: false });
+      await browserDownload(json, doc);
     }
   }, [updateDocument, addToRecentFiles]);
 
@@ -342,17 +343,31 @@ export function useFileOperations() {
   }, [addToRecentFiles, settings.recentFiles, updateSettings]);
 
   // ─── Browser fallbacks ───
-  function browserDownload(json: string, name: string) {
-    const blob = new Blob([json], { type: 'application/json' });
+  /** Opslaan in de browser: het bestand downloaden. */
+  async function browserDownload(json: string, doc: DocumentTab) {
+    // Een begroting uit een .ifcx gaat weer als .ifcx terug, met alles wat andere software erin zette (#235).
+    const native = toIfcCalcPath(null, doc.fileName || 'begroting');
+    let name = doc.openedAsIfcx ? native.replace(/\.ifcCalc$/, '.ifcx') : native;
+    let file: ReturnType<typeof fileToWrite>;
+    try { file = fileToWrite(name, withIfcxSource(json, doc.ifcxSource)); }
+    catch (err) {
+      await showError(`Failed to save: ${err instanceof Error ? err.message : err}`);
+      if (name === native) return;
+      // In de browser is er geen bestandstype te kiezen: geef de begroting dan als .ifcCalc.
+      name = native;
+      file = fileToWrite(name, withIfcxSource(json, doc.ifcxSource));
+    }
+    const blob = new Blob([file.content], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = toIfcCalcPath(null, name);
+    a.download = name;
     document.body.appendChild(a);
     a.click();
     a.remove();
     // Mobile browsers may start the download after the click handler returns.
     window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    updateDocument(doc.id, { isModified: false, ifcxSource: file.ifcxSource });
   }
 
   function openFileBrowser() {
@@ -398,8 +413,9 @@ export function useFileOperations() {
       return;
     }
     const fileName = file.name.replace(/\.(ifcCalc|ifcx|ocs|json)$/i, '');
-    const content = await file.text();
-    if (await confirmIfcxSchema(content, file.name)) openProjectJson(content, fileName);
+    // Met het bytevolgordeteken, als dat er staat: opslaan zonder wijziging geeft dan dezelfde bytes.
+    const content = new TextDecoder('utf-8', { ignoreBOM: true }).decode(await file.arrayBuffer());
+    if (await confirmIfcxSchema(content, file.name)) openProjectJson(content, fileName, null, (result) => showImportWarnings(result, file.name));
   }
 
   return { newFile, saveFile, saveFileAs, openFile, openRecentFile };

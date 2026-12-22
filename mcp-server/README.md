@@ -67,8 +67,9 @@ Or via Claude Desktop / claude code config:
   comes from the company details unless passed. Never overwrites a file.
 - `export_exchange_file`: write a **new** `.bc3`, `.onlv`, `.cuf`, TRADXML or
   `.rsx` file. Existing output files are never overwritten.
-- `save_budget`: save the working project as native JSON only. Opening an
-  exchange file never causes a subsequent save to overwrite that source.
+- `save_budget`: save the working project as native JSON, or as IFCX for an
+  `.ifcx` path. In an `.ifcx` everything other software put there stays. Opening
+  another exchange format never causes a save to overwrite that source.
 
 GAEB import currently covers the BoQ hierarchy, item descriptions, units,
 quantities and unit prices. It warns about fields it cannot preserve; it is

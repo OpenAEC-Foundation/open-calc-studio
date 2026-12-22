@@ -4,7 +4,7 @@ import type { CostSchedule, ProjectFile } from '@/types/costModel';
 import { createDefaultSchedule } from '@/data/defaultBudget';
 import { deserializeProject, serializeProject } from '@/services/file/fileService';
 import { calcSchemas } from '@/services/ifcx/calcSchema';
-import { canSaveInPlace } from '@/services/ifcx/ifcxFile';
+import { hasForeignContent } from '@/services/ifcx/ifcxFile';
 import { ifcxToProject } from '@/services/ifcx/readProject';
 import { projectToIfcx, serializeIfcx, type IfcxNode } from '@/services/ifcx/writeProject';
 import { generateOpenaecIfcx } from '@/services/ifc/openaecIfcxGenerator';
@@ -71,12 +71,12 @@ describe('gedeeld werk uit een gelezen bestand (#232)', () => {
     }
   });
 
-  it('een bestand met gedeeld werk is op zijn plek op te slaan, een met een onbekend veld in de verwijzing niet', () => {
+  it('gedeeld werk kent Calc, een onbekend veld in de verwijzing is van een ander', () => {
     const text = serializeIfcx(imported());
-    expect(canSaveInPlace('a.ifcx', text)).toBe(true);
+    expect(hasForeignContent(text)).toBe(false);
     const doc = JSON.parse(text);
     withKey(doc.data, 'openaec::work::reference')[0].attributes['openaec::work::reference'] = [{ work: '/werk/heien', nieuw: 1 }];
-    expect(canSaveInPlace('a.ifcx', JSON.stringify(doc))).toBe(false);
+    expect(hasForeignContent(JSON.stringify(doc))).toBe(true);
   });
 
   it('een knoop die werk en post tegelijk is, wordt niet dubbel geteld', () => {
@@ -127,7 +127,7 @@ describe('werk bij een post met een koppeling aan een model (#232)', () => {
 
   it('volgt de koppeling: na openen staat het niet vast', () => {
     const text = serializeIfcx(withTakeoff());
-    expect(canSaveInPlace('a.ifcx', text)).toBe(true);
+    expect(hasForeignContent(text)).toBe(false);
     const back = ifcxToProject(text)!;
     expect(serializeIfcx(back)).toBe(text);
     expect(linkedPost(back).workReferences).toBeUndefined();
@@ -147,7 +147,7 @@ describe('werk bij een post met een koppeling aan een model (#232)', () => {
     const shared = JSON.parse(serializeIfcx(withTakeoff()));
     const other = withKey(shared.data, 'openaec::cost::estimateItem').find((node) => !('openaec::work::reference' in node.attributes))!;
     other.attributes['openaec::work::reference'] = [{ work: works(shared.data)[0].path, elements: [WALLS[0]] }];
-    expect(canSaveInPlace('a.ifcx', JSON.stringify(shared))).toBe(true);
+    expect(hasForeignContent(JSON.stringify(shared))).toBe(false);
     const both = projectToIfcx(ifcxToProject(JSON.stringify(shared))!).data;
     expect(works(both)).toEqual(works(shared.data));
     expect(withKey(both, 'openaec::work::reference')).toHaveLength(2);

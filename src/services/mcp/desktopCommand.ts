@@ -4,7 +4,7 @@ import { useAppStore } from '@/state/appStore';
 import { migrateRemovedContentTab } from '@/types/workspaceLayout';
 import { effectiveTarieven } from '@/services/calculation/calculator';
 import { deserializeProject, serializeProject } from '@/services/file/fileService';
-import { openProjectInStore } from '@/services/file/openProject';
+import { openProjectInStore, projectFromIfcx } from '@/services/file/openProject';
 import { libraryForFile, withActiveLibraries } from '@/services/pricing/priceLibraries';
 
 export interface JsonSchema { type?: string; enum?: unknown[]; anyOf?: JsonSchema[]; properties?: Record<string, JsonSchema>; required?: string[]; additionalProperties?: boolean | JsonSchema; items?: JsonSchema }
@@ -131,6 +131,8 @@ export async function executeDesktopCommand(action: string, params: Record<strin
     throw Error('Unknown assistant action');
   }
   if (action === 'getProject') {
+    const fromIfcx = projectFromIfcx();
+    if (fromIfcx) return JSON.parse(fromIfcx);
     const p = JSON.parse(serializeProject(store.schedule, store.items, store.companyInfo, {sheets:store.subSheets,activeSheetId:store.activeSubSheetId}, store.offerte, store.snapshots));
     p.resourceLibrary = libraryForFile(store.resourceLibrary);
     return p;
