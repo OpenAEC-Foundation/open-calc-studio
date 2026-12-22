@@ -140,14 +140,12 @@ async function textOnDisk(path: string): Promise<string | undefined> {
 
 /**
  * Show native save dialog and write content. Returns saved path or null if cancelled.
- * `defaultPathOrName` may be a full absolute path (preferred — preserves folder)
- * or a bare name, in which case `.ifcCalc` is appended. `onSaved` gets the IFCX file to keep with the document.
+ * `defaultPath` is a full path or a bare file name, with its extension (see
+ * `toIfcCalcPath`): nothing is added to it here. `onSaved` gets the IFCX file to keep with the document.
  */
-export async function saveFileAsNative(content: string, defaultPathOrName: string, onSaved?: (source: IfcxSource | undefined) => void): Promise<string | null> {
+export async function saveFileAsNative(content: string, defaultPath: string, onSaved?: (source: IfcxSource | undefined) => void): Promise<string | null> {
   await loadTauriApis();
   if (!_dialog || !_fs) return null;
-  const looksLikePath = /[\\/]/.test(defaultPathOrName) || /\.[A-Za-z0-9]{2,5}$/.test(defaultPathOrName);
-  const defaultPath = looksLikePath ? defaultPathOrName : `${defaultPathOrName}.ifcCalc`;
   const filePath = await _dialog.save({
     filters: [OCS_FILTER, IFCX_FILTER],
     defaultPath: nativeDialogDefaultPath(defaultPath),
@@ -155,7 +153,7 @@ export async function saveFileAsNative(content: string, defaultPathOrName: strin
   if (!filePath) return null;
   const { invoke } = await import('@tauri-apps/api/core');
   // Een ander bestand dat de gebruiker wil vervangen, telt niet mee; hetzelfde bestand wel.
-  const file = fileToWrite(filePath, content, filePath === defaultPathOrName ? await textOnDisk(filePath) : undefined);
+  const file = fileToWrite(filePath, content, filePath === defaultPath ? await textOnDisk(filePath) : undefined);
   await invoke('save_project_atomic', { path: filePath, content: file.content });
   onSaved?.(file.ifcxSource);
   return filePath;
