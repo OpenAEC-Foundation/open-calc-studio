@@ -42,7 +42,7 @@ describe('the list', () => {
     expect(searchCommands('vatBase').commands.map(command => command.id)).toEqual(['markup.set']);
     expect(searchCommands('thickOuter').commands.map(command => command.id)).toEqual(['sheet.setBorders']);
     expect(searchCommands('row.set').commands[0].id).toBe('row.set');
-    expect(searchCommands('row nonsenseword')).toEqual({ total: 0, commands: [], note: expect.stringMatching(/a group: file, .*, settings\.$/) });
+    expect(searchCommands('row nonsenseword')).toEqual({ total: 0, commands: [], note: expect.stringMatching(/a group: document, file, .*, settings\.$/) });
   });
   it('stays short enough for an assistant, whatever it searches for', () => {
     for (const search of ['', 'a', 'e', 'row', 'the', 'set']) expect(JSON.stringify(searchCommands(search)).length).toBeLessThan(30000);

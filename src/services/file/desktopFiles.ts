@@ -1,0 +1,164 @@
+import { uiText } from '@/i18n/uiText';
+import { useAppStore } from '@/state/appStore';
+import { documentChangedSince, serializeDocument } from '@/services/file/documentSnapshot';
+import { deserializeProject } from '@/services/file/fileService';
+import { openImportResult, openProjectInStore, openProjectJson } from '@/services/file/openProject';
+import { readProjectText, saveFileToPath, showError } from '@/services/file/nativeFileService';
+import { OWN_OPEN_EXTENSIONS, isOwnFile, withoutOwnExtension } from '@/services/file/ownFormat';
+import { withIfcxSource } from '@/services/ifcx/ifcxFile';
+import { ifcxSchemaWarnings } from '@/services/ifcx/schemaOf';
+import type { TabularData } from '@/services/importers/genericTabularImporter';
+import type { ImportResult } from '@/services/importers/types';
+import { withReadingFile } from '@/components/common/BusyIndicator';
+import { showImportWarnings } from '@/components/common/ImportWarningsDialog';
+import { confirmIfcxSchema } from '@/components/common/NewerSchemaDialog';
+
+/** Bestanden op deze computer openen en bewaren, voor de knoppen (useFileOperations) en de opdrachten (src/commands). */
+
+/** De gebruiker opent een bestand toch niet; zelfde naam als bij het koppelvenster, zie isImportCancelled. */
+function openCancelled(): Error {
+  const error = new Error('Open cancelled');
+  error.name = 'ImportCancelledError';
+  return error;
+}
+
+/** De gebruiker sloot het koppelvenster van een Excel-import: geen foutmelding. */
+export function isImportCancelled(err: unknown): boolean {
+  return err instanceof Error && err.name === 'ImportCancelledError';
+}
+
+/** Tabnaam uit een pad: zonder map en zonder eigen extensie (knownbug 117). Andere extensies blijven staan. */
+export function fileNameFromPath(filePath: string): string {
+  const segments = filePath.replace(/\\/g, '/').split('/');
+  return withoutOwnExtension(segments[segments.length - 1]);
+}
+
+/**
+ * Sommige bestanden dragen een .calc/.mdb-extensie maar zijn in werkelijkheid
+ * een native OCS-project (JSON) — bijv. een begroting die met de verkeerde
+ * extensie is opgeslagen. Detecteer dat aan de inhoud (eerste niet-witruimte
+ * byte is `{`) en open ze als native, in plaats van ze door de Access-importer
+ * te duwen — die faalt dan met "Wrong page type. Expected 0 but received 123".
+ */
+export function sniffNativeProject(data: ArrayBuffer): ReturnType<typeof deserializeProject> | null {
+  try {
+    const bytes = new Uint8Array(data);
+    let i = 0;
+    // UTF-8 BOM + voorafgaande witruimte overslaan
+    while (i < bytes.length && [0x20, 0x09, 0x0a, 0x0d, 0xef, 0xbb, 0xbf].includes(bytes[i])) i++;
+    if (bytes[i] !== 0x7b) return null; // geen '{' → echt binair (Access/Excel)
+    const parsed = deserializeProject(new TextDecoder('utf-8').decode(data));
+    return parsed?.schedule && Array.isArray(parsed.items) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Een bestand van schijf openen (desktop: Openen en Recente bestanden, één
+ * pad voor beide). Native JSON opent als project; een .calc/.mdb met
+ * JSON-inhoud ook, met spreadsheets en al (knownbug 62). Andere formaten gaan
+ * naar de geregistreerde importeur, en anders naar de algemene import (CSV,
+ * GAEB …), nooit naar de JSON-lezer (knownbug 61). `text` is de al gelezen
+ * inhoud van een native bestand. Gooit bij een fout. Met `report` (een opdracht,
+ * #236) komt er geen vraag of melding op het scherm: die gaan daarheen.
+ * Geeft het id van de begroting.
+ */
+export async function openDesktopFile(filePath: string, text?: string, report?: (warnings: string[]) => void): Promise<string> {
+  const fullName = filePath.replace(/\\/g, '/').split('/').pop() || filePath;
+  // A large file (an 18 MB BC3) takes seconds: say so, or the app looks frozen (#190).
+  return withReadingFile(fullName, () => readDesktopFile(filePath, fullName, text, report));
+}
+
+/** Een Excel-bestand zonder iemand om de kolommen na te kijken: BasCalc, en anders een tabel met de geraden kolommen. */
+async function readWorkbookUnasked(data: ArrayBuffer, fullName: string): Promise<ImportResult> {
+  const { runImportWorker } = await import('@/services/importers/importWorkerClient');
+  try {
+    return await runImportWorker<ImportResult>('bascalc', data, fullName);
+  } catch (error) {
+    if (!(error instanceof Error) || error.name !== 'NotBasCalcError') throw error;
+  }
+  const { autoDetectMapping, buildFromMapping } = await import('@/services/importers/genericTabularImporter');
+  const table = await runImportWorker<TabularData>('tabular', data, fullName);
+  const result = buildFromMapping(table, autoDetectMapping(table.headers));
+  return { ...result, warnings: ['The columns of this Excel file were guessed from their headings; check the rows.', ...result.warnings] };
+}
+
+async function readDesktopFile(filePath: string, fullName: string, text?: string, report?: (warnings: string[]) => void): Promise<string> {
+  const ext = filePath.split('.').pop()?.toLowerCase() || '';
+  const baseName = isOwnFile(fullName) ? withoutOwnExtension(fullName) : fullName.replace(/\.[^.]+$/, '');
+  const show = (result: ImportResult) => { if (report) report(result.warnings ?? []); else showImportWarnings(result, fullName); };
+  if (OWN_OPEN_EXTENSIONS.includes(ext)) {
+    const content = text ?? await readProjectText(filePath);
+    if (report) report(ifcxSchemaWarnings(content));
+    else if (!await confirmIfcxSchema(content, fullName)) throw openCancelled();
+    return openProjectJson(content, baseName, filePath, show);
+  }
+  const { readBinaryFileByPath } = await import('@/services/file/nativeFileService');
+  const data = await readBinaryFileByPath(filePath);
+  // Inhoud-sniff: een .calc/.mdb met JSON-inhoud is een native OCS-project
+  const native = ext === 'calc' || ext === 'mdb' ? sniffNativeProject(data) : null;
+  if (native) {
+    return openProjectInStore(native, baseName, filePath);
+  }
+  const imp = useAppStore.getState().extensionImporters.find(i => i.fileExtensions.some(fe => fe.replace(/^\./, '').toLowerCase() === ext));
+  const importResult = report && /^xlsx?$/.test(ext) ? await readWorkbookUnasked(data, fullName) : imp
+    ? { warnings: [], ...await imp.handler(new File([data], fullName)) }
+    : await (await import('@/lib/importers')).importBudget(data, fullName);
+  const id = openImportResult(importResult, baseName, filePath);
+  show(importResult);
+  return id;
+}
+
+/** Extensies die openDesktopFile zelf leest (native of via de algemene import). */
+const DESKTOP_OPEN_EXTS = [
+  ...OWN_OPEN_EXTENSIONS, 'calc', 'mdb', 'xtb', 'xls', 'xlsx', 'csv', 'rsx', 'dnc', 'bc3', 'onlv', 'onlb',
+  'x81', 'x82', 'x83', 'x84', 'x86', 'x87', 'xml', 'xpwe', 'xc4', 'cuf',
+  // Een planning uit Open Planner Studio of een kostenplan (#155).
+  'ifc',
+];
+
+/** Kan openDesktopFile dit bestand openen? Een PDF bijvoorbeeld niet. */
+export function canOpenDesktopFile(filePath: string): boolean {
+  const ext = filePath.split('.').pop()?.toLowerCase() || '';
+  return DESKTOP_OPEN_EXTS.includes(ext)
+    || useAppStore.getState().extensionImporters.some(i => i.fileExtensions.some(fe => fe.replace(/^\./, '').toLowerCase() === ext));
+}
+
+/**
+ * Bestanden die het besturingssysteem aanreikt (dubbelklik op een gekoppeld
+ * bestand, slepen naar het venster): hetzelfde pad als Openen, dus een .calc
+ * met JSON-inhoud houdt zijn spreadsheets en een CSV wordt geïmporteerd.
+ * Bestanden die OCS niet opent, slaan we over; een fout wordt gemeld.
+ */
+export async function openDesktopFiles(filePaths: string[]): Promise<void> {
+  for (const filePath of filePaths) {
+    if (!canOpenDesktopFile(filePath)) continue;
+    try {
+      await openDesktopFile(filePath);
+    } catch (err) {
+      if (isImportCancelled(err)) continue;
+      // Een gebouwmodel (.ifc zonder planning of kostenplan) slepen bleef altijd stil;
+      // dat houden we zo. Zelfde naam als IFC_WITHOUT_ESTIMATE in lib/importers.
+      if (err instanceof Error && err.name === 'IfcWithoutEstimate') continue;
+      console.error('[Open] Failed to open:', filePath, err);
+      await showError(uiText('files.openFailed', 'Cannot open file: {{error}}', { error: String(err) }));
+    }
+  }
+}
+
+/**
+ * Een begroting in dit bestand bewaren (desktop). Een ander bestand dan het eigen is Opslaan als: dat wordt
+ * vanaf dan het bestand van de begroting. Wat iemand tijdens het schrijven wijzigt, blijft onopgeslagen.
+ */
+export async function saveDocumentTo(id: string, filePath: string): Promise<void> {
+  const state = useAppStore.getState();
+  const doc = state.documents.find((d) => d.id === id);
+  if (!doc) return;
+  const own = doc.filePath === filePath;
+  // Zelfde serialisatie als de controle op wijzigingen: met de aanmaakdatum
+  // van het bestand en het actieve spreadsheet (knownbugs 110, 111).
+  const json = serializeDocument(state, doc);
+  await saveFileToPath(filePath, withIfcxSource(json, doc.ifcxSource), (ifcxSource) => state.updateDocument(id, { ifcxSource }), !own);
+  state.updateDocument(id, { ...(own ? {} : { filePath, fileName: fileNameFromPath(filePath) }), isModified: documentChangedSince(useAppStore.getState(), id, json) });
+}

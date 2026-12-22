@@ -7,14 +7,13 @@ import { useCallback } from 'react';
 import { documentChangedSince, serializeDocument } from '@/services/file/documentSnapshot';
 import { useTranslation } from 'react-i18next';
 import { useAppStore, useAppStoreFields } from '@/state/appStore';
-import { openImportResult, openProjectInStore, openProjectJson } from '@/services/file/openProject';
-import { deserializeProject } from '@/services/file/fileService';
+import { openImportResult, openProjectJson } from '@/services/file/openProject';
+import { fileNameFromPath, isImportCancelled, openDesktopFile, saveDocumentTo } from '@/services/file/desktopFiles';
+import { addRecentFile } from '@/services/file/recentFiles';
 import {
   isTauriEnvironment,
   openFileNative,
-  readProjectText,
   saveFileAsNative,
-  saveFileToPath,
   showError,
 } from '@/services/file/nativeFileService';
 import { showImportWarnings } from '@/components/common/ImportWarningsDialog';
@@ -24,121 +23,6 @@ import { OWN_OPEN_ACCEPT, OWN_OPEN_EXTENSIONS, isIfcxPath, isOwnFile, toIfcxPath
 import { withReadingFile } from '@/components/common/BusyIndicator';
 import { confirmIfcxSchema } from '@/components/common/NewerSchemaDialog';
 
-/** De gebruiker opent een bestand toch niet; zelfde naam als bij het koppelvenster, zie isImportCancelled. */
-function openCancelled(): Error {
-  const error = new Error('Open cancelled');
-  error.name = 'ImportCancelledError';
-  return error;
-}
-
-/** De gebruiker sloot het koppelvenster van een Excel-import: geen foutmelding. */
-function isImportCancelled(err: unknown): boolean {
-  return err instanceof Error && err.name === 'ImportCancelledError';
-}
-
-/** Tabnaam uit een pad: zonder map en zonder eigen extensie (knownbug 117). Andere extensies blijven staan. */
-export function fileNameFromPath(filePath: string): string {
-  const segments = filePath.replace(/\\/g, '/').split('/');
-  return withoutOwnExtension(segments[segments.length - 1]);
-}
-
-/**
- * Sommige bestanden dragen een .calc/.mdb-extensie maar zijn in werkelijkheid
- * een native OCS-project (JSON) — bijv. een begroting die met de verkeerde
- * extensie is opgeslagen. Detecteer dat aan de inhoud (eerste niet-witruimte
- * byte is `{`) en open ze als native, in plaats van ze door de Access-importer
- * te duwen — die faalt dan met "Wrong page type. Expected 0 but received 123".
- */
-export function sniffNativeProject(data: ArrayBuffer): ReturnType<typeof deserializeProject> | null {
-  try {
-    const bytes = new Uint8Array(data);
-    let i = 0;
-    // UTF-8 BOM + voorafgaande witruimte overslaan
-    while (i < bytes.length && [0x20, 0x09, 0x0a, 0x0d, 0xef, 0xbb, 0xbf].includes(bytes[i])) i++;
-    if (bytes[i] !== 0x7b) return null; // geen '{' → echt binair (Access/Excel)
-    const parsed = deserializeProject(new TextDecoder('utf-8').decode(data));
-    return parsed?.schedule && Array.isArray(parsed.items) ? parsed : null;
-  } catch {
-    return null;
-  }
-}
-
-/**
- * Een bestand van schijf openen (desktop: Openen en Recente bestanden, één
- * pad voor beide). Native JSON opent als project; een .calc/.mdb met
- * JSON-inhoud ook, met spreadsheets en al (knownbug 62). Andere formaten gaan
- * naar de geregistreerde importeur, en anders naar de algemene import (CSV,
- * GAEB …), nooit naar de JSON-lezer (knownbug 61). `text` is de al gelezen
- * inhoud van een native bestand. Gooit bij een fout.
- */
-export async function openDesktopFile(filePath: string, text?: string): Promise<void> {
-  const fullName = filePath.replace(/\\/g, '/').split('/').pop() || filePath;
-  // A large file (an 18 MB BC3) takes seconds: say so, or the app looks frozen (#190).
-  await withReadingFile(fullName, () => readDesktopFile(filePath, fullName, text));
-}
-
-async function readDesktopFile(filePath: string, fullName: string, text?: string): Promise<void> {
-  const ext = filePath.split('.').pop()?.toLowerCase() || '';
-  const baseName = isOwnFile(fullName) ? withoutOwnExtension(fullName) : fullName.replace(/\.[^.]+$/, '');
-  if (OWN_OPEN_EXTENSIONS.includes(ext)) {
-    const content = text ?? await readProjectText(filePath);
-    if (!await confirmIfcxSchema(content, fullName)) throw openCancelled();
-    openProjectJson(content, baseName, filePath, (result) => showImportWarnings(result, fullName));
-    return;
-  }
-  const { readBinaryFileByPath } = await import('@/services/file/nativeFileService');
-  const data = await readBinaryFileByPath(filePath);
-  // Inhoud-sniff: een .calc/.mdb met JSON-inhoud is een native OCS-project
-  const native = ext === 'calc' || ext === 'mdb' ? sniffNativeProject(data) : null;
-  if (native) {
-    openProjectInStore(native, baseName, filePath);
-    return;
-  }
-  const imp = useAppStore.getState().extensionImporters.find(i => i.fileExtensions.some(fe => fe.replace(/^\./, '').toLowerCase() === ext));
-  const importResult = imp
-    ? { warnings: [], ...await imp.handler(new File([data], fullName)) }
-    : await (await import('@/lib/importers')).importBudget(data, fullName);
-  openImportResult(importResult, baseName, filePath);
-  showImportWarnings(importResult, fullName);
-}
-
-/** Extensies die openDesktopFile zelf leest (native of via de algemene import). */
-const DESKTOP_OPEN_EXTS = [
-  ...OWN_OPEN_EXTENSIONS, 'calc', 'mdb', 'xtb', 'xls', 'xlsx', 'csv', 'rsx', 'dnc', 'bc3', 'onlv', 'onlb',
-  'x81', 'x82', 'x83', 'x84', 'x86', 'x87', 'xml', 'xpwe', 'xc4', 'cuf',
-  // Een planning uit Open Planner Studio of een kostenplan (#155).
-  'ifc',
-];
-
-/** Kan openDesktopFile dit bestand openen? Een PDF bijvoorbeeld niet. */
-export function canOpenDesktopFile(filePath: string): boolean {
-  const ext = filePath.split('.').pop()?.toLowerCase() || '';
-  return DESKTOP_OPEN_EXTS.includes(ext)
-    || useAppStore.getState().extensionImporters.some(i => i.fileExtensions.some(fe => fe.replace(/^\./, '').toLowerCase() === ext));
-}
-
-/**
- * Bestanden die het besturingssysteem aanreikt (dubbelklik op een gekoppeld
- * bestand, slepen naar het venster): hetzelfde pad als Openen, dus een .calc
- * met JSON-inhoud houdt zijn spreadsheets en een CSV wordt geïmporteerd.
- * Bestanden die OCS niet opent, slaan we over; een fout wordt gemeld.
- */
-export async function openDesktopFiles(filePaths: string[]): Promise<void> {
-  for (const filePath of filePaths) {
-    if (!canOpenDesktopFile(filePath)) continue;
-    try {
-      await openDesktopFile(filePath);
-    } catch (err) {
-      if (isImportCancelled(err)) continue;
-      // Een gebouwmodel (.ifc zonder planning of kostenplan) slepen bleef altijd stil;
-      // dat houden we zo. Zelfde naam als IFC_WITHOUT_ESTIMATE in lib/importers.
-      if (err instanceof Error && err.name === 'IfcWithoutEstimate') continue;
-      console.error('[Open] Failed to open:', filePath, err);
-      await showError(uiText('files.openFailed', 'Cannot open file: {{error}}', { error: String(err) }));
-    }
-  }
-}
-
 export function useFileOperations() {
   const { t } = useTranslation();
   const {
@@ -147,13 +31,6 @@ export function useFileOperations() {
     addDocument,
     settings, updateSettings,
   } = useAppStoreFields('updateDocument', 'setCompanyInfo', 'addDocument', 'settings', 'updateSettings');
-
-  const addToRecentFiles = useCallback((filePath: string) => {
-    const current = settings.recentFiles ?? [];
-    const filtered = current.filter((p: string) => p !== filePath);
-    const updated = [filePath, ...filtered].slice(0, 10);
-    updateSettings({ recentFiles: updated });
-  }, [settings.recentFiles, updateSettings]);
 
   // ─── NEW FILE ───
   const newFile = useCallback(() => {
@@ -198,8 +75,7 @@ export function useFileOperations() {
 
     if (doc.filePath && isIfcxPath(doc.filePath) && isTauriEnvironment()) {
       try {
-        await saveFileToPath(doc.filePath, withIfcxSource(json, doc.ifcxSource), (ifcxSource) => updateDocument(activeId, { ifcxSource }));
-        updateDocument(activeId, { isModified: documentChangedSince(useAppStore.getState(), activeId, json) });
+        await saveDocumentTo(activeId, doc.filePath);
       } catch (err) {
         await showError(`Failed to save: ${err}`);
       }
@@ -215,7 +91,7 @@ export function useFileOperations() {
             fileName: fileNameFromPath(savedPath),
             isModified: documentChangedSince(useAppStore.getState(), activeId, json),
           });
-          addToRecentFiles(savedPath);
+          addRecentFile(savedPath);
         }
       } catch (err) {
         await showError(`Failed to save: ${err}`);
@@ -224,7 +100,7 @@ export function useFileOperations() {
       // Browser fallback
       await browserDownload(json, doc);
     }
-  }, [updateDocument, addToRecentFiles]);
+  }, [updateDocument]);
 
   // ─── SAVE AS (always show dialog) ───
   const saveFileAs = useCallback(async () => {
@@ -254,7 +130,7 @@ export function useFileOperations() {
             fileName: fileNameFromPath(savedPath),
             isModified: documentChangedSince(useAppStore.getState(), activeId, json),
           });
-          addToRecentFiles(savedPath);
+          addRecentFile(savedPath);
         }
       } catch (err) {
         await showError(`Failed to save: ${err}`);
@@ -262,7 +138,7 @@ export function useFileOperations() {
     } else {
       await browserDownload(json, doc);
     }
-  }, [updateDocument, addToRecentFiles]);
+  }, [updateDocument]);
 
   // ─── OPEN FILE ───
   const openFile = useCallback(async () => {
@@ -276,7 +152,7 @@ export function useFileOperations() {
         const result = await openFileNative();
         if (!result) return; // cancelled
         await openDesktopFile(result.path, result.content === '__BINARY__' ? undefined : result.content);
-        addToRecentFiles(result.path);
+        addRecentFile(result.path);
       } catch (err) {
         if (isImportCancelled(err)) return;
         await showError(`Failed to open file: ${err}`);
@@ -284,7 +160,7 @@ export function useFileOperations() {
     } else {
       openFileBrowser();
     }
-  }, [addToRecentFiles]);
+  }, []);
 
   // ─── OPEN RECENT FILE ───
   const openRecentFile = useCallback(async (filePath: string) => {
@@ -296,7 +172,7 @@ export function useFileOperations() {
     if (!isTauriEnvironment()) return;
     try {
       await openDesktopFile(filePath);
-      addToRecentFiles(filePath);
+      addRecentFile(filePath);
     } catch (err) {
       if (isImportCancelled(err)) return;
       // Remove invalid path from recent files
@@ -304,7 +180,7 @@ export function useFileOperations() {
       updateSettings({ recentFiles: current.filter((p: string) => p !== filePath) });
       await showError(uiText('files.openFailed', 'Cannot open file: {{error}}', { error: String(err) }));
     }
-  }, [addToRecentFiles, settings.recentFiles, updateSettings]);
+  }, [settings.recentFiles, updateSettings]);
 
   // ─── Browser fallbacks ───
   /** Opslaan in de browser: het bestand downloaden. */
