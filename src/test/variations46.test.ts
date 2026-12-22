@@ -167,6 +167,24 @@ describe('meer- en minderwerk (issue #46)', () => {
     expect(levelOf(data, sampleItems())).toMatchObject({ variations: 500, toDate: 2900, variationWork: 500 });
   });
 
+  it('an order on a chapter inside the chapter of another order counts its work once', () => {
+    // Chapter 90 (1000 direct) with 90.1 (400 direct) in it; both are orders, half of each post is done.
+    const items = recalculateItems([
+      ...sampleItems(true),
+      makeCostItem({ id: 'h3', code: '90.1', description: 'KOZIJN', rowType: 'chapter', depth: 1, parentId: 'h2' }),
+      makeCostItem({ id: 'd', code: '90.1.10', description: 'Kozijn', rowType: 'begrotingspost', depth: 2, parentId: 'h3', unit: 'st', quantity: 4, materialPrice: 100 }),
+    ]);
+    const data: ExecutionData = {
+      terms: [{ ...oneTerm.terms[0], quantities: { a: 40, c: 5, d: 2 } }],
+      variations: [order({ chapterId: 'h2', approvedOn: '2026-10-15' }), order({ id: 'v2', number: 'MW-02', chapterId: 'h3', approvedOn: '2026-10-15' })],
+    };
+    const level = levelOf(data, items);
+    // 1000 and 400 at 1.2, not 1400 and 400.
+    expect(level.variations).toBeCloseTo(1680);
+    expect(level.variationWork).toBeCloseTo(840);
+    expect(level.toDate).toBeCloseTo(2400 + 840);
+  });
+
   it('without an agreed sum the estimate total holds the orders once', () => {
     const items = sampleItems(true);
     const data = setVariations(oneTerm, [order({ chapterId: 'h2', approvedOn: '2026-10-15' })]);

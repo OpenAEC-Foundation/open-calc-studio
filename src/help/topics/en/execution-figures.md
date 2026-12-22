@@ -13,8 +13,8 @@ This page explains what the columns and totals in **Execution** mean, and how th
 | --- | --- |
 | **Estimated** | Quantity, unit, unit price and amount from the estimate |
 | **Previous terms** | How far the item was before this term, as a percentage |
-| **Total complete** | The state up to and including this term: percentage, quantity and amount |
 | **This term** | The amount this term alone adds |
+| **Total complete** | The state up to and including this term: percentage, quantity and amount |
 | **Still to do** | The estimated amount minus what is complete |
 
 The first term has no terms before it, so **Previous terms** is left out there. A chapter shows no quantities, because quantities of different items do not add up.

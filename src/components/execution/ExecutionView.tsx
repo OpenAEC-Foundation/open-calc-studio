@@ -194,15 +194,6 @@ const PostRow = React.memo(function PostRow({ row, money, moneyKeepZero, labels,
       <td className="oa-number">{money(row.budgetAmount)}</td>
       {/* Without a budgeted quantity there is no share; then the quantity itself tells where the post stood. */}
       {showPrevious && <td className="oa-number" title={previousQuantity}>{previous === null ? previousQuantity : percentText(previous)}</td>}
-      <td className="exec-input exec-input--share" title={derivedTitle}>
-        <EntryField value={percentValue(progressOf(row))} column="share" placeholder="%" disabled={locked || derived || row.budgetQuantity === 0} label={`${labels.share}: ${name}`}
-          onCommit={(percent) => onQuantity(row.id, 'toDate', row.budgetQuantity * percent / 100)} onClear={clear} />
-      </td>
-      <td className="exec-input" title={derivedTitle}>
-        <EntryField value={tidy(row.toDate)} column="toDate" placeholder={row.unit} disabled={locked || derived} label={`${labels.quantity}: ${name}`}
-          onCommit={(quantity) => onQuantity(row.id, 'toDate', quantity)} onClear={clear} />
-      </td>
-      <td className="oa-number">{money(row.toDateAmount)}</td>
       <td className="exec-input" title={derivedTitle}>
         <EntryField value={tidy(row.term)} column="term" placeholder={row.unit} disabled={locked || derived} label={`${labels.termQuantity}: ${name}`}
           onCommit={(quantity) => onQuantity(row.id, 'term', quantity)} onClear={clear} />
@@ -212,6 +203,15 @@ const PostRow = React.memo(function PostRow({ row, money, moneyKeepZero, labels,
         <EntryField value={termAmount} column="amount" placeholder={labels.symbol} disabled={locked || derived || row.unitPrice === 0}
           label={`${labels.amount}: ${name}`} onCommit={(amount) => onQuantity(row.id, 'term', amount / row.unitPrice)} />
       </td>
+      <td className="exec-input exec-input--share" title={derivedTitle}>
+        <EntryField value={percentValue(progressOf(row))} column="share" placeholder="%" disabled={locked || derived || row.budgetQuantity === 0} label={`${labels.share}: ${name}`}
+          onCommit={(percent) => onQuantity(row.id, 'toDate', row.budgetQuantity * percent / 100)} onClear={clear} />
+      </td>
+      <td className="exec-input" title={derivedTitle}>
+        <EntryField value={tidy(row.toDate)} column="toDate" placeholder={row.unit} disabled={locked || derived} label={`${labels.quantity}: ${name}`}
+          onCommit={(quantity) => onQuantity(row.id, 'toDate', quantity)} onClear={clear} />
+      </td>
+      <td className="oa-number">{money(row.toDateAmount)}</td>
       <Remaining row={row} money={moneyKeepZero} overrun={labels.overrun} />
     </tr>
   );
@@ -314,14 +314,14 @@ const ChapterRow: React.FC<{
       <ChapterName row={row} colSpan={4} collapsed={collapsed} note={note} onToggle={onToggle} />
       <td className="oa-number">{money(row.budgetAmount)}</td>
       {showPrevious && <td className="oa-number">{percentText(previousShareOf(row))}</td>}
+      <td />
+      <td className="oa-number">{money(row.termAmount)}</td>
       <td className="exec-input exec-input--share">
         <EntryField value={percentValue(progressOf(row))} column="chapterShare" placeholder="%" disabled={locked || row.budgetAmount === 0} label={label} title={shareLabel}
           onCommit={(percent) => onShare(row.id, percent / 100)} onClear={() => undefined} />
       </td>
       <td />
       <td className="oa-number">{money(row.toDateAmount)}</td>
-      <td />
-      <td className="oa-number">{money(row.termAmount)}</td>
       <Remaining row={row} money={moneyKeepZero} overrun={overrun} />
     </tr>
   );
@@ -805,7 +805,12 @@ export const ExecutionView: React.FC = () => {
 
       {mode === 'entry' && (earlier || frozen || reversed || overlaps || statement.missing > 0 || overContract || pendingWork > 0.005 || !!milestoneBasis || deviationCount > 0) && (
         <div className="exec-warnings" role="status">
-          {locked && <p>{t('execution.lockedOn', { date: lockedDate })}</p>}
+          {locked && (
+            <p>
+              {t('execution.lockedOn', { date: lockedDate })}
+              <button type="button" className="oa-button oa-button--quiet oa-button--compact" disabled={!unlockable} title={unlockable ? undefined : t('execution.unlockLaterFirst')} onClick={unlock}>{t('execution.unlock')}</button>
+            </p>
+          )}
           {frozen && !locked && <p>{t('execution.unlockLaterFirst')}</p>}
           {earlier && !locked && (
             <p>
@@ -864,8 +869,8 @@ export const ExecutionView: React.FC = () => {
                 </td>
                 <th colSpan={4} scope="colgroup">{t('execution.budgeted')}</th>
                 {showPrevious && <th scope="colgroup">{t('execution.previous')}</th>}
-                <th colSpan={3} scope="colgroup">{doneGroup}</th>
                 <th colSpan={2} scope="colgroup">{t('execution.thisTerm')}</th>
+                <th colSpan={3} scope="colgroup">{doneGroup}</th>
                 <th scope="colgroup">{t('execution.remaining')}</th>
               </tr>
               <tr>
@@ -876,9 +881,9 @@ export const ExecutionView: React.FC = () => {
                 <th scope="col" className="oa-number" title={tr('columns.unitPrice')}>{tr('columns.unitPriceShort')}</th>
                 <th scope="col" className="oa-number">{tr('columns.amount')}</th>
                 {showPrevious && <th scope="col" className="oa-number">%</th>}
-                <th scope="col" className="oa-number">%</th>
                 <th scope="col" className="oa-number" title={tr('columns.quantity')}>{tr('columns.quantityShort')}</th>
                 <th scope="col" className="oa-number">{tr('columns.amount')}</th>
+                <th scope="col" className="oa-number">%</th>
                 <th scope="col" className="oa-number" title={tr('columns.quantity')}>{tr('columns.quantityShort')}</th>
                 <th scope="col" className="oa-number">{tr('columns.amount')}</th>
                 <th scope="col" className="oa-number">{tr('columns.amount')}</th>
@@ -907,11 +912,11 @@ export const ExecutionView: React.FC = () => {
                 <td colSpan={4} title={t('execution.tableBasis')}>{totalLabel}</td>
                 <td className="oa-number">{moneyKeepZero(statement.totals.budgetAmount)}</td>
                 {showPrevious && <td className="oa-number">{percentText(previousShareOf(statement.totals))}</td>}
+                <td />
+                <td className="oa-number">{moneyKeepZero(statement.totals.termAmount)}</td>
                 <td className="oa-number">{percentText(progressOf(statement.totals)) || '0%'}</td>
                 <td />
                 <td className="oa-number">{moneyKeepZero(statement.totals.toDateAmount)}</td>
-                <td />
-                <td className="oa-number">{moneyKeepZero(statement.totals.termAmount)}</td>
                 <Remaining row={statement.totals} money={moneyKeepZero} overrun={labels.overrun} />
               </tr>
               {/* With agreed variations the sum is spelled out as on the payment certificate. */}
@@ -937,11 +942,11 @@ export const ExecutionView: React.FC = () => {
                 <td colSpan={4} title={contractHelp}>{t(level.variations ? 'execution.contractSumAfter' : 'contractSumExclVat')}</td>
                 <td className="oa-number">{moneyKeepZero(level.sumAfter)}</td>
                 {showPrevious && <td className="oa-number">{percentText(levelShare(level, level.toDate - level.term))}</td>}
+                <td />
+                <td className="oa-number">{moneyKeepZero(level.term)}</td>
                 <td className="oa-number">{percentText(levelShare(level)) || '0%'}</td>
                 <td />
                 <td className="oa-number">{moneyKeepZero(level.toDate)}</td>
-                <td />
-                <td className="oa-number">{moneyKeepZero(level.term)}</td>
                 <td className="oa-number">{moneyKeepZero(level.sumAfter - level.toDate)}</td>
               </tr>
             </tfoot>

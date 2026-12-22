@@ -677,8 +677,8 @@ This page explains what the columns and totals in **Execution** mean, and how th
 | --- | --- |
 | **Estimated** | Quantity, unit, unit price and amount from the estimate |
 | **Previous terms** | How far the item was before this term, as a percentage |
-| **Total complete** | The state up to and including this term: percentage, quantity and amount |
 | **This term** | The amount this term alone adds |
+| **Total complete** | The state up to and including this term: percentage, quantity and amount |
 | **Still to do** | The estimated amount minus what is complete |
 
 The first term has no terms before it, so **Previous terms** is left out there. A chapter shows no quantities, because quantities of different items do not add up.
@@ -724,7 +724,7 @@ Earlier terms that are still open are locked too; the program asks first. The ta
 
 ### Open a locked term again
 
-Open the panel of the term and click **Unlock**. The term then follows the estimate of today again; the figures of the day it was locked are gone. Only the latest locked term can be opened: with a later term locked, unlock that one first. `Ctrl+Z` undoes locking and unlocking.
+Click the tab of the term, then **Unlock** above the table. The term then follows the estimate of today again; the figures of the day it was locked are gone. Only the latest locked term can be opened: with a later term locked, unlock that one first. `Ctrl+Z` undoes locking and unlocking.
 
 How to fill in a term is explained in [Execution: record the work per term](#execution-record-the-work-per-term).
 

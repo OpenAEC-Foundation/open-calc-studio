@@ -108,7 +108,7 @@ export const MilestonesTable: React.FC<{
                     onCommit={(text) => { change(milestone.id, { description: text.trim() }); return true; }} />
                 </td>
                 <td className="exec-input exec-input--share">
-                  <Field value={formatNumberForEdit(milestone.percent)} label={`%: ${name}`} placeholder="%"
+                  <Field value={formatNumberForEdit(milestone.percent)} label={`%: ${name}`} placeholder="%" disabled={settled}
                     onCommit={(text) => {
                       const percent = text.trim() ? parsePercent(text, parseLocaleNumber) : 0;
                       if (percent === null || percent < 0 || percent > 100) return false;

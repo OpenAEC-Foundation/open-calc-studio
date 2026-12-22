@@ -118,6 +118,28 @@ export function postsInChapters(rows: readonly ExecutionRow[], ids: ReadonlySet<
   return posts;
 }
 
+/** The chapters below a chapter, at any depth. */
+export function chaptersInside(rows: readonly ExecutionRow[], id: string): Set<string> {
+  const found = new Set<string>();
+  let inside: number | null = null;
+  for (const row of rows) {
+    if (inside !== null && row.depth <= inside) break;
+    if (inside !== null && row.kind === 'chapter') found.add(row.id);
+    if (inside === null && row.kind === 'chapter' && row.id === id) inside = row.depth;
+  }
+  return found;
+}
+
+/** The sums of the chapter of an order, without the chapters inside it that are orders of their own: work counts in one order. */
+function orderSums(rows: readonly ExecutionRow[], chapterId: string, orders: readonly VariationOrder[]): Sums {
+  const sums = chapterSums(rows, new Set([chapterId]));
+  const inside = chaptersInside(rows, chapterId);
+  const own = new Set(orders.map(order => order.chapterId).filter((id): id is string => !!id && inside.has(id)));
+  if (own.size === 0) return sums;
+  const off = chapterSums(rows, own);
+  return { budget: sums.budget - off.budget, toDate: sums.toDate - off.toDate, term: sums.term - off.term };
+}
+
 const chapterIds = (orders: readonly VariationOrder[], agreed: boolean | null) =>
   new Set(orders.filter(order => order.chapterId && (agreed === null || !!order.approvedOn === agreed)).map(order => order.chapterId!));
 
@@ -144,10 +166,10 @@ export interface ContractLevel {
   counted: string[];
 }
 
-/** An order at contract level: the amount agreed, or else its chapter in direct costs times the factor. */
-export function orderAmount(order: VariationOrder, rows: readonly ExecutionRow[], factor: number): number {
+/** An order at contract level: the amount agreed, or else its chapter in direct costs times the factor. `orders` are all of them, see `orderSums`. */
+export function orderAmount(order: VariationOrder, rows: readonly ExecutionRow[], factor: number, orders: readonly VariationOrder[] = []): number {
   if (order.amount !== undefined || !order.chapterId) return order.amount ?? 0;
-  return chapterSums(rows, new Set([order.chapterId])).budget * factor;
+  return orderSums(rows, order.chapterId, orders).budget * factor;
 }
 
 /**
@@ -156,7 +178,7 @@ export function orderAmount(order: VariationOrder, rows: readonly ExecutionRow[]
  * of the contract, unless it has one already; without the day it lets go of it
  * again, so the chapter sets it once more.
  */
-export function agreeOrder(order: VariationOrder, date: string, rows: readonly ExecutionRow[], factor: number): VariationOrder {
+export function agreeOrder(order: VariationOrder, date: string, rows: readonly ExecutionRow[], factor: number, orders: readonly VariationOrder[] = []): VariationOrder {
   const { approvedOn: _day, ...rest } = order;
   if (!date) {
     if (!order.chapterId) return rest;
@@ -164,7 +186,7 @@ export function agreeOrder(order: VariationOrder, date: string, rows: readonly E
     return open;
   }
   const agreed: VariationOrder = { ...rest, approvedOn: date };
-  if (order.chapterId && agreed.amount === undefined) agreed.amount = Math.round(orderAmount(order, rows, factor) * 100) / 100;
+  if (order.chapterId && agreed.amount === undefined) agreed.amount = Math.round(orderAmount(order, rows, factor, orders) * 100) / 100;
   return agreed;
 }
 
@@ -230,13 +252,13 @@ export function contractLevel(data: ExecutionData, termId: string | null, statem
   let term = (totals.termAmount - all.term) * factor;
   let variations = 0, variationWork = 0;
   for (const order of counting) {
-    const amount = orderAmount(order, rows, factor);
+    const amount = orderAmount(order, rows, factor, orders);
     variations += amount;
     // An order that comes in with this term brings all its work so far into it.
     const fresh = index >= 0 && !countedBefore(order);
     let done: number, now: number;
     if (order.chapterId && present.has(order.chapterId)) {
-      const chapter = chapterSums(rows, new Set([order.chapterId]));
+      const chapter = orderSums(rows, order.chapterId, orders);
       const scale = chapter.budget !== 0 ? amount / chapter.budget : factor;
       done = chapter.toDate * scale;
       now = fresh ? done : chapter.term * scale;

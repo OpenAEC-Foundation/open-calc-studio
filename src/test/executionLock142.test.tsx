@@ -309,7 +309,7 @@ describe('locking a term in the execution view (issue #142)', () => {
     expect(tabs()[2].querySelector('.exec-tab-name svg')).toBeNull();
     const lines = [...node.querySelectorAll('.exec-warnings p')].map(p => plain(p.textContent));
     expect(lines).toHaveLength(1);
-    expect(lines[0]).toMatch(/^Vastgezet op .*\d{4}\. De cijfers blijven zoals ze toen waren\.$/);
+    expect(lines[0]).toMatch(/^Vastgezet op .*\d{4}\. De cijfers blijven zoals ze toen waren\.Openzetten$/);
   });
 
   it('the figures of a locked term stay when the estimate changes; the open term moves along', async () => {

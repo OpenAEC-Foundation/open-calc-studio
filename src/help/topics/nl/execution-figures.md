@@ -13,8 +13,8 @@ Deze pagina legt uit wat de kolommen en totalen in **Uitvoering** betekenen, en 
 | --- | --- |
 | **Begroot** | Hoeveelheid, eenheid, eenheidsprijs en bedrag uit de begroting |
 | **Vorige termijnen** | Hoe ver de post was vóór deze termijn, als percentage |
-| **Totaal gereed** | De stand tot en met deze termijn: percentage, hoeveelheid en bedrag |
 | **Deze termijn** | Het bedrag dat alleen deze termijn erbij komt |
+| **Totaal gereed** | De stand tot en met deze termijn: percentage, hoeveelheid en bedrag |
 | **Nog te doen** | Het begrote bedrag min wat gereed is |
 
 De eerste termijn heeft geen termijnen vóór zich; daar ontbreekt de kolom **Vorige termijnen**. Een hoofdstuk toont geen hoeveelheden, omdat hoeveelheden van verschillende posten niet bij elkaar op te tellen zijn.

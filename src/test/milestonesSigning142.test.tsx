@@ -148,6 +148,9 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     expect(select(0).disabled).toBe(true);
     expect(select(0).selectedOptions[0].textContent).toBe('Termijn 1 · vastgezet');
     expect(rows()[0].querySelector<HTMLButtonElement>('.exec-milestone-remove button')!.disabled).toBe(true);
+    // Its share was billed with that term: changing it would bill the difference in the next one.
+    const share = (row: number) => rows()[row].querySelector<HTMLInputElement>('.exec-input--share input')!;
+    expect([share(0).disabled, share(2).disabled]).toEqual([true, false]);
     // The third one is on the open term: it can move, but not onto the locked term.
     expect(select(2).disabled).toBe(false);
     expect([...select(2).options].map(option => option.disabled)).toEqual([false, true, false]);

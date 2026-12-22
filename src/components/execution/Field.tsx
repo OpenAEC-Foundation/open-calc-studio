@@ -9,7 +9,8 @@ export const Field: React.FC<{
   /** False when the text cannot be read: the field then keeps it and shows it as wrong. */
   onCommit: (text: string) => boolean;
   className?: string;
-}> = ({ value, label, placeholder, onCommit, className }) => {
+  disabled?: boolean;
+}> = ({ value, label, placeholder, onCommit, className, disabled }) => {
   const [text, setText] = useState(value);
   const [invalid, setInvalid] = useState(false);
   useEffect(() => { setText(value); setInvalid(false); }, [value]);
@@ -20,6 +21,7 @@ export const Field: React.FC<{
       aria-label={label}
       aria-invalid={invalid || undefined}
       placeholder={placeholder}
+      disabled={disabled}
       value={text}
       onChange={(e) => { setText(e.target.value); setInvalid(false); }}
       onBlur={commit}

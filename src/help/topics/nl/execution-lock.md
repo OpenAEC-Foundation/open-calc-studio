@@ -23,6 +23,6 @@ Eerdere termijnen die nog open staan worden ook vastgezet; het programma vraagt 
 
 ## Een vastgezette termijn weer openzetten
 
-Open het paneel van de termijn en klik op **Openzetten**. De termijn volgt dan weer de begroting van vandaag; de cijfers van de dag van vastzetten zijn weg. Alleen de laatst vastgezette termijn kan open: is een latere termijn vastgezet, zet die dan eerst open. Met `Ctrl+Z` maak je vastzetten en openzetten ongedaan.
+Klik op het tabblad van de termijn en dan boven de tabel op **Openzetten**. De termijn volgt dan weer de begroting van vandaag; de cijfers van de dag van vastzetten zijn weg. Alleen de laatst vastgezette termijn kan open: is een latere termijn vastgezet, zet die dan eerst open. Met `Ctrl+Z` maak je vastzetten en openzetten ongedaan.
 
 Hoe je een termijn invult, lees je in [Uitvoering: de stand van het werk per termijn](help:execution).

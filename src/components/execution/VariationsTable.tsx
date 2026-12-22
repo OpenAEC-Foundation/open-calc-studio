@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { formatNumberForEdit, getNumberLocale, parseLocaleNumber } from '@/utils/formatting';
 import { parseLocalIsoDate } from '@/utils/localDate';
 import type { ExecutionRow, ExecutionStatement } from '@/services/execution/executionStatement';
-import { agreeOrder, contractDeviations, nextVariationNumber, orderAmount, type ContractLevel } from '@/services/execution/variations';
+import { agreeOrder, chaptersInside, contractDeviations, nextVariationNumber, orderAmount, type ContractLevel } from '@/services/execution/variations';
 import type { ContractBaseline, ExecutionData, VariationOrder } from '@/types/costModel';
 import { isSaveKey } from './entryKeys';
 import { Field } from './Field';
@@ -95,9 +95,9 @@ export const VariationsTable: React.FC<{
     });
     // An agreed order gets the amount of its new chapter, at the factor once that chapter is no contract work.
     const factor = levelFor(next).factor;
-    onVariations(next.map(order => (order.id === id && order.chapterId && order.approvedOn ? agreeOrder(order, order.approvedOn, statement.rows, factor) : order)));
+    onVariations(next.map(order => (order.id === id && order.chapterId && order.approvedOn ? agreeOrder(order, order.approvedOn, statement.rows, factor, next) : order)));
   };
-  const agree = (id: string, date: string) => onVariations(orders.map(order => (order.id === id ? agreeOrder(order, date, statement.rows, level.factor) : order)));
+  const agree = (id: string, date: string) => onVariations(orders.map(order => (order.id === id ? agreeOrder(order, date, statement.rows, level.factor, orders) : order)));
   /** An agreed order goes only when you say so. */
   const remove = (order: VariationOrder, name: string) => {
     if (order.approvedOn && !window.confirm(t('execution.variationRemoveConfirm', { name }))) return;
@@ -110,9 +110,14 @@ export const VariationsTable: React.FC<{
 
   const dateFormat = new Intl.DateTimeFormat(getNumberLocale(), { day: 'numeric', month: 'short', year: 'numeric' });
   const baselineDay = parseLocalIsoDate(baseline?.date);
-  const used = new Set(orders.map(order => order.chapterId).filter(Boolean));
+  // The chapters of an order, with those above and below them: work belongs to one order.
+  const taken = useMemo(() => {
+    const inside = new Map(chapters.map(chapter => [chapter.id, chaptersInside(statement.rows, chapter.id)]));
+    return new Map(orders.filter(order => order.chapterId).map(order => [order.id, new Set(chapters.map(chapter => chapter.id)
+      .filter(id => id === order.chapterId || inside.get(id)!.has(order.chapterId!) || inside.get(order.chapterId!)?.has(id)))]));
+  }, [orders, chapters, statement.rows]);
   const option = (candidate: ExecutionRow, order: VariationOrder) => (
-    <option key={candidate.id} value={candidate.id} disabled={candidate.id !== order.chapterId && used.has(candidate.id)}>
+    <option key={candidate.id} value={candidate.id} disabled={candidate.id !== order.chapterId && orders.some(other => other.id !== order.id && taken.get(other.id)?.has(candidate.id))}>
       {[candidate.code, candidate.description].filter(Boolean).join(' ')}
     </option>
   );
@@ -159,13 +164,13 @@ export const VariationsTable: React.FC<{
                     ) : chapters.map(candidate => option(candidate, order))}
                   </select>
                 </td>
-                {order.chapterId && !order.approvedOn ? <td className="oa-number">{money(orderAmount(order, statement.rows, level.factor))}</td> : (
+                {order.chapterId && !order.approvedOn ? <td className="oa-number">{money(orderAmount(order, statement.rows, level.factor, orders))}</td> : (
                   <td className="exec-input">
                     <Field value={order.amount === undefined ? '' : formatNumberForEdit(order.amount)} label={`${tr('columns.amount')}: ${name}`} placeholder="0"
                       onCommit={(text) => {
                         // Emptied: a bare amount is gone, the amount of a chapter is proposed from it again.
                         if (!text.trim()) {
-                          change(order.id, { amount: order.chapterId ? agreeOrder({ ...order, amount: undefined }, order.approvedOn!, statement.rows, level.factor).amount : undefined });
+                          change(order.id, { amount: order.chapterId ? agreeOrder({ ...order, amount: undefined }, order.approvedOn!, statement.rows, level.factor, orders).amount : undefined });
                           return true;
                         }
                         const amount = parseLocaleNumber(text);
