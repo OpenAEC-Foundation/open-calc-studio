@@ -1,16 +1,18 @@
-import type { CostItem, CostSchedule, OfferteDocument, ProjectFile } from '@/types/costModel';
+import type { CostItem, CostSchedule, OfferteDocument, ProjectFile, SharedWork } from '@/types/costModel';
 import { getStaartBreakdown } from '@/services/calculation/calculator';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
-import { itemLabel, sharedEstimates, type SharedEstimate } from '@/services/ifc/sharedEstimate';
+import { itemLabel, modelObjectPath, sharedEstimates, type SharedEstimate } from '@/services/ifc/sharedEstimate';
+import type { TakeoffModel } from '@/services/ifc/ifcTakeoff';
 import { MEASUREMENT_DECIMALS, lineValue, measurementDecimalsOf, subtotalValue } from '@/services/measurement/measurementLines';
 import { toIfcGlobalId } from '@/services/ifc/ifcHelpers';
 import type { RefKind, Refs } from './codec';
 import {
-  COMPANY, DESCRIPTION_KEY, DOCUMENT_ATTRIBUTES, EXCHANGE_SOURCE, IFC_GUID_KEY, ITEM_ATTRIBUTES, ITEM_KEY, MEASUREMENTS_KEY, NAME_KEY, PRICE_KEY, priceFields,
+  COMPANY, DESCRIPTION_KEY, DOCUMENT_ATTRIBUTES, EXCHANGE_SOURCE, IFC_GUID_KEY, ITEM_ATTRIBUTES, ITEM_KEY, ITEM_WORK, MEASUREMENTS_KEY, NAME_KEY, PRICE_KEY, priceFields,
   PDF_SOURCE, PROJECT_ATTRIBUTES, QUOTATION, SCHEDULE_ATTRIBUTES, SCHEDULE_KEY, SNAPSHOT, SPREADSHEET, TAKEOFF_MODEL, TOTALS_KEY,
   type FileData,
 } from './calcSchema';
 import { IFCX_LAYOUT, IFCX_SCHEMA_VERSION, ifcxSchemaUrl } from './schemaVersion';
+import { WORK_KEY, cleanPath, ownWorkPath } from './work';
 
 /**
  * Schrijf een compleet Calc-project als IFCX (IFC5-ontwikkeling, `ifcx_alpha`).
@@ -21,6 +23,7 @@ import { IFCX_LAYOUT, IFCX_SCHEMA_VERSION, ifcxSchemaUrl } from './schemaVersion
  *   - eigen knopen voor offerte, bedrijf, spreadsheets, PDF's, IFC-modellen, momentopnamen.
  * - Posten met een bedrag dragen ook het gedeelde `openaec::cost::estimateItem` met
  *   `openaec::quantity`, zodat bijvoorbeeld de IFCX Explorer ze leest zonder Calc te kennen.
+ * - Hangt zo'n post aan objecten uit een model, dan verwijst hij naar een `openaec::work`; zie `work.ts`.
  *
  * De velden en hun namen staan in `calcSchema.ts`; `readProject.ts` is de weg terug.
  */
@@ -32,7 +35,7 @@ export interface IfcxNode {
 }
 
 export interface IfcxDocument {
-  header: { id: string; ifcxVersion: string; dataVersion: string; author: string; timestamp: string; openaecSchema: string; description: string };
+  header: { id: string; ifcxVersion: string; dataVersion: string; author: string; timestamp: string; openaecSchema?: string; description: string };
   imports: { uri: string }[];
   schemas: Record<string, unknown>;
   data: IfcxNode[];
@@ -49,7 +52,6 @@ export function ifcxEnvelope(id: string, description: string, timestamp: string)
       dataVersion: '1.0.0',
       author: 'Open Calc Studio',
       timestamp,
-      openaecSchema: IFCX_SCHEMA_VERSION,
       description,
     },
     imports: [{ uri: ifcxSchemaUrl(IFCX_SCHEMA_VERSION) }],
@@ -57,15 +59,43 @@ export function ifcxEnvelope(id: string, description: string, timestamp: string)
   };
 }
 
-/** Deelt unieke paden uit, zonder `/`: die leest IFC5 als verwijzing in een andere knoop (#136). */
+/** Projectgegevens onder hun gedeelde naam, voor elke tool; Calc leest zijn eigen `openaec::calc::project`. */
+export function projectMetadata(schedule: CostSchedule, file: { organization?: string; createdAt?: string; modifiedAt?: string } = {}): Record<string, unknown> {
+  const values = {
+    name: schedule.projectName || schedule.name, number: schedule.projectNumber, client: schedule.client, author: schedule.author,
+    description: schedule.description, ...file,
+  };
+  const known = Object.entries(values).filter(([, value]) => value);
+  return known.length > 0 ? { 'openaec::project::metadata': Object.fromEntries(known) } : {};
+}
+
+/**
+ * De objecten uit een ingelezen IFC-model die een werk noemt, als knoop zonder vorm: genoeg om te
+ * zien waar het werk over gaat. `reserve` is `false` voor een pad dat al bezet is.
+ */
+export function modelObjectNodes(model: TakeoffModel, works: SharedWork[], reserve: (path: string) => boolean): IfcxNode[] {
+  const named = new Set(works.flatMap((work) => (work.attributes[WORK_KEY] as { elements?: unknown[] } | undefined)?.elements ?? []));
+  if (named.size === 0) return [];
+  return model.elements.flatMap((element) => {
+    const path = modelObjectPath(model, element);
+    if (!named.has(path) || !reserve(path)) return [];
+    return [{ path, attributes: { ...(/^Ifc/.test(element.type) ? { 'bsi::ifc::class': ifcClass(element.type) } : {}), 'openaec::label': element.name } }];
+  });
+}
+
+/** Deelt unieke paden uit. */
 class Paths {
   private used = new Set<string>();
   take(preferred: string): string {
-    const base = preferred.replace(/[^A-Za-z0-9_\-.:$]+/g, '-').replace(/^-+|-+$/g, '') || 'node';
+    const base = cleanPath(preferred);
     let path = base;
     for (let n = 2; this.used.has(path); n++) path = `${base}-${n}`;
     this.used.add(path);
     return path;
+  }
+  /** Een pad dat letterlijk zo moet blijven; `false` als het al bezet is. */
+  reserve(path: string): boolean {
+    return !this.used.has(path) && !!this.used.add(path);
   }
 }
 
@@ -104,7 +134,12 @@ export interface IfcxWriteOptions {
 class Writer {
   readonly data: IfcxNode[] = [];
   readonly paths = new Paths();
-  constructor(readonly unmapped: Set<string> | undefined) {}
+  /** De bewaarde werken, en erachter die Calc zelf bij een post schrijft. */
+  readonly works: SharedWork[];
+  constructor(readonly unmapped: Set<string> | undefined, kept: SharedWork[]) {
+    // Hun pad staat vast, dus vóór alle andere.
+    this.works = kept.filter((work) => this.paths.reserve(work.path));
+  }
 
   /**
    * De regels als boom onder `names`. Zonder `estimates` (een momentopname of brongegevens)
@@ -155,6 +190,11 @@ class Writer {
         // De hoeveelheid staat op de post zelf, dus de verwijzing wijst naar deze knoop.
         attributes['openaec::cost::estimateItem'] = { quantity: path, ...estimate.estimate };
         if (estimate.targets.length > 0) attributes['openaec::links'] = estimate.targets.map((target) => ({ relation: 'costs', target }));
+        if (estimate.work && !item.workReferences?.length) {
+          const work = this.paths.take(ownWorkPath(item.id));
+          attributes[ITEM_WORK.key] = [{ work }];
+          this.works.push({ path: work, attributes: { [WORK_KEY]: estimate.work } });
+        }
       }
       parentNames.add(item.code || item.nr || line.kind, path);
       // De ouder staat vóór zijn kinderen in het bestand, maar kent hun namen pas daarna.
@@ -218,7 +258,10 @@ class Writer {
       names.add(`Drawing-${i + 1}`, pdfPaths[i]);
     });
     models.forEach((model, i) => {
-      this.data.push({ path: modelPaths[i], attributes: value(TAKEOFF_MODEL, model, model.fileName) });
+      const objects = live ? modelObjectNodes(model, this.works, (path) => this.paths.reserve(path)) : [];
+      const objectNames = new Names();
+      for (const object of objects) objectNames.add(String(object.attributes['openaec::label']), object.path);
+      this.data.push(withChildren(modelPaths[i], value(TAKEOFF_MODEL, model, model.fileName), objectNames), ...objects);
       names.add(`Model-${i + 1}`, modelPaths[i]);
     });
     if (schedule.budgetExchange) {
@@ -260,7 +303,8 @@ function totalsOf(schedule: CostSchedule, items: CostItem[]) {
 
 export function projectToIfcx(project: ProjectFile, options: IfcxWriteOptions = {}): IfcxDocument {
   const { schedule } = project;
-  const writer = new Writer(options.unmapped);
+  // Een momentopname heeft dezelfde werken als het project.
+  const writer = new Writer(options.unmapped, [schedule, ...(project.snapshots ?? []).map((snapshot) => snapshot.schedule)].flatMap((source) => source.ifcx?.works ?? []));
   const scope = new Scope(options.unmapped);
   const projectPath = writer.paths.take(`${schedule.id || 'schedule'}-project`);
   const sheets = project.spreadsheets?.sheets ?? project.subSheets ?? [];
@@ -274,6 +318,7 @@ export function projectToIfcx(project: ProjectFile, options: IfcxWriteOptions = 
   const timestamp = project.modifiedAt || new Date().toISOString();
   const fileData: FileData = { ...project, createdAt: project.createdAt || timestamp, modifiedAt: timestamp, activeSheetId: project.spreadsheets?.activeSheetId ?? null, layout: IFCX_LAYOUT };
   for (const attribute of DOCUMENT_ATTRIBUTES) attribute.write(fileData, attributes, scope);
+  Object.assign(attributes, projectMetadata(schedule, { organization: project.companyInfo?.name, createdAt: fileData.createdAt, modifiedAt: fileData.modifiedAt }));
 
   writer.data.push({ path: projectPath, attributes });
   writer.estimate({ attributes, names }, project, '', scope, true);
@@ -304,12 +349,15 @@ export function projectToIfcx(project: ProjectFile, options: IfcxWriteOptions = 
     writer.data[at] = withChildren(path, own, snapshotNames);
     names.add(`Snapshot-${i + 1}`, path);
   });
+  for (const work of writer.works) {
+    writer.data.push(work);
+    names.add(work.path, work.path);
+  }
   writer.data[0] = withChildren(projectPath, attributes, names);
 
-  return {
-    ...ifcxEnvelope(`urn:openaec:open-calc-studio:${schedule.id || 'schedule'}`, `Open Calc Studio estimate: ${schedule.name ?? ''}`, timestamp),
-    data: writer.data,
-  };
+  const envelope = ifcxEnvelope(`urn:openaec:open-calc-studio:${schedule.id || 'schedule'}`, `Open Calc Studio estimate: ${schedule.name ?? ''}`, timestamp);
+  if (schedule.ifcx?.schemaInHeader) envelope.header.openaecSchema = IFCX_SCHEMA_VERSION;
+  return { ...envelope, data: writer.data };
 }
 
 /** Het project als tekst voor een `.ifcx`-bestand. */

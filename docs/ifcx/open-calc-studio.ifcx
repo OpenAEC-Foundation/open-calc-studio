@@ -8,16 +8,6 @@
   },
   "imports": [],
   "schemas": {
-    "bsi::ifc::prop::Description": {
-      "value": {
-        "dataType": "String"
-      }
-    },
-    "bsi::ifc::prop::Name": {
-      "value": {
-        "dataType": "String"
-      }
-    },
     "openaec::calc::changeTracking": {
       "value": {
         "dataType": "Object",

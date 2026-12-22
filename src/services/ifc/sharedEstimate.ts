@@ -1,5 +1,7 @@
 import type { CostItem, CostSchedule } from '@/types/costModel';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
+import { toIfcGlobalId } from './ifcHelpers';
+import type { TakeoffElement, TakeoffModel } from './ifcTakeoff';
 
 /**
  * Begrotingsposten in het gedeelde OpenAEC-kostenprofiel (`openaec::cost::estimateItem`
@@ -25,6 +27,21 @@ export interface SharedEstimate {
   quantityPath?: string;
   /** Gekoppelde modelobjecten. */
   targets: string[];
+  /** Het werk van deze post, alleen als hij aan objecten uit een model hangt; zie `ifcx/work.ts`. */
+  work?: { name: string; elements: string[] };
+}
+
+/** Pad van een object uit een ingelezen IFC-model: zijn GlobalId, zodat het in elk bestand hetzelfde object is. */
+export const modelObjectPath = (model: TakeoffModel, element: TakeoffElement): string =>
+  toIfcGlobalId(element.globalId) ?? `${model.id}-${element.expressId}`;
+
+function takeoffObjects(item: CostItem, schedule: CostSchedule): string[] {
+  const link = item.quantityLink;
+  const entry = link?.source === 'ifc' ? schedule.ifcTakeoff?.entries.find((e) => e.fragmentId === link.fragmentId) : undefined;
+  const model = entry && schedule.ifcTakeoff?.models.find((m) => m.id === entry.modelId);
+  if (!entry || !model) return [];
+  const ids = new Set(entry.elementIds);
+  return model.elements.filter((element) => ids.has(element.expressId)).map((element) => modelObjectPath(model, element));
 }
 
 const isCost = (item: CostItem) => item.rowType === 'begrotingspost' || item.rowType === 'bewakingspost' || item.rowType === 'regel';
@@ -61,9 +78,12 @@ export function sharedEstimates(schedule: CostSchedule, allItems: CostItem[]): S
       ? sourceRate : total / value;
     const sources = item.quantityOrigin?.sources ?? [];
     const quantityPath = hasQuantity ? sources.find((source) => source.name === 'IFCX' && source.quantityKey === 'openaec::quantity.value')?.id : undefined;
+    const label = itemLabel(item);
+    const targets = sources.filter((source) => source.name === 'IFCX model reference').map((source) => source.id);
+    const elements = [...new Set(targets.length ? targets : takeoffObjects(item, schedule))];
     out.push({
       item,
-      label: itemLabel(item),
+      label,
       quantity: { value, unit, formula: item.quantityOrigin?.formula || '', status: quantityPath ? 'linked' : item.quantityOrigin || item.quantityLink ? 'measured' : 'entered' },
       estimate: {
         rate, total, currency, unit: `${currency}/${unit}`,
@@ -71,7 +91,8 @@ export function sharedEstimates(schedule: CostSchedule, allItems: CostItem[]): S
         assumption: typeof notes.assumption === 'string' ? notes.assumption : '',
       },
       ...(quantityPath ? { quantityPath } : {}),
-      targets: sources.filter((source) => source.name === 'IFCX model reference').map((source) => source.id),
+      targets,
+      ...(elements.length ? { work: { name: label || item.id, elements } } : {}),
     });
   }
   return out;

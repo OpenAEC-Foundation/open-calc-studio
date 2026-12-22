@@ -20,6 +20,12 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
   IFCX-schema het programma gebruikt, en **Recente bestanden** de versie van elk
   `.ifcx`-bestand. Bij een bestand met een nieuwere versie vraagt het programma
   eerst of je het toch wilt openen.
+- **Begroting en planning op hetzelfde werk** (#232): in een `.ifcx`-bestand
+  verwijst een post die aan objecten uit een IFC-model hangt nu naar een gedeelde
+  werkzaamheid met die objecten. Een planning kan naar dezelfde werkzaamheid
+  verwijzen. Werkzaamheden uit een ander programma blijven bij openen en opslaan
+  staan. De projectgegevens staan nu ook onder hun gedeelde naam in het bestand.
+  Noemt een bestand twee verschillende schemaversies, dan waarschuwt het programma.
 - **GAEB-aanbieding (.x84)** (#197): op een geïmporteerd Duits X83-bestek
   schrijf je nu je eigen geprijsde aanbieding, via **Exporteren → GAEB-aanbieding
   (.x84)** en in de MCP-server als `export_gaeb_x84`. De aanbieding houdt de

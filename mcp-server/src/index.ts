@@ -9,6 +9,7 @@ import type { ProjectFile as AppProjectFile } from '../../src/types/costModel';
 import { generateIfcGuid } from '../../src/services/ifc/ifcHelpers';
 import { canSaveInPlace, fileContentFor } from '../../src/services/ifcx/ifcxFile';
 import { serializeIfcx } from '../../src/services/ifcx/writeProject';
+import { ifcxSchemaConflict } from '../../src/services/ifcx/schemaOf';
 import { isIfcxExchangeJson } from '../../src/services/importers/ifcxDetection';
 // De shebang + createRequire-shim worden door build.mjs (esbuild-banner) aan de bundle toegevoegd.
 /**
@@ -912,9 +913,11 @@ function createServer() {
 async function loadProjectFile(filePath: string): Promise<{ project: ProjectFile; warnings: string[]; imported?: boolean }> {
   const ext = extname(filePath).toLowerCase();
   if (['.ifcx', '.json'].includes(ext) && isIfcxExchangeJson(readFileSync(filePath, 'utf8'))) {
-    const imported = importIfcx(readFileSync(filePath, 'utf8'));
+    const content = readFileSync(filePath, 'utf8');
+    const imported = importIfcx(content);
+    const conflict = ifcxSchemaConflict(content);
     const now = new Date().toISOString();
-    return { imported: true, warnings: imported.warnings, project: {
+    return { imported: true, warnings: conflict ? [conflict, ...imported.warnings] : imported.warnings, project: {
       version: FILE_FORMAT_VERSION, schedule: { ...defaultSchedule(), ...imported.schedule },
       items: imported.items, companyInfo: emptyCompanyInfo(), resourceLibrary: [],
       spreadsheets: { sheets: [], activeSheetId: null }, createdAt: now, modifiedAt: now,
@@ -956,7 +959,8 @@ async function loadProjectFile(filePath: string): Promise<{ project: ProjectFile
   // Native JSON (.ifcCalc, .ocs, .json, .ifcx)
   const content = readFileSync(filePath, 'utf-8');
   // An IFCX file with additions from another tool: read it, but never save over it.
-  return { project: deserializeProject(content), warnings: [], imported: !canSaveInPlace(filePath, content) };
+  const conflict = ext === '.ifcx' ? ifcxSchemaConflict(content) : null;
+  return { project: deserializeProject(content), warnings: conflict ? [conflict] : [], imported: !canSaveInPlace(filePath, content) };
 }
 
 

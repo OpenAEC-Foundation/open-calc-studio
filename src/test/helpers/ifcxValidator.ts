@@ -39,11 +39,16 @@ export function validateIfcx(data: { path: string; attributes?: Record<string, u
   return errors;
 }
 
-/** De gedeelde definities die Calc gebruikt, overgenomen uit `openaec.ifcx` v2026.52.0. */
+/** De gedeelde definities die Calc gebruikt, overgenomen uit `openaec.ifcx` v2026.52.1. */
 const real = { dataType: 'Real' } as const, string = { dataType: 'String' } as const, reference = { dataType: 'Reference' } as const;
 const object = (values: Record<string, ValueDescription>): { value: ValueDescription } => ({ value: { dataType: 'Object', objectRestrictions: { values } } });
 export const SHARED_SCHEMAS: Schemas = {
   'bsi::ifc::class': object({ code: string, uri: string }),
+  'bsi::ifc::prop::Name': { value: string },
+  'bsi::ifc::prop::Description': { value: string },
+  'openaec::project::metadata': object(Object.fromEntries(['author', 'organization', 'createdAt', 'modifiedAt', 'description', 'name', 'number', 'client'].map((key) => [key, { ...string, optional: true as const }]))),
+  'openaec::work': object({ name: string, description: { ...string, optional: true }, elements: { dataType: 'Array', arrayRestrictions: { value: reference } } }),
+  'openaec::work::reference': { value: { dataType: 'Array', arrayRestrictions: { value: object({ work: reference, elements: { dataType: 'Array', optional: true, arrayRestrictions: { value: reference } } }).value } } },
   'openaec::label': { value: string },
   'openaec::quantity': object({ formula: string, status: string, unit: string, value: real }),
   'openaec::cost::estimateItem': object({ assumption: string, currency: string, quantity: reference, rate: real, status: string, total: real, unit: string }),

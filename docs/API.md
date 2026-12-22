@@ -518,7 +518,6 @@ Schrijft het **hele** project in het platte IFC5-formaat (`ifcx_alpha`) en leest
     "dataVersion": "1.0.0",
     "author": "Open Calc Studio",
     "timestamp": "2026-12-22T14:30:00.000Z",
-    "openaecSchema": "<versie>",
     "description": "Open Calc Studio estimate: Begroting"
   },
   "imports": [
@@ -533,12 +532,16 @@ Schrijft het **hele** project in het platte IFC5-formaat (`ifcx_alpha`) en leest
 }
 ```
 
+De schemaversie staat in `imports`. Een ouder bestand heeft haar ook in `header.openaecSchema`; Calc houdt dat veld dan bij. Verschillen de twee, dan waarschuwt Calc en geldt `imports`.
+
 #### Attributen
 
 | Sleutel | Waar | Inhoud |
 |---|---|---|
 | `openaec::label`, `bsi::ifc::prop::Name`, `…::Description` | overal | Leesbare naam, code en omschrijving |
 | `openaec::quantity`, `openaec::cost::estimateItem`, `openaec::links` | post met bedrag | Gedeeld kostenprofiel, zie [ifcx-interoperability.md](ifcx-interoperability.md) |
+| `openaec::project::metadata` | project | Naam, nummer, opdrachtgever, auteur, bedrijf en datums, voor andere tools |
+| `openaec::work`, `openaec::work::reference` | eigen knoop onder het project; regel | Gedeelde werkzaamheid waar een post en een planning allebei naar verwijzen, zie [ifcx-interoperability.md](ifcx-interoperability.md) |
 | `openaec::calc::estimateLine`, `price`, `resource`, `markup`, `quantitySource`, `measurements`, `priceSource`, `textStyle`, `history` | regel | De velden van `CostItem` |
 | `openaec::calc::schedule`, `rates`, `legacyMarkups`, `decimals`, `variants`, `changeTracking`, `reportSettings`, `importedMarkups`, `gaebSource`, `takeoff`, `pdfWorkspace`, `totals` | begroting | De velden van `CostSchedule`; `totals` is alleen ter informatie |
 | `openaec::calc::project`, `contract`, `document`, `priceArticles` | project | Projectgegevens, contract, bestandsgegevens en prijsartikelen |

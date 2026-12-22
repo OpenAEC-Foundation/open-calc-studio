@@ -943,6 +943,7 @@
     "files": {
       "ifcxSchema": "Schéma IFCX",
       "ifcxSchemaOwn": "Tato verze Calc",
+      "ifcxSchemaConflict": "Tento soubor uvádí dvě verze schématu: {{used}} a {{other}}. Calc používá {{used}}.",
       "ifcxSchemaNewer": "Tento soubor používá novější verzi schématu než tato verze Calc. Je možné, že neuvidíte celý obsah.",
       "noImporter": "Pro soubory .{{extension}} nebyl nalezen žádný importér",
       "openFailed": "Soubor nelze otevřít: {{error}}",

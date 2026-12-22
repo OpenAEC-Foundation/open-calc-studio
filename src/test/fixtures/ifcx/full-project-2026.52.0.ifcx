@@ -1,0 +1,3518 @@
+{
+ "header": {
+  "id": "urn:openaec:open-calc-studio:begroting-1",
+  "ifcxVersion": "ifcx_alpha",
+  "dataVersion": "1.0.0",
+  "author": "Open Calc Studio",
+  "timestamp": "2026-12-22T09:00:00.000Z",
+  "openaecSchema": "2026.52.0",
+  "description": "Open Calc Studio estimate: Begroting / versie 2"
+ },
+ "imports": [
+  {
+   "uri": "https://github.com/OpenAEC-Foundation/ifcx-schema/releases/download/v2026.52.0/openaec.ifcx"
+  }
+ ],
+ "schemas": {},
+ "data": [
+  {
+   "path": "begroting-1-project",
+   "children": {
+    "CostSchedules": "begroting-1",
+    "Quotation": "offerte-1",
+    "Drawing-1": "pdf-1",
+    "Model-1": "model-1",
+    "ExchangeSource": "exchange",
+    "Company": "begroting-1-company",
+    "Spreadsheet-1": "blad-1",
+    "Spreadsheet-2": "blad-2",
+    "Snapshot-1": "snapshot-1",
+    "Snapshot-2": "snapshot-2"
+   },
+   "attributes": {
+    "bsi::ifc::class": {
+     "code": "IfcProject",
+     "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcProject"
+    },
+    "openaec::label": "Begroting / versie 2",
+    "bsi::ifc::prop::Name": "Begroting / versie 2",
+    "openaec::calc::document": {
+     "layout": 1,
+     "formatVersion": "2.4.0",
+     "createdAt": "2026-01-01T00:00:00.000Z",
+     "modifiedAt": "2026-12-22T09:00:00.000Z",
+     "brand": "custom",
+     "activeSpreadsheet": "blad-2"
+    },
+    "openaec::calc::priceArticles": [
+     {
+      "id": "art-1",
+      "code": "B1",
+      "description": "Beton",
+      "unit": "m³",
+      "kind": "material",
+      "category": "beton",
+      "catalogue": "cat",
+      "catalogueVersion": "2026",
+      "currency": "EUR",
+      "source": "Prijslijst",
+      "priceDate": "2026-01-01",
+      "referencePrice": 99,
+      "originalUnit": "m3",
+      "unitSupported": true
+     }
+    ],
+    "openaec::calc::ifcGuid": "0000000000000000000099",
+    "openaec::calc::project": {
+     "name": "",
+     "number": "2026-01",
+     "client": "Opdrachtgever",
+     "author": "Calculator",
+     "country": "MX",
+     "keyFigures": [
+      {
+       "id": "p1",
+       "name": "BVO",
+       "unit": "m²",
+       "standard": true
+      },
+      {
+       "id": "p2",
+       "name": "Verdiepingen",
+       "value": 3,
+       "unit": "st"
+      }
+     ],
+     "details": {
+      "projectType": "woning",
+      "architect": "Architect",
+      "location": "Zwijndrecht",
+      "constructionMethod": "houtbouw",
+      "drawingType": "DO",
+      "renderings": [
+       {
+        "id": "img-1",
+        "file": "gevel.png",
+        "thumbnailDataUrl": "iVBORw0KGgo=",
+        "caption": "Gevel",
+        "widthMm": 80
+       }
+      ],
+      "photos": [
+       {
+        "id": "img-2",
+        "thumbnailDataUrl": ""
+       }
+      ],
+      "salutation": "fam",
+      "salutationName": "De Vries"
+     }
+    },
+    "openaec::calc::contract": {
+     "contractor": "Aannemer",
+     "number": "C-1",
+     "date": "2026-11-01",
+     "retentionPercentage": 5,
+     "advancePayment": 1000
+    }
+   }
+  },
+  {
+   "path": "begroting-1",
+   "children": {
+    "item 21": "hoofdstuk-1",
+    "controlItem": "rij-bewakingspost",
+    "text": "rij-tekstregel",
+    "blankLine": "rij-witregel",
+    "markupSiteCosts": "rij-staart_ukk",
+    "markupOverheads": "rij-staart_ak",
+    "markupProfitAndRisk": "rij-staart_wr",
+    "rounding": "rij-staart_afronding",
+    "markupSubcontractOverheads": "rij-staart_ak_oa",
+    "markupGeneralOverheads": "rij-staart_abk",
+    "markupGuarantees": "rij-staart_garanties",
+    "markupPreparationAndManagement": "rij-staart_wvpm",
+    "markupRisk": "rij-staart_risico",
+    "markupProfit": "rij-staart_winst",
+    "markupInsurance": "rij-staart_verzekering",
+    "vat": "rij-staart_btw",
+    "vatLow": "rij-staart_btw_laag"
+   },
+   "attributes": {
+    "bsi::ifc::class": {
+     "code": "IfcCostSchedule",
+     "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostSchedule"
+    },
+    "openaec::label": "Begroting / versie 2",
+    "bsi::ifc::prop::Name": "Begroting / versie 2",
+    "bsi::ifc::prop::Description": "Omschrijving",
+    "openaec::calc::schedule": {
+     "status": "revised",
+     "kind": "tender",
+     "currency": "MXN",
+     "date": "2026-12-22",
+     "directCostsOnly": false,
+     "priceCountry": "ES",
+     "priceLibraries": [
+      "country",
+      "own:1"
+     ]
+    },
+    "openaec::calc::rates": {
+     "labourRates": [
+      {
+       "group": "A",
+       "rate": 64
+      },
+      {
+       "group": "B",
+       "rate": 43.5
+      },
+      {
+       "group": "D",
+       "rate": 0
+      }
+     ]
+    },
+    "openaec::calc::legacyMarkups": {
+     "first": 6,
+     "third": 5.5
+    },
+    "openaec::calc::decimals": {
+     "prices": {
+      "line": 3,
+      "unitPrice": 2,
+      "total": 0
+     },
+     "measurements": 0
+    },
+    "openaec::calc::variants": {
+     "variants": [
+      {
+       "id": "main",
+       "name": "main"
+      },
+      {
+       "id": "variant-b",
+       "name": "Variant B",
+       "parent": "main",
+       "color": "#ff0000"
+      }
+     ],
+     "enabled": true,
+     "active": "variant-b"
+    },
+    "openaec::calc::changeTracking": {
+     "since": "2026-12-01T00:00:00.000Z",
+     "highlight": "cell"
+    },
+    "openaec::calc::reportSettings": {
+     "logoSet": "custom",
+     "showChanges": true,
+     "chapterTotalsOnly": false,
+     "showSettlement": false,
+     "amountsOnSubtotalsOnly": true,
+     "headerHeightMm": 9.5,
+     "headerLineColor": "#D97706"
+    },
+    "openaec::calc::importedMarkups": [
+     {
+      "label": "AK",
+      "percentage": 6,
+      "labour": 1,
+      "equipment": 2,
+      "subcontract": 0,
+      "base": 100,
+      "amount": 6,
+      "runningTotal": 106,
+      "sourceType": 3
+     }
+    ],
+    "openaec::calc::gaebSource": {
+     "version": 1,
+     "sourceXml": "<GAEB/>",
+     "fileName": "lv.x83",
+     "references": [
+      {
+       "item": "post-1",
+       "reference": "01.02.0030"
+      }
+     ]
+    },
+    "openaec::calc::takeoff": {
+     "entries": [
+      {
+       "id": "f-1",
+       "label": "Wanden",
+       "model": "model-1",
+       "expressIds": [
+        12
+       ],
+       "quantityKey": "Qto/NetVolume",
+       "volume": 2.1,
+       "area": 0,
+       "length": 1,
+       "count": 1
+      }
+     ]
+    },
+    "openaec::calc::pdfWorkspace": {
+     "version": 1,
+     "active": "pdf-1"
+    },
+    "openaec::calc::totals": {
+     "directCosts": 0,
+     "totalExclVat": 0,
+     "vat": 0,
+     "totalInclVat": 0
+    }
+   }
+  },
+  {
+   "path": "hoofdstuk-1",
+   "children": {
+    "21.01": "post-1"
+   },
+   "attributes": {
+    "bsi::ifc::class": {
+     "code": "IfcCostItem",
+     "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+    },
+    "openaec::label": "21 Betonwerk",
+    "bsi::ifc::prop::Name": "21",
+    "bsi::ifc::prop::Description": "Betonwerk",
+    "openaec::calc::ifcGuid": "0000000000000000000001",
+    "openaec::calc::estimateLine": {
+     "kind": "chapter",
+     "sortOrder": 0,
+     "unit": "st"
+    },
+    "openaec::calc::price": {
+     "total": 0
+    }
+   }
+  },
+  {
+   "path": "post-1",
+   "children": {
+    "item 10": "regel-0",
+    "item 2": "regel-1",
+    "item 2_2": "regel-2",
+    "item __proto__": "regel-3",
+    "resource": "regel-4"
+   },
+   "attributes": {
+    "bsi::ifc::class": {
+     "code": "IfcCostItem",
+     "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+    },
+    "openaec::label": "7 Beton storten\nC30/37, \"ruw\" ≤ 5 mm",
+    "bsi::ifc::prop::Name": "21.01",
+    "bsi::ifc::prop::Description": "Beton storten\nC30/37, \"ruw\" ≤ 5 mm",
+    "openaec::calc::ifcGuid": "0000000000000000000002",
+    "openaec::calc::estimateLine": {
+     "kind": "item",
+     "sortOrder": 1,
+     "number": "7",
+     "unit": "m³",
+     "quantity": 12.5,
+     "vatRate": "low",
+     "settlement": "fictitious",
+     "variant": "variant-b",
+     "priceArticle": "lib-1",
+     "notes": "Let op: <pomp> nodig",
+     "collapsed": true
+    },
+    "openaec::calc::price": {
+     "material": 0,
+     "labour": 43.21,
+     "unitPrice": 101.1,
+     "total": 1263.75
+    },
+    "openaec::calc::resource": {
+     "kind": "equipment",
+     "norm": 1.1,
+     "productionCapacity": 2,
+     "legacyDivisor": 3,
+     "resourceUnitPrice": 4.4,
+     "percentageOf": "roundedSubtotal",
+     "labourRateGroup": "C",
+     "labourRate": 51.5
+    },
+    "openaec::calc::markup": {
+     "percentage": 0,
+     "base": "directCosts",
+     "targetAmount": 1000,
+     "fixedAmount": -5,
+     "roundingStep": 10,
+     "vatBase": 0,
+     "breakdown": {
+      "labour": 1,
+      "material": 2,
+      "equipment": 3,
+      "provisional": 4,
+      "subcontract": 5,
+      "base": 6,
+      "amount": 7,
+      "runningTotal": 8
+     }
+    },
+    "openaec::calc::quantitySource": {
+     "link": {
+      "source": "spreadsheet",
+      "sheet": "blad-1",
+      "cell": "B2"
+     },
+     "origin": {
+      "source": "pdf",
+      "label": "Vloer",
+      "sources": [
+       {
+        "id": "pdf-1",
+        "name": "plattegrond.pdf",
+        "page": 2,
+        "measurement": "m-1",
+        "expressIds": [
+         1,
+         2
+        ],
+        "quantityKey": "Qto/Area"
+       }
+      ],
+      "formula": "2 × 6,25",
+      "value": 12.5,
+      "unit": "m²",
+      "capturedAt": "2026-12-02T09:00:00.000Z",
+      "verified": false
+     },
+     "excel": {
+      "file": "C:\\calc\\blad.xlsx",
+      "sheet": "Blad 1",
+      "cell": "B2"
+     }
+    },
+    "openaec::calc::measurements": {
+     "lines": [
+      {
+       "id": "r1",
+       "description": "As A",
+       "count": 2,
+       "length": 5,
+       "height": 1.25,
+       "extraValues": [
+        {
+         "column": "e",
+         "value": 1.05
+        },
+        {
+         "column": "h",
+         "value": 0
+        }
+       ],
+       "formulas": [
+        {
+         "column": "count",
+         "formula": "=1+1"
+        },
+        {
+         "column": "e",
+         "formula": "{r:r1:length}/5"
+        }
+       ],
+       "result": 0
+      },
+      {
+       "id": "r2",
+       "description": "",
+       "extraValues": [],
+       "formulas": [],
+       "expression": "a*b/2",
+       "result": 0
+      },
+      {
+       "id": "r3",
+       "description": "Tussen",
+       "subtotal": "cumulative",
+       "result": 0
+      },
+      {
+       "id": "r4",
+       "description": "Zaagverlies",
+       "count": 0.1,
+       "length": 12.5,
+       "surchargePercentage": 10,
+       "result": 1
+      }
+     ],
+     "extraColumns": [
+      {
+       "column": "e",
+       "name": "verlies"
+      },
+      {
+       "column": "h",
+       "name": "stuks per m"
+      }
+     ],
+     "collapsed": true
+    },
+    "openaec::calc::priceSource": {
+     "priceArticle": "art-1",
+     "catalogue": "cat",
+     "catalogueVersion": "2026",
+     "source": "Prijslijst",
+     "currency": "EUR",
+     "unit": "m³",
+     "price": 99,
+     "appliedAt": "2026-12-01T10:00:00.000Z",
+     "locked": true
+    },
+    "openaec::calc::textStyle": {
+     "bold": true,
+     "italic": false,
+     "underline": true,
+     "align": "center",
+     "size": 14
+    },
+    "openaec::calc::history": [
+     {
+      "field": "estimateLine.quantity",
+      "new": {
+       "number": 12.5
+      },
+      "timestamp": "2026-12-03T08:00:00.000Z",
+      "user": "test"
+     },
+     {
+      "field": "description",
+      "old": {
+       "text": ""
+      },
+      "new": {
+       "text": "Beton"
+      },
+      "timestamp": "2026-12-03T08:01:00.000Z",
+      "user": "test"
+     },
+     {
+      "field": "textStyle.bold",
+      "old": {
+       "flag": false
+      },
+      "new": {
+       "flag": true
+      },
+      "timestamp": "2026-12-03T08:02:00.000Z",
+      "user": "test"
+     }
+    ],
+    "openaec::quantity": {
+     "value": 12.5,
+     "unit": "m³",
+     "formula": "2 × 6,25",
+     "status": "measured"
+    },
+    "openaec::cost::estimateItem": {
+     "quantity": "post-1",
+     "rate": 101.1,
+     "total": 1263.75,
+     "currency": "MXN",
+     "unit": "MXN/m³",
+     "status": "revised",
+     "assumption": ""
+    }
+   }
+  },
+  {
+   "path": "regel-0",
+   "attributes": {
+    "bsi::ifc::class": {
+     "code": "IfcCostItem",
+     "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+    },
+    "openaec::label": "10 Regel 0",
+    "bsi::ifc::prop::Name": "10",
+    "bsi::ifc::prop::Description": "Regel 0",
+    "openaec::calc::ifcGuid": "0000000000000000000010",
+    "openaec::calc::estimateLine": {
+     "kind": "resource",
+     "sortOrder": 0,
+     "unit": "st",
+     "quantity": 0
+    },
+    "openaec::calc::price": {
+     "total": 0,
+     "sumOfUnitPrices": 3
+    },
+    "openaec::calc::quantitySource": {
+     "link": {
+      "source": "pdf",
+      "measurement": "m-1",
+      "measure": "sumOfAreas"
+     }
+    }
+   }
+  },
+  {
+   "path": "regel-1",
+   "attributes": {
+    "bsi::ifc::class": {
+     "code": "IfcCostItem",
+     "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+    },
+    "openaec::label": "2 Regel 1",
+    "bsi::ifc::prop::Name": "2",
+    "bsi::ifc::prop::Description": "Regel 1",
+    "openaec::calc::ifcGuid": "0000000000000000000011",
+    "openaec::calc::estimateLine": {
+     "kind": "resource",
+     "sortOrder": 1,
+     "unit": "st",
+     "quantity": 1
+    },
+    "openaec::calc::price": {
+     "total": 3
+    },
+    "openaec::calc::quantitySource": {
+     "link": {
+      "source": "ifc",
+      "takeoffEntry": "f-1",
+      "modelQuantity": "volume"
+     }
+    }
+   }
+  },
+  {
+   "path": "regel-2",
+   "attributes": {
+    "bsi::ifc::class": {
+     "code": "IfcCostItem",
+     "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+    },
+    "openaec::label": "2 Regel 2",
+    "bsi::ifc::prop::Name": "2",
+    "bsi::ifc::prop::Description": "Regel 2",
+    "openaec::calc::ifcGuid": "0000000000000000000012",
+    "openaec::calc::estimateLine": {
+     "kind": "resource",
+     "sortOrder": 2,
+     "unit": "st",
+     "quantity": 2
+    },
+    "openaec::calc::price": {
+     "total": 6,
+     "sumOfUnitPrices": 3
+    },
+    "openaec::calc::quantitySource": {
+     "link": {
+      "source": "spreadsheet",
+      "sheet": "verdwenen-blad",
+      "cell": "A1"
+     }
+    }
+   }
+  },
+  {
+   "path": "regel-3",
+   "attributes": {
+    "bsi::ifc::class": {
+     "code": "IfcCostItem",
+     "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+    },
+    "openaec::label": "__proto__ Regel 3",
+    "bsi::ifc::prop::Name": "__proto__",
+    "bsi::ifc::prop::Description": "Regel 3",
+    "openaec::calc::ifcGuid": "0000000000000000000013",
+    "openaec::calc::estimateLine": {
+     "kind": "resource",
+     "sortOrder": 3,
+     "unit": "st",
+     "quantity": 3
+    },
+    "openaec::calc::price": {
+     "total": 9,
+     "sumOfUnitPrices": 3
+    }
+   }
+  },
+  {
+   "path": "regel-4",
+   "attributes": {
+    "bsi::ifc::class": {
+     "code": "IfcCostItem",
+     "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+    },
+    "openaec::label": "Regel 4",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "Regel 4",
+    "openaec::calc::ifcGuid": "0000000000000000000014",
+    "openaec::calc::estimateLine": {
+     "kind": "resource",
+     "sortOrder": 4,
+     "unit": "st",
+     "quantity": 4
+    },
+    "openaec::calc::price": {
+     "total": 12,
+     "sumOfUnitPrices": 3
+    }
+   }
+  },
+  {
+   "path": "rij-bewakingspost",
+   "attributes": {
+    "bsi::ifc::class": {
+     "code": "IfcCostItem",
+     "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+    },
+    "openaec::label": "bewakingspost",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "bewakingspost",
+    "openaec::calc::ifcGuid": "0000000000000000000050",
+    "openaec::calc::estimateLine": {
+     "id": "rij/bewakingspost",
+     "kind": "controlItem",
+     "sortOrder": 100,
+     "unit": "st"
+    },
+    "openaec::calc::price": {
+     "total": 0
+    }
+   }
+  },
+  {
+   "path": "rij-tekstregel",
+   "attributes": {
+    "bsi::ifc::class": {
+     "code": "IfcCostItem",
+     "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+    },
+    "openaec::label": "tekstregel",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "tekstregel",
+    "openaec::calc::ifcGuid": "0000000000000000000051",
+    "openaec::calc::estimateLine": {
+     "id": "rij/tekstregel",
+     "kind": "text",
+     "sortOrder": 101,
+     "unit": "st"
+    },
+    "openaec::calc::price": {
+     "total": 0
+    }
+   }
+  },
+  {
+   "path": "rij-witregel",
+   "attributes": {
+    "bsi::ifc::class": {
+     "code": "IfcCostItem",
+     "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+    },
+    "openaec::label": "witregel",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "witregel",
+    "openaec::calc::ifcGuid": "0000000000000000000052",
+    "openaec::calc::estimateLine": {
+     "id": "rij/witregel",
+     "kind": "blankLine",
+     "sortOrder": 102,
+     "unit": "st"
+    },
+    "openaec::calc::price": {
+     "total": 0
+    }
+   }
+  },
+  {
+   "path": "rij-staart_ukk",
+   "attributes": {
+    "bsi::ifc::class": {
+     "code": "IfcCostItem",
+     "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+    },
+    "openaec::label": "staart_ukk",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "staart_ukk",
+    "openaec::calc::ifcGuid": "0000000000000000000053",
+    "openaec::calc::estimateLine": {
+     "id": "rij/staart_ukk",
+     "kind": "markupSiteCosts",
+     "sortOrder": 103,
+     "unit": "%",
+     "quantity": 2.5
+    },
+    "openaec::calc::price": {
+     "total": 0
+    },
+    "openaec::calc::markup": {
+     "percentage": 2.5
+    }
+   }
+  },
+  {
+   "path": "rij-staart_ak",
+   "attributes": {
+    "bsi::ifc::class": {
+     "code": "IfcCostItem",
+     "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+    },
+    "openaec::label": "staart_ak",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "staart_ak",
+    "openaec::calc::ifcGuid": "0000000000000000000054",
+    "openaec::calc::estimateLine": {
+     "id": "rij/staart_ak",
+     "kind": "markupOverheads",
+     "sortOrder": 104,
+     "unit": "%",
+     "quantity": 2.5
+    },
+    "openaec::calc::price": {
+     "total": 0
+    },
+    "openaec::calc::markup": {
+     "percentage": 2.5
+    }
+   }
+  },
+  {
+   "path": "rij-staart_wr",
+   "attributes": {
+    "bsi::ifc::class": {
+     "code": "IfcCostItem",
+     "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+    },
+    "openaec::label": "staart_wr",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "staart_wr",
+    "openaec::calc::ifcGuid": "0000000000000000000055",
+    "openaec::calc::estimateLine": {
+     "id": "rij/staart_wr",
+     "kind": "markupProfitAndRisk",
+     "sortOrder": 105,
+     "unit": "%",
+     "quantity": 2.5
+    },
+    "openaec::calc::price": {
+     "total": 0
+    },
+    "openaec::calc::markup": {
+     "percentage": 2.5
+    }
+   }
+  },
+  {
+   "path": "rij-staart_afronding",
+   "attributes": {
+    "bsi::ifc::class": {
+     "code": "IfcCostItem",
+     "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+    },
+    "openaec::label": "staart_afronding",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "staart_afronding",
+    "openaec::calc::ifcGuid": "0000000000000000000056",
+    "openaec::calc::estimateLine": {
+     "id": "rij/staart_afronding",
+     "kind": "rounding",
+     "sortOrder": 106,
+     "unit": "%",
+     "quantity": 2.5
+    },
+    "openaec::calc::price": {
+     "total": 0
+    },
+    "openaec::calc::markup": {
+     "percentage": 2.5
+    }
+   }
+  },
+  {
+   "path": "rij-staart_ak_oa",
+   "attributes": {
+    "bsi::ifc::class": {
+     "code": "IfcCostItem",
+     "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+    },
+    "openaec::label": "staart_ak_oa",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "staart_ak_oa",
+    "openaec::calc::ifcGuid": "0000000000000000000057",
+    "openaec::calc::estimateLine": {
+     "id": "rij/staart_ak_oa",
+     "kind": "markupSubcontractOverheads",
+     "sortOrder": 107,
+     "unit": "%",
+     "quantity": 2.5
+    },
+    "openaec::calc::price": {
+     "total": 0
+    },
+    "openaec::calc::markup": {
+     "percentage": 2.5
+    }
+   }
+  },
+  {
+   "path": "rij-staart_abk",
+   "attributes": {
+    "bsi::ifc::class": {
+     "code": "IfcCostItem",
+     "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+    },
+    "openaec::label": "staart_abk",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "staart_abk",
+    "openaec::calc::ifcGuid": "0000000000000000000058",
+    "openaec::calc::estimateLine": {
+     "id": "rij/staart_abk",
+     "kind": "markupGeneralOverheads",
+     "sortOrder": 108,
+     "unit": "%",
+     "quantity": 2.5
+    },
+    "openaec::calc::price": {
+     "total": 0
+    },
+    "openaec::calc::markup": {
+     "percentage": 2.5
+    }
+   }
+  },
+  {
+   "path": "rij-staart_garanties",
+   "attributes": {
+    "bsi::ifc::class": {
+     "code": "IfcCostItem",
+     "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+    },
+    "openaec::label": "staart_garanties",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "staart_garanties",
+    "openaec::calc::ifcGuid": "0000000000000000000059",
+    "openaec::calc::estimateLine": {
+     "id": "rij/staart_garanties",
+     "kind": "markupGuarantees",
+     "sortOrder": 109,
+     "unit": "%",
+     "quantity": 2.5
+    },
+    "openaec::calc::price": {
+     "total": 0
+    },
+    "openaec::calc::markup": {
+     "percentage": 2.5
+    }
+   }
+  },
+  {
+   "path": "rij-staart_wvpm",
+   "attributes": {
+    "bsi::ifc::class": {
+     "code": "IfcCostItem",
+     "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+    },
+    "openaec::label": "staart_wvpm",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "staart_wvpm",
+    "openaec::calc::ifcGuid": "0000000000000000000060",
+    "openaec::calc::estimateLine": {
+     "id": "rij/staart_wvpm",
+     "kind": "markupPreparationAndManagement",
+     "sortOrder": 110,
+     "unit": "%",
+     "quantity": 2.5
+    },
+    "openaec::calc::price": {
+     "total": 0
+    },
+    "openaec::calc::markup": {
+     "percentage": 2.5
+    }
+   }
+  },
+  {
+   "path": "rij-staart_risico",
+   "attributes": {
+    "bsi::ifc::class": {
+     "code": "IfcCostItem",
+     "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+    },
+    "openaec::label": "staart_risico",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "staart_risico",
+    "openaec::calc::ifcGuid": "0000000000000000000061",
+    "openaec::calc::estimateLine": {
+     "id": "rij/staart_risico",
+     "kind": "markupRisk",
+     "sortOrder": 111,
+     "unit": "%",
+     "quantity": 2.5
+    },
+    "openaec::calc::price": {
+     "total": 0
+    },
+    "openaec::calc::markup": {
+     "percentage": 2.5
+    }
+   }
+  },
+  {
+   "path": "rij-staart_winst",
+   "attributes": {
+    "bsi::ifc::class": {
+     "code": "IfcCostItem",
+     "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+    },
+    "openaec::label": "staart_winst",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "staart_winst",
+    "openaec::calc::ifcGuid": "0000000000000000000062",
+    "openaec::calc::estimateLine": {
+     "id": "rij/staart_winst",
+     "kind": "markupProfit",
+     "sortOrder": 112,
+     "unit": "%",
+     "quantity": 2.5
+    },
+    "openaec::calc::price": {
+     "total": 0
+    },
+    "openaec::calc::markup": {
+     "percentage": 2.5
+    }
+   }
+  },
+  {
+   "path": "rij-staart_verzekering",
+   "attributes": {
+    "bsi::ifc::class": {
+     "code": "IfcCostItem",
+     "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+    },
+    "openaec::label": "staart_verzekering",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "staart_verzekering",
+    "openaec::calc::ifcGuid": "0000000000000000000063",
+    "openaec::calc::estimateLine": {
+     "id": "rij/staart_verzekering",
+     "kind": "markupInsurance",
+     "sortOrder": 113,
+     "unit": "%",
+     "quantity": 2.5
+    },
+    "openaec::calc::price": {
+     "total": 0
+    },
+    "openaec::calc::markup": {
+     "percentage": 2.5
+    }
+   }
+  },
+  {
+   "path": "rij-staart_btw",
+   "attributes": {
+    "bsi::ifc::class": {
+     "code": "IfcCostItem",
+     "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+    },
+    "openaec::label": "staart_btw",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "staart_btw",
+    "openaec::calc::ifcGuid": "0000000000000000000064",
+    "openaec::calc::estimateLine": {
+     "id": "rij/staart_btw",
+     "kind": "vat",
+     "sortOrder": 114,
+     "unit": "%",
+     "quantity": 2.5
+    },
+    "openaec::calc::price": {
+     "total": 0
+    },
+    "openaec::calc::markup": {
+     "percentage": 2.5
+    }
+   }
+  },
+  {
+   "path": "rij-staart_btw_laag",
+   "attributes": {
+    "bsi::ifc::class": {
+     "code": "IfcCostItem",
+     "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+    },
+    "openaec::label": "staart_btw_laag",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "staart_btw_laag",
+    "openaec::calc::ifcGuid": "0000000000000000000065",
+    "openaec::calc::estimateLine": {
+     "id": "rij/staart_btw_laag",
+     "kind": "vatLow",
+     "sortOrder": 115,
+     "unit": "%",
+     "quantity": 2.5
+    },
+    "openaec::calc::price": {
+     "total": 0
+    },
+    "openaec::calc::markup": {
+     "percentage": 2.5
+    }
+   }
+  },
+  {
+   "path": "offerte-1",
+   "attributes": {
+    "bsi::ifc::class": {
+     "code": "IfcDocumentInformation",
+     "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcDocumentInformation"
+    },
+    "openaec::label": "OF-1",
+    "openaec::calc::quotation": {
+     "id": "offerte-1",
+     "kind": "private",
+     "number": "OF-1",
+     "date": "2026-12-22",
+     "validityDays": 30,
+     "recipient": {
+      "name": "De Vries",
+      "address": "Straat 1",
+      "postalCode": "1234 AB",
+      "city": "Zwijndrecht"
+     },
+     "coverLetter": "Geachte",
+     "sections": [
+      {
+       "id": "s1",
+       "title": "Techniek",
+       "kind": "technical",
+       "chapter": "hoofdstuk-1",
+       "text": "Tekst",
+       "items": [
+        {
+         "id": "si1",
+         "part": "Vloer",
+         "description": "Betonvloer",
+         "costItem": "rij-tekstregel",
+         "properties": [
+          {
+           "id": "pr1",
+           "name": "Dikte",
+           "value": "200",
+           "unit": "mm"
+          },
+          {
+           "id": "pr2",
+           "name": "Kleur",
+           "value": ""
+          }
+         ],
+         "layers": [
+          {
+           "id": "l1",
+           "material": "PIR",
+           "thicknessMm": 100,
+           "function": "insulation"
+          }
+         ],
+         "priceOverride": 0,
+         "pricePerUnit": 12,
+         "priceUnit": "m²",
+         "selected": true,
+         "images": [
+          {
+           "id": "img-1",
+           "file": "gevel.png",
+           "thumbnailDataUrl": "iVBORw0KGgo=",
+           "caption": "Gevel",
+           "widthMm": 80
+          }
+         ],
+         "subItems": [
+          "a",
+          "b"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "s2",
+       "title": "",
+       "kind": "additionalWork",
+       "text": "",
+       "items": []
+      }
+     ],
+     "paymentTerms": [
+      {
+       "id": "b1",
+       "description": "Start",
+       "percentage": 40,
+       "notes": ""
+      }
+     ],
+     "guarantees": [
+      {
+       "id": "g1",
+       "part": "Dak",
+       "term": "10 jaar",
+       "notes": "",
+       "costItems": [
+        "post-1",
+        "verwijderde-post"
+       ]
+      }
+     ],
+     "conditions": "AVA",
+     "signatories": [
+      {
+       "name": "Jan",
+       "role": "Directeur",
+       "email": "jan@example.org",
+       "phone": "010"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "path": "pdf-1",
+   "attributes": {
+    "bsi::ifc::class": {
+     "code": "IfcDocumentInformation",
+     "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcDocumentInformation"
+    },
+    "openaec::label": "plattegrond.pdf",
+    "openaec::calc::pdfSource": {
+     "id": "pdf-1",
+     "fileName": "plattegrond.pdf",
+     "dataBase64": "JVBERi0=",
+     "pageScales": [
+      {
+       "page": "1",
+       "mmPerPoint": 35.28
+      },
+      {
+       "page": "2",
+       "mmPerPoint": 17.6
+      }
+     ],
+     "measurements": [
+      {
+       "id": "m-1",
+       "label": "Vloer",
+       "kind": "area",
+       "page": 2,
+       "value": 12.5,
+       "points": [
+        {
+         "x": 0,
+         "y": 1.5
+        },
+        {
+         "x": 10,
+         "y": 0
+        }
+       ],
+       "origin": "open-pdf-studio",
+       "annotation": "a-1",
+       "originalAnnotation": {
+        "type": "polygon",
+        "nested": [
+         1,
+         null,
+         {
+          "x": "y"
+         }
+        ]
+       },
+       "verified": true
+      }
+     ],
+     "revision": {
+      "label": "B",
+      "previous": "pdf-0",
+      "importedAt": "2026-12-02T00:00:00.000Z"
+     }
+    }
+   }
+  },
+  {
+   "path": "model-1",
+   "attributes": {
+    "openaec::label": "woning.ifc",
+    "openaec::calc::takeoffModel": {
+     "id": "model-1",
+     "fileName": "woning.ifc",
+     "elements": [
+      {
+       "id": "model-1:12",
+       "expressId": 12,
+       "globalId": "0000000000000000000007",
+       "name": "Wand",
+       "class": "IfcWall",
+       "quantities": [
+        {
+         "key": "Qto/NetVolume",
+         "label": "Qto · NetVolume",
+         "kind": "volume",
+         "value": 2.1,
+         "unit": "m³"
+        }
+       ]
+      }
+     ],
+     "revision": {
+      "label": "v2",
+      "importedAt": "2026-12-02T00:00:00.000Z"
+     }
+    }
+   }
+  },
+  {
+   "path": "exchange",
+   "children": {
+    "item 21": "exchange-hoofdstuk-1"
+   },
+   "attributes": {
+    "openaec::label": "computo.xpwe",
+    "openaec::calc::exchangeSource": {
+     "version": 1,
+     "format": "xpwe",
+     "sourceXml": "<PweDocumento/>",
+     "fileName": "computo.xpwe",
+     "directCostsOnly": true,
+     "references": [
+      {
+       "item": "post-1",
+       "reference": "1.1"
+      }
+     ],
+     "schedule": {
+      "name": "Computo",
+      "currency": "EUR"
+     }
+    }
+   }
+  },
+  {
+   "path": "exchange-hoofdstuk-1",
+   "children": {
+    "21.01": "exchange-post-1"
+   },
+   "attributes": {
+    "openaec::label": "21 Betonwerk",
+    "bsi::ifc::prop::Name": "21",
+    "bsi::ifc::prop::Description": "Betonwerk",
+    "openaec::calc::ifcGuid": "0000000000000000000001",
+    "openaec::calc::estimateLine": {
+     "id": "hoofdstuk-1",
+     "kind": "chapter",
+     "sortOrder": 0,
+     "unit": "st"
+    },
+    "openaec::calc::price": {
+     "total": 0
+    }
+   }
+  },
+  {
+   "path": "exchange-post-1",
+   "attributes": {
+    "openaec::label": "7 Beton storten\nC30/37, \"ruw\" ≤ 5 mm",
+    "bsi::ifc::prop::Name": "21.01",
+    "bsi::ifc::prop::Description": "Beton storten\nC30/37, \"ruw\" ≤ 5 mm",
+    "openaec::calc::ifcGuid": "0000000000000000000002",
+    "openaec::calc::estimateLine": {
+     "id": "post-1",
+     "kind": "item",
+     "sortOrder": 1,
+     "number": "7",
+     "unit": "m³",
+     "quantity": 12.5,
+     "vatRate": "low",
+     "settlement": "fictitious",
+     "variant": "variant-b",
+     "priceArticle": "lib-1",
+     "notes": "Let op: <pomp> nodig",
+     "collapsed": true
+    },
+    "openaec::calc::price": {
+     "material": 0,
+     "labour": 43.21,
+     "unitPrice": 101.1,
+     "total": 1263.75
+    },
+    "openaec::calc::resource": {
+     "kind": "equipment",
+     "norm": 1.1,
+     "productionCapacity": 2,
+     "legacyDivisor": 3,
+     "resourceUnitPrice": 4.4,
+     "percentageOf": "roundedSubtotal",
+     "labourRateGroup": "C",
+     "labourRate": 51.5
+    },
+    "openaec::calc::markup": {
+     "percentage": 0,
+     "base": "directCosts",
+     "targetAmount": 1000,
+     "fixedAmount": -5,
+     "roundingStep": 10,
+     "vatBase": 0,
+     "breakdown": {
+      "labour": 1,
+      "material": 2,
+      "equipment": 3,
+      "provisional": 4,
+      "subcontract": 5,
+      "base": 6,
+      "amount": 7,
+      "runningTotal": 8
+     }
+    },
+    "openaec::calc::quantitySource": {
+     "link": {
+      "source": "spreadsheet",
+      "sheet": "blad-1",
+      "cell": "B2"
+     },
+     "origin": {
+      "source": "pdf",
+      "label": "Vloer",
+      "sources": [
+       {
+        "id": "pdf-1",
+        "name": "plattegrond.pdf",
+        "page": 2,
+        "measurement": "m-1",
+        "expressIds": [
+         1,
+         2
+        ],
+        "quantityKey": "Qto/Area"
+       }
+      ],
+      "formula": "2 × 6,25",
+      "value": 12.5,
+      "unit": "m²",
+      "capturedAt": "2026-12-02T09:00:00.000Z",
+      "verified": false
+     },
+     "excel": {
+      "file": "C:\\calc\\blad.xlsx",
+      "sheet": "Blad 1",
+      "cell": "B2"
+     }
+    },
+    "openaec::calc::measurements": {
+     "lines": [
+      {
+       "id": "r1",
+       "description": "As A",
+       "count": 2,
+       "length": 5,
+       "height": 1.25,
+       "extraValues": [
+        {
+         "column": "e",
+         "value": 1.05
+        },
+        {
+         "column": "h",
+         "value": 0
+        }
+       ],
+       "formulas": [
+        {
+         "column": "count",
+         "formula": "=1+1"
+        },
+        {
+         "column": "e",
+         "formula": "{r:r1:length}/5"
+        }
+       ],
+       "result": 0
+      },
+      {
+       "id": "r2",
+       "description": "",
+       "extraValues": [],
+       "formulas": [],
+       "expression": "a*b/2",
+       "result": 0
+      },
+      {
+       "id": "r3",
+       "description": "Tussen",
+       "subtotal": "cumulative",
+       "result": 0
+      },
+      {
+       "id": "r4",
+       "description": "Zaagverlies",
+       "count": 0.1,
+       "length": 12.5,
+       "surchargePercentage": 10,
+       "result": 1.25
+      }
+     ],
+     "extraColumns": [
+      {
+       "column": "e",
+       "name": "verlies"
+      },
+      {
+       "column": "h",
+       "name": "stuks per m"
+      }
+     ],
+     "collapsed": true
+    },
+    "openaec::calc::priceSource": {
+     "priceArticle": "art-1",
+     "catalogue": "cat",
+     "catalogueVersion": "2026",
+     "source": "Prijslijst",
+     "currency": "EUR",
+     "unit": "m³",
+     "price": 99,
+     "appliedAt": "2026-12-01T10:00:00.000Z",
+     "locked": true
+    },
+    "openaec::calc::textStyle": {
+     "bold": true,
+     "italic": false,
+     "underline": true,
+     "align": "center",
+     "size": 14
+    },
+    "openaec::calc::history": [
+     {
+      "field": "estimateLine.quantity",
+      "new": {
+       "number": 12.5
+      },
+      "timestamp": "2026-12-03T08:00:00.000Z",
+      "user": "test"
+     },
+     {
+      "field": "description",
+      "old": {
+       "text": ""
+      },
+      "new": {
+       "text": "Beton"
+      },
+      "timestamp": "2026-12-03T08:01:00.000Z",
+      "user": "test"
+     },
+     {
+      "field": "textStyle.bold",
+      "old": {
+       "flag": false
+      },
+      "new": {
+       "flag": true
+      },
+      "timestamp": "2026-12-03T08:02:00.000Z",
+      "user": "test"
+     }
+    ]
+   }
+  },
+  {
+   "path": "begroting-1-company",
+   "attributes": {
+    "bsi::ifc::class": {
+     "code": "IfcOrganization",
+     "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcOrganization"
+    },
+    "openaec::label": "Bouwbedrijf",
+    "openaec::calc::company": {
+     "name": "Bouwbedrijf",
+     "postalAddress": "Postbus 1",
+     "postalCode": "1234 AB",
+     "postalCity": "Zwijndrecht",
+     "visitAddress": "Straat 1",
+     "visitCity": "Zwijndrecht",
+     "phone": "010",
+     "email": "info@example.org",
+     "logoLeftDataUrl": "data:image/png;base64,iVBORw0KGgo="
+    }
+   }
+  },
+  {
+   "path": "blad-1",
+   "attributes": {
+    "openaec::label": "Hoeveelheden",
+    "openaec::calc::spreadsheet": {
+     "id": "blad/1",
+     "name": "Hoeveelheden",
+     "columns": 12,
+     "rows": 60,
+     "cells": [
+      {
+       "cell": "B2",
+       "value": "=2*6.25",
+       "result": 12.5,
+       "format": "number",
+       "bold": true,
+       "italic": false,
+       "align": "right",
+       "decimals": 1,
+       "fontSize": 12,
+       "borders": {
+        "top": {
+         "style": "solid",
+         "width": 2,
+         "color": "#000000"
+        },
+        "left": {
+         "style": "dashed",
+         "width": 1,
+         "color": "#111111"
+        }
+       }
+      },
+      {
+       "cell": "A1",
+       "value": ""
+      }
+     ],
+     "rowColors": [
+      {
+       "row": 4,
+       "color": "#ffff00"
+      }
+     ],
+     "columnWidths": [
+      {
+       "column": "A",
+       "width": 120.5
+      }
+     ],
+     "zoom": 1.25
+    }
+   }
+  },
+  {
+   "path": "blad-2",
+   "attributes": {
+    "openaec::label": "Leeg",
+    "openaec::calc::spreadsheet": {
+     "id": "blad-2",
+     "name": "Leeg",
+     "columns": 10,
+     "rows": 50,
+     "cells": []
+    }
+   }
+  },
+  {
+   "path": "snapshot-1",
+   "children": {
+    "CostSchedules": "snapshot-1-begroting-1",
+    "Quotation": "snapshot-1-offerte-1",
+    "Drawing-1": "snapshot-1-pdf-1",
+    "Model-1": "snapshot-1-model-1",
+    "ExchangeSource": "snapshot-1-exchange"
+   },
+   "attributes": {
+    "openaec::label": "Versie 1",
+    "openaec::calc::snapshot": {
+     "id": "snap-1",
+     "label": "Versie 1",
+     "timestamp": "2026-12-10T00:00:00.000Z",
+     "kind": "sent",
+     "notes": "Naar klant",
+     "totalExclVat": 1234.56
+    },
+    "openaec::calc::ifcGuid": "0000000000000000000099",
+    "openaec::calc::project": {
+     "name": "",
+     "number": "2026-01",
+     "client": "Opdrachtgever",
+     "author": "Calculator",
+     "country": "MX",
+     "keyFigures": [
+      {
+       "id": "p1",
+       "name": "BVO",
+       "unit": "m²",
+       "standard": true
+      },
+      {
+       "id": "p2",
+       "name": "Verdiepingen",
+       "value": 3,
+       "unit": "st"
+      }
+     ],
+     "details": {
+      "projectType": "woning",
+      "architect": "Architect",
+      "location": "Zwijndrecht",
+      "constructionMethod": "houtbouw",
+      "drawingType": "DO",
+      "renderings": [
+       {
+        "id": "img-1",
+        "file": "gevel.png",
+        "thumbnailDataUrl": "iVBORw0KGgo=",
+        "caption": "Gevel",
+        "widthMm": 80
+       }
+      ],
+      "photos": [
+       {
+        "id": "img-2",
+        "thumbnailDataUrl": ""
+       }
+      ],
+      "salutation": "fam",
+      "salutationName": "De Vries"
+     }
+    },
+    "openaec::calc::contract": {
+     "contractor": "Aannemer",
+     "number": "C-1",
+     "date": "2026-11-01",
+     "retentionPercentage": 5,
+     "advancePayment": 1000
+    }
+   }
+  },
+  {
+   "path": "snapshot-1-begroting-1",
+   "children": {
+    "item 21": "snapshot-1-hoofdstuk-1",
+    "controlItem": "snapshot-1-rij-bewakingspost",
+    "text": "snapshot-1-rij-tekstregel",
+    "blankLine": "snapshot-1-rij-witregel",
+    "markupSiteCosts": "snapshot-1-rij-staart_ukk",
+    "markupOverheads": "snapshot-1-rij-staart_ak",
+    "markupProfitAndRisk": "snapshot-1-rij-staart_wr",
+    "rounding": "snapshot-1-rij-staart_afronding",
+    "markupSubcontractOverheads": "snapshot-1-rij-staart_ak_oa",
+    "markupGeneralOverheads": "snapshot-1-rij-staart_abk",
+    "markupGuarantees": "snapshot-1-rij-staart_garanties",
+    "markupPreparationAndManagement": "snapshot-1-rij-staart_wvpm",
+    "markupRisk": "snapshot-1-rij-staart_risico",
+    "markupProfit": "snapshot-1-rij-staart_winst",
+    "markupInsurance": "snapshot-1-rij-staart_verzekering",
+    "vat": "snapshot-1-rij-staart_btw",
+    "vatLow": "snapshot-1-rij-staart_btw_laag"
+   },
+   "attributes": {
+    "openaec::label": "Begroting / versie 2",
+    "bsi::ifc::prop::Name": "Begroting / versie 2",
+    "bsi::ifc::prop::Description": "Omschrijving",
+    "openaec::calc::schedule": {
+     "id": "begroting-1",
+     "status": "revised",
+     "kind": "tender",
+     "currency": "MXN",
+     "date": "2026-12-22",
+     "directCostsOnly": false,
+     "priceCountry": "ES",
+     "priceLibraries": [
+      "country",
+      "own:1"
+     ]
+    },
+    "openaec::calc::rates": {
+     "labourRates": [
+      {
+       "group": "A",
+       "rate": 64
+      },
+      {
+       "group": "B",
+       "rate": 43.5
+      },
+      {
+       "group": "D",
+       "rate": 0
+      }
+     ]
+    },
+    "openaec::calc::legacyMarkups": {
+     "first": 6,
+     "third": 5.5
+    },
+    "openaec::calc::decimals": {
+     "prices": {
+      "line": 3,
+      "unitPrice": 2,
+      "total": 0
+     },
+     "measurements": 0
+    },
+    "openaec::calc::variants": {
+     "variants": [
+      {
+       "id": "main",
+       "name": "main"
+      },
+      {
+       "id": "variant-b",
+       "name": "Variant B",
+       "parent": "main",
+       "color": "#ff0000"
+      }
+     ],
+     "enabled": true,
+     "active": "variant-b"
+    },
+    "openaec::calc::changeTracking": {
+     "since": "2026-12-01T00:00:00.000Z",
+     "highlight": "cell"
+    },
+    "openaec::calc::reportSettings": {
+     "logoSet": "custom",
+     "showChanges": true,
+     "chapterTotalsOnly": false,
+     "showSettlement": false,
+     "amountsOnSubtotalsOnly": true,
+     "headerHeightMm": 9.5,
+     "headerLineColor": "#D97706"
+    },
+    "openaec::calc::importedMarkups": [
+     {
+      "label": "AK",
+      "percentage": 6,
+      "labour": 1,
+      "equipment": 2,
+      "subcontract": 0,
+      "base": 100,
+      "amount": 6,
+      "runningTotal": 106,
+      "sourceType": 3
+     }
+    ],
+    "openaec::calc::gaebSource": {
+     "version": 1,
+     "sourceXml": "<GAEB/>",
+     "fileName": "lv.x83",
+     "references": [
+      {
+       "item": "post-1",
+       "reference": "01.02.0030"
+      }
+     ]
+    },
+    "openaec::calc::takeoff": {
+     "entries": [
+      {
+       "id": "f-1",
+       "label": "Wanden",
+       "model": "snapshot-1-model-1",
+       "expressIds": [
+        12
+       ],
+       "quantityKey": "Qto/NetVolume",
+       "volume": 2.1,
+       "area": 0,
+       "length": 1,
+       "count": 1
+      }
+     ]
+    },
+    "openaec::calc::pdfWorkspace": {
+     "version": 1,
+     "active": "snapshot-1-pdf-1"
+    }
+   }
+  },
+  {
+   "path": "snapshot-1-hoofdstuk-1",
+   "children": {
+    "21.01": "snapshot-1-post-1"
+   },
+   "attributes": {
+    "openaec::label": "21 Betonwerk",
+    "bsi::ifc::prop::Name": "21",
+    "bsi::ifc::prop::Description": "Betonwerk",
+    "openaec::calc::ifcGuid": "0000000000000000000001",
+    "openaec::calc::estimateLine": {
+     "id": "hoofdstuk-1",
+     "kind": "chapter",
+     "sortOrder": 0,
+     "unit": "st"
+    },
+    "openaec::calc::price": {
+     "total": 0
+    }
+   }
+  },
+  {
+   "path": "snapshot-1-post-1",
+   "children": {
+    "item 10": "snapshot-1-regel-0",
+    "item 2": "snapshot-1-regel-1",
+    "item 2_2": "snapshot-1-regel-2",
+    "item __proto__": "snapshot-1-regel-3",
+    "resource": "snapshot-1-regel-4"
+   },
+   "attributes": {
+    "openaec::label": "7 Beton storten\nC30/37, \"ruw\" ≤ 5 mm",
+    "bsi::ifc::prop::Name": "21.01",
+    "bsi::ifc::prop::Description": "Beton storten\nC30/37, \"ruw\" ≤ 5 mm",
+    "openaec::calc::ifcGuid": "0000000000000000000002",
+    "openaec::calc::estimateLine": {
+     "id": "post-1",
+     "kind": "item",
+     "sortOrder": 1,
+     "number": "7",
+     "unit": "m³",
+     "quantity": 12.5,
+     "vatRate": "low",
+     "settlement": "fictitious",
+     "variant": "variant-b",
+     "priceArticle": "lib-1",
+     "notes": "Let op: <pomp> nodig",
+     "collapsed": true
+    },
+    "openaec::calc::price": {
+     "material": 0,
+     "labour": 43.21,
+     "unitPrice": 101.1,
+     "total": 1263.75
+    },
+    "openaec::calc::resource": {
+     "kind": "equipment",
+     "norm": 1.1,
+     "productionCapacity": 2,
+     "legacyDivisor": 3,
+     "resourceUnitPrice": 4.4,
+     "percentageOf": "roundedSubtotal",
+     "labourRateGroup": "C",
+     "labourRate": 51.5
+    },
+    "openaec::calc::markup": {
+     "percentage": 0,
+     "base": "directCosts",
+     "targetAmount": 1000,
+     "fixedAmount": -5,
+     "roundingStep": 10,
+     "vatBase": 0,
+     "breakdown": {
+      "labour": 1,
+      "material": 2,
+      "equipment": 3,
+      "provisional": 4,
+      "subcontract": 5,
+      "base": 6,
+      "amount": 7,
+      "runningTotal": 8
+     }
+    },
+    "openaec::calc::quantitySource": {
+     "link": {
+      "source": "spreadsheet",
+      "sheet": "blad-1",
+      "cell": "B2"
+     },
+     "origin": {
+      "source": "pdf",
+      "label": "Vloer",
+      "sources": [
+       {
+        "id": "pdf-1",
+        "name": "plattegrond.pdf",
+        "page": 2,
+        "measurement": "m-1",
+        "expressIds": [
+         1,
+         2
+        ],
+        "quantityKey": "Qto/Area"
+       }
+      ],
+      "formula": "2 × 6,25",
+      "value": 12.5,
+      "unit": "m²",
+      "capturedAt": "2026-12-02T09:00:00.000Z",
+      "verified": false
+     },
+     "excel": {
+      "file": "C:\\calc\\blad.xlsx",
+      "sheet": "Blad 1",
+      "cell": "B2"
+     }
+    },
+    "openaec::calc::measurements": {
+     "lines": [
+      {
+       "id": "r1",
+       "description": "As A",
+       "count": 2,
+       "length": 5,
+       "height": 1.25,
+       "extraValues": [
+        {
+         "column": "e",
+         "value": 1.05
+        },
+        {
+         "column": "h",
+         "value": 0
+        }
+       ],
+       "formulas": [
+        {
+         "column": "count",
+         "formula": "=1+1"
+        },
+        {
+         "column": "e",
+         "formula": "{r:r1:length}/5"
+        }
+       ],
+       "result": 0
+      },
+      {
+       "id": "r2",
+       "description": "",
+       "extraValues": [],
+       "formulas": [],
+       "expression": "a*b/2",
+       "result": 0
+      },
+      {
+       "id": "r3",
+       "description": "Tussen",
+       "subtotal": "cumulative",
+       "result": 0
+      },
+      {
+       "id": "r4",
+       "description": "Zaagverlies",
+       "count": 0.1,
+       "length": 12.5,
+       "surchargePercentage": 10,
+       "result": 1
+      }
+     ],
+     "extraColumns": [
+      {
+       "column": "e",
+       "name": "verlies"
+      },
+      {
+       "column": "h",
+       "name": "stuks per m"
+      }
+     ],
+     "collapsed": true
+    },
+    "openaec::calc::priceSource": {
+     "priceArticle": "art-1",
+     "catalogue": "cat",
+     "catalogueVersion": "2026",
+     "source": "Prijslijst",
+     "currency": "EUR",
+     "unit": "m³",
+     "price": 99,
+     "appliedAt": "2026-12-01T10:00:00.000Z",
+     "locked": true
+    },
+    "openaec::calc::textStyle": {
+     "bold": true,
+     "italic": false,
+     "underline": true,
+     "align": "center",
+     "size": 14
+    },
+    "openaec::calc::history": [
+     {
+      "field": "estimateLine.quantity",
+      "new": {
+       "number": 12.5
+      },
+      "timestamp": "2026-12-03T08:00:00.000Z",
+      "user": "test"
+     },
+     {
+      "field": "description",
+      "old": {
+       "text": ""
+      },
+      "new": {
+       "text": "Beton"
+      },
+      "timestamp": "2026-12-03T08:01:00.000Z",
+      "user": "test"
+     },
+     {
+      "field": "textStyle.bold",
+      "old": {
+       "flag": false
+      },
+      "new": {
+       "flag": true
+      },
+      "timestamp": "2026-12-03T08:02:00.000Z",
+      "user": "test"
+     }
+    ]
+   }
+  },
+  {
+   "path": "snapshot-1-regel-0",
+   "attributes": {
+    "openaec::label": "10 Regel 0",
+    "bsi::ifc::prop::Name": "10",
+    "bsi::ifc::prop::Description": "Regel 0",
+    "openaec::calc::ifcGuid": "0000000000000000000010",
+    "openaec::calc::estimateLine": {
+     "id": "regel-0",
+     "kind": "resource",
+     "sortOrder": 0,
+     "unit": "st",
+     "quantity": 0
+    },
+    "openaec::calc::price": {
+     "total": 0,
+     "sumOfUnitPrices": 3
+    },
+    "openaec::calc::quantitySource": {
+     "link": {
+      "source": "pdf",
+      "measurement": "m-1",
+      "measure": "sumOfAreas"
+     }
+    }
+   }
+  },
+  {
+   "path": "snapshot-1-regel-1",
+   "attributes": {
+    "openaec::label": "2 Regel 1",
+    "bsi::ifc::prop::Name": "2",
+    "bsi::ifc::prop::Description": "Regel 1",
+    "openaec::calc::ifcGuid": "0000000000000000000011",
+    "openaec::calc::estimateLine": {
+     "id": "regel-1",
+     "kind": "resource",
+     "sortOrder": 1,
+     "unit": "st",
+     "quantity": 1
+    },
+    "openaec::calc::price": {
+     "total": 3
+    },
+    "openaec::calc::quantitySource": {
+     "link": {
+      "source": "ifc",
+      "takeoffEntry": "f-1",
+      "modelQuantity": "volume"
+     }
+    }
+   }
+  },
+  {
+   "path": "snapshot-1-regel-2",
+   "attributes": {
+    "openaec::label": "2 Regel 2",
+    "bsi::ifc::prop::Name": "2",
+    "bsi::ifc::prop::Description": "Regel 2",
+    "openaec::calc::ifcGuid": "0000000000000000000012",
+    "openaec::calc::estimateLine": {
+     "id": "regel-2",
+     "kind": "resource",
+     "sortOrder": 2,
+     "unit": "st",
+     "quantity": 2
+    },
+    "openaec::calc::price": {
+     "total": 6,
+     "sumOfUnitPrices": 3
+    },
+    "openaec::calc::quantitySource": {
+     "link": {
+      "source": "spreadsheet",
+      "sheet": "verdwenen-blad",
+      "cell": "A1"
+     }
+    }
+   }
+  },
+  {
+   "path": "snapshot-1-regel-3",
+   "attributes": {
+    "openaec::label": "__proto__ Regel 3",
+    "bsi::ifc::prop::Name": "__proto__",
+    "bsi::ifc::prop::Description": "Regel 3",
+    "openaec::calc::ifcGuid": "0000000000000000000013",
+    "openaec::calc::estimateLine": {
+     "id": "regel-3",
+     "kind": "resource",
+     "sortOrder": 3,
+     "unit": "st",
+     "quantity": 3
+    },
+    "openaec::calc::price": {
+     "total": 9,
+     "sumOfUnitPrices": 3
+    }
+   }
+  },
+  {
+   "path": "snapshot-1-regel-4",
+   "attributes": {
+    "openaec::label": "Regel 4",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "Regel 4",
+    "openaec::calc::ifcGuid": "0000000000000000000014",
+    "openaec::calc::estimateLine": {
+     "id": "regel-4",
+     "kind": "resource",
+     "sortOrder": 4,
+     "unit": "st",
+     "quantity": 4
+    },
+    "openaec::calc::price": {
+     "total": 12,
+     "sumOfUnitPrices": 3
+    }
+   }
+  },
+  {
+   "path": "snapshot-1-rij-bewakingspost",
+   "attributes": {
+    "openaec::label": "bewakingspost",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "bewakingspost",
+    "openaec::calc::ifcGuid": "0000000000000000000050",
+    "openaec::calc::estimateLine": {
+     "id": "rij/bewakingspost",
+     "kind": "controlItem",
+     "sortOrder": 100,
+     "unit": "st"
+    },
+    "openaec::calc::price": {
+     "total": 0
+    }
+   }
+  },
+  {
+   "path": "snapshot-1-rij-tekstregel",
+   "attributes": {
+    "openaec::label": "tekstregel",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "tekstregel",
+    "openaec::calc::ifcGuid": "0000000000000000000051",
+    "openaec::calc::estimateLine": {
+     "id": "rij/tekstregel",
+     "kind": "text",
+     "sortOrder": 101,
+     "unit": "st"
+    },
+    "openaec::calc::price": {
+     "total": 0
+    }
+   }
+  },
+  {
+   "path": "snapshot-1-rij-witregel",
+   "attributes": {
+    "openaec::label": "witregel",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "witregel",
+    "openaec::calc::ifcGuid": "0000000000000000000052",
+    "openaec::calc::estimateLine": {
+     "id": "rij/witregel",
+     "kind": "blankLine",
+     "sortOrder": 102,
+     "unit": "st"
+    },
+    "openaec::calc::price": {
+     "total": 0
+    }
+   }
+  },
+  {
+   "path": "snapshot-1-rij-staart_ukk",
+   "attributes": {
+    "openaec::label": "staart_ukk",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "staart_ukk",
+    "openaec::calc::ifcGuid": "0000000000000000000053",
+    "openaec::calc::estimateLine": {
+     "id": "rij/staart_ukk",
+     "kind": "markupSiteCosts",
+     "sortOrder": 103,
+     "unit": "%",
+     "quantity": 2.5
+    },
+    "openaec::calc::price": {
+     "total": 0
+    },
+    "openaec::calc::markup": {
+     "percentage": 2.5
+    }
+   }
+  },
+  {
+   "path": "snapshot-1-rij-staart_ak",
+   "attributes": {
+    "openaec::label": "staart_ak",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "staart_ak",
+    "openaec::calc::ifcGuid": "0000000000000000000054",
+    "openaec::calc::estimateLine": {
+     "id": "rij/staart_ak",
+     "kind": "markupOverheads",
+     "sortOrder": 104,
+     "unit": "%",
+     "quantity": 2.5
+    },
+    "openaec::calc::price": {
+     "total": 0
+    },
+    "openaec::calc::markup": {
+     "percentage": 2.5
+    }
+   }
+  },
+  {
+   "path": "snapshot-1-rij-staart_wr",
+   "attributes": {
+    "openaec::label": "staart_wr",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "staart_wr",
+    "openaec::calc::ifcGuid": "0000000000000000000055",
+    "openaec::calc::estimateLine": {
+     "id": "rij/staart_wr",
+     "kind": "markupProfitAndRisk",
+     "sortOrder": 105,
+     "unit": "%",
+     "quantity": 2.5
+    },
+    "openaec::calc::price": {
+     "total": 0
+    },
+    "openaec::calc::markup": {
+     "percentage": 2.5
+    }
+   }
+  },
+  {
+   "path": "snapshot-1-rij-staart_afronding",
+   "attributes": {
+    "openaec::label": "staart_afronding",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "staart_afronding",
+    "openaec::calc::ifcGuid": "0000000000000000000056",
+    "openaec::calc::estimateLine": {
+     "id": "rij/staart_afronding",
+     "kind": "rounding",
+     "sortOrder": 106,
+     "unit": "%",
+     "quantity": 2.5
+    },
+    "openaec::calc::price": {
+     "total": 0
+    },
+    "openaec::calc::markup": {
+     "percentage": 2.5
+    }
+   }
+  },
+  {
+   "path": "snapshot-1-rij-staart_ak_oa",
+   "attributes": {
+    "openaec::label": "staart_ak_oa",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "staart_ak_oa",
+    "openaec::calc::ifcGuid": "0000000000000000000057",
+    "openaec::calc::estimateLine": {
+     "id": "rij/staart_ak_oa",
+     "kind": "markupSubcontractOverheads",
+     "sortOrder": 107,
+     "unit": "%",
+     "quantity": 2.5
+    },
+    "openaec::calc::price": {
+     "total": 0
+    },
+    "openaec::calc::markup": {
+     "percentage": 2.5
+    }
+   }
+  },
+  {
+   "path": "snapshot-1-rij-staart_abk",
+   "attributes": {
+    "openaec::label": "staart_abk",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "staart_abk",
+    "openaec::calc::ifcGuid": "0000000000000000000058",
+    "openaec::calc::estimateLine": {
+     "id": "rij/staart_abk",
+     "kind": "markupGeneralOverheads",
+     "sortOrder": 108,
+     "unit": "%",
+     "quantity": 2.5
+    },
+    "openaec::calc::price": {
+     "total": 0
+    },
+    "openaec::calc::markup": {
+     "percentage": 2.5
+    }
+   }
+  },
+  {
+   "path": "snapshot-1-rij-staart_garanties",
+   "attributes": {
+    "openaec::label": "staart_garanties",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "staart_garanties",
+    "openaec::calc::ifcGuid": "0000000000000000000059",
+    "openaec::calc::estimateLine": {
+     "id": "rij/staart_garanties",
+     "kind": "markupGuarantees",
+     "sortOrder": 109,
+     "unit": "%",
+     "quantity": 2.5
+    },
+    "openaec::calc::price": {
+     "total": 0
+    },
+    "openaec::calc::markup": {
+     "percentage": 2.5
+    }
+   }
+  },
+  {
+   "path": "snapshot-1-rij-staart_wvpm",
+   "attributes": {
+    "openaec::label": "staart_wvpm",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "staart_wvpm",
+    "openaec::calc::ifcGuid": "0000000000000000000060",
+    "openaec::calc::estimateLine": {
+     "id": "rij/staart_wvpm",
+     "kind": "markupPreparationAndManagement",
+     "sortOrder": 110,
+     "unit": "%",
+     "quantity": 2.5
+    },
+    "openaec::calc::price": {
+     "total": 0
+    },
+    "openaec::calc::markup": {
+     "percentage": 2.5
+    }
+   }
+  },
+  {
+   "path": "snapshot-1-rij-staart_risico",
+   "attributes": {
+    "openaec::label": "staart_risico",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "staart_risico",
+    "openaec::calc::ifcGuid": "0000000000000000000061",
+    "openaec::calc::estimateLine": {
+     "id": "rij/staart_risico",
+     "kind": "markupRisk",
+     "sortOrder": 111,
+     "unit": "%",
+     "quantity": 2.5
+    },
+    "openaec::calc::price": {
+     "total": 0
+    },
+    "openaec::calc::markup": {
+     "percentage": 2.5
+    }
+   }
+  },
+  {
+   "path": "snapshot-1-rij-staart_winst",
+   "attributes": {
+    "openaec::label": "staart_winst",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "staart_winst",
+    "openaec::calc::ifcGuid": "0000000000000000000062",
+    "openaec::calc::estimateLine": {
+     "id": "rij/staart_winst",
+     "kind": "markupProfit",
+     "sortOrder": 112,
+     "unit": "%",
+     "quantity": 2.5
+    },
+    "openaec::calc::price": {
+     "total": 0
+    },
+    "openaec::calc::markup": {
+     "percentage": 2.5
+    }
+   }
+  },
+  {
+   "path": "snapshot-1-rij-staart_verzekering",
+   "attributes": {
+    "openaec::label": "staart_verzekering",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "staart_verzekering",
+    "openaec::calc::ifcGuid": "0000000000000000000063",
+    "openaec::calc::estimateLine": {
+     "id": "rij/staart_verzekering",
+     "kind": "markupInsurance",
+     "sortOrder": 113,
+     "unit": "%",
+     "quantity": 2.5
+    },
+    "openaec::calc::price": {
+     "total": 0
+    },
+    "openaec::calc::markup": {
+     "percentage": 2.5
+    }
+   }
+  },
+  {
+   "path": "snapshot-1-rij-staart_btw",
+   "attributes": {
+    "openaec::label": "staart_btw",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "staart_btw",
+    "openaec::calc::ifcGuid": "0000000000000000000064",
+    "openaec::calc::estimateLine": {
+     "id": "rij/staart_btw",
+     "kind": "vat",
+     "sortOrder": 114,
+     "unit": "%",
+     "quantity": 2.5
+    },
+    "openaec::calc::price": {
+     "total": 0
+    },
+    "openaec::calc::markup": {
+     "percentage": 2.5
+    }
+   }
+  },
+  {
+   "path": "snapshot-1-rij-staart_btw_laag",
+   "attributes": {
+    "openaec::label": "staart_btw_laag",
+    "bsi::ifc::prop::Name": "",
+    "bsi::ifc::prop::Description": "staart_btw_laag",
+    "openaec::calc::ifcGuid": "0000000000000000000065",
+    "openaec::calc::estimateLine": {
+     "id": "rij/staart_btw_laag",
+     "kind": "vatLow",
+     "sortOrder": 115,
+     "unit": "%",
+     "quantity": 2.5
+    },
+    "openaec::calc::price": {
+     "total": 0
+    },
+    "openaec::calc::markup": {
+     "percentage": 2.5
+    }
+   }
+  },
+  {
+   "path": "snapshot-1-offerte-1",
+   "attributes": {
+    "openaec::label": "OF-1",
+    "openaec::calc::quotation": {
+     "id": "offerte-1",
+     "kind": "private",
+     "number": "OF-1",
+     "date": "2026-12-22",
+     "validityDays": 30,
+     "recipient": {
+      "name": "De Vries",
+      "address": "Straat 1",
+      "postalCode": "1234 AB",
+      "city": "Zwijndrecht"
+     },
+     "coverLetter": "Geachte",
+     "sections": [
+      {
+       "id": "s1",
+       "title": "Techniek",
+       "kind": "technical",
+       "chapter": "snapshot-1-hoofdstuk-1",
+       "text": "Tekst",
+       "items": [
+        {
+         "id": "si1",
+         "part": "Vloer",
+         "description": "Betonvloer",
+         "costItem": "snapshot-1-rij-tekstregel",
+         "properties": [
+          {
+           "id": "pr1",
+           "name": "Dikte",
+           "value": "200",
+           "unit": "mm"
+          },
+          {
+           "id": "pr2",
+           "name": "Kleur",
+           "value": ""
+          }
+         ],
+         "layers": [
+          {
+           "id": "l1",
+           "material": "PIR",
+           "thicknessMm": 100,
+           "function": "insulation"
+          }
+         ],
+         "priceOverride": 0,
+         "pricePerUnit": 12,
+         "priceUnit": "m²",
+         "selected": true,
+         "images": [
+          {
+           "id": "img-1",
+           "file": "gevel.png",
+           "thumbnailDataUrl": "iVBORw0KGgo=",
+           "caption": "Gevel",
+           "widthMm": 80
+          }
+         ],
+         "subItems": [
+          "a",
+          "b"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "s2",
+       "title": "",
+       "kind": "additionalWork",
+       "text": "",
+       "items": []
+      }
+     ],
+     "paymentTerms": [
+      {
+       "id": "b1",
+       "description": "Start",
+       "percentage": 40,
+       "notes": ""
+      }
+     ],
+     "guarantees": [
+      {
+       "id": "g1",
+       "part": "Dak",
+       "term": "10 jaar",
+       "notes": "",
+       "costItems": [
+        "snapshot-1-post-1",
+        "verwijderde-post"
+       ]
+      }
+     ],
+     "conditions": "AVA",
+     "signatories": [
+      {
+       "name": "Jan",
+       "role": "Directeur",
+       "email": "jan@example.org",
+       "phone": "010"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "path": "snapshot-1-pdf-1",
+   "attributes": {
+    "openaec::label": "plattegrond.pdf",
+    "openaec::calc::pdfSource": {
+     "id": "pdf-1",
+     "fileName": "plattegrond.pdf",
+     "dataBase64": "JVBERi0=",
+     "pageScales": [
+      {
+       "page": "1",
+       "mmPerPoint": 35.28
+      },
+      {
+       "page": "2",
+       "mmPerPoint": 17.6
+      }
+     ],
+     "measurements": [
+      {
+       "id": "m-1",
+       "label": "Vloer",
+       "kind": "area",
+       "page": 2,
+       "value": 12.5,
+       "points": [
+        {
+         "x": 0,
+         "y": 1.5
+        },
+        {
+         "x": 10,
+         "y": 0
+        }
+       ],
+       "origin": "open-pdf-studio",
+       "annotation": "a-1",
+       "originalAnnotation": {
+        "type": "polygon",
+        "nested": [
+         1,
+         null,
+         {
+          "x": "y"
+         }
+        ]
+       },
+       "verified": true
+      }
+     ],
+     "revision": {
+      "label": "B",
+      "previous": "pdf-0",
+      "importedAt": "2026-12-02T00:00:00.000Z"
+     }
+    }
+   }
+  },
+  {
+   "path": "snapshot-1-model-1",
+   "attributes": {
+    "openaec::label": "woning.ifc",
+    "openaec::calc::takeoffModel": {
+     "id": "model-1",
+     "fileName": "woning.ifc",
+     "elements": [
+      {
+       "id": "model-1:12",
+       "expressId": 12,
+       "globalId": "0000000000000000000007",
+       "name": "Wand",
+       "class": "IfcWall",
+       "quantities": [
+        {
+         "key": "Qto/NetVolume",
+         "label": "Qto · NetVolume",
+         "kind": "volume",
+         "value": 2.1,
+         "unit": "m³"
+        }
+       ]
+      }
+     ],
+     "revision": {
+      "label": "v2",
+      "importedAt": "2026-12-02T00:00:00.000Z"
+     }
+    }
+   }
+  },
+  {
+   "path": "snapshot-1-exchange",
+   "children": {
+    "item 21": "snapshot-1-exchange-hoofdstuk-1"
+   },
+   "attributes": {
+    "openaec::label": "computo.xpwe",
+    "openaec::calc::exchangeSource": {
+     "version": 1,
+     "format": "xpwe",
+     "sourceXml": "<PweDocumento/>",
+     "fileName": "computo.xpwe",
+     "directCostsOnly": true,
+     "references": [
+      {
+       "item": "post-1",
+       "reference": "1.1"
+      }
+     ],
+     "schedule": {
+      "name": "Computo",
+      "currency": "EUR"
+     }
+    }
+   }
+  },
+  {
+   "path": "snapshot-1-exchange-hoofdstuk-1",
+   "children": {
+    "21.01": "snapshot-1-exchange-post-1"
+   },
+   "attributes": {
+    "openaec::label": "21 Betonwerk",
+    "bsi::ifc::prop::Name": "21",
+    "bsi::ifc::prop::Description": "Betonwerk",
+    "openaec::calc::ifcGuid": "0000000000000000000001",
+    "openaec::calc::estimateLine": {
+     "id": "hoofdstuk-1",
+     "kind": "chapter",
+     "sortOrder": 0,
+     "unit": "st"
+    },
+    "openaec::calc::price": {
+     "total": 0
+    }
+   }
+  },
+  {
+   "path": "snapshot-1-exchange-post-1",
+   "attributes": {
+    "openaec::label": "7 Beton storten\nC30/37, \"ruw\" ≤ 5 mm",
+    "bsi::ifc::prop::Name": "21.01",
+    "bsi::ifc::prop::Description": "Beton storten\nC30/37, \"ruw\" ≤ 5 mm",
+    "openaec::calc::ifcGuid": "0000000000000000000002",
+    "openaec::calc::estimateLine": {
+     "id": "post-1",
+     "kind": "item",
+     "sortOrder": 1,
+     "number": "7",
+     "unit": "m³",
+     "quantity": 12.5,
+     "vatRate": "low",
+     "settlement": "fictitious",
+     "variant": "variant-b",
+     "priceArticle": "lib-1",
+     "notes": "Let op: <pomp> nodig",
+     "collapsed": true
+    },
+    "openaec::calc::price": {
+     "material": 0,
+     "labour": 43.21,
+     "unitPrice": 101.1,
+     "total": 1263.75
+    },
+    "openaec::calc::resource": {
+     "kind": "equipment",
+     "norm": 1.1,
+     "productionCapacity": 2,
+     "legacyDivisor": 3,
+     "resourceUnitPrice": 4.4,
+     "percentageOf": "roundedSubtotal",
+     "labourRateGroup": "C",
+     "labourRate": 51.5
+    },
+    "openaec::calc::markup": {
+     "percentage": 0,
+     "base": "directCosts",
+     "targetAmount": 1000,
+     "fixedAmount": -5,
+     "roundingStep": 10,
+     "vatBase": 0,
+     "breakdown": {
+      "labour": 1,
+      "material": 2,
+      "equipment": 3,
+      "provisional": 4,
+      "subcontract": 5,
+      "base": 6,
+      "amount": 7,
+      "runningTotal": 8
+     }
+    },
+    "openaec::calc::quantitySource": {
+     "link": {
+      "source": "spreadsheet",
+      "sheet": "blad-1",
+      "cell": "B2"
+     },
+     "origin": {
+      "source": "pdf",
+      "label": "Vloer",
+      "sources": [
+       {
+        "id": "pdf-1",
+        "name": "plattegrond.pdf",
+        "page": 2,
+        "measurement": "m-1",
+        "expressIds": [
+         1,
+         2
+        ],
+        "quantityKey": "Qto/Area"
+       }
+      ],
+      "formula": "2 × 6,25",
+      "value": 12.5,
+      "unit": "m²",
+      "capturedAt": "2026-12-02T09:00:00.000Z",
+      "verified": false
+     },
+     "excel": {
+      "file": "C:\\calc\\blad.xlsx",
+      "sheet": "Blad 1",
+      "cell": "B2"
+     }
+    },
+    "openaec::calc::measurements": {
+     "lines": [
+      {
+       "id": "r1",
+       "description": "As A",
+       "count": 2,
+       "length": 5,
+       "height": 1.25,
+       "extraValues": [
+        {
+         "column": "e",
+         "value": 1.05
+        },
+        {
+         "column": "h",
+         "value": 0
+        }
+       ],
+       "formulas": [
+        {
+         "column": "count",
+         "formula": "=1+1"
+        },
+        {
+         "column": "e",
+         "formula": "{r:r1:length}/5"
+        }
+       ],
+       "result": 0
+      },
+      {
+       "id": "r2",
+       "description": "",
+       "extraValues": [],
+       "formulas": [],
+       "expression": "a*b/2",
+       "result": 0
+      },
+      {
+       "id": "r3",
+       "description": "Tussen",
+       "subtotal": "cumulative",
+       "result": 0
+      },
+      {
+       "id": "r4",
+       "description": "Zaagverlies",
+       "count": 0.1,
+       "length": 12.5,
+       "surchargePercentage": 10,
+       "result": 1.25
+      }
+     ],
+     "extraColumns": [
+      {
+       "column": "e",
+       "name": "verlies"
+      },
+      {
+       "column": "h",
+       "name": "stuks per m"
+      }
+     ],
+     "collapsed": true
+    },
+    "openaec::calc::priceSource": {
+     "priceArticle": "art-1",
+     "catalogue": "cat",
+     "catalogueVersion": "2026",
+     "source": "Prijslijst",
+     "currency": "EUR",
+     "unit": "m³",
+     "price": 99,
+     "appliedAt": "2026-12-01T10:00:00.000Z",
+     "locked": true
+    },
+    "openaec::calc::textStyle": {
+     "bold": true,
+     "italic": false,
+     "underline": true,
+     "align": "center",
+     "size": 14
+    },
+    "openaec::calc::history": [
+     {
+      "field": "estimateLine.quantity",
+      "new": {
+       "number": 12.5
+      },
+      "timestamp": "2026-12-03T08:00:00.000Z",
+      "user": "test"
+     },
+     {
+      "field": "description",
+      "old": {
+       "text": ""
+      },
+      "new": {
+       "text": "Beton"
+      },
+      "timestamp": "2026-12-03T08:01:00.000Z",
+      "user": "test"
+     },
+     {
+      "field": "textStyle.bold",
+      "old": {
+       "flag": false
+      },
+      "new": {
+       "flag": true
+      },
+      "timestamp": "2026-12-03T08:02:00.000Z",
+      "user": "test"
+     }
+    ]
+   }
+  },
+  {
+   "path": "snapshot-2",
+   "children": {
+    "CostSchedules": "snapshot-2-begroting-1",
+    "Drawing-1": "snapshot-2-pdf-1",
+    "Model-1": "snapshot-2-model-1",
+    "ExchangeSource": "snapshot-2-exchange"
+   },
+   "attributes": {
+    "openaec::calc::snapshot": {
+     "id": "snap-2",
+     "label": "",
+     "timestamp": "2026-12-11T00:00:00.000Z",
+     "kind": "draft",
+     "notes": "",
+     "totalExclVat": 0
+    },
+    "openaec::calc::ifcGuid": "0000000000000000000099",
+    "openaec::calc::project": {
+     "name": "",
+     "number": "2026-01",
+     "client": "Opdrachtgever",
+     "author": "Calculator",
+     "country": "MX",
+     "keyFigures": [
+      {
+       "id": "p1",
+       "name": "BVO",
+       "unit": "m²",
+       "standard": true
+      },
+      {
+       "id": "p2",
+       "name": "Verdiepingen",
+       "value": 3,
+       "unit": "st"
+      }
+     ],
+     "details": {
+      "projectType": "woning",
+      "architect": "Architect",
+      "location": "Zwijndrecht",
+      "constructionMethod": "houtbouw",
+      "drawingType": "DO",
+      "renderings": [
+       {
+        "id": "img-1",
+        "file": "gevel.png",
+        "thumbnailDataUrl": "iVBORw0KGgo=",
+        "caption": "Gevel",
+        "widthMm": 80
+       }
+      ],
+      "photos": [
+       {
+        "id": "img-2",
+        "thumbnailDataUrl": ""
+       }
+      ],
+      "salutation": "fam",
+      "salutationName": "De Vries"
+     }
+    },
+    "openaec::calc::contract": {
+     "contractor": "Aannemer",
+     "number": "C-1",
+     "date": "2026-11-01",
+     "retentionPercentage": 5,
+     "advancePayment": 1000
+    }
+   }
+  },
+  {
+   "path": "snapshot-2-begroting-1",
+   "attributes": {
+    "openaec::label": "Begroting / versie 2",
+    "bsi::ifc::prop::Name": "Begroting / versie 2",
+    "bsi::ifc::prop::Description": "Omschrijving",
+    "openaec::calc::schedule": {
+     "id": "begroting-1",
+     "status": "revised",
+     "kind": "tender",
+     "currency": "MXN",
+     "date": "2026-12-22",
+     "directCostsOnly": false,
+     "priceCountry": "ES",
+     "priceLibraries": [
+      "country",
+      "own:1"
+     ]
+    },
+    "openaec::calc::rates": {
+     "labourRates": [
+      {
+       "group": "A",
+       "rate": 64
+      },
+      {
+       "group": "B",
+       "rate": 43.5
+      },
+      {
+       "group": "D",
+       "rate": 0
+      }
+     ]
+    },
+    "openaec::calc::legacyMarkups": {
+     "first": 6,
+     "third": 5.5
+    },
+    "openaec::calc::decimals": {
+     "prices": {
+      "line": 3,
+      "unitPrice": 2,
+      "total": 0
+     },
+     "measurements": 0
+    },
+    "openaec::calc::variants": {
+     "variants": [
+      {
+       "id": "main",
+       "name": "main"
+      },
+      {
+       "id": "variant-b",
+       "name": "Variant B",
+       "parent": "main",
+       "color": "#ff0000"
+      }
+     ],
+     "enabled": true,
+     "active": "variant-b"
+    },
+    "openaec::calc::changeTracking": {
+     "since": "2026-12-01T00:00:00.000Z",
+     "highlight": "cell"
+    },
+    "openaec::calc::reportSettings": {
+     "logoSet": "custom",
+     "showChanges": true,
+     "chapterTotalsOnly": false,
+     "showSettlement": false,
+     "amountsOnSubtotalsOnly": true,
+     "headerHeightMm": 9.5,
+     "headerLineColor": "#D97706"
+    },
+    "openaec::calc::importedMarkups": [
+     {
+      "label": "AK",
+      "percentage": 6,
+      "labour": 1,
+      "equipment": 2,
+      "subcontract": 0,
+      "base": 100,
+      "amount": 6,
+      "runningTotal": 106,
+      "sourceType": 3
+     }
+    ],
+    "openaec::calc::gaebSource": {
+     "version": 1,
+     "sourceXml": "<GAEB/>",
+     "fileName": "lv.x83",
+     "references": [
+      {
+       "item": "post-1",
+       "reference": "01.02.0030"
+      }
+     ]
+    },
+    "openaec::calc::takeoff": {
+     "entries": [
+      {
+       "id": "f-1",
+       "label": "Wanden",
+       "model": "snapshot-2-model-1",
+       "expressIds": [
+        12
+       ],
+       "quantityKey": "Qto/NetVolume",
+       "volume": 2.1,
+       "area": 0,
+       "length": 1,
+       "count": 1
+      }
+     ]
+    },
+    "openaec::calc::pdfWorkspace": {
+     "version": 1,
+     "active": "snapshot-2-pdf-1"
+    }
+   }
+  },
+  {
+   "path": "snapshot-2-pdf-1",
+   "attributes": {
+    "openaec::label": "plattegrond.pdf",
+    "openaec::calc::pdfSource": {
+     "id": "pdf-1",
+     "fileName": "plattegrond.pdf",
+     "dataBase64": "JVBERi0=",
+     "pageScales": [
+      {
+       "page": "1",
+       "mmPerPoint": 35.28
+      },
+      {
+       "page": "2",
+       "mmPerPoint": 17.6
+      }
+     ],
+     "measurements": [
+      {
+       "id": "m-1",
+       "label": "Vloer",
+       "kind": "area",
+       "page": 2,
+       "value": 12.5,
+       "points": [
+        {
+         "x": 0,
+         "y": 1.5
+        },
+        {
+         "x": 10,
+         "y": 0
+        }
+       ],
+       "origin": "open-pdf-studio",
+       "annotation": "a-1",
+       "originalAnnotation": {
+        "type": "polygon",
+        "nested": [
+         1,
+         null,
+         {
+          "x": "y"
+         }
+        ]
+       },
+       "verified": true
+      }
+     ],
+     "revision": {
+      "label": "B",
+      "previous": "pdf-0",
+      "importedAt": "2026-12-02T00:00:00.000Z"
+     }
+    }
+   }
+  },
+  {
+   "path": "snapshot-2-model-1",
+   "attributes": {
+    "openaec::label": "woning.ifc",
+    "openaec::calc::takeoffModel": {
+     "id": "model-1",
+     "fileName": "woning.ifc",
+     "elements": [
+      {
+       "id": "model-1:12",
+       "expressId": 12,
+       "globalId": "0000000000000000000007",
+       "name": "Wand",
+       "class": "IfcWall",
+       "quantities": [
+        {
+         "key": "Qto/NetVolume",
+         "label": "Qto · NetVolume",
+         "kind": "volume",
+         "value": 2.1,
+         "unit": "m³"
+        }
+       ]
+      }
+     ],
+     "revision": {
+      "label": "v2",
+      "importedAt": "2026-12-02T00:00:00.000Z"
+     }
+    }
+   }
+  },
+  {
+   "path": "snapshot-2-exchange",
+   "children": {
+    "item 21": "snapshot-2-exchange-hoofdstuk-1"
+   },
+   "attributes": {
+    "openaec::label": "computo.xpwe",
+    "openaec::calc::exchangeSource": {
+     "version": 1,
+     "format": "xpwe",
+     "sourceXml": "<PweDocumento/>",
+     "fileName": "computo.xpwe",
+     "directCostsOnly": true,
+     "references": [
+      {
+       "item": "post-1",
+       "reference": "1.1"
+      }
+     ],
+     "schedule": {
+      "name": "Computo",
+      "currency": "EUR"
+     }
+    }
+   }
+  },
+  {
+   "path": "snapshot-2-exchange-hoofdstuk-1",
+   "children": {
+    "21.01": "snapshot-2-exchange-post-1"
+   },
+   "attributes": {
+    "openaec::label": "21 Betonwerk",
+    "bsi::ifc::prop::Name": "21",
+    "bsi::ifc::prop::Description": "Betonwerk",
+    "openaec::calc::ifcGuid": "0000000000000000000001",
+    "openaec::calc::estimateLine": {
+     "id": "hoofdstuk-1",
+     "kind": "chapter",
+     "sortOrder": 0,
+     "unit": "st"
+    },
+    "openaec::calc::price": {
+     "total": 0
+    }
+   }
+  },
+  {
+   "path": "snapshot-2-exchange-post-1",
+   "attributes": {
+    "openaec::label": "7 Beton storten\nC30/37, \"ruw\" ≤ 5 mm",
+    "bsi::ifc::prop::Name": "21.01",
+    "bsi::ifc::prop::Description": "Beton storten\nC30/37, \"ruw\" ≤ 5 mm",
+    "openaec::calc::ifcGuid": "0000000000000000000002",
+    "openaec::calc::estimateLine": {
+     "id": "post-1",
+     "kind": "item",
+     "sortOrder": 1,
+     "number": "7",
+     "unit": "m³",
+     "quantity": 12.5,
+     "vatRate": "low",
+     "settlement": "fictitious",
+     "variant": "variant-b",
+     "priceArticle": "lib-1",
+     "notes": "Let op: <pomp> nodig",
+     "collapsed": true
+    },
+    "openaec::calc::price": {
+     "material": 0,
+     "labour": 43.21,
+     "unitPrice": 101.1,
+     "total": 1263.75
+    },
+    "openaec::calc::resource": {
+     "kind": "equipment",
+     "norm": 1.1,
+     "productionCapacity": 2,
+     "legacyDivisor": 3,
+     "resourceUnitPrice": 4.4,
+     "percentageOf": "roundedSubtotal",
+     "labourRateGroup": "C",
+     "labourRate": 51.5
+    },
+    "openaec::calc::markup": {
+     "percentage": 0,
+     "base": "directCosts",
+     "targetAmount": 1000,
+     "fixedAmount": -5,
+     "roundingStep": 10,
+     "vatBase": 0,
+     "breakdown": {
+      "labour": 1,
+      "material": 2,
+      "equipment": 3,
+      "provisional": 4,
+      "subcontract": 5,
+      "base": 6,
+      "amount": 7,
+      "runningTotal": 8
+     }
+    },
+    "openaec::calc::quantitySource": {
+     "link": {
+      "source": "spreadsheet",
+      "sheet": "blad-1",
+      "cell": "B2"
+     },
+     "origin": {
+      "source": "pdf",
+      "label": "Vloer",
+      "sources": [
+       {
+        "id": "pdf-1",
+        "name": "plattegrond.pdf",
+        "page": 2,
+        "measurement": "m-1",
+        "expressIds": [
+         1,
+         2
+        ],
+        "quantityKey": "Qto/Area"
+       }
+      ],
+      "formula": "2 × 6,25",
+      "value": 12.5,
+      "unit": "m²",
+      "capturedAt": "2026-12-02T09:00:00.000Z",
+      "verified": false
+     },
+     "excel": {
+      "file": "C:\\calc\\blad.xlsx",
+      "sheet": "Blad 1",
+      "cell": "B2"
+     }
+    },
+    "openaec::calc::measurements": {
+     "lines": [
+      {
+       "id": "r1",
+       "description": "As A",
+       "count": 2,
+       "length": 5,
+       "height": 1.25,
+       "extraValues": [
+        {
+         "column": "e",
+         "value": 1.05
+        },
+        {
+         "column": "h",
+         "value": 0
+        }
+       ],
+       "formulas": [
+        {
+         "column": "count",
+         "formula": "=1+1"
+        },
+        {
+         "column": "e",
+         "formula": "{r:r1:length}/5"
+        }
+       ],
+       "result": 0
+      },
+      {
+       "id": "r2",
+       "description": "",
+       "extraValues": [],
+       "formulas": [],
+       "expression": "a*b/2",
+       "result": 0
+      },
+      {
+       "id": "r3",
+       "description": "Tussen",
+       "subtotal": "cumulative",
+       "result": 0
+      },
+      {
+       "id": "r4",
+       "description": "Zaagverlies",
+       "count": 0.1,
+       "length": 12.5,
+       "surchargePercentage": 10,
+       "result": 1.25
+      }
+     ],
+     "extraColumns": [
+      {
+       "column": "e",
+       "name": "verlies"
+      },
+      {
+       "column": "h",
+       "name": "stuks per m"
+      }
+     ],
+     "collapsed": true
+    },
+    "openaec::calc::priceSource": {
+     "priceArticle": "art-1",
+     "catalogue": "cat",
+     "catalogueVersion": "2026",
+     "source": "Prijslijst",
+     "currency": "EUR",
+     "unit": "m³",
+     "price": 99,
+     "appliedAt": "2026-12-01T10:00:00.000Z",
+     "locked": true
+    },
+    "openaec::calc::textStyle": {
+     "bold": true,
+     "italic": false,
+     "underline": true,
+     "align": "center",
+     "size": 14
+    },
+    "openaec::calc::history": [
+     {
+      "field": "estimateLine.quantity",
+      "new": {
+       "number": 12.5
+      },
+      "timestamp": "2026-12-03T08:00:00.000Z",
+      "user": "test"
+     },
+     {
+      "field": "description",
+      "old": {
+       "text": ""
+      },
+      "new": {
+       "text": "Beton"
+      },
+      "timestamp": "2026-12-03T08:01:00.000Z",
+      "user": "test"
+     },
+     {
+      "field": "textStyle.bold",
+      "old": {
+       "flag": false
+      },
+      "new": {
+       "flag": true
+      },
+      "timestamp": "2026-12-03T08:02:00.000Z",
+      "user": "test"
+     }
+    ]
+   }
+  }
+ ]
+}

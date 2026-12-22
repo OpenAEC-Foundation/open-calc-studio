@@ -941,6 +941,7 @@
     "files": {
       "ifcxSchema": "IFCX-skema",
       "ifcxSchemaOwn": "Denne version af Calc",
+      "ifcxSchemaConflict": "Denne fil angiver to skemaversioner: {{used}} og {{other}}. Calc bruger {{used}}.",
       "ifcxSchemaNewer": "Denne fil bruger en nyere skemaversion end denne version af Calc. Du ser muligvis ikke alt indholdet.",
       "noImporter": "Ingen importfunktion fundet til .{{extension}}-filer",
       "openFailed": "Filen kan ikke åbnes: {{error}}",

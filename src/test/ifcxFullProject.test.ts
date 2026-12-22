@@ -5,7 +5,9 @@ import type { ProjectFile } from '@/types/costModel';
 import { deserializeProject } from '@/services/file/fileService';
 import { calcSchemas } from '@/services/ifcx/calcSchema';
 import { ifcxToProject } from '@/services/ifcx/readProject';
+import { ifcxSchemaOf } from '@/services/ifcx/schemaOf';
 import { schemaPartText } from '@/services/ifcx/schemaPart';
+import { IFCX_SCHEMA_VERSION } from '@/services/ifcx/schemaVersion';
 import { projectToIfcx, serializeIfcx } from '@/services/ifcx/writeProject';
 import { generateOpenaecIfcx } from '@/services/ifc/openaecIfcxGenerator';
 import { toIfcGlobalId } from '@/services/ifc/ifcHelpers';
@@ -67,10 +69,39 @@ describe('compleet project in IFCX', () => {
     expect([...children].sort()).toEqual(paths.slice(1).sort());
   });
 
-  it('legt de schemaversie op twee plekken vast', () => {
-    const { header, imports } = projectToIfcx(fullProject());
+  it('legt de schemaversie alleen in imports vast; een bestand dat haar ook in de kop heeft, houdt dat', () => {
+    const { header, imports } = projectToIfcx(sample('voorbeeld'));
     expect(header.ifcxVersion).toBe('ifcx_alpha');
-    expect(imports).toEqual([{ uri: `https://github.com/OpenAEC-Foundation/ifcx-schema/releases/download/v${header.openaecSchema}/openaec.ifcx` }]);
+    expect(header).not.toHaveProperty('openaecSchema');
+    expect(imports).toEqual([{ uri: `https://github.com/OpenAEC-Foundation/ifcx-schema/releases/download/v${IFCX_SCHEMA_VERSION}/openaec.ifcx` }]);
+    expect(projectToIfcx(fullProject()).header.openaecSchema).toBe(IFCX_SCHEMA_VERSION);
+  });
+
+  it('schrijft de projectgegevens ook onder hun gedeelde naam', () => {
+    const project = fullProject();
+    const expected = { name: 'Begroting / versie 2', number: '2026-01', client: 'Opdrachtgever', author: 'Calculator', description: 'Omschrijving' };
+    expect(projectToIfcx(project).data[0].attributes['openaec::project::metadata'])
+      .toEqual({ ...expected, organization: 'Bouwbedrijf', createdAt: project.createdAt, modifiedAt: project.modifiedAt });
+    expect(JSON.parse(generateOpenaecIfcx(project.schedule, project.items)).data[0].attributes['openaec::project::metadata']).toEqual(expected);
+  });
+
+  it('een bestand van schemaversie 2026.52.0 opent zonder verlies en is op zijn plek op te slaan', () => {
+    const text = readFileSync('src/test/fixtures/ifcx/full-project-2026.52.0.ifcx', 'utf8');
+    const back = ifcxToProject(text)!;
+    // Wat er na die versie bij kwam, staat er niet in.
+    const expected = fullProject();
+    for (const { schedule, items } of [expected, ...expected.snapshots!]) {
+      schedule.ifcx = { schemaInHeader: true };
+      for (const item of items) delete item.workReferences;
+      for (const item of schedule.budgetExchange!.snapshot) delete item.workReferences;
+    }
+    expect(withoutEmpty(back)).toEqual(withoutEmpty(expected));
+    expect(canSaveInPlace('a.ifcx', text)).toBe(true);
+    const saved = JSON.parse(serializeIfcx(back));
+    expect(ifcxSchemaOf(text)).toBe('2026.52.0');
+    expect(saved.imports[0].uri).toContain(`/v${IFCX_SCHEMA_VERSION}/`);
+    expect(saved.header.openaecSchema).toBe(IFCX_SCHEMA_VERSION);
+    expect(withoutEmpty(ifcxToProject(JSON.stringify(saved)))).toEqual(withoutEmpty(back));
   });
 
   it('andere IFC5-lezers vinden het project en de regels, zonder die uit momentopnamen', async () => {
@@ -206,8 +237,7 @@ describe('schemadeel voor ifcx-schema', () => {
     expect(readFileSync('docs/ifcx/open-calc-studio.ifcx', 'utf8').replace(/\r\n/g, '\n')).toBe(schemaPartText());
   });
 
-  it('gebruikt alleen namen die van Calc zijn of officieel van buildingSMART', () => {
-    const foreign = Object.keys(calcSchemas()).filter((key) => !key.startsWith('openaec::calc::'));
-    expect(foreign).toEqual(['bsi::ifc::prop::Description', 'bsi::ifc::prop::Name']);
+  it('beschrijft alleen namen die van Calc zijn', () => {
+    expect(Object.keys(calcSchemas()).filter((key) => !key.startsWith('openaec::calc::'))).toEqual([]);
   });
 });
