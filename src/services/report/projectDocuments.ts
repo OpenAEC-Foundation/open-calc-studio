@@ -388,8 +388,8 @@ function resourceUses(item: CostItem): ResourceUse[] {
   if (price) uses.push({ group, labourPart: false, quantity, price, amount: parts.purchaseAmount });
   if (wage) {
     uses.push(norm
-      ? { group: 'labour', labourPart: group !== 'labour', quantity: quantity * norm, price: wage / norm, amount: parts.labourAmount }
-      : { group: 'labour', labourPart: group !== 'labour', quantity, price: wage, amount: parts.labourAmount });
+      ? { group: 'labour', labourPart: true, quantity: quantity * norm, price: wage / norm, amount: parts.labourAmount }
+      : { group: 'labour', labourPart: true, quantity, price: wage, amount: parts.labourAmount });
   }
   return uses;
 }
