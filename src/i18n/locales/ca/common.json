@@ -151,6 +151,10 @@
     "hiddenFiles_other": "{{count}} altres fitxers (que no són pressupostos) ocults"
   },
   "wpcalc": {
+    "indirectCosts": "Costos indirectes",
+    "withIndirectCosts": "Execució material (PEM)",
+    "indirectCostsHint": "Costos d'obra com a percentatge dels costos directes, com a línia a cada partida.",
+    "indirectCostsApply": "Aplicar {{pct}} % a totes les partides ({{count}} diferents)",
     "tabData": "Dades",
     "tabHours": "Hores",
     "tabTail": "Indirectes",

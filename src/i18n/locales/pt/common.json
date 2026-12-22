@@ -151,6 +151,10 @@
     "hiddenFiles_other": "{{count}} outros ficheiros (não são orçamentos) ocultos"
   },
   "wpcalc": {
+    "indirectCosts": "Custos indiretos",
+    "withIndirectCosts": "Custos diretos e indiretos",
+    "indirectCostsHint": "Custos de obra como percentagem dos custos diretos, como linha em cada item.",
+    "indirectCostsApply": "Aplicar {{pct}} % a todos os itens ({{count}} diferentes)",
     "tabData": "Dados",
     "tabHours": "Horas",
     "tabTail": "Majorações",

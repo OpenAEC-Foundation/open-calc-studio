@@ -151,6 +151,10 @@
     "hiddenFiles_other": "{{count}} egyéb fájl (nem költségvetés) elrejtve"
   },
   "wpcalc": {
+    "indirectCosts": "Közvetett költségek",
+    "withIndirectCosts": "Közvetlen és közvetett költségek",
+    "indirectCostsHint": "Felvonulási költségek a közvetlen költségek százalékában, sorként minden tételben.",
+    "indirectCostsApply": "{{pct}} % alkalmazása minden tételre ({{count}} eltér)",
     "tabData": "Adatok",
     "tabHours": "Órák",
     "tabTail": "Rezsi",

@@ -151,6 +151,10 @@
     "hiddenFiles_other": "{{count}} άλλα αρχεία (όχι προϋπολογισμοί) αποκρύφθηκαν"
   },
   "wpcalc": {
+    "indirectCosts": "Έμμεσες δαπάνες",
+    "withIndirectCosts": "Άμεσες και έμμεσες δαπάνες",
+    "indirectCostsHint": "Δαπάνες εργοταξίου ως ποσοστό των άμεσων δαπανών, ως γραμμή σε κάθε άρθρο.",
+    "indirectCostsApply": "Εφαρμογή {{pct}} % σε όλα τα άρθρα ({{count}} διαφέρουν)",
     "tabData": "Δεδομένα",
     "tabHours": "Ώρες",
     "tabTail": "Γενικά έξοδα",

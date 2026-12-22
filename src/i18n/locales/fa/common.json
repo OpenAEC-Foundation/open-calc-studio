@@ -151,6 +151,10 @@
     "hiddenFiles_other": "{{count}} فایل دیگر (غیر برآورد) پنهان شد"
   },
   "wpcalc": {
+    "indirectCosts": "هزینه‌های غیرمستقیم",
+    "withIndirectCosts": "هزینه‌های مستقیم و غیرمستقیم",
+    "indirectCostsHint": "هزینه‌های کارگاه به‌صورت درصدی از هزینه‌های مستقیم، به‌عنوان یک ردیف در هر آیتم.",
+    "indirectCostsApply": "اعمال {{pct}} % بر همه آیتم‌ها ({{count}} متفاوت)",
     "tabData": "داده‌ها",
     "tabHours": "ساعت‌ها",
     "tabTail": "بالاسری",

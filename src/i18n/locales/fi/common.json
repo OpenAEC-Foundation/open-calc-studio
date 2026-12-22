@@ -151,6 +151,10 @@
     "hiddenFiles_other": "{{count}} muuta tiedostoa (ei kustannusarvioita) piilotettu"
   },
   "wpcalc": {
+    "indirectCosts": "Välilliset kustannukset",
+    "withIndirectCosts": "Välittömät ja välilliset kustannukset",
+    "indirectCostsHint": "Työmaakustannukset prosentteina välittömistä kustannuksista, rivinä jokaisessa nimikkeessä.",
+    "indirectCostsApply": "Käytä {{pct}} % kaikkiin nimikkeisiin ({{count}} poikkeaa)",
     "tabData": "Tiedot",
     "tabHours": "Tunnit",
     "tabTail": "Lisät",

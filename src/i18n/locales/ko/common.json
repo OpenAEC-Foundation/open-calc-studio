@@ -151,6 +151,10 @@
     "hiddenFiles_other": "다른 파일 {{count}}개(내역서 아님)를 숨겼습니다"
   },
   "wpcalc": {
+    "indirectCosts": "간접비",
+    "withIndirectCosts": "직접비 및 간접비",
+    "indirectCostsHint": "현장 경비를 직접비의 비율로, 각 항목에 한 줄로 추가합니다.",
+    "indirectCostsApply": "모든 항목에 {{pct}} % 적용 ({{count}}개 다름)",
     "tabData": "데이터",
     "tabHours": "공수",
     "tabTail": "간접비",

@@ -151,6 +151,10 @@
     "hiddenFiles_other": "他のファイル {{count}} 件（積算以外）を非表示にしています"
   },
   "wpcalc": {
+    "indirectCosts": "間接費",
+    "withIndirectCosts": "直接費と間接費",
+    "indirectCostsHint": "現場経費を直接費に対する割合で、各項目に行として加えます。",
+    "indirectCostsApply": "すべての項目に {{pct}} % を適用（{{count}} 件が異なる）",
     "tabData": "データ",
     "tabHours": "工数",
     "tabTail": "諸経費",

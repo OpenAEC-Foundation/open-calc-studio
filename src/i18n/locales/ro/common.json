@@ -152,6 +152,10 @@
     "hiddenFiles_other": "{{count}} de alte fișiere (care nu sunt devize) au fost ascunse"
   },
   "wpcalc": {
+    "indirectCosts": "Costuri indirecte",
+    "withIndirectCosts": "Costuri directe și indirecte",
+    "indirectCostsHint": "Costuri de șantier ca procent din costurile directe, ca rând în fiecare articol.",
+    "indirectCostsApply": "Aplică {{pct}} % la toate articolele ({{count}} diferite)",
     "tabData": "Date",
     "tabHours": "Ore",
     "tabTail": "Indirecte",

@@ -151,6 +151,10 @@
     "hiddenFiles_other": "Đã ẩn {{count}} tệp khác (không phải dự toán)"
   },
   "wpcalc": {
+    "indirectCosts": "Chi phí gián tiếp",
+    "withIndirectCosts": "Chi phí trực tiếp và gián tiếp",
+    "indirectCostsHint": "Chi phí công trường theo phần trăm chi phí trực tiếp, thành một dòng trong mỗi hạng mục.",
+    "indirectCostsApply": "Áp dụng {{pct}} % cho tất cả hạng mục ({{count}} khác nhau)",
     "tabData": "Dữ liệu",
     "tabHours": "Giờ công",
     "tabTail": "Chi phí cộng thêm",

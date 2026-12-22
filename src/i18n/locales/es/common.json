@@ -151,6 +151,10 @@
     "hiddenFiles_other": "{{count}} otros archivos (no son presupuestos) ocultos"
   },
   "wpcalc": {
+    "indirectCosts": "Costes indirectos",
+    "withIndirectCosts": "Ejecución material (PEM)",
+    "indirectCostsHint": "Costes de obra como porcentaje de los costes directos, como línea en cada partida.",
+    "indirectCostsApply": "Aplicar {{pct}} % a todas las partidas ({{count}} distintas)",
     "tabData": "Datos",
     "tabHours": "Horas",
     "tabTail": "Indirectos",

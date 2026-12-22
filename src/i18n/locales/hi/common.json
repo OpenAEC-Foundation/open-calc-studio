@@ -151,6 +151,10 @@
     "hiddenFiles_other": "{{count}} अन्य फ़ाइलें (अनुमान नहीं) छिपाई गईं"
   },
   "wpcalc": {
+    "indirectCosts": "अप्रत्यक्ष लागत",
+    "withIndirectCosts": "प्रत्यक्ष और अप्रत्यक्ष लागत",
+    "indirectCostsHint": "साइट लागत प्रत्यक्ष लागत के प्रतिशत के रूप में, हर मद में एक पंक्ति के रूप में।",
+    "indirectCostsApply": "सभी मदों पर {{pct}} % लागू करें ({{count}} भिन्न)",
     "tabData": "डेटा",
     "tabHours": "घंटे",
     "tabTail": "मार्कअप",
