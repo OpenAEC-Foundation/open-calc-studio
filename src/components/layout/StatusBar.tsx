@@ -9,6 +9,7 @@ import { summarizeCellSelection, needsResourceTotals } from "../../services/grid
 import { getScopedPostHours } from "../../services/grid/postHours";
 import { computeResourceTotals } from "../../services/grid/resourceTotals";
 import { effectiveTarieven } from "../../services/calculation/calculator";
+import { RecoverySavedStatus } from "../common/RecoveryBar";
 import "./StatusBar.css";
 import { useVariantItems } from '@/hooks/useVariantItems';
 
@@ -227,6 +228,7 @@ export default function StatusBar() {
           <span className="status-item-label">{t("cell")}:</span>
           <span className="status-item-value">R{activeRow + 1}C{activeCol + 1}</span>
         </div>
+        <RecoverySavedStatus />
       </div>
 
       <div className="status-bar-center">
