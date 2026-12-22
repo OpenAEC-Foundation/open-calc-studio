@@ -61,7 +61,7 @@ function edgeCases(): Dataset {
 
 function datasets(): Record<string, Dataset> {
   const out: Record<string, Dataset> = {};
-  for (const f of ['src/data/samples/voorbeeld.ifcCalc', 'src/data/samples/sample-en.ifcCalc', 'src/data/samples/sample-pt.ifcCalc',
+  for (const f of ['test/fixtures/legacy/voorbeeld.ifcCalc', 'test/fixtures/legacy/sample-en.ifcCalc', 'test/fixtures/legacy/sample-pt.ifcCalc',
     'test/fixtures/import-formats/01-ifccalc-klein.ifcCalc', 'test/fixtures/import-formats/02-ifccalc-staart.ifcCalc',
     'test/fixtures/import-formats/03-ifccalc-kengetallen.ifcCalc']) {
     const j = JSON.parse(readText(f));

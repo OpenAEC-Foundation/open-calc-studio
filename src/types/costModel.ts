@@ -179,6 +179,21 @@ export interface CostItem {
    * verse regels hebben (nog) geen historie. Zie services/history/itemHistory.
    */
   history?: FieldChange[];
+
+  /** Gedeelde werkzaamheden uit een IFCX-bestand waar deze regel over gaat (#232). Zie services/ifcx/work. */
+  workReferences?: WorkReference[];
+}
+
+/** Verwijzing naar een werk; zonder `elements` gaat ze over het hele werk. */
+export interface WorkReference {
+  work: string;
+  elements?: string[];
+}
+
+/** Een knoop met `openaec::work` uit een gelezen IFCX-bestand, zoals hij daar staat. */
+export interface SharedWork {
+  path: string;
+  attributes: Record<string, unknown>;
 }
 
 /** Maatvakken van een meetregel. */
@@ -291,6 +306,12 @@ export interface CostSchedule {
   /** Embedded PDFs, calibrated geometry and external measurement provenance. */
   pdfWorkspace?: import('./pdfWorkspace').PdfWorkspace;
   ifcTakeoff?: import('../services/ifc/ifcTakeoff').IfcTakeoff;
+  /** Wat in het gelezen IFCX-bestand stond en Calc bewaart zonder er zelf mee te werken (#232). */
+  ifcx?: {
+    works?: SharedWork[];
+    /** Het bestand noemt de schemaversie ook in de kop; dan blijft dat zo. */
+    schemaInHeader?: boolean;
+  };
   id: string;
   name: string;
   description: string;
@@ -428,6 +449,10 @@ export interface CompanyInfo {
   phone: string;
   fax: string;
   email: string;
+  /** Alleen via MCP in te vullen (`update_company_info`). */
+  kvk?: string;
+  btw?: string;
+  iban?: string;
   logoLeft: string;   // base64 encoded PNG (leeg = standaard logo)
   logoRight: string;  // base64 encoded PNG (leeg = standaard logo)
 }
@@ -494,6 +519,15 @@ export interface ProjectFile {
   brandSlug?: string;            // Referentie naar huisstijl (bijv. 'bouw1', 'custom')
   createdAt: string;
   modifiedAt: string;
+  /** Het IFCX-bestand waar dit project uit komt, zodat gegevens van andere software bewaard blijven (#235). */
+  ifcxSource?: IfcxSource;
+}
+
+export interface IfcxSource {
+  /** De tekst van het bestand zoals het geopend of het laatst opgeslagen is. */
+  text: string;
+  /** Wat Calc direct daarna zou schrijven; verschilt dat niet, dan is er niets gewijzigd. */
+  base?: string;
 }
 
 // ── Versioning / Snapshots ──
@@ -526,10 +560,12 @@ export interface DocumentTab {
   isModified: boolean;
   /** @internal Host identity is managed by the adapter, not by MCP arguments. */
   hostFile?: { id: string; version: string | number; readOnly: boolean };
-  /** @internal Original file metadata retained for lossless host saves. */
+  /** @internal Data of the opened older or hosted file that the app does not show, kept for saving. */
   hostProject?: ProjectFile;
   /** @internal Per-tab UI/history context; use the individual store actions. */
   context?: Omit<DocumentData, 'items' | 'schedule'>;
+  /** @internal The IFCX file this document came from; saving keeps everything in it that Calc does not know (#235). */
+  ifcxSource?: IfcxSource;
   /** @internal `createdAt` of the opened project file, written back on save (knownbug 110). */
   createdAt?: string;
   /** @internal The bundled sample, never edited or saved; `updateDocument` drops this with the first change. */

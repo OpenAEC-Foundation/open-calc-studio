@@ -14,7 +14,7 @@ import {
   decimalUpIcon,
   decimalDownIcon,
 } from "./icons";
-import { useAppStore, useAppStoreWithoutScroll } from "../../state/appStore";
+import { useAppStore, useAppStoreFields } from "../../state/appStore";
 import { currencySymbol } from '@/utils/formatting';
 import { colIndexFromLabel, colLabelFromIndex } from '@/services/spreadsheet/formulaRefs';
 import type { SubSheetCell } from '@/types/costModel';
@@ -37,7 +37,10 @@ export default function SpreadsheetTab() {
   const { t: tGrid } = useTranslation("grid");
   const {
     subSheets, addSubSheet, removeSubSheet, activeSubSheetId, setActiveSubSheet, setActiveContentTab,
-  } = useAppStoreWithoutScroll();
+  } = useAppStoreFields(
+    'subSheets', 'addSubSheet', 'removeSubSheet', 'activeSubSheetId', 'setActiveSubSheet',
+    'setActiveContentTab',
+  );
 
   const activeContentTab = useAppStore(s => s.activeContentTab);
   const currency = useAppStore(s => s.schedule.currency);

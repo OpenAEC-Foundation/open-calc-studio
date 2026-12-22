@@ -54,7 +54,7 @@ using public sample data. [Screenshot sources](docs/screenshots/2026.45.0/README
 2. Use **Projects & files** to open an estimate or the example project.
 3. Edit in **Estimate**, or choose **Guided estimate** for the five-step route.
 4. Use **Review center** to inspect sources, units and prices before delivery.
-5. Save a native `.ifcCalc` project. In a standalone browser, saving downloads a copy;
+5. Save the estimate as an `.ifcx` file. In a standalone browser, saving downloads a copy;
    a hosted session saves through its site's storage contract.
 
 Preparing [2026.51.1](docs/release-notes/v2026.51.1.md): cost recipes, fixes from the list of known issues, and reports that fit long amounts. Signed release builds are pending.
@@ -134,7 +134,7 @@ For the mobile browser, serve a web build over HTTPS. Android and iPhone use the
 
 - Navigable structure tree with synchronized selection, drag-and-drop, context-menu moves and depth controls.
 - Per-estimate currency and explicit number notation; changing currency never converts amounts.
-- [Shared OpenAEC IFCX import](docs/ifcx-interoperability.md), retaining model references, source rates and rounded amounts while protecting exchange source files from native overwrite.
+- [Shared OpenAEC IFCX import](docs/ifcx-interoperability.md), retaining model references, source rates and rounded amounts while keeping everything other tools put in the file.
 - Hierarchical estimates with chapters, cost items, production norms, hourly rates, resource classifications, overhead, profit, mixed VAT and rounding.
 - Editable grid, spreadsheets, variants, snapshots, reports, quantities from IFC-Lite and persisted PDF measurements.
 - General Excel/CSV column mapping, including Spanish headers, hierarchical chapter codes and labour/material/equipment cost splits.
@@ -144,7 +144,8 @@ For the mobile browser, serve a web build over HTTPS. Android and iPhone use the
 - Save task workspaces for measuring, estimating and review, including panel widths, zoom and columns. Open PDF drawings or quantity origins on a synchronized, read-only second screen.
 - Inspect quantity provenance from PDF, IFC or spreadsheet sources, with saved source identity, page/object references, calculation and missing-source/unit warnings.
 - **Review center** in the sidebar: live price, source and unit checks for the active variant, with category filters, exact row navigation and a return button. Also available on mobile, through desktop MCP and as the pure SDK function `reviewBudget`.
-- Import/export for native `.ifcCalc`, BC3, ÖNORM A 2063, CUF/RSX and IFC; GAEB X83 import with priced X84 bid export (GAEB DA XML 3.1–3.3; limits in [docs/wereldwijde-uitwisseling.md](docs/wereldwijde-uitwisseling.md#gaeb-da-xml)); importers for legacy Dutch tools, IBIS-TRAD and spreadsheets.
+- Saves the complete estimate as `.ifcx` (IFCX, the [shared OpenAEC schema](docs/ifcx-interoperability.md)). Older `.ifcCalc` and `.ocs` files still open; the first save makes a new `.ifcx` file and leaves the original as it is.
+- Import/export for BC3, ÖNORM A 2063, CUF/RSX and IFC; GAEB X83 import with priced X84 bid export (GAEB DA XML 3.1–3.3; limits in [docs/wereldwijde-uitwisseling.md](docs/wereldwijde-uitwisseling.md#gaeb-da-xml)); importers for legacy Dutch tools, IBIS-TRAD and spreadsheets.
 - Open a planning from [Open Planner Studio](https://github.com/OpenAEC-Foundation/open-planner-studio) (its IFC file) as an estimate: phases become chapters, tasks become items, and assigned resources become lines with hours × rate, worked out the way the planner does. See [format support and limitations](docs/wereldwijde-uitwisseling.md).
 - A workspace with persistent navigation, a project header and live estimate total, using official [OpenAEC Blueprint](docs/blueprint-alignment.md) typography, local fonts and five themes. Project files open in a drawer; spreadsheet tabs stay beside the estimate.
 - Hosted platform build with optional `window.openaecHost` storage, file versions and conflict protection; no own accounts, user extensions or personal AI keys in this build.
@@ -163,7 +164,8 @@ The published release is **2026.51.0**, using `year.ISOweek.patch`.
 [Published releases and installers](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/latest)
 are listed separately from source changes. Product packages, Cargo and MCP
 share the version; MSI uses `26.51.0` to fit the Windows major-version limit.
-The `.ifcCalc` **file format is 2.4.0**, with its own compatibility policy.
+Estimates are written as `.ifcx`; **File → About** shows the IFCX schema version.
+The former `.ifcCalc` format is frozen at **2.4.0** and is only read.
 
 Release CI runs the frontend and platform tests, builds the SDK and hosted/API
 archives, and verifies signed installers for Windows, macOS and Linux before
@@ -226,7 +228,7 @@ npm run build:lib
 npm run test:server
 ```
 
-Use `npm run pack:lib` for the npm archive. Use `npm run build:server` for a standalone Node.js service; it refuses to start without configured key digests. Web, SDK, API and native distributions include notices and build metadata. [Library integration](docs/library-integration.md) explains independent instances and compatibility. [File format](docs/ifccalc-formaat.md) and [model/API reference](docs/API.md) describe the data boundary.
+Use `npm run pack:lib` for the npm archive. Use `npm run build:server` for a standalone Node.js service; it refuses to start without configured key digests. Web, SDK, API and native distributions include notices and build metadata. [Library integration](docs/library-integration.md) explains independent instances and compatibility. [Model, API and `.ifcx` reference](docs/API.md) and the [former `.ifcCalc` format](docs/ifccalc-formaat.md) describe the data boundary.
 
 Prepare a calendar version with `node scripts/version.mjs next` or `node scripts/version.mjs set 2026.51.0`. The **Prepare calendar release** GitHub workflow creates a version PR. Release CI checks `v<version>` against all packages, runs mandatory type/tests, builds platform/API/embed artifacts and requires verified desktop signing. It publishes a draft release on successful tagged builds. It does not deploy AWS.
 

@@ -1075,10 +1075,17 @@
     "files": {
       "ifcxSchema": "Schemat IFCX",
       "ifcxSchemaOwn": "Ta wersja Calc",
+      "ifcxSchemaConflict": "Ten plik podaje dwie wersje schematu: {{used}} i {{other}}. Calc używa wersji {{used}}.",
+      "commandFailed": "Nie udało się: {{why}}",
       "ifcxSchemaNewer": "Ten plik używa nowszej wersji schematu niż ta wersja Calc. Część zawartości może nie być widoczna.",
       "noImporter": "Nie znaleziono importera dla plików .{{extension}}",
       "openFailed": "Nie można otworzyć pliku: {{error}}",
-      "reading": "Wczytywanie {{name}}…"
+      "reading": "Wczytywanie {{name}}…",
+      "ifcxNoEstimate": "W tym pliku nie ma jeszcze kosztorysu. To, co utworzysz, zostanie w nim zapisane, a wszystko, co już w nim jest, pozostanie.",
+      "ifcxNotKept": "Nie zapisano: te dane zostałyby utracone w pliku .ifcx: {{fields}}. Żaden plik nie został zmieniony.",
+      "ifcxNameOnly": "Kosztorys jest zapisywany jako plik .ifcx. Wybierz nazwę kończącą się na .ifcx.",
+      "ifcxIncomplete": "Ten plik IFCX jest niekompletny: zawiera części kosztorysu, ale nie sam kosztorys.",
+      "ifcxChanged": "Nie zapisano: inny program zmienił kosztorys w tym pliku po jego otwarciu. Zapisz swoją wersję pod inną nazwą."
     },
     "summary": {
       "siteCosts": "Koszty budowy",
@@ -1632,5 +1639,7 @@
     "default": "domyślnie",
     "help": "Wyniki wierszy i suma są zaokrąglane do tylu miejsc po przecinku. Liczby wpisane przez Ciebie pozostają bez zmian. Dotyczy też wydruku i BC3.",
     "undo": "Przedmiar: miejsca po przecinku"
-  }
+  },
+  "downloadExtract": "Pobierz wyciąg (OpenAEC IFCX)",
+  "downloadExtractHint": "Tylko wycenione pozycje z kosztami bezpośrednimi, dla innych programów. Aby zachować cały projekt, zapisz jako .ifcx."
 }

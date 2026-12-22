@@ -317,7 +317,7 @@ describe('execution view', () => {
   const execution = () => readExecution(s().schedule.execution);
   const modified = () => s().documents.find(d => d.id === 'e46')!.isModified;
   const button = (text: string) => [...node.querySelectorAll('button')].find(b => b.textContent === text)!;
-  const fields = (column: 'share' | 'toDate' | 'amount' | 'chapterShare') => [...node.querySelectorAll<HTMLInputElement>(`input[data-column="${column}"]`)];
+  const fields = (column: 'term' | 'share' | 'toDate' | 'amount' | 'chapterShare') => [...node.querySelectorAll<HTMLInputElement>(`input[data-column="${column}"]`)];
   /** The rows of the estimate; the orders and milestones under them have bodies of their own. */
   const bodyRows = () => [...node.querySelectorAll('tbody:not([class]) tr')];
   const plain = (text: string | null | undefined) => (text ?? '').replace(/\s/g, ' ');
@@ -598,7 +598,9 @@ describe('execution view', () => {
     expect(node.querySelectorAll('.exec-over')).toHaveLength(0);
     await type(fields('toDate')[0], '120');
     expect(fields('share')[0].value).toBe('120');
-    const over = node.querySelectorAll('.exec-over');
+    // The fields where it was typed, and what is left.
+    expect([...node.querySelectorAll('input.exec-over')]).toEqual([fields('term')[0], fields('share')[0], fields('toDate')[0]]);
+    const over = node.querySelectorAll('.exec-over:not(input)');
     expect(over).toHaveLength(1);
     expect(plain(over[0].textContent)).toContain('1.000,00');
     expect(over[0].getAttribute('title')).toBe('Meer uitgevoerd dan begroot');

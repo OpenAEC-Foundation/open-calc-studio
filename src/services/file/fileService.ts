@@ -1,4 +1,4 @@
-import { calcIfcxToProject } from '@/services/ifcx/readProject';
+import { assertComplete, calcIfcxToProject } from '@/services/ifcx/readProject';
 import { uiText } from '../../i18n/uiText';
 import type { ProjectFile, CostSchedule, CostItem, CompanyInfo, SubSheet, SpreadsheetsData, RowType, OfferteDocument, ProjectSnapshot } from '@/types/costModel';
 import { defaultCompanyInfo } from '@/state/slices/companySlice';
@@ -125,10 +125,13 @@ function formatVersionBefore(version: string, target: string): boolean {
 }
 
 export function deserializeProject(json: string): ProjectFile {
-  const parsed = JSON.parse(json);
+  const parsed = JSON.parse(json.startsWith('\uFEFF') ? json.slice(1) : json);
   // Een compleet project in IFCX (.ifcx) wordt eerst vertaald en komt hier dan nog eens langs.
   const fromIfcx = calcIfcxToProject(parsed);
-  if (fromIfcx) return fromIfcx;
+  if (fromIfcx) {
+    assertComplete(parsed);
+    return { ...fromIfcx, ifcxSource: { text: json } };
+  }
   if (!parsed.schedule || !Array.isArray(parsed.items)) {
     throw new Error('Invalid file format');
   }
@@ -215,6 +218,15 @@ export function deserializeProject(json: string): ProjectFile {
   // Ensure v2.1+ has the spreadsheets object even if missing
   if (!parsed.spreadsheets) {
     parsed.spreadsheets = { sheets: [], activeSheetId: null };
+  }
+  // Staan er ook nog spreadsheets op de oude plek, dan horen die erbij (#244).
+  if (Array.isArray(parsed.subSheets)) {
+    const sheets = parsed.spreadsheets.sheets ?? [];
+    const missing = parsed.subSheets.filter((sheet: SubSheet) => !sheets.some((known: SubSheet) => known.id === sheet.id));
+    if (missing.length > 0) {
+      parsed.spreadsheets = { ...parsed.spreadsheets, sheets: [...sheets, ...missing], activeSheetId: parsed.spreadsheets.activeSheetId ?? missing[0].id };
+    }
+    delete parsed.subSheets;
   }
 
   // Migrate: legacy schedule.staartRows → staart_* CostItems

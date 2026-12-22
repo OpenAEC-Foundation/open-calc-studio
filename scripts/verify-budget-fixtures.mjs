@@ -14,15 +14,15 @@ try {
   const calc = await server.ssrLoadModule('/src/lib/core.ts');
   for (const [file,format,count] of [['it-palazzo-poggi.xpwe','xpwe',844],['cz-kadan-stage1.xml','xc4',88],['cz-kadan-stage2.xml','xc4',578]]) {
     const bytes = await readFile(path.join(folder,file));
-    const converted = api.convertToIfcCalc(bytes,file);
+    const converted = api.convertToIfcx(bytes,file);
     const project = calc.deserializeProject(new TextDecoder().decode(converted.data));
     assert.equal(project.items.filter(i => i.rowType === 'begrotingspost').length,count);
-    const returned = api.convertFromIfcCalc(calc.calculateProject(project),format);
+    const returned = api.convertFromProject(calc.calculateProject(project),format);
     assert.deepEqual(Buffer.from(returned.data),bytes);
     const item = project.items.find(i => i.rowType === 'begrotingspost');
     const sourceId = project.schedule.budgetExchange.references[item.id];
     item.materialPrice = (item.materialPrice ?? 0) + 1;
-    const edited = api.convertFromIfcCalc(project,format);
+    const edited = api.convertFromProject(project,format);
     const reread = api.importXmlBudget(new TextDecoder().decode(edited.data));
     const mapped = reread.items.find(i => reread.schedule.budgetExchange.references[i.id] === sourceId);
     assert.equal(mapped.materialPrice,item.materialPrice);

@@ -77,7 +77,7 @@ jobs:
           done
           curl -fsS http://127.0.0.1:8080/v1/health
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/v1/tools)" = 401
-          node -e 'const fs=require("node:fs"); fs.writeFileSync("/tmp/ocs-api-input.json", JSON.stringify({project:JSON.parse(fs.readFileSync("public/data/voorbeeld.ifcCalc","utf8"))}));'
+          node -e 'const fs=require("node:fs"); fs.writeFileSync("/tmp/ocs-api-input.json", JSON.stringify({project:JSON.parse(fs.readFileSync("test/fixtures/legacy/voorbeeld.ifcCalc","utf8"))}));'
           curl -fsS -H 'Authorization: Bearer ci-container-test-key' -H 'Content-Type: application/json' --data-binary @/tmp/ocs-api-input.json http://127.0.0.1:8080/v1/tools/calculate_project > /tmp/ocs-api-result.json
           node -e 'if(!(require("/tmp/ocs-api-result.json").totals.aanneemsomAfgerond>0)) process.exit(1)'
       - name: Push tested image on release tags

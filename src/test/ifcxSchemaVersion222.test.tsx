@@ -4,15 +4,16 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fullProject } from './helpers/fullProject';
 import { projectToIfcx, serializeIfcx } from '@/services/ifcx/writeProject';
 import { IFCX_SCHEMA_VERSION } from '@/services/ifcx/schemaVersion';
-import { ifcxSchemaOf, isNewerSchema } from '@/services/ifcx/schemaOf';
+import { ifcxSchemaConflict, ifcxSchemaOf, isNewerSchema } from '@/services/ifcx/schemaOf';
 
 const disk = vi.hoisted(() => new Map<string, string>());
-const readTextFile = vi.hoisted(() => vi.fn(async (path: string) => {
+// Een .ifcx wordt als bytes gelezen: dan blijft een bytevolgordeteken bekend.
+const readFile = vi.hoisted(() => vi.fn(async (path: string) => {
   const text = disk.get(path);
   if (text === undefined) throw Error(`missing ${path}`);
-  return text;
+  return new TextEncoder().encode(text);
 }));
-vi.mock('@tauri-apps/plugin-fs', () => ({ readTextFile }));
+vi.mock('@tauri-apps/plugin-fs', () => ({ readFile, readTextFile: async (path: string) => new TextDecoder().decode(await readFile(path)) }));
 vi.mock('@/services/file/nativeFileService', async (importOriginal) => ({
   ...await importOriginal<typeof import('@/services/file/nativeFileService')>(),
   isTauriEnvironment: () => true,
@@ -29,16 +30,28 @@ const own = serializeIfcx(fullProject());
 const newer = own.split(IFCX_SCHEMA_VERSION).join(NEWER);
 
 describe('schemaversie van een IFCX-bestand (#222)', () => {
-  it('leest de versie uit de kop, en anders uit imports', () => {
+  it('leest de versie uit imports, en anders uit de kop', () => {
     expect(ifcxSchemaOf(own)).toBe(IFCX_SCHEMA_VERSION);
-    const doc = projectToIfcx(fullProject()) as { header: { openaecSchema?: string } };
-    delete doc.header.openaecSchema;
+    const doc = projectToIfcx(fullProject());
+    doc.header.openaecSchema = '2026.52.0';
     expect(ifcxSchemaOf(JSON.stringify(doc))).toBe(IFCX_SCHEMA_VERSION);
+    expect(ifcxSchemaOf(JSON.stringify({ ...doc, imports: [] }))).toBe('2026.52.0');
     expect(ifcxSchemaOf('{"schedule":{},"items":[]}')).toBeNull();
+  });
+
+  it('waarschuwt alleen als kop en imports verschillen', () => {
+    expect(ifcxSchemaConflict(own)).toBeNull();
+    const doc = projectToIfcx(fullProject());
+    delete doc.header.openaecSchema;
+    expect(ifcxSchemaConflict(JSON.stringify(doc))).toBeNull();
+    doc.header.openaecSchema = '2026.52.0';
+    expect(ifcxSchemaConflict(JSON.stringify(doc))).toContain('2026.52.0');
+    expect(ifcxSchemaConflict(JSON.stringify({ ...doc, imports: [] }))).toBeNull();
   });
 
   it('laat zich niet misleiden door een omschrijving', () => {
     expect(ifcxSchemaOf(JSON.stringify({ description: '"openaecSchema": "2099.01.0"' }))).toBeNull();
+    expect(ifcxSchemaOf(JSON.stringify({ description: 'https://github.com/OpenAEC-Foundation/ifcx-schema/releases/download/v2099.01.0/openaec.ifcx' }))).toBeNull();
   });
 
   it('vergelijkt per deel als getal', () => {
@@ -77,7 +90,7 @@ describe('openen en recente bestanden (#222)', () => {
   beforeEach(async () => {
     (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
     useAppStore.setState(initial, true);
-    disk.clear(); readTextFile.mockClear(); vi.mocked(showError).mockClear();
+    disk.clear(); readFile.mockClear(); vi.mocked(showError).mockClear();
     paths = []; visible = false;
     node = document.createElement('div'); document.body.append(node); root = createRoot(node);
     await render();
@@ -108,6 +121,19 @@ describe('openen en recente bestanden (#222)', () => {
     expect(dialog()).toBeNull();
   });
 
+  it('waarschuwt als kop en imports een andere versie noemen, en opent daarna gewoon', async () => {
+    const doc = JSON.parse(own);
+    doc.header.openaecSchema = '2026.51.0';
+    disk.set('C:/p/twee.ifcx', JSON.stringify(doc));
+    const before = useAppStore.getState().documents.length;
+    const opening = await open('C:/p/twee.ifcx');
+    await until(() => !!dialog());
+    expect(dialog()!.textContent).toContain('2026.51.0');
+    await click(1);
+    await until(() => opening.finished);
+    expect(useAppStore.getState().documents).toHaveLength(before + 1);
+  });
+
   it('Openen in dat venster opent het bestand', async () => {
     disk.set('C:/p/nieuw.ifcx', newer);
     const before = useAppStore.getState().documents.length;
@@ -122,11 +148,11 @@ describe('openen en recente bestanden (#222)', () => {
     disk.set('C:/p/a.ifcx', own); disk.set('C:/p/b.ifcCalc', '{}');
     paths = ['C:/p/weg.ifcx', 'C:/p/a.ifcx', 'C:/p/b.ifcCalc', 'ocs-host:c.ifcx'];
     await render();
-    expect(readTextFile).not.toHaveBeenCalled();
+    expect(readFile).not.toHaveBeenCalled();
     visible = true;
     await render();
     await until(() => Object.keys(versions).length > 0);
     expect(versions).toEqual({ 'C:/p/a.ifcx': IFCX_SCHEMA_VERSION });
-    expect(readTextFile.mock.calls.map(([p]) => p).sort()).toEqual(['C:/p/a.ifcx', 'C:/p/weg.ifcx']);
+    expect(readFile.mock.calls.map(([p]) => p).sort()).toEqual(['C:/p/a.ifcx', 'C:/p/weg.ifcx']);
   });
 });

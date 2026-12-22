@@ -1,5 +1,6 @@
 pub mod accounts;
 pub mod api;
+pub mod local_key;
 pub mod reports;
 pub mod wpcalc_export;
 pub mod ws_bridge;
@@ -160,19 +161,40 @@ fn write_mcp_config(app: &tauri::App) {
                 return;
             }
         }
+        // A client may still start the server of an earlier version: `claude mcp add` keeps the path it was given. That
+        // server does not know the key of this app (#236), so it gets the contents of the current one.
+        // In the background: the window does not wait for it.
+        std::thread::spawn(move || {
+            for old in std::fs::read_dir(&mcp_dir).into_iter().flatten().flatten().map(|entry| entry.path()) {
+                let ours = old.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.starts_with("ocs-mcp-") && n.ends_with(".mjs"));
+                if ours && std::fs::read(&old).is_ok_and(|found| found != bytes) {
+                    // In one go: a client that starts now must not read half a file.
+                    let new = old.with_extension(format!("new-{}", std::process::id()));
+                    if let Err(e) = std::fs::write(&new, &bytes).and_then(|_| std::fs::rename(&new, &old)) {
+                        let _ = std::fs::remove_file(&new);
+                        log::warn!("[MCP Config] Cannot update {}: {}", old.display(), e);
+                    }
+                }
+            }
+        });
         let mcp_path_str = installed_mcp.to_string_lossy().replace('\\', "/");
         let claude_dir = home.join(".claude");
         let _ = std::fs::create_dir_all(&claude_dir);
         let config_path = claude_dir.join("open-calc-studio-mcp.json");
+        let mut env = serde_json::json!({
+            "OCS_DESKTOP_API_URL": format!("http://127.0.0.1:{}", api::api_port()),
+            "OCS_DISABLE_BRIDGE": "1"
+        });
+        // The client may have other folders than this app, such as in a snap.
+        if let Some(folder) = local_key::folder() {
+            env["OCS_API_KEY_DIR"] = folder.to_string_lossy().into();
+        }
         let config = serde_json::json!({
             "mcpServers": {
                 "open-calc-studio": {
                     "command": node_command,
                     "args": [mcp_path_str],
-                    "env": {
-                        "OCS_DESKTOP_API_URL": format!("http://127.0.0.1:{}", std::env::var("OCS_API_PORT").unwrap_or_else(|_| "9742".into())),
-                        "OCS_DISABLE_BRIDGE": "1"
-                    }
+                    "env": env
                 }
             }
         }).to_string();
@@ -198,6 +220,9 @@ pub fn run_return() -> Result<i32, tauri::Error> {
       "--disable-gpu --disable-features=CalculateNativeWinOcclusion",
     );
   }
+  // New at every start: programs outside the app show it (see `local_key`).
+  let key = Arc::new(local_key::LocalKey::new());
+  let started = key.clone();
   tauri::Builder::default()
     .append_invoke_initialization_script(if std::env::var("OCS_CONTAINER").as_deref() == Ok("1") {
       "window.__OCS_CONTAINER__ = true;"
@@ -230,7 +255,8 @@ pub fn run_return() -> Result<i32, tauri::Error> {
         accounts::accounts_upload_file,
         accounts::accounts_download_file
     ])
-    .setup(|app| {
+    .setup(move |app| {
+      let key = started.clone();
       if std::env::var("OCS_CONTAINER").as_deref() == Ok("1") {
         if let Some(window) = app.get_webview_window("main") {
           window.set_fullscreen(true)?;
@@ -245,20 +271,20 @@ pub fn run_return() -> Result<i32, tauri::Error> {
       }
 
       // Start the WebSocket bridge server for MCP ↔ UI communication
-      ws_bridge::start_ws_bridge(app.handle().clone());
+      ws_bridge::start_ws_bridge(app.handle().clone(), key.clone());
 
       // Initialize shared API snapshot and start the local REST API server.
       let snapshot: api::SharedSnapshot = Arc::new(Mutex::new(api::ApiSnapshot::default()));
       app.manage(snapshot.clone());
       let pending: api::PendingResults = Arc::new(Mutex::new(std::collections::HashMap::new()));
       app.manage(pending.clone());
-      api::start_api_server(app.handle().clone(), snapshot, pending);
+      api::start_api_server(app.handle().clone(), snapshot, pending, key);
 
       // Write MCP server config so Claude Code can discover it
       write_mcp_config(app);
 
       // File-association: if launched with a file path argument, emit it to the frontend.
-      // Windows passes "C:\path\to\file.ifcCalc" as argv[1] when the user double-clicks an associated file.
+      // Windows passes "C:\path\to\file.ifcx" as argv[1] when the user double-clicks an associated file.
       {
         use tauri::Emitter;
         let args: Vec<String> = std::env::args().collect();
@@ -289,5 +315,7 @@ pub fn run_return() -> Result<i32, tauri::Error> {
       _ => {}
     })
     .build(tauri::generate_context!())
-    .map(|app| app.run_return(|_, _| {}))
+    .map(|app| app.run_return(move |_, event| {
+      if let tauri::RunEvent::Exit = event { key.forget(); }
+    }))
 }

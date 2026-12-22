@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { useAppStore } from '@/state/appStore';
+import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import { columnFieldKey, getColumnsForView, hiddenByQuantityToggle, isCellEditable, isColumnHidden } from './gridConstants';
 import type { CostItem, CostUnit } from '@/types/costModel';
 import { priceIsHourlyRate } from '@/services/calculation/regelParts';
@@ -13,7 +13,12 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
   const { activeRow, activeCol, isEditing, setActiveCell, setActiveCellExtend,
     getSelectedRowIndices, startEditing, stopEditing,
     updateItem, updateItems, pushHistory, items, copyItems, getGridRows, gridView,
-    cellSelectionStart, cellSelectionEnd, schedule, showHoeveelheid, showSoort, hiddenColumns } = useAppStore();
+    cellSelectionStart, cellSelectionEnd, schedule, showHoeveelheid, showSoort, hiddenColumns } = useAppStoreFields(
+    'activeRow', 'activeCol', 'isEditing', 'setActiveCell', 'setActiveCellExtend',
+    'getSelectedRowIndices', 'startEditing', 'stopEditing', 'updateItem', 'updateItems', 'pushHistory',
+    'items', 'copyItems', 'getGridRows', 'gridView', 'cellSelectionStart', 'cellSelectionEnd',
+    'schedule', 'showHoeveelheid', 'showSoort', 'hiddenColumns',
+  );
 
   // Mét branchesEnabled: kolomindices moeten gelijk lopen met het gerenderde grid.
   const columns = getColumnsForView(gridView, !!schedule.branchesEnabled);

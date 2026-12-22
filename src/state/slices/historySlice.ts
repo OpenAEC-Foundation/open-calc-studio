@@ -40,9 +40,11 @@ interface HistoryEntry {
    */
   branches?: Branch[] | null;
   branchesEnabled?: boolean;
+  /** Gekozen variant vóór deze stap; alleen gezet als de stap varianten wijzigt (#236). `null` = geen keuze, alles samen. */
+  activeBranchId?: string | null;
 }
 
-type ScheduleExtra = Pick<HistoryEntry, 'currency' | 'priceCountry' | 'priceLibraries' | 'country' | 'measurementDecimals' | 'branches' | 'branchesEnabled' | 'execution'>;
+type ScheduleExtra = Pick<HistoryEntry, 'currency' | 'priceCountry' | 'priceLibraries' | 'country' | 'measurementDecimals' | 'branches' | 'branchesEnabled' | 'activeBranchId' | 'execution'>;
 
 /**
  * Zet valuta en land van de prijsbibliotheek terug en geeft de huidige terug
@@ -70,6 +72,14 @@ function swapScheduleExtra(state: any, entry: HistoryEntry): ScheduleExtra {
     back.branchesEnabled = state.schedule?.branchesEnabled === true;
     restore.branchesEnabled = entry.branchesEnabled;
   }
+  if (entry.branches !== undefined || entry.activeBranchId !== undefined) {
+    const current: string | null = state.schedule?.activeBranchId ?? null;
+    const wanted = entry.activeBranchId !== undefined ? entry.activeBranchId : current;
+    // Een variant die er na deze stap niet meer is, kan niet op het scherm blijven: dan stonden zijn rijen verborgen.
+    const list: Branch[] = (entry.branches !== undefined ? entry.branches : state.schedule?.branches) ?? [];
+    const next = list.some(branch => branch.id === wanted) ? wanted : null;
+    if (next !== current || entry.activeBranchId !== undefined) { back.activeBranchId = current; restore.activeBranchId = next ?? undefined; }
+  }
   // '' in de stap = geen land; in het schema staat dan niets.
   const country = entry.country !== undefined ? { country: entry.country || undefined } : {};
   if (entry.country !== undefined) back.country = typeof state.schedule?.country === 'string' ? state.schedule.country : '';
@@ -88,6 +98,7 @@ function definedExtra(extra: ScheduleExtra | undefined): ScheduleExtra {
   if (extra?.execution !== undefined) out.execution = extra.execution;
   if (extra?.branches !== undefined) out.branches = extra.branches ? [...extra.branches] : null;
   if (extra?.branchesEnabled !== undefined) out.branchesEnabled = extra.branchesEnabled;
+  if (extra?.activeBranchId !== undefined) out.activeBranchId = extra.activeBranchId;
   return out;
 }
 

@@ -48,7 +48,7 @@ The line total appears in the **Total** column, and it adds up into the estimate
 1. Press `Ctrl+S`, or click **Save** above the grid.
 2. Because the estimate is new, the program asks where to save it. Choose a folder and a name and confirm.
 
-The estimate is saved as an `.ifcCalc` file. See [Save, open and recover](help:save-and-recover).
+The estimate is saved as an `.ifcx` file. See [Save, open and recover](help:save-and-recover).
 
 ## Next steps
 

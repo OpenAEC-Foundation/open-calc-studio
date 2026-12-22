@@ -1170,10 +1170,17 @@
     "files": {
       "ifcxSchema": "Esquema IFCX",
       "ifcxSchemaOwn": "Esta versión de Calc",
+      "ifcxSchemaConflict": "Este archivo indica dos versiones de esquema: {{used}} y {{other}}. Calc usa {{used}}.",
+      "commandFailed": "No se ha podido hacer: {{why}}",
       "ifcxSchemaNewer": "Este archivo usa una versión de esquema más reciente que esta versión de Calc. Es posible que no se muestre todo su contenido.",
       "noImporter": "No se ha encontrado ningún importador para archivos .{{extension}}",
       "openFailed": "No se puede abrir el archivo: {{error}}",
-      "reading": "Leyendo {{name}}…"
+      "reading": "Leyendo {{name}}…",
+      "ifcxNoEstimate": "Este archivo todavía no contiene ningún presupuesto. Lo que cree se guardará en él y todo lo que ya contiene se conserva.",
+      "ifcxNotKept": "No guardado: estos datos se perderían en el archivo .ifcx: {{fields}}. No se ha modificado ningún archivo.",
+      "ifcxNameOnly": "Un presupuesto se guarda como archivo .ifcx. Elija un nombre que termine en .ifcx.",
+      "ifcxIncomplete": "Este archivo IFCX está incompleto: contiene partes de un presupuesto, pero no el presupuesto en sí.",
+      "ifcxChanged": "No guardado: otro programa cambió el presupuesto de este archivo después de abrirlo. Guarde su versión con otro nombre."
     },
     "summary": {
       "siteCosts": "Costes de obra",
@@ -1627,5 +1634,7 @@
     "default": "predeterminado",
     "help": "Los resultados de las líneas y el total se redondean a estos decimales. Los números que escribe se quedan tal como los escribió. También se aplica a la impresión y al BC3.",
     "undo": "Mediciones: decimales"
-  }
+  },
+  "downloadExtract": "Descargar extracto (OpenAEC IFCX)",
+  "downloadExtractHint": "Solo las partidas con precio y sus costes directos, para otros programas. Guarde como .ifcx para el proyecto completo."
 }

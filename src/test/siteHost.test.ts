@@ -4,11 +4,11 @@ import { useAppStore } from '@/state/appStore';
 import { openHostedFile, saveHostedFile } from '@/services/file/hostFileActions';
 import { getSiteHost, observeSiteHost, type SiteHost } from '@/services/file/siteHost';
 import { deserializeProject } from '@/services/file/fileService';
-const sample = readFileSync('public/data/voorbeeld.ifcCalc', 'utf8');
+const sample = readFileSync('public/data/voorbeeld.ifcx', 'utf8');
 function host(): SiteHost {
-  return { initialFileId: 'a', list: vi.fn(async () => [{ id: 'a', name: 'Estimate.ifcCalc', modified: '2026-10-26' }]),
-    open: vi.fn(async () => ({ id: 'a', name: 'Estimate.ifcCalc', version: '1', readOnly: false, bytes: new TextEncoder().encode(sample) })),
-    save: vi.fn(async () => ({ id: 'a', name: 'Estimate.ifcCalc', version: '2' })),
+  return { initialFileId: 'a', list: vi.fn(async () => [{ id: 'a', name: 'Estimate.ifcx', modified: '2026-10-26' }]),
+    open: vi.fn(async () => ({ id: 'a', name: 'Estimate.ifcx', version: '1', readOnly: false, bytes: new TextEncoder().encode(sample) })),
+    save: vi.fn(async () => ({ id: 'a', name: 'Estimate.ifcx', version: '2' })),
     versions: vi.fn(async () => [{ version: '1', modified: '2026-10-26' }]),
   };
 }
@@ -42,7 +42,7 @@ describe('site-host files', () => {
     state.updateItem(row.id, 'quantity', 42);
     await saveHostedFile(state.activeDocumentId);
     const [bytes, options] = vi.mocked(window.openaecHost!.save).mock.calls[0];
-    expect(options).toEqual({ id: 'a', name: 'Estimate.ifcCalc', expectedVersion: '1' });
+    expect(options).toEqual({ id: 'a', name: 'Estimate.ifcx', expectedVersion: '1' });
     expect(deserializeProject(new TextDecoder().decode(bytes)).items.find(item => item.id === row.id)!.quantity).toBe(42);
     expect(useAppStore.getState().documents[0]).toMatchObject({ isModified: false, hostFile: { version: '2' } });
     expect(window.openaecHost!.open).toHaveBeenCalledWith('a', '1');
@@ -58,12 +58,12 @@ describe('site-host files', () => {
   it('reports when the host stored a stale save as a conflict copy, and not for a normal save', async () => {
     await openHostedFile('a');
     const id = useAppStore.getState().activeDocumentId;
-    expect(await saveHostedFile(id)).toEqual({ redirected: false, name: 'Estimate.ifcCalc' });
-    vi.mocked(window.openaecHost!.save).mockResolvedValueOnce({ id: 'a-copy', name: 'Estimate (conflict).ifcCalc', version: '1' });
-    expect(await saveHostedFile(id)).toEqual({ redirected: true, name: 'Estimate (conflict).ifcCalc' });
-    expect(useAppStore.getState().documents[0]).toMatchObject({ fileName: 'Estimate (conflict).ifcCalc', hostFile: { id: 'a-copy' } });
-    vi.mocked(window.openaecHost!.save).mockResolvedValueOnce({ id: 'b', name: 'New.ifcCalc', version: '1' });
-    expect(await saveHostedFile(id, true)).toEqual({ redirected: false, name: 'New.ifcCalc' });
+    expect(await saveHostedFile(id)).toEqual({ redirected: false, name: 'Estimate.ifcx' });
+    vi.mocked(window.openaecHost!.save).mockResolvedValueOnce({ id: 'a-copy', name: 'Estimate (conflict).ifcx', version: '1' });
+    expect(await saveHostedFile(id)).toEqual({ redirected: true, name: 'Estimate (conflict).ifcx' });
+    expect(useAppStore.getState().documents[0]).toMatchObject({ fileName: 'Estimate (conflict).ifcx', hostFile: { id: 'a-copy' } });
+    vi.mocked(window.openaecHost!.save).mockResolvedValueOnce({ id: 'b', name: 'New.ifcx', version: '1' });
+    expect(await saveHostedFile(id, true)).toEqual({ redirected: false, name: 'New.ifcx' });
   });
   it('blocks overwriting a read-only historical file, but permits Save as', async () => {
     await openHostedFile('a'); const state = useAppStore.getState();
@@ -79,7 +79,7 @@ describe('site-host files', () => {
     vi.mocked(window.openaecHost!.save).mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
     const pending = saveHostedFile(state.activeDocumentId);
     state.updateItem(state.items.find(item => item.rowType === 'regel')!.id, 'quantity', 99);
-    finish({ id: 'a', name: 'Estimate.ifcCalc', version: '2' }); await pending;
+    finish({ id: 'a', name: 'Estimate.ifcx', version: '2' }); await pending;
     expect(useAppStore.getState().documents[0].isModified).toBe(true);
   });
   it('recognizes a host installed after startup and stops observing on cleanup', () => {
@@ -100,7 +100,7 @@ describe('site-host files', () => {
     expect(doc.hostFile).toBeUndefined();
     expect(state.items.length).toBeGreaterThan(0);
     await saveHostedFile(doc.id);
-    expect(vi.mocked(window.openaecHost!.save).mock.calls[0][1]).toEqual({ name: 'Begroting.ifcCalc' });
+    expect(vi.mocked(window.openaecHost!.save).mock.calls[0][1]).toEqual({ name: 'Begroting.ifcx' });
   });
   it('keeps settings with the host when the host offers them', async () => {
     const values = new Map<string, unknown>([['settings', { recentFiles: ['x'] }]]);

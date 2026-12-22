@@ -34,7 +34,7 @@ function Controls({ onLang, onTheme, lang, theme }: { lang: string; theme: strin
     <>
       <label>Language <select value={lang} onChange={(e) => onLang(e.target.value)}>{LANGS.map((l) => <option key={l}>{l}</option>)}</select></label>
       <label>Theme <select value={theme} onChange={(e) => onTheme(e.target.value)}>{THEMES.map((t) => <option key={t}>{t}</option>)}</select></label>
-      <label>Open file <input type="file" accept=".ifcCalc,.ocs,.json,.bc3,.onlv,.onlb" onChange={openFile} /></label>
+      <label>Open file <input type="file" accept=".ifcx,.json,.bc3,.onlv,.onlb" onChange={openFile} /></label>
     </>
   );
 }

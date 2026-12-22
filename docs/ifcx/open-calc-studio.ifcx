@@ -8,16 +8,6 @@
   },
   "imports": [],
   "schemas": {
-    "bsi::ifc::prop::Description": {
-      "value": {
-        "dataType": "String"
-      }
-    },
-    "bsi::ifc::prop::Name": {
-      "value": {
-        "dataType": "String"
-      }
-    },
     "openaec::calc::changeTracking": {
       "value": {
         "dataType": "Object",
@@ -78,6 +68,18 @@
               "optional": true
             },
             "email": {
+              "dataType": "String",
+              "optional": true
+            },
+            "registrationNumber": {
+              "dataType": "String",
+              "optional": true
+            },
+            "vatNumber": {
+              "dataType": "String",
+              "optional": true
+            },
+            "iban": {
               "dataType": "String",
               "optional": true
             },

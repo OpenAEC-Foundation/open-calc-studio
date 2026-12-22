@@ -172,20 +172,20 @@ describe('payment certificate of a term (issue #142)', () => {
     });
   });
 
-  it('what a term settled of the advance stays settled, whatever is added to the estimate or taken back afterwards', () => {
+  it('work added to the estimate without an order leaves the certificate alone; work taken back gives its share of the advance back', () => {
     const one: ExecutionData = { terms: [twoTerms.terms[0], { id: 't2', description: '', quantities: { a: -10 } }] };
     // Term 1 is locked: 2400 of 8400, so 200 of the advance is settled.
     const data = lockTerm(one, 't1', sampleItems(), agreed, '2026-11-02');
     // Then 5000 comes into the estimate without an order: that changes nothing. Term 2 takes back ten m² of post a.
     const extra = makeCostItem({ id: 'c', code: '21.30', description: 'Meerwerk', rowType: 'begrotingspost', depth: 1, parentId: 'h1', unit: 'st', quantity: 1, materialPrice: 5000 });
     const items = recalculateItems([...sampleItems(), extra]);
-    // 1500 of 7000 in direct costs is 1800 of 8400. In step with the work 150 of the advance would be settled by now; the 200 of term 1 is not handed back.
+    // 1500 of 7000 in direct costs is 1800 of 8400. That is 150 of the advance, where term 1 settled 200.
     expect(buildPaymentCertificate(items, data, 't2', agreed)).toMatchObject({
-      contractSum: 8400, valueToDate: 1800, previous: 2400, thisTerm: -600, retention: -30, advance: 0, payableExclVat: -570,
+      contractSum: 8400, valueToDate: 1800, previous: 2400, thisTerm: -600, retention: -30, advance: -50, payableExclVat: -520,
     });
-    // A third term that brings the work to half settles what is left up to half of the advance: 350 less the 200.
+    // A third term that brings the work to half settles what is left up to half of the advance: 350 less the 150.
     const three: ExecutionData = { ...data, terms: [...data.terms, { id: 't3', description: '', quantities: { b: 10 } }] };
-    expect(buildPaymentCertificate(items, three, 't3', agreed)).toMatchObject({ valueToDate: 4200, previous: 1800, thisTerm: 2400, advance: 150 });
+    expect(buildPaymentCertificate(items, three, 't3', agreed)).toMatchObject({ valueToDate: 4200, previous: 1800, thisTerm: 2400, advance: 200 });
   });
 
   it('never more is settled than the advance, also when it was lowered after a term was locked', () => {

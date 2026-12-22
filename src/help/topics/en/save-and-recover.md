@@ -2,7 +2,7 @@
 title: Save, open and recover
 section: files
 order: 10
-keywords: save, save as, open, file, file type, ifcCalc, recent, backup, bak, crash, recovery, restore, lost work, unsaved, close
+keywords: save, save as, open, file, file type, ifcx, ifcCalc, ocs, old file, recent, backup, bak, crash, recovery, restore, lost work, unsaved, close
 ---
 
 This page explains how your estimate is stored, how to open it again and what the program does to protect your work.
@@ -18,11 +18,23 @@ The header above the grid shows whether the estimate is saved: **Unsaved changes
 
 ## The file type
 
-Estimates are saved as `.ifcCalc` files. **Open** also reads `.ifcx` and older `.ocs` files, plus the import formats.
+Estimates are saved as `.ifcx` files. The file holds the whole project: chapters, lines, markups, VAT, measurements, variants, quotation, spreadsheets, drawings and snapshots. Other OpenAEC programs can read the same file.
 
-To pass the estimate on to other OpenAEC programs, use **Save as** and choose the file type **IFCX (IFC5)** (`.ifcx`). It holds the whole project, and the program opens it again with everything in it. If another program added something to that file, it opens as a new estimate, so **Save** does not wipe those additions. In **Recent files**, an `.ifcx` file shows the version of its IFCX schema; the version the program itself uses is under **File › About**. If a file was made with a newer version, the program first asks whether you still want to open it.
+If another program put something in that file, **Save** keeps it: the program only changes what you changed. If an `.ifcx` file from another program holds no estimate yet, a message says so and your estimate is saved next to the rest in the same file. In **Recent files**, an `.ifcx` file shows the version of its IFCX schema; the version the program itself uses is under **File › About**. If a file was made with a newer version, the program first asks whether you still want to open it.
 
-An estimate that came from another file, such as Excel or an exchange format, is never written back into that file. **Save** then asks for a new name and saves an `.ifcCalc` file.
+An estimate that came from another file, such as Excel or an exchange format, is never written back into that file. **Save** then asks for a new name and saves an `.ifcx` file.
+
+## Older estimates (.ifcCalc and .ocs)
+
+Earlier versions saved estimates as `.ifcCalc` or `.ocs`. You still open those files with **Open**. The program no longer writes them:
+
+1. Open the old file and work in it as usual.
+2. The first time you choose **Save**, the program asks for a name. It proposes the same name and folder, ending in `.ifcx`. In the browser you get a new `.ifcx` file as a download straight away.
+3. In the desktop app, **Save** then writes straight to the new `.ifcx` file.
+
+The old file stays as it was. Continue in the new file, because changes no longer go into the old one.
+
+Before saving, the program checks that everything fits in the `.ifcx` file. If something would be lost, it stops with a message that names the data. Nothing is written in that case.
 
 ## Opening and recent files
 

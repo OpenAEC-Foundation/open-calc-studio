@@ -1075,10 +1075,17 @@
     "files": {
       "ifcxSchema": "Schéma IFCX",
       "ifcxSchemaOwn": "Táto verzia Calc",
+      "ifcxSchemaConflict": "Tento súbor uvádza dve verzie schémy: {{used}} a {{other}}. Calc používa {{used}}.",
+      "commandFailed": "Nepodarilo sa: {{why}}",
       "ifcxSchemaNewer": "Tento súbor používa novšiu verziu schémy ako táto verzia Calc. Je možné, že neuvidíte celý obsah.",
       "noImporter": "Pre súbory .{{extension}} sa nenašiel žiadny importér",
       "openFailed": "Súbor sa nedá otvoriť: {{error}}",
-      "reading": "Načítava sa {{name}}…"
+      "reading": "Načítava sa {{name}}…",
+      "ifcxNoEstimate": "V tomto súbore zatiaľ nie je žiadny rozpočet. Čo vytvoríte, uloží sa doň a všetko, čo v ňom už je, zostane.",
+      "ifcxNotKept": "Neuložené: tieto údaje by sa v súbore .ifcx stratili: {{fields}}. Žiadny súbor nebol zmenený.",
+      "ifcxNameOnly": "Rozpočet sa ukladá ako súbor .ifcx. Zvoľte názov, ktorý sa končí na .ifcx.",
+      "ifcxIncomplete": "Tento súbor IFCX je neúplný: obsahuje časti rozpočtu, ale nie samotný rozpočet.",
+      "ifcxChanged": "Neuložené: iný program zmenil rozpočet v tomto súbore po jeho otvorení. Uložte svoju verziu pod iným názvom."
     },
     "summary": {
       "siteCosts": "Náklady staveniska",
@@ -1632,5 +1639,7 @@
     "default": "predvolené",
     "help": "Výsledky riadkov a súčet sa zaokrúhľujú na tento počet desatinných miest. Čísla, ktoré zadáte, zostanú tak, ako ste ich zadali. Platí aj pre tlač a BC3.",
     "undo": "Výkaz výmer: desatinné miesta"
-  }
+  },
+  "downloadExtract": "Stiahnuť výťah (OpenAEC IFCX)",
+  "downloadExtractHint": "Iba ocenené položky s priamymi nákladmi, pre iné programy. Celý projekt uložíte ako .ifcx."
 }

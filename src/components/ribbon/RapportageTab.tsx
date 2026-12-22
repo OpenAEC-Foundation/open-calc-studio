@@ -33,7 +33,7 @@ import {
   settingsIcon,
 } from "./icons";
 import "./rapportProps.css";
-import { useAppStore, useAppStoreWithoutScroll } from "../../state/appStore";
+import { useAppStore, useAppStoreFields } from "../../state/appStore";
 import { outputCurrentReport } from "@/services/report/reportOutput";
 import { generateIfcCostFile } from "../../services/ifc/ifcCostGenerator";
 import { generateReport } from "../../services/report/reportGenerator";
@@ -63,7 +63,11 @@ const EXECUTION_VIEWS: typeof REPORT_VIEWS = [
 
 export default function RapportageTab() {
   const { t } = useTranslation("ribbon");
-  const { schedule, items, offerte, setActiveContentTab, reportView, setReportView, reportShowQuantities, toggleReportShowQuantities, pageOrientation, setPageOrientation, pageSize, setPageSize, setReportShowChanges, setSchedule: setScheduleState } = useAppStoreWithoutScroll();
+  const { schedule, items, offerte, setActiveContentTab, reportView, setReportView, reportShowQuantities, toggleReportShowQuantities, pageOrientation, setPageOrientation, pageSize, setPageSize, setReportShowChanges, setSchedule: setScheduleState } = useAppStoreFields(
+    'schedule', 'items', 'offerte', 'setActiveContentTab', 'reportView', 'setReportView',
+    'reportShowQuantities', 'toggleReportShowQuantities', 'pageOrientation', 'setPageOrientation',
+    'pageSize', 'setPageSize', 'setReportShowChanges', 'setSchedule',
+  );
   const setSchedule = (patch: Partial<typeof schedule>) => { setScheduleState(patch); const state = useAppStore.getState(); state.updateDocument(state.activeDocumentId, { isModified: true }); };
   const [showLogos, setShowLogos] = useState(false);
   const [showProps, setShowProps] = useState(false);

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { sniffNativeProject } from '@/hooks/useFileOperations';
+import { sniffNativeProject } from '@/services/file/desktopFiles';
 import { serializeProject } from '@/services/file/fileService';
 import type { CostItem, CostSchedule } from '@/types/costModel';
 

@@ -1073,10 +1073,17 @@
     "files": {
       "ifcxSchema": "IFCX-skema",
       "ifcxSchemaOwn": "Denne version af Calc",
+      "ifcxSchemaConflict": "Denne fil angiver to skemaversioner: {{used}} og {{other}}. Calc bruger {{used}}.",
+      "commandFailed": "Det lykkedes ikke: {{why}}",
       "ifcxSchemaNewer": "Denne fil bruger en nyere skemaversion end denne version af Calc. Du ser muligvis ikke alt indholdet.",
       "noImporter": "Ingen importfunktion fundet til .{{extension}}-filer",
       "openFailed": "Filen kan ikke åbnes: {{error}}",
-      "reading": "Indlæser {{name}}…"
+      "reading": "Indlæser {{name}}…",
+      "ifcxNoEstimate": "Der er endnu intet overslag i denne fil. Det, du laver, gemmes i den, og alt, hvad der allerede er i filen, bliver.",
+      "ifcxNotKept": "Ikke gemt: disse data ville gå tabt i .ifcx-filen: {{fields}}. Ingen fil er ændret.",
+      "ifcxNameOnly": "Et overslag gemmes som en .ifcx-fil. Vælg et navn, der ender på .ifcx.",
+      "ifcxIncomplete": "Denne IFCX-fil er ufuldstændig: Den indeholder dele af et overslag, men ikke selve overslaget.",
+      "ifcxChanged": "Ikke gemt: Et andet program har ændret kalkulationen i denne fil, efter at du åbnede den. Gem din version under et andet navn."
     },
     "summary": {
       "siteCosts": "Byggepladsomkostninger",
@@ -1626,5 +1633,7 @@
     "default": "standard",
     "help": "Linjeresultater og summen afrundes til dette antal decimaler. Tal, du selv skriver, forbliver som du skrev dem. Gælder også udskriften og BC3.",
     "undo": "Opmåling: decimaler"
-  }
+  },
+  "downloadExtract": "Download uddrag (OpenAEC IFCX)",
+  "downloadExtractHint": "Kun de prissatte poster med deres direkte omkostninger, til andre programmer. Gem som .ifcx for hele projektet."
 }

@@ -24,7 +24,7 @@ function captureDocument(state: AppStore, doc: DocumentTab): DocumentTab {
 }
 
 function documentContext(doc: DocumentTab) {
-  return { reviewFilter: 'all' as const, reviewIssueId: null, reviewReturnItemId: null, quantityOriginItemId: null, pdfTargetMeasurementId: null, sheetTargetCell: null, companyInfo: { ...defaultCompanyInfo }, subSheets: [], activeSubSheetId: null,
+  return { reviewFilter: 'all' as const, reviewIssueId: null, reviewReturnItemId: null, quantityOriginItemId: null, pdfTargetMeasurementId: null, pdfTargetPage: null, sheetTargetCell: null, companyInfo: { ...defaultCompanyInfo }, subSheets: [], activeSubSheetId: null,
     offerte: createDefaultOfferte(), projectInfo: doc.schedule.projectInfo ?? createDefaultProjectInfo(), snapshots: [],
     undoStack: [], redoStack: [], spreadsheetUndo: [], spreadsheetRedo: [], activeRow: 0, activeCol: 0, selectionStart: null, selectionEnd: null, scrollTop: 0,
     ...doc.context, activeItemId: null, cellSelectionStart: null, cellSelectionEnd: null,
@@ -149,9 +149,13 @@ export const createDocumentSlice: StateCreator<DocumentSlice> = (set, get) => ({
   },
 
   updateDocument: (id, partial) =>
-    set((state) => ({
+    set((state) => {
+      const current = state.documents.find((d) => d.id === id);
+      if (!current) return state;
       // Bewerkt of opgeslagen: vanaf dan is het een eigen begroting en hoort die in het herstel.
-      documents: state.documents.map((d) => (d.id === id
-        ? { ...d, ...partial, ...(d.untouchedSample && 'isModified' in partial ? { untouchedSample: undefined } : {}) } : d)),
-    })),
+      const patch: Partial<DocumentTab> = current.untouchedSample && 'isModified' in partial ? { ...partial, untouchedSample: undefined } : partial;
+      // Elke bewerking meldt "gewijzigd"; staat dat er al, dan verandert er niets.
+      if ((Object.keys(patch) as (keyof DocumentTab)[]).every((key) => Object.is(current[key], patch[key]))) return state;
+      return { documents: state.documents.map((d) => (d === current ? { ...d, ...patch } : d)) };
+    }),
 });

@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { useAppStore } from '@/state/appStore';
+import { freshEstimate } from './commandsHelper';
 import { SubSheetEditor } from '@/components/grid/SubSheetEditor';
 import SpreadsheetTab from '@/components/ribbon/SpreadsheetTab';
 import TitleBar from '@/components/layout/TitleBar';
@@ -20,6 +21,7 @@ let root: Root;
 beforeEach(() => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   useAppStore.setState(initial, true);
+  freshEstimate();
   sheetId = useAppStore.getState().addSubSheet('Blad');
   useAppStore.getState().setActiveContentTab('spreadsheet');
   useAppStore.getState().clearSpreadsheetHistory();

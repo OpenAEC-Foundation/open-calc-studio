@@ -1073,10 +1073,17 @@
     "files": {
       "ifcxSchema": "IFCX-schema",
       "ifcxSchemaOwn": "Den här versionen av Calc",
+      "ifcxSchemaConflict": "Filen anger två schemaversioner: {{used}} och {{other}}. Calc använder {{used}}.",
+      "commandFailed": "Det gick inte: {{why}}",
       "ifcxSchemaNewer": "Filen använder en nyare schemaversion än den här versionen av Calc. Allt innehåll kanske inte visas.",
       "noImporter": "Ingen importfunktion hittades för .{{extension}}-filer",
       "openFailed": "Filen kan inte öppnas: {{error}}",
-      "reading": "Läser in {{name}}…"
+      "reading": "Läser in {{name}}…",
+      "ifcxNoEstimate": "Det finns ingen kalkyl i filen ännu. Det du gör sparas i den, och allt som redan finns i filen blir kvar.",
+      "ifcxNotKept": "Inte sparat: dessa data skulle gå förlorade i .ifcx-filen: {{fields}}. Ingen fil har ändrats.",
+      "ifcxNameOnly": "En kalkyl sparas som en .ifcx-fil. Välj ett namn som slutar på .ifcx.",
+      "ifcxIncomplete": "Den här IFCX-filen är ofullständig: den innehåller delar av en kalkyl, men inte själva kalkylen.",
+      "ifcxChanged": "Inte sparat: ett annat program har ändrat kalkylen i den här filen efter att du öppnade den. Spara din version under ett annat namn."
     },
     "summary": {
       "siteCosts": "Arbetsplatskostnader",
@@ -1626,5 +1633,7 @@
     "default": "standard",
     "help": "Radresultat och summan avrundas till så många decimaler. Tal du själv skriver blir kvar som du skrev dem. Gäller även utskriften och BC3.",
     "undo": "Mängdförteckning: decimaler"
-  }
+  },
+  "downloadExtract": "Ladda ner utdrag (OpenAEC IFCX)",
+  "downloadExtractHint": "Endast de prissatta posterna med sina direkta kostnader, för andra program. Spara som .ifcx för hela projektet."
 }

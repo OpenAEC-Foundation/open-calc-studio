@@ -63,6 +63,7 @@ export function PdfViewer({ readOnly = false }: { readOnly?: boolean }) {
   const setZoom = useAppStore(s => s.setPdfZoom);
   const tool = useAppStore(s => s.pdfTool);
   const targetMeasurementId = useAppStore(s => s.pdfTargetMeasurementId);
+  const targetPage = useAppStore(s => s.pdfTargetPage);
   const setTool = useAppStore(s => s.setPdfTool);
   const [points, setPoints] = useState<PdfPoint[]>([]);
   const [linkingId, setLinkingId] = useState<string | null>(null);
@@ -95,7 +96,10 @@ export function PdfViewer({ readOnly = false }: { readOnly?: boolean }) {
   useEffect(() => {
     const target = source?.measurements.find(measurement => measurement.id === useAppStore.getState().pdfTargetMeasurementId);
     setPdf(null); setPoints([]); setError(''); setTool('pan'); setFitWidth(true);
-    if (lastShown?.view !== viewKey) setPage(target?.page ?? 1);
+    if (lastShown?.view !== viewKey) {
+      const asked = useAppStore.getState().pdfTargetPage;
+      setPage(target?.page ?? (asked && asked.sourceId === source?.id ? asked.page : 1));
+    }
     if (!source) return;
     let cancelled = false;
     let task: ReturnType<typeof import('pdfjs-dist').getDocument> | undefined;
@@ -117,6 +121,9 @@ export function PdfViewer({ readOnly = false }: { readOnly?: boolean }) {
     lastShown = { view: viewKey, target: targetMeasurementId };
     if (target && !unchanged) setPage(target.page);
   }, [targetMeasurementId, source?.id, documentId]);
+
+  // The page that was asked for holds once: opening this drawing again later starts at page 1.
+  useEffect(() => { if (targetPage && targetPage.sourceId === source?.id) useAppStore.setState({ pdfTargetPage: null }); }, [targetPage, source?.id]);
 
   // Another page (also via "Open source", which sets the page in the store): points placed on the
   // previous page must not end up as a measurement on this page with this page's scale (knownbug 158).

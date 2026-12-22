@@ -5,7 +5,7 @@ import { COST_UNITS, columnFieldKey, getColumnsForView, hiddenByQuantityToggle, 
 import { formatUnit } from '@/i18n/formatUnit';
 import { formatMoneyKeepZero, formatNumberForEdit } from '@/utils/formatting';
 import { effectiveTarieven } from '@/services/calculation/calculator';
-import { useAppStore } from '@/state/appStore';
+import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import { hasNormDivisor, perUnitNorm } from '@/services/grid/perUnit';
 import { priceIsHourlyRate, regelHourlyRate } from '@/services/calculation/regelParts';
 import { isContainerRowType } from '@/types/costModel';
@@ -25,7 +25,10 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
   // Uurloon: een keuze uit het menu is al vastgelegd; de blur daarna niet meer.
   const pickedRef = useRef(false);
   const { t } = useTranslation('grid');
-  const { editValue, selectOnFocus, stopEditing, startEditing, setActiveCell, activeRow, gridView, schedule, showHoeveelheid, showSoort, hiddenColumns } = useAppStore();
+  const { editValue, selectOnFocus, stopEditing, startEditing, setActiveCell, activeRow, gridView, schedule, showHoeveelheid, showSoort, hiddenColumns } = useAppStoreFields(
+    'editValue', 'selectOnFocus', 'stopEditing', 'startEditing', 'setActiveCell', 'activeRow',
+    'gridView', 'schedule', 'showHoeveelheid', 'showSoort', 'hiddenColumns',
+  );
   // Mét branchesEnabled: kolomindices moeten gelijk lopen met het gerenderde grid.
   const columns = getColumnsForView(gridView, !!schedule.branchesEnabled);
   const col = columns[colIndex];

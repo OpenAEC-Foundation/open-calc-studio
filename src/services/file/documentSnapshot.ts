@@ -34,6 +34,8 @@ export function serializeDocument(state: AppStore, doc: DocumentTab): string {
   if (!doc.hostProject) return json;
   const project = JSON.parse(json);
   return JSON.stringify({ ...doc.hostProject, ...project,
+    // Alle versies verwijderd: dan komen die van het geopende bestand niet terug.
+    ...(context ? { snapshots: project.snapshots } : {}),
     createdAt: doc.hostProject.createdAt ?? project.createdAt,
     resourceLibrary: mergeResourceLibraries(doc.hostProject.resourceLibrary, project.resourceLibrary),
   });
@@ -44,6 +46,12 @@ export function projectContentKey(json: string): string {
   // ander tabblad aanklikken verandert de inhoud niet.
   if (project.spreadsheets && typeof project.spreadsheets === 'object') delete project.spreadsheets.activeSheetId;
   return JSON.stringify(project);
+}
+/** Saved with the estimate, but only how it is shown. */
+const VIEW_STATE = ['isCollapsed', 'measurementLinesCollapsed', 'zoomLevel', 'activeSourceId'];
+/** The content that a proposal (new prices, new model quantities) is made for: looking around in the estimate keeps it valid. */
+export function proposalContentKey(json: string): string {
+  return JSON.stringify(JSON.parse(projectContentKey(json), (key, value) => VIEW_STATE.includes(key) ? undefined : value));
 }
 export function documentChangedSince(state: AppStore, id: string, saved: string): boolean {
   const doc = state.documents.find(d => d.id === id);

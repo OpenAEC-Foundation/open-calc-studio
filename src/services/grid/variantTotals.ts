@@ -17,7 +17,8 @@ export type VariantScope =
     measurementDecimals: number | undefined;
   });
 
-const cache = new WeakMap<CostItem[], { key: string; result: CostItem[] }>();
+type CacheEntry = { branchId: string; branches: CostSchedule['branches']; rounding: PriceRounding | null; decimals: number | undefined; result: CostItem[] };
+const cache = new WeakMap<CostItem[], CacheEntry>();
 
 /**
  * De rijen van de gekozen variant, met totalen die alleen over díé variant
@@ -31,13 +32,15 @@ const cache = new WeakMap<CostItem[], { key: string; result: CostItem[] }>();
  * (geen `tarieven`-argument), zodat alleen de optelling verschilt.
  */
 export function variantCalculatedItems(items: CostItem[], schedule: VariantScope): CostItem[] {
-  const scoped = variantItems(items, schedule);
-  if (scoped.length === items.length) return items;
-  const key = JSON.stringify([schedule.activeBranchId, (schedule.branches ?? []).map(branch => [branch.id, branch.parentId]), schedule.priceRounding ?? null, schedule.measurementDecimals ?? null]);
+  if (!schedule.branchesEnabled || !schedule.activeBranchId) return items;
+  const { activeBranchId: branchId, branches, measurementDecimals: decimals } = schedule;
+  const rounding = schedule.priceRounding ?? null;
   const hit = cache.get(items);
-  if (hit && hit.key === key) return hit.result;
-  const result = recalculateItems(scoped, undefined, schedule.priceRounding, schedule.measurementDecimals);
-  cache.set(items, { key, result });
+  if (hit && hit.branchId === branchId && hit.branches === branches && hit.rounding === rounding && hit.decimals === decimals) return hit.result;
+  const scoped = variantItems(items, schedule);
+  const result = scoped.length === items.length ? items
+    : recalculateItems(scoped, undefined, schedule.priceRounding, schedule.measurementDecimals);
+  cache.set(items, { branchId, branches, rounding, decimals, result });
   return result;
 }
 

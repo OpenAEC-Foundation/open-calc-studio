@@ -11,18 +11,21 @@ The existing unprefixed tools operate on a separate in-memory file project;
 use `app_*` consistently when working on the live desktop document.
 Unsupported vendor formats and GAEB exports other than the X84 bid remain unsupported.
 
-The server also offers the nine `calc_*` tools of the SuperCloud assistant
+The server also offers the eleven `calc_*` tools of the SuperCloud assistant
 (`window.__OPDS_APP__` in the hosted build) under the same names:
 `calc_get_budget_summary`, `calc_get_items`, `calc_new_budget`,
 `calc_create_budget_structure`, `calc_preview`, `calc_apply`, `calc_undo`,
-`calc_list_actions` and `calc_action`. Their definitions come from
+`calc_list_actions`, `calc_action`, `calc_command_list` and
+`calc_command_run`. Their definitions come from
 `src/services/mcp/siteAppTools.json`, the file the platform build ships as
 `mcp-tools.json`; `src/calcTools.ts` registers them and forwards each call as
 the app command `calc.tool` with `{ name, args }` to the running desktop app,
 where the same code runs as in the browser. On the desktop the export,
 recovery and second-screen actions are not refused. A prompt or skill written
 for the site therefore works unchanged against the desktop. The older tool
-names keep working. See [the desktop MCP guide](../docs/mcp-desktop.md#de-calc_-tools-van-de-supercloud-assistent).
+names keep working. `calc_command_list` and `calc_command_run` give every
+[command](../docs/commands.md) of the app under a fixed name; the list also works
+while the app is closed. See [the desktop MCP guide](../docs/mcp-desktop.md#de-calc_-tools-van-de-supercloud-assistent).
 
 ## Setup
 
@@ -56,7 +59,7 @@ Or via Claude Desktop / claude code config:
 ### Exchange files
 
 - `get_capabilities`: machine-readable list of supported formats and gaps.
-- `open_budget`: native `.ifcCalc`/`.ocs`/`.ifcx`/`.json`, IBIS `.xtb`,
+- `open_budget`: `.ifcx`, older `.ifcCalc`/`.ocs`/`.json` estimates, IBIS `.xtb`,
   WpCalc `.calc`/`.mdb`, FIEBDC `.bc3`, CUF `.cuf`, RAW `.rsx`, ÖNORM
   `.onlv`/`.onlb`, and GAEB DA XML `.x81`/`.x82`/`.x83`/`.x86`/`.x87`.
 - `apply_gaeb_x84`: apply prices from an X84 offer to matching positions in
@@ -67,8 +70,12 @@ Or via Claude Desktop / claude code config:
   comes from the company details unless passed. Never overwrites a file.
 - `export_exchange_file`: write a **new** `.bc3`, `.onlv`, `.cuf`, TRADXML or
   `.rsx` file. Existing output files are never overwritten.
-- `save_budget`: save the working project as native JSON only. Opening an
-  exchange file never causes a subsequent save to overwrite that source.
+- `save_budget`: save the complete working project to an `.ifcx` path; other
+  extensions are refused. Everything other software put in an opened `.ifcx`
+  stays. After opening an older estimate or an exchange format, pass a new
+  `.ifcx` path: the source is never overwritten. If a value would be lost, the
+  tool fails, names the fields and writes nothing. `app_save_budget` saves the
+  live desktop document to a new `.ifcx` file.
 
 GAEB import currently covers the BoQ hierarchy, item descriptions, units,
 quantities and unit prices. It warns about fields it cannot preserve; it is
@@ -133,7 +140,7 @@ npm start       # Run with tsx (dev)
 
 ## Shared calculation core
 
-MCP now uses the application's calculator and native project reader, also
+MCP now uses the application's calculator and project reader, also
 available as `@openaec/open-calc-studio/core`. This keeps markups, hourly rates,
 rounding and VAT consistent between the UI and server.
 

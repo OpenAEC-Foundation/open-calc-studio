@@ -2167,6 +2167,27 @@
                             ],
                             "additionalProperties": false
                           }
+                        },
+                        "workReferences": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "work": {
+                                "type": "string"
+                              },
+                              "elements": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "work"
+                            ],
+                            "additionalProperties": false
+                          }
                         }
                       },
                       "required": [
@@ -2627,6 +2648,49 @@
                   "models",
                   "entries"
                 ],
+                "additionalProperties": false
+              },
+              "ifcx": {
+                "type": "object",
+                "properties": {
+                  "works": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string"
+                        },
+                        "attributes": {
+                          "type": "object",
+                          "properties": {},
+                          "required": [],
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "attributes"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "schemaInHeader": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          false
+                        ]
+                      },
+                      {
+                        "enum": [
+                          true
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "required": [],
                 "additionalProperties": false
               },
               "id": {
@@ -3189,6 +3253,14 @@
                             "type": "string"
                           }
                         },
+                        "orderShares": {
+                          "type": "object",
+                          "properties": {},
+                          "required": [],
+                          "additionalProperties": {
+                            "type": "number"
+                          }
+                        },
                         "locked": {
                           "type": "object",
                           "properties": {
@@ -3240,6 +3312,20 @@
                                   },
                                   "amount": {
                                     "type": "number"
+                                  },
+                                  "inContract": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          false
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          true
+                                        ]
+                                      }
+                                    ]
                                   }
                                 },
                                 "required": [
@@ -3304,6 +3390,9 @@
                                   },
                                   "rest": {
                                     "type": "number"
+                                  },
+                                  "keptQuantity": {
+                                    "type": "number"
                                   }
                                 },
                                 "required": [
@@ -3363,9 +3452,6 @@
                                   },
                                   "percent": {
                                     "type": "number"
-                                  },
-                                  "chapterId": {
-                                    "type": "string"
                                   }
                                 },
                                 "required": [
@@ -3424,9 +3510,6 @@
                         },
                         "percent": {
                           "type": "number"
-                        },
-                        "chapterId": {
-                          "type": "string"
                         }
                       },
                       "required": [
@@ -3466,12 +3549,45 @@
                             },
                             "price": {
                               "type": "number"
+                            },
+                            "code": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "unit": {
+                              "type": "string"
+                            },
+                            "under": {
+                              "type": "string"
                             }
                           },
                           "required": [
                             "quantity",
                             "price"
                           ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "chapters": {
+                        "type": "object",
+                        "properties": {},
+                        "required": [],
+                        "additionalProperties": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "under": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [],
                           "additionalProperties": false
                         }
                       }
@@ -3516,6 +3632,20 @@
                           "type": "string"
                         },
                         "worth": {
+                          "type": "number"
+                        },
+                        "prices": {
+                          "type": "object",
+                          "properties": {},
+                          "required": [],
+                          "additionalProperties": {
+                            "type": "number"
+                          }
+                        },
+                        "droppedQuantity": {
+                          "type": "number"
+                        },
+                        "droppedOf": {
                           "type": "number"
                         }
                       },
@@ -5230,6 +5360,27 @@
                       "newValue",
                       "timestamp",
                       "user"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "workReferences": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "work": {
+                        "type": "string"
+                      },
+                      "elements": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "work"
                     ],
                     "additionalProperties": false
                   }
@@ -7905,6 +8056,27 @@
                     ],
                     "additionalProperties": false
                   }
+                },
+                "workReferences": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "work": {
+                        "type": "string"
+                      },
+                      "elements": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "work"
+                    ],
+                    "additionalProperties": false
+                  }
                 }
               },
               "required": [
@@ -8121,6 +8293,14 @@
                                 "type": "string"
                               }
                             },
+                            "orderShares": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
                             "locked": {
                               "type": "object",
                               "properties": {
@@ -8172,6 +8352,20 @@
                                       },
                                       "amount": {
                                         "type": "number"
+                                      },
+                                      "inContract": {
+                                        "anyOf": [
+                                          {
+                                            "enum": [
+                                              false
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              true
+                                            ]
+                                          }
+                                        ]
                                       }
                                     },
                                     "required": [
@@ -8236,6 +8430,9 @@
                                       },
                                       "rest": {
                                         "type": "number"
+                                      },
+                                      "keptQuantity": {
+                                        "type": "number"
                                       }
                                     },
                                     "required": [
@@ -8295,9 +8492,6 @@
                                       },
                                       "percent": {
                                         "type": "number"
-                                      },
-                                      "chapterId": {
-                                        "type": "string"
                                       }
                                     },
                                     "required": [
@@ -8356,9 +8550,6 @@
                             },
                             "percent": {
                               "type": "number"
-                            },
-                            "chapterId": {
-                              "type": "string"
                             }
                           },
                           "required": [
@@ -8398,12 +8589,45 @@
                                 },
                                 "price": {
                                   "type": "number"
+                                },
+                                "code": {
+                                  "type": "string"
+                                },
+                                "description": {
+                                  "type": "string"
+                                },
+                                "unit": {
+                                  "type": "string"
+                                },
+                                "under": {
+                                  "type": "string"
                                 }
                               },
                               "required": [
                                 "quantity",
                                 "price"
                               ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "chapters": {
+                            "type": "object",
+                            "properties": {},
+                            "required": [],
+                            "additionalProperties": {
+                              "type": "object",
+                              "properties": {
+                                "code": {
+                                  "type": "string"
+                                },
+                                "description": {
+                                  "type": "string"
+                                },
+                                "under": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [],
                               "additionalProperties": false
                             }
                           }
@@ -8448,6 +8672,20 @@
                               "type": "string"
                             },
                             "worth": {
+                              "type": "number"
+                            },
+                            "prices": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "droppedQuantity": {
+                              "type": "number"
+                            },
+                            "droppedOf": {
                               "type": "number"
                             }
                           },
@@ -8518,6 +8756,16 @@
                     "enum": [
                       true
                     ]
+                  }
+                ]
+              },
+              "activeBranchId": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "string"
                   }
                 ]
               },
@@ -10713,6 +10961,27 @@
                     ],
                     "additionalProperties": false
                   }
+                },
+                "workReferences": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "work": {
+                        "type": "string"
+                      },
+                      "elements": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "work"
+                    ],
+                    "additionalProperties": false
+                  }
                 }
               },
               "required": [
@@ -12027,6 +12296,27 @@
                     ],
                     "additionalProperties": false
                   }
+                },
+                "workReferences": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "work": {
+                        "type": "string"
+                      },
+                      "elements": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "work"
+                    ],
+                    "additionalProperties": false
+                  }
                 }
               },
               "required": [
@@ -12108,6 +12398,15 @@
                 "type": "string"
               },
               "email": {
+                "type": "string"
+              },
+              "kvk": {
+                "type": "string"
+              },
+              "btw": {
+                "type": "string"
+              },
+              "iban": {
                 "type": "string"
               },
               "logoLeft": {
@@ -16187,6 +16486,27 @@
                         ],
                         "additionalProperties": false
                       }
+                    },
+                    "workReferences": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "work": {
+                            "type": "string"
+                          },
+                          "elements": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "work"
+                        ],
+                        "additionalProperties": false
+                      }
                     }
                   },
                   "required": [
@@ -17541,6 +17861,27 @@
                                 ],
                                 "additionalProperties": false
                               }
+                            },
+                            "workReferences": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "work": {
+                                    "type": "string"
+                                  },
+                                  "elements": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "work"
+                                ],
+                                "additionalProperties": false
+                              }
                             }
                           },
                           "required": [
@@ -18001,6 +18342,49 @@
                       "models",
                       "entries"
                     ],
+                    "additionalProperties": false
+                  },
+                  "ifcx": {
+                    "type": "object",
+                    "properties": {
+                      "works": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "path": {
+                              "type": "string"
+                            },
+                            "attributes": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {}
+                            }
+                          },
+                          "required": [
+                            "path",
+                            "attributes"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "schemaInHeader": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "required": [],
                     "additionalProperties": false
                   },
                   "id": {
@@ -18563,6 +18947,14 @@
                                 "type": "string"
                               }
                             },
+                            "orderShares": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
                             "locked": {
                               "type": "object",
                               "properties": {
@@ -18614,6 +19006,20 @@
                                       },
                                       "amount": {
                                         "type": "number"
+                                      },
+                                      "inContract": {
+                                        "anyOf": [
+                                          {
+                                            "enum": [
+                                              false
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              true
+                                            ]
+                                          }
+                                        ]
                                       }
                                     },
                                     "required": [
@@ -18678,6 +19084,9 @@
                                       },
                                       "rest": {
                                         "type": "number"
+                                      },
+                                      "keptQuantity": {
+                                        "type": "number"
                                       }
                                     },
                                     "required": [
@@ -18737,9 +19146,6 @@
                                       },
                                       "percent": {
                                         "type": "number"
-                                      },
-                                      "chapterId": {
-                                        "type": "string"
                                       }
                                     },
                                     "required": [
@@ -18798,9 +19204,6 @@
                             },
                             "percent": {
                               "type": "number"
-                            },
-                            "chapterId": {
-                              "type": "string"
                             }
                           },
                           "required": [
@@ -18840,12 +19243,45 @@
                                 },
                                 "price": {
                                   "type": "number"
+                                },
+                                "code": {
+                                  "type": "string"
+                                },
+                                "description": {
+                                  "type": "string"
+                                },
+                                "unit": {
+                                  "type": "string"
+                                },
+                                "under": {
+                                  "type": "string"
                                 }
                               },
                               "required": [
                                 "quantity",
                                 "price"
                               ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "chapters": {
+                            "type": "object",
+                            "properties": {},
+                            "required": [],
+                            "additionalProperties": {
+                              "type": "object",
+                              "properties": {
+                                "code": {
+                                  "type": "string"
+                                },
+                                "description": {
+                                  "type": "string"
+                                },
+                                "under": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [],
                               "additionalProperties": false
                             }
                           }
@@ -18890,6 +19326,20 @@
                               "type": "string"
                             },
                             "worth": {
+                              "type": "number"
+                            },
+                            "prices": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "droppedQuantity": {
+                              "type": "number"
+                            },
+                            "droppedOf": {
                               "type": "number"
                             }
                           },
@@ -20457,6 +20907,27 @@
                         ],
                         "additionalProperties": false
                       }
+                    },
+                    "workReferences": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "work": {
+                            "type": "string"
+                          },
+                          "elements": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "work"
+                        ],
+                        "additionalProperties": false
+                      }
                     }
                   },
                   "required": [
@@ -21811,6 +22282,27 @@
                                 ],
                                 "additionalProperties": false
                               }
+                            },
+                            "workReferences": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "work": {
+                                    "type": "string"
+                                  },
+                                  "elements": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "work"
+                                ],
+                                "additionalProperties": false
+                              }
                             }
                           },
                           "required": [
@@ -22271,6 +22763,49 @@
                       "models",
                       "entries"
                     ],
+                    "additionalProperties": false
+                  },
+                  "ifcx": {
+                    "type": "object",
+                    "properties": {
+                      "works": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "path": {
+                              "type": "string"
+                            },
+                            "attributes": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {}
+                            }
+                          },
+                          "required": [
+                            "path",
+                            "attributes"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "schemaInHeader": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "required": [],
                     "additionalProperties": false
                   },
                   "id": {
@@ -22833,6 +23368,14 @@
                                 "type": "string"
                               }
                             },
+                            "orderShares": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
                             "locked": {
                               "type": "object",
                               "properties": {
@@ -22884,6 +23427,20 @@
                                       },
                                       "amount": {
                                         "type": "number"
+                                      },
+                                      "inContract": {
+                                        "anyOf": [
+                                          {
+                                            "enum": [
+                                              false
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              true
+                                            ]
+                                          }
+                                        ]
                                       }
                                     },
                                     "required": [
@@ -22948,6 +23505,9 @@
                                       },
                                       "rest": {
                                         "type": "number"
+                                      },
+                                      "keptQuantity": {
+                                        "type": "number"
                                       }
                                     },
                                     "required": [
@@ -23007,9 +23567,6 @@
                                       },
                                       "percent": {
                                         "type": "number"
-                                      },
-                                      "chapterId": {
-                                        "type": "string"
                                       }
                                     },
                                     "required": [
@@ -23068,9 +23625,6 @@
                             },
                             "percent": {
                               "type": "number"
-                            },
-                            "chapterId": {
-                              "type": "string"
                             }
                           },
                           "required": [
@@ -23110,12 +23664,45 @@
                                 },
                                 "price": {
                                   "type": "number"
+                                },
+                                "code": {
+                                  "type": "string"
+                                },
+                                "description": {
+                                  "type": "string"
+                                },
+                                "unit": {
+                                  "type": "string"
+                                },
+                                "under": {
+                                  "type": "string"
                                 }
                               },
                               "required": [
                                 "quantity",
                                 "price"
                               ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "chapters": {
+                            "type": "object",
+                            "properties": {},
+                            "required": [],
+                            "additionalProperties": {
+                              "type": "object",
+                              "properties": {
+                                "code": {
+                                  "type": "string"
+                                },
+                                "description": {
+                                  "type": "string"
+                                },
+                                "under": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [],
                               "additionalProperties": false
                             }
                           }
@@ -23160,6 +23747,20 @@
                               "type": "string"
                             },
                             "worth": {
+                              "type": "number"
+                            },
+                            "prices": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "droppedQuantity": {
+                              "type": "number"
+                            },
+                            "droppedOf": {
                               "type": "number"
                             }
                           },
@@ -26930,6 +27531,27 @@
                                   ],
                                   "additionalProperties": false
                                 }
+                              },
+                              "workReferences": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "work": {
+                                      "type": "string"
+                                    },
+                                    "elements": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "work"
+                                  ],
+                                  "additionalProperties": false
+                                }
                               }
                             },
                             "required": [
@@ -27390,6 +28012,49 @@
                         "models",
                         "entries"
                       ],
+                      "additionalProperties": false
+                    },
+                    "ifcx": {
+                      "type": "object",
+                      "properties": {
+                        "works": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "attributes": {
+                                "type": "object",
+                                "properties": {},
+                                "required": [],
+                                "additionalProperties": {}
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "attributes"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "schemaInHeader": {
+                          "anyOf": [
+                            {
+                              "enum": [
+                                false
+                              ]
+                            },
+                            {
+                              "enum": [
+                                true
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "required": [],
                       "additionalProperties": false
                     },
                     "id": {
@@ -27952,6 +28617,14 @@
                                   "type": "string"
                                 }
                               },
+                              "orderShares": {
+                                "type": "object",
+                                "properties": {},
+                                "required": [],
+                                "additionalProperties": {
+                                  "type": "number"
+                                }
+                              },
                               "locked": {
                                 "type": "object",
                                 "properties": {
@@ -28003,6 +28676,20 @@
                                         },
                                         "amount": {
                                           "type": "number"
+                                        },
+                                        "inContract": {
+                                          "anyOf": [
+                                            {
+                                              "enum": [
+                                                false
+                                              ]
+                                            },
+                                            {
+                                              "enum": [
+                                                true
+                                              ]
+                                            }
+                                          ]
                                         }
                                       },
                                       "required": [
@@ -28067,6 +28754,9 @@
                                         },
                                         "rest": {
                                           "type": "number"
+                                        },
+                                        "keptQuantity": {
+                                          "type": "number"
                                         }
                                       },
                                       "required": [
@@ -28126,9 +28816,6 @@
                                         },
                                         "percent": {
                                           "type": "number"
-                                        },
-                                        "chapterId": {
-                                          "type": "string"
                                         }
                                       },
                                       "required": [
@@ -28187,9 +28874,6 @@
                               },
                               "percent": {
                                 "type": "number"
-                              },
-                              "chapterId": {
-                                "type": "string"
                               }
                             },
                             "required": [
@@ -28229,12 +28913,45 @@
                                   },
                                   "price": {
                                     "type": "number"
+                                  },
+                                  "code": {
+                                    "type": "string"
+                                  },
+                                  "description": {
+                                    "type": "string"
+                                  },
+                                  "unit": {
+                                    "type": "string"
+                                  },
+                                  "under": {
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
                                   "quantity",
                                   "price"
                                 ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "chapters": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "object",
+                                "properties": {
+                                  "code": {
+                                    "type": "string"
+                                  },
+                                  "description": {
+                                    "type": "string"
+                                  },
+                                  "under": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [],
                                 "additionalProperties": false
                               }
                             }
@@ -28279,6 +28996,20 @@
                                 "type": "string"
                               },
                               "worth": {
+                                "type": "number"
+                              },
+                              "prices": {
+                                "type": "object",
+                                "properties": {},
+                                "required": [],
+                                "additionalProperties": {
+                                  "type": "number"
+                                }
+                              },
+                              "droppedQuantity": {
+                                "type": "number"
+                              },
+                              "droppedOf": {
                                 "type": "number"
                               }
                             },
@@ -29763,6 +30494,27 @@
                             "newValue",
                             "timestamp",
                             "user"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "workReferences": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "work": {
+                              "type": "string"
+                            },
+                            "elements": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "work"
                           ],
                           "additionalProperties": false
                         }
@@ -32169,6 +32921,27 @@
                         ],
                         "additionalProperties": false
                       }
+                    },
+                    "workReferences": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "work": {
+                            "type": "string"
+                          },
+                          "elements": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "work"
+                        ],
+                        "additionalProperties": false
+                      }
                     }
                   },
                   "required": [
@@ -33523,6 +34296,27 @@
                                 ],
                                 "additionalProperties": false
                               }
+                            },
+                            "workReferences": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "work": {
+                                    "type": "string"
+                                  },
+                                  "elements": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "work"
+                                ],
+                                "additionalProperties": false
+                              }
                             }
                           },
                           "required": [
@@ -33983,6 +34777,49 @@
                       "models",
                       "entries"
                     ],
+                    "additionalProperties": false
+                  },
+                  "ifcx": {
+                    "type": "object",
+                    "properties": {
+                      "works": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "path": {
+                              "type": "string"
+                            },
+                            "attributes": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {}
+                            }
+                          },
+                          "required": [
+                            "path",
+                            "attributes"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "schemaInHeader": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "required": [],
                     "additionalProperties": false
                   },
                   "id": {
@@ -34545,6 +35382,14 @@
                                 "type": "string"
                               }
                             },
+                            "orderShares": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
                             "locked": {
                               "type": "object",
                               "properties": {
@@ -34596,6 +35441,20 @@
                                       },
                                       "amount": {
                                         "type": "number"
+                                      },
+                                      "inContract": {
+                                        "anyOf": [
+                                          {
+                                            "enum": [
+                                              false
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              true
+                                            ]
+                                          }
+                                        ]
                                       }
                                     },
                                     "required": [
@@ -34660,6 +35519,9 @@
                                       },
                                       "rest": {
                                         "type": "number"
+                                      },
+                                      "keptQuantity": {
+                                        "type": "number"
                                       }
                                     },
                                     "required": [
@@ -34719,9 +35581,6 @@
                                       },
                                       "percent": {
                                         "type": "number"
-                                      },
-                                      "chapterId": {
-                                        "type": "string"
                                       }
                                     },
                                     "required": [
@@ -34780,9 +35639,6 @@
                             },
                             "percent": {
                               "type": "number"
-                            },
-                            "chapterId": {
-                              "type": "string"
                             }
                           },
                           "required": [
@@ -34822,12 +35678,45 @@
                                 },
                                 "price": {
                                   "type": "number"
+                                },
+                                "code": {
+                                  "type": "string"
+                                },
+                                "description": {
+                                  "type": "string"
+                                },
+                                "unit": {
+                                  "type": "string"
+                                },
+                                "under": {
+                                  "type": "string"
                                 }
                               },
                               "required": [
                                 "quantity",
                                 "price"
                               ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "chapters": {
+                            "type": "object",
+                            "properties": {},
+                            "required": [],
+                            "additionalProperties": {
+                              "type": "object",
+                              "properties": {
+                                "code": {
+                                  "type": "string"
+                                },
+                                "description": {
+                                  "type": "string"
+                                },
+                                "under": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [],
                               "additionalProperties": false
                             }
                           }
@@ -34872,6 +35761,20 @@
                               "type": "string"
                             },
                             "worth": {
+                              "type": "number"
+                            },
+                            "prices": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "droppedQuantity": {
+                              "type": "number"
+                            },
+                            "droppedOf": {
                               "type": "number"
                             }
                           },
@@ -36508,6 +37411,27 @@
                                 ],
                                 "additionalProperties": false
                               }
+                            },
+                            "workReferences": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "work": {
+                                    "type": "string"
+                                  },
+                                  "elements": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "work"
+                                ],
+                                "additionalProperties": false
+                              }
                             }
                           },
                           "required": [
@@ -37806,6 +38730,27 @@
                                   "newValue",
                                   "timestamp",
                                   "user"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "workReferences": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "work": {
+                                    "type": "string"
+                                  },
+                                  "elements": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "work"
                                 ],
                                 "additionalProperties": false
                               }
@@ -39235,6 +40180,27 @@
                         ],
                         "additionalProperties": false
                       }
+                    },
+                    "workReferences": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "work": {
+                            "type": "string"
+                          },
+                          "elements": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "work"
+                        ],
+                        "additionalProperties": false
+                      }
                     }
                   },
                   "required": [
@@ -40589,6 +41555,27 @@
                                 ],
                                 "additionalProperties": false
                               }
+                            },
+                            "workReferences": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "work": {
+                                    "type": "string"
+                                  },
+                                  "elements": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "work"
+                                ],
+                                "additionalProperties": false
+                              }
                             }
                           },
                           "required": [
@@ -41049,6 +42036,49 @@
                       "models",
                       "entries"
                     ],
+                    "additionalProperties": false
+                  },
+                  "ifcx": {
+                    "type": "object",
+                    "properties": {
+                      "works": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "path": {
+                              "type": "string"
+                            },
+                            "attributes": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {}
+                            }
+                          },
+                          "required": [
+                            "path",
+                            "attributes"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "schemaInHeader": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "required": [],
                     "additionalProperties": false
                   },
                   "id": {
@@ -41611,6 +42641,14 @@
                                 "type": "string"
                               }
                             },
+                            "orderShares": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
                             "locked": {
                               "type": "object",
                               "properties": {
@@ -41662,6 +42700,20 @@
                                       },
                                       "amount": {
                                         "type": "number"
+                                      },
+                                      "inContract": {
+                                        "anyOf": [
+                                          {
+                                            "enum": [
+                                              false
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              true
+                                            ]
+                                          }
+                                        ]
                                       }
                                     },
                                     "required": [
@@ -41726,6 +42778,9 @@
                                       },
                                       "rest": {
                                         "type": "number"
+                                      },
+                                      "keptQuantity": {
+                                        "type": "number"
                                       }
                                     },
                                     "required": [
@@ -41785,9 +42840,6 @@
                                       },
                                       "percent": {
                                         "type": "number"
-                                      },
-                                      "chapterId": {
-                                        "type": "string"
                                       }
                                     },
                                     "required": [
@@ -41846,9 +42898,6 @@
                             },
                             "percent": {
                               "type": "number"
-                            },
-                            "chapterId": {
-                              "type": "string"
                             }
                           },
                           "required": [
@@ -41888,12 +42937,45 @@
                                 },
                                 "price": {
                                   "type": "number"
+                                },
+                                "code": {
+                                  "type": "string"
+                                },
+                                "description": {
+                                  "type": "string"
+                                },
+                                "unit": {
+                                  "type": "string"
+                                },
+                                "under": {
+                                  "type": "string"
                                 }
                               },
                               "required": [
                                 "quantity",
                                 "price"
                               ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "chapters": {
+                            "type": "object",
+                            "properties": {},
+                            "required": [],
+                            "additionalProperties": {
+                              "type": "object",
+                              "properties": {
+                                "code": {
+                                  "type": "string"
+                                },
+                                "description": {
+                                  "type": "string"
+                                },
+                                "under": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [],
                               "additionalProperties": false
                             }
                           }
@@ -41938,6 +43020,20 @@
                               "type": "string"
                             },
                             "worth": {
+                              "type": "number"
+                            },
+                            "prices": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "droppedQuantity": {
+                              "type": "number"
+                            },
+                            "droppedOf": {
                               "type": "number"
                             }
                           },
@@ -43574,6 +44670,27 @@
                                 ],
                                 "additionalProperties": false
                               }
+                            },
+                            "workReferences": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "work": {
+                                    "type": "string"
+                                  },
+                                  "elements": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "work"
+                                ],
+                                "additionalProperties": false
+                              }
                             }
                           },
                           "required": [
@@ -44872,6 +45989,27 @@
                                   "newValue",
                                   "timestamp",
                                   "user"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "workReferences": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "work": {
+                                    "type": "string"
+                                  },
+                                  "elements": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "work"
                                 ],
                                 "additionalProperties": false
                               }

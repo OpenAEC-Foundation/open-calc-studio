@@ -1073,10 +1073,17 @@
     "files": {
       "ifcxSchema": "IFCX-skeema",
       "ifcxSchemaOwn": "Tämä Calc-versio",
+      "ifcxSchemaConflict": "Tiedostossa on kaksi skeemaversiota: {{used}} ja {{other}}. Calc käyttää versiota {{used}}.",
+      "commandFailed": "Tämä ei onnistunut: {{why}}",
       "ifcxSchemaNewer": "Tiedosto käyttää uudempaa skeemaversiota kuin tämä Calc-versio. Kaikki sisältö ei ehkä näy.",
       "noImporter": "Tuontityökalua ei löytynyt .{{extension}}-tiedostoille",
       "openFailed": "Tiedostoa ei voi avata: {{error}}",
-      "reading": "Luetaan {{name}}…"
+      "reading": "Luetaan {{name}}…",
+      "ifcxNoEstimate": "Tässä tiedostossa ei ole vielä kustannusarviota. Laatimasi arvio tallennetaan siihen, ja kaikki tiedostossa jo oleva säilyy.",
+      "ifcxNotKept": "Ei tallennettu: nämä tiedot katoaisivat .ifcx-tiedostosta: {{fields}}. Yhtään tiedostoa ei ole muutettu.",
+      "ifcxNameOnly": "Kustannusarvio tallennetaan .ifcx-tiedostona. Valitse nimi, jonka lopussa on .ifcx.",
+      "ifcxIncomplete": "Tämä IFCX-tiedosto on puutteellinen: siinä on osia kustannusarviosta, mutta ei itse arviota.",
+      "ifcxChanged": "Ei tallennettu: toinen ohjelma on muuttanut tämän tiedoston kustannusarviota avaamisen jälkeen. Tallenna oma versiosi toisella nimellä."
     },
     "summary": {
       "siteCosts": "Työmaakustannukset",
@@ -1626,5 +1633,7 @@
     "default": "oletus",
     "help": "Rivien tulokset ja summa pyöristetään näin moneen desimaaliin. Itse kirjoittamasi luvut pysyvät sellaisina kuin kirjoitit ne. Koskee myös tulostetta ja BC3:a.",
     "undo": "Määräluettelo: desimaalit"
-  }
+  },
+  "downloadExtract": "Lataa ote (OpenAEC IFCX)",
+  "downloadExtractHint": "Vain hinnoitellut nimikkeet ja niiden välittömät kustannukset muita ohjelmia varten. Tallenna koko projekti .ifcx-muodossa."
 }

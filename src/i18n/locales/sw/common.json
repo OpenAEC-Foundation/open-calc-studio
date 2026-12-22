@@ -1073,10 +1073,17 @@
     "files": {
       "ifcxSchema": "Skima ya IFCX",
       "ifcxSchemaOwn": "Toleo hili la Calc",
+      "ifcxSchemaConflict": "Faili hii inataja matoleo mawili ya skima: {{used}} na {{other}}. Calc inatumia {{used}}.",
+      "commandFailed": "Haikufaulu: {{why}}",
       "ifcxSchemaNewer": "Faili hii inatumia toleo jipya zaidi la skima kuliko toleo hili la Calc. Huenda usione yote yaliyomo.",
       "noImporter": "Hakuna kiingizaji kilichopatikana kwa faili za .{{extension}}",
       "openFailed": "Imeshindwa kufungua faili: {{error}}",
-      "reading": "Inasoma {{name}}…"
+      "reading": "Inasoma {{name}}…",
+      "ifcxNoEstimate": "Bado hakuna makadirio katika faili hii. Utakachotengeneza kitahifadhiwa humo, na kila kitu kilichomo tayari kitabaki.",
+      "ifcxNotKept": "Haijahifadhiwa: data hii ingepotea katika faili ya .ifcx: {{fields}}. Hakuna faili iliyobadilishwa.",
+      "ifcxNameOnly": "Makadirio huhifadhiwa kama faili ya .ifcx. Chagua jina linaloishia na .ifcx.",
+      "ifcxIncomplete": "Faili hii ya IFCX haijakamilika: ina sehemu za makadirio, lakini si makadirio yenyewe.",
+      "ifcxChanged": "Haijahifadhiwa: programu nyingine imebadilisha makadirio katika faili hii baada ya wewe kuifungua. Hifadhi toleo lako kwa jina lingine."
     },
     "summary": {
       "siteCosts": "Gharama za eneo la ujenzi",
@@ -1626,5 +1633,7 @@
     "default": "chaguo-msingi",
     "help": "Matokeo ya mistari na jumla hukadiriwa hadi nafasi hizi za desimali. Namba unazoandika hubaki kama ulivyoziandika. Inahusu pia uchapishaji na BC3.",
     "undo": "Kitabu cha vipimo: nafasi za desimali"
-  }
+  },
+  "downloadExtract": "Pakua dondoo (OpenAEC IFCX)",
+  "downloadExtractHint": "Vipengee vyenye bei pekee na gharama zake za moja kwa moja, kwa programu nyingine. Hifadhi kama .ifcx kwa mradi mzima."
 }

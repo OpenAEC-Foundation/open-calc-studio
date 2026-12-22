@@ -21,7 +21,7 @@ try {
   const capabilities = await call('get_capabilities');
   assert.ok(capabilities.importFiles.includes('.x83'));
   assert.ok(capabilities.exportFiles.includes('.bc3'));
-  const sample = await readFile(new URL('../../public/data/voorbeeld.ifcCalc', import.meta.url));
+  const sample = await readFile(new URL('../../test/fixtures/legacy/voorbeeld.ifcCalc', import.meta.url));
   const nativePath = join(tmp, 'sample.ocs');
   await writeFile(nativePath, sample);
   const source = await call('open_budget', { filePath: nativePath });
@@ -52,7 +52,7 @@ try {
   const unsafeSave = await client.callTool({ name: 'save_budget', arguments: {} });
   assert.equal(unsafeSave.isError, true, 'imported GAEB must not be overwritten by native JSON');
   assert.match(await readFile(x83Path, 'utf8'), /^<\?xml/);
-  await call('save_budget', { filePath: join(tmp, 'tender.ifcCalc') });
+  await call('save_budget', { filePath: join(tmp, 'tender.ifcx') });
   console.log('gaeb: chapter and quantity imported');
   const ifcxPath = join(tmp, 'shared.ifcx');
   const shared = JSON.stringify({ data: [
@@ -69,9 +69,19 @@ try {
   const importedItem = (await call('get_items')).items[0];
   assert.equal(importedItem.id, '/estimates/p');
   assert.equal(importedItem.unit, 'm³');
-  const unsafeIfcxSave = await client.callTool({ name: 'save_budget', arguments: {} });
-  assert.equal(unsafeIfcxSave.isError, true, 'IFCX exchange document must not be overwritten by native JSON');
-  assert.equal(await readFile(ifcxPath, 'utf8'), shared);
+  // Saving in place is allowed since #235, as long as the file of the other tool loses nothing.
+  await call('save_budget');
+  assert.equal(await readFile(ifcxPath, 'utf8'), shared, 'saving without a change must not change a byte');
+  await call('add_chapter', { description: 'Added in Calc' });
+  await call('save_budget');
+  const extendedShared = JSON.parse(await readFile(ifcxPath, 'utf8'));
+  for (const { path, attributes } of JSON.parse(shared).data) {
+    // What Calc adds to a node is fine; what was there stays.
+    const now = extendedShared.data.find((node) => node.path === path)?.attributes;
+    assert.deepEqual(Object.fromEntries(Object.keys(attributes).map((key) => [key, now?.[key]])), attributes, `${path} must stay as it was`);
+  }
+  await call('open_budget', { filePath: ifcxPath });
+  assert.ok((await call('get_items')).items.some((i) => i.description === 'Added in Calc'));
   // The complete budget as IFCX: written, reopened with the same total, and saved in place.
   const before = await call('open_budget', { filePath: nativePath });
   const fullIfcx = join(tmp, 'full.ifcx');
@@ -80,12 +90,17 @@ try {
   const reopened = await call('open_budget', { filePath: fullIfcx });
   assert.deepEqual([reopened.itemCount, reopened.grandTotal], [before.itemCount, before.grandTotal]);
   await call('save_budget');
-  // With a node from another tool it still opens, but is not overwritten.
+  // A node from another tool stays, without and with a change in Calc.
   const extended = JSON.parse(await readFile(fullIfcx, 'utf8'));
   extended.data.push({ path: 'wall', attributes: { 'openaec::label': 'Wall' } });
-  await writeFile(fullIfcx, JSON.stringify(extended));
+  const foreign = JSON.stringify(extended);
+  await writeFile(fullIfcx, foreign);
   await call('open_budget', { filePath: fullIfcx });
-  assert.equal((await client.callTool({ name: 'save_budget', arguments: {} })).isError, true, 'additions of another tool must not be overwritten');
+  await call('save_budget');
+  assert.equal(await readFile(fullIfcx, 'utf8'), foreign, 'saving without a change must not change a byte');
+  await call('add_chapter', { description: 'Added in Calc' });
+  await call('save_budget');
+  assert.deepEqual(JSON.parse(await readFile(fullIfcx, 'utf8')).data.find((node) => node.path === 'wall'), extended.data.at(-1), 'additions of another tool must stay');
   console.log('full ifcx: save, reopen, save in place and foreign additions verified');
   console.log('shared ifcx: identities, amounts and source-file protection verified');
 

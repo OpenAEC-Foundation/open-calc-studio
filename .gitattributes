@@ -1,3 +1,6 @@
 # Verificatiebestanden byte-voor-byte bewaren (CRLF en tekenset zijn deel van de test).
 verification/bc3/*.bc3 -text
 verification/onorm-a2063/*.onlb -text
+
+# Ook hier telt elke byte: opslaan zonder wijziging geeft hetzelfde bestand.
+src/test/fixtures/shared.ifcx -text

@@ -1073,10 +1073,17 @@
     "files": {
       "ifcxSchema": "Schema IFCX",
       "ifcxSchemaOwn": "Questa versione di Calc",
+      "ifcxSchemaConflict": "Questo file indica due versioni dello schema: {{used}} e {{other}}. Calc usa {{used}}.",
+      "commandFailed": "Operazione non riuscita: {{why}}",
       "ifcxSchemaNewer": "Questo file usa una versione dello schema più recente di questa versione di Calc. Potresti non vedere tutto il contenuto.",
       "noImporter": "Nessun importatore trovato per i file .{{extension}}",
       "openFailed": "Impossibile aprire il file: {{error}}",
-      "reading": "Lettura di {{name}}…"
+      "reading": "Lettura di {{name}}…",
+      "ifcxNoEstimate": "Questo file non contiene ancora un preventivo. Ciò che crei viene salvato qui e tutto ciò che è già presente rimane.",
+      "ifcxNotKept": "Non salvato: questi dati andrebbero persi nel file .ifcx: {{fields}}. Nessun file è stato modificato.",
+      "ifcxNameOnly": "Un preventivo viene salvato come file .ifcx. Scegli un nome che termini con .ifcx.",
+      "ifcxIncomplete": "Questo file IFCX è incompleto: contiene parti di un preventivo, ma non il preventivo stesso.",
+      "ifcxChanged": "Non salvato: un altro programma ha modificato il preventivo in questo file dopo l’apertura. Salvi la sua versione con un altro nome."
     },
     "summary": {
       "siteCosts": "Costi di cantiere",
@@ -1627,5 +1634,7 @@
     "default": "predefinito",
     "help": "I risultati delle righe e il totale vengono arrotondati a questo numero di decimali. I numeri che digiti restano come li hai scritti. Vale anche per la stampa e il BC3.",
     "undo": "Libretto delle misure: decimali"
-  }
+  },
+  "downloadExtract": "Scarica estratto (OpenAEC IFCX)",
+  "downloadExtractHint": "Solo le voci con prezzo e i loro costi diretti, per altri programmi. Salva come .ifcx per l’intero progetto."
 }

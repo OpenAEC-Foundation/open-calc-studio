@@ -41,6 +41,7 @@ const everyField: Required<CostItem> = {
     { field: 'description', oldValue: '', newValue: 'Beton', timestamp: '2026-12-03T08:01:00.000Z', user: 'test' },
     { field: 'textBold', oldValue: false, newValue: true, timestamp: '2026-12-03T08:02:00.000Z', user: 'test' },
   ],
+  workReferences: [{ work: 'werk-storten', elements: ['vloer-1'] }, { work: 'werk-pompen' }],
 };
 
 export function fullItems(): CostItem[] {
@@ -72,7 +73,7 @@ const lock: Required<ExecutionLock> = {
   date: '2026-12-01', contractSum: 8400, retentionPercent: 5, advancePayment: 1000, vatShare: 0.21, vatPercent: 21, estimated: false, milestones: [milestone],
   rows: [
     { kind: 'chapter', id: 'hoofdstuk-1', depth: 0, code: '21', description: 'Beton' },
-    { kind: 'post', id: 'post-1', depth: 1, code: '21.10', description: 'Wand', under: 'hoofdstuk-1', unit: 'm²', quantity: 10, price: 50.5, amount: 505 },
+    { kind: 'post', id: 'post-1', depth: 1, code: '21.10', description: 'Wand', under: 'hoofdstuk-1', unit: 'm²', quantity: 10, price: 50.5, amount: 505, inContract: true },
   ],
   missing: 1, factor: 1.2, variations: 769.5, excluded: ['hoofdstuk-1'], approved: ['verwijderd-hoofdstuk'], orders: ['mw-1', 'mw-2'],
   orderValues: [{ id: 'mw-2', number: 'MW-02', description: 'Wand vervalt', rowId: 'verwijderde-post', amount: -430.5, toDate: -430.5, rest: 69.5, keptQuantity: 4 }],
@@ -81,7 +82,7 @@ const lock: Required<ExecutionLock> = {
 const execution: Required<ExecutionData> = {
   terms: [
     { id: 't-1', number: 1, description: 'ruwbouw', periodStart: '2026-11-01', periodEnd: '2026-11-30', quantities: { 'post-1': 4.5, 'verwijderde-post': -1 },
-      lines: { 'post-1': [{ id: 'l-1', description: 'As 1–4', count: 1, length: 4.5, width: null, height: null }] }, milestones: ['ms-1'], locked: lock },
+      lines: { 'post-1': [{ id: 'l-1', description: 'As 1–4', count: 1, length: 4.5, width: null, height: null }] }, milestones: ['ms-1'], orderShares: { 'mw-1': 0.25 }, locked: lock },
     { id: 't-3', description: '', quantities: {} },
   ],
   milestones: [milestone, { id: 'ms-2', description: '', percent: 60 }], settleBy: 'milestones',
@@ -118,6 +119,10 @@ export function fullSchedule(id: string): Required<CostSchedule> {
     budgetExchange: { version: 1, format: 'xpwe', source: '<PweDocumento/>', fileName: 'computo.xpwe', directCostsOnly: true, references: { 'post-1': '1.1' },
       scheduleSnapshot: { name: 'Computo', currency: 'EUR' }, snapshot: fullItems().slice(0, 2) },
     gaebSource: { version: 1, source: '<GAEB/>', fileName: 'lv.x83', references: { 'post-1': '01.02.0030' } },
+    ifcx: { schemaInHeader: true, works: [
+      { path: 'werk-storten', attributes: { 'openaec::label': 'Storten', 'openaec::work': { name: 'Vloeren storten', description: 'Per verdieping', elements: ['vloer-1', 'vloer-2'] } } },
+      { path: 'werk-pompen', attributes: { 'openaec::work': { name: 'Pompen', elements: [] } } },
+    ] },
   };
 }
 
@@ -145,7 +150,7 @@ const sheet: Required<SubSheet> = {
 };
 
 export function fullProject(): ProjectFile {
-  const { subSheets: _legacy, ...project }: Required<ProjectFile> = {
+  const { subSheets: _legacy, ...project }: Required<Omit<ProjectFile, 'ifcxSource'>> = {
     version: FILE_FORMAT_VERSION, createdAt: '2026-01-01T00:00:00.000Z', modifiedAt: '2026-12-22T09:00:00.000Z', brandSlug: 'custom', subSheets: [],
     schedule: fullSchedule('begroting-1'), items: fullItems(),
     companyInfo: { name: 'Bouwbedrijf', postalAddress: 'Postbus 1', postalCode: '1234 AB', postalCity: 'Zwijndrecht', visitAddress: 'Straat 1', visitCity: 'Zwijndrecht', phone: '010', fax: '', email: 'info@example.org', logoLeft: 'data:image/png;base64,iVBORw0KGgo=', logoRight: '' },

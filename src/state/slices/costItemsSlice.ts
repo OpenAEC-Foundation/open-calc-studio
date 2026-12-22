@@ -144,7 +144,7 @@ export interface CostItemsSlice {
 }
 
 /** Find the insert index after the given item's subtree, or at end of parent's children */
-function findInsertIndex(items: CostItem[], parentId: string | null, afterItemId?: string): number {
+export function findInsertIndex(items: CostItem[], parentId: string | null, afterItemId?: string): number {
   if (afterItemId) {
     const afterIdx = items.findIndex((i) => i.id === afterItemId);
     if (afterIdx >= 0) {
@@ -176,12 +176,12 @@ function findInsertIndex(items: CostItem[], parentId: string | null, afterItemId
  * Een nieuwe rij hoort bij de variant van zijn ouder (knownbug 163); zonder
  * ouder, of onder een ouder zonder variant, krijgt hij er geen.
  */
-function withParentBranch(item: CostItem, items: CostItem[]): CostItem {
+export function withParentBranch(item: CostItem, items: CostItem[]): CostItem {
   const branchId = item.parentId ? items.find((i) => i.id === item.parentId)?.branchId : undefined;
   return branchId ? { ...item, branchId } : item;
 }
 
-function createDefaultItem(parentId: string | null, sortOrder: number, depth: number, rowType: RowType = 'begrotingspost'): CostItem {
+export function createDefaultItem(parentId: string | null, sortOrder: number, depth: number, rowType: RowType = 'begrotingspost'): CostItem {
   return {
     id: generateId(),
     parentId,
@@ -315,6 +315,51 @@ function applyFieldUpdate(item: any, field: string, value: ItemFieldValue, s: an
     }
     return updated;
 }
+
+export interface ItemPatch { id: string; field: string; value: ItemFieldValue }
+
+/**
+ * De rijen na deze wijzigingen, in één keer doorgerekend; `null` als geen rij veranderde.
+ * De store en de opdrachten (src/commands) wijzigen rijen zo volgens dezelfde regels.
+ */
+export function patchedItems(
+  s: { items: CostItem[]; schedule?: CostSchedule; [key: string]: unknown }, patches: ItemPatch[],
+): CostItem[] | null {
+  const historyUser = getCachedOsUsername();
+  const historyNow = Date.now();
+  // Per rij de wijzigingen in volgorde, zoals losse updateItem-aanroepen.
+  const byId = new Map<string, ItemPatch[]>();
+  for (const patch of patches) {
+    const list = byId.get(patch.id);
+    if (list) list.push(patch); else byId.set(patch.id, [patch]);
+  }
+  const edited = new Set<string>();
+  const next = s.items.map((item) => {
+    const list = byId.get(item.id);
+    if (!list) return item;
+    let updated = item;
+    for (const { field, value } of list) {
+      if (field === 'verrekenbaar' && updated.rowType !== 'chapter') continue;
+      updated = applyFieldUpdate(updated, field, value, s, historyUser, historyNow);
+    }
+    if (updated !== item) edited.add(item.id);
+    return updated;
+  });
+  if (edited.size === 0) return null;
+  // Eén herberekening voor alle rijen samen (knownbug 224).
+  return withReferenceHistory(s.items, recalculateItems(
+    next,
+    effectiveTarieven(s.schedule),
+    s.schedule?.priceRounding,
+    s.schedule?.measurementDecimals,
+  ), null, historyUser, historyNow, (item) => postHasReferences(item) && !edited.has(item.id));
+}
+
+// De rijenlijst wordt per wijziging tientallen keren gevraagd (lint, paneel,
+// statusbalk, toetsen). Eén keer opbouwen per items-lijst; die verandert nooit
+// ter plekke. Wie de lijst krijgt, mag hem niet wijzigen.
+const visibleItemsCache = new WeakMap<CostItem[], CostItem[]>();
+const gridRowsCache = new WeakMap<CostItem[], { scope: unknown[]; rows: CostItem[] }>();
 
 export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => {
   /**
@@ -617,38 +662,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
 
   updateItems: (patches) => {
     if (patches.length === 0) return;
-    const historyUser = getCachedOsUsername();
-    const historyNow = Date.now();
-    set((s: any) => {
-      // Per rij de wijzigingen in volgorde, zoals losse updateItem-aanroepen.
-      const byId = new Map<string, { field: string; value: ItemFieldValue }[]>();
-      for (const patch of patches) {
-        const list = byId.get(patch.id);
-        if (list) list.push(patch); else byId.set(patch.id, [patch]);
-      }
-      const edited = new Set<string>();
-      const next = s.items.map((item: any) => {
-        const list = byId.get(item.id);
-        if (!list) return item;
-        let updated = item;
-        for (const { field, value } of list) {
-          if (field === 'verrekenbaar' && updated.rowType !== 'chapter') continue;
-          updated = applyFieldUpdate(updated, field, value, s, historyUser, historyNow);
-        }
-        if (updated !== item) edited.add(item.id);
-        return updated;
-      });
-      if (edited.size === 0) return {};
-      return {
-        // Eén herberekening voor alle rijen samen (knownbug 224).
-        items: withReferenceHistory(s.items, recalculateItems(
-          next,
-          effectiveTarieven(s.schedule),
-          s.schedule?.priceRounding,
-          s.schedule?.measurementDecimals,
-        ), null, historyUser, historyNow, (item) => postHasReferences(item) && !edited.has(item.id)),
-      };
-    });
+    set((s: any) => { const items = patchedItems(s, patches); return items ? { items } : {}; });
     markModified();
   },
 
@@ -1140,27 +1154,24 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
   },
 
   getVisibleItems: () => {
-    const state = get();
+    const { items } = get();
+    const known = visibleItemsCache.get(items);
+    if (known) return known;
     // Render the tree depth-first with each sibling group ordered by sortOrder
     // (stable on flat-array index). This keeps every row under its correct parent
     // regardless of the flat `items` array order — e.g. when items are appended
     // out of hierarchical order (MCP add_item, imports). Collapsed containers keep
     // their own row but their descendants are skipped.
-    const indexOf = new Map<string, number>();
-    state.items.forEach((it, i) => indexOf.set(it.id, i));
-
     const childrenByParent = new Map<string | null, CostItem[]>();
-    for (const item of state.items) {
+    for (const item of items) {
       const key = item.parentId ?? null;
       const list = childrenByParent.get(key);
       if (list) list.push(item);
       else childrenByParent.set(key, [item]);
     }
     for (const list of childrenByParent.values()) {
-      list.sort((a, b) => {
-        const so = (a.sortOrder ?? 0) - (b.sortOrder ?? 0);
-        return so !== 0 ? so : (indexOf.get(a.id) ?? 0) - (indexOf.get(b.id) ?? 0);
-      });
+      // sort() is stable, so equal sortOrder keeps the array order.
+      list.sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
     }
 
     const visible: CostItem[] = [];
@@ -1178,14 +1189,21 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
       }
     };
     walk(null);
+    visibleItemsCache.set(items, visible);
     return visible;
   },
 
   getGridRows: () => {
     const state = get() as any; // full AppStore at runtime (gridView/schedule)
     const schedule = state.schedule ?? {};
+    const items: CostItem[] = state.items;
+    const scope = [state.gridView ?? 'wpcalc', schedule.branchesEnabled, schedule.activeBranchId, schedule.branches, schedule.priceRounding, schedule.measurementDecimals];
+    const known = gridRowsCache.get(items);
+    if (known && known.scope.every((value, i) => value === scope[i])) return known.rows;
     // Totalen over alleen de gekozen variant (knownbug 12/264).
-    return buildGridRows(withVariantTotals(state.getVisibleItems(), state.items, schedule), state.gridView ?? 'wpcalc', schedule);
+    const rows = buildGridRows(withVariantTotals(state.getVisibleItems(), items, schedule), state.gridView ?? 'wpcalc', schedule);
+    gridRowsCache.set(items, { scope, rows });
+    return rows;
   },
 };
 };

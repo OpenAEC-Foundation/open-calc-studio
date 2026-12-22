@@ -30,7 +30,7 @@ it('uses the latest preference after browser storage becomes writable again', ()
 });
 it('loads public assets beneath a configured Frappe subpath', () => {
   vi.stubEnv('BASE_URL', '/assets/tools/calc/');
-  expect(publicAsset('/data/voorbeeld.ifcCalc')).toBe('/assets/tools/calc/data/voorbeeld.ifcCalc');
+  expect(publicAsset('/data/voorbeeld.ifcx')).toBe('/assets/tools/calc/data/voorbeeld.ifcx');
 });
 const bootstrap = readFileSync('public/startup-recovery.js', 'utf8');
 it('loads startup recovery as a file, so a strict CSP without inline scripts allows it', () => {

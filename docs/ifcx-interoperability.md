@@ -1,15 +1,40 @@
 # IFCX interoperability
 
-Calc writes its complete project as IFCX against the shared schema in
+`.ifcx` is the only file format Calc saves an estimate in (#244). It writes the
+complete project as IFCX against the shared schema in
 [ifcx-schema](https://github.com/OpenAEC-Foundation/ifcx-schema): everything Calc
 needs under `openaec::calc::…`, and next to it the shared cost profile
 (`openaec::cost::estimateItem`) on every priced post, so other tools can read the
 costs without knowing Calc. The layout is described in [API.md](API.md), 4.2.
 
-Calc keeps only what it knows. A file to which another tool added nodes,
-attributes, links or schemas opens normally, but as a new unsaved estimate, so
-**Save** never drops those additions. Files in Calc's own format from before the
-shared schema (`ifcx::cost::…` / `ifcx::ocs::…`, up to 2026.51) stay readable.
+Saving loses nothing. Calc changes the text of the opened file only where the
+estimate changed: nodes, attributes, links and schemas of other tools, unknown
+fields and every digit of a number stay, and a file saved without a change is the
+same byte for byte. An `.ifcx` of another tool without an estimate opens with a
+message, and the estimate is saved next to what is already there. Files in Calc's own format from before the
+shared schema (`ifcx::cost::…` / `ifcx::ocs::…`, up to 2026.51) stay readable, and so do
+the former `.ifcCalc` and `.ocs` files. The first save of such a file asks for a name and
+makes a new `.ifcx` file; the original is not changed. If a value would not survive, saving
+stops with a message that names the fields and nothing is written.
+
+## Shared work
+
+An estimate item and a planning task point at the same `openaec::work` with
+`openaec::work::reference`, not at each other. Quantity and price are counted at
+the work, never per task.
+
+- Every work node and every reference in a file is kept and written back under
+  the same path, also when several items share one work with their own `elements`.
+- Calc writes a work node itself only for a priced item that is linked to objects
+  of a building model: through the IFC takeoff, or through imported
+  `openaec::links`. `elements` then holds exactly those objects. An object from an
+  IFC model gets a node whose path is the UUID its GlobalId encodes (lower case,
+  with hyphens), as in the other OpenAEC tools: `3cHSOn1B5Vx8wg_ICwfkOC` becomes
+  `e645c631-04b1-5fec-8eaa-f9233aa6e60c`. Any other item gets no work.
+- Calc's own work node (`<item id>-work`) follows the link and is written again on
+  every save. Once another tool changes it or another item uses it, it is kept.
+
+There is no screen for works in Calc: it keeps them, it does not edit them.
 
 ## Importing the shared cost profile
 
@@ -23,6 +48,7 @@ Version 2026.46.0 added this import profile for issue #69.
 | Estimate `rate`, `currency`, `unit` | Original rate and tariff unit retained in notes; schedule currency |
 | Estimate `total` | Rounded line amount; editable native rate = total / quantity |
 | `openaec::links[].target` | All model paths retained as source references and in notes |
+| `openaec::work::reference`, `openaec::work` | Kept with the item and the estimate, written back unchanged |
 | `openaec::label`, quantity `formula` | Description and captured quantity origin |
 | `status`, `assumption` | Retained in notes; no assumption is treated as verified |
 
@@ -68,7 +94,7 @@ valid.
 ### Writing the shared profile
 
 Calc writes the shared profile next to its full IFCX export: **IFC → Download
-(OpenAEC IFCX)** in the app, or `export_ifcx` with `profile: "openaec"` over MCP.
+extract (OpenAEC IFCX)** in the app, or `export_ifcx` with `profile: "openaec"` over MCP.
 One `estimateItem` per top-level post (the first cost row under the chapters),
 with the post's rolled-up amount and only the active variant. Items that came
 from the Explorer keep their path, quantity reference, links, source rate and
@@ -88,7 +114,7 @@ npx esbuild verification/ifcx-import-probe.ts --bundle --platform=node --format=
 node /tmp/ocs-ifcx-probe.mjs /path/to/estimates.ifcx /path/to/elements.ifcx
 ```
 
-The probe checks the production importer, recalculation, native serialization,
+The probe checks the production importer, recalculation, project serialization,
 reopening and retention of quantity provenance. This does not verify the
 geometry, validate the model's measurements or certify its illustrative rates.
 
@@ -101,7 +127,7 @@ Sources: [proposal and maintainer discussion](https://github.com/OpenAEC-Foundat
 ## Browser verification
 
 The independently authored two-wall fixture was opened through the normal web
-file picker on 11 November and saved as `.ifcCalc`. The saved file retained
+file picker on 11 November and saved as `.ifcCalc`, the format of that version. The saved file retained
 `/estimates/walls`, 3.333333 m³, all three source references, source rate 250 and
 amount 833.33. No model geometry was loaded or certified.
 

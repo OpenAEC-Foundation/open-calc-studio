@@ -1073,10 +1073,17 @@
     "files": {
       "ifcxSchema": "IFCX-skjema",
       "ifcxSchemaOwn": "Denne versjonen av Calc",
+      "ifcxSchemaConflict": "Denne filen oppgir to skjemaversjoner: {{used}} og {{other}}. Calc bruker {{used}}.",
+      "commandFailed": "Dette gikk ikke: {{why}}",
       "ifcxSchemaNewer": "Denne filen bruker en nyere skjemaversjon enn denne versjonen av Calc. Du ser kanskje ikke alt innholdet.",
       "noImporter": "Fant ingen importmodul for .{{extension}}-filer",
       "openFailed": "Kan ikke åpne filen: {{error}}",
-      "reading": "Leser inn {{name}}…"
+      "reading": "Leser inn {{name}}…",
+      "ifcxNoEstimate": "Det er ikke noe kostnadsoverslag i denne filen ennå. Det du lager, lagres i den, og alt som allerede er i filen, blir værende.",
+      "ifcxNotKept": "Ikke lagret: disse dataene ville gått tapt i .ifcx-filen: {{fields}}. Ingen fil er endret.",
+      "ifcxNameOnly": "Et kostnadsoverslag lagres som en .ifcx-fil. Velg et navn som slutter på .ifcx.",
+      "ifcxIncomplete": "Denne IFCX-filen er ufullstendig: Den inneholder deler av et kostnadsoverslag, men ikke selve overslaget.",
+      "ifcxChanged": "Ikke lagret: Et annet program har endret kalkylen i denne filen etter at du åpnet den. Lagre din versjon under et annet navn."
     },
     "summary": {
       "siteCosts": "Rigg og drift",
@@ -1626,5 +1633,7 @@
     "default": "standard",
     "help": "Linjeresultater og summen avrundes til så mange desimaler. Tall du skriver selv, blir stående slik du skrev dem. Gjelder også utskriften og BC3.",
     "undo": "Målebok: desimaler"
-  }
+  },
+  "downloadExtract": "Last ned utdrag (OpenAEC IFCX)",
+  "downloadExtractHint": "Bare de prissatte postene med direkte kostnader, for andre programmer. Lagre som .ifcx for hele prosjektet."
 }

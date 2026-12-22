@@ -7,9 +7,9 @@ library. The same code that runs in the desktop app and the
 put an estimate inside your own site or application.
 
 - Interface in 40 languages, reports in your report language
-- Reads and writes `.ifcCalc` (open JSON, IFC-linked), FIEBDC-3 `.bc3`
+- Reads and writes `.ifcx` (IFCX, the complete estimate), FIEBDC-3 `.bc3`
   (Spain), ÖNORM A 2063 `.onlv`/`.onlb` (Austria), CUF-XML, IBIS-TRAD, RSX,
-  Excel/CSV and more
+  Excel/CSV and more; reads older `.ifcCalc` and `.ocs` files
 - Calculator, markups (staart), VAT high/low, subsheets, reports (HTML print)
 
 Not included in the browser package: PDF via the Rust/Typst engine, native
@@ -32,7 +32,7 @@ npm install /path/to/open-calc-studio/release-embed/openaec-open-calc-studio-202
 ```
 
 Use the root entry for the UI; use `@openaec/open-calc-studio/core` for
-calculation and native JSON files in Node.js, a worker, or a browser without
+calculation and reading estimate files in Node.js, a worker, or a browser without
 loading the UI. The core entry does not import React, Tauri or browser globals.
 
 ## React component
@@ -62,10 +62,10 @@ The component fills its parent; give the parent a height. Props:
 | `theme` | `light` \| `dark` \| `blueprint` \| `high-contrast-dark` \| `high-contrast-light` \| `system` | Blueprint colour theme (default `light`); `system` picks light or dark from the operating system when the theme is applied (a later OS switch takes effect on the next theme change or reload). Older names (`blue`, `highContrast`, `amber-navy`, `warm-ember`) still work and map to one of these. |
 | `mode` | `editor` \| `wizard` | `wizard` opens the guided estimate wizard on the same project and calculator (default `editor`). |
 | `lang` | language code or `auto` | Interface language: `en`, `nl`, `de`, `es`, `fr`, … (40). |
-| `project` | `string` \| `Blob` \| `ProjectFile` | An `.ifcCalc`/`.ocs` document to open; each new value opens a tab. |
+| `project` | `string` \| `Blob` \| `ProjectFile` | The text or file of an `.ifcx` (or an older `.ifcCalc`/`.ocs`), or project data, to open; each new value opens a tab. |
 | `fileName` | `string` | Tab name (defaults to the file name). |
 | `sample` | `boolean` | Open the bundled sample estimate when nothing is loaded. |
-| `onChange` | `(project, json) => void` | Called (debounced) after every change with the full project. |
+| `onChange` | `(project, json) => void` | Called (debounced) after every change with the full project data. For a file, use `getProjectIfcx()`. |
 | `onError` | `(error: Error) => void` | Handle invalid project input or sample loading errors in the host app. |
 | `onChangeDelay` | `number` | Debounce in ms (default 300). |
 | `className`, `style` | | Applied to the wrapper. |
@@ -78,7 +78,8 @@ The component fills its parent; give the parent a height. Props:
   import { mount } from '@openaec/open-calc-studio';
   import '@openaec/open-calc-studio/style.css';
   const ocs = mount(document.getElementById('estimate'), { lang: 'de', sample: true });
-  // Export the current active document: const json = ocs.getProjectJson();
+  // Project data of the active document: const json = ocs.getProjectJson();
+  // Text for an .ifcx file: const ifcx = ocs.getProjectIfcx();
   // later: ocs.update({ theme: 'dark' }); ocs.unmount();
 </script>
 ```
@@ -102,8 +103,9 @@ const updatedJson = JSON.stringify(calculated); // keeps all project metadata
 ```
 
 `calculateProject` uses the same calculator as the application and MCP server,
-including hourly rates, markups, rounding and VAT. File parsing migrates older
-native projects using the same reader as the app.
+including hourly rates, markups, rounding and VAT. `deserializeProject` reads the
+text of an `.ifcx` and migrates older projects with the same reader as the app.
+`serializeProject` and `updatedJson` above give project data, not a file to hand to a user.
 
 The root entry also exports the UI-oriented importers/exporters:
 
@@ -122,7 +124,8 @@ console.log(getKostprijs(items), result.warnings);
 ```
 
 To open an import result in a mounted component: `openImportResult(result, 'name')`;
-to read the current document: `getProjectJson()`; the Zustand store itself is
+to read the current document: `getProjectJson()`; to save it as a file:
+`getProjectIfcx()`; the Zustand store itself is
 available as `useOpenCalcStore` for advanced use.
 
 ## How it fits in a page
@@ -177,7 +180,8 @@ const b = mountIsolated(document.querySelector('#estimate-b'), {
   src: '/calc-studio/index.html', lang: 'en', sample: true,
 });
 await Promise.all([a.ready, b.ready]);
-const json = await a.getProjectJson();
+const json = await a.getProjectJson();   // project data
+const ifcx = await a.getProjectIfcx();   // text for an .ifcx file
 await a.update({ theme: 'dark' });
 const { warnings, cellDiagnostics } = await a.importBudget(await file.arrayBuffer(), file.name);
 // Show `warnings` to the user. For CSV/XLSX, `cellDiagnostics` says how many mapped
@@ -201,6 +205,14 @@ timeout by default (`timeout` option). Removing the iframe rejects pending calls
 from your page's origin. Its module scripts are then loaded cross-origin:
 serve the frame assets with CORS enabled.
 
+### Project data and files
+
+`getProjectJson()` returns the project as data (`ProjectFile`) for use in the host
+page; it is not a file format. `getProjectIfcx()` returns the text for an `.ifcx`
+file with the complete estimate. It throws (isolated: rejects) with the names of
+the fields when something would be lost. On the isolated client both are async.
+Estimates are no longer written as `.ifcCalc` or `.ocs`.
+
 View the example with `npm run dev:embed` at `/isolated.html`.
 Run `npm run test:lib:browser` after installing Playwright Chromium to verify
 multi-instance isolation and the real browser importers.
@@ -212,13 +224,13 @@ import { importBudget } from '@openaec/open-calc-studio/importers';
 const result = await importBudget(await file.arrayBuffer(), file.name);
 ```
 
-This browser API lazily loads the parser for native OCS/ifcCalc/JSON, BC3,
+This browser API lazily loads the parser for IFCX, older ifcCalc/OCS/JSON, BC3,
 ONLV/ONLB, DNC, XTB, BasCalc XLS, WPCalc CALC/MDB, CSV/XLSX, RSX or CUF.
 CSV/XLSX columns are detected from the headers; use the root entry's mapping
 helpers or the UI for custom column mapping. Unsupported extensions reject with
 an explicit error. The returned `warnings` must be shown to the user.
-Native project import through this convenience API returns budget items and
-metadata only; to preserve all spreadsheets/snapshots pass the native project
+Importing an estimate file through this convenience API returns budget items and
+metadata only; to preserve all spreadsheets/snapshots pass the file
 straight to `project` or use `/core`'s `deserializeProject`.
 
 PDF and 3D viewers now load only when opened. Native Rust/Typst PDF generation
@@ -226,4 +238,4 @@ still requires the desktop app; browser users can print reports to PDF.
 
 ### Begrotingconversie
 
-`@openaec/open-calc-studio/converters` biedt `convertToIfcCalc` en `convertFromIfcCalc` voor XPWE/XC4-terugexport met ingebed bronbestand en neutrale CSV/XLSX-tabellen. Zie [conversiedocumentatie](../../docs/begroting-converters.md) voor ondersteunde velden, spreadsheetprofielen en beperkingen.
+`@openaec/open-calc-studio/converters` biedt `convertToIfcx` en `convertFromProject` voor XPWE/XC4-terugexport met ingebed bronbestand en neutrale CSV/XLSX-tabellen. De oude namen `convertToIfcCalc` en `convertFromIfcCalc` zijn verouderd en doen hetzelfde; de uitvoer is ook daar `.ifcx`. Zie [conversiedocumentatie](../../docs/begroting-converters.md) voor ondersteunde velden, spreadsheetprofielen en beperkingen.

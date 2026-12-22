@@ -93,16 +93,23 @@ export function formatCurrencyKeepZero(value: number | null | undefined, currenc
   return plainMinus(formatter(numberLocale, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value ?? 0));
 }
 
+/** Uitkomst van safeCurrency per invoer: elke geldcel vraagt hierom, en Intl erbij halen is duur. */
+const currencyCodes = new Map<string, string>();
 /** Geldige ISO 4217-code, anders EUR. */
 export function safeCurrency(code: string | null | undefined): string {
-  const upper = (code ?? '').trim().toUpperCase();
-  if (!/^[A-Z]{3}$/.test(upper)) return 'EUR';
-  try {
-    new Intl.NumberFormat('en', { style: 'currency', currency: upper });
-    return upper;
-  } catch {
-    return 'EUR';
+  const input = code ?? '';
+  const known = currencyCodes.get(input);
+  if (known) return known;
+  const upper = input.trim().toUpperCase();
+  let result = 'EUR';
+  if (/^[A-Z]{3}$/.test(upper)) {
+    try {
+      new Intl.NumberFormat('en', { style: 'currency', currency: upper });
+      result = upper;
+    } catch { /* geen geldige code */ }
+    currencyCodes.set(input, result);
   }
+  return result;
 }
 
 const digitsCache = new Map<string, number>();

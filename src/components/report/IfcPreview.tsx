@@ -1,12 +1,14 @@
 import './ifc.css';
 import React, { useMemo, useState, useCallback, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppStore, useAppStoreWithoutScroll } from '@/state/appStore';
+import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import { generateIfcCostFile } from '@/services/ifc/ifcCostGenerator';
 import { deserializeProject } from '@/services/file/fileService';
 import { serializeDocument } from '@/services/file/documentSnapshot';
+import { showError } from '@/services/file/nativeFileService';
 import { IFC_GUID_KEY } from '@/services/ifcx/calcSchema';
-import { projectToIfcx, serializeIfcx } from '@/services/ifcx/writeProject';
+import { fileContentFor, withIfcxSource } from '@/services/ifcx/ifcxFile';
+import { projectToIfcx } from '@/services/ifcx/writeProject';
 import type { ProjectFile } from '@/types/costModel';
 import { generateOpenaecIfcx } from '@/services/ifc/openaecIfcxGenerator';
 import { IfcxFolderOverview } from './IfcxFolderOverview';
@@ -395,7 +397,10 @@ interface StepLine {
 
 export const IfcPreview: React.FC = () => {
   const { t } = useTranslation();
-  const { schedule, items, offerte, projectInfo, companyInfo, subSheets, snapshots, activeDocumentId } = useAppStoreWithoutScroll();
+  const { schedule, items, offerte, projectInfo, companyInfo, subSheets, snapshots, activeDocumentId } = useAppStoreFields(
+    'schedule', 'items', 'offerte', 'projectInfo', 'companyInfo', 'subSheets', 'snapshots',
+    'activeDocumentId',
+  );
   const [splitPos, setSplitPos] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
   const [highlightedStepLine, setHighlightedStepLine] = useState<number | null>(null);
@@ -604,11 +609,18 @@ export const IfcPreview: React.FC = () => {
 
   // Downloaden en kopiëren geven het complete bestand, niet de ingekorte weergave.
   const fullJson = () => {
-    const project = selectedExternal ? null : currentProject();
-    return project ? serializeIfcx(project) : jsonContent;
+    if (selectedExternal) return jsonContent;
+    // Ook wat andere software in het geopende .ifcx zette (#235).
+    const state = useAppStore.getState();
+    const doc = state.documents.find((d) => d.id === state.activeDocumentId);
+    if (!doc) return jsonContent;
+    try { return fileContentFor('.ifcx', withIfcxSource(serializeDocument(state, doc), doc.ifcxSource)); }
+    catch (error) { void showError(error instanceof Error ? error.message : String(error)); return null; }
   };
   const handleDownloadJson = () => {
-    const blob = new Blob([fullJson()], { type: 'application/json' });
+    const text = fullJson();
+    if (text === null) return;
+    const blob = new Blob([text], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -630,7 +642,7 @@ export const IfcPreview: React.FC = () => {
   };
 
   const handleCopyStep = () => navigator.clipboard.writeText(ifcContent);
-  const handleCopyJson = () => navigator.clipboard.writeText(fullJson());
+  const handleCopyJson = () => { const text = fullJson(); if (text !== null) void navigator.clipboard.writeText(text); };
 
   // Splitter drag handlers
   const handleSplitterMouseDown = useCallback((e: React.MouseEvent) => {
@@ -746,7 +758,7 @@ export const IfcPreview: React.FC = () => {
           <div className="ifc-toolbar-actions">
             <button className="ifc-toolbar-btn" onClick={handleCopyJson}>{t('copyBtn')}</button>
             <button className="ifc-toolbar-btn" onClick={handleDownloadJson}>{t('download')}</button>
-            <button className="ifc-toolbar-btn" onClick={handleDownloadShared}>{`${t('download')} (OpenAEC IFCX)`}</button>
+            <button className="ifc-toolbar-btn" title={t('downloadExtractHint')} onClick={handleDownloadShared}>{t('downloadExtract')}</button>
           </div>
         </div>
         <div className="ifc-code ifc-json-tree" ref={jsonPanelRef}>

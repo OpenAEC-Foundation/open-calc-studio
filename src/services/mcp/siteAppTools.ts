@@ -4,8 +4,9 @@
  * On the site there is no Tauri bridge and no local port: the assistant sends its tool calls through the bridge of the
  * site to this interface in the frame of the application. Behind it runs the code behind the desktop MCP tools:
  * `executeDesktopCommand`, the assistant proposals and the action catalogue. There is no second implementation of the
- * estimate logic; only the transport differs. What needs a file system or a popup answers `niet_in_browser`: opening
- * and saving run through the host contract, by the user.
+ * estimate logic; only the transport differs. `calc_command_list` and `calc_command_run` reach the commands of
+ * `src/commands` (#236), which take the place of the action catalogue in the end. What needs a file system or a popup
+ * answers `niet_in_browser`: opening and saving run through the host contract, by the user.
  *
  * The object lives on the window of the application; whoever can reach it already runs in that frame. The bridge of the
  * site decides what comes in from outside. The MCP layer loads as a separate chunk on the first call.
@@ -194,6 +195,32 @@ async function runAction(args: Args, refuse: Refuse) {
   return executeDesktopCommand(action, (args.params ?? {}) as Args);
 }
 
+async function listCommands(args: Args, browser: boolean) {
+  const { commands, searchCommands } = await import('@/commands/list');
+  return searchCommands(args.search as string | undefined, browser ? commands.filter(command => !command.desktopOnly) : commands);
+}
+
+/**
+ * The results in the order of the commands. A result that is too long becomes a note and never an error: the commands
+ * did run, and an assistant that reads an error runs them again.
+ */
+async function runCommands(args: Args, browser: boolean) {
+  const calls = args.commands as { command: string; params?: Args }[];
+  if (!calls.length) throw new Error('commands must not be empty');
+  const { executeAll } = await import('@/commands/execute');
+  const results = await executeAll(calls, { browser });
+  let room = MAX_RESULT_CHARS - 1000;
+  const shown = results.map((result, index) => {
+    const size = JSON.stringify(result).length + 1;
+    if (size <= room) { room -= size; return result; }
+    const left = { tooLong: `${calls[index].command} did run, but its result of ${size} characters is left out. Do not repeat a change; read less at a time, for instance with search or limit.` };
+    room -= JSON.stringify(left).length + 1;
+    return left;
+  });
+  return room >= 0 ? { results: shown }
+    : { note: `All ${calls.length} commands did run, but their results are too long together and are left out. Do not repeat the changes; run fewer commands at a time.` };
+}
+
 /** Refuse what would flood the context of the model; the caller can narrow it down. */
 function bounded(name: string, result: unknown): unknown {
   const size = JSON.stringify(result ?? null).length;
@@ -206,7 +233,8 @@ function bounded(name: string, result: unknown): unknown {
  * the desktop MCP server runs the same tools through the command `calc.tool`, where those actions do work.
  */
 export function createSiteAppTools(options: { desktop?: boolean } = {}): SiteAppTools {
-  const refuse = options.desktop ? refuseOnDesktop : refuseInBrowser;
+  const browser = !options.desktop;
+  const refuse = browser ? refuseInBrowser : refuseOnDesktop;
   const handlers: Record<string, (args: Args) => Promise<unknown>> = {
     calc_get_budget_summary: budgetSummary,
     calc_get_items: getItems,
@@ -217,6 +245,8 @@ export function createSiteAppTools(options: { desktop?: boolean } = {}): SiteApp
     calc_undo: async () => (await import('./desktopCommand')).executeDesktopCommand('undo', {}),
     calc_list_actions: args => listActions(args, refuse),
     calc_action: args => runAction(args, refuse),
+    calc_command_list: args => listCommands(args, browser),
+    calc_command_run: args => runCommands(args, browser),
   };
   return {
     async tools() { return definitions.tools.map(def => def.name); },

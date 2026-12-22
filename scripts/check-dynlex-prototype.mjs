@@ -15,7 +15,7 @@ try {
   const start = performance.now();
   execFileSync(resolve(compiler), [resolve('research/dynlex/cost-line.dl'), '-O2', '-o', binary], { cwd: resolve(library), stdio: 'pipe' });
   const compileMs = performance.now() - start;
-  const template = JSON.parse(readFileSync('public/data/voorbeeld.ifcCalc', 'utf8')).items.find(item => item.rowType === 'begrotingspost');
+  const template = JSON.parse(readFileSync('test/fixtures/legacy/voorbeeld.ifcCalc', 'utf8')).items.find(item => item.rowType === 'begrotingspost');
   const inputs = [[10, 1.5, 50, 12.34, 10, 21], [42, 1.5, 50, 17.5, 10, 21], [0, 2, 45, 20, 7, 21], [12.5, .25, 43, 132, 5, 9], [1, 0, 0, 0, 0, 0]];
   const cases = inputs.map((values, index) => {
     const [quantity, norm, hourly, material, markup, vat] = values;

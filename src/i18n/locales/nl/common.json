@@ -1073,10 +1073,17 @@
     "files": {
       "ifcxSchema": "IFCX-schema",
       "ifcxSchemaOwn": "Deze Calc",
+      "ifcxSchemaConflict": "Dit bestand noemt twee schemaversies: {{used}} en {{other}}. Calc gebruikt {{used}}.",
+      "commandFailed": "Dit is niet gelukt: {{why}}",
       "ifcxSchemaNewer": "Dit bestand gebruikt een nieuwere schemaversie dan deze Calc. Mogelijk zie je niet alles.",
       "noImporter": "Geen importer gevonden voor .{{extension}} bestanden",
       "openFailed": "Kan bestand niet openen: {{error}}",
-      "reading": "{{name}} inlezen…"
+      "reading": "{{name}} inlezen…",
+      "ifcxNoEstimate": "In dit bestand staat nog geen begroting. Wat je maakt komt erin te staan, en alles wat er al in staat blijft.",
+      "ifcxNotKept": "Niet opgeslagen: deze gegevens zouden verloren gaan in het .ifcx-bestand: {{fields}}. Er is geen bestand gewijzigd.",
+      "ifcxNameOnly": "Een begroting wordt opgeslagen als .ifcx-bestand. Kies een naam die eindigt op .ifcx.",
+      "ifcxIncomplete": "Dit IFCX-bestand is onvolledig: er staan delen van een begroting in, maar niet de begroting zelf.",
+      "ifcxChanged": "Niet opgeslagen: een ander programma heeft de begroting in dit bestand gewijzigd nadat je het opende. Sla jouw versie op onder een andere naam."
     },
     "summary": {
       "siteCosts": "UKK",
@@ -1626,5 +1633,7 @@
     "default": "standaard",
     "help": "Uitkomsten van meetregels en de som worden op zoveel decimalen afgerond. Wat je zelf typt blijft zoals het is. Geldt ook voor de afdruk en BC3.",
     "undo": "Afmetingenstaat: decimalen"
-  }
+  },
+  "downloadExtract": "Download uittreksel (OpenAEC IFCX)",
+  "downloadExtractHint": "Alleen de geprijsde posten met hun directe kosten, voor andere programma’s. Sla op als .ifcx voor het hele project."
 }

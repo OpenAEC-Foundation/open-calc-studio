@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
 import { useAppStore } from '@/state/appStore';
 import { openHostedFile, saveHostedFile } from '@/services/file/hostFileActions';
 import { serializeDocument } from '@/services/file/documentSnapshot';
+import { deserializeProject } from '@/services/file/fileService';
+import { fileContentFor } from '@/services/ifcx/ifcxFile';
 import type { SiteHost } from '@/services/file/siteHost';
 import type { PriceOrigin, ResourceLibraryItem } from '@/types/costModel';
 
@@ -14,12 +16,12 @@ const origin = (itemId: string, price: number): PriceOrigin => ({
 });
 
 // Gehost bestand met al twee prijsartikelen in de bibliotheek.
-const base = JSON.parse(readFileSync('public/data/voorbeeld.ifcCalc', 'utf8'));
-const hosted = JSON.stringify({ ...base, resourceLibrary: [article('A', 1), article('B', 2)] });
+const base = JSON.parse(readFileSync('test/fixtures/legacy/voorbeeld.ifcCalc', 'utf8'));
+const hosted = fileContentFor('a.ifcx', JSON.stringify({ ...base, resourceLibrary: [article('A', 1), article('B', 2)] }));
 function host(): SiteHost {
   return { initialFileId: 'a', list: vi.fn(async () => []),
-    open: vi.fn(async () => ({ id: 'a', name: 'Estimate.ifcCalc', version: '1', readOnly: false, bytes: new TextEncoder().encode(hosted) })),
-    save: vi.fn(async () => ({ id: 'a', name: 'Estimate.ifcCalc', version: '2' })),
+    open: vi.fn(async () => ({ id: 'a', name: 'Estimate.ifcx', version: '1', readOnly: false, bytes: new TextEncoder().encode(hosted) })),
+    save: vi.fn(async () => ({ id: 'a', name: 'Estimate.ifcx', version: '2' })),
     versions: vi.fn(async () => []),
   };
 }
@@ -33,7 +35,7 @@ async function openWithPrices() {
   useAppStore.setState({ items: useAppStore.getState().items.map(i =>
     i.id === rows[0].id ? { ...i, priceOrigin: origin('A', 1) } : i.id === rows[1].id ? { ...i, priceOrigin: origin('C', 3) } : i) });
 }
-const ids = (json: string) => (JSON.parse(json).resourceLibrary as ResourceLibraryItem[]).map(a => a.id).sort();
+const ids = (json: string) => (deserializeProject(json).resourceLibrary as ResourceLibraryItem[]).map(a => a.id).sort();
 
 describe('knownbug 113: prijsartikelen van een gehost document', () => {
   it('het herstelpunt voegt samen op id, zonder dubbelen', async () => {

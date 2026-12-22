@@ -4,22 +4,58 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
 
 ## Nog niet uitgebracht
 
-- **Het hele project als IFCX (.ifcx):** opslaan met de extensie `.ifcx`
-  (bestandstype **IFCX (IFC5)** bij **Opslaan als**) schrijft nu echte IFCX
+- **Een begroting wordt alleen nog als `.ifcx` opgeslagen** (#244): Opslaan,
+  Opslaan als, de download in de browser, de cloud en de MCP-server schrijven geen
+  `.ifcCalc` en `.ocs` meer. Oude bestanden openen nog gewoon. De eerste keer opslaan
+  vraagt om een naam (voorstel: dezelfde naam met `.ifcx`) en maakt een nieuw bestand;
+  het oude blijft zoals het was. Zou er iets verloren gaan, dan stopt het opslaan met
+  een melding die de gegevens noemt en wordt er niets geschreven. Voor wie Calc
+  inbouwt: `getProjectIfcx()` geeft de tekst voor een `.ifcx`-bestand, en de
+  converters heten nu `convertToIfcx` en `convertFromProject`. Een eigen host moet
+  `.ifcx` toestaan in de map met begrotingen.
+- **Andere programma's hebben een sleutel nodig** (#236): een AI-assistent of
+  script dat met de open app werkt, moet nu een sleutel laten zien die bij elke
+  start nieuw is. De MCP-server zoekt de
+  sleutel zelf op; start je AI-programma na de update één keer opnieuw. Een
+  eigen script leest de sleutel uit een bestand, zie
+  [de desktop-API](../api/README.md#rest-api-authentication).
+- **Opdrachten met een vaste naam voor AI-assistenten** (#236): een assistent
+  ziet met `calc_command_list` wat het programma kan en voert het uit met
+  `calc_command_run`, ook een begroting openen en opslaan. De namen, zoals
+  `row.add`, blijven gelijk; zie
+  [de lijst](../commands.md). De bestaande MCP-tools werken gewoon door.
+- **Varianten ongedaan maken** (#236): **Varianten** aan- of uitzetten en een
+  **Optieset** maken op de tab Begroting kun je nu terugdraaien met Ongedaan
+  maken. Kan een knop of een rechtermuisknopkeuze ergens niet, dan zegt het
+  programma waarom.
+- **Het hele project als IFCX (.ifcx):** opslaan schrijft nu echte IFCX
   volgens het gedeelde OpenAEC-schema, met alles erin: regels, meetstaten,
   opslagen, varianten, offerte, spreadsheets, tekeningen en momentopnamen.
   Openen geeft hetzelfde project terug. Geprijsde posten dragen ook het gedeelde
   kostenprofiel, zodat bijvoorbeeld de IFCX Explorer ze leest. Voorheen was een
   `.ifcx`-bestand een kopie van het `.ifcCalc`-formaat, en miste de export in het
   IFC-tabblad een deel van het project. **Let op:** een `.ifcx` uit deze versie
-  opent niet volledig in 2026.51 of ouder; `.ifcCalc` blijft het gewone werkbestand.
-  Heeft een ander programma iets aan het bestand toegevoegd, dan opent het als
-  nieuwe begroting en wordt het origineel niet overschreven. In de MCP-server
-  werkt dit via `save_budget` met een `.ifcx`-pad.
+  opent niet volledig in 2026.51 of ouder; werk je met anderen aan dezelfde
+  begroting, werk dan allemaal bij.
+  In de MCP-server werkt dit via `save_budget` met een `.ifcx`-pad.
+- **Niets gaat verloren in een `.ifcx`** (#235): openen en opslaan zonder
+  wijziging verandert geen byte. Na een wijziging verandert alleen wat je zelf
+  veranderde; gegevens van andere programma's, velden van een nieuwere versie en
+  elk cijfer van een getal blijven staan, ook na herstel. Een
+  `.ifcx` van een ander programma zonder begroting opent met een melding en kan
+  de begroting erbij krijgen. Een beschadigd bestand geeft een fout in plaats van
+  een lege begroting. De knop voor het gedeelde kostenprofiel heet nu
+  **Download uittreksel (OpenAEC IFCX)**, want daar staat niet alles in.
 - **Schemaversie zichtbaar** (#222): **Bestand › Over** toont welke versie van het
   IFCX-schema het programma gebruikt, en **Recente bestanden** de versie van elk
   `.ifcx`-bestand. Bij een bestand met een nieuwere versie vraagt het programma
   eerst of je het toch wilt openen.
+- **Begroting en planning op hetzelfde werk** (#232): in een `.ifcx`-bestand
+  verwijst een post die aan objecten uit een IFC-model hangt nu naar een gedeelde
+  werkzaamheid met die objecten. Een planning kan naar dezelfde werkzaamheid
+  verwijzen. Werkzaamheden uit een ander programma blijven bij openen en opslaan
+  staan. De projectgegevens staan nu ook onder hun gedeelde naam in het bestand.
+  Noemt een bestand twee verschillende schemaversies, dan waarschuwt het programma.
 - **GAEB-aanbieding (.x84)** (#197): op een geïmporteerd Duits X83-bestek
   schrijf je nu je eigen geprijsde aanbieding, via **Exporteren → GAEB-aanbieding
   (.x84)** en in de MCP-server als `export_gaeb_x84`. De aanbieding houdt de
@@ -280,7 +316,7 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
   waarvan de eigen prijs het totaal draagt niet meer; een tariefgroep zonder
   tarief telt niet als prijs.
 - **Gedeeld OpenAEC-kostenprofiel (#69):** Calc schrijft
-  `openaec::cost::estimateItem` (IFC data → Download (OpenAEC IFCX), of MCP
+  `openaec::cost::estimateItem` (IFC data → Download uittreksel (OpenAEC IFCX), of MCP
   `export_ifcx` met `profile: "openaec"`) en leest vrije posten met een inline
   hoeveelheid. Voorstel voor de gedeelde afspraak in
   [IFCX-interoperabiliteit](../ifcx-interoperability.md).

@@ -1099,10 +1099,17 @@
     "files": {
       "ifcxSchema": "IFCX schema",
       "ifcxSchemaOwn": "This version of Calc",
+      "ifcxSchemaConflict": "This file names two schema versions: {{used}} and {{other}}. Calc uses {{used}}.",
+      "commandFailed": "This did not work: {{why}}",
       "ifcxSchemaNewer": "This file uses a newer schema version than this version of Calc. You may not see everything that is in it.",
       "noImporter": "No importer found for .{{extension}} files",
       "openFailed": "Cannot open file: {{error}}",
-      "reading": "Reading {{name}}…"
+      "reading": "Reading {{name}}…",
+      "ifcxNoEstimate": "There is no estimate in this file yet. What you make is saved in it, and everything already in the file stays.",
+      "ifcxNotKept": "Not saved: these data would be lost in the .ifcx file: {{fields}}. No file has been changed.",
+      "ifcxNameOnly": "An estimate is saved as an .ifcx file. Choose a name that ends in .ifcx.",
+      "ifcxIncomplete": "This IFCX file is incomplete: it holds parts of an estimate, but not the estimate itself.",
+      "ifcxChanged": "Not saved: another program changed the estimate in this file after you opened it. Save your version under another name."
     },
     "summary": {
       "siteCosts": "Site costs",
@@ -1626,5 +1633,7 @@
     "default": "default",
     "help": "Line results and the total are rounded to this many decimal places. Numbers you type stay as you typed them. Also applies to the printout and BC3.",
     "undo": "Measurement sheet: decimal places"
-  }
+  },
+  "downloadExtract": "Download extract (OpenAEC IFCX)",
+  "downloadExtractHint": "Only the priced items with their direct costs, for other programs. Save as .ifcx for the whole project."
 }

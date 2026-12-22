@@ -16,6 +16,7 @@ import { EMBED_CLASS, markEmbedded, setHostRoot } from './hostRoot';
 import { applyTheme } from '../components/settings/SettingsDialog';
 import { useAppStore } from '../state/appStore';
 import { serializeProject, deserializeProject } from '../services/file/fileService';
+import { fileContentFor, projectDataFor, withIfcxSource } from '../services/ifcx/ifcxFile';
 import { openProjectInStore } from '../services/file/openProject';
 import { loadSampleBudgetText } from '../services/file/sampleBudget';
 import type { ProjectFile } from '../types/costModel';
@@ -28,8 +29,8 @@ export interface OpenCalcStudioProps {
   /** Interfacetaal (een van de 40 codes, bv. `en`, `nl`, `es`, `de`) of `auto`. */
   lang?: string;
   /**
-   * Project om te openen: de JSON-tekst van een .ifcCalc/.ocs-bestand, een
-   * `File`/`Blob` daarvan, of een al geparsed `ProjectFile`. Elke nieuwe
+   * Project om te openen: de tekst van een .ifcx-bestand (of een ouder
+   * begrotingsbestand), een `File`/`Blob` daarvan, of een al geparsed `ProjectFile`. Elke nieuwe
    * waarde opent een nieuw tabblad.
    */
   project?: string | Blob | ProjectFile | null;
@@ -47,11 +48,21 @@ export interface OpenCalcStudioProps {
   style?: CSSProperties;
 }
 
-/** Het huidige project uit de store, zoals het in een .ifcCalc-bestand komt. */
-export function getProjectJson(): string {
+/** Het huidige project met het IFCX-bestand waar het uit komt. */
+function currentProject(): string {
   const s = useAppStore.getState();
-  return serializeProject({ ...s.schedule, projectInfo: s.projectInfo }, s.items, s.companyInfo, s.subSheets, s.offerte, s.snapshots);
+  const json = serializeProject({ ...s.schedule, projectInfo: s.projectInfo }, s.items, s.companyInfo, s.subSheets, s.offerte, s.snapshots);
+  return withIfcxSource(json, s.documents.find((d) => d.id === s.activeDocumentId)?.ifcxSource);
 }
+
+/**
+ * The current project as data (`ProjectFile`), to work with in the host page. This is not a file format:
+ * write files with `getProjectIfcx`. Data of other software in an opened .ifcx goes along (#235).
+ */
+export const getProjectJson = (): string => projectDataFor(currentProject());
+
+/** The text for an `.ifcx` file with the complete current project. Throws when something would be lost. */
+export const getProjectIfcx = (): string => fileContentFor('project.ifcx', currentProject());
 
 export function OpenCalcStudio({
   mode = 'editor',
@@ -176,8 +187,10 @@ export function OpenCalcStudio({
 export interface MountedOpenCalcStudio {
   /** Eigenschappen bijwerken (alleen de meegegeven velden veranderen). */
   update(props: Partial<OpenCalcStudioProps>): void;
-  /** Export the currently active document as native project JSON. */
+  /** The currently active document as project data; not a file format. */
   getProjectJson(): string;
+  /** The text for an `.ifcx` file with the currently active document. */
+  getProjectIfcx(): string;
   unmount(): void;
 }
 
@@ -194,6 +207,7 @@ export function mount(el: HTMLElement, props: OpenCalcStudioProps = {}): Mounted
   render();
   return {
     getProjectJson,
+    getProjectIfcx,
     update(next) {
       current = { ...current, ...next };
       render();

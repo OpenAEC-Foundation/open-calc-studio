@@ -90,7 +90,6 @@ describe('variation orders in the execution view (issue #46)', () => {
   const work = (row = 0) => rows()[row].querySelector<HTMLSelectElement>('.exec-variation-work')!;
   /** What a field shows, its spaces made plain. */
   const shown = (input: HTMLInputElement) => input.value.replace(/\s/g, ' ');
-  const hint = (input: HTMLInputElement) => input.placeholder.replace(/\s/g, ' ');
   const date = (row = 0) => rows()[row].querySelector<HTMLInputElement>('input[type="date"]')!;
   /** The day the client agreed: the date stands next to the tick once it is ticked. */
   const agreeOn = async (value: string, row = 0) => {
@@ -185,10 +184,10 @@ describe('variation orders in the execution view (issue #46)', () => {
     await agreeOn('2026-10-15');
     // Agreed: the amount is fixed that day, and can be set to the price agreed.
     expect(execution().variations).toHaveLength(1);
-    expect(execution().variations![0]).toMatchObject({ number: 'MW-01', description: 'Extra wand', chapterId: 'h2', amount: 1200, worth: 1200, approvedOn: '2026-10-15' });
+    expect(execution().variations![0]).toMatchObject({ number: 'MW-01', description: 'MEERWERK', chapterId: 'h2', amount: 1200, worth: 1200, approvedOn: '2026-10-15' });
     expect(counts()).toBe('vanaf Termijn 1, nu 50% gereed');
     expect(countsIn()).toBe('telt');
-    expect(lines().slice(0, 3)).toEqual([['Aanneemsom excl. BTW', '€ 8.400,00'], ['Meer- en minderwerk, akkoord', '€ 1.200,00'], ['Aanneemsom na wijzigingen', '€ 9.600,00']]);
+    expect(lines().slice(0, 3)).toEqual([['Aanneemsom excl. BTW', '€ 8.400,00'], ['Meerwerk MW-01 MEERWERK50%', '€ 1.200,00'], ['Aanneemsom na wijzigingen', '€ 9.600,00']]);
     await type(amount(), '€ 1.100');
     expect(execution().variations![0].amount).toBe(1100);
     await agreeOn('2026-12-24');
@@ -198,7 +197,7 @@ describe('variation orders in the execution view (issue #46)', () => {
     // An agreed order goes only after a yes.
     confirm.mockReturnValue(false);
     await act(async () => removeButton().click());
-    expect(confirm).toHaveBeenLastCalledWith('MW-01 Extra wand heeft akkoord van de opdrachtgever. Toch verwijderen?');
+    expect(confirm).toHaveBeenLastCalledWith('MW-01 MEERWERK heeft akkoord van de opdrachtgever. Toch verwijderen?');
     expect(execution().variations).toHaveLength(1);
   });
 
@@ -422,7 +421,7 @@ describe('variation orders in the execution view (issue #46)', () => {
     expect(node.querySelector('.exec-warnings')).toBeNull();
     // The sum spelled out next to the table, as on the certificate.
     expect(lines()).toEqual([
-      ['Aanneemsom excl. BTW', '€ 8.400,00'], ['Meer- en minderwerk, akkoord', '€ 1.200,00'], ['Aanneemsom na wijzigingen', '€ 9.600,00'],
+      ['Aanneemsom excl. BTW', '€ 8.400,00'], ['Meerwerk MW-01 MEERWERK50%', '€ 1.200,00'], ['Aanneemsom na wijzigingen', '€ 9.600,00'],
       ['Waarde van het werk t/m deze termijn31,3%', '€ 3.000,00'], ['Af: vorige termijnen', '€ 0,00'], ['Deze termijn', '€ 3.000,00'], ['Te betalen excl. BTW', '€ 3.000,00'],
     ]);
     expect(plain(node.querySelector('.exec-panel-pay'))).toBe('Te betalen excl. BTW€ 3.000,00');

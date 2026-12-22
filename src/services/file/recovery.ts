@@ -1,11 +1,12 @@
-import { useAppStore } from '@/state/appStore';
+import { useAppStore, type AppStore } from '@/state/appStore';
+import type { DocumentTab, IfcxSource } from '@/types/costModel';
 import { serializeDocument } from './documentSnapshot';
 import { deserializeProject } from './fileService';
 import { openProjectInStore } from './openProject';
 
 export interface RecoveryRecord {
   version: 1; id: string; savedAt: string; activeIndex: number;
-  documents: { fileName: string; originalPath: string | null; json: string }[];
+  documents: { fileName: string; originalPath: string | null; json: string; ifcxSource?: IfcxSource }[];
 }
 const DB = 'ocs-project-recovery-v1';
 const STORE = 'windows';
@@ -91,6 +92,18 @@ export async function listAbandonedRecovery(ownId: string): Promise<RecoveryReco
 export async function removeRecovery(id: string): Promise<void> {
   await transaction('readwrite', store => store.delete(id));
 }
+/**
+ * De tekst van een tabblad op de achtergrond. Die verandert pas als het tabblad
+ * zelf verandert (een nieuw DocumentTab-object), terwijl het herstel na elke
+ * bewerking alle open begrotingen vastlegt.
+ */
+const backgroundJson = new WeakMap<DocumentTab, string>();
+function recoveryJson(state: AppStore, doc: DocumentTab): string {
+  if (doc.id === state.activeDocumentId) return serializeDocument(state, doc);
+  let json = backgroundJson.get(doc);
+  if (json === undefined) { json = serializeDocument(state, doc); backgroundJson.set(doc, json); }
+  return json;
+}
 export function captureRecovery(id: string): RecoveryRecord | null {
   if (closedDeliberately && id === windowId) return null;
   const state = useAppStore.getState();
@@ -99,7 +112,8 @@ export function captureRecovery(id: string): RecoveryRecord | null {
   // An untouched sample can always be opened again; restoring it would only mark it as unsaved work.
   const documents = state.documents.filter(d => d.isModified || !d.untouchedSample);
   return { version: 1, id, savedAt: new Date().toISOString(), activeIndex: Math.max(0, documents.findIndex(d => d.id === state.activeDocumentId)),
-    documents: documents.map(doc => ({ fileName: doc.fileName, originalPath: doc.filePath, json: serializeDocument(state, doc) })) };
+    documents: documents.map(doc => ({ fileName: doc.fileName, originalPath: doc.filePath, json: recoveryJson(state, doc),
+      ...(doc.ifcxSource ? { ifcxSource: doc.ifcxSource } : {}) })) };
 }
 export async function writeRecovery(record: RecoveryRecord): Promise<void> {
   if (record.version !== 1 || !record.documents.length || typeof record.id !== 'string') throw Error('Invalid recovery record.');
@@ -116,7 +130,7 @@ export function restoreRecovery(record: RecoveryRecord): string[] {
   });
   const ids = projects.map((project, index) => {
     const id = openProjectInStore(project, record.documents[index].fileName, null);
-    useAppStore.getState().updateDocument(id, { isModified: true });
+    useAppStore.getState().updateDocument(id, { isModified: true, ifcxSource: record.documents[index].ifcxSource });
     return id;
   });
   useAppStore.getState().setActiveDocument(ids[record.activeIndex] ?? ids[0]);

@@ -1,9 +1,10 @@
 import React, { useEffect, useLayoutEffect, useRef, useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppStore, useAppStoreWithoutScroll } from '@/state/appStore';
+import { runCommand } from '@/commands/buttons';
+import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import { copyItemsToExcel } from '@/services/clipboard/excelClipboard';
 import { isFooterRow } from '@/services/grid/gridRows';
-import { canHaveMeasurementLines, hasMeasurementLines, newMeasurementLine } from '@/services/measurement/measurementLines';
+import { canHaveMeasurementLines, hasMeasurementLines } from '@/services/measurement/measurementLines';
 import { MEASUREMENT_VIEWS } from './MeasurementLinesBlock';
 import { reducedRateUnavailable } from '@/services/project/projectCountry';
 import { countryName } from '@/utils/countries';
@@ -27,22 +28,15 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
   const menuRef = useRef<HTMLDivElement>(null);
   const {
     items,
-    addRegel,
-    deleteItems,
-    copyItems,
-    pasteItems,
     clipboardItems,
-    indentItem,
-    moveItems,
-    pushHistory,
     getGridRows,
     getSelectedRowIndices,
-    updateItem,
-    updateItems,
-    setMeasurementLines,
-    toggleCollapse,
     gridView,
-  } = useAppStoreWithoutScroll();
+  } = useAppStoreFields(
+    'items', 'clipboardItems', 'getGridRows', 'getSelectedRowIndices', 'gridView',
+    // Voor getGridRows() en getSelectedRowIndices() hieronder.
+    'schedule', 'activeRow', 'selectionStart', 'selectionEnd',
+  );
 
   // De gerenderde rijenlijst (incl. footers) — selectie-indices zijn
   // grid-indices en moeten op DEZE lijst gemapt worden.
@@ -105,7 +99,6 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
 
   const onMenuKeyDown = useMenuKeyboard(menuRef, onClose);
   const schedule = useAppStore(s => s.schedule);
-  const assignItemsToBranch = useAppStore(s => s.assignItemsToBranch);
 
   if (!item) return null;
 
@@ -115,99 +108,45 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
     .filter((it) => !isFooterRow(it.id));
   const hasMultipleSelected = selectedItems.length > 1;
 
-  // Find the parent for inserting a new regel.
-  // If the item is a chapter, insert under that chapter.
-  // If the item has a parentId, use that parent.
-  // If the item is top-level non-chapter, find or create a suitable parent.
-  const getInsertParentId = (): string => {
-    if (item.rowType === 'chapter') return item.id;
-    if (item.parentId) return item.parentId;
-    // Top-level item without parent — shouldn't happen but fallback
-    return item.id;
-  };
+  // Een subtotaalrij (UI-2) is geen echte rij: daar valt niets te verwijderen of te verplaatsen.
+  const isFooter = isFooterRow(item.id);
+  /** De rijen waar het menu over gaat: de selectie, of alleen deze rij. */
+  const targets = hasMultipleSelected ? selectedItems : isFooter ? [] : [item];
+  const ids = targets.map((it) => it.id);
+  /** Eén opdracht (#236) en het menu dicht. */
+  const run = (id: string, params: unknown, label: string) => { void runCommand(id, params, label); onClose(); };
+
+  const runOnRows = (id: string, label: string) => { if (ids.length) run(id, { ids }, label); else onClose(); };
+
+  // Een nieuwe regel komt in het hoofdstuk zelf, anders naast deze rij. Een post
+  // op het hoogste niveau krijgt hem erin: een regel hoort daar niet los. Bij een subtotaal komt hij achteraan in het hoofdstuk.
+  const insertsInside = item.rowType === 'chapter' || !item.parentId;
+  const insertParentId = insertsInside ? item.id : item.parentId!;
+  const newRegel = { rows: [{ kind: 'resource' }], parentId: insertParentId };
 
   const handleInsertAbove = () => {
-    pushHistory(items, t('insertRowAbove'));
-    const newId = addRegel(getInsertParentId());
-    // addRegel zet de regel achteraan; daarna op zijn plek zetten. Op een
-    // hoofdstuk wordt het het eerste kind, anders komt hij direct boven het
-    // item, ook als dat het eerste kind is (knownbug 31). Een post op het
-    // hoogste niveau (zonder ouder) krijgt de regel als eerste kind: een
-    // rekenregel hoort niet los op het hoogste niveau.
-    const asFirstChild = item.rowType === 'chapter' || !item.parentId;
-    if (newId) moveItems([newId], item.id, asFirstChild ? 'inside' : 'before');
-    onClose();
+    // In een hoofdstuk: als eerste kind. Anders direct boven deze rij (knownbug 31).
+    const first = insertsInside ? items.find((i) => i.parentId === item.id && !i.rowType.startsWith('staart_')) : isFooter ? undefined : item;
+    run('row.add', { ...newRegel, ...(first ? { beforeId: first.id } : {}) }, t('insertRowAbove'));
   };
+  const handleInsertBelow = () => run('row.add', { ...newRegel, ...(insertsInside || isFooter ? {} : { afterId: item.id }) }, t('insertRowBelow'));
 
-  const handleInsertBelow = () => {
-    pushHistory(items, t('insertRowBelow'));
-    if (item.rowType === 'chapter') {
-      // Insert as last child of this chapter
-      const children = items.filter(i => i.parentId === item.id);
-      const lastChild = children[children.length - 1];
-      addRegel(item.id, lastChild?.id);
-    } else {
-      addRegel(getInsertParentId(), item.id);
-    }
-    onClose();
-  };
-
-  const handleDelete = () => {
-    pushHistory(items, t('delete'));
-    // For single selection, use `item` (resolved by itemId — always correct).
-    // For multi-select, use selectedItems array.
-    const itemsToDelete = hasMultipleSelected ? selectedItems : [item];
-    deleteItems(itemsToDelete.map((it) => it.id));
-    onClose();
-  };
+  const handleDelete = () => runOnRows('row.remove', t('delete'));
 
   const handleCopy = () => {
-    const itemsToCopy = hasMultipleSelected ? selectedItems : [item];
-    copyItems(itemsToCopy);
     // Also put TSV on system clipboard for Excel paste
-    copyItemsToExcel(itemsToCopy);
-    onClose();
+    copyItemsToExcel(targets);
+    runOnRows('edit.copy', t('copy'));
   };
 
   const handleCopyToExcel = () => {
-    const itemsToCopy = hasMultipleSelected ? selectedItems : [item];
-    copyItemsToExcel(itemsToCopy);
+    copyItemsToExcel(targets);
     onClose();
   };
 
-  const handlePaste = () => {
-    pasteItems();
-    onClose();
-  };
-
-  const handleIndent = () => {
-    pushHistory(items, t('indent'));
-    const itemsToIndent = hasMultipleSelected ? selectedItems : [item];
-    for (const it of itemsToIndent) {
-      indentItem(it.id);
-    }
-    onClose();
-  };
-
-  const handleOutdent = () => {
-    const itemsToOutdent = hasMultipleSelected ? selectedItems : [item];
-    // Ouders die zelf uitspringen (ze hebben een ouder); hun kinderen gaan mee.
-    const moving = new Set(itemsToOutdent.filter((it) => it.parentId).map((it) => it.id));
-    // Per ouder in één keer direct ná die ouder zetten, in de huidige volgorde.
-    // Eén voor één uitspringen draaide de volgorde om (knownbug 34).
-    const byParent = new Map<string, string[]>();
-    for (const it of itemsToOutdent) {
-      if (!it.parentId || moving.has(it.parentId)) continue;
-      const list = byParent.get(it.parentId) ?? [];
-      list.push(it.id);
-      byParent.set(it.parentId, list);
-    }
-    if (byParent.size > 0) {
-      pushHistory(items, t('outdent'));
-      for (const [parentId, group] of byParent) moveItems(group, parentId, 'after');
-    }
-    onClose();
-  };
+  const handlePaste = () => run('edit.paste', {}, t('paste'));
+  const handleIndent = () => runOnRows('row.indent', t('indent'));
+  const handleOutdent = () => runOnRows('row.outdent', t('outdent'));
 
   const deleteLabel = hasMultipleSelected
     ? t('deleteRows', { count: selectedItems.length })
@@ -230,11 +169,7 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
     onClose();
   };
 
-  const handleRemoveExcelLink = () => {
-    pushHistory(items, t('grid:contextMenu.removeExcelLink'));
-    updateItem(item.id, 'excelLink', null);
-    onClose();
-  };
+  const handleRemoveExcelLink = () => run('quantity.unlink', { rowId: item.id }, t('grid:contextMenu.removeExcelLink'));
 
   const handleQuantityLink = () => {
     if (!linkMayReplaceLines()) { onClose(); return; }
@@ -242,11 +177,7 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
     onClose();
   };
 
-  const handleRemoveQuantityLink = () => {
-    pushHistory(items, t('grid:contextMenu.removeQuantityLink'));
-    updateItem(item.id, 'quantityLink', null);
-    onClose();
-  };
+  const handleRemoveQuantityLink = () => run('quantity.unlink', { rowId: item.id }, t('grid:contextMenu.removeQuantityLink'));
 
   const hasQuantityLink = !!item.quantityLink;
 
@@ -256,30 +187,21 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
   const measurementsHere = MEASUREMENT_VIEWS.has(gridView) && canHaveMeasurementLines(item);
   const handleAddMeasurementLines = () => {
     if ((item.excelLink || item.quantityLink) && !window.confirm(t('grid:measurement.dropLinkConfirm'))) { onClose(); return; }
-    pushHistory(items, t('grid:undo.measurementLines'));
     const qty = item.quantity ?? 0;
-    setMeasurementLines(item.id, [newMeasurementLine(qty !== 0 ? { count: qty } : {})]);
-    if (item.isCollapsed) toggleCollapse(item.id);
-    onClose();
+    run('row.setMeasurementLines', { id: item.id, lines: [qty !== 0 ? { count: qty } : {}] }, t('grid:undo.measurementLines'));
+    if (item.isCollapsed) void runCommand('row.setCollapsed', { id: item.id, on: false });
   };
   const handleRemoveMeasurementLines = () => {
     if (!window.confirm(t('grid:measurement.removeConfirm'))) return;
-    pushHistory(items, t('grid:undo.measurementLines'));
-    setMeasurementLines(item.id, null);
-    onClose();
+    run('row.setMeasurementLines', { id: item.id, lines: [] }, t('grid:undo.measurementLines'));
   };
 
   // Btw-tarief per onderdeel: hoofdstukken, posten en regels. Kinderen erven
   // het tarief van hun ouder (default hoog).
   const canSetBtw = ['chapter', 'begrotingspost', 'bewakingspost', 'regel'].includes(item.rowType);
-  const handleSetBtwTarief = (tarief: 'hoog' | 'laag' | null) => {
-    pushHistory(items, t('grid:undo.vatRate'));
-    const targets = hasMultipleSelected ? selectedItems : [item];
-    updateItems(targets
-      .filter((it) => ['chapter', 'begrotingspost', 'bewakingspost', 'regel'].includes(it.rowType))
-      .map((it) => ({ id: it.id, field: 'btwTarief', value: tarief })));
-    onClose();
-  };
+  const handleSetBtwTarief = (vatRate: 'high' | 'low' | null) => run('row.setMany', {
+    rows: targets.filter((it) => ['chapter', 'begrotingspost', 'bewakingspost', 'regel'].includes(it.rowType)).map((it) => ({ id: it.id, values: { vatRate } })),
+  }, t('grid:undo.vatRate'));
   const btwCheck = (v: 'hoog' | 'laag' | null) => ((item.btwTarief ?? null) === v ? '✓ ' : ' ');
 
   // Chapters for "Move to chapter" submenu
@@ -296,21 +218,12 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
   const canMove = item.rowType !== 'chapter' && chapters.length > 0;
 
   const handleMoveToChapter = (chapterId: string) => {
-    pushHistory(items, t('grid:undo.moveToChapter'));
-    // Alle geselecteerde rijen, achteraan in het hoofdstuk, met de juiste
-    // diepte. updateItem('parentId') zette het item eerst of laatst, afhankelijk
-    // van de richting, en negeerde een meervoudige selectie (knownbug 35).
+    // Alle geselecteerde rijen, achteraan in het hoofdstuk (knownbug 35).
     // Hoofdstukken gaan niet mee (zoals canMove): anders wordt een heel
     // hoofdstuk een subhoofdstuk van het doel.
-    const ids = (hasMultipleSelected ? selectedItems : [item])
-      .filter((it) => it.rowType !== 'chapter')
-      .map((it) => it.id);
-    const lastChild = useAppStore.getState().items
-      .filter((i) => i.parentId === chapterId && !ids.includes(i.id))
-      .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
-      .pop();
-    if (ids.length > 0) moveItems(ids, lastChild?.id ?? chapterId, lastChild ? 'after' : 'inside');
-    onClose();
+    const moving = targets.filter((it) => it.rowType !== 'chapter').map((it) => it.id);
+    if (!moving.length) { onClose(); return; }
+    run('row.move', { ids: moving, targetId: chapterId, position: 'last' }, t('grid:undo.moveToChapter'));
   };
 
   // No reduced rate for construction in the estimate's country (#115): marking a row low has no effect.
@@ -363,8 +276,8 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
     ...(canSetBtw ? [
       { label: '-' },
       { label: `${btwCheck(null)}${t('grid:contextMenu.vatInherit')}`, action: () => handleSetBtwTarief(null) },
-      { label: `${btwCheck('hoog')}${t('grid:contextMenu.vatHigh')}`, action: () => handleSetBtwTarief('hoog') },
-      { label: `${btwCheck('laag')}${t('grid:contextMenu.vatLow')}`, action: () => handleSetBtwTarief('laag'), disabled: !!noReducedRate, title: noReducedRateText },
+      { label: `${btwCheck('hoog')}${t('grid:contextMenu.vatHigh')}`, action: () => handleSetBtwTarief('high') },
+      { label: `${btwCheck('laag')}${t('grid:contextMenu.vatLow')}`, action: () => handleSetBtwTarief('low'), disabled: !!noReducedRate, title: noReducedRateText },
     ] : []),
   ];
 
@@ -397,8 +310,7 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
             onChange={event => {
               const ids = selectedItems.some(selected => selected.id === item.id)
                 ? selectedItems.map(selected => selected.id) : [item.id];
-              assignItemsToBranch(ids, event.target.value);
-              onClose();
+              run('variant.assignRows', { variantId: event.target.value, rowIds: ids }, t('branches.assign'));
             }}>
             <option value="" disabled>{t('grid:columns.branch')}</option>
             {(schedule.branches ?? []).map(branch => {

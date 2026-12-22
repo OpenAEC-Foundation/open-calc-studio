@@ -1,5 +1,7 @@
 // Each document runs this entry in its own JavaScript realm.
-import { mount, useOpenCalcStore, openImportResult } from './index';
+import { mount, useOpenCalcStore, openImportResult, openProjectJson } from './index';
+import { isOwnFile } from '../services/file/ownFormat';
+import type { ImportResult } from './importers';
 import type { MountedOpenCalcStudio } from './index';
 const protocol = 'open-calc-studio/v1';
 let channel = '';
@@ -34,12 +36,21 @@ window.addEventListener('message', async (event) => {
       requestAnimationFrame(() => send('reply', null, message.id));
     } else if (message.type === 'import' && instance) {
       const { importBudget } = await import('./importers');
-      const result = await importBudget(message.payload.data, message.payload.fileName);
-      openImportResult(result, message.payload.fileName);
+      const { data, fileName } = message.payload;
+      let result: ImportResult | undefined;
+      if (isOwnFile(fileName)) {
+        // A whole project, including what other software put in an .ifcx (#235).
+        openProjectJson(new TextDecoder('utf-8', { ignoreBOM: true }).decode(data), fileName, null, (report) => { result = report; });
+      } else {
+        result = await importBudget(data, fileName);
+        openImportResult(result, fileName);
+      }
       // The host gets the warnings and, for spreadsheets, which values came from formulas (#88).
-      send('reply', { warnings: result.warnings, ...(result.cellDiagnostics ? { cellDiagnostics: result.cellDiagnostics } : {}) }, message.id);
+      send('reply', { warnings: result?.warnings ?? [], ...(result?.cellDiagnostics ? { cellDiagnostics: result.cellDiagnostics } : {}) }, message.id);
     } else if (message.type === 'export' && instance) {
       send('reply', instance.getProjectJson(), message.id);
+    } else if (message.type === 'exportIfcx' && instance) {
+      send('reply', instance.getProjectIfcx(), message.id);
     }
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);

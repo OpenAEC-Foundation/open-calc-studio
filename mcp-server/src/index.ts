@@ -1,14 +1,18 @@
 import { APP_VERSION } from './version.js';
 import { createHttpMcp } from './httpTransport';
 import { registerAppTools } from './appTools';
+import { desktopAuthorization } from './desktopKey';
 import { registerCalcTools } from './calcTools';
 import { registerRecipeTools } from './recipeTools';
 import { importIfcx } from '../../src/services/importers/ifcxImporter';
 import { generateOpenaecIfcx } from '../../src/services/ifc/openaecIfcxGenerator';
-import type { ProjectFile as AppProjectFile } from '../../src/types/costModel';
+import type { IfcxSource, ProjectFile as AppProjectFile } from '../../src/types/costModel';
 import { generateIfcGuid } from '../../src/services/ifc/ifcHelpers';
-import { canSaveInPlace, fileContentFor } from '../../src/services/ifcx/ifcxFile';
+import { assertComplete } from '../../src/services/ifcx/readProject';
+import { OWN_OPEN_EXTENSIONS, isIfcxPath } from '../../src/services/file/ownFormat';
+import { baseOf, canAddEstimateTo, canSaveInPlace, fileToWrite, withIfcxSource } from '../../src/services/ifcx/ifcxFile';
 import { serializeIfcx } from '../../src/services/ifcx/writeProject';
+import { ifcxSchemaConflict } from '../../src/services/ifcx/schemaOf';
 import { isIfcxExchangeJson } from '../../src/services/importers/ifcxDetection';
 // De shebang + createRequire-shim worden door build.mjs (esbuild-banner) aan de bundle toegevoegd.
 /**
@@ -71,14 +75,15 @@ const REPO_ROOT = resolve(__dirname, "..", "..");
 // WebSocket Bridge to Tauri App (ws://127.0.0.1:9741)
 // ===========================================================================
 
-const WS_BRIDGE_URL = "ws://127.0.0.1:9741";
+const WS_BRIDGE_PORT = 9741;
+const WS_BRIDGE_URL = `ws://127.0.0.1:${WS_BRIDGE_PORT}`;
 let wsBridge: WebSocket | null = null;
 let wsReconnectTimer: ReturnType<typeof setTimeout> | null = null;
 
 function connectBridge() {
   if (wsBridge && wsBridge.readyState === WebSocket.OPEN) return;
   try {
-    const ws = new WebSocket(WS_BRIDGE_URL);
+    const ws = new WebSocket(WS_BRIDGE_URL, { headers: desktopAuthorization(WS_BRIDGE_PORT) });
     ws.on("open", () => {
       console.error("[MCP Bridge] Connected to Tauri app at", WS_BRIDGE_URL);
       wsBridge = ws;
@@ -94,7 +99,8 @@ function connectBridge() {
       wsBridge = null;
       scheduleReconnect();
     });
-    ws.on("error", () => {
+    ws.on("error", (error) => {
+      if (error.message.includes("401")) console.error("[MCP Bridge] The app refused the key; see docs/api/README.md. Changes do not reach the app.");
       // Tauri app not running â€” silently retry later
       wsBridge = null;
       scheduleReconnect();
@@ -167,9 +173,12 @@ interface ProjectFile {
   resourceLibrary?: unknown[]; companyInfo: CompanyInfo;
   subSheets?: unknown[]; spreadsheets?: unknown; offerte?: unknown; snapshots?: unknown[];
   brandSlug?: string; createdAt: string; modifiedAt: string;
+  /** The opened .ifcx, so data of other software in it stays on save. */
+  ifcxSource?: IfcxSource;
 }
 
-const NATIVE_BUDGET_EXTENSIONS = new Set(['.ifccalc', '.ocs', '.json', '.ifcx']);
+/** Estimates of Calc itself. Only `.ifcx` is written; the others are formats up to 2026.51 and are only read (#244). */
+const NATIVE_BUDGET_EXTENSIONS = new Set(OWN_OPEN_EXTENSIONS.map((ext) => `.${ext}`));
 
 // ===========================================================================
 // Helpers
@@ -183,6 +192,8 @@ function isContainer(rt: RowType): boolean {
   return rt === 'chapter' || rt === 'begrotingspost' || rt === 'bewakingspost';
 }
 
+/** Other values have no meaning in an estimate and could not be saved. */
+const RESOURCE_TYPES = ['onderaannemer', 'materieel', 'materiaal', 'arbeid', 'overig'] as const;
 const ifcGuid = generateIfcGuid;
 
 function ok(data: unknown) { return { content: [{ type: "text" as const, text: JSON.stringify(data, null, 2) }] }; }
@@ -717,7 +728,7 @@ function findCalcParentId(
 
 /**
  * Load a budget file from any supported format:
- *   .ifcCalc / .ocs / .json / .ifcx → JSON ProjectFile
+ *   .ifcx and older estimate files  → JSON ProjectFile
  *   .xtb                            → IBIS-TRAD SQLite (sql.js)
  *   .calc / .mdb                    → WpCalc / Access (mdb-reader)
  */
@@ -912,12 +923,18 @@ function createServer() {
 async function loadProjectFile(filePath: string): Promise<{ project: ProjectFile; warnings: string[]; imported?: boolean }> {
   const ext = extname(filePath).toLowerCase();
   if (['.ifcx', '.json'].includes(ext) && isIfcxExchangeJson(readFileSync(filePath, 'utf8'))) {
-    const imported = importIfcx(readFileSync(filePath, 'utf8'));
+    const text = readFileSync(filePath, 'utf8');
+    assertComplete(JSON.parse(text.replace(/^\uFEFF/, '')));
+    const imported = importIfcx(text);
+    const conflict = ifcxSchemaConflict(text);
+    // The estimate is added to the file of the other tool; only old Calc exports are a plain import.
+    const extend = canAddEstimateTo(text);
     const now = new Date().toISOString();
-    return { imported: true, warnings: imported.warnings, project: {
+    return { imported: !extend || !canSaveInPlace(filePath, text), warnings: conflict ? [conflict, ...imported.warnings] : imported.warnings, project: {
       version: FILE_FORMAT_VERSION, schedule: { ...defaultSchedule(), ...imported.schedule },
       items: imported.items, companyInfo: emptyCompanyInfo(), resourceLibrary: [],
       spreadsheets: { sheets: [], activeSheetId: null }, createdAt: now, modifiedAt: now,
+      ...(extend ? { ifcxSource: { text } } : {}),
     } };
   }
   if (ext === '.xtb') return { project: await loadXtbProject(filePath), warnings: [] };
@@ -953,10 +970,11 @@ async function loadProjectFile(filePath: string): Promise<{ project: ProjectFile
     };
   }
   if (!NATIVE_BUDGET_EXTENSIONS.has(ext)) throw new Error(`Niet-ondersteund begrotingsformaat: ${ext || '(geen extensie)'}`);
-  // Native JSON (.ifcCalc, .ocs, .json, .ifcx)
+  // A complete estimate: IFCX or an older format
   const content = readFileSync(filePath, 'utf-8');
-  // An IFCX file with additions from another tool: read it, but never save over it.
-  return { project: deserializeProject(content), warnings: [], imported: !canSaveInPlace(filePath, content) };
+  // An older file opens without a path: saving needs a new .ifcx name and leaves the original as it is.
+  const conflict = ext === '.ifcx' ? ifcxSchemaConflict(content) : null;
+  return { project: deserializeProject(content), warnings: conflict ? [conflict] : [], imported: !canSaveInPlace(filePath, content) };
 }
 
 
@@ -1021,7 +1039,8 @@ server.resource('budget://items', 'budget://items', async (uri) => {
 // â”€â”€ Tools â”€â”€
 
 server.tool('get_capabilities', 'List supported exchange formats and known MCP limitations.', {}, async () => ok({
-  native: ['.ifcCalc', '.ocs', '.json', '.ifcx'],
+  native: ['.ifcx'],
+  readOnlyFormerFormats: [...NATIVE_BUDGET_EXTENSIONS].filter((ext) => ext !== '.ifcx'),
   importFiles: ['.xtb', '.calc', '.mdb', '.bc3', '.cuf', '.rsx', '.onlv', '.onlb', '.x81', '.x82', '.x83', '.x86', '.x87'],
   importTools: ['import_excel_csv', 'import_cuf_xml', 'import_tradxml', 'import_rsx', 'import_zsx', 'import_nsx', 'apply_gaeb_x84'],
   exportFiles: ['.bc3', '.onlv', '.cuf', 'TRADXML', '.rsx', '.x84 (export_gaeb_x84)'],
@@ -1044,13 +1063,16 @@ server.tool("open_budget", "Open a budget file and load it into memory. Supports
     const items = recalculateItems(project.items, effectiveTarieven(project.schedule), project.schedule?.priceRounding, project.schedule?.measurementDecimals);
     const nativePath = !imported && NATIVE_BUDGET_EXTENSIONS.has(extname(p).toLowerCase()) ? p : '';
     currentBudget = { filePath: nativePath, project, items, schedule: project.schedule };
+    const source = project.ifcxSource;
+    if (source) project.ifcxSource = { text: source.text, base: source.base ?? baseOf(JSON.stringify(currentProjectFile()), source.text) };
 
     const bd = getStaartBreakdown(items);
     const chapters = items.filter(i => i.parentId === null && i.rowType === 'chapter')
       .map(c => ({ nr: c.nr, code: c.code, description: c.description, total: c.total }));
 
     // Push full budget to Tauri app
-    sendBridgeMutation("open_budget", { schedule: project.schedule, items, fileName: project.schedule.name || project.schedule.projectName || basename(p), filePath: nativePath || null });
+    const { schedule: _schedule, items: _items, resourceLibrary: _library, ...rest } = project;
+    sendBridgeMutation("open_budget", { schedule: project.schedule, items, fileName: project.schedule.name || project.schedule.projectName || basename(p), filePath: nativePath || null, project: rest });
 
     return ok({
       success: true, filePath: p,
@@ -1122,7 +1144,7 @@ server.tool("add_item", "Add a cost item (begrotingspost, bewakingspost, or rege
   normUnitPrice: z.number().optional().describe("Material unit price (for regel rows)"),
   normQuantity: z.number().optional().describe("Labor hours per unit (norm). Auto-sets tariefGroep to A if not specified."),
   tariefGroep: z.string().optional().describe("Tariff group (default rates A=64/hr, B=43/hr, C=82/hr)"),
-  resourceType: z.string().optional().describe("Resource type (onderaannemer, materieel, materiaal, arbeid, overig)"),
+  resourceType: z.enum(RESOURCE_TYPES).optional().describe("Resource type (onderaannemer, materieel, materiaal, arbeid, overig)"),
   code: z.string().optional().describe("Item code"),
 }, async ({ parentId, rowType, description, quantity, unit, normUnitPrice, normQuantity, tariefGroep, resourceType, code }) => {
   try {
@@ -1166,10 +1188,10 @@ server.tool("update_item", "Update a cost item by ID", {
     normQuantity: z.number().nullable().optional(),
     normFactor: z.number().nullable().optional(),
     normDivisor: z.number().nullable().optional(),
-    resourceType: z.string().nullable().optional(),
+    resourceType: z.enum(RESOURCE_TYPES).nullable().optional(),
     tariefGroep: z.string().nullable().optional(),
     staartPercentage: z.number().nullable().optional(),
-    verrekenbaar: z.string().nullable().optional(),
+    verrekenbaar: z.enum(['V', 'A', 'N', 'F']).nullable().optional(),
   }).describe("Fields to update"),
 }, async ({ id, changes }) => {
   try {
@@ -1330,18 +1352,20 @@ server.tool("add_chapter", "Add a chapter (hoofdstuk) to the budget", {
   } catch (e: unknown) { return err((e as Error).message); }
 });
 
-server.tool("save_budget", "Save the complete current budget to a native file (.ifcCalc, .ocs, .json) or as IFCX (.ifcx)", {
+server.tool("save_budget", "Save the complete current budget as an IFCX file (.ifcx). A budget opened from an older format needs a new .ifcx path; the original stays as it is.", {
   filePath: z.string().optional().describe("Output path (uses current path if omitted)"),
 }, async ({ filePath }) => {
   try {
     const b = req();
     const out = filePath ? resolve(filePath) : b.filePath;
-    if (!out) throw new Error('No file path specified');
-    if (!NATIVE_BUDGET_EXTENSIONS.has(extname(out).toLowerCase())) {
-      throw new Error('save_budget schrijft uitsluitend .ifcCalc, .ocs, .json of .ifcx. Kies een nieuw native bestandspad.');
-    }
-    const json = fileContentFor(out, JSON.stringify(currentProjectFile(), null, 2));
+    if (!out) throw new Error('No file path specified. Choose a new .ifcx path.');
+    if (!isIfcxPath(out)) throw new Error('save_budget only writes .ifcx. Choose a new .ifcx path.');
+    if (out !== b.filePath && existsSync(out)) throw new Error(`"${out}" already exists and is not the open budget. Choose a new .ifcx path.`);
+    const { content: json, ifcxSource } = fileToWrite(out, withIfcxSource(JSON.stringify(currentProjectFile(), null, 2), b.project.ifcxSource),
+      // Another program may have saved the file since it was opened.
+      out === b.filePath && existsSync(out) ? readFileSync(out, 'utf8') : undefined);
     writeFileSync(out, json, 'utf-8');
+    if (ifcxSource) b.project.ifcxSource = ifcxSource;
     b.filePath = out;
     return ok({ success: true, filePath: out, size: json.length });
   } catch (e: unknown) { return err((e as Error).message); }
@@ -1551,7 +1575,7 @@ server.tool("create_budget_structure", "Create a complete hierarchical budget st
         laborPrice: z.number().optional().describe("Labor price"),
         normQuantity: z.number().optional().describe("Norm quantity (productienorm)"),
         normFactor: z.number().optional().describe("Norm factor (productiecapaciteit)"),
-        resourceType: z.string().optional().describe("Resource type (onderaannemer, materieel, materiaal, arbeid, overig)"),
+        resourceType: z.enum(RESOURCE_TYPES).optional().describe("Resource type (onderaannemer, materieel, materiaal, arbeid, overig)"),
         tariefGroep: z.string().optional().describe("Tariff group for labor rate (default rates A=64/hr, B=43/hr, C=82/hr). Auto-set to A when normQuantity is specified."),
         code: z.string().optional().describe("Rule code"),
       })).optional().describe("Calculation rules under this post"),
@@ -2294,7 +2318,7 @@ server.tool("get_project_info", "Read project metadata.", {}, async () => {
 
 server.tool("list_resources", "List resources from the library (optionally filtered by category/type/search).", {
   filter: z.object({
-    resourceType: z.string().optional(),
+    resourceType: z.enum(RESOURCE_TYPES).optional(),
     category: z.string().optional(),
     search: z.string().optional(),
   }).optional(),
@@ -2320,7 +2344,7 @@ server.tool("add_resource", "Add a single resource to the library.", {
   code: z.string().describe("Resource code"),
   description: z.string().describe("Resource description"),
   unit: z.string().describe("Unit (e.g. m, m2, kg, uur, st)"),
-  resourceType: z.enum(['onderaannemer', 'materieel', 'materiaal', 'arbeid', 'overig']).describe("Resource type"),
+  resourceType: z.enum(RESOURCE_TYPES).describe("Resource type"),
   defaultUnitPrice: z.number().nullable().optional().describe("Default unit price (€/unit)"),
   category: z.string().optional().describe("Category label"),
 }, async ({ code, description, unit, resourceType, defaultUnitPrice, category }) => {
@@ -2346,7 +2370,7 @@ server.tool("update_resource", "Update fields of an existing resource library it
     code: z.string().optional(),
     description: z.string().optional(),
     unit: z.string().optional(),
-    resourceType: z.string().optional(),
+    resourceType: z.enum(RESOURCE_TYPES).optional(),
     defaultUnitPrice: z.number().nullable().optional(),
     category: z.string().optional(),
   }).describe("Partial update"),
@@ -2383,7 +2407,7 @@ server.tool("bulk_set_resource_library", "Replace the entire resource library wi
     code: z.string(),
     description: z.string(),
     unit: z.string(),
-    resourceType: z.string(),
+    resourceType: z.enum(RESOURCE_TYPES),
     defaultUnitPrice: z.number().nullable().optional(),
     category: z.string().optional(),
   })).describe("Replacement resource library"),

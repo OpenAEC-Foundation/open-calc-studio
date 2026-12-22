@@ -1,19 +1,21 @@
 # Open Calc Studio — API Documentatie
 
-> Product: 2026.44.0; native bestandsformaat: 2.2.0. Vite 7, React 19, TypeScript 5.9, Zustand 5, Tauri 2.
+> Bestandsformaat: `.ifcx` (IFCX). Vite 7, React 19, TypeScript 5.9, Zustand 5, Tauri 2.
 > De onafhankelijke headless REST/HTTP-MCP-service staat in [cloud-api.md](cloud-api.md); de bestaande desktop-API staat in [api/README.md](api/README.md).
 
 ---
 
-## 1. Bestandsformaat (.ifcCalc)
+## 1. Projectmodel en bestandsformaat (.ifcx)
 
-Open Calc Studio slaat projecten op als `.ifcCalc` (JSON). Het formaat is gebaseerd op het `ProjectFile` type. Bij opslaan met de extensie `.ifcx` wordt hetzelfde complete project als IFCX geschreven; zie 4.2.
+Open Calc Studio slaat projecten alleen op als `.ifcx`. Hoe dat bestand is opgebouwd staat in 4.2. In het geheugen werkt de app met het type `ProjectFile`, dat hieronder staat. Dat is ook wat `getProjectJson()` aan een hostpagina geeft; het is geen bestandsformaat.
+
+De vroegere formaten `.ifcCalc`, `.ocs` en `.json` waren dit `ProjectFile` als JSON. Ze worden nog gelezen en niet meer geschreven; zie [ifccalc-formaat.md](ifccalc-formaat.md).
 
 ### 1.1 ProjectFile (root)
 
 | Veld | Type | Omschrijving |
 |------|------|-------------|
-| `version` | `string` | Bestandsversie, momenteel `"2.1.0"` (zie docs/ifccalc-formaat.md) |
+| `version` | `string` | Versie van het projectmodel, `"2.4.0"` (zie docs/ifccalc-formaat.md) |
 | `schedule` | `CostSchedule` | Projectmetadata en begrotingsgegevens |
 | `items` | `CostItem[]` | Alle begrotingsregels (platte lijst met parentId-verwijzingen) |
 | `resourceLibrary` | `ResourceLibraryItem[]` | Middelenbibliotheek (optioneel) |
@@ -518,7 +520,6 @@ Schrijft het **hele** project in het platte IFC5-formaat (`ifcx_alpha`) en leest
     "dataVersion": "1.0.0",
     "author": "Open Calc Studio",
     "timestamp": "2026-12-22T14:30:00.000Z",
-    "openaecSchema": "<versie>",
     "description": "Open Calc Studio estimate: Begroting"
   },
   "imports": [
@@ -533,12 +534,16 @@ Schrijft het **hele** project in het platte IFC5-formaat (`ifcx_alpha`) en leest
 }
 ```
 
+De schemaversie staat in `imports`. Een ouder bestand heeft haar ook in `header.openaecSchema`; Calc houdt dat veld dan bij. Verschillen de twee, dan waarschuwt Calc en geldt `imports`.
+
 #### Attributen
 
 | Sleutel | Waar | Inhoud |
 |---|---|---|
 | `openaec::label`, `bsi::ifc::prop::Name`, `…::Description` | overal | Leesbare naam, code en omschrijving |
 | `openaec::quantity`, `openaec::cost::estimateItem`, `openaec::links` | post met bedrag | Gedeeld kostenprofiel, zie [ifcx-interoperability.md](ifcx-interoperability.md) |
+| `openaec::project::metadata` | project | Naam, nummer, opdrachtgever, auteur, bedrijf en datums, voor andere tools |
+| `openaec::work`, `openaec::work::reference` | eigen knoop onder het project; regel | Gedeelde werkzaamheid waar een post en een planning allebei naar verwijzen, zie [ifcx-interoperability.md](ifcx-interoperability.md) |
 | `openaec::calc::estimateLine`, `price`, `resource`, `markup`, `quantitySource`, `measurements`, `priceSource`, `textStyle`, `history` | regel | De velden van `CostItem` |
 | `openaec::calc::schedule`, `rates`, `legacyMarkups`, `decimals`, `variants`, `changeTracking`, `reportSettings`, `importedMarkups`, `gaebSource`, `takeoff`, `pdfWorkspace`, `totals` | begroting | De velden van `CostSchedule`; `totals` is alleen ter informatie |
 | `openaec::calc::project`, `contract`, `document`, `priceArticles` | project | Projectgegevens, contract, bestandsgegevens en prijsartikelen |
@@ -558,6 +563,8 @@ Regels in een momentopname en in het bronbestand hebben geen IFC-type en geen `e
 - De soort van een opslag (`kind`) zegt waar hij in de berekening staat. De omschrijving zegt wat het is: een eigen of Mexicaanse opslag heeft geen eigen soort.
 - `legacyMarkups` zijn drie oude percentages waar Calc niet mee rekent.
 - Een wijziging in `history` noemt het veld zoals het in dit schema heet, bijvoorbeeld `resource.norm`.
+
+**Opslaan zonder verlies (#235):** `fileToWrite(pad, json)` (`src/services/ifcx/ifcxFile.ts`) schrijft een geopend `.ifcx` niet opnieuw, maar past de tekst ervan aan. Het document bewaart die tekst in `ifcxSource`. Bij opslaan vergelijkt `mergeIfcx` (`lossless.ts`) drie dingen: het bestand, wat Calc daarvan begreep en wat Calc nu schrijft. Alleen waar de laatste twee verschillen, verandert de tekst. Is er niets veranderd, dan komt het bestand byte voor byte terug. Na het samenvoegen leest Calc het resultaat terug; klopt dat niet met de begroting, dan volgt een fout in plaats van een bestand met verlies. Ook een nieuw bestand, bijvoorbeeld uit een oude `.ifcCalc`, wordt teruggelezen: `lostFields` (`lostFields.ts`) noemt in de fout de velden die zouden ontbreken. Een pad zonder `.ifcx` weigert `fileToWrite` (#244); welke extensies nog te openen zijn staat in `src/services/file/ownFormat.ts`. `python scripts/check_ifcx_lossless.py voor.ifcx na.ifcx` (uit de Blueprint) controleert twee bestanden; op Windows met `PYTHONUTF8=1`.
 
 **Een veld toevoegen:** zet het in `src/services/ifcx/calcSchema.ts` (de typecheck faalt zolang het daar ontbreekt), draai `npm run generate:ifcx-schema` en zet het schemadeel in `ifcx-schema`. Verhoog `IFCX_SCHEMA_VERSION` pas als de release met dat deel bestaat.
 

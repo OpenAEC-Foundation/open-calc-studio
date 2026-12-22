@@ -11,7 +11,7 @@ import { useFindRequest } from './findRequest';
 import { useGridVirtualizer } from './useGridVirtualizer';
 import { useGridNavigation } from './useGridNavigation';
 import { useGridEditing } from './useGridEditing';
-import { useAppStore } from '@/state/appStore';
+import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import { uiText } from '@/i18n/uiText';
 import { ROW_HEIGHT, columnFill, columnWidthKey, getColumnWidth, getColumnsForView, hiddenByQuantityToggle, isCellEditable, isColumnHidden, isHoursColumn } from './gridConstants';
 import { GridTotals } from './GridTotals';
@@ -32,6 +32,7 @@ import { applyQuantityLink } from '@/services/quantity/quantitySourceActions';
 import { CodePickerModal } from './CodePickerModal';
 import type { CodeEntry } from '@/data/codeLibrary';
 import { useVariantItems } from '@/hooks/useVariantItems';
+import { useStableCallback } from '@/hooks/useStableCallback';
 import { useEditingMeasurementPost } from './measurementEditing';
 import { MeasurementLinesBlock, MEASUREMENT_TRAILING, MEASUREMENT_VIEWS, measurementBlockHeight, measurementMinWidth } from './MeasurementLinesBlock';
 import { hasMeasurementLines } from '@/services/measurement/measurementLines';
@@ -57,8 +58,6 @@ export const CostGrid: React.FC = () => {
     cellSelectionStart,
     cellSelectionEnd,
     setCellSelection,
-    scrollTop,
-    viewportHeight,
     showHoeveelheid,
     showSoort,
     gridZoom,
@@ -71,7 +70,12 @@ export const CostGrid: React.FC = () => {
     toggleCollapse,
     addItem,
     pushHistory,
-  } = useAppStore();
+  } = useAppStoreFields(
+    'items', 'activeRow', 'activeCol', 'isEditing', 'selectionStart', 'selectionEnd',
+    'cellSelectionStart', 'cellSelectionEnd', 'setCellSelection', 'showHoeveelheid', 'showSoort',
+    'gridZoom', 'setGridZoom', 'setScrollTop', 'setViewportHeight', 'setActiveCell',
+    'setActiveCellExtend', 'startEditing', 'toggleCollapse', 'addItem', 'pushHistory',
+  );
 
   const moveItems = useAppStore((s) => s.moveItems);
   const getSelectedRowIndices = useAppStore((s) => s.getSelectedRowIndices);
@@ -219,8 +223,6 @@ export const CostGrid: React.FC = () => {
 
   const { startIndex, endIndex, totalHeight, offsetY, rowOffsets } = useGridVirtualizer(
     visibleItems.length,
-    scrollTop,
-    viewportHeight,
     getRowHeight,
   );
   const { handleKeyDown } = useGridNavigation(visibleItems.length, visibleItems);
@@ -307,7 +309,9 @@ export const CostGrid: React.FC = () => {
   // hierboven — een tweede React onWheel-handler vuurde dubbel per tik.
 
 
-  const handleCellClick = useCallback(
+  // De rijen krijgen vaste handlers (useStableCallback): een rij die niet
+  // verandert, tekent niet opnieuw en werkt toch altijd op de laatste stand.
+  const handleCellClick = useStableCallback(
     (row: number, col: number, shiftKey: boolean) => {
       // Footerrijen: alleen de uren-cel (hoeveelheid) is interactief — klik
       // opent direct de cel-editor (uren hoofdstuk naar rato).
@@ -329,8 +333,7 @@ export const CostGrid: React.FC = () => {
           requestAnimationFrame(() => startEditing());
         }
       }
-    },
-    [columns, setActiveCell, setActiveCellExtend, startEditing, visibleItems]
+    }
   );
 
   const updateItem = useAppStore((s) => s.updateItem);
@@ -344,7 +347,7 @@ export const CostGrid: React.FC = () => {
     onderaannemingTotal: 'onderaannemer',
   };
 
-  const handleCellDoubleClick = useCallback(
+  const handleCellDoubleClick = useStableCallback(
     (row: number, col: number) => {
       const item = visibleItems[row];
       setActiveCell(row, col, item?.id);
@@ -378,11 +381,10 @@ export const CostGrid: React.FC = () => {
       if (colDef?.editable && item && isCellEditable(colDef.key, item.rowType, gridView)) {
         startEditing();
       }
-    },
-    [columns, setActiveCell, startEditing, visibleItems, gridView, updateItem, pushHistory, items]
+    }
   );
 
-  const handleCellMouseDown = useCallback(
+  const handleCellMouseDown = useStableCallback(
     (row: number, col: number, shiftKey: boolean) => {
       const item = visibleItems[row];
       if (item?.id.startsWith('footer:')) return;
@@ -402,16 +404,14 @@ export const CostGrid: React.FC = () => {
         setCellSelection({ row, col }, { row, col });
       }
       isDraggingRef.current = true;
-    },
-    [visibleItems, cellSelectionStart, setCellSelection, selectedColumns, clearSelectedColumns]
+    }
   );
 
-  const handleCellMouseEnter = useCallback(
+  const handleCellMouseEnter = useStableCallback(
     (row: number, col: number) => {
       if (!isDraggingRef.current || !cellSelectionStart) return;
       setCellSelection(cellSelectionStart, { row, col });
-    },
-    [cellSelectionStart, setCellSelection]
+    }
   );
 
   // Global mouseup to end drag selection
@@ -505,14 +505,13 @@ export const CostGrid: React.FC = () => {
   useFindRequest(() => setShowFindReplace(true));
 
   const insertRegelBelow = useAppStore((s) => s.insertRegelBelow);
-  const handleAddRow = useCallback(
+  const handleAddRow = useStableCallback(
     (rowIndex: number) => {
       const item = visibleItems[rowIndex];
       if (!item || item.id.startsWith('footer:')) return;
       pushHistory(items, t('addRow'));
       insertRegelBelow(item.id);
-    },
-    [visibleItems, items, pushHistory, insertRegelBelow]
+    }
   );
 
   const handleContainerKeyDown = useCallback(
@@ -544,7 +543,7 @@ export const CostGrid: React.FC = () => {
   const dropHintRef = useRef<typeof dropHint>(null);
   useEffect(() => { dropHintRef.current = dropHint; }, [dropHint]);
 
-  const handleRowPointerDown = useCallback((e: React.PointerEvent, rowIndex: number, itemId: string) => {
+  const handleRowPointerDown = useStableCallback((e: React.PointerEvent, rowIndex: number, itemId: string) => {
     if (e.button !== 0) return;
     const selIndices = getSelectedRowIndices();
     let ids: string[];
@@ -603,7 +602,20 @@ export const CostGrid: React.FC = () => {
     };
     window.addEventListener('pointermove', onMove);
     window.addEventListener('pointerup', onUp);
-  }, [getSelectedRowIndices, visibleItems, moveItems, pushHistory, items]);
+  });
+
+  const closeCodePicker = useCallback(() => setCodePickerItem(null), []);
+  const handlePickCode = useStableCallback((entry: CodeEntry) => {
+    if (codePickerItem) {
+      pushHistory(items, t('grid:undo.pickCode'));
+      updateItem(codePickerItem.id, 'code', entry.code);
+      // Lege omschrijving aanvullen met de standaard-omschrijving van de code.
+      if (!codePickerItem.description.trim() && entry.description) {
+        updateItem(codePickerItem.id, 'description', entry.description);
+      }
+    }
+    setCodePickerItem(null);
+  });
 
   const isWpcalcView = gridView === 'wpcalc';
   const showSumBar = useAppStore((s) => s.settings.showSumBar === true);
@@ -754,21 +766,7 @@ export const CostGrid: React.FC = () => {
           }}
         />
       )}
-      <CodePickerModal
-        open={!!codePickerItem}
-        onClose={() => setCodePickerItem(null)}
-        onPick={(entry: CodeEntry) => {
-          if (codePickerItem) {
-            pushHistory(items, t('grid:undo.pickCode'));
-            updateItem(codePickerItem.id, 'code', entry.code);
-            // Lege omschrijving aanvullen met de standaard-omschrijving van de code.
-            if (!codePickerItem.description.trim() && entry.description) {
-              updateItem(codePickerItem.id, 'description', entry.description);
-            }
-          }
-          setCodePickerItem(null);
-        }}
-      />
+      <CodePickerModal open={!!codePickerItem} onClose={closeCodePicker} onPick={handlePickCode} />
     </div>
   );
 };

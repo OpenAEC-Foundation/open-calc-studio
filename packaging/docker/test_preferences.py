@@ -30,20 +30,20 @@ class Preferences(unittest.TestCase):
     def test_environment_overrides_keep_existing_documents_and_settings(self):
         self.prepare({})
         path = self.config / 'data/com.opencalcstudio.app/settings.json'
-        path.write_text(json.dumps({'settings': {'theme': 'dark', 'recentFiles': ['/openaec/one.ifcCalc']}, 'other': 123}))
+        path.write_text(json.dumps({'settings': {'theme': 'dark', 'recentFiles': ['/openaec/one.ifcx']}, 'other': 123}))
         self.prepare({'OPENAEC_LANGUAGE': 'nl', 'OPENAEC_THEME': 'blueprint'})
-        self.assertEqual(self.settings(), {'settings': {'theme': 'blueprint', 'locale': 'nl', 'recentFiles': ['/openaec/one.ifcCalc']}, 'other': 123})
+        self.assertEqual(self.settings(), {'settings': {'theme': 'blueprint', 'locale': 'nl', 'recentFiles': ['/openaec/one.ifcx']}, 'other': 123})
 
     def test_valid_start_file(self):
-        path = self.files / 'budget.ifcCalc'
+        path = self.files / 'budget.ifcx'
         path.write_text('{}')
-        self.assertEqual(self.prepare({'OPENAEC_START_FILE': 'budget.ifcCalc'}), str(path))
+        self.assertEqual(self.prepare({'OPENAEC_START_FILE': 'budget.ifcx'}), str(path))
 
     def test_parent_traversal_and_symlink_escape_are_refused(self):
-        outside = self.files.parent / 'outside.ifcCalc'
+        outside = self.files.parent / 'outside.ifcx'
         outside.write_text('{}')
         (self.files / 'link').symlink_to(outside)
-        for name in ['../outside.ifcCalc', 'link', 'missing.ifcCalc']:
+        for name in ['../outside.ifcx', 'link', 'missing.ifcx']:
             with self.assertRaises(ValueError):
                 self.prepare({'OPENAEC_START_FILE': name})
 

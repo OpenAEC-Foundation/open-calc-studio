@@ -7,12 +7,11 @@ import type { GridColumn } from '@/types/costModel';
 import { isContainerRowType } from '@/types/costModel';
 import { formatNumber, formatCurrency } from '@/utils/formatting';
 import { isHoursColumn, valueColumnKey, isCellEditable } from './gridConstants';
-import { useAppStore } from '@/state/appStore';
+import { useAppStore, type AppStore } from '@/state/appStore';
 import { followsPostQuantity } from '@/services/measurement/measurementLines';
 import { formatUnit } from '@/i18n/formatUnit';
 import { resolvePdfQuantity } from '@/services/pdf/pdfWorkspace';
-import { getPostHours } from '@/services/grid/postHours';
-import { useVariantItems } from '@/hooks/useVariantItems';
+import { getScopedPostHours } from '@/services/grid/postHours';
 import { isDirectHourLine, isNormHourLine, regelHours } from '@/services/calculation/labourHours';
 import { effectiveTarieven } from '@/services/calculation/calculator';
 import { missingHoursPerUnit } from '@/services/calculation/hourLine';
@@ -28,6 +27,67 @@ function itemById(items: CostItem[]): Map<string, CostItem> {
   let index = itemIndex.get(items);
   if (!index) { index = new Map(items.map(item => [item.id, item])); itemIndex.set(items, index); }
   return index;
+}
+
+/** Uren volgens de norm (aantal × norm ÷ capaciteit) per hoofdstuk en post, één keer per items-lijst. */
+const normHoursIndex = new WeakMap<CostItem[], Map<string, number>>();
+function normHoursById(items: CostItem[]): Map<string, number> {
+  let hours = normHoursIndex.get(items);
+  if (hours) return hours;
+  hours = new Map();
+  const byId = itemById(items);
+  for (const it of items) {
+    if (it.rowType !== 'regel') continue;
+    const uren = (it.quantity ?? 0) * (it.normQuantity ?? 0) / ((it.normFactor ?? 1) || 1);
+    const seen = new Set<string>();
+    for (let id = it.parentId; id && !seen.has(id); id = byId.get(id)?.parentId ?? null) {
+      seen.add(id);
+      hours.set(id, (hours.get(id) ?? 0) + uren);
+    }
+  }
+  normHoursIndex.set(items, hours);
+  return hours;
+}
+
+/** De code van de dichtstbijzijnde rij (de rij zelf of een ouder) die aan `match` voldoet. */
+function codeAbove(items: CostItem[], item: CostItem, match: (it: CostItem) => boolean): string {
+  const byId = itemById(items);
+  const seen = new Set<string>();
+  for (let current: CostItem | undefined = item; current && !seen.has(current.id); current = current.parentId ? byId.get(current.parentId) : undefined) {
+    if (match(current)) return current.code || '';
+    seen.add(current.id);
+  }
+  return '';
+}
+
+/**
+ * Wat een cel nodig heeft van ándere rijen dan zijn eigen: een los getal, een
+ * tekst of ja/nee. Een cel volgt zo niet de hele begroting, maar tekent alleen
+ * opnieuw als deze uitkomst verandert. De meeste cellen hebben niets nodig.
+ */
+function valueFromOtherRows(state: AppStore, item: CostItem, key: string, isChapterFooter: boolean | undefined): string | number | boolean | undefined {
+  const { items, schedule } = state;
+  if (isChapterFooter) {
+    const chapterId = item.id.replace('footer:', '');
+    switch (valueColumnKey(key)) {
+      // UI-2 Uren: alleen arbeidsuren (labourHours), dezelfde som als op de posten.
+      case 'hoeveelheid': return key === 'uren' ? getScopedPostHours(items, schedule).get(chapterId) : normHoursById(items).get(chapterId);
+      case 'total': return itemById(items).get(chapterId)?.total;
+      default: return undefined;
+    }
+  }
+  switch (key) {
+    // Uren op posten: binnen de actieve variant, net als het urenoverzicht.
+    case 'uren': return item.rowType === 'begrotingspost' || item.rowType === 'bewakingspost'
+      ? getScopedPostHours(items, schedule).get(item.id) : undefined;
+    case 'chapterCode': return codeAbove(items, item, (it) => it.rowType === 'chapter' && !it.parentId);
+    case 'paragraphCode': return codeAbove(items, item, (it) => it.rowType === 'chapter' && it.depth === 1);
+    case 'branch': return schedule.branches?.find((b) => b.id === (item.branchId ?? 'main'))?.name;
+    // Rekenregel die het aantal van zijn post volgt (#165).
+    case 'quantity': return item.rowType === 'regel' && !!item.parentId
+      && followsPostQuantity(item, itemById(items).get(item.parentId));
+    default: return undefined;
+  }
 }
 
 interface Props {
@@ -50,10 +110,7 @@ interface Props {
 export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, rowIndex, isActive, isCellSelected, hideTotal, hasChildren, isChapterFooter, resourceTotals, isChangedCell, onToggleCollapse }) => {
   const { t } = useTranslation('grid');
   const gridView = useAppStore((s) => s.gridView);
-  const items = useAppStore((s) => s.items);
-  // Uren op posten en +-regels: binnen de actieve variant, net als het urenoverzicht.
-  const scopedItems = useVariantItems();
-  const branches = useAppStore(s => s.schedule.branches);
+  const fromOtherRows = useAppStore((s) => valueFromOtherRows(s, item, column.key, isChapterFooter));
   // Bedragen met het aantal decimalen van de begrotingsvaluta (JPY 0, EUR 2).
   const currency = useAppStore((s) => s.schedule.currency);
   const eigenTarieven = useAppStore((s) => s.schedule.tarieven);
@@ -96,32 +153,7 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
       // Show resource breakdown columns
       switch (valueColumnKey(column.key)) {
         case 'hoeveelheid': {
-          const chapterId = item.id.replace('footer:', '');
-          // UI-2 Uren: alleen arbeidsuren (labourHours), dezelfde som als op de posten.
-          if (column.key === 'uren') {
-            const h = getPostHours(scopedItems).get(chapterId) ?? 0;
-            return h ? formatNumber(h) : '';
-          }
-          // Sum uren from the chapter's children
-          let uren = 0;
-          for (const it of items) {
-            if (it.rowType !== 'regel') continue;
-            // Check if item belongs to this chapter
-            let parentId = it.parentId;
-            let belongs = false;
-            while (parentId) {
-              if (parentId === chapterId) { belongs = true; break; }
-              const p = items.find(x => x.id === parentId);
-              if (!p) break;
-              parentId = p.parentId;
-            }
-            if (!belongs) continue;
-            const qty = it.quantity ?? 0;
-            const norm = it.normQuantity ?? 0;
-            const cap = it.normFactor ?? 1;
-            uren += qty * norm / (cap || 1);
-          }
-          return uren ? formatNumber(uren) : '';
+          return fromOtherRows ? formatNumber(fromOtherRows as number) : '';
         }
         case 'arbeidTotal':
         case 'materiaalTotal':
@@ -139,10 +171,8 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
           return sum ? formatCurrency(sum, currency) : '';
         }
         case 'total': {
-          // Look up chapter's total
-          const chapterId = item.id.replace('footer:', '');
-          const chapter = items.find(it => it.id === chapterId);
-          return chapter ? formatCurrency(chapter.total, currency) : '';
+          // The chapter's total
+          return fromOtherRows != null ? formatCurrency(fromOtherRows as number, currency) : '';
         }
         default: return '';
       }
@@ -161,11 +191,8 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
         return String(rowIndex + 1);
       case 'rowType':
         return getRowTypeAbbr();
-      case 'branch': {
-        const branchId = item.branchId ?? 'main';
-        const branch = branches?.find(b => b.id === branchId);
-        return branch?.name ?? 'main';
-      }
+      case 'branch':
+        return (fromOtherRows as string | undefined) ?? 'main';
       case 'rowNumber':
         return item.nr ?? '';
       case 'quantity':
@@ -205,8 +232,7 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
         // UI-2 Uren op een post: de som van de uren van de regels eronder.
         // Het aantal van de post (bijv. 28 m²) is geen uren (#165).
         if (isPostHoursCell) {
-          const h = getPostHours(scopedItems).get(item.id) ?? 0;
-          return h ? formatNumber(h) : '';
+          return fromOtherRows ? formatNumber(fromOtherRows as number) : '';
         }
         // Op begrotingspost/bewakingspost/tekstregel: toon quantity als hoeveelheid
         if (isBgr || isBwk || rt === 'tekstregel') return formatNumber(item.quantity);
@@ -241,24 +267,10 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
         // Totaal column: only for chapters and begrotingsposten, not for regels/bewakingsposten
         if (isRegel || rt === 'tekstregel' || rt === 'witregel') return '';
         return hideTotal ? '' : formatCurrency(item.total, currency);
-      case 'chapterCode': {
-        // Walk up to find top-level chapter
-        let current: CostItem | undefined = item;
-        while (current) {
-          if (current.rowType === 'chapter' && !current.parentId) return current.code || '';
-          current = items.find((i) => i.id === current!.parentId);
-        }
-        return '';
-      }
-      case 'paragraphCode': {
-        // Walk up to find depth-1 chapter (paragraaf)
-        let current: CostItem | undefined = item;
-        while (current) {
-          if (current.rowType === 'chapter' && current.depth === 1) return current.code || '';
-          current = items.find((i) => i.id === current!.parentId);
-        }
-        return '';
-      }
+      // Top-level chapter, or the depth-1 chapter (paragraaf), above this row
+      case 'chapterCode':
+      case 'paragraphCode':
+        return (fromOtherRows as string | undefined) ?? '';
       case 'tarief': {
         // Eigen uurloon (#173) als getal, anders de groep.
         if (!isRegel) return '';
@@ -453,8 +465,7 @@ ${t('common:tooltip.priceAddsToRate')}`;
   const showMeasurementIcon = isPostQuantityCol && !!item.measurementLines?.length && !item.quantityLink;
   // Rekenregel die het aantal van zijn post volgt (#165): dat gebeurt zonder
   // opgeslagen verwijzing, dus het teken is de enige plek waar je het ziet.
-  const followsPost = column.key === 'quantity' && item.rowType === 'regel' && !!item.parentId
-    && followsPostQuantity(item, itemById(items).get(item.parentId));
+  const followsPost = column.key === 'quantity' && fromOtherRows === true;
   const unresolvedPdfLink = showQuantityLinkIcon && item.quantityLink?.source === 'pdf'
     && resolvePdfQuantity(item.quantityLink, pdfWorkspace) === null;
   const cellTooltip = getCellTooltip();

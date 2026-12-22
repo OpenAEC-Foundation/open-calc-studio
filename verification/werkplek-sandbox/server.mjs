@@ -74,19 +74,19 @@ const SOORTEN = {
   '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png',
   '.ico': 'image/x-icon', '.wasm': 'application/wasm', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf',
   '.map': 'application/json', '.txt': 'text/plain; charset=utf-8', '.webmanifest': 'application/manifest+json',
-  '.ifccalc': 'application/json', '.md': 'text/markdown; charset=utf-8', '.csv': 'text/csv; charset=utf-8',
+  '.ifcx': 'application/json', '.md': 'text/markdown; charset=utf-8', '.csv': 'text/csv; charset=utf-8',
 };
 const soortVan = (bestand) => SOORTEN[path.extname(bestand).toLowerCase()] || 'application/octet-stream';
 
 /** De voorbeeldbegrotingen uit de bundel als bestanden "in Docs". */
 export function standaardDocumenten(bundel = path.join(WORTEL, 'dist')) {
-  const map = fs.existsSync(path.join(bundel, 'data', 'voorbeeld.ifcCalc')) ? path.join(bundel, 'data') : path.join(WORTEL, 'public', 'data');
+  const map = fs.existsSync(path.join(bundel, 'data', 'voorbeeld.ifcx')) ? path.join(bundel, 'data') : path.join(WORTEL, 'public', 'data');
   const lees = (naam) => new Uint8Array(fs.readFileSync(path.join(map, naam)));
   return {
-    'DOC-1': { naam: 'Voorbeeldbegroting.ifcCalc', bytes: lees('voorbeeld.ifcCalc') },
-    'DOC-2': { naam: 'Sample estimate.ifcCalc', bytes: lees('sample-en.ifcCalc') },
+    'DOC-1': { naam: 'Voorbeeldbegroting.ifcx', bytes: lees('voorbeeld.ifcx') },
+    'DOC-2': { naam: 'Sample estimate.ifcx', bytes: lees('sample-en.ifcx') },
     // In een gearchiveerde ruimte: lezen mag, opslaan weigert storage met de foutcode ruimte_gearchiveerd.
-    'DOC-RO': { naam: 'Archief 2025.ifcCalc', bytes: lees('voorbeeld.ifcCalc'), alleenLezen: true, foutcode: 'ruimte_gearchiveerd' },
+    'DOC-RO': { naam: 'Archief 2025.ifcx', bytes: lees('voorbeeld.ifcx'), alleenLezen: true, foutcode: 'ruimte_gearchiveerd' },
   };
 }
 

@@ -53,7 +53,7 @@ import "./components/welcome/StartSidebar.css";
 import { UrenStaartView } from "./components/grid/WpCalcBottomPanel";
 import { ExecutionView } from "./components/execution/ExecutionView";
 import { useQuantityLinkSync } from "./hooks/useQuantityLinkSync";
-import { useAppStore, useAppStoreWithoutScroll } from "./state/appStore";
+import { useAppStore, useAppStoreFields } from "./state/appStore";
 import { deserializeProject } from "./services/file/fileService";
 import { openProjectJson } from "./services/file/openProject";
 import { confirmIfcxSchema } from "./components/common/NewerSchemaDialog";
@@ -65,7 +65,8 @@ import { isAutomatedBrowser, welcomeDue } from "./help/welcome";
 import { loadHelpTutorial, preloadHelpWhenIdle } from "./help/preload";
 import { LoadFailureBoundary } from "./components/common/LoadFailureBoundary";
 import { installBrowserPrintFallback } from "./services/print/browserPrintFallback";
-import { fileNameFromPath, openDesktopFiles, useFileOperations } from "./hooks/useFileOperations";
+import { useFileOperations } from "./hooks/useFileOperations";
+import { fileNameFromPath, openDesktopFiles } from "./services/file/desktopFiles";
 import { loadAllExtensions } from "./extensions";
 import { registerBuiltinExtensions } from "./extensions/builtinExtensions";
 import i18next, { changeLanguage } from "./i18n/config";
@@ -83,6 +84,8 @@ import "./styles/globals.css";
 import "./styles/blueprint/openaec-tokens.css";
 import "./styles/blueprint/openaec-fonts.css";
 import "./styles/blueprint/openaec-components.css";
+import { uiText } from "./i18n/uiText";
+import { showImportWarnings } from "./components/common/ImportWarningsDialog";
 import "./styles/blueprintBridge.css";
 import "./components/layout/WorkspaceShell.css";
 
@@ -147,9 +150,13 @@ function App() {
   useQuantityLinkSync();
   const [theme, setTheme] = useState<string>(localStore.getItem("ocs-theme") || "light");
   const hostedPresentation = useHostPresentation(settingsReady, setTheme);
-  const { showSchedulePanel, showPropertiesPanel, showChatPanel, activeContentTab, activeDialog, closeDialog, documents, splitView, splitDocumentId, setSplitDocumentId } = useAppStoreWithoutScroll();
+  const { showSchedulePanel, showPropertiesPanel, showChatPanel, activeContentTab, activeDialog, closeDialog, splitView, splitDocumentId, setSplitDocumentId } = useAppStoreFields(
+    'showSchedulePanel', 'showPropertiesPanel', 'showChatPanel', 'activeContentTab', 'activeDialog',
+    'closeDialog', 'splitView', 'splitDocumentId', 'setSplitDocumentId',
+  );
   const activeSubSheetId = useAppStore((s) => s.activeSubSheetId);
-  const subSheets = useAppStore((s) => s.subSheets);
+  const hasActiveSubSheet = useAppStore((s) => !!s.activeSubSheetId && s.subSheets.some((sheet) => sheet.id === s.activeSubSheetId));
+  const noDocuments = useAppStore((s) => s.documents.length === 0);
 
   // Detect if this is a detached window (opened via "Open in nieuw venster")
   const detachedFileRef = useRef<string | null>(null);
@@ -297,13 +304,15 @@ function App() {
       const filePath = decodeURIComponent(fileParam);
       (async () => {
         try {
-          const { readTextFile } = await import('@tauri-apps/plugin-fs');
-          const content = await readTextFile(filePath);
+          const { readProjectText } = await import('@/services/file/nativeFileService');
+          const content = await readProjectText(filePath);
           const fileName = fileNameFromPath(filePath) || 'Begroting';
           if (!await confirmIfcxSchema(content, filePath.split(/[\\/]/).pop() || fileName)) return;
-          openProjectJson(content, fileName, filePath);
+          openProjectJson(content, fileName, filePath, (result) => showImportWarnings(result, fileName));
         } catch (err) {
           console.error('[App] Failed to auto-open file from query param:', err);
+          const { showError } = await import('@/services/file/nativeFileService');
+          await showError(uiText('files.openFailed', 'Cannot open file: {{error}}', { error: err instanceof Error ? err.message : String(err) }));
         }
       })();
     } else {
@@ -555,7 +564,7 @@ function App() {
           </div>
         )}
 
-        {documents.length === 0 ? (
+        {noDocuments ? (
           <div className="start-empty-main">
             <h3>{t("appName")}</h3>
             <p>{t('noDocumentHint')}</p>
@@ -605,7 +614,7 @@ function App() {
           {activeContentTab === 'grid' && <ReviewReturnBar />}
           {activeContentTab === 'spreadsheet' && <SpreadsheetReturnBar />}
           {activeContentTab === 'spreadsheet' ? (
-            activeSubSheetId && subSheets.some(s => s.id === activeSubSheetId) ? (
+            activeSubSheetId && hasActiveSubSheet ? (
               <SubSheetEditor sheetId={activeSubSheetId} />
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', flex: 1, gap: 12 }}>

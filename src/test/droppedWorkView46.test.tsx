@@ -121,15 +121,4 @@ describe('dropped work in the terms (issue #46)', () => {
     await undo(tick());
     expect(store().schedule.execution!.terms[1].milestones).toBeUndefined();
   });
-
-  it('with milestones it says which extra work is still paid by the table', async () => {
-    await show(schedule([{ id: 'v2', number: 'MW-02', description: 'Extra', chapterId: 'h1', amount: 500, approvedOn: '2026-11-10' }],
-      { milestones: [{ id: 'm1', description: 'Start', percent: 30 }], settleBy: 'milestones' }));
-    await term(2);
-    // Hovering the heading of the milestones says it.
-    const note = () => host.querySelector<HTMLElement>('.exec-milestones-head td.exec-description')!.title;
-    expect(note()).toContain('eigen hoofdstuk (MW-02)');
-    await term(1);
-    expect(note()).not.toContain('eigen hoofdstuk');
-  });
 });

@@ -61,100 +61,113 @@ point for LLMs and Claude Code. It currently exposes:
 
 ## REST API authentication
 
-Authentication is **off by default**. To require a bearer token, launch
-the app with the `OCS_API_TOKEN` env var set:
+Both ports ask for a key. The app makes a new one at every start and writes it
+to its settings folder, readable by your user only, one file per port:
 
-```pwsh
-$env:OCS_API_TOKEN = "your-long-random-secret"; npx tauri dev
+| System  | File |
+|---------|------|
+| Windows | `%APPDATA%\OpenAEC\open-calc-studio\api-9742.key` |
+| macOS   | `~/Library/Application Support/OpenAEC/open-calc-studio/api-9742.key` |
+| Linux   | `~/.config/openaec/open-calc-studio/api-9742.key` |
+
+Read the file at every call and send its contents:
+
+```
+Authorization: Bearer <key>
 ```
 
-Then every request must include:
+The WebSocket bridge wants the same header in its handshake (`api-9741.key`).
+Without the key the answer is `401`; only `health` and `openapi.json` answer
+without it. The file goes away when the app closes.
 
-```
-Authorization: Bearer your-long-random-secret
-```
+A script that cannot read the file can use a key of its own: start the app with
+`OCS_API_TOKEN`, and send that value. The new key keeps working next to it.
 
 ## REST API quickstart
 
 ```bash
-# Liveness probe (never requires auth)
+# The key of this start (Git Bash on Windows; see the table above)
+KEY="$(cat "$APPDATA/OpenAEC/open-calc-studio/api-9742.key")"
+AUTH="Authorization: Bearer $KEY"
+
+# Liveness probe (needs no key)
 curl http://127.0.0.1:9742/api/v1/health
 
 # Full OpenAPI spec served by the running app
 curl http://127.0.0.1:9742/api/v1/openapi.json
 
 # Read budget summary
-curl http://127.0.0.1:9742/api/v1/budget/summary
+curl -H "$AUTH" http://127.0.0.1:9742/api/v1/budget/summary
 
 # List items (filtered)
-curl "http://127.0.0.1:9742/api/v1/items?rowType=chapter"
+curl -H "$AUTH" "http://127.0.0.1:9742/api/v1/items?rowType=chapter"
 
 # Create a new chapter via REST
-curl -X POST http://127.0.0.1:9742/api/v1/items \
+curl -H "$AUTH" -X POST http://127.0.0.1:9742/api/v1/items \
   -H "Content-Type: application/json" \
   -d '{"parentId": null, "rowType": "chapter", "description": "New chapter", "code": "10"}'
 
 # Update an item
-curl -X PATCH http://127.0.0.1:9742/api/v1/items/<id> \
+curl -H "$AUTH" -X PATCH http://127.0.0.1:9742/api/v1/items/<id> \
   -H "Content-Type: application/json" \
   -d '{"description": "Updated", "quantity": 12}'
 
 # Delete an item (cascades to descendants)
-curl -X DELETE http://127.0.0.1:9742/api/v1/items/<id>
+curl -H "$AUTH" -X DELETE http://127.0.0.1:9742/api/v1/items/<id>
 
 # Move an item (drag/drop equivalent)
-curl -X POST http://127.0.0.1:9742/api/v1/items/<id>/move \
+curl -H "$AUTH" -X POST http://127.0.0.1:9742/api/v1/items/<id>/move \
   -H "Content-Type: application/json" \
   -d '{"targetId": "<other-id>", "position": "after"}'
 
 # Trigger a recalculation
-curl -X POST http://127.0.0.1:9742/api/v1/budget/recalculate
+curl -H "$AUTH" -X POST http://127.0.0.1:9742/api/v1/budget/recalculate
 
 # Update schedule fields
-curl -X PATCH http://127.0.0.1:9742/api/v1/schedule \
+curl -H "$AUTH" -X PATCH http://127.0.0.1:9742/api/v1/schedule \
   -H "Content-Type: application/json" \
   -d '{"projectName": "Demo project", "author": "Jan Jansen"}'
 
 # Replace company info (letterhead)
-curl -X PUT http://127.0.0.1:9742/api/v1/company-info \
+curl -H "$AUTH" -X PUT http://127.0.0.1:9742/api/v1/company-info \
   -H "Content-Type: application/json" \
   -d '{"name": "Demo BV", "postalCity": "Utrecht", "phone": "+31 30 123 4567"}'
 
 # Set staart to standard Bouw 1 percentages
-curl -X PUT http://127.0.0.1:9742/api/v1/staart \
+curl -H "$AUTH" -X PUT http://127.0.0.1:9742/api/v1/staart \
   -H "Content-Type: application/json" \
   -d '{"preset": "bouw1"}'
 
 # Create a new sub-sheet, then write A1
-curl -X POST http://127.0.0.1:9742/api/v1/sheets \
+curl -H "$AUTH" -X POST http://127.0.0.1:9742/api/v1/sheets \
   -H "Content-Type: application/json" \
   -d '{"name": "Hoeveelheden"}'
 
-curl -X PUT http://127.0.0.1:9742/api/v1/sheets/<sheetId>/cells/A1 \
+curl -H "$AUTH" -X PUT http://127.0.0.1:9742/api/v1/sheets/<sheetId>/cells/A1 \
   -H "Content-Type: application/json" \
   -d '{"value": "=SUM(B1:B10)"}'
 
 # Branches
-curl http://127.0.0.1:9742/api/v1/branches
-curl -X POST http://127.0.0.1:9742/api/v1/branches \
+curl -H "$AUTH" http://127.0.0.1:9742/api/v1/branches
+curl -H "$AUTH" -X POST http://127.0.0.1:9742/api/v1/branches \
   -H "Content-Type: application/json" \
   -d '{"name": "alternative", "parentId": "main"}'
 
 # Resources
-curl http://127.0.0.1:9742/api/v1/resources
-curl -X POST http://127.0.0.1:9742/api/v1/resources \
+curl -H "$AUTH" http://127.0.0.1:9742/api/v1/resources
+curl -H "$AUTH" -X POST http://127.0.0.1:9742/api/v1/resources \
   -H "Content-Type: application/json" \
   -d '{"code": "BETON-C25", "description": "Beton C25/30", "unit": "m3", "resourceType": "materiaal", "defaultUnitPrice": 95}'
 
-# Open a file from disk
-curl -X POST http://127.0.0.1:9742/api/v1/open \
+# Open a file from disk (.ifcx, an older .ifcCalc/.ocs, or an import format)
+curl -H "$AUTH" -X POST http://127.0.0.1:9742/api/v1/open \
   -H "Content-Type: application/json" \
-  -d '{"filePath": "C:/Users/me/Documents/project.ocs"}'
+  -d '{"filePath": "C:/Users/me/Documents/project.ifcx"}'
 
-# Save current budget
-curl -X POST http://127.0.0.1:9742/api/v1/save \
+# Save current budget as .ifcx
+curl -H "$AUTH" -X POST http://127.0.0.1:9742/api/v1/save \
   -H "Content-Type: application/json" \
-  -d '{"filePath": "C:/Users/me/Documents/project.ocs"}'
+  -d '{"filePath": "C:/Users/me/Documents/project.ifcx"}'
 
 # Export a PDF. The app renders it in the report language (labels and
 # number/date notation) and answers when the file is written:
@@ -162,13 +175,13 @@ curl -X POST http://127.0.0.1:9742/api/v1/save \
 # Errors come back as 500 (e.g. "no budget loaded") or 504 when the app
 # window does not respond within 90 s. Without output_path the file is
 # written next to the open budget (or in the temp folder).
-curl -X POST http://127.0.0.1:9742/api/v1/export/pdf   -H "Content-Type: application/json"   -d '{"report_view": "bouw1", "output_path": "C:/Users/me/Documents/begroting.pdf"}'
+curl -H "$AUTH" -X POST http://127.0.0.1:9742/api/v1/export/pdf   -H "Content-Type: application/json"   -d '{"report_view": "bouw1", "output_path": "C:/Users/me/Documents/begroting.pdf"}'
 
 # Export IFC (same response shape; output_path optional)
-curl -X POST http://127.0.0.1:9742/api/v1/export/ifc   -H "Content-Type: application/json" -d '{"output_path": "C:/Users/me/Documents/begroting.ifc"}'
+curl -H "$AUTH" -X POST http://127.0.0.1:9742/api/v1/export/ifc   -H "Content-Type: application/json" -d '{"output_path": "C:/Users/me/Documents/begroting.ifc"}'
 
 # Import a CUF-XML body
-curl -X POST http://127.0.0.1:9742/api/v1/import/cuf \
+curl -H "$AUTH" -X POST http://127.0.0.1:9742/api/v1/import/cuf \
   -H "Content-Type: application/xml" \
   --data-binary @"./mybudget.cuf"
 ```
