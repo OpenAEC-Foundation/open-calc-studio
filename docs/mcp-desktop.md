@@ -91,9 +91,13 @@ uitgave niet meer; er kunnen er wel bij komen.
   uitgevoerd.
 - Is een antwoord te lang, dan staat er dat de opdracht wel is uitgevoerd.
 
-Op de site ontbreken de opdrachten die de desktopapp nodig hebben: `file.export`,
-`report.savePdf` en `workspace.openSecondScreen`. Nog geen opdracht
-zijn: openen en opslaan van bestanden, offertes, kostenrecepten, koppelingen met
+Een assistent begint met `document.inspect`. `file.open` en `file.save` openen en
+bewaren een bestand op deze computer; bij een Excel-bestand worden de kolommen
+geraden, zonder venster.
+
+Op de site ontbreken de opdrachten die de desktopapp nodig hebben: `file.open`,
+`file.save`, `file.export`, `report.savePdf` en `workspace.openSecondScreen`. Nog
+geen opdracht zijn: bestanden in de cloud, offertes, kostenrecepten, koppelingen met
 Excel, zoeken en vervangen, afdrukken, export naar HTML, GAEB X84 en XPWE, de
 opties van rapporten en de geleide weergave van de begroting. Gebruik daarvoor de
 andere tools, die gewoon blijven werken.

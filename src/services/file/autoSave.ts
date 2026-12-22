@@ -1,4 +1,4 @@
-import { isNativeSavePath } from '@/hooks/useFileOperations';
+import { isNativeSavePath } from './desktopFiles';
 import type { AppStore } from '@/state/appStore';
 
 /**

@@ -31,7 +31,8 @@ vi.mock('@/services/file/nativeFileService', async (importOriginal) => {
   };
 });
 
-const { useFileOperations, toIfcCalcPath, openDesktopFiles } = await import('@/hooks/useFileOperations');
+const { useFileOperations } = await import('@/hooks/useFileOperations');
+const { toIfcCalcPath, openDesktopFiles } = await import('@/services/file/desktopFiles');
 const { projectContentKey, serializeDocument } = await import('@/services/file/documentSnapshot');
 const { showError } = await import('@/services/file/nativeFileService');
 

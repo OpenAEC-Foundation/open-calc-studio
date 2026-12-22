@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fileNameFromPath } from '@/hooks/useFileOperations';
+import { fileNameFromPath } from '@/services/file/desktopFiles';
 
 describe('knownbug 117: tabnaam zonder native extensie', () => {
   it('haalt .ifcCalc, .ifcx, .ocs en .json weg, hoofdletterongevoelig', () => {

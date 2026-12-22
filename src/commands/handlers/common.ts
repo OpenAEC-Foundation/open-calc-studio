@@ -33,9 +33,13 @@ export function matches(search: string | undefined, ...texts: (string | undefine
   return (search ?? '').toLowerCase().split(/\s+/).filter(Boolean).every(word => text.includes(word));
 }
 
+export function checkFullPath(path: string): void {
+  if (!/^([a-z]:[\\/]|\\\\|\/)/i.test(path)) fail(`path is not a full path: ${path}.`);
+}
+
 /** Before writing a file: the path is a full one, and a file that is there is only replaced when asked. */
 export async function checkPath(path: string, overwrite?: boolean): Promise<void> {
-  if (!/^([a-z]:[\\/]|\\\\|\/)/i.test(path)) fail(`path is not a full path: ${path}.`);
+  checkFullPath(path);
   if (overwrite) return;
   const { activeDocumentId } = store();
   if (await (await import('@tauri-apps/plugin-fs')).exists(path)) fail(`${path} exists already. Choose another path, or give overwrite: true.`);

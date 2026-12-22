@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { toIfcCalcPath, isNativeSavePath } from '@/hooks/useFileOperations';
+import { toIfcCalcPath, isNativeSavePath } from '@/services/file/desktopFiles';
 
 /**
  * Opslaan (als) — .ifcCalc is het standaardformaat, en een geïmporteerd
