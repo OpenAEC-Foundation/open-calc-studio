@@ -253,6 +253,23 @@ export function getColumnWidth(
   return columnWidths[columnWidthKey(gridView, col.key)] ?? col.width;
 }
 
+/**
+ * What the description column gets on top of its own width, so the grid fills
+ * the pane on a large screen. Nothing when the columns already fill it, or once
+ * someone gave the description a width by hand: that choice stands.
+ */
+export function descriptionFill(
+  columns: Pick<GridColumn, 'key' | 'width'>[],
+  widths: number[],
+  columnWidths: Record<string, number>,
+  gridView: string,
+  available: number,
+): number {
+  const index = columns.findIndex((col) => col.key === 'description');
+  if (index < 0 || !widths[index] || columnWidths[columnWidthKey(gridView, 'description')] !== undefined) return 0;
+  return Math.max(0, Math.floor(available) - widths.reduce((sum, width) => sum + width, 0));
+}
+
 export const COST_UNITS = ['st', 'm', 'm²', 'm³', 'kg', 'ton', 'uur', 'dgn', 'km', 'keer', 'ls', 'week', 'mnd', 'post', '%', 'pm'] as const;
 
 /** Check if a column is editable for a given rowType */
