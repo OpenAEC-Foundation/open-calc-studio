@@ -1,6 +1,6 @@
 import React, { useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppStore, useAppStoreWithoutScroll } from '@/state/appStore';
+import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import { formatCurrency, formatNumber } from '@/utils/formatting';
 import { isFooterRow } from '@/services/grid/gridRows';
 import { formatUnit } from '@/i18n/formatUnit';
@@ -109,7 +109,11 @@ export const PropertiesPanel: React.FC = () => {
   const notesId = useId();
   const {
     activeRow, activeItemId, items, getGridRows, updateItem,
-  } = useAppStoreWithoutScroll();
+  } = useAppStoreFields(
+    'activeRow', 'activeItemId', 'items', 'getGridRows', 'updateItem',
+    // Voor getGridRows() hieronder.
+    'gridView', 'schedule',
+  );
   // Identiteit vóór index: activeItemId hoort gegarandeerd bij de
   // geselecteerde grid-rij. De rij-index alleen als fallback (bv. vlak na
   // laden), en dan via de gerenderde rijenlijst — een index in

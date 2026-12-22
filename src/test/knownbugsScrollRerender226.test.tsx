@@ -1,9 +1,9 @@
 // knownbug 226: scrollen schrijft bij elk scroll-event in de store. Onderdelen
-// buiten het grid volgen de store daarom zonder de scrollpositie.
+// volgen daarom alleen de velden die ze gebruiken.
 import { act, Profiler } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { useAppStore, useAppStoreWithoutScroll } from '@/state/appStore';
+import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import StatusBar from '@/components/layout/StatusBar';
 
 const initial = useAppStore.getState();
@@ -20,22 +20,23 @@ afterEach(async () => { await act(async () => root.unmount()); node.remove(); })
 const scroll = () => act(async () => { for (let y = 1; y <= 50; y++) store().setScrollTop(y * 20); });
 
 describe('knownbug 226: scrollen tekent alleen het grid opnieuw', () => {
-  it('wie de store zonder scrollpositie volgt, tekent niet opnieuw bij scrollen', async () => {
+  it('wie alleen bepaalde velden volgt, tekent niet opnieuw bij scrollen', async () => {
     let renders = 0;
-    let seen: ReturnType<typeof useAppStoreWithoutScroll> | undefined;
-    const Probe = () => { renders++; seen = useAppStoreWithoutScroll(); return null; };
+    let seen: { activeRow: number; gridZoom: number } | undefined;
+    const Probe = () => { renders++; seen = useAppStoreFields('activeRow', 'gridZoom'); return null; };
     await act(async () => root.render(<Probe />));
     const before = renders;
     await scroll();
     expect(renders).toBe(before);
 
-    // Elke andere wijziging komt wel door.
+    // Een ander veld dan de gevraagde telt ook niet mee; de gevraagde wel.
+    await act(async () => store().setGridView('st'));
+    expect(renders).toBe(before);
     await act(async () => store().setActiveCell(3, 2));
     expect(renders).toBeGreaterThan(before);
     expect(seen!.activeRow).toBe(3);
     await act(async () => store().setGridZoom(120));
     expect(seen!.gridZoom).toBe(120);
-    expect('scrollTop' in seen!).toBe(false);
   });
 
   it('de hele store volgen tekent wel bij een scroll-event (het oude gedrag)', async () => {

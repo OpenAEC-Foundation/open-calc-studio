@@ -20,7 +20,8 @@ type Filter = 'all' | CodeScheme;
  * plus eigen coderingen, met zoekfilter en een formuliertje om zelf een
  * codering toe te voegen. Dubbelklik/Enter kiest een codering.
  */
-export const CodePickerModal: React.FC<Props> = ({ open, onClose, onPick }) => {
+// memo: de lijst telt honderden codes, en het grid eromheen tekent bij elke celwissel.
+export const CodePickerModal: React.FC<Props> = React.memo(({ open, onClose, onPick }) => {
   const { t } = useTranslation('grid');
   const getAllCodes = useAppStore((s) => s.getAllCodes);
   const customCodes = useAppStore((s) => s.customCodes);
@@ -184,4 +185,5 @@ export const CodePickerModal: React.FC<Props> = ({ open, onClose, onPick }) => {
       </div>
     </Modal>
   );
-};
+});
+CodePickerModal.displayName = 'CodePickerModal';

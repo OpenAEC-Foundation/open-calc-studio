@@ -112,18 +112,17 @@ if (import.meta.env.DEV) {
 }
 
 /**
- * De hele store, behalve de scrollpositie van het grid. Voor onderdelen die
- * veel velden gebruiken maar niet meescrollen: scrollen schrijft bij elk
- * scroll-event in de store, en wie de hele store volgt (`useAppStore()`)
- * tekende dan elke keer opnieuw (knownbug 226). Elke andere wijziging komt
- * gewoon door.
+ * Alleen de genoemde velden van de store. Een onderdeel tekent dan opnieuw als
+ * een van die velden wijzigt, en niet bij elke andere wijziging: wie de hele
+ * store volgt (`useAppStore()`) tekent bij elke celwissel en elk scroll-event
+ * mee (knownbug 226). Leest een onderdeel tijdens het tekenen ook iets via
+ * `getState()` of een functie uit de store (`getGridRows()`), noem dan ook de
+ * velden waar die uitkomst van afhangt.
  */
-export function useAppStoreWithoutScroll(): Omit<AppStore, 'scrollTop'> {
-  return useAppStore(useShallow(withoutScroll));
-}
-
-function withoutScroll(state: AppStore): Omit<AppStore, 'scrollTop'> {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { scrollTop, ...rest } = state;
-  return rest;
+export function useAppStoreFields<K extends keyof AppStore>(...keys: K[]): Pick<AppStore, K> {
+  return useAppStore(useShallow((state: AppStore) => {
+    const picked = {} as Pick<AppStore, K>;
+    for (const key of keys) picked[key] = state[key];
+    return picked;
+  }));
 }

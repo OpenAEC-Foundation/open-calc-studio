@@ -1,5 +1,4 @@
 import { uiText } from '@/i18n/uiText';
-import { IfcParser, extractQuantitiesOnDemand, extractProjectUnits, quantitySiScale } from '@ifc-lite/parser';
 export type QuantityKind = 'volume' | 'area' | 'length' | 'count';
 export interface TakeoffQuantity { key:string; label:string; kind:QuantityKind; value:number; unit:string }
 export interface TakeoffElement { id:string; expressId:number; globalId:string; name:string; type:string; quantities:TakeoffQuantity[] }
@@ -8,6 +7,9 @@ export interface TakeoffEntry { fragmentId:string; label:string; modelId:string;
 export interface IfcTakeoff { models:TakeoffModel[]; entries:TakeoffEntry[] }
 export async function parseTakeoff(buffer:ArrayBuffer, fileName:string):Promise<TakeoffModel> {
   if (buffer.byteLength > 100 * 1024 * 1024) throw Error('IFC exceeds 100 MiB.');
+  // Pas bij het inlezen van een model: de lezer is veruit het grootste stuk code,
+  // en dit bestand hoort (via aggregateTakeoff) bij wat elke start laadt.
+  const { IfcParser, extractQuantitiesOnDemand, extractProjectUnits, quantitySiScale } = await import('@ifc-lite/parser');
   const hash=await crypto.subtle.digest('SHA-256',buffer);
   const id=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
   const store=await new IfcParser().parseColumnar(buffer);

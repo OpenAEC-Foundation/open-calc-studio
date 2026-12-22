@@ -149,9 +149,13 @@ export const createDocumentSlice: StateCreator<DocumentSlice> = (set, get) => ({
   },
 
   updateDocument: (id, partial) =>
-    set((state) => ({
+    set((state) => {
+      const current = state.documents.find((d) => d.id === id);
+      if (!current) return state;
       // Bewerkt of opgeslagen: vanaf dan is het een eigen begroting en hoort die in het herstel.
-      documents: state.documents.map((d) => (d.id === id
-        ? { ...d, ...partial, ...(d.untouchedSample && 'isModified' in partial ? { untouchedSample: undefined } : {}) } : d)),
-    })),
+      const patch: Partial<DocumentTab> = current.untouchedSample && 'isModified' in partial ? { ...partial, untouchedSample: undefined } : partial;
+      // Elke bewerking meldt "gewijzigd"; staat dat er al, dan verandert er niets.
+      if ((Object.keys(patch) as (keyof DocumentTab)[]).every((key) => Object.is(current[key], patch[key]))) return state;
+      return { documents: state.documents.map((d) => (d === current ? { ...d, ...patch } : d)) };
+    }),
 });

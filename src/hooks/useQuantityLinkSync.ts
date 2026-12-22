@@ -7,7 +7,6 @@ import { useAppStore } from '@/state/appStore';
 import { createPdfQuantityResolver } from '@/services/pdf/pdfWorkspace';
 
 export function useQuantityLinkSync() {
-  const items = useAppStore(s => s.items);
   const subSheets = useAppStore(s => s.subSheets);
   const pdfWorkspace = useAppStore(s => s.schedule.pdfWorkspace);
   const ifcQuantities = useAppStore(s => s.ifcQuantities);
@@ -16,7 +15,9 @@ export function useQuantityLinkSync() {
   useEffect(() => {
     const pdf = createPdfQuantityResolver(pdfWorkspace);
     const patches: Parameters<typeof updateItems>[0] = [];
-    for (const item of items) {
+    // De regels zelf niet volgen: alleen een gewijzigde bron telt, en App
+    // (die deze hook draagt) tekende anders bij elke bewerking opnieuw.
+    for (const item of useAppStore.getState().items) {
       const link = item.quantityLink;
       if (!link) continue;
 
@@ -42,6 +43,5 @@ export function useQuantityLinkSync() {
     }
     // Alle gekoppelde hoeveelheden in één keer: één herberekening (knownbug 224).
     updateItems(patches);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [subSheets, ifcQuantities, pdfWorkspace]);
+  }, [subSheets, ifcQuantities, pdfWorkspace, updateItems]);
 }

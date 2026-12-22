@@ -2,7 +2,7 @@
  * MCP Bridge — listens for Tauri events from the Rust WebSocket bridge
  * and applies mutations to the Zustand store so the UI updates live.
  */
-import { useAppStore } from '@/state/appStore';
+import { useAppStore, type AppStore } from '@/state/appStore';
 import type { CostItem, CostSchedule, IfcxSource, ResourceLibraryItem } from '@/types/costModel';
 import { keepIfcxSource } from '@/services/file/openProject';
 import { createDefaultSchedule } from '@/data/defaultBudget';
@@ -16,6 +16,12 @@ import { handleApiExport } from './apiExports';
  */
 const mcpSchedule = (): CostSchedule =>
   ({ ...createDefaultSchedule(), priceCountry: newEstimatePriceCountry(i18next.language) });
+
+/** The parts of the store the REST API serves. */
+const SNAPSHOT_FIELDS = ['schedule', 'items', 'companyInfo', 'subSheets', 'resourceLibrary', 'documents', 'activeDocumentId'] as const;
+type SnapshotField = (typeof SNAPSHOT_FIELDS)[number];
+const pickSnapshot = (s: AppStore) =>
+  Object.fromEntries(SNAPSHOT_FIELDS.map((key) => [key, s[key]])) as unknown as Pick<AppStore, SnapshotField>;
 
 /** Shape of the payload emitted by the Rust WS bridge. */
 interface McpMutation {
@@ -48,29 +54,37 @@ export async function initMcpBridge(): Promise<() => void> {
     // REST API can serve live data. Debounced to a few hundred ms to batch
     // bursts of mutations.
     let pushTimer: ReturnType<typeof setTimeout> | null = null;
+    // What Rust already has. Rows and libraries are large: a list that did not
+    // change is left out, and Rust keeps the one it has (`None` in api_push_state).
+    let sent: Pick<AppStore, SnapshotField> | null = null;
     const pushSnapshot = () => {
       const s = useAppStore.getState();
+      const unchanged = (key: SnapshotField) => sent !== null && sent[key] === s[key];
       const payload = {
         schedule: s.schedule,
-        items: s.items,
+        items: unchanged('items') ? undefined : s.items,
         companyInfo: s.companyInfo,
-        subSheets: s.subSheets ?? [],
+        subSheets: unchanged('subSheets') ? undefined : s.subSheets ?? [],
         branches: s.schedule?.branches ?? [],
         branchesEnabled: !!s.schedule?.branchesEnabled,
         activeBranchId: s.schedule?.activeBranchId ?? null,
-        resourceLibrary: s.resourceLibrary ?? [],
+        resourceLibrary: unchanged('resourceLibrary') ? undefined : s.resourceLibrary ?? [],
         documents: (s.documents ?? []).map((d: any) => ({
           id: d.id, fileName: d.fileName, filePath: d.filePath, isModified: d.isModified,
         })),
         activeDocumentId: s.activeDocumentId ?? null,
         staartBreakdown: null,
       };
-      invoke('api_push_state', payload).catch((e) =>
-        console.warn('[MCP Bridge] api_push_state failed:', e),
-      );
+      sent = pickSnapshot(s);
+      invoke('api_push_state', payload).catch((e) => {
+        // Rust may have missed this one: send everything the next time.
+        sent = null;
+        console.warn('[MCP Bridge] api_push_state failed:', e);
+      });
     };
-    const schedulePush = () => {
-      if (pushTimer) return;
+    const schedulePush = (state: AppStore, previous: AppStore) => {
+      // Scrolling and selecting also write to the store; the API does not serve those.
+      if (pushTimer || SNAPSHOT_FIELDS.every((key) => state[key] === previous[key])) return;
       pushTimer = setTimeout(() => {
         pushTimer = null;
         pushSnapshot();
@@ -78,7 +92,7 @@ export async function initMcpBridge(): Promise<() => void> {
     };
     // Push once on init
     pushSnapshot();
-    // Push on every store change
+    // Push when something the API serves changed
     const unsubscribe = useAppStore.subscribe(schedulePush);
 
     return () => {
