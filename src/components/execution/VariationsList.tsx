@@ -284,7 +284,7 @@ export const VariationsList: React.FC<{
                         <option value="less">{t('execution.lessWork')}</option>
                       </select>
                       <span aria-hidden="true">{t('execution.variationWork')}</span>
-                      <select className="oa-field oa-field--compact exec-variation-work" aria-label={`${t('execution.variationWork')}: ${name}`} title={own ? undefined : t(less ? 'execution.lessWorkPoint' : 'execution.moreWorkPoint')} value={own ?? ''} onChange={(e) => link(order, e.target.value)}>
+                      <select className="oa-field oa-field--compact exec-variation-work" aria-label={`${t('execution.variationWork')}: ${name}`} aria-describedby={own ? undefined : `${order.id}-work`} value={own ?? ''} onChange={(e) => link(order, e.target.value)}>
                         <option value="">{t('execution.variationAtOnce')}</option>
                         {own && !row && <option value={own}>{t('execution.variationGone')}</option>}
                         {less ? statement.rows.map(candidate => option(candidate, order)) : contract.length > 0 && fresh.length > 0 ? (
@@ -294,6 +294,7 @@ export const VariationsList: React.FC<{
                           </>
                         ) : chapters.map(candidate => option(candidate, order))}
                       </select>
+                      {!own && <p id={`${order.id}-work`} className="exec-item-hint">{t(less ? 'execution.lessWorkPoint' : 'execution.moreWorkPoint')}</p>}
                       <span aria-hidden="true">{t('execution.variationApprovedOn')}</span>
                       <DateCell value={order.approvedOn} label={agreed} onCommit={(date) => agree(order.id, date)} />
                       <span>{t('execution.counts')}</span>

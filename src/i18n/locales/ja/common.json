@@ -560,7 +560,6 @@
     "howPaid": "発注者の支払い方法は？",
     "payByWork": "工事の進み具合に応じて",
     "payInParts": "決まった割合に分けて（マイルストーン）",
-    "payInPartsHint": "例：着工時に 30%、引き渡し時に 70%。",
     "milestoneReached": "{{milestone}}：今回の出来高で達成",
     "shareDone": "{{percent}} 完了",
     "dividedLeft": "未配分",
@@ -600,7 +599,12 @@
     "milestones": "マイルストーン",
     "reachedIn": "達成",
     "agreed": "合意済み",
-    "calculation": "計算"
+    "calculation": "計算",
+    "settle": "請求方法",
+    "workDone": "出来高",
+    "leftToBill": "未請求額",
+    "overSum": "請負金額を超過",
+    "settleWork": "出来高"
   },
   "reportLogo": {
     "title": "帳票ロゴ",

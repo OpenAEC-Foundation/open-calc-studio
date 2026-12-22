@@ -560,7 +560,6 @@
     "howPaid": "Com paga el client?",
     "payByWork": "Segons l'avanç de l'obra",
     "payInParts": "En parts fixes (fites)",
-    "payInPartsHint": "Per exemple, el 30 % a l'inici i el 70 % a la recepció de l'obra.",
     "milestoneReached": "{{milestone}}: assolida en aquesta certificació",
     "shareDone": "{{percent}} executat",
     "dividedLeft": "Per repartir",
@@ -600,7 +599,12 @@
     "milestones": "Fites",
     "reachedIn": "Assolida",
     "agreed": "Aprovats",
-    "calculation": "Càlcul"
+    "calculation": "Càlcul",
+    "settle": "Facturació",
+    "workDone": "Obra executada",
+    "leftToBill": "Pendent de facturar",
+    "overSum": "Per sobre del pressupost de contracta",
+    "settleWork": "Avanç de l'obra"
   },
   "reportLogo": {
     "title": "Logotip de l'informe",

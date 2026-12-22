@@ -560,7 +560,6 @@
     "howPaid": "客户如何付款？",
     "payByWork": "按工程进展",
     "payInParts": "按固定比例（里程碑）",
-    "payInPartsHint": "例如开工时 30%，竣工时 70%。",
     "milestoneReached": "{{milestone}}：本期达成",
     "shareDone": "已完成 {{percent}}",
     "dividedLeft": "待分配",
@@ -600,7 +599,12 @@
     "milestones": "里程碑",
     "reachedIn": "达成",
     "agreed": "已确认",
-    "calculation": "计算"
+    "calculation": "计算",
+    "settle": "结算方式",
+    "workDone": "已完成工作",
+    "leftToBill": "尚未结算",
+    "overSum": "超出合同总价",
+    "settleWork": "工程进度"
   },
   "reportLogo": {
     "title": "报表标识",

@@ -87,6 +87,8 @@ export const TermPanel: React.FC<{
   chapters: readonly ChapterProgress[];
   /** The contract sum of this term, which the milestones are parts of. */
   contractSum: number;
+  /** How far the work is up to this term, 1 = all of it; null when nothing is budgeted. */
+  workShare: number | null;
   /** No sum was agreed in the project data: the contract sum is the total of the estimate. */
   estimated: boolean;
   /** The variation orders that count in this term, together. */
@@ -106,7 +108,7 @@ export const TermPanel: React.FC<{
   onOpenCertificate: () => void;
   onLock: () => void;
   onUnlock: () => void;
-}> = ({ execution, term, title, subtitle, numbers, certificate, chapters, contractSum, estimated, agreed, orders, showOrders, paidByTable, blocked, money, onMilestones, onReach, onPayBy, onOpenCertificate, onLock, onUnlock }) => {
+}> = ({ execution, term, title, subtitle, numbers, certificate, chapters, contractSum, workShare, estimated, agreed, orders, showOrders, paidByTable, blocked, money, onMilestones, onReach, onPayBy, onOpenCertificate, onLock, onUnlock }) => {
   const { t } = useTranslation();
   const { t: tr } = useTranslation('report');
   const frozen = isFrozen(execution, term.id);
@@ -210,6 +212,9 @@ export const TermPanel: React.FC<{
   const sumAfter = tr('certificate.contractSumAfter');
   const withVat = certificate.vat !== 0;
   const payable = lines[lines.length - 1];
+  // What the contract still holds after this term; more work than the contract has nothing left.
+  const leftToBill = certificate.contractSumAfter - certificate.valueToDate;
+  const overSum = leftToBill < -0.005;
   const reachedNow = contractSum * milestonesTotal(milestones.filter(milestone => milestoneTerm(execution, milestone.id) === term.id)) / 100;
   const name = tr('views.termijnstaat');
   const openPanel = (next: boolean) => { localStore.setItem(PANEL_KEY, next ? '1' : '0'); focusToggle.current = true; setOpen(next); };
@@ -233,6 +238,10 @@ export const TermPanel: React.FC<{
         <p className="exec-panel-term"><strong>{title}</strong>{subtitle && <span title={subtitle}>{subtitle}</span>}</p>
         <p className="exec-panel-pay"><span>{payable.label}</span><strong>{money(payable.amount)}</strong></p>
         {withVat && <p className="exec-panel-excl"><span>{tr('certificate.payableExcl')}</span><span>{money(certificate.payableExclVat)}</span></p>}
+        {certificate.contractSumAfter > 0 && (overSum
+          ? <p className="exec-panel-excl exec-over" role="status" title={t('execution.overContract', { percent: shareText(workShare) })}><span>{t('execution.overSum')}</span><span>{money(-leftToBill)}</span></p>
+          : <p className="exec-panel-excl"><span>{t('execution.leftToBill')}</span><span>{money(Math.max(0, leftToBill))}</span></p>)}
+        {workShare !== null && <p className="exec-panel-excl"><span>{t('execution.workDone')}</span><span>{shareText(workShare)}</span></p>}
         <div className="exec-panel-actions">
           <button type="button" className="oa-button oa-button--compact" onClick={onOpenCertificate}>{t('execution.openCertificate')}</button>
           <button type="button" className="oa-button oa-button--compact" disabled={!!blocked} title={blocked || (term.locked ? undefined : t('execution.lockHelp'))} onClick={term.locked ? onUnlock : onLock}>
@@ -241,15 +250,14 @@ export const TermPanel: React.FC<{
         </div>
       </div>
       <div ref={scrollRef} className="right-panel-body exec-panel-body">
-        <div className="exec-pay">
-          <label>
-            <span>{t('execution.howPaid')}</span>
-            <select className="oa-field oa-field--compact" value={byMilestones ? 'milestones' : 'work'} disabled={frozen} title={t('execution.payInPartsHint')}
-              onChange={(e) => payBy(e.target.value === 'milestones' ? 'milestones' : 'work')}>
-              <option value="work">{t('execution.payByWork')}</option>
-              <option value="milestones">{t('execution.payInParts')}</option>
-            </select>
-          </label>
+        <div className="exec-pay" role="radiogroup" aria-label={t('execution.howPaid')}>
+          <span aria-hidden="true">{t('execution.settle')}</span>
+          {(['work', 'milestones'] as const).map(by => (
+            <label key={by} title={t(by === 'work' ? 'execution.payByWork' : 'execution.payInParts')}>
+              <input type="radio" name={`${term.id}-pay`} value={by} checked={byMilestones === (by === 'milestones')} disabled={frozen} onChange={() => payBy(by)} />
+              {t(by === 'work' ? 'execution.settleWork' : 'execution.milestones')}
+            </label>
+          ))}
         </div>
 
         {byMilestones && (

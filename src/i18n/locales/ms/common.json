@@ -560,7 +560,6 @@
     "howPaid": "Bagaimanakah klien membayar?",
     "payByWork": "Mengikut kemajuan kerja",
     "payInParts": "Dalam bahagian tetap (tonggak)",
-    "payInPartsHint": "Contohnya 30% pada permulaan dan 70% apabila kerja siap.",
     "milestoneReached": "{{milestone}}: dicapai dalam bayaran ini",
     "shareDone": "{{percent}} siap",
     "dividedLeft": "Belum dibahagikan",
@@ -600,7 +599,12 @@
     "milestones": "Tonggak",
     "reachedIn": "Dicapai",
     "agreed": "Dipersetujui",
-    "calculation": "Pengiraan"
+    "calculation": "Pengiraan",
+    "settle": "Pengebilan",
+    "workDone": "Kerja siap",
+    "leftToBill": "Baki untuk dibilkan",
+    "overSum": "Melebihi jumlah kontrak",
+    "settleWork": "Kemajuan kerja"
   },
   "reportLogo": {
     "title": "Logo laporan",

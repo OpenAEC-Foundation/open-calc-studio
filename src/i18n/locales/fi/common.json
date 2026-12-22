@@ -560,7 +560,6 @@
     "howPaid": "Miten tilaaja maksaa?",
     "payByWork": "Työn valmiusasteen mukaan",
     "payInParts": "Kiinteinä osina (välitavoitteet)",
-    "payInPartsHint": "Esimerkiksi 30 % aloitettaessa ja 70 % luovutettaessa.",
     "milestoneReached": "{{milestone}}: saavutettu tässä maksuerässä",
     "shareDone": "{{percent}} valmis",
     "dividedLeft": "Jakamatta",
@@ -600,7 +599,12 @@
     "milestones": "Välitavoitteet",
     "reachedIn": "Saavutettu",
     "agreed": "Sovittu",
-    "calculation": "Laskelma"
+    "calculation": "Laskelma",
+    "settle": "Laskutus",
+    "workDone": "Työ valmiina",
+    "leftToBill": "Laskuttamatta",
+    "overSum": "Yli urakkasumman",
+    "settleWork": "Työn edistyminen"
   },
   "reportLogo": {
     "title": "Raportin logo",

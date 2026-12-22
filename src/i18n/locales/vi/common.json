@@ -560,7 +560,6 @@
     "howPaid": "Khách hàng thanh toán thế nào?",
     "payByWork": "Theo tiến độ công việc",
     "payInParts": "Theo các phần cố định (mốc)",
-    "payInPartsHint": "Ví dụ 30% khi khởi công và 70% khi bàn giao.",
     "milestoneReached": "{{milestone}}: đạt trong đợt này",
     "shareDone": "Hoàn thành {{percent}}",
     "dividedLeft": "Còn phải phân bổ",
@@ -600,7 +599,12 @@
     "milestones": "Các mốc",
     "reachedIn": "Đã đạt",
     "agreed": "Đã thống nhất",
-    "calculation": "Cách tính"
+    "calculation": "Cách tính",
+    "settle": "Thanh toán",
+    "workDone": "Công việc hoàn thành",
+    "leftToBill": "Còn phải lập hóa đơn",
+    "overSum": "Vượt giá nhận thầu",
+    "settleWork": "Tiến độ công việc"
   },
   "reportLogo": {
     "title": "Logo trong báo cáo",

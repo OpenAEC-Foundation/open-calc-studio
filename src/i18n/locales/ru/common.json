@@ -560,7 +560,6 @@
     "howPaid": "Как платит заказчик?",
     "payByWork": "По степени готовности работ",
     "payInParts": "Фиксированными частями (вехи)",
-    "payInPartsHint": "Например, 30% в начале и 70% при сдаче.",
     "milestoneReached": "{{milestone}}: достигнуто в этом акте",
     "shareDone": "готово {{percent}}",
     "dividedLeft": "Осталось распределить",
@@ -600,7 +599,12 @@
     "milestones": "Вехи",
     "reachedIn": "Достигнута",
     "agreed": "Согласовано",
-    "calculation": "Расчёт"
+    "calculation": "Расчёт",
+    "settle": "Расчёт",
+    "workDone": "Выполнено работ",
+    "leftToBill": "Осталось выставить",
+    "overSum": "Сверх договорной цены",
+    "settleWork": "Ход работ"
   },
   "reportLogo": {
     "title": "Логотип в отчёте",

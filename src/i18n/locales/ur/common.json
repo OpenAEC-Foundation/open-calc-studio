@@ -560,7 +560,6 @@
     "howPaid": "کلائنٹ ادائیگی کیسے کرتا ہے؟",
     "payByWork": "کام کی پیش رفت کے مطابق",
     "payInParts": "مقررہ حصوں میں (سنگِ میل)",
-    "payInPartsHint": "مثلاً آغاز پر 30% اور حوالگی پر 70%۔",
     "milestoneReached": "{{milestone}}: اس قسط میں حاصل ہوا",
     "shareDone": "{{percent}} مکمل",
     "dividedLeft": "تقسیم کے لیے باقی",
@@ -600,7 +599,12 @@
     "milestones": "سنگِ میل",
     "reachedIn": "حاصل ہوا",
     "agreed": "منظور شدہ",
-    "calculation": "حساب"
+    "calculation": "حساب",
+    "settle": "بلنگ",
+    "workDone": "کام مکمل",
+    "leftToBill": "بل کرنا باقی",
+    "overSum": "ٹھیکہ رقم سے زیادہ",
+    "settleWork": "کام کی پیش رفت"
   },
   "reportLogo": {
     "title": "رپورٹ کا لوگو",

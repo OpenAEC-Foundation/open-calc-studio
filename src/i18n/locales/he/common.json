@@ -562,7 +562,6 @@
     "howPaid": "איך הלקוח משלם?",
     "payByWork": "לפי התקדמות העבודה",
     "payInParts": "בתשלומים קבועים (אבני דרך)",
-    "payInPartsHint": "למשל 30% בהתחלה ו-70% במסירה.",
     "milestoneReached": "{{milestone}}: הושגה בחשבון זה",
     "shareDone": "{{percent}} בוצעו",
     "dividedLeft": "נותר לחלוקה",
@@ -602,7 +601,12 @@
     "milestones": "אבני דרך",
     "reachedIn": "הושגה",
     "agreed": "מוסכם",
-    "calculation": "חישוב"
+    "calculation": "חישוב",
+    "settle": "חיוב",
+    "workDone": "עבודה שבוצעה",
+    "leftToBill": "נותר לחיוב",
+    "overSum": "מעל סכום החוזה",
+    "settleWork": "התקדמות העבודה"
   },
   "reportLogo": {
     "title": "לוגו הדוח",

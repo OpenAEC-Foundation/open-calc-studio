@@ -560,7 +560,6 @@
     "howPaid": "Hvordan betaler kunden?",
     "payByWork": "Efter arbejdets stade",
     "payInParts": "I faste andele (milepæle)",
-    "payInPartsHint": "For eksempel 30 % ved opstart og 70 % ved aflevering.",
     "milestoneReached": "{{milestone}}: nået i denne rate",
     "shareDone": "{{percent}} færdig",
     "dividedLeft": "Endnu ikke fordelt",
@@ -600,7 +599,12 @@
     "milestones": "Milepæle",
     "reachedIn": "Nået",
     "agreed": "Aftalt",
-    "calculation": "Beregning"
+    "calculation": "Beregning",
+    "settle": "Afregning",
+    "workDone": "Arbejde udført",
+    "leftToBill": "Mangler at blive faktureret",
+    "overSum": "Over entreprisesummen",
+    "settleWork": "Arbejdets stade"
   },
   "reportLogo": {
     "title": "Rapportlogo",

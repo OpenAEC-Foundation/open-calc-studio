@@ -560,7 +560,6 @@
     "howPaid": "Hur betalar beställaren?",
     "payByWork": "Efter utfört arbete",
     "payInParts": "I fasta andelar (milstolpar)",
-    "payInPartsHint": "Till exempel 30 % vid start och 70 % vid färdigställande.",
     "milestoneReached": "{{milestone}}: uppnådd i denna delbetalning",
     "shareDone": "{{percent}} färdigt",
     "dividedLeft": "Kvar att fördela",
@@ -600,7 +599,12 @@
     "milestones": "Milstolpar",
     "reachedIn": "Uppnådd",
     "agreed": "Överenskommet",
-    "calculation": "Beräkning"
+    "calculation": "Beräkning",
+    "settle": "Avräkning",
+    "workDone": "Arbete utfört",
+    "leftToBill": "Kvar att fakturera",
+    "overSum": "Över entreprenadsumman",
+    "settleWork": "Arbetets framskridande"
   },
   "reportLogo": {
     "title": "Rapportlogotyp",

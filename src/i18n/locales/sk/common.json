@@ -562,7 +562,6 @@
     "howPaid": "Ako platí objednávateľ?",
     "payByWork": "Podľa stavu prác",
     "payInParts": "V pevných častiach (míľniky)",
-    "payInPartsHint": "Napríklad 30 % pri začatí a 70 % pri odovzdaní.",
     "milestoneReached": "{{milestone}}: dosiahnuté v tejto fakturácii",
     "shareDone": "{{percent}} hotovo",
     "dividedLeft": "Zostáva rozdeliť",
@@ -602,7 +601,12 @@
     "milestones": "Míľniky",
     "reachedIn": "Dosiahnutý",
     "agreed": "Odsúhlasené",
-    "calculation": "Výpočet"
+    "calculation": "Výpočet",
+    "settle": "Fakturácia",
+    "workDone": "Hotové práce",
+    "leftToBill": "Zostáva vyfakturovať",
+    "overSum": "Nad cenu diela",
+    "settleWork": "Postup prác"
   },
   "reportLogo": {
     "title": "Logo v zostave",

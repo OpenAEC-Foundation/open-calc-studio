@@ -560,7 +560,6 @@
     "howPaid": "Como paga o cliente?",
     "payByWork": "Conforme o avanço dos trabalhos",
     "payInParts": "Em partes fixas (marcos)",
-    "payInPartsHint": "Por exemplo, 30% no início e 70% na receção da obra.",
     "milestoneReached": "{{milestone}}: atingido neste auto",
     "shareDone": "{{percent}} concluído",
     "dividedLeft": "Por repartir",
@@ -600,7 +599,12 @@
     "milestones": "Marcos",
     "reachedIn": "Atingido",
     "agreed": "Acordados",
-    "calculation": "Cálculo"
+    "calculation": "Cálculo",
+    "settle": "Faturação",
+    "workDone": "Trabalho executado",
+    "leftToBill": "Por faturar",
+    "overSum": "Acima do valor da empreitada",
+    "settleWork": "Avanço dos trabalhos"
   },
   "reportLogo": {
     "title": "Logótipo do relatório",

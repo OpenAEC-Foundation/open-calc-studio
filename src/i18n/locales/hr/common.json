@@ -560,7 +560,6 @@
     "howPaid": "Kako plaća naručitelj?",
     "payByWork": "Prema stanju radova",
     "payInParts": "U fiksnim dijelovima (prekretnice)",
-    "payInPartsHint": "Na primjer 30 % na početku i 70 % pri primopredaji.",
     "milestoneReached": "{{milestone}}: postignuto u ovoj situaciji",
     "shareDone": "{{percent}} gotovo",
     "dividedLeft": "Preostalo za raspodjelu",
@@ -600,7 +599,12 @@
     "milestones": "Prekretnice",
     "reachedIn": "Postignuta",
     "agreed": "Dogovoreno",
-    "calculation": "Izračun"
+    "calculation": "Izračun",
+    "settle": "Obračun",
+    "workDone": "Izvedeni radovi",
+    "leftToBill": "Preostalo za obračun",
+    "overSum": "Iznad ugovorene cijene",
+    "settleWork": "Napredak radova"
   },
   "reportLogo": {
     "title": "Logotip izvještaja",

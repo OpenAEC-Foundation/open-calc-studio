@@ -560,7 +560,6 @@
     "howPaid": "Comment le client paie-t-il ?",
     "payByWork": "Selon l'avancement des travaux",
     "payInParts": "En parts fixes (jalons)",
-    "payInPartsHint": "Par exemple 30 % au démarrage et 70 % à la réception.",
     "milestoneReached": "{{milestone}} : atteint dans cette situation",
     "shareDone": "{{percent}} réalisé",
     "dividedLeft": "Reste à répartir",
@@ -600,7 +599,12 @@
     "milestones": "Jalons",
     "reachedIn": "Atteint",
     "agreed": "Acceptés",
-    "calculation": "Calcul"
+    "calculation": "Calcul",
+    "settle": "Facturation",
+    "workDone": "Travaux réalisés",
+    "leftToBill": "Reste à facturer",
+    "overSum": "Au-delà du montant du marché",
+    "settleWork": "Avancement des travaux"
   },
   "reportLogo": {
     "title": "Logo du rapport",

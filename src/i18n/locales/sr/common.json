@@ -560,7 +560,6 @@
     "howPaid": "Како плаћа наручилац?",
     "payByWork": "Према стању радова",
     "payInParts": "У фиксним деловима (прекретнице)",
-    "payInPartsHint": "На пример 30% на почетку и 70% при примопредаји.",
     "milestoneReached": "{{milestone}}: постигнуто у овој ситуацији",
     "shareDone": "{{percent}} готово",
     "dividedLeft": "Преостало за расподелу",
@@ -600,7 +599,12 @@
     "milestones": "Прекретнице",
     "reachedIn": "Постигнута",
     "agreed": "Договорено",
-    "calculation": "Обрачун"
+    "calculation": "Обрачун",
+    "settle": "Обрачун",
+    "workDone": "Изведени радови",
+    "leftToBill": "Преостало за обрачун",
+    "overSum": "Изнад уговорене цене",
+    "settleWork": "Напредак радова"
   },
   "reportLogo": {
     "title": "Логотип у извештају",

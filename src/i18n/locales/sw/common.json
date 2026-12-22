@@ -560,7 +560,6 @@
     "howPaid": "Mteja analipaje?",
     "payByWork": "Kulingana na maendeleo ya kazi",
     "payInParts": "Kwa sehemu maalum (hatua muhimu)",
-    "payInPartsHint": "Kwa mfano 30% mwanzoni na 70% wakati wa makabidhiano.",
     "milestoneReached": "{{milestone}}: imefikiwa katika awamu hii",
     "shareDone": "{{percent}} imekamilika",
     "dividedLeft": "Bado haijagawanywa",
@@ -600,7 +599,12 @@
     "milestones": "Hatua muhimu",
     "reachedIn": "Imefikiwa",
     "agreed": "Zilizokubaliwa",
-    "calculation": "Hesabu"
+    "calculation": "Hesabu",
+    "settle": "Malipo",
+    "workDone": "Kazi iliyokamilika",
+    "leftToBill": "Bado kutozwa",
+    "overSum": "Zaidi ya jumla ya mkataba",
+    "settleWork": "Maendeleo ya kazi"
   },
   "reportLogo": {
     "title": "Nembo ya ripoti",

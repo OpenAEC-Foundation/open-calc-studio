@@ -560,7 +560,6 @@
     "howPaid": "Hvordan betaler byggherren?",
     "payByWork": "Etter fremdriften i arbeidet",
     "payInParts": "I faste andeler (milepæler)",
-    "payInPartsHint": "For eksempel 30 % ved oppstart og 70 % ved overtakelse.",
     "milestoneReached": "{{milestone}}: nådd i dette avdraget",
     "shareDone": "{{percent}} ferdig",
     "dividedLeft": "Gjenstår å fordele",
@@ -600,7 +599,12 @@
     "milestones": "Milepæler",
     "reachedIn": "Nådd",
     "agreed": "Avtalt",
-    "calculation": "Beregning"
+    "calculation": "Beregning",
+    "settle": "Avregning",
+    "workDone": "Arbeid utført",
+    "leftToBill": "Gjenstår å fakturere",
+    "overSum": "Over kontraktssummen",
+    "settleWork": "Arbeidets fremdrift"
   },
   "reportLogo": {
     "title": "Rapportlogo",

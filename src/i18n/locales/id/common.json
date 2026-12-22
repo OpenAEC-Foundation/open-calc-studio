@@ -560,7 +560,6 @@
     "howPaid": "Bagaimana klien membayar?",
     "payByWork": "Menurut kemajuan pekerjaan",
     "payInParts": "Dalam bagian tetap (tonggak)",
-    "payInPartsHint": "Misalnya 30% saat mulai dan 70% saat serah terima.",
     "milestoneReached": "{{milestone}}: tercapai pada termin ini",
     "shareDone": "{{percent}} selesai",
     "dividedLeft": "Belum dibagi",
@@ -600,7 +599,12 @@
     "milestones": "Tonggak",
     "reachedIn": "Tercapai",
     "agreed": "Disetujui",
-    "calculation": "Perhitungan"
+    "calculation": "Perhitungan",
+    "settle": "Penagihan",
+    "workDone": "Pekerjaan selesai",
+    "leftToBill": "Sisa yang ditagih",
+    "overSum": "Di atas nilai kontrak",
+    "settleWork": "Kemajuan pekerjaan"
   },
   "reportLogo": {
     "title": "Logo laporan",

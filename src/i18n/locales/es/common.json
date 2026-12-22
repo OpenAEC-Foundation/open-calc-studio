@@ -560,7 +560,6 @@
     "howPaid": "¿Cómo paga el cliente?",
     "payByWork": "Según el avance de la obra",
     "payInParts": "En partes fijas (hitos)",
-    "payInPartsHint": "Por ejemplo, el 30 % al inicio y el 70 % en la recepción de la obra.",
     "milestoneReached": "{{milestone}}: alcanzado en esta certificación",
     "shareDone": "{{percent}} ejecutado",
     "dividedLeft": "Por repartir",
@@ -600,7 +599,12 @@
     "milestones": "Hitos",
     "reachedIn": "Alcanzado",
     "agreed": "Aprobadas",
-    "calculation": "Cálculo"
+    "calculation": "Cálculo",
+    "settle": "Facturación",
+    "workDone": "Obra ejecutada",
+    "leftToBill": "Pendiente de facturar",
+    "overSum": "Por encima del importe del contrato",
+    "settleWork": "Avance de obra"
   },
   "reportLogo": {
     "title": "Logotipo del informe",

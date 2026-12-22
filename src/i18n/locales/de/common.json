@@ -560,7 +560,6 @@
     "howPaid": "Wie zahlt der Auftraggeber?",
     "payByWork": "Nach Leistungsstand",
     "payInParts": "In festen Teilbeträgen (Meilensteine)",
-    "payInPartsHint": "Zum Beispiel 30 % bei Baubeginn und 70 % bei Abnahme.",
     "milestoneReached": "{{milestone}}: in diesem Abschlag erreicht",
     "shareDone": "{{percent}} fertig",
     "dividedLeft": "Noch zu verteilen",
@@ -600,7 +599,12 @@
     "milestones": "Meilensteine",
     "reachedIn": "Erreicht",
     "agreed": "Vereinbart",
-    "calculation": "Berechnung"
+    "calculation": "Berechnung",
+    "settle": "Abrechnung",
+    "workDone": "Arbeit fertig",
+    "leftToBill": "Noch abzurechnen",
+    "overSum": "Über der Auftragssumme",
+    "settleWork": "Leistungsstand"
   },
   "reportLogo": {
     "title": "Berichtslogo",

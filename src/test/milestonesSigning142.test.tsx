@@ -70,7 +70,12 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
   const button = (text: string) => [...node.querySelectorAll('button')].find(b => b.textContent === text)!;
   const text = (el: Element | null | undefined) => (el?.textContent ?? '').replace(/\s/g, ' ').trim();
   const termTab = (number: number) => [...node.querySelectorAll<HTMLButtonElement>('[role="tab"]:not([data-tab])')][number];
-  const payBy = () => node.querySelector<HTMLSelectElement>('.exec-pay select')!;
+  /** How the client pays: the two choices on one line. */
+  const payBy = () => {
+    const radios = [...node.querySelectorAll<HTMLInputElement>('.exec-pay input[type="radio"]')];
+    return { value: radios.find(radio => radio.checked)?.value, disabled: radios.every(radio => radio.disabled) };
+  };
+  const choosePay = (by: 'work' | 'milestones') => act(async () => node.querySelector<HTMLInputElement>(`.exec-pay input[value="${by}"]`)!.click());
   const more = (row: number) => rows()[row].querySelector<HTMLButtonElement>('.exec-item-more');
   const rows = () => [...node.querySelectorAll<HTMLLIElement>('.exec-milestones li')];
   const tick = (row: number) => rows()[row].querySelector<HTMLInputElement>('input[type="checkbox"]')!;
@@ -104,7 +109,7 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     expect(node.querySelector('[data-tab="milestones"]')).toBeNull();
     expect(payBy().value).toBe('work');
     expect(node.querySelector('.exec-milestones')).toBeNull();
-    await choose(payBy(), 'milestones');
+    await choosePay('milestones');
     // The choice brings the first part along, in one step, with the cursor in its name.
     expect(execution()).toMatchObject({ settleBy: 'milestones', milestones: [{ description: '', percent: 0 }] });
     expect(document.activeElement).toBe(inputs(0)[0]);
@@ -146,11 +151,11 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     expect(rows().map(row => row.querySelector<HTMLInputElement>('input.exec-item-name')?.value)).toEqual(['Bij opdracht', 'Begane grondvloer gereed', 'Ruwbouw gereed', 'Oplevering']);
     expect(left()).toEqual(['Totaal', '100%', '€ 8.400,00']);
     expect(node.querySelector('.exec-panel-note')).toBeNull();
-    await choose(payBy(), 'work');
+    await choosePay('work');
     expect(execution().settleBy).toBeUndefined();
     expect(execution().milestones).toHaveLength(4);
     expect(node.querySelector('.exec-milestones')).toBeNull();
-    await choose(payBy(), 'milestones');
+    await choosePay('milestones');
     expect(execution()).toMatchObject({ settleBy: 'milestones' });
     expect(execution().milestones).toHaveLength(4);
   });
@@ -213,12 +218,12 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
 
   it('changing how the client pays asks first when it changes another open term too', async () => {
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
-    await choose(payBy(), 'milestones');
+    await choosePay('milestones');
     expect(confirm).toHaveBeenCalledOnce();
     expect(execution().settleBy).toBeUndefined();
     expect(payBy().value).toBe('work');
     await act(async () => s().setSchedule({ execution: { terms: [twoTerms.terms[0]] } }));
-    await choose(payBy(), 'milestones');
+    await choosePay('milestones');
     expect(confirm).toHaveBeenCalledOnce();
     expect(execution().settleBy).toBe('milestones');
   });

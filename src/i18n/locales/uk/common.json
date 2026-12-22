@@ -560,7 +560,6 @@
     "howPaid": "Як платить замовник?",
     "payByWork": "За станом робіт",
     "payInParts": "Фіксованими частинами (віхи)",
-    "payInPartsHint": "Наприклад, 30% на початку і 70% під час здачі.",
     "milestoneReached": "{{milestone}}: досягнуто в цьому акті",
     "shareDone": "готово {{percent}}",
     "dividedLeft": "Залишилося розподілити",
@@ -600,7 +599,12 @@
     "milestones": "Віхи",
     "reachedIn": "Досягнуто",
     "agreed": "Узгоджено",
-    "calculation": "Розрахунок"
+    "calculation": "Розрахунок",
+    "settle": "Розрахунок",
+    "workDone": "Виконано робіт",
+    "leftToBill": "Залишилось виставити",
+    "overSum": "Понад договірну ціну",
+    "settleWork": "Хід робіт"
   },
   "reportLogo": {
     "title": "Логотип у звіті",

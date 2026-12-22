@@ -560,7 +560,6 @@
     "howPaid": "İşveren nasıl ödüyor?",
     "payByWork": "İşin ilerleyişine göre",
     "payInParts": "Sabit ödemelerle (kilometre taşları)",
-    "payInPartsHint": "Örneğin başlangıçta %30, teslimde %70.",
     "milestoneReached": "{{milestone}}: bu hakedişte ulaşıldı",
     "shareDone": "{{percent}} tamamlandı",
     "dividedLeft": "Dağıtılacak kalan",
@@ -600,7 +599,12 @@
     "milestones": "Kilometre taşları",
     "reachedIn": "Ulaşıldı",
     "agreed": "Anlaşılan",
-    "calculation": "Hesaplama"
+    "calculation": "Hesaplama",
+    "settle": "Faturalama",
+    "workDone": "Tamamlanan iş",
+    "leftToBill": "Faturalanacak kalan",
+    "overSum": "Sözleşme bedelinin üzerinde",
+    "settleWork": "İşin ilerlemesi"
   },
   "reportLogo": {
     "title": "Rapor logosu",

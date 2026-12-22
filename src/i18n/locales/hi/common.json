@@ -560,7 +560,6 @@
     "howPaid": "ग्राहक भुगतान कैसे करता है?",
     "payByWork": "काम की प्रगति के अनुसार",
     "payInParts": "निश्चित भागों में (माइलस्टोन)",
-    "payInPartsHint": "जैसे शुरुआत पर 30% और काम सौंपने पर 70%।",
     "milestoneReached": "{{milestone}}: इस किस्त में हासिल हुआ",
     "shareDone": "{{percent}} पूरा",
     "dividedLeft": "बाँटना बाकी",
@@ -600,7 +599,12 @@
     "milestones": "माइलस्टोन",
     "reachedIn": "हासिल",
     "agreed": "सहमत",
-    "calculation": "गणना"
+    "calculation": "गणना",
+    "settle": "बिलिंग",
+    "workDone": "कार्य पूर्ण",
+    "leftToBill": "बिल करना शेष",
+    "overSum": "ठेका राशि से अधिक",
+    "settleWork": "कार्य की प्रगति"
   },
   "reportLogo": {
     "title": "रिपोर्ट लोगो",

@@ -560,7 +560,6 @@
     "howPaid": "کارفرما چگونه پرداخت می‌کند؟",
     "payByWork": "بر اساس پیشرفت کار",
     "payInParts": "در قسط‌های ثابت (رویدادهای کلیدی)",
-    "payInPartsHint": "مثلاً ۳۰٪ در شروع و ۷۰٪ هنگام تحویل.",
     "milestoneReached": "{{milestone}}: محقق‌شده در این صورت‌وضعیت",
     "shareDone": "{{percent}} انجام‌شده",
     "dividedLeft": "مانده برای تقسیم",
@@ -600,7 +599,12 @@
     "milestones": "رویدادهای کلیدی",
     "reachedIn": "محقق‌شده",
     "agreed": "توافق‌شده",
-    "calculation": "محاسبه"
+    "calculation": "محاسبه",
+    "settle": "صورت‌حساب",
+    "workDone": "کار انجام‌شده",
+    "leftToBill": "باقی‌مانده برای صورت‌حساب",
+    "overSum": "بیش از مبلغ پیمان",
+    "settleWork": "پیشرفت کار"
   },
   "reportLogo": {
     "title": "نشان گزارش",

@@ -561,7 +561,6 @@
     "howPaid": "Cum plătește clientul?",
     "payByWork": "După stadiul lucrărilor",
     "payInParts": "În părți fixe (jaloane)",
-    "payInPartsHint": "De exemplu 30% la început și 70% la recepție.",
     "milestoneReached": "{{milestone}}: atins în această situație",
     "shareDone": "{{percent}} realizat",
     "dividedLeft": "Rest de repartizat",
@@ -601,7 +600,12 @@
     "milestones": "Jaloane",
     "reachedIn": "Atins",
     "agreed": "Convenite",
-    "calculation": "Calcul"
+    "calculation": "Calcul",
+    "settle": "Facturare",
+    "workDone": "Lucrări executate",
+    "leftToBill": "Rămas de facturat",
+    "overSum": "Peste valoarea contractului",
+    "settleWork": "Stadiul lucrărilor"
   },
   "reportLogo": {
     "title": "Logo raport",

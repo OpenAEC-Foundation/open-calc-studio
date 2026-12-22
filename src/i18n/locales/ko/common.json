@@ -560,7 +560,6 @@
     "howPaid": "발주자는 어떻게 지급하나요?",
     "payByWork": "공사 진행 상태에 따라",
     "payInParts": "정해진 비율로 나누어(마일스톤)",
-    "payInPartsHint": "예: 착공 시 30%, 준공 시 70%.",
     "milestoneReached": "{{milestone}}: 이번 기성에서 달성",
     "shareDone": "{{percent}} 완료",
     "dividedLeft": "미배분",
@@ -600,7 +599,12 @@
     "milestones": "마일스톤",
     "reachedIn": "달성",
     "agreed": "합의됨",
-    "calculation": "계산"
+    "calculation": "계산",
+    "settle": "청구 방식",
+    "workDone": "공사 진행률",
+    "leftToBill": "미청구 금액",
+    "overSum": "도급금액 초과",
+    "settleWork": "기성고"
   },
   "reportLogo": {
     "title": "보고서 로고",

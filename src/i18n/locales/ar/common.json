@@ -564,7 +564,6 @@
     "howPaid": "كيف يدفع العميل؟",
     "payByWork": "بحسب تقدّم العمل",
     "payInParts": "على دفعات ثابتة (معالم رئيسية)",
-    "payInPartsHint": "مثلًا 30% عند البدء و70% عند التسليم.",
     "milestoneReached": "{{milestone}}: تحقق في هذا المستخلص",
     "shareDone": "أُنجز {{percent}}",
     "dividedLeft": "المتبقي للتوزيع",
@@ -604,7 +603,12 @@
     "milestones": "المعالم الرئيسية",
     "reachedIn": "تحقق",
     "agreed": "المعتمدة",
-    "calculation": "الحساب"
+    "calculation": "الحساب",
+    "settle": "الفوترة",
+    "workDone": "العمل المنجز",
+    "leftToBill": "المتبقي للفوترة",
+    "overSum": "فوق قيمة العقد",
+    "settleWork": "تقدم العمل"
   },
   "reportLogo": {
     "title": "شعار التقرير",

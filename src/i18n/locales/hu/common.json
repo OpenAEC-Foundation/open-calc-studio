@@ -560,7 +560,6 @@
     "howPaid": "Hogyan fizet a megrendelő?",
     "payByWork": "A munka állása szerint",
     "payInParts": "Rögzített részletekben (mérföldkövek)",
-    "payInPartsHint": "Például 30% kezdéskor és 70% átadáskor.",
     "milestoneReached": "{{milestone}}: ebben a részszámlában teljesült",
     "shareDone": "{{percent}} kész",
     "dividedLeft": "Még felosztandó",
@@ -600,7 +599,12 @@
     "milestones": "Mérföldkövek",
     "reachedIn": "Elérve",
     "agreed": "Elfogadva",
-    "calculation": "Számítás"
+    "calculation": "Számítás",
+    "settle": "Számlázás",
+    "workDone": "Elkészült munka",
+    "leftToBill": "Még számlázandó",
+    "overSum": "A vállalási ár felett",
+    "settleWork": "Munka állása"
   },
   "reportLogo": {
     "title": "Jelentés logója",

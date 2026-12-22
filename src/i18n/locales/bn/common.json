@@ -560,7 +560,6 @@
     "howPaid": "ক্লায়েন্ট কীভাবে পরিশোধ করেন?",
     "payByWork": "কাজের অগ্রগতি অনুযায়ী",
     "payInParts": "নির্দিষ্ট অংশে (মাইলফলক)",
-    "payInPartsHint": "যেমন শুরুতে ৩০% এবং হস্তান্তরে ৭০%।",
     "milestoneReached": "{{milestone}}: এই কিস্তিতে অর্জিত",
     "shareDone": "{{percent}} সম্পন্ন",
     "dividedLeft": "ভাগ করা বাকি",
@@ -600,7 +599,12 @@
     "milestones": "মাইলফলক",
     "reachedIn": "অর্জিত",
     "agreed": "সম্মত",
-    "calculation": "হিসাব"
+    "calculation": "হিসাব",
+    "settle": "বিলিং",
+    "workDone": "কাজ সম্পন্ন",
+    "leftToBill": "বিল করা বাকি",
+    "overSum": "চুক্তিমূল্যের বেশি",
+    "settleWork": "কাজের অগ্রগতি"
   },
   "reportLogo": {
     "title": "রিপোর্ট লোগো",

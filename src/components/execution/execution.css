@@ -229,18 +229,19 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 .exec-panel .exec-panel-pay { margin-top: 12px; font-size: var(--oa-size-body); font-weight: var(--oa-weight-semibold); }
 .exec-panel-pay > strong { font: var(--oa-weight-semibold) 22px / 1.2 var(--oa-font-numbers); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .exec-panel .exec-panel-excl { margin-top: 2px; color: var(--oa-text-secondary); }
+.exec-panel .exec-panel-excl.exec-over { color: var(--oa-warning); }
 .exec-panel-excl > :last-child { font-family: var(--oa-font-numbers); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .exec-panel-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .exec-panel-actions > .oa-button { flex: 1 1 0; justify-content: center; white-space: nowrap; }
 
 .right-panel-body.exec-panel-body { padding: 0; }
 /* How the client pays decides what stands under it. */
-.exec-pay { padding: 8px 12px; }
-.exec-pay > label { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
-.exec-pay > label > span { color: var(--oa-text-secondary); }
-.exec-pay select { flex: 1 1 180px; min-width: 0; font-size: var(--oa-size-label); }
+.exec-pay { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 9px 12px; }
+.exec-pay > span { color: var(--oa-text-secondary); }
+.exec-pay > label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.exec-pay input { width: 14px; height: 14px; margin: 0; accent-color: var(--oa-accent); cursor: inherit; }
 /* Locked, but still what the figures under it go by. */
-.exec-pay select.oa-field:disabled { color: var(--oa-text-secondary); opacity: 1; }
+.exec-pay > label:has(:disabled) { cursor: default; }
 
 /* A heading with what its part comes to, on the band of a chapter row. */
 .exec-panel .exec-section-head { min-height: 30px; padding: 4px 12px; border-top: 1px solid var(--oa-border); background: var(--oa-hover); color: var(--oa-text); font-size: var(--oa-size-label); font-weight: var(--oa-weight-semibold); text-align: start; }

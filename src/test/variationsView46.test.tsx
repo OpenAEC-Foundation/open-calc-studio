@@ -110,13 +110,21 @@ describe('variation orders in the execution view (issue #46)', () => {
     expect(open()).toEqual([['orders', 'true'], ['calculation', 'false']]);
   });
 
-  it('the amount to pay stands on top; with VAT in the estimate it is the one incl. VAT, with the other under it', async () => {
+  it('the amount to pay stands on top, with what is left to bill and how far the work is; with VAT it is the one incl. VAT, with the other under it', async () => {
     const top = () => [...node.querySelectorAll('.exec-answer > .exec-panel-pay, .exec-answer > .exec-panel-excl')].map(plain);
     // 2500 of the 8000 direct done, at 8400 for the whole.
-    expect(top()).toEqual(['Te betalen excl. BTW€ 2.625,00']);
+    expect(top()).toEqual(['Te betalen excl. BTW€ 2.625,00', 'Nog te factureren€ 5.775,00', 'Werk gereed31,3%']);
     await act(async () => s().setItems([...sampleItems(), makeCostItem({ id: 'vat', description: 'BTW', rowType: 'staart_btw', depth: 0, parentId: null, staartPercentage: 21 })]));
-    expect(top()).toEqual(['Te betalen incl. BTW€ 3.176,25', 'Te betalen excl. BTW€ 2.625,00']);
+    expect(top().slice(0, 2)).toEqual(['Te betalen incl. BTW€ 3.176,25', 'Te betalen excl. BTW€ 2.625,00']);
     expect(lines().pop()).toEqual(['Te betalen incl. BTW', '€ 3.176,25']);
+  });
+
+  it('more work done than the contract holds: the top says by how much, in place of what is left to bill', async () => {
+    const top = () => [...node.querySelectorAll('.exec-answer > .exec-panel-excl')].map(plain);
+    // 200 of the 100 m² of post a: 10000 of the 8000 direct, so 10500 on the 8400 agreed.
+    await act(async () => s().setSchedule({ execution: { terms: [{ ...oneTerm.terms[0], quantities: { a: 200 } }] } }));
+    expect(top()).toEqual(['Boven de aanneemsom€ 2.100,00', 'Werk gereed125%']);
+    expect(node.querySelector('.exec-answer > .exec-over')).not.toBeNull();
   });
 
   it('a tick says the client agreed today; a locked term shows only what counted in it, to read', async () => {
@@ -209,12 +217,12 @@ describe('variation orders in the execution view (issue #46)', () => {
     expect(amount().getAttribute('aria-invalid')).toBe('true');
     expect(execution().variations![0].amount).toBe(-430);
     await type(amount(), '');
-    expect(work().title).toContain('welk werk vervalt');
+    expect(plain(rows()[0].querySelector('.exec-item-hint'))).toContain('welk werk vervalt');
     // Chapters and posts, the posts set in.
     expect([...work().options].map(option => option.textContent)).toEqual(['geen, bedrag in één keer', '21 BETONWERK', '\u200321.10 Wand beton', '\u200321.20 Vloer beton', '90 MEERWERK', '\u200390.10 Extra wand']);
     await choose(work(), 'b');
     expect(execution().variations![0]).toMatchObject({ less: true, droppedId: 'b' });
-    expect(work().title).toBe('');
+    expect(rows()[0].querySelector('.exec-item-hint')).toBeNull();
     // 2000 of the 8000 direct, at 8400 for the whole.
     expect(amount().placeholder).toBe('-2.100,00');
     await type(date(), '2026-10-20');
@@ -350,11 +358,11 @@ describe('variation orders in the execution view (issue #46)', () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true);
     await openOrders();
     await act(async () => button('Meerwerk')!.click());
-    expect(work().title).toContain('Anders telt het dubbel.');
+    expect(plain(rows()[0].querySelector('.exec-item-hint'))).toContain('Anders telt het dubbel.');
     // Not agreed yet: the tick says what it is for.
     expect(rows()[0].querySelector<HTMLInputElement>('input[type="checkbox"]')!.title).toBe('Vink het aan zodra de opdrachtgever akkoord is. Pas dan telt het mee.');
     await choose(work(), 'h2');
-    expect(work().title).toBe('');
+    expect(rows()[0].querySelector('.exec-item-hint')).toBeNull();
   });
 
   it('Ctrl+Z and Ctrl+Y in the date step through the changes of the app, unless a date is half typed', async () => {

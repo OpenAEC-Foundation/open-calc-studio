@@ -624,7 +624,6 @@
     "howPaid": "How does the client pay?",
     "payByWork": "By the state of the work",
     "payInParts": "In fixed parts (milestones)",
-    "payInPartsHint": "For example 30% at the start and 70% on completion.",
     "milestoneReached": "{{milestone}}: reached in this term",
     "shareDone": "{{percent}} complete",
     "dividedLeft": "Left to divide",
@@ -664,7 +663,12 @@
     "milestones": "Milestones",
     "reachedIn": "Reached",
     "agreed": "Agreed",
-    "calculation": "Calculation"
+    "calculation": "Calculation",
+    "settle": "Bill by",
+    "workDone": "Work complete",
+    "leftToBill": "Still to bill",
+    "overSum": "Above the contract sum",
+    "settleWork": "Work done"
   },
   "reportLogo": {
     "title": "Report logo",

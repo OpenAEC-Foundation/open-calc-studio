@@ -560,7 +560,6 @@
     "howPaid": "Come paga il committente?",
     "payByWork": "In base all'avanzamento dei lavori",
     "payInParts": "In quote fisse (milestone)",
-    "payInPartsHint": "Per esempio 30% all'inizio e 70% a fine lavori.",
     "milestoneReached": "{{milestone}}: raggiunta in questo stato",
     "shareDone": "{{percent}} eseguito",
     "dividedLeft": "Da ripartire",
@@ -600,7 +599,12 @@
     "milestones": "Milestone",
     "reachedIn": "Raggiunta",
     "agreed": "Concordate",
-    "calculation": "Calcolo"
+    "calculation": "Calcolo",
+    "settle": "Fatturazione",
+    "workDone": "Lavori eseguiti",
+    "leftToBill": "Ancora da fatturare",
+    "overSum": "Oltre l'importo contrattuale",
+    "settleWork": "Avanzamento lavori"
   },
   "reportLogo": {
     "title": "Logo del report",

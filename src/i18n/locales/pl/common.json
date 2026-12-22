@@ -562,7 +562,6 @@
     "howPaid": "Jak płaci zamawiający?",
     "payByWork": "Według stanu robót",
     "payInParts": "W stałych częściach (kamienie milowe)",
-    "payInPartsHint": "Na przykład 30% na początku i 70% przy odbiorze.",
     "milestoneReached": "{{milestone}}: osiągnięto w tym etapie",
     "shareDone": "wykonano {{percent}}",
     "dividedLeft": "Pozostało do podziału",
@@ -602,7 +601,12 @@
     "milestones": "Kamienie milowe",
     "reachedIn": "Osiągnięty",
     "agreed": "Uzgodnione",
-    "calculation": "Obliczenie"
+    "calculation": "Obliczenie",
+    "settle": "Rozliczenie",
+    "workDone": "Wykonane prace",
+    "leftToBill": "Pozostało do zafakturowania",
+    "overSum": "Ponad wartość umowy",
+    "settleWork": "Postęp prac"
   },
   "reportLogo": {
     "title": "Logo w raporcie",

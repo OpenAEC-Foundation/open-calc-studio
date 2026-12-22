@@ -561,7 +561,6 @@
     "howPaid": "ລູກຄ້າຈ່າຍເງິນແນວໃດ?",
     "payByWork": "ຕາມຄວາມຄືບໜ້າຂອງວຽກ",
     "payInParts": "ເປັນສ່ວນຄົງທີ່ (ຫຼັກໝາຍ)",
-    "payInPartsHint": "ຕົວຢ່າງ 30% ຕອນເລີ່ມວຽກ ແລະ 70% ຕອນມອບວຽກ.",
     "milestoneReached": "{{milestone}}: ບັນລຸໃນງວດນີ້",
     "shareDone": "ສຳເລັດ {{percent}}",
     "dividedLeft": "ຍັງບໍ່ໄດ້ແບ່ງ",
@@ -601,7 +600,12 @@
     "milestones": "ຫຼັກໝາຍ",
     "reachedIn": "ບັນລຸ",
     "agreed": "ຕົກລົງແລ້ວ",
-    "calculation": "ການຄິດໄລ່"
+    "calculation": "ການຄິດໄລ່",
+    "settle": "ການເກັບເງິນ",
+    "workDone": "ວຽກສຳເລັດ",
+    "leftToBill": "ຍັງຕ້ອງເກັບເງິນ",
+    "overSum": "ເກີນມູນຄ່າສັນຍາ",
+    "settleWork": "ຄວາມຄືບໜ້າຂອງວຽກ"
   },
   "reportLogo": {
     "title": "ໂລໂກ້ບົດລາຍງານ",

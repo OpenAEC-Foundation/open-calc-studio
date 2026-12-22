@@ -594,7 +594,6 @@
     "howPaid": "Hoe betaalt de opdrachtgever?",
     "payByWork": "Naar de stand van het werk",
     "payInParts": "In vaste delen (mijlpalen)",
-    "payInPartsHint": "Bijvoorbeeld 30% bij start en 70% bij oplevering.",
     "milestoneReached": "{{milestone}}: bereikt in deze termijn",
     "shareDone": "{{percent}} gereed",
     "dividedLeft": "Nog te verdelen",
@@ -634,7 +633,12 @@
     "milestones": "Mijlpalen",
     "reachedIn": "Bereikt",
     "agreed": "Akkoord",
-    "calculation": "Berekening"
+    "calculation": "Berekening",
+    "settle": "Afrekenen",
+    "workDone": "Werk gereed",
+    "leftToBill": "Nog te factureren",
+    "overSum": "Boven de aanneemsom",
+    "settleWork": "Stand van het werk"
   },
   "reportLogo": {
     "title": "Rapport-logo",

@@ -984,7 +984,7 @@ export const ExecutionView: React.FC = () => {
           </table>
         </div>
         {certificate && (
-          <TermPanel key={term.id} execution={execution} term={term} title={t('execution.term', { number: termNumber })} subtitle={periodAndName(term)} numbers={numbers} certificate={certificate} chapters={chapters} contractSum={level.contractSum} estimated={estimated}
+          <TermPanel key={term.id} execution={execution} term={term} title={t('execution.term', { number: termNumber })} subtitle={periodAndName(term)} numbers={numbers} certificate={certificate} chapters={chapters} contractSum={level.contractSum} workShare={levelShare(level)} estimated={estimated}
             agreed={level.variations} orders={orders || null} showOrders={showOrders} paidByTable={paidByTable} blocked={locked ? (unlockable ? '' : t('execution.unlockLaterFirst')) : frozen ? t('execution.unlockLaterFirst') : ''} money={moneyKeepZero}
             onMilestones={(milestones) => commitExecution(setMilestones(storedExecution(), milestones))}
             onReach={(milestoneId, reached) => commitExecution(reachMilestone(storedExecution(), milestoneId, reached ? term.id : null))}
