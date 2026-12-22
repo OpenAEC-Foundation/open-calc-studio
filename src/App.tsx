@@ -91,7 +91,7 @@ import "./components/layout/WorkspaceShell.css";
 async function openSampleBudget(): Promise<void> {
   const parsed = deserializeProject(await loadSampleBudgetText(i18next.language || 'en'));
   const store = useAppStore.getState();
-  store.addDocument({ id: crypto.randomUUID(), filePath: null, fileName: i18next.t('app.sampleBudget'), isModified: false, items: parsed.items, schedule: parsed.schedule });
+  store.addDocument({ id: crypto.randomUUID(), filePath: null, fileName: i18next.t('app.sampleBudget'), isModified: false, untouchedSample: true, items: parsed.items, schedule: parsed.schedule });
   if (parsed.companyInfo) store.setCompanyInfo(parsed.companyInfo);
   if (parsed.spreadsheets?.sheets) store.setSubSheets(parsed.spreadsheets.sheets);
 }
@@ -514,11 +514,12 @@ function App() {
   return (
     <div className="oa-app calc-studio-shell">
       <HostFileDialog />
-      <RecoveryBar />
       {activeDialog === 'priceUpdates' && <PriceUpdateDialog />}
       {activeDialog === 'revisions' && <RevisionDialog />}
-      {hostError && <div className="oa-banner" role="alert">{hostError}</div>}
       {!hostedPresentation && <TitleBar onSettingsClick={() => setSettingsOpen(true)} onFeedbackClick={() => setFeedbackOpen(true)} />}
+      {/* Onder de titelbalk: het Bestand-menu en Help beginnen vast op 32px en liepen anders door de titelbalk heen. */}
+      <RecoveryBar />
+      {hostError && <div className="oa-banner" role="alert">{hostError}</div>}
       <Ribbon onFileTabClick={() => setBackstageOpen(true)} />
       <FileTabBar />
       {isDetachedWindow && (
