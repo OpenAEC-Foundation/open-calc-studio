@@ -409,11 +409,14 @@ function DirectCostsCard() {
 /** Overheads calculated on the direct costs without provisional sums and subcontracting (labour, material, equipment). */
 const COST_COLUMN_TYPES = ['staart_abk', 'staart_garanties', 'staart_wvpm'];
 /**
- * Markups that can be on the direct costs or on the amount above them
- * (CostItem.staartBasis). The overhead on subcontracting is always on the
- * subcontracting itself.
+ * Every markup can leave out or count the markups above it (CostItem.staartBasis).
+ * Counting them is the default, except for the overhead on subcontracting: that one
+ * is on the subcontracting alone until the person chooses otherwise.
  */
-const hasBaseChoice = (item: CostItem) => isMarkupRow(item) && item.rowType !== 'staart_ak_oa';
+const isFlat = (item: CostItem) =>
+  item.rowType === 'staart_ak_oa' ? item.staartBasis !== 'cumulatief' : item.staartBasis === 'kostprijs';
+const basisFor = (item: CostItem, flat: boolean): 'cumulatief' | 'kostprijs' | null =>
+  item.rowType === 'staart_ak_oa' ? (flat ? null : 'cumulatief') : (flat ? 'kostprijs' : null);
 
 type StaartRow =
   | { kind: 'lead'; key: string; label: string; total: number }
@@ -545,7 +548,7 @@ function StaartFullScreen() {
 
   const handleBaseChange = (item: CostItem, value: string) => {
     pushHistory(items, t('grid:undo.markupBase'));
-    updateItem(item.id, 'staartBasis', value === 'kostprijs' ? 'kostprijs' : null);
+    updateItem(item.id, 'staartBasis', basisFor(item, value === 'kostprijs'));
   };
 
   // What each markup would be calculated on, either way: its own amount for the base it has
@@ -553,11 +556,11 @@ function StaartFullScreen() {
   const baseAmounts = useMemo(() => {
     const out = new Map<string, { flat: number; stacked: number }>();
     for (const item of scopedItems) {
-      if (!item.rowType.startsWith('staart_') || !hasBaseChoice(item)) continue;
-      const flat = item.staartBasis === 'kostprijs';
+      if (!isMarkupRow(item)) continue;
+      const flat = isFlat(item);
       const own = item.staartItemBreakdown?.bedrag ?? 0;
       const other = computeStaartItemBreakdowns(
-        scopedItems.map(i => (i.id === item.id ? { ...i, staartBasis: flat ? null : 'kostprijs' as const } : i)),
+        scopedItems.map(i => (i.id === item.id ? { ...i, staartBasis: basisFor(item, !flat) } : i)),
       ).find(i => i.id === item.id)?.staartItemBreakdown?.bedrag ?? 0;
       out.set(item.id, flat ? { flat: own, stacked: other } : { flat: other, stacked: own });
     }
@@ -565,10 +568,12 @@ function StaartFullScreen() {
   }, [scopedItems]);
   /**
    * The costs a markup is calculated on, in words. The overheads on the cost columns
-   * leave provisional sums and subcontracting out; the other markups take all direct costs.
+   * leave provisional sums and subcontracting out, the overhead on subcontracting takes only
+   * that; the other markups take all direct costs.
    */
   const baseCosts = (item: CostItem) =>
-    COST_COLUMN_TYPES.includes(item.rowType) ? t('grid:staart.baseOwnCosts') : t('wpcalc.directCosts');
+    item.rowType === 'staart_ak_oa' ? t('grid:resourceNames.onderaannemingTotal')
+      : COST_COLUMN_TYPES.includes(item.rowType) ? t('grid:staart.baseOwnCosts') : t('wpcalc.directCosts');
   /** The two choices, short: those costs without or with the markups above. The amount says the rest. */
   const baseChoice = (stacked: boolean) => t(stacked ? 'grid:staart.baseWithAbove' : 'grid:staart.baseWithoutAbove');
   const baseOption = (item: CostItem, stacked: boolean) => {
@@ -781,7 +786,7 @@ function StaartFullScreen() {
         }
         // A markup (#189): its own name, its place in the order and what it is calculated on.
         const name = plainLabel(item.description);
-        const flat = item.staartBasis === 'kostprijs';
+        const flat = isFlat(item);
         const dropClass = drop?.id === item.id && dragId !== item.id ? ` hm-drop-${drop.position}` : '';
         return (
           <tr key={r.key} data-markup-row={item.id} className={`hm-in hm-markup${dragId === item.id ? ' hm-dragging' : ''}${dropClass}`}>
@@ -821,23 +826,21 @@ function StaartFullScreen() {
             </td>
             <td className="hm-num">{pctInput(item)}</td>
             <td className="hm-num hm-muted">
-              {hasBaseChoice(item) ? (
-                // The amount is the list: point at it to choose what the markup is calculated on.
-                // The list itself is invisible; it names each base and the amount that goes with it.
-                <span className="hm-base">
-                  {base(item) || dash}
-                  <select
-                    className="hm-base-select"
-                    title={`${t('grid:staart.baseTitle')}: ${baseCosts(item)} · ${baseChoice(!flat)}`}
-                    value={flat ? 'kostprijs' : 'cumulatief'}
-                    aria-label={`${t('grid:staart.baseTitle')}: ${name}`}
-                    onChange={e => handleBaseChange(item, e.target.value)}
-                  >
-                    <option value="kostprijs">{baseOption(item, false)}</option>
-                    <option value="cumulatief">{baseOption(item, true)}</option>
-                  </select>
-                </span>
-              ) : base(item)}
+              {/* The amount is the list: point at it to choose what the markup is calculated on. */}
+              {/* The list itself is invisible; it names each base and the amount that goes with it. */}
+              <span className="hm-base">
+                {base(item) || dash}
+                <select
+                  className="hm-base-select"
+                  title={`${t('grid:staart.baseTitle')}: ${baseCosts(item)} · ${baseChoice(!flat)}`}
+                  value={flat ? 'kostprijs' : 'cumulatief'}
+                  aria-label={`${t('grid:staart.baseTitle')}: ${name}`}
+                  onChange={e => handleBaseChange(item, e.target.value)}
+                >
+                  <option value="kostprijs">{baseOption(item, false)}</option>
+                  <option value="cumulatief">{baseOption(item, true)}</option>
+                </select>
+              </span>
             </td>
             <td className="hm-num">{amount(item.total)}</td>
           </tr>

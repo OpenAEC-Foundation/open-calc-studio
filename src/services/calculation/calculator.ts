@@ -683,8 +683,13 @@ export function computeStaartItemBreakdowns(items: CostItem[]): CostItem[] {
 
     switch (item.rowType) {
       case 'staart_ak_oa': {
-        const v = running.onderaanneming * pct;
-        bd = { ...bd, onderaanneming: v, bedrag: running.onderaanneming, subtotaal: v };
+        // Standaard alleen over de onderaanneming. Alleen op uitdrukkelijke keuze
+        // ('cumulatief') tellen de bedragen van de opslagen erboven mee.
+        const base = item.staartBasis === 'cumulatief'
+          ? kostprijs.onderaanneming + (cumulative - totaalKolommen)
+          : running.onderaanneming;
+        const v = base * pct;
+        bd = { ...bd, onderaanneming: v, bedrag: base, subtotaal: v };
         running.onderaanneming += v;
         cumulative += v;
         bd.totaal = cumulative;

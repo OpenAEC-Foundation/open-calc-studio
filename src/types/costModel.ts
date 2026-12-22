@@ -64,6 +64,8 @@ export interface CostItem {
    *   vorige staartregel (cascade, WPCalc-stijl).
    * - 'kostprijs': vlak over de directe kosten (BasCalc-stijl — 6/9/4% zijn
    *   dan alle drie over hetzelfde kostprijsbedrag).
+   * Uitzondering: staart_ak_oa rekent standaard (undefined) alleen over de
+   * onderaanneming; 'cumulatief' telt daar de opslagen erboven bij op.
    */
   staartBasis?: 'cumulatief' | 'kostprijs' | null;
 

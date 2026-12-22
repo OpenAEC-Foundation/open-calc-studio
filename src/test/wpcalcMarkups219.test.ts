@@ -49,6 +49,7 @@ beforeEach(() => { mdb.tables = {}; });
 describe('WpCalc file keeps the markups (#219)', () => {
   const markups = [
     m('staart_abk', 'Kantoor:', 6),
+    { ...m('staart_ak_oa', 'Onderaanneming:', 8), staartBasis: 'cumulatief' as const },
     flat(m('staart_ukk', 'Bouwplaats:', 2.125)),
     flat(m('staart_ukk', 'Kraan:', 3)),
     flat(m('staart_winst', 'Verzekering en winst:', 5)), // a name that reads as another kind
@@ -71,8 +72,8 @@ describe('WpCalc file keeps the markups (#219)', () => {
   it('puts an own markup on the direct costs above "Totaal kostprijs"', () => {
     const rows = exported(estimate(markups));
     const labels = rows.map((r) => r.label);
-    expect(labels.slice(1, 5)).toEqual(['Kantoor:', 'Bouwplaats:', 'Kraan:', 'Totaal kostprijs:']);
-    expect(rows[4].totaal).toBeCloseTo(1000 + 60 + 21.25 + 30, 6);
+    expect(labels.slice(1, 6)).toEqual(['Kantoor:', 'Onderaanneming:', 'Bouwplaats:', 'Kraan:', 'Totaal kostprijs:']);
+    expect(rows[5].totaal).toBeCloseTo(1000 + 60 + 4.8 + 21.25 + 30, 6);
   });
 
   it('keeps the order of an estimate whose overheads stand below another markup', () => {

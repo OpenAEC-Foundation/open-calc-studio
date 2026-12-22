@@ -230,14 +230,12 @@ describe('markups panel (#189)', () => {
     expect(markupNames()).toEqual(['Profit:']);
   });
 
-  it('chooses the base per markup; the overhead on subcontracting has no choice', async () => {
+  it('chooses the base per markup', async () => {
     await render([
       line(1000),
-      markup('staart_ak_oa', 'Subcontracting overhead:', 9, 0),
       markup('staart_ak', 'Overheads:', 10, 1),
       markup('staart_winst', 'Profit:', 5, 2),
     ]);
-    expect(rowOf('Subcontracting overhead').querySelector('select')).toBeNull();
     const select = rowOf('Profit').querySelector<HTMLSelectElement>('select')!;
     expect(select.value).toBe('cumulatief');
     expect(amountOf('Profit:')).toBeCloseTo(55);
@@ -254,6 +252,35 @@ describe('markups panel (#189)', () => {
     expect(byName('Profit:').staartBasis).toBe('kostprijs');
     expect(amountOf('Profit:')).toBeCloseTo(50);
     expect(rowOf('Profit').querySelector<HTMLSelectElement>('select')!.value).toBe('kostprijs');
+  });
+
+  it('counts the markups above in the overhead on subcontracting only when chosen', async () => {
+    await render([
+      line(1000),
+      { ...line(500), id: 'sub', description: 'Painter', resourceType: 'onderaannemer' },
+      markup('staart_abk', 'General overheads:', 6, 0),
+      markup('staart_ak_oa', 'Subcontracting overhead:', 10, 1),
+      markup('staart_risico', 'Risk:', 10, 2),
+    ]);
+    const select = () => rowOf('Subcontracting overhead').querySelector<HTMLSelectElement>('select')!;
+    expect(select().value).toBe('kostprijs');
+    expect(amountOf('Subcontracting overhead:')).toBeCloseTo(50);
+    expect([...select().options].map(o => o.textContent)).toEqual([
+      'Without markups above — 500.00',
+      'With markups above — 560.00',
+    ]);
+
+    const choose = (value: string) => act(async () => {
+      select().value = value;
+      select().dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    await choose('cumulatief');
+    expect(byName('Subcontracting overhead:').staartBasis).toBe('cumulatief');
+    expect(amountOf('Subcontracting overhead:')).toBeCloseTo(56);
+    expect(amountOf('Risk:')).toBeCloseTo(161.6); // over 1500 + 60 + 56
+    await choose('kostprijs');
+    expect(byName('Subcontracting overhead:').staartBasis).toBeNull();
+    expect(amountOf('Subcontracting overhead:')).toBeCloseTo(50);
   });
 
   it('keeps the list short and says on hover which costs an overhead takes', async () => {
