@@ -42,26 +42,7 @@ function mapUnitToExport(unit: string, currency: string): string {
   }
 }
 
-export function exportInschrijfstaat(
-  schedule: CostSchedule,
-  items: CostItem[],
-  companyInfo?: CompanyInfo | null,
-): ArrayBuffer {
-  // We use the xlsx library (already available as dependency)
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
-  const XLSX = (window as any).__xlsx_module;
-  if (!XLSX) {
-    // Fallback: build without xlsx — use dynamic import approach
-    throw new Error('XLSX module not available');
-  }
-
-  return buildWorkbook(XLSX, schedule, items, companyInfo);
-}
-
-/**
- * Build the workbook using the XLSX library reference.
- * This is called from the async wrapper that loads xlsx.
- */
+/** The rows of the tender schedule; `exportInschrijfstaatAsync` puts them in a workbook. */
 export function buildInschrijfstaatRows(
   schedule: CostSchedule,
   items: CostItem[],
@@ -164,15 +145,13 @@ export function buildInschrijfstaatRows(
   return rows;
 }
 
-/**
- * Export as XLSX ArrayBuffer
- */
-function buildWorkbook(
-  XLSX: any,
+/** Export as an XLSX file; xlsx is loaded on first use. */
+export async function exportInschrijfstaatAsync(
   schedule: CostSchedule,
   items: CostItem[],
   companyInfo?: CompanyInfo | null,
-): ArrayBuffer {
+): Promise<Blob> {
+  const XLSX = await import('xlsx');
   const rows = buildInschrijfstaatRows(schedule, items, companyInfo);
 
   const wb = XLSX.utils.book_new();
@@ -190,48 +169,6 @@ function buildWorkbook(
     { wch: 12 },         // H: ehpr iss
     { wch: 14 },         // I: bedr iss
     { hidden: true },    // J: hidden
-  ];
-
-  // Format number cells
-  for (let r = 13; r < rows.length; r++) {
-    const hCell = XLSX.utils.encode_cell({ r, c: 7 });
-    const iCell = XLSX.utils.encode_cell({ r, c: 8 });
-    const jCell = XLSX.utils.encode_cell({ r, c: 9 });
-    if (ws[hCell] && typeof ws[hCell].v === 'number') ws[hCell].z = '#,##0.00';
-    if (ws[iCell] && typeof ws[iCell].v === 'number') ws[iCell].z = '#,##0.00';
-    if (ws[jCell] && typeof ws[jCell].v === 'number') ws[jCell].z = '#,##0.00';
-  }
-
-  XLSX.utils.book_append_sheet(wb, ws, 'Bijlage');
-  return XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
-}
-
-/**
- * Async export function that loads xlsx dynamically
- */
-export async function exportInschrijfstaatAsync(
-  schedule: CostSchedule,
-  items: CostItem[],
-  companyInfo?: CompanyInfo | null,
-): Promise<Blob> {
-  const XLSX = await import('xlsx');
-  const rows = buildInschrijfstaatRows(schedule, items, companyInfo);
-
-  const wb = XLSX.utils.book_new();
-  const ws = XLSX.utils.aoa_to_sheet(rows);
-
-  // Set column widths
-  ws['!cols'] = [
-    { hidden: true },
-    { hidden: true },
-    { wch: 10 },
-    { wch: 40 },
-    { wch: 12 },
-    { wch: 5 },
-    { wch: 3 },
-    { wch: 12 },
-    { wch: 14 },
-    { hidden: true },
   ];
 
   // Format number cells

@@ -20,6 +20,7 @@ import { effectiveTarieven, recalculateItems } from "../../services/calculation/
 import { exportInschrijfstaatAsync } from "../../services/export/inschrijfstaatExporter";
 import { exportWpCalcFile } from "../../services/export/wpcalcExporter";
 import { outputCurrentReport } from "@/services/report/reportOutput";
+import { variantCalculatedItems } from "@/services/grid/variantTotals";
 import { isTauriEnvironment } from "../../services/file/nativeFileService";
 import {
   importCuf, importTradxml, importRsx, importRsu, importZsx, importNsx, importS01, importSufx, importBmecat, importOnlv, importGaeb,
@@ -701,8 +702,11 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
 
   if (!visible) return null;
 
+  // Een export bevat de gekozen variant, net als het grid en de rapporten.
+  const exportItems = variantCalculatedItems(items, schedule);
+
   const handleExportIfc = () => {
-    const ifc = generateIfcCostFile(schedule, items, offerte);
+    const ifc = generateIfcCostFile(schedule, exportItems, offerte);
     const blob = new Blob([ifc], { type: 'application/x-step' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -715,7 +719,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
 
   const handleExportInschrijfstaat = async () => {
     try {
-      const blob = await exportInschrijfstaatAsync(schedule, items, companyInfo);
+      const blob = await exportInschrijfstaatAsync(schedule, exportItems, companyInfo);
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -737,7 +741,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     const baseName = withoutOwnExtension(schedule.projectName || schedule.name || 'begroting');
     const defaultPath = `${baseName}.${ext}`;
 
-    const input: ExportInput = { schedule, items };
+    const input: ExportInput = { schedule, items: exportItems };
     let result: Pick<ExportResult, 'xml' | 'warnings'>;
     try {
       if (format === 'xpwe' || format === 'xc4') {
@@ -823,7 +827,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
       const { exportGaebX84, bidderFromCompany } = await import('@/services/export/gaebX84Exporter');
       // Eerst controleren wat niet aan de inschrijver ligt (fase, versie, valuta), dan pas de inschrijver vragen.
       // De waarschuwingen (geen prijs, andere hoeveelheid ...) staan dan al in hetzelfde venster, vóór Exporteren.
-      const { warnings } = exportGaebX84({ schedule, items, x83, bidder: { name: '-', street: '-', postalCode: '', city: '-' } });
+      const { warnings } = exportGaebX84({ schedule, items: exportItems, x83, bidder: { name: '-', street: '-', postalCode: '', city: '-' } });
       // An estimate without a company (an older file) offers the one from the preferences.
       setGaebExport({ x83, warnings, initial: bidderFromCompany(withCompanyDefaults(companyInfo, settings.companyDefaults)) });
     } catch (err: any) {
@@ -854,7 +858,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     onClose();
     try {
       const { exportGaebX84 } = await import('@/services/export/gaebX84Exporter');
-      const result = exportGaebX84({ schedule, items, x83: pending.x83, bidder, appVersion: __APP_VERSION__ });
+      const result = exportGaebX84({ schedule, items: exportItems, x83: pending.x83, bidder, appVersion: __APP_VERSION__ });
       const baseName = withoutOwnExtension((schedule.gaebSource?.fileName || schedule.projectName || schedule.name || 'angebot').replace(/\.x83$/i, ''));
       // Wat het venster al toonde, niet nog eens als melding na het opslaan.
       const unseen = result.warnings.filter((w) => !pending.warnings.includes(w));
@@ -867,7 +871,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
 
   const handleExportWpCalc = async () => {
     try {
-      const result = await exportWpCalcFile(schedule, items, companyInfo);
+      const result = await exportWpCalcFile(schedule, exportItems, companyInfo);
       if (result) {
         console.log('[Export] WPCalc saved to:', result.path);
         if (result.warnings.length > 0) alert(result.warnings.join('\n'));
@@ -1211,10 +1215,10 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
                 className="bs-panel-option"
                 onClick={async () => {
                   const { exportBc3, bc3MarkupsLeftOut } = await import('@/services/export/bc3Exporter');
-                  if (bc3MarkupsLeftOut(items)) {
+                  if (bc3MarkupsLeftOut(exportItems)) {
                     alert(uiText('export.bc3MarkupsLeftOut', 'The markups are not in the BC3 file. BC3 holds only one overheads percentage and one profit percentage on the direct costs; this estimate has other markups.'));
                   }
-                  exportBc3(schedule, items);
+                  exportBc3(schedule, exportItems);
                   onClose();
                 }}
               >

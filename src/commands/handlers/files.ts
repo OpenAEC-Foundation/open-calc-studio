@@ -139,8 +139,9 @@ export const fileHandlers: Handlers = {
   },
 
   'file.export': async ({ path, format, overwrite }: { path: string; format: string; overwrite?: boolean }) => {
-    const { activeDocumentId, items } = store();
+    const { activeDocumentId } = store();
     if (!activeDocumentId) fail('no estimate is open. file.new opens one.');
+    const items = countedRows();
     await checkPath(path, overwrite);
     if (format === 'ifc') return { path: (await desktop<{ outputPath: string }>('export.ifc', { outputPath: path })).outputPath };
     const { outputPath, warnings = [] } = await desktop<{ outputPath: string; warnings?: string[] }>('file.export',
