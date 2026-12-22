@@ -77,6 +77,9 @@ pub struct WpCalcStaartRow {
     pub totaal: Option<f64>,
     #[serde(default)]
     pub itemtype: i32,
+    /// Soort, plek en grondslag van de regel, voor onze eigen import (#219); leeg = niet vullen.
+    #[serde(default)]
+    pub code: String,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -426,7 +429,7 @@ fn build_ps_script(
             label: "Totaal kolommen:".into(),
             percentage: None, loon: None, materiaal: None, materieel: None,
             stelpost: None, onderaanneming: None, bedrag: Some(0.0),
-            subtotaal: None, totaal: None, itemtype: 32,
+            subtotaal: None, totaal: None, itemtype: 32, code: String::new(),
         });
 
         for (rt, label, itemtype) in staart_mapping {
@@ -439,7 +442,7 @@ fn build_ps_script(
                     stelpost: None, onderaanneming: None,
                     bedrag: Some(kostprijs),
                     subtotaal: None, totaal: Some(item.total),
-                    itemtype: *itemtype,
+                    itemtype: *itemtype, code: String::new(),
                 });
             }
         }
@@ -449,7 +452,7 @@ fn build_ps_script(
             label: "Totaal kostprijs:".into(),
             percentage: None, loon: None, materiaal: None, materieel: None,
             stelpost: None, onderaanneming: None, bedrag: Some(0.0),
-            subtotaal: None, totaal: None, itemtype: 4,
+            subtotaal: None, totaal: None, itemtype: 4, code: String::new(),
         });
 
         // Add "Totaal excl. btw.:" and "Totaalprijs incl. btw.:" rows
@@ -457,13 +460,13 @@ fn build_ps_script(
             label: "Totaal excl. btw.:".into(),
             percentage: None, loon: None, materiaal: None, materieel: None,
             stelpost: None, onderaanneming: None, bedrag: None,
-            subtotaal: None, totaal: None, itemtype: 4,
+            subtotaal: None, totaal: None, itemtype: 4, code: String::new(),
         });
         rows.push(WpCalcStaartRow {
             label: "Totaalprijs incl. btw.:".into(),
             percentage: None, loon: None, materiaal: None, materieel: None,
             stelpost: None, onderaanneming: None, bedrag: None,
-            subtotaal: None, totaal: None, itemtype: 4,
+            subtotaal: None, totaal: None, itemtype: 4, code: String::new(),
         });
 
         rows
@@ -484,7 +487,7 @@ fn build_ps_script(
             let totaal = row.totaal.unwrap_or(0.0);
 
             lines.push(format!(
-                r#"$conn.Execute("INSERT INTO staart (recnr, docnr, volgnr, itemtype, omschrijving, percentage, loon, materiaal, materieel, stelpost, onderaanneming, bedrag, subtotaal, totaal, fontstyle) VALUES ({}, {}, {}, {}, '{}', {}, {}, {}, {}, {}, {}, {}, {}, {}, 0)")"#,
+                r#"$conn.Execute("INSERT INTO staart (recnr, docnr, volgnr, itemtype, omschrijving, percentage, loon, materiaal, materieel, stelpost, onderaanneming, bedrag, subtotaal, totaal, code, fontstyle) VALUES ({}, {}, {}, {}, '{}', {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, 0)")"#,
                 staart_recnr,
                 docnr,
                 volgnr,
@@ -499,6 +502,7 @@ fn build_ps_script(
                 format_f64(bedrag),
                 format_f64(subtotaal),
                 format_f64(totaal),
+                if row.code.is_empty() { "NULL".to_string() } else { format!("'{}'", sql_escape(&row.code)) },
             ));
             staart_recnr += 1;
         }
@@ -839,6 +843,25 @@ mod tests {
         assert_eq!(d(2026, 11, 6), "11/06/2026");
         assert_eq!(d(2026, 12, 31), "12/31/2026");
         assert_eq!(d(2028, 2, 29), "02/29/2028");
+    }
+
+    /// #219: naam en kenmerk van een opslag komen in `omschrijving` en `code`.
+    #[test]
+    fn opslag_krijgt_naam_en_kenmerk() {
+        let mut request = big_request(1);
+        let row: WpCalcStaartRow = serde_json::from_value(serde_json::json!({
+            "label": "Bouwplaats 't Hof:", "percentage": 5.0, "itemtype": 1, "code": "ocs:4:staart_ukk:kostprijs"
+        }))
+        .unwrap();
+        let mut total = row.clone();
+        total.code = String::new();
+        request.schedule.staart_rows = Some(vec![row, total]);
+        let script = build_ps_script("C:\\x\\doel.calc", &request);
+        let lines: Vec<&str> = script.lines().filter(|l| l.contains("INSERT INTO staart")).collect();
+        assert_eq!(lines.len(), 2);
+        assert!(lines[0].contains("'Bouwplaats ''t Hof:'"), "{}", lines[0]);
+        assert!(lines[0].ends_with(", 'ocs:4:staart_ukk:kostprijs', 0)\")"), "{}", lines[0]);
+        assert!(lines[1].ends_with(", NULL, 0)\")"), "{}", lines[1]);
     }
 
     /// Knownbug 273: het valutateken komt in `calculaties.valuta` (twee tekens breed).

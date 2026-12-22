@@ -396,6 +396,8 @@ export interface StagartRow {
   subtotaal: number | null;
   totaal: number | null;
   itemtype: number;
+  /** WpCalc export only: the kind, place and base of the row (#219), see staartCode.ts. */
+  code?: string;
 }
 
 /** Per-staart-row breakdown computed live by calculator.

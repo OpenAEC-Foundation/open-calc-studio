@@ -33,7 +33,10 @@
     {
       "identifier": "fs:scope",
       "allow": [
-        { "path": "**" }
+        { "path": "**" },
+        { "path": "$APPDATA" },
+        { "path": "$APPDATA/price-libraries.json" },
+        { "path": "$APPDATA/price-libraries.json.bak" }
       ]
     },
     "store:default",
