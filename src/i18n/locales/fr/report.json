@@ -71,7 +71,7 @@
     "from": "à partir du {{date}}",
     "totalDirect": "Total · Coûts directs",
     "basisDirect": "Les montants sont la valeur des travaux exécutés aux prix de l'estimation, hors majorations.",
-    "basisContract": "Les montants sont la valeur des travaux exécutés au niveau du montant du marché, HT : les majorations sont réparties sur les postes au prorata.",
+    "basisContract": "Les montants sont la valeur des travaux exécutés au niveau du montant du marché, HT{{taxName, tax:__optional__}} : les majorations sont réparties sur les postes au prorata.",
     "missing": "{{number}} poste(s) avec des quantités saisies ne figurent plus dans cette estimation et ne sont pas comptés dans les montants.",
     "none": "Il n'y a pas encore de situation. Créez-en une dans Exécution.",
     "noPosts": "Cette estimation n'a pas encore de postes.",

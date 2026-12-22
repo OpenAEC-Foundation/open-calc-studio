@@ -159,12 +159,15 @@ export const TermPanel: React.FC<{
               ))}
             </dl>
           ))}
-          {/* Who signs is part of the contract data; the way there stands where it is needed. */}
-          <button type="button" className="oa-button oa-button--quiet oa-button--compact exec-panel-link" onClick={() => setContractOpen(true)}>{t('contract.signing')}</button>
-          <Modal open={contractOpen} onClose={() => setContractOpen(false)} title={t('home.projectData')} className="project-data-dialog" helpTopic="execution-certificate">
-            <ContractSettings atSigning />
-          </Modal>
         </section>
+        {/* Who signs is part of the contract data; the way there stands where it is needed. */}
+        <button type="button" className="exec-panel-signing" onClick={() => setContractOpen(true)}>
+          {t('contract.signing')}
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="3,2 7,5 3,8" /></svg>
+        </button>
+        <Modal open={contractOpen} onClose={() => setContractOpen(false)} title={t('home.projectData')} className="project-data-dialog" helpTopic="execution-certificate">
+          <ContractSettings atSigning />
+        </Modal>
       </div>
       <div className="exec-panel-actions">
         {/* Why the button is off stands above it, and on the button itself when you hover it. */}

@@ -3642,6 +3642,9 @@
                             "type": "number"
                           }
                         },
+                        "direct": {
+                          "type": "number"
+                        },
                         "droppedQuantity": {
                           "type": "number"
                         },
@@ -8681,6 +8684,9 @@
                               "additionalProperties": {
                                 "type": "number"
                               }
+                            },
+                            "direct": {
+                              "type": "number"
                             },
                             "droppedQuantity": {
                               "type": "number"
@@ -19336,6 +19342,9 @@
                                 "type": "number"
                               }
                             },
+                            "direct": {
+                              "type": "number"
+                            },
                             "droppedQuantity": {
                               "type": "number"
                             },
@@ -23756,6 +23765,9 @@
                               "additionalProperties": {
                                 "type": "number"
                               }
+                            },
+                            "direct": {
+                              "type": "number"
                             },
                             "droppedQuantity": {
                               "type": "number"
@@ -29005,6 +29017,9 @@
                                 "additionalProperties": {
                                   "type": "number"
                                 }
+                              },
+                              "direct": {
+                                "type": "number"
                               },
                               "droppedQuantity": {
                                 "type": "number"
@@ -35770,6 +35785,9 @@
                               "additionalProperties": {
                                 "type": "number"
                               }
+                            },
+                            "direct": {
+                              "type": "number"
                             },
                             "droppedQuantity": {
                               "type": "number"
@@ -43029,6 +43047,9 @@
                               "additionalProperties": {
                                 "type": "number"
                               }
+                            },
+                            "direct": {
+                              "type": "number"
                             },
                             "droppedQuantity": {
                               "type": "number"

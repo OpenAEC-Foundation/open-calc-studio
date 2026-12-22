@@ -413,8 +413,12 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 /* A group of lines; the next one stands apart from it, by the same room every time. */
 .exec-panel-lines { margin: 0; }
 .exec-panel-lines + .exec-panel-lines { margin-top: 10px; }
-/* The way to who signs: in line with the text of the sheet, not a button of the panel. */
-.exec-panel-link.oa-button { margin-top: 10px; padding-inline: 0; min-height: 24px; color: var(--oa-text-secondary); text-decoration: underline; text-underline-offset: 2px; }
+/* The way to who signs: a low strip at the end of the sheet, on the same ground as the block on top. */
+.exec-panel-signing { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 28px; padding: 0 16px; border: 0; border-top: 1px solid var(--oa-border); background: color-mix(in srgb, var(--oa-frame) 50%, var(--oa-panel)); color: var(--oa-text); font: inherit; text-align: start; cursor: pointer; }
+.exec-panel-signing:hover { background: var(--oa-frame); }
+.exec-panel-signing:focus-visible { outline-offset: -2px; }
+.exec-panel-signing > svg { flex-shrink: 0; color: var(--oa-text-secondary); }
+.exec-panel-signing > svg:dir(rtl) { transform: scaleX(-1); }
 /* The percentage stands next to the amount it leads to, as in the columns of the certificate. */
 .exec-panel-lines dt { display: flex; flex: 1; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
 .exec-panel-lines dt > span { flex-shrink: 0; color: var(--oa-text-secondary); font-family: var(--oa-font-numbers); font-variant-numeric: tabular-nums; }

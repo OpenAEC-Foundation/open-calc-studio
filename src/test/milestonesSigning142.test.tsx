@@ -300,7 +300,7 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     const notes = () => [...node.querySelectorAll('.exec-panel-note')].map(text);
     const sumLine = () => node.querySelector<HTMLElement>('.exec-panel-lines > div')!;
     expect(notes()).toEqual([]);
-    expect(sumLine().title).toBe('Er is geen aanneemsom ingevuld: dit is het totaal van de begroting. Invullen kan bij Projectgegevens, kaart Contract.');
+    expect(sumLine().title).toBe('Er is geen aanneemsom ingevuld: dit is het totaal van de begroting. Invullen kan bij Projectgegevens, kaart Contract. Vanaf de eerste termijn staat dat bedrag vast.');
     await act(async () => s().setSchedule({ contract }));
     await act(async () => tick(2).click());
     expect(notes()).toEqual([]);
@@ -309,7 +309,7 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
 
   it('the panel reads as one certificate: the amount to pay, the calculation in groups under a plain heading that never folds, and the buttons under it', async () => {
     const calculation = () => node.querySelector<HTMLElement>('.exec-panel [data-section="calculation"]')!;
-    expect([...node.querySelectorAll('.exec-panel-body > *, .exec-panel-body ~ *')].map(part => part.className)).toEqual(['exec-answer', 'exec-panel-calculation', 'exec-panel-actions']);
+    expect([...node.querySelectorAll('.exec-panel-body > *, .exec-panel-body ~ *')].map(part => part.className)).toEqual(['exec-answer', 'exec-panel-calculation', 'exec-panel-signing', 'exec-panel-actions']);
     // The contract, the work up to this term, and what is paid of it: each group ends in its result.
     const groups = () => [...calculation().querySelectorAll('dl')].map(group => [...group.children].map(entry => entry.querySelector('dt')!.firstChild!.textContent + (entry.className ? ' =' : '')));
     expect(groups()).toEqual([['Aanneemsom excl. BTW'], ['Waarde van het werk t/m deze termijn', 'Af: vorige termijnen', 'Deze termijn ='], ['Af: inhouding 5%', 'Af: verrekening voorschot', 'Te betalen excl. BTW =']]);
