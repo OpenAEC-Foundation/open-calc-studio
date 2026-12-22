@@ -2,7 +2,7 @@
 title: Rapporten, afdrukken en PDF
 section: reports
 order: 10
-keywords: afdrukken, printen, pdf, rapport, rapportage, papier, a4, a3, liggend, staand, logo, koptekst, aanneemsom, inschrijfstaat, werkomschrijving, taal, afmetingenstaat
+keywords: afdrukken, printen, pdf, rapport, rapportage, papier, a4, a3, liggend, staand, logo, koptekst, aanneemsom, inschrijfstaat, werkomschrijving, taal, afmetingenstaat, projectdocumenten, presupuesto, cuadro de precios, prijzenlijst, spanje, mexico
 ---
 
 Met rapporten maak je van je begroting documenten voor anderen: een aanneemsom voor de opdrachtgever, een werkomschrijving zonder bedragen, een inschrijfstaat of een afmetingenstaat. Je kiest het soort rapport, bekijkt het op het scherm en drukt het af of slaat het op als PDF.
@@ -28,12 +28,24 @@ Heeft de begroting varianten, dan toont het rapport alleen de gekozen variant. Z
 
 **Stand werk** en **Termijnstaat** gaan over één termijn uit [Uitvoering: de stand van het werk per termijn](help:execution). In de balk boven het rapport kies je de termijn. Bij **Stand werk** vink je **Op niveau aanneemsom** aan om de bedragen met de opslagen te tonen in plaats van in directe kosten; staat dat rapport open, dan slaat **Excel Export** het op als Excel-bestand met dezelfde regels en bedragen. De regels van de termijnstaat staan in [Termijnstaat: wat de opdrachtgever voor een termijn betaalt](help:execution-certificate).
 
+### Projectdocumenten voor Spanje en Mexico
+
+Is het land van de begroting Spanje of Mexico, dan staat in de groep **Project** de knop **Projectdocumenten**. Die opent een lijst:
+
+| Document | Wat het toont |
+| --- | --- |
+| **Begroting met meetstaat** (*Presupuesto y mediciones*) | Per hoofdstuk elke post met zijn lange omschrijving, meetregels, hoeveelheid, prijs en bedrag, de hoofdstuktotalen en het totaal van de directe kosten |
+| **Prijzenlijst nr. 1** (*Cuadro de precios nº 1*) | De eenheidsprijs van elke post in cijfers en in letters, in het Spaans |
+| **Prijzenlijst nr. 2** (*Cuadro de precios nº 2*) | De eenheidsprijs van elke post verdeeld over loon, materieel, materiaal en de rest |
+
+Prijzenlijst nr. 2 verdeelt de prijs over de hoeveelheid van de post. Een post zonder hoeveelheid toont alleen zijn totaal.
+
 ## Instellingen
 
 In de groep **Weergave**:
 
 - **A4**, **A3**, **Letter** of **Tabloid**, en **Staand** of **Liggend**, bepalen het papier.
-- **Logo's** stelt het logo links en rechts in de koptekst in: het standaardlogo of je eigen logo.
+- **Logo's** stelt je eigen logo's in (PNG, JPG of WebP). Het rechter logo staat rechtsboven op elk rapport; het linker logo komt alleen op Bouw 1. De logo's worden met de begroting bewaard. Met het tandwieltje in het venster kun je ze ook voor nieuwe begrotingen gebruiken.
 - **Eigenschappen** opent de rapport-eigenschappen.
 
 In **Rapport-eigenschappen** kies je:

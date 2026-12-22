@@ -47,6 +47,9 @@ pub struct WpCalcSchedule {
     pub tarieven: Option<HashMap<String, f64>>,
     #[serde(default)]
     pub staart_rows: Option<Vec<WpCalcStaartRow>>,
+    /// Valutateken voor `calculaties.valuta` (hooguit twee tekens); leeg = niet vullen.
+    #[serde(default)]
+    pub valuta: String,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -74,6 +77,9 @@ pub struct WpCalcStaartRow {
     pub totaal: Option<f64>,
     #[serde(default)]
     pub itemtype: i32,
+    /// Soort, plek en grondslag van de regel, voor onze eigen import (#219); leeg = niet vullen.
+    #[serde(default)]
+    pub code: String,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -182,6 +188,16 @@ fn map_unit_to_wpcalc(unit: &str) -> &str {
     }
 }
 
+/// Telt elke opdracht die mislukt en gaat door met de volgende; de eerste vijf
+/// meldingen gaan naar stderr. Zonder dit liep het script stil door en meldde
+/// het "OK" terwijl er regels ontbraken (knownbug 271).
+const PS_COUNT_FAILURES: &str = r#"$script:fails = 0
+trap { $script:fails++; if ($script:fails -le 5) { [Console]::Error.WriteLine("Statement failed: $_") }; continue }"#;
+
+/// Slot van het script: alleen "OK" als geen enkele opdracht is mislukt.
+const PS_FINISH: &str = r#"if ($script:fails -gt 0) { [Console]::Error.WriteLine("$($script:fails) database statements failed; the export is incomplete."); exit 1 }
+Write-Output "OK""#;
+
 /// Build the PowerShell script that populates the MDB
 fn build_ps_script(
     db_path: &str,
@@ -203,6 +219,7 @@ fn build_ps_script(
         r#"try { $conn.Open($connStr) } catch { [Console]::Error.WriteLine("Cannot open the WpCalc database: $_"); exit 1 }"#
             .to_string(),
     );
+    lines.push(PS_COUNT_FAILURES.to_string());
 
     let docnr = 1;
 
@@ -212,14 +229,22 @@ fn build_ps_script(
     let calculator = sql_escape(&request.schedule.author);
     let client = sql_escape(&request.schedule.client);
     let now = chrono_now_str();
+    // Het veld is twee tekens breed; wat niet past zou de hele INSERT laten mislukken.
+    let valuta = request.schedule.valuta.trim();
+    let valuta = if valuta.is_empty() || valuta.chars().count() > 2 {
+        "NULL".to_string()
+    } else {
+        format!("'{}'", sql_escape(valuta))
+    };
 
     lines.push(format!(
-        r#"$conn.Execute("INSERT INTO calculaties (docnr, projectnr, calculator, calculatietitel, calculatiedatum, offertenr, aangemaakt, gewijzigd, naam, kostprijs, totaalexclbtw, totaalinclbtw, btwhoog, btwcode, btwmethode, maxhfdst, loonkolommen, oakolom, wfa, wfm, wfmta, wfmte, wfoda, wfstp, wfarb, koers, layoutfile) VALUES ({}, 0, '{}', '{}', #{date}#, '{}', #{date}#, #{date}#, '{}', 0, 0, 0, 0.21, 2, 0, 99, True, True, 1, 1, 1, 1, 1, 1, 1, 1, '< Standaard >')")"#,
+        r#"$conn.Execute("INSERT INTO calculaties (docnr, projectnr, calculator, calculatietitel, calculatiedatum, offertenr, aangemaakt, gewijzigd, naam, kostprijs, totaalexclbtw, totaalinclbtw, btwhoog, btwcode, btwmethode, maxhfdst, loonkolommen, oakolom, wfa, wfm, wfmta, wfmte, wfoda, wfstp, wfarb, koers, layoutfile, valuta) VALUES ({}, 0, '{}', '{}', #{date}#, '{}', #{date}#, #{date}#, '{}', 0, 0, 0, 0.21, 2, 0, 99, True, True, 1, 1, 1, 1, 1, 1, 1, 1, '< Standaard >', {})")"#,
         docnr,
         calculator,
         calc_title,
         calc_nr,
         client,
+        valuta,
         date = now,
     ));
 
@@ -404,7 +429,7 @@ fn build_ps_script(
             label: "Totaal kolommen:".into(),
             percentage: None, loon: None, materiaal: None, materieel: None,
             stelpost: None, onderaanneming: None, bedrag: Some(0.0),
-            subtotaal: None, totaal: None, itemtype: 32,
+            subtotaal: None, totaal: None, itemtype: 32, code: String::new(),
         });
 
         for (rt, label, itemtype) in staart_mapping {
@@ -417,7 +442,7 @@ fn build_ps_script(
                     stelpost: None, onderaanneming: None,
                     bedrag: Some(kostprijs),
                     subtotaal: None, totaal: Some(item.total),
-                    itemtype: *itemtype,
+                    itemtype: *itemtype, code: String::new(),
                 });
             }
         }
@@ -427,7 +452,7 @@ fn build_ps_script(
             label: "Totaal kostprijs:".into(),
             percentage: None, loon: None, materiaal: None, materieel: None,
             stelpost: None, onderaanneming: None, bedrag: Some(0.0),
-            subtotaal: None, totaal: None, itemtype: 4,
+            subtotaal: None, totaal: None, itemtype: 4, code: String::new(),
         });
 
         // Add "Totaal excl. btw.:" and "Totaalprijs incl. btw.:" rows
@@ -435,13 +460,13 @@ fn build_ps_script(
             label: "Totaal excl. btw.:".into(),
             percentage: None, loon: None, materiaal: None, materieel: None,
             stelpost: None, onderaanneming: None, bedrag: None,
-            subtotaal: None, totaal: None, itemtype: 4,
+            subtotaal: None, totaal: None, itemtype: 4, code: String::new(),
         });
         rows.push(WpCalcStaartRow {
             label: "Totaalprijs incl. btw.:".into(),
             percentage: None, loon: None, materiaal: None, materieel: None,
             stelpost: None, onderaanneming: None, bedrag: None,
-            subtotaal: None, totaal: None, itemtype: 4,
+            subtotaal: None, totaal: None, itemtype: 4, code: String::new(),
         });
 
         rows
@@ -462,7 +487,7 @@ fn build_ps_script(
             let totaal = row.totaal.unwrap_or(0.0);
 
             lines.push(format!(
-                r#"$conn.Execute("INSERT INTO staart (recnr, docnr, volgnr, itemtype, omschrijving, percentage, loon, materiaal, materieel, stelpost, onderaanneming, bedrag, subtotaal, totaal, fontstyle) VALUES ({}, {}, {}, {}, '{}', {}, {}, {}, {}, {}, {}, {}, {}, {}, 0)")"#,
+                r#"$conn.Execute("INSERT INTO staart (recnr, docnr, volgnr, itemtype, omschrijving, percentage, loon, materiaal, materieel, stelpost, onderaanneming, bedrag, subtotaal, totaal, code, fontstyle) VALUES ({}, {}, {}, {}, '{}', {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, 0)")"#,
                 staart_recnr,
                 docnr,
                 volgnr,
@@ -477,6 +502,7 @@ fn build_ps_script(
                 format_f64(bedrag),
                 format_f64(subtotaal),
                 format_f64(totaal),
+                if row.code.is_empty() { "NULL".to_string() } else { format!("'{}'", sql_escape(&row.code)) },
             ));
             staart_recnr += 1;
         }
@@ -484,7 +510,7 @@ fn build_ps_script(
 
     // Close connection
     lines.push(r#"$conn.Close()"#.to_string());
-    lines.push(r#"Write-Output "OK""#.to_string());
+    lines.push(PS_FINISH.to_string());
 
     lines.join("\n")
 }
@@ -568,20 +594,14 @@ fn format_f64(v: f64) -> String {
     }
 }
 
-/// Get current date/time as Access date literal (MM/DD/YYYY)
+/// Datum als literal voor de database (MM/DD/YYYY).
+fn date_literal(date: chrono::NaiveDate) -> String {
+    date.format("%m/%d/%Y").to_string()
+}
+
+/// De datum van vandaag (lokale tijd) als literal voor de database.
 fn chrono_now_str() -> String {
-    let now = std::time::SystemTime::now();
-    let duration = now
-        .duration_since(std::time::UNIX_EPOCH)
-        .unwrap_or_default();
-    let secs = duration.as_secs();
-    // Simple conversion: days since epoch + 1970 offset
-    let days = secs / 86400;
-    let years = 1970 + days / 365;
-    let remaining_days = days % 365;
-    let month = remaining_days / 30 + 1;
-    let day = remaining_days % 30 + 1;
-    format!("{:02}/{:02}/{}", month.min(12), day.min(28), years)
+    date_literal(chrono::Local::now().date_naive())
 }
 
 /// Uniek achtervoegsel voor tijdelijke bestanden (proces-id + tijdstip).
@@ -682,14 +702,20 @@ fn export_via_temp(
 }
 
 /// Execute the export
+// Async met spawn_blocking: de export start een extern proces en mag het
+// venster niet bevriezen.
 #[tauri::command]
-pub fn export_wpcalc(
+pub async fn export_wpcalc(
     app: tauri::AppHandle,
     request: WpCalcExportRequest,
     output_path: String,
 ) -> Result<(), String> {
     let template = find_template(&app)?;
-    export_via_temp(&template, Path::new(&output_path), &request, run_ps_script)
+    tauri::async_runtime::spawn_blocking(move || {
+        export_via_temp(&template, Path::new(&output_path), &request, run_ps_script)
+    })
+    .await
+    .map_err(|e| e.to_string())?
 }
 
 #[cfg(test)]
@@ -807,6 +833,87 @@ mod tests {
             .unwrap();
         assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
         assert_eq!(fs::read_to_string(&out_file).unwrap(), raw);
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    /// Knownbug 66: de datum komt uit de kalender, niet uit jaren van 365 dagen.
+    #[test]
+    fn datum_volgt_de_kalender() {
+        let d = |y, m, d| date_literal(chrono::NaiveDate::from_ymd_opt(y, m, d).unwrap());
+        assert_eq!(d(2026, 11, 6), "11/06/2026");
+        assert_eq!(d(2026, 12, 31), "12/31/2026");
+        assert_eq!(d(2028, 2, 29), "02/29/2028");
+    }
+
+    /// #219: naam en kenmerk van een opslag komen in `omschrijving` en `code`.
+    #[test]
+    fn opslag_krijgt_naam_en_kenmerk() {
+        let mut request = big_request(1);
+        let row: WpCalcStaartRow = serde_json::from_value(serde_json::json!({
+            "label": "Bouwplaats 't Hof:", "percentage": 5.0, "itemtype": 1, "code": "ocs:4:staart_ukk:kostprijs"
+        }))
+        .unwrap();
+        let mut total = row.clone();
+        total.code = String::new();
+        request.schedule.staart_rows = Some(vec![row, total]);
+        let script = build_ps_script("C:\\x\\doel.calc", &request);
+        let lines: Vec<&str> = script.lines().filter(|l| l.contains("INSERT INTO staart")).collect();
+        assert_eq!(lines.len(), 2);
+        assert!(lines[0].contains("'Bouwplaats ''t Hof:'"), "{}", lines[0]);
+        assert!(lines[0].ends_with(", 'ocs:4:staart_ukk:kostprijs', 0)\")"), "{}", lines[0]);
+        assert!(lines[1].ends_with(", NULL, 0)\")"), "{}", lines[1]);
+    }
+
+    /// Knownbug 273: het valutateken komt in `calculaties.valuta` (twee tekens breed).
+    #[test]
+    fn valuta_gaat_mee_in_de_calculatieregel() {
+        let mut request = big_request(1);
+        let line = |r: &WpCalcExportRequest| {
+            build_ps_script("C:\\x\\doel.calc", r)
+                .lines()
+                .find(|l| l.contains("INSERT INTO calculaties"))
+                .unwrap()
+                .to_string()
+        };
+        assert!(line(&request).contains("layoutfile, valuta) VALUES"), "{}", line(&request));
+        assert!(line(&request).ends_with(", NULL)\")"), "{}", line(&request));
+        request.schedule.valuta = "€".into();
+        assert!(line(&request).ends_with(", '€')\")"), "{}", line(&request));
+        // Past niet in het veld: liever leeg dan een INSERT die mislukt.
+        request.schedule.valuta = "EUR".into();
+        assert!(line(&request).ends_with(", NULL)\")"), "{}", line(&request));
+    }
+
+    /// Knownbug 271: een opdracht die mislukt, telt mee en geeft geen "OK".
+    #[cfg(windows)]
+    #[test]
+    fn mislukte_opdrachten_geven_een_fout_met_het_aantal() {
+        let dir = scratch_dir("fails");
+        let run = |body: &str| {
+            let p = dir.join(format!("s-{}.ps1", unique_suffix()));
+            write_ps_script(&p, &format!("{}\n{}\n{}", PS_COUNT_FAILURES, body, PS_FINISH)).unwrap();
+            run_ps_script(&p)
+        };
+        let err = run("[int]::Parse('x')\n$a = 1\n[int]::Parse('y')").unwrap_err();
+        assert!(err.contains("2 database statements failed"), "{}", err);
+        assert!(!err.contains("\nOK"), "{}", err);
+        run("$a = [int]::Parse('1')").unwrap();
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    /// De hele export tegen het echte sjabloon: geen enkele opdracht mag mislukken.
+    /// Heeft de OLEDB-databasedriver nodig; draai met `cargo test -- --ignored`.
+    #[cfg(windows)]
+    #[test]
+    #[ignore = "needs the OLEDB database provider"]
+    fn volledige_export_tegen_het_sjabloon_slaagt() {
+        let dir = scratch_dir("full");
+        let template = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("resources").join("wpcalc-template.calc");
+        let output = dir.join("uit.calc");
+        let mut request = big_request(5);
+        request.schedule.valuta = "€".into();
+        export_via_temp(&template, &output, &request, run_ps_script).unwrap();
+        assert!(output.exists());
         let _ = fs::remove_dir_all(&dir);
     }
 

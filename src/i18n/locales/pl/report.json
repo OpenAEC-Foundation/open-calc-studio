@@ -217,5 +217,15 @@
     "totalOffer": "Możemy wykonać te prace za: {{amount}}",
     "inclVatNote": "Kwota ta zawiera {{taxName, tax:VAT}} ({{rate}}).",
     "inclVatNoteMixed": "Kwota ta zawiera {{taxName, tax:VAT}}."
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "Kosztorys z przedmiarem",
+    "cuadroPrecios1": "Cennik nr 1",
+    "cuadroPrecios2": "Cennik nr 2",
+    "partial": "Wynik częściowy",
+    "chapterTotal": "Razem {{name}}",
+    "total": "Razem koszty bezpośrednie",
+    "rest": "Pozostałe koszty",
+    "itemTotal": "Razem pozycja"
   }
 }

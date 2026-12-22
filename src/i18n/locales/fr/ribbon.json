@@ -3,18 +3,14 @@
     "file": "Fichier",
     "home": "Devis",
     "budget": "Devis",
-    "ifc": "IFC",
     "view": "Affichage",
     "rapportage": "Rapports",
     "offerte": "Offre",
     "spreadsheet": "Feuille de calcul",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Mise en forme du texte"
   },
-  "placeholders": {
-    "viewer3d": "Visionneuse IFC 3D — glissez un fichier .ifc sur la zone de travail ou cliquez sur « Ouvrir un IFC… »",
-    "pdf": "Visionneuse PDF avec outils de métré — ouvrez un PDF et utilisez les outils de longueur/surface"
+  "find": {
+    "label": "Rechercher dans le devis"
   },
   "home": {
     "clipboard": "Presse-papiers",
@@ -75,6 +71,9 @@
     "projectGroup": "Projet",
     "projectData": "Informations du projet",
     "projectDataTitle": "Définir le nom/numéro de projet, le maître d'ouvrage, la date du rapport et les ratios",
+    "tutorials": "Exercices",
+    "tutorialsTitle": "Apprenez le logiciel pas à pas dans un devis d'entraînement",
+    "helpGroup": "Aide",
     "variants": "Variantes",
     "variantsOnTitle": "Les variantes de devis sont activées. Cliquez pour désactiver.",
     "variantsOffTitle": "Activer les variantes de devis (variantes/options par ligne)",
@@ -91,7 +90,9 @@
     "optionSetName": "Jeu d'options {{n}}",
     "optionName": "Option {{letter}}",
     "resourceType": "Nature",
-    "resourceTypeTitle": "Afficher ou masquer la colonne Nature"
+    "resourceTypeTitle": "Afficher ou masquer la colonne Nature",
+    "costRecipe": "Recette de coût",
+    "costRecipeTitle": "Calcule le coût d'un élément de construction à partir de ses dimensions et le place dans le devis"
   },
   "budget": {
     "rows": "Lignes",
@@ -104,13 +105,6 @@
     "indent": "Abaisser le niveau",
     "outdent": "Remonter le niveau"
   },
-  "ifc": {
-    "exchange": "Échange",
-    "exportIfc": "Export IFC",
-    "importIfc": "Import IFC",
-    "report": "Rapport",
-    "generateReport": "Générer"
-  },
   "rapportage": {
     "printing": "Impression",
     "print": "Imprimer",
@@ -119,6 +113,7 @@
     "pdfExport": "Export PDF",
     "excelExport": "Export Excel",
     "ifcExport": "Export IFC",
+    "htmlExport": "Export HTML",
     "reports": "Rapports",
     "clientBudget": "Estimation maître d'ouvrage",
     "internalBudget": "Interne",
@@ -156,7 +151,7 @@
     "properties": "Propriétés",
     "propertiesTitle": "Propriétés du rapport : quantités oui/non, mise en évidence des modifications",
     "logos": "Logos",
-    "logosTitle": "Configurer les logos des rapports (logo standard ou personnalisé à gauche/à droite)",
+    "logosTitle": "Configurer les logos des rapports (à gauche/à droite)",
     "logosModalTitle": "Logos des rapports",
     "propsModalTitle": "Propriétés du rapport",
     "propShowQuantities": "Afficher les quantités",
@@ -175,7 +170,13 @@
     "lineColor": "Couleur du filet",
     "lineColorTitle": "Couleur du filet d'accentuation de l'en-tête",
     "default": "Par défaut",
-    "excelExportFailed": "Export Excel"
+    "excelExportFailed": "Export Excel",
+    "projectGroup": "Projet",
+    "projectDocuments": "Documents du projet",
+    "projectDocumentsTitle": "Documents de projet espagnols et mexicains : devis avec métré et bordereaux de prix n° 1 et n° 2",
+    "docPresupuestoMediciones": "Devis et métré",
+    "docCuadroPrecios1": "Bordereau de prix n° 1",
+    "docCuadroPrecios2": "Bordereau de prix n° 2"
   },
   "view": {
     "zoom": "Zoom",

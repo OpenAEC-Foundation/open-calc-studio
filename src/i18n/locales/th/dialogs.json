@@ -113,5 +113,34 @@
       "luecken_other": "รายการ {{count}} รายการมีช่องว่างให้กรอก (Ausschreiber-/Bieterlücken); แสดงเป็น ____ ในหมายเหตุ"
     },
     "plannerTitle": "นำเข้าจาก Open Planner Studio"
+  },
+  "costRecipe": {
+    "title": "สูตรต้นทุน",
+    "recipes": "สูตร",
+    "builtIn": "มีมาให้",
+    "own": "สูตรของตนเอง",
+    "import": "นำเข้า…",
+    "export": "ส่งออก",
+    "remove": "ลบ",
+    "dimensions": "ขนาด",
+    "breakdown": "รายละเอียดต้นทุน",
+    "total": "รวม",
+    "perUnit": "ต่อ {{unit}}",
+    "hours": "ชั่วโมง",
+    "indicative": "ค่าประมาณ: ราคาหรือเกณฑ์แรงงานจากสูตร หรือราคาอ้างอิง ป้อนราคาของคุณเองในคลังราคาของประมาณการ",
+    "otherCurrency": "ราคาในสูตรนี้เป็น {{recipe}} ส่วนประมาณการเป็น {{estimate}} ป้อนราคาของคุณเอง",
+    "variants": "ทางเลือก",
+    "addVariant": "เพิ่มขนาดชุดนี้เป็นทางเลือก",
+    "variant": "ทางเลือก",
+    "difference": "ผลต่าง",
+    "cheapest": "ถูกที่สุด",
+    "invalid": "ไม่ถูกต้อง",
+    "removeVariant": "ลบทางเลือก {{name}}",
+    "variantsHint": "เพิ่มชุดขนาดตั้งแต่สองชุดขึ้นไปเพื่อดูว่าชุดใดมีต้นทุนต่ำที่สุด",
+    "standardVariant": "ขนาดมาตรฐาน",
+    "insert": "วางในประมาณราคา",
+    "insertVariants": "วางทางเลือกเป็นทางเลือกของประมาณราคา",
+    "undoInsert": "สูตรต้นทุน: {{name}}",
+    "undoInsertVariants": "สูตรต้นทุน: {{name}}, {{count}} ทางเลือก"
   }
 }

@@ -33,5 +33,20 @@
   "welcomeTitle": "Добро пожаловать в Open Calc Studio",
   "welcomeText": "Вы здесь впервые? Короткий обзор примерно за минуту покажет, где что находится. В вашей смете ничего не изменится.",
   "welcomeLater": "Обзор можно пройти и позже, через {{help}}.",
-  "welcomeNo": "Нет, спасибо"
+  "welcomeNo": "Нет, спасибо",
+  "tutorialShow": "Показать",
+  "tutorialStop": "Остановить",
+  "tutorialElsewhere": "Упражнение продолжается в учебной смете.",
+  "tutorialBack": "Вернуться к учебной смете",
+  "tutorialEstimate": "Учебная смета",
+  "tutorialsHeading": "Практика",
+  "tutorialsTitle": "Упражнения",
+  "tutorialsIntro": "Вы выполняете шаги сами, в отдельной учебной смете. В вашей работе ничего не изменится. Не получается? {{show}} выполнит шаг за вас.",
+  "tutorialMinutes": "Около {{n}} мин",
+  "tutorialCompleted": "выполнено",
+  "tutorialStart": "Начать",
+  "tutorialAgain": "Ещё раз",
+  "tutorialOffer": "Хотите попробовать сами? Эта страница есть и в виде упражнения примерно на {{n}} мин.",
+  "tutorialOfferStart": "Начать упражнение",
+  "tutorialNext": "Следующее упражнение"
 }

@@ -1,5 +1,13 @@
 {
   "normHoursPer": "{{norm}} u/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (deler uit UI-1)",
+    "dropDivisor": "Deze regel rekent met {{norm}} ÷ {{cap}} = {{shown}} per {{unit}}. De deler {{cap}} komt uit UI-1. Met je nieuwe getal vervalt de deler en wordt het {{typed}} per {{unit}}. Doorgaan?"
+  },
+  "hourLine": {
+    "priceBecomesRate": "Deze regel heeft prijs {{price}}. Als arbeid in uren vervalt die: het uurloon ({{rate}} per uur) wordt de prijs, en {{column}} wordt 1. Doorgaan?",
+    "missingNorm": "Vul in hoeveel uur per {{unit}}. Pas dan telt het uurloon mee."
+  },
   "sumBar": {
     "label": "Som",
     "hours": "{{n}} u",
@@ -31,7 +39,7 @@
     "hoeveelheid": "Hoeveelheid",
     "unit": "Eenheid",
     "unitShort": "Eh.",
-    "verrekenbaar": "Verr.",
+    "verrekenbaar": "Verrekenbaarheid",
     "stelpostShort": "S",
     "normUnitPrice": "Prijs/middel",
     "price": "Prijs",
@@ -40,7 +48,7 @@
     "total": "Totaal",
     "chapterCode": "Hst",
     "paragraph": "Paragraaf",
-    "norm": "Norm",
+    "perUnit": "Per eenheid",
     "hours": "Uren",
     "tarief": "Uurloon",
     "labour": "Loon",
@@ -70,7 +78,7 @@
     "chapterCode": "hst",
     "paragraph": "par",
     "price": "prijs",
-    "norm": "norm",
+    "perUnit": "p/eh",
     "hours": "uren",
     "tarief": "uurl",
     "labour": "loon",
@@ -95,8 +103,8 @@
     "total": "Bedrag (bedrag)\nregel: = ehprs\nbwkps: Σ regel bedrag\nbgrps: Σ bwkps bedrag\nhfdst: Σ onderliggende bedrag",
     "chapterCode": "Hoofdstuknummer",
     "paragraph": "Paragraafnummer",
-    "wpPrice": "Prijs per eenheid / middel",
-    "wpNorm": "Productienorm",
+    "wpPrice": "Prijs per eenheid / middel; op een regel met uurloon: het uurloon",
+    "wpNorm": "Per eenheid (norm)\nUren of verbruik per eenheid van de regel",
     "wpHours": "Arbeidsuren\nregel: aant × norm, of het aantal bij arbeid in uur zonder norm\npost: som van de regels",
     "wpTarief": "Uurloon: groep A, B of C (tarief in Uren en opslagen), of typ een eigen bedrag per uur",
     "wpLabour": "Loonkosten\nregel: aantal × loon per eenheid; bij soort arbeid ook de prijs\nbij een onderaannemer leeg\npost en +: som van de regels eronder",
@@ -241,7 +249,18 @@
     "roundingOff": "geen",
     "roundingCustom": "eigen",
     "hoursAllFixed": "De uren in dit hoofdstuk ({{fixed}}) staan allemaal vast: ze hebben geen norm, dus ze schalen niet mee. Pas de uren op de regels zelf aan.",
-    "hoursBelowFixed": "Dit hoofdstuk heeft al {{fixed}} uur zonder norm (bijvoorbeeld eenheid uur met een eigen uurloon). Die schalen niet mee, dus typ minstens {{fixed}}."
+    "hoursBelowFixed": "Dit hoofdstuk heeft al {{fixed}} uur zonder norm (bijvoorbeeld eenheid uur met een eigen uurloon). Die schalen niet mee, dus typ minstens {{fixed}}.",
+    "dragTitle": "Slepen of pijltjestoetsen: volgorde veranderen",
+    "nameTitle": "Naam van de opslag",
+    "baseTitle": "Waarover deze opslag rekent",
+    "addMarkup": "Opslag toevoegen",
+    "removeMarkup": "Opslag verwijderen",
+    "newMarkup": "Nieuwe opslag",
+    "baseWithAbove": "Met opslagen erboven",
+    "addMarkupDirect": "Opslag op directe kosten",
+    "addMarkupCostPrice": "Opslag op kostprijs",
+    "baseOwnCosts": "Directe kosten zonder onderaanneming en stelposten",
+    "baseWithoutAbove": "Zonder opslagen erboven"
   },
   "undo": {
     "labourLine": "Arbeidsregel toevoegen",
@@ -265,7 +284,10 @@
     "vatBaseSet": "{{taxName, tax:Btw}}-grondslag invullen",
     "finalAmountSet": "Eindbedrag invullen",
     "roundingStep": "Afrondingsstap",
-    "measurementLines": "Meetregels bewerken"
+    "measurementLines": "Meetregels bewerken",
+    "markupName": "Naam opslag",
+    "markupBase": "Grondslag opslag",
+    "markupOrder": "Volgorde opslagen"
   },
   "pdfLinkMissing": "PDF-bronmeting ontbreekt; de laatst bekende hoeveelheid blijft staan. Koppel de meting opnieuw.",
   "measurement": {
@@ -299,9 +321,15 @@
     "expressionHint": "Typ =a*b*c/2 voor een regelformule: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Regelformule {{expression}}, geldt ook voor de regels eronder. Klik om te wijzigen; leegmaken haalt hem weg.",
     "expressionContinued": "Zelfde regelformule als erboven: {{expression}}. Klik om hem vanaf deze regel te wijzigen.",
-    "shape": "Vorm",
-    "shapeChoose": "Vorm kiezen",
+    "shape": "Regeltype",
+    "shapeChoose": "Kies een regeltype",
     "shapeStandard": "Standaard",
+    "surcharge": "Toeslag %",
+    "surchargeFormula": "% van de regels erboven",
+    "surchargeName": "Toeslag",
+    "surchargeOf": "van {{base}}",
+    "surchargeZero": "Som erboven is 0",
+    "surchargeBase": "Som van de gewone regels erboven",
     "shapeNote": "Elke vorm telt maal het aantal. ø is de diameter: vul die in bij {{length}}.",
     "shapeWrongUnit": "Geeft {{unit}}; deze post is in {{postUnit}}",
     "shapeUnitConfirm": "Deze post is in {{from}}. {{shape}} geeft {{to}}. Eenheid veranderen naar {{to}}? Controleer daarna de prijs.",
@@ -316,7 +344,7 @@
       "width": "B",
       "height": "H"
     },
-    "refHint": "Typ = en klik op een vak van deze post of op een andere post om ernaar te verwijzen",
+    "refHint": "Typ = en klik op een vak of een uitkomst van deze post, of op een andere post, om ernaar te verwijzen",
     "refLineHint": "{{ref}}: regel {{line}}, {{field}}",
     "refRangeHint": "{{range}}: regel {{first}} t/m {{last}}",
     "refFunctionsHint": "Typ = en sleep over vakken om op te tellen: {{example}}. Shift-klik werkt ook. MIN en MAX typ je zelf.",

@@ -21,6 +21,16 @@ describe('PDF-request uit de rapportvoorvertoning', () => {
     expect(p.btwTarief).toBeNull();
   });
 
+  it('stuurt het vaste afrondingsbedrag mee (knownbug 284)', () => {
+    const [vast, leeg] = reportRequestItems([
+      mk({ rowType: 'staart_afronding', staartVastBedrag: 7.5, staartDoelbedrag: 850 }),
+      mk({ rowType: 'staart_afronding' }),
+    ]);
+    expect(vast.staartVastBedrag).toBe(7.5);
+    expect(vast.staartDoelbedrag).toBe(850);
+    expect(leeg.staartVastBedrag).toBeNull();
+  });
+
   it('stuurt alle regels en de optie "alleen hoofdstuktotalen" mee', () => {
     const schedule = { ...createDefaultSchedule(), reportChapterTotalsOnly: true };
     expect(reportRequestSchedule(schedule).reportChapterTotalsOnly).toBe(true);

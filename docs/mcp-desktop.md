@@ -104,7 +104,7 @@ Na wijzigingen aan store-interfaces: `node scripts/generate-mcp-actions.mjs`. De
 
 Volledige functionele gelijkheid met de interface is nog niet aangetoond. Bij broncontrole zijn onder meer deze verschillen gevonden:
 
-- GAEB X84-prijzen toepassen bestaat in de interface en als `apply_gaeb_x84` op het afzonderlijke serverdocument, maar heeft nog geen directe live `app_*`-opdracht.
+- GAEB X84-prijzen toepassen en een X84-aanbieding exporteren bestaan in de interface en als `apply_gaeb_x84` en `export_gaeb_x84` op het afzonderlijke serverdocument, maar hebben nog geen directe live `app_*`-opdracht.
 - CSV/XLSX-import gebruikt via MCP automatische kolomdetectie. De handmatige kolomkoppeling uit het importdialoog is nog niet als benoemde live opdracht beschikbaar.
 - Linttabblad, backstage-paneel, IFC-zoektekst en de gekozen hoeveelheid in de keuzelijst zijn lokale componentstatus. De onderliggende IFC-selectie en hoeveelhedenovername zijn wel aanroepbaar.
 - De cloudaanmelding vereist gebruikersinteractie. De beschikbaarheid in de catalogus is geen bewijs dat alle account-/cloudpaden zijn getest.

@@ -217,5 +217,15 @@
     "totalOffer": "Wij kunnen deze werkzaamheden verzorgen voor: {{amount}}",
     "inclVatNote": "Dit bedrag is inclusief {{taxName, tax:BTW}} ({{rate}}).",
     "inclVatNoteMixed": "Dit bedrag is inclusief {{taxName, tax:BTW}}."
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "Begroting met meetstaat",
+    "cuadroPrecios1": "Prijzenlijst nr. 1",
+    "cuadroPrecios2": "Prijzenlijst nr. 2",
+    "partial": "Deeluitkomst",
+    "chapterTotal": "Totaal {{name}}",
+    "total": "Totaal directe kosten",
+    "rest": "Overige kosten",
+    "itemTotal": "Totaal post"
   }
 }

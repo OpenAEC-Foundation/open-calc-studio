@@ -217,5 +217,15 @@
     "totalOffer": "Podem executar aquests treballs per: {{amount}}",
     "inclVatNote": "Aquest import inclou l'{{taxName, tax:IVA}} ({{rate}}).",
     "inclVatNoteMixed": "Aquest import inclou l'{{taxName, tax:IVA}}."
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "Pressupost i amidaments",
+    "cuadroPrecios1": "Quadre de preus núm. 1",
+    "cuadroPrecios2": "Quadre de preus núm. 2",
+    "partial": "Parcials",
+    "chapterTotal": "Total {{name}}",
+    "total": "Total pressupost d'execució material",
+    "rest": "Resta d'obra",
+    "itemTotal": "Total partida"
   }
 }

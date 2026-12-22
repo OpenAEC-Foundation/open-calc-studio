@@ -3,18 +3,14 @@
     "file": "ファイル",
     "home": "積算",
     "budget": "積算",
-    "ifc": "IFC",
     "view": "表示",
     "rapportage": "帳票",
     "offerte": "見積書",
     "spreadsheet": "スプレッドシート",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "文字書式"
   },
-  "placeholders": {
-    "viewer3d": "3D IFC ビューアー — .ifc ファイルをキャンバスにドラッグするか「IFC を開く…」をクリックしてください",
-    "pdf": "計測ツール付き PDF ビューアー — PDF を開いて長さ／面積ツールをご利用ください"
+  "find": {
+    "label": "見積内を検索"
   },
   "home": {
     "clipboard": "クリップボード",
@@ -75,6 +71,9 @@
     "projectGroup": "工事",
     "projectData": "工事情報",
     "projectDataTitle": "工事名・番号、発注者、帳票日付、主要指標を設定します",
+    "tutorials": "演習",
+    "tutorialsTitle": "練習用の見積で操作を一歩ずつ学ぶ",
+    "helpGroup": "ヘルプ",
     "variants": "バリアント",
     "variantsOnTitle": "積算バリアントは有効です。クリックで無効にします。",
     "variantsOffTitle": "積算バリアントを有効にします（行ごとのバリアント／オプション）",
@@ -91,7 +90,9 @@
     "optionSetName": "オプションセット {{n}}",
     "optionName": "オプション {{letter}}",
     "resourceType": "種別",
-    "resourceTypeTitle": "種別列の表示・非表示"
+    "resourceTypeTitle": "種別列の表示・非表示",
+    "costRecipe": "コストレシピ",
+    "costRecipeTitle": "1つの建築部位の費用を寸法から算出し、積算に配置します"
   },
   "budget": {
     "rows": "行",
@@ -104,13 +105,6 @@
     "indent": "レベルを下げる",
     "outdent": "レベルを上げる"
   },
-  "ifc": {
-    "exchange": "データ交換",
-    "exportIfc": "IFC 書き出し",
-    "importIfc": "IFC 読み込み",
-    "report": "帳票",
-    "generateReport": "作成"
-  },
   "rapportage": {
     "printing": "印刷",
     "print": "印刷",
@@ -119,6 +113,7 @@
     "pdfExport": "PDF 書き出し",
     "excelExport": "Excel 書き出し",
     "ifcExport": "IFC 書き出し",
+    "htmlExport": "HTML 書き出し",
     "reports": "帳票",
     "clientBudget": "発注者向け積算",
     "internalBudget": "社内用",
@@ -156,7 +151,7 @@
     "properties": "プロパティ",
     "propertiesTitle": "帳票プロパティ：数量の表示切替、変更の強調表示",
     "logos": "ロゴ",
-    "logosTitle": "帳票のロゴを設定します（標準またはカスタムロゴ、左／右）",
+    "logosTitle": "帳票のロゴを設定します（左／右）",
     "logosModalTitle": "帳票ロゴ",
     "propsModalTitle": "帳票プロパティ",
     "propShowQuantities": "数量を表示",
@@ -175,7 +170,13 @@
     "lineColor": "線の色",
     "lineColorTitle": "ヘッダーのアクセント線の色",
     "default": "既定",
-    "excelExportFailed": "Excel 書き出し"
+    "excelExportFailed": "Excel 書き出し",
+    "projectGroup": "プロジェクト",
+    "projectDocuments": "プロジェクト書類",
+    "projectDocumentsTitle": "スペイン・メキシコのプロジェクト書類：数量付き見積書と単価表 No.1・No.2",
+    "docPresupuestoMediciones": "見積書と数量",
+    "docCuadroPrecios1": "単価表 No.1",
+    "docCuadroPrecios2": "単価表 No.2"
   },
   "view": {
     "zoom": "ズーム",

@@ -3,18 +3,14 @@
     "file": "Fil",
     "home": "Kalkyle",
     "budget": "Kalkyle",
-    "ifc": "IFC",
     "view": "Vis",
     "rapportage": "Rapporter",
     "offerte": "Tilbud",
     "spreadsheet": "Regneark",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Tekstformatering"
   },
-  "placeholders": {
-    "viewer3d": "3D IFC-viser — dra en .ifc-fil inn på flaten, eller klikk på «Åpne IFC …»",
-    "pdf": "PDF-viser med måleverktøy — åpne en PDF og bruk verktøyene for lengde/areal"
+  "find": {
+    "label": "Søk i kalkylen"
   },
   "home": {
     "clipboard": "Utklippstavle",
@@ -75,6 +71,9 @@
     "projectGroup": "Prosjekt",
     "projectData": "Prosjektopplysninger",
     "projectDataTitle": "Angi prosjektnavn/-nummer, byggherre, rapportdato og nøkkeltall",
+    "tutorials": "Øvelser",
+    "tutorialsTitle": "Lær programmet trinn for trinn i et øvingsoverslag",
+    "helpGroup": "Hjelp",
     "variants": "Varianter",
     "variantsOnTitle": "Kalkylevarianter er på. Klikk for å slå av.",
     "variantsOffTitle": "Slå på kalkylevarianter (varianter/opsjoner per linje)",
@@ -91,7 +90,9 @@
     "optionSetName": "Opsjonsgruppe {{n}}",
     "optionName": "Opsjon {{letter}}",
     "resourceType": "Kostnadstype",
-    "resourceTypeTitle": "Vis eller skjul kolonnen Kostnadstype"
+    "resourceTypeTitle": "Vis eller skjul kolonnen Kostnadstype",
+    "costRecipe": "Kostnadsoppskrift",
+    "costRecipeTitle": "Beregn kostnaden for én bygningsdel ut fra målene og sett den inn i kalkylen"
   },
   "budget": {
     "rows": "Linjer",
@@ -104,13 +105,6 @@
     "indent": "Øk innrykk",
     "outdent": "Reduser innrykk"
   },
-  "ifc": {
-    "exchange": "Utveksling",
-    "exportIfc": "IFC-eksport",
-    "importIfc": "IFC-import",
-    "report": "Rapport",
-    "generateReport": "Generer"
-  },
   "rapportage": {
     "printing": "Utskrift",
     "print": "Skriv ut",
@@ -119,6 +113,7 @@
     "pdfExport": "PDF-eksport",
     "excelExport": "Excel-eksport",
     "ifcExport": "IFC-eksport",
+    "htmlExport": "HTML-eksport",
     "reports": "Rapporter",
     "clientBudget": "Byggherrekalkyle",
     "internalBudget": "Internt",
@@ -156,7 +151,7 @@
     "properties": "Egenskaper",
     "propertiesTitle": "Rapportegenskaper: mengder på/av, utheving av endringer",
     "logos": "Logoer",
-    "logosTitle": "Still inn logoer for rapportene (standard eller egen logo til venstre/høyre)",
+    "logosTitle": "Still inn logoer for rapportene (venstre/høyre)",
     "logosModalTitle": "Rapportlogoer",
     "propsModalTitle": "Rapportegenskaper",
     "propShowQuantities": "Vis mengder",
@@ -175,7 +170,13 @@
     "lineColor": "Linjefarge",
     "lineColorTitle": "Farge på aksentlinjen i toppteksten",
     "default": "Standard",
-    "excelExportFailed": "Excel-eksport"
+    "excelExportFailed": "Excel-eksport",
+    "projectGroup": "Prosjekt",
+    "projectDocuments": "Prosjektdokumenter",
+    "projectDocumentsTitle": "Spanske og meksikanske prosjektdokumenter: kalkyle med mengdeberegning og prislister nr. 1 og nr. 2",
+    "docPresupuestoMediciones": "Kalkyle med mengdeberegning",
+    "docCuadroPrecios1": "Prisliste nr. 1",
+    "docCuadroPrecios2": "Prisliste nr. 2"
   },
   "view": {
     "zoom": "Zoom",

@@ -2,6 +2,9 @@ import { describe, it, expect } from 'vitest';
 import { importBc3, decodeBc3, importBc3File } from '@/services/importers/bc3Importer';
 import { recalculateItems, getKostprijs } from '@/services/calculation/calculator';
 
+/** De regels uit het bestand, zonder de opslagregels die de import onderaan toevoegt. */
+const body = <T extends { rowType: string }>(items: T[]): T[] => items.filter((i) => !i.rowType.startsWith('staart_'));
+
 /**
  * Afwijkingen die in echte .bc3-bestanden voorkomen. De fragmenten zijn
  * modellen van publieke bestanden uit Presto, Arquímedes/CYPE, TCQ, SISPRE en
@@ -29,7 +32,7 @@ describe('FIEBDC-3 (.bc3) praktijkafwijkingen', () => {
     ].join('\r\n');
     const res = importBc3(src);
     expect(res.schedule.projectName).toBe('PROYECTO DE URBANIZACION');
-    expect(res.items.map((i) => i.rowType)).toEqual(['chapter', 'begrotingspost']);
+    expect(body(res.items).map((i) => i.rowType)).toEqual(['chapter', 'begrotingspost']);
     expect(res.items[1].quantity).toBe(10);
   });
 
@@ -64,7 +67,7 @@ describe('FIEBDC-3 (.bc3) praktijkafwijkingen', () => {
       '~M|1_1\\02.001|1\\1\\1\\|10|',
     ].join('\r\n');
     const res = importBc3(src);
-    expect(res.items.map((i) => `${i.rowType}:${i.code}`)).toEqual([
+    expect(body(res.items).map((i) => `${i.rowType}:${i.code}`)).toEqual([
       'chapter:1', 'chapter:1_1', 'begrotingspost:02.001', 'regel:01007',
     ]);
     expect(res.items[2].quantity).toBe(10);
@@ -240,7 +243,7 @@ describe('FIEBDC-3 (.bc3) praktijkafwijkingen', () => {
       '~M|C21#\\E18GNA020|12\\5\\|7||',
     ].join('\r\n');
     const items = recalculateItems(importBc3(src).items);
-    expect(items.map((i) => `${i.rowType}:${i.code}`)).toEqual(['chapter:C21', 'begrotingspost:E18GNA020']);
+    expect(body(items).map((i) => `${i.rowType}:${i.code}`)).toEqual(['chapter:C21', 'begrotingspost:E18GNA020']);
     expect(items[1].quantity).toBe(7);
     expect(getKostprijs(items)).toBeCloseTo(965.3, 2);
   });
@@ -321,7 +324,7 @@ describe('FIEBDC-3 (.bc3) praktijkafwijkingen', () => {
       '~M|CAP#\\P1|1\\1\\|1|',
     ].join('\r\n');
     const res = importBc3(src);
-    expect(res.items.map((i) => i.rowType)).toEqual(['chapter', 'begrotingspost']);
+    expect(body(res.items).map((i) => i.rowType)).toEqual(['chapter', 'begrotingspost']);
     expect(getKostprijs(recalculateItems(res.items))).toBeCloseTo(10, 2);
   });
 

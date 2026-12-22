@@ -7,6 +7,7 @@ import { ColumnHeaderMenu } from './ColumnHeaderMenu';
 import type { GridColumn } from '@/types/costModel';
 import { getGridCellDisplayValue } from '@/services/clipboard/excelClipboard';
 import { getScopedPostHours } from '@/services/grid/postHours';
+import { effectiveTarieven } from '@/services/calculation/calculator';
 
 export const GridHeader: React.FC = () => {
   // useTranslation zorgt óók voor een herrender bij taalwissel, zodat
@@ -18,6 +19,7 @@ export const GridHeader: React.FC = () => {
   const showHoeveelheid = useAppStore((s) => s.showHoeveelheid);
   const showSoort = useAppStore((s) => s.showSoort);
   const hiddenColumns = useAppStore((s) => s.hiddenColumns);
+  const country = useAppStore((s) => s.schedule.country);
   const selectedColumns = useAppStore((s) => s.selectedColumns);
   const selectColumn = useAppStore((s) => s.selectColumn);
   const resizing = useRef<{ column: GridColumn; startX: number; startWidth: number } | null>(null);
@@ -31,8 +33,8 @@ export const GridHeader: React.FC = () => {
   // hoeveelheid toggle is off.
   const isHidden = useCallback(
     (col: GridColumn) =>
-      hiddenByQuantityToggle(col.key, gridView, showHoeveelheid, showSoort) || isColumnHidden(hiddenColumns, gridView, col.key),
-    [showHoeveelheid, showSoort, hiddenColumns, gridView]
+      hiddenByQuantityToggle(col.key, gridView, showHoeveelheid, showSoort) || isColumnHidden(hiddenColumns, gridView, col.key, country),
+    [showHoeveelheid, showSoort, hiddenColumns, gridView, country]
   );
 
   const handleMouseDown = useCallback(
@@ -42,10 +44,12 @@ export const GridHeader: React.FC = () => {
       const column = columns[index];
       const startWidth = getColumnWidth(columnWidths, gridView, column);
       resizing.current = { column, startX, startWidth };
+      const rtl = getComputedStyle(e.currentTarget as HTMLElement).direction === 'rtl';
 
       const handleMouseMove = (me: MouseEvent) => {
         if (!resizing.current) return;
-        const diff = me.clientX - resizing.current.startX;
+        // Rechts-naar-links: de greep zit aan de linkerkant van de kolom, dus naar links slepen maakt breder.
+        const diff = (me.clientX - resizing.current.startX) * (rtl ? -1 : 1);
         setColumnWidth(resizing.current.column, resizing.current.startWidth + diff);
       };
 
@@ -73,9 +77,11 @@ export const GridHeader: React.FC = () => {
     const isDesc = col.key === 'description';
     let widest = 0;
     ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-    const postHours = getScopedPostHours(useAppStore.getState().items, useAppStore.getState().schedule);
+    const { items, schedule } = useAppStore.getState();
+    const postHours = getScopedPostHours(items, schedule);
+    const wpRates = gridView === 'wpcalc' ? effectiveTarieven(schedule) : undefined;
     for (const item of useAppStore.getState().getGridRows()) {
-      const text = getGridCellDisplayValue(item, col.key, postHours);
+      const text = getGridCellDisplayValue(item, col.key, postHours, wpRates);
       if (!text) continue;
       // Omschrijving: inspringing per niveau plus ruimte voor de inklapknop.
       const indent = isDesc ? (item.depth ?? 0) * 16 + 4 + 18 : 0;
@@ -85,7 +91,7 @@ export const GridHeader: React.FC = () => {
     widest = Math.max(widest, ctx.measureText(col.abbr ? `${col.label} (${col.abbr})` : col.label).width);
     const padding = 4 + 4 + 2; // celopvulling links en rechts, plus de rand
     setColumnWidth(col, Math.min(600, Math.ceil(widest + padding)));
-  }, [columns, setColumnWidth]);
+  }, [columns, setColumnWidth, gridView]);
 
   const zichtbareKeys = columns.filter((c) => !isHidden(c)).map((c) => c.key);
 
@@ -116,13 +122,16 @@ export const GridHeader: React.FC = () => {
     return s + getColumnWidth(columnWidths, gridView, col);
   }, 0);
   return (
-    <div className="grid-header" style={{ height: headerHeight, width: headerWidth, minWidth: headerWidth }}>
+    <div className="grid-header" role="row" aria-rowindex={1} style={{ height: headerHeight, width: headerWidth, minWidth: headerWidth }}>
       {columns.map((col, i) => {
         const hidden = isHidden(col);
         return (
           <div
             key={col.key}
             className={`grid-header-cell${selectedColumns.includes(col.key) ? ' is-selected' : ''}`}
+            role="columnheader"
+            aria-colindex={i + 1}
+            aria-hidden={hidden || undefined}
             style={{ width: hidden ? 0 : getColumnWidth(columnWidths, gridView, col), padding: hidden ? 0 : undefined, borderRightWidth: hidden ? 0 : undefined, height: headerHeight, overflow: 'hidden', position: 'relative' }}
             title={col.tooltip}
             onClick={(e) => handleHeaderClick(e, col)}
@@ -132,6 +141,7 @@ export const GridHeader: React.FC = () => {
             {col.abbr && <span className="grid-header-abbr">({col.abbr})</span>}
             <div
               className="grid-header-resize"
+              aria-hidden="true"
               onMouseDown={(e) => handleMouseDown(e, i)}
               onDoubleClick={(e) => { e.stopPropagation(); autoFitColumn(i); }}
             />

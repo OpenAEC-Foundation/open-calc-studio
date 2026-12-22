@@ -3,18 +3,14 @@
     "file": "Datoteka",
     "home": "Troškovnik",
     "budget": "Troškovnik",
-    "ifc": "IFC",
     "view": "Prikaz",
     "rapportage": "Izvještaji",
     "offerte": "Ponuda",
     "spreadsheet": "Proračunska tablica",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Oblikovanje teksta"
   },
-  "placeholders": {
-    "viewer3d": "3D IFC preglednik — povucite .ifc datoteku na platno ili kliknite \"Otvori IFC...\"",
-    "pdf": "PDF preglednik s alatima za mjerenje — otvorite PDF i koristite alate za duljinu/površinu"
+  "find": {
+    "label": "Traži u troškovniku"
   },
   "home": {
     "clipboard": "Međuspremnik",
@@ -75,6 +71,9 @@
     "projectGroup": "Projekt",
     "projectData": "Podaci o projektu",
     "projectDataTitle": "Postavi naziv/broj projekta, naručitelja, datum izvještaja i ključne pokazatelje",
+    "tutorials": "Vježbe",
+    "tutorialsTitle": "Naučite program korak po korak u troškovniku za vježbu",
+    "helpGroup": "Pomoć",
     "variants": "Varijante",
     "variantsOnTitle": "Varijante troškovnika su uključene. Kliknite za isključivanje.",
     "variantsOffTitle": "Uključi varijante troškovnika (varijante/opcije po retku)",
@@ -92,7 +91,9 @@
     "optionSetName": "Skup opcija {{n}}",
     "optionName": "Opcija {{letter}}",
     "resourceType": "Vrsta troška",
-    "resourceTypeTitle": "Prikaži ili sakrij stupac Vrsta troška"
+    "resourceTypeTitle": "Prikaži ili sakrij stupac Vrsta troška",
+    "costRecipe": "Troškovni recept",
+    "costRecipeTitle": "Izračunajte trošak jednog građevnog elementa iz njegovih dimenzija i stavite ga u troškovnik"
   },
   "budget": {
     "rows": "Redci",
@@ -105,13 +106,6 @@
     "indent": "Uvuci",
     "outdent": "Izvuci"
   },
-  "ifc": {
-    "exchange": "Razmjena",
-    "exportIfc": "IFC izvoz",
-    "importIfc": "IFC uvoz",
-    "report": "Izvještaj",
-    "generateReport": "Generiraj"
-  },
   "rapportage": {
     "printing": "Ispis",
     "print": "Ispiši",
@@ -120,6 +114,7 @@
     "pdfExport": "PDF izvoz",
     "excelExport": "Excel izvoz",
     "ifcExport": "IFC izvoz",
+    "htmlExport": "HTML izvoz",
     "reports": "Izvještaji",
     "clientBudget": "Troškovnik za naručitelja",
     "internalBudget": "Interni",
@@ -157,7 +152,7 @@
     "properties": "Svojstva",
     "propertiesTitle": "Svojstva izvještaja: količine uključeno/isključeno, isticanje promjena",
     "logos": "Logotipi",
-    "logosTitle": "Postavi logotipe za izvještaje (zadani ili vlastiti logotip lijevo/desno)",
+    "logosTitle": "Postavi logotipe za izvještaje (lijevo/desno)",
     "logosModalTitle": "Logotipi izvještaja",
     "propsModalTitle": "Svojstva izvještaja",
     "propShowQuantities": "Prikaži količine",
@@ -176,7 +171,13 @@
     "lineColor": "Boja crte",
     "lineColorTitle": "Boja naglasne crte u zaglavlju",
     "default": "Zadano",
-    "excelExportFailed": "Izvoz u Excel"
+    "excelExportFailed": "Izvoz u Excel",
+    "projectGroup": "Projekt",
+    "projectDocuments": "Projektni dokumenti",
+    "projectDocumentsTitle": "Španjolski i meksički projektni dokumenti: troškovnik s izmjerama i cjenici br. 1 i br. 2",
+    "docPresupuestoMediciones": "Troškovnik s izmjerama",
+    "docCuadroPrecios1": "Cjenik br. 1",
+    "docCuadroPrecios2": "Cjenik br. 2"
   },
   "view": {
     "zoom": "Zumiranje",

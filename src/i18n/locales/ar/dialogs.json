@@ -141,5 +141,34 @@
       "luecken_many": "{{count}} بندًا تحتوي على فراغات للتعبئة (Ausschreiber-/Bieterlücken)؛ تظهر كـ ____ في الملاحظات."
     },
     "plannerTitle": "مستورد من Open Planner Studio"
+  },
+  "costRecipe": {
+    "title": "وصفة التكلفة",
+    "recipes": "الوصفات",
+    "builtIn": "مضمّنة",
+    "own": "وصفات خاصة",
+    "import": "استيراد…",
+    "export": "تصدير",
+    "remove": "إزالة",
+    "dimensions": "الأبعاد",
+    "breakdown": "تفصيل التكلفة",
+    "total": "الإجمالي",
+    "perUnit": "لكل {{unit}}",
+    "hours": "الساعات",
+    "indicative": "قيمة استرشادية: سعر أو معدل عمالة من الوصفة، أو سعر مرجعي. أدخل سعرك الخاص في مكتبة أسعار المقايسة.",
+    "otherCurrency": "الأسعار في هذه الوصفة بعملة {{recipe}}، والمقايسة بعملة {{estimate}}. أدخل أسعارك الخاصة.",
+    "variants": "البدائل",
+    "addVariant": "إضافة هذه الأبعاد كبديل",
+    "variant": "البديل",
+    "difference": "الفرق",
+    "cheapest": "الأرخص",
+    "invalid": "غير صالح",
+    "removeVariant": "إزالة البديل {{name}}",
+    "variantsHint": "أضف مجموعتين أو أكثر من الأبعاد لمعرفة أيها الأقل تكلفة.",
+    "standardVariant": "الأبعاد القياسية",
+    "insert": "إدراج في التقدير",
+    "insertVariants": "إدراج البدائل كبدائل للتقدير",
+    "undoInsert": "وصفة التكلفة: {{name}}",
+    "undoInsertVariants": "وصفة التكلفة: {{name}}، عدد البدائل: {{count}}"
   }
 }

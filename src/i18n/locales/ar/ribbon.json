@@ -3,18 +3,14 @@
     "file": "ملف",
     "home": "التقدير",
     "budget": "التقدير",
-    "ifc": "IFC",
     "view": "عرض",
     "rapportage": "التقارير",
     "offerte": "عرض السعر",
     "spreadsheet": "جدول بيانات",
-    "viewer3d": "ثلاثي الأبعاد",
-    "pdf": "PDF",
     "tekstopmaak": "تنسيق النص"
   },
-  "placeholders": {
-    "viewer3d": "عارض IFC ثلاثي الأبعاد — اسحب ملف ‎.ifc إلى مساحة العرض أو انقر \"فتح ملف IFC...\"",
-    "pdf": "عارض PDF مع أدوات القياس — افتح ملف PDF واستخدم الأدوات لقياس الطول/المساحة"
+  "find": {
+    "label": "بحث في المقايسة"
   },
   "home": {
     "clipboard": "الحافظة",
@@ -75,6 +71,9 @@
     "projectGroup": "المشروع",
     "projectData": "بيانات المشروع",
     "projectDataTitle": "تحديد اسم/رقم المشروع، العميل، تاريخ التقرير والمؤشرات الرئيسية",
+    "tutorials": "تمارين",
+    "tutorialsTitle": "تعلّم البرنامج خطوة بخطوة في تقدير تدريبي",
+    "helpGroup": "المساعدة",
     "variants": "البدائل",
     "variantsOnTitle": "بدائل التقدير مفعّلة. انقر للإيقاف.",
     "variantsOffTitle": "تفعيل بدائل التقدير (بدائل/خيارات لكل سطر)",
@@ -95,7 +94,9 @@
     "optionSetName": "مجموعة خيارات {{n}}",
     "optionName": "خيار {{letter}}",
     "resourceType": "نوع التكلفة",
-    "resourceTypeTitle": "إظهار عمود نوع التكلفة أو إخفاؤه"
+    "resourceTypeTitle": "إظهار عمود نوع التكلفة أو إخفاؤه",
+    "costRecipe": "وصفة التكلفة",
+    "costRecipeTitle": "احسب تكلفة عنصر بناء واحد من أبعاده وأدرجه في التقدير"
   },
   "budget": {
     "rows": "الصفوف",
@@ -108,13 +109,6 @@
     "indent": "زيادة المسافة البادئة",
     "outdent": "إنقاص المسافة البادئة"
   },
-  "ifc": {
-    "exchange": "التبادل",
-    "exportIfc": "تصدير IFC",
-    "importIfc": "استيراد IFC",
-    "report": "التقرير",
-    "generateReport": "إنشاء"
-  },
   "rapportage": {
     "printing": "الطباعة",
     "print": "طباعة",
@@ -123,6 +117,7 @@
     "pdfExport": "تصدير PDF",
     "excelExport": "تصدير Excel",
     "ifcExport": "تصدير IFC",
+    "htmlExport": "تصدير HTML",
     "reports": "التقارير",
     "clientBudget": "تقدير العميل",
     "internalBudget": "داخلي",
@@ -160,7 +155,7 @@
     "properties": "الخصائص",
     "propertiesTitle": "خصائص التقرير: إظهار/إخفاء الكميات، إبراز التغييرات",
     "logos": "الشعارات",
-    "logosTitle": "إعداد شعارات التقارير (شعار قياسي أو مخصص يميناً/يساراً)",
+    "logosTitle": "إعداد شعارات التقارير (يميناً/يساراً)",
     "logosModalTitle": "شعارات التقرير",
     "propsModalTitle": "خصائص التقرير",
     "propShowQuantities": "إظهار الكميات",
@@ -179,7 +174,13 @@
     "lineColor": "لون الخط",
     "lineColorTitle": "لون خط التمييز في الترويسة",
     "default": "افتراضي",
-    "excelExportFailed": "تصدير Excel"
+    "excelExportFailed": "تصدير Excel",
+    "projectGroup": "المشروع",
+    "projectDocuments": "مستندات المشروع",
+    "projectDocumentsTitle": "مستندات المشروع الإسبانية والمكسيكية: الميزانية مع الكميات وجدولا الأسعار رقم 1 ورقم 2",
+    "docPresupuestoMediciones": "الميزانية والقياسات",
+    "docCuadroPrecios1": "جدول الأسعار رقم 1",
+    "docCuadroPrecios2": "جدول الأسعار رقم 2"
   },
   "view": {
     "zoom": "التكبير",

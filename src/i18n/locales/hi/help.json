@@ -33,5 +33,20 @@
   "welcomeTitle": "Open Calc Studio में आपका स्वागत है",
   "welcomeText": "यहाँ नए हैं? एक छोटा टूर लगभग एक मिनट में दिखाता है कि सब कुछ कहाँ है। आपके अनुमान में कुछ नहीं बदलता।",
   "welcomeLater": "आप टूर बाद में भी {{help}} से शुरू कर सकते हैं।",
-  "welcomeNo": "नहीं, धन्यवाद"
+  "welcomeNo": "नहीं, धन्यवाद",
+  "tutorialShow": "मुझे दिखाएँ",
+  "tutorialStop": "रोकें",
+  "tutorialElsewhere": "अभ्यास, अभ्यास अनुमान में जारी है।",
+  "tutorialBack": "अभ्यास अनुमान पर वापस",
+  "tutorialEstimate": "अभ्यास अनुमान",
+  "tutorialsHeading": "अभ्यास",
+  "tutorialsTitle": "अभ्यास",
+  "tutorialsIntro": "आप चरण स्वयं करते हैं, एक अलग अभ्यास अनुमान में। आपके अपने काम में कुछ नहीं बदलता। अटक गए? {{show}} आपके लिए चरण कर देता है।",
+  "tutorialMinutes": "लगभग {{n}} मिनट",
+  "tutorialCompleted": "पूर्ण",
+  "tutorialStart": "शुरू करें",
+  "tutorialAgain": "फिर से",
+  "tutorialOffer": "खुद करके देखना चाहेंगे? यह पृष्ठ लगभग {{n}} मिनट के अभ्यास के रूप में भी उपलब्ध है।",
+  "tutorialOfferStart": "अभ्यास शुरू करें",
+  "tutorialNext": "अगला अभ्यास"
 }

@@ -331,6 +331,9 @@
     "quantityFormula": "množ = poč × norma / výkon\nmnož = {{qty}} × {{norm}} / {{cap}}\nmnož = {{result}}",
     "quantityDirect": "množ = Počet\nmnož = {{qty}}",
     "materialPricePerUnit": "cena = cena materiálu za jednotku\ncena = {{price}}",
+    "priceGroupRate": "cena = hodinová mzda skupiny {{group}} = {{rate}} za hodinu\nZadajte sumu pre vlastnú hodinovú mzdu.",
+    "priceOwnRate": "cena = vlastná hodinová mzda = {{rate}} za hodinu\nZadajte A, B alebo C do {{column}} pre sadzbu skupiny.",
+    "priceAddsToRate": "Pozor: práca (hodiny × hodinová mzda) sa pripočítava k tejto cene.",
     "resourcePrice": "cenaz = cena za zdroj\ncenaz = {{price}}",
     "laborFormula": "mzdy = cena mzdy × množstvo\nmzdy = {{laborPrice}} × {{qty}}\nmzdy = {{result}}",
     "materialFormula": "materiál = cena × množstvo\nmateriál = {{price}} × {{qty}}\nmateriál = {{result}}",
@@ -359,7 +362,6 @@
   "collapse": "Zbaliť",
   "start": "Štart",
   "app": {
-    "noBudgetOpen": "Žiadny otvorený rozpočet. Vytvorte ho cez „Projekty a súbory“ vľavo →",
     "spreadsheetEmpty": "Vytvárajte výpočty v hárku tabuľkového procesora",
     "newSheet": "+ Nový hárok",
     "chatAssistant": "Chatovací asistent",
@@ -456,7 +458,16 @@
     "country": "Krajina",
     "countryHelp": "Určuje cenovú knižnicu, menu a {{taxName, tax:DPH}} tohto rozpočtu. Každú z nich možno neskôr ešte zmeniť samostatne.",
     "countryNone": "Nenastavené",
-    "countryNoTax": "Pre krajinu {{country}} nie je známa žiadna národná sadzba {{taxName, tax:DPH}}: riadky {{taxName, tax:DPH}} zostávajú bez zmeny. Cenová knižnica a mena sa však riadia krajinou."
+    "countrySearch": "Napíšte krajinu",
+    "countryNoMatch": "Nenašla sa žiadna krajina",
+    "countryNoTax": "Pre krajinu {{country}} nie je známa žiadna národná sadzba {{taxName, tax:DPH}}: riadky {{taxName, tax:DPH}} zostávajú bez zmeny. Cenová knižnica a mena sa však riadia krajinou.",
+    "yourCompany": "Vaša firma",
+    "companyStreet": "Adresa",
+    "companyPostalCode": "PSČ",
+    "companyCity": "Mesto",
+    "companyDefaultsHelp": "Nové rozpočty začínajú s týmito údajmi. Pri každom rozpočte ich môžete zmeniť v Údajoch projektu.",
+    "companyFillFromDefaults": "Použiť firmu z Predvolieb",
+    "companyRemember": "Pamätať si zmeny v Údajoch projektu pre nové rozpočty"
   },
   "contract": {
     "title": "Zmluva",
@@ -571,7 +582,9 @@
     "left": "Logo vľavo",
     "right": "Logo vpravo",
     "choose": "Vybrať logo",
-    "remove": "Odstrániť"
+    "remove": "Odstrániť",
+    "settings": "Nastavenia",
+    "remember": "Použiť tieto logá pre nové rozpočty"
   },
   "chat": {
     "welcome": "Dobrý deň! Som **rozpočtový asistent OpenAEC** a sledujem rozpočet, ktorý máte práve otvorený. Položte otázku („ktorá kapitola je najdrahšia?“) alebo zadajte pokyn („zvýš betónové vane na 14 kusov“, „pridaj riadok pod 21.01…“) — zmeny robím priamo v dokumente, pričom krok späť je vždy k dispozícii. Pokojne sa pýtajte na viac vecí naraz.",
@@ -946,7 +959,21 @@
     },
     "export": {
       "back": "Späť do {{format}}",
-      "sourceHelp": "Zapísať podporované zmeny späť do zdrojového súboru."
+      "sourceHelp": "Zapísať podporované zmeny späť do zdrojového súboru.",
+      "gaebX84FileType": "Ponuka GAEB X84",
+      "gaebX83FileType": "Výkaz výmer GAEB X83",
+      "bc3MarkupsLeftOut": "Prirážky nie sú v súbore BC3. BC3 má len jedno percento réžie a jedno percento zisku z priamych nákladov; tento rozpočet má iné prirážky.",
+      "gaebX84PickX83": "K tomuto rozpočtu nie je pripojený žiadny GAEB X83. Vyberte výkaz výmer X83, na ktorý ponuka odpovedá.",
+      "gaebX84": "Ponuka GAEB (.x84)",
+      "gaebX84Help": "Ocenená ponuka na výkaz výmer GAEB X83 s jeho číslami položiek a štruktúrou.",
+      "gaebBidderTitle": "Uchádzač ponuky GAEB",
+      "gaebBidderIntro": "Ponuka GAEB uvádza firmu, ktorá ju predkladá. Tieto údaje sa uložia spolu s údajmi o vašej firme.",
+      "gaebPostalCode": "PSČ",
+      "gaebCity": "Mesto",
+      "gaebExport": "Exportovať ponuku",
+      "gaebBidderCheck": "Ponuka sa podáva v mene:",
+      "gaebBidderChange": "Zmeniť",
+      "gaebWarnings": "Skontrolujte pred exportom:"
     },
     "chat": {
       "apply": "Použiť v rozpočte",
@@ -1007,7 +1034,8 @@
     },
     "files": {
       "noImporter": "Pre súbory .{{extension}} sa nenašiel žiadny importér",
-      "openFailed": "Súbor sa nedá otvoriť: {{error}}"
+      "openFailed": "Súbor sa nedá otvoriť: {{error}}",
+      "reading": "Načítava sa {{name}}…"
     },
     "summary": {
       "siteCosts": "Náklady staveniska",
@@ -1046,6 +1074,21 @@
       "fileService": {
         "thisFileUsesANewerIfcCalcFormat": "Tento súbor používa novší formát .ifcCalc ({{p0}}), než táto aplikácia podporuje (do {{p1}}). Na jeho otvorenie aktualizujte Open Calc Studio."
       },
+      "gaebX84": {
+        "noSource": "Ponuka X84 potrebuje výkaz výmer GAEB X83, na ktorý odpovedá. Najprv importujte X83 alebo ho vyberte pri exporte.",
+        "notX83": "Ponuku X84 možno zapísať iba na výkaz výmer GAEB X83 (tento súbor je vo fáze {{p0}}).",
+        "version": "Verzia GAEB DA XML {{p0}} nie je pre export X84 podporovaná (podporované: 3.1, 3.2, 3.3).",
+        "lots": "Tento X83 je rozdelený na časti (LotGrp); export X84 častí zatiaľ nie je podporovaný.",
+        "bidder": "Ponuka GAEB musí uvádzať uchádzača. Najprv vyplňte v nastaveniach zostavy názov firmy, adresu a mesto.",
+        "currency": "X83 je v {{p0}} a rozpočet v {{p1}}. Ceny sa neprevádzajú; najprv nastavte menu rozpočtu na {{p0}}.",
+        "markups": "Prirážky a zaokrúhlenie ({{p0}}%) sú rozložené do jednotkových cien; ponuka GAEB obsahuje iba jednotkové ceny.",
+        "extraItem": "Položka {{p0}} nie je vo výkaze výmer X83 a nie je v ponuke.",
+        "unpriced": "{{p0}} položiek nemá jednotkovú cenu a je v ponuke bez ceny: {{p1}}",
+        "quantity": "Množstvo sa pri {{p0}} líši od X83. Ponuka používa množstvo zo zadania.",
+        "freeQuantity": "Uchádzač volí množstvo pri {{p0}} (voľné množstvo), ale rozpočet žiadne nemá. Zadajte tam množstvo.",
+        "markupItems": "{{p0}} položiek prirážok je v ponuke so základnou sumou, ale bez sadzby prirážky.",
+        "addressShortened": "Adresa uchádzača je dlhšia, než GAEB povoľuje (40 znakov), a bola skrátená."
+      },
       "gaebImporter": {
         "notAGAEBDAXMLFile": "Toto nie je súbor GAEB DA XML.",
         "gaebExchangePhaseIsNotSupportedAs": "Výmenná fáza GAEB {{p0}} nie je podporovaná ako výkaz výmer.",
@@ -1063,7 +1106,8 @@
         "gaebX84ContainsNoUsableUnitPrices": "GAEB X84 neobsahuje žiadne použiteľné jednotkové ceny.",
         "theEstimateContainsDuplicateItemNumber": "Rozpočet obsahuje duplicitné číslo položky {{p0}}.",
         "gaebX84ItemIsMissingFromThe": "Položka GAEB X84 {{p0}} v aktuálnom rozpočte chýba. Najprv importujte zodpovedajúci súbor X83.",
-        "gaebX84ItemHasCalculationLinesDo": "Položka GAEB X84 {{p0}} má kalkulačné riadky; existujúcu skladbu neprepisujte ponukovou cenou."
+        "gaebX84ItemHasCalculationLinesDo": "Položka GAEB X84 {{p0}} má kalkulačné riadky; existujúcu skladbu neprepisujte ponukovou cenou.",
+        "outsideTotal": "{{p0}} položiek GAEB sú alternatívy, eventuálne položky bez súčtu alebo vynechané položky ({{p1}}). Tu sa započítavajú do celkovej sumy rozpočtu; ponuka X84 ich zo svojho súčtu vynecháva."
       },
       "tradxmlImporter": {
         "tradxmlContainsNoChapters": "TRADXML neobsahuje žiadne kapitoly."
@@ -1430,13 +1474,20 @@
       "unreachable": "Riadok má neplatnú nadradenú štruktúru a v tabuľke sa nedá zobraziť."
     },
     "countryReplaceConfirm": "Tento rozpočet má vlastnú menu alebo sadzby {{taxName, tax:DPH}}. Nahradiť ich hodnotami pre krajinu {{country}}?\n\nTlačidlo „Zrušiť“ ich ponechá; zmení sa len krajina.",
-    "countryChange": "Krajina rozpočtu"
+    "countryCaptionConfirm": "Riadky {{taxName, tax:DPH}} majú vlastný popis ({{captions}}). Nahradiť ho popisom pre {{country}}?\n\nZrušiť ponechá váš popis.",
+    "countryChange": "Krajina rozpočtu",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "Kontrolné centrum",
     "badge": "{{count}} kontrolných zistení",
     "summary": "{{count}} zistení v {{affected}} z {{rows}} riadkov rozpočtu",
-    "scope": "Kontroluje aktívny variant vrátane zbalených riadkov.",
     "filterLabel": "Kategória kontroly",
     "filters": {
       "all": "Všetko",
@@ -1446,14 +1497,10 @@
     },
     "issueList": "Kontrolné zistenia",
     "details": "Vybrané zistenie",
-    "open": "Otvoriť",
     "row": "Riadok rozpočtu",
-    "quantity": "Aktuálne množstvo",
-    "sourceValue": "Zdrojová hodnota",
     "showRow": "Zobraziť riadok {{number}}",
     "back": "Späť do kontrolného centra",
     "selected": "Vybrané z kontroly: riadok {{number}}",
-    "readOnly": "Tieto kontroly nemenia množstvá ani ceny. Trhové ceny a externé súbory Excel sa neoverujú.",
     "empty": "Tieto kontroly nenašli žiadne zistenia.",
     "emptyFilter": "V tejto kategórii nie sú žiadne zistenia.",
     "showMore": "Zobraziť viac (zostáva {{count}})",
@@ -1490,7 +1537,16 @@
         "detail": "Export meraní nemá overený hash PDF. Pred použitím množstva skontrolujte výkres a revíziu."
       }
     },
-    "mobile": "Kontrola"
+    "mobile": "Kontrola",
+    "affected": "Dotknuté riadky",
+    "ofRows": "z {{rows}}",
+    "columns": {
+      "row": "Riadok",
+      "description": "Popis",
+      "estimate": "Rozpočet",
+      "source": "Zdroj",
+      "difference": "Rozdiel"
+    }
   },
   "shell": {
     "review": "Kontrolné centrum"

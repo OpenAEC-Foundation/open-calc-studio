@@ -201,6 +201,17 @@
 .companion-origin { padding:16px; }
 .workspace-layout-message { font-size:11px; color:var(--oa-text-secondary); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 
-/* Herstelbalk: elk herstelbestand op een eigen regel; naast elkaar werd het een lange, onleesbare rij. */
-.recovery-bar { flex-direction: column; align-items: stretch; gap: 4px; max-height: min(30vh, 160px); overflow-y: auto; flex-shrink: 0; }
-.recovery-bar > div { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+/* Herstelbalk: elk herstelbestand op een eigen smalle regel; bij meer dan drie schuift de balk zelf,
+   zodat het werkblad zijn ruimte houdt. Lange bestandsnamen worden afgekapt (volledig bij aanwijzen). */
+.recovery-bar { flex-direction: column; align-items: stretch; gap: 4px; min-height: 0; max-height: 89px; padding: 4px 10px; overflow-y: auto; flex-shrink: 0; border: 0; border-bottom: 1px solid var(--oa-border); background: var(--theme-bg); box-sizing: border-box; }
+.recovery-bar > [role="alert"] { color: var(--oa-error); }
+.recovery-row { display: flex; align-items: center; gap: 8px; min-width: 0; flex-shrink: 0; }
+.recovery-row-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recovery-row > button { flex-shrink: 0; }
+@media (max-width: 700px) {
+  .recovery-row { flex-wrap: wrap; }
+  .recovery-row-text { flex-basis: 100%; }
+}
+.status-bar-left { min-width: 0; }
+.status-recovery { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+.status-recovery > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -1,5 +1,13 @@
 {
   "normHoursPer": "{{norm}} sa/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (UI-1'den bölen)",
+    "dropDivisor": "Bu satır {{norm}} ÷ {{cap}} = {{unit}} başına {{shown}} ile hesaplıyor. Bölen {{cap}} UI-1'den geliyor. Yeni sayıyla bölen kalkar ve {{unit}} başına {{typed}} olur. Devam edilsin mi?"
+  },
+  "hourLine": {
+    "priceBecomesRate": "Bu satırın fiyatı {{price}} idi. Saatlik işçilik olarak saat ücreti (saatte {{rate}}) fiyat olur ve {{column}} 1 olur. Devam edilsin mi?",
+    "missingNorm": "{{unit}} başına kaç saat olduğunu girin. Ancak o zaman saat ücreti hesaba katılır."
+  },
   "sumBar": {
     "label": "Hesap",
     "hours": "{{n}} sa",
@@ -31,7 +39,7 @@
     "hoeveelheid": "Miktar",
     "unit": "Birim",
     "unitShort": "Br.",
-    "verrekenbaar": "Mah.",
+    "verrekenbaar": "Mahsup durumu",
     "stelpostShort": "S",
     "normUnitPrice": "Fiyat/kaynak",
     "price": "Fiyat",
@@ -40,7 +48,7 @@
     "total": "Toplam",
     "chapterCode": "Bl.",
     "paragraph": "Paragraf",
-    "norm": "Norm",
+    "perUnit": "Birim başına",
     "hours": "Saat",
     "tarief": "Saat ücreti",
     "labour": "İşçilik",
@@ -70,7 +78,7 @@
     "chapterCode": "bl",
     "paragraph": "pgf",
     "price": "fiyat",
-    "norm": "norm",
+    "perUnit": "/brm",
     "hours": "saat",
     "tarief": "ücret",
     "labour": "işç",
@@ -95,8 +103,8 @@
     "total": "Tutar (tutar)\nsatır: = brmfy\nizleme pozu: Σ satır tutarı\npoz: Σ izleme pozu tutarı\nbölüm: Σ alt kalem tutarı",
     "chapterCode": "Bölüm numarası",
     "paragraph": "Paragraf numarası",
-    "wpPrice": "Birim / kaynak başına fiyat",
-    "wpNorm": "Üretim normu",
+    "wpPrice": "Birim / kaynak başına fiyat; saat ücretli satırda: saat ücreti",
+    "wpNorm": "Birim başına (norm)\nSatırın birimi başına saat veya tüketim",
     "wpHours": "Saat (hesaplanır: adet × norm)",
     "wpTarief": "Saat ücreti: A, B veya C grubu (ücret Saatler ve ekler altında) ya da saat başına kendi tutarınızı yazın",
     "wpLabour": "İşçilik giderleri\nresourceType=arbeid olan satırların toplamı",
@@ -241,7 +249,18 @@
     "roundingOff": "yok",
     "roundingCustom": "özel",
     "hoursAllFixed": "Bu bölümdeki tüm saatler ({{fixed}}) sabittir: normları yoktur, bu yüzden ölçeklenmezler. Saatleri satırların kendisinde değiştirin.",
-    "hoursBelowFixed": "Bu bölümde zaten normsuz {{fixed}} saat var (örneğin kendi saat ücretiyle saat birimi). Bunlar ölçeklenmez, bu yüzden en az {{fixed}} yazın."
+    "hoursBelowFixed": "Bu bölümde zaten normsuz {{fixed}} saat var (örneğin kendi saat ücretiyle saat birimi). Bunlar ölçeklenmez, bu yüzden en az {{fixed}} yazın.",
+    "dragTitle": "Sürükleyin veya ok tuşları: sırayı değiştir",
+    "nameTitle": "Ek maliyetin adı",
+    "baseTitle": "Bu ek maliyetin neyin üzerinden hesaplandığı",
+    "addMarkup": "Ek maliyet ekle",
+    "removeMarkup": "Ek maliyeti kaldır",
+    "newMarkup": "Yeni ek maliyet",
+    "baseWithAbove": "Üstteki ek maliyetler dahil",
+    "addMarkupDirect": "Ek maliyet: Doğrudan maliyetler",
+    "addMarkupCostPrice": "Ek maliyet: Maliyet bedeli",
+    "baseOwnCosts": "Doğrudan maliyetler (− Taşeronluk, Karşılık tutarları)",
+    "baseWithoutAbove": "Üstteki ek maliyetler hariç"
   },
   "undo": {
     "labourLine": "İşçilik satırı ekle",
@@ -265,7 +284,10 @@
     "vatBaseSet": "{{taxName, tax:KDV}} matrahını ayarla",
     "finalAmountSet": "Nihai tutarı ayarla",
     "roundingStep": "Yuvarlama adımı",
-    "measurementLines": "Metraj satırlarını düzenle"
+    "measurementLines": "Metraj satırlarını düzenle",
+    "markupName": "Ek maliyet adı",
+    "markupBase": "Ek maliyet matrahı",
+    "markupOrder": "Ek maliyet sırası"
   },
   "pdfLinkMissing": "PDF kaynak ölçümü eksik; son bilinen miktar korunur. Ölçümü yeniden bağlayın.",
   "measurement": {
@@ -299,9 +321,15 @@
     "expressionHint": "Satır formülü için =a*b*c/2 yazın: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Satır formülü {{expression}}, alttaki satırlar için de geçerli. Değiştirmek için tıklayın; kaldırmak için boşaltın.",
     "expressionContinued": "Yukarıdakiyle aynı satır formülü: {{expression}}. Bu satırdan itibaren değiştirmek için tıklayın.",
-    "shape": "Şekil",
-    "shapeChoose": "Şekil seç",
+    "shape": "Satır türü",
+    "shapeChoose": "Satır türü seçin",
     "shapeStandard": "Standart",
+    "surcharge": "Ek pay %",
+    "surchargeFormula": "üstteki satırların %’si",
+    "surchargeName": "Ek pay",
+    "surchargeOf": "tutar {{base}}",
+    "surchargeZero": "Üstteki toplam 0",
+    "surchargeBase": "Üstteki normal satırların toplamı",
     "shapeNote": "Her şekil adetle çarpılır. ø çaptır: {{length}} sütununa girin.",
     "shapeWrongUnit": "{{unit}} verir; bu kalem {{postUnit}} cinsinden",
     "shapeUnitConfirm": "Bu kalem {{from}} cinsinden. {{shape}} {{to}} verir. Birim {{to}} olarak değiştirilsin mi? Ardından fiyatı kontrol edin.",

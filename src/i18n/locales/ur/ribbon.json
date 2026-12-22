@@ -3,18 +3,14 @@
     "file": "فائل",
     "home": "تخمینہ",
     "budget": "تخمینہ",
-    "ifc": "IFC",
     "view": "منظر",
     "rapportage": "رپورٹس",
     "offerte": "قیمت کی پیشکش",
     "spreadsheet": "اسپریڈ شیٹ",
-    "viewer3d": "تھری ڈی",
-    "pdf": "PDF",
     "tekstopmaak": "متن کی آرائش"
   },
-  "placeholders": {
-    "viewer3d": "تھری ڈی IFC ویوَر — ‎.ifc فائل کینوس پر گھسیٹیں یا ”IFC کھولیں...“ پر کلک کریں",
-    "pdf": "پیمائشی اوزار کے ساتھ PDF ویوَر — PDF کھولیں اور لمبائی/رقبے کے لیے اوزار استعمال کریں"
+  "find": {
+    "label": "تخمینے میں تلاش"
   },
   "home": {
     "clipboard": "کلپ بورڈ",
@@ -75,6 +71,9 @@
     "projectGroup": "منصوبہ",
     "projectData": "منصوبے کی تفصیلات",
     "projectDataTitle": "منصوبے کا نام/نمبر، کلائنٹ، رپورٹ کی تاریخ اور کلیدی اعداد مقرر کریں",
+    "tutorials": "مشقیں",
+    "tutorialsTitle": "ایک مشقی تخمینے میں ایپ کو قدم بہ قدم سیکھیں",
+    "helpGroup": "مدد",
     "variants": "متبادل",
     "variantsOnTitle": "تخمینے کی متبادل صورتیں فعال ہیں۔ بند کرنے کے لیے کلک کریں۔",
     "variantsOffTitle": "تخمینے کی متبادل صورتیں فعال کریں (فی سطر متبادل/اختیارات)",
@@ -91,7 +90,9 @@
     "optionSetName": "اختیارات کا سیٹ {{n}}",
     "optionName": "اختیار {{letter}}",
     "resourceType": "لاگت کی قسم",
-    "resourceTypeTitle": "لاگت کی قسم کالم دکھائیں یا چھپائیں"
+    "resourceTypeTitle": "لاگت کی قسم کالم دکھائیں یا چھپائیں",
+    "costRecipe": "لاگت کا نسخہ",
+    "costRecipeTitle": "ایک تعمیراتی جزو کی لاگت اس کی پیمائشوں سے نکالیں اور اسے تخمینے میں رکھیں"
   },
   "budget": {
     "rows": "سطریں",
@@ -104,13 +105,6 @@
     "indent": "اندر کریں",
     "outdent": "باہر کریں"
   },
-  "ifc": {
-    "exchange": "تبادلہ",
-    "exportIfc": "IFC برآمد",
-    "importIfc": "IFC درآمد",
-    "report": "رپورٹ",
-    "generateReport": "تیار کریں"
-  },
   "rapportage": {
     "printing": "پرنٹنگ",
     "print": "پرنٹ",
@@ -119,6 +113,7 @@
     "pdfExport": "PDF برآمد",
     "excelExport": "Excel برآمد",
     "ifcExport": "IFC برآمد",
+    "htmlExport": "HTML برآمد",
     "reports": "رپورٹس",
     "clientBudget": "کلائنٹ کا تخمینہ",
     "internalBudget": "داخلی",
@@ -156,7 +151,7 @@
     "properties": "خصوصیات",
     "propertiesTitle": "رپورٹ کی خصوصیات: مقادیر آن/آف، تبدیلیوں کی نشاندہی",
     "logos": "لوگو",
-    "logosTitle": "رپورٹس کے لوگو ترتیب دیں (معیاری یا اپنی مرضی کا لوگو بائیں/دائیں)",
+    "logosTitle": "رپورٹس کے لوگو ترتیب دیں (بائیں/دائیں)",
     "logosModalTitle": "رپورٹ کے لوگو",
     "propsModalTitle": "رپورٹ کی خصوصیات",
     "propShowQuantities": "مقادیر دکھائیں",
@@ -175,7 +170,13 @@
     "lineColor": "لکیر کا رنگ",
     "lineColorTitle": "سرِ صفحہ کی نمایاں لکیر کا رنگ",
     "default": "ڈیفالٹ",
-    "excelExportFailed": "Excel برآمد"
+    "excelExportFailed": "Excel برآمد",
+    "projectGroup": "منصوبہ",
+    "projectDocuments": "منصوبے کی دستاویزات",
+    "projectDocumentsTitle": "ہسپانوی اور میکسیکن منصوبے کی دستاویزات: پیمائش کے ساتھ تخمینہ اور قیمتوں کی فہرستیں نمبر 1 اور نمبر 2",
+    "docPresupuestoMediciones": "تخمینہ اور پیمائش",
+    "docCuadroPrecios1": "قیمتوں کی فہرست نمبر 1",
+    "docCuadroPrecios2": "قیمتوں کی فہرست نمبر 2"
   },
   "view": {
     "zoom": "زوم",

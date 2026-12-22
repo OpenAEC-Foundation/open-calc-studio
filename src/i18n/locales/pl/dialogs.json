@@ -127,5 +127,34 @@
       "luecken_many": "{{count}} pozycji zawiera luki do wypełnienia (Ausschreiber-/Bieterlücken); w notatkach widnieją jako ____."
     },
     "plannerTitle": "Wczytano z Open Planner Studio"
+  },
+  "costRecipe": {
+    "title": "Receptura kosztowa",
+    "recipes": "Receptury",
+    "builtIn": "Dołączone",
+    "own": "Własne receptury",
+    "import": "Importuj…",
+    "export": "Eksportuj",
+    "remove": "Usuń",
+    "dimensions": "Wymiary",
+    "breakdown": "Struktura kosztów",
+    "total": "Razem",
+    "perUnit": "Na {{unit}}",
+    "hours": "Godziny",
+    "indicative": "Wartość orientacyjna: cena lub norma robocizny z receptury albo cena referencyjna. Wpisz własną cenę w bibliotece cen kosztorysu.",
+    "otherCurrency": "Ceny w tej recepturze są w {{recipe}}, a kosztorys w {{estimate}}. Wpisz własne ceny.",
+    "variants": "Warianty",
+    "addVariant": "Dodaj te wymiary jako wariant",
+    "variant": "Wariant",
+    "difference": "Różnica",
+    "cheapest": "Najtańszy",
+    "invalid": "Nieprawidłowy",
+    "removeVariant": "Usuń wariant {{name}}",
+    "variantsHint": "Dodaj co najmniej dwa zestawy wymiarów, aby zobaczyć, który kosztuje najmniej.",
+    "standardVariant": "Wymiary standardowe",
+    "insert": "Wstaw do kosztorysu",
+    "insertVariants": "Wstaw warianty jako warianty kosztorysu",
+    "undoInsert": "Receptura kosztowa: {{name}}",
+    "undoInsertVariants": "Receptura kosztowa: {{name}}, warianty: {{count}}"
   }
 }

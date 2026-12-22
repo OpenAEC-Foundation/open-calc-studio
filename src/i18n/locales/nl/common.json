@@ -363,6 +363,9 @@
     "quantityFormula": "hoev = aant × pnorm / pcap\nhoev = {{qty}} × {{norm}} / {{cap}}\nhoev = {{result}}",
     "quantityDirect": "hoev = Aantal\nhoev = {{qty}}",
     "materialPricePerUnit": "prijs = materiaalprijs per eenheid\nprijs = {{price}}",
+    "priceGroupRate": "prijs = uurloon groep {{group}} = {{rate}} per uur\nTyp een bedrag voor een eigen uurloon.",
+    "priceOwnRate": "prijs = eigen uurloon = {{rate}} per uur\nTyp A, B of C in {{column}} voor het groepstarief.",
+    "priceAddsToRate": "Let op: het loon (uren × uurloon) komt bovenop deze prijs.",
     "resourcePrice": "pmddl = prijs per middel\npmddl = {{price}}",
     "laborFormula": "loon = loon per eenheid × aantal\nloon = {{laborPrice}} × {{qty}}\nloon = {{result}}",
     "materialFormula": "materiaal = prijs × aantal\nmateriaal = {{price}} × {{qty}}\nmateriaal = {{result}}",
@@ -391,7 +394,6 @@
   "collapse": "Inklappen",
   "start": "Start",
   "app": {
-    "noBudgetOpen": "Geen begroting open. Maak er een aan via 'Projecten & bestanden' links →",
     "spreadsheetEmpty": "Maak berekeningen in een spreadsheet werkblad",
     "newSheet": "+ Nieuw werkblad",
     "chatAssistant": "Chat assistent",
@@ -488,7 +490,16 @@
     "country": "Land",
     "countryHelp": "Bepaalt de prijsbibliotheek, valuta en {{taxName, tax:btw}} van deze begroting. Elk daarvan kun je daarna nog zelf aanpassen.",
     "countryNone": "Niet ingesteld",
-    "countryNoTax": "Voor {{country}} is geen landelijk {{taxName, tax:btw}}-tarief bekend: de {{taxName, tax:btw}}-regels blijven zoals ze zijn. Prijsbibliotheek en valuta volgen het land wel."
+    "countrySearch": "Typ een land",
+    "countryNoMatch": "Geen land gevonden",
+    "countryNoTax": "Voor {{country}} is geen landelijk {{taxName, tax:btw}}-tarief bekend: de {{taxName, tax:btw}}-regels blijven zoals ze zijn. Prijsbibliotheek en valuta volgen het land wel.",
+    "yourCompany": "Jouw bedrijf",
+    "companyStreet": "Adres",
+    "companyPostalCode": "Postcode",
+    "companyCity": "Plaats",
+    "companyDefaultsHelp": "Nieuwe begrotingen starten met deze gegevens. Per begroting pas je ze aan in Projectgegevens.",
+    "companyFillFromDefaults": "Bedrijf uit Voorkeuren gebruiken",
+    "companyRemember": "Wijzigingen in Projectgegevens onthouden voor nieuwe begrotingen"
   },
   "contract": {
     "title": "Contract",
@@ -603,7 +614,9 @@
     "left": "Logo links",
     "right": "Logo rechts",
     "choose": "Kies logo",
-    "remove": "Verwijder"
+    "remove": "Verwijder",
+    "settings": "Instellingen",
+    "remember": "Logo's gebruiken voor nieuwe begrotingen"
   },
   "chat": {
     "welcome": "Hallo! Ik kijk mee in de geopende begroting. Stel een vraag (\"wat is het duurste hoofdstuk?\") of geef een opdracht (\"verhoog de betonbakken naar 14 stuks\", \"voeg onder 21.01 een regel toe…\"). Voorgestelde wijzigingen kun je eerst bekijken en daarna toepassen of verwerpen.",
@@ -892,7 +905,7 @@
       "ownNotFound": "De eigen bibliotheek die bijgewerkt moet worden, staat niet meer op deze computer.",
       "looksLikePriceList": "Dit lijkt een prijslijst: codes en prijzen, geen hoeveelheden.",
       "importAsLibrary": "Importeer als prijsbibliotheek",
-      "ownNotPriceXml": "Dit XML-bestand is geen BMEcat-catalogus of ZSX-prijslijst. Is het een begroting (CUF, GAEB, RSX, …)? Open het via Importeren → Nieuwe begroting.",
+      "ownNotPriceXml": "Open Calc Studio kan dit XML-bestand niet als prijslijst lezen: er staat geen lijst met artikelen in die we kennen. Is het een begroting (CUF, GAEB, RSX, …)? Open het via Importeren → Nieuwe begroting. Is het een prijslijst van een leverancier? Stuur het ons via Feedback verzenden, dan voegen we het formaat toe.",
       "ownBc3NoConcepts": "geen ~C-records gevonden; is dit een BC3-bestand?",
       "ownBc3Negative": "Weggelaten omdat de prijs negatief is ({{n}}): {{codes}}",
       "ownBc3Unpriced": "Zonder prijs geïmporteerd omdat de prijs in het bestand 0 is ({{n}}): {{codes}}",
@@ -944,7 +957,21 @@
     },
     "export": {
       "back": "Terug naar {{format}}",
-      "sourceHelp": "Schrijf ondersteunde wijzigingen terug naar het bronbestand."
+      "sourceHelp": "Schrijf ondersteunde wijzigingen terug naar het bronbestand.",
+      "gaebX84FileType": "GAEB X84-aanbieding",
+      "gaebX83FileType": "GAEB X83-bestek",
+      "bc3MarkupsLeftOut": "De opslagen staan niet in het BC3-bestand. BC3 kent alleen één percentage algemene kosten en één percentage winst over de directe kosten; deze begroting heeft andere opslagen.",
+      "gaebX84PickX83": "Aan deze begroting hangt geen GAEB X83. Kies het X83-bestek waarop de aanbieding antwoordt.",
+      "gaebX84": "GAEB-aanbieding (.x84)",
+      "gaebX84Help": "Geprijsde aanbieding op het GAEB X83-bestek, met zijn positienummers en indeling.",
+      "gaebBidderTitle": "Inschrijver voor de GAEB-aanbieding",
+      "gaebBidderIntro": "Een GAEB-aanbieding noemt het bedrijf dat haar indient. Deze gegevens worden bij je bedrijfsgegevens bewaard.",
+      "gaebPostalCode": "Postcode",
+      "gaebCity": "Plaats",
+      "gaebExport": "Aanbieding exporteren",
+      "gaebBidderCheck": "De aanbieding gaat uit op naam van:",
+      "gaebBidderChange": "Wijzigen",
+      "gaebWarnings": "Controleer voor je exporteert:"
     },
     "chat": {
       "apply": "Toepassen in begroting",
@@ -1005,7 +1032,8 @@
     },
     "files": {
       "noImporter": "Geen importer gevonden voor .{{extension}} bestanden",
-      "openFailed": "Kan bestand niet openen: {{error}}"
+      "openFailed": "Kan bestand niet openen: {{error}}",
+      "reading": "{{name}} inlezen…"
     },
     "summary": {
       "siteCosts": "UKK",
@@ -1044,6 +1072,21 @@
       "fileService": {
         "thisFileUsesANewerIfcCalcFormat": "Dit bestand gebruikt een nieuwer .ifcCalc-formaat ({{p0}}) dan deze app ondersteunt (t/m {{p1}}). Werk Open Calc Studio bij om het te openen."
       },
+      "gaebX84": {
+        "noSource": "Een X84-aanbieding hoort bij het GAEB X83-bestek waarop ze antwoordt. Importeer eerst de X83, of kies hem bij het exporteren.",
+        "notX83": "Een X84-aanbieding kan alleen op een GAEB X83-bestek worden geschreven (dit bestand is fase {{p0}}).",
+        "version": "GAEB DA XML-versie {{p0}} wordt niet ondersteund voor X84-export (wel: 3.1, 3.2, 3.3).",
+        "lots": "Deze X83 is in percelen verdeeld (LotGrp); X84-export van percelen kan nog niet.",
+        "bidder": "Een GAEB-aanbieding moet de inschrijver noemen. Vul eerst bedrijfsnaam, adres en plaats in bij de rapportinstellingen.",
+        "currency": "De X83 is in {{p0}} en de begroting in {{p1}}. Prijzen worden niet omgerekend; zet de valuta van de begroting eerst op {{p0}}.",
+        "markups": "Opslagen en afronding ({{p0}}%) zijn naar rato in de eenheidsprijzen verwerkt; een GAEB-aanbieding kent alleen eenheidsprijzen.",
+        "extraItem": "Post {{p0}} staat niet in het X83-bestek en zit niet in de aanbieding.",
+        "unpriced": "{{p0}} posten hebben geen eenheidsprijs en staan zonder prijs in de aanbieding: {{p1}}",
+        "quantity": "De hoeveelheid wijkt af van de X83 bij {{p0}}. De aanbieding rekent met de hoeveelheid uit het bestek.",
+        "freeQuantity": "Bij {{p0}} kiest de inschrijver de hoeveelheid (vrije hoeveelheid), maar de begroting heeft er geen. Vul daar een hoeveelheid in.",
+        "markupItems": "{{p0}} toeslagposten staan in de aanbieding met hun grondslag, maar zonder toeslagpercentage.",
+        "addressShortened": "Het adres van de inschrijver is langer dan GAEB toestaat (40 tekens) en is ingekort."
+      },
       "gaebImporter": {
         "notAGAEBDAXMLFile": "Geen GAEB DA XML-bestand.",
         "gaebExchangePhaseIsNotSupportedAs": "GAEB-uitwisselfase {{p0}} wordt niet als bestek ondersteund.",
@@ -1061,7 +1104,8 @@
         "gaebX84ContainsNoUsableUnitPrices": "GAEB X84 bevat geen bruikbare eenheidsprijzen.",
         "theEstimateContainsDuplicateItemNumber": "Begroting bevat dubbel positienummer {{p0}}.",
         "gaebX84ItemIsMissingFromThe": "GAEB X84-positie {{p0}} ontbreekt in de huidige begroting. Importeer eerst het bijbehorende X83-bestek.",
-        "gaebX84ItemHasCalculationLinesDo": "GAEB X84-positie {{p0}} heeft rekenregels; zet de aanbiedingsprijs niet over bestaande samenstellingen heen."
+        "gaebX84ItemHasCalculationLinesDo": "GAEB X84-positie {{p0}} heeft rekenregels; zet de aanbiedingsprijs niet over bestaande samenstellingen heen.",
+        "outsideTotal": "{{p0}} GAEB-posten zijn alternatieven, stelposten zonder totaal of vervallen posten ({{p1}}). Ze tellen hier mee in het begrotingstotaal; een X84-aanbieding laat ze buiten haar totaal."
       },
       "tradxmlImporter": {
         "tradxmlContainsNoChapters": "TRADXML bevat geen hoofdstukken."
@@ -1426,13 +1470,20 @@
       "unreachable": "De regel heeft een ongeldige bovenliggende structuur en kan niet in het raster worden getoond."
     },
     "countryReplaceConfirm": "Deze begroting heeft een eigen valuta of eigen {{taxName, tax:btw}}-tarieven. Vervangen door die van {{country}}?\n\nAnnuleren houdt ze; dan verandert alleen het land.",
-    "countryChange": "Land van de begroting"
+    "countryCaptionConfirm": "De {{taxName, tax:btw}}-regels hebben een eigen omschrijving ({{captions}}). Vervangen door de omschrijving van {{country}}?\n\nAnnuleren houdt je eigen omschrijving.",
+    "countryChange": "Land van de begroting",
+    "loadFailure": {
+      "title": "Dit onderdeel kon niet laden",
+      "newVersion": "Er is net een nieuwe versie van Open Calc Studio online gezet. Bewaar je werk en herlaad de pagina om dit te openen.",
+      "other": "Controleer je verbinding en probeer het opnieuw. Gebeurt het steeds, bewaar dan je werk en herlaad de pagina.",
+      "reload": "Pagina herladen",
+      "close": "Sluiten"
+    }
   },
   "review": {
     "title": "Controlecentrum",
     "badge": "{{count}} controlemeldingen",
     "summary": "{{count}} meldingen in {{affected}} van {{rows}} begrotingsregels",
-    "scope": "Controleert de actieve variant, inclusief ingeklapte regels.",
     "filterLabel": "Type controle",
     "filters": {
       "all": "Alles",
@@ -1442,14 +1493,10 @@
     },
     "issueList": "Controlemeldingen",
     "details": "Geselecteerde melding",
-    "open": "Openstaand",
     "row": "Begrotingsregel",
-    "quantity": "Huidige hoeveelheid",
-    "sourceValue": "Bronwaarde",
     "showRow": "Toon regel {{number}}",
     "back": "Terug naar controlecentrum",
     "selected": "Geselecteerd vanuit controle: regel {{number}}",
-    "readOnly": "Deze controles wijzigen geen hoeveelheden of prijzen. Marktprijzen en externe Excel-bestanden worden niet geverifieerd.",
     "empty": "Geen meldingen gevonden met deze controles.",
     "emptyFilter": "Geen meldingen in deze categorie.",
     "showMore": "Meer tonen (nog {{count}})",
@@ -1486,7 +1533,16 @@
         "detail": "Deze meetexport bevat geen gecontroleerde PDF-hash. Controleer de tekening en revisie voordat je de hoeveelheid gebruikt."
       }
     },
-    "mobile": "Controle"
+    "mobile": "Controle",
+    "affected": "Regels geraakt",
+    "ofRows": "van {{rows}}",
+    "columns": {
+      "row": "Regel",
+      "description": "Omschrijving",
+      "estimate": "Begroting",
+      "source": "Bron",
+      "difference": "Verschil"
+    }
   },
   "shell": {
     "review": "Controlecentrum"

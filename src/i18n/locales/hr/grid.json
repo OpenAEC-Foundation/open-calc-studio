@@ -1,5 +1,13 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (djelitelj iz UI-1)",
+    "dropDivisor": "Ova stavka računa s {{norm}} ÷ {{cap}} = {{shown}} po {{unit}}. Djelitelj {{cap}} dolazi iz UI-1. S novim brojem djelitelj otpada i postaje {{typed}} po {{unit}}. Nastaviti?"
+  },
+  "hourLine": {
+    "priceBecomesRate": "Ova stavka imala je cijenu {{price}}. Kao rad u satima satnica ({{rate}} po satu) postaje cijena, a {{column}} postaje 1. Nastaviti?",
+    "missingNorm": "Upišite koliko sati po {{unit}}. Tek tada se satnica računa."
+  },
   "sumBar": {
     "label": "Izračun",
     "hours": "{{n}} h",
@@ -31,7 +39,7 @@
     "hoeveelheid": "Količina",
     "unit": "Jed. mjere",
     "unitShort": "Jed.",
-    "verrekenbaar": "Obr.",
+    "verrekenbaar": "Obračunljivost",
     "stelpostShort": "P",
     "normUnitPrice": "Cijena/resurs",
     "price": "Cijena",
@@ -40,7 +48,7 @@
     "total": "Ukupno",
     "chapterCode": "Pog.",
     "paragraph": "Odjeljak",
-    "norm": "Norma",
+    "perUnit": "Po jedinici",
     "hours": "Sati",
     "tarief": "Satnica",
     "labour": "Rad",
@@ -70,7 +78,7 @@
     "chapterCode": "pog",
     "paragraph": "odj",
     "price": "cijena",
-    "norm": "norma",
+    "perUnit": "po jed",
     "hours": "sati",
     "tarief": "satn",
     "labour": "rad",
@@ -95,8 +103,8 @@
     "total": "Iznos (iznos)\nredak: = jedcij\nkontrolna stavka: Σ iznosa redaka\ntroškovnička stavka: Σ iznosa kontrolnih stavki\npoglavlje: Σ iznosa podstavki",
     "chapterCode": "Broj poglavlja",
     "paragraph": "Broj odjeljka",
-    "wpPrice": "Cijena po jedinici / resursu",
-    "wpNorm": "Norma učinka",
+    "wpPrice": "Cijena po jedinici / resursu; na stavci sa satnicom: satnica",
+    "wpNorm": "Po jedinici (norma)\nSati ili potrošnja po jedinici stavke",
     "wpHours": "Sati (izračunato: broj × norma)",
     "wpTarief": "Satnica: skupina A, B ili C (tarifa u Sati i dodaci) ili upišite vlastiti iznos po satu",
     "wpLabour": "Troškovi rada\nZbroj redaka s resourceType=arbeid",
@@ -241,7 +249,18 @@
     "roundingOff": "bez",
     "roundingCustom": "vlastito",
     "hoursAllFixed": "Svi sati u ovom poglavlju ({{fixed}}) su fiksni: nemaju normu, pa se ne skaliraju. Promijenite sate na samim stavkama.",
-    "hoursBelowFixed": "Ovo poglavlje već ima {{fixed}} sati bez norme (npr. jedinica h s vlastitom satnicom). Oni se ne skaliraju, pa upišite najmanje {{fixed}}."
+    "hoursBelowFixed": "Ovo poglavlje već ima {{fixed}} sati bez norme (npr. jedinica h s vlastitom satnicom). Oni se ne skaliraju, pa upišite najmanje {{fixed}}.",
+    "dragTitle": "Povucite ili strelice: promjena redoslijeda",
+    "nameTitle": "Naziv dodatka",
+    "baseTitle": "Na što se ovaj dodatak obračunava",
+    "addMarkup": "Dodaj dodatak",
+    "removeMarkup": "Ukloni dodatak",
+    "newMarkup": "Novi dodatak",
+    "baseWithAbove": "S dodacima iznad",
+    "addMarkupDirect": "Dodatak: Izravni troškovi",
+    "addMarkupCostPrice": "Dodatak: Cijena koštanja",
+    "baseOwnCosts": "Izravni troškovi (− Podugovaranje, Rezervirani iznosi)",
+    "baseWithoutAbove": "Bez dodataka iznad"
   },
   "undo": {
     "labourLine": "Dodaj redak rada",
@@ -265,7 +284,10 @@
     "vatBaseSet": "Postavljanje osnovice {{taxName, tax:PDV}}-a",
     "finalAmountSet": "Postavljanje konačnog iznosa",
     "roundingStep": "Korak zaokruživanja",
-    "measurementLines": "Uredi retke izmjere"
+    "measurementLines": "Uredi retke izmjere",
+    "markupName": "Naziv dodatka",
+    "markupBase": "Osnovica dodatka",
+    "markupOrder": "Redoslijed dodataka"
   },
   "pdfLinkMissing": "Nedostaje izvorno PDF mjerenje; zadržana je zadnja poznata količina. Ponovno povežite mjerenje.",
   "measurement": {
@@ -299,9 +321,15 @@
     "expressionHint": "Upišite =a*b*c/2 za formulu retka: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Formula retka {{expression}}, vrijedi i za retke ispod. Kliknite za promjenu; ispraznite je za uklanjanje.",
     "expressionContinued": "Ista formula retka kao gore: {{expression}}. Kliknite za promjenu od ovog retka.",
-    "shape": "Oblik",
-    "shapeChoose": "Odaberi oblik",
+    "shape": "Vrsta retka",
+    "shapeChoose": "Odaberite vrstu retka",
     "shapeStandard": "Standardno",
+    "surcharge": "Dodatak %",
+    "surchargeFormula": "% redaka iznad",
+    "surchargeName": "Dodatak",
+    "surchargeOf": "od {{base}}",
+    "surchargeZero": "Zbroj iznad je 0",
+    "surchargeBase": "Zbroj običnih redaka iznad",
     "shapeNote": "Svaki oblik množi se količinom. ø je promjer: upišite ga pod {{length}}.",
     "shapeWrongUnit": "Daje {{unit}}; ova stavka je u {{postUnit}}",
     "shapeUnitConfirm": "Ova stavka je u {{from}}. {{shape}} daje {{to}}. Promijeniti jedinicu u {{to}}? Zatim provjerite cijenu.",

@@ -329,6 +329,9 @@
     "quantityFormula": "qté = nb × rend / capa\nqté = {{qty}} × {{norm}} / {{cap}}\nqté = {{result}}",
     "quantityDirect": "qté = Nombre\nqté = {{qty}}",
     "materialPricePerUnit": "prix = prix matériaux par unité\nprix = {{price}}",
+    "priceGroupRate": "prix = taux horaire du groupe {{group}} = {{rate}} par heure\nSaisissez un montant pour un taux horaire propre.",
+    "priceOwnRate": "prix = taux horaire propre = {{rate}} par heure\nSaisissez A, B ou C dans {{column}} pour le taux du groupe.",
+    "priceAddsToRate": "Attention : la main-d’œuvre (heures × taux horaire) s’ajoute à ce prix.",
     "resourcePrice": "pxres = prix par ressource\npxres = {{price}}",
     "laborFormula": "MO = prix MO × quantité\nMO = {{laborPrice}} × {{qty}}\nMO = {{result}}",
     "materialFormula": "matériaux = prix × quantité\nmatériaux = {{price}} × {{qty}}\nmatériaux = {{result}}",
@@ -357,7 +360,6 @@
   "collapse": "Réduire",
   "start": "Démarrer",
   "app": {
-    "noBudgetOpen": "Aucun devis ouvert. Créez-en un via « Projets & fichiers » à gauche →",
     "spreadsheetEmpty": "Créez des calculs dans une feuille de calcul",
     "newSheet": "+ Nouvelle feuille",
     "chatAssistant": "Assistant de discussion",
@@ -454,7 +456,16 @@
     "country": "Pays",
     "countryHelp": "Définit la bibliothèque de prix, la devise et la {{taxName, tax:TVA}} de ce devis. Vous pouvez encore modifier chacun d'eux par la suite.",
     "countryNone": "Non défini",
-    "countryNoTax": "Aucun taux de {{taxName, tax:TVA}} national connu pour {{country}} : les lignes de {{taxName, tax:TVA}} restent inchangées. La bibliothèque de prix et la devise suivent en revanche le pays."
+    "countrySearch": "Saisissez un pays",
+    "countryNoMatch": "Aucun pays trouvé",
+    "countryNoTax": "Aucun taux de {{taxName, tax:TVA}} national connu pour {{country}} : les lignes de {{taxName, tax:TVA}} restent inchangées. La bibliothèque de prix et la devise suivent en revanche le pays.",
+    "yourCompany": "Votre entreprise",
+    "companyStreet": "Adresse",
+    "companyPostalCode": "Code postal",
+    "companyCity": "Ville",
+    "companyDefaultsHelp": "Les nouveaux devis démarrent avec ces informations. Vous pouvez les modifier pour chaque devis dans Informations du projet.",
+    "companyFillFromDefaults": "Utiliser l'entreprise des Préférences",
+    "companyRemember": "Mémoriser les modifications faites dans Informations du projet pour les nouveaux devis"
   },
   "contract": {
     "title": "Contrat",
@@ -569,7 +580,9 @@
     "left": "Logo à gauche",
     "right": "Logo à droite",
     "choose": "Choisir un logo",
-    "remove": "Supprimer"
+    "remove": "Supprimer",
+    "settings": "Paramètres",
+    "remember": "Utiliser ces logos pour les nouvelles estimations"
   },
   "chat": {
     "welcome": "Bonjour ! Je suis l'**assistant d'estimation OpenAEC** et je suis le devis actuellement ouvert. Posez une question (« quel est le lot le plus cher ? ») ou donnez une instruction (« passe les bacs béton à 14 pièces », « ajoute une ligne sous 21.01… ») — j'applique les modifications directement dans le document, avec l'annulation comme filet de sécurité. N'hésitez pas à poser plusieurs questions à la fois.",
@@ -944,7 +957,21 @@
     },
     "export": {
       "back": "Retour vers {{format}}",
-      "sourceHelp": "Réécrire les modifications prises en charge dans le fichier source."
+      "sourceHelp": "Réécrire les modifications prises en charge dans le fichier source.",
+      "gaebX84FileType": "Offre GAEB X84",
+      "gaebX83FileType": "Bordereau de prestations GAEB X83",
+      "bc3MarkupsLeftOut": "Les majorations ne figurent pas dans le fichier BC3. BC3 ne connaît qu'un pourcentage de frais généraux et un pourcentage de bénéfice sur les coûts directs ; ce devis a d'autres majorations.",
+      "gaebX84PickX83": "Cette estimation n'a pas de X83 GAEB associé. Choisissez le bordereau de prestations X83 auquel l'offre répond.",
+      "gaebX84": "Offre GAEB (.x84)",
+      "gaebX84Help": "Offre chiffrée sur le bordereau de prestations GAEB X83, avec ses numéros de poste et sa structure.",
+      "gaebBidderTitle": "Soumissionnaire de l'offre GAEB",
+      "gaebBidderIntro": "Une offre GAEB indique l'entreprise qui la soumet. Ces informations sont enregistrées avec les données de votre entreprise.",
+      "gaebPostalCode": "Code postal",
+      "gaebCity": "Ville",
+      "gaebExport": "Exporter l'offre",
+      "gaebBidderCheck": "L'offre est remise au nom de :",
+      "gaebBidderChange": "Modifier",
+      "gaebWarnings": "Vérifiez avant d'exporter :"
     },
     "chat": {
       "apply": "Appliquer au devis",
@@ -1005,7 +1032,8 @@
     },
     "files": {
       "noImporter": "Aucun importateur trouvé pour les fichiers .{{extension}}",
-      "openFailed": "Impossible d'ouvrir le fichier : {{error}}"
+      "openFailed": "Impossible d'ouvrir le fichier : {{error}}",
+      "reading": "Lecture de {{name}}…"
     },
     "summary": {
       "siteCosts": "Frais de chantier",
@@ -1044,6 +1072,21 @@
       "fileService": {
         "thisFileUsesANewerIfcCalcFormat": "Ce fichier utilise un format .ifcCalc plus récent ({{p0}}) que celui pris en charge par cette application (jusqu'à {{p1}}). Mettez à jour Open Calc Studio pour l'ouvrir."
       },
+      "gaebX84": {
+        "noSource": "Une offre X84 nécessite le bordereau de prestations GAEB X83 auquel elle répond. Importez d'abord le X83, ou choisissez-le lors de l'export.",
+        "notX83": "Une offre X84 ne peut être écrite que sur un bordereau de prestations GAEB X83 (ce fichier est en phase {{p0}}).",
+        "version": "La version {{p0}} de GAEB DA XML n'est pas prise en charge pour l'export X84 (prises en charge : 3.1, 3.2, 3.3).",
+        "lots": "Ce X83 est divisé en lots (LotGrp) ; l'export X84 des lots n'est pas encore pris en charge.",
+        "bidder": "Une offre GAEB doit indiquer le soumissionnaire. Renseignez d'abord le nom de l'entreprise, l'adresse et la ville dans les paramètres du rapport.",
+        "currency": "Le X83 est en {{p0}} et l'estimation en {{p1}}. Les prix ne sont pas convertis ; réglez d'abord la devise de l'estimation sur {{p0}}.",
+        "markups": "Les majorations et arrondis ({{p0}}%) sont répartis sur les prix unitaires ; une offre GAEB ne contient que des prix unitaires.",
+        "extraItem": "Le poste {{p0}} ne figure pas dans le bordereau de prestations X83 et n'est pas dans l'offre.",
+        "unpriced": "{{p0}} postes n'ont pas de prix unitaire et figurent dans l'offre sans prix : {{p1}}",
+        "quantity": "La quantité diffère du X83 à {{p0}}. L'offre utilise la quantité de l'appel d'offres.",
+        "freeQuantity": "Le soumissionnaire choisit la quantité à {{p0}} (quantité libre), mais l'estimation n'en a pas. Saisissez-y une quantité.",
+        "markupItems": "{{p0}} postes de majoration figurent dans l'offre avec leur montant de base mais sans taux de majoration.",
+        "addressShortened": "L'adresse du soumissionnaire dépasse la longueur autorisée par GAEB (40 caractères) et a été raccourcie."
+      },
       "gaebImporter": {
         "notAGAEBDAXMLFile": "Ce n'est pas un fichier GAEB DA XML.",
         "gaebExchangePhaseIsNotSupportedAs": "La phase d'échange GAEB {{p0}} n'est pas prise en charge comme bordereau de prestations.",
@@ -1061,7 +1104,8 @@
         "gaebX84ContainsNoUsableUnitPrices": "GAEB X84 ne contient aucun prix unitaire exploitable.",
         "theEstimateContainsDuplicateItemNumber": "Le devis contient le numéro d'ouvrage en double {{p0}}.",
         "gaebX84ItemIsMissingFromThe": "L'ouvrage GAEB X84 {{p0}} est absent du devis actuel. Importez d'abord le fichier X83 correspondant.",
-        "gaebX84ItemHasCalculationLinesDo": "L'ouvrage GAEB X84 {{p0}} comporte des lignes de calcul ; n'écrasez pas une décomposition existante par un prix de soumission."
+        "gaebX84ItemHasCalculationLinesDo": "L'ouvrage GAEB X84 {{p0}} comporte des lignes de calcul ; n'écrasez pas une décomposition existante par un prix de soumission.",
+        "outsideTotal": "{{p0}} postes GAEB sont des variantes, des postes éventuels sans total ou des postes omis ({{p1}}). Ils comptent ici dans le total de l'estimation ; une offre X84 les exclut de son total."
       },
       "tradxmlImporter": {
         "tradxmlContainsNoChapters": "TRADXML ne contient aucun lot."
@@ -1426,13 +1470,20 @@
       "unreachable": "La ligne a une structure parente non valide et ne peut pas être affichée dans la grille."
     },
     "countryReplaceConfirm": "Ce devis a sa propre devise ou ses propres taux de {{taxName, tax:TVA}}. Les remplacer par ceux de {{country}} ?\n\n« Annuler » les conserve ; seul le pays change.",
-    "countryChange": "Pays du devis"
+    "countryCaptionConfirm": "Les lignes de {{taxName, tax:TVA}} ont leur propre libellé ({{captions}}). Le remplacer par celui de {{country}} ?\n\n« Annuler » conserve votre libellé.",
+    "countryChange": "Pays du devis",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "Centre de contrôle",
     "badge": "{{count}} points à contrôler",
     "summary": "{{count}} points dans {{affected}} des {{rows}} lignes de devis",
-    "scope": "Contrôle la variante active, lignes réduites comprises.",
     "filterLabel": "Catégorie de contrôle",
     "filters": {
       "all": "Tous",
@@ -1442,14 +1493,10 @@
     },
     "issueList": "Points à contrôler",
     "details": "Point sélectionné",
-    "open": "Ouvrir",
     "row": "Ligne de devis",
-    "quantity": "Quantité actuelle",
-    "sourceValue": "Valeur source",
     "showRow": "Afficher la ligne {{number}}",
     "back": "Retour au centre de contrôle",
     "selected": "Sélectionné depuis le contrôle : ligne {{number}}",
-    "readOnly": "Ces contrôles ne modifient ni les quantités ni les prix. Les prix du marché et les fichiers Excel externes ne sont pas vérifiés.",
     "empty": "Aucun point relevé par ces contrôles.",
     "emptyFilter": "Aucun point dans cette catégorie.",
     "showMore": "Afficher plus ({{count}} restants)",
@@ -1486,7 +1533,16 @@
         "detail": "L'export des mesures n'a pas de hachage PDF vérifié. Vérifiez le plan et la révision avant d'utiliser la quantité."
       }
     },
-    "mobile": "Contrôle"
+    "mobile": "Contrôle",
+    "affected": "Lignes concernées",
+    "ofRows": "sur {{rows}}",
+    "columns": {
+      "row": "Ligne",
+      "description": "Description",
+      "estimate": "Devis",
+      "source": "Source",
+      "difference": "Écart"
+    }
   },
   "shell": {
     "review": "Centre de contrôle"

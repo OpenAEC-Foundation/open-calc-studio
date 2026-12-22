@@ -3,18 +3,14 @@
     "file": "Fișier",
     "home": "Deviz",
     "budget": "Deviz",
-    "ifc": "IFC",
     "view": "Vizualizare",
     "rapportage": "Rapoarte",
     "offerte": "Ofertă",
     "spreadsheet": "Foaie de calcul",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Formatare text"
   },
-  "placeholders": {
-    "viewer3d": "Vizualizator 3D IFC — trageți un fișier .ifc pe zona de lucru sau faceți clic pe „Deschidere IFC...”",
-    "pdf": "Vizualizator PDF cu instrumente de măsurare — deschideți un PDF și folosiți instrumentele pentru lungime/suprafață"
+  "find": {
+    "label": "Caută în deviz"
   },
   "home": {
     "clipboard": "Clipboard",
@@ -75,6 +71,9 @@
     "projectGroup": "Proiect",
     "projectData": "Date proiect",
     "projectDataTitle": "Setați denumirea/numărul proiectului, beneficiarul, data raportului și indicatorii-cheie",
+    "tutorials": "Exerciții",
+    "tutorialsTitle": "Învățați programul pas cu pas într-un deviz de exercițiu",
+    "helpGroup": "Ajutor",
     "variants": "Variante",
     "variantsOnTitle": "Variantele de deviz sunt active. Faceți clic pentru dezactivare.",
     "variantsOffTitle": "Activați variantele de deviz (variante/opțiuni pe fiecare linie)",
@@ -92,7 +91,9 @@
     "optionSetName": "Set de opțiuni {{n}}",
     "optionName": "Opțiunea {{letter}}",
     "resourceType": "Tip cost",
-    "resourceTypeTitle": "Afișează sau ascunde coloana Tip cost"
+    "resourceTypeTitle": "Afișează sau ascunde coloana Tip cost",
+    "costRecipe": "Rețetă de cost",
+    "costRecipeTitle": "Calculează costul unui element de construcție din dimensiunile sale și îl plasează în deviz"
   },
   "budget": {
     "rows": "Rânduri",
@@ -105,13 +106,6 @@
     "indent": "Creștere indentare",
     "outdent": "Reducere indentare"
   },
-  "ifc": {
-    "exchange": "Schimb de date",
-    "exportIfc": "Export IFC",
-    "importIfc": "Import IFC",
-    "report": "Raport",
-    "generateReport": "Generare"
-  },
   "rapportage": {
     "printing": "Tipărire",
     "print": "Tipărire",
@@ -120,6 +114,7 @@
     "pdfExport": "Export PDF",
     "excelExport": "Export Excel",
     "ifcExport": "Export IFC",
+    "htmlExport": "Export HTML",
     "reports": "Rapoarte",
     "clientBudget": "Deviz pentru beneficiar",
     "internalBudget": "Intern",
@@ -157,7 +152,7 @@
     "properties": "Proprietăți",
     "propertiesTitle": "Proprietăți raport: cantități pornit/oprit, evidențierea modificărilor",
     "logos": "Logouri",
-    "logosTitle": "Configurați logourile pentru rapoarte (logo implicit sau personalizat, stânga/dreapta)",
+    "logosTitle": "Configurați logourile pentru rapoarte (stânga/dreapta)",
     "logosModalTitle": "Logouri raport",
     "propsModalTitle": "Proprietăți raport",
     "propShowQuantities": "Afișare cantități",
@@ -176,7 +171,13 @@
     "lineColor": "Culoarea liniei",
     "lineColorTitle": "Culoarea liniei de accent din antet",
     "default": "Implicit",
-    "excelExportFailed": "Export Excel"
+    "excelExportFailed": "Export Excel",
+    "projectGroup": "Proiect",
+    "projectDocuments": "Documente de proiect",
+    "projectDocumentsTitle": "Documente de proiect spaniole și mexicane: deviz cu antemăsurătoare și liste de prețuri nr. 1 și nr. 2",
+    "docPresupuestoMediciones": "Deviz cu antemăsurătoare",
+    "docCuadroPrecios1": "Listă de prețuri nr. 1",
+    "docCuadroPrecios2": "Listă de prețuri nr. 2"
   },
   "view": {
     "zoom": "Zoom",

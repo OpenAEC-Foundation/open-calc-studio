@@ -331,6 +331,9 @@
     "quantityFormula": "כמות = מספר × תפוקה / כושר ייצור\nכמות = {{qty}} × {{norm}} / {{cap}}\nכמות = {{result}}",
     "quantityDirect": "כמות = מספר\nכמות = {{qty}}",
     "materialPricePerUnit": "מחיר = מחיר חומר ליחידה\nמחיר = {{price}}",
+    "priceGroupRate": "מחיר = שכר שעתי של קבוצה {{group}} = {{rate}} לשעה\nהקלד סכום לשכר שעתי משלך.",
+    "priceOwnRate": "מחיר = שכר שעתי משלך = {{rate}} לשעה\nהקלד A, B או C ב-{{column}} לתעריף הקבוצה.",
+    "priceAddsToRate": "שים לב: העבודה (שעות × שכר שעתי) מתווספת למחיר זה.",
     "resourcePrice": "מח' משאב = מחיר לכל משאב\nמח' משאב = {{price}}",
     "laborFormula": "עבודה = מחיר עבודה × כמות\nעבודה = {{laborPrice}} × {{qty}}\nעבודה = {{result}}",
     "materialFormula": "חומרים = מחיר × כמות\nחומרים = {{price}} × {{qty}}\nחומרים = {{result}}",
@@ -359,7 +362,6 @@
   "collapse": "כיווץ",
   "start": "התחלה",
   "app": {
-    "noBudgetOpen": "אין אומדן פתוח. ניתן ליצור אחד דרך 'פרויקטים וקבצים' בסרגל הניווט →",
     "spreadsheetEmpty": "ניתן ליצור חישובים בגיליון אלקטרוני",
     "newSheet": "+ גיליון חדש",
     "chatAssistant": "עוזר צ'אט",
@@ -456,7 +458,16 @@
     "country": "מדינה",
     "countryHelp": "קובע את ספריית המחירים, המטבע וה{{taxName, tax:מע\"מ}} של אומדן זה. עדיין אפשר לשנות כל אחד מהם בנפרד לאחר מכן.",
     "countryNone": "לא נקבע",
-    "countryNoTax": "לא ידוע שיעור {{taxName, tax:מע\"מ}} ארצי עבור {{country}}: שורות ה{{taxName, tax:מע\"מ}} נשארות כפי שהן. ספריית המחירים והמטבע כן עוקבים אחר המדינה."
+    "countrySearch": "הקלידו מדינה",
+    "countryNoMatch": "לא נמצאה מדינה",
+    "countryNoTax": "לא ידוע שיעור {{taxName, tax:מע\"מ}} ארצי עבור {{country}}: שורות ה{{taxName, tax:מע\"מ}} נשארות כפי שהן. ספריית המחירים והמטבע כן עוקבים אחר המדינה.",
+    "yourCompany": "החברה שלך",
+    "companyStreet": "כתובת",
+    "companyPostalCode": "מיקוד",
+    "companyCity": "עיר",
+    "companyDefaultsHelp": "אומדנים חדשים מתחילים עם פרטים אלה. אפשר לשנות אותם לכל אומדן בפרטי הפרויקט.",
+    "companyFillFromDefaults": "שימוש בחברה מההעדפות",
+    "companyRemember": "זכור שינויים שבוצעו בפרטי הפרויקט עבור אומדנים חדשים"
   },
   "contract": {
     "title": "חוזה",
@@ -571,7 +582,9 @@
     "left": "לוגו משמאל",
     "right": "לוגו מימין",
     "choose": "בחירת לוגו",
-    "remove": "הסרה"
+    "remove": "הסרה",
+    "settings": "הגדרות",
+    "remember": "להשתמש בלוגואים אלה בהערכות חדשות"
   },
   "chat": {
     "welcome": "שלום! אני **עוזר האומדנים של OpenAEC** ואני עוקב אחר האומדן הפתוח כעת. אפשר לשאול שאלה (\"מהו הפרק היקר ביותר?\") או לתת הוראה (\"הגדל את אמבטיות הבטון ל-14 יחידות\", \"הוסף שורה מתחת ל-21.01…\") — אני מחיל שינויים ישירות במסמך, עם ביטול פעולה כרשת ביטחון. אפשר לשאול כמה שאלות בבת אחת.",
@@ -946,7 +959,21 @@
     },
     "export": {
       "back": "חזרה אל {{format}}",
-      "sourceHelp": "כתיבת השינויים הנתמכים בחזרה לקובץ המקור."
+      "sourceHelp": "כתיבת השינויים הנתמכים בחזרה לקובץ המקור.",
+      "gaebX84FileType": "הצעת GAEB X84",
+      "gaebX83FileType": "כתב כמויות GAEB X83",
+      "bc3MarkupsLeftOut": "התוספות אינן בקובץ BC3. ב-BC3 יש רק אחוז אחד להוצאות כלליות ואחוז אחד לרווח על העלויות הישירות; באומדן זה יש תוספות אחרות.",
+      "gaebX84PickX83": "לאומדן זה אין GAEB X83 מצורף. בחרו את כתב הכמויות X83 שעליו ההצעה עונה.",
+      "gaebX84": "הצעת GAEB (.x84)",
+      "gaebX84Help": "הצעה מתומחרת על כתב הכמויות GAEB X83, עם מספרי הסעיפים והמבנה שלו.",
+      "gaebBidderTitle": "מגיש הצעת GAEB",
+      "gaebBidderIntro": "הצעת GAEB מציינת את החברה שמגישה אותה. פרטים אלה נשמרים יחד עם פרטי החברה שלכם.",
+      "gaebPostalCode": "מיקוד",
+      "gaebCity": "עיר",
+      "gaebExport": "ייצוא הצעה",
+      "gaebBidderCheck": "ההצעה מוגשת בשם:",
+      "gaebBidderChange": "שינוי",
+      "gaebWarnings": "בדקו לפני הייצוא:"
     },
     "chat": {
       "apply": "החלה על האומדן",
@@ -1007,7 +1034,8 @@
     },
     "files": {
       "noImporter": "לא נמצא מייבא לקובצי .{{extension}}",
-      "openFailed": "לא ניתן לפתוח את הקובץ: {{error}}"
+      "openFailed": "לא ניתן לפתוח את הקובץ: {{error}}",
+      "reading": "קורא את {{name}}…"
     },
     "summary": {
       "siteCosts": "עלויות אתר",
@@ -1046,6 +1074,21 @@
       "fileService": {
         "thisFileUsesANewerIfcCalcFormat": "קובץ זה משתמש בפורמט .ifcCalc חדש יותר ({{p0}}) מזה שיישום זה תומך בו (עד {{p1}}). יש לעדכן את Open Calc Studio כדי לפתוח אותו."
       },
+      "gaebX84": {
+        "noSource": "הצעת X84 דורשת את כתב הכמויות GAEB X83 שעליו היא עונה. ייבאו קודם את ה-X83, או בחרו בו בעת הייצוא.",
+        "notX83": "ניתן לכתוב הצעת X84 רק על כתב כמויות GAEB X83 (קובץ זה נמצא בשלב {{p0}}).",
+        "version": "גרסה {{p0}} של GAEB DA XML אינה נתמכת לייצוא X84 (נתמכות: 3.1, 3.2, 3.3).",
+        "lots": "ה-X83 הזה מחולק למקטעים (LotGrp); ייצוא X84 של מקטעים עדיין אינו נתמך.",
+        "bidder": "הצעת GAEB חייבת לציין את מגיש ההצעה. מלאו קודם את שם החברה, הכתובת והעיר בהגדרות הדוח.",
+        "currency": "ה-X83 במטבע {{p0}} והאומדן במטבע {{p1}}. המחירים אינם מומרים; הגדירו קודם את מטבע האומדן ל-{{p0}}.",
+        "markups": "תוספות ועיגול ({{p0}}%) מחולקים על מחירי היחידה; הצעת GAEB כוללת מחירי יחידה בלבד.",
+        "extraItem": "סעיף {{p0}} אינו בכתב הכמויות X83 ואינו בהצעה.",
+        "unpriced": "ל-{{p0}} סעיפים אין מחיר יחידה והם בהצעה ללא מחיר: {{p1}}",
+        "quantity": "הכמות שונה מה-X83 ב-{{p0}}. ההצעה משתמשת בכמות המכרז.",
+        "freeQuantity": "מגיש ההצעה בוחר את הכמות ב-{{p0}} (כמות חופשית), אך באומדן אין כמות. הזינו שם כמות.",
+        "markupItems": "{{p0}} סעיפי תוספת נמצאים בהצעה עם הסכום הבסיסי שלהם אך ללא שיעור תוספת.",
+        "addressShortened": "כתובת מגיש ההצעה ארוכה ממה ש-GAEB מתיר (40 תווים) ולכן קוצרה."
+      },
       "gaebImporter": {
         "notAGAEBDAXMLFile": "אינו קובץ GAEB DA XML.",
         "gaebExchangePhaseIsNotSupportedAs": "שלב החליפין {{p0}} של GAEB אינו נתמך ככתב כמויות.",
@@ -1063,7 +1106,8 @@
         "gaebX84ContainsNoUsableUnitPrices": "GAEB X84 אינו מכיל מחירי יחידה שמישים.",
         "theEstimateContainsDuplicateItemNumber": "האומדן מכיל מספר סעיף כפול {{p0}}.",
         "gaebX84ItemIsMissingFromThe": "סעיף GAEB X84 {{p0}} חסר באומדן הנוכחי. יש לייבא תחילה את קובץ ה-X83 התואם.",
-        "gaebX84ItemHasCalculationLinesDo": "לסעיף GAEB X84 {{p0}} יש שורות חישוב; אין לדרוס הרכב קיים במחיר הצעה."
+        "gaebX84ItemHasCalculationLinesDo": "לסעיף GAEB X84 {{p0}} יש שורות חישוב; אין לדרוס הרכב קיים במחיר הצעה.",
+        "outsideTotal": "{{p0}} סעיפי GAEB הם חלופות, סעיפים אפשריים ללא סכום או סעיפים שהושמטו ({{p1}}). כאן הם נכללים בסכום האומדן; הצעת X84 משמיטה אותם מהסכום שלה."
       },
       "tradxmlImporter": {
         "tradxmlContainsNoChapters": "TRADXML אינו מכיל פרקים."
@@ -1430,13 +1474,20 @@
       "unreachable": "לשורה מבנה אב לא תקין ולא ניתן להציגה בטבלה."
     },
     "countryReplaceConfirm": "לאומדן זה יש מטבע או שיעורי {{taxName, tax:מע\"מ}} משלו. להחליף אותם באלה של {{country}}?\n\n\"ביטול\" שומר עליהם; רק המדינה משתנה.",
-    "countryChange": "מדינת האומדן"
+    "countryCaptionConfirm": "לשורות ה{{taxName, tax:מע\"מ}} יש תיאור משלהן ({{captions}}). להחליף אותו בתיאור של {{country}}?\n\n\"ביטול\" שומר את התיאור שלך.",
+    "countryChange": "מדינת האומדן",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "מרכז הבקרה",
     "badge": "{{count}} ממצאי בקרה",
     "summary": "{{count}} ממצאים ב-{{affected}} מתוך {{rows}} שורות אומדן",
-    "scope": "בודק את החלופה הפעילה, כולל שורות מכווצות.",
     "filterLabel": "קטגוריית בקרה",
     "filters": {
       "all": "הכול",
@@ -1446,14 +1497,10 @@
     },
     "issueList": "ממצאי בקרה",
     "details": "הממצא הנבחר",
-    "open": "פתיחה",
     "row": "שורת אומדן",
-    "quantity": "כמות נוכחית",
-    "sourceValue": "ערך המקור",
     "showRow": "הצגת שורה {{number}}",
     "back": "חזרה למרכז הבקרה",
     "selected": "נבחר מהבקרה: שורה {{number}}",
-    "readOnly": "בדיקות אלה אינן משנות כמויות או מחירים. מחירי שוק וקובצי Excel חיצוניים אינם מאומתים.",
     "empty": "בדיקות אלה לא מצאו ממצאים.",
     "emptyFilter": "אין ממצאים בקטגוריה זו.",
     "showMore": "הצגת עוד ({{count}} נותרו)",
@@ -1490,7 +1537,16 @@
         "detail": "לייצוא המדידות אין גיבוב PDF מאומת. יש לבדוק את התוכנית והגרסה לפני השימוש בכמות."
       }
     },
-    "mobile": "בקרה"
+    "mobile": "בקרה",
+    "affected": "שורות מושפעות",
+    "ofRows": "מתוך {{rows}}",
+    "columns": {
+      "row": "שורה",
+      "description": "תיאור",
+      "estimate": "אומדן",
+      "source": "מקור",
+      "difference": "הפרש"
+    }
   },
   "shell": {
     "review": "מרכז הבקרה"

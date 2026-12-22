@@ -3,18 +3,14 @@
     "file": "Fitxer",
     "home": "Pressupost",
     "budget": "Pressupost",
-    "ifc": "IFC",
     "view": "Visualització",
     "rapportage": "Informes",
     "offerte": "Oferta",
     "spreadsheet": "Full de càlcul",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Format del text"
   },
-  "placeholders": {
-    "viewer3d": "Visualitzador IFC 3D — arrossegueu un fitxer .ifc al llenç o feu clic a «Obre un IFC...»",
-    "pdf": "Visualitzador de PDF amb eines d'amidament — obriu un PDF i feu servir les eines de longitud/superfície"
+  "find": {
+    "label": "Cerca al pressupost"
   },
   "home": {
     "clipboard": "Porta-retalls",
@@ -75,6 +71,9 @@
     "projectGroup": "Projecte",
     "projectData": "Dades del projecte",
     "projectDataTitle": "Definiu el nom/número del projecte, el client, la data de l'informe i les ràtios",
+    "tutorials": "Exercicis",
+    "tutorialsTitle": "Apreneu el programa pas a pas en un pressupost de pràctica",
+    "helpGroup": "Ajuda",
     "variants": "Variants",
     "variantsOnTitle": "Les variants del pressupost estan activades. Feu clic per desactivar-les.",
     "variantsOffTitle": "Activa les variants del pressupost (variants/opcions per línia)",
@@ -91,7 +90,9 @@
     "optionSetName": "Conjunt d'opcions {{n}}",
     "optionName": "Opció {{letter}}",
     "resourceType": "Tipus de cost",
-    "resourceTypeTitle": "Mostra o amaga la columna Tipus de cost"
+    "resourceTypeTitle": "Mostra o amaga la columna Tipus de cost",
+    "costRecipe": "Recepta de costos",
+    "costRecipeTitle": "Calcula el cost d'un element constructiu a partir de les dimensions i posa'l al pressupost"
   },
   "budget": {
     "rows": "Línies",
@@ -104,13 +105,6 @@
     "indent": "Augmenta el sagnat",
     "outdent": "Redueix el sagnat"
   },
-  "ifc": {
-    "exchange": "Intercanvi",
-    "exportIfc": "Exporta IFC",
-    "importIfc": "Importa IFC",
-    "report": "Informe",
-    "generateReport": "Genera"
-  },
   "rapportage": {
     "printing": "Imprimeix",
     "print": "Imprimeix",
@@ -119,6 +113,7 @@
     "pdfExport": "Exporta a PDF",
     "excelExport": "Exporta a Excel",
     "ifcExport": "Exporta a IFC",
+    "htmlExport": "Exporta a HTML",
     "reports": "Informes",
     "clientBudget": "Pressupost per al client",
     "internalBudget": "Intern",
@@ -156,7 +151,7 @@
     "properties": "Propietats",
     "propertiesTitle": "Propietats de l'informe: amidaments sí/no, ressaltat de canvis",
     "logos": "Logotips",
-    "logosTitle": "Configureu els logotips dels informes (estàndard o personalitzat, esquerra/dreta)",
+    "logosTitle": "Configureu els logotips dels informes (esquerra/dreta)",
     "logosModalTitle": "Logotips de l'informe",
     "propsModalTitle": "Propietats de l'informe",
     "propShowQuantities": "Mostra els amidaments",
@@ -175,7 +170,13 @@
     "lineColor": "Color de la línia",
     "lineColorTitle": "Color de la línia d'accent de la capçalera",
     "default": "Predeterminat",
-    "excelExportFailed": "Exportació a Excel"
+    "excelExportFailed": "Exportació a Excel",
+    "projectGroup": "Projecte",
+    "projectDocuments": "Documents del projecte",
+    "projectDocumentsTitle": "Documents del projecte per a Espanya i Mèxic: pressupost i amidaments i quadres de preus núm. 1 i núm. 2",
+    "docPresupuestoMediciones": "Pressupost i amidaments",
+    "docCuadroPrecios1": "Quadre de preus núm. 1",
+    "docCuadroPrecios2": "Quadre de preus núm. 2"
   },
   "view": {
     "zoom": "Zoom",

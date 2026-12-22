@@ -3,18 +3,14 @@
     "file": "File",
     "home": "Budget",
     "budget": "Budget",
-    "ifc": "IFC",
     "view": "View",
     "rapportage": "Reports",
     "offerte": "Quotation",
     "spreadsheet": "Spreadsheet",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Text Formatting"
   },
-  "placeholders": {
-    "viewer3d": "3D IFC Viewer — drag an .ifc file onto the canvas or click \"Open IFC...\"",
-    "pdf": "PDF Viewer with measurement tools — open a PDF and use the tools for length/area"
+  "find": {
+    "label": "Find in estimate"
   },
   "home": {
     "clipboard": "Clipboard",
@@ -77,6 +73,9 @@
     "projectGroup": "Project",
     "projectData": "Project details",
     "projectDataTitle": "Set project name/number, client, report date and key figures",
+    "tutorials": "Tutorials",
+    "tutorialsTitle": "Learn the app step by step in a practice estimate",
+    "helpGroup": "Help",
     "variants": "Variants",
     "variantsOnTitle": "Budget variants are on. Click to turn off.",
     "variantsOffTitle": "Enable budget variants (variants/options per line)",
@@ -91,7 +90,9 @@
     "optionSetName": "Option set {{n}}",
     "optionName": "Option {{letter}}",
     "resourceType": "Cost type",
-    "resourceTypeTitle": "Show or hide the Cost type column"
+    "resourceTypeTitle": "Show or hide the Cost type column",
+    "costRecipe": "Cost recipe",
+    "costRecipeTitle": "Work out the cost of one building element from its dimensions and place it in the estimate"
   },
   "budget": {
     "rows": "Rows",
@@ -104,13 +105,6 @@
     "indent": "Indent",
     "outdent": "Outdent"
   },
-  "ifc": {
-    "exchange": "Exchange",
-    "exportIfc": "IFC Export",
-    "importIfc": "IFC Import",
-    "report": "Report",
-    "generateReport": "Generate"
-  },
   "rapportage": {
     "printing": "Print",
     "print": "Print",
@@ -119,6 +113,7 @@
     "pdfExport": "PDF Export",
     "excelExport": "Excel Export",
     "ifcExport": "IFC Export",
+    "htmlExport": "HTML Export",
     "reports": "Reports",
     "clientBudget": "Client Budget",
     "internalBudget": "Internal",
@@ -156,7 +151,7 @@
     "properties": "Properties",
     "propertiesTitle": "Report properties: quantities on/off, change highlights",
     "logos": "Logos",
-    "logosTitle": "Configure logos for the reports (default or custom logo left/right)",
+    "logosTitle": "Configure logos for the reports (left/right)",
     "logosModalTitle": "Report logos",
     "propsModalTitle": "Report properties",
     "propShowQuantities": "Show quantities",
@@ -175,7 +170,13 @@
     "lineColor": "Line colour",
     "lineColorTitle": "Colour of the header accent line",
     "default": "Default",
-    "excelExportFailed": "Excel export"
+    "excelExportFailed": "Excel export",
+    "projectGroup": "Project",
+    "projectDocuments": "Project documents",
+    "projectDocumentsTitle": "Spanish and Mexican project documents: estimate with measurements and price lists no. 1 and no. 2",
+    "docPresupuestoMediciones": "Estimate and measurements",
+    "docCuadroPrecios1": "Price list no. 1",
+    "docCuadroPrecios2": "Price list no. 2"
   },
   "view": {
     "zoom": "Zoom",
@@ -254,7 +255,7 @@
     "remove": "Remove",
     "document": "DOCUMENT",
     "gegevens": "Details",
-    "termijnen": "Terms",
+    "termijnen": "Payment schedule",
     "garanties": "Warranties",
     "version": "VERSION",
     "send": "Send",

@@ -3,18 +3,14 @@
     "file": "Datei",
     "home": "Kalkulation",
     "budget": "Kalkulation",
-    "ifc": "IFC",
     "view": "Ansicht",
     "rapportage": "Berichte",
     "offerte": "Angebot",
     "spreadsheet": "Tabelle",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Textformatierung"
   },
-  "placeholders": {
-    "viewer3d": "3D-IFC-Viewer — ziehen Sie eine .ifc-Datei auf die Zeichenfläche oder klicken Sie auf „IFC öffnen …“",
-    "pdf": "PDF-Viewer mit Messwerkzeugen — öffnen Sie ein PDF und nutzen Sie die Werkzeuge für Länge/Fläche"
+  "find": {
+    "label": "In Kalkulation suchen"
   },
   "home": {
     "clipboard": "Zwischenablage",
@@ -77,10 +73,13 @@
     "projectGroup": "Projekt",
     "projectData": "Projektdaten",
     "projectDataTitle": "Projektname/-nummer, Auftraggeber, Berichtsdatum und Kennzahlen festlegen",
+    "tutorials": "Übungen",
+    "tutorialsTitle": "Das Programm Schritt für Schritt in einer Übungskalkulation kennenlernen",
+    "helpGroup": "Hilfe",
     "variants": "Varianten",
     "variantsOnTitle": "Kalkulationsvarianten sind aktiv. Zum Ausschalten klicken.",
     "variantsOffTitle": "Kalkulationsvarianten aktivieren (Varianten/Optionen je Zeile)",
-    "optionSet": "Options\u00adgruppe",
+    "optionSet": "Options­gruppe",
     "optionSetTitle": "Eine Optionsgruppe (Variantengruppe) mit zwei Optionen anlegen",
     "excelGroup": "Excel",
     "updateExcel": "Excel aktualisieren",
@@ -91,7 +90,9 @@
     "optionSetName": "Optionsgruppe {{n}}",
     "optionName": "Option {{letter}}",
     "resourceType": "Art",
-    "resourceTypeTitle": "Spalte Art ein- oder ausblenden"
+    "resourceTypeTitle": "Spalte Art ein- oder ausblenden",
+    "costRecipe": "Kostenrezept",
+    "costRecipeTitle": "Kosten eines Bauteils aus seinen Maßen berechnen und in die Kalkulation einfügen"
   },
   "budget": {
     "rows": "Zeilen",
@@ -104,13 +105,6 @@
     "indent": "Einrücken",
     "outdent": "Ausrücken"
   },
-  "ifc": {
-    "exchange": "Austausch",
-    "exportIfc": "IFC-Export",
-    "importIfc": "IFC-Import",
-    "report": "Bericht",
-    "generateReport": "Erstellen"
-  },
   "rapportage": {
     "printing": "Drucken",
     "print": "Drucken",
@@ -119,6 +113,7 @@
     "pdfExport": "PDF-Export",
     "excelExport": "Excel-Export",
     "ifcExport": "IFC-Export",
+    "htmlExport": "HTML-Export",
     "reports": "Berichte",
     "clientBudget": "Bauherrenkalkulation",
     "internalBudget": "Intern",
@@ -156,7 +151,7 @@
     "properties": "Eigenschaften",
     "propertiesTitle": "Berichtseigenschaften: Mengen ein/aus, Änderungshervorhebungen",
     "logos": "Logos",
-    "logosTitle": "Logos für die Berichte einstellen (Standard oder eigenes Logo links/rechts)",
+    "logosTitle": "Logos für die Berichte einstellen (links/rechts)",
     "logosModalTitle": "Berichtslogos",
     "propsModalTitle": "Berichtseigenschaften",
     "propShowQuantities": "Mengen anzeigen",
@@ -175,7 +170,13 @@
     "lineColor": "Linienfarbe",
     "lineColorTitle": "Farbe der Akzentlinie in der Kopfzeile",
     "default": "Standard",
-    "excelExportFailed": "Excel-Export"
+    "excelExportFailed": "Excel-Export",
+    "projectGroup": "Projekt",
+    "projectDocuments": "Projektunterlagen",
+    "projectDocumentsTitle": "Spanische und mexikanische Projektunterlagen: Kostenanschlag mit Aufmaß und Preislisten Nr. 1 und Nr. 2",
+    "docPresupuestoMediciones": "Kostenanschlag mit Aufmaß",
+    "docCuadroPrecios1": "Preisliste Nr. 1",
+    "docCuadroPrecios2": "Preisliste Nr. 2"
   },
   "view": {
     "zoom": "Zoom",

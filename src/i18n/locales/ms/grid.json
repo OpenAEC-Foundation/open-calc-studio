@@ -1,5 +1,13 @@
 {
   "normHoursPer": "{{norm}} jam/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (pembahagi daripada UI-1)",
+    "dropDivisor": "Baris ini mengira dengan {{norm}} ÷ {{cap}} = {{shown}} setiap {{unit}}. Pembahagi {{cap}} datang daripada UI-1. Dengan nombor baharu, pembahagi dibuang dan menjadi {{typed}} setiap {{unit}}. Teruskan?"
+  },
+  "hourLine": {
+    "priceBecomesRate": "Baris ini berharga {{price}}. Sebagai buruh dalam jam, upah sejam ({{rate}} sejam) menjadi harga, dan {{column}} menjadi 1. Teruskan?",
+    "missingNorm": "Isi berapa jam setiap {{unit}}. Barulah upah sejam dikira."
+  },
   "sumBar": {
     "label": "Pengiraan",
     "hours": "{{n}} jam",
@@ -31,7 +39,7 @@
     "hoeveelheid": "Kuantiti",
     "unit": "Unit",
     "unitShort": "Un.",
-    "verrekenbaar": "Kira",
+    "verrekenbaar": "Boleh dikira semula",
     "stelpostShort": "P",
     "normUnitPrice": "Harga/sumber",
     "price": "Harga",
@@ -40,7 +48,7 @@
     "total": "Jumlah",
     "chapterCode": "Bab",
     "paragraph": "Seksyen",
-    "norm": "Norma",
+    "perUnit": "Setiap unit",
     "hours": "Jam",
     "tarief": "Upah/jam",
     "labour": "Buruh",
@@ -70,7 +78,7 @@
     "chapterCode": "bab",
     "paragraph": "seks",
     "price": "harga",
-    "norm": "norma",
+    "perUnit": "/unit",
     "hours": "jam",
     "tarief": "upah",
     "labour": "buruh",
@@ -95,8 +103,8 @@
     "total": "Amaun (amaun)\nbaris: = hunit\nbutiran pemantauan: Σ amaun baris\nbutiran anggaran: Σ amaun butiran pemantauan\nbab: Σ amaun subbutiran",
     "chapterCode": "Nombor bab",
     "paragraph": "Nombor seksyen",
-    "wpPrice": "Harga bagi setiap unit / sumber",
-    "wpNorm": "Norma pengeluaran",
+    "wpPrice": "Harga bagi setiap unit / sumber; pada baris dengan upah sejam: upah sejam",
+    "wpNorm": "Setiap unit (norma)\nJam atau penggunaan bagi setiap unit baris",
     "wpHours": "Jam (dikira: bil × norma)",
     "wpTarief": "Upah sejam: kumpulan A, B atau C (kadar dalam Jam dan tambahan), atau taip jumlah sejam anda sendiri",
     "wpLabour": "Kos buruh\nHasil tambah baris dengan resourceType=arbeid",
@@ -241,7 +249,18 @@
     "roundingOff": "tiada",
     "roundingCustom": "sendiri",
     "hoursAllFixed": "Semua jam dalam bab ini ({{fixed}}) adalah tetap: tiada norma, jadi tidak diskalakan. Tukar jam pada baris itu sendiri.",
-    "hoursBelowFixed": "Bab ini sudah mempunyai {{fixed}} jam tanpa norma (contohnya unit jam dengan upah sejam sendiri). Jam itu tidak diskalakan, jadi taip sekurang-kurangnya {{fixed}}."
+    "hoursBelowFixed": "Bab ini sudah mempunyai {{fixed}} jam tanpa norma (contohnya unit jam dengan upah sejam sendiri). Jam itu tidak diskalakan, jadi taip sekurang-kurangnya {{fixed}}.",
+    "dragTitle": "Seret atau kekunci anak panah: tukar susunan",
+    "nameTitle": "Nama tambahan kos",
+    "baseTitle": "Asas pengiraan tambahan kos ini",
+    "addMarkup": "Tambah tambahan kos",
+    "removeMarkup": "Buang tambahan kos",
+    "newMarkup": "Tambahan kos baharu",
+    "baseWithAbove": "Dengan tambahan kos di atas",
+    "addMarkupDirect": "Tambahan kos atas kos langsung",
+    "addMarkupCostPrice": "Tambahan kos atas harga kos",
+    "baseOwnCosts": "Kos langsung tanpa subkontrak dan jumlah peruntukan",
+    "baseWithoutAbove": "Tanpa tambahan kos di atas"
   },
   "undo": {
     "labourLine": "Tambah baris buruh",
@@ -265,7 +284,10 @@
     "vatBaseSet": "Tetapkan asas {{taxName, tax:SST}}",
     "finalAmountSet": "Tetapkan amaun akhir",
     "roundingStep": "Langkah pembundaran",
-    "measurementLines": "Sunting baris ukuran"
+    "measurementLines": "Sunting baris ukuran",
+    "markupName": "Nama tambahan kos",
+    "markupBase": "Asas tambahan kos",
+    "markupOrder": "Susunan tambahan kos"
   },
   "pdfLinkMissing": "Ukuran sumber PDF tiada; kuantiti terakhir yang diketahui dikekalkan. Pautkan semula ukuran tersebut.",
   "measurement": {
@@ -299,9 +321,15 @@
     "expressionHint": "Taip =a*b*c/2 untuk formula baris: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Formula baris {{expression}}, juga terpakai pada baris di bawah. Klik untuk menukar; kosongkan untuk membuang.",
     "expressionContinued": "Formula baris yang sama seperti di atas: {{expression}}. Klik untuk menukarnya mulai baris ini.",
-    "shape": "Bentuk",
-    "shapeChoose": "Pilih bentuk",
+    "shape": "Jenis baris",
+    "shapeChoose": "Pilih jenis baris",
     "shapeStandard": "Standard",
+    "surcharge": "Tambahan %",
+    "surchargeFormula": "% daripada baris di atas",
+    "surchargeName": "Tambahan",
+    "surchargeOf": "daripada {{base}}",
+    "surchargeZero": "Jumlah di atas 0",
+    "surchargeBase": "Jumlah baris biasa di atas",
     "shapeNote": "Setiap bentuk didarab dengan bilangan. ø ialah diameter: masukkan di {{length}}.",
     "shapeWrongUnit": "Memberi {{unit}}; item ini dalam {{postUnit}}",
     "shapeUnitConfirm": "Item ini dalam {{from}}. {{shape}} memberi {{to}}. Tukar unit kepada {{to}}? Semak harga selepas itu.",

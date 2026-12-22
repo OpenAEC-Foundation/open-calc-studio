@@ -113,5 +113,34 @@
       "luecken_other": "{{count}} tétel kitöltendő hézagokat tartalmaz (Ausschreiber-/Bieterlücken); a jegyzetekben ____ jelöli őket."
     },
     "plannerTitle": "Beolvasva az Open Planner Studio alkalmazásból"
+  },
+  "costRecipe": {
+    "title": "Költségrecept",
+    "recipes": "Receptek",
+    "builtIn": "Beépített",
+    "own": "Saját receptek",
+    "import": "Importálás…",
+    "export": "Exportálás",
+    "remove": "Eltávolítás",
+    "dimensions": "Méretek",
+    "breakdown": "Költségbontás",
+    "total": "Összesen",
+    "perUnit": "Egységenként ({{unit}})",
+    "hours": "Órák",
+    "indicative": "Irányérték: a receptből származó ár vagy munkanorma, illetve referenciaár. Adja meg saját árát a költségvetés árkönyvtárában.",
+    "otherCurrency": "A recept árai {{recipe}} pénznemben vannak, a költségvetés {{estimate}} pénznemben. Adja meg saját árait.",
+    "variants": "Változatok",
+    "addVariant": "E méretek hozzáadása változatként",
+    "variant": "Változat",
+    "difference": "Különbség",
+    "cheapest": "Legolcsóbb",
+    "invalid": "Nem érvényes",
+    "removeVariant": "{{name}} változat eltávolítása",
+    "variantsHint": "Adjon hozzá két vagy több méretkészletet, hogy lássa, melyik kerül a legkevesebbe.",
+    "standardVariant": "Alapméretek",
+    "insert": "Elhelyezés a költségvetésben",
+    "insertVariants": "Változatok elhelyezése költségvetés-változatként",
+    "undoInsert": "Költségrecept: {{name}}",
+    "undoInsertVariants": "Költségrecept: {{name}}, {{count}} változat"
   }
 }

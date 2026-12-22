@@ -3,18 +3,14 @@
     "file": "Archivo",
     "home": "Presupuesto",
     "budget": "Presupuesto",
-    "ifc": "IFC",
     "view": "Ver",
     "rapportage": "Informes",
     "offerte": "Oferta",
     "spreadsheet": "Hoja de cálculo",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Formato de texto"
   },
-  "placeholders": {
-    "viewer3d": "Visor IFC 3D — arrastre un archivo .ifc al lienzo o haga clic en \"Abrir IFC...\"",
-    "pdf": "Visor de PDF con herramientas de medición — abra un PDF y use las herramientas de longitud/superficie"
+  "find": {
+    "label": "Buscar en el presupuesto"
   },
   "home": {
     "clipboard": "Portapapeles",
@@ -75,6 +71,9 @@
     "projectGroup": "Proyecto",
     "projectData": "Datos del proyecto",
     "projectDataTitle": "Definir nombre/número del proyecto, cliente, fecha del informe y ratios",
+    "tutorials": "Ejercicios",
+    "tutorialsTitle": "Aprenda el programa paso a paso en un presupuesto de práctica",
+    "helpGroup": "Ayuda",
     "variants": "Variantes",
     "variantsOnTitle": "Las variantes del presupuesto están activadas. Haga clic para desactivarlas.",
     "variantsOffTitle": "Activar las variantes del presupuesto (variantes/opciones por línea)",
@@ -91,7 +90,9 @@
     "optionSetName": "Conjunto de opciones {{n}}",
     "optionName": "Opción {{letter}}",
     "resourceType": "Tipo de coste",
-    "resourceTypeTitle": "Mostrar u ocultar la columna Tipo de coste"
+    "resourceTypeTitle": "Mostrar u ocultar la columna Tipo de coste",
+    "costRecipe": "Receta de costes",
+    "costRecipeTitle": "Calcula el coste de un elemento constructivo a partir de sus dimensiones y lo pone en el presupuesto"
   },
   "budget": {
     "rows": "Líneas",
@@ -104,13 +105,6 @@
     "indent": "Aumentar sangría",
     "outdent": "Reducir sangría"
   },
-  "ifc": {
-    "exchange": "Intercambio",
-    "exportIfc": "Exportar IFC",
-    "importIfc": "Importar IFC",
-    "report": "Informe",
-    "generateReport": "Generar"
-  },
   "rapportage": {
     "printing": "Imprimir",
     "print": "Imprimir",
@@ -119,6 +113,7 @@
     "pdfExport": "Exportar a PDF",
     "excelExport": "Exportar a Excel",
     "ifcExport": "Exportar a IFC",
+    "htmlExport": "Exportar a HTML",
     "reports": "Informes",
     "clientBudget": "Presupuesto para el cliente",
     "internalBudget": "Interno",
@@ -156,7 +151,7 @@
     "properties": "Propiedades",
     "propertiesTitle": "Propiedades del informe: mediciones sí/no, resaltado de cambios",
     "logos": "Logotipos",
-    "logosTitle": "Configurar los logotipos de los informes (estándar o personalizado, izquierda/derecha)",
+    "logosTitle": "Configurar los logotipos de los informes (izquierda/derecha)",
     "logosModalTitle": "Logotipos del informe",
     "propsModalTitle": "Propiedades del informe",
     "propShowQuantities": "Mostrar mediciones",
@@ -175,7 +170,13 @@
     "lineColor": "Color de la línea",
     "lineColorTitle": "Color de la línea de acento del encabezado",
     "default": "Predeterminado",
-    "excelExportFailed": "Exportación a Excel"
+    "excelExportFailed": "Exportación a Excel",
+    "projectGroup": "Proyecto",
+    "projectDocuments": "Documentos del proyecto",
+    "projectDocumentsTitle": "Documentos del proyecto para España y México: presupuesto y mediciones y cuadros de precios nº 1 y nº 2",
+    "docPresupuestoMediciones": "Presupuesto y mediciones",
+    "docCuadroPrecios1": "Cuadro de precios nº 1",
+    "docCuadroPrecios2": "Cuadro de precios nº 2"
   },
   "view": {
     "zoom": "Zoom",

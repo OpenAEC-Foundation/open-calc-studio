@@ -150,6 +150,80 @@ function sumOf(values: number[], decimals: number): number {
   return roundHalfUp(values.reduce((s, v) => s + v, 0), d);
 }
 
+/** Som van regeluitkomsten, zoals de som van de post (zie `sumOf`). */
+export function sumMeasurementValues(values: number[], decimals: number = MEASUREMENT_DECIMALS): number {
+  return sumOf(values, decimals);
+}
+
+// --- Toeslagregels (#198) ---
+
+/** Percentage van een nieuwe toeslagregel. */
+export const DEFAULT_SURCHARGE = 10;
+
+/** Of een regel een toeslagregel is (zie `MeasurementLine.surcharge`). */
+export function isSurchargeLine(line: Pick<MeasurementLine, 'surcharge' | 'subtotal'>): boolean {
+  return !line.subtotal && line.surcharge != null && Number.isFinite(line.surcharge);
+}
+
+/** Of een post toeslagregels heeft. */
+export function hasSurchargeLines(item: Pick<CostItem, 'measurementLines'>): boolean {
+  return !!item.measurementLines?.some(isSurchargeLine);
+}
+
+/**
+ * Waar een toeslagregel over gaat: de som van de gewone regels erboven,
+ * aftrek (negatief) inbegrepen. Tussentotalen en andere toeslagregels tellen
+ * niet mee, zodat toeslagen niet op elkaar stapelen.
+ */
+export function surchargeBase(lines: readonly MeasurementLine[], index: number, decimals: number = MEASUREMENT_DECIMALS): number {
+  const values: number[] = [];
+  for (let i = 0; i < index && i < lines.length; i++) {
+    const line = lines[i];
+    if (line.subtotal || isSurchargeLine(line)) continue;
+    values.push(lineValue(line, decimals));
+  }
+  return sumOf(values, decimals);
+}
+
+/** Het percentage als factor, zonder float-ruis (15 % → 0,15). */
+const surchargeFactor = (percent: number): number => Number((percent / 100).toFixed(10));
+
+/**
+ * Een toeslagregel met zijn getallen: aantal = het percentage als factor,
+ * lengte = `base`. Breedte, hoogte, eigen kolommen, vakformules en een
+ * regelformule horen er niet bij. Dezelfde regel als er niets verandert.
+ */
+export function withSurchargeBase(line: MeasurementLine, base: number): MeasurementLine {
+  const count = surchargeFactor(line.surcharge ?? 0);
+  const clean = line.width == null && line.height == null && !line.extra && !line.formulas && !line.expression;
+  if (clean && line.count === count && line.length === base) return line;
+  const { extra: _extra, formulas: _formulas, expression: _expression, ...rest } = line;
+  return { ...rest, count, length: base, width: null, height: null };
+}
+
+/**
+ * Alle toeslagregels bijwerken naar de regels erboven. Zonder toeslagregel,
+ * of als alles al klopt, komt dezelfde lijst terug.
+ */
+export function applySurcharges(lines: MeasurementLine[], decimals: number = MEASUREMENT_DECIMALS): MeasurementLine[] {
+  if (!lines.some(isSurchargeLine)) return lines;
+  let changed = false;
+  const next = [...lines];
+  for (let i = 0; i < next.length; i++) {
+    if (!isSurchargeLine(next[i])) continue;
+    const updated = withSurchargeBase(next[i], surchargeBase(next, i, decimals));
+    if (updated !== next[i]) { next[i] = updated; changed = true; }
+  }
+  return changed ? next : lines;
+}
+
+/** Een regel tot toeslagregel maken, of (`undefined`) weer tot gewone regel met dezelfde getallen. */
+export function setSurcharge(line: MeasurementLine, percent: number | undefined): MeasurementLine {
+  const { surcharge: _old, ...rest } = line;
+  if (percent === undefined) return rest;
+  return { ...rest, surcharge: percent };
+}
+
 /** De hoeveelheid die de regels samen opleveren. */
 export function measurementSum(lines: readonly MeasurementLine[] | undefined, decimals: number = MEASUREMENT_DECIMALS): number {
   return sumOf((lines ?? []).map((line) => lineValue(line, decimals)), decimals);

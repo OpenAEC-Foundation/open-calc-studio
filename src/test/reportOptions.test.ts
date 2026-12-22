@@ -37,6 +37,13 @@ describe('itemsForReport — alleen subtotaal per hoofdstuk', () => {
     const result = itemsForReport(schedule, sample());
     expect(result.map(i => i.rowType)).toEqual(['chapter', 'staart_afronding']);
   });
+
+  it('met vinkje: een losse regel zonder hoofdstuk blijft staan (knownbug 283)', () => {
+    const schedule = mkSchedule({ reportChapterTotalsOnly: true });
+    const los = makeCostItem({ parentId: null, sortOrder: 1, depth: 0, rowType: 'begrotingspost', description: 'Losse post' });
+    const result = itemsForReport(schedule, [...sample(), los]);
+    expect(result.map(i => i.description)).toEqual(['Grondwerk', 'Afronding', 'Losse post']);
+  });
 });
 
 describe('rapportkop-logo in de HTML-print', () => {

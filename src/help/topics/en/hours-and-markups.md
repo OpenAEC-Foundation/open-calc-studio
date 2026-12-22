@@ -31,13 +31,21 @@ The lower table, **Markups**, builds the price from the direct costs. A new esti
 
 Type a percentage in the **%** column and press `Enter`; all totals follow at once. Every change can be undone with `Ctrl+Z`.
 
+### Your own markups: name, order and base
+
+- **Name:** click the name of a markup and type a new one. Press `Enter` to keep it or `Esc` to cancel.
+- **Order:** drag a markup by the handle (⋮⋮) in front of its name, or select the handle and use the arrow keys. Markups are calculated from top to bottom, so the order can change the amounts. A markup stays in its own block: above or below **Cost price**. Rounding and VAT stay at the bottom.
+- **Base:** the grey amount in the **Basis** column is what the markup is calculated on. Click it to choose: the costs alone, or the costs plus the markups above. The list shows the amount for each. In Spain, for example, overheads and profit are both on the direct costs. The overheads on subcontracting are on the subcontracted part alone, unless you choose **With markups above**: then the amounts of the markups above are added to it.
+- **Add:** click **+ Markup on direct costs** (it becomes part of the cost price) or **+ Markup on cost price**, and type its name and percentage.
+- **Remove:** point at a markup and click the **×** behind its name.
+
 ### Rounding and a fixed final amount
 
 On the rounding row, choose a step (for example to 100) to round the total excluding VAT automatically, or type a fixed rounding amount. You can also type the final amount you want on the **Total excl. VAT incl. markups:** row; the rounding then becomes the difference. Clear the field to go back to automatic rounding.
 
 ### Two VAT rates
 
-Normally everything falls under the high rate. To put work under the low rate, right-click those rows in the grid and choose **Low VAT rate**; the base of the low rate is then calculated for you. You can also type the base yourself next to the low VAT row. If the country of the project has no reduced rate for construction, the low row is greyed out and says why.
+Normally everything falls under the high rate. To put work under the low rate, right-click those rows in the grid and choose **Low VAT rate**; the base of the low rate is then calculated for you. You can also type the base yourself next to the low VAT row. If the country of the project has no reduced rate for construction, there is no low row. Only when rows are still marked low does it stay, greyed out, and say why.
 
 ## Where the total shows
 

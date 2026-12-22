@@ -52,13 +52,13 @@ export async function importBudget(data: ArrayBuffer, fileName: string): Promise
     case 'bc3': return (await import('../services/importers/bc3Importer')).importBc3File(data);
     case 'onlv': case 'onlb': return (await import('../services/importers/onlvImporter')).importOnlvFile(data);
     case 'x81': case 'x82': case 'x83': case 'x84': case 'x86': case 'x87':
-      return (await import('../services/importers/gaebImporter')).importGaeb(text());
+      return (await import('../services/importers/gaebImporter')).importGaeb(text(), fileName);
     case 'dnc': return { ...await (await import('../services/importers/dncImporter')).importDncFile(data, fileName), format: 'dnc' };
     case 'xtb': return { ...await (await import('../services/importers/xtbImporter')).importXtbFile(data), format: 'xtb' };
     case 'xls': return { ...(await import('../services/importers/bascalcImporter')).importBasCalcFile(data), warnings: [], format: 'bascalc' };
     case 'calc': case 'mdb': {
       (await import('./browserBuffer')).installBuffer();
-      return { ...(await import('../services/importers/wpcalcImporter')).importWpCalcFile(data), warnings: [], format: 'wpcalc' };
+      return { ...(await import('../services/importers/wpcalcImporter')).importWpCalcFile(data), format: 'wpcalc' };
     }
     case 'csv': case 'xlsx': {
       const { decodeCsvText, parseCsv, parseXlsxTabular, autoDetectMapping, buildFromMapping } = await import('../services/importers/genericTabularImporter');

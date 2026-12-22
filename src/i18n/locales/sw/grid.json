@@ -1,5 +1,13 @@
 {
   "normHoursPer": "{{norm}} saa/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (kigawanyo kutoka UI-1)",
+    "dropDivisor": "Mstari huu unahesabu kwa {{norm}} ÷ {{cap}} = {{shown}} kwa kila {{unit}}. Kigawanyo {{cap}} kinatoka UI-1. Kwa namba mpya kigawanyo kinaondoka na inakuwa {{typed}} kwa kila {{unit}}. Endelea?"
+  },
+  "hourLine": {
+    "priceBecomesRate": "Mstari huu ulikuwa na bei {{price}}. Kama kazi kwa saa, mshahara wa saa ({{rate}} kwa saa) unakuwa bei, na {{column}} inakuwa 1. Endelea?",
+    "missingNorm": "Jaza saa ngapi kwa kila {{unit}}. Hapo tu ndipo mshahara wa saa unahesabiwa."
+  },
   "sumBar": {
     "label": "Hesabu",
     "hours": "{{n}} saa",
@@ -31,7 +39,7 @@
     "hoeveelheid": "Kiasi",
     "unit": "Kipimo",
     "unitShort": "Kip.",
-    "verrekenbaar": "Rekeb.",
+    "verrekenbaar": "Uwezo wa kurekebishwa",
     "stelpostShort": "S",
     "normUnitPrice": "Bei/rasilimali",
     "price": "Bei",
@@ -40,7 +48,7 @@
     "total": "Jumla",
     "chapterCode": "Sura",
     "paragraph": "Fungu",
-    "norm": "Kiwango",
+    "perUnit": "Kwa kipimo",
     "hours": "Saa",
     "tarief": "Mshahara/saa",
     "labour": "Wafanyakazi",
@@ -70,7 +78,7 @@
     "chapterCode": "sura",
     "paragraph": "fungu",
     "price": "bei",
-    "norm": "kiwango",
+    "perUnit": "/kipimo",
     "hours": "saa",
     "tarief": "mshahara",
     "labour": "kazi",
@@ -95,8 +103,8 @@
     "total": "Kiasi cha fedha (amt)\nmstari: = unitpr\nkipengele cha ufuatiliaji: Σ fedha za mistari\nkipengele cha makadirio: Σ fedha za vipengele vya ufuatiliaji\nsura: Σ fedha za vipengele vidogo",
     "chapterCode": "Namba ya sura",
     "paragraph": "Namba ya fungu",
-    "wpPrice": "Bei kwa kipimo / kwa rasilimali",
-    "wpNorm": "Kiwango cha uzalishaji",
+    "wpPrice": "Bei kwa kipimo / kwa rasilimali; kwenye mstari wenye mshahara wa saa: mshahara wa saa",
+    "wpNorm": "Kwa kipimo (kiwango)\nSaa au matumizi kwa kila kipimo cha mstari",
     "wpHours": "Saa (hukokotolewa: cnt × kiwango)",
     "wpTarief": "Mshahara wa saa: kundi A, B au C (kiwango katika Saa na nyongeza), au andika kiasi chako kwa saa",
     "wpLabour": "Gharama za wafanyakazi\nJumla ya mistari yenye resourceType=arbeid",
@@ -241,7 +249,18 @@
     "roundingOff": "hakuna",
     "roundingCustom": "chako",
     "hoursAllFixed": "Saa zote katika sura hii ({{fixed}}) ni za kudumu: hazina kawaida, kwa hivyo hazibadilishwi kwa uwiano. Badilisha saa kwenye mistari yenyewe.",
-    "hoursBelowFixed": "Sura hii tayari ina saa {{fixed}} bila kawaida (kwa mfano kipimo saa chenye ujira wake wa saa). Hizo hazibadilishwi kwa uwiano, kwa hivyo andika angalau {{fixed}}."
+    "hoursBelowFixed": "Sura hii tayari ina saa {{fixed}} bila kawaida (kwa mfano kipimo saa chenye ujira wake wa saa). Hizo hazibadilishwi kwa uwiano, kwa hivyo andika angalau {{fixed}}.",
+    "dragTitle": "Buruta au vitufe vya mishale: badilisha mpangilio",
+    "nameTitle": "Jina la nyongeza",
+    "baseTitle": "Nyongeza hii inahesabiwa juu ya nini",
+    "addMarkup": "Ongeza nyongeza",
+    "removeMarkup": "Ondoa nyongeza",
+    "newMarkup": "Nyongeza mpya",
+    "baseWithAbove": "Pamoja na nyongeza zilizo juu",
+    "addMarkupDirect": "Nyongeza juu ya gharama za moja kwa moja",
+    "addMarkupCostPrice": "Nyongeza juu ya bei ya gharama",
+    "baseOwnCosts": "Gharama za moja kwa moja bila ukandarasi mdogo na kiasi cha akiba",
+    "baseWithoutAbove": "Bila nyongeza zilizo juu"
   },
   "undo": {
     "labourLine": "Ongeza mstari wa wafanyakazi",
@@ -265,7 +284,10 @@
     "vatBaseSet": "Weka msingi wa {{taxName, tax:VAT}}",
     "finalAmountSet": "Weka kiasi cha mwisho",
     "roundingStep": "Hatua ya kuzungusha",
-    "measurementLines": "Hariri mistari ya vipimo"
+    "measurementLines": "Hariri mistari ya vipimo",
+    "markupName": "Jina la nyongeza",
+    "markupBase": "Msingi wa nyongeza",
+    "markupOrder": "Mpangilio wa nyongeza"
   },
   "pdfLinkMissing": "Kipimo cha chanzo cha PDF hakipo; kiasi cha mwisho kinachojulikana kimehifadhiwa. Unganisha kipimo tena.",
   "measurement": {
@@ -299,9 +321,15 @@
     "expressionHint": "Andika =a*b*c/2 kwa fomula ya mstari: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Fomula ya mstari {{expression}}, inatumika pia kwa mistari iliyo chini. Bofya kubadilisha; iache tupu kuiondoa.",
     "expressionContinued": "Fomula ile ile ya mstari kama hapo juu: {{expression}}. Bofya kuibadilisha kuanzia mstari huu.",
-    "shape": "Umbo",
-    "shapeChoose": "Chagua umbo",
+    "shape": "Aina ya mstari",
+    "shapeChoose": "Chagua aina ya mstari",
     "shapeStandard": "Kawaida",
+    "surcharge": "Nyongeza %",
+    "surchargeFormula": "% ya mistari iliyo juu",
+    "surchargeName": "Nyongeza",
+    "surchargeOf": "ya {{base}}",
+    "surchargeZero": "Jumla hapo juu ni 0",
+    "surchargeBase": "Jumla ya mistari ya kawaida iliyo juu",
     "shapeNote": "Kila umbo huzidishwa kwa idadi. ø ni kipenyo: kiweke chini ya {{length}}.",
     "shapeWrongUnit": "Inatoa {{unit}}; kipengee hiki kiko katika {{postUnit}}",
     "shapeUnitConfirm": "Kipengee hiki kiko katika {{from}}. {{shape}} inatoa {{to}}. Badilisha kipimo kuwa {{to}}? Kisha kagua bei.",

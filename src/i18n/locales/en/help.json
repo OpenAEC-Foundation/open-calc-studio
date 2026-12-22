@@ -33,5 +33,20 @@
   "welcomeTitle": "Welcome to Open Calc Studio",
   "welcomeText": "New here? A short tour shows you in about a minute where everything is. Nothing in your estimate changes.",
   "welcomeLater": "You can also take the tour later, from {{help}}.",
-  "welcomeNo": "No, thanks"
+  "welcomeNo": "No, thanks",
+  "tutorialShow": "Show me",
+  "tutorialStop": "Stop",
+  "tutorialElsewhere": "The tutorial continues in the practice estimate.",
+  "tutorialBack": "Back to the practice estimate",
+  "tutorialEstimate": "Practice estimate",
+  "tutorialsHeading": "Practice",
+  "tutorialsTitle": "Tutorials",
+  "tutorialsIntro": "You do the steps yourself, in a separate practice estimate. Nothing changes in your own work. Stuck? {{show}} does the step for you.",
+  "tutorialMinutes": "About {{n}} minutes",
+  "tutorialCompleted": "done",
+  "tutorialStart": "Start",
+  "tutorialAgain": "Again",
+  "tutorialOffer": "Rather do it yourself? This page is also a tutorial of about {{n}} minutes.",
+  "tutorialOfferStart": "Start tutorial",
+  "tutorialNext": "Next tutorial"
 }

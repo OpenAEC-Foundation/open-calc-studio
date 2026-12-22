@@ -1,6 +1,9 @@
 import i18next from 'i18next';
 import type { GridColumn } from '@/types/costModel';
 import type { GridView } from '@/state/slices/uiSlice';
+import { hiddenByCountry } from '@/services/project/settlementMarks';
+
+export { hiddenByCountry };
 
 export const ROW_HEIGHT = 24;
 export const OVERSCAN = 10;
@@ -52,7 +55,7 @@ const GRID_COLUMN_DEFS: ColumnDef[] = [
   { key: 'productienorm', labelKey: 'columns.productienorm', abbrKey: 'abbr.productienorm', width: 80, minWidth: 50, editable: true, type: 'number', align: 'center', tooltipKey: 'tooltips.productienorm' },
   { key: 'productiecapaciteit', labelKey: 'columns.productiecapaciteit', abbrKey: 'abbr.productiecapaciteit', width: 80, minWidth: 50, editable: true, type: 'number', align: 'center', tooltipKey: 'tooltips.productiecapaciteit' },
   { key: 'hoeveelheid', labelKey: 'columns.hoeveelheid', abbrKey: 'abbr.hoeveelheid', width: 90, minWidth: 60, editable: true, type: 'number', align: 'center', tooltipKey: 'tooltips.hoeveelheid' },
-  { key: 'verrekenbaar', labelKey: 'columns.verrekenbaar', abbrKey: 'abbr.verrekenbaar', width: 32, minWidth: 28, editable: true, type: 'vn-select', align: 'center', tooltipKey: 'tooltips.verrekenbaar' },
+  { key: 'verrekenbaar', labelKey: 'columns.verrekenbaar', abbrKey: 'abbr.verrekenbaar', width: 130, minWidth: 28, editable: true, type: 'vn-select', align: 'center', tooltipKey: 'tooltips.verrekenbaar' },
   { key: 'normUnitPrice', labelKey: 'columns.normUnitPrice', abbrKey: 'abbr.normUnitPrice', width: 100, minWidth: 60, editable: true, type: 'currency', align: 'center', tooltipKey: 'tooltips.normUnitPrice' },
   { key: 'unitPrice', labelKey: 'columns.unitPrice', abbrKey: 'abbr.unitPrice', width: 100, minWidth: 60, editable: false, type: 'computed', align: 'center', tooltipKey: 'tooltips.unitPrice' },
   { key: 'total', labelKey: 'columns.amount', abbrKey: 'abbr.amount', width: 110, minWidth: 70, editable: true, type: 'computed', align: 'center', tooltipKey: 'tooltips.total' },
@@ -72,7 +75,8 @@ const WPCALC_COLUMN_DEFS: ColumnDef[] = [
   { key: 'quantity', labelKey: 'columns.quantity', abbrKey: 'abbr.quantity', width: 70, minWidth: 45, editable: true, type: 'number', align: 'right' },
   { key: 'unit', labelKey: 'columns.unit', abbrKey: 'abbr.unit', width: 50, minWidth: 30, editable: true, type: 'unit-select', align: 'center' },
   { key: 'normUnitPrice', labelKey: 'columns.price', abbrKey: 'abbr.price', width: 70, minWidth: 50, editable: true, type: 'currency', align: 'right', tooltipKey: 'tooltips.wpPrice' },
-  { key: 'productienorm', labelKey: 'columns.norm', abbrKey: 'abbr.norm', width: 60, minWidth: 40, editable: true, type: 'number', align: 'right', tooltipKey: 'tooltips.wpNorm' },
+  // "Per eenheid" (#173): uren of verbruik per eenheid; toont norm ÷ capaciteit (perUnit.ts).
+  { key: 'productienorm', labelKey: 'columns.perUnit', abbrKey: 'abbr.perUnit', width: 80, minWidth: 40, editable: true, type: 'number', align: 'right', tooltipKey: 'tooltips.wpNorm' },
   { key: 'uren', labelKey: 'columns.hours', abbrKey: 'abbr.hours', width: 60, minWidth: 45, editable: true, type: 'number', align: 'right', tooltipKey: 'tooltips.wpHours' },
   { key: 'tarief', labelKey: 'columns.tarief', abbrKey: 'abbr.tarief', width: 80, minWidth: 55, editable: true, type: 'tarief-select', align: 'center', tooltipKey: 'tooltips.wpTarief' },
   { key: 'arbeidTotal', labelKey: 'columns.labour', abbrKey: 'abbr.labour', width: 80, minWidth: 50, editable: false, type: 'computed', align: 'right', tooltipKey: 'tooltips.wpLabour' },
@@ -114,10 +118,15 @@ const SIMPLE_COLUMN_DEFS: ColumnDef[] = [
   { key: 'total', labelKey: 'columns.total', abbrKey: 'abbr.total', width: 110, minWidth: 70, editable: true, type: 'computed', align: 'right' },
 ];
 
-/** Branch column (shown leftmost when branchesEnabled) */
+/**
+ * Branch column (shown leftmost when branchesEnabled). Alleen-lezen: de cel
+ * toont de naam van de variant, het veld is `branchId`. Toewijzen gaat via
+ * het rechtsklikmenu (assignItemsToBranch), dat ook de onderliggende rijen
+ * meeneemt (knownbug 161).
+ */
 const BRANCH_COLUMN_DEF: ColumnDef = {
   key: 'branch', labelKey: 'columns.branch', abbrKey: 'abbr.branch', width: 100, minWidth: 60,
-  editable: true, type: 'text', align: 'left',
+  editable: false, type: 'text', align: 'left',
   tooltipKey: 'tooltips.branch',
 };
 
@@ -207,14 +216,22 @@ export function isColumnHideable(colKey: string): boolean {
   return !NON_HIDEABLE_COLUMNS.has(colKey);
 }
 
-/** Whether a column is currently hidden in the given view. */
+/**
+ * Whether a column is currently hidden in the given view. The user's own
+ * choice (hidden or shown) wins; without one, the estimate's country decides
+ * for the settlement column (#161: hidden in Spain and Mexico).
+ */
 export function isColumnHidden(
   hiddenColumns: Record<string, boolean>,
   gridView: string,
   colKey: string,
+  country?: string | null,
 ): boolean {
-  return !!hiddenColumns[`${gridView}:${colKey}`];
+  const own = hiddenColumns[`${gridView}:${colKey}`];
+  if (own !== undefined) return own;
+  return hiddenByCountry(colKey, country);
 }
+
 
 /** Sleutel van een versleepte kolombreedte in ViewSlice.columnWidths. */
 export function columnWidthKey(gridView: string, colKey: string): string {

@@ -217,5 +217,15 @@
     "totalOffer": "Vi kan utføre dette arbeidet for: {{amount}}",
     "inclVatNote": "Beløpet er inkludert {{taxName, tax:mva.}} ({{rate}}).",
     "inclVatNoteMixed": "Beløpet er inkludert {{taxName, tax:mva.}}"
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "Kalkyle med mengdeberegning",
+    "cuadroPrecios1": "Prisliste nr. 1",
+    "cuadroPrecios2": "Prisliste nr. 2",
+    "partial": "Delsum",
+    "chapterTotal": "Sum {{name}}",
+    "total": "Sum direkte kostnader",
+    "rest": "Andre kostnader",
+    "itemTotal": "Sum post"
   }
 }

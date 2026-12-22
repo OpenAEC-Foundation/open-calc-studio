@@ -113,5 +113,34 @@
       "luecken_other": "{{count}} मदों में भरने के लिए रिक्त स्थान हैं (Ausschreiber-/Bieterlücken); वे नोट्स में ____ के रूप में दिखते हैं।"
     },
     "plannerTitle": "Open Planner Studio से आयात किया गया"
+  },
+  "costRecipe": {
+    "title": "लागत नुस्खा",
+    "recipes": "नुस्खे",
+    "builtIn": "शामिल",
+    "own": "अपने नुस्खे",
+    "import": "आयात…",
+    "export": "निर्यात",
+    "remove": "हटाएँ",
+    "dimensions": "माप",
+    "breakdown": "लागत का विवरण",
+    "total": "कुल",
+    "perUnit": "प्रति {{unit}}",
+    "hours": "घंटे",
+    "indicative": "सांकेतिक मान: रेसिपी से कोई कीमत या श्रम मानक, या संदर्भ कीमत। अनुमान की मूल्य लाइब्रेरी में अपनी कीमत दर्ज करें।",
+    "otherCurrency": "इस रेसिपी की कीमतें {{recipe}} में हैं; अनुमान {{estimate}} में है। अपनी कीमतें दर्ज करें।",
+    "variants": "वैरिएंट",
+    "addVariant": "इन मापों को वैरिएंट के रूप में जोड़ें",
+    "variant": "वैरिएंट",
+    "difference": "अंतर",
+    "cheapest": "सबसे सस्ता",
+    "invalid": "मान्य नहीं",
+    "removeVariant": "वैरिएंट {{name}} हटाएँ",
+    "variantsHint": "कौन सा सबसे कम लागत का है यह देखने के लिए मापों के दो या अधिक सेट जोड़ें।",
+    "standardVariant": "मानक माप",
+    "insert": "अनुमान में रखें",
+    "insertVariants": "वैरिएंट को अनुमान के वैरिएंट के रूप में रखें",
+    "undoInsert": "लागत नुस्खा: {{name}}",
+    "undoInsertVariants": "लागत नुस्खा: {{name}}, {{count}} वैरिएंट"
   }
 }

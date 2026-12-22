@@ -217,5 +217,15 @@
     "totalOffer": "본 공사는 다음 금액으로 시행할 수 있습니다: {{amount}}",
     "inclVatNote": "이 금액에는 {{taxName, tax:부가세}}({{rate}})가 포함되어 있습니다.",
     "inclVatNoteMixed": "이 금액에는 {{taxName, tax:부가세}}가 포함되어 있습니다."
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "견적서와 수량",
+    "cuadroPrecios1": "단가표 1호",
+    "cuadroPrecios2": "단가표 2호",
+    "partial": "부분값",
+    "chapterTotal": "{{name}} 합계",
+    "total": "직접비 합계",
+    "rest": "기타 비용",
+    "itemTotal": "항목 합계"
   }
 }

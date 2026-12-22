@@ -19,9 +19,9 @@ De extensie staat in `integrations/open-pdf-studio`. Het `.oppx`-pakket bevat `p
 
 1. Installeer **Open Calc — metingen** via Extensies, of heropen de app wanneer de extensie al in de lokale pluginmap is geplaatst. Bewaar eerst geopend werk voordat je de app sluit.
 2. Meet en kalibreer in Open PDF Studio en sla de PDF zelf daar op.
-3. Klap linksonder **Open Calc — metingen exporteren** open. Vul de exacte PDF-bestandsnaam in, bijvoorbeeld `begane-grond.pdf`.
+3. Klap linksonder **Open Calc — metingen exporteren** open. Kies bij **Opgeslagen PDF** het bestand dat je in stap 2 hebt opgeslagen, bijvoorbeeld `begane-grond.pdf`. De extensie berekent de SHA-256 van dat bestand en zet die als `sourceHash` in de export.
 4. Controleer de schaal en tekening, bevestig het controlevakje en klik **Metingen naar Open Calc**. Kies een JSON-bestand in het opslagvenster.
-5. Voeg dezelfde PDF in Open Calc Studio toe of selecteer de bestaande bron. Kies **Importeer Open PDF-metingen** en selecteer de export. Controleer dat tekening én revisie overeenkomen; de bestandsnaam alleen bewijst dat niet.
+5. Voeg dezelfde PDF in Open Calc Studio toe of selecteer de bestaande bron. Kies **Importeer Open PDF-metingen** en selecteer de export. Open Calc Studio vergelijkt de hash in de export met die van de PDF in de begroting: een andere revisie wordt geweigerd, ook met dezelfde bestandsnaam. Voeg dus het bestand toe dat je in stap 3 koos, niet een eerdere versie. Een export zonder hash (van een oudere versie van de extensie) vraagt eerst om bevestiging en geeft ongeverifieerde metingen.
 6. Sla de begroting op. Bij een latere export/import worden de eerdere externe metingen voor die bron vervangen. Identieke annotatie-ID's behouden hun hoeveelhedenkoppelingen. Eigen Calc-metingen blijven staan.
 
 De koppeling neemt de waarden van afstand, omtrek en oppervlakte over. Millimeters, centimeters, meters, inches en feet worden naar meter/m² omgerekend. Een handmatige schaal op een afstandsmaat wordt toegepast op de oorspronkelijke eindpunten, zodat de overgenomen hoeveelheid bij de weergegeven maat hoort. Open PDF Studio berekent uitsparingen en bogen; Open Calc herberekent die geometrie niet en bewaart de oorspronkelijke annotatie als broninformatie. Externe contouren worden in deze versie niet over de Calc-viewer getekend.

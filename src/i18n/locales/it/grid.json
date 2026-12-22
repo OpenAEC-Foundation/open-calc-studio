@@ -1,5 +1,13 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (divisore da UI-1)",
+    "dropDivisor": "Questa riga calcola con {{norm}} ÷ {{cap}} = {{shown}} per {{unit}}. Il divisore {{cap}} viene da UI-1. Con il nuovo numero il divisore viene eliminato e diventa {{typed}} per {{unit}}. Continuare?"
+  },
+  "hourLine": {
+    "priceBecomesRate": "Questa riga aveva prezzo {{price}}. Come manodopera in ore, la paga oraria ({{rate}} all’ora) diventa il prezzo e {{column}} diventa 1. Continuare?",
+    "missingNorm": "Indicare quante ore per {{unit}}. Solo allora la paga oraria viene conteggiata."
+  },
   "sumBar": {
     "label": "Calcolo",
     "hours": "{{n}} h",
@@ -31,7 +39,7 @@
     "hoeveelheid": "Quantità",
     "unit": "Unità di misura",
     "unitShort": "UM",
-    "verrekenbaar": "Cont.",
+    "verrekenbaar": "Contabilizzabilità",
     "stelpostShort": "S",
     "normUnitPrice": "Prezzo/risorsa",
     "price": "Prezzo",
@@ -40,7 +48,7 @@
     "total": "Totale",
     "chapterCode": "Cap.",
     "paragraph": "Paragrafo",
-    "norm": "Norma",
+    "perUnit": "Per unità",
     "hours": "Ore",
     "tarief": "Paga oraria",
     "labour": "Manodopera",
@@ -70,7 +78,7 @@
     "chapterCode": "cap",
     "paragraph": "par",
     "price": "prezzo",
-    "norm": "norma",
+    "perUnit": "p/u",
     "hours": "ore",
     "tarief": "paga",
     "labour": "mdo",
@@ -95,8 +103,8 @@
     "total": "Importo (imp)\nriga: = pu\nvoce di controllo: Σ importi delle righe\nvoce di computo: Σ importi delle voci di controllo\ncapitolo: Σ importi degli elementi figli",
     "chapterCode": "Numero di capitolo",
     "paragraph": "Numero di paragrafo",
-    "wpPrice": "Prezzo per unità / risorsa",
-    "wpNorm": "Rendimento",
+    "wpPrice": "Prezzo per unità / risorsa; su una riga con paga oraria: la paga oraria",
+    "wpNorm": "Per unità (norma)\nOre o consumo per unità della riga",
     "wpHours": "Ore (calcolate: num × norma)",
     "wpTarief": "Paga oraria: gruppo A, B o C (tariffa in Ore e ricarichi), oppure digita un importo orario proprio",
     "wpLabour": "Costi di manodopera\nSomma delle righe con resourceType=arbeid",
@@ -241,7 +249,18 @@
     "roundingOff": "nessuno",
     "roundingCustom": "proprio",
     "hoursAllFixed": "Tutte le ore di questo capitolo ({{fixed}}) sono fisse: non hanno norma, quindi non vengono scalate. Modifica le ore sulle righe stesse.",
-    "hoursBelowFixed": "Questo capitolo ha già {{fixed}} ore senza norma (ad esempio unità h con paga oraria propria). Non vengono scalate, quindi digita almeno {{fixed}}."
+    "hoursBelowFixed": "Questo capitolo ha già {{fixed}} ore senza norma (ad esempio unità h con paga oraria propria). Non vengono scalate, quindi digita almeno {{fixed}}.",
+    "dragTitle": "Trascina o frecce: cambia l'ordine",
+    "nameTitle": "Nome della maggiorazione",
+    "baseTitle": "Su cosa si calcola questa maggiorazione",
+    "addMarkup": "Aggiungi maggiorazione",
+    "removeMarkup": "Rimuovi maggiorazione",
+    "newMarkup": "Nuova maggiorazione",
+    "baseWithAbove": "Con maggiorazioni sopra",
+    "addMarkupDirect": "Maggiorazione su costi diretti",
+    "addMarkupCostPrice": "Maggiorazione su costo di produzione",
+    "baseOwnCosts": "Costi diretti senza subappalto né somme a disposizione",
+    "baseWithoutAbove": "Senza maggiorazioni sopra"
   },
   "undo": {
     "labourLine": "Aggiungi riga di manodopera",
@@ -265,7 +284,10 @@
     "vatBaseSet": "Imposta la base {{taxName, tax:IVA}}",
     "finalAmountSet": "Imposta l'importo finale",
     "roundingStep": "Passo di arrotondamento",
-    "measurementLines": "Modifica righe di misura"
+    "measurementLines": "Modifica righe di misura",
+    "markupName": "Nome maggiorazione",
+    "markupBase": "Base maggiorazione",
+    "markupOrder": "Ordine maggiorazioni"
   },
   "pdfLinkMissing": "La misurazione di origine PDF è mancante; l'ultima quantità nota viene conservata. Ricollega la misurazione.",
   "measurement": {
@@ -299,9 +321,15 @@
     "expressionHint": "Digita =a*b*c/2 per una formula di riga: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Formula di riga {{expression}}, vale anche per le righe sottostanti. Clicca per modificarla; svuotala per rimuoverla.",
     "expressionContinued": "Stessa formula di riga di sopra: {{expression}}. Clicca per modificarla da questa riga in poi.",
-    "shape": "Forma",
-    "shapeChoose": "Scegli forma",
+    "shape": "Tipo di riga",
+    "shapeChoose": "Scegli il tipo di riga",
     "shapeStandard": "Standard",
+    "surcharge": "Maggiorazione %",
+    "surchargeFormula": "% delle righe sopra",
+    "surchargeName": "Maggiorazione",
+    "surchargeOf": "di {{base}}",
+    "surchargeZero": "La somma sopra è 0",
+    "surchargeBase": "Somma delle righe normali sopra",
     "shapeNote": "Ogni forma è moltiplicata per la quantità. ø è il diametro: inseriscilo in {{length}}.",
     "shapeWrongUnit": "Dà {{unit}}; questa voce è in {{postUnit}}",
     "shapeUnitConfirm": "Questa voce è in {{from}}. {{shape}} dà {{to}}. Cambiare l’unità in {{to}}? Controlla poi il prezzo.",

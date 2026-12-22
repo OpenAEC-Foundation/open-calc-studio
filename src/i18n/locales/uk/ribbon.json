@@ -3,18 +3,14 @@
     "file": "Файл",
     "home": "Кошторис",
     "budget": "Кошторис",
-    "ifc": "IFC",
     "view": "Вигляд",
     "rapportage": "Звіти",
     "offerte": "Пропозиція",
     "spreadsheet": "Таблиця",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Форматування тексту"
   },
-  "placeholders": {
-    "viewer3d": "Перегляд 3D IFC — перетягніть файл .ifc на полотно або натисніть «Відкрити IFC...»",
-    "pdf": "Перегляд PDF з інструментами вимірювання — відкрийте PDF і скористайтеся інструментами довжини/площі"
+  "find": {
+    "label": "Пошук у кошторисі"
   },
   "home": {
     "clipboard": "Буфер обміну",
@@ -75,6 +71,9 @@
     "projectGroup": "Проєкт",
     "projectData": "Дані проєкту",
     "projectDataTitle": "Задати назву/номер проєкту, замовника, дату звіту та ключові показники",
+    "tutorials": "Вправи",
+    "tutorialsTitle": "Вивчіть програму крок за кроком у навчальному кошторисі",
+    "helpGroup": "Довідка",
     "variants": "Варіанти",
     "variantsOnTitle": "Варіанти кошторису увімкнено. Натисніть, щоб вимкнути.",
     "variantsOffTitle": "Увімкнути варіанти кошторису (варіанти/опції за рядками)",
@@ -93,7 +92,9 @@
     "optionSetName": "Набір опцій {{n}}",
     "optionName": "Опція {{letter}}",
     "resourceType": "Вид",
-    "resourceTypeTitle": "Показати або сховати стовпець Вид"
+    "resourceTypeTitle": "Показати або сховати стовпець Вид",
+    "costRecipe": "Рецепт витрат",
+    "costRecipeTitle": "Розрахувати витрати на один будівельний елемент за його розмірами та помістити в кошторис"
   },
   "budget": {
     "rows": "Рядки",
@@ -106,13 +107,6 @@
     "indent": "Збільшити відступ",
     "outdent": "Зменшити відступ"
   },
-  "ifc": {
-    "exchange": "Обмін",
-    "exportIfc": "Експорт IFC",
-    "importIfc": "Імпорт IFC",
-    "report": "Звіт",
-    "generateReport": "Створити"
-  },
   "rapportage": {
     "printing": "Друк",
     "print": "Друк",
@@ -121,6 +115,7 @@
     "pdfExport": "Експорт PDF",
     "excelExport": "Експорт Excel",
     "ifcExport": "Експорт IFC",
+    "htmlExport": "Експорт HTML",
     "reports": "Звіти",
     "clientBudget": "Кошторис замовника",
     "internalBudget": "Внутрішній",
@@ -158,7 +153,7 @@
     "properties": "Властивості",
     "propertiesTitle": "Властивості звіту: обсяги увімк./вимк., підсвічування змін",
     "logos": "Логотипи",
-    "logosTitle": "Налаштувати логотипи для звітів (стандартний або власний логотип ліворуч/праворуч)",
+    "logosTitle": "Налаштувати логотипи для звітів (ліворуч/праворуч)",
     "logosModalTitle": "Логотипи звіту",
     "propsModalTitle": "Властивості звіту",
     "propShowQuantities": "Показувати обсяги",
@@ -177,7 +172,13 @@
     "lineColor": "Колір лінії",
     "lineColorTitle": "Колір акцентної лінії колонтитула",
     "default": "За замовчуванням",
-    "excelExportFailed": "Експорт Excel"
+    "excelExportFailed": "Експорт Excel",
+    "projectGroup": "Проєкт",
+    "projectDocuments": "Документи проєкту",
+    "projectDocumentsTitle": "Іспанські та мексиканські документи проєкту: кошторис з обмірами та прейскуранти № 1 і № 2",
+    "docPresupuestoMediciones": "Кошторис з обмірами",
+    "docCuadroPrecios1": "Прейскурант № 1",
+    "docCuadroPrecios2": "Прейскурант № 2"
   },
   "view": {
     "zoom": "Масштаб",

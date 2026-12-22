@@ -3,18 +3,14 @@
     "file": "File",
     "home": "Computo",
     "budget": "Computo",
-    "ifc": "IFC",
     "view": "Visualizza",
     "rapportage": "Report",
     "offerte": "Offerta",
     "spreadsheet": "Foglio di calcolo",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Formattazione del testo"
   },
-  "placeholders": {
-    "viewer3d": "Visualizzatore IFC 3D — trascina un file .ifc sull'area di lavoro oppure fai clic su «Apri IFC…»",
-    "pdf": "Visualizzatore PDF con strumenti di misura — apri un PDF e usa gli strumenti per lunghezza/area"
+  "find": {
+    "label": "Cerca nel preventivo"
   },
   "home": {
     "clipboard": "Appunti",
@@ -75,6 +71,9 @@
     "projectGroup": "Progetto",
     "projectData": "Dati del progetto",
     "projectDataTitle": "Imposta nome/numero di progetto, committente, data del report e indici",
+    "tutorials": "Esercizi",
+    "tutorialsTitle": "Impara il programma passo dopo passo in un preventivo di prova",
+    "helpGroup": "Guida",
     "variants": "Varianti",
     "variantsOnTitle": "Le varianti del computo sono attive. Fai clic per disattivarle.",
     "variantsOffTitle": "Attiva le varianti del computo (varianti/opzioni per riga)",
@@ -91,7 +90,9 @@
     "optionSetName": "Set di opzioni {{n}}",
     "optionName": "Opzione {{letter}}",
     "resourceType": "Tipo di costo",
-    "resourceTypeTitle": "Mostra o nascondi la colonna Tipo di costo"
+    "resourceTypeTitle": "Mostra o nascondi la colonna Tipo di costo",
+    "costRecipe": "Ricetta di costo",
+    "costRecipeTitle": "Calcola il costo di un elemento costruttivo dalle sue dimensioni e lo inserisce nel computo"
   },
   "budget": {
     "rows": "Righe",
@@ -104,13 +105,6 @@
     "indent": "Aumenta rientro",
     "outdent": "Riduci rientro"
   },
-  "ifc": {
-    "exchange": "Scambio",
-    "exportIfc": "Esporta IFC",
-    "importIfc": "Importa IFC",
-    "report": "Report",
-    "generateReport": "Genera"
-  },
   "rapportage": {
     "printing": "Stampa",
     "print": "Stampa",
@@ -119,6 +113,7 @@
     "pdfExport": "Esporta PDF",
     "excelExport": "Esporta Excel",
     "ifcExport": "Esporta IFC",
+    "htmlExport": "Esporta HTML",
     "reports": "Report",
     "clientBudget": "Stima per il committente",
     "internalBudget": "Interno",
@@ -156,7 +151,7 @@
     "properties": "Proprietà",
     "propertiesTitle": "Proprietà del report: quantità sì/no, evidenziazione delle modifiche",
     "logos": "Loghi",
-    "logosTitle": "Configura i loghi dei report (logo standard o personalizzato a sinistra/destra)",
+    "logosTitle": "Configura i loghi dei report (a sinistra/destra)",
     "logosModalTitle": "Loghi dei report",
     "propsModalTitle": "Proprietà del report",
     "propShowQuantities": "Mostra le quantità",
@@ -175,7 +170,13 @@
     "lineColor": "Colore della linea",
     "lineColorTitle": "Colore della linea di accento dell'intestazione",
     "default": "Predefinito",
-    "excelExportFailed": "Esportazione Excel"
+    "excelExportFailed": "Esportazione Excel",
+    "projectGroup": "Progetto",
+    "projectDocuments": "Documenti di progetto",
+    "projectDocumentsTitle": "Documenti di progetto spagnoli e messicani: computo metrico estimativo ed elenchi prezzi n. 1 e n. 2",
+    "docPresupuestoMediciones": "Computo metrico estimativo",
+    "docCuadroPrecios1": "Elenco prezzi n. 1",
+    "docCuadroPrecios2": "Elenco prezzi n. 2"
   },
   "view": {
     "zoom": "Zoom",

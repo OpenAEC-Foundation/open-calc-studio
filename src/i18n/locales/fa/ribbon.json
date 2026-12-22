@@ -3,18 +3,14 @@
     "file": "فایل",
     "home": "برآورد",
     "budget": "برآورد",
-    "ifc": "IFC",
     "view": "نما",
     "rapportage": "گزارش‌ها",
     "offerte": "پیشنهاد قیمت",
     "spreadsheet": "صفحه‌گسترده",
-    "viewer3d": "سه‌بعدی",
-    "pdf": "PDF",
     "tekstopmaak": "قالب‌بندی متن"
   },
-  "placeholders": {
-    "viewer3d": "نمایشگر سه‌بعدی IFC — فایل ‎.ifc را روی بوم بکشید یا «باز کردن IFC...» را بزنید",
-    "pdf": "نمایشگر PDF با ابزارهای اندازه‌گیری — فایل PDF را باز کنید و از ابزارها برای طول/مساحت استفاده کنید"
+  "find": {
+    "label": "جستجو در برآورد"
   },
   "home": {
     "clipboard": "کلیپ‌بورد",
@@ -75,6 +71,9 @@
     "projectGroup": "پروژه",
     "projectData": "اطلاعات پروژه",
     "projectDataTitle": "تعیین نام/شماره پروژه، کارفرما، تاریخ گزارش و شاخص‌های کلیدی",
+    "tutorials": "تمرین‌ها",
+    "tutorialsTitle": "برنامه را گام‌به‌گام در یک برآورد تمرینی یاد بگیرید",
+    "helpGroup": "راهنما",
     "variants": "گونه‌ها",
     "variantsOnTitle": "گونه‌های برآورد روشن است. برای خاموش کردن کلیک کنید.",
     "variantsOffTitle": "فعال کردن گونه‌های برآورد (گونه/گزینه برای هر سطر)",
@@ -91,7 +90,9 @@
     "optionSetName": "مجموعه گزینه {{n}}",
     "optionName": "گزینه {{letter}}",
     "resourceType": "نوع هزینه",
-    "resourceTypeTitle": "نمایش یا پنهان کردن ستون نوع هزینه"
+    "resourceTypeTitle": "نمایش یا پنهان کردن ستون نوع هزینه",
+    "costRecipe": "دستور هزینه",
+    "costRecipeTitle": "هزینه یک جزء ساختمانی را از روی ابعادش محاسبه می‌کند و در برآورد قرار می‌دهد"
   },
   "budget": {
     "rows": "سطرها",
@@ -104,13 +105,6 @@
     "indent": "افزایش تورفتگی",
     "outdent": "کاهش تورفتگی"
   },
-  "ifc": {
-    "exchange": "تبادل",
-    "exportIfc": "خروجی IFC",
-    "importIfc": "ورودی IFC",
-    "report": "گزارش",
-    "generateReport": "ساخت"
-  },
   "rapportage": {
     "printing": "چاپ",
     "print": "چاپ",
@@ -119,6 +113,7 @@
     "pdfExport": "خروجی PDF",
     "excelExport": "خروجی Excel",
     "ifcExport": "خروجی IFC",
+    "htmlExport": "خروجی HTML",
     "reports": "گزارش‌ها",
     "clientBudget": "برآورد کارفرما",
     "internalBudget": "داخلی",
@@ -156,7 +151,7 @@
     "properties": "ویژگی‌ها",
     "propertiesTitle": "ویژگی‌های گزارش: نمایش مقادیر، برجسته‌سازی تغییرات",
     "logos": "نشان‌ها",
-    "logosTitle": "پیکربندی نشان‌های گزارش (نشان استاندارد یا دلخواه در چپ/راست)",
+    "logosTitle": "پیکربندی نشان‌های گزارش (چپ/راست)",
     "logosModalTitle": "نشان‌های گزارش",
     "propsModalTitle": "ویژگی‌های گزارش",
     "propShowQuantities": "نمایش مقادیر",
@@ -175,7 +170,13 @@
     "lineColor": "رنگ خط",
     "lineColorTitle": "رنگ خط تأکید سربرگ",
     "default": "پیش‌فرض",
-    "excelExportFailed": "خروجی Excel"
+    "excelExportFailed": "خروجی Excel",
+    "projectGroup": "پروژه",
+    "projectDocuments": "اسناد پروژه",
+    "projectDocumentsTitle": "اسناد پروژه اسپانیا و مکزیک: برآورد با متره و فهرست‌های بهای شماره ۱ و ۲",
+    "docPresupuestoMediciones": "برآورد و متره",
+    "docCuadroPrecios1": "فهرست بها شماره ۱",
+    "docCuadroPrecios2": "فهرست بها شماره ۲"
   },
   "view": {
     "zoom": "بزرگ‌نمایی",

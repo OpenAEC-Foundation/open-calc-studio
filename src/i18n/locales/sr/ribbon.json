@@ -3,18 +3,14 @@
     "file": "Датотека",
     "home": "Предрачун",
     "budget": "Предрачун",
-    "ifc": "IFC",
     "view": "Приказ",
     "rapportage": "Извештаји",
     "offerte": "Понуда",
     "spreadsheet": "Табела",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Обликовање текста"
   },
-  "placeholders": {
-    "viewer3d": "3D IFC приказивач — превуците .ifc датотеку на платно или кликните „Отвори IFC...“",
-    "pdf": "PDF приказивач са алатима за мерење — отворите PDF и користите алате за дужину/површину"
+  "find": {
+    "label": "Претражи предмер"
   },
   "home": {
     "clipboard": "Остава",
@@ -75,6 +71,9 @@
     "projectGroup": "Пројекат",
     "projectData": "Подаци о пројекту",
     "projectDataTitle": "Подеси назив/број пројекта, наручиоца, датум извештаја и кључне показатеље",
+    "tutorials": "Вежбе",
+    "tutorialsTitle": "Научите програм корак по корак у предмеру за вежбу",
+    "helpGroup": "Помоћ",
     "variants": "Варијанте",
     "variantsOnTitle": "Варијанте предрачуна су укључене. Кликните да искључите.",
     "variantsOffTitle": "Укључи варијанте предрачуна (варијанте/опције по реду)",
@@ -92,7 +91,9 @@
     "optionSetName": "Скуп опција {{n}}",
     "optionName": "Опција {{letter}}",
     "resourceType": "Врста трошка",
-    "resourceTypeTitle": "Прикажи или сакриј колону Врста трошка"
+    "resourceTypeTitle": "Прикажи или сакриј колону Врста трошка",
+    "costRecipe": "Рецепт трошкова",
+    "costRecipeTitle": "Израчунајте трошак једног грађевинског елемента из његових димензија и ставите га у предрачун"
   },
   "budget": {
     "rows": "Редови",
@@ -105,13 +106,6 @@
     "indent": "Увуци",
     "outdent": "Извуци"
   },
-  "ifc": {
-    "exchange": "Размена",
-    "exportIfc": "IFC извоз",
-    "importIfc": "IFC увоз",
-    "report": "Извештај",
-    "generateReport": "Направи"
-  },
   "rapportage": {
     "printing": "Штампа",
     "print": "Штампа",
@@ -120,6 +114,7 @@
     "pdfExport": "PDF извоз",
     "excelExport": "Excel извоз",
     "ifcExport": "IFC извоз",
+    "htmlExport": "HTML извоз",
     "reports": "Извештаји",
     "clientBudget": "Предрачун за наручиоца",
     "internalBudget": "Интерни",
@@ -157,7 +152,7 @@
     "properties": "Својства",
     "propertiesTitle": "Својства извештаја: количине укљ./искљ., истицање измена",
     "logos": "Логотипи",
-    "logosTitle": "Подеси логотипе за извештаје (стандардни или сопствени логотип лево/десно)",
+    "logosTitle": "Подеси логотипе за извештаје (лево/десно)",
     "logosModalTitle": "Логотипи извештаја",
     "propsModalTitle": "Својства извештаја",
     "propShowQuantities": "Прикажи количине",
@@ -176,7 +171,13 @@
     "lineColor": "Боја линије",
     "lineColorTitle": "Боја акцентне линије заглавља",
     "default": "Подразумевано",
-    "excelExportFailed": "Excel извоз"
+    "excelExportFailed": "Excel извоз",
+    "projectGroup": "Пројекат",
+    "projectDocuments": "Пројектни документи",
+    "projectDocumentsTitle": "Шпански и мексички пројектни документи: предмер и предрачун и ценовници бр. 1 и бр. 2",
+    "docPresupuestoMediciones": "Предмер и предрачун",
+    "docCuadroPrecios1": "Ценовник бр. 1",
+    "docCuadroPrecios2": "Ценовник бр. 2"
   },
   "view": {
     "zoom": "Увеличање",

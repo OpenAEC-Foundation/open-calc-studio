@@ -1,5 +1,13 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (împărțitor din UI-1)",
+    "dropDivisor": "Acest rând calculează cu {{norm}} ÷ {{cap}} = {{shown}} pe {{unit}}. Împărțitorul {{cap}} vine din UI-1. Cu noul număr împărțitorul dispare și devine {{typed}} pe {{unit}}. Continuați?"
+  },
+  "hourLine": {
+    "priceBecomesRate": "Acest rând avea prețul {{price}}. Ca manoperă în ore, tariful orar ({{rate}} pe oră) devine prețul, iar {{column}} devine 1. Continuați?",
+    "missingNorm": "Introduceți câte ore pe {{unit}}. Abia atunci tariful orar contează."
+  },
   "sumBar": {
     "label": "Calcul",
     "hours": "{{n}} h",
@@ -31,7 +39,7 @@
     "hoeveelheid": "Cantitate",
     "unit": "U.M.",
     "unitShort": "U.M.",
-    "verrekenbaar": "Dec.",
+    "verrekenbaar": "Decontare",
     "stelpostShort": "P",
     "normUnitPrice": "Preț/resursă",
     "price": "Preț",
@@ -40,7 +48,7 @@
     "total": "Total",
     "chapterCode": "Cap.",
     "paragraph": "Paragraf",
-    "norm": "Normă",
+    "perUnit": "Pe unitate",
     "hours": "Ore",
     "tarief": "Tarif orar",
     "labour": "Manoperă",
@@ -70,7 +78,7 @@
     "chapterCode": "cap",
     "paragraph": "par",
     "price": "preț",
-    "norm": "normă",
+    "perUnit": "/unit",
     "hours": "ore",
     "tarief": "tarif",
     "labour": "man",
@@ -95,8 +103,8 @@
     "total": "Valoare (val)\nlinie: = prun\narticol de urmărire: Σ valoare linii\narticol: Σ valoare articole de urmărire\ncapitol: Σ valoare subarticole",
     "chapterCode": "Număr de capitol",
     "paragraph": "Număr de paragraf",
-    "wpPrice": "Preț pe unitate / pe resursă",
-    "wpNorm": "Normă de producție",
+    "wpPrice": "Preț pe unitate / pe resursă; pe un rând cu tarif orar: tariful orar",
+    "wpNorm": "Pe unitate (normă)\nOre sau consum pe unitatea rândului",
     "wpHours": "Ore (calculate: buc × normă)",
     "wpTarief": "Tarif orar: grupa A, B sau C (tarif în Ore și adaosuri), sau scrie propria sumă pe oră",
     "wpLabour": "Cheltuieli de manoperă\nSuma liniilor cu resourceType=arbeid",
@@ -241,7 +249,18 @@
     "roundingOff": "fără",
     "roundingCustom": "propriu",
     "hoursAllFixed": "Toate orele din acest capitol ({{fixed}}) sunt fixe: nu au normă, deci nu se scalează. Modificați orele direct pe rânduri.",
-    "hoursBelowFixed": "Acest capitol are deja {{fixed}} ore fără normă (de exemplu unitatea h cu tarif orar propriu). Acestea nu se scalează, așa că introduceți cel puțin {{fixed}}."
+    "hoursBelowFixed": "Acest capitol are deja {{fixed}} ore fără normă (de exemplu unitatea h cu tarif orar propriu). Acestea nu se scalează, așa că introduceți cel puțin {{fixed}}.",
+    "dragTitle": "Trageți sau săgeți: schimbați ordinea",
+    "nameTitle": "Numele adaosului",
+    "baseTitle": "La ce se calculează acest adaos",
+    "addMarkup": "Adaugă adaos",
+    "removeMarkup": "Elimină adaosul",
+    "newMarkup": "Adaos nou",
+    "baseWithAbove": "Cu adaosurile de deasupra",
+    "addMarkupDirect": "Adaos la costuri directe",
+    "addMarkupCostPrice": "Adaos la preț de cost",
+    "baseOwnCosts": "Costuri directe fără subcontractare și sume provizorii",
+    "baseWithoutAbove": "Fără adaosurile de deasupra"
   },
   "undo": {
     "labourLine": "Adaugă linie de manoperă",
@@ -265,7 +284,10 @@
     "vatBaseSet": "Setare bază {{taxName, tax:TVA}}",
     "finalAmountSet": "Setare valoare finală",
     "roundingStep": "Pas de rotunjire",
-    "measurementLines": "Editează liniile de măsurătoare"
+    "measurementLines": "Editează liniile de măsurătoare",
+    "markupName": "Nume adaos",
+    "markupBase": "Bază adaos",
+    "markupOrder": "Ordinea adaosurilor"
   },
   "pdfLinkMissing": "Măsurătoarea sursă din PDF lipsește; ultima cantitate cunoscută este păstrată. Legați din nou măsurătoarea.",
   "measurement": {
@@ -299,9 +321,15 @@
     "expressionHint": "Tastați =a*b*c/2 pentru o formulă de rând: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Formulă de rând {{expression}}, se aplică și rândurilor de dedesubt. Faceți clic pentru a o modifica; goliți-o pentru a o elimina.",
     "expressionContinued": "Aceeași formulă de rând ca mai sus: {{expression}}. Faceți clic pentru a o modifica de la acest rând.",
-    "shape": "Formă",
-    "shapeChoose": "Alege forma",
+    "shape": "Tip de rând",
+    "shapeChoose": "Alegeți tipul de rând",
     "shapeStandard": "Standard",
+    "surcharge": "Adaos %",
+    "surchargeFormula": "% din rândurile de mai sus",
+    "surchargeName": "Adaos",
+    "surchargeOf": "din {{base}}",
+    "surchargeZero": "Suma de mai sus e 0",
+    "surchargeBase": "Suma rândurilor obișnuite de mai sus",
     "shapeNote": "Fiecare formă se înmulțește cu cantitatea. ø este diametrul: introduceți-l la {{length}}.",
     "shapeWrongUnit": "Dă {{unit}}; acest articol este în {{postUnit}}",
     "shapeUnitConfirm": "Acest articol este în {{from}}. {{shape}} dă {{to}}. Schimbați unitatea în {{to}}? Verificați apoi prețul.",

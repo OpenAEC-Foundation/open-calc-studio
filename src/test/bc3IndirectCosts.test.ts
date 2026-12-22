@@ -22,7 +22,7 @@ const schedule = (r: ImportResult): CostSchedule => ({
 } as CostSchedule);
 
 const calc = (r: ImportResult): CostItem[] => recalculateItems(r.items, undefined, r.schedule.priceRounding);
-const roots = (items: CostItem[]): CostItem[] => items.filter((i) => i.parentId == null);
+const roots = (items: CostItem[]): CostItem[] => items.filter((i) => i.parentId == null && !i.rowType.startsWith('staart_'));
 const total = (items: CostItem[]): number => Math.round(roots(items).reduce((s, i) => s + i.total, 0) * 100) / 100;
 const ciRows = (items: CostItem[]): CostItem[] => items.filter((i) => i.code === '%CI');
 const toArrayBuffer = (buf: Buffer): ArrayBuffer =>

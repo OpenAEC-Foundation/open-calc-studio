@@ -217,5 +217,15 @@
     "totalOffer": "हम यह कार्य इस राशि में कर सकते हैं: {{amount}}",
     "inclVatNote": "इस राशि में {{taxName, tax:जीएसटी}} ({{rate}}) शामिल है।",
     "inclVatNoteMixed": "इस राशि में {{taxName, tax:जीएसटी}} शामिल है।"
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "प्राक्कलन और माप",
+    "cuadroPrecios1": "दर सूची सं. 1",
+    "cuadroPrecios2": "दर सूची सं. 2",
+    "partial": "आंशिक",
+    "chapterTotal": "कुल {{name}}",
+    "total": "कुल प्रत्यक्ष लागत",
+    "rest": "अन्य लागत",
+    "itemTotal": "मद कुल"
   }
 }

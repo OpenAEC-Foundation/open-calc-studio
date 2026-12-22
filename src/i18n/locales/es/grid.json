@@ -1,5 +1,13 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (divisor de UI-1)",
+    "dropDivisor": "Esta línea calcula con {{norm}} ÷ {{cap}} = {{shown}} por {{unit}}. El divisor {{cap}} viene de UI-1. Con el nuevo número el divisor desaparece y pasa a {{typed}} por {{unit}}. ¿Continuar?"
+  },
+  "hourLine": {
+    "priceBecomesRate": "Esta línea tenía precio {{price}}. Como mano de obra en horas, el salario por hora ({{rate}} por hora) pasa a ser el precio, y {{column}} pasa a 1. ¿Continuar?",
+    "missingNorm": "Indique cuántas horas por {{unit}}. Solo entonces cuenta el salario por hora."
+  },
   "sumBar": {
     "label": "Cálculo",
     "hours": "{{n}} h",
@@ -31,7 +39,7 @@
     "hoeveelheid": "Medición",
     "unit": "Unidad",
     "unitShort": "U",
-    "verrekenbaar": "Abon.",
+    "verrekenbaar": "Abonabilidad",
     "stelpostShort": "A",
     "normUnitPrice": "Precio/recurso",
     "price": "Precio",
@@ -40,7 +48,7 @@
     "total": "Total",
     "chapterCode": "Cap.",
     "paragraph": "Apartado",
-    "norm": "Rendim.",
+    "perUnit": "Por unidad",
     "hours": "Horas",
     "tarief": "Salario/hora",
     "labour": "Mano de obra",
@@ -70,7 +78,7 @@
     "chapterCode": "cap",
     "paragraph": "apdo",
     "price": "prec",
-    "norm": "rend",
+    "perUnit": "p/ud",
     "hours": "hrs",
     "tarief": "sal/h",
     "labour": "m.o.",
@@ -95,8 +103,8 @@
     "total": "Importe (imp)\nlínea: = pr.uni\npartida de control: Σ importe de las líneas\npartida: Σ importe de las partidas de control\ncapítulo: Σ importe de los elementos hijos",
     "chapterCode": "Número de capítulo",
     "paragraph": "Número de apartado",
-    "wpPrice": "Precio por unidad / recurso",
-    "wpNorm": "Rendimiento",
+    "wpPrice": "Precio por unidad / recurso; en una línea con salario por hora: el salario por hora",
+    "wpNorm": "Por unidad (rendimiento)\nHoras o consumo por unidad de la línea",
     "wpHours": "Horas (calculadas: cant × rend)",
     "wpTarief": "Salario por hora: grupo A, B o C (tarifa en Horas y recargos), o escribe tu propio importe por hora",
     "wpLabour": "Coste de mano de obra\nSuma de las líneas con resourceType=arbeid",
@@ -241,7 +249,18 @@
     "roundingOff": "ninguno",
     "roundingCustom": "propio",
     "hoursAllFixed": "Todas las horas de este capítulo ({{fixed}}) son fijas: no tienen norma, así que no se escalan. Cambie las horas en las propias líneas.",
-    "hoursBelowFixed": "Este capítulo ya tiene {{fixed}} horas sin norma (por ejemplo, unidad h con salario propio). No se escalan, así que escriba al menos {{fixed}}."
+    "hoursBelowFixed": "Este capítulo ya tiene {{fixed}} horas sin norma (por ejemplo, unidad h con salario propio). No se escalan, así que escriba al menos {{fixed}}.",
+    "dragTitle": "Arrastrar o flechas: cambiar el orden",
+    "nameTitle": "Nombre del recargo",
+    "baseTitle": "Sobre qué se calcula este recargo",
+    "addMarkup": "Añadir recargo",
+    "removeMarkup": "Eliminar recargo",
+    "newMarkup": "Nuevo recargo",
+    "baseWithAbove": "Con recargos anteriores",
+    "addMarkupDirect": "Recargo sobre costes directos",
+    "addMarkupCostPrice": "Recargo sobre precio de coste",
+    "baseOwnCosts": "Costes directos sin subcontratación ni partidas provisionales",
+    "baseWithoutAbove": "Sin recargos anteriores"
   },
   "undo": {
     "labourLine": "Añadir línea de mano de obra",
@@ -265,7 +284,10 @@
     "vatBaseSet": "Definir la base del {{taxName, tax:IVA}}",
     "finalAmountSet": "Definir el importe final",
     "roundingStep": "Escalón de redondeo",
-    "measurementLines": "Editar líneas de medición"
+    "measurementLines": "Editar líneas de medición",
+    "markupName": "Nombre del recargo",
+    "markupBase": "Base del recargo",
+    "markupOrder": "Orden de los recargos"
   },
   "pdfLinkMissing": "Falta la medición de origen en el PDF; se conserva la última medición conocida. Vuelva a vincular la medición.",
   "measurement": {
@@ -299,9 +321,15 @@
     "expressionHint": "Escriba =a*b*c/2 para una fórmula de línea: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Fórmula de línea {{expression}}, también para las líneas siguientes. Haga clic para cambiarla; déjela vacía para quitarla.",
     "expressionContinued": "Misma fórmula de línea que arriba: {{expression}}. Haga clic para cambiarla desde esta línea.",
-    "shape": "Forma",
-    "shapeChoose": "Elegir forma",
+    "shape": "Tipo de línea",
+    "shapeChoose": "Elegir tipo de línea",
     "shapeStandard": "Estándar",
+    "surcharge": "Recargo %",
+    "surchargeFormula": "% de las líneas anteriores",
+    "surchargeName": "Recargo",
+    "surchargeOf": "de {{base}}",
+    "surchargeZero": "La suma anterior es 0",
+    "surchargeBase": "Suma de las líneas normales anteriores",
     "shapeNote": "Cada forma se multiplica por la cantidad. ø es el diámetro: introdúcelo en {{length}}.",
     "shapeWrongUnit": "Da {{unit}}; esta partida está en {{postUnit}}",
     "shapeUnitConfirm": "Esta partida está en {{from}}. {{shape}} da {{to}}. ¿Cambiar la unidad a {{to}}? Revisa después el precio.",

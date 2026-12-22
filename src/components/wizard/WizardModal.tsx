@@ -1,9 +1,9 @@
-import { useState, useMemo } from 'react';
+import { useId, useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import './WizardModal.css';
 import Modal from '../common/Modal';
 import { getAllWizards, type WizardDefinition, type WizardResult } from '@/services/wizard/wizardRegistry';
-import { useAppStore } from '@/state/appStore';
+import { useAppStore, useAppStoreWithoutScroll } from '@/state/appStore';
 import { recalculateItems } from '@/services/calculation/calculator';
 import { formatUnit } from '@/i18n/formatUnit';
 import { useMoney } from '@/hooks/useMoney';
@@ -21,13 +21,14 @@ interface WizardModalProps {
 
 export default function WizardModal({ open, onClose }: WizardModalProps) {
   const { t } = useTranslation('common');
+  const fieldId = useId();
   // Prijzen in de valuta van de begroting, 0 blijft zichtbaar (issue #65).
   const money = useMoney({ keepZero: true });
   const [step, setStep] = useState<WizardStep>('select');
   const [selectedWizard, setSelectedWizard] = useState<WizardDefinition | null>(null);
   const [paramValues, setParamValues] = useState<Record<string, number | string>>({});
   const [result, setResult] = useState<WizardResult | null>(null);
-  const { items, setItems, pushHistory } = useAppStore();
+  const { items, setItems, pushHistory } = useAppStoreWithoutScroll();
 
   const wizards = useMemo(() => getAllWizards(), []);
 
@@ -112,13 +113,14 @@ export default function WizardModal({ open, onClose }: WizardModalProps) {
           <div className="wizard-param-grid">
             {selectedWizard.params.map(p => (
               <div key={p.key} className="wizard-param-row">
-                <label className="wizard-param-label">
+                <label className="wizard-param-label" htmlFor={`${fieldId}-${p.key}`}>
                   {p.label}
                   {p.unit && <span className="wizard-param-unit">({p.unit})</span>}
                 </label>
                 {p.type === 'number' && (
                   <input
                     type="number"
+                    id={`${fieldId}-${p.key}`}
                     className="wizard-param-input"
                     value={paramValues[p.key] ?? p.defaultValue}
                     min={p.min}
@@ -129,6 +131,7 @@ export default function WizardModal({ open, onClose }: WizardModalProps) {
                 )}
                 {p.type === 'select' && (
                   <select
+                    id={`${fieldId}-${p.key}`}
                     className="wizard-param-input"
                     value={String(paramValues[p.key] ?? p.defaultValue)}
                     onChange={e => setParamValues(prev => ({ ...prev, [p.key]: e.target.value }))}
@@ -141,6 +144,7 @@ export default function WizardModal({ open, onClose }: WizardModalProps) {
                 {p.type === 'text' && (
                   <input
                     type="text"
+                    id={`${fieldId}-${p.key}`}
                     className="wizard-param-input"
                     value={String(paramValues[p.key] ?? '')}
                     onChange={e => setParamValues(prev => ({ ...prev, [p.key]: e.target.value }))}

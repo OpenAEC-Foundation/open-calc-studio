@@ -1,5 +1,13 @@
 {
   "normHoursPer": "{{norm}} Std./{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (Teiler aus UI-1)",
+    "dropDivisor": "Diese Zeile rechnet mit {{norm}} ÷ {{cap}} = {{shown}} je {{unit}}. Der Teiler {{cap}} stammt aus UI-1. Mit der neuen Zahl entfällt der Teiler, und es wird {{typed}} je {{unit}}. Fortfahren?"
+  },
+  "hourLine": {
+    "priceBecomesRate": "Diese Zeile hatte den Preis {{price}}. Als Arbeit in Stunden wird der Stundenlohn ({{rate}} je Stunde) zum Preis, und {{column}} wird 1. Fortfahren?",
+    "missingNorm": "Geben Sie an, wie viele Stunden je {{unit}}. Erst dann zählt der Stundenlohn."
+  },
   "sumBar": {
     "label": "Rechnung",
     "hours": "{{n}} Std.",
@@ -31,7 +39,7 @@
     "hoeveelheid": "Menge",
     "unit": "Einheit",
     "unitShort": "Einh.",
-    "verrekenbaar": "Abr.",
+    "verrekenbaar": "Abrechenbarkeit",
     "stelpostShort": "B",
     "normUnitPrice": "Preis/Betriebsm.",
     "price": "Preis",
@@ -40,7 +48,7 @@
     "total": "Gesamt",
     "chapterCode": "Tit.",
     "paragraph": "Abschnitt",
-    "norm": "Norm",
+    "perUnit": "Je Einheit",
     "hours": "Stunden",
     "tarief": "Stundenlohn",
     "labour": "Lohn",
@@ -70,7 +78,7 @@
     "chapterCode": "tit",
     "paragraph": "abs",
     "price": "preis",
-    "norm": "norm",
+    "perUnit": "je Eh.",
     "hours": "std",
     "tarief": "lohn",
     "labour": "lohn",
@@ -95,8 +103,8 @@
     "total": "Betrag (betr)\nZeile: = ep\nTeilleistung: Σ Betrag der Zeilen\nPosition: Σ Betrag der Teilleistungen\nTitel: Σ Betrag der Unterzeilen",
     "chapterCode": "Titelnummer",
     "paragraph": "Abschnittsnummer",
-    "wpPrice": "Preis je Einheit / Betriebsmittel",
-    "wpNorm": "Aufwandswert",
+    "wpPrice": "Preis je Einheit / Betriebsmittel; auf einer Zeile mit Stundenlohn: der Stundenlohn",
+    "wpNorm": "Je Einheit (Aufwandswert)\nStunden oder Verbrauch je Einheit der Zeile",
     "wpHours": "Stunden (berechnet: anz × Norm)",
     "wpTarief": "Stundenlohn: Gruppe A, B oder C (Satz unter Stunden und Zuschläge) oder eigenen Betrag pro Stunde eingeben",
     "wpLabour": "Lohnkosten\nSumme der Zeilen mit resourceType=arbeid",
@@ -241,7 +249,18 @@
     "roundingOff": "keine",
     "roundingCustom": "eigen",
     "hoursAllFixed": "Alle Stunden in diesem Kapitel ({{fixed}}) sind fest: Sie haben keine Norm und werden daher nicht skaliert. Ändern Sie die Stunden in den Zeilen selbst.",
-    "hoursBelowFixed": "Dieses Kapitel hat bereits {{fixed}} Stunden ohne Norm (z. B. Einheit Std. mit eigenem Stundenlohn). Diese werden nicht skaliert, geben Sie also mindestens {{fixed}} ein."
+    "hoursBelowFixed": "Dieses Kapitel hat bereits {{fixed}} Stunden ohne Norm (z. B. Einheit Std. mit eigenem Stundenlohn). Diese werden nicht skaliert, geben Sie also mindestens {{fixed}} ein.",
+    "dragTitle": "Ziehen oder Pfeiltasten: Reihenfolge ändern",
+    "nameTitle": "Name des Zuschlags",
+    "baseTitle": "Worauf dieser Zuschlag berechnet wird",
+    "addMarkup": "Zuschlag hinzufügen",
+    "removeMarkup": "Zuschlag entfernen",
+    "newMarkup": "Neuer Zuschlag",
+    "baseWithAbove": "Mit Zuschlägen darüber",
+    "addMarkupDirect": "Zuschlag auf Direkte Kosten",
+    "addMarkupCostPrice": "Zuschlag auf Selbstkosten",
+    "baseOwnCosts": "Direkte Kosten ohne Nachunternehmer und Bedarfspositionen",
+    "baseWithoutAbove": "Ohne Zuschläge darüber"
   },
   "undo": {
     "labourLine": "Lohnzeile hinzufügen",
@@ -265,7 +284,10 @@
     "vatBaseSet": "{{taxName, tax:MwSt.}}-Grundlage setzen",
     "finalAmountSet": "Endbetrag setzen",
     "roundingStep": "Rundungsschritt",
-    "measurementLines": "Aufmaßzeilen bearbeiten"
+    "measurementLines": "Aufmaßzeilen bearbeiten",
+    "markupName": "Name Zuschlag",
+    "markupBase": "Basis Zuschlag",
+    "markupOrder": "Reihenfolge Zuschläge"
   },
   "pdfLinkMissing": "Die PDF-Quellmessung fehlt; die letzte bekannte Menge bleibt erhalten. Verknüpfen Sie die Messung erneut.",
   "measurement": {
@@ -299,9 +321,15 @@
     "expressionHint": "Geben Sie =a*b*c/2 für eine Zeilenformel ein: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Zeilenformel {{expression}}, gilt auch für die Zeilen darunter. Klicken zum Ändern; leeren zum Entfernen.",
     "expressionContinued": "Gleiche Zeilenformel wie oben: {{expression}}. Klicken, um sie ab dieser Zeile zu ändern.",
-    "shape": "Form",
-    "shapeChoose": "Form wählen",
+    "shape": "Zeilentyp",
+    "shapeChoose": "Zeilentyp auswählen",
     "shapeStandard": "Standard",
+    "surcharge": "Zuschlag %",
+    "surchargeFormula": "% der Zeilen darüber",
+    "surchargeName": "Zuschlag",
+    "surchargeOf": "von {{base}}",
+    "surchargeZero": "Summe darüber ist 0",
+    "surchargeBase": "Summe der normalen Zeilen darüber",
     "shapeNote": "Jede Form wird mit der Anzahl multipliziert. ø ist der Durchmesser: unter {{length}} eintragen.",
     "shapeWrongUnit": "Ergibt {{unit}}; diese Position ist in {{postUnit}}",
     "shapeUnitConfirm": "Diese Position ist in {{from}}. {{shape}} ergibt {{to}}. Einheit auf {{to}} ändern? Prüfen Sie danach den Preis.",

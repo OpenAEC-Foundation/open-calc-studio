@@ -11,7 +11,10 @@
 
 import type { CostItem, CostSchedule, CompanyInfo, StagartRow, StaartItemBreakdown } from '@/types/costModel';
 import { isTauriEnvironment } from '@/services/file/nativeFileService';
+import { companyPostalLine } from '@/services/company/companyDetails';
 import { computeKostprijsBreakdown, computeStaartItemBreakdowns, effectiveTarieven } from '@/services/calculation/calculator';
+import { markupBlocks } from '@/services/calculation/markupBlocks';
+import { writeStaartCode } from '@/services/importers/staartCode';
 
 /**
  * Export the current budget as a WPCalc .calc file.
@@ -73,6 +76,7 @@ export function buildExportRequest(
       // De staart zoals hij nu in de app staat, niet de staartRows van een
       // eerdere WpCalc-import (knownbug 272).
       staartRows: buildStaartRows(items),
+      valuta: valutaFieldText(schedule.currency),
     },
     items: items
       .filter((item) => !item.rowType.startsWith('staart_'))
@@ -103,10 +107,20 @@ export function buildExportRequest(
       ? {
           name: companyInfo.name || '',
           postalAddress: companyInfo.postalAddress || '',
-          postalCity: companyInfo.postalCity || '',
+          postalCity: companyPostalLine(companyInfo),
         }
       : null,
   };
+}
+
+/**
+ * Tekst voor `calculaties.valuta`. Dat veld is twee tekens breed, dus een
+ * ISO-code past er niet in: euro en gulden gaan mee als het teken dat de
+ * import terugleest, elke andere valuta blijft leeg (knownbug 273).
+ */
+function valutaFieldText(currency: string | null | undefined): string {
+  const code = (currency ?? '').trim().toUpperCase();
+  return code === 'EUR' ? '€' : code === 'NLG' ? 'fl' : '';
 }
 
 /** WpCalc-label en itemtype per staartsoort (1 = over de kolommen, 2 = over de kostprijs, 64 = btw, 128 = afronding). */
@@ -125,19 +139,18 @@ const STAART_EXPORT: Record<string, { label: string; itemtype: number }> = {
   staart_btw_laag: { label: 'Btw laag:', itemtype: 64 },
   staart_btw: { label: 'Btw hoog:', itemtype: 64 },
 };
-const PHASE1 = ['staart_ak_oa', 'staart_abk', 'staart_garanties', 'staart_wvpm'];
-const PHASE2 = ['staart_risico', 'staart_winst', 'staart_verzekering', 'staart_ukk', 'staart_ak', 'staart_wr'];
 const BTW = ['staart_btw_laag', 'staart_btw'];
 
 /**
  * Staartregels voor het WpCalc-bestand, gebouwd uit de staart_*-regels zoals
  * de app ze nu rekent (percentage, grondslag, bedrag), in de vaste
- * WpCalc-indeling: eerst de opslagen over de kolommen, dan "Totaal kostprijs",
- * dan de opslagen over de kostprijs en de afronding, dan de btw. Binnen elk
+ * WpCalc-indeling: eerst de opslagen in het kostprijsblok van Uren & opslagen
+ * (markupBlocks), dan "Totaal kostprijs", dan de andere opslagen en de
+ * afronding, dan de btw. Binnen elk
  * deel blijft de volgorde van de app. Het lopende totaal wordt in die
- * bestandsvolgorde opgeteld, zodat het aansluit op de totaalregels. De labels
- * zijn de vaste WpCalc-labels (ook als de omschrijving in de app anders is),
- * zodat de import elke regel weer herkent. Zonder staartregels `null`: dan
+ * bestandsvolgorde opgeteld, zodat het aansluit op de totaalregels. Het label
+ * is de naam in de app; soort, plek en grondslag staan in `code`, zodat de
+ * import elke regel weer herkent (#219). Zonder staartregels `null`: dan
  * schrijft de Rust-kant alleen de standaard totaalregels.
  */
 export function buildStaartRows(items: CostItem[]): StagartRow[] | null {
@@ -152,10 +165,12 @@ export function buildStaartRows(items: CostItem[]): StagartRow[] | null {
     ({ label, percentage: null, ...empty, totaal, itemtype });
   const rowOf = (item: CostItem): StagartRow => {
     const { label, itemtype } = STAART_EXPORT[item.rowType];
+    const own = (item.description ?? '').trim();
     const bd: StaartItemBreakdown | undefined = item.staartItemBreakdown;
     return {
-      // Vaste WpCalc-labels, zodat de import elke regel weer herkent.
-      label,
+      // Het veld `omschrijving` is 200 tekens breed.
+      label: (own || label).slice(0, 200),
+      code: writeStaartCode(item, staart.indexOf(item)),
       percentage: item.rowType === 'staart_afronding' ? null : item.staartPercentage ?? null,
       loon: bd?.loon ?? null,
       materiaal: bd?.materiaal ?? null,
@@ -168,17 +183,18 @@ export function buildStaartRows(items: CostItem[]): StagartRow[] | null {
       itemtype,
     };
   };
-  // Regels van deze soorten, in de volgorde waarin ze in de app staan.
-  const ofTypes = (types: string[]) => staart.filter((i) => types.includes(i.rowType)).map(rowOf);
+  // Regels die hieraan voldoen, in de volgorde waarin ze in de app staan.
+  const blocks = markupBlocks(staart);
+  const rowsOf = (match: (item: CostItem) => boolean) => staart.filter(match).map(rowOf);
   // Lopend totaal in bestandsvolgorde, vanaf het totaal van de vorige totaalregel.
   let running = totaalKolommen;
   const withRunning = (rows: StagartRow[]) => rows.map((r) => ({ ...r, totaal: (running += r.subtotaal ?? 0) }));
 
-  const phase1 = withRunning(ofTypes(PHASE1));
+  const phase1 = withRunning(rowsOf(blocks.inCostPrice));
   const kostprijs = running;
-  const excl = withRunning(ofTypes([...PHASE2, 'staart_afronding']));
+  const excl = withRunning(rowsOf((i) => !BTW.includes(i.rowType) && !blocks.inCostPrice(i)));
   const exclBtw = running;
-  const btw = withRunning(ofTypes(BTW));
+  const btw = withRunning(rowsOf((i) => BTW.includes(i.rowType)));
   return [
     { ...totalRow('Totaal kolommen:', 32, totaalKolommen), ...kolommen },
     ...phase1, totalRow('Totaal kostprijs:', 4, kostprijs),

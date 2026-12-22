@@ -3,18 +3,14 @@
     "file": "ফাইল",
     "home": "প্রাক্কলন",
     "budget": "প্রাক্কলন",
-    "ifc": "IFC",
     "view": "দৃশ্য",
     "rapportage": "রিপোর্ট",
     "offerte": "কোটেশন",
     "spreadsheet": "স্প্রেডশিট",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "টেক্সট ফরম্যাটিং"
   },
-  "placeholders": {
-    "viewer3d": "3D IFC ভিউয়ার — ক্যানভাসে একটি .ifc ফাইল টেনে আনুন বা \"IFC খুলুন...\" ক্লিক করুন",
-    "pdf": "পরিমাপ টুলসহ PDF ভিউয়ার — একটি PDF খুলুন এবং দৈর্ঘ্য/ক্ষেত্রফলের জন্য টুল ব্যবহার করুন"
+  "find": {
+    "label": "প্রাক্কলনে খুঁজুন"
   },
   "home": {
     "clipboard": "ক্লিপবোর্ড",
@@ -75,6 +71,9 @@
     "projectGroup": "প্রকল্প",
     "projectData": "প্রকল্পের তথ্য",
     "projectDataTitle": "প্রকল্পের নাম/নম্বর, ক্লায়েন্ট, রিপোর্টের তারিখ ও মূল সূচক নির্ধারণ করুন",
+    "tutorials": "অনুশীলনী",
+    "tutorialsTitle": "একটি অনুশীলন প্রাক্কলনে ধাপে ধাপে অ্যাপটি শিখুন",
+    "helpGroup": "সহায়তা",
     "variants": "ভ্যারিয়েন্ট",
     "variantsOnTitle": "প্রাক্কলন ভ্যারিয়েন্ট চালু আছে। বন্ধ করতে ক্লিক করুন।",
     "variantsOffTitle": "প্রাক্কলন ভ্যারিয়েন্ট চালু করুন (প্রতি লাইনে ভ্যারিয়েন্ট/অপশন)",
@@ -91,7 +90,9 @@
     "optionSetName": "অপশন সেট {{n}}",
     "optionName": "অপশন {{letter}}",
     "resourceType": "খরচের ধরন",
-    "resourceTypeTitle": "খরচের ধরন কলাম দেখান বা লুকান"
+    "resourceTypeTitle": "খরচের ধরন কলাম দেখান বা লুকান",
+    "costRecipe": "খরচের রেসিপি",
+    "costRecipeTitle": "একটি নির্মাণ উপাদানের মাপ থেকে তার খরচ হিসাব করুন এবং প্রাক্কলনে বসান"
   },
   "budget": {
     "rows": "সারি",
@@ -104,13 +105,6 @@
     "indent": "ভিতরে সরান",
     "outdent": "বাইরে সরান"
   },
-  "ifc": {
-    "exchange": "বিনিময়",
-    "exportIfc": "IFC রপ্তানি",
-    "importIfc": "IFC আমদানি",
-    "report": "রিপোর্ট",
-    "generateReport": "তৈরি করুন"
-  },
   "rapportage": {
     "printing": "প্রিন্ট",
     "print": "প্রিন্ট",
@@ -119,6 +113,7 @@
     "pdfExport": "PDF রপ্তানি",
     "excelExport": "Excel রপ্তানি",
     "ifcExport": "IFC রপ্তানি",
+    "htmlExport": "HTML রপ্তানি",
     "reports": "রিপোর্ট",
     "clientBudget": "ক্লায়েন্ট প্রাক্কলন",
     "internalBudget": "অভ্যন্তরীণ",
@@ -156,7 +151,7 @@
     "properties": "বৈশিষ্ট্য",
     "propertiesTitle": "রিপোর্টের বৈশিষ্ট্য: পরিমাণ চালু/বন্ধ, পরিবর্তনের হাইলাইট",
     "logos": "লোগো",
-    "logosTitle": "রিপোর্টের লোগো নির্ধারণ করুন (স্ট্যান্ডার্ড বা কাস্টম লোগো বাঁয়ে/ডানে)",
+    "logosTitle": "রিপোর্টের লোগো নির্ধারণ করুন (বাঁয়ে/ডানে)",
     "logosModalTitle": "রিপোর্ট লোগো",
     "propsModalTitle": "রিপোর্টের বৈশিষ্ট্য",
     "propShowQuantities": "পরিমাণ দেখান",
@@ -175,7 +170,13 @@
     "lineColor": "রেখার রং",
     "lineColorTitle": "হেডারের অ্যাকসেন্ট রেখার রং",
     "default": "ডিফল্ট",
-    "excelExportFailed": "Excel রপ্তানি"
+    "excelExportFailed": "Excel রপ্তানি",
+    "projectGroup": "প্রকল্প",
+    "projectDocuments": "প্রকল্পের নথি",
+    "projectDocumentsTitle": "স্প্যানিশ ও মেক্সিকান প্রকল্পের নথি: পরিমাপসহ প্রাক্কলন এবং মূল্য তালিকা নং ১ ও নং ২",
+    "docPresupuestoMediciones": "প্রাক্কলন ও পরিমাপ",
+    "docCuadroPrecios1": "মূল্য তালিকা নং ১",
+    "docCuadroPrecios2": "মূল্য তালিকা নং ২"
   },
   "view": {
     "zoom": "জুম",
@@ -254,7 +255,7 @@
     "remove": "সরান",
     "document": "ডকুমেন্ট",
     "gegevens": "তথ্য",
-    "termijnen": "শর্ত",
+    "termijnen": "পরিশোধের সময়সূচি",
     "garanties": "ওয়ারেন্টি",
     "version": "সংস্করণ",
     "send": "পাঠান",

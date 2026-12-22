@@ -6,6 +6,8 @@ import { formatUnit } from '@/i18n/formatUnit';
 import { formatMoneyKeepZero, formatNumberForEdit } from '@/utils/formatting';
 import { effectiveTarieven } from '@/services/calculation/calculator';
 import { useAppStore } from '@/state/appStore';
+import { hasNormDivisor, perUnitNorm } from '@/services/grid/perUnit';
+import { priceIsHourlyRate, regelHourlyRate } from '@/services/calculation/regelParts';
 import { isContainerRowType } from '@/types/costModel';
 import type { CostItem } from '@/types/costModel';
 
@@ -33,7 +35,7 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
   const editableCols = columns.map((c, i) => ({ ...c, index: i })).filter(c =>
     isCellEditable(c.key, item.rowType, gridView)
     && !hiddenByQuantityToggle(c.key, gridView, showHoeveelheid, showSoort)
-    && !isColumnHidden(hiddenColumns, gridView, c.key));
+    && !isColumnHidden(hiddenColumns, gridView, c.key, schedule.country));
 
   const isWitregelDesc = item.rowType === 'witregel' && col.key === 'description';
   // Tekstregels bewerken met terugloop (textarea): een enkelregel-input
@@ -89,6 +91,14 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
       if (eigen !== 0) return formatNumberForEdit(eigen);
     }
     if (isTarief && item.labourRate != null) return formatNumberForEdit(item.labourRate);
+    // UI-2 Prijs op een regel met uurloon: de editor start met het uurloon (#173).
+    if (gridView === 'wpcalc' && col.key === 'normUnitPrice' && priceIsHourlyRate(item)) {
+      return formatNumberForEdit(regelHourlyRate(item, effectiveTarieven(schedule)) ?? null);
+    }
+    // UI-2 Per eenheid: de editor start met wat de cel toont (norm ÷ capaciteit).
+    if (gridView === 'wpcalc' && col.key === 'productienorm' && hasNormDivisor(item)) {
+      return formatNumberForEdit(perUnitNorm(item));
+    }
     if (raw === null || raw === undefined) return '';
     if (col.type === 'currency' || col.type === 'number' || col.type === 'computed') {
       // NL-notatie (komma), zodat een ongewijzigde commit exact round-tript;
@@ -211,6 +221,7 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
         defaultValue={defaultVal}
         style={style}
         className="grid-cell-editor"
+        aria-label={col.label}
         onChange={(e) => {
           onCommit(item, colIndex, e.target.value);
           focusGridAfterEdit();
@@ -270,6 +281,7 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
         defaultValue={initialValue}
         style={{ ...editorStyle, height: taHeight, resize: 'vertical', whiteSpace: 'pre-wrap', lineHeight: '13px' }}
         className="grid-cell-editor grid-cell-editor-textarea"
+        aria-label={col.label}
         onBlur={(e) => {
           commitIfChanged(e.target.value);
           stopEditing();
@@ -342,6 +354,7 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
       defaultValue={initialValue}
       style={editorStyle}
       className="grid-cell-editor"
+      aria-label={col.label}
       onBlur={(e) => {
         if (pickedRef.current) return;
         commitIfChanged(e.target.value);

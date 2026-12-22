@@ -217,5 +217,15 @@
     "totalOffer": "Tunaweza kutekeleza kazi hii kwa: {{amount}}",
     "inclVatNote": "Kiasi hiki kinajumuisha {{taxName, tax:VAT}} ({{rate}}).",
     "inclVatNoteMixed": "Kiasi hiki kinajumuisha {{taxName, tax:VAT}}."
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "Makadirio na vipimo",
+    "cuadroPrecios1": "Orodha ya bei Na. 1",
+    "cuadroPrecios2": "Orodha ya bei Na. 2",
+    "partial": "Sehemu",
+    "chapterTotal": "Jumla {{name}}",
+    "total": "Jumla ya gharama za moja kwa moja",
+    "rest": "Gharama nyingine",
+    "itemTotal": "Jumla ya kipengee"
   }
 }

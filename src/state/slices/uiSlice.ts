@@ -1,5 +1,6 @@
 import type { StateCreator } from 'zustand';
 import { normalizePageSize } from '@/services/print/paperSizes';
+import { hiddenByCountry } from '@/services/project/settlementMarks';
 import { applyUiZoom, clampUiZoom, loadUiZoom, nextUiZoom, saveUiZoom } from '@/services/system/uiZoom';
 import { localStore } from '@/utils/browserStorage';
 
@@ -26,7 +27,7 @@ export function savePropertiesPanel(open: boolean): void {
 }
 
 export type ThemeName = 'default' | 'light' | 'dark' | 'blue' | 'amber-navy' | 'warm-ember' | 'highContrast';
-export type DialogType = 'settings' | 'about' | 'company' | 'wizard' | 'priceUpdates' | 'revisions' | null;
+export type DialogType = 'settings' | 'about' | 'company' | 'wizard' | 'costRecipe' | 'priceUpdates' | 'revisions' | null;
 export type ContentTab = 'wizard' | 'grid' | 'review' | 'promptBudget' | 'urenstaart' | 'rapport' | 'uitvoering' | 'ifc' | 'offerte' | 'spreadsheet' | 'viewer3d' | 'pdf';
 
 const LAST_VIEW_KEY = 'ocs-last-view';
@@ -39,7 +40,9 @@ export function initialContentTab(): ContentTab {
   return saved && RESTORABLE_VIEWS.includes(saved) ? saved : 'grid';
 }
 export type ReportMode = 'client' | 'internal';
-export type ReportView = 'werkbeschrijving' | 'hoofdaanneming' | 'onderaanneming' | 'inschrijfstaat' | 'nacalculatie' | 'bouw1' | 'ibis' | 'directie' | 'offerte' | 'afmetingenstaat' | 'standvanhetwerk' | 'termijnstaat';
+export type ReportView = 'werkbeschrijving' | 'hoofdaanneming' | 'onderaanneming' | 'inschrijfstaat' | 'nacalculatie' | 'bouw1' | 'ibis' | 'directie' | 'offerte' | 'afmetingenstaat' | 'standvanhetwerk' | 'termijnstaat'
+  // Spaanse projectdocumenten (#161), alleen in het lint bij Spanje en Mexico.
+  | 'presupuestoMediciones' | 'cuadroPrecios1' | 'cuadroPrecios2';
 export type PageOrientation = 'portrait' | 'landscape';
 /** Papierformaat van de rapporten; maten in services/print/paperSizes.ts. */
 export type PageSize = 'A4' | 'A3' | 'Letter' | 'Tabloid';
@@ -116,6 +119,22 @@ export interface UiSlice {
   setSplitDocumentId: (id: string | null) => void;
 }
 
+/** Country of the open estimate (the schedule lives in another slice of the same store). */
+const countryOf = (get: () => unknown) => (get() as { schedule?: { country?: string } }).schedule?.country;
+
+/**
+ * hiddenColumns with the user's choice for one column. "Shown" is only stored
+ * (as `false`) when the estimate's country hides the column by default (#161);
+ * otherwise the key goes, so the choice does not follow into other estimates.
+ */
+function withColumnChoice(hiddenColumns: Record<string, boolean>, key: string, hidden: boolean, hiddenByCountry: boolean): Record<string, boolean> {
+  const next = { ...hiddenColumns };
+  if (hidden) next[key] = true;
+  else if (hiddenByCountry) next[key] = false;
+  else delete next[key];
+  return next;
+}
+
 export const createUiSlice: StateCreator<UiSlice> = (set, get) => ({
   pdfPage: 1, pdfZoom: 1.5, pdfTool: 'pan', ifcSplitPercent: 50,
   setPdfPage: (page) => set({pdfPage: Math.max(1, Math.floor(page))}),
@@ -150,19 +169,14 @@ export const createUiSlice: StateCreator<UiSlice> = (set, get) => ({
   toggleColumnHidden: (gridView, colKey) =>
     set((s) => {
       const key = `${gridView}:${colKey}`;
-      const next = { ...s.hiddenColumns };
-      if (next[key]) delete next[key];
-      else next[key] = true;
-      return { hiddenColumns: next };
+      const byCountry = hiddenByCountry(colKey, countryOf(get));
+      const hidden = s.hiddenColumns[key] ?? byCountry;
+      return { hiddenColumns: withColumnChoice(s.hiddenColumns, key, !hidden, byCountry) };
     }),
   setColumnHidden: (gridView, colKey, hidden) =>
-    set((s) => {
-      const key = `${gridView}:${colKey}`;
-      const next = { ...s.hiddenColumns };
-      if (hidden) next[key] = true;
-      else delete next[key];
-      return { hiddenColumns: next };
-    }),
+    set((s) => ({
+      hiddenColumns: withColumnChoice(s.hiddenColumns, `${gridView}:${colKey}`, hidden, hiddenByCountry(colKey, countryOf(get))),
+    })),
   showAllColumns: (gridView) =>
     set((s) => {
       const prefix = `${gridView}:`;
@@ -170,6 +184,8 @@ export const createUiSlice: StateCreator<UiSlice> = (set, get) => ({
       for (const k of Object.keys(s.hiddenColumns)) {
         if (!k.startsWith(prefix)) next[k] = s.hiddenColumns[k];
       }
+      // A column the estimate's country hides by default (#161) needs an explicit "shown".
+      if (hiddenByCountry('verrekenbaar', countryOf(get))) next[`${prefix}verrekenbaar`] = false;
       return { hiddenColumns: next };
     }),
   setPageOrientation: (pageOrientation) => set({ pageOrientation }),

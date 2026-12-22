@@ -217,5 +217,15 @@
     "totalOffer": "Vi kan utföra detta arbete för: {{amount}}",
     "inclVatNote": "Beloppet inkluderar {{taxName, tax:moms}} ({{rate}}).",
     "inclVatNoteMixed": "Beloppet inkluderar {{taxName, tax:moms}}."
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "Kalkyl med mängdförteckning",
+    "cuadroPrecios1": "Prislista nr 1",
+    "cuadroPrecios2": "Prislista nr 2",
+    "partial": "Delsumma",
+    "chapterTotal": "Summa {{name}}",
+    "total": "Summa direkta kostnader",
+    "rest": "Övriga kostnader",
+    "itemTotal": "Summa post"
   }
 }

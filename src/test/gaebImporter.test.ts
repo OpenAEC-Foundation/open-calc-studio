@@ -20,7 +20,7 @@ describe('GAEB DA XML import', () => {
     const result = importGaeb(x83);
     expect(result.format).toBe('gaeb');
     expect(result.schedule.projectName).toBe('Brug renovatie');
-    expect(result.items.map(i => i.rowType)).toEqual(['chapter', 'begrotingspost']);
+    expect(result.items.filter(i => !i.rowType.startsWith('staart_')).map(i => i.rowType)).toEqual(['chapter', 'begrotingspost']);
     const [chapter, item] = result.items;
     expect(item.parentId).toBe(chapter.id);
     expect(item.code).toBe('01.0010');

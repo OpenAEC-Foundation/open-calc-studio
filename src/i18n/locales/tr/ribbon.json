@@ -3,18 +3,14 @@
     "file": "Dosya",
     "home": "Keşif",
     "budget": "Keşif",
-    "ifc": "IFC",
     "view": "Görünüm",
     "rapportage": "Raporlar",
     "offerte": "Teklif",
     "spreadsheet": "Hesap tablosu",
-    "viewer3d": "3B",
-    "pdf": "PDF",
     "tekstopmaak": "Metin biçimlendirme"
   },
-  "placeholders": {
-    "viewer3d": "3B IFC görüntüleyici — bir .ifc dosyasını tuvale sürükleyin veya \"IFC aç...\" düğmesine tıklayın",
-    "pdf": "Ölçüm araçlı PDF görüntüleyici — bir PDF açın ve uzunluk/alan için araçları kullanın"
+  "find": {
+    "label": "Keşifte ara"
   },
   "home": {
     "clipboard": "Pano",
@@ -75,6 +71,9 @@
     "projectGroup": "Proje",
     "projectData": "Proje bilgileri",
     "projectDataTitle": "Proje adı/numarası, işveren, rapor tarihi ve anahtar değerleri ayarla",
+    "tutorials": "Alıştırmalar",
+    "tutorialsTitle": "Programı bir alıştırma keşfinde adım adım öğrenin",
+    "helpGroup": "Yardım",
     "variants": "Varyantlar",
     "variantsOnTitle": "Keşif varyantları açık. Kapatmak için tıklayın.",
     "variantsOffTitle": "Keşif varyantlarını etkinleştir (satır başına varyant/seçenek)",
@@ -91,7 +90,9 @@
     "optionSetName": "Seçenek kümesi {{n}}",
     "optionName": "Seçenek {{letter}}",
     "resourceType": "Maliyet türü",
-    "resourceTypeTitle": "Maliyet türü sütununu göster veya gizle"
+    "resourceTypeTitle": "Maliyet türü sütununu göster veya gizle",
+    "costRecipe": "Maliyet reçetesi",
+    "costRecipeTitle": "Bir yapı elemanının maliyetini ölçülerinden hesaplar ve keşfe yerleştirir"
   },
   "budget": {
     "rows": "Satırlar",
@@ -104,13 +105,6 @@
     "indent": "Girinti artır",
     "outdent": "Girinti azalt"
   },
-  "ifc": {
-    "exchange": "Değişim",
-    "exportIfc": "IFC dışa aktar",
-    "importIfc": "IFC içe aktar",
-    "report": "Rapor",
-    "generateReport": "Oluştur"
-  },
   "rapportage": {
     "printing": "Yazdırma",
     "print": "Yazdır",
@@ -119,6 +113,7 @@
     "pdfExport": "PDF dışa aktar",
     "excelExport": "Excel dışa aktar",
     "ifcExport": "IFC dışa aktar",
+    "htmlExport": "HTML dışa aktar",
     "reports": "Raporlar",
     "clientBudget": "İşveren keşfi",
     "internalBudget": "Dahili",
@@ -156,7 +151,7 @@
     "properties": "Özellikler",
     "propertiesTitle": "Rapor özellikleri: miktarlar açık/kapalı, değişiklik vurguları",
     "logos": "Logolar",
-    "logosTitle": "Raporlar için logoları yapılandır (varsayılan veya özel logo, sol/sağ)",
+    "logosTitle": "Raporlar için logoları yapılandır (sol/sağ)",
     "logosModalTitle": "Rapor logoları",
     "propsModalTitle": "Rapor özellikleri",
     "propShowQuantities": "Miktarları göster",
@@ -175,7 +170,13 @@
     "lineColor": "Çizgi rengi",
     "lineColorTitle": "Üst bilgi vurgu çizgisinin rengi",
     "default": "Varsayılan",
-    "excelExportFailed": "Excel dışa aktarma"
+    "excelExportFailed": "Excel dışa aktarma",
+    "projectGroup": "Proje",
+    "projectDocuments": "Proje belgeleri",
+    "projectDocumentsTitle": "İspanya ve Meksika proje belgeleri: metrajlı keşif ve 1 ve 2 numaralı fiyat listeleri",
+    "docPresupuestoMediciones": "Metrajlı keşif",
+    "docCuadroPrecios1": "Fiyat listesi no. 1",
+    "docCuadroPrecios2": "Fiyat listesi no. 2"
   },
   "view": {
     "zoom": "Yakınlaştırma",
@@ -254,7 +255,7 @@
     "remove": "Kaldır",
     "document": "BELGE",
     "gegevens": "Bilgiler",
-    "termijnen": "Koşullar",
+    "termijnen": "Ödeme planı",
     "garanties": "Garantiler",
     "version": "SÜRÜM",
     "send": "Gönder",

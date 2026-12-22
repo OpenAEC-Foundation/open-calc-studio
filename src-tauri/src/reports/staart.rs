@@ -114,8 +114,15 @@ impl Cascade {
         let mut s = Stap::default();
         match si.row_type.as_str() {
             "staart_ak_oa" => {
-                let v = self.running.onderaanneming * pct;
-                s.bedrag = self.running.onderaanneming;
+                // Standaard alleen over de onderaanneming; bij "cumulatief"
+                // tellen de opslagen erboven mee (zie calculator.ts).
+                let base = if si.staart_basis.as_deref() == Some("cumulatief") {
+                    self.kp.onderaanneming + (self.cumulatief - self.start)
+                } else {
+                    self.running.onderaanneming
+                };
+                let v = base * pct;
+                s.bedrag = base;
                 s.onderaanneming = v;
                 s.post = v;
                 self.running.onderaanneming += v;
@@ -139,12 +146,14 @@ impl Cascade {
                 s.post = s.bedrag * pct;
             }
             "staart_afronding" => {
-                // Doelbedrag: precies op het gewenste excl-bedrag sluiten.
-                // Anders (vast bedrag of automatische stap): het bedrag dat
-                // de app al op de regel heeft gezet.
-                s.post = match si.staart_doelbedrag {
-                    Some(doel) => doel - self.cumulatief,
-                    None => si.total,
+                // Zelfde volgorde als de app: een vast bedrag gaat voor.
+                // Daarna het doelbedrag (precies op het gewenste excl-bedrag
+                // sluiten); anders (automatische stap) het bedrag dat de app
+                // al op de regel heeft gezet.
+                s.post = match (si.staart_vast_bedrag, si.staart_doelbedrag) {
+                    (Some(vast), _) => vast,
+                    (None, Some(doel)) => doel - self.cumulatief,
+                    (None, None) => si.total,
                 };
             }
             _ => {}
@@ -184,6 +193,26 @@ mod tests {
     }
 
     #[test]
+    fn ak_oa_telt_opslagen_erboven_alleen_mee_op_keuze() {
+        let its = items(serde_json::json!([
+            { "id": "a", "rowType": "regel", "parentId": null, "total": 1000.0, "resourceType": "arbeid" },
+            { "id": "o", "rowType": "regel", "parentId": null, "total": 1000.0, "resourceType": "onderaannemer" },
+            { "id": "s1", "rowType": "staart_abk", "parentId": null, "staartPercentage": 6.0 },
+            { "id": "s2", "rowType": "staart_ak_oa", "parentId": null, "staartPercentage": 10.0 },
+            { "id": "s3", "rowType": "staart_ak_oa", "parentId": null, "staartPercentage": 10.0, "staartBasis": "cumulatief" },
+        ]));
+        let kp = kostprijs_kolommen(&its);
+        let mut zonder = Cascade::new(kp, kp.totaal());
+        zonder.apply(&its[2]);
+        assert!((zonder.apply(&its[3]).bedrag - 1000.0).abs() < 1e-9);
+        let mut met = Cascade::new(kp, kp.totaal());
+        met.apply(&its[2]);
+        let s = met.apply(&its[4]);
+        assert!((s.bedrag - 1060.0).abs() < 1e-9);
+        assert!((s.post - 106.0).abs() < 1e-9);
+    }
+
+    #[test]
     fn vlakke_staart_rekent_over_de_kostprijs() {
         let its = items(serde_json::json!([
             { "id": "a", "rowType": "regel", "parentId": null, "total": 1000.0, "resourceType": "arbeid" },
@@ -209,6 +238,20 @@ mod tests {
         let mut c = Cascade::new(kp, kp.totaal());
         assert!((c.apply(&its[1]).post - 50.0).abs() < 1e-9);
         assert!((c.apply(&its[2]).post + 3.5).abs() < 1e-9);
+    }
+
+    #[test]
+    fn afronding_vast_bedrag_gaat_voor_doelbedrag() {
+        // Beide gezet: de app rekent met het vaste bedrag.
+        let its = items(serde_json::json!([
+            { "id": "a", "rowType": "regel", "parentId": null, "total": 800.0, "resourceType": "arbeid" },
+            { "id": "b", "rowType": "staart_afronding", "parentId": null,
+              "staartVastBedrag": 7.5, "staartDoelbedrag": 850.0, "total": 7.5 },
+        ]));
+        let kp = kostprijs_kolommen(&its);
+        let mut c = Cascade::new(kp, kp.totaal());
+        assert!((c.apply(&its[1]).post - 7.5).abs() < 1e-9);
+        assert!((c.cumulatief - 807.5).abs() < 1e-9);
     }
 
     #[test]

@@ -3,7 +3,7 @@
 use openaec_layout::*;
 use std::path::Path;
 
-use super::{CostItem, OfferteReportRequest, OfferteSection};
+use super::{BetalingsTermijn, CostItem, OfferteReportRequest, OfferteSection, OfferteSectionItem};
 
 #[derive(Debug, Clone)]
 struct BriefhoofdCallback {
@@ -51,21 +51,73 @@ fn small_style() -> ParagraphStyle {
     }
 }
 
+/// Contentgebied van de offerte. `Rect.y` is de bovenkant (top-left
+/// coördinaten): de inhoud begint op de bovenmarge, onder het briefhoofd.
+fn content_rect(page: Size) -> Rect {
+    let margin_left: Pt = Mm(55.0).into();
+    let margin_right: Pt = Mm(25.0).into();
+    let margin_top: Pt = Mm(40.0).into();
+    let margin_bottom: Pt = Mm(25.0).into();
+    Rect::new(
+        margin_left, margin_top,
+        Pt(page.width.0 - margin_left.0 - margin_right.0),
+        Pt(page.height.0 - margin_top.0 - margin_bottom.0),
+    )
+}
+
+/// Regel van één betalingstermijn; het percentage in de notatie van de
+/// rapporttaal ("12,5%", "12.5%", "12,5 %").
+fn payment_term_line(request: &OfferteReportRequest, index: usize, term: &BetalingsTermijn) -> String {
+    let nf = &request.number_format;
+    let pct = nf.percent.replace("{{n}}", &nf.pct_value(term.percentage));
+    format!("{}. {} — {}", index + 1, term.beschrijving, pct)
+}
+
+/// Voorwaarden plus de geldigheid. De geldigheid staat er altijd, ook als
+/// de tekst van de voorwaarden leeg is.
+fn build_conditions(request: &OfferteReportRequest, flowables: &mut Vec<Box<dyn Flowable>>) {
+    flowables.push(Box::new(Spacer::from_mm(8.0)));
+    if !request.offerte.voorwaarden.is_empty() {
+        flowables.push(Box::new(Paragraph::new(request.lbl("offerte.conditions", "Voorwaarden"), section_title_style())));
+        for line in request.offerte.voorwaarden.lines() {
+            flowables.push(Box::new(Paragraph::new(line, body_style())));
+        }
+    }
+    flowables.push(Box::new(Paragraph::new(
+        &request.lbl_fmt(
+            "offerte.validity",
+            "Deze offerte is {{days}} dagen geldig.",
+            &[("days", &request.offerte.geldigheid.to_string())],
+        ),
+        ParagraphStyle { bold: true, ..body_style() },
+    )));
+}
+
+/// Eén offertesectie. "Opties" heeft dezelfde invoer als een technische
+/// sectie (onderdeel, omschrijving, afbeelding) en drukt ook zo af.
+fn build_section(request: &OfferteReportRequest, section: &OfferteSection, flowables: &mut Vec<Box<dyn Flowable>>) {
+    match section.section_type.as_str() {
+        "technisch" | "opties" => build_technical_section(request, section, flowables),
+        "meerwerk" => build_meerwerk_section(request, section, flowables),
+        "opdrachtgever" => build_opdrachtgever_section(section, flowables),
+        "vrij" => build_vrij_section(section, flowables),
+        _ => {}
+    }
+}
+
+/// Introtekst van een sectie, per regel een alinea; niets als hij leeg is.
+fn push_intro(section: &OfferteSection, flowables: &mut Vec<Box<dyn Flowable>>) {
+    for line in section.begeleidende_tekst.lines().filter(|l| !l.trim().is_empty()) {
+        flowables.push(Box::new(Paragraph::new(line, body_style())));
+    }
+}
+
 pub fn generate_bytes(request: &OfferteReportRequest) -> Result<Vec<u8>, String> {
     let fonts = shared_font_registry();
     super::fonts::register_layout_fonts(&fonts)?;
 
     let page = super::generator::page_size_for(&request.page_size, "portrait");
-    let margin_left: Pt = Mm(55.0).into();
-    let margin_right: Pt = Mm(25.0).into();
-    let margin_top: Pt = Mm(40.0).into();
-    let margin_bottom: Pt = Mm(25.0).into();
-
-    let frame = Frame::new(Rect::new(
-        margin_left, margin_bottom,
-        Pt(page.width.0 - margin_left.0 - margin_right.0),
-        Pt(page.height.0 - margin_top.0 - margin_bottom.0),
-    ));
+    let frame = Frame::new(content_rect(page));
 
     let briefhoofd_bytes = request.briefhoofd_path.as_ref().and_then(|p| std::fs::read(p).ok());
     let callback = BriefhoofdCallback { image_bytes: briefhoofd_bytes };
@@ -85,13 +137,7 @@ pub fn generate_bytes(request: &OfferteReportRequest) -> Result<Vec<u8>, String>
 
     // Sections
     for section in &request.offerte.secties {
-        match section.section_type.as_str() {
-            "technisch" => build_technical_section(request, section, &mut flowables),
-            "meerwerk" => build_meerwerk_section(request, section, &mut flowables),
-            "opdrachtgever" => build_opdrachtgever_section(section, &mut flowables),
-            "vrij" => build_vrij_section(section, &mut flowables),
-            _ => {}
-        }
+        build_section(request, section, &mut flowables);
     }
 
     // Total price
@@ -103,7 +149,7 @@ pub fn generate_bytes(request: &OfferteReportRequest) -> Result<Vec<u8>, String>
         flowables.push(Box::new(Paragraph::new(request.lbl("offerte.paymentTerms", "Betalingstermijnen"), section_title_style())));
         for (i, term) in request.offerte.betalingstermijnen.iter().enumerate() {
             flowables.push(Box::new(Paragraph::new(
-                &format!("{}. {} — {}%", i + 1, term.beschrijving, term.percentage), body_style(),
+                &payment_term_line(request, i, term), body_style(),
             )));
             if !term.toelichting.is_empty() {
                 flowables.push(Box::new(Paragraph::new(&term.toelichting, small_style())));
@@ -126,21 +172,7 @@ pub fn generate_bytes(request: &OfferteReportRequest) -> Result<Vec<u8>, String>
     }
 
     // Conditions
-    if !request.offerte.voorwaarden.is_empty() {
-        flowables.push(Box::new(Spacer::from_mm(8.0)));
-        flowables.push(Box::new(Paragraph::new(request.lbl("offerte.conditions", "Voorwaarden"), section_title_style())));
-        for line in request.offerte.voorwaarden.lines() {
-            flowables.push(Box::new(Paragraph::new(line, body_style())));
-        }
-        flowables.push(Box::new(Paragraph::new(
-            &request.lbl_fmt(
-                "offerte.validity",
-                "Deze offerte is {{days}} dagen geldig.",
-                &[("days", &request.offerte.geldigheid.to_string())],
-            ),
-            ParagraphStyle { bold: true, ..body_style() },
-        )));
-    }
+    build_conditions(request, &mut flowables);
 
     // Signature
     flowables.push(Box::new(Spacer::from_mm(12.0)));
@@ -200,9 +232,7 @@ fn build_cover(request: &OfferteReportRequest, flowables: &mut Vec<Box<dyn Flowa
 fn build_technical_section(request: &OfferteReportRequest, section: &OfferteSection, flowables: &mut Vec<Box<dyn Flowable>>) {
     flowables.push(Box::new(Spacer::from_mm(6.0)));
     flowables.push(Box::new(Paragraph::new(&section.titel, section_title_style())));
-    if !section.begeleidende_tekst.is_empty() {
-        flowables.push(Box::new(Paragraph::new(&section.begeleidende_tekst, body_style())));
-    }
+    push_intro(section, flowables);
     if section.items.is_empty() { return; }
 
     let headers = vec![
@@ -250,6 +280,7 @@ fn build_meerwerk_section(request: &OfferteReportRequest, section: &OfferteSecti
     let nf = &request.number_format;
     flowables.push(Box::new(Spacer::from_mm(6.0)));
     flowables.push(Box::new(Paragraph::new(&section.titel, section_title_style())));
+    push_intro(section, flowables);
     if section.items.is_empty() { return; }
 
     let headers = vec![
@@ -287,21 +318,29 @@ fn build_meerwerk_section(request: &OfferteReportRequest, section: &OfferteSecti
 fn build_opdrachtgever_section(section: &OfferteSection, flowables: &mut Vec<Box<dyn Flowable>>) {
     flowables.push(Box::new(Spacer::from_mm(6.0)));
     flowables.push(Box::new(Paragraph::new(&section.titel, section_title_style())));
+    push_intro(section, flowables);
     for item in &section.items {
-        flowables.push(Box::new(Paragraph::new(
-            &format!("• {} — {}", item.onderdeel, item.omschrijving), body_style(),
-        )));
+        flowables.push(Box::new(Paragraph::new(&item_line(item), body_style())));
     }
 }
 
 fn build_vrij_section(section: &OfferteSection, flowables: &mut Vec<Box<dyn Flowable>>) {
     flowables.push(Box::new(Spacer::from_mm(6.0)));
     flowables.push(Box::new(Paragraph::new(&section.titel, section_title_style())));
-    if !section.begeleidende_tekst.is_empty() {
-        flowables.push(Box::new(Paragraph::new(&section.begeleidende_tekst, body_style())));
-    }
+    push_intro(section, flowables);
     for item in &section.items {
-        flowables.push(Box::new(Paragraph::new(&format!("• {}", item.onderdeel), body_style())));
+        flowables.push(Box::new(Paragraph::new(&item_line(item), body_style())));
+    }
+}
+
+/// Opsommingsregel "• onderdeel — omschrijving"; zonder omschrijving alleen
+/// het onderdeel.
+fn item_line(item: &OfferteSectionItem) -> String {
+    let desc = item.omschrijving.split_whitespace().collect::<Vec<_>>().join(" ");
+    if desc.is_empty() {
+        format!("• {}", item.onderdeel)
+    } else {
+        format!("• {} — {}", item.onderdeel, desc)
     }
 }
 
@@ -437,6 +476,71 @@ mod tests {
             assert_eq!(&pdf[0..4], b"%PDF");
             assert!(crate::reports::fonts::text_operations(&pdf) > 5, "offerte PDF has no text (issue #99)");
         }
+    }
+
+    #[test]
+    fn inhoud_begint_onder_het_briefhoofd() {
+        // De bovenkant van het contentgebied ligt op de bovenmarge (40 mm),
+        // niet op de ondermarge (25 mm).
+        let page = crate::reports::generator::page_size_for("A4", "portrait");
+        let rect = content_rect(page);
+        let top: Pt = Mm(40.0).into();
+        let bottom: Pt = Mm(25.0).into();
+        assert!((rect.y.0 - top.0).abs() < 0.01, "y = {}", rect.y.0);
+        assert!((rect.y.0 + rect.height.0 - (page.height.0 - bottom.0)).abs() < 0.01);
+    }
+
+    #[test]
+    fn percentage_van_termijn_volgt_de_rapporttaal() {
+        let mut req = request(serde_json::json!({}));
+        req.offerte.betalingstermijnen[0].percentage = 12.5;
+        let term = req.offerte.betalingstermijnen[0].clone();
+        assert_eq!(payment_term_line(&req, 0, &term), "1. Oplevering — 12,5%");
+        req.offerte.betalingstermijnen[0].percentage = 100.0;
+        let term = req.offerte.betalingstermijnen[0].clone();
+        assert_eq!(payment_term_line(&req, 0, &term), "1. Oplevering — 100%");
+    }
+
+    #[test]
+    fn geldigheid_blijft_zonder_voorwaarden() {
+        let mut req = request(serde_json::json!({}));
+        let mut with_text: Vec<Box<dyn Flowable>> = Vec::new();
+        build_conditions(&req, &mut with_text);
+        // witruimte, kop, één regel voorwaarden, geldigheid
+        assert_eq!(with_text.len(), 4);
+        req.offerte.voorwaarden = String::new();
+        let mut without: Vec<Box<dyn Flowable>> = Vec::new();
+        build_conditions(&req, &mut without);
+        // witruimte en geldigheid
+        assert_eq!(without.len(), 2);
+    }
+
+    fn section(section_type: &str) -> OfferteSection {
+        serde_json::from_value(serde_json::json!({
+            "titel": "Sectie", "type": section_type, "begeleidendeTekst": "Toelichting",
+            "items": [{ "onderdeel": "Zonwering", "omschrijving": "Screens\nop het zuiden", "isSelected": true }]
+        }))
+        .expect("OfferteSection parsen")
+    }
+
+    #[test]
+    fn secties_drukken_intro_en_omschrijving_af() {
+        let req = request(serde_json::json!({}));
+        // Opties: zoals technisch (witruimte, titel, intro, tabel).
+        let mut opties: Vec<Box<dyn Flowable>> = Vec::new();
+        build_section(&req, &section("opties"), &mut opties);
+        assert_eq!(opties.len(), 4);
+        // Meerwerk en opdrachtgever drukken de intro ook af.
+        for (kind, expected) in [("meerwerk", 4), ("opdrachtgever", 4), ("vrij", 4)] {
+            let mut flowables: Vec<Box<dyn Flowable>> = Vec::new();
+            build_section(&req, &section(kind), &mut flowables);
+            assert_eq!(flowables.len(), expected, "{kind}");
+        }
+        // Vrije sectie: de omschrijving staat achter het onderdeel.
+        assert_eq!(item_line(&section("vrij").items[0]), "• Zonwering — Screens op het zuiden");
+        let mut leeg = section("vrij");
+        leeg.items[0].omschrijving = String::new();
+        assert_eq!(item_line(&leeg.items[0]), "• Zonwering");
     }
 
     fn with_items(items: serde_json::Value) -> OfferteReportRequest {

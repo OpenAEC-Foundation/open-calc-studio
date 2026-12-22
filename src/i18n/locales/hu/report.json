@@ -217,5 +217,15 @@
     "totalOffer": "Ezeket a munkákat a következő áron tudjuk elvégezni: {{amount}}",
     "inclVatNote": "Az összeg tartalmazza az áfát ({{rate}}).{{taxName, tax:__optional__}}",
     "inclVatNoteMixed": "Az összeg tartalmazza az áfát.{{taxName, tax:__optional__}}"
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "Költségvetés felmértékkel",
+    "cuadroPrecios1": "1. számú árjegyzék",
+    "cuadroPrecios2": "2. számú árjegyzék",
+    "partial": "Részeredmény",
+    "chapterTotal": "Összesen: {{name}}",
+    "total": "Közvetlen költségek összesen",
+    "rest": "Egyéb költségek",
+    "itemTotal": "Tétel összesen"
   }
 }

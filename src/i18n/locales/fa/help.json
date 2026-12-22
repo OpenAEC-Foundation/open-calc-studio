@@ -33,5 +33,20 @@
   "welcomeTitle": "به Open Calc Studio خوش آمدید",
   "welcomeText": "تازه‌وارد هستید؟ یک تور کوتاه در حدود یک دقیقه نشان می‌دهد هر چیز کجاست. چیزی در برآورد شما تغییر نمی‌کند.",
   "welcomeLater": "می‌توانید تور را بعداً هم از {{help}} شروع کنید.",
-  "welcomeNo": "نه، ممنون"
+  "welcomeNo": "نه، ممنون",
+  "tutorialShow": "نشانم بده",
+  "tutorialStop": "توقف",
+  "tutorialElsewhere": "تمرین در برآورد تمرینی ادامه دارد.",
+  "tutorialBack": "بازگشت به برآورد تمرینی",
+  "tutorialEstimate": "برآورد تمرینی",
+  "tutorialsHeading": "تمرین",
+  "tutorialsTitle": "تمرین‌ها",
+  "tutorialsIntro": "مراحل را خودتان در یک برآورد تمرینی جداگانه انجام می‌دهید. چیزی در کار خودتان تغییر نمی‌کند. گیر کرده‌اید؟ {{show}} مرحله را برایتان انجام می‌دهد.",
+  "tutorialMinutes": "حدود {{n}} دقیقه",
+  "tutorialCompleted": "انجام شد",
+  "tutorialStart": "شروع",
+  "tutorialAgain": "دوباره",
+  "tutorialOffer": "ترجیح می‌دهید خودتان امتحان کنید؟ این صفحه به‌صورت تمرینی حدوداً {{n}} دقیقه‌ای هم موجود است.",
+  "tutorialOfferStart": "شروع تمرین",
+  "tutorialNext": "تمرین بعدی"
 }

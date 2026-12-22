@@ -1,4 +1,6 @@
+import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useMenuKeyboard } from '@/hooks/useMenuKeyboard';
 import { useAppStore } from '@/state/appStore';
 
 const ROW_COLOR_PRESETS: { nameKey: string; value: string | null }[] = [
@@ -24,9 +26,16 @@ interface Props {
 export function SubSheetRowContextMenu({ sheetId, rowIndex, x, y, onClose }: Props) {
   const { t } = useTranslation('grid');
   const setRowColor = useAppStore((s) => s.setSubSheetRowColor);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const onMenuKeyDown = useMenuKeyboard(menuRef, onClose);
   return (
     <div
+      ref={menuRef}
       className="subsheet-row-menu"
+      role="menu"
+      tabIndex={-1}
+      aria-label={t('subsheet.rowColor')}
+      onKeyDown={onMenuKeyDown}
       style={{ left: x, top: y }}
       onMouseLeave={onClose}
     >
@@ -34,6 +43,7 @@ export function SubSheetRowContextMenu({ sheetId, rowIndex, x, y, onClose }: Pro
       {ROW_COLOR_PRESETS.map((c) => (
         <button
           key={c.nameKey}
+          role="menuitem"
           onClick={() => {
             setRowColor(sheetId, rowIndex, c.value);
             onClose();
@@ -41,6 +51,7 @@ export function SubSheetRowContextMenu({ sheetId, rowIndex, x, y, onClose }: Pro
         >
           <span
             className="swatch"
+            aria-hidden="true"
             style={{
               background: c.value ?? 'transparent',
               border: '1px solid var(--theme-border, #ccc)',

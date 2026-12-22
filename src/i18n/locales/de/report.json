@@ -217,5 +217,15 @@
     "totalOffer": "Wir können diese Arbeiten ausführen für: {{amount}}",
     "inclVatNote": "Dieser Betrag versteht sich inkl. {{taxName, tax:MwSt.}} ({{rate}}).",
     "inclVatNoteMixed": "Dieser Betrag versteht sich inkl. {{taxName, tax:MwSt.}}"
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "Kostenanschlag mit Aufmaß",
+    "cuadroPrecios1": "Preisliste Nr. 1",
+    "cuadroPrecios2": "Preisliste Nr. 2",
+    "partial": "Teilergebnis",
+    "chapterTotal": "Summe {{name}}",
+    "total": "Summe direkte Kosten",
+    "rest": "Sonstige Kosten",
+    "itemTotal": "Summe Position"
   }
 }

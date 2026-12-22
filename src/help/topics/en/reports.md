@@ -2,7 +2,7 @@
 title: Reports, printing and PDF
 section: reports
 order: 10
-keywords: print, pdf, report, printout, paper, a4, a3, landscape, portrait, logo, header, quotation for client, tender schedule, work description, language, measurement sheet
+keywords: print, pdf, report, printout, paper, a4, a3, landscape, portrait, logo, header, quotation for client, tender schedule, work description, language, measurement sheet, project documents, presupuesto, cuadro de precios, price list, spain, mexico
 ---
 
 Reports turn your estimate into documents for others: a contract sum for the client, a work description without amounts, a tender schedule or a measurement sheet. You choose the kind of report, check it on screen, and print it or save it as a PDF.
@@ -28,12 +28,24 @@ When the estimate has variants, the report shows only the chosen variant. See [V
 
 **Progress** and **Certificate** are about one term from [Execution: record the work per term](help:execution). In the bar above the report you choose the term. For **Progress**, tick **At contract sum level** to show the amounts with the markups instead of in direct costs; with that report open, **Excel Export** saves it as an Excel file with the same lines and amounts. The lines of the certificate are explained in [Payment certificate for a term](help:execution-certificate).
 
+### Project documents for Spain and Mexico
+
+When the estimate's country is Spain or Mexico, the **Project** group has the button **Project documents**. It opens a list:
+
+| Document | What it shows |
+| --- | --- |
+| **Estimate and measurements** (*Presupuesto y mediciones*) | Per chapter each item with its long text, its measurement lines, quantity, price and amount, the chapter totals and the total direct costs |
+| **Price list no. 1** (*Cuadro de precios nº 1*) | The unit price of each item in figures and in words, in Spanish |
+| **Price list no. 2** (*Cuadro de precios nº 2*) | The unit price of each item split into labour, equipment, materials and the rest |
+
+Price list no. 2 splits the price over the item's quantity. An item without a quantity shows only its total.
+
 ## Options
 
 In the **Display** group:
 
 - **A4**, **A3**, **Letter** or **Tabloid**, and **Portrait** or **Landscape**, set the paper.
-- **Logos** sets the logo on the left and right of the header: the default logo or your own.
+- **Logos** sets your own logos (PNG, JPG or WebP). The right logo appears top right on every report; the left logo only appears on Bouw 1. The logos are saved with the estimate. With the gear in the window you can also use them for new estimates.
 - **Properties** opens the report properties.
 
 In **Report properties** you choose:

@@ -92,6 +92,8 @@ The bar at the bottom shows the number of rows, the active cell and the total. W
 
 Press `F1` anywhere, click **Help** in the title bar, or choose **File › Help**. New here? Click **Take the tour** at the top of the help page. In about a minute it walks you along the screen and shows where everything is. A new installation offers the tour when it first starts.
 
+Rather try it yourself? Under **Practice** in the contents of the help are tutorials in which you do the steps yourself, in a separate practice estimate. Nothing changes in your own work, and **Show me** does a step for you when you are stuck.
+
 Type a word in the search box at the top; the results show help topics and also buttons. Choose **Show where this button is** to have the help point the button out in the app.
 
 Next step: [Your first estimate](#your-first-estimate).
@@ -247,7 +249,7 @@ The labour per unit decides how a calculation line is calculated:
 | without a norm, or with labour per unit | Count × (price + labour per unit) |
 | with a norm, without labour | Count × norm ÷ capacity × price |
 
-With a norm and a rate group, the labour per unit is norm ÷ capacity × rate of the group. Without a norm a line keeps its own labour, even when the group rate changes. That labour comes from an import, the sample estimate or the **Labour per unit** field in [Guided estimate](#guided-estimate). An empty capacity counts as 1.
+With a norm and a rate group, the labour per unit is norm ÷ capacity × rate of the group. Without a norm a line keeps its own labour, even when the group rate changes. That labour comes from an import or the **Labour per unit** field in [Guided estimate](#guided-estimate). An empty capacity counts as 1.
 
 An estimate item adds up the amounts of the lines below it. Without lines, or when they add up to nothing, it uses its own price: Count × price. The unit price of an item is amount ÷ count, so a different count on an item with lines only changes the unit price.
 
@@ -258,10 +260,10 @@ In the sample estimate, the item **Excavate building pit** (92 m³) has two line
 | Line | Calculation | Amount |
 |---|---|---|
 | Excavator, equipment | 18 h × € 80 | € 1,440.00 |
-| Groundworker, labour, group B, no norm | 14 h × € 60 own labour | € 840.00 |
+| Groundworker, labour, group A | 14 h × € 60 hourly wage of group A | € 840.00 |
 | The item | € 1,440 + € 840 | € 2,280.00 |
 
-The unit price of the item is € 2,280 ÷ 92 = € 24.78 per m³. The groundworker line has no norm, so it keeps its € 60, even when group B has a different rate.
+The unit price of the item is € 2,280 ÷ 92 = € 24.78 per m³. The groundworker line uses the hourly wage of group A. Change it under **Hours & markups** and this line changes with it.
 
 ### Columns in every display
 
@@ -286,7 +288,7 @@ UI-1 shows how a line is calculated from norm and capacity.
 | **Prod. rate** | Norm per unit, for example hours per m² | calculation line |
 | **Prod. cap.** | Capacity, which divides the norm | calculation line |
 | **Quantity** | Line: Count × norm ÷ capacity. Item: its count | item (changes the count) |
-| **Adj.** | V adjustable, A offer, N not adjustable, F fictitious | chapter |
+| **Adjustability** | V adjustable, A offer, N not adjustable, F fictitious | chapter |
 | **Price/resource** | Price per unit of the resource; on an item its own price | calculation line, item |
 | **Unit price** | Line: the amount of the line. Estimate item: amount ÷ count. Monitoring item: sum of its lines | — |
 | **Amount** | Item and chapter: sum of everything below; empty on a calculation line | — |
@@ -311,8 +313,8 @@ In UI-2 a chapter row only shows its number, codes and description; its totals a
 |---|---|---|
 | **Ch.** | Code of the top-level chapter | chapter. Type in Ch. on a paragraph row to change the paragraph's code |
 | **Paragraph** | Code of the paragraph | — |
-| **Price** | Price per unit; on an item its own price | calculation line, item |
-| **Norm** | Hours or consumption per unit | calculation line |
+| **Price** | Price per unit; on an item its own price. On a line with an hourly wage and no price of its own, the price is the hourly wage: an amount typed here becomes the line's own hourly wage | calculation line, item |
+| **Per unit** | The norm: hours or consumption per unit (e.g. 0.5 h/m²). When the line has a capacity from UI-1, this shows norm ÷ capacity. When it is empty on a labour line in m² (or another unit than hours) with an hourly wage, the wage does not count yet: fill in the hours per unit. Labour in hours with a wage gets 1 by itself; if the line already had a price, the app first asks whether it may go | calculation line |
 | **Hours** | Labour hours, see below | the **+** row |
 | **Hourly wage** | Group A, B or C (the cell also shows the amount, e.g. C · 82), your own amount per hour, or empty; group rates in [Hours and markups](#hours-and-markups) | calculation line |
 | **Labour** to **Subcontr.** | The amount, split by type | — |
@@ -344,13 +346,14 @@ On a calculation line, **Costs u/d** is the price plus the labour per unit. When
 | all other lines (Material, Equipment, Subcontractor or Provisional sum without a group; a norm without cost type or group, such as kg per m² from UI-1; Labour in m² without a norm) | empty |
 | item and the **+** row | sum of the hours below, within the active variant |
 
-On a calculation line or item you do not type hours: you change **Count** or **Norm**. On a chapter's **+** row you can type hours; the norms below are then scaled pro rata. How that works is in [Hours and markups](#hours-and-markups).
+On a calculation line or item you do not type hours: you change **Count** or **Per unit**. On a chapter's **+** row you can type hours; the norms below are then scaled pro rata. How that works is in [Hours and markups](#hours-and-markups).
 
 ### Why is my number like this?
 
 - **Hours on an item are not the count of the item.** An item of 28 m² with 6 labour hours below it shows 6 under Hours; the 28 is under Count.
-- **Typing a norm in UI-2** on a line without a cost type and without a rate group makes it Labour; the amount is then under Labour. If the line has a price, it calculates Count × norm × price.
+- **Typing Per unit in UI-2** on a line without a cost type and without a rate group makes it Labour; the amount is then under Labour. If the line has a price, it calculates Count × norm × price.
 - **Unit h does not make a line Labour by itself.** When you hire equipment by the hour, choose cost type **Equipment**. Choose **Labour** on a line in hours without a price and without a norm, and it gets rate group A and norm 1 and uses the rate of group A.
+- **Per unit differs from the norm in UI-1.** UI-1 has a Prod. cap. column next to the norm; the line calculates with norm ÷ capacity. UI-2 has no such column, so it shows the result: norm 1 and capacity 10 is 0.1 per unit. When you type a new number on such a line in UI-2, it first asks whether the capacity may go.
 - **Σ under Count.** The count of the item comes from its [measurement lines](#measurement-lines); the hours come from the calculation lines.
 
 ## Editing and undo
@@ -433,13 +436,21 @@ The lower table, **Markups**, builds the price from the direct costs. A new esti
 
 Type a percentage in the **%** column and press `Enter`; all totals follow at once. Every change can be undone with `Ctrl+Z`.
 
+#### Your own markups: name, order and base
+
+- **Name:** click the name of a markup and type a new one. Press `Enter` to keep it or `Esc` to cancel.
+- **Order:** drag a markup by the handle (⋮⋮) in front of its name, or select the handle and use the arrow keys. Markups are calculated from top to bottom, so the order can change the amounts. A markup stays in its own block: above or below **Cost price**. Rounding and VAT stay at the bottom.
+- **Base:** the grey amount in the **Basis** column is what the markup is calculated on. Click it to choose: the costs alone, or the costs plus the markups above. The list shows the amount for each. In Spain, for example, overheads and profit are both on the direct costs. The overheads on subcontracting are on the subcontracted part alone, unless you choose **With markups above**: then the amounts of the markups above are added to it.
+- **Add:** click **+ Markup on direct costs** (it becomes part of the cost price) or **+ Markup on cost price**, and type its name and percentage.
+- **Remove:** point at a markup and click the **×** behind its name.
+
 #### Rounding and a fixed final amount
 
 On the rounding row, choose a step (for example to 100) to round the total excluding VAT automatically, or type a fixed rounding amount. You can also type the final amount you want on the **Total excl. VAT incl. markups:** row; the rounding then becomes the difference. Clear the field to go back to automatic rounding.
 
 #### Two VAT rates
 
-Normally everything falls under the high rate. To put work under the low rate, right-click those rows in the grid and choose **Low VAT rate**; the base of the low rate is then calculated for you. You can also type the base yourself next to the low VAT row. If the country of the project has no reduced rate for construction, the low row is greyed out and says why.
+Normally everything falls under the high rate. To put work under the low rate, right-click those rows in the grid and choose **Low VAT rate**; the base of the low rate is then calculated for you. You can also type the base yourself next to the low VAT row. If the country of the project has no reduced rate for construction, there is no low row. Only when rows are still marked low does it stay, greyed out, and say why.
 
 ### Where the total shows
 
@@ -491,6 +502,21 @@ You can also do this through **File › Import**, under **Price library**.
 
 This changes all prices in the estimate: price per resource, material and labour. Markup percentages stay the same, and you can undo the change.
 
+### Work out an element with a cost recipe
+
+A cost recipe works out the cost of one building element from its dimensions, for example a timber joist floor or a pile.
+
+1. Put the cursor in the chapter where the item should go.
+2. On the **Budget** tab, click **Cost recipe**.
+3. Choose a recipe and fill in the dimensions. The cost breakdown follows as you type.
+4. Click **Place in estimate**. You get one estimate item with the lines of the recipe below it, as one undo step. After that they are ordinary lines.
+
+To compare designs, click **Add these dimensions as a variant** for each set of dimensions. The list shows them in order of cost. **Place variants as estimate variants** gives each one its own variant in the estimate.
+
+A line marked with * uses an indicative value: a price or labour norm from the recipe, or a reference price from the library. Enter your own price in the price library. The included recipes calculate in euros; if the estimate uses another currency, the dialog says so. The recipe works out cost only; it does not check whether a design is strong enough.
+
+Under **Own recipes** you can import a recipe as a JSON file and export one. The same file works in the library, the calculation service and the MCP server.
+
 To check whether a newer catalogue has other prices, see [Price sources and updates](#price-sources-and-updates).
 
 ## Measurement lines
@@ -513,13 +539,37 @@ Measurement lines belong to an estimate item or a monitoring item. They are avai
 - A line with one filled field counts that number as typed.
 - Type a negative number for a deduction, such as a window opening in a wall.
 - The **Total** of all lines becomes the quantity of the item.
-- Under **Shape** you can choose a triangle, circle, cylinder and other shapes. The shape is multiplied by the count; for round shapes the diameter goes under **Length**.
+- Under **Line type** you can choose a triangle, circle, cylinder and other shapes. The shape is multiplied by the count; for round shapes the diameter goes under **Length**.
 - Type a line formula such as `=a*b*c/2` in the description, where a is the count, b the length, c the width and d the height.
-- Type `=` in a field and click a field of this or another item to refer to it.
+- Type `=` in a field to calculate with other lines or items; see below.
 
 You can paste a block from Excel into the lines: the columns are read as description, count, length, width and height.
 
 If you change the item quantity by hand, a warning shows that it differs from the total of the lines. Click **Use total** to take the total again.
+
+### Surcharge, such as cutting waste
+
+To add a percentage on top of the lines, such as 10% cutting waste on floor joists, use a surcharge line.
+
+1. Add a new line below the others.
+2. Click the **Line type** button before the description and choose **Surcharge %**.
+3. **Count** defaults to 10%. To change it to 20%, type `20` or `20%`.
+
+The line adds that percentage of all regular lines above it. A deduction, such as an opening, is subtracted first. For `10 % of 44.00 m`, the result is 4.40. If the lines above total zero, the surcharge is zero too. It updates when you change a line above. Subtotals and other surcharge lines do not count, so 10% cutting waste and 5% overlap are both taken over the same total.
+
+### Calculate with other lines
+
+Type `=` in a field and click what you want to use. The reference appears in brackets in the field and follows its source when that changes.
+
+| You click | In the field | Meaning |
+|---|---|---|
+| a field of this item | `[R1.L]` | the length of line 1 |
+| the **Partial** (result) of a line | `[R3]` | what line 3 adds up to |
+| another item | `[21.01.003]` | the quantity of that item |
+
+Drag across fields or partials to add them up: that gives `=SUM([R1]:[R3])`. Shift-click works too. Type `MIN` and `MAX` yourself. Empty fields and lines with only a description do not count.
+
+If the factor belongs to each line separately, use an own column instead. Click **+** in the header of the table, name the column, for example *Waste*, and fill in a factor per line, such as `1.1`. An own column multiplies the result of the line. An item has at most four own columns.
 
 ### Decimals
 
@@ -938,7 +988,7 @@ The panel is split into groups, and the group decides what happens with the file
 | **GAEB DA XML (.x83)** | German bills of quantities |
 | **XPWE / XC4** | Italian and Czech estimates; the source file is kept so you can export back to it |
 
-**Into the open estimate** adds to the estimate you have open. **GAEB offer (.x84)** puts bid prices into the open X83 bill of quantities, so open that one first.
+**Into the open estimate** adds to the estimate you have open. **GAEB offer (.x84)** puts bid prices into the open X83 bill of quantities, so open that one first. An imported X83 stays inside your estimate file; you need it for your own bid, see [Exporting files](#exporting-files).
 
 **Price library** keeps a price list on this computer for every estimate, without making an estimate: **Price list (Excel / CSV / JSON / BC3)**, **Price list (ZSX)** and **Price catalog (BMEcat/DICO)**. See [Price libraries](#price-libraries).
 
@@ -1013,10 +1063,22 @@ Use **File › Export** when someone else needs your estimate in their own progr
 | **Export tender schedule (.xlsx)** | An Excel workbook with the priced schedule, to send or to edit in Excel |
 | **CUF-XML** | The Dutch calculation exchange format, read by Ibis, Kraan, ArchiCalc and WpCalc. The recommended choice for exchange in the Netherlands |
 | **FIEBDC-3 (.bc3)** | The Spanish exchange format, with chapters, partidas and decompositions |
+| **GAEB bid (.x84)** | A priced bid for a German tender: your unit prices on the GAEB X83 bill of quantities you were sent |
 | **ÖNORM A 2063 (.onlv)** | The Austrian exchange format, with Leistungsgruppen, sub-groups and positions |
 | **IBIS-TRAD XML** | Experimental: only the basic structure |
 | **RAW RSX** | Dutch civil engineering (CROW GWW); limited |
 | **WPCalc (.calc)** | A WPCalc database for exchange with WpCalc. Only in the desktop app |
+
+### A GAEB bid (.x84)
+
+A German tender comes as a GAEB X83 file. Import it with **File › Import › GAEB DA XML**, price the items, then choose **GAEB bid (.x84)**. Open Calc Studio keeps the X83 in your estimate file, so the bid gets exactly its item numbers, order and structure.
+
+- Before the export, a window shows the bidder: your company from **Project details** or **Preferences**. Check it and click **Export bid**, or **Change** to adjust it. A GAEB bid must name the company, address, postal code and city; when one of them is missing, the window asks for it. What you fill in is kept with your company details. Below that, the window lists what to check, such as items without a price, before you click **Export bid**.
+- Your markups (overheads, profit, rounding) are spread over the unit prices. A GAEB bid has unit prices only.
+- Alternatives, contingency items without total and omitted items get a price, but do not count in the bid total.
+- Items without a price are in the bid without a price; the message after the export lists them.
+- Markup items (Zuschlagspositionen) get their base amount, but no markup rate.
+- An estimate imported before this option existed has no X83 inside. The export then asks you to choose the X83 file.
 
 When the estimate was imported from an XPWE or XC4 file, an extra option **Back to XPWE** or **Back to XC4** appears. It writes the supported changes back into the source file.
 
@@ -1101,12 +1163,24 @@ When the estimate has variants, the report shows only the chosen variant. See [V
 
 **Progress** and **Certificate** are about one term from [Execution: record the work per term](#execution-record-the-work-per-term). In the bar above the report you choose the term. For **Progress**, tick **At contract sum level** to show the amounts with the markups instead of in direct costs; with that report open, **Excel Export** saves it as an Excel file with the same lines and amounts. The lines of the certificate are explained in [Payment certificate for a term](#payment-certificate-for-a-term).
 
+#### Project documents for Spain and Mexico
+
+When the estimate's country is Spain or Mexico, the **Project** group has the button **Project documents**. It opens a list:
+
+| Document | What it shows |
+| --- | --- |
+| **Estimate and measurements** (*Presupuesto y mediciones*) | Per chapter each item with its long text, its measurement lines, quantity, price and amount, the chapter totals and the total direct costs |
+| **Price list no. 1** (*Cuadro de precios nº 1*) | The unit price of each item in figures and in words, in Spanish |
+| **Price list no. 2** (*Cuadro de precios nº 2*) | The unit price of each item split into labour, equipment, materials and the rest |
+
+Price list no. 2 splits the price over the item's quantity. An item without a quantity shows only its total.
+
 ### Options
 
 In the **Display** group:
 
 - **A4**, **A3**, **Letter** or **Tabloid**, and **Portrait** or **Landscape**, set the paper.
-- **Logos** sets the logo on the left and right of the header: the default logo or your own.
+- **Logos** sets your own logos (PNG, JPG or WebP). The right logo appears top right on every report; the left logo only appears on Bouw 1. The logos are saved with the estimate. With the gear in the window you can also use them for new estimates.
 - **Properties** opens the report properties.
 
 In **Report properties** you choose:
@@ -1308,12 +1382,12 @@ The Review center checks the variant you are working in, including rows that are
 | **PDF source identity unverified** | Check | Imported measurements could not be matched to the drawing for certain. Compare drawing and revision. |
 | **External Excel reference not checked** | Info | Just a reminder that the Excel file outside the estimate was not looked at. |
 
-Errors come first in the list, then checks, then information.
+Issues are grouped by kind under one heading, with the count behind it. Errors come first, then checks, then information. Each row shows the quantity in the estimate, the value from the source and the difference between them; the difference is only shown when both use the same unit.
 
 ### Working through the issues
 
-1. Use the buttons **All**, **Prices**, **Sources** and **Units** to narrow the list.
-2. Click an issue. On the right you see what is wrong, the row, its current quantity and, for source issues, the value of the source and the [quantity origin](#where-a-quantity-comes-from).
+1. Narrow the list by clicking **All**, **Prices**, **Sources** or **Units** at the top. The number below is the count of issues; **Rows affected** tells how many estimate rows have at least one issue.
+2. Click a row in the table. On the right you see what is wrong, which row it is about and, for source issues, which source the quantity comes from (see [quantity origin](#where-a-quantity-comes-from)).
 3. Click **Show row** to jump to that row in the estimate and fix it there.
 4. Click **Back to review center** in the bar above the estimate to return to the list.
 
@@ -1321,7 +1395,7 @@ When you have fixed a row, its issue disappears from the list by itself.
 
 ### Other checks from here
 
-At the top of the Review center you also find **Review price updates**, to read a newer version of a price catalogue and choose which price changes to take over; prices you changed yourself are kept (see [Price libraries](#price-libraries)), and **Compare source revisions**, to compare an old and a new version of a drawing or model and see which linked rows change.
+At the top right of the Review center you also find **Review price updates**, to read a newer version of a price catalogue and choose which price changes to take over; prices you changed yourself are kept (see [Price libraries](#price-libraries)), and **Compare source revisions**, to compare an old and a new version of a drawing or model and see which linked rows change.
 
 ## The estimating assistant
 
@@ -1427,6 +1501,11 @@ Open **Preferences** at the bottom of the navigation on the left, through **File
 - **Theme**: **System** follows the light or dark setting of your computer. You can also choose **Light**, **Dark**, **Blueprint**, **High contrast dark** or **High contrast light**.
 - **Show the chat button at the bottom right**: switch this off if you do not use the assistant. It stays available in **Prompt & Estimate** (see [The estimating assistant](#the-estimating-assistant)).
 
+**Company**
+
+- Your own company: name, address, postal code, city, phone and email. Every new estimate starts with these details. Reports and exchange files, such as a GAEB bid, use them.
+- **Remember changes made in Project details for new estimates** (on by default): when you change your company in an estimate, that becomes the company here too. Switch it off when you sometimes make an estimate for another company.
+
 **About** shows the version number, which is useful when you report a problem.
 
 To make everything larger or smaller, use the zoom in the status bar; see [Finding your way](#finding-your-way-views-workspaces-and-zoom).
@@ -1442,6 +1521,12 @@ The country sets the price library, the currency and the VAT of this estimate. Y
 **Currency** only changes how amounts are shown: amounts are not converted.
 
 In the same window you fill in the project name and number, the client and the report date, and the **Project key figures** such as the gross floor area. The number of decimal places for measurement lines is set under **Measurement sheet** in that window too (see [Measurement lines](#measurement-lines)).
+
+### Your company in one estimate
+
+In **Project details**, below **Contract**, is the **Your company** card. It starts closed. It shows the company of this estimate. A new estimate gets the company from **Preferences**. What you change here is also remembered for new estimates, unless you switched that off in **Preferences › Company**.
+
+When this estimate has no company, for example in a file from an older version, the card offers **Use the company from Preferences**.
 
 ## Signing in and OpenAEC Cloud
 

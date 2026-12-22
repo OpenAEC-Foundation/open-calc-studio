@@ -9,6 +9,8 @@ import { childElement, childElements, parseLiteXml, textContent, type XElement }
 import { a2063TextLines, a2063Unit } from './onlvImporter';
 import type { ImportResult } from './types';
 import type { CostItem, CostUnit } from '@/types/costModel';
+import { createDefaultItems } from '@/data/defaultBudget';
+import { planCountryChange } from '@/services/project/countryPlan';
 
 const value = (el: XElement | null, name: string): string => textContent(childElement(el, name)).trim();
 const number = (raw: string): number | null => {
@@ -43,7 +45,11 @@ const descriptionOf = (el: XElement): { summary: string; detail: string } => {
   return { summary, detail: detailLines.join(' ') === summary ? '' : detailLines.join('\n') };
 };
 
-export function importGaeb(xml: string): ImportResult {
+/** OZ zoals de importer hem als code schrijft: delen met punten, index er direct achter (#197). */
+export const gaebCode = (path: string[], item: XElement): string =>
+  [...path, item.attrs.RNoPart || ''].filter(Boolean).join('.') + (item.attrs.RNoIndex || '');
+
+export function importGaeb(xml: string, fileName?: string): ImportResult {
   const root = parseLiteXml(xml);
   if (root.name !== 'GAEB') throw new Error(uiText("diagnostics.gaebImporter.notAGAEBDAXMLFile", "Not a GAEB DA XML file."));
   const award = childElement(root, 'Award');
@@ -60,6 +66,9 @@ export function importGaeb(xml: string): ImportResult {
   let missingDescription = 0;
   let missingQuantity = 0;
   const unknownUnits = new Set<string>();
+  const references: Record<string, string> = {};
+  /** Alternatieven, Bedarfspositionen ohne GB en vervallen posten (knownbug 77). */
+  const outsideTotal: string[] = [];
   const walk = (part: XElement, parentId: string | null, path: string[], depth: number): void => {
     if (depth > 30) throw new Error(uiText("diagnostics.gaebImporter.theGAEBBillOfQuantitiesHasMore", "The GAEB bill of quantities has more than 30 hierarchy levels."));
     for (const child of part.children) {
@@ -75,7 +84,9 @@ export function importGaeb(xml: string): ImportResult {
         if (nested) walk(nested, chapter.id, [...path, code], depth + 1);
       } else if (child.name === 'Itemlist') {
         for (const item of childElements(child, 'Item')) {
-          const code = [...path, item.attrs.RNoPart || ''].filter(Boolean).join('.');
+          const code = gaebCode(path, item);
+          const alnSerNo = value(item, 'ALNSerNo');
+          if (value(item, 'Provis') === 'WithoutTotal' || (alnSerNo && Number(alnSerNo) !== 0) || value(item, 'NotAppl') === 'Yes') outsideTotal.push(code);
           const { summary, detail } = descriptionOf(item);
           if (!summary) missingDescription++;
           const quantity = number(value(item, 'Qty'));
@@ -83,7 +94,7 @@ export function importGaeb(xml: string): ImportResult {
           const price = number(value(item, 'UP'));
           const qu = unit(value(item, 'QU'));
           if (!qu.known) unknownUnits.add(qu.unit);
-          builder.add({
+          const post = builder.add({
             rowType: 'begrotingspost', parentId, depth, code,
             description: summary || `GAEB-positie ${code}`,
             notes: detail,
@@ -91,6 +102,7 @@ export function importGaeb(xml: string): ImportResult {
             unitPrice: price ?? 0,
             materialPrice: price,
           });
+          references[post.id] = code;
         }
       }
     }
@@ -103,13 +115,31 @@ export function importGaeb(xml: string): ImportResult {
   if (missingDescription) warnings.push(uiText("diagnostics.gaebImporter.gaebItemsHadNoDescriptionCheckThem", "{{p0}} GAEB items had no description; check them after import.", { p0: missingDescription }));
   const unitWarning = unknownUnitsWarning(unknownUnits);
   if (unitWarning) warnings.push(unitWarning);
+  if (outsideTotal.length) warnings.push(uiText("diagnostics.gaebImporter.outsideTotal", "{{p0}} GAEB items are alternatives, contingency items without total or omitted items ({{p1}}). They count in the estimate total here; an X84 bid leaves them out of its total.", { p0: outsideTotal.length, p1: outsideTotal.length > 8 ? `${outsideTotal.slice(0, 8).join(', ')}, …` : outsideTotal.join(', ') }));
   if (missingQuantity) warnings.push(uiText("diagnostics.gaebImporter.gaebItemsHadNoQuantityCheckThem", "{{p0}} GAEB items had no quantity; check them after import.", { p0: missingQuantity }));
   warnings.push(uiText("diagnostics.gaebImporter.gaebSpecificAttachmentsAlternativesAndFreeText", "GAEB-specific attachments, alternatives and free-text fields were not fully preserved. Keep the source file."));
   const project = childElement(root, 'PrjInfo');
   const name = value(project, 'NamePrj') || value(childElement(boq, 'BoQInfo'), 'Name') || 'GAEB-bestek';
   // <Cur> is een ISO 4217-code; iets anders (oude "DM") valt terug op EUR.
   const currency = normalizeCurrencyCode(value(project, 'Cur') || value(childElement(award, 'AwardInfo'), 'Cur')) ?? 'EUR';
-  return { schedule: { name, projectName: name, currency }, items: builder.items, warnings, format: 'gaeb' };
+  // Het X83-bestek gaat mee in het project: daarop schrijft de X84-export de aanbieding (#197).
+  const gaebSource = phase === '83' ? { version: 1 as const, source: xml, fileName, references } : undefined;
+  // De staart van een nieuwe begroting, zodat er opslagen in te vullen zijn (#197). Opslagen
+  // op 0 %: een bestek zegt niets over jouw opslagen, en die komen in de X84-eenheidsprijzen.
+  // Btw volgens Duitsland (GAEB is de Duitse standaard); de valuta blijft die van het bestand.
+  const staart = createDefaultItems().map(item =>
+    item.staartPercentage !== null && item.rowType !== 'staart_btw' && item.rowType !== 'staart_btw_laag'
+      ? { ...item, staartPercentage: 0, quantity: 0 } : item);
+  const german = planCountryChange({ currency }, staart, 'DE', undefined);
+  return {
+    schedule: {
+      name, projectName: name, currency, country: 'DE',
+      uitvoeringskosten: 0, algemeneKosten: 0, winstRisico: 0,
+      ...(gaebSource ? { gaebSource } : {}),
+    },
+    items: [...builder.items, ...(german.items ?? staart)],
+    warnings, format: 'gaeb',
+  };
 }
 
 /** Apply an X84 offer to the already imported X83 BoQ, preserving its texts and quantities. */
@@ -129,7 +159,7 @@ export function applyGaebX84(xml: string, items: CostItem[]): { items: CostItem[
         if (nested) walk(nested, [...path, child.attrs.RNoPart || '']);
       } else if (child.name === 'Itemlist') {
         for (const item of childElements(child, 'Item')) {
-          const code = [...path, item.attrs.RNoPart || ''].filter(Boolean).join('.');
+          const code = gaebCode(path, item);
           const price = number(value(item, 'UP'));
           if (price === null) { withoutPrice++; continue; }
           if (price < 0) throw new Error(uiText("diagnostics.gaebImporter.gaebX84ContainsANegativePriceAt", "GAEB X84 contains a negative price at {{p0}}.", { p0: code }));

@@ -113,5 +113,34 @@
       "luecken_other": "{{count}} posiciones contienen huecos por rellenar (Ausschreiber-/Bieterlücken); aparecen como ____ en las notas."
     },
     "plannerTitle": "Importado de Open Planner Studio"
+  },
+  "costRecipe": {
+    "title": "Receta de costes",
+    "recipes": "Recetas",
+    "builtIn": "Incluidas",
+    "own": "Recetas propias",
+    "import": "Importar…",
+    "export": "Exportar",
+    "remove": "Quitar",
+    "dimensions": "Dimensiones",
+    "breakdown": "Desglose de costes",
+    "total": "Total",
+    "perUnit": "Por {{unit}}",
+    "hours": "Horas",
+    "indicative": "Valor orientativo: un precio o rendimiento de mano de obra de la receta, o un precio de referencia. Introduce tu propio precio en la biblioteca de precios del presupuesto.",
+    "otherCurrency": "Los precios de esta receta están en {{recipe}}; el presupuesto está en {{estimate}}. Introduce tus propios precios.",
+    "variants": "Variantes",
+    "addVariant": "Añadir estas dimensiones como variante",
+    "variant": "Variante",
+    "difference": "Diferencia",
+    "cheapest": "Más barata",
+    "invalid": "No válida",
+    "removeVariant": "Quitar la variante {{name}}",
+    "variantsHint": "Añade dos o más conjuntos de dimensiones para ver cuál cuesta menos.",
+    "standardVariant": "Medidas estándar",
+    "insert": "Poner en el presupuesto",
+    "insertVariants": "Poner las variantes como variantes del presupuesto",
+    "undoInsert": "Receta de costes: {{name}}",
+    "undoInsertVariants": "Receta de costes: {{name}}, {{count}} variantes"
   }
 }

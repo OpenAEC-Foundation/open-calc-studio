@@ -1,5 +1,13 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}}（UI-1 の除数）",
+    "dropDivisor": "この行は {{norm}} ÷ {{cap}} = {{unit}} 当たり {{shown}} で計算しています。除数 {{cap}} は UI-1 から来ています。新しい数値を入れると除数はなくなり、{{unit}} 当たり {{typed}} になります。続行しますか？"
+  },
+  "hourLine": {
+    "priceBecomesRate": "この行の価格は {{price}} でした。時間単位の労務として、時給（1時間あたり {{rate}}）が価格になり、{{column}} は 1 になります。続行しますか？",
+    "missingNorm": "{{unit}} あたりの時間を入力してください。そうすると時給が計算に入ります。"
+  },
   "sumBar": {
     "label": "計算",
     "hours": "{{n}} h",
@@ -31,7 +39,7 @@
     "hoeveelheid": "数量",
     "unit": "単位",
     "unitShort": "単位",
-    "verrekenbaar": "精算",
+    "verrekenbaar": "精算区分",
     "stelpostShort": "S",
     "normUnitPrice": "資源単価",
     "price": "価格",
@@ -40,7 +48,7 @@
     "total": "合計",
     "chapterCode": "章",
     "paragraph": "節",
-    "norm": "歩掛",
+    "perUnit": "単位当たり",
     "hours": "工数",
     "tarief": "時給",
     "labour": "労務費",
@@ -70,7 +78,7 @@
     "chapterCode": "章",
     "paragraph": "節",
     "price": "価格",
-    "norm": "歩掛",
+    "perUnit": "単位当",
     "hours": "工数",
     "tarief": "時給",
     "labour": "労務",
@@ -95,8 +103,8 @@
     "total": "金額\n計算行：= 単価\n管理項目：Σ 計算行の金額\n内訳項目：Σ 管理項目の金額\n章：Σ 下位項目の金額",
     "chapterCode": "章番号",
     "paragraph": "節番号",
-    "wpPrice": "単位あたり／資源あたりの価格",
-    "wpNorm": "歩掛",
+    "wpPrice": "単位あたり／資源あたりの価格。時給のある行では時給",
+    "wpNorm": "単位当たり（歩掛）\n行の単位当たりの時間または使用量",
     "wpHours": "工数（自動計算：個数 × 歩掛）",
     "wpTarief": "時給：グループ A、B、C（単価は「時間と加算」で設定）、または1時間あたりの金額を直接入力",
     "wpLabour": "労務費\nresourceType=arbeid の行の合計",
@@ -241,7 +249,18 @@
     "roundingOff": "なし",
     "roundingCustom": "手入力",
     "hoursAllFixed": "この章の時間（{{fixed}}）はすべて固定です。標準がないため、比例配分されません。時間は各行で変更してください。",
-    "hoursBelowFixed": "この章には標準なしの時間がすでに {{fixed}} 時間あります（例：独自の時給を持つ単位「時間」）。これらは比例配分されないため、{{fixed}} 以上を入力してください。"
+    "hoursBelowFixed": "この章には標準なしの時間がすでに {{fixed}} 時間あります（例：独自の時給を持つ単位「時間」）。これらは比例配分されないため、{{fixed}} 以上を入力してください。",
+    "dragTitle": "ドラッグまたは矢印キーで順序を変更",
+    "nameTitle": "加算の名前",
+    "baseTitle": "この加算の計算基準",
+    "addMarkup": "加算を追加",
+    "removeMarkup": "加算を削除",
+    "newMarkup": "新しい加算",
+    "baseWithAbove": "上の加算を含める",
+    "addMarkupDirect": "加算: 直接費",
+    "addMarkupCostPrice": "加算: 原価",
+    "baseOwnCosts": "直接費 (− 下請, 予備費)",
+    "baseWithoutAbove": "上の加算を含めない"
   },
   "undo": {
     "labourLine": "労務行を追加",
@@ -265,7 +284,10 @@
     "vatBaseSet": "課税標準の設定{{taxName, tax:__optional__}}",
     "finalAmountSet": "最終金額の設定",
     "roundingStep": "端数処理の単位",
-    "measurementLines": "数量明細行を編集"
+    "measurementLines": "数量明細行を編集",
+    "markupName": "加算の名前",
+    "markupBase": "加算の基準",
+    "markupOrder": "加算の順序"
   },
   "pdfLinkMissing": "PDF ソースの計測が見つかりません。最後に取得した数量を保持しています。計測を再リンクしてください。",
   "measurement": {
@@ -299,9 +321,15 @@
     "expressionHint": "行の式は =a*b*c/2 のように入力します: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "行の式 {{expression}}。下の行にも適用されます。クリックで変更、空にすると削除します。",
     "expressionContinued": "上と同じ行の式: {{expression}}。クリックするとこの行から変更します。",
-    "shape": "形状",
-    "shapeChoose": "形状を選択",
+    "shape": "行の種類",
+    "shapeChoose": "行の種類を選択",
     "shapeStandard": "標準",
+    "surcharge": "割増 %",
+    "surchargeFormula": "上の行の %",
+    "surchargeName": "割増",
+    "surchargeOf": "対象 {{base}}",
+    "surchargeZero": "上の合計は0です",
+    "surchargeBase": "上の通常行の合計",
     "shapeNote": "どの形状も数量が掛けられます。ø は直径です：{{length}} に入力してください。",
     "shapeWrongUnit": "{{unit}} になります。この項目は {{postUnit}} です",
     "shapeUnitConfirm": "この項目は {{from}} です。{{shape}} は {{to}} になります。単位を {{to}} に変更しますか？変更後は単価を確認してください。",

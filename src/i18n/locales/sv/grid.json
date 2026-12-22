@@ -1,5 +1,13 @@
 {
   "normHoursPer": "{{norm}} tim/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (divisor från UI-1)",
+    "dropDivisor": "Den här raden räknar med {{norm}} ÷ {{cap}} = {{shown}} per {{unit}}. Divisorn {{cap}} kommer från UI-1. Med det nya talet försvinner divisorn och det blir {{typed}} per {{unit}}. Fortsätta?"
+  },
+  "hourLine": {
+    "priceBecomesRate": "Den här raden hade priset {{price}}. Som arbete i timmar blir timlönen ({{rate}} per timme) priset, och {{column}} blir 1. Fortsätta?",
+    "missingNorm": "Fyll i hur många timmar per {{unit}}. Först då räknas timlönen."
+  },
   "sumBar": {
     "label": "Beräkning",
     "hours": "{{n}} tim",
@@ -31,7 +39,7 @@
     "hoeveelheid": "Mängd",
     "unit": "Enhet",
     "unitShort": "Enh.",
-    "verrekenbaar": "Regl.",
+    "verrekenbaar": "Reglerbarhet",
     "stelpostShort": "A",
     "normUnitPrice": "Pris/resurs",
     "price": "Pris",
@@ -40,7 +48,7 @@
     "total": "Totalt",
     "chapterCode": "Kap.",
     "paragraph": "Avsnitt",
-    "norm": "Norm",
+    "perUnit": "Per enhet",
     "hours": "Timmar",
     "tarief": "Timlön",
     "labour": "Arbetskostnad",
@@ -70,7 +78,7 @@
     "chapterCode": "kap",
     "paragraph": "avsn",
     "price": "pris",
-    "norm": "norm",
+    "perUnit": "p/enh",
     "hours": "tim",
     "tarief": "lön",
     "labour": "arb",
@@ -95,8 +103,8 @@
     "total": "Belopp (belopp)\nrad: = epris\nstyrpost: Σ belopp för raderna\npost: Σ belopp för styrposterna\nkapitel: Σ belopp för underrader",
     "chapterCode": "Kapitelnummer",
     "paragraph": "Avsnittsnummer",
-    "wpPrice": "Pris per enhet / resurs",
-    "wpNorm": "Produktionsnorm",
+    "wpPrice": "Pris per enhet / resurs; på en rad med timlön: timlönen",
+    "wpNorm": "Per enhet (norm)\nTimmar eller förbrukning per enhet på raden",
     "wpHours": "Timmar (beräknat: ant × norm)",
     "wpTarief": "Timlön: grupp A, B eller C (taxa under Timmar och påslag), eller skriv ditt eget belopp per timme",
     "wpLabour": "Arbetskostnader\nSumma av rader med resourceType=arbeid",
@@ -241,7 +249,18 @@
     "roundingOff": "ingen",
     "roundingCustom": "eget",
     "hoursAllFixed": "Alla timmar i det här kapitlet ({{fixed}}) är fasta: de har ingen norm, så de skalas inte. Ändra timmarna på själva raderna.",
-    "hoursBelowFixed": "Det här kapitlet har redan {{fixed}} timmar utan norm (t.ex. enhet tim med egen timlön). De skalas inte, så skriv minst {{fixed}}."
+    "hoursBelowFixed": "Det här kapitlet har redan {{fixed}} timmar utan norm (t.ex. enhet tim med egen timlön). De skalas inte, så skriv minst {{fixed}}.",
+    "dragTitle": "Dra eller piltangenter: ändra ordning",
+    "nameTitle": "Påslagets namn",
+    "baseTitle": "Vad detta påslag beräknas på",
+    "addMarkup": "Lägg till påslag",
+    "removeMarkup": "Ta bort påslag",
+    "newMarkup": "Nytt påslag",
+    "baseWithAbove": "Med påslag ovanför",
+    "addMarkupDirect": "Påslag på direkta kostnader",
+    "addMarkupCostPrice": "Påslag på självkostnad",
+    "baseOwnCosts": "Direkta kostnader utan underentreprenad och reserverade belopp",
+    "baseWithoutAbove": "Utan påslag ovanför"
   },
   "undo": {
     "labourLine": "Lägg till arbetsrad",
@@ -265,7 +284,10 @@
     "vatBaseSet": "Ange {{taxName, tax:moms}}underlag",
     "finalAmountSet": "Ange slutbelopp",
     "roundingStep": "Avrundningssteg",
-    "measurementLines": "Redigera mätrader"
+    "measurementLines": "Redigera mätrader",
+    "markupName": "Namn påslag",
+    "markupBase": "Underlag påslag",
+    "markupOrder": "Ordning påslag"
   },
   "pdfLinkMissing": "PDF-källmätningen saknas; den senast kända mängden behålls. Koppla mätningen på nytt.",
   "measurement": {
@@ -299,9 +321,15 @@
     "expressionHint": "Skriv =a*b*c/2 för en radformel: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Radformel {{expression}}, gäller även raderna nedanför. Klicka för att ändra; töm den för att ta bort den.",
     "expressionContinued": "Samma radformel som ovan: {{expression}}. Klicka för att ändra den från den här raden.",
-    "shape": "Form",
-    "shapeChoose": "Välj form",
+    "shape": "Radtyp",
+    "shapeChoose": "Välj radtyp",
     "shapeStandard": "Standard",
+    "surcharge": "Påslag %",
+    "surchargeFormula": "% av raderna ovanför",
+    "surchargeName": "Påslag",
+    "surchargeOf": "av {{base}}",
+    "surchargeZero": "Summan ovan är 0",
+    "surchargeBase": "Summa av de vanliga raderna ovanför",
     "shapeNote": "Varje form multipliceras med antalet. ø är diametern: ange den under {{length}}.",
     "shapeWrongUnit": "Ger {{unit}}; denna post är i {{postUnit}}",
     "shapeUnitConfirm": "Denna post är i {{from}}. {{shape}} ger {{to}}. Byta enhet till {{to}}? Kontrollera sedan priset.",

@@ -1,5 +1,13 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (divisor from UI-1)",
+    "dropDivisor": "This line calculates with {{norm}} ÷ {{cap}} = {{shown}} per {{unit}}. The divisor {{cap}} comes from UI-1. With your new number the divisor goes away and it becomes {{typed}} per {{unit}}. Continue?"
+  },
+  "hourLine": {
+    "priceBecomesRate": "This line has price {{price}}. As labour in hours it goes: the hourly wage ({{rate}} per hour) becomes the price, and {{column}} becomes 1. Continue?",
+    "missingNorm": "Fill in how many hours per {{unit}}. Only then does the hourly wage count."
+  },
   "sumBar": {
     "label": "Sum",
     "hours": "{{n}} h",
@@ -31,7 +39,7 @@
     "hoeveelheid": "Quantity",
     "unit": "Unit",
     "unitShort": "Un.",
-    "verrekenbaar": "Adj.",
+    "verrekenbaar": "Adjustability",
     "stelpostShort": "S",
     "normUnitPrice": "Price/resource",
     "price": "Price",
@@ -40,7 +48,7 @@
     "total": "Total",
     "chapterCode": "Ch.",
     "paragraph": "Paragraph",
-    "norm": "Norm",
+    "perUnit": "Per unit",
     "hours": "Hours",
     "tarief": "Hourly wage",
     "labour": "Labour",
@@ -70,7 +78,7 @@
     "chapterCode": "ch",
     "paragraph": "par",
     "price": "price",
-    "norm": "norm",
+    "perUnit": "p/unit",
     "hours": "hrs",
     "tarief": "wage",
     "labour": "lab",
@@ -95,8 +103,8 @@
     "total": "Amount (amt)\nline: = unitpr\nmonitoring item: Σ line amount\nestimate item: Σ monitoring item amount\nchapter: Σ child amount",
     "chapterCode": "Chapter number",
     "paragraph": "Paragraph number",
-    "wpPrice": "Price per unit / resource",
-    "wpNorm": "Production rate",
+    "wpPrice": "Price per unit / resource; on a line with an hourly wage: the wage",
+    "wpNorm": "Per unit (norm)\nHours or consumption per unit of the line",
     "wpHours": "Labour hours\nline: cnt × norm, or the count for labour in hours without a norm\nitem: sum of its lines",
     "wpTarief": "Hourly wage: group A, B or C (rate in Hours and markups), or type your own amount per hour",
     "wpLabour": "Labour costs\nline: count × labour per unit; for type labour the price too\nempty for a subcontractor\nitem and +: sum of the lines below",
@@ -241,7 +249,18 @@
     "roundingOff": "none",
     "roundingCustom": "custom",
     "hoursAllFixed": "All hours in this chapter ({{fixed}}) are fixed: they have no norm, so they don't scale. Change the hours on the lines themselves.",
-    "hoursBelowFixed": "This chapter already has {{fixed}} hours without a norm (for example unit h with its own hourly wage). Those are not scaled, so type at least {{fixed}}."
+    "hoursBelowFixed": "This chapter already has {{fixed}} hours without a norm (for example unit h with its own hourly wage). Those are not scaled, so type at least {{fixed}}.",
+    "dragTitle": "Drag or use the arrow keys to change the order",
+    "nameTitle": "Markup name",
+    "baseTitle": "What this markup is calculated on",
+    "addMarkup": "Add markup",
+    "removeMarkup": "Remove markup",
+    "newMarkup": "New markup",
+    "baseWithAbove": "With markups above",
+    "addMarkupDirect": "Markup on direct costs",
+    "addMarkupCostPrice": "Markup on cost price",
+    "baseOwnCosts": "Direct costs without subcontracting and provisional sums",
+    "baseWithoutAbove": "Without markups above"
   },
   "undo": {
     "labourLine": "Add labour line",
@@ -265,7 +284,10 @@
     "vatBaseSet": "Set {{taxName, tax:VAT}} base",
     "finalAmountSet": "Set final amount",
     "roundingStep": "Rounding step",
-    "measurementLines": "Edit measurement lines"
+    "measurementLines": "Edit measurement lines",
+    "markupName": "Markup name",
+    "markupBase": "Markup base",
+    "markupOrder": "Markup order"
   },
   "pdfLinkMissing": "PDF source measurement is missing; the last known quantity is retained. Relink the measurement.",
   "measurement": {
@@ -299,9 +321,15 @@
     "expressionHint": "Type =a*b*c/2 for a line formula: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Line formula {{expression}}, also used by the lines below. Click to change; clear it to remove.",
     "expressionContinued": "Same line formula as above: {{expression}}. Click to change it from this line on.",
-    "shape": "Shape",
-    "shapeChoose": "Choose a shape",
+    "shape": "Line type",
+    "shapeChoose": "Choose a line type",
     "shapeStandard": "Standard",
+    "surcharge": "Surcharge %",
+    "surchargeFormula": "% of the lines above",
+    "surchargeName": "Surcharge",
+    "surchargeOf": "of {{base}}",
+    "surchargeZero": "Lines above total 0",
+    "surchargeBase": "Total of the regular lines above",
     "shapeNote": "Every shape is multiplied by the count. ø is the diameter: enter it under {{length}}.",
     "shapeWrongUnit": "Gives {{unit}}; this item is in {{postUnit}}",
     "shapeUnitConfirm": "This item is in {{from}}. {{shape}} gives {{to}}. Change the unit to {{to}}? Check the price afterwards.",
@@ -316,7 +344,7 @@
       "width": "W",
       "height": "H"
     },
-    "refHint": "Type = and click a field of this item, or another item, to refer to it",
+    "refHint": "Type = and click a field or a result of this item, or another item, to refer to it",
     "refLineHint": "{{ref}}: line {{line}}, {{field}}",
     "refRangeHint": "{{range}}: lines {{first}} to {{last}}",
     "refFunctionsHint": "Type = and drag across fields to add them up: {{example}}. Shift-click works too. Type MIN and MAX yourself.",

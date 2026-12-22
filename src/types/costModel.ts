@@ -64,6 +64,8 @@ export interface CostItem {
    *   vorige staartregel (cascade, WPCalc-stijl).
    * - 'kostprijs': vlak over de directe kosten (BasCalc-stijl — 6/9/4% zijn
    *   dan alle drie over hetzelfde kostprijsbedrag).
+   * Uitzondering: staart_ak_oa rekent standaard (undefined) alleen over de
+   * onderaanneming; 'cumulatief' telt daar de opslagen erboven bij op.
    */
   staartBasis?: 'cumulatief' | 'kostprijs' | null;
 
@@ -232,6 +234,13 @@ export interface MeasurementLine {
    * niet mee in de hoeveelheid.
    */
   subtotal?: 'partial' | 'cumulative';
+  /**
+   * Toeslagregel (#198), zoals zaagverlies: dit percentage van de som van de
+   * gewone regels erboven. Het aantal is dan het percentage als factor (0,1)
+   * en de lengte die som, allebei bijgehouden door `applySurcharges`; zo
+   * leest een BC3-programma of een oudere versie een gewone regel.
+   */
+  surcharge?: number;
 }
 
 /** Eén vastgelegde veldwijziging op een CostItem (zie itemHistory.ts). */
@@ -277,6 +286,8 @@ export interface CostSchedule {
   /** Explicit direct-cost exchange: do not synthesize Dutch staart on load. */
   directCostsOnly?: boolean;
   budgetExchange?: import('../services/exchange/types').BudgetExchangeSource;
+  /** GAEB X83 the estimate was imported from: the template for the X84 bid (#197). */
+  gaebSource?: import('../services/export/gaebX84Exporter').GaebSource;
   /** Embedded PDFs, calibrated geometry and external measurement provenance. */
   pdfWorkspace?: import('./pdfWorkspace').PdfWorkspace;
   ifcTakeoff?: import('../services/ifc/ifcTakeoff').IfcTakeoff;
@@ -389,6 +400,8 @@ export interface StagartRow {
   subtotaal: number | null;
   totaal: number | null;
   itemtype: number;
+  /** WpCalc export only: the kind, place and base of the row (#219), see staartCode.ts. */
+  code?: string;
 }
 
 /** Per-staart-row breakdown computed live by calculator.
@@ -407,6 +420,8 @@ export interface StaartItemBreakdown {
 export interface CompanyInfo {
   name: string;
   postalAddress: string;
+  /** Postcode apart van de plaats; afwezig in bestanden van daarvoor (dan staat hij in postalCity). */
+  postalCode?: string;
   postalCity: string;
   visitAddress: string;
   visitCity: string;
@@ -517,6 +532,8 @@ export interface DocumentTab {
   context?: Omit<DocumentData, 'items' | 'schedule'>;
   /** @internal `createdAt` of the opened project file, written back on save (knownbug 110). */
   createdAt?: string;
+  /** @internal The bundled sample, never edited or saved; `updateDocument` drops this with the first change. */
+  untouchedSample?: boolean;
   items: CostItem[];
   schedule: CostSchedule;
 }

@@ -8,6 +8,7 @@ import { createDefaultSchedule } from '@/data/defaultBudget';
 import { effectiveTarieven, recalculateItems } from '@/services/calculation/calculator';
 import type { AppStore } from '../appStore';
 import { defaultCompanyInfo } from './companySlice';
+import { withCompanyDefaults, withLogoDefaults } from '@/services/company/companyDetails';
 import { createDefaultOfferte } from './offerteSlice';
 import { createDefaultProjectInfo } from '@/types/costModel';
 
@@ -87,6 +88,8 @@ export const createDocumentSlice: StateCreator<DocumentSlice> = (set, get) => ({
       items: recalculated,
       schedule: newDoc.schedule,
       ...documentContext(newDoc),
+      // Your own company and report logos from the preferences; an import or file that names one sets it afterwards.
+      ...(newDoc.context?.companyInfo ? {} : { companyInfo: withLogoDefaults(withCompanyDefaults({ ...defaultCompanyInfo }, state.settings?.companyDefaults), state.settings) }),
     } as any);
   },
 
@@ -147,6 +150,8 @@ export const createDocumentSlice: StateCreator<DocumentSlice> = (set, get) => ({
 
   updateDocument: (id, partial) =>
     set((state) => ({
-      documents: state.documents.map((d) => (d.id === id ? { ...d, ...partial } : d)),
+      // Bewerkt of opgeslagen: vanaf dan is het een eigen begroting en hoort die in het herstel.
+      documents: state.documents.map((d) => (d.id === id
+        ? { ...d, ...partial, ...(d.untouchedSample && 'isModified' in partial ? { untouchedSample: undefined } : {}) } : d)),
     })),
 });

@@ -393,6 +393,9 @@
     "quantityFormula": "qty = count × pnorm / pcap\nqty = {{qty}} × {{norm}} / {{cap}}\nqty = {{result}}",
     "quantityDirect": "qty = Count\nqty = {{qty}}",
     "materialPricePerUnit": "price = material price per unit\nprice = {{price}}",
+    "priceGroupRate": "price = hourly wage of group {{group}} = {{rate}} per hour\nType an amount for an own hourly wage.",
+    "priceOwnRate": "price = own hourly wage = {{rate}} per hour\nType A, B or C in {{column}} for the group rate.",
+    "priceAddsToRate": "Note: the labour (hours × hourly wage) is added on top of this price.",
     "resourcePrice": "rscpr = price per resource\nrscpr = {{price}}",
     "laborFormula": "labour = labour per unit × quantity\nlabour = {{laborPrice}} × {{qty}}\nlabour = {{result}}",
     "materialFormula": "material = price × quantity\nmaterial = {{price}} × {{qty}}\nmaterial = {{result}}",
@@ -421,7 +424,6 @@
   "collapse": "Collapse",
   "start": "Start",
   "app": {
-    "noBudgetOpen": "No estimate open. Create one via 'Projects & files' on the left →",
     "spreadsheetEmpty": "Create calculations in a spreadsheet sheet",
     "newSheet": "+ New sheet",
     "chatAssistant": "Chat assistant",
@@ -518,7 +520,16 @@
     "country": "Country",
     "countryHelp": "Sets the price library, currency and {{taxName, tax:VAT}} of this estimate. You can still change each of them afterwards.",
     "countryNone": "Not set",
-    "countryNoTax": "No national {{taxName, tax:VAT}} rate known for {{country}}: the {{taxName, tax:VAT}} rows stay as they are. The price library and currency do follow the country."
+    "countrySearch": "Type a country",
+    "countryNoMatch": "No country found",
+    "countryNoTax": "No national {{taxName, tax:VAT}} rate known for {{country}}: the {{taxName, tax:VAT}} rows stay as they are. The price library and currency do follow the country.",
+    "yourCompany": "Your company",
+    "companyStreet": "Address",
+    "companyPostalCode": "Postal code",
+    "companyCity": "City",
+    "companyDefaultsHelp": "New estimates start with these details. You can change them per estimate in Project details.",
+    "companyFillFromDefaults": "Use the company from Preferences",
+    "companyRemember": "Remember changes made in Project details for new estimates"
   },
   "contract": {
     "title": "Contract",
@@ -633,7 +644,9 @@
     "left": "Logo left",
     "right": "Logo right",
     "choose": "Choose logo",
-    "remove": "Remove"
+    "remove": "Remove",
+    "settings": "Settings",
+    "remember": "Use these logos for new estimates"
   },
   "chat": {
     "welcome": "Hello! I follow the estimate that is currently open. Ask a question (\"what is the most expensive chapter?\") or give an instruction (\"increase the concrete tubs to 14 pieces\", \"add a row under 21.01…\"). You can review proposed changes before applying or discarding them.",
@@ -918,7 +931,7 @@
       "ownNotFound": "The own library to update is no longer on this computer.",
       "looksLikePriceList": "This looks like a price list: codes and prices, no quantities.",
       "importAsLibrary": "Import as price library instead",
-      "ownNotPriceXml": "This XML file is not a BMEcat catalogue or ZSX price list. Is it an estimate (CUF, GAEB, RSX, …)? Open it with Import → New estimate.",
+      "ownNotPriceXml": "Open Calc Studio cannot read this XML file as a price list: it has no list of articles in a format we know. Is it an estimate (CUF, GAEB, RSX, …)? Open it with Import → New estimate. Is it a price list from a supplier? Send it to us with Send Feedback, so we can add the format.",
       "ownBc3NoConcepts": "no ~C records found; is this a BC3 file?",
       "ownBc3Negative": "Left out because the price is negative ({{n}}): {{codes}}",
       "ownBc3Unpriced": "Imported without a price because the price in the file is 0 ({{n}}): {{codes}}",
@@ -970,7 +983,21 @@
     },
     "export": {
       "back": "Back to {{format}}",
-      "sourceHelp": "Write supported changes back to the source file."
+      "sourceHelp": "Write supported changes back to the source file.",
+      "gaebX84FileType": "GAEB X84 bid",
+      "gaebX83FileType": "GAEB X83 bill of quantities",
+      "bc3MarkupsLeftOut": "The markups are not in the BC3 file. BC3 holds only one overheads percentage and one profit percentage on the direct costs; this estimate has other markups.",
+      "gaebX84PickX83": "This estimate has no GAEB X83 attached. Choose the X83 bill of quantities the bid answers.",
+      "gaebX84": "GAEB bid (.x84)",
+      "gaebX84Help": "Priced bid on the GAEB X83 bill of quantities, with its item numbers and structure.",
+      "gaebBidderTitle": "Bidder for the GAEB bid",
+      "gaebBidderIntro": "A GAEB bid names the company that submits it. These details are saved with your company details.",
+      "gaebPostalCode": "Postal code",
+      "gaebCity": "City",
+      "gaebExport": "Export bid",
+      "gaebBidderCheck": "The bid is submitted in the name of:",
+      "gaebBidderChange": "Change",
+      "gaebWarnings": "Check before you export:"
     },
     "chat": {
       "apply": "Apply to estimate",
@@ -1031,7 +1058,8 @@
     },
     "files": {
       "noImporter": "No importer found for .{{extension}} files",
-      "openFailed": "Cannot open file: {{error}}"
+      "openFailed": "Cannot open file: {{error}}",
+      "reading": "Reading {{name}}…"
     },
     "summary": {
       "siteCosts": "Site costs",
@@ -1070,6 +1098,21 @@
       "fileService": {
         "thisFileUsesANewerIfcCalcFormat": "This file uses a newer .ifcCalc format ({{p0}}) than this app supports (up to {{p1}}). Update Open Calc Studio to open it."
       },
+      "gaebX84": {
+        "noSource": "An X84 bid needs the GAEB X83 bill of quantities it answers. Import the X83 first, or choose it when exporting.",
+        "notX83": "An X84 bid can only be written on a GAEB X83 bill of quantities (this file is phase {{p0}}).",
+        "version": "GAEB DA XML version {{p0}} is not supported for X84 export (supported: 3.1, 3.2, 3.3).",
+        "lots": "This X83 is split into lots (LotGrp); X84 export of lots is not supported yet.",
+        "bidder": "A GAEB bid must name the bidder. Fill in the company name, address and city in the report settings first.",
+        "currency": "The X83 is in {{p0}} and the estimate in {{p1}}. Prices are not converted; set the estimate currency to {{p0}} first.",
+        "markups": "Markups and rounding ({{p0}}%) are spread over the unit prices; a GAEB bid has unit prices only.",
+        "extraItem": "Item {{p0}} is not in the X83 bill of quantities and is not in the bid.",
+        "unpriced": "{{p0}} items have no unit price and are in the bid without a price: {{p1}}",
+        "quantity": "The quantity differs from the X83 at {{p0}}. The bid uses the tender quantity.",
+        "freeQuantity": "The bidder chooses the quantity at {{p0}} (free quantity), but the estimate has none. Enter a quantity there.",
+        "markupItems": "{{p0}} markup items are in the bid with their base amount but without a markup rate.",
+        "addressShortened": "The bidder address is longer than GAEB allows (40 characters) and was shortened."
+      },
       "gaebImporter": {
         "notAGAEBDAXMLFile": "Not a GAEB DA XML file.",
         "gaebExchangePhaseIsNotSupportedAs": "GAEB exchange phase {{p0}} is not supported as a bill of quantities.",
@@ -1087,7 +1130,8 @@
         "gaebX84ContainsNoUsableUnitPrices": "GAEB X84 contains no usable unit prices.",
         "theEstimateContainsDuplicateItemNumber": "The estimate contains duplicate item number {{p0}}.",
         "gaebX84ItemIsMissingFromThe": "GAEB X84 item {{p0}} is missing from the current estimate. Import the matching X83 file first.",
-        "gaebX84ItemHasCalculationLinesDo": "GAEB X84 item {{p0}} has calculation lines; do not overwrite an existing composition with a bid price."
+        "gaebX84ItemHasCalculationLinesDo": "GAEB X84 item {{p0}} has calculation lines; do not overwrite an existing composition with a bid price.",
+        "outsideTotal": "{{p0}} GAEB items are alternatives, contingency items without total or omitted items ({{p1}}). They count in the estimate total here; an X84 bid leaves them out of its total."
       },
       "tradxmlImporter": {
         "tradxmlContainsNoChapters": "TRADXML contains no chapters."
@@ -1456,13 +1500,20 @@
       "versionConflict": "Not saved: someone else saved a newer version of this file in the meantime. Your changes are still here. Use Save as to keep them in a new file."
     },
     "countryReplaceConfirm": "This estimate has its own currency or {{taxName, tax:VAT}} rates. Replace them with those of {{country}}?\n\nCancel keeps them; only the country changes.",
-    "countryChange": "Country of the estimate"
+    "countryCaptionConfirm": "The {{taxName, tax:VAT}} rows have their own caption ({{captions}}). Replace it with the caption of {{country}}?\n\nCancel keeps your own caption.",
+    "countryChange": "Country of the estimate",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "Review center",
     "badge": "{{count}} review issues",
     "summary": "{{count}} issues in {{affected}} of {{rows}} estimate rows",
-    "scope": "Checks the active variant, including collapsed rows.",
     "filterLabel": "Review category",
     "filters": {
       "all": "All",
@@ -1472,14 +1523,10 @@
     },
     "issueList": "Review issues",
     "details": "Selected issue",
-    "open": "Open",
     "row": "Estimate row",
-    "quantity": "Current quantity",
-    "sourceValue": "Source value",
     "showRow": "Show row {{number}}",
     "back": "Back to review center",
     "selected": "Selected from review: row {{number}}",
-    "readOnly": "These checks do not change quantities or prices. Market prices and external Excel files are not verified.",
     "empty": "No issues found by these checks.",
     "emptyFilter": "No issues in this category.",
     "showMore": "Show more ({{count}} remaining)",
@@ -1516,7 +1563,16 @@
         "detail": "The measurement export has no verified PDF hash. Review the drawing and revision before using the quantity."
       }
     },
-    "mobile": "Review"
+    "mobile": "Review",
+    "affected": "Rows affected",
+    "ofRows": "of {{rows}}",
+    "columns": {
+      "row": "Row",
+      "description": "Description",
+      "estimate": "Estimate",
+      "source": "Source",
+      "difference": "Difference"
+    }
   },
   "shell": {
     "review": "Review center"

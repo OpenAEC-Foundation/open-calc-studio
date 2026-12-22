@@ -3,18 +3,14 @@
     "file": "Fail",
     "home": "Anggaran",
     "budget": "Anggaran",
-    "ifc": "IFC",
     "view": "Papar",
     "rapportage": "Laporan",
     "offerte": "Sebut harga",
     "spreadsheet": "Hamparan",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Format teks"
   },
-  "placeholders": {
-    "viewer3d": "Pemapar IFC 3D — seret fail .ifc ke atas kanvas atau klik \"Buka IFC...\"",
-    "pdf": "Pemapar PDF dengan alat ukur — buka PDF dan gunakan alat untuk panjang/luas"
+  "find": {
+    "label": "Cari dalam anggaran"
   },
   "home": {
     "clipboard": "Papan keratan",
@@ -75,6 +71,9 @@
     "projectGroup": "Projek",
     "projectData": "Maklumat projek",
     "projectDataTitle": "Tetapkan nama/nombor projek, klien, tarikh laporan dan angka utama",
+    "tutorials": "Latihan",
+    "tutorialsTitle": "Pelajari aplikasi langkah demi langkah dalam anggaran latihan",
+    "helpGroup": "Bantuan",
     "variants": "Varian",
     "variantsOnTitle": "Varian anggaran dihidupkan. Klik untuk mematikannya.",
     "variantsOffTitle": "Hidupkan varian anggaran (varian/pilihan bagi setiap baris)",
@@ -91,7 +90,9 @@
     "optionSetName": "Set pilihan {{n}}",
     "optionName": "Pilihan {{letter}}",
     "resourceType": "Jenis kos",
-    "resourceTypeTitle": "Tunjuk atau sembunyikan lajur Jenis kos"
+    "resourceTypeTitle": "Tunjuk atau sembunyikan lajur Jenis kos",
+    "costRecipe": "Resipi kos",
+    "costRecipeTitle": "Kira kos satu elemen bangunan daripada dimensinya dan letakkannya dalam anggaran"
   },
   "budget": {
     "rows": "Baris",
@@ -104,13 +105,6 @@
     "indent": "Inden",
     "outdent": "Nyahinden"
   },
-  "ifc": {
-    "exchange": "Pertukaran data",
-    "exportIfc": "Eksport IFC",
-    "importIfc": "Import IFC",
-    "report": "Laporan",
-    "generateReport": "Jana"
-  },
   "rapportage": {
     "printing": "Percetakan",
     "print": "Cetak",
@@ -119,6 +113,7 @@
     "pdfExport": "Eksport PDF",
     "excelExport": "Eksport Excel",
     "ifcExport": "Eksport IFC",
+    "htmlExport": "Eksport HTML",
     "reports": "Laporan",
     "clientBudget": "Anggaran klien",
     "internalBudget": "Dalaman",
@@ -156,7 +151,7 @@
     "properties": "Sifat",
     "propertiesTitle": "Sifat laporan: kuantiti hidup/mati, serlahan perubahan",
     "logos": "Logo",
-    "logosTitle": "Tetapkan logo untuk laporan (standard atau logo sendiri di kiri/kanan)",
+    "logosTitle": "Tetapkan logo untuk laporan (kiri/kanan)",
     "logosModalTitle": "Logo laporan",
     "propsModalTitle": "Sifat laporan",
     "propShowQuantities": "Papar kuantiti",
@@ -175,7 +170,13 @@
     "lineColor": "Warna garis",
     "lineColorTitle": "Warna garis aksen pengepala",
     "default": "Lalai",
-    "excelExportFailed": "Eksport Excel"
+    "excelExportFailed": "Eksport Excel",
+    "projectGroup": "Projek",
+    "projectDocuments": "Dokumen projek",
+    "projectDocumentsTitle": "Dokumen projek Sepanyol dan Mexico: anggaran dengan pengukuran dan senarai harga no. 1 dan no. 2",
+    "docPresupuestoMediciones": "Anggaran dan pengukuran",
+    "docCuadroPrecios1": "Senarai harga no. 1",
+    "docCuadroPrecios2": "Senarai harga no. 2"
   },
   "view": {
     "zoom": "Zum",
@@ -254,7 +255,7 @@
     "remove": "Buang",
     "document": "DOKUMEN",
     "gegevens": "Maklumat",
-    "termijnen": "Terma",
+    "termijnen": "Jadual pembayaran",
     "garanties": "Jaminan",
     "version": "VERSI",
     "send": "Hantar",

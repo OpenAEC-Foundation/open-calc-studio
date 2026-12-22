@@ -329,6 +329,9 @@
     "quantityFormula": "qtd = nº × rend / cprod\nqtd = {{qty}} × {{norm}} / {{cap}}\nqtd = {{result}}",
     "quantityDirect": "qtd = Número\nqtd = {{qty}}",
     "materialPricePerUnit": "preço = preço dos materiais por unidade\npreço = {{price}}",
+    "priceGroupRate": "preço = salário por hora do grupo {{group}} = {{rate}} por hora\nDigite um valor para um salário por hora próprio.",
+    "priceOwnRate": "preço = salário por hora próprio = {{rate}} por hora\nDigite A, B ou C em {{column}} para a tarifa do grupo.",
+    "priceAddsToRate": "Atenção: a mão de obra (horas × salário por hora) soma-se a este preço.",
     "resourcePrice": "prrec = preço por recurso\nprrec = {{price}}",
     "laborFormula": "mo = preço MO × quantidade\nmo = {{laborPrice}} × {{qty}}\nmo = {{result}}",
     "materialFormula": "materiais = preço × quantidade\nmateriais = {{price}} × {{qty}}\nmateriais = {{result}}",
@@ -357,7 +360,6 @@
   "collapse": "Reduzir",
   "start": "Início",
   "app": {
-    "noBudgetOpen": "Nenhum orçamento aberto. Crie um através de «Obras e ficheiros» à esquerda →",
     "spreadsheetEmpty": "Crie cálculos numa folha de cálculo",
     "newSheet": "+ Nova folha",
     "chatAssistant": "Assistente de conversa",
@@ -454,7 +456,16 @@
     "country": "País",
     "countryHelp": "Define a biblioteca de preços, a moeda e o {{taxName, tax:IVA}} deste orçamento. Depois ainda pode alterar cada um deles separadamente.",
     "countryNone": "Não definido",
-    "countryNoTax": "Não é conhecida nenhuma taxa de {{taxName, tax:IVA}} nacional para {{country}}: as linhas de {{taxName, tax:IVA}} ficam como estão. A biblioteca de preços e a moeda seguem, no entanto, o país."
+    "countrySearch": "Digite um país",
+    "countryNoMatch": "Nenhum país encontrado",
+    "countryNoTax": "Não é conhecida nenhuma taxa de {{taxName, tax:IVA}} nacional para {{country}}: as linhas de {{taxName, tax:IVA}} ficam como estão. A biblioteca de preços e a moeda seguem, no entanto, o país.",
+    "yourCompany": "A sua empresa",
+    "companyStreet": "Morada",
+    "companyPostalCode": "Código postal",
+    "companyCity": "Localidade",
+    "companyDefaultsHelp": "Os novos orçamentos começam com estes dados. Pode alterá-los em cada orçamento em Dados da obra.",
+    "companyFillFromDefaults": "Usar a empresa das Definições",
+    "companyRemember": "Lembrar as alterações feitas em Dados da obra para novos orçamentos"
   },
   "contract": {
     "title": "Contrato",
@@ -569,7 +580,9 @@
     "left": "Logótipo à esquerda",
     "right": "Logótipo à direita",
     "choose": "Escolher logótipo",
-    "remove": "Remover"
+    "remove": "Remover",
+    "settings": "Definições",
+    "remember": "Usar estes logótipos nos novos orçamentos"
   },
   "chat": {
     "welcome": "Olá! Sou o **assistente de orçamentação OpenAEC** e acompanho o orçamento que está aberto. Faça uma pergunta («qual é o capítulo mais caro?») ou dê uma instrução («aumenta os tanques de betão para 14 unidades», «acrescenta uma linha por baixo de 21.01…») — aplico as alterações diretamente no documento, com a anulação como rede de segurança. Pode fazer várias perguntas de uma só vez.",
@@ -944,7 +957,21 @@
     },
     "export": {
       "back": "Voltar a {{format}}",
-      "sourceHelp": "Escrever as alterações suportadas de volta no ficheiro de origem."
+      "sourceHelp": "Escrever as alterações suportadas de volta no ficheiro de origem.",
+      "gaebX84FileType": "Proposta GAEB X84",
+      "gaebX83FileType": "Mapa de quantidades GAEB X83",
+      "bc3MarkupsLeftOut": "Os acréscimos não estão no ficheiro BC3. O BC3 só tem uma percentagem de despesas gerais e uma de lucro sobre os custos diretos; este orçamento tem outros acréscimos.",
+      "gaebX84PickX83": "Esta estimativa não tem nenhum X83 GAEB associado. Escolha o mapa de quantidades X83 a que a proposta responde.",
+      "gaebX84": "Proposta GAEB (.x84)",
+      "gaebX84Help": "Proposta com preços sobre o mapa de quantidades GAEB X83, com os seus números de artigo e a sua estrutura.",
+      "gaebBidderTitle": "Proponente da proposta GAEB",
+      "gaebBidderIntro": "Uma proposta GAEB indica a empresa que a submete. Estes dados são guardados com os dados da sua empresa.",
+      "gaebPostalCode": "Código postal",
+      "gaebCity": "Cidade",
+      "gaebExport": "Exportar proposta",
+      "gaebBidderCheck": "A proposta é apresentada em nome de:",
+      "gaebBidderChange": "Alterar",
+      "gaebWarnings": "Verifique antes de exportar:"
     },
     "chat": {
       "apply": "Aplicar ao orçamento",
@@ -1005,7 +1032,8 @@
     },
     "files": {
       "noImporter": "Nenhum importador encontrado para ficheiros .{{extension}}",
-      "openFailed": "Não é possível abrir o ficheiro: {{error}}"
+      "openFailed": "Não é possível abrir o ficheiro: {{error}}",
+      "reading": "A ler {{name}}…"
     },
     "summary": {
       "siteCosts": "Custos de estaleiro",
@@ -1044,6 +1072,21 @@
       "fileService": {
         "thisFileUsesANewerIfcCalcFormat": "Este ficheiro utiliza um formato .ifcCalc mais recente ({{p0}}) do que esta aplicação suporta (até {{p1}}). Atualize o Open Calc Studio para o abrir."
       },
+      "gaebX84": {
+        "noSource": "Uma proposta X84 precisa do mapa de quantidades GAEB X83 a que responde. Importe primeiro o X83 ou escolha-o ao exportar.",
+        "notX83": "Uma proposta X84 só pode ser escrita sobre um mapa de quantidades GAEB X83 (este ficheiro está na fase {{p0}}).",
+        "version": "A versão {{p0}} do GAEB DA XML não é suportada para exportação X84 (suportadas: 3.1, 3.2, 3.3).",
+        "lots": "Este X83 está dividido em lotes (LotGrp); a exportação X84 de lotes ainda não é suportada.",
+        "bidder": "Uma proposta GAEB tem de indicar o proponente. Preencha primeiro o nome da empresa, a morada e a cidade nas definições do relatório.",
+        "currency": "O X83 está em {{p0}} e a estimativa em {{p1}}. Os preços não são convertidos; defina primeiro a moeda da estimativa como {{p0}}.",
+        "markups": "Os acréscimos e o arredondamento ({{p0}}%) são distribuídos pelos preços unitários; uma proposta GAEB só tem preços unitários.",
+        "extraItem": "O artigo {{p0}} não está no mapa de quantidades X83 e não está na proposta.",
+        "unpriced": "{{p0}} artigos não têm preço unitário e estão na proposta sem preço: {{p1}}",
+        "quantity": "A quantidade difere do X83 em {{p0}}. A proposta usa a quantidade do concurso.",
+        "freeQuantity": "O proponente escolhe a quantidade em {{p0}} (quantidade livre), mas a estimativa não tem nenhuma. Introduza lá uma quantidade.",
+        "markupItems": "{{p0}} artigos de acréscimo estão na proposta com o seu valor base mas sem percentagem de acréscimo.",
+        "addressShortened": "A morada do proponente excede o comprimento permitido pelo GAEB (40 caracteres) e foi encurtada."
+      },
       "gaebImporter": {
         "notAGAEBDAXMLFile": "Não é um ficheiro GAEB DA XML.",
         "gaebExchangePhaseIsNotSupportedAs": "A fase de intercâmbio GAEB {{p0}} não é suportada como mapa de quantidades.",
@@ -1061,7 +1104,8 @@
         "gaebX84ContainsNoUsableUnitPrices": "O GAEB X84 não contém preços unitários utilizáveis.",
         "theEstimateContainsDuplicateItemNumber": "O orçamento contém o número de artigo duplicado {{p0}}.",
         "gaebX84ItemIsMissingFromThe": "O artigo GAEB X84 {{p0}} não existe no orçamento atual. Importe primeiro o ficheiro X83 correspondente.",
-        "gaebX84ItemHasCalculationLinesDo": "O artigo GAEB X84 {{p0}} tem linhas de cálculo; não substitua uma composição existente por um preço de proposta."
+        "gaebX84ItemHasCalculationLinesDo": "O artigo GAEB X84 {{p0}} tem linhas de cálculo; não substitua uma composição existente por um preço de proposta.",
+        "outsideTotal": "{{p0}} artigos GAEB são alternativas, artigos eventuais sem total ou artigos omitidos ({{p1}}). Aqui contam no total da estimativa; uma proposta X84 exclui-os do seu total."
       },
       "tradxmlImporter": {
         "tradxmlContainsNoChapters": "O TRADXML não contém capítulos."
@@ -1426,13 +1470,20 @@
       "unreachable": "A linha tem uma estrutura superior inválida e não pode ser mostrada na grelha."
     },
     "countryReplaceConfirm": "Este orçamento tem moeda ou taxas de {{taxName, tax:IVA}} próprias. Substituí-las pelas de {{country}}?\n\n«Cancelar» mantém-nas; só muda o país.",
-    "countryChange": "País do orçamento"
+    "countryCaptionConfirm": "As linhas de {{taxName, tax:IVA}} têm uma descrição própria ({{captions}}). Substituí-la pela de {{country}}?\n\nCancelar mantém a sua descrição.",
+    "countryChange": "País do orçamento",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "Centro de revisão",
     "badge": "{{count}} questões de revisão",
     "summary": "{{count}} questões em {{affected}} de {{rows}} linhas do orçamento",
-    "scope": "Verifica a variante ativa, incluindo as linhas reduzidas.",
     "filterLabel": "Categoria de revisão",
     "filters": {
       "all": "Todas",
@@ -1442,14 +1493,10 @@
     },
     "issueList": "Questões de revisão",
     "details": "Questão selecionada",
-    "open": "Abrir",
     "row": "Linha do orçamento",
-    "quantity": "Quantidade atual",
-    "sourceValue": "Valor de origem",
     "showRow": "Mostrar a linha {{number}}",
     "back": "Voltar ao centro de revisão",
     "selected": "Selecionada a partir da revisão: linha {{number}}",
-    "readOnly": "Estas verificações não alteram quantidades nem preços. Os preços de mercado e os ficheiros Excel externos não são verificados.",
     "empty": "Estas verificações não encontraram questões.",
     "emptyFilter": "Nenhuma questão nesta categoria.",
     "showMore": "Mostrar mais ({{count}} restantes)",
@@ -1486,7 +1533,16 @@
         "detail": "A exportação de medições não tem um hash de PDF verificado. Reveja o desenho e a revisão antes de utilizar a quantidade."
       }
     },
-    "mobile": "Revisão"
+    "mobile": "Revisão",
+    "affected": "Linhas afetadas",
+    "ofRows": "de {{rows}}",
+    "columns": {
+      "row": "Linha",
+      "description": "Descrição",
+      "estimate": "Orçamento",
+      "source": "Fonte",
+      "difference": "Diferença"
+    }
   },
   "shell": {
     "review": "Centro de revisão"

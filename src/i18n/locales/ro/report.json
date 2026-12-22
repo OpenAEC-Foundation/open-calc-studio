@@ -217,5 +217,15 @@
     "totalOffer": "Putem executa aceste lucrări pentru: {{amount}}",
     "inclVatNote": "Această sumă include {{taxName, tax:TVA}} ({{rate}}).",
     "inclVatNoteMixed": "Această sumă include {{taxName, tax:TVA}}."
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "Deviz cu antemăsurătoare",
+    "cuadroPrecios1": "Listă de prețuri nr. 1",
+    "cuadroPrecios2": "Listă de prețuri nr. 2",
+    "partial": "Parțial",
+    "chapterTotal": "Total {{name}}",
+    "total": "Total costuri directe",
+    "rest": "Alte costuri",
+    "itemTotal": "Total articol"
   }
 }

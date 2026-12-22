@@ -37,13 +37,18 @@ try {
   const x83Path = join(tmp, 'tender.x83');
   await writeFile(x83Path, `<?xml version="1.0"?><GAEB xmlns="http://www.gaeb.de/GAEB_DA_XML/DA83/3.3"><PrjInfo><NamePrj>Bridge</NamePrj><Cur>EUR</Cur></PrjInfo><Award><DP>83</DP><BoQ><BoQBody><BoQCtgy RNoPart="01"><LblTx>Concrete</LblTx><BoQBody><Itemlist><Item RNoPart="0010"><Qty>12.5</Qty><QU>m3</QU><Description><CompleteText><OutlineText><OutlTxt><TextOutlTxt><p>Concrete C30</p></TextOutlTxt></OutlTxt></OutlineText></CompleteText></Description></Item></Itemlist></BoQBody></BoQCtgy></BoQBody></BoQ></Award></GAEB>`);
   const gaeb = await call('open_budget', { filePath: x83Path });
-  assert.equal(gaeb.itemCount, 2);
+  // Chapter and item, plus the markup rows of a new estimate (at 0 %, #197).
+  assert.equal((await call('get_items')).items.filter(i => !i.rowType.startsWith('staart_')).length, 2);
+  assert.ok(gaeb.itemCount > 2);
   assert.equal((await call('get_items')).items.find(i => i.rowType === 'begrotingspost').quantity, 12.5);
   const x84Path = join(tmp, 'offer.x84');
   await writeFile(x84Path, `<?xml version="1.0"?><GAEB><Award><DP>84</DP><BoQ><BoQBody><BoQCtgy RNoPart="01"><BoQBody><Itemlist><Item RNoPart="0010"><UP>145.50</UP></Item></Itemlist></BoQBody></BoQCtgy></BoQBody></BoQ></Award></GAEB>`);
   const priced = await call('apply_gaeb_x84', { filePath: x84Path });
   assert.equal(priced.pricedCount, 1);
   assert.equal((await call('get_items')).items.find(i => i.rowType === 'begrotingspost').total, 1818.75);
+  const bid = await call('export_gaeb_x84', { outputPath: join(tmp, 'bid.x84'), bidder: { name: 'Bau GmbH', street: 'Hauptstr. 1', postalCode: '70327', city: 'Stuttgart' } });
+  assert.equal(bid.total, 1818.75);
+  assert.match(await readFile(join(tmp, 'bid.x84'), 'utf8'), /<DP>84<\/DP>[\s\S]*<UP>145\.500<\/UP>/);
   const unsafeSave = await client.callTool({ name: 'save_budget', arguments: {} });
   assert.equal(unsafeSave.isError, true, 'imported GAEB must not be overwritten by native JSON');
   assert.match(await readFile(x83Path, 'utf8'), /^<\?xml/);

@@ -6,7 +6,7 @@ import type { CostItem, CostUnit } from '@/types/costModel';
 import { useAppStore } from '@/state/appStore';
 import { useFileOperations } from '@/hooks/useFileOperations';
 import { getStaartBreakdown } from '@/services/calculation/calculator';
-import { formatInputNumber, parseLocaleNumber, usesDecimalComma } from '@/utils/numberInput';
+import { formatInputNumber, keypadInputMode, parseKeypadNumber, usesDecimalComma } from '@/utils/numberInput';
 import { useDialogFocus } from '@/hooks/useDialogFocus';
 import { PromptBudgetWorkspace } from '@/components/chat/PromptBudgetWorkspace';
 import './MobileWorkspace.css';
@@ -25,7 +25,8 @@ function MobileItemEditor({ item, onClose }: { item: CostItem; onClose: () => vo
   const currency = useAppStore(s => s.schedule.currency);
   const { t } = useTranslation();
   const comma = usesDecimalComma(getNumberLocale()); // app-taal of instelling "Getalnotatie" (#65)
-  const parseDecimal = (value: string) => parseLocaleNumber(value, comma);
+  const parseDecimal = (value: string) => parseKeypadNumber(value, comma);
+  const numberKeys = keypadInputMode();
   const dialogRef = useRef<HTMLElement>(null);
   useDialogFocus(dialogRef, true, onClose);
   const [unlinked, setUnlinked] = useState(false);
@@ -90,11 +91,11 @@ function MobileItemEditor({ item, onClose }: { item: CostItem; onClose: () => vo
           <label>{t('description')}<input autoFocus value={description} onChange={(e) => setDescription(e.target.value)} /></label>
           <label>{t('code')}<input value={code} onChange={(e) => setCode(e.target.value)} /></label>
           {item.rowType !== 'chapter' && <div className="mobile-edit-pair">
-            <label>{t('quantity')}<input inputMode="decimal" readOnly={linked} aria-describedby={linked ? "mobile-linked-quantity" : undefined} value={quantity} onChange={(e) => setQuantity(e.target.value)} /></label>
+            <label>{t('quantity')}<input inputMode={numberKeys} readOnly={linked} aria-describedby={linked ? "mobile-linked-quantity" : undefined} value={quantity} onChange={(e) => setQuantity(e.target.value)} /></label>
             <label>{t('unit')}<select disabled={linked} value={unit} onChange={(e) => setUnit(e.target.value as CostUnit)}>{units.map((value) => <option key={value} value={value}>{value}</option>)}</select></label>
           </div>}
-          {canPrice && <label>{t('mobile.pricePerUnit', { symbol: currencySymbol(currency) })}<input inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} /></label>}
-          {item.rowType === 'regel' && <label>{t('mobile.productionNorm')}<input inputMode="decimal" value={norm} onChange={(e) => setNorm(e.target.value)} /></label>}
+          {canPrice && <label>{t('mobile.pricePerUnit', { symbol: currencySymbol(currency) })}<input inputMode={numberKeys} value={price} onChange={(e) => setPrice(e.target.value)} /></label>}
+          {item.rowType === 'regel' && <label>{t('mobile.productionNorm')}<input inputMode={numberKeys} value={norm} onChange={(e) => setNorm(e.target.value)} /></label>}
           <label>{t('notes')}<textarea rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} /></label>
           {linked && <><p id="mobile-linked-quantity">{t('mobile.linkedQuantity')}</p><QuantityOriginCard item={item} allowNavigate={false} /><button type="button" onClick={() => { setQuantity(formatInputNumber(item.quantity, comma)); setUnlinked(true); }}>{t('mobile.unlinkQuantity')}</button></>}
           {unlinked && <p role="status">{t('mobile.unlinkPending')}</p>}
@@ -301,6 +302,11 @@ export function MobileWorkspace() {
     if (id) setEditingId(id);
   }
 
+  /** The report last chosen under Reports, with its paper size and logos: the same route as Ctrl+P. */
+  function printReport() {
+    import('@/services/report/reportOutput').then(({ outputCurrentReport }) => outputCurrentReport('print')).catch(error => alert(String(error)));
+  }
+
   return <div className="mobile-workspace">
     <header className="mobile-header">
       <div className="mobile-brand"><img src={appIcon} alt="" /><div><strong>Open Calc Studio <small>v{__APP_VERSION__}</small></strong><small>{t('mobile.subtitle')}</small></div>{/* Bewust Engels: het paneel van het gedeelde script is Engelstalig en verwijst naar "Statistics". */}{statistics && <button type="button" className="mobile-statistics" aria-controls="analytics-consent" aria-expanded={statistics.expanded} onClick={statistics.toggle}>Statistics</button>}</div>
@@ -311,6 +317,7 @@ export function MobileWorkspace() {
         <button type="button" onClick={newFile}>{t('mobile.new')}</button>
         <button type="button" onClick={() => void openFile()}>{t('open')}</button>
         <button type="button" className="mobile-primary" disabled={!activeDoc} onClick={() => void saveFile()}>{t('save')}</button>
+        <button type="button" disabled={!activeDoc} onClick={printReport}>{t('print')}</button>
         {activeDoc?.hostFile?.readOnly && <button type="button" onClick={() => void saveFileAs()}>{t('saveAs')}</button>}
       </div>
     </header>

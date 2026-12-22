@@ -78,9 +78,27 @@ describe('contract block in the project data dialog', () => {
 
   it('every block is a collapsible section; only the project starts open while the rest is empty', () => {
     const cards = [...node.querySelectorAll<HTMLDetailsElement>('details.pd-card')];
-    // Project, cost groups, contract, measurement sheet (#139).
-    expect(cards.map(c => c.open)).toEqual([true, false, false, false]);
+    // Project, cost groups, contract, your company (#197 follow-up), measurement sheet (#139).
+    expect(cards.map(c => c.open)).toEqual([true, false, false, false, false]);
     expect(node.querySelectorAll('.pd-total').length).toBe(2);
+  });
+
+  it('the project card is open every time, even after someone closed it; the other cards remember', async () => {
+    // What an earlier session left behind: project closed, contract opened.
+    window.localStorage.setItem('ocs.projectData.open.project', '0');
+    window.localStorage.setItem('ocs.projectData.open.contract', '1');
+    try {
+      await act(async () => root.unmount());
+      root = createRoot(node);
+      await act(async () => root.render(<ProjectInfoSettings />));
+      const cards = [...node.querySelectorAll<HTMLDetailsElement>('details.pd-card')];
+      expect(cards[0].open).toBe(true);
+      expect(node.querySelector('#pd-project-name')).not.toBeNull();
+      expect(node.querySelector<HTMLDetailsElement>('details.contract-settings')!.open).toBe(true);
+    } finally {
+      window.localStorage.removeItem('ocs.projectData.open.project');
+      window.localStorage.removeItem('ocs.projectData.open.contract');
+    }
   });
 
   it('stores what the user enters and marks the document modified', async () => {

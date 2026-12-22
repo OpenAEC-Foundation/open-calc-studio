@@ -329,6 +329,9 @@
     "quantityFormula": "kiasi = idadi × pnorm / pcap\nkiasi = {{qty}} × {{norm}} / {{cap}}\nkiasi = {{result}}",
     "quantityDirect": "kiasi = Idadi\nkiasi = {{qty}}",
     "materialPricePerUnit": "bei = bei ya kifaa kwa kipimo\nbei = {{price}}",
+    "priceGroupRate": "bei = mshahara wa saa wa kundi {{group}} = {{rate}} kwa saa\nAndika kiasi kwa mshahara wako wa saa.",
+    "priceOwnRate": "bei = mshahara wako wa saa = {{rate}} kwa saa\nAndika A, B au C kwenye {{column}} kwa kiwango cha kundi.",
+    "priceAddsToRate": "Angalia: kazi (saa × mshahara wa saa) inaongezwa juu ya bei hii.",
     "resourcePrice": "rscpr = bei kwa rasilimali\nrscpr = {{price}}",
     "laborFormula": "wafanyakazi = bei ya wafanyakazi × kiasi\nwafanyakazi = {{laborPrice}} × {{qty}}\nwafanyakazi = {{result}}",
     "materialFormula": "vifaa = bei × kiasi\nvifaa = {{price}} × {{qty}}\nvifaa = {{result}}",
@@ -357,7 +360,6 @@
   "collapse": "Kunja",
   "start": "Anza",
   "app": {
-    "noBudgetOpen": "Hakuna makadirio yaliyofunguliwa. Tengeneza kupitia 'Miradi na faili' upande wa kushoto →",
     "spreadsheetEmpty": "Tengeneza mahesabu katika laha ya lahajedwali",
     "newSheet": "+ Laha mpya",
     "chatAssistant": "Msaidizi wa mazungumzo",
@@ -454,7 +456,16 @@
     "country": "Nchi",
     "countryHelp": "Huweka maktaba ya bei, sarafu na {{taxName, tax:VAT}} ya makadirio haya. Bado unaweza kubadilisha kila kimoja baadaye.",
     "countryNone": "Haijawekwa",
-    "countryNoTax": "Hakuna kiwango cha kitaifa cha {{taxName, tax:VAT}} kinachojulikana kwa {{country}}: safu za {{taxName, tax:VAT}} zinabaki kama zilivyo. Maktaba ya bei na sarafu hufuata nchi."
+    "countrySearch": "Andika nchi",
+    "countryNoMatch": "Hakuna nchi iliyopatikana",
+    "countryNoTax": "Hakuna kiwango cha kitaifa cha {{taxName, tax:VAT}} kinachojulikana kwa {{country}}: safu za {{taxName, tax:VAT}} zinabaki kama zilivyo. Maktaba ya bei na sarafu hufuata nchi.",
+    "yourCompany": "Kampuni yako",
+    "companyStreet": "Anwani",
+    "companyPostalCode": "Msimbo wa posta",
+    "companyCity": "Jiji",
+    "companyDefaultsHelp": "Makadirio mapya huanza na maelezo haya. Unaweza kuyabadilisha kwa kila makadirio katika Maelezo ya mradi.",
+    "companyFillFromDefaults": "Tumia kampuni kutoka Mapendeleo",
+    "companyRemember": "Kumbuka mabadiliko yaliyofanywa katika Maelezo ya mradi kwa makadirio mapya"
   },
   "contract": {
     "title": "Mkataba",
@@ -569,7 +580,9 @@
     "left": "Nembo kushoto",
     "right": "Nembo kulia",
     "choose": "Chagua nembo",
-    "remove": "Ondoa"
+    "remove": "Ondoa",
+    "settings": "Mipangilio",
+    "remember": "Tumia nembo hizi kwa makadirio mapya"
   },
   "chat": {
     "welcome": "Habari! Mimi ni **msaidizi wa makadirio wa OpenAEC** na ninafuatilia makadirio yaliyofunguliwa sasa. Uliza swali (\"ni sura ipi ghali zaidi?\") au toa maagizo (\"ongeza matangi ya zege hadi vipande 14\", \"ongeza safu chini ya 21.01…\") — natumia mabadiliko moja kwa moja kwenye hati, na kitendo cha kutendua kipo kama kinga. Unaweza kuuliza maswali kadhaa kwa wakati mmoja.",
@@ -944,7 +957,21 @@
     },
     "export": {
       "back": "Rudi kwenye {{format}}",
-      "sourceHelp": "Andika mabadiliko yanayotegemezwa kurudi kwenye faili ya chanzo."
+      "sourceHelp": "Andika mabadiliko yanayotegemezwa kurudi kwenye faili ya chanzo.",
+      "gaebX84FileType": "Zabuni ya GAEB X84",
+      "gaebX83FileType": "Orodha ya viasi ya GAEB X83",
+      "bc3MarkupsLeftOut": "Nyongeza hazimo kwenye faili la BC3. BC3 ina asilimia moja tu ya gharama za jumla na asilimia moja ya faida juu ya gharama za moja kwa moja; makadirio haya yana nyongeza nyingine.",
+      "gaebX84PickX83": "Makadirio haya hayana GAEB X83 iliyoambatishwa. Chagua orodha ya viasi ya X83 inayojibiwa na zabuni.",
+      "gaebX84": "Zabuni ya GAEB (.x84)",
+      "gaebX84Help": "Zabuni yenye bei kwenye orodha ya viasi ya GAEB X83, pamoja na nambari za vipengele na muundo wake.",
+      "gaebBidderTitle": "Mzabuni wa zabuni ya GAEB",
+      "gaebBidderIntro": "Zabuni ya GAEB hutaja kampuni inayoiwasilisha. Maelezo haya huhifadhiwa pamoja na maelezo ya kampuni yako.",
+      "gaebPostalCode": "Msimbo wa posta",
+      "gaebCity": "Jiji",
+      "gaebExport": "Hamisha zabuni",
+      "gaebBidderCheck": "Zabuni inawasilishwa kwa jina la:",
+      "gaebBidderChange": "Badilisha",
+      "gaebWarnings": "Kagua kabla ya kusafirisha:"
     },
     "chat": {
       "apply": "Tumia kwenye makadirio",
@@ -1005,7 +1032,8 @@
     },
     "files": {
       "noImporter": "Hakuna kiingizaji kilichopatikana kwa faili za .{{extension}}",
-      "openFailed": "Imeshindwa kufungua faili: {{error}}"
+      "openFailed": "Imeshindwa kufungua faili: {{error}}",
+      "reading": "Inasoma {{name}}…"
     },
     "summary": {
       "siteCosts": "Gharama za eneo la ujenzi",
@@ -1044,6 +1072,21 @@
       "fileService": {
         "thisFileUsesANewerIfcCalcFormat": "Faili hii inatumia umbizo jipya zaidi la .ifcCalc ({{p0}}) kuliko programu hii inavyotegemeza (hadi {{p1}}). Sasisha Open Calc Studio ili kuifungua."
       },
+      "gaebX84": {
+        "noSource": "Zabuni ya X84 inahitaji orodha ya viasi ya GAEB X83 inayoijibu. Ingiza X83 kwanza, au uichague unapohamisha.",
+        "notX83": "Zabuni ya X84 inaweza kuandikwa tu kwenye orodha ya viasi ya GAEB X83 (faili hii iko katika awamu {{p0}}).",
+        "version": "Toleo la GAEB DA XML {{p0}} halitegemezwi kwa uhamishaji wa X84 (yanayotegemezwa: 3.1, 3.2, 3.3).",
+        "lots": "X83 hii imegawanywa katika vifurushi (LotGrp); uhamishaji wa X84 wa vifurushi bado haujategemezwa.",
+        "bidder": "Zabuni ya GAEB lazima itaje mzabuni. Jaza jina la kampuni, anwani na jiji kwenye mipangilio ya ripoti kwanza.",
+        "currency": "X83 iko katika {{p0}} na makadirio katika {{p1}}. Bei hazibadilishwi; weka kwanza sarafu ya makadirio kuwa {{p0}}.",
+        "markups": "Nyongeza na kukadiria ({{p0}}%) zimegawanywa kwenye bei za kipimo; zabuni ya GAEB ina bei za kipimo pekee.",
+        "extraItem": "Kipengele {{p0}} hakipo kwenye orodha ya viasi ya X83 na hakipo kwenye zabuni.",
+        "unpriced": "Vipengele {{p0}} havina bei ya kipimo na viko kwenye zabuni bila bei: {{p1}}",
+        "quantity": "Kiasi kinatofautiana na X83 katika {{p0}}. Zabuni inatumia kiasi cha zabuni.",
+        "freeQuantity": "Mzabuni huchagua kiasi katika {{p0}} (kiasi huru), lakini makadirio hayana. Weka kiasi hapo.",
+        "markupItems": "Vipengele {{p0}} vya nyongeza viko kwenye zabuni na kiasi chake cha msingi lakini bila kiwango cha nyongeza.",
+        "addressShortened": "Anwani ya mzabuni ni ndefu kuliko inavyoruhusiwa na GAEB (herufi 40) na imefupishwa."
+      },
       "gaebImporter": {
         "notAGAEBDAXMLFile": "Si faili ya GAEB DA XML.",
         "gaebExchangePhaseIsNotSupportedAs": "Awamu ya ubadilishanaji ya GAEB {{p0}} haitegemezwi kama orodha ya viasi.",
@@ -1061,7 +1104,8 @@
         "gaebX84ContainsNoUsableUnitPrices": "GAEB X84 haina bei za kipimo zinazoweza kutumika.",
         "theEstimateContainsDuplicateItemNumber": "Makadirio yana namba ya kipengele iliyorudiwa {{p0}}.",
         "gaebX84ItemIsMissingFromThe": "Kipengele cha GAEB X84 {{p0}} hakipo katika makadirio ya sasa. Ingiza faili ya X83 inayolingana kwanza.",
-        "gaebX84ItemHasCalculationLinesDo": "Kipengele cha GAEB X84 {{p0}} kina mistari ya kukokotoa; usiandike juu ya muundo uliopo kwa bei ya zabuni."
+        "gaebX84ItemHasCalculationLinesDo": "Kipengele cha GAEB X84 {{p0}} kina mistari ya kukokotoa; usiandike juu ya muundo uliopo kwa bei ya zabuni.",
+        "outsideTotal": "Vipengele {{p0}} vya GAEB ni mbadala, vipengele vya dharura visivyo na jumla au vipengele vilivyoachwa ({{p1}}). Hapa vinahesabiwa katika jumla ya makadirio; zabuni ya X84 huviacha nje ya jumla yake."
       },
       "tradxmlImporter": {
         "tradxmlContainsNoChapters": "TRADXML haina sura."
@@ -1426,13 +1470,20 @@
       "unreachable": "Safu ina muundo batili wa kiwango cha juu na haiwezi kuonyeshwa kwenye gridi."
     },
     "countryReplaceConfirm": "Makadirio haya yana sarafu au viwango vyake vya {{taxName, tax:VAT}}. Je, vibadilishwe kwa vile vya {{country}}?\n\n\"Ghairi\" huvihifadhi; nchi pekee ndiyo hubadilika.",
-    "countryChange": "Nchi ya makadirio"
+    "countryCaptionConfirm": "Safu za {{taxName, tax:VAT}} zina maelezo yake yenyewe ({{captions}}). Badilisha kwa maelezo ya {{country}}?\n\nGhairi huhifadhi maelezo yako.",
+    "countryChange": "Nchi ya makadirio",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "Kituo cha ukaguzi",
     "badge": "Masuala {{count}} ya ukaguzi",
     "summary": "Masuala {{count}} katika safu {{affected}} kati ya {{rows}} za makadirio",
-    "scope": "Hukagua toleo linalotumika, pamoja na safu zilizokunjwa.",
     "filterLabel": "Kategoria ya ukaguzi",
     "filters": {
       "all": "Zote",
@@ -1442,14 +1493,10 @@
     },
     "issueList": "Masuala ya ukaguzi",
     "details": "Suala lililochaguliwa",
-    "open": "Fungua",
     "row": "Safu ya makadirio",
-    "quantity": "Kiasi cha sasa",
-    "sourceValue": "Thamani ya chanzo",
     "showRow": "Onyesha safu {{number}}",
     "back": "Rudi kwenye kituo cha ukaguzi",
     "selected": "Imechaguliwa kutoka ukaguzi: safu {{number}}",
-    "readOnly": "Ukaguzi huu haubadilishi viasi wala bei. Bei za soko na faili za Excel za nje hazithibitishwi.",
     "empty": "Hakuna masuala yaliyopatikana na ukaguzi huu.",
     "emptyFilter": "Hakuna masuala katika kategoria hii.",
     "showMore": "Onyesha zaidi ({{count}} zimebaki)",
@@ -1486,7 +1533,16 @@
         "detail": "Uhamishaji wa vipimo hauna hashi ya PDF iliyothibitishwa. Pitia mchoro na marudio kabla ya kutumia kiasi."
       }
     },
-    "mobile": "Ukaguzi"
+    "mobile": "Ukaguzi",
+    "affected": "Mistari iliyoathirika",
+    "ofRows": "kati ya {{rows}}",
+    "columns": {
+      "row": "Mstari",
+      "description": "Maelezo",
+      "estimate": "Makadirio",
+      "source": "Chanzo",
+      "difference": "Tofauti"
+    }
   },
   "shell": {
     "review": "Kituo cha ukaguzi"

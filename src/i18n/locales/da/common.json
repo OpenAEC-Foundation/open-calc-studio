@@ -329,6 +329,9 @@
     "quantityFormula": "mgd = antal × pnorm / pkap\nmgd = {{qty}} × {{norm}} / {{cap}}\nmgd = {{result}}",
     "quantityDirect": "mgd = Antal\nmgd = {{qty}}",
     "materialPricePerUnit": "pris = materialepris pr. enhed\npris = {{price}}",
+    "priceGroupRate": "pris = timeløn for gruppe {{group}} = {{rate}} pr. time\nSkriv et beløb for en egen timeløn.",
+    "priceOwnRate": "pris = egen timeløn = {{rate}} pr. time\nSkriv A, B eller C i {{column}} for gruppesatsen.",
+    "priceAddsToRate": "Bemærk: lønnen (timer × timeløn) lægges oven i denne pris.",
     "resourcePrice": "respr = pris pr. ressource\nrespr = {{price}}",
     "laborFormula": "løn = lønpris × mængde\nløn = {{laborPrice}} × {{qty}}\nløn = {{result}}",
     "materialFormula": "materiale = pris × mængde\nmateriale = {{price}} × {{qty}}\nmateriale = {{result}}",
@@ -357,7 +360,6 @@
   "collapse": "Skjul",
   "start": "Start",
   "app": {
-    "noBudgetOpen": "Intet budget er åbent. Opret et via “Projekter & filer” til venstre →",
     "spreadsheetEmpty": "Lav beregninger i et regneark",
     "newSheet": "+ Nyt ark",
     "chatAssistant": "Chatassistent",
@@ -454,7 +456,16 @@
     "country": "Land",
     "countryHelp": "Bestemmer prisbiblioteket, valutaen og {{taxName, tax:moms}}en for dette overslag. Du kan stadig ændre hver af dem bagefter.",
     "countryNone": "Ikke angivet",
-    "countryNoTax": "Ingen kendt national {{taxName, tax:moms}}sats for {{country}}: {{taxName, tax:moms}}rækkerne forbliver uændrede. Prisbiblioteket og valutaen følger dog landet."
+    "countrySearch": "Skriv et land",
+    "countryNoMatch": "Intet land fundet",
+    "countryNoTax": "Ingen kendt national {{taxName, tax:moms}}sats for {{country}}: {{taxName, tax:moms}}rækkerne forbliver uændrede. Prisbiblioteket og valutaen følger dog landet.",
+    "yourCompany": "Din virksomhed",
+    "companyStreet": "Adresse",
+    "companyPostalCode": "Postnummer",
+    "companyCity": "By",
+    "companyDefaultsHelp": "Nye budgetter starter med disse oplysninger. Du kan ændre dem for hvert budget i Projektoplysninger.",
+    "companyFillFromDefaults": "Brug virksomheden fra Indstillinger",
+    "companyRemember": "Husk ændringer i Projektoplysninger til nye budgetter"
   },
   "contract": {
     "title": "Kontrakt",
@@ -569,7 +580,9 @@
     "left": "Logo til venstre",
     "right": "Logo til højre",
     "choose": "Vælg logo",
-    "remove": "Fjern"
+    "remove": "Fjern",
+    "settings": "Indstillinger",
+    "remember": "Brug disse logoer til nye overslag"
   },
   "chat": {
     "welcome": "Hej! Jeg er **OpenAEC-kalkulationsassistenten**, og jeg følger med i det budget, der er åbent lige nu. Stil et spørgsmål (“hvilket kapitel er dyrest?”) eller giv en instruktion (“forøg betonkarrene til 14 stk.”, “tilføj en linje under 21.01 …”) — jeg foretager ændringerne direkte i dokumentet, med fortryd som sikkerhedsnet. Du er velkommen til at stille flere spørgsmål på én gang.",
@@ -944,7 +957,21 @@
     },
     "export": {
       "back": "Tilbage til {{format}}",
-      "sourceHelp": "Skriv understøttede ændringer tilbage til kildefilen."
+      "sourceHelp": "Skriv understøttede ændringer tilbage til kildefilen.",
+      "gaebX84FileType": "GAEB X84-tilbud",
+      "gaebX83FileType": "GAEB X83-tilbudsliste",
+      "bc3MarkupsLeftOut": "Tillæggene står ikke i BC3-filen. BC3 har kun én procent for generalomkostninger og én for fortjeneste af de direkte omkostninger; dette overslag har andre tillæg.",
+      "gaebX84PickX83": "Dette budget har ingen GAEB X83 knyttet til sig. Vælg den X83-tilbudsliste, som tilbuddet besvarer.",
+      "gaebX84": "GAEB-tilbud (.x84)",
+      "gaebX84Help": "Prissat tilbud på GAEB X83-tilbudslisten med dens postnumre og struktur.",
+      "gaebBidderTitle": "Tilbudsgiver på GAEB-tilbuddet",
+      "gaebBidderIntro": "Et GAEB-tilbud angiver den virksomhed, der afgiver det. Disse oplysninger gemmes sammen med dine virksomhedsoplysninger.",
+      "gaebPostalCode": "Postnummer",
+      "gaebCity": "By",
+      "gaebExport": "Eksportér tilbud",
+      "gaebBidderCheck": "Tilbuddet afgives i navn af:",
+      "gaebBidderChange": "Skift",
+      "gaebWarnings": "Tjek inden du eksporterer:"
     },
     "chat": {
       "apply": "Anvend på budgettet",
@@ -1005,7 +1032,8 @@
     },
     "files": {
       "noImporter": "Ingen importfunktion fundet til .{{extension}}-filer",
-      "openFailed": "Filen kan ikke åbnes: {{error}}"
+      "openFailed": "Filen kan ikke åbnes: {{error}}",
+      "reading": "Indlæser {{name}}…"
     },
     "summary": {
       "siteCosts": "Byggepladsomkostninger",
@@ -1044,6 +1072,21 @@
       "fileService": {
         "thisFileUsesANewerIfcCalcFormat": "Denne fil bruger et nyere .ifcCalc-format ({{p0}}), end dette program understøtter (op til {{p1}}). Opdater Open Calc Studio for at åbne den."
       },
+      "gaebX84": {
+        "noSource": "Et X84-tilbud kræver den GAEB X83-tilbudsliste, som det besvarer. Importér først X83, eller vælg den ved eksport.",
+        "notX83": "Et X84-tilbud kan kun skrives på en GAEB X83-tilbudsliste (denne fil er i fase {{p0}}).",
+        "version": "GAEB DA XML-version {{p0}} understøttes ikke til X84-eksport (understøttet: 3.1, 3.2, 3.3).",
+        "lots": "Denne X83 er delt i partier (LotGrp); X84-eksport af partier understøttes endnu ikke.",
+        "bidder": "Et GAEB-tilbud skal angive tilbudsgiveren. Udfyld først firmanavn, adresse og by i rapportindstillingerne.",
+        "currency": "X83 er i {{p0}} og budgettet i {{p1}}. Priserne omregnes ikke; sæt først budgettets valuta til {{p0}}.",
+        "markups": "Tillæg og afrunding ({{p0}}%) er fordelt på enhedspriserne; et GAEB-tilbud har kun enhedspriser.",
+        "extraItem": "Post {{p0}} findes ikke i X83-tilbudslisten og er ikke med i tilbuddet.",
+        "unpriced": "{{p0}} poster har ingen enhedspris og er med i tilbuddet uden pris: {{p1}}",
+        "quantity": "Mængden afviger fra X83 ved {{p0}}. Tilbuddet bruger udbudsmængden.",
+        "freeQuantity": "Tilbudsgiveren vælger mængden ved {{p0}} (fri mængde), men budgettet har ingen. Indtast en mængde der.",
+        "markupItems": "{{p0}} tillægsposter er med i tilbuddet med deres grundbeløb, men uden tillægssats.",
+        "addressShortened": "Tilbudsgiverens adresse er længere, end GAEB tillader (40 tegn), og blev forkortet."
+      },
       "gaebImporter": {
         "notAGAEBDAXMLFile": "Ikke en GAEB DA XML-fil.",
         "gaebExchangePhaseIsNotSupportedAs": "GAEB-udvekslingsfase {{p0}} understøttes ikke som tilbudsliste.",
@@ -1061,7 +1104,8 @@
         "gaebX84ContainsNoUsableUnitPrices": "GAEB X84 indeholder ingen brugbare enhedspriser.",
         "theEstimateContainsDuplicateItemNumber": "Budgettet indeholder det dublerede postnummer {{p0}}.",
         "gaebX84ItemIsMissingFromThe": "GAEB X84-posten {{p0}} mangler i det aktuelle budget. Importér først den tilhørende X83-fil.",
-        "gaebX84ItemHasCalculationLinesDo": "GAEB X84-posten {{p0}} har beregningslinjer; overskriv ikke en eksisterende sammensætning med en tilbudspris."
+        "gaebX84ItemHasCalculationLinesDo": "GAEB X84-posten {{p0}} har beregningslinjer; overskriv ikke en eksisterende sammensætning med en tilbudspris.",
+        "outsideTotal": "{{p0}} GAEB-poster er alternativer, eventualposter uden sum eller udeladte poster ({{p1}}). De tæller her med i budgettets sum; et X84-tilbud udelader dem fra sin sum."
       },
       "tradxmlImporter": {
         "tradxmlContainsNoChapters": "TRADXML indeholder ingen kapitler."
@@ -1426,13 +1470,20 @@
       "unreachable": "Linjen har en ugyldig overordnet struktur og kan ikke vises i tabellen."
     },
     "countryReplaceConfirm": "Dette overslag har sin egen valuta eller egne {{taxName, tax:moms}}satser. Vil du erstatte dem med dem for {{country}}?\n\nAnnuller beholder dem; kun landet ændres.",
-    "countryChange": "Overslagets land"
+    "countryCaptionConfirm": "{{taxName, tax:moms}}rækkerne har deres egen tekst ({{captions}}). Erstat den med teksten for {{country}}?\n\nAnnuller beholder din egen tekst.",
+    "countryChange": "Overslagets land",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "Kontrolcenter",
     "badge": "{{count}} kontrolpunkter",
     "summary": "{{count}} kontrolpunkter i {{affected}} af {{rows}} budgetlinjer",
-    "scope": "Kontrollerer den aktive variant, inkl. skjulte linjer.",
     "filterLabel": "Kontrolkategori",
     "filters": {
       "all": "Alle",
@@ -1442,14 +1493,10 @@
     },
     "issueList": "Kontrolpunkter",
     "details": "Valgt kontrolpunkt",
-    "open": "Åbn",
     "row": "Budgetlinje",
-    "quantity": "Aktuel mængde",
-    "sourceValue": "Kildeværdi",
     "showRow": "Vis linje {{number}}",
     "back": "Tilbage til kontrolcentret",
     "selected": "Valgt fra kontrol: linje {{number}}",
-    "readOnly": "Disse kontroller ændrer ikke mængder eller priser. Markedspriser og eksterne Excel-filer verificeres ikke.",
     "empty": "Disse kontroller fandt ingen problemer.",
     "emptyFilter": "Ingen kontrolpunkter i denne kategori.",
     "showMore": "Vis flere ({{count}} tilbage)",
@@ -1486,7 +1533,16 @@
         "detail": "Målingseksporten har ingen verificeret PDF-hash. Gennemgå tegning og revision, før du bruger mængden."
       }
     },
-    "mobile": "Kontrol"
+    "mobile": "Kontrol",
+    "affected": "Berørte linjer",
+    "ofRows": "af {{rows}}",
+    "columns": {
+      "row": "Linje",
+      "description": "Beskrivelse",
+      "estimate": "Overslag",
+      "source": "Kilde",
+      "difference": "Forskel"
+    }
   },
   "shell": {
     "review": "Kontrolcenter"

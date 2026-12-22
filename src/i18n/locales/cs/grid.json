@@ -1,5 +1,13 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (dělitel z UI-1)",
+    "dropDivisor": "Tento řádek počítá s {{norm}} ÷ {{cap}} = {{shown}} na {{unit}}. Dělitel {{cap}} pochází z UI-1. S novým číslem dělitel zanikne a bude to {{typed}} na {{unit}}. Pokračovat?"
+  },
+  "hourLine": {
+    "priceBecomesRate": "Tento řádek měl cenu {{price}}. Jako práce v hodinách se cenou stane hodinová mzda ({{rate}} za hodinu) a {{column}} bude 1. Pokračovat?",
+    "missingNorm": "Zadejte, kolik hodin na {{unit}}. Teprve pak se hodinová mzda započítá."
+  },
   "sumBar": {
     "label": "Výpočet",
     "hours": "{{n}} h",
@@ -31,7 +39,7 @@
     "hoeveelheid": "Množství",
     "unit": "Měrná jednotka",
     "unitShort": "MJ",
-    "verrekenbaar": "Zúč.",
+    "verrekenbaar": "Zúčtovatelnost",
     "stelpostShort": "S",
     "normUnitPrice": "Cena/zdroj",
     "price": "Cena",
@@ -40,7 +48,7 @@
     "total": "Celkem",
     "chapterCode": "Kap.",
     "paragraph": "Oddíl",
-    "norm": "Norma",
+    "perUnit": "Na jednotku",
     "hours": "Hodiny",
     "tarief": "Hod. mzda",
     "labour": "Mzdy",
@@ -70,7 +78,7 @@
     "chapterCode": "kap",
     "paragraph": "odd",
     "price": "cena",
-    "norm": "norma",
+    "perUnit": "na j.",
     "hours": "hod",
     "tarief": "mzda",
     "labour": "mzdy",
@@ -95,8 +103,8 @@
     "total": "Částka (částka)\nkalk. řádek: = jcena\nkontrolní položka: Σ částka kalk. řádků\nrozpočtová položka: Σ částka kontrolních položek\nkapitola: Σ částka podřízených",
     "chapterCode": "Číslo kapitoly",
     "paragraph": "Číslo oddílu",
-    "wpPrice": "Cena za jednotku / zdroj",
-    "wpNorm": "Výkonová norma",
+    "wpPrice": "Cena za jednotku / zdroj; na řádku s hodinovou mzdou: hodinová mzda",
+    "wpNorm": "Na jednotku (norma)\nHodiny nebo spotřeba na jednotku řádku",
     "wpHours": "Hodiny (vypočteno: poč × norma)",
     "wpTarief": "Hodinová mzda: skupina A, B nebo C (sazba v Hodiny a přirážky), nebo zadejte vlastní částku za hodinu",
     "wpLabour": "Mzdové náklady\nSoučet řádků s resourceType=arbeid",
@@ -241,7 +249,18 @@
     "roundingOff": "žádné",
     "roundingCustom": "vlastní",
     "hoursAllFixed": "Všechny hodiny v této kapitole ({{fixed}}) jsou pevné: nemají normu, takže se nepřepočítávají. Změňte hodiny přímo na řádcích.",
-    "hoursBelowFixed": "Tato kapitola už má {{fixed}} hodin bez normy (např. jednotka h s vlastní hodinovou mzdou). Ty se nepřepočítávají, zadejte proto alespoň {{fixed}}."
+    "hoursBelowFixed": "Tato kapitola už má {{fixed}} hodin bez normy (např. jednotka h s vlastní hodinovou mzdou). Ty se nepřepočítávají, zadejte proto alespoň {{fixed}}.",
+    "dragTitle": "Přetáhněte nebo šipky: změnit pořadí",
+    "nameTitle": "Název přirážky",
+    "baseTitle": "Z čeho se tato přirážka počítá",
+    "addMarkup": "Přidat přirážku",
+    "removeMarkup": "Odebrat přirážku",
+    "newMarkup": "Nová přirážka",
+    "baseWithAbove": "S přirážkami výše",
+    "addMarkupDirect": "Přirážka: Přímé náklady",
+    "addMarkupCostPrice": "Přirážka: Vlastní náklady",
+    "baseOwnCosts": "Přímé náklady (− Subdodávky, Rezervy)",
+    "baseWithoutAbove": "Bez přirážek výše"
   },
   "undo": {
     "labourLine": "Přidat řádek mezd",
@@ -265,7 +284,10 @@
     "vatBaseSet": "Nastavení základu {{taxName, tax:DPH}}",
     "finalAmountSet": "Nastavení konečné částky",
     "roundingStep": "Krok zaokrouhlení",
-    "measurementLines": "Upravit řádky výměr"
+    "measurementLines": "Upravit řádky výměr",
+    "markupName": "Název přirážky",
+    "markupBase": "Základ přirážky",
+    "markupOrder": "Pořadí přirážek"
   },
   "pdfLinkMissing": "Zdrojové měření PDF chybí; poslední známé množství zůstává zachováno. Propojte měření znovu.",
   "measurement": {
@@ -299,9 +321,15 @@
     "expressionHint": "Napište =a*b*c/2 pro vzorec řádku: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Vzorec řádku {{expression}}, platí i pro řádky pod ním. Klikněte pro změnu; vymazáním jej odstraníte.",
     "expressionContinued": "Stejný vzorec řádku jako výše: {{expression}}. Klikněte pro změnu od tohoto řádku.",
-    "shape": "Tvar",
-    "shapeChoose": "Zvolit tvar",
+    "shape": "Typ řádku",
+    "shapeChoose": "Vyberte typ řádku",
     "shapeStandard": "Standardní",
+    "surcharge": "Přirážka %",
+    "surchargeFormula": "% z řádků výše",
+    "surchargeName": "Přirážka",
+    "surchargeOf": "z {{base}}",
+    "surchargeZero": "Součet výše je 0",
+    "surchargeBase": "Součet běžných řádků výše",
     "shapeNote": "Každý tvar se násobí počtem. ø je průměr: zadejte ho do sloupce {{length}}.",
     "shapeWrongUnit": "Dává {{unit}}; tato položka je v {{postUnit}}",
     "shapeUnitConfirm": "Tato položka je v {{from}}. {{shape}} dává {{to}}. Změnit jednotku na {{to}}? Poté zkontrolujte cenu.",

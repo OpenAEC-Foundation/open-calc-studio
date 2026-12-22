@@ -53,7 +53,7 @@ describe('BC3 (~K DIVISA)', () => {
     expect(text).toContain('~K|2\\2\\2\\3\\2\\2\\2\\2\\GBP\\|');
     const back = importBc3(text);
     expect(back.schedule.currency).toBe('GBP');
-    const total = recalculateItems(back.items).filter((i) => i.parentId === null).reduce((s, i) => s + i.total, 0);
+    const total = recalculateItems(back.items).filter((i) => i.parentId === null && !i.rowType.startsWith('staart_')).reduce((s, i) => s + i.total, 0);
     expect(total).toBeCloseTo(10 * 12.5 + 500, 6);
   });
 });

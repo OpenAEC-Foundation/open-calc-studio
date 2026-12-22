@@ -2,6 +2,7 @@ import { APP_VERSION } from './version.js';
 import { createHttpMcp } from './httpTransport';
 import { registerAppTools } from './appTools';
 import { registerCalcTools } from './calcTools';
+import { registerRecipeTools } from './recipeTools';
 import { importIfcx } from '../../src/services/importers/ifcxImporter';
 import { generateOpenaecIfcx } from '../../src/services/ifc/openaecIfcxGenerator';
 import { generateIfcxJson } from '../../src/services/ifc/ifcxJsonGenerator';
@@ -30,11 +31,13 @@ import { importBc3File } from '../../src/services/importers/bc3Importer';
 import { importOnlvFile } from '../../src/services/importers/onlvImporter';
 import { applyGaebX84, importGaeb } from '../../src/services/importers/gaebImporter';
 import { buildBc3Bytes } from '../../src/services/export/bc3Exporter';
+import { bidderFromCompany, exportGaebX84 } from '../../src/services/export/gaebX84Exporter';
 import { exportOnlv } from '../../src/services/export/onlvExporter';
 import { exportCuf } from '../../src/services/exporters/cufExporter';
 import { exportTradxml } from '../../src/services/exporters/tradxmlExporter';
 import { exportRsx } from '../../src/services/exporters/rsxExporter';
 import { parseCsv, parseXlsxTabular, autoDetectMapping, buildFromMapping, summarizeCells, TARGET_FIELDS, type ColumnMapping, type TabularData } from '../../src/services/importers/genericTabularImporter';
+import { applyTypedCellValues } from '../../src/state/slices/subSheetSlice';
 import type { CostItem, PriceRounding } from '../../src/types/costModel';
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -937,7 +940,7 @@ async function loadProjectFile(filePath: string): Promise<{ project: ProjectFile
       : ext === '.onlv' || ext === '.onlb' ? importOnlvFile(data)
       : ext === '.cuf' ? importCufXml(buffer.toString('utf-8'))
       : ext === '.rsx' ? importRsxXml(buffer.toString('utf-8'))
-      : importGaeb(buffer.toString('utf-8'));
+      : importGaeb(buffer.toString('utf-8'), basename(filePath));
     const now = new Date().toISOString();
     return {
       project: {
@@ -964,6 +967,7 @@ const server = new McpServer({
 
 registerAppTools(server, loadProjectFile);
 registerCalcTools(server);
+registerRecipeTools(server);
 
 // â”€â”€ Resources â”€â”€
 
@@ -988,11 +992,12 @@ server.tool('get_capabilities', 'List supported exchange formats and known MCP l
   native: ['.ifcCalc', '.ocs', '.json', '.ifcx'],
   importFiles: ['.xtb', '.calc', '.mdb', '.bc3', '.cuf', '.rsx', '.onlv', '.onlb', '.x81', '.x82', '.x83', '.x86', '.x87'],
   importTools: ['import_excel_csv', 'import_cuf_xml', 'import_tradxml', 'import_rsx', 'import_zsx', 'import_nsx', 'apply_gaeb_x84'],
-  exportFiles: ['.bc3', '.onlv', '.cuf', 'TRADXML', '.rsx'],
+  exportFiles: ['.bc3', '.onlv', '.cuf', 'TRADXML', '.rsx', '.x84 (export_gaeb_x84)'],
   otherExports: ['export_pdf', 'export_ifc', 'export_ifcx'],
+  costRecipes: ['list_cost_recipes', 'evaluate_cost_recipe', 'compare_cost_variants'],
   limitations: [
     'GAEB X84 requires a matching X83 budget and is applied as a price overlay.',
-    'GAEB import does not preserve every annex, alternative or free-text field; GAEB export is unavailable.',
+    'GAEB import does not preserve every annex, alternative or free-text field. GAEB export is an X84 bid on the X83 the budget came from (export_gaeb_x84); X81/X83/X86 export is unavailable.',
     'Desktop functions, PDF editing and IFC-Lite selection/takeoff use app_* tools and require the running app. Call app_list_actions for their catalogue.',
     'SIA 451/CRBX, PriMus DCF/XPWE and On-Screen Takeoff OST/OSP are unsupported.',
   ],
@@ -1366,6 +1371,28 @@ server.tool("export_exchange_file", "Write the current budget to a new BC3, ÖNO
     }
     writeFileSync(out, bytes, { flag: 'wx' });
     return ok({ success: true, format, filePath: out, byteCount: bytes.byteLength, warnings });
+  } catch (e: unknown) { return err((e as Error).message); }
+});
+
+server.tool("export_gaeb_x84", "Write a priced GAEB X84 bid on the GAEB X83 bill of quantities the current budget was imported from: same item numbers, IDs and structure; markups spread over the unit prices; alternatives and contingency items left out of the totals. The bidder comes from the company details unless given. Does not overwrite an existing file.", {
+  outputPath: z.string().describe('Absolute path for the new .x84 file'),
+  x83Path: z.string().optional().describe('The X83 the bid answers; only needed when the budget has no embedded X83 (imported before this tool existed)'),
+  bidder: z.object({
+    name: z.string(), street: z.string(), postalCode: z.string(), city: z.string(),
+    contact: z.string().optional(), phone: z.string().optional(), email: z.string().optional(),
+  }).optional().describe('Bidder name and address; default: the company details of the budget'),
+}, async ({ outputPath, x83Path, bidder }) => {
+  try {
+    const b = req();
+    const out = resolve(outputPath);
+    if (existsSync(out)) throw new Error(`Bestand bestaat al: ${out}`);
+    const result = exportGaebX84({
+      schedule: b.schedule, items: b.items,
+      x83: x83Path ? readFileSync(resolve(x83Path), 'utf-8') : undefined,
+      bidder: bidder ?? bidderFromCompany(b.project.companyInfo),
+    });
+    writeFileSync(out, result.xml, { flag: 'wx' });
+    return ok({ success: true, filePath: out, total: result.total, pricedCount: result.pricedCount, unpricedCodes: result.unpricedCodes, warnings: result.warnings });
   } catch (e: unknown) { return err((e as Error).message); }
 });
 
@@ -2000,6 +2027,12 @@ server.tool("remove_sheet", "Remove a spreadsheet.", {
   } catch (e: unknown) { return err((e as Error).message); }
 });
 
+/** Zelfde regels als de app: getalnotatie, formules berekend, opmaak behouden (knownbug 303). */
+function setShadowCellValues(sheet: SubSheet, values: Record<string, string>): void {
+  type AppCells = Parameters<typeof applyTypedCellValues>[0];
+  sheet.cells = applyTypedCellValues(sheet.cells as AppCells, values) as Record<string, SubSheetCell>;
+}
+
 server.tool("set_cell", "Set a single cell value in a spreadsheet. ref is e.g. 'A1'. Value may be a number, plain string, or '=...' formula.", {
   sheetId: z.string().describe("Sheet id"),
   ref: z.string().describe("Cell reference (A1, B2, ...)"),
@@ -2009,10 +2042,7 @@ server.tool("set_cell", "Set a single cell value in a spreadsheet. ref is e.g. '
     ensureShadowFromBudget();
     const s = shadow.sheets.find(x => x.id === sheetId);
     if (!s) throw new Error(`Sheet "${sheetId}" not found`);
-    const cell: SubSheetCell = { value };
-    const n = parseFloat(value);
-    if (!isNaN(n) && !value.startsWith('=')) cell.computed = n;
-    s.cells[ref.toUpperCase()] = cell;
+    setShadowCellValues(s, { [ref.toUpperCase()]: value });
     sendBridgeMutation("set_cell", { sheetId, ref: ref.toUpperCase(), value });
     return ok({ success: true, sheetId, ref: ref.toUpperCase(), value });
   } catch (e: unknown) { return err((e as Error).message); }
@@ -2042,13 +2072,9 @@ server.tool("set_cells_batch", "Set multiple cells in one call. Useful for bulk 
     ensureShadowFromBudget();
     const s = shadow.sheets.find(x => x.id === sheetId);
     if (!s) throw new Error(`Sheet "${sheetId}" not found`);
-    for (const c of cells) {
-      const ref = c.ref.toUpperCase();
-      const cell: SubSheetCell = { value: c.value };
-      const n = parseFloat(c.value);
-      if (!isNaN(n) && !c.value.startsWith('=')) cell.computed = n;
-      s.cells[ref] = cell;
-    }
+    const values: Record<string, string> = {};
+    for (const c of cells) values[c.ref.toUpperCase()] = c.value;
+    setShadowCellValues(s, values);
     sendBridgeMutation("set_cells_batch", { sheetId, cells: cells.map(c => ({ ref: c.ref.toUpperCase(), value: c.value })) });
     return ok({ success: true, sheetId, written: cells.length });
   } catch (e: unknown) { return err((e as Error).message); }

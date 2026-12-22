@@ -1,5 +1,13 @@
 {
   "normHoursPer": "{{norm}} giờ/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (số chia từ UI-1)",
+    "dropDivisor": "Dòng này tính với {{norm}} ÷ {{cap}} = {{shown}} trên mỗi {{unit}}. Số chia {{cap}} đến từ UI-1. Với số mới, số chia bị bỏ và thành {{typed}} trên mỗi {{unit}}. Tiếp tục?"
+  },
+  "hourLine": {
+    "priceBecomesRate": "Dòng này có giá {{price}}. Là nhân công tính theo giờ, lương theo giờ ({{rate}} mỗi giờ) trở thành giá, và {{column}} thành 1. Tiếp tục?",
+    "missingNorm": "Nhập số giờ cho mỗi {{unit}}. Khi đó lương theo giờ mới được tính."
+  },
   "sumBar": {
     "label": "Phép tính",
     "hours": "{{n}} giờ",
@@ -31,7 +39,7 @@
     "hoeveelheid": "Khối lượng",
     "unit": "Đơn vị",
     "unitShort": "ĐV",
-    "verrekenbaar": "Đ.chỉnh",
+    "verrekenbaar": "Khả năng điều chỉnh giá",
     "stelpostShort": "S",
     "normUnitPrice": "Giá/nguồn lực",
     "price": "Giá",
@@ -40,7 +48,7 @@
     "total": "Tổng",
     "chapterCode": "Ch.",
     "paragraph": "Mục",
-    "norm": "Định mức",
+    "perUnit": "Trên đơn vị",
     "hours": "Giờ",
     "tarief": "Lương giờ",
     "labour": "Nhân công",
@@ -70,7 +78,7 @@
     "chapterCode": "ch",
     "paragraph": "mục",
     "price": "giá",
-    "norm": "đmức",
+    "perUnit": "/đv",
     "hours": "giờ",
     "tarief": "lương",
     "labour": "nc",
@@ -95,8 +103,8 @@
     "total": "Thành tiền (amt)\ndòng tính toán: = unitpr\nmục theo dõi: Σ thành tiền các dòng tính toán\ncông tác: Σ thành tiền các mục theo dõi\nchương: Σ thành tiền các mục con",
     "chapterCode": "Số hiệu chương",
     "paragraph": "Số hiệu mục",
-    "wpPrice": "Giá trên một đơn vị / một nguồn lực",
-    "wpNorm": "Định mức sản xuất",
+    "wpPrice": "Giá trên một đơn vị / một nguồn lực; trên dòng có lương theo giờ: lương theo giờ",
+    "wpNorm": "Trên đơn vị (định mức)\nGiờ hoặc mức tiêu hao trên mỗi đơn vị của dòng",
     "wpHours": "Giờ công (tính: cnt × định mức)",
     "wpTarief": "Lương giờ: nhóm A, B hoặc C (mức trong Giờ và phụ phí), hoặc nhập số tiền mỗi giờ của riêng bạn",
     "wpLabour": "Chi phí nhân công\nTổng các dòng có resourceType=arbeid",
@@ -241,7 +249,18 @@
     "roundingOff": "không",
     "roundingCustom": "tự nhập",
     "hoursAllFixed": "Tất cả số giờ trong chương này ({{fixed}}) là cố định: chúng không có định mức nên không được điều chỉnh theo tỷ lệ. Hãy sửa số giờ ngay trên các dòng.",
-    "hoursBelowFixed": "Chương này đã có {{fixed}} giờ không có định mức (ví dụ đơn vị giờ với đơn giá giờ riêng). Số giờ đó không được điều chỉnh theo tỷ lệ, vì vậy hãy nhập ít nhất {{fixed}}."
+    "hoursBelowFixed": "Chương này đã có {{fixed}} giờ không có định mức (ví dụ đơn vị giờ với đơn giá giờ riêng). Số giờ đó không được điều chỉnh theo tỷ lệ, vì vậy hãy nhập ít nhất {{fixed}}.",
+    "dragTitle": "Kéo hoặc dùng phím mũi tên để đổi thứ tự",
+    "nameTitle": "Tên khoản phụ phí",
+    "baseTitle": "Khoản phụ phí này tính trên cơ sở nào",
+    "addMarkup": "Thêm phụ phí",
+    "removeMarkup": "Xóa phụ phí",
+    "newMarkup": "Phụ phí mới",
+    "baseWithAbove": "Gồm phụ phí phía trên",
+    "addMarkupDirect": "Phụ phí trên chi phí trực tiếp",
+    "addMarkupCostPrice": "Phụ phí trên giá thành",
+    "baseOwnCosts": "Chi phí trực tiếp không gồm thầu phụ và khoản tạm tính",
+    "baseWithoutAbove": "Không gồm phụ phí phía trên"
   },
   "undo": {
     "labourLine": "Thêm dòng nhân công",
@@ -265,7 +284,10 @@
     "vatBaseSet": "Đặt cơ sở tính {{taxName, tax:thuế GTGT}}",
     "finalAmountSet": "Đặt số tiền cuối cùng",
     "roundingStep": "Bước làm tròn",
-    "measurementLines": "Sửa dòng đo bóc"
+    "measurementLines": "Sửa dòng đo bóc",
+    "markupName": "Tên phụ phí",
+    "markupBase": "Cơ sở phụ phí",
+    "markupOrder": "Thứ tự phụ phí"
   },
   "pdfLinkMissing": "Thiếu phép đo nguồn PDF; khối lượng cuối cùng đã biết được giữ lại. Hãy liên kết lại phép đo.",
   "measurement": {
@@ -299,9 +321,15 @@
     "expressionHint": "Nhập =a*b*c/2 để tạo công thức dòng: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Công thức dòng {{expression}}, áp dụng cả cho các dòng bên dưới. Bấm để sửa; xóa trống để bỏ.",
     "expressionContinued": "Cùng công thức dòng như bên trên: {{expression}}. Bấm để sửa từ dòng này.",
-    "shape": "Hình dạng",
-    "shapeChoose": "Chọn hình dạng",
+    "shape": "Loại dòng",
+    "shapeChoose": "Chọn loại dòng",
     "shapeStandard": "Chuẩn",
+    "surcharge": "Phụ phí %",
+    "surchargeFormula": "% của các dòng phía trên",
+    "surchargeName": "Phụ phí",
+    "surchargeOf": "của {{base}}",
+    "surchargeZero": "Tổng phía trên là 0",
+    "surchargeBase": "Tổng các dòng thường phía trên",
     "shapeNote": "Mỗi hình được nhân với số lượng. ø là đường kính: nhập vào cột {{length}}.",
     "shapeWrongUnit": "Cho ra {{unit}}; hạng mục này tính bằng {{postUnit}}",
     "shapeUnitConfirm": "Hạng mục này tính bằng {{from}}. {{shape}} cho ra {{to}}. Đổi đơn vị sang {{to}}? Sau đó hãy kiểm tra lại giá.",

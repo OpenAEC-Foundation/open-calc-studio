@@ -113,5 +113,34 @@
       "luecken_other": "{{count}} Positionen enthalten auszufüllende Lücken (Ausschreiber-/Bieterlücken); sie erscheinen als ____ in den Notizen."
     },
     "plannerTitle": "Aus Open Planner Studio eingelesen"
+  },
+  "costRecipe": {
+    "title": "Kostenrezept",
+    "recipes": "Rezepte",
+    "builtIn": "Mitgeliefert",
+    "own": "Eigene Rezepte",
+    "import": "Import…",
+    "export": "Export",
+    "remove": "Entfernen",
+    "dimensions": "Maße",
+    "breakdown": "Kostenaufbau",
+    "total": "Gesamt",
+    "perUnit": "Pro {{unit}}",
+    "hours": "Stunden",
+    "indicative": "Richtwert: ein Preis oder Arbeitsaufwand aus dem Rezept oder ein Referenzpreis. Tragen Sie Ihren eigenen Preis in die Preisbibliothek der Kalkulation ein.",
+    "otherCurrency": "Die Preise in diesem Rezept sind in {{recipe}}, die Kalkulation ist in {{estimate}}. Geben Sie eigene Preise an.",
+    "variants": "Varianten",
+    "addVariant": "Diese Maße als Variante hinzufügen",
+    "variant": "Variante",
+    "difference": "Differenz",
+    "cheapest": "Am günstigsten",
+    "invalid": "Nicht gültig",
+    "removeVariant": "Variante {{name}} entfernen",
+    "variantsHint": "Zwei oder mehr Maßsätze hinzufügen, um zu sehen, welcher am wenigsten kostet.",
+    "standardVariant": "Standardmaße",
+    "insert": "In Kalkulation einfügen",
+    "insertVariants": "Varianten als Kalkulationsvarianten einfügen",
+    "undoInsert": "Kostenrezept: {{name}}",
+    "undoInsertVariants": "Kostenrezept: {{name}}, {{count}} Varianten"
   }
 }

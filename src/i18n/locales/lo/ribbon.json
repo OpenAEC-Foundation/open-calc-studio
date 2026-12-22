@@ -3,18 +3,14 @@
     "file": "ໄຟລ໌",
     "home": "ແຜນງົບປະມານ",
     "budget": "ແຜນງົບປະມານ",
-    "ifc": "IFC",
     "view": "ມຸມມອງ",
     "rapportage": "ບົດລາຍງານ",
     "offerte": "ໃບສະເໜີລາຄາ",
     "spreadsheet": "ຕາຕະລາງຄິດໄລ່",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "ການຈັດຮູບແບບຂໍ້ຄວາມ"
   },
-  "placeholders": {
-    "viewer3d": "ຕົວສະແດງຜົນ 3D IFC — ລາກໄຟລ໌ .ifc ມາວາງໃສ່ພື້ນທີ່ເຮັດວຽກ ຫຼື ກົດ \"ເປີດ IFC...\"",
-    "pdf": "ຕົວສະແດງຜົນ PDF ພ້ອມເຄື່ອງມືວັດແທກ — ເປີດໄຟລ໌ PDF ແລ້ວໃຊ້ເຄື່ອງມືສຳລັບແທກລວງຍາວ/ເນື້ອທີ່"
+  "find": {
+    "label": "ຊອກຫາໃນການປະເມີນ"
   },
   "home": {
     "clipboard": "ຄລິບບອດ",
@@ -76,6 +72,9 @@
     "projectGroup": "ໂຄງການ",
     "projectData": "ລາຍລະອຽດໂຄງການ",
     "projectDataTitle": "ກຳນົດຊື່/ເລກທີໂຄງການ, ລູກຄ້າ, ວັນທີລາຍງານ ແລະ ຕົວເລກສຳຄັນ",
+    "tutorials": "ແບບຝຶກຫັດ",
+    "tutorialsTitle": "ຮຽນໂປຣແກຣມເທື່ອລະຂັ້ນໃນການປະເມີນລາຄາຝຶກຫັດ",
+    "helpGroup": "ຊ່ວຍເຫຼືອ",
     "variantsGroup": "ຕົວເລືອກປ່ຽນ",
     "variants": "ຕົວເລືອກປ່ຽນ",
     "variantsOnTitle": "ເປີດຕົວເລືອກປ່ຽນງົບປະມານແລ້ວ. ກົດເພື່ອປິດ.",
@@ -93,7 +92,9 @@
     "optionSetName": "ຊຸດຕົວເລືອກ {{n}}",
     "optionName": "ຕົວເລືອກ {{letter}}",
     "resourceType": "ປະເພດຄ່າໃຊ້ຈ່າຍ",
-    "resourceTypeTitle": "ສະແດງ ຫຼື ເຊື່ອງຖັນປະເພດຄ່າໃຊ້ຈ່າຍ"
+    "resourceTypeTitle": "ສະແດງ ຫຼື ເຊື່ອງຖັນປະເພດຄ່າໃຊ້ຈ່າຍ",
+    "costRecipe": "ສູດຕົ້ນທຶນ",
+    "costRecipeTitle": "ຄິດໄລ່ຕົ້ນທຶນຂອງອົງປະກອບອາຄານໜຶ່ງຈາກຂະໜາດຂອງມັນ ແລະ ໃສ່ໃນງົບປະມານ"
   },
   "budget": {
     "rows": "ແຖວ",
@@ -106,13 +107,6 @@
     "indent": "ຫຍໍ້ໜ້າເຂົ້າ",
     "outdent": "ຫຍໍ້ໜ້າອອກ"
   },
-  "ifc": {
-    "exchange": "ແລກປ່ຽນຂໍ້ມູນ",
-    "exportIfc": "ສົ່ງອອກ IFC",
-    "importIfc": "ນຳເຂົ້າ IFC",
-    "report": "ບົດລາຍງານ",
-    "generateReport": "ສ້າງລາຍງານ"
-  },
   "rapportage": {
     "printing": "ການພິມ",
     "print": "ພິມ",
@@ -121,6 +115,7 @@
     "pdfExport": "ສົ່ງອອກ PDF",
     "excelExport": "ສົ່ງອອກ Excel",
     "ifcExport": "ສົ່ງອອກ IFC",
+    "htmlExport": "ສົ່ງອອກ HTML",
     "reports": "ບົດລາຍງານ",
     "clientBudget": "ງົບປະມານລູກຄ້າ",
     "internalBudget": "ພາຍໃນ",
@@ -158,7 +153,7 @@
     "properties": "ຄຸນລັກສະນະ",
     "propertiesTitle": "ຄຸນລັກສະນະຂອງບົດລາຍງານ: ເປີດ/ປິດ ຈຳນວນ, ຈຸດເນັ້ນການປ່ຽນແປງ",
     "logos": "ໂລໂກ້",
-    "logosTitle": "ຕັ້ງຄ່າໂລໂກ້ສຳລັບບົດລາຍງານ (ຄ່າເລີ່ມຕົ້ນ ຫຼື ໂລໂກ້ກຳນົດເອງ ຊ້າຍ/ຂວາ)",
+    "logosTitle": "ຕັ້ງຄ່າໂລໂກ້ສຳລັບບົດລາຍງານ (ຊ້າຍ/ຂວາ)",
     "logosModalTitle": "ໂລໂກ້ບົດລາຍງານ",
     "propsModalTitle": "ຄຸນລັກສະນະບົດລາຍງານ",
     "propShowQuantities": "ສະແດງຈຳນວນ",
@@ -177,7 +172,13 @@
     "lineColor": "ສີເສັ້ນ",
     "lineColorTitle": "ສີຂອງເສັ້ນຂັ້ນຫົວເຈ້ຍ",
     "default": "ຄ່າເລີ່ມຕົ້ນ",
-    "excelExportFailed": "ການສົ່ງອອກ Excel"
+    "excelExportFailed": "ການສົ່ງອອກ Excel",
+    "projectGroup": "ໂຄງການ",
+    "projectDocuments": "ເອກະສານໂຄງການ",
+    "projectDocumentsTitle": "ເອກະສານໂຄງການຂອງສະເປນ ແລະ ເມັກຊິໂກ: ການປະເມີນພ້ອມການວັດແທກ ແລະ ລາຍການລາຄາສະບັບທີ 1 ແລະ 2",
+    "docPresupuestoMediciones": "ການປະເມີນ ແລະ ການວັດແທກ",
+    "docCuadroPrecios1": "ລາຍການລາຄາສະບັບທີ 1",
+    "docCuadroPrecios2": "ລາຍການລາຄາສະບັບທີ 2"
   },
   "view": {
     "zoom": "ຂະຫຍາຍ/ຫຍໍ້",

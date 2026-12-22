@@ -9,7 +9,8 @@
     "files": "Filer",
     "shortcuts": "Hurtigtaster",
     "plugins": "Programtillegg",
-    "about": "Om"
+    "about": "Om",
+    "company": "Firma"
   },
   "general": {
     "application": "Program",

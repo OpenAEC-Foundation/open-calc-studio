@@ -217,5 +217,15 @@
     "totalOffer": "Kami boleh melaksanakan kerja ini dengan harga: {{amount}}",
     "inclVatNote": "Amaun ini termasuk {{taxName, tax:SST}} ({{rate}}).",
     "inclVatNoteMixed": "Amaun ini termasuk {{taxName, tax:SST}}."
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "Anggaran dan pengukuran",
+    "cuadroPrecios1": "Senarai harga no. 1",
+    "cuadroPrecios2": "Senarai harga no. 2",
+    "partial": "Separa",
+    "chapterTotal": "Jumlah {{name}}",
+    "total": "Jumlah kos langsung",
+    "rest": "Kos lain",
+    "itemTotal": "Jumlah item"
   }
 }

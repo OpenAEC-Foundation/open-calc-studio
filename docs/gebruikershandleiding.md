@@ -90,6 +90,8 @@ De balk onderaan toont het aantal regels, de actieve cel en het totaal. Selectee
 
 Druk overal op `F1`, klik op **Hulp** in de titelbalk, of kies **Bestand › Hulp**. Nieuw hier? Klik bovenaan de hulppagina op **Rondleiding starten**. In ongeveer een minuut loop je langs het scherm en zie je waar alles staat. Een nieuwe installatie biedt de rondleiding aan bij de eerste start.
 
+Liever zelf proberen? Onder **Oefenen** in de inhoud van de hulp staan oefeningen waarin je de stappen zelf doet, in een aparte oefenbegroting. Aan je eigen werk verandert niets, en met **Laat zien** doet het programma een stap voor je als je er niet uitkomt.
+
 Typ een woord in het zoekveld bovenaan; je krijgt hulponderwerpen en ook knoppen te zien. Met **Laat zien waar deze knop zit** wijst de hulp de knop voor je aan in het programma.
 
 Volgende stap: [Je eerste begroting](#je-eerste-begroting).
@@ -245,7 +247,7 @@ Het loon per eenheid bepaalt hoe een rekenregel rekent:
 | zonder norm, of met loon per eenheid | Aantal × (prijs + loon per eenheid) |
 | met norm, zonder loon | Aantal × norm ÷ capaciteit × prijs |
 
-Met een norm en een tariefgroep is het loon per eenheid norm ÷ capaciteit × tarief van de groep. Zonder norm houdt een regel zijn eigen loon, ook als het groepstarief verandert. Dat loon komt uit een import, de voorbeeldbegroting of het veld **Loon per eenheid** in [Begeleid begroten](#begeleid-begroten). Een lege capaciteit telt als 1.
+Met een norm en een tariefgroep is het loon per eenheid norm ÷ capaciteit × tarief van de groep. Zonder norm houdt een regel zijn eigen loon, ook als het groepstarief verandert. Dat loon komt uit een import of het veld **Loon per eenheid** in [Begeleid begroten](#begeleid-begroten). Een lege capaciteit telt als 1.
 
 Een begrotingspost telt de bedragen van de regels eronder op. Zonder regels, of als die samen niets opleveren, rekent hij met zijn eigen prijs: Aantal × prijs. De eenheidsprijs van een post is bedrag ÷ aantal; een ander aantal op een post met regels verandert dus alleen de eenheidsprijs.
 
@@ -256,10 +258,10 @@ In de voorbeeldbegroting heeft de post **Ontgraven bouwput** (92 m³) twee regel
 | Regel | Berekening | Bedrag |
 |---|---|---|
 | Graafmachine, materieel | 18 uur × € 80 | € 1.440,00 |
-| Grondwerker, arbeid, groep B, zonder norm | 14 uur × € 60 eigen loon | € 840,00 |
+| Grondwerker, arbeid, groep A | 14 uur × € 60 uurloon van groep A | € 840,00 |
 | De post | € 1.440 + € 840 | € 2.280,00 |
 
-De eenheidsprijs van de post is € 2.280 ÷ 92 = € 24,78 per m³. De grondwerker heeft geen norm en houdt dus zijn € 60, ook als groep B een ander tarief heeft.
+De eenheidsprijs van de post is € 2.280 ÷ 92 = € 24,78 per m³. De grondwerker rekent met het uurloon van groep A. Verander je dat bij **Uren & opslagen**, dan verandert deze regel mee.
 
 ### Kolommen in elke weergave
 
@@ -284,7 +286,7 @@ UI-1 laat zien hoe een regel uit norm en capaciteit rekent.
 | **Prod.norm** | Norm per eenheid, bijvoorbeeld uren per m² | rekenregel |
 | **Prod.cap.** | Capaciteit, de deler van de norm | rekenregel |
 | **Hoeveelheid** | Regel: Aantal × norm ÷ capaciteit. Post: het aantal | post (wijzigt het aantal) |
-| **Verr.** | V verrekenbaar, A aanbod, N niet verrekenbaar, F fictief | hoofdstuk |
+| **Verrekenbaarheid** | V verrekenbaar, A aanbod, N niet verrekenbaar, F fictief | hoofdstuk |
 | **Prijs/middel** | Prijs per eenheid middel; op een post de eigen prijs | rekenregel, post |
 | **Eenheidsprijs** | Regel: het bedrag van de regel. Begrotingspost: bedrag ÷ aantal. Bewakingspost: som van de regels | — |
 | **Bedrag** | Post en hoofdstuk: som van alles eronder; leeg op een rekenregel | — |
@@ -309,8 +311,8 @@ Een hoofdstukrij toont in UI-2 alleen nummer, codes en omschrijving; zijn totale
 |---|---|---|
 | **Hst** | Code van het hoofdstuk bovenaan | hoofdstuk. Typ je op een paragraafrij in Hst, dan verandert de code van de paragraaf |
 | **Paragraaf** | Code van de paragraaf | — |
-| **Prijs** | Prijs per eenheid; op een post de eigen prijs | rekenregel, post |
-| **Norm** | Uren of verbruik per eenheid | rekenregel |
+| **Prijs** | Prijs per eenheid; op een post de eigen prijs. Op een regel met uurloon en zonder eigen prijs is de prijs het uurloon: typ je hier een bedrag, dan wordt dat het eigen uurloon | rekenregel, post |
+| **Per eenheid** | De norm: uren of verbruik per eenheid (bijv. 0,5 u/m²). Heeft de regel een capaciteit uit UI-1, dan staat hier norm ÷ capaciteit. Is het leeg op een arbeidsregel in m² (of een andere eenheid dan uur) met een uurloon, dan telt het uurloon nog niet mee: vul de uren per eenheid in. Arbeid in uren met een uurloon krijgt vanzelf 1; stond er al een prijs, dan vraagt de app eerst of die mag vervallen | rekenregel |
 | **Uren** | Arbeidsuren, zie hieronder | regel **+** |
 | **Uurloon** | Groep A, B of C (de cel toont ook het bedrag, bijv. C · 82), een eigen bedrag per uur, of leeg; groepstarieven in [Uren en opslagen](#uren-en-opslagen) | rekenregel |
 | **Loon** t/m **Onderaann.** | Het bedrag, verdeeld naar soort | — |
@@ -342,13 +344,14 @@ Op een rekenregel is **Kosten e/d** de prijs plus het loon per eenheid. Heeft de
 | alle andere regels (Materiaal, Materieel, Onderaannemer of Stelpost zonder groep; een norm zonder soort en zonder groep, zoals kg per m² uit UI-1; Arbeid in m² zonder norm) | leeg |
 | post en de regel **+** | som van de uren eronder, binnen de actieve variant |
 
-Op een rekenregel of post typ je geen uren: je verandert **Aantal** of **Norm**. Op de regel **+** van een hoofdstuk typ je wel uren; de normen eronder schalen dan naar rato mee. Hoe dat werkt, staat bij [Uren en opslagen](#uren-en-opslagen).
+Op een rekenregel of post typ je geen uren: je verandert **Aantal** of **Per eenheid**. Op de regel **+** van een hoofdstuk typ je wel uren; de normen eronder schalen dan naar rato mee. Hoe dat werkt, staat bij [Uren en opslagen](#uren-en-opslagen).
 
 ### Waarom is mijn getal zo?
 
 - **Uren op een post zijn niet het aantal van de post.** Een post van 28 m² met 6 arbeidsuren eronder toont 6 bij Uren; de 28 staat bij Aantal.
-- **Een norm typen in UI-2** op een regel zonder soort en zonder tariefgroep maakt er Arbeid van; het bedrag staat dan onder Loon. Heeft de regel een prijs, dan rekent hij Aantal × norm × prijs.
+- **Per eenheid typen in UI-2** op een regel zonder soort en zonder tariefgroep maakt er Arbeid van; het bedrag staat dan onder Loon. Heeft de regel een prijs, dan rekent hij Aantal × norm × prijs.
 - **Eenheid uur maakt een regel niet vanzelf Arbeid.** Huur je materieel in uren, kies dan soort **Materieel**. Kies je **Arbeid** op een regel in uren zonder prijs en zonder norm, dan krijgt hij tariefgroep A en norm 1 en rekent hij met het tarief van groep A.
+- **Per eenheid is anders dan de norm in UI-1.** UI-1 heeft naast de norm een kolom Prod.cap.; de regel rekent met norm ÷ capaciteit. UI-2 heeft die kolom niet en toont daarom de uitkomst: norm 1 en capaciteit 10 is 0,1 per eenheid. Typ je in UI-2 een nieuw getal op zo'n regel, dan vraagt hij eerst of de capaciteit weg mag.
 - **Σ bij Aantal.** Het aantal van de post komt uit zijn [meetregels](#meetregels); de uren komen uit de rekenregels.
 
 ## Bewerken en ongedaan maken
@@ -431,13 +434,21 @@ De onderste tabel, **Staartkosten**, bouwt vanuit de directe kosten de prijs op.
 
 Typ een percentage in de kolom **%** en druk op `Enter`; alle totalen rekenen direct mee. Elke wijziging maak je ongedaan met `Ctrl+Z`.
 
+#### Eigen opslagen: naam, volgorde en grondslag
+
+- **Naam:** klik op de naam van een opslag en typ een nieuwe. `Enter` bewaart, `Esc` zet de oude terug.
+- **Volgorde:** sleep een opslag aan het greepje (⋮⋮) voor de naam, of kies het greepje en gebruik de pijltjestoetsen. De opslagen rekenen van boven naar beneden, dus de volgorde kan de bedragen veranderen. Een opslag blijft in zijn eigen blok: boven of onder **Kostprijs**. Afronding en btw blijven onderaan.
+- **Grondslag:** het grijze bedrag in de kolom **Grondslag** is waarover de opslag rekent. Klik erop om te kiezen: alleen de kosten, of de kosten plus de opslagen erboven. De lijst toont bij elke keuze het bedrag. In Spanje rekenen algemene kosten en winst bijvoorbeeld allebei over de directe kosten. De opslag over onderaanneming rekent alleen over het onderaangenomen deel, tenzij je **Met opslagen erboven** kiest: dan komen de bedragen van de opslagen erboven erbij.
+- **Toevoegen:** klik op **+ Opslag op directe kosten** (die hoort dan bij de kostprijs) of **+ Opslag op kostprijs**, en typ de naam en het percentage.
+- **Verwijderen:** wijs een opslag aan en klik op het **×** achter de naam.
+
 #### Afronden en een vast eindbedrag
 
 Kies op de regel afronding een stap (bijvoorbeeld op € 100) om het totaal exclusief btw automatisch af te ronden, of typ zelf een vast afrondingsbedrag. Je kunt ook het gewenste eindbedrag typen op de regel **Totaal excl. btw. incl. opslagen:**; de afronding wordt dan het verschil. Maak het veld leeg om weer automatisch af te ronden.
 
 #### Twee btw-tarieven
 
-Normaal valt alles onder het hoge tarief. Wil je werk onder het lage tarief brengen, klik dan met de rechtermuisknop op die regels in het grid en kies **Btw laag tarief**; de grondslag voor het lage tarief wordt dan voor je berekend. Je kunt de grondslag ook zelf typen naast de regel btw laag. Heeft het land van het project geen verlaagd tarief voor de bouw, dan is de regel btw laag grijs en staat erbij waarom.
+Normaal valt alles onder het hoge tarief. Wil je werk onder het lage tarief brengen, klik dan met de rechtermuisknop op die regels in het grid en kies **Btw laag tarief**; de grondslag voor het lage tarief wordt dan voor je berekend. Je kunt de grondslag ook zelf typen naast de regel btw laag. Heeft het land van het project geen verlaagd tarief voor de bouw, dan is er geen regel btw laag. Alleen als er nog regels op laag staan, blijft hij grijs staan met de reden erbij.
 
 ### Waar het totaal staat
 
@@ -489,6 +500,21 @@ Dit kan ook via **Bestand › Importeren**, onder **Prijsbibliotheek**.
 
 Dit verandert alle prijzen in de begroting: prijs per middel, materiaal en arbeid. De staartpercentages blijven gelijk, en je kunt het ongedaan maken.
 
+### Een bouwdeel uitrekenen met een kostenrecept
+
+Een kostenrecept rekent de kosten van één bouwdeel uit zijn maten, bijvoorbeeld een houten balklaag of een paal.
+
+1. Zet de cursor in het hoofdstuk waar de post moet komen.
+2. Klik op het tabblad **Begroting** op **Kostenrecept**.
+3. Kies een recept en vul de maten in. De kostenopbouw rekent mee terwijl je typt.
+4. Klik op **In begroting zetten**. Je krijgt één begrotingspost met de regels van het recept eronder, als één ongedaan-stap. Daarna zijn het gewone regels.
+
+Wil je ontwerpen vergelijken, klik dan bij elke set maten op **Deze maten als variant toevoegen**. De lijst toont ze op volgorde van kosten. Met **Varianten als begrotingsvarianten zetten** krijgt elke variant zijn eigen variant in de begroting.
+
+Een regel met een * gebruikt een richtwaarde: een prijs of arbeidsnorm uit het recept, of een referentieprijs uit de bibliotheek. Geef je eigen prijs in de prijsbibliotheek. De meegeleverde recepten rekenen in euro's; is de begroting in een andere valuta, dan zegt het venster dat. Het recept rekent alleen kosten; het toetst niet of een ontwerp sterk genoeg is.
+
+Onder **Eigen recepten** kun je een recept als JSON-bestand importeren en exporteren. Hetzelfde bestand werkt in de library, de rekenservice en de MCP-server.
+
 Wil je weten of een nieuwere catalogus andere prijzen heeft, kijk dan bij [Prijsbronnen en updates](#prijsbronnen-en-updates).
 
 ## Meetregels
@@ -511,13 +537,37 @@ Meetregels horen bij een begrotingspost of een bewakingspost. Je hebt ze in de w
 - Een regel met één ingevuld vak telt dat getal zoals je het typte.
 - Typ een negatief getal voor een aftrek, zoals een kozijnsparing in een wand.
 - De **Som** van alle regels wordt de hoeveelheid van de post.
-- Onder **Vorm** kies je een driehoek, cirkel, cilinder en andere vormen. Elke vorm telt maal het aantal; bij ronde vormen vul je de diameter in bij **Lengte**.
+- Onder **Regeltype** kies je een driehoek, cirkel, cilinder en andere vormen. Elke vorm telt maal het aantal; bij ronde vormen vul je de diameter in bij **Lengte**.
 - Typ een regelformule zoals `=a*b*c/2` in de omschrijving: a is het aantal, b de lengte, c de breedte en d de hoogte.
-- Typ `=` in een vak en klik op een vak van deze of een andere post om ernaar te verwijzen.
+- Typ `=` in een vak om te rekenen met andere regels of posten; zie hieronder.
 
 Je kunt een blok uit Excel in de regels plakken: de kolommen worden gelezen als omschrijving, aantal, lengte, breedte en hoogte.
 
 Verander je de hoeveelheid van de post met de hand, dan zie je een waarschuwing dat die afwijkt van de som van de regels. Klik op **Totaal overnemen** om de som weer te gebruiken.
+
+### Toeslag, zoals zaagverlies
+
+Wil je een percentage bovenop de regels, zoals 10% zaagverlies op een balklaag, gebruik dan een toeslagregel.
+
+1. Voeg onder de regels een nieuwe regel toe.
+2. Klik op het knopje **Regeltype** vóór de omschrijving en kies **Toeslag %**.
+3. Bij **Aant.** staat al 10%. Voor 20% typ je `20` of `20%`.
+
+De regel telt dat percentage van alle gewone regels erboven op. Een aftrek, zoals een sparing, gaat er eerst af. Bij `10 % van 44,00 m` staat er 4,40 bij **Uitkomst**. Is de som erboven nul, dan komt er niets bij. Verander je een regel erboven, dan rekent de toeslag vanzelf mee. Tussentotalen en andere toeslagregels tellen niet mee, dus 10% zaagverlies en 5% overlap gaan allebei over dezelfde som.
+
+### Rekenen met andere regels
+
+Typ `=` in een vak en klik op wat je wilt gebruiken. De verwijzing komt tussen haken in het vak, en rekent mee als de bron verandert.
+
+| Je klikt op | In het vak | Betekent |
+|---|---|---|
+| een vak van deze post | `[R1.L]` | de lengte van regel 1 |
+| de **Uitkomst** van een regel | `[R3]` | wat regel 3 oplevert |
+| een andere post | `[21.01.003]` | de hoeveelheid van die post |
+
+Sleep over vakken of uitkomsten om ze op te tellen: dat geeft `=SUM([R1]:[R3])`. Shift-klik werkt ook. `MIN` en `MAX` typ je zelf. Lege vakken en regels met alleen een omschrijving tellen niet mee.
+
+Hoort de factor bij elke regel apart, gebruik dan een eigen kolom. Klik op **+** in de kop van het tabelletje, geef de kolom een naam zoals *Verlies* en vul per regel een factor in, zoals `1,1`. Een eigen kolom vermenigvuldigt de uitkomst van de regel. Een post heeft hoogstens vier eigen kolommen.
 
 ### Decimalen
 
@@ -939,7 +989,7 @@ Het paneel is in groepen verdeeld, en de groep bepaalt wat er met het bestand ge
 | **GAEB DA XML (.x83)** | Duitse bestekken |
 | **XPWE / XC4** | Italiaanse en Tsjechische begrotingen; het bronbestand blijft bewaard, zodat je ernaar terug kunt exporteren |
 
-**In de open begroting** voegt toe aan de begroting die je open hebt. **GAEB-aanbieding (.x84)** zet biedprijzen in het geopende X83-bestek, dus open dat eerst.
+**In de open begroting** voegt toe aan de begroting die je open hebt. **GAEB-aanbieding (.x84)** zet biedprijzen in het geopende X83-bestek, dus open dat eerst. Een geïmporteerde X83 blijft in je begrotingsbestand; die heb je nodig voor je eigen aanbieding, zie [Bestanden exporteren](#bestanden-exporteren).
 
 **Prijsbibliotheek** bewaart een prijslijst op deze computer voor elke begroting, zonder een begroting te maken: **Prijslijst (Excel / CSV / JSON / BC3)**, **Prijslijst (ZSX)** en **Prijscatalogus (BMEcat/DICO)**. Zie [Prijsbibliotheken](#prijsbibliotheken).
 
@@ -1014,10 +1064,22 @@ Met **Bestand › Exporteren** geef je je begroting door aan iemand die met een 
 | **Export Inschrijfstaat (.xlsx)** | Een Excel-werkmap met de geprijsde staat, om te versturen of in Excel te bewerken |
 | **CUF-XML** | Het Nederlandse uitwisselformaat voor calculaties, te lezen door Ibis, Kraan, ArchiCalc en WpCalc. De aanbevolen keuze voor uitwisseling in Nederland |
 | **FIEBDC-3 (.bc3)** | Het Spaanse uitwisselformaat, met hoofdstukken, partida's en decomposities |
+| **GAEB-aanbieding (.x84)** | Een geprijsde aanbieding voor een Duitse aanbesteding: jouw eenheidsprijzen op het GAEB X83-bestek dat je kreeg |
 | **ÖNORM A 2063 (.onlv)** | Het Oostenrijkse uitwisselformaat, met Leistungsgruppen, subgroepen en posities |
 | **IBIS-TRAD XML** | Experimenteel: alleen de basisstructuur |
 | **RAW RSX** | Grond-, weg- en waterbouw (CROW GWW); beperkt |
 | **WPCalc (.calc)** | Een WPCalc-database voor uitwisseling met WpCalc. Alleen in de desktop-app |
+
+### Een GAEB-aanbieding (.x84)
+
+Een Duitse aanbesteding komt als GAEB X83-bestand. Importeer het via **Bestand › Importeren › GAEB DA XML**, prijs de posten en kies dan **GAEB-aanbieding (.x84)**. Open Calc Studio bewaart de X83 in je begrotingsbestand, zodat de aanbieding precies zijn positienummers, volgorde en indeling krijgt.
+
+- Voor de export toont een venster de inschrijver: jouw bedrijf uit **Projectgegevens** of **Voorkeuren**. Klopt het, klik dan op **Aanbieding exporteren**, of op **Wijzigen** om het aan te passen. Een GAEB-aanbieding moet bedrijfsnaam, adres, postcode en plaats noemen; ontbreekt er een, dan vraagt het venster erom. Wat je invult wordt bij je bedrijfsgegevens bewaard. Daaronder toont het venster wat je moet nalopen, zoals posten zonder prijs, voordat je op **Aanbieding exporteren** klikt.
+- Je opslagen (AK, W&R, afronding) worden naar rato over de eenheidsprijzen verdeeld. Een GAEB-aanbieding kent alleen eenheidsprijzen.
+- Alternatieven, stelposten zonder totaal en vervallen posten krijgen een prijs, maar tellen niet mee in het totaal van de aanbieding.
+- Posten zonder prijs staan zonder prijs in de aanbieding; de melding na de export noemt ze.
+- Toeslagposten (Zuschlagspositionen) krijgen hun grondslag, maar geen toeslagpercentage.
+- Een begroting die is ingelezen voordat deze keuze bestond, heeft geen X83 in zich. De export vraagt dan om het X83-bestand.
 
 Is de begroting ingelezen uit een XPWE- of XC4-bestand, dan verschijnt er een extra keuze **Terug naar XPWE** of **Terug naar XC4**. Die schrijft de ondersteunde wijzigingen terug in het bronbestand.
 
@@ -1102,12 +1164,24 @@ Heeft de begroting varianten, dan toont het rapport alleen de gekozen variant. Z
 
 **Stand werk** en **Termijnstaat** gaan over één termijn uit [Uitvoering: de stand van het werk per termijn](#uitvoering-de-stand-van-het-werk-per-termijn). In de balk boven het rapport kies je de termijn. Bij **Stand werk** vink je **Op niveau aanneemsom** aan om de bedragen met de opslagen te tonen in plaats van in directe kosten; staat dat rapport open, dan slaat **Excel Export** het op als Excel-bestand met dezelfde regels en bedragen. De regels van de termijnstaat staan in [Termijnstaat: wat de opdrachtgever voor een termijn betaalt](#termijnstaat-wat-de-opdrachtgever-voor-een-termijn-betaalt).
 
+#### Projectdocumenten voor Spanje en Mexico
+
+Is het land van de begroting Spanje of Mexico, dan staat in de groep **Project** de knop **Projectdocumenten**. Die opent een lijst:
+
+| Document | Wat het toont |
+| --- | --- |
+| **Begroting met meetstaat** (*Presupuesto y mediciones*) | Per hoofdstuk elke post met zijn lange omschrijving, meetregels, hoeveelheid, prijs en bedrag, de hoofdstuktotalen en het totaal van de directe kosten |
+| **Prijzenlijst nr. 1** (*Cuadro de precios nº 1*) | De eenheidsprijs van elke post in cijfers en in letters, in het Spaans |
+| **Prijzenlijst nr. 2** (*Cuadro de precios nº 2*) | De eenheidsprijs van elke post verdeeld over loon, materieel, materiaal en de rest |
+
+Prijzenlijst nr. 2 verdeelt de prijs over de hoeveelheid van de post. Een post zonder hoeveelheid toont alleen zijn totaal.
+
 ### Instellingen
 
 In de groep **Weergave**:
 
 - **A4**, **A3**, **Letter** of **Tabloid**, en **Staand** of **Liggend**, bepalen het papier.
-- **Logo's** stelt het logo links en rechts in de koptekst in: het standaardlogo of je eigen logo.
+- **Logo's** stelt je eigen logo's in (PNG, JPG of WebP). Het rechter logo staat rechtsboven op elk rapport; het linker logo komt alleen op Bouw 1. De logo's worden met de begroting bewaard. Met het tandwieltje in het venster kun je ze ook voor nieuwe begrotingen gebruiken.
 - **Eigenschappen** opent de rapport-eigenschappen.
 
 In **Rapport-eigenschappen** kies je:
@@ -1309,12 +1383,12 @@ Het Controlecentrum controleert de variant waarin je werkt, ook ingeklapte regel
 | **PDF-bronidentiteit onbevestigd** | Controle | Geïmporteerde metingen konden niet zeker aan de tekening worden gekoppeld. Vergelijk tekening en revisie. |
 | **Externe Excel-verwijzing niet gecontroleerd** | Info | Alleen een herinnering dat het Excel-bestand buiten de begroting niet is bekeken. |
 
-Fouten staan bovenaan de lijst, dan de controles, dan de informatie.
+De meldingen staan per soort onder één kop, met het aantal erachter. Fouten staan bovenaan, dan de controles, dan de informatie. Per regel zie je de hoeveelheid in de begroting, de waarde uit de bron en het verschil daartussen; het verschil staat er alleen als beide dezelfde eenheid hebben.
 
 ### De meldingen afwerken
 
-1. Maak de lijst kleiner met de knoppen **Alles**, **Prijzen**, **Bronnen** en **Eenheden**.
-2. Klik op een melding. Rechts zie je wat er mis is, de regel, de huidige hoeveelheid en bij bronmeldingen ook de bronwaarde en de [herkomst van de hoeveelheid](#waar-komt-een-hoeveelheid-vandaan).
+1. Maak de lijst kleiner door bovenin op **Alles**, **Prijzen**, **Bronnen** of **Eenheden** te klikken. Het getal eronder is het aantal meldingen; **Regels geraakt** zegt hoeveel begrotingsregels minstens één melding hebben.
+2. Klik op een regel in de tabel. Rechts zie je wat er mis is, om welke regel het gaat en bij bronmeldingen uit welke bron de hoeveelheid komt (zie [herkomst van de hoeveelheid](#waar-komt-een-hoeveelheid-vandaan)).
 3. Klik op **Toon regel** om naar die regel in de begroting te springen en hem daar te verbeteren.
 4. Klik op **Terug naar controlecentrum** in de balk boven de begroting om terug te gaan naar de lijst.
 
@@ -1322,7 +1396,7 @@ Is een regel in orde, dan verdwijnt de melding vanzelf uit de lijst.
 
 ### Andere controles vanuit hier
 
-Bovenaan het Controlecentrum staan ook **Prijsupdates beoordelen**, om een nieuwere versie van een prijscatalogus in te lezen en te kiezen welke prijswijzigingen je overneemt; eigen prijzen blijven staan (zie [Prijsbibliotheken](#prijsbibliotheken)), en **Bronrevisies vergelijken**, om een oude en een nieuwe versie van een tekening of model naast elkaar te leggen en te zien welke gekoppelde regels veranderen.
+Rechtsboven in het Controlecentrum staan ook **Prijsupdates beoordelen**, om een nieuwere versie van een prijscatalogus in te lezen en te kiezen welke prijswijzigingen je overneemt; eigen prijzen blijven staan (zie [Prijsbibliotheken](#prijsbibliotheken)), en **Bronrevisies vergelijken**, om een oude en een nieuwe versie van een tekening of model naast elkaar te leggen en te zien welke gekoppelde regels veranderen.
 
 ## De calculatieassistent
 
@@ -1428,6 +1502,11 @@ Open **Voorkeuren** onderaan de navigatie links, via **Bestand › Voorkeuren**,
 - **Thema**: **Systeem** volgt de licht- of donkerinstelling van je computer. Je kunt ook kiezen voor **Licht**, **Donker**, **Blueprint**, **Hoog contrast donker** of **Hoog contrast licht**.
 - **Chatknop rechtsonder tonen**: zet dit uit als je de assistent niet gebruikt. Hij blijft bereikbaar via **Prompt & Begroot** (zie [De calculatieassistent](#de-calculatieassistent)).
 
+**Bedrijf**
+
+- Je eigen bedrijf: naam, adres, postcode, plaats, telefoon en e-mail. Elke nieuwe begroting start met deze gegevens. Rapporten en uitwisselbestanden, zoals een GAEB-aanbieding, gebruiken ze.
+- **Wijzigingen in Projectgegevens onthouden voor nieuwe begrotingen** (staat standaard aan): pas je je bedrijf aan in een begroting, dan wordt dat ook het bedrijf hier. Zet het uit als je soms een begroting maakt voor een ander bedrijf.
+
 **Over** toont het versienummer; handig als je een probleem meldt.
 
 Alles groter of kleiner maken doe je met de zoom in de statusbalk; zie [Je weg vinden](#je-weg-vinden-weergaven-werkplekken-en-zoom).
@@ -1443,6 +1522,12 @@ Het land bepaalt de prijsbibliotheek, de valuta en de btw van deze begroting. El
 **Valuta** verandert alleen hoe bedragen worden getoond: bedragen worden niet omgerekend.
 
 In hetzelfde venster vul je ook projectnaam en -nummer, opdrachtgever en rapportdatum in, en de **Projectkengetallen** zoals de BVO. Het aantal decimalen voor meetregels stel je daar in onder **Afmetingenstaat** (zie [Afmetingenstaat](#meetregels)).
+
+### Jouw bedrijf in één begroting
+
+In **Projectgegevens** staat onder **Contract** het blok **Jouw bedrijf**. Het is eerst ingeklapt. Het toont het bedrijf van deze begroting. Een nieuwe begroting krijgt het bedrijf uit **Voorkeuren**. Wat je hier aanpast wordt ook onthouden voor nieuwe begrotingen, tenzij je dat in **Voorkeuren › Bedrijf** hebt uitgezet.
+
+Heeft deze begroting geen bedrijf, bijvoorbeeld in een bestand uit een oudere versie, dan biedt het blok **Bedrijf uit Voorkeuren gebruiken** aan.
 
 ## Inloggen en OpenAEC Cloud
 

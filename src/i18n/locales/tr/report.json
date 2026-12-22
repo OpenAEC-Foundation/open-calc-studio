@@ -217,5 +217,15 @@
     "totalOffer": "Bu işleri şu bedelle yapabiliriz: {{amount}}",
     "inclVatNote": "Bu tutara {{taxName, tax:KDV}} ({{rate}}) dahildir.",
     "inclVatNoteMixed": "Bu tutara {{taxName, tax:KDV}} dahildir."
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "Metrajlı keşif",
+    "cuadroPrecios1": "Fiyat listesi no. 1",
+    "cuadroPrecios2": "Fiyat listesi no. 2",
+    "partial": "Kısmi",
+    "chapterTotal": "Toplam {{name}}",
+    "total": "Toplam doğrudan maliyetler",
+    "rest": "Diğer maliyetler",
+    "itemTotal": "Kalem toplamı"
   }
 }

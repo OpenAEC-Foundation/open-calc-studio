@@ -2,9 +2,10 @@ import { printFontCss, printHtmlInPage } from './browserPrint';
 import type { CostItem, CostSchedule, CompanyInfo } from '@/types/costModel';
 import type { ReportView, PageOrientation, PageSize } from '@/state/slices/uiSlice';
 import { getStaartBreakdown } from '@/services/calculation/calculator';
+import { markupBlocks } from '@/services/calculation/markupBlocks';
 import { buildBouw1Html } from './bouw1PrintService';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
-import { getReportContext, type ReportContext } from '@/i18n/reportI18n';
+import { getReportContext, makeReportContext, type ReportContext } from '@/i18n/reportI18n';
 import { cssPageSize, paperMm } from './paperSizes';
 import { formatReportDate } from '@/utils/localDate';
 import { buildMeasurementSheet } from '@/services/measurement/measurementSheet';
@@ -14,6 +15,8 @@ import { PROGRESS_REPORT_COLUMNS, PROGRESS_REPORT_CSS, progressReportRowsHtml } 
 import { progressReportFor } from './progressReportRequest';
 import { PAYMENT_CERTIFICATE_COLUMNS, PAYMENT_CERTIFICATE_CSS, paymentCertificateRowsHtml, paymentCertificateSigningHtml } from './paymentCertificateHtml';
 import { paymentCertificateFor } from './paymentCertificateRequest';
+import { reportShowsSettlementMarks } from '@/services/project/settlementMarks';
+import { buildProjectDocument, isProjectDocumentView, PROJECT_DOCUMENT_CSS, projectDocumentRowsHtml } from '@/services/report/projectDocuments';
 
 function escapeHtml(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -110,6 +113,11 @@ function getColumnsForView(view: ReportView, t: ReportContext['t'], showHoeveelh
         { key: 'unitPrice', label: t('columns.unitPrice'), cssClass: 'number' },
         { key: 'total', label: t('columns.amount'), cssClass: 'number' },
       ]);
+    case 'presupuestoMediciones':
+    case 'cuadroPrecios1':
+    case 'cuadroPrecios2':
+      // Eigen kolommen per document (buildProjectDocument).
+      return [];
     case 'afmetingenstaat':
       return MEASUREMENT_SHEET_COLUMNS.map(c => ({ key: c.key, label: t(c.labelKey), cssClass: c.cssClass }));
     case 'standvanhetwerk':
@@ -142,13 +150,17 @@ function getViewTitle(view: ReportView, t: ReportContext['t']): string {
     case 'afmetingenstaat': return t('views.afmetingenstaat');
     case 'standvanhetwerk': return t('views.standvanhetwerk');
     case 'termijnstaat': return t('views.termijnstaat');
+    case 'presupuestoMediciones':
+    case 'cuadroPrecios1':
+    case 'cuadroPrecios2':
+      return t(`projectDocs.${view}`);
   }
 }
 
 /** Determine which items are visible for a given view */
 function filterItems(items: CostItem[], view: ReportView): CostItem[] {
   // De afmetingenstaat heeft eigen rijen (measurementSheetRowsHtml).
-  if (view === 'afmetingenstaat') return [];
+  if (view === 'afmetingenstaat' || isProjectDocumentView(view)) return [];
   // So does the state of the work (progressReportRowsHtml).
   if (view === 'standvanhetwerk') return [];
   // And the payment certificate (paymentCertificateRowsHtml).
@@ -194,13 +206,14 @@ function getCellValue(item: CostItem, key: string, ctx: ReportContext, fmt: Repo
 
 /**
  * Rapport-items volgens de rapportinstellingen: met "alleen subtotaal per
- * hoofdstuk" blijven enkel hoofdstukregels en de staart over. Alleen voor de
+ * hoofdstuk" blijven enkel hoofdstukregels en de staart over, plus losse
+ * regels zonder hoofdstuk (die tellen in het totaal en blijven dus zichtbaar). Alleen voor de
  * HTML-print; de PDF-request (Rust) krijgt alle regels en filtert zelf de
  * getoonde rijen, zodat de staart over dezelfde grondslagen rekent als de app.
  */
 export function itemsForReport(schedule: CostSchedule, items: CostItem[]): CostItem[] {
   if (!schedule.reportChapterTotalsOnly) return items;
-  return items.filter(i => i.rowType === 'chapter' || i.rowType.startsWith('staart_'));
+  return items.filter(i => i.rowType === 'chapter' || i.rowType.startsWith('staart_') || i.parentId === null);
 }
 
 function buildHtml(
@@ -223,7 +236,8 @@ function buildHtml(
   // statusbalk); zonder gekozen variant blijven de regels ongewijzigd.
   // De afmetingenstaat negeert "alleen hoofdstuktotalen": hij gaat over de posten.
   const variantItems = variantCalculatedItems(itemsIn, schedule);
-  const items = view === 'afmetingenstaat' || view === 'standvanhetwerk' || view === 'termijnstaat' ? variantItems : itemsForReport(schedule, variantItems);
+  // Net zo de Spaanse projectdocumenten (#161): die tonen altijd de partidas.
+  const items = view === 'afmetingenstaat' || view === 'standvanhetwerk' || view === 'termijnstaat' || isProjectDocumentView(view) ? variantItems : itemsForReport(schedule, variantItems);
   // Bouw 1 view uses its own dedicated builder (always landscape).
   // IBIS-stijl en directiebegroting renderen als PDF via de Rust/Typst-
   // template; de browser-print (zonder Tauri) valt terug op de Bouw 1
@@ -236,9 +250,12 @@ function buildHtml(
   // Calculate content height per page for page-break visualization
   const pageHeightMm = paperMm(paperSize, orientation).height;
   const pageContentHeightMm = pageHeightMm - 35; // 15mm top + 20mm bottom margin
-  let columns = getColumnsForView(view, t, showHoeveelheid);
-  // Verrekenbaar-kolom is optioneel (rapport-eigenschap); default aan.
-  if (schedule.reportShowVerrekenbaar === false) {
+  const projectDocument = isProjectDocumentView(view) ? buildProjectDocument(view, items, schedule, ctx) : null;
+  let columns = projectDocument
+    ? projectDocument.columns.map(c => ({ key: c.key, label: c.label, cssClass: c.align === 'right' ? 'number' : c.key === 'description' ? 'desc' : c.key }))
+    : getColumnsForView(view, t, showHoeveelheid);
+  // Verrekenbaar-kolom is optioneel (rapport-eigenschap); default aan, behalve in Spanje en Mexico (#161).
+  if (!reportShowsSettlementMarks(schedule)) {
     columns = columns.filter(c => c.key !== 'verrekenbaar');
   }
   const colCount = columns.length;
@@ -356,6 +373,7 @@ function buildHtml(
   // Subtotaal van de laatste paragraaf
   tableRows += flushSubtotal();
 
+  if (projectDocument) tableRows = projectDocumentRowsHtml(projectDocument);
   if (view === 'afmetingenstaat') tableRows = measurementSheetRowsHtml(buildMeasurementSheet(items, measurementDecimalsOf(schedule)), ctx);
   if (view === 'standvanhetwerk') tableRows = progressReportRowsHtml(progressReportFor(view, items, schedule), ctx);
   const certificate = paymentCertificateFor(view, items, schedule);
@@ -372,6 +390,11 @@ function buildHtml(
 
     if (view === 'nacalculatie') {
       const staartItems = items.filter(item => item.rowType.startsWith('staart_'));
+      // "Subtotal 1" and "Subtotal 2" are the steps of the old three-step tail (BasCalc:
+      // UKK, AK, W&R, in that order). With other markups, or another order (#189), those
+      // sums are not the running total at that row, so they are left out.
+      const markupTypes: string[] = markupBlocks(staartItems).markups.map(item => item.rowType);
+      const classicTail = ['staart_ukk', 'staart_ak', 'staart_wr'].filter(type => markupTypes.includes(type)).join() === markupTypes.join();
       for (const item of staartItems) {
         if (item.rowType === 'staart_afronding') {
           tableRows += `<tr class="staart-row">
@@ -386,6 +409,7 @@ function buildHtml(
           </tr>`;
         }
 
+        if (!classicTail) continue;
         if (item.rowType === 'staart_ukk') {
           tableRows += `<tr class="subtotal-row">
             <td colspan="${totalLabelColspan}" class="total-label">${escapeHtml(t('totals.subtotal1'))}</td>
@@ -445,7 +469,9 @@ body { font-family: 'Inter', 'Segoe UI', sans-serif; font-size: 9pt; color: #363
 .meta { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 2px 16px; margin-bottom: 12px; font-size: 9pt; }
 .meta .label { color: #A1A1AA; font-weight: 500; text-transform: uppercase; font-size: 7.5pt; letter-spacing: 0.3px; }
 table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
-thead th { background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%); border-top: 2px solid #D97706; border-bottom: 1px solid #D97706; border-left: none; border-right: none; padding: 5px 6px; text-align: left; font-weight: 600; font-size: 8pt; white-space: nowrap; text-transform: uppercase; letter-spacing: 0.2px; color: #36363E; }
+thead th { background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%); border-top: 2px solid #D97706; border-bottom: 1px solid #D97706; border-left: none; border-right: none; padding: 5px 6px; text-align: left; vertical-align: bottom; font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: 0.2px; color: #36363E; }
+/* Koppen mogen omslaan, zodat smalle getalkolommen niet door een lange kop
+   breder worden dan nodig (#161). */
 th.number, td.number, td.amount { text-align: right; font-variant-numeric: tabular-nums; }
 th.nr, td.nr { text-align: left; width: 35px; color: #A1A1AA; }
 th.code { width: 70px; }
@@ -495,6 +521,7 @@ tr.even td { background: transparent; }
 ${view === 'afmetingenstaat' ? MEASUREMENT_SHEET_CSS : ''}
 ${view === 'standvanhetwerk' ? PROGRESS_REPORT_CSS : ''}
 ${view === 'termijnstaat' ? PROGRESS_REPORT_CSS + PAYMENT_CERTIFICATE_CSS : ''}
+${projectDocument ? PROJECT_DOCUMENT_CSS : ''}
 /* Page break indicator (preview only) */
 .page-break-line { display: none; }
 ${!includeActions ? `
@@ -597,6 +624,15 @@ ${!includeActions ? `<script>
 export async function printBudget(schedule: CostSchedule, items: CostItem[], view: ReportView, showHoeveelheid = true, companyInfo?: CompanyInfo, logoDataUrl?: string, orientation: PageOrientation = 'landscape', paperSize: PageSize = 'A4'): Promise<void> {
   const ctx = await getReportContext(undefined, schedule.country ?? null);
   await printHtmlInPage(buildHtml(ctx, schedule, items, view, false, showHoeveelheid, companyInfo, logoDataUrl, orientation, paperSize));
+}
+
+/**
+ * The print HTML at once, in the report language as far as it is loaded. For
+ * the browser's own print, which does not wait (#207); everything else uses
+ * the versions that fetch the language first.
+ */
+export function printHtmlNow(schedule: CostSchedule, items: CostItem[], view: ReportView, showHoeveelheid = true, companyInfo?: CompanyInfo, orientation: PageOrientation = 'landscape', paperSize: PageSize = 'A4'): string {
+  return buildHtml(makeReportContext(undefined, schedule.country ?? null), schedule, items, view, false, showHoeveelheid, companyInfo, undefined, orientation, paperSize);
 }
 
 /**

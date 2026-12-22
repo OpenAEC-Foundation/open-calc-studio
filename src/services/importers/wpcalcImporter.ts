@@ -19,8 +19,10 @@ import MDBReader from 'mdb-reader';
 import type { CostItem, CostSchedule, CompanyInfo, ResourceType, StagartRow } from '@/types/costModel';
 import { ensureBtwLaagItem, makeStaartItem } from '@/services/calculation/staartDefaults';
 import { safeCurrency } from '@/utils/formatting';
+import { uiText } from '@/i18n/uiText';
 import { effectiveTarieven } from '@/services/calculation/calculator';
 import { makeCostItem, normalizeUnit, genId, genIfcGuid } from './core';
+import { readStaartCode } from './staartCode';
 
 function num(val: any): number | null {
   if (val === null || val === undefined || val === '') return null;
@@ -75,6 +77,23 @@ export function classifyWpCalcStaartLabel(label: string | null | undefined): Sta
   if (l.includes('garantie')) return 'garanties';
   if (l.includes('werkvoorbereiding')) return 'wvpm';
   return null;
+}
+
+/**
+ * Meldingen voor staartregels die de import niet kent en dus weglaat
+ * (knownbug 280): per label één keer. Totaalregels (itemtype 4 en 32, of
+ * "totaal" in het label) zijn geen opslag en geven geen melding.
+ */
+export function staartLabelWarnings(rows: ReadonlyArray<{ omschrijving: string | null; itemtype: number; code?: string | null }>): string[] {
+  const unknown = new Set<string>();
+  for (const row of rows) {
+    const label = (row.omschrijving ?? '').trim();
+    if (readStaartCode(row.code)) continue; // eigen export: soort bekend, naam vrij (#219)
+    if (!label || row.itemtype === 4 || row.itemtype === 32 || /tota+l/i.test(label)) continue;
+    if (!classifyWpCalcStaartLabel(label)) unknown.add(label);
+  }
+  return [...unknown].map((label) =>
+    uiText("diagnostics.cufImporter.surchargeWasNotImportedItIsUnsupported", "Surcharge \"{{p0}}\" was not imported: it is unsupported by the OCS model.", { p0: label }));
 }
 
 /** Omschrijvingen van de staartregels na import. */
@@ -146,6 +165,8 @@ interface WpCalcStaart {
   materieel: number | null;
   stelpost: number | null;
   onderaanneming: number | null;
+  /** Soort, plek en grondslag uit onze eigen export (#219); leeg in andere bestanden. */
+  code: string | null;
 }
 
 interface WpCalcCalc {
@@ -171,6 +192,8 @@ export function importWpCalcFile(buffer: ArrayBuffer): {
   schedule: CostSchedule;
   items: CostItem[];
   companyInfo: CompanyInfo;
+  /** Wat niet is overgenomen, zoals staartregels met een onbekend label. */
+  warnings: string[];
 } {
   // mdb-reader requires a Buffer with .copy() — use the polyfill
   const B = (globalThis as any).Buffer;
@@ -278,6 +301,7 @@ export function importWpCalcFile(buffer: ArrayBuffer): {
         materieel: num(r.materieel),
         stelpost: num(r.stelpost),
         onderaanneming: num(r.onderaanneming),
+        code: r.code ? String(r.code) : null,
       });
     }
     staartRows.sort((a, b) => a.volgnr - b.volgnr);
@@ -306,9 +330,14 @@ export function importWpCalcFile(buffer: ArrayBuffer): {
   // fractie op (0,06 = 6 %); per soort telt de eerste regel in het bestand.
   const pctOf = (s: WpCalcStaart): number | null =>
     s.percentage !== null ? Math.round(s.percentage * 10000) / 100 : null;
+  // Een regel uit onze eigen export heeft zijn soort in `code` (#219); anders telt het label.
+  const kindOf = (s: WpCalcStaart): StaartKind | null => {
+    const own = readStaartCode(s.code);
+    return own ? own.rowType.slice('staart_'.length) as StaartKind : classifyWpCalcStaartLabel(s.omschrijving);
+  };
   const staartByKind = new Map<StaartKind, WpCalcStaart>();
   for (const s of staartRows) {
-    const kind = classifyWpCalcStaartLabel(s.omschrijving);
+    const kind = kindOf(s);
     if (kind && !staartByKind.has(kind)) staartByKind.set(kind, s);
   }
   const kindPct = (kind: StaartKind): number | null => {
@@ -495,7 +524,26 @@ export function importWpCalcFile(buffer: ArrayBuffer): {
   // geen verzonnen standaardregels bij. Alleen een bestand zonder staart
   // krijgt de standaardstaart van een nieuwe begroting.
   let staartSort = sortOrder;
-  if (staartRows.length > 0) {
+  if (staartRows.some((s) => readStaartCode(s.code))) {
+    // Onze eigen export (#219): elke regel terug, met zijn eigen naam, plek en
+    // grondslag. Een regel die later in WpCalc is toegevoegd heeft geen code en
+    // blijft staan na de regel erboven.
+    let last = -1;
+    const placed = staartRows.flatMap((s) => {
+      const own = readStaartCode(s.code);
+      const kind = kindOf(s);
+      if (!kind) return [];
+      last = own?.position ?? last;
+      return [{ s, own, kind, position: last }];
+    });
+    placed.sort((a, b) => a.position - b.position);
+    for (const { s, own, kind } of placed) {
+      // Vier decimalen, zoveel als het bestand heeft: 2,125 % blijft heel.
+      const pct = kind === 'afronding' ? null : Math.round((s.percentage ?? 0) * 1e6) / 1e4;
+      const item = makeStaartItem(`staart_${kind}` as const, s.omschrijving || STAART_LABELS[kind], pct, staartSort++);
+      items.push(own?.basis ? { ...item, staartBasis: own.basis } : item);
+    }
+  } else if (staartRows.length > 0) {
     for (const kind of STAART_ORDER) {
       if (!staartByKind.has(kind)) continue;
       items.push(makeStaartItem(`staart_${kind}` as const, STAART_LABELS[kind], kindPct(kind) ?? 0, staartSort++));
@@ -506,7 +554,9 @@ export function importWpCalcFile(buffer: ArrayBuffer): {
     }
   }
   // Afronding draagt niets bij tot er een stap of doelbedrag is ingevuld.
-  items.push(makeStaartItem('staart_afronding', STAART_LABELS.afronding, null, staartSort++));
+  if (!items.some((i) => i.rowType === 'staart_afronding')) {
+    items.push(makeStaartItem('staart_afronding', STAART_LABELS.afronding, null, staartSort++));
+  }
 
   // ── CompanyInfo ──
   const companyInfo: CompanyInfo = {
@@ -524,7 +574,7 @@ export function importWpCalcFile(buffer: ArrayBuffer): {
 
   // Net als bij het openen van een bestand: naast btw hoog een btw-laagregel
   // (zonder grondslag, dus € 0).
-  return { schedule, items: ensureBtwLaagItem(items), companyInfo };
+  return { schedule, items: ensureBtwLaagItem(items), companyInfo, warnings: staartLabelWarnings(staartRows) };
 }
 
 function findParentId(

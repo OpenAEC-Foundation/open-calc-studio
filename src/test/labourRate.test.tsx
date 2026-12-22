@@ -145,7 +145,11 @@ describe('de cel Tar. in UI-2', () => {
     });
     expect(item(hours)).toMatchObject({ normQuantity: null, total: 1200 });
     useAppStore.setState({ undoStack: [] });
+    // De prijs vervalt: sinds #173 stap 3 vraagt het grid dat eerst.
+    const ask = vi.spyOn(window, 'confirm').mockReturnValue(true);
     await act(async () => commit(item(hours), colOf('tarief'), 'A'));
+    expect(ask).toHaveBeenCalledOnce();
+    ask.mockRestore();
     expect(item(hours)).toMatchObject({ tariefGroep: 'A', normQuantity: 1, normUnitPrice: null, total: 20 * 64 });
     act(() => { const restored = s().undo(); if (restored) s().setItems(restored); });
     expect(item(hours)).toMatchObject({ normUnitPrice: 60, normQuantity: null, total: 1200 });

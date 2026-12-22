@@ -3,18 +3,14 @@
     "file": "파일",
     "home": "내역서",
     "budget": "내역서",
-    "ifc": "IFC",
     "view": "보기",
     "rapportage": "보고서",
     "offerte": "견적서",
     "spreadsheet": "스프레드시트",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "텍스트 서식"
   },
-  "placeholders": {
-    "viewer3d": "3D IFC 뷰어 — .ifc 파일을 캔버스로 끌어다 놓거나 \"IFC 열기…\"를 클릭하세요",
-    "pdf": "측정 도구가 있는 PDF 뷰어 — PDF를 열고 길이/면적 도구를 사용하세요"
+  "find": {
+    "label": "견적에서 찾기"
   },
   "home": {
     "clipboard": "클립보드",
@@ -75,6 +71,9 @@
     "projectGroup": "공사",
     "projectData": "공사 정보",
     "projectDataTitle": "공사명/번호, 발주처, 보고서 일자, 주요 지표를 설정합니다",
+    "tutorials": "연습 과제",
+    "tutorialsTitle": "연습용 견적에서 프로그램을 단계별로 배우기",
+    "helpGroup": "도움말",
     "variants": "대안",
     "variantsOnTitle": "내역서 대안이 켜져 있습니다. 클릭하면 꺼집니다.",
     "variantsOffTitle": "내역서 대안을 켭니다(행별 대안/옵션)",
@@ -91,7 +90,9 @@
     "optionSetName": "옵션 세트 {{n}}",
     "optionName": "옵션 {{letter}}",
     "resourceType": "비용 유형",
-    "resourceTypeTitle": "비용 유형 열 표시 또는 숨기기"
+    "resourceTypeTitle": "비용 유형 열 표시 또는 숨기기",
+    "costRecipe": "비용 레시피",
+    "costRecipeTitle": "한 건축 부위의 비용을 치수로 계산하여 내역서에 넣습니다"
   },
   "budget": {
     "rows": "행",
@@ -104,13 +105,6 @@
     "indent": "수준 내리기",
     "outdent": "수준 올리기"
   },
-  "ifc": {
-    "exchange": "교환",
-    "exportIfc": "IFC 내보내기",
-    "importIfc": "IFC 가져오기",
-    "report": "보고서",
-    "generateReport": "생성"
-  },
   "rapportage": {
     "printing": "인쇄",
     "print": "인쇄",
@@ -119,6 +113,7 @@
     "pdfExport": "PDF 내보내기",
     "excelExport": "Excel 내보내기",
     "ifcExport": "IFC 내보내기",
+    "htmlExport": "HTML 내보내기",
     "reports": "보고서",
     "clientBudget": "발주처용 내역서",
     "internalBudget": "내부용",
@@ -156,7 +151,7 @@
     "properties": "속성",
     "propertiesTitle": "보고서 속성: 수량 표시 여부, 변경 강조",
     "logos": "로고",
-    "logosTitle": "보고서 로고를 설정합니다(기본 또는 사용자 로고, 왼쪽/오른쪽)",
+    "logosTitle": "보고서 로고를 설정합니다(왼쪽/오른쪽)",
     "logosModalTitle": "보고서 로고",
     "propsModalTitle": "보고서 속성",
     "propShowQuantities": "수량 표시",
@@ -175,7 +170,13 @@
     "lineColor": "선 색상",
     "lineColorTitle": "머리글 강조선의 색상",
     "default": "기본값",
-    "excelExportFailed": "Excel 내보내기"
+    "excelExportFailed": "Excel 내보내기",
+    "projectGroup": "프로젝트",
+    "projectDocuments": "프로젝트 문서",
+    "projectDocumentsTitle": "스페인·멕시코 프로젝트 문서: 수량 포함 견적서와 단가표 1호·2호",
+    "docPresupuestoMediciones": "견적서와 수량",
+    "docCuadroPrecios1": "단가표 1호",
+    "docCuadroPrecios2": "단가표 2호"
   },
   "view": {
     "zoom": "확대/축소",

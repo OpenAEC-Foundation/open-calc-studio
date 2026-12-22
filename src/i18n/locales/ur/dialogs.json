@@ -113,5 +113,34 @@
       "luecken_other": "{{count}} آئٹمز میں پُر کرنے کے خالی خانے ہیں (Ausschreiber-/Bieterlücken)؛ نوٹس میں یہ ____ کے طور پر نظر آتے ہیں۔"
     },
     "plannerTitle": "Open Planner Studio سے درآمد شدہ"
+  },
+  "costRecipe": {
+    "title": "لاگت کا نسخہ",
+    "recipes": "نسخے",
+    "builtIn": "شامل شدہ",
+    "own": "اپنے نسخے",
+    "import": "درآمد…",
+    "export": "برآمد",
+    "remove": "ہٹائیں",
+    "dimensions": "پیمائشیں",
+    "breakdown": "لاگت کی تفصیل",
+    "total": "کل",
+    "perUnit": "فی {{unit}}",
+    "hours": "گھنٹے",
+    "indicative": "رہنما قدر: نسخے سے قیمت یا مزدوری کا معیار، یا حوالہ جاتی قیمت۔ تخمینے کی قیمتوں کی لائبریری میں اپنی قیمت درج کریں۔",
+    "otherCurrency": "اس نسخے کی قیمتیں {{recipe}} میں ہیں اور تخمینہ {{estimate}} میں ہے۔ اپنی قیمتیں درج کریں۔",
+    "variants": "متبادل",
+    "addVariant": "ان پیمائشوں کو متبادل کے طور پر شامل کریں",
+    "variant": "متبادل",
+    "difference": "فرق",
+    "cheapest": "سب سے سستا",
+    "invalid": "درست نہیں",
+    "removeVariant": "متبادل {{name}} ہٹائیں",
+    "variantsHint": "دو یا زیادہ پیمائشوں کے سیٹ شامل کریں تاکہ معلوم ہو کہ کون سا سب سے کم لاگت کا ہے۔",
+    "standardVariant": "معیاری پیمائش",
+    "insert": "تخمینے میں رکھیں",
+    "insertVariants": "متبادلات کو تخمینے کے متبادلات کے طور پر رکھیں",
+    "undoInsert": "لاگت کا نسخہ: {{name}}",
+    "undoInsertVariants": "لاگت کا نسخہ: {{name}}، {{count}} متبادل"
   }
 }

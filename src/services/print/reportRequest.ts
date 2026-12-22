@@ -10,8 +10,11 @@
  */
 import { regelHours } from '@/services/calculation/labourHours';
 import type { CostItem, CostSchedule } from '@/types/costModel';
+import { reportShowsSettlementMarks } from '@/services/project/settlementMarks';
 import { buildMeasurementSheet, type MeasurementSheetEntry } from '@/services/measurement/measurementSheet';
 import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
+import { getReportContext } from '@/i18n/reportI18n';
+import { buildProjectDocument, isProjectDocumentView, type ProjectDocument } from '@/services/report/projectDocuments';
 
 /**
  * De afmetingenstaat (#45) voor de PDF-request: alleen bij dat rapport, de
@@ -23,6 +26,19 @@ export function measurementSheetFor(
   schedule: Pick<CostSchedule, 'measurementDecimals'>,
 ): MeasurementSheetEntry[] | null {
   return reportView === 'afmetingenstaat' ? buildMeasurementSheet(items, measurementDecimalsOf(schedule)) : null;
+}
+
+/**
+ * Het Spaanse projectdocument (#161) voor de PDF-request: alleen bij die
+ * views, de andere rapporten krijgen null. Rust tekent alleen de rijen.
+ */
+export async function projectDocumentFor(
+  reportView: string,
+  items: CostItem[],
+  schedule: Pick<CostSchedule, 'measurementDecimals' | 'currency' | 'country'>,
+): Promise<ProjectDocument | null> {
+  if (!isProjectDocumentView(reportView)) return null;
+  return buildProjectDocument(reportView, items, schedule, await getReportContext(undefined, schedule.country ?? null));
 }
 
 export function reportRequestSchedule(schedule: CostSchedule) {
@@ -39,7 +55,8 @@ export function reportRequestSchedule(schedule: CostSchedule) {
     tarieven: schedule.tarieven,
     staartRows: schedule.staartRows || null,
     reportShowChanges: schedule.reportShowChanges ?? false,
-    reportShowVerrekenbaar: schedule.reportShowVerrekenbaar ?? null,
+    // Always explicit: Rust shows the column when this is missing, but Spain and Mexico hide it by default (#161).
+    reportShowVerrekenbaar: reportShowsSettlementMarks(schedule),
     reportAmountsSubtotalsOnly: schedule.reportAmountsSubtotalsOnly ?? false,
     reportChapterTotalsOnly: schedule.reportChapterTotalsOnly ?? false,
     reportHeaderHeightMm: schedule.reportHeaderHeightMm ?? null,
@@ -68,6 +85,7 @@ export function reportRequestItems(items: CostItem[]) {
     staartPercentage: item.staartPercentage,
     staartBasis: item.staartBasis ?? null,
     staartDoelbedrag: item.staartDoelbedrag ?? null,
+    staartVastBedrag: item.staartVastBedrag ?? null,
     // Btw: per-onderdeel tarief en de handmatige laag-grondslag
     staartBtwBasis: item.staartBtwBasis ?? null,
     btwTarief: item.btwTarief ?? null,

@@ -217,5 +217,15 @@
     "totalOffer": "נוכל לבצע עבודות אלה תמורת: {{amount}}",
     "inclVatNote": "סכום זה כולל {{taxName, tax:מע\"מ}} ({{rate}}).",
     "inclVatNoteMixed": "סכום זה כולל {{taxName, tax:מע\"מ}}."
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "אומדן וכתב כמויות",
+    "cuadroPrecios1": "מחירון מס׳ 1",
+    "cuadroPrecios2": "מחירון מס׳ 2",
+    "partial": "חלקי",
+    "chapterTotal": "סה״כ {{name}}",
+    "total": "סה״כ עלויות ישירות",
+    "rest": "עלויות אחרות",
+    "itemTotal": "סה״כ סעיף"
   }
 }

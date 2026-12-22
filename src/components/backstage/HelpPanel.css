@@ -233,3 +233,44 @@
   background: var(--theme-accent-soft);
   transition: background 0.4s;
 }
+
+/* The exercises: a plain list with a start button per exercise, and the line
+   on a topic page that offers the exercise of that topic. */
+.help-exercises { margin: 14px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--theme-border); }
+.help-exercise {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--theme-border);
+}
+.help-exercise-text { flex: 1; min-width: 0; }
+.help-exercise-title { font-weight: 600; }
+.help-exercise-summary { margin-top: 2px; }
+.help-exercise-meta { margin-top: 2px; font-size: 12px; color: var(--theme-text-secondary); }
+
+.help-exercise-offer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--theme-border);
+  border-bottom: 1px solid var(--theme-border);
+}
+.help-exercise-offer > span { flex: 1; min-width: 0; }
+
+.help-exercise-start {
+  height: 30px;
+  flex-shrink: 0;
+  padding: 0 14px;
+  border: 1px solid var(--theme-accent);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--theme-accent);
+  font: inherit;
+  font-size: 13px;
+  cursor: default;
+}
+.help-exercise-start:hover { background: var(--theme-hover); }
+.help-exercise-start:focus-visible { outline: 2px solid var(--theme-focus-color, var(--theme-accent)); outline-offset: 2px; }

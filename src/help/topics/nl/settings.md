@@ -2,7 +2,7 @@
 title: Voorkeuren en projectinstellingen
 section: workspace
 order: 20
-keywords: instellingen, opties, taal, nederlands, engels, thema, donkere modus, kleuren, getalnotatie, komma, punt, land, valuta, munteenheid, btw, belasting, decimalen
+keywords: instellingen, opties, bedrijf, bedrijfsgegevens, adres, postcode, taal, nederlands, engels, thema, donkere modus, kleuren, getalnotatie, komma, punt, land, valuta, munteenheid, btw, belasting, decimalen
 ---
 
 Deze pagina is voor als je de taal, de kleuren of de getalnotatie wilt veranderen, of het land, de valuta en de btw van een begroting wilt instellen.
@@ -24,6 +24,11 @@ Open **Voorkeuren** onderaan de navigatie links, via **Bestand › Voorkeuren**,
 - **Thema**: **Systeem** volgt de licht- of donkerinstelling van je computer. Je kunt ook kiezen voor **Licht**, **Donker**, **Blueprint**, **Hoog contrast donker** of **Hoog contrast licht**.
 - **Chatknop rechtsonder tonen**: zet dit uit als je de assistent niet gebruikt. Hij blijft bereikbaar via **Prompt & Begroot** (zie [De calculatieassistent](help:assistant)).
 
+**Bedrijf**
+
+- Je eigen bedrijf: naam, adres, postcode, plaats, telefoon en e-mail. Elke nieuwe begroting start met deze gegevens. Rapporten en uitwisselbestanden, zoals een GAEB-aanbieding, gebruiken ze.
+- **Wijzigingen in Projectgegevens onthouden voor nieuwe begrotingen** (staat standaard aan): pas je je bedrijf aan in een begroting, dan wordt dat ook het bedrijf hier. Zet het uit als je soms een begroting maakt voor een ander bedrijf.
+
 **Over** toont het versienummer; handig als je een probleem meldt.
 
 Alles groter of kleiner maken doe je met de zoom in de statusbalk; zie [Je weg vinden](help:workspaces).
@@ -39,3 +44,9 @@ Het land bepaalt de prijsbibliotheek, de valuta en de btw van deze begroting. El
 **Valuta** verandert alleen hoe bedragen worden getoond: bedragen worden niet omgerekend.
 
 In hetzelfde venster vul je ook projectnaam en -nummer, opdrachtgever en rapportdatum in, en de **Projectkengetallen** zoals de BVO. Het aantal decimalen voor meetregels stel je daar in onder **Afmetingenstaat** (zie [Afmetingenstaat](help:measurement)).
+
+## Jouw bedrijf in één begroting
+
+In **Projectgegevens** staat onder **Contract** het blok **Jouw bedrijf**. Het is eerst ingeklapt. Het toont het bedrijf van deze begroting. Een nieuwe begroting krijgt het bedrijf uit **Voorkeuren**. Wat je hier aanpast wordt ook onthouden voor nieuwe begrotingen, tenzij je dat in **Voorkeuren › Bedrijf** hebt uitgezet.
+
+Heeft deze begroting geen bedrijf, bijvoorbeeld in een bestand uit een oudere versie, dan biedt het blok **Bedrijf uit Voorkeuren gebruiken** aan.

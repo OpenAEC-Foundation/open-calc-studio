@@ -1,5 +1,13 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}}（来自 UI-1 的除数）",
+    "dropDivisor": "此行按 {{norm}} ÷ {{cap}} = 每{{unit}} {{shown}} 计算。除数 {{cap}} 来自 UI-1。输入新数字后除数将被去掉，变为每{{unit}} {{typed}}。继续吗？"
+  },
+  "hourLine": {
+    "priceBecomesRate": "此行原价为 {{price}}。作为按小时计的人工，时薪（每小时 {{rate}}）将成为价格，{{column}} 变为 1。是否继续？",
+    "missingNorm": "请填写每 {{unit}} 需要多少小时。只有这样时薪才会计入。"
+  },
   "sumBar": {
     "label": "计算",
     "hours": "{{n}} h",
@@ -31,7 +39,7 @@
     "hoeveelheid": "工程量",
     "unit": "单位",
     "unitShort": "单位",
-    "verrekenbaar": "可调",
+    "verrekenbaar": "可调整性",
     "stelpostShort": "S",
     "normUnitPrice": "资源单价",
     "price": "价格",
@@ -40,7 +48,7 @@
     "total": "合计",
     "chapterCode": "章",
     "paragraph": "节",
-    "norm": "定额",
+    "perUnit": "每单位",
     "hours": "工时",
     "tarief": "时薪",
     "labour": "人工费",
@@ -70,7 +78,7 @@
     "chapterCode": "章",
     "paragraph": "节",
     "price": "价格",
-    "norm": "定额",
+    "perUnit": "每单位",
     "hours": "工时",
     "tarief": "时薪",
     "labour": "人工",
@@ -95,8 +103,8 @@
     "total": "金额\n计算行：= 单价\n监控项：Σ 计算行金额\n清单项：Σ 监控项金额\n章节：Σ 子项金额",
     "chapterCode": "章节号",
     "paragraph": "小节号",
-    "wpPrice": "每单位／每项资源的价格",
-    "wpNorm": "产量定额",
+    "wpPrice": "每单位／每项资源的价格；在有时薪的行上：时薪",
+    "wpNorm": "每单位（定额）\n该行每单位的工时或消耗量",
     "wpHours": "工时（自动计算：数量 × 定额）",
     "wpTarief": "时薪：组别 A、B 或 C（费率在“工时与加价”中），或输入您自己的每小时金额",
     "wpLabour": "人工费\nresourceType=arbeid 的计算行合计",
@@ -241,7 +249,18 @@
     "roundingOff": "无",
     "roundingCustom": "自定",
     "hoursAllFixed": "本章所有小时（{{fixed}}）均为固定值：没有定额，因此不会按比例调整。请在各行中直接修改小时数。",
-    "hoursBelowFixed": "本章已有 {{fixed}} 小时没有定额（例如带有自身小时工资的“小时”单位）。这些不会按比例调整，因此请至少输入 {{fixed}}。"
+    "hoursBelowFixed": "本章已有 {{fixed}} 小时没有定额（例如带有自身小时工资的“小时”单位）。这些不会按比例调整，因此请至少输入 {{fixed}}。",
+    "dragTitle": "拖动或使用方向键更改顺序",
+    "nameTitle": "加价项名称",
+    "baseTitle": "此加价项的计算基数",
+    "addMarkup": "添加加价项",
+    "removeMarkup": "删除加价项",
+    "newMarkup": "新加价项",
+    "baseWithAbove": "含上方加价项",
+    "addMarkupDirect": "加价项：直接费",
+    "addMarkupCostPrice": "加价项：成本价",
+    "baseOwnCosts": "直接费 (− 分包, 暂定金额)",
+    "baseWithoutAbove": "不含上方加价项"
   },
   "undo": {
     "labourLine": "添加人工行",
@@ -265,7 +284,10 @@
     "vatBaseSet": "设置{{taxName, tax:增值税}}基数",
     "finalAmountSet": "设置最终金额",
     "roundingStep": "舍入步长",
-    "measurementLines": "编辑计量明细行"
+    "measurementLines": "编辑计量明细行",
+    "markupName": "加价项名称",
+    "markupBase": "加价项基数",
+    "markupOrder": "加价项顺序"
   },
   "pdfLinkMissing": "PDF 来源测量缺失；已保留最后已知的工程量。请重新关联测量。",
   "measurement": {
@@ -299,9 +321,15 @@
     "expressionHint": "输入 =a*b*c/2 作为行公式：a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "行公式 {{expression}}，也适用于下方各行。点击修改；清空即删除。",
     "expressionContinued": "与上方相同的行公式：{{expression}}。点击可从此行起修改。",
-    "shape": "形状",
-    "shapeChoose": "选择形状",
+    "shape": "行类型",
+    "shapeChoose": "选择行类型",
     "shapeStandard": "标准",
+    "surcharge": "附加 %",
+    "surchargeFormula": "上方各行的 %",
+    "surchargeName": "附加",
+    "surchargeOf": "基数 {{base}}",
+    "surchargeZero": "上方合计为 0",
+    "surchargeBase": "上方普通行的合计",
     "shapeNote": "每种形状都会乘以数量。ø 为直径：请填写在 {{length}} 中。",
     "shapeWrongUnit": "结果为 {{unit}}；此项单位为 {{postUnit}}",
     "shapeUnitConfirm": "此项单位为 {{from}}。{{shape}} 的结果为 {{to}}。是否将单位改为 {{to}}？之后请检查价格。",

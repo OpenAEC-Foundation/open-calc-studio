@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useRef, useEffect, useMemo } from 'react';
+import React, { useState, useCallback, useId, useRef, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ExcelLink } from '../../types/costModel';
 import {
@@ -11,6 +11,7 @@ import {
   type ExcelPickerSheet,
   type PickerCellIssue,
 } from '../../services/excel/excelLinkService';
+import { useDialogFocus } from '@/hooks/useDialogFocus';
 import './Modal.css';
 import './ExcelCellPicker.css';
 
@@ -32,6 +33,10 @@ export default function ExcelCellPicker({ open, initialLink, onSelect, onCancel 
   const [error, setError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  // Tab blijft in de dialoog, Escape annuleert, de focus gaat terug naar waar hij vandaan kwam.
+  useDialogFocus(dialogRef, open, onCancel);
 
   // The value is always read from the loaded sheet at the selected address, so
   // it can never carry over from a previous item (knownbugs 67).
@@ -163,13 +168,31 @@ export default function ExcelCellPicker({ open, initialLink, onSelect, onCancel 
   // Limit display to first 200 rows and 50 columns for performance
   const displayRows = currentData.slice(0, 200);
   const displayCols = Math.min(maxCols, 50);
+  // Eén cel is de tabstop: de gekozen cel, of de eerste als er (in beeld) nog geen gekozen is.
+  const selectedShown = displayRows.some((_, ri) => Array.from({ length: displayCols }).some((_, ci) => cellRef(ri + origin.row, ci + origin.col) === selectedCell));
+
+  /** Pijltjes lopen door de cellen en kiezen de cel waar je op staat; Enter of spatie kiest ook. */
+  const handleGridKeyDown = (e: React.KeyboardEvent<HTMLTableElement>) => {
+    const cell = (e.target as HTMLElement).closest<HTMLElement>('td[data-r]');
+    if (!cell) return;
+    const r = Number(cell.dataset.r), c = Number(cell.dataset.c);
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleCellClick(r, c); return; }
+    const side = getComputedStyle(e.currentTarget).direction === 'rtl' ? -1 : 1;
+    const step = ({ ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -side], ArrowRight: [0, side] } as Record<string, number[]>)[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const next = e.currentTarget.querySelector<HTMLElement>(`td[data-r="${r + step[0]}"][data-c="${c + step[1]}"]`);
+    if (!next) return;
+    next.focus();
+    handleCellClick(r + step[0], c + step[1]);
+  };
 
   return (
     <div className="modal-overlay modal-open">
-      <div className="modal-dialog modal-dialog-open excel-picker-dialog" data-help-topic="spreadsheet">
+      <div ref={dialogRef} tabIndex={-1} className="modal-dialog modal-dialog-open excel-picker-dialog" data-help-topic="spreadsheet" role="dialog" aria-modal="true" aria-labelledby={titleId}>
         <div className="modal-header">
-          <span className="modal-title">{t('excelPicker.title')}</span>
-          <button className="modal-close" onClick={onCancel}>×</button>
+          <span className="modal-title" id={titleId}>{t('excelPicker.title')}</span>
+          <button className="modal-close" aria-label={t('common:close')} onClick={onCancel}>×</button>
         </div>
 
         <div className="excel-picker-toolbar">
@@ -207,7 +230,7 @@ export default function ExcelCellPicker({ open, initialLink, onSelect, onCancel 
           {error && <div className="excel-picker-error">{error}</div>}
           {!loading && sheetNames.length > 0 && (
             <div className="excel-picker-grid-wrapper" ref={gridRef}>
-              <table className="excel-picker-grid">
+              <table className="excel-picker-grid" role="grid" aria-label={activeSheet} onKeyDown={handleGridKeyDown}>
                 <thead>
                   <tr>
                     <th className="excel-picker-corner"></th>
@@ -235,6 +258,11 @@ export default function ExcelCellPicker({ open, initialLink, onSelect, onCancel 
                             key={ci}
                             className={`excel-picker-cell${isSelected ? ' selected' : ''}${issue ? ' issue' : typeof val === 'number' ? ' numeric' : ''}`}
                             title={issue ? issueText(issue) : undefined}
+                            data-r={ri}
+                            data-c={ci}
+                            tabIndex={isSelected || (!selectedShown && ri === 0 && ci === 0) ? 0 : -1}
+                            aria-selected={isSelected}
+                            aria-label={`${ref}${shown !== null && shown !== undefined && shown !== '' ? ` ${String(shown)}` : ''}`}
                             onClick={() => handleCellClick(ri, ci)}
                           >
                             {shown !== null && shown !== undefined ? String(shown) : ''}
@@ -255,6 +283,7 @@ export default function ExcelCellPicker({ open, initialLink, onSelect, onCancel 
               <button
                 key={name}
                 className={`excel-picker-sheet-tab${name === activeSheet ? ' active' : ''}`}
+                aria-pressed={name === activeSheet}
                 onClick={() => { setActiveSheet(name); setSelectedCell(''); }}
               >
                 {name}

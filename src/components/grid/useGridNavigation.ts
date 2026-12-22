@@ -1,7 +1,9 @@
 import { useCallback } from 'react';
 import { useAppStore } from '@/state/appStore';
 import { columnFieldKey, getColumnsForView, hiddenByQuantityToggle, isCellEditable, isColumnHidden } from './gridConstants';
-import type { CostUnit } from '@/types/costModel';
+import type { CostItem, CostUnit } from '@/types/costModel';
+import { priceIsHourlyRate } from '@/services/calculation/regelParts';
+import { effectiveTarieven } from '@/services/calculation/calculator';
 import { copyItemsToExcel, getGridCellDisplayValue, tsvCell } from '@/services/clipboard/excelClipboard';
 import { getScopedPostHours } from '@/services/grid/postHours';
 import { isFooterRow } from '@/services/grid/gridRows';
@@ -10,17 +12,16 @@ import i18next from '@/i18n/config';
 export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: string; rowType: string }[]) {
   const { activeRow, activeCol, isEditing, setActiveCell, setActiveCellExtend,
     getSelectedRowIndices, startEditing, stopEditing,
-    updateItem, pushHistory, items, copyItems, getGridRows, gridView,
-    cellSelectionStart, cellSelectionEnd, schedule, showHoeveelheid, showSoort, hiddenColumns } =
-    useAppStore();
+    updateItem, updateItems, pushHistory, items, copyItems, getGridRows, gridView,
+    cellSelectionStart, cellSelectionEnd, schedule, showHoeveelheid, showSoort, hiddenColumns } = useAppStore();
 
   // Mét branchesEnabled: kolomindices moeten gelijk lopen met het gerenderde grid.
   const columns = getColumnsForView(gridView, !!schedule.branchesEnabled);
   // Verborgen kolommen (kolommenu of lintknop Hoeveelheid) zijn 0 px breed: de toetsen slaan ze over.
   const colVisible = useCallback((i: number) => {
     const col = columns[i];
-    return !!col && !hiddenByQuantityToggle(col.key, gridView, showHoeveelheid, showSoort) && !isColumnHidden(hiddenColumns, gridView, col.key);
-  }, [columns, gridView, showHoeveelheid, showSoort, hiddenColumns]);
+    return !!col && !hiddenByQuantityToggle(col.key, gridView, showHoeveelheid, showSoort) && !isColumnHidden(hiddenColumns, gridView, col.key, schedule.country);
+  }, [columns, gridView, showHoeveelheid, showSoort, hiddenColumns, schedule.country]);
   const visibleIndices = columns.map((_, i) => i).filter(colVisible);
   const firstVisibleCol = visibleIndices[0] ?? 0;
   const lastVisibleCol = visibleIndices[visibleIndices.length - 1] ?? columns.length - 1;
@@ -56,7 +57,10 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
           const maxCol = Math.max(cellSelectionStart.col, cellSelectionEnd.col);
 
           const lines: string[] = [];
-          const postHours = getScopedPostHours(useAppStore.getState().items, useAppStore.getState().schedule);
+          const { items: allItems, schedule } = useAppStore.getState();
+          const postHours = getScopedPostHours(allItems, schedule);
+          // UI-2: Prijs op een regel met uurloon is het uurloon, ook op het klembord (#173).
+          const wpRates = gridView === 'wpcalc' ? effectiveTarieven(schedule) : undefined;
           for (let r = minRow; r <= maxRow; r++) {
             if (r < 0 || r >= visible.length) continue;
             const item = visible[r];
@@ -64,7 +68,7 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
             const cells: string[] = [];
             for (let c = minCol; c <= maxCol; c++) {
               if (c < 0 || c >= columns.length) { cells.push(''); continue; }
-              cells.push(tsvCell(getGridCellDisplayValue(item, columns[c].key, postHours)));
+              cells.push(tsvCell(getGridCellDisplayValue(item, columns[c].key, postHours, wpRates)));
             }
             lines.push(cells.join('\t'));
           }
@@ -207,6 +211,9 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
             if (clearedValue === undefined) break;
             const ownPostPrice = (it: { rowType: string }) => fieldKey === 'normUnitPrice'
               && (it.rowType === 'begrotingspost' || it.rowType === 'bewakingspost');
+            // UI-2 Prijs die het uurloon toont (#173): wissen haalt het uurloon weg,
+            // zoals leegmaken in de cel (useGridEditing).
+            const rateAsPrice = (it: CostItem) => gridView === 'wpcalc' && fieldKey === 'normUnitPrice' && priceIsHourlyRate(it);
             const targets = getSelectedRowIndices()
               .filter((i) => i >= 0 && i < visibleItems.length)
               .map((i) => items.find((it) => it.id === visibleItems[i].id))
@@ -214,6 +221,7 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
               .filter((it) => {
                 const cur = (it as unknown as Record<string, unknown>)[fieldKey];
                 if (ownPostPrice(it)) return cur != null || it.materialPrice != null || it.laborPrice != null;
+                if (rateAsPrice(it)) return true;
                 // Tar. wissen wist ook een eigen uurloon (#173).
                 if (col.type === 'tarief-select' && it.labourRate != null) return true;
                 return clearedValue === null ? cur != null : (cur ?? '') !== clearedValue;
@@ -223,16 +231,25 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
             const dropsLines = fieldKey === 'quantity' && targets.some((it) => it.measurementLines?.length);
             if (dropsLines && !window.confirm(i18next.t('grid:measurement.replaceConfirm'))) break;
             pushHistory(items, `Clear ${col.key}`);
+            // Alle cellen in één keer: één herberekening (knownbug 224).
+            const patches: Parameters<typeof updateItems>[0] = [];
             for (const it of targets) {
               // Zoals typen in de Prijs-kolom (useGridEditing): een geïmporteerd
               // materiaal-/loonbedrag van de post gaat mee, anders blijft de prijs staan.
               if (ownPostPrice(it)) {
-                if (it.materialPrice != null) updateItem(it.id, 'materialPrice', null);
-                if (it.laborPrice != null) updateItem(it.id, 'laborPrice', null);
+                if (it.materialPrice != null) patches.push({ id: it.id, field: 'materialPrice', value: null });
+                if (it.laborPrice != null) patches.push({ id: it.id, field: 'laborPrice', value: null });
               }
-              if (col.type === 'tarief-select' && it.labourRate != null) updateItem(it.id, 'labourRate', null);
-              updateItem(it.id, fieldKey, clearedValue);
+              if (rateAsPrice(it)) {
+                // Eerst het eigen loon, dan de groep: pas als beide weg zijn vervalt het loon.
+                if (it.labourRate != null) patches.push({ id: it.id, field: 'labourRate', value: null });
+                if (it.tariefGroep) patches.push({ id: it.id, field: 'tariefGroep', value: null });
+                continue;
+              }
+              if (col.type === 'tarief-select' && it.labourRate != null) patches.push({ id: it.id, field: 'labourRate', value: null });
+              patches.push({ id: it.id, field: fieldKey, value: clearedValue });
             }
+            updateItems(patches);
           }
           break;
         }
@@ -249,7 +266,7 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
       }
     },
     [activeRow, activeCol, isEditing, visibleRowCount, setActiveCell, setActiveCellExtend,
-      getSelectedRowIndices, startEditing, stopEditing, updateItem, pushHistory, items, visibleItems,
+      getSelectedRowIndices, startEditing, stopEditing, updateItem, updateItems, pushHistory, items, visibleItems,
       copyItems, getGridRows, columns, cellSelectionStart, cellSelectionEnd, editIfPossible, gridView, colVisible, visibleIndices, firstVisibleCol, lastVisibleCol]
   );
 

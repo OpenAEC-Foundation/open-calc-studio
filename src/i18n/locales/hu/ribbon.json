@@ -3,18 +3,14 @@
     "file": "Fájl",
     "home": "Költségvetés",
     "budget": "Költségvetés",
-    "ifc": "IFC",
     "view": "Nézet",
     "rapportage": "Jelentések",
     "offerte": "Árajánlat",
     "spreadsheet": "Táblázat",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Szövegformázás"
   },
-  "placeholders": {
-    "viewer3d": "3D IFC-megjelenítő — húzzon egy .ifc fájlt a vászonra, vagy kattintson az \"IFC megnyitása...\" gombra",
-    "pdf": "PDF-megjelenítő mérőeszközökkel — nyisson meg egy PDF-et, és használja a hossz-/területmérő eszközöket"
+  "find": {
+    "label": "Keresés a költségvetésben"
   },
   "home": {
     "clipboard": "Vágólap",
@@ -75,6 +71,9 @@
     "projectGroup": "Projekt",
     "projectData": "Projektadatok",
     "projectDataTitle": "Projekt nevének/számának, megrendelőnek, jelentés dátumának és mutatószámoknak a megadása",
+    "tutorials": "Gyakorlatok",
+    "tutorialsTitle": "Ismerje meg a programot lépésről lépésre egy gyakorló költségvetésben",
+    "helpGroup": "Súgó",
     "variants": "Változatok",
     "variantsOnTitle": "A költségvetési változatok be vannak kapcsolva. Kattintson a kikapcsoláshoz.",
     "variantsOffTitle": "Költségvetési változatok bekapcsolása (soronkénti változatok/opciók)",
@@ -91,7 +90,9 @@
     "optionSetName": "{{n}}. opciócsoport",
     "optionName": "{{letter}} opció",
     "resourceType": "Fajta",
-    "resourceTypeTitle": "A Fajta oszlop megjelenítése vagy elrejtése"
+    "resourceTypeTitle": "A Fajta oszlop megjelenítése vagy elrejtése",
+    "costRecipe": "Költségrecept",
+    "costRecipeTitle": "Egy épületelem költségének kiszámítása a méreteiből és elhelyezése a költségvetésben"
   },
   "budget": {
     "rows": "Sorok",
@@ -104,13 +105,6 @@
     "indent": "Behúzás növelése",
     "outdent": "Behúzás csökkentése"
   },
-  "ifc": {
-    "exchange": "Adatcsere",
-    "exportIfc": "IFC exportálás",
-    "importIfc": "IFC importálás",
-    "report": "Jelentés",
-    "generateReport": "Létrehozás"
-  },
   "rapportage": {
     "printing": "Nyomtatás",
     "print": "Nyomtatás",
@@ -119,6 +113,7 @@
     "pdfExport": "PDF exportálás",
     "excelExport": "Excel exportálás",
     "ifcExport": "IFC exportálás",
+    "htmlExport": "HTML exportálás",
     "reports": "Jelentések",
     "clientBudget": "Megrendelői költségvetés",
     "internalBudget": "Belső",
@@ -156,7 +151,7 @@
     "properties": "Tulajdonságok",
     "propertiesTitle": "Jelentés tulajdonságai: mennyiségek be/ki, módosítások kiemelése",
     "logos": "Logók",
-    "logosTitle": "Logók beállítása a jelentésekhez (alapértelmezett vagy egyéni logó bal/jobb oldalon)",
+    "logosTitle": "Logók beállítása a jelentésekhez (bal/jobb oldalon)",
     "logosModalTitle": "Jelentés logói",
     "propsModalTitle": "Jelentés tulajdonságai",
     "propShowQuantities": "Mennyiségek megjelenítése",
@@ -175,7 +170,13 @@
     "lineColor": "Vonal színe",
     "lineColorTitle": "A fejléc kiemelővonalának színe",
     "default": "Alapértelmezett",
-    "excelExportFailed": "Excel exportálás"
+    "excelExportFailed": "Excel exportálás",
+    "projectGroup": "Projekt",
+    "projectDocuments": "Projektdokumentumok",
+    "projectDocumentsTitle": "Spanyol és mexikói projektdokumentumok: költségvetés felmértékkel és 1. és 2. számú árjegyzék",
+    "docPresupuestoMediciones": "Költségvetés felmértékkel",
+    "docCuadroPrecios1": "1. számú árjegyzék",
+    "docCuadroPrecios2": "2. számú árjegyzék"
   },
   "view": {
     "zoom": "Nagyítás",
@@ -254,7 +255,7 @@
     "remove": "Eltávolítás",
     "document": "DOKUMENTUM",
     "gegevens": "Adatok",
-    "termijnen": "Feltételek",
+    "termijnen": "Fizetési ütemezés",
     "garanties": "Garanciák",
     "version": "VERZIÓ",
     "send": "Küldés",

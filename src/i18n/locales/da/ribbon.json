@@ -3,18 +3,14 @@
     "file": "Filer",
     "home": "Budget",
     "budget": "Budget",
-    "ifc": "IFC",
     "view": "Vis",
     "rapportage": "Rapporter",
     "offerte": "Tilbud",
     "spreadsheet": "Regneark",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Tekstformatering"
   },
-  "placeholders": {
-    "viewer3d": "3D IFC-fremviser — træk en .ifc-fil ind på lærredet, eller klik på “Åbn IFC …”",
-    "pdf": "PDF-fremviser med måleværktøjer — åbn en PDF, og brug værktøjerne til længde/areal"
+  "find": {
+    "label": "Søg i overslaget"
   },
   "home": {
     "clipboard": "Udklipsholder",
@@ -75,6 +71,9 @@
     "projectGroup": "Projekt",
     "projectData": "Projektoplysninger",
     "projectDataTitle": "Angiv projektnavn/-nummer, bygherre, rapportdato og nøgletal",
+    "tutorials": "Øvelser",
+    "tutorialsTitle": "Lær programmet trin for trin i et øvelsesoverslag",
+    "helpGroup": "Hjælp",
     "variants": "Varianter",
     "variantsOnTitle": "Budgetvarianter er slået til. Klik for at slå fra.",
     "variantsOffTitle": "Slå budgetvarianter til (varianter/optioner pr. linje)",
@@ -91,7 +90,9 @@
     "optionSetName": "Optionsgruppe {{n}}",
     "optionName": "Option {{letter}}",
     "resourceType": "Art",
-    "resourceTypeTitle": "Vis eller skjul kolonnen Art"
+    "resourceTypeTitle": "Vis eller skjul kolonnen Art",
+    "costRecipe": "Omkostningsopskrift",
+    "costRecipeTitle": "Beregn omkostningerne for én bygningsdel ud fra dens mål, og indsæt den i budgettet"
   },
   "budget": {
     "rows": "Linjer",
@@ -104,13 +105,6 @@
     "indent": "Ryk ind",
     "outdent": "Ryk ud"
   },
-  "ifc": {
-    "exchange": "Udveksling",
-    "exportIfc": "IFC-eksport",
-    "importIfc": "IFC-import",
-    "report": "Rapport",
-    "generateReport": "Generer"
-  },
   "rapportage": {
     "printing": "Udskriv",
     "print": "Udskriv",
@@ -119,6 +113,7 @@
     "pdfExport": "PDF-eksport",
     "excelExport": "Excel-eksport",
     "ifcExport": "IFC-eksport",
+    "htmlExport": "HTML-eksport",
     "reports": "Rapporter",
     "clientBudget": "Bygherrebudget",
     "internalBudget": "Internt",
@@ -156,7 +151,7 @@
     "properties": "Egenskaber",
     "propertiesTitle": "Rapportegenskaber: mængder til/fra, fremhævning af ændringer",
     "logos": "Logoer",
-    "logosTitle": "Indstil logoer til rapporterne (standard eller eget logo til venstre/højre)",
+    "logosTitle": "Indstil logoer til rapporterne (venstre/højre)",
     "logosModalTitle": "Rapportlogoer",
     "propsModalTitle": "Rapportegenskaber",
     "propShowQuantities": "Vis mængder",
@@ -175,7 +170,13 @@
     "lineColor": "Linjefarve",
     "lineColorTitle": "Farve på sidehovedets accentlinje",
     "default": "Standard",
-    "excelExportFailed": "Excel-eksport"
+    "excelExportFailed": "Excel-eksport",
+    "projectGroup": "Projekt",
+    "projectDocuments": "Projektdokumenter",
+    "projectDocumentsTitle": "Spanske og mexicanske projektdokumenter: overslag med opmåling og prislister nr. 1 og nr. 2",
+    "docPresupuestoMediciones": "Overslag med opmåling",
+    "docCuadroPrecios1": "Prisliste nr. 1",
+    "docCuadroPrecios2": "Prisliste nr. 2"
   },
   "view": {
     "zoom": "Zoom",

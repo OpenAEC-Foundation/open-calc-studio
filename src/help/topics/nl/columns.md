@@ -18,7 +18,7 @@ Het loon per eenheid bepaalt hoe een rekenregel rekent:
 | zonder norm, of met loon per eenheid | Aantal × (prijs + loon per eenheid) |
 | met norm, zonder loon | Aantal × norm ÷ capaciteit × prijs |
 
-Met een norm en een tariefgroep is het loon per eenheid norm ÷ capaciteit × tarief van de groep. Zonder norm houdt een regel zijn eigen loon, ook als het groepstarief verandert. Dat loon komt uit een import, de voorbeeldbegroting of het veld **Loon per eenheid** in [Begeleid begroten](help:calculation-wizard). Een lege capaciteit telt als 1.
+Met een norm en een tariefgroep is het loon per eenheid norm ÷ capaciteit × tarief van de groep. Zonder norm houdt een regel zijn eigen loon, ook als het groepstarief verandert. Dat loon komt uit een import of het veld **Loon per eenheid** in [Begeleid begroten](help:calculation-wizard). Een lege capaciteit telt als 1.
 
 Een begrotingspost telt de bedragen van de regels eronder op. Zonder regels, of als die samen niets opleveren, rekent hij met zijn eigen prijs: Aantal × prijs. De eenheidsprijs van een post is bedrag ÷ aantal; een ander aantal op een post met regels verandert dus alleen de eenheidsprijs.
 
@@ -29,10 +29,10 @@ In de voorbeeldbegroting heeft de post **Ontgraven bouwput** (92 m³) twee regel
 | Regel | Berekening | Bedrag |
 |---|---|---|
 | Graafmachine, materieel | 18 uur × € 80 | € 1.440,00 |
-| Grondwerker, arbeid, groep B, zonder norm | 14 uur × € 60 eigen loon | € 840,00 |
+| Grondwerker, arbeid, groep A | 14 uur × € 60 uurloon van groep A | € 840,00 |
 | De post | € 1.440 + € 840 | € 2.280,00 |
 
-De eenheidsprijs van de post is € 2.280 ÷ 92 = € 24,78 per m³. De grondwerker heeft geen norm en houdt dus zijn € 60, ook als groep B een ander tarief heeft.
+De eenheidsprijs van de post is € 2.280 ÷ 92 = € 24,78 per m³. De grondwerker rekent met het uurloon van groep A. Verander je dat bij **Uren & opslagen**, dan verandert deze regel mee.
 
 ## Kolommen in elke weergave
 
@@ -57,7 +57,7 @@ UI-1 laat zien hoe een regel uit norm en capaciteit rekent.
 | **Prod.norm** | Norm per eenheid, bijvoorbeeld uren per m² | rekenregel |
 | **Prod.cap.** | Capaciteit, de deler van de norm | rekenregel |
 | **Hoeveelheid** | Regel: Aantal × norm ÷ capaciteit. Post: het aantal | post (wijzigt het aantal) |
-| **Verr.** | V verrekenbaar, A aanbod, N niet verrekenbaar, F fictief | hoofdstuk |
+| **Verrekenbaarheid** | V verrekenbaar, A aanbod, N niet verrekenbaar, F fictief | hoofdstuk |
 | **Prijs/middel** | Prijs per eenheid middel; op een post de eigen prijs | rekenregel, post |
 | **Eenheidsprijs** | Regel: het bedrag van de regel. Begrotingspost: bedrag ÷ aantal. Bewakingspost: som van de regels | — |
 | **Bedrag** | Post en hoofdstuk: som van alles eronder; leeg op een rekenregel | — |

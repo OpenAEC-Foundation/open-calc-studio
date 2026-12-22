@@ -329,6 +329,9 @@
     "quantityFormula": "kl = số lượng × pnorm / pcap\nkl = {{qty}} × {{norm}} / {{cap}}\nkl = {{result}}",
     "quantityDirect": "kl = Số lượng\nkl = {{qty}}",
     "materialPricePerUnit": "giá = giá vật liệu trên một đơn vị\ngiá = {{price}}",
+    "priceGroupRate": "giá = lương theo giờ của nhóm {{group}} = {{rate}} mỗi giờ\nNhập số tiền để dùng lương theo giờ riêng.",
+    "priceOwnRate": "giá = lương theo giờ riêng = {{rate}} mỗi giờ\nNhập A, B hoặc C vào {{column}} để dùng mức của nhóm.",
+    "priceAddsToRate": "Lưu ý: tiền công (giờ × lương theo giờ) được cộng thêm vào giá này.",
     "resourcePrice": "rscpr = giá trên một nguồn lực\nrscpr = {{price}}",
     "laborFormula": "nhân công = giá nhân công × khối lượng\nnhân công = {{laborPrice}} × {{qty}}\nnhân công = {{result}}",
     "materialFormula": "vật liệu = giá × khối lượng\nvật liệu = {{price}} × {{qty}}\nvật liệu = {{result}}",
@@ -357,7 +360,6 @@
   "collapse": "Thu gọn",
   "start": "Bắt đầu",
   "app": {
-    "noBudgetOpen": "Chưa mở dự toán nào. Tạo mới qua 'Dự án & tệp' ở bên trái →",
     "spreadsheetEmpty": "Tạo các phép tính trong một trang tính",
     "newSheet": "+ Trang tính mới",
     "chatAssistant": "Trợ lý trò chuyện",
@@ -454,7 +456,16 @@
     "country": "Quốc gia",
     "countryHelp": "Xác định thư viện giá, tiền tệ và {{taxName, tax:thuế GTGT}} của dự toán này. Sau đó bạn vẫn có thể thay đổi riêng từng mục.",
     "countryNone": "Chưa đặt",
-    "countryNoTax": "Không có thuế suất {{taxName, tax:GTGT}} quốc gia nào được biết cho {{country}}: các dòng {{taxName, tax:GTGT}} được giữ nguyên. Tuy nhiên thư viện giá và tiền tệ vẫn theo quốc gia."
+    "countrySearch": "Nhập tên quốc gia",
+    "countryNoMatch": "Không tìm thấy quốc gia",
+    "countryNoTax": "Không có thuế suất {{taxName, tax:GTGT}} quốc gia nào được biết cho {{country}}: các dòng {{taxName, tax:GTGT}} được giữ nguyên. Tuy nhiên thư viện giá và tiền tệ vẫn theo quốc gia.",
+    "yourCompany": "Công ty của bạn",
+    "companyStreet": "Địa chỉ",
+    "companyPostalCode": "Mã bưu chính",
+    "companyCity": "Thành phố",
+    "companyDefaultsHelp": "Dự toán mới bắt đầu với các thông tin này. Bạn có thể đổi cho từng dự toán trong Thông tin dự án.",
+    "companyFillFromDefaults": "Dùng công ty từ Tùy chọn",
+    "companyRemember": "Ghi nhớ thay đổi trong Thông tin dự án cho dự toán mới"
   },
   "contract": {
     "title": "Hợp đồng",
@@ -569,7 +580,9 @@
     "left": "Logo bên trái",
     "right": "Logo bên phải",
     "choose": "Chọn logo",
-    "remove": "Xóa"
+    "remove": "Xóa",
+    "settings": "Cài đặt",
+    "remember": "Dùng các logo này cho dự toán mới"
   },
   "chat": {
     "welcome": "Xin chào! Tôi là **trợ lý lập dự toán OpenAEC** và tôi theo dõi bản dự toán đang mở. Hãy đặt câu hỏi (\"chương nào tốn kém nhất?\") hoặc ra lệnh (\"tăng số bồn bê tông lên 14 cái\", \"thêm một dòng dưới 21.01…\") — tôi áp dụng thay đổi trực tiếp vào tài liệu, với chức năng hoàn tác làm lưới an toàn. Bạn có thể hỏi nhiều câu cùng lúc.",
@@ -944,7 +957,21 @@
     },
     "export": {
       "back": "Quay về {{format}}",
-      "sourceHelp": "Ghi các thay đổi được hỗ trợ trở lại tệp nguồn."
+      "sourceHelp": "Ghi các thay đổi được hỗ trợ trở lại tệp nguồn.",
+      "gaebX84FileType": "Chào giá GAEB X84",
+      "gaebX83FileType": "Bảng khối lượng GAEB X83",
+      "bc3MarkupsLeftOut": "Các phụ phí không có trong tệp BC3. BC3 chỉ có một tỷ lệ chi phí chung và một tỷ lệ lợi nhuận trên chi phí trực tiếp; dự toán này có các phụ phí khác.",
+      "gaebX84PickX83": "Dự toán này chưa đính kèm GAEB X83 nào. Hãy chọn bảng khối lượng X83 mà chào giá đáp ứng.",
+      "gaebX84": "Chào giá GAEB (.x84)",
+      "gaebX84Help": "Chào giá có đơn giá trên bảng khối lượng GAEB X83, kèm số hiệu công tác và cấu trúc của nó.",
+      "gaebBidderTitle": "Nhà thầu của chào giá GAEB",
+      "gaebBidderIntro": "Chào giá GAEB nêu tên công ty nộp chào giá. Các thông tin này được lưu cùng thông tin công ty của bạn.",
+      "gaebPostalCode": "Mã bưu chính",
+      "gaebCity": "Thành phố",
+      "gaebExport": "Xuất chào giá",
+      "gaebBidderCheck": "Hồ sơ dự thầu được nộp dưới tên:",
+      "gaebBidderChange": "Thay đổi",
+      "gaebWarnings": "Kiểm tra trước khi xuất:"
     },
     "chat": {
       "apply": "Áp dụng vào dự toán",
@@ -1005,7 +1032,8 @@
     },
     "files": {
       "noImporter": "Không tìm thấy trình nhập cho tệp .{{extension}}",
-      "openFailed": "Không mở được tệp: {{error}}"
+      "openFailed": "Không mở được tệp: {{error}}",
+      "reading": "Đang đọc {{name}}…"
     },
     "summary": {
       "siteCosts": "Chi phí công trường",
@@ -1044,6 +1072,21 @@
       "fileService": {
         "thisFileUsesANewerIfcCalcFormat": "Tệp này dùng định dạng .ifcCalc mới hơn ({{p0}}) so với mức ứng dụng này hỗ trợ (tối đa {{p1}}). Hãy cập nhật Open Calc Studio để mở tệp."
       },
+      "gaebX84": {
+        "noSource": "Chào giá X84 cần bảng khối lượng GAEB X83 mà nó đáp ứng. Hãy nhập X83 trước, hoặc chọn khi xuất.",
+        "notX83": "Chào giá X84 chỉ có thể được ghi trên bảng khối lượng GAEB X83 (tệp này đang ở giai đoạn {{p0}}).",
+        "version": "GAEB DA XML phiên bản {{p0}} không được hỗ trợ khi xuất X84 (hỗ trợ: 3.1, 3.2, 3.3).",
+        "lots": "X83 này được chia thành các gói (LotGrp); xuất X84 cho các gói chưa được hỗ trợ.",
+        "bidder": "Chào giá GAEB phải nêu tên nhà thầu. Hãy điền tên công ty, địa chỉ và thành phố trong cài đặt báo cáo trước.",
+        "currency": "X83 dùng {{p0}} còn dự toán dùng {{p1}}. Giá không được quy đổi; hãy đặt tiền tệ dự toán thành {{p0}} trước.",
+        "markups": "Phụ phí và làm tròn ({{p0}}%) được phân bổ vào đơn giá; chào giá GAEB chỉ có đơn giá.",
+        "extraItem": "Công tác {{p0}} không có trong bảng khối lượng X83 và không có trong chào giá.",
+        "unpriced": "{{p0}} công tác chưa có đơn giá và nằm trong chào giá không có giá: {{p1}}",
+        "quantity": "Khối lượng khác với X83 tại {{p0}}. Chào giá dùng khối lượng của hồ sơ mời thầu.",
+        "freeQuantity": "Nhà thầu tự chọn khối lượng tại {{p0}} (khối lượng tự do), nhưng dự toán không có. Hãy nhập khối lượng ở đó.",
+        "markupItems": "{{p0}} mục phụ phí nằm trong chào giá với số tiền gốc nhưng không có tỷ lệ phụ phí.",
+        "addressShortened": "Địa chỉ nhà thầu dài hơn mức GAEB cho phép (40 ký tự) và đã được rút gọn."
+      },
       "gaebImporter": {
         "notAGAEBDAXMLFile": "Không phải tệp GAEB DA XML.",
         "gaebExchangePhaseIsNotSupportedAs": "Giai đoạn trao đổi GAEB {{p0}} không được hỗ trợ làm bảng khối lượng.",
@@ -1061,7 +1104,8 @@
         "gaebX84ContainsNoUsableUnitPrices": "GAEB X84 không chứa đơn giá nào dùng được.",
         "theEstimateContainsDuplicateItemNumber": "Dự toán chứa số mục trùng lặp {{p0}}.",
         "gaebX84ItemIsMissingFromThe": "Mục GAEB X84 {{p0}} không có trong dự toán hiện tại. Hãy nhập tệp X83 tương ứng trước.",
-        "gaebX84ItemHasCalculationLinesDo": "Mục GAEB X84 {{p0}} có dòng tính toán; không ghi đè cấu thành hiện có bằng giá dự thầu."
+        "gaebX84ItemHasCalculationLinesDo": "Mục GAEB X84 {{p0}} có dòng tính toán; không ghi đè cấu thành hiện có bằng giá dự thầu.",
+        "outsideTotal": "{{p0}} công tác GAEB là phương án thay thế, công tác dự phòng không có tổng hoặc công tác bị bỏ qua ({{p1}}). Ở đây chúng được tính vào tổng dự toán; chào giá X84 loại chúng khỏi tổng của mình."
       },
       "tradxmlImporter": {
         "tradxmlContainsNoChapters": "TRADXML không chứa chương nào."
@@ -1426,13 +1470,20 @@
       "unreachable": "Dòng có cấu trúc cha không hợp lệ nên không thể hiển thị trong bảng."
     },
     "countryReplaceConfirm": "Dự toán này có tiền tệ hoặc thuế suất {{taxName, tax:GTGT}} riêng. Thay bằng giá trị của {{country}}?\n\n\"Hủy\" sẽ giữ nguyên; chỉ quốc gia thay đổi.",
-    "countryChange": "Quốc gia của dự toán"
+    "countryCaptionConfirm": "Các dòng {{taxName, tax:GTGT}} có mô tả riêng ({{captions}}). Thay bằng mô tả của {{country}}?\n\nHủy sẽ giữ mô tả của bạn.",
+    "countryChange": "Quốc gia của dự toán",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "Trung tâm rà soát",
     "badge": "{{count}} vấn đề cần rà soát",
     "summary": "{{count}} vấn đề trong {{affected}} trên {{rows}} dòng dự toán",
-    "scope": "Kiểm tra phương án đang hoạt động, kể cả các dòng đã thu gọn.",
     "filterLabel": "Loại rà soát",
     "filters": {
       "all": "Tất cả",
@@ -1442,14 +1493,10 @@
     },
     "issueList": "Vấn đề cần rà soát",
     "details": "Vấn đề đã chọn",
-    "open": "Mở",
     "row": "Dòng dự toán",
-    "quantity": "Khối lượng hiện tại",
-    "sourceValue": "Giá trị nguồn",
     "showRow": "Hiện dòng {{number}}",
     "back": "Về trung tâm rà soát",
     "selected": "Chọn từ rà soát: dòng {{number}}",
-    "readOnly": "Các kiểm tra này không thay đổi khối lượng hay giá. Giá thị trường và tệp Excel bên ngoài không được xác minh.",
     "empty": "Các kiểm tra này không phát hiện vấn đề nào.",
     "emptyFilter": "Không có vấn đề nào trong loại này.",
     "showMore": "Hiện thêm (còn {{count}})",
@@ -1486,7 +1533,16 @@
         "detail": "Bản xuất phép đo không có mã băm PDF đã xác minh. Hãy xem lại bản vẽ và bản sửa đổi trước khi dùng khối lượng."
       }
     },
-    "mobile": "Rà soát"
+    "mobile": "Rà soát",
+    "affected": "Dòng bị ảnh hưởng",
+    "ofRows": "trên {{rows}}",
+    "columns": {
+      "row": "Dòng",
+      "description": "Mô tả",
+      "estimate": "Dự toán",
+      "source": "Nguồn",
+      "difference": "Chênh lệch"
+    }
   },
   "shell": {
     "review": "Trung tâm rà soát"

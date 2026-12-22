@@ -50,6 +50,44 @@ export async function listRecovery(): Promise<RecoveryRecord[]> {
   const records = await transaction('readonly', store => store.getAll()) as RecoveryRecord[];
   return records.filter(r => r.version === 1 && Array.isArray(r.documents)).sort((a, b) => b.savedAt.localeCompare(a.savedAt));
 }
+/**
+ * Levenssignaal per venster (knownbug 119): elk venster houdt zolang het
+ * leeft een Web Lock op zijn eigen journaal-id vast. De browser geeft dat slot
+ * vanzelf vrij als het venster sluit of crasht, dus er is geen timer nodig en
+ * er blijft na een crash niets hangen.
+ */
+const lockName = (id: string): string => `ocs-recovery-window:${id}`;
+type WindowLocks = {
+  request: (name: string, callback: () => Promise<unknown>) => Promise<unknown>;
+  query: () => Promise<{ held?: { name?: string }[] }>;
+};
+const windowLocks = (): WindowLocks | undefined =>
+  (typeof navigator === 'undefined' ? undefined : (navigator as unknown as { locks?: WindowLocks }).locks);
+const heldLocks = new Set<string>();
+/** Meld dit venster als levend; het slot blijft staan tot het venster weg is. */
+export function holdRecoveryLock(id: string): void {
+  const locks = windowLocks();
+  if (!locks || heldLocks.has(id)) return;
+  heldLocks.add(id);
+  try {
+    void Promise.resolve(locks.request(lockName(id), () => new Promise<never>(() => { /* nooit: het slot hoort bij het venster */ })))
+      .catch(() => { heldLocks.delete(id); });
+  } catch { heldLocks.delete(id); }
+}
+/**
+ * Journalen van vensters die er niet meer zijn: niet dat van dit venster, en
+ * niet dat van een ander venster dat nog open is (een losgemaakt tabblad, een
+ * tweede browsertabblad). Zonder Web Locks is niet te zien wie leeft; dan
+ * komen alle andere journalen terug, zoals voorheen.
+ */
+export async function listAbandonedRecovery(ownId: string): Promise<RecoveryRecord[]> {
+  const records = (await listRecovery()).filter(record => record.id !== ownId);
+  const locks = windowLocks();
+  if (!locks || !records.length) return records;
+  let live: Set<string | undefined>;
+  try { live = new Set(((await locks.query()).held ?? []).map(lock => lock.name)); } catch { return records; }
+  return records.filter(record => !live.has(lockName(record.id)));
+}
 export async function removeRecovery(id: string): Promise<void> {
   await transaction('readwrite', store => store.delete(id));
 }
@@ -58,8 +96,10 @@ export function captureRecovery(id: string): RecoveryRecord | null {
   const state = useAppStore.getState();
   // Retain all open tabs when any tab has uncommitted work.
   if (!state.documents.some(d => d.isModified)) return null;
-  return { version: 1, id, savedAt: new Date().toISOString(), activeIndex: state.documents.findIndex(d => d.id === state.activeDocumentId),
-    documents: state.documents.map(doc => ({ fileName: doc.fileName, originalPath: doc.filePath, json: serializeDocument(state, doc) })) };
+  // An untouched sample can always be opened again; restoring it would only mark it as unsaved work.
+  const documents = state.documents.filter(d => d.isModified || !d.untouchedSample);
+  return { version: 1, id, savedAt: new Date().toISOString(), activeIndex: Math.max(0, documents.findIndex(d => d.id === state.activeDocumentId)),
+    documents: documents.map(doc => ({ fileName: doc.fileName, originalPath: doc.filePath, json: serializeDocument(state, doc) })) };
 }
 export async function writeRecovery(record: RecoveryRecord): Promise<void> {
   if (record.version !== 1 || !record.documents.length || typeof record.id !== 'string') throw Error('Invalid recovery record.');

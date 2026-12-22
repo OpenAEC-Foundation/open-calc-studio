@@ -31,13 +31,21 @@ De onderste tabel, **Staartkosten**, bouwt vanuit de directe kosten de prijs op.
 
 Typ een percentage in de kolom **%** en druk op `Enter`; alle totalen rekenen direct mee. Elke wijziging maak je ongedaan met `Ctrl+Z`.
 
+### Eigen opslagen: naam, volgorde en grondslag
+
+- **Naam:** klik op de naam van een opslag en typ een nieuwe. `Enter` bewaart, `Esc` zet de oude terug.
+- **Volgorde:** sleep een opslag aan het greepje (⋮⋮) voor de naam, of kies het greepje en gebruik de pijltjestoetsen. De opslagen rekenen van boven naar beneden, dus de volgorde kan de bedragen veranderen. Een opslag blijft in zijn eigen blok: boven of onder **Kostprijs**. Afronding en btw blijven onderaan.
+- **Grondslag:** het grijze bedrag in de kolom **Grondslag** is waarover de opslag rekent. Klik erop om te kiezen: alleen de kosten, of de kosten plus de opslagen erboven. De lijst toont bij elke keuze het bedrag. In Spanje rekenen algemene kosten en winst bijvoorbeeld allebei over de directe kosten. De opslag over onderaanneming rekent alleen over het onderaangenomen deel, tenzij je **Met opslagen erboven** kiest: dan komen de bedragen van de opslagen erboven erbij.
+- **Toevoegen:** klik op **+ Opslag op directe kosten** (die hoort dan bij de kostprijs) of **+ Opslag op kostprijs**, en typ de naam en het percentage.
+- **Verwijderen:** wijs een opslag aan en klik op het **×** achter de naam.
+
 ### Afronden en een vast eindbedrag
 
 Kies op de regel afronding een stap (bijvoorbeeld op € 100) om het totaal exclusief btw automatisch af te ronden, of typ zelf een vast afrondingsbedrag. Je kunt ook het gewenste eindbedrag typen op de regel **Totaal excl. btw. incl. opslagen:**; de afronding wordt dan het verschil. Maak het veld leeg om weer automatisch af te ronden.
 
 ### Twee btw-tarieven
 
-Normaal valt alles onder het hoge tarief. Wil je werk onder het lage tarief brengen, klik dan met de rechtermuisknop op die regels in het grid en kies **Btw laag tarief**; de grondslag voor het lage tarief wordt dan voor je berekend. Je kunt de grondslag ook zelf typen naast de regel btw laag. Heeft het land van het project geen verlaagd tarief voor de bouw, dan is de regel btw laag grijs en staat erbij waarom.
+Normaal valt alles onder het hoge tarief. Wil je werk onder het lage tarief brengen, klik dan met de rechtermuisknop op die regels in het grid en kies **Btw laag tarief**; de grondslag voor het lage tarief wordt dan voor je berekend. Je kunt de grondslag ook zelf typen naast de regel btw laag. Heeft het land van het project geen verlaagd tarief voor de bouw, dan is er geen regel btw laag. Alleen als er nog regels op laag staan, blijft hij grijs staan met de reden erbij.
 
 ## Waar het totaal staat
 

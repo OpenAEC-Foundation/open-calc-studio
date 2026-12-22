@@ -37,6 +37,8 @@ struct Bouw1ReportData {
     /// Rapportteksten in de rapporttaal (platte keys); het sjabloon valt per
     /// key terug op de Nederlandse tekst.
     labels: std::collections::HashMap<String, String>,
+    /// Taalcode van de rapporttaal voor `text(lang: …)` in het sjabloon.
+    lang: String,
 }
 
 #[derive(serde::Serialize)]
@@ -505,6 +507,7 @@ fn build_bouw1_data(request: &ReportRequest) -> Bouw1ReportData {
         page_size: String::new(),
         page_orientation: String::new(),
         labels: request.labels.clone(),
+        lang: request.typst_lang(),
     }
 }
 
@@ -597,6 +600,20 @@ mod tests {
             "columns.description": "Description",
             "units.uur": "h"
         })
+    }
+
+    #[test]
+    fn rapporttaal_gaat_mee_naar_het_sjabloon() {
+        // Het sjabloon zet text(lang: …); Typst leidt daaruit de leesrichting
+        // af (rechts-naar-links voor ar, fa, ur en he).
+        let mut req = request(serde_json::json!({}));
+        assert_eq!(build_bouw1_data(&req).lang, "nl");
+        for lang in ["ar", "fa", "ur", "he"] {
+            req.language = Some(lang.to_string());
+            assert_eq!(build_bouw1_data(&req).lang, lang);
+        }
+        let pdf = generate_bouw1_typst(&req).expect("Typst-compilatie");
+        assert_eq!(&pdf[0..4], b"%PDF");
     }
 
     #[test]
@@ -801,6 +818,32 @@ mod tests {
         assert_eq!(data.chapters[1].title, "2. LAATSTE");
         let pdf = generate_bouw1_typst(&req).expect("export met en-dash");
         assert_eq!(&pdf[0..4], b"%PDF");
+    }
+
+    /// De sjablonen rekenen hun kolombreedtes uit op het breedste bedrag; dat
+    /// moet ook compileren met een lang valutateken en bedragen van twaalf
+    /// cijfers, en met een begroting zonder hoofdstukken.
+    #[test]
+    fn sjablonen_compileren_met_lange_bedragen() {
+        let mut req = request(serde_json::json!({}));
+        req.number_format = serde_json::from_value(serde_json::json!({
+            "decimal": ".", "group": ",", "currency": "MX$ {{n}}", "currencyNegative": "-MX$ {{n}}"
+        })).unwrap();
+        for item in &mut req.items {
+            item.total *= 1.0e9;
+            item.unit_price *= 1.0e6;
+        }
+        for leeg in [false, true] {
+            if leeg {
+                req.items.clear();
+            }
+            let pdf = generate_bouw1_typst(&req).expect("Bouw 1 met lange bedragen");
+            assert_eq!(&pdf[0..4], b"%PDF");
+            let mut ibis = req.clone();
+            ibis.report_view = "ibis".into();
+            let pdf = crate::reports::ibis::generate_ibis_typst(&ibis).expect("Bouw 2 met lange bedragen");
+            assert_eq!(&pdf[0..4], b"%PDF");
+        }
     }
 
     #[test]

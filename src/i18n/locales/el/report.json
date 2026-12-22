@@ -217,5 +217,15 @@
     "totalOffer": "Μπορούμε να εκτελέσουμε αυτές τις εργασίες έναντι: {{amount}}",
     "inclVatNote": "Το ποσό αυτό περιλαμβάνει {{taxName, tax:ΦΠΑ}} ({{rate}}).",
     "inclVatNoteMixed": "Το ποσό αυτό περιλαμβάνει {{taxName, tax:ΦΠΑ}}."
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "Προϋπολογισμός και επιμετρήσεις",
+    "cuadroPrecios1": "Τιμολόγιο αρ. 1",
+    "cuadroPrecios2": "Τιμολόγιο αρ. 2",
+    "partial": "Μερικό",
+    "chapterTotal": "Σύνολο {{name}}",
+    "total": "Σύνολο άμεσου κόστους",
+    "rest": "Λοιπά έξοδα",
+    "itemTotal": "Σύνολο άρθρου"
   }
 }

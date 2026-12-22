@@ -172,6 +172,27 @@ it('Backstage → Import → ZSX keeps the price list as an own library and swit
   expect(alert).not.toHaveBeenCalled();
 });
 
+// #203: a builders' merchant's own XML export is neither ZSX nor BMEcat.
+it.each(['Price list (ZSX)', 'BMEcat'])('Import → %s with another XML price list opens the column preview, not "no resources"', async (button) => {
+  const alert = vi.spyOn(window, 'alert').mockImplementation(() => {});
+  const xml = '<Artikelen><Artikel><Artikelnummer>100200</Artikelnummer><Omschrijving>Vuren regel</Omschrijving><Eenheid>m1</Eenheid><Prijs>1.45</Prijs></Artikel>'
+    + '<Artikel><Artikelnummer>100300</Artikelnummer><Omschrijving>Gipsplaat</Omschrijving><Eenheid>m2</Eenheid><Prijs>4.80</Prijs></Artikel></Artikelen>';
+  await openImport(new File([xml], 'bouwcenter.xml', { type: 'text/xml' }));
+  await act(async () => buttonWith(group('library'), button).click());
+  const confirm = await vi.waitFor(() => {
+    const dialog = document.querySelector('.column-mapping-dialog');
+    expect(dialog?.textContent).toContain('bouwcenter.xml');
+    return dialog!.querySelector<HTMLButtonElement>('.cmd-btn-primary')!;
+  });
+  // "Artikelnummer" and "Prijs" are recognised, so Import is ready to press.
+  expect(confirm.disabled).toBe(false);
+  await act(async () => confirm.click());
+  await vi.waitFor(() => expect(listOwnLibraries()).toHaveLength(1));
+  expect(listOwnLibraries()[0]).toMatchObject({ id: 'bouwcenter', origin: 'table', count: 2 });
+  await vi.waitFor(() => expect(useAppStore.getState().resourceLibrary.find(i => i.code === '100300')?.defaultUnitPrice).toBe(4.8));
+  expect(alert).not.toHaveBeenCalled();
+});
+
 it('the library dialog shows the import message it was opened with, and not the next time', async () => {
   // jsdom has no scrollIntoView; the picker scrolls its selected row into view.
   const scroll = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollIntoView');

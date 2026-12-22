@@ -3,18 +3,14 @@
     "file": "קובץ",
     "home": "אומדן",
     "budget": "אומדן",
-    "ifc": "IFC",
     "view": "תצוגה",
     "rapportage": "דוחות",
     "offerte": "הצעת מחיר",
     "spreadsheet": "גיליון אלקטרוני",
-    "viewer3d": "תלת-ממד",
-    "pdf": "PDF",
     "tekstopmaak": "עיצוב טקסט"
   },
-  "placeholders": {
-    "viewer3d": "מציג IFC תלת-ממדי — יש לגרור קובץ ‎.ifc אל אזור התצוגה או ללחוץ \"פתיחת IFC...\"",
-    "pdf": "מציג PDF עם כלי מדידה — יש לפתוח קובץ PDF ולהשתמש בכלים לאורך/שטח"
+  "find": {
+    "label": "חיפוש בהצעת המחיר"
   },
   "home": {
     "clipboard": "לוח",
@@ -75,6 +71,9 @@
     "projectGroup": "פרויקט",
     "projectData": "פרטי הפרויקט",
     "projectDataTitle": "הגדרת שם/מספר פרויקט, לקוח, תאריך דוח ונתוני מפתח",
+    "tutorials": "תרגילים",
+    "tutorialsTitle": "למדו את התוכנה צעד אחר צעד באומדן תרגול",
+    "helpGroup": "עזרה",
     "variants": "חלופות",
     "variantsOnTitle": "חלופות האומדן פעילות. יש ללחוץ לכיבוי.",
     "variantsOffTitle": "הפעלת חלופות אומדן (חלופות/אפשרויות לכל שורה)",
@@ -93,7 +92,9 @@
     "optionSetName": "מערך אפשרויות {{n}}",
     "optionName": "אפשרות {{letter}}",
     "resourceType": "סוג עלות",
-    "resourceTypeTitle": "הצגה או הסתרה של עמודת סוג עלות"
+    "resourceTypeTitle": "הצגה או הסתרה של עמודת סוג עלות",
+    "costRecipe": "מתכון עלות",
+    "costRecipeTitle": "חישוב העלות של רכיב בניין אחד לפי מידותיו והצבתו באומדן"
   },
   "budget": {
     "rows": "שורות",
@@ -106,13 +107,6 @@
     "indent": "הגדלת כניסה",
     "outdent": "הקטנת כניסה"
   },
-  "ifc": {
-    "exchange": "החלפת נתונים",
-    "exportIfc": "ייצוא IFC",
-    "importIfc": "ייבוא IFC",
-    "report": "דוח",
-    "generateReport": "יצירה"
-  },
   "rapportage": {
     "printing": "הדפסה",
     "print": "הדפסה",
@@ -121,6 +115,7 @@
     "pdfExport": "ייצוא PDF",
     "excelExport": "ייצוא Excel",
     "ifcExport": "ייצוא IFC",
+    "htmlExport": "ייצוא HTML",
     "reports": "דוחות",
     "clientBudget": "אומדן ללקוח",
     "internalBudget": "פנימי",
@@ -158,7 +153,7 @@
     "properties": "מאפיינים",
     "propertiesTitle": "מאפייני הדוח: כמויות מוצגות/מוסתרות, הדגשת שינויים",
     "logos": "לוגואים",
-    "logosTitle": "הגדרת הלוגואים לדוחות (לוגו סטנדרטי או מותאם, ימין/שמאל)",
+    "logosTitle": "הגדרת הלוגואים לדוחות (ימין/שמאל)",
     "logosModalTitle": "לוגואים בדוח",
     "propsModalTitle": "מאפייני הדוח",
     "propShowQuantities": "הצגת כמויות",
@@ -177,7 +172,13 @@
     "lineColor": "צבע הקו",
     "lineColorTitle": "צבע קו ההדגשה בכותרת העליונה",
     "default": "ברירת מחדל",
-    "excelExportFailed": "ייצוא Excel"
+    "excelExportFailed": "ייצוא Excel",
+    "projectGroup": "פרויקט",
+    "projectDocuments": "מסמכי פרויקט",
+    "projectDocumentsTitle": "מסמכי פרויקט ספרדיים ומקסיקניים: אומדן עם כתב כמויות ומחירונים מס׳ 1 ומס׳ 2",
+    "docPresupuestoMediciones": "אומדן וכתב כמויות",
+    "docCuadroPrecios1": "מחירון מס׳ 1",
+    "docCuadroPrecios2": "מחירון מס׳ 2"
   },
   "view": {
     "zoom": "מרחק מתצוגה",

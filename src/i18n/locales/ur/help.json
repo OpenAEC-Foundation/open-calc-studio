@@ -33,5 +33,20 @@
   "welcomeTitle": "Open Calc Studio میں خوش آمدید",
   "welcomeText": "یہاں نئے ہیں؟ ایک مختصر ٹور تقریباً ایک منٹ میں دکھاتا ہے کہ ہر چیز کہاں ہے۔ آپ کے تخمینے میں کچھ نہیں بدلتا۔",
   "welcomeLater": "آپ ٹور بعد میں بھی {{help}} سے شروع کر سکتے ہیں۔",
-  "welcomeNo": "نہیں، شکریہ"
+  "welcomeNo": "نہیں، شکریہ",
+  "tutorialShow": "مجھے دکھائیں",
+  "tutorialStop": "روکیں",
+  "tutorialElsewhere": "مشق مشقی تخمینے میں جاری ہے۔",
+  "tutorialBack": "مشقی تخمینے پر واپس",
+  "tutorialEstimate": "مشقی تخمینہ",
+  "tutorialsHeading": "مشق",
+  "tutorialsTitle": "مشقیں",
+  "tutorialsIntro": "آپ مراحل خود کرتے ہیں، ایک الگ مشقی تخمینے میں۔ آپ کے اپنے کام میں کچھ نہیں بدلتا۔ اٹک گئے؟ {{show}} آپ کے لیے مرحلہ کر دیتا ہے۔",
+  "tutorialMinutes": "تقریباً {{n}} منٹ",
+  "tutorialCompleted": "مکمل",
+  "tutorialStart": "شروع کریں",
+  "tutorialAgain": "دوبارہ",
+  "tutorialOffer": "خود کرنا پسند کریں گے؟ یہ صفحہ تقریباً {{n}} منٹ کی مشق کے طور پر بھی موجود ہے۔",
+  "tutorialOfferStart": "مشق شروع کریں",
+  "tutorialNext": "اگلی مشق"
 }

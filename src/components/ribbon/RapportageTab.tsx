@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import Modal from "../common/Modal";
 import { ReportLogoSettings } from "../report/ReportLogoSettings";
@@ -21,6 +22,7 @@ import {
   reportBouw1Icon,
   reportBouw2Icon,
   reportDirectieIcon,
+  reportProjectDocumentsIcon,
   portraitIcon,
   landscapeIcon,
   pageA4Icon,
@@ -31,11 +33,15 @@ import {
   settingsIcon,
 } from "./icons";
 import "./rapportProps.css";
-import { useAppStore } from "../../state/appStore";
+import { useAppStore, useAppStoreWithoutScroll } from "../../state/appStore";
 import { outputCurrentReport } from "@/services/report/reportOutput";
 import { generateIfcCostFile } from "../../services/ifc/ifcCostGenerator";
+import { generateReport } from "../../services/report/reportGenerator";
 import type { ReportView } from "../../state/slices/uiSlice";
 import type { RibbonCommandId } from "./ribbonCommands";
+import { reportShowsSettlementMarks } from "../../services/project/settlementMarks";
+import { countryHasProjectDocuments, isProjectDocumentView, PROJECT_DOCUMENT_VIEWS, type ProjectDocumentView } from "../../services/report/projectDocumentViews";
+import { useMenuKeyboard } from "../../hooks/useMenuKeyboard";
 
 const REPORT_VIEWS: { value: ReportView; helpId: RibbonCommandId; labelKey: string; icon: string; titleKey: string }[] = [
   { value: 'werkbeschrijving', helpId: 'reports.werkbeschrijving', labelKey: 'rapportage.viewWerkbeschrijving', icon: reportWerkbeschrijvingIcon, titleKey: 'rapportage.viewWerkbeschrijvingTitle' },
@@ -53,10 +59,44 @@ const REPORT_VIEWS: { value: ReportView; helpId: RibbonCommandId; labelKey: stri
 
 export default function RapportageTab() {
   const { t } = useTranslation("ribbon");
-  const { schedule, items, offerte, setActiveContentTab, reportView, setReportView, reportShowQuantities, toggleReportShowQuantities, pageOrientation, setPageOrientation, pageSize, setPageSize, setReportShowChanges, setSchedule: setScheduleState } = useAppStore();
+  const { schedule, items, offerte, setActiveContentTab, reportView, setReportView, reportShowQuantities, toggleReportShowQuantities, pageOrientation, setPageOrientation, pageSize, setPageSize, setReportShowChanges, setSchedule: setScheduleState } = useAppStoreWithoutScroll();
   const setSchedule = (patch: Partial<typeof schedule>) => { setScheduleState(patch); const state = useAppStore.getState(); state.updateDocument(state.activeDocumentId, { isModified: true }); };
   const [showLogos, setShowLogos] = useState(false);
   const [showProps, setShowProps] = useState(false);
+  // Spaanse projectdocumenten (#161): één knop met een lijst, alleen bij Spanje en Mexico.
+  // De lijst staat in een portal: het lint knipt alles af wat eronder uitsteekt.
+  // Ook als zo'n document nog gekozen is na een landwissel: anders blijft het zonder knop in beeld.
+  const showProjectDocuments = countryHasProjectDocuments(schedule.country) || isProjectDocumentView(reportView);
+  const [docsPos, setDocsPos] = useState<{ top: number; left: number } | null>(null);
+  const docsWrapRef = useRef<HTMLDivElement>(null);
+  const docsMenuRef = useRef<HTMLDivElement>(null);
+  const closeDocs = () => setDocsPos(null);
+  const onDocsMenuKeyDown = useMenuKeyboard(docsMenuRef, closeDocs, !!docsPos);
+  useEffect(() => {
+    if (!docsPos) return;
+    const close = (e: MouseEvent) => {
+      if (!(e.target as HTMLElement).closest('.ribbon-docs-wrap, .ribbon-undo-dropdown')) setDocsPos(null);
+    };
+    const closeOnRibbonScroll = (e: Event) => {
+      if ((e.target as HTMLElement).classList?.contains('ribbon-content-panel')) setDocsPos(null);
+    };
+    window.addEventListener('mousedown', close);
+    window.addEventListener('scroll', closeOnRibbonScroll, true);
+    return () => {
+      window.removeEventListener('mousedown', close);
+      window.removeEventListener('scroll', closeOnRibbonScroll, true);
+    };
+  }, [docsPos]);
+  const toggleDocs = () => {
+    if (docsPos) { setDocsPos(null); return; }
+    const r = docsWrapRef.current?.getBoundingClientRect();
+    setDocsPos(r ? { top: r.bottom + 2, left: Math.max(4, Math.min(r.left, window.innerWidth - 250)) } : { top: 130, left: 200 });
+  };
+  const DOC_LABELS: Record<ProjectDocumentView, string> = {
+    presupuestoMediciones: t('rapportage.docPresupuestoMediciones'),
+    cuadroPrecios1: t('rapportage.docCuadroPrecios1'),
+    cuadroPrecios2: t('rapportage.docCuadroPrecios2'),
+  };
 
   const handleOutput = async (mode: 'print' | 'export') => {
     try { await outputCurrentReport(mode); }
@@ -90,6 +130,18 @@ export default function RapportageTab() {
     URL.revokeObjectURL(url);
   };
 
+  /** Self-contained HTML report of the estimate; opens in any browser. */
+  const handleHtmlExport = () => {
+    const html = generateReport(schedule, items);
+    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${schedule.name || "begroting"}-rapport.html`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   const handleViewClick = (view: ReportView) => {
     setReportView(view);
     setActiveContentTab("rapport");
@@ -111,6 +163,37 @@ export default function RapportageTab() {
             />
           ))}
         </RibbonGroup>
+
+        {showProjectDocuments && (
+          <RibbonGroup label={t('rapportage.projectGroup')}>
+            <div className="ribbon-undo-dropdown-wrap ribbon-docs-wrap" ref={docsWrapRef}>
+              <RibbonButton helpId="reports.projectDocuments"
+                icon={reportProjectDocumentsIcon}
+                label={t('rapportage.projectDocuments')}
+                title={t('rapportage.projectDocumentsTitle')}
+                active={isProjectDocumentView(reportView)}
+                menuOpen={!!docsPos}
+                onClick={toggleDocs}
+              />
+            </div>
+            {docsPos && createPortal(
+              <div className="ribbon-undo-dropdown" ref={docsMenuRef} role="menu" tabIndex={-1} aria-label={t('rapportage.projectDocuments')} onKeyDown={onDocsMenuKeyDown} style={{ position: 'fixed', top: docsPos.top, left: docsPos.left }}>
+                {PROJECT_DOCUMENT_VIEWS.map((view) => (
+                  <button
+                    key={view}
+                    className={`ribbon-undo-dropdown-item${reportView === view ? ' active' : ''}`}
+                    role="menuitemradio"
+                    aria-checked={reportView === view}
+                    onClick={() => { handleViewClick(view); setDocsPos(null); }}
+                  >
+                    {DOC_LABELS[view]}
+                  </button>
+                ))}
+              </div>,
+              document.body,
+            )}
+          </RibbonGroup>
+        )}
 
         <RibbonGroup label={t('rapportage.display')}>
           <RibbonButton helpId="reports.properties"
@@ -171,78 +254,79 @@ export default function RapportageTab() {
 
         <RibbonGroup label={t("rapportage.export")}>
           <RibbonButton helpId="reports.pdfExport" icon={pdfExportIcon} label={t("rapportage.pdfExport")} onClick={() => void handleOutput('export')} />
+          {/* Short names: the group label already says Export; the full name is the tooltip. */}
           <RibbonButtonStack>
-            <RibbonButton helpId="reports.excelExport" icon={excelExportIcon} label={t("rapportage.excelExport")} size="small" onClick={handleExcelExport} />
-            <RibbonButton helpId="reports.ifcExport" icon={exportIcon} label={t("rapportage.ifcExport")} size="small" onClick={handleIfcExport} />
+            <RibbonButton helpId="reports.excelExport" icon={excelExportIcon} label="Excel" title={t("rapportage.excelExport")} size="small" onClick={handleExcelExport} />
+            <RibbonButton helpId="reports.ifcExport" icon={exportIcon} label="IFC" title={t("rapportage.ifcExport")} size="small" onClick={handleIfcExport} />
+            <RibbonButton helpId="reports.htmlExport" icon={exportIcon} label="HTML" title={t("rapportage.htmlExport")} size="small" onClick={handleHtmlExport} />
           </RibbonButtonStack>
         </RibbonGroup>
       </div>
 
-      <Modal open={showLogos} onClose={() => setShowLogos(false)} title={t('rapportage.logosModalTitle')}>
+      <Modal className="report-logo-dialog" open={showLogos} onClose={() => setShowLogos(false)} title={t('rapportage.logosModalTitle')}>
         <ReportLogoSettings />
       </Modal>
 
       <Modal open={showProps} onClose={() => setShowProps(false)} title={t('rapportage.propsModalTitle')} className="rapport-props-dialog">
         <div className="rapport-props">
-          <label className="rapport-props-row">
+          <label className="rapport-props-row" title={t('rapportage.propShowQuantitiesHelp')}>
             <input
               type="checkbox"
+              title={t('rapportage.propShowQuantitiesHelp')}
               checked={reportShowQuantities}
               onChange={toggleReportShowQuantities}
             />
             <span>
               <strong>{t('rapportage.propShowQuantities')}</strong>
-              <em>{t('rapportage.propShowQuantitiesHelp')}</em>
             </span>
           </label>
-          <label className="rapport-props-row">
+          <label className="rapport-props-row" title={t('rapportage.propMarkChangesHelp')}>
             <input
               type="checkbox"
+              title={t('rapportage.propMarkChangesHelp')}
               checked={!!schedule.reportShowChanges}
               onChange={() => setReportShowChanges(!schedule.reportShowChanges)}
             />
             <span>
               <strong>{t('rapportage.propMarkChanges')}</strong>
-              <em>{t('rapportage.propMarkChangesHelp')}</em>
             </span>
           </label>
-          <label className="rapport-props-row">
+          <label className="rapport-props-row" title={t('rapportage.propChapterTotalsOnlyHelp')}>
             <input
               type="checkbox"
+              title={t('rapportage.propChapterTotalsOnlyHelp')}
               checked={!!schedule.reportChapterTotalsOnly}
               onChange={() => setSchedule({ reportChapterTotalsOnly: !schedule.reportChapterTotalsOnly })}
             />
             <span>
               <strong>{t('rapportage.propChapterTotalsOnly')}</strong>
-              <em>{t('rapportage.propChapterTotalsOnlyHelp')}</em>
             </span>
           </label>
-          <label className="rapport-props-row">
+          <label className="rapport-props-row" title={t('rapportage.propShowVerrekenbaarHelp')}>
             <input
               type="checkbox"
-              checked={schedule.reportShowVerrekenbaar !== false}
-              onChange={() => setSchedule({ reportShowVerrekenbaar: schedule.reportShowVerrekenbaar === false ? undefined : false })}
+              title={t('rapportage.propShowVerrekenbaarHelp')}
+              checked={reportShowsSettlementMarks(schedule)}
+              onChange={() => setSchedule({ reportShowVerrekenbaar: !reportShowsSettlementMarks(schedule) })}
             />
             <span>
               <strong>{t('rapportage.propShowVerrekenbaar')}</strong>
-              <em>{t('rapportage.propShowVerrekenbaarHelp')}</em>
             </span>
           </label>
-          <label className="rapport-props-row">
+          <label className="rapport-props-row" title={t('rapportage.propAmountsSubtotalsOnlyHelp')}>
             <input
               type="checkbox"
+              title={t('rapportage.propAmountsSubtotalsOnlyHelp')}
               checked={!!schedule.reportAmountsSubtotalsOnly}
               onChange={() => setSchedule({ reportAmountsSubtotalsOnly: !schedule.reportAmountsSubtotalsOnly })}
             />
             <span>
               <strong>{t('rapportage.propAmountsSubtotalsOnly')}</strong>
-              <em>{t('rapportage.propAmountsSubtotalsOnlyHelp')}</em>
             </span>
           </label>
-          <div className="rapport-props-row" style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+          <div className="rapport-props-row" title={t('rapportage.propHeaderHelp')} style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
             <span style={{ minWidth: 120 }}>
               <strong>{t('rapportage.propHeader')}</strong>
-              <em style={{ display: 'block' }}>{t('rapportage.propHeaderHelp')}</em>
             </span>
             <label style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 11 }}>
               {t('rapportage.height')}

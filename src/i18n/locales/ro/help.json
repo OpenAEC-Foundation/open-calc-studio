@@ -33,5 +33,20 @@
   "welcomeTitle": "Bun venit în Open Calc Studio",
   "welcomeText": "Sunteți nou aici? Un scurt tur vă arată în aproximativ un minut unde se află totul. Nimic nu se schimbă în devizul dumneavoastră.",
   "welcomeLater": "Puteți face turul și mai târziu, din {{help}}.",
-  "welcomeNo": "Nu, mulțumesc"
+  "welcomeNo": "Nu, mulțumesc",
+  "tutorialShow": "Arată-mi",
+  "tutorialStop": "Oprește",
+  "tutorialElsewhere": "Exercițiul continuă în devizul de exercițiu.",
+  "tutorialBack": "Înapoi la devizul de exercițiu",
+  "tutorialEstimate": "Deviz de exercițiu",
+  "tutorialsHeading": "Exersare",
+  "tutorialsTitle": "Exerciții",
+  "tutorialsIntro": "Faceți pașii dumneavoastră, într-un deviz de exercițiu separat. Nimic nu se schimbă în propria lucrare. V-ați blocat? {{show}} face pasul pentru dumneavoastră.",
+  "tutorialMinutes": "Aproximativ {{n}} minute",
+  "tutorialCompleted": "făcut",
+  "tutorialStart": "Pornește",
+  "tutorialAgain": "Din nou",
+  "tutorialOffer": "Preferați să încercați singur? Această pagină există și ca exercițiu de aproximativ {{n}} minute.",
+  "tutorialOfferStart": "Pornește exercițiul",
+  "tutorialNext": "Exercițiul următor"
 }

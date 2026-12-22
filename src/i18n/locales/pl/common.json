@@ -331,6 +331,9 @@
     "quantityFormula": "ilość = liczba × pnorm / pwyd\nilość = {{qty}} × {{norm}} / {{cap}}\nilość = {{result}}",
     "quantityDirect": "ilość = Liczba\nilość = {{qty}}",
     "materialPricePerUnit": "cena = cena materiału za jednostkę\ncena = {{price}}",
+    "priceGroupRate": "cena = stawka godzinowa grupy {{group}} = {{rate}} za godzinę\nWpisz kwotę, aby ustawić własną stawkę godzinową.",
+    "priceOwnRate": "cena = własna stawka godzinowa = {{rate}} za godzinę\nWpisz A, B lub C w {{column}}, aby użyć stawki grupy.",
+    "priceAddsToRate": "Uwaga: robocizna (godziny × stawka godzinowa) dolicza się do tej ceny.",
     "resourcePrice": "cenaz = cena za zasób\ncenaz = {{price}}",
     "laborFormula": "robocizna = cena robocizny × ilość\nrobocizna = {{laborPrice}} × {{qty}}\nrobocizna = {{result}}",
     "materialFormula": "materiał = cena × ilość\nmateriał = {{price}} × {{qty}}\nmateriał = {{result}}",
@@ -359,7 +362,6 @@
   "collapse": "Zwiń",
   "start": "Start",
   "app": {
-    "noBudgetOpen": "Brak otwartego kosztorysu. Utwórz go przez „Projekty i pliki” po lewej →",
     "spreadsheetEmpty": "Twórz obliczenia w arkuszu kalkulacyjnym",
     "newSheet": "+ Nowy arkusz",
     "chatAssistant": "Asystent czatu",
@@ -456,7 +458,16 @@
     "country": "Kraj",
     "countryHelp": "Określa bibliotekę cen, walutę i {{taxName, tax:VAT}} tego kosztorysu. Każde z nich możesz później jeszcze zmienić osobno.",
     "countryNone": "Nie ustawiono",
-    "countryNoTax": "Brak znanej krajowej stawki {{taxName, tax:VAT}} dla kraju {{country}}: wiersze {{taxName, tax:VAT}} pozostają bez zmian. Biblioteka cen i waluta są jednak dostosowywane do kraju."
+    "countrySearch": "Wpisz kraj",
+    "countryNoMatch": "Nie znaleziono kraju",
+    "countryNoTax": "Brak znanej krajowej stawki {{taxName, tax:VAT}} dla kraju {{country}}: wiersze {{taxName, tax:VAT}} pozostają bez zmian. Biblioteka cen i waluta są jednak dostosowywane do kraju.",
+    "yourCompany": "Twoja firma",
+    "companyStreet": "Adres",
+    "companyPostalCode": "Kod pocztowy",
+    "companyCity": "Miejscowość",
+    "companyDefaultsHelp": "Nowe kosztorysy zaczynają się od tych danych. Dla każdego kosztorysu możesz je zmienić w Danych projektu.",
+    "companyFillFromDefaults": "Użyj firmy z Preferencji",
+    "companyRemember": "Zapamiętaj zmiany w Danych projektu dla nowych kosztorysów"
   },
   "contract": {
     "title": "Umowa",
@@ -571,7 +582,9 @@
     "left": "Logo po lewej",
     "right": "Logo po prawej",
     "choose": "Wybierz logo",
-    "remove": "Usuń"
+    "remove": "Usuń",
+    "settings": "Ustawienia",
+    "remember": "Używaj tych logo w nowych kosztorysach"
   },
   "chat": {
     "welcome": "Witaj! Jestem **asystentem kosztorysowym OpenAEC** i śledzę na bieżąco otwarty kosztorys. Zadaj pytanie („który dział jest najdroższy?”) lub wydaj polecenie („zwiększ liczbę kadzi betonowych do 14 sztuk”, „dodaj wiersz pod 21.01…”) — zmiany wprowadzam bezpośrednio w dokumencie, a cofnięcie zawsze pozostaje dostępne. Możesz spokojnie zadać kilka pytań naraz.",
@@ -946,7 +959,21 @@
     },
     "export": {
       "back": "Z powrotem do {{format}}",
-      "sourceHelp": "Zapisz obsługiwane zmiany z powrotem do pliku źródłowego."
+      "sourceHelp": "Zapisz obsługiwane zmiany z powrotem do pliku źródłowego.",
+      "gaebX84FileType": "Oferta GAEB X84",
+      "gaebX83FileType": "Przedmiar GAEB X83",
+      "bc3MarkupsLeftOut": "Narzutów nie ma w pliku BC3. BC3 zawiera tylko jeden procent kosztów ogólnych i jeden procent zysku od kosztów bezpośrednich; ten kosztorys ma inne narzuty.",
+      "gaebX84PickX83": "Ten kosztorys nie ma dołączonego GAEB X83. Wybierz przedmiar X83, na który odpowiada oferta.",
+      "gaebX84": "Oferta GAEB (.x84)",
+      "gaebX84Help": "Wyceniona oferta na przedmiarze GAEB X83 z jego numerami pozycji i strukturą.",
+      "gaebBidderTitle": "Oferent oferty GAEB",
+      "gaebBidderIntro": "Oferta GAEB wskazuje firmę, która ją składa. Te dane są zapisywane razem z danymi Twojej firmy.",
+      "gaebPostalCode": "Kod pocztowy",
+      "gaebCity": "Miasto",
+      "gaebExport": "Eksportuj ofertę",
+      "gaebBidderCheck": "Oferta jest składana w imieniu:",
+      "gaebBidderChange": "Zmień",
+      "gaebWarnings": "Sprawdź przed eksportem:"
     },
     "chat": {
       "apply": "Zastosuj w kosztorysie",
@@ -1007,7 +1034,8 @@
     },
     "files": {
       "noImporter": "Nie znaleziono importera dla plików .{{extension}}",
-      "openFailed": "Nie można otworzyć pliku: {{error}}"
+      "openFailed": "Nie można otworzyć pliku: {{error}}",
+      "reading": "Wczytywanie {{name}}…"
     },
     "summary": {
       "siteCosts": "Koszty budowy",
@@ -1046,6 +1074,21 @@
       "fileService": {
         "thisFileUsesANewerIfcCalcFormat": "Ten plik używa nowszego formatu .ifcCalc ({{p0}}) niż obsługuje ta aplikacja (do {{p1}}). Zaktualizuj Open Calc Studio, aby go otworzyć."
       },
+      "gaebX84": {
+        "noSource": "Oferta X84 wymaga przedmiaru GAEB X83, na który odpowiada. Najpierw zaimportuj X83 lub wybierz go podczas eksportu.",
+        "notX83": "Ofertę X84 można zapisać tylko na przedmiarze GAEB X83 (ten plik jest w fazie {{p0}}).",
+        "version": "Wersja GAEB DA XML {{p0}} nie jest obsługiwana w eksporcie X84 (obsługiwane: 3.1, 3.2, 3.3).",
+        "lots": "Ten X83 jest podzielony na części (LotGrp); eksport X84 części nie jest jeszcze obsługiwany.",
+        "bidder": "Oferta GAEB musi wskazywać oferenta. Najpierw uzupełnij nazwę firmy, adres i miasto w ustawieniach raportu.",
+        "currency": "X83 jest w {{p0}}, a kosztorys w {{p1}}. Ceny nie są przeliczane; najpierw ustaw walutę kosztorysu na {{p0}}.",
+        "markups": "Narzuty i zaokrąglenie ({{p0}}%) są rozłożone na ceny jednostkowe; oferta GAEB zawiera tylko ceny jednostkowe.",
+        "extraItem": "Pozycji {{p0}} nie ma w przedmiarze X83 i nie ma jej w ofercie.",
+        "unpriced": "{{p0}} pozycji nie ma ceny jednostkowej i jest w ofercie bez ceny: {{p1}}",
+        "quantity": "Ilość różni się od X83 przy {{p0}}. Oferta używa ilości z zapytania ofertowego.",
+        "freeQuantity": "Oferent wybiera ilość przy {{p0}} (ilość dowolna), ale kosztorys jej nie ma. Wpisz tam ilość.",
+        "markupItems": "{{p0}} pozycji narzutów jest w ofercie z kwotą bazową, ale bez stawki narzutu.",
+        "addressShortened": "Adres oferenta jest dłuższy, niż dopuszcza GAEB (40 znaków), i został skrócony."
+      },
       "gaebImporter": {
         "notAGAEBDAXMLFile": "To nie jest plik GAEB DA XML.",
         "gaebExchangePhaseIsNotSupportedAs": "Faza wymiany GAEB {{p0}} nie jest obsługiwana jako przedmiar.",
@@ -1063,7 +1106,8 @@
         "gaebX84ContainsNoUsableUnitPrices": "GAEB X84 nie zawiera użytecznych cen jednostkowych.",
         "theEstimateContainsDuplicateItemNumber": "Kosztorys zawiera zduplikowany numer pozycji {{p0}}.",
         "gaebX84ItemIsMissingFromThe": "Pozycji GAEB X84 {{p0}} brakuje w bieżącym kosztorysie. Najpierw zaimportuj pasujący plik X83.",
-        "gaebX84ItemHasCalculationLinesDo": "Pozycja GAEB X84 {{p0}} ma nakłady; nie nadpisuj istniejącego składu ceną ofertową."
+        "gaebX84ItemHasCalculationLinesDo": "Pozycja GAEB X84 {{p0}} ma nakłady; nie nadpisuj istniejącego składu ceną ofertową.",
+        "outsideTotal": "{{p0}} pozycji GAEB to alternatywy, pozycje ewentualne bez sumy lub pozycje pominięte ({{p1}}). Tutaj wliczają się do sumy kosztorysu; oferta X84 pomija je w swojej sumie."
       },
       "tradxmlImporter": {
         "tradxmlContainsNoChapters": "TRADXML nie zawiera działów."
@@ -1430,13 +1474,20 @@
       "unreachable": "Wiersz ma nieprawidłową strukturę nadrzędną i nie może zostać pokazany w tabeli."
     },
     "countryReplaceConfirm": "Ten kosztorys ma własną walutę lub własne stawki {{taxName, tax:VAT}}. Zastąpić je wartościami dla kraju {{country}}?\n\n„Anuluj” je zachowuje; zmienia się tylko kraj.",
-    "countryChange": "Kraj kosztorysu"
+    "countryCaptionConfirm": "Wiersze {{taxName, tax:VAT}} mają własny opis ({{captions}}). Zastąpić go opisem dla kraju {{country}}?\n\nAnuluj zachowuje Twój opis.",
+    "countryChange": "Kraj kosztorysu",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "Centrum przeglądu",
     "badge": "Uwagi z przeglądu: {{count}}",
     "summary": "{{count}} uwag w {{affected}} z {{rows}} wierszy kosztorysu",
-    "scope": "Sprawdza aktywny wariant, łącznie ze zwiniętymi wierszami.",
     "filterLabel": "Kategoria przeglądu",
     "filters": {
       "all": "Wszystkie",
@@ -1446,14 +1497,10 @@
     },
     "issueList": "Uwagi z przeglądu",
     "details": "Wybrana uwaga",
-    "open": "Otwórz",
     "row": "Wiersz kosztorysu",
-    "quantity": "Bieżąca ilość",
-    "sourceValue": "Wartość źródłowa",
     "showRow": "Pokaż wiersz {{number}}",
     "back": "Powrót do centrum przeglądu",
     "selected": "Wybrano z przeglądu: wiersz {{number}}",
-    "readOnly": "Te kontrole nie zmieniają ilości ani cen. Ceny rynkowe i zewnętrzne pliki Excel nie są weryfikowane.",
     "empty": "Te kontrole nie wykryły żadnych uwag.",
     "emptyFilter": "Brak uwag w tej kategorii.",
     "showMore": "Pokaż więcej (pozostało {{count}})",
@@ -1490,7 +1537,16 @@
         "detail": "Eksport pomiarów nie ma zweryfikowanego skrótu PDF. Sprawdź rysunek i rewizję przed użyciem tej ilości."
       }
     },
-    "mobile": "Przegląd"
+    "mobile": "Przegląd",
+    "affected": "Dotknięte wiersze",
+    "ofRows": "z {{rows}}",
+    "columns": {
+      "row": "Wiersz",
+      "description": "Opis",
+      "estimate": "Kosztorys",
+      "source": "Źródło",
+      "difference": "Różnica"
+    }
   },
   "shell": {
     "review": "Centrum przeglądu"

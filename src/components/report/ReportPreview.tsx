@@ -1,8 +1,8 @@
 import './report.css';
 import React, { useMemo, useRef, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppStore } from '@/state/appStore';
-import { measurementSheetFor, reportRequestItems, reportRequestSchedule } from '@/services/print/reportRequest';
+import { useAppStore, useAppStoreWithoutScroll } from '@/state/appStore';
+import { measurementSheetFor, projectDocumentFor, reportRequestItems, reportRequestSchedule } from '@/services/print/reportRequest';
 import { progressReportFor, progressReportTermId } from '@/services/print/progressReportRequest';
 import { paymentCertificateFor } from '@/services/print/paymentCertificateRequest';
 import { readExecution, termNumbers } from '@/services/execution/executionStatement';
@@ -30,7 +30,7 @@ export const ReportPreview: React.FC = () => {
     schedule, items, reportView, reportShowQuantities, toggleReportShowQuantities, companyInfo,
     pageOrientation, pageSize, includeCover, includeSummary, setSchedule,
     reportTermId, setReportTermId, reportProgressAtContract, setReportProgressAtContract,
-  } = useAppStore();
+  } = useAppStoreWithoutScroll();
   // The report "Stand van het werk" and the payment certificate are about one term: the chosen one, or the latest.
   const execution = useMemo(() => readExecution(schedule.execution), [schedule.execution]);
   const numbers = useMemo(() => termNumbers(execution), [execution]);
@@ -91,6 +91,7 @@ export const ReportPreview: React.FC = () => {
           measurementSheet: measurementSheetFor(reportView, reportItems, schedule),
           progressReport: progressReportFor(reportView, reportItems, schedule),
           paymentCertificate: paymentCertificateFor(reportView, reportItems, schedule),
+          projectDocument: await projectDocumentFor(reportView, reportItems, schedule),
           pageSize,
           pageOrientation,
           showHoeveelheid: reportShowQuantities,

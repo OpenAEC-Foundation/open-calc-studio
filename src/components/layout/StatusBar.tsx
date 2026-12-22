@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { useAppStore } from "../../state/appStore";
+import { useAppStore, useAppStoreWithoutScroll } from "../../state/appStore";
 import { formatCurrency, formatNumber } from "../../utils/formatting";
 import { useMoney } from "@/hooks/useMoney";
 import { estimateTotals } from '@/services/grid/estimateTotals';
@@ -8,6 +8,8 @@ import { getColumnsForView } from "../grid/gridConstants";
 import { summarizeCellSelection, needsResourceTotals } from "../../services/grid/cellValue";
 import { getScopedPostHours } from "../../services/grid/postHours";
 import { computeResourceTotals } from "../../services/grid/resourceTotals";
+import { effectiveTarieven } from "../../services/calculation/calculator";
+import { RecoverySavedStatus } from "../common/RecoveryBar";
 import "./StatusBar.css";
 import { useVariantItems } from '@/hooks/useVariantItems';
 
@@ -149,7 +151,10 @@ function SelectionSummary() {
       ? computeResourceTotals(items)
       : undefined;
 
-    const s = summarizeCellSelection(getGridRows(), columns, cellSelectionStart, cellSelectionEnd, rt, getScopedPostHours(items, useAppStore.getState().schedule));
+    const schedule = useAppStore.getState().schedule;
+    // UI-2: Prijs op een regel met uurloon telt als het uurloon, zoals je het ziet (#173).
+    const wpRates = gridView === 'wpcalc' ? effectiveTarieven(schedule) : undefined;
+    const s = summarizeCellSelection(getGridRows(), columns, cellSelectionStart, cellSelectionEnd, rt, getScopedPostHours(items, schedule), wpRates);
     return s.count > 0 ? s : null;
   }, [items, gridView, branchesEnabled, cellSelectionStart, cellSelectionEnd, getGridRows]);
 
@@ -199,7 +204,7 @@ function UiZoomControl() {
 export default function StatusBar() {
   const { t } = useTranslation();
   const money = useMoney();
-  const { items, activeRow, activeCol, schedule, setActiveBranch } = useAppStore();
+  const { items, activeRow, activeCol, schedule, setActiveBranch } = useAppStoreWithoutScroll();
   const scopedItems = useVariantItems();
   const totals = estimateTotals(scopedItems);
   const grandTotal = totals.incl;
@@ -223,13 +228,15 @@ export default function StatusBar() {
           <span className="status-item-label">{t("cell")}:</span>
           <span className="status-item-value">R{activeRow + 1}C{activeCol + 1}</span>
         </div>
+        <RecoverySavedStatus />
       </div>
 
       <div className="status-bar-center">
         {branchesEnabled && branches.length > 0 && (
           <div className="status-item">
-            <span className="status-item-label">🌿 {t('statusBar.variant')}</span>
+            <span className="status-item-label"><span aria-hidden="true">🌿 </span>{t('statusBar.variant')}</span>
             <select
+              aria-label={t('statusBar.variant')}
               style={{ fontSize: 11, padding: '1px 4px', border: '1px solid var(--theme-border)', borderRadius: 3, background: 'var(--theme-surface)', color: 'var(--theme-text)' }}
               value={activeBranchId ?? ''}
               onChange={(e) => setActiveBranch(e.target.value || undefined)}

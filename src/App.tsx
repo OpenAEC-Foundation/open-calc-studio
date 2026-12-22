@@ -24,7 +24,7 @@ import Backstage from "./components/backstage/Backstage";
 import SettingsDialog, { applyTheme, followSystemTheme } from "./components/settings/SettingsDialog";
 import FeedbackDialog from "./components/common/FeedbackDialog";
 import UnsavedChangesDialog, { registerUnsavedDialogSetter, handleUnsavedResult, showUnsavedChangesDialog, isUnsavedDialogOpen } from "./components/common/UnsavedChangesDialog";
-import { shouldAutoSave } from "./services/file/autoSave";
+import { shouldAutoSave, startAutoSaveTimer } from "./services/file/autoSave";
 import { FileTabBar } from "./components/layout/FileTabBar";
 import { CostGrid } from "./components/grid/CostGrid";
 import { ReportPreview } from "./components/report/ReportPreview";
@@ -35,6 +35,7 @@ import { PropertiesPanel } from "./components/panels/PropertiesPanel";
 import { ResourcePicker } from "./components/library/ResourcePicker";
 import { SpreadsheetReturnBar, SubSheetTabBar } from "./components/grid/SubSheetTabBar";
 import WizardModal from "./components/wizard/WizardModal";
+import CostRecipeDialog from './components/recipes/CostRecipeDialog';
 import { SubSheetEditor } from "./components/grid/SubSheetEditor";
 import { SplitGridPane } from "./components/grid/SplitGridPane";
 import { ChatPanel } from "./components/chat/ChatPanel";
@@ -44,20 +45,24 @@ import { restoreMobileDraft } from "./components/mobile/mobileDraft";
 const ThreeDViewer = lazy(() => import("./components/viewers/ThreeDViewer").then(m => ({ default: m.ThreeDViewer })));
 const HelpTour = lazy(() => import("./components/help/HelpTour"));
 const WelcomeDialog = lazy(() => import("./components/help/WelcomeDialog"));
+const HelpTutorial = lazy(loadHelpTutorial);
 const PdfViewer = lazy(() => import("./components/viewers/PdfViewer").then(m => ({ default: m.PdfViewer })));
 import { StartSidebar } from "./components/welcome/StartSidebar";
 import "./components/welcome/StartSidebar.css";
 import { UrenStaartView } from "./components/grid/WpCalcBottomPanel";
 import { ExecutionView } from "./components/execution/ExecutionView";
 import { useQuantityLinkSync } from "./hooks/useQuantityLinkSync";
-import { useAppStore } from "./state/appStore";
+import { useAppStore, useAppStoreWithoutScroll } from "./state/appStore";
 import { deserializeProject } from "./services/file/fileService";
 import { openProjectJson } from "./services/file/openProject";
 import { useKeyboardShortcuts } from "./hooks/useKeyboardShortcuts";
 import { onHelpRequest, type HelpRequest } from "./help/helpNavigation";
 import { onTourRequest } from "./help/tour";
+import { onTutorialRequest } from "./help/tutorial";
 import { isAutomatedBrowser, welcomeDue } from "./help/welcome";
-import { preloadHelpWhenIdle } from "./help/preload";
+import { loadHelpTutorial, preloadHelpWhenIdle } from "./help/preload";
+import { LoadFailureBoundary } from "./components/common/LoadFailureBoundary";
+import { installBrowserPrintFallback } from "./services/print/browserPrintFallback";
 import { fileNameFromPath, openDesktopFiles, useFileOperations } from "./hooks/useFileOperations";
 import { loadAllExtensions } from "./extensions";
 import { registerBuiltinExtensions } from "./extensions/builtinExtensions";
@@ -87,7 +92,7 @@ import "./components/layout/WorkspaceShell.css";
 async function openSampleBudget(): Promise<void> {
   const parsed = deserializeProject(await loadSampleBudgetText(i18next.language || 'en'));
   const store = useAppStore.getState();
-  store.addDocument({ id: crypto.randomUUID(), filePath: null, fileName: i18next.t('app.sampleBudget'), isModified: false, items: parsed.items, schedule: parsed.schedule });
+  store.addDocument({ id: crypto.randomUUID(), filePath: null, fileName: i18next.t('app.sampleBudget'), isModified: false, untouchedSample: true, items: parsed.items, schedule: parsed.schedule });
   if (parsed.companyInfo) store.setCompanyInfo(parsed.companyInfo);
   if (parsed.spreadsheets?.sheets) store.setSubSheets(parsed.spreadsheets.sheets);
 }
@@ -140,7 +145,7 @@ function App() {
   useQuantityLinkSync();
   const [theme, setTheme] = useState<string>(localStore.getItem("ocs-theme") || "light");
   const hostedPresentation = useHostPresentation(settingsReady, setTheme);
-  const { showSchedulePanel, showPropertiesPanel, showChatPanel, activeContentTab, activeDialog, closeDialog, documents, splitView, splitDocumentId, setSplitDocumentId } = useAppStore();
+  const { showSchedulePanel, showPropertiesPanel, showChatPanel, activeContentTab, activeDialog, closeDialog, documents, splitView, splitDocumentId, setSplitDocumentId } = useAppStoreWithoutScroll();
   const activeSubSheetId = useAppStore((s) => s.activeSubSheetId);
   const subSheets = useAppStore((s) => s.subSheets);
 
@@ -209,9 +214,18 @@ function App() {
     if (!settingsReady || isMobile) return;
     return preloadHelpWhenIdle();
   }, [settingsReady, isMobile]);
+  // Print from the browser's own menu gives the chosen report, not the screen (#207).
+  useEffect(() => {
+    if (!settingsReady) return;
+    return installBrowserPrintFallback();
+  }, [settingsReady]);
   // The tour of the screen, started from the welcome below and from the help page.
   const [tourOpen, setTourOpen] = useState(false);
   useEffect(() => onTourRequest(() => setTourOpen(true)), []);
+  // A tutorial of the help, started from the help page or the ribbon. One at a time.
+  const [tutorialId, setTutorialId] = useState<string | null>(null);
+  // A new request replaces a running tutorial (the help can start another one while one runs).
+  useEffect(() => onTutorialRequest((id) => setTutorialId(id)), []);
   // The welcome of a first start: offers the tour, once per installation.
   const [sampleOpenedAtStart, setSampleOpenedAtStart] = useState(false);
   const [welcomeOpen, setWelcomeOpen] = useState(false);
@@ -363,20 +377,20 @@ function App() {
   }, []);
 
   // Intercept window close and show 3-button dialog if unsaved changes
-  const { saveFile: saveFileForClose } = useFileOperations();
+  const { saveFile: saveFileForClose, newFile, openFile } = useFileOperations();
 
-  // Autosave: sla het actieve document elke 2 minuten stil op als het is
+  // Autosave: sla het actieve document op het ingestelde interval stil op als het is
   // gewijzigd én al een bestandspad heeft. Nooit een Opslaan-als-dialoog
   // (documenten zonder pad worden overgeslagen); alleen in de desktop-app.
   useEffect(() => {
     if (!('__TAURI_INTERNALS__' in window)) return;
-    const id = setInterval(() => {
+    // Het interval volgt de instellingen, ook als die later laden of wijzigen (knownbug 298).
+    return startAutoSaveTimer(useAppStore, () => {
       // Alleen native bestanden en niet tijdens "Opslaan / Niet opslaan" (knownbugs 120, 281).
       if (shouldAutoSave(useAppStore.getState(), closingWindow.current || isUnsavedDialogOpen())) {
         void saveFileForClose();
       }
-    }, Math.max(30_000, useAppStore.getState().settings.autoSaveInterval || 120_000));
-    return () => clearInterval(id);
+    });
   }, [saveFileForClose]);
   useEffect(() => {
     let unlisten: (() => void) | undefined;
@@ -501,11 +515,12 @@ function App() {
   return (
     <div className="oa-app calc-studio-shell">
       <HostFileDialog />
-      <RecoveryBar />
       {activeDialog === 'priceUpdates' && <PriceUpdateDialog />}
       {activeDialog === 'revisions' && <RevisionDialog />}
-      {hostError && <div className="oa-banner" role="alert">{hostError}</div>}
       {!hostedPresentation && <TitleBar onSettingsClick={() => setSettingsOpen(true)} onFeedbackClick={() => setFeedbackOpen(true)} />}
+      {/* Onder de titelbalk: het Bestand-menu en Help beginnen vast op 32px en liepen anders door de titelbalk heen. */}
+      <RecoveryBar />
+      {hostError && <div className="oa-banner" role="alert">{hostError}</div>}
       <Ribbon onFileTabClick={() => setBackstageOpen(true)} />
       <FileTabBar />
       {isDetachedWindow && (
@@ -534,8 +549,11 @@ function App() {
         {documents.length === 0 ? (
           <div className="start-empty-main">
             <h3>{t("appName")}</h3>
-            <p>{t('app.noBudgetOpen')}</p>
-            <button className="oa-button oa-button--primary" onClick={() => setStartSidebarOpen(true)}>{t('open')}</button>
+            <p>{t('noDocumentHint')}</p>
+            <div className="start-empty-actions">
+              <button className="oa-button oa-button--primary" onClick={newFile}>{t('newBudget')}</button>
+              <button className="oa-button" onClick={() => void openFile()}>{t('open')}</button>
+            </div>
           </div>
         ) : (
         <>
@@ -684,14 +702,25 @@ function App() {
         helpRequest={helpRequest}
       />
       {tourOpen && (
-        <Suspense fallback={null}>
-          <HelpTour onClose={() => setTourOpen(false)} onLoadSample={openSampleBudget} />
-        </Suspense>
+        <LoadFailureBoundary onClose={() => setTourOpen(false)}>
+          <Suspense fallback={null}>
+            <HelpTour onClose={() => setTourOpen(false)} onLoadSample={openSampleBudget} />
+          </Suspense>
+        </LoadFailureBoundary>
+      )}
+      {tutorialId && (
+        <LoadFailureBoundary key={tutorialId} onClose={() => setTutorialId(null)}>
+          <Suspense fallback={null}>
+            <HelpTutorial key={tutorialId} id={tutorialId} onClose={() => setTutorialId(null)} />
+          </Suspense>
+        </LoadFailureBoundary>
       )}
       {welcomeOpen && (
-        <Suspense fallback={null}>
-          <WelcomeDialog onTour={() => answerWelcome(true)} onClose={() => answerWelcome(false)} />
-        </Suspense>
+        <LoadFailureBoundary onClose={() => answerWelcome(false)}>
+          <Suspense fallback={null}>
+            <WelcomeDialog onTour={() => answerWelcome(true)} onClose={() => answerWelcome(false)} />
+          </Suspense>
+        </LoadFailureBoundary>
       )}
       <SettingsDialog
         open={settingsOpen}
@@ -704,6 +733,7 @@ function App() {
       <ResourcePicker />
       <QuantityOriginDialog />
       <WizardModal open={activeDialog === 'wizard'} onClose={closeDialog} />
+      {activeDialog === 'costRecipe' && <CostRecipeDialog open onClose={closeDialog} />}
     </div>
   );
 }

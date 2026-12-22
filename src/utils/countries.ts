@@ -63,3 +63,47 @@ export function countryOptions(
     rest: sort([...codes].filter(code => !top.has(code)).map(option)),
   };
 }
+
+const searchable = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+
+/** A country in the typeable country choice of Project details: the shape of a currency option, so the same picker serves both. */
+export interface CountryPickerOption { code: string; label: string; main: boolean; common: boolean; search: string }
+
+/**
+ * Options for the typeable country choice: "not set" first (code ''), then all
+ * countries by name in the app language. Each option is found by its name in
+ * the app language, its English name and its code.
+ */
+export function countryPickerOptions(current: string, language: string, noneLabel: string): CountryPickerOption[] {
+  const none: CountryPickerOption = { code: '', label: noneLabel, main: true, common: true, search: searchable(noneLabel) };
+  const countries = countryOptions([], current || 'NL', language).rest.map(o => ({
+    code: o.code, label: o.label, main: false, common: false,
+    search: searchable(`${o.label} ${countryName(o.code, 'en')} ${o.code}`),
+  }));
+  return [none, ...countries];
+}
+
+/**
+ * Typing in the country choice: names that start with what was typed come
+ * first ("ne" finds Nederland before Niger's code NE), then a word in a name,
+ * then an exact code ("BE"), then a name that contains it, and "not set" last. Otherwise the list
+ * keeps its order.
+ */
+export function filterCountryOptions<T extends { code: string; label: string; search: string }>(options: T[], query: string): T[] {
+  const q = searchable(query);
+  if (!q) return options;
+  const rank = (o: T): number => {
+    const label = searchable(o.label);
+    // "Not set" comes after every country: "ni" is Nigeria, not "Niet ingesteld", so Enter does not clear the country.
+    if (!o.code) return label.startsWith(q) ? 4 : -1;
+    if (label.startsWith(q)) return 0;
+    if (o.search.split(/[\s\-()]+/).some(word => word.startsWith(q))) return 1;
+    if (o.code.toLowerCase() === q) return 2;
+    return o.search.includes(q) ? 3 : -1;
+  };
+  return options
+    .map((o, index) => ({ o, index, r: rank(o) }))
+    .filter(x => x.r >= 0)
+    .sort((a, b) => a.r - b.r || a.index - b.index)
+    .map(x => x.o);
+}

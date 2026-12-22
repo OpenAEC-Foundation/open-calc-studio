@@ -3,18 +3,14 @@
     "file": "Arkiv",
     "home": "Kalkyl",
     "budget": "Kalkyl",
-    "ifc": "IFC",
     "view": "Visa",
     "rapportage": "Rapporter",
     "offerte": "Offert",
     "spreadsheet": "Kalkylblad",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Textformatering"
   },
-  "placeholders": {
-    "viewer3d": "3D IFC-visare — dra en .ifc-fil till ytan eller klicka på ”Öppna IFC …”",
-    "pdf": "PDF-visare med mätverktyg — öppna en PDF och använd verktygen för längd/area"
+  "find": {
+    "label": "Sök i kalkylen"
   },
   "home": {
     "clipboard": "Urklipp",
@@ -75,6 +71,9 @@
     "projectGroup": "Projekt",
     "projectData": "Projektuppgifter",
     "projectDataTitle": "Ange projektnamn/-nummer, beställare, rapportdatum och nyckeltal",
+    "tutorials": "Övningar",
+    "tutorialsTitle": "Lär dig programmet steg för steg i en övningskalkyl",
+    "helpGroup": "Hjälp",
     "variants": "Varianter",
     "variantsOnTitle": "Kalkylvarianter är på. Klicka för att stänga av.",
     "variantsOffTitle": "Aktivera kalkylvarianter (varianter/optioner per rad)",
@@ -91,7 +90,9 @@
     "optionSetName": "Optionsgrupp {{n}}",
     "optionName": "Option {{letter}}",
     "resourceType": "Kostnadstyp",
-    "resourceTypeTitle": "Visa eller dölj kolumnen Kostnadstyp"
+    "resourceTypeTitle": "Visa eller dölj kolumnen Kostnadstyp",
+    "costRecipe": "Kostnadsrecept",
+    "costRecipeTitle": "Räkna ut kostnaden för en byggdel utifrån dess mått och lägg in den i kalkylen"
   },
   "budget": {
     "rows": "Rader",
@@ -104,13 +105,6 @@
     "indent": "Öka indrag",
     "outdent": "Minska indrag"
   },
-  "ifc": {
-    "exchange": "Utbyte",
-    "exportIfc": "IFC-export",
-    "importIfc": "IFC-import",
-    "report": "Rapport",
-    "generateReport": "Generera"
-  },
   "rapportage": {
     "printing": "Utskrift",
     "print": "Skriv ut",
@@ -119,6 +113,7 @@
     "pdfExport": "PDF-export",
     "excelExport": "Excel-export",
     "ifcExport": "IFC-export",
+    "htmlExport": "HTML-export",
     "reports": "Rapporter",
     "clientBudget": "Beställarkalkyl",
     "internalBudget": "Internt",
@@ -156,7 +151,7 @@
     "properties": "Egenskaper",
     "propertiesTitle": "Rapportegenskaper: mängder på/av, markering av ändringar",
     "logos": "Logotyper",
-    "logosTitle": "Ställ in logotyper för rapporterna (standard eller egen logotyp till vänster/höger)",
+    "logosTitle": "Ställ in logotyper för rapporterna (vänster/höger)",
     "logosModalTitle": "Rapportlogotyper",
     "propsModalTitle": "Rapportegenskaper",
     "propShowQuantities": "Visa mängder",
@@ -175,7 +170,13 @@
     "lineColor": "Linjefärg",
     "lineColorTitle": "Färg på sidhuvudets accentlinje",
     "default": "Standard",
-    "excelExportFailed": "Excel-export"
+    "excelExportFailed": "Excel-export",
+    "projectGroup": "Projekt",
+    "projectDocuments": "Projekthandlingar",
+    "projectDocumentsTitle": "Spanska och mexikanska projekthandlingar: kalkyl med mängdförteckning och prislistor nr 1 och nr 2",
+    "docPresupuestoMediciones": "Kalkyl med mängdförteckning",
+    "docCuadroPrecios1": "Prislista nr 1",
+    "docCuadroPrecios2": "Prislista nr 2"
   },
   "view": {
     "zoom": "Zoom",

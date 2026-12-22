@@ -33,5 +33,20 @@
   "welcomeTitle": "Open Calc Studio'ya hoş geldiniz",
   "welcomeText": "Burada yeni misiniz? Kısa bir tur, her şeyin nerede olduğunu yaklaşık bir dakikada gösterir. Keşfinizde hiçbir şey değişmez.",
   "welcomeLater": "Turu daha sonra da {{help}} üzerinden başlatabilirsiniz.",
-  "welcomeNo": "Hayır, teşekkürler"
+  "welcomeNo": "Hayır, teşekkürler",
+  "tutorialShow": "Göster",
+  "tutorialStop": "Durdur",
+  "tutorialElsewhere": "Alıştırma, alıştırma keşfinde devam ediyor.",
+  "tutorialBack": "Alıştırma keşfine dön",
+  "tutorialEstimate": "Alıştırma keşfi",
+  "tutorialsHeading": "Alıştırma",
+  "tutorialsTitle": "Alıştırmalar",
+  "tutorialsIntro": "Adımları ayrı bir alıştırma keşfinde kendiniz yaparsınız. Kendi çalışmanızda hiçbir şey değişmez. Takıldınız mı? {{show}} adımı sizin yerinize yapar.",
+  "tutorialMinutes": "Yaklaşık {{n}} dakika",
+  "tutorialCompleted": "yapıldı",
+  "tutorialStart": "Başlat",
+  "tutorialAgain": "Yeniden",
+  "tutorialOffer": "Kendiniz denemek ister misiniz? Bu sayfa yaklaşık {{n}} dakikalık bir alıştırma olarak da var.",
+  "tutorialOfferStart": "Alıştırmayı başlat",
+  "tutorialNext": "Sonraki alıştırma"
 }

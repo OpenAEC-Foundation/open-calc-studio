@@ -12,6 +12,13 @@ import { prepareOwnLibrary } from '@/services/pricing/ownLibraryImport';
 import { activeLibrariesOf, builtInLibraryItems, missingOwnLibraries, withActiveLibraries } from '@/services/pricing/priceLibraries';
 import type { ResourceLibraryItem } from '@/types/costModel';
 
+// The "Reading <file>…" notice (#190) waits for a paint before the work; that
+// has its own test. Here the import runs straight away, as before.
+vi.mock('@/components/common/BusyIndicator', () => ({
+  withBusy: async (_message: string, work: () => unknown) => work(),
+  withReadingFile: async (_name: string, work: () => unknown) => work(),
+}));
+
 // Issue #104: an estimate uses several price libraries at once.
 
 const loose: ResourceLibraryItem = {

@@ -39,7 +39,7 @@ function splitEntries(files: CloudFile[], path: string[]): FolderView {
 }
 
 export function CloudPanel({ onClose }: { onClose: () => void }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const accountsUser = useAppStore((s) => s.accountsUser);
   const accountsBusy = useAppStore((s) => s.accountsBusy);
   const accountsSignIn = useAppStore((s) => s.accountsSignIn);
@@ -117,8 +117,9 @@ export function CloudPanel({ onClose }: { onClose: () => void }) {
     if (!iso) return '';
     const d = new Date(iso);
     if (isNaN(d.getTime())) return '';
-    return d.toLocaleDateString('nl-NL', { day: '2-digit', month: '2-digit', year: '2-digit' })
-      + ' ' + d.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
+    const locale = i18n.language || 'en';
+    return d.toLocaleDateString(locale, { day: '2-digit', month: '2-digit', year: '2-digit' })
+      + ' ' + d.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
   };
 
   const FolderIcon = (

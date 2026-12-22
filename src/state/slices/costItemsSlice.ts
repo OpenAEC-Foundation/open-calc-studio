@@ -1,9 +1,12 @@
 import { hasHourlyRate } from '@/services/calculation/regelParts';
-import { HOUR_UNITS } from '@/services/calculation/labourHours';
+import { isHourUnit } from '@/services/calculation/labourHours';
 import type { StateCreator } from 'zustand';
 import { assignBranch } from '@/services/grid/branchAssignment';
 import { uiText } from '@/i18n/uiText';
 import type { CostItem, CostSchedule, CostUnit, RowType, ExcelLink, QuantityLink, MeasurementLine, MeasurementColumn } from '@/types/costModel';
+import { isStagartRowType } from '@/types/costModel';
+import { makeStaartItem } from '@/services/calculation/staartDefaults';
+import { isMarkupRow, markupBlocks, ownMarkupType } from '@/services/calculation/markupBlocks';
 import i18next from 'i18next';
 import { recalculateItems, effectiveTarieven } from '@/services/calculation/calculator';
 import { withVariantTotals } from '@/services/grid/variantTotals';
@@ -21,7 +24,7 @@ import { getCachedOsUsername } from '@/services/system/osUser';
 import { buildGridRows } from '@/services/grid/gridRows';
 import { captureQuantityOrigin } from '@/services/quantity/quantityOrigin';
 import { measurementDecimalsOf, measurementSum, quantityMatchesLines, sameQuantity } from '@/services/measurement/measurementLines';
-import { resolveLinesForPost, withReferenceHistory } from '@/services/measurement/measurementRefs';
+import { postHasReferences, resolveLinesForPost, withReferenceHistory } from '@/services/measurement/measurementRefs';
 // Eén generator voor GlobalIds: eerste teken 0-3, zoals IFC vraagt (knownbug 153).
 import { generateIfcGuid } from '@/services/ifc/ifcHelpers';
 
@@ -49,7 +52,11 @@ export interface CostItemsSlice {
   addTekstregel: (parentId: string, afterItemId?: string) => string;
   addWitregel: (parentId: string | null, afterItemId?: string) => string;
   deleteItem: (id: string) => void;
+  /** Meerdere rijen (met hun onderliggende rijen) in één keer verwijderen: één herberekening. */
+  deleteItems: (ids: string[]) => void;
   updateItem: (id: string, field: string, value: string | number | null | boolean | CostUnit | ExcelLink | QuantityLink) => void;
+  /** Meerdere velden of rijen in één keer wijzigen, met dezelfde regels als updateItem: één herberekening. */
+  updateItems: (patches: { id: string; field: string; value: string | number | null | boolean | CostUnit | ExcelLink | QuantityLink }[]) => void;
   /**
    * Meetregels van een (bewakings)post zetten (#96). De hoeveelheid van de
    * post wordt de som van de regels, en de middelen eronder die hetzelfde
@@ -67,6 +74,18 @@ export interface CostItemsSlice {
   /** Assign selected rows and all descendants as one undoable edit (#150). */
   assignItemsToBranch: (ids: string[], branchId: string) => void;
   moveItems: (ids: string[], targetId: string, position: 'before' | 'after' | 'inside') => void;
+  /**
+   * Moves a markup before or after another markup (#189); not tax or rounding rows.
+   * Markups are calculated from top to bottom, so this changes the cascade.
+   */
+  moveMarkup: (id: string, targetId: string, position: 'before' | 'after') => void;
+  /**
+   * Adds a markup of 0 % (#189) and returns its id. By default below the other
+   * markups, above rounding and tax, calculated on everything above it. With
+   * `inCostPrice` it goes below the markups that make the cost price and is
+   * calculated on the direct costs. The person can change the base afterwards.
+   */
+  addMarkup: (description: string, inCostPrice?: boolean) => string;
   indentItem: (id: string) => void;
   outdentItem: (id: string) => void;
   toggleCollapse: (id: string) => void;
@@ -153,6 +172,15 @@ function findInsertIndex(items: CostItem[], parentId: string | null, afterItemId
   return items.length;
 }
 
+/**
+ * Een nieuwe rij hoort bij de variant van zijn ouder (knownbug 163); zonder
+ * ouder, of onder een ouder zonder variant, krijgt hij er geen.
+ */
+function withParentBranch(item: CostItem, items: CostItem[]): CostItem {
+  const branchId = item.parentId ? items.find((i) => i.id === item.parentId)?.branchId : undefined;
+  return branchId ? { ...item, branchId } : item;
+}
+
 function createDefaultItem(parentId: string | null, sortOrder: number, depth: number, rowType: RowType = 'begrotingspost'): CostItem {
   return {
     id: generateId(),
@@ -182,6 +210,110 @@ function createDefaultItem(parentId: string | null, sortOrder: number, depth: nu
     verrekenbaar: rowType === 'chapter' ? 'V' : null,
     tariefGroep: null,
   };
+}
+
+/** Waarde die een veld van een post of regel kan krijgen. */
+type ItemFieldValue = string | number | null | boolean | CostUnit | ExcelLink | QuantityLink;
+
+/**
+ * Eén veld van één rij wijzigen, met alle regels die daarbij horen (loon dat
+ * vervalt, meetregels die wegvallen, historie). Zonder herberekening: die doet
+ * de aanroeper één keer, ook als er veel rijen tegelijk wijzigen.
+ */
+function applyFieldUpdate(item: any, field: string, value: ItemFieldValue, s: any, historyUser: string, historyNow: number): any {
+    const updated = { ...item, [field]: value };
+    if (item.priceOrigin && ['normUnitPrice', 'materialPrice', 'laborPrice', 'unit'].includes(field) && item[field] !== value) {
+      updated.priceOrigin = { ...item.priceOrigin, locked: true };
+    }
+    // Norm leegmaken op een regel met tariefgroep: het loon kwam uit
+    // norm × tarief, dus dat vervalt ook — net als bij norm 0 (knownbug 7).
+    if (field === 'normQuantity' && value == null && item.rowType === 'regel' && hasHourlyRate(item) && item.normQuantity != null) {
+      updated.laborPrice = null;
+    }
+    // Tariefgroep of eigen uurloon weghalen op een regel met norm: ook dan
+    // kwam het loon uit norm × tarief en vervalt het, tenzij het andere
+    // uurloon nog staat; anders bleef het oude loon staan.
+    if ((field === 'tariefGroep' || field === 'labourRate') && (value == null || value === '') && item.rowType === 'regel'
+      && hasHourlyRate(item) && !hasHourlyRate(updated) && item.normQuantity != null) {
+      updated.laborPrice = null;
+    }
+    // In UI-2 is de norm "uren per eenheid". Een regel zonder soort en
+    // zonder groep wordt dan arbeid, zodat zijn uren meetellen
+    // (labourHours.ts telt een norm zonder soort niet als uren). Geen
+    // tariefgroep zetten: dat rekent loon bij en verandert het totaal.
+    if (field === 'normQuantity' && value != null && item.rowType === 'regel' && (s as any).gridView === 'wpcalc'
+      && !item.resourceType && !item.tariefGroep) {
+      updated.resourceType = 'arbeid';
+    }
+    if (field === 'quantityLink') updated.quantityOrigin = value ? captureQuantityOrigin(value as QuantityLink, s) : undefined;
+    // Een andere hoeveelheid dan de som van de meetregels: de regels
+    // kloppen dan niet meer en vervallen (#96). De grid vraagt dat
+    // eerst; andere wegen (paneel, MCP, koppelingen) volgen dezelfde regel.
+    // Precies de som intypen houdt ze juist (een bestand van buiten kan iets afwijken).
+    if (field === 'quantity' && item.measurementLines?.length && !sameQuantity(item.quantity, value as number | null)
+      && !quantityMatchesLines({ quantity: value as number | null, measurementLines: item.measurementLines }, measurementDecimalsOf(s.schedule))) {
+      delete updated.measurementLines;
+      delete updated.measurementColumns;
+    }
+    // Een koppeling (Excel, PDF, IFC, deelblad) wordt de bron van de
+    // hoeveelheid; meetregels en een koppeling gaan niet samen, net als
+    // andersom in setMeasurementLines. De UI vraagt het eerst.
+    if ((field === 'excelLink' || field === 'quantityLink') && value && item.measurementLines?.length) {
+      delete updated.measurementLines;
+      delete updated.measurementColumns;
+    }
+    // Wijzigingshistorie: leg bewerkbare waarde-velden vast (wie/wanneer/wat)
+    if (shouldTrackField(field)) {
+      updated.history = appendHistory(item, field, item[field], value, historyUser, historyNow);
+    }
+    // Sync staartPercentage when quantity changes on staart rows
+    if (field === 'quantity' && item.rowType.startsWith('staart_')) {
+      updated.staartPercentage = value;
+    }
+    // Arbeid in uren: tariefgroep A en norm 1, zodat de regel het groepstarief
+    // rekent. Eenheid uur maakt een regel niet meer zelf arbeid: wie materieel
+    // in uren huurt, kreeg dan loon en arbeidsuren (#165). Dus pas als de regel
+    // uur én soort Arbeid heeft, in welke volgorde je ze ook kiest.
+    // Alleen op een regel zonder norm en zonder prijs: anders rekent de
+    // tariefgroep een uurloon bij en verandert het totaal (knownbugs 5), of
+    // wordt een bewuste norm 0 een 1 (knownbugs 6).
+    // Elke schrijfwijze van uren telt (uur, uren, u., h): zo werken geïmporteerde
+    // regels hetzelfde als met de keuze uit de lijst.
+    if ((field === 'unit' || field === 'resourceType') && item.rowType === 'regel'
+      && isHourUnit(updated.unit) && updated.resourceType === 'arbeid') {
+      const heeftPrijs = !!(updated.normUnitPrice || updated.materialPrice || updated.laborPrice);
+      if (updated.normQuantity == null && !heeftPrijs) {
+        // Met een eigen uurloon geen groep erbij: dat uurloon geldt al.
+        if (!updated.tariefGroep && updated.labourRate == null) updated.tariefGroep = 'A';
+        updated.normQuantity = 1;
+      }
+    }
+    // Andersom (knownbug 266): de eenheid gaat van uur af terwijl groep A en
+    // norm 1 er nog precies zo staan als hierboven ingevuld. Dan vervallen
+    // ze weer, met het loon dat eruit kwam. Een zelf gekozen groep, norm,
+    // uurloon of prijs blijft staan.
+    const leavesHours = field === 'unit' && item.rowType === 'regel' && isHourUnit(item.unit) && !isHourUnit(updated.unit);
+    if (leavesHours
+      && item.resourceType === 'arbeid' && item.tariefGroep === 'A' && item.normQuantity === 1
+      && item.labourRate == null && !item.normFactor && !item.normUnitPrice && !item.materialPrice) {
+      updated.tariefGroep = null;
+      updated.normQuantity = null;
+      updated.laborPrice = null;
+    }
+    // Uurloon kiezen op een arbeidsregel in uren zonder norm (#173): het
+    // uurloon wordt de prijs, met norm 1 (zichtbaar). Anders telde het niet
+    // mee en leek groep A toch gekozen. Alleen zonder prijs: een prijs laat
+    // de app nooit stil vallen. Het grid vraagt dat eerst en zet dan zelf om
+    // (convertToHourLine); paneel, assistent en MCP laten de prijs staan.
+    // Materieel in uren blijft buiten schot (#165), net als een regel in m².
+    if ((field === 'tariefGroep' || field === 'labourRate') && value != null && value !== ''
+      && item.rowType === 'regel' && (!updated.resourceType || updated.resourceType === 'arbeid')
+      && isHourUnit(updated.unit) && updated.normQuantity == null
+      && !updated.normUnitPrice && !updated.materialPrice && !updated.laborPrice) {
+      updated.normQuantity = 1;
+      if (!updated.resourceType) updated.resourceType = 'arbeid';
+    }
+    return updated;
 }
 
 export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => {
@@ -272,7 +404,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     const siblings = state.items.filter((i) => i.parentId === parentId);
     const depth = parentId ? (state.items.find((i) => i.id === parentId)?.depth ?? 0) + 1 : 0;
     const sortOrder = afterIndex !== undefined ? afterIndex + 1 : siblings.length;
-    const newItem = createDefaultItem(parentId, sortOrder, depth);
+    const newItem = withParentBranch(createDefaultItem(parentId, sortOrder, depth), state.items);
 
     // Insert at correct position in flat array
     let insertIndex = state.items.length;
@@ -306,7 +438,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
       description: i18next.t('newChapter', { defaultValue: 'New chapter' }),
     };
     const newItems = [...state.items];
-    newItems.splice(findInsertIndex(state.items, parentId, afterItemId), 0, newItem);
+    newItems.splice(findInsertIndex(state.items, parentId, afterItemId), 0, withParentBranch(newItem, state.items));
     set({ items: recalculateItems(newItems, undefined, priceRounding(), measurementDecimals()) });
     markModified();
     return newItem.id;
@@ -323,7 +455,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
       description: i18next.t('newMonitorPost', { defaultValue: 'New monitoring item' }),
     };
     const newItems = [...state.items];
-    newItems.splice(findInsertIndex(state.items, parentId, afterItemId), 0, newItem);
+    newItems.splice(findInsertIndex(state.items, parentId, afterItemId), 0, withParentBranch(newItem, state.items));
     set({ items: recalculateItems(newItems, undefined, priceRounding(), measurementDecimals()) });
     markModified();
     return newItem.id;
@@ -340,7 +472,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
       description: i18next.t('newCalculationRule', { defaultValue: 'New calculation line' }),
     };
     const newItems = [...state.items];
-    newItems.splice(findInsertIndex(state.items, parentId, afterItemId), 0, newItem);
+    newItems.splice(findInsertIndex(state.items, parentId, afterItemId), 0, withParentBranch(newItem, state.items));
     set({ items: recalculateItems(newItems, undefined, priceRounding(), measurementDecimals()) });
     markModified();
     return newItem.id;
@@ -395,7 +527,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
       description: '',
     };
     const newItems = [...state.items];
-    newItems.splice(findInsertIndex(state.items, parentId, afterItemId), 0, newItem);
+    newItems.splice(findInsertIndex(state.items, parentId, afterItemId), 0, withParentBranch(newItem, state.items));
     set({ items: recalculateItems(newItems, undefined, priceRounding(), measurementDecimals()) });
     markModified();
     return newItem.id;
@@ -409,13 +541,16 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
       description: '',
     };
     const newItems = [...state.items];
-    newItems.splice(findInsertIndex(state.items, parentId, afterItemId), 0, newItem);
+    newItems.splice(findInsertIndex(state.items, parentId, afterItemId), 0, withParentBranch(newItem, state.items));
     set({ items: recalculateItems(newItems, undefined, priceRounding(), measurementDecimals()) });
     markModified();
     return newItem.id;
   },
 
-  deleteItem: (id) => {
+  deleteItem: (id) => get().deleteItems([id]),
+
+  deleteItems: (ids) => {
+    if (ids.length === 0) return;
     const state = get();
     // Eén ouder→kinderen-kaart en een eigen stapel: voorheen werd per kind de
     // hele lijst gefilterd (kwadratisch) en recursief afgelopen (knownbug 225).
@@ -426,8 +561,8 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
       const list = childrenOf.get(parentId);
       if (list) list.push(item.id); else childrenOf.set(parentId, [item.id]);
     }
-    const idsToDelete = new Set<string>([id]);
-    const stack = [id];
+    const idsToDelete = new Set<string>(ids);
+    const stack = [...ids];
     while (stack.length) {
       for (const childId of childrenOf.get(stack.pop()!) ?? []) {
         if (idsToDelete.has(childId)) continue;
@@ -435,6 +570,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
         stack.push(childId);
       }
     }
+    // Eén herberekening voor alle rijen samen (knownbug 224).
     set({ items: recalculateItems(state.items.filter((i) => !idsToDelete.has(i.id)), undefined, priceRounding(), measurementDecimals()) });
     markModified();
   },
@@ -470,93 +606,49 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     set((s: any) => ({
       // Posten die via een verwijzing (#45) meeveranderen, krijgen ook een regel in hun historie (#139).
       items: withReferenceHistory(s.items, recalculateItems(
-        s.items.map((item: any) => {
-          if (item.id !== id) return item;
-          const updated = { ...item, [field]: value };
-          if (item.priceOrigin && ['normUnitPrice', 'materialPrice', 'laborPrice', 'unit'].includes(field) && item[field] !== value) {
-            updated.priceOrigin = { ...item.priceOrigin, locked: true };
-          }
-          // Norm leegmaken op een regel met tariefgroep: het loon kwam uit
-          // norm × tarief, dus dat vervalt ook — net als bij norm 0 (knownbug 7).
-          if (field === 'normQuantity' && value == null && item.rowType === 'regel' && hasHourlyRate(item) && item.normQuantity != null) {
-            updated.laborPrice = null;
-          }
-          // Tariefgroep of eigen uurloon weghalen op een regel met norm: ook dan
-          // kwam het loon uit norm × tarief en vervalt het, tenzij het andere
-          // uurloon nog staat; anders bleef het oude loon staan.
-          if ((field === 'tariefGroep' || field === 'labourRate') && (value == null || value === '') && item.rowType === 'regel'
-            && hasHourlyRate(item) && !hasHourlyRate(updated) && item.normQuantity != null) {
-            updated.laborPrice = null;
-          }
-          // In UI-2 is de norm "uren per eenheid". Een regel zonder soort en
-          // zonder groep wordt dan arbeid, zodat zijn uren meetellen
-          // (labourHours.ts telt een norm zonder soort niet als uren). Geen
-          // tariefgroep zetten: dat rekent loon bij en verandert het totaal.
-          if (field === 'normQuantity' && value != null && item.rowType === 'regel' && (s as any).gridView === 'wpcalc'
-            && !item.resourceType && !item.tariefGroep) {
-            updated.resourceType = 'arbeid';
-          }
-          if (field === 'quantityLink') updated.quantityOrigin = value ? captureQuantityOrigin(value as QuantityLink, s) : undefined;
-          // Een andere hoeveelheid dan de som van de meetregels: de regels
-          // kloppen dan niet meer en vervallen (#96). De grid vraagt dat
-          // eerst; andere wegen (paneel, MCP, koppelingen) volgen dezelfde regel.
-          // Precies de som intypen houdt ze juist (een bestand van buiten kan iets afwijken).
-          if (field === 'quantity' && item.measurementLines?.length && !sameQuantity(item.quantity, value as number | null)
-            && !quantityMatchesLines({ quantity: value as number | null, measurementLines: item.measurementLines }, measurementDecimalsOf(s.schedule))) {
-            delete updated.measurementLines;
-            delete updated.measurementColumns;
-          }
-          // Een koppeling (Excel, PDF, IFC, deelblad) wordt de bron van de
-          // hoeveelheid; meetregels en een koppeling gaan niet samen, net als
-          // andersom in setMeasurementLines. De UI vraagt het eerst.
-          if ((field === 'excelLink' || field === 'quantityLink') && value && item.measurementLines?.length) {
-            delete updated.measurementLines;
-            delete updated.measurementColumns;
-          }
-          // Wijzigingshistorie: leg bewerkbare waarde-velden vast (wie/wanneer/wat)
-          if (shouldTrackField(field)) {
-            updated.history = appendHistory(item, field, item[field], value, historyUser, historyNow);
-          }
-          // Sync staartPercentage when quantity changes on staart rows
-          if (field === 'quantity' && item.rowType.startsWith('staart_')) {
-            updated.staartPercentage = value;
-          }
-          // Arbeid in uren: tariefgroep A en norm 1, zodat de regel het groepstarief
-          // rekent. Eenheid uur maakt een regel niet meer zelf arbeid: wie materieel
-          // in uren huurt, kreeg dan loon en arbeidsuren (#165). Dus pas als de regel
-          // uur én soort Arbeid heeft, in welke volgorde je ze ook kiest.
-          // Alleen op een regel zonder norm en zonder prijs: anders rekent de
-          // tariefgroep een uurloon bij en verandert het totaal (knownbugs 5), of
-          // wordt een bewuste norm 0 een 1 (knownbugs 6).
-          if ((field === 'unit' || field === 'resourceType') && item.rowType === 'regel'
-            && updated.unit === 'uur' && updated.resourceType === 'arbeid') {
-            const heeftPrijs = !!(updated.normUnitPrice || updated.materialPrice || updated.laborPrice);
-            if (updated.normQuantity == null && !heeftPrijs) {
-              if (!updated.tariefGroep) updated.tariefGroep = 'A';
-              updated.normQuantity = 1;
-            }
-          }
-          // Uurloon kiezen op een arbeidsregel in uren zonder norm (#173): het
-          // uurloon wordt de prijs. Anders telde het niet mee (20 uur × de oude
-          // prijs) en leek groep A toch gekozen. De oude prijs vervalt, de norm
-          // wordt 1 (zichtbaar); Ctrl+Z zet het terug. Materieel in uren blijft
-          // buiten schot (#165), net als een regel in m² zonder norm.
-          if ((field === 'tariefGroep' || field === 'labourRate') && value != null && value !== ''
-            && item.rowType === 'regel' && (!updated.resourceType || updated.resourceType === 'arbeid')
-            && HOUR_UNITS.has(String(updated.unit ?? '').trim().toLowerCase()) && updated.normQuantity == null) {
-            updated.normQuantity = 1;
-            updated.normUnitPrice = null;
-            updated.materialPrice = null;
-            updated.laborPrice = null;
-            if (!updated.resourceType) updated.resourceType = 'arbeid';
-          }
-          return updated;
-        }),
+        s.items.map((item: any) => item.id === id ? applyFieldUpdate(item, field, value, s, historyUser, historyNow) : item),
         tarieven ?? effectiveTarieven(s.schedule),
         s.schedule?.priceRounding,
         s.schedule?.measurementDecimals,
       ), id, historyUser, historyNow),
     }));
+    markModified();
+  },
+
+  updateItems: (patches) => {
+    if (patches.length === 0) return;
+    const historyUser = getCachedOsUsername();
+    const historyNow = Date.now();
+    set((s: any) => {
+      // Per rij de wijzigingen in volgorde, zoals losse updateItem-aanroepen.
+      const byId = new Map<string, { field: string; value: ItemFieldValue }[]>();
+      for (const patch of patches) {
+        const list = byId.get(patch.id);
+        if (list) list.push(patch); else byId.set(patch.id, [patch]);
+      }
+      const edited = new Set<string>();
+      const next = s.items.map((item: any) => {
+        const list = byId.get(item.id);
+        if (!list) return item;
+        let updated = item;
+        for (const { field, value } of list) {
+          if (field === 'verrekenbaar' && updated.rowType !== 'chapter') continue;
+          updated = applyFieldUpdate(updated, field, value, s, historyUser, historyNow);
+        }
+        if (updated !== item) edited.add(item.id);
+        return updated;
+      });
+      if (edited.size === 0) return {};
+      return {
+        // Eén herberekening voor alle rijen samen (knownbug 224).
+        items: withReferenceHistory(s.items, recalculateItems(
+          next,
+          effectiveTarieven(s.schedule),
+          s.schedule?.priceRounding,
+          s.schedule?.measurementDecimals,
+        ), null, historyUser, historyNow, (item) => postHasReferences(item) && !edited.has(item.id)),
+      };
+    });
     markModified();
   },
 
@@ -785,11 +877,74 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     selectMovedRows(topLevelMovers);
   },
 
+  addMarkup: (description, inCostPrice = false) => {
+    const items: CostItem[] = get().items;
+    const tail = items.filter((i) => isStagartRowType(i.rowType));
+    const blocks = markupBlocks(tail);
+    // Below the last markup of its block; rounding and tax rows keep their place after it.
+    const above = inCostPrice ? blocks.markups[blocks.costPriceRows - 1] : blocks.markups[blocks.markups.length - 1];
+    const at = above ? tail.indexOf(above) + 1 : 0;
+    // staart_ukk and staart_wr are the plain "percentage of a base" rows: an estimate can
+    // hold several of them, and reports and exports print them under their own name.
+    const added: CostItem = {
+      ...makeStaartItem(ownMarkupType(inCostPrice), description, 0, 0),
+      staartBasis: inCostPrice ? 'kostprijs' : null,
+    };
+    tail.splice(at, 0, added);
+    const first = Math.min(9000, ...tail.filter((i) => i !== added).map((i) => i.sortOrder ?? 0));
+    const renumbered = tail.map((i, n) => (i.sortOrder === first + n ? i : { ...i, sortOrder: first + n }));
+    set((s: any) => ({
+      items: recalculateItems(
+        [...s.items.filter((i: CostItem) => !isStagartRowType(i.rowType)), ...renumbered],
+        effectiveTarieven(s.schedule),
+        s.schedule?.priceRounding,
+        s.schedule?.measurementDecimals,
+      ),
+    }));
+    markModified();
+    return added.id;
+  },
+
+  moveMarkup: (id, targetId, position) => {
+    if (id === targetId) return;
+    const items: CostItem[] = get().items;
+    const moving = items.find((i) => i.id === id);
+    const target = items.find((i) => i.id === targetId);
+    // Markups only: tax and rounding keep their fixed place below them.
+    if (!moving || !target || !isMarkupRow(moving) || !isMarkupRow(target)) return;
+    // A markup stays in its block (inside the cost price or on top of it), as in the
+    // panel; only an estimate that is already mixed (an odd import) is free.
+    const blocks = markupBlocks(items);
+    if (!blocks.mixed && blocks.inCostPrice(moving) !== blocks.inCostPrice(target)) return;
+    // Markup rows stay at the end of the array in their own order (see
+    // normalizeItemOrder); that order is the order the markups are calculated in.
+    const markups = items.filter((i) => isStagartRowType(i.rowType) && i.id !== id);
+    const at = markups.findIndex((i) => i.id === targetId) + (position === 'after' ? 1 : 0);
+    markups.splice(at, 0, moving);
+    // sortOrder follows, for readers of saved files and exports.
+    const first = Math.min(...markups.map((i) => i.sortOrder ?? 0));
+    const renumbered = markups.map((i, n) => (i.sortOrder === first + n ? i : { ...i, sortOrder: first + n }));
+    const before = items.filter((i) => isStagartRowType(i.rowType));
+    if (renumbered.every((i, n) => i.id === before[n].id)) return;
+    set((s: any) => ({
+      items: recalculateItems(
+        [...s.items.filter((i: CostItem) => !isStagartRowType(i.rowType)), ...renumbered],
+        effectiveTarieven(s.schedule),
+        s.schedule?.priceRounding,
+        s.schedule?.measurementDecimals,
+      ),
+    }));
+    markModified();
+  },
+
   indentItem: (id) => {
     const state = get();
     const item = state.items.find((i) => i.id === id);
     if (!item) return;
-    const siblings = state.items.filter((i) => i.parentId === item.parentId);
+    // Alleen broers en zussen uit de gekozen variant: anders komt de rij onder
+    // een ouder die niet te zien is en verdwijnt hij uit beeld (knownbug 164).
+    const scope = visibleIdsOf(state as unknown as { items: CostItem[]; schedule?: CostSchedule });
+    const siblings = state.items.filter((i) => i.parentId === item.parentId && (i.id === id || !scope || scope.has(i.id)));
     const idx = siblings.findIndex((s) => s.id === id);
     if (idx <= 0) return;
     const newParent = siblings[idx - 1];

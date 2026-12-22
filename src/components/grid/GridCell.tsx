@@ -1,4 +1,4 @@
-import { isDirectModel, regelParts } from '@/services/calculation/regelParts';
+import { isDirectModel, priceAddsToRate, priceIsHourlyRate, regelHourlyRate, regelParts } from '@/services/calculation/regelParts';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CostItem } from '@/types/costModel';
@@ -14,9 +14,11 @@ import { getPostHours } from '@/services/grid/postHours';
 import { useVariantItems } from '@/hooks/useVariantItems';
 import { isDirectHourLine, isNormHourLine, regelHours } from '@/services/calculation/labourHours';
 import { effectiveTarieven } from '@/services/calculation/calculator';
+import { missingHoursPerUnit } from '@/services/calculation/hourLine';
 import { uiText } from '@/i18n/uiText';
 import { resourceTypeLabel } from './resourceTypeLabel';
 import { regelKostenEd } from '@/services/grid/cellValue';
+import { formatPerUnit, formatPerUnitPlain, hasNormDivisor, normDivisor, perUnitNorm } from '@/services/grid/perUnit';
 
 // Eén opzoektabel per items-lijst, gedeeld door alle cellen (geen find per cel).
 const itemIndex = new WeakMap<CostItem[], Map<string, CostItem>>();
@@ -172,8 +174,13 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
         // UI-2: een norm in uren zegt dat erbij ("0,5 u/m²"); een verbruiksnorm
         // (2 kg per m²) blijft een kaal getal. Zo zie je welke van de twee het is.
         // Een regel in uren (norm 1 u/u) houdt ook het kale getal.
-        if (gridView === 'wpcalc' && isNormHourLine(item) && item.unit !== 'uur') {
-          return t('grid:normHoursPer', { norm: formatNumber(item.normQuantity), unit: formatUnit(item.unit, t) });
+        if (gridView === 'wpcalc') {
+          // Per eenheid = norm ÷ capaciteit: UI-2 heeft geen kolom Capaciteit (#173).
+          const perUnit = perUnitNorm(item);
+          if (isNormHourLine(item) && item.unit !== 'uur') {
+            return t('grid:normHoursPer', { norm: formatPerUnit(perUnit), unit: formatUnit(item.unit, t) });
+          }
+          return formatPerUnit(perUnit);
         }
         return formatNumber(item.normQuantity);
       case 'productiecapaciteit':
@@ -209,6 +216,11 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
       case 'verrekenbaar':
         return rt === 'chapter' ? (item.verrekenbaar ?? '') : '';
       case 'normUnitPrice': {
+        // UI-2 (#173): op een regel met uurloon en zonder eigen prijs ís de
+        // prijs het uurloon. Dan lees je ook deze regel als Aantal × Per eenheid × Prijs.
+        if (isRegel && gridView === 'wpcalc' && priceIsHourlyRate(item)) {
+          return formatCurrency(regelHourlyRate(item, effectiveTarieven({ tarieven: eigenTarieven })) ?? null, currency);
+        }
         if (isRegel) return formatCurrency(item.normUnitPrice, currency);
         if (isBgr || isBwk) {
           // Eigen prijs van een (bewakings)post: prijs/middel, plus een
@@ -311,9 +323,16 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
       case 'productienorm':
         // UI-2: zeg wat de norm hier is. Met loon zijn het uren per eenheid,
         // zonder loon verbruik (en geldt de prijs per eenheid van dat verbruik).
+        if (isRegel && isWpc && missingHoursPerUnit(item)) return t('grid:hourLine.missingNorm', { unit: formatUnit(item.unit, t) });
         if (!isRegel || !isWpc || !item.normQuantity) return column.tooltip ?? '';
-        if (isNormHourLine(item)) return t('common:tooltip.normHours', { unit: formatUnit(item.unit, t), hours: formatNumber(regelHours(item)) });
-        return t('common:tooltip.normUse', { unit: formatUnit(item.unit, t) });
+        {
+          const what = isNormHourLine(item)
+            ? t('common:tooltip.normHours', { unit: formatUnit(item.unit, t), hours: formatNumber(regelHours(item)) })
+            : t('common:tooltip.normUse', { unit: formatUnit(item.unit, t) });
+          // Met een deler uit UI-1: zeg waar het getal vandaan komt ("1 ÷ 10").
+          if (!hasNormDivisor(item)) return what;
+          return `${t('grid:perUnit.divisor', { norm: formatPerUnitPlain(item.normQuantity), cap: formatPerUnitPlain(normDivisor(item)) })}\n${what}`;
+        }
       case 'tarief': {
         // Eigen uurloon (#173): zeg dat het afwijkt, en van welke groep.
         if (isRegel && item.labourRate != null) {
@@ -329,6 +348,16 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
         return t('common:tooltip.tarief', { group: item.tariefGroep, rate: fmtC(rate), unit: formatUnit(item.unit, t), norm: fmtN(perUnit), labour: fmtC(perUnit * rate) });
       }
       case 'normUnitPrice':
+        if (isRegel && isWpc && priceIsHourlyRate(item)) {
+          if (item.labourRate != null) return t('common:tooltip.priceOwnRate', { rate: fmtC(item.labourRate), column: t('grid:columns.tarief') });
+          const groupRate = effectiveTarieven({ tarieven: eigenTarieven })[item.tariefGroep ?? ''] ?? 0;
+          return t('common:tooltip.priceGroupRate', { group: item.tariefGroep, rate: fmtC(groupRate) });
+        }
+        // Oude regel met prijs én uurloon: zeg dat ze optellen (#173).
+        if (isRegel && isWpc && priceAddsToRate(item)) {
+          return `${t('common:tooltip.materialPricePerUnit', { price: fmtC(item.normUnitPrice) })}
+${t('common:tooltip.priceAddsToRate')}`;
+        }
         if (isRegel && isWpc) return t('common:tooltip.materialPricePerUnit', { price: fmtC(item.normUnitPrice) });
         return isRegel ? t('common:tooltip.resourcePrice', { price: fmtC(item.normUnitPrice) }) : '';
       case 'arbeidTotal': {
@@ -436,6 +465,7 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
     <div
       className={`grid-cell${isActive ? ' active' : ''}${isCellSelected ? ' cell-selected' : ''}${alignClass}${isChapterBold ? ' bold' : ''}${column.key === 'rowType' ? ' type-cell' : ''}${isWitregel && isDescCol ? ' witregel-desc' : ''}${editable ? ' editable-value' : ''}${isDescCol ? ' col-description' : ''}${isDerivedSum ? ' derived-sum' : ''}${isChangedCell ? ' changed-cell' : ''}${colWidth === 0 ? ' is-hidden' : ''}`}
       title={cellTooltip || undefined}
+      data-col={column.key}
       style={{
         width: colWidth,
         minHeight: 24,

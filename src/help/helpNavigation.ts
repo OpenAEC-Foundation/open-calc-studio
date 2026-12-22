@@ -4,6 +4,9 @@
  */
 const HELP_EVENT = 'ocs:open-help';
 
+/** The page of the help that lists the tutorials (not a topic text). */
+export const TUTORIALS_TOPIC = '@exercises';
+
 export interface HelpRequest {
   /** Topic to show; without it the help page opens on its first topic. */
   topicId?: string;

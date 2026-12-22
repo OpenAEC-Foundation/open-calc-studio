@@ -113,5 +113,34 @@
       "luecken_other": "{{count}} posisjoner inneholder felt som skal fylles ut (Ausschreiber-/Bieterlücken); de vises som ____ i notatene."
     },
     "plannerTitle": "Lest inn fra Open Planner Studio"
+  },
+  "costRecipe": {
+    "title": "Kostnadsoppskrift",
+    "recipes": "Oppskrifter",
+    "builtIn": "Medfølgende",
+    "own": "Egne oppskrifter",
+    "import": "Import…",
+    "export": "Eksport",
+    "remove": "Fjern",
+    "dimensions": "Mål",
+    "breakdown": "Kostnadsoppbygging",
+    "total": "Totalt",
+    "perUnit": "Per {{unit}}",
+    "hours": "Timer",
+    "indicative": "Veiledende: en pris eller arbeidsnorm fra oppskriften, eller en referansepris. Legg inn din egen pris i prisbiblioteket for kalkylen.",
+    "otherCurrency": "Prisene i denne oppskriften er i {{recipe}}; kalkylen er i {{estimate}}. Legg inn egne priser.",
+    "variants": "Varianter",
+    "addVariant": "Legg til disse målene som variant",
+    "variant": "Variant",
+    "difference": "Differanse",
+    "cheapest": "Billigst",
+    "invalid": "Ikke gyldig",
+    "removeVariant": "Fjern variant {{name}}",
+    "variantsHint": "Legg til to eller flere sett med mål for å se hvilket som koster minst.",
+    "standardVariant": "Standardmål",
+    "insert": "Sett inn i kalkyle",
+    "insertVariants": "Sett inn varianter som kalkylevarianter",
+    "undoInsert": "Kostnadsoppskrift: {{name}}",
+    "undoInsertVariants": "Kostnadsoppskrift: {{name}}, {{count}} varianter"
   }
 }

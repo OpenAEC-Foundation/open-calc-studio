@@ -8,7 +8,8 @@
  * rekent het rapport precies zoals het grid, zonder tweede rekenkern in Rust.
  */
 import type { CostItem, MeasurementColumn, MeasurementLine } from '@/types/costModel';
-import { MEASUREMENT_DECIMALS, lineValue, measurementSum, quantityMatchesLines, subtotalValue } from './measurementLines';
+import { MEASUREMENT_DECIMALS, isSurchargeLine, lineValue, measurementSum, quantityMatchesLines, subtotalValue } from './measurementLines';
+import { decimalSeparator } from '@/utils/formatting';
 import { shapeOfLine, type MeasurementShapeKey } from './measurementShapes';
 
 export interface MeasurementSheetLine {
@@ -51,13 +52,14 @@ export type MeasurementSheetEntry =
     lines: MeasurementSheetLine[];
   };
 
-function sheetLine(lines: readonly MeasurementLine[], index: number, decimals: number, columns: readonly MeasurementColumn[]): MeasurementSheetLine {
+function sheetLine(lines: readonly MeasurementLine[], index: number, decimals: number, columns: readonly MeasurementColumn[], decimalMark: string): MeasurementSheetLine {
   const line = lines[index];
   const extras = line.subtotal ? [] : columns
     .map((c) => ({ name: c.name, value: line.extra?.[c.key] }))
     .filter((e): e is { name: string; value: number } => e.value != null && Number.isFinite(e.value));
   return {
-    description: line.description ?? '',
+    // Een toeslagregel (#198) noemt zijn percentage; aantal × lengte staan er als gewone getallen.
+    description: isSurchargeLine(line) ? `${line.description ?? ''} (${String(line.surcharge).replace('.', decimalMark)} %)`.trim() : line.description ?? '',
     count: line.count ?? null,
     length: line.length ?? null,
     width: line.width ?? null,
@@ -70,12 +72,18 @@ function sheetLine(lines: readonly MeasurementLine[], index: number, decimals: n
   };
 }
 
+/** De meetregels van één post zoals de afmetingenstaat ze toont (ook voor de Spaanse projectdocumenten, #161). */
+export function measurementSheetLines(item: CostItem, decimals: number = MEASUREMENT_DECIMALS, decimalMark: ',' | '.' = decimalSeparator()): MeasurementSheetLine[] {
+  const lines = item.measurementLines ?? [];
+  return lines.map((_, index) => sheetLine(lines, index, decimals, item.measurementColumns ?? [], decimalMark));
+}
+
 /**
  * De afmetingenstaat van `items` (in documentvolgorde, al gefilterd op de
  * gekozen variant): alleen posten met meetregels, elk voorafgegaan door de
  * hoofdstukken erboven die nog niet getoond zijn.
  */
-export function buildMeasurementSheet(items: readonly CostItem[], decimals: number = MEASUREMENT_DECIMALS): MeasurementSheetEntry[] {
+export function buildMeasurementSheet(items: readonly CostItem[], decimals: number = MEASUREMENT_DECIMALS, decimalMark: ',' | '.' = decimalSeparator()): MeasurementSheetEntry[] {
   const byId = new Map(items.map((item) => [item.id, item]));
   const shownChapters = new Set<string>();
   const entries: MeasurementSheetEntry[] = [];
@@ -120,7 +128,7 @@ export function buildMeasurementSheet(items: readonly CostItem[], decimals: numb
       sum: measurementSum(lines, decimals),
       quantityMatches: quantityMatchesLines(item, decimals),
       decimals,
-      lines: lines.map((_, index) => sheetLine(lines, index, decimals, item.measurementColumns ?? [])),
+      lines: measurementSheetLines(item, decimals, decimalMark),
     });
   }
   return entries;

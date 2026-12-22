@@ -12,7 +12,7 @@ import { normalizeMeasurementDecimals } from '../measurement/measurementLines';
  * verplaats-/invoeglogica lezen de array sequentieel en zijn alleen correct
  * als deze volgorde klopt. Importeurs en de MCP-bridge voegen items echter
  * plat (achteraan) toe; daarom normaliseert recalculateItems de volgorde bij
- * elke herberekening.
+ * elke herberekening waarin die niet al klopt (zie isCanonicalItemOrder).
  *
  * Regels:
  * - sibling-volgorde = bestaande relatieve array-volgorde (stabiel; respecteert
@@ -66,6 +66,44 @@ export function normalizeItemOrder(items: CostItem[]): CostItem[] {
   return [...ordered, ...staart];
 }
 
+/**
+ * Staat de lijst al in de canonieke volgorde, met kloppende `depth` en
+ * `sortOrder`? Dan verandert `normalizeItemOrder` er niets aan en kan
+ * `recalculateItems` het hergroeperen overslaan (knownbug 227): de meeste
+ * bewerkingen wijzigen een waarde, niet de structuur.
+ *
+ * Eén doorloop met de keten van open ouders. Bij twijfel `false` (wees, kring,
+ * dubbele id, staartregel niet achteraan, ontbrekende parentId): dan
+ * normaliseert de aanroeper gewoon, dus `false` is altijd veilig.
+ */
+export function isCanonicalItemOrder(items: CostItem[]): boolean {
+  const openIds: string[] = [];
+  // Aantal al geziene kinderen per open ouder; index 0 is het hoogste niveau.
+  const childCounts: number[] = [0];
+  const seen = new Set<string>();
+  let inStaart = false;
+  for (const item of items) {
+    if (item.parentId === undefined) return false;
+    if (isStagartRowType(item.rowType)) { inStaart = true; continue; }
+    if (inStaart) return false;
+    if (seen.has(item.id)) return false;
+    seen.add(item.id);
+    if (item.parentId === null) {
+      openIds.length = 0;
+    } else {
+      while (openIds.length > 0 && openIds[openIds.length - 1] !== item.parentId) openIds.pop();
+      if (openIds.length === 0) return false;
+    }
+    const depth = openIds.length;
+    childCounts.length = depth + 1;
+    if (item.depth !== depth || item.sortOrder !== childCounts[depth]) return false;
+    childCounts[depth]++;
+    openIds.push(item.id);
+    childCounts.push(0);
+  }
+  return true;
+}
+
 /** Uurtarieven als het schema er (nog) geen heeft, zoals een nieuwe begroting. */
 export const DEFAULT_TARIEVEN: Readonly<Record<string, number>> = Object.freeze({ A: 64, B: 43, C: 82 });
 
@@ -96,7 +134,10 @@ export function recalculateItems(
   const rounding = normalizePriceRounding(priceRounding);
   // Meetregels met verwijzingen (#45) eerst: die kunnen hoeveelheden veranderen.
   const resolved = resolveMeasurementReferences(items, normalizeMeasurementDecimals(measurementDecimals));
-  const result = normalizeItemOrder(resolved.map(item => ({ ...item })));
+  // Altijd kopieën: de stappen hieronder schrijven in de posten. De volgorde
+  // alleen opnieuw opbouwen als die niet al klopt (knownbug 227).
+  const copies = resolved.map(item => ({ ...item }));
+  const result = isCanonicalItemOrder(copies) ? copies : normalizeItemOrder(copies);
 
   // Recompute laborPrice from tariefGroep + tarieven when tarieven are provided.
   // Alleen voor regels mét een productienorm: laborPrice = norm ÷ capaciteit ×
@@ -642,8 +683,13 @@ export function computeStaartItemBreakdowns(items: CostItem[]): CostItem[] {
 
     switch (item.rowType) {
       case 'staart_ak_oa': {
-        const v = running.onderaanneming * pct;
-        bd = { ...bd, onderaanneming: v, bedrag: running.onderaanneming, subtotaal: v };
+        // Standaard alleen over de onderaanneming. Alleen op uitdrukkelijke keuze
+        // ('cumulatief') tellen de bedragen van de opslagen erboven mee.
+        const base = item.staartBasis === 'cumulatief'
+          ? kostprijs.onderaanneming + (cumulative - totaalKolommen)
+          : running.onderaanneming;
+        const v = base * pct;
+        bd = { ...bd, onderaanneming: v, bedrag: base, subtotaal: v };
         running.onderaanneming += v;
         cumulative += v;
         bd.totaal = cumulative;
@@ -852,17 +898,19 @@ export function getStaartBreakdown(items: CostItem[]): StaartBreakdown {
   let btwAmount = 0, btwPercentage = 0, btwGrondslag = 0;
   let btwLaagAmount = 0, btwLaagPercentage = 0, btwLaagGrondslag = 0;
 
+  // Amounts add up: an estimate can hold more than one markup of a kind
+  // (#189, own markups are staart_ukk and staart_wr rows). The percentage is the last one's.
   for (const item of items) {
-    if (item.rowType === 'staart_ukk') { ukkAmount = item.total; ukkPercentage = item.staartPercentage ?? 0; }
-    if (item.rowType === 'staart_ak') { akAmount = item.total; akPercentage = item.staartPercentage ?? 0; }
-    if (item.rowType === 'staart_wr') { wrAmount = item.total; wrPercentage = item.staartPercentage ?? 0; }
-    if (item.rowType === 'staart_ak_oa') { akOaAmount = item.total; akOaPercentage = item.staartPercentage ?? 0; }
-    if (item.rowType === 'staart_abk') { abkAmount = item.total; abkPercentage = item.staartPercentage ?? 0; }
-    if (item.rowType === 'staart_garanties') { garantiesAmount = item.total; garantiesPercentage = item.staartPercentage ?? 0; }
-    if (item.rowType === 'staart_wvpm') { wvpmAmount = item.total; wvpmPercentage = item.staartPercentage ?? 0; }
-    if (item.rowType === 'staart_risico') { risicoAmount = item.total; risicoPercentage = item.staartPercentage ?? 0; }
-    if (item.rowType === 'staart_winst') { winstAmount = item.total; winstPercentage = item.staartPercentage ?? 0; }
-    if (item.rowType === 'staart_verzekering') { verzekeringAmount = item.total; verzekeringPercentage = item.staartPercentage ?? 0; }
+    if (item.rowType === 'staart_ukk') { ukkAmount += item.total; ukkPercentage = item.staartPercentage ?? 0; }
+    if (item.rowType === 'staart_ak') { akAmount += item.total; akPercentage = item.staartPercentage ?? 0; }
+    if (item.rowType === 'staart_wr') { wrAmount += item.total; wrPercentage = item.staartPercentage ?? 0; }
+    if (item.rowType === 'staart_ak_oa') { akOaAmount += item.total; akOaPercentage = item.staartPercentage ?? 0; }
+    if (item.rowType === 'staart_abk') { abkAmount += item.total; abkPercentage = item.staartPercentage ?? 0; }
+    if (item.rowType === 'staart_garanties') { garantiesAmount += item.total; garantiesPercentage = item.staartPercentage ?? 0; }
+    if (item.rowType === 'staart_wvpm') { wvpmAmount += item.total; wvpmPercentage = item.staartPercentage ?? 0; }
+    if (item.rowType === 'staart_risico') { risicoAmount += item.total; risicoPercentage = item.staartPercentage ?? 0; }
+    if (item.rowType === 'staart_winst') { winstAmount += item.total; winstPercentage = item.staartPercentage ?? 0; }
+    if (item.rowType === 'staart_verzekering') { verzekeringAmount += item.total; verzekeringPercentage = item.staartPercentage ?? 0; }
     if (item.rowType === 'staart_btw') { btwAmount = item.total; btwPercentage = item.staartPercentage ?? 0; btwGrondslag = item.staartItemBreakdown?.bedrag ?? 0; }
     if (item.rowType === 'staart_btw_laag') { btwLaagAmount = item.total; btwLaagPercentage = item.staartPercentage ?? 0; btwLaagGrondslag = item.staartItemBreakdown?.bedrag ?? 0; }
     if (item.rowType === 'staart_afronding') { afronding = item.total; }

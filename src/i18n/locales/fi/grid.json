@@ -1,5 +1,13 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (jakaja UI-1:stä)",
+    "dropDivisor": "Tämä rivi laskee arvolla {{norm}} ÷ {{cap}} = {{shown}} / {{unit}}. Jakaja {{cap}} tulee UI-1:stä. Uudella luvulla jakaja poistuu ja arvoksi tulee {{typed}} / {{unit}}. Jatketaanko?"
+  },
+  "hourLine": {
+    "priceBecomesRate": "Tämän rivin hinta oli {{price}}. Tuntityönä tuntipalkasta ({{rate}} tunnilta) tulee hinta, ja {{column}} on 1. Jatketaanko?",
+    "missingNorm": "Anna, montako tuntia yksikköä {{unit}} kohti. Vasta silloin tuntipalkka lasketaan mukaan."
+  },
   "sumBar": {
     "label": "Laskelma",
     "hours": "{{n}} h",
@@ -31,7 +39,7 @@
     "hoeveelheid": "Määrä",
     "unit": "Yksikkö",
     "unitShort": "Yks.",
-    "verrekenbaar": "Vel.",
+    "verrekenbaar": "Veloitettavuus",
     "stelpostShort": "V",
     "normUnitPrice": "Hinta/panos",
     "price": "Hinta",
@@ -40,7 +48,7 @@
     "total": "Yhteensä",
     "chapterCode": "Luku",
     "paragraph": "Kohta",
-    "norm": "Normi",
+    "perUnit": "Yksikköä kohti",
     "hours": "Tunnit",
     "tarief": "Tuntipalkka",
     "labour": "Työ",
@@ -70,7 +78,7 @@
     "chapterCode": "lk",
     "paragraph": "koh",
     "price": "hinta",
-    "norm": "normi",
+    "perUnit": "/yks",
     "hours": "tnt",
     "tarief": "palkka",
     "labour": "työ",
@@ -95,8 +103,8 @@
     "total": "Summa (summa)\nrivi: = yks.h\nseurantanimike: Σ rivien summa\nkustannusnimike: Σ seurantanimikkeiden summa\nluku: Σ alanimikkeiden summa",
     "chapterCode": "Luvun numero",
     "paragraph": "Kohdan numero",
-    "wpPrice": "Hinta per yksikkö / panos",
-    "wpNorm": "Tuotantonormi",
+    "wpPrice": "Hinta per yksikkö / panos; tuntipalkkarivillä: tuntipalkka",
+    "wpNorm": "Yksikköä kohti (normi)\nTunnit tai kulutus rivin yksikköä kohti",
     "wpHours": "Tunnit (laskettu: lkm × normi)",
     "wpTarief": "Tuntipalkka: ryhmä A, B tai C (taksa kohdassa Tunnit ja lisät) tai kirjoita oma summa tunnilta",
     "wpLabour": "Työkustannukset\nRivien summa, joilla resourceType=arbeid",
@@ -241,7 +249,18 @@
     "roundingOff": "ei",
     "roundingCustom": "oma",
     "hoursAllFixed": "Kaikki tämän luvun tunnit ({{fixed}}) ovat kiinteitä: niillä ei ole normia, joten niitä ei skaalata. Muuta tunnit itse riveillä.",
-    "hoursBelowFixed": "Tässä luvussa on jo {{fixed}} tuntia ilman normia (esim. yksikkö h omalla tuntipalkalla). Niitä ei skaalata, joten kirjoita vähintään {{fixed}}."
+    "hoursBelowFixed": "Tässä luvussa on jo {{fixed}} tuntia ilman normia (esim. yksikkö h omalla tuntipalkalla). Niitä ei skaalata, joten kirjoita vähintään {{fixed}}.",
+    "dragTitle": "Vedä tai nuolinäppäimet: muuta järjestystä",
+    "nameTitle": "Lisän nimi",
+    "baseTitle": "Mistä tämä lisä lasketaan",
+    "addMarkup": "Lisää lisä",
+    "removeMarkup": "Poista lisä",
+    "newMarkup": "Uusi lisä",
+    "baseWithAbove": "Yllä olevien lisien kanssa",
+    "addMarkupDirect": "Lisä: Välittömät kustannukset",
+    "addMarkupCostPrice": "Lisä: Omakustannushinta",
+    "baseOwnCosts": "Välittömät kustannukset (− Aliurakointi, Varaukset)",
+    "baseWithoutAbove": "Ilman yllä olevia lisiä"
   },
   "undo": {
     "labourLine": "Lisää työrivi",
@@ -265,7 +284,10 @@
     "vatBaseSet": "Aseta {{taxName, tax:alv}}-peruste",
     "finalAmountSet": "Aseta lopullinen summa",
     "roundingStep": "Pyöristystarkkuus",
-    "measurementLines": "Muokkaa mittarivejä"
+    "measurementLines": "Muokkaa mittarivejä",
+    "markupName": "Lisän nimi",
+    "markupBase": "Lisän peruste",
+    "markupOrder": "Lisien järjestys"
   },
   "pdfLinkMissing": "PDF-lähdemittaus puuttuu; viimeinen tunnettu määrä säilytetään. Linkitä mittaus uudelleen.",
   "measurement": {
@@ -299,9 +321,15 @@
     "expressionHint": "Kirjoita =a*b*c/2 rivikaavaksi: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Rivikaava {{expression}}, koskee myös alla olevia rivejä. Muuta napsauttamalla; tyhjennä poistaaksesi.",
     "expressionContinued": "Sama rivikaava kuin yllä: {{expression}}. Napsauta muuttaaksesi sitä tästä rivistä alkaen.",
-    "shape": "Muoto",
-    "shapeChoose": "Valitse muoto",
+    "shape": "Rivityyppi",
+    "shapeChoose": "Valitse rivityyppi",
     "shapeStandard": "Vakio",
+    "surcharge": "Lisä %",
+    "surchargeFormula": "% yllä olevista riveistä",
+    "surchargeName": "Lisä",
+    "surchargeOf": "summasta {{base}}",
+    "surchargeZero": "Yllä oleva summa on 0",
+    "surchargeBase": "Yllä olevien tavallisten rivien summa",
     "shapeNote": "Jokainen muoto kerrotaan määrällä. ø on halkaisija: syötä se sarakkeeseen {{length}}.",
     "shapeWrongUnit": "Antaa {{unit}}; tämä nimike on yksikössä {{postUnit}}",
     "shapeUnitConfirm": "Tämä nimike on yksikössä {{from}}. {{shape}} antaa {{to}}. Vaihdetaanko yksiköksi {{to}}? Tarkista sen jälkeen hinta.",

@@ -113,5 +113,34 @@
       "luecken_other": "{{count}} آیتم دارای جاهای خالی برای تکمیل هستند (Ausschreiber-/Bieterlücken)؛ در یادداشت‌ها به صورت ____ نمایش داده می‌شوند."
     },
     "plannerTitle": "وارد شده از Open Planner Studio"
+  },
+  "costRecipe": {
+    "title": "دستور هزینه",
+    "recipes": "دستورها",
+    "builtIn": "همراه برنامه",
+    "own": "دستورهای شخصی",
+    "import": "ورودی…",
+    "export": "خروجی",
+    "remove": "حذف",
+    "dimensions": "ابعاد",
+    "breakdown": "ریز هزینه‌ها",
+    "total": "جمع",
+    "perUnit": "به ازای هر {{unit}}",
+    "hours": "ساعت‌ها",
+    "indicative": "مقدار راهنما: قیمت یا نرم کار از دستور، یا قیمت مرجع. قیمت خود را در کتابخانه قیمت برآورد وارد کنید.",
+    "otherCurrency": "قیمت‌های این دستور به {{recipe}} است و برآورد به {{estimate}}. قیمت‌های خود را وارد کنید.",
+    "variants": "گونه‌ها",
+    "addVariant": "افزودن این ابعاد به‌عنوان گونه",
+    "variant": "گونه",
+    "difference": "تفاوت",
+    "cheapest": "ارزان‌ترین",
+    "invalid": "نامعتبر",
+    "removeVariant": "حذف گونه {{name}}",
+    "variantsHint": "دو یا چند مجموعه ابعاد اضافه کنید تا ببینید کدام کمترین هزینه را دارد.",
+    "standardVariant": "ابعاد استاندارد",
+    "insert": "قرار دادن در برآورد",
+    "insertVariants": "قرار دادن گونه‌ها به‌عنوان گونه‌های برآورد",
+    "undoInsert": "دستور هزینه: {{name}}",
+    "undoInsertVariants": "دستور هزینه: {{name}}، {{count}} گونه"
   }
 }

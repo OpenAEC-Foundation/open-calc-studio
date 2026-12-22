@@ -39,3 +39,15 @@ it('keeps edits made while a save was pending dirty, even after a tab switch', (
   s.updateItem(chapter, 'description', 'New edit'); s.addDocument({ fileName: 'Other' });
   expect(documentChangedSince(useAppStore.getState(), 'save-doc', saved)).toBe(true);
 });
+it('leaves an untouched sample out, but keeps other unmodified tabs and a sample that was edited or saved', () => {
+  const s = useAppStore.getState(); const names = () => captureRecovery('sample')?.documents.map(d => d.fileName);
+  s.addDocument({ id: 'own', fileName: 'Own' }); s.addDocument({ id: 'open', fileName: 'Open' });
+  s.addDocument({ id: 'sample', fileName: 'Sample', untouchedSample: true });
+  expect(names()).toBeUndefined();
+  s.updateDocument('own', { isModified: true });
+  expect(names()).toEqual(['Own', 'Open']); expect(captureRecovery('sample')!.activeIndex).toBe(0); // the sample itself is the active tab
+  s.addChapter(null);
+  expect(names()).toEqual(['Own', 'Open', 'Sample']); expect(captureRecovery('sample')!.activeIndex).toBe(2);
+  s.updateDocument('sample', { isModified: false }); // saved: from now on somebody's own estimate
+  expect(names()).toEqual(['Own', 'Open', 'Sample']);
+});

@@ -8,6 +8,7 @@ mod staart;
 pub mod measurements;
 pub mod progress;
 pub mod certificate;
+pub mod project_document;
 
 use serde::Deserialize;
 use std::collections::HashMap;
@@ -40,6 +41,11 @@ pub struct ReportRequest {
     /// (€ 1.234,56 en DD-MM-JJJJ).
     #[serde(default)]
     pub number_format: NumberFormat,
+    /// Rapporttaal als taalcode ("nl", "ar", "pt-BR"). De Typst-sjablonen
+    /// zetten er de taal en daarmee de leesrichting mee (rechts-naar-links
+    /// voor ar, fa, ur en he). Afwezig = Nederlands.
+    #[serde(default)]
+    pub language: Option<String>,
     /// Afmetingenstaat (#45), door de app uitgerekend; alleen bij
     /// `report_view == "afmetingenstaat"`. Zie measurements.rs.
     #[serde(default)]
@@ -52,6 +58,11 @@ pub struct ReportRequest {
     /// `report_view == "termijnstaat"`. Zie certificate.rs.
     #[serde(default)]
     pub payment_certificate: Option<certificate::PaymentCertificate>,
+    /// Spaans projectdocument (#161), door de app opgebouwd; alleen bij de
+    /// views presupuestoMediciones, cuadroPrecios1 en cuadroPrecios2. Zie
+    /// project_document.rs.
+    #[serde(default)]
+    pub project_document: Option<project_document::ProjectDocument>,
 }
 
 impl ReportRequest {
@@ -70,11 +81,27 @@ impl ReportRequest {
         unit_label(&self.labels, code)
     }
 
+    /// Taalcode voor Typst (`text(lang: …)`): het eerste deel van de
+    /// rapporttaal, in kleine letters. Typst leidt de leesrichting af uit de
+    /// taal. Geen (geldige) taal = "nl", zoals de standaardteksten.
+    pub fn typst_lang(&self) -> String {
+        let base = self.language.as_deref().unwrap_or("").split(['-', '_']).next().unwrap_or("").to_ascii_lowercase();
+        if (2..=3).contains(&base.len()) && base.chars().all(|c| c.is_ascii_lowercase()) {
+            base
+        } else {
+            "nl".to_string()
+        }
+    }
+
     /// Of `item` als rij in de rapporttabel komt. Met "alleen
-    /// hoofdstuktotalen" alleen hoofdstukken; de staartberekening gebruikt
-    /// altijd alle regels (kostprijskolommen, btw-markering).
+    /// hoofdstuktotalen" alleen hoofdstukken, plus losse regels zonder
+    /// hoofdstuk (die tellen in het totaal en horen dus zichtbaar te zijn);
+    /// de staartberekening gebruikt altijd alle regels (kostprijskolommen,
+    /// btw-markering).
     pub fn shows_row(&self, item: &CostItem) -> bool {
-        !self.schedule.report_chapter_totals_only.unwrap_or(false) || item.row_type == "chapter"
+        !self.schedule.report_chapter_totals_only.unwrap_or(false)
+            || item.row_type == "chapter"
+            || item.parent_id.is_none()
     }
 }
 
@@ -275,6 +302,10 @@ pub struct CostItem {
     /// Alleen op staart_afronding: aanneemsom-doelbedrag (vaste sluitpost).
     #[serde(default)]
     pub staart_doelbedrag: Option<f64>,
+    /// Alleen op staart_afronding: handmatig vast afrondingsbedrag; gaat
+    /// vóór het doelbedrag (zoals in de app).
+    #[serde(default)]
+    pub staart_vast_bedrag: Option<f64>,
     /// Alleen op staart_btw_laag: grondslag (excl. btw) voor het lage tarief.
     #[serde(default)]
     pub staart_btw_basis: Option<f64>,
@@ -478,35 +509,46 @@ pub struct OfferteProjectInfo {
     pub bouwmethode: String,
 }
 
-#[tauri::command]
-pub fn generate_pdf_report(request: ReportRequest, output_path: String) -> Result<(), String> {
-    generator::generate(&request, &output_path).map_err(|e| e.to_string())
+/// Draai rapportwerk op een achtergrondthread. Een synchroon command loopt
+/// op de hoofdthread en bevriest het venster zolang het rapport rekent.
+async fn off_main_thread<T: Send + 'static>(
+    work: impl FnOnce() -> Result<T, String> + Send + 'static,
+) -> Result<T, String> {
+    tauri::async_runtime::spawn_blocking(work).await.map_err(|e| e.to_string())?
 }
 
 #[tauri::command]
-pub fn generate_pdf_preview(request: ReportRequest) -> Result<Vec<u8>, String> {
-    generator::generate_bytes(&request)
+pub async fn generate_pdf_report(request: ReportRequest, output_path: String) -> Result<(), String> {
+    off_main_thread(move || generator::generate(&request, &output_path)).await
 }
 
 #[tauri::command]
-pub fn generate_ibis_report(request: ReportRequest, output_path: String) -> Result<(), String> {
-    let pdf = ibis::generate_ibis_typst(&request)?;
-    std::fs::write(std::path::Path::new(&output_path), pdf).map_err(|e| e.to_string())
+pub async fn generate_pdf_preview(request: ReportRequest) -> Result<Vec<u8>, String> {
+    off_main_thread(move || generator::generate_bytes(&request)).await
 }
 
 #[tauri::command]
-pub fn generate_ibis_preview(request: ReportRequest) -> Result<Vec<u8>, String> {
-    ibis::generate_ibis_typst(&request)
+pub async fn generate_ibis_report(request: ReportRequest, output_path: String) -> Result<(), String> {
+    off_main_thread(move || {
+        let pdf = ibis::generate_ibis_typst(&request)?;
+        std::fs::write(std::path::Path::new(&output_path), pdf).map_err(|e| e.to_string())
+    })
+    .await
 }
 
 #[tauri::command]
-pub fn generate_offerte_pdf(request: OfferteReportRequest, output_path: String) -> Result<(), String> {
-    offerte::generate(&request, &output_path).map_err(|e| e.to_string())
+pub async fn generate_ibis_preview(request: ReportRequest) -> Result<Vec<u8>, String> {
+    off_main_thread(move || ibis::generate_ibis_typst(&request)).await
 }
 
 #[tauri::command]
-pub fn generate_offerte_preview(request: OfferteReportRequest) -> Result<Vec<u8>, String> {
-    offerte::generate_bytes(&request).map_err(|e| e.to_string())
+pub async fn generate_offerte_pdf(request: OfferteReportRequest, output_path: String) -> Result<(), String> {
+    off_main_thread(move || offerte::generate(&request, &output_path)).await
+}
+
+#[tauri::command]
+pub async fn generate_offerte_preview(request: OfferteReportRequest) -> Result<Vec<u8>, String> {
+    off_main_thread(move || offerte::generate_bytes(&request)).await
 }
 
 /// Directe kosten (excl. staart) onder het lage btw-tarief, op basis van de
@@ -595,6 +637,35 @@ mod label_tests {
         en.insert("totals.empty".to_string(), String::new());
         assert_eq!(label(&en, "totals.totalExclVat", "Totaal excl. BTW"), "Total excl. VAT");
         assert_eq!(label(&en, "totals.empty", "Leeg"), "Leeg");
+    }
+
+    #[test]
+    fn typst_lang_is_het_eerste_deel_van_de_rapporttaal() {
+        let mut req: ReportRequest = serde_json::from_value(serde_json::json!({
+            "schedule": { "name": "Test" }, "items": [], "reportView": "bouw1"
+        }))
+        .unwrap();
+        assert_eq!(req.typst_lang(), "nl");
+        for (language, expected) in [("ar", "ar"), ("pt-BR", "pt"), ("zh-TW", "zh"), ("HE", "he"), ("", "nl"), ("x", "nl"), ("e1", "nl")] {
+            req.language = Some(language.to_string());
+            assert_eq!(req.typst_lang(), expected, "{language}");
+        }
+    }
+
+    #[test]
+    fn losse_regel_zonder_hoofdstuk_blijft_bij_alleen_hoofdstuktotalen() {
+        let req: ReportRequest = serde_json::from_value(serde_json::json!({
+            "schedule": { "name": "Test", "reportChapterTotalsOnly": true },
+            "items": [
+                { "id": "h", "rowType": "chapter", "parentId": null, "total": 1000.0 },
+                { "id": "p", "rowType": "begrotingspost", "parentId": "h", "total": 1000.0 },
+                { "id": "los", "rowType": "begrotingspost", "parentId": null, "total": 500.0 }
+            ],
+            "reportView": "hoofdaanneming"
+        }))
+        .unwrap();
+        let shown: Vec<&str> = req.items.iter().filter(|i| req.shows_row(i)).map(|i| i.id.as_str()).collect();
+        assert_eq!(shown, ["h", "los"]);
     }
 
     #[test]

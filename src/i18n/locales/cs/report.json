@@ -217,5 +217,15 @@
     "totalOffer": "Tyto práce můžeme provést za: {{amount}}",
     "inclVatNote": "Tato částka zahrnuje {{taxName, tax:DPH}} ({{rate}}).",
     "inclVatNoteMixed": "Tato částka zahrnuje {{taxName, tax:DPH}}."
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "Rozpočet s výkazem výměr",
+    "cuadroPrecios1": "Ceník č. 1",
+    "cuadroPrecios2": "Ceník č. 2",
+    "partial": "Dílčí výsledek",
+    "chapterTotal": "Celkem {{name}}",
+    "total": "Celkem přímé náklady",
+    "rest": "Ostatní náklady",
+    "itemTotal": "Celkem položka"
   }
 }

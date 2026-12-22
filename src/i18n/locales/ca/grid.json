@@ -1,5 +1,13 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (divisor d'UI-1)",
+    "dropDivisor": "Aquesta línia calcula amb {{norm}} ÷ {{cap}} = {{shown}} per {{unit}}. El divisor {{cap}} ve d'UI-1. Amb el nou número el divisor desapareix i passa a {{typed}} per {{unit}}. Voleu continuar?"
+  },
+  "hourLine": {
+    "priceBecomesRate": "Aquesta línia tenia preu {{price}}. Com a mà d’obra en hores, el sou per hora ({{rate}} per hora) passa a ser el preu, i {{column}} passa a 1. Voleu continuar?",
+    "missingNorm": "Indiqueu quantes hores per {{unit}}. Només llavors compta el sou per hora."
+  },
   "sumBar": {
     "label": "Càlcul",
     "hours": "{{n}} h",
@@ -31,7 +39,7 @@
     "hoeveelheid": "Amidament",
     "unit": "Unitat",
     "unitShort": "U.",
-    "verrekenbaar": "Abon.",
+    "verrekenbaar": "Abonabilitat",
     "stelpostShort": "A",
     "normUnitPrice": "Preu/recurs",
     "price": "Preu",
@@ -40,7 +48,7 @@
     "total": "Total",
     "chapterCode": "Cap.",
     "paragraph": "Apartat",
-    "norm": "Rendim.",
+    "perUnit": "Per unitat",
     "hours": "Hores",
     "tarief": "Sou/hora",
     "labour": "Mà d'obra",
@@ -70,7 +78,7 @@
     "chapterCode": "cap",
     "paragraph": "apt",
     "price": "preu",
-    "norm": "rend",
+    "perUnit": "p/u",
     "hours": "h",
     "tarief": "sou/h",
     "labour": "m.o.",
@@ -95,8 +103,8 @@
     "total": "Import (imp)\nlínia: = pr.uni\npartida de control: Σ import de les línies\npartida: Σ import de les partides de control\ncapítol: Σ import dels elements fills",
     "chapterCode": "Número de capítol",
     "paragraph": "Número d'apartat",
-    "wpPrice": "Preu per unitat / recurs",
-    "wpNorm": "Rendiment",
+    "wpPrice": "Preu per unitat / recurs; en una línia amb sou per hora: el sou per hora",
+    "wpNorm": "Per unitat (rendiment)\nHores o consum per unitat de la línia",
     "wpHours": "Hores (calculades: quant × rend)",
     "wpTarief": "Sou per hora: grup A, B o C (tarifa a Hores i recàrrecs), o escriu el teu propi import per hora",
     "wpLabour": "Cost de mà d'obra\nSuma de les línies amb resourceType=arbeid",
@@ -241,7 +249,18 @@
     "roundingOff": "cap",
     "roundingCustom": "propi",
     "hoursAllFixed": "Totes les hores d’aquest capítol ({{fixed}}) són fixes: no tenen norma, per tant no s’escalen. Canvieu les hores a les mateixes línies.",
-    "hoursBelowFixed": "Aquest capítol ja té {{fixed}} hores sense norma (per exemple unitat h amb sou propi). No s’escalen, així que escriviu com a mínim {{fixed}}."
+    "hoursBelowFixed": "Aquest capítol ja té {{fixed}} hores sense norma (per exemple unitat h amb sou propi). No s’escalen, així que escriviu com a mínim {{fixed}}.",
+    "dragTitle": "Arrossega o fletxes: canvia l'ordre",
+    "nameTitle": "Nom del recàrrec",
+    "baseTitle": "Sobre què es calcula aquest recàrrec",
+    "addMarkup": "Afegeix recàrrec",
+    "removeMarkup": "Elimina recàrrec",
+    "newMarkup": "Nou recàrrec",
+    "baseWithAbove": "Amb recàrrecs anteriors",
+    "addMarkupDirect": "Recàrrec sobre costos directes",
+    "addMarkupCostPrice": "Recàrrec sobre preu de cost",
+    "baseOwnCosts": "Costos directes sense subcontractació ni partides provisionals",
+    "baseWithoutAbove": "Sense recàrrecs anteriors"
   },
   "undo": {
     "labourLine": "Afegeix una línia de mà d'obra",
@@ -265,7 +284,10 @@
     "vatBaseSet": "Definició de la base de l'{{taxName, tax:IVA}}",
     "finalAmountSet": "Definició de l'import final",
     "roundingStep": "Esglaó d'arrodoniment",
-    "measurementLines": "Edita les línies d'amidament"
+    "measurementLines": "Edita les línies d'amidament",
+    "markupName": "Nom del recàrrec",
+    "markupBase": "Base del recàrrec",
+    "markupOrder": "Ordre dels recàrrecs"
   },
   "pdfLinkMissing": "Falta l'amidament d'origen del PDF; es conserva el darrer amidament conegut. Torneu a enllaçar l'amidament.",
   "measurement": {
@@ -299,9 +321,15 @@
     "expressionHint": "Escriviu =a*b*c/2 per a una fórmula de línia: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Fórmula de línia {{expression}}, també per a les línies de sota. Feu clic per canviar-la; deixeu-la buida per treure-la.",
     "expressionContinued": "Mateixa fórmula de línia que a dalt: {{expression}}. Feu clic per canviar-la des d’aquesta línia.",
-    "shape": "Forma",
-    "shapeChoose": "Tria una forma",
+    "shape": "Tipus de línia",
+    "shapeChoose": "Tria el tipus de línia",
     "shapeStandard": "Estàndard",
+    "surcharge": "Recàrrec %",
+    "surchargeFormula": "% de les línies anteriors",
+    "surchargeName": "Recàrrec",
+    "surchargeOf": "de {{base}}",
+    "surchargeZero": "La suma anterior és 0",
+    "surchargeBase": "Suma de les línies normals anteriors",
     "shapeNote": "Cada forma es multiplica per la quantitat. ø és el diàmetre: introduïu-lo a {{length}}.",
     "shapeWrongUnit": "Dona {{unit}}; aquesta partida és en {{postUnit}}",
     "shapeUnitConfirm": "Aquesta partida és en {{from}}. {{shape}} dona {{to}}. Voleu canviar la unitat a {{to}}? Reviseu després el preu.",

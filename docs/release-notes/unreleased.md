@@ -1,6 +1,180 @@
 # Open Calc Studio — releasehistorie en voorbereiding
 
-Volledige release-informatie: [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46.1.md) · [2026.46.0](v2026.46.0.md).
+Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46.1.md) · [2026.46.0](v2026.46.0.md).
+
+## Nog niet uitgebracht
+
+- **GAEB-aanbieding (.x84)** (#197): op een geïmporteerd Duits X83-bestek
+  schrijf je nu je eigen geprijsde aanbieding, via **Exporteren → GAEB-aanbieding
+  (.x84)** en in de MCP-server als `export_gaeb_x84`. De aanbieding houdt de
+  positienummers, ID's, volgorde en indeling van het bestek; opslagen worden over
+  de eenheidsprijzen verdeeld; alternatieven, Bedarfspositionen ohne GB en
+  vervallen posten tellen niet mee in het totaal. Een venster vraagt de
+  inschrijver (naam en adres) en bewaart die bij de bedrijfsgegevens. Het X83
+  gaat daarvoor mee in het begrotingsbestand. Een OZ-index (bv. `0030A`) komt
+  bij de import nu ook in de code. De import meldt welke posten alternatieven of
+  stelposten zijn: in de begroting tellen ze (nog) mee in het totaal.
+  Een GAEB-import krijgt de opslagregels van een nieuwe begroting (op 0 %, in
+  te vullen) en de Duitse btw; voorheen had zo'n begroting geen opslagregels.
+- **Bedrijfsgegevens** (vervolg op #197): je eigen bedrijf (naam, adres, postcode,
+  plaats, telefoon, e-mail) vul je één keer in onder **Voorkeuren → Bedrijf**; elke
+  nieuwe begroting start ermee. Per begroting pas je het aan in het ingeklapte
+  blok **Jouw bedrijf** in **Projectgegevens**; dat wordt ook onthouden (uit
+  te zetten in Voorkeuren). Postcode en plaats zijn nu
+  aparte velden. De GAEB-aanbieding vraagt alleen nog "klopt dit?" met
+  **Wijzigen** ernaast, tenzij er iets ontbreekt.
+- **Spaanse projectdocumenten** (#161): bij een begroting voor Spanje of Mexico
+  heeft het tabblad Rapportage de knop **Projectdocumenten** met *Presupuesto y
+  mediciones* (posten met lange omschrijving, meetregels en bedragen per
+  hoofdstuk), *Cuadro de precios nº 1* (eenheidsprijs in cijfers en in Spaanse
+  letters, pesos op de Mexicaanse manier) en *Cuadro de precios nº 2* (prijs
+  verdeeld over loon, materieel, materiaal en de rest). Als PDF in de
+  desktop-app en via de printfunctie in de browser.
+- **Spanje en Mexico** (#161): een begroting met een van deze landen verbergt de
+  kolom Verrekenbaarheid (V/A/N/F, voorheen "Verr.") in het raster en in de rapporten, want daar regelt het
+  contract dat voor alle posten tegelijk. Terughalen kan via het kolomkopmenu of
+  het vinkje in Rapportage. In het opslagenpaneel staat onder de grondslag
+  "Directe kosten" als een opslag over de directe kosten rekent in plaats van
+  over de regel erboven, zoals de Spaanse gastos generales en het beneficio
+  industrial.
+- **Kolom Verrekenbaarheid voluit:** in het raster (UI-1) heette de kolom met
+  V/A/N/F "Verr." en was hij zo smal dat je alleen "V…" zag. De kop staat nu
+  voluit, in elke taal, en de kolom is standaard breed genoeg.
+
+- **Kostenrecept, reparaties:** na **Varianten als begrotingsvarianten
+  zetten** haalt Ongedaan maken nu ook de gemaakte varianten weg. Een * staat
+  nu ook bij referentieprijzen uit de prijsbibliotheek en bij arbeidsnormen uit
+  het recept. Een maat buiten het bereik geeft geen tweede, onbegrijpelijke
+  fout meer. Exporteren opent in de desktop-app een opslaan-venster. Is de
+  begroting in een andere valuta dan het recept (euro), dan zegt het venster
+  dat. Het venster heeft de opbouw van de rest van de app gekregen (tabel met
+  dubbel onderstreept totaal, eenheden naast de maten, F1 opent de hulp).
+  De meegeleverde recepten en hun meldingen zijn in het Nederlands, en in elke
+  andere taal voorlopig in het Engels (voorheen altijd Nederlands met Engelse
+  meldingen). Een variant heet nu naar wat er anders is, bijvoorbeeld
+  "Balkhoogte 221 mm", of "Standaardmaten".
+
+## 2026.51.1: kostenrecepten, bekende fouten en rapporten
+
+- **Kostenrecept in de app:** de knop **Kostenrecept** op het tabblad Begroting
+  rekent de kosten van één bouwdeel uit zijn maten en zet het als post met
+  regels in de begroting. Sets maten zijn als varianten te vergelijken en als
+  begrotingsvarianten te zetten. Eigen recepten importeer en exporteer je als
+  JSON-bestand; hetzelfde bestand werkt in de library, de rekenservice en de
+  MCP-server. De dialoog toetst niet of een ontwerp constructief voldoet.
+- **Sneller bij grote begrotingen** (knownbugs 224 en 226): veel rijen tegelijk verwijderen, cellen leegmaken,
+  alles vervangen, opmaak of btw-tarief op een selectie en het bijwerken van gekoppelde hoeveelheden rekenen de
+  begroting nu één keer door in plaats van één keer per rij. Scrollen tekent alleen nog het grid opnieuw, niet
+  het lint, de statusbalk en de panelen.
+- **Export naar het externe databaseformaat (.calc):** de calculatiedatum is de
+  datum van vandaag (was soms weken verschoven). Mislukt het schrijven van een
+  regel, dan stopt de export met een melding en blijft een bestaand bestand
+  ongemoeid, in plaats van een onvolledig bestand als gelukt te melden. Het
+  valutaveld wordt gevuld voor euro en gulden.
+- **CUF-XML:** de staart (soort, omschrijving, percentage) en het soort middel
+  van een regel komen terug als je een eigen export opnieuw importeert.
+- **Import:** tekst op de plek van een getal (bijvoorbeeld "n.v.t." als prijs)
+  geeft nu ook bij BC3, DNC, inschrijfstaat, TradXML, RSX en het eigen
+  CUF-schema een melding in plaats van stil 0 te worden.
+- **Import uit het externe databaseformaat (.calc):** een staartregel met een
+  onbekend label geeft een melding in plaats van stil weg te vallen.
+- **Extensies:** een extensie-ZIP die streamend is ingepakt (met een data
+  descriptor) wordt nu gelezen.
+- **MCP-server (los):** `set_cell` en `set_cells_batch` lezen `6,66` en
+  `1.234,56` als getal, rekenen formules door en laten de opmaak van de cel
+  staan, zoals de app.
+- **Toegankelijkheid van het raster (knownbugs 199, 200):** het raster meldt
+  zich aan hulptechnologie als tabel met rijen, cellen, het aantal rijen en de
+  actieve cel; de editor draagt de kolomnaam. Het contextmenu opent met
+  Shift+F10 of de menutoets op de actieve rij. In het contextmenu, het
+  kolomkopmenu, het rijkleurmenu van een rekenblad en het menu van een
+  documenttabblad loop je met de pijltjes, Home en End; Escape sluit en zet de
+  focus terug.
+- **Lint (knownbug 202):** de lijsten bij Ongedaan maken en Inklappen openen
+  met de focus erin en werken met pijltjes en Escape; de knop "▾" heeft een
+  naam, en een linttabblad meldt of het gekozen is.
+- **Kiezers (knownbug 201):** in de kiezers voor een kostenregel en een
+  Excel-cel blijft Tab binnen de dialoog en annuleert Escape. Een Excel-cel
+  kies je nu ook met de pijltjes, zonder muis.
+- **Labels en knoppen (knownbugs 203, 204):** de velden van projectgegevens,
+  offertegegevens, ondertekening, wizard, voorkeuren en notities zijn aan hun
+  label gekoppeld. Knoppen met alleen een symbool (assistent, zoeken en
+  vervangen, documenttabbladen) hebben een naam. Een documenttabblad sluit je
+  met Ctrl+W of Ctrl+F4 als de focus op het tabblad staat.
+- **Getallen op de telefoon (knownbug 208):** `1,5` wordt ook bij punt-notatie
+  als 1,5 gelezen (en `1.5` bij komma-notatie), zolang het geen
+  duizendtalscheiding kan zijn. Op iOS toont een getalveld het
+  teksttoetsenbord, zodat een minteken mogelijk is.
+- **Werkruimtes (knownbug 210):** naast de lijst met opgeslagen werkruimtes
+  staat **Toepassen**, om de actieve werkruimte terug te zetten.
+- **Rechts-naar-links (knownbug 220):** de greep om een kolom te verbreden
+  zit aan de goede kant en sleept in de goede richting; het submenu van het
+  contextmenu en de scheidingslijnen in het lint spiegelen mee.
+- **Lagen (knownbug 218):** het contextmenu van het raster opent boven het
+  paneel met importwaarschuwingen.
+- **Valutakeuze (knownbug 285):** de lijst met valuta's hoort voor
+  hulptechnologie bij het veld in de dialoog.
+- **Rapporten, lange bedragen:** een bedrag met een lang valutateken of veel cijfers staat in de PDF weer op één regel in zijn eigen kolom. De getalkolommen groeien mee met het breedste bedrag; de ruimte komt van de omschrijving en van getalkolommen die over hebben. Rapporten in euro's blijven zoals ze waren.
+- **Afdrukken via de browser, lange bedragen (Bouw 1, IBIS, Directie):** een groot bedrag, bijvoorbeeld in pesos, wordt niet meer met "…" afgekapt. De getalkolom wordt breder en de omschrijving geeft ruimte af; alleen bij uitzonderlijk grote bedragen worden de getallen iets kleiner. Kolomkoppen mogen over twee regels lopen.
+- **Versies:** het totaal excl. btw van een opgeslagen versie telt nu ook de opslagen oude stijl en de afronding mee, over de gekozen variant, zoals het totaal onder het grid.
+- **Rapporten, alleen hoofdstuktotalen:** Hoofdaanneming toont het bedrag nu op de hoofdstukregel in de PDF. Een losse regel zonder hoofdstuk blijft in de tabel staan (PDF en afdruk) en telt mee in "Subtotaal directe kosten" en het totaal.
+- **Rapporten, afronding:** staat op de afrondingsregel zowel een vast bedrag als een doelbedrag, dan rekent de PDF met het vaste bedrag, net als de app.
+- **Offerte-PDF:** de inhoud begint onder het briefhoofd (40 mm van de bovenrand). Secties "Opties" worden afgedrukt; meerwerk en "door opdrachtgever" drukken hun introtekst af en vrije secties de omschrijving per onderdeel. "Geldig voor N dagen" staat er ook zonder voorwaardentekst. Het percentage van een betalingstermijn volgt de notatie van de rapporttaal (12,5%).
+- **Bouw 1- en Bouw 2-PDF:** in het Arabisch, Perzisch, Urdu en Hebreeuws lopen tekst en kolommen van rechts naar links. In de Bouw 1-PDF blijft een hoofdstukkop bij zijn tabel en staat hij niet meer los onderaan een pagina.
+- **Rapportvoorbeeld en export:** PDF-rapporten, het voorbeeld en de database-export rekenen op de achtergrond; het venster blijft reageren.
+- **Afdrukken op het web:** in donkere modus is de pagina-achtergrond bij afdrukken wit.
+- **OpenAEC Cloud:** datum en tijd in de bestandslijst volgen de taal van de app.
+- **Offerte:** de knop voor de betalingstermijnen heet in het Engels "Payment schedule" en zegt ook in het Maleis, Bengaals, Grieks, Hindi, Hongaars, Tamil, Turks, Tsjechisch en Slowaaks niet meer "voorwaarden" of "data".
+- **Ontwikkeltool `gen_pdf`:** de standaardhuisstijl gebruikt het meegeleverde lettertype Liberation Sans, zodat de PDF op een schone checkout tekst bevat.
+- **Sneller bewerken van grote begrotingen:** een ongedaan-stap bewaart de
+  stand zelf in plaats van er een volledige kopie van te maken. Bij 20.000
+  regels kostte dat per bewerking tientallen tot honderden milliseconden en
+  veel geheugen (knownbug 223).
+- Bij een bewerking die de structuur niet wijzigt (een prijs, een aantal, een
+  tekst) bouwt de herberekening de volgorde van de regels niet meer opnieuw
+  op; dat gebeurt alleen nog als de volgorde niet klopt (knownbug 227).
+- Automatisch opslaan gebruikt het ingestelde interval, ook als de
+  instellingen na het starten laden of later wijzigen; eerder gold het
+  interval van het moment van opstarten (knownbug 298).
+- De herstelbalk biedt het werk van een venster dat nog open is (een
+  losgemaakt tabblad, een tweede browsertabblad) niet meer aan als
+  "herstelbaar". Herstellen verdubbelde die begrotingen en Weggooien wiste
+  het herstelbestand van het andere venster (knownbug 119).
+- **PDF-metingen uit Open PDF Studio:** de meegeleverde extensie (0.2.0)
+  vraagt om de opgeslagen PDF in plaats van een ingetypte bestandsnaam en zet
+  de SHA-256 van dat bestand in de export. De import controleert daarmee dat
+  de metingen bij precies die PDF horen; een andere revisie wordt geweigerd
+  en de waarschuwing "geen PDF-hash" vervalt (knownbug 155).
+- **Titelbalk (desktop):** dubbelklikken op de titelbalk schakelt het
+  maximaliseren nog maar één keer; de app deed dat ook nog eens naast de
+  ingebouwde afhandeling van het sleepgebied (knownbug 189). De code die bij
+  de maximaliseerknop een niet-geïnstalleerde plugin aanriep is weg
+  (knownbug 188); de Snap Layouts-popup van Windows 11 verscheen daar al niet.
+- **Variant verwijderen** (knownbug 162): de rijen van de verwijderde variant
+  (en van zijn sub-varianten) gaan naar de variant erboven. Ze bleven eerst
+  achter zonder bestaande variant: verborgen, maar nog meegeteld.
+- **Varianten per deelboom** (knownbugs 163 en 164): een rij onder een ouder
+  uit een niet-gekozen variant is zelf ook verborgen en telt niet mee. Een
+  nieuwe rij neemt de variant van zijn ouder over. Inspringen (Tab) kiest de
+  ouder alleen uit de rijen die je ziet.
+- **Kolom Variant** (knownbug 161): alleen-lezen; toewijzen gaat via de
+  rechtermuisknop (**Toewijzen aan variant**).
+- **Kopiëren naar Excel** (knownbug 28): getallen volgen de getalnotatie van
+  de app (decimale komma in het Nederlands), zonder scheidingsteken voor
+  duizendtallen en zonder afrondruis; een bedrag van 0 blijft 0.
+- **Eenheid van uur af** (knownbug 266): op een arbeidsregel vervallen de
+  automatisch ingevulde tariefgroep A en norm 1 weer als je een andere
+  eenheid kiest. Een zelf gekozen groep, norm, uurloon of prijs blijft staan.
+- **Kostenrecepten:** de kosten van één bouwdeel uit zijn maten, zonder
+  scherm. Meegeleverd: houten balklaag, prefab betonpaal en stalen buispaal;
+  een eigen recept kan als JSON. Meerdere ontwerpvarianten komen op volgorde
+  van kosten terug, met de goedkoopste die constructief voldoet. Beschikbaar
+  in de library (`/core`), de headless rekenservice en de MCP-server
+  (`list_cost_recipes`, `evaluate_cost_recipe`, `compare_cost_variants`).
+  De meegeleverde prijzen en normen zijn richtwaarden: geef eigen prijzen mee
+  voor een aanbieding. Zie `docs/kostenrecepten.md`.
+- **MCP-controle op Windows:** `npm --prefix mcp-server run test:http` vond de
+  gebundelde server niet door een verkeerd opgebouwd pad.
 
 ## 2026.51.0: hulp, varianten en totaalopbouw
 

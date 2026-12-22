@@ -9,7 +9,9 @@ import {
   normalizeUnit,
   makeCostItem,
 } from './xmlHelpers';
-import type { ResourceType } from '@/types/costModel';
+import { withUnreadableNumbers } from './core';
+import { COST_ROW_TYPES, type ResourceType, type RowType } from '@/types/costModel';
+import { makeStaartItem } from '@/services/calculation/staartDefaults';
 import type { ImportResult } from './types';
 import type { CostItem } from '@/types/costModel';
 
@@ -35,7 +37,7 @@ export function importCuf(xml: string): ImportResult {
     descendants(root, 'BEGROTING').length > 0 ||
     descendants(root, 'BUNDELING').length > 0;
 
-  return looksLikeStandardCuf ? importStandardCuf(doc) : importLegacyCuf(doc);
+  return withUnreadableNumbers(() => (looksLikeStandardCuf ? importStandardCuf(doc) : importLegacyCuf(doc)));
 }
 
 // ── Standaard CUF 4.003 (BUNDELING / BEGROTINGSREGEL) ───────────────────────
@@ -293,6 +295,23 @@ function importLegacyCuf(doc: Document): ImportResult {
   };
 
   children(root, 'Hoofdstuk').forEach((h, idx) => addChapter(h, null, 0, `H${idx + 1}`));
+
+  // De staart zoals de OCS-export hem schrijft: <Staart><Opslag type="abk">
+  // met een percentage. Voorheen werd hij niet teruggelezen (knownbug 103).
+  for (const staart of children(root, 'Staart')) {
+    for (const opslag of children(staart, 'Opslag')) {
+      const rowType = `staart_${(opslag.getAttribute('type') ?? '').trim()}` as RowType;
+      const description = getText(opslag, 'Omschrijving');
+      if (!rowType.startsWith('staart_') || !COST_ROW_TYPES.includes(rowType)) {
+        warnings.push(
+          uiText("diagnostics.cufImporter.surchargeWasNotImportedItIsUnsupported", "Surcharge \"{{p0}}\" was not imported: it is unsupported by the OCS model.", { p0: description || opslag.getAttribute('type') || '?' }),
+        );
+        continue;
+      }
+      const pct = rowType === 'staart_afronding' ? null : getNumber(opslag, 'Percentage');
+      items.push({ ...makeStaartItem(rowType, description, pct, items.length), code: opslag.getAttribute('code') ?? '' });
+    }
+  }
 
   if (items.length === 0) warnings.push(uiText("diagnostics.cufImporter.theCUFFileContainsNoChaptersOr", "The CUF file contains no chapters or items."));
 

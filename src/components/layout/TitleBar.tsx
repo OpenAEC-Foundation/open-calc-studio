@@ -1,7 +1,7 @@
 import appIcon from '../../assets/app-icon.svg';
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { useAppStore } from "../../state/appStore";
+import { useAppStore, useAppStoreWithoutScroll } from "../../state/appStore";
 import { useFileOperations } from "../../hooks/useFileOperations";
 import { allowsAccounts, allowsExternalServices } from "../../services/buildFlags";
 import { whenWindowFitted } from "../../services/system/fitWindow";
@@ -17,7 +17,7 @@ interface TitleBarProps {
 function TitleBar({ onSettingsClick, onFeedbackClick }: TitleBarProps) {
   const { t } = useTranslation();
   const { t: tHelp } = useTranslation("help");
-  const { undo, redo, setItems } = useAppStore();
+  const { undo, redo, setItems } = useAppStoreWithoutScroll();
   const { saveFile } = useFileOperations();
   // Staat er een rekenblad open, dan werken deze knoppen op dat blad (zoals
   // Ctrl+Z daar doet); anders op de begroting. Eerder bleven ze in een blad grijs.
@@ -140,31 +140,14 @@ function TitleBar({ onSettingsClick, onFeedbackClick }: TitleBarProps) {
   const handleMaximize = async () => (await getWindow())?.toggleMaximize();
   const handleClose = async () => (await getWindow())?.close();
 
-  // Show Windows 11 Snap Layouts on maximize button hover
-  const invokeRef = useRef<((cmd: string) => Promise<void>) | null>(null);
-  useEffect(() => {
-    import("@tauri-apps/api/core").then((m) => { invokeRef.current = m.invoke; }).catch(() => {});
-  }, []);
-
-  const snapTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const handleMaximizeHover = useCallback(() => {
-    if (snapTimerRef.current) clearTimeout(snapTimerRef.current);
-    snapTimerRef.current = setTimeout(() => {
-      if (!document.hasFocus()) return;
-      invokeRef.current?.("plugin:decorum|show_snap_overlay")?.catch(() => {});
-    }, 500);
-  }, []);
-
-  const handleMaximizeLeave = useCallback(() => {
-    if (snapTimerRef.current) {
-      clearTimeout(snapTimerRef.current);
-      snapTimerRef.current = null;
-    }
-  }, []);
-
   const handleDoubleClick = async (e: React.MouseEvent) => {
-    if ((e.target as HTMLElement).closest("button")) return;
+    const target = e.target as HTMLElement;
+    if (target.closest("button")) return;
+    // Op een sleepgebied schakelt Tauri zelf al bij een dubbelklik
+    // (drag.js: internal_toggle_maximize); hier nog eens schakelen zou het
+    // maximaliseren meteen terugdraaien (knownbug 189).
+    const dragRegion = target.getAttribute("data-tauri-drag-region");
+    if (dragRegion !== null && dragRegion !== "false") return;
     (await getWindow())?.toggleMaximize();
   };
 
@@ -269,8 +252,6 @@ function TitleBar({ onSettingsClick, onFeedbackClick }: TitleBarProps) {
             <button
               className="titlebar-button titlebar-maximize"
               onClick={handleMaximize}
-              onMouseEnter={handleMaximizeHover}
-              onMouseLeave={handleMaximizeLeave}
               aria-label={isMaximized ? t("restore") : t("maximize")}
               tabIndex={-1}
             >

@@ -1,6 +1,7 @@
 import i18next from 'i18next';
 import { useAppStore } from '@/state/appStore';
 import { uiText } from '@/i18n/uiText';
+import { countryHasProjectDocuments, isProjectDocumentView } from '@/services/report/projectDocumentViews';
 
 /**
  * Every control of the ribbon that the help search can find (issue #148).
@@ -13,7 +14,7 @@ import { uiText } from '@/i18n/uiText';
  */
 
 /** All tabs in screen order. */
-export const RIBBON_TABS = ['home', 'offerte', 'rapportage', 'spreadsheet', 'viewer3d', 'pdf', 'ifc', 'tekstopmaak'] as const;
+export const RIBBON_TABS = ['home', 'offerte', 'rapportage', 'spreadsheet', 'tekstopmaak'] as const;
 export type RibbonTabId = (typeof RIBBON_TABS)[number];
 /** Contextual: only shows while the cursor is on a text or blank line. */
 export const CONTEXT_TABS: readonly RibbonTabId[] = ['tekstopmaak'];
@@ -61,6 +62,7 @@ const history = r('home.history');
 const homeDisplay = r('home.display');
 const changes = r('home.changesGroup');
 const project = r('home.projectGroup');
+const helpGroup = r('home.helpGroup');
 const reporting = r('rapportage.reporting');
 const reportDisplay = r('rapportage.display');
 const sheets = r('spreadsheet.sheets');
@@ -91,6 +93,7 @@ export const RIBBON_COMMANDS = {
   'home.cut': home(clipboard, r('home.cut'), { shortcut: ['mod', 'X'] }),
   'home.copy': home(clipboard, r('home.copy'), { shortcut: ['mod', 'C'] }),
   'home.priceLibrary': home(prices, () => uiText('pricing.library', 'Price library')),
+  'home.costRecipe': home(prices, r('home.costRecipe')),
   'home.pricesPct': home(prices, r('home.pricesPct')),
   'home.undo': home(history, r('home.undo'), { shortcut: ['mod', 'Z'] }),
   'home.undoList': home(history, r('home.undoMultipleTitle')),
@@ -108,6 +111,7 @@ export const RIBBON_COMMANDS = {
   'home.projectData': home(project, r('home.projectData')),
   'home.variants': home(project, r('home.variants')),
   'home.optionSet': home(project, r('home.optionSet')),
+  'home.tutorials': home(helpGroup, r('home.tutorials')),
   'home.updateExcel': home(r('home.excelGroup'), r('home.updateExcel'), {
     available: () => useAppStore.getState().items.some((item) => !!item.excelLink),
   }),
@@ -124,6 +128,11 @@ export const RIBBON_COMMANDS = {
   'reports.afmetingenstaat': reports(reporting, r('rapportage.viewAfmetingenstaat')),
   'reports.standvanhetwerk': reports(reporting, r('rapportage.viewStandVanHetWerk')),
   'reports.termijnstaat': reports(reporting, r('rapportage.viewTermijnstaat')),
+  // Spaanse projectdocumenten (#161): alleen bij Spanje en Mexico.
+  'reports.projectDocuments': reports(r('rapportage.projectGroup'), r('rapportage.projectDocuments'), {
+    keywords: words('rapportage.docPresupuestoMediciones', 'rapportage.docCuadroPrecios1', 'rapportage.docCuadroPrecios2'),
+    available: () => countryHasProjectDocuments(useAppStore.getState().schedule?.country) || isProjectDocumentView(useAppStore.getState().reportView),
+  }),
   'reports.properties': reports(reportDisplay, r('rapportage.properties')),
   'reports.pageA4': reports(reportDisplay, literal('A4')),
   'reports.pageA3': reports(reportDisplay, literal('A3')),
@@ -134,8 +143,9 @@ export const RIBBON_COMMANDS = {
   'reports.logos': reports(reportDisplay, r('rapportage.logos')),
   'reports.print': reports(r('rapportage.printing'), r('rapportage.print'), { shortcut: ['mod', 'P'] }),
   'reports.pdfExport': reports(r('rapportage.export'), r('rapportage.pdfExport')),
-  'reports.excelExport': reports(r('rapportage.export'), r('rapportage.excelExport')),
-  'reports.ifcExport': reports(r('rapportage.export'), r('rapportage.ifcExport')),
+  'reports.excelExport': reports(r('rapportage.export'), literal('Excel'), { keywords: words('rapportage.excelExport') }),
+  'reports.ifcExport': reports(r('rapportage.export'), literal('IFC'), { keywords: words('rapportage.ifcExport') }),
+  'reports.htmlExport': reports(r('rapportage.export'), literal('HTML'), { keywords: words('rapportage.htmlExport') }),
 
   // Spreadsheet
   'sheet.new': sheet(sheets, r('spreadsheet.newSheet')),
@@ -152,9 +162,6 @@ export const RIBBON_COMMANDS = {
   'sheet.decimalUp': sheet(sheetNumber, r('spreadsheet.decimalUp')),
   'sheet.decimalDown': sheet(sheetNumber, r('spreadsheet.decimalDown')),
   'sheet.textSize': sheet(r('spreadsheet.textSize'), r('spreadsheet.textSize')),
-
-  // IFC
-  'ifc.generateReport': { tab: 'ifc', group: r('ifc.report'), label: r('ifc.generateReport') },
 
   // Quotation (experimental)
   'quote.particulier': quote(quoteType, r('offerte.particulier')),

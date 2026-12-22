@@ -3,18 +3,14 @@
     "file": "Faili",
     "home": "Makadirio",
     "budget": "Makadirio",
-    "ifc": "IFC",
     "view": "Mwonekano",
     "rapportage": "Ripoti",
     "offerte": "Nukuu ya bei",
     "spreadsheet": "Lahajedwali",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Umbizo la maandishi"
   },
-  "placeholders": {
-    "viewer3d": "Kitazamaji cha IFC cha 3D — buruta faili ya .ifc kwenye eneo la kazi au bofya \"Fungua IFC...\"",
-    "pdf": "Kitazamaji cha PDF chenye zana za kupima — fungua PDF kisha tumia zana za urefu/eneo"
+  "find": {
+    "label": "Tafuta kwenye makadirio"
   },
   "home": {
     "clipboard": "Ubao wa kunakili",
@@ -75,6 +71,9 @@
     "projectGroup": "Mradi",
     "projectData": "Maelezo ya mradi",
     "projectDataTitle": "Weka jina/namba ya mradi, mteja, tarehe ya ripoti na takwimu muhimu",
+    "tutorials": "Mazoezi",
+    "tutorialsTitle": "Jifunze programu hatua kwa hatua katika makadirio ya mazoezi",
+    "helpGroup": "Msaada",
     "variants": "Matoleo",
     "variantsOnTitle": "Matoleo ya makadirio yamewashwa. Bofya kuzima.",
     "variantsOffTitle": "Washa matoleo ya makadirio (matoleo/chaguo kwa kila mstari)",
@@ -91,7 +90,9 @@
     "optionSetName": "Seti ya chaguo {{n}}",
     "optionName": "Chaguo {{letter}}",
     "resourceType": "Aina ya gharama",
-    "resourceTypeTitle": "Onyesha au ficha safu ya Aina ya gharama"
+    "resourceTypeTitle": "Onyesha au ficha safu ya Aina ya gharama",
+    "costRecipe": "Resipi ya gharama",
+    "costRecipeTitle": "Kokotoa gharama ya kipengele kimoja cha jengo kutokana na vipimo vyake na ukiweke kwenye makadirio"
   },
   "budget": {
     "rows": "Safu",
@@ -104,13 +105,6 @@
     "indent": "Sogeza ndani",
     "outdent": "Sogeza nje"
   },
-  "ifc": {
-    "exchange": "Ubadilishanaji",
-    "exportIfc": "Hamisha IFC",
-    "importIfc": "Ingiza IFC",
-    "report": "Ripoti",
-    "generateReport": "Tengeneza"
-  },
   "rapportage": {
     "printing": "Chapisha",
     "print": "Chapisha",
@@ -119,6 +113,7 @@
     "pdfExport": "Hamisha PDF",
     "excelExport": "Hamisha Excel",
     "ifcExport": "Hamisha IFC",
+    "htmlExport": "Hamisha HTML",
     "reports": "Ripoti",
     "clientBudget": "Makadirio ya mteja",
     "internalBudget": "Ya ndani",
@@ -156,7 +151,7 @@
     "properties": "Sifa",
     "propertiesTitle": "Sifa za ripoti: viasi washa/zima, uangaziaji wa mabadiliko",
     "logos": "Nembo",
-    "logosTitle": "Sanidi nembo za ripoti (chaguo-msingi au nembo maalum kushoto/kulia)",
+    "logosTitle": "Sanidi nembo za ripoti (kushoto/kulia)",
     "logosModalTitle": "Nembo za ripoti",
     "propsModalTitle": "Sifa za ripoti",
     "propShowQuantities": "Onyesha viasi",
@@ -175,7 +170,13 @@
     "lineColor": "Rangi ya mstari",
     "lineColorTitle": "Rangi ya mstari wa msisitizo kichwani",
     "default": "Chaguo-msingi",
-    "excelExportFailed": "Uhamishaji wa Excel"
+    "excelExportFailed": "Uhamishaji wa Excel",
+    "projectGroup": "Mradi",
+    "projectDocuments": "Nyaraka za mradi",
+    "projectDocumentsTitle": "Nyaraka za mradi za Hispania na Meksiko: makadirio pamoja na vipimo na orodha za bei Na. 1 na Na. 2",
+    "docPresupuestoMediciones": "Makadirio na vipimo",
+    "docCuadroPrecios1": "Orodha ya bei Na. 1",
+    "docCuadroPrecios2": "Orodha ya bei Na. 2"
   },
   "view": {
     "zoom": "Kuza",

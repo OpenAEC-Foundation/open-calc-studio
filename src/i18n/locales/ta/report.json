@@ -217,5 +217,15 @@
     "totalOffer": "இந்தப் பணியை நாங்கள் இந்தத் தொகைக்குச் செய்து தர முடியும்: {{amount}}",
     "inclVatNote": "இந்தத் தொகையில் {{taxName, tax:ஜிஎஸ்டி}} ({{rate}}) அடங்கும்.",
     "inclVatNoteMixed": "இந்தத் தொகையில் {{taxName, tax:ஜிஎஸ்டி}} அடங்கும்."
+  },
+  "projectDocs": {
+    "presupuestoMediciones": "மதிப்பீடு மற்றும் அளவீடுகள்",
+    "cuadroPrecios1": "விலைப் பட்டியல் எண் 1",
+    "cuadroPrecios2": "விலைப் பட்டியல் எண் 2",
+    "partial": "பகுதி",
+    "chapterTotal": "மொத்தம் {{name}}",
+    "total": "மொத்த நேரடி செலவுகள்",
+    "rest": "பிற செலவுகள்",
+    "itemTotal": "உருப்படி மொத்தம்"
   }
 }

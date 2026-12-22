@@ -3,18 +3,14 @@
     "file": "फ़ाइल",
     "home": "अनुमान",
     "budget": "अनुमान",
-    "ifc": "IFC",
     "view": "दृश्य",
     "rapportage": "रिपोर्ट",
     "offerte": "कोटेशन",
     "spreadsheet": "स्प्रेडशीट",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "पाठ स्वरूपण"
   },
-  "placeholders": {
-    "viewer3d": "3D IFC व्यूअर — कोई .ifc फ़ाइल कैनवास पर खींचें या \"IFC खोलें...\" पर क्लिक करें",
-    "pdf": "माप उपकरणों सहित PDF व्यूअर — कोई PDF खोलें और लंबाई/क्षेत्रफल के लिए उपकरण उपयोग करें"
+  "find": {
+    "label": "अनुमान में खोजें"
   },
   "home": {
     "clipboard": "क्लिपबोर्ड",
@@ -75,6 +71,9 @@
     "projectGroup": "परियोजना",
     "projectData": "परियोजना विवरण",
     "projectDataTitle": "परियोजना का नाम/संख्या, ग्राहक, रिपोर्ट दिनांक और मुख्य आँकड़े सेट करें",
+    "tutorials": "अभ्यास",
+    "tutorialsTitle": "एक अभ्यास अनुमान में ऐप को कदम-दर-कदम सीखें",
+    "helpGroup": "सहायता",
     "variants": "वैरिएंट",
     "variantsOnTitle": "अनुमान वैरिएंट चालू हैं। बंद करने के लिए क्लिक करें।",
     "variantsOffTitle": "अनुमान वैरिएंट चालू करें (प्रति पंक्ति वैरिएंट/विकल्प)",
@@ -91,7 +90,9 @@
     "optionSetName": "विकल्प समूह {{n}}",
     "optionName": "विकल्प {{letter}}",
     "resourceType": "लागत प्रकार",
-    "resourceTypeTitle": "लागत प्रकार कॉलम दिखाएँ या छिपाएँ"
+    "resourceTypeTitle": "लागत प्रकार कॉलम दिखाएँ या छिपाएँ",
+    "costRecipe": "लागत नुस्खा",
+    "costRecipeTitle": "एक भवन घटक की लागत उसके मापों से निकालें और उसे अनुमान में रखें"
   },
   "budget": {
     "rows": "पंक्तियाँ",
@@ -104,13 +105,6 @@
     "indent": "दाएँ खिसकाएँ",
     "outdent": "बाएँ खिसकाएँ"
   },
-  "ifc": {
-    "exchange": "आदान-प्रदान",
-    "exportIfc": "IFC निर्यात",
-    "importIfc": "IFC आयात",
-    "report": "रिपोर्ट",
-    "generateReport": "बनाएँ"
-  },
   "rapportage": {
     "printing": "प्रिंट",
     "print": "प्रिंट",
@@ -119,6 +113,7 @@
     "pdfExport": "PDF निर्यात",
     "excelExport": "Excel निर्यात",
     "ifcExport": "IFC निर्यात",
+    "htmlExport": "HTML निर्यात",
     "reports": "रिपोर्ट",
     "clientBudget": "ग्राहक अनुमान",
     "internalBudget": "आंतरिक",
@@ -156,7 +151,7 @@
     "properties": "गुण",
     "propertiesTitle": "रिपोर्ट गुण: मात्राएँ चालू/बंद, परिवर्तन हाइलाइट",
     "logos": "लोगो",
-    "logosTitle": "रिपोर्ट के लोगो सेट करें (मानक या कस्टम लोगो बाएँ/दाएँ)",
+    "logosTitle": "रिपोर्ट के लोगो सेट करें (बाएँ/दाएँ)",
     "logosModalTitle": "रिपोर्ट लोगो",
     "propsModalTitle": "रिपोर्ट गुण",
     "propShowQuantities": "मात्राएँ दिखाएँ",
@@ -175,7 +170,13 @@
     "lineColor": "रेखा का रंग",
     "lineColorTitle": "हेडर की एक्सेंट रेखा का रंग",
     "default": "डिफ़ॉल्ट",
-    "excelExportFailed": "Excel निर्यात"
+    "excelExportFailed": "Excel निर्यात",
+    "projectGroup": "परियोजना",
+    "projectDocuments": "परियोजना दस्तावेज़",
+    "projectDocumentsTitle": "स्पेनिश और मैक्सिकन परियोजना दस्तावेज़: माप सहित प्राक्कलन और दर सूची सं. 1 और सं. 2",
+    "docPresupuestoMediciones": "प्राक्कलन और माप",
+    "docCuadroPrecios1": "दर सूची सं. 1",
+    "docCuadroPrecios2": "दर सूची सं. 2"
   },
   "view": {
     "zoom": "ज़ूम",
@@ -254,7 +255,7 @@
     "remove": "हटाएँ",
     "document": "दस्तावेज़",
     "gegevens": "विवरण",
-    "termijnen": "शर्तें",
+    "termijnen": "भुगतान अनुसूची",
     "garanties": "वारंटी",
     "version": "संस्करण",
     "send": "भेजें",

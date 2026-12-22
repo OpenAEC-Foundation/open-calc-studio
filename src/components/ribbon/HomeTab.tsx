@@ -5,7 +5,8 @@ import { MEASUREMENT_VIEWS } from '@/components/grid/MeasurementLinesBlock';
 import { canHaveMeasurementLines, newMeasurementLine } from '@/services/measurement/measurementLines';
 import { uiText } from '@/i18n/uiText';
 import { getPortalTarget } from '@/lib/hostRoot';
-import { useState, useEffect, useRef } from "react";
+import { useMenuKeyboard } from '@/hooks/useMenuKeyboard';
+import { useState, useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import Modal from "../common/Modal";
@@ -14,8 +15,9 @@ import RibbonButton from "./RibbonButton";
 import RibbonGroup from "./RibbonGroup";
 import RibbonButtonStack from "./RibbonButtonStack";
 import { helpProps } from "./ribbonCommands";
-import { clipboardIcon, cutIcon, copyIcon, undoIcon, redoIcon, addChapterIcon, addBegrotingspostIcon, addBewakingspostIcon, addRegelIcon, addTekstregelIcon, addWitregelIcon, addMeasurementLineIcon, deleteIcon, companyIcon, percentIcon, libraryIcon, quantityIcon, resourceTypeIcon, collapseIcon, viewSimpleIcon, viewStIcon, viewWpCalcIcon, exportIcon, trackChangesIcon, clearMarksIcon, rowHighlightIcon, cellHighlightIcon, branchIcon, optionSetIcon } from "./icons";
-import { useAppStore } from "../../state/appStore";
+import { clipboardIcon, cutIcon, copyIcon, undoIcon, redoIcon, addChapterIcon, addBegrotingspostIcon, addBewakingspostIcon, addRegelIcon, addTekstregelIcon, addWitregelIcon, addMeasurementLineIcon, deleteIcon, companyIcon, percentIcon, libraryIcon, quantityIcon, resourceTypeIcon, collapseIcon, viewSimpleIcon, viewStIcon, viewWpCalcIcon, exportIcon, trackChangesIcon, clearMarksIcon, rowHighlightIcon, cellHighlightIcon, branchIcon, optionSetIcon, tutorialsIcon } from "./icons";
+import { requestHelp, TUTORIALS_TOPIC } from "@/help/helpNavigation";
+import { useAppStore, useAppStoreWithoutScroll } from "../../state/appStore";
 import { updateAllExcelLinks } from "../../services/excel/excelLinkService";
 import { effectiveTarieven, recalculateItems } from "@/services/calculation/calculator";
 
@@ -26,14 +28,14 @@ export default function HomeTab() {
   const {
     canUndo, canRedo, undo, redo, setItems, undoStack,
     activeItemId, copyItems, cutItems, pasteItems, clipboardItems,
-    addItem, addChapter, moveItems, addBewakingspost, addTekstregel, addWitregel, insertRegelBelow, deleteItem, items, pushHistory,
+    addItem, addChapter, moveItems, addBewakingspost, addTekstregel, addWitregel, insertRegelBelow, deleteItems, items, pushHistory,
     collapseToLevel, scaleAllPrices,
     showHoeveelheid, toggleHoeveelheid, showSoort, toggleSoort,
     gridView, setGridView,
     schedule, toggleChangeTracking, clearChangeMarks, setChangeDisplayMode,
     toggleBranchesEnabled,
     setMeasurementLines, toggleCollapse, toggleMeasurementLines, setAllMeasurementLinesCollapsed,
-  } = useAppStore();
+  } = useAppStoreWithoutScroll();
 
   const trackingOn = !!schedule.changeTrackingSince;
   const changeDisplayMode = schedule.changeDisplayMode ?? 'row';
@@ -73,6 +75,7 @@ export default function HomeTab() {
   const collapseWrapRef = useRef<HTMLDivElement>(null);
   const [showPriceDialog, setShowPriceDialog] = useState(false);
   const [pricePct, setPricePct] = useState('10');
+  const pricePctId = useId();
 
   const posBelow = (el: HTMLElement | null) => {
     if (!el) return { top: 130, left: 200 };
@@ -111,6 +114,12 @@ export default function HomeTab() {
   // klik-buiten-sluiter van de ene ziet de knop van de andere als binnen (knownbug 41).
   const [showUndoList, setShowUndoList] = useState(false);
   const [undoPos, setUndoPos] = useState<{ top: number; left: number } | null>(null);
+  // Toetsenbord: de focus gaat de lijst in, pijltjes lopen erdoor, Escape sluit
+  // en geeft de focus terug aan de knop (de lijsten staan in een portal).
+  const undoMenuRef = useRef<HTMLDivElement>(null);
+  const collapseMenuRef = useRef<HTMLDivElement>(null);
+  const onUndoMenuKeyDown = useMenuKeyboard(undoMenuRef, () => setShowUndoList(false), showUndoList && !!undoPos);
+  const onCollapseMenuKeyDown = useMenuKeyboard(collapseMenuRef, () => setShowCollapseList(false), showCollapseList && !!collapsePos);
   const handleUndoSteps = (n: number) => {
     for (let i = 0; i < n; i++) {
       const restored = undo();
@@ -298,7 +307,7 @@ export default function HomeTab() {
   const handleDelete = () => {
     if (!selectedItems.length) return;
     pushHistory(items, tCommon('delete'));
-    for (const item of [...selectedItems].reverse()) deleteItem(item.id);
+    deleteItems(selectedItems.map((item) => item.id));
   };
 
   const hasExcelLinks = items.some(i => !!i.excelLink);
@@ -376,6 +385,8 @@ export default function HomeTab() {
             const parent = activeItem && ['chapter', 'begrotingspost', 'bewakingspost'].includes(activeItem.rowType) ? activeItem.id : activeItem?.parentId ?? null;
             useAppStore.getState().openResourcePicker(parent);
           }} />
+          <RibbonButton helpId="home.costRecipe" icon={optionSetIcon} label={t('home.costRecipe')} title={t('home.costRecipeTitle')}
+            onClick={() => useAppStore.getState().openDialog('costRecipe')} />
           <RibbonButton helpId="home.pricesPct"
             icon={percentIcon}
             label={t('home.pricesPct')}
@@ -391,16 +402,20 @@ export default function HomeTab() {
                 className="ribbon-undo-dropdown-toggle"
                 {...helpProps('home.undoList')}
                 title={t('home.undoMultipleTitle')}
+                aria-label={t('home.undoMultipleTitle')}
+                aria-haspopup="menu"
+                aria-expanded={showUndoList}
                 disabled={!canUndo()}
                 onClick={(e) => { setUndoPos(posBelow(e.currentTarget as HTMLElement)); setShowUndoList((v) => !v); setShowCollapseList(false); }}
               >▾</button>
               {showUndoList && undoPos && createPortal(
-                <div className="ribbon-undo-dropdown" style={{ position: 'fixed', top: undoPos.top, left: undoPos.left }}>
-                  <div className="ribbon-undo-dropdown-header">{t('home.undoUpTo')}</div>
+                <div className="ribbon-undo-dropdown" ref={undoMenuRef} role="menu" tabIndex={-1} aria-label={t('home.undoUpTo')} onKeyDown={onUndoMenuKeyDown} style={{ position: 'fixed', top: undoPos.top, left: undoPos.left }}>
+                  <div className="ribbon-undo-dropdown-header" aria-hidden="true">{t('home.undoUpTo')}</div>
                   {[...undoStack].reverse().slice(0, 15).map((entry, i) => (
                     <button
                       key={`${undoStack.length - i}-${entry.description}`}
                       className="ribbon-undo-dropdown-item"
+                      role="menuitem"
                       onClick={() => handleUndoSteps(i + 1)}
                     >
                       <span className="ribbon-undo-step">{i + 1}</span>
@@ -463,11 +478,12 @@ export default function HomeTab() {
                 label={t('home.collapse')}
                 title={t('home.collapseTitle')}
                 size="small"
+                menuOpen={showCollapseList}
                 onClick={() => { setCollapsePos(posBelow(collapseWrapRef.current)); setShowCollapseList((v) => !v); setShowUndoList(false); }}
               />
               {showCollapseList && collapsePos && createPortal(
-                <div className="ribbon-undo-dropdown" style={{ position: 'fixed', top: collapsePos.top, left: collapsePos.left }}>
-                  <div className="ribbon-undo-dropdown-header">{t('home.collapseTo')}</div>
+                <div className="ribbon-undo-dropdown" ref={collapseMenuRef} role="menu" tabIndex={-1} aria-label={t('home.collapseTo')} onKeyDown={onCollapseMenuKeyDown} style={{ position: 'fixed', top: collapsePos.top, left: collapsePos.left }}>
+                  <div className="ribbon-undo-dropdown-header" aria-hidden="true">{t('home.collapseTo')}</div>
                   {([
                     ['hoofdstuk', t('home.collapseChapters')],
                     ['paragraaf', t('home.collapseParagraphs')],
@@ -478,6 +494,7 @@ export default function HomeTab() {
                     <button
                       key={niveau}
                       className="ribbon-undo-dropdown-item"
+                      role="menuitem"
                       onClick={() => { collapseToLevel(niveau); setShowCollapseList(false); }}
                     >
                       {label}
@@ -491,6 +508,7 @@ export default function HomeTab() {
                     <button
                       key={String(fold)}
                       className="ribbon-undo-dropdown-item"
+                      role="menuitem"
                       onClick={() => { setAllMeasurementLinesCollapsed(fold); setShowCollapseList(false); }}
                     >
                       {label}
@@ -563,6 +581,15 @@ export default function HomeTab() {
           />
         </RibbonGroup>
 
+        <RibbonGroup label={t('home.helpGroup')}>
+          <RibbonButton helpId="home.tutorials"
+            icon={tutorialsIcon}
+            label={t('home.tutorials')}
+            title={t('home.tutorialsTitle')}
+            onClick={() => requestHelp(TUTORIALS_TOPIC)}
+          />
+        </RibbonGroup>
+
         {hasExcelLinks && (
           <RibbonGroup label={t('home.excelGroup')}>
             <RibbonButton helpId="home.updateExcel" icon={exportIcon} label={t('home.updateExcel')} onClick={handleUpdateExcel} />
@@ -577,15 +604,16 @@ export default function HomeTab() {
 
       <Modal open={showPriceDialog} onClose={() => setShowPriceDialog(false)} title={t('home.priceDialogTitle')} className="rapport-props-dialog">
         <div className="rapport-props">
-          <label className="rapport-props-row">
+          <label className="rapport-props-row" htmlFor={pricePctId} title={t('home.percentageHelp')}>
             <span>
               <strong>{t('home.percentage')}</strong>
-              <em>{t('home.percentageHelp')}</em>
             </span>
           </label>
           <div className="price-scale-row">
             <input
               type="number"
+              id={pricePctId}
+              title={t('home.percentageHelp')}
               step="0.1"
               value={pricePct}
               autoFocus
@@ -594,7 +622,7 @@ export default function HomeTab() {
               className="price-scale-input"
             />
             <span className="price-scale-pct">%</span>
-            <button className="cmd-btn cmd-btn-primary" disabled={!validPercentage} onClick={handleScalePrices}>{t('home.apply')}</button>
+            <button className="cmd-btn cmd-btn-primary" title={t('home.percentageHelp')} disabled={!validPercentage} onClick={handleScalePrices}>{t('home.apply')}</button>
           </div>
         </div>
       </Modal>

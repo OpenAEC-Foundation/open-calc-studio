@@ -1,5 +1,13 @@
 {
   "normHoursPer": "{{norm}} h/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (UI-1의 나눗수)",
+    "dropDivisor": "이 행은 {{norm}} ÷ {{cap}} = {{unit}}당 {{shown}}(으)로 계산합니다. 나눗수 {{cap}}은(는) UI-1에서 왔습니다. 새 숫자를 입력하면 나눗수가 없어지고 {{unit}}당 {{typed}}이(가) 됩니다. 계속하시겠습니까?"
+  },
+  "hourLine": {
+    "priceBecomesRate": "이 행의 가격은 {{price}}였습니다. 시간 단위 노무로서 시급(시간당 {{rate}})이 가격이 되고 {{column}}은(는) 1이 됩니다. 계속하시겠습니까?",
+    "missingNorm": "{{unit}}당 몇 시간인지 입력하세요. 그래야 시급이 반영됩니다."
+  },
   "sumBar": {
     "label": "계산",
     "hours": "{{n}} h",
@@ -31,7 +39,7 @@
     "hoeveelheid": "수량",
     "unit": "단위",
     "unitShort": "단위",
-    "verrekenbaar": "정산",
+    "verrekenbaar": "정산 구분",
     "stelpostShort": "S",
     "normUnitPrice": "자원 단가",
     "price": "가격",
@@ -40,7 +48,7 @@
     "total": "합계",
     "chapterCode": "장",
     "paragraph": "절",
-    "norm": "품셈",
+    "perUnit": "단위당",
     "hours": "시간",
     "tarief": "시급",
     "labour": "노무비",
@@ -70,7 +78,7 @@
     "chapterCode": "장",
     "paragraph": "절",
     "price": "가격",
-    "norm": "품셈",
+    "perUnit": "단위당",
     "hours": "시간",
     "tarief": "시급",
     "labour": "노무",
@@ -95,8 +103,8 @@
     "total": "금액\n계산 행: = 단가\n관리 항목: Σ 계산 행 금액\n내역 항목: Σ 관리 항목 금액\n장: Σ 하위 항목 금액",
     "chapterCode": "장 번호",
     "paragraph": "절 번호",
-    "wpPrice": "단위당 / 자원당 가격",
-    "wpNorm": "품셈",
+    "wpPrice": "단위당 / 자원당 가격; 시급이 있는 행에서는 시급",
+    "wpNorm": "단위당 (품셈)\n행의 단위당 시간 또는 소요량",
     "wpHours": "시간(자동 계산: 개수 × 품셈)",
     "wpTarief": "시급: 그룹 A, B 또는 C(요율은 시간 및 할증에서), 또는 시간당 금액을 직접 입력",
     "wpLabour": "노무비\nresourceType=arbeid인 행의 합계",
@@ -241,7 +249,18 @@
     "roundingOff": "없음",
     "roundingCustom": "직접",
     "hoursAllFixed": "이 장의 모든 시간({{fixed}})은 고정되어 있습니다. 기준이 없으므로 비례 조정되지 않습니다. 시간은 각 행에서 직접 변경하세요.",
-    "hoursBelowFixed": "이 장에는 이미 기준 없는 시간이 {{fixed}}시간 있습니다(예: 자체 시급이 있는 단위 시간). 이 시간은 비례 조정되지 않으므로 최소 {{fixed}}을(를) 입력하세요."
+    "hoursBelowFixed": "이 장에는 이미 기준 없는 시간이 {{fixed}}시간 있습니다(예: 자체 시급이 있는 단위 시간). 이 시간은 비례 조정되지 않으므로 최소 {{fixed}}을(를) 입력하세요.",
+    "dragTitle": "끌거나 화살표 키로 순서 변경",
+    "nameTitle": "가산 항목 이름",
+    "baseTitle": "이 가산 항목의 계산 기준",
+    "addMarkup": "가산 항목 추가",
+    "removeMarkup": "가산 항목 삭제",
+    "newMarkup": "새 가산 항목",
+    "baseWithAbove": "위 가산 항목 포함",
+    "addMarkupDirect": "가산 항목: 직접비",
+    "addMarkupCostPrice": "가산 항목: 원가",
+    "baseOwnCosts": "직접비 (− 하도급, 잠정 금액)",
+    "baseWithoutAbove": "위 가산 항목 제외"
   },
   "undo": {
     "labourLine": "노무 행 추가",
@@ -265,7 +284,10 @@
     "vatBaseSet": "과세표준 설정{{taxName, tax:__optional__}}",
     "finalAmountSet": "최종 금액 설정",
     "roundingStep": "반올림 단위",
-    "measurementLines": "수량 산출 행 편집"
+    "measurementLines": "수량 산출 행 편집",
+    "markupName": "가산 항목 이름",
+    "markupBase": "가산 기준",
+    "markupOrder": "가산 순서"
   },
   "pdfLinkMissing": "PDF 원본 측정값이 없어 마지막으로 알려진 수량을 유지합니다. 측정을 다시 연결하세요.",
   "measurement": {
@@ -299,9 +321,15 @@
     "expressionHint": "행 수식은 =a*b*c/2처럼 입력하세요: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "행 수식 {{expression}}, 아래 행에도 적용됩니다. 클릭하여 변경하고, 비우면 제거됩니다.",
     "expressionContinued": "위와 같은 행 수식: {{expression}}. 클릭하면 이 행부터 변경합니다.",
-    "shape": "형태",
-    "shapeChoose": "형태 선택",
+    "shape": "행 유형",
+    "shapeChoose": "행 유형 선택",
     "shapeStandard": "표준",
+    "surcharge": "할증 %",
+    "surchargeFormula": "위 행의 %",
+    "surchargeName": "할증",
+    "surchargeOf": "기준 {{base}}",
+    "surchargeZero": "위 합계는 0입니다",
+    "surchargeBase": "위 일반 행의 합계",
     "shapeNote": "모든 형태에 수량이 곱해집니다. ø는 지름입니다: {{length}}에 입력하세요.",
     "shapeWrongUnit": "{{unit}}이(가) 나옵니다. 이 항목은 {{postUnit}}입니다",
     "shapeUnitConfirm": "이 항목은 {{from}}입니다. {{shape}}은(는) {{to}}이(가) 나옵니다. 단위를 {{to}}(으)로 바꿀까요? 그런 다음 가격을 확인하세요.",

@@ -120,5 +120,34 @@
       "luecken_few": "{{count}} stavke sadrže praznine za popunjavanje (Ausschreiber-/Bieterlücken); u bilješkama su prikazane kao ____."
     },
     "plannerTitle": "Učitano iz aplikacije Open Planner Studio"
+  },
+  "costRecipe": {
+    "title": "Troškovni recept",
+    "recipes": "Recepti",
+    "builtIn": "Isporučeni",
+    "own": "Vlastiti recepti",
+    "import": "Uvoz…",
+    "export": "Izvoz",
+    "remove": "Ukloni",
+    "dimensions": "Dimenzije",
+    "breakdown": "Struktura troškova",
+    "total": "Ukupno",
+    "perUnit": "Po {{unit}}",
+    "hours": "Sati",
+    "indicative": "Orijentacijska vrijednost: cijena ili norma rada iz recepta ili referentna cijena. Unesite vlastitu cijenu u knjižnicu cijena troškovnika.",
+    "otherCurrency": "Cijene u ovom receptu su u {{recipe}}, a troškovnik je u {{estimate}}. Unesite vlastite cijene.",
+    "variants": "Varijante",
+    "addVariant": "Dodaj ove dimenzije kao varijantu",
+    "variant": "Varijanta",
+    "difference": "Razlika",
+    "cheapest": "Najjeftinija",
+    "invalid": "Nije valjano",
+    "removeVariant": "Ukloni varijantu {{name}}",
+    "variantsHint": "Dodajte dva ili više skupova dimenzija da vidite koji košta najmanje.",
+    "standardVariant": "Standardne mjere",
+    "insert": "Stavi u troškovnik",
+    "insertVariants": "Stavi varijante kao varijante troškovnika",
+    "undoInsert": "Troškovni recept: {{name}}",
+    "undoInsertVariants": "Troškovni recept: {{name}}, varijante: {{count}}"
   }
 }

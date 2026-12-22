@@ -113,5 +113,34 @@
       "luecken_other": "{{count}} posicions contenen buits per omplir (Ausschreiber-/Bieterlücken); apareixen com a ____ a les notes."
     },
     "plannerTitle": "Llegit d’Open Planner Studio"
+  },
+  "costRecipe": {
+    "title": "Recepta de costos",
+    "recipes": "Receptes",
+    "builtIn": "Incloses",
+    "own": "Receptes pròpies",
+    "import": "Importa…",
+    "export": "Exporta",
+    "remove": "Suprimeix",
+    "dimensions": "Dimensions",
+    "breakdown": "Desglossament de costos",
+    "total": "Total",
+    "perUnit": "Per {{unit}}",
+    "hours": "Hores",
+    "indicative": "Valor orientatiu: un preu o rendiment de mà d'obra de la recepta, o un preu de referència. Introdueix el teu propi preu a la biblioteca de preus del pressupost.",
+    "otherCurrency": "Els preus d'aquesta recepta són en {{recipe}}; el pressupost és en {{estimate}}. Introdueix els teus propis preus.",
+    "variants": "Variants",
+    "addVariant": "Afegeix aquestes dimensions com a variant",
+    "variant": "Variant",
+    "difference": "Diferència",
+    "cheapest": "Més econòmica",
+    "invalid": "No vàlida",
+    "removeVariant": "Suprimeix la variant {{name}}",
+    "variantsHint": "Afegeix dos o més conjunts de dimensions per veure quin costa menys.",
+    "standardVariant": "Mesures estàndard",
+    "insert": "Posa al pressupost",
+    "insertVariants": "Posa les variants com a variants del pressupost",
+    "undoInsert": "Recepta de costos: {{name}}",
+    "undoInsertVariants": "Recepta de costos: {{name}}, {{count}} variants"
   }
 }

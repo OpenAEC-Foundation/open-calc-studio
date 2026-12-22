@@ -24,12 +24,12 @@ Het Controlecentrum controleert de variant waarin je werkt, ook ingeklapte regel
 | **PDF-bronidentiteit onbevestigd** | Controle | Geïmporteerde metingen konden niet zeker aan de tekening worden gekoppeld. Vergelijk tekening en revisie. |
 | **Externe Excel-verwijzing niet gecontroleerd** | Info | Alleen een herinnering dat het Excel-bestand buiten de begroting niet is bekeken. |
 
-Fouten staan bovenaan de lijst, dan de controles, dan de informatie.
+De meldingen staan per soort onder één kop, met het aantal erachter. Fouten staan bovenaan, dan de controles, dan de informatie. Per regel zie je de hoeveelheid in de begroting, de waarde uit de bron en het verschil daartussen; het verschil staat er alleen als beide dezelfde eenheid hebben.
 
 ## De meldingen afwerken
 
-1. Maak de lijst kleiner met de knoppen **Alles**, **Prijzen**, **Bronnen** en **Eenheden**.
-2. Klik op een melding. Rechts zie je wat er mis is, de regel, de huidige hoeveelheid en bij bronmeldingen ook de bronwaarde en de [herkomst van de hoeveelheid](help:quantity-origin).
+1. Maak de lijst kleiner door bovenin op **Alles**, **Prijzen**, **Bronnen** of **Eenheden** te klikken. Het getal eronder is het aantal meldingen; **Regels geraakt** zegt hoeveel begrotingsregels minstens één melding hebben.
+2. Klik op een regel in de tabel. Rechts zie je wat er mis is, om welke regel het gaat en bij bronmeldingen uit welke bron de hoeveelheid komt (zie [herkomst van de hoeveelheid](help:quantity-origin)).
 3. Klik op **Toon regel** om naar die regel in de begroting te springen en hem daar te verbeteren.
 4. Klik op **Terug naar controlecentrum** in de balk boven de begroting om terug te gaan naar de lijst.
 
@@ -37,4 +37,4 @@ Is een regel in orde, dan verdwijnt de melding vanzelf uit de lijst.
 
 ## Andere controles vanuit hier
 
-Bovenaan het Controlecentrum staan ook **Prijsupdates beoordelen**, om een nieuwere versie van een prijscatalogus in te lezen en te kiezen welke prijswijzigingen je overneemt; eigen prijzen blijven staan (zie [Prijsbibliotheken](help:price-libraries)), en **Bronrevisies vergelijken**, om een oude en een nieuwe versie van een tekening of model naast elkaar te leggen en te zien welke gekoppelde regels veranderen.
+Rechtsboven in het Controlecentrum staan ook **Prijsupdates beoordelen**, om een nieuwere versie van een prijscatalogus in te lezen en te kiezen welke prijswijzigingen je overneemt; eigen prijzen blijven staan (zie [Prijsbibliotheken](help:price-libraries)), en **Bronrevisies vergelijken**, om een oude en een nieuwe versie van een tekening of model naast elkaar te leggen en te zien welke gekoppelde regels veranderen.

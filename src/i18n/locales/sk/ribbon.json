@@ -3,18 +3,14 @@
     "file": "Súbor",
     "home": "Rozpočet",
     "budget": "Rozpočet",
-    "ifc": "IFC",
     "view": "Zobrazenie",
     "rapportage": "Zostavy",
     "offerte": "Ponuka",
     "spreadsheet": "Tabuľka",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Formát textu"
   },
-  "placeholders": {
-    "viewer3d": "3D prehliadač IFC — pretiahnite súbor .ifc na plochu alebo kliknite na „Otvoriť IFC...“",
-    "pdf": "Prehliadač PDF s meracími nástrojmi — otvorte PDF a použite nástroje na dĺžku/plochu"
+  "find": {
+    "label": "Hľadať v rozpočte"
   },
   "home": {
     "clipboard": "Schránka",
@@ -75,6 +71,9 @@
     "projectGroup": "Projekt",
     "projectData": "Údaje projektu",
     "projectDataTitle": "Nastaviť názov/číslo projektu, objednávateľa, dátum zostavy a ukazovatele",
+    "tutorials": "Cvičenia",
+    "tutorialsTitle": "Naučte sa program krok za krokom v cvičnom rozpočte",
+    "helpGroup": "Pomocník",
     "variants": "Varianty",
     "variantsOnTitle": "Varianty rozpočtu sú zapnuté. Kliknutím vypnete.",
     "variantsOffTitle": "Zapnúť varianty rozpočtu (varianty/voľby na riadok)",
@@ -93,7 +92,9 @@
     "optionSetName": "Sada volieb {{n}}",
     "optionName": "Voľba {{letter}}",
     "resourceType": "Druh",
-    "resourceTypeTitle": "Zobraziť alebo skryť stĺpec Druh"
+    "resourceTypeTitle": "Zobraziť alebo skryť stĺpec Druh",
+    "costRecipe": "Nákladový recept",
+    "costRecipeTitle": "Vypočíta náklady jedného stavebného prvku z jeho rozmerov a vloží ho do rozpočtu"
   },
   "budget": {
     "rows": "Riadky",
@@ -106,13 +107,6 @@
     "indent": "Zväčšiť odsadenie",
     "outdent": "Zmenšiť odsadenie"
   },
-  "ifc": {
-    "exchange": "Výmena",
-    "exportIfc": "Export IFC",
-    "importIfc": "Import IFC",
-    "report": "Zostava",
-    "generateReport": "Generovať"
-  },
   "rapportage": {
     "printing": "Tlač",
     "print": "Tlačiť",
@@ -121,6 +115,7 @@
     "pdfExport": "Export PDF",
     "excelExport": "Export Excel",
     "ifcExport": "Export IFC",
+    "htmlExport": "Export HTML",
     "reports": "Zostavy",
     "clientBudget": "Rozpočet pre investora",
     "internalBudget": "Interný",
@@ -158,7 +153,7 @@
     "properties": "Vlastnosti",
     "propertiesTitle": "Vlastnosti zostavy: množstvá zap./vyp., zvýraznenie zmien",
     "logos": "Logá",
-    "logosTitle": "Nastavenie lôg pre zostavy (štandardné alebo vlastné logo vľavo/vpravo)",
+    "logosTitle": "Nastavenie lôg pre zostavy (vľavo/vpravo)",
     "logosModalTitle": "Logá v zostavách",
     "propsModalTitle": "Vlastnosti zostavy",
     "propShowQuantities": "Zobraziť množstvá",
@@ -177,7 +172,13 @@
     "lineColor": "Farba čiary",
     "lineColorTitle": "Farba zvýrazňujúcej čiary v hlavičke",
     "default": "Predvolené",
-    "excelExportFailed": "Export Excel"
+    "excelExportFailed": "Export Excel",
+    "projectGroup": "Projekt",
+    "projectDocuments": "Projektové dokumenty",
+    "projectDocumentsTitle": "Španielske a mexické projektové dokumenty: rozpočet s výkazom výmer a cenníky č. 1 a č. 2",
+    "docPresupuestoMediciones": "Rozpočet s výkazom výmer",
+    "docCuadroPrecios1": "Cenník č. 1",
+    "docCuadroPrecios2": "Cenník č. 2"
   },
   "view": {
     "zoom": "Priblíženie",
@@ -258,7 +259,7 @@
     "remove": "Odstrániť",
     "document": "DOKUMENT",
     "gegevens": "Údaje",
-    "termijnen": "Termíny",
+    "termijnen": "Platobný kalendár",
     "garanties": "Záruky",
     "version": "VERZIA",
     "send": "Odoslať",

@@ -1,9 +1,16 @@
 import type { StateCreator } from 'zustand';
-import type { CostItem, ExecutionData } from '@/types/costModel';
+import type { Branch, CostItem, ExecutionData } from '@/types/costModel';
 import { effectiveTarieven } from '@/services/calculation/calculator';
 import { activeLibrariesOf, priceCountryOf } from '@/services/pricing/priceLibraries';
 
 interface HistoryEntry {
+  /**
+   * De stand zelf, geen kopie: de store vervangt posten en de lijst bij elke
+   * bewerking door nieuwe objecten en wijzigt een oude stand nooit ter plekke.
+   * Een diepe kopie per stap kostte bij grote begrotingen honderden
+   * milliseconden en veel geheugen (knownbug 223). Wie posten wel ter plekke
+   * wijzigt (extensies), geeft zelf een kopie mee.
+   */
   items: CostItem[];
   description: string;
   /**
@@ -27,9 +34,15 @@ interface HistoryEntry {
   measurementDecimals?: number | null;
   /** Uitvoeringsstaat vóór deze stap (null = nog geen termijnen); alleen gezet als de stap hem wijzigt (issue #46). */
   execution?: ExecutionData | null;
+  /**
+   * Varianten vóór deze stap; alleen gezet als de stap varianten toevoegt of
+   * aanzet (kostenrecept als varianten invoegen). `null` = er waren er geen.
+   */
+  branches?: Branch[] | null;
+  branchesEnabled?: boolean;
 }
 
-type ScheduleExtra = Pick<HistoryEntry, 'currency' | 'priceCountry' | 'priceLibraries' | 'country' | 'measurementDecimals' | 'execution'>;
+type ScheduleExtra = Pick<HistoryEntry, 'currency' | 'priceCountry' | 'priceLibraries' | 'country' | 'measurementDecimals' | 'branches' | 'branchesEnabled' | 'execution'>;
 
 /**
  * Zet valuta en land van de prijsbibliotheek terug en geeft de huidige terug
@@ -49,6 +62,14 @@ function swapScheduleExtra(state: any, entry: HistoryEntry): ScheduleExtra {
   if (entry.execution !== undefined) { back.execution = state.schedule?.execution ?? null; restore.execution = entry.execution; }
   // In het schema is "geen termijnen" een ontbrekend veld, niet null.
   const execution = 'execution' in restore ? { execution: restore.execution ?? undefined } : {};
+  if (entry.branches !== undefined) {
+    back.branches = state.schedule?.branches ? [...state.schedule.branches] : null;
+    restore.branches = entry.branches ? [...entry.branches] : undefined;
+  }
+  if (entry.branchesEnabled !== undefined) {
+    back.branchesEnabled = state.schedule?.branchesEnabled === true;
+    restore.branchesEnabled = entry.branchesEnabled;
+  }
   // '' in de stap = geen land; in het schema staat dan niets.
   const country = entry.country !== undefined ? { country: entry.country || undefined } : {};
   if (entry.country !== undefined) back.country = typeof state.schedule?.country === 'string' ? state.schedule.country : '';
@@ -65,6 +86,8 @@ function definedExtra(extra: ScheduleExtra | undefined): ScheduleExtra {
   if (extra?.country !== undefined) out.country = extra.country;
   if (extra?.measurementDecimals !== undefined) out.measurementDecimals = extra.measurementDecimals;
   if (extra?.execution !== undefined) out.execution = extra.execution;
+  if (extra?.branches !== undefined) out.branches = extra.branches ? [...extra.branches] : null;
+  if (extra?.branchesEnabled !== undefined) out.branchesEnabled = extra.branchesEnabled;
   return out;
 }
 
@@ -111,7 +134,7 @@ export const createHistorySlice: StateCreator<HistorySlice> = (set, get) => ({
 
   pushHistory: (items, description, tarieven, extra) => {
     set((state) => ({
-      undoStack: [...state.undoStack.slice(-MAX_HISTORY + 1), { items: JSON.parse(JSON.stringify(items)), description, tarieven: tarieven ? { ...tarieven } : tarievenOf(state), ...definedExtra(extra) }],
+      undoStack: [...state.undoStack.slice(-MAX_HISTORY + 1), { items, description, tarieven: tarieven ? { ...tarieven } : tarievenOf(state), ...definedExtra(extra) }],
       redoStack: [],
     }));
   },
@@ -125,7 +148,7 @@ export const createHistorySlice: StateCreator<HistorySlice> = (set, get) => ({
     const back = swapScheduleExtra(state, entry);
     set((s: any) => ({
       undoStack: s.undoStack.slice(0, -1),
-      redoStack: [...s.redoStack, { items: JSON.parse(JSON.stringify(currentItems)), description: entry.description, tarieven: tarievenOf(s), ...definedExtra(back) }],
+      redoStack: [...s.redoStack, { items: currentItems, description: entry.description, tarieven: tarievenOf(s), ...definedExtra(back) }],
     }));
     restoreTarieven(set, entry);
     markActiveModified(state);
@@ -141,7 +164,7 @@ export const createHistorySlice: StateCreator<HistorySlice> = (set, get) => ({
     const back = swapScheduleExtra(state, entry);
     set((s: any) => ({
       redoStack: s.redoStack.slice(0, -1),
-      undoStack: [...s.undoStack, { items: JSON.parse(JSON.stringify(currentItems)), description: entry.description, tarieven: tarievenOf(s), ...definedExtra(back) }],
+      undoStack: [...s.undoStack, { items: currentItems, description: entry.description, tarieven: tarievenOf(s), ...definedExtra(back) }],
     }));
     restoreTarieven(set, entry);
     markActiveModified(state);

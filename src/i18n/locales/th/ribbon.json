@@ -3,18 +3,14 @@
     "file": "ไฟล์",
     "home": "ประมาณราคา",
     "budget": "ประมาณราคา",
-    "ifc": "IFC",
     "view": "มุมมอง",
     "rapportage": "รายงาน",
     "offerte": "ใบเสนอราคา",
     "spreadsheet": "สเปรดชีต",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "จัดรูปแบบข้อความ"
   },
-  "placeholders": {
-    "viewer3d": "โปรแกรมดู IFC แบบ 3 มิติ — ลากไฟล์ .ifc มาวางบนพื้นที่ทำงาน หรือคลิก \"เปิด IFC...\"",
-    "pdf": "โปรแกรมดู PDF พร้อมเครื่องมือวัด — เปิดไฟล์ PDF แล้วใช้เครื่องมือวัดความยาว/พื้นที่"
+  "find": {
+    "label": "ค้นหาในประมาณการ"
   },
   "home": {
     "clipboard": "คลิปบอร์ด",
@@ -75,6 +71,9 @@
     "projectGroup": "โครงการ",
     "projectData": "รายละเอียดโครงการ",
     "projectDataTitle": "กำหนดชื่อ/เลขที่โครงการ เจ้าของงาน วันที่รายงาน และตัวเลขสำคัญ",
+    "tutorials": "แบบฝึกหัด",
+    "tutorialsTitle": "เรียนรู้โปรแกรมทีละขั้นตอนในประมาณการฝึกหัด",
+    "helpGroup": "ความช่วยเหลือ",
     "variants": "ทางเลือก",
     "variantsOnTitle": "ทางเลือกของการประมาณราคาเปิดอยู่ คลิกเพื่อปิด",
     "variantsOffTitle": "เปิดใช้ทางเลือกของการประมาณราคา (ทางเลือก/ตัวเลือกต่อบรรทัด)",
@@ -91,7 +90,9 @@
     "optionSetName": "ชุดตัวเลือก {{n}}",
     "optionName": "ตัวเลือก {{letter}}",
     "resourceType": "ประเภทต้นทุน",
-    "resourceTypeTitle": "แสดงหรือซ่อนคอลัมน์ประเภทต้นทุน"
+    "resourceTypeTitle": "แสดงหรือซ่อนคอลัมน์ประเภทต้นทุน",
+    "costRecipe": "สูตรต้นทุน",
+    "costRecipeTitle": "คำนวณต้นทุนขององค์ประกอบอาคารหนึ่งชิ้นจากขนาด แล้ววางในประมาณราคา"
   },
   "budget": {
     "rows": "แถว",
@@ -104,13 +105,6 @@
     "indent": "เพิ่มระดับย่อย",
     "outdent": "ลดระดับย่อย"
   },
-  "ifc": {
-    "exchange": "แลกเปลี่ยนข้อมูล",
-    "exportIfc": "ส่งออก IFC",
-    "importIfc": "นำเข้า IFC",
-    "report": "รายงาน",
-    "generateReport": "สร้าง"
-  },
   "rapportage": {
     "printing": "พิมพ์",
     "print": "พิมพ์",
@@ -119,6 +113,7 @@
     "pdfExport": "ส่งออก PDF",
     "excelExport": "ส่งออก Excel",
     "ifcExport": "ส่งออก IFC",
+    "htmlExport": "ส่งออก HTML",
     "reports": "รายงาน",
     "clientBudget": "ประมาณราคาสำหรับเจ้าของงาน",
     "internalBudget": "ภายใน",
@@ -156,7 +151,7 @@
     "properties": "คุณสมบัติ",
     "propertiesTitle": "คุณสมบัติรายงาน: เปิด/ปิดปริมาณ การเน้นสีการเปลี่ยนแปลง",
     "logos": "โลโก้",
-    "logosTitle": "ตั้งค่าโลโก้สำหรับรายงาน (มาตรฐานหรือโลโก้กำหนดเอง ซ้าย/ขวา)",
+    "logosTitle": "ตั้งค่าโลโก้สำหรับรายงาน (ซ้าย/ขวา)",
     "logosModalTitle": "โลโก้ในรายงาน",
     "propsModalTitle": "คุณสมบัติรายงาน",
     "propShowQuantities": "แสดงปริมาณ",
@@ -175,7 +170,13 @@
     "lineColor": "สีเส้น",
     "lineColorTitle": "สีของเส้นเน้นในหัวกระดาษ",
     "default": "ค่าเริ่มต้น",
-    "excelExportFailed": "ส่งออก Excel"
+    "excelExportFailed": "ส่งออก Excel",
+    "projectGroup": "โครงการ",
+    "projectDocuments": "เอกสารโครงการ",
+    "projectDocumentsTitle": "เอกสารโครงการของสเปนและเม็กซิโก: ประมาณการพร้อมการวัดปริมาณ และบัญชีราคาฉบับที่ 1 และ 2",
+    "docPresupuestoMediciones": "ประมาณการและการวัดปริมาณ",
+    "docCuadroPrecios1": "บัญชีราคาฉบับที่ 1",
+    "docCuadroPrecios2": "บัญชีราคาฉบับที่ 2"
   },
   "view": {
     "zoom": "ย่อ/ขยาย",

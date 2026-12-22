@@ -1,5 +1,5 @@
 import type { StateCreator } from 'zustand';
-import type { CostSchedule, ProjectProperty, Branch } from '@/types/costModel';
+import type { CostItem, CostSchedule, ProjectProperty, Branch } from '@/types/costModel';
 import { createDefaultProjectProperties } from '@/types/costModel';
 import { createDefaultSchedule } from '@/data/defaultBudget';
 import { effectiveTarieven, recalculateItems } from '@/services/calculation/calculator';
@@ -175,7 +175,15 @@ export const createCostScheduleSlice: StateCreator<CostScheduleSlice> = (set, ge
           }
         }
       }
+      // De regels van de verwijderde varianten gaan naar de variant erboven.
+      // Anders bleven ze achter met een variant die niet meer bestaat:
+      // verborgen, maar in de opgeslagen totalen nog meegeteld (knownbug 162).
+      const parentId = branches.find(b => b.id === id)?.parentId;
+      const target = parentId && branches.some(b => b.id === parentId) ? parentId : 'main';
+      const items: CostItem[] = (state as any).items ?? [];
+      const moved = items.some(item => item.branchId && toRemove.has(item.branchId));
       return {
+        ...((moved ? { items: items.map(item => item.branchId && toRemove.has(item.branchId) ? { ...item, branchId: target } : item) } : {}) as Partial<CostScheduleSlice>),
         schedule: {
           ...state.schedule,
           branches: branches.filter(b => !toRemove.has(b.id)),

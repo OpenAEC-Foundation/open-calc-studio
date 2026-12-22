@@ -33,5 +33,20 @@
   "welcomeTitle": "Välkommen till Open Calc Studio",
   "welcomeText": "Ny här? En kort rundtur visar dig på ungefär en minut var allt finns. Ingenting ändras i din kalkyl.",
   "welcomeLater": "Du kan också ta rundturen senare, via {{help}}.",
-  "welcomeNo": "Nej tack"
+  "welcomeNo": "Nej tack",
+  "tutorialShow": "Visa mig",
+  "tutorialStop": "Avbryt",
+  "tutorialElsewhere": "Övningen fortsätter i övningskalkylen.",
+  "tutorialBack": "Tillbaka till övningskalkylen",
+  "tutorialEstimate": "Övningskalkyl",
+  "tutorialsHeading": "Öva",
+  "tutorialsTitle": "Övningar",
+  "tutorialsIntro": "Du gör stegen själv, i en separat övningskalkyl. Ingenting ändras i ditt eget arbete. Har du kört fast? {{show}} gör steget åt dig.",
+  "tutorialMinutes": "Ungefär {{n}} minuter",
+  "tutorialCompleted": "klar",
+  "tutorialStart": "Starta",
+  "tutorialAgain": "Igen",
+  "tutorialOffer": "Vill du hellre prova själv? Den här sidan finns också som en övning på ungefär {{n}} minuter.",
+  "tutorialOfferStart": "Starta övningen",
+  "tutorialNext": "Nästa övning"
 }

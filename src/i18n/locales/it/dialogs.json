@@ -113,5 +113,34 @@
       "luecken_other": "{{count}} posizioni contengono campi da compilare (Ausschreiber-/Bieterlücken); compaiono come ____ nelle note."
     },
     "plannerTitle": "Importato da Open Planner Studio"
+  },
+  "costRecipe": {
+    "title": "Ricetta di costo",
+    "recipes": "Ricette",
+    "builtIn": "Incluse",
+    "own": "Ricette personali",
+    "import": "Importa…",
+    "export": "Esporta",
+    "remove": "Rimuovi",
+    "dimensions": "Dimensioni",
+    "breakdown": "Composizione dei costi",
+    "total": "Totale",
+    "perUnit": "Per {{unit}}",
+    "hours": "Ore",
+    "indicative": "Valore indicativo: un prezzo o una resa di manodopera della ricetta, oppure un prezzo di riferimento. Inserisci il tuo prezzo nella libreria prezzi del preventivo.",
+    "otherCurrency": "I prezzi di questa ricetta sono in {{recipe}}; il preventivo è in {{estimate}}. Inserisci i tuoi prezzi.",
+    "variants": "Varianti",
+    "addVariant": "Aggiungi queste dimensioni come variante",
+    "variant": "Variante",
+    "difference": "Differenza",
+    "cheapest": "Più economica",
+    "invalid": "Non valida",
+    "removeVariant": "Rimuovi la variante {{name}}",
+    "variantsHint": "Aggiungi due o più serie di dimensioni per vedere quale costa meno.",
+    "standardVariant": "Dimensioni standard",
+    "insert": "Inserisci nel computo",
+    "insertVariants": "Inserisci le varianti come varianti del computo",
+    "undoInsert": "Ricetta di costo: {{name}}",
+    "undoInsertVariants": "Ricetta di costo: {{name}}, {{count}} varianti"
   }
 }

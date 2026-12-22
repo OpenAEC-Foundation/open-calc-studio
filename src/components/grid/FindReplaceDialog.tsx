@@ -19,6 +19,7 @@ export default function FindReplaceDialog({ open, onClose }: Props) {
   const { t } = useTranslation('grid');
   const items = useAppStore((s) => s.items);
   const updateItem = useAppStore((s) => s.updateItem);
+  const updateItems = useAppStore((s) => s.updateItems);
   const toggleCollapse = useAppStore(s => s.toggleCollapse);
   const pushHistory = useAppStore((s) => s.pushHistory);
   const setActiveCell = useAppStore((s) => s.setActiveCell);
@@ -100,10 +101,9 @@ export default function FindReplaceDialog({ open, onClose }: Props) {
     const targets = matches.filter((m) => m.field !== 'nr');
     if (targets.length === 0) return;
     pushHistory(items, t('undo.replaceAll', { count: targets.length }));
-    for (const m of targets) {
-      updateItem(m.id, m.field, m.text.replace(re, () => replaceWith));
-    }
-  }, [matches, query, replaceWith, items, pushHistory, updateItem, t]);
+    // Alle treffers in één keer: één herberekening (knownbug 224).
+    updateItems(targets.map((m) => ({ id: m.id, field: m.field, value: m.text.replace(re, () => replaceWith) })));
+  }, [matches, query, replaceWith, items, pushHistory, updateItems, t]);
 
   if (!open) return null;
 
@@ -114,23 +114,25 @@ export default function FindReplaceDialog({ open, onClose }: Props) {
           ref={inputRef}
           className="find-replace-input"
           placeholder={t('findReplace.searchPlaceholder')}
+          aria-label={t('findReplace.searchPlaceholder')}
           value={query}
           onChange={(e) => { setQuery(e.target.value); setCursor(0); }}
           onKeyDown={(e) => {
             if (e.key === 'Enter') { e.preventDefault(); findNext(e.shiftKey ? -1 : 1); }
           }}
         />
-        <span className="find-replace-count">
+        <span className="find-replace-count" role="status">
           {query.trim() ? (matches.length === 0 ? t('findReplace.none') : `${Math.min(cursor + 1, matches.length)}/${matches.length}`) : ''}
         </span>
-        <button className="find-replace-btn" title={t('findReplace.previous')} onClick={() => findNext(-1)} disabled={matches.length === 0}>↑</button>
-        <button className="find-replace-btn" title={t('findReplace.next')} onClick={() => findNext(1)} disabled={matches.length === 0}>↓</button>
-        <button className="find-replace-btn find-replace-close" title={t('findReplace.close')} onClick={onClose}>×</button>
+        <button className="find-replace-btn" title={t('findReplace.previous')} aria-label={t('findReplace.previous')} onClick={() => findNext(-1)} disabled={matches.length === 0}>↑</button>
+        <button className="find-replace-btn" title={t('findReplace.next')} aria-label={t('findReplace.next')} onClick={() => findNext(1)} disabled={matches.length === 0}>↓</button>
+        <button className="find-replace-btn find-replace-close" title={t('findReplace.close')} aria-label={t('findReplace.close')} onClick={onClose}>×</button>
       </div>
       <div className="find-replace-row">
         <input
           className="find-replace-input"
           placeholder={t('findReplace.replacePlaceholder')}
+          aria-label={t('findReplace.replacePlaceholder')}
           value={replaceWith}
           onChange={(e) => setReplaceWith(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); replaceOne(); } }}

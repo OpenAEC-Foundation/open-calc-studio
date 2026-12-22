@@ -1,5 +1,13 @@
 {
   "normHoursPer": "{{norm}} ש׳/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (מחלק מ-UI-1)",
+    "dropDivisor": "שורה זו מחשבת עם {{norm}} ÷ {{cap}} = {{shown}} ל-{{unit}}. המחלק {{cap}} מגיע מ-UI-1. עם המספר החדש המחלק מתבטל והערך יהיה {{typed}} ל-{{unit}}. להמשיך?"
+  },
+  "hourLine": {
+    "priceBecomesRate": "לשורה זו היה מחיר {{price}}. כעבודה בשעות, השכר השעתי ({{rate}} לשעה) הופך למחיר, ו-{{column}} הופך ל-1. להמשיך?",
+    "missingNorm": "הזן כמה שעות לכל {{unit}}. רק אז השכר השעתי נספר."
+  },
   "sumBar": {
     "label": "חישוב",
     "hours": "{{n}} ש׳",
@@ -31,7 +39,7 @@
     "hoeveelheid": "כמות",
     "unit": "יחידת מידה",
     "unitShort": "יח'",
-    "verrekenbaar": "התחש'",
+    "verrekenbaar": "בר-התחשבנות",
     "stelpostShort": "מ",
     "normUnitPrice": "מחיר/משאב",
     "price": "מחיר",
@@ -40,7 +48,7 @@
     "total": "סה\"כ",
     "chapterCode": "פרק",
     "paragraph": "סעיף",
-    "norm": "תקן",
+    "perUnit": "ליחידה",
     "hours": "שעות",
     "tarief": "שכר שעתי",
     "labour": "עבודה",
@@ -70,7 +78,7 @@
     "chapterCode": "פרק",
     "paragraph": "סעיף",
     "price": "מחיר",
-    "norm": "תקן",
+    "perUnit": "ליח'",
     "hours": "שע'",
     "tarief": "שכר",
     "labour": "עבו'",
@@ -95,8 +103,8 @@
     "total": "סכום (סכום)\nשורת חישוב: = מח'יח'\nסעיף מעקב: Σ סכומי השורות\nסעיף אומדן: Σ סכומי סעיפי המעקב\nפרק: Σ סכומי סעיפי המשנה",
     "chapterCode": "מספר הפרק",
     "paragraph": "מספר הסעיף",
-    "wpPrice": "מחיר ליחידה / למשאב",
-    "wpNorm": "תפוקה",
+    "wpPrice": "מחיר ליחידה / למשאב; בשורה עם שכר שעתי: השכר השעתי",
+    "wpNorm": "ליחידה (תקן)\nשעות או צריכה ליחידה של השורה",
     "wpHours": "שעות (מחושב: מס' × תקן)",
     "wpTarief": "שכר שעתי: קבוצה A, B או C (תעריף בשעות ותוספות), או הקלד סכום משלך לשעה",
     "wpLabour": "עלויות עבודה\nסכום השורות שסוג המשאב בהן = עבודה",
@@ -241,7 +249,18 @@
     "roundingOff": "ללא",
     "roundingCustom": "משלך",
     "hoursAllFixed": "כל השעות בפרק זה ({{fixed}}) קבועות: אין להן נורמה, ולכן הן אינן משתנות יחסית. שנו את השעות בשורות עצמן.",
-    "hoursBelowFixed": "בפרק זה כבר יש {{fixed}} שעות ללא נורמה (למשל יחידת שעה עם שכר שעתי משלה). הן אינן משתנות יחסית, לכן הקלידו לפחות {{fixed}}."
+    "hoursBelowFixed": "בפרק זה כבר יש {{fixed}} שעות ללא נורמה (למשל יחידת שעה עם שכר שעתי משלה). הן אינן משתנות יחסית, לכן הקלידו לפחות {{fixed}}.",
+    "dragTitle": "גררו או חצים: שינוי הסדר",
+    "nameTitle": "שם התוספת",
+    "baseTitle": "על מה מחושבת תוספת זו",
+    "addMarkup": "הוספת תוספת",
+    "removeMarkup": "הסרת תוספת",
+    "newMarkup": "תוספת חדשה",
+    "baseWithAbove": "עם התוספות שמעל",
+    "addMarkupDirect": "תוספת על עלויות ישירות",
+    "addMarkupCostPrice": "תוספת על מחיר עלות",
+    "baseOwnCosts": "עלויות ישירות (− קבלנות משנה, סכומים זמניים)",
+    "baseWithoutAbove": "ללא התוספות שמעל"
   },
   "undo": {
     "labourLine": "הוספת שורת עבודה",
@@ -265,7 +284,10 @@
     "vatBaseSet": "קביעת בסיס ה{{taxName, tax:מע\"מ}}",
     "finalAmountSet": "קביעת הסכום הסופי",
     "roundingStep": "צעד העיגול",
-    "measurementLines": "עריכת שורות מדידה"
+    "measurementLines": "עריכת שורות מדידה",
+    "markupName": "שם תוספת",
+    "markupBase": "בסיס תוספת",
+    "markupOrder": "סדר תוספות"
   },
   "pdfLinkMissing": "מדידת מקור ה-PDF חסרה; הכמות הידועה האחרונה נשמרת. יש לקשר את המדידה מחדש.",
   "measurement": {
@@ -299,9 +321,15 @@
     "expressionHint": "הקלידו =a*b*c/2 לנוסחת שורה: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "נוסחת שורה {{expression}}, חלה גם על השורות שמתחת. לחצו לשינוי; רוקנו כדי להסיר.",
     "expressionContinued": "אותה נוסחת שורה כמו למעלה: {{expression}}. לחצו כדי לשנות אותה החל משורה זו.",
-    "shape": "צורה",
-    "shapeChoose": "בחירת צורה",
+    "shape": "סוג שורה",
+    "shapeChoose": "בחירת סוג שורה",
     "shapeStandard": "רגיל",
+    "surcharge": "תוספת %",
+    "surchargeFormula": "% מהשורות שמעל",
+    "surchargeName": "תוספת",
+    "surchargeOf": "מתוך {{base}}",
+    "surchargeZero": "הסכום למעלה הוא 0",
+    "surchargeBase": "סכום השורות הרגילות שמעל",
     "shapeNote": "כל צורה מוכפלת בכמות. ø הוא הקוטר: הזינו אותו תחת {{length}}.",
     "shapeWrongUnit": "נותן {{unit}}; סעיף זה ב־{{postUnit}}",
     "shapeUnitConfirm": "סעיף זה ב־{{from}}. {{shape}} נותן {{to}}. לשנות את היחידה ל־{{to}}? בדקו אחר כך את המחיר.",

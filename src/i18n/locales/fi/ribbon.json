@@ -3,18 +3,14 @@
     "file": "Tiedosto",
     "home": "Kustannusarvio",
     "budget": "Kustannusarvio",
-    "ifc": "IFC",
     "view": "Näytä",
     "rapportage": "Raportit",
     "offerte": "Tarjous",
     "spreadsheet": "Taulukko",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Tekstin muotoilu"
   },
-  "placeholders": {
-    "viewer3d": "3D IFC -katselin — vedä .ifc-tiedosto piirtoalueelle tai napsauta \"Avaa IFC...\"",
-    "pdf": "PDF-katselin mittaustyökaluilla — avaa PDF ja mittaa pituuksia tai pinta-aloja"
+  "find": {
+    "label": "Etsi laskelmasta"
   },
   "home": {
     "clipboard": "Leikepöytä",
@@ -75,6 +71,9 @@
     "projectGroup": "Projekti",
     "projectData": "Projektin tiedot",
     "projectDataTitle": "Aseta projektin nimi/numero, tilaaja, raportin päiväys ja tunnusluvut",
+    "tutorials": "Harjoitukset",
+    "tutorialsTitle": "Opettele ohjelma vaihe vaiheelta harjoituslaskelmassa",
+    "helpGroup": "Ohje",
     "variants": "Variantit",
     "variantsOnTitle": "Kustannusarvion variantit ovat päällä. Napsauta poistaaksesi käytöstä.",
     "variantsOffTitle": "Ota kustannusarvion variantit käyttöön (variantit/vaihtoehdot riveittäin)",
@@ -91,7 +90,9 @@
     "optionSetName": "Vaihtoehtoryhmä {{n}}",
     "optionName": "Vaihtoehto {{letter}}",
     "resourceType": "Laji",
-    "resourceTypeTitle": "Näytä tai piilota sarake Laji"
+    "resourceTypeTitle": "Näytä tai piilota sarake Laji",
+    "costRecipe": "Kustannusresepti",
+    "costRecipeTitle": "Laske yhden rakennusosan kustannukset sen mitoista ja lisää se kustannusarvioon"
   },
   "budget": {
     "rows": "Rivit",
@@ -104,13 +105,6 @@
     "indent": "Sisennä",
     "outdent": "Vähennä sisennystä"
   },
-  "ifc": {
-    "exchange": "Tiedonsiirto",
-    "exportIfc": "IFC-vienti",
-    "importIfc": "IFC-tuonti",
-    "report": "Raportti",
-    "generateReport": "Luo"
-  },
   "rapportage": {
     "printing": "Tulostus",
     "print": "Tulosta",
@@ -119,6 +113,7 @@
     "pdfExport": "PDF-vienti",
     "excelExport": "Excel-vienti",
     "ifcExport": "IFC-vienti",
+    "htmlExport": "HTML-vienti",
     "reports": "Raportit",
     "clientBudget": "Tilaajan kustannusarvio",
     "internalBudget": "Sisäinen",
@@ -156,7 +151,7 @@
     "properties": "Ominaisuudet",
     "propertiesTitle": "Raportin ominaisuudet: määrät päälle/pois, muutoskorostukset",
     "logos": "Logot",
-    "logosTitle": "Määritä raporttien logot (vakio tai oma logo vasemmalla/oikealla)",
+    "logosTitle": "Määritä raporttien logot (vasemmalla/oikealla)",
     "logosModalTitle": "Raportin logot",
     "propsModalTitle": "Raportin ominaisuudet",
     "propShowQuantities": "Näytä määrät",
@@ -175,7 +170,13 @@
     "lineColor": "Viivan väri",
     "lineColorTitle": "Ylätunnisteen korostusviivan väri",
     "default": "Oletus",
-    "excelExportFailed": "Excel-vienti"
+    "excelExportFailed": "Excel-vienti",
+    "projectGroup": "Projekti",
+    "projectDocuments": "Projektiasiakirjat",
+    "projectDocumentsTitle": "Espanjalaiset ja meksikolaiset projektiasiakirjat: määrälaskelma ja hinnastot nro 1 ja nro 2",
+    "docPresupuestoMediciones": "Kustannusarvio ja määrät",
+    "docCuadroPrecios1": "Hinnasto nro 1",
+    "docCuadroPrecios2": "Hinnasto nro 2"
   },
   "view": {
     "zoom": "Zoomaus",

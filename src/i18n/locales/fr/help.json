@@ -33,5 +33,20 @@
   "welcomeTitle": "Bienvenue dans Open Calc Studio",
   "welcomeText": "Nouveau ici ? Une courte visite guidée vous montre en une minute environ où tout se trouve. Rien ne change dans votre devis.",
   "welcomeLater": "Vous pouvez aussi faire la visite plus tard, depuis {{help}}.",
-  "welcomeNo": "Non, merci"
+  "welcomeNo": "Non, merci",
+  "tutorialShow": "Montrer",
+  "tutorialStop": "Arrêter",
+  "tutorialElsewhere": "L'exercice se poursuit dans le devis d'exercice.",
+  "tutorialBack": "Retour au devis d'exercice",
+  "tutorialEstimate": "Devis d'exercice",
+  "tutorialsHeading": "S'exercer",
+  "tutorialsTitle": "Exercices",
+  "tutorialsIntro": "Vous faites les étapes vous-même, dans un devis d'exercice séparé. Rien ne change dans votre propre travail. Bloqué ? {{show}} fait l'étape pour vous.",
+  "tutorialMinutes": "Environ {{n}} minutes",
+  "tutorialCompleted": "fait",
+  "tutorialStart": "Démarrer",
+  "tutorialAgain": "Recommencer",
+  "tutorialOffer": "Vous préférez le faire vous-même ? Cette page existe aussi sous forme d'exercice d'environ {{n}} minutes.",
+  "tutorialOfferStart": "Démarrer l'exercice",
+  "tutorialNext": "Exercice suivant"
 }

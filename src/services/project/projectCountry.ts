@@ -17,14 +17,23 @@ export { planCountryChange, projectCountryOf, reducedRateUnavailable, withTaxDef
  * Choose the country of the active estimate: one undo step that marks the
  * document modified. When currency or tax rates were changed by hand, `confirm`
  * asks before replacing them; no keeps them and changes only country and library.
+ * When a tax row has a caption the user wrote, `confirmCaptions` asks whether
+ * the country's caption replaces it; no keeps it (#178).
  */
-export function chooseProjectCountry(code: string, confirm: (message: string) => boolean = (m) => window.confirm(m)): void {
+export function chooseProjectCountry(code: string, confirm: (message: string) => boolean = (m) => window.confirm(m), confirmCaptions: (message: string) => boolean = confirm): void {
   const state = useAppStore.getState();
   const language = i18next.language;
+  const country = countryName(code.toUpperCase(), language);
+  let keepOwnValues = false;
   let change = planCountryChange(state.schedule, state.items, code, language);
   if (change.replacesOwnValues) {
-    const ok = confirm(uiText('countryReplaceConfirm', 'This estimate has its own currency or tax rates. Replace them with those of {{country}}?\n\nCancel keeps them; only the country changes.', { country: countryName(code.toUpperCase(), language) }));
-    if (!ok) change = planCountryChange(state.schedule, state.items, code, language, true);
+    const ok = confirm(uiText('countryReplaceConfirm', 'This estimate has its own currency or tax rates. Replace them with those of {{country}}?\n\nCancel keeps them; only the country changes.', { country }));
+    if (!ok) { keepOwnValues = true; change = planCountryChange(state.schedule, state.items, code, language, true); }
+  }
+  if (change.ownCaptions.length > 0) {
+    const captions = change.ownCaptions.map(caption => `"${caption.trim()}"`).join(', ');
+    const ok = confirmCaptions(uiText('countryCaptionConfirm', 'The tax rows have their own caption ({{captions}}). Replace it with the caption of {{country}}?\n\nCancel keeps your own caption.', { captions, country }));
+    if (ok) change = planCountryChange(state.schedule, state.items, code, language, keepOwnValues, true);
   }
   const { patch } = change;
   const before = state.schedule;

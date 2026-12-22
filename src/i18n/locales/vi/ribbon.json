@@ -3,18 +3,14 @@
     "file": "Tệp",
     "home": "Dự toán",
     "budget": "Dự toán",
-    "ifc": "IFC",
     "view": "Xem",
     "rapportage": "Báo cáo",
     "offerte": "Báo giá",
     "spreadsheet": "Trang tính",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "Định dạng văn bản"
   },
-  "placeholders": {
-    "viewer3d": "Trình xem IFC 3D — kéo một tệp .ifc vào vùng làm việc hoặc bấm \"Mở IFC...\"",
-    "pdf": "Trình xem PDF có công cụ đo — mở một tệp PDF và dùng công cụ đo chiều dài/diện tích"
+  "find": {
+    "label": "Tìm trong dự toán"
   },
   "home": {
     "clipboard": "Bộ nhớ tạm",
@@ -75,6 +71,9 @@
     "projectGroup": "Dự án",
     "projectData": "Thông tin dự án",
     "projectDataTitle": "Đặt tên/số dự án, chủ đầu tư, ngày báo cáo và các chỉ tiêu chính",
+    "tutorials": "Bài tập",
+    "tutorialsTitle": "Học chương trình từng bước trong một dự toán thực hành",
+    "helpGroup": "Trợ giúp",
     "variants": "Phương án",
     "variantsOnTitle": "Phương án dự toán đang bật. Bấm để tắt.",
     "variantsOffTitle": "Bật phương án dự toán (phương án/tùy chọn theo từng dòng)",
@@ -91,7 +90,9 @@
     "optionSetName": "Bộ tùy chọn {{n}}",
     "optionName": "Tùy chọn {{letter}}",
     "resourceType": "Loại chi phí",
-    "resourceTypeTitle": "Hiện hoặc ẩn cột Loại chi phí"
+    "resourceTypeTitle": "Hiện hoặc ẩn cột Loại chi phí",
+    "costRecipe": "Công thức chi phí",
+    "costRecipeTitle": "Tính chi phí của một cấu kiện từ kích thước của nó và đưa vào dự toán"
   },
   "budget": {
     "rows": "Dòng",
@@ -104,13 +105,6 @@
     "indent": "Tăng cấp lùi",
     "outdent": "Giảm cấp lùi"
   },
-  "ifc": {
-    "exchange": "Trao đổi dữ liệu",
-    "exportIfc": "Xuất IFC",
-    "importIfc": "Nhập IFC",
-    "report": "Báo cáo",
-    "generateReport": "Tạo"
-  },
   "rapportage": {
     "printing": "In",
     "print": "In",
@@ -119,6 +113,7 @@
     "pdfExport": "Xuất PDF",
     "excelExport": "Xuất Excel",
     "ifcExport": "Xuất IFC",
+    "htmlExport": "Xuất HTML",
     "reports": "Báo cáo",
     "clientBudget": "Dự toán cho chủ đầu tư",
     "internalBudget": "Nội bộ",
@@ -156,7 +151,7 @@
     "properties": "Thuộc tính",
     "propertiesTitle": "Thuộc tính báo cáo: bật/tắt khối lượng, tô sáng thay đổi",
     "logos": "Logo",
-    "logosTitle": "Cấu hình logo cho báo cáo (mặc định hoặc logo tùy chỉnh bên trái/phải)",
+    "logosTitle": "Cấu hình logo cho báo cáo (bên trái/phải)",
     "logosModalTitle": "Logo trong báo cáo",
     "propsModalTitle": "Thuộc tính báo cáo",
     "propShowQuantities": "Hiện khối lượng",
@@ -175,7 +170,13 @@
     "lineColor": "Màu đường kẻ",
     "lineColorTitle": "Màu của đường nhấn ở đầu trang",
     "default": "Mặc định",
-    "excelExportFailed": "Xuất Excel"
+    "excelExportFailed": "Xuất Excel",
+    "projectGroup": "Dự án",
+    "projectDocuments": "Hồ sơ dự án",
+    "projectDocumentsTitle": "Hồ sơ dự án Tây Ban Nha và Mexico: dự toán kèm đo bóc khối lượng và bảng giá số 1 và số 2",
+    "docPresupuestoMediciones": "Dự toán và khối lượng",
+    "docCuadroPrecios1": "Bảng giá số 1",
+    "docCuadroPrecios2": "Bảng giá số 2"
   },
   "view": {
     "zoom": "Thu phóng",

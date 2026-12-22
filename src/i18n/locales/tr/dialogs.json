@@ -113,5 +113,34 @@
       "luecken_other": "{{count}} pozisyon doldurulacak boşluklar içeriyor (Ausschreiber-/Bieterlücken); notlarda ____ olarak görünür."
     },
     "plannerTitle": "Open Planner Studio’dan içe aktarıldı"
+  },
+  "costRecipe": {
+    "title": "Maliyet reçetesi",
+    "recipes": "Reçeteler",
+    "builtIn": "Birlikte gelen",
+    "own": "Kendi reçeteleriniz",
+    "import": "İçe aktar…",
+    "export": "Dışa aktar",
+    "remove": "Kaldır",
+    "dimensions": "Ölçüler",
+    "breakdown": "Maliyet dökümü",
+    "total": "Toplam",
+    "perUnit": "{{unit}} başına",
+    "hours": "Saatler",
+    "indicative": "Tahmini değer: tariften bir fiyat veya işçilik normu ya da referans fiyat. Kendi fiyatınızı keşfin fiyat kütüphanesine girin.",
+    "otherCurrency": "Bu tarifteki fiyatlar {{recipe}} cinsinden, keşif ise {{estimate}} cinsinden. Kendi fiyatlarınızı girin.",
+    "variants": "Varyantlar",
+    "addVariant": "Bu ölçüleri varyant olarak ekle",
+    "variant": "Varyant",
+    "difference": "Fark",
+    "cheapest": "En ucuz",
+    "invalid": "Geçerli değil",
+    "removeVariant": "{{name}} varyantını kaldır",
+    "variantsHint": "Hangisinin en az maliyetli olduğunu görmek için iki veya daha fazla ölçü seti ekleyin.",
+    "standardVariant": "Standart ölçüler",
+    "insert": "Keşfe yerleştir",
+    "insertVariants": "Varyantları keşif varyantları olarak yerleştir",
+    "undoInsert": "Maliyet reçetesi: {{name}}",
+    "undoInsertVariants": "Maliyet reçetesi: {{name}}, {{count}} varyant"
   }
 }

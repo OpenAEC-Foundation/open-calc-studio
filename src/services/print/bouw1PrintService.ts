@@ -13,8 +13,10 @@ import { printFontCss } from './browserPrint';
  */
 
 import type { CostItem, CostSchedule, CompanyInfo } from '@/types/costModel';
-import { effectiveTarieven, getStaartBreakdown } from '@/services/calculation/calculator';
+import { computeKostprijsBreakdown, effectiveTarieven, getStaartBreakdown } from '@/services/calculation/calculator';
 import { isStagartRowType } from '@/types/costModel';
+import { markupBlocks } from '@/services/calculation/markupBlocks';
+import { markupCaption } from './markupCaption';
 import { makeReportContext, type ReportContext } from '@/i18n/reportI18n';
 import { formatReportDate } from '@/utils/localDate';
 import { regelHours } from '@/services/calculation/labourHours';
@@ -246,32 +248,6 @@ function computeBouw1Rows(items: CostItem[], schedule: CostSchedule): Bouw1Row[]
   return rows;
 }
 
-/** Column totals for summary page */
-interface ColumnTotals {
-  uren: number;
-  loon: number;
-  materiaal: number;
-  materieel: number;
-  stelpost: number;
-  ondaann: number;
-}
-
-function computeColumnTotals(items: CostItem[], schedule: CostSchedule): ColumnTotals {
-  const rows = computeBouw1Rows(items, schedule);
-  // Only sum top-level chapters
-  const topLevelRows = rows.filter(r => r.item.parentId === null && r.item.rowType === 'chapter');
-  let uren = 0, loon = 0, materiaal = 0, materieel = 0, stelpost = 0, ondaann = 0;
-  for (const r of topLevelRows) {
-    uren += r.uren;
-    loon += r.loon;
-    materiaal += r.materiaal;
-    materieel += r.materieel;
-    stelpost += r.stelpost;
-    ondaann += r.ondaann;
-  }
-  return { uren, loon, materiaal, materieel, stelpost, ondaann };
-}
-
 export function buildBouw1Html(
   schedule: CostSchedule,
   items: CostItem[],
@@ -287,7 +263,6 @@ export function buildBouw1Html(
   const bouw1Rows = computeBouw1Rows(items, schedule);
   const hasStaart = items.some(item => isStagartRowType(item.rowType));
   const breakdown = hasStaart ? getStaartBreakdown(items) : null;
-  const colTotals = computeColumnTotals(items, schedule);
 
   const companyName = companyInfo?.name || t('headings.companyNamePlaceholder');
   const companyAddress = [companyInfo?.visitAddress, companyInfo?.visitCity].filter(Boolean).join(' - ');
@@ -340,7 +315,7 @@ export function buildBouw1Html(
   }
 
   // Summary section
-  let summaryHtml = buildSummarySection(colTotals, breakdown, hasStaart, fx, items);
+  let summaryHtml = buildSummarySection(breakdown, hasStaart, fx, items);
 
   const actionsHtml = includeActions
     ? `<div class="print-actions">
@@ -367,7 +342,7 @@ export function buildBouw1Html(
 <meta charset="UTF-8">
 <title>${esc(t('views.budget'))} - ${esc(schedule.projectName || schedule.name)}</title>
 <style>
-${getBouw1Styles(paperSize)}
+${getBouw1Styles(paperSize, bouw1Columns(bouw1Rows, fx, paperSize))}
 </style>
 </head>
 <body>
@@ -433,8 +408,6 @@ function buildHeaderRow(t: ReportContext['t']): string {
 
 function buildDataRow(dr: Bouw1Row, fx: Bouw1Fmt): string {
   const item = dr.item;
-  const fmtNL = fx.num;
-  const fmtNorm = fx.norm;
 
   if (item.rowType === 'chapter') {
     // Chapter rows: only show hst (at depth 0) or hst+par (depth 1), plus description
@@ -459,61 +432,157 @@ function buildDataRow(dr: Bouw1Row, fx: Bouw1Fmt): string {
   // Regular data row
   const indent = item.depth > 2 ? '&nbsp;'.repeat((item.depth - 2) * 3) : '';
   const tariefLabel = item.tariefGroep ?? 'A';
-
-  // Quantity & unit
-  const qty = fmtNL(item.quantity);
   const unit = fx.ctx.unit(item.unit);
-
-  // Price column: normUnitPrice or unitPrice
-  const price = item.normUnitPrice != null && item.normUnitPrice > 0
-    ? fmtNL(item.normUnitPrice)
-    : (item.unitPrice > 0 ? fmtNL(item.unitPrice) : '');
-
-  // Norm column
-  const norm = fmtNorm(item.normFactor);
-
-  // Uren column
-  const uren = fmtNL(dr.uren);
+  const v = dataRowNumbers(dr, fx);
 
   return `<tr class="data-row ${item.rowType}-row">
     <td class="col-hst">${esc(dr.hst)}</td>
     <td class="col-par">${esc(dr.par)}</td>
     <td class="col-nr">${esc(dr.nr)}</td>
     <td class="col-desc">${indent}${esc(item.description)}</td>
-    <td class="col-qty num">${qty}</td>
+    <td class="col-qty num">${v.qty}</td>
     <td class="col-unit">${esc(String(unit))}</td>
-    <td class="col-price num">${price}</td>
-    <td class="col-norm num">${norm}</td>
-    <td class="col-uren num">${uren}</td>
+    <td class="col-price num">${v.price}</td>
+    <td class="col-norm num">${v.norm}</td>
+    <td class="col-uren num">${v.uren}</td>
     <td class="col-tar">${tariefLabel}</td>
-    <td class="col-loon num">${fmtNL(dr.loon)}</td>
-    <td class="col-mat num">${fmtNL(dr.materiaal)}</td>
-    <td class="col-meel num">${fmtNL(dr.materieel)}</td>
-    <td class="col-stel num">${fmtNL(dr.stelpost)}</td>
-    <td class="col-ond num">${fmtNL(dr.ondaann)}</td>
-    <td class="col-keh num">${fmtNL(dr.kostenEh)}</td>
-    <td class="col-sub num">${fmtNL(item.total)}</td>
-    <td class="col-tot num">${fmtNL(item.total)}</td>
+    <td class="col-loon num">${v.loon}</td>
+    <td class="col-mat num">${v.mat}</td>
+    <td class="col-meel num">${v.meel}</td>
+    <td class="col-stel num">${v.stel}</td>
+    <td class="col-ond num">${v.ond}</td>
+    <td class="col-keh num">${v.keh}</td>
+    <td class="col-sub num">${v.sub}</td>
+    <td class="col-tot num">${v.tot}</td>
   </tr>`;
 }
 
+/** Getalkolommen van de hoofdtabel met hun standaardbreedte (px, A4 liggend). */
+const NUM_COL_WIDTHS = {
+  qty: 42, price: 52, norm: 44, uren: 42, loon: 58, mat: 58,
+  meel: 58, stel: 58, ond: 58, keh: 58, sub: 58, tot: 58,
+} as const;
+type NumCol = keyof typeof NUM_COL_WIDTHS;
+/** Vaste tekstkolommen (px, A4 liggend); de omschrijving krijgt de rest. */
+const TEXT_COL_WIDTHS = { hst: 30, par: 36, nr: 30, unit: 30, tar: 34 } as const;
+
+/** De getallen van een postregel/regel, zoals ze in de cellen komen. */
+function dataRowNumbers(dr: Bouw1Row, fx: Bouw1Fmt): Record<NumCol, string> {
+  const item = dr.item;
+  // Prijs: normUnitPrice, anders unitPrice
+  const price = item.normUnitPrice != null && item.normUnitPrice > 0
+    ? fx.num(item.normUnitPrice)
+    : (item.unitPrice > 0 ? fx.num(item.unitPrice) : '');
+  return {
+    qty: fx.num(item.quantity),
+    price,
+    norm: fx.norm(item.normFactor),
+    ...subtotalNumbers(dr, fx),
+    keh: fx.num(dr.kostenEh),
+    sub: fx.num(item.total),
+    tot: fx.num(item.total),
+  };
+}
+
+/** De getallen van een hoofdstuk-subtotaalregel. */
+function subtotalNumbers(dr: Bouw1Row, fx: Bouw1Fmt): Pick<Record<NumCol, string>, 'uren' | 'loon' | 'mat' | 'meel' | 'stel' | 'ond'> {
+  return {
+    uren: fx.num(dr.uren),
+    loon: fx.num(dr.loon),
+    mat: fx.num(dr.materiaal),
+    meel: fx.num(dr.materieel),
+    stel: fx.num(dr.stelpost),
+    ond: fx.num(dr.ondaann),
+  };
+}
+
+/**
+ * Ruime schatting van de breedte van een getal in Inter met tabular-nums,
+ * in px bij `fontPt`. Gemeten in Inter (ook halfvet): cijfers 0,647 em,
+ * punt/komma/spatie 0,27 em, $ 0,65 em, € 0,68 em; de marges hier zijn
+ * bewust ruimer.
+ */
+function numberTextPx(text: string, fontPt: number): number {
+  let em = 0;
+  for (const ch of text) em += /\d/.test(ch) ? 0.68 : /[.,\s  '’]/.test(ch) ? 0.32 : 0.72;
+  return em * fontPt * (96 / 72);
+}
+
+interface Bouw1Columns {
+  /** Breedte per kolomklasse (zonder "col-"), in px. */
+  widths: Record<string, number>;
+  /** Lettergrootte van de getalcellen in pt. */
+  numberFontPt: number;
+}
+
+/**
+ * Kolombreedtes van de hoofdtabel. Getalkolommen worden breder als hun
+ * langste getal er niet in past (grote bedragen, bv. in pesos, #161), zodat
+ * een bedrag nooit wordt afgekapt; de omschrijving geeft ruimte af. Blijft
+ * er te weinig over voor de omschrijving, dan worden de getallen iets kleiner.
+ */
+function bouw1Columns(rows: Bouw1Row[], fx: Bouw1Fmt, paperSize: PageSize): Bouw1Columns {
+  const pageWidthMm = paperMm(paperSize, 'landscape').width;
+  // De standaardbreedtes schalen zoals voorheen (papier − 28 mm). Beschikbaar
+  // bij het afdrukken: papier min de @page-marges (2 × 8 mm); de body-padding
+  // valt dan weg (@media print).
+  const scale = (pageWidthMm - 28) / (297 - 28);
+  const availablePx = (pageWidthMm - 16) * (96 / 25.4);
+  const minDescPx = 150 * scale;
+  const cellPaddingPx = 6 + 2;
+
+  const longest = Object.fromEntries(Object.keys(NUM_COL_WIDTHS).map(k => [k, ''])) as Record<NumCol, string>;
+  const consider = (values: Partial<Record<NumCol, string>>) => {
+    for (const [k, s] of Object.entries(values) as [NumCol, string][]) {
+      if (numberTextPx(s, 7) > numberTextPx(longest[k], 7)) longest[k] = s;
+    }
+  };
+  for (const dr of rows) {
+    const rt = dr.item.rowType;
+    if (rt === 'chapter') {
+      if (dr.item.depth === 0) consider(subtotalNumbers(dr, fx));
+    } else if (rt !== 'tekstregel') {
+      consider(dataRowNumbers(dr, fx));
+    }
+  }
+
+  const textWidths = Object.fromEntries(Object.entries(TEXT_COL_WIDTHS).map(([k, w]) => [k, w * scale]));
+  const textTotal = Object.values(textWidths).reduce((a, b) => a + b, 0);
+  // Eerst gewone stappen; de kleinste maten zijn alleen voor uitzonderlijk
+  // grote bedragen. Past het zelfs op 4,5 pt niet (biljoenen in bijna elke
+  // kolom), dan blijven de getallen heel, krijgt de omschrijving wat er
+  // overblijft en kan de tabel breder worden dan het papier.
+  const sizes = [7, 6.5, 6, 5.5, 5, 4.5];
+  let chosen: Bouw1Columns | null = null;
+  for (const fontPt of sizes) {
+    const widths: Record<string, number> = { ...textWidths };
+    for (const k of Object.keys(NUM_COL_WIDTHS) as NumCol[]) {
+      const need = longest[k] ? Math.ceil(numberTextPx(longest[k], fontPt) + cellPaddingPx) : 0;
+      widths[k] = Math.max(NUM_COL_WIDTHS[k] * scale, need);
+    }
+    chosen = { widths, numberFontPt: fontPt };
+    const used = textTotal + (Object.keys(NUM_COL_WIDTHS) as NumCol[]).reduce((sum, k) => sum + widths[k], 0);
+    if (availablePx - used >= minDescPx) break;
+  }
+  return chosen!;
+}
+
 function buildChapterSubtotalRow(chapterDR: Bouw1Row, fx: Bouw1Fmt): string {
-  const fmtNL = fx.num;
+  const v = subtotalNumbers(chapterDR, fx);
   return `<tr class="chapter-subtotal">
     <td colspan="8"></td>
-    <td class="num">${fmtNL(chapterDR.uren)}</td>
+    <td class="num">${v.uren}</td>
     <td></td>
-    <td class="num">${fmtNL(chapterDR.loon)}</td>
-    <td class="num">${fmtNL(chapterDR.materiaal)}</td>
-    <td class="num">${fmtNL(chapterDR.materieel)}</td>
-    <td class="num">${fmtNL(chapterDR.stelpost)}</td>
-    <td class="num">${fmtNL(chapterDR.ondaann)}</td>
+    <td class="num">${v.loon}</td>
+    <td class="num">${v.mat}</td>
+    <td class="num">${v.meel}</td>
+    <td class="num">${v.stel}</td>
+    <td class="num">${v.ond}</td>
     <td colspan="3"></td>
   </tr>`;
 }
 
 function buildSummarySection(
-  colTotals: ColumnTotals,
   breakdown: ReturnType<typeof getStaartBreakdown> | null,
   hasStaart: boolean,
   fx: Bouw1Fmt,
@@ -523,62 +592,49 @@ function buildSummarySection(
   const fmtNLForce = fx.force;
   const lbl = (key: string) => esc(t(key));
 
-  // Opslagen oude stijl (BasCalc-imports: ukk, ak, w&r) staan niet in de vaste
-  // Bouw 1-regels hieronder. Toon ze als eigen regel en tel ze mee, anders is
-  // het totaal excl. btw lager dan in het grid (knownbug 128).
-  const legacyRow = (item: CostItem) => `
+  // De opslagen zoals Uren & opslagen ze toont (#220): elke opslagregel van de
+  // begroting, in zijn volgorde, met zijn naam, grondslag en de bedragen die de
+  // rekenkern al gaf. Zo telt ook een staart oude stijl mee (knownbug 128).
+  const blocks = markupBlocks(items);
+  // De kolommen waarover de opslagen rekenen, net als in de desktop-PDF.
+  const kolommen = computeKostprijsBreakdown(items);
+  const markupRow = (item: CostItem) => {
+    const bd = item.staartItemBreakdown;
+    return `
       <tr>
-        <td>${esc(item.description || '')}</td>
+        <td>${esc(markupCaption(item, t))}</td>
         <td class="num">${fx.pct(item.staartPercentage ?? 0)}</td>
-        <td colspan="5"></td>
-        <td class="num">${fx.num(item.staartItemBreakdown?.bedrag ?? null)}</td>
+        <td class="num">${fx.num(bd?.loon ?? null)}</td>
+        <td class="num">${fx.num(bd?.materiaal ?? null)}</td>
+        <td class="num">${fx.num(bd?.materieel ?? null)}</td>
+        <td class="num">${fx.num(bd?.stelpost ?? null)}</td>
+        <td class="num">${fx.num(bd?.onderaanneming ?? null)}</td>
+        <td class="num">${fmtNLForce(bd?.bedrag ?? 0)}</td>
         <td class="num">${fmtNLForce(item.total)}</td>
         <td></td>
       </tr>`;
-  const legacyRows = (rowTypes: string[]) => items
-    .filter(i => rowTypes.includes(i.rowType) && i.total !== 0)
-    .map(legacyRow).join('');
-  const legacyKostprijs = (breakdown?.ukkAmount ?? 0) + (breakdown?.akAmount ?? 0);
-  const kostprijs = breakdown?.kostprijs ?? (colTotals.loon + colTotals.materiaal + colTotals.materieel + colTotals.stelpost + colTotals.ondaann);
-  const akBasis = colTotals.loon + colTotals.materiaal + colTotals.materieel;
-
-  // Opslag-percentages én -bedragen komen uit de staart-breakdown: die is
-  // afgeleid uit de daadwerkelijke staart-items (dus inclusief door de
-  // gebruiker aangepaste percentages). Alleen als er geen staart is
-  // (breakdown === null) vallen we terug op de standaard-percentages.
-
-  // AK over onderaanneming
-  const akOndPct = breakdown?.akOaPercentage ?? 9;
-  const akOndAmount = breakdown?.akOaAmount ?? colTotals.ondaann * (akOndPct / 100);
-
-  // Algemene bedrijfskosten (over loon + materiaal + materieel)
-  const akPct = breakdown?.abkPercentage ?? 6;
-  const akAmount = breakdown?.abkAmount ?? akBasis * (akPct / 100);
-
-  // Garanties
-  const garantiePct = breakdown?.garantiesPercentage ?? 2;
-  const garantieAmount = breakdown?.garantiesAmount ?? akBasis * (garantiePct / 100);
-
-  // Werkvoorbereiding & projectmanagement
-  const wvPct = breakdown?.wvpmPercentage ?? 2;
-  const wvAmount = breakdown?.wvpmAmount ?? akBasis * (wvPct / 100);
-
-  const totaalKostprijs = breakdown
-    ? breakdown.kostprijsBouw1 + legacyKostprijs
-    : (kostprijs + akOndAmount + akAmount + garantieAmount + wvAmount);
-
-  // Risico, winst, verzekering
-  const risicoPct = breakdown?.risicoPercentage ?? 3;
-  const winstPct = breakdown?.winstPercentage ?? 5;
-  const verzekeringPct = breakdown?.verzekeringPercentage ?? 0.5;
-
-  const risico = breakdown?.risicoAmount ?? totaalKostprijs * (risicoPct / 100);
-  const winst = breakdown?.winstAmount ?? totaalKostprijs * (winstPct / 100);
-  const verzekering = breakdown?.verzekeringAmount ?? totaalKostprijs * (verzekeringPct / 100);
-
-  // aanneemsom = aanneemsomExcl plus de opslagen oude stijl
-  const totaalExclBtw = breakdown?.aanneemsom ?? (totaalKostprijs + risico + winst + verzekering);
-  const btwPct = breakdown?.btwPercentage ?? 21;
+  };
+  const costPriceMarkups = blocks.markups.slice(0, blocks.costPriceRows);
+  const otherMarkups = blocks.markups.slice(blocks.costPriceRows);
+  const directCosts = kolommen.loon + kolommen.materiaal + kolommen.materieel + kolommen.stelpost + kolommen.onderaanneming;
+  const kostprijs = breakdown?.kostprijs ?? directCosts;
+  const plus = (column: 'loon' | 'materiaal' | 'materieel' | 'stelpost' | 'onderaanneming') =>
+    costPriceMarkups.reduce((sum, i) => sum + (i.staartItemBreakdown?.[column] ?? 0), 0);
+  // Net als in Uren & opslagen: geen regel "Kostprijs" zonder kostprijsblok.
+  const costPriceRow = blocks.costPriceRows === 0 ? '' : `
+      <tr class="summary-kostprijs">
+        <td>${lbl('summary.totalCostPrice')}</td>
+        <td></td>
+        <td class="num">${fmtNLForce(kolommen.loon + plus('loon'))}</td>
+        <td class="num">${fmtNLForce(kolommen.materiaal + plus('materiaal'))}</td>
+        <td class="num">${fmtNLForce(kolommen.materieel + plus('materieel'))}</td>
+        <td class="num">${fmtNLForce(kolommen.stelpost + plus('stelpost'))}</td>
+        <td class="num">${fmtNLForce(kolommen.onderaanneming + plus('onderaanneming'))}</td>
+        <td></td>
+        <td></td>
+        <td class="num">${fmtNLForce(costPriceMarkups.reduce((sum, i) => sum + i.total, kostprijs))}</td>
+      </tr>`;
+  const btwPct = breakdown?.btwPercentage ?? 0;
 
   return `
   <div class="summary-section">
@@ -603,114 +659,26 @@ function buildSummarySection(
       <tr>
         <td>${lbl('summary.columnTotals')}</td>
         <td></td>
-        <td class="num">${fmtNLForce(colTotals.loon)}</td>
-        <td class="num">${fmtNLForce(colTotals.materiaal)}</td>
-        <td class="num">${fmtNLForce(colTotals.materieel)}</td>
-        <td class="num">${fmtNLForce(colTotals.stelpost)}</td>
-        <td class="num">${fmtNLForce(colTotals.ondaann)}</td>
+        <td class="num">${fmtNLForce(kolommen.loon)}</td>
+        <td class="num">${fmtNLForce(kolommen.materiaal)}</td>
+        <td class="num">${fmtNLForce(kolommen.materieel)}</td>
+        <td class="num">${fmtNLForce(kolommen.stelpost)}</td>
+        <td class="num">${fmtNLForce(kolommen.onderaanneming)}</td>
         <td></td>
         <td></td>
         <td></td>
       </tr>
 
-      <tr>
-        <td>${lbl('summary.overheadSubcontract')}</td>
-        <td class="num">${fx.pct(akOndPct)}</td>
-        <td></td><td></td><td></td><td></td>
-        <td class="num">${fmtNLForce(akOndAmount)}</td>
-        <td></td>
-        <td class="num">${fmtNLForce(akOndAmount)}</td>
-        <td></td>
-      </tr>
-
-      <tr>
-        <td>${lbl('summary.generalOverhead')}</td>
-        <td class="num">${fx.pct(akPct)}</td>
-        <td class="num">${fmtNLForce(colTotals.loon * akPct / 100)}</td>
-        <td class="num">${fmtNLForce(colTotals.materiaal * akPct / 100)}</td>
-        <td class="num">${fmtNLForce(colTotals.materieel * akPct / 100)}</td>
-        <td></td><td></td>
-        <td class="num">${fmtNLForce(akAmount)}</td>
-        <td></td>
-        <td></td>
-      </tr>
-
-      <tr>
-        <td>${lbl('summary.guarantees')}</td>
-        <td class="num">${fx.pct(garantiePct)}</td>
-        <td class="num">${fmtNLForce(colTotals.loon * garantiePct / 100)}</td>
-        <td class="num">${fmtNLForce(colTotals.materiaal * garantiePct / 100)}</td>
-        <td class="num">${fmtNLForce(colTotals.materieel * garantiePct / 100)}</td>
-        <td></td><td></td>
-        <td class="num">${fmtNLForce(garantieAmount)}</td>
-        <td></td>
-        <td></td>
-      </tr>
-
-      <tr>
-        <td>${lbl('summary.preparation')}</td>
-        <td class="num">${fx.pct(wvPct)}</td>
-        <td class="num">${fmtNLForce(colTotals.loon * wvPct / 100)}</td>
-        <td class="num">${fmtNLForce(colTotals.materiaal * wvPct / 100)}</td>
-        <td class="num">${fmtNLForce(colTotals.materieel * wvPct / 100)}</td>
-        <td></td><td></td>
-        <td class="num">${fmtNLForce(wvAmount)}</td>
-        <td></td>
-        <td></td>
-      </tr>
-
-      ${legacyRows(['staart_ukk', 'staart_ak'])}
-
-      <tr class="summary-kostprijs">
-        <td>${lbl('summary.totalCostPrice')}</td>
-        <td></td>
-        <td class="num">${fmtNLForce(colTotals.loon * (1 + akPct / 100 + garantiePct / 100 + wvPct / 100))}</td>
-        <td class="num">${fmtNLForce(colTotals.materiaal * (1 + akPct / 100 + garantiePct / 100 + wvPct / 100))}</td>
-        <td class="num">${fmtNLForce(colTotals.materieel * (1 + akPct / 100 + garantiePct / 100 + wvPct / 100))}</td>
-        <td class="num">${fmtNLForce(colTotals.stelpost)}</td>
-        <td class="num">${fmtNLForce(colTotals.ondaann + akOndAmount)}</td>
-        <td></td>
-        <td></td>
-        <td></td>
-      </tr>
-
-      <tr>
-        <td>${lbl('summary.risk')}</td>
-        <td class="num">${fx.pct(risicoPct)}</td>
-        <td colspan="4"></td>
-        <td></td>
-        <td class="num">${fmtNLForce(totaalKostprijs)}</td>
-        <td class="num">${fmtNLForce(risico)}</td>
-        <td></td>
-      </tr>
-
-      <tr>
-        <td>${lbl('summary.profit')}</td>
-        <td class="num">${fx.pct(winstPct)}</td>
-        <td colspan="4"></td>
-        <td></td>
-        <td class="num">${fmtNLForce(totaalKostprijs)}</td>
-        <td class="num">${fmtNLForce(winst)}</td>
-        <td></td>
-      </tr>
-
-      <tr>
-        <td>${lbl('summary.insurance')}</td>
-        <td class="num">${fx.pct(verzekeringPct)}</td>
-        <td colspan="4"></td>
-        <td></td>
-        <td class="num">${fmtNLForce(totaalKostprijs)}</td>
-        <td class="num">${fmtNLForce(verzekering)}</td>
-        <td></td>
-      </tr>
-      ${legacyRows(['staart_wr'])}
+      ${costPriceMarkups.map(markupRow).join('')}
+      ${costPriceRow}
+      ${otherMarkups.map(markupRow).join('')}
 
       ${(() => {
         // Excl-eindbedrag (incl. afronding); btw uit de breakdown zodat de
         // hoog/laag-verdeling van de staart-items 1-op-1 wordt overgenomen.
         const exclEind = hasStaart && breakdown
           ? breakdown.aanneemsom + breakdown.afronding
-          : totaalExclBtw;
+          : kostprijs;
         const btwLaagGrondslag = breakdown?.btwLaagGrondslag ?? 0;
         const btwLaagPct = breakdown?.btwLaagPercentage ?? 9;
         const btwLaag = breakdown?.btwLaagAmount ?? 0;
@@ -751,8 +719,8 @@ function buildSummarySection(
   </div>`;
 }
 
-function getBouw1Styles(paperSize: PageSize): string {
-  const columnScale = (paperMm(paperSize, 'landscape').width - 28) / (297 - 28);
+function getBouw1Styles(paperSize: PageSize, columns: Bouw1Columns): string {
+  const w = (col: string) => `${columns.widths[col].toFixed(2)}px`;
   return `
 /* OpenAEC Style Book â€” Design Tokens */
 ${printFontCss()}
@@ -837,27 +805,29 @@ body {
   text-overflow: ellipsis;
 }
 
-/* Column widths (landscape A4 ~ 277mm printable = ~785pt) */
-.col-hst { width: ${(30 * columnScale).toFixed(2)}px; text-align: left; }
-.col-par { width: ${(36 * columnScale).toFixed(2)}px; text-align: left; }
-.col-nr { width: ${(30 * columnScale).toFixed(2)}px; text-align: left; }
+/* Column widths (landscape A4 ~ 277mm printable = ~785pt); getalkolommen
+   groeien mee met het langste getal (bouw1Columns). */
+.col-hst { width: ${w('hst')}; text-align: left; }
+.col-par { width: ${w('par')}; text-align: left; }
+.col-nr { width: ${w('nr')}; text-align: left; }
 .col-desc { width: auto; text-align: left; white-space: normal; word-wrap: break-word; }
-.col-qty { width: ${(42 * columnScale).toFixed(2)}px; text-align: right; }
-.col-unit { width: ${(30 * columnScale).toFixed(2)}px; text-align: center; }
-.col-price { width: ${(52 * columnScale).toFixed(2)}px; text-align: right; }
-.col-norm { width: ${(44 * columnScale).toFixed(2)}px; text-align: right; }
-.col-uren { width: ${(42 * columnScale).toFixed(2)}px; text-align: right; }
-.col-tar { width: ${(34 * columnScale).toFixed(2)}px; text-align: center; }
-.col-loon { width: ${(58 * columnScale).toFixed(2)}px; text-align: right; }
-.col-mat { width: ${(58 * columnScale).toFixed(2)}px; text-align: right; }
-.col-meel { width: ${(58 * columnScale).toFixed(2)}px; text-align: right; }
-.col-stel { width: ${(58 * columnScale).toFixed(2)}px; text-align: right; }
-.col-ond { width: ${(58 * columnScale).toFixed(2)}px; text-align: right; }
-.col-keh { width: ${(58 * columnScale).toFixed(2)}px; text-align: right; }
-.col-sub { width: ${(58 * columnScale).toFixed(2)}px; text-align: right; }
-.col-tot { width: ${(58 * columnScale).toFixed(2)}px; text-align: right; }
+.col-qty { width: ${w('qty')}; text-align: right; }
+.col-unit { width: ${w('unit')}; text-align: center; }
+.col-price { width: ${w('price')}; text-align: right; }
+.col-norm { width: ${w('norm')}; text-align: right; }
+.col-uren { width: ${w('uren')}; text-align: right; }
+.col-tar { width: ${w('tar')}; text-align: center; }
+.col-loon { width: ${w('loon')}; text-align: right; }
+.col-mat { width: ${w('mat')}; text-align: right; }
+.col-meel { width: ${w('meel')}; text-align: right; }
+.col-stel { width: ${w('stel')}; text-align: right; }
+.col-ond { width: ${w('ond')}; text-align: right; }
+.col-keh { width: ${w('keh')}; text-align: right; }
+.col-sub { width: ${w('sub')}; text-align: right; }
+.col-tot { width: ${w('tot')}; text-align: right; }
 
 .num { text-align: right; font-variant-numeric: tabular-nums; }
+${columns.numberFontPt < 7 ? `.bouw1-grid td.num { font-size: ${columns.numberFontPt}pt; }` : ''}
 
 /* Header row â€” amber accent stripe */
 .bouw1-grid .header-row th {
@@ -948,6 +918,8 @@ body {
   padding: 3px 6px;
   vertical-align: top;
 }
+/* Bedragen en percentages nooit over twee regels ("0,5" / "%"). */
+.summary-table td.num { white-space: nowrap; }
 .summary-header th {
   background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%);
   border-top: 2px solid var(--oaec-accent);

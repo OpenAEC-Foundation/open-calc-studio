@@ -329,6 +329,9 @@
     "quantityFormula": "menny = db × tnorm / tkap\nmenny = {{qty}} × {{norm}} / {{cap}}\nmenny = {{result}}",
     "quantityDirect": "menny = Darab\nmenny = {{qty}}",
     "materialPricePerUnit": "ár = anyagár egységenként\nár = {{price}}",
+    "priceGroupRate": "ár = a(z) {{group}} csoport órabére = {{rate}} óránként\nÍrjon be összeget saját órabérhez.",
+    "priceOwnRate": "ár = saját órabér = {{rate}} óránként\nÍrjon A, B vagy C betűt a(z) {{column}} oszlopba a csoport órabéréhez.",
+    "priceAddsToRate": "Figyelem: a munkadíj (órák × órabér) hozzáadódik ehhez az árhoz.",
     "resourcePrice": "erfár = ár erőforrásonként\nerfár = {{price}}",
     "laborFormula": "munkadíj = munkadíj-ár × mennyiség\nmunkadíj = {{laborPrice}} × {{qty}}\nmunkadíj = {{result}}",
     "materialFormula": "anyag = ár × mennyiség\nanyag = {{price}} × {{qty}}\nanyag = {{result}}",
@@ -357,7 +360,6 @@
   "collapse": "Összecsukás",
   "start": "Kezdés",
   "app": {
-    "noBudgetOpen": "Nincs megnyitott költségvetés. Hozzon létre egyet a bal oldali 'Projektek és fájlok' pontban →",
     "spreadsheetEmpty": "Készítsen számításokat egy táblázatlapon",
     "newSheet": "+ Új munkalap",
     "chatAssistant": "Csevegőasszisztens",
@@ -454,7 +456,16 @@
     "country": "Ország",
     "countryHelp": "Meghatározza a költségvetés árkönyvtárát, pénznemét és áfáját. Ezek mindegyike később külön is módosítható.{{taxName, tax:__optional__}}",
     "countryNone": "Nincs beállítva",
-    "countryNoTax": "{{country}} esetében nem ismert országos {{taxName, tax:áfa}}kulcs: az {{taxName, tax:áfa}}sorok változatlanok maradnak. Az árkönyvtár és a pénznem viszont követi az országot."
+    "countrySearch": "Írjon be egy országot",
+    "countryNoMatch": "Nem található ország",
+    "countryNoTax": "{{country}} esetében nem ismert országos {{taxName, tax:áfa}}kulcs: az {{taxName, tax:áfa}}sorok változatlanok maradnak. Az árkönyvtár és a pénznem viszont követi az országot.",
+    "yourCompany": "Az Ön cége",
+    "companyStreet": "Cím",
+    "companyPostalCode": "Irányítószám",
+    "companyCity": "Város",
+    "companyDefaultsHelp": "Az új költségvetések ezekkel az adatokkal indulnak. Költségvetésenként módosíthatja őket a Projektadatokban.",
+    "companyFillFromDefaults": "A cég átvétele a Beállításokból",
+    "companyRemember": "A Projektadatok módosításainak megjegyzése új költségvetésekhez"
   },
   "contract": {
     "title": "Szerződés",
@@ -569,7 +580,9 @@
     "left": "Logó balra",
     "right": "Logó jobbra",
     "choose": "Logó választása",
-    "remove": "Eltávolítás"
+    "remove": "Eltávolítás",
+    "settings": "Beállítások",
+    "remember": "Ezek a logók legyenek az új költségvetésekben"
   },
   "chat": {
     "welcome": "Üdvözlöm! Én vagyok az **OpenAEC költségvetési asszisztens**, és követem a most megnyitott költségvetést. Tegyen fel kérdést (\"melyik a legdrágább fejezet?\") vagy adjon utasítást (\"növeld a betonkádakat 14 darabra\", \"szúrj be egy sort a 21.01 alá…\") — a módosításokat közvetlenül a dokumentumban hajtom végre, a visszavonás pedig biztonsági háló. Nyugodtan tegyen fel több kérdést egyszerre.",
@@ -944,7 +957,21 @@
     },
     "export": {
       "back": "Vissza ide: {{format}}",
-      "sourceHelp": "A támogatott módosítások visszaírása a forrásfájlba."
+      "sourceHelp": "A támogatott módosítások visszaírása a forrásfájlba.",
+      "gaebX84FileType": "GAEB X84 ajánlat",
+      "gaebX83FileType": "GAEB X83 költségvetési kiírás",
+      "bc3MarkupsLeftOut": "A pótlékok nincsenek a BC3-fájlban. A BC3 csak egy általános költség százalékot és egy nyereség százalékot ismer a közvetlen költségekre; ebben a költségvetésben más pótlékok vannak.",
+      "gaebX84PickX83": "Ehhez a kalkulációhoz nincs GAEB X83 csatolva. Válassza ki azt az X83 költségvetési kiírást, amelyre az ajánlat válaszol.",
+      "gaebX84": "GAEB ajánlat (.x84)",
+      "gaebX84Help": "Beárazott ajánlat a GAEB X83 költségvetési kiírásra, tételszámaival és szerkezetével.",
+      "gaebBidderTitle": "A GAEB ajánlat ajánlattevője",
+      "gaebBidderIntro": "A GAEB ajánlat megnevezi az azt benyújtó vállalkozást. Ezeket az adatokat a cége adataival együtt mentjük.",
+      "gaebPostalCode": "Irányítószám",
+      "gaebCity": "Város",
+      "gaebExport": "Ajánlat exportálása",
+      "gaebBidderCheck": "Az ajánlat benyújtója:",
+      "gaebBidderChange": "Módosítás",
+      "gaebWarnings": "Exportálás előtt ellenőrizze:"
     },
     "chat": {
       "apply": "Alkalmazás a költségvetésre",
@@ -1005,7 +1032,8 @@
     },
     "files": {
       "noImporter": "Nem található importáló a .{{extension}} fájlokhoz",
-      "openFailed": "A fájl nem nyitható meg: {{error}}"
+      "openFailed": "A fájl nem nyitható meg: {{error}}",
+      "reading": "{{name}} beolvasása…"
     },
     "summary": {
       "siteCosts": "Építéshelyi költségek",
@@ -1044,6 +1072,21 @@
       "fileService": {
         "thisFileUsesANewerIfcCalcFormat": "Ez a fájl újabb .ifcCalc formátumot használ ({{p0}}), mint amit ez az alkalmazás támogat (legfeljebb {{p1}}). A megnyitáshoz frissítse az Open Calc Studiót."
       },
+      "gaebX84": {
+        "noSource": "Az X84 ajánlathoz szükség van a GAEB X83 költségvetési kiírásra, amelyre válaszol. Előbb importálja az X83-at, vagy válassza ki exportáláskor.",
+        "notX83": "Az X84 ajánlat csak GAEB X83 költségvetési kiírásra írható (ez a fájl a(z) {{p0}} fázisban van).",
+        "version": "A GAEB DA XML {{p0}} verziója nem támogatott X84 exportnál (támogatott: 3.1, 3.2, 3.3).",
+        "lots": "Ez az X83 részekre van osztva (LotGrp); a részek X84 exportja még nem támogatott.",
+        "bidder": "A GAEB ajánlatnak meg kell neveznie az ajánlattevőt. Előbb töltse ki a cég nevét, címét és városát a jelentésbeállításokban.",
+        "currency": "Az X83 pénzneme {{p0}}, a kalkulációé {{p1}}. Az árak átváltása nem történik meg; előbb állítsa a kalkuláció pénznemét {{p0}}-ra.",
+        "markups": "A felárak és a kerekítés ({{p0}}%) az egységárakra vannak szétosztva; a GAEB ajánlat csak egységárakat tartalmaz.",
+        "extraItem": "A(z) {{p0}} tétel nincs benne az X83 költségvetési kiírásban, és nincs az ajánlatban.",
+        "unpriced": "{{p0}} tételnek nincs egységára, és ár nélkül szerepel az ajánlatban: {{p1}}",
+        "quantity": "A mennyiség eltér az X83-tól itt: {{p0}}. Az ajánlat a kiírás szerinti mennyiséget használja.",
+        "freeQuantity": "Az ajánlattevő választja meg a mennyiséget itt: {{p0}} (szabad mennyiség), de a kalkulációban nincs. Adjon meg ott egy mennyiséget.",
+        "markupItems": "{{p0}} felártétel az alapösszegével szerepel az ajánlatban, de felárszázalék nélkül.",
+        "addressShortened": "Az ajánlattevő címe hosszabb, mint amit a GAEB megenged (40 karakter), ezért rövidítettük."
+      },
       "gaebImporter": {
         "notAGAEBDAXMLFile": "Nem GAEB DA XML fájl.",
         "gaebExchangePhaseIsNotSupportedAs": "A(z) {{p0}} GAEB adatcsere-fázis nem támogatott költségvetési kiírásként.",
@@ -1061,7 +1104,8 @@
         "gaebX84ContainsNoUsableUnitPrices": "A GAEB X84 nem tartalmaz használható egységárakat.",
         "theEstimateContainsDuplicateItemNumber": "A költségvetés ismétlődő tételszámot tartalmaz: {{p0}}.",
         "gaebX84ItemIsMissingFromThe": "A(z) {{p0}} GAEB X84 tétel hiányzik a jelenlegi költségvetésből. Előbb importálja a hozzá tartozó X83 fájlt.",
-        "gaebX84ItemHasCalculationLinesDo": "A(z) {{p0}} GAEB X84 tételnek számítási sorai vannak; ne írjon felül meglévő összetételt ajánlati árral."
+        "gaebX84ItemHasCalculationLinesDo": "A(z) {{p0}} GAEB X84 tételnek számítási sorai vannak; ne írjon felül meglévő összetételt ajánlati árral.",
+        "outsideTotal": "{{p0}} GAEB tétel alternatíva, összeg nélküli eshetőségi tétel vagy kihagyott tétel ({{p1}}). Itt beleszámítanak a kalkuláció végösszegébe; az X84 ajánlat kihagyja őket a saját végösszegéből."
       },
       "tradxmlImporter": {
         "tradxmlContainsNoChapters": "A TRADXML nem tartalmaz fejezeteket."
@@ -1426,13 +1470,20 @@
       "unreachable": "A sor szülőszerkezete érvénytelen, ezért nem jeleníthető meg a táblázatban."
     },
     "countryReplaceConfirm": "Ennek a költségvetésnek saját pénzneme vagy {{taxName, tax:áfa}}kulcsai vannak. Lecseréli ezeket a(z) {{country}} értékeire?\n\nA „Mégse” megtartja őket; csak az ország változik.",
-    "countryChange": "A költségvetés országa"
+    "countryCaptionConfirm": "Az {{taxName, tax:áfa}}soroknak saját megnevezésük van ({{captions}}). Lecseréli {{country}} megnevezésére?\n\nA Mégse megtartja a saját megnevezést.",
+    "countryChange": "A költségvetés országa",
+    "loadFailure": {
+      "title": "This part could not be loaded",
+      "newVersion": "A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.",
+      "other": "Check your connection and try again. If it keeps happening, save your work and reload the page.",
+      "reload": "Reload page",
+      "close": "Close"
+    }
   },
   "review": {
     "title": "Ellenőrzőközpont",
     "badge": "{{count}} ellenőrzési probléma",
     "summary": "{{count}} probléma {{affected}} / {{rows}} költségvetési sorban",
-    "scope": "Az aktív változatot ellenőrzi, az összecsukott sorokkal együtt.",
     "filterLabel": "Ellenőrzési kategória",
     "filters": {
       "all": "Mind",
@@ -1442,14 +1493,10 @@
     },
     "issueList": "Ellenőrzési problémák",
     "details": "Kijelölt probléma",
-    "open": "Megnyitás",
     "row": "Költségvetési sor",
-    "quantity": "Jelenlegi mennyiség",
-    "sourceValue": "Forrásérték",
     "showRow": "{{number}}. sor megjelenítése",
     "back": "Vissza az ellenőrzőközpontba",
     "selected": "Kijelölve az ellenőrzésből: {{number}}. sor",
-    "readOnly": "Ezek az ellenőrzések nem módosítják a mennyiségeket vagy az árakat. A piaci árak és a külső Excel-fájlok nem kerülnek ellenőrzésre.",
     "empty": "Az ellenőrzések nem találtak problémát.",
     "emptyFilter": "Ebben a kategóriában nincs probléma.",
     "showMore": "Továbbiak ({{count}} hátravan)",
@@ -1486,7 +1533,16 @@
         "detail": "A mérésexportnak nincs ellenőrzött PDF-hash-e. A mennyiség használata előtt ellenőrizze a rajzot és a revíziót."
       }
     },
-    "mobile": "Ellenőrzés"
+    "mobile": "Ellenőrzés",
+    "affected": "Érintett sorok",
+    "ofRows": "/ {{rows}}",
+    "columns": {
+      "row": "Sor",
+      "description": "Leírás",
+      "estimate": "Költségvetés",
+      "source": "Forrás",
+      "difference": "Eltérés"
+    }
   },
   "shell": {
     "review": "Ellenőrzőközpont"

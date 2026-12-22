@@ -1,5 +1,13 @@
 {
   "normHoursPer": "{{norm}} ó/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (osztó az UI-1-ből)",
+    "dropDivisor": "Ez a sor ezzel számol: {{norm}} ÷ {{cap}} = {{shown}} / {{unit}}. A(z) {{cap}} osztó az UI-1-ből származik. Az új számmal az osztó megszűnik, és az érték {{typed}} / {{unit}} lesz. Folytatja?"
+  },
+  "hourLine": {
+    "priceBecomesRate": "Ennek a sornak {{price}} volt az ára. Órás munkaként az órabér ({{rate}} óránként) lesz az ár, és a(z) {{column}} értéke 1 lesz. Folytatja?",
+    "missingNorm": "Adja meg, hány óra jut egy {{unit}} egységre. Csak ekkor számít az órabér."
+  },
   "sumBar": {
     "label": "Számítás",
     "hours": "{{n}} ó",
@@ -31,7 +39,7 @@
     "hoeveelheid": "Mennyiség",
     "unit": "Mértékegység",
     "unitShort": "M.e.",
-    "verrekenbaar": "Elsz.",
+    "verrekenbaar": "Elszámolhatóság",
     "stelpostShort": "E",
     "normUnitPrice": "Ár/erőforrás",
     "price": "Ár",
@@ -40,7 +48,7 @@
     "total": "Végösszeg",
     "chapterCode": "Fej.",
     "paragraph": "Szakasz",
-    "norm": "Norma",
+    "perUnit": "Egységenként",
     "hours": "Óra",
     "tarief": "Órabér",
     "labour": "Munkadíj",
@@ -70,7 +78,7 @@
     "chapterCode": "fej",
     "paragraph": "szak",
     "price": "ár",
-    "norm": "norma",
+    "perUnit": "/egys",
     "hours": "óra",
     "tarief": "órabér",
     "labour": "munk",
@@ -95,8 +103,8 @@
     "total": "Összeg (összeg)\nsor: = egyár\nellenőrző tétel: Σ sorok összege\ntétel: Σ ellenőrző tételek összege\nfejezet: Σ altételek összege",
     "chapterCode": "Fejezet száma",
     "paragraph": "Szakasz száma",
-    "wpPrice": "Ár egységenként / erőforrásonként",
-    "wpNorm": "Teljesítménynorma",
+    "wpPrice": "Ár egységenként / erőforrásonként; órabéres sorban: az órabér",
+    "wpNorm": "Egységenként (norma)\nÓra vagy felhasználás a sor egységére",
     "wpHours": "Óra (számított: db × norma)",
     "wpTarief": "Órabér: A, B vagy C csoport (díj az Órák és pótlékok alatt), vagy írjon be saját óránkénti összeget",
     "wpLabour": "Munkadíjköltségek\nA resourceType=arbeid sorok összege",
@@ -241,7 +249,18 @@
     "roundingOff": "nincs",
     "roundingCustom": "saját",
     "hoursAllFixed": "Ebben a fejezetben minden óra ({{fixed}}) fix: nincs normájuk, ezért nem skálázódnak. Az órákat magukon a soroknál módosítsa.",
-    "hoursBelowFixed": "Ebben a fejezetben már {{fixed}} óra van norma nélkül (pl. óra egység saját órabérrel). Ezek nem skálázódnak, ezért írjon be legalább {{fixed}} értéket."
+    "hoursBelowFixed": "Ebben a fejezetben már {{fixed}} óra van norma nélkül (pl. óra egység saját órabérrel). Ezek nem skálázódnak, ezért írjon be legalább {{fixed}} értéket.",
+    "dragTitle": "Húzás vagy nyílbillentyűk: sorrend módosítása",
+    "nameTitle": "A pótlék neve",
+    "baseTitle": "Miből számolódik ez a pótlék",
+    "addMarkup": "Pótlék hozzáadása",
+    "removeMarkup": "Pótlék törlése",
+    "newMarkup": "Új pótlék",
+    "baseWithAbove": "A fenti pótlékokkal",
+    "addMarkupDirect": "Pótlék: Közvetlen költségek",
+    "addMarkupCostPrice": "Pótlék: Önköltség",
+    "baseOwnCosts": "Közvetlen költségek (− Alvállalkozás, Tartalékkeretek)",
+    "baseWithoutAbove": "A fenti pótlékok nélkül"
   },
   "undo": {
     "labourLine": "Munkadíjsor hozzáadása",
@@ -265,7 +284,10 @@
     "vatBaseSet": "{{taxName, tax:Áfa}}alap beállítása",
     "finalAmountSet": "Végösszeg beállítása",
     "roundingStep": "Kerekítési lépésköz",
-    "measurementLines": "Felmérési sorok szerkesztése"
+    "measurementLines": "Felmérési sorok szerkesztése",
+    "markupName": "Pótlék neve",
+    "markupBase": "Pótlék alapja",
+    "markupOrder": "Pótlékok sorrendje"
   },
   "pdfLinkMissing": "A PDF-forrásmérés hiányzik; az utolsó ismert mennyiség megmarad. Kapcsolja össze újra a mérést.",
   "measurement": {
@@ -299,9 +321,15 @@
     "expressionHint": "Sorképlethez írja be: =a*b*c/2. a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Sorképlet: {{expression}}, az alatta lévő sorokra is érvényes. Kattintson a módosításhoz; ürítse ki az eltávolításhoz.",
     "expressionContinued": "Ugyanaz a sorképlet, mint fent: {{expression}}. Kattintson, hogy ettől a sortól módosítsa.",
-    "shape": "Forma",
-    "shapeChoose": "Forma választása",
+    "shape": "Sor típusa",
+    "shapeChoose": "Válasszon sortípust",
     "shapeStandard": "Normál",
+    "surcharge": "Pótlék %",
+    "surchargeFormula": "a fenti sorok %-a",
+    "surchargeName": "Pótlék",
+    "surchargeOf": "ebből: {{base}}",
+    "surchargeZero": "A fenti összeg 0",
+    "surchargeBase": "A fenti normál sorok összege",
     "shapeNote": "Minden forma szorzódik a darabszámmal. ø az átmérő: a(z) {{length}} oszlopba írja.",
     "shapeWrongUnit": "{{unit}} az eredmény; ez a tétel {{postUnit}} egységben van",
     "shapeUnitConfirm": "Ez a tétel {{from}} egységben van. {{shape}}: {{to}} az eredmény. Módosítja az egységet {{to}}-ra? Utána ellenőrizze az árat.",

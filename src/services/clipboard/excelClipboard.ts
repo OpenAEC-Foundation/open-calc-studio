@@ -4,9 +4,10 @@
  */
 import type { CostItem } from '@/types/costModel';
 import { regelHours } from '@/services/calculation/labourHours';
+import { priceIsHourlyRate, regelHourlyRate } from '@/services/calculation/regelParts';
 import i18next from 'i18next';
 import { resourceTypeLabel } from '@/components/grid/resourceTypeLabel';
-import { formatNumber as fmtNumber, formatCurrency as fmtCurrency } from '@/utils/formatting';
+import { decimalSeparator, formatNumber as fmtNumber, formatCurrency as fmtCurrency } from '@/utils/formatting';
 
 // In RTL-talen (ar, he, fa, ur) zet Intl een onzichtbaar richtingsteken
 // (U+200E/U+200F) voor een negatief getal. Excel ziet de cel dan als tekst.
@@ -24,15 +25,30 @@ const COLUMNS = [
   { key: 'total', header: 'Totaal' },
 ] as const;
 
+/**
+ * Getal voor het klembord, in de getalnotatie van de app (knownbug 28): met
+ * een punt maakte een Nederlandse Excel van 12.5 een datum. Zonder
+ * scheidingsteken voor duizendtallen en zonder afronding op twee decimalen,
+ * zodat het spreadsheet het hele getal krijgt; 0 blijft 0.
+ */
+function clipboardNumber(value: number | null | undefined): string {
+  if (value == null || !Number.isFinite(value)) return '';
+  // 10 decimalen: genoeg voor elke invoer, en float-ruis (0.1 + 0.2) valt weg.
+  const plain = new Intl.NumberFormat('en-US', { useGrouping: false, maximumFractionDigits: 10 }).format(value);
+  return (plain === '-0' ? '0' : plain).replace('.', decimalSeparator());
+}
+
 function getCellValue(item: CostItem, key: string): string {
+  // Een wit- of tekstregel heeft geen bedrag: daar geen losse nullen.
+  const noAmount = item.rowType === 'witregel' || item.rowType === 'tekstregel';
   switch (key) {
     case 'nr': return item.nr ?? '';
     case 'code': return item.code;
     case 'description': return item.description;
     case 'unit': return item.unit ?? '';
-    case 'quantity': return item.quantity != null ? String(item.quantity) : '';
-    case 'unitPrice': return item.unitPrice ? String(item.unitPrice) : '';
-    case 'total': return item.total ? String(item.total) : '';
+    case 'quantity': return clipboardNumber(item.quantity);
+    case 'unitPrice': return noAmount && !item.unitPrice ? '' : clipboardNumber(item.unitPrice);
+    case 'total': return noAmount && !item.total ? '' : clipboardNumber(item.total);
     default: return '';
   }
 }
@@ -41,7 +57,13 @@ function getCellValue(item: CostItem, key: string): string {
  * Extract the display value of a grid cell given an item and column key.
  * Mirrors the logic in GridCell's getValue() but as a standalone utility.
  */
-export function getGridCellDisplayValue(item: CostItem, colKey: string, postHours?: Map<string, number>): string {
+export function getGridCellDisplayValue(
+  item: CostItem,
+  colKey: string,
+  postHours?: Map<string, number>,
+  /** Alleen in UI-2: uurlonen per groep, zodat Prijs het uurloon geeft zoals de cel (#173). */
+  wpRates?: Record<string, number>,
+): string {
   const rt = item.rowType;
   const isRegel = rt === 'regel';
   const isBgr = rt === 'begrotingspost';
@@ -100,6 +122,7 @@ export function getGridCellDisplayValue(item: CostItem, colKey: string, postHour
     case 'verrekenbaar':
       return rt === 'chapter' ? (item.verrekenbaar ?? '') : '';
     case 'normUnitPrice':
+      if (isRegel && wpRates && priceIsHourlyRate(item)) return formatCurrency(regelHourlyRate(item, wpRates) ?? null);
       return isRegel ? formatCurrency(item.normUnitPrice) : '';
     case 'unitPrice':
       return (isRegel || isBwk || isBgr) ? formatCurrency(item.unitPrice) : '';

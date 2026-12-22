@@ -1,5 +1,13 @@
 {
   "normHoursPer": "{{norm}} t/{{unit}}",
+  "perUnit": {
+    "divisor": "{{norm}} ÷ {{cap}} (divisor fra UI-1)",
+    "dropDivisor": "Denne linjen regner med {{norm}} ÷ {{cap}} = {{shown}} per {{unit}}. Divisoren {{cap}} kommer fra UI-1. Med det nye tallet faller divisoren bort, og det blir {{typed}} per {{unit}}. Fortsette?"
+  },
+  "hourLine": {
+    "priceBecomesRate": "Denne linjen hadde prisen {{price}}. Som arbeid i timer blir timelønnen ({{rate}} per time) prisen, og {{column}} blir 1. Fortsette?",
+    "missingNorm": "Fyll inn hvor mange timer per {{unit}}. Først da teller timelønnen."
+  },
   "sumBar": {
     "label": "Beregning",
     "hours": "{{n}} t",
@@ -31,7 +39,7 @@
     "hoeveelheid": "Mengde",
     "unit": "Enhet",
     "unitShort": "Enh.",
-    "verrekenbaar": "Reg.",
+    "verrekenbaar": "Regulerbarhet",
     "stelpostShort": "A",
     "normUnitPrice": "Pris/ressurs",
     "price": "Pris",
@@ -40,7 +48,7 @@
     "total": "Totalt",
     "chapterCode": "Kap.",
     "paragraph": "Avsnitt",
-    "norm": "Norm",
+    "perUnit": "Per enhet",
     "hours": "Timer",
     "tarief": "Timelønn",
     "labour": "Arbeidslønn",
@@ -70,7 +78,7 @@
     "chapterCode": "kap",
     "paragraph": "avsn",
     "price": "pris",
-    "norm": "norm",
+    "perUnit": "pr. enh",
     "hours": "timer",
     "tarief": "lønn",
     "labour": "lønn",
@@ -95,8 +103,8 @@
     "total": "Beløp (beløp)\nlinje: = epris\nstyringspost: Σ beløp for linjene\npost: Σ beløp for styringspostene\nkapittel: Σ beløp for underlinjene",
     "chapterCode": "Kapittelnummer",
     "paragraph": "Avsnittsnummer",
-    "wpPrice": "Pris per enhet / ressurs",
-    "wpNorm": "Produksjonsnorm",
+    "wpPrice": "Pris per enhet / ressurs; på en linje med timelønn: timelønnen",
+    "wpNorm": "Per enhet (norm)\nTimer eller forbruk per enhet på linjen",
     "wpHours": "Timer (beregnet: ant × norm)",
     "wpTarief": "Timelønn: gruppe A, B eller C (sats under Timer og påslag), eller skriv ditt eget beløp per time",
     "wpLabour": "Lønnskostnader\nSum av linjer med resourceType=arbeid",
@@ -241,7 +249,18 @@
     "roundingOff": "ingen",
     "roundingCustom": "eget",
     "hoursAllFixed": "Alle timene i dette kapittelet ({{fixed}}) er faste: de har ingen norm, så de skaleres ikke. Endre timene på selve linjene.",
-    "hoursBelowFixed": "Dette kapittelet har allerede {{fixed}} timer uten norm (f.eks. enhet time med egen timelønn). De skaleres ikke, så skriv minst {{fixed}}."
+    "hoursBelowFixed": "Dette kapittelet har allerede {{fixed}} timer uten norm (f.eks. enhet time med egen timelønn). De skaleres ikke, så skriv minst {{fixed}}.",
+    "dragTitle": "Dra eller piltaster: endre rekkefølge",
+    "nameTitle": "Navn på påslaget",
+    "baseTitle": "Hva dette påslaget beregnes av",
+    "addMarkup": "Legg til påslag",
+    "removeMarkup": "Fjern påslag",
+    "newMarkup": "Nytt påslag",
+    "baseWithAbove": "Med påslag over",
+    "addMarkupDirect": "Påslag på direkte kostnader",
+    "addMarkupCostPrice": "Påslag på selvkost",
+    "baseOwnCosts": "Direkte kostnader uten underentreprise og avsatte beløp",
+    "baseWithoutAbove": "Uten påslag over"
   },
   "undo": {
     "labourLine": "Legg til lønnslinje",
@@ -265,7 +284,10 @@
     "vatBaseSet": "Angi {{taxName, tax:mva.}}-grunnlag",
     "finalAmountSet": "Angi sluttbeløp",
     "roundingStep": "Avrundingstrinn",
-    "measurementLines": "Rediger målelinjer"
+    "measurementLines": "Rediger målelinjer",
+    "markupName": "Navn påslag",
+    "markupBase": "Grunnlag påslag",
+    "markupOrder": "Rekkefølge påslag"
   },
   "pdfLinkMissing": "PDF-kildemålingen mangler; den siste kjente mengden beholdes. Koble målingen på nytt.",
   "measurement": {
@@ -299,9 +321,15 @@
     "expressionHint": "Skriv =a*b*c/2 for en linjeformel: a = {{units}}, b = {{length}}, c = {{width}}, d = {{height}}, p = π",
     "expressionEdit": "Linjeformel {{expression}}, gjelder også for linjene under. Klikk for å endre; tøm den for å fjerne den.",
     "expressionContinued": "Samme linjeformel som over: {{expression}}. Klikk for å endre den fra denne linjen.",
-    "shape": "Form",
-    "shapeChoose": "Velg form",
+    "shape": "Linjetype",
+    "shapeChoose": "Velg linjetype",
     "shapeStandard": "Standard",
+    "surcharge": "Tillegg %",
+    "surchargeFormula": "% av linjene over",
+    "surchargeName": "Tillegg",
+    "surchargeOf": "av {{base}}",
+    "surchargeZero": "Summen over er 0",
+    "surchargeBase": "Sum av de vanlige linjene over",
     "shapeNote": "Hver form ganges med antallet. ø er diameteren: skriv den inn under {{length}}.",
     "shapeWrongUnit": "Gir {{unit}}; denne posten er i {{postUnit}}",
     "shapeUnitConfirm": "Denne posten er i {{from}}. {{shape}} gir {{to}}. Endre enheten til {{to}}? Kontroller prisen etterpå.",

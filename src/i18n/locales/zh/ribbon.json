@@ -3,18 +3,14 @@
     "file": "文件",
     "home": "预算",
     "budget": "预算",
-    "ifc": "IFC",
     "view": "视图",
     "rapportage": "报表",
     "offerte": "报价单",
     "spreadsheet": "电子表格",
-    "viewer3d": "3D",
-    "pdf": "PDF",
     "tekstopmaak": "文本格式"
   },
-  "placeholders": {
-    "viewer3d": "3D IFC 查看器 —— 将 .ifc 文件拖到画布上，或点击“打开 IFC…”",
-    "pdf": "带测量工具的 PDF 查看器 —— 打开 PDF 后使用长度／面积工具"
+  "find": {
+    "label": "在预算中查找"
   },
   "home": {
     "clipboard": "剪贴板",
@@ -75,6 +71,9 @@
     "projectGroup": "项目",
     "projectData": "项目信息",
     "projectDataTitle": "设置项目名称／编号、业主、报表日期和关键指标",
+    "tutorials": "练习",
+    "tutorialsTitle": "在练习估算中逐步学习本程序",
+    "helpGroup": "帮助",
     "variants": "方案",
     "variantsOnTitle": "预算方案已开启。点击可关闭。",
     "variantsOffTitle": "启用预算方案（按行设置方案／选项）",
@@ -91,7 +90,9 @@
     "optionSetName": "选项组 {{n}}",
     "optionName": "选项 {{letter}}",
     "resourceType": "成本类型",
-    "resourceTypeTitle": "显示或隐藏“成本类型”列"
+    "resourceTypeTitle": "显示或隐藏“成本类型”列",
+    "costRecipe": "成本配方",
+    "costRecipeTitle": "根据尺寸计算一个建筑构件的成本并放入预算"
   },
   "budget": {
     "rows": "行",
@@ -104,13 +105,6 @@
     "indent": "降级",
     "outdent": "升级"
   },
-  "ifc": {
-    "exchange": "交换",
-    "exportIfc": "IFC 导出",
-    "importIfc": "IFC 导入",
-    "report": "报表",
-    "generateReport": "生成"
-  },
   "rapportage": {
     "printing": "打印",
     "print": "打印",
@@ -119,6 +113,7 @@
     "pdfExport": "PDF 导出",
     "excelExport": "Excel 导出",
     "ifcExport": "IFC 导出",
+    "htmlExport": "HTML 导出",
     "reports": "报表",
     "clientBudget": "业主预算",
     "internalBudget": "内部",
@@ -156,7 +151,7 @@
     "properties": "属性",
     "propertiesTitle": "报表属性：工程量开／关、修订高亮",
     "logos": "标识",
-    "logosTitle": "配置报表标识（默认或自定义标识，居左／居右）",
+    "logosTitle": "配置报表标识（居左／居右）",
     "logosModalTitle": "报表标识",
     "propsModalTitle": "报表属性",
     "propShowQuantities": "显示工程量",
@@ -175,7 +170,13 @@
     "lineColor": "线条颜色",
     "lineColorTitle": "页眉强调线的颜色",
     "default": "默认",
-    "excelExportFailed": "Excel 导出"
+    "excelExportFailed": "Excel 导出",
+    "projectGroup": "项目",
+    "projectDocuments": "项目文件",
+    "projectDocumentsTitle": "西班牙和墨西哥项目文件：含工程量的预算及第 1、2 号单价表",
+    "docPresupuestoMediciones": "预算及工程量",
+    "docCuadroPrecios1": "第 1 号单价表",
+    "docCuadroPrecios2": "第 2 号单价表"
   },
   "view": {
     "zoom": "缩放",
