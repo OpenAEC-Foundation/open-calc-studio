@@ -19,7 +19,7 @@ import type {
   BetalingsTermijn, Branch, CellBorder, CellBorders, CompanyInfo, ContractInfo, CostItem, CostSchedule, ExcelLink,
   FieldChange, Garantie, MeasurementCell, MeasurementColumn, MeasurementColumnKey, MeasurementLine,
   OfferteDocument, OfferteGeadresseerde, OfferteImage, OfferteMaterialLayer, OfferteProperty, OfferteSection,
-  OfferteSectionItem, Ondertekenaar, PriceOrigin, PriceRounding, ProjectFile, ProjectInfo, ProjectProperty,
+  OfferteSectionItem, Ondertekenaar, PriceOrigin, PriceRounding, ProjectFile, ProjectInfo, ProjectProperty, ReportSignatures,
   ProjectSnapshot, ResourceLibraryItem, ResourceType, RowType, StaartItemBreakdown, StagartRow, SubSheet, SubSheetCell, WorkReference,
 } from '@/types/costModel';
 import type { PdfPoint, PdfSource, PdfWorkspace, SavedPdfMeasurement } from '@/types/pdfWorkspace';
@@ -378,6 +378,15 @@ const scheduleReport = schedule('openaec::calc::reportSettings', {
   reportAmountsSubtotalsOnly: optional('amountsOnSubtotalsOnly', flag),
   reportHeaderHeightMm: optional('headerHeightMm', real),
   reportHeaderLineColor: optional('headerLineColor', text),
+  reportSignatures: optional('signatures', object<ReportSignatures>('reportSignatures', {
+    placeDate: required('showPlaceAndDate', flag, false),
+    place: required('place', text, ''),
+    prepared: required('showPreparedBy', flag, false),
+    preparedBy: required('preparedBy', text, ''),
+    approved: required('showApprovedBy', flag, false),
+    approvedBy: required('approvedBy', text, ''),
+    client: required('showClient', flag, false),
+  })),
 });
 
 /** Staart zoals een ouder of vreemd bestand hem aanleverde; Calc rekent met de opslagregels zelf.

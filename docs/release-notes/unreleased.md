@@ -4,6 +4,12 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
 
 ## Nog niet uitgebracht
 
+- **Ondertekening onder het Resumen** (#161, idee van Juan): het Spaanse
+  Resumen eindigt nu met plaats en datum ("En Madrid, a 22 de diciembre de
+  2026") en een vak om te tekenen voor wie de begroting opstelde. In
+  **Rapportage → Eigenschappen** kies je de plaats, de namen en of er ook een
+  vak komt voor wie goedkeurt en voor de opdrachtgever. Werkt in de PDF en in
+  de afdruk vanuit de browser.
 - **Andere programma's hebben een sleutel nodig** (#236): een AI-assistent of
   script dat met de open app werkt, moet nu een sleutel laten zien die bij elke
   start nieuw is. De MCP-server zoekt de

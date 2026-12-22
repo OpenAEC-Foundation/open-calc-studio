@@ -177,7 +177,15 @@
     "docPresupuesto": "Количествено-стойностна сметка",
     "docResumen": "Обобщение на сметката",
     "docJustificacionPrecios": "Обосновка на цените",
-    "docListadoRecursos": "Списък на ресурсите"
+    "docListadoRecursos": "Списък на ресурсите",
+    "propSignatures": "Подписи под Resumen",
+    "propSignaturesHelp": "Място, дата и подписи в края на испанския документ Resumen (обобщение).",
+    "propPlaceDate": "Място и дата",
+    "propPlace": "Място",
+    "propPrepared": "Изготвил",
+    "propApproved": "Одобрил",
+    "propClient": "Възложител",
+    "propName": "Име"
   },
   "view": {
     "zoom": "Мащаб",

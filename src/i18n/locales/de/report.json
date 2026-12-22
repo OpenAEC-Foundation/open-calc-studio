@@ -196,6 +196,10 @@
     "listadoRecursos": "Ressourcenliste",
     "amountInWords": "Der Kostenvoranschlag beläuft sich auf {{words}}",
     "otherResources": "Sonstige Ressourcen",
-    "resourcesTotal": "Ressourcen gesamt"
+    "resourcesTotal": "Ressourcen gesamt",
+    "placeDate": "{{place}}, den {{date}}",
+    "signPrepared": "Erstellt von",
+    "signApproved": "Genehmigt von",
+    "signClient": "Der Auftraggeber"
   }
 }

@@ -196,6 +196,10 @@
     "listadoRecursos": "Middelenlijst",
     "amountInWords": "De begroting bedraagt {{words}}",
     "otherResources": "Overige middelen",
-    "resourcesTotal": "Totaal middelen"
+    "resourcesTotal": "Totaal middelen",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "Opgesteld door",
+    "signApproved": "Goedgekeurd door",
+    "signClient": "De opdrachtgever"
   }
 }

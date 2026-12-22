@@ -196,6 +196,10 @@
     "listadoRecursos": "Kaynak listesi",
     "amountInWords": "Keşif bedeli {{words}} tutarındadır",
     "otherResources": "Diğer kaynaklar",
-    "resourcesTotal": "Toplam kaynaklar"
+    "resourcesTotal": "Toplam kaynaklar",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "Hazırlayan",
+    "signApproved": "Onaylayan",
+    "signClient": "İşveren"
   }
 }

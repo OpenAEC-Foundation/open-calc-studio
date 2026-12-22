@@ -397,6 +397,29 @@ export interface CostSchedule {
   reportHeaderHeightMm?: number;
   /** Kleur van de koptekst-accentlijn als hex ("#D97706"). undefined = amber. */
   reportHeaderLineColor?: string;
+  /**
+   * Plaats, datum en handtekeningen onder het Resumen (#161). undefined =
+   * de standaard: plaats en datum plus "Opgesteld door" de auteur
+   * (`DEFAULT_REPORT_SIGNATURES` in services/report/projectDocumentViews.ts).
+   */
+  reportSignatures?: ReportSignatures;
+}
+
+/** Ondertekening onder een projectdocument (#161): wat er staat en met welke namen. */
+export interface ReportSignatures {
+  /** Regel "In {plaats}, op {datum}" (datum = rapportdatum of vandaag). */
+  placeDate: boolean;
+  /** Plaats; leeg = een stippellijn om in te vullen. */
+  place: string;
+  /** Handtekening "Opgesteld door". */
+  prepared: boolean;
+  /** Naam onder "Opgesteld door"; leeg = de auteur van de begroting. */
+  preparedBy: string;
+  /** Handtekening "Goedgekeurd door". */
+  approved: boolean;
+  approvedBy: string;
+  /** Handtekening van de opdrachtgever; de naam is de opdrachtgever van het project. */
+  client: boolean;
 }
 
 /** Budget variant branch — forms a tree via parentId */

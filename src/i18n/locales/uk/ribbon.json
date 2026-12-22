@@ -179,7 +179,15 @@
     "docPresupuesto": "Кошторис",
     "docResumen": "Зведення кошторису",
     "docJustificacionPrecios": "Обґрунтування цін",
-    "docListadoRecursos": "Перелік ресурсів"
+    "docListadoRecursos": "Перелік ресурсів",
+    "propSignatures": "Підписи під Resumen",
+    "propSignaturesHelp": "Місце, дата та підписи в кінці іспанського документа Resumen (зведення).",
+    "propPlaceDate": "Місце і дата",
+    "propPlace": "Місце",
+    "propPrepared": "Склав",
+    "propApproved": "Затвердив",
+    "propClient": "Замовник",
+    "propName": "Ім'я"
   },
   "view": {
     "zoom": "Масштаб",

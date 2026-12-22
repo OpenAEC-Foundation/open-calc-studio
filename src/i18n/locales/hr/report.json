@@ -196,6 +196,10 @@
     "listadoRecursos": "Popis resursa",
     "amountInWords": "Troškovnik iznosi {{words}}",
     "otherResources": "Ostali resursi",
-    "resourcesTotal": "Ukupno resursi"
+    "resourcesTotal": "Ukupno resursi",
+    "placeDate": "U {{place}}, {{date}}",
+    "signPrepared": "Izradio",
+    "signApproved": "Odobrio",
+    "signClient": "Naručitelj"
   }
 }

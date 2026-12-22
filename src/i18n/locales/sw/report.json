@@ -196,6 +196,10 @@
     "listadoRecursos": "Orodha ya rasilimali",
     "amountInWords": "Makadirio yanafikia {{words}}",
     "otherResources": "Rasilimali nyingine",
-    "resourcesTotal": "Jumla ya rasilimali"
+    "resourcesTotal": "Jumla ya rasilimali",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "Imeandaliwa na",
+    "signApproved": "Imeidhinishwa na",
+    "signClient": "Mteja"
   }
 }

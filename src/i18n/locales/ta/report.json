@@ -196,6 +196,10 @@
     "listadoRecursos": "வள பட்டியல்",
     "amountInWords": "மதிப்பீடு {{words}} ஆகும்",
     "otherResources": "பிற வளங்கள்",
-    "resourcesTotal": "மொத்த வளங்கள்"
+    "resourcesTotal": "மொத்த வளங்கள்",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "தயாரித்தவர்",
+    "signApproved": "அங்கீகரித்தவர்",
+    "signClient": "வாடிக்கையாளர்"
   }
 }

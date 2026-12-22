@@ -177,7 +177,15 @@
     "docPresupuesto": "Kalkyl",
     "docResumen": "Sammanfattning av kalkyl",
     "docJustificacionPrecios": "Prismotivering",
-    "docListadoRecursos": "Resurslista"
+    "docListadoRecursos": "Resurslista",
+    "propSignatures": "Underskrifter under Resumen",
+    "propSignaturesHelp": "Ort, datum och underskrifter i slutet av det spanska dokumentet Resumen (sammanfattning).",
+    "propPlaceDate": "Ort och datum",
+    "propPlace": "Ort",
+    "propPrepared": "Upprättad av",
+    "propApproved": "Godkänd av",
+    "propClient": "Beställare",
+    "propName": "Namn"
   },
   "view": {
     "zoom": "Zoom",

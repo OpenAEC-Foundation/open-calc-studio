@@ -177,7 +177,15 @@
     "docPresupuesto": "Kostenvoranschlag",
     "docResumen": "Zusammenfassung des Kostenvoranschlags",
     "docJustificacionPrecios": "Preisbegründung",
-    "docListadoRecursos": "Ressourcenliste"
+    "docListadoRecursos": "Ressourcenliste",
+    "propSignatures": "Unterschriften unter dem Resumen",
+    "propSignaturesHelp": "Ort, Datum und Unterschriften am Ende des spanischen Dokuments Resumen (Zusammenfassung).",
+    "propPlaceDate": "Ort und Datum",
+    "propPlace": "Ort",
+    "propPrepared": "Erstellt von",
+    "propApproved": "Genehmigt von",
+    "propClient": "Auftraggeber",
+    "propName": "Name"
   },
   "view": {
     "zoom": "Zoom",

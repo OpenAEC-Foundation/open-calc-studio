@@ -177,7 +177,15 @@
     "docPresupuesto": "প্রাক্কলন",
     "docResumen": "প্রাক্কলনের সারসংক্ষেপ",
     "docJustificacionPrecios": "মূল্য যৌক্তিকতা",
-    "docListadoRecursos": "সম্পদ তালিকা"
+    "docListadoRecursos": "সম্পদ তালিকা",
+    "propSignatures": "Resumen-এর নিচে স্বাক্ষর",
+    "propSignaturesHelp": "স্প্যানিশ নথি Resumen (সারসংক্ষেপ)-এর শেষে স্থান, তারিখ ও স্বাক্ষর।",
+    "propPlaceDate": "স্থান ও তারিখ",
+    "propPlace": "স্থান",
+    "propPrepared": "প্রস্তুতকারী",
+    "propApproved": "অনুমোদনকারী",
+    "propClient": "গ্রাহক",
+    "propName": "নাম"
   },
   "view": {
     "zoom": "জুম",

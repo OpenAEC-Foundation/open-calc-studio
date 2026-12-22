@@ -177,7 +177,15 @@
     "docPresupuesto": "ประมาณราคา",
     "docResumen": "สรุปประมาณราคา",
     "docJustificacionPrecios": "เหตุผลของราคา",
-    "docListadoRecursos": "รายการทรัพยากร"
+    "docListadoRecursos": "รายการทรัพยากร",
+    "propSignatures": "ลายมือชื่อท้าย Resumen",
+    "propSignaturesHelp": "สถานที่ วันที่ และลายมือชื่อท้ายเอกสารภาษาสเปน Resumen (สรุป)",
+    "propPlaceDate": "สถานที่และวันที่",
+    "propPlace": "สถานที่",
+    "propPrepared": "ผู้จัดทำ",
+    "propApproved": "ผู้อนุมัติ",
+    "propClient": "ผู้ว่าจ้าง",
+    "propName": "ชื่อ"
   },
   "view": {
     "zoom": "ย่อ/ขยาย",

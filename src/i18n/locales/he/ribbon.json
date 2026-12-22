@@ -179,7 +179,15 @@
     "docPresupuesto": "אומדן",
     "docResumen": "סיכום האומדן",
     "docJustificacionPrecios": "הצדקת מחירים",
-    "docListadoRecursos": "רשימת משאבים"
+    "docListadoRecursos": "רשימת משאבים",
+    "propSignatures": "חתימות מתחת ל-Resumen",
+    "propSignaturesHelp": "מקום, תאריך וחתימות בסוף המסמך הספרדי Resumen (סיכום).",
+    "propPlaceDate": "מקום ותאריך",
+    "propPlace": "מקום",
+    "propPrepared": "הוכן על ידי",
+    "propApproved": "אושר על ידי",
+    "propClient": "מזמין",
+    "propName": "שם"
   },
   "view": {
     "zoom": "מרחק מתצוגה",

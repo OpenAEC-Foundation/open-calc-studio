@@ -196,6 +196,10 @@
     "listadoRecursos": "רשימת משאבים",
     "amountInWords": "האומדן עומד על {{words}}",
     "otherResources": "משאבים אחרים",
-    "resourcesTotal": "סך כל המשאבים"
+    "resourcesTotal": "סך כל המשאבים",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "הוכן על ידי",
+    "signApproved": "אושר על ידי",
+    "signClient": "המזמין"
   }
 }

@@ -196,6 +196,10 @@
     "listadoRecursos": "Resource list",
     "amountInWords": "The estimate amounts to {{words}}",
     "otherResources": "Other resources",
-    "resourcesTotal": "Total resources"
+    "resourcesTotal": "Total resources",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "Prepared by",
+    "signApproved": "Approved by",
+    "signClient": "The client"
   }
 }

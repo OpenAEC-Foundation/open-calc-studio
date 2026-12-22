@@ -250,4 +250,53 @@ describe('project documents (#161)', () => {
     expect(html).not.toContain('<tr class="total-row">');
     expect(html).not.toContain('<tr class="subtotal-row">');
   });
+
+  describe('signatures under the Resumen', () => {
+    const resumen = () => buildProjectDocument('resumen', s().items, s().schedule, ctx());
+
+    it('by default: place and date, and "Elaboró" with the author', () => {
+      s().setSchedule({ author: 'Juan García', reportDate: '2026-12-22' });
+      const doc = resumen();
+      expect(doc.signatures).toEqual({
+        placeDate: 'En ……………………, a 22 de diciembre de 2026',
+        signers: [{ role: 'Elaboró', name: 'Juan García' }],
+      });
+    });
+
+    it('follows the choice in the report properties', () => {
+      s().setSchedule({
+        author: 'Juan García', client: 'Ayuntamiento de Toledo', reportDate: '2026-12-22',
+        reportSignatures: { placeDate: true, place: ' Madrid ', prepared: true, preparedBy: 'Ana Ruiz', approved: true, approvedBy: '', client: true },
+      });
+      expect(resumen().signatures).toEqual({
+        placeDate: 'En Madrid, a 22 de diciembre de 2026',
+        signers: [
+          { role: 'Elaboró', name: 'Ana Ruiz' },
+          { role: 'Aprobó', name: '' },
+          { role: 'El cliente', name: 'Ayuntamiento de Toledo' },
+        ],
+      });
+    });
+
+    it('has none when everything is switched off, under other documents or without chapters', () => {
+      s().setSchedule({ reportSignatures: { placeDate: false, place: '', prepared: false, preparedBy: '', approved: false, approvedBy: '', client: false } });
+      expect(resumen().signatures).toBeNull();
+      s().setSchedule({ reportSignatures: undefined });
+      expect(build('cuadroPrecios1').signatures).toBeNull();
+      s().setItems([]);
+      expect(resumen().signatures).toBeNull();
+    });
+
+    it('goes with the PDF request and is printed in the browser under the table', async () => {
+      s().setSchedule({ author: 'Juan García', reportSignatures: { placeDate: true, place: 'Madrid', prepared: true, preparedBy: '', approved: false, approvedBy: '', client: false } });
+      // Report language as set (not necessarily Spanish here): check the names, not the captions.
+      expect((await projectDocumentFor('resumen', s().items, s().schedule))?.signatures?.signers.map((x) => x.name)).toEqual(['Juan García']);
+      const html = printHtmlNow(s().schedule, s().items, 'resumen', true, undefined, 'portrait', 'A4');
+      expect(html.indexOf('class="pd-signatures"')).toBeGreaterThan(html.indexOf('</table>'));
+      expect(html).toContain('<p class="pd-place-date">');
+      expect(html).toContain('Madrid');
+      expect(html).toContain('<div class="pd-sign-name">Juan García</div>');
+      expect(printHtmlNow(s().schedule, s().items, 'cuadroPrecios1', true, undefined, 'portrait', 'A4')).not.toContain('class="pd-signatures"');
+    });
+  });
 });

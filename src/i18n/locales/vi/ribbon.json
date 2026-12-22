@@ -177,7 +177,15 @@
     "docPresupuesto": "Dự toán",
     "docResumen": "Tổng hợp dự toán",
     "docJustificacionPrecios": "Phân tích đơn giá",
-    "docListadoRecursos": "Danh sách tài nguyên"
+    "docListadoRecursos": "Danh sách tài nguyên",
+    "propSignatures": "Chữ ký cuối Resumen",
+    "propSignaturesHelp": "Địa điểm, ngày và chữ ký ở cuối tài liệu tiếng Tây Ban Nha Resumen (tổng hợp).",
+    "propPlaceDate": "Địa điểm và ngày",
+    "propPlace": "Địa điểm",
+    "propPrepared": "Người lập",
+    "propApproved": "Người duyệt",
+    "propClient": "Chủ đầu tư",
+    "propName": "Tên"
   },
   "view": {
     "zoom": "Thu phóng",

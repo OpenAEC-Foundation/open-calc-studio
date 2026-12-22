@@ -177,7 +177,15 @@
     "docPresupuesto": "Overslag",
     "docResumen": "Sammendrag af overslag",
     "docJustificacionPrecios": "Prisbegrundelse",
-    "docListadoRecursos": "Ressourceliste"
+    "docListadoRecursos": "Ressourceliste",
+    "propSignatures": "Underskrifter under Resumen",
+    "propSignaturesHelp": "Sted, dato og underskrifter i slutningen af det spanske dokument Resumen (sammendrag).",
+    "propPlaceDate": "Sted og dato",
+    "propPlace": "Sted",
+    "propPrepared": "Udarbejdet af",
+    "propApproved": "Godkendt af",
+    "propClient": "Bygherre",
+    "propName": "Navn"
   },
   "view": {
     "zoom": "Zoom",

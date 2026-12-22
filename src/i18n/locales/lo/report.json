@@ -196,6 +196,10 @@
     "listadoRecursos": "ລາຍການຊັບພະຍາກອນ",
     "amountInWords": "ການປະເມີນລາຄາເປັນຈຳນວນ {{words}}",
     "otherResources": "ຊັບພະຍາກອນອື່ນໆ",
-    "resourcesTotal": "ຊັບພະຍາກອນທັງໝົດ"
+    "resourcesTotal": "ຊັບພະຍາກອນທັງໝົດ",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "ຜູ້ກະກຽມ",
+    "signApproved": "ຜູ້ອະນຸມັດ",
+    "signClient": "ລູກຄ້າ"
   }
 }

@@ -196,6 +196,10 @@
     "listadoRecursos": "자원 목록",
     "amountInWords": "견적 금액은 {{words}}입니다",
     "otherResources": "기타 자원",
-    "resourcesTotal": "자원 합계"
+    "resourcesTotal": "자원 합계",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "작성자",
+    "signApproved": "승인자",
+    "signClient": "발주자"
   }
 }

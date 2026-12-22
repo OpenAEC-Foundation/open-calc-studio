@@ -196,6 +196,10 @@
     "listadoRecursos": "Elenco delle risorse",
     "amountInWords": "Il preventivo ammonta a {{words}}",
     "otherResources": "Altre risorse",
-    "resourcesTotal": "Totale risorse"
+    "resourcesTotal": "Totale risorse",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "Redatto da",
+    "signApproved": "Approvato da",
+    "signClient": "Il committente"
   }
 }

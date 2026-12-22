@@ -196,6 +196,10 @@
     "listadoRecursos": "Перечень ресурсов",
     "amountInWords": "Смета составляет {{words}}",
     "otherResources": "Прочие ресурсы",
-    "resourcesTotal": "Всего ресурсов"
+    "resourcesTotal": "Всего ресурсов",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "Составил",
+    "signApproved": "Утвердил",
+    "signClient": "Заказчик"
   }
 }

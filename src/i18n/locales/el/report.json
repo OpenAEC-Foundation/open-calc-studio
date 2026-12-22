@@ -196,6 +196,10 @@
     "listadoRecursos": "Κατάλογος πόρων",
     "amountInWords": "Ο προϋπολογισμός ανέρχεται σε {{words}}",
     "otherResources": "Λοιποί πόροι",
-    "resourcesTotal": "Σύνολο πόρων"
+    "resourcesTotal": "Σύνολο πόρων",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "Συντάχθηκε από",
+    "signApproved": "Εγκρίθηκε από",
+    "signClient": "Ο εργοδότης"
   }
 }

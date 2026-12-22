@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import Modal from "../common/Modal";
 import { ReportLogoSettings } from "../report/ReportLogoSettings";
+import { ReportSignaturesSettings } from "../report/ReportSignaturesSettings";
 import RibbonButton from "./RibbonButton";
 import RibbonGroup from "./RibbonGroup";
 import RibbonButtonStack from "./RibbonButtonStack";
@@ -354,6 +355,8 @@ export default function RapportageTab() {
               onClick={() => setSchedule({ reportHeaderHeightMm: undefined, reportHeaderLineColor: undefined })}
             >{t('rapportage.default')}</button>
           </div>
+          {/* Ondertekening onder het Resumen (#161): alleen waar de projectdocumenten in beeld zijn. */}
+          {showProjectDocuments && <ReportSignaturesSettings />}
         </div>
       </Modal>
     </div>

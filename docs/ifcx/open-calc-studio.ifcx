@@ -1685,6 +1685,35 @@
             "headerLineColor": {
               "dataType": "String",
               "optional": true
+            },
+            "signatures": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "showPlaceAndDate": {
+                    "dataType": "Boolean"
+                  },
+                  "place": {
+                    "dataType": "String"
+                  },
+                  "showPreparedBy": {
+                    "dataType": "Boolean"
+                  },
+                  "preparedBy": {
+                    "dataType": "String"
+                  },
+                  "showApprovedBy": {
+                    "dataType": "Boolean"
+                  },
+                  "approvedBy": {
+                    "dataType": "String"
+                  },
+                  "showClient": {
+                    "dataType": "Boolean"
+                  }
+                }
+              },
+              "optional": true
             }
           }
         }

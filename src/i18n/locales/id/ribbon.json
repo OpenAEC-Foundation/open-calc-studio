@@ -177,7 +177,15 @@
     "docPresupuesto": "Estimasi",
     "docResumen": "Ringkasan estimasi",
     "docJustificacionPrecios": "Justifikasi harga",
-    "docListadoRecursos": "Daftar sumber daya"
+    "docListadoRecursos": "Daftar sumber daya",
+    "propSignatures": "Tanda tangan di bawah Resumen",
+    "propSignaturesHelp": "Tempat, tanggal, dan tanda tangan di akhir dokumen Spanyol Resumen (ringkasan).",
+    "propPlaceDate": "Tempat dan tanggal",
+    "propPlace": "Tempat",
+    "propPrepared": "Disusun oleh",
+    "propApproved": "Disetujui oleh",
+    "propClient": "Pemberi kerja",
+    "propName": "Nama"
   },
   "view": {
     "zoom": "Zoom",

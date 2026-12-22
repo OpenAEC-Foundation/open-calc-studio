@@ -18,10 +18,11 @@ import { regelParts } from '@/services/calculation/regelParts';
 import { measurementDecimalsOf, measurementDisplayDecimals, measurementSum, quantityMatchesLines } from '@/services/measurement/measurementLines';
 import { measurementSheetLines } from '@/services/measurement/measurementSheet';
 import { amountInWordsEs, toCents } from './amountInWordsEs';
+import { parseLocalIsoDate } from '@/utils/localDate';
 
-import type { ProjectDocumentView } from './projectDocumentViews';
+import { reportSignaturesOf, type ProjectDocumentView } from './projectDocumentViews';
 
-export { PROJECT_DOCUMENT_VIEWS, isProjectDocumentView, countryHasProjectDocuments, type ProjectDocumentView } from './projectDocumentViews';
+export { PROJECT_DOCUMENT_VIEWS, isProjectDocumentView, countryHasProjectDocuments, DEFAULT_REPORT_SIGNATURES, reportSignaturesOf, type ProjectDocumentView } from './projectDocumentViews';
 
 export interface ProjectDocumentColumn {
   key: string;
@@ -52,6 +53,38 @@ export interface ProjectDocument {
   rows: ProjectDocumentRow[];
   /** Tekst als er niets te tonen is; anders null. */
   empty: string | null;
+  /** Plaats, datum en handtekeningen onder de tabel (alleen het Resumen); anders null. */
+  signatures: ProjectDocumentSignatures | null;
+}
+
+/** Ondertekening onder een document, al in de rapporttaal. */
+export interface ProjectDocumentSignatures {
+  /** "En Madrid, a 22 de diciembre de 2026"; leeg = geen regel. */
+  placeDate: string;
+  /** Handtekeningen naast elkaar: wie tekent (rol) en de naam eronder (mag leeg zijn). */
+  signers: { role: string; name: string }[];
+}
+
+/** Velden van het project die de ondertekening gebruikt; alle optioneel, zodat oudere aanroepen blijven werken. */
+type SignatureFields = Partial<Pick<CostSchedule, 'reportSignatures' | 'reportDate' | 'author' | 'client'>>;
+
+/** Stippellijn voor een plaats die nog niet is ingevuld: op papier in te vullen. */
+const BLANK_PLACE = '……………………';
+
+/** Plaats, datum en handtekeningen in de rapporttaal; null als er niets te tekenen is. */
+export function buildSignatures(schedule: SignatureFields, ctx: ReportContext): ProjectDocumentSignatures | null {
+  const choice = reportSignaturesOf(schedule);
+  const { t } = ctx;
+  const signers: ProjectDocumentSignatures['signers'] = [];
+  if (choice.prepared) signers.push({ role: t('projectDocs.signPrepared'), name: choice.preparedBy.trim() || (schedule.author ?? '').trim() });
+  if (choice.approved) signers.push({ role: t('projectDocs.signApproved'), name: choice.approvedBy.trim() });
+  if (choice.client) signers.push({ role: t('projectDocs.signClient'), name: (schedule.client ?? '').trim() });
+  if (!choice.placeDate && !signers.length) return null;
+  // Lange datum ("22 de diciembre de 2026"): de rapportdatum, anders vandaag, net als de kop.
+  const date = (parseLocalIsoDate(schedule.reportDate) ?? new Date())
+    .toLocaleDateString(ctx.intlLocale, { day: 'numeric', month: 'long', year: 'numeric' });
+  const placeDate = choice.placeDate ? t('projectDocs.placeDate', { place: choice.place.trim() || BLANK_PLACE, date }) : '';
+  return { placeDate, signers };
 }
 
 const isPost = (item: CostItem) => item.rowType === 'begrotingspost' || item.rowType === 'bewakingspost';
@@ -126,12 +159,12 @@ const name = (item: CostItem) => [item.code, item.description].filter(Boolean).j
 export function buildProjectDocument(
   view: ProjectDocumentView,
   items: readonly CostItem[],
-  schedule: Pick<CostSchedule, 'measurementDecimals' | 'currency'>,
+  schedule: Pick<CostSchedule, 'measurementDecimals' | 'currency'> & SignatureFields,
   ctx: ReportContext,
 ): ProjectDocument {
   const decimals = measurementDecimalsOf(schedule);
   const doc: DocContext = {
-    view, items, ctx, decimals,
+    view, items, ctx, decimals, schedule,
     fmt: formatters(ctx, decimals),
     tree: outline(items),
     currency: schedule.currency || 'EUR',
@@ -158,6 +191,7 @@ interface DocContext {
   tree: Node[];
   currency: string;
   title: string;
+  schedule: SignatureFields;
 }
 
 function baseColumns(ctx: ReportContext) {
@@ -173,6 +207,7 @@ const emptyOr = (doc: DocContext, rows: ProjectDocumentRow[], columns: ProjectDo
   view: doc.view, title: doc.title, columns,
   rows: hasContent ? rows : [],
   empty: hasContent ? null : doc.ctx.t('headings.noItems'),
+  signatures: null,
 });
 
 /**
@@ -352,7 +387,7 @@ function summaryDocument(doc: DocContext): ProjectDocument {
   }
   rows.push({ kind: 'spacer', depth: 0, cells: ['', '', '', ''] });
   rows.push({ kind: 'words', depth: 0, cells: ['', t('projectDocs.amountInWords', { words: amountInWordsEs(toCents(total), currency) }), '', ''] });
-  return emptyOr(doc, rows, columns, true);
+  return { ...emptyOr(doc, rows, columns, true), signatures: buildSignatures(doc.schedule, ctx) };
 }
 
 /** Directe kinderen van een post die meetellen in zijn prijs (regels en onderdelen). */
@@ -587,6 +622,16 @@ export function projectDocumentRowsHtml(doc: ProjectDocument): string {
   }).join('\n');
 }
 
+/** Plaats, datum en handtekeningen onder de tabel in de HTML-print; leeg zonder ondertekening. */
+export function projectDocumentSignaturesHtml(doc: ProjectDocument): string {
+  const sig = doc.signatures;
+  if (!sig) return '';
+  const placeDate = sig.placeDate ? `<p class="pd-place-date">${esc(sig.placeDate)}</p>` : '';
+  const signers = sig.signers.map((s) =>
+    `<div class="pd-sign"><div class="pd-sign-role">${esc(s.role)}</div><div class="pd-sign-name">${esc(s.name)}</div></div>`).join('');
+  return `<div class="pd-signatures">${placeDate}${signers ? `<div class="pd-signers">${signers}</div>` : ''}</div>`;
+}
+
 export const PROJECT_DOCUMENT_CSS = `
 th.number { width: 18mm; }
 th.unit, td.unit { width: 11mm; }
@@ -601,4 +646,10 @@ tr.pd-itemTotal td { font-weight: 600; border-top: 1px solid #E7E5E4; }
 tr.pd-chapterTotal td { font-weight: 700; border-top: 1px solid #36363E; }
 tr.pd-grandTotal td { font-weight: 700; font-size: 9.5pt; border-top: 3px double #36363E; padding-top: 5px; }
 tr.pd-spacer td { height: 6px; padding: 0; }
+.pd-signatures { margin-top: 10mm; page-break-inside: avoid; break-inside: avoid; font-size: 8.5pt; }
+.pd-place-date { margin: 0 0 4mm; }
+.pd-signers { display: flex; gap: 10mm; }
+.pd-sign { flex: 1; max-width: 70mm; }
+.pd-sign-role { color: #57575E; }
+.pd-sign-name { margin-top: 20mm; padding-top: 3px; border-top: 1px solid #36363E; min-height: 1em; }
 `;

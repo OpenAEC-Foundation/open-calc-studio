@@ -196,6 +196,10 @@
     "listadoRecursos": "فهرست منابع",
     "amountInWords": "برآورد معادل {{words}} است",
     "otherResources": "سایر منابع",
-    "resourcesTotal": "جمع منابع"
+    "resourcesTotal": "جمع منابع",
+    "placeDate": "{{place}}، {{date}}",
+    "signPrepared": "تهیه‌کننده",
+    "signApproved": "تأییدکننده",
+    "signClient": "کارفرما"
   }
 }

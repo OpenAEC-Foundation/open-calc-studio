@@ -177,7 +177,15 @@
     "docPresupuesto": "Devis estimatif",
     "docResumen": "Récapitulatif du devis",
     "docJustificacionPrecios": "Justification des prix",
-    "docListadoRecursos": "Liste des ressources"
+    "docListadoRecursos": "Liste des ressources",
+    "propSignatures": "Signatures sous le Resumen",
+    "propSignaturesHelp": "Lieu, date et signatures à la fin du document espagnol Resumen (récapitulatif).",
+    "propPlaceDate": "Lieu et date",
+    "propPlace": "Lieu",
+    "propPrepared": "Établi par",
+    "propApproved": "Approuvé par",
+    "propClient": "Client",
+    "propName": "Nom"
   },
   "view": {
     "zoom": "Zoom",

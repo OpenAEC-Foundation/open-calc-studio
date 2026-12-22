@@ -177,7 +177,15 @@
     "docPresupuesto": "Presupuesto",
     "docResumen": "Resumen de presupuesto",
     "docJustificacionPrecios": "Justificación de precios",
-    "docListadoRecursos": "Listado de recursos"
+    "docListadoRecursos": "Listado de recursos",
+    "propSignatures": "Firmas al pie del Resumen",
+    "propSignaturesHelp": "Lugar, fecha y firmas al final del documento Resumen de presupuesto.",
+    "propPlaceDate": "Lugar y fecha",
+    "propPlace": "Lugar",
+    "propPrepared": "Elaboró",
+    "propApproved": "Aprobó",
+    "propClient": "Cliente",
+    "propName": "Nombre"
   },
   "view": {
     "zoom": "Zoom",

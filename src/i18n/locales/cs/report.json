@@ -196,6 +196,10 @@
     "listadoRecursos": "Seznam zdrojů",
     "amountInWords": "Rozpočet činí {{words}}",
     "otherResources": "Ostatní zdroje",
-    "resourcesTotal": "Celkem zdroje"
+    "resourcesTotal": "Celkem zdroje",
+    "placeDate": "V {{place}} dne {{date}}",
+    "signPrepared": "Vypracoval",
+    "signApproved": "Schválil",
+    "signClient": "Objednatel"
   }
 }

@@ -196,6 +196,10 @@
     "listadoRecursos": "Liste des ressources",
     "amountInWords": "Le devis s'élève à {{words}}",
     "otherResources": "Autres ressources",
-    "resourcesTotal": "Total des ressources"
+    "resourcesTotal": "Total des ressources",
+    "placeDate": "Fait à {{place}}, le {{date}}",
+    "signPrepared": "Établi par",
+    "signApproved": "Approuvé par",
+    "signClient": "Le client"
   }
 }

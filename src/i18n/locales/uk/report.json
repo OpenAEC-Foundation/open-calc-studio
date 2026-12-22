@@ -196,6 +196,10 @@
     "listadoRecursos": "Перелік ресурсів",
     "amountInWords": "Кошторис становить {{words}}",
     "otherResources": "Інші ресурси",
-    "resourcesTotal": "Разом ресурсів"
+    "resourcesTotal": "Разом ресурсів",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "Склав",
+    "signApproved": "Затвердив",
+    "signClient": "Замовник"
   }
 }

@@ -196,6 +196,10 @@
     "listadoRecursos": "Ressursliste",
     "amountInWords": "Kalkylen utgjør {{words}}",
     "otherResources": "Øvrige ressurser",
-    "resourcesTotal": "Sum ressurser"
+    "resourcesTotal": "Sum ressurser",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "Utarbeidet av",
+    "signApproved": "Godkjent av",
+    "signClient": "Byggherren"
   }
 }

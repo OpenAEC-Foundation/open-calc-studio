@@ -177,7 +177,15 @@
     "docPresupuesto": "Pressupost",
     "docResumen": "Resum de pressupost",
     "docJustificacionPrecios": "Justificació de preus",
-    "docListadoRecursos": "Llistat de recursos"
+    "docListadoRecursos": "Llistat de recursos",
+    "propSignatures": "Signatures al peu del Resumen",
+    "propSignaturesHelp": "Lloc, data i signatures al final del document Resumen de pressupost.",
+    "propPlaceDate": "Lloc i data",
+    "propPlace": "Lloc",
+    "propPrepared": "Elaborat per",
+    "propApproved": "Aprovat per",
+    "propClient": "Client",
+    "propName": "Nom"
   },
   "view": {
     "zoom": "Zoom",

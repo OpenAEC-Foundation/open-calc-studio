@@ -3213,6 +3213,42 @@
               },
               "reportHeaderLineColor": {
                 "type": "string"
+              },
+              "reportSignatures": {
+                "type": "object",
+                "properties": {
+                  "placeDate": {
+                    "type": "boolean"
+                  },
+                  "place": {
+                    "type": "string"
+                  },
+                  "prepared": {
+                    "type": "boolean"
+                  },
+                  "preparedBy": {
+                    "type": "string"
+                  },
+                  "approved": {
+                    "type": "boolean"
+                  },
+                  "approvedBy": {
+                    "type": "string"
+                  },
+                  "client": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "placeDate",
+                  "place",
+                  "prepared",
+                  "preparedBy",
+                  "approved",
+                  "approvedBy",
+                  "client"
+                ],
+                "additionalProperties": false
               }
             },
             "required": [],
@@ -17764,6 +17800,42 @@
                   },
                   "reportHeaderLineColor": {
                     "type": "string"
+                  },
+                  "reportSignatures": {
+                    "type": "object",
+                    "properties": {
+                      "placeDate": {
+                        "type": "boolean"
+                      },
+                      "place": {
+                        "type": "string"
+                      },
+                      "prepared": {
+                        "type": "boolean"
+                      },
+                      "preparedBy": {
+                        "type": "string"
+                      },
+                      "approved": {
+                        "type": "boolean"
+                      },
+                      "approvedBy": {
+                        "type": "string"
+                      },
+                      "client": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "placeDate",
+                      "place",
+                      "prepared",
+                      "preparedBy",
+                      "approved",
+                      "approvedBy",
+                      "client"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "required": [
@@ -21615,6 +21687,42 @@
                   },
                   "reportHeaderLineColor": {
                     "type": "string"
+                  },
+                  "reportSignatures": {
+                    "type": "object",
+                    "properties": {
+                      "placeDate": {
+                        "type": "boolean"
+                      },
+                      "place": {
+                        "type": "string"
+                      },
+                      "prepared": {
+                        "type": "boolean"
+                      },
+                      "preparedBy": {
+                        "type": "string"
+                      },
+                      "approved": {
+                        "type": "boolean"
+                      },
+                      "approvedBy": {
+                        "type": "string"
+                      },
+                      "client": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "placeDate",
+                      "place",
+                      "prepared",
+                      "preparedBy",
+                      "approved",
+                      "approvedBy",
+                      "client"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "required": [
@@ -26294,6 +26402,42 @@
                     },
                     "reportHeaderLineColor": {
                       "type": "string"
+                    },
+                    "reportSignatures": {
+                      "type": "object",
+                      "properties": {
+                        "placeDate": {
+                          "type": "boolean"
+                        },
+                        "place": {
+                          "type": "string"
+                        },
+                        "prepared": {
+                          "type": "boolean"
+                        },
+                        "preparedBy": {
+                          "type": "string"
+                        },
+                        "approved": {
+                          "type": "boolean"
+                        },
+                        "approvedBy": {
+                          "type": "string"
+                        },
+                        "client": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "placeDate",
+                        "place",
+                        "prepared",
+                        "preparedBy",
+                        "approved",
+                        "approvedBy",
+                        "client"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
@@ -32489,6 +32633,42 @@
                   },
                   "reportHeaderLineColor": {
                     "type": "string"
+                  },
+                  "reportSignatures": {
+                    "type": "object",
+                    "properties": {
+                      "placeDate": {
+                        "type": "boolean"
+                      },
+                      "place": {
+                        "type": "string"
+                      },
+                      "prepared": {
+                        "type": "boolean"
+                      },
+                      "preparedBy": {
+                        "type": "string"
+                      },
+                      "approved": {
+                        "type": "boolean"
+                      },
+                      "approvedBy": {
+                        "type": "string"
+                      },
+                      "client": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "placeDate",
+                      "place",
+                      "prepared",
+                      "preparedBy",
+                      "approved",
+                      "approvedBy",
+                      "client"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "required": [
@@ -39178,6 +39358,42 @@
                   },
                   "reportHeaderLineColor": {
                     "type": "string"
+                  },
+                  "reportSignatures": {
+                    "type": "object",
+                    "properties": {
+                      "placeDate": {
+                        "type": "boolean"
+                      },
+                      "place": {
+                        "type": "string"
+                      },
+                      "prepared": {
+                        "type": "boolean"
+                      },
+                      "preparedBy": {
+                        "type": "string"
+                      },
+                      "approved": {
+                        "type": "boolean"
+                      },
+                      "approvedBy": {
+                        "type": "string"
+                      },
+                      "client": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "placeDate",
+                      "place",
+                      "prepared",
+                      "preparedBy",
+                      "approved",
+                      "approvedBy",
+                      "client"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "required": [
