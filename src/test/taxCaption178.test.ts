@@ -97,7 +97,7 @@ describe('choosing a country', () => {
     expect(row(store().items, 'staart_btw')).toMatchObject({ description: 'Mine:', staartPercentage: 19 });
   });
 
-  it('kept through several countries, also on the name-only Mexico path', () => {
+  it('kept through several countries, Mexico included', () => {
     load(rows('Belasting werk:', 'High VAT:'));
     for (const code of ['BE', 'MX', 'FR']) chooseProjectCountry(code, () => true, () => false);
     expect(row(store().items, 'staart_btw').description).toBe('Belasting werk:');
