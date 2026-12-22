@@ -16,7 +16,7 @@ const server = createApi({ keyHashes: [createHash('sha256').update(token).digest
 let base;
 before(async () => { server.listen(0, '127.0.0.1'); await once(server, 'listening'); base = `http://127.0.0.1:${server.address().port}`; });
 after(() => new Promise(resolve => server.close(resolve)));
-const project = JSON.parse(readFileSync(new URL('../public/data/voorbeeld.ifcCalc', import.meta.url), 'utf8'));
+const project = JSON.parse(readFileSync(new URL('../test/fixtures/legacy/voorbeeld.ifcCalc', import.meta.url), 'utf8'));
 const calculate = body => fetch(base + '/v1/tools/calculate_project', { method: 'POST', headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' }, body: JSON.stringify(body) });
 test('health is public; calculations require authentication', async () => {
   assert.equal((await fetch(base + '/v1/health')).status, 200);

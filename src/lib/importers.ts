@@ -1,4 +1,5 @@
 import type { ImportResult } from '../services/importers/types';
+import { OWN_OPEN_EXTENSIONS } from '../services/file/ownFormat';
 import { isIfcxExchangeJson } from '../services/importers/ifcxDetection';
 export type { ImportResult } from '../services/importers/types';
 
@@ -21,7 +22,7 @@ export async function importBudget(data: ArrayBuffer, fileName: string): Promise
     return (await import('../services/importers/ifcxImporter')).importIfcx(text());
   }
   // Some legacy .calc/.mdb files actually contain a native JSON project.
-  if (['ocs', 'ifccalc', 'ifcx', 'json'].includes(extension ?? '') ||
+  if (OWN_OPEN_EXTENSIONS.includes(extension ?? '') ||
       (['calc', 'mdb'].includes(extension ?? '') && text().trimStart().startsWith('{'))) {
     const { deserializeProject } = await import('../services/file/fileService');
     const project = deserializeProject(text());

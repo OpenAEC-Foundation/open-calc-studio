@@ -12,7 +12,7 @@
 //  6. Opslaan als (Ctrl+Shift+S): een nieuw bestand bij de host;
 //  6. (de host geeft een nieuw id zoals Frappe: tien hextekens);
 //  7. een conflict (Piet sloeg op): de host maakt een kopie met de naam zoals
-//     openaec-storage ("<stam> (conflict Anna <YYYY-MM-DD HHMM>).ifcCalc"),
+//     openaec-storage ("<stam> (conflict Anna <YYYY-MM-DD HHMM>).ifcx"),
 //     de app schakelt naar de kopie en meldt die naam;
 //  8. een oudere versie (alleen-lezen) openen en opslaan: geweigerd, niets naar de host;
 //     8b. een slot van een ander: ook bij de juiste basisversie een conflictkopie;
@@ -192,7 +192,7 @@ try {
   await totDat(async () => (await dialoog.locator('.host-file-list button').count()) >= 3, 15_000, 'lijst van de host');
   const namen = await dialoog.locator('.host-file-list button span').allInnerTexts();
   await page.screenshot({ path: path.join(UIT, '3-openen-lijst.png') });
-  await dialoog.locator('.host-file-list button', { hasText: 'Sample estimate.ifcCalc' }).click();
+  await dialoog.locator('.host-file-list button', { hasText: 'Sample estimate.ifcx' }).click();
   await dialoog.locator('button.oa-button--primary').click();
   await totDat(async () => (await tabMet('Sample estimate').count()) > 0, 30_000, 'DOC-2 open');
   g = await gast();
@@ -205,7 +205,7 @@ try {
   await wacht(500);
   g = await gast();
   const alsNieuw = g.opgeslagenAls[0];
-  eis('Opslaan als (Ctrl+Shift+S) maakt een nieuw bestand bij de host', /^[0-9a-f]{10}$/.test(alsNieuw?.id ?? '') && g.overzicht[alsNieuw.id]?.versies === 1 && (await actiefTab())?.includes(alsNieuw.definitief.replace(/\.ifcCalc$/i, '')),
+  eis('Opslaan als (Ctrl+Shift+S) maakt een nieuw bestand bij de host', /^[0-9a-f]{10}$/.test(alsNieuw?.id ?? '') && g.overzicht[alsNieuw.id]?.versies === 1 && (await actiefTab())?.includes(alsNieuw.definitief.replace(/\.ifcx$/i, '')),
     `${JSON.stringify(alsNieuw)}; actief: ${await actiefTab()}`);
 
   // 7. Conflict op DOC-1.
@@ -226,10 +226,10 @@ try {
   await totDat(async () => dialogen.length > dialogenVoorConflict, 15_000, 'melding over de conflictkopie');
   const conflictMelding = dialogen.slice(dialogenVoorConflict).join(' | ');
   // De naam zoals _conflictnaam in openaec-storage (api.py): "<stam> (conflict <voornaam> <YYYY-MM-DD HHMM>)<ext>".
-  const CONFLICTNAAM = (stam) => new RegExp(`^${stam.replace(/[()]/g, '\\$&')} \\(conflict Anna \\d{4}-\\d{2}-\\d{2} \\d{4}\\)\\.ifcCalc$`);
+  const CONFLICTNAAM = (stam) => new RegExp(`^${stam.replace(/[()]/g, '\\$&')} \\(conflict Anna \\d{4}-\\d{2}-\\d{2} \\d{4}\\)\\.ifcx$`);
   eis('conflict: de host bewaart een kopie, het origineel blijft, de app gaat naar de kopie en meldt de naam',
     conflict.conflict && conflict.reden === 'verouderd' && CONFLICTNAAM('Voorbeeldbegroting').test(conflict.naam) && g.overzicht[conflict.doel]?.versies === 1
-      && g.overzicht['DOC-1'].versies === 3 && (await actiefTab())?.includes(conflict.naam.replace(/\.ifcCalc$/i, '')) && conflictMelding.includes(conflict.naam),
+      && g.overzicht['DOC-1'].versies === 3 && (await actiefTab())?.includes(conflict.naam.replace(/\.ifcx$/i, '')) && conflictMelding.includes(conflict.naam),
     `${JSON.stringify(conflict)}; DOC-1: ${g.overzicht['DOC-1'].versies} versies (incl. die van Piet); actief tabblad: ${await actiefTab()}; melding: "${conflictMelding}"`);
 
   // 8. Oudere versie alleen-lezen.
@@ -237,7 +237,7 @@ try {
   await page.keyboard.press('Control+o');
   await dialoog.waitFor({ timeout: 15_000 });
   await totDat(async () => (await dialoog.locator('.host-file-list button').count()) >= 3, 15_000, 'lijst');
-  await dialoog.locator('.host-file-list button', { hasText: /^Voorbeeldbegroting\.ifcCalc/ }).click();
+  await dialoog.locator('.host-file-list button', { hasText: /^Voorbeeldbegroting\.ifcx/ }).click();
   await totDat(async () => (await dialoog.locator('button.oa-button--quiet').count()) >= 3, 15_000, 'versies');
   // Storage geeft de versies nieuwste eerst (versies() in api.py: "volgnummer desc").
   const versieKnoppen = await dialoog.locator('button.oa-button--quiet span').allInnerTexts();
@@ -253,7 +253,7 @@ try {
     `versies in de kiezer: ${versieKnoppen.join(', ')}; melding (window.alert): "${dialogen.at(-1)}"`);
 
   // 8b. Slot van een ander: storage maakt ook dan een conflictkopie, al klopt de basisversie (_registreer).
-  const alsTab = alsNieuw.definitief.replace(/\.ifcCalc$/i, '');
+  const alsTab = alsNieuw.definitief.replace(/\.ifcx$/i, '');
   const bewerkEnSla = async (tekst) => {
     await tabMet(alsTab).first().click();
     await totDat(async () => (await actiefTab())?.includes(alsTab), 10_000, `${alsTab} actief`);
@@ -273,7 +273,7 @@ try {
   const slotMelding = dialogen.slice(voorSlot.dialogen).join(' | ');
   eis('slot van een ander: conflictkopie ook bij de juiste basisversie, de app gaat naar de kopie',
     slot.conflict && slot.reden === 'slot' && String(slot.verwachteVersie) === '1' && CONFLICTNAAM(alsTab).test(slot.naam) && g.overzicht[alsNieuw.id].versies === 1
-      && g.overzicht[alsNieuw.id].slot === 'piet@klant.example' && (await actiefTab())?.includes(slot.naam.replace(/\.ifcCalc$/i, '')) && slotMelding.includes(slot.naam),
+      && g.overzicht[alsNieuw.id].slot === 'piet@klant.example' && (await actiefTab())?.includes(slot.naam.replace(/\.ifcx$/i, '')) && slotMelding.includes(slot.naam),
     `${JSON.stringify(slot)}; origineel: ${JSON.stringify(g.overzicht[alsNieuw.id])}; actief: ${await actiefTab()}; melding: "${slotMelding}"`);
 
   // 8c. Weigering met een foutcode van storage (hier quotum_ruimte_vol): geen kopie, niets verloren.

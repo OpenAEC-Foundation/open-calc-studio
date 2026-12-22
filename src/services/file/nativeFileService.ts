@@ -1,14 +1,15 @@
 import type { IfcxSource } from '@/types/costModel';
-import { fileToWrite, isIfcxPath } from '@/services/ifcx/ifcxFile';
+import { fileToWrite } from '@/services/ifcx/ifcxFile';
+import { IFCX_EXTENSION, OWN_OPEN_EXTENSIONS, OWN_OPEN_FILTER, isCleanIfcxPath, isIfcxPath, toIfcxPath } from './ownFormat';
 /**
  * Native file operations via Tauri plugins.
  * All imports are dynamic so the module loads safely in browser mode.
  */
 
-const IFCX_FILTER = { name: 'IFCX (IFC5)', extensions: ['ifcx'] };
-const OCS_FILTER = { name: 'Open Calc Studio', extensions: ['ifcCalc', 'ifcx', 'ocs'] };
+const IFCX_FILTER = { name: 'IFCX (IFC5)', extensions: [IFCX_EXTENSION] };
+const OCS_FILTER = { name: 'Open Calc Studio', extensions: OWN_OPEN_FILTER };
 const JSON_FILTER = { name: 'JSON', extensions: ['json'] };
-const ALL_SUPPORTED_FILTER = { name: 'Alle ondersteunde bestanden', extensions: ['ifcCalc', 'ifcx', 'ocs', 'json', 'calc', 'mdb', 'xtb', 'xls', 'xlsx', 'csv', 'rsx', 'dnc', 'bc3', 'onlv', 'onlb', 'x81', 'x82', 'x83', 'x84', 'x86', 'x87', 'ifc'] };
+const ALL_SUPPORTED_FILTER = { name: 'Alle ondersteunde bestanden', extensions: [...OWN_OPEN_FILTER, 'json', 'calc', 'mdb', 'xtb', 'xls', 'xlsx', 'csv', 'rsx', 'dnc', 'bc3', 'onlv', 'onlb', 'x81', 'x82', 'x83', 'x84', 'x86', 'x87', 'ifc'] };
 const WPCALC_FILTER = { name: 'WpCalc', extensions: ['calc', 'mdb'] };
 const XTB_FILTER = { name: 'IBIS-TRAD', extensions: ['xtb'] };
 const EXCEL_FILTER = { name: 'Excel', extensions: ['xls', 'xlsx'] };
@@ -27,7 +28,7 @@ export function nativeDialogDefaultPath(path?: string): string | undefined {
   if (!window.__OCS_CONTAINER__) return path;
   if (!path) return '/openaec/';
   if (path.startsWith('/openaec/')) return path;
-  return '/openaec/' + (path.split(/[\\/]/).pop() || 'Budget.ifcCalc');
+  return '/openaec/' + (path.split(/[\\/]/).pop() || 'Budget.ifcx');
 }
 
 // Lazy-loaded Tauri APIs — null when running in browser
@@ -80,7 +81,7 @@ export async function openFileNative(): Promise<{ path: string; content: string 
   const ext = filePath.split('.').pop()?.toLowerCase() || '';
   // Alleen native JSON als tekst; al het andere (ook CSV en GAEB) leest de
   // aanroeper als bytes voor de importeur (knownbug 61).
-  if (!['ifccalc', 'ifcx', 'ocs', 'json'].includes(ext)) {
+  if (!OWN_OPEN_EXTENSIONS.includes(ext)) {
     return { path: filePath, content: '__BINARY__' };
   }
   return { path: filePath, content: await readProjectText(filePath) };
@@ -141,25 +142,26 @@ async function textOnDisk(path: string): Promise<string | undefined> {
 /**
  * Show native save dialog and write content. Returns saved path or null if cancelled.
  * `defaultPath` is a full path or a bare file name, with its extension (see
- * `toIfcCalcPath`): nothing is added to it here. `onSaved` gets the IFCX file to keep with the document.
+ * `toIfcxPath`). `onSaved` gets the IFCX file to keep with the document; `openedPath` is where it came from.
  */
-export async function saveFileAsNative(content: string, defaultPath: string, onSaved?: (source: IfcxSource | undefined) => void): Promise<string | null> {
+export async function saveFileAsNative(content: string, defaultPath: string, onSaved?: (source: IfcxSource | undefined) => void, openedPath?: string | null): Promise<string | null> {
   await loadTauriApis();
   if (!_dialog || !_fs) return null;
-  const filePath = await _dialog.save({
-    filters: [OCS_FILTER, IFCX_FILTER],
-    defaultPath: nativeDialogDefaultPath(defaultPath),
-  });
+  const ask = (proposal: string) => _dialog!.save({ filters: [IFCX_FILTER], defaultPath: nativeDialogDefaultPath(proposal) });
+  let filePath = await ask(defaultPath);
+  // The dialog lets a typed `name.ifcCalc` through. Ask again with the right name instead of changing it
+  // here: only the dialog asks before it replaces an existing file.
+  while (filePath && !isCleanIfcxPath(filePath)) filePath = await ask(toIfcxPath(filePath));
   if (!filePath) return null;
   const { invoke } = await import('@tauri-apps/api/core');
   // Een ander bestand dat de gebruiker wil vervangen, telt niet mee; hetzelfde bestand wel.
-  const file = fileToWrite(filePath, content, filePath === defaultPath ? await textOnDisk(filePath) : undefined);
+  const file = fileToWrite(filePath, content, filePath === openedPath ? await textOnDisk(filePath) : undefined);
   await invoke('save_project_atomic', { path: filePath, content: file.content });
   onSaved?.(file.ifcxSource);
   return filePath;
 }
 
-/** Write the project JSON directly to a known path (no dialog); a `.ifcx` path gets IFCX. */
+/** Write the project JSON directly to a known path (no dialog); only an `.ifcx` path. */
 export async function saveFileToPath(path: string, content: string, onSaved?: (source: IfcxSource | undefined) => void): Promise<void> {
   await loadTauriApis();
   if (!_fs) throw new Error('File system not available in browser mode');

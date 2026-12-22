@@ -25,7 +25,7 @@ const withoutEmpty = (value: unknown): unknown => {
   if (!value || typeof value !== 'object') return value;
   return Object.fromEntries(Object.entries(value).filter(([, v]) => v !== null && v !== undefined).map(([k, v]) => [k, withoutEmpty(v)]));
 };
-const sample = (name: string) => deserializeProject(readFileSync(`src/data/samples/${name}.ifcCalc`, 'utf8'));
+const sample = (name: string) => deserializeProject(readFileSync(`test/fixtures/legacy/${name}.ifcCalc`, 'utf8'));
 const schemas = { ...SHARED_SCHEMAS, ...calcSchemas() };
 
 describe('compleet project in IFCX', () => {
@@ -153,10 +153,9 @@ describe('compleet project in IFCX', () => {
     expect((await importBudget(new TextEncoder().encode(text).buffer as ArrayBuffer, 'x.ifcx')).items).toHaveLength(project.items.length);
   });
 
-  it('een .ifcx-pad krijgt IFCX, elk ander pad het eigen formaat', () => {
+  it('een .ifcx-pad krijgt IFCX, ook met hoofdletters', () => {
     const json = JSON.stringify(fullProject());
     expect(ifcxToProject(fileContentFor('C:\\werk\\Begroting.IFCX', json))).not.toBeNull();
-    expect(fileContentFor('begroting.ifcCalc', json)).toBe(json);
   });
 
   it('ziet of er iets van een ander in een bestand staat', () => {
@@ -184,8 +183,8 @@ describe('compleet project in IFCX', () => {
   it('Opslaan vervangt een .ifcx, maar geen IFCX onder een andere naam', () => {
     const text = serializeIfcx(fullProject());
     expect(canSaveInPlace('a.ifcx', text)).toBe(true);
-    expect(canSaveInPlace('a.ifcx', JSON.stringify(fullProject()))).toBe(true);
-    // Als .json opgeslagen IFCX zou anders ongemerkt van formaat wisselen.
+    // Een ouder bestand blijft zoals het is, ook als het .ifcx heet (#244).
+    expect(canSaveInPlace('a.ifcx', JSON.stringify(fullProject()))).toBe(false);
     expect(canSaveInPlace('a.json', text)).toBe(false);
   });
 

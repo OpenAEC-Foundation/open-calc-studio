@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const [input, output, currencyOrProfile] = process.argv.slice(2);
 if (!input || !output) {
-  console.error('Usage: node scripts/convert-budget.mjs input.xpwe output.ifcCalc [EUR|profile.json]\n       node scripts/convert-budget.mjs input.ifcCalc output.xpwe|output.xc4|output.csv|output.xlsx');
+  console.error('Usage: node scripts/convert-budget.mjs input.xpwe|input.csv|old estimate output.ifcx [EUR|profile.json]\n       node scripts/convert-budget.mjs input.ifcx output.xpwe|output.xc4|output.csv|output.xlsx');
   process.exitCode = 1;
 } else {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -17,10 +17,10 @@ if (!input || !output) {
     const source = await readFile(input);
     const options = currencyOrProfile?.endsWith('.json') ? {profile:JSON.parse(await readFile(currencyOrProfile,'utf8'))} : {currency:currencyOrProfile};
     let result;
-    if (ext === '.ifccalc') result = api.convertToIfcCalc(source,path.basename(input),options);
-    else if (['.csv','.xlsx'].includes(ext)) result = api.convertFromIfcCalc(source.toString('utf8'),ext.slice(1),path.basename(output));
-    else if (['.xpwe','.xc4','.xml'].includes(ext)) result = api.convertFromIfcCalc(source.toString('utf8'),ext === '.xpwe' ? 'xpwe' : 'xc4',path.basename(output));
-    else throw new Error('Output must be .ifcCalc, .xpwe, .xc4, .xml (XC4), .csv or .xlsx.');
+    if (ext === '.ifcx') result = api.convertToIfcx(source,path.basename(input),options);
+    else if (['.csv','.xlsx'].includes(ext)) result = api.convertFromProject(source.toString('utf8'),ext.slice(1),path.basename(output));
+    else if (['.xpwe','.xc4','.xml'].includes(ext)) result = api.convertFromProject(source.toString('utf8'),ext === '.xpwe' ? 'xpwe' : 'xc4',path.basename(output));
+    else throw new Error('Output must be .ifcx, .xpwe, .xc4, .xml (XC4), .csv or .xlsx.');
     // Never overwrite an existing estimate by accident.
     await writeFile(output,result.data,{flag:'wx'});
     console.log(JSON.stringify({output,warnings:result.warnings},null,2));

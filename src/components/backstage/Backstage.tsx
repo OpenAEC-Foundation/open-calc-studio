@@ -8,6 +8,7 @@ import { useFileOperations } from "../../hooks/useFileOperations";
 import { recentFileLabel } from "../../services/file/recentFiles";
 import { generateIfcCostFile } from "../../services/ifc/ifcCostGenerator";
 import { parseIfcCostFile } from "../../services/ifc/ifcCostParser";
+import { withoutOwnExtension } from "@/services/file/ownFormat";
 import { holdsCalcProject } from "@/services/ifcx/ifcxFile";
 import { IFCX_SCHEMA_VERSION } from "@/services/ifcx/schemaVersion";
 import { confirmIfcxSchema } from "@/components/common/NewerSchemaDialog";
@@ -733,7 +734,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
   ) => {
     onClose();
     const ext = format === 'xpwe' ? 'xpwe' : format === 'xc4' ? 'xml' : format === 'rsx' ? 'rsx' : format === 'tradxml' ? 'xml' : format === 'onlv' ? 'onlv' : 'cuf';
-    const baseName = (schedule.projectName || schedule.name || 'begroting').replace(/\.(ifcCalc|ifcx|ocs)$/i, '');
+    const baseName = withoutOwnExtension(schedule.projectName || schedule.name || 'begroting');
     const defaultPath = `${baseName}.${ext}`;
 
     const input: ExportInput = { schedule, items };
@@ -854,7 +855,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     try {
       const { exportGaebX84 } = await import('@/services/export/gaebX84Exporter');
       const result = exportGaebX84({ schedule, items, x83: pending.x83, bidder, appVersion: __APP_VERSION__ });
-      const baseName = (schedule.gaebSource?.fileName || schedule.projectName || schedule.name || 'angebot').replace(/\.(x83|ifcCalc|ifcx|ocs)$/i, '');
+      const baseName = withoutOwnExtension((schedule.gaebSource?.fileName || schedule.projectName || schedule.name || 'angebot').replace(/\.x83$/i, ''));
       // Wat het venster al toonde, niet nog eens als melding na het opslaan.
       const unseen = result.warnings.filter((w) => !pending.warnings.includes(w));
       await saveExportText(result.xml, unseen, `${baseName}.x84`, 'x84', uiText('export.gaebX84FileType', 'GAEB X84 bid'));

@@ -947,7 +947,8 @@
       "openFailed": "Tidak dapat membuka berkas: {{error}}",
       "reading": "Membaca {{name}}…",
       "ifcxNoEstimate": "Belum ada estimasi dalam berkas ini. Yang Anda buat disimpan di dalamnya, dan semua yang sudah ada di berkas tetap ada.",
-      "ifcxNotKept": "Tidak disimpan: data perangkat lunak lain dalam berkas .ifcx ini akan hilang. Gunakan Simpan sebagai dan pilih .ifcCalc.",
+      "ifcxNotKept": "Tidak disimpan: data ini akan hilang dalam berkas .ifcx: {{fields}}. Tidak ada berkas yang diubah.",
+      "ifcxNameOnly": "Estimasi disimpan sebagai berkas .ifcx. Pilih nama yang berakhiran .ifcx.",
       "ifcxIncomplete": "Berkas IFCX ini tidak lengkap: berisi bagian-bagian estimasi, tetapi bukan estimasinya sendiri.",
       "ifcxChanged": "Tidak disimpan: program lain mengubah estimasi di file ini setelah Anda membukanya. Simpan versi Anda dengan nama lain."
     },

@@ -1,0 +1,1037 @@
+{
+  "header": {
+    "id": "urn:openaec:open-calc-studio:voorbeeld-schedule",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "1.0.0",
+    "author": "Open Calc Studio",
+    "timestamp": "2026-12-22T00:00:00.000Z",
+    "description": "Open Calc Studio estimate: Voorbeeldbegroting"
+  },
+  "imports": [
+    {
+      "uri": "https://github.com/OpenAEC-Foundation/ifcx-schema/releases/download/v2026.52.1/openaec.ifcx"
+    }
+  ],
+  "schemas": {},
+  "data": [
+    {
+      "path": "voorbeeld-schedule-project",
+      "children": {
+        "CostSchedules": "voorbeeld-schedule",
+        "Company": "voorbeeld-schedule-company"
+      },
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcProject",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcProject"
+        },
+        "openaec::label": "Eengezinswoning Demoproject",
+        "bsi::ifc::prop::Name": "Eengezinswoning Demoproject",
+        "openaec::calc::document": {
+          "layout": 1,
+          "formatVersion": "2.4.0",
+          "createdAt": "2026-12-22T00:00:00.000Z",
+          "modifiedAt": "2026-12-22T00:00:00.000Z"
+        },
+        "openaec::project::metadata": {
+          "name": "Eengezinswoning Demoproject",
+          "number": "VB-2026-001",
+          "client": "Voorbeeld Opdrachtgever B.V.",
+          "author": "OpenAEC",
+          "description": "Voorbeeld eengezinswoning ter demonstratie",
+          "createdAt": "2026-12-22T00:00:00.000Z",
+          "modifiedAt": "2026-12-22T00:00:00.000Z"
+        },
+        "openaec::calc::ifcGuid": "1vToPytRihErgZ9nhkwJuO",
+        "openaec::calc::project": {
+          "name": "Eengezinswoning Demoproject",
+          "number": "VB-2026-001",
+          "client": "Voorbeeld Opdrachtgever B.V.",
+          "author": "OpenAEC",
+          "keyFigures": [],
+          "details": {
+            "salutation": "dhr"
+          }
+        }
+      }
+    },
+    {
+      "path": "voorbeeld-schedule",
+      "children": {
+        "item 01": "ch01",
+        "item 21": "ch02",
+        "item 23": "ch03",
+        "item 30": "ch04",
+        "item 70": "ch05",
+        "item 85": "ch06",
+        "markupSubcontractOverheads": "581947c9-6ffa-435e-a78d-0c926774c073",
+        "markupGeneralOverheads": "b9357006-5e8e-45c0-8085-f06258f413aa",
+        "markupGuarantees": "2f7e5827-8a1b-4122-8ffb-f37d23eab309",
+        "markupPreparationAndManagement": "d2b78324-cf16-4335-b414-f4b179827701",
+        "markupRisk": "68e4d4fe-8f6b-4934-aeba-4f6391ad579a",
+        "markupProfit": "e4fe4e23-cea6-4ec0-b882-445787b24aba",
+        "markupInsurance": "55291991-07f6-4bb5-8d23-c517828da8f8",
+        "vatLow": "6f4a234c-e978-4607-8279-c14358b67ebf",
+        "vat": "2e4ac519-e3b6-4a14-a7c1-6700c899ec29",
+        "rounding": "c2b85af9-02df-4c79-8a90-5aac203cef74"
+      },
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostSchedule",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostSchedule"
+        },
+        "openaec::label": "Voorbeeldbegroting",
+        "bsi::ifc::prop::Name": "Voorbeeldbegroting",
+        "bsi::ifc::prop::Description": "Voorbeeld eengezinswoning ter demonstratie",
+        "openaec::calc::schedule": {
+          "status": "draft",
+          "kind": "estimate",
+          "currency": "EUR"
+        },
+        "openaec::calc::rates": {
+          "labourRates": [
+            {
+              "group": "A",
+              "rate": 60
+            },
+            {
+              "group": "B",
+              "rate": 43
+            },
+            {
+              "group": "C",
+              "rate": 82
+            }
+          ]
+        },
+        "openaec::calc::legacyMarkups": {
+          "first": 6,
+          "second": 9,
+          "third": 5
+        },
+        "openaec::calc::variants": {
+          "variants": [],
+          "enabled": false
+        },
+        "openaec::calc::totals": {
+          "directCosts": 0,
+          "totalExclVat": 0,
+          "vat": 0,
+          "totalInclVat": 0
+        }
+      }
+    },
+    {
+      "path": "ch01",
+      "children": {
+        "01.01": "p01"
+      },
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "01 Grondwerk",
+        "bsi::ifc::prop::Name": "01",
+        "bsi::ifc::prop::Description": "Grondwerk",
+        "openaec::calc::ifcGuid": "2h01000000000000000001",
+        "openaec::calc::estimateLine": {
+          "kind": "chapter",
+          "sortOrder": 0,
+          "unit": "st",
+          "quantity": 1
+        },
+        "openaec::calc::price": {
+          "total": 0
+        }
+      }
+    },
+    {
+      "path": "p01",
+      "children": {
+        "resource": "r01",
+        "resource_2": "r02"
+      },
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "01.01 Ontgraven bouwput",
+        "bsi::ifc::prop::Name": "01.01",
+        "bsi::ifc::prop::Description": "Ontgraven bouwput",
+        "openaec::calc::estimateLine": {
+          "kind": "item",
+          "sortOrder": 1,
+          "unit": "m³",
+          "quantity": 92
+        },
+        "openaec::calc::price": {
+          "unitPrice": 25,
+          "total": 2300
+        },
+        "openaec::calc::measurements": {
+          "lines": [
+            {
+              "id": "m-0101-1",
+              "description": "Woning",
+              "count": 1,
+              "length": 10,
+              "width": 8,
+              "height": 1,
+              "result": 80
+            },
+            {
+              "id": "m-0101-2",
+              "description": "Berging",
+              "count": 1,
+              "length": 4,
+              "width": 3,
+              "height": 1,
+              "result": 12
+            }
+          ]
+        },
+        "openaec::quantity": {
+          "value": 92,
+          "unit": "m³",
+          "formula": "",
+          "status": "entered"
+        },
+        "openaec::cost::estimateItem": {
+          "quantity": "p01",
+          "rate": 25,
+          "total": 2300,
+          "currency": "EUR",
+          "unit": "EUR/m³",
+          "status": "draft",
+          "assumption": ""
+        }
+      }
+    },
+    {
+      "path": "r01",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "Graafmachine 5t (huur)",
+        "bsi::ifc::prop::Name": "",
+        "bsi::ifc::prop::Description": "Graafmachine 5t (huur)",
+        "openaec::calc::estimateLine": {
+          "kind": "resource",
+          "sortOrder": 2,
+          "unit": "uur",
+          "quantity": 18
+        },
+        "openaec::calc::price": {
+          "total": 1440,
+          "sumOfUnitPrices": 80
+        },
+        "openaec::calc::resource": {
+          "kind": "equipment",
+          "resourceUnitPrice": 80
+        }
+      }
+    },
+    {
+      "path": "r02",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "Grondwerker",
+        "bsi::ifc::prop::Name": "",
+        "bsi::ifc::prop::Description": "Grondwerker",
+        "openaec::calc::estimateLine": {
+          "kind": "resource",
+          "sortOrder": 3,
+          "unit": "uur",
+          "quantity": 14
+        },
+        "openaec::calc::price": {
+          "labour": 60,
+          "total": 840,
+          "sumOfUnitPrices": 60
+        },
+        "openaec::calc::resource": {
+          "kind": "labour",
+          "norm": 1,
+          "productionCapacity": 1,
+          "labourRateGroup": "A"
+        }
+      }
+    },
+    {
+      "path": "ch02",
+      "children": {
+        "21.01": "p02"
+      },
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "21 Betonwerk",
+        "bsi::ifc::prop::Name": "21",
+        "bsi::ifc::prop::Description": "Betonwerk",
+        "openaec::calc::ifcGuid": "2h02000000000000000001",
+        "openaec::calc::estimateLine": {
+          "kind": "chapter",
+          "sortOrder": 4,
+          "unit": "st",
+          "quantity": 1
+        },
+        "openaec::calc::price": {
+          "total": 0
+        }
+      }
+    },
+    {
+      "path": "p02",
+      "children": {
+        "resource": "r03",
+        "resource_2": "r04"
+      },
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "21.01 Funderingsbalken C25/30",
+        "bsi::ifc::prop::Name": "21.01",
+        "bsi::ifc::prop::Description": "Funderingsbalken C25/30",
+        "openaec::calc::estimateLine": {
+          "kind": "item",
+          "sortOrder": 5,
+          "unit": "m³",
+          "quantity": 14
+        },
+        "openaec::calc::price": {
+          "unitPrice": 220,
+          "total": 3080
+        },
+        "openaec::quantity": {
+          "value": 14,
+          "unit": "m³",
+          "formula": "",
+          "status": "entered"
+        },
+        "openaec::cost::estimateItem": {
+          "quantity": "p02",
+          "rate": 220,
+          "total": 3080,
+          "currency": "EUR",
+          "unit": "EUR/m³",
+          "status": "draft",
+          "assumption": ""
+        }
+      }
+    },
+    {
+      "path": "r03",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "Beton C25/30 geleverd",
+        "bsi::ifc::prop::Name": "",
+        "bsi::ifc::prop::Description": "Beton C25/30 geleverd",
+        "openaec::calc::estimateLine": {
+          "kind": "resource",
+          "sortOrder": 6,
+          "unit": "m³",
+          "quantity": 14
+        },
+        "openaec::calc::price": {
+          "total": 1848,
+          "sumOfUnitPrices": 132
+        },
+        "openaec::calc::resource": {
+          "kind": "material",
+          "resourceUnitPrice": 132
+        }
+      }
+    },
+    {
+      "path": "r04",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "Wapeningsstaal FeB500",
+        "bsi::ifc::prop::Name": "",
+        "bsi::ifc::prop::Description": "Wapeningsstaal FeB500",
+        "openaec::calc::estimateLine": {
+          "kind": "resource",
+          "sortOrder": 7,
+          "unit": "kg",
+          "quantity": 1380
+        },
+        "openaec::calc::price": {
+          "total": 1311,
+          "sumOfUnitPrices": 0.95
+        },
+        "openaec::calc::resource": {
+          "kind": "material",
+          "resourceUnitPrice": 0.95
+        }
+      }
+    },
+    {
+      "path": "ch03",
+      "children": {
+        "23.01": "p03"
+      },
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "23 Ruwbouw timmerwerk",
+        "bsi::ifc::prop::Name": "23",
+        "bsi::ifc::prop::Description": "Ruwbouw timmerwerk",
+        "openaec::calc::ifcGuid": "2h03000000000000000001",
+        "openaec::calc::estimateLine": {
+          "kind": "chapter",
+          "sortOrder": 8,
+          "unit": "st",
+          "quantity": 1
+        },
+        "openaec::calc::price": {
+          "total": 0
+        }
+      }
+    },
+    {
+      "path": "p03",
+      "children": {
+        "resource": "r05",
+        "resource_2": "r06"
+      },
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "23.01 Houtskeletbouw wanden begane grond",
+        "bsi::ifc::prop::Name": "23.01",
+        "bsi::ifc::prop::Description": "Houtskeletbouw wanden begane grond",
+        "openaec::calc::estimateLine": {
+          "kind": "item",
+          "sortOrder": 9,
+          "unit": "m²",
+          "quantity": 86
+        },
+        "openaec::calc::price": {
+          "unitPrice": 83,
+          "total": 7138
+        },
+        "openaec::quantity": {
+          "value": 86,
+          "unit": "m²",
+          "formula": "",
+          "status": "entered"
+        },
+        "openaec::cost::estimateItem": {
+          "quantity": "p03",
+          "rate": 83,
+          "total": 7138,
+          "currency": "EUR",
+          "unit": "EUR/m²",
+          "status": "draft",
+          "assumption": ""
+        }
+      }
+    },
+    {
+      "path": "r05",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "Stijl- en regelwerk vurenhout",
+        "bsi::ifc::prop::Name": "",
+        "bsi::ifc::prop::Description": "Stijl- en regelwerk vurenhout",
+        "openaec::calc::estimateLine": {
+          "kind": "resource",
+          "sortOrder": 10,
+          "unit": "m²",
+          "quantity": 86
+        },
+        "openaec::calc::price": {
+          "total": 3268,
+          "sumOfUnitPrices": 38
+        },
+        "openaec::calc::resource": {
+          "kind": "material",
+          "resourceUnitPrice": 38
+        }
+      }
+    },
+    {
+      "path": "r06",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "Timmerman",
+        "bsi::ifc::prop::Name": "",
+        "bsi::ifc::prop::Description": "Timmerman",
+        "openaec::calc::estimateLine": {
+          "kind": "resource",
+          "sortOrder": 11,
+          "unit": "m²",
+          "quantity": 86
+        },
+        "openaec::calc::price": {
+          "labour": 45,
+          "total": 3870,
+          "sumOfUnitPrices": 45
+        },
+        "openaec::calc::resource": {
+          "kind": "labour",
+          "norm": 0.75,
+          "productionCapacity": 1,
+          "labourRateGroup": "A"
+        }
+      }
+    },
+    {
+      "path": "ch04",
+      "children": {
+        "30.01": "p04"
+      },
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "30 Isolatie en luchtdichting",
+        "bsi::ifc::prop::Name": "30",
+        "bsi::ifc::prop::Description": "Isolatie en luchtdichting",
+        "openaec::calc::ifcGuid": "2h04000000000000000001",
+        "openaec::calc::estimateLine": {
+          "kind": "chapter",
+          "sortOrder": 12,
+          "unit": "st",
+          "quantity": 1
+        },
+        "openaec::calc::price": {
+          "total": 0
+        }
+      }
+    },
+    {
+      "path": "p04",
+      "children": {
+        "resource": "r07"
+      },
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "30.01 Spouwisolatie minerale wol Rd 4.5",
+        "bsi::ifc::prop::Name": "30.01",
+        "bsi::ifc::prop::Description": "Spouwisolatie minerale wol Rd 4.5",
+        "openaec::calc::estimateLine": {
+          "kind": "item",
+          "sortOrder": 13,
+          "unit": "m²",
+          "quantity": 124
+        },
+        "openaec::calc::price": {
+          "unitPrice": 28,
+          "total": 3472
+        },
+        "openaec::quantity": {
+          "value": 124,
+          "unit": "m²",
+          "formula": "",
+          "status": "entered"
+        },
+        "openaec::cost::estimateItem": {
+          "quantity": "p04",
+          "rate": 28,
+          "total": 3472,
+          "currency": "EUR",
+          "unit": "EUR/m²",
+          "status": "draft",
+          "assumption": ""
+        }
+      }
+    },
+    {
+      "path": "r07",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "Isolatieplaat 150mm",
+        "bsi::ifc::prop::Name": "",
+        "bsi::ifc::prop::Description": "Isolatieplaat 150mm",
+        "openaec::calc::estimateLine": {
+          "kind": "resource",
+          "sortOrder": 14,
+          "unit": "m²",
+          "quantity": 124
+        },
+        "openaec::calc::price": {
+          "total": 2232,
+          "sumOfUnitPrices": 18
+        },
+        "openaec::calc::resource": {
+          "kind": "material",
+          "resourceUnitPrice": 18
+        }
+      }
+    },
+    {
+      "path": "ch05",
+      "children": {
+        "70.01": "p05"
+      },
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "70 Elektrotechnische installaties",
+        "bsi::ifc::prop::Name": "70",
+        "bsi::ifc::prop::Description": "Elektrotechnische installaties",
+        "openaec::calc::ifcGuid": "2h05000000000000000001",
+        "openaec::calc::estimateLine": {
+          "kind": "chapter",
+          "sortOrder": 15,
+          "unit": "st",
+          "quantity": 1
+        },
+        "openaec::calc::price": {
+          "total": 0
+        }
+      }
+    },
+    {
+      "path": "p05",
+      "children": {
+        "resource": "r08"
+      },
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "70.01 E-installatie inclusief materiaal",
+        "bsi::ifc::prop::Name": "70.01",
+        "bsi::ifc::prop::Description": "E-installatie inclusief materiaal",
+        "openaec::calc::estimateLine": {
+          "kind": "item",
+          "sortOrder": 16,
+          "unit": "post",
+          "quantity": 1
+        },
+        "openaec::calc::price": {
+          "unitPrice": 9250,
+          "total": 9250
+        },
+        "openaec::quantity": {
+          "value": 1,
+          "unit": "post",
+          "formula": "",
+          "status": "entered"
+        },
+        "openaec::cost::estimateItem": {
+          "quantity": "p05",
+          "rate": 9250,
+          "total": 9250,
+          "currency": "EUR",
+          "unit": "EUR/post",
+          "status": "draft",
+          "assumption": ""
+        }
+      }
+    },
+    {
+      "path": "r08",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "E-installateur (onderaanneming)",
+        "bsi::ifc::prop::Name": "",
+        "bsi::ifc::prop::Description": "E-installateur (onderaanneming)",
+        "openaec::calc::estimateLine": {
+          "kind": "resource",
+          "sortOrder": 17,
+          "unit": "post",
+          "quantity": 1
+        },
+        "openaec::calc::price": {
+          "total": 9250
+        },
+        "openaec::calc::resource": {
+          "kind": "subcontractor",
+          "resourceUnitPrice": 9250
+        }
+      }
+    },
+    {
+      "path": "ch06",
+      "children": {
+        "85.01": "p06"
+      },
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "85 Schilder- en afwerkwerk",
+        "bsi::ifc::prop::Name": "85",
+        "bsi::ifc::prop::Description": "Schilder- en afwerkwerk",
+        "openaec::calc::ifcGuid": "2h06000000000000000001",
+        "openaec::calc::estimateLine": {
+          "kind": "chapter",
+          "sortOrder": 18,
+          "unit": "st",
+          "quantity": 1
+        },
+        "openaec::calc::price": {
+          "total": 0
+        }
+      }
+    },
+    {
+      "path": "p06",
+      "children": {
+        "resource": "r09"
+      },
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "85.01 Binnenschilderwerk wanden en plafonds",
+        "bsi::ifc::prop::Name": "85.01",
+        "bsi::ifc::prop::Description": "Binnenschilderwerk wanden en plafonds",
+        "openaec::calc::estimateLine": {
+          "kind": "item",
+          "sortOrder": 19,
+          "unit": "m²",
+          "quantity": 240
+        },
+        "openaec::calc::price": {
+          "unitPrice": 12.5,
+          "total": 3000
+        },
+        "openaec::quantity": {
+          "value": 240,
+          "unit": "m²",
+          "formula": "",
+          "status": "entered"
+        },
+        "openaec::cost::estimateItem": {
+          "quantity": "p06",
+          "rate": 12.5,
+          "total": 3000,
+          "currency": "EUR",
+          "unit": "EUR/m²",
+          "status": "draft",
+          "assumption": ""
+        }
+      }
+    },
+    {
+      "path": "r09",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "Schilder (onderaanneming)",
+        "bsi::ifc::prop::Name": "",
+        "bsi::ifc::prop::Description": "Schilder (onderaanneming)",
+        "openaec::calc::estimateLine": {
+          "kind": "resource",
+          "sortOrder": 20,
+          "unit": "m²",
+          "quantity": 240
+        },
+        "openaec::calc::price": {
+          "total": 3000,
+          "sumOfUnitPrices": 12.5
+        },
+        "openaec::calc::resource": {
+          "kind": "subcontractor",
+          "resourceUnitPrice": 12.5
+        }
+      }
+    },
+    {
+      "path": "581947c9-6ffa-435e-a78d-0c926774c073",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "Overheads on subcontracting:",
+        "bsi::ifc::prop::Name": "",
+        "bsi::ifc::prop::Description": "Overheads on subcontracting:",
+        "openaec::calc::ifcGuid": "08SEYCubnnAsDnZ7k3SNLr",
+        "openaec::calc::estimateLine": {
+          "kind": "markupSubcontractOverheads",
+          "sortOrder": 9000,
+          "unit": "%",
+          "quantity": 9
+        },
+        "openaec::calc::price": {
+          "total": 0
+        },
+        "openaec::calc::markup": {
+          "percentage": 9
+        }
+      }
+    },
+    {
+      "path": "b9357006-5e8e-45c0-8085-f06258f413aa",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "General overheads:",
+        "bsi::ifc::prop::Name": "",
+        "bsi::ifc::prop::Description": "General overheads:",
+        "openaec::calc::ifcGuid": "0UiZonOiRxqYY9RrkhAkQ2",
+        "openaec::calc::estimateLine": {
+          "kind": "markupGeneralOverheads",
+          "sortOrder": 9001,
+          "unit": "%",
+          "quantity": 6
+        },
+        "openaec::calc::price": {
+          "total": 0
+        },
+        "openaec::calc::markup": {
+          "percentage": 6
+        }
+      }
+    },
+    {
+      "path": "2f7e5827-8a1b-4122-8ffb-f37d23eab309",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "Guarantees:",
+        "bsi::ifc::prop::Name": "",
+        "bsi::ifc::prop::Description": "Guarantees:",
+        "openaec::calc::ifcGuid": "2Cfo0WOHp4hsDYGRg1UPlX",
+        "openaec::calc::estimateLine": {
+          "kind": "markupGuarantees",
+          "sortOrder": 9002,
+          "unit": "%",
+          "quantity": 2
+        },
+        "openaec::calc::price": {
+          "total": 0
+        },
+        "openaec::calc::markup": {
+          "percentage": 2
+        }
+      }
+    },
+    {
+      "path": "d2b78324-cf16-4335-b414-f4b179827701",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "Work preparation & project management",
+        "bsi::ifc::prop::Name": "",
+        "bsi::ifc::prop::Description": "Work preparation & project management",
+        "openaec::calc::ifcGuid": "22IUWbE_FrF8spNpy9fcK$",
+        "openaec::calc::estimateLine": {
+          "kind": "markupPreparationAndManagement",
+          "sortOrder": 9003,
+          "unit": "%",
+          "quantity": 2
+        },
+        "openaec::calc::price": {
+          "total": 0
+        },
+        "openaec::calc::markup": {
+          "percentage": 2
+        }
+      }
+    },
+    {
+      "path": "68e4d4fe-8f6b-4934-aeba-4f6391ad579a",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "Risk:",
+        "bsi::ifc::prop::Name": "",
+        "bsi::ifc::prop::Description": "Risk:",
+        "openaec::calc::ifcGuid": "3VdiT_lx2fsrCO9CCYPHEr",
+        "openaec::calc::estimateLine": {
+          "kind": "markupRisk",
+          "sortOrder": 9004,
+          "unit": "%",
+          "quantity": 3
+        },
+        "openaec::calc::price": {
+          "total": 0
+        },
+        "openaec::calc::markup": {
+          "percentage": 3
+        }
+      }
+    },
+    {
+      "path": "e4fe4e23-cea6-4ec0-b882-445787b24aba",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "Profit:",
+        "bsi::ifc::prop::Name": "",
+        "bsi::ifc::prop::Description": "Profit:",
+        "openaec::calc::ifcGuid": "31WOnjna5lzVqz94W5JUQz",
+        "openaec::calc::estimateLine": {
+          "kind": "markupProfit",
+          "sortOrder": 9005,
+          "unit": "%",
+          "quantity": 5
+        },
+        "openaec::calc::price": {
+          "total": 0
+        },
+        "openaec::calc::markup": {
+          "percentage": 5
+        }
+      }
+    },
+    {
+      "path": "55291991-07f6-4bb5-8d23-c517828da8f8",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "Insurance:",
+        "bsi::ifc::prop::Name": "",
+        "bsi::ifc::prop::Description": "Insurance:",
+        "openaec::calc::ifcGuid": "1rShrVwRQG9NaXYPscEfF3",
+        "openaec::calc::estimateLine": {
+          "kind": "markupInsurance",
+          "sortOrder": 9006,
+          "unit": "%",
+          "quantity": 0.5
+        },
+        "openaec::calc::price": {
+          "total": 0
+        },
+        "openaec::calc::markup": {
+          "percentage": 0.5
+        }
+      }
+    },
+    {
+      "path": "6f4a234c-e978-4607-8279-c14358b67ebf",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "Low VAT:",
+        "bsi::ifc::prop::Name": "",
+        "bsi::ifc::prop::Description": "Low VAT:",
+        "openaec::calc::ifcGuid": "2ItnvpSrMmmn9WLFbRrUjJ",
+        "openaec::calc::estimateLine": {
+          "kind": "vatLow",
+          "sortOrder": 9007,
+          "unit": "%",
+          "quantity": 9
+        },
+        "openaec::calc::price": {
+          "total": 0
+        },
+        "openaec::calc::markup": {
+          "percentage": 9
+        }
+      }
+    },
+    {
+      "path": "2e4ac519-e3b6-4a14-a7c1-6700c899ec29",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "High VAT:",
+        "bsi::ifc::prop::Name": "",
+        "bsi::ifc::prop::Description": "High VAT:",
+        "openaec::calc::ifcGuid": "0Sbl4dV$mMvlWtTJvDYUDH",
+        "openaec::calc::estimateLine": {
+          "kind": "vat",
+          "sortOrder": 9008,
+          "unit": "%",
+          "quantity": 21
+        },
+        "openaec::calc::price": {
+          "total": 0
+        },
+        "openaec::calc::markup": {
+          "percentage": 21
+        }
+      }
+    },
+    {
+      "path": "c2b85af9-02df-4c79-8a90-5aac203cef74",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCostItem",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCostItem"
+        },
+        "openaec::label": "Rounding",
+        "bsi::ifc::prop::Name": "",
+        "bsi::ifc::prop::Description": "Rounding",
+        "openaec::calc::ifcGuid": "3y7zEHU2LlloYDTzZduFIE",
+        "openaec::calc::estimateLine": {
+          "kind": "rounding",
+          "sortOrder": 9009,
+          "unit": "st"
+        },
+        "openaec::calc::price": {
+          "total": 0
+        }
+      }
+    },
+    {
+      "path": "voorbeeld-schedule-company",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcOrganization",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcOrganization"
+        },
+        "openaec::calc::company": {
+          "name": ""
+        }
+      }
+    }
+  ]
+}

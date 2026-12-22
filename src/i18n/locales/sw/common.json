@@ -947,7 +947,8 @@
       "openFailed": "Imeshindwa kufungua faili: {{error}}",
       "reading": "Inasoma {{name}}…",
       "ifcxNoEstimate": "Bado hakuna makadirio katika faili hii. Utakachotengeneza kitahifadhiwa humo, na kila kitu kilichomo tayari kitabaki.",
-      "ifcxNotKept": "Haijahifadhiwa: data ya programu nyingine katika faili hii ya .ifcx ingepotea. Tumia Hifadhi kama na uchague .ifcCalc.",
+      "ifcxNotKept": "Haijahifadhiwa: data hii ingepotea katika faili ya .ifcx: {{fields}}. Hakuna faili iliyobadilishwa.",
+      "ifcxNameOnly": "Makadirio huhifadhiwa kama faili ya .ifcx. Chagua jina linaloishia na .ifcx.",
       "ifcxIncomplete": "Faili hii ya IFCX haijakamilika: ina sehemu za makadirio, lakini si makadirio yenyewe.",
       "ifcxChanged": "Haijahifadhiwa: programu nyingine imebadilisha makadirio katika faili hii baada ya wewe kuifungua. Hifadhi toleo lako kwa jina lingine."
     },

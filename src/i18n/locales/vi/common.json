@@ -947,7 +947,8 @@
       "openFailed": "Không mở được tệp: {{error}}",
       "reading": "Đang đọc {{name}}…",
       "ifcxNoEstimate": "Tệp này chưa có dự toán. Những gì bạn tạo sẽ được lưu vào tệp, và mọi thứ đã có trong tệp vẫn được giữ lại.",
-      "ifcxNotKept": "Chưa lưu: dữ liệu của phần mềm khác trong tệp .ifcx này sẽ bị mất. Hãy dùng Lưu thành và chọn .ifcCalc.",
+      "ifcxNotKept": "Chưa lưu: những dữ liệu này sẽ bị mất trong tệp .ifcx: {{fields}}. Không có tệp nào bị thay đổi.",
+      "ifcxNameOnly": "Bản dự toán được lưu thành tệp .ifcx. Hãy chọn tên có đuôi .ifcx.",
       "ifcxIncomplete": "Tệp IFCX này không đầy đủ: có các phần của một dự toán nhưng không có chính dự toán.",
       "ifcxChanged": "Chưa lưu: một chương trình khác đã thay đổi dự toán trong tệp này sau khi bạn mở. Hãy lưu phiên bản của bạn dưới tên khác."
     },

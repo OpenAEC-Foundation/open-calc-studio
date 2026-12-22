@@ -25,9 +25,9 @@ Om te proberen, in de app:
 1. Voorbeeldbegroting staat open (DOC-1). Wijzig een omschrijving, druk **Ctrl+S**: rechts krijgt DOC-1 een versie erbij.
 2. **Ctrl+O**: de lijst van de host; kies "Sample estimate", of kies een bestand en daaronder een oudere versie
    (alleen-lezen: Opslaan wordt geweigerd).
-3. **Ctrl+Shift+S** (Opslaan als): een nieuw bestand `… (2).ifcCalc` bij de host.
+3. **Ctrl+Shift+S** (Opslaan als): een nieuw bestand `… (2).ifcx` bij de host.
 4. Vink "Piet slaat op vóór de volgende opslag" aan en sla op: de host bewaart een kopie
-   `Voorbeeldbegroting (conflict Anna 2026-11-07 1405).ifcCalc`, de app gaat daarheen en meldt de naam. Hetzelfde met
+   `Voorbeeldbegroting (conflict Anna 2026-11-07 1405).ifcx`, de app gaat daarheen en meldt de naam. Hetzelfde met
    "Piet vergrendelt het bestand" (een kopie, al klopt de versie). Met "volgende opslag weigeren met" geeft de host een
    foutcode van storage (bv. `quotum_ruimte_vol`): geen versie, geen kopie, de app meldt het en het tabblad blijft gewijzigd.
 5. De knop **Tweede scherm** in de werkruimtebalk hoort er niet te staan. Ter vergelijking zonder werkplek:
@@ -69,7 +69,7 @@ De opslag achter de werkplek is openbaar: [OpenAEC-Foundation/openaec-storage](h
   `verwachte_versie`) gelijk is aan de huidige versie **en** geen ander het bestand vergrendelde (`_actief_slot`).
   Anders, ook zonder `basis_versie`, een conflictkopie: een nieuw bestand naast het origineel, met versie 1.
 - **Naam van de kopie** (`_conflictnaam`): `<stam> (conflict <voornaam> <YYYY-MM-DD HHMM>)<ext>`, bij een bestaande
-  naam met een teller vanaf 2: `… (conflict Anna 2026-11-07 1405 2).ifcCalc`. De voornaam is `User.first_name`; hier
+  naam met een teller vanaf 2: `… (conflict Anna 2026-11-07 1405 2).ifcx`. De voornaam is `User.first_name`; hier
   is de gebruiker Anna en de ander Piet (zoals in issue #10 en #11 van openaec-storage).
 - **Versienummers** (`Bestandsversie.volgnummer`, `Opslagbestand.huidige_versie`): gehele getallen vanaf 1, +1 per
   opslag; een kopie en een nieuw bestand beginnen op 1.
@@ -82,7 +82,7 @@ De opslag achter de werkplek is openbaar: [OpenAEC-Foundation/openaec-storage](h
   `ruimte_gearchiveerd` (DOC-RO "Archief 2025"), `quotum_ruimte_vol`, `alleen_lezen_deling`, `deling_ingetrokken`,
   `map_alleen_lezen`; zonder reden `Geen toegang tot deze plek` zonder code.
 - **Namen** (`namen.py`, `_controleer_naam`): `Ongeldige naam: <reden>` met `ongeldige_naam`; een bezette naam bij
-  Opslaan als wordt `naam (2).ifcCalc` (`_vrije_naam`); een andere soort `extensie_niet_toegestaan` (`mapsjablonen.py`).
+  Opslaan als wordt `naam (2).ifcx` (`_vrije_naam`); een andere soort `extensie_niet_toegestaan` (`mapsjablonen.py`).
 
 Uit de werkplek zelf (niet openbaar; uit de proef van Open PDF Studio, `scripts/werkplek-proef.mjs` en
 `js/core/host-brug.js`, en issue #2 en #11 van openaec-storage):

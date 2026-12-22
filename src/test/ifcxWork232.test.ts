@@ -49,7 +49,7 @@ const imported = (): ProjectFile => {
 
 /** Een begroting met een post op twee wanden uit een ingelezen IFC-model. */
 const withTakeoff = (): ProjectFile => {
-  const project = deserializeProject(readFileSync('src/data/samples/voorbeeld.ifcCalc', 'utf8'));
+  const project = deserializeProject(readFileSync('test/fixtures/legacy/voorbeeld.ifcCalc', 'utf8'));
   project.schedule.ifcTakeoff = {
     models: [{ id: 'model', fileName: 'woning.ifc', elements: GUIDS.map(([globalId], i) => ({ id: `model:${i}`, expressId: i, globalId, name: `Wand ${i}`, type: 'IfcWall', quantities: [] })) }],
     entries: [{ fragmentId: 'f', label: 'Wanden', modelId: 'model', elementIds: [0, 1], quantityKey: '__count__', count: 2 }],
@@ -105,7 +105,7 @@ describe('werk bij een post met een koppeling aan een model (#232)', () => {
   });
 
   it('zonder koppeling schrijft Calc geen werk', () => {
-    const project = deserializeProject(readFileSync('src/data/samples/voorbeeld.ifcCalc', 'utf8'));
+    const project = deserializeProject(readFileSync('test/fixtures/legacy/voorbeeld.ifcCalc', 'utf8'));
     for (const data of [projectToIfcx(project).data, sharedExport(project)]) {
       expect([...works(data), ...withKey(data, 'openaec::work::reference')]).toEqual([]);
     }

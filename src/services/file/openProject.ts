@@ -5,6 +5,7 @@ import type { ImportResult } from '@/services/importers/types';
 import { uiText } from '@/i18n/uiText';
 import { createDefaultItems, createDefaultSchedule } from '@/data/defaultBudget';
 import { assertComplete } from '@/services/ifcx/readProject';
+import { isIfcxPath } from './ownFormat';
 import { baseOf, canAddEstimateTo, canSaveInPlace, withIfcxSource, withoutMark } from '@/services/ifcx/ifcxFile';
 import { isIfcxExchangeJson } from '@/services/importers/ifcxDetection';
 import { importIfcx } from '@/services/importers/ifcxImporter';
@@ -45,22 +46,19 @@ export function keepIfcxSource(id: string, source: IfcxSource): void {
 }
 
 /**
- * Idem vanuit de JSON-tekst van een .ifcCalc/.ocs/.ifcx-bestand. `report` krijgt de meldingen als het
+ * Idem vanuit de tekst van een begrotingsbestand, ook van een ouder formaat. `report` krijgt de meldingen als het
  * een IFCX-bestand zonder Calc-project is.
  */
 export function openProjectJson(json: string, fileName: string, filePath: string | null = null, report?: (result: ImportResult) => void): string {
-  const path = filePath && canSaveInPlace(filePath, json) ? filePath : null;
+  // Opslaan schrijft alleen in een echt IFCX-bestand; een ander pad is alleen de map en naam voor het voorstel.
+  const path = filePath && isIfcxPath(filePath) && !canSaveInPlace(filePath, json) ? null : filePath;
   if (isIfcxExchangeJson(json)) return openIfcxExchange(json, fileName, path, report);
   const project = deserializeProject(json);
   const id = openProjectInStore(project, fileName, path);
-  // Een `.ifcCalc` met een IFCX-bestand erin heeft de vergelijking al; een `.ifcx` zelf nog niet.
-  if (project.ifcxSource && project.ifcxSource.base === undefined) useAppStore.getState().updateDocument(id, { openedAsIfcx: true });
+  // Bij een ouder bestand ook wat Calc niet toont, zoals ongebruikte prijsartikelen: het hoort in het
+  // nieuwe bestand, of opslaan meldt wat er niet in past (#244). Bij IFCX blijft het bestand zelf bewaard.
+  if (!project.ifcxSource) useAppStore.getState().updateDocument(id, { hostProject: project });
   return id;
-}
-
-function keepForeignFile(id: string, json: string): void {
-  keepIfcxSource(id, { text: json });
-  useAppStore.getState().updateDocument(id, { openedAsIfcx: true });
 }
 
 /**
@@ -76,19 +74,19 @@ function openIfcxExchange(json: string, fileName: string, filePath: string | nul
     const id = crypto.randomUUID();
     useAppStore.getState().addDocument({ id, filePath, fileName, isModified: false, items: createDefaultItems() });
     result.warnings = [uiText('files.ifcxNoEstimate', 'There is no estimate in this file yet. What you make is saved in it, and everything already in the file stays.')];
-    keepForeignFile(id, json);
+    keepIfcxSource(id, { text: json });
     report?.(result);
     return id;
   }
   const id = openImportResult(result, fileName, old ? null : filePath);
-  if (!old) keepForeignFile(id, json);
+  if (!old) keepIfcxSource(id, { text: json });
   report?.(result);
   return id;
 }
 
 /**
  * Het resultaat van een importer (.bc3, .onlv, .cuf, …) als document openen.
- * `filePath` is het bronbestand: Opslaan stelt dan .ifcCalc in dezelfde map voor.
+ * `filePath` is het bronbestand: Opslaan stelt dan .ifcx in dezelfde map voor.
  */
 export function openImportResult(result: ImportResult, fileName: string, filePath: string | null = null): string {
   const store = useAppStore.getState();

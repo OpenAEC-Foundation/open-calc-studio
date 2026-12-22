@@ -5,10 +5,12 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { copyFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { deserializeProject } from '@/services/file/fileService';
 
 // Knownbugs 176-180: de losse MCP-server (mcp-server/), via stdio aangeroepen zoals een echte client.
 const serverDir = resolve(process.cwd(), 'mcp-server');
-const sample = resolve(process.cwd(), 'public/data/voorbeeld.ifcCalc');
+const sample = resolve(process.cwd(), 'public/data/voorbeeld.ifcx');
+const legacy = resolve(process.cwd(), 'test/fixtures/legacy/voorbeeld.ifcCalc');
 // De server draait via tsx uit mcp-server/node_modules (npm --prefix mcp-server ci). Lokaal zonder
 // die installatie overslaan; in CI installeert de workflow ze en faalt een ontbrekende installatie hier.
 const skip = !existsSync(join(serverDir, 'node_modules', 'tsx')) && !process.env.CI;
@@ -40,7 +42,7 @@ afterAll(async () => {
 
 describe.skipIf(skip)('standalone MCP server sheets (knownbugs 176, 177)', () => {
   it('saves a removed sheet as removed', async () => {
-    const file = join(tmp, 'remove.ifcCalc');
+    const file = join(tmp, 'remove.ifcx');
     copyFileSync(sample, file);
     await call('open_budget', { filePath: file });
     const { id } = await call('add_sheet', { name: 'Weg' });
@@ -49,29 +51,29 @@ describe.skipIf(skip)('standalone MCP server sheets (knownbugs 176, 177)', () =>
     await call('open_budget', { filePath: file });
     await call('remove_sheet', { id });
     await call('save_budget');
-    const saved = JSON.parse(readFileSync(file, 'utf8'));
-    expect(saved.spreadsheets.sheets.map((s: { name: string }) => s.name)).toEqual(['Blijft']);
+    const saved = deserializeProject(readFileSync(file, 'utf8'));
+    expect(saved.spreadsheets!.sheets.map((s: { name: string }) => s.name)).toEqual(['Blijft']);
   });
 
   it('saves variant changes made through MCP, including a removed variant', async () => {
-    const file = join(tmp, 'branches.ifcCalc');
+    const file = join(tmp, 'branches.ifcx');
     copyFileSync(sample, file);
     await call('open_budget', { filePath: file });
     await call('toggle_branches_enabled');
     const { branch } = await call('add_branch', { name: 'Optie' });
     await call('save_budget');
-    expect(JSON.parse(readFileSync(file, 'utf8')).schedule.branches.map((b: { name: string }) => b.name)).toEqual(['main', 'Optie']);
+    expect(deserializeProject(readFileSync(file, 'utf8')).schedule.branches!.map((b: { name: string }) => b.name)).toEqual(['main', 'Optie']);
     await call('open_budget', { filePath: file });
     await call('remove_branch', { id: branch.id });
     await call('save_budget');
-    const saved = JSON.parse(readFileSync(file, 'utf8'));
+    const saved = deserializeProject(readFileSync(file, 'utf8'));
     expect(saved.schedule.branchesEnabled).toBe(true);
-    expect(saved.schedule.branches.map((b: { name: string }) => b.name)).toEqual(['main']);
+    expect(saved.schedule.branches!.map((b: { name: string }) => b.name)).toEqual(['main']);
   });
 
   it('shows the sheets of the budget that is open now, not of the previous one', async () => {
-    const a = join(tmp, 'a.ifcCalc');
-    const b = join(tmp, 'b.ifcCalc');
+    const a = join(tmp, 'a.ifcx');
+    const b = join(tmp, 'b.ifcx');
     copyFileSync(sample, a); copyFileSync(sample, b);
     await call('open_budget', { filePath: a });
     const { id } = await call('add_sheet', { name: 'Alleen in A' });
@@ -82,10 +84,36 @@ describe.skipIf(skip)('standalone MCP server sheets (knownbugs 176, 177)', () =>
   });
 });
 
+describe.skipIf(skip)('standalone MCP server saves only .ifcx (#244)', () => {
+  it.each(['old.ifcCalc', 'old.IFCCALC', 'old.ocs'])('%s opens, stays as it is and is saved completely as a new .ifcx', async (name) => {
+    const file = join(mkdtempSync(join(tmp, 'old-')), name);
+    copyFileSync(legacy, file);
+    const before = readFileSync(file);
+    const { itemCount } = await call('open_budget', { filePath: file });
+    await call('add_sheet', { name: 'Nieuw' });
+    expect((await raw('save_budget')).isError).toBe(true);
+    for (const path of [file, `${file}.json`, join(tmp, 'x.ocs')]) expect((await raw('save_budget', { filePath: path })).isError).toBe(true);
+    // Another file that already exists is not replaced.
+    const other = join(tmp, `${name}-other.ifcx`);
+    copyFileSync(legacy, other);
+    expect((await raw('save_budget', { filePath: other })).isError).toBe(true);
+    expect(readFileSync(other).equals(before)).toBe(true);
+    const saved = join(tmp, `${name}-new.ifcx`);
+    await call('save_budget', { filePath: saved });
+    expect(readFileSync(file).equals(before)).toBe(true);
+    const project = deserializeProject(readFileSync(saved, 'utf8'));
+    expect(project.items).toHaveLength(itemCount);
+    expect(project.spreadsheets!.sheets.map((sheet) => sheet.name)).toEqual(['Nieuw']);
+    // From now on it is an ordinary file that is saved in place.
+    await call('open_budget', { filePath: saved });
+    await call('save_budget');
+  });
+});
+
 describe.skipIf(skip)('standalone MCP server export_pdf (knownbugs 178, 179)', () => {
   it('leaves no temporary file next to the budget', async () => {
     const dir = mkdtempSync(join(tmp, 'pdf-'));
-    const file = join(dir, 'begroting.ifcCalc');
+    const file = join(dir, 'begroting.ifcx');
     copyFileSync(sample, file);
     await call('open_budget', { filePath: file });
     await raw('export_pdf', { outputPath: join(dir, 'out.pdf') });
@@ -107,7 +135,7 @@ describe.skipIf(skip)('standalone MCP server export_pdf (knownbugs 178, 179)', (
 
 describe.skipIf(skip)('standalone MCP server import_uittrekstaat (knownbug 180)', () => {
   it('recognises m² and m³ and normalises the default unit', async () => {
-    const file = join(tmp, 'units.ifcCalc');
+    const file = join(tmp, 'units.ifcx');
     copyFileSync(sample, file);
     await call('open_budget', { filePath: file });
     const result = await call('import_uittrekstaat', {

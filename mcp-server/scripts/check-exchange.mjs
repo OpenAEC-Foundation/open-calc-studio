@@ -21,7 +21,7 @@ try {
   const capabilities = await call('get_capabilities');
   assert.ok(capabilities.importFiles.includes('.x83'));
   assert.ok(capabilities.exportFiles.includes('.bc3'));
-  const sample = await readFile(new URL('../../public/data/voorbeeld.ifcCalc', import.meta.url));
+  const sample = await readFile(new URL('../../test/fixtures/legacy/voorbeeld.ifcCalc', import.meta.url));
   const nativePath = join(tmp, 'sample.ocs');
   await writeFile(nativePath, sample);
   const source = await call('open_budget', { filePath: nativePath });
@@ -52,7 +52,7 @@ try {
   const unsafeSave = await client.callTool({ name: 'save_budget', arguments: {} });
   assert.equal(unsafeSave.isError, true, 'imported GAEB must not be overwritten by native JSON');
   assert.match(await readFile(x83Path, 'utf8'), /^<\?xml/);
-  await call('save_budget', { filePath: join(tmp, 'tender.ifcCalc') });
+  await call('save_budget', { filePath: join(tmp, 'tender.ifcx') });
   console.log('gaeb: chapter and quantity imported');
   const ifcxPath = join(tmp, 'shared.ifcx');
   const shared = JSON.stringify({ data: [

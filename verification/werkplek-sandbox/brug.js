@@ -174,7 +174,7 @@
       return verzoek('open', velden).then(function (w) {
         var bytes = w && w.bytes instanceof ArrayBuffer ? new Uint8Array(w.bytes) : (w && ArrayBuffer.isView(w.bytes) ? new Uint8Array(w.bytes.buffer, w.bytes.byteOffset, w.bytes.byteLength) : null);
         if (!bytes) throw hostFout('The site returned no bytes for the file', 'antwoord');
-        var ref = { id: tekst(w.bestand) || String(id), name: tekst(w.naam) || 'begroting.ifcCalc', version: w.versie === undefined ? null : w.versie,
+        var ref = { id: tekst(w.bestand) || String(id), name: tekst(w.naam) || 'begroting.ifcx', version: w.versie === undefined ? null : w.versie,
           readOnly: w.alleen_lezen === true || (version !== undefined && version !== null), bytes: bytes };
         verzoek('geopend', { bestand: ref.id }).catch(function () {});
         return ref;

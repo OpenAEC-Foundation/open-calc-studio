@@ -56,7 +56,7 @@ Or via Claude Desktop / claude code config:
 ### Exchange files
 
 - `get_capabilities`: machine-readable list of supported formats and gaps.
-- `open_budget`: native `.ifcCalc`/`.ocs`/`.ifcx`/`.json`, IBIS `.xtb`,
+- `open_budget`: `.ifcx`, older `.ifcCalc`/`.ocs`/`.json` estimates, IBIS `.xtb`,
   WpCalc `.calc`/`.mdb`, FIEBDC `.bc3`, CUF `.cuf`, RAW `.rsx`, ÖNORM
   `.onlv`/`.onlb`, and GAEB DA XML `.x81`/`.x82`/`.x83`/`.x86`/`.x87`.
 - `apply_gaeb_x84`: apply prices from an X84 offer to matching positions in
@@ -67,9 +67,12 @@ Or via Claude Desktop / claude code config:
   comes from the company details unless passed. Never overwrites a file.
 - `export_exchange_file`: write a **new** `.bc3`, `.onlv`, `.cuf`, TRADXML or
   `.rsx` file. Existing output files are never overwritten.
-- `save_budget`: save the working project as native JSON, or as IFCX for an
-  `.ifcx` path. In an `.ifcx` everything other software put there stays. Opening
-  another exchange format never causes a save to overwrite that source.
+- `save_budget`: save the complete working project to an `.ifcx` path; other
+  extensions are refused. Everything other software put in an opened `.ifcx`
+  stays. After opening an older estimate or an exchange format, pass a new
+  `.ifcx` path: the source is never overwritten. If a value would be lost, the
+  tool fails, names the fields and writes nothing. `app_save_budget` saves the
+  live desktop document to a new `.ifcx` file.
 
 GAEB import currently covers the BoQ hierarchy, item descriptions, units,
 quantities and unit prices. It warns about fields it cannot preserve; it is
@@ -134,7 +137,7 @@ npm start       # Run with tsx (dev)
 
 ## Shared calculation core
 
-MCP now uses the application's calculator and native project reader, also
+MCP now uses the application's calculator and project reader, also
 available as `@openaec/open-calc-studio/core`. This keeps markups, hourly rates,
 rounding and VAT consistent between the UI and server.
 

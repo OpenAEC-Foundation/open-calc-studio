@@ -5,10 +5,12 @@ import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import type { DocumentTab } from '@/types/costModel';
 import { useFileOperations } from '@/hooks/useFileOperations';
 import { showUnsavedChangesDialog } from '@/components/common/UnsavedChangesDialog';
-import { isTauriEnvironment } from '@/services/file/nativeFileService';
+import { isTauriEnvironment, showError } from '@/services/file/nativeFileService';
 import { onWindowBridgeMessage, sendCloseDetached } from '@/services/windowBridge';
 import { useMenuKeyboard } from '@/hooks/useMenuKeyboard';
 import { uiText } from '@/i18n/uiText';
+import { serializeDocument } from '@/services/file/documentSnapshot';
+import { toIfcxPath } from '@/services/file/ownFormat';
 
 interface TabContextMenu {
   x: number;
@@ -118,18 +120,12 @@ export const FileTabBar: React.FC = () => {
         const tempDir = await appDataDir();
         const dir = `${tempDir}temp`;
         try { await mkdir(dir, { recursive: true }); } catch { /* exists */ }
-        filePath = `${dir}/${doc.fileName || 'begroting'}.ifcCalc`;
+        filePath = `${dir}/${toIfcxPath(null, doc.fileName)}`;
         const store = useAppStore.getState();
-        const { serializeProject } = await import('@/services/file/fileService');
-        const active = doc.id === store.activeDocumentId;
-        const context = active ? store : doc.context;
-        const schedule = active ? store.schedule : doc.schedule;
-        const scheduleWithProjectInfo = { ...schedule, projectInfo: context?.projectInfo ?? schedule.projectInfo };
-        const json = serializeProject(scheduleWithProjectInfo, active ? store.items : doc.items, context?.companyInfo, context?.subSheets, context?.offerte, context?.snapshots);
         const { fileContentFor, withIfcxSource } = await import('@/services/ifcx/ifcxFile');
-        await writeTextFile(filePath, fileContentFor(filePath, withIfcxSource(json, doc.ifcxSource)));
+        await writeTextFile(filePath, fileContentFor(filePath, withIfcxSource(serializeDocument(store, doc), doc.ifcxSource)));
       } catch (err) {
-        console.error('[FileTabBar] Failed to save temp file:', err);
+        await showError(err instanceof Error ? err.message : String(err));
         return;
       }
     }

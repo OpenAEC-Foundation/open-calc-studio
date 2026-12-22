@@ -1,3 +1,4 @@
+import { withoutOwnExtension } from '@/services/file/ownFormat';
 import { useAppStore } from '@/state/appStore';
 import { isTauriEnvironment, nativeDialogDefaultPath } from '@/services/file/nativeFileService';
 import { exportPdf } from '@/services/mcp/apiExports';
@@ -18,7 +19,7 @@ export async function outputCurrentReport(mode: 'print' | 'export', view?: Repor
   if (mode === 'print') outputPath = await join(await tempDir(), `ocs-${reportView}-${Date.now()}.pdf`);
   else {
     const active = state.documents.find(doc => doc.id === state.activeDocumentId);
-    const base = reportView === 'offerte' ? `Offerte_${state.offerte.offerteNummer || 'concept'}` : (active?.fileName || state.schedule.projectName || state.schedule.name || 'Budget').replace(/\.(ifcCalc|ifcx|ocs)$/i, '');
+    const base = reportView === 'offerte' ? `Offerte_${state.offerte.offerteNummer || 'concept'}` : withoutOwnExtension(active?.fileName || state.schedule.projectName || state.schedule.name || 'Budget');
     let defaultPath = `${base.replace(/[\\/:*?"<>|]/g, '_')}.pdf`;
     if (active?.filePath) {
       const separator = active.filePath.includes('\\') ? '\\' : '/';

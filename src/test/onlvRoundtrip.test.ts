@@ -344,7 +344,7 @@ describe.skipIf(!existsSync(LB_HB))('ÖNORM A 2063 rondreis — LV uit een deel 
 describe.skipIf(!existsSync(VOORBEELD))('ÖNORM A 2063 rondreis — OCS-voorbeeldbegroting', () => {
   const project = deserializeProject(readFileSync(VOORBEELD, 'utf-8'));
   const itemsA = recalculateItems(project.items);
-  const row = roundtrip('voorbeeld', 'public/data/voorbeeld.ifcCalc', project.schedule, itemsA, [], false);
+  const row = roundtrip('voorbeeld', 'test/fixtures/legacy/voorbeeld.ifcCalc', project.schedule, itemsA, [], false);
   const itemsB = recalculateItems(importOnlv(readFileSync(row.file, 'utf-8')).items);
 
   it('schrijft een kostenschaetzungs-lv met elke post als positie', () => {

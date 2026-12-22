@@ -20,7 +20,7 @@ async function call(name, args = {}) {
 }
 try {
   await client.connect(transport);
-  const sample = await readFile(new URL('../../public/data/voorbeeld.ifcCalc', import.meta.url), 'utf8');
+  const sample = await readFile(new URL('../../test/fixtures/legacy/voorbeeld.ifcCalc', import.meta.url), 'utf8');
   for (const variant of ['sample', 'hourly-rate', 'mixed-vat']) {
     const project = deserializeProject(sample);
     if (variant === 'hourly-rate') project.schedule.tarieven = { A: 50, B: 43, C: 60 };
@@ -33,8 +33,10 @@ try {
     const expected = calculateProject(project);
     const actual = await call('get_budget_summary');
     assert.deepEqual(actual.breakdown, getStaartBreakdown(expected.items), variant);
-    await call('save_budget', { filePath });
-    const saved = JSON.parse(await readFile(filePath, 'utf8'));
+    // An older file is only read; the estimate goes to a new .ifcx (#244).
+    const savedPath = join(tmp, `${variant}.ifcx`);
+    await call('save_budget', { filePath: savedPath });
+    const saved = deserializeProject(await readFile(savedPath, 'utf8'));
     assert.deepEqual(saved.items.map(i => [i.id, i.total]), expected.items.map(i => [i.id, i.total]), variant);
     console.log(`${variant}: MCP and core agree (${actual.breakdown.aanneemsomAfgerond.toFixed(2)})`);
   }

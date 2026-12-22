@@ -71,6 +71,18 @@
               "dataType": "String",
               "optional": true
             },
+            "registrationNumber": {
+              "dataType": "String",
+              "optional": true
+            },
+            "vatNumber": {
+              "dataType": "String",
+              "optional": true
+            },
+            "iban": {
+              "dataType": "String",
+              "optional": true
+            },
             "logoLeftDataUrl": {
               "dataType": "String",
               "optional": true
