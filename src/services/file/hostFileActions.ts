@@ -18,6 +18,10 @@ export async function openHostedFile(id: string, version?: HostVersion): Promise
   const host = getSiteHost();
   if (!host) throw new Error('The site storage is not available.');
   const file = await host.open(id, version);
+  if (/\.ifcx$/i.test(file.name)) {
+    const { confirmIfcxSchema } = await import('@/components/common/NewerSchemaDialog');
+    if (!await confirmIfcxSchema(new TextDecoder().decode(file.bytes), file.name)) return;
+  }
   // Other formats open as a new estimate: their first save creates a native file beside the source, never over it.
   if (!/\.ifccalc$/i.test(file.name)) {
     const baseName = file.name.replace(/\.[^.]+$/, '');

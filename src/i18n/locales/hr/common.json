@@ -935,6 +935,9 @@
       "reload": "Ponovno učitaj aplikaciju"
     },
     "files": {
+      "ifcxSchema": "IFCX shema",
+      "ifcxSchemaOwn": "Ova verzija Calca",
+      "ifcxSchemaNewer": "Ova datoteka koristi noviju verziju sheme od ove verzije Calca. Možda nećete vidjeti sav sadržaj.",
       "noImporter": "Nije pronađen uvoznik za .{{extension}} datoteke",
       "openFailed": "Datoteku nije moguće otvoriti: {{error}}",
       "reading": "Učitavanje {{name}}…"

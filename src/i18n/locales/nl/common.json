@@ -935,6 +935,9 @@
       "reload": "Herlaad applicatie"
     },
     "files": {
+      "ifcxSchema": "IFCX-schema",
+      "ifcxSchemaOwn": "Deze Calc",
+      "ifcxSchemaNewer": "Dit bestand gebruikt een nieuwere schemaversie dan deze Calc. Mogelijk zie je niet alles.",
       "noImporter": "Geen importer gevonden voor .{{extension}} bestanden",
       "openFailed": "Kan bestand niet openen: {{error}}",
       "reading": "{{name}} inlezen…"

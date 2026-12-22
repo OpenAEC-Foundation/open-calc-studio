@@ -935,6 +935,9 @@
       "reload": "Alkalmazás újratöltése"
     },
     "files": {
+      "ifcxSchema": "IFCX-séma",
+      "ifcxSchemaOwn": "A Calc ezen verziója",
+      "ifcxSchemaNewer": "Ez a fájl újabb sémaverziót használ, mint a Calc ezen verziója. Előfordulhat, hogy nem látható a teljes tartalom.",
       "noImporter": "Nem található importáló a .{{extension}} fájlokhoz",
       "openFailed": "A fájl nem nyitható meg: {{error}}",
       "reading": "{{name}} beolvasása…"

@@ -18,6 +18,14 @@ import {
 } from '@/services/file/nativeFileService';
 import { showImportWarnings } from '@/components/common/ImportWarningsDialog';
 import { withReadingFile } from '@/components/common/BusyIndicator';
+import { confirmIfcxSchema } from '@/components/common/NewerSchemaDialog';
+
+/** De gebruiker opent een bestand toch niet; zelfde naam als bij het koppelvenster, zie isImportCancelled. */
+function openCancelled(): Error {
+  const error = new Error('Open cancelled');
+  error.name = 'ImportCancelledError';
+  return error;
+}
 
 /** De gebruiker sloot het koppelvenster van een Excel-import: geen foutmelding. */
 function isImportCancelled(err: unknown): boolean {
@@ -103,6 +111,7 @@ async function readDesktopFile(filePath: string, fullName: string, text?: string
   const baseName = fullName.replace(/\.[^.]+$/, '');
   if (NATIVE_OPEN_EXTS.includes(ext)) {
     const content = text ?? await (await import('@tauri-apps/plugin-fs')).readTextFile(filePath);
+    if (!await confirmIfcxSchema(content, fullName)) throw openCancelled();
     // Naam zonder extensie, ook bij .ifcCalc (zoals dubbelklikken en slepen dat al deden).
     openProjectJson(content, baseName, filePath);
     return;
@@ -389,7 +398,8 @@ export function useFileOperations() {
       return;
     }
     const fileName = file.name.replace(/\.(ifcCalc|ifcx|ocs|json)$/i, '');
-    openProjectJson(await file.text(), fileName);
+    const content = await file.text();
+    if (await confirmIfcxSchema(content, file.name)) openProjectJson(content, fileName);
   }
 
   return { newFile, saveFile, saveFileAs, openFile, openRecentFile };

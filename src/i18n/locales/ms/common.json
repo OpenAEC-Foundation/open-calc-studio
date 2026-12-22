@@ -935,6 +935,9 @@
       "reload": "Muat semula aplikasi"
     },
     "files": {
+      "ifcxSchema": "Skema IFCX",
+      "ifcxSchemaOwn": "Versi Calc ini",
+      "ifcxSchemaNewer": "Fail ini menggunakan versi skema yang lebih baharu daripada versi Calc ini. Mungkin tidak semua kandungannya kelihatan.",
       "noImporter": "Tiada pengimport ditemui untuk fail .{{extension}}",
       "openFailed": "Tidak dapat membuka fail: {{error}}",
       "reading": "Membaca {{name}}…"

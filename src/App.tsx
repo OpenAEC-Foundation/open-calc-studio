@@ -54,6 +54,7 @@ import { useQuantityLinkSync } from "./hooks/useQuantityLinkSync";
 import { useAppStore, useAppStoreWithoutScroll } from "./state/appStore";
 import { deserializeProject } from "./services/file/fileService";
 import { openProjectJson } from "./services/file/openProject";
+import { confirmIfcxSchema } from "./components/common/NewerSchemaDialog";
 import { useKeyboardShortcuts } from "./hooks/useKeyboardShortcuts";
 import { onHelpRequest, type HelpRequest } from "./help/helpNavigation";
 import { onTourRequest } from "./help/tour";
@@ -297,6 +298,7 @@ function App() {
           const { readTextFile } = await import('@tauri-apps/plugin-fs');
           const content = await readTextFile(filePath);
           const fileName = fileNameFromPath(filePath) || 'Begroting';
+          if (!await confirmIfcxSchema(content, filePath.split(/[\\/]/).pop() || fileName)) return;
           openProjectJson(content, fileName, filePath);
         } catch (err) {
           console.error('[App] Failed to auto-open file from query param:', err);

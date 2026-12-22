@@ -936,6 +936,9 @@
       "reload": "ໂຫຼດແອັບພລິເຄຊັນໃໝ່"
     },
     "files": {
+      "ifcxSchema": "ສະກີມາ IFCX",
+      "ifcxSchemaOwn": "Calc ເວີຊັນນີ້",
+      "ifcxSchemaNewer": "ໄຟລ໌ນີ້ໃຊ້ສະກີມາເວີຊັນໃໝ່ກວ່າ Calc ເວີຊັນນີ້. ທ່ານອາດຈະບໍ່ເຫັນເນື້ອຫາທັງໝົດ.",
       "noImporter": "ບໍ່ພົບຕົວນຳເຂົ້າສຳລັບໄຟລ໌ .{{extension}}",
       "openFailed": "ບໍ່ສາມາດເປີດໄຟລ໌: {{error}}",
       "reading": "ກຳລັງອ່ານ {{name}}…"

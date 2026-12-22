@@ -935,6 +935,9 @@
       "reload": "ایپلی کیشن دوبارہ لوڈ کریں"
     },
     "files": {
+      "ifcxSchema": "IFCX اسکیما",
+      "ifcxSchemaOwn": "Calc کا یہ ورژن",
+      "ifcxSchemaNewer": "یہ فائل Calc کے اس ورژن سے نیا اسکیما ورژن استعمال کرتی ہے۔ ممکن ہے آپ کو سارا مواد نظر نہ آئے۔",
       "noImporter": ".{{extension}} فائلوں کے لیے کوئی درآمد کنندہ نہیں ملا",
       "openFailed": "فائل نہیں کھل سکی: {{error}}",
       "reading": "{{name}} پڑھی جا رہی ہے…"

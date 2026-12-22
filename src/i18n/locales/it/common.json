@@ -935,6 +935,9 @@
       "reload": "Ricarica l'applicazione"
     },
     "files": {
+      "ifcxSchema": "Schema IFCX",
+      "ifcxSchemaOwn": "Questa versione di Calc",
+      "ifcxSchemaNewer": "Questo file usa una versione dello schema più recente di questa versione di Calc. Potresti non vedere tutto il contenuto.",
       "noImporter": "Nessun importatore trovato per i file .{{extension}}",
       "openFailed": "Impossibile aprire il file: {{error}}",
       "reading": "Lettura di {{name}}…"

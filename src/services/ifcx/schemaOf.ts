@@ -1,0 +1,24 @@
+import { IFCX_SCHEMA_VERSION } from './schemaVersion';
+
+const VERSION = '(\\d+(?:\\.\\d+)*)';
+const IN_HEADER = new RegExp(`"openaecSchema"\\s*:\\s*"${VERSION}"`);
+const IN_IMPORTS = new RegExp(`/ifcx-schema/releases/download/v${VERSION}/openaec\\.ifcx"`);
+
+/**
+ * De schemaversie die een IFCX-bestand zelf noemt (#222), of `null`. Zoekt in de tekst, zonder
+ * het hele bestand te ontleden: een aanhalingsteken binnen een tekst staat er als `\"`, dus
+ * een omschrijving kan dit niet nabootsen.
+ */
+export function ifcxSchemaOf(content: string): string | null {
+  return (IN_HEADER.exec(content) ?? IN_IMPORTS.exec(content))?.[1] ?? null;
+}
+
+/** Is `version` nieuwer dan `own`? Per deel als getal: 2027.3 komt na 2026.52. */
+export function isNewerSchema(version: string, own: string = IFCX_SCHEMA_VERSION): boolean {
+  const [a, b] = [version, own].map((v) => v.split('.').map(Number));
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    const difference = (a[i] ?? 0) - (b[i] ?? 0);
+    if (difference) return difference > 0;
+  }
+  return false;
+}

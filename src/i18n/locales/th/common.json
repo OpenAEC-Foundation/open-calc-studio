@@ -935,6 +935,9 @@
       "reload": "โหลดแอปพลิเคชันใหม่"
     },
     "files": {
+      "ifcxSchema": "สคีมา IFCX",
+      "ifcxSchemaOwn": "Calc เวอร์ชันนี้",
+      "ifcxSchemaNewer": "ไฟล์นี้ใช้สคีมาเวอร์ชันใหม่กว่า Calc เวอร์ชันนี้ คุณอาจไม่เห็นเนื้อหาทั้งหมด",
       "noImporter": "ไม่พบตัวนำเข้าสำหรับไฟล์ .{{extension}}",
       "openFailed": "ไม่สามารถเปิดไฟล์: {{error}}",
       "reading": "กำลังอ่าน {{name}}…"

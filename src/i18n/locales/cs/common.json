@@ -937,6 +937,9 @@
       "reload": "Znovu načíst aplikaci"
     },
     "files": {
+      "ifcxSchema": "Schéma IFCX",
+      "ifcxSchemaOwn": "Tato verze Calc",
+      "ifcxSchemaNewer": "Tento soubor používá novější verzi schématu než tato verze Calc. Je možné, že neuvidíte celý obsah.",
       "noImporter": "Pro soubory .{{extension}} nebyl nalezen žádný importér",
       "openFailed": "Soubor nelze otevřít: {{error}}",
       "reading": "Načítání {{name}}…"
