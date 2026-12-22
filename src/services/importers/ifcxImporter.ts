@@ -5,12 +5,14 @@ import type { Branch, CostItem, CostSchedule, ResourceType, RowType } from '@/ty
 import { importOpenaecIfcx } from './openaecIfcxImporter';
 import { canHaveMeasurementLines } from '@/services/measurement/measurementLines';
 import { importMeasurementColumns, importMeasurementLines } from '@/services/measurement/measurementLinesExchange';
+import { calcIfcxToProject } from '@/services/ifcx/readProject';
 import { composeIfcx, ifcxClassOf, type ComposedIfcxNode } from '@/services/ifc/ifcxCompose';
 
 /**
  * IfcX-JSON importer (IFC5-development / IfcX-alpha).
  *
- * Inverse van {@link generateIfcxJson}: leest de boom
+ * Een compleet project (`openaec::calc::…`) gaat naar `readProject.ts`. Hieronder staat de
+ * lezer van de eigen export van vóór het gedeelde schema (t/m 2026.51): de boom
  *   IfcProject → children.CostSchedules (IfcCostSchedule)
  *     → IfcCostItem-knopen (children)
  * met attributen in namespaced sleutels (bsi::ifc::prop::, ifcx::cost::,
@@ -46,6 +48,9 @@ export function importIfcx(jsonText: string): ImportResult {
   } catch {
     throw new Error(uiText("diagnostics.ifcxImporter.invalidIfcxFileNotValidJSON", "Invalid ifcx file: not valid JSON."));
   }
+
+  const project = calcIfcxToProject(doc);
+  if (project) return { schedule: project.schedule, items: project.items, companyInfo: project.companyInfo, warnings, format: 'ifcx' };
 
   const raw = Array.isArray(doc.data) ? doc.data : [];
   const shared = importOpenaecIfcx(raw);

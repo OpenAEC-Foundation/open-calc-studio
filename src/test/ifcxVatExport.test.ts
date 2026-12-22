@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { generateIfcxJson } from '@/services/ifc/ifcxJsonGenerator';
+import { generateIfcxJson } from './helpers/legacyIfcxGenerator';
 import { makeCostItem } from '@/services/importers/core';
 import { createDefaultSchedule } from '@/data/defaultBudget';
 import type { CostItem } from '@/types/costModel';

@@ -118,7 +118,7 @@ export const FileTabBar: React.FC = () => {
         const tempDir = await appDataDir();
         const dir = `${tempDir}temp`;
         try { await mkdir(dir, { recursive: true }); } catch { /* exists */ }
-        filePath = `${dir}/${doc.fileName || 'begroting'}.ifcx`;
+        filePath = `${dir}/${doc.fileName || 'begroting'}.ifcCalc`;
         const store = useAppStore.getState();
         const { serializeProject } = await import('@/services/file/fileService');
         const active = doc.id === store.activeDocumentId;

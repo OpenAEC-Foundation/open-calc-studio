@@ -1,8 +1,19 @@
-# Shared OpenAEC IFCX import
+# IFCX interoperability
 
-Version 2026.46.0 adds the first import profile for issue #69. Existing
-`ifcx::cost::…` / `ifcx::ocs::…` imports and Calc exports keep their existing format.
-This is an interoperability experiment, not a final shared schema decision.
+Calc writes its complete project as IFCX against the shared schema in
+[ifcx-schema](https://github.com/OpenAEC-Foundation/ifcx-schema): everything Calc
+needs under `openaec::calc::…`, and next to it the shared cost profile
+(`openaec::cost::estimateItem`) on every priced post, so other tools can read the
+costs without knowing Calc. The layout is described in [API.md](API.md), 4.2.
+
+Calc keeps only what it knows. A file to which another tool added nodes,
+attributes, links or schemas opens normally, but as a new unsaved estimate, so
+**Save** never drops those additions. Files in Calc's own format from before the
+shared schema (`ifcx::cost::…` / `ifcx::ocs::…`, up to 2026.51) stay readable.
+
+## Importing the shared cost profile
+
+Version 2026.46.0 added this import profile for issue #69.
 
 | Explorer field | Calc value |
 | --- | --- |
@@ -26,7 +37,7 @@ quantity nodes in `data`. Calc does not download external `imports`, access a
 model service, infer a missing quantity or update quantities live. Unresolved
 references, duplicate paths, mixed cost profiles, mixed currencies, unknown
 quantity units and inconsistent amounts fail before a budget is installed.
-Free items carry their quantity inline (see below). Multiple model references
+Free items carry their own quantity (see below). Multiple model references
 are preserved; geometry selection is not claimed.
 
 ## Proposed shared contract (Calc side)
@@ -40,19 +51,18 @@ valid.
 2. **Units.** `unit` on the estimate is the **rate** unit (`EUR/m³`); the
    **quantity** unit sits with the quantity. Calc's own `unit` maps to the
    quantity unit. A rate unit must equal `<currency>/<quantity unit>`.
-3. **Free items.** `quantity` is either a path to an `openaec::quantity` node
-   or an inline object `{ "value": 1, "unit": "post", "formula"?: "…" }` for an
-   item without a model quantity (a typed quantity). Inline quantities follow
-   the same unit and amount checks.
+3. **Free items.** `quantity` is a path to a node with `openaec::quantity`; for an
+   item without a model quantity that is the item's own path. This is what the
+   shared schema requires and what Calc writes. Calc still reads an inline object `{ "value": 1, "unit": "post", "formula"?: "…" }` for an
+   item without a model quantity (written by Calc up to 2026.51). Inline
+   quantities follow the same unit and amount checks.
 4. **Several model links.** `openaec::links` may hold any number of targets
    (one item for five window frames); all are kept as source references.
 5. **Amount.** `total` = quantity × `rate`, rounded to cents. A lump sum
    without a quantity is written as `{ "value": 1, "unit": "post" }`.
 6. **Scope.** The shared profile exchanges priced line items, direct costs
    only: no chapter structure, no underlying calculation rules, no overheads
-   or VAT. The full budget keeps travelling as Calc's own IFCX
-   (`ifcx::cost::…` / `ifcx::ocs::…`), which stays readable and unchanged.
-   New Calc-specific settings, if ever needed in IFCX, go under
+   or VAT. The full project is in Calc's complete IFCX, under
    `openaec::calc::…`.
 
 ### Writing the shared profile
@@ -62,7 +72,7 @@ Calc writes the shared profile next to its full IFCX export: **IFC → Download
 One `estimateItem` per top-level post (the first cost row under the chapters),
 with the post's rolled-up amount and only the active variant. Items that came
 from the Explorer keep their path, quantity reference, links, source rate and
-status; other items get `/estimates/<id>` and an inline quantity. Calc reads
+status; other items get `/estimates/<id>` and carry `openaec::quantity` themselves. Calc reads
 its own shared export back to the same direct costs (`src/test/openaecIfcxExport.test.ts`).
 
 ## Reproduce the reference probe

@@ -1,7 +1,7 @@
 # Het .ifcCalc-bestandsformaat
 
 Dit document is de referentie voor het Open Calc Studio-werkbestand
-(`.ifcCalc`, ook leesbaar als `.ocs`/`.json`/`.ifcx` met dezelfde inhoud):
+(`.ifcCalc`, ook leesbaar als `.ocs`/`.json` met dezelfde inhoud):
 wat erin zit, hoe versies werken en wat de compatibiliteitsgaranties zijn.
 
 ## Wat is een .ifcCalc-bestand?
@@ -92,10 +92,14 @@ open uitwisselformaten:
   tariefgroep, resourcetype, staartpercentages) als IFC-properties. Het
   **IFC-tabblad** in de app toont deze export live voor het actieve
   document, met syntax-kleuring.
-- **.ifcx (JSON)**: experimentele JSON-variant van dezelfde structuur.
+- **IFCX** (`.ifcx`, IFC5): het complete project volgens het gedeelde
+  [OpenAEC-schema](https://github.com/OpenAEC-Foundation/ifcx-schema). Opslaan als
+  `.ifcx` en weer openen geeft hetzelfde project terug; zie [API.md](API.md), 4.2.
+  Een ouder `.ifcx`-bestand met de inhoud van een `.ifcCalc` blijft leesbaar en
+  wordt bij opslaan IFCX.
 
 Velden zonder IFC-equivalent (spreadsheetbladen, offerteteksten,
-bedrijfslogo's) leven bewust alleen in `.ifcCalc`; de IFC-export is een
+bedrijfslogo's) staan niet in de IFC 4x3-export; die is een
 kostenstructuur-uitwisseling, geen volledige projectbackup.
 
 ## Richtlijn bij een release met formaatwijziging

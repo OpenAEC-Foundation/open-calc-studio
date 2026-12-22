@@ -3,6 +3,7 @@ import { deserializeProject } from './fileService';
 import type { ProjectFile } from '@/types/costModel';
 import type { ImportResult } from '@/services/importers/types';
 import { createDefaultSchedule } from '@/data/defaultBudget';
+import { canSaveInPlace } from '@/services/ifcx/ifcxFile';
 import { isIfcxExchangeJson } from '@/services/importers/ifcxDetection';
 import { importIfcx } from '@/services/importers/ifcxImporter';
 
@@ -32,7 +33,8 @@ export function openProjectInStore(parsed: ProjectFile, fileName: string, filePa
 export function openProjectJson(json: string, fileName: string, filePath: string | null = null): string {
   // A model exchange document is imported, never overwritten as a native project.
   if (isIfcxExchangeJson(json)) return openImportResult(importIfcx(json), fileName);
-  return openProjectInStore(deserializeProject(json), fileName, filePath);
+  // Additions by another tool in an IFCX file are not kept, so saving must not replace that file.
+  return openProjectInStore(deserializeProject(json), fileName, filePath && canSaveInPlace(filePath, json) ? filePath : null);
 }
 
 /**

@@ -5,9 +5,9 @@
 
 ---
 
-## 1. Bestandsformaat (.ifcx)
+## 1. Bestandsformaat (.ifcCalc)
 
-Open Calc Studio slaat projecten op als `.ifcx` bestanden (JSON). Het formaat is gebaseerd op het `ProjectFile` type.
+Open Calc Studio slaat projecten op als `.ifcCalc` (JSON). Het formaat is gebaseerd op het `ProjectFile` type. Bij opslaan met de extensie `.ifcx` wordt hetzelfde complete project als IFCX geschreven; zie 4.2.
 
 ### 1.1 ProjectFile (root)
 
@@ -497,82 +497,71 @@ Genereert een volledig IFC4X3 STEP bestand met de volgende entiteiten:
 | `verrekenbaar` | `IfcLabel` | V/A/N (optioneel) |
 | `staartPercentage` | `IfcReal` | Opslagpercentage (optioneel) |
 
-### 4.2 IfcX JSON Export (IFC5-development)
+### 4.2 IFCX (IFC5-development)
 
-Functie: `generateIfcxJson(schedule, items, offerte?): string`
+Functies: `serializeIfcx(project): string` (`src/services/ifcx/writeProject.ts`) en `ifcxToProject(json)` (`readProject.ts`).
 
-Produceert een JSON-document in het platte IFC5-development (IfcX alpha) formaat, zoals buildingSMART en `@ifc-lite/ifcx` het lezen (#136):
+Schrijft het **hele** project in het platte IFC5-formaat (`ifcx_alpha`) en leest het zonder verlies terug. De attributen staan beschreven in het gedeelde schema [ifcx-schema](https://github.com/OpenAEC-Foundation/ifcx-schema); het deel van Calc staat ook in [ifcx/open-calc-studio.ifcx](ifcx/open-calc-studio.ifcx).
 
-- elk object is een eigen knoop in `data`, met een `path` zonder `/` (een `/` betekent in IFC5 een verwijzing naar een andere knoop);
-- `children` koppelt een leesbare naam aan het pad van het kind;
-- het IFC-type staat in `bsi::ifc::class` (`code` + `uri`).
-
-Oudere Calc-exports zetten hele kindobjecten in `children` en het type in `inherits: ["IfcX"]`; de import leest beide vormen.
+- Elk object is een eigen knoop in `data`, met een `path` zonder `/` (een `/` betekent in IFC5 een verwijzing naar een andere knoop, #136).
+- `children` koppelt een leesbare naam aan het pad van het kind.
+- Het IFC-type staat in `bsi::ifc::class` (`code` + `uri`).
+- Een leeg veld (`null`) wordt weggelaten.
 
 #### Documentstructuur
 
 ```json
 {
   "header": {
-    "id": "uuid-v4",
+    "id": "urn:openaec:open-calc-studio:<schedule-id>",
     "ifcxVersion": "ifcx_alpha",
     "dataVersion": "1.0.0",
     "author": "Open Calc Studio",
-    "timestamp": "2026-03-15T14:30:00.000Z",
-    "description": "Cost schedule export: Begroting"
+    "timestamp": "2026-12-22T14:30:00.000Z",
+    "openaecSchema": "<versie>",
+    "description": "Open Calc Studio estimate: Begroting"
   },
   "imports": [
-    { "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx" }
+    { "uri": "https://github.com/OpenAEC-Foundation/ifcx-schema/releases/download/v<versie>/openaec.ifcx" }
   ],
   "schemas": {},
   "data": [
-    {
-      "path": "<schedule-id>-project",
-      "attributes": {
-        "bsi::ifc::class": { "code": "IfcProject", "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcProject" },
-        ...
-      },
-      "children": { "CostSchedules": "<schedule-id>" }
-    },
-    {
-      "path": "<schedule-id>",
-      "attributes": { "bsi::ifc::class": { "code": "IfcCostSchedule", ... }, ... },
-      "children": { "01": "<item-id>" }
-    },
-    {
-      "path": "<item-id>",
-      "attributes": { "bsi::ifc::class": { "code": "IfcCostItem", ... }, ... }
-    }
+    { "path": "<schedule-id>-project", "children": { "CostSchedules": "<schedule-id>" }, "attributes": { "bsi::ifc::class": { "code": "IfcProject" } } },
+    { "path": "<schedule-id>", "children": { "01": "<item-id>" }, "attributes": { "bsi::ifc::class": { "code": "IfcCostSchedule" } } },
+    { "path": "<item-id>", "attributes": { "bsi::ifc::class": { "code": "IfcCostItem" }, "openaec::calc::estimateLine": {} } }
   ]
 }
 ```
 
-#### IfcX naamruimten (attribute keys)
+#### Attributen
 
-| Naamruimte | Omschrijving |
-|------------|-------------|
-| `bsi::ifc::prop::Name` | IFC standaard naam |
-| `bsi::ifc::prop::Description` | IFC standaard omschrijving |
-| `bsi::ifc::prop::Quantity` | Hoeveelheid met eenheid |
-| `ifcx::cost::breakdown` | Kostenbreakdown (materiaal/loon/materieel/onderaanneming) |
-| `ifcx::cost::materialPrice` | Materiaalprijs |
-| `ifcx::cost::laborPrice` | Loonprijs |
-| `ifcx::cost::unitPrice` | Eenheidsprijs |
-| `ifcx::cost::total` | Totaalbedrag |
-| `ifcx::cost::phase` | NEN 2699:2017 fase (voor staartkosten) |
-| `ifcx::cost::metadata` | Tarieven en opslagpercentages |
-| `ifcx::cost::currency` | Valuta met BTW-info |
-| `ifcx::ocs::rowType` | OCS regeltype |
-| `ifcx::ocs::normCalculation` | Normberekening (quantity, factor, divisor, unitPrice) |
-| `ifcx::ocs::tariefGroep` | Tariefgroep (A/B/C) |
-| `ifcx::ocs::resourceType` | Middeltype |
-| `ifcx::ocs::verrekenbaar` | Verrekenbaarheid |
-| `ifcx::ocs::projectMetrics` | Kengetallen (bruto inhoud, BVO, prijs/eenheid) |
-| `ifcx::contract::quote` | Offertegegevens |
-| `ifcx::contract::recipient` | Geadresseerde |
-| `ifcx::contract::paymentSchedule` | Betalingstermijnen |
-| `ifcx::contract::warranties` | Garanties |
-| `ifcx::contract::conditions` | Algemene voorwaarden |
+| Sleutel | Waar | Inhoud |
+|---|---|---|
+| `openaec::label`, `bsi::ifc::prop::Name`, `…::Description` | overal | Leesbare naam, code en omschrijving |
+| `openaec::quantity`, `openaec::cost::estimateItem`, `openaec::links` | post met bedrag | Gedeeld kostenprofiel, zie [ifcx-interoperability.md](ifcx-interoperability.md) |
+| `openaec::calc::estimateLine`, `price`, `resource`, `markup`, `quantitySource`, `measurements`, `priceSource`, `textStyle`, `history` | regel | De velden van `CostItem` |
+| `openaec::calc::schedule`, `rates`, `legacyMarkups`, `decimals`, `variants`, `changeTracking`, `reportSettings`, `importedMarkups`, `gaebSource`, `takeoff`, `pdfWorkspace`, `totals` | begroting | De velden van `CostSchedule`; `totals` is alleen ter informatie |
+| `openaec::calc::project`, `contract`, `document`, `priceArticles` | project | Projectgegevens, contract, bestandsgegevens en prijsartikelen |
+| `openaec::calc::company`, `quotation`, `spreadsheet`, `pdfSource`, `takeoffModel`, `exchangeSource`, `snapshot` | eigen knoop onder het project | Bedrijf, offerte, spreadsheets, tekeningen, IFC-modellen, bronbestand en momentopnamen |
+
+Regels in een momentopname en in het bronbestand hebben geen IFC-type en geen `estimateItem`, zodat andere tools ze niet meetellen.
+
+#### Zo lees je de bedragen
+
+- Middel (`kind: resource`): is `price.labour` groter dan 0, of `norm` leeg of 0, dan is het bedrag `quantity` × (`resourceUnitPrice` + `price.labour`). Anders is het `quantity` × `norm` ÷ `productionCapacity` × `resourceUnitPrice`. Een capaciteit die leeg of 0 is telt als 1; `legacyDivisor` doet niet mee.
+- `price.unitPrice` is de prijs per eenheid van een post of van een bewakingspost met een eigen prijs. Bij een bewakingspost met regels eronder staat hun som in `sumOfUnitPrices`. `price.total` is altijd het regelbedrag en is leidend, ook na afronding.
+- Opslag: het bedrag waarover gerekend is staat in `breakdown.base`; dat is leidend.
+  - `markupRisk`, `markupProfit`, `markupInsurance`, `markupSiteCosts`, `markupOverheads` en `markupProfitAndRisk` gaan over `runningTotal` (directe kosten plus de opslagen erboven; dit geldt ook als `base` ontbreekt) of over `directCosts`.
+  - `markupGeneralOverheads`, `markupGuarantees` en `markupPreparationAndManagement` gaan alleen over loon, materiaal en materieel.
+  - `markupSubcontractOverheads` gaat alleen over onderaanneming.
+  - `vat` en `vatLow` gaan over hun deel van het eindbedrag zonder btw.
+- De soort van een opslag (`kind`) zegt waar hij in de berekening staat. De omschrijving zegt wat het is: een eigen of Mexicaanse opslag heeft geen eigen soort.
+- `legacyMarkups` zijn drie oude percentages waar Calc niet mee rekent.
+- Een wijziging in `history` noemt het veld zoals het in dit schema heet, bijvoorbeeld `resource.norm`.
+
+**Een veld toevoegen:** zet het in `src/services/ifcx/calcSchema.ts` (de typecheck faalt zolang het daar ontbreekt), draai `npm run generate:ifcx-schema` en zet het schemadeel in `ifcx-schema`. Verhoog `IFCX_SCHEMA_VERSION` pas als de release met dat deel bestaat.
+
+De eigen exports van vóór het gedeelde schema (`ifcx::cost::…` / `ifcx::ocs::…`, t/m 2026.51) blijven leesbaar.
 
 #### NEN 2699:2017 fase-mapping (staartkosten)
 

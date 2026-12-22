@@ -9,6 +9,8 @@ import { recentFileLabel } from "../../services/file/recentFiles";
 import { generateIfcCostFile } from "../../services/ifc/ifcCostGenerator";
 import { parseIfcCostFile } from "../../services/ifc/ifcCostParser";
 import { importIfcx } from "../../services/importers/ifcxImporter";
+import { holdsCalcProject } from "@/services/ifcx/ifcxFile";
+import { openProjectJson } from "@/services/file/openProject";
 import { importPlannerIfc, isPlannerIfc } from "../../services/importers/plannerIfcImporter";
 import { importPlannerCsv, isPlannerCsv } from "../../services/importers/plannerCsvImporter";
 import { effectiveTarieven, recalculateItems } from "../../services/calculation/calculator";
@@ -185,6 +187,8 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
           const content = reader.result as string;
           // .ifcx is JSON (IfcX-alpha), .ifc is STEP — kies op extensie/inhoud.
           const isIfcx = /\.ifcx$/i.test(file.name) || content.trimStart().startsWith('{');
+          // Een compleet project opent met alles erin, niet alleen de regels.
+          if (isIfcx && holdsCalcProject(content)) { openProjectJson(content, file.name.replace(/\.ifcx?$/i, '')); return; }
           // Een .ifc met taken en zonder kostenplan is een planning (#155).
           const imported = isIfcx ? importIfcx(content) : isPlannerIfc(content) ? importPlannerIfc(content) : parseIfcCostFile(content);
           const { schedule: s, items: i } = imported;

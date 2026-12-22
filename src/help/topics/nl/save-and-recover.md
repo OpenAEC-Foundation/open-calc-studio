@@ -20,6 +20,8 @@ Boven het grid zie je of de begroting is opgeslagen: **Niet-opgeslagen wijziging
 
 Begrotingen worden opgeslagen als `.ifcCalc`-bestand. **Openen** leest ook `.ifcx` en oudere `.ocs`-bestanden, plus de importformaten.
 
+Wil je de begroting doorgeven aan andere OpenAEC-programma's, sla dan met **Opslaan als** op als `.ifcx`: kies het bestandstype **IFCX (IFC5)**. Daarin staat het hele project, en het programma opent het weer met alles erin. Heeft een ander programma iets aan dat bestand toegevoegd, dan opent het als nieuwe begroting, zodat **Opslaan** die toevoegingen niet wist.
+
 Komt een begroting uit een ander bestand, zoals Excel of een uitwisselformaat, dan schrijft het programma nooit terug in dat bestand. **Opslaan** vraagt dan om een nieuwe naam en bewaart een `.ifcCalc`-bestand.
 
 ## Openen en recente bestanden

@@ -1,8 +1,65 @@
 import type { CostItem, CostSchedule, OfferteDocument } from '@/types/costModel';
 import { createDefaultProjectProperties } from '@/types/costModel';
 import { getGrandTotal } from '@/services/calculation/calculator';
-import { IFCX_MEASUREMENT_SCHEMAS, exportMeasurementColumns, exportMeasurementLines } from '@/services/measurement/measurementLinesExchange';
+import { exportMeasurementColumns, exportMeasurementLines } from '@/services/measurement/measurementLinesExchange';
 import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
+import { MEASUREMENT_COLUMN_KEYS, MEASUREMENT_FIELDS } from '@/services/measurement/measurementLines';
+
+/**
+ * De eigen IFCX-export van Calc t/m 2026.51 (`ifcx::cost::…` / `ifcx::ocs::…`), van vóór het
+ * gedeelde schema. Staat hier om te testen dat zulke bestanden leesbaar blijven; de app schrijft
+ * `src/services/ifcx/writeProject.ts`.
+ */
+
+/**
+ * Beschrijving van {@link ExchangedMeasurementLine} voor de `schemas`-sectie
+ * van een IfcX-bestand, zodat andere programma's weten wat er staat.
+ */
+export const IFCX_MEASUREMENT_SCHEMAS = {
+  'ifcx::ocs::measurementLines': {
+    value: {
+      dataType: 'Array',
+      arrayRestrictions: {
+        value: {
+          dataType: 'Object',
+          objectRestrictions: {
+            values: {
+              description: { dataType: 'String' },
+              ...Object.fromEntries([...MEASUREMENT_FIELDS, ...MEASUREMENT_COLUMN_KEYS].map((f) => [f, { dataType: 'Real', optional: true }])),
+              formulas: {
+                dataType: 'Object',
+                optional: true,
+                objectRestrictions: { values: Object.fromEntries([...MEASUREMENT_FIELDS, ...MEASUREMENT_COLUMN_KEYS].map((f) => [f, { dataType: 'String', optional: true }])) },
+              },
+              expression: { dataType: 'String', optional: true },
+              subtotal: { dataType: 'Enum', optional: true, enumRestrictions: { options: ['partial', 'cumulative'] } },
+              surcharge: { dataType: 'Real', optional: true },
+              value: { dataType: 'Real', optional: true },
+            },
+          },
+        },
+      },
+    },
+  },
+  'ifcx::ocs::measurementLinesCollapsed': { value: { dataType: 'Boolean' } },
+  // Eigen kolommen (#139): de letter (e–h) waaronder de regels hun getal hebben, en de naam.
+  'ifcx::ocs::measurementColumns': {
+    value: {
+      dataType: 'Array',
+      arrayRestrictions: {
+        value: {
+          dataType: 'Object',
+          objectRestrictions: {
+            values: {
+              key: { dataType: 'Enum', enumRestrictions: { options: [...MEASUREMENT_COLUMN_KEYS] } },
+              name: { dataType: 'String' },
+            },
+          },
+        },
+      },
+    },
+  },
+} as const;
 
 /**
  * IfcX JSON generator — IFC5-development (IfcX alpha) format
