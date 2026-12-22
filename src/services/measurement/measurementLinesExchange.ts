@@ -125,56 +125,6 @@ export function importMeasurementColumns(raw: unknown): MeasurementColumn[] | un
 }
 
 /**
- * Beschrijving van {@link ExchangedMeasurementLine} voor de `schemas`-sectie
- * van een IfcX-bestand, zodat andere programma's weten wat er staat.
- */
-export const IFCX_MEASUREMENT_SCHEMAS = {
-  'ifcx::ocs::measurementLines': {
-    value: {
-      dataType: 'Array',
-      arrayRestrictions: {
-        value: {
-          dataType: 'Object',
-          objectRestrictions: {
-            values: {
-              description: { dataType: 'String' },
-              ...Object.fromEntries(ALL_CELLS.map((f) => [f, { dataType: 'Real', optional: true }])),
-              formulas: {
-                dataType: 'Object',
-                optional: true,
-                objectRestrictions: { values: Object.fromEntries(ALL_CELLS.map((f) => [f, { dataType: 'String', optional: true }])) },
-              },
-              expression: { dataType: 'String', optional: true },
-              subtotal: { dataType: 'Enum', optional: true, enumRestrictions: { options: ['partial', 'cumulative'] } },
-              surcharge: { dataType: 'Real', optional: true },
-              value: { dataType: 'Real', optional: true },
-            },
-          },
-        },
-      },
-    },
-  },
-  'ifcx::ocs::measurementLinesCollapsed': { value: { dataType: 'Boolean' } },
-  // Eigen kolommen (#139): de letter (e–h) waaronder de regels hun getal hebben, en de naam.
-  'ifcx::ocs::measurementColumns': {
-    value: {
-      dataType: 'Array',
-      arrayRestrictions: {
-        value: {
-          dataType: 'Object',
-          objectRestrictions: {
-            values: {
-              key: { dataType: 'Enum', enumRestrictions: { options: [...MEASUREMENT_COLUMN_KEYS] } },
-              name: { dataType: 'String' },
-            },
-          },
-        },
-      },
-    },
-  },
-} as const;
-
-/**
  * Regels uit een bestand terug naar meetregels. Geeft `undefined` als er
  * niets bruikbaars staat, zodat de post dan zonder meetregels blijft.
  * `columns`: de eigen kolommen van de post; getallen en formules in een

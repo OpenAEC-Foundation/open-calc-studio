@@ -5,7 +5,10 @@ import { registerCalcTools } from './calcTools';
 import { registerRecipeTools } from './recipeTools';
 import { importIfcx } from '../../src/services/importers/ifcxImporter';
 import { generateOpenaecIfcx } from '../../src/services/ifc/openaecIfcxGenerator';
-import { generateIfcxJson } from '../../src/services/ifc/ifcxJsonGenerator';
+import type { ProjectFile as AppProjectFile } from '../../src/types/costModel';
+import { generateIfcGuid } from '../../src/services/ifc/ifcHelpers';
+import { canSaveInPlace, fileContentFor } from '../../src/services/ifcx/ifcxFile';
+import { serializeIfcx } from '../../src/services/ifcx/writeProject';
 import { isIfcxExchangeJson } from '../../src/services/importers/ifcxDetection';
 // De shebang + createRequire-shim worden door build.mjs (esbuild-banner) aan de bundle toegevoegd.
 /**
@@ -180,12 +183,7 @@ function isContainer(rt: RowType): boolean {
   return rt === 'chapter' || rt === 'begrotingspost' || rt === 'bewakingspost';
 }
 
-function ifcGuid(): string {
-  const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_$';
-  let r = '';
-  for (let i = 0; i < 22; i++) r += chars[Math.floor(Math.random() * 64)];
-  return r;
-}
+const ifcGuid = generateIfcGuid;
 
 function ok(data: unknown) { return { content: [{ type: "text" as const, text: JSON.stringify(data, null, 2) }] }; }
 function err(msg: string) { return { content: [{ type: "text" as const, text: `Error: ${msg}` }], isError: true as const }; }
@@ -956,9 +954,43 @@ async function loadProjectFile(filePath: string): Promise<{ project: ProjectFile
   }
   if (!NATIVE_BUDGET_EXTENSIONS.has(ext)) throw new Error(`Niet-ondersteund begrotingsformaat: ${ext || '(geen extensie)'}`);
   // Native JSON (.ifcCalc, .ocs, .json, .ifcx)
-  return { project: deserializeProject(readFileSync(filePath, 'utf-8')), warnings: [] };
+  const content = readFileSync(filePath, 'utf-8');
+  // An IFCX file with additions from another tool: read it, but never save over it.
+  return { project: deserializeProject(content), warnings: [], imported: !canSaveInPlace(filePath, content) };
 }
 
+
+/** The complete current project, as save_budget writes it. */
+function currentProjectFile(): ProjectFile {
+  const b = req();
+  // Bladen, bibliotheek en varianten wijzigen via MCP alleen in de schaduwstaat;
+  // die is dus de bron bij opslaan (knownbug 176). In 2.1-vorm (spreadsheets-object).
+  ensureShadowFromBudget();
+  const prevSpreadsheets = (b.project as ProjectFile).spreadsheets as Record<string, unknown> | undefined;
+  const schedule: CostSchedule = shadow.branches.length > 0 || (b.schedule as any).branches !== undefined
+    ? { ...b.schedule, branchesEnabled: shadow.branchesEnabled, activeBranchId: shadow.activeBranchId ?? undefined, branches: shadow.branches } as CostSchedule
+    : b.schedule;
+  return {
+    version: FILE_FORMAT_VERSION, schedule, items: b.items,
+    resourceLibrary: shadow.resourceLibrary,
+    companyInfo: b.project.companyInfo,
+    spreadsheets: { ...(prevSpreadsheets ?? {}), sheets: shadow.sheets, activeSheetId: shadow.activeSheetId ?? shadow.sheets[0]?.id ?? null },
+    offerte: b.project.offerte,
+    snapshots: b.project.snapshots,
+    brandSlug: b.project.brandSlug,
+    createdAt: b.project.createdAt,
+    modifiedAt: new Date().toISOString(),
+  };
+}
+
+/** Drawings, snapshots and a price library can be tens of megabytes; tool output leaves them out. */
+function forToolOutput(current: ProjectFile): AppProjectFile {
+  // This file has its own, looser project types.
+  const project = current as unknown as AppProjectFile;
+  const pdf = project.schedule.pdfWorkspace;
+  const schedule = pdf ? { ...project.schedule, pdfWorkspace: { ...pdf, sources: pdf.sources.map((source) => ({ ...source, dataBase64: '' })) } } : project.schedule;
+  return { ...project, schedule, snapshots: undefined, resourceLibrary: [] };
+}
 
 const server = new McpServer({
   name: "open-calc-studio",
@@ -973,7 +1005,7 @@ registerRecipeTools(server);
 
 server.resource('budget://current', 'budget://current', async (uri) => {
   if (!currentBudget) return { contents: [{ uri: uri.href, mimeType: 'application/json', text: '{"error":"No budget open"}' }] };
-  return { contents: [{ uri: uri.href, mimeType: 'application/json', text: generateIfcxJson(currentBudget.schedule, currentBudget.items) }] };
+  return { contents: [{ uri: uri.href, mimeType: 'application/json', text: serializeIfcx(forToolOutput(currentProjectFile())) }] };
 });
 
 server.resource('budget://schedule', 'budget://schedule', async (uri) => {
@@ -1298,7 +1330,7 @@ server.tool("add_chapter", "Add a chapter (hoofdstuk) to the budget", {
   } catch (e: unknown) { return err((e as Error).message); }
 });
 
-server.tool("save_budget", "Save current budget to an .ifcx file", {
+server.tool("save_budget", "Save the complete current budget to a native file (.ifcCalc, .ocs, .json) or as IFCX (.ifcx)", {
   filePath: z.string().optional().describe("Output path (uses current path if omitted)"),
 }, async ({ filePath }) => {
   try {
@@ -1308,25 +1340,7 @@ server.tool("save_budget", "Save current budget to an .ifcx file", {
     if (!NATIVE_BUDGET_EXTENSIONS.has(extname(out).toLowerCase())) {
       throw new Error('save_budget schrijft uitsluitend .ifcCalc, .ocs, .json of .ifcx. Kies een nieuw native bestandspad.');
     }
-    // Bladen, bibliotheek en varianten wijzigen via MCP alleen in de schaduwstaat;
-    // die is dus de bron bij opslaan (knownbug 176). In 2.1-vorm (spreadsheets-object).
-    ensureShadowFromBudget();
-    const prevSpreadsheets = (b.project as ProjectFile).spreadsheets as Record<string, unknown> | undefined;
-    const schedule: CostSchedule = shadow.branches.length > 0 || (b.schedule as any).branches !== undefined
-      ? { ...b.schedule, branchesEnabled: shadow.branchesEnabled, activeBranchId: shadow.activeBranchId ?? undefined, branches: shadow.branches } as CostSchedule
-      : b.schedule;
-    const pf: ProjectFile = {
-      version: FILE_FORMAT_VERSION, schedule, items: b.items,
-      resourceLibrary: shadow.resourceLibrary,
-      companyInfo: b.project.companyInfo,
-      spreadsheets: { ...(prevSpreadsheets ?? {}), sheets: shadow.sheets, activeSheetId: shadow.activeSheetId ?? shadow.sheets[0]?.id ?? null },
-      offerte: b.project.offerte,
-      snapshots: b.project.snapshots,
-      brandSlug: b.project.brandSlug,
-      createdAt: b.project.createdAt,
-      modifiedAt: new Date().toISOString(),
-    };
-    const json = JSON.stringify(pf, null, 2);
+    const json = fileContentFor(out, JSON.stringify(currentProjectFile(), null, 2));
     writeFileSync(out, json, 'utf-8');
     b.filePath = out;
     return ok({ success: true, filePath: out, size: json.length });
@@ -1339,11 +1353,11 @@ server.tool("export_ifc", "Export current budget as IFC STEP format (IFC4X3)", {
   } catch (e: unknown) { return err((e as Error).message); }
 });
 
-server.tool("export_ifcx", "Export current budget as IfcX JSON. profile 'calc' (default): the full budget (ifcx::cost / ifcx::ocs, IFC5-development alpha). profile 'openaec': the shared OpenAEC cost profile (openaec::cost::estimateItem, one item per priced post, direct costs only) for exchange with the IFCX Explorer.", {
+server.tool("export_ifcx", "Export current budget as IFCX (IFC5-development alpha) text. profile 'calc' (default): the full project (openaec::calc, with the shared openaec::cost::estimateItem on every priced post), without snapshots, price articles and the bytes of PDF drawings; use save_budget with an .ifcx path for a complete file. profile 'openaec': the shared OpenAEC cost profile (openaec::cost::estimateItem, one item per priced post, direct costs only) for exchange with the IFCX Explorer.", {
   profile: z.enum(['calc', 'openaec']).optional(),
 }, async ({ profile }) => {
   try {
-    const text = profile === 'openaec' ? generateOpenaecIfcx(req().schedule, req().items) : generateIfcxJson(req().schedule, req().items);
+    const text = profile === 'openaec' ? generateOpenaecIfcx(req().schedule, req().items) : serializeIfcx(forToolOutput(currentProjectFile()));
     return { content: [{ type: "text" as const, text }] };
   } catch (e: unknown) { return err((e as Error).message); }
 });

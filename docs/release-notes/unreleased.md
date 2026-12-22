@@ -4,6 +4,18 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
 
 ## Nog niet uitgebracht
 
+- **Het hele project als IFCX (.ifcx):** opslaan met de extensie `.ifcx`
+  (bestandstype **IFCX (IFC5)** bij **Opslaan als**) schrijft nu echte IFCX
+  volgens het gedeelde OpenAEC-schema, met alles erin: regels, meetstaten,
+  opslagen, varianten, offerte, spreadsheets, tekeningen en momentopnamen.
+  Openen geeft hetzelfde project terug. Geprijsde posten dragen ook het gedeelde
+  kostenprofiel, zodat bijvoorbeeld de IFCX Explorer ze leest. Voorheen was een
+  `.ifcx`-bestand een kopie van het `.ifcCalc`-formaat, en miste de export in het
+  IFC-tabblad een deel van het project. **Let op:** een `.ifcx` uit deze versie
+  opent niet volledig in 2026.51 of ouder; `.ifcCalc` blijft het gewone werkbestand.
+  Heeft een ander programma iets aan het bestand toegevoegd, dan opent het als
+  nieuwe begroting en wordt het origineel niet overschreven. In de MCP-server
+  werkt dit via `save_budget` met een `.ifcx`-pad.
 - **GAEB-aanbieding (.x84)** (#197): op een geïmporteerd Duits X83-bestek
   schrijf je nu je eigen geprijsde aanbieding, via **Exporteren → GAEB-aanbieding
   (.x84)** en in de MCP-server als `export_gaeb_x84`. De aanbieding houdt de

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { generateIfcxJson } from '@/services/ifc/ifcxJsonGenerator';
+import { generateIfcxJson } from './helpers/legacyIfcxGenerator';
 import { importIfcx } from '@/services/importers/ifcxImporter';
 import { generateIfcCostFile } from '@/services/ifc/ifcCostGenerator';
 import { parseIfcCostFile } from '@/services/ifc/ifcCostParser';

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { parseIfcx } from '@ifc-lite/ifcx';
-import { generateIfcxJson } from '@/services/ifc/ifcxJsonGenerator';
+import { generateIfcxJson } from './helpers/legacyIfcxGenerator';
 import { generateOpenaecIfcx } from '@/services/ifc/openaecIfcxGenerator';
 import { importIfcx } from '@/services/importers/ifcxImporter';
 import { composeIfcx } from '@/services/ifc/ifcxCompose';

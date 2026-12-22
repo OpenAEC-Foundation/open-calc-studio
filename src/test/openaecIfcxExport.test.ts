@@ -46,7 +46,7 @@ describe('shared OpenAEC IFCX export', () => {
     const text = generateOpenaecIfcx({ ...schedule(), ...imported.schedule }, recalculateItems(imported.items));
     const doc = parse(text);
     const quantity = doc.data.find(node => node.path === '/quantities/walls')!;
-    expect(quantity.attributes['openaec::quantity']).toEqual({ value: 3.333333, unit: 'm³', formula: 'Volume A + Volume B' });
+    expect(quantity.attributes['openaec::quantity']).toMatchObject({ value: 3.333333, unit: 'm³', formula: 'Volume A + Volume B' });
     const [walls] = estimates(text);
     expect(walls.path).toBe('/estimates/walls');
     expect(walls.attributes['openaec::cost::estimateItem']).toMatchObject({ quantity: '/quantities/walls', rate: 250, total: 833.33, currency: 'EUR', unit: 'EUR/m³', status: 'example' });
@@ -61,7 +61,7 @@ describe('shared OpenAEC IFCX export', () => {
     const s = () => useAppStore.getState();
     beforeEach(() => { useAppStore.setState(initial, true); s().addDocument({ id: 'shared-export', items: [] }); });
 
-    it('writes one estimate per top post with its rolled-up amount, free quantities inline', () => {
+    it('writes one estimate per top post with its rolled-up amount, free quantities on the post itself', () => {
       const chapter = s().addChapter(null);
       const post = s().addItem(chapter);
       s().updateItem(post, 'description', 'Masonry'); s().updateItem(post, 'quantity', 12); s().updateItem(post, 'unit', 'm²');
@@ -76,11 +76,16 @@ describe('shared OpenAEC IFCX export', () => {
       const text = generateOpenaecIfcx(s().schedule, s().items);
       const rows = estimates(text);
       expect(rows).toHaveLength(2);
-      const byLabel = (part: string) => rows.find(row => String(row.attributes['openaec::label']).includes(part))!.attributes['openaec::cost::estimateItem'];
-      expect(byLabel('Masonry')).toMatchObject({ quantity: { value: 12, unit: 'm²' }, rate: 45.5, total: 546, unit: 'EUR/m²' });
-      expect(byLabel('Site setup')).toMatchObject({ quantity: { value: 1, unit: 'post' }, total: 800, unit: 'EUR/post' });
+      const node = (part: string) => rows.find(row => String(row.attributes['openaec::label']).includes(part))!;
+      const byLabel = (part: string) => node(part).attributes['openaec::cost::estimateItem'];
+      expect(byLabel('Masonry').quantity).toBe(node('Masonry').path);
+      expect(node('Masonry').attributes['openaec::quantity']).toMatchObject({ value: 12, unit: 'm²' });
+      expect(node('Site setup').attributes['openaec::quantity']).toMatchObject({ value: 1, unit: 'post' });
+      expect(byLabel('Masonry')).toMatchObject({ rate: 45.5, total: 546, unit: 'EUR/m²' });
+      expect(byLabel('Site setup')).toMatchObject({ total: 800, unit: 'EUR/post' });
 
       const back = recalculateItems(importIfcx(text).items);
+      expect(back.every(item => item.quantityOrigin === undefined)).toBe(true);
       expect(getKostprijs(back)).toBeCloseTo(getKostprijs(s().items), 6);
     });
 

@@ -72,6 +72,21 @@ try {
   const unsafeIfcxSave = await client.callTool({ name: 'save_budget', arguments: {} });
   assert.equal(unsafeIfcxSave.isError, true, 'IFCX exchange document must not be overwritten by native JSON');
   assert.equal(await readFile(ifcxPath, 'utf8'), shared);
+  // The complete budget as IFCX: written, reopened with the same total, and saved in place.
+  const before = await call('open_budget', { filePath: nativePath });
+  const fullIfcx = join(tmp, 'full.ifcx');
+  await call('save_budget', { filePath: fullIfcx });
+  assert.equal(JSON.parse(await readFile(fullIfcx, 'utf8')).header.ifcxVersion, 'ifcx_alpha');
+  const reopened = await call('open_budget', { filePath: fullIfcx });
+  assert.deepEqual([reopened.itemCount, reopened.grandTotal], [before.itemCount, before.grandTotal]);
+  await call('save_budget');
+  // With a node from another tool it still opens, but is not overwritten.
+  const extended = JSON.parse(await readFile(fullIfcx, 'utf8'));
+  extended.data.push({ path: 'wall', attributes: { 'openaec::label': 'Wall' } });
+  await writeFile(fullIfcx, JSON.stringify(extended));
+  await call('open_budget', { filePath: fullIfcx });
+  assert.equal((await client.callTool({ name: 'save_budget', arguments: {} })).isError, true, 'additions of another tool must not be overwritten');
+  console.log('full ifcx: save, reopen, save in place and foreign additions verified');
   console.log('shared ifcx: identities, amounts and source-file protection verified');
 
   // #88: import_excel_csv uses the app importer, so a formula never calculated
