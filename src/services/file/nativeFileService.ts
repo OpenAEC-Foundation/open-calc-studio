@@ -159,12 +159,15 @@ export async function saveFileAsNative(content: string, defaultPath: string, onS
   return filePath;
 }
 
-/** Write the project JSON directly to a known path (no dialog); a `.ifcx` path gets IFCX. */
-export async function saveFileToPath(path: string, content: string, onSaved?: (source: IfcxSource | undefined) => void): Promise<void> {
+/**
+ * Write the project JSON directly to a known path (no dialog); a `.ifcx` path gets IFCX. `replaces`: another file
+ * than the one the project is from, so what it holds now does not count.
+ */
+export async function saveFileToPath(path: string, content: string, onSaved?: (source: IfcxSource | undefined) => void, replaces = false): Promise<void> {
   await loadTauriApis();
   if (!_fs) throw new Error('File system not available in browser mode');
   const { invoke } = await import('@tauri-apps/api/core');
-  const file = fileToWrite(path, content, await textOnDisk(path));
+  const file = fileToWrite(path, content, replaces ? undefined : await textOnDisk(path));
   await invoke('save_project_atomic', { path, content: file.content });
   onSaved?.(file.ifcxSource);
 }

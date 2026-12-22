@@ -74,11 +74,14 @@ const newRows = depth => some(depth === 0
 
 export const commands = [
   // Documents and files
+  ['document.inspect', 'Start here: what the estimate in front is. Its file and whether there are unsaved changes, the totals, how many rows, spreadsheets, drawings, models, variants and versions it has, and what is on the screen. project.summary, row.list and the other list commands read the rest.', {}],
   ['file.list', 'The open estimates: id, name, path and whether there are unsaved changes.', {}],
-  ['file.new', 'Open a new estimate in its own tab, with this name. It starts with the usual markups, VAT and rounding already filled in (markup.list has them), and has no file yet.', { name: optional(name) }, changes],
+  ['file.new', 'Open a new estimate in its own tab, with this name. It starts with the usual markups, VAT and rounding already filled in (markup.list has them), and has no file until file.save.', { name: optional(name) }, changes],
+  ['file.open', 'Open a file from this computer in its own tab: an estimate (.ifcCalc, .ifcx, .ocs) or one of another program (.xlsx, .bc3, .x83, .rsx and more). One that is open already comes to the front. Not for a drawing (drawing.add), a building model (model.add) or a price list (library.import).', { path }, { changes: true, desktopOnly: true }],
+  ['file.save', 'Save the estimate in its own file. With path in another file, which is its file from then on: .ifcCalc, or .ifcx to share it with other programs. file.export writes a copy, and other formats.', { path: optional(path), overwrite }, { changes: true, desktopOnly: true }],
   ['file.activate', 'Bring an open estimate to the front. All other commands work on the one in front.', id, screen],
-  ['file.close', 'Close an estimate. With unsaved changes it is refused, unless discard is true; the person can save it first.', { id: text, discard: optional(about(yes, 'Throw unsaved changes away.')) }, screen],
-  ['file.import', 'Open an estimate from another program in a new tab. format is only needed when the extension does not say it, such as CUF in an .xml. For a price list use library.import.',
+  ['file.close', 'Close an estimate. With unsaved changes it is refused, unless discard is true; file.save saves it first.', { id: text, discard: optional(about(yes, 'Throw unsaved changes away.')) }, screen],
+  ['file.import', 'Open an estimate from the bytes of a file, in a new tab; file.open takes a path. format is only needed when the extension does not say it, such as CUF in an .xml. For a price list use library.import.',
     { fileName: about(name, 'With the extension.'), dataBase64: base64, format: optional(oneOf('cuf', 'tradxml', 'rsx', 's01', 'sufx', 'rsu')) }, changes],
   ['file.export', 'Write a copy of the estimate to a file: native (its own format, or IFCX when the path ends in .ifcx), ifc (cost structure) or for another program. wpcalc needs the Windows Access driver.',
     { path, format: oneOf('native', 'ifc', 'bc3', 'onlv', 'cuf', 'tradxml', 'rsx', 'tenderSchedule', 'wpcalc'), overwrite }, { changes: true, desktopOnly: true }],
@@ -262,7 +265,7 @@ const SAME = 'the same as ';
 const DEAD = 'nothing reads it any more; it would report success and do nothing';
 const QUOTE = 'comes with the quotation commands';
 const LATER = 'comes with the buttons (step 3), when its shape is known';
-const FILES = 'opening and saving are a next step of #236, on top of #235';
+const FILES = 'comes with the commands for files in the cloud';
 /**
  * Actions of the store that no command uses, and why. A test fails when an action is in neither place, so whoever adds
  * something to the app decides about its command.

@@ -34,3 +34,13 @@ export function isNewerSchema(version: string, own: string = IFCX_SCHEMA_VERSION
   }
   return false;
 }
+
+/** Wat iemand moet weten voordat hij een IFCX-bestand met een andere schemaversie opent. */
+export function ifcxSchemaWarnings(content: string): string[] {
+  const version = ifcxSchemaOf(content);
+  const conflict = ifcxSchemaConflict(content);
+  return [
+    ...(version && isNewerSchema(version) ? [uiText('files.ifcxSchemaNewer', 'This file uses a newer schema version than this version of Calc. You may not see everything that is in it.')] : []),
+    ...(conflict ? [conflict] : []),
+  ];
+}

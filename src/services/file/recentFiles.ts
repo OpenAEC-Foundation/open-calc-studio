@@ -1,5 +1,12 @@
 import { localStore } from '@/utils/browserStorage';
+import { useAppStore } from '@/state/appStore';
 import { HOST_RECENT_PREFIX } from './siteHost';
+
+/** Bovenaan de lijst met recente bestanden zetten. */
+export function addRecentFile(filePath: string): void {
+  const { settings, updateSettings } = useAppStore.getState();
+  updateSettings({ recentFiles: [filePath, ...(settings.recentFiles ?? []).filter((path) => path !== filePath)].slice(0, 10) });
+}
 
 /**
  * Naam en map van een recent bestand voor de lijsten onder Bestand > Openen en

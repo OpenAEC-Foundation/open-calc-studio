@@ -5,7 +5,7 @@ import Modal from './Modal';
 import { getPortalTarget } from '@/lib/hostRoot';
 import { uiText } from '@/i18n/uiText';
 import { IFCX_SCHEMA_VERSION } from '@/services/ifcx/schemaVersion';
-import { ifcxSchemaConflict, ifcxSchemaOf, isNewerSchema } from '@/services/ifcx/schemaOf';
+import { ifcxSchemaOf, ifcxSchemaWarnings } from '@/services/ifcx/schemaOf';
 import './NewerSchemaDialog.css';
 
 function NewerSchemaDialog({ fileName, version, warnings, onAnswer }: { fileName: string; version: string; warnings: string[]; onAnswer: (open: boolean) => void }) {
@@ -37,11 +37,7 @@ function NewerSchemaDialog({ fileName, version, warnings, onAnswer }: { fileName
  */
 export function confirmIfcxSchema(content: string, fileName: string): Promise<boolean> {
   const version = ifcxSchemaOf(content);
-  const conflict = ifcxSchemaConflict(content);
-  const warnings = [
-    ...(version && isNewerSchema(version) ? [uiText('files.ifcxSchemaNewer', 'This file uses a newer schema version than this version of Calc. You may not see everything that is in it.')] : []),
-    ...(conflict ? [conflict] : []),
-  ];
+  const warnings = ifcxSchemaWarnings(content);
   if (!version || warnings.length === 0) return Promise.resolve(true);
   return new Promise((resolve) => {
     const el = document.createElement('div');

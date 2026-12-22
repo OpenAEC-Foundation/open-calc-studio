@@ -7,15 +7,23 @@ commands, parameters and values do not change any more once they are released.
 A `?` means that a parameter may be left out. `calc_command_list` gives the full parameters with their explanation.
 Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do not edit this page.
 
+## document
+
+| Command | Parameters | What |
+|---|---|---|
+| `document.inspect` |  | Start here: what the estimate in front is. Its file and whether there are unsaved changes, the totals, how many rows, spreadsheets, drawings, models, variants and versions it has, and what is on the screen. project.summary, row.list and the other list commands read the rest. |
+
 ## file
 
 | Command | Parameters | What |
 |---|---|---|
 | `file.list` |  | The open estimates: id, name, path and whether there are unsaved changes. |
-| `file.new` | name? | Open a new estimate in its own tab, with this name. It starts with the usual markups, VAT and rounding already filled in (markup.list has them), and has no file yet. |
+| `file.new` | name? | Open a new estimate in its own tab, with this name. It starts with the usual markups, VAT and rounding already filled in (markup.list has them), and has no file until file.save. |
+| `file.open` | path | Open a file from this computer in its own tab: an estimate (.ifcCalc, .ifcx, .ocs) or one of another program (.xlsx, .bc3, .x83, .rsx and more). One that is open already comes to the front. Not for a drawing (drawing.add), a building model (model.add) or a price list (library.import). |
+| `file.save` | path?, overwrite? | Save the estimate in its own file. With path in another file, which is its file from then on: .ifcCalc, or .ifcx to share it with other programs. file.export writes a copy, and other formats. |
 | `file.activate` | id | Bring an open estimate to the front. All other commands work on the one in front. |
-| `file.close` | id, discard? | Close an estimate. With unsaved changes it is refused, unless discard is true; the person can save it first. |
-| `file.import` | fileName, dataBase64, format? | Open an estimate from another program in a new tab. format is only needed when the extension does not say it, such as CUF in an .xml. For a price list use library.import. |
+| `file.close` | id, discard? | Close an estimate. With unsaved changes it is refused, unless discard is true; file.save saves it first. |
+| `file.import` | fileName, dataBase64, format? | Open an estimate from the bytes of a file, in a new tab; file.open takes a path. format is only needed when the extension does not say it, such as CUF in an .xml. For a price list use library.import. |
 | `file.export` | path, format, overwrite? | Write a copy of the estimate to a file: native (its own format, or IFCX when the path ends in .ifcx), ifc (cost structure) or for another program. wpcalc needs the Windows Access driver. |
 
 ## edit
