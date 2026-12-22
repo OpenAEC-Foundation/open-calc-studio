@@ -942,6 +942,7 @@
       "ifcxSchema": "IFCX-séma",
       "ifcxSchemaOwn": "A Calc ezen verziója",
       "ifcxSchemaConflict": "Ez a fájl két sémaverziót nevez meg: {{used}} és {{other}}. A Calc ezt használja: {{used}}.",
+      "commandFailed": "Ez nem sikerült: {{why}}",
       "ifcxSchemaNewer": "Ez a fájl újabb sémaverziót használ, mint a Calc ezen verziója. Előfordulhat, hogy nem látható a teljes tartalom.",
       "noImporter": "Nem található importáló a .{{extension}} fájlokhoz",
       "openFailed": "A fájl nem nyitható meg: {{error}}",

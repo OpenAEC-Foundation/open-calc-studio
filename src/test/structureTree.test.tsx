@@ -3,6 +3,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { SchedulePanel } from '@/components/panels/SchedulePanel';
 import { useAppStore } from '@/state/appStore';
+import { freshEstimate } from './commandsHelper';
 import type { CostItem } from '@/types/costModel';
 import i18next from '@/i18n/config';
 
@@ -41,6 +42,7 @@ const keyDown = (key: string) => act(async () => {
 beforeEach(async () => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   await i18next.changeLanguage('en');
+  freshEstimate();
   useAppStore.setState({ items: items(), activeItemId: null, activeRow: -1, activeContentTab: 'grid', showPropertiesPanel: false });
   localStorage.setItem('ocs.structureTree.depth', 'all'); // deze tests kijken tot op regelniveau
   node = document.createElement('div'); document.body.append(node); root = createRoot(node);

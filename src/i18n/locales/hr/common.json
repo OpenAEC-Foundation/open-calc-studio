@@ -942,6 +942,7 @@
       "ifcxSchema": "IFCX shema",
       "ifcxSchemaOwn": "Ova verzija Calca",
       "ifcxSchemaConflict": "Ova datoteka navodi dvije verzije sheme: {{used}} i {{other}}. Calc koristi {{used}}.",
+      "commandFailed": "Nije uspjelo: {{why}}",
       "ifcxSchemaNewer": "Ova datoteka koristi noviju verziju sheme od ove verzije Calca. Možda nećete vidjeti sav sadržaj.",
       "noImporter": "Nije pronađen uvoznik za .{{extension}} datoteke",
       "openFailed": "Datoteku nije moguće otvoriti: {{error}}",

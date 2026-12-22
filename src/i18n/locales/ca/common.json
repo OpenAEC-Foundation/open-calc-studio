@@ -942,6 +942,7 @@
       "ifcxSchema": "Esquema IFCX",
       "ifcxSchemaOwn": "Aquesta versió de Calc",
       "ifcxSchemaConflict": "Aquest fitxer indica dues versions d'esquema: {{used}} i {{other}}. Calc fa servir {{used}}.",
+      "commandFailed": "No s’ha pogut fer: {{why}}",
       "ifcxSchemaNewer": "Aquest fitxer fa servir una versió d'esquema més recent que aquesta versió de Calc. És possible que no se'n vegi tot el contingut.",
       "noImporter": "No s'ha trobat cap importador per a fitxers .{{extension}}",
       "openFailed": "No es pot obrir el fitxer: {{error}}",

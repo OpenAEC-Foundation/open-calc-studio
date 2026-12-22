@@ -942,6 +942,7 @@
       "ifcxSchema": "Skema IFCX",
       "ifcxSchemaOwn": "Versi Calc ini",
       "ifcxSchemaConflict": "File ini menyebutkan dua versi skema: {{used}} dan {{other}}. Calc menggunakan {{used}}.",
+      "commandFailed": "Tidak berhasil: {{why}}",
       "ifcxSchemaNewer": "File ini menggunakan versi skema yang lebih baru daripada versi Calc ini. Mungkin tidak semua isinya terlihat.",
       "noImporter": "Tidak ada pengimpor untuk berkas .{{extension}}",
       "openFailed": "Tidak dapat membuka berkas: {{error}}",

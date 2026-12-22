@@ -942,6 +942,7 @@
       "ifcxSchema": "Схема IFCX",
       "ifcxSchemaOwn": "Эта версия Calc",
       "ifcxSchemaConflict": "В этом файле указаны две версии схемы: {{used}} и {{other}}. Calc использует {{used}}.",
+      "commandFailed": "Не удалось: {{why}}",
       "ifcxSchemaNewer": "Этот файл использует более новую версию схемы, чем эта версия Calc. Возможно, отобразится не всё содержимое.",
       "noImporter": "Не найден импортёр для файлов .{{extension}}",
       "openFailed": "Не удалось открыть файл: {{error}}",

@@ -942,6 +942,7 @@
       "ifcxSchema": "IFCX स्कीमा",
       "ifcxSchemaOwn": "Calc का यह संस्करण",
       "ifcxSchemaConflict": "इस फ़ाइल में दो स्कीमा संस्करण दिए गए हैं: {{used}} और {{other}}। Calc {{used}} का उपयोग करता है।",
+      "commandFailed": "यह नहीं हो सका: {{why}}",
       "ifcxSchemaNewer": "यह फ़ाइल Calc के इस संस्करण से नया स्कीमा संस्करण उपयोग करती है। हो सकता है कि पूरी सामग्री न दिखे।",
       "noImporter": ".{{extension}} फ़ाइलों के लिए कोई आयातक नहीं मिला",
       "openFailed": "फ़ाइल नहीं खोली जा सकी: {{error}}",

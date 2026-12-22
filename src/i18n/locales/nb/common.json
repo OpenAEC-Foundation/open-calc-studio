@@ -942,6 +942,7 @@
       "ifcxSchema": "IFCX-skjema",
       "ifcxSchemaOwn": "Denne versjonen av Calc",
       "ifcxSchemaConflict": "Denne filen oppgir to skjemaversjoner: {{used}} og {{other}}. Calc bruker {{used}}.",
+      "commandFailed": "Dette gikk ikke: {{why}}",
       "ifcxSchemaNewer": "Denne filen bruker en nyere skjemaversjon enn denne versjonen av Calc. Du ser kanskje ikke alt innholdet.",
       "noImporter": "Fant ingen importmodul for .{{extension}}-filer",
       "openFailed": "Kan ikke åpne filen: {{error}}",

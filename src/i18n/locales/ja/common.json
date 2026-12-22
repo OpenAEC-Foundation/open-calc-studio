@@ -942,6 +942,7 @@
       "ifcxSchema": "IFCXスキーマ",
       "ifcxSchemaOwn": "この Calc のバージョン",
       "ifcxSchemaConflict": "このファイルには 2 つのスキーマバージョン {{used}} と {{other}} が記載されています。Calc は {{used}} を使用します。",
+      "commandFailed": "実行できませんでした: {{why}}",
       "ifcxSchemaNewer": "このファイルは、この Calc より新しいバージョンのスキーマを使用しています。一部の内容が表示されない場合があります。",
       "noImporter": ".{{extension}} ファイル用のインポーターが見つかりません",
       "openFailed": "ファイルを開けません：{{error}}",

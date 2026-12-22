@@ -1,4 +1,5 @@
 import type { TFunction } from 'i18next';
+import { runCommand } from '@/commands/buttons';
 import { useAppStore } from '@/state/appStore';
 import { variantItems } from '@/services/grid/variantScope';
 import type { CostItem } from '@/types/costModel';
@@ -7,8 +8,8 @@ import type { TreeRules } from './treeRules';
 
 /**
  * Structuurboom, de acties: verplaatsen, verwijderen en in-/uitklappen. Ze
- * gaan altijd via de bestaande store-acties (`moveItems`, `deleteItem`,
- * `toggleCollapse`), elk als één undo-stap waar dat hoort. Of een zet mag,
+ * gaan via dezelfde opdrachten als de knoppen (`row.move`, `row.remove`,
+ * `row.setCollapsed`, #236), elk één undo-stap waar dat hoort. Of een zet mag,
  * beslissen de regels uit treeRules.ts.
  */
 
@@ -49,24 +50,21 @@ export interface TreeActionInput {
   foldParents: ReadonlySet<string>;
   rules: TreeRules;
   t: TFunction;
-  toggleCollapse: (id: string) => void;
 }
 
 export type TreeActions = ReturnType<typeof createTreeActions>;
 
-export function createTreeActions({ items, byId, fullByParent, foldParents, rules, t, toggleCollapse }: TreeActionInput) {
+export function createTreeActions({ items, byId, fullByParent, foldParents, rules, t }: TreeActionInput) {
   const { siblingTarget, canMoveInto, paragraphTargets, canMakeChapter, topChapters, afterTargets, canMoveToTop } = rules;
 
-  /** Dé verplaatsactie: de bestaande store-actie, en alleen als die echt iets
+  /** Dé verplaatsactie: de opdracht row.move, en alleen als die echt iets
    *  veranderde één undo-stap (geen lege stap bij een geweigerde zet). Leest
    *  de verse store-stand, zodat een sleepbeweging nooit met oude gegevens
    *  eindigt. Alt+pijl, het menu en slepen komen hier allemaal langs. */
   const runMove = (id: string, targetId: string, position: DropPos, undoLabel: string): boolean => {
-    const store = useAppStore.getState();
-    const before = store.items;
-    store.moveItems([id], targetId, position);
+    const before = useAppStore.getState().items;
+    void runCommand('row.move', { ids: [id], targetId, position: position === 'inside' ? 'first' : position }, undoLabel);
     if (useAppStore.getState().items === before) return false;
-    useAppStore.getState().pushHistory(before, undoLabel);
     useAppStore.getState().revealItem(id); // rij-index opnieuw koppelen
     return true;
   };
@@ -119,8 +117,8 @@ export function createTreeActions({ items, byId, fullByParent, foldParents, rule
   };
 
   // ── Verwijderen ──────────────────────────────────────────────────────
-  /** Verwijdert de rij met alles eronder, net als in het raster (store-actie
-   *  `deleteItem`), als één undo-stap. Alleen via het rechtermuisknopmenu en
+  /** Verwijdert de rij met alles eronder, net als in het raster (opdracht
+   *  `row.remove`), als één undo-stap. Alleen via het rechtermuisknopmenu en
    *  ALTIJD na een vraag: in het raster maakt Delete een cel leeg, en na een
    *  klik in de boom heeft de boom de focus. Een Delete-toets hier zou dan
    *  ongemerkt een hele post weggooien. Daarna gaat de selectie naar de
@@ -131,7 +129,7 @@ export function createTreeActions({ items, byId, fullByParent, foldParents, rule
     if (!item) return false;
     // Alleen rijen tellen die je in de actieve variant ziet (zoals het
     // raster): rijen van een andere variant staan nergens in beeld, dus ook
-    // niet in de vraag. Let op: `deleteItem` haalt ze wél mee weg (net als
+    // niet in de vraag. Let op: `row.remove` haalt ze wél mee weg (net als
     // Delete in het raster).
     const gone = descendantIds(variantItems(store.items, store.schedule), id);
     // Zelfde naam als in de boom (met of zonder code, zoals ingesteld).
@@ -147,9 +145,8 @@ export function createTreeActions({ items, byId, fullByParent, foldParents, rule
     for (let i = index - 1; i >= 0 && !nextId; i--) if (!gone.has(nodes[i].item.id)) nextId = nodes[i].item.id;
 
     const before = store.items;
-    store.deleteItem(id);
+    void runCommand('row.remove', { ids: [id] }, t('history.delete'));
     if (useAppStore.getState().items === before) return false;
-    useAppStore.getState().pushHistory(before, t('history.delete'));
     // Niets meer om te selecteren (of de rij is niet te tonen): selectie leeg,
     // niet blijven wijzen naar een verwijderde rij.
     if (!nextId || !useAppStore.getState().revealItem(nextId)) useAppStore.setState({ activeItemId: null, activeRow: -1 });
@@ -184,7 +181,7 @@ export function createTreeActions({ items, byId, fullByParent, foldParents, rule
   /** Eén rij open/dicht vanuit de boom (pijltje, ←/→), en het raster bijsturen. */
   // De selectie in het raster volgt al in de store (toggleCollapse →
   // keepSelectionAfterFold): hier niet nog eens.
-  const toggleFold = (id: string) => toggleCollapse(id);
+  const toggleFold = (id: string) => { void runCommand('row.setCollapsed', { id, on: !byId.get(id)?.isCollapsed }); };
 
   return {
     runMove,

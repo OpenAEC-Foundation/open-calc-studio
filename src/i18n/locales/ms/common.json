@@ -942,6 +942,7 @@
       "ifcxSchema": "Skema IFCX",
       "ifcxSchemaOwn": "Versi Calc ini",
       "ifcxSchemaConflict": "Fail ini menyatakan dua versi skema: {{used}} dan {{other}}. Calc menggunakan {{used}}.",
+      "commandFailed": "Tidak berjaya: {{why}}",
       "ifcxSchemaNewer": "Fail ini menggunakan versi skema yang lebih baharu daripada versi Calc ini. Mungkin tidak semua kandungannya kelihatan.",
       "noImporter": "Tiada pengimport ditemui untuk fail .{{extension}}",
       "openFailed": "Tidak dapat membuka fail: {{error}}",

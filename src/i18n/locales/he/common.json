@@ -944,6 +944,7 @@
       "ifcxSchema": "סכמת IFCX",
       "ifcxSchemaOwn": "גרסת Calc זו",
       "ifcxSchemaConflict": "קובץ זה מציין שתי גרסאות סכמה: {{used}} ו-{{other}}. Calc משתמש בגרסה {{used}}.",
+      "commandFailed": "הפעולה לא הצליחה: {{why}}",
       "ifcxSchemaNewer": "קובץ זה משתמש בגרסת סכמה חדשה יותר מגרסת Calc זו. ייתכן שלא כל התוכן יוצג.",
       "noImporter": "לא נמצא מייבא לקובצי .{{extension}}",
       "openFailed": "לא ניתן לפתוח את הקובץ: {{error}}",

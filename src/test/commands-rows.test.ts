@@ -56,10 +56,19 @@ describe('row.add', () => {
     expect([loose.total, blank]).toEqual([3, { id: blank.id }]);
   });
 
+  it('puts a row before another one, and says so when the place is unusual', async () => {
+    const { walls, wall, door } = await estimate();
+    const { rows: [added], note } = await run('row.add', { parentId: walls, beforeId: wall, rows: [{ kind: 'resource' }] });
+    expect(children(walls)).toEqual([added.id, wall, door]);
+    expect(note).toContain('usually it goes in an item');
+    expect(await run('row.add', { parentId: walls, beforeId: door, rows: [{ kind: 'item' }] })).not.toHaveProperty('note');
+    expect(await refused('row.add', { parentId: walls, beforeId: door, afterId: wall, rows: [{ kind: 'item' }] })).toContain('not both');
+  });
+
   it('refuses a row in the wrong place, and then adds nothing at all', async () => {
     const { walls, wall, roof } = await estimate();
     expect(await refused('row.add', { rows: [{ kind: 'resource' }] })).toContain('top level');
-    expect(await refused('row.add', { parentId: walls, rows: [{ kind: 'item' }, { kind: 'resource' }] })).toContain('resource');
+    expect(await refused('row.add', { parentId: wall, rows: [{ kind: 'resource' }, { kind: 'item' }] })).toContain('kind item');
     expect(await refused('row.add', { parentId: roof, afterId: wall, rows: [{ kind: 'item' }] })).toContain('not right below');
     expect(await refused('row.add', { parentId: walls, rows: [{ kind: 'item' }, { kind: 'item', values: { norm: 1 } }] })).toContain('has no norm');
     expect(await refused('row.add', { parentId: 'nope', rows: [{ kind: 'item' }] })).toContain('row.list has the ids');
@@ -244,17 +253,17 @@ describe('row.move and row.remove', () => {
     expect(await refused('row.move', { ids: [walls], targetId: wall, position: 'before' })).toContain('target');
     expect(await refused('row.move', { ids: [wall], targetId: wall, position: 'before' })).toContain('target');
     expect(await refused('row.move', { ids: [labour], targetId: roof, position: 'after' })).toContain('top level');
-    expect(await refused('row.move', { ids: [labour], targetId: roof, position: 'last' })).toContain('resource');
+    expect(await refused('row.move', { ids: [wall], targetId: door, position: 'last' })).toContain('kind item');
     expect(await refused('row.move', { ids: [door], targetId: labour, position: 'last' })).toContain('item');
   });
 
-  it('does not hide a row in a variant by moving it', async () => {
-    const { walls, door, roof, wall } = await estimate();
+  it('says so when a row counts in fewer variants after a move', async () => {
+    const { door, roof, wall } = await estimate();
     store().setSchedule({ branchesEnabled: true, branches: [{ id: 'main', name: 'Main', parentId: null }, { id: 'b', name: 'B', parentId: 'main' }] } as never);
     store().setItems(store().items.map(entry => entry.id === roof || entry.id === wall ? { ...entry, branchId: 'b' } : entry));
-    expect(await refused('row.move', { ids: [door], targetId: roof, position: 'last' })).toContain('variant.assignRows');
-    await run('row.move', { ids: [wall], targetId: roof, position: 'last' });
-    expect([children(walls), children(roof)]).toEqual([[door], [wall]]);
+    expect((await run('row.move', { ids: [door], targetId: roof, position: 'last' })).note).toContain('only counts in variant b');
+    expect(await run('row.move', { ids: [wall], targetId: roof, position: 'last' })).toEqual({ ids: [wall] });
+    expect(children(roof)).toEqual([door, wall]);
   });
 
   it('removes rows with what is below them', async () => {
@@ -262,6 +271,54 @@ describe('row.move and row.remove', () => {
     expect(await run('row.remove', { ids: [wall, labour] })).toEqual({ removedIds: [wall, labour, bricks] });
     expect(children(walls)).toEqual([door]);
     expect(await refused('row.remove', { ids: [door, 'nope'] })).toContain('nope');
+  });
+});
+
+describe('row.indent and row.outdent', () => {
+  it('changes the level, keeps the order and answers with what moved', async () => {
+    const { walls, wall, labour, bricks, door, roof } = await estimate();
+    expect(await run('row.outdent', { ids: [labour, bricks] })).toEqual({ movedIds: [labour, bricks] });
+    expect(children(walls)).toEqual([wall, labour, bricks, door]);
+    expect(store().undoStack).toHaveLength(2);
+    expect(await run('row.indent', { ids: [labour, bricks] })).toEqual({ movedIds: [labour, bricks] });
+    expect(children(wall)).toEqual([labour, bricks]);
+    const { undoStack } = store();
+    expect(await run('row.indent', { ids: [walls] })).toEqual({ movedIds: [] });
+    expect(await run('row.outdent', { ids: [roof] })).toEqual({ movedIds: [] });
+    expect(store().undoStack).toBe(undoStack);
+  });
+});
+
+describe('edit.copy, edit.cut and edit.paste', () => {
+  it('copies rows with what is below them, and leaves the estimate alone until it pastes', async () => {
+    const { walls, wall, door, roof } = await estimate();
+    const { undoStack } = store();
+    expect((await execute('edit.copy', { ids: [wall] })).changed).toBe(false);
+    expect(store().undoStack).toBe(undoStack);
+    const { ids } = await run('edit.paste', { atId: roof });
+    expect(ids).toHaveLength(3);
+    expect(children(roof)).toEqual([ids[0]]);
+    expect(item(ids[0])).toMatchObject({ description: 'Brick wall', total: item(wall).total });
+    expect(children(walls)).toEqual([wall, door]);
+    expect(store().undoStack).toHaveLength(2);
+    expect(modified()).toBe(true);
+  });
+  it('moves what was cut, and only then', async () => {
+    const { walls, wall, labour, bricks, door, roof } = await estimate();
+    await run('edit.cut', { ids: [wall] });
+    expect(children(walls)).toEqual([wall, door]);
+    expect(await run('edit.paste', { atId: roof })).toEqual({ ids: [wall, labour, bricks] });
+    expect([children(walls), children(roof)]).toEqual([[door], [wall]]);
+    expect(await refused('edit.paste', { atId: roof })).toContain('nothing to paste');
+  });
+  it('keeps the row that the person is on', async () => {
+    const { walls, wall, door, roof } = await estimate();
+    store().revealItem(door);
+    await run('edit.copy', { ids: [wall] });
+    await run('edit.paste', { atId: wall });
+    expect(store().activeItemId).toBe(door);
+    expect(store().getGridRows()[store().activeRow].id).toBe(door);
+    expect([children(walls)[0], children(walls)[2], children(roof)]).toEqual([wall, door, []]);
   });
 });
 

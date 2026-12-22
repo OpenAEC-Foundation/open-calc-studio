@@ -32,6 +32,9 @@ Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do 
 |---|---|---|
 | `edit.undo` |  | Take the last change of the rows back. Labour rates, currency and variants go with it. Project text, drawings and spreadsheets do not (sheet.undo). |
 | `edit.redo` |  | Do the change again that edit.undo took back. |
+| `edit.copy` | ids | Copy rows, with everything below them, for edit.paste. They go to the clipboard of the app, in place of what the person had there, not to the one of the computer. |
+| `edit.cut` | ids | Cut rows, with everything below them: edit.paste moves them, also to another estimate. They stay where they are until then. |
+| `edit.paste` | atId? | Paste the rows of edit.copy or edit.cut at the nearest place where they can be: after a row, or in it. Returns the ids. |
 
 ## row
 
@@ -39,11 +42,13 @@ Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do 
 |---|---|---|
 | `row.list` | parentId?, kind?, search?, limit?, offset? | Read rows of the estimate, in order: chapters, items, resources and text. markup.list has the markups. With variants also the rows that are not on the screen (variantId). Amounts are without VAT. |
 | `row.get` | id | Read one row with everything in it, also its notes and measurement lines. |
-| `row.add` | rows, parentId?, afterId? | Add rows, with everything below them, in one step. An item is a line of the estimate with a quantity, a unit and a price (begrotingspost). A resource is the labour, material or equipment that an item is made of. A controlItem (bewakingspost) keeps resources together inside an item. A chapter holds chapters or items, an item holds resources and control items; text and blankLine go in any of these. Returns the ids and totals in the same shape. |
+| `row.add` | rows, parentId?, afterId?, beforeId? | Add rows, with everything below them, in one step. An item is a line of the estimate with a quantity, a unit and a price (begrotingspost). A resource is the labour, material or equipment that an item is made of. A controlItem (bewakingspost) keeps resources together inside an item. A chapter holds chapters or items, an item holds resources and control items; text and blankLine go in any of these. Returns the ids and totals in the same shape. |
 | `row.set` | id, values | Fill in fields of a row; the others stay. Returns the row. |
 | `row.setMany` | rows | Fill in fields of several rows at once: all of them or, when one is wrong, none. Returns the rows. |
 | `row.remove` | ids | Remove rows with everything below them. |
 | `row.move` | ids, targetId, position | Move rows, with everything below them, before or after another row, or into it as the first or last one. |
+| `row.indent` | ids | Put rows one level deeper: at the end of the row before them, when that one can hold rows. Others stay where they are. Returns the ids of those that moved. |
+| `row.outdent` | ids | Put rows one level higher: right after the row they are in. Returns the ids of those that moved. |
 | `row.setMeasurementLines` | id, lines | Set the measurement lines of an item: count × length × width × height, where an empty one does not count. A text is a calculation such as "=10*3.5". The quantity of the item becomes their sum, and resources that had the same quantity follow. Takes the place of a link to another source. An empty list removes the lines and keeps the quantity. |
 | `row.show` | id | Go to a row in the grid: open what it is in and select it. |
 | `row.setArticle` | id, articleId | Let a resource take the code, description, unit, kind and price of an article from library.search. priceUpdate.preview compares the price from then on. Its quantity stays. |
@@ -98,6 +103,7 @@ Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do 
 | `variant.list` |  | The variants of the estimate, which one is on the screen and whether variants are on. |
 | `variant.setEnabled` | on | Turn variants on or off. Off keeps them, and shows and counts all rows. |
 | `variant.add` | name, parentId? | Add a variant, on top of another one: it counts the rows of that one and its own (variant.assignRows). For this instead of that, make two variants and put each in its own. Returns the id. Variants have to be on. |
+| `variant.addOptionSet` | name, options | Add a choice in one step: a variant with this name, and on top of it a variant for every option. Turns variants on when they are off. Returns the ids. |
 | `variant.rename` | id, name | Rename a variant. |
 | `variant.remove` | id | Remove a variant and the variants on top of it. Their rows go to the variant below. |
 | `variant.activate` | id? | Show and count one variant with what is below it; without id all rows of all variants together. |
