@@ -1,12 +1,14 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
 import { companionChannelName, type CompanionSnapshot } from '@/services/workspaces/companion';
-import { PdfViewer } from '@/components/viewers/PdfViewer';
+import { LoadFailureBoundary } from '@/components/common/LoadFailureBoundary';
 import { QuantityOriginCard } from '@/components/common/QuantityOriginCard';
 import { changeLanguage } from '@/i18n/config';
 import { applyTheme } from '@/components/settings/SettingsDialog';
 import { uiText } from '@/i18n/uiText';
+
+const PdfViewer = lazy(() => import('@/components/viewers/PdfViewer').then(m => ({ default: m.PdfViewer })));
 
 export function CompanionWindow({ id }: { id: string }) {
   useTranslation();
@@ -54,6 +56,6 @@ export function CompanionWindow({ id }: { id: string }) {
       <span role="status">{connected ? uiText('companion.connected', 'Connected') : uiText('companion.disconnected', 'Disconnected — showing the last received data')}</span>
       <button className="oa-button" aria-pressed={view === 'drawing'} onClick={() => setView('drawing')}>{uiText('companion.drawing', 'PDF drawing')}</button><button className="oa-button" aria-pressed={view === 'origin'} onClick={() => setView('origin')}>{uiText('origin.title', 'Quantity origin')}</button>
     </header>
-    {!loaded ? <p role="status">{uiText('companion.waiting', 'Waiting for the main window…')}</p> : view === 'drawing' ? <PdfViewer readOnly /> : <div className="companion-origin">{item ? <QuantityOriginCard item={item} allowNavigate={false} /> : <p>{uiText('companion.select', 'Select an estimate row in the main window.')}</p>}</div>}
+    {!loaded ? <p role="status">{uiText('companion.waiting', 'Waiting for the main window…')}</p> : view === 'drawing' ? <LoadFailureBoundary onClose={() => setView('origin')}><Suspense fallback={<p role="status">…</p>}><PdfViewer readOnly /></Suspense></LoadFailureBoundary> : <div className="companion-origin">{item ? <QuantityOriginCard item={item} allowNavigate={false} /> : <p>{uiText('companion.select', 'Select an estimate row in the main window.')}</p>}</div>}
   </div>;
 }

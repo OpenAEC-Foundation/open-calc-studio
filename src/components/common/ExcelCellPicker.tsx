@@ -76,7 +76,7 @@ export default function ExcelCellPicker({ open, initialLink, onSelect, onCancel 
         setActiveSheet(sheet);
       }
     } catch (e) {
-      if (seq === loadSeq.current) setError(String(e));
+      if (seq === loadSeq.current) setError(e instanceof Error ? e.message : String(e));
     } finally {
       if (seq === loadSeq.current) setLoading(false);
     }
@@ -143,7 +143,7 @@ export default function ExcelCellPicker({ open, initialLink, onSelect, onCancel 
         setActiveSheet(result.sheetNames[0]);
       }
     } catch (err) {
-      if (seq === loadSeq.current) setError(String(err));
+      if (seq === loadSeq.current) setError(err instanceof Error ? err.message : String(err));
     } finally {
       if (seq === loadSeq.current) setLoading(false);
     }

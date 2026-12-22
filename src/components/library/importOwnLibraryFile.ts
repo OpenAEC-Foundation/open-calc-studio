@@ -1,7 +1,7 @@
 // Read a price-list file, ask for its columns when it is a table, and keep it
 // as an own price library (#104). One path for the library dialog and
 // Backstage → Import → Price library.
-import { prepareOwnLibrary, readOwnLibraryTable, type PreparedOwnLibrary } from '@/services/pricing/ownLibraryImport';
+import { prepareOwnLibrary, prepareOwnLibraryFromTable, readOwnLibraryTable, type PreparedOwnLibrary } from '@/services/pricing/ownLibraryImport';
 import { rememberLibraryMapping } from '@/services/pricing/libraryColumnMappings';
 import { installOwnLibrary } from '@/services/pricing/installOwnLibrary';
 import { askLibraryColumnMapping } from './askLibraryColumnMapping';
@@ -21,11 +21,13 @@ export async function importOwnLibraryFile(file: File, { updateId }: { updateId?
   const binary = !/\.(json|csv|tsv|txt|xml|bmecat|zsx)$/i.test(file.name);
   const { content, table } = await withReadingFile(file.name, async () => {
     const content = binary ? new Uint8Array(await file.arrayBuffer()) : await file.text();
-    return { content, table: readOwnLibraryTable(file.name, content) };
+    return { content, table: await readOwnLibraryTable(file.name, content) };
   });
   const columnMapping = table ? await askLibraryColumnMapping(table) : undefined;
   if (columnMapping === null) return null;
-  const prepared = await withReadingFile(file.name, () => prepareOwnLibrary(file.name, content, { updateId, columnMapping }));
+  const prepared = await withReadingFile(file.name, () => table
+    ? prepareOwnLibraryFromTable(table, file.name, { updateId, columnMapping })
+    : prepareOwnLibrary(file.name, content, { updateId, columnMapping }));
   if (!await installOwnLibrary(prepared, { askReplace: updateId === undefined })) return null;
   if (table && columnMapping) rememberLibraryMapping(table.headers, columnMapping);
   return prepared;

@@ -38,6 +38,7 @@ import { generateReport } from "../../services/report/reportGenerator";
 import type { ReportView } from "../../state/slices/uiSlice";
 import type { RibbonCommandId } from "./ribbonCommands";
 import { reportShowsSettlementMarks } from "../../services/project/settlementMarks";
+import { isLoadFailure, loadFailureText } from "@/utils/loadFailure";
 import { countryHasProjectDocuments, isProjectDocumentView, PROJECT_DOCUMENT_VIEWS, type ProjectDocumentView } from "../../services/report/projectDocumentViews";
 import { useMenuKeyboard } from "../../hooks/useMenuKeyboard";
 
@@ -113,7 +114,7 @@ export default function RapportageTab() {
       const { exportInschrijfstaat } = await import('@/services/export/inschrijfstaatExporter');
       await exportInschrijfstaat(schedule, items);
     } catch (err) {
-      alert(`${t("rapportage.excelExportFailed")}: ${err}`);
+      alert(`${t("rapportage.excelExportFailed")}: ${isLoadFailure(err) ? loadFailureText(err) : err}`);
     }
   };
 

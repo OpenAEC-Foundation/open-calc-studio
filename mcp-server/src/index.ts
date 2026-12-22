@@ -42,7 +42,8 @@ import { exportOnlv } from '../../src/services/export/onlvExporter';
 import { exportCuf } from '../../src/services/exporters/cufExporter';
 import { exportTradxml } from '../../src/services/exporters/tradxmlExporter';
 import { exportRsx } from '../../src/services/exporters/rsxExporter';
-import { parseCsv, parseXlsxTabular, autoDetectMapping, buildFromMapping, summarizeCells, TARGET_FIELDS, type ColumnMapping, type TabularData } from '../../src/services/importers/genericTabularImporter';
+import { parseCsv, autoDetectMapping, buildFromMapping, summarizeCells, TARGET_FIELDS, type ColumnMapping, type TabularData } from '../../src/services/importers/genericTabularImporter';
+import { parseXlsxTabular } from '../../src/services/importers/workbookReader';
 import { applyTypedCellValues } from '../../src/state/slices/subSheetSlice';
 import type { CostItem, PriceRounding } from '../../src/types/costModel';
 

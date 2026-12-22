@@ -1,10 +1,11 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as XLSX from 'xlsx';
 import i18next from '@/i18n/config';
 import { useAppStore } from '@/state/appStore';
 import type { CostItem } from '@/types/costModel';
+import { loadWorkbookReader } from '@/services/importers/loadWorkbookReader';
 
 const files = vi.hoisted(() => new Map<string, Uint8Array>());
 vi.mock('@tauri-apps/plugin-fs', () => ({
@@ -28,6 +29,9 @@ vi.mock('@/services/excel/excelLinkService', async (importOriginal) => {
     },
   };
 });
+
+// De Excel-bibliotheek wordt pas bij gebruik geladen; de tests hangen niet af van hoe lang dat duurt.
+beforeAll(() => loadWorkbookReader(), 60_000);
 
 const { updateAllExcelLinks, pickerCellValue, parseExcelFile } = await import('@/services/excel/excelLinkService');
 const { default: HomeTab } = await import('@/components/ribbon/HomeTab');
@@ -108,7 +112,9 @@ describe('Excel-koppeling verversen in het lint (knownbug 84)', () => {
     await act(async () => { button!.click(); });
     // Tijdens het lezen past de gebruiker de omschrijving aan.
     s().updateItem(post, 'description', 'Nieuw');
-    await act(async () => { release(); await new Promise((r) => setTimeout(r, 0)); });
+    await act(async () => { release(); });
+    // De melding komt als laatste, als alles is verwerkt.
+    await vi.waitFor(async () => { await act(async () => {}); expect(window.alert).toHaveBeenCalled(); });
 
     const item = s().items.find((i) => i.id === post)!;
     expect(item.quantity).toBe(42);

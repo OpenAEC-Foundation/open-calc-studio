@@ -88,6 +88,11 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
   V/A/N/F "Verr." en was hij zo smal dat je alleen "V…" zag. De kop staat nu
   voluit, in elke taal, en de kolom is standaard breed genoeg.
 
+- **De app start sneller:** het deel dat Excel-bestanden leest en schrijft, zit
+  niet meer in het opstartscript en wordt opgehaald als de app even stil is. Het
+  pictogram is een klein bestand geworden. Staat er een nieuwe versie online
+  terwijl de pagina open was, dan zegt Excel, 3D of de pdf-weergave dat je moet
+  opslaan en herladen, en blijft de begroting staan.
 - **Kostenrecept, reparaties:** na **Varianten als begrotingsvarianten
   zetten** haalt Ongedaan maken nu ook de gemaakte varianten weg. Een * staat
   nu ook bij referentieprijzen uit de prijsbibliotheek en bij arbeidsnormen uit

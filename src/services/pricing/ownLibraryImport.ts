@@ -5,7 +5,8 @@
 // are the same as for the built-in libraries.
 import type { ResourceLibraryItem, ResourceType } from '@/types/costModel';
 import { uiText } from '@/i18n/uiText';
-import { decodeCsvText, parseCsv, parseXlsxTabular, autoDetectMapping, type TabularData } from '@/services/importers/genericTabularImporter';
+import { decodeCsvText, parseCsv, autoDetectMapping, type TabularData } from '@/services/importers/genericTabularImporter';
+import { loadWorkbookReader } from '@/services/importers/loadWorkbookReader';
 import { importBmecat } from '@/services/importers/bmecatImporter';
 import { importZsx } from '@/services/importers/zsxImporter';
 import { bc3PriceList, decodeBc3 } from '@/services/importers/bc3Importer';
@@ -36,18 +37,23 @@ export const LIBRARY_COLUMN_FIELDS = ['ignore', 'code', 'description', 'unit', '
 export type LibraryColumnField = typeof LIBRARY_COLUMN_FIELDS[number];
 export type LibraryColumnMapping = LibraryColumnField[];
 
+const isExcel = (fileName: string) => /\.xlsx?$/i.test(fileName);
+
 /**
  * Parse once for a column preview; JSON, BC3, BMEcat and ZSX do not need a
  * mapping. Other XML is read as a table of its repeating element (#203).
  */
-export function readOwnLibraryTable(fileName: string, content: string | ArrayBuffer | Uint8Array): TabularData | null {
+export async function readOwnLibraryTable(fileName: string, content: string | ArrayBuffer | Uint8Array): Promise<TabularData | null> {
+  if (!isExcel(fileName)) return readTextTable(fileName, content);
+  if (typeof content === 'string') throw invalid('expected a binary Excel file.');
+  return (await loadWorkbookReader()).parseXlsxTabular(content, fileName);
+}
+
+/** The tables that are text: read without the Excel library, so without waiting for it. */
+function readTextTable(fileName: string, content: string | ArrayBuffer | Uint8Array): TabularData | null {
   if (/\.xml$/i.test(fileName)) {
     const xml = typeof content === 'string' ? content : new TextDecoder().decode(content);
     return xmlKind(xml) === 'records' ? xmlRecordTable(xml, fileName) : null;
-  }
-  if (/\.xlsx?$/i.test(fileName)) {
-    if (typeof content === 'string') throw invalid('expected a binary Excel file.');
-    return parseXlsxTabular(content, fileName);
   }
   if (/\.(csv|tsv|txt)$/i.test(fileName)) return parseCsv(typeof content === 'string' ? content : decodeCsvText(content), fileName);
   return null;
@@ -344,7 +350,20 @@ function originOf(ext: string, text: () => string): OwnLibraryOrigin {
   return xmlOrigin(content);
 }
 
-/** Read a file into an own library. Throws a message for the user on a bad file. */
+/** `prepareOwnLibrary` for any file, also Excel: that is read first, by a part of the app that is loaded on demand. */
+export async function prepareOwnLibraryFile(fileName: string, content: string | ArrayBuffer | Uint8Array, options: PrepareOptions = {}): Promise<PreparedOwnLibrary> {
+  if (!isExcel(fileName) || (options.format ?? 'table') !== 'table') return prepareOwnLibrary(fileName, content, options);
+  await loadWorkbookReader(); // Outside the catch: a failed download is not a bad file.
+  let table: TabularData | null;
+  try {
+    table = await readOwnLibraryTable(fileName, content);
+  } catch (e) {
+    throw e instanceof OwnLibraryFileError ? e : invalid(e instanceof Error ? e.message : String(e));
+  }
+  return prepareOwnLibraryFromTable(table!, fileName, options);
+}
+
+/** Read a file into an own library. Throws a message for the user on a bad file. Not for Excel: see `prepareOwnLibraryFile`. */
 export function prepareOwnLibrary(fileName: string, content: string | ArrayBuffer | Uint8Array, options: PrepareOptions = {}): PreparedOwnLibrary {
   const ext = (fileName.match(/\.([^.\\/]+)$/)?.[1] ?? '').toLowerCase();
   const asText = () => typeof content === 'string' ? content : new TextDecoder().decode(content);
@@ -353,7 +372,7 @@ export function prepareOwnLibrary(fileName: string, content: string | ArrayBuffe
   let warnings: string[] = [];
   try {
     if (origin === 'table') {
-      const table = readOwnLibraryTable(fileName, content) ?? (ext === 'xml' ? null : xmlRecordTable(asText(), fileName));
+      const table = readTextTable(fileName, content) ?? (ext === 'xml' || isExcel(fileName) ? null : xmlRecordTable(asText(), fileName));
       if (!table) throw invalid('Unsupported table format.');
       draft = fromTable(table, fileName, options.columnMapping);
     } else if (origin === 'bmecat') {

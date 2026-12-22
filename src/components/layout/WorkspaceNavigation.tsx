@@ -4,7 +4,7 @@ import { useAppStore } from '@/state/appStore';
 import { localStore } from '@/utils/browserStorage';
 import type { ContentTab } from '@/state/slices/uiSlice';
 import { uiText } from '@/i18n/uiText';
-import appIcon from '@/assets/app-icon.svg';
+import appIcon from '@/assets/app-icon-192.png';
 import { useBudgetReview } from '@/components/review/useBudgetReview';
 
 /** The views of the column; also the views the help search can point at (`nav.<key>`, issue #148). */
