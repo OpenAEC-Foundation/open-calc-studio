@@ -87,11 +87,14 @@ describe('dropped work in the terms (issue #46)', () => {
     const quantity = () => host.querySelector<HTMLInputElement>('.exec-order-quantity')!;
     expect(quantity().placeholder).toBe('6');
     expect(quantity().closest('td')!.nextElementSibling).toMatchObject({ textContent: 'm²', title: 'van 10 m²' });
-    const type = (value: string) => act(async () => {
-      quantity().focus();
-      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(quantity(), value);
-      quantity().dispatchEvent(new Event('input', { bubbles: true }));
-    }).then(() => act(async () => quantity().blur()));
+    const type = async (value: string) => {
+      await act(async () => {
+        quantity().focus();
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(quantity(), value);
+        quantity().dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      await act(async () => quantity().blur());
+    };
     const tick = () => host.querySelector<HTMLInputElement>('.exec-order-agreed input[type="checkbox"]')!;
     await act(async () => tick().click());
     // Ticked long after the term ended: the day falls in that term, so it counts here.
