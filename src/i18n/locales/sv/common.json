@@ -422,7 +422,13 @@
     "explain": "Skapa varianter som ett git-träd. Varje rad i kalkylen kan tilldelas en variant. Dubbelklicka på ett namn för att byta namn.",
     "empty": "Inga varianter ännu. Klicka nedan för att skapa ”main”.",
     "createMain": "+ Skapa huvudgren",
-    "assign": "Tilldela variant (inklusive underordnade rader)"
+    "assign": "Tilldela variant (inklusive underordnade rader)",
+    "incorporate": "Välj",
+    "incorporateTitle": "Ta med detta alternativ i kalkylen: dess rader flyttas till main och de andra alternativen i samma uppsättning tas bort med sina rader.",
+    "incorporateConfirm": "Ta med '{{name}}' i kalkylen? Rader som flyttas till main: {{moved}}.",
+    "incorporateDiscard": "Tas bort med sina rader: {{names}}. Borttagna rader: {{deleted}}.",
+    "incorporateUndo": "Du kan ångra med Ctrl+Z.",
+    "incorporateUndoLabel": "Ta med alternativ i kalkylen"
   },
   "projectInfo": {
     "title": "Projektuppgifter",

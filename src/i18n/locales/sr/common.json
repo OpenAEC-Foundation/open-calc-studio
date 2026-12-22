@@ -422,7 +422,13 @@
     "explain": "Правите варијанте као стабло у git-у. Сваки ред предрачуна може се доделити варијанти. Двоклик на назив га преименује.",
     "empty": "Још нема варијанти. Кликните испод да направите „main“.",
     "createMain": "+ Направи главну грану",
-    "assign": "Додели варијанти (укључујући подређене редове)"
+    "assign": "Додели варијанти (укључујући подређене редове)",
+    "incorporate": "Prihvati",
+    "incorporateTitle": "Prihvati ovu opciju u predmer: njeni redovi idu u main, a ostale opcije istog skupa uklanjaju se sa svojim redovima.",
+    "incorporateConfirm": "Prihvatiti '{{name}}' u predmer? Redovi koji idu u main: {{moved}}.",
+    "incorporateDiscard": "Uklonjeno sa redovima: {{names}}. Obrisani redovi: {{deleted}}.",
+    "incorporateUndo": "Možete poništiti sa Ctrl+Z.",
+    "incorporateUndoLabel": "Prihvati opciju u predmer"
   },
   "projectInfo": {
     "title": "Подаци о пројекту",

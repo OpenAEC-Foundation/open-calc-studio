@@ -159,6 +159,7 @@ export const commands = [
   ['variant.addOptionSet', 'Add a choice in one step: a variant with this name, and on top of it a variant for every option. Turns variants on when they are off. Returns the ids.', { name, options: some(name) }, changes],
   ['variant.rename', 'Rename a variant.', { id: text, name }, changes],
   ['variant.remove', 'Remove a variant and the variants on top of it. Their rows go to the variant below.', id, changes],
+  ['variant.incorporate', 'Make an option final: its rows, and those of the choice it is in, go to the main variant, and the other options of that choice are removed with their rows. Not for a variant with options on top of it: add one of those. A variant directly on main leaves the other variants alone.', id, changes],
   ['variant.activate', 'Show and count one variant with what is below it; without id all rows of all variants together.', { id: optional(text) }, changes],
   ['variant.assignRows', 'Put rows, with everything below them, in a variant. "main" puts them in all variants.', { variantId: text, rowIds: some(text) }, changes],
   ['changes.setTracking', 'Mark changed cells from now on; off stops and clears the marks.', on, changes],

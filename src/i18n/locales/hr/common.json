@@ -422,7 +422,13 @@
     "explain": "Izradite varijante poput git stabla. Svaki redak troškovnika može se dodijeliti varijanti. Dvoklikom na naziv preimenujete ga.",
     "empty": "Još nema varijanti. Kliknite ispod za izradu 'main'.",
     "createMain": "+ Izradi glavnu granu",
-    "assign": "Dodijeli varijanti (uključujući podređene retke)"
+    "assign": "Dodijeli varijanti (uključujući podređene retke)",
+    "incorporate": "Prihvati",
+    "incorporateTitle": "Prihvati ovu opciju u troškovnik: njezini redovi idu u main, a ostale opcije istog skupa uklanjaju se s redovima.",
+    "incorporateConfirm": "Prihvatiti '{{name}}' u troškovnik? Redovi koji idu u main: {{moved}}.",
+    "incorporateDiscard": "Uklonjeno s redovima: {{names}}. Izbrisani redovi: {{deleted}}.",
+    "incorporateUndo": "Možete poništiti s Ctrl+Z.",
+    "incorporateUndoLabel": "Prihvati opciju u troškovnik"
   },
   "projectInfo": {
     "title": "Podaci o projektu",

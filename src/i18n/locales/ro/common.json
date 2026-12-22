@@ -423,7 +423,13 @@
     "explain": "Creați variante ca într-un arbore git. Fiecare rând din deviz poate fi atribuit unei variante. Faceți dublu clic pe un nume pentru a-l redenumi.",
     "empty": "Încă nu există variante. Faceți clic mai jos pentru a crea „main”.",
     "createMain": "+ Creare ramură principală",
-    "assign": "Atribuie variantei (inclusiv rândurile subordonate)"
+    "assign": "Atribuie variantei (inclusiv rândurile subordonate)",
+    "incorporate": "Adoptă",
+    "incorporateTitle": "Adoptă această opțiune în deviz: rândurile ei trec în main, iar celelalte opțiuni din același set sunt eliminate cu rândurile lor.",
+    "incorporateConfirm": "Adopți '{{name}}' în deviz? Rânduri care trec în main: {{moved}}.",
+    "incorporateDiscard": "Eliminate cu rândurile lor: {{names}}. Rânduri șterse: {{deleted}}.",
+    "incorporateUndo": "Poți anula cu Ctrl+Z.",
+    "incorporateUndoLabel": "Adoptă opțiunea în deviz"
   },
   "projectInfo": {
     "title": "Date proiect",

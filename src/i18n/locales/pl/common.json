@@ -424,7 +424,13 @@
     "explain": "Twórz warianty jak drzewo w git. Każdy wiersz kosztorysu można przypisać do wariantu. Kliknij dwukrotnie nazwę, aby ją zmienić.",
     "empty": "Brak wariantów. Kliknij poniżej, aby utworzyć „main”.",
     "createMain": "+ Utwórz gałąź główną",
-    "assign": "Przypisz do wariantu (wraz z wierszami podrzędnymi)"
+    "assign": "Przypisz do wariantu (wraz z wierszami podrzędnymi)",
+    "incorporate": "Przyjmij",
+    "incorporateTitle": "Przyjmij tę opcję do kosztorysu: jej wiersze przechodzą do main, a pozostałe opcje z tego samego zestawu są usuwane wraz z wierszami.",
+    "incorporateConfirm": "Przyjąć '{{name}}' do kosztorysu? Wiersze przenoszone do main: {{moved}}.",
+    "incorporateDiscard": "Usuwane wraz z wierszami: {{names}}. Usunięte wiersze: {{deleted}}.",
+    "incorporateUndo": "Możesz cofnąć za pomocą Ctrl+Z.",
+    "incorporateUndoLabel": "Przyjmij opcję do kosztorysu"
   },
   "projectInfo": {
     "title": "Dane projektu",

@@ -424,7 +424,13 @@
     "explain": "Vytvárajte varianty ako strom v gite. Každý riadok rozpočtu možno priradiť k variantu. Dvojklikom na názov ho premenujete.",
     "empty": "Zatiaľ žiadne varianty. Kliknutím nižšie vytvoríte „main“.",
     "createMain": "+ Vytvoriť hlavnú vetvu",
-    "assign": "Priradiť k variantu (vrátane podradených riadkov)"
+    "assign": "Priradiť k variantu (vrátane podradených riadkov)",
+    "incorporate": "Prijať",
+    "incorporateTitle": "Prijať túto možnosť do rozpočtu: jej riadky prejdú do main a ostatné možnosti tej istej sady sa odstránia aj s riadkami.",
+    "incorporateConfirm": "Prijať '{{name}}' do rozpočtu? Riadky presunuté do main: {{moved}}.",
+    "incorporateDiscard": "Odstránené aj s riadkami: {{names}}. Zmazané riadky: {{deleted}}.",
+    "incorporateUndo": "Späť sa dá vrátiť pomocou Ctrl+Z.",
+    "incorporateUndoLabel": "Prijať možnosť do rozpočtu"
   },
   "projectInfo": {
     "title": "Údaje projektu",

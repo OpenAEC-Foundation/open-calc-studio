@@ -422,7 +422,13 @@
     "explain": "Crie variantes como uma árvore git. Cada linha do orçamento pode ser atribuída a uma variante. Faça duplo clique num nome para o mudar.",
     "empty": "Ainda não há variantes. Clique abaixo para criar «main».",
     "createMain": "+ Criar ramo principal",
-    "assign": "Atribuir à variante (incluindo linhas subordinadas)"
+    "assign": "Atribuir à variante (incluindo linhas subordinadas)",
+    "incorporate": "Adotar",
+    "incorporateTitle": "Adotar esta opção no orçamento: as suas linhas passam para main e as outras opções do mesmo conjunto são removidas com as suas linhas.",
+    "incorporateConfirm": "Adotar '{{name}}' no orçamento? Linhas que passam para main: {{moved}}.",
+    "incorporateDiscard": "Removidas com as suas linhas: {{names}}. Linhas eliminadas: {{deleted}}.",
+    "incorporateUndo": "Pode anular com Ctrl+Z.",
+    "incorporateUndoLabel": "Adotar opção no orçamento"
   },
   "projectInfo": {
     "title": "Dados da obra",

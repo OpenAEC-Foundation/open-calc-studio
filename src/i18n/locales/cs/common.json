@@ -424,7 +424,13 @@
     "explain": "Vytvářejte varianty jako strom v gitu. Každý řádek rozpočtu lze přiřadit k variantě. Dvojklikem na název jej přejmenujete.",
     "empty": "Zatím žádné varianty. Kliknutím níže vytvoříte „main“.",
     "createMain": "+ Vytvořit hlavní větev",
-    "assign": "Přiřadit k variantě (včetně podřízených řádků)"
+    "assign": "Přiřadit k variantě (včetně podřízených řádků)",
+    "incorporate": "Přijmout",
+    "incorporateTitle": "Přijmout tuto možnost do rozpočtu: její řádky přejdou do main a ostatní možnosti stejné sady se odstraní i s řádky.",
+    "incorporateConfirm": "Přijmout '{{name}}' do rozpočtu? Řádky přesunuté do main: {{moved}}.",
+    "incorporateDiscard": "Odstraněno i s řádky: {{names}}. Smazané řádky: {{deleted}}.",
+    "incorporateUndo": "Vrátit zpět lze pomocí Ctrl+Z.",
+    "incorporateUndoLabel": "Přijmout možnost do rozpočtu"
   },
   "projectInfo": {
     "title": "Údaje projektu",

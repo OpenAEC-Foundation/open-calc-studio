@@ -422,7 +422,13 @@
     "explain": "Tengeneza matoleo kama mti wa git. Kila safu katika makadirio inaweza kupangiwa toleo. Bofya mara mbili kwenye jina ili kulibadilisha.",
     "empty": "Bado hakuna matoleo. Bofya hapa chini kutengeneza 'main'.",
     "createMain": "+ Tengeneza tawi kuu",
-    "assign": "Weka kwenye mbadala (pamoja na safu mlalo ndogo)"
+    "assign": "Weka kwenye mbadala (pamoja na safu mlalo ndogo)",
+    "incorporate": "Kubali",
+    "incorporateTitle": "Weka chaguo hili kwenye makadirio: safu zake zinahamia main, na machaguo mengine ya seti hiyo hiyo yanaondolewa pamoja na safu zao.",
+    "incorporateConfirm": "Weka '{{name}}' kwenye makadirio? Safu zinazohamia main: {{moved}}.",
+    "incorporateDiscard": "Yanaondolewa pamoja na safu zao: {{names}}. Safu zilizofutwa: {{deleted}}.",
+    "incorporateUndo": "Unaweza kutendua kwa Ctrl+Z.",
+    "incorporateUndoLabel": "Weka chaguo kwenye makadirio"
   },
   "projectInfo": {
     "title": "Maelezo ya mradi",
