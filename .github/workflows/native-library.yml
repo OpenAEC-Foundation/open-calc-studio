@@ -51,6 +51,12 @@ jobs:
           npm run build
       - name: Test C ABI metadata
         run: cargo test --manifest-path src-tauri/Cargo.toml --lib native_library::tests --features tauri/custom-protocol
+      - name: Test the key for programs outside the app (issue 236)
+        run: cargo test --manifest-path src-tauri/Cargo.toml --lib local_key::tests --features tauri/custom-protocol
+      - name: Test that the REST API asks for the key (issue 236)
+        run: cargo test --manifest-path src-tauri/Cargo.toml --lib api::tests --features tauri/custom-protocol
+      - name: Test that the WebSocket bridge asks for the key (issue 236)
+        run: cargo test --manifest-path src-tauri/Cargo.toml --lib ws_bridge::tests --features tauri/custom-protocol
       - name: Test account configuration
         run: cargo test --manifest-path src-tauri/Cargo.toml --lib accounts::config_tests --features tauri/custom-protocol
       - name: Test quotation VAT regressions
