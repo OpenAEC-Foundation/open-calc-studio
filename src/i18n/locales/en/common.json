@@ -835,7 +835,7 @@
       "ownNotFound": "The own library to update is no longer on this computer.",
       "looksLikePriceList": "This looks like a price list: codes and prices, no quantities.",
       "importAsLibrary": "Import as price library instead",
-      "ownNotPriceXml": "Open Calc Studio cannot read this XML file as a price list: it has no list of articles in a format we know. Is it an estimate (CUF, GAEB, RSX, …)? Open it with Import → New estimate. Is it a price list from a supplier? Send it to us with Send Feedback, so we can add the format.",
+      "ownNotPriceXml": "Open Calc Studio cannot read this XML file as a price list: it has no list of articles in a format we know. Is it an estimate (CUF, GAEB, RSX, …)? Open it with Import → New estimate. Is it a price list from a supplier? Email it to info@open-aec.com, so we can add the format.",
       "ownBc3NoConcepts": "no ~C records found; is this a BC3 file?",
       "ownBc3Negative": "Left out because the price is negative ({{n}}): {{codes}}",
       "ownBc3Unpriced": "Imported without a price because the price in the file is 0 ({{n}}): {{codes}}",

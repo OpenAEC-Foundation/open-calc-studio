@@ -121,7 +121,7 @@ describe('import a library file', () => {
 
   it('says an estimate XML is not a price list, instead of "no resources"', () => {
     const cuf = '<?xml version="1.0"?><CUF><Begroting><Post><Omschrijving>Metselwerk</Omschrijving></Post></Begroting></CUF>';
-    expect(() => prepareOwnLibrary('begroting.xml', cuf)).toThrow('Open Calc Studio cannot read this XML file as a price list: it has no list of articles in a format we know. Is it an estimate (CUF, GAEB, RSX, …)? Open it with Import → New estimate. Is it a price list from a supplier? Send it to us with Send Feedback, so we can add the format.');
+    expect(() => prepareOwnLibrary('begroting.xml', cuf)).toThrow('Open Calc Studio cannot read this XML file as a price list: it has no list of articles in a format we know. Is it an estimate (CUF, GAEB, RSX, …)? Open it with Import → New estimate. Is it a price list from a supplier? Email it to info@open-aec.com, so we can add the format.');
   });
 
   // #203: a builders' merchant's own article export, in no format we know.
