@@ -68,12 +68,12 @@ describe('meer- en minderwerk (issue #46)', () => {
     expect(levelOf(open, sampleItems())).toMatchObject({ variations: 0, sumAfter: 8400 });
   });
 
-  it('extra work as a bare amount is billed by the share filled in on the order; without one it is billed whole', () => {
+  it('extra work as a bare amount is billed by the share filled in on the order; without one nothing is billed', () => {
     const later = (id: string, number: number, periodEnd: string) => ({ id, number, description: '', periodEnd, quantities: {} });
     const terms: ExecutionData = { terms: [{ ...oneTerm.terms[0], quantities: { a: 40 } }, later('t2', 2, '2026-11-30'), later('t3', 3, '2026-12-31')] };
     const data = setVariations(terms, [order({ amount: 1000, approvedOn: '2026-10-15' })]);
     const billed = (of: ExecutionData, termId: string) => levelOf(of, sampleItems(), termId).orderValues[0].toDate;
-    expect(billed(data, 't1')).toBe(1000);
+    expect(billed(data, 't1')).toBe(0);
     const half = setOrderShare(data, 't1', 'v1', 0.5);
     expect(levelOf(half, sampleItems())).toMatchObject({ variations: 1000, sumAfter: 9400, toDate: 2900, variationWork: 500 });
     // A term without a share of its own goes by the one before it.
@@ -82,8 +82,8 @@ describe('meer- en minderwerk (issue #46)', () => {
     expect([billed(done, 't1'), billed(done, 't2'), billed(done, 't3')]).toEqual([500, 500, 1000]);
     // The stand of today is the one of the latest term.
     expect(contractLevel(done, null, buildExecutionStatement(sampleItems(), done, null), agreed.contractSum).orderValues[0].toDate).toBe(1000);
-    // Taken away it is billed whole again; a file keeps it; a locked term does not change.
-    expect(billed(setOrderShare(half, 't1', 'v1', null), 't1')).toBe(1000);
+    // Taken away nothing is billed again; a file keeps it; a locked term does not change.
+    expect(billed(setOrderShare(half, 't1', 'v1', null), 't1')).toBe(0);
     expect(setOrderShare(half, 't1', 'v1', null).terms[0]).not.toHaveProperty('orderShares');
     expect(readExecution(JSON.parse(JSON.stringify(half))).terms[0].orderShares).toEqual({ v1: 0.5 });
     const locked = lockTerm(half, 't1', sampleItems(), agreed, '2026-11-01');
@@ -94,17 +94,17 @@ describe('meer- en minderwerk (issue #46)', () => {
     expect(billed(less, 't1')).toBe(-430);
   });
 
-  it('work added without an order spreads the sum over more work, and is listed', () => {
+  it('work added without an order is not in the contract: it counts for nothing, and is listed', () => {
     const data = layBaseline({ terms: [{ ...oneTerm.terms[0], quantities: { a: 40 } }] }, buildExecutionStatement(sampleItems(), { terms: [] }, null), 8400, '2026-10-01');
     expect(data.baseline).toMatchObject({ date: '2026-10-01', contractSum: 8400, directTotal: 7000 });
-    // Chapter 90 comes in without an order: it is contract work, 8400 over 8000.
+    // Chapter 90 comes in without an order: the contract stays what it was, 8400 over 7000.
     const later = setTermQuantities(data, 't1', { c: 5 });
-    expect(levelOf(later, sampleItems(true))).toMatchObject({ factor: 1.05, sumAfter: 8400 });
-    expect(levelOf(later, sampleItems(true)).toDate).toBeCloseTo(2625);
+    expect(levelOf(later, sampleItems(true))).toMatchObject({ factor: 1.2, sumAfter: 8400 });
+    expect(levelOf(later, sampleItems(true)).toDate).toBeCloseTo(2400);
     expect(contractDeviations(later, buildExecutionStatement(sampleItems(true), later, 't1'))).toEqual([
       { id: 'c', code: '90.10', description: 'Extra wand', unit: 'm²', before: null, after: 10, gone: false, priceChanged: true },
     ]);
-    // In an order the post is no deviation, and the contract work has its factor back.
+    // In an order the post is no deviation.
     const ordered = setVariations(later, [order({ chapterId: 'h2' })]);
     expect(contractDeviations(ordered, buildExecutionStatement(sampleItems(true), ordered, 't1'))).toEqual([]);
     expect(levelOf(ordered, sampleItems(true)).factor).toBeCloseTo(1.2);
@@ -156,12 +156,12 @@ describe('meer- en minderwerk (issue #46)', () => {
     const rows = buildExecutionStatement(items, oneTerm, 't1').rows;
     const agreedOrder = agreeOrder(order({ chapterId: 'h2' }), '2026-10-15', rows, 1.2);
     expect(agreedOrder).toMatchObject({ approvedOn: '2026-10-15', amount: 1200 });
-    // The chapter doubles afterwards: the amount stays, the work is billed in step with it.
+    // The chapter doubles afterwards: the amount stays, and what was done still counts for what it was worth that day.
     const bigger = recalculateItems(items.map(item => (item.id === 'c' ? { ...item, quantity: 20 } : item)));
     const level = levelOf(setVariations(oneTerm, [agreedOrder]), bigger);
     expect(level.variations).toBe(1200);
-    expect(level.variationWork).toBeCloseTo(300);
-    expect(level.toDate).toBeCloseTo(2700);
+    expect(level.variationWork).toBeCloseTo(600);
+    expect(level.toDate).toBeCloseTo(3000);
     // Taken back, it lets go of the amount again.
     expect(agreeOrder(agreedOrder, '', rows, 1.2)).toEqual(order({ chapterId: 'h2' }));
     // A price typed by hand stays when it is agreed, and when that is taken back.
@@ -173,7 +173,7 @@ describe('meer- en minderwerk (issue #46)', () => {
   it('an order counts from the term its day of agreement falls in', () => {
     const items = sampleItems(true);
     const two: ExecutionData = {
-      terms: [oneTerm.terms[0], { id: 't2', number: 2, description: '', periodEnd: '2026-11-30', quantities: {} }],
+      terms: [oneTerm.terms[0], { id: 't2', number: 2, description: '', periodEnd: '2026-11-30', quantities: {}, orderShares: { v2: 1 } }],
       variations: [order({ chapterId: 'h2', approvedOn: '2026-11-05' }), order({ id: 'v2', number: 'MW-02', amount: 300, approvedOn: '2026-11-10' })],
     };
     expect(levelOf(two, items, 't1')).toMatchObject({ variations: 0, excluded: ['h2'] });
@@ -195,9 +195,15 @@ describe('meer- en minderwerk (issue #46)', () => {
     expect(countsFrom(two, order({ amount: 5 }))).toBeNull();
   });
 
-  it('an agreed order whose chapter is gone is billed as an amount', () => {
+  it('an agreed order whose chapter is gone goes on as an amount, and what a locked term billed stays billed', () => {
     const data = setVariations({ terms: [{ ...oneTerm.terms[0], quantities: { a: 40 } }] }, [order({ chapterId: 'gone', amount: 500, approvedOn: '2026-10-15' })]);
-    expect(levelOf(data, sampleItems())).toMatchObject({ variations: 500, toDate: 2900, variationWork: 500 });
+    expect(levelOf(data, sampleItems())).toMatchObject({ variations: 500, toDate: 2400, variationWork: 0 });
+    expect(levelOf(setOrderShare(data, 't1', 'v1', 1), sampleItems())).toMatchObject({ variations: 500, toDate: 2900, variationWork: 500 });
+    // Half of the wall was billed on term 1, 600 of 1200. Then chapter 90 is deleted: term 2 takes nothing back.
+    const two = setVariations({ terms: [oneTerm.terms[0], { id: 't2', number: 2, description: '', periodEnd: '2026-11-30', quantities: {} }] }, [order({ chapterId: 'h2', amount: 1200, approvedOn: '2026-10-15' })]);
+    const locked = lockTerm(two, 't1', sampleItems(true), agreed, '2026-11-01');
+    expect(levelOf(locked, sampleItems(), 't2').orderValues[0].toDate).toBeCloseTo(600);
+    expect(levelOf(setOrderShare(locked, 't2', 'v1', 1), sampleItems(), 't2').orderValues[0].toDate).toBe(1200);
   });
 
   it('an order on a chapter inside the chapter of another order counts its work once', () => {
@@ -458,9 +464,9 @@ describe('meer- en minderwerk (issue #46)', () => {
     });
   });
 
-  it('extra work without prices is billed at once for the amount agreed', () => {
+  it('extra work without prices is billed by the share filled in on the order', () => {
     const items = recalculateItems(sampleItems(true).map(item => (item.id === 'c' ? { ...item, materialPrice: 0, unitPrice: 0 } : item)));
-    const data = setVariations(oneTerm, [order({ chapterId: 'h2', amount: 600, approvedOn: '2026-10-15' })]);
+    const data = setOrderShare(setVariations(oneTerm, [order({ chapterId: 'h2', amount: 600, approvedOn: '2026-10-15' })]), 't1', 'v1', 1);
     const level = levelOf(data, items);
     expect(level.sumAfter).toBeCloseTo(9000);
     expect(level.toDate).toBeCloseTo(2400 + 600);
@@ -491,7 +497,7 @@ describe('meer- en minderwerk (issue #46)', () => {
   it('the lines of the progress report at contract level add up to its totals', () => {
     const items = sampleItems(true);
     const data: ExecutionData = {
-      terms: [{ ...oneTerm.terms[0], quantities: { a: 40, b: 2, c: 5 } }, { id: 't2', number: 2, description: '', periodEnd: '2026-11-30', quantities: { a: 10 } }],
+      terms: [{ ...oneTerm.terms[0], quantities: { a: 40, b: 2, c: 5 }, orderShares: { v2: 1 } }, { id: 't2', number: 2, description: '', periodEnd: '2026-11-30', quantities: { a: 10 } }],
       variations: [
         order({ chapterId: 'h2', amount: 1500, approvedOn: '2026-11-05' }), order({ id: 'v2', number: 'MW-02', description: 'Los', amount: 300, approvedOn: '2026-10-10' }),
         order({ id: 'v3', number: 'MW-03', less: true, droppedId: 'b', amount: -1900, approvedOn: '2026-11-06' }),
@@ -516,7 +522,7 @@ describe('meer- en minderwerk (issue #46)', () => {
   it('an order changed after it was billed puts the difference in the next term', () => {
     const items = sampleItems();
     const two: ExecutionData = {
-      terms: [{ ...oneTerm.terms[0], quantities: { a: 40 } }, { id: 't2', number: 2, description: '', periodEnd: '2026-11-30', quantities: {} }],
+      terms: [{ ...oneTerm.terms[0], quantities: { a: 40 }, orderShares: { v1: 1 } }, { id: 't2', number: 2, description: '', periodEnd: '2026-11-30', quantities: {} }],
       variations: [order({ amount: 5000, approvedOn: '2026-10-10' })],
     };
     const later = setVariations(lockTerm(two, 't1', items, agreed, '2026-11-01'), [order({ amount: 6000, approvedOn: '2026-10-10' })]);

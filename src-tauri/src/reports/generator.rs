@@ -1124,6 +1124,25 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
         }
     }
 
+    // Meer- en minderwerk met akkoord, onder het totaal van de begroting (#46).
+    if show_staart || has_total_col {
+        for (index, (label, amount, strong)) in request.contract_change_lines().into_iter().enumerate() {
+            if index == 0 {
+                flowables.push(Box::new(Spacer::from_mm(3.0)));
+            }
+            flowables.push(Box::new(Paragraph::new(
+                &format!("{}: {}", label, nf.currency(amount)),
+                ParagraphStyle {
+                    font_size: Pt(if strong { 9.0 } else { 8.0 }),
+                    leading: Pt(if strong { 12.0 } else { 11.0 }),
+                    bold: strong,
+                    space_after: Pt(1.0),
+                    ..Default::default()
+                },
+            )));
+        }
+    }
+
     // Build PDF
     doc.build_to_bytes(flowables).map_err(|e| e.to_string())
 }

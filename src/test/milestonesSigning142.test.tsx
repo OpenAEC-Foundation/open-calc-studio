@@ -10,7 +10,7 @@ import i18next from '@/i18n/config';
 import { getReportContext } from '@/i18n/reportI18n';
 import { makeCostItem } from '@/services/importers/core';
 import { hasContractInfo, readContractInfo } from '@/services/contract/contractInfo';
-import { lockTerm, readExecution, reachMilestone, setMilestones, setSettleBy } from '@/services/execution/executionStatement';
+import { lockTerm, readExecution, reachMilestone, setMilestones, setOrderShare, setSettleBy } from '@/services/execution/executionStatement';
 import { paymentTermsOf } from '@/services/execution/paymentTerms';
 import { handleApiExport } from '@/services/mcp/apiExports';
 import { generatePrintHtml } from '@/services/print/printService';
@@ -127,7 +127,8 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     await type(inputs(0)[0], 'Bij opdracht');
     await type(inputs(0)[1], '10%', 'Enter');
     // Amounts are taken of the contract sum of 8400.
-    expect(inputs(0)[2].value.replace(/\s/g, ' ')).toBe('€ 840,00');
+    // Enter goes on to the amount, which shows without its currency while you are in it.
+    expect([document.activeElement === inputs(0)[2], inputs(0)[2].value]).toEqual([true, '840,00']);
     expect(text(rows()[0].querySelector('.exec-unit'))).toBe('%');
     expect(left()).toEqual(['Nog te verdelen', '90%', '€ 7.560,00']);
     await act(async () => button('Mijlpaal toevoegen').click());
@@ -246,7 +247,11 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
   it('extra work with a chapter of its own is paid by its progress next to milestones, so its posts stay in the colour of what is paid', async () => {
     const data = { ...reached, variations: [{ id: 'v1', number: 'MW-01', description: 'Beton', chapterId: 'h1', amount: 1000, approvedOn: twoTerms.terms[1].periodEnd! }] };
     await act(async () => s().setSchedule({ execution: data }));
-    expect([...node.querySelectorAll('tr[data-row]')].map(row => row.classList.contains('exec-progress-only'))).toEqual([false, false, false]);
+    // They stand with the order, folded out.
+    await act(async () => node.querySelector<HTMLButtonElement>('tbody.exec-order .exec-item-more')!.click());
+    const posts = [...node.querySelectorAll('tbody.exec-order tr')].slice(1);
+    expect(posts.length).toBeGreaterThan(0);
+    expect(posts.some(row => row.classList.contains('exec-progress-only'))).toBe(false);
   });
 
   it('locking asks first when the milestones are not 100% together, and settles how the client pays', async () => {
@@ -272,7 +277,8 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
   });
 
   it('next to milestones agreed extra work is billed too: the panel never says there is nothing to pay', async () => {
-    const data = { ...reachMilestone(reached, 'm3', null), variations: [{ id: 'v1', number: 'MW-01', description: 'Extra raam', amount: 1850, approvedOn: twoTerms.terms[1].periodEnd! }] };
+    const base = { ...reachMilestone(reached, 'm3', null), variations: [{ id: 'v1', number: 'MW-01', description: 'Extra raam', amount: 1850, approvedOn: twoTerms.terms[1].periodEnd! }] };
+    const data = setOrderShare(base, twoTerms.terms[1].id, 'v1', 1);
     await act(async () => s().setSchedule({ execution: data }));
     expect(line('Deze termijn')).toBe('Deze termijn€ 1.850,00');
   });
@@ -340,8 +346,12 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     await act(async () => [...node.querySelectorAll<HTMLButtonElement>('.exec-panel button')].find(b => b.textContent === 'Termijnstaat openen')!.click());
     expect(s()).toMatchObject({ reportTermId: 't1', reportView: 'termijnstaat', activeContentTab: 'rapport' });
     const lockButton = () => node.querySelectorAll<HTMLButtonElement>('.exec-panel-actions button')[1];
+    // On top, whether the amounts still move: provisional, or the day the term was locked.
+    const status = () => text(node.querySelector('.exec-answer > .exec-panel-status'));
+    expect(status()).toBe('Voorlopig, bedragen kunnen nog wijzigen.');
     expect(lockButton().textContent).toBe('Vastzetten');
     await act(async () => lockButton().click());
+    expect(status()).toMatch(/^Vastgezet op \d{1,2} \S+ \d{4}\. De cijfers blijven zoals ze toen waren\.$/);
     expect(execution().terms.map(term => !!term.locked)).toEqual([true, false]);
     expect(lockButton().textContent).toBe('Openzetten');
     vi.spyOn(window, 'confirm').mockReturnValue(true);

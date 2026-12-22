@@ -6,7 +6,7 @@
 import { getReportContext, type ReportContext } from '@/i18n/reportI18n';
 import type { ProgressReport, ProgressReportAmounts, ProgressReportRow } from '@/services/execution/progressReport';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
-import { PROGRESS_REPORT_COLUMNS, progressTermLine, quantityFormatters } from '@/services/print/progressReportHtml';
+import { PROGRESS_REPORT_COLUMNS, progressRowName, progressTermLine, quantityFormatters } from '@/services/print/progressReportHtml';
 import { PROGRESS_REPORT_VIEW, progressReportFor } from '@/services/print/progressReportRequest';
 import type { CostItem, CostSchedule } from '@/types/costModel';
 
@@ -44,12 +44,14 @@ export function progressReportSheet(report: ProgressReport, ctx: ReportContext, 
   rows.push(PROGRESS_REPORT_COLUMNS.map(column => t(column.labelKey)));
   for (const row of report.rows) {
     // Excel has no indent without cell styles; two spaces per level reads the same.
-    rows.push([row.code, `${'  '.repeat(row.depth)}${row.description}`, ...figures(row)]);
+    rows.push([row.code, `${'  '.repeat(row.depth)}${progressRowName(row, t)}`, ...figures(row)]);
     for (const line of row.lines ?? []) rows.push(['', `${'  '.repeat(row.depth + 1)}${qty.line(line)}`, null, line.value, row.unit ?? null, null, null, null, null]);
   }
   const contractLabel = t(report.variations ? 'certificate.contractSumAfter' : 'totals.contractSumExclVat');
   const totalLabel = report.level === 'contract' ? contractLabel : t('progress.totalDirect');
   rows.push(['', totalLabel, ...figures(report.totals)]);
+  if (report.orders.length > 0) rows.push(['', t('certificate.variations')]);
+  for (const row of report.orders) rows.push([row.code, progressRowName(row, t), ...figures(row)]);
   if (report.contractTotals) rows.push(['', contractLabel, ...figures(report.contractTotals)]);
   const lastFigureRow = rows.length - 1;
   rows.push([]);

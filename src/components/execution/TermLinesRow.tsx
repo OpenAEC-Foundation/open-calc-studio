@@ -1,4 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { formatDecimals, formatNumberForEdit, parseLocaleNumber } from '@/utils/formatting';
 import { lineValue, measurementSum, newMeasurementLine } from '@/services/measurement/measurementLines';
@@ -51,8 +52,8 @@ const LineField: React.FC<{
       onBlur={commit}
       onKeyDown={(e) => {
         const history = historyKey(e);
-        if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); if (commit()) moveInColumn(e.currentTarget, 1); }
-        else if (e.key === 'ArrowUp') { e.preventDefault(); if (commit()) moveInColumn(e.currentTarget, -1); }
+        if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); const field = e.currentTarget; if (flushSync(commit)) moveInColumn(field, 1); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); const field = e.currentTarget; if (flushSync(commit)) moveInColumn(field, -1); }
         else if (e.key === 'Escape') { setText(value); setInvalid(false); }
         else if (isSaveKey(e)) commit();
         else if (history && text === value) { e.preventDefault(); stepHistory(history); }

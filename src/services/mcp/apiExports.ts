@@ -8,6 +8,7 @@
  * getalnotatie in de rapporttaal); IFC gebruikt dezelfde generator als de
  * lint-knop "IFC".
  */
+import { contractDocument } from '@/services/execution/contractChanges';
 import { useAppStore } from '@/state/appStore';
 import { getReportRequestLocale } from '@/i18n/reportI18n';
 import { generateIfcCostFile } from '@/services/ifc/ifcCostGenerator';
@@ -61,7 +62,7 @@ export async function exportPdf(data: Record<string, unknown>): Promise<string> 
   // grid en statusbalk). Rust toont bij "alleen hoofdstuktotalen" (schedule.
   // reportChapterTotalsOnly) alleen de hoofdstukken, maar rekent de staart
   // over alle regels, zoals de app.
-  const reportItems = variantCalculatedItems(items, schedule);
+  const { items: reportItems, changes } = contractDocument(reportView, variantCalculatedItems(items, schedule), schedule);
   const request = {
     schedule,
     items: reportItems,
@@ -69,6 +70,7 @@ export async function exportPdf(data: Record<string, unknown>): Promise<string> 
     measurementSheet: measurementSheetFor(reportView, reportItems, schedule),
     progressReport: progressReportFor(reportView, reportItems, schedule),
     paymentCertificate: paymentCertificateFor(reportView, reportItems, schedule),
+    contractChanges: changes,
     projectDocument: await projectDocumentFor(reportView, reportItems, schedule),
     pageSize: (data.pageSize as string) || store.pageSize,
     pageOrientation: (data.pageOrientation as string) || store.pageOrientation,

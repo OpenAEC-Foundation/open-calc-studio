@@ -1,7 +1,11 @@
-import React, { useEffect, useState } from 'react';
-import { historyKey, isSaveKey, stepHistory } from './entryKeys';
+import React, { useLayoutEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { entryRowsOf, historyKey, isSaveKey, moveToField, stepHistory } from './entryKeys';
 
-/** A field that stores its text when you leave it or press Enter; Escape puts back what was there. */
+/**
+ * A field that stores its text when you leave it or press Enter; Escape puts back what was there.
+ * On the row of an order or a milestone Enter also goes to the next field, and Shift+Enter to the one before.
+ */
 export const Field: React.FC<{
   value: string;
   label: string;
@@ -18,11 +22,15 @@ export const Field: React.FC<{
   const [focused, setFocused] = useState(false);
   // After a commit the field shows what is stored, which may be nothing new or not exactly what was typed.
   const [commits, setCommits] = useState(0);
-  useEffect(() => { setText(value); setInvalid(false); }, [value, commits]);
-  const commit = () => {
-    if (text === value) return;
-    if (onCommit(text)) setCommits(count => count + 1);
+  // Before anything else happens: Enter leaves the field right after, and that must not store the text again.
+  useLayoutEffect(() => { setText(value); setInvalid(false); }, [value, commits]);
+  /** False when the text is refused. */
+  const commit = (): boolean => {
+    if (text === value) return true;
+    const stored = onCommit(text);
+    if (stored) setCommits(count => count + 1);
     else setInvalid(true);
+    return stored;
   };
   return (
     <input
@@ -37,7 +45,12 @@ export const Field: React.FC<{
       onBlur={() => { setFocused(false); commit(); }}
       onKeyDown={(e) => {
         const history = historyKey(e);
-        if (e.key === 'Enter' || isSaveKey(e)) commit();
+        // An Enter that picks a word (Japanese, Chinese) is not one to go on with.
+        if (e.key === 'Enter' && !e.nativeEvent.isComposing && entryRowsOf(e.currentTarget)) {
+          const field = e.currentTarget;
+          e.preventDefault();
+          if (flushSync(commit)) moveToField(field, e.shiftKey ? -1 : 1);
+        } else if (e.key === 'Enter' || isSaveKey(e)) commit();
         else if (e.key === 'Escape') { setText(value); setInvalid(false); }
         else if (history && text === value) { e.preventDefault(); stepHistory(history); }
       }}

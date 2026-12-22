@@ -563,7 +563,7 @@ describe('execution view', () => {
     await type(fields('share')[0], '40');
     expect(node.querySelector('.exec-warnings')).toBeNull();
     await act(async () => s().setItems(s().items.filter(item => item.id !== 'a')));
-    expect(node.querySelector('.exec-warnings')!.textContent).toContain('1 post(en) met geboekte hoeveelheden');
+    expect(node.querySelector('.exec-warnings')!.textContent).toContain('Posten die zonder opdracht afwijken');
     await act(async () => button('Nieuwe termijn').click());
     expect(node.textContent).not.toContain('Dit is een eerdere termijn');
     await pickTerm(0);

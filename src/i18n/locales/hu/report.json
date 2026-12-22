@@ -75,7 +75,8 @@
     "missing": "{{number}} rögzített mennyiségű tétel már nincs ebben a költségvetésben, és nem számít bele az összegekbe.",
     "none": "Még nincs részszámla. Hozzon létre egyet a Kivitelezés képernyőn.",
     "noPosts": "Ebben a költségvetésben még nincsenek tételek.",
-    "quantityDone": "Kész menny."
+    "quantityDone": "Kész menny.",
+    "omitted": "elmarad"
   },
   "certificate": {
     "valueToDate": "Az elvégzett munka értéke e részszámláig bezárólag",
@@ -94,7 +95,9 @@
     "contractSumAfter": "Vállalási ár a módosítások után",
     "variationsToDate": "Pót- és elmaradó munka e részszámláig bezárólag",
     "milestones": "Mérföldkövek",
-    "milestoneOpen": "még nem teljesült"
+    "milestoneOpen": "még nem teljesült",
+    "extraWork": "Pótmunka",
+    "omittedWork": "Elmaradó munka"
   },
   "measurements": {
     "count": "Db",

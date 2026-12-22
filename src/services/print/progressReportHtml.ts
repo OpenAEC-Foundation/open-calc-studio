@@ -69,6 +69,11 @@ export function progressTermLine(report: Pick<ProgressReport, 'termNumber' | 'te
   return [t('progress.term', { number: report.termNumber }), period, report.termName.trim()].filter(Boolean).join(' · ');
 }
 
+/** What a row is called: with behind it that it is extra work, less work, or dropped. */
+export function progressRowName(row: Pick<ProgressReportRow, 'description' | 'change' | 'omitted'>, t: ReportContext['t']): string {
+  return [row.description, row.change && t(row.change === 'less' ? 'certificate.omittedWork' : 'certificate.extraWork'), row.omitted && t('progress.omitted')].filter(Boolean).join(' · ');
+}
+
 export function progressReportRowsHtml(report: ProgressReport | null, ctx: ReportContext): string {
   const { t } = ctx;
   if (!report) return `<tr><td colspan="${COLS}" class="desc progress-empty">${escapeHtml(t('progress.none'))}</td></tr>`;
@@ -86,7 +91,7 @@ export function progressReportRowsHtml(report: ProgressReport | null, ctx: Repor
   for (const row of report.rows) {
     const indent = row.depth > 0 ? ` style="padding-left:${row.depth * 16}px"` : '';
     html += `<tr class="${row.kind === 'chapter' ? `chapter-row depth-${row.depth}` : 'progress-post'}">`
-      + `<td class="code">${escapeHtml(row.code)}</td><td class="desc"${indent}>${escapeHtml(row.description)}</td>${amounts(row)}</tr>`;
+      + `<td class="code">${escapeHtml(row.code)}</td><td class="desc"${indent}>${escapeHtml(progressRowName(row, t))}</td>${amounts(row)}</tr>`;
     // The measurement lines of this term, small under their post: where its quantity of the term comes from.
     for (const line of row.lines ?? []) {
       html += `<tr class="progress-line"><td></td><td class="desc" style="padding-left:${(row.depth + 1) * 16}px">${escapeHtml(qty.line(line))}</td><td></td>`
@@ -96,6 +101,9 @@ export function progressReportRowsHtml(report: ProgressReport | null, ctx: Repor
   const contractLabel = t(report.variations ? 'certificate.contractSumAfter' : 'totals.contractSumExclVat');
   const totalLabel = report.level === 'contract' ? contractLabel : t('progress.totalDirect');
   html += `<tr class="progress-total"><td></td><td class="desc">${escapeHtml(totalLabel)}</td>${amounts(report.totals)}</tr>`;
+  // Extra work stands apart from the work of the contract, at the amounts that were agreed.
+  if (report.orders.length > 0) html += `<tr class="progress-total progress-total--contract"><td></td><td colspan="${COLS - 1}" class="desc">${escapeHtml(t('certificate.variations'))}</td></tr>`;
+  for (const row of report.orders) html += `<tr class="progress-post"><td class="code">${escapeHtml(row.code)}</td><td class="desc">${escapeHtml(progressRowName(row, t))}</td>${amounts(row)}</tr>`;
   if (report.contractTotals) {
     html += `<tr class="progress-total progress-total--contract"><td></td><td class="desc">${escapeHtml(contractLabel)}</td>${amounts(report.contractTotals)}</tr>`;
   }

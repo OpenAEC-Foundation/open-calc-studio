@@ -75,7 +75,8 @@
     "missing": "数量が記録されている {{number}} 件の項目はこの見積に存在しなくなったため、金額に含まれません。",
     "none": "出来高がまだありません。「施工」で作成してください。",
     "noPosts": "この見積にはまだ項目がありません。",
-    "quantityDone": "出来高数量"
+    "quantityDone": "出来高数量",
+    "omitted": "取りやめ"
   },
   "certificate": {
     "valueToDate": "今回までの累計出来高金額",
@@ -94,7 +95,9 @@
     "contractSumAfter": "変更後の請負金額",
     "variationsToDate": "今回までの追加・減額工事",
     "milestones": "マイルストーン",
-    "milestoneOpen": "未達成"
+    "milestoneOpen": "未達成",
+    "extraWork": "追加工事",
+    "omittedWork": "減額工事"
   },
   "measurements": {
     "count": "個数",

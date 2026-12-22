@@ -502,6 +502,7 @@ const termLock = object<ExecutionLock>('termLock', {
     quantity: optional('quantity', real),
     price: optional('directUnitCost', real),
     amount: optional('directCosts', real),
+    inContract: optional('inContract', flag),
   })), []),
   missing: required('missingItems', integer, 0),
   factor: optional('contractFactor', real),
@@ -549,7 +550,16 @@ const projectExecution = whole<CostSchedule>()('openaec::calc::execution', 'exec
     posts: required('items', objectDictionary<ContractBaseline['posts'][string]>('item', 'contractBaselineItem', {
       quantity: required('quantity', real, 0),
       price: required('directUnitCost', real, 0),
+      code: optional('code', text),
+      description: optional('description', text),
+      unit: optional('unit', text),
+      under: optional('chapter', reference('item')),
     }), {}),
+    chapters: optional('chapters', objectDictionary<NonNullable<ContractBaseline['chapters']>[string]>('item', 'contractBaselineChapter', {
+      code: optional('code', text),
+      description: optional('description', text),
+      under: optional('chapter', reference('item')),
+    })),
   })),
   variations: optional('variationOrders', list(object<VariationOrder>('variationOrder', {
     id: required('id', text, ''),
@@ -563,6 +573,7 @@ const projectExecution = whole<CostSchedule>()('openaec::calc::execution', 'exec
     worth: optional('omittedItemValue', real),
     droppedQuantity: optional('omittedQuantity', real),
     droppedOf: optional('omittedItemQuantity', real),
+    prices: optional('agreedDirectUnitCosts', dictionary('item', 'directUnitCost', real)),
   }))),
 }));
 

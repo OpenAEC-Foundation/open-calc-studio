@@ -786,8 +786,14 @@ export interface ContractBaseline {
   contractSum: number;
   /** Direct costs of the contract work then: `contractSum / directTotal` turns direct costs into contract level. */
   directTotal: number;
-  /** Budgeted quantity and direct costs per unit of each post then, to see what changed since. */
-  posts: Record<string, { quantity: number; price: number }>;
+  /**
+   * Budgeted quantity and direct costs per unit of each post then: what the
+   * contract holds, also when the estimate changes after it. With its name and
+   * the chapter it was in, for when the post leaves the estimate.
+   */
+  posts: Record<string, { quantity: number; price: number; code?: string; description?: string; unit?: string; under?: string }>;
+  /** The chapters those posts were in, each with the one above it: a chapter that leaves the estimate comes back with its posts. */
+  chapters?: Record<string, { code?: string; description?: string; under?: string }>;
 }
 
 /** One variation order ("meerwerkopdracht"). */
@@ -815,8 +821,10 @@ export interface VariationOrder {
   less?: true;
   /** Less work: the row of the estimate that is dropped, a chapter or a post of the contract. Never next to `chapterId`. */
   droppedId?: string;
-  /** What that row was worth the day the client agreed, at contract level: it stays, also when the row changes or goes. */
+  /** What the work of the order (extra or dropped) was worth the day the client agreed, at contract level: it stays, also when the row changes or goes. */
   worth?: number;
+  /** Extra work: the direct costs per unit of its posts the day the client agreed. What is done is measured by those, so another price in the estimate bills nothing. */
+  prices?: Record<string, number>;
   /**
    * Less work that points at a post: how much of it is dropped, in its unit.
    * Unset while the order is open = everything that is not done yet; fixed the
@@ -944,6 +952,8 @@ export interface ExecutionLockRow {
   quantity?: number;
   price?: number;
   amount?: number;
+  /** Posts: whether the post is in the contract; unset in a term from before the contract was laid down. */
+  inContract?: boolean;
 }
 
 export interface ProjectInfo {

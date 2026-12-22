@@ -214,6 +214,7 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 .exec-quantity[aria-invalid="true"] { border-color: var(--oa-error); }
 .exec-quantity:disabled { color: var(--oa-text-disabled); }
 [data-oa-theme^="high-contrast"] .exec-quantity { border-color: var(--oa-border); }
+.exec-table .exec-quantity.exec-over, .exec-table .exec-quantity.exec-over:focus { color: var(--oa-warning); font-weight: var(--oa-weight-semibold); }
 .exec-over { color: var(--oa-warning); font-weight: var(--oa-weight-semibold); }
 
 /* The side panel of a term, in the place and the frame of Properties: its rules stand at the end of this file. */
@@ -313,20 +314,26 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 .oa-table.exec-table tr.exec-row-gone .exec-quantity::placeholder { color: transparent; }
 /* The note says which order dropped it: that one reads as it is. */
 .oa-table.exec-table tr.exec-row-gone .exec-chapter-note { display: inline-block; color: var(--oa-text-secondary); text-decoration: none; }
-/* Agreed by the client: the tick with its word, and the day. */
-.oa-table.exec-table td.exec-order-agreed { padding-block: 0; white-space: nowrap; }
-.exec-order-agreed > label { display: inline-flex; align-items: center; gap: 6px; height: 24px; margin: 0; vertical-align: middle; cursor: pointer; }
-.exec-order-agreed > label:has(:disabled) { cursor: default; }
+/* Agreed by the client, at the end of the name: the tick with its word, and once ticked the day. */
+.exec-order-agreed { display: inline-flex; align-items: center; flex-shrink: 0; gap: 6px; height: 24px; margin: 0; padding-inline-start: 6px; color: var(--oa-text-secondary); white-space: nowrap; cursor: pointer; }
+.exec-order-agreed:has(:disabled) { cursor: default; }
 .exec-order-agreed input[type="checkbox"] { width: 14px; height: 14px; margin: 0; accent-color: var(--oa-accent); }
-.exec-order-day { margin-inline-start: 8px; color: var(--oa-text-secondary); }
-.exec-order-agreed > .exec-variation-date { box-sizing: border-box; width: 112px; height: 20px; min-height: 0; margin-inline-start: 8px; padding: 0 2px; border-color: transparent; background: none; color: var(--oa-text-secondary); font-size: var(--oa-size-label); vertical-align: middle; }
-.exec-order-agreed > .exec-variation-date:hover { border-color: var(--oa-border-strong); }
-.exec-order-agreed > .exec-variation-date:focus { border-color: var(--oa-focus); background: var(--oa-raised); color: var(--oa-text); }
+.exec-order-day { flex-shrink: 0; margin-inline: 6px 4px; color: var(--oa-text-secondary); white-space: nowrap; }
+/* The amount of extra work, with the way to its lines in the estimate; worked out there it has the colour of a link. */
+.oa-table.exec-table td.exec-order-amount { position: relative; min-width: 116px; }
+.exec-order-amount .exec-quantity { color: var(--oa-text); }
+.exec-order-estimate { position: absolute; inset-block: 0; inset-inline-start: 0; display: grid; place-items: center; width: 24px; padding: 0; border: 0; background: none; color: var(--oa-text-secondary); cursor: pointer; }
+.exec-order-estimate.is-linked { color: var(--oa-accent-text); }
+.exec-order-estimate:hover { color: var(--oa-text); }
+.exec-order-estimate:focus-visible { outline: 2px solid var(--oa-focus); outline-offset: -2px; }
+.exec-order-estimate + .exec-quantity { padding-inline-start: 24px; }
+/* Room for a name before the tick and its day. */
+.oa-table.exec-table:has(tbody.exec-order) td.exec-description { min-width: 320px; }
 .exec-order-name > div { display: flex; align-items: center; }
 .exec-order-name .exec-item-more, .exec-order-space { flex-shrink: 0; width: 14px; margin-inline-end: 2px; }
-.exec-order-name .exec-quantity { flex: 1; }
+.exec-order-name .exec-quantity { flex: 1; min-width: 0; }
 .oa-table.exec-table td.exec-order-status { color: var(--oa-text-secondary); white-space: nowrap; }
-.exec-order.is-waiting .exec-quantity:not(:focus), .oa-table.exec-table .exec-order.is-waiting td { color: var(--oa-text-secondary); }
+.oa-table.exec-table .exec-order.is-waiting td { color: var(--oa-text-secondary); }
 /* Folded out, the row and its details are one block, on the band of a chapter row. */
 .oa-table.exec-table .exec-order.is-open > tr { background: var(--oa-hover); }
 .oa-table.exec-table tr.exec-order-more > td { padding: 6px 8px 8px 18px; border-inline-end-color: transparent; white-space: normal; }
@@ -334,7 +341,6 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 .exec-order-field { display: flex; align-items: center; gap: 8px; margin: 0; }
 .exec-order-field > .oa-field { width: auto; min-width: 0; font-size: var(--oa-size-label); }
 .exec-order-field > .exec-variation-work { max-width: 280px; }
-.exec-order-quantity { width: 72px; border-color: var(--oa-border-strong); text-align: end; }
 .oa-table.exec-table tr.exec-item-sum--waiting > td { color: var(--oa-text-secondary); font-weight: var(--oa-weight-regular); }
 .oa-table.exec-table tr.exec-orders-add > td, .oa-table.exec-table tr.exec-orders-deviations > td { padding-inline-start: 10px; white-space: normal; }
 .exec-orders-deviations .exec-deviations { padding-block: 4px; }
@@ -358,11 +364,8 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 .exec-row-remove { display: grid; place-items: center; flex-shrink: 0; width: 20px; height: 22px; padding: 0; border: 0; background: none; color: var(--oa-text-disabled); cursor: pointer; }
 .exec-row-remove:hover { color: var(--oa-text); }
 .exec-row-remove:focus-visible { outline: 2px solid var(--oa-focus); outline-offset: -2px; }
-/* The last row of a block: adding at the start, and at the end the words for the figures that stand in its columns. */
+/* The row under the last block: what can be added. */
 .exec-foot-line { display: flex; align-items: center; gap: 4px; }
-.exec-foot-line > span { margin-inline-start: auto; padding-inline-start: 12px; }
-/* Paying in milestones starts here too: after the orders, a little apart. */
-.exec-foot-line > .exec-milestones-start { margin-inline-start: 12px; }
 .exec-foot-line > .exec-add { margin-inline-start: -4px; }
 .oa-table.exec-table tr.exec-milestones-sum > td.exec-description, .oa-table.exec-table tr.exec-orders-add > td { padding-block: 0; }
 /* What the percentages of the milestones are of: over their column, quiet. */
@@ -373,47 +376,58 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 .exec-milestones-head .exec-milestones-stop:focus-visible { outline: 2px solid var(--oa-focus); outline-offset: -2px; }
 
 /* The side panel of a term (issue #46): the payment certificate as a finished statement, in the head and frame of
-   Properties. On top, on the ground of the app frame, the term and the amount to pay with its figures under it. Under
-   that the calculation, in the order it is made: the contract, the work up to this term, and what is paid of it. Each
-   group ends in its result, semibold under a rule; the last result is the amount on top and is closed off with the
-   double rule of a total (as Hours & markups does). The buttons are the foot of the panel and stay in view; the rest
-   scrolls above them when the window is too low. Nothing folds.
-   Room: 16px at both sides everywhere, every line as high as the next, and 7px between a rule and the text on either
-   side of it. All amounts stand on one right edge, in the numbers font. */
+   Properties. Every line of it is a name at the start and its figure at the end, on one right edge, in the numbers
+   font. On top, on a light ground, the term, whether its amounts still move, the amount to pay and where the contract
+   stands. Under that the calculation, in the order it is made: the contract, the work up to this term, and what is
+   paid of it. Each group ends in its result, semibold under a rule; the last result is the amount on top and is closed
+   off with the double rule of a total (as Hours & markups does). The buttons follow right under it; in a low window
+   they stay in view and the rest scrolls above them. Nothing folds.
+   Room: 16px at both sides, lines of 22px, and 6px or more between a rule and the text on either side of it. */
 .exec-panel { font-size: var(--oa-size-label); }
 .exec-panel p { margin: 0; }
-/* The head of the statement: the term at the start, what it comes to at the end, at the edge of the amounts. */
-.exec-answer { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; padding: 14px 16px; background: var(--oa-frame); border-bottom: 1px solid var(--oa-border); }
-/* The term as the heading of a panel, with its period and name under it, in full. */
-.exec-panel-term { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.right-panel-body.exec-panel-body { flex: 0 1 auto; }
+/* On a light ground, as the blocks of orders and milestones in the table: between the frame and the panel. */
+.exec-answer { padding: 12px 16px; background: color-mix(in srgb, var(--oa-frame) 50%, var(--oa-panel)); border-bottom: 1px solid var(--oa-border); }
+/* The term with its period and name on one line; a long name goes on under it, in full. */
+.exec-panel-term { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; }
 .exec-panel-term > strong { font: var(--oa-weight-medium) var(--oa-size-panel-heading) / 18px var(--oa-font-heading); letter-spacing: var(--oa-letter-spacing-heading); }
-.exec-panel-term > span { color: var(--oa-text-secondary); line-height: 16px; overflow-wrap: anywhere; }
-/* What it comes to: its name small above the one large figure of the sheet. */
-.exec-panel .exec-panel-pay { display: flex; flex-direction: column; align-items: flex-end; padding-top: 1px; line-height: 16px; color: var(--oa-text-secondary); white-space: nowrap; }
-.exec-panel-pay > strong { color: var(--oa-text); font-size: var(--oa-size-page-heading); font-weight: var(--oa-weight-semibold); line-height: 28px; }
-/* Under it, closed off from it by a rule: what it is without VAT, where the contract stands and how far the work is. */
-.exec-panel-excl { grid-column: 1 / -1; }
-.exec-panel-excl, .exec-panel-lines > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-block: 5px; line-height: 16px; }
-.exec-panel-pay + .exec-panel-excl { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--oa-border-strong); }
+.exec-panel-term > span { min-width: 0; color: var(--oa-text-secondary); line-height: 16px; overflow-wrap: anywhere; }
+.exec-panel-status { margin-top: 2px; line-height: 16px; }
+/* A line: the name, and its figure at the edge. */
+.exec-panel-pay, .exec-panel-excl, .exec-panel-lines > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-block: 3px; line-height: 16px; }
+.exec-panel-pay > strong, .exec-panel-excl > :last-child, .exec-panel-lines dd { flex-shrink: 0; font-family: var(--oa-font-numbers); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* What it comes to: the one large figure of the sheet, on the line of its name. */
+.exec-panel .exec-panel-pay { margin-top: 8px; padding-block: 0; font-size: var(--oa-size-body); font-weight: var(--oa-weight-semibold); }
+.exec-panel-pay > strong { font-size: var(--oa-size-page-heading); font-weight: var(--oa-weight-semibold); line-height: 28px; }
+/* What it is without VAT belongs to it. Where the contract stands and how far the work is come after a rule. */
+.exec-panel-excl > :first-child { color: var(--oa-text-secondary); }
+.exec-panel-pay + .exec-panel-excl:not(.exec-panel-net), .exec-panel-net + .exec-panel-excl { margin-top: 6px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--oa-border-strong) 32%, var(--oa-frame)); }
 .exec-panel .exec-panel-excl:last-child { padding-bottom: 0; }
-.exec-panel .exec-panel-excl.exec-over { color: var(--oa-warning); }
-.exec-panel-pay > strong, .exec-panel-excl > :last-child, .exec-panel-lines dd { font-family: var(--oa-font-numbers); font-variant-numeric: tabular-nums; white-space: nowrap; }
-/* The calculation, under a heading as Properties has them. */
-.exec-panel-calculation { padding: 14px 16px 18px; }
-.exec-panel .exec-panel-heading { margin: 0 0 7px; padding-bottom: 7px; border-bottom: 1px solid var(--oa-border); color: var(--oa-text-secondary); font: var(--oa-weight-medium) var(--oa-size-label) / 16px var(--oa-font-mono); letter-spacing: var(--oa-letter-spacing-mono-label); text-transform: uppercase; }
+[data-oa-theme^="high-contrast"] .exec-answer > .exec-panel-excl { border-color: var(--oa-border-strong); }
+.exec-panel .exec-panel-excl.exec-over, .exec-panel-excl.exec-over > :first-child { color: var(--oa-warning); }
+/* The calculation, under a plain heading as the blocks of Hours & markups have. */
+.exec-panel-calculation { padding: 12px 16px 16px; }
+.exec-panel .exec-panel-heading { margin: 0 0 4px; color: var(--oa-text); font: var(--oa-weight-semibold) var(--oa-size-body) / 18px var(--oa-font-body); }
 /* A group of lines; the next one stands apart from it, by the same room every time. */
 .exec-panel-lines { margin: 0; }
-.exec-panel-lines + .exec-panel-lines { margin-top: 12px; }
-.exec-panel-lines dt { min-width: 0; }
-.exec-panel-lines dt > span { margin-inline-start: 8px; color: var(--oa-text-secondary); font-family: var(--oa-font-numbers); font-variant-numeric: tabular-nums; }
+.exec-panel-lines + .exec-panel-lines { margin-top: 10px; }
+/* The percentage stands next to the amount it leads to, as in the columns of the certificate. */
+.exec-panel-lines dt { display: flex; flex: 1; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
+.exec-panel-lines dt > span { flex-shrink: 0; color: var(--oa-text-secondary); font-family: var(--oa-font-numbers); font-variant-numeric: tabular-nums; }
 .exec-panel-lines dd { margin: 0; }
 /* A result closes off what stands above it. */
-.exec-panel-lines > .exec-panel-strong { margin-top: 2px; padding-top: 7px; border-top: 1px solid var(--oa-border-strong); font-weight: var(--oa-weight-semibold); }
+.exec-panel-lines > .exec-panel-strong { margin-top: 3px; padding-top: 6px; border-top: 1px solid var(--oa-border-strong); font-weight: var(--oa-weight-semibold); }
 /* A result with nothing above it in its group has nothing to close off. */
-.exec-panel-lines > .exec-panel-strong:first-child { margin-top: 0; padding-top: 5px; border-top: 0; }
-/* The amount to pay: the total of the sheet. */
-.exec-panel-lines:last-child > .exec-panel-strong:last-child { padding-bottom: 7px; border-bottom: 3px double var(--oa-border-strong); font-size: var(--oa-size-body); }
-/* The foot of the panel: what you do with the certificate, both buttons as wide as each other; why one is off above them. */
+.exec-panel-lines > .exec-panel-strong:first-child { margin-top: 0; padding-top: 3px; border-top: 0; }
+/* The amount to pay: the total of the sheet, between its rule and the double one, always. */
+.exec-panel-lines:last-child > .exec-panel-strong:last-child { padding-block: 6px; border-top: 1px solid var(--oa-border-strong); border-bottom: 3px double var(--oa-border-strong); font-size: var(--oa-size-body); }
+/* What you do with the certificate, both buttons as wide as each other; why one is off above them. */
 .exec-panel-actions { flex-shrink: 0; display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--oa-border); }
 .exec-panel-actions > .oa-button { flex: 1 1 0; justify-content: center; white-space: nowrap; }
 .exec-panel .exec-panel-blocked { flex: 1 0 100%; color: var(--oa-text-secondary); line-height: 16px; }
+
+/* All terms: the part of the contract sum at the end of the name of a milestone. */
+.exec-name-part { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.exec-name-part > :first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.exec-name-part > :last-child { flex-shrink: 0; color: var(--oa-text-secondary); font-weight: var(--oa-weight-regular); }
+.exec-name-part .grid-collapse-btn, .exec-name-part .grid-collapse-spacer { vertical-align: middle; margin-right: 0; margin-inline-end: 2px; }

@@ -75,7 +75,8 @@
     "missing": "{{number}} partida(s) con cantidades registradas ya no están en este presupuesto y no cuentan en los importes.",
     "none": "Todavía no hay ninguna certificación. Cree una en Ejecución.",
     "noPosts": "Este presupuesto aún no tiene partidas.",
-    "quantityDone": "Medic. ejecutada"
+    "quantityDone": "Medic. ejecutada",
+    "omitted": "obra suprimida"
   },
   "certificate": {
     "valueToDate": "Obra ejecutada a origen",
@@ -94,7 +95,9 @@
     "contractSumAfter": "Importe vigente del contrato",
     "variationsToDate": "Modificaciones hasta esta certificación inclusive",
     "milestones": "Hitos",
-    "milestoneOpen": "aún no alcanzado"
+    "milestoneOpen": "aún no alcanzado",
+    "extraWork": "Obra adicional",
+    "omittedWork": "Obra deductiva"
   },
   "measurements": {
     "count": "Uds.",

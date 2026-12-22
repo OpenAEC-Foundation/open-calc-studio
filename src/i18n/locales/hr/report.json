@@ -75,7 +75,8 @@
     "missing": "Stavke s upisanim količinama kojih više nema u ovom troškovniku: {{number}}. Ne ulaze u iznose.",
     "none": "Još nema nijedne situacije. Izradite je u dijelu Izvođenje.",
     "noPosts": "Ovaj troškovnik još nema stavke.",
-    "quantityDone": "Izvedena kol."
+    "quantityDone": "Izvedena kol.",
+    "omitted": "otpalo"
   },
   "certificate": {
     "valueToDate": "Vrijednost radova zaključno s ovom situacijom",
@@ -94,7 +95,9 @@
     "contractSumAfter": "Ugovorena cijena nakon izmjena",
     "variationsToDate": "Višak i manjak radova zaključno s ovom situacijom",
     "milestones": "Prekretnice",
-    "milestoneOpen": "još nije dosegnuto"
+    "milestoneOpen": "još nije dosegnuto",
+    "extraWork": "Višak radova",
+    "omittedWork": "Manjak radova"
   },
   "measurements": {
     "count": "Kom.",

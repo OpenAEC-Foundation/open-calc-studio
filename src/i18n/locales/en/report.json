@@ -75,7 +75,8 @@
     "missing": "{{number}} post(s) with booked quantities are no longer in this estimate and are left out of the amounts.",
     "none": "There is no term yet. Create one in Execution.",
     "noPosts": "This estimate has no items yet.",
-    "quantityDone": "Qty done"
+    "quantityDone": "Qty done",
+    "omitted": "dropped"
   },
   "certificate": {
     "valueToDate": "Value of the work up to and including this term",
@@ -94,7 +95,9 @@
     "contractSumAfter": "Contract sum after variations",
     "variationsToDate": "Variations up to this term",
     "milestones": "Milestones",
-    "milestoneOpen": "not reached yet"
+    "milestoneOpen": "not reached yet",
+    "extraWork": "Extra work",
+    "omittedWork": "Omitted work"
   },
   "measurements": {
     "count": "Count",

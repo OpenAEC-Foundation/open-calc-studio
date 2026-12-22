@@ -75,7 +75,8 @@
     "missing": "수량이 기록된 항목 {{number}}개가 이 견적에 더 이상 없어 금액에서 제외됩니다.",
     "none": "아직 기성이 없습니다. 시공 화면에서 새로 만드세요.",
     "noPosts": "이 견적에는 아직 항목이 없습니다.",
-    "quantityDone": "기성 수량"
+    "quantityDone": "기성 수량",
+    "omitted": "시공 제외"
   },
   "certificate": {
     "valueToDate": "이번 기성까지의 누계 기성 금액",
@@ -94,7 +95,9 @@
     "contractSumAfter": "변경 후 도급금액",
     "variationsToDate": "이번 기성까지의 추가·감액 공사",
     "milestones": "마일스톤",
-    "milestoneOpen": "아직 미달성"
+    "milestoneOpen": "아직 미달성",
+    "extraWork": "추가 공사",
+    "omittedWork": "감액 공사"
   },
   "measurements": {
     "count": "개수",

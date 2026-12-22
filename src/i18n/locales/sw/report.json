@@ -75,7 +75,8 @@
     "missing": "Vipengele vyenye kiasi kilichorekodiwa ambavyo havipo tena katika makadirio haya: {{number}}. Havihesabiwi katika kiasi cha fedha.",
     "none": "Bado hakuna awamu. Unda moja katika Utekelezaji.",
     "noPosts": "Makadirio haya bado hayana vipengele.",
-    "quantityDone": "Kiasi kilichokamilika"
+    "quantityDone": "Kiasi kilichokamilika",
+    "omitted": "imeondolewa"
   },
   "certificate": {
     "valueToDate": "Thamani ya kazi hadi awamu hii ikijumuishwa",
@@ -94,7 +95,9 @@
     "contractSumAfter": "Jumla ya mkataba baada ya mabadiliko",
     "variationsToDate": "Kazi za ziada na zilizoondolewa hadi awamu hii ikijumuishwa",
     "milestones": "Hatua muhimu",
-    "milestoneOpen": "bado haijafikiwa"
+    "milestoneOpen": "bado haijafikiwa",
+    "extraWork": "Kazi ya ziada",
+    "omittedWork": "Kazi iliyoondolewa"
   },
   "measurements": {
     "count": "Idadi",

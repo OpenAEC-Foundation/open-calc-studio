@@ -1,3 +1,4 @@
+import { contractDocument } from '@/services/execution/contractChanges';
 import './report.css';
 import React, { useMemo, useRef, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -83,7 +84,7 @@ export const ReportPreview: React.FC = () => {
         // Alle regels van de gekozen variant, met totalen over die variant
         // (zoals grid en statusbalk). Rust toont bij "alleen hoofdstuktotalen"
         // alleen de hoofdstukken, maar rekent de staart over alle regels.
-        const reportItems = variantCalculatedItems(items, schedule);
+        const { items: reportItems, changes } = contractDocument(reportView, variantCalculatedItems(items, schedule), schedule);
         const request = {
           schedule: reportRequestSchedule(schedule),
           items: reportRequestItems(reportItems),
@@ -91,6 +92,7 @@ export const ReportPreview: React.FC = () => {
           measurementSheet: measurementSheetFor(reportView, reportItems, schedule),
           progressReport: progressReportFor(reportView, reportItems, schedule),
           paymentCertificate: paymentCertificateFor(reportView, reportItems, schedule),
+          contractChanges: changes,
           projectDocument: await projectDocumentFor(reportView, reportItems, schedule),
           pageSize,
           pageOrientation,

@@ -67,7 +67,7 @@ const projectInfo: Required<ProjectInfo> = {
 
 /** Every field of the execution data filled, with a post that is no longer in the estimate. */
 const milestone: Required<PaymentMilestone> = { id: 'ms-1', description: 'Ruwbouw gereed', percent: 40 };
-const order: Omit<Required<VariationOrder>, 'chapterId'> = { id: 'mw-2', number: 'MW-02', description: 'Wand vervalt', amount: -430.5, approvedOn: '2026-11-12', less: true, droppedId: 'verwijderde-post', worth: 500, droppedQuantity: 6, droppedOf: 10 };
+const order: Omit<Required<VariationOrder>, 'chapterId' | 'prices'> = { id: 'mw-2', number: 'MW-02', description: 'Wand vervalt', amount: -430.5, approvedOn: '2026-11-12', less: true, droppedId: 'verwijderde-post', worth: 500, droppedQuantity: 6, droppedOf: 10 };
 const lock: Required<ExecutionLock> = {
   date: '2026-12-01', contractSum: 8400, retentionPercent: 5, advancePayment: 1000, vatShare: 0.21, vatPercent: 21, estimated: false, milestones: [milestone],
   rows: [
@@ -85,8 +85,8 @@ const execution: Required<ExecutionData> = {
     { id: 't-3', description: '', quantities: {} },
   ],
   milestones: [milestone, { id: 'ms-2', description: '', percent: 60 }], settleBy: 'milestones',
-  baseline: { date: '2026-10-01', contractSum: 8400, directTotal: 7000, posts: { 'post-1': { quantity: 10, price: 50.5 } } },
-  variations: [{ id: 'mw-1', number: 'MW-01', description: 'Extra raam', chapterId: 'hoofdstuk-1', amount: 1200 }, order],
+  baseline: { date: '2026-10-01', contractSum: 8400, directTotal: 7000, posts: { 'post-1': { quantity: 10, price: 50.5, code: '21.10', description: 'Wand', unit: 'm²', under: 'hoofdstuk-1' } }, chapters: { 'hoofdstuk-1': { code: '21', description: 'BETONWERK', under: 'hoofdstuk-0' } } },
+  variations: [{ id: 'mw-1', number: 'MW-01', description: 'Extra raam', chapterId: 'hoofdstuk-1', amount: 1200, approvedOn: '2026-11-10', worth: 1150, prices: { 'post-9': 95.25 } }, order],
 };
 
 export function fullSchedule(id: string): Required<CostSchedule> {

@@ -75,7 +75,8 @@
     "missing": "{{number}} poste(s) avec des quantités saisies ne figurent plus dans cette estimation et ne sont pas comptés dans les montants.",
     "none": "Il n'y a pas encore de situation. Créez-en une dans Exécution.",
     "noPosts": "Cette estimation n'a pas encore de postes.",
-    "quantityDone": "Qté réalisée"
+    "quantityDone": "Qté réalisée",
+    "omitted": "travaux supprimés"
   },
   "certificate": {
     "valueToDate": "Valeur des travaux exécutés jusqu'à cette situation incluse",
@@ -94,7 +95,9 @@
     "contractSumAfter": "Montant du marché après avenants",
     "variationsToDate": "Avenants jusqu'à cette situation incluse",
     "milestones": "Jalons",
-    "milestoneOpen": "pas encore atteint"
+    "milestoneOpen": "pas encore atteint",
+    "extraWork": "Travaux en plus",
+    "omittedWork": "Travaux en moins"
   },
   "measurements": {
     "count": "Nb",

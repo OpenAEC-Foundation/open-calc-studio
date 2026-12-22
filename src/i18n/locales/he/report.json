@@ -75,7 +75,8 @@
     "missing": "סעיפים עם כמויות רשומות שכבר אינם באומדן זה: {{number}}. הם אינם נכללים בסכומים.",
     "none": "עדיין אין חשבון. צרו חשבון במסך ביצוע.",
     "noPosts": "באומדן זה אין עדיין סעיפים.",
-    "quantityDone": "כמות שבוצעה"
+    "quantityDone": "כמות שבוצעה",
+    "omitted": "נגרע"
   },
   "certificate": {
     "valueToDate": "שווי העבודה עד חשבון זה, כולל",
@@ -94,7 +95,9 @@
     "contractSumAfter": "סכום החוזה לאחר שינויים",
     "variationsToDate": "תוספות וגריעות עד חשבון זה, כולל",
     "milestones": "אבני דרך",
-    "milestoneOpen": "טרם הושג"
+    "milestoneOpen": "טרם הושג",
+    "extraWork": "תוספת",
+    "omittedWork": "גריעה"
   },
   "measurements": {
     "count": "מס׳",

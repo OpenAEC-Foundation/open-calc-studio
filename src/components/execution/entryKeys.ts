@@ -1,4 +1,5 @@
 import type React from 'react';
+import { flushSync } from 'react-dom';
 import { useAppStore } from '@/state/appStore';
 
 /** Keys the entry fields of the execution view share. */
@@ -38,4 +39,26 @@ export function moveInColumn(from: HTMLInputElement, step: 1 | -1) {
   const target = fields[fields.indexOf(from) + step] ?? from;
   target.focus();
   target.select();
+}
+
+/** The rows where Enter goes from field to field: the variation orders with their details, and the milestones. */
+const ENTRY_ROWS = ['tbody.exec-order', 'tbody.exec-milestone'];
+
+/** The kind of row a field stands in; undefined anywhere else, where Enter only stores. */
+export const entryRowsOf = (from: Element) => ENTRY_ROWS.find(rows => from.closest(rows));
+
+/**
+ * Focus on the next field of the same order or milestone, and from its last one
+ * on the first of the next; the one before it with step -1. Ticks, buttons and
+ * fields that are switched off are passed over. Call it once what was typed is
+ * on screen: storing it can add fields or switch them on.
+ */
+export function moveToField(from: HTMLInputElement, step: 1 | -1) {
+  const rows = entryRowsOf(from);
+  if (!rows) return;
+  const fields = [...(from.closest('table')?.querySelectorAll<HTMLInputElement | HTMLSelectElement>(`${rows} :is(input:not([type="checkbox"]), select)`) ?? [])].filter(field => field === from || !field.disabled);
+  const target = fields[fields.indexOf(from) + step] ?? from;
+  // An amount shows without its currency once you are in it: only then is there a text to select.
+  flushSync(() => target.focus());
+  if (target instanceof HTMLInputElement) target.select();
 }

@@ -75,7 +75,8 @@
     "missing": "Pozycje z zapisanymi ilościami, których nie ma już w tym kosztorysie: {{number}}. Nie są wliczane do kwot.",
     "none": "Nie ma jeszcze żadnego etapu. Utwórz go na ekranie Realizacja.",
     "noPosts": "Ten kosztorys nie ma jeszcze pozycji.",
-    "quantityDone": "Il. wykonana"
+    "quantityDone": "Il. wykonana",
+    "omitted": "zaniechane"
   },
   "certificate": {
     "valueToDate": "Wartość robót do tego etapu włącznie",
@@ -94,7 +95,9 @@
     "contractSumAfter": "Wartość umowy po zmianach",
     "variationsToDate": "Roboty dodatkowe i zaniechane do tego etapu włącznie",
     "milestones": "Kamienie milowe",
-    "milestoneOpen": "jeszcze nieosiągnięty"
+    "milestoneOpen": "jeszcze nieosiągnięty",
+    "extraWork": "Roboty dodatkowe",
+    "omittedWork": "Roboty zaniechane"
   },
   "measurements": {
     "count": "Szt.",

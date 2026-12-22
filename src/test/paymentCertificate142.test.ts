@@ -82,7 +82,9 @@ describe('milestone payment schedule (issue #142)', () => {
   });
 
   it('agreed extra or less work comes on top of the milestones, as an amount of its own', () => {
-    const order = (amount: number): ExecutionData => ({ ...reached, variations: [{ id: 'v1', number: 'MW-01', description: 'Extra raam', amount, approvedOn: '2026-11-10' }] });
+    // Extra work is filled in on the order itself; here all of it is done in term 2.
+    const done = { ...reached, terms: reached.terms.map(term => (term.id === 't2' ? { ...term, orderShares: { v1: 1 } } : term)) };
+    const order = (amount: number, data: ExecutionData = done): ExecutionData => ({ ...data, variations: [{ id: 'v1', number: 'MW-01', description: 'Extra raam', amount, approvedOn: '2026-11-10' }] });
     // Agreed in November: term 1 is not touched.
     expect(buildPaymentCertificate(sampleItems(), order(1000), 't1', agreed)).toMatchObject({ share: 0.3, valueToDate: 2520, variationWork: 0, variations: 0, contractSumAfter: 8400 });
     // 60% of 8400 is 5040, and 1000 of extra work on top; the advance keeps following the milestones.
@@ -91,7 +93,9 @@ describe('milestone payment schedule (issue #142)', () => {
       share: 0.6, contractSum: 8400, variations: 1000, contractSumAfter: 9400, valueToDate: 6040, variationWork: 1000, previous: 2520, thisTerm: 3520, retention: 176, advance: 210, payableExclVat: 3134,
     });
     expect(extra.valueToDate - extra.variationWork).toBe(extra.share! * extra.contractSum);
-    // Less work comes off the same way.
+    // Nothing filled in yet: agreed, and nothing to pay for it.
+    expect(buildPaymentCertificate(sampleItems(), order(1000, reached), 't2', agreed)).toMatchObject({ contractSumAfter: 9400, valueToDate: 5040, variationWork: 0, orders: [{ number: 'MW-01', description: 'Extra raam', amount: 1000, share: 0 }] });
+    // Less work comes off at once.
     expect(buildPaymentCertificate(sampleItems(), order(-1000), 't2', agreed)).toMatchObject({ share: 0.6, valueToDate: 4040, variationWork: -1000, thisTerm: 1520 });
     // Settled by the measured work the orders are part of its value, and no amount of their own.
     expect(buildPaymentCertificate(sampleItems(), setSettleBy(order(1000), 'work'), 't2', agreed)).toMatchObject({ basis: 'work', valueToDate: 6100, variationWork: 0 });
@@ -159,7 +163,7 @@ describe('payment certificate of a term (issue #142)', () => {
     expect(buildPaymentCertificate(sampleItems(), twoTerms, 't1', agreed)).toEqual({
       termNumber: 1, termName: 'ruwbouw', periodStart: '2026-10-01', periodEnd: '2026-10-31', lockedDate: null,
       contractSum: 8400, variations: 0, contractSumAfter: 8400, share: 2000 / 7000,
-      valueToDate: 2400, previous: 0, thisTerm: 2400, variationWork: 0,
+      valueToDate: 2400, previous: 0, thisTerm: 2400, variationWork: 0, takenOff: { toDate: 0, before: 0 }, orders: [],
       retentionPercent: 5, retention: 120,
       // 2400 of 8400 is done, so that share of the advance of 700 is settled.
       advance: 200,
@@ -168,22 +172,20 @@ describe('payment certificate of a term (issue #142)', () => {
     });
   });
 
-  it('what a term settled of the advance stays settled when the sum grows afterwards', () => {
-    const one: ExecutionData = { terms: [twoTerms.terms[0], { id: 't2', description: '', quantities: { a: 1 } }] };
+  it('what a term settled of the advance stays settled, whatever is added to the estimate or taken back afterwards', () => {
+    const one: ExecutionData = { terms: [twoTerms.terms[0], { id: 't2', description: '', quantities: { a: -10 } }] };
     // Term 1 is locked: 2400 of 8400, so 200 of the advance is settled.
     const data = lockTerm(one, 't1', sampleItems(), agreed, '2026-11-02');
-    // Then 5000 of extra work comes in and the sum goes to 14400; term 2 adds one m² of post a.
+    // Then 5000 comes into the estimate without an order: that changes nothing. Term 2 takes back ten m² of post a.
     const extra = makeCostItem({ id: 'c', code: '21.30', description: 'Meerwerk', rowType: 'begrotingspost', depth: 1, parentId: 'h1', unit: 'st', quantity: 1, materialPrice: 5000 });
     const items = recalculateItems([...sampleItems(), extra]);
-    const today: PaymentTerms = { ...agreed, contractSum: 14400 };
-    // 2050 of 12000 in direct costs is 2460 of 14400: the share done fell from 28.6% to 17.1%.
-    // In step with the work only 119.58 of the advance would be settled by now; the 200 of term 1 is not handed back.
-    expect(buildPaymentCertificate(items, data, 't2', today)).toMatchObject({
-      valueToDate: 2460, previous: 2400, thisTerm: 60, retention: 3, advance: 0, payableExclVat: 57,
+    // 1500 of 7000 in direct costs is 1800 of 8400. In step with the work 150 of the advance would be settled by now; the 200 of term 1 is not handed back.
+    expect(buildPaymentCertificate(items, data, 't2', agreed)).toMatchObject({
+      contractSum: 8400, valueToDate: 1800, previous: 2400, thisTerm: -600, retention: -30, advance: 0, payableExclVat: -570,
     });
     // A third term that brings the work to half settles what is left up to half of the advance: 350 less the 200.
-    const three: ExecutionData = { terms: [...data.terms, { id: 't3', description: '', quantities: { c: 0.79 } }] };
-    expect(buildPaymentCertificate(items, three, 't3', today)).toMatchObject({ valueToDate: 7200, previous: 2460, thisTerm: 4740, advance: 150 });
+    const three: ExecutionData = { ...data, terms: [...data.terms, { id: 't3', description: '', quantities: { b: 10 } }] };
+    expect(buildPaymentCertificate(items, three, 't3', agreed)).toMatchObject({ valueToDate: 4200, previous: 1800, thisTerm: 2400, advance: 150 });
   });
 
   it('never more is settled than the advance, also when it was lowered after a term was locked', () => {
@@ -216,11 +218,11 @@ describe('payment certificate of a term (issue #142)', () => {
     expect(buildPaymentCertificate(later, data, 't1', today)).toMatchObject({
       lockedDate: '2026-11-02', contractSum: 8400, valueToDate: 2400, thisTerm: 2400, retention: 120, advance: 200, payableInclVat: 2516.8,
     });
-    // Term 2 at today: 4900 of 8000 in direct costs is 5512.50 of 9000. Term 1 comes off as 2400, not as today's 2700.
+    // Term 2: 4250 of the 7000 in the contract is 5464.29 of 9000. Term 1 comes off as 2400, as it stood.
     expect(buildPaymentCertificate(later, data, 't2', today)).toMatchObject({
-      lockedDate: null, contractSum: 9000, valueToDate: 5512.5, previous: 2400, thisTerm: 3112.5, retentionPercent: 0, retention: 0,
-      // 700 × 5512.50 / 9000 is settled by now, of which 200 in term 1.
-      advance: 228.75, payableExclVat: 2883.75, vat: 605.59, payableInclVat: 3489.34,
+      lockedDate: null, contractSum: 9000, valueToDate: 5464.29, previous: 2400, thisTerm: 3064.29, retentionPercent: 0, retention: 0,
+      // 700 × 5464.29 / 9000 is settled by now, of which 200 in term 1.
+      advance: 225, payableExclVat: 2839.29, vat: 596.25, payableInclVat: 3435.54,
     });
   });
 

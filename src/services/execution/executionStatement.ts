@@ -9,10 +9,10 @@
  * A locked term (issue #142) carries the estimate as it stood when it was
  * locked; its statement is drawn from that copy, and it refuses changes.
  */
-import type { CostItem, ExecutionData, ExecutionLock, ExecutionLockRow, ExecutionTerm, MeasurementLine, PaymentMilestone, PaymentTerms } from '@/types/costModel';
+import type { ContractBaseline, CostItem, ExecutionData, ExecutionLock, ExecutionLockRow, ExecutionTerm, MeasurementLine, PaymentMilestone, PaymentTerms, VariationOrder } from '@/types/costModel';
 import { measurementSum } from '@/services/measurement/measurementLines';
 import { localIsoDate, parseLocalIsoDate } from '@/utils/localDate';
-import { contractLevel, makeBaseline, readBaseline, readLockContract, readVariations, withoutDropped, type ContractLevel } from './variations';
+import { canRelayBaseline, contractChapters, contractLevel, contractPost, countsFrom, layBaseline, makeBaseline, postsInChapters, readBaseline, readLockContract, readVariations, withoutDropped, withoutExtra, type ContractLevel } from './variations';
 
 const NONE: ExecutionData = { terms: [] };
 
@@ -110,7 +110,7 @@ function readLock(raw: unknown): ExecutionLock | undefined {
     seen.add(e.id);
     const row: ExecutionLockRow = { kind: e.kind, id: e.id, depth: count(e.depth), code: string(e.code), description: string(e.description) };
     if (typeof e.under === 'string' && e.under) row.under = e.under;
-    if (e.kind === 'post') Object.assign(row, { unit: string(e.unit), quantity: number(e.quantity), price: number(e.price), amount: number(e.amount) });
+    if (e.kind === 'post') Object.assign(row, { unit: string(e.unit), quantity: number(e.quantity), price: number(e.price), amount: number(e.amount), ...(typeof e.inContract === 'boolean' ? { inContract: e.inContract } : {}) });
     rows.push(row);
   }
   const lock: ExecutionLock = {
@@ -191,6 +191,13 @@ export function termNumbers(data: ExecutionData): number[] {
   return data.terms.map(term => (last = term.number !== undefined && term.number > last ? term.number : last + 1));
 }
 
+/** The number of the term an agreed order counts from; agreed after the last one, that is the term still to come. */
+export function orderTermNumber(data: ExecutionData, order: VariationOrder): number {
+  const from = countsFrom(data, order);
+  const numbers = termNumbers(data);
+  return from === null ? (numbers[numbers.length - 1] ?? 0) + 1 : numbers[from];
+}
+
 /** Adds a term at the end, with the next number and the period it covers when given. */
 export function addTerm(data: ExecutionData, id: string, period: { periodStart?: string; periodEnd?: string } = {}): ExecutionData {
   const term: ExecutionTerm = { id, number: (termNumbers(data).pop() ?? 0) + 1, description: '', quantities: {} };
@@ -219,14 +226,15 @@ export function updateTerm(data: ExecutionData, termId: string, patch: { descrip
   };
 }
 
-/** Removes a term with its quantities; the other terms keep their number. A locked term stays. */
+/** Removes a term with its quantities; the other terms keep their number. A locked term stays. The contract laid down with the first term goes with the last one, unless an order hangs on it. */
 export function removeTerm(data: ExecutionData, termId: string): ExecutionData {
   if (!data.terms.some(term => term.id === termId) || isFrozen(data, termId)) return data;
   const numbers = termNumbers(data);
-  return { ...data, terms: data.terms.map((term, index) => ({ ...term, number: numbers[index] })).filter(term => term.id !== termId) };
+  const terms = data.terms.map((term, index) => ({ ...term, number: numbers[index] })).filter(term => term.id !== termId);
+  const { baseline, ...rest } = data;
+  return { ...rest, ...(baseline && (terms.length > 0 || data.variations?.length) ? { baseline } : {}), terms };
 }
 
-/** Sets what posts got executed in one term, by item id; zero removes an entry. A locked term stays as it is. */
 /** How far the extra work of an order is up to and including a term (see `ExecutionTerm.orderShares`); null takes the entry away. A locked term stays as it is. */
 export function setOrderShare(data: ExecutionData, termId: string, orderId: string, share: number | null): ExecutionData {
   if (isFrozen(data, termId)) return data;
@@ -243,6 +251,7 @@ export function setOrderShare(data: ExecutionData, termId: string, orderId: stri
   };
 }
 
+/** Sets what posts got executed in one term, by item id; zero removes an entry. A locked term stays as it is. */
 export function setTermQuantities(data: ExecutionData, termId: string, entries: Record<string, number>): ExecutionData {
   if (isFrozen(data, termId)) return data;
   return {
@@ -290,6 +299,13 @@ export interface ExecutionPostRow extends ExecutionAmounts {
   kind: 'post';
   /** An agreed order dropped the whole post: nothing is left to do (see `withoutDropped`). */
   gone?: true;
+  /** With the contract laid down: whether the post is in it. A post that is counts with the quantity and price of the contract; one that is not counts for nothing until an order holds it. */
+  inContract?: boolean;
+  /** What the estimate of today says where it differs from the contract. */
+  estimateQuantity?: number;
+  estimatePrice?: number;
+  /** In the contract, and no longer in the estimate. */
+  removed?: true;
   /** Dropped in part: the quantity in the estimate, of which `budgetQuantity` is what stays. */
   ofQuantity?: number;
   id: string;
@@ -350,6 +366,7 @@ function lockedStatement(lock: ExecutionLock, earlier: readonly ExecutionTerm[],
       kind: 'post', id, depth, code, description, unit: stored.unit ?? '', budgetQuantity: stored.quantity ?? 0, unitPrice,
       previous, term, toDate: previous + term,
       budgetAmount: stored.amount ?? 0, previousAmount: previous * unitPrice, termAmount: term * unitPrice, toDateAmount: (previous + term) * unitPrice,
+      ...(stored.inContract !== undefined ? { inContract: stored.inContract } : {}),
     };
     rows.push(row);
     add(totals, row);
@@ -361,6 +378,53 @@ function lockedStatement(lock: ExecutionLock, earlier: readonly ExecutionTerm[],
     }
   }
   return { rows, totals, missing: lock.missing };
+}
+
+const sameNumber = (a: number, b: number) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
+
+/** The rows of the estimate, with the posts of the contract that are no longer among them back at the end of their chapter; a chapter that is gone too comes back with them. */
+function withContractPosts(items: readonly CostItem[], baseline: ContractBaseline): { items: readonly CostItem[]; removed: Set<string> } {
+  const { posts, chapters = {} } = baseline;
+  const byId = new Map(items.map(item => [item.id, item]));
+  // A post that was moved under another post is part of that one's price now: for the contract it is no longer there either.
+  const nested = new Set(items.filter(item => {
+    if (!posts[item.id]) return false;
+    const seen = new Set<string>();
+    for (let above = item.parentId; above && !seen.has(above); above = byId.get(above)?.parentId ?? null) {
+      seen.add(above);
+      const parent = byId.get(above);
+      if (parent && isPost(parent)) return true;
+    }
+    return false;
+  }).map(item => item.id));
+  const gone = Object.entries(posts).filter(([id, post]) => (!byId.has(id) || nested.has(id)) && post.quantity * post.price !== 0);
+  if (gone.length === 0) return { items, removed: new Set() };
+  const all = items.filter(item => !nested.has(item.id));
+  /** At the end of its chapter, or of the estimate. */
+  const place = (chapter: CostItem | undefined, own: Partial<CostItem>) => {
+    const item = { ...own, parentId: chapter?.id ?? null, depth: chapter ? chapter.depth + 1 : 0 } as CostItem;
+    let at = chapter ? all.indexOf(chapter) + 1 : all.length;
+    while (chapter && at < all.length && all[at].depth > chapter.depth) at++;
+    all.splice(at, 0, item);
+    return item;
+  };
+  const chapterOf = (id: string | undefined, seen = new Set<string>()): CostItem | undefined => {
+    if (!id || seen.has(id)) return undefined;
+    const present = byId.get(id);
+    if (present) return present.rowType === 'chapter' ? present : undefined;
+    const kept = chapters[id];
+    if (!kept) return undefined;
+    const chapter = place(chapterOf(kept.under, seen.add(id)), { id, rowType: 'chapter', code: kept.code ?? '', description: kept.description ?? '', unit: '' as CostItem['unit'], quantity: null, unitPrice: 0, total: 0 });
+    byId.set(id, chapter);
+    return chapter;
+  };
+  for (const [id, post] of gone) {
+    place(chapterOf(post.under), {
+      id, rowType: 'begrotingspost', code: post.code ?? '', description: post.description ?? '', unit: (post.unit ?? '') as CostItem['unit'],
+      quantity: post.quantity, unitPrice: post.price, total: post.quantity * post.price,
+    });
+  }
+  return { items: all, removed: new Set(gone.map(([id]) => id)) };
 }
 
 /**
@@ -376,16 +440,22 @@ function lockedStatement(lock: ExecutionLock, earlier: readonly ExecutionTerm[],
  * With an unknown `termId` nothing is executed in "this term" and every term
  * counts as previous.
  *
+ * With the contract laid down its posts count with the quantity and price of
+ * the contract, whatever the estimate says today: a post that is gone is still
+ * there, and one that came after it says so (`inContract`).
+ *
  * A locked term does not look at `items`: its statement is the one of the day
  * it was locked. A term after it follows the estimate of today, also in what
  * it shows for the earlier terms.
  */
-export function buildExecutionStatement(items: readonly CostItem[], data: ExecutionData, termId: string | null): ExecutionStatement {
+export function buildExecutionStatement(estimate: readonly CostItem[], data: ExecutionData, termId: string | null): ExecutionStatement {
   const termIndex = data.terms.findIndex(term => term.id === termId);
   const earlier = termIndex < 0 ? data.terms : data.terms.slice(0, termIndex);
   const current = termIndex < 0 ? null : data.terms[termIndex];
   if (current?.locked) return lockedStatement(current.locked, earlier, current);
 
+  const contract = data.baseline?.posts;
+  const { items, removed } = contract ? withContractPosts(estimate, data.baseline!) : { items: estimate, removed: new Set<string>() };
   const byId = new Map(items.map(item => [item.id, item]));
   const totals: ExecutionAmounts = { budgetAmount: 0, previousAmount: 0, termAmount: 0, toDateAmount: 0 };
   const chapterRows = new Map<string, ExecutionChapterRow>();
@@ -419,11 +489,15 @@ export function buildExecutionStatement(items: readonly CostItem[], data: Execut
     }
     if (skip) continue;
 
-    const total = item.total ?? 0;
+    const agreed = contract?.[item.id];
+    const today = item.total ?? 0;
     // A post with a total but no quantity is a lump sum: one of it.
-    const budgetQuantity = item.quantity || (total !== 0 ? 1 : 0);
+    const quantityToday = item.quantity || (today !== 0 ? 1 : 0);
     // Without a budget at all there is nothing to take a share of; then the price per unit counts.
-    const unitPrice = budgetQuantity !== 0 ? total / budgetQuantity : (item.unitPrice ?? 0);
+    const priceToday = quantityToday !== 0 ? today / quantityToday : (item.unitPrice ?? 0);
+    const budgetQuantity = agreed ? agreed.quantity : quantityToday;
+    const unitPrice = agreed ? agreed.price : priceToday;
+    const total = agreed ? agreed.quantity * agreed.price : today;
     const previous = booked(earlier, item.id);
     const term = current?.quantities[item.id] ?? 0;
     const toDate = previous + term;
@@ -432,6 +506,12 @@ export function buildExecutionStatement(items: readonly CostItem[], data: Execut
       budgetQuantity, unitPrice, previous, term, toDate,
       budgetAmount: total, previousAmount: previous * unitPrice, termAmount: term * unitPrice, toDateAmount: toDate * unitPrice,
     };
+    if (contract) row.inContract = !!agreed;
+    if (removed.has(item.id)) row.removed = true;
+    else if (agreed) {
+      if (!sameNumber(quantityToday, agreed.quantity)) row.estimateQuantity = quantityToday;
+      if (!sameNumber(priceToday, agreed.price)) row.estimatePrice = priceToday;
+    }
     rows.push(row);
     add(totals, row);
     for (const chapter of chapters) { add(chapter, row); used.add(chapter.id); }
@@ -460,13 +540,13 @@ export function buildExecutionStatement(items: readonly CostItem[], data: Execut
 export function lockTerm(data: ExecutionData, termId: string, items: readonly CostItem[], terms: PaymentTerms, date: string): ExecutionData {
   const index = data.terms.findIndex(term => term.id === termId);
   if (index < 0 || !isIsoDate(date)) return data;
-  // The first lock lays the contract down as it stands, if nobody did before.
+  // The first lock lays the contract down as it stands, if that was not done with the first term.
   const laid = (): ExecutionData => {
     const statement = buildExecutionStatement(items, data, termId);
     return { ...data, baseline: makeBaseline(data, statement, contractLevel(data, termId, statement, terms.contractSum, terms.estimated).contractSum, date) };
   };
   const withContract: ExecutionData = data.baseline ? data : laid();
-  const byId = new Map(items.map(item => [item.id, item]));
+  const byId = new Map((withContract.baseline ? withContractPosts(items, withContract.baseline).items : items).map(item => [item.id, item]));
   const copy = (term: ExecutionTerm): ExecutionLock => {
     const statement = buildExecutionStatement(items, withContract, term.id);
     const level = contractLevel(withContract, term.id, statement, terms.contractSum, terms.estimated);
@@ -483,7 +563,7 @@ export function lockTerm(data: ExecutionData, termId: string, items: readonly Co
       const stored: ExecutionLockRow = { kind: row.kind, id: row.id, depth: row.depth, code: row.code, description: row.description };
       const chapterId = under(row.id);
       if (chapterId) stored.under = chapterId;
-      if (row.kind === 'post') Object.assign(stored, { unit: row.unit, quantity: row.budgetQuantity, price: row.unitPrice, amount: row.budgetAmount });
+      if (row.kind === 'post') Object.assign(stored, { unit: row.unit, quantity: row.budgetQuantity, price: row.unitPrice, amount: row.budgetAmount, ...(row.inContract !== undefined ? { inContract: row.inContract } : {}) });
       return stored;
     });
     const lock: ExecutionLock = {
@@ -500,6 +580,50 @@ export function lockTerm(data: ExecutionData, termId: string, items: readonly Co
     return lock;
   };
   return { ...withContract, terms: withContract.terms.map((term, at) => (at > index || term.locked ? term : { ...term, locked: copy(term) })) };
+}
+
+/**
+ * Lays the contract down as the estimate stands now, or does so again: from
+ * then on work that changes in the estimate is extra or dropped work.
+ * `contractSum` and `estimated` as for `contractLevel`. Refused once a term
+ * is locked: that one counts with it.
+ */
+export function layContract(data: ExecutionData, items: readonly CostItem[], contractSum: number, estimated: boolean, date: string): ExecutionData {
+  const { baseline: before, ...open } = data;
+  // An order for more of a post of the contract stays extra work: the contract keeps what it had of that post, at the price it had.
+  const more = new Set((data.variations ?? []).map(order => order.chapterId).filter((id): id is string => !!id && !!before?.posts[id]));
+  const total = buildExecutionStatement(items, open, null).totals.budgetAmount;
+  const contract = more.size === 0 ? items : items.map(item => {
+    const post = more.has(item.id) ? before!.posts[item.id] : undefined;
+    return post ? { ...item, quantity: post.quantity, unitPrice: post.price, total: post.quantity * post.price } : item;
+  });
+  const work = more.size === 0 ? open : { ...open, variations: open.variations!.filter(order => !order.chapterId || !more.has(order.chapterId)) };
+  const statement = buildExecutionStatement(contract, work, null);
+  const sum = estimated && total !== 0 ? contractSum * statement.totals.budgetAmount / total : contractSum;
+  // Nothing with a price in the estimate yet: then there is no contract to lay down.
+  if (statement.totals.budgetAmount === 0) return data;
+  const laid = layBaseline(work, statement, contractLevel(work, null, statement, sum, estimated).contractSum, date);
+  return laid.baseline ? { ...open, baseline: laid.baseline } : data;
+}
+
+/** The contract with work that came after it taken in, a post or a whole chapter: for the same contract sum. Not once a term is locked, for that one was billed by the contract as it was. */
+export function intoContract(data: ExecutionData, items: readonly CostItem[], itemId: string): ExecutionData {
+  if (!data.baseline || !canRelayBaseline(data)) return data;
+  const { rows } = buildExecutionStatement(items, data, null);
+  const inside = postsInChapters(rows, new Set([itemId]));
+  const posts = { ...data.baseline.posts };
+  const chapters = { ...data.baseline.chapters };
+  let { directTotal } = data.baseline;
+  const above: ExecutionRow[] = [];
+  for (const row of rows) {
+    while (above.length > 0 && above[above.length - 1].depth >= row.depth) above.pop();
+    if (row.kind === 'chapter') { above.push(row); continue; }
+    if (row.inContract !== false || !(row.id === itemId || inside.has(row.id))) continue;
+    posts[row.id] = contractPost(row, above[above.length - 1]?.id);
+    Object.assign(chapters, contractChapters(above));
+    directTotal += row.budgetAmount;
+  }
+  return { ...data, baseline: { ...data.baseline, posts, directTotal, ...(Object.keys(chapters).length > 0 ? { chapters } : {}) } };
 }
 
 /** Terms before this one that are still open: locking this term locks them too. */
@@ -794,7 +918,7 @@ export interface TermsOverview {
   totals: ExecutionAmounts;
   /** Per row id the amount of each term, in the order of the terms. */
   termAmounts: Map<string, number[]>;
-  /** The amount of each term over all posts. */
+  /** The amount of each term over all posts of the contract. */
   termTotals: number[];
   /**
    * What each term added at contract level, as on its payment certificate:
@@ -805,6 +929,9 @@ export interface TermsOverview {
   termValues: number[];
   /** The latest term at contract level: the sum after changes and the value of the work today. */
   level: ContractLevel;
+  /** What it was made from: the statement and the level of each term. */
+  statements: ExecutionStatement[];
+  levels: ContractLevel[];
 }
 
 /**
@@ -816,20 +943,22 @@ export interface TermsOverview {
 export function buildTermsOverview(items: readonly CostItem[], data: ExecutionData, contractSum = 0, estimated = false): TermsOverview {
   const statements = data.terms.map(term => buildExecutionStatement(items, data, term.id));
   const latest = statements[statements.length - 1] ?? buildExecutionStatement(items, data, null);
-  const termAmounts = new Map<string, number[]>(latest.rows.map(row => [row.id, statements.map(() => 0)]));
-  statements.forEach((statement, index) => {
-    for (const row of statement.rows) {
+  const levels = statements.map((statement, index) => contractLevel(data, data.terms[index].id, statement, contractSum, estimated));
+  const values = levels.map(level => level.toDate);
+  const level = levels[levels.length - 1] ?? contractLevel(data, null, latest, contractSum, estimated);
+  // The contract work; the orders are rows of their own.
+  const contract = statements.map((statement, index) => withoutExtra(statement, levels[index]));
+  const left = withoutExtra(withoutDropped(latest, level), level);
+  const termAmounts = new Map<string, number[]>(left.rows.map(row => [row.id, contract.map(() => 0)]));
+  contract.forEach(({ rows }, index) => {
+    for (const row of rows) {
       const amounts = termAmounts.get(row.id);
       if (amounts) amounts[index] = row.termAmount;
     }
   });
-  const levels = statements.map((statement, index) => contractLevel(data, data.terms[index].id, statement, contractSum, estimated));
-  const values = levels.map(level => level.toDate);
-  const level = levels[levels.length - 1] ?? contractLevel(data, null, latest, contractSum, estimated);
-  const left = withoutDropped(latest, level);
   return {
-    rows: left.rows, totals: left.totals, termAmounts, level,
-    termTotals: statements.map(statement => statement.totals.termAmount),
+    rows: left.rows, totals: left.totals, termAmounts, level, statements, levels,
+    termTotals: contract.map(({ totals }) => totals.termAmount),
     termValues: values.map((value, index) => value - (index > 0 ? values[index - 1] : 0)),
   };
 }

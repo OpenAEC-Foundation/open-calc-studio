@@ -75,7 +75,8 @@
     "missing": "Voci con quantità registrate che non sono più in questo preventivo: {{number}}. Non sono incluse negli importi.",
     "none": "Non c'è ancora nessuno stato di avanzamento. Creane uno in Esecuzione.",
     "noPosts": "Questo preventivo non ha ancora voci.",
-    "quantityDone": "Q.tà eseguita"
+    "quantityDone": "Q.tà eseguita",
+    "omitted": "lavori stralciati"
   },
   "certificate": {
     "valueToDate": "Valore dei lavori fino a questo stato di avanzamento compreso",
@@ -94,7 +95,9 @@
     "contractSumAfter": "Importo contrattuale dopo le varianti",
     "variationsToDate": "Varianti fino a questo stato di avanzamento compreso",
     "milestones": "Milestone",
-    "milestoneOpen": "non ancora raggiunta"
+    "milestoneOpen": "non ancora raggiunta",
+    "extraWork": "Lavori in più",
+    "omittedWork": "Lavori in meno"
   },
   "measurements": {
     "count": "N.",

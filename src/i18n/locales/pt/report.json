@@ -75,7 +75,8 @@
     "missing": "{{number}} artigo(s) com quantidades registadas já não estão neste orçamento e não contam para os valores.",
     "none": "Ainda não há nenhum auto. Crie um em Execução.",
     "noPosts": "Este orçamento ainda não tem artigos.",
-    "quantityDone": "Qtd. executada"
+    "quantityDone": "Qtd. executada",
+    "omitted": "trabalhos suprimidos"
   },
   "certificate": {
     "valueToDate": "Valor dos trabalhos até este auto, inclusive",
@@ -94,7 +95,9 @@
     "contractSumAfter": "Valor da empreitada após alterações",
     "variationsToDate": "Trabalhos a mais e a menos até este auto, inclusive",
     "milestones": "Marcos",
-    "milestoneOpen": "ainda não atingido"
+    "milestoneOpen": "ainda não atingido",
+    "extraWork": "Trabalhos a mais",
+    "omittedWork": "Trabalhos a menos"
   },
   "measurements": {
     "count": "N.º",

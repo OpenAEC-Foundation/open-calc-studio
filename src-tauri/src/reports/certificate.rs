@@ -42,6 +42,9 @@ pub struct PaymentCertificate {
     /// Aanneemsom plus het akkoord gegeven meer- en minderwerk.
     #[serde(default, deserialize_with = "null_as_zero")]
     pub contract_sum_after: f64,
+    /// Diezelfde opdrachten bij naam; leeg als een oude vastgezette termijn ze niet bewaarde.
+    #[serde(default)]
+    pub orders: Vec<CertificateOrder>,
     /// Aandeel gereed t/m deze termijn, 1 = gereed; `None` als er niets begroot is.
     #[serde(default)]
     pub share: Option<f64>,
@@ -108,6 +111,20 @@ fn percent_number(request: &ReportRequest, value: f64) -> String {
 
 #[derive(Debug, Clone, Default, Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct CertificateOrder {
+    #[serde(default)]
+    pub number: String,
+    #[serde(default)]
+    pub description: String,
+    #[serde(default, deserialize_with = "null_as_zero")]
+    pub amount: f64,
+    /// Hoeveel van het meerwerk afgerekend is; `None` bij wat eraf gaat.
+    #[serde(default)]
+    pub share: Option<f64>,
+}
+
+#[derive(Debug, Clone, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct CertificateMilestone {
     #[serde(default)]
     pub description: String,
@@ -142,8 +159,15 @@ pub(crate) fn lines(request: &ReportRequest, certificate: &PaymentCertificate) -
     let mut out: Vec<(String, String, f64, bool)> =
         vec![(request.lbl("totals.contractSumExclVat", "Aanneemsom excl. BTW").to_string(), String::new(), certificate.contract_sum, false)];
     // Akkoord gegeven meer- en minderwerk verandert de som waartegen het werk wordt gemeten.
-    if certificate.variations != 0.0 {
-        out.push((request.lbl("certificate.variations", "Meer- en minderwerk, akkoord").to_string(), String::new(), certificate.variations, false));
+    if certificate.variations != 0.0 || !certificate.orders.is_empty() {
+        // Elke opdracht bij naam, zodat de opdrachtgever ze naast de afspraken kan leggen.
+        for order in &certificate.orders {
+            let label = request.order_label(order.amount, &[&order.number, &order.description]);
+            out.push((label, progress::fmt_share(nf, order.share), order.amount, false));
+        }
+        if certificate.orders.is_empty() {
+            out.push((request.lbl("certificate.variations", "Meer- en minderwerk, akkoord").to_string(), String::new(), certificate.variations, false));
+        }
         out.push((
             request.lbl("certificate.contractSumAfter", "Aanneemsom na wijzigingen").to_string(),
             String::new(),
@@ -431,6 +455,22 @@ mod tests {
         assert_eq!(all[2].0, "Aanneemsom na wijzigingen");
         assert_eq!(all[2].2, 9600.0);
         assert_eq!(all[3].0, "Waarde van het werk t/m deze termijn");
+    }
+
+    #[test]
+    fn opdrachten_staan_bij_naam_onder_de_aanneemsom() {
+        let mut value = certificate();
+        value["variations"] = serde_json::json!(800);
+        value["contractSumAfter"] = serde_json::json!(9200);
+        value["orders"] = serde_json::json!([
+            { "number": "VO-01", "description": "Extra wand", "amount": 1200, "share": 0.5 },
+            { "number": "VO-02", "description": "Vloer", "amount": -400, "share": null }
+        ]);
+        let req = request(value);
+        let all = lines(&req, req.payment_certificate.as_ref().expect("termijnstaat"));
+        assert_eq!((all[1].0.as_str(), all[1].1.as_str(), all[1].2), ("Meerwerk VO-01 Extra wand", "50%", 1200.0));
+        assert_eq!((all[2].0.as_str(), all[2].1.as_str(), all[2].2), ("Minderwerk VO-02 Vloer", "", -400.0));
+        assert_eq!((all[3].0.as_str(), all[3].2), ("Aanneemsom na wijzigingen", 9200.0));
     }
 
     #[test]

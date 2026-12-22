@@ -75,7 +75,8 @@
     "missing": "{{number}} post(en) met geboekte hoeveelheden staan niet meer in deze begroting en tellen niet mee in de bedragen.",
     "none": "Er is nog geen termijn. Maak er een in Uitvoering.",
     "noPosts": "Deze begroting heeft nog geen posten.",
-    "quantityDone": "Hoev. gereed"
+    "quantityDone": "Hoev. gereed",
+    "omitted": "vervallen"
   },
   "certificate": {
     "valueToDate": "Waarde van het werk t/m deze termijn",
@@ -94,7 +95,9 @@
     "contractSumAfter": "Aanneemsom na wijzigingen",
     "variationsToDate": "Meer- en minderwerk t/m deze termijn",
     "milestones": "Mijlpalen",
-    "milestoneOpen": "nog niet bereikt"
+    "milestoneOpen": "nog niet bereikt",
+    "extraWork": "Meerwerk",
+    "omittedWork": "Minderwerk"
   },
   "measurements": {
     "count": "Aant.",

@@ -75,7 +75,8 @@
     "missing": "Miktar girilmiş {{number}} kalem artık bu keşifte yok ve tutarlara dahil edilmiyor.",
     "none": "Henüz hakediş yok. Uygulama ekranında bir hakediş oluşturun.",
     "noPosts": "Bu keşifte henüz kalem yok.",
-    "quantityDone": "Tamamlanan mik."
+    "quantityDone": "Tamamlanan mik.",
+    "omitted": "çıkarıldı"
   },
   "certificate": {
     "valueToDate": "Bu hakedişe kadar (dahil) yapılan işin tutarı",
@@ -94,7 +95,9 @@
     "contractSumAfter": "Değişikliklerden sonra sözleşme bedeli",
     "variationsToDate": "Bu hakedişe kadar (dahil) ek ve eksilen işler",
     "milestones": "Kilometre taşları",
-    "milestoneOpen": "henüz ulaşılmadı"
+    "milestoneOpen": "henüz ulaşılmadı",
+    "extraWork": "Ek iş",
+    "omittedWork": "Eksilen iş"
   },
   "measurements": {
     "count": "Adet",

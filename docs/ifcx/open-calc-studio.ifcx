@@ -628,6 +628,10 @@
                                       "directCosts": {
                                         "dataType": "Real",
                                         "optional": true
+                                      },
+                                      "inContract": {
+                                        "dataType": "Boolean",
+                                        "optional": true
                                       }
                                     }
                                   }
@@ -798,11 +802,55 @@
                             },
                             "directUnitCost": {
                               "dataType": "Real"
+                            },
+                            "code": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "description": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "unit": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "chapter": {
+                              "dataType": "Reference",
+                              "optional": true
                             }
                           }
                         }
                       }
                     }
+                  },
+                  "chapters": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "item": {
+                              "dataType": "String"
+                            },
+                            "code": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "description": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "chapter": {
+                              "dataType": "Reference",
+                              "optional": true
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "optional": true
                   }
                 }
               },
@@ -854,6 +902,25 @@
                       },
                       "omittedItemQuantity": {
                         "dataType": "Real",
+                        "optional": true
+                      },
+                      "agreedDirectUnitCosts": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Object",
+                            "objectRestrictions": {
+                              "values": {
+                                "item": {
+                                  "dataType": "String"
+                                },
+                                "directUnitCost": {
+                                  "dataType": "Real"
+                                }
+                              }
+                            }
+                          }
+                        },
                         "optional": true
                       }
                     }

@@ -38,15 +38,15 @@ export const MilestoneRows: React.FC<{
   contractSum: number;
   /** The table has a column for the terms before this one. */
   showPrevious: boolean;
-  /** The extra work that is paid by what the table says, by name; empty without any. */
-  paidByTable: string;
+  /** The contract sum of the term before this one, or none: what was reached then was billed as part of that. */
+  sumBefore: number | null;
   /** A term is locked: the client goes on paying the way they did, so the milestones cannot be stopped. */
   payByFixed: boolean;
   money: (value: number) => string;
   onMilestones: (milestones: PaymentMilestone[]) => void;
   onReach: (milestoneId: string, reached: boolean) => void;
   onPayBy: (by: 'work' | 'milestones') => void;
-}> = ({ execution, term, numbers, contractSum, showPrevious, paidByTable, payByFixed, money, onMilestones, onReach, onPayBy }) => {
+}> = ({ execution, term, numbers, contractSum, showPrevious, sumBefore, payByFixed, money, onMilestones, onReach, onPayBy }) => {
   const { t } = useTranslation();
   const { t: tr } = useTranslation('report');
   const frozen = isFrozen(execution, term.id);
@@ -56,21 +56,20 @@ export const MilestoneRows: React.FC<{
   const at = execution.terms.indexOf(term);
 
   const headRef = useRef<HTMLTableSectionElement>(null);
-  const addRef = useRef<HTMLButtonElement>(null);
   /** The rows fold under their heading, and stay the way you left them. */
   const [open, setOpen] = useState(() => localStore.getItem(OPEN_KEY) !== '0');
   const fold = (next: boolean) => { localStore.setItem(OPEN_KEY, next ? '1' : '0'); setOpen(next); };
-  /** Set by what adds a milestone: its name gets the focus. */
+  // The button that adds one stands under the table, with the ones for the orders. A new one shows, and waits for its name.
   const focusNew = useRef(false);
-  // Started from the row that adds orders: the rows show, and the first milestone waits for its name.
-  const wasUsed = useRef(byMilestones);
+  const count = byMilestones ? milestones.length : 0;
+  const counted = useRef(count);
   useEffect(() => {
-    if (byMilestones && !wasUsed.current) {
-      focusNew.current = milestones.length === 1 && !milestones[0].description;
+    if (count > counted.current) {
+      focusNew.current = !milestones[count - 1].description;
       if (!open) fold(true);
     }
-    wasUsed.current = byMilestones;
-  }, [byMilestones]); // eslint-disable-line react-hooks/exhaustive-deps
+    counted.current = count;
+  }, [count]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!focusNew.current) return;
     const names = headRef.current?.closest('table')?.querySelectorAll<HTMLInputElement>('tbody.exec-milestone .exec-item-name');
@@ -78,17 +77,8 @@ export const MilestoneRows: React.FC<{
     if (!name) return;
     focusNew.current = false;
     name.focus();
-  }, [milestones.length, byMilestones, open]);
+  }, [count, open]);
   const change = (id: string, patch: Partial<PaymentMilestone>) => onMilestones(milestones.map(milestone => (milestone.id === id ? { ...milestone, ...patch } : milestone)));
-  const add = () => {
-    focusNew.current = true;
-    onMilestones([...milestones, { id: crypto.randomUUID(), description: '', percent: 0 }]);
-  };
-  const payBy = (by: 'work' | 'milestones') => {
-    // Without parts there is nothing to pay in: the first one comes along.
-    if (by === 'milestones') { focusNew.current = milestones.length === 0; fold(true); }
-    onPayBy(by);
-  };
 
   const wide = showPrevious ? 3 : 2;
   const heading = t('execution.milestones');
@@ -100,8 +90,12 @@ export const MilestoneRows: React.FC<{
   const reachedAt = (milestone: PaymentMilestone) => execution.terms.findIndex(candidate => candidate.id === milestoneTerm(execution, milestone.id));
   const amountOf = (list: readonly PaymentMilestone[]) => contractSum * milestonesTotal(list) / 100;
   const total = amountOf(milestones);
-  const reachedNow = amountOf(milestones.filter(milestone => reachedAt(milestone) === at));
   const toDate = amountOf(milestones.filter(milestone => { const reached = reachedAt(milestone); return reached >= 0 && reached <= at; }));
+
+  /** What a milestone reached before comes to more, or less, since the contract sum is another one: billed in this term. */
+  const changedSince = (percent: number) => { const more = (contractSum - (sumBefore ?? contractSum)) * percent / 100; return Math.abs(more) < 0.005 ? 0 : more; };
+  const reachedNow = toDate - amountOf(milestones.filter(milestone => { const reached = reachedAt(milestone); return reached >= 0 && reached < at; }))
+    + changedSince(milestonesTotal(milestones.filter(milestone => { const reached = reachedAt(milestone); return reached >= 0 && reached < at; })));
 
   const left = 100 - milestonesTotal(milestones);
   const leftAmount = contractSum * left / 100;
@@ -113,13 +107,12 @@ export const MilestoneRows: React.FC<{
       <tbody ref={headRef} className="exec-milestones-head" data-section="milestones" data-help-topic="execution-milestones">
         <tr className="exec-chapter exec-orders-band">
           <td className="exec-code" />
-          {/* With milestones the table still decides about extra work with a chapter of its own: the heading says which. */}
-          <td className="exec-description" style={{ paddingInlineStart: 4 }} title={paidByTable ? t('execution.tableShowsWorkExtra', { names: paidByTable }) : undefined}>
+          <td className="exec-description" style={{ paddingInlineStart: 4 }}>
             <button type="button" className={`grid-collapse-btn${open ? '' : ' is-collapsed'}`} aria-expanded={open} aria-label={heading} onClick={() => fold(!open)}><Chevron /></button>
             {heading}
             {/* Back to paying by the work: with the heading, where the button to start stood. */}
             {!frozen && !payByFixed && (
-              <button type="button" className="exec-milestones-stop" aria-label={t('execution.milestonesStop')} title={`${t('execution.milestonesStop')}. ${t('execution.howPaid')} ${t('execution.payByWork')}`} onClick={() => payBy('work')}>
+              <button type="button" className="exec-milestones-stop" aria-label={t('execution.milestonesStop')} title={`${t('execution.milestonesStop')}. ${t('execution.howPaid')} ${t('execution.payByWork')}`} onClick={() => { const table = headRef.current?.closest('table'); onPayBy('work'); table?.querySelector<HTMLElement>('.exec-milestones-start')?.focus(); }}>
                 <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" aria-hidden="true"><path d="M2 2l6 6M8 2l-6 6" /></svg>
               </button>
             )}
@@ -159,7 +152,7 @@ export const MilestoneRows: React.FC<{
                     onCommit={(text) => { change(milestone.id, { description: text.trim() }); return true; }} />
                   {/* Away with one click: the cross at the end of the name. */}
                   {!settled && !(payByFixed && milestones.length === 1) && (
-                    <button type="button" className="exec-row-remove exec-item-remove" aria-label={`${t('execution.milestoneRemove')}: ${name}`} title={t('execution.milestoneRemove')} onClick={() => { onMilestones(milestones.filter(other => other.id !== milestone.id)); addRef.current?.focus(); }}>
+                    <button type="button" className="exec-row-remove exec-item-remove" aria-label={`${t('execution.milestoneRemove')}: ${name}`} title={t('execution.milestoneRemove')} onClick={() => { onMilestones(milestones.filter(other => other.id !== milestone.id)); headRef.current?.closest('table')?.querySelector<HTMLElement>('.exec-milestones-start')?.focus(); }}>
                       <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" aria-hidden="true"><path d="M2 2l6 6M8 2l-6 6" /></svg>
                     </button>
                   )}
@@ -197,6 +190,7 @@ export const MilestoneRows: React.FC<{
                     </label>
                   )}
                   {here && <span className="oa-number">{amountText}</span>}
+                  {reached >= 0 && reached < at && changedSince(milestone.percent) !== 0 && <span className="oa-number">{money(changedSince(milestone.percent))}</span>}
                 </div>
               </td>
               <td className="oa-number">{done ? '100%' : ''}</td>
@@ -209,15 +203,10 @@ export const MilestoneRows: React.FC<{
       })}
       {open && (
         <tbody className="exec-milestones-foot" data-help-topic="execution-milestones">
-          {/* One row: adding a milestone, and what is still to divide over them, or their total once it is the whole sum. */}
+          {/* What is still to divide over them, or their total once it is the whole sum. */}
           <tr className={`exec-item-sum exec-milestones-sum${over ? ' exec-over' : isWhole ? '' : ' exec-item-sum--waiting'}`}>
             <td />
-            <td className="exec-description">
-              <div className="exec-foot-line">
-                {!frozen && <button ref={addRef} type="button" className="oa-button oa-button--quiet oa-button--compact exec-add" onClick={add}>{t('execution.milestoneAdd')}</button>}
-                <span role="status">{isWhole ? tr('columns.total') : t(left < 0 ? 'execution.dividedOver' : 'execution.dividedLeft')}</span>
-              </div>
-            </td>
+            <td className="exec-description"><span role="status">{isWhole ? tr('columns.total') : t(left < 0 ? 'execution.dividedOver' : 'execution.dividedLeft')}</span></td>
             <td className="oa-number">{formatDecimals(isWhole ? 100 : Math.abs(left), 0, 2) || '0'}</td>
             <td className="exec-unit">%</td>
             <td />

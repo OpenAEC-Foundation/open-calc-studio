@@ -5,6 +5,7 @@
  */
 import type { ReportContext } from '@/i18n/reportI18n';
 import type { PaymentCertificate } from '@/services/execution/paymentCertificate';
+import { orderLabel } from './contractChangeLines';
 import { progressTermLine } from './progressReportHtml';
 
 /** Columns of the certificate, in order. No column is called "total": the markup rows of the estimate do not belong under it. */
@@ -47,8 +48,10 @@ export function paymentCertificateLines(certificate: PaymentCertificate, ctx: Pi
   const line = (label: string, amount: number, strong = false, shareText = ''): PaymentCertificateLine => ({ label, share: shareText, amount, strong });
   const lines = [line(t('totals.contractSumExclVat'), certificate.contractSum)];
   // Agreed variation orders change the sum the work is measured against.
-  if (certificate.variations) {
-    lines.push(line(t('certificate.variations'), certificate.variations));
+  if (certificate.variations || certificate.orders.length > 0) {
+    // Each order by its name, so the client can lay them next to what was agreed.
+    if (certificate.orders.length > 0) lines.push(...certificate.orders.map(order => line(orderLabel(t, order.amount, order.number, order.description), order.amount, false, order.share === null ? '' : `${share.format(order.share * 100)}%`)));
+    else lines.push(line(t('certificate.variations'), certificate.variations));
     lines.push(line(t('certificate.contractSumAfter'), certificate.contractSumAfter));
   }
   lines.push(

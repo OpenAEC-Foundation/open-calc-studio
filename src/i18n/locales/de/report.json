@@ -75,7 +75,8 @@
     "missing": "{{number}} Position(en) mit gebuchten Mengen sind nicht mehr in dieser Kalkulation und zählen nicht in den Beträgen mit.",
     "none": "Es gibt noch keinen Abschlag. Legen Sie einen unter Ausführung an.",
     "noPosts": "Diese Kalkulation hat noch keine Positionen.",
-    "quantityDone": "Mge. fertig"
+    "quantityDone": "Mge. fertig",
+    "omitted": "entfallen"
   },
   "certificate": {
     "valueToDate": "Wert der Leistung bis einschließlich dieses Abschlags",
@@ -94,7 +95,9 @@
     "contractSumAfter": "Auftragssumme nach Nachträgen",
     "variationsToDate": "Nachträge bis einschließlich dieses Abschlags",
     "milestones": "Meilensteine",
-    "milestoneOpen": "noch nicht erreicht"
+    "milestoneOpen": "noch nicht erreicht",
+    "extraWork": "Mehrleistung",
+    "omittedWork": "Minderleistung"
   },
   "measurements": {
     "count": "Anz.",

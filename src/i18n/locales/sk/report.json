@@ -75,7 +75,8 @@
     "missing": "Položky so zadaným množstvom, ktoré už v tomto rozpočte nie sú: {{number}}. Do súm sa nezapočítavajú.",
     "none": "Zatiaľ nie je žiadna fakturácia. Vytvorte ju v časti Realizácia.",
     "noPosts": "Tento rozpočet zatiaľ nemá žiadne položky.",
-    "quantityDone": "Množ. hotovo"
+    "quantityDone": "Množ. hotovo",
+    "omitted": "odpadlo"
   },
   "certificate": {
     "valueToDate": "Hodnota vykonaných prác do tejto fakturácie vrátane",
@@ -94,7 +95,9 @@
     "contractSumAfter": "Cena diela po zmenách",
     "variationsToDate": "Viacpráce a menejpráce do tejto fakturácie vrátane",
     "milestones": "Míľniky",
-    "milestoneOpen": "zatiaľ nedosiahnuté"
+    "milestoneOpen": "zatiaľ nedosiahnuté",
+    "extraWork": "Viacpráce",
+    "omittedWork": "Menejpráce"
   },
   "measurements": {
     "count": "Poč.",

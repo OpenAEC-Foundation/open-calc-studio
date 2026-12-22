@@ -75,7 +75,8 @@
     "missing": "درج شدہ مقداروں والے {{number}} آئٹم اب اس تخمینے میں نہیں ہیں اور رقوم میں شامل نہیں۔",
     "none": "ابھی کوئی قسط نہیں ہے۔ عمل درآمد میں ایک قسط بنائیں۔",
     "noPosts": "اس تخمینے میں ابھی کوئی آئٹم نہیں۔",
-    "quantityDone": "مکمل مقدار"
+    "quantityDone": "مکمل مقدار",
+    "omitted": "خارج شدہ"
   },
   "certificate": {
     "valueToDate": "اس قسط تک کام کی مالیت",
@@ -94,7 +95,9 @@
     "contractSumAfter": "تبدیلیوں کے بعد ٹھیکہ رقم",
     "variationsToDate": "اس قسط تک اضافی اور کم کیے گئے کام",
     "milestones": "سنگِ میل",
-    "milestoneOpen": "ابھی مکمل نہیں"
+    "milestoneOpen": "ابھی مکمل نہیں",
+    "extraWork": "اضافی کام",
+    "omittedWork": "کم کیا گیا کام"
   },
   "measurements": {
     "count": "تعداد",

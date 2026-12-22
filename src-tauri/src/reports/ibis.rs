@@ -566,6 +566,19 @@ fn build_ibis_totalen(request: &ReportRequest) -> Option<IbisTotalen> {
         is_bold: true,
     });
 
+    // Meer- en minderwerk met akkoord, met de aanneemsom erna (#46).
+    for (label, value, strong) in request.contract_change_lines() {
+        rows.push(IbisTotalenRow {
+            symbol: if strong { "*".into() } else { String::new() },
+            label,
+            percentage: String::new(),
+            bedrag: String::new(),
+            post: if strong { String::new() } else { nf.currency(value) },
+            totaal: if strong { nf.currency(value) } else { String::new() },
+            is_bold: strong,
+        });
+    }
+
     Some(IbisTotalen { rows })
 }
 

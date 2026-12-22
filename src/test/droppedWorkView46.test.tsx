@@ -86,7 +86,7 @@ describe('dropped work in the terms (issue #46)', () => {
     expect(stored()).toMatchObject({ description: 'Vloer', droppedId: 'b' });
     const quantity = () => host.querySelector<HTMLInputElement>('.exec-order-quantity')!;
     expect(quantity().placeholder).toBe('6');
-    expect(quantity().parentElement!.textContent).toBe('van 10 m²');
+    expect(quantity().closest('td')!.nextElementSibling).toMatchObject({ textContent: 'm²', title: 'van 10 m²' });
     const type = (value: string) => act(async () => {
       quantity().focus();
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(quantity(), value);
@@ -100,7 +100,7 @@ describe('dropped work in the terms (issue #46)', () => {
     expect(row('21.20').querySelectorAll('td')[2].textContent).toBe('4,00');
     expect(row('21.20').querySelectorAll('td')[2].title).toBe('4 van 10 m²');
     // The order shows its amount; the row of the floor says what is billed.
-    const cells = [...host.querySelectorAll('tbody.exec-order tr')[0].querySelectorAll('td')].slice(4).map(cell => cell.textContent);
+    const cells = [...host.querySelectorAll('tbody.exec-order tr')[0].querySelectorAll('td')].slice(6).map(cell => cell.textContent);
     expect(cells.every(text => text === '')).toBe(true);
     // More than there is, is refused; another quantity moves the amount along.
     await type('11');

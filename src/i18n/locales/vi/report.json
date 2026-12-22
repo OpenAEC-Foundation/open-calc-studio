@@ -75,7 +75,8 @@
     "missing": "{{number}} hạng mục có khối lượng đã ghi không còn trong dự toán này và không được tính vào số tiền.",
     "none": "Chưa có đợt nào. Hãy tạo một đợt trong Thi công.",
     "noPosts": "Dự toán này chưa có hạng mục nào.",
-    "quantityDone": "KL hoàn thành"
+    "quantityDone": "KL hoàn thành",
+    "omitted": "đã cắt bỏ"
   },
   "certificate": {
     "valueToDate": "Giá trị công việc đến hết đợt này",
@@ -94,7 +95,9 @@
     "contractSumAfter": "Giá nhận thầu sau điều chỉnh",
     "variationsToDate": "Phát sinh tăng giảm đến hết đợt này",
     "milestones": "Các mốc",
-    "milestoneOpen": "chưa đạt"
+    "milestoneOpen": "chưa đạt",
+    "extraWork": "Phát sinh tăng",
+    "omittedWork": "Phát sinh giảm"
   },
   "measurements": {
     "count": "SL",

@@ -181,13 +181,13 @@ describe('measurement lines of a post in a term (issue #142)', () => {
     expect(toggles()[0].classList.contains('has-lines')).toBe(false);
   });
 
-  it('more done than budgeted warns that the certificate comes out above the contract sum, unless milestones count', async () => {
+  it('more done than the contract has of a post warns that the rest is paid as extra work only, unless milestones count', async () => {
     const warnings = () => [...node.querySelectorAll('.exec-warnings p')].map(p => (p.textContent ?? '').replace(/\s/g, ' '));
-    // Term 2: wall 120 of 100 m² and floor 5 of 10: 6000 + 1000 = all of the 7000 budgeted, no more.
-    await type(postQuantity(), '120');
+    // All of the wall: 100 of 100 m². One more is work nobody ordered.
+    await type(postQuantity(), '100');
     expect(warnings()).toEqual([]);
     await type(postQuantity(), '130');
-    expect(warnings()).toEqual(['Het werk tot nu staat op 107,1% van de begroting. De termijnstaat komt daardoor boven de aanneemsom uit.']);
+    expect(warnings()).toEqual(['Meer gedaan dan afgesproken: 21.10 Wand beton. Het meerdere wordt alleen betaald als meerwerk.']);
     // A schedule alone changes nothing; once the certificate counts milestones, the warning goes.
     await act(async () => { s().setSchedule({ execution: { ...execution(), milestones: [{ id: 'm1', description: 'ruwbouw gereed', percent: 40 }] } }); });
     expect(warnings()).toHaveLength(1);

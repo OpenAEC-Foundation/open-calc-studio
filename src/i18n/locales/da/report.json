@@ -75,7 +75,8 @@
     "missing": "{{number}} post(er) med registrerede mængder findes ikke længere i dette overslag og er ikke med i beløbene.",
     "none": "Der er endnu ingen rate. Opret en under Udførelse.",
     "noPosts": "Dette overslag har endnu ingen poster.",
-    "quantityDone": "Mgd. færdig"
+    "quantityDone": "Mgd. færdig",
+    "omitted": "udgået"
   },
   "certificate": {
     "valueToDate": "Værdi af udført arbejde til og med denne rate",
@@ -94,7 +95,9 @@
     "contractSumAfter": "Entreprisesum efter ændringer",
     "variationsToDate": "Tillæg og fradrag til og med denne rate",
     "milestones": "Milepæle",
-    "milestoneOpen": "endnu ikke nået"
+    "milestoneOpen": "endnu ikke nået",
+    "extraWork": "Tillæg",
+    "omittedWork": "Fradrag"
   },
   "measurements": {
     "count": "Antal",

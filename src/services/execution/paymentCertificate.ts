@@ -27,12 +27,16 @@ export interface PaymentCertificate {
   share: number | null;
   /** Value of the work up to and including this term. */
   valueToDate: number;
+  /** The agreed orders by name; `share` is how much of extra work is billed, null for what comes off. Empty when a locked term kept no names. */
+  orders: { number: string; description: string; amount: number; share: number | null }[];
   /** What the earlier terms came to. */
   previous: number;
   /** What this term adds: the value to date less the earlier terms. */
   thisTerm: number;
   /** With milestones: the part of the value that comes from variation orders and not from the milestones. */
   variationWork: number;
+  /** The part of that from orders that drop work: with milestones a term can hold some of it back. Up to this term, and up to the one before. */
+  takenOff: { toDate: number; before: number };
   retentionPercent: number;
   /** Withheld from this term. */
   retention: number;
@@ -96,6 +100,7 @@ export function buildPaymentCertificate(items: readonly CostItem[], data: Execut
   let statement = buildExecutionStatement(items, data, data.terms[0].id);
   let level: ContractLevel = contractLevel(data, data.terms[0].id, statement, today.contractSum, today.estimated);
   let valueToDate = 0, previous = 0, thisTerm = 0, variationWork = 0, advance = 0, settled = 0;
+  let takenOff = { toDate: 0, before: 0 };
   for (let at = 0; at <= index; at++) {
     const id = data.terms[at].id;
     terms = termPaymentTerms(data, id, today);
@@ -108,6 +113,7 @@ export function buildPaymentCertificate(items: readonly CostItem[], data: Execut
     const due = reached + level.variationWork;
     valueToDate = round(milestones ? Math.max(due, Math.min(previous, due - level.dropped, level.contractSum + level.variationWork)) : level.toDate);
     variationWork = milestones ? round(valueToDate - reached) : 0;
+    takenOff = { toDate: milestones ? round(variationWork - (level.variationWork - level.dropped)) : round(level.dropped), before: takenOff.toDate };
     thisTerm = round(valueToDate - previous);
     // The advance goes in step with the contract work, measured against what is to be done of it: extra work leaves it be, dropped work is not to be done.
     const whole = level.contractSum + level.dropped;
@@ -135,8 +141,10 @@ export function buildPaymentCertificate(items: readonly CostItem[], data: Execut
     contractSum: round(level.contractSum),
     variations: round(level.variations),
     contractSumAfter: round(level.sumAfter),
+    orders: Math.abs(level.orderValues.reduce((sum, order) => sum + order.amount, 0) - level.variations) < 0.01
+      ? level.orderValues.map(({ number, description, amount, toDate, rest }) => ({ number, description, amount: round(amount), share: rest === undefined && amount > 0 ? toDate / amount : null })) : [],
     share: schedule ? milestoneShare(schedule, data, termId) : level.sumAfter !== 0 && progressOf(statement.totals) !== null ? level.toDate / level.sumAfter : progressOf(statement.totals),
-    valueToDate, previous, thisTerm, variationWork,
+    valueToDate, previous, thisTerm, variationWork, takenOff,
     retentionPercent: terms.retentionPercent,
     retention, advance, payableExclVat,
     vatPercent: terms.vatShare > 0 ? terms.vatPercent ?? null : null,

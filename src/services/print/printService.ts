@@ -1,3 +1,5 @@
+import { contractDocument } from '@/services/execution/contractChanges';
+import { contractChangeLines } from './contractChangeLines';
 import { printFontCss, printHtmlInPage } from './browserPrint';
 import type { CostItem, CostSchedule, CompanyInfo } from '@/types/costModel';
 import type { ReportView, PageOrientation, PageSize } from '@/state/slices/uiSlice';
@@ -245,15 +247,16 @@ function buildHtml(
   // Alleen de gekozen variant, met totalen over die variant (zoals grid en
   // statusbalk); zonder gekozen variant blijven de regels ongewijzigd.
   // De afmetingenstaat negeert "alleen hoofdstuktotalen": hij gaat over de posten.
-  const variantItems = variantCalculatedItems(itemsIn, schedule);
   // Net zo de Spaanse projectdocumenten (#161): die tonen altijd de partidas.
+  const contractDoc = contractDocument(view, variantCalculatedItems(itemsIn, schedule), schedule);
+  const variantItems = contractDoc.items;
   const items = view === 'afmetingenstaat' || view === 'standvanhetwerk' || view === 'termijnstaat' || isProjectDocumentView(view) ? variantItems : itemsForReport(schedule, variantItems);
   // Bouw 1 view uses its own dedicated builder (always landscape).
   // IBIS-stijl en directiebegroting renderen als PDF via de Rust/Typst-
   // template; de browser-print (zonder Tauri) valt terug op de Bouw 1
   // HTML-builder als vangnet.
   if (view === 'bouw1' || view === 'ibis' || view === 'directie') {
-    return buildBouw1Html(schedule, items, includeActions, companyInfo, logoDataUrl, ctx, paperSize);
+    return buildBouw1Html(schedule, items, includeActions, companyInfo, logoDataUrl, ctx, paperSize, contractDoc.changes);
   }
   const pageSizeCss = cssPageSize(paperSize, orientation);
   const title = getViewTitle(view, t);
@@ -447,6 +450,13 @@ function buildHtml(
       <td colspan="${totalLabelColspan}" class="total-label">${escapeHtml(t('totals.totalExclVat'))}</td>
       <td class="amount">${fmtCurrency(grandTotal)}</td>
     </tr>`;
+  }
+
+  // What was agreed since the contract, order by order, and what the sum is after it.
+  if (hasTotalCol) {
+    for (const line of contractChangeLines(contractDoc.changes, t)) {
+      tableRows += `<tr class="${line.strong ? 'total-row' : 'staart-row'}"><td colspan="${colCount - 1}" class="${line.strong ? 'total-label' : 'desc'}">${escapeHtml(line.label)}</td><td class="amount">${fmtCurrency(line.amount)}</td></tr>`;
+    }
   }
 
   const actionsHtml = includeActions

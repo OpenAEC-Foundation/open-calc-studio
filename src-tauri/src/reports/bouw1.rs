@@ -485,6 +485,11 @@ fn build_bouw1_data(request: &ReportRequest) -> Bouw1ReportData {
             is_bold: true,
         });
 
+        // Meer- en minderwerk met akkoord, met de aanneemsom erna (#46).
+        for (label, value, strong) in request.contract_change_lines() {
+            all_rows.push(Bouw1TotalenRow { is_bold: strong, ..bold_total(label, value) });
+        }
+
         Some(Bouw1Totalen { rows: all_rows })
     } else {
         None

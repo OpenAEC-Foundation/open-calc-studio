@@ -75,7 +75,8 @@
     "missing": "Nimikkeitä, joille on kirjattu määriä mutta joita ei enää ole tässä kustannusarviossa: {{number}}. Ne eivät ole mukana summissa.",
     "none": "Maksueriä ei vielä ole. Luo sellainen kohdassa Toteutus.",
     "noPosts": "Tässä kustannusarviossa ei ole vielä nimikkeitä.",
-    "quantityDone": "Määrä valmis"
+    "quantityDone": "Määrä valmis",
+    "omitted": "jätetty pois"
   },
   "certificate": {
     "valueToDate": "Työn arvo tämän maksuerän loppuun mennessä",
@@ -94,7 +95,9 @@
     "contractSumAfter": "Urakkasumma muutosten jälkeen",
     "variationsToDate": "Lisä- ja muutostyöt tämän maksuerän loppuun mennessä",
     "milestones": "Välitavoitteet",
-    "milestoneOpen": "ei vielä saavutettu"
+    "milestoneOpen": "ei vielä saavutettu",
+    "extraWork": "Lisätyö",
+    "omittedWork": "Poistuva työ"
   },
   "measurements": {
     "count": "Kpl",

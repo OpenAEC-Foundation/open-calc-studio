@@ -75,7 +75,8 @@
     "missing": "Articole cu cantități înregistrate care nu mai sunt în acest deviz: {{number}}. Nu sunt incluse în sume.",
     "none": "Nu există încă nicio situație. Creați una în Execuție.",
     "noPosts": "Acest deviz nu are încă articole.",
-    "quantityDone": "Cant. realizată"
+    "quantityDone": "Cant. realizată",
+    "omitted": "lucrări eliminate"
   },
   "certificate": {
     "valueToDate": "Valoarea lucrărilor până la această situație inclusiv",
@@ -94,7 +95,9 @@
     "contractSumAfter": "Valoare contract după modificări",
     "variationsToDate": "Lucrări în plus și în minus până la această situație inclusiv",
     "milestones": "Jaloane",
-    "milestoneOpen": "încă neatins"
+    "milestoneOpen": "încă neatins",
+    "extraWork": "Lucrări în plus",
+    "omittedWork": "Lucrări în minus"
   },
   "measurements": {
     "count": "Nr.",

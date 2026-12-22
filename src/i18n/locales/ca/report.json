@@ -75,7 +75,8 @@
     "missing": "Partides amb quantitats registrades que ja no són en aquest pressupost: {{number}}. No compten en els imports.",
     "none": "Encara no hi ha cap certificació. Creeu-ne una a Execució.",
     "noPosts": "Aquest pressupost encara no té partides.",
-    "quantityDone": "Amid. executat"
+    "quantityDone": "Amid. executat",
+    "omitted": "obra suprimida"
   },
   "certificate": {
     "valueToDate": "Valor de l'obra executada fins a aquesta certificació inclosa",
@@ -94,7 +95,9 @@
     "contractSumAfter": "Pressupost de contracta després de les modificacions",
     "variationsToDate": "Addicionals i deductius fins a aquesta certificació inclosa",
     "milestones": "Fites",
-    "milestoneOpen": "encara no assolida"
+    "milestoneOpen": "encara no assolida",
+    "extraWork": "Addicional",
+    "omittedWork": "Deductiu"
   },
   "measurements": {
     "count": "Uts.",

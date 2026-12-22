@@ -52,7 +52,7 @@ describe('variation orders in the execution view (issue #46)', () => {
   const band = () => cells(heading('orders').closest('tr')!);
   const rows = () => [...node.querySelectorAll<HTMLElement>('tbody.exec-order')];
   const more = (row: number) => rows()[row].querySelector<HTMLButtonElement>('.exec-item-more')!;
-  const unfold = async (row = 0) => { if (more(row).getAttribute('aria-expanded') === 'false') await act(async () => more(row).click()); };
+  const unfold = async (row = 0) => { if (more(row)?.getAttribute('aria-expanded') === 'false') await act(async () => more(row).click()); };
   /** Opens the part with the orders, and the details of the first one. */
   const openOrders = async () => {
     if (heading('orders')?.getAttribute('aria-expanded') === 'false') await act(async () => heading('orders').click());
@@ -111,7 +111,7 @@ describe('variation orders in the execution view (issue #46)', () => {
     expect(plain(node.querySelector('.exec-orders-add'))).toBe('MeerwerkMinderwerkMijlpaal toevoegen');
     // The first order brings the heading, with the agreed orders together in the column of the amounts.
     await act(async () => button('Meerwerk')!.click());
-    expect(parts()).toEqual(['thead', 'tbody', 'exec-orders-head', 'exec-order is-open is-waiting', 'exec-orders-foot', 'tfoot']);
+    expect(parts()).toEqual(['thead', 'tbody', 'exec-orders-head', 'exec-order is-waiting', 'exec-orders-foot', 'tfoot']);
     expect(band().slice(0, 3)).toEqual(['', 'Meer- en minderwerk', '€ 0,00']);
     expect(heading('orders').getAttribute('aria-expanded')).toBe('true');
     expect(node.querySelector('.exec-panel [data-section="orders"]')).toBeNull();
@@ -159,7 +159,7 @@ describe('variation orders in the execution view (issue #46)', () => {
     await act(async () => [...node.querySelectorAll<HTMLButtonElement>('.exec-panel-actions button')][1].click());
     expect(rows().map(row => row.querySelector<HTMLInputElement>('.exec-item-number')!.value)).toEqual(['MW-01']);
     expect([...section('orders').querySelectorAll('input')].every(input => input.disabled)).toBe(true);
-    expect(section('orders').querySelectorAll('.exec-item-more, .exec-add')).toHaveLength(0);
+    expect(section('orders').querySelectorAll('.exec-add')).toHaveLength(0);
   });
 
   it('extra work gets a number, its chapter and the day the client agreed; the row says whether it counts', async () => {
@@ -168,15 +168,15 @@ describe('variation orders in the execution view (issue #46)', () => {
     await act(async () => button('Meerwerk')!.click());
     expect(execution().variations).toEqual([{ id: expect.any(String), number: 'MW-01', description: '' }]);
     expect(document.activeElement?.classList.contains('exec-item-name')).toBe(true);
-    // A new one is folded out, so what it needs is on screen.
-    expect([...rows()[0].querySelectorAll('.exec-order-field > span')].map(plain)).toEqual(['In de begroting als']);
+    // An amount is all it asks: there is nothing to fold out, and the way to the estimate stands on the row.
+    expect(more(0)).toBeNull();
+    expect(rows()[0].querySelector<HTMLButtonElement>('.exec-order-estimate')!.title).toBe('Uitwerken in de begroting');
     await type(rows()[0].querySelector<HTMLInputElement>('.exec-item-name')!, 'Extra wand');
-    expect([...work().options].map(option => option.textContent)).toEqual(['niet in de begroting', '21 BETONWERK', '90 MEERWERK']);
-    await choose(work(), 'h2');
-    // Before the first lock nobody knows which chapters are contract work: it says what happens, with the amount the order gets.
-    expect(plain({ textContent: confirm.mock.calls[0][0] } as Element)).toBe('Het hele hoofdstuk 90 MEERWERK (€ 1.200,00) telt dan als meerwerk en niet meer als contractwerk. Doorgaan?');
-    // 1000 direct at the factor of the contract (8400 / 7000), as the grey text of the empty field.
-    expect([amount().value, hint(amount())]).toEqual(['', '€ 1.200,00']);
+    // Its work is chapter 90 of the estimate.
+    await act(async () => s().setSchedule({ execution: { ...execution(), variations: [{ ...execution().variations![0], chapterId: 'h2' }] } }));
+    // 1000 direct at the factor of the contract (8400 / 7000), and the name it has there.
+    expect(shown(amount())).toBe('€ 1.200,00');
+    expect(rows()[0].querySelector<HTMLInputElement>('.exec-item-name')!.value).toBe('MEERWERK');
     expect(counts()).toBe('Vink het aan zodra de opdrachtgever akkoord is. Pas dan telt het mee.');
     expect(rows()[0].classList.contains('is-waiting')).toBe(true);
     expect(plain(node.querySelector('.exec-orders-add'))).not.toContain('1.200,00');
@@ -184,7 +184,8 @@ describe('variation orders in the execution view (issue #46)', () => {
     expect(lines()[1][0]).not.toBe('Meer- en minderwerk, akkoord');
     await agreeOn('2026-10-15');
     // Agreed: the amount is fixed that day, and can be set to the price agreed.
-    expect(execution().variations).toEqual([{ id: expect.any(String), number: 'MW-01', description: 'Extra wand', chapterId: 'h2', amount: 1200, approvedOn: '2026-10-15' }]);
+    expect(execution().variations).toHaveLength(1);
+    expect(execution().variations![0]).toMatchObject({ number: 'MW-01', description: 'Extra wand', chapterId: 'h2', amount: 1200, worth: 1200, approvedOn: '2026-10-15' });
     expect(counts()).toBe('vanaf Termijn 1, nu 50% gereed');
     expect(countsIn()).toBe('telt');
     expect(lines().slice(0, 3)).toEqual([['Aanneemsom excl. BTW', '€ 8.400,00'], ['Meer- en minderwerk, akkoord', '€ 1.200,00'], ['Aanneemsom na wijzigingen', '€ 9.600,00']]);
@@ -192,10 +193,8 @@ describe('variation orders in the execution view (issue #46)', () => {
     expect(execution().variations![0].amount).toBe(1100);
     await agreeOn('2026-12-24');
     expect(counts()).toBe('vanaf de volgende termijn');
-    // Folded, the line says why it is ticked and does not count here.
-    await act(async () => more(0).click());
-    expect([countsIn(), plain(rows()[0].querySelector('.exec-item-reason'))]).toEqual(['', 'Akkoord na deze termijn, telt later mee']);
-    await unfold();
+    // The line says why it is ticked and does not count here.
+    expect([countsIn(), plain(rows()[0].querySelector('.exec-item-reason'))]).toEqual(['', 'Voor termijn 2']);
     // An agreed order goes only after a yes.
     confirm.mockReturnValue(false);
     await act(async () => removeButton().click());
@@ -203,22 +202,21 @@ describe('variation orders in the execution view (issue #46)', () => {
     expect(execution().variations).toHaveLength(1);
   });
 
-  it('a typed price is never lost: not when a chapter is chosen, nor when it goes again', async () => {
-    vi.spyOn(window, 'confirm').mockReturnValue(true);
-    await act(async () => s().setSchedule({ execution: { ...oneTerm, variations: [order({ chapterId: undefined, amount: 1850 })] } }));
+  it('a typed price is never lost: not when what is dropped is chosen, nor when it goes again', async () => {
+    await act(async () => s().setSchedule({ execution: { ...oneTerm, variations: [order({ chapterId: undefined, less: true, amount: -1850 })] } }));
     await openOrders();
-    await choose(work(), 'h2');
-    expect(execution().variations![0]).toMatchObject({ chapterId: 'h2', amount: 1850 });
+    await choose(work(), 'b');
+    expect(execution().variations![0]).toMatchObject({ droppedId: 'b', amount: -1850 });
     await agreeOn('2026-10-15');
     await agreeOn('');
-    expect(execution().variations![0].amount).toBe(1850);
-    // An amount that came from the chapter goes along when the chapter does, so an agreed order is not left at nothing.
+    expect(execution().variations![0].amount).toBe(-1850);
+    // An amount that came from the post goes along when the post does, so an agreed order is not left at nothing.
     await type(amount(), '');
     await agreeOn('2026-10-15');
-    expect(execution().variations![0].amount).toBe(1200);
+    expect(execution().variations![0].amount).toBe(-2100);
     await choose(work(), '');
-    expect(execution().variations![0]).toMatchObject({ amount: 1200, approvedOn: '2026-10-15' });
-    expect(execution().variations![0].chapterId).toBeUndefined();
+    expect(execution().variations![0]).toMatchObject({ amount: -2100, approvedOn: '2026-10-15' });
+    expect(execution().variations![0].droppedId).toBeUndefined();
     expect(counts()).toBe('in Termijn 1');
   });
 
@@ -240,7 +238,7 @@ describe('variation orders in the execution view (issue #46)', () => {
     expect(execution().variations![0]).toMatchObject({ less: true, droppedId: 'b' });
     expect(work().title).toBe('');
     // 2000 of the 8000 direct, at 8400 for the whole.
-    expect(hint(amount())).toBe('€ -2.100,00');
+    expect(shown(amount())).toBe('€ -2.100,00');
     await agreeOn('2026-10-20');
     expect(lines()[2]).toEqual(['Aanneemsom na wijzigingen', '€ 6.300,00']);
     // Another order cannot take the same work.
@@ -266,8 +264,8 @@ describe('variation orders in the execution view (issue #46)', () => {
   it('how far extra work without work in the estimate is, is filled in on its row; the amount of the term follows', async () => {
     await act(async () => s().setSchedule({ execution: { ...oneTerm, variations: [order({ chapterId: undefined, amount: 1000, approvedOn: '2026-10-15' })] } }));
     const share = () => rows()[0].querySelector<HTMLInputElement>('.exec-order-share input')!;
-    // Nothing filled in: billed whole.
-    expect([share().value, plain(rows()[0].querySelector('.exec-order-term'))]).toEqual(['100', '€ 1.000,00']);
+    // Nothing filled in: nothing done yet, so nothing billed.
+    expect([share().value, plain(rows()[0].querySelector('.exec-order-term'))]).toEqual(['0', '€ 0,00']);
     await type(share(), '40%');
     expect(execution().terms[0].orderShares).toEqual({ v1: 0.4 });
     expect([share().value, plain(rows()[0].querySelector('.exec-order-term'))]).toEqual(['40', '€ 400,00']);
@@ -275,61 +273,36 @@ describe('variation orders in the execution view (issue #46)', () => {
     expect(share().getAttribute('aria-invalid')).toBe('true');
     await type(share(), '');
     expect(execution().terms[0].orderShares).toBeUndefined();
-    // Work in the estimate goes by its posts, less work comes off whole: nothing to fill in there.
+    // Work in the estimate is filled in the same way and goes to its posts; less work comes off whole: nothing to fill in there.
     await act(async () => s().setSchedule({ execution: { ...oneTerm, variations: [order({ approvedOn: '2026-10-15', amount: 1200 }), order({ id: 'v2', number: 'MW-02', chapterId: undefined, less: true, amount: -100, approvedOn: '2026-10-15' })] } }));
-    expect(node.querySelector('.exec-order-share')).toBeNull();
+    expect(rows().map(row => !!row.querySelector('.exec-order-share'))).toEqual([true, false]);
   });
 
-  it('a right click on a row of the table drops it as less work, or makes a chapter extra work', async () => {
+  it('a right click on a row of the table drops it as less work', async () => {
     const menu = async (code: string) => {
       const cell = [...node.querySelectorAll('tbody tr[data-row] .exec-code')].find(td => td.textContent === code)!;
       await act(async () => { cell.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: 10, clientY: 10 })); });
       return [...node.querySelectorAll<HTMLButtonElement>('[role="menuitem"]')];
     };
     const items = await menu('21.20');
-    expect(items).toHaveLength(2);
+    expect(items.map(item => item.textContent)).toEqual(['Laat vervallen (minderwerk)', 'Meerwerk toevoegen', 'Contract opnieuw vastleggen']);
     await act(async () => items[0].click());
     expect(node.querySelector('[role="menu"]')).toBeNull();
     expect(execution().variations).toEqual([{ id: expect.any(String), number: 'MW-01', description: 'Vloer beton', less: true, droppedId: 'b' }]);
-    expect(hint(amount())).toBe('€ -2.100,00');
+    expect(shown(amount())).toBe('€ -2.100,00');
     // The row is in an order now: nothing to choose on it, nor on the chapter above it.
     expect((await menu('21.20'))[0].disabled).toBe(true);
     await act(async () => { document.body.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })); });
-    expect((await menu('21')).map(item => item.disabled)).toEqual([true, true, false]);
-    await act(async () => { document.body.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })); });
-    // A chapter as extra work: it asks first, as the choice in the details does.
-    vi.spyOn(window, 'confirm').mockReturnValue(true);
-    const chapter = await menu('90');
-    await act(async () => chapter[1].click());
-    expect(execution().variations![1]).toMatchObject({ number: 'MW-02', description: 'MEERWERK', chapterId: 'h2' });
+    expect((await menu('21')).map(item => item.disabled)).toEqual([true, false, false]);
   });
 
-  it('an order whose chapter was deleted says so and can be put right', async () => {
+  it('extra work whose chapter was deleted goes on as an amount', async () => {
     await act(async () => s().setSchedule({ execution: { ...oneTerm, variations: [order({ chapterId: 'weg' })] } }));
     await openOrders();
-    expect(work().selectedOptions[0].textContent).toBe('staat niet meer in de begroting');
     await agreeOn('2026-10-15');
-    await choose(work(), '');
-    expect(execution().variations![0].chapterId).toBeUndefined();
     await type(amount(), '500');
+    expect(execution().variations![0].amount).toBe(500);
     expect(counts()).toBe('in Termijn 1');
-  });
-
-  it('once the contract estimate is kept, new chapters come first and only a contract chapter asks', async () => {
-    // Kept before chapter 90 came in: only chapter 21 is contract work.
-    const kept = layBaseline(oneTerm, buildExecutionStatement(sampleItems().slice(0, 3), { terms: [] }, null), 8400, '2026-10-01');
-    await act(async () => s().setSchedule({ execution: { ...kept, variations: [order({ chapterId: undefined })] } }));
-    await openOrders();
-    expect([...work().querySelectorAll('optgroup')].map(group => [group.label, [...group.querySelectorAll('option')].map(option => option.textContent)])).toEqual([
-      ['Nieuw sinds het contract', ['90 MEERWERK']], ['Contractwerk', ['21 BETONWERK']],
-    ]);
-    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
-    await choose(work(), 'h1');
-    expect(confirm).toHaveBeenCalledTimes(1);
-    expect(execution().variations![0].chapterId).toBeUndefined();
-    await choose(work(), 'h2');
-    expect(confirm).toHaveBeenCalledTimes(1);
-    expect(execution().variations![0].chapterId).toBe('h2');
   });
 
   it('posts that differ from the kept estimate without a variation show above the term, and the button there opens the orders', async () => {
@@ -362,13 +335,11 @@ describe('variation orders in the execution view (issue #46)', () => {
     expect(execution().variations![0].worth).toBe(2100);
   });
 
-  it('work that is gone gives no amount: the row asks for it', async () => {
+  it('work that is gone gives no amount: agreed, it stands at nothing', async () => {
     await act(async () => s().setSchedule({ execution: { ...oneTerm, variations: [order({ chapterId: 'weg', approvedOn: '2026-10-15' })] } }));
     await openOrders();
-    expect(counts()).toBe('nee, bedrag ontbreekt');
-    await choose(work(), '');
-    expect(execution().variations![0].amount).toBeUndefined();
-    expect(counts()).toBe('nee, bedrag ontbreekt');
+    expect(shown(amount())).toBe('€ 0,00');
+    expect(node.textContent).not.toContain('bedrag ontbreekt');
   });
 
   it('extra work on a chapter without prices counts at once', async () => {
@@ -381,7 +352,7 @@ describe('variation orders in the execution view (issue #46)', () => {
   it('an amount reads the same before and after the client agreed, also an amount of nothing', async () => {
     await act(async () => s().setSchedule({ execution: { ...oneTerm, variations: [order()] } }));
     await openOrders();
-    expect(hint(amount())).toBe('€ 1.200,00');
+    expect(shown(amount())).toBe('€ 1.200,00');
     await agreeOn('2026-10-15');
     expect(shown(amount())).toBe('€ 1.200,00');
     await type(amount(), '0');
@@ -399,23 +370,12 @@ describe('variation orders in the execution view (issue #46)', () => {
     expect(list().open).toBe(true);
     // Its name is not known any more: nothing but what happened, without a loose dot.
     expect([...list().querySelectorAll('li')].map(plain)).toEqual(['staat niet meer in de begroting']);
-    expect(plain([...list().querySelectorAll('p')].pop()!)).toBe('Is er met de opdrachtgever meer- of minderwerk afgesproken? Voeg het hier dan toe.');
+    expect(plain([...list().querySelectorAll('p')].pop()!)).toMatch(/^Het contract blijft zoals het was afgesproken/);
     // An order added from the list leaves it open.
     await act(async () => button('Meerwerk')!.click());
     expect(rows()).toHaveLength(1);
     expect(list().open).toBe(true);
     expect(document.activeElement?.classList.contains('exec-item-name')).toBe(true);
-  });
-
-  it('extra work without a chapter says how it is kept from counting twice', async () => {
-    vi.spyOn(window, 'confirm').mockReturnValue(true);
-    await openOrders();
-    await act(async () => button('Meerwerk')!.click());
-    expect([work().options[0].textContent, work().title]).toEqual(['niet in de begroting', expect.stringContaining('Anders telt het dubbel.')]);
-    // Not agreed yet: the tick says what it is for.
-    expect(rows()[0].querySelector<HTMLInputElement>('input[type="checkbox"]')!.title).toBe('Vink het aan zodra de opdrachtgever akkoord is. Pas dan telt het mee.');
-    await choose(work(), 'h2');
-    expect(work().title).toBe('');
   });
 
   it('Ctrl+Z and Ctrl+Y in the date step through the changes of the app, unless a date is half typed', async () => {
@@ -447,24 +407,18 @@ describe('variation orders in the execution view (issue #46)', () => {
     expect((await drop(0))?.textContent).toBe('Meerwerk');
   });
 
-  it('in the term a chapter says which variation it is in and whether it counts', async () => {
+  it('extra work stands with its order, not among the posts, and counts once it is agreed', async () => {
     await act(async () => s().setSchedule({ execution: { ...oneTerm, variations: [order()] } }));
-    const chapterRow = () => [...node.querySelectorAll<HTMLTableRowElement>('tbody tr.exec-chapter')].find(row => row.textContent?.includes('MEERWERK'))!;
-    expect(plain(chapterRow().querySelector('.exec-chapter-note'))).toBe('MW-01 · nog geen akkoord, telt niet mee');
-    expect(chapterRow().classList.contains('exec-variation-open')).toBe(true);
-    const post = [...node.querySelectorAll<HTMLTableRowElement>('tbody tr')].find(row => row.textContent?.includes('Extra wand'))!;
-    expect(post.classList.contains('exec-variation-open')).toBe(true);
+    // It is no contract work, so it stands with its order and not among the posts.
+    const among = () => [...node.querySelectorAll('tbody:not(.exec-order) tr')].some(row => /90\.10/.test(row.textContent ?? ''));
+    expect([among(), rows().length]).toEqual([false, 1]);
     await openOrders();
-    expect(plain(node.querySelector('.exec-orders-add'))).not.toContain('1.200,00');
+    expect(plain(rows()[0])).toContain('90.10Extra wand');
     expect(node.querySelectorAll('tfoot tr').length).toBe(2);
-    // Agreed after this term is another reason than no agreement.
     await act(async () => s().setSchedule({ execution: { ...oneTerm, variations: [order({ approvedOn: '2026-11-15', amount: 1200 })] } }));
-    expect(plain(chapterRow().querySelector('.exec-chapter-note'))).toBe('MW-01 · akkoord, telt later mee');
     expect(counts()).toBe('vanaf de volgende termijn');
 
     await act(async () => s().setSchedule({ execution: { ...oneTerm, variations: [order({ approvedOn: '2026-10-15' })] } }));
-    expect(plain(chapterRow().querySelector('.exec-chapter-note'))).toBe('MW-01 · akkoord');
-    expect(chapterRow().classList.contains('exec-variation-open')).toBe(false);
     expect(node.querySelector('.exec-warnings')).toBeNull();
     // The sum spelled out next to the table, as on the certificate.
     expect(lines()).toEqual([
@@ -487,13 +441,18 @@ describe('variation orders in the execution view (issue #46)', () => {
     const certificate = {
       termNumber: 1, termName: '', periodStart: null, periodEnd: '2026-10-31', lockedDate: null,
       contractSum: 8400, variations: 1200, contractSumAfter: 9600, share: 0.3125, valueToDate: 3000, previous: 0, thisTerm: 3000, variationWork: 0,
+      orders: [{ number: 'MW-01', description: 'Extra wand', amount: 1200, share: 0.5 }],
       retentionPercent: 0, retention: 0, advance: 0, payableExclVat: 3000, vatPercent: null, vat: 0, payableInclVat: 3000,
       basis: 'work', milestones: [], missing: 0,
     } as unknown as PaymentCertificate;
+    // By name, with how much of it is billed.
+    expect(paymentCertificateLines(certificate, ctx)[1].share).toBe('50%');
+    // A locked term that kept no names has one line for all of them.
+    expect(paymentCertificateLines({ ...certificate, orders: [] }, ctx)[1]).toMatchObject({ label: 'Meer- en minderwerk, akkoord', amount: 1200 });
     expect(paymentCertificateLines(certificate, ctx).slice(0, 4).map(line => [line.label, line.amount])).toEqual([
-      ['Aanneemsom excl. BTW', 8400], ['Meer- en minderwerk, akkoord', 1200], ['Aanneemsom na wijzigingen', 9600], ['Waarde van het werk t/m deze termijn', 3000],
+      ['Aanneemsom excl. BTW', 8400], ['Meerwerk MW-01 Extra wand', 1200], ['Aanneemsom na wijzigingen', 9600], ['Waarde van het werk t/m deze termijn', 3000],
     ]);
     // Without variations the two lines stay away.
-    expect(paymentCertificateLines({ ...certificate, variations: 0 }, ctx).map(line => line.label)).not.toContain('Aanneemsom na wijzigingen');
+    expect(paymentCertificateLines({ ...certificate, variations: 0, orders: [] }, ctx).map(line => line.label)).not.toContain('Aanneemsom na wijzigingen');
   });
 });

@@ -64,6 +64,12 @@ pub struct ProgressRow {
     pub description: String,
     #[serde(default)]
     pub depth: u32,
+    /// "extra" of "less": de rij van een opdracht voor meer- of minderwerk; leeg bij gewoon werk.
+    #[serde(default)]
+    pub change: String,
+    /// Vervallen door een opdracht voor minderwerk.
+    #[serde(default)]
+    pub omitted: bool,
     /// Posten: eenheid en hoeveelheid gereed t/m deze termijn.
     #[serde(default)]
     pub unit: String,
@@ -99,6 +105,9 @@ pub struct ProgressReport {
     pub rows: Vec<ProgressRow>,
     #[serde(default)]
     pub totals: ProgressAmounts,
+    /// Meerwerk met akkoord, per opdracht, bij een rapport in directe kosten; in geen van de regels erboven.
+    #[serde(default)]
+    pub orders: Vec<ProgressRow>,
     /// Dezelfde voortgang op contractniveau, bij een rapport in directe kosten.
     #[serde(default)]
     pub contract_totals: Option<ProgressAmounts>,
@@ -201,6 +210,23 @@ pub(crate) fn term_line(request: &ReportRequest, report: &ProgressReport) -> Str
         .join(" · ")
 }
 
+/// De naam van een rij, met erachter dat het meerwerk, minderwerk of vervallen is.
+fn row_name(request: &ReportRequest, row: &ProgressRow) -> String {
+    let mut name = row.description.clone();
+    let change = match row.change.as_str() {
+        "extra" => request.lbl("certificate.extraWork", "Meerwerk"),
+        "less" => request.lbl("certificate.omittedWork", "Minderwerk"),
+        _ => "",
+    };
+    let omitted = if row.omitted { request.lbl("progress.omitted", "vervallen") } else { "" };
+    for part in [change, omitted] {
+        if !part.is_empty() {
+            name = format!("{} · {}", name, part);
+        }
+    }
+    name
+}
+
 /// Rijen en rij-opmaak van de tabel; los van het tekenen, zodat te testen.
 pub(crate) fn table_rows(request: &ReportRequest, report: &ProgressReport) -> (Vec<Vec<String>>, Vec<Option<RowOverride>>) {
     let nf = &request.number_format;
@@ -228,7 +254,7 @@ pub(crate) fn table_rows(request: &ReportRequest, report: &ProgressReport) -> (V
     };
 
     for row in &report.rows {
-        let description = format!("{}{}", "  ".repeat(row.depth as usize), row.description);
+        let description = format!("{}{}", "  ".repeat(row.depth as usize), row_name(request, row));
         rows.push(line(&row.code, description, &row.amounts, row.quantity, &row.unit));
         overrides.push(if row.kind == "chapter" {
             Some(RowOverride { top_rule: row.depth == 0, bottom_rule: row.depth == 0, ..bold() })
@@ -256,6 +282,15 @@ pub(crate) fn table_rows(request: &ReportRequest, report: &ProgressReport) -> (V
     let total_label = if at_contract { contract_label.clone() } else { request.lbl("progress.totalDirect", "Totaal · Directe kosten").to_string() };
     rows.push(line("", total_label, &report.totals, None, ""));
     overrides.push(Some(RowOverride { top_rule_sum: true, ..bold() }));
+    // Meerwerk staat apart van het werk van het contract, voor de afgesproken bedragen.
+    if !report.orders.is_empty() {
+        rows.push(note(request.lbl("certificate.variations", "Meer- en minderwerk, akkoord").to_string()));
+        overrides.push(Some(bold()));
+    }
+    for row in &report.orders {
+        rows.push(line(&row.code, row_name(request, row), &row.amounts, None, ""));
+        overrides.push(None);
+    }
     if let Some(contract) = &report.contract_totals {
         rows.push(line("", contract_label, contract, None, ""));
         overrides.push(Some(bold()));

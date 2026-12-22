@@ -15,6 +15,24 @@ use std::collections::HashMap;
 
 pub use numfmt::NumberFormat;
 
+/// Wat er na het contract is afgesproken: elke opdracht met zijn bedrag, en de som erna (excl. btw).
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ContractChanges {
+    /// De aanneemsom, als het totaal boven deze regels een ander bedrag is.
+    #[serde(default)]
+    pub contract_sum: Option<f64>,
+    pub orders: Vec<ContractChange>,
+    pub after: f64,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ContractChange {
+    pub label: String,
+    pub amount: f64,
+}
+
 #[derive(Debug, Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ReportRequest {
@@ -58,6 +76,10 @@ pub struct ReportRequest {
     /// `report_view == "termijnstaat"`. Zie certificate.rs.
     #[serde(default)]
     pub payment_certificate: Option<certificate::PaymentCertificate>,
+    /// Meer- en minderwerk met akkoord (#46), onder het totaal van een rapport over de
+    /// begroting; `None` zonder. Zie src/services/execution/contractChanges.ts.
+    #[serde(default)]
+    pub contract_changes: Option<ContractChanges>,
     /// Spaans projectdocument (#161), door de app opgebouwd; alleen bij de
     /// Spaanse projectdocumenten (PROJECT_DOCUMENT_VIEWS in projectDocumentViews.ts). Zie
     /// project_document.rs.
@@ -74,6 +96,32 @@ impl ReportRequest {
     /// Als [`lbl`](Self::lbl), met `{{naam}}`-placeholders ingevuld.
     pub fn lbl_fmt(&self, key: &str, nl_default: &str, args: &[(&str, &str)]) -> String {
         label_fmt(&self.labels, key, nl_default, args)
+    }
+
+    /// "Meerwerk VO-01 Extra wand": eerst wat het is, dan het nummer en de naam.
+    pub fn order_label(&self, amount: f64, name: &[&str]) -> String {
+        let kind = if amount < 0.0 {
+            self.lbl("certificate.omittedWork", "Minderwerk")
+        } else {
+            self.lbl("certificate.extraWork", "Meerwerk")
+        };
+        std::iter::once(kind)
+            .chain(name.iter().map(|part| part.trim()))
+            .filter(|part| !part.is_empty())
+            .collect::<Vec<_>>()
+            .join(" ")
+    }
+
+    /// De regels onder het totaal: (omschrijving, bedrag, vet). Leeg zonder meer- of minderwerk.
+    pub fn contract_change_lines(&self) -> Vec<(String, f64, bool)> {
+        let Some(changes) = &self.contract_changes else { return Vec::new() };
+        let mut out = Vec::new();
+        if let Some(sum) = changes.contract_sum {
+            out.push((self.lbl("totals.contractSumExclVat", "Aanneemsom excl. BTW").to_string(), sum, false));
+        }
+        out.extend(changes.orders.iter().map(|order| (self.order_label(order.amount, &[&order.label]), order.amount, false)));
+        out.push((self.lbl("certificate.contractSumAfter", "Aanneemsom na wijzigingen").to_string(), changes.after, true));
+        out
     }
 
     /// Eenheidscode (st, uur, m², …) in de rapporttaal; onbekend = ongewijzigd.

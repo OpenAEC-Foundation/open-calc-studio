@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { SidePanelContext } from '@/components/layout/sidePanelSlot';
 import { localStore } from '@/utils/browserStorage';
 import { formatDecimals, getNumberLocale } from '@/utils/formatting';
+import { parseLocalIsoDate } from '@/utils/localDate';
 import { termMilestones } from '@/services/execution/executionStatement';
 import type { PaymentCertificate } from '@/services/execution/paymentCertificate';
 import { paymentCertificateLines } from '@/services/print/paymentCertificateHtml';
@@ -11,11 +12,12 @@ import type { ExecutionData, ExecutionTerm } from '@/types/costModel';
 
 /**
  * What the client pays for one term (issue #46), next to its table. It reads
- * from top to bottom as the payment certificate: the amount to pay, and the
- * calculation that ends in it, with the lines of the certificate in three
- * groups (the contract, the work, what is paid of it). Nothing in it folds;
- * it scrolls when the window is too low, above the buttons, which stay in
- * view. The milestones and the variation orders are rows of the table.
+ * from top to bottom as the payment certificate: the term, whether its amounts
+ * still move and the amount to pay, and the calculation that ends in it, with
+ * the lines of the certificate in three groups (the contract, the work, what
+ * is paid of it). Nothing in it folds. The buttons close it off, right under
+ * the total; in a low window the rest scrolls above them. The milestones and
+ * the variation orders are rows of the table.
  *
  * The panel stands where Properties is in the other views, folds to the same
  * bar, and stays the way you left it.
@@ -111,6 +113,11 @@ export const TermPanel: React.FC<{
   const leftToBill = certificate.contractSumAfter - certificate.valueToDate;
   const overSum = leftToBill < -0.005;
   const name = tr('views.termijnstaat');
+  // Whether the amounts still move: the line the certificate itself has for it, or the day the term was locked.
+  const lockedDay = parseLocalIsoDate(term.locked?.date);
+  const status = !term.locked ? tr('certificate.provisional')
+    : lockedDay ? t('execution.lockedOn', { date: new Intl.DateTimeFormat(getNumberLocale(), { day: 'numeric', month: 'short', year: 'numeric' }).format(lockedDay) })
+      : t('execution.lockedTab');
   const openPanel = (next: boolean) => { localStore.setItem(PANEL_KEY, next ? '1' : '0'); focusToggle.current = true; setOpen(next); };
   const place = (panel: React.ReactElement) => (!slot ? panel : slot.element && createPortal(panel, slot.element));
   if (!open) {
@@ -131,10 +138,11 @@ export const TermPanel: React.FC<{
       <div className="right-panel-body exec-panel-body">
         <div className="exec-answer">
           <p className="exec-panel-term"><strong>{title}</strong>{subtitle && <span title={subtitle}>{subtitle}</span>}</p>
+          <p className="exec-panel-status">{status}</p>
           <p className="exec-panel-pay"><span>{payable.label}</span><strong>{money(payable.amount)}</strong></p>
-          {withVat && <p className="exec-panel-excl"><span>{tr('certificate.payableExcl')}</span><span>{money(certificate.payableExclVat)}</span></p>}
+          {withVat && <p className="exec-panel-excl exec-panel-net"><span>{tr('certificate.payableExcl')}</span><span>{money(certificate.payableExclVat)}</span></p>}
           {certificate.contractSumAfter > 0 && (overSum
-            ? <p className="exec-panel-excl exec-over" role="status" title={t('execution.overContract', { percent: shareText(workShare) })}><span>{t('execution.overSum')}</span><span>{money(-leftToBill)}</span></p>
+            ? <p className="exec-panel-excl exec-over" role="status"><span>{t('execution.overSum')}</span><span>{money(-leftToBill)}</span></p>
             : <p className="exec-panel-excl"><span>{t('execution.leftToBill')}</span><span>{money(Math.max(0, leftToBill))}</span></p>)}
           {workShare !== null && <p className="exec-panel-excl"><span>{t('execution.workDone')}</span><span>{shareText(workShare)}</span></p>}
         </div>

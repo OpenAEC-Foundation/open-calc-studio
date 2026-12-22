@@ -75,7 +75,8 @@
     "missing": "{{number}} post(er) med registrerade mängder finns inte längre i den här kalkylen och räknas inte med i beloppen.",
     "none": "Det finns ingen delbetalning ännu. Skapa en under Utförande.",
     "noPosts": "Den här kalkylen har inga poster ännu.",
-    "quantityDone": "Mgd färdig"
+    "quantityDone": "Mgd färdig",
+    "omitted": "utgått"
   },
   "certificate": {
     "valueToDate": "Värde av utfört arbete till och med denna delbetalning",
@@ -94,7 +95,9 @@
     "contractSumAfter": "Entreprenadsumma efter ändringar",
     "variationsToDate": "ÄTA-arbeten till och med denna delbetalning",
     "milestones": "Milstolpar",
-    "milestoneOpen": "ännu inte uppnådd"
+    "milestoneOpen": "ännu inte uppnådd",
+    "extraWork": "Tilläggsarbete",
+    "omittedWork": "Avgående arbete"
   },
   "measurements": {
     "count": "Antal",

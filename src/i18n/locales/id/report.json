@@ -75,7 +75,8 @@
     "missing": "{{number}} item dengan kuantitas tercatat tidak lagi ada dalam estimasi ini dan tidak dihitung dalam jumlah.",
     "none": "Belum ada termin. Buat termin di Pelaksanaan.",
     "noPosts": "Estimasi ini belum memiliki item.",
-    "quantityDone": "Vol. selesai"
+    "quantityDone": "Vol. selesai",
+    "omitted": "ditiadakan"
   },
   "certificate": {
     "valueToDate": "Nilai pekerjaan sampai dengan termin ini",
@@ -94,7 +95,9 @@
     "contractSumAfter": "Nilai kontrak setelah perubahan",
     "variationsToDate": "Pekerjaan tambah kurang sampai dengan termin ini",
     "milestones": "Tonggak",
-    "milestoneOpen": "belum tercapai"
+    "milestoneOpen": "belum tercapai",
+    "extraWork": "Pekerjaan tambah",
+    "omittedWork": "Pekerjaan kurang"
   },
   "measurements": {
     "count": "Jml",

@@ -42,9 +42,13 @@ const terms = (contractSum: number): PaymentTerms => ({ contractSum, retentionPe
 const post = (statement: ReturnType<typeof buildExecutionStatement>, id: string) =>
   statement.rows.find(row => row.kind === 'post' && row.id === id) as ExecutionPostRow;
 
+/** The statement with its posts marked as work of the contract: the first lock lays that down. */
+const inContract = (statement: ReturnType<typeof buildExecutionStatement>) =>
+  ({ ...statement, rows: statement.rows.map(row => (row.kind === 'post' ? { ...row, inContract: true } : row)) });
+
 describe('locking a term (issue #142)', () => {
   it('a locked term keeps the rows, quantities and prices of the day it was locked', () => {
-    const before = buildExecutionStatement(sampleItems(), twoTerms, 't1');
+    const before = inContract(buildExecutionStatement(sampleItems(), twoTerms, 't1'));
     const data = lockTerm(twoTerms, 't1', sampleItems(), terms(8400), '2026-11-02');
     expect(data.terms[0].locked).toMatchObject({ date: '2026-11-02', contractSum: 8400, missing: 0 });
     expect(data.terms[1].locked).toBeUndefined();
@@ -54,10 +58,11 @@ describe('locking a term (issue #142)', () => {
     const later = sampleItems(60).filter(item => item.id !== 'b' && item.id !== 'b1').map(item => (item.id === 'a' ? { ...item, description: 'Wand prefab' } : item));
     expect(buildExecutionStatement(later, data, 't1')).toEqual(before);
     expect(post(buildExecutionStatement(later, data, 't1'), 'a')).toMatchObject({ description: 'Wand beton', unitPrice: 50, budgetAmount: 5000, termAmount: 2000 });
-    // The open term after it follows the estimate of today, also in what came before.
+    // The open term after it counts by the contract laid down with the lock (#46): the price and the posts of then, by their name of today.
     const open = buildExecutionStatement(later, data, 't2');
-    expect(post(open, 'a')).toMatchObject({ description: 'Wand prefab', unitPrice: 60, previousAmount: 2400, termAmount: 1500 });
-    expect(open.missing).toBe(1);
+    expect(post(open, 'a')).toMatchObject({ description: 'Wand prefab', unitPrice: 50, estimatePrice: 60, previousAmount: 2000, termAmount: 1250 });
+    expect(post(open, 'b')).toMatchObject({ removed: true, budgetAmount: 2000, termAmount: 1000 });
+    expect(open.missing).toBe(0);
   });
 
   it('chapters of a locked term carry the sums of the posts below them, at any depth', () => {
@@ -67,7 +72,7 @@ describe('locking a term (issue #142)', () => {
     expect(statement.rows[0]).toMatchObject({ budgetAmount: 7000, previousAmount: 2000, termAmount: 2250, toDateAmount: 4250 });
     expect(statement.rows[2]).toMatchObject({ budgetAmount: 2000, previousAmount: 0, termAmount: 1000, toDateAmount: 1000 });
     expect(statement.totals).toEqual({ budgetAmount: 7000, previousAmount: 2000, termAmount: 2250, toDateAmount: 4250 });
-    expect(statement).toEqual(buildExecutionStatement(sampleItems(), twoTerms, 't2'));
+    expect(statement).toEqual(inContract(buildExecutionStatement(sampleItems(), twoTerms, 't2')));
   });
 
   it('locking a term locks the open terms before it too, each with its own statement', () => {
@@ -97,7 +102,7 @@ describe('locking a term (issue #142)', () => {
     expect(removeTerm(data, 't2').terms).toHaveLength(1);
   });
 
-  it('only the latest locked term can be opened again; then it follows the estimate of today', () => {
+  it('only the latest locked term can be opened again; it keeps counting by the contract', () => {
     const data = lockTerm(twoTerms, 't2', sampleItems(), terms(7000), '2026-12-01');
     expect(canUnlock(data, 't1')).toBe(false);
     expect(unlockTerm(data, 't1')).toBe(data);
@@ -107,7 +112,7 @@ describe('locking a term (issue #142)', () => {
     expect('locked' in open.terms[1]).toBe(false);
     expect(canUnlock(open, 't1')).toBe(true);
     expect(canUnlock(open, 't2')).toBe(false);
-    expect(post(buildExecutionStatement(sampleItems(60), open, 't2'), 'a').unitPrice).toBe(60);
+    expect(post(buildExecutionStatement(sampleItems(60), open, 't2'), 'a')).toMatchObject({ unitPrice: 50, estimatePrice: 60 });
   });
 
   it('a locked term counts with the contract sum of the day it was locked', () => {
@@ -137,9 +142,9 @@ describe('locking a term (issue #142)', () => {
   it('all terms next to each other: a locked term shows its own amounts', () => {
     const data = lockTerm(twoTerms, 't1', sampleItems(), terms(7000), '2026-11-02');
     const overview = buildTermsOverview(sampleItems(60), data);
-    // Term 1 at the price of then (40 × 50), term 2 at the price of today (25 × 60 + 5 × 200).
-    expect(overview.termTotals).toEqual([2000, 2500]);
-    expect(overview.termAmounts.get('a')).toEqual([2000, 1500]);
+    // Both at the price of the contract: 40 × 50, and 25 × 50 + 5 × 200.
+    expect(overview.termTotals).toEqual([2000, 2250]);
+    expect(overview.termAmounts.get('a')).toEqual([2000, 1250]);
   });
 
   it('all terms next to each other: a post added after the lock stays in the column of its own term', () => {
@@ -152,12 +157,14 @@ describe('locking a term (issue #142)', () => {
     const overview = buildTermsOverview(items, data, 9000);
     // Term 1 did not have post c: nothing there, and the 200 stands under term 2.
     expect(overview.termAmounts.get('c')).toEqual([0, 200]);
-    expect(overview.termAmounts.get('a')).toEqual([2000, 1500]);
+    expect(overview.termAmounts.get('a')).toEqual([2000, 1250]);
     expect(overview.termAmounts.get('b')).toEqual([0, 1000]);
-    expect(overview.termTotals).toEqual([2000, 2700]);
+    // It is no work of the contract and no order holds it, so no total counts it.
+    expect(overview.termTotals).toEqual([2000, 2250]);
     // At contract level each term as on its certificate: term 1 with its own sum of 7000 (2000 of 7000 done),
-    // term 2 what the value of today (5100 of 9000 in direct costs, of a sum of 9000) adds to that.
-    expect(overview.termValues).toEqual([2000, 3100]);
+    // term 2 what the value of now (4250 of 7000 in direct costs, of a sum of 9000) adds to that.
+    expect(overview.termValues[0]).toBe(2000);
+    expect(overview.termValues[1]).toBeCloseTo(4250 / 7000 * 9000 - 2000);
     // Without terms there is nothing to show.
     expect(buildTermsOverview(items, { terms: [] }, 9000).termValues).toEqual([]);
   });
@@ -255,8 +262,8 @@ describe('locking a term (issue #142)', () => {
       const direct = progressReportFor('standvanhetwerk', s().items, s().schedule, { termId: 't1', level: 'direct' })!;
       expect(direct.totals).toMatchObject({ budgetAmount: 7000, termAmount: 2000, toDateAmount: 2000 });
       expect(direct.contractTotals).toMatchObject({ budgetAmount: 8400, toDateAmount: 2400 });
-      // The open term reads the estimate of today: 100 × 60 + 2000 in direct costs.
-      expect(progressReportFor('standvanhetwerk', s().items, s().schedule, { termId: 't2', level: 'direct' })!.totals.budgetAmount).toBe(8000);
+      // The open term counts by the contract, whatever the estimate says today.
+      expect(progressReportFor('standvanhetwerk', s().items, s().schedule, { termId: 't2', level: 'direct' })!.totals.budgetAmount).toBe(7000);
     } finally {
       useAppStore.setState(initial, true);
     }
@@ -314,7 +321,7 @@ describe('locking a term in the execution view (issue #142)', () => {
     expect(lines[0]).toMatch(/^Vastgezet op .*\d{4}\. De cijfers blijven zoals ze toen waren\.Openzetten$/);
   });
 
-  it('the figures of a locked term stay when the estimate changes; the open term moves along', async () => {
+  it('the figures of a locked term stay when the estimate changes, and so does the contract of the open one', async () => {
     await pickTerm(0);
     await openDetails();
     await act(async () => button('Vastzetten').click());
@@ -323,8 +330,8 @@ describe('locking a term in the execution view (issue #142)', () => {
     // Term 1: 7000 budgeted, 2000 done, as on the day it was locked.
     expect(total()).toMatch(/7\.000,00.*2\.000,00.*2\.000,00/);
     await pickTerm(1);
-    // Term 2 follows today: 8000 budgeted, 65 × 60 + 5 × 200 done.
-    expect(total()).toMatch(/8\.000,00.*4\.900,00/);
+    // Term 2 too: 7000 in the contract, 65 × 50 + 5 × 200 done.
+    expect(total()).toMatch(/7\.000,00.*4\.250,00/);
     expect(fields().some(field => !field.disabled)).toBe(true);
   });
 
