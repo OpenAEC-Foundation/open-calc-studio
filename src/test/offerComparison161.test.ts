@@ -12,10 +12,10 @@ const row = (id: string, rowType: CostItem['rowType'], code: string, parentId: s
 
 /** Two chapters; code 02 exists under both, 03 only once. */
 const estimate = [
-  row('c1', 'chapter', '01', null, { unit: '' }),
+  row('c1', 'chapter', '01', null),
   row('i1', 'begrotingspost', '02', 'c1', { quantity: 10, unitPrice: 5, total: 50 }),
   row('i2', 'begrotingspost', '03', 'c1', { quantity: 4, unit: 'm³', unitPrice: 20, total: 80 }),
-  row('c2', 'chapter', '05', null, { unit: '' }),
+  row('c2', 'chapter', '05', null),
   row('i3', 'begrotingspost', '02', 'c2', { quantity: 2, unitPrice: 6, total: 12 }),
   row('t1', 'tekstregel', '', 'c2'),
 ];
@@ -80,7 +80,7 @@ describe('offer comparison (#161)', () => {
     expect(rows[0]).toEqual(['Chapter', 'Code', 'Description', 'Unit', 'Quantity', 'Estimate', 'a.bc3 · Offered', 'a.bc3 · Price', 'a.bc3 · Amount']);
     expect(rows[1].slice(-3)).toEqual([null, null, '[missing]']);
     expect(rows[2].slice(-3)).toEqual([3, 25, 100]);
-    expect(rows.at(-1)).toEqual(['Total', '', '', '', null, 142, null, null, 100]);
+    expect(rows[rows.length - 1]).toEqual(['Total', '', '', '', null, 142, null, null, 100]);
 
     const book = XLSX.read(await tableFile(rows, 'xlsx', 'Compare offers'), { type: 'array' });
     expect(book.SheetNames).toEqual(['Compare offers']);
