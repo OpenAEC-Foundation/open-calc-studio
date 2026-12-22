@@ -1,6 +1,6 @@
 import type { CostItem, CostSchedule } from '@/types/costModel';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
-import { toIfcGlobalId } from './ifcHelpers';
+import { uuidOfGlobalId } from './ifcHelpers';
 import type { TakeoffElement, TakeoffModel } from './ifcTakeoff';
 
 /**
@@ -31,9 +31,9 @@ export interface SharedEstimate {
   work?: { name: string; elements: string[] };
 }
 
-/** Pad van een object uit een ingelezen IFC-model: zijn GlobalId, zodat het in elk bestand hetzelfde object is. */
+/** Pad van een object uit een ingelezen IFC-model: de UUID in zijn GlobalId. Alle OpenAEC-tools doen dat zo, dus het is overal hetzelfde object. */
 export const modelObjectPath = (model: TakeoffModel, element: TakeoffElement): string =>
-  toIfcGlobalId(element.globalId) ?? `${model.id}-${element.expressId}`;
+  uuidOfGlobalId(element.globalId) ?? `${model.id}-${element.expressId}`;
 
 function takeoffObjects(item: CostItem, schedule: CostSchedule): string[] {
   const link = item.quantityLink;

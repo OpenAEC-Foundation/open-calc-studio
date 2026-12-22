@@ -22,7 +22,9 @@ the work, never per task.
 - Calc writes a work node itself only for a priced item that is linked to objects
   of a building model: through the IFC takeoff, or through imported
   `openaec::links`. `elements` then holds exactly those objects. An object from an
-  IFC model gets a node with its GlobalId as path. Any other item gets no work.
+  IFC model gets a node whose path is the UUID its GlobalId encodes (lower case,
+  with hyphens), as in the other OpenAEC tools: `3cHSOn1B5Vx8wg_ICwfkOC` becomes
+  `e645c631-04b1-5fec-8eaa-f9233aa6e60c`. Any other item gets no work.
 - Calc's own work node (`<item id>-work`) follows the link and is written again on
   every save. Once another tool changes it or another item uses it, it is kept.
 

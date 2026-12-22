@@ -8,11 +8,19 @@ import { canSaveInPlace } from '@/services/ifcx/ifcxFile';
 import { ifcxToProject } from '@/services/ifcx/readProject';
 import { projectToIfcx, serializeIfcx, type IfcxNode } from '@/services/ifcx/writeProject';
 import { generateOpenaecIfcx } from '@/services/ifc/openaecIfcxGenerator';
+import { toIfcGlobalId, uuidOfGlobalId } from '@/services/ifc/ifcHelpers';
+import { modelObjectPath } from '@/services/ifc/sharedEstimate';
 import { importIfcx } from '@/services/importers/ifcxImporter';
 import { SHARED_SCHEMAS, validateIfcx } from './helpers/ifcxValidator';
 
 const schemas = { ...SHARED_SCHEMAS, ...calcSchemas() };
-const WALLS = ['0000000000000000000001', '0000000000000000000002', '0000000000000000000003'];
+/** GlobalId's met de UUID die erin zit; de paren zijn met Python (`uuid`) berekend, niet met Calc. */
+const GUIDS = [
+  ['3cHSOn1B5Vx8wg_ICwfkOC', 'e645c631-04b1-5fec-8eaa-f9233aa6e60c'],
+  ['0000000000000000000002', '00000000-0000-0000-0000-000000000002'],
+  ['3$$$$$$$$$$$$$$$$$$$$$', 'ffffffff-ffff-ffff-ffff-ffffffffffff'],
+];
+const WALLS = GUIDS.map(([, uuid]) => uuid);
 const withKey = (data: IfcxNode[], key: string) => data.filter((node) => key in node.attributes);
 const works = (data: IfcxNode[]) => withKey(data, 'openaec::work');
 const sharedExport = (project: Pick<ProjectFile, 'schedule' | 'items'>): IfcxNode[] => JSON.parse(generateOpenaecIfcx(project.schedule, project.items)).data;
@@ -43,7 +51,7 @@ const imported = (): ProjectFile => {
 const withTakeoff = (): ProjectFile => {
   const project = deserializeProject(readFileSync('src/data/samples/voorbeeld.ifcCalc', 'utf8'));
   project.schedule.ifcTakeoff = {
-    models: [{ id: 'model', fileName: 'woning.ifc', elements: WALLS.map((globalId, i) => ({ id: `model:${i}`, expressId: i, globalId, name: `Wand ${i}`, type: 'IfcWall', quantities: [] })) }],
+    models: [{ id: 'model', fileName: 'woning.ifc', elements: GUIDS.map(([globalId], i) => ({ id: `model:${i}`, expressId: i, globalId, name: `Wand ${i}`, type: 'IfcWall', quantities: [] })) }],
     entries: [{ fragmentId: 'f', label: 'Wanden', modelId: 'model', elementIds: [0, 1], quantityKey: '__count__', count: 2 }],
   };
   linkedPost(project).quantityLink = { source: 'ifc', fragmentId: 'f', quantity: 'count' };
@@ -85,6 +93,17 @@ describe('gedeeld werk uit een gelezen bestand (#232)', () => {
 });
 
 describe('werk bij een post met een koppeling aan een model (#232)', () => {
+  it('het pad van een modelobject is de UUID in zijn GlobalId, en anders model en nummer', () => {
+    for (const [globalId, uuid] of GUIDS) {
+      expect(uuidOfGlobalId(globalId)).toBe(uuid);
+      expect(toIfcGlobalId(uuid)).toBe(globalId);
+    }
+    const { models: [model] } = withTakeoff().schedule.ifcTakeoff!;
+    for (const globalId of ['', '4cHSOn1B5Vx8wg_ICwfkOC', '3cHSOn1B5Vx8wg_ICwfkO', '3cHSOn1B5Vx8wg-ICwfkOC']) {
+      expect(modelObjectPath(model, { ...model.elements[0], globalId })).toBe('model-0');
+    }
+  });
+
   it('zonder koppeling schrijft Calc geen werk', () => {
     const project = deserializeProject(readFileSync('src/data/samples/voorbeeld.ifcCalc', 'utf8'));
     for (const data of [projectToIfcx(project).data, sharedExport(project)]) {
