@@ -15,7 +15,7 @@ import {
   updateTerm, visibleRows,
   type ExecutionAmounts, type ExecutionChapterRow, type ExecutionPostRow, type ExecutionRow, type ExecutionStatement, type PostFilter, type TermsOverview,
 } from '@/services/execution/executionStatement';
-import { contractDeviations, contractLevel, postsInChapters, rowsOfOrders, setVariations, type ContractLevel } from '@/services/execution/variations';
+import { contractDeviations, contractLevel, postsInChapters, rowsOfOrders, setVariations, withoutDropped, type ContractLevel } from '@/services/execution/variations';
 import { localIsoDate, parseLocalIsoDate } from '@/utils/localDate';
 import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
 import type { ExecutionData, ExecutionTerm, MeasurementLine, VariationOrder } from '@/types/costModel';
@@ -149,12 +149,15 @@ interface RowLabels {
   lines: string;
   /** Why a post with measurement lines cannot be typed in: it is the sum of that many lines. */
   linesSum: (count: number) => string;
+  /** "of 10 m²": the quantity in the estimate of a post that is dropped in part. */
+  of: (quantity: string) => string;
 }
 type Money = (value: number) => string;
 
 /** What is left of the budget; below zero is work beyond the budget. */
-const Remaining: React.FC<{ row: ExecutionAmounts; money: Money; overrun: string }> = ({ row, money, overrun }) => {
-  const left = row.budgetAmount - row.toDateAmount;
+const Remaining: React.FC<{ row: ExecutionAmounts & { gone?: true }; money: Money; overrun: string }> = ({ row, money, overrun }) => {
+  // Dropped whole: nothing is left to do.
+  const left = row.gone ? 0 : row.budgetAmount - row.toDateAmount;
   // Half a cent of rounding is no overrun.
   const over = left < -0.005;
   return <td className={`oa-number${over ? ' exec-over' : ''}`} title={over ? overrun : undefined}>{money(Math.abs(left) < 0.005 ? 0 : left)}</td>;
@@ -210,7 +213,7 @@ const PostRow = React.memo(function PostRow({ row, money, moneyKeepZero, labels,
   return (
     <tr ref={rowRef} data-row={row.id} className={[open && 'exec-variation-open', open === 'gone' && 'exec-row-gone', progressOnly && 'exec-progress-only'].filter(Boolean).join(' ') || undefined}>
       <PostName row={row} note={note} lines={{ open: linesOpen, count: lines, label: `${labels.lines}: ${name}`, title: labels.lines, onToggle: () => onToggleLines(row.id) }} />
-      <td className="oa-number">{quantityText(row.budgetQuantity)}</td>
+      <td className="oa-number" title={row.ofQuantity !== undefined ? `${formatDecimals(row.budgetQuantity, 0, 6) || '0'} ${labels.of(`${formatDecimals(row.ofQuantity, 0, 6)} ${row.unit}`.trim())}` : undefined}>{quantityText(row.budgetQuantity)}</td>
       <td className="exec-unit">{row.unit}</td>
       <td className="oa-number">{money(row.unitPrice)}</td>
       <td className="oa-number">{money(row.budgetAmount)}</td>
@@ -319,18 +322,19 @@ const ChapterName: React.FC<{ row: ExecutionChapterRow; colSpan?: number; collap
 interface OrderMarks { notes: Map<string, string>; open: Set<string>; gone: Set<string>; dropped: Set<string> }
 /** How a row reads that counts for nothing: grey, and struck through when its work was dropped. */
 const openMark = (marks: OrderMarks, id: string): boolean | 'gone' => (marks.gone.has(id) ? 'gone' : marks.open.has(id));
-type OrderNote = 'pending' | 'later' | 'agreed' | 'dropped' | 'droppedPart' | 'dropPending';
+type OrderNote = 'pending' | 'later' | 'agreed' | 'dropped' | 'droppedPart' | 'droppedQuantity' | 'dropPending';
 const NOTE_KEYS: Record<OrderNote, string> = {
-  pending: 'execution.orderPending', later: 'execution.orderLater', agreed: 'execution.orderAgreed', dropped: 'execution.orderDropped', droppedPart: 'execution.orderDroppedPart', dropPending: 'execution.orderDropPending',
+  pending: 'execution.orderPending', later: 'execution.orderLater', agreed: 'execution.orderAgreed', dropped: 'execution.orderDropped', droppedPart: 'execution.orderDroppedPart', droppedQuantity: 'execution.orderDroppedQuantity', dropPending: 'execution.orderDropPending',
 };
 const NO_MARKS: OrderMarks = { notes: new Map(), open: new Set(), gone: new Set(), dropped: new Set() };
-function orderMarks(orders: readonly VariationOrder[], level: ContractLevel, rows: readonly ExecutionRow[], note: (key: OrderNote, name: string) => string): OrderMarks {
+function orderMarks(orders: readonly VariationOrder[], level: ContractLevel, rows: readonly ExecutionRow[], note: (key: OrderNote, name: string, quantity?: string) => string): OrderMarks {
   if (orders.length === 0) return NO_MARKS;
   const out = new Set(level.excluded);
   const agreed = new Set(level.approved);
   const counted = new Set(level.counted);
   // Dropped in part, or partly done before it was: the rest is work like any other.
-  const partly = new Set(level.orderValues.filter(order => (order.rest ?? 0) > 0).map(order => order.id));
+  const kept = new Map(level.orderValues.map(order => [order.id, order.keptQuantity]));
+  const partly = new Set(level.orderValues.filter(order => (order.keptQuantity ?? order.rest ?? 0) > 0).map(order => order.id));
   const gone = new Set<string>();
   const notes = new Map<string, string>();
   for (const order of orders) {
@@ -340,7 +344,12 @@ function orderMarks(orders: readonly VariationOrder[], level: ContractLevel, row
     if (order.droppedId) {
       const left = partly.has(order.id);
       if (counted.has(order.id) && !left) gone.add(order.droppedId);
-      notes.set(order.droppedId, note(counted.has(order.id) ? (left ? 'droppedPart' : 'dropped') : waits('dropPending'), name));
+      const row = rows.find(candidate => candidate.id === order.droppedId);
+      if (left && kept.get(order.id) !== undefined && row?.kind === 'post') {
+        // How much of it goes; of an order that drops nothing, only that it is agreed.
+        const quantity = tidy((order.droppedOf ?? row.budgetQuantity) - kept.get(order.id)!);
+        notes.set(order.droppedId, quantity > 0 ? note('droppedQuantity', name, `${formatDecimals(quantity, 0, 6)} ${row.unit}`.trim()) : note('agreed', name));
+      } else notes.set(order.droppedId, note(counted.has(order.id) ? (left ? 'droppedPart' : 'dropped') : waits('dropPending'), name));
     } else if (order.chapterId && out.has(order.chapterId)) notes.set(order.chapterId, note(waits('pending'), name));
     else if (order.chapterId && agreed.has(order.chapterId)) notes.set(order.chapterId, note('agreed', name));
   }
@@ -637,7 +646,7 @@ export const ExecutionView: React.FC = () => {
     }
     return found;
   }, [execution.variations, level.counted, statement.rows]);
-  const markNote = useCallback((key: OrderNote, name: string) => t(NOTE_KEYS[key], { number: name }), [t]);
+  const markNote = useCallback((key: OrderNote, name: string, quantity?: string) => t(NOTE_KEYS[key], { number: name, quantity }), [t]);
   const marks = useMemo(() => orderMarks(execution.variations ?? [], level, statement.rows, markNote), [execution.variations, level, statement.rows, markNote]);
   const overviewMarks = useMemo(() => (overview ? orderMarks(execution.variations ?? [], overview.level, overview.rows, markNote) : NO_MARKS), [execution.variations, overview, markNote]);
   // The orders stand as they are now: on the estimate of today, every agreed order counted, also when the latest term is locked.
@@ -652,16 +661,18 @@ export const ExecutionView: React.FC = () => {
   const locked = term?.locked;
   // Locked, or below a locked term: to read.
   const frozen = isFrozen(execution, termId);
-  const rows = useMemo(() => visibleRows(statement.rows, filter, collapsed, kept), [statement.rows, filter, collapsed, kept]);
-  const counts = useMemo(() => filterCounts(statement.rows), [statement.rows]);
+  // What there is to do in this term: the work that agreed orders dropped is out of it.
+  const todo = useMemo(() => withoutDropped(statement, level), [statement, level]);
+  const rows = useMemo(() => visibleRows(todo.rows, filter, collapsed, kept), [todo.rows, filter, collapsed, kept]);
+  const counts = useMemo(() => filterCounts(todo.rows), [todo.rows]);
   const chapterIds = useMemo(() => statement.rows.filter(row => row.kind === 'chapter').map(row => row.id), [statement.rows]);
   const allCollapsed = chapterIds.length > 0 && chapterIds.every(id => collapsed.has(id));
 
   // The entry handlers keep one identity (rows redraw only when their figures change), so they read the latest through refs.
   const termIdRef = useRef(termId);
   termIdRef.current = termId;
-  const statementRef = useRef<ExecutionStatement>(statement);
-  statementRef.current = statement;
+  const statementRef = useRef<ExecutionStatement>(todo);
+  statementRef.current = todo;
   const droppedRef = useRef(marks.dropped);
   droppedRef.current = marks.dropped;
   const filterRef = useRef(filter);
@@ -764,7 +775,7 @@ export const ExecutionView: React.FC = () => {
       share: `${doneGroup}, %`, quantity: `${doneGroup}, ${tr('columns.quantity')}`, termQuantity: `${t('execution.thisTerm')}, ${tr('columns.quantity')}`,
       amount: `${t('execution.thisTerm')}, ${tr('columns.amount')}`, overrun: t('execution.overrun'),
       symbol: currencySymbol(schedule.currency), digits: currencyDigits(schedule.currency),
-      lines: t('workspace.origin.kind.measurement'), linesSum: (count: number) => t('workspace.origin.measurement', { count }),
+      lines: t('workspace.origin.kind.measurement'), linesSum: (count: number) => t('workspace.origin.measurement', { count }), of: (quantity: string) => t('execution.dropOf', { quantity }),
     }),
     [t, tr, doneGroup, schedule.currency],
   );
@@ -856,7 +867,7 @@ export const ExecutionView: React.FC = () => {
   // The orders stand as they are now; a term that can no longer change shows the ones it counted.
   const hasOrders = !frozen || level.counted.length > 0;
   const orders = mode === 'entry' && term && hasOrders && (
-    <VariationsList execution={execution} at={execution.terms.indexOf(term)} frozen={frozen} counted={level.counted} numbers={numbers} statement={now?.statement ?? statement} level={now?.level ?? level} termLevel={level} previousLevel={previousLevel} showPrevious={showPrevious} showOrders={showOrders} request={orderRequest} more={startMilestones} levelFor={levelFor} money={moneyKeepZero}
+    <VariationsList execution={execution} at={execution.terms.indexOf(term)} frozen={frozen} counted={level.counted} numbers={numbers} statement={now?.statement ?? statement} level={now?.level ?? level} termLevel={level} previousLevel={previousLevel} termRows={statement.rows} byMilestones={!!termMilestones(execution, term.id)} showPrevious={showPrevious} showOrders={showOrders} request={orderRequest} more={startMilestones} levelFor={levelFor} money={moneyKeepZero}
       onVariations={(next) => commitExecution(setVariations(storedExecution(), next))}
       onShare={(orderId, share) => commitExecution(setOrderShare(storedExecution(), term.id, orderId, share))} />
   );
@@ -1046,14 +1057,14 @@ export const ExecutionView: React.FC = () => {
               <tr className={`exec-total${milestoneBasis ? ' exec-total--progress' : ''}`}>
                 <td />
                 <td colSpan={4} title={t('execution.tableBasis')}>{totalLabel}</td>
-                <td className="oa-number">{moneyKeepZero(statement.totals.budgetAmount)}</td>
-                {showPrevious && <td className="oa-number">{percentText(previousShareOf(statement.totals))}</td>}
+                <td className="oa-number">{moneyKeepZero(todo.totals.budgetAmount)}</td>
+                {showPrevious && <td className="oa-number">{percentText(previousShareOf(todo.totals))}</td>}
                 <td />
-                <td className="oa-number">{moneyKeepZero(statement.totals.termAmount)}</td>
-                <td className="oa-number">{percentText(progressOf(statement.totals)) || '0%'}</td>
+                <td className="oa-number">{moneyKeepZero(todo.totals.termAmount)}</td>
+                <td className="oa-number">{percentText(progressOf(todo.totals)) || '0%'}</td>
                 <td />
-                <td className="oa-number">{moneyKeepZero(statement.totals.toDateAmount)}</td>
-                <Remaining row={statement.totals} money={moneyKeepZero} overrun={labels.overrun} />
+                <td className="oa-number">{moneyKeepZero(todo.totals.toDateAmount)}</td>
+                <Remaining row={todo.totals} money={moneyKeepZero} overrun={labels.overrun} />
               </tr>
               {/* The same line at the level the client pays at: the contract sum holds the markups. */}
               <tr className="exec-total exec-total--contract">

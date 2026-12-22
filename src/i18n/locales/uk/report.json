@@ -87,14 +87,14 @@
     "payableIncl": "До сплати з ПДВ",
     "provisional": "Попередньо, суми ще можуть змінитися.",
     "milestonesToDate": "Досягнуті віхи по цей акт включно",
-    "milestonesThisTerm": "Досягнуто в цьому акті: {{list}}",
-    "noMilestone": "У цьому акті не досягнуто жодної віхи.",
     "contractNumber": "Договір {{number}}",
     "signContractor": "Підрядник",
     "signClient": "Замовник",
     "variations": "Додаткові та виключені роботи, узгоджено",
     "contractSumAfter": "Договірна ціна після змін",
-    "variationsToDate": "Додаткові та виключені роботи по цей акт включно"
+    "variationsToDate": "Додаткові та виключені роботи по цей акт включно",
+    "milestones": "Віхи",
+    "milestoneOpen": "ще не досягнуто"
   },
   "measurements": {
     "count": "К-сть",

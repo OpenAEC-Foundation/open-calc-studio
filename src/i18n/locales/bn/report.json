@@ -87,14 +87,14 @@
     "payableIncl": "প্রদেয় (ভ্যাটসহ)",
     "provisional": "সাময়িক, অঙ্কগুলো এখনও বদলাতে পারে।",
     "milestonesToDate": "এই কিস্তি পর্যন্ত অর্জিত মাইলফলক",
-    "milestonesThisTerm": "এই কিস্তিতে অর্জিত: {{list}}",
-    "noMilestone": "এই কিস্তিতে কোনো মাইলফলক অর্জিত হয়নি।",
     "contractNumber": "চুক্তি {{number}}",
     "signContractor": "ঠিকাদার",
     "signClient": "ক্লায়েন্ট",
     "variations": "বাড়তি ও বাদ দেওয়া কাজ, সম্মত",
     "contractSumAfter": "পরিবর্তনের পরে চুক্তিমূল্য",
-    "variationsToDate": "এই কিস্তি পর্যন্ত বাড়তি ও বাদ দেওয়া কাজ"
+    "variationsToDate": "এই কিস্তি পর্যন্ত বাড়তি ও বাদ দেওয়া কাজ",
+    "milestones": "মাইলফলক",
+    "milestoneOpen": "এখনও অর্জিত হয়নি"
   },
   "measurements": {
     "count": "সংখ্যা",

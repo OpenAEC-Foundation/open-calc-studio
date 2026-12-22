@@ -87,14 +87,14 @@
     "payableIncl": "Na úhradu s DPH",
     "provisional": "Predbežné, sumy sa ešte môžu zmeniť.",
     "milestonesToDate": "Míľniky dosiahnuté do tejto fakturácie vrátane",
-    "milestonesThisTerm": "Dosiahnuté v tejto fakturácii: {{list}}",
-    "noMilestone": "V tejto fakturácii nebol dosiahnutý žiadny míľnik.",
     "contractNumber": "Zmluva {{number}}",
     "signContractor": "Zhotoviteľ",
     "signClient": "Objednávateľ",
     "variations": "Viacpráce a menejpráce, odsúhlasené",
     "contractSumAfter": "Cena diela po zmenách",
-    "variationsToDate": "Viacpráce a menejpráce do tejto fakturácie vrátane"
+    "variationsToDate": "Viacpráce a menejpráce do tejto fakturácie vrátane",
+    "milestones": "Míľniky",
+    "milestoneOpen": "zatiaľ nedosiahnuté"
   },
   "measurements": {
     "count": "Poč.",

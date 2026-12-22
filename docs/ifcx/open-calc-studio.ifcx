@@ -701,6 +701,10 @@
                                       "remainingWork": {
                                         "dataType": "Real",
                                         "optional": true
+                                      },
+                                      "remainingQuantity": {
+                                        "dataType": "Real",
+                                        "optional": true
                                       }
                                     }
                                   }
@@ -841,6 +845,14 @@
                         "optional": true
                       },
                       "omittedItemValue": {
+                        "dataType": "Real",
+                        "optional": true
+                      },
+                      "omittedQuantity": {
+                        "dataType": "Real",
+                        "optional": true
+                      },
+                      "omittedItemQuantity": {
                         "dataType": "Real",
                         "optional": true
                       }

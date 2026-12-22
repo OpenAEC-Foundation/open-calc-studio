@@ -87,14 +87,14 @@
     "payableIncl": "قابل پرداخت با مالیات بر ارزش افزوده",
     "provisional": "پیش‌نویس، مبالغ هنوز ممکن است تغییر کنند.",
     "milestonesToDate": "رویدادهای کلیدی محقق‌شده تا پایان این صورت‌وضعیت",
-    "milestonesThisTerm": "محقق‌شده در این صورت‌وضعیت: {{list}}",
-    "noMilestone": "در این صورت‌وضعیت هیچ رویداد کلیدی محقق نشده است.",
     "contractNumber": "قرارداد {{number}}",
     "signContractor": "پیمانکار",
     "signClient": "کارفرما",
     "variations": "کارهای اضافه و کسر کار، توافق‌شده",
     "contractSumAfter": "مبلغ پیمان پس از تغییرات",
-    "variationsToDate": "کارهای اضافه و کسر کار تا پایان این صورت‌وضعیت"
+    "variationsToDate": "کارهای اضافه و کسر کار تا پایان این صورت‌وضعیت",
+    "milestones": "رویدادهای کلیدی",
+    "milestoneOpen": "هنوز محقق نشده"
   },
   "measurements": {
     "count": "تعداد",

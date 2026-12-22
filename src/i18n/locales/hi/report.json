@@ -87,14 +87,14 @@
     "payableIncl": "देय राशि (जीएसटी सहित)",
     "provisional": "अनंतिम, राशियाँ अभी बदल सकती हैं।",
     "milestonesToDate": "इस किस्त तक प्राप्त माइलस्टोन",
-    "milestonesThisTerm": "इस किस्त में प्राप्त: {{list}}",
-    "noMilestone": "इस किस्त में कोई माइलस्टोन प्राप्त नहीं हुआ।",
     "contractNumber": "अनुबंध {{number}}",
     "signContractor": "ठेकेदार",
     "signClient": "ग्राहक",
     "variations": "अतिरिक्त और घटाए गए कार्य, सहमत",
     "contractSumAfter": "परिवर्तनों के बाद ठेका राशि",
-    "variationsToDate": "इस किस्त तक अतिरिक्त और घटाए गए कार्य"
+    "variationsToDate": "इस किस्त तक अतिरिक्त और घटाए गए कार्य",
+    "milestones": "माइलस्टोन",
+    "milestoneOpen": "अभी पूरा नहीं हुआ"
   },
   "measurements": {
     "count": "संख्या",

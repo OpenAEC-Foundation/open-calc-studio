@@ -87,14 +87,14 @@
     "payableIncl": "A pagar amb IVA",
     "provisional": "Provisional, els imports encara poden canviar.",
     "milestonesToDate": "Fites assolides fins a aquesta certificació inclosa",
-    "milestonesThisTerm": "Assolides en aquesta certificació: {{list}}",
-    "noMilestone": "En aquesta certificació no s'ha assolit cap fita.",
     "contractNumber": "Contracte {{number}}",
     "signContractor": "Contractista",
     "signClient": "Client",
     "variations": "Addicionals i deductius, aprovats",
     "contractSumAfter": "Pressupost de contracta després de les modificacions",
-    "variationsToDate": "Addicionals i deductius fins a aquesta certificació inclosa"
+    "variationsToDate": "Addicionals i deductius fins a aquesta certificació inclosa",
+    "milestones": "Fites",
+    "milestoneOpen": "encara no assolida"
   },
   "measurements": {
     "count": "Uts.",

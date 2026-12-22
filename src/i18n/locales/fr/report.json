@@ -87,14 +87,14 @@
     "payableIncl": "À payer TTC",
     "provisional": "Provisoire, les montants peuvent encore changer.",
     "milestonesToDate": "Jalons atteints jusqu'à cette situation incluse",
-    "milestonesThisTerm": "Atteints dans cette situation : {{list}}",
-    "noMilestone": "Aucun jalon n'a été atteint dans cette situation.",
     "contractNumber": "Contrat {{number}}",
     "signContractor": "Entreprise",
     "signClient": "Maître d'ouvrage",
     "variations": "Avenants, acceptés",
     "contractSumAfter": "Montant du marché après avenants",
-    "variationsToDate": "Avenants jusqu'à cette situation incluse"
+    "variationsToDate": "Avenants jusqu'à cette situation incluse",
+    "milestones": "Jalons",
+    "milestoneOpen": "pas encore atteint"
   },
   "measurements": {
     "count": "Nb",

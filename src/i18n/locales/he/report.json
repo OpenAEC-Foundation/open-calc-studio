@@ -87,14 +87,14 @@
     "payableIncl": "לתשלום כולל מע\"מ",
     "provisional": "זמני, הסכומים עדיין עשויים להשתנות.",
     "milestonesToDate": "אבני דרך שהושגו עד חשבון זה, כולל",
-    "milestonesThisTerm": "הושגו בחשבון זה: {{list}}",
-    "noMilestone": "בחשבון זה לא הושגה אף אבן דרך.",
     "contractNumber": "חוזה {{number}}",
     "signContractor": "קבלן",
     "signClient": "לקוח",
     "variations": "תוספות וגריעות, מוסכמות",
     "contractSumAfter": "סכום החוזה לאחר שינויים",
-    "variationsToDate": "תוספות וגריעות עד חשבון זה, כולל"
+    "variationsToDate": "תוספות וגריעות עד חשבון זה, כולל",
+    "milestones": "אבני דרך",
+    "milestoneOpen": "טרם הושג"
   },
   "measurements": {
     "count": "מס׳",

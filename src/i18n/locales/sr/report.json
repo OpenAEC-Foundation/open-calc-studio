@@ -87,14 +87,14 @@
     "payableIncl": "За плаћање са ПДВ-ом",
     "provisional": "Нацрт, износи се још могу променити.",
     "milestonesToDate": "Постигнуте прекретнице закључно са овом ситуацијом",
-    "milestonesThisTerm": "Постигнуто у овој ситуацији: {{list}}",
-    "noMilestone": "У овој ситуацији није постигнута ниједна прекретница.",
     "contractNumber": "Уговор {{number}}",
     "signContractor": "Извођач",
     "signClient": "Наручилац",
     "variations": "Вишак и мањак радова, договорено",
     "contractSumAfter": "Уговорена цена након измена",
-    "variationsToDate": "Вишак и мањак радова закључно са овом ситуацијом"
+    "variationsToDate": "Вишак и мањак радова закључно са овом ситуацијом",
+    "milestones": "Прекретнице",
+    "milestoneOpen": "још није достигнуто"
   },
   "measurements": {
     "count": "Ком.",

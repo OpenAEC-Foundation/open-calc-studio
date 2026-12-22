@@ -87,14 +87,14 @@
     "payableIncl": "Phải thanh toán đã gồm thuế GTGT",
     "provisional": "Tạm tính, số tiền vẫn có thể thay đổi.",
     "milestonesToDate": "Các mốc đã đạt đến hết đợt này",
-    "milestonesThisTerm": "Đạt trong đợt này: {{list}}",
-    "noMilestone": "Không có mốc nào đạt trong đợt này.",
     "contractNumber": "Hợp đồng {{number}}",
     "signContractor": "Nhà thầu",
     "signClient": "Chủ đầu tư",
     "variations": "Phát sinh tăng giảm, đã thống nhất",
     "contractSumAfter": "Giá nhận thầu sau điều chỉnh",
-    "variationsToDate": "Phát sinh tăng giảm đến hết đợt này"
+    "variationsToDate": "Phát sinh tăng giảm đến hết đợt này",
+    "milestones": "Các mốc",
+    "milestoneOpen": "chưa đạt"
   },
   "measurements": {
     "count": "SL",

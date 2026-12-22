@@ -69,6 +69,10 @@ export function readVariations(raw: unknown): VariationOrder[] {
     if ((e.less === true || (order.amount ?? 0) < 0) && !order.chapterId) order.less = true;
     if (isIsoDate(e.approvedOn)) order.approvedOn = e.approvedOn;
     if (order.droppedId && order.approvedOn && finite(e.worth)) order.worth = e.worth;
+    if (order.droppedId && finite(e.droppedQuantity) && e.droppedQuantity >= 0) {
+      order.droppedQuantity = e.droppedQuantity;
+      if (order.approvedOn && finite(e.droppedOf) && e.droppedOf > 0) order.droppedOf = e.droppedOf;
+    }
     list.push(order);
   }
   return list;
@@ -93,7 +97,7 @@ export function readLockContract(r: Record<string, unknown>): LockContract {
       const e = entry as Record<string, unknown> | null;
       if (!e || typeof e !== 'object' || typeof e.id !== 'string' || !finite(e.amount) || !finite(e.toDate)) return [];
       const text = (raw: unknown) => (typeof raw === 'string' ? raw : '');
-      return [{ id: e.id, number: text(e.number), description: text(e.description), amount: e.amount, toDate: e.toDate, ...(finite(e.rest) ? { rest: e.rest } : {}), ...(text(e.rowId) ? { rowId: text(e.rowId) } : {}) }];
+      return [{ id: e.id, number: text(e.number), description: text(e.description), amount: e.amount, toDate: e.toDate, ...(finite(e.rest) ? { rest: e.rest } : {}), ...(finite(e.keptQuantity) ? { keptQuantity: e.keptQuantity } : {}), ...(text(e.rowId) ? { rowId: text(e.rowId) } : {}) }];
     });
   }
   if (finite(r.factor) && r.factor > 0) kept.factor = r.factor;
@@ -143,8 +147,8 @@ export function postsInChapters(rows: readonly ExecutionRow[], ids: ReadonlySet<
 interface OrderWork {
   /** The contract work; the rows that orders for less work drop are part of it. */
   contract: Sums;
-  /** Per order id the work of its row; an order whose row is not there has none. */
-  of: Map<string, Sums>;
+  /** Per order id the work of its row; an order whose row is not there has none. Of a post also its quantity, and what was done of it. */
+  of: Map<string, Sums & { quantity?: number; done?: number }>;
 }
 
 function orderWork(rows: readonly ExecutionRow[], orders: readonly VariationOrder[]): OrderWork {
@@ -162,7 +166,7 @@ function orderWork(rows: readonly ExecutionRow[], orders: readonly VariationOrde
     // Extra work is a whole chapter; only contract work can be dropped.
     if (own && (own.chapterId ? row.kind === 'chapter' : !order?.chapterId)) {
       order = own;
-      work.of.set(own.id, { budget: 0, toDate: 0 });
+      work.of.set(own.id, { budget: 0, toDate: 0, ...(row.kind === 'post' ? { quantity: row.budgetQuantity, done: row.toDate } : {}) });
     }
     if (row.kind === 'chapter') { above.push({ depth: row.depth, order }); continue; }
     for (const sums of [order && work.of.get(order.id), order?.chapterId ? null : work.contract]) {
@@ -208,12 +212,35 @@ export interface ContractLevel {
   finished: string[];
 }
 
-/** An order at contract level: the amount agreed, or else that of its work. Dropped work counts for what was not done yet. */
+/**
+ * How much of a dropped post goes, as a share of the post (0 to 1); undefined
+ * when no quantity says so: then it is what was not done yet, or what the
+ * amount agreed comes to.
+ */
+function droppedShare(order: VariationOrder, own: { quantity?: number } | undefined): number | undefined {
+  const whole = order.droppedOf ?? own?.quantity;
+  if (order.droppedQuantity === undefined || !whole) return undefined;
+  return Math.min(1, Math.max(0, order.droppedQuantity / whole));
+}
+
+/** An order at contract level: the amount agreed, or else that of its work. Dropped work counts for its quantity, or for what was not done yet. */
 function amountOf(order: VariationOrder, work: OrderWork, factor: number): number {
   if (order.amount !== undefined) return order.amount;
   const own = work.of.get(order.id);
   if (!own) return 0;
-  return order.chapterId ? own.budget * factor : own.toDate * factor - (order.worth ?? own.budget * factor);
+  if (order.chapterId) return own.budget * factor;
+  const worth = order.worth ?? own.budget * factor;
+  const share = droppedShare(order, own);
+  // More done than there was to do leaves nothing to drop; it is no extra work.
+  const value = share !== undefined ? -share * worth : own.toDate * factor - worth;
+  return (worth >= 0 ? Math.min(0, value) : Math.max(0, value)) || 0;
+}
+
+/** The quantity of a post that is not done yet: what an order drops of it when nothing else is filled in. */
+export function openQuantity(row: ExecutionRow | undefined): number | undefined {
+  if (row?.kind !== 'post' || row.budgetQuantity <= 0) return undefined;
+  // Without the dust of subtracting.
+  return Math.max(0, Math.round((row.budgetQuantity - row.toDate) * 1e6) / 1e6);
 }
 
 /** The amount of an order (see `amountOf`). `orders` are all of them: work counts in one order. */
@@ -230,18 +257,32 @@ const cents = (value: number) => Math.round(value * 100) / 100;
  * the factor of the contract, unless it has one already. Without the day it
  * lets go of that amount again, so the work sets it once more; a price typed
  * by hand stays. Work that is no longer in the estimate has no amount to fix:
- * then it has to be typed. Of dropped work the worth is kept as well.
+ * then it has to be typed. Of dropped work the worth is kept as well, and of
+ * a dropped post the quantity that goes.
  */
 export function agreeOrder(order: VariationOrder, date: string, rows: readonly ExecutionRow[], factor: number, orders: readonly VariationOrder[] = []): VariationOrder {
-  const { approvedOn: day, worth, ...rest } = order;
+  const { approvedOn: day, worth, droppedOf, ...rest } = order;
   const rowId = order.chapterId ?? order.droppedId;
-  const present = !!rowId && rows.some(row => row.id === rowId);
+  const row = rowId ? rows.find(candidate => candidate.id === rowId) : undefined;
+  const present = !!row;
+  const left = order.droppedId ? openQuantity(row) : undefined;
   const { amount: _amount, ...open } = rest;
   // Agreed already: the worth of that day stands, also when the row changed since.
-  const kept = day && worth !== undefined ? { worth } : {};
+  const kept = day ? { ...(worth !== undefined ? { worth } : {}), ...(droppedOf !== undefined ? { droppedOf } : {}) } : {};
   const proposed = present ? cents(orderAmount({ ...open, ...kept }, rows, factor, orders)) : undefined;
-  if (!date) return present && rest.amount === proposed ? open : rest;
+  if (!date) {
+    const back = present && rest.amount === proposed ? open : rest;
+    if (back.droppedQuantity === undefined || back.droppedQuantity !== left) return back;
+    // As much as is not done yet: nobody has to have typed that.
+    const { droppedQuantity: _quantity, ...follows } = back;
+    return follows;
+  }
   const agreed: VariationOrder = { ...rest, approvedOn: date, ...kept };
+  if (left !== undefined && row?.kind === 'post' && agreed.droppedOf === undefined) {
+    // Agreed before without a quantity: then the amount says how much, and that stays.
+    if (agreed.droppedQuantity === undefined && !day) agreed.droppedQuantity = left;
+    if (agreed.droppedQuantity !== undefined) agreed.droppedOf = row.budgetQuantity;
+  }
   if (present && agreed.amount === undefined) agreed.amount = proposed;
   if (present && order.droppedId && agreed.worth === undefined) {
     const own = orderWork(rows, orders.some(other => other.id === order.id) ? orders : [order, ...orders]).of.get(order.id);
@@ -354,9 +395,17 @@ export function contractLevel(data: ExecutionData, termId: string | null, statem
     // The amount is in whole cents, the worth is not.
     return Math.abs(rest) < 0.006 ? 0 : rest;
   };
+  /** Of a post dropped by its quantity: what the part that stays is worth. */
+  const staysOf = (order: VariationOrder, own: Sums & { quantity?: number }): number | undefined => {
+    const share = droppedShare(order, own);
+    const worth = worthKept(order) ?? own.budget * factor;
+    if (share === undefined || own.budget === 0 || worth <= 0) return undefined;
+    const stays = (1 - share) * worth;
+    return Math.abs(stays) < 0.006 ? 0 : stays;
+  };
   for (const order of drops) {
     const own = work.of.get(order.id);
-    if (own && restOf(order, own, amountOf(order, work, factor)) <= 0) finished.push(order.droppedId!);
+    if (own && (staysOf(order, own) ?? restOf(order, own, amountOf(order, work, factor))) <= 0) finished.push(order.droppedId!);
     // Agreed after this term: up to then it is work like any other.
     if (own && !counting.includes(order)) toDate += own.toDate * factor;
   }
@@ -369,7 +418,13 @@ export function contractLevel(data: ExecutionData, termId: string | null, statem
     if (order.droppedId) {
       const rest = restOf(order, own, amount);
       value.rest = rest;
-      value.toDate = own && own.budget !== 0 && rest > 0 ? Math.min(rest, own.toDate * factor) : rest;
+      const stays = own && staysOf(order, own);
+      if (own && stays !== undefined) {
+        // What stays goes by its progress. Dropped for another price than it was worth: that difference is billed at once.
+        const extra = rest - stays;
+        value.toDate = Math.min(stays, own.toDate * factor) + (Math.abs(extra) < 0.006 ? 0 : extra);
+        value.keptQuantity = Math.max(0, Math.round(((order.droppedOf ?? own.quantity!) - order.droppedQuantity!) * 1e6) / 1e6);
+      } else value.toDate = own && own.budget !== 0 && rest > 0 ? Math.min(rest, own.toDate * factor) : rest;
       variationWork += amount;
       dropped += amount;
       toDate += value.toDate;
@@ -391,6 +446,45 @@ export function contractLevel(data: ExecutionData, termId: string | null, statem
   };
 }
 
+/**
+ * The statement with the dropped work of the orders that count taken out of
+ * what was budgeted, so what is left to do is what there is left to do. A post
+ * dropped in part keeps the quantity that stays; a row dropped whole keeps its
+ * own figures, to read, and is in none of the sums above it.
+ */
+export function withoutDropped(statement: ExecutionStatement, level: Pick<ContractLevel, 'orderValues' | 'factor'>): ExecutionStatement {
+  const drops = new Map(level.orderValues.filter(order => order.rest !== undefined && order.rowId).map(order => [order.rowId!, order]));
+  if (drops.size === 0) return statement;
+  const rows = statement.rows.map(row => ({ ...row }));
+  const totals = { ...statement.totals };
+  const above: { row: ExecutionRow; how: 'gone' | 'done' | null }[] = [];
+  for (const row of rows) {
+    while (above.length > 0 && above[above.length - 1].row.depth >= row.depth) above.pop();
+    let how = above[above.length - 1]?.how ?? null;
+    const order = drops.get(row.id);
+    let kept: number | undefined;
+    if (order && !how) {
+      kept = order.keptQuantity;
+      if (kept !== undefined ? kept <= 0 : order.rest! < 0.006) how = 'gone';
+      // Dropped as far as it was not done: what was done is all there is.
+      else if (kept === undefined && order.rest! <= row.toDateAmount * level.factor + 0.006) how = 'done';
+    }
+    if (how === 'gone') row.gone = true;
+    if (row.kind === 'chapter') { above.push({ row, how }); continue; }
+    if (!how && kept === undefined) continue;
+    const quantity = kept !== undefined && how !== 'gone' ? Math.min(kept, row.budgetQuantity) : row.toDate;
+    const less = row.budgetAmount - quantity * row.unitPrice;
+    if (how !== 'gone' && quantity !== row.budgetQuantity) {
+      row.ofQuantity = row.budgetQuantity;
+      row.budgetQuantity = quantity;
+      row.budgetAmount -= less;
+    }
+    for (const chapter of above) if (chapter.how !== 'gone') chapter.row.budgetAmount -= less;
+    totals.budgetAmount -= less;
+  }
+  return { ...statement, rows, totals };
+}
+
 /** A row at the level the client pays at. */
 export interface ContractRowValue { budget: number; toDate: number }
 
@@ -407,7 +501,7 @@ export function contractRows(rows: readonly ExecutionRow[], level: ContractLevel
   const excluded = new Set(level.excluded);
   const approved = new Set(level.approved);
   // The posts of each order first: its amounts are spread over them.
-  type OrderOwner = { kind: 'order'; order: OrderValue; amount: number; budget: number; toDate: number; on: string[] };
+  type OrderOwner = { kind: 'order'; order: OrderValue; amount: number; budget: number; toDate: number; open: number; on: string[] };
   type Owner = { kind: 'contract' } | { kind: 'out' } | OrderOwner;
   const owners: OrderOwner[] = [];
   const contract: Owner = { kind: 'contract' };
@@ -419,7 +513,7 @@ export function contractRows(rows: readonly ExecutionRow[], level: ContractLevel
     const order = byRow.get(row.id);
     if (order) {
       // Of dropped work the rest is left to bill.
-      const own: OrderOwner = { kind: 'order', order, amount: approved.has(row.id) ? order.amount : order.rest ?? order.toDate, budget: 0, toDate: 0, on: [...above.map(entry => entry.id), row.id] };
+      const own: OrderOwner = { kind: 'order', order, amount: approved.has(row.id) ? order.amount : order.rest ?? order.toDate, budget: 0, toDate: 0, open: 0, on: [...above.map(entry => entry.id), row.id] };
       owners.push(own);
       owner = own;
     } else if (excluded.has(row.id)) owner = { kind: 'out' };
@@ -428,7 +522,7 @@ export function contractRows(rows: readonly ExecutionRow[], level: ContractLevel
       above.push({ depth: row.depth, owner, id: row.id });
       continue;
     }
-    if (owner.kind === 'order') { owner.budget += row.budgetAmount; owner.toDate += row.toDateAmount; }
+    if (owner.kind === 'order') { owner.budget += row.budgetAmount; owner.toDate += row.toDateAmount; owner.open += Math.max(0, row.budgetAmount - row.toDateAmount); }
     posts.push({ row, owner, chapters: above.map(entry => entry.id) });
   }
   for (const { row, owner, chapters } of posts) {
@@ -438,8 +532,10 @@ export function contractRows(rows: readonly ExecutionRow[], level: ContractLevel
       value.toDate = row.toDateAmount * level.factor;
     } else if (owner.kind === 'order') {
       const share = owner.budget !== 0 ? row.budgetAmount / owner.budget : 0;
-      value.budget = share * owner.amount;
       value.toDate = owner.order.toDate * (owner.toDate !== 0 ? row.toDateAmount / owner.toDate : share);
+      // Of dropped work what is left over goes to the posts that are not done: none of them comes to more than it has.
+      value.budget = owner.order.rest === undefined ? share * owner.amount
+        : value.toDate + (owner.amount - owner.order.toDate) * (owner.open !== 0 ? Math.max(0, row.budgetAmount - row.toDateAmount) / owner.open : share);
     }
     values.set(row.id, value);
     for (const id of chapters) {

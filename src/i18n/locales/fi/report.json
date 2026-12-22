@@ -87,14 +87,14 @@
     "payableIncl": "Maksettava sis. alv",
     "provisional": "Alustava, summat voivat vielä muuttua.",
     "milestonesToDate": "Saavutetut välitavoitteet tämän maksuerän loppuun mennessä",
-    "milestonesThisTerm": "Saavutettu tässä maksuerässä: {{list}}",
-    "noMilestone": "Tässä maksuerässä ei saavutettu välitavoitetta.",
     "contractNumber": "Sopimus {{number}}",
     "signContractor": "Urakoitsija",
     "signClient": "Tilaaja",
     "variations": "Lisä- ja muutostyöt, sovitut",
     "contractSumAfter": "Urakkasumma muutosten jälkeen",
-    "variationsToDate": "Lisä- ja muutostyöt tämän maksuerän loppuun mennessä"
+    "variationsToDate": "Lisä- ja muutostyöt tämän maksuerän loppuun mennessä",
+    "milestones": "Välitavoitteet",
+    "milestoneOpen": "ei vielä saavutettu"
   },
   "measurements": {
     "count": "Kpl",

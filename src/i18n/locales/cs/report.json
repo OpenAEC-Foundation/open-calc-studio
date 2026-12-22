@@ -87,14 +87,14 @@
     "payableIncl": "K úhradě včetně DPH",
     "provisional": "Předběžné, částky se ještě mohou změnit.",
     "milestonesToDate": "Milníky dosažené do této fakturace včetně",
-    "milestonesThisTerm": "Dosaženo v této fakturaci: {{list}}",
-    "noMilestone": "V této fakturaci nebyl dosažen žádný milník.",
     "contractNumber": "Smlouva {{number}}",
     "signContractor": "Zhotovitel",
     "signClient": "Objednatel",
     "variations": "Vícepráce a méněpráce, odsouhlasené",
     "contractSumAfter": "Cena díla po změnách",
-    "variationsToDate": "Vícepráce a méněpráce do této fakturace včetně"
+    "variationsToDate": "Vícepráce a méněpráce do této fakturace včetně",
+    "milestones": "Milníky",
+    "milestoneOpen": "zatím nedosaženo"
   },
   "measurements": {
     "count": "Poč.",

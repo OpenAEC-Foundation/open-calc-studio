@@ -87,14 +87,14 @@
     "payableIncl": "A pagar com IVA",
     "provisional": "Provisório, os valores ainda podem mudar.",
     "milestonesToDate": "Marcos atingidos até este auto, inclusive",
-    "milestonesThisTerm": "Atingidos neste auto: {{list}}",
-    "noMilestone": "Não foi atingido nenhum marco neste auto.",
     "contractNumber": "Contrato {{number}}",
     "signContractor": "Empreiteiro",
     "signClient": "Dono de obra",
     "variations": "Trabalhos a mais e a menos, acordados",
     "contractSumAfter": "Valor da empreitada após alterações",
-    "variationsToDate": "Trabalhos a mais e a menos até este auto, inclusive"
+    "variationsToDate": "Trabalhos a mais e a menos até este auto, inclusive",
+    "milestones": "Marcos",
+    "milestoneOpen": "ainda não atingido"
   },
   "measurements": {
     "count": "N.º",

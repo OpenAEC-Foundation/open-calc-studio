@@ -87,14 +87,14 @@
     "payableIncl": "Da pagare IVA inclusa",
     "provisional": "Provvisorio, gli importi possono ancora cambiare.",
     "milestonesToDate": "Milestone raggiunte fino a questo stato di avanzamento compreso",
-    "milestonesThisTerm": "Raggiunte in questo stato di avanzamento: {{list}}",
-    "noMilestone": "In questo stato di avanzamento non è stata raggiunta alcuna milestone.",
     "contractNumber": "Contratto {{number}}",
     "signContractor": "Impresa appaltatrice",
     "signClient": "Committente",
     "variations": "Varianti, concordate",
     "contractSumAfter": "Importo contrattuale dopo le varianti",
-    "variationsToDate": "Varianti fino a questo stato di avanzamento compreso"
+    "variationsToDate": "Varianti fino a questo stato di avanzamento compreso",
+    "milestones": "Milestone",
+    "milestoneOpen": "non ancora raggiunta"
   },
   "measurements": {
     "count": "N.",

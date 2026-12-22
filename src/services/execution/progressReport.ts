@@ -6,7 +6,7 @@
 import type { CostItem, ExecutionData } from '@/types/costModel';
 import { lineValue, MEASUREMENT_DECIMALS } from '@/services/measurement/measurementLines';
 import { buildExecutionStatement, progressOf, termNumbers, type ExecutionAmounts, type ExecutionRow } from './executionStatement';
-import { contractLevel, contractRows } from './variations';
+import { contractLevel, contractRows, withoutDropped } from './variations';
 
 /**
  * At which level the amounts of the lines are shown: as direct costs (the
@@ -119,7 +119,9 @@ export function buildProgressReport(
   const term = data.terms[index];
   const statement = buildExecutionStatement(items, data, termId);
   const contract = contractLevel(data, termId, statement, contractSum, estimated);
-  const share = progressOf(statement.totals);
+  // Dropped work is not to be done any more: the lines and their share go by what stays.
+  const stays = withoutDropped(statement, contract);
+  const share = progressOf(stays.totals);
   // What the terms before this one came to, as they stood themselves: this term is the difference, as on its payment certificate.
   const before = index > 0 ? buildExecutionStatement(items, data, data.terms[index - 1].id) : null;
   const contractBefore = before && contractLevel(data, data.terms[index - 1].id, before, contractSum, estimated);
@@ -148,9 +150,9 @@ export function buildProgressReport(
     periodStart: term.periodStart ?? null,
     periodEnd: term.periodEnd ?? null,
     level,
-    rows: [...statement.rows.filter(row => !left?.has(row.id)).map((row): ProgressReportRow => {
+    rows: [...stays.rows.filter(row => !left?.has(row.id)).map((row): ProgressReportRow => {
       const value = atLevel?.values.get(row.id);
-      const amounts = value ? { ...split(value, earlier?.values.get(row.id)?.toDate ?? 0), share: shareAt(value, row) } : scaled(row, 1, progressOf(row));
+      const amounts = value ? { ...split(value, earlier?.values.get(row.id)?.toDate ?? 0), share: shareAt(value, row) } : scaled(row.gone ? { ...row, budgetAmount: row.toDateAmount } : row, 1, row.gone ? null : progressOf(row));
       const base: ProgressReportRow = { kind: row.kind, code: row.code, description: row.description, depth: row.depth, ...amounts };
       if (row.kind !== 'post') return base;
       // Only plain lines are stored with a term; a formula or a subtotal never gets here.
@@ -159,7 +161,7 @@ export function buildProgressReport(
       }));
       return { ...base, unit: row.unit, quantity: row.toDate, ...(lines.length > 0 ? { lines } : {}) };
     }), ...loose],
-    totals: level === 'contract' ? atContract : scaled(statement.totals, 1, share),
+    totals: level === 'contract' ? atContract : scaled(stays.totals, 1, share),
     contractTotals: level === 'contract' ? null : atContract,
     variations: Math.abs(contract.variations) >= 0.005,
     missing: statement.missing,

@@ -87,14 +87,14 @@
     "payableIncl": "Payable incl. VAT",
     "provisional": "Provisional, amounts may still change.",
     "milestonesToDate": "Milestones reached up to this term",
-    "milestonesThisTerm": "Reached in this term: {{list}}",
-    "noMilestone": "No milestone was reached in this term.",
     "contractNumber": "Contract {{number}}",
     "signContractor": "Contractor",
     "signClient": "Client",
     "variations": "Variations, agreed",
     "contractSumAfter": "Contract sum after variations",
-    "variationsToDate": "Variations up to this term"
+    "variationsToDate": "Variations up to this term",
+    "milestones": "Milestones",
+    "milestoneOpen": "not reached yet"
   },
   "measurements": {
     "count": "Count",

@@ -87,14 +87,14 @@
     "payableIncl": "К оплате с НДС",
     "provisional": "Предварительно, суммы ещё могут измениться.",
     "milestonesToDate": "Достигнутые вехи по этот акт включительно",
-    "milestonesThisTerm": "Достигнуто в этом акте: {{list}}",
-    "noMilestone": "В этом акте не достигнуто ни одной вехи.",
     "contractNumber": "Договор {{number}}",
     "signContractor": "Подрядчик",
     "signClient": "Заказчик",
     "variations": "Дополнительные и исключённые работы, согласовано",
     "contractSumAfter": "Договорная цена после изменений",
-    "variationsToDate": "Дополнительные и исключённые работы по этот акт включительно"
+    "variationsToDate": "Дополнительные и исключённые работы по этот акт включительно",
+    "milestones": "Вехи",
+    "milestoneOpen": "ещё не достигнута"
   },
   "measurements": {
     "count": "Кол.",

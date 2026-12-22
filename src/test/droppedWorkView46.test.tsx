@@ -72,6 +72,43 @@ describe('dropped work in the terms (issue #46)', () => {
     expect([...row('21.20').querySelectorAll<HTMLInputElement>('.exec-quantity')].some(input => input.disabled)).toBe(false);
   });
 
+  it('+ Minderwerk opens with what is dropped; the post names it, and the quantity sets the amount', async () => {
+    await show(schedule([], { terms: [{ id: 't1', number: 1, description: '', periodEnd: '2026-10-31', quantities: { b: 4 } }] }));
+    await term(1);
+    await act(async () => [...host.querySelectorAll<HTMLButtonElement>('.exec-orders-add .exec-add')].find(button => button.textContent === 'Minderwerk')!.click());
+    const work = host.querySelector<HTMLSelectElement>('.exec-variation-work')!;
+    expect(document.activeElement).toBe(work);
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value')!.set!.call(work, 'b');
+      work.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    const stored = () => store().schedule.execution!.variations![0];
+    expect(stored()).toMatchObject({ description: 'Vloer', droppedId: 'b' });
+    const quantity = () => host.querySelector<HTMLInputElement>('.exec-order-quantity')!;
+    expect(quantity().placeholder).toBe('6');
+    expect(quantity().parentElement!.textContent).toBe('van 10 m²');
+    const type = (value: string) => act(async () => {
+      quantity().focus();
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(quantity(), value);
+      quantity().dispatchEvent(new Event('input', { bubbles: true }));
+    }).then(() => act(async () => quantity().blur()));
+    const tick = () => host.querySelector<HTMLInputElement>('.exec-order-agreed input[type="checkbox"]')!;
+    await act(async () => tick().click());
+    // Ticked long after the term ended: the day falls in that term, so it counts here.
+    expect(stored()).toMatchObject({ amount: -1200, droppedQuantity: 6, droppedOf: 10, approvedOn: '2026-10-31' });
+    expect(row('21.20').textContent).toContain('MW-01 · 6 m² vervallen');
+    expect(row('21.20').querySelectorAll('td')[2].textContent).toBe('4,00');
+    expect(row('21.20').querySelectorAll('td')[2].title).toBe('4 van 10 m²');
+    // The order shows its amount; the row of the floor says what is billed.
+    const cells = [...host.querySelectorAll('tbody.exec-order tr')[0].querySelectorAll('td')].slice(4).map(cell => cell.textContent);
+    expect(cells.every(text => text === '')).toBe(true);
+    // More than there is, is refused; another quantity moves the amount along.
+    await type('11');
+    expect(quantity().getAttribute('aria-invalid')).toBe('true');
+    await type('5');
+    expect(stored()).toMatchObject({ amount: -1000, droppedQuantity: 5 });
+  });
+
   it('Ctrl+Z works right after ticking a milestone and after another way to pay', async () => {
     await show(schedule([], { milestones: [{ id: 'm1', description: 'Start', percent: 30 }], settleBy: 'milestones' }));
     await term(2);

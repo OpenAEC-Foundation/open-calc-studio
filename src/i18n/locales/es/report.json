@@ -87,14 +87,14 @@
     "payableIncl": "Líquido a percibir",
     "provisional": "Provisional, los importes aún pueden cambiar.",
     "milestonesToDate": "Hitos alcanzados hasta esta certificación inclusive",
-    "milestonesThisTerm": "Alcanzados en esta certificación: {{list}}",
-    "noMilestone": "En esta certificación no se ha alcanzado ningún hito.",
     "contractNumber": "Contrato {{number}}",
     "signContractor": "Contratista",
     "signClient": "Cliente",
     "variations": "Modificaciones aprobadas (obra adicional y deductiva)",
     "contractSumAfter": "Importe vigente del contrato",
-    "variationsToDate": "Modificaciones hasta esta certificación inclusive"
+    "variationsToDate": "Modificaciones hasta esta certificación inclusive",
+    "milestones": "Hitos",
+    "milestoneOpen": "aún no alcanzado"
   },
   "measurements": {
     "count": "Uds.",

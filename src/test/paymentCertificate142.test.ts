@@ -53,15 +53,15 @@ describe('milestone payment schedule (issue #142)', () => {
       basis: 'milestones', share: 0.3, valueToDate: 2520, previous: 0, thisTerm: 2520, retention: 126,
       // 30% of the advance of 700.
       advance: 210, payableExclVat: 2184,
-      milestones: [{ description: 'Bij opdracht', percent: 10, amount: 840 }, { description: 'Begane grondvloer gereed', percent: 20, amount: 1680 }],
+      milestones: [{ percent: 10, amount: 840, term: 1 }, { percent: 20, amount: 1680, term: 1 }, { percent: 30, term: null }, { term: null }, { term: null }],
     });
     expect(buildPaymentCertificate(sampleItems(), reached, 't2', agreed)).toMatchObject({
       basis: 'milestones', share: 0.6, valueToDate: 5040, previous: 2520, thisTerm: 2520, advance: 210,
-      milestones: [{ description: 'Ruwbouw gereed', percent: 30, amount: 2520 }],
+      milestones: [{ term: 1 }, { term: 1 }, { description: 'Ruwbouw gereed', percent: 30, amount: 2520, term: 2 }, { term: null }, { term: null }],
     });
     // A term without a milestone has nothing to pay.
     const three: ExecutionData = { ...reached, terms: [...reached.terms, { id: 't3', description: '', quantities: { b: 5 } }] };
-    expect(buildPaymentCertificate(sampleItems(), three, 't3', agreed)).toMatchObject({ valueToDate: 5040, previous: 5040, thisTerm: 0, payableInclVat: 0, milestones: [] });
+    expect(buildPaymentCertificate(sampleItems(), three, 't3', agreed)).toMatchObject({ valueToDate: 5040, previous: 5040, thisTerm: 0, payableInclVat: 0, milestones: [{ term: 1 }, { term: 1 }, { term: 2 }, { term: null }, { term: null }] });
     // Without a schedule the same terms follow the measured work.
     expect(measured.milestones).toBeUndefined();
     expect(measured.terms.map(term => term.milestones)).toEqual([undefined, undefined]);

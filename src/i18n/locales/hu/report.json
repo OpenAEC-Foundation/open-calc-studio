@@ -87,14 +87,14 @@
     "payableIncl": "Fizetendő áfával",
     "provisional": "Ideiglenes, az összegek még változhatnak.",
     "milestonesToDate": "Elért mérföldkövek e részszámláig bezárólag",
-    "milestonesThisTerm": "Ebben a részszámlában elérve: {{list}}",
-    "noMilestone": "Ebben a részszámlában nem értek el mérföldkövet.",
     "contractNumber": "Szerződés {{number}}",
     "signContractor": "Vállalkozó",
     "signClient": "Megrendelő",
     "variations": "Pót- és elmaradó munka, elfogadva",
     "contractSumAfter": "Vállalási ár a módosítások után",
-    "variationsToDate": "Pót- és elmaradó munka e részszámláig bezárólag"
+    "variationsToDate": "Pót- és elmaradó munka e részszámláig bezárólag",
+    "milestones": "Mérföldkövek",
+    "milestoneOpen": "még nem teljesült"
   },
   "measurements": {
     "count": "Db",

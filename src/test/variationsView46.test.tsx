@@ -102,7 +102,6 @@ describe('variation orders in the execution view (issue #46)', () => {
   /** Whether the order has an amount in the term on screen. */
   const countsIn = (row = 0) => (rows()[row].querySelector('.exec-order-term') ? 'telt' : '');
   const lines = () => [...node.querySelectorAll('.exec-panel-lines > div')].map(line => [plain(line.querySelector('dt')), plain(line.querySelector('dd'))]);
-  const pending = () => [...node.querySelectorAll('.exec-item-sum--waiting span')].map(plain);
 
   it('the orders are rows of the table, under the posts, without a tab or a part of the panel; it starts with one row to add work', async () => {
     expect([...node.querySelectorAll('[role="tab"]')].map(el => el.querySelector('.exec-tab-name')!.textContent)).toEqual(['Alle termijnen', 'Termijn 1']);
@@ -180,7 +179,7 @@ describe('variation orders in the execution view (issue #46)', () => {
     expect([amount().value, hint(amount())]).toEqual(['', '€ 1.200,00']);
     expect(counts()).toBe('Vink het aan zodra de opdrachtgever akkoord is. Pas dan telt het mee.');
     expect(rows()[0].classList.contains('is-waiting')).toBe(true);
-    expect(pending()).toEqual(['€ 1.200,00', 'Nog geen akkoord, telt niet mee']);
+    expect(plain(node.querySelector('.exec-orders-add'))).not.toContain('1.200,00');
     expect(lines()[0]).toEqual(['Aanneemsom excl. BTW', '€ 8.400,00']);
     expect(lines()[1][0]).not.toBe('Meer- en minderwerk, akkoord');
     await agreeOn('2026-10-15');
@@ -188,7 +187,6 @@ describe('variation orders in the execution view (issue #46)', () => {
     expect(execution().variations).toEqual([{ id: expect.any(String), number: 'MW-01', description: 'Extra wand', chapterId: 'h2', amount: 1200, approvedOn: '2026-10-15' }]);
     expect(counts()).toBe('vanaf Termijn 1, nu 50% gereed');
     expect(countsIn()).toBe('telt');
-    expect(pending()).toEqual([]);
     expect(lines().slice(0, 3)).toEqual([['Aanneemsom excl. BTW', '€ 8.400,00'], ['Meer- en minderwerk, akkoord', '€ 1.200,00'], ['Aanneemsom na wijzigingen', '€ 9.600,00']]);
     await type(amount(), '€ 1.100');
     expect(execution().variations![0].amount).toBe(1100);
@@ -235,9 +233,9 @@ describe('variation orders in the execution view (issue #46)', () => {
     expect(amount().getAttribute('aria-invalid')).toBe('true');
     expect(execution().variations![0].amount).toBe(-430);
     await type(amount(), '');
-    expect([plain(rows()[0].querySelector('.exec-order-field > span')), work().options[0].textContent, work().title]).toEqual(['Wat vervalt', 'alleen een bedrag', expect.stringContaining('precies één keer af')]);
+    expect([plain(rows()[0].querySelector('.exec-order-field > span')), work().options[0].textContent, work().title]).toEqual(['Vervalt', 'korting, geen post', expect.stringContaining('precies één keer af')]);
     // Chapters and posts, the posts set in.
-    expect([...work().options].map(option => option.textContent)).toEqual(['alleen een bedrag', '21 BETONWERK', '\u200321.10 Wand beton', '\u200321.20 Vloer beton', '90 MEERWERK', '\u200390.10 Extra wand']);
+    expect([...work().options].map(option => option.textContent)).toEqual(['korting, geen post', '21 BETONWERK', '\u200321.10 Wand beton', '\u200321.20 Vloer beton', '90 MEERWERK', '\u200390.10 Extra wand']);
     await choose(work(), 'b');
     expect(execution().variations![0]).toMatchObject({ less: true, droppedId: 'b' });
     expect(work().title).toBe('');
@@ -457,12 +455,11 @@ describe('variation orders in the execution view (issue #46)', () => {
     const post = [...node.querySelectorAll<HTMLTableRowElement>('tbody tr')].find(row => row.textContent?.includes('Extra wand'))!;
     expect(post.classList.contains('exec-variation-open')).toBe(true);
     await openOrders();
-    expect(pending()).toEqual(['€ 1.200,00', 'Nog geen akkoord, telt niet mee']);
+    expect(plain(node.querySelector('.exec-orders-add'))).not.toContain('1.200,00');
     expect(node.querySelectorAll('tfoot tr').length).toBe(2);
     // Agreed after this term is another reason than no agreement.
     await act(async () => s().setSchedule({ execution: { ...oneTerm, variations: [order({ approvedOn: '2026-11-15', amount: 1200 })] } }));
     expect(plain(chapterRow().querySelector('.exec-chapter-note'))).toBe('MW-01 · akkoord, telt later mee');
-    expect(pending()).toEqual([]);
     expect(counts()).toBe('vanaf de volgende termijn');
 
     await act(async () => s().setSchedule({ execution: { ...oneTerm, variations: [order({ approvedOn: '2026-10-15' })] } }));

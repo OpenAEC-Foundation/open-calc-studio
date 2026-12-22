@@ -817,6 +817,14 @@ export interface VariationOrder {
   droppedId?: string;
   /** What that row was worth the day the client agreed, at contract level: it stays, also when the row changes or goes. */
   worth?: number;
+  /**
+   * Less work that points at a post: how much of it is dropped, in its unit.
+   * Unset while the order is open = everything that is not done yet; fixed the
+   * day the client agrees. The amount then only says at what price.
+   */
+  droppedQuantity?: number;
+  /** The quantity the post had the day the client agreed: what the dropped quantity is a part of. */
+  droppedOf?: number;
 }
 
 /** An order as it counted in a term, at contract level: the amount, and the value billed for it so far. */
@@ -830,6 +838,8 @@ export interface OrderValue {
   toDate: number;
   /** Less work that points at a row: what is left to bill of that row, its worth less the order. */
   rest?: number;
+  /** Less work that points at a post: the quantity of the post that is still to be done or was done, once the order is off it. */
+  keptQuantity?: number;
 }
 
 export interface ExecutionTerm {

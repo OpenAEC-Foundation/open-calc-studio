@@ -87,14 +87,14 @@
     "payableIncl": "지급액(부가세 포함)",
     "provisional": "잠정: 금액은 변경될 수 있습니다.",
     "milestonesToDate": "이번 기성까지 달성한 마일스톤",
-    "milestonesThisTerm": "이번 기성에서 달성: {{list}}",
-    "noMilestone": "이번 기성에서 달성한 마일스톤이 없습니다.",
     "contractNumber": "계약 {{number}}",
     "signContractor": "시공사",
     "signClient": "발주처",
     "variations": "추가·감액 공사, 합의",
     "contractSumAfter": "변경 후 도급금액",
-    "variationsToDate": "이번 기성까지의 추가·감액 공사"
+    "variationsToDate": "이번 기성까지의 추가·감액 공사",
+    "milestones": "마일스톤",
+    "milestoneOpen": "아직 미달성"
   },
   "measurements": {
     "count": "개수",

@@ -334,6 +334,7 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 .exec-order-field { display: flex; align-items: center; gap: 8px; margin: 0; }
 .exec-order-field > .oa-field { width: auto; min-width: 0; font-size: var(--oa-size-label); }
 .exec-order-field > .exec-variation-work { max-width: 280px; }
+.exec-order-quantity { width: 72px; border-color: var(--oa-border-strong); text-align: end; }
 .oa-table.exec-table tr.exec-item-sum--waiting > td { color: var(--oa-text-secondary); font-weight: var(--oa-weight-regular); }
 .oa-table.exec-table tr.exec-orders-add > td, .oa-table.exec-table tr.exec-orders-deviations > td { padding-inline-start: 10px; white-space: normal; }
 .exec-orders-deviations .exec-deviations { padding-block: 4px; }
@@ -360,7 +361,6 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 /* The last row of a block: adding at the start, and at the end the words for the figures that stand in its columns. */
 .exec-foot-line { display: flex; align-items: center; gap: 4px; }
 .exec-foot-line > span { margin-inline-start: auto; padding-inline-start: 12px; }
-.oa-table.exec-table td.exec-orders-waiting { text-align: start; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* Paying in milestones starts here too: after the orders, a little apart. */
 .exec-foot-line > .exec-milestones-start { margin-inline-start: 12px; }
 .exec-foot-line > .exec-add { margin-inline-start: -4px; }

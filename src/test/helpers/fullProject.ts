@@ -67,7 +67,7 @@ const projectInfo: Required<ProjectInfo> = {
 
 /** Every field of the execution data filled, with a post that is no longer in the estimate. */
 const milestone: Required<PaymentMilestone> = { id: 'ms-1', description: 'Ruwbouw gereed', percent: 40 };
-const order: Omit<Required<VariationOrder>, 'chapterId'> = { id: 'mw-2', number: 'MW-02', description: 'Wand vervalt', amount: -430.5, approvedOn: '2026-11-12', less: true, droppedId: 'verwijderde-post', worth: 500 };
+const order: Omit<Required<VariationOrder>, 'chapterId'> = { id: 'mw-2', number: 'MW-02', description: 'Wand vervalt', amount: -430.5, approvedOn: '2026-11-12', less: true, droppedId: 'verwijderde-post', worth: 500, droppedQuantity: 6, droppedOf: 10 };
 const lock: Required<ExecutionLock> = {
   date: '2026-12-01', contractSum: 8400, retentionPercent: 5, advancePayment: 1000, vatShare: 0.21, vatPercent: 21, estimated: false, milestones: [milestone],
   rows: [
@@ -75,7 +75,7 @@ const lock: Required<ExecutionLock> = {
     { kind: 'post', id: 'post-1', depth: 1, code: '21.10', description: 'Wand', under: 'hoofdstuk-1', unit: 'm²', quantity: 10, price: 50.5, amount: 505 },
   ],
   missing: 1, factor: 1.2, variations: 769.5, excluded: ['hoofdstuk-1'], approved: ['verwijderd-hoofdstuk'], orders: ['mw-1', 'mw-2'],
-  orderValues: [{ id: 'mw-2', number: 'MW-02', description: 'Wand vervalt', rowId: 'verwijderde-post', amount: -430.5, toDate: -430.5, rest: 69.5 }],
+  orderValues: [{ id: 'mw-2', number: 'MW-02', description: 'Wand vervalt', rowId: 'verwijderde-post', amount: -430.5, toDate: -430.5, rest: 69.5, keptQuantity: 4 }],
   value: { toDate: 3000, variationWork: 769.5, dropped: -430.5 },
 };
 const execution: Required<ExecutionData> = {

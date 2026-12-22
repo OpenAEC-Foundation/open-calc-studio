@@ -12,7 +12,7 @@
 import type { CostItem, ExecutionData, ExecutionLock, ExecutionLockRow, ExecutionTerm, MeasurementLine, PaymentMilestone, PaymentTerms } from '@/types/costModel';
 import { measurementSum } from '@/services/measurement/measurementLines';
 import { localIsoDate, parseLocalIsoDate } from '@/utils/localDate';
-import { contractLevel, makeBaseline, readBaseline, readLockContract, readVariations, type ContractLevel } from './variations';
+import { contractLevel, makeBaseline, readBaseline, readLockContract, readVariations, withoutDropped, type ContractLevel } from './variations';
 
 const NONE: ExecutionData = { terms: [] };
 
@@ -278,6 +278,8 @@ export interface ExecutionAmounts {
 
 export interface ExecutionChapterRow extends ExecutionAmounts {
   kind: 'chapter';
+  /** An agreed order dropped the whole row: nothing is left to do (see `withoutDropped`). */
+  gone?: true;
   id: string;
   depth: number;
   code: string;
@@ -286,6 +288,10 @@ export interface ExecutionChapterRow extends ExecutionAmounts {
 
 export interface ExecutionPostRow extends ExecutionAmounts {
   kind: 'post';
+  /** An agreed order dropped the whole post: nothing is left to do (see `withoutDropped`). */
+  gone?: true;
+  /** Dropped in part: the quantity in the estimate, of which `budgetQuantity` is what stays. */
+  ofQuantity?: number;
   id: string;
   depth: number;
   code: string;
@@ -679,6 +685,7 @@ export type PostStatus = 'notStarted' | 'busy' | 'done' | 'over';
 
 /** Where a post stands up to this term. More than budgeted is "over", also on a post without a budget. */
 export function postStatus(row: ExecutionPostRow): PostStatus {
+  if (row.gone) return 'done';
   if (Math.abs(row.toDate) < 1e-9) return 'notStarted';
   if (row.budgetQuantity === 0) return 'over';
   const share = row.toDate / row.budgetQuantity;
@@ -818,9 +825,10 @@ export function buildTermsOverview(items: readonly CostItem[], data: ExecutionDa
   });
   const levels = statements.map((statement, index) => contractLevel(data, data.terms[index].id, statement, contractSum, estimated));
   const values = levels.map(level => level.toDate);
+  const level = levels[levels.length - 1] ?? contractLevel(data, null, latest, contractSum, estimated);
+  const left = withoutDropped(latest, level);
   return {
-    rows: latest.rows, totals: latest.totals, termAmounts,
-    level: levels[levels.length - 1] ?? contractLevel(data, null, latest, contractSum, estimated),
+    rows: left.rows, totals: left.totals, termAmounts, level,
     termTotals: statements.map(statement => statement.totals.termAmount),
     termValues: values.map((value, index) => value - (index > 0 ? values[index - 1] : 0)),
   };

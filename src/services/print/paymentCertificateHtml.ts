@@ -74,13 +74,16 @@ export function paymentCertificateNote(certificate: PaymentCertificate, ctx: Rep
   return certificate.lockedDate ? null : ctx.t('certificate.provisional');
 }
 
-/** With a milestone schedule: which milestones this term reached; null when the term follows the measured work. */
-export function paymentCertificateMilestones(certificate: PaymentCertificate, ctx: ReportContext): string | null {
-  if (certificate.basis !== 'milestones') return null;
-  if (certificate.milestones.length === 0) return ctx.t('certificate.noMilestone');
+/** With a milestone schedule: every milestone, with the term it was reached in or that it is still to come; none when the term follows the measured work. */
+export function paymentCertificateMilestones(certificate: PaymentCertificate, ctx: ReportContext): (PaymentCertificateLine & { reached: boolean })[] {
+  if (certificate.basis !== 'milestones') return [];
   const share = new Intl.NumberFormat(ctx.intlLocale, { maximumFractionDigits: 1 });
-  const list = certificate.milestones.map(({ description, percent }) => (description.trim() ? `${description.trim()} (${share.format(percent)}%)` : `${share.format(percent)}%`));
-  return ctx.t('certificate.milestonesThisTerm', { list: list.join(', ') });
+  return certificate.milestones.map(({ description, percent, amount, term }) => ({
+    label: [description.trim(), term === null ? ctx.t('certificate.milestoneOpen') : ctx.t('progress.term', { number: term })].filter(Boolean).join(' · '),
+    share: `${share.format(percent)}%`, amount, reached: term !== null,
+    // The ones of this term are what the client pays now.
+    strong: term === certificate.termNumber,
+  }));
 }
 
 /** "Contract 2026-014 · Termijn 2 · t/m 30 november 2026": the term, with the contract reference in front when there is one. */
@@ -109,10 +112,14 @@ export function paymentCertificateRowsHtml(certificate: PaymentCertificate | nul
   }
   const note = paymentCertificateNote(certificate, ctx);
   if (note) html += `<tr class="progress-note"><td colspan="${COLS}" class="desc">${escapeHtml(note)}</td></tr>`;
-  const milestones = paymentCertificateMilestones(certificate, ctx);
-  if (milestones) html += `<tr class="progress-note"><td colspan="${COLS}" class="desc">${escapeHtml(milestones)}</td></tr>`;
   if (certificate.missing > 0) {
     html += `<tr class="progress-note"><td colspan="${COLS}" class="desc">${escapeHtml(ctx.t('progress.missing', { number: certificate.missing }))}</td></tr>`;
+  }
+  const milestones = paymentCertificateMilestones(certificate, ctx);
+  if (milestones.length > 0) html += `<tr class="certificate-milestones"><td colspan="${COLS}" class="desc">${escapeHtml(ctx.t('certificate.milestones'))}</td></tr>`;
+  for (const line of milestones) {
+    html += `<tr class="certificate-milestone${line.strong ? ' is-now' : ''}${line.reached ? '' : ' is-open'}"><td class="desc">${escapeHtml(line.label)}</td>`
+      + `<td class="number">${escapeHtml(line.share)}</td><td class="number">${amount.format(line.amount)}</td></tr>`;
   }
   return html;
 }
@@ -120,6 +127,9 @@ export function paymentCertificateRowsHtml(certificate: PaymentCertificate | nul
 /** Extra styling for the certificate in the HTML print, on top of that of the state of the work. */
 export const PAYMENT_CERTIFICATE_CSS = `
 .certificate-strong td { font-weight: 700; border-top: 1.4px solid #1a1a1a; }
+.certificate-milestones td { padding-top: 7mm; font-weight: 700; border-bottom: 1px solid #1a1a1a; }
+.certificate-milestone.is-now td { font-weight: 700; }
+.certificate-milestone.is-open td { color: #6b6b6b; }
 .certificate-signing { margin-top: 9mm; break-inside: avoid; }
 .certificate-signing p { margin: 0; }
 .certificate-signs { display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; margin-top: 18mm; }

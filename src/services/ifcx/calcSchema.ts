@@ -517,6 +517,7 @@ const termLock = object<ExecutionLock>('termLock', {
     amount: required('amount', real, 0),
     toDate: required('valueToDate', real, 0),
     rest: optional('remainingWork', real),
+    keptQuantity: optional('remainingQuantity', real),
   }))),
   value: optional('workValue', object<NonNullable<ExecutionLock['value']>>('termLockValue', {
     toDate: required('toDate', real, 0),
@@ -560,6 +561,8 @@ const projectExecution = whole<CostSchedule>()('openaec::calc::execution', 'exec
     less: optional('omittedWork', flag as Codec<true>),
     droppedId: optional('omittedItem', reference('item')),
     worth: optional('omittedItemValue', real),
+    droppedQuantity: optional('omittedQuantity', real),
+    droppedOf: optional('omittedItemQuantity', real),
   }))),
 }));
 

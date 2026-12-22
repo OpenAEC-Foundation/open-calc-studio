@@ -8,7 +8,7 @@
  * VAT until the last two lines, and rounded per line so the paper adds up.
  */
 import type { CostItem, ExecutionData, PaymentTerms } from '@/types/costModel';
-import { buildExecutionStatement, milestoneShare, milestonesOfTerm, progressOf, termMilestones, termNumbers, termPaymentTerms } from './executionStatement';
+import { buildExecutionStatement, milestoneShare, progressOf, termMilestones, termNumbers, termPaymentTerms } from './executionStatement';
 import { contractLevel, type ContractLevel } from './variations';
 
 export interface PaymentCertificate {
@@ -50,8 +50,8 @@ export interface PaymentCertificate {
    * milestones reached (a contract with a milestone payment schedule).
    */
   basis: 'work' | 'milestones';
-  /** With milestones: the ones reached in this term, each with its amount. */
-  milestones: { description: string; percent: number; amount: number }[];
+  /** With milestones: the whole schedule, each with its amount and the number of the term it was reached in; null while it is still to come. */
+  milestones: { description: string; percent: number; amount: number; term: number | null }[];
   /** The contract reference, printed in front of the term; empty when there is none. */
   contractNumber: string;
   /** Place, date and the two parties to sign, when the contract data ask for boxes to sign; else null. */
@@ -146,7 +146,10 @@ export function buildPaymentCertificate(items: readonly CostItem[], data: Execut
     missing: schedule ? 0 : statement.missing,
     basis: schedule ? 'milestones' : 'work',
     milestones: schedule
-      ? milestonesOfTerm(schedule, data, termId).map(({ description, percent }) => ({ description, percent, amount: round(level.contractSum * percent / 100) }))
+      ? schedule.map(({ id, description, percent }) => {
+        const at = data.terms.slice(0, index + 1).findIndex(other => other.milestones?.includes(id));
+        return { description, percent, amount: round(level.contractSum * percent / 100), term: at < 0 ? null : termNumbers(data)[at] };
+      })
       : [],
     // The paper side: filled in from the contract data by `paymentCertificateFor`.
     contractNumber: '',

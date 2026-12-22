@@ -87,14 +87,14 @@
     "payableIncl": "Do zapłaty brutto",
     "provisional": "Wstępne, kwoty mogą się jeszcze zmienić.",
     "milestonesToDate": "Kamienie milowe osiągnięte do tego etapu włącznie",
-    "milestonesThisTerm": "Osiągnięte w tym etapie: {{list}}",
-    "noMilestone": "W tym etapie nie osiągnięto żadnego kamienia milowego.",
     "contractNumber": "Umowa {{number}}",
     "signContractor": "Wykonawca",
     "signClient": "Zamawiający",
     "variations": "Roboty dodatkowe i zaniechane, uzgodnione",
     "contractSumAfter": "Wartość umowy po zmianach",
-    "variationsToDate": "Roboty dodatkowe i zaniechane do tego etapu włącznie"
+    "variationsToDate": "Roboty dodatkowe i zaniechane do tego etapu włącznie",
+    "milestones": "Kamienie milowe",
+    "milestoneOpen": "jeszcze nieosiągnięty"
   },
   "measurements": {
     "count": "Szt.",

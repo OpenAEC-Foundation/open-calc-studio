@@ -87,14 +87,14 @@
     "payableIncl": "Å betale inkl. mva.",
     "provisional": "Foreløpig, beløpene kan fortsatt endre seg.",
     "milestonesToDate": "Nådde milepæler til og med dette avdraget",
-    "milestonesThisTerm": "Nådd i dette avdraget: {{list}}",
-    "noMilestone": "Ingen milepæl er nådd i dette avdraget.",
     "contractNumber": "Kontrakt {{number}}",
     "signContractor": "Entreprenør",
     "signClient": "Byggherre",
     "variations": "Endringer, avtalt",
     "contractSumAfter": "Kontraktssum etter endringer",
-    "variationsToDate": "Endringer til og med dette avdraget"
+    "variationsToDate": "Endringer til og med dette avdraget",
+    "milestones": "Milepæler",
+    "milestoneOpen": "ikke nådd ennå"
   },
   "measurements": {
     "count": "Antall",

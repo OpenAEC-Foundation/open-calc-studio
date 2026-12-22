@@ -7,7 +7,7 @@ import { buildExecutionStatement, buildTermsOverview, lockTerm, readExecution, s
 import { buildPaymentCertificate } from '@/services/execution/paymentCertificate';
 import { buildProgressReport } from '@/services/execution/progressReport';
 import {
-  agreeOrder, canRelayBaseline, chapterSums, contractDeviations, contractLevel, countsFrom, layBaseline, orderAmount, nextVariationNumber, setVariations,
+  agreeOrder, canRelayBaseline, chapterSums, contractDeviations, contractLevel, countsFrom, layBaseline, orderAmount, nextVariationNumber, setVariations, withoutDropped,
 } from '@/services/execution/variations';
 import type { CostItem, ExecutionData, PaymentTerms, VariationOrder } from '@/types/costModel';
 
@@ -356,6 +356,79 @@ describe('meer- en minderwerk (issue #46)', () => {
       // More billed already than there is left to bill at all: that does come back.
       const late = { ...data, milestones: [{ id: 'm1', description: '', percent: 90 }, { id: 'm2', description: '', percent: 5 }, { id: 'm3', description: '', percent: 5 }] };
       expect(data.terms.map(term => buildPaymentCertificate(sampleItems(), late, term.id, { ...agreed, advancePayment: 0 })!.thisTerm)).toEqual([7560, -1560, 0]);
+    });
+
+    describe('by its quantity', () => {
+      // 4 of the 10 m² floor are done; the floor is worth 2400, so 240 per m².
+      const started: ExecutionData = { terms: [{ ...oneTerm.terms[0], quantities: { a: 100, b: 4 } }] };
+      const rowsOf = (data: ExecutionData, items = sampleItems()) => buildExecutionStatement(items, data, 't1').rows;
+      const open = (patch: Partial<VariationOrder> = {}) => order({ less: true, droppedId: 'b', ...patch });
+      const todo = (data: ExecutionData, items = sampleItems()) => withoutDropped(buildExecutionStatement(items, data, 't1'), levelOf(data, items));
+      const floor = (data: ExecutionData) => todo(data).rows.find(row => row.id === 'b')!;
+
+      it('nothing filled in means what is not done yet, and that is fixed on the day of agreement', () => {
+        const agreedOrder = agreeOrder(open(), '2026-10-15', rowsOf(started), 1.2);
+        expect(agreedOrder).toMatchObject({ amount: -1440, worth: 2400, droppedQuantity: 6, droppedOf: 10 });
+        const data = setVariations(started, [agreedOrder]);
+        expect(levelOf(data, sampleItems())).toMatchObject({ sumAfter: 6960, orderValues: [{ rest: 960, keptQuantity: 4 }] });
+        expect(levelOf(data, sampleItems()).toDate).toBeCloseTo(6960);
+        // What stays is 4 m², all of it done: nothing is left to do, not in the chapter and not in the total.
+        expect(floor(data)).toMatchObject({ budgetQuantity: 4, ofQuantity: 10, budgetAmount: 800, toDateAmount: 800 });
+        expect(todo(data).totals).toMatchObject({ budgetAmount: 5800, toDateAmount: 5800 });
+        expect(todo(data).rows[0]).toMatchObject({ kind: 'chapter', budgetAmount: 5800 });
+        // The estimate itself did not change, and taking the day away lets go of all of it.
+        expect(rowsOf(data).find(row => row.id === 'b')).toMatchObject({ budgetQuantity: 10 });
+        expect(agreeOrder(agreedOrder, '', rowsOf(started), 1.2)).toEqual(open());
+      });
+
+      it('a quantity of its own sets the amount, and what stays is billed as it gets done', () => {
+        const agreedOrder = agreeOrder(open({ droppedQuantity: 3 }), '2026-10-15', rowsOf(started), 1.2);
+        expect(agreedOrder).toMatchObject({ amount: -720, droppedQuantity: 3, droppedOf: 10 });
+        const at = (b: number) => levelOf(setTermQuantities(setVariations(started, [agreedOrder]), 't1', { b }), sampleItems()).toDate;
+        expect(at(4)).toBeCloseTo(6000 + 960);
+        expect(at(7)).toBeCloseTo(6000 + 1680);
+        expect(at(9)).toBeCloseTo(6000 + 1680);
+        expect(agreeOrder(agreedOrder, '', rowsOf(started), 1.2)).toEqual(open({ droppedQuantity: 3 }));
+      });
+
+      it('another price than the work was worth is billed at once; the quantity stays', () => {
+        // 6 m² are worth 1440, but the contractor gives back 1000.
+        const data = setVariations(started, [agreeOrder(open({ amount: -1000 }), '2026-10-15', rowsOf(started), 1.2)]);
+        expect(data.variations![0]).toMatchObject({ amount: -1000, droppedQuantity: 6 });
+        expect(levelOf(data, sampleItems())).toMatchObject({ sumAfter: 7400 });
+        expect(levelOf(data, sampleItems()).toDate).toBeCloseTo(7400);
+        expect(floor(data)).toMatchObject({ budgetQuantity: 4 });
+      });
+
+      it('the whole floor: struck through, and in none of the sums', () => {
+        const data = setVariations(all, [agreeOrder(open(), '2026-10-15', rowsOf(all), 1.2)]);
+        expect(data.variations![0]).toMatchObject({ amount: -2400, droppedQuantity: 10 });
+        expect(levelOf(data, sampleItems()).finished).toEqual(['b']);
+        expect(floor(data)).toMatchObject({ gone: true, budgetQuantity: 10 });
+        expect(todo(data).totals.budgetAmount).toBe(5000);
+      });
+
+      it('more done than estimated leaves nothing to drop, and never adds up to extra work', () => {
+        const over = setTermQuantities(started, 't1', { b: 12 });
+        expect(orderAmount(open(), rowsOf(over), 1.2)).toBe(0);
+        expect(agreeOrder(open(), '2026-10-15', rowsOf(over), 1.2)).toMatchObject({ amount: 0, droppedQuantity: 0 });
+      });
+
+      it('no line of a report comes to more than it has, and the lines add up', () => {
+        const chapter = agreeOrder(order({ less: true, droppedId: 'h1' }), '2026-10-15', rowsOf(setTermQuantities(started, 't1', { a: 40 })), 1.2);
+        const data = setVariations(setTermQuantities(started, 't1', { a: 40 }), [chapter]);
+        const report = buildProgressReport(sampleItems(), data, 't1', agreed.contractSum, 'contract')!;
+        const posts = report.rows.filter(row => row.kind === 'post');
+        expect(posts.map(row => row.share)).toEqual([expect.closeTo(1), expect.closeTo(1)]);
+        expect(posts.reduce((sum, row) => sum + row.budgetAmount, 0)).toBeCloseTo(report.totals.budgetAmount);
+      });
+
+      it('survives a save and a lock', () => {
+        const data = setVariations(started, [agreeOrder(open(), '2026-10-15', rowsOf(started), 1.2)]);
+        const locked = readExecution(JSON.parse(JSON.stringify(lockTerm(data, 't1', sampleItems(), agreed, '2026-11-01'))));
+        expect(locked.variations).toEqual(data.variations);
+        expect(floor(locked)).toMatchObject({ budgetQuantity: 4, ofQuantity: 10 });
+      });
     });
 
     it('counts for nothing until it is agreed', () => {

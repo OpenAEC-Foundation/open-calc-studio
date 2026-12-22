@@ -87,14 +87,14 @@
     "payableIncl": "Ödenecek tutar (KDV dahil)",
     "provisional": "Taslak, tutarlar henüz değişebilir.",
     "milestonesToDate": "Bu hakedişe kadar (dahil) ulaşılan kilometre taşları",
-    "milestonesThisTerm": "Bu hakedişte ulaşılan: {{list}}",
-    "noMilestone": "Bu hakedişte hiçbir kilometre taşına ulaşılmadı.",
     "contractNumber": "Sözleşme {{number}}",
     "signContractor": "Yüklenici",
     "signClient": "İşveren",
     "variations": "Ek ve eksilen işler, anlaşılan",
     "contractSumAfter": "Değişikliklerden sonra sözleşme bedeli",
-    "variationsToDate": "Bu hakedişe kadar (dahil) ek ve eksilen işler"
+    "variationsToDate": "Bu hakedişe kadar (dahil) ek ve eksilen işler",
+    "milestones": "Kilometre taşları",
+    "milestoneOpen": "henüz ulaşılmadı"
   },
   "measurements": {
     "count": "Adet",

@@ -87,14 +87,14 @@
     "payableIncl": "Harus dibayar termasuk PPN",
     "provisional": "Sementara, jumlahnya masih dapat berubah.",
     "milestonesToDate": "Tonggak yang tercapai sampai dengan termin ini",
-    "milestonesThisTerm": "Tercapai pada termin ini: {{list}}",
-    "noMilestone": "Tidak ada tonggak yang tercapai pada termin ini.",
     "contractNumber": "Kontrak {{number}}",
     "signContractor": "Kontraktor",
     "signClient": "Pemberi tugas",
     "variations": "Pekerjaan tambah kurang, disetujui",
     "contractSumAfter": "Nilai kontrak setelah perubahan",
-    "variationsToDate": "Pekerjaan tambah kurang sampai dengan termin ini"
+    "variationsToDate": "Pekerjaan tambah kurang sampai dengan termin ini",
+    "milestones": "Tonggak",
+    "milestoneOpen": "belum tercapai"
   },
   "measurements": {
     "count": "Jml",

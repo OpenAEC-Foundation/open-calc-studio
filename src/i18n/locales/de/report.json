@@ -87,14 +87,14 @@
     "payableIncl": "Zu zahlen inkl. MwSt.",
     "provisional": "Vorläufig, Beträge können sich noch ändern.",
     "milestonesToDate": "Erreichte Meilensteine bis einschließlich dieses Abschlags",
-    "milestonesThisTerm": "In diesem Abschlag erreicht: {{list}}",
-    "noMilestone": "In diesem Abschlag wurde kein Meilenstein erreicht.",
     "contractNumber": "Vertrag {{number}}",
     "signContractor": "Auftragnehmer",
     "signClient": "Auftraggeber",
     "variations": "Nachträge, vereinbart",
     "contractSumAfter": "Auftragssumme nach Nachträgen",
-    "variationsToDate": "Nachträge bis einschließlich dieses Abschlags"
+    "variationsToDate": "Nachträge bis einschließlich dieses Abschlags",
+    "milestones": "Meilensteine",
+    "milestoneOpen": "noch nicht erreicht"
   },
   "measurements": {
     "count": "Anz.",

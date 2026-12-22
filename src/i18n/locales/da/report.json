@@ -87,14 +87,14 @@
     "payableIncl": "Til betaling inkl. moms",
     "provisional": "Foreløbig, beløbene kan stadig ændre sig.",
     "milestonesToDate": "Nåede milepæle til og med denne rate",
-    "milestonesThisTerm": "Nået i denne rate: {{list}}",
-    "noMilestone": "Der er ikke nået nogen milepæl i denne rate.",
     "contractNumber": "Kontrakt {{number}}",
     "signContractor": "Entreprenør",
     "signClient": "Bygherre",
     "variations": "Tillæg og fradrag, aftalt",
     "contractSumAfter": "Entreprisesum efter ændringer",
-    "variationsToDate": "Tillæg og fradrag til og med denne rate"
+    "variationsToDate": "Tillæg og fradrag til og med denne rate",
+    "milestones": "Milepæle",
+    "milestoneOpen": "endnu ikke nået"
   },
   "measurements": {
     "count": "Antal",

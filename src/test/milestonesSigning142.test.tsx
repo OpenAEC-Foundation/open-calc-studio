@@ -396,19 +396,26 @@ describe('milestones, contract reference and signing on the payment certificate 
     const certificate = paymentCertificateFor('termijnstaat', s().items, s().schedule, { termId: 't2', today: '2026-12-02' })!;
     expect(certificate).toMatchObject({
       basis: 'milestones', share: 0.6, valueToDate: 5040, previous: 2520, thisTerm: 2520,
-      milestones: [{ description: 'Ruwbouw gereed', percent: 30, amount: 2520 }],
+      milestones: [
+        { description: 'Bij opdracht', percent: 10, amount: 840, term: 1 }, { description: 'Begane grondvloer gereed', percent: 20, amount: 1680, term: 1 },
+        { description: 'Ruwbouw gereed', percent: 30, amount: 2520, term: 2 }, { description: 'Oplevering', percent: 40, amount: 3360, term: null },
+      ],
       contractNumber: '2026-014',
       signing: { place: 'Deventer', date: '2026-12-02', contractor: 'Bouwbedrijf De Wit, J. de Wit', client: 'Woonstichting Oost, M. Jansen' },
     });
     const ctx = await getReportContext();
     expect(paymentCertificateLines(certificate, ctx)[1]).toMatchObject({ label: 'Bereikte mijlpalen t/m deze termijn', share: '60%', amount: 5040 });
-    expect(paymentCertificateMilestones(certificate, ctx)).toBe('In deze termijn bereikt: Ruwbouw gereed (30%)');
+    expect(paymentCertificateMilestones(certificate, ctx).map(line => [line.label, line.share, line.amount, line.strong])).toEqual([
+      ['Bij opdracht · Termijn 1', '10%', 840, false], ['Begane grondvloer gereed · Termijn 1', '20%', 1680, false],
+      ['Ruwbouw gereed · Termijn 2', '30%', 2520, true], ['Oplevering · nog niet bereikt', '40%', 3360, false],
+    ]);
+    // On the certificate of term 1 the milestone of term 2 is still to come.
+    expect(paymentCertificateFor('termijnstaat', s().items, s().schedule, { termId: 't1' })!.milestones.map(milestone => milestone.term)).toEqual([1, 1, null, null]);
     expect(paymentCertificateTermLine(certificate, ctx)).toBe('Contract 2026-014 · Termijn 2 · t/m 30 november 2026');
-    // A term without a milestone says so; a milestone without a name shows its share.
-    expect(paymentCertificateMilestones({ ...certificate, milestones: [] }, ctx)).toBe('In deze termijn is geen mijlpaal bereikt.');
-    expect(paymentCertificateMilestones({ ...certificate, milestones: [{ description: ' ', percent: 12.5, amount: 1050 }] }, ctx)).toBe('In deze termijn bereikt: 12,5%');
+    // A milestone without a name shows the term.
+    expect(paymentCertificateMilestones({ ...certificate, milestones: [{ description: ' ', percent: 12.5, amount: 1050, term: 2 }] }, ctx)).toMatchObject([{ label: 'Termijn 2', share: '12,5%' }]);
     // By measured work there is no such line, and without a contract number the term stands alone.
-    expect(paymentCertificateMilestones({ ...certificate, basis: 'work' }, ctx)).toBeNull();
+    expect(paymentCertificateMilestones({ ...certificate, basis: 'work' }, ctx)).toEqual([]);
     expect(paymentCertificateTermLine({ ...certificate, contractNumber: '' }, ctx)).toBe('Termijn 2 · t/m 30 november 2026');
   });
 
@@ -427,7 +434,7 @@ describe('milestones, contract reference and signing on the payment certificate 
     expect(text).toContain('Contract 2026-014 · Termijn 2 · t/m 30 november 2026');
     expect(text).toMatch(/Bereikte mijlpalen t\/m deze termijn 60% 5\.040,00/);
     expect(text).toMatch(/Deze termijn 2\.520,00/);
-    expect(text).toContain('In deze termijn bereikt: Ruwbouw gereed (30%)');
+    expect(text).toMatch(/Mijlpalen Bij opdracht · Termijn 1 10% 840,00 .*Ruwbouw gereed · Termijn 2 30% 2\.520,00 Oplevering · nog niet bereikt 40% 3\.360,00/);
     expect(text).toMatch(/Deventer, \d+ \w+ \d{4} Opdrachtnemer Bouwbedrijf De Wit, J\. de Wit Opdrachtgever Woonstichting Oost, M\. Jansen/);
     expect(html).toContain('class="certificate-signing"');
     // Another report has no signing block.
@@ -436,10 +443,10 @@ describe('milestones, contract reference and signing on the payment certificate 
     await handleApiExport('export_pdf_request', { reportView: 'termijnstaat', outputPath: 'C:/uit/t.pdf' });
     const call = invoke.mock.calls.find((c) => c[0] === 'generate_pdf_report');
     const request = (call![1] as { request: { paymentCertificate: PaymentCertificate; labels: Record<string, string> } }).request;
-    expect(request.paymentCertificate).toMatchObject({ basis: 'milestones', contractNumber: '2026-014', milestones: [{ description: 'Ruwbouw gereed', percent: 30 }] });
+    expect(request.paymentCertificate).toMatchObject({ basis: 'milestones', contractNumber: '2026-014', milestones: [{ term: 1 }, { term: 1 }, { description: 'Ruwbouw gereed', percent: 30, term: 2 }, { term: null }] });
     expect(request.paymentCertificate.signing).toMatchObject({ place: 'Deventer', contractor: 'Bouwbedrijf De Wit, J. de Wit', client: 'Woonstichting Oost, M. Jansen' });
     expect(request.labels['certificate.milestonesToDate']).toBe('Bereikte mijlpalen t/m deze termijn');
-    expect(request.labels['certificate.milestonesThisTerm']).toBe('In deze termijn bereikt: {{list}}');
+    expect(request.labels['certificate.milestoneOpen']).toBe('nog niet bereikt');
     expect(request.labels['certificate.signContractor']).toBe('Opdrachtnemer');
     expect(request.labels['certificate.contractNumber']).toBe('Contract {{number}}');
   });

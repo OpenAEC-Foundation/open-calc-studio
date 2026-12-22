@@ -87,14 +87,14 @@
     "payableIncl": "ຍອດທີ່ຕ້ອງຈ່າຍລວມອາກອນ",
     "provisional": "ຊົ່ວຄາວ, ຈຳນວນເງິນຍັງອາດປ່ຽນແປງໄດ້.",
     "milestonesToDate": "ຫຼັກໝາຍທີ່ບັນລຸຮອດງວດນີ້",
-    "milestonesThisTerm": "ບັນລຸໃນງວດນີ້: {{list}}",
-    "noMilestone": "ບໍ່ມີຫຼັກໝາຍທີ່ບັນລຸໃນງວດນີ້.",
     "contractNumber": "ສັນຍາ {{number}}",
     "signContractor": "ຜູ້ຮັບເໝົາ",
     "signClient": "ລູກຄ້າ",
     "variations": "ວຽກເພີ່ມ ແລະ ວຽກຫຼຸດ, ຕົກລົງແລ້ວ",
     "contractSumAfter": "ມູນຄ່າສັນຍາຫຼັງການປ່ຽນແປງ",
-    "variationsToDate": "ວຽກເພີ່ມ ແລະ ວຽກຫຼຸດສະສົມຮອດງວດນີ້"
+    "variationsToDate": "ວຽກເພີ່ມ ແລະ ວຽກຫຼຸດສະສົມຮອດງວດນີ້",
+    "milestones": "ຫຼັກໝາຍ",
+    "milestoneOpen": "ຍັງບໍ່ທັນບັນລຸ"
   },
   "measurements": {
     "count": "ຈຳນວນ",

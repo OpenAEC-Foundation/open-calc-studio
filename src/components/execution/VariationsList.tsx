@@ -4,7 +4,7 @@ import { localStore } from '@/utils/browserStorage';
 import { formatDecimals, getNumberLocale } from '@/utils/formatting';
 import { localIsoDate, parseLocalIsoDate } from '@/utils/localDate';
 import { progressOf, type ExecutionRow, type ExecutionStatement } from '@/services/execution/executionStatement';
-import { agreeOrder, contractDeviations, countsFrom, isLessWork, nextVariationNumber, orderAmount, sharedOnOrder, type ContractDeviation, type ContractLevel } from '@/services/execution/variations';
+import { agreeOrder, contractDeviations, countsFrom, isLessWork, nextVariationNumber, openQuantity, orderAmount, sharedOnOrder, type ContractDeviation, type ContractLevel } from '@/services/execution/variations';
 import type { ContractBaseline, ExecutionData, VariationOrder } from '@/types/costModel';
 import { historyKey, isSaveKey, stepHistory } from './entryKeys';
 import { Field } from './Field';
@@ -93,6 +93,10 @@ export const VariationsList: React.FC<{
   termLevel: ContractLevel;
   /** The level of the term before it, or none: what of an order was billed before this term. */
   previousLevel: ContractLevel | null;
+  /** The rows of the term on screen: what each term did on the dropped work. */
+  termRows: readonly ExecutionRow[];
+  /** The client pays the term in milestones: then an order for less work is not billed by its row, but comes off as an amount. */
+  byMilestones: boolean;
   /** The table has a column for the terms before this one. */
   showPrevious: boolean;
   /** Goes up each time the orders are asked for elsewhere on screen: they then come into view. */
@@ -107,7 +111,7 @@ export const VariationsList: React.FC<{
   onVariations: (orders: VariationOrder[]) => void;
   /** How far the work of an order without work in the estimate is, up to this term; null: not filled in. */
   onShare: (orderId: string, share: number | null) => void;
-}> = ({ execution, at, frozen, counted, numbers, statement, level, termLevel, previousLevel, showPrevious, showOrders, request, more, levelFor, money, onVariations, onShare }) => {
+}> = ({ execution, at, frozen, counted, numbers, statement, level, termLevel, previousLevel, termRows, byMilestones, showPrevious, showOrders, request, more, levelFor, money, onVariations, onShare }) => {
   const { t } = useTranslation();
   const { t: tr } = useTranslation('report');
   const orders = execution.variations ?? [];
@@ -120,8 +124,8 @@ export const VariationsList: React.FC<{
   /** The rows fold under their heading, and stay the way you left them. */
   const [open, setOpen] = useState(() => localStore.getItem(OPEN_KEY) !== '0');
   const fold = (next: boolean) => { localStore.setItem(OPEN_KEY, next ? '1' : '0'); setOpen(next); };
-  /** Where the focus goes once the list has changed: the description of a new order, or the place an order was removed from. */
-  const focusNext = useRef<'new' | number | null>(null);
+  /** Where the focus goes once the list has changed: the description of a new order, the choice of what is dropped, or the place an order was removed from. */
+  const focusNext = useRef<'new' | 'work' | number | null>(null);
   useEffect(() => {
     const next = focusNext.current;
     focusNext.current = null;
@@ -129,6 +133,7 @@ export const VariationsList: React.FC<{
     if (next === null || !table) return;
     const find = (selector: string) => [...table.querySelectorAll<HTMLElement>(selector)];
     if (next === 'new') { find('tbody.exec-order .exec-item-name').pop()?.focus(); return; }
+    if (next === 'work') { find('tbody.exec-order .exec-variation-work').pop()?.focus(); return; }
     const buttons = find('tbody.exec-order .exec-item-more');
     (buttons[next] ?? buttons[next - 1] ?? find('.exec-orders-add .exec-add')[0])?.focus();
   }, [orders.length]);
@@ -159,7 +164,10 @@ export const VariationsList: React.FC<{
     const next = orders.map((candidate): VariationOrder => {
       if (candidate.id !== order.id) return candidate;
       // What the work before was worth goes with it: an agreed order keeps that of the new work.
-      const { chapterId: _chapter, droppedId: _dropped, worth: _worth, amount, ...rest } = candidate;
+      const { chapterId: _chapter, droppedId: _dropped, worth: _worth, droppedQuantity: _quantity, droppedOf: _of, amount, ...rest } = candidate;
+      // Nobody gave it a name of its own: it is called after its work.
+      const before = statement.rows.find(other => other.id === (candidate.chapterId ?? candidate.droppedId))?.description ?? '';
+      if (row && (!rest.description.trim() || rest.description === before)) rest.description = row.description;
       // The amount that came from the work before goes with it; into a bare amount it stays, so nothing is lost. Work that is gone has no amount to give.
       const own = agreeOrder(candidate, '', statement.rows, level.factor, orders).amount;
       const keep = rowId ? own : amount ?? (present ? Math.round(orderAmount(candidate, statement.rows, level.factor, orders) * 100) / 100 : undefined);
@@ -190,7 +198,32 @@ export const VariationsList: React.FC<{
     else change(order.id, { amount, ...(amount < 0 && !order.chapterId ? { less: true as const } : {}) });
     return true;
   };
-  const agree = (id: string, date: string) => onVariations(orders.map(order => (order.id === id ? agreeOrder(order, date, statement.rows, level.factor, orders) : order)));
+  /** How much of a post is dropped. An amount that was calculated goes with it; a typed one is the price agreed, and stays. */
+  const setQuantity = (order: VariationOrder, text: string): boolean => {
+    const row = statement.rows.find(candidate => candidate.id === order.droppedId);
+    const whole = order.droppedOf ?? (row?.kind === 'post' ? row.budgetQuantity : 0);
+    const quantity = text.trim() ? parseAmount(text) : order.approvedOn ? openQuantity(row) ?? null : undefined;
+    if (quantity === null || (quantity !== undefined && (quantity < 0 || quantity > whole))) return false;
+    const typed = agreeOrder(order, '', statement.rows, level.factor, orders).amount;
+    const { amount: _amount, droppedQuantity: _quantity, ...rest } = order;
+    const next: VariationOrder = { ...rest, ...(quantity !== undefined ? { droppedQuantity: quantity } : {}), ...(typed !== undefined ? { amount: typed } : {}) };
+    onVariations(orders.map(other => (other.id !== order.id ? other : next.approvedOn ? agreeOrder(next, next.approvedOn, statement.rows, level.factor, orders) : next)));
+    return true;
+  };
+  /** Ticked in a term that ended already: the day falls in that term, so the order counts where you are. */
+  const agreeDay = () => {
+    const today = localIsoDate();
+    const end = execution.terms[at]?.periodEnd;
+    return end && end < today ? end : today;
+  };
+  const agree = (id: string, date: string) => {
+    const order = orders.find(candidate => candidate.id === id);
+    const from = order ? countsFrom(execution, order) : null;
+    // Billed on a term that is locked: taking the agreement back changes the next one.
+    if (order && !date && from !== null && execution.terms[from].locked && !window.confirm(t('execution.variationWithdrawConfirm', { name: [order.number, order.description.trim()].filter(Boolean).join(' '), number: numbers[from] }))) return;
+    setAgreed(id, date);
+  };
+  const setAgreed = (id: string, date: string) => onVariations(orders.map(order => (order.id === id ? agreeOrder(order, date, statement.rows, level.factor, orders) : order)));
   /** An agreed order goes only when you say so. */
   const remove = (order: VariationOrder, name: string) => {
     if (order.approvedOn && !window.confirm(t('execution.variationRemoveConfirm', { name }))) return;
@@ -199,7 +232,8 @@ export const VariationsList: React.FC<{
   };
   const add = (less: boolean) => {
     const id = crypto.randomUUID();
-    focusNext.current = 'new';
+    // Less work starts with what is dropped: that gives it its name and its amount.
+    focusNext.current = less ? 'work' : 'new';
     setOpenId(id);
     // A new order shows, also when the others were folded away.
     if (!open) fold(true);
@@ -218,6 +252,8 @@ export const VariationsList: React.FC<{
     const less = request.kind === 'drop';
     const fresh: VariationOrder = { id: crypto.randomUUID(), number: nextVariationNumber(orders, t('execution.variationPrefix')), description: row.description, ...(less ? { less: true as const } : {}) };
     if (!link(fresh, row.id, [...orders, fresh])) return;
+    // How much of it is dropped stands in the details.
+    if (less) setOpenId(fresh.id);
     focusNext.current = 'new';
   }, [request]);
   const addButton = (less: boolean) => (
@@ -236,9 +272,6 @@ export const VariationsList: React.FC<{
       ? t('execution.countsFrom', { term, percent: `${formatDecimals((progressOf(row) ?? 0) * 100, 0, 1) || '0'}%` })
       : t('execution.countsIn', { term });
   };
-  // What is not agreed yet, together.
-  const waiting = orders.filter(order => !order.approvedOn).reduce((sum, order) => sum + orderAmount(order, statement.rows, level.factor, orders), 0);
-
   const dateFormat = new Intl.DateTimeFormat(getNumberLocale(), { day: 'numeric', month: 'short', year: 'numeric' });
   const baselineDay = parseLocalIsoDate(baseline?.date);
   // The rows of an order, with those above and below them: work belongs to one order.
@@ -305,12 +338,30 @@ export const VariationsList: React.FC<{
     onShare(order.id, value / 100);
     return true;
   };
-  // A new order without an amount has nothing to say here yet.
-  const hasWaiting = orders.some(order => !order.approvedOn && Math.abs(orderAmount(order, statement.rows, level.factor, orders)) >= 0.005);
+  /**
+   * Dropped work of which the row is still in the table: the row says what is
+   * billed, so the order shows its amount only. What the term bills for the
+   * order itself, or gives back, is `term`: a price other than what the work
+   * was worth, or work billed before that is dropped after all. Null for any
+   * other order.
+   */
+  const onItsRow = (order: VariationOrder): { term: number } | null => {
+    if (byMilestones || !order.droppedId || !termLevel.counted.includes(order.id)) return null;
+    const row = termRows.find(candidate => candidate.id === order.droppedId);
+    const value = termLevel.orderValues.find(candidate => candidate.id === order.id);
+    if (!row || !value?.rowId) return null;
+    const past = previousLevel?.counted.includes(order.id) ? previousLevel.orderValues.find(candidate => candidate.id === order.id)?.toDate ?? 0 : row.previousAmount * (previousLevel?.factor ?? 0);
+    const term = value.toDate - past - row.termAmount * termLevel.factor;
+    return { term: Math.abs(term) < 0.01 ? 0 : term };
+  };
   const wide = showPrevious ? 3 : 2;
   const all = wide + 10;
   const heading = t('execution.variations');
-  const counting = termLevel.counted.length > 0;
+  // Together what the rows of the orders show.
+  const shownValues = termLevel.orderValues.filter(value => { const order = orders.find(candidate => candidate.id === value.id); return !order || !onItsRow(order); });
+  const counting = shownValues.length > 0;
+  const shownToDate = shownValues.reduce((sum, value) => sum + (value.rest !== undefined ? value.amount : value.toDate), 0);
+  const shownAmount = shownValues.reduce((sum, value) => sum + value.amount, 0);
   // Without an order there is nothing to head: the row that adds one stands alone, right above the totals.
   const none = orders.length === 0;
 
@@ -327,8 +378,8 @@ export const VariationsList: React.FC<{
           <td colSpan={wide} />
           <td />
           <td />
-          <td className="oa-number">{counting ? money(termLevel.variationWork) : ''}</td>
-          <td className="oa-number">{counting ? money(termLevel.variations - termLevel.variationWork) : ''}</td>
+          <td className="oa-number">{counting ? money(shownToDate) : ''}</td>
+          <td className="oa-number">{counting ? money(shownAmount - shownToDate) : ''}</td>
         </tr>
       </tbody>}
       {open && shown.map((order) => {
@@ -352,6 +403,9 @@ export const VariationsList: React.FC<{
         const earlier = billed(previousLevel, order, whole) ?? 0;
         // Extra work without work in the estimate: how far it is, is filled in on the row.
         const agreedDay = parseLocalIsoDate(order.approvedOn);
+        const itsRow = onItsRow(order);
+        // Of a dropped post: how much of it goes, in the unit of the post.
+        const postQuantity = less && row?.kind === 'post' && row.budgetQuantity > 0 ? order.droppedOf ?? row.budgetQuantity : null;
         const typed = done !== null && !frozen && sharedOnOrder(order, statement.rows) && whole > 0;
         return (
           <tbody key={order.id} className={['exec-order', expanded && 'is-open', !order.approvedOn && 'is-waiting'].filter(Boolean).join(' ')}>
@@ -378,7 +432,7 @@ export const VariationsList: React.FC<{
               <td className="exec-order-agreed" colSpan={3}>
                 <label title={tick}>
                   <input type="checkbox" aria-label={agreed} title={tick} checked={!!order.approvedOn} disabled={frozen}
-                    onChange={(e) => agree(order.id, e.target.checked ? localIsoDate() : '')} />
+                    onChange={(e) => agree(order.id, e.target.checked ? agreeDay() : '')} />
                   <span>{t('execution.agreed')}</span>
                 </label>
                 {order.approvedOn && !frozen && <DateCell value={order.approvedOn} label={agreed} onCommit={(date) => agree(order.id, date)} />}
@@ -395,17 +449,24 @@ export const VariationsList: React.FC<{
                   <td colSpan={wide} className="exec-order-status">{reason && <span className="exec-item-reason">{reason}</span>}</td>
                   <td /><td /><td /><td />
                 </>
+              ) : itsRow ? (
+                <>
+                  {showPrevious && <td />}
+                  <td />
+                  <td className="oa-number exec-order-term">{itsRow.term !== 0 ? money(itsRow.term) : ''}</td>
+                  <td /><td /><td /><td />
+                </>
               ) : (
                 // The columns of the posts: before this term, in it, and up to it.
                 <>
-                  {showPrevious && <td className="oa-number">{earlier !== 0 ? percent(earlier, whole) : ''}</td>}
+                  {showPrevious && <td className="oa-number">{earlier !== 0 && !less ? percent(earlier, whole) : ''}</td>}
                   <td />
                   <td className="oa-number exec-order-term">{money(done - earlier)}</td>
                   {typed ? (
                     <td className="exec-input exec-input--share exec-order-share">
                       <Field value={formatDecimals(done / whole * 100, 0, 2) || '0'} label={`${t('execution.workDone')}: ${name}`} placeholder="%" onCommit={(text) => setShare(order, text)} />
                     </td>
-                  ) : <td className="oa-number">{percent(done, whole)}</td>}
+                  ) : <td className="oa-number">{less ? '' : percent(done, whole)}</td>}
                   <td />
                   <td className="oa-number">{money(done)}</td>
                   <td className="oa-number">{money(whole - done)}</td>
@@ -431,6 +492,13 @@ export const VariationsList: React.FC<{
                         ) : chapters.map(candidate => option(candidate, order))}
                       </select>
                     </label>
+                    {postQuantity !== null && row?.kind === 'post' && (
+                      <span className="exec-order-field">
+                        <Field className="exec-quantity exec-order-quantity" value={order.droppedQuantity === undefined ? '' : formatDecimals(order.droppedQuantity, 0, 6) || '0'} label={`${workLabel}, ${tr('columns.quantity')}: ${name}`}
+                          placeholder={formatDecimals(openQuantity(row) ?? 0, 0, 6) || '0'} onCommit={(text) => setQuantity(order, text)} />
+                        <span>{t('execution.dropOf', { quantity: `${formatDecimals(postQuantity, 0, 6)} ${row.unit}`.trim() })}</span>
+                      </span>
+                    )}
                   </div>
                 </td>
               </tr>
@@ -441,17 +509,15 @@ export const VariationsList: React.FC<{
       {/* The row that adds work is always there: folding takes the orders away, not the way to add one. */}
       {(!frozen || ((open || none) && deviationList)) && (
         <tbody ref={none ? rootRef : undefined} className={`exec-orders-foot${none ? ' exec-orders-foot--alone' : ''}`} data-section={none ? 'orders' : undefined}>
-          {/* One row: adding an order, and what is not agreed yet with its words after the amount. */}
+          {/* The buttons, and nothing else: an order that is not agreed yet says so on its own row. */}
           {!frozen && (
-            <tr className={`exec-orders-add${hasWaiting ? ' exec-item-sum exec-item-sum--waiting' : ''}`}>
+            <tr className="exec-orders-add">
               <td />
-              <td colSpan={4}>
+              <td colSpan={all - 1}>
                 <div className="exec-foot-line">
                   {addButton(false)}{addButton(true)}{more}
                 </div>
               </td>
-              <td className="oa-number">{hasWaiting && <span>{money(waiting)}</span>}</td>
-              <td colSpan={wide + 4} className="exec-orders-waiting">{hasWaiting && <span>{t('execution.ordersNotAgreed')}</span>}</td>
             </tr>
           )}
           {(open || none) && deviationList && <tr className="exec-orders-deviations"><td /><td colSpan={all - 1}>{deviationList}</td></tr>}

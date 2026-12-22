@@ -87,14 +87,14 @@
     "payableIncl": "Te betalen incl. BTW",
     "provisional": "Voorlopig, bedragen kunnen nog wijzigen.",
     "milestonesToDate": "Bereikte mijlpalen t/m deze termijn",
-    "milestonesThisTerm": "In deze termijn bereikt: {{list}}",
-    "noMilestone": "In deze termijn is geen mijlpaal bereikt.",
     "contractNumber": "Contract {{number}}",
     "signContractor": "Opdrachtnemer",
     "signClient": "Opdrachtgever",
     "variations": "Meer- en minderwerk, akkoord",
     "contractSumAfter": "Aanneemsom na wijzigingen",
-    "variationsToDate": "Meer- en minderwerk t/m deze termijn"
+    "variationsToDate": "Meer- en minderwerk t/m deze termijn",
+    "milestones": "Mijlpalen",
+    "milestoneOpen": "nog niet bereikt"
   },
   "measurements": {
     "count": "Aant.",
