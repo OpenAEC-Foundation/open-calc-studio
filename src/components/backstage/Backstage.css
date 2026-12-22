@@ -472,6 +472,15 @@
   min-width: 0;
 }
 
+.bs-recent-item-schema {
+  margin-left: auto;
+  padding-left: 12px;
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--theme-text-secondary);
+  white-space: nowrap;
+}
+
 .bs-recent-item-name {
   font-size: 13px;
   font-weight: 500;

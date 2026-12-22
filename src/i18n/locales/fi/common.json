@@ -935,6 +935,9 @@
       "reload": "Lataa sovellus uudelleen"
     },
     "files": {
+      "ifcxSchema": "IFCX-skeema",
+      "ifcxSchemaOwn": "Tämä Calc-versio",
+      "ifcxSchemaNewer": "Tiedosto käyttää uudempaa skeemaversiota kuin tämä Calc-versio. Kaikki sisältö ei ehkä näy.",
       "noImporter": "Tuontityökalua ei löytynyt .{{extension}}-tiedostoille",
       "openFailed": "Tiedostoa ei voi avata: {{error}}",
       "reading": "Luetaan {{name}}…"

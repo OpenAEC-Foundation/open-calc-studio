@@ -16,6 +16,10 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
   Heeft een ander programma iets aan het bestand toegevoegd, dan opent het als
   nieuwe begroting en wordt het origineel niet overschreven. In de MCP-server
   werkt dit via `save_budget` met een `.ifcx`-pad.
+- **Schemaversie zichtbaar** (#222): **Bestand › Over** toont welke versie van het
+  IFCX-schema het programma gebruikt, en **Recente bestanden** de versie van elk
+  `.ifcx`-bestand. Bij een bestand met een nieuwere versie vraagt het programma
+  eerst of je het toch wilt openen.
 - **GAEB-aanbieding (.x84)** (#197): op een geïmporteerd Duits X83-bestek
   schrijf je nu je eigen geprijsde aanbieding, via **Exporteren → GAEB-aanbieding
   (.x84)** en in de MCP-server als `export_gaeb_x84`. De aanbieding houdt de

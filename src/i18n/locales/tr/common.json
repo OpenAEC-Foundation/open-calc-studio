@@ -935,6 +935,9 @@
       "reload": "Uygulamayı yeniden yükle"
     },
     "files": {
+      "ifcxSchema": "IFCX şeması",
+      "ifcxSchemaOwn": "Bu Calc sürümü",
+      "ifcxSchemaNewer": "Bu dosya, bu Calc sürümünden daha yeni bir şema sürümü kullanıyor. İçeriğin tamamını göremeyebilirsiniz.",
       "noImporter": ".{{extension}} dosyaları için içe aktarıcı bulunamadı",
       "openFailed": "Dosya açılamıyor: {{error}}",
       "reading": "{{name}} okunuyor…"

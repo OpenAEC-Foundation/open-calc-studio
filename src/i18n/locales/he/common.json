@@ -937,6 +937,9 @@
       "reload": "טעינת היישום מחדש"
     },
     "files": {
+      "ifcxSchema": "סכמת IFCX",
+      "ifcxSchemaOwn": "גרסת Calc זו",
+      "ifcxSchemaNewer": "קובץ זה משתמש בגרסת סכמה חדשה יותר מגרסת Calc זו. ייתכן שלא כל התוכן יוצג.",
       "noImporter": "לא נמצא מייבא לקובצי .{{extension}}",
       "openFailed": "לא ניתן לפתוח את הקובץ: {{error}}",
       "reading": "קורא את {{name}}…"

@@ -935,6 +935,9 @@
       "reload": "Last inn programmet på nytt"
     },
     "files": {
+      "ifcxSchema": "IFCX-skjema",
+      "ifcxSchemaOwn": "Denne versjonen av Calc",
+      "ifcxSchemaNewer": "Denne filen bruker en nyere skjemaversjon enn denne versjonen av Calc. Du ser kanskje ikke alt innholdet.",
       "noImporter": "Fant ingen importmodul for .{{extension}}-filer",
       "openFailed": "Kan ikke åpne filen: {{error}}",
       "reading": "Leser inn {{name}}…"

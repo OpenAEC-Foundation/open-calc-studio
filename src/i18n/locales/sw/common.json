@@ -935,6 +935,9 @@
       "reload": "Pakia programu upya"
     },
     "files": {
+      "ifcxSchema": "Skima ya IFCX",
+      "ifcxSchemaOwn": "Toleo hili la Calc",
+      "ifcxSchemaNewer": "Faili hii inatumia toleo jipya zaidi la skima kuliko toleo hili la Calc. Huenda usione yote yaliyomo.",
       "noImporter": "Hakuna kiingizaji kilichopatikana kwa faili za .{{extension}}",
       "openFailed": "Imeshindwa kufungua faili: {{error}}",
       "reading": "Inasoma {{name}}…"

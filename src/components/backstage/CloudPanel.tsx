@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
 import { openProjectJson } from '@/services/file/openProject';
+import { confirmIfcxSchema } from '@/components/common/NewerSchemaDialog';
 import type { CloudFile } from '@/state/slices/accountsSlice';
 
 /**
@@ -100,6 +101,7 @@ export function CloudPanel({ onClose }: { onClose: () => void }) {
   const handleOpen = (id: string, name: string) =>
     run(id, async () => {
       const content = await cloudDownload(id);
+      if (!await confirmIfcxSchema(content, name)) return;
       // Zelfde pad als een lokaal bestand: ook offerte, bedrijfsgegevens,
       // spreadsheets, versies en projectinfo komen mee (knownbug 70).
       openProjectJson(content, name.replace(OPENABLE, ''));
