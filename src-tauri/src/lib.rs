@@ -4,6 +4,7 @@ pub mod local_key;
 pub mod reports;
 pub mod wpcalc_export;
 pub mod ws_bridge;
+mod opened_files;
 mod project_save;
 #[cfg(desktop)]
 mod native_library;
@@ -114,10 +115,11 @@ fn get_os_username() -> String {
         .unwrap_or_else(|| "onbekend".to_string())
 }
 
-/// Write MCP server configuration to ~/.claude/ so Claude Code can discover it
-fn write_mcp_config(app: &tauri::App) {
+/// Write MCP server configuration to ~/.claude/ so Claude Code can discover it. Nothing in the app reads it back.
+/// It reads and copies a file of several MB, so call it off the main thread: the page cannot load meanwhile. The app
+/// may close halfway, so every file is replaced in one go.
+fn write_mcp_config(app: &tauri::AppHandle) {
     if std::env::var("OCS_SKIP_MCP_CONFIG").as_deref() == Ok("1") { return; }
-    use std::io::Write;
     use sha2::{Digest, Sha256};
     use tauri::Manager;
     let resource_dir = app.path().resource_dir().unwrap_or_default();
@@ -156,27 +158,21 @@ fn write_mcp_config(app: &tauri::App) {
         }
         let installed_mcp = mcp_dir.join(format!("ocs-mcp-{}.mjs", hash));
         if !installed_mcp.is_file() {
-            if let Err(e) = std::fs::write(&installed_mcp, &bytes) {
+            if let Err(e) = project_save::write_replacement(&installed_mcp, &bytes) {
                 log::warn!("[MCP Config] Cannot install server at {}: {}", installed_mcp.display(), e);
                 return;
             }
         }
         // A client may still start the server of an earlier version: `claude mcp add` keeps the path it was given. That
         // server does not know the key of this app (#236), so it gets the contents of the current one.
-        // In the background: the window does not wait for it.
-        std::thread::spawn(move || {
-            for old in std::fs::read_dir(&mcp_dir).into_iter().flatten().flatten().map(|entry| entry.path()) {
-                let ours = old.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.starts_with("ocs-mcp-") && n.ends_with(".mjs"));
-                if ours && std::fs::read(&old).is_ok_and(|found| found != bytes) {
-                    // In one go: a client that starts now must not read half a file.
-                    let new = old.with_extension(format!("new-{}", std::process::id()));
-                    if let Err(e) = std::fs::write(&new, &bytes).and_then(|_| std::fs::rename(&new, &old)) {
-                        let _ = std::fs::remove_file(&new);
-                        log::warn!("[MCP Config] Cannot update {}: {}", old.display(), e);
-                    }
+        for old in std::fs::read_dir(&mcp_dir).into_iter().flatten().flatten().map(|entry| entry.path()) {
+            let ours = old.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.starts_with("ocs-mcp-") && n.ends_with(".mjs"));
+            if ours && std::fs::read(&old).is_ok_and(|found| found != bytes) {
+                if let Err(e) = project_save::write_replacement(&old, &bytes) {
+                    log::warn!("[MCP Config] Cannot update {}: {}", old.display(), e);
                 }
             }
-        });
+        }
         let mcp_path_str = installed_mcp.to_string_lossy().replace('\\', "/");
         let claude_dir = home.join(".claude");
         let _ = std::fs::create_dir_all(&claude_dir);
@@ -198,9 +194,9 @@ fn write_mcp_config(app: &tauri::App) {
                 }
             }
         }).to_string();
-        if let Ok(mut f) = std::fs::File::create(&config_path) {
-            let _ = f.write_all(config.as_bytes());
-            log::info!("[MCP Config] Written to {}", config_path.display());
+        match project_save::write_replacement(&config_path, config.as_bytes()) {
+            Ok(()) => log::info!("[MCP Config] Written to {}", config_path.display()),
+            Err(e) => log::warn!("[MCP Config] Cannot write {}: {}", config_path.display(), e),
         }
     }
 }
@@ -223,6 +219,8 @@ pub fn run_return() -> Result<i32, tauri::Error> {
   // New at every start: programs outside the app show it (see `local_key`).
   let key = Arc::new(local_key::LocalKey::new());
   let started = key.clone();
+  // Windows and Linux pass a double-clicked file as an argument, and start the app again for every next one.
+  let opened = opened_files::OpenedFiles::from_args(std::env::args());
   tauri::Builder::default()
     .append_invoke_initialization_script(if std::env::var("OCS_CONTAINER").as_deref() == Ok("1") {
       "window.__OCS_CONTAINER__ = true;"
@@ -235,7 +233,9 @@ pub fn run_return() -> Result<i32, tauri::Error> {
     // frontend stil, waardoor de titelbalk op macOS geen ruimte vrijhield
     // voor de stoplichtknoppen van het systeem.
     .plugin(tauri_plugin_os::init())
+    .manage(opened)
     .invoke_handler(tauri::generate_handler![
+        opened_files::take_opened_files,
         project_save::save_project_atomic,
         reports::generate_pdf_report,
         reports::generate_pdf_preview,
@@ -281,24 +281,8 @@ pub fn run_return() -> Result<i32, tauri::Error> {
       api::start_api_server(app.handle().clone(), snapshot, pending, key);
 
       // Write MCP server config so Claude Code can discover it
-      write_mcp_config(app);
-
-      // File-association: if launched with a file path argument, emit it to the frontend.
-      // Windows passes "C:\path\to\file.ifcCalc" as argv[1] when the user double-clicks an associated file.
-      {
-        use tauri::Emitter;
-        let args: Vec<String> = std::env::args().collect();
-        if args.len() > 1 {
-          let file_arg = args[1].clone();
-          if !file_arg.starts_with('-') && std::path::Path::new(&file_arg).exists() {
-            let handle = app.handle().clone();
-            std::thread::spawn(move || {
-              std::thread::sleep(std::time::Duration::from_millis(800));
-              let _ = handle.emit("file-association-open", file_arg);
-            });
-          }
-        }
-      }
+      let handle = app.handle().clone();
+      std::thread::spawn(move || write_mcp_config(&handle));
 
       Ok(())
     })
@@ -315,7 +299,13 @@ pub fn run_return() -> Result<i32, tauri::Error> {
       _ => {}
     })
     .build(tauri::generate_context!())
-    .map(|app| app.run_return(move |_, event| {
-      if let tauri::RunEvent::Exit = event { key.forget(); }
+    .map(|app| app.run_return(move |_app, event| match event {
+      tauri::RunEvent::Exit => key.forget(),
+      // macOS passes a double-clicked file this way, at the start and while the app runs.
+      #[cfg(target_os = "macos")]
+      tauri::RunEvent::Opened { urls } => {
+        opened_files::add(_app, urls.iter().filter_map(|url| url.to_file_path().ok()));
+      }
+      _ => {}
     }))
 }

@@ -179,11 +179,8 @@ stand van `main` op die datum.
 
 ## Assistent, MCP en extensies
 
-187. **Bestandskoppeling werkt onbetrouwbaar** (`src-tauri/src/lib.rs:262-274`). Op macOS wordt
-     `RunEvent::Opened` genegeerd, dus de app opent leeg. Op Windows/Linux gaat het event één keer af na vaste
-     800 ms, zodat het bij een koude start gemist kan worden. Een tweede dubbelklik start een tweede app-proces.
-     Voorstel: `RunEvent::Opened` afhandelen; de frontend het wachtende pad laten ophalen zodra zijn listener
-     klaar is; een single-instance-plugin gebruiken. — S
+187. **Een tweede dubbelklik start op Windows en Linux een tweede app-proces.** De app die al open is, krijgt het
+     bestand niet. Voorstel: een single-instance-plugin gebruiken, die het pad aan `opened_files.rs` geeft. — S
 
 303. **De losse MCP-server kent de getalnotatie van de app niet.** `set_cell` en `set_cells_batch`
      (`mcp-server/src/index.ts`) lezen getallen nu zoals de app, rekenen formules door en houden de opmaak
