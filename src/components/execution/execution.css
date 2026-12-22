@@ -235,8 +235,8 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 
 .right-panel-body.exec-panel-body { padding: 0; }
 /* How the client pays decides what stands under it. */
-.exec-pay { display: grid; gap: 8px; padding: 12px; }
-.exec-pay > label { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 12px; }
+.exec-pay { padding: 8px 12px; }
+.exec-pay > label { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .exec-pay > label > span { color: var(--oa-text-secondary); }
 .exec-pay select { flex: 1 1 180px; min-width: 0; font-size: var(--oa-size-label); }
 /* Locked, but still what the figures under it go by. */
@@ -291,11 +291,10 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 /* Labels under the name, and one column for what you choose. */
 .exec-item-details { display: grid; grid-template-columns: fit-content(130px) minmax(0, 1fr); align-items: center; gap: 5px 10px; margin-inline-start: 38px; padding: 4px 0 8px 6px; color: var(--oa-text-secondary); }
 .exec-item-details > .oa-field { width: 100%; min-width: 0; font-size: var(--oa-size-label); }
-.exec-item-details > p { grid-column: 2; padding: 2px 9px; color: var(--oa-text); }
+.exec-item-details > p { grid-column: 2; padding: 0 9px; color: var(--oa-text); }
 .exec-item-details > p.exec-item-hint { color: var(--oa-text-secondary); }
-.exec-item-details > .oa-button.exec-item-remove { grid-column: 2; justify-self: start; max-width: 100%; height: auto; min-height: 24px; background: none; font-size: var(--oa-size-label); font-weight: var(--oa-weight-regular); text-align: start; white-space: normal; }
-/* Nothing to choose: it stands under the name. */
-.exec-item-details > .oa-button.exec-item-remove:only-child { grid-column: 1 / -1; margin-inline-start: -9px; }
+/* Removing stands under the labels, on a line of its own. */
+.exec-item-details > .oa-button.exec-item-remove { grid-column: 1 / -1; justify-self: start; max-width: 100%; height: auto; min-height: 22px; margin-inline-start: -9px; background: none; font-size: var(--oa-size-label); font-weight: var(--oa-weight-regular); text-align: start; white-space: normal; }
 .exec-item-details > .oa-button.exec-item-remove:hover { text-decoration: underline; }
 .exec-panel .exec-item-sum { display: flex; align-items: center; min-height: 28px; font-weight: var(--oa-weight-semibold); }
 .exec-item-sum > span:first-child { flex: 1; }

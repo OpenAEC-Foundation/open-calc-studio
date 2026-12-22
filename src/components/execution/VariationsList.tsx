@@ -256,11 +256,12 @@ export const VariationsList: React.FC<{
               // Ticked and yet not in this term: the line says why.
               const reason = noAmount ? `${t('execution.counts')}: ${t('execution.countsNoAmount')}` : order.approvedOn && (from === null || from > at) ? t('execution.ordersLater') : '';
               const agreed = `${t('execution.variationApprovedOn')}: ${name}`;
+              const tick = order.approvedOn ? agreed : t('execution.variationsRule');
               return (
                 <li key={order.id} className={[expanded && 'is-open', !order.approvedOn && 'is-waiting'].filter(Boolean).join(' ') || undefined}>
                   <div className="exec-item exec-item--order">
                     {frozen ? <span /> : <MoreButton open={expanded} name={name} onClick={() => setOpenId(expanded ? null : order.id)} />}
-                    <input type="checkbox" aria-label={agreed} title={agreed} checked={!!order.approvedOn} disabled={frozen}
+                    <input type="checkbox" aria-label={agreed} title={tick} checked={!!order.approvedOn} disabled={frozen}
                       onChange={(e) => agree(order.id, e.target.checked ? localIsoDate() : '')} />
                     <span className="exec-item-number" title={order.number}>{order.number}</span>
                     <Field className="exec-quantity exec-item-name" value={order.description} label={`${tr('columns.description')}: ${name}`} disabled={frozen}
@@ -283,7 +284,7 @@ export const VariationsList: React.FC<{
                         <option value="less">{t('execution.lessWork')}</option>
                       </select>
                       <span aria-hidden="true">{t('execution.variationWork')}</span>
-                      <select className="oa-field oa-field--compact exec-variation-work" aria-label={`${t('execution.variationWork')}: ${name}`} aria-describedby={own ? undefined : `${order.id}-work`} value={own ?? ''} onChange={(e) => link(order, e.target.value)}>
+                      <select className="oa-field oa-field--compact exec-variation-work" aria-label={`${t('execution.variationWork')}: ${name}`} title={own ? undefined : t(less ? 'execution.lessWorkPoint' : 'execution.moreWorkPoint')} value={own ?? ''} onChange={(e) => link(order, e.target.value)}>
                         <option value="">{t('execution.variationAtOnce')}</option>
                         {own && !row && <option value={own}>{t('execution.variationGone')}</option>}
                         {less ? statement.rows.map(candidate => option(candidate, order)) : contract.length > 0 && fresh.length > 0 ? (
@@ -293,7 +294,6 @@ export const VariationsList: React.FC<{
                           </>
                         ) : chapters.map(candidate => option(candidate, order))}
                       </select>
-                      {!own && <p id={`${order.id}-work`} className="exec-item-hint">{t(less ? 'execution.lessWorkPoint' : 'execution.moreWorkPoint')}</p>}
                       <span aria-hidden="true">{t('execution.variationApprovedOn')}</span>
                       <DateCell value={order.approvedOn} label={agreed} onCommit={(date) => agree(order.id, date)} />
                       <span>{t('execution.counts')}</span>
@@ -311,7 +311,6 @@ export const VariationsList: React.FC<{
         </>
       )}
       {!frozen && <div className="exec-list-add">{addButton(false)}{addButton(true)}</div>}
-      {!frozen && !orders.some(order => order.approvedOn) && <p className="exec-panel-note">{t('execution.variationsRule')}</p>}
       {deviationList}
     </div>
   );

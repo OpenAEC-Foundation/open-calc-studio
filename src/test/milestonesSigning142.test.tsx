@@ -145,7 +145,7 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     await act(async () => s().setSchedule({ execution: reached }));
     expect(rows().map(row => row.querySelector<HTMLInputElement>('input.exec-item-name')?.value)).toEqual(['Bij opdracht', 'Begane grondvloer gereed', 'Ruwbouw gereed', 'Oplevering']);
     expect(left()).toEqual(['Totaal', '100%', '€ 8.400,00']);
-    expect(node.querySelector('.exec-panel-note')!.textContent).toBe('De tabel toont de stand van het werk.');
+    expect(node.querySelector('.exec-panel-note')).toBeNull();
     await choose(payBy(), 'work');
     expect(execution().settleBy).toBeUndefined();
     expect(execution().milestones).toHaveLength(4);
@@ -188,7 +188,8 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     expect(chapterSelect(0)).toBeNull();
     await act(async () => more(0)!.click());
     expect([...chapterSelect(0)!.options].map(option => option.textContent)).toEqual(['geen', '21 BETONWERK']);
-    expect(text(rows()[0].querySelector('p'))).toBe('Kies een hoofdstuk om hier te zien hoe ver dat werk is.');
+    expect(rows()[0].querySelector('p')).toBeNull();
+    expect(chapterSelect(0)!.title).toBe('Kies een hoofdstuk om hier te zien hoe ver dat werk is.');
     await choose(chapterSelect(0)!, 'h1');
     expect(execution().milestones).toEqual([{ id: 'm1', description: 'Ruwbouw gereed', percent: 30, chapterId: 'h1' }]);
     expect(text(rows()[0].querySelector('p'))).toBe('60,7% gereed');
@@ -222,17 +223,16 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     expect(execution().settleBy).toBe('milestones');
   });
 
-  it('until something is ticked in this term the panel says how that goes; without an agreed sum it says so', async () => {
+  it('the panel has no lines of explanation; without an agreed sum the contract sum says so on hover', async () => {
     await act(async () => s().setSchedule({ execution: reachMilestone(reached, 'm3', null), contract: undefined }));
     const notes = () => [...node.querySelectorAll('.exec-panel-note')].map(text);
-    expect(notes()).toEqual([
-      'Er is geen aanneemsom ingevuld: dit is het totaal van de begroting. Invullen kan bij Projectgegevens, kaart Contract.',
-      'Vink aan wat in deze termijn bereikt is. Dan komt het bedrag erbij.',
-      'De tabel toont de stand van het werk.',
-    ]);
+    const sumLine = () => node.querySelector<HTMLElement>('.exec-panel-lines > div')!;
+    expect(notes()).toEqual([]);
+    expect(sumLine().title).toBe('Er is geen aanneemsom ingevuld: dit is het totaal van de begroting. Invullen kan bij Projectgegevens, kaart Contract.');
     await act(async () => s().setSchedule({ contract }));
     await act(async () => tick(2).click());
-    expect(notes()).toEqual(['De tabel toont de stand van het werk.']);
+    expect(notes()).toEqual([]);
+    expect(sumLine().title).toBe('');
   });
 
   it('the panel folds to a bar at the side and stays that way in every term', async () => {

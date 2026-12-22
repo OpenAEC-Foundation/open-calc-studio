@@ -211,7 +211,6 @@ export const TermPanel: React.FC<{
   const withVat = certificate.vat !== 0;
   const payable = lines[lines.length - 1];
   const reachedNow = contractSum * milestonesTotal(milestones.filter(milestone => milestoneTerm(execution, milestone.id) === term.id)) / 100;
-  const noneReached = byMilestones && !frozen && milestonesTotal(milestones) > 0 && !milestones.some(milestone => milestoneTerm(execution, milestone.id) === term.id);
   const name = tr('views.termijnstaat');
   const openPanel = (next: boolean) => { localStore.setItem(PANEL_KEY, next ? '1' : '0'); focusToggle.current = true; setOpen(next); };
   const place = (panel: React.ReactElement) => (!slot ? panel : slot.element && createPortal(panel, slot.element));
@@ -251,7 +250,6 @@ export const TermPanel: React.FC<{
               <option value="milestones">{t('execution.payInParts')}</option>
             </select>
           </label>
-          {estimated && !term.locked && <p className="exec-panel-note">{t('execution.noAgreedSum')}</p>}
         </div>
 
         {byMilestones && (
@@ -299,11 +297,11 @@ export const TermPanel: React.FC<{
                           {chapters.length > 0 && !elsewhere && (
                             <>
                               <span aria-hidden="true">{t('execution.milestoneChapter')}</span>
-                              <select className="oa-field oa-field--compact" aria-describedby={`${milestone.id}-chapter`} aria-label={`${t('execution.milestoneChapter')}: ${name}`} value={chapter?.id ?? ''} onChange={(e) => link(milestone.id, e.target.value)}>
+                              <select className="oa-field oa-field--compact" aria-describedby={chapter ? `${milestone.id}-chapter` : undefined} aria-label={`${t('execution.milestoneChapter')}: ${name}`} title={t('execution.milestoneChapterHint')} value={chapter?.id ?? ''} onChange={(e) => link(milestone.id, e.target.value)}>
                                 <option value="">{t('execution.milestoneNoChapter')}</option>
                                 {chapters.map(candidate => <option key={candidate.id} value={candidate.id}>{chapterName(candidate)}</option>)}
                               </select>
-                              <p id={`${milestone.id}-chapter`} className="exec-item-hint">{chapter ? t('execution.shareDone', { percent: shareText(chapter.share) }) : t('execution.milestoneChapterHint')}</p>
+                              {chapter && <p id={`${milestone.id}-chapter`} className="exec-item-hint">{t('execution.shareDone', { percent: shareText(chapter.share) })}</p>}
                             </>
                           )}
                           <button type="button" className="oa-button oa-button--quiet oa-button--compact exec-item-remove" onClick={() => { onMilestones(milestones.filter(other => other.id !== milestone.id)); addRef.current?.focus(); }}>{t('execution.milestoneRemove')}</button>
@@ -319,8 +317,7 @@ export const TermPanel: React.FC<{
                 <span>{money(isWhole ? contractSum : Math.abs(leftAmount))}</span>
               </p>
               {!frozen && <div className="exec-list-add"><button ref={addRef} type="button" className="oa-button oa-button--quiet oa-button--compact exec-add" onClick={add}>{t('execution.milestoneAdd')}</button></div>}
-              {noneReached && <p className="exec-panel-note">{t('execution.milestoneTick')}</p>}
-              <p className="exec-panel-note">{paidByTable ? t('execution.tableShowsWorkExtra', { names: paidByTable }) : t('execution.tableShowsWork')}</p>
+              {paidByTable && <p className="exec-panel-note">{t('execution.tableShowsWorkExtra', { names: paidByTable })}</p>}
             </div>
           </Section>
         )}
@@ -332,8 +329,8 @@ export const TermPanel: React.FC<{
         <Section id="calculation" name={t('execution.calculation')} open={isOpen('calculation')} onToggle={toggleSection}>
           <dl className="exec-panel-lines">
             {/* The sum after changes closes off its own lines, as the other results do. */}
-            {lines.map(line => (
-              <div key={line.label} className={line.strong || line.label === sumAfter ? 'exec-panel-strong' : undefined}><dt>{line.label}{line.share && <span>{line.share}</span>}</dt><dd>{money(line.amount)}</dd></div>
+            {lines.map((line, index) => (
+              <div key={line.label} className={line.strong || line.label === sumAfter ? 'exec-panel-strong' : undefined} title={index === 0 && estimated && !term.locked ? t('execution.noAgreedSum') : undefined}><dt>{line.label}{line.share && <span>{line.share}</span>}</dt><dd>{money(line.amount)}</dd></div>
             ))}
           </dl>
         </Section>

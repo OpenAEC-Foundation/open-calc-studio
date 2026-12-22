@@ -96,7 +96,7 @@ describe('variation orders in the execution view (issue #46)', () => {
     expect(plain(heading('orders'))).toBe('Meer- en minderwerkAkkoord€ 0,00');
     expect(heading('orders').getAttribute('aria-expanded')).toBe('false');
     await openOrders();
-    expect(plain(section('orders').querySelector('.exec-list'))).toBe('MeerwerkMinderwerkVink het aan zodra de opdrachtgever akkoord is. Pas dan telt het mee.');
+    expect(plain(section('orders').querySelector('.exec-list'))).toBe('MeerwerkMinderwerk');
   });
 
   it('the parts of the panel stay open or folded the way you left them', async () => {
@@ -209,12 +209,12 @@ describe('variation orders in the execution view (issue #46)', () => {
     expect(amount().getAttribute('aria-invalid')).toBe('true');
     expect(execution().variations![0].amount).toBe(-430);
     await type(amount(), '');
-    expect(plain(rows()[0].querySelector('.exec-item-hint'))).toContain('welk werk vervalt');
+    expect(work().title).toContain('welk werk vervalt');
     // Chapters and posts, the posts set in.
     expect([...work().options].map(option => option.textContent)).toEqual(['geen, bedrag in één keer', '21 BETONWERK', '\u200321.10 Wand beton', '\u200321.20 Vloer beton', '90 MEERWERK', '\u200390.10 Extra wand']);
     await choose(work(), 'b');
     expect(execution().variations![0]).toMatchObject({ less: true, droppedId: 'b' });
-    expect(rows()[0].querySelector('.exec-item-hint')).toBeNull();
+    expect(work().title).toBe('');
     // 2000 of the 8000 direct, at 8400 for the whole.
     expect(amount().placeholder).toBe('-2.100,00');
     await type(date(), '2026-10-20');
@@ -350,9 +350,11 @@ describe('variation orders in the execution view (issue #46)', () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true);
     await openOrders();
     await act(async () => button('Meerwerk')!.click());
-    expect(plain(rows()[0].querySelector('.exec-item-hint'))).toContain('Anders telt het dubbel.');
+    expect(work().title).toContain('Anders telt het dubbel.');
+    // Not agreed yet: the tick says what it is for.
+    expect(rows()[0].querySelector<HTMLInputElement>('input[type="checkbox"]')!.title).toBe('Vink het aan zodra de opdrachtgever akkoord is. Pas dan telt het mee.');
     await choose(work(), 'h2');
-    expect(rows()[0].querySelector('.exec-item-hint')).toBeNull();
+    expect(work().title).toBe('');
   });
 
   it('Ctrl+Z and Ctrl+Y in the date step through the changes of the app, unless a date is half typed', async () => {
