@@ -694,6 +694,27 @@
       "entry_other": "{{file}} · {{label}} ({{count}} elem)"
     },
     "pdf": {
+      "shape": {
+        "polygon": "Sokszög (kattintson minden sarokra)",
+        "rectangle": "Téglalap (két szemközti sarok)",
+        "areaShape": "Terület alakja",
+        "snap": "Illesztés meglévő pontokhoz",
+        "rotate": "Oldal forgatása 90°-kal jobbra",
+        "removeDrawing": "Rajz eltávolítása",
+        "removeDrawingConfirm": "Eltávolítja a(z) „{{name}}” rajzot a költségvetésből? Mérések a rajzon: {{count}}. Ezek is törlődnek.",
+        "removeDrawingLinked": "Tételek, amelyek mennyisége e rajz egy méréséből jön: {{count}}. Megtartják utolsó értéküket, nem frissülnek tovább, és jelzik, hogy a forrás hiányzik.",
+        "removeDrawingTotals": "Tételek, amelyek az összes PDF-mérés összegét használják: {{count}}. Az összeg csökken e rajz méréseivel.",
+        "removeDrawingUndo": "Ez nem vonható vissza a Visszavonással. Zárja be a költségvetést mentés nélkül a rajz visszaszerzéséhez.",
+        "firstCorner": "Kattintson a téglalap első sarkára.",
+        "oppositeCorner": "Kattintson a szemközti sarokra.",
+        "editPoints": "Pontok szerkesztése",
+        "addPoint": "Pont hozzáadása",
+        "removePoint": "Pont eltávolítása",
+        "save": "Mentés",
+        "addHint": "Kattintson a rajzon oda, ahová az új pont kerül. A legközelebbi élre kerül.",
+        "editValue": "{{label}}: {{value}}. Húzzon egy pontot az áthelyezéshez.",
+        "keysHint": "Enter: mentés · Del: pont törlése · Esc: mégse"
+      },
       "twoPoints": "Válasszon pontosan két, ismert távolságra lévő pontot.",
       "distancePrompt": "A pontok közötti tényleges távolság méterben:",
       "positiveDistance": "Adjon meg pozitív távolságot.",

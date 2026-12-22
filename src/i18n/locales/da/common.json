@@ -694,6 +694,27 @@
       "entry_other": "{{file}} · {{label}} ({{count}} elementer)"
     },
     "pdf": {
+      "shape": {
+        "polygon": "Polygon (klik hvert hjørne)",
+        "rectangle": "Rektangel (to modsatte hjørner)",
+        "areaShape": "Arealform",
+        "snap": "Fang eksisterende punkter",
+        "rotate": "Drej siden 90° med uret",
+        "removeDrawing": "Fjern tegning",
+        "removeDrawingConfirm": "Fjern “{{name}}” fra dette overslag? Målinger på tegningen: {{count}}. De fjernes også.",
+        "removeDrawingLinked": "Poster med mængde fra en måling på denne tegning: {{count}}. De beholder sidste værdi, opdateres ikke mere og viser at kilden mangler.",
+        "removeDrawingTotals": "Poster med summen af alle PDF-målinger: {{count}}. Summen falder med målingerne på denne tegning.",
+        "removeDrawingUndo": "Kan ikke fortrydes med Fortryd. Luk overslaget uden at gemme for at få tegningen tilbage.",
+        "firstCorner": "Klik det første hjørne af rektanglet.",
+        "oppositeCorner": "Klik det modsatte hjørne af rektanglet.",
+        "editPoints": "Rediger punkter",
+        "addPoint": "Tilføj punkt",
+        "removePoint": "Fjern punkt",
+        "save": "Gem",
+        "addHint": "Klik på tegningen, hvor det nye punkt skal være. Det placeres på nærmeste kant.",
+        "editValue": "{{label}}: {{value}}. Træk et punkt for at flytte det.",
+        "keysHint": "Enter: gem · Del: fjern punkt · Esc: annuller"
+      },
       "twoPoints": "Vælg præcis to punkter med en kendt afstand.",
       "distancePrompt": "Faktisk afstand mellem disse punkter, i meter:",
       "positiveDistance": "Indtast en positiv afstand.",

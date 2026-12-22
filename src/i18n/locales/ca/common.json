@@ -694,6 +694,27 @@
       "entry_other": "{{file}} · {{label}} ({{count}} elements)"
     },
     "pdf": {
+      "shape": {
+        "polygon": "Polígon (clic a cada cantonada)",
+        "rectangle": "Rectangle (dues cantonades oposades)",
+        "areaShape": "Forma de la superfície",
+        "snap": "Ajustar a punts existents",
+        "rotate": "Girar la pàgina 90° a la dreta",
+        "removeDrawing": "Treure el plànol",
+        "removeDrawingConfirm": "Treure «{{name}}» d’aquest pressupost? Amidaments en aquest plànol: {{count}}. Es treuen amb ell.",
+        "removeDrawingLinked": "Partides que prenen la quantitat d’un amidament d’aquest plànol: {{count}}. Conserven l’últim valor, ja no s’actualitzen i mostren que falta l’origen.",
+        "removeDrawingTotals": "Partides que usen el total de tots els amidaments PDF: {{count}}. Aquest total baixa amb els amidaments d’aquest plànol.",
+        "removeDrawingUndo": "No es pot desfer amb Desfés. Tanqueu el pressupost sense desar per recuperar el plànol.",
+        "firstCorner": "Feu clic a la primera cantonada del rectangle.",
+        "oppositeCorner": "Feu clic a la cantonada oposada del rectangle.",
+        "editPoints": "Editar punts",
+        "addPoint": "Afegir punt",
+        "removePoint": "Treure punt",
+        "save": "Desa",
+        "addHint": "Feu clic al plànol on va el punt nou. Es posa al costat més proper.",
+        "editValue": "{{label}}: {{value}}. Arrossegueu un punt per moure’l.",
+        "keysHint": "Retorn: desa · Supr: treure punt · Esc: cancel·la"
+      },
       "twoPoints": "Trieu exactament dos punts a una distància coneguda.",
       "distancePrompt": "Distància real entre aquests punts, en metres:",
       "positiveDistance": "Introduïu una distància positiva.",

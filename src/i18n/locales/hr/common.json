@@ -694,6 +694,27 @@
       "entry_other": "{{file}} · {{label}} ({{count}} elemenata)"
     },
     "pdf": {
+      "shape": {
+        "polygon": "Poligon (kliknite svaki kut)",
+        "rectangle": "Pravokutnik (dva suprotna kuta)",
+        "areaShape": "Oblik površine",
+        "snap": "Prihvati na postojeće točke",
+        "rotate": "Zakreni stranicu za 90° udesno",
+        "removeDrawing": "Ukloni crtež",
+        "removeDrawingConfirm": "Ukloniti „{{name}}” iz ovog troškovnika? Mjerenja na crtežu: {{count}}. Uklanjaju se s njim.",
+        "removeDrawingLinked": "Stavke s količinom iz mjerenja na ovom crtežu: {{count}}. Zadržavaju zadnju vrijednost, više se ne ažuriraju i pokazuju da izvor nedostaje.",
+        "removeDrawingTotals": "Stavke sa zbrojem svih PDF mjerenja: {{count}}. Zbroj se smanjuje za mjerenja s ovog crteža.",
+        "removeDrawingUndo": "Ne može se poništiti naredbom Poništi. Zatvorite troškovnik bez spremanja da vratite crtež.",
+        "firstCorner": "Kliknite prvi kut pravokutnika.",
+        "oppositeCorner": "Kliknite suprotni kut pravokutnika.",
+        "editPoints": "Uredi točke",
+        "addPoint": "Dodaj točku",
+        "removePoint": "Ukloni točku",
+        "save": "Spremi",
+        "addHint": "Kliknite na crtež gdje ide nova točka. Postavlja se na najbliži rub.",
+        "editValue": "{{label}}: {{value}}. Povucite točku da je pomaknete.",
+        "keysHint": "Enter: spremi · Del: ukloni točku · Esc: odustani"
+      },
       "twoPoints": "Odaberite točno dvije točke na poznatoj udaljenosti.",
       "distancePrompt": "Stvarna udaljenost između ovih točaka, u metrima:",
       "positiveDistance": "Unesite pozitivnu udaljenost.",

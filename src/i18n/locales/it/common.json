@@ -694,6 +694,27 @@
       "entry_other": "{{file}} · {{label}} ({{count}} elementi)"
     },
     "pdf": {
+      "shape": {
+        "polygon": "Poligono (clic su ogni angolo)",
+        "rectangle": "Rettangolo (due angoli opposti)",
+        "areaShape": "Forma dell’area",
+        "snap": "Aggancia ai punti esistenti",
+        "rotate": "Ruota pagina di 90° in senso orario",
+        "removeDrawing": "Rimuovi disegno",
+        "removeDrawingConfirm": "Rimuovere «{{name}}» da questo preventivo? Misure su questo disegno: {{count}}. Vengono rimosse con esso.",
+        "removeDrawingLinked": "Righe che prendono la quantità da una misura di questo disegno: {{count}}. Mantengono l’ultimo valore, non vengono più aggiornate e mostrano che la fonte manca.",
+        "removeDrawingTotals": "Righe che usano il totale di tutte le misure PDF: {{count}}. Il totale cala delle misure di questo disegno.",
+        "removeDrawingUndo": "Non si può annullare con Annulla. Chiudi il preventivo senza salvare per riavere il disegno.",
+        "firstCorner": "Fai clic sul primo angolo del rettangolo.",
+        "oppositeCorner": "Fai clic sull’angolo opposto del rettangolo.",
+        "editPoints": "Modifica punti",
+        "addPoint": "Aggiungi punto",
+        "removePoint": "Rimuovi punto",
+        "save": "Salva",
+        "addHint": "Fai clic sul disegno dove va il nuovo punto. Viene messo sul lato più vicino.",
+        "editValue": "{{label}}: {{value}}. Trascina un punto per spostarlo.",
+        "keysHint": "Invio: salva · Canc: rimuovi punto · Esc: annulla"
+      },
       "twoPoints": "Scegli esattamente due punti a una distanza nota.",
       "distancePrompt": "Distanza reale tra questi punti, in metri:",
       "positiveDistance": "Inserisci una distanza positiva.",

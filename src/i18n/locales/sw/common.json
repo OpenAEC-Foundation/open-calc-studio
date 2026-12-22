@@ -694,6 +694,27 @@
       "entry_other": "{{file}} · {{label}} (elementi {{count}})"
     },
     "pdf": {
+      "shape": {
+        "polygon": "Poligoni (bofya kila kona)",
+        "rectangle": "Mstatili (kona mbili zinazokabiliana)",
+        "areaShape": "Umbo la eneo",
+        "snap": "Shika kwenye nukta zilizopo",
+        "rotate": "Zungusha ukurasa 90° kisaa",
+        "removeDrawing": "Ondoa mchoro",
+        "removeDrawingConfirm": "Ondoa “{{name}}” kwenye makadirio haya? Vipimo kwenye mchoro: {{count}}. Vinaondolewa pamoja nao.",
+        "removeDrawingLinked": "Mistari inayopata kiasi kutoka kipimo cha mchoro huu: {{count}}. Inabaki na thamani ya mwisho, haisasishwi tena na inaonyesha chanzo hakipo.",
+        "removeDrawingTotals": "Mistari inayotumia jumla ya vipimo vyote vya PDF: {{count}}. Jumla hiyo inapungua kwa vipimo vya mchoro huu.",
+        "removeDrawingUndo": "Hili haliwezi kutenduliwa kwa Tendua. Funga makadirio bila kuhifadhi ili kurudisha mchoro.",
+        "firstCorner": "Bofya kona ya kwanza ya mstatili.",
+        "oppositeCorner": "Bofya kona inayokabiliana.",
+        "editPoints": "Hariri nukta",
+        "addPoint": "Ongeza nukta",
+        "removePoint": "Ondoa nukta",
+        "save": "Hifadhi",
+        "addHint": "Bofya kwenye mchoro mahali pa nukta mpya. Inawekwa kwenye upande ulio karibu.",
+        "editValue": "{{label}}: {{value}}. Buruta nukta kuisogeza.",
+        "keysHint": "Enter: hifadhi · Del: ondoa nukta · Esc: ghairi"
+      },
       "twoPoints": "Chagua pointi mbili haswa zenye umbali unaojulikana.",
       "distancePrompt": "Umbali halisi kati ya pointi hizi, kwa mita:",
       "positiveDistance": "Weka umbali chanya.",

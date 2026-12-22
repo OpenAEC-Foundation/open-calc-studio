@@ -694,6 +694,27 @@
       "entry_other": "{{file}} · {{label}} ({{count}} éléments)"
     },
     "pdf": {
+      "shape": {
+        "polygon": "Polygone (cliquer chaque angle)",
+        "rectangle": "Rectangle (deux angles opposés)",
+        "areaShape": "Forme de la surface",
+        "snap": "Accrocher aux points existants",
+        "rotate": "Pivoter la page de 90° à droite",
+        "removeDrawing": "Retirer le plan",
+        "removeDrawingConfirm": "Retirer « {{name}} » de ce devis ? Mesures sur ce plan : {{count}}. Elles sont retirées avec lui.",
+        "removeDrawingLinked": "Lignes dont la quantité vient d’une mesure de ce plan : {{count}}. Elles gardent leur dernière valeur, ne sont plus mises à jour et indiquent que leur source manque.",
+        "removeDrawingTotals": "Lignes utilisant le total de toutes les mesures PDF : {{count}}. Ce total baisse des mesures de ce plan.",
+        "removeDrawingUndo": "Impossible d’annuler avec Annuler. Fermez le devis sans enregistrer pour récupérer le plan.",
+        "firstCorner": "Cliquez le premier angle du rectangle.",
+        "oppositeCorner": "Cliquez l’angle opposé du rectangle.",
+        "editPoints": "Modifier les points",
+        "addPoint": "Ajouter un point",
+        "removePoint": "Supprimer le point",
+        "save": "Enregistrer",
+        "addHint": "Cliquez sur le plan à l’endroit du nouveau point. Il est placé sur le côté le plus proche.",
+        "editValue": "{{label}} : {{value}}. Faites glisser un point pour le déplacer.",
+        "keysHint": "Entrée : enregistrer · Suppr : supprimer le point · Échap : annuler"
+      },
       "twoPoints": "Choisissez exactement deux points situés à une distance connue.",
       "distancePrompt": "Distance réelle entre ces points, en mètres :",
       "positiveDistance": "Saisissez une distance positive.",

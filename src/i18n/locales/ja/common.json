@@ -694,6 +694,27 @@
       "entry_other": "{{file}} · {{label}}（要素 {{count}} 件）"
     },
     "pdf": {
+      "shape": {
+        "polygon": "多角形（各角をクリック）",
+        "rectangle": "長方形（対角の2点）",
+        "areaShape": "面積の形",
+        "snap": "既存の点にスナップ",
+        "rotate": "ページを右に90°回転",
+        "removeDrawing": "図面を削除",
+        "removeDrawingConfirm": "この見積から「{{name}}」を削除しますか？この図面の測定：{{count}}。一緒に削除されます。",
+        "removeDrawingLinked": "この図面の測定から数量を取る行：{{count}}。最後の値を保持し、更新されず、元データがないと表示されます。",
+        "removeDrawingTotals": "すべてのPDF測定の合計を使う行：{{count}}。合計はこの図面の測定分だけ減ります。",
+        "removeDrawingUndo": "元に戻すでは戻せません。図面を戻すには保存せずに見積を閉じてください。",
+        "firstCorner": "長方形の最初の角をクリックします。",
+        "oppositeCorner": "対角の角をクリックします。",
+        "editPoints": "点を編集",
+        "addPoint": "点を追加",
+        "removePoint": "点を削除",
+        "save": "保存",
+        "addHint": "新しい点を置く場所をクリックします。最も近い辺に置かれます。",
+        "editValue": "{{label}}：{{value}}。点をドラッグして移動します。",
+        "keysHint": "Enter：保存 · Del：点を削除 · Esc：キャンセル"
+      },
       "twoPoints": "既知の距離にある 2 点をちょうど選択してください。",
       "distancePrompt": "この 2 点間の実際の距離（メートル）：",
       "positiveDistance": "正の距離を入力してください。",
