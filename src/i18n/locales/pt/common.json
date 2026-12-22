@@ -536,7 +536,7 @@
     "milestone": "Marco",
     "milestoneAdd": "Adicionar marco",
     "milestoneRemove": "Eliminar marco",
-    "unlockConfirm": "Desbloquear o auto {{number}}? Os preços e o valor do contrato guardados com este auto são descartados; volta a ser calculado com o orçamento atual.",
+    "unlockConfirm": "Desbloquear o auto {{number}}? Os seus valores podem voltar a mudar; continua a ser calculado com os preços do contrato.",
     "variations": "Trabalhos a mais e a menos",
     "variationNumber": "N.º",
     "variationPrefix": "TM",
@@ -611,7 +611,8 @@
     "toEstimate": "Ir para o orçamento",
     "beyondContract": "Foi feito mais do que o acordado: {{names}}. O excedente só é pago como trabalho extra.",
     "forTerm": "Para o auto {{number}}",
-    "agreedAfterTerm": "Aprovado em {{date}}, após o fim deste período."
+    "agreedAfterTerm": "Aprovado em {{date}}, após o fim deste período.",
+    "notLocked": "Ainda não bloqueado"
   },
   "reportLogo": {
     "title": "Logótipo do relatório",

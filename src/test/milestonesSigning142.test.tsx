@@ -346,9 +346,9 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     await act(async () => [...node.querySelectorAll<HTMLButtonElement>('.exec-panel button')].find(b => b.textContent === 'Termijnstaat openen')!.click());
     expect(s()).toMatchObject({ reportTermId: 't1', reportView: 'termijnstaat', activeContentTab: 'rapport' });
     const lockButton = () => node.querySelectorAll<HTMLButtonElement>('.exec-panel-actions button')[1];
-    // On top, whether the amounts still move: provisional, or the day the term was locked.
+    // On top, whether the amounts still move: not locked yet, or the day the term was locked.
     const status = () => text(node.querySelector('.exec-answer > .exec-panel-status'));
-    expect(status()).toBe('Voorlopig, bedragen kunnen nog wijzigen.');
+    expect(status()).toBe('Nog niet vastgezet');
     expect(lockButton().textContent).toBe('Vastzetten');
     await act(async () => lockButton().click());
     expect(status()).toMatch(/^Vastgezet op \d{1,2} \S+ \d{4}\. De cijfers blijven zoals ze toen waren\.$/);

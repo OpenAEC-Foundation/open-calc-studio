@@ -536,7 +536,7 @@
     "milestone": "Prekretnica",
     "milestoneAdd": "Dodaj prekretnicu",
     "milestoneRemove": "Obriši prekretnicu",
-    "unlockConfirm": "Otključati situaciju {{number}}? Cijene i ugovorni iznos spremljeni s ovom situacijom odbacuju se; ponovno se računa prema trenutnom troškovniku.",
+    "unlockConfirm": "Otključati situaciju {{number}}? Njezini se iznosi opet mogu promijeniti; i dalje se računa s cijenama iz ugovora.",
     "variations": "Višak i manjak radova",
     "variationNumber": "Br.",
     "variationPrefix": "VM",
@@ -611,7 +611,8 @@
     "toEstimate": "Na troškovnik",
     "beyondContract": "Izvedeno je više od dogovorenog: {{names}}. Višak se plaća samo kao dodatni rad.",
     "forTerm": "Za situaciju {{number}}",
-    "agreedAfterTerm": "Odobreno {{date}}, nakon završetka ovog razdoblja."
+    "agreedAfterTerm": "Odobreno {{date}}, nakon završetka ovog razdoblja.",
+    "notLocked": "Još nije zaključano"
   },
   "reportLogo": {
     "title": "Logotip izvještaja",

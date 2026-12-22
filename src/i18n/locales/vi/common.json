@@ -536,7 +536,7 @@
     "milestone": "Mốc",
     "milestoneAdd": "Thêm mốc",
     "milestoneRemove": "Xóa mốc",
-    "unlockConfirm": "Mở khóa đợt {{number}}? Đơn giá và giá trị hợp đồng đã lưu cùng đợt này sẽ bị bỏ; đợt sẽ được tính lại theo dự toán hiện tại.",
+    "unlockConfirm": "Mở khóa đợt {{number}}? Các số tiền của đợt có thể thay đổi lại; đợt vẫn được tính theo đơn giá hợp đồng.",
     "variations": "Phát sinh tăng giảm",
     "variationNumber": "Số",
     "variationPrefix": "PS",
@@ -611,7 +611,8 @@
     "toEstimate": "Đến dự toán",
     "beyondContract": "Đã làm nhiều hơn thỏa thuận: {{names}}. Phần vượt chỉ được trả như công việc phát sinh.",
     "forTerm": "Cho đợt {{number}}",
-    "agreedAfterTerm": "Được chấp thuận ngày {{date}}, sau khi kết thúc kỳ này."
+    "agreedAfterTerm": "Được chấp thuận ngày {{date}}, sau khi kết thúc kỳ này.",
+    "notLocked": "Chưa khóa"
   },
   "reportLogo": {
     "title": "Logo trong báo cáo",

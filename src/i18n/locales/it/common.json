@@ -536,7 +536,7 @@
     "milestone": "Milestone",
     "milestoneAdd": "Aggiungi milestone",
     "milestoneRemove": "Elimina milestone",
-    "unlockConfirm": "Sbloccare lo stato di avanzamento {{number}}? I prezzi e l'importo contrattuale salvati con questo stato vengono scartati; torna a calcolare con il computo attuale.",
+    "unlockConfirm": "Sbloccare lo stato di avanzamento {{number}}? I suoi importi possono cambiare di nuovo; continua a calcolare con i prezzi del contratto.",
     "variations": "Varianti",
     "variationNumber": "N.",
     "variationPrefix": "VAR",
@@ -611,7 +611,8 @@
     "toEstimate": "Vai al preventivo",
     "beyondContract": "Eseguito più di quanto concordato: {{names}}. L'eccedenza è pagata solo come lavoro extra.",
     "forTerm": "Per lo stato di avanzamento {{number}}",
-    "agreedAfterTerm": "Approvato il {{date}}, dopo la fine di questo periodo."
+    "agreedAfterTerm": "Approvato il {{date}}, dopo la fine di questo periodo.",
+    "notLocked": "Non ancora bloccato"
   },
   "reportLogo": {
     "title": "Logo del report",

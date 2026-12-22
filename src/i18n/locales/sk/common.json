@@ -538,7 +538,7 @@
     "milestone": "Míľnik",
     "milestoneAdd": "Pridať míľnik",
     "milestoneRemove": "Zmazať míľnik",
-    "unlockConfirm": "Odomknúť fakturáciu {{number}}? Ceny a zmluvná cena uložené s touto fakturáciou sa zahodia; znova sa počíta podľa aktuálneho rozpočtu.",
+    "unlockConfirm": "Odomknúť fakturáciu {{number}}? Jej sumy sa môžu znova zmeniť; naďalej sa počíta s cenami zo zmluvy.",
     "variations": "Viacpráce a menejpráce",
     "variationNumber": "Č.",
     "variationPrefix": "VM",
@@ -613,7 +613,8 @@
     "toEstimate": "Do rozpočtu",
     "beyondContract": "Vykonané viac, než bolo dohodnuté: {{names}}. Navyše sa platí len ako práce navyše.",
     "forTerm": "Pre fakturáciu {{number}}",
-    "agreedAfterTerm": "Schválené {{date}}, po skončení tohto obdobia."
+    "agreedAfterTerm": "Schválené {{date}}, po skončení tohto obdobia.",
+    "notLocked": "Zatiaľ neuzamknuté"
   },
   "reportLogo": {
     "title": "Logo v zostave",

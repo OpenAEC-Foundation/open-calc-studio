@@ -536,7 +536,7 @@
     "milestone": "Välitavoite",
     "milestoneAdd": "Lisää välitavoite",
     "milestoneRemove": "Poista välitavoite",
-    "unlockConfirm": "Avataanko maksuerän {{number}} lukitus? Maksuerään tallennetut hinnat ja urakkasumma hylätään; se lasketaan taas nykyisellä kustannusarviolla.",
+    "unlockConfirm": "Avataanko maksuerän {{number}} lukitus? Sen summat voivat taas muuttua; se lasketaan edelleen sopimuksen hinnoilla.",
     "variations": "Lisä- ja muutostyöt",
     "variationNumber": "Nro",
     "variationPrefix": "LM",
@@ -611,7 +611,8 @@
     "toEstimate": "Kustannusarvioon",
     "beyondContract": "Tehty enemmän kuin sovittu: {{names}}. Ylimenevä osa maksetaan vain lisätyönä.",
     "forTerm": "Maksuerään {{number}}",
-    "agreedAfterTerm": "Hyväksytty {{date}}, tämän jakson päättymisen jälkeen."
+    "agreedAfterTerm": "Hyväksytty {{date}}, tämän jakson päättymisen jälkeen.",
+    "notLocked": "Ei vielä lukittu"
   },
   "reportLogo": {
     "title": "Raportin logo",

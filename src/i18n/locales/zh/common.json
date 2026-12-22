@@ -536,7 +536,7 @@
     "milestone": "里程碑",
     "milestoneAdd": "添加里程碑",
     "milestoneRemove": "删除里程碑",
-    "unlockConfirm": "解锁第 {{number}} 期？与本期一起保存的单价和合同金额将被舍弃，本期重新按当前预算计算。",
+    "unlockConfirm": "解锁第 {{number}} 期？其金额可能再次变化，仍按合同单价计算。",
     "variations": "增减工程",
     "variationNumber": "编号",
     "variationPrefix": "变更",
@@ -611,7 +611,8 @@
     "toEstimate": "前往估算",
     "beyondContract": "完成量超过约定：{{names}}。超出部分仅作为增加工程支付。",
     "forTerm": "计入第 {{number}} 期",
-    "agreedAfterTerm": "于 {{date}} 同意，在本期结束之后。"
+    "agreedAfterTerm": "于 {{date}} 同意，在本期结束之后。",
+    "notLocked": "尚未锁定"
   },
   "reportLogo": {
     "title": "报表标识",

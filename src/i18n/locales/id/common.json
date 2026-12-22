@@ -536,7 +536,7 @@
     "milestone": "Tonggak",
     "milestoneAdd": "Tambah tonggak",
     "milestoneRemove": "Hapus tonggak",
-    "unlockConfirm": "Buka kunci termin {{number}}? Harga dan nilai kontrak yang disimpan dengan termin ini dibuang; termin kembali dihitung dengan RAB saat ini.",
+    "unlockConfirm": "Buka kunci termin {{number}}? Jumlahnya dapat berubah lagi; termin tetap dihitung dengan harga kontrak.",
     "variations": "Pekerjaan tambah kurang",
     "variationNumber": "No.",
     "variationPrefix": "VO",
@@ -611,7 +611,8 @@
     "toEstimate": "Ke estimasi",
     "beyondContract": "Dikerjakan lebih dari yang disepakati: {{names}}. Kelebihannya hanya dibayar sebagai pekerjaan tambah.",
     "forTerm": "Untuk termin {{number}}",
-    "agreedAfterTerm": "Disetujui pada {{date}}, setelah akhir periode ini."
+    "agreedAfterTerm": "Disetujui pada {{date}}, setelah akhir periode ini.",
+    "notLocked": "Belum dikunci"
   },
   "reportLogo": {
     "title": "Logo laporan",

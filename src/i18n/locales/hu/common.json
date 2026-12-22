@@ -536,7 +536,7 @@
     "milestone": "Mérföldkő",
     "milestoneAdd": "Mérföldkő hozzáadása",
     "milestoneRemove": "Mérföldkő törlése",
-    "unlockConfirm": "Feloldja a(z) {{number}}. részszámlát? A vele rögzített árak és a szerződéses összeg elvesznek; újra a jelenlegi költségvetéssel számol.",
+    "unlockConfirm": "Feloldja a(z) {{number}}. részszámlát? Az összegei újra változhatnak; továbbra is a szerződés áraival számol.",
     "variations": "Pót- és elmaradó munka",
     "variationNumber": "Sz.",
     "variationPrefix": "PM",
@@ -611,7 +611,8 @@
     "toEstimate": "A költségvetéshez",
     "beyondContract": "A megállapodottnál több készült el: {{names}}. A többletet csak pótmunkaként fizetik ki.",
     "forTerm": "A(z) {{number}}. részszámlához",
-    "agreedAfterTerm": "Jóváhagyva: {{date}}, ezen időszak vége után."
+    "agreedAfterTerm": "Jóváhagyva: {{date}}, ezen időszak vége után.",
+    "notLocked": "Még nincs zárolva"
   },
   "reportLogo": {
     "title": "Jelentés logója",

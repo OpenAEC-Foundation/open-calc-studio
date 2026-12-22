@@ -536,7 +536,7 @@
     "milestone": "マイルストーン",
     "milestoneAdd": "マイルストーンを追加",
     "milestoneRemove": "マイルストーンを削除",
-    "unlockConfirm": "出来高 {{number}} のロックを解除しますか？この出来高に保存された単価と契約金額は破棄され、現在の見積で再計算されます。",
+    "unlockConfirm": "出来高 {{number}} のロックを解除しますか？金額は再び変わることがあります。計算には引き続き契約の単価を使います。",
     "variations": "追加・減額工事",
     "variationNumber": "番号",
     "variationPrefix": "変更",
@@ -611,7 +611,8 @@
     "toEstimate": "見積へ",
     "beyondContract": "合意した数量を超えて施工済み：{{names}}。超過分は追加工事としてのみ支払われます。",
     "forTerm": "出来高 {{number}} の分",
-    "agreedAfterTerm": "{{date}}に合意（この期間の終了後）。"
+    "agreedAfterTerm": "{{date}}に合意（この期間の終了後）。",
+    "notLocked": "未ロック"
   },
   "reportLogo": {
     "title": "帳票ロゴ",

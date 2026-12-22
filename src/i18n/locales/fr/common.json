@@ -536,7 +536,7 @@
     "milestone": "Jalon",
     "milestoneAdd": "Ajouter un jalon",
     "milestoneRemove": "Supprimer le jalon",
-    "unlockConfirm": "Déverrouiller la situation {{number}} ? Les prix et le montant du marché figés avec cette situation sont abandonnés ; elle est de nouveau calculée sur le devis actuel.",
+    "unlockConfirm": "Déverrouiller la situation {{number}} ? Ses montants peuvent de nouveau changer ; elle reste calculée avec les prix du marché.",
     "variations": "Avenants",
     "variationNumber": "N°",
     "variationPrefix": "AV",
@@ -611,7 +611,8 @@
     "toEstimate": "Vers l'estimation",
     "beyondContract": "Exécuté au-delà de l'accord : {{names}}. Le surplus n'est payé que comme travaux supplémentaires.",
     "forTerm": "Pour la situation {{number}}",
-    "agreedAfterTerm": "Accepté le {{date}}, après la fin de cette période."
+    "agreedAfterTerm": "Accepté le {{date}}, après la fin de cette période.",
+    "notLocked": "Pas encore verrouillée"
   },
   "reportLogo": {
     "title": "Logo du rapport",

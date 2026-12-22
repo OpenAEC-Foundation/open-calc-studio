@@ -536,7 +536,7 @@
     "milestone": "Milepæl",
     "milestoneAdd": "Tilføj milepæl",
     "milestoneRemove": "Slet milepæl",
-    "unlockConfirm": "Lås rate {{number}} op? Priserne og kontraktsummen, der er gemt med denne rate, droppes; den regner igen med det aktuelle overslag.",
+    "unlockConfirm": "Lås rate {{number}} op? Beløbene kan ændre sig igen; den regner fortsat med kontraktens priser.",
     "variations": "Tillæg og fradrag",
     "variationNumber": "Nr.",
     "variationPrefix": "TF",
@@ -611,7 +611,8 @@
     "toEstimate": "Til overslaget",
     "beyondContract": "Der er udført mere end aftalt: {{names}}. Det ekstra betales kun som ekstraarbejde.",
     "forTerm": "Til rate {{number}}",
-    "agreedAfterTerm": "Godkendt {{date}}, efter udløbet af denne periode."
+    "agreedAfterTerm": "Godkendt {{date}}, efter udløbet af denne periode.",
+    "notLocked": "Endnu ikke låst"
   },
   "reportLogo": {
     "title": "Rapportlogo",

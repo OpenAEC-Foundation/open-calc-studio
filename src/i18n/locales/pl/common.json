@@ -538,7 +538,7 @@
     "milestone": "Kamień milowy",
     "milestoneAdd": "Dodaj kamień milowy",
     "milestoneRemove": "Usuń kamień milowy",
-    "unlockConfirm": "Odblokować etap {{number}}? Ceny i kwota umowy zapisane z tym etapem zostaną odrzucone; etap znów liczy się według bieżącego kosztorysu.",
+    "unlockConfirm": "Odblokować etap {{number}}? Jego kwoty mogą się znów zmienić; nadal liczy się według cen z umowy.",
     "variations": "Roboty dodatkowe i zaniechane",
     "variationNumber": "Nr",
     "variationPrefix": "RD",
@@ -613,7 +613,8 @@
     "toEstimate": "Do kosztorysu",
     "beyondContract": "Wykonano więcej, niż uzgodniono: {{names}}. Nadwyżka jest płatna tylko jako roboty dodatkowe.",
     "forTerm": "Do etapu {{number}}",
-    "agreedAfterTerm": "Zatwierdzono {{date}}, po zakończeniu tego okresu."
+    "agreedAfterTerm": "Zatwierdzono {{date}}, po zakończeniu tego okresu.",
+    "notLocked": "Jeszcze niezablokowany"
   },
   "reportLogo": {
     "title": "Logo w raporcie",

@@ -570,7 +570,7 @@
     "milestone": "Mijlpaal",
     "milestoneAdd": "Mijlpaal toevoegen",
     "milestoneRemove": "Mijlpaal verwijderen",
-    "unlockConfirm": "Termijn {{number}} openzetten? De vastgelegde prijzen en aanneemsom van deze termijn vervallen; hij rekent weer met de begroting van nu.",
+    "unlockConfirm": "Termijn {{number}} openzetten? De bedragen kunnen dan weer veranderen; hij blijft rekenen met de prijzen van het contract.",
     "variations": "Meer- en minderwerk",
     "variationNumber": "Nr.",
     "variationPrefix": "MW",
@@ -645,7 +645,8 @@
     "toEstimate": "Naar de begroting",
     "beyondContract": "Meer gedaan dan afgesproken: {{names}}. Het meerdere wordt alleen betaald als meerwerk.",
     "forTerm": "Voor termijn {{number}}",
-    "agreedAfterTerm": "Akkoord op {{date}}, na het einde van deze termijn."
+    "agreedAfterTerm": "Akkoord op {{date}}, na het einde van deze termijn.",
+    "notLocked": "Nog niet vastgezet"
   },
   "reportLogo": {
     "title": "Rapport-logo",

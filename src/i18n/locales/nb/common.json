@@ -536,7 +536,7 @@
     "milestone": "Milepæl",
     "milestoneAdd": "Legg til milepæl",
     "milestoneRemove": "Slett milepæl",
-    "unlockConfirm": "Låse opp avdrag {{number}}? Prisene og kontraktssummen som er lagret med dette avdraget, forkastes; det regnes igjen med dagens kalkyle.",
+    "unlockConfirm": "Låse opp avdrag {{number}}? Beløpene kan endre seg igjen; det regnes fortsatt med prisene i kontrakten.",
     "variations": "Endringer",
     "variationNumber": "Nr.",
     "variationPrefix": "EO",
@@ -611,7 +611,8 @@
     "toEstimate": "Til kalkylen",
     "beyondContract": "Mer er utført enn avtalt: {{names}}. Det overskytende betales bare som tilleggsarbeid.",
     "forTerm": "Til avdrag {{number}}",
-    "agreedAfterTerm": "Godkjent {{date}}, etter slutten av denne perioden."
+    "agreedAfterTerm": "Godkjent {{date}}, etter slutten av denne perioden.",
+    "notLocked": "Ikke låst ennå"
   },
   "reportLogo": {
     "title": "Rapportlogo",

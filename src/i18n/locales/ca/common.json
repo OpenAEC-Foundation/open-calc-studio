@@ -536,7 +536,7 @@
     "milestone": "Fita",
     "milestoneAdd": "Afegeix una fita",
     "milestoneRemove": "Elimina la fita",
-    "unlockConfirm": "Voleu desbloquejar la certificació {{number}}? Es descarten els preus i l'import del contracte desats amb aquesta certificació; torna a calcular amb el pressupost actual.",
+    "unlockConfirm": "Voleu desbloquejar la certificació {{number}}? Els imports poden tornar a canviar; continua calculant amb els preus del contracte.",
     "variations": "Addicionals i deductius",
     "variationNumber": "Núm.",
     "variationPrefix": "AD",
@@ -611,7 +611,8 @@
     "toEstimate": "Ves al pressupost",
     "beyondContract": "S'ha fet més del que es va acordar: {{names}}. L'excés només es paga com a treball addicional.",
     "forTerm": "Per a la certificació {{number}}",
-    "agreedAfterTerm": "Acordat el {{date}}, després del final d'aquest període."
+    "agreedAfterTerm": "Acordat el {{date}}, després del final d'aquest període.",
+    "notLocked": "Encara no bloquejada"
   },
   "reportLogo": {
     "title": "Logotip de l'informe",

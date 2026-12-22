@@ -536,7 +536,7 @@
     "milestone": "Kilometre taşı",
     "milestoneAdd": "Kilometre taşı ekle",
     "milestoneRemove": "Kilometre taşını sil",
-    "unlockConfirm": "Hakediş {{number}} kilidi açılsın mı? Bu hakedişle saklanan fiyatlar ve sözleşme bedeli silinir; yeniden güncel keşifle hesaplanır.",
+    "unlockConfirm": "Hakediş {{number}} kilidi açılsın mı? Tutarları yeniden değişebilir; sözleşme fiyatlarıyla hesaplanmaya devam eder.",
     "variations": "Ek ve eksilen işler",
     "variationNumber": "No",
     "variationPrefix": "EE",
@@ -611,7 +611,8 @@
     "toEstimate": "Keşfe git",
     "beyondContract": "Anlaşılandan fazla yapıldı: {{names}}. Fazlası yalnızca ek iş olarak ödenir.",
     "forTerm": "Hakediş {{number}} için",
-    "agreedAfterTerm": "{{date}} tarihinde, bu dönemin bitiminden sonra onaylandı."
+    "agreedAfterTerm": "{{date}} tarihinde, bu dönemin bitiminden sonra onaylandı.",
+    "notLocked": "Henüz kilitlenmedi"
   },
   "reportLogo": {
     "title": "Rapor logosu",

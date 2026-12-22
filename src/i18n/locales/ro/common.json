@@ -537,7 +537,7 @@
     "milestone": "Jalon",
     "milestoneAdd": "Adăugare jalon",
     "milestoneRemove": "Ștergere jalon",
-    "unlockConfirm": "Deblocați situația {{number}}? Prețurile și valoarea contractului salvate cu această situație se renunță; se calculează din nou după devizul actual.",
+    "unlockConfirm": "Deblocați situația {{number}}? Sumele ei se pot schimba din nou; se calculează în continuare cu prețurile din contract.",
     "variations": "Lucrări în plus și în minus",
     "variationNumber": "Nr.",
     "variationPrefix": "LS",
@@ -612,7 +612,8 @@
     "toEstimate": "La deviz",
     "beyondContract": "S-a executat mai mult decât s-a convenit: {{names}}. Surplusul se plătește doar ca lucrare suplimentară.",
     "forTerm": "Pentru situația {{number}}",
-    "agreedAfterTerm": "Aprobat la {{date}}, după sfârșitul acestei perioade."
+    "agreedAfterTerm": "Aprobat la {{date}}, după sfârșitul acestei perioade.",
+    "notLocked": "Încă neblocată"
   },
   "reportLogo": {
     "title": "Logo raport",

@@ -600,7 +600,7 @@
     "milestone": "Milestone",
     "milestoneAdd": "Add milestone",
     "milestoneRemove": "Remove milestone",
-    "unlockConfirm": "Unlock term {{number}}? The prices and contract sum kept with this term are dropped; it counts with today's estimate again.",
+    "unlockConfirm": "Unlock term {{number}}? Its amounts can change again; it keeps counting with the prices of the contract.",
     "variations": "Variations",
     "variationNumber": "No.",
     "variationPrefix": "VO",
@@ -675,7 +675,8 @@
     "toEstimate": "To the estimate",
     "beyondContract": "More done than agreed: {{names}}. The surplus is only paid as extra work.",
     "forTerm": "For term {{number}}",
-    "agreedAfterTerm": "Agreed on {{date}}, after the end of this term."
+    "agreedAfterTerm": "Agreed on {{date}}, after the end of this term.",
+    "notLocked": "Not locked yet"
   },
   "reportLogo": {
     "title": "Report logo",

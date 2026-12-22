@@ -536,7 +536,7 @@
     "milestone": "Meilenstein",
     "milestoneAdd": "Meilenstein hinzufügen",
     "milestoneRemove": "Meilenstein löschen",
-    "unlockConfirm": "Abschlag {{number}} wieder öffnen? Die mit diesem Abschlag festgehaltenen Preise und die Auftragssumme entfallen; er rechnet wieder mit der aktuellen Kalkulation.",
+    "unlockConfirm": "Abschlag {{number}} wieder öffnen? Seine Beträge können sich wieder ändern; er rechnet weiter mit den Preisen des Vertrags.",
     "variations": "Nachträge",
     "variationNumber": "Nr.",
     "variationPrefix": "NT",
@@ -611,7 +611,8 @@
     "toEstimate": "Zur Kalkulation",
     "beyondContract": "Mehr ausgeführt als vereinbart: {{names}}. Das Mehr wird nur als Mehrleistung bezahlt.",
     "forTerm": "Für Abschlag {{number}}",
-    "agreedAfterTerm": "Zugestimmt am {{date}}, nach dem Ende dieses Zeitraums."
+    "agreedAfterTerm": "Zugestimmt am {{date}}, nach dem Ende dieses Zeitraums.",
+    "notLocked": "Noch nicht festgeschrieben"
   },
   "reportLogo": {
     "title": "Berichtslogo",

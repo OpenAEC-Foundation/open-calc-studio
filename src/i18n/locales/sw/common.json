@@ -536,7 +536,7 @@
     "milestone": "Hatua muhimu",
     "milestoneAdd": "Ongeza hatua muhimu",
     "milestoneRemove": "Futa hatua muhimu",
-    "unlockConfirm": "Fungua awamu {{number}}? Bei na kiasi cha mkataba vilivyohifadhiwa na awamu hii vitaondolewa; itahesabiwa tena kwa makadirio ya sasa.",
+    "unlockConfirm": "Fungua awamu {{number}}? Kiasi chake kinaweza kubadilika tena; inaendelea kuhesabiwa kwa bei za mkataba.",
     "variations": "Kazi za ziada na zilizoondolewa",
     "variationNumber": "Na.",
     "variationPrefix": "VO",
@@ -611,7 +611,8 @@
     "toEstimate": "Nenda kwenye makadirio",
     "beyondContract": "Kazi iliyofanywa ni zaidi ya makubaliano: {{names}}. Ziada hulipwa tu kama kazi ya ziada.",
     "forTerm": "Kwa awamu {{number}}",
-    "agreedAfterTerm": "Ilikubaliwa {{date}}, baada ya mwisho wa kipindi hiki."
+    "agreedAfterTerm": "Ilikubaliwa {{date}}, baada ya mwisho wa kipindi hiki.",
+    "notLocked": "Bado haijafungwa"
   },
   "reportLogo": {
     "title": "Nembo ya ripoti",

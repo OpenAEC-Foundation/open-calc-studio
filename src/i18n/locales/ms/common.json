@@ -536,7 +536,7 @@
     "milestone": "Tonggak",
     "milestoneAdd": "Tambah tonggak",
     "milestoneRemove": "Padam tonggak",
-    "unlockConfirm": "Buka kunci bayaran {{number}}? Harga dan jumlah kontrak yang disimpan bersama bayaran ini dibuang; ia dikira semula dengan anggaran semasa.",
+    "unlockConfirm": "Buka kunci bayaran {{number}}? Jumlahnya boleh berubah semula; ia terus dikira dengan harga kontrak.",
     "variations": "Kerja tambah dan kurang",
     "variationNumber": "No.",
     "variationPrefix": "VO",
@@ -611,7 +611,8 @@
     "toEstimate": "Ke anggaran",
     "beyondContract": "Dibuat lebih daripada yang dipersetujui: {{names}}. Lebihan hanya dibayar sebagai kerja tambahan.",
     "forTerm": "Untuk bayaran {{number}}",
-    "agreedAfterTerm": "Dipersetujui pada {{date}}, selepas tamat tempoh ini."
+    "agreedAfterTerm": "Dipersetujui pada {{date}}, selepas tamat tempoh ini.",
+    "notLocked": "Belum dikunci"
   },
   "reportLogo": {
     "title": "Logo laporan",

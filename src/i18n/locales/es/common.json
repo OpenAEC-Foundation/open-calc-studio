@@ -536,7 +536,7 @@
     "milestone": "Hito",
     "milestoneAdd": "Añadir hito",
     "milestoneRemove": "Eliminar hito",
-    "unlockConfirm": "¿Reabrir la certificación {{number}}? Se descartan los precios y el importe de contrato guardados con esta certificación; vuelve a calcular con el presupuesto actual.",
+    "unlockConfirm": "¿Reabrir la certificación {{number}}? Sus importes pueden volver a cambiar; sigue calculando con los precios del contrato.",
     "variations": "Modificaciones",
     "variationNumber": "N.º",
     "variationPrefix": "MOD",
@@ -611,7 +611,8 @@
     "toEstimate": "Ir al presupuesto",
     "beyondContract": "Se ha ejecutado más de lo acordado: {{names}}. El exceso solo se paga como trabajo adicional.",
     "forTerm": "Para la certificación {{number}}",
-    "agreedAfterTerm": "Aprobado el {{date}}, después del final de este periodo."
+    "agreedAfterTerm": "Aprobado el {{date}}, después del final de este periodo.",
+    "notLocked": "Aún sin cerrar"
   },
   "reportLogo": {
     "title": "Logotipo del informe",

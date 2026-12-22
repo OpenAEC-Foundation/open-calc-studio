@@ -113,9 +113,9 @@ export const TermPanel: React.FC<{
   const leftToBill = certificate.contractSumAfter - certificate.valueToDate;
   const overSum = leftToBill < -0.005;
   const name = tr('views.termijnstaat');
-  // Whether the amounts still move: the line the certificate itself has for it, or the day the term was locked.
+  // Whether the amounts still move, or the day the term was locked. On paper an open term says it in full (`certificate.provisional`).
   const lockedDay = parseLocalIsoDate(term.locked?.date);
-  const status = !term.locked ? tr('certificate.provisional')
+  const status = !term.locked ? t('execution.notLocked')
     : lockedDay ? t('execution.lockedOn', { date: new Intl.DateTimeFormat(getNumberLocale(), { day: 'numeric', month: 'short', year: 'numeric' }).format(lockedDay) })
       : t('execution.lockedTab');
   const openPanel = (next: boolean) => { localStore.setItem(PANEL_KEY, next ? '1' : '0'); focusToggle.current = true; setOpen(next); };

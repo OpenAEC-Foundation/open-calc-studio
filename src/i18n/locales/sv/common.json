@@ -536,7 +536,7 @@
     "milestone": "Milstolpe",
     "milestoneAdd": "Lägg till milstolpe",
     "milestoneRemove": "Ta bort milstolpe",
-    "unlockConfirm": "Lås upp delbetalning {{number}}? Priserna och kontraktssumman som sparats med denna delbetalning tas bort; den räknas igen med dagens kalkyl.",
+    "unlockConfirm": "Lås upp delbetalning {{number}}? Beloppen kan ändras igen; den räknas fortfarande med kontraktets priser.",
     "variations": "ÄTA-arbeten",
     "variationNumber": "Nr",
     "variationPrefix": "ÄTA",
@@ -611,7 +611,8 @@
     "toEstimate": "Till kalkylen",
     "beyondContract": "Mer utfört än avtalat: {{names}}. Det överskjutande betalas bara som tilläggsarbete.",
     "forTerm": "Till delbetalning {{number}}",
-    "agreedAfterTerm": "Godkänt {{date}}, efter slutet av denna period."
+    "agreedAfterTerm": "Godkänt {{date}}, efter slutet av denna period.",
+    "notLocked": "Inte låst än"
   },
   "reportLogo": {
     "title": "Rapportlogotyp",

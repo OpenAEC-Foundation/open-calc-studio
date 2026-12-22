@@ -538,7 +538,7 @@
     "milestone": "אבן דרך",
     "milestoneAdd": "הוספת אבן דרך",
     "milestoneRemove": "מחיקת אבן דרך",
-    "unlockConfirm": "לבטל את נעילת חשבון {{number}}? המחירים וסכום החוזה שנשמרו עם חשבון זה יימחקו, והוא יחושב שוב לפי האומדן הנוכחי.",
+    "unlockConfirm": "לבטל את נעילת חשבון {{number}}? הסכומים שלו יכולים להשתנות שוב; הוא ממשיך להיות מחושב לפי מחירי החוזה.",
     "variations": "תוספות וגריעות",
     "variationNumber": "מס׳",
     "variationPrefix": "תג",
@@ -613,7 +613,8 @@
     "toEstimate": "אל האומדן",
     "beyondContract": "בוצע יותר מהמוסכם: {{names}}. העודף משולם רק כעבודה נוספת.",
     "forTerm": "לחשבון {{number}}",
-    "agreedAfterTerm": "אושר בתאריך {{date}}, לאחר סוף תקופה זו."
+    "agreedAfterTerm": "אושר בתאריך {{date}}, לאחר סוף תקופה זו.",
+    "notLocked": "עדיין לא נעול"
   },
   "reportLogo": {
     "title": "לוגו הדוח",

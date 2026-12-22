@@ -355,7 +355,7 @@ describe('locking a term in the execution view (issue #142)', () => {
     // Opening drops the prices kept with the term, so it asks first; no keeps the lock.
     confirm.mockReturnValueOnce(false);
     await act(async () => button('Openzetten').click());
-    expect(confirm).toHaveBeenLastCalledWith('Termijn 2 openzetten? De vastgelegde prijzen en aanneemsom van deze termijn vervallen; hij rekent weer met de begroting van nu.');
+    expect(confirm).toHaveBeenLastCalledWith('Termijn 2 openzetten? De bedragen kunnen dan weer veranderen; hij blijft rekenen met de prijzen van het contract.');
     expect(execution().terms.map(term => !!term.locked)).toEqual([true, true]);
     await act(async () => button('Openzetten').click());
     expect(execution().terms.map(term => !!term.locked)).toEqual([true, false]);
