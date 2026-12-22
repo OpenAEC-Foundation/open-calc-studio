@@ -1,12 +1,14 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z, type ZodTypeAny } from 'zod';
 import definitions from '../../src/services/mcp/siteAppTools.json';
+import { searchCommands } from '../../src/commands/list';
 import { desktopRequest } from './appTools';
 
 /**
  * The `calc_*` tools of the SuperCloud assistant (`window.__OPDS_APP__`, `mcp-tools.json`) under the same names on the
  * desktop. They run in the app through the command `calc.tool`: the same code as on the site, so a prompt or skill
- * written for one works on the other. The existing tools without prefix stay as they are.
+ * written for one works on the other. Only the list of commands (#236) is answered here, so an assistant can look at it
+ * while the app is closed. The existing tools without prefix stay as they are.
  */
 interface Schema { type?: string; enum?: unknown[]; anyOf?: Schema[]; properties?: Record<string, Schema>; required?: string[]; additionalProperties?: boolean; items?: Schema; description?: string }
 
@@ -43,13 +45,18 @@ function shapeFromSchema(schema: Schema): Record<string, ZodTypeAny> {
   }));
 }
 
-const ok = (result: unknown) => ({ content: [{ type: 'text' as const, text: JSON.stringify(result, null, 2) }] });
+/** Without indentation: it all goes into the context of a model. */
+const ok = (result: unknown) => ({ content: [{ type: 'text' as const, text: JSON.stringify(result) }] });
 const error = (e: unknown) => ({ content: [{ type: 'text' as const, text: e instanceof Error ? e.message : String(e) }], isError: true as const });
 
 export const calcToolNames = definitions.tools.map(tool => tool.name);
 
 export function registerCalcTools(server: McpServer) {
   for (const tool of definitions.tools) {
+    if (tool.name === 'calc_command_list') {
+      server.tool(tool.name, tool.description, shapeFromSchema(tool.inputSchema as Schema), async args => ok(searchCommands(args.search as string | undefined)));
+      continue;
+    }
     server.tool(tool.name, `${tool.description} Requires the running desktop app.`, shapeFromSchema(tool.inputSchema as Schema), async args => {
       try { return ok(await desktopRequest('calc.tool', { name: tool.name, args })); } catch (e) { return error(e); }
     });

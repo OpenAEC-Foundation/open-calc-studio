@@ -10,6 +10,10 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
   sleutel zelf op; start je AI-programma na de update één keer opnieuw. Een
   eigen script leest de sleutel uit een bestand, zie
   [de desktop-API](../api/README.md#rest-api-authentication).
+- **Opdrachten met een vaste naam voor AI-assistenten** (#236): een assistent
+  ziet met `calc_command_list` wat het programma kan en voert het uit met
+  `calc_command_run`. De namen, zoals `row.add`, blijven gelijk; zie
+  [de lijst](../commands.md). De bestaande MCP-tools werken gewoon door.
 - **Het hele project als IFCX (.ifcx):** opslaan met de extensie `.ifcx`
   (bestandstype **IFCX (IFC5)** bij **Opslaan als**) schrijft nu echte IFCX
   volgens het gedeelde OpenAEC-schema, met alles erin: regels, meetstaten,

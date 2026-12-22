@@ -5,6 +5,8 @@ import { createDefaultItems } from '@/data/defaultBudget';
 import { executeDesktopCommand } from '@/services/mcp/desktopCommand';
 import { zodFromSchema, calcToolNames, registerCalcTools } from '../../mcp-server/src/calcTools';
 import definitions from '@/services/mcp/siteAppTools.json';
+import { handlers } from '@/commands/handlers';
+import { commands } from '@/commands/list';
 
 const initial = useAppStore.getState();
 const app = createSiteAppTools();
@@ -118,6 +120,41 @@ describe('site app tools', () => {
   });
 });
 
+describe('the commands (#236)', () => {
+  const desktop = createSiteAppTools({ desktop: true });
+  type List = { total: number; commands: { id: string; params?: object }[] };
+  const own = { ...handlers };
+  afterEach(() => { Object.assign(handlers, own); });
+  it('lists them, on the site without those that need the desktop', async () => {
+    const needDesktop = commands.filter(command => command.desktopOnly).length;
+    expect(needDesktop).toBeGreaterThan(0);
+    expect((await desktop.run('calc_command_list') as List).total).toBe(commands.length);
+    expect((await app.run('calc_command_list') as List).total).toBe(commands.length - needDesktop);
+    const found = await app.run('calc_command_list', { search: 'row.add' }) as List;
+    expect(found.commands[0]).toMatchObject({ id: 'row.add', params: { type: 'object' } });
+  });
+  it('runs them in order and refuses a wrong list before anything runs', async () => {
+    const { results } = await app.run('calc_command_run', { commands: [{ command: 'file.new', params: { name: 'Aanbouw' } }, { command: 'row.list' }] }) as { results: unknown[] };
+    expect(results).toHaveLength(2);
+    expect(useAppStore.getState().documents.map(doc => doc.fileName)).toEqual(['Aanbouw']);
+    await expect(app.run('calc_command_run', { commands: [{ command: 'file.new' }, { command: 'row.nope' }] })).rejects.toThrow('Nothing was run. Command 2');
+    await expect(app.run('calc_command_run', { commands: [] })).rejects.toThrow('must not be empty');
+    await expect(app.run('calc_command_run', { commands: [{ command: 'file.new', param: {} }] })).rejects.toThrow('unknown field');
+    await expect(app.run('calc_command_run', { commands: [{ command: 'report.savePdf', params: { path: 'a.pdf' } }] })).rejects.toThrow('only in the desktop app');
+    expect(useAppStore.getState().documents).toHaveLength(1);
+  });
+  it('says that a command did run when its answer is too long, instead of an error', async () => {
+    open();
+    handlers['row.list'] = () => ({ rows: 'x'.repeat(40000) });
+    const long = { command: 'row.list' }, short = { command: 'row.get', params: { id: 'a' } };
+    handlers['row.get'] = () => 'short';
+    const { results } = await app.run('calc_command_run', { commands: [short, long, short] }) as { results: unknown[] };
+    expect(results).toEqual(['short', { tooLong: expect.stringContaining('row.list did run') }, 'short']);
+    const many = await app.run('calc_command_run', { commands: Array(500).fill(long) });
+    expect(many).toEqual({ note: expect.stringContaining('All 500 commands did run') });
+  });
+});
+
 describe('opaque host frame', () => {
   it('has no recovery journal', async () => {
     const { recoveryAvailable } = await import('@/services/file/recovery');
@@ -187,6 +224,14 @@ describe('desktop MCP server', () => {
     const refused = await registered[0].run({});
     expect(refused.isError).toBe(true);
     expect(refused.content[0].text).toBe('onbekende_tool');
+  });
+  it('gives the list of commands while the app is closed', async () => {
+    const tools: Record<string, (args: object) => Promise<{ content: { text: string }[]; isError?: boolean }>> = {};
+    registerCalcTools({ tool: (name: string, _description: string, _shape: object, run: never) => { tools[name] = run; } } as never);
+    vi.stubGlobal('fetch', async () => { throw new Error('fetch failed'); });
+    const list = await tools.calc_command_list({ search: 'report.savePdf' });
+    expect(JSON.parse(list.content[0].text).commands[0].id).toBe('report.savePdf');
+    expect((await tools.calc_command_run({ commands: [{ command: 'row.list' }] })).isError).toBe(true);
   });
 });
 

@@ -16,7 +16,7 @@ De laatste acceptatie blijft op de echte werkplek nodig:
 | Historische versie en gelijktijdig opslaan | Alleen-lezen bescherming; weigering of benoemde conflictkopie, geen stil verlies |
 | Echt basispad en sandbox/CSP | Voorbeeld, bibliotheek, icoon, fonts en WASM laden zonder console/CSP-fout |
 | IFC openen en afdrukken | Geen netwerk buiten de eigen app/brug; afdrukken zonder popup |
-| `initialFileId`, locale/thema en assistent | Juiste bestand en stijl; geen eigen zwevende assistent; negen `calc_*`-tools |
+| `initialFileId`, locale/thema en assistent | Juiste bestand en stijl; geen eigen zwevende assistent; elf `calc_*`-tools |
 | IFCX-uitwisseling openen en opslaan | Nieuwe `.ifcCalc` naast het bronbestand, nooit native JSON over de IFCX-bron |
 
 #73 blijft open tot deze omgevingstests én de openbare containerpublicatie
@@ -133,10 +133,10 @@ scherm) geeft `niet_in_browser`; openen en opslaan lopen via het hostcontract,
 door de gebruiker. `src/services/mcp/siteAppTools.json` is de bron waar een host
 zijn tooldefinities van afleidt. `npm run build:platform` schrijft hetzelfde
 bestand als `mcp-tools.json` naast de bundel (`build/siteToolsManifest.ts`), zodat
-de host de negen `calc_*`-tools kan controleren zonder de app te starten; de
+de host de elf `calc_*`-tools kan controleren zonder de app te starten; de
 inhoud is gelijk aan `definitions()`.
 
-Dezelfde negen tools biedt de desktop-MCP-server onder dezelfde namen aan
+Dezelfde elf tools biedt de desktop-MCP-server onder dezelfde namen aan
 (`mcp-server/src/calcTools.ts`). Ze lopen daar via het app-commando `calc.tool`
 `{ name, args }` door dezelfde code, in de draaiende desktopapp; export,
 herstel en het tweede scherm worden op de desktop niet geweigerd. Een prompt

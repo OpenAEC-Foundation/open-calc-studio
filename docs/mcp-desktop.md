@@ -35,7 +35,7 @@ De oude tools zoals `open_budget` en `add_item` werken op het afzonderlijke docu
 
 ## De `calc_*`-tools van de SuperCloud-assistent
 
-De negen tools die de gehoste app als `window.__OPDS_APP__` aan de site aanbiedt
+De elf tools die de gehoste app als `window.__OPDS_APP__` aan de site aanbiedt
 (zie [SuperCloud](supercloud.md#de-assistent-van-de-site)) staan onder dezelfde
 namen ook in de desktop-MCP-server, naast de `app_*`-tools en de oudere tools
 zonder voorvoegsel. Die blijven ongewijzigd werken.
@@ -51,6 +51,8 @@ zonder voorvoegsel. Die blijven ongewijzigd werken.
 | `calc_undo` | Laatste wijziging in de actieve begroting ongedaan maken |
 | `calc_list_actions` | `app_list_actions`: groepen, namen met signatuur of de parameters van één actie |
 | `calc_action` | `app_action`: een actie uit `calc_list_actions` uitvoeren met benoemde parameters |
+| `calc_command_list` | Alle opdrachten van de app met hun vaste naam; met `search` ook de parameters. Werkt ook als de app dicht is |
+| `calc_command_run` | Opdrachten uit die lijst achter elkaar uitvoeren (`commands`) |
 
 De parameters zijn die van `src/services/mcp/siteAppTools.json`, hetzelfde
 bestand dat de platformbuild als `mcp-tools.json` meelevert. De server stuurt
@@ -62,6 +64,39 @@ niet geweigerd. `calc.tool` zelf is geen actie uit de catalogus: `calc_action`
 weigert het (anders zou de tool zichzelf aanroepen). Via `app_action` werkt het
 wel, maar roep liever de `calc_*`-tool rechtstreeks aan. Een gesloten app geeft,
 net als bij `app_*`, een fout.
+
+### Opdrachten met een vaste naam
+
+Een opdracht heeft een Engelse naam `groep.naam`, zoals `row.add` of
+`project.summary`; [Commands](commands.md) noemt ze allemaal. Namen van
+opdrachten, parameters, waarden en de velden in een antwoord veranderen na een
+uitgave niet meer; er kunnen er wel bij komen.
+
+```json
+{ "commands": [
+  { "command": "file.new", "params": { "name": "Aanbouw" } },
+  { "command": "row.add", "params": { "rows": [
+    { "kind": "chapter", "values": { "description": "Fundering" }, "children": [
+      { "kind": "item", "values": { "description": "Beton C30", "quantity": 12, "unit": "m³", "price": 145 } } ] } ] } }
+] }
+```
+
+- Alle opdrachten worden eerst nagekeken. Klopt er één niet, dan gebeurt er niets.
+- Een opdracht lukt helemaal of verandert niets. Een onbekende parameter geeft een
+  fout die zegt welke er wel zijn.
+- Mislukt er onderweg een, dan blijven de opdrachten ervoor staan; de fout zegt welke.
+- Een wijziging van regels is één stap ongedaan maken (`edit.undo`). Projectgegevens,
+  tekeningen en rekenbladen gaan niet mee terug; een rekenblad heeft `sheet.undo`.
+- Na 60 seconden begint er geen volgende opdracht meer; de fout zegt welke er zijn
+  uitgevoerd.
+- Is een antwoord te lang, dan staat er dat de opdracht wel is uitgevoerd.
+
+Op de site ontbreken de opdrachten die de desktopapp nodig hebben: `file.export`,
+`report.savePdf` en `workspace.openSecondScreen`. Nog geen opdracht
+zijn: openen en opslaan van bestanden, offertes, kostenrecepten, koppelingen met
+Excel, zoeken en vervangen, afdrukken, export naar HTML, GAEB X84 en XPWE, de
+opties van rapporten en de geleide weergave van de begroting. Gebruik daarvoor de
+andere tools, die gewoon blijven werken.
 
 ## Bereik
 
