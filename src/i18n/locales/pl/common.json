@@ -234,7 +234,15 @@
     "clearSelection": "Wyczyść zaznaczenie",
     "shown": "{{from}}–{{to}} z {{count}} wyników · {{total}} elementów modelu",
     "previousPage": "Poprzednia strona",
-    "nextPage": "Następna strona"
+    "nextPage": "Następna strona",
+    "filterType": "Typ IFC",
+    "allTypes": "Wszystkie typy IFC",
+    "filterLink": "Powiązana pozycja",
+    "allLinks": "Powiązane lub nie",
+    "unlinkedCount": "Jeszcze niepowiązane ({{n}})",
+    "clearFilters": "Wyczyść filtry",
+    "goToItem": "Przejdź do {{item}} w kosztorysie",
+    "itemWithoutNumber": "Pozycja bez numeru"
   },
   "ifcxFolder": {
     "rootFolder": "/ (folder główny)",

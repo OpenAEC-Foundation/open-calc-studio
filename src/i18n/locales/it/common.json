@@ -232,7 +232,15 @@
     "clearSelection": "Cancella la selezione",
     "shown": "{{from}}–{{to}} di {{count}} risultati · {{total}} elementi del modello",
     "previousPage": "Pagina precedente",
-    "nextPage": "Pagina successiva"
+    "nextPage": "Pagina successiva",
+    "filterType": "Tipo IFC",
+    "allTypes": "Tutti i tipi IFC",
+    "filterLink": "Voce collegata",
+    "allLinks": "Collegati o no",
+    "unlinkedCount": "Non ancora collegati ({{n}})",
+    "clearFilters": "Cancella filtri",
+    "goToItem": "Vai a {{item}} nel preventivo",
+    "itemWithoutNumber": "Voce senza numero"
   },
   "ifcxFolder": {
     "rootFolder": "/ (cartella radice)",

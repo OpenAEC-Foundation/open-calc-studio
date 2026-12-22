@@ -232,7 +232,15 @@
     "clearSelection": "Borrar selección",
     "shown": "{{from}}–{{to}} de {{count}} resultados · {{total}} elementos del modelo",
     "previousPage": "Página anterior",
-    "nextPage": "Página siguiente"
+    "nextPage": "Página siguiente",
+    "filterType": "Tipo IFC",
+    "allTypes": "Todos los tipos IFC",
+    "filterLink": "Partida vinculada",
+    "allLinks": "Vinculados o no",
+    "unlinkedCount": "Aún sin vincular ({{n}})",
+    "clearFilters": "Quitar filtros",
+    "goToItem": "Ir a {{item}} en el presupuesto",
+    "itemWithoutNumber": "Partida sin número"
   },
   "ifcxFolder": {
     "rootFolder": "/ (carpeta raíz)",

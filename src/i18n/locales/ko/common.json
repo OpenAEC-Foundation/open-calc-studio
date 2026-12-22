@@ -232,7 +232,15 @@
     "clearSelection": "선택 해제",
     "shown": "결과 {{count}}개 중 {{from}}–{{to}} · 모델 요소 {{total}}개",
     "previousPage": "이전 페이지",
-    "nextPage": "다음 페이지"
+    "nextPage": "다음 페이지",
+    "filterType": "IFC 유형",
+    "allTypes": "모든 IFC 유형",
+    "filterLink": "연결된 행",
+    "allLinks": "연결 여부 무관",
+    "unlinkedCount": "아직 연결되지 않음 ({{n}})",
+    "clearFilters": "필터 지우기",
+    "goToItem": "견적에서 {{item}}(으)로 이동",
+    "itemWithoutNumber": "번호 없는 행"
   },
   "ifcxFolder": {
     "rootFolder": "/(루트 폴더)",

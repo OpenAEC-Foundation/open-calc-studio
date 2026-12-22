@@ -232,7 +232,15 @@
     "clearSelection": "Изчисти селекцията",
     "shown": "{{from}}–{{to}} от {{count}} резултата · {{total}} елемента в модела",
     "previousPage": "Предишна страница",
-    "nextPage": "Следваща страница"
+    "nextPage": "Следваща страница",
+    "filterType": "IFC тип",
+    "allTypes": "Всички IFC типове",
+    "filterLink": "Свързан ред",
+    "allLinks": "Свързани или не",
+    "unlinkedCount": "Още несвързани ({{n}})",
+    "clearFilters": "Изчисти филтрите",
+    "goToItem": "Към {{item}} в сметката",
+    "itemWithoutNumber": "Ред без номер"
   },
   "ifcxFolder": {
     "rootFolder": "/ (главна папка)",

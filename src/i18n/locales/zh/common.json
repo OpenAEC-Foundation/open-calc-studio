@@ -232,7 +232,15 @@
     "clearSelection": "清除选择",
     "shown": "第 {{from}}–{{to}} 项，共 {{count}} 条结果 · {{total}} 个模型元素",
     "previousPage": "上一页",
-    "nextPage": "下一页"
+    "nextPage": "下一页",
+    "filterType": "IFC 类型",
+    "allTypes": "所有 IFC 类型",
+    "filterLink": "已关联的行",
+    "allLinks": "已关联或未关联",
+    "unlinkedCount": "尚未关联 ({{n}})",
+    "clearFilters": "清除筛选",
+    "goToItem": "转到估算中的 {{item}}",
+    "itemWithoutNumber": "无编号的行"
   },
   "ifcxFolder": {
     "rootFolder": "/（根文件夹）",

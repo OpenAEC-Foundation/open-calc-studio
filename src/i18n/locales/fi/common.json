@@ -232,7 +232,15 @@
     "clearSelection": "Tyhjennä valinta",
     "shown": "{{from}}–{{to}} / {{count}} tulosta · {{total}} mallielementtiä",
     "previousPage": "Edellinen sivu",
-    "nextPage": "Seuraava sivu"
+    "nextPage": "Seuraava sivu",
+    "filterType": "IFC-tyyppi",
+    "allTypes": "Kaikki IFC-tyypit",
+    "filterLink": "Linkitetty rivi",
+    "allLinks": "Linkitetyt tai ei",
+    "unlinkedCount": "Ei vielä linkitetty ({{n}})",
+    "clearFilters": "Tyhjennä suodattimet",
+    "goToItem": "Siirry kohtaan {{item}} laskelmassa",
+    "itemWithoutNumber": "Rivi ilman numeroa"
   },
   "ifcxFolder": {
     "rootFolder": "/ (juurikansio)",

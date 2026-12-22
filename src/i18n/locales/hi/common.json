@@ -232,7 +232,15 @@
     "clearSelection": "चयन साफ़ करें",
     "shown": "{{count}} परिणामों में से {{from}}–{{to}} · {{total}} मॉडल तत्व",
     "previousPage": "पिछला पृष्ठ",
-    "nextPage": "अगला पृष्ठ"
+    "nextPage": "अगला पृष्ठ",
+    "filterType": "IFC प्रकार",
+    "allTypes": "सभी IFC प्रकार",
+    "filterLink": "जुड़ी हुई पंक्ति",
+    "allLinks": "जुड़े या नहीं",
+    "unlinkedCount": "अभी तक नहीं जुड़े ({{n}})",
+    "clearFilters": "फ़िल्टर हटाएँ",
+    "goToItem": "अनुमान में {{item}} पर जाएँ",
+    "itemWithoutNumber": "बिना संख्या की पंक्ति"
   },
   "ifcxFolder": {
     "rootFolder": "/ (मूल फ़ोल्डर)",

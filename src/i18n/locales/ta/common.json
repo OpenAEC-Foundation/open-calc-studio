@@ -232,7 +232,15 @@
     "clearSelection": "தேர்வை அழி",
     "shown": "{{count}} முடிவுகளில் {{from}}–{{to}} · {{total}} மாதிரி உறுப்புகள்",
     "previousPage": "முந்தைய பக்கம்",
-    "nextPage": "அடுத்த பக்கம்"
+    "nextPage": "அடுத்த பக்கம்",
+    "filterType": "IFC வகை",
+    "allTypes": "அனைத்து IFC வகைகள்",
+    "filterLink": "இணைக்கப்பட்ட வரி",
+    "allLinks": "இணைக்கப்பட்டவை அல்லது இல்லை",
+    "unlinkedCount": "இன்னும் இணைக்கப்படவில்லை ({{n}})",
+    "clearFilters": "வடிகட்டிகளை அழி",
+    "goToItem": "மதிப்பீட்டில் {{item}} க்கு செல்",
+    "itemWithoutNumber": "எண் இல்லாத வரி"
   },
   "ifcxFolder": {
     "rootFolder": "/ (மூலக் கோப்புறை)",

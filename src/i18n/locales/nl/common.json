@@ -266,7 +266,15 @@
     "clearSelection": "Selectie wissen",
     "shown": "{{from}}–{{to}} van {{count}} resultaten · {{total}} modelelementen",
     "previousPage": "Vorige pagina",
-    "nextPage": "Volgende pagina"
+    "nextPage": "Volgende pagina",
+    "filterType": "IFC-type",
+    "allTypes": "Alle IFC-typen",
+    "filterLink": "Gekoppelde regel",
+    "allLinks": "Gekoppeld of niet",
+    "unlinkedCount": "Nog niet gekoppeld ({{n}})",
+    "clearFilters": "Filters wissen",
+    "goToItem": "Naar {{item}} in de begroting",
+    "itemWithoutNumber": "Regel zonder nummer"
   },
   "ifcxFolder": {
     "rootFolder": "/ (hoofdmap)",

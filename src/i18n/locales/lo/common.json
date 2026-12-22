@@ -232,7 +232,15 @@
     "clearSelection": "ລ້າງການເລືອກ",
     "shown": "{{from}}–{{to}} ຈາກ {{count}} ຜົນການຄົ້ນຫາ · {{total}} ອົງປະກອບຂອງແບບຈຳລອງ",
     "previousPage": "ໜ້າກ່ອນໜ້າ",
-    "nextPage": "ໜ້າຖັດໄປ"
+    "nextPage": "ໜ້າຖັດໄປ",
+    "filterType": "ປະເພດ IFC",
+    "allTypes": "ທຸກປະເພດ IFC",
+    "filterLink": "ລາຍການທີ່ເຊື່ອມໂຍງ",
+    "allLinks": "ເຊື່ອມໂຍງ ຫຼື ບໍ່",
+    "unlinkedCount": "ຍັງບໍ່ໄດ້ເຊື່ອມໂຍງ ({{n}})",
+    "clearFilters": "ລ້າງຕົວກອງ",
+    "goToItem": "ໄປທີ່ {{item}} ໃນການປະເມີນ",
+    "itemWithoutNumber": "ລາຍການບໍ່ມີເລກ"
   },
   "ifcxFolder": {
     "rootFolder": "/ (ໂຟນເດີຫຼັກ)",

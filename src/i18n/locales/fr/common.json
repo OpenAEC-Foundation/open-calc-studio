@@ -232,7 +232,15 @@
     "clearSelection": "Effacer la sélection",
     "shown": "{{from}}–{{to}} sur {{count}} résultats · {{total}} éléments du modèle",
     "previousPage": "Page précédente",
-    "nextPage": "Page suivante"
+    "nextPage": "Page suivante",
+    "filterType": "Type IFC",
+    "allTypes": "Tous les types IFC",
+    "filterLink": "Ligne liée",
+    "allLinks": "Liés ou non",
+    "unlinkedCount": "Pas encore liés ({{n}})",
+    "clearFilters": "Effacer les filtres",
+    "goToItem": "Aller à {{item}} dans le devis",
+    "itemWithoutNumber": "Ligne sans numéro"
   },
   "ifcxFolder": {
     "rootFolder": "/ (dossier racine)",

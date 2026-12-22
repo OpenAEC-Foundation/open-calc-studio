@@ -232,7 +232,15 @@
     "clearSelection": "Снять выделение",
     "shown": "{{from}}–{{to}} из {{count}} результатов · элементов модели: {{total}}",
     "previousPage": "Предыдущая страница",
-    "nextPage": "Следующая страница"
+    "nextPage": "Следующая страница",
+    "filterType": "Тип IFC",
+    "allTypes": "Все типы IFC",
+    "filterLink": "Связанная позиция",
+    "allLinks": "Связанные или нет",
+    "unlinkedCount": "Ещё не связаны ({{n}})",
+    "clearFilters": "Сбросить фильтры",
+    "goToItem": "Перейти к {{item}} в смете",
+    "itemWithoutNumber": "Позиция без номера"
   },
   "ifcxFolder": {
     "rootFolder": "/ (корневая папка)",

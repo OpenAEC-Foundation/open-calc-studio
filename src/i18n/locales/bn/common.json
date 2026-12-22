@@ -232,7 +232,15 @@
     "clearSelection": "নির্বাচন বাতিল",
     "shown": "{{count}} ফলাফলের {{from}}–{{to}} · {{total}} মডেল এলিমেন্ট",
     "previousPage": "আগের পৃষ্ঠা",
-    "nextPage": "পরের পৃষ্ঠা"
+    "nextPage": "পরের পৃষ্ঠা",
+    "filterType": "IFC ধরন",
+    "allTypes": "সব IFC ধরন",
+    "filterLink": "সংযুক্ত সারি",
+    "allLinks": "সংযুক্ত বা না",
+    "unlinkedCount": "এখনও সংযুক্ত নয় ({{n}})",
+    "clearFilters": "ফিল্টার মুছুন",
+    "goToItem": "প্রাক্কলনে {{item}}-এ যান",
+    "itemWithoutNumber": "নম্বরহীন সারি"
   },
   "ifcxFolder": {
     "rootFolder": "/ (মূল ফোল্ডার)",

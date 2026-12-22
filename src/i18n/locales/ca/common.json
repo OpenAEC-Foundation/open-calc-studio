@@ -232,7 +232,15 @@
     "clearSelection": "Esborra la selecció",
     "shown": "{{from}}–{{to}} de {{count}} resultats · {{total}} elements del model",
     "previousPage": "Pàgina anterior",
-    "nextPage": "Pàgina següent"
+    "nextPage": "Pàgina següent",
+    "filterType": "Tipus IFC",
+    "allTypes": "Tots els tipus IFC",
+    "filterLink": "Partida vinculada",
+    "allLinks": "Vinculats o no",
+    "unlinkedCount": "Encara sense vincular ({{n}})",
+    "clearFilters": "Treure filtres",
+    "goToItem": "Anar a {{item}} al pressupost",
+    "itemWithoutNumber": "Partida sense número"
   },
   "ifcxFolder": {
     "rootFolder": "/ (carpeta arrel)",

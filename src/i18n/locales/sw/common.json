@@ -232,7 +232,15 @@
     "clearSelection": "Futa uteuzi",
     "shown": "{{from}}–{{to}} kati ya matokeo {{count}} · elementi {{total}} za modeli",
     "previousPage": "Ukurasa uliotangulia",
-    "nextPage": "Ukurasa unaofuata"
+    "nextPage": "Ukurasa unaofuata",
+    "filterType": "Aina ya IFC",
+    "allTypes": "Aina zote za IFC",
+    "filterLink": "Mstari uliounganishwa",
+    "allLinks": "Imeunganishwa au la",
+    "unlinkedCount": "Bado haijaunganishwa ({{n}})",
+    "clearFilters": "Futa vichujio",
+    "goToItem": "Nenda kwa {{item}} kwenye makadirio",
+    "itemWithoutNumber": "Mstari bila nambari"
   },
   "ifcxFolder": {
     "rootFolder": "/ (folda kuu)",

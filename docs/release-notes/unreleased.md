@@ -4,6 +4,10 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
 
 ## Nog niet uitgebracht
 
+- **IFC-elementen filteren op type en koppeling** (#161, idee van Juan): in 3D &
+  Begroting kies je een IFC-type of "Nog niet gekoppeld"; het model toont dan alleen
+  die elementen. Achter elk element staat het nummer van de regel die zijn hoeveelheid
+  gebruikt; klik erop om naar die regel te gaan. Zoeken vindt ook `#id` en GlobalId.
 - **Andere programma's hebben een sleutel nodig** (#236): een AI-assistent of
   script dat met de open app werkt, moet nu een sleutel laten zien die bij elke
   start nieuw is. De MCP-server zoekt de

@@ -296,7 +296,15 @@
     "clearSelection": "Clear selection",
     "shown": "{{from}}–{{to}} of {{count}} results · {{total}} model elements",
     "previousPage": "Previous page",
-    "nextPage": "Next page"
+    "nextPage": "Next page",
+    "filterType": "IFC type",
+    "allTypes": "All IFC types",
+    "filterLink": "Linked row",
+    "allLinks": "Linked or not",
+    "unlinkedCount": "Not linked yet ({{n}})",
+    "clearFilters": "Clear filters",
+    "goToItem": "Go to {{item}} in the estimate",
+    "itemWithoutNumber": "Row without number"
   },
   "ifcxFolder": {
     "rootFolder": "/ (root folder)",
