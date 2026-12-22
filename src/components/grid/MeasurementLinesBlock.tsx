@@ -1,5 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
+import { QuantityPicker } from '@/components/common/QuantityPicker';
+import { canLinkLine, defaultLinkField, linkBadge, linkLine, linkSource, unlinkLine } from '@/services/measurement/measurementLineLinks';
+import { copyMeasurementLines, isMeasurementClipText, measurementClip } from '@/services/measurement/measurementClipboard';
+import { pasteMeasurementClip } from '@/services/measurement/measurementPaste';
+import { resolveQuantityOrigin } from '@/services/quantity/quantityOrigin';
+import { createPdfQuantityResolver } from '@/services/pdf/pdfWorkspace';
+import { openLinkSource } from '@/services/quantity/quantitySourceActions';
 import { useAppStore } from '@/state/appStore';
 import { parseNumericInput } from '@/utils/numericInput';
 import { decimalSeparator, formatDecimals, formatNumberForEdit } from '@/utils/formatting';
@@ -53,7 +61,7 @@ import {
   type ReferenceField,
 } from '@/services/measurement/measurementRefs';
 import type { TFunction } from 'i18next';
-import type { CostItem, MeasurementCell, MeasurementColumn, MeasurementColumnKey, MeasurementLine } from '@/types/costModel';
+import type { CostItem, MeasurementCell, MeasurementColumn, MeasurementColumnKey, MeasurementField, MeasurementLine, SubSheet } from '@/types/costModel';
 
 /**
  * Meetregels onder een post (#96): een ingesprongen tabelletje met
@@ -132,6 +140,8 @@ function numberFormats(decimals: number) {
 type CommitResult = 'none' | 'ok' | 'refused';
 
 const NO_ITEMS: CostItem[] = [];
+const NO_SHEETS: SubSheet[] = [];
+const NO_QUANTITIES: never[] = [];
 const EMPTY_SET: ReadonlySet<string> = new Set();
 const sameSet = (a: ReadonlySet<string>, b: ReadonlySet<string>) => a.size === b.size && [...a].every((k) => b.has(k));
 
@@ -323,6 +333,84 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
     else addLine(field);
   };
 
+  // --- Regels kiezen, kopiëren en plakken (#161): Ctrl+klik kiest een regel erbij, Shift+klik een reeks.
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [chosen, setChosen] = useState<readonly string[]>([]);
+  const anchor = useRef<string | null>(null);
+  const chosenSet = new Set(chosen);
+  const chooseLine = (e: React.MouseEvent, lineId: string) => {
+    if (e.button !== 0) return;
+    if (!(e.ctrlKey || e.metaKey || e.shiftKey)) {
+      if (chosen.length > 0) setChosen([]);
+      anchor.current = lineId;
+      return;
+    }
+    // Kiezen, geen vak bewerken; de toetsen (Ctrl+C) gaan daarna naar het tabelletje.
+    e.preventDefault();
+    rootRef.current?.focus({ preventScroll: true });
+    const ids = current().map((l) => l.id);
+    if (e.shiftKey && anchor.current && ids.includes(anchor.current)) {
+      const a = ids.indexOf(anchor.current), b = ids.indexOf(lineId);
+      setChosen(ids.slice(Math.min(a, b), Math.max(a, b) + 1));
+      return;
+    }
+    setChosen((prev) => (prev.includes(lineId) ? prev.filter((id) => id !== lineId) : [...prev, lineId]));
+    anchor.current = lineId;
+  };
+  /** De regels waar een opdracht op deze regel voor geldt: de gekozen regels als hij erbij hoort, anders alleen hij. */
+  const linesFor = (lineId: string): readonly string[] => (chosenSet.has(lineId) ? chosen : [lineId]);
+  const copyLines = (ids: readonly string[]): string | null => {
+    const live = useAppStore.getState().items.find((i) => i.id === item.id);
+    return live ? copyMeasurementLines(live, ids, decimals) : null;
+  };
+  /** Regels van het klembord van de app na regel `afterId` (zonder: achteraan); de geplakte regels zijn daarna gekozen. */
+  const pasteLines = (afterId?: string) => {
+    const live = useAppStore.getState().items.find((i) => i.id === item.id);
+    if (!measurementClip() || !live) return;
+    if ((live.excelLink || live.quantityLink) && !window.confirm(t('grid:measurement.dropLinkConfirm'))) return;
+    const result = pasteMeasurementClip(item.id, t('grid:measurement.pasteLinesUndo'), afterId);
+    if (!result) return;
+    setChosen(result.pastedIds);
+    const parts: string[] = [];
+    if (result.frozen) parts.push(t('grid:measurement.pasteFrozenRefs'));
+    if (result.droppedColumns) parts.push(t('grid:measurement.pasteDroppedColumns'));
+    setPasteNotice(parts.length > 0 ? { text: parts.join(' · '), lines: current() } : null);
+  };
+
+  // --- Bron per regel (#161): een vak van de regel volgt een PDF-meting, een IFC-hoeveelheid of een cel.
+  const hasLinks = lines.some((l) => l.link);
+  const linkSheets = useAppStore((s) => (hasLinks ? s.subSheets : NO_SHEETS));
+  const linkIfc = useAppStore((s) => (hasLinks ? s.ifcQuantities : NO_QUANTITIES));
+  const linkSchedule = useAppStore((s) => (hasLinks ? s.schedule : undefined));
+  const pdfResolver = useMemo(() => createPdfQuantityResolver(linkSchedule?.pdfWorkspace), [linkSchedule?.pdfWorkspace]);
+  const linkOrigin = (line: MeasurementLine) => (line.link && linkSchedule
+    ? resolveQuantityOrigin(linkSource(line.link), { schedule: linkSchedule, subSheets: linkSheets, ifcQuantities: linkIfc, pdfResolver })
+    : null);
+  const [menu, setMenu] = useState<{ x: number; y: number; lineId: string; field?: MeasurementField } | null>(null);
+  const [linkTarget, setLinkTarget] = useState<{ lineId: string; field?: MeasurementField } | null>(null);
+  const openMenu = (e: React.MouseEvent, line: MeasurementLine) => {
+    // Rechtsklik in geselecteerde tekst: het gewone menu van het vak (kopiëren, plakken).
+    const target = e.target as HTMLElement;
+    if (target instanceof HTMLInputElement && target.selectionStart !== target.selectionEnd) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const cell = target.closest<HTMLElement>('[data-ml]')?.dataset.ml?.split(':').pop();
+    if (!chosenSet.has(line.id)) setChosen([line.id]);
+    setMenu({ x: e.clientX, y: e.clientY, lineId: line.id, field: MEASUREMENT_FIELDS.find((f) => f === cell) });
+  };
+  const applyLink = (lineId: string, field: MeasurementField | undefined, link: import('@/types/costModel').QuantityLink, value: number) => {
+    const live = current();
+    if (!live.some((l) => l.id === lineId && canLinkLine(l))) return;
+    commit(live.map((l) => (l.id === lineId ? linkLine(l, link, value, field ?? defaultLinkField(link)) : l)), t('grid:measurement.linkUndo'));
+  };
+  const removeLink = (lineId: string) => {
+    commit(current().map((l) => (l.id === lineId ? unlinkLine(l) : l)), t('grid:measurement.unlinkUndo'));
+  };
+  const goToSource = (line: MeasurementLine) => {
+    if (!line.link) return;
+    openLinkSource(linkSource(line.link)).catch((error: unknown) => refuseInput(error instanceof Error ? error.message : String(error)));
+  };
+
   /**
    * Een blok cellen uit Excel geplakt in een vak: regels vanaf deze regel en
    * kolommen vanaf dit vak, in één undo-stap. Een gekoppelde hoeveelheid
@@ -332,6 +420,8 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
    * decimaalteken.
    */
   const pasteBlock = (lineId: string, field: 'description' | MeasurementCell, text: string) => {
+    // Net gekopieerde meetregels (#161): uit de app, met formules en koppelingen, onder deze regel.
+    if (isMeasurementClipText(text)) { pasteLines(lineId); return; }
     const lines = current();
     const index = lines.findIndex((l) => l.id === lineId);
     if (index < 0) return;
@@ -368,6 +458,30 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
   const onKeyDown = (e: React.KeyboardEvent) => {
     const ctrl = e.ctrlKey || e.metaKey;
     const key = e.key.toLowerCase();
+    // Gekozen regels (#161): Ctrl+C kopieert ze, tenzij er tekst in een vak geselecteerd is.
+    const target = e.target;
+    const textSelected = target instanceof HTMLInputElement && target.selectionStart !== target.selectionEnd;
+    // Menu en koppelvenster staan in een portal: hun toetsen komen hier ook langs, maar horen er niet bij.
+    const inBlock = target instanceof Node && !!rootRef.current?.contains(target);
+    if (ctrl && !e.altKey && !e.shiftKey && key === 'c' && chosen.length > 0 && !textSelected && inBlock) {
+      e.preventDefault();
+      e.stopPropagation();
+      const text = copyLines(chosen);
+      if (text) void navigator.clipboard?.writeText(text).catch(() => undefined);
+      return;
+    }
+    // Ctrl+V op het tabelletje zelf (niet in een vak): onder de laatst gekozen regel.
+    if (ctrl && !e.altKey && !e.shiftKey && key === 'v' && target === e.currentTarget && measurementClip()) {
+      e.preventDefault();
+      e.stopPropagation();
+      pasteLines(chosen[chosen.length - 1]);
+      return;
+    }
+    if (key === 'escape' && target === e.currentTarget && chosen.length > 0) {
+      e.stopPropagation();
+      setChosen([]);
+      return;
+    }
     if (ctrl && (key === 'z' || key === 'y')) {
       e.preventDefault();
       e.stopPropagation();
@@ -623,6 +737,8 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
 
   return (
     <div
+      ref={rootRef}
+      tabIndex={-1}
       className={`measurement-block${collapsed ? ' measurement-collapsed' : ''}`}
       data-help-topic="measurement"
       data-measurement-post={item.id}
@@ -690,10 +806,30 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
       {lines.map((line, index) => (
         <div
           key={line.id}
-          className={`measurement-row${line.subtotal ? ' measurement-subtotal' : ''}${lineValue(line, decimals) < 0 ? ' measurement-negative' : ''}`}
+          className={`measurement-row${line.subtotal ? ' measurement-subtotal' : ''}${lineValue(line, decimals) < 0 ? ' measurement-negative' : ''}${chosenSet.has(line.id) ? ' measurement-row-chosen' : ''}`}
           style={{ gridTemplateColumns: columnsTemplate }}
+          aria-selected={chosenSet.has(line.id) || undefined}
+          onMouseDown={(e) => chooseLine(e, line.id)}
+          onContextMenu={(e) => openMenu(e, line)}
         >
           <span className="measurement-desc">
+            {line.link && (() => {
+              // Bron van de regel (#161): klikken opent hem; is hij weg, dan staat het laatste getal er nog.
+              const origin = linkOrigin(line);
+              const source = origin ? [origin.sources[0]?.name, origin.label].filter(Boolean).join(' · ') : '';
+              const title = origin
+                ? t('grid:measurement.linkedHint', { field: cellLabel(line.link.field), source })
+                : t('grid:measurement.sourceMissing');
+              return (
+                <button
+                  type="button"
+                  className={`measurement-source${origin ? '' : ' measurement-source-missing'}`}
+                  title={title}
+                  aria-label={title}
+                  onClick={() => goToSource(line)}
+                >{origin ? '' : '⚠ '}{linkBadge(line.link)}</button>
+              );
+            })()}
             {/* Vorm (#132) of, bij een eigen formule, de formule als knopje. */}
             {!line.subtotal && (!line.expression || shapeOfLine(line)) && (
               <MeasurementShapeMenu
@@ -772,6 +908,17 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
             }
             // Bij een vorm: vakken die niet meetellen zijn vaag, bij ronde vormen is de lengte de diameter.
             // Een eigen kolom telt bij een vorm altijd mee (hij vermenigvuldigt de uitkomst).
+            // Het vak met de bron (#161): het getal komt uit de tekening of het werkblad.
+            if (line.link?.field === field) {
+              return (
+                <span
+                  key={field}
+                  className="num measurement-linked"
+                  data-ml={`${item.id}:${line.id}:${field}`}
+                  title={t('grid:measurement.linkedCellHint', { badge: linkBadge(line.link) })}
+                >{field === 'count' ? fmtCount(line[field]) : fmt(line[field])}</span>
+              );
+            }
             const shape = shapeOfLine(line);
             const unused = !!shape && !isMeasurementColumnKey(field) && !shape.fields.includes(field);
             const diameter = !!shape?.diameter && field === 'length';
@@ -837,6 +984,41 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
           >×</button>
         </div>
       ))}
+      {menu && (() => {
+        const line = lines.find((l) => l.id === menu.lineId);
+        if (!line) return null;
+        const ids = linesFor(line.id);
+        const field = menu.field ?? (line.link ? line.link.field : undefined);
+        return (
+          <LineMenu
+            x={menu.x}
+            y={menu.y}
+            onClose={() => setMenu(null)}
+            entries={[
+              { label: t('grid:measurement.copyLines', { count: ids.length }), action: () => {
+                const text = copyLines(ids);
+                if (text) void navigator.clipboard?.writeText(text).catch(() => undefined);
+              } },
+              { label: t('grid:measurement.pasteLinesBelow'), disabled: !measurementClip(), action: () => pasteLines(line.id) },
+              ...(canLinkLine(line) ? [
+                null,
+                { label: field ? t('grid:measurement.linkSource', { field: cellLabel(field) }) : t('grid:measurement.linkSourceAny'), action: () => setLinkTarget({ lineId: line.id, field }) },
+              ] : []),
+              ...(line.link ? [
+                { label: t('grid:measurement.openSource'), action: () => goToSource(line) },
+                { label: t('grid:measurement.unlinkSource'), action: () => removeLink(line.id) },
+              ] : []),
+            ]}
+          />
+        );
+      })()}
+      {linkTarget && createPortal(
+        <QuantityPicker
+          onClose={() => setLinkTarget(null)}
+          onPick={(link, value) => applyLink(linkTarget.lineId, linkTarget.field, link, value)}
+        />,
+        document.body,
+      )}
       <div className="measurement-row measurement-foot" style={{ gridTemplateColumns: columnsTemplate }}>
         {/* Een melding na plakken krijgt de breedte tot het totaal, tenzij de
             waarschuwing hoeveelheid ≠ som daar staat. */}
@@ -1312,5 +1494,65 @@ const NumberCell: React.FC<CellProps & {
         }
       }}
     />
+  );
+};
+
+/**
+ * Menu bij een meetregel (#161): kopiëren, plakken en de bron. Zelfde opmaak
+ * als het menu van het grid; Esc of een klik ernaast sluit het.
+ */
+const LineMenu: React.FC<{
+  x: number;
+  y: number;
+  /** `null` is een scheidingslijn. */
+  entries: ({ label: string; action: () => void; disabled?: boolean } | null)[];
+  onClose: () => void;
+}> = ({ x, y, entries, onClose }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState({ left: x, top: y });
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+  useEffect(() => {
+    const close = () => closeRef.current();
+    const el = ref.current;
+    if (el) {
+      const r = el.getBoundingClientRect();
+      setPos({ left: Math.max(0, Math.min(x, window.innerWidth - r.width - 8)), top: Math.max(0, Math.min(y, window.innerHeight - r.height - 8)) });
+      el.querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus();
+    }
+    const outside = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) close(); };
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+    document.addEventListener('mousedown', outside, true);
+    document.addEventListener('keydown', key, true);
+    window.addEventListener('blur', close);
+    return () => {
+      document.removeEventListener('mousedown', outside, true);
+      document.removeEventListener('keydown', key, true);
+      window.removeEventListener('blur', close);
+    };
+  }, [x, y]);
+  return createPortal(
+    <div
+      ref={ref}
+      className="grid-context-menu"
+      role="menu"
+      style={{ position: 'fixed', left: pos.left, top: pos.top }}
+      onMouseDown={(e) => e.stopPropagation()}
+      onContextMenu={(e) => e.preventDefault()}
+    >
+      {entries.map((entry, i) => (entry === null
+        ? <div key={i} className="grid-context-menu-separator" role="separator" />
+        : (
+          <button
+            key={i}
+            type="button"
+            role="menuitem"
+            className="grid-context-menu-item"
+            disabled={entry.disabled}
+            onClick={() => { onClose(); entry.action(); }}
+          >{entry.label}</button>
+        )))}
+    </div>,
+    document.body,
   );
 };

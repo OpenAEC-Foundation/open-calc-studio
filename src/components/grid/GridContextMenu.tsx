@@ -6,6 +6,8 @@ import { copyItemsToExcel } from '@/services/clipboard/excelClipboard';
 import { isFooterRow } from '@/services/grid/gridRows';
 import { canHaveMeasurementLines, hasMeasurementLines } from '@/services/measurement/measurementLines';
 import { MEASUREMENT_VIEWS } from './MeasurementLinesBlock';
+import { measurementClip } from '@/services/measurement/measurementClipboard';
+import { pasteMeasurementClip } from '@/services/measurement/measurementPaste';
 import { reducedRateUnavailable } from '@/services/project/projectCountry';
 import { countryName } from '@/utils/countries';
 import { assignBranch } from '@/services/grid/branchAssignment';
@@ -190,6 +192,12 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
     run('row.setMeasurementLines', { id: item.id, lines: [qty !== 0 ? { count: qty } : {}] }, t('grid:undo.measurementLines'));
     if (item.isCollapsed) void runCommand('row.setCollapsed', { id: item.id, on: false });
   };
+  // Gekopieerde meetregels (#161) achteraan bij deze post.
+  const handlePasteMeasurementLines = () => {
+    onClose();
+    if ((item.excelLink || item.quantityLink) && !window.confirm(t('grid:measurement.dropLinkConfirm'))) return;
+    pasteMeasurementClip(item.id, t('grid:measurement.pasteLinesUndo'));
+  };
   const handleRemoveMeasurementLines = () => {
     if (!window.confirm(t('grid:measurement.removeConfirm'))) return;
     run('row.setMeasurementLines', { id: item.id, lines: [] }, t('grid:undo.measurementLines'));
@@ -262,6 +270,7 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
       hasMeasurementLines(item)
         ? { label: t('grid:measurement.removeLines'), action: handleRemoveMeasurementLines }
         : { label: t('grid:measurement.addLines'), action: handleAddMeasurementLines },
+      ...(measurementClip() ? [{ label: t('grid:measurement.pasteLines'), action: handlePasteMeasurementLines }] : []),
     ] : []),
     ...(canSetBtw ? [
       { label: '-' },

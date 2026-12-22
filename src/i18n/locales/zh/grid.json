@@ -374,6 +374,21 @@
       "cylinderMantle": "圆柱侧面",
       "cone": "圆锥",
       "sphere": "球"
-    }
+    },
+    "copyLines": "复制行 ({{count}})",
+    "pasteLinesBelow": "在下方粘贴已复制的行",
+    "pasteLines": "粘贴计量行",
+    "pasteLinesUndo": "粘贴计量行",
+    "pasteFrozenRefs": "某公式引用了未复制的行；该值现在是固定数字。",
+    "pasteDroppedColumns": "已省略不再适合此项目的自定义列中的值。",
+    "linkSource": "将{{field}}链接到图纸、模型或工作表…",
+    "linkSourceAny": "链接到图纸、模型或工作表…",
+    "openSource": "转到来源",
+    "unlinkSource": "移除链接（保留数值）",
+    "linkUndo": "链接计量行",
+    "unlinkUndo": "移除计量行的链接",
+    "linkedHint": "{{field}}来自 {{source}}。点击打开来源。",
+    "linkedCellHint": "此数值来自来源（{{badge}}）。要输入数值，请先移除链接（右键）。",
+    "sourceMissing": "已找不到来源。保留最后的数值。"
   }
 }

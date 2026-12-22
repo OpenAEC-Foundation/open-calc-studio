@@ -1971,6 +1971,193 @@
                               },
                               "surcharge": {
                                 "type": "number"
+                              },
+                              "link": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "source": {
+                                        "enum": [
+                                          "spreadsheet"
+                                        ]
+                                      },
+                                      "sheetId": {
+                                        "type": "string"
+                                      },
+                                      "cellRef": {
+                                        "type": "string"
+                                      },
+                                      "field": {
+                                        "anyOf": [
+                                          {
+                                            "enum": [
+                                              "length"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              "count"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              "width"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              "height"
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "source",
+                                      "sheetId",
+                                      "cellRef",
+                                      "field"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "source": {
+                                        "enum": [
+                                          "pdf"
+                                        ]
+                                      },
+                                      "measurementId": {
+                                        "type": "string"
+                                      },
+                                      "kind": {
+                                        "anyOf": [
+                                          {
+                                            "enum": [
+                                              "length"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              "area"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              "sum-length"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              "sum-area"
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      "field": {
+                                        "anyOf": [
+                                          {
+                                            "enum": [
+                                              "length"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              "count"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              "width"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              "height"
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "source",
+                                      "measurementId",
+                                      "kind",
+                                      "field"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "source": {
+                                        "enum": [
+                                          "ifc"
+                                        ]
+                                      },
+                                      "fragmentId": {
+                                        "type": "string"
+                                      },
+                                      "quantity": {
+                                        "anyOf": [
+                                          {
+                                            "enum": [
+                                              "length"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              "area"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              "volume"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              "count"
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      "field": {
+                                        "anyOf": [
+                                          {
+                                            "enum": [
+                                              "length"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              "count"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              "width"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              "height"
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "source",
+                                      "fragmentId",
+                                      "quantity",
+                                      "field"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ]
                               }
                             },
                             "required": [
@@ -4597,6 +4784,193 @@
                       },
                       "surcharge": {
                         "type": "number"
+                      },
+                      "link": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "source": {
+                                "enum": [
+                                  "spreadsheet"
+                                ]
+                              },
+                              "sheetId": {
+                                "type": "string"
+                              },
+                              "cellRef": {
+                                "type": "string"
+                              },
+                              "field": {
+                                "anyOf": [
+                                  {
+                                    "enum": [
+                                      "length"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "count"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "width"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "height"
+                                    ]
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "source",
+                              "sheetId",
+                              "cellRef",
+                              "field"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "source": {
+                                "enum": [
+                                  "pdf"
+                                ]
+                              },
+                              "measurementId": {
+                                "type": "string"
+                              },
+                              "kind": {
+                                "anyOf": [
+                                  {
+                                    "enum": [
+                                      "length"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "area"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "sum-length"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "sum-area"
+                                    ]
+                                  }
+                                ]
+                              },
+                              "field": {
+                                "anyOf": [
+                                  {
+                                    "enum": [
+                                      "length"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "count"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "width"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "height"
+                                    ]
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "source",
+                              "measurementId",
+                              "kind",
+                              "field"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "source": {
+                                "enum": [
+                                  "ifc"
+                                ]
+                              },
+                              "fragmentId": {
+                                "type": "string"
+                              },
+                              "quantity": {
+                                "anyOf": [
+                                  {
+                                    "enum": [
+                                      "length"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "area"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "volume"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "count"
+                                    ]
+                                  }
+                                ]
+                              },
+                              "field": {
+                                "anyOf": [
+                                  {
+                                    "enum": [
+                                      "length"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "count"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "width"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "height"
+                                    ]
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "source",
+                              "fragmentId",
+                              "quantity",
+                              "field"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
                       }
                     },
                     "required": [
@@ -5438,6 +5812,193 @@
                     },
                     "surcharge": {
                       "type": "number"
+                    },
+                    "link": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "source": {
+                              "enum": [
+                                "spreadsheet"
+                              ]
+                            },
+                            "sheetId": {
+                              "type": "string"
+                            },
+                            "cellRef": {
+                              "type": "string"
+                            },
+                            "field": {
+                              "anyOf": [
+                                {
+                                  "enum": [
+                                    "length"
+                                  ]
+                                },
+                                {
+                                  "enum": [
+                                    "count"
+                                  ]
+                                },
+                                {
+                                  "enum": [
+                                    "width"
+                                  ]
+                                },
+                                {
+                                  "enum": [
+                                    "height"
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "source",
+                            "sheetId",
+                            "cellRef",
+                            "field"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "source": {
+                              "enum": [
+                                "pdf"
+                              ]
+                            },
+                            "measurementId": {
+                              "type": "string"
+                            },
+                            "kind": {
+                              "anyOf": [
+                                {
+                                  "enum": [
+                                    "length"
+                                  ]
+                                },
+                                {
+                                  "enum": [
+                                    "area"
+                                  ]
+                                },
+                                {
+                                  "enum": [
+                                    "sum-length"
+                                  ]
+                                },
+                                {
+                                  "enum": [
+                                    "sum-area"
+                                  ]
+                                }
+                              ]
+                            },
+                            "field": {
+                              "anyOf": [
+                                {
+                                  "enum": [
+                                    "length"
+                                  ]
+                                },
+                                {
+                                  "enum": [
+                                    "count"
+                                  ]
+                                },
+                                {
+                                  "enum": [
+                                    "width"
+                                  ]
+                                },
+                                {
+                                  "enum": [
+                                    "height"
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "source",
+                            "measurementId",
+                            "kind",
+                            "field"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "source": {
+                              "enum": [
+                                "ifc"
+                              ]
+                            },
+                            "fragmentId": {
+                              "type": "string"
+                            },
+                            "quantity": {
+                              "anyOf": [
+                                {
+                                  "enum": [
+                                    "length"
+                                  ]
+                                },
+                                {
+                                  "enum": [
+                                    "area"
+                                  ]
+                                },
+                                {
+                                  "enum": [
+                                    "volume"
+                                  ]
+                                },
+                                {
+                                  "enum": [
+                                    "count"
+                                  ]
+                                }
+                              ]
+                            },
+                            "field": {
+                              "anyOf": [
+                                {
+                                  "enum": [
+                                    "length"
+                                  ]
+                                },
+                                {
+                                  "enum": [
+                                    "count"
+                                  ]
+                                },
+                                {
+                                  "enum": [
+                                    "width"
+                                  ]
+                                },
+                                {
+                                  "enum": [
+                                    "height"
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "source",
+                            "fragmentId",
+                            "quantity",
+                            "field"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
                     }
                   },
                   "required": [
@@ -7290,6 +7851,193 @@
                       },
                       "surcharge": {
                         "type": "number"
+                      },
+                      "link": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "source": {
+                                "enum": [
+                                  "spreadsheet"
+                                ]
+                              },
+                              "sheetId": {
+                                "type": "string"
+                              },
+                              "cellRef": {
+                                "type": "string"
+                              },
+                              "field": {
+                                "anyOf": [
+                                  {
+                                    "enum": [
+                                      "length"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "count"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "width"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "height"
+                                    ]
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "source",
+                              "sheetId",
+                              "cellRef",
+                              "field"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "source": {
+                                "enum": [
+                                  "pdf"
+                                ]
+                              },
+                              "measurementId": {
+                                "type": "string"
+                              },
+                              "kind": {
+                                "anyOf": [
+                                  {
+                                    "enum": [
+                                      "length"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "area"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "sum-length"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "sum-area"
+                                    ]
+                                  }
+                                ]
+                              },
+                              "field": {
+                                "anyOf": [
+                                  {
+                                    "enum": [
+                                      "length"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "count"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "width"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "height"
+                                    ]
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "source",
+                              "measurementId",
+                              "kind",
+                              "field"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "source": {
+                                "enum": [
+                                  "ifc"
+                                ]
+                              },
+                              "fragmentId": {
+                                "type": "string"
+                              },
+                              "quantity": {
+                                "anyOf": [
+                                  {
+                                    "enum": [
+                                      "length"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "area"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "volume"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "count"
+                                    ]
+                                  }
+                                ]
+                              },
+                              "field": {
+                                "anyOf": [
+                                  {
+                                    "enum": [
+                                      "length"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "count"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "width"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "height"
+                                    ]
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "source",
+                              "fragmentId",
+                              "quantity",
+                              "field"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
                       }
                     },
                     "required": [
@@ -9631,6 +10379,193 @@
                       },
                       "surcharge": {
                         "type": "number"
+                      },
+                      "link": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "source": {
+                                "enum": [
+                                  "spreadsheet"
+                                ]
+                              },
+                              "sheetId": {
+                                "type": "string"
+                              },
+                              "cellRef": {
+                                "type": "string"
+                              },
+                              "field": {
+                                "anyOf": [
+                                  {
+                                    "enum": [
+                                      "length"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "count"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "width"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "height"
+                                    ]
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "source",
+                              "sheetId",
+                              "cellRef",
+                              "field"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "source": {
+                                "enum": [
+                                  "pdf"
+                                ]
+                              },
+                              "measurementId": {
+                                "type": "string"
+                              },
+                              "kind": {
+                                "anyOf": [
+                                  {
+                                    "enum": [
+                                      "length"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "area"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "sum-length"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "sum-area"
+                                    ]
+                                  }
+                                ]
+                              },
+                              "field": {
+                                "anyOf": [
+                                  {
+                                    "enum": [
+                                      "length"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "count"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "width"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "height"
+                                    ]
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "source",
+                              "measurementId",
+                              "kind",
+                              "field"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "source": {
+                                "enum": [
+                                  "ifc"
+                                ]
+                              },
+                              "fragmentId": {
+                                "type": "string"
+                              },
+                              "quantity": {
+                                "anyOf": [
+                                  {
+                                    "enum": [
+                                      "length"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "area"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "volume"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "count"
+                                    ]
+                                  }
+                                ]
+                              },
+                              "field": {
+                                "anyOf": [
+                                  {
+                                    "enum": [
+                                      "length"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "count"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "width"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "height"
+                                    ]
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "source",
+                              "fragmentId",
+                              "quantity",
+                              "field"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
                       }
                     },
                     "required": [
@@ -10966,6 +11901,193 @@
                       },
                       "surcharge": {
                         "type": "number"
+                      },
+                      "link": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "source": {
+                                "enum": [
+                                  "spreadsheet"
+                                ]
+                              },
+                              "sheetId": {
+                                "type": "string"
+                              },
+                              "cellRef": {
+                                "type": "string"
+                              },
+                              "field": {
+                                "anyOf": [
+                                  {
+                                    "enum": [
+                                      "length"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "count"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "width"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "height"
+                                    ]
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "source",
+                              "sheetId",
+                              "cellRef",
+                              "field"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "source": {
+                                "enum": [
+                                  "pdf"
+                                ]
+                              },
+                              "measurementId": {
+                                "type": "string"
+                              },
+                              "kind": {
+                                "anyOf": [
+                                  {
+                                    "enum": [
+                                      "length"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "area"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "sum-length"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "sum-area"
+                                    ]
+                                  }
+                                ]
+                              },
+                              "field": {
+                                "anyOf": [
+                                  {
+                                    "enum": [
+                                      "length"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "count"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "width"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "height"
+                                    ]
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "source",
+                              "measurementId",
+                              "kind",
+                              "field"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "source": {
+                                "enum": [
+                                  "ifc"
+                                ]
+                              },
+                              "fragmentId": {
+                                "type": "string"
+                              },
+                              "quantity": {
+                                "anyOf": [
+                                  {
+                                    "enum": [
+                                      "length"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "area"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "volume"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "count"
+                                    ]
+                                  }
+                                ]
+                              },
+                              "field": {
+                                "anyOf": [
+                                  {
+                                    "enum": [
+                                      "length"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "count"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "width"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "height"
+                                    ]
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "source",
+                              "fragmentId",
+                              "quantity",
+                              "field"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
                       }
                     },
                     "required": [
@@ -15147,6 +16269,193 @@
                           },
                           "surcharge": {
                             "type": "number"
+                          },
+                          "link": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "source": {
+                                    "enum": [
+                                      "spreadsheet"
+                                    ]
+                                  },
+                                  "sheetId": {
+                                    "type": "string"
+                                  },
+                                  "cellRef": {
+                                    "type": "string"
+                                  },
+                                  "field": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "length"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "count"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "width"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "height"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "source",
+                                  "sheetId",
+                                  "cellRef",
+                                  "field"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "source": {
+                                    "enum": [
+                                      "pdf"
+                                    ]
+                                  },
+                                  "measurementId": {
+                                    "type": "string"
+                                  },
+                                  "kind": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "length"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "area"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "sum-length"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "sum-area"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  "field": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "length"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "count"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "width"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "height"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "source",
+                                  "measurementId",
+                                  "kind",
+                                  "field"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "source": {
+                                    "enum": [
+                                      "ifc"
+                                    ]
+                                  },
+                                  "fragmentId": {
+                                    "type": "string"
+                                  },
+                                  "quantity": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "length"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "area"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "volume"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "count"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  "field": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "length"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "count"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "width"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "height"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "source",
+                                  "fragmentId",
+                                  "quantity",
+                                  "field"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
                           }
                         },
                         "required": [
@@ -16522,6 +17831,193 @@
                                   },
                                   "surcharge": {
                                     "type": "number"
+                                  },
+                                  "link": {
+                                    "anyOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "source": {
+                                            "enum": [
+                                              "spreadsheet"
+                                            ]
+                                          },
+                                          "sheetId": {
+                                            "type": "string"
+                                          },
+                                          "cellRef": {
+                                            "type": "string"
+                                          },
+                                          "field": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "width"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "height"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "source",
+                                          "sheetId",
+                                          "cellRef",
+                                          "field"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "source": {
+                                            "enum": [
+                                              "pdf"
+                                            ]
+                                          },
+                                          "measurementId": {
+                                            "type": "string"
+                                          },
+                                          "kind": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "area"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "sum-length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "sum-area"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          "field": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "width"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "height"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "source",
+                                          "measurementId",
+                                          "kind",
+                                          "field"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "source": {
+                                            "enum": [
+                                              "ifc"
+                                            ]
+                                          },
+                                          "fragmentId": {
+                                            "type": "string"
+                                          },
+                                          "quantity": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "area"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "volume"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          "field": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "width"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "height"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "source",
+                                          "fragmentId",
+                                          "quantity",
+                                          "field"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    ]
                                   }
                                 },
                                 "required": [
@@ -18998,6 +20494,193 @@
                           },
                           "surcharge": {
                             "type": "number"
+                          },
+                          "link": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "source": {
+                                    "enum": [
+                                      "spreadsheet"
+                                    ]
+                                  },
+                                  "sheetId": {
+                                    "type": "string"
+                                  },
+                                  "cellRef": {
+                                    "type": "string"
+                                  },
+                                  "field": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "length"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "count"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "width"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "height"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "source",
+                                  "sheetId",
+                                  "cellRef",
+                                  "field"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "source": {
+                                    "enum": [
+                                      "pdf"
+                                    ]
+                                  },
+                                  "measurementId": {
+                                    "type": "string"
+                                  },
+                                  "kind": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "length"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "area"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "sum-length"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "sum-area"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  "field": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "length"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "count"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "width"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "height"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "source",
+                                  "measurementId",
+                                  "kind",
+                                  "field"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "source": {
+                                    "enum": [
+                                      "ifc"
+                                    ]
+                                  },
+                                  "fragmentId": {
+                                    "type": "string"
+                                  },
+                                  "quantity": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "length"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "area"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "volume"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "count"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  "field": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "length"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "count"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "width"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "height"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "source",
+                                  "fragmentId",
+                                  "quantity",
+                                  "field"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
                           }
                         },
                         "required": [
@@ -20373,6 +22056,193 @@
                                   },
                                   "surcharge": {
                                     "type": "number"
+                                  },
+                                  "link": {
+                                    "anyOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "source": {
+                                            "enum": [
+                                              "spreadsheet"
+                                            ]
+                                          },
+                                          "sheetId": {
+                                            "type": "string"
+                                          },
+                                          "cellRef": {
+                                            "type": "string"
+                                          },
+                                          "field": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "width"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "height"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "source",
+                                          "sheetId",
+                                          "cellRef",
+                                          "field"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "source": {
+                                            "enum": [
+                                              "pdf"
+                                            ]
+                                          },
+                                          "measurementId": {
+                                            "type": "string"
+                                          },
+                                          "kind": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "area"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "sum-length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "sum-area"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          "field": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "width"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "height"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "source",
+                                          "measurementId",
+                                          "kind",
+                                          "field"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "source": {
+                                            "enum": [
+                                              "ifc"
+                                            ]
+                                          },
+                                          "fragmentId": {
+                                            "type": "string"
+                                          },
+                                          "quantity": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "area"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "volume"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          "field": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "width"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "height"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "source",
+                                          "fragmentId",
+                                          "quantity",
+                                          "field"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    ]
                                   }
                                 },
                                 "required": [
@@ -25052,6 +26922,193 @@
                                     },
                                     "surcharge": {
                                       "type": "number"
+                                    },
+                                    "link": {
+                                      "anyOf": [
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "source": {
+                                              "enum": [
+                                                "spreadsheet"
+                                              ]
+                                            },
+                                            "sheetId": {
+                                              "type": "string"
+                                            },
+                                            "cellRef": {
+                                              "type": "string"
+                                            },
+                                            "field": {
+                                              "anyOf": [
+                                                {
+                                                  "enum": [
+                                                    "length"
+                                                  ]
+                                                },
+                                                {
+                                                  "enum": [
+                                                    "count"
+                                                  ]
+                                                },
+                                                {
+                                                  "enum": [
+                                                    "width"
+                                                  ]
+                                                },
+                                                {
+                                                  "enum": [
+                                                    "height"
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          },
+                                          "required": [
+                                            "source",
+                                            "sheetId",
+                                            "cellRef",
+                                            "field"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "source": {
+                                              "enum": [
+                                                "pdf"
+                                              ]
+                                            },
+                                            "measurementId": {
+                                              "type": "string"
+                                            },
+                                            "kind": {
+                                              "anyOf": [
+                                                {
+                                                  "enum": [
+                                                    "length"
+                                                  ]
+                                                },
+                                                {
+                                                  "enum": [
+                                                    "area"
+                                                  ]
+                                                },
+                                                {
+                                                  "enum": [
+                                                    "sum-length"
+                                                  ]
+                                                },
+                                                {
+                                                  "enum": [
+                                                    "sum-area"
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            "field": {
+                                              "anyOf": [
+                                                {
+                                                  "enum": [
+                                                    "length"
+                                                  ]
+                                                },
+                                                {
+                                                  "enum": [
+                                                    "count"
+                                                  ]
+                                                },
+                                                {
+                                                  "enum": [
+                                                    "width"
+                                                  ]
+                                                },
+                                                {
+                                                  "enum": [
+                                                    "height"
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          },
+                                          "required": [
+                                            "source",
+                                            "measurementId",
+                                            "kind",
+                                            "field"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "source": {
+                                              "enum": [
+                                                "ifc"
+                                              ]
+                                            },
+                                            "fragmentId": {
+                                              "type": "string"
+                                            },
+                                            "quantity": {
+                                              "anyOf": [
+                                                {
+                                                  "enum": [
+                                                    "length"
+                                                  ]
+                                                },
+                                                {
+                                                  "enum": [
+                                                    "area"
+                                                  ]
+                                                },
+                                                {
+                                                  "enum": [
+                                                    "volume"
+                                                  ]
+                                                },
+                                                {
+                                                  "enum": [
+                                                    "count"
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            "field": {
+                                              "anyOf": [
+                                                {
+                                                  "enum": [
+                                                    "length"
+                                                  ]
+                                                },
+                                                {
+                                                  "enum": [
+                                                    "count"
+                                                  ]
+                                                },
+                                                {
+                                                  "enum": [
+                                                    "width"
+                                                  ]
+                                                },
+                                                {
+                                                  "enum": [
+                                                    "height"
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          },
+                                          "required": [
+                                            "source",
+                                            "fragmentId",
+                                            "quantity",
+                                            "field"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      ]
                                     }
                                   },
                                   "required": [
@@ -27448,6 +29505,193 @@
                             },
                             "surcharge": {
                               "type": "number"
+                            },
+                            "link": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "source": {
+                                      "enum": [
+                                        "spreadsheet"
+                                      ]
+                                    },
+                                    "sheetId": {
+                                      "type": "string"
+                                    },
+                                    "cellRef": {
+                                      "type": "string"
+                                    },
+                                    "field": {
+                                      "anyOf": [
+                                        {
+                                          "enum": [
+                                            "length"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
+                                            "count"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
+                                            "width"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
+                                            "height"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "source",
+                                    "sheetId",
+                                    "cellRef",
+                                    "field"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "source": {
+                                      "enum": [
+                                        "pdf"
+                                      ]
+                                    },
+                                    "measurementId": {
+                                      "type": "string"
+                                    },
+                                    "kind": {
+                                      "anyOf": [
+                                        {
+                                          "enum": [
+                                            "length"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
+                                            "area"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
+                                            "sum-length"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
+                                            "sum-area"
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    "field": {
+                                      "anyOf": [
+                                        {
+                                          "enum": [
+                                            "length"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
+                                            "count"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
+                                            "width"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
+                                            "height"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "source",
+                                    "measurementId",
+                                    "kind",
+                                    "field"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "source": {
+                                      "enum": [
+                                        "ifc"
+                                      ]
+                                    },
+                                    "fragmentId": {
+                                      "type": "string"
+                                    },
+                                    "quantity": {
+                                      "anyOf": [
+                                        {
+                                          "enum": [
+                                            "length"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
+                                            "area"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
+                                            "volume"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
+                                            "count"
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    "field": {
+                                      "anyOf": [
+                                        {
+                                          "enum": [
+                                            "length"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
+                                            "count"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
+                                            "width"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
+                                            "height"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "source",
+                                    "fragmentId",
+                                    "quantity",
+                                    "field"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              ]
                             }
                           },
                           "required": [
@@ -29872,6 +32116,193 @@
                           },
                           "surcharge": {
                             "type": "number"
+                          },
+                          "link": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "source": {
+                                    "enum": [
+                                      "spreadsheet"
+                                    ]
+                                  },
+                                  "sheetId": {
+                                    "type": "string"
+                                  },
+                                  "cellRef": {
+                                    "type": "string"
+                                  },
+                                  "field": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "length"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "count"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "width"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "height"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "source",
+                                  "sheetId",
+                                  "cellRef",
+                                  "field"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "source": {
+                                    "enum": [
+                                      "pdf"
+                                    ]
+                                  },
+                                  "measurementId": {
+                                    "type": "string"
+                                  },
+                                  "kind": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "length"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "area"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "sum-length"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "sum-area"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  "field": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "length"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "count"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "width"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "height"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "source",
+                                  "measurementId",
+                                  "kind",
+                                  "field"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "source": {
+                                    "enum": [
+                                      "ifc"
+                                    ]
+                                  },
+                                  "fragmentId": {
+                                    "type": "string"
+                                  },
+                                  "quantity": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "length"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "area"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "volume"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "count"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  "field": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "length"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "count"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "width"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "height"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "source",
+                                  "fragmentId",
+                                  "quantity",
+                                  "field"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
                           }
                         },
                         "required": [
@@ -31247,6 +33678,193 @@
                                   },
                                   "surcharge": {
                                     "type": "number"
+                                  },
+                                  "link": {
+                                    "anyOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "source": {
+                                            "enum": [
+                                              "spreadsheet"
+                                            ]
+                                          },
+                                          "sheetId": {
+                                            "type": "string"
+                                          },
+                                          "cellRef": {
+                                            "type": "string"
+                                          },
+                                          "field": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "width"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "height"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "source",
+                                          "sheetId",
+                                          "cellRef",
+                                          "field"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "source": {
+                                            "enum": [
+                                              "pdf"
+                                            ]
+                                          },
+                                          "measurementId": {
+                                            "type": "string"
+                                          },
+                                          "kind": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "area"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "sum-length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "sum-area"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          "field": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "width"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "height"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "source",
+                                          "measurementId",
+                                          "kind",
+                                          "field"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "source": {
+                                            "enum": [
+                                              "ifc"
+                                            ]
+                                          },
+                                          "fragmentId": {
+                                            "type": "string"
+                                          },
+                                          "quantity": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "area"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "volume"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          "field": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "width"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "height"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "source",
+                                          "fragmentId",
+                                          "quantity",
+                                          "field"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    ]
                                   }
                                 },
                                 "required": [
@@ -33792,6 +36410,193 @@
                                   },
                                   "surcharge": {
                                     "type": "number"
+                                  },
+                                  "link": {
+                                    "anyOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "source": {
+                                            "enum": [
+                                              "spreadsheet"
+                                            ]
+                                          },
+                                          "sheetId": {
+                                            "type": "string"
+                                          },
+                                          "cellRef": {
+                                            "type": "string"
+                                          },
+                                          "field": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "width"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "height"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "source",
+                                          "sheetId",
+                                          "cellRef",
+                                          "field"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "source": {
+                                            "enum": [
+                                              "pdf"
+                                            ]
+                                          },
+                                          "measurementId": {
+                                            "type": "string"
+                                          },
+                                          "kind": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "area"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "sum-length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "sum-area"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          "field": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "width"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "height"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "source",
+                                          "measurementId",
+                                          "kind",
+                                          "field"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "source": {
+                                            "enum": [
+                                              "ifc"
+                                            ]
+                                          },
+                                          "fragmentId": {
+                                            "type": "string"
+                                          },
+                                          "quantity": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "area"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "volume"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          "field": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "width"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "height"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "source",
+                                          "fragmentId",
+                                          "quantity",
+                                          "field"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    ]
                                   }
                                 },
                                 "required": [
@@ -35114,6 +37919,193 @@
                                   },
                                   "surcharge": {
                                     "type": "number"
+                                  },
+                                  "link": {
+                                    "anyOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "source": {
+                                            "enum": [
+                                              "spreadsheet"
+                                            ]
+                                          },
+                                          "sheetId": {
+                                            "type": "string"
+                                          },
+                                          "cellRef": {
+                                            "type": "string"
+                                          },
+                                          "field": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "width"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "height"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "source",
+                                          "sheetId",
+                                          "cellRef",
+                                          "field"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "source": {
+                                            "enum": [
+                                              "pdf"
+                                            ]
+                                          },
+                                          "measurementId": {
+                                            "type": "string"
+                                          },
+                                          "kind": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "area"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "sum-length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "sum-area"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          "field": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "width"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "height"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "source",
+                                          "measurementId",
+                                          "kind",
+                                          "field"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "source": {
+                                            "enum": [
+                                              "ifc"
+                                            ]
+                                          },
+                                          "fragmentId": {
+                                            "type": "string"
+                                          },
+                                          "quantity": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "area"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "volume"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          "field": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "width"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "height"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "source",
+                                          "fragmentId",
+                                          "quantity",
+                                          "field"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    ]
                                   }
                                 },
                                 "required": [
@@ -36561,6 +39553,193 @@
                           },
                           "surcharge": {
                             "type": "number"
+                          },
+                          "link": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "source": {
+                                    "enum": [
+                                      "spreadsheet"
+                                    ]
+                                  },
+                                  "sheetId": {
+                                    "type": "string"
+                                  },
+                                  "cellRef": {
+                                    "type": "string"
+                                  },
+                                  "field": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "length"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "count"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "width"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "height"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "source",
+                                  "sheetId",
+                                  "cellRef",
+                                  "field"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "source": {
+                                    "enum": [
+                                      "pdf"
+                                    ]
+                                  },
+                                  "measurementId": {
+                                    "type": "string"
+                                  },
+                                  "kind": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "length"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "area"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "sum-length"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "sum-area"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  "field": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "length"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "count"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "width"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "height"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "source",
+                                  "measurementId",
+                                  "kind",
+                                  "field"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "source": {
+                                    "enum": [
+                                      "ifc"
+                                    ]
+                                  },
+                                  "fragmentId": {
+                                    "type": "string"
+                                  },
+                                  "quantity": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "length"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "area"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "volume"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "count"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  "field": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "length"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "count"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "width"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "height"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "source",
+                                  "fragmentId",
+                                  "quantity",
+                                  "field"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
                           }
                         },
                         "required": [
@@ -37936,6 +41115,193 @@
                                   },
                                   "surcharge": {
                                     "type": "number"
+                                  },
+                                  "link": {
+                                    "anyOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "source": {
+                                            "enum": [
+                                              "spreadsheet"
+                                            ]
+                                          },
+                                          "sheetId": {
+                                            "type": "string"
+                                          },
+                                          "cellRef": {
+                                            "type": "string"
+                                          },
+                                          "field": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "width"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "height"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "source",
+                                          "sheetId",
+                                          "cellRef",
+                                          "field"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "source": {
+                                            "enum": [
+                                              "pdf"
+                                            ]
+                                          },
+                                          "measurementId": {
+                                            "type": "string"
+                                          },
+                                          "kind": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "area"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "sum-length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "sum-area"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          "field": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "width"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "height"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "source",
+                                          "measurementId",
+                                          "kind",
+                                          "field"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "source": {
+                                            "enum": [
+                                              "ifc"
+                                            ]
+                                          },
+                                          "fragmentId": {
+                                            "type": "string"
+                                          },
+                                          "quantity": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "area"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "volume"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          "field": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "width"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "height"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "source",
+                                          "fragmentId",
+                                          "quantity",
+                                          "field"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    ]
                                   }
                                 },
                                 "required": [
@@ -40481,6 +43847,193 @@
                                   },
                                   "surcharge": {
                                     "type": "number"
+                                  },
+                                  "link": {
+                                    "anyOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "source": {
+                                            "enum": [
+                                              "spreadsheet"
+                                            ]
+                                          },
+                                          "sheetId": {
+                                            "type": "string"
+                                          },
+                                          "cellRef": {
+                                            "type": "string"
+                                          },
+                                          "field": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "width"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "height"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "source",
+                                          "sheetId",
+                                          "cellRef",
+                                          "field"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "source": {
+                                            "enum": [
+                                              "pdf"
+                                            ]
+                                          },
+                                          "measurementId": {
+                                            "type": "string"
+                                          },
+                                          "kind": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "area"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "sum-length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "sum-area"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          "field": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "width"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "height"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "source",
+                                          "measurementId",
+                                          "kind",
+                                          "field"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "source": {
+                                            "enum": [
+                                              "ifc"
+                                            ]
+                                          },
+                                          "fragmentId": {
+                                            "type": "string"
+                                          },
+                                          "quantity": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "area"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "volume"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          "field": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "width"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "height"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "source",
+                                          "fragmentId",
+                                          "quantity",
+                                          "field"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    ]
                                   }
                                 },
                                 "required": [
@@ -41803,6 +45356,193 @@
                                   },
                                   "surcharge": {
                                     "type": "number"
+                                  },
+                                  "link": {
+                                    "anyOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "source": {
+                                            "enum": [
+                                              "spreadsheet"
+                                            ]
+                                          },
+                                          "sheetId": {
+                                            "type": "string"
+                                          },
+                                          "cellRef": {
+                                            "type": "string"
+                                          },
+                                          "field": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "width"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "height"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "source",
+                                          "sheetId",
+                                          "cellRef",
+                                          "field"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "source": {
+                                            "enum": [
+                                              "pdf"
+                                            ]
+                                          },
+                                          "measurementId": {
+                                            "type": "string"
+                                          },
+                                          "kind": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "area"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "sum-length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "sum-area"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          "field": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "width"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "height"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "source",
+                                          "measurementId",
+                                          "kind",
+                                          "field"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "source": {
+                                            "enum": [
+                                              "ifc"
+                                            ]
+                                          },
+                                          "fragmentId": {
+                                            "type": "string"
+                                          },
+                                          "quantity": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "area"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "volume"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          "field": {
+                                            "anyOf": [
+                                              {
+                                                "enum": [
+                                                  "length"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "count"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "width"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
+                                                  "height"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "source",
+                                          "fragmentId",
+                                          "quantity",
+                                          "field"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    ]
                                   }
                                 },
                                 "required": [

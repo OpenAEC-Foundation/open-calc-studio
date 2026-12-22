@@ -5,6 +5,8 @@
 import { useEffect } from 'react';
 import { useAppStore } from '@/state/appStore';
 import { createPdfQuantityResolver } from '@/services/pdf/pdfWorkspace';
+import { resolveQuantityOrigin } from '@/services/quantity/quantityOrigin';
+import { syncLinkedLines } from '@/services/measurement/measurementLineLinks';
 
 export function useQuantityLinkSync() {
   const subSheets = useAppStore(s => s.subSheets);
@@ -17,6 +19,14 @@ export function useQuantityLinkSync() {
     const patches: Parameters<typeof updateItems>[0] = [];
     // De regels zelf niet volgen: alleen een gewijzigde bron telt, en App
     // (die deze hook draagt) tekende anders bij elke bewerking opnieuw.
+    const state = useAppStore.getState();
+    // Meetregels met een eigen bron (#161): het nieuwe getal in het gekoppelde vak.
+    const context = { schedule: state.schedule, subSheets, ifcQuantities, pdfResolver: pdf };
+    for (const item of state.items) {
+      if (!item.measurementLines?.some(line => line.link)) continue;
+      const lines = syncLinkedLines(item.measurementLines, link => resolveQuantityOrigin(link, context)?.value ?? null);
+      if (lines !== item.measurementLines) state.setMeasurementLines(item.id, lines);
+    }
     for (const item of useAppStore.getState().items) {
       const link = item.quantityLink;
       if (!link) continue;

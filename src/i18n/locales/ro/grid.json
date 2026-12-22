@@ -374,6 +374,21 @@
       "cylinderMantle": "Suprafață laterală cilindru",
       "cone": "Con",
       "sphere": "Sferă"
-    }
+    },
+    "copyLines": "Copiază rândurile ({{count}})",
+    "pasteLinesBelow": "Lipește rândurile copiate dedesubt",
+    "pasteLines": "Lipește rânduri de măsurătoare",
+    "pasteLinesUndo": "Lipește rânduri de măsurătoare",
+    "pasteFrozenRefs": "O formulă făcea referire la un rând necopiat; acea valoare este acum un număr fix.",
+    "pasteDroppedColumns": "Valorile din coloanele proprii care nu mai încap în acest articol au fost omise.",
+    "linkSource": "Leagă {{field}} de un desen, model sau foaie…",
+    "linkSourceAny": "Leagă de un desen, model sau foaie…",
+    "openSource": "Mergi la sursă",
+    "unlinkSource": "Elimină legătura (păstrează valoarea)",
+    "linkUndo": "Leagă rândul de măsurătoare",
+    "unlinkUndo": "Elimină legătura rândului de măsurătoare",
+    "linkedHint": "{{field}} provine din {{source}}. Clic pentru a deschide sursa.",
+    "linkedCellHint": "Această valoare provine din sursă ({{badge}}). Pentru a introduce o valoare, elimină mai întâi legătura (clic dreapta).",
+    "sourceMissing": "Sursa nu mai poate fi găsită. Se păstrează ultima valoare."
   }
 }

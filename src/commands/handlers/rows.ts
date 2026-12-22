@@ -1,4 +1,5 @@
 /** Commands for the rows of the estimate (row.*) and the selection in the grid. */
+import { unlinkLine } from '@/services/measurement/measurementLineLinks';
 import i18next from 'i18next';
 import { useAppStore } from '@/state/appStore';
 import { createDefaultItem, findInsertIndex, patchedItems, withParentBranch } from '@/state/slices/costItemsSlice';
@@ -261,7 +262,8 @@ function setMeasurements({ id, lines }: { id: string; lines: GivenLine[] }) {
     seen.add(line.id);
     if (given.description !== undefined) line = { ...line, description: given.description };
     // The number that is there already leaves a formula or a surcharge as it is.
-    for (const cell of MEASUREMENT_FIELDS) if (given[cell] !== undefined && given[cell] !== line[cell]) line = withCell(line, cell, given[cell]!, at);
+    // A number typed into a cell that follows a drawing or sheet (#161) ends that link.
+    for (const cell of MEASUREMENT_FIELDS) if (given[cell] !== undefined && given[cell] !== line[cell]) line = withCell(line.link?.field === cell ? unlinkLine(line) : line, cell, given[cell]!, at);
     return line;
   });
   store().setMeasurementLines(id, next.length ? next : null);

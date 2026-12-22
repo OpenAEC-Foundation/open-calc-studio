@@ -17,7 +17,7 @@
  */
 import type {
   BetalingsTermijn, Branch, CellBorder, CellBorders, CompanyInfo, ContractInfo, CostItem, CostSchedule, ExcelLink,
-  FieldChange, Garantie, MeasurementCell, MeasurementColumn, MeasurementColumnKey, MeasurementLine,
+  FieldChange, Garantie, MeasurementCell, MeasurementColumn, MeasurementColumnKey, MeasurementField, MeasurementLine,
   OfferteDocument, OfferteGeadresseerde, OfferteImage, OfferteMaterialLayer, OfferteProperty, OfferteSection,
   OfferteSectionItem, Ondertekenaar, PriceOrigin, PriceRounding, ProjectFile, ProjectInfo, ProjectProperty,
   ProjectSnapshot, ResourceLibraryItem, ResourceType, RowType, StaartItemBreakdown, StagartRow, SubSheet, SubSheetCell, WorkReference,
@@ -178,16 +178,19 @@ const quantityOrigin = object<QuantityOrigin>('quantityOrigin', {
   verified: optional('verified', flag),
 });
 
+/** De velden van een koppeling: van een hoeveelheid, en van een vak van een meetregel (#161). */
+const quantityLinkFields = {
+  source: required('source', choiceOf('spreadsheet', 'pdf', 'ifc'), 'spreadsheet'),
+  sheetId: optional('sheet', reference('sheet')),
+  cellRef: optional('cell', text),
+  measurementId: optional('measurement', text),
+  kind: optional('measure', choice({ length: 'length', area: 'area', 'sum-length': 'sumOfLengths', 'sum-area': 'sumOfAreas' })),
+  fragmentId: optional('takeoffEntry', text),
+  quantity: optional('modelQuantity', choiceOf('volume', 'area', 'length', 'count')),
+};
+
 const itemQuantitySource = item('openaec::calc::quantitySource', {
-  quantityLink: optional('link', object<AnyQuantityLink>('quantityLink', {
-    source: required('source', choiceOf('spreadsheet', 'pdf', 'ifc'), 'spreadsheet'),
-    sheetId: optional('sheet', reference('sheet')),
-    cellRef: optional('cell', text),
-    measurementId: optional('measurement', text),
-    kind: optional('measure', choice({ length: 'length', area: 'area', 'sum-length': 'sumOfLengths', 'sum-area': 'sumOfAreas' })),
-    fragmentId: optional('takeoffEntry', text),
-    quantity: optional('modelQuantity', choiceOf('volume', 'area', 'length', 'count')),
-  }) as unknown as Codec<NonNullable<CostItem['quantityLink']>>),
+  quantityLink: optional('link', object<AnyQuantityLink>('quantityLink', quantityLinkFields) as unknown as Codec<NonNullable<CostItem['quantityLink']>>),
   quantityOrigin: optional('origin', quantityOrigin),
   excelLink: optional('excel', object<ExcelLink>('excelLink', {
     filePath: required('file', text, ''),
@@ -209,6 +212,11 @@ const measurementLine = object<MeasurementLine>('measurementLine', {
   expression: optional('expression', text),
   subtotal: optional('subtotal', choiceOf('partial', 'cumulative')),
   surcharge: optional('surchargePercentage', real),
+  // Bron van één vak van de regel (#161); het getal staat ook gewoon in dat vak.
+  link: optional('source', object<AnyQuantityLink & { field: MeasurementField }>('measurementLine.source', {
+    ...quantityLinkFields,
+    field: required('dimension', choiceOf<MeasurementField>('count', 'length', 'width', 'height'), 'length'),
+  }) as unknown as Codec<NonNullable<MeasurementLine['link']>>),
 });
 
 export const MEASUREMENTS_KEY = 'openaec::calc::measurements';

@@ -374,6 +374,21 @@
       "cylinderMantle": "Surface de cylindre",
       "cone": "Cône",
       "sphere": "Sphère"
-    }
+    },
+    "copyLines": "Copier les lignes ({{count}})",
+    "pasteLinesBelow": "Coller les lignes copiées en dessous",
+    "pasteLines": "Coller les lignes de métré",
+    "pasteLinesUndo": "Coller les lignes de métré",
+    "pasteFrozenRefs": "Une formule faisait référence à une ligne non copiée ; cette valeur est maintenant un nombre fixe.",
+    "pasteDroppedColumns": "Les valeurs des colonnes personnelles qui ne tiennent plus dans ce poste ont été omises.",
+    "linkSource": "Lier {{field}} à un plan, un modèle ou une feuille…",
+    "linkSourceAny": "Lier à un plan, un modèle ou une feuille…",
+    "openSource": "Aller à la source",
+    "unlinkSource": "Supprimer le lien (garder la valeur)",
+    "linkUndo": "Lier la ligne de métré",
+    "unlinkUndo": "Supprimer le lien de la ligne de métré",
+    "linkedHint": "{{field}} provient de {{source}}. Cliquez pour ouvrir la source.",
+    "linkedCellHint": "Cette valeur provient de la source ({{badge}}). Pour saisir une valeur, supprimez d’abord le lien (clic droit).",
+    "sourceMissing": "La source est introuvable. La dernière valeur est conservée."
   }
 }

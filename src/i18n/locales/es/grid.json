@@ -374,6 +374,21 @@
       "cylinderMantle": "Superficie de cilindro",
       "cone": "Cono",
       "sphere": "Esfera"
-    }
+    },
+    "copyLines": "Copiar líneas ({{count}})",
+    "pasteLinesBelow": "Pegar las líneas copiadas debajo",
+    "pasteLines": "Pegar líneas de medición",
+    "pasteLinesUndo": "Pegar líneas de medición",
+    "pasteFrozenRefs": "Una fórmula hacía referencia a una línea que no se copió; ahora ese valor es un número fijo.",
+    "pasteDroppedColumns": "Se omitieron valores de columnas propias que ya no caben en esta partida.",
+    "linkSource": "Vincular {{field}} a un plano, modelo u hoja…",
+    "linkSourceAny": "Vincular a un plano, modelo u hoja…",
+    "openSource": "Ir al origen",
+    "unlinkSource": "Quitar vínculo (conservar el valor)",
+    "linkUndo": "Vincular línea de medición",
+    "unlinkUndo": "Quitar vínculo de la línea de medición",
+    "linkedHint": "{{field}} procede de {{source}}. Haz clic para abrir el origen.",
+    "linkedCellHint": "Este valor procede del origen ({{badge}}). Para escribir un valor, quita antes el vínculo (clic derecho).",
+    "sourceMissing": "El origen ya no se encuentra. Se conserva el último valor."
   }
 }

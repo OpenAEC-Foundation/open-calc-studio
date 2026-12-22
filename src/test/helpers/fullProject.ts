@@ -30,7 +30,7 @@ const everyField: Required<CostItem> = {
   quantityLink: { source: 'spreadsheet', sheetId: 'blad/1', cellRef: 'B2' },
   quantityOrigin: { source: 'pdf', label: 'Vloer', sources: [{ id: 'pdf-1', name: 'plattegrond.pdf', page: 2, measurementId: 'm-1', elementIds: [1, 2], quantityKey: 'Qto/Area' }], formula: '2 × 6,25', value: 12.5, unit: 'm²', capturedAt: '2026-12-02T09:00:00.000Z', verified: false },
   measurementLines: [
-    { id: 'r1', description: 'As A', count: 2, length: 5, width: null, height: 1.25, extra: { e: 1.05, h: 0 }, formulas: { count: '=1+1', e: '{r:r1:length}/5' } },
+    { id: 'r1', description: 'As A', count: 2, length: 5, width: null, height: 1.25, extra: { e: 1.05, h: 0 }, formulas: { count: '=1+1', e: '{r:r1:length}/5' }, link: { source: 'pdf', measurementId: 'm-1', kind: 'length', field: 'length' } },
     { id: 'r2', description: '', count: null, length: null, width: null, height: null, expression: 'a*b/2', formulas: {}, extra: {} },
     { id: 'r3', description: 'Tussen', count: null, length: null, width: null, height: null, subtotal: 'cumulative' },
     { id: 'r4', description: 'Zaagverlies', count: 0.1, length: 12.5, width: null, height: null, surcharge: 10 },

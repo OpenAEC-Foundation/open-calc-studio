@@ -256,6 +256,31 @@ export interface MeasurementLine {
    * leest een BC3-programma of een oudere versie een gewone regel.
    */
   surcharge?: number;
+  /**
+   * Bron van één vak van deze regel (#161): een PDF-meting, een IFC-hoeveelheid
+   * of een cel van een werkblad. Het getal staat gewoon in dat vak, zodat
+   * rekenen, exporteren en oudere versies er niets van hoeven te weten; de
+   * koppeling houdt het bij als de bron verandert. Weg is de bron, dan blijft
+   * het laatste getal staan.
+   */
+  link?: MeasurementLineLink;
+}
+
+/**
+ * Koppeling van een vak van een meetregel aan een tekening of werkblad (#161):
+ * de velden van `QuantityLink` in één vorm, plus het vak. Plat en niet als
+ * unie, zodat het schema van de MCP-acties niet dieper wordt dan TypeScript
+ * kan vergelijken.
+ */
+export interface MeasurementLineLink {
+  source: QuantityLink['source'];
+  field: MeasurementField;
+  sheetId?: string;
+  cellRef?: string;
+  measurementId?: string;
+  kind?: Extract<QuantityLink, { source: 'pdf' }>['kind'];
+  fragmentId?: string;
+  quantity?: Extract<QuantityLink, { source: 'ifc' }>['quantity'];
 }
 
 /** Eén vastgelegde veldwijziging op een CostItem (zie itemHistory.ts). */
