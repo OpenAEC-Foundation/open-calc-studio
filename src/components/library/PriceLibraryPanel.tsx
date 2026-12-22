@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next';
 import { uiText } from '@/i18n/uiText';
 import { useAppStore } from '@/state/appStore';
 import {
-  activeLibrariesOf, COUNTRY_LIBRARY, ENGLISH_LIBRARY, hasPriceLibrary, missingOwnLibraries, ownLibraryKey, priceCountryOf, PRICE_LIBRARY_COUNTRIES,
+  activeLibrariesOf, assignedCountryLibrary, COUNTRY_LIBRARY, ENGLISH_LIBRARY, hasPriceLibrary, missingOwnLibraries, ownLibraryKey, priceCountryOf, PRICE_LIBRARY_COUNTRIES,
 } from '@/services/pricing/priceLibraries';
 import { activateAllLibraries, choosePriceCountry, toggleLibrary } from '@/services/pricing/choosePriceCountry';
-import { listOwnLibraries, loadOwnLibraries, ownLibrariesLoaded, ownLibraryLoadError, removeOwnLibrary, renameOwnLibrary, subscribeOwnLibraries, type OwnLibraryInfo } from '@/services/pricing/ownLibraries';
+import { listOwnLibraries, loadOwnLibraries, ownLibrariesLoaded, ownLibraryLoadError, removeOwnLibrary, renameOwnLibrary, setOwnLibraryCountry, subscribeOwnLibraries, type OwnLibraryInfo } from '@/services/pricing/ownLibraries';
 import { OWN_LIBRARY_FILE_TYPES } from '@/services/pricing/ownLibraryImport';
 import { ownLibraryImportedMessage } from '@/services/pricing/installOwnLibrary';
 import { importOwnLibraryFile } from './importOwnLibraryFile';
@@ -52,7 +52,17 @@ export const PriceLibraryPanel: React.FC<{ onChange: () => void; onMessage: (mes
   useEffect(() => { if (ownLibraryLoadError() !== null) void loadOwnLibraries(); }, []);
   // eslint-disable-next-line react-hooks/exhaustive-deps -- `own` changes when the libraries load
   const missing = useMemo(() => (ownLibrariesLoaded() ? missingOwnLibraries(schedule) : []), [schedule, own]);
-  const countries = useMemo(() => countryOptions(PRICE_LIBRARY_COUNTRIES, country, i18n.language, libraryChoiceName), [country, i18n.language]);
+  // Countries with an own library as their country library (#161) count as countries with a library.
+  const assignedCountries = useMemo(() => own.flatMap(l => (l.countryLibraryFor && !hasPriceLibrary(l.countryLibraryFor) ? [l.countryLibraryFor] : [])), [own]);
+  const countries = useMemo(
+    () => countryOptions([...new Set([...PRICE_LIBRARY_COUNTRIES, ...assignedCountries])], country, i18n.language, libraryChoiceName),
+    [country, i18n.language, assignedCountries],
+  );
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- `own` changes when an assignment changes
+  const assigned = useMemo(() => assignedCountryLibrary(country), [country, own]);
+  const assignedName = own.find(l => l.id === assigned)?.name;
+  /** Only a country without a built-in library can get an own library as its country library. */
+  const canAssign = !hasPriceLibrary(country);
   const fileInput = useRef<HTMLInputElement>(null);
   const section = useRef<HTMLElement>(null);
   /** The button that had focus can be gone (first import, removed row): put focus on the import button. */
@@ -99,6 +109,18 @@ export const PriceLibraryPanel: React.FC<{ onChange: () => void; onMessage: (mes
   };
 
   const toggle = (key: string, on: boolean) => { toggleLibrary(key, on); onChange(); };
+
+  /** Make an own library the country library of the estimate's country, or stop that (#161). */
+  const assignCountryLibrary = async (library: OwnLibraryInfo, on: boolean) => {
+    try {
+      await setOwnLibraryCountry(library.id, on ? country : null);
+      // The estimate shows its country library, so it must be switched on.
+      if (on && !activeLibrariesOf(useAppStore.getState().schedule).includes(COUNTRY_LIBRARY)) toggleLibrary(COUNTRY_LIBRARY, true);
+      onChange();
+      onMessage(null);
+      keepFocus();
+    } catch (e) { onMessage({ text: messageOf(e), kind: 'error' }); }
+  };
   const date = (iso: string) => { try { return new Date(iso).toLocaleDateString(i18n.language); } catch { return iso.slice(0, 10); } };
   const allOn = own.length > 0 && [COUNTRY_LIBRARY, ...own.map(l => ownLibraryKey(l.id))].every(k => active.includes(k));
 
@@ -139,7 +161,9 @@ export const PriceLibraryPanel: React.FC<{ onChange: () => void; onMessage: (mes
             </optgroup>
           </select>
           {/* A country without a library gets the English library (#86): say so here too, the banner can be closed. */}
-          {!hasPriceLibrary(country) && <span className="rp-lib-meta rp-lib-english">{uiText('pricing.englishLibrary', 'English')}</span>}
+          {!hasPriceLibrary(country) && (assignedName !== undefined
+            ? <span className="rp-lib-meta rp-lib-assigned" title={assignedName}>{assignedName}</span>
+            : <span className="rp-lib-meta rp-lib-english">{uiText('pricing.englishLibrary', 'English')}</span>)}
         </div>
       </div>
 
@@ -155,6 +179,18 @@ export const PriceLibraryPanel: React.FC<{ onChange: () => void; onMessage: (mes
                 {uiText('pricing.ownMeta', '{{count}} resources · {{file}} · {{date}}', { count: library.count, file: library.fileName, date: date(library.importedAt) })}
                 {[library.currency, library.region].filter(Boolean).join(' · ') && ` · ${[library.currency, library.region].filter(Boolean).join(' · ')}`}
               </span>
+              {library.countryLibraryFor && !hasPriceLibrary(library.countryLibraryFor) && (
+                <span className="rp-lib-meta rp-lib-country-of">
+                  {uiText('pricing.ownIsCountryLibrary', 'Country library for {{country}}', { country: libraryChoiceName(library.countryLibraryFor, i18n.language) })}
+                </span>
+              )}
+              {canAssign && (library.id === assigned
+                ? <button type="button" className="rp-link-btn rp-country-assign" onClick={() => void assignCountryLibrary(library, false)}>
+                    {uiText('pricing.ownStopCountryLibrary', 'Stop using as country library')}
+                  </button>
+                : <button type="button" className="rp-link-btn rp-country-assign" onClick={() => void assignCountryLibrary(library, true)}>
+                    {uiText('pricing.ownUseAsCountryLibrary', 'Use as country library for {{country}}', { country: libraryChoiceName(country, i18n.language) })}
+                  </button>)}
             </div>
             <span className="rp-lib-actions">
               <button type="button" className="rp-icon-btn" title={uiText('pricing.rename', 'Rename')} aria-label={`${uiText('pricing.rename', 'Rename')}: ${library.name}`} onClick={() => void rename(library)}><Icon d={ICON_RENAME} /></button>

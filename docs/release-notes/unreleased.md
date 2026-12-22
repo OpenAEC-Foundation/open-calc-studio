@@ -4,6 +4,12 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
 
 ## Nog niet uitgebracht
 
+- **Eigen bibliotheek als landbibliotheek** (#161): heeft een land geen eigen
+  prijsbibliotheek, zoals Spanje, dan kies je in **Kies middel** bij een eigen
+  bibliotheek *Gebruiken als landbibliotheek voor …*. Begrotingen van dat land
+  tonen dan die bibliotheek in plaats van de Engelse zonder prijzen. Het venster
+  **Kies middel** kun je nu ook verslepen, groter of kleiner maken, en de linker
+  kolom breder of smaller slepen. Idee en eerste versie van Juan.
 - **Andere programma's hebben een sleutel nodig** (#236): een AI-assistent of
   script dat met de open app werkt, moet nu een sleutel laten zien die bij elke
   start nieuw is. De MCP-server zoekt de
