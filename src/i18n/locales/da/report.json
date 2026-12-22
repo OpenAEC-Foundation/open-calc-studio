@@ -188,6 +188,14 @@
     "chapterTotal": "I alt {{name}}",
     "total": "Direkte omkostninger i alt",
     "rest": "Øvrige omkostninger",
-    "itemTotal": "Post i alt"
+    "itemTotal": "Post i alt",
+    "mediciones": "Mængdeopgørelse",
+    "presupuesto": "Overslag",
+    "resumen": "Sammendrag af overslag",
+    "justificacionPrecios": "Prisbegrundelse",
+    "listadoRecursos": "Ressourceliste",
+    "amountInWords": "Overslaget udgør {{words}}",
+    "otherResources": "Øvrige ressourcer",
+    "resourcesTotal": "Ressourcer i alt"
   }
 }

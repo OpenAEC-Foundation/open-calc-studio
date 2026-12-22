@@ -900,11 +900,16 @@ Is het land van de begroting Spanje of Mexico, dan staat in de groep **Project**
 
 | Document | Wat het toont |
 | --- | --- |
+| **Meetstaat** (*Mediciones*) | Per hoofdstuk elke post met zijn lange omschrijving, meetregels en hoeveelheid, zonder prijzen |
 | **Begroting met meetstaat** (*Presupuesto y mediciones*) | Per hoofdstuk elke post met zijn lange omschrijving, meetregels, hoeveelheid, prijs en bedrag, de hoofdstuktotalen en het totaal van de directe kosten |
+| **Begroting** (*Presupuesto*) | Per hoofdstuk elke post met hoeveelheid, prijs en bedrag, zonder meetregels |
+| **Samenvatting begroting** (*Resumen de presupuesto*) | De hoofdstukken met hun bedrag en aandeel, de opslagen en de btw zoals onder de begroting, en het eindbedrag ook in letters |
 | **Prijzenlijst nr. 1** (*Cuadro de precios nº 1*) | De eenheidsprijs van elke post in cijfers en in letters, in het Spaans |
 | **Prijzenlijst nr. 2** (*Cuadro de precios nº 2*) | De eenheidsprijs van elke post verdeeld over loon, materieel, materiaal en de rest |
+| **Prijsverantwoording** (*Justificación de precios*) | Per post de regels waaruit de prijs bestaat, per eenheid: hoeveelheid × prijs = bedrag, opgeteld tot de eenheidsprijs |
+| **Middelenlijst** (*Listado de recursos*) | Alle middelen van de begroting bij elkaar, per soort (arbeid, materieel, materiaal, overig); gelijke middelen tellen op |
 
-Prijzenlijst nr. 2 verdeelt de prijs over de hoeveelheid van de post. Een post zonder hoeveelheid toont alleen zijn totaal.
+Prijzenlijst nr. 2 verdeelt de prijs over de hoeveelheid van de post. Een post zonder hoeveelheid toont alleen zijn totaal. Opslagregels in een post (zoals *medios auxiliares*) staan wel in de prijsverantwoording, maar niet in de middelenlijst.
 
 ### Instellingen
 

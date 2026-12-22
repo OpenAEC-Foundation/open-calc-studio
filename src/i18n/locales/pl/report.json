@@ -188,6 +188,14 @@
     "chapterTotal": "Razem {{name}}",
     "total": "Razem koszty bezpośrednie",
     "rest": "Pozostałe koszty",
-    "itemTotal": "Razem pozycja"
+    "itemTotal": "Razem pozycja",
+    "mediciones": "Przedmiar",
+    "presupuesto": "Kosztorys",
+    "resumen": "Podsumowanie kosztorysu",
+    "justificacionPrecios": "Uzasadnienie cen",
+    "listadoRecursos": "Wykaz zasobów",
+    "amountInWords": "Kosztorys wynosi {{words}}",
+    "otherResources": "Pozostałe zasoby",
+    "resourcesTotal": "Razem zasoby"
   }
 }

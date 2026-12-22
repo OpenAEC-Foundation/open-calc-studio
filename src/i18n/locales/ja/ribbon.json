@@ -169,10 +169,15 @@
     "excelExportFailed": "Excel 書き出し",
     "projectGroup": "プロジェクト",
     "projectDocuments": "プロジェクト書類",
-    "projectDocumentsTitle": "スペイン・メキシコのプロジェクト書類：数量付き見積書と単価表 No.1・No.2",
+    "projectDocumentsTitle": "スペイン・メキシコ向けプロジェクト文書：数量計測、見積、見積要約、価格表、単価根拠、資源一覧",
     "docPresupuestoMediciones": "見積書と数量",
     "docCuadroPrecios1": "単価表 No.1",
-    "docCuadroPrecios2": "単価表 No.2"
+    "docCuadroPrecios2": "単価表 No.2",
+    "docMediciones": "数量計測",
+    "docPresupuesto": "見積",
+    "docResumen": "見積要約",
+    "docJustificacionPrecios": "単価根拠",
+    "docListadoRecursos": "資源一覧"
   },
   "view": {
     "zoom": "ズーム",

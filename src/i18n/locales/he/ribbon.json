@@ -171,10 +171,15 @@
     "excelExportFailed": "ייצוא Excel",
     "projectGroup": "פרויקט",
     "projectDocuments": "מסמכי פרויקט",
-    "projectDocumentsTitle": "מסמכי פרויקט ספרדיים ומקסיקניים: אומדן עם כתב כמויות ומחירונים מס׳ 1 ומס׳ 2",
+    "projectDocumentsTitle": "מסמכי פרויקט לספרד ומקסיקו: כתב כמויות, אומדן, סיכום, מחירונים, הצדקת מחירים ורשימת משאבים",
     "docPresupuestoMediciones": "אומדן וכתב כמויות",
     "docCuadroPrecios1": "מחירון מס׳ 1",
-    "docCuadroPrecios2": "מחירון מס׳ 2"
+    "docCuadroPrecios2": "מחירון מס׳ 2",
+    "docMediciones": "כתב כמויות",
+    "docPresupuesto": "אומדן",
+    "docResumen": "סיכום האומדן",
+    "docJustificacionPrecios": "הצדקת מחירים",
+    "docListadoRecursos": "רשימת משאבים"
   },
   "view": {
     "zoom": "מרחק מתצוגה",

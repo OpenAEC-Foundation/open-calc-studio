@@ -92,6 +92,11 @@ export default function RapportageTab() {
     presupuestoMediciones: t('rapportage.docPresupuestoMediciones'),
     cuadroPrecios1: t('rapportage.docCuadroPrecios1'),
     cuadroPrecios2: t('rapportage.docCuadroPrecios2'),
+    mediciones: t('rapportage.docMediciones'),
+    presupuesto: t('rapportage.docPresupuesto'),
+    resumen: t('rapportage.docResumen'),
+    justificacionPrecios: t('rapportage.docJustificacionPrecios'),
+    listadoRecursos: t('rapportage.docListadoRecursos'),
   };
 
   const handleOutput = async (mode: 'print' | 'export') => {

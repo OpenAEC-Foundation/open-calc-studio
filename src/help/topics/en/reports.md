@@ -2,7 +2,7 @@
 title: Reports, printing and PDF
 section: reports
 order: 10
-keywords: print, pdf, report, printout, paper, a4, a3, landscape, portrait, logo, header, quotation for client, tender schedule, work description, language, measurement sheet, project documents, presupuesto, cuadro de precios, price list, spain, mexico
+keywords: print, pdf, report, printout, paper, a4, a3, landscape, portrait, logo, header, quotation for client, tender schedule, work description, language, measurement sheet, project documents, presupuesto, cuadro de precios, price list, resumen, justificación de precios, listado de recursos, mediciones, price justification, resource list, spain, mexico
 ---
 
 Reports turn your estimate into documents for others: a contract sum for the client, a work description without amounts, a tender schedule or a measurement sheet. You choose the kind of report, check it on screen, and print it or save it as a PDF.
@@ -30,11 +30,16 @@ When the estimate's country is Spain or Mexico, the **Project** group has the bu
 
 | Document | What it shows |
 | --- | --- |
+| **Measurements** (*Mediciones*) | Per chapter each item with its long text, measurement lines and quantity, without prices |
 | **Estimate and measurements** (*Presupuesto y mediciones*) | Per chapter each item with its long text, its measurement lines, quantity, price and amount, the chapter totals and the total direct costs |
+| **Estimate** (*Presupuesto*) | Per chapter each item with quantity, price and amount, without measurement lines |
+| **Estimate summary** (*Resumen de presupuesto*) | The chapters with their amount and share, the markups and the tax as under the estimate, and the total also in words |
 | **Price list no. 1** (*Cuadro de precios nº 1*) | The unit price of each item in figures and in words, in Spanish |
 | **Price list no. 2** (*Cuadro de precios nº 2*) | The unit price of each item split into labour, equipment, materials and the rest |
+| **Price justification** (*Justificación de precios*) | Per item the lines its price is made of, per unit: quantity × price = amount, adding up to the unit price |
+| **Resource list** (*Listado de recursos*) | All resources of the estimate together, per kind (labour, equipment, materials, other); equal resources add up |
 
-Price list no. 2 splits the price over the item's quantity. An item without a quantity shows only its total.
+Price list no. 2 splits the price over the item's quantity. An item without a quantity shows only its total. Markup lines inside an item (such as *medios auxiliares*) are in the price justification, but not in the resource list.
 
 ## Options
 

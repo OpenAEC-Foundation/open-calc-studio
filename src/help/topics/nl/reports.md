@@ -2,7 +2,7 @@
 title: Rapporten, afdrukken en PDF
 section: reports
 order: 10
-keywords: afdrukken, printen, pdf, rapport, rapportage, papier, a4, a3, liggend, staand, logo, koptekst, aanneemsom, inschrijfstaat, werkomschrijving, taal, afmetingenstaat, projectdocumenten, presupuesto, cuadro de precios, prijzenlijst, spanje, mexico
+keywords: afdrukken, printen, pdf, rapport, rapportage, papier, a4, a3, liggend, staand, logo, koptekst, aanneemsom, inschrijfstaat, werkomschrijving, taal, afmetingenstaat, projectdocumenten, presupuesto, cuadro de precios, prijzenlijst, resumen, justificación de precios, listado de recursos, mediciones, prijsverantwoording, middelenlijst, spanje, mexico
 ---
 
 Met rapporten maak je van je begroting documenten voor anderen: een aanneemsom voor de opdrachtgever, een werkomschrijving zonder bedragen, een inschrijfstaat of een afmetingenstaat. Je kiest het soort rapport, bekijkt het op het scherm en drukt het af of slaat het op als PDF.
@@ -30,11 +30,16 @@ Is het land van de begroting Spanje of Mexico, dan staat in de groep **Project**
 
 | Document | Wat het toont |
 | --- | --- |
+| **Meetstaat** (*Mediciones*) | Per hoofdstuk elke post met zijn lange omschrijving, meetregels en hoeveelheid, zonder prijzen |
 | **Begroting met meetstaat** (*Presupuesto y mediciones*) | Per hoofdstuk elke post met zijn lange omschrijving, meetregels, hoeveelheid, prijs en bedrag, de hoofdstuktotalen en het totaal van de directe kosten |
+| **Begroting** (*Presupuesto*) | Per hoofdstuk elke post met hoeveelheid, prijs en bedrag, zonder meetregels |
+| **Samenvatting begroting** (*Resumen de presupuesto*) | De hoofdstukken met hun bedrag en aandeel, de opslagen en de btw zoals onder de begroting, en het eindbedrag ook in letters |
 | **Prijzenlijst nr. 1** (*Cuadro de precios nº 1*) | De eenheidsprijs van elke post in cijfers en in letters, in het Spaans |
 | **Prijzenlijst nr. 2** (*Cuadro de precios nº 2*) | De eenheidsprijs van elke post verdeeld over loon, materieel, materiaal en de rest |
+| **Prijsverantwoording** (*Justificación de precios*) | Per post de regels waaruit de prijs bestaat, per eenheid: hoeveelheid × prijs = bedrag, opgeteld tot de eenheidsprijs |
+| **Middelenlijst** (*Listado de recursos*) | Alle middelen van de begroting bij elkaar, per soort (arbeid, materieel, materiaal, overig); gelijke middelen tellen op |
 
-Prijzenlijst nr. 2 verdeelt de prijs over de hoeveelheid van de post. Een post zonder hoeveelheid toont alleen zijn totaal.
+Prijzenlijst nr. 2 verdeelt de prijs over de hoeveelheid van de post. Een post zonder hoeveelheid toont alleen zijn totaal. Opslagregels in een post (zoals *medios auxiliares*) staan wel in de prijsverantwoording, maar niet in de middelenlijst.
 
 ## Instellingen
 

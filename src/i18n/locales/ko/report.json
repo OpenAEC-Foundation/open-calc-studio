@@ -188,6 +188,14 @@
     "chapterTotal": "{{name}} 합계",
     "total": "직접비 합계",
     "rest": "기타 비용",
-    "itemTotal": "항목 합계"
+    "itemTotal": "항목 합계",
+    "mediciones": "수량 산출",
+    "presupuesto": "견적",
+    "resumen": "견적 요약",
+    "justificacionPrecios": "단가 근거",
+    "listadoRecursos": "자원 목록",
+    "amountInWords": "견적 금액은 {{words}}입니다",
+    "otherResources": "기타 자원",
+    "resourcesTotal": "자원 합계"
   }
 }

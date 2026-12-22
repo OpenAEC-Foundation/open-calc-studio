@@ -188,6 +188,14 @@
     "chapterTotal": "Totaal {{name}}",
     "total": "Totaal directe kosten",
     "rest": "Overige kosten",
-    "itemTotal": "Totaal post"
+    "itemTotal": "Totaal post",
+    "mediciones": "Meetstaat",
+    "presupuesto": "Begroting",
+    "resumen": "Samenvatting begroting",
+    "justificacionPrecios": "Prijsverantwoording",
+    "listadoRecursos": "Middelenlijst",
+    "amountInWords": "De begroting bedraagt {{words}}",
+    "otherResources": "Overige middelen",
+    "resourcesTotal": "Totaal middelen"
   }
 }

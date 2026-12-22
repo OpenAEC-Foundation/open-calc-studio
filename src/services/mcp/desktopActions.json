@@ -426,7 +426,22 @@
               },
               {
                 "enum": [
+                  "mediciones"
+                ]
+              },
+              {
+                "enum": [
                   "presupuestoMediciones"
+                ]
+              },
+              {
+                "enum": [
+                  "presupuesto"
+                ]
+              },
+              {
+                "enum": [
+                  "resumen"
                 ]
               },
               {
@@ -437,6 +452,16 @@
               {
                 "enum": [
                   "cuadroPrecios2"
+                ]
+              },
+              {
+                "enum": [
+                  "justificacionPrecios"
+                ]
+              },
+              {
+                "enum": [
+                  "listadoRecursos"
                 ]
               }
             ]

@@ -169,10 +169,15 @@
     "excelExportFailed": "Excel 导出",
     "projectGroup": "项目",
     "projectDocuments": "项目文件",
-    "projectDocumentsTitle": "西班牙和墨西哥项目文件：含工程量的预算及第 1、2 号单价表",
+    "projectDocumentsTitle": "西班牙和墨西哥项目文件：工程量、预算、预算汇总、价格表、单价分析和资源清单",
     "docPresupuestoMediciones": "预算及工程量",
     "docCuadroPrecios1": "第 1 号单价表",
-    "docCuadroPrecios2": "第 2 号单价表"
+    "docCuadroPrecios2": "第 2 号单价表",
+    "docMediciones": "工程量清单",
+    "docPresupuesto": "预算",
+    "docResumen": "预算汇总",
+    "docJustificacionPrecios": "单价分析",
+    "docListadoRecursos": "资源清单"
   },
   "view": {
     "zoom": "缩放",

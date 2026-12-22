@@ -188,6 +188,14 @@
     "chapterTotal": "Total {{name}}",
     "total": "Total costuri directe",
     "rest": "Alte costuri",
-    "itemTotal": "Total articol"
+    "itemTotal": "Total articol",
+    "mediciones": "Măsurători",
+    "presupuesto": "Deviz",
+    "resumen": "Recapitulația devizului",
+    "justificacionPrecios": "Justificarea prețurilor",
+    "listadoRecursos": "Lista de resurse",
+    "amountInWords": "Devizul se ridică la {{words}}",
+    "otherResources": "Alte resurse",
+    "resourcesTotal": "Total resurse"
   }
 }

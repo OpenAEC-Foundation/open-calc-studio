@@ -188,6 +188,14 @@
     "chapterTotal": "إجمالي {{name}}",
     "total": "إجمالي التكاليف المباشرة",
     "rest": "تكاليف أخرى",
-    "itemTotal": "إجمالي البند"
+    "itemTotal": "إجمالي البند",
+    "mediciones": "القياسات",
+    "presupuesto": "التقدير",
+    "resumen": "ملخص التقدير",
+    "justificacionPrecios": "تبرير الأسعار",
+    "listadoRecursos": "قائمة الموارد",
+    "amountInWords": "يبلغ التقدير {{words}}",
+    "otherResources": "موارد أخرى",
+    "resourcesTotal": "إجمالي الموارد"
   }
 }

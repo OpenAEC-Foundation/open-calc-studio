@@ -169,10 +169,15 @@
     "excelExportFailed": "Excel експорт",
     "projectGroup": "Проект",
     "projectDocuments": "Проектни документи",
-    "projectDocumentsTitle": "Испански и мексикански проектни документи: сметка с количества и ценови листи № 1 и № 2",
+    "projectDocumentsTitle": "Проектни документи за Испания и Мексико: измервания, оферта, обобщение, ценови списъци, обосновка на цените и списък на ресурсите",
     "docPresupuestoMediciones": "Сметка с количества",
     "docCuadroPrecios1": "Ценова листа № 1",
-    "docCuadroPrecios2": "Ценова листа № 2"
+    "docCuadroPrecios2": "Ценова листа № 2",
+    "docMediciones": "Измервания",
+    "docPresupuesto": "Количествено-стойностна сметка",
+    "docResumen": "Обобщение на сметката",
+    "docJustificacionPrecios": "Обосновка на цените",
+    "docListadoRecursos": "Списък на ресурсите"
   },
   "view": {
     "zoom": "Мащаб",

@@ -188,6 +188,14 @@
     "chapterTotal": "Укупно {{name}}",
     "total": "Укупно директни трошкови",
     "rest": "Остали трошкови",
-    "itemTotal": "Укупно позиција"
+    "itemTotal": "Укупно позиција",
+    "mediciones": "Predmer",
+    "presupuesto": "Predračun",
+    "resumen": "Rekapitulacija predračuna",
+    "justificacionPrecios": "Obrazloženje cena",
+    "listadoRecursos": "Spisak resursa",
+    "amountInWords": "Predračun iznosi {{words}}",
+    "otherResources": "Ostali resursi",
+    "resourcesTotal": "Ukupno resursi"
   }
 }

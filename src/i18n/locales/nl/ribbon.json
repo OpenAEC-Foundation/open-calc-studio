@@ -169,10 +169,15 @@
     "excelExportFailed": "Excel export",
     "projectGroup": "Project",
     "projectDocuments": "Projectdocumenten",
-    "projectDocumentsTitle": "Spaanse en Mexicaanse projectdocumenten: begroting met meetstaat en prijzenlijsten nr. 1 en nr. 2",
+    "projectDocumentsTitle": "Spaanse en Mexicaanse projectdocumenten: meetstaat, begroting, samenvatting, prijzenlijsten, prijsverantwoording en middelenlijst",
     "docPresupuestoMediciones": "Begroting met meetstaat",
     "docCuadroPrecios1": "Prijzenlijst nr. 1",
-    "docCuadroPrecios2": "Prijzenlijst nr. 2"
+    "docCuadroPrecios2": "Prijzenlijst nr. 2",
+    "docMediciones": "Meetstaat",
+    "docPresupuesto": "Begroting",
+    "docResumen": "Samenvatting begroting",
+    "docJustificacionPrecios": "Prijsverantwoording",
+    "docListadoRecursos": "Middelenlijst"
   },
   "view": {
     "zoom": "Zoom",
