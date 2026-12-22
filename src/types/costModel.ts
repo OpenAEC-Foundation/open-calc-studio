@@ -807,11 +807,31 @@ export interface VariationOrder {
    * Amount excl. VAT at contract level, as agreed. Without a chapter it is the
    * whole order (minderwerk is negative), billed in full from the term the
    * client agreed in. With a chapter it is fixed the day the client agrees
-   * (proposed from the chapter); before that the chapter sets it.
+   * (proposed from the chapter); before that the chapter sets it, unless a
+   * price was typed. The same goes for less work that points at a row.
    */
   amount?: number;
   /** The day the client agreed, ISO; unset = not agreed yet, and then it does not count. */
   approvedOn?: string;
+  /** Less work: set by the button that adds it, also while there is no amount yet. */
+  less?: true;
+  /** Less work: the row of the estimate that is dropped, a chapter or a post of the contract. Never next to `chapterId`. */
+  droppedId?: string;
+  /** What that row was worth the day the client agreed, at contract level: it stays, also when the row changes or goes. */
+  worth?: number;
+}
+
+/** An order as it counted in a term, at contract level: the amount, and the value billed for it so far. */
+export interface OrderValue {
+  id: string;
+  number: string;
+  description: string;
+  /** The row of the estimate that holds its work, extra or dropped; none for a bare amount. */
+  rowId?: string;
+  amount: number;
+  toDate: number;
+  /** Less work that points at a row: what is left to bill of that row, its worth less the order. */
+  rest?: number;
 }
 
 export interface ExecutionTerm {
@@ -890,8 +910,10 @@ export interface ExecutionLock extends PaymentTerms {
   approved?: string[];
   /** The variation orders that counted that day, by id. */
   orders?: string[];
-  /** The value of the work then, at contract level: up to and including the term, in the term, and of the agreed orders alone. */
-  value?: { toDate: number; term: number; variationWork: number };
+  /** Those orders with their amounts that day. */
+  orderValues?: OrderValue[];
+  /** The value of the work then, at contract level: up to and including the term, and of the agreed orders alone. */
+  value?: { toDate: number; variationWork: number; dropped?: number };
 }
 
 export interface ExecutionLockRow {

@@ -94,7 +94,8 @@
     "signContractor": "Підрядник",
     "signClient": "Замовник",
     "variations": "Додаткові та виключені роботи, узгоджено",
-    "contractSumAfter": "Договірна ціна після змін"
+    "contractSumAfter": "Договірна ціна після змін",
+    "variationsToDate": "Додаткові та виключені роботи по цей акт включно"
   },
   "measurements": {
     "count": "К-сть",

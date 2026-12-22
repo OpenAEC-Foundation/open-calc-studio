@@ -94,7 +94,8 @@
     "signContractor": "Entreprenør",
     "signClient": "Bygherre",
     "variations": "Tillæg og fradrag, aftalt",
-    "contractSumAfter": "Entreprisesum efter ændringer"
+    "contractSumAfter": "Entreprisesum efter ændringer",
+    "variationsToDate": "Tillæg og fradrag til og med denne rate"
   },
   "measurements": {
     "count": "Antal",

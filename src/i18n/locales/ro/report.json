@@ -94,7 +94,8 @@
     "signContractor": "Antreprenor",
     "signClient": "Beneficiar",
     "variations": "Lucrări în plus și în minus, convenite",
-    "contractSumAfter": "Valoare contract după modificări"
+    "contractSumAfter": "Valoare contract după modificări",
+    "variationsToDate": "Lucrări în plus și în minus până la această situație inclusiv"
   },
   "measurements": {
     "count": "Nr.",

@@ -286,11 +286,13 @@ describe('locking a term in the execution view (issue #142)', () => {
     s().addDocument({ id: 'e142', items: sampleItems() });
     s().setSchedule({ execution: twoTerms });
     node = document.createElement('div'); document.body.append(node); root = createRoot(node);
+    // The window of the tests is narrow: there the panel starts folded.
+    localStorage.setItem('ocs-term-panel-open', '1');
     await act(async () => root.render(<ExecutionView />));
   });
   afterEach(async () => { await act(async () => root.unmount()); node.remove(); vi.restoreAllMocks(); });
 
-  it('the panel of a term locks it: the fields are to read, the tab gets a padlock and one line says since when', async () => {
+  it('the panel next to a term locks it: the fields are to read, the tab gets a padlock and one line says since when', async () => {
     await pickTerm(0);
     await openDetails();
     expect(fields().some(field => !field.disabled)).toBe(true);

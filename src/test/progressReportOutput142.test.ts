@@ -104,6 +104,27 @@ describe('report "Stand van het werk" on its way out (issue #142)', () => {
     expect(html).not.toContain('class="subtotal-row"');
   });
 
+  it('with agreed extra work the sum is called the one after changes, at both levels (issue #46)', async () => {
+    const order = { id: 'v1', number: 'MW-01', description: 'Extra raam', amount: 500 };
+    const print = async () => plain(await generatePrintHtml(s().schedule, s().items, 'standvanhetwerk'));
+    s().setSchedule({ execution: { ...twoTerms, variations: [order] } });
+    expect(await print()).toMatch(/Aanneemsom excl\. BTW 7\.000,00/);
+
+    s().setSchedule({ execution: { ...twoTerms, variations: [{ ...order, approvedOn: '2026-11-10' }] } });
+    const direct = await print();
+    expect(direct).toMatch(/Totaal · Directe kosten 7\.000,00 2\.000,00 2\.250,00 4\.250,00 60,7% Aanneemsom na wijzigingen 7\.500,00 2\.000,00 2\.750,00 4\.750,00 63,3%/);
+    expect(direct).not.toContain('Aanneemsom excl. BTW');
+    const request = await pdfRequest();
+    expect(request.progressReport!.variations).toBe(true);
+    expect(request.labels['certificate.contractSumAfter']).toBe('Aanneemsom na wijzigingen');
+
+    s().setReportProgressAtContract(true);
+    const atContract = await print();
+    // The order is a line of its own, so the lines add up to the sum after changes.
+    expect(atContract).toMatch(/MW-01 Extra raam 500,00 0,00 500,00 500,00 100% Aanneemsom na wijzigingen 7\.500,00/);
+    expect(atContract).not.toContain('Aanneemsom excl. BTW');
+  });
+
   it('the HTML print without a term says so', async () => {
     s().setSchedule({ execution: undefined });
     const text = plain(await generatePrintHtml(s().schedule, s().items, 'standvanhetwerk'));

@@ -89,7 +89,7 @@ export function readMilestones(raw: unknown): PaymentMilestone[] {
 
 /** The share of the contract sum the milestones cover together, in percent: 100 when the schedule is complete. */
 export function milestonesTotal(milestones: readonly PaymentMilestone[] | undefined): number {
-  // Percentages are typed with a few decimals at most; the sum must not show floating-point dust.
+  // The sum must not show floating-point dust.
   return Math.round((milestones ?? []).reduce((sum, milestone) => sum + milestone.percent, 0) * 1e6) / 1e6;
 }
 
@@ -460,8 +460,9 @@ export function lockTerm(data: ExecutionData, termId: string, items: readonly Co
     const lock: ExecutionLock = {
       date, contractSum: level.contractSum, retentionPercent: terms.retentionPercent, advancePayment: terms.advancePayment, vatShare: terms.vatShare,
       rows, missing: statement.missing, factor: level.factor, variations: level.variations,
-      value: { toDate: level.toDate, term: level.term, variationWork: level.variationWork },
+      value: { toDate: level.toDate, variationWork: level.variationWork, ...(level.dropped !== 0 ? { dropped: level.dropped } : {}) },
     };
+    if (level.orderValues.length > 0) lock.orderValues = level.orderValues;
     if (level.counted.length > 0) lock.orders = level.counted;
     if (level.excluded.length > 0) lock.excluded = level.excluded;
     if (level.approved.length > 0) lock.approved = level.approved;
@@ -617,8 +618,8 @@ export function milestoneShare(milestones: readonly PaymentMilestone[], data: Ex
   const index = data.terms.findIndex(term => term.id === termId);
   if (index < 0) return 0;
   const reached = new Set(data.terms.slice(0, index + 1).flatMap(term => term.milestones ?? []));
-  // Whole hundredths of a percent, so 10 + 20 + 30 is 60 and not 60.00000000000001.
-  return Math.round(milestones.reduce((sum, milestone) => sum + (reached.has(milestone.id) ? milestone.percent : 0), 0) * 1e6) / 1e8;
+  // Without the dust of adding: 10 + 20 + 30 is 60 and not 60.00000000000001. Fine enough for a share that comes from an amount.
+  return Math.round(milestones.reduce((sum, milestone) => sum + (reached.has(milestone.id) ? milestone.percent : 0), 0) * 1e10) / 1e12;
 }
 
 /** The posts below a chapter row, at any depth, in the order of the statement. */
@@ -719,31 +720,20 @@ export function progressOf(row: ExecutionRow | ExecutionAmounts): number | null 
   return row.budgetAmount !== 0 ? row.toDateAmount / row.budgetAmount : null;
 }
 
-/** A chapter as a milestone sees it: how far it is after the latest term, and the first term at which all of it was done. */
+/** A chapter as a milestone sees it: how far it is after the term on screen. */
 export interface ChapterProgress {
   id: string;
   code: string;
   description: string;
   /** 1 = complete; null when nothing is budgeted under the chapter. */
   share: number | null;
-  completeIn: string | null;
 }
 
-/** The chapters of the estimate with their progress, for the milestones that belong to one. */
-export function chapterProgress(items: CostItem[], data: ExecutionData): ChapterProgress[] {
-  const latest = data.terms[data.terms.length - 1];
-  const now = buildExecutionStatement(items, data, latest?.id ?? null);
-  const completeIn = new Map<string, string>();
-  for (const term of data.terms) {
-    const rows = term === latest ? now.rows : buildExecutionStatement(items, data, term.id).rows;
-    for (const row of rows) {
-      // A rounding step short of the whole is the whole.
-      if (row.kind === 'chapter' && !completeIn.has(row.id) && (progressOf(row) ?? 0) >= 1 - 1e-9) completeIn.set(row.id, term.id);
-    }
-  }
-  return now.rows
+/** The chapters of a statement with their progress, for the milestones that belong to one. */
+export function chapterProgress(rows: readonly ExecutionRow[]): ChapterProgress[] {
+  return rows
     .filter((row): row is ExecutionChapterRow => row.kind === 'chapter')
-    .map(row => ({ id: row.id, code: row.code, description: row.description, share: progressOf(row), completeIn: completeIn.get(row.id) ?? null }));
+    .map(row => ({ id: row.id, code: row.code, description: row.description, share: progressOf(row) }));
 }
 
 /**
@@ -770,6 +760,18 @@ export function contractFactor(totals: ExecutionAmounts, contractSum: number): n
 /** A typed percentage ("40", "40%", "12,5 %") as a number of percents; null when unreadable. */
 export function parsePercent(text: string, parseNumber: (text: string) => number | null): number | null {
   return parseNumber(text.trim().replace(/\s*%$/, ''));
+}
+
+/**
+ * The value of the work up to the term before this one, at contract level: 0
+ * for the first term. What a term adds is its own value less this, as on the
+ * payment certificate, also when an order or the contract sum changed since.
+ */
+export function valueBefore(items: readonly CostItem[], data: ExecutionData, termId: string | null, today: number, estimated = false): number {
+  const index = data.terms.findIndex(term => term.id === termId);
+  if (index < 1) return 0;
+  const previous = data.terms[index - 1].id;
+  return contractLevel(data, previous, buildExecutionStatement(items, data, previous), today, estimated).toDate;
 }
 
 export interface TermsOverview {

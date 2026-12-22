@@ -94,7 +94,8 @@
     "signContractor": "Entreprise",
     "signClient": "Maître d'ouvrage",
     "variations": "Avenants, acceptés",
-    "contractSumAfter": "Montant du marché après avenants"
+    "contractSumAfter": "Montant du marché après avenants",
+    "variationsToDate": "Avenants jusqu'à cette situation incluse"
   },
   "measurements": {
     "count": "Nb",

@@ -13,8 +13,14 @@ export const Field: React.FC<{
 }> = ({ value, label, placeholder, onCommit, className, disabled }) => {
   const [text, setText] = useState(value);
   const [invalid, setInvalid] = useState(false);
-  useEffect(() => { setText(value); setInvalid(false); }, [value]);
-  const commit = () => { if (text !== value) setInvalid(!onCommit(text)); };
+  // After a commit the field shows what is stored, which may be nothing new or not exactly what was typed.
+  const [commits, setCommits] = useState(0);
+  useEffect(() => { setText(value); setInvalid(false); }, [value, commits]);
+  const commit = () => {
+    if (text === value) return;
+    if (onCommit(text)) setCommits(count => count + 1);
+    else setInvalid(true);
+  };
   return (
     <input
       className={className ?? 'exec-quantity'}

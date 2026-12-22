@@ -64,6 +64,7 @@ const changes = r('home.changesGroup');
 const project = r('home.projectGroup');
 const helpGroup = r('home.helpGroup');
 const reporting = r('rapportage.reporting');
+const execution: Text = () => uiText('shell.execution', 'Execution');
 const reportDisplay = r('rapportage.display');
 const sheets = r('spreadsheet.sheets');
 const sheetFormat = r('spreadsheet.format');
@@ -126,8 +127,8 @@ export const RIBBON_COMMANDS = {
   'reports.ibis': reports(reporting, r('rapportage.viewBouw2')),
   'reports.directie': reports(reporting, r('rapportage.viewDirectie')),
   'reports.afmetingenstaat': reports(reporting, r('rapportage.viewAfmetingenstaat')),
-  'reports.standvanhetwerk': reports(reporting, r('rapportage.viewStandVanHetWerk')),
-  'reports.termijnstaat': reports(reporting, r('rapportage.viewTermijnstaat')),
+  'reports.standvanhetwerk': reports(execution, r('rapportage.viewStandVanHetWerk')),
+  'reports.termijnstaat': reports(execution, r('rapportage.viewTermijnstaat')),
   // Spaanse projectdocumenten (#161): alleen bij Spanje en Mexico.
   'reports.projectDocuments': reports(r('rapportage.projectGroup'), r('rapportage.projectDocuments'), {
     keywords: words('rapportage.docPresupuestoMediciones', 'rapportage.docCuadroPrecios1', 'rapportage.docCuadroPrecios2'),

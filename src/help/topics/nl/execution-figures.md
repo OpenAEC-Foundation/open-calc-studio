@@ -28,7 +28,7 @@ Het bedrag van een post is de waarde van het uitgevoerde werk tegen de prijzen v
 ## De twee totaalregels
 
 - **Totaal · Directe kosten** telt de posten op: de waarde van het werk tegen begrotingsprijzen.
-- **Aanneemsom excl. BTW** laat dezelfde voortgang zien op het niveau waarop de opdrachtgever betaalt, dus met de opslagen. Het programma rekent de directe kosten naar rato om naar de aanneemsom.
+- **Aanneemsom excl. BTW** laat dezelfde voortgang zien op het niveau waarop de opdrachtgever betaalt, dus met de opslagen. Met meer- of minderwerk waarop akkoord is, heet deze regel **Aanneemsom na wijzigingen**, ook in het rapport **Stand werk**. Het programma rekent de directe kosten naar rato om naar de aanneemsom.
 
 Zolang je geen aanneemsom hebt ingevuld, rekent de weergave met het totaal van de begroting exclusief btw, met opslagen en afronding: het bedrag **Begroting · excl. btw** bovenin het scherm. Is er een ander bedrag afgesproken, ga dan naar **Begroting › Projectgegevens**, open de kaart **Contract** en vul **Aanneemsom excl. btw (€)** in; het teken is dat van je valuta. Maak het veld leeg om weer de begroting te volgen.
 

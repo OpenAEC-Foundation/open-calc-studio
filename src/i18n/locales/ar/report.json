@@ -94,7 +94,8 @@
     "signContractor": "المقاول",
     "signClient": "العميل",
     "variations": "الأعمال الإضافية والمحذوفة، المعتمدة",
-    "contractSumAfter": "قيمة العقد بعد التغييرات"
+    "contractSumAfter": "قيمة العقد بعد التغييرات",
+    "variationsToDate": "الأعمال الإضافية والمحذوفة حتى هذا المستخلص"
   },
   "measurements": {
     "count": "العدد",

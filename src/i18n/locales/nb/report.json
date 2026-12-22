@@ -94,7 +94,8 @@
     "signContractor": "Entreprenør",
     "signClient": "Byggherre",
     "variations": "Endringer, avtalt",
-    "contractSumAfter": "Kontraktssum etter endringer"
+    "contractSumAfter": "Kontraktssum etter endringer",
+    "variationsToDate": "Endringer til og med dette avdraget"
   },
   "measurements": {
     "count": "Antall",

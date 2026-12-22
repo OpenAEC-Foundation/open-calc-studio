@@ -94,7 +94,8 @@
     "signContractor": "Yüklenici",
     "signClient": "İşveren",
     "variations": "Ek ve eksilen işler, anlaşılan",
-    "contractSumAfter": "Değişikliklerden sonra sözleşme bedeli"
+    "contractSumAfter": "Değişikliklerden sonra sözleşme bedeli",
+    "variationsToDate": "Bu hakedişe kadar (dahil) ek ve eksilen işler"
   },
   "measurements": {
     "count": "Adet",

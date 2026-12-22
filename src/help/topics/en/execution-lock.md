@@ -10,10 +10,9 @@ Lock a term once its figures have gone to the client, for example with the invoi
 ## Lock a term
 
 1. Open **Execution** and click the tab of the term.
-2. Click the tab again to open the panel below it.
-3. Click **Lock**.
+2. In the **Payment certificate** panel on the right, click **Lock**. If the panel is folded, click the bar with that name first.
 
-Earlier terms that are still open are locked too; the program asks first. The tab of a locked term shows a padlock, and a line above the table says since when it is locked.
+Earlier terms that are still open are locked too; the app asks first. The tab of a locked term shows a padlock, and a line above the table says since when it is locked.
 
 ## What a locked term does
 
@@ -23,6 +22,6 @@ Earlier terms that are still open are locked too; the program asks first. The ta
 
 ## Open a locked term again
 
-Click the tab of the term, then **Unlock** above the table. The term then follows the estimate of today again; the figures of the day it was locked are gone. Only the latest locked term can be opened: with a later term locked, unlock that one first. `Ctrl+Z` undoes locking and unlocking.
+Click the tab of the term, then **Unlock**, above the table or in the panel, and confirm. The term then follows the estimate of today again; the figures of the day it was locked are gone. Only the latest locked term can be opened: with a later term locked, unlock that one first. `Ctrl+Z` undoes locking and unlocking.
 
 How to fill in a term is explained in [Execution: record the work per term](help:execution).

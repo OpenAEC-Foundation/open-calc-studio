@@ -94,7 +94,8 @@
     "signContractor": "Contractor",
     "signClient": "Client",
     "variations": "Variations, agreed",
-    "contractSumAfter": "Contract sum after variations"
+    "contractSumAfter": "Contract sum after variations",
+    "variationsToDate": "Variations up to this term"
   },
   "measurements": {
     "count": "Count",

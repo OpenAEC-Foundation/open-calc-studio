@@ -94,7 +94,8 @@
     "signContractor": "Contractista",
     "signClient": "Client",
     "variations": "Addicionals i deductius, aprovats",
-    "contractSumAfter": "Pressupost de contracta després de les modificacions"
+    "contractSumAfter": "Pressupost de contracta després de les modificacions",
+    "variationsToDate": "Addicionals i deductius fins a aquesta certificació inclosa"
   },
   "measurements": {
     "count": "Uts.",

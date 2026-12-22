@@ -53,6 +53,10 @@ const REPORT_VIEWS: { value: ReportView; helpId: RibbonCommandId; labelKey: stri
   { value: 'ibis', helpId: 'reports.ibis', labelKey: 'rapportage.viewBouw2', icon: reportBouw2Icon, titleKey: 'rapportage.viewBouw2Title' },
   { value: 'directie', helpId: 'reports.directie', labelKey: 'rapportage.viewDirectie', icon: reportDirectieIcon, titleKey: 'rapportage.viewDirectieTitle' },
   { value: 'afmetingenstaat', helpId: 'reports.afmetingenstaat', labelKey: 'rapportage.viewAfmetingenstaat', icon: reportAfmetingenstaatIcon, titleKey: 'rapportage.viewAfmetingenstaatTitle' },
+];
+
+/** The reports of the billing terms (issue #46) have a group of their own, next to Export. */
+const EXECUTION_VIEWS: typeof REPORT_VIEWS = [
   { value: 'standvanhetwerk', helpId: 'reports.standvanhetwerk', labelKey: 'rapportage.viewStandVanHetWerk', icon: reportStandVanHetWerkIcon, titleKey: 'rapportage.viewStandVanHetWerkTitle' },
   { value: 'termijnstaat', helpId: 'reports.termijnstaat', labelKey: 'rapportage.viewTermijnstaat', icon: reportTermijnstaatIcon, titleKey: 'rapportage.viewTermijnstaatTitle' },
 ];
@@ -147,21 +151,23 @@ export default function RapportageTab() {
     setActiveContentTab("rapport");
   };
 
+  const viewButtons = (views: typeof REPORT_VIEWS) => views.map((v) => (
+    <RibbonButton
+      key={v.value}
+      helpId={v.helpId}
+      icon={v.icon}
+      label={t(v.labelKey)}
+      title={t(v.titleKey)}
+      onClick={() => handleViewClick(v.value)}
+      active={reportView === v.value}
+    />
+  ));
+
   return (
     <div className="ribbon-content">
       <div className="ribbon-groups">
         <RibbonGroup label={t('rapportage.reporting')}>
-          {REPORT_VIEWS.map((v) => (
-            <RibbonButton
-              key={v.value}
-              helpId={v.helpId}
-              icon={v.icon}
-              label={t(v.labelKey)}
-              title={t(v.titleKey)}
-              onClick={() => handleViewClick(v.value)}
-              active={reportView === v.value}
-            />
-          ))}
+          {viewButtons(REPORT_VIEWS)}
         </RibbonGroup>
 
         {showProjectDocuments && (
@@ -260,6 +266,10 @@ export default function RapportageTab() {
             <RibbonButton helpId="reports.ifcExport" icon={exportIcon} label="IFC" title={t("rapportage.ifcExport")} size="small" onClick={handleIfcExport} />
             <RibbonButton helpId="reports.htmlExport" icon={exportIcon} label="HTML" title={t("rapportage.htmlExport")} size="small" onClick={handleHtmlExport} />
           </RibbonButtonStack>
+        </RibbonGroup>
+
+        <RibbonGroup label={t('common:workspace.shell.execution')}>
+          {viewButtons(EXECUTION_VIEWS)}
         </RibbonGroup>
       </div>
 

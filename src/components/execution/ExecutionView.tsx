@@ -7,19 +7,21 @@ import { currencyDigits, currencySymbol, decimalSeparator, formatDecimals, forma
 import { estimateTotals } from '@/services/grid/estimateTotals';
 import { effectiveContractSum, readContractInfo } from '@/services/contract/contractInfo';
 import { paymentTermsOf } from '@/services/execution/paymentTerms';
+import { buildPaymentCertificate } from '@/services/execution/paymentCertificate';
+import { PAYMENT_CERTIFICATE_VIEW } from '@/services/print/paymentCertificateRequest';
 import {
-  addTerm, buildExecutionStatement, buildTermsOverview, canUnlock, chapterProgress, filterCounts, isFrozen, lockTerm, milestonesOfTerm, nextPeriod, openBefore, parsePercent, periodOverlapsEarlier,
+  addTerm, buildExecutionStatement, buildTermsOverview, canUnlock, chapterProgress, filterCounts, isFrozen, lockTerm, nextPeriod, openBefore, parsePercent, periodOverlapsEarlier,
   periodReversed, postsUnder, previousShareOf, progressOf, reachMilestone, readExecution, removeTerm, setMilestones, setSettleBy, setTermLines, setTermQuantities, shareEntries, termMilestones, termNumbers, unlockTerm,
-  updateTerm, visibleRows,
+  updateTerm, valueBefore, visibleRows,
   type ChapterProgress, type ExecutionAmounts, type ExecutionChapterRow, type ExecutionPostRow, type ExecutionRow, type ExecutionStatement, type PostFilter, type TermsOverview,
 } from '@/services/execution/executionStatement';
-import { chapterSums, contractDeviations, contractLevel, postsInChapters, setVariations, type ContractLevel } from '@/services/execution/variations';
+import { contractDeviations, contractLevel, orderAmount, postsInChapters, setVariations, type ContractLevel } from '@/services/execution/variations';
 import { localIsoDate, parseLocalIsoDate } from '@/utils/localDate';
 import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
 import type { ExecutionData, ExecutionTerm, MeasurementLine, VariationOrder } from '@/types/costModel';
 import { uiText } from '@/i18n/uiText';
-import { historyKey, isSaveKey, moveInColumn, stepHistory } from './entryKeys';
-import { MilestonesTable } from './MilestonesTable';
+import { historyKey, isSaveKey, moveInColumn, onChoiceKeys, stepHistory } from './entryKeys';
+import { TermPanel, type WaitingOrders } from './TermPanel';
 import { VariationsTable } from './VariationsTable';
 import { TermLinesRow } from './TermLinesRow';
 import './execution.css';
@@ -156,8 +158,9 @@ const Remaining: React.FC<{ row: ExecutionAmounts; money: Money; overrun: string
   return <td className={`oa-number${over ? ' exec-over' : ''}`} title={over ? overrun : undefined}>{money(Math.abs(left) < 0.005 ? 0 : left)}</td>;
 };
 
-const PostRow = React.memo(function PostRow({ row, money, moneyKeepZero, labels, showPrevious, locked, lines, linesOpen, open, onQuantity, onToggleLines }: {
+const PostRow = React.memo(function PostRow({ row, money, moneyKeepZero, labels, showPrevious, locked, lines, linesOpen, open, note, onQuantity, onToggleLines }: {
   row: ExecutionPostRow;
+  note?: string;
   /** In the chapter of a variation order that is not agreed yet: its work does not count. */
   open?: boolean;
   /** The number of measurement lines the post has in this term; with lines the post is their sum. */
@@ -182,18 +185,43 @@ const PostRow = React.memo(function PostRow({ row, money, moneyKeepZero, labels,
   const previousQuantity = row.previous !== 0 ? `${quantityText(row.previous)} ${row.unit}`.trim() : undefined;
   // Emptied means nothing in this term; a zero would book back everything from the earlier terms.
   const clear = () => onQuantity(row.id, 'term', 0);
-  // With measurement lines the fields show their sum; the lines are where you type.
+  // With measurement lines the post is their sum: figures to read, and the quantity leads to the lines, where you type.
   const derived = lines > 0;
   const derivedTitle = derived ? labels.linesSum(lines) : undefined;
+  const calculated = derived && !locked;
+  const rowRef = useRef<HTMLTableRowElement>(null);
+  const focusLines = useRef(false);
+  /** The first line stands two rows down, under the head of the lines. */
+  const focusFirstLine = () => rowRef.current?.nextElementSibling?.nextElementSibling?.querySelector<HTMLInputElement>('input[data-column^="line-count"]')?.focus();
+  useEffect(() => {
+    if (!linesOpen || !focusLines.current) return;
+    focusLines.current = false;
+    focusFirstLine();
+  }, [linesOpen]);
+  const toLines = () => {
+    if (linesOpen) { focusFirstLine(); return; }
+    focusLines.current = true;
+    onToggleLines(row.id);
+  };
   return (
-    <tr className={open ? 'exec-variation-open' : undefined}>
-      <PostName row={row} lines={{ open: linesOpen, filled: derived, label: `${labels.lines}: ${name}`, title: labels.lines, onToggle: () => onToggleLines(row.id) }} />
+    <tr ref={rowRef} className={open ? 'exec-variation-open' : undefined}>
+      <PostName row={row} note={note} lines={{ open: linesOpen, count: lines, label: `${labels.lines}: ${name}`, title: labels.lines, onToggle: () => onToggleLines(row.id) }} />
       <td className="oa-number">{quantityText(row.budgetQuantity)}</td>
       <td className="exec-unit">{row.unit}</td>
       <td className="oa-number">{money(row.unitPrice)}</td>
       <td className="oa-number">{money(row.budgetAmount)}</td>
       {/* Without a budgeted quantity there is no share; then the quantity itself tells where the post stood. */}
       {showPrevious && <td className="oa-number" title={previousQuantity}>{previous === null ? previousQuantity : percentText(previous)}</td>}
+      {calculated ? (
+        <>
+          <td className="oa-number exec-result">
+            <button type="button" className="exec-to-lines" aria-label={`${labels.termQuantity}: ${name}, ${quantityText(row.term) || '0'} ${row.unit}. ${derivedTitle}`} title={derivedTitle} onClick={toLines}>{quantityText(row.term) || '0'}</button>
+          </td>
+          <td className="oa-number exec-result" title={derivedTitle}>{money(row.termAmount)}</td>
+          <td className="oa-number exec-result exec-result--share" title={derivedTitle}>{percentText(progressOf(row))}</td>
+          <td className="oa-number exec-result" title={derivedTitle}>{quantityText(row.toDate)}</td>
+        </>
+      ) : (<>
       <td className="exec-input" title={derivedTitle}>
         <EntryField value={tidy(row.term)} column="term" placeholder={row.unit} disabled={locked || derived} label={`${labels.termQuantity}: ${name}`}
           onCommit={(quantity) => onQuantity(row.id, 'term', quantity)} onClear={clear} />
@@ -211,13 +239,14 @@ const PostRow = React.memo(function PostRow({ row, money, moneyKeepZero, labels,
         <EntryField value={tidy(row.toDate)} column="toDate" placeholder={row.unit} disabled={locked || derived} label={`${labels.quantity}: ${name}`}
           onCommit={(quantity) => onQuantity(row.id, 'toDate', quantity)} onClear={clear} />
       </td>
+      </>)}
       <td className="oa-number">{money(row.toDateAmount)}</td>
       <Remaining row={row} money={moneyKeepZero} overrun={labels.overrun} />
     </tr>
   );
 // The statement is rebuilt after every entry; only the rows whose figures changed redraw.
 }, (a, b) => a.money === b.money && a.moneyKeepZero === b.moneyKeepZero && a.labels === b.labels && a.showPrevious === b.showPrevious && a.locked === b.locked && a.onQuantity === b.onQuantity
-  && a.lines === b.lines && a.linesOpen === b.linesOpen && a.open === b.open && a.onToggleLines === b.onToggleLines
+  && a.lines === b.lines && a.linesOpen === b.linesOpen && a.open === b.open && a.note === b.note && a.onToggleLines === b.onToggleLines
   && (Object.keys(a.row) as (keyof ExecutionPostRow)[]).every(key => a.row[key] === b.row[key]));
 
 /** A small padlock: on the tab of a locked term. */
@@ -237,23 +266,28 @@ const Chevron: React.FC = () => (
 
 /**
  * Code and description of a post. Where a term is filled in, an arrow folds
- * out the measurement lines of the post in that term, darker when it has any;
+ * out the measurement lines of the post in that term, darker when it has any,
+ * and their number stands after the name, so a folded post tells it too;
  * elsewhere an empty slot keeps the text in line with the chapter above it.
  */
 const PostName: React.FC<{
   row: ExecutionPostRow;
-  lines?: { open: boolean; filled: boolean; label: string; title: string; onToggle: () => void };
-}> = ({ row, lines }) => (
+  /** The variation order that drops the post. */
+  note?: string;
+  lines?: { open: boolean; count: number; label: string; title: string; onToggle: () => void };
+}> = ({ row, note, lines }) => (
   <>
     <td className="exec-code">{row.code}</td>
     <td className="exec-description" style={{ paddingInlineStart: 4 + row.depth * 16 }} title={row.description}>
       {lines ? (
-        <button type="button" className={`grid-collapse-btn exec-lines-toggle${lines.open ? '' : ' is-collapsed'}${lines.filled ? ' has-lines' : ''}`} aria-expanded={lines.open}
+        <button type="button" className={`grid-collapse-btn exec-lines-toggle${lines.open ? '' : ' is-collapsed'}${lines.count > 0 ? ' has-lines' : ''}`} aria-expanded={lines.open}
           aria-label={lines.label} title={lines.title} onClick={lines.onToggle}>
           <Chevron />
         </button>
       ) : <span className="grid-collapse-spacer" aria-hidden="true" />}
       {row.description}
+      {lines && lines.count > 0 && <span className="exec-chapter-note">{`${lines.title}: ${lines.count}`}</span>}
+      {note && <span className="exec-chapter-note">{note}</span>}
     </td>
   </>
 );
@@ -273,23 +307,40 @@ const ChapterName: React.FC<{ row: ExecutionChapterRow; colSpan?: number; collap
   </>
 );
 
-/** The chapters of variation orders in a term: the note after the name, and the posts whose work does not count yet. */
-interface OrderMarks { notes: Map<string, string>; open: Set<string> }
-const NO_MARKS: OrderMarks = { notes: new Map(), open: new Set() };
-function orderMarks(orders: readonly VariationOrder[], level: ContractLevel, rows: readonly ExecutionRow[], note: (key: 'pending' | 'agreed', name: string) => string): OrderMarks {
+/**
+ * The variation orders in a term: the note after the name of a row, the rows
+ * that count for nothing (grey), and the dropped work with nothing left to
+ * bill, where nothing is to be filled in.
+ */
+interface OrderMarks { notes: Map<string, string>; open: Set<string>; dropped: Set<string> }
+type OrderNote = 'pending' | 'later' | 'agreed' | 'dropped' | 'droppedPart' | 'dropPending';
+const NOTE_KEYS: Record<OrderNote, string> = {
+  pending: 'execution.orderPending', later: 'execution.orderLater', agreed: 'execution.orderAgreed', dropped: 'execution.orderDropped', droppedPart: 'execution.orderDroppedPart', dropPending: 'execution.orderDropPending',
+};
+const NO_MARKS: OrderMarks = { notes: new Map(), open: new Set(), dropped: new Set() };
+function orderMarks(orders: readonly VariationOrder[], level: ContractLevel, rows: readonly ExecutionRow[], note: (key: OrderNote, name: string) => string): OrderMarks {
   if (orders.length === 0) return NO_MARKS;
-  const pending = new Set(level.excluded);
+  const out = new Set(level.excluded);
   const agreed = new Set(level.approved);
+  const counted = new Set(level.counted);
+  // Dropped in part, or partly done before it was: the rest is work like any other.
+  const partly = new Set(level.orderValues.filter(order => (order.rest ?? 0) > 0).map(order => order.id));
+  const gone = new Set<string>();
   const notes = new Map<string, string>();
   for (const order of orders) {
-    if (!order.chapterId) continue;
     const name = order.number.trim() || order.description.trim();
-    if (pending.has(order.chapterId)) notes.set(order.chapterId, note('pending', name));
-    else if (agreed.has(order.chapterId)) notes.set(order.chapterId, note('agreed', name));
+    // Agreed, but after this term: that is another reason than no agreement.
+    const waits = (none: OrderNote): OrderNote => (order.approvedOn ? 'later' : none);
+    if (order.droppedId) {
+      const left = partly.has(order.id);
+      if (counted.has(order.id) && !left) gone.add(order.droppedId);
+      notes.set(order.droppedId, note(counted.has(order.id) ? (left ? 'droppedPart' : 'dropped') : waits('dropPending'), name));
+    } else if (order.chapterId && out.has(order.chapterId)) notes.set(order.chapterId, note(waits('pending'), name));
+    else if (order.chapterId && agreed.has(order.chapterId)) notes.set(order.chapterId, note('agreed', name));
   }
-  const open = postsInChapters(rows, pending);
-  for (const id of pending) open.add(id);
-  return { notes, open };
+  const below = (ids: ReadonlySet<string>) => [...ids, ...postsInChapters(rows, ids)];
+  // Also in an open term before the agreement: the price agreed leaves nothing to bill there either.
+  return { notes, open: new Set([...below(out), ...below(gone)]), dropped: new Set(below(new Set([...gone, ...level.finished]))) };
 }
 
 /** Chapter: amounts only, since quantities of different posts do not add up; one percentage sets every post below it. */
@@ -378,7 +429,7 @@ const TermsTable: React.FC<{
             <tr key={row.id} className={[row.kind === 'chapter' && 'exec-chapter', marks.open.has(row.id) && 'exec-variation-open'].filter(Boolean).join(' ') || undefined}>
               {row.kind === 'chapter'
                 ? <ChapterName row={row} collapsed={collapsed.has(row.id)} note={marks.notes.get(row.id)} onToggle={onToggle} />
-                : <PostName row={row} />}
+                : <PostName row={row} note={marks.notes.get(row.id)} />}
               <td className="oa-number">{money(row.budgetAmount)}</td>
               {amounts(row.id)}
               {tail(row)}
@@ -461,8 +512,8 @@ export const ExecutionView: React.FC = () => {
   // The first term has nothing before it, so its table leaves that column out.
   const showPrevious = !!term && execution.terms.indexOf(term) > 0;
 
-  /** One term to fill in, all terms next to each other to read, the variation orders, or the milestone payment schedule. */
-  const [mode, setMode] = useState<'entry' | 'terms' | 'variations' | 'milestones'>('entry');
+  /** One term to fill in, all terms next to each other to read, or the variation orders. */
+  const [mode, setMode] = useState<'entry' | 'terms' | 'variations'>('entry');
   // Name and period of a term are set once; they sit in a small panel under the tab of the term.
   const [editing, setEditing] = useState(false);
   const viewRef = useRef<HTMLDivElement>(null);
@@ -517,16 +568,19 @@ export const ExecutionView: React.FC = () => {
   const estimated = readContractInfo(schedule.contract).contractSum === null;
   const overview = useMemo(() => (mode === 'terms' ? buildTermsOverview(items, execution, todaySum, estimated) : null), [mode, items, execution, todaySum, estimated]);
   // The chapters a milestone can belong to, with how far each one is.
-  const chapters = useMemo(() => (mode === 'milestones' || mode === 'variations' ? chapterProgress(items, execution) : NO_CHAPTERS), [mode, items, execution]);
+  const chapters = useMemo(() => (mode === 'entry' && execution.settleBy === 'milestones' ? chapterProgress(statement.rows) : NO_CHAPTERS), [mode, execution.settleBy, statement.rows]);
   // A locked term counts with what it kept; an open one with the contract laid down, or the sum of today.
   const level = useMemo(() => contractLevel(execution, termId, statement, todaySum, estimated), [execution, termId, statement, todaySum, estimated]);
-  const markNote = useCallback((key: 'pending' | 'agreed', name: string) => t(key === 'pending' ? 'execution.orderPending' : 'execution.orderAgreed', { number: name }), [t]);
+  // What the terms before this one came to; the rest of the value is of this term, as on its certificate.
+  const before = useMemo(() => valueBefore(items, execution, termId, todaySum, estimated), [items, execution, termId, todaySum, estimated]);
+  const certificate = useMemo(() => (mode === 'entry' && termId ? buildPaymentCertificate(items, execution, termId, paymentTermsOf(schedule.contract, items), currencyDigits(schedule.currency)) : null),
+    [mode, items, execution, termId, schedule.contract, schedule.currency]);
+  const markNote = useCallback((key: OrderNote, name: string) => t(NOTE_KEYS[key], { number: name }), [t]);
   const marks = useMemo(() => orderMarks(execution.variations ?? [], level, statement.rows, markNote), [execution.variations, level, statement.rows, markNote]);
   const overviewMarks = useMemo(() => (overview ? orderMarks(execution.variations ?? [], overview.level, overview.rows, markNote) : NO_MARKS), [execution.variations, overview, markNote]);
-  // The orders and the milestones stand as they are now: on the estimate of today, every agreed order counted,
-  // also when the latest term is locked.
+  // The orders stand as they are now: on the estimate of today, every agreed order counted, also when the latest term is locked.
   const now = useMemo(() => {
-    if (mode !== 'variations' && mode !== 'milestones') return null;
+    if (mode !== 'variations') return null;
     const live = buildExecutionStatement(items, execution, null);
     return { statement: live, level: contractLevel(execution, null, live, todaySum, estimated) };
   }, [mode, items, execution, todaySum, estimated]);
@@ -546,6 +600,8 @@ export const ExecutionView: React.FC = () => {
   termIdRef.current = termId;
   const statementRef = useRef<ExecutionStatement>(statement);
   statementRef.current = statement;
+  const droppedRef = useRef(marks.dropped);
+  droppedRef.current = marks.dropped;
   const filterRef = useRef(filter);
   filterRef.current = filter;
   const keep = useCallback((ids: string[]) => {
@@ -574,8 +630,8 @@ export const ExecutionView: React.FC = () => {
     const current = data.terms.find(candidate => candidate.id === currentTermId);
     if (!currentTermId || !current || isFrozen(data, currentTermId)) return;
     const entries = shareEntries(postsUnder(statementRef.current.rows, chapterId), share, current.quantities, tidy);
-    // A post with measurement lines follows its lines.
-    for (const id of Object.keys(entries)) if (current.lines?.[id]) delete entries[id];
+    // A post with measurement lines follows its lines; on dropped work nothing is filled in.
+    for (const id of Object.keys(entries)) if (current.lines?.[id] || droppedRef.current.has(id)) delete entries[id];
     if (Object.keys(entries).length === 0) return;
     keep(Object.keys(entries));
     commitExecution(setTermQuantities(data, currentTermId, entries));
@@ -672,46 +728,6 @@ export const ExecutionView: React.FC = () => {
   // A period that is wrong brings its fields on screen, so the warning has something to point at.
   useEffect(() => { if (reversed || overlaps) setEditing(true); }, [reversed, overlaps]);
 
-  if (!term) {
-    return (
-      <div className="exec-view">
-        <div className="oa-empty exec-empty">
-          <p>{t('execution.intro')}</p>
-          <button className="oa-button oa-button--primary" onClick={newTerm}>{t('execution.addTerm')}</button>
-        </div>
-      </div>
-    );
-  }
-
-  const posts = counts.all > 0;
-  const earlier = term !== latest;
-  const unlockable = canUnlock(execution, term.id);
-  const lockedDay = parseLocalIsoDate(locked?.date);
-  const lockedDate = lockedDay ? dateFormat.format(lockedDay) : '';
-  // More done than agreed bills more than the sum after changes; with milestones the certificate counts those instead.
-  const milestoneBasis = termMilestones(execution, termId);
-  const overContract = level.sumAfter > 0 && level.toDate - level.sumAfter > 0.005 && !milestoneBasis;
-  // What the orders and the milestones do to this term, said in the term itself.
-  const orders = execution.variations ?? [];
-  const pendingOrders = orders.filter(order => order.chapterId && level.excluded.includes(order.chapterId));
-  const pendingWork = pendingOrders.length > 0 ? chapterSums(statement.rows, new Set(level.excluded)).toDate * level.factor : 0;
-  const reachedNow = milestoneBasis ? milestonesOfTerm(milestoneBasis, execution, termId) : [];
-  const deviationCount = frozen ? 0 : contractDeviations(execution, statement).length;
-  const goTo = (target: 'variations' | 'milestones', label: string) => (
-    <button type="button" className="oa-button oa-button--quiet oa-button--compact" onClick={() => { setMode(target); setEditing(false); }}>{label}</button>
-  );
-  const contractHelp = t('execution.valueOfWorkHelp', { amount: moneyKeepZero(level.contractSum) });
-  const shareLabel = t('execution.shareBelow');
-  const totalLabel = `${tr('columns.total')} · ${t('workspace.proposal.direct')}`;
-  const detailsLabel = t('execution.termDetails');
-  const collapseLabel = t(allCollapsed ? 'execution.expandAll' : 'execution.collapseAll');
-  // In the header of the description column, where the chevrons of the chapters are.
-  const collapseButton = chapterIds.length > 0 && (
-    <button type="button" className={`grid-collapse-btn${allCollapsed ? ' is-collapsed' : ''}`} aria-expanded={!allCollapsed} aria-label={collapseLabel} title={collapseLabel}
-      onClick={() => setCollapsed(allCollapsed ? NO_IDS : new Set(chapterIds))}>
-      <Chevron />
-    </button>
-  );
   const pick = (value: string) => {
     if (value === ALL_TERMS) { setMode('terms'); setEditing(false); return; }
     setPickedId(value);
@@ -730,44 +746,113 @@ export const ExecutionView: React.FC = () => {
     tabs[(at + (forward ? 1 : -1) + tabs.length) % tabs.length].focus();
   };
 
-  return (
-    <div className="exec-view" ref={viewRef}>
-      {/* The terms are the tabs of the table; the first tab puts them all next to each other. */}
-      <div className="exec-tabs">
-        <div className="exec-tablist" role="tablist" aria-label={t('execution.termPicker')} onKeyDown={onTabKey}>
-          <button type="button" role="tab" className="exec-tab" aria-selected={mode === 'terms'} tabIndex={mode === 'terms' ? 0 : -1} onClick={() => pick(ALL_TERMS)}>
-            <span className="exec-tab-name">{t('execution.viewAllTerms')}</span>
-          </button>
-          {execution.terms.map((candidate, index) => {
-            const label = [termLabel(candidate, numbers[index]), candidate.locked && t('execution.lockedTab')].filter(Boolean).join(' · ');
-            const name = <span className="exec-tab-name">{candidate.locked && <Padlock />}{t('execution.term', { number: numbers[index] })}</span>;
-            if (mode !== 'entry' || candidate.id !== term.id) {
-              const month = monthText(candidate);
-              return (
-                <button key={candidate.id} type="button" role="tab" className="exec-tab" aria-selected={false} aria-label={label} title={label} tabIndex={-1} onClick={() => pick(candidate.id)}>
-                  {name}{month && <span className="exec-tab-period">{month}</span>}
-                </button>
-              );
-            }
-            // The chosen tab tells the whole period and the name; a click on it opens them to change.
-            const detail = periodAndName(candidate);
+  const detailsLabel = t('execution.termDetails');
+  // Without a term the overview is what is open: it says what a term is.
+  const overviewOpen = mode === 'terms' || (!term && mode === 'entry');
+  // The terms are the tabs of the table; the first tab puts them all next to each other.
+  const tabs = (
+    <div className="exec-tabs">
+      <div className="exec-tablist" role="tablist" aria-label={t('execution.termPicker')} onKeyDown={onTabKey}>
+        <button type="button" role="tab" className="exec-tab" aria-selected={overviewOpen} tabIndex={overviewOpen ? 0 : -1} onClick={() => pick(ALL_TERMS)}>
+          <span className="exec-tab-name">{t('execution.viewAllTerms')}</span>
+        </button>
+        {execution.terms.map((candidate, index) => {
+          const label = [termLabel(candidate, numbers[index]), candidate.locked && t('execution.lockedTab')].filter(Boolean).join(' · ');
+          const name = <span className="exec-tab-name">{candidate.locked && <Padlock />}{t('execution.term', { number: numbers[index] })}</span>;
+          if (mode !== 'entry' || candidate.id !== termId) {
+            const month = monthText(candidate);
             return (
-              <button key={candidate.id} ref={activeTabRef} type="button" role="tab" className="exec-tab" aria-selected aria-label={label} title={detailsLabel}
-                aria-haspopup="dialog" aria-expanded={editing} tabIndex={0} onClick={toggleDetails}>
-                {name}{detail && <span className="exec-tab-period">{detail}</span>}<Chevron />
+              <button key={candidate.id} type="button" role="tab" className="exec-tab" aria-selected={false} aria-label={label} title={label} tabIndex={-1} onClick={() => pick(candidate.id)}>
+                {name}{month && <span className="exec-tab-period">{month}</span>}
               </button>
             );
-          })}
-          {/* Variation orders and the schedule of payment are no terms: they come after them, behind the button for a new one. */}
-          <button type="button" role="tab" className="exec-tab exec-tab--after" data-tab="variations" aria-selected={mode === 'variations'} tabIndex={mode === 'variations' ? 0 : -1} onClick={() => { setMode('variations'); setEditing(false); }}>
-            <span className="exec-tab-name">{t('execution.variations')}</span>
-          </button>
-          <button type="button" role="tab" className="exec-tab exec-tab--after" data-tab="milestones" aria-selected={mode === 'milestones'} tabIndex={mode === 'milestones' ? 0 : -1} onClick={() => { setMode('milestones'); setEditing(false); }}>
-            <span className="exec-tab-name">{t('execution.milestones')}</span>
-          </button>
-        </div>
-        <button type="button" className="exec-tab exec-tab-new" onClick={newTerm}>{t('execution.addTerm')}</button>
+          }
+          // The chosen tab tells the whole period and the name; a click on it opens them to change.
+          const detail = periodAndName(candidate);
+          return (
+            <button key={candidate.id} ref={activeTabRef} type="button" role="tab" className="exec-tab" aria-selected aria-label={label} title={detailsLabel}
+              aria-haspopup="dialog" aria-expanded={editing} tabIndex={0} onClick={toggleDetails}>
+              {name}{detail && <span className="exec-tab-period">{detail}</span>}<Chevron />
+            </button>
+          );
+        })}
+        {/* Variation orders are no term: they come after them, behind the button for a new one. */}
+        <button type="button" role="tab" className="exec-tab exec-tab--after" data-tab="variations" aria-selected={mode === 'variations'} tabIndex={mode === 'variations' ? 0 : -1} onClick={() => { setMode('variations'); setEditing(false); }}>
+          <span className="exec-tab-name">{t('execution.variations')}</span>
+        </button>
       </div>
+      <button type="button" className="exec-tab exec-tab-new" onClick={newTerm}>{t('execution.addTerm')}</button>
+    </div>
+  );
+  const variations = mode === 'variations' && now && (
+    <VariationsTable execution={execution} numbers={numbers} statement={now.statement} level={now.level} levelFor={levelFor} money={moneyKeepZero}
+      onVariations={(next) => commitExecution(setVariations(storedExecution(), next))} />
+  );
+
+  if (!term) {
+    return (
+      <div className="exec-view" ref={viewRef} onKeyDown={onChoiceKeys}>
+        {tabs}
+        {variations || (
+          <div className="oa-empty exec-empty">
+            <p>{t('execution.intro')}</p>
+            <button className="oa-button oa-button--primary" onClick={newTerm}>{t('execution.addTerm')}</button>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  const posts = counts.all > 0;
+  const earlier = term !== latest;
+  const unlockable = canUnlock(execution, term.id);
+  const lockedDay = parseLocalIsoDate(locked?.date);
+  const lockedDate = lockedDay ? dateFormat.format(lockedDay) : '';
+  // More done than agreed bills more than the sum after changes; with milestones the certificate counts those instead.
+  const milestoneBasis = termMilestones(execution, termId);
+  const overContract = level.sumAfter > 0 && level.toDate - level.sumAfter > 0.005 && !milestoneBasis;
+  // The orders that change nothing in this term yet: not agreed, or agreed after it.
+  const waiting = (agreed: boolean): WaitingOrders => {
+    const list = (execution.variations ?? []).filter(order => !!order.approvedOn === agreed && !level.counted.includes(order.id));
+    return {
+      names: list.map(order => order.number.trim() || order.description.trim()).filter(Boolean).join(', '),
+      amount: list.reduce((sum, order) => sum + orderAmount(order, statement.rows, level.factor, execution.variations), 0),
+    };
+  };
+  // With milestones the table still decides about extra work with a chapter of its own.
+  const paidByTable = (execution.variations ?? []).filter(order => order.chapterId && level.counted.includes(order.id)).map(order => order.number.trim() || order.description.trim()).filter(Boolean).join(', ');
+  const deviationCount = frozen ? 0 : contractDeviations(execution, statement).length;
+  const openVariations = () => { setMode('variations'); setEditing(false); };
+  /** The report of this term; it follows the term picked here. */
+  const openCertificate = () => {
+    const state = useAppStore.getState();
+    state.setReportTermId(term.id);
+    state.setReportView(PAYMENT_CERTIFICATE_VIEW);
+    state.setActiveContentTab('rapport');
+  };
+  /** By the state of the work, or in fixed parts; the choice for parts brings the first one along. */
+  const payBy = (by: 'work' | 'milestones') => {
+    const data = storedExecution();
+    // The choice is about the whole project: another term that is still open is worth something else after it.
+    if (data.terms.some(other => other.id !== term.id && !isFrozen(data, other.id)) && !window.confirm(t('execution.payByConfirm'))) return;
+    const ready = by === 'milestones' && !data.milestones?.length ? setMilestones(data, [{ id: crypto.randomUUID(), description: '', percent: 0 }]) : data;
+    commitExecution(setSettleBy(ready, by));
+  };
+  const contractHelp = t('execution.valueOfWorkHelp', { amount: moneyKeepZero(level.contractSum) });
+  const shareLabel = t('execution.shareBelow');
+  const totalLabel = `${tr('columns.total')} · ${t('workspace.proposal.direct')}`;
+  const collapseLabel = t(allCollapsed ? 'execution.expandAll' : 'execution.collapseAll');
+  // In the header of the description column, where the chevrons of the chapters are.
+  const collapseButton = chapterIds.length > 0 && (
+    <button type="button" className={`grid-collapse-btn${allCollapsed ? ' is-collapsed' : ''}`} aria-expanded={!allCollapsed} aria-label={collapseLabel} title={collapseLabel}
+      onClick={() => setCollapsed(allCollapsed ? NO_IDS : new Set(chapterIds))}>
+      <Chevron />
+    </button>
+  );
+  return (
+    // The keys of the panel come by here too: it is drawn elsewhere on screen, not elsewhere in the view.
+    <div className="exec-view" ref={viewRef} onKeyDown={onChoiceKeys}>
+      {tabs}
 
       {mode === 'entry' && editing && (
         <div className="exec-popover" style={{ top: panelPlace.top, insetInlineStart: panelPlace.start }} role="dialog" data-help-topic="execution"
@@ -790,20 +875,15 @@ export const ExecutionView: React.FC = () => {
             onCommit={(value) => commitExecution(updateTerm(storedExecution(), term.id, { periodEnd: value }))} />
           <div className="exec-popover-actions">
             {/* A locked term is opened again before anything else can happen to it. */}
-            {locked
-              ? <button type="button" className="oa-button oa-button--quiet oa-button--compact" disabled={!unlockable} title={unlockable ? undefined : t('execution.unlockLaterFirst')} onClick={unlock}>{t('execution.unlock')}</button>
-              : (
-                <span className="exec-popover-group">
-                  {!frozen && <button type="button" className="oa-button oa-button--quiet oa-button--compact exec-delete" onClick={deleteTerm}>{t('execution.removeTerm')}</button>}
-                  <button type="button" className="oa-button oa-button--quiet oa-button--compact" title={t('execution.lockHelp')} onClick={lock}>{t('execution.lock')}</button>
-                </span>
-              )}
+            {frozen
+              ? <span />
+              : <button type="button" className="oa-button oa-button--quiet oa-button--compact exec-delete" onClick={deleteTerm}>{t('execution.removeTerm')}</button>}
             <button type="button" className="oa-button oa-button--compact" onClick={closeDetails}>{t('close')}</button>
           </div>
         </div>
       )}
 
-      {mode === 'entry' && (earlier || frozen || reversed || overlaps || statement.missing > 0 || overContract || pendingWork > 0.005 || !!milestoneBasis || deviationCount > 0) && (
+      {mode === 'entry' && (earlier || frozen || reversed || overlaps || statement.missing > 0 || overContract || deviationCount > 0) && (
         <div className="exec-warnings" role="status">
           {locked && (
             <p>
@@ -822,41 +902,20 @@ export const ExecutionView: React.FC = () => {
           {overlaps && <p>{t('execution.periodOverlap')}</p>}
           {statement.missing > 0 && <p>{t('execution.missingPosts', { number: statement.missing })}</p>}
           {overContract && <p>{t('execution.overContract', { percent: percentText(levelShare(level)) })}</p>}
-          {pendingWork > 0.005 && (
-            <p>
-              {t('execution.ordersPending', { orders: pendingOrders.map(order => order.number.trim() || order.description.trim()).filter(Boolean).join(', '), amount: moneyKeepZero(pendingWork) })}
-              {goTo('variations', t('execution.variations'))}
-            </p>
-          )}
-          {milestoneBasis && (
-            <p>
-              {reachedNow.length > 0
-                ? t('execution.settledByMilestones', { list: reachedNow.map(({ description, percent }) => `${description.trim() || t('execution.milestone')} (${formatDecimals(percent, 0, 2)}%)`).join(', ') })
-                : t('execution.settledByMilestonesNone')}
-              {goTo('milestones', t('execution.milestones'))}
-            </p>
-          )}
           {deviationCount > 0 && (
             <p>
               {t('execution.deviations', { count: deviationCount })}
-              {goTo('variations', t('execution.variations'))}
+              <button type="button" className="oa-button oa-button--quiet oa-button--compact" onClick={openVariations}>{t('execution.variations')}</button>
             </p>
           )}
         </div>
       )}
 
-      {mode === 'variations' && now ? (
-        <VariationsTable execution={execution} statement={now.statement} level={now.level} levelFor={levelFor} money={moneyKeepZero}
-          onVariations={(next) => commitExecution(setVariations(storedExecution(), next))} />
-      ) : mode === 'milestones' ? (
-        <MilestonesTable execution={execution} numbers={numbers} chapters={chapters} contractSum={now?.level.contractSum ?? todaySum} money={moneyKeepZero} termTitle={termLabel}
-          onMilestones={(milestones) => commitExecution(setMilestones(storedExecution(), milestones))}
-          onReach={(milestoneId, reachedIn) => commitExecution(reachMilestone(storedExecution(), milestoneId, reachedIn))}
-          onSettleBy={(by) => commitExecution(setSettleBy(storedExecution(), by))} />
-      ) : !posts ? <p className="oa-empty exec-empty">{t('execution.noPosts')}</p> : mode === 'terms' && overview ? (
+      {variations ? variations : !posts ? <p className="oa-empty exec-empty">{t('execution.noPosts')}</p> : mode === 'terms' && overview ? (
         <TermsTable overview={overview} terms={execution.terms} numbers={numbers} collapsed={collapsed} marks={overviewMarks}
           money={money} moneyKeepZero={moneyKeepZero} termTitle={termLabel} collapseAll={collapseButton} onToggle={onToggle} onPick={pick} />
       ) : (
+        <>
         <div className="exec-table-wrap">
           <table className="oa-table exec-table">
             <thead>
@@ -893,20 +952,20 @@ export const ExecutionView: React.FC = () => {
             <tbody key={`${term.id}${decimalSeparator()}`}>
               {rows.length === 0 && <tr><td colSpan={showPrevious ? 13 : 12} className="exec-nothing">{t('execution.noMatches')}</td></tr>}
               {rows.map(row => row.kind === 'chapter'
-                ? <ChapterRow key={row.id} row={row} money={money} moneyKeepZero={moneyKeepZero} collapsed={collapsed.has(row.id)} showPrevious={showPrevious} locked={frozen} shareLabel={shareLabel}
+                ? <ChapterRow key={row.id} row={row} money={money} moneyKeepZero={moneyKeepZero} collapsed={collapsed.has(row.id)} showPrevious={showPrevious} locked={frozen || marks.dropped.has(row.id)} shareLabel={shareLabel}
                     overrun={labels.overrun} note={marks.notes.get(row.id)} open={marks.open.has(row.id)} onToggle={onToggle} onShare={onShare} />
                 : (
                   <React.Fragment key={row.id}>
-                    <PostRow row={row} money={money} moneyKeepZero={moneyKeepZero} labels={labels} showPrevious={showPrevious} locked={frozen} open={marks.open.has(row.id)} onQuantity={onQuantity}
+                    <PostRow row={row} money={money} moneyKeepZero={moneyKeepZero} labels={labels} showPrevious={showPrevious} locked={frozen || marks.dropped.has(row.id)} open={marks.open.has(row.id)} note={marks.notes.get(row.id)} onQuantity={onQuantity}
                       lines={term.lines?.[row.id]?.length ?? 0} linesOpen={openLines.has(row.id)} onToggleLines={onToggleLines} />
                     {openLines.has(row.id) && (
                       <TermLinesRow itemId={row.id} lines={term.lines?.[row.id] ?? NO_LINES} colSpan={showPrevious ? 12 : 11} depth={row.depth} unit={row.unit}
-                        name={[row.code, row.description].filter(Boolean).join(' ')} termQuantity={row.term} decimals={measurementDecimalsOf(schedule)} disabled={frozen} onLines={onLines} />
+                        name={[row.code, row.description].filter(Boolean).join(' ')} termQuantity={row.term} decimals={measurementDecimalsOf(schedule)} disabled={frozen || marks.dropped.has(row.id)} onLines={onLines} />
                     )}
                   </React.Fragment>
                 ))}
             </tbody>
-            <tfoot className={level.variations ? 'exec-foot--split' : undefined}>
+            <tfoot>
               <tr className="exec-total">
                 <td />
                 <td colSpan={4} title={t('execution.tableBasis')}>{totalLabel}</td>
@@ -919,31 +978,14 @@ export const ExecutionView: React.FC = () => {
                 <td className="oa-number">{moneyKeepZero(statement.totals.toDateAmount)}</td>
                 <Remaining row={statement.totals} money={moneyKeepZero} overrun={labels.overrun} />
               </tr>
-              {/* With agreed variations the sum is spelled out as on the payment certificate. */}
-              {level.variations !== 0 && (
-                <>
-                  <tr className="exec-total exec-total--contract exec-total--base">
-                    <td />
-                    <td colSpan={4}>{t('contractSumExclVat')}</td>
-                    <td className="oa-number">{moneyKeepZero(level.contractSum)}</td>
-                    <td colSpan={showPrevious ? 7 : 6} />
-                  </tr>
-                  <tr className="exec-total exec-total--contract exec-total--variations">
-                    <td />
-                    <td colSpan={4}>{t('execution.variationsTotal')}</td>
-                    <td className="oa-number">{moneyKeepZero(level.variations)}</td>
-                    <td colSpan={showPrevious ? 7 : 6} />
-                  </tr>
-                </>
-              )}
               {/* The same line at the level the client pays at: the contract sum holds the markups. */}
               <tr className="exec-total exec-total--contract">
                 <td />
                 <td colSpan={4} title={contractHelp}>{t(level.variations ? 'execution.contractSumAfter' : 'contractSumExclVat')}</td>
                 <td className="oa-number">{moneyKeepZero(level.sumAfter)}</td>
-                {showPrevious && <td className="oa-number">{percentText(levelShare(level, level.toDate - level.term))}</td>}
+                {showPrevious && <td className="oa-number">{percentText(levelShare(level, before))}</td>}
                 <td />
-                <td className="oa-number">{moneyKeepZero(level.term)}</td>
+                <td className="oa-number">{moneyKeepZero(level.toDate - before)}</td>
                 <td className="oa-number">{percentText(levelShare(level)) || '0%'}</td>
                 <td />
                 <td className="oa-number">{moneyKeepZero(level.toDate)}</td>
@@ -952,6 +994,14 @@ export const ExecutionView: React.FC = () => {
             </tfoot>
           </table>
         </div>
+        {certificate && (
+          <TermPanel key={term.id} execution={execution} term={term} title={t('execution.term', { number: termNumber })} subtitle={periodAndName(term)} numbers={numbers} certificate={certificate} chapters={chapters} contractSum={level.contractSum} estimated={estimated}
+            pending={waiting(false)} later={waiting(true)} paidByTable={paidByTable} blocked={locked ? (unlockable ? '' : t('execution.unlockLaterFirst')) : frozen ? t('execution.unlockLaterFirst') : ''} money={moneyKeepZero}
+            onMilestones={(milestones) => commitExecution(setMilestones(storedExecution(), milestones))}
+            onReach={(milestoneId, reached) => commitExecution(reachMilestone(storedExecution(), milestoneId, reached ? term.id : null))}
+            onPayBy={payBy} onOpenCertificate={openCertificate} onLock={lock} onUnlock={unlock} />
+        )}
+        </>
       )}
     </div>
   );

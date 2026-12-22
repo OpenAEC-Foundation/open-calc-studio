@@ -94,7 +94,8 @@
     "signContractor": "ຜູ້ຮັບເໝົາ",
     "signClient": "ລູກຄ້າ",
     "variations": "ວຽກເພີ່ມ ແລະ ວຽກຫຼຸດ, ຕົກລົງແລ້ວ",
-    "contractSumAfter": "ມູນຄ່າສັນຍາຫຼັງການປ່ຽນແປງ"
+    "contractSumAfter": "ມູນຄ່າສັນຍາຫຼັງການປ່ຽນແປງ",
+    "variationsToDate": "ວຽກເພີ່ມ ແລະ ວຽກຫຼຸດສະສົມຮອດງວດນີ້"
   },
   "measurements": {
     "count": "ຈຳນວນ",

@@ -3254,22 +3254,58 @@
                                 "type": "string"
                               }
                             },
+                            "orderValues": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string"
+                                  },
+                                  "number": {
+                                    "type": "string"
+                                  },
+                                  "description": {
+                                    "type": "string"
+                                  },
+                                  "rowId": {
+                                    "type": "string"
+                                  },
+                                  "amount": {
+                                    "type": "number"
+                                  },
+                                  "toDate": {
+                                    "type": "number"
+                                  },
+                                  "rest": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "number",
+                                  "description",
+                                  "amount",
+                                  "toDate"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
                             "value": {
                               "type": "object",
                               "properties": {
                                 "toDate": {
                                   "type": "number"
                                 },
-                                "term": {
+                                "variationWork": {
                                   "type": "number"
                                 },
-                                "variationWork": {
+                                "dropped": {
                                   "type": "number"
                                 }
                               },
                               "required": [
                                 "toDate",
-                                "term",
                                 "variationWork"
                               ],
                               "additionalProperties": false
@@ -3445,6 +3481,17 @@
                         },
                         "approvedOn": {
                           "type": "string"
+                        },
+                        "less": {
+                          "enum": [
+                            true
+                          ]
+                        },
+                        "droppedId": {
+                          "type": "string"
+                        },
+                        "worth": {
+                          "type": "number"
                         }
                       },
                       "required": [
@@ -8139,22 +8186,58 @@
                                     "type": "string"
                                   }
                                 },
+                                "orderValues": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "number": {
+                                        "type": "string"
+                                      },
+                                      "description": {
+                                        "type": "string"
+                                      },
+                                      "rowId": {
+                                        "type": "string"
+                                      },
+                                      "amount": {
+                                        "type": "number"
+                                      },
+                                      "toDate": {
+                                        "type": "number"
+                                      },
+                                      "rest": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "number",
+                                      "description",
+                                      "amount",
+                                      "toDate"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
                                 "value": {
                                   "type": "object",
                                   "properties": {
                                     "toDate": {
                                       "type": "number"
                                     },
-                                    "term": {
+                                    "variationWork": {
                                       "type": "number"
                                     },
-                                    "variationWork": {
+                                    "dropped": {
                                       "type": "number"
                                     }
                                   },
                                   "required": [
                                     "toDate",
-                                    "term",
                                     "variationWork"
                                   ],
                                   "additionalProperties": false
@@ -8330,6 +8413,17 @@
                             },
                             "approvedOn": {
                               "type": "string"
+                            },
+                            "less": {
+                              "enum": [
+                                true
+                              ]
+                            },
+                            "droppedId": {
+                              "type": "string"
+                            },
+                            "worth": {
+                              "type": "number"
                             }
                           },
                           "required": [
@@ -18534,22 +18628,58 @@
                                     "type": "string"
                                   }
                                 },
+                                "orderValues": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "number": {
+                                        "type": "string"
+                                      },
+                                      "description": {
+                                        "type": "string"
+                                      },
+                                      "rowId": {
+                                        "type": "string"
+                                      },
+                                      "amount": {
+                                        "type": "number"
+                                      },
+                                      "toDate": {
+                                        "type": "number"
+                                      },
+                                      "rest": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "number",
+                                      "description",
+                                      "amount",
+                                      "toDate"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
                                 "value": {
                                   "type": "object",
                                   "properties": {
                                     "toDate": {
                                       "type": "number"
                                     },
-                                    "term": {
+                                    "variationWork": {
                                       "type": "number"
                                     },
-                                    "variationWork": {
+                                    "dropped": {
                                       "type": "number"
                                     }
                                   },
                                   "required": [
                                     "toDate",
-                                    "term",
                                     "variationWork"
                                   ],
                                   "additionalProperties": false
@@ -18725,6 +18855,17 @@
                             },
                             "approvedOn": {
                               "type": "string"
+                            },
+                            "less": {
+                              "enum": [
+                                true
+                              ]
+                            },
+                            "droppedId": {
+                              "type": "string"
+                            },
+                            "worth": {
+                              "type": "number"
                             }
                           },
                           "required": [
@@ -22757,22 +22898,58 @@
                                     "type": "string"
                                   }
                                 },
+                                "orderValues": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "number": {
+                                        "type": "string"
+                                      },
+                                      "description": {
+                                        "type": "string"
+                                      },
+                                      "rowId": {
+                                        "type": "string"
+                                      },
+                                      "amount": {
+                                        "type": "number"
+                                      },
+                                      "toDate": {
+                                        "type": "number"
+                                      },
+                                      "rest": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "number",
+                                      "description",
+                                      "amount",
+                                      "toDate"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
                                 "value": {
                                   "type": "object",
                                   "properties": {
                                     "toDate": {
                                       "type": "number"
                                     },
-                                    "term": {
+                                    "variationWork": {
                                       "type": "number"
                                     },
-                                    "variationWork": {
+                                    "dropped": {
                                       "type": "number"
                                     }
                                   },
                                   "required": [
                                     "toDate",
-                                    "term",
                                     "variationWork"
                                   ],
                                   "additionalProperties": false
@@ -22948,6 +23125,17 @@
                             },
                             "approvedOn": {
                               "type": "string"
+                            },
+                            "less": {
+                              "enum": [
+                                true
+                              ]
+                            },
+                            "droppedId": {
+                              "type": "string"
+                            },
+                            "worth": {
+                              "type": "number"
                             }
                           },
                           "required": [
@@ -27829,22 +28017,58 @@
                                       "type": "string"
                                     }
                                   },
+                                  "orderValues": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string"
+                                        },
+                                        "number": {
+                                          "type": "string"
+                                        },
+                                        "description": {
+                                          "type": "string"
+                                        },
+                                        "rowId": {
+                                          "type": "string"
+                                        },
+                                        "amount": {
+                                          "type": "number"
+                                        },
+                                        "toDate": {
+                                          "type": "number"
+                                        },
+                                        "rest": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "number",
+                                        "description",
+                                        "amount",
+                                        "toDate"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
                                   "value": {
                                     "type": "object",
                                     "properties": {
                                       "toDate": {
                                         "type": "number"
                                       },
-                                      "term": {
+                                      "variationWork": {
                                         "type": "number"
                                       },
-                                      "variationWork": {
+                                      "dropped": {
                                         "type": "number"
                                       }
                                     },
                                     "required": [
                                       "toDate",
-                                      "term",
                                       "variationWork"
                                     ],
                                     "additionalProperties": false
@@ -28020,6 +28244,17 @@
                               },
                               "approvedOn": {
                                 "type": "string"
+                              },
+                              "less": {
+                                "enum": [
+                                  true
+                                ]
+                              },
+                              "droppedId": {
+                                "type": "string"
+                              },
+                              "worth": {
+                                "type": "number"
                               }
                             },
                             "required": [
@@ -34375,22 +34610,58 @@
                                     "type": "string"
                                   }
                                 },
+                                "orderValues": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "number": {
+                                        "type": "string"
+                                      },
+                                      "description": {
+                                        "type": "string"
+                                      },
+                                      "rowId": {
+                                        "type": "string"
+                                      },
+                                      "amount": {
+                                        "type": "number"
+                                      },
+                                      "toDate": {
+                                        "type": "number"
+                                      },
+                                      "rest": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "number",
+                                      "description",
+                                      "amount",
+                                      "toDate"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
                                 "value": {
                                   "type": "object",
                                   "properties": {
                                     "toDate": {
                                       "type": "number"
                                     },
-                                    "term": {
+                                    "variationWork": {
                                       "type": "number"
                                     },
-                                    "variationWork": {
+                                    "dropped": {
                                       "type": "number"
                                     }
                                   },
                                   "required": [
                                     "toDate",
-                                    "term",
                                     "variationWork"
                                   ],
                                   "additionalProperties": false
@@ -34566,6 +34837,17 @@
                             },
                             "approvedOn": {
                               "type": "string"
+                            },
+                            "less": {
+                              "enum": [
+                                true
+                              ]
+                            },
+                            "droppedId": {
+                              "type": "string"
+                            },
+                            "worth": {
+                              "type": "number"
                             }
                           },
                           "required": [
@@ -41394,22 +41676,58 @@
                                     "type": "string"
                                   }
                                 },
+                                "orderValues": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "number": {
+                                        "type": "string"
+                                      },
+                                      "description": {
+                                        "type": "string"
+                                      },
+                                      "rowId": {
+                                        "type": "string"
+                                      },
+                                      "amount": {
+                                        "type": "number"
+                                      },
+                                      "toDate": {
+                                        "type": "number"
+                                      },
+                                      "rest": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "number",
+                                      "description",
+                                      "amount",
+                                      "toDate"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
                                 "value": {
                                   "type": "object",
                                   "properties": {
                                     "toDate": {
                                       "type": "number"
                                     },
-                                    "term": {
+                                    "variationWork": {
                                       "type": "number"
                                     },
-                                    "variationWork": {
+                                    "dropped": {
                                       "type": "number"
                                     }
                                   },
                                   "required": [
                                     "toDate",
-                                    "term",
                                     "variationWork"
                                   ],
                                   "additionalProperties": false
@@ -41585,6 +41903,17 @@
                             },
                             "approvedOn": {
                               "type": "string"
+                            },
+                            "less": {
+                              "enum": [
+                                true
+                              ]
+                            },
+                            "droppedId": {
+                              "type": "string"
+                            },
+                            "worth": {
+                              "type": "number"
                             }
                           },
                           "required": [

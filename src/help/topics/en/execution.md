@@ -35,7 +35,7 @@ Every item has four fields. Fill in the one you know; the others follow.
 - `Enter` or the down arrow stores the value and moves to the item below; the up arrow stores it and moves up. Clicking elsewhere stores it too. `Esc` puts back what was there, as long as you are still in the field.
 - Make a field empty to record nothing for this term; the item stays where the earlier terms left it. A `0` in **%** or **Qty** is different: this term then takes off what earlier terms recorded.
 - Text the app cannot read stays in the field, marked, and nothing is stored.
-- The **%** field is switched off for an item with nothing estimated, and **Amount** for an item without a price.
+- The **%** field is switched off for an item with nothing estimated, and **Amount** for an item without a price. On work that is dropped entirely you fill in nothing more; see [Keep track of variations in Execution](help:execution-variations).
 - `Ctrl+Z` undoes the last change.
 
 ### A whole chapter at once
@@ -46,15 +46,17 @@ Type a percentage in the **%** field of a chapter to set all items below it to t
 
 If you measured the work of this term, you can record the measurement itself instead of only its outcome.
 
-1. Click the arrow in front of the description of the item. A small table opens below the item.
+1. Click the arrow in front of the description of the item. Room for the measurement lines opens below the item.
 2. Click **Add row**.
 3. Type a description and fill in **Count**, **Length**, **Width** and **Height**. Leave empty what does not take part; a negative number subtracts, for an opening for example.
 4. Repeat this for every measurement.
 
-Every line shows its outcome and the **Total** is at the bottom. That total is what the term adds to the item. The fields of the item show the outcome and are switched off as long as the item has measurement lines; the arrow of such an item is darker.
+The outcome of every line is in the column **Qty** under **This term**, right below the quantity of the item. At the bottom is **Sum, the quantity of this term**: that is what the term adds to the item.
+
+With measurement lines you no longer type in the item itself: it shows calculated figures. After its name it says how many lines there are, for example **Measurement lines: 2**, also when they are folded in. Click the quantity of the item under **This term** to fold out the lines and go to the first one.
 
 - If you had already typed a quantity for this term, the first line takes it over in **Count**.
-- **×** behind a line removes it. Without lines you type in the item itself again.
+- **×** behind a line removes it. When all lines are gone, the item starts at nothing again in this term and you type in the item itself again.
 - Measurement lines belong to one term: the next term starts without any. They are separate from the measurement lines in the estimate.
 - On the report **Progress** the measurement lines of the term stand small under their item.
 

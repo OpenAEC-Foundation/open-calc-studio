@@ -9,7 +9,7 @@ Reports turn your estimate into documents for others: a contract sum for the cli
 
 ## Choose a report
 
-On the **Reports** tab, in the **Reporting** group, click the report you need. The report opens on screen, and **Reports** in the menu on the left takes you back to it.
+On the **Reports** tab, in the **Reporting** group, click the report you need. **Progress** and **Certificate** are in the **Execution** group, next to **Export**. The report opens on screen, and **Reports** in the menu on the left takes you back to it.
 
 | Report | What it shows |
 | --- | --- |

@@ -94,7 +94,8 @@
     "signContractor": "Impresa appaltatrice",
     "signClient": "Committente",
     "variations": "Varianti, concordate",
-    "contractSumAfter": "Importo contrattuale dopo le varianti"
+    "contractSumAfter": "Importo contrattuale dopo le varianti",
+    "variationsToDate": "Varianti fino a questo stato di avanzamento compreso"
   },
   "measurements": {
     "count": "N.",

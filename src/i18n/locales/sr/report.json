@@ -94,7 +94,8 @@
     "signContractor": "Извођач",
     "signClient": "Наручилац",
     "variations": "Вишак и мањак радова, договорено",
-    "contractSumAfter": "Уговорена цена након измена"
+    "contractSumAfter": "Уговорена цена након измена",
+    "variationsToDate": "Вишак и мањак радова закључно са овом ситуацијом"
   },
   "measurements": {
     "count": "Ком.",

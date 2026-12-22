@@ -81,6 +81,22 @@ describe('milestone payment schedule (issue #142)', () => {
     expect(readExecution({ ...reached, settleBy: 'other' }).settleBy).toBeUndefined();
   });
 
+  it('agreed extra or less work comes on top of the milestones, as an amount of its own', () => {
+    const order = (amount: number): ExecutionData => ({ ...reached, variations: [{ id: 'v1', number: 'MW-01', description: 'Extra raam', amount, approvedOn: '2026-11-10' }] });
+    // Agreed in November: term 1 is not touched.
+    expect(buildPaymentCertificate(sampleItems(), order(1000), 't1', agreed)).toMatchObject({ share: 0.3, valueToDate: 2520, variationWork: 0, variations: 0, contractSumAfter: 8400 });
+    // 60% of 8400 is 5040, and 1000 of extra work on top; the advance keeps following the milestones.
+    const extra = buildPaymentCertificate(sampleItems(), order(1000), 't2', agreed)!;
+    expect(extra).toMatchObject({
+      share: 0.6, contractSum: 8400, variations: 1000, contractSumAfter: 9400, valueToDate: 6040, variationWork: 1000, previous: 2520, thisTerm: 3520, retention: 176, advance: 210, payableExclVat: 3134,
+    });
+    expect(extra.valueToDate - extra.variationWork).toBe(extra.share! * extra.contractSum);
+    // Less work comes off the same way.
+    expect(buildPaymentCertificate(sampleItems(), order(-1000), 't2', agreed)).toMatchObject({ share: 0.6, valueToDate: 4040, variationWork: -1000, thisTerm: 1520 });
+    // Settled by the measured work the orders are part of its value, and no amount of their own.
+    expect(buildPaymentCertificate(sampleItems(), setSettleBy(order(1000), 'work'), 't2', agreed)).toMatchObject({ basis: 'work', valueToDate: 6100, variationWork: 0 });
+  });
+
   it('a milestone is in one term at most, and can go back to "still to come"', () => {
     expect(milestoneTerm(reached, 'm3')).toBe('t2');
     expect(milestoneTerm(reached, 'm4')).toBeNull();
@@ -143,7 +159,7 @@ describe('payment certificate of a term (issue #142)', () => {
     expect(buildPaymentCertificate(sampleItems(), twoTerms, 't1', agreed)).toEqual({
       termNumber: 1, termName: 'ruwbouw', periodStart: '2026-10-01', periodEnd: '2026-10-31', lockedDate: null,
       contractSum: 8400, variations: 0, contractSumAfter: 8400, share: 2000 / 7000,
-      valueToDate: 2400, previous: 0, thisTerm: 2400,
+      valueToDate: 2400, previous: 0, thisTerm: 2400, variationWork: 0,
       retentionPercent: 5, retention: 120,
       // 2400 of 8400 is done, so that share of the advance of 700 is settled.
       advance: 200,

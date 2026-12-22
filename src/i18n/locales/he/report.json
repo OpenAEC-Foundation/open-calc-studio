@@ -94,7 +94,8 @@
     "signContractor": "קבלן",
     "signClient": "לקוח",
     "variations": "תוספות וגריעות, מוסכמות",
-    "contractSumAfter": "סכום החוזה לאחר שינויים"
+    "contractSumAfter": "סכום החוזה לאחר שינויים",
+    "variationsToDate": "תוספות וגריעות עד חשבון זה, כולל"
   },
   "measurements": {
     "count": "מס׳",

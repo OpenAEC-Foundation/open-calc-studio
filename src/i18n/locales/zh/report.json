@@ -94,7 +94,8 @@
     "signContractor": "承包商",
     "signClient": "业主",
     "variations": "增减工程，已确认",
-    "contractSumAfter": "变更后合同总价"
+    "contractSumAfter": "变更后合同总价",
+    "variationsToDate": "截至本期（含）的增减工程"
   },
   "measurements": {
     "count": "数量",

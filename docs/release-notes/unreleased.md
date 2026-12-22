@@ -203,42 +203,34 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
   Uitgelegd welke controle nodig is bij overdracht vanuit een planning.
 - **Uitvoering (#46):** nieuwe weergave **Uitvoering** in de navigatie links.
   Per termijn leg je per post vast hoe ver het werk is, als percentage,
-  hoeveelheid tot nu, hoeveelheid van alleen deze termijn of bedrag. Elke termijn is een tabblad boven de tabel;
-  **Alle termijnen** zet ze naast elkaar. De begroting zelf verandert niet.
-  Zonder ingevulde aanneemsom volgt de weergave het totaal excl. btw van de
-  begroting. Nieuw rapport **Stand werk** op het tabblad Rapportage: per post
-  begroot, hoeveelheid gereed, vorige termijnen, deze termijn, totaal
-  gereed en % gereed, met de meetregels van de termijn onder hun post, in
-  directe kosten of op het niveau van de aanneemsom, als PDF en via
-  **Excel Export** als Excel-bestand. Een termijn kun je **vastzetten**:
-  hij houdt dan de posten, hoeveelheden, prijzen en aanneemsom van die dag,
-  ook als de begroting later verandert. Nieuw rapport **Termijnstaat**: wat
-  de opdrachtgever voor de gekozen termijn betaalt, van de waarde van het
-  werk via vorige termijnen, inhouding en verrekening van het voorschot naar
-  het bedrag incl. btw. Op het tabblad **Mijlpalen** leg je een
-  mijlpalenregeling vast: per mijlpaal een percentage van de aanneemsom en
-  de termijn waarin hij bereikt is. Onder de tabel kies je of de
-  termijnstaat met de stand van het werk of met de bereikte mijlpalen rekent. Een mijlpaal kan bij een hoofdstuk horen: je ziet dan
-  hoe ver dat hoofdstuk is en krijgt de termijn aangeboden waarin het klaar
-  was. In de kaart **Contract** vul je in wie de termijnstaat
-  tekent; met **Vakken om te tekenen afdrukken** komen plaats, datum en twee
-  tekenregels onder de staat. Onder een post kun je per termijn
-  **meetregels** uitklappen (aantal × lengte × breedte × hoogte); hun som
-  is wat de termijn op de post boekt. Openzetten van een vastgezette termijn
-  vraagt eerst om bevestiging, en komt het werk boven de begroting uit, dan
-  staat dat onder de termijn. Op het tabblad **Meer- en minderwerk** leg je
-  genummerde opdrachten vast, elk bij een hoofdstuk van de begroting of als
-  los bedrag; alleen een opdracht met een datum van akkoord telt mee, vanaf
-  de termijn waarin die datum valt. Bij akkoord ligt het bedrag vast (aan te
-  passen naar de afgesproken prijs); een los bedrag wordt in één keer
-  gefactureerd. Het voorschot wordt verrekend met de oorspronkelijke
-  aanneemsom. In de
-  termijn staat bij het hoofdstuk of de opdracht akkoord is, en boven de
-  tabel hoeveel werk zonder akkoord buiten de termijnstaat blijft. Bij de
-  eerste vastgezette termijn wordt de contractbegroting bewaard; posten die
-  daarna zonder opdracht afwijken, worden gemeld. De
-  termijnstaat toont dan **Meer- en minderwerk, akkoord** en **Aanneemsom na
-  wijzigingen**. Zes helppagina's leggen de weergave uit.
+  hoeveelheid of bedrag, of met **meetregels** onder de post (aantal × lengte
+  × breedte × hoogte). Elke termijn is een tabblad boven de tabel; **Alle
+  termijnen** zet ze naast elkaar. De begroting zelf verandert niet. Zonder
+  ingevulde aanneemsom volgt de weergave het totaal excl. btw van de begroting.
+  - **Paneel Termijnstaat**, rechts van de tabel op de plek van Eigenschappen:
+    wat de opdrachtgever voor de termijn betaalt, van de waarde van het werk
+    via vorige termijnen, inhouding en voorschot naar het bedrag incl. btw. Je
+    kunt het inklappen en breder of smaller slepen. Met **Vastzetten** in het
+    paneel houdt de termijn de posten, hoeveelheden, prijzen en aanneemsom van
+    die dag, ook als de begroting later verandert.
+  - **Mijlpalen:** bij **Hoe betaalt de opdrachtgever?** kies je de stand van
+    het werk of vaste delen van de aanneemsom. Een mijlpaal vink je aan in de
+    termijn waarin hij bereikt is; hoort hij bij een hoofdstuk, dan zie je hoe
+    ver dat is.
+  - **Meer- en minderwerk** op een eigen tabblad telt mee vanaf de termijn
+    waarin de opdrachtgever akkoord gaf; dan ligt ook het bedrag vast.
+    Meerwerk met een eigen hoofdstuk wordt naar de voortgang gerekend, een los
+    bedrag in één keer. Minderwerk wijst de post of het hoofdstuk aan dat
+    vervalt en gaat er precies één keer af, ook als de post later wijzigt of
+    verdwijnt. Posten die na de eerste vastgezette termijn zonder opdracht
+    afwijken van het contract, worden gemeld.
+  - **Rapporten** in een eigen groep **Uitvoering** op het tabblad Rapportage,
+    naast Export. **Stand werk** toont per post wat begroot en gereed is, met de
+    meetregels van de termijn, in directe kosten of op het niveau van de
+    aanneemsom, als PDF en Excel-bestand. **Termijnstaat** is het paneel op
+    papier; met **Vakken om te tekenen afdrukken** in de kaart **Contract**
+    komen er plaats, datum en twee tekenregels onder.
+  - Zes helppagina's leggen de weergave uit.
 - **Planning uit Open Planner Studio openen (#155):** open het .ifc-bestand
   van een planning met Bestand → Openen of Bestand → Importeren → Uit
   IFC-bestand. Fasen worden hoofdstukken, taken worden posten met dezelfde

@@ -94,7 +94,8 @@
     "signContractor": "Empreiteiro",
     "signClient": "Dono de obra",
     "variations": "Trabalhos a mais e a menos, acordados",
-    "contractSumAfter": "Valor da empreitada após alterações"
+    "contractSumAfter": "Valor da empreitada após alterações",
+    "variationsToDate": "Trabalhos a mais e a menos até este auto, inclusive"
   },
   "measurements": {
     "count": "N.º",

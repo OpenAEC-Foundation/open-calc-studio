@@ -10,15 +10,18 @@ Gebruik de termijnstaat als je een termijn factureert: één pagina die laat zie
 ## De termijnstaat maken
 
 1. Vul de termijn in bij **Uitvoering**. Zie [Uitvoering: de stand van het werk per termijn](help:execution).
-2. Klik op het tabblad **Rapportage** op **Termijnstaat**.
-3. Kies de termijn in de balk boven het rapport.
+2. Klik in het paneel **Termijnstaat** rechts op **Termijnstaat openen**. Je vindt het rapport ook op het tabblad **Rapportage**, in de groep **Uitvoering** naast **Export**.
+3. Een andere termijn kies je in de balk boven het rapport.
 4. Klik op **PDF Export** of **Afdrukken**.
+
+Het paneel staat in **Uitvoering** op de plek van **Eigenschappen** en laat dezelfde regels al zien terwijl je de termijn invult; onderin staat altijd wat er te betalen is. Met de dubbele pijl in de kop klap je het in tot een balk aan de zijkant; klik op die balk om het weer te openen. Sleep de linkerrand om het breder of smaller te maken.
 
 ## Wat de regels betekenen
 
 | Regel | Wat het is |
 | --- | --- |
 | **Aanneemsom excl. BTW** | De afgesproken som, of het totaal van de begroting als er geen is ingevuld |
+| **Meer- en minderwerk, akkoord** en **Aanneemsom na wijzigingen** | Wat er met akkoord bij kwam of af ging, en de som die dan geldt |
 | **Waarde van het werk t/m deze termijn** | Het deel van het werk dat gereed is, genomen van de aanneemsom |
 | **Af: vorige termijnen** | De waarde van het werk t/m de termijn hiervoor, vóór inhouding en voorschot |
 | **Deze termijn** | Het verschil: wat deze termijn erbij komt |
@@ -27,9 +30,9 @@ Gebruik de termijnstaat als je een termijn factureert: één pagina die laat zie
 | **Te betalen excl. BTW** | Deze termijn min inhouding en voorschot |
 | **BTW** en **Te betalen incl. BTW** | Btw in de verhouding van de begroting, en het bedrag dat betaald moet worden |
 
-Inhouding en voorschot komen uit **Begroting › Projectgegevens**, kaart **Contract**: **Inhouding per termijn (%)** en **Voorschot excl. btw (€)**. Regels die niet spelen, staan er niet. Het voorschot wordt verrekend in de pas met het contractwerk: bij 40% van de aanneemsom is 40% van het voorschot verrekend. Meer- en minderwerk telt daarbij niet mee. De inhouding wordt nog niet terugbetaald: een eindafrekening die de inhouding vrijgeeft, maak je nu nog buiten Open Calc Studio.
+Inhouding en voorschot komen uit **Begroting › Projectgegevens**, kaart **Contract**: **Inhouding per termijn (%)** en **Voorschot excl. btw (€)**. Regels die niet spelen, staan er niet. Het voorschot wordt verrekend in de pas met het contractwerk: is daarvan 40% gedaan, dan is 40% van het voorschot verrekend. Vervallen werk telt daarbij niet mee en meerwerk ook niet. De inhouding wordt nog niet terugbetaald: een eindafrekening die de inhouding vrijgeeft, maak je nu nog buiten Open Calc Studio.
 
-Heb je vaste termijnen per mijlpaal afgesproken en onder **Mijlpalen** gekozen voor **deze mijlpalen**, dan rekent de termijnstaat met de bereikte mijlpalen; zie [Mijlpalenregeling: afrekenen per mijlpaal](help:execution-milestones).
+Heb je vaste termijnen per mijlpaal afgesproken en in het paneel gekozen voor **In vaste delen (mijlpalen)**, dan rekent de termijnstaat met de regel **Bereikte mijlpalen t/m deze termijn**. Meer- en minderwerk staat er dan onder op een eigen regel: **Meer- en minderwerk t/m deze termijn**. Zie [Mijlpalenregeling: afrekenen per mijlpaal](help:execution-milestones).
 
 ## Contractnummer en ondertekening
 

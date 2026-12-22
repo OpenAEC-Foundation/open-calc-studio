@@ -94,7 +94,8 @@
     "signContractor": "施工業者",
     "signClient": "発注者",
     "variations": "追加・減額工事（合意済み）",
-    "contractSumAfter": "変更後の請負金額"
+    "contractSumAfter": "変更後の請負金額",
+    "variationsToDate": "今回までの追加・減額工事"
   },
   "measurements": {
     "count": "個数",

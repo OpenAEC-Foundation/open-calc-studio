@@ -94,7 +94,6 @@
 .exec-popover-field > span { font-size: var(--oa-size-label); color: var(--oa-text-secondary); white-space: nowrap; }
 .exec-popover-field > input { min-width: 0; }
 .exec-popover-actions { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; }
-.exec-popover-group { display: inline-flex; gap: 4px; }
 /* The padlock of a locked term sits before its name and does not turn with the chevron. */
 .exec-tab-name { display: inline-flex; align-items: center; gap: 5px; }
 .exec-tab-name > svg { flex-shrink: 0; color: var(--oa-text-secondary); }
@@ -108,8 +107,10 @@
   scroll-padding-block: 48px 48px;
   background: var(--oa-workspace);
 }
-/* Separate borders, so the lines travel with the sticky cells. Not stretched: columns keep the width of what is in them. */
-.oa-table.exec-table { width: auto; border-collapse: separate; border-spacing: 0; font-size: var(--oa-size-label); }
+/* The variation orders have one header row and up to four total rows. */
+.exec-table-wrap:has(> .exec-variations) { scroll-padding-block: 24px 96px; }
+/* Separate borders, so the lines travel with the sticky cells. The table fills the pane; the entry columns, codes and units keep their width, the rest shares the room. */
+.oa-table.exec-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--oa-size-label); }
 .oa-table.exec-table th, .oa-table.exec-table td {
   height: 24px;
   padding: 0 6px;
@@ -159,11 +160,11 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 /* Two total rows: direct costs, and under it the same line at the level of the contract sum. */
 .oa-table.exec-table tfoot tr:first-child td { bottom: 24px; }
 .oa-table.exec-table tfoot .exec-total--contract td { border-top: 1px solid var(--oa-border); font-weight: var(--oa-weight-regular); }
-/* With agreed variations: contract sum, variations and the sum after them, each a row. */
+/* All terms, with agreed variations: contract sum, variations and the sum after them, each a row. */
 .oa-table.exec-table tfoot.exec-foot--split tr:first-child td { bottom: 72px; }
 .oa-table.exec-table tfoot .exec-total--base td { bottom: 48px; }
 .oa-table.exec-table tfoot .exec-total--variations td { bottom: 24px; border-top: 0; }
-/* The variation order a chapter belongs to, after its name. */
+/* The variation order a chapter or a dropped post belongs to, after its name. */
 .exec-chapter-note { margin-inline-start: 8px; font-weight: var(--oa-weight-regular); color: var(--oa-text-secondary); }
 /* The row you are typing in, marked as the active row of the grid. */
 .oa-table.exec-table tbody tr:focus-within { background: var(--oa-selected); }
@@ -177,6 +178,7 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 
 .exec-code { color: var(--oa-text-secondary); font-family: var(--oa-font-numbers); }
 .exec-unit { color: var(--oa-text-secondary); }
+.oa-table.exec-table td.exec-code, .oa-table.exec-table td.exec-unit { width: 1px; }
 .oa-table.exec-table td.exec-description { min-width: 220px; max-width: 420px; overflow: hidden; text-overflow: ellipsis; }
 /* Chapters: the neutral band of a chapter row in the grid, with its chevron. Only the name carries weight; the figures read as the rest of the table. */
 .oa-table.exec-table tr.exec-chapter { background: var(--oa-hover); }
@@ -215,48 +217,143 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 [data-oa-theme^="high-contrast"] .exec-quantity { border-color: var(--oa-border); }
 .exec-over { color: var(--oa-warning); font-weight: var(--oa-weight-semibold); }
 
-/* The milestone payment schedule: a short table, the name takes the room. */
-.oa-table.exec-table.exec-milestones { width: auto; min-width: min(100%, 640px); }
-.oa-table.exec-table.exec-milestones thead th, .oa-table.exec-table.exec-milestones thead td { top: 0; }
-.oa-table.exec-table td.exec-input--text { width: auto; min-width: 260px; }
-.exec-quantity.exec-milestone-name, .exec-quantity.exec-line-text { text-align: start; font-family: inherit; font-variant-numeric: normal; }
-.oa-table.exec-table td.exec-milestone-term, .oa-table.exec-table td.exec-milestone-chapter { padding: 0 2px; }
-.exec-milestone-chapter select.oa-field.exec-filter { max-width: 260px; }
-.exec-milestone-term select.oa-field.exec-filter { display: inline-block; width: auto; vertical-align: middle; }
-.exec-milestone-pick { vertical-align: middle; }
-.oa-table.exec-table.exec-milestones tfoot tr:first-child td { bottom: 0; }
-.oa-table.exec-table tr.exec-milestone-add > td { padding: 0 2px; }
-.oa-table.exec-table tr.exec-milestone-add:hover { background: none; }
-.exec-milestone-add button::before { content: "+"; margin-inline-end: 5px; }
-.oa-table.exec-table td.exec-milestone-remove, .oa-table.exec-table td.exec-line-remove { width: 28px; padding: 0; text-align: center; }
-.exec-milestones-foot { display: flex; align-items: center; gap: 16px; padding: 6px 8px; font-size: var(--oa-size-label); color: var(--oa-text-secondary); }
-.exec-milestones-foot p { margin: 0; }
-.exec-quantity.exec-milestone-name.exec-variation-description { min-width: 220px; }
-.oa-table.exec-table td.exec-variation-number { width: 80px; }
-.exec-variation-date { width: auto; }
-/* An order nobody agreed to yet counts for nothing: its row reads quieter. */
-.oa-table.exec-table tr.exec-variation-open td.oa-number { color: var(--oa-text-secondary); }
-.exec-deviations { padding: 0 8px 8px; font-size: var(--oa-size-label); color: var(--oa-text-secondary); }
-.exec-deviations summary { cursor: pointer; }
-.exec-deviations ul { margin: 4px 0 0; padding-inline-start: 18px; }
-.exec-settle-by { display: flex; align-items: center; gap: 16px; padding: 6px 8px; font-size: var(--oa-size-label); }
-.exec-settle-by label { display: inline-flex; align-items: center; gap: 4px; }
-.exec-settle-by label:has(input:disabled) { color: var(--oa-text-secondary); }
+/* What the client pays for a term: the side panel of this view, in the place and the frame of Properties. */
+.exec-panel { font-size: var(--oa-size-label); }
+/* A field that gets focus scrolls clear of the foot. */
+.right-panel-body.exec-panel-body { padding: 12px 12px 0; scroll-padding-bottom: 96px; }
+.exec-panel-term { display: flex; align-items: baseline; gap: 8px; margin: 0 0 14px; }
+.exec-panel-term > strong { flex-shrink: 0; font-size: var(--oa-size-body); font-weight: var(--oa-weight-semibold); }
+.exec-panel-term > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--oa-text-secondary); }
+.exec-pay { display: grid; gap: 5px; margin-bottom: 16px; }
+.exec-pay > span { color: var(--oa-text-secondary); }
+.exec-pay > select { width: 100%; }
+/* Locked, but still what the figures under it go by. */
+.exec-pay > select.oa-field:disabled { color: var(--oa-text-secondary); opacity: 1; }
 
-/* Measurement lines of a post in this term (issue #142): a small table under the post, as in the estimate. */
+/* The parts of the contract sum, as a small table in the style of the big one: tick, name, share and amount on a line, and an arrow for the rest. */
+.exec-milestones { margin-bottom: 16px; }
+.exec-milestones ul { margin: 0; padding: 0; list-style: none; }
+.exec-milestones li, .exec-milestones-head, .exec-milestones-sum { display: grid; grid-template-columns: 24px minmax(0, 1fr) 44px 80px 22px; align-items: center; }
+.exec-milestones-head { height: 24px; border-bottom: 1px solid var(--oa-border-strong); color: var(--oa-text-secondary); font-family: var(--oa-font-mono); }
+.exec-milestones-head > span { padding: 0 6px; }
+.exec-milestones-head > span:first-child { grid-column: 1 / 3; padding-inline-start: 0; }
+.exec-milestones-head > span:not(:first-child) { text-align: right; }
+.exec-milestones li { padding: 2px 0; border-bottom: 1px solid var(--oa-border); }
+.exec-milestones li > input[type="checkbox"] { width: 14px; height: 14px; margin: 0; accent-color: var(--oa-accent); }
+.exec-milestones .exec-quantity { height: 24px; border-radius: var(--oa-radius-small, 2px); }
+.exec-quantity.exec-milestone-name, .exec-quantity.exec-line-text { text-align: start; font-family: inherit; font-variant-numeric: normal; }
+.exec-quantity.exec-milestone-name { color: var(--oa-text); text-overflow: ellipsis; }
+.exec-milestones .exec-quantity:focus { outline: none; border-color: var(--oa-focus); background: var(--oa-raised); color: var(--oa-text); }
+.exec-milestones .exec-quantity:disabled { border-color: transparent; color: var(--oa-text-secondary); -webkit-text-fill-color: currentColor; opacity: 1; }
+.exec-milestone-more { display: grid; place-items: center; width: 22px; height: 24px; padding: 0; border: 0; background: none; color: var(--oa-text-secondary); cursor: pointer; }
+.exec-milestone-more:hover { color: var(--oa-text); }
+.exec-milestone-more:focus-visible { outline: 2px solid var(--oa-focus); outline-offset: -2px; }
+.exec-milestone-more > svg { transition: transform 0.12s ease; }
+.exec-milestone-more.is-open > svg { transform: rotate(180deg); }
+/* The term it was reached in, or how far its chapter is: under the name. */
+.exec-milestones li > p { grid-column: 2 / -1; margin: 0; padding: 0 6px 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--oa-text-secondary); }
+/* Folded out, the row and its details are one block: the neutral band of a chapter row, from edge to edge of the panel. */
+.exec-milestones li.is-open { margin-inline: -12px; padding-inline: 12px; background: var(--oa-hover); }
+/* A label under the name, and one column for the choice, how far the work is, and removing it. */
+.exec-milestone-details { grid-column: 2 / -1; display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; column-gap: 8px; padding: 2px 0 6px; padding-inline-start: 6px; color: var(--oa-text-secondary); }
+.exec-milestone-details > select.oa-field { width: 100%; border-color: color-mix(in srgb, var(--oa-border-strong) 45%, transparent); font-size: var(--oa-size-label); }
+[data-oa-theme^="high-contrast"] .exec-milestone-details > select.oa-field { border-color: var(--oa-border-strong); }
+.exec-milestone-details > select.oa-field:hover { border-color: var(--oa-border-strong); }
+.exec-milestone-details > select.oa-field:focus { border-color: var(--oa-focus); }
+/* In line with the text in the list above. */
+.exec-milestone-details > p { grid-column: 2; margin: 0; padding: 4px 9px 2px; }
+.exec-milestone-details > .oa-button.exec-milestone-remove { grid-column: 2; justify-self: start; background: none; font-size: var(--oa-size-label); font-weight: var(--oa-weight-regular); }
+/* Nothing to choose: it stands under the name. */
+.exec-milestone-details > .oa-button.exec-milestone-remove:only-child { grid-column: 1 / -1; margin-inline-start: -9px; }
+.exec-milestone-details > .oa-button.exec-milestone-remove:hover { text-decoration: underline; }
+.exec-milestones-sum { min-height: 26px; margin: 0; color: var(--oa-text-secondary); font-variant-numeric: tabular-nums; }
+.exec-milestones-sum > span { padding: 0 6px; }
+.exec-milestones-sum > span:first-child { grid-column: 1 / 3; padding-inline-start: 0; }
+.exec-milestones-sum > span:not(:first-child) { justify-self: right; padding: 0 6px 0 0; font-family: var(--oa-font-numbers); white-space: nowrap; }
+.exec-milestones-sum.exec-over { color: var(--oa-warning); }
+.exec-milestones > .exec-add { margin-inline-start: -8px; }
+.exec-add::before { content: "+"; }
+
+/* The lines of the payment certificate up to what is to pay, which stands in the foot. */
+.exec-panel-lines { margin: 0; }
+.exec-panel-lines > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 4px 0; }
+.exec-panel-lines dt { min-width: 0; }
+.exec-panel-lines dd { margin: 0; white-space: nowrap; font-family: var(--oa-font-numbers); font-variant-numeric: tabular-nums; }
+.exec-panel-lines > .exec-panel-strong { border-top: 1px solid var(--oa-border); font-weight: var(--oa-weight-semibold); }
+.exec-panel-waiting { color: var(--oa-text-secondary); }
+.exec-panel-note { margin: 0; color: var(--oa-text-secondary); }
+.exec-milestones > .exec-panel-note { margin-top: 6px; }
+/* What to know with it, under the foot. */
+.exec-panel-notes { display: grid; gap: 8px; padding-bottom: 12px; }
+/* What it comes to: right under the lines, and always in view; in a low window the rest scrolls behind it. */
+.exec-panel-foot { position: sticky; bottom: 0; z-index: 1; margin: 8px -12px 0; padding: 0 12px 12px; background: var(--theme-surface); }
+/* Closed off as the total row of the table is. */
+.exec-panel-pay { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 0 0 10px; padding-top: 8px; border-top: 2px solid var(--oa-accent); font-size: var(--oa-size-body); font-weight: var(--oa-weight-semibold); }
+.exec-panel-pay > strong { font: var(--oa-weight-semibold) 16px / 1.3 var(--oa-font-numbers); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.exec-panel-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.exec-panel-actions > .oa-button { flex: 1 1 auto; justify-content: center; }
+
+/* The variation orders. */
+.oa-table.exec-table.exec-variations thead th, .oa-table.exec-table.exec-variations thead td { top: 0; }
+.oa-table.exec-table td.exec-input--text { width: auto; min-width: 200px; }
+.oa-table.exec-table td.exec-pick { width: 1px; padding: 0 2px; }
+.oa-table.exec-table td.exec-pick select.oa-field.exec-filter { max-width: 280px; }
+.oa-table.exec-table.exec-variations td.exec-input:not(.exec-input--text) { width: 110px; }
+.oa-table.exec-table tr.exec-add-row > td { padding: 0 2px; }
+.oa-table.exec-table tr.exec-add-row:hover { background: none; }
+.oa-table.exec-table td.exec-line-remove { width: 28px; padding: 0; text-align: center; }
+.oa-table.exec-table td.exec-variation-number { width: 80px; min-width: 0; }
+.exec-variation-date { width: auto; }
+/* The proposed amount counts as it stands, so it reads as an amount. */
+.exec-variations .exec-quantity:not(.exec-line-text)::placeholder { color: var(--oa-text-secondary); opacity: 1; }
+/* Up to four total rows: they stick together, so the cells in them do not. */
+.oa-table.exec-table.exec-variations tfoot { position: sticky; bottom: 0; z-index: 1; }
+.oa-table.exec-table.exec-variations tfoot td { position: static; }
+.oa-table.exec-table.exec-variations tfoot tr:first-child td { border-top: 2px solid var(--oa-accent); }
+.oa-table.exec-table.exec-variations tfoot .exec-total--open td { color: var(--oa-text-secondary); }
+/* An order that does not count: its row reads quieter. */
+.oa-table.exec-table tr.exec-variation-open td.oa-number, .oa-table.exec-table tr.exec-variation-open td.exec-counts,
+.oa-table.exec-table tr.exec-variation-open .exec-quantity:not(:focus), .oa-table.exec-table tr.exec-variation-open select:not(:focus) { color: var(--oa-text-secondary); }
+.exec-foot-note { margin: 0; padding: 6px 8px; font-size: var(--oa-size-label); color: var(--oa-text-secondary); }
+/* No orders yet: the two kinds with what they are for. */
+.exec-start { padding: 16px; }
+.exec-start dl { display: grid; grid-template-columns: max-content 1fr; align-items: center; gap: 8px 14px; margin: 0 0 14px; }
+.exec-start dt > button { width: 100%; justify-content: flex-start; }
+.exec-start dd { margin: 0; }
+.exec-start p { margin: 0; color: var(--oa-text-secondary); }
+.exec-deviations { padding: 0 8px 8px; font-size: var(--oa-size-label); color: var(--oa-text-secondary); }
+/* In line with the start of an empty tab. */
+.exec-start + .exec-deviations { padding-inline: 16px; }
+.exec-deviations summary { cursor: pointer; }
+.exec-deviations p { margin: 4px 0 0; }
+.exec-deviations ul { margin: 4px 0 0; padding-inline-start: 18px; }
+
+/* Measurement lines of a post in this term (issue #142): rows under the post, as in the estimate. */
 .exec-description > .exec-lines-toggle:not(.has-lines) { color: var(--oa-text-disabled); }
 .exec-description > .exec-lines-toggle:not(.has-lines):hover { color: var(--oa-text); }
-.oa-table.exec-table tr.exec-lines-row > td { height: auto; padding-block: 2px 6px; background: var(--oa-workspace); }
-.oa-table.exec-table tr.exec-lines-row:hover { background: none; }
-.exec-lines { border-collapse: separate; border-spacing: 0; border-inline-start: 1px solid var(--oa-border); }
-.oa-table.exec-table .exec-lines th { border-bottom: 1px solid var(--oa-border-strong); background: var(--oa-panel); font-family: var(--oa-font-mono); text-transform: none; letter-spacing: 0; }
-.oa-table.exec-table .exec-lines td { background: var(--oa-raised); }
-.oa-table.exec-table .exec-lines td.exec-input { width: 72px; background: var(--oa-selected); }
-.oa-table.exec-table .exec-lines td.exec-input--text { width: auto; min-width: 240px; }
-.oa-table.exec-table .exec-lines td.exec-input:has(:disabled) { background: var(--oa-raised); }
-.oa-table.exec-table .exec-lines tr.exec-lines-head > td { background: var(--oa-panel); border-bottom: 1px solid var(--oa-border-strong); }
-.oa-table.exec-table .exec-lines tr.exec-lines-sum > td { padding-inline-start: 2px; font-weight: var(--oa-weight-semibold); }
-.oa-table.exec-table .exec-lines tbody tr:focus-within > td:first-child { box-shadow: none; }
+/* The figures of a post that come from its lines: read as every calculated cell, as wide as the entry cells of the column. */
+.oa-table.exec-table td.exec-result { box-sizing: border-box; width: 96px; }
+.oa-table.exec-table td.exec-result--share { width: 60px; }
+/* The quantity leads to the lines. */
+.exec-to-lines { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline dotted var(--oa-border-strong); text-underline-offset: 3px; cursor: pointer; }
+.exec-to-lines:hover { text-decoration: underline; }
+.exec-to-lines:focus-visible { outline: 2px solid var(--oa-focus); outline-offset: 2px; }
+/* The lines are rows of the table: the cells you type in end at the column their results stand in. */
+.oa-table.exec-table tr.exec-lines-row > td { border-inline-end-color: transparent; }
+.oa-table.exec-table tr.exec-lines-row > td:nth-child(2), .oa-table.exec-table tr.exec-lines-row > td:nth-child(3) { padding-inline-end: 0; border-inline-end-color: var(--oa-border); }
+.oa-table.exec-table tr.exec-lines-row > td.oa-number { padding-inline: 6px; }
+.exec-line-fields { display: grid; grid-template-columns: minmax(120px, 1fr) repeat(4, 64px); gap: 1px; background: var(--oa-border); border-inline-start: 1px solid var(--oa-border); }
+.exec-line-fields > * { background: linear-gradient(var(--oa-selected), var(--oa-selected)) var(--oa-workspace); }
+.exec-line-fields > :disabled { background: var(--oa-workspace); }
+.oa-table.exec-table tr.exec-lines-head > td { color: var(--oa-text-secondary); font-family: var(--oa-font-mono); }
+.exec-lines-head > td > .exec-line-fields, .exec-lines-head .exec-line-fields > span { background: none; border: 0; }
+.exec-lines-head .exec-line-fields > span:not(:first-child) { padding: 0 6px; text-align: right; }
+.exec-lines-sum > td > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.exec-lines-sum > td > div > span { margin-inline-start: auto; padding-inline-end: 6px; color: var(--oa-text-secondary); }
+.exec-lines-sum .exec-add { margin-inline-start: -8px; }
+/* Closed off as a sum is, right under the results it adds up. */
+.oa-table.exec-table tr.exec-lines-sum > td.oa-number { border-top: 1px solid var(--oa-border-strong); font-weight: var(--oa-weight-semibold); }
+.oa-table.exec-table td.exec-line-rest { padding-inline-start: 2px; }
 
 .exec-warnings {
   display: flex;

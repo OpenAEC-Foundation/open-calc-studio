@@ -10,8 +10,7 @@ Zet een termijn vast zodra de cijfers ervan naar de opdrachtgever zijn, bijvoorb
 ## Een termijn vastzetten
 
 1. Open **Uitvoering** en klik op het tabblad van de termijn.
-2. Klik nog een keer op het tabblad om het paneel eronder te openen.
-3. Klik op **Vastzetten**.
+2. Klik in het paneel **Termijnstaat** rechts op **Vastzetten**. Is het paneel ingeklapt, klik dan eerst op de balk met die naam.
 
 Eerdere termijnen die nog open staan worden ook vastgezet; het programma vraagt dat eerst. Op het tabblad van een vastgezette termijn staat een slotje, en boven de tabel staat sinds wanneer hij vastgezet is.
 
@@ -23,6 +22,6 @@ Eerdere termijnen die nog open staan worden ook vastgezet; het programma vraagt 
 
 ## Een vastgezette termijn weer openzetten
 
-Klik op het tabblad van de termijn en dan boven de tabel op **Openzetten**. De termijn volgt dan weer de begroting van vandaag; de cijfers van de dag van vastzetten zijn weg. Alleen de laatst vastgezette termijn kan open: is een latere termijn vastgezet, zet die dan eerst open. Met `Ctrl+Z` maak je vastzetten en openzetten ongedaan.
+Klik op het tabblad van de termijn en dan op **Openzetten**, boven de tabel of in het paneel, en bevestig. De termijn volgt dan weer de begroting van vandaag; de cijfers van de dag van vastzetten zijn weg. Alleen de laatst vastgezette termijn kan open: is een latere termijn vastgezet, zet die dan eerst open. Met `Ctrl+Z` maak je vastzetten en openzetten ongedaan.
 
 Hoe je een termijn invult, lees je in [Uitvoering: de stand van het werk per termijn](help:execution).

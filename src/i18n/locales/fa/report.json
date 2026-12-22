@@ -94,7 +94,8 @@
     "signContractor": "پیمانکار",
     "signClient": "کارفرما",
     "variations": "کارهای اضافه و کسر کار، توافق‌شده",
-    "contractSumAfter": "مبلغ پیمان پس از تغییرات"
+    "contractSumAfter": "مبلغ پیمان پس از تغییرات",
+    "variationsToDate": "کارهای اضافه و کسر کار تا پایان این صورت‌وضعیت"
   },
   "measurements": {
     "count": "تعداد",

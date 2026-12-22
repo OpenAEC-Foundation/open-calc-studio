@@ -40,7 +40,7 @@ function dateText(iso: string, intlLocale: string): string {
  * amount on a line that says "less". Retention, advance and VAT only show
  * when they apply. Shared by the HTML print and its tests.
  */
-export function paymentCertificateLines(certificate: PaymentCertificate, ctx: ReportContext): PaymentCertificateLine[] {
+export function paymentCertificateLines(certificate: PaymentCertificate, ctx: Pick<ReportContext, 't' | 'intlLocale'>): PaymentCertificateLine[] {
   const { t } = ctx;
   const percent = new Intl.NumberFormat(ctx.intlLocale, { maximumFractionDigits: 2 });
   const share = new Intl.NumberFormat(ctx.intlLocale, { maximumFractionDigits: 1 });
@@ -52,8 +52,10 @@ export function paymentCertificateLines(certificate: PaymentCertificate, ctx: Re
     lines.push(line(t('certificate.contractSumAfter'), certificate.contractSumAfter));
   }
   lines.push(
-    line(t(certificate.basis === 'milestones' ? 'certificate.milestonesToDate' : 'certificate.valueToDate'), certificate.valueToDate, false,
+    // Next to milestones the orders are a line of their own, so the percentage fits the amount it is printed with.
+    line(t(certificate.basis === 'milestones' ? 'certificate.milestonesToDate' : 'certificate.valueToDate'), certificate.valueToDate - certificate.variationWork, false,
       certificate.share === null ? '' : `${share.format(certificate.share * 100)}%`),
+    ...(certificate.variationWork !== 0 ? [line(t('certificate.variationsToDate'), certificate.variationWork)] : []),
     line(t('certificate.lessPrevious'), certificate.previous),
     line(t('progress.thisTerm'), certificate.thisTerm, true),
   );

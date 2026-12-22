@@ -47,9 +47,10 @@ export function progressReportSheet(report: ProgressReport, ctx: ReportContext, 
     rows.push([row.code, `${'  '.repeat(row.depth)}${row.description}`, ...figures(row)]);
     for (const line of row.lines ?? []) rows.push(['', `${'  '.repeat(row.depth + 1)}${qty.line(line)}`, null, line.value, row.unit ?? null, null, null, null, null]);
   }
-  const totalLabel = report.level === 'contract' ? t('totals.contractSumExclVat') : t('progress.totalDirect');
+  const contractLabel = t(report.variations ? 'certificate.contractSumAfter' : 'totals.contractSumExclVat');
+  const totalLabel = report.level === 'contract' ? contractLabel : t('progress.totalDirect');
   rows.push(['', totalLabel, ...figures(report.totals)]);
-  if (report.contractTotals) rows.push(['', t('totals.contractSumExclVat'), ...figures(report.contractTotals)]);
+  if (report.contractTotals) rows.push(['', contractLabel, ...figures(report.contractTotals)]);
   const lastFigureRow = rows.length - 1;
   rows.push([]);
   rows.push([t(report.level === 'contract' ? 'progress.basisContract' : 'progress.basisDirect')]);

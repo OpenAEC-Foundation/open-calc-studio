@@ -94,7 +94,8 @@
     "signContractor": "ठेकेदार",
     "signClient": "ग्राहक",
     "variations": "अतिरिक्त और घटाए गए कार्य, सहमत",
-    "contractSumAfter": "परिवर्तनों के बाद ठेका राशि"
+    "contractSumAfter": "परिवर्तनों के बाद ठेका राशि",
+    "variationsToDate": "इस किस्त तक अतिरिक्त और घटाए गए कार्य"
   },
   "measurements": {
     "count": "संख्या",

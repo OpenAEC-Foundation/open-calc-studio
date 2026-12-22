@@ -10,15 +10,18 @@ Use the payment certificate when you invoice a term: one page that shows what th
 ## Make the certificate
 
 1. Fill in the term in **Execution**. See [Execution: record the work per term](help:execution).
-2. On the **Reports** tab, click **Certificate**.
-3. Choose the term in the bar above the report.
+2. In the **Payment certificate** panel on the right, click **Open payment certificate**. The report is also on the **Reports** tab, in the **Execution** group next to **Export**.
+3. To see another term, choose it in the bar above the report.
 4. Click **PDF Export** or **Print**.
+
+In **Execution** the panel stands where **Properties** is in the other views, and shows the same lines while you fill in the term; what is to pay is always at the bottom. The double arrow in its heading folds it to a bar at the side; click that bar to open it again. Drag its left edge to make it wider or narrower.
 
 ## What the lines mean
 
 | Line | What it is |
 | --- | --- |
 | **Contract sum excl. VAT** | The agreed sum, or the total of the estimate when none is entered |
+| **Variations, agreed** and **Contract sum after variations** | What was added or dropped with the client's agreement, and the sum that then applies |
 | **Value of the work up to and including this term** | The share of the work that is done, taken of the contract sum |
 | **Less: previous terms** | The value of the work up to the term before this one, before retention and advance |
 | **This term** | The difference: what this term adds |
@@ -27,9 +30,9 @@ Use the payment certificate when you invoice a term: one page that shows what th
 | **Payable excl. VAT** | This term less retention and advance |
 | **VAT** and **Payable incl. VAT** | VAT in the proportion the estimate has it, and the amount to pay |
 
-Retention and advance come from **Budget › Project details**, card **Contract**: **Retention per certificate (%)** and **Advance payment excl. VAT (€)**. Lines that do not apply are left out. The advance is settled in step with the contract work: at 40% of the contract sum, 40% of the advance is settled. Variations do not count for it. Retention is not paid back yet: a final statement that releases it is still made outside Open Calc Studio.
+Retention and advance come from **Budget › Project details**, card **Contract**: **Retention per certificate (%)** and **Advance payment excl. VAT (€)**. Lines that do not apply are left out. The advance is settled in step with the contract work: when 40% of that is done, 40% of the advance is settled. Dropped work does not count for it, and neither does extra work. Retention is not paid back yet: a final statement that releases it is still made outside Open Calc Studio.
 
-When you agreed fixed payments per milestone and chose **these milestones** under **Milestones**, the certificate counts with the milestones reached; see [Milestone schedule: settle per milestone](help:execution-milestones).
+When you agreed fixed payments per milestone and chose **In fixed parts (milestones)** in the panel, the certificate counts with the line **Milestones reached up to this term**. Variations then have a line of their own below it: **Variations up to this term**. See [Milestone schedule: settle per milestone](help:execution-milestones).
 
 ## Contract number and signing
 

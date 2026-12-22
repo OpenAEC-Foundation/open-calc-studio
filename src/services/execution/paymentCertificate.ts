@@ -31,6 +31,8 @@ export interface PaymentCertificate {
   previous: number;
   /** What this term adds: the value to date less the earlier terms. */
   thisTerm: number;
+  /** With milestones: the part of the value that comes from variation orders and not from the milestones. */
+  variationWork: number;
   retentionPercent: number;
   /** Withheld from this term. */
   retention: number;
@@ -56,10 +58,14 @@ export interface PaymentCertificate {
   signing: { place: string; date: string; contractor: string; client: string } | null;
 }
 
-/** The part of an advance that is settled once this value of work is reached: in step with the work, never more than the advance. */
-function advanceSettled(terms: PaymentTerms, value: number): number {
+/**
+ * The part of an advance that is settled once this value of work is reached,
+ * of `whole`, the contract work that is to be done: in step with the work,
+ * never more than the advance. With all the work dropped it is due at once.
+ */
+function advanceSettled(terms: PaymentTerms, value: number, whole: number): number {
   if (terms.advancePayment <= 0 || terms.contractSum <= 0) return 0;
-  return terms.advancePayment * Math.min(1, Math.max(0, value / terms.contractSum));
+  return terms.advancePayment * (whole < 0.005 ? 1 : Math.min(1, Math.max(0, value / whole)));
 }
 
 /**
@@ -73,7 +79,10 @@ function advanceSettled(terms: PaymentTerms, value: number): number {
  *
  * With a milestone payment schedule the value is the share of the contract
  * sum that fell due with the milestones reached up to the term; the measured
- * stand of the work then plays no part. Everything after that line is the same.
+ * stand of the work then plays no part. Dropped work comes off the milestones
+ * reached, but a term does not hand back what an earlier one billed for them
+ * as long as more is to come: what is left to take off moves on to the next.
+ * Everything after that line is the same.
  */
 export function buildPaymentCertificate(items: readonly CostItem[], data: ExecutionData, termId: string, today: PaymentTerms, digits = 2): PaymentCertificate | null {
   const index = data.terms.findIndex(term => term.id === termId);
@@ -86,7 +95,7 @@ export function buildPaymentCertificate(items: readonly CostItem[], data: Execut
   let terms = today;
   let statement = buildExecutionStatement(items, data, data.terms[0].id);
   let level: ContractLevel = contractLevel(data, data.terms[0].id, statement, today.contractSum, today.estimated);
-  let valueToDate = 0, previous = 0, thisTerm = 0, advance = 0, settled = 0;
+  let valueToDate = 0, previous = 0, thisTerm = 0, variationWork = 0, advance = 0, settled = 0;
   for (let at = 0; at <= index; at++) {
     const id = data.terms[at].id;
     terms = termPaymentTerms(data, id, today);
@@ -95,12 +104,21 @@ export function buildPaymentCertificate(items: readonly CostItem[], data: Execut
     previous = valueToDate;
     const milestones = termMilestones(data, id);
     // Agreed variation work is billed by its progress, also next to a milestone schedule.
-    valueToDate = round(milestones ? level.contractSum * milestoneShare(milestones, data, id) + level.variationWork : level.toDate);
+    const reached = milestones ? round(level.contractSum * milestoneShare(milestones, data, id)) : 0;
+    const due = reached + level.variationWork;
+    valueToDate = round(milestones ? Math.max(due, Math.min(previous, due - level.dropped, level.contractSum + level.variationWork)) : level.toDate);
+    variationWork = milestones ? round(valueToDate - reached) : 0;
     thisTerm = round(valueToDate - previous);
-    // The advance goes in step with the contract work, measured against the contract sum: variation work leaves it be.
-    advance = advanceSettled({ ...terms, contractSum: level.contractSum }, valueToDate - round(level.variationWork)) - settled;
-    // A term that adds work never hands back advance; and no more is settled than there is left.
-    if (thisTerm >= 0) advance = Math.max(0, advance);
+    // The advance goes in step with the contract work, measured against what is to be done of it: extra work leaves it be, dropped work is not to be done.
+    const whole = level.contractSum + level.dropped;
+    const contractDone = valueToDate - round(level.variationWork - level.dropped);
+    advance = advanceSettled({ ...terms, contractSum: level.contractSum }, contractDone, whole) - settled;
+    if (thisTerm >= 0) {
+      // A term that adds work never hands back advance, and as long as work is to come it does not go below zero for it.
+      if (contractDone < whole - 0.005) advance = Math.min(advance, thisTerm - round(thisTerm * terms.retentionPercent / 100));
+      advance = Math.max(0, advance);
+    }
+    // No more is settled than there is left.
     advance = round(Math.min(advance, Math.max(0, terms.advancePayment - settled)));
     settled = round(settled + advance);
   }
@@ -118,7 +136,7 @@ export function buildPaymentCertificate(items: readonly CostItem[], data: Execut
     variations: round(level.variations),
     contractSumAfter: round(level.sumAfter),
     share: schedule ? milestoneShare(schedule, data, termId) : level.sumAfter !== 0 && progressOf(statement.totals) !== null ? level.toDate / level.sumAfter : progressOf(statement.totals),
-    valueToDate, previous, thisTerm,
+    valueToDate, previous, thisTerm, variationWork,
     retentionPercent: terms.retentionPercent,
     retention, advance, payableExclVat,
     vatPercent: terms.vatShare > 0 ? terms.vatPercent ?? null : null,

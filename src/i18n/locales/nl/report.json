@@ -94,7 +94,8 @@
     "signContractor": "Opdrachtnemer",
     "signClient": "Opdrachtgever",
     "variations": "Meer- en minderwerk, akkoord",
-    "contractSumAfter": "Aanneemsom na wijzigingen"
+    "contractSumAfter": "Aanneemsom na wijzigingen",
+    "variationsToDate": "Meer- en minderwerk t/m deze termijn"
   },
   "measurements": {
     "count": "Aant.",

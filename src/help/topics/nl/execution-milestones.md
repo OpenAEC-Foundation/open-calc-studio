@@ -5,45 +5,38 @@ order: 84
 keywords: mijlpaal, mijlpalen, hoofdstuk gereed, hoort bij, mijlpalenregeling, termijnregeling, betalingsregeling, termijnschema, afrekenen, termijnstaat, percentage aanneemsom
 ---
 
-Gebruik een mijlpalenregeling als je met de opdrachtgever vaste termijnen hebt afgesproken: een deel van de aanneemsom zodra een mijlpaal bereikt is. Kies je daarvoor, dan rekent de termijnstaat met de bereikte mijlpalen en niet met de gemeten stand van het werk.
+Gebruik een mijlpalenregeling als je met de opdrachtgever vaste termijnen hebt afgesproken: een deel van de aanneemsom zodra een mijlpaal bereikt is. De termijnstaat rekent dan met de bereikte mijlpalen en niet met de gemeten stand van het werk.
 
 ## De regeling invoeren
 
-1. Open **Uitvoering** en klik op het tabblad **Mijlpalen**, rechts van **Nieuwe termijn**.
-2. Klik op **Mijlpaal toevoegen**, de onderste regel van de tabel.
-3. Typ de naam en het percentage van de aanneemsom. Het bedrag volgt vanzelf.
-4. Herhaal dit tot het totaal op 100 staat.
-5. Kies boven de tabel bij **Termijnstaat rekent met** de optie **deze mijlpalen**. Die kun je kiezen zodra het totaal op 100 staat.
+1. Open **Uitvoering** en klik op een termijn. Rechts staat het paneel **Termijnstaat**. Is het ingeklapt, klik dan op de balk met die naam.
+2. Kies bij **Hoe betaalt de opdrachtgever?** voor **In vaste delen (mijlpalen)**. De eerste mijlpaal staat klaar.
+3. Typ de naam en het percentage van de aanneemsom, of typ het bedrag. Het andere volgt vanzelf.
+4. Klik op **Mijlpaal toevoegen** voor de volgende. Onder de lijst staat hoeveel er nog te verdelen is.
 
-Zolang daar **de stand van het werk** gekozen is, verandert de regeling niets aan de termijnstaat. Zo kun je een regeling al invoeren voordat hij geldt.
-
-Rekent de termijnstaat met mijlpalen, dan staat boven elke termijn welke mijlpalen erin bereikt zijn, of dat er niets te betalen is.
-
-De eerste mijlpaal begint op 100%, elke volgende op wat er nog over is. Telt de lijst niet op tot 100%, dan staat dat onder de tabel.
-
-## Een mijlpaal bij een hoofdstuk
-
-Hoort een mijlpaal bij een deel van het werk, kies dan onder **Hoort bij** het hoofdstuk van de begroting. In **Gereed** zie je hoe ver dat hoofdstuk is na de laatste termijn, zoals je het in de termijnen hebt ingevuld.
-
-Is het hoofdstuk helemaal gereed en de mijlpaal nog niet bereikt, dan staat naast **Bereikt in** een knop zoals **Termijn 2 kiezen**: de termijn waarin het hoofdstuk klaar was. Klik erop om de mijlpaal in die termijn te zetten. Het programma zet een mijlpaal nooit zelf op bereikt.
-
-Een mijlpaal die niet bij één hoofdstuk hoort, zoals "bij opdracht" of "wind- en waterdicht", laat je op **geen** staan.
+De mijlpalen gelden voor het hele project. Staan er nog andere termijnen open, dan vraagt het programma eerst of je door wilt gaan: hun bedragen veranderen mee. Zet een termijn die al gefactureerd is dus eerst vast. Kies je weer **Naar de stand van het werk**, dan blijft de lijst bewaard.
 
 ## Een mijlpaal is bereikt
 
-Kies bij de mijlpaal onder **Bereikt in** de termijn waarin hij bereikt is. **nog niet** betekent dat hij nog moet komen. Een mijlpaal staat in hoogstens één termijn.
+Open de termijn waarin de mijlpaal bereikt is en vink hem aan. De bedragen in het paneel rekenen meteen mee. Een mijlpaal hoort bij hoogstens één termijn: in de andere termijnen staat eronder in welke.
+
+## Een mijlpaal bij een hoofdstuk
+
+Klik op het pijltje achter de mijlpaal en kies onder **Hoort bij** een hoofdstuk van de begroting. Onder de naam staat dan hoe ver dat hoofdstuk is na de termijn die je open hebt. Het programma vinkt een mijlpaal nooit zelf aan.
+
+Een mijlpaal die niet bij één hoofdstuk hoort, zoals "bij opdracht" of "wind- en waterdicht", laat je op **geen** staan. Achter hetzelfde pijltje vind je **Mijlpaal verwijderen**.
 
 ## Wat de termijnstaat doet
 
-| Rekent met de stand van het werk | Rekent met deze mijlpalen |
+| Naar de stand van het werk | In vaste delen (mijlpalen) |
 | --- | --- |
 | Waarde van het gemeten werk t/m de termijn | Percentage van de bereikte mijlpalen t/m de termijn, genomen van de aanneemsom |
-| Regel **Waarde van het werk t/m deze termijn** | Regel **Bereikte mijlpalen t/m deze termijn** |
+| Regel **Waarde van het werk t/m deze termijn** | Regel **Bereikte mijlpalen t/m deze termijn**, en eronder **Meer- en minderwerk t/m deze termijn** als dat er is |
 
-Vorige termijnen, inhouding, voorschot en btw werken hetzelfde; zie [Termijnstaat: wat de opdrachtgever voor een termijn betaalt](help:execution-certificate). Onder de tabel staat welke mijlpalen in de termijn bereikt zijn. Een termijn zonder mijlpaal heeft niets te betalen.
+Vorige termijnen, inhouding, voorschot en btw werken hetzelfde; zie [Termijnstaat: wat de opdrachtgever voor een termijn betaalt](help:execution-certificate). Meer- en minderwerk met akkoord komt boven op de mijlpalen of gaat eraf; zie [Meer- en minderwerk bijhouden in Uitvoering](help:execution-variations).
 
-Het rapport **Stand werk** en de tabel in **Uitvoering** blijven de gemeten voortgang tonen. Je kunt dus beide naast elkaar bijhouden.
+De tabel in **Uitvoering** en het rapport **Stand werk** blijven de gemeten voortgang tonen.
 
 ## Vastgezette termijnen
 
-Een vastgezette termijn houdt zijn mijlpalen en de regeling van die dag. Een mijlpaal op een vastgezette termijn kun je niet verplaatsen of verwijderen; zet de termijn daarvoor eerst open. Zie [Een termijn vastzetten in Uitvoering](help:execution-lock).
+Een vastgezette termijn houdt zijn mijlpalen en de regeling van die dag. Een mijlpaal op een vastgezette termijn kun je niet wijzigen of verwijderen; zet de termijn daarvoor eerst open. Zie [Een termijn vastzetten in Uitvoering](help:execution-lock).

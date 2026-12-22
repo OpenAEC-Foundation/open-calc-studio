@@ -94,7 +94,8 @@
     "signContractor": "Mkandarasi",
     "signClient": "Mteja",
     "variations": "Kazi za ziada na zilizoondolewa, zilizokubaliwa",
-    "contractSumAfter": "Jumla ya mkataba baada ya mabadiliko"
+    "contractSumAfter": "Jumla ya mkataba baada ya mabadiliko",
+    "variationsToDate": "Kazi za ziada na zilizoondolewa hadi awamu hii ikijumuishwa"
   },
   "measurements": {
     "count": "Idadi",

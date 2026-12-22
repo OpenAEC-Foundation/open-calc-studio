@@ -94,7 +94,8 @@
     "signContractor": "Kontraktor",
     "signClient": "Klien",
     "variations": "Kerja tambah dan kurang, dipersetujui",
-    "contractSumAfter": "Jumlah kontrak selepas perubahan"
+    "contractSumAfter": "Jumlah kontrak selepas perubahan",
+    "variationsToDate": "Kerja tambah dan kurang sehingga dan termasuk bayaran ini"
   },
   "measurements": {
     "count": "Bil.",

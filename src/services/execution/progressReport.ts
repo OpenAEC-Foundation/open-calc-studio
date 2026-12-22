@@ -5,8 +5,8 @@
  */
 import type { CostItem, ExecutionData } from '@/types/costModel';
 import { lineValue, MEASUREMENT_DECIMALS } from '@/services/measurement/measurementLines';
-import { buildExecutionStatement, progressOf, termNumbers, type ExecutionAmounts } from './executionStatement';
-import { contractLevel } from './variations';
+import { buildExecutionStatement, progressOf, termNumbers, type ExecutionAmounts, type ExecutionRow } from './executionStatement';
+import { contractLevel, contractRows } from './variations';
 
 /**
  * At which level the amounts of the lines are shown: as direct costs (the
@@ -68,6 +68,8 @@ export interface ProgressReport {
    * report that is at contract level already.
    */
   contractTotals: ProgressReportAmounts | null;
+  /** Variation orders are agreed: the sum at contract level is the one after them, and is called that. */
+  variations: boolean;
   /** Posts with booked quantities that are no line of the estimate any more; they are in none of the amounts. */
   missing: number;
   /** Decimals of the measurement factors and outcomes, as set for the project. */
@@ -81,6 +83,21 @@ const scaled = (row: ExecutionAmounts, factor: number, share: number | null): Pr
   toDateAmount: row.toDateAmount * factor,
   share,
 });
+
+/** The rows of chapters that do not count, without those inside them that do. */
+function hiddenRows(rows: readonly ExecutionRow[], excluded: ReadonlySet<string>, approved: ReadonlySet<string>): Set<string> {
+  const hidden = new Set<string>();
+  const above: { depth: number; out: boolean; id: string }[] = [];
+  for (const row of rows) {
+    while (above.length > 0 && above[above.length - 1].depth >= row.depth) above.pop();
+    const out = excluded.has(row.id) || (!approved.has(row.id) && (above[above.length - 1]?.out ?? false));
+    if (out) hidden.add(row.id);
+    // A chapter that counts keeps the chapters above it on paper.
+    else for (const chapter of above) hidden.delete(chapter.id);
+    if (row.kind === 'chapter') above.push({ depth: row.depth, out, id: row.id });
+  }
+  return hidden;
+}
 
 /**
  * The report for one term; null when the term does not exist. `items` are the
@@ -102,30 +119,49 @@ export function buildProgressReport(
   const term = data.terms[index];
   const statement = buildExecutionStatement(items, data, termId);
   const contract = contractLevel(data, termId, statement, contractSum, estimated);
-  const factor = level === 'contract' ? contract.factor : 1;
   const share = progressOf(statement.totals);
+  // What the terms before this one came to, as they stood themselves: this term is the difference, as on its payment certificate.
+  const before = index > 0 ? buildExecutionStatement(items, data, data.terms[index - 1].id) : null;
+  const contractBefore = before && contractLevel(data, data.terms[index - 1].id, before, contractSum, estimated);
+  const previous = contractBefore?.toDate ?? 0;
   // The sum agreed (with the agreed variations) is the sum agreed, also when the estimate behind it is empty.
   const atContract: ProgressReportAmounts = {
-    budgetAmount: contract.sumAfter, previousAmount: contract.toDate - contract.term, termAmount: contract.term, toDateAmount: contract.toDate,
+    budgetAmount: contract.sumAfter, previousAmount: previous, termAmount: contract.toDate - previous, toDateAmount: contract.toDate,
     share: contract.sumAfter !== 0 && share !== null ? contract.toDate / contract.sumAfter : share,
   };
+  const atLevel = level === 'contract' ? contractRows(statement.rows, contract) : null;
+  const earlier = level === 'contract' && before && contractBefore ? contractRows(before.rows, contractBefore) : null;
+  const shareAt = (value: { budget: number; toDate: number }, row: ExecutionRow) => (value.budget !== 0 ? value.toDate / value.budget : contract.factor === 0 ? progressOf(row) : null);
+  const split = (value: { budget: number; toDate: number }, past: number) =>
+    ({ budgetAmount: value.budget, previousAmount: past, termAmount: value.toDate - past, toDateAmount: value.toDate });
+  // Work of an order nobody agreed to yet is in none of the amounts at contract level, so it is no line there either.
+  const left = atLevel ? hiddenRows(statement.rows, new Set(contract.excluded), new Set(contract.approved)) : null;
+  // Orders without a row of the estimate: a line of their own, so the lines add up to the total.
+  const loose = (atLevel?.loose ?? []).map((order): ProgressReportRow => ({
+    kind: 'post', code: order.number, description: order.description, depth: 0,
+    ...split({ budget: order.amount, toDate: order.toDate }, earlier?.loose.find(other => other.id === order.id)?.toDate ?? 0),
+    share: order.amount !== 0 ? order.toDate / order.amount : null,
+  }));
   return {
     termNumber: termNumbers(data)[index],
     termName: term.description,
     periodStart: term.periodStart ?? null,
     periodEnd: term.periodEnd ?? null,
     level,
-    rows: statement.rows.map((row): ProgressReportRow => {
-      const base: ProgressReportRow = { kind: row.kind, code: row.code, description: row.description, depth: row.depth, ...scaled(row, factor, progressOf(row)) };
+    rows: [...statement.rows.filter(row => !left?.has(row.id)).map((row): ProgressReportRow => {
+      const value = atLevel?.values.get(row.id);
+      const amounts = value ? { ...split(value, earlier?.values.get(row.id)?.toDate ?? 0), share: shareAt(value, row) } : scaled(row, 1, progressOf(row));
+      const base: ProgressReportRow = { kind: row.kind, code: row.code, description: row.description, depth: row.depth, ...amounts };
       if (row.kind !== 'post') return base;
       // Only plain lines are stored with a term; a formula or a subtotal never gets here.
       const lines = (term.lines?.[row.id] ?? []).map(line => ({
         description: line.description, count: line.count, length: line.length, width: line.width, height: line.height, value: lineValue(line, decimals),
       }));
       return { ...base, unit: row.unit, quantity: row.toDate, ...(lines.length > 0 ? { lines } : {}) };
-    }),
+    }), ...loose],
     totals: level === 'contract' ? atContract : scaled(statement.totals, 1, share),
     contractTotals: level === 'contract' ? null : atContract,
+    variations: Math.abs(contract.variations) >= 0.005,
     missing: statement.missing,
     decimals,
   };

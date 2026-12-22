@@ -85,6 +85,15 @@ describe('report "Stand van het werk" (issue #142)', () => {
     expect(report.totals.termAmount).toBeCloseTo(2700);
   });
 
+  it('says that orders are agreed, from the term they count in', () => {
+    const order = { id: 'v1', number: 'MW-01', description: 'Extra raam', amount: 500 };
+    const data: ExecutionData = { ...twoTerms, variations: [{ ...order, approvedOn: '2026-11-10' }] };
+    expect(buildProgressReport(sampleItems(), data, 't1', 7000)).toMatchObject({ variations: false, contractTotals: { budgetAmount: 7000 } });
+    expect(buildProgressReport(sampleItems(), data, 't2', 7000)).toMatchObject({ variations: true, contractTotals: { budgetAmount: 7500 } });
+    // Not agreed yet: the sum is the one of the contract.
+    expect(buildProgressReport(sampleItems(), { ...twoTerms, variations: [order] }, 't2', 7000)).toMatchObject({ variations: false, contractTotals: { budgetAmount: 7000 } });
+  });
+
   it('an estimate without amounts keeps the agreed sum and has nothing complete', () => {
     const empty = recalculateItems([
       makeCostItem({ id: 'h1', code: '21', description: 'BETONWERK', rowType: 'chapter', depth: 0, parentId: null }),

@@ -1,6 +1,5 @@
-// @vitest-environment happy-dom
 /** On a large screen the estimate grid fills its pane: the description takes the room that is left. */
-import React, { act } from 'react';
+import { act } from 'react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createRoot, type Root } from 'react-dom/client';
 import '@/i18n/config';

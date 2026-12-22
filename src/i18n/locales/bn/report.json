@@ -94,7 +94,8 @@
     "signContractor": "ঠিকাদার",
     "signClient": "ক্লায়েন্ট",
     "variations": "বাড়তি ও বাদ দেওয়া কাজ, সম্মত",
-    "contractSumAfter": "পরিবর্তনের পরে চুক্তিমূল্য"
+    "contractSumAfter": "পরিবর্তনের পরে চুক্তিমূল্য",
+    "variationsToDate": "এই কিস্তি পর্যন্ত বাড়তি ও বাদ দেওয়া কাজ"
   },
   "measurements": {
     "count": "সংখ্যা",

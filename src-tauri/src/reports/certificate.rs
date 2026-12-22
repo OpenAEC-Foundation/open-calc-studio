@@ -51,6 +51,9 @@ pub struct PaymentCertificate {
     pub previous: f64,
     #[serde(default, deserialize_with = "null_as_zero")]
     pub this_term: f64,
+    /// Bij een mijlpalenregeling: het deel van de waarde dat van meer- en minderwerk komt.
+    #[serde(default, deserialize_with = "null_as_zero")]
+    pub variation_work: f64,
     #[serde(default, deserialize_with = "null_as_zero")]
     pub retention_percent: f64,
     #[serde(default, deserialize_with = "null_as_zero")]
@@ -143,17 +146,26 @@ pub(crate) fn lines(request: &ReportRequest, certificate: &PaymentCertificate) -
             false,
         ));
     }
-    out.extend([
-        (
-            if certificate.basis == "milestones" {
-                request.lbl("certificate.milestonesToDate", "Bereikte mijlpalen t/m deze termijn").to_string()
-            } else {
-                request.lbl("certificate.valueToDate", "Waarde van het werk t/m deze termijn").to_string()
-            },
-            progress::fmt_share(nf, certificate.share),
-            certificate.value_to_date,
+    out.push((
+        if certificate.basis == "milestones" {
+            request.lbl("certificate.milestonesToDate", "Bereikte mijlpalen t/m deze termijn").to_string()
+        } else {
+            request.lbl("certificate.valueToDate", "Waarde van het werk t/m deze termijn").to_string()
+        },
+        progress::fmt_share(nf, certificate.share),
+        certificate.value_to_date - certificate.variation_work,
+        false,
+    ));
+    // Naast mijlpalen is het meer- en minderwerk een eigen regel: dan past het percentage bij het bedrag.
+    if certificate.variation_work != 0.0 {
+        out.push((
+            request.lbl("certificate.variationsToDate", "Meer- en minderwerk t/m deze termijn").to_string(),
+            String::new(),
+            certificate.variation_work,
             false,
-        ),
+        ));
+    }
+    out.extend([
         (request.lbl("certificate.lessPrevious", "Af: vorige termijnen").to_string(), String::new(), certificate.previous, false),
         (request.lbl("progress.thisTerm", "Deze termijn").to_string(), String::new(), certificate.this_term, true),
     ]);
@@ -434,6 +446,34 @@ mod tests {
         let cert = req.payment_certificate.as_ref().expect("termijnstaat");
         assert_eq!(milestones_note(&req, cert).as_deref(), Some("In deze termijn is geen mijlpaal bereikt."));
         assert_eq!(place_date(&req, cert.signing.as_ref().expect("ondertekening")), "Deventer");
+    }
+
+    #[test]
+    fn meer_en_minderwerk_is_naast_mijlpalen_een_eigen_regel() {
+        let mut value = certificate();
+        value["basis"] = serde_json::json!("milestones");
+        value["share"] = serde_json::json!(0.6);
+        value["variations"] = serde_json::json!(1000);
+        value["contractSumAfter"] = serde_json::json!(9400);
+        value["valueToDate"] = serde_json::json!(6040);
+        value["variationWork"] = serde_json::json!(1000);
+        value["previous"] = serde_json::json!(2520);
+        value["thisTerm"] = serde_json::json!(3520);
+        let req = request(value.clone());
+        let all = lines(&req, req.payment_certificate.as_ref().expect("termijnstaat"));
+        // 60% van 8400 is 5040; met het meerwerk erbij en de vorige termijnen eraf komt de termijn uit.
+        assert_eq!((all[3].0.as_str(), all[3].1.as_str(), all[3].2), ("Bereikte mijlpalen t/m deze termijn", "60%", 5040.0));
+        assert_eq!((all[4].0.as_str(), all[4].1.as_str(), all[4].2), ("Meer- en minderwerk t/m deze termijn", "", 1000.0));
+        assert_eq!(all[5].0, "Af: vorige termijnen");
+        assert_eq!(all[3].2 + all[4].2 - all[5].2, all[6].2);
+
+        // Zonder meer- of minderwerk in de waarde is die regel er niet.
+        value["valueToDate"] = serde_json::json!(5040);
+        value["variationWork"] = serde_json::json!(0);
+        let req = request(value);
+        let all = lines(&req, req.payment_certificate.as_ref().expect("termijnstaat"));
+        assert_eq!(all[3].2, 5040.0);
+        assert_eq!(all[4].0, "Af: vorige termijnen");
     }
 
     #[test]

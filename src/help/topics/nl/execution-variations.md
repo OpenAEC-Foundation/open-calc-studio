@@ -9,48 +9,59 @@ Tijdens de bouw komt er werk bij of gaat er werk af. In **Uitvoering** leg je da
 
 ## Meer- of minderwerk toevoegen
 
-1. Zet meerwerk eerst in de begroting, in een eigen hoofdstuk. Dan vul je de voortgang in de termijnen in zoals bij elk ander werk.
-2. Open **Uitvoering** en klik op het tabblad **Meer- en minderwerk**, rechts van **Nieuwe termijn**.
-3. Klik op **Meer-/minderwerk toevoegen**. Het nummer, zoals MW-01, volgt vanzelf; je kunt het aanpassen.
-4. Typ een omschrijving.
-5. Kies onder **Hoofdstuk in begroting** het hoofdstuk uit stap 1. Het bedrag volgt dan uit dat hoofdstuk.
-6. Hoort het niet bij een hoofdstuk, laat dan **geen hoofdstuk (bedrag)** staan en typ het bedrag. Minderwerk typ je als negatief bedrag.
-7. Zodra de opdrachtgever akkoord geeft, vul je de datum in bij **Akkoord opdrachtgever**.
-8. Met een hoofdstuk ligt het bedrag vanaf dat moment vast. Is er een andere prijs afgesproken, typ die dan in het bedrag. Haal je de datum weg, dan volgt het bedrag weer het hoofdstuk.
+1. Open **Uitvoering** en klik op het tabblad **Meer- en minderwerk**, rechts van **Nieuwe termijn**.
+2. Klik op **Meerwerk** als er werk bij komt, of op **Minderwerk** als er werk vervalt. Het nummer, zoals MW-01, volgt vanzelf; je kunt het aanpassen.
+3. Typ een omschrijving.
+4. Kies onder **Werk in begroting** om welk werk het gaat, of laat **geen, bedrag in één keer** staan en typ het bedrag.
+5. Zodra de opdrachtgever akkoord geeft, vul je de datum in bij **Akkoord opdrachtgever**. In de kolom **Telt mee** staat vanaf welke termijn het meetelt.
 
-Een opdracht met akkoord verwijder je pas na een bevestiging.
+Kies je werk uit de begroting, dan stelt het programma het bedrag voor. Met de datum van akkoord ligt dat bedrag vast. Is er een andere prijs afgesproken, typ die dan in het bedrag. Maak je de datum weer leeg, dan komt het voorgestelde bedrag weer los; een prijs die je zelf typte blijft staan.
 
-Na de eerste vastgezette termijn staan in de keuzelijst eerst de hoofdstukken die nieuw zijn sinds het contract, en daaronder het **Contractwerk**. Kies je een hoofdstuk met contractwerk, dan vraagt het programma of je dat zeker weet: als meerwerk telt het bovenop de aanneemsom.
+Meer- of minderwerk met akkoord verwijder je pas na een bevestiging.
+
+### Meerwerk: zet het in een eigen hoofdstuk
+
+Staat het meerwerk ook in de begroting? Zet het daar in een eigen hoofdstuk en kies dat hoofdstuk, anders telt het dubbel. De voortgang vul je in de termijnen in zoals bij elk ander werk. Heeft het hoofdstuk geen prijzen, dan telt het afgesproken bedrag in één keer mee.
+
+Zolang er geen termijn is vastgezet, weet het programma nog niet wat contractwerk is. Het vraagt dan bij elk hoofdstuk dat je kiest of het meerwerk is. Staat er alleen meerwerk in, bevestig dan met OK. Is de eerste termijn vastgezet, dan staan de hoofdstukken die **Nieuw sinds het contract** zijn bovenaan in de lijst, en vraagt het programma het alleen nog bij **Contractwerk**: dat telt als meerwerk boven op de aanneemsom.
+
+### Minderwerk: wijs het werk aan dat vervalt
+
+Kies bij minderwerk de post of het hoofdstuk dat vervalt. Na akkoord gaat dat werk er precies één keer af, wat je daarna ook met de post doet: laten staan, verkleinen of verwijderen. Een bedrag bij minderwerk is altijd een aftrek, met of zonder minteken.
+
+Was een deel van het werk al gedaan? Vul dat in de termijn in **vóórdat** je de datum van akkoord invult. Dan gaat er alleen af wat nog niet gedaan was.
+
+Blijft er na de aftrek werk over, dan heet het **deels vervallen**. De rest wordt betaald naar de voortgang, en die kun je blijven invullen. Is alles **vervallen**, dan kun je er niets meer op invullen.
 
 ## Wat je in de termijn ziet
 
-- Achter de naam van een hoofdstuk staat bij welk meer- of minderwerk het hoort, bijvoorbeeld **MW-01 · akkoord**.
-- Zonder akkoord staat er **nog geen akkoord, telt niet mee**, en zijn de bedragen van dat hoofdstuk grijs.
-- Boven de tabel staat hoeveel werk zonder akkoord buiten de termijnstaat blijft. Met de knop ernaast ga je naar het tabblad **Meer- en minderwerk**.
-- Onder de tabel staan dan drie regels: **Aanneemsom excl. BTW**, **Meer- en minderwerk, akkoord** en **Aanneemsom na wijzigingen**.
+- Achter de naam van een hoofdstuk of post staat bij welk meer- of minderwerk het hoort, bijvoorbeeld **MW-01 · akkoord**. Meerwerk zonder akkoord is grijs: **nog geen akkoord, telt niet mee**.
+- Bij minderwerk staat **vervalt na akkoord**, en daarna **vervallen** of **deels vervallen**.
+- In het paneel **Termijnstaat** rechts staan onder de aanneemsom twee regels extra: **Meer- en minderwerk, akkoord** en **Aanneemsom na wijzigingen**. Wat nog niet meetelt, staat onderaan met de reden.
 
 ## Wat de termijnstaat doet
 
-| Meer- of minderwerk | Aanneemsom na wijzigingen | Waarde van het werk |
-| --- | --- | --- |
-| Met hoofdstuk, akkoord | Telt mee | Het vaste bedrag, naar de voortgang van het hoofdstuk |
-| Met hoofdstuk, nog geen akkoord | Telt niet mee | Het werk in dat hoofdstuk blijft erbuiten |
-| Geen hoofdstuk, akkoord | Telt mee | Het hele bedrag, in één keer |
-| Geen hoofdstuk, nog geen akkoord | Telt niet mee | Telt niet mee |
+| Met akkoord | Wat er in de termijn telt |
+| --- | --- |
+| Meerwerk met een hoofdstuk | Het vaste bedrag, naar de voortgang van het hoofdstuk |
+| Minderwerk met werk dat vervalt | Alleen wat overblijft, naar de voortgang; is de post verwijderd, dan in één keer |
+| Bedrag in één keer | Het hele bedrag |
 
-Meer- of minderwerk telt mee vanaf de termijn waarin de datum van akkoord valt: tot en met de laatste dag van de periode van die termijn. Een termijn zonder periode neemt alles mee wat akkoord is.
+Het telt mee vanaf de termijn waarin de datum van akkoord valt; de laatste dag van de periode hoort daar nog bij. Een termijn zonder periode neemt alles mee wat akkoord is.
 
-Op de termijnstaat staan dan twee regels extra onder de aanneemsom: **Meer- en minderwerk, akkoord** en **Aanneemsom na wijzigingen**. Het voorschot wordt verrekend met de oorspronkelijke aanneemsom, in de pas met het contractwerk; meer- en minderwerk verandert daar niets aan. Zie [Termijnstaat: wat de opdrachtgever voor een termijn betaalt](help:execution-certificate).
+Het voorschot wordt verrekend in de pas met het contractwerk, zonder het werk dat vervalt; meerwerk verandert daar niets aan. Zie [Termijnstaat: wat de opdrachtgever voor een termijn betaalt](help:execution-certificate).
 
-Met een mijlpalenregeling tellen de mijlpalen van de oorspronkelijke aanneemsom. Het werk van akkoord gegeven meer- en minderwerk met een hoofdstuk komt daar bovenop.
+Betaalt de opdrachtgever in mijlpalen, dan komt meer- en minderwerk met akkoord daar bovenop of gaat het eraf: meerwerk met een hoofdstuk naar de voortgang, al het andere in één keer. Is de aftrek voor vervallen werk groter dan wat de termijn oplevert, dan gaat de rest van de volgende termijn af.
 
-## De contractbegroting en afwijkingen
+## Afwijkingen van het contract
 
-Bij het vastzetten van de eerste termijn bewaart het programma de begroting van dat moment: alle posten met hun hoeveelheid en prijs. Onder de tabel op het tabblad **Meer- en minderwerk** staat op welke dag dat gebeurde. De aanneemsom zelf blijft komen uit de kaart **Contract**. Staat daar geen aanneemsom, dan rekent het programma met het totaal van de begroting zonder de hoofdstukken van meer- en minderwerk.
+Bij het vastzetten van de eerste termijn bewaart het programma de begroting van dat moment: alle posten met hun hoeveelheid en prijs. Wijkt de begroting daar later van af zonder dat er meer- of minderwerk bij hoort, dan zie je dat boven de termijn en onder de tabel op het tabblad **Meer- en minderwerk**.
 
-Staat een post daarna anders in de begroting, en hoort hij bij geen meer- of minderwerk, dan zie je dat boven de termijn en onder de tabel. Klik op de regel onder de tabel om de posten te zien: een nieuwe post, een andere hoeveelheid of een andere prijs.
+Klik op de regel onder de tabel om de posten te zien: een nieuwe post, een andere hoeveelheid, een andere prijs, of een post die niet meer in de begroting staat. Daar staat ook op welke dag de contractbegroting bewaard is.
 
-Zulk werk telt als contractwerk: de aanneemsom verdeelt zich dan over meer werk, en een hogere prijs levert niet meer op. Is het meerwerk, zet het dan in een eigen hoofdstuk en voeg het toe als meerwerk.
+Een ingevulde aanneemsom verandert daar niet door: die verdeelt zich over de posten die er nu staan. Is er meer- of minderwerk afgesproken, voeg het dan toe.
+
+Is er geen aanneemsom ingevuld, dan rekent het programma met het totaal van de begroting zonder de hoofdstukken van meerwerk.
 
 ## Vastgezette termijnen
 

@@ -94,7 +94,8 @@
     "signContractor": "Entreprenör",
     "signClient": "Beställare",
     "variations": "ÄTA, överenskommet",
-    "contractSumAfter": "Entreprenadsumma efter ändringar"
+    "contractSumAfter": "Entreprenadsumma efter ändringar",
+    "variationsToDate": "ÄTA-arbeten till och med denna delbetalning"
   },
   "measurements": {
     "count": "Antal",

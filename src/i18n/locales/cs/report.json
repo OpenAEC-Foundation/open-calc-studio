@@ -94,7 +94,8 @@
     "signContractor": "Zhotovitel",
     "signClient": "Objednatel",
     "variations": "Vícepráce a méněpráce, odsouhlasené",
-    "contractSumAfter": "Cena díla po změnách"
+    "contractSumAfter": "Cena díla po změnách",
+    "variationsToDate": "Vícepráce a méněpráce do této fakturace včetně"
   },
   "measurements": {
     "count": "Poč.",

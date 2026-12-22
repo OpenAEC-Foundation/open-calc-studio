@@ -94,7 +94,8 @@
     "signContractor": "ٹھیکیدار",
     "signClient": "کلائنٹ",
     "variations": "اضافی اور کم کیے گئے کام، منظور شدہ",
-    "contractSumAfter": "تبدیلیوں کے بعد ٹھیکہ رقم"
+    "contractSumAfter": "تبدیلیوں کے بعد ٹھیکہ رقم",
+    "variationsToDate": "اس قسط تک اضافی اور کم کیے گئے کام"
   },
   "measurements": {
     "count": "تعداد",

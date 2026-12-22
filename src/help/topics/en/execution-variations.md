@@ -7,50 +7,61 @@ keywords: variation, variations, extra work, omitted work, change order, variati
 
 During construction, work is added or dropped. In **Execution** you record that as variations. Only what the client agreed to counts on the payment certificate.
 
-## Adding a variation
+## Add a variation
 
-1. Put extra work in the estimate first, in a chapter of its own. Then you fill in its progress in the terms like any other work.
-2. Open **Execution** and click the tab **Variations**, to the right of **New term**.
-3. Click **Add variation**. The number, such as VO-01, follows by itself; you can change it.
-4. Type a description.
-5. Under **Chapter in estimate**, choose the chapter from step 1. The amount then follows from that chapter.
-6. If it belongs to no chapter, leave **no chapter (amount)** and type the amount. Omitted work is a negative amount.
-7. Once the client agrees, fill in the date under **Agreed by client**.
-8. With a chapter, the amount is fixed from then on. If another price was agreed, type it in the amount. If you clear the date, the amount follows the chapter again.
+1. Open **Execution** and click the tab **Variations**, to the right of **New term**.
+2. Click **Extra work** when work is added, or **Omitted work** when work is dropped. The number, such as VO-01, follows by itself; you can change it.
+3. Type a description.
+4. Under **Work in estimate**, choose the work it is about, or leave **none, amount at once** and type the amount.
+5. Once the client agrees, fill in the date under **Agreed by client**. The column **Counts** says from which term it counts.
+
+When you choose work from the estimate, the app proposes the amount. The date of agreement fixes it. If another price was agreed, type it in the amount. If you clear the date again, the proposed amount is released; a price you typed yourself stays.
 
 A variation that was agreed is only removed after you confirm.
 
-After the first locked term, the list shows the chapters that are new since the contract first, and **Contract work** below them. If you pick a chapter with contract work, the program asks whether you are sure: as extra work it counts on top of the contract sum.
+### Extra work: put it in a chapter of its own
+
+Is the extra work in the estimate too? Put it in a chapter of its own there and choose that chapter, otherwise it counts twice. You fill in its progress in the terms like any other work. If the chapter has no prices, the agreed amount counts at once.
+
+As long as no term is locked, the app does not know yet what is contract work. It then asks for every chapter you choose whether it is extra work. If there is only extra work in it, confirm with OK. Once the first term is locked, the list shows the chapters that are **New since the contract** at the top, and the app only asks for **Contract work**: as extra work that counts on top of the contract sum.
+
+### Omitted work: point at the work that is dropped
+
+For omitted work, choose the item or chapter that is dropped. Once agreed, that work comes off exactly once, whatever you do with the item afterwards: leave it, make it smaller or delete it. An amount of omitted work is always a deduction, with or without a minus sign.
+
+Was part of the work already done? Fill that in on the term **before** you fill in the date of agreement. Then only what was not done yet comes off.
+
+If work is left after the deduction, it says **partly dropped**. The rest is paid by its progress, and you can keep filling that in. If all of it is **dropped**, you can no longer fill anything in on it.
 
 ## What you see in the term
 
-- After the name of a chapter it says which variation it belongs to, for example **VO-01 · agreed**.
-- Without agreement it says **not agreed yet, does not count**, and the amounts of that chapter are grey.
-- Above the table it says how much work without agreement stays off the payment certificate. The button next to it takes you to the tab **Variations**.
-- Below the table there are then three lines: **Contract sum excl. VAT**, **Variations, agreed** and **Contract sum after variations**.
+- After the name of a chapter or item it says which variation it belongs to, for example **VO-01 · agreed**. Extra work without agreement is grey: **not agreed yet, does not count**.
+- Omitted work says **dropped once agreed**, and after that **dropped** or **partly dropped**.
+- The **Payment certificate** panel on the right has two more lines below the contract sum: **Variations, agreed** and **Contract sum after variations**. What does not count yet is at the bottom, with the reason.
 
 ## What the payment certificate does
 
-| Variation | Contract sum after variations | Value of the work |
-| --- | --- | --- |
-| With chapter, agreed | Counts | The fixed amount, in step with the progress of the chapter |
-| With chapter, not agreed yet | Does not count | The work in that chapter stays out |
-| No chapter, agreed | Counts | The whole amount, at once |
-| No chapter, not agreed yet | Does not count | Does not count |
+| Once agreed | What counts in the term |
+| --- | --- |
+| Extra work with a chapter | The fixed amount, in step with the progress of the chapter |
+| Omitted work that points at dropped work | Only what is left, by its progress; at once when the item was deleted |
+| Amount at once | The whole amount |
 
-A variation counts from the term the date of agreement falls in: up to and including the last day of the period of that term. A term without a period takes everything that is agreed.
+It counts from the term the date of agreement falls in; the last day of the period still belongs to it. A term without a period takes everything that is agreed.
 
-The payment certificate then has two more lines below the contract sum: **Variations, agreed** and **Contract sum after variations**. The advance payment is settled against the original contract sum, in step with the contract work; variations do not change it. See [Payment certificate: what the client pays for a term](help:execution-certificate).
+The advance is settled in step with the contract work, without the work that is dropped; extra work does not change it. See [Payment certificate for a term](help:execution-certificate).
 
-With a milestone schedule, the milestones are taken of the original contract sum. The work of agreed variations with a chapter comes on top.
+If the client pays by milestones, agreed variations come on top or go off: extra work with a chapter by its progress, everything else at once. If the deduction for dropped work is larger than what the term brings in, the rest comes off the next term.
 
-## The contract estimate and deviations
+## Deviations from the contract
 
-When you lock the first term, the program keeps the estimate of that moment: every item with its quantity and price. Below the table on the tab **Variations** it says on which day that happened. The contract sum itself keeps coming from the card **Contract**. Without a contract sum there, the program counts with the estimate total without the chapters of variations.
+When you lock the first term, the app keeps the estimate of that moment: every item with its quantity and price. If the estimate differs from it later without a variation, you see that above the term and below the table on the tab **Variations**.
 
-If an item differs from it afterwards and belongs to no variation, you see that above the term and below the table. Click the line below the table to see the items: a new item, another quantity or another price.
+Click the line below the table to see the items: a new item, another quantity, another price, or an item that is no longer in the estimate. It also says on which day the contract estimate was kept.
 
-Such work counts as contract work: the contract sum is then spread over more work, and a higher price does not bring in more. If it is extra work, put it in a chapter of its own and add it as a variation.
+A contract sum you filled in does not change because of it: it is spread over the items that are there now. If you agreed extra or omitted work with the client, add it as a variation.
+
+If no contract sum is filled in, the app counts with the estimate total without the chapters of extra work.
 
 ## Locked terms
 

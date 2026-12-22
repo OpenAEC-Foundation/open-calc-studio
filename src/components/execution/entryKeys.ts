@@ -20,6 +20,15 @@ export function stepHistory(step: 'undo' | 'redo') {
   if (restored) state.setItems(restored);
 }
 
+/** Undo and redo from a checkbox or a list: they keep the focus after a choice, and have nothing of their own to undo. */
+export function onChoiceKeys(e: React.KeyboardEvent) {
+  const step = historyKey(e);
+  const from = e.target;
+  if (!step || e.defaultPrevented || !(from instanceof HTMLSelectElement || (from instanceof HTMLInputElement && from.type === 'checkbox'))) return;
+  e.preventDefault();
+  stepHistory(step);
+}
+
 /** Ctrl+S saves what is stored, so a field stores its text first. */
 export const isSaveKey = (e: React.KeyboardEvent) => (e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 's';
 

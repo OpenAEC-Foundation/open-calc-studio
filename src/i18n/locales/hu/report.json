@@ -94,7 +94,8 @@
     "signContractor": "Vállalkozó",
     "signClient": "Megrendelő",
     "variations": "Pót- és elmaradó munka, elfogadva",
-    "contractSumAfter": "Vállalási ár a módosítások után"
+    "contractSumAfter": "Vállalási ár a módosítások után",
+    "variationsToDate": "Pót- és elmaradó munka e részszámláig bezárólag"
   },
   "measurements": {
     "count": "Db",

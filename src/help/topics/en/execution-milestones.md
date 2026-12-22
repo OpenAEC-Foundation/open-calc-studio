@@ -5,45 +5,38 @@ order: 84
 keywords: milestone, milestones, chapter complete, belongs to, milestone schedule, payment schedule, stage payments, instalments, settle, payment certificate, share of contract sum
 ---
 
-Use a milestone schedule when you agreed fixed payments with the client: a share of the contract sum once a milestone is reached. When you choose so, the payment certificate counts with the milestones reached, not with the measured state of the work.
+Use a milestone schedule when you agreed fixed payments with the client: a share of the contract sum once a milestone is reached. The payment certificate then counts with the milestones reached, not with the measured state of the work.
 
 ## Enter the schedule
 
-1. Open **Execution** and click the **Milestones** tab, to the right of **New term**.
-2. Click **Add milestone**, the bottom row of the table.
-3. Type the name and the percentage of the contract sum. The amount follows.
-4. Repeat until the total is 100.
-5. Above the table, at **The certificate is based on**, choose **these milestones**. You can choose it once the total is 100.
+1. Open **Execution** and click a term. The **Payment certificate** panel is on the right. If it is folded, click the bar with that name.
+2. At **How does the client pay?**, choose **In fixed parts (milestones)**. The first milestone is ready to fill in.
+3. Type the name and the percentage of the contract sum, or type the amount. The other one follows.
+4. Click **Add milestone** for the next one. Below the list you see how much is left to divide.
 
-As long as **the measured work** is chosen there, the schedule changes nothing on the payment certificate. So you can enter a schedule before it applies.
-
-When the certificate is based on milestones, each term says above its table which milestones were reached in it, or that there is nothing to pay.
-
-The first milestone starts at 100%, each next one at what is left. When the list does not add up to 100%, the line under the table says so.
-
-## A milestone that belongs to a chapter
-
-When a milestone goes with a part of the work, choose the chapter of the estimate under **Belongs to**. **Complete** shows how far that chapter is after the latest term, as you filled it in in the terms.
-
-When the chapter is complete and the milestone is not reached yet, a button such as **Choose Term 2** appears next to **Reached in**: the term the chapter was finished in. Click it to put the milestone in that term. The program never marks a milestone as reached by itself.
-
-Leave a milestone that does not go with one chapter, such as "on signing" or "wind and watertight", on **none**.
+The milestones apply to the whole project. When other terms are still open, the app asks first whether to go on: their amounts change too. So lock a term that was already invoiced. If you go back to **By the state of the work**, the list is kept.
 
 ## A milestone is reached
 
-Under **Reached in**, choose the term the milestone was reached in. **not yet** means it is still to come. A milestone is in one term at most.
+Open the term the milestone was reached in and tick it. The amounts in the panel follow at once. A milestone belongs to one term at most: in the other terms, the line below it says which.
+
+## A milestone that belongs to a chapter
+
+Click the arrow behind the milestone and choose a chapter of the estimate under **Belongs to**. Below the name you then see how far that chapter is after the term you have open. The app never ticks a milestone by itself.
+
+Leave a milestone that does not go with one chapter, such as "on signing" or "wind and watertight", on **none**. **Remove milestone** is behind the same arrow.
 
 ## What the payment certificate does
 
-| Based on the measured work | Based on these milestones |
+| By the state of the work | In fixed parts (milestones) |
 | --- | --- |
 | Value of the measured work up to the term | Percentage of the milestones reached up to the term, taken of the contract sum |
-| Line **Value of the work up to and including this term** | Line **Milestones reached up to this term** |
+| Line **Value of the work up to and including this term** | Line **Milestones reached up to this term**, and below it **Variations up to this term** if there are any |
 
-Previous terms, retention, advance and VAT work the same; see [Payment certificate for a term](help:execution-certificate). The note under the table names the milestones reached in the term. A term without a milestone has nothing to pay.
+Previous terms, retention, advance and VAT work the same; see [Payment certificate for a term](help:execution-certificate). Agreed variations come on top of the milestones or go off; see [Keep track of variations in Execution](help:execution-variations).
 
-The report **Progress** and the table in **Execution** keep showing the measured progress, so you can keep track of both.
+The table in **Execution** and the report **Progress** keep showing the measured progress.
 
 ## Locked terms
 
-A locked term keeps its milestones and the schedule of that day. A milestone on a locked term cannot be moved or deleted; unlock the term first. See [Lock a term in Execution](help:execution-lock).
+A locked term keeps its milestones and the schedule of that day. A milestone on a locked term cannot be changed or removed; unlock the term first. See [Lock a term in Execution](help:execution-lock).

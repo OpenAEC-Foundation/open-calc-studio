@@ -9,7 +9,7 @@ Met rapporten maak je van je begroting documenten voor anderen: een aanneemsom v
 
 ## Een rapport kiezen
 
-Klik op het tabblad **Rapportage**, in de groep **Rapportage**, op het rapport dat je nodig hebt. Het rapport verschijnt op het scherm; met **Rapporten** in het menu links kom je er later weer bij.
+Klik op het tabblad **Rapportage**, in de groep **Rapportage**, op het rapport dat je nodig hebt. **Stand werk** en **Termijnstaat** staan in de groep **Uitvoering**, naast **Export**. Het rapport verschijnt op het scherm; met **Rapporten** in het menu links kom je er later weer bij.
 
 | Rapport | Wat het toont |
 | --- | --- |

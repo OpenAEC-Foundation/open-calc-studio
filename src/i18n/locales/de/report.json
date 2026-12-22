@@ -94,7 +94,8 @@
     "signContractor": "Auftragnehmer",
     "signClient": "Auftraggeber",
     "variations": "Nachträge, vereinbart",
-    "contractSumAfter": "Auftragssumme nach Nachträgen"
+    "contractSumAfter": "Auftragssumme nach Nachträgen",
+    "variationsToDate": "Nachträge bis einschließlich dieses Abschlags"
   },
   "measurements": {
     "count": "Anz.",

@@ -93,10 +93,11 @@ export function progressReportRowsHtml(report: ProgressReport | null, ctx: Repor
         + `<td class="number">${qty.quantity(line.value)}</td><td class="unit">${escapeHtml(row.unit ?? '')}</td><td colspan="4"></td></tr>`;
     }
   }
-  const totalLabel = report.level === 'contract' ? t('totals.contractSumExclVat') : t('progress.totalDirect');
+  const contractLabel = t(report.variations ? 'certificate.contractSumAfter' : 'totals.contractSumExclVat');
+  const totalLabel = report.level === 'contract' ? contractLabel : t('progress.totalDirect');
   html += `<tr class="progress-total"><td></td><td class="desc">${escapeHtml(totalLabel)}</td>${amounts(report.totals)}</tr>`;
   if (report.contractTotals) {
-    html += `<tr class="progress-total progress-total--contract"><td></td><td class="desc">${escapeHtml(t('totals.contractSumExclVat'))}</td>${amounts(report.contractTotals)}</tr>`;
+    html += `<tr class="progress-total progress-total--contract"><td></td><td class="desc">${escapeHtml(contractLabel)}</td>${amounts(report.contractTotals)}</tr>`;
   }
   html += `<tr class="progress-note"><td></td><td colspan="${COLS - 1}" class="desc">${escapeHtml(t(report.level === 'contract' ? 'progress.basisContract' : 'progress.basisDirect'))}</td></tr>`;
   if (report.missing > 0) {

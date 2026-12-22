@@ -94,7 +94,8 @@
     "signContractor": "Kontraktor",
     "signClient": "Pemberi tugas",
     "variations": "Pekerjaan tambah kurang, disetujui",
-    "contractSumAfter": "Nilai kontrak setelah perubahan"
+    "contractSumAfter": "Nilai kontrak setelah perubahan",
+    "variationsToDate": "Pekerjaan tambah kurang sampai dengan termin ini"
   },
   "measurements": {
     "count": "Jml",

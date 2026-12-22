@@ -94,7 +94,8 @@
     "signContractor": "Contratista",
     "signClient": "Cliente",
     "variations": "Modificaciones aprobadas (obra adicional y deductiva)",
-    "contractSumAfter": "Importe vigente del contrato"
+    "contractSumAfter": "Importe vigente del contrato",
+    "variationsToDate": "Modificaciones hasta esta certificación inclusive"
   },
   "measurements": {
     "count": "Uds.",

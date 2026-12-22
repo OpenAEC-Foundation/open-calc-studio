@@ -28,7 +28,7 @@ The amount of an item is the value of the work done at the prices of the estimat
 ## The two total rows
 
 - **Total · Direct costs** adds up the items: the value of the work at estimate prices.
-- **Contract sum excl. VAT** shows the same progress at the level the client pays at, so with the markups. The app converts the direct costs in proportion to the contract sum.
+- **Contract sum excl. VAT** shows the same progress at the level the client pays at, so with the markups. With agreed variations this row is called **Contract sum after variations**, also in the report **Progress**. The app converts the direct costs in proportion to the contract sum.
 
 As long as you have not entered a contract sum, the view uses the total of the estimate excluding VAT, with markups and rounding: the amount **Estimate · excl. VAT** at the top of the screen. To enter the agreed sum, go to **Budget › Project details**, open the **Contract** card and fill in **Contract sum excl. VAT (€)**; the sign is that of your currency. Make the field empty to follow the estimate again.
 

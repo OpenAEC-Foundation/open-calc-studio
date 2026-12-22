@@ -94,7 +94,8 @@
     "signContractor": "Wykonawca",
     "signClient": "Zamawiający",
     "variations": "Roboty dodatkowe i zaniechane, uzgodnione",
-    "contractSumAfter": "Wartość umowy po zmianach"
+    "contractSumAfter": "Wartość umowy po zmianach",
+    "variationsToDate": "Roboty dodatkowe i zaniechane do tego etapu włącznie"
   },
   "measurements": {
     "count": "Szt.",

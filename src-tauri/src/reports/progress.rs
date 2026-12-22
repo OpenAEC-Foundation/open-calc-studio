@@ -102,6 +102,9 @@ pub struct ProgressReport {
     /// Dezelfde voortgang op contractniveau, bij een rapport in directe kosten.
     #[serde(default)]
     pub contract_totals: Option<ProgressAmounts>,
+    /// Er is meer- en minderwerk met akkoord: de som op contractniveau is die na wijzigingen.
+    #[serde(default)]
+    pub variations: bool,
     /// Posten met geboekte hoeveelheden die niet meer in de begroting staan.
     #[serde(default)]
     pub missing: u32,
@@ -243,7 +246,12 @@ pub(crate) fn table_rows(request: &ReportRequest, report: &ProgressReport) -> (V
         }
     }
 
-    let contract_label = request.lbl("totals.contractSumExclVat", "Aanneemsom excl. BTW").to_string();
+    // Met akkoord gegeven meer- en minderwerk is het de som na wijzigingen, en zo heet hij dan.
+    let contract_label = if report.variations {
+        request.lbl("certificate.contractSumAfter", "Aanneemsom na wijzigingen").to_string()
+    } else {
+        request.lbl("totals.contractSumExclVat", "Aanneemsom excl. BTW").to_string()
+    };
     let at_contract = report.level == "contract";
     let total_label = if at_contract { contract_label.clone() } else { request.lbl("progress.totalDirect", "Totaal · Directe kosten").to_string() };
     rows.push(line("", total_label, &report.totals, None, ""));
@@ -397,6 +405,23 @@ mod tests {
         assert_eq!(rows.len(), 7);
         assert_eq!(rows[5][DESC], "Aanneemsom excl. BTW");
         assert!(rows[6][DESC].contains("niveau van de aanneemsom"));
+    }
+
+    #[test]
+    fn met_akkoord_meerwerk_heet_de_som_die_na_wijzigingen() {
+        let mut value = report();
+        value["variations"] = serde_json::json!(true);
+        let req = request(value.clone());
+        let (rows, _) = table_rows(&req, req.progress_report.as_ref().expect("rapport"));
+        assert_eq!(rows[5][DESC], "Totaal · Directe kosten");
+        assert_eq!(rows[6][DESC], "Aanneemsom na wijzigingen");
+
+        // Op contractniveau is het de totaalregel zelf.
+        value["level"] = serde_json::json!("contract");
+        value["contractTotals"] = serde_json::Value::Null;
+        let req = request(value);
+        let (rows, _) = table_rows(&req, req.progress_report.as_ref().expect("rapport"));
+        assert_eq!(rows[5][DESC], "Aanneemsom na wijzigingen");
     }
 
     #[test]

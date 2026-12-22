@@ -94,7 +94,8 @@
     "signContractor": "Urakoitsija",
     "signClient": "Tilaaja",
     "variations": "Lisä- ja muutostyöt, sovitut",
-    "contractSumAfter": "Urakkasumma muutosten jälkeen"
+    "contractSumAfter": "Urakkasumma muutosten jälkeen",
+    "variationsToDate": "Lisä- ja muutostyöt tämän maksuerän loppuun mennessä"
   },
   "measurements": {
     "count": "Kpl",

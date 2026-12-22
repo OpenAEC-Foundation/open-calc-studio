@@ -35,7 +35,7 @@ Elke post heeft vier velden. Vul het veld in dat je weet; de andere rekenen mee.
 - `Enter` of pijl omlaag slaat de waarde op en gaat naar de post eronder; pijl omhoog slaat op en gaat naar de post erboven. Ergens anders klikken slaat ook op. `Esc` zet terug wat er stond, zolang je nog in het veld staat.
 - Maak een veld leeg om voor deze termijn niets vast te leggen; de post blijft dan staan waar hij na de eerdere termijnen stond. Een `0` in **%** of **Hoev.** is iets anders: dan boekt deze termijn af wat eerdere termijnen hadden vastgelegd.
 - Tekst die het programma niet kan lezen blijft gemarkeerd in het veld staan, en er wordt niets opgeslagen.
-- Het veld **%** is uitgeschakeld bij een post waarvoor niets begroot is, en **Bedrag** bij een post zonder prijs.
+- Het veld **%** is uitgeschakeld bij een post waarvoor niets begroot is, en **Bedrag** bij een post zonder prijs. Op werk dat helemaal vervallen is vul je niets meer in; zie [Meer- en minderwerk bijhouden in Uitvoering](help:execution-variations).
 - Met `Ctrl+Z` maak je de laatste wijziging ongedaan.
 
 ### Een heel hoofdstuk in één keer
@@ -46,15 +46,17 @@ Typ een percentage in het veld **%** van een hoofdstuk om alle posten eronder op
 
 Heb je het werk van deze termijn opgemeten, dan leg je de meting zelf vast in plaats van alleen de uitkomst.
 
-1. Klik op het pijltje voor de omschrijving van de post. Onder de post opent een kleine tabel.
+1. Klik op het pijltje voor de omschrijving van de post. Onder de post komt ruimte voor de meetregels.
 2. Klik op **Regel toevoegen**.
 3. Typ een omschrijving en vul **Aant.**, **Lengte**, **Breedte** en **Hoogte** in. Laat leeg wat niet meedoet; een negatief getal trekt af, bijvoorbeeld voor een sparing.
 4. Herhaal dit voor elke meting.
 
-Elke regel toont zijn uitkomst en onderaan staat de **Som**. Die som is wat de post er in deze termijn bij krijgt. De velden van de post laten de uitkomst zien en zijn uitgeschakeld zolang de post meetregels heeft; het pijltje van zo'n post is donkerder.
+De uitkomst van elke regel staat in de kolom **Hoev.** onder **Deze termijn**, recht onder de hoeveelheid van de post. Onderaan staat **Som, de hoeveelheid van deze termijn**: dat krijgt de post er in deze termijn bij.
+
+Met meetregels typ je niet meer in de post zelf: die toont berekende cijfers. Achter de naam staat hoeveel regels er zijn, bijvoorbeeld **Meetregels: 2**, ook als ze zijn ingeklapt. Klik op de hoeveelheid van de post onder **Deze termijn** om de regels uit te klappen en naar de eerste te gaan.
 
 - Had je voor deze termijn al een hoeveelheid getypt, dan neemt de eerste regel die over in **Aant.**.
-- Met **×** achter een regel haal je die weg. Zonder regels typ je de post weer gewoon in.
+- Met **×** achter een regel haal je die weg. Zijn alle regels weg, dan begint de post in deze termijn weer bij niets en typ je hem weer gewoon in.
 - Meetregels horen bij één termijn: een volgende termijn begint zonder. Ze staan los van de meetregels in de begroting.
 - Op het rapport **Stand werk** staan de meetregels van de termijn klein onder hun post.
 

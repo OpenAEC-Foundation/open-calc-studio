@@ -69,6 +69,18 @@ describe('report "Stand van het werk" as Excel (issue #142)', () => {
     expect(String(sheet.rows[sheet.rows.length - 1][0])).toContain('aanneemsom');
   });
 
+  it('with agreed extra work the sum is called the one after changes, at both levels (issue #46)', async () => {
+    const order = { id: 'v1', number: 'MW-01', description: 'Extra raam', amount: 500 };
+    const ctx = await getReportContext();
+    const totals = () => { const sheet = progressReportSheet(report(), ctx, ''); return sheet.rows.slice(sheet.headerRow + 1, sheet.lastFigureRow + 1).filter(row => /^(Totaal|Aanneemsom)/.test(String(row[1]))).map(row => row.slice(1, 3)); };
+    s().setSchedule({ execution: { ...twoTerms, variations: [order] } });
+    expect(totals()).toEqual([['Totaal · Directe kosten', 7000], ['Aanneemsom excl. BTW', 7000]]);
+    s().setSchedule({ execution: { ...twoTerms, variations: [{ ...order, approvedOn: '2026-11-10' }] } });
+    expect(totals()).toEqual([['Totaal · Directe kosten', 7000], ['Aanneemsom na wijzigingen', 7500]]);
+    s().setReportProgressAtContract(true);
+    expect(totals()).toEqual([['Aanneemsom na wijzigingen', 7500]]);
+  });
+
   it('the workbook opens again with numbers, an amount notation and a percentage', async () => {
     const ctx = await getReportContext();
     const bytes = await progressReportWorkbook(report(), ctx, 'Woning Dijkstraat');

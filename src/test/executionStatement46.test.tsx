@@ -356,8 +356,8 @@ describe('execution view', () => {
 
   it('starts with one line and one button; the first term gets today as its date', async () => {
     expect(node.querySelector('table')).toBeNull();
-    // One short line; the help page has the rest.
-    expect(node.querySelector('.exec-empty p')!.textContent).toBe('Leg per termijn vast hoe ver het werk is.');
+    // What a term is and what you do in it; the help page has the rest.
+    expect(node.querySelector('.exec-empty p')!.textContent).toBe('Een termijn is een periode waarover je afrekent, bijvoorbeeld een maand. Per termijn vul je in hoe ver het werk is.');
     await act(async () => button('Nieuwe termijn').click());
     expect(execution().terms).toHaveLength(1);
     expect(execution().terms[0].number).toBe(1);

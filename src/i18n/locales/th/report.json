@@ -94,7 +94,8 @@
     "signContractor": "ผู้รับเหมา",
     "signClient": "เจ้าของงาน",
     "variations": "งานเพิ่มและงานลด, ตกลงแล้ว",
-    "contractSumAfter": "ราคาค่าจ้างเหมาหลังการเปลี่ยนแปลง"
+    "contractSumAfter": "ราคาค่าจ้างเหมาหลังการเปลี่ยนแปลง",
+    "variationsToDate": "งานเพิ่มและงานลดสะสมถึงงวดนี้"
   },
   "measurements": {
     "count": "จำนวน",

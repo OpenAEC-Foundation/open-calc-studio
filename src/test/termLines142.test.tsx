@@ -47,9 +47,15 @@ describe('measurement lines of a post in a term (issue #142)', () => {
   const execution = () => readExecution(s().schedule.execution);
   const button = (text: string) => [...node.querySelectorAll('button')].find(b => b.textContent === text)!;
   const toggles = () => [...node.querySelectorAll<HTMLButtonElement>('.exec-lines-toggle')];
-  const lines = () => node.querySelector<HTMLTableElement>('.exec-lines')!;
-  const field = (line: number, column: string) => lines().querySelectorAll<HTMLInputElement>(`input[data-column="line-${column}"]`)[line];
+  /** The rows of the lines that are folded out: the head, the lines and their sum. */
+  const lineRows = () => [...node.querySelectorAll<HTMLTableRowElement>('tr.exec-lines-row')];
+  const remove = (line: number) => lineRows()[line + 1].querySelector<HTMLButtonElement>('.exec-line-rest button')!;
+  const field = (line: number, column: string) => lineRows()[line + 1].querySelector<HTMLInputElement>(`input[data-column^="line-${column}"]`)!;
   const cells = (row: HTMLTableRowElement) => [...row.cells].map(cell => (cell.textContent ?? '').replace(/\s/g, ' ').trim());
+  /** Post a: code, name, four budgeted, the terms before, this term (2), the total (3), what is left. */
+  const post = () => toggles()[0].closest('tr')!;
+  /** With lines the quantity of the term leads to them. */
+  const toLines = () => post().querySelector<HTMLButtonElement>('.exec-to-lines')!;
   /** The quantity field of post a: the first of its column, chapters have none. */
   const postQuantity = () => node.querySelector<HTMLInputElement>('input[data-column="toDate"]')!;
 
@@ -67,17 +73,18 @@ describe('measurement lines of a post in a term (issue #142)', () => {
   it('the arrow at a post folds out its lines of the term; their sum is what the term books on the post', async () => {
     expect(toggles().map(toggle => toggle.getAttribute('aria-label'))).toEqual(['Meetregels: 21.10 Wand beton', 'Meetregels: 21.20 Vloer beton']);
     expect(toggles()[0].getAttribute('aria-expanded')).toBe('false');
-    expect(node.querySelector('.exec-lines')).toBeNull();
+    expect(lineRows()).toHaveLength(0);
     await act(async () => toggles()[0].click());
     expect(toggles()[0].getAttribute('aria-expanded')).toBe('true');
-    expect(lines().getAttribute('aria-label')).toBe('Meetregels · Deze termijn: 21.10 Wand beton');
-    expect(cells(lines().rows[0])).toEqual(['Meetregels · Deze termijn', 'Aant.', 'Lengte', 'Breedte', 'Hoogte', 'Som', '']);
+    expect([...lineRows()[0].querySelectorAll('span')].map(span => span.textContent)).toEqual(['Meetregels · Deze termijn', 'Aant.', 'Lengte', 'Breedte', 'Hoogte']);
+    expect(cells(lineRows()[0])[2]).toBe('Som');
 
     // The first line takes over what was typed for the term, so nothing is lost.
     await act(async () => button('Regel toevoegen').click());
     expect(execution().terms[1].lines!.a).toMatchObject([{ description: '', count: 25, length: null, width: null, height: null }]);
     expect(execution().terms[1].quantities).toEqual({ a: 25, b: 5 });
     expect(document.activeElement).toBe(field(0, 'description'));
+    expect(field(0, 'count').getAttribute('aria-label')).toBe('Aant.: 1, 21.10 Wand beton');
     await type(field(0, 'description'), 'As 1–4');
     await type(field(0, 'count'), '1');
     await type(field(0, 'length'), '5,00');
@@ -90,16 +97,21 @@ describe('measurement lines of a post in a term (issue #142)', () => {
     await type(field(1, 'height'), '2');
     expect(execution().terms[1].quantities).toEqual({ a: 25, b: 5 });
     // Each line shows its outcome; the last row the sum, with the unit of the post.
-    expect(cells(lines().rows[1])[5]).toBe('15,00');
-    expect(cells(lines().rows[2])[5]).toBe('10,00');
-    expect(cells(lines().rows[3])[1]).toBe('25,00 m²');
+    expect(lineRows().slice(1).map(row => cells(row)[2])).toEqual(['15,00', '10,00', '25,00 m²']);
+    expect(cells(lineRows()[3])[1]).toContain('Som, de hoeveelheid van deze termijn');
+    // They stand in the column of the quantity of this term: as many columns before them as in the post.
+    const before = (row: HTMLTableRowElement, cell: Element) => [...row.cells].slice(0, [...row.cells].indexOf(cell as HTMLTableCellElement)).reduce((sum, each) => sum + each.colSpan, 0);
+    expect(lineRows().map(row => before(row, row.cells[2]))).toEqual(Array(4).fill(before(post(), toLines().closest('td')!)));
+    const width = (row: HTMLTableRowElement) => [...row.cells].reduce((sum, each) => sum + each.colSpan, 0);
+    expect(lineRows().map(width)).toEqual(Array(4).fill(width(post())));
 
-    // The post shows the sum and is no longer typed in itself: 40 before, 25 in this term.
+    // The post shows the sum as figures to read, not as fields that are switched off: 40 before, 25 in this term.
     expect(toggles()[0].classList.contains('has-lines')).toBe(true);
     expect(toggles()[1].classList.contains('has-lines')).toBe(false);
-    expect(postQuantity().value).toBe('65');
-    expect(postQuantity().disabled).toBe(true);
-    expect(postQuantity().closest('td')!.title).toBe('Som van de 2 meetregels onder deze post.');
+    expect(post().querySelector('input')).toBeNull();
+    expect(cells(post()).slice(7, 11)).toEqual(['25,00', '€ 1.250,00', '65%', '65,00']);
+    expect(toLines().title).toBe('Som van de 2 meetregels onder deze post.');
+    expect(cells(post())[1]).toBe('Wand betonMeetregels: 2');
     // A cell that cannot be read stays in the field and is not stored; an emptied one is no factor any more.
     await type(field(1, 'width'), 'breed');
     expect(field(1, 'width').getAttribute('aria-invalid')).toBe('true');
@@ -110,16 +122,37 @@ describe('measurement lines of a post in a term (issue #142)', () => {
     expect(execution().terms[1].quantities.a).toBe(20);
 
     // A line less; every change is one step back.
-    await act(async () => lines().querySelectorAll<HTMLButtonElement>('.exec-line-remove button')[1].click());
+    await act(async () => remove(1).click());
     expect(execution().terms[1].quantities).toEqual({ a: 15, b: 5 });
+    expect(document.activeElement).toBe(button('Regel toevoegen'));
     await act(async () => { const restored = s().undo(); if (restored) s().setItems(restored); });
     expect(execution().terms[1].quantities).toEqual({ a: 20, b: 5 });
-    // Without lines the post is typed in again.
-    await act(async () => lines().querySelectorAll<HTMLButtonElement>('.exec-line-remove button')[1].click());
-    await act(async () => lines().querySelector<HTMLButtonElement>('.exec-line-remove button')!.click());
+    // Without lines the post is typed in again, starting from nothing.
+    await act(async () => remove(1).click());
+    await act(async () => remove(0).click());
+    expect(cells(post())[1]).toBe('Wand beton');
+    expect(node.querySelector<HTMLInputElement>('input[data-column="term"]')!.value).toBe('');
     expect(execution().terms[1].lines).toBeUndefined();
     expect(postQuantity().disabled).toBe(false);
     expect(postQuantity().value).toBe('40');
+  });
+
+  it('folded in, the quantity of a post with lines leads to its first line', async () => {
+    await act(async () => s().setSchedule({ execution: setTermLines(setTermLines(twoTerms, 't2', 'a', [wall, { ...wall, id: 'l2' }], 3), 't2', 'b', [{ ...wall, id: 'l3' }], 3) }));
+    expect(lineRows()).toHaveLength(0);
+    await act(async () => toLines().click());
+    expect(toggles()[0].getAttribute('aria-expanded')).toBe('true');
+    expect(document.activeElement).toBe(field(0, 'count'));
+    // Folded out already: it only goes there.
+    await act(async () => { field(1, 'length').focus(); toLines().click(); });
+    expect(toggles()[0].getAttribute('aria-expanded')).toBe('true');
+    expect(document.activeElement).toBe(field(0, 'count'));
+    // Enter goes down the lines of this post, and stops at its last one.
+    await act(async () => toggles()[1].click());
+    await type(field(0, 'count'), '1', 'Enter');
+    expect(document.activeElement).toBe(field(1, 'count'));
+    await type(field(1, 'count'), '1', 'Enter');
+    expect(document.activeElement).toBe(field(1, 'count'));
   });
 
   it('a share for the whole chapter leaves a post with lines alone', async () => {
@@ -136,12 +169,15 @@ describe('measurement lines of a post in a term (issue #142)', () => {
     expect(toggles()[0].classList.contains('has-lines')).toBe(true);
     await act(async () => toggles()[0].click());
     expect(field(0, 'description').value).toBe('As 1–4');
-    expect([...lines().querySelectorAll('input')].every(input => input.disabled)).toBe(true);
-    expect(lines().querySelector('button')).toBeNull();
-    expect(cells(lines().rows[2])[1]).toBe('15,00 m²');
+    expect(lineRows().flatMap(row => [...row.querySelectorAll('input')]).every(input => input.disabled)).toBe(true);
+    expect(lineRows().some(row => row.querySelector('button'))).toBe(false);
+    expect(cells(lineRows()[2])[2]).toBe('15,00 m²');
+    // The post itself is to read as every post of a locked term.
+    expect(toLines()).toBeNull();
+    expect(postQuantity().disabled).toBe(true);
     // Another term starts with every post folded.
     await act(async () => node.querySelectorAll<HTMLButtonElement>('[role="tab"]:not([data-tab])')[1].click());
-    expect(node.querySelector('.exec-lines')).toBeNull();
+    expect(lineRows()).toHaveLength(0);
     expect(toggles()[0].classList.contains('has-lines')).toBe(false);
   });
 
@@ -156,7 +192,8 @@ describe('measurement lines of a post in a term (issue #142)', () => {
     await act(async () => { s().setSchedule({ execution: { ...execution(), milestones: [{ id: 'm1', description: 'ruwbouw gereed', percent: 40 }] } }); });
     expect(warnings()).toHaveLength(1);
     await act(async () => { s().setSchedule({ execution: { ...execution(), settleBy: 'milestones' } }); });
-    expect(warnings()).toEqual(['De termijnstaat rekent met mijlpalen. In deze termijn is geen mijlpaal bereikt, dus er is niets te betalen.Mijlpalen']);
+    // The panel next to the table shows what is to pay then.
+    expect(warnings()).toEqual([]);
   });
 
   it('the quantity of this term alone can be typed too; the total moves along, and with lines it is their sum', async () => {
@@ -168,7 +205,7 @@ describe('measurement lines of a post in a term (issue #142)', () => {
     expect(execution().terms[1].quantities.a).toBe(30);
     expect(postQuantity().value).toBe('70');
     await act(async () => { s().setSchedule({ execution: setTermLines(execution(), 't2', 'a', [wall], 2) }); });
-    expect(termField().value).toBe('15');
-    expect(termField().disabled).toBe(true);
+    expect(toLines().textContent).toBe('15,00');
+    expect(termField().getAttribute('aria-label')).toBe('Deze termijn, Hoeveelheid: 21.20 Vloer beton');
   });
 });

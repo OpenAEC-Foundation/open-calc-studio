@@ -94,7 +94,8 @@
     "signContractor": "Nhà thầu",
     "signClient": "Chủ đầu tư",
     "variations": "Phát sinh tăng giảm, đã thống nhất",
-    "contractSumAfter": "Giá nhận thầu sau điều chỉnh"
+    "contractSumAfter": "Giá nhận thầu sau điều chỉnh",
+    "variationsToDate": "Phát sinh tăng giảm đến hết đợt này"
   },
   "measurements": {
     "count": "SL",

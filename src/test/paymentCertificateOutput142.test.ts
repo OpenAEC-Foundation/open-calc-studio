@@ -104,6 +104,53 @@ describe('payment certificate on its way out (issue #142)', () => {
       .toEqual(['Aanneemsom excl. BTW', 'Waarde van het werk t/m deze termijn', 'Af: vorige termijnen', 'Deze termijn', 'Te betalen excl. BTW']);
   });
 
+  describe('agreed extra work next to milestones (issue #46)', () => {
+    /** 30% reached in term 1 and 30% in term 2; 1000 of extra work agreed in term 2. */
+    const byMilestones: ExecutionData = {
+      terms: [{ ...twoTerms.terms[0], milestones: ['m1'] }, { ...twoTerms.terms[1], milestones: ['m2'] }],
+      milestones: [{ id: 'm1', description: 'Begane grondvloer', percent: 30 }, { id: 'm2', description: 'Ruwbouw gereed', percent: 30 }],
+      settleBy: 'milestones',
+      variations: [{ id: 'v1', number: 'MW-01', description: 'Extra raam', amount: 1000, approvedOn: '2026-11-10' }],
+    };
+    const linesOf = async (execution: ExecutionData) => {
+      s().setSchedule({ execution });
+      return paymentCertificateLines(paymentCertificateFor('termijnstaat', s().items, s().schedule)!, await getReportContext()).map(line => [line.label, line.share, line.amount]);
+    };
+
+    it('is a line of its own, so the percentage fits the milestones and the lines add up to the term', async () => {
+      const lines = await linesOf(byMilestones);
+      expect(lines.slice(0, 7)).toEqual([
+        ['Aanneemsom excl. BTW', '', 8400],
+        ['Meer- en minderwerk, akkoord', '', 1000],
+        ['Aanneemsom na wijzigingen', '', 9400],
+        // 60% of 8400.
+        ['Bereikte mijlpalen t/m deze termijn', '60%', 5040],
+        ['Meer- en minderwerk t/m deze termijn', '', 1000],
+        ['Af: vorige termijnen', '', 2520],
+        ['Deze termijn', '', 3520],
+      ]);
+      const text = plain(await generatePrintHtml(s().schedule, s().items, 'termijnstaat'));
+      expect(text).toMatch(/Bereikte mijlpalen t\/m deze termijn 60% 5\.040,00 Meer- en minderwerk t\/m deze termijn 1\.000,00 Af: vorige termijnen 2\.520,00 Deze termijn 3\.520,00/);
+    });
+
+    it('goes along to the PDF, with its text', async () => {
+      s().setSchedule({ execution: byMilestones });
+      const request = await pdfRequest();
+      expect(request.paymentCertificate).toMatchObject({ basis: 'milestones', valueToDate: 6040, variationWork: 1000 });
+      expect(request.labels['certificate.variationsToDate']).toBe('Meer- en minderwerk t/m deze termijn');
+    });
+
+    it('has no line when nothing is agreed, nor when the measured work is settled', async () => {
+      const open = { ...byMilestones, variations: byMilestones.variations!.map(({ approvedOn: _day, ...order }) => order) };
+      expect((await linesOf(open)).map(line => line[0]).slice(0, 4)).toEqual(['Aanneemsom excl. BTW', 'Bereikte mijlpalen t/m deze termijn', 'Af: vorige termijnen', 'Deze termijn']);
+      const { settleBy: _by, ...measured } = byMilestones;
+      const lines = await linesOf(measured);
+      expect(lines.map(line => line[0])).not.toContain('Meer- en minderwerk t/m deze termijn');
+      // 5100 of contract work and the 1000 of the order, against the sum after changes.
+      expect(lines[3]).toEqual(['Waarde van het werk t/m deze termijn', '64,9%', 6100]);
+    });
+  });
+
   it('the HTML print shows the term, the lines and whether the figures are final', async () => {
     const html = await generatePrintHtml(s().schedule, s().items, 'termijnstaat');
     const text = plain(html);
