@@ -869,6 +869,7 @@
       "gaebX84FileType": "GAEB X84 ajánlat",
       "gaebX83FileType": "GAEB X83 költségvetési kiírás",
       "bc3MarkupsLeftOut": "A pótlékok nincsenek a BC3-fájlban. A BC3 csak egy általános költség százalékot és egy nyereség százalékot ismer a közvetlen költségekre; ebben a költségvetésben más pótlékok vannak.",
+      "calcFlattened": "Egy .calc-fájlban csak fejezetek, tételek és sorok vannak. A beágyazott fejezetek önálló fejezetek lettek, a fejezet nélküli tételek egy fejezetbe kerültek, az altételek pedig a felettük lévő tétel sorai lettek. Az összegek nem változtak.",
       "gaebX84PickX83": "Ehhez a kalkulációhoz nincs GAEB X83 csatolva. Válassza ki azt az X83 költségvetési kiírást, amelyre az ajánlat válaszol.",
       "gaebX84": "GAEB ajánlat (.x84)",
       "gaebX84Help": "Beárazott ajánlat a GAEB X83 költségvetési kiírásra, tételszámaival és szerkezetével.",

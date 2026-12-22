@@ -33,7 +33,8 @@ export async function fileCommand(action:string,p:Record<string,unknown>) {
  if(format==='wpcalc') {
   const {buildExportRequest}=await import('@/services/export/wpcalcExporter');
   const {invoke}=await import('@tauri-apps/api/core');
-  await invoke('export_wpcalc',{request:buildExportRequest(s.schedule,s.items,s.companyInfo),outputPath:p.outputPath});return {outputPath:p.outputPath};
+  const {warnings:left,...request}=buildExportRequest(s.schedule,s.items,s.companyInfo);
+  await invoke('export_wpcalc',{request,outputPath:p.outputPath});return {outputPath:p.outputPath,...(left.length?{warnings:left}:{})};
  }
  if(format==='bc3')bytes=(await import('@/services/export/bc3Exporter')).buildBc3Bytes(s.schedule,s.items).bytes;
  else if(format==='inschrijfstaat')bytes=new Uint8Array(await (await (await import('@/services/export/inschrijfstaatExporter')).exportInschrijfstaatAsync(s.schedule,s.items,s.companyInfo)).arrayBuffer());

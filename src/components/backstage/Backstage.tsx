@@ -869,7 +869,8 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     try {
       const result = await exportWpCalcFile(schedule, items, companyInfo);
       if (result) {
-        console.log('[Export] WPCalc saved to:', result);
+        console.log('[Export] WPCalc saved to:', result.path);
+        if (result.warnings.length > 0) alert(result.warnings.join('\n'));
       }
     } catch (err: any) {
       console.error('[Export] WPCalc failed:', err);
