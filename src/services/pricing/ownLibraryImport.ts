@@ -360,7 +360,7 @@ export function prepareOwnLibrary(fileName: string, content: string | ArrayBuffe
       const xml = asText();
       // Any XML that is not ZSX lands here; one without articles is most
       // likely an estimate (CUF, GAEB, RSX, ...), so point to the right import.
-      if (!looksLikeBmecat(xml)) throw new OwnLibraryFileError(uiText('pricing.ownNotPriceXml', 'Open Calc Studio cannot read this XML file as a price list: it has no list of articles in a format we know. Is it an estimate (CUF, GAEB, RSX, …)? Open it with Import → New estimate. Is it a price list from a supplier? Send it to us with Send Feedback, so we can add the format.'));
+      if (!looksLikeBmecat(xml)) throw new OwnLibraryFileError(uiText('pricing.ownNotPriceXml', 'Open Calc Studio cannot read this XML file as a price list: it has no list of articles in a format we know. Is it an estimate (CUF, GAEB, RSX, …)? Open it with Import → New estimate. Is it a price list from a supplier? Email it to info@open-aec.com, so we can add the format.'));
       ({ draft, warnings } = fromSupplierXml(importBmecat(xml), fileName));
     } else if (origin === 'bc3') {
       ({ draft, warnings } = fromBc3(typeof content === 'string' ? content : decodeBc3(bytesOf(content)), fileName));
