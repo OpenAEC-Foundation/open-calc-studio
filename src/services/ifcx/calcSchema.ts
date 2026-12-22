@@ -372,8 +372,9 @@ const scheduleReport = schedule('openaec::calc::reportSettings', {
   reportHeaderLineColor: optional('headerLineColor', text),
 });
 
-/** Staart zoals een ouder of vreemd bestand hem aanleverde; Calc rekent met de opslagregels zelf. */
-const scheduleImportedMarkups = whole<CostSchedule>()('openaec::calc::importedMarkups', 'staartRows', list(object<StagartRow>('staartRow', {
+/** Staart zoals een ouder of vreemd bestand hem aanleverde; Calc rekent met de opslagregels zelf.
+ *  `code` bestaat alleen tijdens de WpCalc-export (#219) en staat nooit in een project. */
+const scheduleImportedMarkups = whole<CostSchedule>()('openaec::calc::importedMarkups', 'staartRows', list(object<Omit<StagartRow, 'code'>>('staartRow', {
   label: required('label', text, ''),
   percentage: nullable('percentage', real),
   loon: nullable('labour', real),
