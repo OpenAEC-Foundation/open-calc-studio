@@ -173,10 +173,15 @@
     "excelExportFailed": "Excel 내보내기",
     "projectGroup": "프로젝트",
     "projectDocuments": "프로젝트 문서",
-    "projectDocumentsTitle": "스페인·멕시코 프로젝트 문서: 수량 포함 견적서와 단가표 1호·2호",
+    "projectDocumentsTitle": "스페인 및 멕시코 프로젝트 문서: 수량 산출, 견적, 요약, 가격표, 단가 근거 및 자원 목록",
     "docPresupuestoMediciones": "견적서와 수량",
     "docCuadroPrecios1": "단가표 1호",
-    "docCuadroPrecios2": "단가표 2호"
+    "docCuadroPrecios2": "단가표 2호",
+    "docMediciones": "수량 산출",
+    "docPresupuesto": "견적",
+    "docResumen": "견적 요약",
+    "docJustificacionPrecios": "단가 근거",
+    "docListadoRecursos": "자원 목록"
   },
   "view": {
     "zoom": "확대/축소",

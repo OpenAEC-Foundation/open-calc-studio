@@ -151,6 +151,10 @@
     "hiddenFiles_other": "{{count}} অন্য ফাইল (প্রাক্কলন নয়) লুকানো হয়েছে"
   },
   "wpcalc": {
+    "indirectCosts": "পরোক্ষ খরচ",
+    "withIndirectCosts": "প্রত্যক্ষ ও পরোক্ষ খরচ",
+    "indirectCostsHint": "সাইটের খরচ প্রত্যক্ষ খরচের শতাংশ হিসেবে, প্রতিটি আইটেমে একটি লাইন হিসেবে।",
+    "indirectCostsApply": "সব আইটেমে {{pct}} % প্রয়োগ করুন ({{count}}টি ভিন্ন)",
     "tabData": "ডেটা",
     "tabHours": "ঘণ্টা",
     "tabTail": "মার্কআপ",
@@ -1058,6 +1062,9 @@
       "reload": "অ্যাপ্লিকেশন পুনরায় লোড করুন"
     },
     "files": {
+      "ifcxSchema": "IFCX স্কিমা",
+      "ifcxSchemaOwn": "Calc-এর এই সংস্করণ",
+      "ifcxSchemaNewer": "এই ফাইলটি Calc-এর এই সংস্করণের চেয়ে নতুন স্কিমা সংস্করণ ব্যবহার করে। সম্পূর্ণ বিষয়বস্তু নাও দেখা যেতে পারে।",
       "noImporter": ".{{extension}} ফাইলের জন্য কোনো ইমপোর্টার পাওয়া যায়নি",
       "openFailed": "ফাইল খোলা যায়নি: {{error}}",
       "reading": "{{name}} পড়া হচ্ছে…"

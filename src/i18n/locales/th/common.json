@@ -151,6 +151,10 @@
     "hiddenFiles_other": "ซ่อนไฟล์อื่นอีก {{count}} ไฟล์ (ไม่ใช่การประมาณราคา)"
   },
   "wpcalc": {
+    "indirectCosts": "ต้นทุนทางอ้อม",
+    "withIndirectCosts": "ต้นทุนทางตรงและทางอ้อม",
+    "indirectCostsHint": "ค่าใช้จ่ายหน้างานเป็นร้อยละของต้นทุนทางตรง เพิ่มเป็นบรรทัดในทุกรายการ",
+    "indirectCostsApply": "ใช้ {{pct}} % กับทุกรายการ ({{count}} รายการต่างกัน)",
     "tabData": "ข้อมูล",
     "tabHours": "ชั่วโมง",
     "tabTail": "ค่าใช้จ่ายส่วนเพิ่ม",
@@ -1058,6 +1062,9 @@
       "reload": "โหลดแอปพลิเคชันใหม่"
     },
     "files": {
+      "ifcxSchema": "สคีมา IFCX",
+      "ifcxSchemaOwn": "Calc เวอร์ชันนี้",
+      "ifcxSchemaNewer": "ไฟล์นี้ใช้สคีมาเวอร์ชันใหม่กว่า Calc เวอร์ชันนี้ คุณอาจไม่เห็นเนื้อหาทั้งหมด",
       "noImporter": "ไม่พบตัวนำเข้าสำหรับไฟล์ .{{extension}}",
       "openFailed": "ไม่สามารถเปิดไฟล์: {{error}}",
       "reading": "กำลังอ่าน {{name}}…"

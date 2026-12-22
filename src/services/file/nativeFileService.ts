@@ -1,8 +1,10 @@
+import { fileContentFor } from '@/services/ifcx/ifcxFile';
 /**
  * Native file operations via Tauri plugins.
  * All imports are dynamic so the module loads safely in browser mode.
  */
 
+const IFCX_FILTER = { name: 'IFCX (IFC5)', extensions: ['ifcx'] };
 const OCS_FILTER = { name: 'Open Calc Studio', extensions: ['ifcCalc', 'ifcx', 'ocs'] };
 const JSON_FILTER = { name: 'JSON', extensions: ['json'] };
 const ALL_SUPPORTED_FILTER = { name: 'Alle ondersteunde bestanden', extensions: ['ifcCalc', 'ifcx', 'ocs', 'json', 'calc', 'mdb', 'xtb', 'xls', 'xlsx', 'csv', 'rsx', 'dnc', 'bc3', 'onlv', 'onlb', 'x81', 'x82', 'x83', 'x84', 'x86', 'x87', 'ifc'] };
@@ -130,21 +132,21 @@ export async function saveFileAsNative(content: string, defaultPathOrName: strin
   const looksLikePath = /[\\/]/.test(defaultPathOrName) || /\.[A-Za-z0-9]{2,5}$/.test(defaultPathOrName);
   const defaultPath = looksLikePath ? defaultPathOrName : `${defaultPathOrName}.ifcCalc`;
   const filePath = await _dialog.save({
-    filters: [OCS_FILTER],
+    filters: [OCS_FILTER, IFCX_FILTER],
     defaultPath: nativeDialogDefaultPath(defaultPath),
   });
   if (!filePath) return null;
   const { invoke } = await import('@tauri-apps/api/core');
-  await invoke('save_project_atomic', { path: filePath, content });
+  await invoke('save_project_atomic', { path: filePath, content: fileContentFor(filePath, content) });
   return filePath;
 }
 
-/** Write content directly to a known path (no dialog). */
+/** Write the project JSON directly to a known path (no dialog); a `.ifcx` path gets IFCX. */
 export async function saveFileToPath(path: string, content: string): Promise<void> {
   await loadTauriApis();
   if (!_fs) throw new Error('File system not available in browser mode');
   const { invoke } = await import('@tauri-apps/api/core');
-  await invoke('save_project_atomic', { path, content });
+  await invoke('save_project_atomic', { path, content: fileContentFor(path, content) });
 }
 
 /** Show an error message dialog. */

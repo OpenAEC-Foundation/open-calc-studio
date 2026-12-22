@@ -226,6 +226,14 @@
     "chapterTotal": "Summe {{name}}",
     "total": "Summe direkte Kosten",
     "rest": "Sonstige Kosten",
-    "itemTotal": "Summe Position"
+    "itemTotal": "Summe Position",
+    "mediciones": "Aufmaß",
+    "presupuesto": "Kostenvoranschlag",
+    "resumen": "Zusammenfassung des Kostenvoranschlags",
+    "justificacionPrecios": "Preisbegründung",
+    "listadoRecursos": "Ressourcenliste",
+    "amountInWords": "Der Kostenvoranschlag beläuft sich auf {{words}}",
+    "otherResources": "Sonstige Ressourcen",
+    "resourcesTotal": "Ressourcen gesamt"
   }
 }

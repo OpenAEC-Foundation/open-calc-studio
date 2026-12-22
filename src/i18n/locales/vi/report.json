@@ -226,6 +226,14 @@
     "chapterTotal": "Tổng {{name}}",
     "total": "Tổng chi phí trực tiếp",
     "rest": "Chi phí khác",
-    "itemTotal": "Tổng hạng mục"
+    "itemTotal": "Tổng hạng mục",
+    "mediciones": "Tiên lượng",
+    "presupuesto": "Dự toán",
+    "resumen": "Tổng hợp dự toán",
+    "justificacionPrecios": "Phân tích đơn giá",
+    "listadoRecursos": "Danh sách tài nguyên",
+    "amountInWords": "Dự toán có giá trị {{words}}",
+    "otherResources": "Tài nguyên khác",
+    "resourcesTotal": "Tổng tài nguyên"
   }
 }

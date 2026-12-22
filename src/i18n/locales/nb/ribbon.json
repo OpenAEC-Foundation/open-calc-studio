@@ -173,10 +173,15 @@
     "excelExportFailed": "Excel-eksport",
     "projectGroup": "Prosjekt",
     "projectDocuments": "Prosjektdokumenter",
-    "projectDocumentsTitle": "Spanske og meksikanske prosjektdokumenter: kalkyle med mengdeberegning og prislister nr. 1 og nr. 2",
+    "projectDocumentsTitle": "Prosjektdokumenter for Spania og Mexico: mengdeberegning, kalkyle, sammendrag, prislister, prisbegrunnelse og ressursliste",
     "docPresupuestoMediciones": "Kalkyle med mengdeberegning",
     "docCuadroPrecios1": "Prisliste nr. 1",
-    "docCuadroPrecios2": "Prisliste nr. 2"
+    "docCuadroPrecios2": "Prisliste nr. 2",
+    "docMediciones": "Mengdeberegning",
+    "docPresupuesto": "Kalkyle",
+    "docResumen": "Sammendrag av kalkyle",
+    "docJustificacionPrecios": "Prisbegrunnelse",
+    "docListadoRecursos": "Ressursliste"
   },
   "view": {
     "zoom": "Zoom",

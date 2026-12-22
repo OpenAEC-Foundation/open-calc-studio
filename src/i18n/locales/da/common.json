@@ -151,6 +151,10 @@
     "hiddenFiles_other": "{{count}} andre filer (ikke budgetter) er skjult"
   },
   "wpcalc": {
+    "indirectCosts": "Indirekte omkostninger",
+    "withIndirectCosts": "Direkte og indirekte omkostninger",
+    "indirectCostsHint": "Byggepladsomkostninger som procent af de direkte omkostninger, som linje i hver post.",
+    "indirectCostsApply": "Anvend {{pct}} % på alle poster ({{count}} afviger)",
     "tabData": "Data",
     "tabHours": "Timer",
     "tabTail": "Tillæg",
@@ -1058,6 +1062,9 @@
       "reload": "Genindlæs programmet"
     },
     "files": {
+      "ifcxSchema": "IFCX-skema",
+      "ifcxSchemaOwn": "Denne version af Calc",
+      "ifcxSchemaNewer": "Denne fil bruger en nyere skemaversion end denne version af Calc. Du ser muligvis ikke alt indholdet.",
       "noImporter": "Ingen importfunktion fundet til .{{extension}}-filer",
       "openFailed": "Filen kan ikke åbnes: {{error}}",
       "reading": "Indlæser {{name}}…"

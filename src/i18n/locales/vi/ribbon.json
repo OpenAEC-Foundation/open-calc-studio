@@ -173,10 +173,15 @@
     "excelExportFailed": "Xuất Excel",
     "projectGroup": "Dự án",
     "projectDocuments": "Hồ sơ dự án",
-    "projectDocumentsTitle": "Hồ sơ dự án Tây Ban Nha và Mexico: dự toán kèm đo bóc khối lượng và bảng giá số 1 và số 2",
+    "projectDocumentsTitle": "Tài liệu dự án cho Tây Ban Nha và Mexico: tiên lượng, dự toán, tổng hợp, bảng giá, phân tích đơn giá và danh sách tài nguyên",
     "docPresupuestoMediciones": "Dự toán và khối lượng",
     "docCuadroPrecios1": "Bảng giá số 1",
-    "docCuadroPrecios2": "Bảng giá số 2"
+    "docCuadroPrecios2": "Bảng giá số 2",
+    "docMediciones": "Tiên lượng",
+    "docPresupuesto": "Dự toán",
+    "docResumen": "Tổng hợp dự toán",
+    "docJustificacionPrecios": "Phân tích đơn giá",
+    "docListadoRecursos": "Danh sách tài nguyên"
   },
   "view": {
     "zoom": "Thu phóng",

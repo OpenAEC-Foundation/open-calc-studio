@@ -226,6 +226,14 @@
     "chapterTotal": "Total {{name}}",
     "total": "Total des coûts directs",
     "rest": "Autres coûts",
-    "itemTotal": "Total de l'article"
+    "itemTotal": "Total de l'article",
+    "mediciones": "Métrés",
+    "presupuesto": "Devis estimatif",
+    "resumen": "Récapitulatif du devis",
+    "justificacionPrecios": "Justification des prix",
+    "listadoRecursos": "Liste des ressources",
+    "amountInWords": "Le devis s'élève à {{words}}",
+    "otherResources": "Autres ressources",
+    "resourcesTotal": "Total des ressources"
   }
 }

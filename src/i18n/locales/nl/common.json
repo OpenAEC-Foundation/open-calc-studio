@@ -185,6 +185,10 @@
     "hiddenFiles_other": "{{count}} andere bestanden (geen begrotingen) verborgen"
   },
   "wpcalc": {
+    "indirectCosts": "Indirecte kosten",
+    "withIndirectCosts": "Directe en indirecte kosten",
+    "indirectCostsHint": "Bouwplaatskosten als percentage van de directe kosten, als regel in elke post.",
+    "indirectCostsApply": "{{pct}} % op alle posten toepassen ({{count}} wijken af)",
     "tabData": "Data",
     "tabHours": "Uren",
     "tabTail": "Staart",
@@ -932,7 +936,7 @@
       "ownNotFound": "De eigen bibliotheek die bijgewerkt moet worden, staat niet meer op deze computer.",
       "looksLikePriceList": "Dit lijkt een prijslijst: codes en prijzen, geen hoeveelheden.",
       "importAsLibrary": "Importeer als prijsbibliotheek",
-      "ownNotPriceXml": "Open Calc Studio kan dit XML-bestand niet als prijslijst lezen: er staat geen lijst met artikelen in die we kennen. Is het een begroting (CUF, GAEB, RSX, …)? Open het via Importeren → Nieuwe begroting. Is het een prijslijst van een leverancier? Stuur het ons via Feedback verzenden, dan voegen we het formaat toe.",
+      "ownNotPriceXml": "Open Calc Studio kan dit XML-bestand niet als prijslijst lezen: er staat geen lijst met artikelen in die we kennen. Is het een begroting (CUF, GAEB, RSX, …)? Open het via Importeren → Nieuwe begroting. Is het een prijslijst van een leverancier? Mail het naar info@open-aec.com, dan kunnen we het formaat toevoegen.",
       "ownBc3NoConcepts": "geen ~C-records gevonden; is dit een BC3-bestand?",
       "ownBc3Negative": "Weggelaten omdat de prijs negatief is ({{n}}): {{codes}}",
       "ownBc3Unpriced": "Zonder prijs geïmporteerd omdat de prijs in het bestand 0 is ({{n}}): {{codes}}",
@@ -1058,6 +1062,9 @@
       "reload": "Herlaad applicatie"
     },
     "files": {
+      "ifcxSchema": "IFCX-schema",
+      "ifcxSchemaOwn": "Deze Calc",
+      "ifcxSchemaNewer": "Dit bestand gebruikt een nieuwere schemaversie dan deze Calc. Mogelijk zie je niet alles.",
       "noImporter": "Geen importer gevonden voor .{{extension}} bestanden",
       "openFailed": "Kan bestand niet openen: {{error}}",
       "reading": "{{name}} inlezen…"

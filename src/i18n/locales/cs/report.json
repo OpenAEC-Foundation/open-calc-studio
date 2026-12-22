@@ -226,6 +226,14 @@
     "chapterTotal": "Celkem {{name}}",
     "total": "Celkem přímé náklady",
     "rest": "Ostatní náklady",
-    "itemTotal": "Celkem položka"
+    "itemTotal": "Celkem položka",
+    "mediciones": "Výkaz výměr",
+    "presupuesto": "Rozpočet",
+    "resumen": "Rekapitulace rozpočtu",
+    "justificacionPrecios": "Zdůvodnění cen",
+    "listadoRecursos": "Seznam zdrojů",
+    "amountInWords": "Rozpočet činí {{words}}",
+    "otherResources": "Ostatní zdroje",
+    "resourcesTotal": "Celkem zdroje"
   }
 }

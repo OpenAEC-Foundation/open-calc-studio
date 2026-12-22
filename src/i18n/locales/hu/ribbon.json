@@ -173,10 +173,15 @@
     "excelExportFailed": "Excel exportálás",
     "projectGroup": "Projekt",
     "projectDocuments": "Projektdokumentumok",
-    "projectDocumentsTitle": "Spanyol és mexikói projektdokumentumok: költségvetés felmértékkel és 1. és 2. számú árjegyzék",
+    "projectDocumentsTitle": "Spanyol és mexikói projektdokumentumok: felmérés, költségvetés, összesítő, árlisták, ár-indoklás és erőforráslista",
     "docPresupuestoMediciones": "Költségvetés felmértékkel",
     "docCuadroPrecios1": "1. számú árjegyzék",
-    "docCuadroPrecios2": "2. számú árjegyzék"
+    "docCuadroPrecios2": "2. számú árjegyzék",
+    "docMediciones": "Felmérés",
+    "docPresupuesto": "Költségvetés",
+    "docResumen": "Költségvetési összesítő",
+    "docJustificacionPrecios": "Ár-indoklás",
+    "docListadoRecursos": "Erőforráslista"
   },
   "view": {
     "zoom": "Nagyítás",

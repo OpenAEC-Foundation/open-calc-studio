@@ -173,10 +173,15 @@
     "excelExportFailed": "خروجی Excel",
     "projectGroup": "پروژه",
     "projectDocuments": "اسناد پروژه",
-    "projectDocumentsTitle": "اسناد پروژه اسپانیا و مکزیک: برآورد با متره و فهرست‌های بهای شماره ۱ و ۲",
+    "projectDocumentsTitle": "اسناد پروژه برای اسپانیا و مکزیک: متره، برآورد، خلاصه، فهرست بها، توجیه قیمت و فهرست منابع",
     "docPresupuestoMediciones": "برآورد و متره",
     "docCuadroPrecios1": "فهرست بها شماره ۱",
-    "docCuadroPrecios2": "فهرست بها شماره ۲"
+    "docCuadroPrecios2": "فهرست بها شماره ۲",
+    "docMediciones": "متره",
+    "docPresupuesto": "برآورد",
+    "docResumen": "خلاصه برآورد",
+    "docJustificacionPrecios": "توجیه قیمت",
+    "docListadoRecursos": "فهرست منابع"
   },
   "view": {
     "zoom": "بزرگ‌نمایی",

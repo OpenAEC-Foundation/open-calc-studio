@@ -151,6 +151,10 @@
     "hiddenFiles_other": "{{count}} diğer dosya (keşif değil) gizlendi"
   },
   "wpcalc": {
+    "indirectCosts": "Dolaylı maliyetler",
+    "withIndirectCosts": "Doğrudan ve dolaylı maliyetler",
+    "indirectCostsHint": "Şantiye giderleri doğrudan maliyetlerin yüzdesi olarak, her kalemde bir satır olarak.",
+    "indirectCostsApply": "{{pct}} % oranını tüm kalemlere uygula ({{count}} farklı)",
     "tabData": "Veriler",
     "tabHours": "Saatler",
     "tabTail": "Genel giderler",
@@ -1058,6 +1062,9 @@
       "reload": "Uygulamayı yeniden yükle"
     },
     "files": {
+      "ifcxSchema": "IFCX şeması",
+      "ifcxSchemaOwn": "Bu Calc sürümü",
+      "ifcxSchemaNewer": "Bu dosya, bu Calc sürümünden daha yeni bir şema sürümü kullanıyor. İçeriğin tamamını göremeyebilirsiniz.",
       "noImporter": ".{{extension}} dosyaları için içe aktarıcı bulunamadı",
       "openFailed": "Dosya açılamıyor: {{error}}",
       "reading": "{{name}} okunuyor…"

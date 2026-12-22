@@ -69,8 +69,10 @@ export function importOpenaecIfcx(data: SharedIfcxNode[]): ImportResult | null {
     const label = text(attrs['openaec::label']) || path;
     // Preserve the source's rounded amount after recalculation, as Explorer's adapter does.
     const nativeRate = value !== 0 ? total / value : rate;
+    // A quantity on the item's own node is a typed quantity, like an inline one.
+    const ownQuantity = inline || quantityPath === path;
     const sources = [
-      ...(quantityPath ? [{ id: quantityPath, name: 'IFCX', quantityKey: 'openaec::quantity.value' }] : []),
+      ...(!ownQuantity ? [{ id: quantityPath, name: 'IFCX', quantityKey: 'openaec::quantity.value' }] : []),
       ...targets.map(target => ({ id: target, name: 'IFCX model reference' })),
     ];
     return makeCostItem({
@@ -80,7 +82,7 @@ export function importOpenaecIfcx(data: SharedIfcxNode[]): ImportResult | null {
       // A typed (inline) quantity without model links is an ordinary free item.
       ...(sources.length ? { quantityOrigin: { source: 'ifc' as const, label, verified: false, value, unit: normalizedUnit,
         formula: text(quantity.formula), sources } } : {}),
-      notes: JSON.stringify({ ifcx: { document: path, quantity: quantityPath || 'inline', elements: targets },
+      notes: JSON.stringify({ ifcx: { document: path, quantity: ownQuantity ? 'inline' : quantityPath, elements: targets },
         sourceRate: rate, sourceRateUnit: cost.unit, sourceRoundedAmount: total,
         status: cost.status, assumption: cost.assumption,
         rounding: 'Native rate = rounded source amount / quantity. Source rate retained in notes.' }),

@@ -226,6 +226,14 @@
     "chapterTotal": "Total {{name}}",
     "total": "Total direct costs",
     "rest": "Other costs",
-    "itemTotal": "Item total"
+    "itemTotal": "Item total",
+    "mediciones": "Measurements",
+    "presupuesto": "Estimate",
+    "resumen": "Estimate summary",
+    "justificacionPrecios": "Price justification",
+    "listadoRecursos": "Resource list",
+    "amountInWords": "The estimate amounts to {{words}}",
+    "otherResources": "Other resources",
+    "resourcesTotal": "Total resources"
   }
 }

@@ -151,6 +151,10 @@
     "hiddenFiles_other": "{{count}} otros archivos (no son presupuestos) ocultos"
   },
   "wpcalc": {
+    "indirectCosts": "Costes indirectos",
+    "withIndirectCosts": "Ejecución material (PEM)",
+    "indirectCostsHint": "Costes de obra como porcentaje de los costes directos, como línea en cada partida.",
+    "indirectCostsApply": "Aplicar {{pct}} % a todas las partidas ({{count}} distintas)",
     "tabData": "Datos",
     "tabHours": "Horas",
     "tabTail": "Indirectos",
@@ -1155,6 +1159,9 @@
       "reload": "Volver a cargar la aplicación"
     },
     "files": {
+      "ifcxSchema": "Esquema IFCX",
+      "ifcxSchemaOwn": "Esta versión de Calc",
+      "ifcxSchemaNewer": "Este archivo usa una versión de esquema más reciente que esta versión de Calc. Es posible que no se muestre todo su contenido.",
       "noImporter": "No se ha encontrado ningún importador para archivos .{{extension}}",
       "openFailed": "No se puede abrir el archivo: {{error}}",
       "reading": "Leyendo {{name}}…"

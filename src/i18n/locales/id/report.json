@@ -226,6 +226,14 @@
     "chapterTotal": "Total {{name}}",
     "total": "Total biaya langsung",
     "rest": "Biaya lainnya",
-    "itemTotal": "Total item"
+    "itemTotal": "Total item",
+    "mediciones": "Pengukuran",
+    "presupuesto": "Estimasi",
+    "resumen": "Ringkasan estimasi",
+    "justificacionPrecios": "Justifikasi harga",
+    "listadoRecursos": "Daftar sumber daya",
+    "amountInWords": "Estimasi berjumlah {{words}}",
+    "otherResources": "Sumber daya lainnya",
+    "resourcesTotal": "Total sumber daya"
   }
 }

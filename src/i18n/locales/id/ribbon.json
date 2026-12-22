@@ -173,10 +173,15 @@
     "excelExportFailed": "Ekspor Excel",
     "projectGroup": "Proyek",
     "projectDocuments": "Dokumen proyek",
-    "projectDocumentsTitle": "Dokumen proyek Spanyol dan Meksiko: RAB dengan perhitungan volume dan daftar harga no. 1 dan no. 2",
+    "projectDocumentsTitle": "Dokumen proyek Spanyol dan Meksiko: pengukuran, estimasi, ringkasan, daftar harga, justifikasi harga dan daftar sumber daya",
     "docPresupuestoMediciones": "RAB dan volume",
     "docCuadroPrecios1": "Daftar harga no. 1",
-    "docCuadroPrecios2": "Daftar harga no. 2"
+    "docCuadroPrecios2": "Daftar harga no. 2",
+    "docMediciones": "Pengukuran",
+    "docPresupuesto": "Estimasi",
+    "docResumen": "Ringkasan estimasi",
+    "docJustificacionPrecios": "Justifikasi harga",
+    "docListadoRecursos": "Daftar sumber daya"
   },
   "view": {
     "zoom": "Zoom",

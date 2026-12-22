@@ -16,10 +16,10 @@ const fold = (text: string) => text.normalize('NFC').replace(/\s+/g, ' ').trim()
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 let taxNames: Set<string> | null = null;
-/** Every tax name the app can write: per country, per language, plus Mexico's name-only IVA. */
+/** Every tax name the app can write: per country and per language. */
 function knownTaxNames(): Set<string> {
   if (taxNames) return taxNames;
-  const names = new Set<string>(['iva']);
+  const names = new Set<string>();
   for (const code of COUNTRY_DEFAULT_CODES) {
     const tax = taxDefaultsOf(code);
     if (!tax) continue;

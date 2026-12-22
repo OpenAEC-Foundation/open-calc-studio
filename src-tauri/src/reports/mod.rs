@@ -59,7 +59,7 @@ pub struct ReportRequest {
     #[serde(default)]
     pub payment_certificate: Option<certificate::PaymentCertificate>,
     /// Spaans projectdocument (#161), door de app opgebouwd; alleen bij de
-    /// views presupuestoMediciones, cuadroPrecios1 en cuadroPrecios2. Zie
+    /// Spaanse projectdocumenten (PROJECT_DOCUMENT_VIEWS in projectDocumentViews.ts). Zie
     /// project_document.rs.
     #[serde(default)]
     pub project_document: Option<project_document::ProjectDocument>,

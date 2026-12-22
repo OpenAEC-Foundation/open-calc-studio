@@ -226,6 +226,14 @@
     "chapterTotal": "Разом {{name}}",
     "total": "Разом прямі витрати",
     "rest": "Інші витрати",
-    "itemTotal": "Разом за позицією"
+    "itemTotal": "Разом за позицією",
+    "mediciones": "Відомість обсягів робіт",
+    "presupuesto": "Кошторис",
+    "resumen": "Зведення кошторису",
+    "justificacionPrecios": "Обґрунтування цін",
+    "listadoRecursos": "Перелік ресурсів",
+    "amountInWords": "Кошторис становить {{words}}",
+    "otherResources": "Інші ресурси",
+    "resourcesTotal": "Разом ресурсів"
   }
 }

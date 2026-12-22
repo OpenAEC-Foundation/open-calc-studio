@@ -226,6 +226,14 @@
     "chapterTotal": "{{name}} 合計",
     "total": "直接費 合計",
     "rest": "その他費用",
-    "itemTotal": "項目合計"
+    "itemTotal": "項目合計",
+    "mediciones": "数量計測",
+    "presupuesto": "見積",
+    "resumen": "見積要約",
+    "justificacionPrecios": "単価根拠",
+    "listadoRecursos": "資源一覧",
+    "amountInWords": "見積額は{{words}}です",
+    "otherResources": "その他の資源",
+    "resourcesTotal": "資源合計"
   }
 }

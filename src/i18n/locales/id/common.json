@@ -151,6 +151,10 @@
     "hiddenFiles_other": "{{count}} berkas lain (bukan anggaran) disembunyikan"
   },
   "wpcalc": {
+    "indirectCosts": "Biaya tidak langsung",
+    "withIndirectCosts": "Biaya langsung dan tidak langsung",
+    "indirectCostsHint": "Biaya lapangan sebagai persentase dari biaya langsung, sebagai baris di setiap item.",
+    "indirectCostsApply": "Terapkan {{pct}} % ke semua item ({{count}} berbeda)",
     "tabData": "Data",
     "tabHours": "Jam",
     "tabTail": "Tambahan",
@@ -1058,6 +1062,9 @@
       "reload": "Muat ulang aplikasi"
     },
     "files": {
+      "ifcxSchema": "Skema IFCX",
+      "ifcxSchemaOwn": "Versi Calc ini",
+      "ifcxSchemaNewer": "File ini menggunakan versi skema yang lebih baru daripada versi Calc ini. Mungkin tidak semua isinya terlihat.",
       "noImporter": "Tidak ada pengimpor untuk berkas .{{extension}}",
       "openFailed": "Tidak dapat membuka berkas: {{error}}",
       "reading": "Membaca {{name}}…"

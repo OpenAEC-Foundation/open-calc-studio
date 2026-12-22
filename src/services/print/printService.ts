@@ -113,9 +113,14 @@ function getColumnsForView(view: ReportView, t: ReportContext['t'], showHoeveelh
         { key: 'unitPrice', label: t('columns.unitPrice'), cssClass: 'number' },
         { key: 'total', label: t('columns.amount'), cssClass: 'number' },
       ]);
+    case 'mediciones':
     case 'presupuestoMediciones':
+    case 'presupuesto':
+    case 'resumen':
     case 'cuadroPrecios1':
     case 'cuadroPrecios2':
+    case 'justificacionPrecios':
+    case 'listadoRecursos':
       // Eigen kolommen per document (buildProjectDocument).
       return [];
     case 'afmetingenstaat':
@@ -150,9 +155,14 @@ function getViewTitle(view: ReportView, t: ReportContext['t']): string {
     case 'afmetingenstaat': return t('views.afmetingenstaat');
     case 'standvanhetwerk': return t('views.standvanhetwerk');
     case 'termijnstaat': return t('views.termijnstaat');
+    case 'mediciones':
     case 'presupuestoMediciones':
+    case 'presupuesto':
+    case 'resumen':
     case 'cuadroPrecios1':
     case 'cuadroPrecios2':
+    case 'justificacionPrecios':
+    case 'listadoRecursos':
       return t(`projectDocs.${view}`);
   }
 }

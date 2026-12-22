@@ -946,6 +946,8 @@ Boven het grid zie je of de begroting is opgeslagen: **Niet-opgeslagen wijziging
 
 Begrotingen worden opgeslagen als `.ifcCalc`-bestand. **Openen** leest ook `.ifcx` en oudere `.ocs`-bestanden, plus de importformaten.
 
+Wil je de begroting doorgeven aan andere OpenAEC-programma's, sla dan met **Opslaan als** op als `.ifcx`: kies het bestandstype **IFCX (IFC5)**. Daarin staat het hele project, en het programma opent het weer met alles erin. Heeft een ander programma iets aan dat bestand toegevoegd, dan opent het als nieuwe begroting, zodat **Opslaan** die toevoegingen niet wist. Bij **Recente bestanden** staat achter een `.ifcx`-bestand de versie van het IFCX-schema; de versie die het programma zelf gebruikt staat onder **Bestand › Over**. Is een bestand met een nieuwere versie gemaakt, dan vraagt het programma eerst of je het toch wilt openen.
+
 Komt een begroting uit een ander bestand, zoals Excel of een uitwisselformaat, dan schrijft het programma nooit terug in dat bestand. **Opslaan** vraagt dan om een nieuwe naam en bewaart een `.ifcCalc`-bestand.
 
 ### Openen en recente bestanden
@@ -1186,11 +1188,16 @@ Is het land van de begroting Spanje of Mexico, dan staat in de groep **Project**
 
 | Document | Wat het toont |
 | --- | --- |
+| **Meetstaat** (*Mediciones*) | Per hoofdstuk elke post met zijn lange omschrijving, meetregels en hoeveelheid, zonder prijzen |
 | **Begroting met meetstaat** (*Presupuesto y mediciones*) | Per hoofdstuk elke post met zijn lange omschrijving, meetregels, hoeveelheid, prijs en bedrag, de hoofdstuktotalen en het totaal van de directe kosten |
+| **Begroting** (*Presupuesto*) | Per hoofdstuk elke post met hoeveelheid, prijs en bedrag, zonder meetregels |
+| **Samenvatting begroting** (*Resumen de presupuesto*) | De hoofdstukken met hun bedrag en aandeel, de opslagen en de btw zoals onder de begroting, en het eindbedrag ook in letters |
 | **Prijzenlijst nr. 1** (*Cuadro de precios nº 1*) | De eenheidsprijs van elke post in cijfers en in letters, in het Spaans |
 | **Prijzenlijst nr. 2** (*Cuadro de precios nº 2*) | De eenheidsprijs van elke post verdeeld over loon, materieel, materiaal en de rest |
+| **Prijsverantwoording** (*Justificación de precios*) | Per post de regels waaruit de prijs bestaat, per eenheid: hoeveelheid × prijs = bedrag, opgeteld tot de eenheidsprijs |
+| **Middelenlijst** (*Listado de recursos*) | Alle middelen van de begroting bij elkaar, per soort (arbeid, materieel, materiaal, overig); gelijke middelen tellen op |
 
-Prijzenlijst nr. 2 verdeelt de prijs over de hoeveelheid van de post. Een post zonder hoeveelheid toont alleen zijn totaal.
+Prijzenlijst nr. 2 verdeelt de prijs over de hoeveelheid van de post. Een post zonder hoeveelheid toont alleen zijn totaal. Opslagregels in een post (zoals *medios auxiliares*) staan wel in de prijsverantwoording, maar niet in de middelenlijst.
 
 ### Instellingen
 
@@ -1225,7 +1232,7 @@ Rapporten kunnen in een andere taal dan het programma, bijvoorbeeld als je opdra
 
 Kies **A4**, **A3**, **Letter** of **Tabloid** in het rapportlint. De app onthoudt je keuze voor de volgende sessie. Zonder opgeslagen keuze start een project/computer met land Mexico of Verenigde Staten op Letter; andere landen starten op A4. Bouw 1, Bouw 2 en de directiebegroting blijven liggend op het gekozen vel. Offerte-PDF's gebruiken het gekozen vel staand; A4-briefpapier wordt passend geplaatst zonder uitrekken.
 
-Belastingnamen volgen het projectland, bijvoorbeeld GST voor Australië. Het rapport gebruikt het land van zijn eigen project, ook als een ander document actief is. Een andere naam verandert geen percentages of prijzen. Een bekende belastingnaam is geen geverifieerde tariefinstelling; de Mexicaanse naam IVA stelt op zichzelf geen percentage in.
+Belastingnamen volgen het projectland, bijvoorbeeld GST voor Australië. Het rapport gebruikt het land van zijn eigen project, ook als een ander document actief is. Een andere naam verandert geen percentages of prijzen.
 
 ## Hoeveelheden uit een bouwmodel (IFC)
 

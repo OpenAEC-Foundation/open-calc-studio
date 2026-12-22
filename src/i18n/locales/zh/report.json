@@ -226,6 +226,14 @@
     "chapterTotal": "{{name}} 合计",
     "total": "直接费合计",
     "rest": "其他费用",
-    "itemTotal": "项目合计"
+    "itemTotal": "项目合计",
+    "mediciones": "工程量清单",
+    "presupuesto": "预算",
+    "resumen": "预算汇总",
+    "justificacionPrecios": "单价分析",
+    "listadoRecursos": "资源清单",
+    "amountInWords": "预算总额为{{words}}",
+    "otherResources": "其他资源",
+    "resourcesTotal": "资源合计"
   }
 }

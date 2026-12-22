@@ -1,13 +1,34 @@
 import './ifc.css';
 import React, { useMemo, useState, useCallback, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppStoreWithoutScroll } from '@/state/appStore';
+import { useAppStore, useAppStoreWithoutScroll } from '@/state/appStore';
 import { generateIfcCostFile } from '@/services/ifc/ifcCostGenerator';
-import { generateIfcxJson } from '@/services/ifc/ifcxJsonGenerator';
+import { deserializeProject } from '@/services/file/fileService';
+import { serializeDocument } from '@/services/file/documentSnapshot';
+import { IFC_GUID_KEY } from '@/services/ifcx/calcSchema';
+import { projectToIfcx, serializeIfcx } from '@/services/ifcx/writeProject';
+import type { ProjectFile } from '@/types/costModel';
 import { generateOpenaecIfcx } from '@/services/ifc/openaecIfcxGenerator';
 import { IfcxFolderOverview } from './IfcxFolderOverview';
 import { IfcStructureView } from './IfcStructureView';
 import { useCloudFolderIfcx } from '@/hooks/useCloudFolderIfcx';
+
+/** Het hele project zoals het nu open staat: precies wat Opslaan als .ifcx schrijft. */
+function currentProject(): ProjectFile | null {
+  const state = useAppStore.getState();
+  const doc = state.documents.find((d) => d.id === state.activeDocumentId);
+  return doc ? deserializeProject(serializeDocument(state, doc)) : null;
+}
+
+/** Ingebedde bestanden (PDF, logo) zijn miljoenen tekens; op het scherm staat alleen het begin. */
+const MAX_SHOWN_TEXT = 2000;
+/** Zo ook lange lijsten binnen een knoop, zoals de elementen van een IFC-model. */
+const MAX_SHOWN_ENTRIES = 200;
+const shortened = (key: string, value: unknown) => {
+  if (typeof value === 'string' && value.length > MAX_SHOWN_TEXT) return `${value.slice(0, 80)}… (${value.length})`;
+  if (Array.isArray(value) && key !== 'data' && value.length > MAX_SHOWN_ENTRIES) return [...value.slice(0, MAX_SHOWN_ENTRIES), `… (${value.length})`];
+  return value;
+};
 
 // ── Syntax highlighting for STEP lines ──
 
@@ -181,9 +202,9 @@ function parseJsonTree(value: unknown, key?: string, pathPrefix?: string): JsonT
       nodeId: nodePath,
     };
     // Capture ifcGuid if present
-    if ('ifcx::ocs::ifcGuid' in obj && typeof obj['ifcx::ocs::ifcGuid'] === 'string') {
-      node.ifcGuid = obj['ifcx::ocs::ifcGuid'];
-    }
+    // Ook onder de sleutel van oudere Calc-bestanden (uit de cloudmap).
+    const guid = obj[IFC_GUID_KEY] ?? obj['ifcx::ocs::ifcGuid'];
+    if (typeof guid === 'string') node.ifcGuid = guid;
     return node;
   }
   return { type: 'null', key, value, nodeId: nodePath };
@@ -191,7 +212,8 @@ function parseJsonTree(value: unknown, key?: string, pathPrefix?: string): JsonT
 
 /** Collect all ifcGuid -> nodeId mappings from the tree */
 function collectGuidMappings(node: JsonTreeNode, map: Map<string, string>): void {
-  if (node.ifcGuid && node.nodeId) {
+  // De eerste telt: een momentopname verderop heeft regels met dezelfde guid.
+  if (node.ifcGuid && node.nodeId && !map.has(node.ifcGuid)) {
     map.set(node.ifcGuid, node.nodeId);
   }
   if (node.children) {
@@ -373,7 +395,7 @@ interface StepLine {
 
 export const IfcPreview: React.FC = () => {
   const { t } = useTranslation();
-  const { schedule, items, offerte } = useAppStoreWithoutScroll();
+  const { schedule, items, offerte, projectInfo, companyInfo, subSheets, snapshots, activeDocumentId } = useAppStoreWithoutScroll();
   const [splitPos, setSplitPos] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
   const [highlightedStepLine, setHighlightedStepLine] = useState<number | null>(null);
@@ -392,7 +414,11 @@ export const IfcPreview: React.FC = () => {
   );
 
   // Eigen begroting als ifcx (altijd beschikbaar, ook bij extern bekijken)
-  const budgetIfcx = useMemo(() => generateIfcxJson(schedule, items), [schedule, items]);
+  const budgetIfcx = useMemo(() => {
+    const project = currentProject();
+    return project ? JSON.stringify(projectToIfcx(project), shortened, 2) : '{}';
+    // `currentProject` leest de store; deze velden bepalen de inhoud.
+  }, [schedule, items, offerte, projectInfo, companyInfo, subSheets, snapshots, activeDocumentId]);
   const jsonContent = useMemo(
     () => (selectedExternal ? selectedExternal.content : budgetIfcx),
     [selectedExternal, budgetIfcx],
@@ -576,12 +602,17 @@ export const IfcPreview: React.FC = () => {
     URL.revokeObjectURL(url);
   };
 
+  // Downloaden en kopiëren geven het complete bestand, niet de ingekorte weergave.
+  const fullJson = () => {
+    const project = selectedExternal ? null : currentProject();
+    return project ? serializeIfcx(project) : jsonContent;
+  };
   const handleDownloadJson = () => {
-    const blob = new Blob([jsonContent], { type: 'application/json' });
+    const blob = new Blob([fullJson()], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${schedule.name || 'begroting'}.ifcx.json`;
+    a.download = selectedExternal ? selectedExternal.name.slice(selectedExternal.name.lastIndexOf('/') + 1) : `${schedule.name || 'begroting'}.ifcx`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -599,7 +630,7 @@ export const IfcPreview: React.FC = () => {
   };
 
   const handleCopyStep = () => navigator.clipboard.writeText(ifcContent);
-  const handleCopyJson = () => navigator.clipboard.writeText(jsonContent);
+  const handleCopyJson = () => navigator.clipboard.writeText(fullJson());
 
   // Splitter drag handlers
   const handleSplitterMouseDown = useCallback((e: React.MouseEvent) => {
@@ -723,7 +754,7 @@ export const IfcPreview: React.FC = () => {
             <JsonTreeRow
               node={jsonTree}
               depth={0}
-              collapsed={collapsed}
+              collapsed={collapsedInitialized ? collapsed : initialCollapsed}
               onToggle={handleToggle}
               highlightedNodeId={highlightedJsonNodeId}
               onNodeClick={handleJsonNodeClick}

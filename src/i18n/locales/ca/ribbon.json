@@ -173,10 +173,15 @@
     "excelExportFailed": "Exportació a Excel",
     "projectGroup": "Projecte",
     "projectDocuments": "Documents del projecte",
-    "projectDocumentsTitle": "Documents del projecte per a Espanya i Mèxic: pressupost i amidaments i quadres de preus núm. 1 i núm. 2",
+    "projectDocumentsTitle": "Documents del projecte per a Espanya i Mèxic: amidaments, pressupost, resum, quadres de preus, justificació de preus i llistat de recursos",
     "docPresupuestoMediciones": "Pressupost i amidaments",
     "docCuadroPrecios1": "Quadre de preus núm. 1",
-    "docCuadroPrecios2": "Quadre de preus núm. 2"
+    "docCuadroPrecios2": "Quadre de preus núm. 2",
+    "docMediciones": "Amidaments",
+    "docPresupuesto": "Pressupost",
+    "docResumen": "Resum de pressupost",
+    "docJustificacionPrecios": "Justificació de preus",
+    "docListadoRecursos": "Llistat de recursos"
   },
   "view": {
     "zoom": "Zoom",

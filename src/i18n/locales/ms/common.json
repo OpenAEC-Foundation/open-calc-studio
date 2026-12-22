@@ -151,6 +151,10 @@
     "hiddenFiles_other": "{{count}} fail lain (bukan anggaran) disembunyikan"
   },
   "wpcalc": {
+    "indirectCosts": "Kos tidak langsung",
+    "withIndirectCosts": "Kos langsung dan tidak langsung",
+    "indirectCostsHint": "Kos tapak sebagai peratusan kos langsung, sebagai baris dalam setiap item.",
+    "indirectCostsApply": "Guna {{pct}} % pada semua item ({{count}} berbeza)",
     "tabData": "Data",
     "tabHours": "Jam",
     "tabTail": "Tambahan",
@@ -1058,6 +1062,9 @@
       "reload": "Muat semula aplikasi"
     },
     "files": {
+      "ifcxSchema": "Skema IFCX",
+      "ifcxSchemaOwn": "Versi Calc ini",
+      "ifcxSchemaNewer": "Fail ini menggunakan versi skema yang lebih baharu daripada versi Calc ini. Mungkin tidak semua kandungannya kelihatan.",
       "noImporter": "Tiada pengimport ditemui untuk fail .{{extension}}",
       "openFailed": "Tidak dapat membuka fail: {{error}}",
       "reading": "Membaca {{name}}…"

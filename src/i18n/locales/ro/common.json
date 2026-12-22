@@ -152,6 +152,10 @@
     "hiddenFiles_other": "{{count}} de alte fișiere (care nu sunt devize) au fost ascunse"
   },
   "wpcalc": {
+    "indirectCosts": "Costuri indirecte",
+    "withIndirectCosts": "Costuri directe și indirecte",
+    "indirectCostsHint": "Costuri de șantier ca procent din costurile directe, ca rând în fiecare articol.",
+    "indirectCostsApply": "Aplică {{pct}} % la toate articolele ({{count}} diferite)",
     "tabData": "Date",
     "tabHours": "Ore",
     "tabTail": "Indirecte",
@@ -1059,6 +1063,9 @@
       "reload": "Reîncărcare aplicație"
     },
     "files": {
+      "ifcxSchema": "Schema IFCX",
+      "ifcxSchemaOwn": "Această versiune Calc",
+      "ifcxSchemaNewer": "Acest fișier folosește o versiune de schemă mai nouă decât această versiune Calc. Este posibil să nu vedeți tot conținutul.",
       "noImporter": "Nu s-a găsit niciun importator pentru fișierele .{{extension}}",
       "openFailed": "Fișierul nu poate fi deschis: {{error}}",
       "reading": "Se citește {{name}}…"

@@ -4,6 +4,22 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
 
 ## Nog niet uitgebracht
 
+- **Het hele project als IFCX (.ifcx):** opslaan met de extensie `.ifcx`
+  (bestandstype **IFCX (IFC5)** bij **Opslaan als**) schrijft nu echte IFCX
+  volgens het gedeelde OpenAEC-schema, met alles erin: regels, meetstaten,
+  opslagen, varianten, offerte, spreadsheets, tekeningen en momentopnamen.
+  Openen geeft hetzelfde project terug. Geprijsde posten dragen ook het gedeelde
+  kostenprofiel, zodat bijvoorbeeld de IFCX Explorer ze leest. Voorheen was een
+  `.ifcx`-bestand een kopie van het `.ifcCalc`-formaat, en miste de export in het
+  IFC-tabblad een deel van het project. **Let op:** een `.ifcx` uit deze versie
+  opent niet volledig in 2026.51 of ouder; `.ifcCalc` blijft het gewone werkbestand.
+  Heeft een ander programma iets aan het bestand toegevoegd, dan opent het als
+  nieuwe begroting en wordt het origineel niet overschreven. In de MCP-server
+  werkt dit via `save_budget` met een `.ifcx`-pad.
+- **Schemaversie zichtbaar** (#222): **Bestand › Over** toont welke versie van het
+  IFCX-schema het programma gebruikt, en **Recente bestanden** de versie van elk
+  `.ifcx`-bestand. Bij een bestand met een nieuwere versie vraagt het programma
+  eerst of je het toch wilt openen.
 - **GAEB-aanbieding (.x84)** (#197): op een geïmporteerd Duits X83-bestek
   schrijf je nu je eigen geprijsde aanbieding, via **Exporteren → GAEB-aanbieding
   (.x84)** en in de MCP-server als `export_gaeb_x84`. De aanbieding houdt de
@@ -28,8 +44,12 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
   mediciones* (posten met lange omschrijving, meetregels en bedragen per
   hoofdstuk), *Cuadro de precios nº 1* (eenheidsprijs in cijfers en in Spaanse
   letters, pesos op de Mexicaanse manier) en *Cuadro de precios nº 2* (prijs
-  verdeeld over loon, materieel, materiaal en de rest). Als PDF in de
-  desktop-app en via de printfunctie in de browser.
+  verdeeld over loon, materieel, materiaal en de rest). Daarbij ook
+  *Mediciones* (zonder prijzen), *Presupuesto* (zonder meetregels), *Resumen de
+  presupuesto* (hoofdstukken, opslagen, btw en het eindbedrag in letters),
+  *Justificación de precios* (de regels van elke prijs per eenheid) en *Listado
+  de recursos* (alle middelen per soort opgeteld). Als PDF in de desktop-app en
+  via de printfunctie in de browser.
 - **Spanje en Mexico** (#161): een begroting met een van deze landen verbergt de
   kolom Verrekenbaarheid (V/A/N/F, voorheen "Verr.") in het raster en in de rapporten, want daar regelt het
   contract dat voor alle posten tegelijk. Terughalen kan via het kolomkopmenu of

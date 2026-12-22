@@ -153,6 +153,10 @@
     "hiddenFiles_other": "{{count}} קבצים נוספים (שאינם אומדנים) הוסתרו"
   },
   "wpcalc": {
+    "indirectCosts": "עלויות עקיפות",
+    "withIndirectCosts": "עלויות ישירות ועקיפות",
+    "indirectCostsHint": "עלויות אתר כאחוז מהעלויות הישירות, כשורה בכל סעיף.",
+    "indirectCostsApply": "החל {{pct}} % על כל הסעיפים ({{count}} שונים)",
     "tabData": "נתונים",
     "tabHours": "שעות",
     "tabTail": "תוספות",
@@ -1060,6 +1064,9 @@
       "reload": "טעינת היישום מחדש"
     },
     "files": {
+      "ifcxSchema": "סכמת IFCX",
+      "ifcxSchemaOwn": "גרסת Calc זו",
+      "ifcxSchemaNewer": "קובץ זה משתמש בגרסת סכמה חדשה יותר מגרסת Calc זו. ייתכן שלא כל התוכן יוצג.",
       "noImporter": "לא נמצא מייבא לקובצי .{{extension}}",
       "openFailed": "לא ניתן לפתוח את הקובץ: {{error}}",
       "reading": "קורא את {{name}}…"

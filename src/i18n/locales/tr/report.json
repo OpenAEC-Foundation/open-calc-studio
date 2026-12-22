@@ -226,6 +226,14 @@
     "chapterTotal": "Toplam {{name}}",
     "total": "Toplam doğrudan maliyetler",
     "rest": "Diğer maliyetler",
-    "itemTotal": "Kalem toplamı"
+    "itemTotal": "Kalem toplamı",
+    "mediciones": "Metraj",
+    "presupuesto": "Keşif",
+    "resumen": "Keşif özeti",
+    "justificacionPrecios": "Fiyat analizi",
+    "listadoRecursos": "Kaynak listesi",
+    "amountInWords": "Keşif bedeli {{words}} tutarındadır",
+    "otherResources": "Diğer kaynaklar",
+    "resourcesTotal": "Toplam kaynaklar"
   }
 }

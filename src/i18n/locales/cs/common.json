@@ -153,6 +153,10 @@
     "hiddenFiles_many": "Skryto {{count}} dalšího souboru (nejsou rozpočty)"
   },
   "wpcalc": {
+    "indirectCosts": "Nepřímé náklady",
+    "withIndirectCosts": "Přímé a nepřímé náklady",
+    "indirectCostsHint": "Náklady staveniště jako procento přímých nákladů, jako řádek v každé položce.",
+    "indirectCostsApply": "Použít {{pct}} % na všechny položky ({{count}} se liší)",
     "tabData": "Data",
     "tabHours": "Hodiny",
     "tabTail": "Přirážky",
@@ -1060,6 +1064,9 @@
       "reload": "Znovu načíst aplikaci"
     },
     "files": {
+      "ifcxSchema": "Schéma IFCX",
+      "ifcxSchemaOwn": "Tato verze Calc",
+      "ifcxSchemaNewer": "Tento soubor používá novější verzi schématu než tato verze Calc. Je možné, že neuvidíte celý obsah.",
       "noImporter": "Pro soubory .{{extension}} nebyl nalezen žádný importér",
       "openFailed": "Soubor nelze otevřít: {{error}}",
       "reading": "Načítání {{name}}…"

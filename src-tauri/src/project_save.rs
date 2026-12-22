@@ -25,7 +25,10 @@ fn save(path: &Path, content: &str) -> Result<(), String> {
     if content.len() > 512 * 1024 * 1024 { return Err("Project exceeds 512 MiB".into()); }
     // Validate before touching the destination or its previous version.
     let project: serde_json::Value = serde_json::from_str(content).map_err(|e| e.to_string())?;
-    if !project["items"].is_array() || !project["schedule"].is_object() { return Err("Invalid project".into()); }
+    // The native project, or the same project as IFCX (a `.ifcx` path).
+    let native = project["items"].is_array() && project["schedule"].is_object();
+    let ifcx = project["data"].as_array().is_some_and(|nodes| !nodes.is_empty()) && project["header"]["ifcxVersion"].is_string();
+    if !native && !ifcx { return Err("Invalid project".into()); }
     if path.exists() {
         if fs::metadata(path).map_err(|e| e.to_string())?.permissions().readonly() { return Err("The project is read-only. Use Save as.".into()); }
         let backup = path.with_file_name(format!("{}.bak", path.file_name().ok_or("Missing file name")?.to_string_lossy()));
@@ -53,8 +56,12 @@ mod tests {
         assert_eq!(fs::read_to_string(&target).unwrap(), second);
         assert_eq!(fs::read_to_string(dir.join("estimate.ifcCalc.bak")).unwrap(), first);
         assert!(save(&target, "invalid").is_err());
+        assert!(save(&target, r#"{"header":{"ifcxVersion":"ifcx_alpha"},"data":[]}"#).is_err());
         assert_eq!(fs::read_to_string(&target).unwrap(), second);
         assert_eq!(fs::read_dir(&dir).unwrap().count(), 2);
+        let ifcx = r#"{"header":{"ifcxVersion":"ifcx_alpha"},"data":[{"path":"p"}]}"#;
+        save(&dir.join("estimate.ifcx"), ifcx).unwrap();
+        assert_eq!(fs::read_to_string(dir.join("estimate.ifcx")).unwrap(), ifcx);
         fs::remove_dir_all(dir).unwrap();
     }
 }

@@ -226,6 +226,14 @@
     "chapterTotal": "Összesen: {{name}}",
     "total": "Közvetlen költségek összesen",
     "rest": "Egyéb költségek",
-    "itemTotal": "Tétel összesen"
+    "itemTotal": "Tétel összesen",
+    "mediciones": "Felmérés",
+    "presupuesto": "Költségvetés",
+    "resumen": "Költségvetési összesítő",
+    "justificacionPrecios": "Ár-indoklás",
+    "listadoRecursos": "Erőforráslista",
+    "amountInWords": "A költségvetés összege {{words}}",
+    "otherResources": "Egyéb erőforrások",
+    "resourcesTotal": "Erőforrások összesen"
   }
 }

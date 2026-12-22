@@ -1,7 +1,8 @@
 /**
  * Spaanse projectdocumenten (#161): de stukken die in Spanje en Mexico bij een
- * begroting horen. Eerst drie: Presupuesto y mediciones, Cuadro de precios
- * nº 1 (prijs in cijfers en in letters) en nº 2 (prijs uitgesplitst).
+ * begroting horen: Mediciones, Presupuesto y mediciones, Presupuesto, Resumen,
+ * Cuadro de precios nº 1 (prijs in cijfers en in letters) en nº 2 (prijs
+ * uitgesplitst), Justificación de precios en Listado de recursos.
  *
  * Hier wordt de hele inhoud bepaald, tot en met de getalnotatie, en zo naar
  * beide uitvoerwegen gestuurd: de HTML-print in de browser en de PDF in Rust
@@ -13,6 +14,7 @@ import type { CostItem, CostSchedule } from '@/types/costModel';
 import { isStagartRowType } from '@/types/costModel';
 import type { ReportContext } from '@/i18n/reportI18n';
 import { computeKostprijsBreakdown } from '@/services/calculation/calculator';
+import { regelParts } from '@/services/calculation/regelParts';
 import { measurementDecimalsOf, measurementDisplayDecimals, measurementSum, quantityMatchesLines } from '@/services/measurement/measurementLines';
 import { measurementSheetLines } from '@/services/measurement/measurementSheet';
 import { amountInWordsEs, toCents } from './amountInWordsEs';
@@ -127,91 +129,150 @@ export function buildProjectDocument(
   schedule: Pick<CostSchedule, 'measurementDecimals' | 'currency'>,
   ctx: ReportContext,
 ): ProjectDocument {
-  const { t } = ctx;
   const decimals = measurementDecimalsOf(schedule);
-  const fmt = formatters(ctx, decimals);
-  const tree = outline(items);
-  const rows: ProjectDocumentRow[] = [];
-  const title = t(`projectDocs.${view}`);
-  const code = { key: 'code', label: t('columns.code'), widthMm: 20, align: 'left' } as const;
-  const unit = { key: 'unit', label: t('columns.unit'), widthMm: 11, align: 'left' } as const;
-  const description = { key: 'description', label: t('columns.description'), widthMm: 0, align: 'left' } as const;
-
-  if (view === 'presupuestoMediciones') {
-    const columns: ProjectDocumentColumn[] = [
-      code, unit, description,
-      { key: 'count', label: t('measurements.count'), widthMm: 12, align: 'right' },
-      { key: 'length', label: t('measurements.length'), widthMm: 15, align: 'right' },
-      { key: 'width', label: t('measurements.width'), widthMm: 15, align: 'right' },
-      { key: 'height', label: t('measurements.height'), widthMm: 15, align: 'right' },
-      { key: 'partial', label: t('projectDocs.partial'), widthMm: 18, align: 'right' },
-      { key: 'quantity', label: t('columns.quantity'), widthMm: 18, align: 'right' },
-      { key: 'price', label: t('columns.price'), widthMm: 18, align: 'right' },
-      { key: 'amount', label: t('columns.amount'), widthMm: 22, align: 'right' },
-    ];
-    const blank = () => columns.map(() => '');
-    // Decimaalteken van de rapporttaal, voor de toeslagregels in de omschrijving.
-    const decimalMark = new Intl.NumberFormat(ctx.intlLocale).format(1.5).includes(',') ? ',' : '.';
-
-    const visit = (node: Node, depth: number) => {
-      const { item } = node;
-      if (item.rowType === 'chapter') {
-        const row = blank(); row[0] = item.code; row[2] = item.description;
-        rows.push({ kind: 'chapter', depth, cells: row });
-        node.children.forEach((child) => visit(child, depth + 1));
-        const total = blank(); total[2] = t('projectDocs.chapterTotal', { name: name(item) }); total[10] = fmt.money(item.total);
-        rows.push({ kind: 'chapterTotal', depth, cells: total });
-        return;
-      }
-      // De meetregels zoals de afmetingenstaat ze uitrekent (formules, tussentotalen).
-      const lines = measurementSheetLines(item, decimals, decimalMark);
-      const head = blank(); head[0] = item.code; head[1] = ctx.unit(item.unit); head[2] = item.description;
-      const amounts = (row: string[]) => { row[8] = fmt.measure(item.quantity); row[9] = fmt.money(item.unitPrice); row[10] = fmt.money(item.total); };
-      if (!lines.length) amounts(head);
-      rows.push({ kind: 'item', depth, cells: head });
-      for (const text of paragraphs(item.notes)) {
-        const row = blank(); row[2] = text;
-        rows.push({ kind: 'text', depth, cells: row });
-      }
-      for (const line of lines) {
-        const row = blank();
-        if (line.subtotal) {
-          row[2] = line.description || t('measurements.subtotal');
-          row[7] = fmt.measure(line.value);
-          rows.push({ kind: 'subtotal', depth, cells: row });
-          continue;
-        }
-        const formula = line.shape ? t(`measurements.shapes.${line.shape}`)
-          : line.expression ? `[= ${line.expression}]` : '';
-        const extras = line.extras.map(({ name, value }) => `${name} × ${fmt.measure(value)}`);
-        row[2] = [line.description, formula, ...extras].filter(Boolean).join(' · ');
-        row[3] = fmt.count(line.count); row[4] = fmt.measure(line.length); row[5] = fmt.measure(line.width); row[6] = fmt.measure(line.height);
-        row[7] = fmt.measure(line.value);
-        rows.push({ kind: 'line', depth, cells: row });
-      }
-      if (lines.length) {
-        const total = blank();
-        amounts(total);
-        if (!quantityMatchesLines(item, decimals)) {
-          total[2] = t('measurements.quantityDiffers', { quantity: fmt.measure(item.quantity ?? 0), unit: ctx.unit(item.unit) });
-          total[7] = fmt.measure(measurementSum(item.measurementLines ?? [], decimals));
-        }
-        rows.push({ kind: 'itemTotal', depth, cells: total });
-      }
-      rows.push({ kind: 'spacer', depth, cells: blank() });
-    };
-    tree.forEach((node) => visit(node, 0));
-    if (rows.length) {
-      const total = blank(); total[2] = t('projectDocs.total');
-      total[10] = fmt.money(tree.reduce((sum, node) => sum + node.item.total, 0));
-      rows.push({ kind: 'grandTotal', depth: 0, cells: total });
-    }
-    return { view, title, columns, rows, empty: rows.length ? null : t('headings.noItems') };
+  const doc: DocContext = {
+    view, items, ctx, decimals,
+    fmt: formatters(ctx, decimals),
+    tree: outline(items),
+    currency: schedule.currency || 'EUR',
+    title: ctx.t(`projectDocs.${view}`),
+  };
+  switch (view) {
+    case 'presupuestoMediciones': return measuredDocument(doc, { lines: true, prices: true });
+    case 'mediciones': return measuredDocument(doc, { lines: true, prices: false });
+    case 'presupuesto': return measuredDocument(doc, { lines: false, prices: true });
+    case 'resumen': return summaryDocument(doc);
+    case 'justificacionPrecios': return justificationDocument(doc);
+    case 'listadoRecursos': return resourceDocument(doc);
+    case 'cuadroPrecios1':
+    case 'cuadroPrecios2': return priceListDocument(doc);
   }
+}
 
+interface DocContext {
+  view: ProjectDocumentView;
+  items: readonly CostItem[];
+  ctx: ReportContext;
+  decimals: number;
+  fmt: Format;
+  tree: Node[];
+  currency: string;
+  title: string;
+}
+
+function baseColumns(ctx: ReportContext) {
+  const { t } = ctx;
+  return {
+    code: { key: 'code', label: t('columns.code'), widthMm: 20, align: 'left' } as ProjectDocumentColumn,
+    unit: { key: 'unit', label: t('columns.unit'), widthMm: 11, align: 'left' } as ProjectDocumentColumn,
+    description: { key: 'description', label: t('columns.description'), widthMm: 0, align: 'left' } as ProjectDocumentColumn,
+  };
+}
+
+const emptyOr = (doc: DocContext, rows: ProjectDocumentRow[], columns: ProjectDocumentColumn[], hasContent: boolean): ProjectDocument => ({
+  view: doc.view, title: doc.title, columns,
+  rows: hasContent ? rows : [],
+  empty: hasContent ? null : doc.ctx.t('headings.noItems'),
+});
+
+/**
+ * Presupuesto y mediciones, en de twee delen daarvan: Mediciones (meetregels
+ * en hoeveelheden, zonder prijzen) en Presupuesto (hoeveelheid, prijs en
+ * bedrag, zonder meetregels). Eén opbouw met alle kolommen; daarna blijven
+ * alleen de kolommen van het gekozen document over.
+ */
+function measuredDocument(doc: DocContext, show: { lines: boolean; prices: boolean }): ProjectDocument {
+  const { ctx, fmt, decimals, tree } = doc;
+  const { t } = ctx;
+  const { code, unit, description } = baseColumns(ctx);
+  const all: ProjectDocumentColumn[] = [
+    code, unit, description,
+    { key: 'count', label: t('measurements.count'), widthMm: 12, align: 'right' },
+    { key: 'length', label: t('measurements.length'), widthMm: 15, align: 'right' },
+    { key: 'width', label: t('measurements.width'), widthMm: 15, align: 'right' },
+    { key: 'height', label: t('measurements.height'), widthMm: 15, align: 'right' },
+    { key: 'partial', label: t('projectDocs.partial'), widthMm: 18, align: 'right' },
+    { key: 'quantity', label: t('columns.quantity'), widthMm: 18, align: 'right' },
+    { key: 'price', label: t('columns.price'), widthMm: 18, align: 'right' },
+    { key: 'amount', label: t('columns.amount'), widthMm: 22, align: 'right' },
+  ];
+  const keep = all.map((_, index) => index)
+    .filter((index) => (show.lines || index < 3 || index > 7) && (show.prices || index < 9));
+  const rows: ProjectDocumentRow[] = [];
+  const push = (kind: ProjectDocumentRowKind, depth: number, cells: string[]) =>
+    rows.push({ kind, depth, cells: keep.map((index) => cells[index]) });
+  const blank = () => all.map(() => '');
+  // Decimaalteken van de rapporttaal, voor de toeslagregels in de omschrijving.
+  const decimalMark = new Intl.NumberFormat(ctx.intlLocale).format(1.5).includes(',') ? ',' : '.';
+  let posts = 0;
+
+  const visit = (node: Node, depth: number) => {
+    const { item } = node;
+    if (item.rowType === 'chapter') {
+      const row = blank(); row[0] = item.code; row[2] = item.description;
+      push('chapter', depth, row);
+      node.children.forEach((child) => visit(child, depth + 1));
+      if (show.prices) {
+        const total = blank(); total[2] = t('projectDocs.chapterTotal', { name: name(item) }); total[10] = fmt.money(item.total);
+        push('chapterTotal', depth, total);
+      }
+      return;
+    }
+    posts++;
+    // De meetregels zoals de afmetingenstaat ze uitrekent (formules, tussentotalen).
+    const lines = show.lines ? measurementSheetLines(item, decimals, decimalMark) : [];
+    const head = blank(); head[0] = item.code; head[1] = ctx.unit(item.unit); head[2] = item.description;
+    const amounts = (row: string[]) => { row[8] = fmt.measure(item.quantity); row[9] = fmt.money(item.unitPrice); row[10] = fmt.money(item.total); };
+    if (!lines.length) amounts(head);
+    push('item', depth, head);
+    for (const text of paragraphs(item.notes)) {
+      const row = blank(); row[2] = text;
+      push('text', depth, row);
+    }
+    for (const line of lines) {
+      const row = blank();
+      if (line.subtotal) {
+        row[2] = line.description || t('measurements.subtotal');
+        row[7] = fmt.measure(line.value);
+        push('subtotal', depth, row);
+        continue;
+      }
+      const formula = line.shape ? t(`measurements.shapes.${line.shape}`)
+        : line.expression ? `[= ${line.expression}]` : '';
+      const extras = line.extras.map(({ name, value }) => `${name} × ${fmt.measure(value)}`);
+      row[2] = [line.description, formula, ...extras].filter(Boolean).join(' · ');
+      row[3] = fmt.count(line.count); row[4] = fmt.measure(line.length); row[5] = fmt.measure(line.width); row[6] = fmt.measure(line.height);
+      row[7] = fmt.measure(line.value);
+      push('line', depth, row);
+    }
+    if (lines.length) {
+      const total = blank();
+      amounts(total);
+      if (!quantityMatchesLines(item, decimals)) {
+        total[2] = t('measurements.quantityDiffers', { quantity: fmt.measure(item.quantity ?? 0), unit: ctx.unit(item.unit) });
+        total[7] = fmt.measure(measurementSum(item.measurementLines ?? [], decimals));
+      }
+      push('itemTotal', depth, total);
+    }
+    if (show.lines) push('spacer', depth, blank());
+  };
+  tree.forEach((node) => visit(node, 0));
+  if (posts && show.prices) {
+    const total = blank(); total[2] = t('projectDocs.total');
+    total[10] = fmt.money(tree.reduce((sum, node) => sum + node.item.total, 0));
+    push('grandTotal', 0, total);
+  }
+  return emptyOr(doc, rows, keep.map((index) => all[index]), posts > 0);
+}
+
+/** Cuadro de precios nº 1 (prijs in cijfers en letters) en nº 2 (prijs uitgesplitst). */
+function priceListDocument(doc: DocContext): ProjectDocument {
+  const { ctx, fmt, tree, items, currency, view } = doc;
+  const { t } = ctx;
+  const { code, unit, description } = baseColumns(ctx);
   const price = { key: 'price', label: t('columns.price'), widthMm: 24, align: 'right' } as const;
   const columns: ProjectDocumentColumn[] = [code, unit, description, price];
-  const currency = schedule.currency || 'EUR';
+  const rows: ProjectDocumentRow[] = [];
   let posts = 0;
   const visit = (node: Node, depth: number) => {
     const { item } = node;
@@ -236,7 +297,240 @@ export function buildProjectDocument(
     rows.push({ kind: 'spacer', depth, cells: ['', '', '', ''] });
   };
   tree.forEach((node) => visit(node, 0));
-  return { view, title, columns, rows: posts ? rows : [], empty: posts ? null : t('headings.noItems') };
+  return emptyOr(doc, rows, columns, posts > 0);
+}
+
+/**
+ * Resumen de presupuesto: de hoofdstukken met hun bedrag en aandeel, het
+ * totaal van de directe kosten (PEM), de opslagen en de belasting zoals ze
+ * onder de begroting staan, en het eindbedrag ook in letters. De regels
+ * tellen op papier precies op tot het eindbedrag.
+ */
+function summaryDocument(doc: DocContext): ProjectDocument {
+  const { ctx, fmt, tree, items, currency } = doc;
+  const { t } = ctx;
+  const { code, description } = baseColumns(ctx);
+  const columns: ProjectDocumentColumn[] = [
+    code, description,
+    { key: 'amount', label: t('columns.amount'), widthMm: 26, align: 'right' },
+    { key: 'percent', label: '%', widthMm: 16, align: 'right' },
+  ];
+  const percent = new Intl.NumberFormat(ctx.intlLocale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const rows: ProjectDocumentRow[] = [];
+  // Op papier telt alles op zoals het er staat: elk bedrag op centen, de totalen uit die bedragen.
+  const directCosts = toCents(tree.reduce((sum, node) => sum + toCents(node.item.total), 0));
+  const share = (amount: number) => (directCosts ? percent.format(amount / directCosts * 100) : '');
+
+  for (const node of tree) {
+    rows.push({ kind: 'item', depth: 0, cells: [node.item.code, node.item.description, fmt.money(node.item.total), share(node.item.total)] });
+    // Eén niveau dieper: de subhoofdstukken, zoals in een Spaans resumen.
+    for (const child of node.children) {
+      if (child.item.rowType !== 'chapter') continue;
+      rows.push({ kind: 'line', depth: 1, cells: [child.item.code, child.item.description, fmt.money(child.item.total), share(child.item.total)] });
+    }
+  }
+  if (!tree.length) return emptyOr(doc, rows, columns, false);
+
+  const tail = items.filter((item) => item.parentId === null && isStagartRowType(item.rowType) && item.total !== 0);
+  const isTax = (item: CostItem) => item.rowType === 'staart_btw' || item.rowType === 'staart_btw_laag';
+  const markups = tail.filter((item) => !isTax(item));
+  const taxes = tail.filter(isTax);
+  const rate = (item: CostItem) => (item.rowType === 'staart_afronding' || item.staartPercentage == null ? '' : percent.format(item.staartPercentage));
+  const tailRow = (item: CostItem): ProjectDocumentRow =>
+    ({ kind: 'line', depth: 0, cells: ['', item.description, fmt.money(toCents(item.total)), rate(item)] });
+
+  const exclTax = toCents(directCosts + markups.reduce((sum, item) => sum + toCents(item.total), 0));
+  const total = toCents(exclTax + taxes.reduce((sum, item) => sum + toCents(item.total), 0));
+  const pemKind: ProjectDocumentRowKind = tail.length ? 'chapterTotal' : 'grandTotal';
+  rows.push({ kind: pemKind, depth: 0, cells: ['', t('projectDocs.total'), fmt.money(directCosts), ''] });
+  rows.push(...markups.map(tailRow));
+  if (markups.length && taxes.length) rows.push({ kind: 'chapterTotal', depth: 0, cells: ['', t('totals.contractSumExclVat'), fmt.money(exclTax), ''] });
+  rows.push(...taxes.map(tailRow));
+  if (tail.length) {
+    const label = taxes.length ? t('totals.totalInclVat') : t('totals.contractSumExclVat');
+    rows.push({ kind: 'grandTotal', depth: 0, cells: ['', label, fmt.money(total), ''] });
+  }
+  rows.push({ kind: 'spacer', depth: 0, cells: ['', '', '', ''] });
+  rows.push({ kind: 'words', depth: 0, cells: ['', t('projectDocs.amountInWords', { words: amountInWordsEs(toCents(total), currency) }), '', ''] });
+  return emptyOr(doc, rows, columns, true);
+}
+
+/** Directe kinderen van een post die meetellen in zijn prijs (regels en onderdelen). */
+function priceComponents(items: readonly CostItem[], post: CostItem): CostItem[] {
+  return items.filter((item) => item.parentId === post.id && (item.rowType === 'regel' || isPost(item)));
+}
+
+interface ResourceUse { group: ResourceGroup; labourPart: boolean; quantity: number; price: number; amount: number }
+
+/**
+ * Welke middelen een regel in totaal gebruikt, met hoeveelheid en prijs;
+ * samen precies het regelbedrag. Een regel met zowel een prijs als loon is
+ * twee middelen: het materiaal (of materieel) en de arbeid. Heeft het loon
+ * een norm, dan telt de arbeid in uren tegen het uurloon.
+ */
+function resourceUses(item: CostItem): ResourceUse[] {
+  const group = resourceGroup(item);
+  if (item.rowType !== 'regel') {
+    return [{ group, labourPart: false, quantity: item.quantity ?? 0, price: item.unitPrice, amount: item.total }];
+  }
+  const parts = regelParts(item);
+  const quantity = item.quantity ?? 0;
+  if (!parts.direct) return [{ group, labourPart: false, quantity: quantity * parts.yieldPerUnit, price: parts.resourcePrice, amount: item.total }];
+  const price = item.normUnitPrice ?? 0;
+  const wage = item.laborPrice ?? 0;
+  const norm = (item.normQuantity ?? 0) / (item.normFactor || 1);
+  // Een arbeidsregel is één middel: met een norm in uren, de prijs per uur volgt uit het bedrag.
+  if (group === 'labour') {
+    const hours = norm && wage ? quantity * norm : quantity;
+    return [{ group, labourPart: false, quantity: hours, price: hours ? item.total / hours : price + wage, amount: item.total }];
+  }
+  const uses: ResourceUse[] = [];
+  if (price) uses.push({ group, labourPart: false, quantity, price, amount: parts.purchaseAmount });
+  if (wage) {
+    uses.push(norm
+      ? { group: 'labour', labourPart: true, quantity: quantity * norm, price: wage / norm, amount: parts.labourAmount }
+      : { group: 'labour', labourPart: true, quantity, price: wage, amount: parts.labourAmount });
+  }
+  return uses;
+}
+
+/**
+ * Justificación de precios: per partida de regels waaruit de prijs bestaat,
+ * per eenheid van de partida (rendimiento × precio = importe). Wat de regels
+ * samen niet verklaren (een eigen prijs op de post, afronding) staat apart,
+ * zodat de kolom optelt tot de eenheidsprijs.
+ */
+function justificationDocument(doc: DocContext): ProjectDocument {
+  const { ctx, fmt, tree, items } = doc;
+  const { t } = ctx;
+  const { code, unit, description } = baseColumns(ctx);
+  const columns: ProjectDocumentColumn[] = [
+    code, unit, description,
+    { key: 'quantity', label: t('columns.quantity'), widthMm: 18, align: 'right' },
+    { key: 'price', label: t('columns.price'), widthMm: 18, align: 'right' },
+    { key: 'amount', label: t('columns.amount'), widthMm: 22, align: 'right' },
+  ];
+  const yieldFormat = new Intl.NumberFormat(ctx.intlLocale, { minimumFractionDigits: 3, maximumFractionDigits: 4 });
+  // Elk middel van een regel apart: materiaal en arbeid, de arbeid in uren als er een norm is.
+  const rows: ProjectDocumentRow[] = [];
+  let posts = 0;
+  const visit = (node: Node, depth: number) => {
+    const { item } = node;
+    if (item.rowType === 'chapter') {
+      rows.push({ kind: 'chapter', depth, cells: [item.code, '', item.description, '', '', ''] });
+      node.children.forEach((child) => visit(child, depth + 1));
+      return;
+    }
+    posts++;
+    rows.push({ kind: 'item', depth, cells: [item.code, ctx.unit(item.unit), item.description, '', '', ''] });
+    const unitPrice = toCents(item.unitPrice);
+    const components = item.parentId === null && item.rowType === 'regel' ? [] : priceComponents(items, item);
+    const childTotal = components.reduce((sum, row) => sum + row.total, 0);
+    // Een bewakingspost telt de bedragen van zijn regels als prijs op: niet delen.
+    const perUnit = item.rowType === 'bewakingspost' && childTotal !== 0 ? 1 : item.quantity ?? 0;
+    let explained = 0;
+    let printed = 0;
+    if (perUnit && components.length) {
+      for (const component of components) {
+        for (const use of resourceUses(component)) {
+          const amount = toCents(use.amount / perUnit);
+          explained += amount;
+          printed++;
+          const label = use.labourPart ? `${component.description} · ${t('columns.labour')}` : component.description;
+          rows.push({ kind: 'line', depth, cells: [
+            component.code, ctx.unit(use.labourPart ? 'u' : component.unit), label,
+            yieldFormat.format(use.quantity / perUnit), fmt.money(use.price), fmt.money(amount),
+          ] });
+        }
+      }
+    } else {
+      // Geen regels: de prijs van de post zelf, uitgesplitst zoals in nº 2.
+      for (const part of priceParts(item, items)) {
+        explained += part.amount;
+        printed++;
+        rows.push({ kind: 'part', depth, cells: ['', '', t(PART_LABELS[part.key]), '', '', fmt.money(part.amount)] });
+      }
+    }
+    const rest = toCents(unitPrice - explained);
+    if (rest !== 0 && printed > 0) rows.push({ kind: 'part', depth, cells: ['', '', t('projectDocs.rest'), '', '', fmt.money(rest)] });
+    rows.push({ kind: 'itemTotal', depth, cells: ['', '', t('projectDocs.itemTotal'), '', '', fmt.money(unitPrice)] });
+    rows.push({ kind: 'spacer', depth, cells: ['', '', '', '', '', ''] });
+  };
+  tree.forEach((node) => visit(node, 0));
+  return emptyOr(doc, rows, columns, posts > 0);
+}
+
+type ResourceGroup = 'labour' | 'equipment' | 'material' | 'other';
+const RESOURCE_GROUPS: { key: ResourceGroup; label: string }[] = [
+  { key: 'labour', label: 'columns.labour' },
+  { key: 'equipment', label: 'columns.equipment' },
+  { key: 'material', label: 'columns.material' },
+  { key: 'other', label: 'projectDocs.otherResources' },
+];
+
+function resourceGroup(item: CostItem): ResourceGroup {
+  switch (item.resourceType) {
+    case 'arbeid': return 'labour';
+    case 'materieel': return 'equipment';
+    case 'materiaal': return 'material';
+    default: return 'other';
+  }
+}
+
+/**
+ * Listado de recursos: alle middelen van de begroting bij elkaar, per soort
+ * (arbeid, materieel, materiaal, overig). Gelijke middelen (code,
+ * omschrijving, eenheid en prijs) tellen op. Opslagregels (medios
+ * auxiliares, costes indirectos) zijn geen middel en staan er niet in.
+ */
+function resourceDocument(doc: DocContext): ProjectDocument {
+  const { ctx, fmt, items } = doc;
+  const { t } = ctx;
+  const { code, unit, description } = baseColumns(ctx);
+  const columns: ProjectDocumentColumn[] = [
+    code, unit, description,
+    { key: 'quantity', label: t('columns.quantity'), widthMm: 20, align: 'right' },
+    { key: 'price', label: t('columns.price'), widthMm: 18, align: 'right' },
+    { key: 'amount', label: t('columns.amount'), widthMm: 22, align: 'right' },
+  ];
+  interface Entry { code: string; unit: string; description: string; price: number; quantity: number; amount: number }
+  const groups = new Map<ResourceGroup, Map<string, Entry>>();
+  for (const item of items) {
+    if (item.rowType !== 'regel' || item.percentageBase || item.total === 0) continue;
+    for (const use of resourceUses(item)) {
+      if (!use.amount) continue;
+      const price = toCents(use.price);
+      const unit = use.labourPart ? 'u' : item.unit;
+      const key = [item.code, item.description, unit, price].join('\u0000');
+      const group = groups.get(use.group) ?? new Map<string, Entry>();
+      groups.set(use.group, group);
+      const entry = group.get(key) ?? { code: item.code, unit, description: item.description, price, quantity: 0, amount: 0 };
+      entry.quantity += use.quantity;
+      entry.amount += use.amount;
+      group.set(key, entry);
+    }
+  }
+  const rows: ProjectDocumentRow[] = [];
+  let total = 0;
+  for (const { key, label } of RESOURCE_GROUPS) {
+    const entries = [...(groups.get(key)?.values() ?? [])]
+      .sort((a, b) => a.code.localeCompare(b.code) || a.description.localeCompare(b.description));
+    if (!entries.length) continue;
+    const name = t(label);
+    rows.push({ kind: 'chapter', depth: 0, cells: ['', '', name, '', '', ''] });
+    let sum = 0;
+    for (const entry of entries) {
+      sum += entry.amount;
+      rows.push({ kind: 'line', depth: 1, cells: [
+        entry.code, ctx.unit(entry.unit as CostItem['unit']), entry.description,
+        fmt.measure(entry.quantity), fmt.money(entry.price), fmt.money(entry.amount),
+      ] });
+    }
+    total += sum;
+    rows.push({ kind: 'chapterTotal', depth: 0, cells: ['', '', t('projectDocs.chapterTotal', { name }), '', '', fmt.money(sum)] });
+  }
+  if (rows.length) rows.push({ kind: 'grandTotal', depth: 0, cells: ['', '', t('projectDocs.resourcesTotal'), '', '', fmt.money(total)] });
+  return emptyOr(doc, rows, columns, rows.length > 0);
 }
 
 export interface PricePart { key: 'labour' | 'equipment' | 'material' | 'rest'; amount: number }

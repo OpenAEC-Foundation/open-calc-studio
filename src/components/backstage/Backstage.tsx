@@ -9,6 +9,11 @@ import { recentFileLabel } from "../../services/file/recentFiles";
 import { generateIfcCostFile } from "../../services/ifc/ifcCostGenerator";
 import { parseIfcCostFile } from "../../services/ifc/ifcCostParser";
 import { importIfcx } from "../../services/importers/ifcxImporter";
+import { holdsCalcProject } from "@/services/ifcx/ifcxFile";
+import { IFCX_SCHEMA_VERSION } from "@/services/ifcx/schemaVersion";
+import { confirmIfcxSchema } from "@/components/common/NewerSchemaDialog";
+import { useRecentSchemas } from "@/hooks/useRecentSchemas";
+import { openProjectJson } from "@/services/file/openProject";
 import { importPlannerIfc, isPlannerIfc } from "../../services/importers/plannerIfcImporter";
 import { importPlannerCsv, isPlannerCsv } from "../../services/importers/plannerCsvImporter";
 import { effectiveTarieven, recalculateItems } from "../../services/calculation/calculator";
@@ -135,6 +140,8 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
   );
 
 
+  const recentSchemas = useRecentSchemas(settings.recentFiles, open && activePanel === "open");
+
   // Paneel-default alléén bij het open-gaan zetten. Niet samenvoegen met het
   // keydown-effect hieronder: dat heeft onClose als dependency en her-runt bij
   // elke parent-render — dan springt het actieve paneel telkens terug naar
@@ -179,12 +186,15 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
       const file = (e.target as HTMLInputElement).files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = async () => {
         // Een kapot bestand geeft een melding, geen stille fout (knownbug 68).
         try {
           const content = reader.result as string;
           // .ifcx is JSON (IfcX-alpha), .ifc is STEP — kies op extensie/inhoud.
           const isIfcx = /\.ifcx$/i.test(file.name) || content.trimStart().startsWith('{');
+          if (isIfcx && !await confirmIfcxSchema(content, file.name)) return;
+          // Een compleet project opent met alles erin, niet alleen de regels.
+          if (isIfcx && holdsCalcProject(content)) { openProjectJson(content, file.name.replace(/\.ifcx?$/i, '')); return; }
           // Een .ifc met taken en zonder kostenplan is een planning (#155).
           const imported = isIfcx ? importIfcx(content) : isPlannerIfc(content) ? importPlannerIfc(content) : parseIfcCostFile(content);
           const { schedule: s, items: i } = imported;
@@ -937,6 +947,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
                           <span className="bs-recent-item-name">{name}</span>
                           <span className="bs-recent-item-path">{dir}</span>
                         </div>
+                        {recentSchemas[filePath] && <span className="bs-recent-item-schema">{uiText('files.ifcxSchema', 'IFCX schema')} {recentSchemas[filePath]}</span>}
                       </button>
                     );
                   })}
@@ -1289,6 +1300,7 @@ function AboutPanel() {
         <div className="bs-about-app-info">
           <h1 className="bs-about-app-name">{t("aboutPanel.appName")}</h1>
           <p className="bs-about-version">{t("aboutPanel.version")} {__APP_VERSION__}</p>
+          <p className="bs-about-version">{uiText('files.ifcxSchema', 'IFCX schema')} {IFCX_SCHEMA_VERSION}</p>
         </div>
       </div>
       <p className="bs-about-tagline">{t("aboutPanel.tagline")}</p>

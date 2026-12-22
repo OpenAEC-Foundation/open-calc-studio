@@ -226,6 +226,14 @@
     "chapterTotal": "মোট {{name}}",
     "total": "মোট প্রত্যক্ষ ব্যয়",
     "rest": "অন্যান্য ব্যয়",
-    "itemTotal": "আইটেম মোট"
+    "itemTotal": "আইটেম মোট",
+    "mediciones": "পরিমাপ",
+    "presupuesto": "প্রাক্কলন",
+    "resumen": "প্রাক্কলনের সারসংক্ষেপ",
+    "justificacionPrecios": "মূল্য যৌক্তিকতা",
+    "listadoRecursos": "সম্পদ তালিকা",
+    "amountInWords": "প্রাক্কলনের পরিমাণ {{words}}",
+    "otherResources": "অন্যান্য সম্পদ",
+    "resourcesTotal": "মোট সম্পদ"
   }
 }

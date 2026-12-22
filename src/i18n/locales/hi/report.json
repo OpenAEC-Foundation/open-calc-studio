@@ -226,6 +226,14 @@
     "chapterTotal": "कुल {{name}}",
     "total": "कुल प्रत्यक्ष लागत",
     "rest": "अन्य लागत",
-    "itemTotal": "मद कुल"
+    "itemTotal": "मद कुल",
+    "mediciones": "माप",
+    "presupuesto": "अनुमान",
+    "resumen": "अनुमान का सारांश",
+    "justificacionPrecios": "मूल्य औचित्य",
+    "listadoRecursos": "संसाधन सूची",
+    "amountInWords": "अनुमान की राशि {{words}} है",
+    "otherResources": "अन्य संसाधन",
+    "resourcesTotal": "कुल संसाधन"
   }
 }

@@ -71,12 +71,11 @@ describe('country-specific tax labels (#172)', () => {
     const rows = createDefaultItems().filter(item => item.rowType === 'staart_btw');
     expect(rows[0].description).not.toContain('GST');
   });
-  it('exposes an explicit, undoable country command without guessing Mexico tax rates', async () => {
+  it('exposes an explicit, undoable country command that sets Mexico\'s general IVA rate of 16 %', async () => {
     state().setItems(createDefaultItems());
-    const rates = state().items.filter(item => item.rowType.startsWith('staart_btw')).map(item => item.staartPercentage);
     await executeDesktopCommand('project.setCountry', { country: 'MX' });
-    expect(state().schedule.country).toBe('MX'); expect(taxDefaultsOf('MX')).toBeNull();
-    expect(state().items.filter(item => item.rowType.startsWith('staart_btw')).map(item => item.staartPercentage)).toEqual(rates);
+    expect(state().schedule.country).toBe('MX'); expect(taxDefaultsOf('MX')).toMatchObject({ name: 'IVA', standard: 16, reduced: null });
+    expect(state().items.find(item => item.rowType === 'staart_btw')!.staartPercentage).toBe(16);
     expect(state().items.find(item => item.rowType === 'staart_btw')!.description).toContain('IVA');
     expect(state().undoStack).toHaveLength(1);
     await expect(executeDesktopCommand('project.setCountry', { country: 'ZZ' })).rejects.toThrow();

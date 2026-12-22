@@ -155,6 +155,10 @@
     "hiddenFiles_other": "تم إخفاء {{count}} ملف آخر (ليست تقديرات)"
   },
   "wpcalc": {
+    "indirectCosts": "التكاليف غير المباشرة",
+    "withIndirectCosts": "التكاليف المباشرة وغير المباشرة",
+    "indirectCostsHint": "تكاليف الموقع كنسبة من التكاليف المباشرة، كسطر في كل بند.",
+    "indirectCostsApply": "تطبيق {{pct}} % على كل البنود ({{count}} مختلفة)",
     "tabData": "البيانات",
     "tabHours": "الساعات",
     "tabTail": "الإضافات",
@@ -1062,6 +1066,9 @@
       "reload": "إعادة تحميل التطبيق"
     },
     "files": {
+      "ifcxSchema": "مخطط IFCX",
+      "ifcxSchemaOwn": "هذا الإصدار من Calc",
+      "ifcxSchemaNewer": "يستخدم هذا الملف إصدار مخطط أحدث من هذا الإصدار من Calc. قد لا يظهر كل محتواه.",
       "noImporter": "لم يتم العثور على مستورد لملفات .{{extension}}",
       "openFailed": "تعذّر فتح الملف: {{error}}",
       "reading": "جارٍ قراءة {{name}}…"

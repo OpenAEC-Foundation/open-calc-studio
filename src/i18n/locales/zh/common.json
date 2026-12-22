@@ -151,6 +151,10 @@
     "hiddenFiles_other": "已隐藏 {{count}} 个其他文件（非预算）"
   },
   "wpcalc": {
+    "indirectCosts": "间接费用",
+    "withIndirectCosts": "直接费用和间接费用",
+    "indirectCostsHint": "现场费用按直接费用的百分比计取，作为一行加入每个项目。",
+    "indirectCostsApply": "将 {{pct}} % 应用于所有项目（{{count}} 项不同）",
     "tabData": "数据",
     "tabHours": "工时",
     "tabTail": "取费",
@@ -1058,6 +1062,9 @@
       "reload": "重新加载应用程序"
     },
     "files": {
+      "ifcxSchema": "IFCX 架构",
+      "ifcxSchemaOwn": "此版本的 Calc",
+      "ifcxSchemaNewer": "此文件使用的架构版本比此版本的 Calc 更新。您可能无法看到全部内容。",
       "noImporter": "未找到 .{{extension}} 文件的导入器",
       "openFailed": "无法打开文件：{{error}}",
       "reading": "正在读取 {{name}}…"

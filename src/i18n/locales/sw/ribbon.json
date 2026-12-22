@@ -173,10 +173,15 @@
     "excelExportFailed": "Uhamishaji wa Excel",
     "projectGroup": "Mradi",
     "projectDocuments": "Nyaraka za mradi",
-    "projectDocumentsTitle": "Nyaraka za mradi za Hispania na Meksiko: makadirio pamoja na vipimo na orodha za bei Na. 1 na Na. 2",
+    "projectDocumentsTitle": "Nyaraka za mradi za Uhispania na Meksiko: vipimo, makadirio, muhtasari, orodha za bei, uhalalishaji wa bei na orodha ya rasilimali",
     "docPresupuestoMediciones": "Makadirio na vipimo",
     "docCuadroPrecios1": "Orodha ya bei Na. 1",
-    "docCuadroPrecios2": "Orodha ya bei Na. 2"
+    "docCuadroPrecios2": "Orodha ya bei Na. 2",
+    "docMediciones": "Vipimo",
+    "docPresupuesto": "Makadirio",
+    "docResumen": "Muhtasari wa makadirio",
+    "docJustificacionPrecios": "Uhalalishaji wa bei",
+    "docListadoRecursos": "Orodha ya rasilimali"
   },
   "view": {
     "zoom": "Kuza",

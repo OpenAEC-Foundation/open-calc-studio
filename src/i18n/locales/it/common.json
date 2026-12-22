@@ -151,6 +151,10 @@
     "hiddenFiles_other": "{{count}} altri file (non computi) nascosti"
   },
   "wpcalc": {
+    "indirectCosts": "Costi indiretti",
+    "withIndirectCosts": "Costi diretti e indiretti",
+    "indirectCostsHint": "Costi di cantiere come percentuale dei costi diretti, aggiunti come riga a ogni voce.",
+    "indirectCostsApply": "Applica {{pct}} % a tutte le voci ({{count}} diverse)",
     "tabData": "Dati",
     "tabHours": "Ore",
     "tabTail": "Maggiorazioni",
@@ -1058,6 +1062,9 @@
       "reload": "Ricarica l'applicazione"
     },
     "files": {
+      "ifcxSchema": "Schema IFCX",
+      "ifcxSchemaOwn": "Questa versione di Calc",
+      "ifcxSchemaNewer": "Questo file usa una versione dello schema più recente di questa versione di Calc. Potresti non vedere tutto il contenuto.",
       "noImporter": "Nessun importatore trovato per i file .{{extension}}",
       "openFailed": "Impossibile aprire il file: {{error}}",
       "reading": "Lettura di {{name}}…"

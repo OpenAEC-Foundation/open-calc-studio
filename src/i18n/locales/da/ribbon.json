@@ -173,10 +173,15 @@
     "excelExportFailed": "Excel-eksport",
     "projectGroup": "Projekt",
     "projectDocuments": "Projektdokumenter",
-    "projectDocumentsTitle": "Spanske og mexicanske projektdokumenter: overslag med opmåling og prislister nr. 1 og nr. 2",
+    "projectDocumentsTitle": "Projektdokumenter for Spanien og Mexico: mængdeopgørelse, overslag, sammendrag, prislister, prisbegrundelse og ressourceliste",
     "docPresupuestoMediciones": "Overslag med opmåling",
     "docCuadroPrecios1": "Prisliste nr. 1",
-    "docCuadroPrecios2": "Prisliste nr. 2"
+    "docCuadroPrecios2": "Prisliste nr. 2",
+    "docMediciones": "Mængdeopgørelse",
+    "docPresupuesto": "Overslag",
+    "docResumen": "Sammendrag af overslag",
+    "docJustificacionPrecios": "Prisbegrundelse",
+    "docListadoRecursos": "Ressourceliste"
   },
   "view": {
     "zoom": "Zoom",

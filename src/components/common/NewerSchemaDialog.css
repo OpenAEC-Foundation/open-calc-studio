@@ -1,0 +1,65 @@
+/* Een bestand met een nieuwere IFCX-schemaversie (#222). Vlak: tekst en lijnen. */
+.newer-schema-dialog {
+  width: 440px;
+  max-width: 90vw;
+}
+
+.newer-schema-body {
+  padding: 18px 20px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--theme-dialog-content-text);
+}
+
+.newer-schema-body dl {
+  display: grid;
+  grid-template-columns: minmax(110px, auto) 1fr;
+  gap: 6px 16px;
+  margin: 0;
+}
+
+.newer-schema-body dt {
+  color: var(--theme-text-muted);
+}
+
+.newer-schema-body dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.newer-schema-body p {
+  margin: 14px 0 0;
+}
+
+.newer-schema-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 20px;
+  border-top: 1px solid var(--theme-dialog-border);
+  background: var(--theme-dialog-sidebar-bg);
+}
+
+.newer-schema-footer button {
+  padding: 6px 20px;
+  min-width: 80px;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: var(--oa-font-body);
+  background: var(--theme-btn-secondary-bg);
+  color: var(--theme-btn-secondary-text);
+  border: 1.5px solid var(--theme-dialog-input-border);
+  border-radius: 3px;
+  cursor: default;
+}
+
+.newer-schema-footer button:hover {
+  background: var(--theme-btn-secondary-hover-bg);
+}
+
+.newer-schema-footer button.primary {
+  background: var(--theme-btn-primary-bg);
+  color: var(--theme-btn-primary-text, #fff);
+  border-color: var(--theme-btn-primary-bg);
+}

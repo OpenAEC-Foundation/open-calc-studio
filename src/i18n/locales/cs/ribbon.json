@@ -175,10 +175,15 @@
     "excelExportFailed": "Export Excel",
     "projectGroup": "Projekt",
     "projectDocuments": "Projektové dokumenty",
-    "projectDocumentsTitle": "Španělské a mexické projektové dokumenty: rozpočet s výkazem výměr a ceníky č. 1 a č. 2",
+    "projectDocumentsTitle": "Projektové dokumenty pro Španělsko a Mexiko: výkaz výměr, rozpočet, rekapitulace, ceníky, zdůvodnění cen a seznam zdrojů",
     "docPresupuestoMediciones": "Rozpočet s výkazem výměr",
     "docCuadroPrecios1": "Ceník č. 1",
-    "docCuadroPrecios2": "Ceník č. 2"
+    "docCuadroPrecios2": "Ceník č. 2",
+    "docMediciones": "Výkaz výměr",
+    "docPresupuesto": "Rozpočet",
+    "docResumen": "Rekapitulace rozpočtu",
+    "docJustificacionPrecios": "Zdůvodnění cen",
+    "docListadoRecursos": "Seznam zdrojů"
   },
   "view": {
     "zoom": "Přiblížení",

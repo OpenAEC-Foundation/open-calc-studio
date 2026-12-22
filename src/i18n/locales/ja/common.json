@@ -151,6 +151,10 @@
     "hiddenFiles_other": "他のファイル {{count}} 件（積算以外）を非表示にしています"
   },
   "wpcalc": {
+    "indirectCosts": "間接費",
+    "withIndirectCosts": "直接費と間接費",
+    "indirectCostsHint": "現場経費を直接費に対する割合で、各項目に行として加えます。",
+    "indirectCostsApply": "すべての項目に {{pct}} % を適用（{{count}} 件が異なる）",
     "tabData": "データ",
     "tabHours": "工数",
     "tabTail": "諸経費",
@@ -1058,6 +1062,9 @@
       "reload": "アプリケーションを再読み込み"
     },
     "files": {
+      "ifcxSchema": "IFCXスキーマ",
+      "ifcxSchemaOwn": "この Calc のバージョン",
+      "ifcxSchemaNewer": "このファイルは、この Calc より新しいバージョンのスキーマを使用しています。一部の内容が表示されない場合があります。",
       "noImporter": ".{{extension}} ファイル用のインポーターが見つかりません",
       "openFailed": "ファイルを開けません：{{error}}",
       "reading": "{{name}} を読み込み中…"

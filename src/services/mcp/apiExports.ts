@@ -16,6 +16,7 @@ import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { measurementSheetFor, projectDocumentFor } from '@/services/print/reportRequest';
 import { progressReportFor } from '@/services/print/progressReportRequest';
 import { paymentCertificateFor } from '@/services/print/paymentCertificateRequest';
+import { PROJECT_DOCUMENT_VIEWS } from '@/services/report/projectDocumentViews';
 
 export type ApiExportAction = 'export_pdf_request' | 'export_ifc_request';
 
@@ -23,7 +24,7 @@ const PDF_VIEWS = new Set([
   'werkbeschrijving', 'hoofdaanneming', 'onderaanneming', 'inschrijfstaat',
   'nacalculatie', 'bouw1', 'ibis', 'directie', 'offerte', 'afmetingenstaat', 'standvanhetwerk',
   'termijnstaat',
-  'presupuestoMediciones', 'cuadroPrecios1', 'cuadroPrecios2',
+  ...PROJECT_DOCUMENT_VIEWS,
 ]);
 
 /** Uitvoerpad: opgegeven pad, anders naast de geopende begroting, anders de tijdelijke map. */

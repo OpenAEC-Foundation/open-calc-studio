@@ -173,10 +173,15 @@
     "excelExportFailed": "Exportação para Excel",
     "projectGroup": "Projeto",
     "projectDocuments": "Documentos do projeto",
-    "projectDocumentsTitle": "Documentos de projeto espanhóis e mexicanos: orçamento com medições e quadros de preços n.º 1 e n.º 2",
+    "projectDocumentsTitle": "Documentos do projeto para Espanha e México: medições, orçamento, resumo, tabelas de preços, justificação de preços e lista de recursos",
     "docPresupuestoMediciones": "Orçamento e medições",
     "docCuadroPrecios1": "Quadro de preços n.º 1",
-    "docCuadroPrecios2": "Quadro de preços n.º 2"
+    "docCuadroPrecios2": "Quadro de preços n.º 2",
+    "docMediciones": "Medições",
+    "docPresupuesto": "Orçamento",
+    "docResumen": "Resumo do orçamento",
+    "docJustificacionPrecios": "Justificação de preços",
+    "docListadoRecursos": "Lista de recursos"
   },
   "view": {
     "zoom": "Zoom",

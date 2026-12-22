@@ -44,6 +44,9 @@ export interface CountryDefaults {
   taxNote?: string;
 }
 
+// Mexico (#161) presets only the general IVA rate of 16%. The 8% border-region
+// rate and the 0% rate depend on the customer and the place of work, so the
+// user sets those rows by hand; the low row stays unavailable.
 const COUNTRIES = (data as { countries: Record<string, CountryDefaults> }).countries;
 
 /** ISO codes of the countries with defaults, in file order. */
@@ -67,8 +70,7 @@ export function taxDefaultsOf(code: string | null | undefined): TaxDefaults | nu
  */
 export function taxNameOf(code: string | null | undefined, language: string | undefined): string | null {
   const tax = taxDefaultsOf(code);
-  // Naming a tax is independent of supplying a verified rate preset.
-  if (!tax) return code?.toUpperCase() === 'MX' ? 'IVA' : null;
+  if (!tax) return null;
   const lang = (language || '').toLowerCase().split('-')[0];
   return tax.names?.[lang] ?? tax.name;
 }

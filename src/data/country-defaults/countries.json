@@ -468,6 +468,20 @@
         "checkedOn": "2026-12-04"
       }
     },
+    "MX": {
+      "currency": "MXN",
+      "tax": {
+        "name": "IVA",
+        "nameEn": "VAT",
+        "standard": 16,
+        "reduced": null,
+        "reducedScope": null,
+        "note": "General rate (art. 1 LIVA). Not preset, set them yourself: 8% in the northern and southern border regions (fiscal stimulus decree, registered taxpayers only) and 0% (art. 2-A LIVA). Building a dwelling can be exempt (art. 9 LIVA).",
+        "validFrom": "2010-01-01",
+        "source": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf",
+        "checkedOn": "2026-12-22"
+      }
+    },
     "US": {
       "currency": "USD",
       "tax": null,

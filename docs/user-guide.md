@@ -945,6 +945,8 @@ The header above the grid shows whether the estimate is saved: **Unsaved changes
 
 Estimates are saved as `.ifcCalc` files. **Open** also reads `.ifcx` and older `.ocs` files, plus the import formats.
 
+To pass the estimate on to other OpenAEC programs, use **Save as** and choose the file type **IFCX (IFC5)** (`.ifcx`). It holds the whole project, and the program opens it again with everything in it. If another program added something to that file, it opens as a new estimate, so **Save** does not wipe those additions. In **Recent files**, an `.ifcx` file shows the version of its IFCX schema; the version the program itself uses is under **File › About**. If a file was made with a newer version, the program first asks whether you still want to open it.
+
 An estimate that came from another file, such as Excel or an exchange format, is never written back into that file. **Save** then asks for a new name and saves an `.ifcCalc` file.
 
 ### Opening and recent files
@@ -1185,11 +1187,16 @@ When the estimate's country is Spain or Mexico, the **Project** group has the bu
 
 | Document | What it shows |
 | --- | --- |
+| **Measurements** (*Mediciones*) | Per chapter each item with its long text, measurement lines and quantity, without prices |
 | **Estimate and measurements** (*Presupuesto y mediciones*) | Per chapter each item with its long text, its measurement lines, quantity, price and amount, the chapter totals and the total direct costs |
+| **Estimate** (*Presupuesto*) | Per chapter each item with quantity, price and amount, without measurement lines |
+| **Estimate summary** (*Resumen de presupuesto*) | The chapters with their amount and share, the markups and the tax as under the estimate, and the total also in words |
 | **Price list no. 1** (*Cuadro de precios nº 1*) | The unit price of each item in figures and in words, in Spanish |
 | **Price list no. 2** (*Cuadro de precios nº 2*) | The unit price of each item split into labour, equipment, materials and the rest |
+| **Price justification** (*Justificación de precios*) | Per item the lines its price is made of, per unit: quantity × price = amount, adding up to the unit price |
+| **Resource list** (*Listado de recursos*) | All resources of the estimate together, per kind (labour, equipment, materials, other); equal resources add up |
 
-Price list no. 2 splits the price over the item's quantity. An item without a quantity shows only its total.
+Price list no. 2 splits the price over the item's quantity. An item without a quantity shows only its total. Markup lines inside an item (such as *medios auxiliares*) are in the price justification, but not in the resource list.
 
 ### Options
 
@@ -1224,7 +1231,7 @@ Reports can be in another language than the program, for example when your clien
 
 Choose **A4**, **A3**, **Letter** or **Tabloid** in the report ribbon. Your choice is remembered for the next session. Without a saved choice, a project/computer country of Mexico or the United States starts on Letter; other countries start on A4. Bouw 1, Bouw 2 and Client budget keep their landscape layout on the chosen sheet. Quotation PDFs use the chosen sheet in portrait; A4 stationery is fitted without stretching.
 
-Tax labels follow the project country, for example GST for Australia. The report uses its own project's country even when another document is active. Changing the tax name does not change percentages or prices. A known tax name is not a verified tax-rate preset; Mexico's IVA name alone does not set a rate.
+Tax labels follow the project country, for example GST for Australia. The report uses its own project's country even when another document is active. Changing the tax name does not change percentages or prices.
 
 ## Quantities from a building model (IFC)
 

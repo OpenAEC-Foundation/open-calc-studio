@@ -173,10 +173,15 @@
     "excelExportFailed": "Export Excel",
     "projectGroup": "Projet",
     "projectDocuments": "Documents du projet",
-    "projectDocumentsTitle": "Documents de projet espagnols et mexicains : devis avec métré et bordereaux de prix n° 1 et n° 2",
+    "projectDocumentsTitle": "Documents de projet pour l'Espagne et le Mexique : métrés, devis estimatif, récapitulatif, bordereaux de prix, justification des prix et liste des ressources",
     "docPresupuestoMediciones": "Devis et métré",
     "docCuadroPrecios1": "Bordereau de prix n° 1",
-    "docCuadroPrecios2": "Bordereau de prix n° 2"
+    "docCuadroPrecios2": "Bordereau de prix n° 2",
+    "docMediciones": "Métrés",
+    "docPresupuesto": "Devis estimatif",
+    "docResumen": "Récapitulatif du devis",
+    "docJustificacionPrecios": "Justification des prix",
+    "docListadoRecursos": "Liste des ressources"
   },
   "view": {
     "zoom": "Zoom",

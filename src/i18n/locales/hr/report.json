@@ -226,6 +226,14 @@
     "chapterTotal": "Ukupno {{name}}",
     "total": "Ukupno izravni troškovi",
     "rest": "Ostali troškovi",
-    "itemTotal": "Ukupno stavka"
+    "itemTotal": "Ukupno stavka",
+    "mediciones": "Iskaz količina",
+    "presupuesto": "Troškovnik",
+    "resumen": "Sažetak troškovnika",
+    "justificacionPrecios": "Obrazloženje cijena",
+    "listadoRecursos": "Popis resursa",
+    "amountInWords": "Troškovnik iznosi {{words}}",
+    "otherResources": "Ostali resursi",
+    "resourcesTotal": "Ukupno resursi"
   }
 }

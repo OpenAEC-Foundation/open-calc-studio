@@ -226,6 +226,14 @@
     "chapterTotal": "Total {{name}}",
     "total": "Total pressupost d'execució material",
     "rest": "Resta d'obra",
-    "itemTotal": "Total partida"
+    "itemTotal": "Total partida",
+    "mediciones": "Amidaments",
+    "presupuesto": "Pressupost",
+    "resumen": "Resum de pressupost",
+    "justificacionPrecios": "Justificació de preus",
+    "listadoRecursos": "Llistat de recursos",
+    "amountInWords": "Ascendeix el pressupost a la quantitat expressada de {{words}}",
+    "otherResources": "Altres",
+    "resourcesTotal": "Total recursos"
   }
 }

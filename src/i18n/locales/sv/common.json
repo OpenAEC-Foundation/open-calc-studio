@@ -151,6 +151,10 @@
     "hiddenFiles_other": "{{count}} andra filer (inte kalkyler) är dolda"
   },
   "wpcalc": {
+    "indirectCosts": "Indirekta kostnader",
+    "withIndirectCosts": "Direkta och indirekta kostnader",
+    "indirectCostsHint": "Arbetsplatskostnader som procent av de direkta kostnaderna, som rad i varje post.",
+    "indirectCostsApply": "Tillämpa {{pct}} % på alla poster ({{count}} avviker)",
     "tabData": "Data",
     "tabHours": "Timmar",
     "tabTail": "Påslag",
@@ -1058,6 +1062,9 @@
       "reload": "Läs in programmet på nytt"
     },
     "files": {
+      "ifcxSchema": "IFCX-schema",
+      "ifcxSchemaOwn": "Den här versionen av Calc",
+      "ifcxSchemaNewer": "Filen använder en nyare schemaversion än den här versionen av Calc. Allt innehåll kanske inte visas.",
       "noImporter": "Ingen importfunktion hittades för .{{extension}}-filer",
       "openFailed": "Filen kan inte öppnas: {{error}}",
       "reading": "Läser in {{name}}…"

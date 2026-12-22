@@ -174,10 +174,15 @@
     "excelExportFailed": "Izvoz u Excel",
     "projectGroup": "Projekt",
     "projectDocuments": "Projektni dokumenti",
-    "projectDocumentsTitle": "Španjolski i meksički projektni dokumenti: troškovnik s izmjerama i cjenici br. 1 i br. 2",
+    "projectDocumentsTitle": "Projektni dokumenti za Španjolsku i Meksiko: iskaz količina, troškovnik, sažetak, cjenici, obrazloženje cijena i popis resursa",
     "docPresupuestoMediciones": "Troškovnik s izmjerama",
     "docCuadroPrecios1": "Cjenik br. 1",
-    "docCuadroPrecios2": "Cjenik br. 2"
+    "docCuadroPrecios2": "Cjenik br. 2",
+    "docMediciones": "Iskaz količina",
+    "docPresupuesto": "Troškovnik",
+    "docResumen": "Sažetak troškovnika",
+    "docJustificacionPrecios": "Obrazloženje cijena",
+    "docListadoRecursos": "Popis resursa"
   },
   "view": {
     "zoom": "Zumiranje",

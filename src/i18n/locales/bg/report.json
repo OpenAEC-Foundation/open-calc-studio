@@ -226,6 +226,14 @@
     "chapterTotal": "Общо {{name}}",
     "total": "Общо преки разходи",
     "rest": "Други разходи",
-    "itemTotal": "Общо позиция"
+    "itemTotal": "Общо позиция",
+    "mediciones": "Измервания",
+    "presupuesto": "Количествено-стойностна сметка",
+    "resumen": "Обобщение на сметката",
+    "justificacionPrecios": "Обосновка на цените",
+    "listadoRecursos": "Списък на ресурсите",
+    "amountInWords": "Сметката възлиза на {{words}}",
+    "otherResources": "Други ресурси",
+    "resourcesTotal": "Общо ресурси"
   }
 }

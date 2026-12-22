@@ -153,6 +153,10 @@
     "hiddenFiles_many": "Ukryto {{count}} innych plików (nie są kosztorysami)"
   },
   "wpcalc": {
+    "indirectCosts": "Koszty pośrednie",
+    "withIndirectCosts": "Koszty bezpośrednie i pośrednie",
+    "indirectCostsHint": "Koszty budowy jako procent kosztów bezpośrednich, jako wiersz w każdej pozycji.",
+    "indirectCostsApply": "Zastosuj {{pct}} % do wszystkich pozycji ({{count}} różnych)",
     "tabData": "Dane",
     "tabHours": "Godziny",
     "tabTail": "Narzuty",
@@ -1060,6 +1064,9 @@
       "reload": "Wczytaj aplikację ponownie"
     },
     "files": {
+      "ifcxSchema": "Schemat IFCX",
+      "ifcxSchemaOwn": "Ta wersja Calc",
+      "ifcxSchemaNewer": "Ten plik używa nowszej wersji schematu niż ta wersja Calc. Część zawartości może nie być widoczna.",
       "noImporter": "Nie znaleziono importera dla plików .{{extension}}",
       "openFailed": "Nie można otworzyć pliku: {{error}}",
       "reading": "Wczytywanie {{name}}…"

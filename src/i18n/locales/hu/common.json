@@ -151,6 +151,10 @@
     "hiddenFiles_other": "{{count}} egyéb fájl (nem költségvetés) elrejtve"
   },
   "wpcalc": {
+    "indirectCosts": "Közvetett költségek",
+    "withIndirectCosts": "Közvetlen és közvetett költségek",
+    "indirectCostsHint": "Felvonulási költségek a közvetlen költségek százalékában, sorként minden tételben.",
+    "indirectCostsApply": "{{pct}} % alkalmazása minden tételre ({{count}} eltér)",
     "tabData": "Adatok",
     "tabHours": "Órák",
     "tabTail": "Rezsi",
@@ -1058,6 +1062,9 @@
       "reload": "Alkalmazás újratöltése"
     },
     "files": {
+      "ifcxSchema": "IFCX-séma",
+      "ifcxSchemaOwn": "A Calc ezen verziója",
+      "ifcxSchemaNewer": "Ez a fájl újabb sémaverziót használ, mint a Calc ezen verziója. Előfordulhat, hogy nem látható a teljes tartalom.",
       "noImporter": "Nem található importáló a .{{extension}} fájlokhoz",
       "openFailed": "A fájl nem nyitható meg: {{error}}",
       "reading": "{{name}} beolvasása…"

@@ -71,8 +71,8 @@ describe('country markups for new estimates (#161)', () => {
     expect(subtotalOf(result, 'staart_risico')).toBeCloseTo(10.6, 6);
     expect(subtotalOf(result, 'staart_winst')).toBeCloseTo(107.06, 6);
     expect(subtotalOf(result, 'staart_verzekering')).toBeCloseTo(1177.66 * 0.007, 6);
-    // No Mexican tax rate is guessed: the tax rows keep the app defaults.
-    expect(items.find(i => i.rowType === 'staart_btw')?.staartPercentage).toBe(21);
+    // Mexico presets the general IVA rate; 8 % (border region) and 0 % are the user's own choice.
+    expect(items.find(i => i.rowType === 'staart_btw')?.staartPercentage).toBe(16);
   });
 
   it('puts the preset where the markups were: before tax and rounding', () => {

@@ -175,10 +175,15 @@
     "excelExportFailed": "Eksport Excel",
     "projectGroup": "Projekt",
     "projectDocuments": "Dokumenty projektu",
-    "projectDocumentsTitle": "Hiszpańskie i meksykańskie dokumenty projektu: kosztorys z przedmiarem i cenniki nr 1 i nr 2",
+    "projectDocumentsTitle": "Dokumenty projektowe dla Hiszpanii i Meksyku: przedmiar, kosztorys, podsumowanie, cenniki, uzasadnienie cen i wykaz zasobów",
     "docPresupuestoMediciones": "Kosztorys z przedmiarem",
     "docCuadroPrecios1": "Cennik nr 1",
-    "docCuadroPrecios2": "Cennik nr 2"
+    "docCuadroPrecios2": "Cennik nr 2",
+    "docMediciones": "Przedmiar",
+    "docPresupuesto": "Kosztorys",
+    "docResumen": "Podsumowanie kosztorysu",
+    "docJustificacionPrecios": "Uzasadnienie cen",
+    "docListadoRecursos": "Wykaz zasobów"
   },
   "view": {
     "zoom": "Powiększenie",

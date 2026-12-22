@@ -151,6 +151,10 @@
     "hiddenFiles_other": "Faili {{count}} nyingine zimefichwa (si makadirio)"
   },
   "wpcalc": {
+    "indirectCosts": "Gharama zisizo za moja kwa moja",
+    "withIndirectCosts": "Gharama za moja kwa moja na zisizo za moja kwa moja",
+    "indirectCostsHint": "Gharama za eneo la kazi kama asilimia ya gharama za moja kwa moja, kama mstari katika kila kipengee.",
+    "indirectCostsApply": "Tumia {{pct}} % kwa vipengee vyote ({{count}} vinatofautiana)",
     "tabData": "Data",
     "tabHours": "Saa",
     "tabTail": "Nyongeza",
@@ -1058,6 +1062,9 @@
       "reload": "Pakia programu upya"
     },
     "files": {
+      "ifcxSchema": "Skima ya IFCX",
+      "ifcxSchemaOwn": "Toleo hili la Calc",
+      "ifcxSchemaNewer": "Faili hii inatumia toleo jipya zaidi la skima kuliko toleo hili la Calc. Huenda usione yote yaliyomo.",
       "noImporter": "Hakuna kiingizaji kilichopatikana kwa faili za .{{extension}}",
       "openFailed": "Imeshindwa kufungua faili: {{error}}",
       "reading": "Inasoma {{name}}…"

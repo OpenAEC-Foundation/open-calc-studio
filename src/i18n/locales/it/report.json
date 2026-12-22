@@ -226,6 +226,14 @@
     "chapterTotal": "Totale {{name}}",
     "total": "Totale costi diretti",
     "rest": "Altri costi",
-    "itemTotal": "Totale voce"
+    "itemTotal": "Totale voce",
+    "mediciones": "Misurazioni",
+    "presupuesto": "Preventivo",
+    "resumen": "Riepilogo del preventivo",
+    "justificacionPrecios": "Giustificazione dei prezzi",
+    "listadoRecursos": "Elenco delle risorse",
+    "amountInWords": "Il preventivo ammonta a {{words}}",
+    "otherResources": "Altre risorse",
+    "resourcesTotal": "Totale risorse"
   }
 }

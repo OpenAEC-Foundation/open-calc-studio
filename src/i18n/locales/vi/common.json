@@ -151,6 +151,10 @@
     "hiddenFiles_other": "Đã ẩn {{count}} tệp khác (không phải dự toán)"
   },
   "wpcalc": {
+    "indirectCosts": "Chi phí gián tiếp",
+    "withIndirectCosts": "Chi phí trực tiếp và gián tiếp",
+    "indirectCostsHint": "Chi phí công trường theo phần trăm chi phí trực tiếp, thành một dòng trong mỗi hạng mục.",
+    "indirectCostsApply": "Áp dụng {{pct}} % cho tất cả hạng mục ({{count}} khác nhau)",
     "tabData": "Dữ liệu",
     "tabHours": "Giờ công",
     "tabTail": "Chi phí cộng thêm",
@@ -1058,6 +1062,9 @@
       "reload": "Tải lại ứng dụng"
     },
     "files": {
+      "ifcxSchema": "Lược đồ IFCX",
+      "ifcxSchemaOwn": "Phiên bản Calc này",
+      "ifcxSchemaNewer": "Tệp này dùng phiên bản lược đồ mới hơn phiên bản Calc này. Có thể bạn sẽ không thấy toàn bộ nội dung.",
       "noImporter": "Không tìm thấy trình nhập cho tệp .{{extension}}",
       "openFailed": "Không mở được tệp: {{error}}",
       "reading": "Đang đọc {{name}}…"

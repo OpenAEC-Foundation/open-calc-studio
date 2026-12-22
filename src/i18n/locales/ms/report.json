@@ -226,6 +226,14 @@
     "chapterTotal": "Jumlah {{name}}",
     "total": "Jumlah kos langsung",
     "rest": "Kos lain",
-    "itemTotal": "Jumlah item"
+    "itemTotal": "Jumlah item",
+    "mediciones": "Ukuran",
+    "presupuesto": "Anggaran",
+    "resumen": "Ringkasan anggaran",
+    "justificacionPrecios": "Justifikasi harga",
+    "listadoRecursos": "Senarai sumber",
+    "amountInWords": "Anggaran berjumlah {{words}}",
+    "otherResources": "Sumber lain",
+    "resourcesTotal": "Jumlah sumber"
   }
 }

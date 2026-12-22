@@ -173,10 +173,15 @@
     "excelExportFailed": "Excel রপ্তানি",
     "projectGroup": "প্রকল্প",
     "projectDocuments": "প্রকল্পের নথি",
-    "projectDocumentsTitle": "স্প্যানিশ ও মেক্সিকান প্রকল্পের নথি: পরিমাপসহ প্রাক্কলন এবং মূল্য তালিকা নং ১ ও নং ২",
+    "projectDocumentsTitle": "স্পেন ও মেক্সিকোর প্রকল্প নথি: পরিমাপ, প্রাক্কলন, সারসংক্ষেপ, মূল্য তালিকা, মূল্য যৌক্তিকতা ও সম্পদ তালিকা",
     "docPresupuestoMediciones": "প্রাক্কলন ও পরিমাপ",
     "docCuadroPrecios1": "মূল্য তালিকা নং ১",
-    "docCuadroPrecios2": "মূল্য তালিকা নং ২"
+    "docCuadroPrecios2": "মূল্য তালিকা নং ২",
+    "docMediciones": "পরিমাপ",
+    "docPresupuesto": "প্রাক্কলন",
+    "docResumen": "প্রাক্কলনের সারসংক্ষেপ",
+    "docJustificacionPrecios": "মূল্য যৌক্তিকতা",
+    "docListadoRecursos": "সম্পদ তালিকা"
   },
   "view": {
     "zoom": "জুম",

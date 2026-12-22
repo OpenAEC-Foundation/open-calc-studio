@@ -1,5 +1,6 @@
-//! Spaanse projectdocumenten (#161): Presupuesto y mediciones en de Cuadros
-//! de precios nº 1 en nº 2.
+//! Spaanse projectdocumenten (#161): Mediciones, Presupuesto (y mediciones),
+//! Resumen, de Cuadros de precios nº 1 en nº 2, Justificación de precios en
+//! Listado de recursos.
 //!
 //! De app bepaalt de hele inhoud, tot en met de getalnotatie en het bedrag in
 //! letters (src/services/report/projectDocuments.ts), en stuurt die mee als

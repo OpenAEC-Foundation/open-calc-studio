@@ -151,6 +151,10 @@
     "hiddenFiles_other": "{{count}} altres fitxers (que no són pressupostos) ocults"
   },
   "wpcalc": {
+    "indirectCosts": "Costos indirectes",
+    "withIndirectCosts": "Execució material (PEM)",
+    "indirectCostsHint": "Costos d'obra com a percentatge dels costos directes, com a línia a cada partida.",
+    "indirectCostsApply": "Aplicar {{pct}} % a totes les partides ({{count}} diferents)",
     "tabData": "Dades",
     "tabHours": "Hores",
     "tabTail": "Indirectes",
@@ -1058,6 +1062,9 @@
       "reload": "Torna a carregar l'aplicació"
     },
     "files": {
+      "ifcxSchema": "Esquema IFCX",
+      "ifcxSchemaOwn": "Aquesta versió de Calc",
+      "ifcxSchemaNewer": "Aquest fitxer fa servir una versió d'esquema més recent que aquesta versió de Calc. És possible que no se'n vegi tot el contingut.",
       "noImporter": "No s'ha trobat cap importador per a fitxers .{{extension}}",
       "openFailed": "No es pot obrir el fitxer: {{error}}",
       "reading": "Llegint {{name}}…"

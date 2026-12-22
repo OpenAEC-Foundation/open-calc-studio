@@ -174,10 +174,15 @@
     "excelExportFailed": "Excel извоз",
     "projectGroup": "Пројекат",
     "projectDocuments": "Пројектни документи",
-    "projectDocumentsTitle": "Шпански и мексички пројектни документи: предмер и предрачун и ценовници бр. 1 и бр. 2",
+    "projectDocumentsTitle": "Projektna dokumentacija za Španiju i Meksiko: predmer, predračun, rekapitulacija, cenovnici, obrazloženje cena i spisak resursa",
     "docPresupuestoMediciones": "Предмер и предрачун",
     "docCuadroPrecios1": "Ценовник бр. 1",
-    "docCuadroPrecios2": "Ценовник бр. 2"
+    "docCuadroPrecios2": "Ценовник бр. 2",
+    "docMediciones": "Predmer",
+    "docPresupuesto": "Predračun",
+    "docResumen": "Rekapitulacija predračuna",
+    "docJustificacionPrecios": "Obrazloženje cena",
+    "docListadoRecursos": "Spisak resursa"
   },
   "view": {
     "zoom": "Увеличање",

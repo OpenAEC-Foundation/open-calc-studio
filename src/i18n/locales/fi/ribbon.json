@@ -173,10 +173,15 @@
     "excelExportFailed": "Excel-vienti",
     "projectGroup": "Projekti",
     "projectDocuments": "Projektiasiakirjat",
-    "projectDocumentsTitle": "Espanjalaiset ja meksikolaiset projektiasiakirjat: määrälaskelma ja hinnastot nro 1 ja nro 2",
+    "projectDocumentsTitle": "Espanjan ja Meksikon hankeasiakirjat: määrälaskenta, kustannusarvio, yhteenveto, hinnastot, hintaperustelut ja resurssiluettelo",
     "docPresupuestoMediciones": "Kustannusarvio ja määrät",
     "docCuadroPrecios1": "Hinnasto nro 1",
-    "docCuadroPrecios2": "Hinnasto nro 2"
+    "docCuadroPrecios2": "Hinnasto nro 2",
+    "docMediciones": "Määrälaskenta",
+    "docPresupuesto": "Kustannusarvio",
+    "docResumen": "Kustannusarvion yhteenveto",
+    "docJustificacionPrecios": "Hintaperustelut",
+    "docListadoRecursos": "Resurssiluettelo"
   },
   "view": {
     "zoom": "Zoomaus",

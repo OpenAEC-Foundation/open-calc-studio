@@ -226,6 +226,14 @@
     "chapterTotal": "รวม {{name}}",
     "total": "รวมต้นทุนทางตรง",
     "rest": "ค่าใช้จ่ายอื่น",
-    "itemTotal": "รวมรายการ"
+    "itemTotal": "รวมรายการ",
+    "mediciones": "การถอดแบบ",
+    "presupuesto": "ประมาณราคา",
+    "resumen": "สรุปประมาณราคา",
+    "justificacionPrecios": "เหตุผลของราคา",
+    "listadoRecursos": "รายการทรัพยากร",
+    "amountInWords": "ประมาณราคารวมเป็น {{words}}",
+    "otherResources": "ทรัพยากรอื่น ๆ",
+    "resourcesTotal": "รวมทรัพยากร"
   }
 }

@@ -151,6 +151,10 @@
     "hiddenFiles_other": "{{count}} weitere Dateien (keine Kalkulationen) ausgeblendet"
   },
   "wpcalc": {
+    "indirectCosts": "Indirekte Kosten",
+    "withIndirectCosts": "Direkte und indirekte Kosten",
+    "indirectCostsHint": "Baustellenkosten als Prozentsatz der direkten Kosten, als Zeile in jeder Position.",
+    "indirectCostsApply": "{{pct}} % auf alle Positionen anwenden ({{count}} abweichend)",
     "tabData": "Daten",
     "tabHours": "Stunden",
     "tabTail": "Zuschläge",
@@ -1197,6 +1201,9 @@
       "reload": "Anwendung neu laden"
     },
     "files": {
+      "ifcxSchema": "IFCX-Schema",
+      "ifcxSchemaOwn": "Diese Calc-Version",
+      "ifcxSchemaNewer": "Diese Datei verwendet eine neuere Schemaversion als diese Calc-Version. Möglicherweise wird nicht der gesamte Inhalt angezeigt.",
       "noImporter": "Kein Importer für .{{extension}}-Dateien gefunden",
       "openFailed": "Datei kann nicht geöffnet werden: {{error}}",
       "reading": "{{name}} wird eingelesen…"

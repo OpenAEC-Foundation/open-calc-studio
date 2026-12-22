@@ -64,5 +64,6 @@ UI captions and HTML/PDF report labels use the project country's tax name.
 The original translated term is retained when no country/name is known.
 Report labels are resolved for the source document, rather than whichever
 estimate happens to be active. Text supplied by the user is not rewritten.
-Mexico has the name IVA independently of a rate preset: its existing tax
-percentages remain unchanged. The data still supplies no Mexican default rate.
+Mexico (#161) presets IVA 16% (the general rate) and no low row. The 8%
+border-region rate and the 0% rate depend on the customer and the place of
+work, so the user sets those by hand.

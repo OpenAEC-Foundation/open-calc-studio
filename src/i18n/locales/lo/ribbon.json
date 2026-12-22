@@ -175,10 +175,15 @@
     "excelExportFailed": "ການສົ່ງອອກ Excel",
     "projectGroup": "ໂຄງການ",
     "projectDocuments": "ເອກະສານໂຄງການ",
-    "projectDocumentsTitle": "ເອກະສານໂຄງການຂອງສະເປນ ແລະ ເມັກຊິໂກ: ການປະເມີນພ້ອມການວັດແທກ ແລະ ລາຍການລາຄາສະບັບທີ 1 ແລະ 2",
+    "projectDocumentsTitle": "ເອກະສານໂຄງການສຳລັບສະເປນ ແລະ ເມັກຊິໂກ: ການວັດແທກ, ການປະເມີນລາຄາ, ສະຫຼຸບ, ບັນຊີລາຄາ, ການຊີ້ແຈງລາຄາ ແລະ ລາຍການຊັບພະຍາກອນ",
     "docPresupuestoMediciones": "ການປະເມີນ ແລະ ການວັດແທກ",
     "docCuadroPrecios1": "ລາຍການລາຄາສະບັບທີ 1",
-    "docCuadroPrecios2": "ລາຍການລາຄາສະບັບທີ 2"
+    "docCuadroPrecios2": "ລາຍການລາຄາສະບັບທີ 2",
+    "docMediciones": "ການວັດແທກ",
+    "docPresupuesto": "ການປະເມີນລາຄາ",
+    "docResumen": "ສະຫຼຸບການປະເມີນລາຄາ",
+    "docJustificacionPrecios": "ການຊີ້ແຈງລາຄາ",
+    "docListadoRecursos": "ລາຍການຊັບພະຍາກອນ"
   },
   "view": {
     "zoom": "ຂະຫຍາຍ/ຫຍໍ້",
