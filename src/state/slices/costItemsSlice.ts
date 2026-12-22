@@ -388,8 +388,9 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     const s = get() as any; // volledige AppStore at runtime (selectie)
     if (!s.getGridRows || movedIds.length === 0) return;
     const rows: { id: string }[] = s.getGridRows();
+    const rowOf = new Map(rows.map((r, row) => [r.id, row]));
     const indices = movedIds
-      .map((movedId) => rows.findIndex((r) => r.id === movedId))
+      .map((movedId) => rowOf.get(movedId) ?? -1)
       .filter((row) => row >= 0)
       .sort((a, b) => a - b);
     if (indices.length === 0) {
@@ -734,19 +735,17 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     // Build parent lookup for current items
     const byId = new Map(state.items.map((it) => [it.id, it] as const));
 
-    // Reject if target is a descendant of any moving item
-    const isDescendantOf = (candidateId: string, ancestorId: string): boolean => {
-      let cur = byId.get(candidateId);
-      while (cur?.parentId) {
-        if (cur.parentId === ancestorId) return true;
-        cur = byId.get(cur.parentId);
+    // Does a row above this one move too? One walk up, not one per moving row.
+    const movesAlong = (id: string): boolean => {
+      const seen = new Set<string>();
+      for (let cur = byId.get(id); cur?.parentId && !seen.has(cur.id); cur = byId.get(cur.parentId)) {
+        if (cur.parentId !== id && idsSet.has(cur.parentId)) return true;
+        seen.add(cur.id);
       }
       return false;
     };
-    for (const movingId of ids) {
-      if (targetId === movingId) return;
-      if (isDescendantOf(targetId, movingId)) return;
-    }
+    // Reject if target is a descendant of any moving item
+    if (movesAlong(targetId)) return;
 
     const target = byId.get(targetId);
     if (!target) return;
@@ -807,9 +806,8 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
 
     // Moving roots in visible order; ids inside another moving id travel along
     // with that ancestor's subtree.
-    const topLevelMovers = [...new Set(ids)]
-      .filter((id) => byId.has(id))
-      .filter((id) => !ids.some((other) => other !== id && isDescendantOf(id, other)))
+    const topLevelMovers = [...idsSet]
+      .filter((id) => byId.has(id) && !movesAlong(id))
       .sort((a, b) => orderKey(a) - orderKey(b));
     if (topLevelMovers.length === 0) return;
     const moverSet = new Set(topLevelMovers);
@@ -839,10 +837,8 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     }
 
     // Detach movers from their old sibling groups (others keep their order).
-    for (const id of topLevelMovers) {
-      const oldKey = byId.get(id)!.parentId ?? null;
-      const list = childrenByParent.get(oldKey);
-      if (list) childrenByParent.set(oldKey, list.filter((it) => it.id !== id));
+    for (const oldKey of new Set(topLevelMovers.map((id) => byId.get(id)!.parentId ?? null))) {
+      childrenByParent.set(oldKey, childrenByParent.get(oldKey)!.filter((it) => !moverSet.has(it.id)));
     }
 
     // Reparent movers + shift the depth of their whole subtree.

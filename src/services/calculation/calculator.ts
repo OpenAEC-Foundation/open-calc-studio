@@ -1,9 +1,36 @@
 import { derivedLaborPrice, isDirectModel, regelParts } from './regelParts';
-import type { CostItem, PriceRounding } from '../../types/costModel';
+import type { CostItem, PriceRounding, StaartItemBreakdown } from '../../types/costModel';
 import { isStagartRowType } from '../../types/costModel';
 import { normalizePriceRounding, roundHalfUp } from './priceRounding';
 import { resolveMeasurementReferences } from '../measurement/measurementRefs';
 import { normalizeMeasurementDecimals } from '../measurement/measurementLines';
+
+/**
+ * De velden die een herberekening mag schrijven, elk met de vraag of het gelijk
+ * bleef. Alleen deze worden vergeleken om te zien of een post veranderde
+ * (keepUnchangedItems); alle velden vergelijken kost meer. De kopieën waarin
+ * gerekend wordt zijn van het type WorkingItem: een ander veld schrijven is een
+ * typefout. Een functie per veld is sneller dan een lus over de veldnamen.
+ */
+const SAME_VALUE = {
+  total: (a, b) => Object.is(a.total, b.total),
+  unitPrice: (a, b) => Object.is(a.unitPrice, b.unitPrice),
+  laborPrice: (a, b) => Object.is(a.laborPrice, b.laborPrice),
+  normUnitPrice: (a, b) => Object.is(a.normUnitPrice, b.normUnitPrice),
+  quantity: (a, b) => Object.is(a.quantity, b.quantity),
+  unit: (a, b) => Object.is(a.unit, b.unit),
+  nr: (a, b) => Object.is(a.nr, b.nr),
+  parentId: (a, b) => Object.is(a.parentId, b.parentId),
+  depth: (a, b) => Object.is(a.depth, b.depth),
+  sortOrder: (a, b) => Object.is(a.sortOrder, b.sortOrder),
+  // De uitsplitsing is steeds een nieuw object: daarvan telt de inhoud.
+  staartItemBreakdown: ({ staartItemBreakdown: a }, { staartItemBreakdown: b }) =>
+    Object.is(a, b) || (!!a && !!b && Object.keys(a).length === Object.keys(b).length && (Object.keys(b) as (keyof StaartItemBreakdown)[]).every((key) => Object.is(a[key], b[key]))),
+} satisfies Partial<Record<keyof CostItem, (before: CostItem, after: CostItem) => boolean>>;
+type CalculatedField = keyof typeof SAME_VALUE;
+export const CALCULATED_FIELDS = Object.keys(SAME_VALUE) as CalculatedField[];
+const SAME_VALUES = Object.values(SAME_VALUE);
+type WorkingItem = Readonly<Omit<CostItem, CalculatedField>> & Pick<CostItem, CalculatedField>;
 
 /**
  * Canonieke item-volgorde: depth-first per parentId, zodat kinderen altijd
@@ -23,9 +50,9 @@ import { normalizeMeasurementDecimals } from '../measurement/measurementLines';
  *   behouden en komen ná de reguliere boom — data verdwijnt nooit stilletjes;
  * - staart_* regels staan altijd helemaal achteraan.
  */
-export function normalizeItemOrder(items: CostItem[]): CostItem[] {
-  const byParent = new Map<string | null, CostItem[]>();
-  const staart: CostItem[] = [];
+export function normalizeItemOrder(items: WorkingItem[]): WorkingItem[] {
+  const byParent = new Map<string | null, WorkingItem[]>();
+  const staart: WorkingItem[] = [];
   for (const item of items) {
     if (item.parentId === undefined) item.parentId = null;
     if (isStagartRowType(item.rowType)) {
@@ -38,7 +65,7 @@ export function normalizeItemOrder(items: CostItem[]): CostItem[] {
     else byParent.set(key, [item]);
   }
 
-  const ordered: CostItem[] = [];
+  const ordered: WorkingItem[] = [];
   const seen = new Set<string>();
   const walk = (parentId: string | null, depth: number) => {
     const kids = byParent.get(parentId);
@@ -131,12 +158,26 @@ export function recalculateItems(
   priceRounding?: PriceRounding | null,
   measurementDecimals?: number,
 ): CostItem[] {
+  const { sources, rows } = calculateRows(items, tarieven, priceRounding, measurementDecimals);
+  return keepUnchangedItems(sources, rows);
+}
+
+/**
+ * De berekening zelf: elke rij als nieuwe kopie, met op dezelfde plek de rij waar hij uit kwam.
+ * Los van recalculateItems, zodat een test kan nagaan of CALCULATED_FIELDS volledig is.
+ */
+export function calculateRows(
+  items: CostItem[],
+  tarieven?: Record<string, number>,
+  priceRounding?: PriceRounding | null,
+  measurementDecimals?: number,
+): { sources: CostItem[]; rows: CostItem[] } {
   const rounding = normalizePriceRounding(priceRounding);
   // Meetregels met verwijzingen (#45) eerst: die kunnen hoeveelheden veranderen.
   const resolved = resolveMeasurementReferences(items, normalizeMeasurementDecimals(measurementDecimals));
   // Altijd kopieën: de stappen hieronder schrijven in de posten. De volgorde
   // alleen opnieuw opbouwen als die niet al klopt (knownbug 227).
-  const copies = resolved.map(item => ({ ...item }));
+  const copies: WorkingItem[] = resolved.map(item => ({ ...item }));
   const result = isCanonicalItemOrder(copies) ? copies : normalizeItemOrder(copies);
 
   // Recompute laborPrice from tariefGroep + tarieven when tarieven are provided.
@@ -155,14 +196,14 @@ export function recalculateItems(
   }
 
   // Build parent->children map
-  const childrenMap = new Map<string | null, CostItem[]>();
+  const childrenMap = new Map<string | null, WorkingItem[]>();
   for (const item of result) {
     const list = childrenMap.get(item.parentId) ?? [];
     list.push(item);
     childrenMap.set(item.parentId, list);
   }
 
-  function calcRegel(item: CostItem): void {
+  function calcRegel(item: WorkingItem): void {
     // Twee rekenmodellen (direct en verbruik): zie regelParts.
     item.unitPrice = regelParts(item).total;
     item.total = item.unitPrice;
@@ -208,7 +249,7 @@ export function recalculateItems(
   // begrotingspost zonder hoofdstuk erboven (bv. uit een geïmporteerde
   // prijsdatabase) kreeg voorheen wél een totaal maar geen afgeleide
   // eenheidsprijs, omdat alleen de kind-tak die afleiding kende.
-  function rollup(item: CostItem): void {
+  function rollup(item: WorkingItem): void {
     const children = childrenMap.get(item.id) ?? [];
     if (children.length === 0) {
       // Een hoofdstuk zonder kinderen (laatste kind verwijderd of verplaatst)
@@ -261,7 +302,7 @@ export function recalculateItems(
    *
    * Geeft true als er een opslagregel is bijgewerkt.
    */
-  function updatePercentageRows(item: CostItem, children: CostItem[]): boolean {
+  function updatePercentageRows(item: WorkingItem, children: WorkingItem[]): boolean {
     const qty = item.quantity ?? 0;
     if (qty === 0 || !children.some(c => c.rowType === 'regel' && c.percentageBase)) return false;
     const r = rounding && item.rowType === 'begrotingspost' ? rounding : null;
@@ -320,7 +361,7 @@ export function recalculateItems(
    * - het restje is groter dan alle regels samen (bv. regels zonder bedrag
    *   naast een subpost): verdelen zou een regel van teken laten omslaan.
    */
-  function applyRounding(item: CostItem, children: CostItem[], r: PriceRounding): boolean {
+  function applyRounding(item: WorkingItem, children: WorkingItem[], r: PriceRounding): boolean {
     const qty = item.quantity ?? 0;
     const lines = children.filter(c => !isStagartRowType(c.rowType));
     const regels = lines.filter(c => c.rowType === 'regel');
@@ -355,7 +396,7 @@ export function recalculateItems(
    * aantal × die eenheidsprijs op `total` (#83). In BC3 is dat elke partida
    * zonder ontleding.
    */
-  function roundOwnPrice(item: CostItem, price: number, r: PriceRounding): void {
+  function roundOwnPrice(item: WorkingItem, price: number, r: PriceRounding): void {
     item.unitPrice = roundHalfUp(price, r.unitPrice);
     item.total = roundHalfUp((item.quantity ?? 0) * item.unitPrice, r.total);
   }
@@ -503,7 +544,7 @@ export function recalculateItems(
   }
 
   // Fourth pass: compute hierarchical Nr values
-  const siblingGroups = new Map<string | null, CostItem[]>();
+  const siblingGroups = new Map<string | null, WorkingItem[]>();
   for (const item of result) {
     const key = item.parentId;
     const list = siblingGroups.get(key) ?? [];
@@ -538,20 +579,17 @@ export function recalculateItems(
   assignNr(null, '');
 
   // Add live staart breakdowns (replaces stale schedule.staartRows cache)
-  return keepUnchangedItems(resolved, copies, computeStaartItemBreakdowns(result));
+  // Rij i van de uitkomst hoort bij kopie i, tenzij de volgorde opnieuw is opgebouwd.
+  const sourceOf = result === copies ? null : new Map(copies.map((copy, i) => [copy, resolved[i]]));
+  return {
+    sources: sourceOf ? result.map((copy) => sourceOf.get(copy)!) : resolved,
+    rows: computeStaartItemBreakdowns(result),
+  };
 }
 
-/** Zelfde velden met dezelfde waarden; van de staart-uitsplitsing telt de inhoud. */
-function sameFields(a: object, b: object): boolean {
-  const left = a as Record<string, unknown>, right = b as Record<string, unknown>;
-  const keys = Object.keys(right);
-  if (Object.keys(left).length !== keys.length) return false;
-  for (const key of keys) {
-    const x = left[key], y = right[key];
-    if (Object.is(x, y)) { if (y === undefined && !(key in left)) return false; continue; }
-    if (key === 'staartItemBreakdown' && x && y && sameFields(x, y)) continue;
-    return false;
-  }
+/** Gaf de herberekening elk veld dat zij schrijft dezelfde waarde? */
+function sameCalculation(before: CostItem, after: CostItem): boolean {
+  for (const same of SAME_VALUES) if (!same(before, after)) return false;
   return true;
 }
 
@@ -563,12 +601,8 @@ function sameFields(a: object, b: object): boolean {
  * Gevolg: opeenvolgende versies van de begroting (ook de stappen van Ongedaan
  * maken) delen hun ongewijzigde posten. Wijzig een post dus nooit ter plekke.
  */
-function keepUnchangedItems(source: CostItem[], copies: CostItem[], result: CostItem[]): CostItem[] {
-  const sourceOf = new Map(copies.map((copy, i) => [copy.id, source[i]]));
-  return result.map((item) => {
-    const before = sourceOf.get(item.id);
-    return before && sameFields(before, item) ? before : item;
-  });
+function keepUnchangedItems(sources: CostItem[], rows: CostItem[]): CostItem[] {
+  return rows.map((row, i) => (sameCalculation(sources[i], row) ? sources[i] : row));
 }
 
 export interface KostprijsBreakdown {
@@ -694,7 +728,7 @@ export function computeStaartItemBreakdowns(items: CostItem[]): CostItem[] {
   // Resource-column running totals also accumulate
   const running = { ...kostprijs };
 
-  type BD = import('../../types/costModel').StaartItemBreakdown;
+  type BD = StaartItemBreakdown;
   const bdOf = new Map<string, BD>();
   const staartItems = items.filter(i => i.rowType?.startsWith('staart_'));
 
@@ -851,7 +885,8 @@ export function computeStaartItemBreakdowns(items: CostItem[]): CostItem[] {
     // Eenheidsprijs hoort bij dezelfde grondslag als het totaal (percentage ×
     // grondslag / 100); de derde pas rekende met een andere basis.
     const unitPrice = item.rowType === 'staart_afronding' ? 0 : bd.bedrag / 100;
-    return { ...item, staartItemBreakdown: bd, total: bd.subtotaal, unitPrice };
+    const calculated: Partial<Pick<CostItem, CalculatedField>> = { staartItemBreakdown: bd, total: bd.subtotaal, unitPrice };
+    return { ...item, ...calculated };
   });
 }
 
