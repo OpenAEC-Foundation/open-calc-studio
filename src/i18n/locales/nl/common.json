@@ -185,6 +185,10 @@
     "hiddenFiles_other": "{{count}} andere bestanden (geen begrotingen) verborgen"
   },
   "wpcalc": {
+    "indirectCosts": "Indirecte kosten",
+    "withIndirectCosts": "Directe en indirecte kosten",
+    "indirectCostsHint": "Bouwplaatskosten als percentage van de directe kosten, als regel in elke post.",
+    "indirectCostsApply": "{{pct}} % op alle posten toepassen ({{count}} wijken af)",
     "tabData": "Data",
     "tabHours": "Uren",
     "tabTail": "Staart",

@@ -151,6 +151,10 @@
     "hiddenFiles_other": "{{count}} berkas lain (bukan anggaran) disembunyikan"
   },
   "wpcalc": {
+    "indirectCosts": "Biaya tidak langsung",
+    "withIndirectCosts": "Biaya langsung dan tidak langsung",
+    "indirectCostsHint": "Biaya lapangan sebagai persentase dari biaya langsung, sebagai baris di setiap item.",
+    "indirectCostsApply": "Terapkan {{pct}} % ke semua item ({{count}} berbeda)",
     "tabData": "Data",
     "tabHours": "Jam",
     "tabTail": "Tambahan",

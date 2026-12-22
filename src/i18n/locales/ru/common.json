@@ -151,6 +151,10 @@
     "hiddenFiles_other": "Скрыто других файлов (не смет): {{count}}"
   },
   "wpcalc": {
+    "indirectCosts": "Косвенные затраты",
+    "withIndirectCosts": "Прямые и косвенные затраты",
+    "indirectCostsHint": "Затраты на стройплощадку в процентах от прямых затрат, строкой в каждой позиции.",
+    "indirectCostsApply": "Применить {{pct}} % ко всем позициям ({{count}} отличаются)",
     "tabData": "Данные",
     "tabHours": "Часы",
     "tabTail": "Начисления",

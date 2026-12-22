@@ -151,6 +151,10 @@
     "hiddenFiles_other": "{{count}} andre filer (ikke kalkyler) er skjult"
   },
   "wpcalc": {
+    "indirectCosts": "Indirekte kostnader",
+    "withIndirectCosts": "Direkte og indirekte kostnader",
+    "indirectCostsHint": "Byggeplasskostnader som prosent av de direkte kostnadene, som linje i hver post.",
+    "indirectCostsApply": "Bruk {{pct}} % på alle poster ({{count}} avviker)",
     "tabData": "Data",
     "tabHours": "Timer",
     "tabTail": "Påslag",

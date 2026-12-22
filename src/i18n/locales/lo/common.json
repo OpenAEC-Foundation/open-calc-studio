@@ -151,6 +151,10 @@
     "hiddenFiles_other": "ໄຟລ໌ອື່ນ {{count}} ໄຟລ໌ (ບໍ່ແມ່ນງົບປະມານ) ຖືກເຊື່ອງໄວ້"
   },
   "wpcalc": {
+    "indirectCosts": "ຕົ້ນທຶນທາງອ້ອມ",
+    "withIndirectCosts": "ຕົ້ນທຶນທາງກົງ ແລະ ທາງອ້ອມ",
+    "indirectCostsHint": "ຄ່າໃຊ້ຈ່າຍໜ້າວຽກເປັນເປີເຊັນຂອງຕົ້ນທຶນທາງກົງ ເປັນແຖວໃນທຸກລາຍການ",
+    "indirectCostsApply": "ໃຊ້ {{pct}} % ກັບທຸກລາຍການ ({{count}} ແຕກຕ່າງ)",
     "tabData": "ຂໍ້ມູນ",
     "tabHours": "ຊົ່ວໂມງ",
     "tabTail": "ສ່ວນເພີ່ມເຕີມ",

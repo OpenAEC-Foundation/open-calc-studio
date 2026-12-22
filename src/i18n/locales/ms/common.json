@@ -151,6 +151,10 @@
     "hiddenFiles_other": "{{count}} fail lain (bukan anggaran) disembunyikan"
   },
   "wpcalc": {
+    "indirectCosts": "Kos tidak langsung",
+    "withIndirectCosts": "Kos langsung dan tidak langsung",
+    "indirectCostsHint": "Kos tapak sebagai peratusan kos langsung, sebagai baris dalam setiap item.",
+    "indirectCostsApply": "Guna {{pct}} % pada semua item ({{count}} berbeza)",
     "tabData": "Data",
     "tabHours": "Jam",
     "tabTail": "Tambahan",

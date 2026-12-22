@@ -151,6 +151,10 @@
     "hiddenFiles_other": "{{count}} weitere Dateien (keine Kalkulationen) ausgeblendet"
   },
   "wpcalc": {
+    "indirectCosts": "Indirekte Kosten",
+    "withIndirectCosts": "Direkte und indirekte Kosten",
+    "indirectCostsHint": "Baustellenkosten als Prozentsatz der direkten Kosten, als Zeile in jeder Position.",
+    "indirectCostsApply": "{{pct}} % auf alle Positionen anwenden ({{count}} abweichend)",
     "tabData": "Daten",
     "tabHours": "Stunden",
     "tabTail": "Zuschläge",

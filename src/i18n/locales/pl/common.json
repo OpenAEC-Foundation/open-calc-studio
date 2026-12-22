@@ -153,6 +153,10 @@
     "hiddenFiles_many": "Ukryto {{count}} innych plików (nie są kosztorysami)"
   },
   "wpcalc": {
+    "indirectCosts": "Koszty pośrednie",
+    "withIndirectCosts": "Koszty bezpośrednie i pośrednie",
+    "indirectCostsHint": "Koszty budowy jako procent kosztów bezpośrednich, jako wiersz w każdej pozycji.",
+    "indirectCostsApply": "Zastosuj {{pct}} % do wszystkich pozycji ({{count}} różnych)",
     "tabData": "Dane",
     "tabHours": "Godziny",
     "tabTail": "Narzuty",

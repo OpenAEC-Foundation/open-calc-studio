@@ -155,6 +155,10 @@
     "hiddenFiles_other": "تم إخفاء {{count}} ملف آخر (ليست تقديرات)"
   },
   "wpcalc": {
+    "indirectCosts": "التكاليف غير المباشرة",
+    "withIndirectCosts": "التكاليف المباشرة وغير المباشرة",
+    "indirectCostsHint": "تكاليف الموقع كنسبة من التكاليف المباشرة، كسطر في كل بند.",
+    "indirectCostsApply": "تطبيق {{pct}} % على كل البنود ({{count}} مختلفة)",
     "tabData": "البيانات",
     "tabHours": "الساعات",
     "tabTail": "الإضافات",

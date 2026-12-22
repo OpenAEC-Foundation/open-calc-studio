@@ -151,6 +151,10 @@
     "hiddenFiles_other": "{{count}} diğer dosya (keşif değil) gizlendi"
   },
   "wpcalc": {
+    "indirectCosts": "Dolaylı maliyetler",
+    "withIndirectCosts": "Doğrudan ve dolaylı maliyetler",
+    "indirectCostsHint": "Şantiye giderleri doğrudan maliyetlerin yüzdesi olarak, her kalemde bir satır olarak.",
+    "indirectCostsApply": "{{pct}} % oranını tüm kalemlere uygula ({{count}} farklı)",
     "tabData": "Veriler",
     "tabHours": "Saatler",
     "tabTail": "Genel giderler",

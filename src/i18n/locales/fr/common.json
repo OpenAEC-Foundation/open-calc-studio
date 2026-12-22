@@ -151,6 +151,10 @@
     "hiddenFiles_other": "{{count}} autres fichiers (pas des devis) masqués"
   },
   "wpcalc": {
+    "indirectCosts": "Coûts indirects",
+    "withIndirectCosts": "Coûts directs et indirects",
+    "indirectCostsHint": "Frais de chantier en pourcentage des coûts directs, ajoutés comme ligne à chaque poste.",
+    "indirectCostsApply": "Appliquer {{pct}} % à tous les postes ({{count}} différents)",
     "tabData": "Données",
     "tabHours": "Heures",
     "tabTail": "Majorations",

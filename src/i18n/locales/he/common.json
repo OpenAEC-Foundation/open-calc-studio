@@ -153,6 +153,10 @@
     "hiddenFiles_other": "{{count}} קבצים נוספים (שאינם אומדנים) הוסתרו"
   },
   "wpcalc": {
+    "indirectCosts": "עלויות עקיפות",
+    "withIndirectCosts": "עלויות ישירות ועקיפות",
+    "indirectCostsHint": "עלויות אתר כאחוז מהעלויות הישירות, כשורה בכל סעיף.",
+    "indirectCostsApply": "החל {{pct}} % על כל הסעיפים ({{count}} שונים)",
     "tabData": "נתונים",
     "tabHours": "שעות",
     "tabTail": "תוספות",

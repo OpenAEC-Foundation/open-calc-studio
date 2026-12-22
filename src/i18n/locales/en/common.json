@@ -215,6 +215,10 @@
     "hiddenFiles_other": "{{count}} other files (not budgets) hidden"
   },
   "wpcalc": {
+    "indirectCosts": "Indirect costs",
+    "withIndirectCosts": "Direct and indirect costs",
+    "indirectCostsHint": "Site costs as a percentage of the direct costs, added as a line to every item.",
+    "indirectCostsApply": "Apply {{pct}} % to all items ({{count}} differ)",
     "tabData": "Data",
     "tabHours": "Hours",
     "tabTail": "Markups",

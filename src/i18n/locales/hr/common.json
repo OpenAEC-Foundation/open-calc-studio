@@ -151,6 +151,10 @@
     "hiddenFiles_other": "{{count}} drugih datoteka (nisu troškovnici) skriveno"
   },
   "wpcalc": {
+    "indirectCosts": "Neizravni troškovi",
+    "withIndirectCosts": "Izravni i neizravni troškovi",
+    "indirectCostsHint": "Troškovi gradilišta kao postotak izravnih troškova, kao redak u svakoj stavci.",
+    "indirectCostsApply": "Primijeni {{pct}} % na sve stavke ({{count}} se razlikuje)",
     "tabData": "Podaci",
     "tabHours": "Sati",
     "tabTail": "Dodaci",

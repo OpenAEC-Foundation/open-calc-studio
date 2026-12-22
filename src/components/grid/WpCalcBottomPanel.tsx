@@ -6,6 +6,8 @@ import { currencySymbol, formatCurrency, formatNumber, formatNumberForEdit, form
 import { parseNumericInput } from '@/utils/numericInput';
 import { computeBtwLaagDirect, computeKostprijsBreakdown, computeStaartItemBreakdowns, effectiveTarieven, getStaartBreakdown } from '@/services/calculation/calculator';
 import { isMarkupRow, markupBlocks } from '@/services/calculation/markupBlocks';
+import { applyIndirectCosts, indirectCostsInfo } from '@/services/calculation/indirectCosts';
+import { hasCountryMarkups } from '@/services/project/countryMarkups';
 import { useVariantItems } from '@/hooks/useVariantItems';
 import { reducedRateUnavailable } from '@/services/project/projectCountry';
 import { countryName } from '@/utils/countries';
@@ -160,20 +162,22 @@ function KeyFigures() {
   const currency = useAppStore((s) => s.schedule.currency);
   const scopedItems = useVariantItems();
   const { totaalUren } = useHoursByGroup();
+  const showIndirect = useShowIndirectCosts(scopedItems);
   const figures = useMemo(() => {
     const totals = estimateTotals(scopedItems);
     const breakdown = getStaartBreakdown(scopedItems);
     // The same cost price as in the markups table: direct costs plus the markups that belong to it.
     const { markups, costPriceRows } = markupBlocks(scopedItems);
     return {
-      direct: breakdown.totaalKolommen,
+      // With indirect costs (#161) the direct costs are without them, as in the markups table.
+      direct: breakdown.totaalKolommen - (showIndirect ? indirectCostsInfo(scopedItems).amount : 0),
       costPrice: costPriceRows > 0
         ? breakdown.totaalKolommen + markups.slice(0, costPriceRows).reduce((s, i) => s + i.total, 0)
         : null,
       excl: totals.excl,
       incl: totals.hasVat ? totals.incl : null,
     };
-  }, [scopedItems]);
+  }, [scopedItems, showIndirect]);
 
   const money = (v: number) => formatMoneyKeepZero(v, currency);
   return (
@@ -420,6 +424,8 @@ const basisFor = (item: CostItem, flat: boolean): 'cumulatief' | 'kostprijs' | n
 
 type StaartRow =
   | { kind: 'lead'; key: string; label: string; total: number }
+  | { kind: 'indirect'; key: string; pct: number; base: number; total: number }
+  | { kind: 'indirectApply'; key: string; pct: number; differ: number }
   | { kind: 'subtotal'; key: string; label: string; total: number }
   | { kind: 'pct'; key: string; item: CostItem; markup?: boolean }
   | { kind: 'add'; key: string; inCostPrice: boolean }
@@ -457,6 +463,10 @@ function StaartFullScreen() {
 
   const lowRateMissing = !!noReducedRate;
   const scopedItems = useVariantItems();
+  const showIndirect = useShowIndirectCosts(scopedItems);
+  const setItems = useAppStore((s) => s.setItems);
+  const updateDocument = useAppStore((s) => s.updateDocument);
+  const activeDocumentId = useAppStore((s) => s.activeDocumentId);
   const rows = useMemo<StaartRow[]>(() => {
     const staartItems = scopedItems.filter(i => i.rowType.startsWith('staart_'));
     const kp = scopedItems
@@ -466,7 +476,17 @@ function StaartFullScreen() {
 
     if (staartItems.length > 0) {
       const out: StaartRow[] = [];
-      out.push({ kind: 'lead', key: 'direct', label: t('wpcalc.directCosts'), total: kp });
+      if (showIndirect) {
+        // Indirect costs (#161): a line in every item, so part of the direct costs above.
+        // Shown apart: direct costs, indirect costs, and the two together (the PEM in Spain).
+        const ci = indirectCostsInfo(scopedItems);
+        out.push({ kind: 'lead', key: 'direct', label: t('wpcalc.directCosts'), total: kp - ci.amount });
+        out.push({ kind: 'indirect', key: 'indirect', pct: ci.pct, base: kp - ci.amount, total: ci.amount });
+        if (ci.differ > 0) out.push({ kind: 'indirectApply', key: 'indirect-apply', pct: ci.pct, differ: ci.differ });
+        out.push({ kind: 'subtotal', key: 'withIndirect', label: t('wpcalc.withIndirectCosts'), total: kp });
+      } else {
+        out.push({ kind: 'lead', key: 'direct', label: t('wpcalc.directCosts'), total: kp });
+      }
 
       // The markups in the order they are calculated in, top to bottom (#189): first the ones
       // that belong to the cost price, then "Cost price", then the ones on top of it. Each
@@ -516,7 +536,7 @@ function StaartFullScreen() {
       }));
     }
     return [];
-  }, [scopedItems, schedule, t, lowRateMissing]);
+  }, [scopedItems, schedule, t, lowRateMissing, showIndirect]);
 
   const handlePercentageChange = (id: string, input: HTMLInputElement, current: number | null) => {
     // "5%" en "5 %" zijn hier gewoon 5: sinds de strikte getallezer (knownbug 18)
@@ -533,6 +553,20 @@ function StaartFullScreen() {
       updateItem(id, 'staartPercentage', num);
       updateItem(id, 'quantity', num);
     }
+  };
+
+  // Indirect costs (#161): one percentage, set as a line in every item of the estimate
+  // (all variants: each item has its own line).
+  const setIndirectCosts = (pct: number) => {
+    pushHistory(items, t('wpcalc.indirectCosts'));
+    setItems(applyIndirectCosts(items, pct));
+    if (activeDocumentId) updateDocument(activeDocumentId, { isModified: true });
+  };
+  const handleIndirectChange = (input: HTMLInputElement, current: number) => {
+    const num = parseLocaleNumber(input.value.trim().replace(/\s*%$/, '')) ?? NaN;
+    if (Math.abs(num - current) < 1e-9) return;
+    if (isNaN(num) || num < 0) { input.value = formatNumberForEdit(current) || '0'; return; }
+    setIndirectCosts(num);
   };
 
   // A new name for a markup (#189). Empty or unchanged: the old name stays.
@@ -763,6 +797,37 @@ function StaartFullScreen() {
           <tr key={r.key} className="hm-lead">
             <td colSpan={3}>{r.label}</td>
             <td className="hm-num">{formatCurrency(r.total) || dash}</td>
+          </tr>
+        );
+      case 'indirect':
+        return (
+          <tr key={r.key} className="hm-in">
+            <td><Name text={t('wpcalc.indirectCosts')} /></td>
+            <td className="hm-num">
+              <input
+                key={`ci-${r.pct}-${getNumberLocale()}`}
+                type="text"
+                className="oa-field oa-field--compact hm-input hm-input-pct"
+                data-indirect-costs=""
+                title={t('wpcalc.indirectCostsHint')}
+                aria-label={`${t('wpcalc.indirectCosts')} %`}
+                defaultValue={formatNumberForEdit(r.pct) || '0'}
+                onBlur={e => handleIndirectChange(e.target, r.pct)}
+                onKeyDown={onEnter(input => handleIndirectChange(input, r.pct))}
+              />
+            </td>
+            <td className="hm-num hm-muted">{r.total !== 0 ? formatCurrency(r.base) : ''}</td>
+            <td className="hm-num">{amount(r.total)}</td>
+          </tr>
+        );
+      case 'indirectApply':
+        return (
+          <tr key={r.key} className="hm-in hm-add">
+            <td colSpan={4}>
+              <button type="button" className="hm-add-button" data-indirect-apply="" onClick={() => setIndirectCosts(r.pct)}>
+                {t('wpcalc.indirectCostsApply', { count: r.differ, pct: formatNumberForEdit(r.pct) })}
+              </button>
+            </td>
           </tr>
         );
       case 'subtotal':
@@ -1017,5 +1082,17 @@ function StaartFullScreen() {
       </tbody>
     </table>
     </Panel>
+  );
+}
+
+/**
+ * The indirect costs (#161) have their own row in Spain and Mexico, and in any
+ * estimate whose items carry them (a BC3 import).
+ */
+function useShowIndirectCosts(scopedItems: CostItem[]): boolean {
+  const country = useAppStore((s) => s.schedule.country);
+  return useMemo(
+    () => hasCountryMarkups(country) || indirectCostsInfo(scopedItems).withLine > 0,
+    [country, scopedItems],
   );
 }

@@ -151,6 +151,10 @@
     "hiddenFiles_other": "{{count}} অন্য ফাইল (প্রাক্কলন নয়) লুকানো হয়েছে"
   },
   "wpcalc": {
+    "indirectCosts": "পরোক্ষ খরচ",
+    "withIndirectCosts": "প্রত্যক্ষ ও পরোক্ষ খরচ",
+    "indirectCostsHint": "সাইটের খরচ প্রত্যক্ষ খরচের শতাংশ হিসেবে, প্রতিটি আইটেমে একটি লাইন হিসেবে।",
+    "indirectCostsApply": "সব আইটেমে {{pct}} % প্রয়োগ করুন ({{count}}টি ভিন্ন)",
     "tabData": "ডেটা",
     "tabHours": "ঘণ্টা",
     "tabTail": "মার্কআপ",

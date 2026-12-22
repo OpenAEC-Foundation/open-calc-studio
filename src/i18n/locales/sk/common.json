@@ -153,6 +153,10 @@
     "hiddenFiles_many": "Skrytých {{count}} ďalšieho súboru (nie sú rozpočty)"
   },
   "wpcalc": {
+    "indirectCosts": "Nepriame náklady",
+    "withIndirectCosts": "Priame a nepriame náklady",
+    "indirectCostsHint": "Náklady staveniska ako percento priamych nákladov, ako riadok v každej položke.",
+    "indirectCostsApply": "Použiť {{pct}} % na všetky položky ({{count}} sa líši)",
     "tabData": "Údaje",
     "tabHours": "Hodiny",
     "tabTail": "Prirážky",

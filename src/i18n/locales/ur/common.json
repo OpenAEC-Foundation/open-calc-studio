@@ -151,6 +151,10 @@
     "hiddenFiles_other": "{{count}} اور فائلیں (تخمینے نہیں) چھپا دی گئیں"
   },
   "wpcalc": {
+    "indirectCosts": "بالواسطہ لاگت",
+    "withIndirectCosts": "براہ راست اور بالواسطہ لاگت",
+    "indirectCostsHint": "سائٹ کی لاگت براہ راست لاگت کے فیصد کے طور پر، ہر آئٹم میں ایک سطر کے طور پر۔",
+    "indirectCostsApply": "تمام آئٹمز پر {{pct}} % لاگو کریں ({{count}} مختلف)",
     "tabData": "ڈیٹا",
     "tabHours": "گھنٹے",
     "tabTail": "اضافے",
