@@ -7576,6 +7576,16 @@
                   }
                 ]
               },
+              "activeBranchId": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
               "measurementDecimals": {
                 "anyOf": [
                   {
