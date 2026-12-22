@@ -944,7 +944,10 @@
       "ifcxSchemaNewer": "Questo file usa una versione dello schema più recente di questa versione di Calc. Potresti non vedere tutto il contenuto.",
       "noImporter": "Nessun importatore trovato per i file .{{extension}}",
       "openFailed": "Impossibile aprire il file: {{error}}",
-      "reading": "Lettura di {{name}}…"
+      "reading": "Lettura di {{name}}…",
+      "ifcxNoEstimate": "Questo file non contiene ancora un preventivo. Ciò che crei viene salvato qui e tutto ciò che è già presente rimane.",
+      "ifcxNotKept": "Non salvato: andrebbero persi dati di altri software in questo file .ifcx. Usa Salva con nome e scegli .ifcCalc.",
+      "ifcxIncomplete": "Questo file IFCX è incompleto: contiene parti di un preventivo, ma non il preventivo stesso."
     },
     "summary": {
       "siteCosts": "Costi di cantiere",
@@ -1494,5 +1497,7 @@
     "default": "predefinito",
     "help": "I risultati delle righe e il totale vengono arrotondati a questo numero di decimali. I numeri che digiti restano come li hai scritti. Vale anche per la stampa e il BC3.",
     "undo": "Libretto delle misure: decimali"
-  }
+  },
+  "downloadExtract": "Scarica estratto (OpenAEC IFCX)",
+  "downloadExtractHint": "Solo le voci con prezzo e i loro costi diretti, per altri programmi. Salva come .ifcx per l’intero progetto."
 }

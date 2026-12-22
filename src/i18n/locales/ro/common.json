@@ -945,7 +945,10 @@
       "ifcxSchemaNewer": "Acest fișier folosește o versiune de schemă mai nouă decât această versiune Calc. Este posibil să nu vedeți tot conținutul.",
       "noImporter": "Nu s-a găsit niciun importator pentru fișierele .{{extension}}",
       "openFailed": "Fișierul nu poate fi deschis: {{error}}",
-      "reading": "Se citește {{name}}…"
+      "reading": "Se citește {{name}}…",
+      "ifcxNoEstimate": "Acest fișier nu conține încă un deviz. Ce creați se salvează în el, iar tot ce există deja în fișier rămâne.",
+      "ifcxNotKept": "Nesalvat: s-ar pierde date ale altor programe din acest fișier .ifcx. Folosiți Salvare ca și alegeți .ifcCalc.",
+      "ifcxIncomplete": "Acest fișier IFCX este incomplet: conține părți dintr-un deviz, dar nu și devizul propriu-zis."
     },
     "summary": {
       "siteCosts": "Cheltuieli de șantier",
@@ -1496,5 +1499,7 @@
     "default": "implicit",
     "help": "Rezultatele rândurilor și totalul se rotunjesc la acest număr de zecimale. Numerele pe care le tastați rămân cum le-ați scris. Se aplică și la tipărire și la BC3.",
     "undo": "Antemăsurătoare: zecimale"
-  }
+  },
+  "downloadExtract": "Descarcă extras (OpenAEC IFCX)",
+  "downloadExtractHint": "Doar articolele cu preț și costurile lor directe, pentru alte programe. Salvați ca .ifcx pentru întregul proiect."
 }

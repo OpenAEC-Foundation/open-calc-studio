@@ -944,7 +944,10 @@
       "ifcxSchemaNewer": "Este ficheiro usa uma versão de esquema mais recente do que esta versão do Calc. Poderá não ver todo o conteúdo.",
       "noImporter": "Nenhum importador encontrado para ficheiros .{{extension}}",
       "openFailed": "Não é possível abrir o ficheiro: {{error}}",
-      "reading": "A ler {{name}}…"
+      "reading": "A ler {{name}}…",
+      "ifcxNoEstimate": "Este ficheiro ainda não contém nenhum orçamento. O que criar será guardado nele e tudo o que já contém mantém-se.",
+      "ifcxNotKept": "Não guardado: perder-se-iam dados de outros programas neste ficheiro .ifcx. Use Guardar como e escolha .ifcCalc.",
+      "ifcxIncomplete": "Este ficheiro IFCX está incompleto: contém partes de um orçamento, mas não o orçamento em si."
     },
     "summary": {
       "siteCosts": "Custos de estaleiro",
@@ -1494,5 +1497,7 @@
     "default": "predefinição",
     "help": "Os resultados das linhas e o total são arredondados a este número de casas decimais. Os números que escreve ficam tal como os escreveu. Aplica-se também à impressão e ao BC3.",
     "undo": "Mapa de medições: casas decimais"
-  }
+  },
+  "downloadExtract": "Transferir extrato (OpenAEC IFCX)",
+  "downloadExtractHint": "Apenas os artigos com preço e os seus custos diretos, para outros programas. Guarde como .ifcx para o projeto completo."
 }

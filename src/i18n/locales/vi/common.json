@@ -944,7 +944,10 @@
       "ifcxSchemaNewer": "Tệp này dùng phiên bản lược đồ mới hơn phiên bản Calc này. Có thể bạn sẽ không thấy toàn bộ nội dung.",
       "noImporter": "Không tìm thấy trình nhập cho tệp .{{extension}}",
       "openFailed": "Không mở được tệp: {{error}}",
-      "reading": "Đang đọc {{name}}…"
+      "reading": "Đang đọc {{name}}…",
+      "ifcxNoEstimate": "Tệp này chưa có dự toán. Những gì bạn tạo sẽ được lưu vào tệp, và mọi thứ đã có trong tệp vẫn được giữ lại.",
+      "ifcxNotKept": "Chưa lưu: dữ liệu của phần mềm khác trong tệp .ifcx này sẽ bị mất. Hãy dùng Lưu thành và chọn .ifcCalc.",
+      "ifcxIncomplete": "Tệp IFCX này không đầy đủ: có các phần của một dự toán nhưng không có chính dự toán."
     },
     "summary": {
       "siteCosts": "Chi phí công trường",
@@ -1493,5 +1496,7 @@
     "default": "mặc định",
     "help": "Kết quả từng dòng và tổng được làm tròn đến số chữ số thập phân này. Số bạn tự nhập giữ nguyên như đã nhập. Áp dụng cả cho bản in và BC3.",
     "undo": "Bảng đo bóc khối lượng: số chữ số thập phân"
-  }
+  },
+  "downloadExtract": "Tải bản trích (OpenAEC IFCX)",
+  "downloadExtractHint": "Chỉ gồm các mục có giá với chi phí trực tiếp, dùng cho chương trình khác. Lưu thành .ifcx để có toàn bộ dự án."
 }

@@ -81,6 +81,7 @@ import "./styles/globals.css";
 import "./styles/blueprint/openaec-tokens.css";
 import "./styles/blueprint/openaec-fonts.css";
 import "./styles/blueprint/openaec-components.css";
+import { showImportWarnings } from "./components/common/ImportWarningsDialog";
 import "./styles/blueprintBridge.css";
 import "./components/layout/WorkspaceShell.css";
 
@@ -295,11 +296,11 @@ function App() {
       const filePath = decodeURIComponent(fileParam);
       (async () => {
         try {
-          const { readTextFile } = await import('@tauri-apps/plugin-fs');
-          const content = await readTextFile(filePath);
+          const { readProjectText } = await import('@/services/file/nativeFileService');
+          const content = await readProjectText(filePath);
           const fileName = fileNameFromPath(filePath) || 'Begroting';
           if (!await confirmIfcxSchema(content, filePath.split(/[\\/]/).pop() || fileName)) return;
-          openProjectJson(content, fileName, filePath);
+          openProjectJson(content, fileName, filePath, (result) => showImportWarnings(result, fileName));
         } catch (err) {
           console.error('[App] Failed to auto-open file from query param:', err);
         }

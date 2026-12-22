@@ -133,7 +133,8 @@ export async function executeDesktopCommand(action: string, params: Record<strin
   if (action === 'getProject') {
     const p = JSON.parse(serializeProject(store.schedule, store.items, store.companyInfo, {sheets:store.subSheets,activeSheetId:store.activeSubSheetId}, store.offerte, store.snapshots));
     p.resourceLibrary = libraryForFile(store.resourceLibrary);
-    return p;
+    const ifcxSource = store.documents.find(d => d.id === store.activeDocumentId)?.ifcxSource;
+    return ifcxSource ? { ...p, ifcxSource } : p;
   }
   if (action === 'openProject') {
     if (typeof params.json !== 'string') throw new Error('json is required');

@@ -944,7 +944,10 @@
       "ifcxSchemaNewer": "Fail ini menggunakan versi skema yang lebih baharu daripada versi Calc ini. Mungkin tidak semua kandungannya kelihatan.",
       "noImporter": "Tiada pengimport ditemui untuk fail .{{extension}}",
       "openFailed": "Tidak dapat membuka fail: {{error}}",
-      "reading": "Membaca {{name}}…"
+      "reading": "Membaca {{name}}…",
+      "ifcxNoEstimate": "Belum ada anggaran dalam fail ini. Apa yang anda buat disimpan di dalamnya, dan semua yang sudah ada dalam fail kekal.",
+      "ifcxNotKept": "Tidak disimpan: data perisian lain dalam fail .ifcx ini akan hilang. Gunakan Simpan sebagai dan pilih .ifcCalc.",
+      "ifcxIncomplete": "Fail IFCX ini tidak lengkap: ia mengandungi bahagian anggaran, tetapi bukan anggaran itu sendiri."
     },
     "summary": {
       "siteCosts": "Kos tapak",
@@ -1493,5 +1496,7 @@
     "default": "lalai",
     "help": "Hasil baris dan jumlah dibundarkan kepada bilangan tempat perpuluhan ini. Nombor yang anda taip kekal seperti ditaip. Juga terpakai pada cetakan dan BC3.",
     "undo": "Buku ukuran: tempat perpuluhan"
-  }
+  },
+  "downloadExtract": "Muat turun ringkasan (OpenAEC IFCX)",
+  "downloadExtractHint": "Hanya item berharga dengan kos langsungnya, untuk program lain. Simpan sebagai .ifcx untuk seluruh projek."
 }

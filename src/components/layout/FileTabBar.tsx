@@ -126,7 +126,8 @@ export const FileTabBar: React.FC = () => {
         const schedule = active ? store.schedule : doc.schedule;
         const scheduleWithProjectInfo = { ...schedule, projectInfo: context?.projectInfo ?? schedule.projectInfo };
         const json = serializeProject(scheduleWithProjectInfo, active ? store.items : doc.items, context?.companyInfo, context?.subSheets, context?.offerte, context?.snapshots);
-        await writeTextFile(filePath, json);
+        const { fileContentFor, withIfcxSource } = await import('@/services/ifcx/ifcxFile');
+        await writeTextFile(filePath, fileContentFor(filePath, withIfcxSource(json, doc.ifcxSource)));
       } catch (err) {
         console.error('[FileTabBar] Failed to save temp file:', err);
         return;

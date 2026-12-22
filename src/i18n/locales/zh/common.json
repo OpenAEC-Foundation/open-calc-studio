@@ -944,7 +944,10 @@
       "ifcxSchemaNewer": "此文件使用的架构版本比此版本的 Calc 更新。您可能无法看到全部内容。",
       "noImporter": "未找到 .{{extension}} 文件的导入器",
       "openFailed": "无法打开文件：{{error}}",
-      "reading": "正在读取 {{name}}…"
+      "reading": "正在读取 {{name}}…",
+      "ifcxNoEstimate": "此文件中还没有预算。您创建的内容将保存在其中，文件中已有的内容全部保留。",
+      "ifcxNotKept": "未保存：此 .ifcx 文件中其他软件的数据将会丢失。请使用“另存为”并选择 .ifcCalc。",
+      "ifcxIncomplete": "此 IFCX 文件不完整：包含预算的部分内容，但没有预算本身。"
     },
     "summary": {
       "siteCosts": "现场费用",
@@ -1493,5 +1496,7 @@
     "default": "默认",
     "help": "各行结果和合计按此小数位数四舍五入。您输入的数字保持原样。也适用于打印和 BC3。",
     "undo": "工程量计算书: 小数位数"
-  }
+  },
+  "downloadExtract": "下载摘录 (OpenAEC IFCX)",
+  "downloadExtractHint": "仅包含有价格的项目及其直接成本，供其他程序使用。要保存整个项目，请另存为 .ifcx。"
 }

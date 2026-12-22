@@ -98,6 +98,12 @@ open uitwisselformaten:
   Een ouder `.ifcx`-bestand met de inhoud van een `.ifcCalc` blijft leesbaar en
   wordt bij opslaan IFCX.
 
+Komt een begroting uit een `.ifcx` waar ook gegevens van andere software in staan, dan
+bevat het `.ifcCalc`-bestand het optionele veld `ifcxSource`: `text` is de tekst van dat
+`.ifcx`-bestand en `base` wat Calc er bij het openen van zou schrijven. Zo staan die
+gegevens er weer als je de begroting later als `.ifcx` opslaat. Wie het formaat zelf leest
+kan het veld overslaan; wie het zelf schrijft laat het staan of laat het weg.
+
 Velden zonder IFC-equivalent (spreadsheetbladen, offerteteksten,
 bedrijfslogo's) staan niet in de IFC 4x3-export; die is een
 kostenstructuur-uitwisseling, geen volledige projectbackup.

@@ -7,7 +7,7 @@ import { isCalcIfcx } from '@/services/ifcx/readProject';
  */
 export function isIfcxExchangeJson(text: string): boolean {
   try {
-    const value = JSON.parse(text);
+    const value = JSON.parse(text.startsWith('\uFEFF') ? text.slice(1) : text);
     return !!value && Array.isArray(value.data) && !Array.isArray(value.items) && !isCalcIfcx(value.data);
   } catch { return false; }
 }

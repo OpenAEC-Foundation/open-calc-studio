@@ -3,7 +3,8 @@
  * and applies mutations to the Zustand store so the UI updates live.
  */
 import { useAppStore } from '@/state/appStore';
-import type { CostItem, CostSchedule, ResourceLibraryItem } from '@/types/costModel';
+import type { CostItem, CostSchedule, IfcxSource, ResourceLibraryItem } from '@/types/costModel';
+import { keepIfcxSource } from '@/services/file/openProject';
 import { createDefaultSchedule } from '@/data/defaultBudget';
 import i18next from 'i18next';
 import { newEstimatePriceCountry } from '@/services/pricing/priceLibraries';
@@ -137,6 +138,9 @@ function handleMutation(mutation: McpMutation) {
         }
         store.setItems(data.items as CostItem[]);
         store.recalculate();
+        const source = data.ifcxSource as IfcxSource | undefined;
+        const id = useAppStore.getState().activeDocumentId;
+        if (source && id) keepIfcxSource(id, { text: source.text });
       }
       break;
 

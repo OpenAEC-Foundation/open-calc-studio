@@ -5,9 +5,9 @@ import { registerCalcTools } from './calcTools';
 import { registerRecipeTools } from './recipeTools';
 import { importIfcx } from '../../src/services/importers/ifcxImporter';
 import { generateOpenaecIfcx } from '../../src/services/ifc/openaecIfcxGenerator';
-import type { ProjectFile as AppProjectFile } from '../../src/types/costModel';
+import type { IfcxSource, ProjectFile as AppProjectFile } from '../../src/types/costModel';
 import { generateIfcGuid } from '../../src/services/ifc/ifcHelpers';
-import { canSaveInPlace, fileContentFor } from '../../src/services/ifcx/ifcxFile';
+import { assertComplete, baseOf, canAddEstimateTo, canSaveInPlace, fileToWrite, withIfcxSource } from '../../src/services/ifcx/ifcxFile';
 import { serializeIfcx } from '../../src/services/ifcx/writeProject';
 import { isIfcxExchangeJson } from '../../src/services/importers/ifcxDetection';
 // De shebang + createRequire-shim worden door build.mjs (esbuild-banner) aan de bundle toegevoegd.
@@ -167,6 +167,8 @@ interface ProjectFile {
   resourceLibrary?: unknown[]; companyInfo: CompanyInfo;
   subSheets?: unknown[]; spreadsheets?: unknown; offerte?: unknown; snapshots?: unknown[];
   brandSlug?: string; createdAt: string; modifiedAt: string;
+  /** The opened .ifcx, so data of other software in it stays on save. */
+  ifcxSource?: IfcxSource;
 }
 
 const NATIVE_BUDGET_EXTENSIONS = new Set(['.ifccalc', '.ocs', '.json', '.ifcx']);
@@ -912,12 +914,17 @@ function createServer() {
 async function loadProjectFile(filePath: string): Promise<{ project: ProjectFile; warnings: string[]; imported?: boolean }> {
   const ext = extname(filePath).toLowerCase();
   if (['.ifcx', '.json'].includes(ext) && isIfcxExchangeJson(readFileSync(filePath, 'utf8'))) {
-    const imported = importIfcx(readFileSync(filePath, 'utf8'));
+    const text = readFileSync(filePath, 'utf8');
+    assertComplete(text);
+    const imported = importIfcx(text);
+    // The estimate is added to the file of the other tool; only old Calc exports are a plain import.
+    const extend = canAddEstimateTo(text);
     const now = new Date().toISOString();
-    return { imported: true, warnings: imported.warnings, project: {
+    return { imported: !extend || !canSaveInPlace(filePath, text), warnings: imported.warnings, project: {
       version: FILE_FORMAT_VERSION, schedule: { ...defaultSchedule(), ...imported.schedule },
       items: imported.items, companyInfo: emptyCompanyInfo(), resourceLibrary: [],
       spreadsheets: { sheets: [], activeSheetId: null }, createdAt: now, modifiedAt: now,
+      ...(extend ? { ifcxSource: { text } } : {}),
     } };
   }
   if (ext === '.xtb') return { project: await loadXtbProject(filePath), warnings: [] };
@@ -955,7 +962,7 @@ async function loadProjectFile(filePath: string): Promise<{ project: ProjectFile
   if (!NATIVE_BUDGET_EXTENSIONS.has(ext)) throw new Error(`Niet-ondersteund begrotingsformaat: ${ext || '(geen extensie)'}`);
   // Native JSON (.ifcCalc, .ocs, .json, .ifcx)
   const content = readFileSync(filePath, 'utf-8');
-  // An IFCX file with additions from another tool: read it, but never save over it.
+  // IFCX under another name (.json) would change format when saved, so it opens without a path.
   return { project: deserializeProject(content), warnings: [], imported: !canSaveInPlace(filePath, content) };
 }
 
@@ -1044,13 +1051,15 @@ server.tool("open_budget", "Open a budget file and load it into memory. Supports
     const items = recalculateItems(project.items, effectiveTarieven(project.schedule), project.schedule?.priceRounding, project.schedule?.measurementDecimals);
     const nativePath = !imported && NATIVE_BUDGET_EXTENSIONS.has(extname(p).toLowerCase()) ? p : '';
     currentBudget = { filePath: nativePath, project, items, schedule: project.schedule };
+    const source = project.ifcxSource;
+    if (source) project.ifcxSource = { text: source.text, base: source.base ?? baseOf(JSON.stringify(currentProjectFile()), source.text) };
 
     const bd = getStaartBreakdown(items);
     const chapters = items.filter(i => i.parentId === null && i.rowType === 'chapter')
       .map(c => ({ nr: c.nr, code: c.code, description: c.description, total: c.total }));
 
     // Push full budget to Tauri app
-    sendBridgeMutation("open_budget", { schedule: project.schedule, items, fileName: project.schedule.name || project.schedule.projectName || basename(p), filePath: nativePath || null });
+    sendBridgeMutation("open_budget", { schedule: project.schedule, items, fileName: project.schedule.name || project.schedule.projectName || basename(p), filePath: nativePath || null, ifcxSource: project.ifcxSource && { text: project.ifcxSource.text } });
 
     return ok({
       success: true, filePath: p,
@@ -1340,8 +1349,9 @@ server.tool("save_budget", "Save the complete current budget to a native file (.
     if (!NATIVE_BUDGET_EXTENSIONS.has(extname(out).toLowerCase())) {
       throw new Error('save_budget schrijft uitsluitend .ifcCalc, .ocs, .json of .ifcx. Kies een nieuw native bestandspad.');
     }
-    const json = fileContentFor(out, JSON.stringify(currentProjectFile(), null, 2));
+    const { content: json, ifcxSource } = fileToWrite(out, withIfcxSource(JSON.stringify(currentProjectFile(), null, 2), b.project.ifcxSource));
     writeFileSync(out, json, 'utf-8');
+    if (ifcxSource) b.project.ifcxSource = ifcxSource;
     b.filePath = out;
     return ok({ success: true, filePath: out, size: json.length });
   } catch (e: unknown) { return err((e as Error).message); }

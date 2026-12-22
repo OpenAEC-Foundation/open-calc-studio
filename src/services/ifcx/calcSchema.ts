@@ -763,4 +763,4 @@ type Complete<Missing extends never> = Missing;
 export type CheckItem = Complete<Exclude<keyof CostItem, KeysOf<typeof ITEM_ATTRIBUTES> | ItemElsewhere>>;
 export type CheckSchedule = Complete<Exclude<keyof CostSchedule, KeysOf<typeof SCHEDULE_ATTRIBUTES> | KeysOf<typeof PROJECT_ATTRIBUTES> | ScheduleElsewhere>>;
 export type CheckFile = Complete<Exclude<keyof ProjectFile,
-  KeysOf<typeof DOCUMENT_ATTRIBUTES> | 'schedule' | 'items' | 'companyInfo' | 'subSheets' | 'spreadsheets' | 'offerte' | 'snapshots'>>;
+  KeysOf<typeof DOCUMENT_ATTRIBUTES> | 'schedule' | 'items' | 'companyInfo' | 'subSheets' | 'spreadsheets' | 'offerte' | 'snapshots' | 'ifcxSource'>>;

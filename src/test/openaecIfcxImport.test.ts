@@ -21,14 +21,14 @@ function fixture() {
 function read(doc = fixture()) { return importIfcx(JSON.stringify(doc)); }
 
 describe('shared OpenAEC IFCX estimate import', () => {
-  it('is available through the library import API and the full project opener, without retaining an overwrite path', async () => {
+  it('is available through the library import API and the full project opener, and is saved back into the same file', async () => {
     const text = JSON.stringify(fixture());
     const result = await importBudget(new TextEncoder().encode(text).buffer, 'walls.ifcx');
     expect(result.items[0].id).toBe('/estimates/walls');
     const initial = useAppStore.getState();
     try {
       const id = openProjectJson(text, 'walls', '/original/walls.ifcx');
-      expect(useAppStore.getState().documents.find(d => d.id === id)?.filePath).toBeNull();
+      expect(useAppStore.getState().documents.find(d => d.id === id)?.filePath).toBe('/original/walls.ifcx');
       expect(useAppStore.getState().items[0].quantityOrigin?.sources).toHaveLength(3);
     } finally { useAppStore.setState(initial, true); }
   });

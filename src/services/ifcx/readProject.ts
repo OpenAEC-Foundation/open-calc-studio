@@ -5,7 +5,7 @@ import { composeIfcx, ifcxClassOf, type ComposedIfcxNode } from '@/services/ifc/
 import type { RefKind, Refs } from './codec';
 import {
   COMPANY, DESCRIPTION_KEY, DOCUMENT_ATTRIBUTES, EXCHANGE_SOURCE, IFC_GUID_KEY, ITEM_ATTRIBUTES, ITEM_KEY, NAME_KEY, PRICE_KEY, priceFields,
-  PDF_SOURCE, PROJECT_ATTRIBUTES, QUOTATION, SCHEDULE_ATTRIBUTES, SCHEDULE_KEY, SNAPSHOT, SPREADSHEET, TAKEOFF_MODEL,
+  PDF_SOURCE, PROJECT_ATTRIBUTES, QUOTATION, SCHEDULE_ATTRIBUTES, SCHEDULE_KEY, SNAPSHOT, SPREADSHEET, TAKEOFF_MODEL, calcSchemas,
 } from './calcSchema';
 import { IFCX_LAYOUT } from './schemaVersion';
 
@@ -109,6 +109,12 @@ function readEstimate(holder: Node, refs: Refs): { schedule: CostSchedule; items
 /** Staat er een Calc-project in deze IFCX-data (in de vorm van `writeProject.ts`)? */
 export const isCalcIfcx = (data: unknown): boolean =>
   Array.isArray(data) && data.some((node) => !!node && typeof node === 'object' && SCHEDULE_KEY in ((node as Node).attributes ?? {}));
+
+const OWN_KEYS = new Set(Object.keys(calcSchemas()).filter((key) => key.startsWith('openaec::calc::')));
+/** Een attribuut dat alleen Calc schrijft. `openaec::calc::…` is ruimer: ook het rekenblad van de Blueprint heet zo. */
+export const isCalcKey = (key: string): boolean => OWN_KEYS.has(key);
+export const isCalcNode = (node: unknown): boolean =>
+  !!node && typeof node === 'object' && Object.keys((node as Node).attributes ?? {}).some(isCalcKey);
 
 /** `null` als het geen Calc-project in IFCX is; dan is het een ander IFCX-profiel of een gewoon bestand. */
 export const ifcxToProject = (json: string): ProjectFile | null => calcIfcxToProject(JSON.parse(json));

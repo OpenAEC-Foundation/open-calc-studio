@@ -60,10 +60,17 @@ export function ifcxEnvelope(id: string, description: string, timestamp: string)
 /** Deelt unieke paden uit, zonder `/`: die leest IFC5 als verwijzing in een andere knoop (#136). */
 class Paths {
   private used = new Set<string>();
-  take(preferred: string): string {
+  constructor(private opened: OpenedPaths | undefined) {}
+  /** `item`: een regel die uit het geopende bestand kwam, houdt zijn eigen knoop. */
+  take(preferred: string, item = false): string {
+    if (this.opened && !this.used.has(preferred) && (item ? this.opened.all : this.opened.calc).has(preferred)) {
+      this.used.add(preferred);
+      return preferred;
+    }
     const base = preferred.replace(/[^A-Za-z0-9_\-.:$]+/g, '-').replace(/^-+|-+$/g, '') || 'node';
     let path = base;
-    for (let n = 2; this.used.has(path); n++) path = `${base}-${n}`;
+    const taken = () => this.used.has(path) || (!!this.opened?.all.has(path) && !this.opened.calc.has(path));
+    for (let n = 2; taken(); n++) path = `${base}-${n}`;
     this.used.add(path);
     return path;
   }
@@ -96,15 +103,19 @@ class Names {
 const withChildren = (path: string, attributes: Record<string, unknown>, names: Names): IfcxNode =>
   (names.children.length > 0 ? { path, children: Object.fromEntries(names.children), attributes } : { path, attributes });
 
+/** De paden in het bestand dat open is (#235): Calc gebruikt zijn eigen knopen opnieuw en blijft van die van anderen af. */
+export interface OpenedPaths { all: ReadonlySet<string>; calc: ReadonlySet<string> }
+
 export interface IfcxWriteOptions {
+  opened?: OpenedPaths;
   /** Verzamelt velden uit het project die niet in het schema staan (voor tests). */
   unmapped?: Set<string>;
 }
 
 class Writer {
   readonly data: IfcxNode[] = [];
-  readonly paths = new Paths();
-  constructor(readonly unmapped: Set<string> | undefined) {}
+  readonly paths: Paths;
+  constructor(readonly unmapped: Set<string> | undefined, opened?: OpenedPaths) { this.paths = new Paths(opened); }
 
   /**
    * De regels als boom onder `names`. Zonder `estimates` (een momentopname of brongegevens)
@@ -113,7 +124,7 @@ class Writer {
   items(items: CostItem[], prefix: string, names: Names, scope: Scope, decimals: number, estimates?: Map<string, SharedEstimate>) {
     const paths = new Map<CostItem, string>();
     for (const item of items) {
-      const path = this.paths.take(prefix + item.id);
+      const path = this.paths.take(prefix + item.id, true);
       paths.set(item, path);
       scope.set('item', item.id, path);
     }
@@ -260,7 +271,7 @@ function totalsOf(schedule: CostSchedule, items: CostItem[]) {
 
 export function projectToIfcx(project: ProjectFile, options: IfcxWriteOptions = {}): IfcxDocument {
   const { schedule } = project;
-  const writer = new Writer(options.unmapped);
+  const writer = new Writer(options.unmapped, options.opened);
   const scope = new Scope(options.unmapped);
   const projectPath = writer.paths.take(`${schedule.id || 'schedule'}-project`);
   const sheets = project.spreadsheets?.sheets ?? project.subSheets ?? [];

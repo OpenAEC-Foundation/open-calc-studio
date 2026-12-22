@@ -944,7 +944,10 @@
       "ifcxSchemaNewer": "Denne filen bruker en nyere skjemaversjon enn denne versjonen av Calc. Du ser kanskje ikke alt innholdet.",
       "noImporter": "Fant ingen importmodul for .{{extension}}-filer",
       "openFailed": "Kan ikke åpne filen: {{error}}",
-      "reading": "Leser inn {{name}}…"
+      "reading": "Leser inn {{name}}…",
+      "ifcxNoEstimate": "Det er ikke noe kostnadsoverslag i denne filen ennå. Det du lager, lagres i den, og alt som allerede er i filen, blir værende.",
+      "ifcxNotKept": "Ikke lagret: data fra annen programvare i denne .ifcx-filen ville gått tapt. Bruk Lagre som og velg .ifcCalc.",
+      "ifcxIncomplete": "Denne IFCX-filen er ufullstendig: Den inneholder deler av et kostnadsoverslag, men ikke selve overslaget."
     },
     "summary": {
       "siteCosts": "Rigg og drift",
@@ -1493,5 +1496,7 @@
     "default": "standard",
     "help": "Linjeresultater og summen avrundes til så mange desimaler. Tall du skriver selv, blir stående slik du skrev dem. Gjelder også utskriften og BC3.",
     "undo": "Målebok: desimaler"
-  }
+  },
+  "downloadExtract": "Last ned utdrag (OpenAEC IFCX)",
+  "downloadExtractHint": "Bare de prissatte postene med direkte kostnader, for andre programmer. Lagre som .ifcx for hele prosjektet."
 }

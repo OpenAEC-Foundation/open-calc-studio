@@ -944,7 +944,10 @@
       "ifcxSchemaNewer": "Bu dosya, bu Calc sürümünden daha yeni bir şema sürümü kullanıyor. İçeriğin tamamını göremeyebilirsiniz.",
       "noImporter": ".{{extension}} dosyaları için içe aktarıcı bulunamadı",
       "openFailed": "Dosya açılamıyor: {{error}}",
-      "reading": "{{name}} okunuyor…"
+      "reading": "{{name}} okunuyor…",
+      "ifcxNoEstimate": "Bu dosyada henüz bir keşif yok. Hazırladığınız keşif bu dosyaya kaydedilir ve dosyada bulunan her şey kalır.",
+      "ifcxNotKept": "Kaydedilmedi: bu .ifcx dosyasındaki diğer yazılımlara ait veriler kaybolurdu. Farklı kaydet’i kullanın ve .ifcCalc seçin.",
+      "ifcxIncomplete": "Bu IFCX dosyası eksik: bir keşfin bölümlerini içeriyor, ancak keşfin kendisini içermiyor."
     },
     "summary": {
       "siteCosts": "Şantiye giderleri",
@@ -1493,5 +1496,7 @@
     "default": "varsayılan",
     "help": "Satır sonuçları ve toplam bu kadar ondalık basamağa yuvarlanır. Kendi yazdığınız sayılar yazdığınız gibi kalır. Çıktı ve BC3 için de geçerlidir.",
     "undo": "Metraj cetveli: ondalık basamak"
-  }
+  },
+  "downloadExtract": "Özeti indir (OpenAEC IFCX)",
+  "downloadExtractHint": "Yalnızca fiyatlandırılmış pozlar ve doğrudan maliyetleri, diğer programlar için. Projenin tamamı için .ifcx olarak kaydedin."
 }

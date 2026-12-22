@@ -125,10 +125,10 @@ function formatVersionBefore(version: string, target: string): boolean {
 }
 
 export function deserializeProject(json: string): ProjectFile {
-  const parsed = JSON.parse(json);
+  const parsed = JSON.parse(json.startsWith('\uFEFF') ? json.slice(1) : json);
   // Een compleet project in IFCX (.ifcx) wordt eerst vertaald en komt hier dan nog eens langs.
   const fromIfcx = calcIfcxToProject(parsed);
-  if (fromIfcx) return fromIfcx;
+  if (fromIfcx) return { ...fromIfcx, ifcxSource: { text: json } };
   if (!parsed.schedule || !Array.isArray(parsed.items)) {
     throw new Error('Invalid file format');
   }

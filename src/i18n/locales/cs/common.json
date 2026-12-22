@@ -946,7 +946,10 @@
       "ifcxSchemaNewer": "Tento soubor používá novější verzi schématu než tato verze Calc. Je možné, že neuvidíte celý obsah.",
       "noImporter": "Pro soubory .{{extension}} nebyl nalezen žádný importér",
       "openFailed": "Soubor nelze otevřít: {{error}}",
-      "reading": "Načítání {{name}}…"
+      "reading": "Načítání {{name}}…",
+      "ifcxNoEstimate": "V tomto souboru zatím není žádný rozpočet. Co vytvoříte, uloží se do něj a vše, co v něm už je, zůstane.",
+      "ifcxNotKept": "Neuloženo: data jiného softwaru v tomto souboru .ifcx by se ztratila. Použijte Uložit jako a zvolte .ifcCalc.",
+      "ifcxIncomplete": "Tento soubor IFCX je neúplný: obsahuje části rozpočtu, ale ne samotný rozpočet."
     },
     "summary": {
       "siteCosts": "Náklady stavby",
@@ -1499,5 +1502,7 @@
     "default": "výchozí",
     "help": "Výsledky řádků a součet se zaokrouhlují na tento počet desetinných míst. Čísla, která zadáte, zůstanou, jak jste je zadali. Platí i pro tisk a BC3.",
     "undo": "Výkaz výměr: desetinná místa"
-  }
+  },
+  "downloadExtract": "Stáhnout výtah (OpenAEC IFCX)",
+  "downloadExtractHint": "Pouze oceněné položky s přímými náklady, pro jiné programy. Celý projekt uložíte jako .ifcx."
 }

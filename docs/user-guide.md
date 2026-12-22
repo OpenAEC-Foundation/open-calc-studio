@@ -663,7 +663,7 @@ The header above the grid shows whether the estimate is saved: **Unsaved changes
 
 Estimates are saved as `.ifcCalc` files. **Open** also reads `.ifcx` and older `.ocs` files, plus the import formats.
 
-To pass the estimate on to other OpenAEC programs, use **Save as** and choose the file type **IFCX (IFC5)** (`.ifcx`). It holds the whole project, and the program opens it again with everything in it. If another program added something to that file, it opens as a new estimate, so **Save** does not wipe those additions. In **Recent files**, an `.ifcx` file shows the version of its IFCX schema; the version the program itself uses is under **File › About**. If a file was made with a newer version, the program first asks whether you still want to open it.
+To pass the estimate on to other OpenAEC programs, use **Save as** and choose the file type **IFCX (IFC5)** (`.ifcx`). It holds the whole project, and the program opens it again with everything in it. If another program put something in that file, **Save** keeps it: the program only changes what you changed. If an `.ifcx` file from another program holds no estimate yet, a message says so and your estimate is saved next to the rest in the same file. In **Recent files**, an `.ifcx` file shows the version of its IFCX schema; the version the program itself uses is under **File › About**. If a file was made with a newer version, the program first asks whether you still want to open it.
 
 An estimate that came from another file, such as Excel or an exchange format, is never written back into that file. **Save** then asks for a new name and saves an `.ifcCalc` file.
 
@@ -976,7 +976,7 @@ To see later where the quantity came from, read [Where a quantity comes from](#w
 
 ### The IFC data view
 
-**IFC data** shows something different: your own estimate written out as an IFC cost schedule. Under **Structure** you see the objects of the estimate; under **IFC code** you see the same estimate as IFC 4x3 text and as IfcX. Use **Download .ifc**, **Download** or **Copy** to hand that data to someone who works with IFC. You do not need this view to estimate.
+**IFC data** shows something different: your own estimate written out as an IFC cost schedule. Under **Structure** you see the objects of the estimate; under **IFC code** you see the same estimate as IFC 4x3 text and as IfcX. Use **Download .ifc**, **Download** or **Copy** to hand that data to someone who works with IFC. **Download extract (OpenAEC IFCX)** holds only the priced items with their direct costs. You do not need this view to estimate.
 
 ## Measuring on a PDF drawing
 

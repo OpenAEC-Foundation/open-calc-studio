@@ -5,7 +5,7 @@ import { mergeResourceLibraries } from './documentSnapshot';
 import { getSiteHost, hostRecentPath, type HostVersion } from './siteHost';
 import { openImportResult, openProjectJson } from './openProject';
 import { spreadsheetsData } from './documentSnapshot';
-import { isIfcxExchangeJson } from '@/services/importers/ifcxDetection';
+import { fileContentFor, withIfcxSource } from '@/services/ifcx/ifcxFile';
 
 function remember(id: string, name: string) {
   localStore.setItem('ocs-host-name:' + id, name);
@@ -25,22 +25,22 @@ export async function openHostedFile(id: string, version?: HostVersion): Promise
   // Other formats open as a new estimate: their first save creates a native file beside the source, never over it.
   if (!/\.ifccalc$/i.test(file.name)) {
     const baseName = file.name.replace(/\.[^.]+$/, '');
-    if (/\.(ocs|ifcx|json)$/i.test(file.name) && !isIfcxExchangeJson(new TextDecoder().decode(file.bytes))) {
-      openProjectJson(new TextDecoder().decode(file.bytes), baseName);
+    const { showImportWarnings } = await import('@/components/common/ImportWarningsDialog');
+    if (/\.(ocs|ifcx|json)$/i.test(file.name)) {
+      openProjectJson(new TextDecoder('utf-8', { ignoreBOM: true }).decode(file.bytes), baseName, null, (result) => showImportWarnings(result, file.name));
     } else {
       const bytes = file.bytes instanceof Uint8Array ? file.bytes : new Uint8Array(file.bytes);
       const { importBudget } = await import('@/lib/importers');
       const result = await importBudget(bytes.slice().buffer, file.name);
       openImportResult(result, baseName);
-      const { showImportWarnings } = await import('@/components/common/ImportWarningsDialog');
       showImportWarnings(result, file.name);
     }
     remember(file.id, file.name);
     return;
   }
-  const project = deserializeProject(new TextDecoder().decode(file.bytes));
+  const { ifcxSource, ...project } = deserializeProject(new TextDecoder().decode(file.bytes));
   const store = useAppStore.getState();
-  store.addDocument({ id: crypto.randomUUID(), filePath: null, fileName: file.name, isModified: false,
+  store.addDocument({ id: crypto.randomUUID(), filePath: null, ifcxSource, fileName: file.name, isModified: false,
     items: project.items, schedule: project.schedule,
     hostFile: { id: file.id, version: file.version, readOnly: file.readOnly },
     hostProject: project,
@@ -84,7 +84,8 @@ export async function saveHostedFile(documentId: string, asNew = false): Promise
   if (!doc) return undefined;
   if (doc.hostFile?.readOnly && !asNew) throw new Error('This version is read-only. Use Save as to create a copy.');
   const json = snapshot(documentId);
-  const file = await host.save(new TextEncoder().encode(json), {
+  // Kwam de begroting uit een .ifcx, dan gaan de gegevens van andere software daarin mee (#235).
+  const file = await host.save(new TextEncoder().encode(fileContentFor('.ifcCalc', withIfcxSource(json, doc.ifcxSource))), {
     name: doc.fileName.endsWith('.ifcCalc') ? doc.fileName : `${doc.fileName}.ifcCalc`,
     ...(!asNew && doc.hostFile ? { id: doc.hostFile.id, expectedVersion: doc.hostFile.version } : {}),
   });

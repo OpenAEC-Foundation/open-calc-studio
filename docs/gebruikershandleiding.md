@@ -664,7 +664,7 @@ Boven het grid zie je of de begroting is opgeslagen: **Niet-opgeslagen wijziging
 
 Begrotingen worden opgeslagen als `.ifcCalc`-bestand. **Openen** leest ook `.ifcx` en oudere `.ocs`-bestanden, plus de importformaten.
 
-Wil je de begroting doorgeven aan andere OpenAEC-programma's, sla dan met **Opslaan als** op als `.ifcx`: kies het bestandstype **IFCX (IFC5)**. Daarin staat het hele project, en het programma opent het weer met alles erin. Heeft een ander programma iets aan dat bestand toegevoegd, dan opent het als nieuwe begroting, zodat **Opslaan** die toevoegingen niet wist. Bij **Recente bestanden** staat achter een `.ifcx`-bestand de versie van het IFCX-schema; de versie die het programma zelf gebruikt staat onder **Bestand › Over**. Is een bestand met een nieuwere versie gemaakt, dan vraagt het programma eerst of je het toch wilt openen.
+Wil je de begroting doorgeven aan andere OpenAEC-programma's, sla dan met **Opslaan als** op als `.ifcx`: kies het bestandstype **IFCX (IFC5)**. Daarin staat het hele project, en het programma opent het weer met alles erin. Heeft een ander programma iets in dat bestand gezet, dan blijft dat bij **Opslaan** staan: het programma verandert alleen wat jij veranderde. Staat er in een `.ifcx` van een ander programma nog geen begroting, dan krijg je daar een melding van en komt jouw begroting naast de rest in hetzelfde bestand. Bij **Recente bestanden** staat achter een `.ifcx`-bestand de versie van het IFCX-schema; de versie die het programma zelf gebruikt staat onder **Bestand › Over**. Is een bestand met een nieuwere versie gemaakt, dan vraagt het programma eerst of je het toch wilt openen.
 
 Komt een begroting uit een ander bestand, zoals Excel of een uitwisselformaat, dan schrijft het programma nooit terug in dat bestand. **Opslaan** vraagt dan om een nieuwe naam en bewaart een `.ifcCalc`-bestand.
 
@@ -977,7 +977,7 @@ Hoe je later terugziet waar een hoeveelheid vandaan komt, lees je in [Waar komt 
 
 ### De weergave IFC-gegevens
 
-**IFC-gegevens** laat iets anders zien: je eigen begroting uitgeschreven als IFC-kostenbegroting. Onder **Structuur** zie je de objecten van de begroting, onder **IFC-code** dezelfde begroting als IFC 4x3-tekst en als IfcX. Met **Download .ifc**, **Download** of **Kopieer** geef je die gegevens door aan iemand die met IFC werkt. Voor het begroten zelf heb je deze weergave niet nodig.
+**IFC-gegevens** laat iets anders zien: je eigen begroting uitgeschreven als IFC-kostenbegroting. Onder **Structuur** zie je de objecten van de begroting, onder **IFC-code** dezelfde begroting als IFC 4x3-tekst en als IfcX. Met **Download .ifc**, **Download** of **Kopieer** geef je die gegevens door aan iemand die met IFC werkt. **Download uittreksel (OpenAEC IFCX)** bevat alleen de geprijsde posten met hun directe kosten. Voor het begroten zelf heb je deze weergave niet nodig.
 
 ## Meten op een PDF-tekening
 

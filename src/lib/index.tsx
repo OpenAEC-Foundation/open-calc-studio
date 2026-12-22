@@ -16,6 +16,7 @@ import { EMBED_CLASS, markEmbedded, setHostRoot } from './hostRoot';
 import { applyTheme } from '../components/settings/SettingsDialog';
 import { useAppStore } from '../state/appStore';
 import { serializeProject, deserializeProject } from '../services/file/fileService';
+import { fileContentFor, withIfcxSource } from '../services/ifcx/ifcxFile';
 import { openProjectInStore } from '../services/file/openProject';
 import { loadSampleBudgetText } from '../services/file/sampleBudget';
 import type { ProjectFile } from '../types/costModel';
@@ -50,7 +51,9 @@ export interface OpenCalcStudioProps {
 /** Het huidige project uit de store, zoals het in een .ifcCalc-bestand komt. */
 export function getProjectJson(): string {
   const s = useAppStore.getState();
-  return serializeProject({ ...s.schedule, projectInfo: s.projectInfo }, s.items, s.companyInfo, s.subSheets, s.offerte, s.snapshots);
+  const json = serializeProject({ ...s.schedule, projectInfo: s.projectInfo }, s.items, s.companyInfo, s.subSheets, s.offerte, s.snapshots);
+  // Data of other software in an opened .ifcx goes along in the project (#235).
+  return fileContentFor('.ifcCalc', withIfcxSource(json, s.documents.find((d) => d.id === s.activeDocumentId)?.ifcxSource));
 }
 
 export function OpenCalcStudio({

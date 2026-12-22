@@ -3,6 +3,8 @@ import { IFCX_SCHEMA_VERSION } from './schemaVersion';
 const VERSION = '(\\d+(?:\\.\\d+)*)';
 const IN_HEADER = new RegExp(`"openaecSchema"\\s*:\\s*"${VERSION}"`);
 const IN_IMPORTS = new RegExp(`/ifcx-schema/releases/download/v${VERSION}/openaec\\.ifcx"`);
+/** De verwijzing naar een release van het gedeelde schema, met de versie als eerste groep. */
+export const SCHEMA_IMPORT = new RegExp(`^https://github\\.com/OpenAEC-Foundation/ifcx-schema/releases/download/v${VERSION}/openaec\\.ifcx$`);
 
 /**
  * De schemaversie die een IFCX-bestand zelf noemt (#222), of `null`. Zoekt in de tekst, zonder

@@ -944,7 +944,10 @@
       "ifcxSchemaNewer": "Aquest fitxer fa servir una versió d'esquema més recent que aquesta versió de Calc. És possible que no se'n vegi tot el contingut.",
       "noImporter": "No s'ha trobat cap importador per a fitxers .{{extension}}",
       "openFailed": "No es pot obrir el fitxer: {{error}}",
-      "reading": "Llegint {{name}}…"
+      "reading": "Llegint {{name}}…",
+      "ifcxNoEstimate": "Aquest fitxer encara no conté cap pressupost. El que creeu s’hi desarà i tot el que ja conté es conserva.",
+      "ifcxNotKept": "No desat: es perdrien dades d’altres programes en aquest fitxer .ifcx. Useu Desa com a i trieu .ifcCalc.",
+      "ifcxIncomplete": "Aquest fitxer IFCX és incomplet: conté parts d’un pressupost, però no el pressupost mateix."
     },
     "summary": {
       "siteCosts": "Costos d'obra",
@@ -1494,5 +1497,7 @@
     "default": "per defecte",
     "help": "Els resultats de les línies i el total s’arrodoneixen a aquests decimals. Els números que escriviu es queden tal com els heu escrit. També s’aplica a la impressió i al BC3.",
     "undo": "Amidaments: decimals"
-  }
+  },
+  "downloadExtract": "Baixa l’extracte (OpenAEC IFCX)",
+  "downloadExtractHint": "Només les partides amb preu i els seus costos directes, per a altres programes. Deseu com a .ifcx per al projecte complet."
 }

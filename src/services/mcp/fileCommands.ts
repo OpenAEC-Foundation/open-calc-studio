@@ -2,15 +2,18 @@ import { useAppStore } from '@/state/appStore';
 import { openImportResult, openProjectJson } from '@/services/file/openProject';
 import { importBudget } from '@/lib/importers';
 import { serializeProject } from '@/services/file/fileService';
-import { isIfcxExchangeJson } from '@/services/importers/ifcxDetection';
-import { fileContentFor } from '@/services/ifcx/ifcxFile';
+import { fileContentFor, withIfcxSource } from '@/services/ifcx/ifcxFile';
 import { libraryForFile } from '@/services/pricing/priceLibraries';
 export async function fileCommand(action:string,p:Record<string,unknown>) {
  const s=useAppStore.getState();
  if(action==='import') {
   if(typeof p.fileName!=='string'||typeof p.dataBase64!=='string')throw Error('fileName and dataBase64 are required.');
   const data=Uint8Array.from(atob(p.dataBase64),c=>c.charCodeAt(0));const text=new TextDecoder().decode(data);
-  if(/\.(ifccalc|ocs|ifcx|json)$/i.test(p.fileName)&&!isIfcxExchangeJson(text))return {documentId:openProjectJson(text,p.fileName)};
+  if(/\.(ifccalc|ocs|ifcx|json)$/i.test(p.fileName)) {
+   let warnings:string[]|undefined;
+   const documentId=openProjectJson(text,p.fileName,null,result=>{warnings=result.warnings;});
+   return {documentId,...(warnings?{warnings}:{})};
+  }
   const format=String(p.format??'').toLowerCase();
   const readers=await import('@/services/importers');
   const map={cuf:readers.importCuf,tradxml:readers.importTradxml,rsx:readers.importRsx,s01:readers.importS01,sufx:readers.importSufx,rsu:readers.importRsu,zsx:readers.importZsx,nsx:readers.importNsx,bmecat:readers.importBmecat};
@@ -33,7 +36,7 @@ export async function fileCommand(action:string,p:Record<string,unknown>) {
  }
  if(format==='bc3')bytes=(await import('@/services/export/bc3Exporter')).buildBc3Bytes(s.schedule,s.items).bytes;
  else if(format==='inschrijfstaat')bytes=new Uint8Array(await (await (await import('@/services/export/inschrijfstaatExporter')).exportInschrijfstaatAsync(s.schedule,s.items,s.companyInfo)).arrayBuffer());
- else if(format==='native') {const project=JSON.parse(serializeProject(s.schedule,s.items,s.companyInfo,{sheets:s.subSheets,activeSheetId:s.activeSubSheetId},s.offerte,s.snapshots));project.resourceLibrary=libraryForFile(s.resourceLibrary);bytes=new TextEncoder().encode(fileContentFor(p.outputPath,JSON.stringify(project,null,2)));}
+ else if(format==='native') {const project=JSON.parse(serializeProject(s.schedule,s.items,s.companyInfo,{sheets:s.subSheets,activeSheetId:s.activeSubSheetId},s.offerte,s.snapshots));project.resourceLibrary=libraryForFile(s.resourceLibrary);bytes=new TextEncoder().encode(fileContentFor(p.outputPath,withIfcxSource(JSON.stringify(project,null,2),s.documents.find(d=>d.id===s.activeDocumentId)?.ifcxSource)));}
  else {
   const exporters=await import('@/services/exporters');
   const map={onlv:exporters.exportOnlv,cuf:exporters.exportCuf,tradxml:exporters.exportTradxml,rsx:exporters.exportRsx};
