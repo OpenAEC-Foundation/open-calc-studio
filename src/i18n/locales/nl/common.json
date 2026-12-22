@@ -948,7 +948,8 @@
       "openFailed": "Kan bestand niet openen: {{error}}",
       "reading": "{{name}} inlezen…",
       "ifcxNoEstimate": "In dit bestand staat nog geen begroting. Wat je maakt komt erin te staan, en alles wat er al in staat blijft.",
-      "ifcxNotKept": "Niet opgeslagen: gegevens van andere software in dit .ifcx-bestand zouden verloren gaan. Gebruik Opslaan als en kies .ifcCalc.",
+      "ifcxNotKept": "Niet opgeslagen: deze gegevens zouden verloren gaan in het .ifcx-bestand: {{fields}}. Er is geen bestand gewijzigd.",
+      "ifcxNameOnly": "Een begroting wordt opgeslagen als .ifcx-bestand. Kies een naam die eindigt op .ifcx.",
       "ifcxIncomplete": "Dit IFCX-bestand is onvolledig: er staan delen van een begroting in, maar niet de begroting zelf.",
       "ifcxChanged": "Niet opgeslagen: een ander programma heeft de begroting in dit bestand gewijzigd nadat je het opende. Sla jouw versie op onder een andere naam."
     },

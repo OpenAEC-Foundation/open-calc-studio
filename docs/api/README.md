@@ -159,15 +159,15 @@ curl -H "$AUTH" -X POST http://127.0.0.1:9742/api/v1/resources \
   -H "Content-Type: application/json" \
   -d '{"code": "BETON-C25", "description": "Beton C25/30", "unit": "m3", "resourceType": "materiaal", "defaultUnitPrice": 95}'
 
-# Open a file from disk
+# Open a file from disk (.ifcx, an older .ifcCalc/.ocs, or an import format)
 curl -H "$AUTH" -X POST http://127.0.0.1:9742/api/v1/open \
   -H "Content-Type: application/json" \
-  -d '{"filePath": "C:/Users/me/Documents/project.ocs"}'
+  -d '{"filePath": "C:/Users/me/Documents/project.ifcx"}'
 
-# Save current budget
+# Save current budget as .ifcx
 curl -H "$AUTH" -X POST http://127.0.0.1:9742/api/v1/save \
   -H "Content-Type: application/json" \
-  -d '{"filePath": "C:/Users/me/Documents/project.ocs"}'
+  -d '{"filePath": "C:/Users/me/Documents/project.ifcx"}'
 
 # Export a PDF. The app renders it in the report language (labels and
 # number/date notation) and answers when the file is written:

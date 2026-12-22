@@ -4,6 +4,7 @@ import { regelKostenEd } from '@/services/grid/cellValue';
 import { reportRequestItems } from '@/services/print/reportRequest';
 import { effectiveTarieven, recalculateItems } from '@/services/calculation/calculator';
 import { measurementSum } from '@/services/measurement/measurementLines';
+import { deserializeProject } from '@/services/file/fileService';
 import { useAppStore } from '@/state/appStore';
 import { applyActies } from '@/services/assistant/assistantActions';
 import type { CostItem } from '@/types/costModel';
@@ -86,8 +87,7 @@ describe('voorbeeldbegrotingen (#168)', () => {
   for (const lang of ['nl', 'en', 'pt']) {
     const load = async (): Promise<{ items: CostItem[]; schedule: { tarieven?: Record<string, number>; measurementDecimals?: number } }> => {
       const { loadSampleBudgetText } = await import('@/services/file/sampleBudget');
-      const doc = JSON.parse(await loadSampleBudgetText(lang));
-      return { items: doc.costItems ?? doc.items, schedule: doc.schedule };
+      return deserializeProject(await loadSampleBudgetText(lang));
     };
 
     it(`${lang}: arbeid rekent met tariefgroep A, zonder eigen uurloon, en de bedragen kloppen`, async () => {

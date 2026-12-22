@@ -948,7 +948,8 @@
       "openFailed": "Filen kan ikke åbnes: {{error}}",
       "reading": "Indlæser {{name}}…",
       "ifcxNoEstimate": "Der er endnu intet overslag i denne fil. Det, du laver, gemmes i den, og alt, hvad der allerede er i filen, bliver.",
-      "ifcxNotKept": "Ikke gemt: data fra anden software i denne .ifcx-fil ville gå tabt. Brug Gem som, og vælg .ifcCalc.",
+      "ifcxNotKept": "Ikke gemt: disse data ville gå tabt i .ifcx-filen: {{fields}}. Ingen fil er ændret.",
+      "ifcxNameOnly": "Et overslag gemmes som en .ifcx-fil. Vælg et navn, der ender på .ifcx.",
       "ifcxIncomplete": "Denne IFCX-fil er ufuldstændig: Den indeholder dele af et overslag, men ikke selve overslaget.",
       "ifcxChanged": "Ikke gemt: Et andet program har ændret kalkulationen i denne fil, efter at du åbnede den. Gem din version under et andet navn."
     },

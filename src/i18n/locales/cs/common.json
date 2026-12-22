@@ -950,7 +950,8 @@
       "openFailed": "Soubor nelze otevřít: {{error}}",
       "reading": "Načítání {{name}}…",
       "ifcxNoEstimate": "V tomto souboru zatím není žádný rozpočet. Co vytvoříte, uloží se do něj a vše, co v něm už je, zůstane.",
-      "ifcxNotKept": "Neuloženo: data jiného softwaru v tomto souboru .ifcx by se ztratila. Použijte Uložit jako a zvolte .ifcCalc.",
+      "ifcxNotKept": "Neuloženo: tato data by se v souboru .ifcx ztratila: {{fields}}. Žádný soubor nebyl změněn.",
+      "ifcxNameOnly": "Rozpočet se ukládá jako soubor .ifcx. Zvolte název, který končí na .ifcx.",
       "ifcxIncomplete": "Tento soubor IFCX je neúplný: obsahuje části rozpočtu, ale ne samotný rozpočet.",
       "ifcxChanged": "Neuloženo: jiný program změnil rozpočet v tomto souboru po jeho otevření. Uložte svou verzi pod jiným názvem."
     },

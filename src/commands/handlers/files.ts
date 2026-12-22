@@ -2,6 +2,7 @@
 import { createDefaultItems } from '@/data/defaultBudget';
 import { uiText } from '@/i18n/uiText';
 import { estimateTotals } from '@/services/grid/estimateTotals';
+import { isCleanIfcxPath, isIfcxPath, toIfcxPath } from '@/services/file/ownFormat';
 import { addRecentFile } from '@/services/file/recentFiles';
 import { isStagartRowType, type CostItem, type DocumentTab } from '@/types/costModel';
 import { safeCurrency } from '@/utils/formatting';
@@ -27,7 +28,7 @@ function travel(restored: CostItem[] | null, description: string) {
   return { description, canUndo: store().canUndo(), canRedo: store().canRedo() };
 }
 
-/** Windows does not tell C:\a.ifcCalc and c:/A.ifccalc apart. */
+/** Windows does not tell C:\a.ifcx and c:/A.IFCX apart. */
 const samePath = (a: string, b: string) => {
   const [one, other] = [a, b].map(path => path.replace(/\\/g, '/'));
   return one === other || (/^([a-z]:|\/\/)/i.test(one) && one.toLowerCase() === other.toLowerCase());
@@ -96,12 +97,12 @@ export const fileHandlers: Handlers = {
     const { activeDocumentId, documents } = store();
     if (!activeDocumentId) fail('no estimate is open. file.new opens one.');
     const { filePath, fileName } = estimate(activeDocumentId);
-    const { isNativeSavePath, saveDocumentTo, toIfcCalcPath } = await import('@/services/file/desktopFiles');
-    const own = filePath && isNativeSavePath(filePath) ? filePath : null;
+    const { saveDocumentTo } = await import('@/services/file/desktopFiles');
+    const own = filePath && isIfcxPath(filePath) ? filePath : null;
     const path = given === undefined || (own && samePath(own, given)) ? own : given;
-    if (!path) return fail(`${fileName} has no file of its own yet; give a path${filePath ? `, such as ${toIfcCalcPath(filePath, fileName)}` : ' that ends in .ifcCalc'}.`);
+    if (!path) return fail(`${fileName} has no .ifcx file yet; give a path${filePath ? `, such as ${toIfcxPath(filePath, fileName)}` : ' that ends in .ifcx'}.`);
     if (path !== own) {
-      if (!isNativeSavePath(path)) fail('path has to end in .ifcCalc or .ifcx. For another format there is file.export.');
+      if (!isCleanIfcxPath(path)) fail('path has to end in .ifcx, without another extension of Calc before it. For another format there is file.export.');
       if (documents.some(doc => doc.id !== activeDocumentId && doc.filePath && samePath(doc.filePath, path))) fail(`${path} is open in another tab.`);
       await checkPath(path, overwrite);
     }

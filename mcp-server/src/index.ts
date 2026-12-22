@@ -9,6 +9,7 @@ import { generateOpenaecIfcx } from '../../src/services/ifc/openaecIfcxGenerator
 import type { IfcxSource, ProjectFile as AppProjectFile } from '../../src/types/costModel';
 import { generateIfcGuid } from '../../src/services/ifc/ifcHelpers';
 import { assertComplete } from '../../src/services/ifcx/readProject';
+import { OWN_OPEN_EXTENSIONS, isIfcxPath } from '../../src/services/file/ownFormat';
 import { baseOf, canAddEstimateTo, canSaveInPlace, fileToWrite, withIfcxSource } from '../../src/services/ifcx/ifcxFile';
 import { serializeIfcx } from '../../src/services/ifcx/writeProject';
 import { ifcxSchemaConflict } from '../../src/services/ifcx/schemaOf';
@@ -176,7 +177,8 @@ interface ProjectFile {
   ifcxSource?: IfcxSource;
 }
 
-const NATIVE_BUDGET_EXTENSIONS = new Set(['.ifccalc', '.ocs', '.json', '.ifcx']);
+/** Estimates of Calc itself. Only `.ifcx` is written; the others are formats up to 2026.51 and are only read (#244). */
+const NATIVE_BUDGET_EXTENSIONS = new Set(OWN_OPEN_EXTENSIONS.map((ext) => `.${ext}`));
 
 // ===========================================================================
 // Helpers
@@ -190,6 +192,8 @@ function isContainer(rt: RowType): boolean {
   return rt === 'chapter' || rt === 'begrotingspost' || rt === 'bewakingspost';
 }
 
+/** Other values have no meaning in an estimate and could not be saved. */
+const RESOURCE_TYPES = ['onderaannemer', 'materieel', 'materiaal', 'arbeid', 'overig'] as const;
 const ifcGuid = generateIfcGuid;
 
 function ok(data: unknown) { return { content: [{ type: "text" as const, text: JSON.stringify(data, null, 2) }] }; }
@@ -724,7 +728,7 @@ function findCalcParentId(
 
 /**
  * Load a budget file from any supported format:
- *   .ifcCalc / .ocs / .json / .ifcx → JSON ProjectFile
+ *   .ifcx and older estimate files  → JSON ProjectFile
  *   .xtb                            → IBIS-TRAD SQLite (sql.js)
  *   .calc / .mdb                    → WpCalc / Access (mdb-reader)
  */
@@ -966,9 +970,9 @@ async function loadProjectFile(filePath: string): Promise<{ project: ProjectFile
     };
   }
   if (!NATIVE_BUDGET_EXTENSIONS.has(ext)) throw new Error(`Niet-ondersteund begrotingsformaat: ${ext || '(geen extensie)'}`);
-  // Native JSON (.ifcCalc, .ocs, .json, .ifcx)
+  // A complete estimate: IFCX or an older format
   const content = readFileSync(filePath, 'utf-8');
-  // IFCX under another name (.json) would change format when saved, so it opens without a path.
+  // An older file opens without a path: saving needs a new .ifcx name and leaves the original as it is.
   const conflict = ext === '.ifcx' ? ifcxSchemaConflict(content) : null;
   return { project: deserializeProject(content), warnings: conflict ? [conflict] : [], imported: !canSaveInPlace(filePath, content) };
 }
@@ -1035,7 +1039,8 @@ server.resource('budget://items', 'budget://items', async (uri) => {
 // â”€â”€ Tools â”€â”€
 
 server.tool('get_capabilities', 'List supported exchange formats and known MCP limitations.', {}, async () => ok({
-  native: ['.ifcCalc', '.ocs', '.json', '.ifcx'],
+  native: ['.ifcx'],
+  readOnlyFormerFormats: [...NATIVE_BUDGET_EXTENSIONS].filter((ext) => ext !== '.ifcx'),
   importFiles: ['.xtb', '.calc', '.mdb', '.bc3', '.cuf', '.rsx', '.onlv', '.onlb', '.x81', '.x82', '.x83', '.x86', '.x87'],
   importTools: ['import_excel_csv', 'import_cuf_xml', 'import_tradxml', 'import_rsx', 'import_zsx', 'import_nsx', 'apply_gaeb_x84'],
   exportFiles: ['.bc3', '.onlv', '.cuf', 'TRADXML', '.rsx', '.x84 (export_gaeb_x84)'],
@@ -1139,7 +1144,7 @@ server.tool("add_item", "Add a cost item (begrotingspost, bewakingspost, or rege
   normUnitPrice: z.number().optional().describe("Material unit price (for regel rows)"),
   normQuantity: z.number().optional().describe("Labor hours per unit (norm). Auto-sets tariefGroep to A if not specified."),
   tariefGroep: z.string().optional().describe("Tariff group (default rates A=64/hr, B=43/hr, C=82/hr)"),
-  resourceType: z.string().optional().describe("Resource type (onderaannemer, materieel, materiaal, arbeid, overig)"),
+  resourceType: z.enum(RESOURCE_TYPES).optional().describe("Resource type (onderaannemer, materieel, materiaal, arbeid, overig)"),
   code: z.string().optional().describe("Item code"),
 }, async ({ parentId, rowType, description, quantity, unit, normUnitPrice, normQuantity, tariefGroep, resourceType, code }) => {
   try {
@@ -1183,10 +1188,10 @@ server.tool("update_item", "Update a cost item by ID", {
     normQuantity: z.number().nullable().optional(),
     normFactor: z.number().nullable().optional(),
     normDivisor: z.number().nullable().optional(),
-    resourceType: z.string().nullable().optional(),
+    resourceType: z.enum(RESOURCE_TYPES).nullable().optional(),
     tariefGroep: z.string().nullable().optional(),
     staartPercentage: z.number().nullable().optional(),
-    verrekenbaar: z.string().nullable().optional(),
+    verrekenbaar: z.enum(['V', 'A', 'N', 'F']).nullable().optional(),
   }).describe("Fields to update"),
 }, async ({ id, changes }) => {
   try {
@@ -1347,16 +1352,15 @@ server.tool("add_chapter", "Add a chapter (hoofdstuk) to the budget", {
   } catch (e: unknown) { return err((e as Error).message); }
 });
 
-server.tool("save_budget", "Save the complete current budget to a native file (.ifcCalc, .ocs, .json) or as IFCX (.ifcx)", {
+server.tool("save_budget", "Save the complete current budget as an IFCX file (.ifcx). A budget opened from an older format needs a new .ifcx path; the original stays as it is.", {
   filePath: z.string().optional().describe("Output path (uses current path if omitted)"),
 }, async ({ filePath }) => {
   try {
     const b = req();
     const out = filePath ? resolve(filePath) : b.filePath;
-    if (!out) throw new Error('No file path specified');
-    if (!NATIVE_BUDGET_EXTENSIONS.has(extname(out).toLowerCase())) {
-      throw new Error('save_budget schrijft uitsluitend .ifcCalc, .ocs, .json of .ifcx. Kies een nieuw native bestandspad.');
-    }
+    if (!out) throw new Error('No file path specified. Choose a new .ifcx path.');
+    if (!isIfcxPath(out)) throw new Error('save_budget only writes .ifcx. Choose a new .ifcx path.');
+    if (out !== b.filePath && existsSync(out)) throw new Error(`"${out}" already exists and is not the open budget. Choose a new .ifcx path.`);
     const { content: json, ifcxSource } = fileToWrite(out, withIfcxSource(JSON.stringify(currentProjectFile(), null, 2), b.project.ifcxSource),
       // Another program may have saved the file since it was opened.
       out === b.filePath && existsSync(out) ? readFileSync(out, 'utf8') : undefined);
@@ -1571,7 +1575,7 @@ server.tool("create_budget_structure", "Create a complete hierarchical budget st
         laborPrice: z.number().optional().describe("Labor price"),
         normQuantity: z.number().optional().describe("Norm quantity (productienorm)"),
         normFactor: z.number().optional().describe("Norm factor (productiecapaciteit)"),
-        resourceType: z.string().optional().describe("Resource type (onderaannemer, materieel, materiaal, arbeid, overig)"),
+        resourceType: z.enum(RESOURCE_TYPES).optional().describe("Resource type (onderaannemer, materieel, materiaal, arbeid, overig)"),
         tariefGroep: z.string().optional().describe("Tariff group for labor rate (default rates A=64/hr, B=43/hr, C=82/hr). Auto-set to A when normQuantity is specified."),
         code: z.string().optional().describe("Rule code"),
       })).optional().describe("Calculation rules under this post"),
@@ -2314,7 +2318,7 @@ server.tool("get_project_info", "Read project metadata.", {}, async () => {
 
 server.tool("list_resources", "List resources from the library (optionally filtered by category/type/search).", {
   filter: z.object({
-    resourceType: z.string().optional(),
+    resourceType: z.enum(RESOURCE_TYPES).optional(),
     category: z.string().optional(),
     search: z.string().optional(),
   }).optional(),
@@ -2340,7 +2344,7 @@ server.tool("add_resource", "Add a single resource to the library.", {
   code: z.string().describe("Resource code"),
   description: z.string().describe("Resource description"),
   unit: z.string().describe("Unit (e.g. m, m2, kg, uur, st)"),
-  resourceType: z.enum(['onderaannemer', 'materieel', 'materiaal', 'arbeid', 'overig']).describe("Resource type"),
+  resourceType: z.enum(RESOURCE_TYPES).describe("Resource type"),
   defaultUnitPrice: z.number().nullable().optional().describe("Default unit price (€/unit)"),
   category: z.string().optional().describe("Category label"),
 }, async ({ code, description, unit, resourceType, defaultUnitPrice, category }) => {
@@ -2366,7 +2370,7 @@ server.tool("update_resource", "Update fields of an existing resource library it
     code: z.string().optional(),
     description: z.string().optional(),
     unit: z.string().optional(),
-    resourceType: z.string().optional(),
+    resourceType: z.enum(RESOURCE_TYPES).optional(),
     defaultUnitPrice: z.number().nullable().optional(),
     category: z.string().optional(),
   }).describe("Partial update"),
@@ -2403,7 +2407,7 @@ server.tool("bulk_set_resource_library", "Replace the entire resource library wi
     code: z.string(),
     description: z.string(),
     unit: z.string(),
-    resourceType: z.string(),
+    resourceType: z.enum(RESOURCE_TYPES),
     defaultUnitPrice: z.number().nullable().optional(),
     category: z.string().optional(),
   })).describe("Replacement resource library"),

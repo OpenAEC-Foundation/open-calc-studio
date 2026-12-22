@@ -948,7 +948,8 @@
       "openFailed": "Impossible d'ouvrir le fichier : {{error}}",
       "reading": "Lecture de {{name}}…",
       "ifcxNoEstimate": "Ce fichier ne contient pas encore de devis. Ce que vous créez y sera enregistré, et tout ce qui s’y trouve déjà est conservé.",
-      "ifcxNotKept": "Non enregistré : des données d’autres logiciels dans ce fichier .ifcx seraient perdues. Utilisez Enregistrer sous et choisissez .ifcCalc.",
+      "ifcxNotKept": "Non enregistré : ces données seraient perdues dans le fichier .ifcx : {{fields}}. Aucun fichier n’a été modifié.",
+      "ifcxNameOnly": "Un devis est enregistré comme fichier .ifcx. Choisissez un nom qui se termine par .ifcx.",
       "ifcxIncomplete": "Ce fichier IFCX est incomplet : il contient des parties d’un devis, mais pas le devis lui-même.",
       "ifcxChanged": "Non enregistré : un autre programme a modifié le devis dans ce fichier après son ouverture. Enregistrez votre version sous un autre nom."
     },

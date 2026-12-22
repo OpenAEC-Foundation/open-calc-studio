@@ -6,7 +6,7 @@ import { calculateProject, deserializeProject, getStaartBreakdown } from '../lib
 describe('browser-independent library', () => {
   it('calculates a native project without DOM and preserves the source', () => {
     expect(typeof document).toBe('undefined');
-    const project = deserializeProject(readFileSync('public/data/voorbeeld.ifcCalc', 'utf8'));
+    const project = deserializeProject(readFileSync('test/fixtures/legacy/voorbeeld.ifcCalc', 'utf8'));
     const original = JSON.stringify(project);
     project.items.forEach(Object.freeze);
     Object.freeze(project.items);
@@ -19,7 +19,7 @@ describe('browser-independent library', () => {
   });
 
   it('keeps a direct hourly rate when a tariff group has no production norm', () => {
-    const project = deserializeProject(readFileSync('public/data/voorbeeld.ifcCalc', 'utf8'));
+    const project = deserializeProject(readFileSync('test/fixtures/legacy/voorbeeld.ifcCalc', 'utf8'));
     project.schedule.tarieven = { A: 50, B: 43, C: 60 };
     // Het voorbeeld rekent zijn arbeid met tariefgroep A en een norm. Oudere bestanden
     // hebben een eigen loon naast een groep zonder norm: dat blijft staan.
@@ -32,7 +32,7 @@ describe('browser-independent library', () => {
   });
 
   it('the labour in the sample uses the hourly wage of group A (#168)', () => {
-    const project = deserializeProject(readFileSync('public/data/voorbeeld.ifcCalc', 'utf8'));
+    const project = deserializeProject(readFileSync('test/fixtures/legacy/voorbeeld.ifcCalc', 'utf8'));
     expect(project.schedule.tarieven).toEqual({ A: 60, B: 43, C: 82 });
     const labor = calculateProject(project).items.find(i => i.id === 'r02')!;
     expect([labor.tariefGroep, labor.normQuantity, labor.normUnitPrice]).toEqual(['A', 1, null]);

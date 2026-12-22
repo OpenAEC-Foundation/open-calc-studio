@@ -7,7 +7,7 @@
   "cpu": "AMD Ryzen 7 3700U with Radeon Vega Mobile Gfx",
   "iterations": 100,
   "fixture": {
-    "path": "public/data/voorbeeld.ifcCalc",
+    "path": "test/fixtures/legacy/voorbeeld.ifcCalc",
     "sha256": "42a7285d307faa377d31412de3e919e5020723847e27e61ead683d83bbfb6ae0"
   },
   "scope": "Warm synchronous calculation only; RSS is the Node process, not desktop startup or UI latency.",

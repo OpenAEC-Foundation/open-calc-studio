@@ -284,7 +284,7 @@ pub fn run_return() -> Result<i32, tauri::Error> {
       write_mcp_config(app);
 
       // File-association: if launched with a file path argument, emit it to the frontend.
-      // Windows passes "C:\path\to\file.ifcCalc" as argv[1] when the user double-clicks an associated file.
+      // Windows passes "C:\path\to\file.ifcx" as argv[1] when the user double-clicks an associated file.
       {
         use tauri::Emitter;
         let args: Vec<String> = std::env::args().collect();

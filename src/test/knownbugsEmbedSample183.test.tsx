@@ -11,7 +11,7 @@ vi.mock('@/services/system/osUser', () => ({ initOsUsername: () => {} }));
 vi.mock('@/services/file/sampleBudget', () => ({
   loadSampleBudgetText: async () => {
     await new Promise((r) => setTimeout(r, 120));
-    return readFileSync('src/data/samples/sample-en.ifcCalc', 'utf8');
+    return readFileSync('src/data/samples/sample-en.ifcx', 'utf8');
   },
 }));
 

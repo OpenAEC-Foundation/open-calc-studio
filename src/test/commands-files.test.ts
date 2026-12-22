@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { freshEstimate, refused, run, store } from './commandsHelper';
 import { execute } from '@/commands/execute';
+import { deserializeProject } from '@/services/file/fileService';
 
 const disk = vi.hoisted(() => {
   // The desktop app, before the file service looks whether it is there.
@@ -87,9 +88,9 @@ describe('file', () => {
 
   it('writes the project details of the quotation and the date of the estimate along', async () => {
     store().setProjectInfo({ architect: 'Studio' });
-    await run('file.export', { path: '/tmp/a.ifcCalc', format: 'native' });
-    const project = JSON.parse(new TextDecoder().decode(disk.get('/tmp/a.ifcCalc') as Uint8Array));
-    expect(project.schedule.projectInfo.architect).toBe('Studio');
+    await run('file.export', { path: '/tmp/a.ifcx', format: 'native' });
+    const project = deserializeProject(new TextDecoder().decode(disk.get('/tmp/a.ifcx') as Uint8Array));
+    expect(project.schedule.projectInfo?.architect).toBe('Studio');
     expect(project.createdAt).toBe(store().documents[0].createdAt);
     await run('file.export', { path: '/tmp/a.ifc', format: 'ifc' });
     expect(String(disk.get('/tmp/a.ifc'))).toContain('Studio');
@@ -104,7 +105,7 @@ describe('opening and saving', () => {
 
   it('saves in a file, then in the same one, and opens it again as it was', async () => {
     expect(await refused('file.save')).toContain('give a path');
-    const path = 'C:\\out\\House.ifcCalc';
+    const path = 'C:\\out\\House.ifcx';
     await run('row.add', { rows: [{ kind: 'chapter', values: { description: 'Foundations' } }] });
     expect(active().isModified).toBe(true);
     const steps = store().undoStack.length;
@@ -113,9 +114,9 @@ describe('opening and saving', () => {
     expect(recent()![0]).toBe(path);
     await run('company.set', { values: { name: 'Builder' } });
     await run('file.save');
-    expect(JSON.parse(String(disk.get(path))).companyInfo.name).toBe('Builder');
+    expect(deserializeProject(String(disk.get(path))).companyInfo?.name).toBe('Builder');
 
-    expect(await run('file.open', { path: 'c:/out/house.ifccalc' })).toEqual({ id: first, name: 'House', alreadyOpen: true });
+    expect(await run('file.open', { path: 'c:/out/house.IFCX' })).toEqual({ id: first, name: 'House', alreadyOpen: true });
     await run('file.close', { id: first });
     const opened = await run('file.open', { path });
     expect(opened).toEqual({ id: store().activeDocumentId, name: 'House' });
@@ -126,20 +127,31 @@ describe('opening and saving', () => {
 
   it('leaves work of the person alone that comes while it saves', async () => {
     duringWrite = () => { store().addChapter(null); };
-    expect(await run('file.save', { path: '/tmp/a.ifcCalc' })).toMatchObject({ unsavedChanges: true });
-    expect(active()).toMatchObject({ filePath: '/tmp/a.ifcCalc', isModified: true });
+    expect(await run('file.save', { path: '/tmp/a.ifcx' })).toMatchObject({ unsavedChanges: true });
+    expect(active()).toMatchObject({ filePath: '/tmp/a.ifcx', isModified: true });
   });
 
   it('refuses another file unless asked, one that is open in another tab, and another format', async () => {
-    await run('file.save', { path: '/tmp/a.ifcCalc' });
+    await run('file.save', { path: '/tmp/a.ifcx' });
     const { id } = await run('file.new');
-    disk.set('/tmp/b.ifcCalc', 'x');
-    expect(await refused('file.save', { path: '/tmp/a.ifcCalc', overwrite: true })).toContain('another tab');
-    expect(await refused('file.save', { path: '/tmp/b.ifcCalc' })).toContain('overwrite: true');
+    disk.set('/tmp/b.ifcx', 'x');
+    expect(await refused('file.save', { path: '/tmp/a.ifcx', overwrite: true })).toContain('another tab');
+    expect(await refused('file.save', { path: '/tmp/b.ifcx' })).toContain('overwrite: true');
     expect(await refused('file.save', { path: '/tmp/b.xlsx' })).toContain('file.export');
-    expect(await refused('file.save', { path: 'b.ifcCalc' })).toContain('full path');
-    await run('file.save', { path: '/tmp/b.ifcCalc', overwrite: true });
-    expect(store().documents.find(doc => doc.id === id)!.filePath).toBe('/tmp/b.ifcCalc');
+    expect(await refused('file.save', { path: 'b.ifcx' })).toContain('full path');
+    await run('file.save', { path: '/tmp/b.ifcx', overwrite: true });
+    expect(store().documents.find(doc => doc.id === id)!.filePath).toBe('/tmp/b.ifcx');
+  });
+
+  it('keeps an older estimate as it is and saves it in a new .ifcx (#244)', async () => {
+    const old = readFileSync('test/fixtures/legacy/voorbeeld.ifcCalc', 'utf8');
+    disk.set('/tmp/old.ifcCalc', old);
+    await run('file.open', { path: '/tmp/old.ifcCalc' });
+    expect(await refused('file.save')).toContain('/tmp/old.ifcx');
+    for (const path of ['/tmp/old.ifcCalc', '/tmp/x.OCS', '/tmp/x.ocs.ifcx']) expect(await refused('file.save', { path, overwrite: true })).toContain('.ifcx');
+    await run('file.save', { path: '/tmp/old.ifcx' });
+    expect(disk.get('/tmp/old.ifcCalc')).toBe(old);
+    expect(active()).toMatchObject({ filePath: '/tmp/old.ifcx', isModified: false });
   });
 
   it('replaces another .ifcx as a whole, and keeps what others put in its own', async () => {
@@ -163,7 +175,7 @@ describe('opening and saving', () => {
     disk.set('/tmp/raw.rsx', new Uint8Array(readFileSync('src/test/fixtures/imports/sample.rsx')));
     const { id } = await run('file.open', { path: '/tmp/raw.rsx' });
     expect(store().activeDocumentId).toBe(id);
-    expect(await refused('file.save')).toContain('/tmp/raw.ifcCalc');
+    expect(await refused('file.save')).toContain('/tmp/raw.ifcx');
     expect(document.querySelector('[role="dialog"]')).toBeNull();
     expect(await refused('file.open', { path: '/tmp/plan.pdf' })).toContain('drawing.add');
     expect(await refused('file.open', { path: '/tmp/a.docx' })).toContain('.docx');
