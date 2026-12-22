@@ -114,6 +114,27 @@
     },
     "plannerTitle": "Open Planner Studio سے درآمد شدہ"
   },
+  "bc3Review": {
+    "title": "BC3 فائل کی جانچ",
+    "chapters": "ابواب",
+    "posts": "آئٹمز",
+    "resources": "وسائل کی لائنیں",
+    "measurementLines": "پیمائش کی لائنیں",
+    "indirect": "بالواسطہ لاگت",
+    "fileAmount": "فائل میں",
+    "calculatedAmount": "حساب شدہ",
+    "difference": "فرق",
+    "basis": "رقوم {{currency}} میں، اضافوں اور ٹیکس کے بغیر۔ ڈیش: فائل رقم نہیں دیتی یا موازنہ ممکن نہیں۔",
+    "indirectNote": "{{percent}}% بالواسطہ لاگت ہر آئٹم میں ایک لائن کے طور پر شامل کی گئی۔ فائل کی آئٹم رقوم میں یہ شامل نہیں، اس لیے صرف ابواب کا موازنہ ہوتا ہے۔",
+    "warnings": "نوٹس ({{n}})",
+    "onlyDifferences": "صرف فرق دکھائیں ({{n}})",
+    "row": "باب یا آئٹم",
+    "noDifferences": "کوئی فرق نہیں۔",
+    "previous": "پچھلا",
+    "next": "اگلا",
+    "page": "صفحہ {{page}} از {{total}}",
+    "import": "درآمد کریں"
+  },
   "costRecipe": {
     "title": "لاگت کا نسخہ",
     "recipes": "نسخے",

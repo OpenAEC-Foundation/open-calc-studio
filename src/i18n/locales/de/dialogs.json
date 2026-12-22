@@ -114,6 +114,27 @@
     },
     "plannerTitle": "Aus Open Planner Studio eingelesen"
   },
+  "bc3Review": {
+    "title": "BC3-Datei prüfen",
+    "chapters": "Kapitel",
+    "posts": "Positionen",
+    "resources": "Ressourcenzeilen",
+    "measurementLines": "Aufmaßzeilen",
+    "indirect": "Indirekte Kosten",
+    "fileAmount": "In der Datei",
+    "calculatedAmount": "Berechnet",
+    "difference": "Differenz",
+    "basis": "Beträge in {{currency}}, ohne Zuschläge und Steuer. Ein Strich: Die Datei nennt keinen Betrag oder er ist nicht vergleichbar.",
+    "indirectNote": "Die {{percent}} % indirekten Kosten wurden jeder Position als Zeile hinzugefügt. Die Positionsbeträge der Datei enthalten sie nicht; daher werden nur Kapitel verglichen.",
+    "warnings": "Hinweise ({{n}})",
+    "onlyDifferences": "Nur Differenzen zeigen ({{n}})",
+    "row": "Kapitel oder Position",
+    "noDifferences": "Keine Differenzen.",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "page": "Seite {{page}} von {{total}}",
+    "import": "Importieren"
+  },
   "costRecipe": {
     "title": "Kostenrezept",
     "recipes": "Rezepte",

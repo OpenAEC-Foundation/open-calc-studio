@@ -114,6 +114,27 @@
     },
     "plannerTitle": "ນຳເຂົ້າຈາກ Open Planner Studio"
   },
+  "bc3Review": {
+    "title": "ກວດໄຟລ໌ BC3",
+    "chapters": "ໝວດ",
+    "posts": "ລາຍການ",
+    "resources": "ແຖວຊັບພະຍາກອນ",
+    "measurementLines": "ແຖວການວັດແທກ",
+    "indirect": "ຄ່າໃຊ້ຈ່າຍທາງອ້ອມ",
+    "fileAmount": "ໃນໄຟລ໌",
+    "calculatedAmount": "ຄິດໄລ່ແລ້ວ",
+    "difference": "ສ່ວນຕ່າງ",
+    "basis": "ຈຳນວນເງິນເປັນ {{currency}} ບໍ່ລວມສ່ວນເພີ່ມ ແລະ ອາກອນ. ຂີດ: ໄຟລ໌ບໍ່ລະບຸຈຳນວນເງິນ ຫຼື ປຽບທຽບບໍ່ໄດ້.",
+    "indirectNote": "ຄ່າໃຊ້ຈ່າຍທາງອ້ອມ {{percent}}% ຖືກເພີ່ມໃສ່ທຸກລາຍການເປັນແຖວໜຶ່ງ. ຈຳນວນເງິນລາຍການໃນໄຟລ໌ບໍ່ລວມສ່ວນນີ້, ສະນັ້ນປຽບທຽບສະເພາະໝວດ.",
+    "warnings": "ໝາຍເຫດ ({{n}})",
+    "onlyDifferences": "ສະແດງສະເພາະສ່ວນຕ່າງ ({{n}})",
+    "row": "ໝວດ ຫຼື ລາຍການ",
+    "noDifferences": "ບໍ່ມີສ່ວນຕ່າງ.",
+    "previous": "ກ່ອນໜ້າ",
+    "next": "ຖັດໄປ",
+    "page": "ໜ້າ {{page}} ຈາກ {{total}}",
+    "import": "ນຳເຂົ້າ"
+  },
   "costRecipe": {
     "title": "ສູດຕົ້ນທຶນ",
     "recipes": "ສູດ",

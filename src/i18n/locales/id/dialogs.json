@@ -114,6 +114,27 @@
     },
     "plannerTitle": "Dibaca dari Open Planner Studio"
   },
+  "bc3Review": {
+    "title": "Periksa file BC3",
+    "chapters": "Bab",
+    "posts": "Item",
+    "resources": "Baris sumber daya",
+    "measurementLines": "Baris pengukuran",
+    "indirect": "Biaya tidak langsung",
+    "fileAmount": "Di file",
+    "calculatedAmount": "Dihitung",
+    "difference": "Selisih",
+    "basis": "Jumlah dalam {{currency}}, tanpa tambahan dan pajak. Tanda pisah: file tidak memberi jumlah atau tidak dapat dibandingkan.",
+    "indirectNote": "Biaya tidak langsung {{percent}}% ditambahkan ke setiap item sebagai baris. Jumlah item di file tidak mencakupnya, jadi hanya bab yang dibandingkan.",
+    "warnings": "Catatan ({{n}})",
+    "onlyDifferences": "Tampilkan selisih saja ({{n}})",
+    "row": "Bab atau item",
+    "noDifferences": "Tidak ada selisih.",
+    "previous": "Sebelumnya",
+    "next": "Berikutnya",
+    "page": "Halaman {{page}} dari {{total}}",
+    "import": "Impor"
+  },
   "costRecipe": {
     "title": "Resep biaya",
     "recipes": "Resep",

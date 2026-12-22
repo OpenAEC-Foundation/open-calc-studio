@@ -17,6 +17,7 @@ import {
   showError,
 } from '@/services/file/nativeFileService';
 import { showImportWarnings } from '@/components/common/ImportWarningsDialog';
+import { confirmBc3Import } from '@/components/common/Bc3ReviewDialog';
 import type { DocumentTab } from '@/types/costModel';
 import { fileToWrite, withIfcxSource } from '@/services/ifcx/ifcxFile';
 import { withReadingFile } from '@/components/common/BusyIndicator';
@@ -241,10 +242,12 @@ export function useFileOperations() {
     );
     if (imp) {
       const importResult = await imp.handler(file);
+      // A FIEBDC-3 file is checked first (#161); the findings are in that window.
+      if (!await confirmBc3Import(importResult, file.name)) return;
       const id = crypto.randomUUID();
       addDocument({ id, filePath: null, fileName: file.name.replace(/\.[^.]+$/, ''), isModified: false, items: importResult.items, schedule: importResult.schedule });
       if (importResult.companyInfo) setCompanyInfo(importResult.companyInfo);
-      showImportWarnings(importResult, file.name);
+      if (!importResult.bc3Review) showImportWarnings(importResult, file.name);
       return;
     }
     // Een planning of kostenplan in IFC is tekst, maar geen native project (#155).

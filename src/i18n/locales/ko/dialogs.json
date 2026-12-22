@@ -114,6 +114,27 @@
     },
     "plannerTitle": "Open Planner Studio에서 가져옴"
   },
+  "bc3Review": {
+    "title": "BC3 파일 확인",
+    "chapters": "장",
+    "posts": "항목",
+    "resources": "자원 행",
+    "measurementLines": "수량 행",
+    "indirect": "간접비",
+    "fileAmount": "파일 금액",
+    "calculatedAmount": "계산 금액",
+    "difference": "차이",
+    "basis": "금액 단위 {{currency}}, 가산금과 세금 제외. 대시: 파일에 금액이 없거나 비교할 수 없습니다.",
+    "indirectNote": "{{percent}}% 간접비가 각 항목에 행으로 추가되었습니다. 파일의 항목 금액에는 포함되지 않으므로 장만 비교합니다.",
+    "warnings": "확인 사항 ({{n}})",
+    "onlyDifferences": "차이만 표시 ({{n}})",
+    "row": "장 또는 항목",
+    "noDifferences": "차이가 없습니다.",
+    "previous": "이전",
+    "next": "다음",
+    "page": "{{page}} / {{total}} 페이지",
+    "import": "가져오기"
+  },
   "costRecipe": {
     "title": "비용 레시피",
     "recipes": "레시피",

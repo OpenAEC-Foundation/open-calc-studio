@@ -114,6 +114,27 @@
     },
     "plannerTitle": "Beolvasva az Open Planner Studio alkalmazásból"
   },
+  "bc3Review": {
+    "title": "BC3-fájl ellenőrzése",
+    "chapters": "Fejezetek",
+    "posts": "Tételek",
+    "resources": "Erőforrássorok",
+    "measurementLines": "Felmérési sorok",
+    "indirect": "Közvetett költségek",
+    "fileAmount": "A fájlban",
+    "calculatedAmount": "Számított",
+    "difference": "Eltérés",
+    "basis": "Összegek {{currency}} pénznemben, pótlékok és adó nélkül. Gondolatjel: a fájl nem ad összeget, vagy nem összehasonlítható.",
+    "indirectNote": "A {{percent}}% közvetett költség soronként bekerült minden tételbe. A fájl tételösszegei ezt nem tartalmazzák, ezért csak a fejezeteket hasonlítjuk össze.",
+    "warnings": "Megjegyzések ({{n}})",
+    "onlyDifferences": "Csak az eltérések ({{n}})",
+    "row": "Fejezet vagy tétel",
+    "noDifferences": "Nincs eltérés.",
+    "previous": "Előző",
+    "next": "Következő",
+    "page": "{{page}}. oldal / {{total}}",
+    "import": "Importálás"
+  },
   "costRecipe": {
     "title": "Költségrecept",
     "recipes": "Receptek",

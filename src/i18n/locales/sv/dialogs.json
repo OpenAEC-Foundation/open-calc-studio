@@ -114,6 +114,27 @@
     },
     "plannerTitle": "Inläst från Open Planner Studio"
   },
+  "bc3Review": {
+    "title": "Kontrollera BC3-fil",
+    "chapters": "Kapitel",
+    "posts": "Poster",
+    "resources": "Resursrader",
+    "measurementLines": "Mätrader",
+    "indirect": "Indirekta kostnader",
+    "fileAmount": "I filen",
+    "calculatedAmount": "Beräknat",
+    "difference": "Skillnad",
+    "basis": "Belopp i {{currency}}, utan påslag och moms. Ett streck: filen anger inget belopp, eller det går inte att jämföra.",
+    "indirectNote": "De {{percent}} % indirekta kostnaderna har lagts till varje post som en rad. Filens postbelopp är utan dem, så bara kapitel jämförs.",
+    "warnings": "Anmärkningar ({{n}})",
+    "onlyDifferences": "Visa bara skillnader ({{n}})",
+    "row": "Kapitel eller post",
+    "noDifferences": "Inga skillnader.",
+    "previous": "Föregående",
+    "next": "Nästa",
+    "page": "Sida {{page}} av {{total}}",
+    "import": "Importera"
+  },
   "costRecipe": {
     "title": "Kostnadsrecept",
     "recipes": "Recept",

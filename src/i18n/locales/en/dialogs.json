@@ -114,6 +114,27 @@
     },
     "plannerTitle": "Read from Open Planner Studio"
   },
+  "bc3Review": {
+    "title": "Check BC3 file",
+    "chapters": "Chapters",
+    "posts": "Items",
+    "resources": "Resource lines",
+    "measurementLines": "Measurement lines",
+    "indirect": "Indirect costs",
+    "fileAmount": "In the file",
+    "calculatedAmount": "Calculated",
+    "difference": "Difference",
+    "basis": "Amounts in {{currency}}, before markups and tax. A dash means the file gives no amount, or it cannot be compared.",
+    "indirectNote": "The {{percent}}% indirect costs were added to each item as a line. The item amounts in the file are without them, so only chapters are compared.",
+    "warnings": "Findings ({{n}})",
+    "onlyDifferences": "Show only differences ({{n}})",
+    "row": "Chapter or item",
+    "noDifferences": "No differences.",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {{page}} of {{total}}",
+    "import": "Import"
+  },
   "costRecipe": {
     "title": "Cost recipe",
     "recipes": "Recipes",

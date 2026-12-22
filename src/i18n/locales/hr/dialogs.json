@@ -121,6 +121,27 @@
     },
     "plannerTitle": "Učitano iz aplikacije Open Planner Studio"
   },
+  "bc3Review": {
+    "title": "Provjeri BC3 datoteku",
+    "chapters": "Poglavlja",
+    "posts": "Stavke",
+    "resources": "Retci resursa",
+    "measurementLines": "Retci izmjere",
+    "indirect": "Neizravni troškovi",
+    "fileAmount": "U datoteci",
+    "calculatedAmount": "Izračunato",
+    "difference": "Razlika",
+    "basis": "Iznosi u {{currency}}, bez dodataka i poreza. Crtica: datoteka ne navodi iznos ili ga nije moguće usporediti.",
+    "indirectNote": "Neizravni troškovi od {{percent}} % dodani su svakoj stavci kao redak. Iznosi stavki u datoteci ih ne sadrže, pa se uspoređuju samo poglavlja.",
+    "warnings": "Napomene ({{n}})",
+    "onlyDifferences": "Prikaži samo razlike ({{n}})",
+    "row": "Poglavlje ili stavka",
+    "noDifferences": "Nema razlika.",
+    "previous": "Prethodna",
+    "next": "Sljedeća",
+    "page": "Stranica {{page}} od {{total}}",
+    "import": "Uvezi"
+  },
   "costRecipe": {
     "title": "Troškovni recept",
     "recipes": "Recepti",

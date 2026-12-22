@@ -9,6 +9,7 @@ import { ifcxSchemaWarnings } from '@/services/ifcx/schemaOf';
 import type { TabularData } from '@/services/importers/genericTabularImporter';
 import type { ImportResult } from '@/services/importers/types';
 import { withReadingFile } from '@/components/common/BusyIndicator';
+import { confirmBc3Import } from '@/components/common/Bc3ReviewDialog';
 import { showImportWarnings } from '@/components/common/ImportWarningsDialog';
 import { confirmIfcxSchema } from '@/components/common/NewerSchemaDialog';
 
@@ -138,8 +139,10 @@ async function readDesktopFile(filePath: string, fullName: string, text?: string
   const importResult = report && /^xlsx?$/.test(ext) ? await readWorkbookUnasked(data, fullName) : imp
     ? { warnings: [], ...await imp.handler(new File([data], fullName)) }
     : await (await import('@/lib/importers')).importBudget(data, fullName);
+  // A FIEBDC-3 file is checked first (#161); the findings are in that window. Commands (report) skip it.
+  if (!report && !await confirmBc3Import(importResult, fullName)) throw openCancelled();
   const id = openImportResult(importResult, baseName, filePath);
-  show(importResult);
+  if (report || !importResult.bc3Review) show(importResult);
   return id;
 }
 

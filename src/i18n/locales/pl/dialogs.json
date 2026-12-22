@@ -128,6 +128,27 @@
     },
     "plannerTitle": "Wczytano z Open Planner Studio"
   },
+  "bc3Review": {
+    "title": "Sprawdź plik BC3",
+    "chapters": "Rozdziały",
+    "posts": "Pozycje",
+    "resources": "Wiersze zasobów",
+    "measurementLines": "Wiersze obmiaru",
+    "indirect": "Koszty pośrednie",
+    "fileAmount": "W pliku",
+    "calculatedAmount": "Obliczono",
+    "difference": "Różnica",
+    "basis": "Kwoty w {{currency}}, bez narzutów i podatku. Kreska: plik nie podaje kwoty lub nie można jej porównać.",
+    "indirectNote": "Koszty pośrednie {{percent}}% dodano do każdej pozycji jako wiersz. Kwoty pozycji w pliku ich nie zawierają, więc porównywane są tylko rozdziały.",
+    "warnings": "Uwagi ({{n}})",
+    "onlyDifferences": "Pokaż tylko różnice ({{n}})",
+    "row": "Rozdział lub pozycja",
+    "noDifferences": "Brak różnic.",
+    "previous": "Poprzednia",
+    "next": "Następna",
+    "page": "Strona {{page}} z {{total}}",
+    "import": "Importuj"
+  },
   "costRecipe": {
     "title": "Receptura kosztowa",
     "recipes": "Receptury",

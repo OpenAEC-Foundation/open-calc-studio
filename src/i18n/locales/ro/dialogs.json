@@ -121,6 +121,27 @@
     },
     "plannerTitle": "Importat din Open Planner Studio"
   },
+  "bc3Review": {
+    "title": "Verificare fișier BC3",
+    "chapters": "Capitole",
+    "posts": "Articole",
+    "resources": "Linii de resurse",
+    "measurementLines": "Linii de măsurătoare",
+    "indirect": "Costuri indirecte",
+    "fileAmount": "În fișier",
+    "calculatedAmount": "Calculat",
+    "difference": "Diferență",
+    "basis": "Sume în {{currency}}, fără adaosuri și taxe. O liniuță: fișierul nu dă o sumă sau nu este comparabilă.",
+    "indirectNote": "Costurile indirecte de {{percent}}% au fost adăugate ca linie la fiecare articol. Sumele articolelor din fișier nu le includ, deci se compară doar capitolele.",
+    "warnings": "Observații ({{n}})",
+    "onlyDifferences": "Arată doar diferențele ({{n}})",
+    "row": "Capitol sau articol",
+    "noDifferences": "Nicio diferență.",
+    "previous": "Înapoi",
+    "next": "Înainte",
+    "page": "Pagina {{page}} din {{total}}",
+    "import": "Importă"
+  },
   "costRecipe": {
     "title": "Rețetă de cost",
     "recipes": "Rețete",

@@ -114,6 +114,27 @@
     },
     "plannerTitle": "Luettu Open Planner Studio -sovelluksesta"
   },
+  "bc3Review": {
+    "title": "Tarkista BC3-tiedosto",
+    "chapters": "Luvut",
+    "posts": "Nimikkeet",
+    "resources": "Resurssirivit",
+    "measurementLines": "Mittarivit",
+    "indirect": "Välilliset kustannukset",
+    "fileAmount": "Tiedostossa",
+    "calculatedAmount": "Laskettu",
+    "difference": "Erotus",
+    "basis": "Summat valuutassa {{currency}}, ilman lisiä ja veroja. Viiva: tiedosto ei anna summaa tai sitä ei voi verrata.",
+    "indirectNote": "{{percent}} %:n välilliset kustannukset lisättiin jokaiseen nimikkeeseen rivinä. Tiedoston nimikesummat ovat ilman niitä, joten vain luvut verrataan.",
+    "warnings": "Huomiot ({{n}})",
+    "onlyDifferences": "Näytä vain erot ({{n}})",
+    "row": "Luku tai nimike",
+    "noDifferences": "Ei eroja.",
+    "previous": "Edellinen",
+    "next": "Seuraava",
+    "page": "Sivu {{page}} / {{total}}",
+    "import": "Tuo"
+  },
   "costRecipe": {
     "title": "Kustannusresepti",
     "recipes": "Reseptit",

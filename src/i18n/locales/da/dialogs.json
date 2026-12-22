@@ -114,6 +114,27 @@
     },
     "plannerTitle": "Indlæst fra Open Planner Studio"
   },
+  "bc3Review": {
+    "title": "Kontrollér BC3-fil",
+    "chapters": "Kapitler",
+    "posts": "Poster",
+    "resources": "Ressourcelinjer",
+    "measurementLines": "Opmålingslinjer",
+    "indirect": "Indirekte omkostninger",
+    "fileAmount": "I filen",
+    "calculatedAmount": "Beregnet",
+    "difference": "Forskel",
+    "basis": "Beløb i {{currency}}, uden tillæg og moms. En streg: filen angiver intet beløb, eller det kan ikke sammenlignes.",
+    "indirectNote": "De {{percent}} % indirekte omkostninger er tilføjet hver post som en linje. Filens postbeløb er uden dem, så kun kapitler sammenlignes.",
+    "warnings": "Bemærkninger ({{n}})",
+    "onlyDifferences": "Vis kun forskelle ({{n}})",
+    "row": "Kapitel eller post",
+    "noDifferences": "Ingen forskelle.",
+    "previous": "Forrige",
+    "next": "Næste",
+    "page": "Side {{page}} af {{total}}",
+    "import": "Importér"
+  },
   "costRecipe": {
     "title": "Omkostningsopskrift",
     "recipes": "Opskrifter",

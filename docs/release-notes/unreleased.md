@@ -77,6 +77,11 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
   *Justificación de precios* (de regels van elke prijs per eenheid) en *Listado
   de recursos* (alle middelen per soort opgeteld). Als PDF in de desktop-app en
   via de printfunctie in de browser.
+- **BC3-bestand eerst controleren** (#161): bij het importeren van een
+  FIEBDC-3-bestand (.bc3) toont de app eerst wat erin staat: aantal hoofdstukken,
+  posten, regels en meetregels, de opslagen, de meldingen, en het totaal van het
+  bestand naast het hier berekende totaal, met per hoofdstuk en post het verschil.
+  Pas na **Importeren** wordt het een begroting. Idee en eerste versie: Juan.
 - **Spanje en Mexico** (#161): een begroting met een van deze landen verbergt de
   kolom Verrekenbaarheid (V/A/N/F, voorheen "Verr.") in het raster en in de rapporten, want daar regelt het
   contract dat voor alle posten tegelijk. Terughalen kan via het kolomkopmenu of

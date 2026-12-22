@@ -31,6 +31,7 @@ import ExtensionManagerPanel from "./ExtensionManagerPanel";
 import { CloudPanel } from "./CloudPanel";
 import ColumnMappingDialog from "./ColumnMappingDialog";
 import { showImportWarnings } from "../common/ImportWarningsDialog";
+import { confirmBc3Import } from "../common/Bc3ReviewDialog";
 import { looksLikePriceList, OWN_LIBRARY_FILE_TYPES, prepareOwnLibrary, prepareOwnLibraryFromTable } from '@/services/pricing/ownLibraryImport';
 import { installOwnLibrary, ownLibraryImportedMessage } from '@/services/pricing/installOwnLibrary';
 import type { PreparedOwnLibrary } from '@/services/pricing/ownLibraryImport';
@@ -227,10 +228,9 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     onClose();
 
     // Helper: after handler returns data, load it into the app
-    const loadImportResult = (
-      result: { schedule: any; items: any; companyInfo?: any; warnings?: string[]; warningCodes?: ImportResult['warningCodes']; format?: string },
-      fileName: string,
-    ) => {
+    const loadImportResult = async (result: ImportResult, fileName: string) => {
+      // A FIEBDC-3 file is checked first (#161); the findings are in that window.
+      if (!await confirmBc3Import(result, fileName)) return;
       // First create a new document via newFile so everything is properly initialized
       newFile();
       // Now set the imported data
@@ -242,7 +242,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
         fileName,
         isModified: true,
       });
-      showImportWarnings(result, fileName);
+      if (!result.bc3Review) showImportWarnings(result, fileName);
     };
 
     try {
@@ -257,14 +257,14 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
           const file = new File([res.content], res.path.split(/[\\/]/).pop() || 'import', { type: 'text/plain' });
           const result = await withReadingFile(file.name, () => imp.handler(file));
           const name = (res.path.split(/[\\/]/).pop() || '').replace(/\.[^.]+$/, '');
-          loadImportResult(result, name);
+          await loadImportResult(result, name);
         } else {
           const res = await openBinaryFileNative(imp.name, extensions);
           if (!res) return;
           const name = (res.path.split(/[\\/]/).pop() || '').replace(/\.[^.]+$/, '');
           const file = new File([res.data], name);
           const result = await withReadingFile(file.name, () => imp.handler(file));
-          loadImportResult(result, name);
+          await loadImportResult(result, name);
         }
       } else {
         // Browser fallback
@@ -277,7 +277,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
           try {
             const result = await withReadingFile(file.name, () => imp.handler(file));
             const name = file.name.replace(/\.[^.]+$/, '');
-            loadImportResult(result, name);
+            await loadImportResult(result, name);
           } catch (err: any) {
             if (err?.name === 'ImportCancelledError') return; // koppelvenster gesloten (#40)
             console.error(`[Import] ${imp.name} failed:`, err);
@@ -660,12 +660,14 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     const loadBc3 = async (buffer: ArrayBuffer, fileName: string) => {
       const { importBc3File } = await import('@/services/importers/bc3Importer');
       const result = importBc3File(buffer);
+      // First show what the file holds; the findings are in that window (#161).
+      if (!await confirmBc3Import(result, fileName || 'FIEBDC-3')) return;
       newFile();
       const store = useAppStore.getState();
       store.setSchedule(result.schedule);
       store.setItems(recalculateItems(result.items, undefined, result.schedule.priceRounding, result.schedule.measurementDecimals));
       store.updateDocument(store.activeDocumentId, { fileName, isModified: true });
-      if (result.warnings.length > 0) {
+      if (!result.bc3Review && result.warnings.length > 0) {
         console.warn(`[Import FIEBDC-3] ${result.warnings.length} waarschuwingen:`, result.warnings);
         showImportWarnings(result, fileName || 'FIEBDC-3');
       }

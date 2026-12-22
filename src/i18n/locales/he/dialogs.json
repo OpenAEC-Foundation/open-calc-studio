@@ -128,6 +128,27 @@
     },
     "plannerTitle": "יובא מ-Open Planner Studio"
   },
+  "bc3Review": {
+    "title": "בדיקת קובץ BC3",
+    "chapters": "פרקים",
+    "posts": "סעיפים",
+    "resources": "שורות משאבים",
+    "measurementLines": "שורות מדידה",
+    "indirect": "עלויות עקיפות",
+    "fileAmount": "בקובץ",
+    "calculatedAmount": "מחושב",
+    "difference": "הפרש",
+    "basis": "סכומים ב-{{currency}}, ללא תוספות ומס. מקף: הקובץ אינו נותן סכום או שאינו בר השוואה.",
+    "indirectNote": "העלויות העקיפות של {{percent}}% נוספו לכל סעיף כשורה. סכומי הסעיפים בקובץ אינם כוללים אותן, ולכן רק פרקים מושווים.",
+    "warnings": "הערות ({{n}})",
+    "onlyDifferences": "הצג הפרשים בלבד ({{n}})",
+    "row": "פרק או סעיף",
+    "noDifferences": "אין הפרשים.",
+    "previous": "הקודם",
+    "next": "הבא",
+    "page": "עמוד {{page}} מתוך {{total}}",
+    "import": "ייבוא"
+  },
   "costRecipe": {
     "title": "מתכון עלות",
     "recipes": "מתכונים",

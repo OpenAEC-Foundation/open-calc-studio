@@ -114,6 +114,27 @@
     },
     "plannerTitle": "Open Planner Studio から読み込み"
   },
+  "bc3Review": {
+    "title": "BC3ファイルの確認",
+    "chapters": "章",
+    "posts": "項目",
+    "resources": "資源行",
+    "measurementLines": "数量行",
+    "indirect": "間接費",
+    "fileAmount": "ファイル内",
+    "calculatedAmount": "計算値",
+    "difference": "差額",
+    "basis": "金額は{{currency}}、諸経費と税を除く。ダッシュ：ファイルに金額がないか、比較できません。",
+    "indirectNote": "{{percent}}%の間接費を各項目に行として追加しました。ファイルの項目金額には含まれないため、章のみを比較します。",
+    "warnings": "指摘事項 ({{n}})",
+    "onlyDifferences": "差額のみ表示 ({{n}})",
+    "row": "章または項目",
+    "noDifferences": "差額はありません。",
+    "previous": "前へ",
+    "next": "次へ",
+    "page": "{{page}} / {{total}} ページ",
+    "import": "取り込む"
+  },
   "costRecipe": {
     "title": "コストレシピ",
     "recipes": "レシピ",

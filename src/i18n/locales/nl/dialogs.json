@@ -114,6 +114,27 @@
     },
     "plannerTitle": "Ingelezen uit Open Planner Studio"
   },
+  "bc3Review": {
+    "title": "BC3-bestand controleren",
+    "chapters": "Hoofdstukken",
+    "posts": "Posten",
+    "resources": "Regels (middelen)",
+    "measurementLines": "Meetregels",
+    "indirect": "Indirecte kosten",
+    "fileAmount": "In het bestand",
+    "calculatedAmount": "Berekend",
+    "difference": "Verschil",
+    "basis": "Bedragen in {{currency}}, zonder opslagen en btw. Een streepje: het bestand noemt geen bedrag, of het is niet te vergelijken.",
+    "indirectNote": "De {{percent}}% indirecte kosten staan als regel in elke post. De postbedragen in het bestand zijn zonder die kosten; daarom worden alleen hoofdstukken vergeleken.",
+    "warnings": "Meldingen ({{n}})",
+    "onlyDifferences": "Alleen verschillen tonen ({{n}})",
+    "row": "Hoofdstuk of post",
+    "noDifferences": "Geen verschillen.",
+    "previous": "Vorige",
+    "next": "Volgende",
+    "page": "Pagina {{page}} van {{total}}",
+    "import": "Importeren"
+  },
   "costRecipe": {
     "title": "Kostenrecept",
     "recipes": "Recepten",

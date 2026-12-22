@@ -142,6 +142,27 @@
     },
     "plannerTitle": "مستورد من Open Planner Studio"
   },
+  "bc3Review": {
+    "title": "فحص ملف BC3",
+    "chapters": "الفصول",
+    "posts": "البنود",
+    "resources": "أسطر الموارد",
+    "measurementLines": "أسطر القياس",
+    "indirect": "التكاليف غير المباشرة",
+    "fileAmount": "في الملف",
+    "calculatedAmount": "المحسوب",
+    "difference": "الفرق",
+    "basis": "المبالغ بعملة {{currency}}، دون الإضافات والضرائب. الشرطة: الملف لا يذكر مبلغًا أو لا يمكن مقارنته.",
+    "indirectNote": "أُضيفت التكاليف غير المباشرة بنسبة {{percent}}% إلى كل بند كسطر. مبالغ البنود في الملف لا تتضمنها، لذا تُقارن الفصول فقط.",
+    "warnings": "ملاحظات ({{n}})",
+    "onlyDifferences": "عرض الفروق فقط ({{n}})",
+    "row": "فصل أو بند",
+    "noDifferences": "لا توجد فروق.",
+    "previous": "السابق",
+    "next": "التالي",
+    "page": "الصفحة {{page}} من {{total}}",
+    "import": "استيراد"
+  },
   "costRecipe": {
     "title": "وصفة التكلفة",
     "recipes": "الوصفات",
