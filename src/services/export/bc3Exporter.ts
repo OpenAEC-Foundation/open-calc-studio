@@ -204,7 +204,7 @@ export function buildBc3(schedule: CostSchedule, items: CostItem[], charset: Bc3
   const byParent = new Map<string | null, CostItem[]>();
   /** Alle kinderen behalve staartregels, zoals de calculator ze ziet. */
   const kindsOf = new Map<string | null, string[]>();
-  for (const it of items) {
+  for (const it of looseLinesAsItems(items)) {
     if (it.rowType.startsWith('staart_')) continue;
     const kinds = kindsOf.get(it.parentId) ?? [];
     kinds.push(it.rowType);

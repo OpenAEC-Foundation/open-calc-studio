@@ -22,6 +22,7 @@
 
 import type { CostItem, CostSchedule, CompanyInfo } from '@/types/costModel';
 import { companyPostalLine } from '@/services/company/companyDetails';
+import { looseLinesAsItems } from '@/services/exporters/looseLines';
 
 function spaceOutTitle(text: string): string {
   return text.split('').join(' ');
@@ -99,7 +100,7 @@ export function buildInschrijfstaatRows(
 
   // Build hierarchy for subtotal insertion
   const childrenMap = new Map<string | null, CostItem[]>();
-  for (const item of items) {
+  for (const item of looseLinesAsItems(items)) {
     const pid = item.parentId;
     if (!childrenMap.has(pid)) childrenMap.set(pid, []);
     childrenMap.get(pid)!.push(item);
