@@ -125,7 +125,7 @@ const sheet: Required<SubSheet> = {
 };
 
 export function fullProject(): ProjectFile {
-  const { subSheets: _legacy, ...project }: Required<ProjectFile> = {
+  const { subSheets: _legacy, ...project }: Required<Omit<ProjectFile, 'ifcxSource'>> = {
     version: FILE_FORMAT_VERSION, createdAt: '2026-01-01T00:00:00.000Z', modifiedAt: '2026-12-22T09:00:00.000Z', brandSlug: 'custom', subSheets: [],
     schedule: fullSchedule('begroting-1'), items: fullItems(),
     companyInfo: { name: 'Bouwbedrijf', postalAddress: 'Postbus 1', postalCode: '1234 AB', postalCity: 'Zwijndrecht', visitAddress: 'Straat 1', visitCity: 'Zwijndrecht', phone: '010', fax: '', email: 'info@example.org', logoLeft: 'data:image/png;base64,iVBORw0KGgo=', logoRight: '' },

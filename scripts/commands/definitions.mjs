@@ -262,7 +262,7 @@ const SAME = 'the same as ';
 const DEAD = 'nothing reads it any more; it would report success and do nothing';
 const QUOTE = 'comes with the quotation commands';
 const LATER = 'comes with the buttons (step 3), when its shape is known';
-const FILES = 'opening and saving come after #235';
+const FILES = 'opening and saving are a next step of #236, on top of #235';
 /**
  * Actions of the store that no command uses, and why. A test fails when an action is in neither place, so whoever adds
  * something to the app decides about its command.

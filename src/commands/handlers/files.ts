@@ -1,4 +1,4 @@
-/** Open estimates, files of other programs, and undo. Opening and saving come after #235. */
+/** Open estimates, files of other programs, and undo. Opening and saving are a next step of #236. */
 import { createDefaultItems } from '@/data/defaultBudget';
 import { uiText } from '@/i18n/uiText';
 import type { CostItem } from '@/types/costModel';

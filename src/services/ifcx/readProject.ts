@@ -5,10 +5,12 @@ import { composeIfcx, ifcxClassOf, type ComposedIfcxNode } from '@/services/ifc/
 import type { RefKind, Refs } from './codec';
 import {
   COMPANY, DESCRIPTION_KEY, DOCUMENT_ATTRIBUTES, EXCHANGE_SOURCE, IFC_GUID_KEY, ITEM_ATTRIBUTES, ITEM_KEY, NAME_KEY, PRICE_KEY, priceFields,
-  PDF_SOURCE, PROJECT_ATTRIBUTES, QUOTATION, SCHEDULE_ATTRIBUTES, SCHEDULE_KEY, SNAPSHOT, SPREADSHEET, TAKEOFF_MODEL,
+  PDF_SOURCE, PROJECT_ATTRIBUTES, QUOTATION, SCHEDULE_ATTRIBUTES, SCHEDULE_KEY, SNAPSHOT, SPREADSHEET, TAKEOFF_MODEL, calcSchemas,
 } from './calcSchema';
 import { IFCX_LAYOUT } from './schemaVersion';
-import { readWorks, withoutOwnWorks } from './work';
+import { SCHEMA_IMPORT } from './schemaOf';
+import { WORK_KEY, readWorks, withoutOwnWorks } from './work';
+import type { OpenedPaths } from './writeProject';
 
 /**
  * Lees een compleet Calc-project uit IFCX: de omgekeerde weg van `writeProject.ts`.
@@ -111,16 +113,14 @@ function readEstimate(holder: Node, refs: Refs): { schedule: CostSchedule; items
 export const isCalcIfcx = (data: unknown): boolean =>
   Array.isArray(data) && data.some((node) => !!node && typeof node === 'object' && SCHEDULE_KEY in ((node as Node).attributes ?? {}));
 
-/** `null` als het geen Calc-project in IFCX is; dan is het een ander IFCX-profiel of een gewoon bestand. */
-export const ifcxToProject = (json: string): ProjectFile | null => calcIfcxToProject(JSON.parse(json));
+const OWN_KEYS = new Set(Object.keys(calcSchemas()).filter((key) => key.startsWith('openaec::calc::')));
+/** Een attribuut dat alleen Calc schrijft. `openaec::calc::…` is ruimer: ook het rekenblad van de Blueprint heet zo. */
+export const isCalcKey = (key: string): boolean => OWN_KEYS.has(key);
+export const isCalcNode = (node: unknown): boolean =>
+  !!node && typeof node === 'object' && Object.keys((node as Node).attributes ?? {}).some(isCalcKey);
 
-/** Idem, vanaf de al gelezen JSON. */
-export function calcIfcxToProject(doc: { header?: unknown; data?: unknown } | null): ProjectFile | null {
-  if (!isCalcIfcx(doc?.data)) return null;
-  const roots = composeIfcx(doc!.data);
-  const refs = new Ids(roots);
-
-  // Het project is de knoop met de begroting eronder die zelf geen momentopname is.
+/** Het project is de knoop met de begroting eronder die zelf geen momentopname is. */
+function findProject(roots: Node[]): Node {
   const find = (nodes: Node[]): Node | undefined => {
     for (const node of nodes) {
       if (SNAPSHOT.key in attributesOf(node)) continue;
@@ -131,7 +131,80 @@ export function calcIfcxToProject(doc: { header?: unknown; data?: unknown } | nu
     return undefined;
   };
   const schedules = { attributes: {}, children: Object.fromEntries(roots.map((root, i) => [String(i), root])) };
-  const project = find([...roots, schedules]) ?? schedules;
+  return find([...roots, schedules]) ?? schedules;
+}
+
+/** Welke knoop is welk onderdeel van het project? Zo houdt elk onderdeel bij opslaan zijn knoop (#235). */
+export function openedPaths(doc: { data?: unknown }): OpenedPaths {
+  const all = new Set<string>(), calc = new Set<string>(), works = new Set<string>();
+  for (const node of (Array.isArray(doc.data) ? doc.data : []) as (Node | null)[]) {
+    if (typeof node?.path !== 'string') continue;
+    all.add(node.path);
+    if (isCalcNode(node)) calc.add(node.path);
+    if (WORK_KEY in attributesOf(node)) works.add(node.path);
+  }
+  const byKey = new Map<string, string[]>();
+  if (!isCalcIfcx(doc.data)) return { all, calc, works, byKey };
+  const add = (key: string, node: Node) => { if (node.path) byKey.set(key, [...(byKey.get(key) ?? []), node.path]); };
+  const id = (node: Node, key: string) => idIn(attributesOf(node)[key]) || node.path;
+  const items = (parent: Node, part: string) => childrenOf(parent).filter(isItem).forEach((node) => {
+    add(`${part}item:${id(node, ITEM_KEY)}`, node);
+    items(node, part);
+  });
+  const estimate = (holder: Node, part: string) => childrenOf(holder).forEach((child) => {
+    const attributes = attributesOf(child);
+    if (SCHEDULE_KEY in attributes) { add(`${part}schedule`, child); items(child, part); }
+    if (PDF_SOURCE.key in attributes) add(`${part}pdf:${id(child, PDF_SOURCE.key)}`, child);
+    if (TAKEOFF_MODEL.key in attributes) add(`${part}model:${id(child, TAKEOFF_MODEL.key)}`, child);
+    if (QUOTATION.key in attributes) add(`${part}quotation`, child);
+    if (EXCHANGE_SOURCE.key in attributes) { add(`${part}exchange`, child); items(child, `${part}exchange/`); }
+  });
+  const project = findProject(composeIfcx(doc.data));
+  add('project', project);
+  estimate(project, '');
+  for (const child of childrenOf(project)) {
+    const attributes = attributesOf(child);
+    if (COMPANY.key in attributes) add('company', child);
+    if (SPREADSHEET.key in attributes) add(`sheet:${id(child, SPREADSHEET.key)}`, child);
+    if (SNAPSHOT.key in attributes) {
+      const part = `snapshot:${idIn(attributes[SNAPSHOT.key])}`;
+      add(part, child);
+      estimate(child, `${part}/`);
+    }
+  }
+  return { all, calc, works, byKey };
+}
+
+/**
+ * Een bestand waar een deel van de begroting uit weg is, opent niet: een halve of lege begroting
+ * lijkt anders een echte, en opslaan maakt het verlies definitief (#235).
+ */
+export function assertComplete(doc: { imports?: unknown; data?: unknown }): void {
+  const nodes = (Array.isArray(doc.data) ? doc.data : []).filter((node): node is { path?: string; children?: unknown; attributes?: Attributes } => !!node && typeof node === 'object');
+  const ours = nodes.filter(isCalcNode);
+  if (ours.length === 0) return;
+  const childPaths = (node: { children?: unknown }) => Object.values((node.children ?? {}) as object).filter((child): child is string => typeof child === 'string');
+  const paths = new Set(nodes.map((node) => node.path));
+  const used = new Set(nodes.flatMap(childPaths));
+  // Een knoop kan ook in een ander bestand staan waar dit bestand naar verwijst.
+  const layers = (Array.isArray(doc.imports) ? doc.imports : []).some((entry) => !SCHEMA_IMPORT.test(String(entry?.uri ?? '')));
+  const damaged = !isCalcIfcx(nodes)
+    || ours.some((node) => ITEM_KEY in (node.attributes ?? {}) && !used.has(node.path!))
+    || (!layers && ours.some((node) => childPaths(node).some((path) => !paths.has(path))));
+  if (damaged) {
+    throw new Error(uiText('files.ifcxIncomplete', 'This IFCX file is incomplete: it holds parts of an estimate, but not the estimate itself.'));
+  }
+}
+
+/** `null` als het geen Calc-project in IFCX is; dan is het een ander IFCX-profiel of een gewoon bestand. */
+export const ifcxToProject = (json: string): ProjectFile | null => calcIfcxToProject(JSON.parse(json));
+
+/** Idem, vanaf de al gelezen JSON. */
+export function calcIfcxToProject(doc: { header?: unknown; data?: unknown } | null): ProjectFile | null {
+  if (!isCalcIfcx(doc?.data)) return null;
+  const roots = composeIfcx(doc!.data);
+  const refs = new Ids(roots);
+  const project = findProject(roots);
   const estimate = readEstimate(project, refs);
   if (!estimate) return null;
 

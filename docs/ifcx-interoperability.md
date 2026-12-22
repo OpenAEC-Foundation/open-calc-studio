@@ -6,9 +6,11 @@ needs under `openaec::calc::…`, and next to it the shared cost profile
 (`openaec::cost::estimateItem`) on every priced post, so other tools can read the
 costs without knowing Calc. The layout is described in [API.md](API.md), 4.2.
 
-Calc keeps only what it knows. A file to which another tool added nodes,
-attributes, links or schemas opens normally, but as a new unsaved estimate, so
-**Save** never drops those additions. Files in Calc's own format from before the
+Saving loses nothing. Calc changes the text of the opened file only where the
+estimate changed: nodes, attributes, links and schemas of other tools, unknown
+fields and every digit of a number stay, and a file saved without a change is the
+same byte for byte. An `.ifcx` of another tool without an estimate opens with a
+message, and the estimate is saved next to what is already there. Files in Calc's own format from before the
 shared schema (`ifcx::cost::…` / `ifcx::ocs::…`, up to 2026.51) stay readable.
 
 ## Shared work
@@ -88,7 +90,7 @@ valid.
 ### Writing the shared profile
 
 Calc writes the shared profile next to its full IFCX export: **IFC → Download
-(OpenAEC IFCX)** in the app, or `export_ifcx` with `profile: "openaec"` over MCP.
+extract (OpenAEC IFCX)** in the app, or `export_ifcx` with `profile: "openaec"` over MCP.
 One `estimateItem` per top-level post (the first cost row under the chapters),
 with the post's rolled-up amount and only the active variant. Items that came
 from the Explorer keep their path, quantity reference, links, source rate and

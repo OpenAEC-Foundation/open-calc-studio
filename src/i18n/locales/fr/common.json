@@ -945,7 +945,11 @@
       "ifcxSchemaNewer": "Ce fichier utilise une version de schéma plus récente que cette version de Calc. Il se peut que tout son contenu ne s'affiche pas.",
       "noImporter": "Aucun importateur trouvé pour les fichiers .{{extension}}",
       "openFailed": "Impossible d'ouvrir le fichier : {{error}}",
-      "reading": "Lecture de {{name}}…"
+      "reading": "Lecture de {{name}}…",
+      "ifcxNoEstimate": "Ce fichier ne contient pas encore de devis. Ce que vous créez y sera enregistré, et tout ce qui s’y trouve déjà est conservé.",
+      "ifcxNotKept": "Non enregistré : des données d’autres logiciels dans ce fichier .ifcx seraient perdues. Utilisez Enregistrer sous et choisissez .ifcCalc.",
+      "ifcxIncomplete": "Ce fichier IFCX est incomplet : il contient des parties d’un devis, mais pas le devis lui-même.",
+      "ifcxChanged": "Non enregistré : un autre programme a modifié le devis dans ce fichier après son ouverture. Enregistrez votre version sous un autre nom."
     },
     "summary": {
       "siteCosts": "Frais de chantier",
@@ -1495,5 +1499,7 @@
     "default": "par défaut",
     "help": "Les résultats des lignes et le total sont arrondis à ce nombre de décimales. Les nombres que vous saisissez restent tels quels. S’applique aussi à l’impression et au BC3.",
     "undo": "Métré: décimales"
-  }
+  },
+  "downloadExtract": "Télécharger un extrait (OpenAEC IFCX)",
+  "downloadExtractHint": "Uniquement les postes chiffrés avec leurs coûts directs, pour d’autres programmes. Enregistrez en .ifcx pour le projet complet."
 }

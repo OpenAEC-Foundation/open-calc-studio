@@ -1,4 +1,5 @@
-import { fileContentFor } from '@/services/ifcx/ifcxFile';
+import type { IfcxSource } from '@/types/costModel';
+import { fileToWrite, isIfcxPath } from '@/services/ifcx/ifcxFile';
 /**
  * Native file operations via Tauri plugins.
  * All imports are dynamic so the module loads safely in browser mode.
@@ -32,11 +33,12 @@ export function nativeDialogDefaultPath(path?: string): string | undefined {
 // Lazy-loaded Tauri APIs — null when running in browser
 let _dialog: typeof import('@tauri-apps/plugin-dialog') | null = null;
 let _fs: typeof import('@tauri-apps/plugin-fs') | null = null;
-let _loaded = false;
+let _loading: Promise<void> | undefined;
 
-async function loadTauriApis() {
-  if (_loaded) return;
-  _loaded = true;
+/** Eén keer laden; wie intussen ook iets wil openen of opslaan, wacht daarop. */
+const loadTauriApis = (): Promise<void> => (_loading ??= importTauriApis());
+
+async function importTauriApis() {
   if (!isTauriEnvironment()) return;
   try {
     const [dialog, fs] = await Promise.all([
@@ -52,6 +54,16 @@ async function loadTauriApis() {
 
 // Start loading immediately (non-blocking)
 void loadTauriApis();
+
+/**
+ * Een projectbestand als tekst. Een `.ifcx` met het bytevolgordeteken dat er staat: opslaan zonder
+ * wijziging geeft dan dezelfde bytes terug (#235).
+ */
+export async function readProjectText(path: string): Promise<string> {
+  const fs = _fs ?? await import('@tauri-apps/plugin-fs');
+  if (!isIfcxPath(path)) return fs.readTextFile(path);
+  return new TextDecoder('utf-8', { ignoreBOM: true }).decode(await fs.readFile(path));
+}
 
 /** Show native open dialog and read the selected file. Returns null if cancelled. */
 export async function openFileNative(): Promise<{ path: string; content: string } | null> {
@@ -71,8 +83,7 @@ export async function openFileNative(): Promise<{ path: string; content: string 
   if (!['ifccalc', 'ifcx', 'ocs', 'json'].includes(ext)) {
     return { path: filePath, content: '__BINARY__' };
   }
-  const content = await _fs.readTextFile(filePath);
-  return { path: filePath, content };
+  return { path: filePath, content: await readProjectText(filePath) };
 }
 
 /** Read a binary file by path (no dialog). Returns ArrayBuffer. */
@@ -121,32 +132,41 @@ export async function openTextFileNative(
   return { path: filePath, content };
 }
 
+/** Wat er nu op schijf staat, voor een bestand dat ook andere programma's opslaan (#235). */
+async function textOnDisk(path: string): Promise<string | undefined> {
+  if (!isIfcxPath(path)) return undefined;
+  try { return await readProjectText(path); } catch { return undefined; }
+}
+
 /**
  * Show native save dialog and write content. Returns saved path or null if cancelled.
- * `defaultPathOrName` may be a full absolute path (preferred — preserves folder)
- * or a bare name, in which case `.ifcCalc` is appended.
+ * `defaultPath` is a full path or a bare file name, with its extension (see
+ * `toIfcCalcPath`): nothing is added to it here. `onSaved` gets the IFCX file to keep with the document.
  */
-export async function saveFileAsNative(content: string, defaultPathOrName: string): Promise<string | null> {
+export async function saveFileAsNative(content: string, defaultPath: string, onSaved?: (source: IfcxSource | undefined) => void): Promise<string | null> {
   await loadTauriApis();
   if (!_dialog || !_fs) return null;
-  const looksLikePath = /[\\/]/.test(defaultPathOrName) || /\.[A-Za-z0-9]{2,5}$/.test(defaultPathOrName);
-  const defaultPath = looksLikePath ? defaultPathOrName : `${defaultPathOrName}.ifcCalc`;
   const filePath = await _dialog.save({
     filters: [OCS_FILTER, IFCX_FILTER],
     defaultPath: nativeDialogDefaultPath(defaultPath),
   });
   if (!filePath) return null;
   const { invoke } = await import('@tauri-apps/api/core');
-  await invoke('save_project_atomic', { path: filePath, content: fileContentFor(filePath, content) });
+  // Een ander bestand dat de gebruiker wil vervangen, telt niet mee; hetzelfde bestand wel.
+  const file = fileToWrite(filePath, content, filePath === defaultPath ? await textOnDisk(filePath) : undefined);
+  await invoke('save_project_atomic', { path: filePath, content: file.content });
+  onSaved?.(file.ifcxSource);
   return filePath;
 }
 
 /** Write the project JSON directly to a known path (no dialog); a `.ifcx` path gets IFCX. */
-export async function saveFileToPath(path: string, content: string): Promise<void> {
+export async function saveFileToPath(path: string, content: string, onSaved?: (source: IfcxSource | undefined) => void): Promise<void> {
   await loadTauriApis();
   if (!_fs) throw new Error('File system not available in browser mode');
   const { invoke } = await import('@tauri-apps/api/core');
-  await invoke('save_project_atomic', { path, content: fileContentFor(path, content) });
+  const file = fileToWrite(path, content, await textOnDisk(path));
+  await invoke('save_project_atomic', { path, content: file.content });
+  onSaved?.(file.ifcxSource);
 }
 
 /** Show an error message dialog. */

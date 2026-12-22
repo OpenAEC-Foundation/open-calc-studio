@@ -945,7 +945,11 @@
       "ifcxSchemaNewer": "File ini menggunakan versi skema yang lebih baru daripada versi Calc ini. Mungkin tidak semua isinya terlihat.",
       "noImporter": "Tidak ada pengimpor untuk berkas .{{extension}}",
       "openFailed": "Tidak dapat membuka berkas: {{error}}",
-      "reading": "Membaca {{name}}…"
+      "reading": "Membaca {{name}}…",
+      "ifcxNoEstimate": "Belum ada estimasi dalam berkas ini. Yang Anda buat disimpan di dalamnya, dan semua yang sudah ada di berkas tetap ada.",
+      "ifcxNotKept": "Tidak disimpan: data perangkat lunak lain dalam berkas .ifcx ini akan hilang. Gunakan Simpan sebagai dan pilih .ifcCalc.",
+      "ifcxIncomplete": "Berkas IFCX ini tidak lengkap: berisi bagian-bagian estimasi, tetapi bukan estimasinya sendiri.",
+      "ifcxChanged": "Tidak disimpan: program lain mengubah estimasi di file ini setelah Anda membukanya. Simpan versi Anda dengan nama lain."
     },
     "summary": {
       "siteCosts": "Biaya lapangan",
@@ -1494,5 +1498,7 @@
     "default": "bawaan",
     "help": "Hasil baris dan totalnya dibulatkan ke jumlah angka desimal ini. Angka yang Anda ketik tetap seperti yang diketik. Juga berlaku untuk cetakan dan BC3.",
     "undo": "Daftar pengukuran: angka desimal"
-  }
+  },
+  "downloadExtract": "Unduh ringkasan (OpenAEC IFCX)",
+  "downloadExtractHint": "Hanya item berharga dengan biaya langsungnya, untuk program lain. Simpan sebagai .ifcx untuk seluruh proyek."
 }

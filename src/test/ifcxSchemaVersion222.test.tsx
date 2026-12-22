@@ -7,12 +7,13 @@ import { IFCX_SCHEMA_VERSION } from '@/services/ifcx/schemaVersion';
 import { ifcxSchemaConflict, ifcxSchemaOf, isNewerSchema } from '@/services/ifcx/schemaOf';
 
 const disk = vi.hoisted(() => new Map<string, string>());
-const readTextFile = vi.hoisted(() => vi.fn(async (path: string) => {
+// Een .ifcx wordt als bytes gelezen: dan blijft een bytevolgordeteken bekend.
+const readFile = vi.hoisted(() => vi.fn(async (path: string) => {
   const text = disk.get(path);
   if (text === undefined) throw Error(`missing ${path}`);
-  return text;
+  return new TextEncoder().encode(text);
 }));
-vi.mock('@tauri-apps/plugin-fs', () => ({ readTextFile }));
+vi.mock('@tauri-apps/plugin-fs', () => ({ readFile, readTextFile: async (path: string) => new TextDecoder().decode(await readFile(path)) }));
 vi.mock('@/services/file/nativeFileService', async (importOriginal) => ({
   ...await importOriginal<typeof import('@/services/file/nativeFileService')>(),
   isTauriEnvironment: () => true,
@@ -89,7 +90,7 @@ describe('openen en recente bestanden (#222)', () => {
   beforeEach(async () => {
     (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
     useAppStore.setState(initial, true);
-    disk.clear(); readTextFile.mockClear(); vi.mocked(showError).mockClear();
+    disk.clear(); readFile.mockClear(); vi.mocked(showError).mockClear();
     paths = []; visible = false;
     node = document.createElement('div'); document.body.append(node); root = createRoot(node);
     await render();
@@ -147,11 +148,11 @@ describe('openen en recente bestanden (#222)', () => {
     disk.set('C:/p/a.ifcx', own); disk.set('C:/p/b.ifcCalc', '{}');
     paths = ['C:/p/weg.ifcx', 'C:/p/a.ifcx', 'C:/p/b.ifcCalc', 'ocs-host:c.ifcx'];
     await render();
-    expect(readTextFile).not.toHaveBeenCalled();
+    expect(readFile).not.toHaveBeenCalled();
     visible = true;
     await render();
     await until(() => Object.keys(versions).length > 0);
     expect(versions).toEqual({ 'C:/p/a.ifcx': IFCX_SCHEMA_VERSION });
-    expect(readTextFile.mock.calls.map(([p]) => p).sort()).toEqual(['C:/p/a.ifcx', 'C:/p/weg.ifcx']);
+    expect(readFile.mock.calls.map(([p]) => p).sort()).toEqual(['C:/p/a.ifcx', 'C:/p/weg.ifcx']);
   });
 });

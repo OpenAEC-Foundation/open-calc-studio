@@ -86,12 +86,29 @@ export function modelObjectNodes(model: TakeoffModel, works: SharedWork[], reser
 /** Deelt unieke paden uit. */
 class Paths {
   private used = new Set<string>();
-  take(preferred: string): string {
+  constructor(private opened: OpenedPaths | undefined) {}
+  /**
+   * `key` zegt welk onderdeel dit is (zie `openedPaths`): stond het al in het geopende bestand, dan
+   * houdt het zijn eigen knoop. Een nieuw onderdeel blijft van elke knoop af die daar al is.
+   */
+  take(preferred: string, key?: string): string {
+    const own = key && this.opened?.byKey.get(key)?.find((path) => !this.used.has(path));
+    if (own) { this.used.add(own); return own; }
     const base = cleanPath(preferred);
     let path = base;
-    for (let n = 2; this.used.has(path); n++) path = `${base}-${n}`;
+    for (let n = 2; this.used.has(path) || this.opened?.all.has(path); n++) path = `${base}-${n}`;
     this.used.add(path);
     return path;
+  }
+  /** Een regel. Uit een bestand van een ander heeft hij het pad van die knoop als id, en komt hij daar weer op. */
+  item(id: string, prefix: string, key: string): string {
+    const theirs = !prefix && this.opened?.all.has(id) && !this.opened.calc.has(id) && this.reserve(id);
+    return theirs ? id : this.take(prefix + id, key);
+  }
+  /** Het werk dat Calc zelf bij een post schrijft; een werk van een ander is al eerder bezet. */
+  ownWork(itemId: string): string {
+    const path = ownWorkPath(itemId);
+    return this.opened?.works.has(path) && this.reserve(path) ? path : this.take(path);
   }
   /** Een pad dat letterlijk zo moet blijven; `false` als het al bezet is. */
   reserve(path: string): boolean {
@@ -126,17 +143,30 @@ class Names {
 const withChildren = (path: string, attributes: Record<string, unknown>, names: Names): IfcxNode =>
   (names.children.length > 0 ? { path, children: Object.fromEntries(names.children), attributes } : { path, attributes });
 
+/** De paden in het bestand dat open is (#235): Calc gebruikt zijn eigen knopen opnieuw en blijft van die van anderen af. */
+export interface OpenedPaths {
+  all: ReadonlySet<string>;
+  /** Knopen met een attribuut van Calc, ook die van een andere begroting in hetzelfde bestand. */
+  calc: ReadonlySet<string>;
+  /** Knopen met een gedeeld werk. */
+  works: ReadonlySet<string>;
+  /** De knopen van dit project, met wat ze zijn: `item:<id>`, `sheet:<id>`, `snapshot:<id>/item:<id>`, … */
+  byKey: ReadonlyMap<string, string[]>;
+}
+
 export interface IfcxWriteOptions {
+  opened?: OpenedPaths;
   /** Verzamelt velden uit het project die niet in het schema staan (voor tests). */
   unmapped?: Set<string>;
 }
 
 class Writer {
   readonly data: IfcxNode[] = [];
-  readonly paths = new Paths();
+  readonly paths: Paths;
   /** De bewaarde werken, en erachter die Calc zelf bij een post schrijft. */
   readonly works: SharedWork[];
-  constructor(readonly unmapped: Set<string> | undefined, kept: SharedWork[]) {
+  constructor(readonly unmapped: Set<string> | undefined, kept: SharedWork[], opened: OpenedPaths | undefined) {
+    this.paths = new Paths(opened);
     // Hun pad staat vast, dus vóór alle andere.
     this.works = kept.filter((work) => this.paths.reserve(work.path));
   }
@@ -145,10 +175,10 @@ class Writer {
    * De regels als boom onder `names`. Zonder `estimates` (een momentopname of brongegevens)
    * krijgen ze geen IFC-klasse en geen gedeelde kosten, zodat andere tools ze niet meetellen.
    */
-  items(items: CostItem[], prefix: string, names: Names, scope: Scope, decimals: number, estimates?: Map<string, SharedEstimate>) {
+  items(items: CostItem[], prefix: string, part: string, names: Names, scope: Scope, decimals: number, estimates?: Map<string, SharedEstimate>) {
     const paths = new Map<CostItem, string>();
     for (const item of items) {
-      const path = this.paths.take(prefix + item.id);
+      const path = this.paths.item(item.id, prefix, `${part}item:${item.id}`);
       paths.set(item, path);
       scope.set('item', item.id, path);
     }
@@ -191,7 +221,7 @@ class Writer {
         attributes['openaec::cost::estimateItem'] = { quantity: path, ...estimate.estimate };
         if (estimate.targets.length > 0) attributes['openaec::links'] = estimate.targets.map((target) => ({ relation: 'costs', target }));
         if (estimate.work && !item.workReferences?.length) {
-          const work = this.paths.take(ownWorkPath(item.id));
+          const work = this.paths.ownWork(item.id);
           attributes[ITEM_WORK.key] = [{ work }];
           this.works.push({ path: work, attributes: { [WORK_KEY]: estimate.work } });
         }
@@ -209,14 +239,14 @@ class Writer {
   }
 
   /** Alles van één begroting onder een houder: het project zelf, of een momentopname. */
-  estimate(holder: { attributes: Record<string, unknown>; names: Names }, source: { schedule: CostSchedule; items: CostItem[]; offerte?: OfferteDocument }, prefix: string, scope: Scope, live: boolean) {
+  estimate(holder: { attributes: Record<string, unknown>; names: Names }, source: { schedule: CostSchedule; items: CostItem[]; offerte?: OfferteDocument }, prefix: string, part: string, scope: Scope, live: boolean) {
     const { schedule, items, offerte } = source;
     const { attributes, names } = holder;
-    const schedulePath = this.paths.take(prefix + (schedule.id || 'schedule'));
+    const schedulePath = this.paths.take(prefix + (schedule.id || 'schedule'), `${part}schedule`);
     const sources = schedule.pdfWorkspace?.sources ?? [];
     const models = schedule.ifcTakeoff?.models ?? [];
-    const pdfPaths = sources.map((source) => { const path = this.paths.take(prefix + source.id); scope.set('pdf', source.id, path); return path; });
-    const modelPaths = models.map((model) => { const path = this.paths.take(prefix + model.id); scope.set('model', model.id, path); return path; });
+    const pdfPaths = sources.map((source) => { const path = this.paths.take(prefix + source.id, `${part}pdf:${source.id}`); scope.set('pdf', source.id, path); return path; });
+    const modelPaths = models.map((model) => { const path = this.paths.take(prefix + model.id, `${part}model:${model.id}`); scope.set('model', model.id, path); return path; });
 
     // Net als in de IFC-export hoort de GlobalId bij het project, niet bij de begroting.
     const ifcGuid = toIfcGlobalId(schedule.ifcGuid);
@@ -228,7 +258,7 @@ class Writer {
     const scheduleNode: IfcxNode = { path: schedulePath, attributes: {} };
     const at = this.data.push(scheduleNode) - 1;
     const estimates = live ? new Map(sharedEstimates(schedule, items).map((e) => [e.item.id, e])) : undefined;
-    this.items(items, prefix, scheduleNames, scope, measurementDecimalsOf(schedule), estimates);
+    this.items(items, prefix, part, scheduleNames, scope, measurementDecimalsOf(schedule), estimates);
 
     const own: Record<string, unknown> = {};
     if (live) own['bsi::ifc::class'] = ifcClass('IfcCostSchedule');
@@ -249,7 +279,7 @@ class Writer {
       return out;
     };
     if (offerte) {
-      const path = this.paths.take(`${prefix}${offerte.id || `${schedule.id}-quotation`}`);
+      const path = this.paths.take(`${prefix}${offerte.id || `${schedule.id}-quotation`}`, `${part}quotation`);
       this.data.push({ path, attributes: value(QUOTATION, offerte, offerte.offerteNummer, 'IfcDocumentInformation') });
       names.add('Quotation', path);
     }
@@ -266,10 +296,10 @@ class Writer {
     });
     if (schedule.budgetExchange) {
       const { snapshot, ...exchange } = schedule.budgetExchange;
-      const path = this.paths.take(`${prefix}exchange`);
+      const path = this.paths.take(`${prefix}exchange`, `${part}exchange`);
       const exchangeNames = new Names();
       const exchangeNode = this.data.push({ path, attributes: {} }) - 1;
-      this.items(snapshot ?? [], `${path}-`, exchangeNames, new Scope(this.unmapped, scope), MEASUREMENT_DECIMALS);
+      this.items(snapshot ?? [], `${path}-`, `${part}exchange/`, exchangeNames, new Scope(this.unmapped, scope), MEASUREMENT_DECIMALS);
       this.data[exchangeNode] = withChildren(path, value(EXCHANGE_SOURCE, exchange, exchange.fileName), exchangeNames);
       names.add('ExchangeSource', path);
     }
@@ -304,11 +334,11 @@ function totalsOf(schedule: CostSchedule, items: CostItem[]) {
 export function projectToIfcx(project: ProjectFile, options: IfcxWriteOptions = {}): IfcxDocument {
   const { schedule } = project;
   // Een momentopname heeft dezelfde werken als het project.
-  const writer = new Writer(options.unmapped, [schedule, ...(project.snapshots ?? []).map((snapshot) => snapshot.schedule)].flatMap((source) => source.ifcx?.works ?? []));
+  const writer = new Writer(options.unmapped, [schedule, ...(project.snapshots ?? []).map((snapshot) => snapshot.schedule)].flatMap((source) => source.ifcx?.works ?? []), options.opened);
   const scope = new Scope(options.unmapped);
-  const projectPath = writer.paths.take(`${schedule.id || 'schedule'}-project`);
+  const projectPath = writer.paths.take(`${schedule.id || 'schedule'}-project`, 'project');
   const sheets = project.spreadsheets?.sheets ?? project.subSheets ?? [];
-  const sheetPaths = sheets.map((sheet) => { const path = writer.paths.take(sheet.id || 'sheet'); scope.set('sheet', sheet.id, path); return path; });
+  const sheetPaths = sheets.map((sheet) => { const path = writer.paths.take(sheet.id || 'sheet', `sheet:${sheet.id}`); scope.set('sheet', sheet.id, path); return path; });
 
   const names = new Names();
   const name = schedule.projectName || schedule.name;
@@ -321,10 +351,10 @@ export function projectToIfcx(project: ProjectFile, options: IfcxWriteOptions = 
   Object.assign(attributes, projectMetadata(schedule, { organization: project.companyInfo?.name, createdAt: fileData.createdAt, modifiedAt: fileData.modifiedAt }));
 
   writer.data.push({ path: projectPath, attributes });
-  writer.estimate({ attributes, names }, project, '', scope, true);
+  writer.estimate({ attributes, names }, project, '', '', scope, true);
 
   if (project.companyInfo) {
-    const path = writer.paths.take(`${schedule.id || 'schedule'}-company`);
+    const path = writer.paths.take(`${schedule.id || 'schedule'}-company`, 'company');
     const own: Record<string, unknown> = { 'bsi::ifc::class': ifcClass('IfcOrganization') };
     if (project.companyInfo.name) own['openaec::label'] = project.companyInfo.name;
     COMPANY.write({ value: project.companyInfo }, own, scope);
@@ -338,14 +368,14 @@ export function projectToIfcx(project: ProjectFile, options: IfcxWriteOptions = 
     names.add(`Spreadsheet-${i + 1}`, sheetPaths[i]);
   });
   (project.snapshots ?? []).forEach((snapshot, i) => {
-    const path = writer.paths.take(`snapshot-${i + 1}`);
+    const path = writer.paths.take(`snapshot-${i + 1}`, `snapshot:${snapshot.id}`);
     const own: Record<string, unknown> = snapshot.label ? { 'openaec::label': snapshot.label } : {};
     const { schedule: _schedule, items: _items, offerte: _offerte, ...header } = snapshot;
     const snapshotScope = new Scope(options.unmapped, scope);
     SNAPSHOT.write({ value: header }, own, snapshotScope);
     const snapshotNames = new Names();
     const at = writer.data.push({ path, attributes: own }) - 1;
-    writer.estimate({ attributes: own, names: snapshotNames }, snapshot, `${path}-`, snapshotScope, false);
+    writer.estimate({ attributes: own, names: snapshotNames }, snapshot, `${path}-`, `snapshot:${snapshot.id}/`, snapshotScope, false);
     writer.data[at] = withChildren(path, own, snapshotNames);
     names.add(`Snapshot-${i + 1}`, path);
   });

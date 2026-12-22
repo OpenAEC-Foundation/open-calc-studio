@@ -1,6 +1,6 @@
 import { makeCostItem, normalizeUnit } from './core';
 import type { ImportResult } from './types';
-import { ITEM_WORK } from '@/services/ifcx/calcSchema';
+import { DESCRIPTION_KEY, ITEM_WORK, NAME_KEY } from '@/services/ifcx/calcSchema';
 import { readWorks } from '@/services/ifcx/work';
 import { composeIfcx } from '@/services/ifc/ifcxCompose';
 
@@ -82,8 +82,9 @@ export function importOpenaecIfcx(data: SharedIfcxNode[]): ImportResult | null {
       ...targets.map(target => ({ id: target, name: 'IFCX model reference' })),
     ];
     return makeCostItem({
-      id: path, rowType: 'begrotingspost', sortOrder: index, code: String(index + 1),
-      description: label, quantity: value, unit: normalizedUnit, normUnitPrice: nativeRate,
+      id: path, rowType: 'begrotingspost', sortOrder: index, code: text(attrs[NAME_KEY]) || String(index + 1),
+      // Staan de officiële namen erop, dan zijn dat de code en omschrijving: zo schrijft Calc ze ook.
+      description: text(attrs[DESCRIPTION_KEY]) || label, quantity: value, unit: normalizedUnit, normUnitPrice: nativeRate,
       unitPrice: nativeRate, total,
       // A typed (inline) quantity without model links is an ordinary free item.
       ...(sources.length ? { quantityOrigin: { source: 'ifc' as const, label, verified: false, value, unit: normalizedUnit,

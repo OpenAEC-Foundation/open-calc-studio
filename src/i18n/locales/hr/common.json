@@ -945,7 +945,11 @@
       "ifcxSchemaNewer": "Ova datoteka koristi noviju verziju sheme od ove verzije Calca. Možda nećete vidjeti sav sadržaj.",
       "noImporter": "Nije pronađen uvoznik za .{{extension}} datoteke",
       "openFailed": "Datoteku nije moguće otvoriti: {{error}}",
-      "reading": "Učitavanje {{name}}…"
+      "reading": "Učitavanje {{name}}…",
+      "ifcxNoEstimate": "U ovoj datoteci još nema troškovnika. Ono što izradite sprema se u nju, a sve što je već u datoteci ostaje.",
+      "ifcxNotKept": "Nije spremljeno: podaci drugog softvera u ovoj .ifcx datoteci bili bi izgubljeni. Upotrijebite Spremi kao i odaberite .ifcCalc.",
+      "ifcxIncomplete": "Ova IFCX datoteka nije potpuna: sadrži dijelove troškovnika, ali ne i sam troškovnik.",
+      "ifcxChanged": "Nije spremljeno: drugi je program promijenio troškovnik u ovoj datoteci nakon što ste je otvorili. Spremite svoju verziju pod drugim nazivom."
     },
     "summary": {
       "siteCosts": "Troškovi gradilišta",
@@ -1496,5 +1500,7 @@
     "default": "zadano",
     "help": "Rezultati redaka i zbroj zaokružuju se na ovoliko decimala. Brojevi koje sami upišete ostaju kakvi jesu. Vrijedi i za ispis i BC3.",
     "undo": "Izmjera: decimale"
-  }
+  },
+  "downloadExtract": "Preuzmi izvadak (OpenAEC IFCX)",
+  "downloadExtractHint": "Samo stavke s cijenom i njihovi izravni troškovi, za druge programe. Za cijeli projekt spremite kao .ifcx."
 }

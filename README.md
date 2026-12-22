@@ -134,7 +134,7 @@ For the mobile browser, serve a web build over HTTPS. Android and iPhone use the
 
 - Navigable structure tree with synchronized selection, drag-and-drop, context-menu moves and depth controls.
 - Per-estimate currency and explicit number notation; changing currency never converts amounts.
-- [Shared OpenAEC IFCX import](docs/ifcx-interoperability.md), retaining model references, source rates and rounded amounts while protecting exchange source files from native overwrite.
+- [Shared OpenAEC IFCX import](docs/ifcx-interoperability.md), retaining model references, source rates and rounded amounts while keeping everything other tools put in the file.
 - Hierarchical estimates with chapters, cost items, production norms, hourly rates, resource classifications, overhead, profit, mixed VAT and rounding.
 - Editable grid, spreadsheets, variants, snapshots, reports, quantities from IFC-Lite and persisted PDF measurements.
 - General Excel/CSV column mapping, including Spanish headers, hierarchical chapter codes and labour/material/equipment cost splits.
