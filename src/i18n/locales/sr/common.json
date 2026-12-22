@@ -941,6 +941,7 @@
     "files": {
       "ifcxSchema": "IFCX шема",
       "ifcxSchemaOwn": "Ова верзија Calc-а",
+      "ifcxSchemaConflict": "Ова датотека наводи две верзије шеме: {{used}} и {{other}}. Calc користи {{used}}.",
       "ifcxSchemaNewer": "Ова датотека користи новију верзију шеме од ове верзије Calc-а. Можда нећете видети сав садржај.",
       "noImporter": "Није пронађен увозник за .{{extension}} датотеке",
       "openFailed": "Датотека се не може отворити: {{error}}",

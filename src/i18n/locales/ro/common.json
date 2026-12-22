@@ -942,6 +942,7 @@
     "files": {
       "ifcxSchema": "Schema IFCX",
       "ifcxSchemaOwn": "Această versiune Calc",
+      "ifcxSchemaConflict": "Acest fișier indică două versiuni de schemă: {{used}} și {{other}}. Calc folosește {{used}}.",
       "ifcxSchemaNewer": "Acest fișier folosește o versiune de schemă mai nouă decât această versiune Calc. Este posibil să nu vedeți tot conținutul.",
       "noImporter": "Nu s-a găsit niciun importator pentru fișierele .{{extension}}",
       "openFailed": "Fișierul nu poate fi deschis: {{error}}",

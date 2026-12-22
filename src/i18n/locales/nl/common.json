@@ -941,6 +941,7 @@
     "files": {
       "ifcxSchema": "IFCX-schema",
       "ifcxSchemaOwn": "Deze Calc",
+      "ifcxSchemaConflict": "Dit bestand noemt twee schemaversies: {{used}} en {{other}}. Calc gebruikt {{used}}.",
       "ifcxSchemaNewer": "Dit bestand gebruikt een nieuwere schemaversie dan deze Calc. Mogelijk zie je niet alles.",
       "noImporter": "Geen importer gevonden voor .{{extension}} bestanden",
       "openFailed": "Kan bestand niet openen: {{error}}",

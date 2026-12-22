@@ -941,6 +941,7 @@
     "files": {
       "ifcxSchema": "Skima ya IFCX",
       "ifcxSchemaOwn": "Toleo hili la Calc",
+      "ifcxSchemaConflict": "Faili hii inataja matoleo mawili ya skima: {{used}} na {{other}}. Calc inatumia {{used}}.",
       "ifcxSchemaNewer": "Faili hii inatumia toleo jipya zaidi la skima kuliko toleo hili la Calc. Huenda usione yote yaliyomo.",
       "noImporter": "Hakuna kiingizaji kilichopatikana kwa faili za .{{extension}}",
       "openFailed": "Imeshindwa kufungua faili: {{error}}",

@@ -8,13 +8,14 @@ import {
   PDF_SOURCE, PROJECT_ATTRIBUTES, QUOTATION, SCHEDULE_ATTRIBUTES, SCHEDULE_KEY, SNAPSHOT, SPREADSHEET, TAKEOFF_MODEL,
 } from './calcSchema';
 import { IFCX_LAYOUT } from './schemaVersion';
+import { readWorks, withoutOwnWorks } from './work';
 
 /**
  * Lees een compleet Calc-project uit IFCX: de omgekeerde weg van `writeProject.ts`.
  *
  * Calc leest zijn eigen attributen (`openaec::calc::…`). De gedeelde (`openaec::quantity`,
  * `openaec::cost::estimateItem`, `openaec::label`) en de totalen zijn daarvan afgeleid en
- * worden hier niet teruggelezen.
+ * worden hier niet teruggelezen. Gedeelde werkzaamheden wel, zie `work.ts`.
  */
 
 type Node = ComposedIfcxNode;
@@ -114,7 +115,7 @@ export const isCalcIfcx = (data: unknown): boolean =>
 export const ifcxToProject = (json: string): ProjectFile | null => calcIfcxToProject(JSON.parse(json));
 
 /** Idem, vanaf de al gelezen JSON. */
-export function calcIfcxToProject(doc: { data?: unknown } | null): ProjectFile | null {
+export function calcIfcxToProject(doc: { header?: unknown; data?: unknown } | null): ProjectFile | null {
   if (!isCalcIfcx(doc?.data)) return null;
   const roots = composeIfcx(doc!.data);
   const refs = new Ids(roots);
@@ -152,7 +153,7 @@ export function calcIfcxToProject(doc: { data?: unknown } | null): ProjectFile |
   const company = children.map((child) => COMPANY.read(attributesOf(child), refs).value).find(Boolean);
   const { activeSheetId, layout: _layout, ...rest } = file;
   // Via de gewone lezer, zodat een ouder bestand dezelfde migraties krijgt als een .ifcCalc.
-  return deserializeProject(JSON.stringify({
+  const result = deserializeProject(JSON.stringify({
     ...rest,
     version: file.version || FILE_FORMAT_VERSION,
     createdAt: file.createdAt || now,
@@ -162,4 +163,12 @@ export function calcIfcxToProject(doc: { data?: unknown } | null): ProjectFile |
     spreadsheets: { sheets: children.flatMap((child) => SPREADSHEET.read(attributesOf(child), refs).value ?? []), activeSheetId },
     ...(snapshots.length > 0 ? { snapshots } : {}),
   }));
+  const works = withoutOwnWorks(result, readWorks(roots));
+  const schemaInHeader = !!(doc!.header as { openaecSchema?: unknown } | undefined)?.openaecSchema;
+  if (works.length > 0 || schemaInHeader) {
+    const ifcx = { ...(works.length > 0 ? { works } : {}), ...(schemaInHeader ? { schemaInHeader } : {}) };
+    // Ook bij een momentopname, zodat een verwijzing daarin haar werk houdt.
+    for (const { schedule } of [result, ...(result.snapshots ?? [])]) schedule.ifcx = structuredClone(ifcx);
+  }
+  return result;
 }

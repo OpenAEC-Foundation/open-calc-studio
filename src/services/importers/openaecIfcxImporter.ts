@@ -1,5 +1,8 @@
 import { makeCostItem, normalizeUnit } from './core';
 import type { ImportResult } from './types';
+import { ITEM_WORK } from '@/services/ifcx/calcSchema';
+import { readWorks } from '@/services/ifcx/work';
+import { composeIfcx } from '@/services/ifc/ifcxCompose';
 
 export interface SharedIfcxNode {
   path?: string;
@@ -13,6 +16,9 @@ function finite(v: unknown, path: string, field: string): number {
   if (typeof v !== 'number' || !Number.isFinite(v)) throw new Error(`IFCX ${path}: invalid ${field}.`);
   return v;
 }
+
+/** Work paths belong to the other file and stay as they are. */
+const asIs = { toPath: (_kind: string, id: string) => id, toId: (_kind: string, path: string) => path };
 
 /** Read-only interoperability profile. No remote imports, geometry inference or export migration. */
 export function importOpenaecIfcx(data: SharedIfcxNode[]): ImportResult | null {
@@ -86,8 +92,10 @@ export function importOpenaecIfcx(data: SharedIfcxNode[]): ImportResult | null {
         sourceRate: rate, sourceRateUnit: cost.unit, sourceRoundedAmount: total,
         status: cost.status, assumption: cost.assumption,
         rounding: 'Native rate = rounded source amount / quantity. Source rate retained in notes.' }),
+      ...ITEM_WORK.read(attrs, asIs),
     });
   });
-  return { format: 'ifcx', items, schedule: { name: 'OpenAEC IFCX', currency, directCostsOnly: true },
+  const works = readWorks(composeIfcx(data));
+  return { format: 'ifcx', items, schedule: { name: 'OpenAEC IFCX', currency, directCostsOnly: true, ...(works.length ? { ifcx: { works } } : {}) },
     warnings: ['OpenAEC IFCX import: model references and source rates are retained. Quantities are captured values, not live model links. Only direct costs are included; review assumptions before use.'] };
 }

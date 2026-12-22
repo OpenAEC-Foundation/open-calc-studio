@@ -941,6 +941,7 @@
     "files": {
       "ifcxSchema": "IFCX-skeema",
       "ifcxSchemaOwn": "Tämä Calc-versio",
+      "ifcxSchemaConflict": "Tiedostossa on kaksi skeemaversiota: {{used}} ja {{other}}. Calc käyttää versiota {{used}}.",
       "ifcxSchemaNewer": "Tiedosto käyttää uudempaa skeemaversiota kuin tämä Calc-versio. Kaikki sisältö ei ehkä näy.",
       "noImporter": "Tuontityökalua ei löytynyt .{{extension}}-tiedostoille",
       "openFailed": "Tiedostoa ei voi avata: {{error}}",

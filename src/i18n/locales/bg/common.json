@@ -941,6 +941,7 @@
     "files": {
       "ifcxSchema": "IFCX схема",
       "ifcxSchemaOwn": "Тази версия на Calc",
+      "ifcxSchemaConflict": "Този файл посочва две версии на схемата: {{used}} и {{other}}. Calc използва {{used}}.",
       "ifcxSchemaNewer": "Този файл използва по-нова версия на схемата от тази версия на Calc. Възможно е да не виждате цялото съдържание.",
       "noImporter": "Няма намерен импортер за .{{extension}} файлове",
       "openFailed": "Файлът не може да бъде отворен: {{error}}",

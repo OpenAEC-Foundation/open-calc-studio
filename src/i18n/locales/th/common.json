@@ -941,6 +941,7 @@
     "files": {
       "ifcxSchema": "สคีมา IFCX",
       "ifcxSchemaOwn": "Calc เวอร์ชันนี้",
+      "ifcxSchemaConflict": "ไฟล์นี้ระบุเวอร์ชันสคีมาสองเวอร์ชัน: {{used}} และ {{other}} โดย Calc ใช้ {{used}}",
       "ifcxSchemaNewer": "ไฟล์นี้ใช้สคีมาเวอร์ชันใหม่กว่า Calc เวอร์ชันนี้ คุณอาจไม่เห็นเนื้อหาทั้งหมด",
       "noImporter": "ไม่พบตัวนำเข้าสำหรับไฟล์ .{{extension}}",
       "openFailed": "ไม่สามารถเปิดไฟล์: {{error}}",
