@@ -600,11 +600,12 @@
     "reachedIn": "Nådd",
     "agreed": "Avtalt",
     "calculation": "Beregning",
-    "settle": "Avregning",
     "workDone": "Arbeid utført",
     "leftToBill": "Gjenstår å fakturere",
     "overSum": "Over kontraktssummen",
-    "settleWork": "Arbeidets fremdrift"
+    "notUsed": "Brukes ikke",
+    "milestonesUse": "Bruk milepæler",
+    "milestonesStop": "Ikke bruk milepæler"
   },
   "reportLogo": {
     "title": "Rapportlogo",

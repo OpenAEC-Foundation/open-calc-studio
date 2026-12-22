@@ -235,13 +235,6 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 .exec-panel-actions > .oa-button { flex: 1 1 0; justify-content: center; white-space: nowrap; }
 
 .right-panel-body.exec-panel-body { padding: 0; }
-/* How the client pays decides what stands under it. */
-.exec-pay { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 9px 12px; }
-.exec-pay > span { color: var(--oa-text-secondary); }
-.exec-pay > label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
-.exec-pay input { width: 14px; height: 14px; margin: 0; accent-color: var(--oa-accent); cursor: inherit; }
-/* Locked, but still what the figures under it go by. */
-.exec-pay > label:has(:disabled) { cursor: default; }
 
 /* A heading with what its part comes to, on the band of a chapter row. */
 .exec-panel .exec-section-head { min-height: 30px; padding: 4px 12px; border-top: 1px solid var(--oa-border); background: var(--oa-hover); color: var(--oa-text); font-size: var(--oa-size-label); font-weight: var(--oa-weight-semibold); text-align: start; }
@@ -304,6 +297,8 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 .exec-item-sum.exec-item-sum--waiting { color: var(--oa-text-secondary); font-weight: var(--oa-weight-regular); }
 .exec-list-add { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 0; margin-inline-start: -8px; }
 .exec-add::before { content: "+"; }
+/* Back to paying by the work: at the end of the line, and quiet. */
+.exec-list-add > .exec-milestones-stop { margin-inline-start: auto; color: var(--oa-text-secondary); font-weight: var(--oa-weight-regular); }
 .exec-list > .exec-panel-note, .exec-list > .exec-deviations { margin-top: 6px; }
 
 /* The lines of the payment certificate: each result closes off what stands above it, with some room after it. */

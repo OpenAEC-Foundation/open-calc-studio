@@ -600,11 +600,12 @@
     "reachedIn": "Đã đạt",
     "agreed": "Đã thống nhất",
     "calculation": "Cách tính",
-    "settle": "Thanh toán",
     "workDone": "Công việc hoàn thành",
     "leftToBill": "Còn phải lập hóa đơn",
     "overSum": "Vượt giá nhận thầu",
-    "settleWork": "Tiến độ công việc"
+    "notUsed": "Không dùng",
+    "milestonesUse": "Dùng các mốc",
+    "milestonesStop": "Không dùng các mốc"
   },
   "reportLogo": {
     "title": "Logo trong báo cáo",

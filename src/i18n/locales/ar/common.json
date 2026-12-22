@@ -604,11 +604,12 @@
     "reachedIn": "تحقق",
     "agreed": "المعتمدة",
     "calculation": "الحساب",
-    "settle": "الفوترة",
     "workDone": "العمل المنجز",
     "leftToBill": "المتبقي للفوترة",
     "overSum": "فوق قيمة العقد",
-    "settleWork": "تقدم العمل"
+    "notUsed": "غير مستخدمة",
+    "milestonesUse": "استخدام المعالم الرئيسية",
+    "milestonesStop": "عدم استخدام المعالم الرئيسية"
   },
   "reportLogo": {
     "title": "شعار التقرير",

@@ -600,11 +600,12 @@
     "reachedIn": "Uppnådd",
     "agreed": "Överenskommet",
     "calculation": "Beräkning",
-    "settle": "Avräkning",
     "workDone": "Arbete utfört",
     "leftToBill": "Kvar att fakturera",
     "overSum": "Över entreprenadsumman",
-    "settleWork": "Arbetets framskridande"
+    "notUsed": "Används inte",
+    "milestonesUse": "Använd milstolpar",
+    "milestonesStop": "Använd inte milstolpar"
   },
   "reportLogo": {
     "title": "Rapportlogotyp",

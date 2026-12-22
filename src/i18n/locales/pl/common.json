@@ -602,11 +602,12 @@
     "reachedIn": "Osiągnięty",
     "agreed": "Uzgodnione",
     "calculation": "Obliczenie",
-    "settle": "Rozliczenie",
     "workDone": "Wykonane prace",
     "leftToBill": "Pozostało do zafakturowania",
     "overSum": "Ponad wartość umowy",
-    "settleWork": "Postęp prac"
+    "notUsed": "Nieużywane",
+    "milestonesUse": "Użyj kamieni milowych",
+    "milestonesStop": "Nie używaj kamieni milowych"
   },
   "reportLogo": {
     "title": "Logo w raporcie",

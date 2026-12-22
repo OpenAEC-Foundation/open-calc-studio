@@ -600,11 +600,12 @@
     "reachedIn": "Postignuta",
     "agreed": "Dogovoreno",
     "calculation": "Izračun",
-    "settle": "Obračun",
     "workDone": "Izvedeni radovi",
     "leftToBill": "Preostalo za obračun",
     "overSum": "Iznad ugovorene cijene",
-    "settleWork": "Napredak radova"
+    "notUsed": "Ne koristi se",
+    "milestonesUse": "Koristi prekretnice",
+    "milestonesStop": "Ne koristi prekretnice"
   },
   "reportLogo": {
     "title": "Logotip izvještaja",

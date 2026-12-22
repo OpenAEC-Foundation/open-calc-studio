@@ -600,11 +600,12 @@
     "reachedIn": "Atteint",
     "agreed": "Acceptés",
     "calculation": "Calcul",
-    "settle": "Facturation",
     "workDone": "Travaux réalisés",
     "leftToBill": "Reste à facturer",
     "overSum": "Au-delà du montant du marché",
-    "settleWork": "Avancement des travaux"
+    "notUsed": "Non utilisés",
+    "milestonesUse": "Utiliser des jalons",
+    "milestonesStop": "Ne pas utiliser de jalons"
   },
   "reportLogo": {
     "title": "Logo du rapport",

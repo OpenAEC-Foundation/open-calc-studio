@@ -793,7 +793,7 @@ Gebruik de termijnstaat als je een termijn factureert: één pagina die laat zie
 3. Een andere termijn kies je in de balk boven het rapport.
 4. Klik op **PDF Export** of **Afdrukken**.
 
-Het paneel staat in **Uitvoering** op de plek van **Eigenschappen** en rekent mee terwijl je de termijn invult. Bovenaan staat altijd wat er te betalen is. Daaronder kies je hoe de opdrachtgever betaalt en staan de onderdelen: **Mijlpalen** als er in vaste delen betaald wordt, **Meer- en minderwerk**, en **Berekening** met dezelfde regels als de termijnstaat. Klik op een kop om dat deel open of dicht te klappen; het programma onthoudt je keuze.
+Het paneel staat in **Uitvoering** op de plek van **Eigenschappen** en rekent mee terwijl je de termijn invult. Bovenaan staat altijd wat er te betalen is. Daaronder staan de onderdelen: **Mijlpalen** voor betalen in vaste delen, **Meer- en minderwerk**, en **Berekening** met dezelfde regels als de termijnstaat. Klik op een kop om dat deel open of dicht te klappen; het programma onthoudt je keuze.
 
 Met de dubbele pijl rechtsboven klap je het hele paneel in tot een balk aan de zijkant; klik op die balk om het weer te openen. Sleep de linkerrand om het breder of smaller te maken.
 
@@ -813,7 +813,7 @@ Met de dubbele pijl rechtsboven klap je het hele paneel in tot een balk aan de z
 
 Inhouding en voorschot komen uit **Begroting › Projectgegevens**, kaart **Contract**: **Inhouding per termijn (%)** en **Voorschot excl. btw (€)**. Regels die niet spelen, staan er niet. Het voorschot wordt verrekend in de pas met het contractwerk: is daarvan 40% gedaan, dan is 40% van het voorschot verrekend. Vervallen werk telt daarbij niet mee en meerwerk ook niet. De inhouding wordt nog niet terugbetaald: een eindafrekening die de inhouding vrijgeeft, maak je nu nog buiten Open Calc Studio.
 
-Heb je vaste termijnen per mijlpaal afgesproken en in het paneel gekozen voor **In vaste delen (mijlpalen)**, dan rekent de termijnstaat met de regel **Bereikte mijlpalen t/m deze termijn**. Meer- en minderwerk staat er dan onder op een eigen regel: **Meer- en minderwerk t/m deze termijn**. Zie [Mijlpalenregeling: afrekenen per mijlpaal](#mijlpalenregeling-afrekenen-per-mijlpaal).
+Heb je vaste termijnen per mijlpaal afgesproken en in het paneel mijlpalen ingevuld, dan rekent de termijnstaat met de regel **Bereikte mijlpalen t/m deze termijn**. Meer- en minderwerk staat er dan onder op een eigen regel: **Meer- en minderwerk t/m deze termijn**. Zie [Mijlpalenregeling: afrekenen per mijlpaal](#mijlpalenregeling-afrekenen-per-mijlpaal).
 
 ### Contractnummer en ondertekening
 
@@ -830,11 +830,11 @@ Gebruik een mijlpalenregeling als je met de opdrachtgever vaste termijnen hebt a
 ### De regeling invoeren
 
 1. Open **Uitvoering** en klik op een termijn. Rechts staat het paneel **Termijnstaat**. Is het ingeklapt, klik dan op de balk met die naam.
-2. Kies bij **Hoe betaalt de opdrachtgever?** voor **In vaste delen (mijlpalen)**. De eerste mijlpaal staat klaar.
+2. Klik op het kopje **Mijlpalen** en dan op **Mijlpaal toevoegen**. Vanaf nu betaalt de opdrachtgever in vaste delen, en de eerste mijlpaal staat klaar.
 3. Typ de naam en het percentage van de aanneemsom, of typ het bedrag. Het andere volgt vanzelf.
 4. Klik op **Mijlpaal toevoegen** voor de volgende. Onder de lijst staat hoeveel er nog te verdelen is.
 
-De mijlpalen gelden voor het hele project. Staan er nog andere termijnen open, dan vraagt het programma eerst of je door wilt gaan: hun bedragen veranderen mee. Zet een termijn die al gefactureerd is dus eerst vast. Kies je weer **Naar de stand van het werk**, dan blijft de lijst bewaard.
+De mijlpalen gelden voor het hele project. Staan er nog andere termijnen open, dan vraagt het programma eerst of je door wilt gaan: hun bedragen veranderen mee. Zet een termijn die al gefactureerd is dus eerst vast. Wil je weer afrekenen naar de stand van het werk, klik dan onder de lijst op **Mijlpalen niet gebruiken**. De lijst blijft bewaard; met **Mijlpalen gebruiken** haal je hem terug.
 
 ### Een mijlpaal is bereikt
 
@@ -848,7 +848,7 @@ Een mijlpaal die niet bij één hoofdstuk hoort, zoals "bij opdracht" of "wind- 
 
 ### Wat de termijnstaat doet
 
-| Naar de stand van het werk | In vaste delen (mijlpalen) |
+| Zonder mijlpalen: naar de stand van het werk | Met mijlpalen: in vaste delen |
 | --- | --- |
 | Waarde van het gemeten werk t/m de termijn | Percentage van de bereikte mijlpalen t/m de termijn, genomen van de aanneemsom |
 | Regel **Waarde van het werk t/m deze termijn** | Regel **Bereikte mijlpalen t/m deze termijn**, en eronder **Meer- en minderwerk t/m deze termijn** als dat er is |

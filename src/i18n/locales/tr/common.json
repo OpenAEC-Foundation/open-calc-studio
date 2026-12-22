@@ -600,11 +600,12 @@
     "reachedIn": "Ulaşıldı",
     "agreed": "Anlaşılan",
     "calculation": "Hesaplama",
-    "settle": "Faturalama",
     "workDone": "Tamamlanan iş",
     "leftToBill": "Faturalanacak kalan",
     "overSum": "Sözleşme bedelinin üzerinde",
-    "settleWork": "İşin ilerlemesi"
+    "notUsed": "Kullanılmıyor",
+    "milestonesUse": "Kilometre taşlarını kullan",
+    "milestonesStop": "Kilometre taşlarını kullanma"
   },
   "reportLogo": {
     "title": "Rapor logosu",

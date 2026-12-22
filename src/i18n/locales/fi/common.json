@@ -600,11 +600,12 @@
     "reachedIn": "Saavutettu",
     "agreed": "Sovittu",
     "calculation": "Laskelma",
-    "settle": "Laskutus",
     "workDone": "Työ valmiina",
     "leftToBill": "Laskuttamatta",
     "overSum": "Yli urakkasumman",
-    "settleWork": "Työn edistyminen"
+    "notUsed": "Ei käytössä",
+    "milestonesUse": "Käytä välitavoitteita",
+    "milestonesStop": "Älä käytä välitavoitteita"
   },
   "reportLogo": {
     "title": "Raportin logo",

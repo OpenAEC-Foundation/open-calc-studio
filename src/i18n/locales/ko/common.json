@@ -600,11 +600,12 @@
     "reachedIn": "달성",
     "agreed": "합의됨",
     "calculation": "계산",
-    "settle": "청구 방식",
     "workDone": "공사 진행률",
     "leftToBill": "미청구 금액",
     "overSum": "도급금액 초과",
-    "settleWork": "기성고"
+    "notUsed": "사용 안 함",
+    "milestonesUse": "마일스톤 사용",
+    "milestonesStop": "마일스톤 사용 안 함"
   },
   "reportLogo": {
     "title": "보고서 로고",

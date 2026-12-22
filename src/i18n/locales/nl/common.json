@@ -634,11 +634,12 @@
     "reachedIn": "Bereikt",
     "agreed": "Akkoord",
     "calculation": "Berekening",
-    "settle": "Afrekenen",
     "workDone": "Werk gereed",
     "leftToBill": "Nog te factureren",
     "overSum": "Boven de aanneemsom",
-    "settleWork": "Stand van het werk"
+    "notUsed": "Niet gebruikt",
+    "milestonesUse": "Mijlpalen gebruiken",
+    "milestonesStop": "Mijlpalen niet gebruiken"
   },
   "reportLogo": {
     "title": "Rapport-logo",

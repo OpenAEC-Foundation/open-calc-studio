@@ -600,11 +600,12 @@
     "reachedIn": "Elérve",
     "agreed": "Elfogadva",
     "calculation": "Számítás",
-    "settle": "Számlázás",
     "workDone": "Elkészült munka",
     "leftToBill": "Még számlázandó",
     "overSum": "A vállalási ár felett",
-    "settleWork": "Munka állása"
+    "notUsed": "Nincs használatban",
+    "milestonesUse": "Mérföldkövek használata",
+    "milestonesStop": "Mérföldkövek nélkül"
   },
   "reportLogo": {
     "title": "Jelentés logója",

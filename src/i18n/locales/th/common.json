@@ -600,11 +600,12 @@
     "reachedIn": "บรรลุ",
     "agreed": "ตกลงแล้ว",
     "calculation": "การคำนวณ",
-    "settle": "การเรียกเก็บเงิน",
     "workDone": "งานที่แล้วเสร็จ",
     "leftToBill": "ยังไม่ได้เรียกเก็บ",
     "overSum": "เกินราคาค่าจ้างเหมา",
-    "settleWork": "ความคืบหน้าของงาน"
+    "notUsed": "ไม่ได้ใช้",
+    "milestonesUse": "ใช้หมุดหมาย",
+    "milestonesStop": "ไม่ใช้หมุดหมาย"
   },
   "reportLogo": {
     "title": "โลโก้ในรายงาน",

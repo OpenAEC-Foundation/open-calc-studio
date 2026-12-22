@@ -602,11 +602,12 @@
     "reachedIn": "הושגה",
     "agreed": "מוסכם",
     "calculation": "חישוב",
-    "settle": "חיוב",
     "workDone": "עבודה שבוצעה",
     "leftToBill": "נותר לחיוב",
     "overSum": "מעל סכום החוזה",
-    "settleWork": "התקדמות העבודה"
+    "notUsed": "לא בשימוש",
+    "milestonesUse": "שימוש באבני דרך",
+    "milestonesStop": "ללא אבני דרך"
   },
   "reportLogo": {
     "title": "לוגו הדוח",

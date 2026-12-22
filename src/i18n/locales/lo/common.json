@@ -601,11 +601,12 @@
     "reachedIn": "ບັນລຸ",
     "agreed": "ຕົກລົງແລ້ວ",
     "calculation": "ການຄິດໄລ່",
-    "settle": "ການເກັບເງິນ",
     "workDone": "ວຽກສຳເລັດ",
     "leftToBill": "ຍັງຕ້ອງເກັບເງິນ",
     "overSum": "ເກີນມູນຄ່າສັນຍາ",
-    "settleWork": "ຄວາມຄືບໜ້າຂອງວຽກ"
+    "notUsed": "ບໍ່ໄດ້ໃຊ້",
+    "milestonesUse": "ໃຊ້ຫຼັກໝາຍ",
+    "milestonesStop": "ບໍ່ໃຊ້ຫຼັກໝາຍ"
   },
   "reportLogo": {
     "title": "ໂລໂກ້ບົດລາຍງານ",

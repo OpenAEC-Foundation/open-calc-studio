@@ -600,11 +600,12 @@
     "reachedIn": "Assolida",
     "agreed": "Aprovats",
     "calculation": "Càlcul",
-    "settle": "Facturació",
     "workDone": "Obra executada",
     "leftToBill": "Pendent de facturar",
     "overSum": "Per sobre del pressupost de contracta",
-    "settleWork": "Avanç de l'obra"
+    "notUsed": "No s'utilitzen",
+    "milestonesUse": "Utilitza fites",
+    "milestonesStop": "No utilitzis fites"
   },
   "reportLogo": {
     "title": "Logotip de l'informe",

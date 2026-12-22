@@ -10,11 +10,11 @@ Gebruik een mijlpalenregeling als je met de opdrachtgever vaste termijnen hebt a
 ## De regeling invoeren
 
 1. Open **Uitvoering** en klik op een termijn. Rechts staat het paneel **Termijnstaat**. Is het ingeklapt, klik dan op de balk met die naam.
-2. Kies bij **Hoe betaalt de opdrachtgever?** voor **In vaste delen (mijlpalen)**. De eerste mijlpaal staat klaar.
+2. Klik op het kopje **Mijlpalen** en dan op **Mijlpaal toevoegen**. Vanaf nu betaalt de opdrachtgever in vaste delen, en de eerste mijlpaal staat klaar.
 3. Typ de naam en het percentage van de aanneemsom, of typ het bedrag. Het andere volgt vanzelf.
 4. Klik op **Mijlpaal toevoegen** voor de volgende. Onder de lijst staat hoeveel er nog te verdelen is.
 
-De mijlpalen gelden voor het hele project. Staan er nog andere termijnen open, dan vraagt het programma eerst of je door wilt gaan: hun bedragen veranderen mee. Zet een termijn die al gefactureerd is dus eerst vast. Kies je weer **Naar de stand van het werk**, dan blijft de lijst bewaard.
+De mijlpalen gelden voor het hele project. Staan er nog andere termijnen open, dan vraagt het programma eerst of je door wilt gaan: hun bedragen veranderen mee. Zet een termijn die al gefactureerd is dus eerst vast. Wil je weer afrekenen naar de stand van het werk, klik dan onder de lijst op **Mijlpalen niet gebruiken**. De lijst blijft bewaard; met **Mijlpalen gebruiken** haal je hem terug.
 
 ## Een mijlpaal is bereikt
 
@@ -28,7 +28,7 @@ Een mijlpaal die niet bij één hoofdstuk hoort, zoals "bij opdracht" of "wind- 
 
 ## Wat de termijnstaat doet
 
-| Naar de stand van het werk | In vaste delen (mijlpalen) |
+| Zonder mijlpalen: naar de stand van het werk | Met mijlpalen: in vaste delen |
 | --- | --- |
 | Waarde van het gemeten werk t/m de termijn | Percentage van de bereikte mijlpalen t/m de termijn, genomen van de aanneemsom |
 | Regel **Waarde van het werk t/m deze termijn** | Regel **Bereikte mijlpalen t/m deze termijn**, en eronder **Meer- en minderwerk t/m deze termijn** als dat er is |

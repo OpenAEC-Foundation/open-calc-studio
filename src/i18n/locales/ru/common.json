@@ -600,11 +600,12 @@
     "reachedIn": "Достигнута",
     "agreed": "Согласовано",
     "calculation": "Расчёт",
-    "settle": "Расчёт",
     "workDone": "Выполнено работ",
     "leftToBill": "Осталось выставить",
     "overSum": "Сверх договорной цены",
-    "settleWork": "Ход работ"
+    "notUsed": "Не используются",
+    "milestonesUse": "Использовать вехи",
+    "milestonesStop": "Не использовать вехи"
   },
   "reportLogo": {
     "title": "Логотип в отчёте",

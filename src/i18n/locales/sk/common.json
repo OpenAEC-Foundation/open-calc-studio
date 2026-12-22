@@ -602,11 +602,12 @@
     "reachedIn": "Dosiahnutý",
     "agreed": "Odsúhlasené",
     "calculation": "Výpočet",
-    "settle": "Fakturácia",
     "workDone": "Hotové práce",
     "leftToBill": "Zostáva vyfakturovať",
     "overSum": "Nad cenu diela",
-    "settleWork": "Postup prác"
+    "notUsed": "Nepoužíva sa",
+    "milestonesUse": "Použiť míľniky",
+    "milestonesStop": "Nepoužívať míľniky"
   },
   "reportLogo": {
     "title": "Logo v zostave",

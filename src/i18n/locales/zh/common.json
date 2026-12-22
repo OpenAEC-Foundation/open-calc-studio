@@ -600,11 +600,12 @@
     "reachedIn": "达成",
     "agreed": "已确认",
     "calculation": "计算",
-    "settle": "结算方式",
     "workDone": "已完成工作",
     "leftToBill": "尚未结算",
     "overSum": "超出合同总价",
-    "settleWork": "工程进度"
+    "notUsed": "未使用",
+    "milestonesUse": "使用里程碑",
+    "milestonesStop": "不使用里程碑"
   },
   "reportLogo": {
     "title": "报表标识",

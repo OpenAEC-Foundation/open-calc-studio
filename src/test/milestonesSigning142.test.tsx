@@ -70,12 +70,14 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
   const button = (text: string) => [...node.querySelectorAll('button')].find(b => b.textContent === text)!;
   const text = (el: Element | null | undefined) => (el?.textContent ?? '').replace(/\s/g, ' ').trim();
   const termTab = (number: number) => [...node.querySelectorAll<HTMLButtonElement>('[role="tab"]:not([data-tab])')][number];
-  /** How the client pays: the two choices on one line. */
-  const payBy = () => {
-    const radios = [...node.querySelectorAll<HTMLInputElement>('.exec-pay input[type="radio"]')];
-    return { value: radios.find(radio => radio.checked)?.value, disabled: radios.every(radio => radio.disabled) };
+  /** How the client pays: by milestones once there is one in use; nothing to change it means it is fixed. */
+  const payBy = () => ({ value: node.querySelector('.exec-milestones') ? 'milestones' : 'work', disabled: !node.querySelector('.exec-milestones-start, .exec-milestones-stop') });
+  /** The heading Milestones is always there; a first milestone starts paying in parts, the line under the list goes back. */
+  const choosePay = async (by: 'work' | 'milestones') => {
+    const head = node.querySelector<HTMLButtonElement>('[data-section="milestones"] > button')!;
+    if (head.getAttribute('aria-expanded') === 'false') await act(async () => head.click());
+    await act(async () => node.querySelector<HTMLButtonElement>(by === 'milestones' ? '.exec-milestones-start' : '.exec-milestones-stop')!.click());
   };
-  const choosePay = (by: 'work' | 'milestones') => act(async () => node.querySelector<HTMLInputElement>(`.exec-pay input[value="${by}"]`)!.click());
   const more = (row: number) => rows()[row].querySelector<HTMLButtonElement>('.exec-item-more');
   const rows = () => [...node.querySelectorAll<HTMLLIElement>('.exec-milestones li')];
   const tick = (row: number) => rows()[row].querySelector<HTMLInputElement>('input[type="checkbox"]')!;
@@ -109,7 +111,12 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     expect(node.querySelector('[data-tab="milestones"]')).toBeNull();
     expect(payBy().value).toBe('work');
     expect(node.querySelector('.exec-milestones')).toBeNull();
+    // No choice to make: the heading is there, folded, and says it is not in use.
+    const head = () => node.querySelector<HTMLButtonElement>('[data-section="milestones"] > button')!;
+    expect([text(head()), head().getAttribute('aria-expanded')]).toEqual(['MijlpalenNiet gebruikt', 'false']);
+    expect(node.querySelector('.exec-pay')).toBeNull();
     await choosePay('milestones');
+    expect(head().getAttribute('aria-expanded')).toBe('true');
     // The choice brings the first part along, in one step, with the cursor in its name.
     expect(execution()).toMatchObject({ settleBy: 'milestones', milestones: [{ description: '', percent: 0 }] });
     expect(document.activeElement).toBe(inputs(0)[0]);
@@ -155,6 +162,11 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     expect(execution().settleBy).toBeUndefined();
     expect(execution().milestones).toHaveLength(4);
     expect(node.querySelector('.exec-milestones')).toBeNull();
+    // Not in use, the heading folds. The parts are kept, so the button brings them back and adds none.
+    const folded = node.querySelector<HTMLButtonElement>('[data-section="milestones"] > button')!;
+    expect([text(folded), folded.getAttribute('aria-expanded')]).toEqual(['MijlpalenNiet gebruikt', 'false']);
+    await act(async () => folded.click());
+    expect(text(node.querySelector('.exec-milestones-start'))).toBe('Mijlpalen gebruiken');
     await choosePay('milestones');
     expect(execution()).toMatchObject({ settleBy: 'milestones' });
     expect(execution().milestones).toHaveLength(4);

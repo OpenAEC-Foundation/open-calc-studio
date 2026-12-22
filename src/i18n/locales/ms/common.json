@@ -600,11 +600,12 @@
     "reachedIn": "Dicapai",
     "agreed": "Dipersetujui",
     "calculation": "Pengiraan",
-    "settle": "Pengebilan",
     "workDone": "Kerja siap",
     "leftToBill": "Baki untuk dibilkan",
     "overSum": "Melebihi jumlah kontrak",
-    "settleWork": "Kemajuan kerja"
+    "notUsed": "Tidak digunakan",
+    "milestonesUse": "Gunakan tonggak",
+    "milestonesStop": "Jangan gunakan tonggak"
   },
   "reportLogo": {
     "title": "Logo laporan",

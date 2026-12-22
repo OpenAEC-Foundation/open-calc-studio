@@ -600,11 +600,12 @@
     "reachedIn": "Erreicht",
     "agreed": "Vereinbart",
     "calculation": "Berechnung",
-    "settle": "Abrechnung",
     "workDone": "Arbeit fertig",
     "leftToBill": "Noch abzurechnen",
     "overSum": "Über der Auftragssumme",
-    "settleWork": "Leistungsstand"
+    "notUsed": "Nicht verwendet",
+    "milestonesUse": "Meilensteine verwenden",
+    "milestonesStop": "Meilensteine nicht verwenden"
   },
   "reportLogo": {
     "title": "Berichtslogo",

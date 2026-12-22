@@ -600,11 +600,12 @@
     "reachedIn": "हासिल",
     "agreed": "सहमत",
     "calculation": "गणना",
-    "settle": "बिलिंग",
     "workDone": "कार्य पूर्ण",
     "leftToBill": "बिल करना शेष",
     "overSum": "ठेका राशि से अधिक",
-    "settleWork": "कार्य की प्रगति"
+    "notUsed": "उपयोग में नहीं",
+    "milestonesUse": "माइलस्टोन का उपयोग करें",
+    "milestonesStop": "माइलस्टोन का उपयोग न करें"
   },
   "reportLogo": {
     "title": "रिपोर्ट लोगो",

@@ -600,11 +600,12 @@
     "reachedIn": "حاصل ہوا",
     "agreed": "منظور شدہ",
     "calculation": "حساب",
-    "settle": "بلنگ",
     "workDone": "کام مکمل",
     "leftToBill": "بل کرنا باقی",
     "overSum": "ٹھیکہ رقم سے زیادہ",
-    "settleWork": "کام کی پیش رفت"
+    "notUsed": "استعمال نہیں ہو رہے",
+    "milestonesUse": "سنگِ میل استعمال کریں",
+    "milestonesStop": "سنگِ میل استعمال نہ کریں"
   },
   "reportLogo": {
     "title": "رپورٹ کا لوگو",

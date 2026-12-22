@@ -10,11 +10,11 @@ Use a milestone schedule when you agreed fixed payments with the client: a share
 ## Enter the schedule
 
 1. Open **Execution** and click a term. The **Payment certificate** panel is on the right. If it is folded, click the bar with that name.
-2. At **How does the client pay?**, choose **In fixed parts (milestones)**. The first milestone is ready to fill in.
+2. Click the heading **Milestones** and then **Add milestone**. From now on the client pays in fixed parts, and the first milestone is ready to fill in.
 3. Type the name and the percentage of the contract sum, or type the amount. The other one follows.
 4. Click **Add milestone** for the next one. Below the list you see how much is left to divide.
 
-The milestones apply to the whole project. When other terms are still open, the app asks first whether to go on: their amounts change too. So lock a term that was already invoiced. If you go back to **By the state of the work**, the list is kept.
+The milestones apply to the whole project. When other terms are still open, the app asks first whether to go on: their amounts change too. So lock a term that was already invoiced. To go back to paying by the state of the work, click **Stop using milestones** below the list. The list is kept; **Use milestones** brings it back.
 
 ## A milestone is reached
 
@@ -28,7 +28,7 @@ Leave a milestone that does not go with one chapter, such as "on signing" or "wi
 
 ## What the payment certificate does
 
-| By the state of the work | In fixed parts (milestones) |
+| Without milestones: by the state of the work | With milestones: in fixed parts |
 | --- | --- |
 | Value of the measured work up to the term | Percentage of the milestones reached up to the term, taken of the contract sum |
 | Line **Value of the work up to and including this term** | Line **Milestones reached up to this term**, and below it **Variations up to this term** if there are any |

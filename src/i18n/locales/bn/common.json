@@ -600,11 +600,12 @@
     "reachedIn": "অর্জিত",
     "agreed": "সম্মত",
     "calculation": "হিসাব",
-    "settle": "বিলিং",
     "workDone": "কাজ সম্পন্ন",
     "leftToBill": "বিল করা বাকি",
     "overSum": "চুক্তিমূল্যের বেশি",
-    "settleWork": "কাজের অগ্রগতি"
+    "notUsed": "ব্যবহৃত নয়",
+    "milestonesUse": "মাইলফলক ব্যবহার করুন",
+    "milestonesStop": "মাইলফলক ব্যবহার করবেন না"
   },
   "reportLogo": {
     "title": "রিপোর্ট লোগো",

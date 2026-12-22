@@ -234,8 +234,9 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
     Elk deel kun je dichtklappen, het hele paneel ook; je kunt het breder of
     smaller slepen. Met **Vastzetten** houdt de termijn de posten, hoeveelheden,
     prijzen en aanneemsom van die dag, ook als de begroting later verandert.
-  - **Mijlpalen:** bij **Hoe betaalt de opdrachtgever?** kies je de stand van
-    het werk of vaste delen van de aanneemsom. Een mijlpaal vink je aan in de
+  - **Mijlpalen:** onder het kopje **Mijlpalen** voeg je vaste delen van de
+    aanneemsom toe; zonder mijlpalen betaalt de opdrachtgever naar de stand van
+    het werk. Een mijlpaal vink je aan in de
     termijn waarin hij bereikt is; hoort hij bij een hoofdstuk, dan zie je hoe
     ver dat is.
   - **Meer- en minderwerk** staat in hetzelfde paneel. Je vinkt het aan zodra

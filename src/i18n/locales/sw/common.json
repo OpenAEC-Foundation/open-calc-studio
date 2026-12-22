@@ -600,11 +600,12 @@
     "reachedIn": "Imefikiwa",
     "agreed": "Zilizokubaliwa",
     "calculation": "Hesabu",
-    "settle": "Malipo",
     "workDone": "Kazi iliyokamilika",
     "leftToBill": "Bado kutozwa",
     "overSum": "Zaidi ya jumla ya mkataba",
-    "settleWork": "Maendeleo ya kazi"
+    "notUsed": "Hazitumiki",
+    "milestonesUse": "Tumia hatua muhimu",
+    "milestonesStop": "Usitumie hatua muhimu"
   },
   "reportLogo": {
     "title": "Nembo ya ripoti",

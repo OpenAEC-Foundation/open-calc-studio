@@ -14,7 +14,7 @@ Gebruik de termijnstaat als je een termijn factureert: één pagina die laat zie
 3. Een andere termijn kies je in de balk boven het rapport.
 4. Klik op **PDF Export** of **Afdrukken**.
 
-Het paneel staat in **Uitvoering** op de plek van **Eigenschappen** en rekent mee terwijl je de termijn invult. Bovenaan staat altijd wat er te betalen is. Daaronder kies je hoe de opdrachtgever betaalt en staan de onderdelen: **Mijlpalen** als er in vaste delen betaald wordt, **Meer- en minderwerk**, en **Berekening** met dezelfde regels als de termijnstaat. Klik op een kop om dat deel open of dicht te klappen; het programma onthoudt je keuze.
+Het paneel staat in **Uitvoering** op de plek van **Eigenschappen** en rekent mee terwijl je de termijn invult. Bovenaan staat altijd wat er te betalen is. Daaronder staan de onderdelen: **Mijlpalen** voor betalen in vaste delen, **Meer- en minderwerk**, en **Berekening** met dezelfde regels als de termijnstaat. Klik op een kop om dat deel open of dicht te klappen; het programma onthoudt je keuze.
 
 Met de dubbele pijl rechtsboven klap je het hele paneel in tot een balk aan de zijkant; klik op die balk om het weer te openen. Sleep de linkerrand om het breder of smaller te maken.
 
@@ -34,7 +34,7 @@ Met de dubbele pijl rechtsboven klap je het hele paneel in tot een balk aan de z
 
 Inhouding en voorschot komen uit **Begroting › Projectgegevens**, kaart **Contract**: **Inhouding per termijn (%)** en **Voorschot excl. btw (€)**. Regels die niet spelen, staan er niet. Het voorschot wordt verrekend in de pas met het contractwerk: is daarvan 40% gedaan, dan is 40% van het voorschot verrekend. Vervallen werk telt daarbij niet mee en meerwerk ook niet. De inhouding wordt nog niet terugbetaald: een eindafrekening die de inhouding vrijgeeft, maak je nu nog buiten Open Calc Studio.
 
-Heb je vaste termijnen per mijlpaal afgesproken en in het paneel gekozen voor **In vaste delen (mijlpalen)**, dan rekent de termijnstaat met de regel **Bereikte mijlpalen t/m deze termijn**. Meer- en minderwerk staat er dan onder op een eigen regel: **Meer- en minderwerk t/m deze termijn**. Zie [Mijlpalenregeling: afrekenen per mijlpaal](help:execution-milestones).
+Heb je vaste termijnen per mijlpaal afgesproken en in het paneel mijlpalen ingevuld, dan rekent de termijnstaat met de regel **Bereikte mijlpalen t/m deze termijn**. Meer- en minderwerk staat er dan onder op een eigen regel: **Meer- en minderwerk t/m deze termijn**. Zie [Mijlpalenregeling: afrekenen per mijlpaal](help:execution-milestones).
 
 ## Contractnummer en ondertekening
 

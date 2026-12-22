@@ -19,7 +19,9 @@ import { parseAmount } from './parseAmount';
  * orders, and the calculation with the lines of the payment certificate.
  *
  * The client pays by the state of the work, or in fixed parts of the contract
- * sum: milestones (issue #142). A milestone is ticked in the term it was
+ * sum: milestones (issue #142). There is no choice to make for it: the heading
+ * Milestones is always there, and a first milestone is what starts paying in
+ * parts; a line under the list goes back. A milestone is ticked in the term it was
  * reached in. It may belong to a chapter of the estimate; its details then say
  * how far that chapter is, and ticking stays with the user.
  *
@@ -55,7 +57,8 @@ const Section: React.FC<{ id: SectionId; name: string; what?: string; total?: st
     <button type="button" className="panel-section-header exec-section-head" aria-expanded={open} onClick={() => onToggle(id)}>
       <svg className={`panel-section-chevron${open ? ' open' : ''}`} width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="2,3 5,7 8,3" /></svg>
       <span className="exec-section-name">{name}</span>
-      {total && <><span className="exec-section-what">{what}</span><span className="exec-section-total">{total}</span></>}
+      {what && <span className="exec-section-what">{what}</span>}
+      {total && <span className="exec-section-total">{total}</span>}
     </button>
     {open && <div className="exec-section-body">{children}</div>}
   </section>
@@ -140,7 +143,7 @@ export const TermPanel: React.FC<{
     toggleRef.current?.focus();
   }, [open]);
   const [sections, setSections] = useState(savedSections);
-  const isOpen = (id: SectionId) => sections[id] ?? (id === 'milestones' || (id === 'calculation' && !byMilestones));
+  const isOpen = (id: SectionId) => sections[id] ?? (id === 'milestones' ? byMilestones : id === 'calculation' && !byMilestones);
   const setSection = (id: SectionId, next: boolean) => {
     const all = { ...sections, [id]: next };
     localStore.setItem(SECTIONS_KEY, JSON.stringify(all));
@@ -199,8 +202,8 @@ export const TermPanel: React.FC<{
     onMilestones([...milestones, { id: crypto.randomUUID(), description: '', percent: 0 }]);
   };
   const payBy = (by: 'work' | 'milestones') => {
-    // Without parts there is nothing to pay in: the choice then starts the first one.
-    if (by === 'milestones' && milestones.length === 0) { focusNew.current = true; setSection('milestones', true); }
+    // Without parts there is nothing to pay in: the first one comes along.
+    if (by === 'milestones') { focusNew.current = milestones.length === 0; setSection('milestones', true); }
     onPayBy(by);
   };
 
@@ -250,16 +253,17 @@ export const TermPanel: React.FC<{
         </div>
       </div>
       <div ref={scrollRef} className="right-panel-body exec-panel-body">
-        <div className="exec-pay" role="radiogroup" aria-label={t('execution.howPaid')}>
-          <span aria-hidden="true">{t('execution.settle')}</span>
-          {(['work', 'milestones'] as const).map(by => (
-            <label key={by} title={t(by === 'work' ? 'execution.payByWork' : 'execution.payInParts')}>
-              <input type="radio" name={`${term.id}-pay`} value={by} checked={byMilestones === (by === 'milestones')} disabled={frozen} onChange={() => payBy(by)} />
-              {t(by === 'work' ? 'execution.settleWork' : 'execution.milestones')}
-            </label>
-          ))}
-        </div>
-
+        {!byMilestones && !frozen && (
+          <Section id="milestones" name={t('execution.milestones')} what={t('execution.notUsed')} open={isOpen('milestones')} onToggle={toggleSection}>
+            <div className="exec-list">
+              <div className="exec-list-add">
+                <button type="button" className={`oa-button oa-button--quiet oa-button--compact exec-milestones-start${milestones.length > 0 ? '' : ' exec-add'}`} title={`${t('execution.howPaid')} ${t('execution.payInParts')}`} onClick={() => payBy('milestones')}>
+                  {t(milestones.length > 0 ? 'execution.milestonesUse' : 'execution.milestoneAdd')}
+                </button>
+              </div>
+            </div>
+          </Section>
+        )}
         {byMilestones && (
           <Section id="milestones" name={t('execution.milestones')} what={t('execution.thisTerm')} total={money(reachedNow)} open={isOpen('milestones')} onToggle={toggleSection}>
             <div className="exec-list exec-milestones">
@@ -324,7 +328,12 @@ export const TermPanel: React.FC<{
                 <span>{percentText(isWhole ? 100 : Math.abs(left))}</span>
                 <span>{money(isWhole ? contractSum : Math.abs(leftAmount))}</span>
               </p>
-              {!frozen && <div className="exec-list-add"><button ref={addRef} type="button" className="oa-button oa-button--quiet oa-button--compact exec-add" onClick={add}>{t('execution.milestoneAdd')}</button></div>}
+              {!frozen && (
+                <div className="exec-list-add">
+                  <button ref={addRef} type="button" className="oa-button oa-button--quiet oa-button--compact exec-add" onClick={add}>{t('execution.milestoneAdd')}</button>
+                  <button type="button" className="oa-button oa-button--quiet oa-button--compact exec-milestones-stop" title={`${t('execution.howPaid')} ${t('execution.payByWork')}`} onClick={() => payBy('work')}>{t('execution.milestonesStop')}</button>
+                </div>
+              )}
               {paidByTable && <p className="exec-panel-note">{t('execution.tableShowsWorkExtra', { names: paidByTable })}</p>}
             </div>
           </Section>

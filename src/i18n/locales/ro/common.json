@@ -601,11 +601,12 @@
     "reachedIn": "Atins",
     "agreed": "Convenite",
     "calculation": "Calcul",
-    "settle": "Facturare",
     "workDone": "Lucrări executate",
     "leftToBill": "Rămas de facturat",
     "overSum": "Peste valoarea contractului",
-    "settleWork": "Stadiul lucrărilor"
+    "notUsed": "Nefolosite",
+    "milestonesUse": "Folosește jaloane",
+    "milestonesStop": "Nu folosi jaloane"
   },
   "reportLogo": {
     "title": "Logo raport",

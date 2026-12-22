@@ -600,11 +600,12 @@
     "reachedIn": "Досягнуто",
     "agreed": "Узгоджено",
     "calculation": "Розрахунок",
-    "settle": "Розрахунок",
     "workDone": "Виконано робіт",
     "leftToBill": "Залишилось виставити",
     "overSum": "Понад договірну ціну",
-    "settleWork": "Хід робіт"
+    "notUsed": "Не використовуються",
+    "milestonesUse": "Використовувати віхи",
+    "milestonesStop": "Не використовувати віхи"
   },
   "reportLogo": {
     "title": "Логотип у звіті",

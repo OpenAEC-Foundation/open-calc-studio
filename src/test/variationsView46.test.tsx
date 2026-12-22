@@ -101,13 +101,13 @@ describe('variation orders in the execution view (issue #46)', () => {
 
   it('the parts of the panel stay open or folded the way you left them', async () => {
     const open = () => [...node.querySelectorAll('[data-section]')].map(el => [el.getAttribute('data-section'), el.querySelector('button')!.getAttribute('aria-expanded')]);
-    // Paid by the work: the calculation is what there is to read.
-    expect(open()).toEqual([['orders', 'false'], ['calculation', 'true']]);
+    // Paid by the work: the calculation is what there is to read; the milestones are there, not in use.
+    expect(open()).toEqual([['milestones', 'false'], ['orders', 'false'], ['calculation', 'true']]);
     await act(async () => heading('calculation').click());
     await act(async () => heading('orders').click());
     await act(async () => root.render(<div />));
     await act(async () => root.render(<ExecutionView />));
-    expect(open()).toEqual([['orders', 'true'], ['calculation', 'false']]);
+    expect(open()).toEqual([['milestones', 'false'], ['orders', 'true'], ['calculation', 'false']]);
   });
 
   it('the amount to pay stands on top, with what is left to bill and how far the work is; with VAT it is the one incl. VAT, with the other under it', async () => {

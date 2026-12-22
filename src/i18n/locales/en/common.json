@@ -664,11 +664,12 @@
     "reachedIn": "Reached",
     "agreed": "Agreed",
     "calculation": "Calculation",
-    "settle": "Bill by",
     "workDone": "Work complete",
     "leftToBill": "Still to bill",
     "overSum": "Above the contract sum",
-    "settleWork": "Work done"
+    "notUsed": "Not used",
+    "milestonesUse": "Use milestones",
+    "milestonesStop": "Stop using milestones"
   },
   "reportLogo": {
     "title": "Report logo",

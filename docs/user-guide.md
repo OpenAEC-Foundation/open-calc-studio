@@ -792,7 +792,7 @@ Use the payment certificate when you invoice a term: one page that shows what th
 3. To see another term, choose it in the bar above the report.
 4. Click **PDF Export** or **Print**.
 
-In **Execution** the panel stands where **Properties** is in the other views, and follows while you fill in the term. What is to pay is always at the top. Below it you choose how the client pays, and then come the parts: **Milestones** if the client pays in fixed parts, **Variations**, and **Calculation** with the same lines as the payment certificate. Click a heading to fold that part out or in; the app remembers your choice.
+In **Execution** the panel stands where **Properties** is in the other views, and follows while you fill in the term. What is to pay is always at the top. Below it come the parts: **Milestones** for paying in fixed parts, **Variations**, and **Calculation** with the same lines as the payment certificate. Click a heading to fold that part out or in; the app remembers your choice.
 
 The double arrow at the top right folds the whole panel to a bar at the side; click that bar to open it again. Drag its left edge to make it wider or narrower.
 
@@ -812,7 +812,7 @@ The double arrow at the top right folds the whole panel to a bar at the side; cl
 
 Retention and advance come from **Budget › Project details**, card **Contract**: **Retention per certificate (%)** and **Advance payment excl. VAT (€)**. Lines that do not apply are left out. The advance is settled in step with the contract work: when 40% of that is done, 40% of the advance is settled. Dropped work does not count for it, and neither does extra work. Retention is not paid back yet: a final statement that releases it is still made outside Open Calc Studio.
 
-When you agreed fixed payments per milestone and chose **In fixed parts (milestones)** in the panel, the certificate counts with the line **Milestones reached up to this term**. Variations then have a line of their own below it: **Variations up to this term**. See [Milestone schedule: settle per milestone](#milestone-schedule-settle-per-milestone).
+When you agreed fixed payments per milestone and entered milestones in the panel, the certificate counts with the line **Milestones reached up to this term**. Variations then have a line of their own below it: **Variations up to this term**. See [Milestone schedule: settle per milestone](#milestone-schedule-settle-per-milestone).
 
 ### Contract number and signing
 
@@ -829,11 +829,11 @@ Use a milestone schedule when you agreed fixed payments with the client: a share
 ### Enter the schedule
 
 1. Open **Execution** and click a term. The **Payment certificate** panel is on the right. If it is folded, click the bar with that name.
-2. At **How does the client pay?**, choose **In fixed parts (milestones)**. The first milestone is ready to fill in.
+2. Click the heading **Milestones** and then **Add milestone**. From now on the client pays in fixed parts, and the first milestone is ready to fill in.
 3. Type the name and the percentage of the contract sum, or type the amount. The other one follows.
 4. Click **Add milestone** for the next one. Below the list you see how much is left to divide.
 
-The milestones apply to the whole project. When other terms are still open, the app asks first whether to go on: their amounts change too. So lock a term that was already invoiced. If you go back to **By the state of the work**, the list is kept.
+The milestones apply to the whole project. When other terms are still open, the app asks first whether to go on: their amounts change too. So lock a term that was already invoiced. To go back to paying by the state of the work, click **Stop using milestones** below the list. The list is kept; **Use milestones** brings it back.
 
 ### A milestone is reached
 
@@ -847,7 +847,7 @@ Leave a milestone that does not go with one chapter, such as "on signing" or "wi
 
 ### What the payment certificate does
 
-| By the state of the work | In fixed parts (milestones) |
+| Without milestones: by the state of the work | With milestones: in fixed parts |
 | --- | --- |
 | Value of the measured work up to the term | Percentage of the milestones reached up to the term, taken of the contract sum |
 | Line **Value of the work up to and including this term** | Line **Milestones reached up to this term**, and below it **Variations up to this term** if there are any |

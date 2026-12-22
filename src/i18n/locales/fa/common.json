@@ -600,11 +600,12 @@
     "reachedIn": "محقق‌شده",
     "agreed": "توافق‌شده",
     "calculation": "محاسبه",
-    "settle": "صورت‌حساب",
     "workDone": "کار انجام‌شده",
     "leftToBill": "باقی‌مانده برای صورت‌حساب",
     "overSum": "بیش از مبلغ پیمان",
-    "settleWork": "پیشرفت کار"
+    "notUsed": "استفاده نمی‌شود",
+    "milestonesUse": "استفاده از رویدادهای کلیدی",
+    "milestonesStop": "بدون رویدادهای کلیدی"
   },
   "reportLogo": {
     "title": "نشان گزارش",
