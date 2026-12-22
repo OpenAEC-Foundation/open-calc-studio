@@ -27,6 +27,7 @@ import {
   buildFromMapping,
   type ImportResult, type TabularData, type ColumnMapping,
 } from "../../services/importers";
+import { decodeCsvText } from "../../services/importers/genericTabularImporter";
 import { exportCuf, exportTradxml, exportRsx, exportOnlv, type ExportInput, type ExportResult } from "../../services/exporters";
 import { applyGaebX84 } from '../../services/importers/gaebImporter';
 import ExtensionManagerPanel from "./ExtensionManagerPanel";
@@ -54,6 +55,16 @@ import { rememberCompany } from "@/services/company/rememberCompany";
 
 // The help page and its topic texts load on first use, not at start-up.
 const HelpPanel = lazy(loadHelpPanel);
+
+/**
+ * Native open dialog for an XML file, read as bytes: UTF-8, or else Windows-1252.
+ * As text a list with other accents than UTF-8 would arrive garbled.
+ */
+const openXmlFileNative = async (filterName: string, extensions: string[]): Promise<{ path: string; content: string } | null> => {
+  const { openBinaryFileNative } = await import('../../services/file/nativeFileService');
+  const res = await openBinaryFileNative(filterName, extensions);
+  return res && { path: res.path, content: decodeCsvText(res.data) };
+};
 
 /** After a price-library import: open the library dialog, with what was imported in it. */
 const showImportedLibrary = (prepared: PreparedOwnLibrary) =>
@@ -343,8 +354,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
 
     try {
       if (isTauriEnvironment()) {
-        const { openTextFileNative } = await import('../../services/file/nativeFileService');
-        const res = await openTextFileNative(t('importPanel.zsxTitle'), ['zsx', 'xml']);
+        const res = await openXmlFileNative(t('importPanel.zsxTitle'), ['zsx', 'xml']);
         if (!res) return;
         const baseName = (res.path.split(/[\\/]/).pop() || 'import');
         await applyResult(res.content, baseName);
@@ -355,7 +365,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
         input.onchange = async (e) => {
           const file = (e.target as HTMLInputElement).files?.[0];
           if (!file) return;
-          const xml = await file.text();
+          const xml = decodeCsvText(await file.arrayBuffer());
           await applyResult(xml, file.name);
         };
         input.click();
@@ -391,8 +401,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
 
     try {
       if (isTauriEnvironment()) {
-        const { openTextFileNative } = await import('../../services/file/nativeFileService');
-        const res = await openTextFileNative(t('importPanel.nsxFilterName'), ['nsx', 'xml']);
+        const res = await openXmlFileNative(t('importPanel.nsxFilterName'), ['nsx', 'xml']);
         if (!res) return;
         const baseName = (res.path.split(/[\\/]/).pop() || 'import');
         applyResult(res.content, baseName);
@@ -403,7 +412,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
         input.onchange = async (e) => {
           const file = (e.target as HTMLInputElement).files?.[0];
           if (!file) return;
-          const xml = await file.text();
+          const xml = decodeCsvText(await file.arrayBuffer());
           applyResult(xml, file.name);
         };
         input.click();
@@ -547,8 +556,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     };
     try {
       if (isTauriEnvironment()) {
-        const { openTextFileNative } = await import('../../services/file/nativeFileService');
-        const res = await openTextFileNative(t('importPanel.bmecatFilterName'), ['xml', 'bmecat']);
+        const res = await openXmlFileNative(t('importPanel.bmecatFilterName'), ['xml', 'bmecat']);
         if (!res) return;
         applyResult(res.content, res.path.split(/[\\/]/).pop() || 'import');
       } else {
@@ -558,7 +566,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
         input.onchange = async (e) => {
           const file = (e.target as HTMLInputElement).files?.[0];
           if (!file) return;
-          applyResult(await file.text(), file.name);
+          applyResult(decodeCsvText(await file.arrayBuffer()), file.name);
         };
         input.click();
       }
@@ -592,8 +600,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
 
       try {
         if (isTauriEnvironment()) {
-          const { openTextFileNative } = await import('../../services/file/nativeFileService');
-          const res = await openTextFileNative(formatLabel, extensions);
+          const res = await openXmlFileNative(formatLabel, extensions);
           if (!res) return;
           const baseName = (res.path.split(/[\\/]/).pop() || 'import').replace(/\.[^.]+$/, '');
           const result = run(res.content);
@@ -606,7 +613,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
             const file = (e.target as HTMLInputElement).files?.[0];
             if (!file) return;
             try {
-              const xml = await file.text();
+              const xml = decodeCsvText(await file.arrayBuffer());
               const result = run(xml);
               loadResult(result, file.name.replace(/\.[^.]+$/, ''));
             } catch (err: any) {
