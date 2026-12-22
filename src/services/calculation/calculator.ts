@@ -538,7 +538,37 @@ export function recalculateItems(
   assignNr(null, '');
 
   // Add live staart breakdowns (replaces stale schedule.staartRows cache)
-  return computeStaartItemBreakdowns(result);
+  return keepUnchangedItems(resolved, copies, computeStaartItemBreakdowns(result));
+}
+
+/** Zelfde velden met dezelfde waarden; van de staart-uitsplitsing telt de inhoud. */
+function sameFields(a: object, b: object): boolean {
+  const left = a as Record<string, unknown>, right = b as Record<string, unknown>;
+  const keys = Object.keys(right);
+  if (Object.keys(left).length !== keys.length) return false;
+  for (const key of keys) {
+    const x = left[key], y = right[key];
+    if (Object.is(x, y)) { if (y === undefined && !(key in left)) return false; continue; }
+    if (key === 'staartItemBreakdown' && x && y && sameFields(x, y)) continue;
+    return false;
+  }
+  return true;
+}
+
+/**
+ * Een post waar de herberekening niets aan veranderde, blijft hetzelfde object.
+ * Het grid tekent dan alleen de rijen die echt anders zijn, in plaats van elke
+ * zichtbare rij bij elke bewerking. De lijst zelf is altijd nieuw.
+ *
+ * Gevolg: opeenvolgende versies van de begroting (ook de stappen van Ongedaan
+ * maken) delen hun ongewijzigde posten. Wijzig een post dus nooit ter plekke.
+ */
+function keepUnchangedItems(source: CostItem[], copies: CostItem[], result: CostItem[]): CostItem[] {
+  const sourceOf = new Map(copies.map((copy, i) => [copy.id, source[i]]));
+  return result.map((item) => {
+    const before = sourceOf.get(item.id);
+    return before && sameFields(before, item) ? before : item;
+  });
 }
 
 export interface KostprijsBreakdown {

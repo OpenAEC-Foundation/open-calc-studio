@@ -46,6 +46,22 @@ interface Props {
   onPointerDownRow?: (e: React.PointerEvent, rowIndex: number, itemId: string) => void;
 }
 
+// Wat van de actieve cel, de celselectie en de uitsplitsing op déze rij te zien
+// is. Zo tekenen bij een andere cel alleen de rijen die er iets van merken.
+const activeColIn = (p: Props): number => (p.rowIndex === p.activeRow ? p.activeCol : -1);
+
+const selectedColsIn = (p: Props): string =>
+  p.cellSelectionMinRow != null && p.cellSelectionMaxRow != null
+    && p.rowIndex >= p.cellSelectionMinRow && p.rowIndex <= p.cellSelectionMaxRow
+    ? `${p.cellSelectionMinCol}:${p.cellSelectionMaxCol}` : '';
+
+function sameTotals(a: Record<string, number> | undefined, b: Record<string, number> | undefined): boolean {
+  if (a === b) return true;
+  if (!a || !b) return false;
+  const keys = Object.keys(b);
+  return Object.keys(a).length === keys.length && keys.every((key) => Object.is(a[key], b[key]));
+}
+
 export const GridRow: React.FC<Props> = React.memo(
   ({ item, gridId, rowIndex, activeRow, activeCol, isSelected, isChanged, changeMode, changedFields, hideTotal, hasChildren, isChapterFooter, rowHeight, columns, columnWidths, resourceTotals, cellSelectionMinRow, cellSelectionMaxRow, cellSelectionMinCol, cellSelectionMaxCol, dropHintPosition, isDragging, onCellClick, onCellDoubleClick, onCellMouseDown, onCellMouseEnter, onToggleCollapse, onAddRow, onPointerDownRow }) => {
     const { t } = useTranslation();
@@ -150,9 +166,9 @@ export const GridRow: React.FC<Props> = React.memo(
   },
   (prev, next) =>
     prev.item === next.item &&
+    prev.gridId === next.gridId &&
     prev.rowIndex === next.rowIndex &&
-    prev.activeRow === next.activeRow &&
-    prev.activeCol === next.activeCol &&
+    activeColIn(prev) === activeColIn(next) &&
     prev.isSelected === next.isSelected &&
     prev.isChanged === next.isChanged &&
     prev.changeMode === next.changeMode &&
@@ -163,14 +179,17 @@ export const GridRow: React.FC<Props> = React.memo(
     prev.rowHeight === next.rowHeight &&
     prev.columns === next.columns &&
     prev.columnWidths === next.columnWidths &&
-    prev.resourceTotals === next.resourceTotals &&
-    prev.cellSelectionMinRow === next.cellSelectionMinRow &&
-    prev.cellSelectionMaxRow === next.cellSelectionMaxRow &&
-    prev.cellSelectionMinCol === next.cellSelectionMinCol &&
-    prev.cellSelectionMaxCol === next.cellSelectionMaxCol &&
+    sameTotals(prev.resourceTotals, next.resourceTotals) &&
+    selectedColsIn(prev) === selectedColsIn(next) &&
     prev.dropHintPosition === next.dropHintPosition &&
     prev.isDragging === next.isDragging &&
-    prev.onAddRow === next.onAddRow
+    prev.onCellClick === next.onCellClick &&
+    prev.onCellDoubleClick === next.onCellDoubleClick &&
+    prev.onCellMouseDown === next.onCellMouseDown &&
+    prev.onCellMouseEnter === next.onCellMouseEnter &&
+    prev.onToggleCollapse === next.onToggleCollapse &&
+    prev.onAddRow === next.onAddRow &&
+    prev.onPointerDownRow === next.onPointerDownRow
 );
 
 GridRow.displayName = 'GridRow';

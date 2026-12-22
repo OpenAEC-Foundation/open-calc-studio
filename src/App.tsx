@@ -51,7 +51,7 @@ import { StartSidebar } from "./components/welcome/StartSidebar";
 import "./components/welcome/StartSidebar.css";
 import { UrenStaartView } from "./components/grid/WpCalcBottomPanel";
 import { useQuantityLinkSync } from "./hooks/useQuantityLinkSync";
-import { useAppStore, useAppStoreWithoutScroll } from "./state/appStore";
+import { useAppStore, useAppStoreFields } from "./state/appStore";
 import { deserializeProject } from "./services/file/fileService";
 import { openProjectJson } from "./services/file/openProject";
 import { confirmIfcxSchema } from "./components/common/NewerSchemaDialog";
@@ -145,9 +145,13 @@ function App() {
   useQuantityLinkSync();
   const [theme, setTheme] = useState<string>(localStore.getItem("ocs-theme") || "light");
   const hostedPresentation = useHostPresentation(settingsReady, setTheme);
-  const { showSchedulePanel, showPropertiesPanel, showChatPanel, activeContentTab, activeDialog, closeDialog, documents, splitView, splitDocumentId, setSplitDocumentId } = useAppStoreWithoutScroll();
+  const { showSchedulePanel, showPropertiesPanel, showChatPanel, activeContentTab, activeDialog, closeDialog, splitView, splitDocumentId, setSplitDocumentId } = useAppStoreFields(
+    'showSchedulePanel', 'showPropertiesPanel', 'showChatPanel', 'activeContentTab', 'activeDialog',
+    'closeDialog', 'splitView', 'splitDocumentId', 'setSplitDocumentId',
+  );
   const activeSubSheetId = useAppStore((s) => s.activeSubSheetId);
-  const subSheets = useAppStore((s) => s.subSheets);
+  const hasActiveSubSheet = useAppStore((s) => !!s.activeSubSheetId && s.subSheets.some((sheet) => sheet.id === s.activeSubSheetId));
+  const noDocuments = useAppStore((s) => s.documents.length === 0);
 
   // Detect if this is a detached window (opened via "Open in nieuw venster")
   const detachedFileRef = useRef<string | null>(null);
@@ -547,7 +551,7 @@ function App() {
           </div>
         )}
 
-        {documents.length === 0 ? (
+        {noDocuments ? (
           <div className="start-empty-main">
             <h3>{t("appName")}</h3>
             <p>{t('noDocumentHint')}</p>
@@ -597,7 +601,7 @@ function App() {
           {activeContentTab === 'grid' && <ReviewReturnBar />}
           {activeContentTab === 'spreadsheet' && <SpreadsheetReturnBar />}
           {activeContentTab === 'spreadsheet' ? (
-            activeSubSheetId && subSheets.some(s => s.id === activeSubSheetId) ? (
+            activeSubSheetId && hasActiveSubSheet ? (
               <SubSheetEditor sheetId={activeSubSheetId} />
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', flex: 1, gap: 12 }}>

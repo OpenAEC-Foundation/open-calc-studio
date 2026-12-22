@@ -1,7 +1,7 @@
 import { parseTariefInput } from '@/services/calculation/tariefInput';
 import { useCallback } from 'react';
 import i18next from 'i18next';
-import { useAppStore } from '@/state/appStore';
+import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import { isHoursColumn, getColumnsForView, columnFieldKey } from './gridConstants';
 import { parseNumericInput } from '@/utils/numericInput';
 import { measurementDecimalsOf, quantityMatchesLines, sameQuantity } from '@/services/measurement/measurementLines';
@@ -85,7 +85,7 @@ async function chooseTarief(item: CostItem, target: string | number): Promise<vo
 }
 
 export function useGridEditing() {
-  const { updateItem, pushHistory, items, gridView, prorateUrenForChapter, schedule } = useAppStore();
+  const { updateItem, pushHistory, items, gridView, prorateUrenForChapter, schedule } = useAppStoreFields('updateItem', 'pushHistory', 'items', 'gridView', 'prorateUrenForChapter', 'schedule');
 
   // Mét branchesEnabled: anders schuiven alle kolomindices één op zodra de
   // branch-kolom zichtbaar is en schrijft een commit naar het verkeerde veld.

@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppStore, useAppStoreWithoutScroll } from '@/state/appStore';
+import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import { copyItemsToExcel } from '@/services/clipboard/excelClipboard';
 import { isFooterRow } from '@/services/grid/gridRows';
 import { canHaveMeasurementLines, hasMeasurementLines, newMeasurementLine } from '@/services/measurement/measurementLines';
@@ -41,7 +41,13 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
     setMeasurementLines,
     toggleCollapse,
     gridView,
-  } = useAppStoreWithoutScroll();
+  } = useAppStoreFields(
+    'items', 'addRegel', 'deleteItems', 'copyItems', 'pasteItems', 'clipboardItems', 'indentItem',
+    'moveItems', 'pushHistory', 'getGridRows', 'getSelectedRowIndices', 'updateItem', 'updateItems',
+    'setMeasurementLines', 'toggleCollapse', 'gridView',
+    // Voor getGridRows() en getSelectedRowIndices() hieronder.
+    'schedule', 'activeRow', 'selectionStart', 'selectionEnd',
+  );
 
   // De gerenderde rijenlijst (incl. footers) — selectie-indices zijn
   // grid-indices en moeten op DEZE lijst gemapt worden.

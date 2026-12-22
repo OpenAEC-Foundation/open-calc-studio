@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { useAppStore } from "@/state/appStore";
+import { useAppStore, useAppStoreFields } from "@/state/appStore";
 import { isFooterRow } from "@/services/grid/gridRows";
 import RibbonGroup from "./RibbonGroup";
 import RibbonButton from "./RibbonButton";
@@ -32,6 +32,8 @@ export default function TekstopmaakTab() {
   const activeRow = useAppStore((s) => s.activeRow);
   const getGridRows = useAppStore((s) => s.getGridRows);
   const getSelectedRowIndices = useAppStore((s) => s.getSelectedRowIndices);
+  // getGridRows() en getSelectedRowIndices() hieronder hangen ook hiervan af.
+  useAppStoreFields('selectionStart', 'selectionEnd', 'gridView', 'schedule');
   const updateItems = useAppStore((s) => s.updateItems);
   const pushHistory = useAppStore((s) => s.pushHistory);
 

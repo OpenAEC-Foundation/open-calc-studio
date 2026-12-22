@@ -17,7 +17,7 @@ import RibbonButtonStack from "./RibbonButtonStack";
 import { helpProps } from "./ribbonCommands";
 import { clipboardIcon, cutIcon, copyIcon, undoIcon, redoIcon, addChapterIcon, addBegrotingspostIcon, addBewakingspostIcon, addRegelIcon, addTekstregelIcon, addWitregelIcon, addMeasurementLineIcon, deleteIcon, companyIcon, percentIcon, libraryIcon, quantityIcon, resourceTypeIcon, collapseIcon, viewSimpleIcon, viewStIcon, viewWpCalcIcon, exportIcon, trackChangesIcon, clearMarksIcon, rowHighlightIcon, cellHighlightIcon, branchIcon, optionSetIcon, tutorialsIcon } from "./icons";
 import { requestHelp, TUTORIALS_TOPIC } from "@/help/helpNavigation";
-import { useAppStore, useAppStoreWithoutScroll } from "../../state/appStore";
+import { useAppStore, useAppStoreFields } from "../../state/appStore";
 import { updateAllExcelLinks } from "../../services/excel/excelLinkService";
 import { effectiveTarieven, recalculateItems } from "@/services/calculation/calculator";
 
@@ -35,7 +35,17 @@ export default function HomeTab() {
     schedule, toggleChangeTracking, clearChangeMarks, setChangeDisplayMode,
     toggleBranchesEnabled,
     setMeasurementLines, toggleCollapse, toggleMeasurementLines, setAllMeasurementLinesCollapsed,
-  } = useAppStoreWithoutScroll();
+  } = useAppStoreFields(
+    'canUndo', 'canRedo', 'undo', 'redo', 'setItems', 'undoStack', 'activeItemId', 'copyItems',
+    'cutItems', 'pasteItems', 'clipboardItems', 'addItem', 'addChapter', 'moveItems', 'addBewakingspost',
+    'addTekstregel', 'addWitregel', 'insertRegelBelow', 'deleteItems', 'items', 'pushHistory',
+    'collapseToLevel', 'scaleAllPrices', 'showHoeveelheid', 'toggleHoeveelheid', 'showSoort',
+    'toggleSoort', 'gridView', 'setGridView', 'schedule', 'toggleChangeTracking', 'clearChangeMarks',
+    'setChangeDisplayMode', 'toggleBranchesEnabled', 'setMeasurementLines', 'toggleCollapse',
+    'toggleMeasurementLines', 'setAllMeasurementLinesCollapsed',
+    // Voor canRedo() en de geselecteerde rijen hieronder.
+    'redoStack', 'activeRow', 'selectionStart', 'selectionEnd',
+  );
 
   const trackingOn = !!schedule.changeTrackingSince;
   const changeDisplayMode = schedule.changeDisplayMode ?? 'row';

@@ -3,7 +3,7 @@ import { uiText } from '@/i18n/uiText';
 import { importXmlBudget, exportXmlBudget } from '../../services/exchange/xmlBudget';
 import { lazy, Suspense, useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { useAppStore, useAppStoreWithoutScroll } from "../../state/appStore";
+import { useAppStore, useAppStoreFields } from "../../state/appStore";
 import { useFileOperations } from "../../hooks/useFileOperations";
 import { recentFileLabel } from "../../services/file/recentFiles";
 import { generateIfcCostFile } from "../../services/ifc/ifcCostGenerator";
@@ -122,7 +122,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
   const { newFile, saveFile, saveFileAs, openFile, openRecentFile } = useFileOperations();
   const {
     schedule, items, companyInfo, offerte, settings,
-  } = useAppStoreWithoutScroll();
+  } = useAppStoreFields('schedule', 'items', 'companyInfo', 'offerte', 'settings');
   const allExtensionImporters = useAppStore((s) => s.extensionImporters);
   const installedExtensions = useAppStore((s) => s.installedExtensions);
   // Only show importers for enabled extensions

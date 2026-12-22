@@ -12,6 +12,7 @@ import type {
 } from './types';
 import { useAppStore } from '../state/appStore';
 import { recalculateItems } from '../services/calculation/calculator';
+import type { CostItem } from '../types/costModel';
 
 type EventListener = (data: any) => void;
 
@@ -37,6 +38,11 @@ export function createExtensionApi(
   // Scoped settings storage (localStorage-based)
   const settingsPrefix = `ocs-ext:${extensionId}:`;
 
+  // Een extensie mag de posten uit getItems() ter plekke wijzigen en daarna
+  // recalculate() aanroepen. Zij krijgt daarom kopieën: de posten in de store
+  // worden gedeeld met de stappen van Ongedaan maken.
+  let lent: { from: CostItem[]; items: CostItem[] } | null = null;
+
   const api: ExtensionApi = {
     extensionId,
 
@@ -55,26 +61,30 @@ export function createExtensionApi(
 
     data: {
       getItems() {
-        return useAppStore.getState().items;
+        const { items } = useAppStore.getState();
+        if (lent?.from !== items) lent = { from: items, items: items.map((item) => ({ ...item })) };
+        return lent.items;
       },
       getSchedule() {
         return useAppStore.getState().schedule;
       },
       setItems(items: any[]) {
-        useAppStore.getState().setItems(items);
+        // Kopieën: de extensie kan haar eigen objecten daarna nog wijzigen.
+        useAppStore.getState().setItems(items.map((item) => ({ ...item })));
       },
       setSchedule(schedule: any) {
         useAppStore.getState().setSchedule(schedule);
       },
       recalculate() {
         const store = useAppStore.getState();
-        store.setItems(recalculateItems(store.items, undefined, store.schedule.priceRounding, store.schedule.measurementDecimals));
+        // Ter plekke gewijzigde posten uit getItems() horen erbij.
+        const items = lent?.from === store.items ? lent.items.map((item) => ({ ...item })) : store.items;
+        store.setItems(recalculateItems(items, undefined, store.schedule.priceRounding, store.schedule.measurementDecimals));
       },
       pushHistory(label: string) {
         const store = useAppStore.getState();
-        // Een kopie: getItems() geeft de posten zelf terug, en een extensie
-        // mag die ter plekke wijzigen voordat ze recalculate() aanroept.
-        store.pushHistory(structuredClone(store.items), label);
+        // De stand van vóór de extensie: zij wijzigt kopieën (getItems()).
+        store.pushHistory(store.items, label);
       },
     },
 
