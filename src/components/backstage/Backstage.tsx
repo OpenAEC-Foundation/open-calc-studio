@@ -228,7 +228,10 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     onClose();
 
     // Helper: after handler returns data, load it into the app
-    const loadImportResult = async (result: ImportResult, fileName: string) => {
+    const loadImportResult = async (
+      result: { schedule: any; items: any; companyInfo?: any; warnings?: string[]; warningCodes?: ImportResult['warningCodes']; format?: string; bc3Review?: ImportResult['bc3Review'] },
+      fileName: string,
+    ) => {
       // A FIEBDC-3 file is checked first (#161); the findings are in that window.
       if (!await confirmBc3Import(result, fileName)) return;
       // First create a new document via newFile so everything is properly initialized

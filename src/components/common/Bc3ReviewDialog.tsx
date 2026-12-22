@@ -5,15 +5,23 @@ import Modal from './Modal';
 import { describeImportWarnings } from './ImportWarningsDialog';
 import { getPortalTarget } from '@/lib/hostRoot';
 import { getKostprijs, recalculateItems } from '@/services/calculation/calculator';
-import type { ImportResult } from '@/services/importers/types';
-import { isStagartRowType } from '@/types/costModel';
+import type { Bc3ReviewData, ImportWarningCode } from '@/services/importers/types';
+import { isStagartRowType, type CostItem, type CostSchedule } from '@/types/costModel';
 import { formatCurrencyKeepZero, safeCurrency } from '@/utils/formatting';
 import './Bc3ReviewDialog.css';
 
 /** Rows per page in the comparison table; a large BC3 file has thousands of items. */
 const PAGE_SIZE = 50;
 
-type ReviewResult = Pick<ImportResult, 'schedule' | 'items' | 'warnings' | 'warningCodes' | 'format' | 'bc3Review'>;
+/** What the importers hand over; loose, so both import result types (services and extensions) fit. */
+export interface ReviewResult {
+  schedule: Partial<CostSchedule>;
+  items: CostItem[];
+  warnings?: string[];
+  warningCodes?: ImportWarningCode[];
+  format?: string;
+  bc3Review?: Bc3ReviewData;
+}
 
 /** Difference rounded to cents; null when one side is missing or the amounts are not comparable. */
 function difference(source: number | null, current: number, comparable: boolean): number | null {
