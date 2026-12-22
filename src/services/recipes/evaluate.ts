@@ -219,6 +219,7 @@ export function evaluateRecipe(
     description: p.component.description,
     unit: p.component.labour ? 'uur' : p.component.unit,
     quantity: p.quantity,
+    ...(p.component.followsOutput && outputQuantity > 0 ? { quantityPerParent: Number((p.quantity / outputQuantity).toPrecision(12)) } : {}),
     normUnitPrice: p.unitPrice,
     resourceType: p.component.resourceType,
     tariefGroep: p.priceSource === 'tariff' ? p.component.labour?.tariefGroep ?? null : null,

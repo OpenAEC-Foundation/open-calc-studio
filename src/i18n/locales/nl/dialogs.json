@@ -142,5 +142,17 @@
     "insertVariants": "Varianten als begrotingsvarianten zetten",
     "undoInsert": "Kostenrecept: {{name}}",
     "undoInsertVariants": "Kostenrecept: {{name}}, {{count}} varianten"
+  },
+  "saveRecipe": {
+    "title": "Bewaren als recept",
+    "now": "Nu, bij {{quantity}}",
+    "inRecipe": "In het recept",
+    "follows": "Rekent mee",
+    "fixed": "Vast",
+    "frozen": "Deze procentregels worden een vast bedrag: {{names}}.",
+    "noQuantity": "Deze post heeft geen aantal. Vul dat eerst in; het recept heeft het nodig voor de hoeveelheid per eenheid.",
+    "unknownUnit": "Een recept kent deze eenheid niet: {{units}}. Kies eerst een eenheid uit de lijst.",
+    "saved": "Bewaard bij Eigen recepten. Zet het in een begroting met Kostenrecept op het tabblad Begroting.",
+    "ratio": "{{quantity}} per {{unit}}"
   }
 }

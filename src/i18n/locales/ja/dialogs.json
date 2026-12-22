@@ -142,5 +142,17 @@
     "insertVariants": "バリアントを積算バリアントとして配置",
     "undoInsert": "コストレシピ: {{name}}",
     "undoInsertVariants": "コストレシピ: {{name}}、{{count}} バリアント"
+  },
+  "saveRecipe": {
+    "title": "レシピとして保存",
+    "now": "現在（{{quantity}}の場合）",
+    "inRecipe": "レシピ内",
+    "follows": "連動",
+    "fixed": "固定",
+    "frozen": "次のパーセント行は固定金額になります: {{names}}",
+    "noQuantity": "この項目には数量がありません。単位あたりの量を計算するため、先に数量を入力してください。",
+    "unknownUnit": "レシピで使えない単位です: {{units}}。先に一覧から単位を選んでください。",
+    "saved": "自作レシピに保存しました。「コストレシピ」から挿入できます。",
+    "ratio": "{{quantity}} {{unit}}あたり"
   }
 }

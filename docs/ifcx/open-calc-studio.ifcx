@@ -220,6 +220,10 @@
               "dataType": "Real",
               "optional": true
             },
+            "quantityPerItemUnit": {
+              "dataType": "Real",
+              "optional": true
+            },
             "vatRate": {
               "dataType": "Enum",
               "enumRestrictions": {

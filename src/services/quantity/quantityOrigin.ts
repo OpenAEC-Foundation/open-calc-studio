@@ -1,6 +1,9 @@
 import type { CostItem, CostSchedule, QuantityLink, SubSheet } from '@/types/costModel';
 import type { IfcQuantity } from '@/state/slices/linkableSourcesSlice';
 import { createPdfQuantityResolver, type PdfQuantityResolver } from '@/services/pdf/pdfWorkspace';
+import i18next from 'i18next';
+import { formatDecimals } from '@/utils/formatting';
+import { hasQuantityPerParent, perUnitPostIds } from '@/services/calculation/perUnitQuantity';
 import { followsPostQuantity, measurementDecimalsOf, measurementSum, quantityMatchesLines } from '@/services/measurement/measurementLines';
 
 export interface QuantityOrigin {
@@ -73,8 +76,13 @@ export function getQuantityOrigin(item: CostItem, context: QuantityOriginContext
     }
     // Rekenregel met het aantal van zijn post: die gaat mee met de meetregels (#165).
     const parent = item.parentId ? context.items?.find(other => other.id === item.parentId) : undefined;
-    if (parent && followsPostQuantity(item, parent)) {
+    if (parent && followsPostQuantity(item, parent, perUnitPostIds(context.items ?? []).has(parent.id))) {
       const label = [parent.code || parent.nr, parent.description].filter(Boolean).join(' ');
+      // Met een vaste verhouding (#233) horen de eenheden te verschillen: 0,6 m² per m¹.
+      if (hasQuantityPerParent(item)) {
+        const n = (value: number | null) => formatDecimals(value, 0, 6) || '0';
+        return { source: 'post', label, sources: [], formula: i18next.t('dialogs:saveRecipe.ratio', { quantity: `${n(item.quantityPerParent)} ${item.unit}`, unit: parent.unit }), value: item.quantity, unit: item.unit, status: 'linked', currentValue: item.quantity, unitMismatch: false };
+      }
       return { source: 'post', label, sources: [], formula: '', value: parent.quantity, unit: parent.unit, status: 'linked', currentValue: item.quantity, unitMismatch: !!parent.unit && !!item.unit && parent.unit !== item.unit };
     }
     return { source: 'manual', label: '', sources: [], formula: '', value: item.quantity, unit: item.unit, status: 'manual', currentValue: item.quantity, unitMismatch: false };

@@ -75,6 +75,7 @@ const itemCore = item('openaec::calc::estimateLine', {
   nr: defaulted('number', text, ''),
   unit: required('unit', textAs<CostItem['unit']>(), 'st'),
   quantity: nullable('quantity', real),
+  quantityPerParent: optional('quantityPerItemUnit', real),
   btwTarief: optional('vatRate', choice({ hoog: 'high', laag: 'low' })),
   verrekenbaar: nullable('settlement', choice({ V: 'adjustable', A: 'offer', N: 'notAdjustable', F: 'fictitious' })),
   branchId: optional('variant', text),

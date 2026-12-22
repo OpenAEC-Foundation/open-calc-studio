@@ -19,9 +19,10 @@ interface Props {
   onClose: () => void;
   onExcelLink?: (item: import('@/types/costModel').CostItem) => void;
   onQuantityLink?: (item: import('@/types/costModel').CostItem) => void;
+  onSaveRecipe?: (item: import('@/types/costModel').CostItem) => void;
 }
 
-export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClose, onExcelLink, onQuantityLink }) => {
+export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClose, onExcelLink, onQuantityLink, onSaveRecipe }) => {
   const { t, i18n } = useTranslation();
   const menuRef = useRef<HTMLDivElement>(null);
   const {
@@ -274,6 +275,12 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
     onClose();
   };
 
+  // Een post met regels bewaren als eigen recept (#233); regels mogen ook onder een bewakingspost staan.
+  const canSaveRecipe = !!onSaveRecipe && !hasMultipleSelected && item.rowType === 'begrotingspost' && items.some((line) => {
+    if (line.rowType !== 'regel' || !line.parentId) return false;
+    return line.parentId === item.id || items.find((parent) => parent.id === line.parentId)?.parentId === item.id;
+  });
+
   // Btw-tarief per onderdeel: hoofdstukken, posten en regels. Kinderen erven
   // het tarief van hun ouder (default hoog).
   const canSetBtw = ['chapter', 'begrotingspost', 'bewakingspost', 'regel'].includes(item.rowType);
@@ -333,6 +340,10 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
     { label: copyLabel, action: handleCopy, shortcut: 'Ctrl+C' },
     { label: t('grid:contextMenu.copyToExcel'), action: handleCopyToExcel },
     { label: t('paste'), action: handlePaste, disabled: clipboardItems.length === 0, shortcut: 'Ctrl+V' },
+    ...(canSaveRecipe ? [
+      { label: '-' },
+      { label: `${t('dialogs:saveRecipe.title')}…`, action: () => { onSaveRecipe?.(item); onClose(); } },
+    ] : []),
     { label: '-' },
     { label: t('indent'), action: handleIndent },
     { label: t('outdent'), action: handleOutdent },

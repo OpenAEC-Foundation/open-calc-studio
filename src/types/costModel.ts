@@ -28,6 +28,13 @@ export interface CostItem {
   description: string;
   unit: CostUnit;
   quantity: number | null;
+  /**
+   * Alleen 'regel': het aantal per eenheid van de post (#233), bv. 0,6 m²
+   * bekisting per m¹ balk. De calculator zet het aantal dan op verhouding ×
+   * aantal van de post. Zelf een ander aantal invullen, een koppeling of een
+   * andere post haalt de verhouding weg. Leeg = een vast aantal.
+   */
+  quantityPerParent?: number;
   materialPrice: number | null;
   laborPrice: number | null;
   unitPrice: number;

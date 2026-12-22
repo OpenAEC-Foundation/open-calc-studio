@@ -142,5 +142,17 @@
     "insertVariants": "Đưa các phương án vào làm phương án dự toán",
     "undoInsert": "Công thức chi phí: {{name}}",
     "undoInsertVariants": "Công thức chi phí: {{name}}, {{count}} phương án"
+  },
+  "saveRecipe": {
+    "title": "Lưu thành công thức",
+    "now": "Hiện tại, với {{quantity}}",
+    "inRecipe": "Trong công thức",
+    "follows": "Thay đổi theo",
+    "fixed": "Cố định",
+    "frozen": "Các dòng phần trăm này trở thành số tiền cố định: {{names}}.",
+    "noQuantity": "Hạng mục này chưa có khối lượng. Hãy nhập trước; công thức cần nó để tính lượng cho mỗi đơn vị.",
+    "unknownUnit": "Công thức không nhận ra đơn vị này: {{units}}. Hãy chọn một đơn vị trong danh sách trước.",
+    "saved": "Đã lưu trong Công thức riêng. Chèn bằng Công thức chi phí.",
+    "ratio": "{{quantity}} mỗi {{unit}}"
   }
 }

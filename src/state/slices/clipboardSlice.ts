@@ -185,6 +185,8 @@ export const createClipboardSlice: StateCreator<ClipboardSlice> = (set, get) => 
       const hasChapters = clipboardItems.some((other: CostItem) => other.parentId === original.id && other.rowType === 'chapter');
       const place = usable.find(c => fits(item, hasChapters, c.parent));
       if (!place) return; // nowhere valid to paste: change nothing
+      // Een losse regel onder een andere post: de verhouding (#233) hoort bij de oude post.
+      if (original.parentId !== (place.parent?.id ?? null)) delete item.quantityPerParent;
       item.parentId = place.parent?.id ?? null;
       item.depth = place.parent ? place.parent.depth + 1 : 0;
       atOfRoot.set(original.id, place.at);

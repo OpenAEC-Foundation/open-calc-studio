@@ -156,5 +156,17 @@
     "insertVariants": "Wstaw warianty jako warianty kosztorysu",
     "undoInsert": "Receptura kosztowa: {{name}}",
     "undoInsertVariants": "Receptura kosztowa: {{name}}, warianty: {{count}}"
+  },
+  "saveRecipe": {
+    "title": "Zapisz jako recepturę",
+    "now": "Teraz, przy {{quantity}}",
+    "inRecipe": "W recepturze",
+    "follows": "Przelicza się",
+    "fixed": "Stała",
+    "frozen": "Te pozycje procentowe staną się stałą kwotą: {{names}}.",
+    "noQuantity": "Ta pozycja nie ma ilości. Najpierw ją wpisz; receptura potrzebuje jej do obliczenia ilości na jednostkę.",
+    "unknownUnit": "Receptura nie zna tej jednostki: {{units}}. Najpierw wybierz jednostkę z listy.",
+    "saved": "Zapisano w sekcji Własne receptury. Wstaw ją poleceniem Receptura kosztowa.",
+    "ratio": "{{quantity}} na {{unit}}"
   }
 }

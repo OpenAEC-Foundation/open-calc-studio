@@ -142,5 +142,17 @@
     "insertVariants": "Sett inn varianter som kalkylevarianter",
     "undoInsert": "Kostnadsoppskrift: {{name}}",
     "undoInsertVariants": "Kostnadsoppskrift: {{name}}, {{count}} varianter"
+  },
+  "saveRecipe": {
+    "title": "Lagre som oppskrift",
+    "now": "Nå, ved {{quantity}}",
+    "inRecipe": "I oppskriften",
+    "follows": "Følger med",
+    "fixed": "Fast",
+    "frozen": "Disse prosentlinjene blir et fast beløp: {{names}}.",
+    "noQuantity": "Denne posten har ingen mengde. Fyll den inn først; oppskriften trenger den for å regne ut mengden per enhet.",
+    "unknownUnit": "En oppskrift kjenner ikke denne enheten: {{units}}. Velg først en enhet fra listen.",
+    "saved": "Lagret under Egne oppskrifter. Sett den inn med Kostnadsoppskrift.",
+    "ratio": "{{quantity}} per {{unit}}"
   }
 }

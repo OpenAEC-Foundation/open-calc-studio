@@ -1,3 +1,4 @@
+import { hasQuantityPerParent } from '../calculation/perUnitQuantity';
 import type { CostItem, CostSchedule, MeasurementCell, OfferteDocument, OfferteSectionItem } from '@/types/costModel';
 import { createDefaultProjectProperties } from '@/types/costModel';
 import { getGrandTotal } from '@/services/calculation/calculator';
@@ -364,6 +365,16 @@ export function generateIfcCostFile(schedule: CostSchedule, items: CostItem[], o
         entity: `IFCPROPERTYSINGLEVALUE('unit',$,IFCLABEL('${encodeStepString(item.unit)}'),$)`,
       });
       propIds.push(propUnitId);
+    }
+
+    // Vaste verhouding tot het aantal van de post (#233)
+    if (hasQuantityPerParent(item)) {
+      const propQpId = getId();
+      lines.push({
+        id: propQpId,
+        entity: `IFCPROPERTYSINGLEVALUE('quantityPerParent',$,IFCREAL(${formatStepFloat(item.quantityPerParent)}),$)`,
+      });
+      propIds.push(propQpId);
     }
 
     // staartPercentage (for staart items)

@@ -142,5 +142,17 @@
     "insertVariants": "Változatok elhelyezése költségvetés-változatként",
     "undoInsert": "Költségrecept: {{name}}",
     "undoInsertVariants": "Költségrecept: {{name}}, {{count}} változat"
+  },
+  "saveRecipe": {
+    "title": "Mentés receptként",
+    "now": "Most, {{quantity}} esetén",
+    "inRecipe": "A receptben",
+    "follows": "Követi",
+    "fixed": "Rögzített",
+    "frozen": "Ezek a százalékos sorok rögzített összeggé válnak: {{names}}.",
+    "noQuantity": "Ennek a tételnek nincs mennyisége. Először adja meg; a recept ebből számolja az egységenkénti mennyiséget.",
+    "unknownUnit": "A recept nem ismeri ezt az egységet: {{units}}. Először válasszon egységet a listából.",
+    "saved": "Elmentve a Saját receptek közé. Beszúrás a Költségrecept paranccsal.",
+    "ratio": "{{quantity}} egységenként ({{unit}})"
   }
 }

@@ -56,6 +56,16 @@ Wil je ontwerpen vergelijken, klik dan bij elke set maten op **Deze maten als va
 
 Een regel met een * gebruikt een richtwaarde: een prijs of arbeidsnorm uit het recept, of een referentieprijs uit de bibliotheek. Geef je eigen prijs in de prijsbibliotheek. De meegeleverde recepten rekenen in euro's; is de begroting in een andere valuta, dan zegt het venster dat. Het recept rekent alleen kosten; het toetst niet of een ontwerp sterk genoeg is.
 
+### Een eigen recept maken van een post
+
+Heb je een post die je vaker gebruikt, bijvoorbeeld in een moederbegroting, bewaar die dan als recept.
+
+1. Klik met rechts op de post en kies **Bewaren als recept…**. Dit staat er alleen bij een post met regels.
+2. Kies per regel of hij meerekent. **Per m** (de eenheid van de post) rekent mee met het aantal; **Vast** blijft gelijk, zoals een eenmalige aanvoer.
+3. Klik op **Opslaan**. Het recept staat nu bij **Eigen recepten** in het venster **Kostenrecept**, op deze computer.
+
+Zet je het recept in een begroting, dan volgen de regels het aantal van de post. Ze hebben een pijltje ↑. Verander je 25 m in 50 m, dan verdubbelen ze. Typ je zelf een ander aantal in een regel, dan volgt die regel niet meer. De regels van de meegeleverde recepten volgen niet; voeg zo'n recept opnieuw in als de maten veranderen.
+
 Onder **Eigen recepten** kun je een recept als JSON-bestand importeren en exporteren. Hetzelfde bestand werkt in de library, de rekenservice en de MCP-server.
 
 Wil je weten of een nieuwere catalogus andere prijzen heeft, kijk dan bij [Prijsbronnen en updates](help:price-sources).

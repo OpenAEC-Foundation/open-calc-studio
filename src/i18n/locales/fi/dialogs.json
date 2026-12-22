@@ -142,5 +142,17 @@
     "insertVariants": "Lisää variantit kustannusarvion variantteina",
     "undoInsert": "Kustannusresepti: {{name}}",
     "undoInsertVariants": "Kustannusresepti: {{name}}, {{count}} varianttia"
+  },
+  "saveRecipe": {
+    "title": "Tallenna reseptiksi",
+    "now": "Nyt, määrällä {{quantity}}",
+    "inRecipe": "Reseptissä",
+    "follows": "Seuraa määrää",
+    "fixed": "Kiinteä",
+    "frozen": "Näistä prosenttiriveistä tulee kiinteä summa: {{names}}.",
+    "noQuantity": "Tällä nimikkeellä ei ole määrää. Anna se ensin; resepti tarvitsee sen yksikkökohtaisen määrän laskemiseen.",
+    "unknownUnit": "Resepti ei tunne tätä yksikköä: {{units}}. Valitse ensin yksikkö luettelosta.",
+    "saved": "Tallennettu kohtaan Omat reseptit. Lisää se Kustannusresepti-toiminnolla.",
+    "ratio": "{{quantity}} per {{unit}}"
   }
 }

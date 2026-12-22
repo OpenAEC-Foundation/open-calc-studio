@@ -142,5 +142,17 @@
     "insertVariants": "Colocar variantes como variantes do orçamento",
     "undoInsert": "Receita de custo: {{name}}",
     "undoInsertVariants": "Receita de custo: {{name}}, {{count}} variantes"
+  },
+  "saveRecipe": {
+    "title": "Guardar como receita",
+    "now": "Agora, com {{quantity}}",
+    "inRecipe": "Na receita",
+    "follows": "Acompanha",
+    "fixed": "Fixo",
+    "frozen": "Estas linhas de percentagem passam a ser um valor fixo: {{names}}.",
+    "noQuantity": "Este item não tem quantidade. Introduza-a primeiro; a receita precisa dela para calcular a quantidade por unidade.",
+    "unknownUnit": "Uma receita não conhece esta unidade: {{units}}. Escolha primeiro uma unidade da lista.",
+    "saved": "Guardada em Receitas próprias. Insira-a com Receita de custo.",
+    "ratio": "{{quantity}} por {{unit}}"
   }
 }

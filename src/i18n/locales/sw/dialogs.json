@@ -142,5 +142,17 @@
     "insertVariants": "Weka matoleo kama matoleo ya makadirio",
     "undoInsert": "Resipi ya gharama: {{name}}",
     "undoInsertVariants": "Resipi ya gharama: {{name}}, matoleo {{count}}"
+  },
+  "saveRecipe": {
+    "title": "Hifadhi kama resipi",
+    "now": "Sasa, kwa {{quantity}}",
+    "inRecipe": "Kwenye resipi",
+    "follows": "Hufuata",
+    "fixed": "Isiyobadilika",
+    "frozen": "Mistari hii ya asilimia inakuwa kiasi kisichobadilika: {{names}}.",
+    "noQuantity": "Kipengele hiki hakina kiasi. Kijaze kwanza; resipi inakihitaji kukokotoa kiasi kwa kila kipimo.",
+    "unknownUnit": "Resipi haitambui kipimo hiki: {{units}}. Chagua kwanza kipimo kutoka kwenye orodha.",
+    "saved": "Imehifadhiwa kwenye Resipi binafsi. Iingize kwa Resipi ya gharama.",
+    "ratio": "{{quantity}} kwa kila {{unit}}"
   }
 }

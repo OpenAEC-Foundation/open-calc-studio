@@ -142,5 +142,17 @@
     "insertVariants": "Varianten als Kalkulationsvarianten einfügen",
     "undoInsert": "Kostenrezept: {{name}}",
     "undoInsertVariants": "Kostenrezept: {{name}}, {{count}} Varianten"
+  },
+  "saveRecipe": {
+    "title": "Als Rezept speichern",
+    "now": "Jetzt, bei {{quantity}}",
+    "inRecipe": "Im Rezept",
+    "follows": "Rechnet mit",
+    "fixed": "Fest",
+    "frozen": "Diese Prozentzeilen werden zu einem festen Betrag: {{names}}.",
+    "noQuantity": "Diese Position hat keine Menge. Geben Sie zuerst eine ein; das Rezept braucht sie für die Menge je Einheit.",
+    "unknownUnit": "Ein Rezept kennt diese Einheit nicht: {{units}}. Wählen Sie zuerst eine Einheit aus der Liste.",
+    "saved": "Unter „Eigene Rezepte“ gespeichert. Fügen Sie es über „Kostenrezept“ ein.",
+    "ratio": "{{quantity}} pro {{unit}}"
   }
 }

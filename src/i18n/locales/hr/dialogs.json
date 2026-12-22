@@ -149,5 +149,17 @@
     "insertVariants": "Stavi varijante kao varijante troškovnika",
     "undoInsert": "Troškovni recept: {{name}}",
     "undoInsertVariants": "Troškovni recept: {{name}}, varijante: {{count}}"
+  },
+  "saveRecipe": {
+    "title": "Spremi kao recept",
+    "now": "Sada, pri {{quantity}}",
+    "inRecipe": "U receptu",
+    "follows": "Preračunava se",
+    "fixed": "Fiksno",
+    "frozen": "Ovi postotni redci postaju fiksni iznos: {{names}}.",
+    "noQuantity": "Ova stavka nema količinu. Prvo je unesite; recept je treba za izračun količine po jedinici.",
+    "unknownUnit": "Recept ne poznaje ovu jedinicu: {{units}}. Prvo odaberite jedinicu s popisa.",
+    "saved": "Spremljeno u Vlastiti recepti. Umetnite ga naredbom Troškovni recept.",
+    "ratio": "{{quantity}} po {{unit}}"
   }
 }
