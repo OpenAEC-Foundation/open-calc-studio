@@ -165,7 +165,7 @@ export const TermPanel: React.FC<{
           {t('contract.signing')}
           <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="3,2 7,5 3,8" /></svg>
         </button>
-        <Modal open={contractOpen} onClose={() => setContractOpen(false)} title={t('home.projectData')} className="project-data-dialog" helpTopic="execution-certificate">
+        <Modal open={contractOpen} onClose={() => setContractOpen(false)} title={t('ribbon:home.projectData')} className="project-data-dialog" helpTopic="execution-certificate">
           <ContractSettings atSigning />
         </Modal>
       </div>
