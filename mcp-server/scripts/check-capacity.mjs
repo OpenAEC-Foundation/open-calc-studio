@@ -3,13 +3,15 @@ import { fileURLToPath } from 'node:url';
 import { resolve, join } from 'node:path';
 import assert from 'node:assert/strict';
 import { performance } from 'node:perf_hooks';
+import { desktopAuthorization } from '../src/desktopKey.ts';
 const endpoint = process.env.OCS_DESKTOP_API_URL;
 if (!['http://127.0.0.1:19742', 'http://127.0.0.1:29742'].includes(endpoint)) throw Error('Only run against an isolated test desktop.');
 const root = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const sample = JSON.parse(await readFile(join(root, 'public/data/voorbeeld.ifcCalc'), 'utf8'));
 const template = sample.items.find(item => item.rowType === 'regel'), chapter = sample.items.find(item => item.rowType === 'chapter');
+const authorization = desktopAuthorization(Number(new URL(endpoint).port));
 async function command(action, params = {}) {
-  const response = await fetch(endpoint + '/api/v1/command', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action, params }), signal: AbortSignal.timeout(120_000) });
+  const response = await fetch(endpoint + '/api/v1/command', { method: 'POST', headers: { 'content-type': 'application/json', ...authorization }, body: JSON.stringify({ action, params }), signal: AbortSignal.timeout(120_000) });
   assert.ok(response.ok, `Command ${action}: HTTP ${response.status}`);
   const result = await response.json(); assert.ok(result.success, result.error); return result.result;
 }
@@ -56,7 +58,7 @@ try {
     documentId = (await command('openProject', { json, fileName: `Capacity ${count}` })).documentId;
     let summary;
     for (let n = 0; n < 100; n++) {
-      summary = await (await fetch(endpoint + '/api/v1/budget/summary')).json();
+      summary = await (await fetch(endpoint + '/api/v1/budget/summary', { headers: authorization })).json();
       if (summary.schedule?.name === `Capacity ${count}`) break;
       await new Promise(resolve => setTimeout(resolve, 100));
     }

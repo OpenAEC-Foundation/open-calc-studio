@@ -4,7 +4,7 @@ De Model Context Protocol-server van Open Calc Studio laat een MCP-client een be
 
 ## Instellen
 
-Installeer Node.js. Bij het starten van de desktopapp wordt de gebundelde MCP-server opgeslagen in een blijvende gebruikersmap en schrijft de app `~/.claude/open-calc-studio-mcp.json`. Controleer daar de paden naar Node en `ocs-mcp-…mjs`. Voeg die serverconfiguratie toe aan je MCP-client als die het bestand niet automatisch ontdekt. Start de MCP-client daarna opnieuw.
+Installeer Node.js. Bij het starten van de desktopapp wordt de gebundelde MCP-server opgeslagen in een blijvende gebruikersmap en schrijft de app `~/.claude/open-calc-studio-mcp.json`. Controleer daar de paden naar Node en `ocs-mcp-…mjs`. Voeg die serverconfiguratie toe aan je MCP-client als die het bestand niet automatisch ontdekt. Start de MCP-client daarna opnieuw. Doe dat ook na een update van de app: de app laat alleen programma's toe met een sleutel die bij elke start nieuw is, en de MCP-server zoekt die zelf op.
 
 Ontwikkelaars kunnen de server ook vanuit de broncode starten; zie de [technische MCP-handleiding](https://github.com/OpenAEC-Foundation/open-calc-studio/blob/main/mcp-server/README.md).
 

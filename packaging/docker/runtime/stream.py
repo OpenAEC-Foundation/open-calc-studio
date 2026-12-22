@@ -25,7 +25,10 @@ def healthy():
         pid = Path('/run/ocs/app.pid').read_text().strip()
         if not any(len(fields := line.split()) >= 3 and fields[2] == pid for line in windows.stdout.splitlines()):
             return False
-        headers = {'Authorization': 'Bearer ' + os.environ['OCS_API_TOKEN']} if os.environ.get('OCS_API_TOKEN') else {}
+        # The key of this start of the app (src-tauri/src/local_key.rs).
+        config = Path(os.environ.get('XDG_CONFIG_HOME') or Path.home() / '.config')
+        key = (config / 'openaec/open-calc-studio/api-9742.key').read_text().strip()
+        headers = {'Authorization': 'Bearer ' + key}
         # A snapshot exists only after the frontend has mounted and pushed state.
         request = urllib.request.Request('http://127.0.0.1:9742/api/v1/budget/summary', headers=headers)
         with urllib.request.urlopen(request, timeout=2) as response:

@@ -1,3 +1,4 @@
+import { desktopAuthorization } from '../src/desktopKey.ts';
 import {Client} from '@modelcontextprotocol/sdk/client/index.js';
 import {StdioClientTransport} from '@modelcontextprotocol/sdk/client/stdio.js';
 import {fileURLToPath} from 'node:url';
@@ -41,6 +42,6 @@ try {
  const xlsx=join(tmp,'desktop.xlsx');await act('file.export',{format:'inschrijfstaat',outputPath:xlsx});assert.equal((await readFile(xlsx)).subarray(0,2).toString(),'PK');
  console.log('PASS desktop BC3 and spreadsheet exports');
  const invalid=await client.callTool({name:'app_action',arguments:{action:'setGridZoom',params:{zoom:'bad'}}});assert.equal(invalid.isError,true);
- const blocked=await fetch(`${endpoint}/api/v1/command`,{method:'POST',headers:{'content-type':'application/json',origin:'https://example.com'},body:JSON.stringify({action:'getState'})});assert.equal(blocked.status,403);
+ const blocked=await fetch(`${endpoint}/api/v1/command`,{method:'POST',headers:{'content-type':'application/json',origin:'https://example.com',...desktopAuthorization(Number(new URL(endpoint).port))},body:JSON.stringify({action:'getState'})});assert.equal(blocked.status,403);
  console.log('PASS native persistence, validation and browser-origin rejection');
 }finally{if(testDoc)await act('removeDocument',{id:testDoc}).catch(()=>{});await client.close();await rm(tmp,{recursive:true,force:true});}
