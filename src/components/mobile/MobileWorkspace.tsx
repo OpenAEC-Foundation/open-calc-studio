@@ -3,6 +3,7 @@ import { CalculationWizard } from '@/components/wizard/CalculationWizard';
 import { useEffect, useMemo, useState, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CostItem, CostUnit } from '@/types/costModel';
+import { runCommand } from '@/commands/buttons';
 import { useAppStore } from '@/state/appStore';
 import { useFileOperations } from '@/hooks/useFileOperations';
 import { getStaartBreakdown } from '@/services/calculation/calculator';
@@ -312,8 +313,8 @@ export function MobileWorkspace() {
       <div className="mobile-brand"><img src={appIcon} alt="" /><div><strong>Open Calc Studio <small>v{__APP_VERSION__}</small></strong><small>{t('mobile.subtitle')}</small></div>{/* Bewust Engels: het paneel van het gedeelde script is Engelstalig en verwijst naar "Statistics". */}{statistics && <button type="button" className="mobile-statistics" aria-controls="analytics-consent" aria-expanded={statistics.expanded} onClick={statistics.toggle}>Statistics</button>}</div>
       {documents.length > 1 ? <select className="mobile-document-select" aria-label={t('mobile.document')} value={activeDocumentId} onChange={(e) => setActiveDocument(e.target.value)}>{documents.map((doc) => <option key={doc.id} value={doc.id}>{doc.fileName}{doc.isModified ? ' •' : ''}</option>)}</select> : <div className="mobile-document-name">{activeDoc?.fileName ?? t('noDocumentOpen')}{activeDoc?.isModified ? ' •' : ''}</div>}
       <div className="mobile-file-actions">
-        <button type="button" disabled={!undoCount} onClick={() => { const s = useAppStore.getState(); const restored = s.undo(); if (restored) s.setItems(restored); }}>{t('undo')}</button>
-        <button type="button" disabled={!redoCount} onClick={() => { const s = useAppStore.getState(); const restored = s.redo(); if (restored) s.setItems(restored); }}>{t('redo')}</button>
+        <button type="button" disabled={!undoCount} onClick={() => void runCommand('edit.undo')}>{t('undo')}</button>
+        <button type="button" disabled={!redoCount} onClick={() => void runCommand('edit.redo')}>{t('redo')}</button>
         <button type="button" onClick={newFile}>{t('mobile.new')}</button>
         <button type="button" onClick={() => void openFile()}>{t('open')}</button>
         <button type="button" className="mobile-primary" disabled={!activeDoc} onClick={() => void saveFile()}>{t('save')}</button>
