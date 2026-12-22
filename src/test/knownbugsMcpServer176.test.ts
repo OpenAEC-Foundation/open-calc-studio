@@ -94,11 +94,11 @@ describe.skipIf(skip)('standalone MCP server saves only .ifcx (#244)', () => {
     expect((await raw('save_budget')).isError).toBe(true);
     for (const path of [file, `${file}.json`, join(tmp, 'x.ocs')]) expect((await raw('save_budget', { filePath: path })).isError).toBe(true);
     // Another file that already exists is not replaced.
-    const other = join(tmp, `${name}-other.ifcx`);
+    const other = join(file, '..', `${name}-other.ifcx`);
     copyFileSync(legacy, other);
     expect((await raw('save_budget', { filePath: other })).isError).toBe(true);
     expect(readFileSync(other).equals(before)).toBe(true);
-    const saved = join(tmp, `${name}-new.ifcx`);
+    const saved = join(file, '..', `${name}-new.ifcx`);
     await call('save_budget', { filePath: saved });
     expect(readFileSync(file).equals(before)).toBe(true);
     const project = deserializeProject(readFileSync(saved, 'utf8'));

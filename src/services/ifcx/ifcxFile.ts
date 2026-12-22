@@ -93,12 +93,12 @@ function saveInto(source: IfcxSource, project: ProjectFile): FileToWrite {
   const opened = JSON.parse(withoutMark(source.text)) as IfcxDocument;
   const plain = (doc: IfcxDocument) => JSON.parse(JSON.stringify(doc)) as IfcxDocument;
   const ours = plain(projectToIfcx(project, { opened: openedPaths(opened) }));
-  const base = untimed(ours);
-  if (source.base === base) return { content: source.text, ifcxSource: source };
-
   // Ook na de eerste keer opslaan kan er iets bij komen wat niet in het bestand past.
+  // Vóór de vergelijking hieronder: die ziet een onbekend veld niet als wijziging.
   const unfit = lostFields(project, calcIfcxToProject(ours));
   if (unfit.length > 0) throw notKept(unfit);
+  const base = untimed(ours);
+  if (source.base === base) return { content: source.text, ifcxSource: source };
 
   const calc = isCalcIfcx(opened.data);
   const read = (doc: IfcxDocument) => plain(projectToIfcx(calcIfcxToProject(doc)!, { opened: openedPaths(doc) }));
