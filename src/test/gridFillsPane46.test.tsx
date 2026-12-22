@@ -1,11 +1,11 @@
-/** On a large screen the estimate grid fills its pane: the description takes the room that is left. */
+/** On a large screen the estimate grid fills its pane: the columns share the room that is left. */
 import { act } from 'react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createRoot, type Root } from 'react-dom/client';
 import '@/i18n/config';
 import { useAppStore } from '@/state/appStore';
 import { GridHeader } from '@/components/grid/GridHeader';
-import { descriptionFill, getColumnsForView, getColumnWidth } from '@/components/grid/gridConstants';
+import { columnFill, getColumnsForView, getColumnWidth } from '@/components/grid/gridConstants';
 
 const columns = getColumnsForView('st', false);
 const widths = columns.map((column) => column.width);
@@ -22,23 +22,36 @@ beforeEach(() => {
 });
 afterEach(async () => { await act(async () => root.unmount()); node.remove(); });
 
-describe('the description takes the room left in the pane', () => {
-  it('gets exactly what is left, in whole pixels', () => {
-    expect(descriptionFill(columns, widths, {}, 'st', sum + 400.6)).toBe(400);
+const total = (values: number[]) => values.reduce((all, value) => all + value, 0);
+
+describe('the columns share the room left in the pane', () => {
+  it('fills the pane exactly, and every column gets wider', () => {
+    const fill = columnFill(columns, widths, {}, 'st', sum + 400.6);
+    expect(total(fill)).toBe(400);
+    expect(fill.every((extra) => extra > 0)).toBe(true);
+    const price = columns.findIndex((column) => column.key === 'normUnitPrice');
+    expect(fill[price]).toBe(Math.floor((widths[price] * 400) / sum));
   });
 
-  it('gets nothing when the columns fill the pane, or before the pane is measured', () => {
-    expect(descriptionFill(columns, widths, {}, 'st', sum - 200)).toBe(0);
-    expect(descriptionFill(columns, widths, {}, 'st', 0)).toBe(0);
+  it('gives the rest to the description once the others have grown enough', () => {
+    const fill = columnFill(columns, widths, {}, 'st', sum * 3);
+    expect(total(fill)).toBe(sum * 2);
+    fill.forEach((extra, index) => { if (index !== description) expect(extra).toBe(Math.floor(widths[index] * 0.6)); });
+  });
+
+  it('gives nothing when the columns fill the pane, or before the pane is measured', () => {
+    expect(total(columnFill(columns, widths, {}, 'st', sum - 200))).toBe(0);
+    expect(total(columnFill(columns, widths, {}, 'st', 0))).toBe(0);
   });
 
   it('leaves a width set by hand alone, in that view only', () => {
-    expect(descriptionFill(columns, widths, { 'st:description': 250 }, 'st', sum + 400)).toBe(0);
-    expect(descriptionFill(columns, widths, { 'wpcalc:description': 250 }, 'st', sum + 400)).toBe(400);
+    expect(columnFill(columns, widths, { 'st:description': 380 }, 'st', sum + 400)[description]).toBe(0);
+    expect(columnFill(columns, widths, { 'wpcalc:description': 380 }, 'st', sum + 400)[description]).toBeGreaterThan(0);
   });
 
-  it('gets nothing when the description is hidden', () => {
-    expect(descriptionFill(columns, widths.map((width, index) => (index === description ? 0 : width)), {}, 'st', sum + 400)).toBe(0);
+  it('gives a hidden column nothing', () => {
+    const shown = widths.map((width, index) => (index === description ? 0 : width));
+    expect(columnFill(columns, shown, {}, 'st', sum)[description]).toBe(0);
   });
 
   it('is dragged from the width on screen, not from its default', async () => {

@@ -13,7 +13,7 @@ import { useGridNavigation } from './useGridNavigation';
 import { useGridEditing } from './useGridEditing';
 import { useAppStore } from '@/state/appStore';
 import { uiText } from '@/i18n/uiText';
-import { ROW_HEIGHT, columnWidthKey, descriptionFill, getColumnWidth, getColumnsForView, hiddenByQuantityToggle, isCellEditable, isColumnHidden, isHoursColumn } from './gridConstants';
+import { ROW_HEIGHT, columnFill, columnWidthKey, getColumnWidth, getColumnsForView, hiddenByQuantityToggle, isCellEditable, isColumnHidden, isHoursColumn } from './gridConstants';
 import { GridTotals } from './GridTotals';
 import { GridSumBar } from './GridSumBar';
 import { isFooterRow, computeParentIds } from '@/services/grid/gridRows';
@@ -160,15 +160,19 @@ export const CostGrid: React.FC = () => {
       return getColumnWidth(columnWidths, gridView, col);
     });
   }, [columns, columnWidths, showHoeveelheid, showSoort, hiddenColumns, gridView, country]);
-  // The description takes the room left in the pane. While a column is being
-  // dragged that room stays as it was, so the edge follows the mouse.
-  const freeFill = descriptionFill(columns, ownColumnWidths, columnWidths, gridView, containerWidth);
-  const [heldFill, setHeldFill] = useState<number | null>(null);
-  const describedByHand = columnWidths[columnWidthKey(gridView, 'description')] !== undefined;
-  const fill = describedByHand ? 0 : heldFill ?? freeFill;
+  // The columns share the room left in the pane. While a column is being
+  // dragged the others stay as they were, so the edge follows the mouse.
+  const freeFill = useMemo(
+    () => columnFill(columns, ownColumnWidths, columnWidths, gridView, containerWidth),
+    [columns, ownColumnWidths, columnWidths, gridView, containerWidth],
+  );
+  const [heldFill, setHeldFill] = useState<number[] | null>(null);
+  const fill = heldFill ?? freeFill;
   const effectiveColumnWidths = useMemo(
-    () => (fill > 0 ? ownColumnWidths.map((width, index) => (columns[index].key === 'description' ? width + fill : width)) : ownColumnWidths),
-    [ownColumnWidths, columns, fill],
+    () => ownColumnWidths.map((width, i) => (
+      columnWidths[columnWidthKey(gridView, columns[i].key)] !== undefined ? width : width + (fill[i] ?? 0)
+    )),
+    [ownColumnWidths, columns, columnWidths, gridView, fill],
   );
 
   // Compute resource totals (only in wpcalc view)
