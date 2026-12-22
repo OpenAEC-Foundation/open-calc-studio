@@ -946,6 +946,7 @@
       "ifcxSchema": "مخطط IFCX",
       "ifcxSchemaOwn": "هذا الإصدار من Calc",
       "ifcxSchemaConflict": "يذكر هذا الملف إصدارين للمخطط: {{used}} و{{other}}. يستخدم Calc الإصدار {{used}}.",
+      "commandFailed": "تعذّر تنفيذ ذلك: {{why}}",
       "ifcxSchemaNewer": "يستخدم هذا الملف إصدار مخطط أحدث من هذا الإصدار من Calc. قد لا يظهر كل محتواه.",
       "noImporter": "لم يتم العثور على مستورد لملفات .{{extension}}",
       "openFailed": "تعذّر فتح الملف: {{error}}",

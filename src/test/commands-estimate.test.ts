@@ -199,6 +199,17 @@ it('fills in the company of this estimate', async () => {
 });
 
 describe('variants and changes', () => {
+  it('adds a choice with its options in one undo step', async () => {
+    const steps = store().undoStack.length;
+    const { id, optionIds } = await run('variant.addOptionSet', { name: 'Roof', options: ['Tiles', 'Slate'] });
+    const { enabled, variants } = await run('variant.list');
+    expect(enabled).toBe(true);
+    expect(variants.slice(1)).toEqual([{ id, name: 'Roof', parentId: 'main' }, { id: optionIds[0], name: 'Tiles', parentId: id }, { id: optionIds[1], name: 'Slate', parentId: id }]);
+    expect(store().undoStack).toHaveLength(steps + 1);
+    await run('edit.undo');
+    expect((await run('variant.list')).enabled).toBe(false);
+  });
+
   it('adds, chooses and removes variants', async () => {
     const { chapterId } = wall();
     expect(await refused('variant.add', { name: 'Cheap' })).toContain('variant.setEnabled');

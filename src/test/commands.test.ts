@@ -29,7 +29,7 @@ describe('the list', () => {
   });
   it('names what looks like an unknown command', () => {
     expect(findCommand('row.add').changes).toBe(true);
-    expect(() => findCommand('edit.undoo')).toThrow('Unknown command edit.undoo. There are: edit.undo, edit.redo.');
+    expect(() => findCommand('edit.undoo')).toThrow('Unknown command edit.undoo. There are: edit.undo, edit.redo, edit.copy, edit.cut, edit.paste.');
     expect(() => findCommand('nope')).toThrow('Unknown command nope. The list of commands has them all.');
   });
   it('is searched by every word, in the name, the description and the parameters', () => {

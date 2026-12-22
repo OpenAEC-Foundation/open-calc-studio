@@ -81,7 +81,7 @@ function settle(id: string, before: AppStore, label: string, waited: boolean): b
       return false;
     }
     // Calculating again makes new rows with the same content. Undo of a step without a difference does use up that step.
-    const back = [...CONTENT, 'documents', ...(id.startsWith('edit.') ? [] : ['undoStack', 'redoStack'] as const)] as const;
+    const back = [...CONTENT, 'documents', ...(/^edit\.(un|re)do$/.test(id) ? [] : ['undoStack', 'redoStack'] as const)] as const;
     if (back.some(key => before[key] !== after[key])) useAppStore.setState(Object.fromEntries(back.map(key => [key, before[key]])) as Partial<AppStore>);
     return false;
   }

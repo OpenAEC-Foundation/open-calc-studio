@@ -942,6 +942,7 @@
       "ifcxSchema": "طرح‌وارهٔ IFCX",
       "ifcxSchemaOwn": "این نسخهٔ Calc",
       "ifcxSchemaConflict": "این فایل دو نسخهٔ طرح‌واره را نام می‌برد: {{used}} و {{other}}. Calc از {{used}} استفاده می‌کند.",
+      "commandFailed": "این کار انجام نشد: {{why}}",
       "ifcxSchemaNewer": "این فایل از نسخهٔ طرح‌وارهٔ جدیدتری نسبت به این نسخهٔ Calc استفاده می‌کند. ممکن است همهٔ محتوا نمایش داده نشود.",
       "noImporter": "ورودی‌گیری برای فایل‌های ‎.{{extension}} یافت نشد",
       "openFailed": "فایل باز نمی‌شود: {{error}}",

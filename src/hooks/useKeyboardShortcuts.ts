@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import i18next from 'i18next';
 import { useAppStore } from '@/state/appStore';
+import { addRowAtCursor, redoHere, runCommand, undoHere } from '@/commands/buttons';
 import { useFileOperations } from './useFileOperations';
 import { copyItemsToExcel } from '@/services/clipboard/excelClipboard';
 import { selectedGridItems } from '@/services/grid/selectedItems';
@@ -48,7 +49,7 @@ export function useKeyboardShortcuts(options: { onOpenSettings?: () => void } = 
       const ctrl = e.ctrlKey || e.metaKey;
       // Bij de toets lezen en niet volgen: App draagt deze hook en tekende
       // anders bij elke celwissel en elke bewerking opnieuw.
-      const { isEditing, insertRegelBelow, undo, redo, setItems, items, pushHistory, copyItems, cutItems, pasteItems } = useAppStore.getState();
+      const { isEditing, activeItemId, clipboardItems } = useAppStore.getState();
       if (e.defaultPrevented) return;
       const target = e.target instanceof Element ? e.target : null;
       // F1 opens help for the place you are in; it also works inside dialogs.
@@ -78,19 +79,12 @@ export function useKeyboardShortcuts(options: { onOpenSettings?: () => void } = 
 
       // Staat er een rekenblad open, dan gaan Ctrl+Z en Ctrl+Y over dat blad,
       // ook als de cursor op het lint staat — gelijk aan de knoppen in de titelbalk.
-      const { activeContentTab, activeSubSheetId, undoSpreadsheet, redoSpreadsheet } = useAppStore.getState();
-      const openSheetId = activeContentTab === 'spreadsheet' ? activeSubSheetId : null;
-
       if (letter('z')) {
         e.preventDefault();
-        if (openSheetId) { undoSpreadsheet(openSheetId); return; }
-        const restored = undo();
-        if (restored) setItems(restored);
+        undoHere();
       } else if (letter('y') || (ctrl && e.shiftKey && !e.altKey && key === 'z')) {
         e.preventDefault();
-        if (openSheetId) { redoSpreadsheet(openSheetId); return; }
-        const restored = redo();
-        if (restored) setItems(restored);
+        redoHere();
       } else if (letter('n')) {
         e.preventDefault();
         newFile();
@@ -108,7 +102,7 @@ export function useKeyboardShortcuts(options: { onOpenSettings?: () => void } = 
         e.preventDefault();
         const selected = getSelectedItems();
         if (selected.length > 0) {
-          copyItems(selected);
+          void runCommand('edit.copy', { ids: selected.map((item) => item.id) });
           // Also put TSV on system clipboard for Excel paste
           copyItemsToExcel(selected);
         }
@@ -116,32 +110,27 @@ export function useKeyboardShortcuts(options: { onOpenSettings?: () => void } = 
         if (isEditing || isInInput || !inGrid) return;
         e.preventDefault();
         const selected = getItemsToCut();
-        if (selected.length > 0) cutItems(selected);
+        if (selected.length > 0) void runCommand('edit.cut', { ids: selected.map((item) => item.id) });
       } else if (letter('v')) {
         if (isEditing || isInInput || !inGrid) return;
         e.preventDefault();
-        pasteItems();
+        if (clipboardItems.length > 0) void runCommand('edit.paste');
       } else if (ctrl && (e.key === '+' || e.key === '=')) {
         // App-brede zoom, zoals Ctrl+= in een browser
         e.preventDefault();
-        useAppStore.getState().stepUiZoom(1);
+        void runCommand('view.zoomIn');
       } else if (ctrl && (e.key === '-' || e.key === '_')) {
         e.preventDefault();
-        useAppStore.getState().stepUiZoom(-1);
+        void runCommand('view.zoomOut');
       } else if (ctrl && e.key === '0') {
         e.preventDefault();
-        useAppStore.getState().setUiZoom(100);
+        void runCommand('view.setZoom', { zoom: 100 });
       } else if (ctrl && !e.altKey && e.key === ',' && openSettings.current) {
         e.preventDefault();
         openSettings.current();
       } else if (ctrl && e.key === 'Enter' && inGrid && !isInInput) {
         e.preventDefault();
-        // Nieuwe regel direct onder het actieve item — op identiteit, en via
-        // de gedeelde insertRegelBelow (zelfde gedrag als de +-knop).
-        const { activeItemId, items: cur } = useAppStore.getState();
-        const activeItem = cur.find((i) => i.id === activeItemId);
-        pushHistory(items, i18next.t('history.newRow'));
-        insertRegelBelow(activeItem?.id ?? null);
+        addRowAtCursor('resource', activeItemId, i18next.t('history.newRow'));
       }
       // Geen Delete hier: het grid handelt die toets zelf af (cellen leegmaken,
       // useGridNavigation). Een tak die hier regels verwijderde kwam in het grid

@@ -255,6 +255,11 @@ export const estimateHandlers: Handlers = {
     variantsOn();
     return { id: store().addBranch(name.trim(), variant(parentId).id) };
   },
+  'variant.addOptionSet': ({ name, options }: { name: string; options: string[] }) => {
+    if (!store().schedule.branchesEnabled) store().toggleBranchesEnabled();
+    const id = store().addBranch(name.trim(), 'main');
+    return { id, optionIds: options.map(option => store().addBranch(option.trim(), id)) };
+  },
   'variant.rename': ({ id, name }: { id: string; name: string }) => {
     notMain(id, 'renamed');
     store().renameBranch(variant(id).id, name.trim());

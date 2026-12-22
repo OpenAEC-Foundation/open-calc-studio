@@ -1,7 +1,8 @@
 import appIcon from '../../assets/app-icon.svg';
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { useAppStore, useAppStoreFields } from "../../state/appStore";
+import { redoHere, undoHere } from "@/commands/buttons";
+import { useAppStore } from "../../state/appStore";
 import { useFileOperations } from "../../hooks/useFileOperations";
 import { allowsAccounts, allowsExternalServices } from "../../services/buildFlags";
 import { whenWindowFitted } from "../../services/system/fitWindow";
@@ -17,7 +18,6 @@ interface TitleBarProps {
 function TitleBar({ onSettingsClick, onFeedbackClick }: TitleBarProps) {
   const { t } = useTranslation();
   const { t: tHelp } = useTranslation("help");
-  const { undo, redo, setItems } = useAppStoreFields('undo', 'redo', 'setItems');
   const { saveFile } = useFileOperations();
   // Staat er een rekenblad open, dan werken deze knoppen op dat blad (zoals
   // Ctrl+Z daar doet); anders op de begroting. Eerder bleven ze in een blad grijs.
@@ -88,18 +88,6 @@ function TitleBar({ onSettingsClick, onFeedbackClick }: TitleBarProps) {
     })();
   }, []);
 
-  const handleUndo = useCallback(() => {
-    if (openSheetId) { useAppStore.getState().undoSpreadsheet(openSheetId); return; }
-    const restored = undo();
-    if (restored) setItems(restored);
-  }, [undo, setItems, openSheetId]);
-
-  const handleRedo = useCallback(() => {
-    if (openSheetId) { useAppStore.getState().redoSpreadsheet(openSheetId); return; }
-    const restored = redo();
-    if (restored) setItems(restored);
-  }, [redo, setItems, openSheetId]);
-
   const getWindow = useCallback(async () => {
     if (!appWindowRef.current) {
       try {
@@ -168,13 +156,13 @@ function TitleBar({ onSettingsClick, onFeedbackClick }: TitleBarProps) {
               <polyline points="7 3 7 8 15 8" />
             </svg>
           </button>
-          <button className={`titlebar-quick-btn${!undoAvailable ? ' disabled' : ''}`} title={`${t("undo")} (Ctrl+Z)`} aria-label={t("undo")} tabIndex={-1} onClick={handleUndo} disabled={!undoAvailable}>
+          <button className={`titlebar-quick-btn${!undoAvailable ? ' disabled' : ''}`} title={`${t("undo")} (Ctrl+Z)`} aria-label={t("undo")} tabIndex={-1} onClick={undoHere} disabled={!undoAvailable}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <polyline points="1 4 1 10 7 10" />
               <path d="M3.51 15a9 9 0 102.13-9.36L1 10" />
             </svg>
           </button>
-          <button className={`titlebar-quick-btn${!redoAvailable ? ' disabled' : ''}`} title={`${t("redo")} (Ctrl+Y)`} aria-label={t("redo")} tabIndex={-1} onClick={handleRedo} disabled={!redoAvailable}>
+          <button className={`titlebar-quick-btn${!redoAvailable ? ' disabled' : ''}`} title={`${t("redo")} (Ctrl+Y)`} aria-label={t("redo")} tabIndex={-1} onClick={redoHere} disabled={!redoAvailable}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <polyline points="23 4 23 10 17 10" />
               <path d="M20.49 15a9 9 0 11-2.13-9.36L23 10" />

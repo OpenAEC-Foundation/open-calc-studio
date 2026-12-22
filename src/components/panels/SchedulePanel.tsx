@@ -32,7 +32,7 @@ export type { TreeDepth, TreeNumber, TreeView } from './structureTree/treeModel'
  * - Verplaatsen: Alt+↑/↓ wisselt met de vorige/volgende zuster, het
  *   rechtermuisknopmenu verplaatst een hoofdstuk of post naar een ander
  *   hoofdstuk, en slepen kan overal. Alles gaat via de bestaande
- *   store-actie `moveItems` (één undo-stap per zet).
+ *   opdracht `row.move` (één undo-stap per zet).
  *
  * Dit bestand zet de onderdelen in elkaar; de rest staat in structureTree/:
  * - treeModel.ts       boom opbouwen, weergave-instellingen, opmaak (puur)
@@ -61,7 +61,6 @@ const SchedulePanelInner: React.FC = () => {
   const scheduleName = useAppStore((s) => s.schedule.name);
   const activeItemId = useAppStore((s) => s.activeItemId);
   const activeRow = useAppStore((s) => s.activeRow);
-  const toggleCollapse = useAppStore((s) => s.toggleCollapse);
   const revealItem = useAppStore((s) => s.revealItem);
 
   const [depth, setDepthState] = useState<TreeDepth>(loadDepth);
@@ -133,7 +132,7 @@ const SchedulePanelInner: React.FC = () => {
     return last && last.id === lastRealChild.get(id)?.id ? last : undefined;
   };
   const rules = createTreeRules({ byId, fullByParent, descendantsOf, lastShownChild });
-  const actions = createTreeActions({ items, byId, fullByParent, foldParents, rules, t, toggleCollapse });
+  const actions = createTreeActions({ items, byId, fullByParent, foldParents, rules, t });
   const { moveAmongSiblings, setCollapsedBelow, toggleFold } = actions;
 
   const treeRef = useRef<HTMLDivElement>(null);

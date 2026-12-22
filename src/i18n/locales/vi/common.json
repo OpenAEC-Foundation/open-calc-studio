@@ -942,6 +942,7 @@
       "ifcxSchema": "Lược đồ IFCX",
       "ifcxSchemaOwn": "Phiên bản Calc này",
       "ifcxSchemaConflict": "Tệp này ghi hai phiên bản lược đồ: {{used}} và {{other}}. Calc dùng {{used}}.",
+      "commandFailed": "Không thực hiện được: {{why}}",
       "ifcxSchemaNewer": "Tệp này dùng phiên bản lược đồ mới hơn phiên bản Calc này. Có thể bạn sẽ không thấy toàn bộ nội dung.",
       "noImporter": "Không tìm thấy trình nhập cho tệp .{{extension}}",
       "openFailed": "Không mở được tệp: {{error}}",

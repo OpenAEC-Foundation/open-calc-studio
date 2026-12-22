@@ -944,6 +944,7 @@
       "ifcxSchema": "Schemat IFCX",
       "ifcxSchemaOwn": "Ta wersja Calc",
       "ifcxSchemaConflict": "Ten plik podaje dwie wersje schematu: {{used}} i {{other}}. Calc używa wersji {{used}}.",
+      "commandFailed": "Nie udało się: {{why}}",
       "ifcxSchemaNewer": "Ten plik używa nowszej wersji schematu niż ta wersja Calc. Część zawartości może nie być widoczna.",
       "noImporter": "Nie znaleziono importera dla plików .{{extension}}",
       "openFailed": "Nie można otworzyć pliku: {{error}}",
