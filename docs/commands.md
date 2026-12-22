@@ -31,7 +31,7 @@ Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do 
 |---|---|---|
 | `row.list` | parentId?, kind?, search?, limit?, offset? | Read rows of the estimate, in order: chapters, items, resources and text. markup.list has the markups. With variants also the rows that are not on the screen (variantId). Amounts are without VAT. |
 | `row.get` | id | Read one row with everything in it, also its notes and measurement lines. |
-| `row.add` | rows, parentId?, afterId? | Add rows, with everything below them, in one step. A chapter holds chapters or items, an item holds resources and control items; text and blankLine go in any of these. Returns the ids and totals in the same shape. |
+| `row.add` | rows, parentId?, afterId? | Add rows, with everything below them, in one step. An item is a line of the estimate with a quantity, a unit and a price (begrotingspost). A resource is the labour, material or equipment that an item is made of. A controlItem (bewakingspost) keeps resources together inside an item. A chapter holds chapters or items, an item holds resources and control items; text and blankLine go in any of these. Returns the ids and totals in the same shape. |
 | `row.set` | id, values | Fill in fields of a row; the others stay. Returns the row. |
 | `row.setMany` | rows | Fill in fields of several rows at once: all of them or, when one is wrong, none. Returns the rows. |
 | `row.remove` | ids | Remove rows with everything below them. |

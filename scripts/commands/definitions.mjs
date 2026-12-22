@@ -90,7 +90,7 @@ export const commands = [
     { parentId: optional(about(text, 'Only the rows right below this one; "root" for the top level.')), kind: optional(oneOf(...ROW_KINDS)),
       search: optional(about(text, 'Words in the description or the code.')), ...paged }],
   ['row.get', 'Read one row with everything in it, also its notes and measurement lines.', id],
-  ['row.add', 'Add rows, with everything below them, in one step. A chapter holds chapters or items, an item holds resources and control items; text and blankLine go in any of these. Returns the ids and totals in the same shape.',
+  ['row.add', 'Add rows, with everything below them, in one step. An item is a line of the estimate with a quantity, a unit and a price (begrotingspost). A resource is the labour, material or equipment that an item is made of. A controlItem (bewakingspost) keeps resources together inside an item. A chapter holds chapters or items, an item holds resources and control items; text and blankLine go in any of these. Returns the ids and totals in the same shape.',
     { rows: newRows(3), parentId: optional(about(text, 'The row they go into; without it the top level, for a chapter, item or blankLine.')), afterId: optional(about(text, 'The row there that they come after; without it at the end.')) }, changes],
   ['row.set', 'Fill in fields of a row; the others stay. Returns the row.', { id: text, values: rowValues }, changes],
   ['row.setMany', 'Fill in fields of several rows at once: all of them or, when one is wrong, none. Returns the rows.', { rows: some(object({ id: text, values: rowValues })) }, changes],
