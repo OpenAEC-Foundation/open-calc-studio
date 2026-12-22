@@ -1,7 +1,7 @@
 import { uiText } from '@/i18n/uiText';
 import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppStore, useAppStoreWithoutScroll } from '@/state/appStore';
+import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import type { ResourceLibraryItem, ResourceType } from '@/types/costModel';
 import { formatCurrency } from '@/utils/formatting';
 import { formatUnit } from '@/i18n/formatUnit';
@@ -32,7 +32,10 @@ export const ResourcePicker: React.FC = () => {
     addRegel,
     items,
     pushHistory,
-  } = useAppStoreWithoutScroll();
+  } = useAppStoreFields(
+    'resourceLibrary', 'resourcePickerOpen', 'resourcePickerParentId', 'closeResourcePicker', 'addRegel',
+    'items', 'pushHistory',
+  );
 
   const [search, setSearch] = useState('');
   const [error, setError] = useState('');

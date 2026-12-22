@@ -1,7 +1,7 @@
 import './ifc.css';
 import React, { useMemo, useState, useCallback, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppStore, useAppStoreWithoutScroll } from '@/state/appStore';
+import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import { generateIfcCostFile } from '@/services/ifc/ifcCostGenerator';
 import { deserializeProject } from '@/services/file/fileService';
 import { serializeDocument } from '@/services/file/documentSnapshot';
@@ -395,7 +395,10 @@ interface StepLine {
 
 export const IfcPreview: React.FC = () => {
   const { t } = useTranslation();
-  const { schedule, items, offerte, projectInfo, companyInfo, subSheets, snapshots, activeDocumentId } = useAppStoreWithoutScroll();
+  const { schedule, items, offerte, projectInfo, companyInfo, subSheets, snapshots, activeDocumentId } = useAppStoreFields(
+    'schedule', 'items', 'offerte', 'projectInfo', 'companyInfo', 'subSheets', 'snapshots',
+    'activeDocumentId',
+  );
   const [splitPos, setSplitPos] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
   const [highlightedStepLine, setHighlightedStepLine] = useState<number | null>(null);

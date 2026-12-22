@@ -1,7 +1,7 @@
 import { toHostCoords } from '@/lib/hostRoot';
 import React, { useCallback, useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppStore, useAppStoreWithoutScroll } from '@/state/appStore';
+import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import type { DocumentTab } from '@/types/costModel';
 import { useFileOperations } from '@/hooks/useFileOperations';
 import { showUnsavedChangesDialog } from '@/components/common/UnsavedChangesDialog';
@@ -18,7 +18,7 @@ interface TabContextMenu {
 
 export const FileTabBar: React.FC = () => {
   const { t } = useTranslation();
-  const { documents, activeDocumentId, setActiveDocument, removeDocument } = useAppStoreWithoutScroll();
+  const { documents, activeDocumentId, setActiveDocument, removeDocument } = useAppStoreFields('documents', 'activeDocumentId', 'setActiveDocument', 'removeDocument');
   const { newFile, saveFile, openRecentFile } = useFileOperations();
   const [contextMenu, setContextMenu] = useState<TabContextMenu | null>(null);
   const [dockDropActive, setDockDropActive] = useState(false);

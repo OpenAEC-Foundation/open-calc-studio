@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import i18next from 'i18next';
-import { useAppStore, useAppStoreWithoutScroll } from '@/state/appStore';
+import { useAppStore } from '@/state/appStore';
 import { useFileOperations } from './useFileOperations';
 import { copyItemsToExcel } from '@/services/clipboard/excelClipboard';
 import { selectedGridItems } from '@/services/grid/selectedItems';
@@ -40,18 +40,15 @@ function getItemsToCut() {
 export function useKeyboardShortcuts(options: { onOpenSettings?: () => void } = {}) {
   const openSettings = useRef(options.onOpenSettings);
   openSettings.current = options.onOpenSettings;
-  const {
-    insertRegelBelow, undo, redo, setItems, items, pushHistory,
-    activeRow, activeCol,
-    copyItems, cutItems, pasteItems, clipboardItems,
-  } = useAppStoreWithoutScroll();
   const { newFile, saveFile, saveFileAs, openFile } = useFileOperations();
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!eventInsideHost(e)) return;
       const ctrl = e.ctrlKey || e.metaKey;
-      const { isEditing } = useAppStore.getState();
+      // Bij de toets lezen en niet volgen: App draagt deze hook en tekende
+      // anders bij elke celwissel en elke bewerking opnieuw.
+      const { isEditing, insertRegelBelow, undo, redo, setItems, items, pushHistory, copyItems, cutItems, pasteItems } = useAppStore.getState();
       if (e.defaultPrevented) return;
       const target = e.target instanceof Element ? e.target : null;
       // F1 opens help for the place you are in; it also works inside dialogs.
@@ -154,5 +151,5 @@ export function useKeyboardShortcuts(options: { onOpenSettings?: () => void } = 
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [insertRegelBelow, undo, redo, setItems, items, pushHistory, activeRow, activeCol, newFile, saveFile, saveFileAs, openFile, copyItems, cutItems, pasteItems, clipboardItems]);
+  }, [newFile, saveFile, saveFileAs, openFile]);
 }

@@ -16,6 +16,7 @@ interface SplitGridPaneProps {
 function getVisibleFromItems(items: CostItem[]): CostItem[] {
   const collapsedParents = new Set<string>();
   const visible: CostItem[] = [];
+  const byId = new Map(items.map((item) => [item.id, item]));
 
   for (const item of items) {
     let hidden = false;
@@ -25,8 +26,7 @@ function getVisibleFromItems(items: CostItem[]): CostItem[] {
         hidden = true;
         break;
       }
-      const parent = items.find((i) => i.id === pid);
-      pid = parent?.parentId ?? null;
+      pid = byId.get(pid)?.parentId ?? null;
     }
     if (!hidden && !item.rowType.startsWith('staart_')) {
       visible.push(item);

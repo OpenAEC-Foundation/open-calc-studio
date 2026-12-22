@@ -5,7 +5,7 @@ import { useAppStore } from '@/state/appStore';
 import { useMoney } from '@/hooks/useMoney';
 import { estimateTotals } from '@/services/grid/estimateTotals';
 
-export function GridTotals({ items, columns, widths }: { items: CostItem[]; columns: GridColumn[]; widths: number[] }) {
+export const GridTotals = React.memo(function GridTotals({ items, columns, widths }: { items: CostItem[]; columns: GridColumn[]; widths: number[] }) {
   const { t } = useTranslation();
   const money = useMoney({ keepZero: true });
   const expanded = useAppStore(s => !!s.settings.gridTotalsExpanded);
@@ -44,4 +44,4 @@ export function GridTotals({ items, columns, widths }: { items: CostItem[]; colu
       {totals.hasVat && <div className="grid-total-detail" data-total="incl"><strong>{finalLabel}</strong><strong>{money(totals.incl)}</strong></div>}
     </div>}
   </div>;
-}
+});
