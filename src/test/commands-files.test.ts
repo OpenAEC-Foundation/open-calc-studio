@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { freshEstimate, refused, run, store } from './commandsHelper';
 import { execute } from '@/commands/execute';
+import { deserializeProject } from '@/services/file/fileService';
 
 const disk = vi.hoisted(() => new Map<string, unknown>());
 vi.mock('@tauri-apps/plugin-fs', () => ({
@@ -77,9 +78,9 @@ describe('file', () => {
 
   it('writes the project details of the quotation and the date of the estimate along', async () => {
     store().setProjectInfo({ architect: 'Studio' });
-    await run('file.export', { path: '/tmp/a.ifcCalc', format: 'native' });
-    const project = JSON.parse(new TextDecoder().decode(disk.get('/tmp/a.ifcCalc') as Uint8Array));
-    expect(project.schedule.projectInfo.architect).toBe('Studio');
+    await run('file.export', { path: '/tmp/a.ifcx', format: 'native' });
+    const project = deserializeProject(new TextDecoder().decode(disk.get('/tmp/a.ifcx') as Uint8Array));
+    expect(project.schedule.projectInfo?.architect).toBe('Studio');
     expect(project.createdAt).toBe(store().documents[0].createdAt);
     await run('file.export', { path: '/tmp/a.ifc', format: 'ifc' });
     expect(String(disk.get('/tmp/a.ifc'))).toContain('Studio');

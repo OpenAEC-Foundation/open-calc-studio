@@ -38,7 +38,7 @@ const TOL = 0.01;
 
 const SCHOKO = path.join(REPO_DIR, 'LB-SCHOKO_V2021.onlb');
 const LB_HB = path.join(EXT_DIR, 'LB-HB-023-2021', 'LB-HB-023-2021.onlb');
-const VOORBEELD = path.resolve(process.cwd(), 'public', 'data', 'voorbeeld.ifcCalc');
+const VOORBEELD = path.resolve(process.cwd(), 'test', 'fixtures', 'legacy', 'voorbeeld.ifcCalc');
 
 /** Echte Leistungsbücher die gemeten worden (voor zover aanwezig). */
 const LEISTUNGSBUECHER = [

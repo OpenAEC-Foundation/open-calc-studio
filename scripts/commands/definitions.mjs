@@ -80,7 +80,7 @@ export const commands = [
   ['file.close', 'Close an estimate. With unsaved changes it is refused, unless discard is true; the person can save it first.', { id: text, discard: optional(about(yes, 'Throw unsaved changes away.')) }, screen],
   ['file.import', 'Open an estimate from another program in a new tab. format is only needed when the extension does not say it, such as CUF in an .xml. For a price list use library.import.',
     { fileName: about(name, 'With the extension.'), dataBase64: base64, format: optional(oneOf('cuf', 'tradxml', 'rsx', 's01', 'sufx', 'rsu')) }, changes],
-  ['file.export', 'Write a copy of the estimate to a file: native (its own format, or IFCX when the path ends in .ifcx), ifc (cost structure) or for another program. wpcalc needs the Windows Access driver.',
+  ['file.export', 'Write a copy of the estimate to a file: native (the complete estimate; the path ends in .ifcx), ifc (cost structure) or for another program. wpcalc needs the Windows Access driver.',
     { path, format: oneOf('native', 'ifc', 'bc3', 'onlv', 'cuf', 'tradxml', 'rsx', 'tenderSchedule', 'wpcalc'), overwrite }, { changes: true, desktopOnly: true }],
   ['edit.undo', 'Take the last change of the rows back. Labour rates, currency and variants go with it. Project text, drawings and spreadsheets do not (sheet.undo).', {}, changes],
   ['edit.redo', 'Do the change again that edit.undo took back.', {}, changes],

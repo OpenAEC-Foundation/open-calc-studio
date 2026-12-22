@@ -16,7 +16,7 @@ Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do 
 | `file.activate` | id | Bring an open estimate to the front. All other commands work on the one in front. |
 | `file.close` | id, discard? | Close an estimate. With unsaved changes it is refused, unless discard is true; the person can save it first. |
 | `file.import` | fileName, dataBase64, format? | Open an estimate from another program in a new tab. format is only needed when the extension does not say it, such as CUF in an .xml. For a price list use library.import. |
-| `file.export` | path, format, overwrite? | Write a copy of the estimate to a file: native (its own format, or IFCX when the path ends in .ifcx), ifc (cost structure) or for another program. wpcalc needs the Windows Access driver. |
+| `file.export` | path, format, overwrite? | Write a copy of the estimate to a file: native (the complete estimate; the path ends in .ifcx), ifc (cost structure) or for another program. wpcalc needs the Windows Access driver. |
 
 ## edit
 
