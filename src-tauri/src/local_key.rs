@@ -62,7 +62,19 @@ impl LocalKey {
         #[cfg(unix)]
         std::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o600);
         options.open(&new)?.write_all(self.key.as_bytes())?;
-        std::fs::rename(&new, &path)?;
+        // A virus scanner may hold the old file for a moment.
+        let mut moved = std::fs::rename(&new, &path);
+        for _ in 0..5 {
+            if moved.is_ok() {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(100));
+            moved = std::fs::rename(&new, &path);
+        }
+        if moved.is_err() {
+            let _ = std::fs::remove_file(&new);
+        }
+        moved?;
         self.written.lock().unwrap_or_else(|e| e.into_inner()).push(path);
         Ok(())
     }
@@ -81,7 +93,7 @@ impl LocalKey {
     /// What a caller without the key reads.
     pub fn refusal(&self, port: u16) -> String {
         let place = self.folder.as_deref().map_or_else(|| "the settings folder".into(), |f| file(f, port).display().to_string());
-        format!("Send the header `Authorization: Bearer <key>`. The key is new at every start of the app and is in {place}. An AI assistant that was connected before the app was updated: restart it.")
+        format!("Send the header `Authorization: Bearer <key>`. The key is new at every start of the app and is in {place}. An AI assistant that was connected before the app was updated: restart it. If that does not help, set OCS_API_KEY_DIR for its MCP server to the folder of that file.")
     }
 
     /// Take the key files away again. A file that another app wrote in the meantime stays.

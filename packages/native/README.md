@@ -65,6 +65,8 @@ See [Microsoft's Common Controls manifest guidance](https://learn.microsoft.com/
 Environment variables must be set before `ocs_run`: `OCS_API_PORT` (default 9742),
 `OCS_WS_PORT` (9741), optional `OCS_API_TOKEN` (a key of your own next to the one that is new at every start), `OPEN_CALC_NODE` and
 `OCS_SKIP_MCP_CONFIG=1` to suppress automatic MCP configuration installation.
+The key file goes away when the window closes, but the ports stay open until the
+host process ends; until then calls to them answer `401`.
 
 ## Linux
 

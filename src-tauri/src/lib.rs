@@ -163,14 +163,20 @@ fn write_mcp_config(app: &tauri::App) {
         }
         // A client may still start the server of an earlier version: `claude mcp add` keeps the path it was given. That
         // server does not know the key of this app (#236), so it gets the contents of the current one.
-        for old in std::fs::read_dir(&mcp_dir).into_iter().flatten().flatten().map(|entry| entry.path()) {
-            let ours = old.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.starts_with("ocs-mcp-") && n.ends_with(".mjs"));
-            if ours && std::fs::read(&old).is_ok_and(|found| found != bytes) {
-                if let Err(e) = std::fs::write(&old, &bytes) {
-                    log::warn!("[MCP Config] Cannot update {}: {}", old.display(), e);
+        // In the background: the window does not wait for it.
+        std::thread::spawn(move || {
+            for old in std::fs::read_dir(&mcp_dir).into_iter().flatten().flatten().map(|entry| entry.path()) {
+                let ours = old.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.starts_with("ocs-mcp-") && n.ends_with(".mjs"));
+                if ours && std::fs::read(&old).is_ok_and(|found| found != bytes) {
+                    // In one go: a client that starts now must not read half a file.
+                    let new = old.with_extension(format!("new-{}", std::process::id()));
+                    if let Err(e) = std::fs::write(&new, &bytes).and_then(|_| std::fs::rename(&new, &old)) {
+                        let _ = std::fs::remove_file(&new);
+                        log::warn!("[MCP Config] Cannot update {}: {}", old.display(), e);
+                    }
                 }
             }
-        }
+        });
         let mcp_path_str = installed_mcp.to_string_lossy().replace('\\', "/");
         let claude_dir = home.join(".claude");
         let _ = std::fs::create_dir_all(&claude_dir);

@@ -14,9 +14,10 @@
 
 use crate::local_key::LocalKey;
 use axum::{
-    extract::{Path, State},
+    extract::{Path, Request, State},
     http::{HeaderMap, StatusCode},
-    response::{IntoResponse, Json},
+    middleware::{self, Next},
+    response::{IntoResponse, Json, Response},
     routing::{delete, get, patch, post, put},
     Router,
 };
@@ -64,9 +65,14 @@ const EXPORT_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(90);
 struct AppState {
     app: AppHandle,
     snapshot: SharedSnapshot,
+    pending: PendingResults,
+}
+
+/// What a request has to pass; see `require_key`.
+#[derive(Clone)]
+struct Gate {
     key: Arc<LocalKey>,
     port: u16,
-    pending: PendingResults,
 }
 
 pub fn api_port() -> u16 {
@@ -76,10 +82,11 @@ pub fn api_port() -> u16 {
 /// Spawn the REST API server on a background tokio task.
 pub fn start_api_server(app: AppHandle, snapshot: SharedSnapshot, pending: PendingResults, key: Arc<LocalKey>) {
     let port = api_port();
-    let state = AppState { app, snapshot, key: key.clone(), port, pending };
+    let state = AppState { app, snapshot, pending };
+    let gate = Gate { key: key.clone(), port };
 
     tauri::async_runtime::spawn(async move {
-        let app = build_router(state);
+        let app = build_router(state, gate);
 
         let addr = format!("127.0.0.1:{}", port);
         match tokio::net::TcpListener::bind(&addr).await {
@@ -99,12 +106,9 @@ pub fn start_api_server(app: AppHandle, snapshot: SharedSnapshot, pending: Pendi
     });
 }
 
-fn build_router(state: AppState) -> Router {
+fn build_router(state: AppState, gate: Gate) -> Router {
     Router::new()
-        // Meta
-        .route("/api/v1/health", get(health))
         .route("/api/v1/command", post(post_command).layer(axum::extract::DefaultBodyLimit::max(150 * 1024 * 1024)))
-        .route("/api/v1/openapi.json", get(openapi_spec))
         // Budget
         .route("/api/v1/budget", get(get_budget))
         .route("/api/v1/budget/summary", get(get_budget_summary))
@@ -142,16 +146,33 @@ fn build_router(state: AppState) -> Router {
         // Documents (tabs)
         .route("/api/v1/documents", get(get_documents).post(post_document))
         .route("/api/v1/documents/:id", delete(delete_document))
+        // Every address above asks for the key, before it reads the request.
+        .route_layer(middleware::from_fn_with_state(gate, require_key))
+        // Meta: these answer without it.
+        .route("/api/v1/health", get(health))
+        .route("/api/v1/openapi.json", get(openapi_spec))
         .with_state(state)
 }
 
 // ─── Auth ───────────────────────────────────────────────────────────────
 
-fn check_auth(state: &AppState, headers: &HeaderMap) -> Result<(), ApiError> {
-    if state.key.accepts(headers.get("authorization").and_then(|h| h.to_str().ok())) {
-        return Ok(());
+async fn require_key(State(gate): State<Gate>, request: Request, next: Next) -> Result<Response, ApiError> {
+    gate.check(request.headers())?;
+    Ok(next.run(request).await)
+}
+
+impl Gate {
+    fn check(&self, headers: &HeaderMap) -> Result<(), ApiError> {
+        let header = |name: &str| headers.get(name).and_then(|h| h.to_str().ok());
+        // A web page can give its own name this address (DNS rebinding); then that name is still in `Host`.
+        if header("host").is_some_and(|host| !matches!(host.split(':').next(), Some("127.0.0.1" | "localhost"))) {
+            return Err(ApiError::new(StatusCode::FORBIDDEN, "use http://127.0.0.1"));
+        }
+        if !self.key.accepts(header("authorization")) {
+            return Err(ApiError::with_detail(StatusCode::UNAUTHORIZED, "missing or invalid Authorization header", self.key.refusal(self.port)));
+        }
+        Ok(())
     }
-    Err(ApiError::with_detail(StatusCode::UNAUTHORIZED, "missing or invalid Authorization header", state.key.refusal(state.port)))
 }
 
 // ─── Error helper ───────────────────────────────────────────────────────
@@ -182,7 +203,7 @@ impl ApiError {
 }
 
 impl IntoResponse for ApiError {
-    fn into_response(self) -> axum::response::Response {
+    fn into_response(self) -> Response {
         let status = self.status;
         (status, Json(self)).into_response()
     }
@@ -283,6 +304,8 @@ async fn openapi_spec() -> Json<Value> {
             "description": "Loopback REST API. Companion to the MCP server (port 9741)."
         },
         "servers": [{ "url": "http://127.0.0.1:9742" }],
+        "components": { "securitySchemes": { "key": { "type": "http", "scheme": "bearer", "description": "New at every start of the app; see docs/api/README.md for the file it is in." } } },
+        "security": [{ "key": [] }],
         "paths": openapi_paths()
     }))
 }
@@ -327,8 +350,7 @@ fn openapi_paths() -> Value {
 
 // ─── GET endpoints (read from snapshot) ─────────────────────────────────
 
-async fn get_budget(State(state): State<AppState>, headers: HeaderMap) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
+async fn get_budget(State(state): State<AppState>) -> Result<Json<Value>, ApiError> {
     let snap = snapshot_or_unavailable(&state)?;
     Ok(Json(json!({
         "schedule": snap.schedule,
@@ -337,8 +359,7 @@ async fn get_budget(State(state): State<AppState>, headers: HeaderMap) -> Result
     })))
 }
 
-async fn get_budget_summary(State(state): State<AppState>, headers: HeaderMap) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
+async fn get_budget_summary(State(state): State<AppState>) -> Result<Json<Value>, ApiError> {
     let snap = snapshot_or_unavailable(&state)?;
     let chapters: Vec<&Value> = snap.items.iter()
         .filter(|i| i.get("parentId").map(|v| v.is_null()).unwrap_or(false)
@@ -355,10 +376,8 @@ async fn get_budget_summary(State(state): State<AppState>, headers: HeaderMap) -
 
 async fn get_items(
     State(state): State<AppState>,
-    headers: HeaderMap,
     axum::extract::Query(params): axum::extract::Query<std::collections::HashMap<String, String>>,
 ) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
     let snap = snapshot_or_unavailable(&state)?;
     let row_type_filter = params.get("rowType").cloned();
     let parent_id_filter = params.get("parentId").cloned();
@@ -384,10 +403,8 @@ async fn get_items(
 
 async fn get_item(
     State(state): State<AppState>,
-    headers: HeaderMap,
     Path(id): Path<String>,
 ) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
     let snap = snapshot_or_unavailable(&state)?;
     snap.items
         .iter()
@@ -397,20 +414,17 @@ async fn get_item(
         .ok_or_else(|| ApiError::new(StatusCode::NOT_FOUND, format!("item {} not found", id)))
 }
 
-async fn get_schedule(State(state): State<AppState>, headers: HeaderMap) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
+async fn get_schedule(State(state): State<AppState>) -> Result<Json<Value>, ApiError> {
     let snap = snapshot_or_unavailable(&state)?;
     snap.schedule.clone().map(Json).ok_or_else(ApiError::unavailable)
 }
 
-async fn get_company_info(State(state): State<AppState>, headers: HeaderMap) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
+async fn get_company_info(State(state): State<AppState>) -> Result<Json<Value>, ApiError> {
     let snap = snapshot_or_unavailable(&state)?;
     snap.company_info.clone().map(Json).ok_or_else(ApiError::unavailable)
 }
 
-async fn get_staart(State(state): State<AppState>, headers: HeaderMap) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
+async fn get_staart(State(state): State<AppState>) -> Result<Json<Value>, ApiError> {
     let snap = snapshot_or_unavailable(&state)?;
     let items: Vec<Value> = snap.items.iter()
         .filter(|i| i.get("rowType").and_then(|v| v.as_str())
@@ -423,18 +437,15 @@ async fn get_staart(State(state): State<AppState>, headers: HeaderMap) -> Result
     })))
 }
 
-async fn get_sheets(State(state): State<AppState>, headers: HeaderMap) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
+async fn get_sheets(State(state): State<AppState>) -> Result<Json<Value>, ApiError> {
     let snap = snapshot_or_unavailable(&state)?;
     Ok(Json(json!({ "count": snap.sub_sheets.len(), "sheets": snap.sub_sheets })))
 }
 
 async fn get_cells(
     State(state): State<AppState>,
-    headers: HeaderMap,
     Path(id): Path<String>,
 ) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
     let snap = snapshot_or_unavailable(&state)?;
     let sheet = snap.sub_sheets.iter()
         .find(|s| s.get("id").and_then(|v| v.as_str()) == Some(&id))
@@ -442,8 +453,7 @@ async fn get_cells(
     Ok(Json(sheet.get("cells").cloned().unwrap_or(json!({}))))
 }
 
-async fn get_branches(State(state): State<AppState>, headers: HeaderMap) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
+async fn get_branches(State(state): State<AppState>) -> Result<Json<Value>, ApiError> {
     let snap = snapshot_or_unavailable(&state)?;
     Ok(Json(json!({
         "enabled": snap.branches_enabled,
@@ -453,14 +463,12 @@ async fn get_branches(State(state): State<AppState>, headers: HeaderMap) -> Resu
     })))
 }
 
-async fn get_resources(State(state): State<AppState>, headers: HeaderMap) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
+async fn get_resources(State(state): State<AppState>) -> Result<Json<Value>, ApiError> {
     let snap = snapshot_or_unavailable(&state)?;
     Ok(Json(json!({ "count": snap.resource_library.len(), "items": snap.resource_library })))
 }
 
-async fn get_documents(State(state): State<AppState>, headers: HeaderMap) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
+async fn get_documents(State(state): State<AppState>) -> Result<Json<Value>, ApiError> {
     let snap = snapshot_or_unavailable(&state)?;
     Ok(Json(json!({
         "activeDocumentId": snap.active_document_id,
@@ -473,21 +481,17 @@ async fn get_documents(State(state): State<AppState>, headers: HeaderMap) -> Res
 
 async fn post_item(
     State(state): State<AppState>,
-    headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
     emit_mutation(&state, "add_item", body.clone())?;
     Ok(Json(json!({ "success": true, "queued": body })))
 }
 
 async fn patch_item(
     State(state): State<AppState>,
-    headers: HeaderMap,
     Path(id): Path<String>,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
     let mut data = body;
     if let Value::Object(ref mut m) = data {
         m.insert("id".into(), Value::String(id.clone()));
@@ -500,21 +504,17 @@ async fn patch_item(
 
 async fn delete_item(
     State(state): State<AppState>,
-    headers: HeaderMap,
     Path(id): Path<String>,
 ) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
     emit_mutation(&state, "remove_item", json!({ "id": id }))?;
     Ok(Json(json!({ "success": true, "id": id })))
 }
 
 async fn post_item_move(
     State(state): State<AppState>,
-    headers: HeaderMap,
     Path(id): Path<String>,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
     let target = body.get("targetId").and_then(|v| v.as_str())
         .ok_or_else(|| ApiError::new(StatusCode::BAD_REQUEST, "targetId required"))?;
     let position = body.get("position").and_then(|v| v.as_str()).unwrap_or("after");
@@ -524,38 +524,31 @@ async fn post_item_move(
     Ok(Json(json!({ "success": true, "id": id })))
 }
 
-async fn post_recalculate(State(state): State<AppState>, headers: HeaderMap) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
+async fn post_recalculate(State(state): State<AppState>) -> Result<Json<Value>, ApiError> {
     emit_mutation(&state, "recalculate", json!({}))?;
     Ok(Json(json!({ "success": true })))
 }
 
 async fn patch_schedule(
     State(state): State<AppState>,
-    headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
     emit_mutation(&state, "update_schedule", body)?;
     Ok(Json(json!({ "success": true })))
 }
 
 async fn put_company_info(
     State(state): State<AppState>,
-    headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
     emit_mutation(&state, "update_company_info", body)?;
     Ok(Json(json!({ "success": true })))
 }
 
 async fn put_staart(
     State(state): State<AppState>,
-    headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
     // body: { preset?: "bouw1"|"custom", items?: [...] }
     emit_mutation(&state, "set_staart", body)?;
     Ok(Json(json!({ "success": true })))
@@ -563,10 +556,8 @@ async fn put_staart(
 
 async fn post_sheet(
     State(state): State<AppState>,
-    headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
     let name = body.get("name").and_then(|v| v.as_str()).map(|s| s.to_string());
     emit_mutation(&state, "add_sheet", json!({ "name": name }))?;
     Ok(Json(json!({ "success": true })))
@@ -574,11 +565,9 @@ async fn post_sheet(
 
 async fn patch_sheet(
     State(state): State<AppState>,
-    headers: HeaderMap,
     Path(id): Path<String>,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
     if let Some(name) = body.get("name").and_then(|v| v.as_str()) {
         emit_mutation(&state, "rename_sheet", json!({ "id": id, "name": name }))?;
     }
@@ -587,21 +576,17 @@ async fn patch_sheet(
 
 async fn delete_sheet(
     State(state): State<AppState>,
-    headers: HeaderMap,
     Path(id): Path<String>,
 ) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
     emit_mutation(&state, "remove_sheet", json!({ "id": id }))?;
     Ok(Json(json!({ "success": true, "id": id })))
 }
 
 async fn put_cell(
     State(state): State<AppState>,
-    headers: HeaderMap,
     Path((sheet_id, cell_ref)): Path<(String, String)>,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
     let value = body.get("value").and_then(|v| v.as_str()).unwrap_or("").to_string();
     emit_mutation(&state, "set_cell", json!({
         "sheetId": sheet_id, "ref": cell_ref.to_uppercase(), "value": value,
@@ -611,10 +596,8 @@ async fn put_cell(
 
 async fn post_branch(
     State(state): State<AppState>,
-    headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
     let name = body.get("name").and_then(|v| v.as_str())
         .ok_or_else(|| ApiError::new(StatusCode::BAD_REQUEST, "name required"))?;
     let parent_id = body.get("parentId").and_then(|v| v.as_str());
@@ -626,30 +609,24 @@ async fn post_branch(
 
 async fn delete_branch(
     State(state): State<AppState>,
-    headers: HeaderMap,
     Path(id): Path<String>,
 ) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
     emit_mutation(&state, "remove_branch", json!({ "id": id }))?;
     Ok(Json(json!({ "success": true, "id": id })))
 }
 
 async fn post_resource(
     State(state): State<AppState>,
-    headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
     emit_mutation(&state, "add_resource", json!({ "item": body }))?;
     Ok(Json(json!({ "success": true })))
 }
 
 async fn post_open(
     State(state): State<AppState>,
-    headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
     let file_path = body.get("filePath").and_then(|v| v.as_str())
         .ok_or_else(|| ApiError::new(StatusCode::BAD_REQUEST, "filePath required"))?;
     emit_mutation(&state, "open_file_request", json!({ "filePath": file_path }))?;
@@ -658,10 +635,8 @@ async fn post_open(
 
 async fn post_save(
     State(state): State<AppState>,
-    headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
     let file_path = body.get("filePath").and_then(|v| v.as_str());
     emit_mutation(&state, "save_file_request", json!({ "filePath": file_path }))?;
     Ok(Json(json!({ "success": true })))
@@ -681,10 +656,8 @@ fn default_report_view() -> String { "bouw1".to_string() }
 
 async fn post_export_pdf(
     State(state): State<AppState>,
-    headers: HeaderMap,
     Json(body): Json<ExportPdfBody>,
 ) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
     let result = emit_and_await(&state, "export_pdf_request", json!({
         "reportView": body.report_view,
         "outputPath": body.output_path,
@@ -696,10 +669,8 @@ async fn post_export_pdf(
 
 async fn post_export_ifc(
     State(state): State<AppState>,
-    headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
     // Body: { "output_path": "..." } (optioneel; anders naast de begroting)
     let data = if body.is_object() { body } else { json!({}) };
     let result = emit_and_await(&state, "export_ifc_request", data).await?;
@@ -708,57 +679,46 @@ async fn post_export_ifc(
 
 async fn post_import_cuf(
     State(state): State<AppState>,
-    headers: HeaderMap,
     body: String,
 ) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
     emit_mutation(&state, "import_cuf_xml", json!({ "xmlContent": body }))?;
     Ok(Json(json!({ "success": true, "bytes": body.len() })))
 }
 
 async fn post_import_wpcalc(
     State(state): State<AppState>,
-    headers: HeaderMap,
     body: axum::body::Bytes,
 ) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
     emit_mutation(&state, "import_wpcalc_binary", json!({ "size": body.len() }))?;
     Ok(Json(json!({ "success": true, "bytes": body.len(), "note": "binary streaming through MCP bridge is not yet wired; please post a filePath via /open instead" })))
 }
 
 async fn post_import_xtb(
     State(state): State<AppState>,
-    headers: HeaderMap,
     body: axum::body::Bytes,
 ) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
     emit_mutation(&state, "import_xtb_binary", json!({ "size": body.len() }))?;
     Ok(Json(json!({ "success": true, "bytes": body.len(), "note": "binary streaming through MCP bridge is not yet wired; please post a filePath via /open instead" })))
 }
 
 async fn post_document(
     State(state): State<AppState>,
-    headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
     emit_mutation(&state, "add_document", body)?;
     Ok(Json(json!({ "success": true })))
 }
 
 async fn delete_document(
     State(state): State<AppState>,
-    headers: HeaderMap,
     Path(id): Path<String>,
 ) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
     emit_mutation(&state, "remove_document", json!({ "id": id }))?;
     Ok(Json(json!({ "success": true, "id": id })))
 }
 
 /// Acknowledged desktop action: reply only after the webview has executed it.
 async fn post_command(State(state): State<AppState>, headers: HeaderMap, Json(data): Json<Value>) -> Result<Json<Value>, ApiError> {
-    check_auth(&state, &headers)?;
     // MCP uses Node HTTP without Origin. Browser pages must never invoke this
     // broad local desktop API using the user's ambient network access.
     if headers.contains_key("origin") {
@@ -768,4 +728,42 @@ async fn post_command(State(state): State<AppState>, headers: HeaderMap, Json(da
         return Err(ApiError::new(StatusCode::BAD_REQUEST, "action is required"));
     }
     Ok(Json(emit_and_await(&state, "desktop_command_request", data).await?))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::io::{Read, Write};
+
+    #[tokio::test]
+    async fn a_request_without_the_key_or_for_another_host_is_refused() {
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let key = Arc::new(LocalKey::new());
+        let router: Router = Router::new()
+            .route("/items", post(|Json(_): Json<Value>| async { "done" }))
+            .route_layer(middleware::from_fn_with_state(Gate { key: key.clone(), port }, require_key))
+            .route("/health", get(|| async { "ok" }));
+        tokio::spawn(async move { axum::serve(listener, router).await });
+
+        let right = key.header();
+        tokio::task::spawn_blocking(move || {
+            let ask = |line: &str, host: &str, key: &str, body: &str| {
+                let mut stream = std::net::TcpStream::connect(("127.0.0.1", port)).unwrap();
+                write!(stream, "{line} HTTP/1.1\r\nHost: {host}\r\nAuthorization: {key}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len()).unwrap();
+                let mut answer = String::new();
+                stream.read_to_string(&mut answer).unwrap();
+                answer.split(' ').nth(1).unwrap().to_string()
+            };
+            let own = format!("127.0.0.1:{port}");
+            assert_eq!(ask("POST /items", &own, &right, "{}"), "200");
+            assert_eq!(ask("POST /items", &format!("localhost:{port}"), &right, "{}"), "200");
+            // The key comes first: a body that is not JSON does not change the answer.
+            assert_eq!(ask("POST /items", &own, "Bearer 0", "{"), "401");
+            assert_eq!(ask("POST /items", &format!("example.org:{port}"), &right, "{}"), "403");
+            assert_eq!(ask("GET /health", &own, "none", ""), "200");
+        })
+        .await
+        .unwrap();
+    }
 }

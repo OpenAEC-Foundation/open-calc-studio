@@ -39,7 +39,8 @@ describe('the key of the open app', () => {
 
   it('is in the folder where the app writes it', () => {
     const app = readFileSync('src-tauri/src/local_key.rs', 'utf8');
-    expect(app).toContain('format!("api-{port}.key")');
+    for (const part of ['format!("api-{port}.key")', 'var("APPDATA").map(|d| d.join("OpenAEC"))', 'h.join("Library/Application Support/OpenAEC")',
+      'var("XDG_CONFIG_HOME").or_else(|| var("HOME").map(|h| h.join(".config"))).map(|d| d.join("openaec"))', 'd.join("open-calc-studio")']) expect(app).toContain(part);
     for (const [platform, env, base] of [
       ['win32', { APPDATA: 'A' }, ['A', 'OpenAEC']],
       ['darwin', { HOME: 'H' }, ['H', 'Library', 'Application Support', 'OpenAEC']],
@@ -51,12 +52,9 @@ describe('the key of the open app', () => {
   it('is asked for by every address of the REST API except health and the description', () => {
     const api = readFileSync('src-tauri/src/api.rs', 'utf8');
     const routes = api.slice(api.indexOf('Router::new()'), api.indexOf('.with_state(state)'));
-    const handlers = new Set([...routes.matchAll(/(?:get|post|put|patch|delete)\((\w+)\)/g)].map(match => match[1]));
-    expect(handlers.size).toBeGreaterThan(30);
-    const open = [...handlers].filter(name => {
-      const start = api.indexOf(`async fn ${name}(`);
-      return !api.slice(start, api.indexOf('\n}', start)).includes('check_auth(&state, &headers)?');
-    });
-    expect(open.sort()).toEqual(['health', 'openapi_spec']);
+    const [behind, open, ...rest] = routes.split('.route_layer(middleware::from_fn_with_state(gate, require_key))');
+    expect(rest).toEqual([]);
+    expect(behind.match(/\.route\(/g)!.length).toBeGreaterThan(20);
+    expect([...open.matchAll(/\.route\("([^"]+)"/g)].map(match => match[1])).toEqual(['/api/v1/health', '/api/v1/openapi.json']);
   });
 });

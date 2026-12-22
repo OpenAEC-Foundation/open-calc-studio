@@ -96,7 +96,8 @@ function connectBridge() {
       wsBridge = null;
       scheduleReconnect();
     });
-    ws.on("error", () => {
+    ws.on("error", (error) => {
+      if (error.message.includes("401")) console.error("[MCP Bridge] The app refused the key; see docs/api/README.md. Changes do not reach the app.");
       // Tauri app not running â€” silently retry later
       wsBridge = null;
       scheduleReconnect();
