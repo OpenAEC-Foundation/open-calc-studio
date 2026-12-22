@@ -346,10 +346,17 @@ export function useFileOperations() {
   /** Opslaan in de browser: het bestand downloaden. */
   async function browserDownload(json: string, doc: DocumentTab) {
     // Een begroting uit een .ifcx gaat weer als .ifcx terug, met alles wat andere software erin zette (#235).
-    const name = toIfcCalcPath(null, doc.fileName || 'begroting').replace(/\.ifcCalc$/, doc.openedAsIfcx ? '.ifcx' : '.ifcCalc');
+    const native = toIfcCalcPath(null, doc.fileName || 'begroting');
+    let name = doc.openedAsIfcx ? native.replace(/\.ifcCalc$/, '.ifcx') : native;
     let file: ReturnType<typeof fileToWrite>;
     try { file = fileToWrite(name, withIfcxSource(json, doc.ifcxSource)); }
-    catch (err) { await showError(`Failed to save: ${err instanceof Error ? err.message : err}`); return; }
+    catch (err) {
+      await showError(`Failed to save: ${err instanceof Error ? err.message : err}`);
+      if (name === native) return;
+      // In de browser is er geen bestandstype te kiezen: geef de begroting dan als .ifcCalc.
+      name = native;
+      file = fileToWrite(name, withIfcxSource(json, doc.ifcxSource));
+    }
     const blob = new Blob([file.content], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');

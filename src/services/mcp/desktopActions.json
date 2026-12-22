@@ -2108,6 +2108,27 @@
                             ],
                             "additionalProperties": false
                           }
+                        },
+                        "workReferences": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "work": {
+                                "type": "string"
+                              },
+                              "elements": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "work"
+                            ],
+                            "additionalProperties": false
+                          }
                         }
                       },
                       "required": [
@@ -2568,6 +2589,49 @@
                   "models",
                   "entries"
                 ],
+                "additionalProperties": false
+              },
+              "ifcx": {
+                "type": "object",
+                "properties": {
+                  "works": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string"
+                        },
+                        "attributes": {
+                          "type": "object",
+                          "properties": {},
+                          "required": [],
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "attributes"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "schemaInHeader": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          false
+                        ]
+                      },
+                      {
+                        "enum": [
+                          true
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "required": [],
                 "additionalProperties": false
               },
               "id": {
@@ -4667,6 +4731,27 @@
                       "newValue",
                       "timestamp",
                       "user"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "workReferences": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "work": {
+                        "type": "string"
+                      },
+                      "elements": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "work"
                     ],
                     "additionalProperties": false
                   }
@@ -7342,6 +7427,27 @@
                     ],
                     "additionalProperties": false
                   }
+                },
+                "workReferences": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "work": {
+                        "type": "string"
+                      },
+                      "elements": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "work"
+                    ],
+                    "additionalProperties": false
+                  }
                 }
               },
               "required": [
@@ -9652,6 +9758,27 @@
                     ],
                     "additionalProperties": false
                   }
+                },
+                "workReferences": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "work": {
+                        "type": "string"
+                      },
+                      "elements": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "work"
+                    ],
+                    "additionalProperties": false
+                  }
                 }
               },
               "required": [
@@ -10963,6 +11090,27 @@
                       "newValue",
                       "timestamp",
                       "user"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "workReferences": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "work": {
+                        "type": "string"
+                      },
+                      "elements": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "work"
                     ],
                     "additionalProperties": false
                   }
@@ -15126,6 +15274,27 @@
                         ],
                         "additionalProperties": false
                       }
+                    },
+                    "workReferences": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "work": {
+                            "type": "string"
+                          },
+                          "elements": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "work"
+                        ],
+                        "additionalProperties": false
+                      }
                     }
                   },
                   "required": [
@@ -16480,6 +16649,27 @@
                                 ],
                                 "additionalProperties": false
                               }
+                            },
+                            "workReferences": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "work": {
+                                    "type": "string"
+                                  },
+                                  "elements": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "work"
+                                ],
+                                "additionalProperties": false
+                              }
                             }
                           },
                           "required": [
@@ -16940,6 +17130,49 @@
                       "models",
                       "entries"
                     ],
+                    "additionalProperties": false
+                  },
+                  "ifcx": {
+                    "type": "object",
+                    "properties": {
+                      "works": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "path": {
+                              "type": "string"
+                            },
+                            "attributes": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {}
+                            }
+                          },
+                          "required": [
+                            "path",
+                            "attributes"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "schemaInHeader": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "required": [],
                     "additionalProperties": false
                   },
                   "id": {
@@ -18892,6 +19125,27 @@
                         ],
                         "additionalProperties": false
                       }
+                    },
+                    "workReferences": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "work": {
+                            "type": "string"
+                          },
+                          "elements": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "work"
+                        ],
+                        "additionalProperties": false
+                      }
                     }
                   },
                   "required": [
@@ -20246,6 +20500,27 @@
                                 ],
                                 "additionalProperties": false
                               }
+                            },
+                            "workReferences": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "work": {
+                                    "type": "string"
+                                  },
+                                  "elements": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "work"
+                                ],
+                                "additionalProperties": false
+                              }
                             }
                           },
                           "required": [
@@ -20706,6 +20981,49 @@
                       "models",
                       "entries"
                     ],
+                    "additionalProperties": false
+                  },
+                  "ifcx": {
+                    "type": "object",
+                    "properties": {
+                      "works": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "path": {
+                              "type": "string"
+                            },
+                            "attributes": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {}
+                            }
+                          },
+                          "required": [
+                            "path",
+                            "attributes"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "schemaInHeader": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "required": [],
                     "additionalProperties": false
                   },
                   "id": {
@@ -24861,6 +25179,27 @@
                                   ],
                                   "additionalProperties": false
                                 }
+                              },
+                              "workReferences": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "work": {
+                                      "type": "string"
+                                    },
+                                    "elements": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "work"
+                                  ],
+                                  "additionalProperties": false
+                                }
                               }
                             },
                             "required": [
@@ -25321,6 +25660,49 @@
                         "models",
                         "entries"
                       ],
+                      "additionalProperties": false
+                    },
+                    "ifcx": {
+                      "type": "object",
+                      "properties": {
+                        "works": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "attributes": {
+                                "type": "object",
+                                "properties": {},
+                                "required": [],
+                                "additionalProperties": {}
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "attributes"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "schemaInHeader": {
+                          "anyOf": [
+                            {
+                              "enum": [
+                                false
+                              ]
+                            },
+                            {
+                              "enum": [
+                                true
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "required": [],
                       "additionalProperties": false
                     },
                     "id": {
@@ -27190,6 +27572,27 @@
                             "newValue",
                             "timestamp",
                             "user"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "workReferences": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "work": {
+                              "type": "string"
+                            },
+                            "elements": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "work"
                           ],
                           "additionalProperties": false
                         }
@@ -29596,6 +29999,27 @@
                         ],
                         "additionalProperties": false
                       }
+                    },
+                    "workReferences": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "work": {
+                            "type": "string"
+                          },
+                          "elements": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "work"
+                        ],
+                        "additionalProperties": false
+                      }
                     }
                   },
                   "required": [
@@ -30950,6 +31374,27 @@
                                 ],
                                 "additionalProperties": false
                               }
+                            },
+                            "workReferences": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "work": {
+                                    "type": "string"
+                                  },
+                                  "elements": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "work"
+                                ],
+                                "additionalProperties": false
+                              }
                             }
                           },
                           "required": [
@@ -31410,6 +31855,49 @@
                       "models",
                       "entries"
                     ],
+                    "additionalProperties": false
+                  },
+                  "ifcx": {
+                    "type": "object",
+                    "properties": {
+                      "works": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "path": {
+                              "type": "string"
+                            },
+                            "attributes": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {}
+                            }
+                          },
+                          "required": [
+                            "path",
+                            "attributes"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "schemaInHeader": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "required": [],
                     "additionalProperties": false
                   },
                   "id": {
@@ -33431,6 +33919,27 @@
                                 ],
                                 "additionalProperties": false
                               }
+                            },
+                            "workReferences": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "work": {
+                                    "type": "string"
+                                  },
+                                  "elements": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "work"
+                                ],
+                                "additionalProperties": false
+                              }
                             }
                           },
                           "required": [
@@ -34729,6 +35238,27 @@
                                   "newValue",
                                   "timestamp",
                                   "user"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "workReferences": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "work": {
+                                    "type": "string"
+                                  },
+                                  "elements": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "work"
                                 ],
                                 "additionalProperties": false
                               }
@@ -36158,6 +36688,27 @@
                         ],
                         "additionalProperties": false
                       }
+                    },
+                    "workReferences": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "work": {
+                            "type": "string"
+                          },
+                          "elements": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "work"
+                        ],
+                        "additionalProperties": false
+                      }
                     }
                   },
                   "required": [
@@ -37512,6 +38063,27 @@
                                 ],
                                 "additionalProperties": false
                               }
+                            },
+                            "workReferences": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "work": {
+                                    "type": "string"
+                                  },
+                                  "elements": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "work"
+                                ],
+                                "additionalProperties": false
+                              }
                             }
                           },
                           "required": [
@@ -37972,6 +38544,49 @@
                       "models",
                       "entries"
                     ],
+                    "additionalProperties": false
+                  },
+                  "ifcx": {
+                    "type": "object",
+                    "properties": {
+                      "works": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "path": {
+                              "type": "string"
+                            },
+                            "attributes": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {}
+                            }
+                          },
+                          "required": [
+                            "path",
+                            "attributes"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "schemaInHeader": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "required": [],
                     "additionalProperties": false
                   },
                   "id": {
@@ -39993,6 +40608,27 @@
                                 ],
                                 "additionalProperties": false
                               }
+                            },
+                            "workReferences": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "work": {
+                                    "type": "string"
+                                  },
+                                  "elements": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "work"
+                                ],
+                                "additionalProperties": false
+                              }
                             }
                           },
                           "required": [
@@ -41291,6 +41927,27 @@
                                   "newValue",
                                   "timestamp",
                                   "user"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "workReferences": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "work": {
+                                    "type": "string"
+                                  },
+                                  "elements": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "work"
                                 ],
                                 "additionalProperties": false
                               }

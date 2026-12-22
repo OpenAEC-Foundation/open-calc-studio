@@ -941,13 +941,15 @@
     "files": {
       "ifcxSchema": "IFCX-skjema",
       "ifcxSchemaOwn": "Denne versjonen av Calc",
+      "ifcxSchemaConflict": "Denne filen oppgir to skjemaversjoner: {{used}} og {{other}}. Calc bruker {{used}}.",
       "ifcxSchemaNewer": "Denne filen bruker en nyere skjemaversjon enn denne versjonen av Calc. Du ser kanskje ikke alt innholdet.",
       "noImporter": "Fant ingen importmodul for .{{extension}}-filer",
       "openFailed": "Kan ikke åpne filen: {{error}}",
       "reading": "Leser inn {{name}}…",
       "ifcxNoEstimate": "Det er ikke noe kostnadsoverslag i denne filen ennå. Det du lager, lagres i den, og alt som allerede er i filen, blir værende.",
       "ifcxNotKept": "Ikke lagret: data fra annen programvare i denne .ifcx-filen ville gått tapt. Bruk Lagre som og velg .ifcCalc.",
-      "ifcxIncomplete": "Denne IFCX-filen er ufullstendig: Den inneholder deler av et kostnadsoverslag, men ikke selve overslaget."
+      "ifcxIncomplete": "Denne IFCX-filen er ufullstendig: Den inneholder deler av et kostnadsoverslag, men ikke selve overslaget.",
+      "ifcxChanged": "Ikke lagret: Et annet program har endret kalkylen i denne filen etter at du åpnet den. Lagre din versjon under et annet navn."
     },
     "summary": {
       "siteCosts": "Rigg og drift",

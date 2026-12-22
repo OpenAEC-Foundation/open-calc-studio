@@ -3,7 +3,7 @@
  * and applies mutations to the Zustand store so the UI updates live.
  */
 import { useAppStore, type AppStore } from '@/state/appStore';
-import type { CostItem, CostSchedule, IfcxSource, ResourceLibraryItem } from '@/types/costModel';
+import type { CostItem, CostSchedule, ProjectFile, ResourceLibraryItem } from '@/types/costModel';
 import { keepIfcxSource } from '@/services/file/openProject';
 import { createDefaultSchedule } from '@/data/defaultBudget';
 import i18next from 'i18next';
@@ -152,9 +152,6 @@ function handleMutation(mutation: McpMutation) {
         }
         store.setItems(data.items as CostItem[]);
         store.recalculate();
-        const source = data.ifcxSource as IfcxSource | undefined;
-        const id = useAppStore.getState().activeDocumentId;
-        if (source && id) keepIfcxSource(id, { text: source.text });
       }
       break;
 
@@ -170,6 +167,22 @@ function handleMutation(mutation: McpMutation) {
           store.setItems(data.items as CostItem[]);
         }
         store.recalculate();
+        // The rest of the project, and the .ifcx it comes from: saving in the app writes the same file (#235).
+        const project = data.project as Partial<ProjectFile> | undefined;
+        if (project) {
+          const sheets = project.spreadsheets?.sheets ?? project.subSheets ?? [];
+          if (project.companyInfo) store.setCompanyInfo(project.companyInfo);
+          store.setSubSheets(sheets);
+          const active = project.spreadsheets?.activeSheetId;
+          if (active && sheets.some((sheet) => sheet.id === active)) store.setActiveSubSheet(active);
+          store.setSnapshots(project.snapshots ?? []);
+          if (project.offerte) store.setOfferte(project.offerte);
+          const schedule = data.schedule as CostSchedule | undefined;
+          if (schedule?.projectInfo) store.setProjectInfo(schedule.projectInfo);
+          const id = useAppStore.getState().activeDocumentId;
+          if (project.createdAt) store.updateDocument(id, { createdAt: project.createdAt });
+          if (project.ifcxSource) keepIfcxSource(id, { text: project.ifcxSource.text });
+        }
       }
       break;
 

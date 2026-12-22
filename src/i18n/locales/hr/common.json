@@ -941,13 +941,15 @@
     "files": {
       "ifcxSchema": "IFCX shema",
       "ifcxSchemaOwn": "Ova verzija Calca",
+      "ifcxSchemaConflict": "Ova datoteka navodi dvije verzije sheme: {{used}} i {{other}}. Calc koristi {{used}}.",
       "ifcxSchemaNewer": "Ova datoteka koristi noviju verziju sheme od ove verzije Calca. Možda nećete vidjeti sav sadržaj.",
       "noImporter": "Nije pronađen uvoznik za .{{extension}} datoteke",
       "openFailed": "Datoteku nije moguće otvoriti: {{error}}",
       "reading": "Učitavanje {{name}}…",
       "ifcxNoEstimate": "U ovoj datoteci još nema troškovnika. Ono što izradite sprema se u nju, a sve što je već u datoteci ostaje.",
       "ifcxNotKept": "Nije spremljeno: podaci drugog softvera u ovoj .ifcx datoteci bili bi izgubljeni. Upotrijebite Spremi kao i odaberite .ifcCalc.",
-      "ifcxIncomplete": "Ova IFCX datoteka nije potpuna: sadrži dijelove troškovnika, ali ne i sam troškovnik."
+      "ifcxIncomplete": "Ova IFCX datoteka nije potpuna: sadrži dijelove troškovnika, ali ne i sam troškovnik.",
+      "ifcxChanged": "Nije spremljeno: drugi je program promijenio troškovnik u ovoj datoteci nakon što ste je otvorili. Spremite svoju verziju pod drugim nazivom."
     },
     "summary": {
       "siteCosts": "Troškovi gradilišta",

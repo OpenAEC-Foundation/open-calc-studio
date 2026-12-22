@@ -941,13 +941,15 @@
     "files": {
       "ifcxSchema": "Skema IFCX",
       "ifcxSchemaOwn": "Versi Calc ini",
+      "ifcxSchemaConflict": "File ini menyebutkan dua versi skema: {{used}} dan {{other}}. Calc menggunakan {{used}}.",
       "ifcxSchemaNewer": "File ini menggunakan versi skema yang lebih baru daripada versi Calc ini. Mungkin tidak semua isinya terlihat.",
       "noImporter": "Tidak ada pengimpor untuk berkas .{{extension}}",
       "openFailed": "Tidak dapat membuka berkas: {{error}}",
       "reading": "Membaca {{name}}…",
       "ifcxNoEstimate": "Belum ada estimasi dalam berkas ini. Yang Anda buat disimpan di dalamnya, dan semua yang sudah ada di berkas tetap ada.",
       "ifcxNotKept": "Tidak disimpan: data perangkat lunak lain dalam berkas .ifcx ini akan hilang. Gunakan Simpan sebagai dan pilih .ifcCalc.",
-      "ifcxIncomplete": "Berkas IFCX ini tidak lengkap: berisi bagian-bagian estimasi, tetapi bukan estimasinya sendiri."
+      "ifcxIncomplete": "Berkas IFCX ini tidak lengkap: berisi bagian-bagian estimasi, tetapi bukan estimasinya sendiri.",
+      "ifcxChanged": "Tidak disimpan: program lain mengubah estimasi di file ini setelah Anda membukanya. Simpan versi Anda dengan nama lain."
     },
     "summary": {
       "siteCosts": "Biaya lapangan",

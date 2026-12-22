@@ -41,6 +41,7 @@ const everyField: Required<CostItem> = {
     { field: 'description', oldValue: '', newValue: 'Beton', timestamp: '2026-12-03T08:01:00.000Z', user: 'test' },
     { field: 'textBold', oldValue: false, newValue: true, timestamp: '2026-12-03T08:02:00.000Z', user: 'test' },
   ],
+  workReferences: [{ work: 'werk-storten', elements: ['vloer-1'] }, { work: 'werk-pompen' }],
 };
 
 export function fullItems(): CostItem[] {
@@ -93,6 +94,10 @@ export function fullSchedule(id: string): Required<CostSchedule> {
     budgetExchange: { version: 1, format: 'xpwe', source: '<PweDocumento/>', fileName: 'computo.xpwe', directCostsOnly: true, references: { 'post-1': '1.1' },
       scheduleSnapshot: { name: 'Computo', currency: 'EUR' }, snapshot: fullItems().slice(0, 2) },
     gaebSource: { version: 1, source: '<GAEB/>', fileName: 'lv.x83', references: { 'post-1': '01.02.0030' } },
+    ifcx: { schemaInHeader: true, works: [
+      { path: 'werk-storten', attributes: { 'openaec::label': 'Storten', 'openaec::work': { name: 'Vloeren storten', description: 'Per verdieping', elements: ['vloer-1', 'vloer-2'] } } },
+      { path: 'werk-pompen', attributes: { 'openaec::work': { name: 'Pompen', elements: [] } } },
+    ] },
   };
 }
 

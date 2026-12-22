@@ -977,7 +977,7 @@ Hoe je later terugziet waar een hoeveelheid vandaan komt, lees je in [Waar komt 
 
 ### De weergave IFC-gegevens
 
-**IFC-gegevens** laat iets anders zien: je eigen begroting uitgeschreven als IFC-kostenbegroting. Onder **Structuur** zie je de objecten van de begroting, onder **IFC-code** dezelfde begroting als IFC 4x3-tekst en als IfcX. Met **Download .ifc**, **Download** of **Kopieer** geef je die gegevens door aan iemand die met IFC werkt. **Download uittreksel (OpenAEC IFCX)** bevat alleen de geprijsde posten met hun directe kosten. Voor het begroten zelf heb je deze weergave niet nodig.
+**IFC-gegevens** laat iets anders zien: je eigen begroting uitgeschreven als IFC-kostenbegroting. Onder **Structuur** zie je de objecten van de begroting, onder **IFC-code** dezelfde begroting als IFC 4x3-tekst en als IfcX. Met **Download .ifc**, **Download** of **Kopieer** geef je die gegevens door aan iemand die met IFC werkt. Voor het begroten zelf heb je deze weergave niet nodig.
 
 ## Meten op een PDF-tekening
 

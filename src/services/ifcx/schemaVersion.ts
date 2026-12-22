@@ -4,9 +4,9 @@
  *
  * Bewust een vast nummer: zo verandert het schema niet terwijl je ermee bouwt. Het moet een
  * bestaande release zijn, en vóór een release van Calc een waarin `parts/open-calc-studio.ifcx`
- * gelijk is aan `docs/ifcx/open-calc-studio.ifcx` hier. 2026.52.0 heeft dat deel nog niet (#222).
+ * gelijk is aan `docs/ifcx/open-calc-studio.ifcx` hier.
  */
-export const IFCX_SCHEMA_VERSION = '2026.52.0';
+export const IFCX_SCHEMA_VERSION = '2026.52.1';
 
 export const ifcxSchemaUrl = (version: string): string =>
   `https://github.com/OpenAEC-Foundation/ifcx-schema/releases/download/v${version}/openaec.ifcx`;

@@ -941,13 +941,15 @@
     "files": {
       "ifcxSchema": "IFCX 스키마",
       "ifcxSchemaOwn": "이 Calc 버전",
+      "ifcxSchemaConflict": "이 파일에는 두 개의 스키마 버전({{used}}, {{other}})이 적혀 있습니다. Calc는 {{used}}을(를) 사용합니다.",
       "ifcxSchemaNewer": "이 파일은 이 Calc 버전보다 최신 스키마 버전을 사용합니다. 일부 내용이 표시되지 않을 수 있습니다.",
       "noImporter": ".{{extension}} 파일용 가져오기 도구를 찾을 수 없습니다",
       "openFailed": "파일을 열 수 없습니다: {{error}}",
       "reading": "{{name}} 읽는 중…",
       "ifcxNoEstimate": "이 파일에는 아직 견적이 없습니다. 작성한 견적은 이 파일에 저장되며 이미 있는 내용은 모두 유지됩니다.",
       "ifcxNotKept": "저장되지 않았습니다. 이 .ifcx 파일에 있는 다른 소프트웨어의 데이터가 손실될 수 있습니다. 다른 이름으로 저장에서 .ifcCalc를 선택하세요.",
-      "ifcxIncomplete": "이 IFCX 파일은 불완전합니다. 견적의 일부는 있지만 견적 자체가 없습니다."
+      "ifcxIncomplete": "이 IFCX 파일은 불완전합니다. 견적의 일부는 있지만 견적 자체가 없습니다.",
+      "ifcxChanged": "저장되지 않음: 이 파일을 연 후 다른 프로그램이 견적을 변경했습니다. 다른 이름으로 저장하세요."
     },
     "summary": {
       "siteCosts": "현장 경비",

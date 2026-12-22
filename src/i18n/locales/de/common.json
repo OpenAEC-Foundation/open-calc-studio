@@ -1079,13 +1079,15 @@
     "files": {
       "ifcxSchema": "IFCX-Schema",
       "ifcxSchemaOwn": "Diese Calc-Version",
+      "ifcxSchemaConflict": "Diese Datei nennt zwei Schemaversionen: {{used}} und {{other}}. Calc verwendet {{used}}.",
       "ifcxSchemaNewer": "Diese Datei verwendet eine neuere Schemaversion als diese Calc-Version. Möglicherweise wird nicht der gesamte Inhalt angezeigt.",
       "noImporter": "Kein Importer für .{{extension}}-Dateien gefunden",
       "openFailed": "Datei kann nicht geöffnet werden: {{error}}",
       "reading": "{{name}} wird eingelesen…",
       "ifcxNoEstimate": "In dieser Datei gibt es noch keine Kalkulation. Was Sie erstellen, wird darin gespeichert, und alles Vorhandene bleibt erhalten.",
       "ifcxNotKept": "Nicht gespeichert: Daten anderer Software in dieser .ifcx-Datei würden verloren gehen. Verwenden Sie Speichern unter und wählen Sie .ifcCalc.",
-      "ifcxIncomplete": "Diese IFCX-Datei ist unvollständig: Sie enthält Teile einer Kalkulation, aber nicht die Kalkulation selbst."
+      "ifcxIncomplete": "Diese IFCX-Datei ist unvollständig: Sie enthält Teile einer Kalkulation, aber nicht die Kalkulation selbst.",
+      "ifcxChanged": "Nicht gespeichert: Ein anderes Programm hat die Kalkulation in dieser Datei geändert, nachdem Sie sie geöffnet haben. Speichern Sie Ihre Version unter einem anderen Namen."
     },
     "summary": {
       "siteCosts": "Baustellengemeinkosten",

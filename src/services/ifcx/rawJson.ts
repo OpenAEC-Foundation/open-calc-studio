@@ -59,8 +59,21 @@ export function parseRaw(text: string): RawValue {
   return value();
 }
 
-/** Regeleinde plus de inspringing van de regel waar `at` in staat. */
-export const indentAt = (text: string, at: number): string => '\n' + /^[^\S\n]*/.exec(text.slice(text.lastIndexOf('\n', at - 1) + 1, at))![0];
+/** Het regeleinde van dit bestand, of leeg als alles op één regel staat. Onthouden: zoeken kost tijd bij een groot bestand. */
+let lastText: { text: string; eol: string } | undefined;
+export function eolOf(text: string): string {
+  if (lastText?.text !== text) {
+    const at = text.indexOf('\n');
+    lastText = { text, eol: at < 0 ? '' : text[at - 1] === '\r' ? '\r\n' : '\n' };
+  }
+  return lastText.eol;
+}
+
+/** Regeleinde plus de inspringing van de regel waar `at` in staat; leeg als alles op één regel staat. */
+export const indentAt = (text: string, at: number): string => {
+  const eol = eolOf(text);
+  return eol && eol + /^[^\S\n]*/.exec(text.slice(text.lastIndexOf('\n', at - 1) + 1, at))![0];
+};
 
 /** Een onderdeel van een lijst of object om te schrijven: het oude deel `from`…`to` met een nieuwe waarde, of iets nieuws. */
 export interface Part {
@@ -92,7 +105,7 @@ export function rebuild(text: string, container: Extract<RawValue, { kind: 'obje
   const last = olds.length > 0 ? olds[olds.length - 1] : undefined;
   // Zonder buren: één stap dieper dan de regel waar het object begint.
   const here = indentAt(text, container.from);
-  const wide = text.includes('\n');
+  const wide = eolOf(text) !== '';
   const space = last ? lead.get(last.from)! : wide ? `${here}  ` : '';
   const end = last ? trail.get(last.from)! : wide ? here : '';
   return open + parts.map((part, i) => {

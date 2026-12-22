@@ -943,13 +943,15 @@
     "files": {
       "ifcxSchema": "Schéma IFCX",
       "ifcxSchemaOwn": "Táto verzia Calc",
+      "ifcxSchemaConflict": "Tento súbor uvádza dve verzie schémy: {{used}} a {{other}}. Calc používa {{used}}.",
       "ifcxSchemaNewer": "Tento súbor používa novšiu verziu schémy ako táto verzia Calc. Je možné, že neuvidíte celý obsah.",
       "noImporter": "Pre súbory .{{extension}} sa nenašiel žiadny importér",
       "openFailed": "Súbor sa nedá otvoriť: {{error}}",
       "reading": "Načítava sa {{name}}…",
       "ifcxNoEstimate": "V tomto súbore zatiaľ nie je žiadny rozpočet. Čo vytvoríte, uloží sa doň a všetko, čo v ňom už je, zostane.",
       "ifcxNotKept": "Neuložené: údaje iného softvéru v tomto súbore .ifcx by sa stratili. Použite Uložiť ako a zvoľte .ifcCalc.",
-      "ifcxIncomplete": "Tento súbor IFCX je neúplný: obsahuje časti rozpočtu, ale nie samotný rozpočet."
+      "ifcxIncomplete": "Tento súbor IFCX je neúplný: obsahuje časti rozpočtu, ale nie samotný rozpočet.",
+      "ifcxChanged": "Neuložené: iný program zmenil rozpočet v tomto súbore po jeho otvorení. Uložte svoju verziu pod iným názvom."
     },
     "summary": {
       "siteCosts": "Náklady staveniska",

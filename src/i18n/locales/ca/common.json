@@ -941,13 +941,15 @@
     "files": {
       "ifcxSchema": "Esquema IFCX",
       "ifcxSchemaOwn": "Aquesta versió de Calc",
+      "ifcxSchemaConflict": "Aquest fitxer indica dues versions d'esquema: {{used}} i {{other}}. Calc fa servir {{used}}.",
       "ifcxSchemaNewer": "Aquest fitxer fa servir una versió d'esquema més recent que aquesta versió de Calc. És possible que no se'n vegi tot el contingut.",
       "noImporter": "No s'ha trobat cap importador per a fitxers .{{extension}}",
       "openFailed": "No es pot obrir el fitxer: {{error}}",
       "reading": "Llegint {{name}}…",
       "ifcxNoEstimate": "Aquest fitxer encara no conté cap pressupost. El que creeu s’hi desarà i tot el que ja conté es conserva.",
       "ifcxNotKept": "No desat: es perdrien dades d’altres programes en aquest fitxer .ifcx. Useu Desa com a i trieu .ifcCalc.",
-      "ifcxIncomplete": "Aquest fitxer IFCX és incomplet: conté parts d’un pressupost, però no el pressupost mateix."
+      "ifcxIncomplete": "Aquest fitxer IFCX és incomplet: conté parts d’un pressupost, però no el pressupost mateix.",
+      "ifcxChanged": "No desat: un altre programa ha canviat el pressupost d’aquest fitxer després d’obrir-lo. Deseu la vostra versió amb un altre nom."
     },
     "summary": {
       "siteCosts": "Costos d'obra",

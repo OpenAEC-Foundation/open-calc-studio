@@ -941,13 +941,15 @@
     "files": {
       "ifcxSchema": "IFCX 架构",
       "ifcxSchemaOwn": "此版本的 Calc",
+      "ifcxSchemaConflict": "此文件注明了两个架构版本：{{used}} 和 {{other}}。Calc 使用 {{used}}。",
       "ifcxSchemaNewer": "此文件使用的架构版本比此版本的 Calc 更新。您可能无法看到全部内容。",
       "noImporter": "未找到 .{{extension}} 文件的导入器",
       "openFailed": "无法打开文件：{{error}}",
       "reading": "正在读取 {{name}}…",
       "ifcxNoEstimate": "此文件中还没有预算。您创建的内容将保存在其中，文件中已有的内容全部保留。",
       "ifcxNotKept": "未保存：此 .ifcx 文件中其他软件的数据将会丢失。请使用“另存为”并选择 .ifcCalc。",
-      "ifcxIncomplete": "此 IFCX 文件不完整：包含预算的部分内容，但没有预算本身。"
+      "ifcxIncomplete": "此 IFCX 文件不完整：包含预算的部分内容，但没有预算本身。",
+      "ifcxChanged": "未保存：在您打开此文件后，其他程序更改了其中的预算。请用其他名称保存您的版本。"
     },
     "summary": {
       "siteCosts": "现场费用",

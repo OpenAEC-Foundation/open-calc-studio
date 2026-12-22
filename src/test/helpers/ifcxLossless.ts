@@ -12,7 +12,7 @@ const parse = (text: string): Json => JSON.parse(text.replace(/^\uFEFF/, '')
 
 function compose(nodes: Json[]): Json {
   const out: Json = {};
-  for (const node of nodes) {
+  for (const node of nodes.filter(isObject)) {
     const into = (out[String(node.path)] ??= {}) as Json;
     for (const [key, value] of Object.entries(node)) {
       into[key] = SECTIONS.includes(key) && isObject(value) ? { ...(into[key] as Json | undefined), ...value } : value;

@@ -33,11 +33,12 @@ export function nativeDialogDefaultPath(path?: string): string | undefined {
 // Lazy-loaded Tauri APIs — null when running in browser
 let _dialog: typeof import('@tauri-apps/plugin-dialog') | null = null;
 let _fs: typeof import('@tauri-apps/plugin-fs') | null = null;
-let _loaded = false;
+let _loading: Promise<void> | undefined;
 
-async function loadTauriApis() {
-  if (_loaded) return;
-  _loaded = true;
+/** Eén keer laden; wie intussen ook iets wil openen of opslaan, wacht daarop. */
+const loadTauriApis = (): Promise<void> => (_loading ??= importTauriApis());
+
+async function importTauriApis() {
   if (!isTauriEnvironment()) return;
   try {
     const [dialog, fs] = await Promise.all([
@@ -131,6 +132,12 @@ export async function openTextFileNative(
   return { path: filePath, content };
 }
 
+/** Wat er nu op schijf staat, voor een bestand dat ook andere programma's opslaan (#235). */
+async function textOnDisk(path: string): Promise<string | undefined> {
+  if (!isIfcxPath(path)) return undefined;
+  try { return await readProjectText(path); } catch { return undefined; }
+}
+
 /**
  * Show native save dialog and write content. Returns saved path or null if cancelled.
  * `defaultPathOrName` may be a full absolute path (preferred — preserves folder)
@@ -147,7 +154,8 @@ export async function saveFileAsNative(content: string, defaultPathOrName: strin
   });
   if (!filePath) return null;
   const { invoke } = await import('@tauri-apps/api/core');
-  const file = fileToWrite(filePath, content);
+  // Een ander bestand dat de gebruiker wil vervangen, telt niet mee; hetzelfde bestand wel.
+  const file = fileToWrite(filePath, content, filePath === defaultPathOrName ? await textOnDisk(filePath) : undefined);
   await invoke('save_project_atomic', { path: filePath, content: file.content });
   onSaved?.(file.ifcxSource);
   return filePath;
@@ -158,7 +166,7 @@ export async function saveFileToPath(path: string, content: string, onSaved?: (s
   await loadTauriApis();
   if (!_fs) throw new Error('File system not available in browser mode');
   const { invoke } = await import('@tauri-apps/api/core');
-  const file = fileToWrite(path, content);
+  const file = fileToWrite(path, content, await textOnDisk(path));
   await invoke('save_project_atomic', { path, content: file.content });
   onSaved?.(file.ifcxSource);
 }

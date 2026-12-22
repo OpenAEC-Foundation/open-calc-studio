@@ -976,7 +976,7 @@ To see later where the quantity came from, read [Where a quantity comes from](#w
 
 ### The IFC data view
 
-**IFC data** shows something different: your own estimate written out as an IFC cost schedule. Under **Structure** you see the objects of the estimate; under **IFC code** you see the same estimate as IFC 4x3 text and as IfcX. Use **Download .ifc**, **Download** or **Copy** to hand that data to someone who works with IFC. **Download extract (OpenAEC IFCX)** holds only the priced items with their direct costs. You do not need this view to estimate.
+**IFC data** shows something different: your own estimate written out as an IFC cost schedule. Under **Structure** you see the objects of the estimate; under **IFC code** you see the same estimate as IFC 4x3 text and as IfcX. Use **Download .ifc**, **Download** or **Copy** to hand that data to someone who works with IFC. You do not need this view to estimate.
 
 ## Measuring on a PDF drawing
 

@@ -941,13 +941,15 @@
     "files": {
       "ifcxSchema": "IFCX şeması",
       "ifcxSchemaOwn": "Bu Calc sürümü",
+      "ifcxSchemaConflict": "Bu dosya iki şema sürümü belirtiyor: {{used}} ve {{other}}. Calc {{used}} sürümünü kullanır.",
       "ifcxSchemaNewer": "Bu dosya, bu Calc sürümünden daha yeni bir şema sürümü kullanıyor. İçeriğin tamamını göremeyebilirsiniz.",
       "noImporter": ".{{extension}} dosyaları için içe aktarıcı bulunamadı",
       "openFailed": "Dosya açılamıyor: {{error}}",
       "reading": "{{name}} okunuyor…",
       "ifcxNoEstimate": "Bu dosyada henüz bir keşif yok. Hazırladığınız keşif bu dosyaya kaydedilir ve dosyada bulunan her şey kalır.",
       "ifcxNotKept": "Kaydedilmedi: bu .ifcx dosyasındaki diğer yazılımlara ait veriler kaybolurdu. Farklı kaydet’i kullanın ve .ifcCalc seçin.",
-      "ifcxIncomplete": "Bu IFCX dosyası eksik: bir keşfin bölümlerini içeriyor, ancak keşfin kendisini içermiyor."
+      "ifcxIncomplete": "Bu IFCX dosyası eksik: bir keşfin bölümlerini içeriyor, ancak keşfin kendisini içermiyor.",
+      "ifcxChanged": "Kaydedilmedi: Siz açtıktan sonra başka bir program bu dosyadaki keşfi değiştirdi. Kendi sürümünüzü başka bir adla kaydedin."
     },
     "summary": {
       "siteCosts": "Şantiye giderleri",

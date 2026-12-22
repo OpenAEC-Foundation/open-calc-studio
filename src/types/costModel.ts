@@ -179,6 +179,21 @@ export interface CostItem {
    * verse regels hebben (nog) geen historie. Zie services/history/itemHistory.
    */
   history?: FieldChange[];
+
+  /** Gedeelde werkzaamheden uit een IFCX-bestand waar deze regel over gaat (#232). Zie services/ifcx/work. */
+  workReferences?: WorkReference[];
+}
+
+/** Verwijzing naar een werk; zonder `elements` gaat ze over het hele werk. */
+export interface WorkReference {
+  work: string;
+  elements?: string[];
+}
+
+/** Een knoop met `openaec::work` uit een gelezen IFCX-bestand, zoals hij daar staat. */
+export interface SharedWork {
+  path: string;
+  attributes: Record<string, unknown>;
 }
 
 /** Maatvakken van een meetregel. */
@@ -291,6 +306,12 @@ export interface CostSchedule {
   /** Embedded PDFs, calibrated geometry and external measurement provenance. */
   pdfWorkspace?: import('./pdfWorkspace').PdfWorkspace;
   ifcTakeoff?: import('../services/ifc/ifcTakeoff').IfcTakeoff;
+  /** Wat in het gelezen IFCX-bestand stond en Calc bewaart zonder er zelf mee te werken (#232). */
+  ifcx?: {
+    works?: SharedWork[];
+    /** Het bestand noemt de schemaversie ook in de kop; dan blijft dat zo. */
+    schemaInHeader?: boolean;
+  };
   id: string;
   name: string;
   description: string;

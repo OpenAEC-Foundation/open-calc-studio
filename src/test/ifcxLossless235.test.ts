@@ -70,7 +70,7 @@ describe('IFCX: niets gaat verloren (#235)', () => {
     store().setProjectInfo({ ...store().projectInfo, architect: 'Nieuwe naam' });
     store().addItem(null);
     const after = save();
-    expect(lost(text, after).filter((line) => !/^.header.openaecSchema|calc::document.modifiedAt/.test(line))).toEqual([]);
+    expect(lost(text, after).filter((line) => !/^.header.openaecSchema|(calc::document|project::metadata).modifiedAt/.test(line))).toEqual([]);
     expect(ifcxToProject(after)!.items).toHaveLength(store().items.length);
     // En een tweede keer opslaan verandert niets meer.
     expect(save()).toBe(after);
@@ -87,6 +87,7 @@ describe('IFCX: niets gaat verloren (#235)', () => {
     const changed = lost(text, after).map((line) => line.split(': ')[0]);
     expect(changed.sort()).toEqual([
       `/data/${store().schedule.id}-project/attributes/openaec::calc::document/modifiedAt`,
+      `/data/${store().schedule.id}-project/attributes/openaec::project::metadata/modifiedAt`,
       `/data/${id}/attributes/bsi::ifc::prop::Description`,
       `/data/${id}/attributes/openaec::calc::history`,
       `/data/${id}/attributes/openaec::label`,
@@ -132,7 +133,7 @@ describe('IFCX: niets gaat verloren (#235)', () => {
 
   it('een beschadigd bestand opent niet als lege begroting', () => {
     const doc = JSON.parse(settledFile());
-    doc.data = doc.data.filter((n: any) => !n.attributes['openaec::calc::estimate']);
+    doc.data = doc.data.filter((n: any) => !n.attributes['openaec::calc::schedule']);
     const before = store().documents.length;
     expect(() => open(JSON.stringify(doc))).toThrow();
     expect(() => open(shared.slice(0, 900))).toThrow();

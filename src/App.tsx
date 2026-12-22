@@ -81,6 +81,7 @@ import "./styles/globals.css";
 import "./styles/blueprint/openaec-tokens.css";
 import "./styles/blueprint/openaec-fonts.css";
 import "./styles/blueprint/openaec-components.css";
+import { uiText } from "./i18n/uiText";
 import { showImportWarnings } from "./components/common/ImportWarningsDialog";
 import "./styles/blueprintBridge.css";
 import "./components/layout/WorkspaceShell.css";
@@ -307,6 +308,8 @@ function App() {
           openProjectJson(content, fileName, filePath, (result) => showImportWarnings(result, fileName));
         } catch (err) {
           console.error('[App] Failed to auto-open file from query param:', err);
+          const { showError } = await import('@/services/file/nativeFileService');
+          await showError(uiText('files.openFailed', 'Cannot open file: {{error}}', { error: err instanceof Error ? err.message : String(err) }));
         }
       })();
     } else {

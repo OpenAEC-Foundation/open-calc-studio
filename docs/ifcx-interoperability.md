@@ -13,6 +13,25 @@ same byte for byte. An `.ifcx` of another tool without an estimate opens with a
 message, and the estimate is saved next to what is already there. Files in Calc's own format from before the
 shared schema (`ifcx::cost::…` / `ifcx::ocs::…`, up to 2026.51) stay readable.
 
+## Shared work
+
+An estimate item and a planning task point at the same `openaec::work` with
+`openaec::work::reference`, not at each other. Quantity and price are counted at
+the work, never per task.
+
+- Every work node and every reference in a file is kept and written back under
+  the same path, also when several items share one work with their own `elements`.
+- Calc writes a work node itself only for a priced item that is linked to objects
+  of a building model: through the IFC takeoff, or through imported
+  `openaec::links`. `elements` then holds exactly those objects. An object from an
+  IFC model gets a node whose path is the UUID its GlobalId encodes (lower case,
+  with hyphens), as in the other OpenAEC tools: `3cHSOn1B5Vx8wg_ICwfkOC` becomes
+  `e645c631-04b1-5fec-8eaa-f9233aa6e60c`. Any other item gets no work.
+- Calc's own work node (`<item id>-work`) follows the link and is written again on
+  every save. Once another tool changes it or another item uses it, it is kept.
+
+There is no screen for works in Calc: it keeps them, it does not edit them.
+
 ## Importing the shared cost profile
 
 Version 2026.46.0 added this import profile for issue #69.
@@ -25,6 +44,7 @@ Version 2026.46.0 added this import profile for issue #69.
 | Estimate `rate`, `currency`, `unit` | Original rate and tariff unit retained in notes; schedule currency |
 | Estimate `total` | Rounded line amount; editable native rate = total / quantity |
 | `openaec::links[].target` | All model paths retained as source references and in notes |
+| `openaec::work::reference`, `openaec::work` | Kept with the item and the estimate, written back unchanged |
 | `openaec::label`, quantity `formula` | Description and captured quantity origin |
 | `status`, `assumption` | Retained in notes; no assumption is treated as verified |
 

@@ -5,6 +5,7 @@ import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import { generateIfcCostFile } from '@/services/ifc/ifcCostGenerator';
 import { deserializeProject } from '@/services/file/fileService';
 import { serializeDocument } from '@/services/file/documentSnapshot';
+import { showError } from '@/services/file/nativeFileService';
 import { IFC_GUID_KEY } from '@/services/ifcx/calcSchema';
 import { fileContentFor, withIfcxSource } from '@/services/ifcx/ifcxFile';
 import { projectToIfcx } from '@/services/ifcx/writeProject';
@@ -612,10 +613,14 @@ export const IfcPreview: React.FC = () => {
     // Ook wat andere software in het geopende .ifcx zette (#235).
     const state = useAppStore.getState();
     const doc = state.documents.find((d) => d.id === state.activeDocumentId);
-    return doc ? fileContentFor('.ifcx', withIfcxSource(serializeDocument(state, doc), doc.ifcxSource)) : jsonContent;
+    if (!doc) return jsonContent;
+    try { return fileContentFor('.ifcx', withIfcxSource(serializeDocument(state, doc), doc.ifcxSource)); }
+    catch (error) { void showError(error instanceof Error ? error.message : String(error)); return null; }
   };
   const handleDownloadJson = () => {
-    const blob = new Blob([fullJson()], { type: 'application/json' });
+    const text = fullJson();
+    if (text === null) return;
+    const blob = new Blob([text], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -637,7 +642,7 @@ export const IfcPreview: React.FC = () => {
   };
 
   const handleCopyStep = () => navigator.clipboard.writeText(ifcContent);
-  const handleCopyJson = () => navigator.clipboard.writeText(fullJson());
+  const handleCopyJson = () => { const text = fullJson(); if (text !== null) void navigator.clipboard.writeText(text); };
 
   // Splitter drag handlers
   const handleSplitterMouseDown = useCallback((e: React.MouseEvent) => {

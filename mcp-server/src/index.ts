@@ -7,8 +7,10 @@ import { importIfcx } from '../../src/services/importers/ifcxImporter';
 import { generateOpenaecIfcx } from '../../src/services/ifc/openaecIfcxGenerator';
 import type { IfcxSource, ProjectFile as AppProjectFile } from '../../src/types/costModel';
 import { generateIfcGuid } from '../../src/services/ifc/ifcHelpers';
-import { assertComplete, baseOf, canAddEstimateTo, canSaveInPlace, fileToWrite, withIfcxSource } from '../../src/services/ifcx/ifcxFile';
+import { assertComplete } from '../../src/services/ifcx/readProject';
+import { baseOf, canAddEstimateTo, canSaveInPlace, fileToWrite, withIfcxSource } from '../../src/services/ifcx/ifcxFile';
 import { serializeIfcx } from '../../src/services/ifcx/writeProject';
+import { ifcxSchemaConflict } from '../../src/services/ifcx/schemaOf';
 import { isIfcxExchangeJson } from '../../src/services/importers/ifcxDetection';
 // De shebang + createRequire-shim worden door build.mjs (esbuild-banner) aan de bundle toegevoegd.
 /**
@@ -915,12 +917,13 @@ async function loadProjectFile(filePath: string): Promise<{ project: ProjectFile
   const ext = extname(filePath).toLowerCase();
   if (['.ifcx', '.json'].includes(ext) && isIfcxExchangeJson(readFileSync(filePath, 'utf8'))) {
     const text = readFileSync(filePath, 'utf8');
-    assertComplete(text);
+    assertComplete(JSON.parse(text.replace(/^\uFEFF/, '')));
     const imported = importIfcx(text);
+    const conflict = ifcxSchemaConflict(text);
     // The estimate is added to the file of the other tool; only old Calc exports are a plain import.
     const extend = canAddEstimateTo(text);
     const now = new Date().toISOString();
-    return { imported: !extend || !canSaveInPlace(filePath, text), warnings: imported.warnings, project: {
+    return { imported: !extend || !canSaveInPlace(filePath, text), warnings: conflict ? [conflict, ...imported.warnings] : imported.warnings, project: {
       version: FILE_FORMAT_VERSION, schedule: { ...defaultSchedule(), ...imported.schedule },
       items: imported.items, companyInfo: emptyCompanyInfo(), resourceLibrary: [],
       spreadsheets: { sheets: [], activeSheetId: null }, createdAt: now, modifiedAt: now,
@@ -963,7 +966,8 @@ async function loadProjectFile(filePath: string): Promise<{ project: ProjectFile
   // Native JSON (.ifcCalc, .ocs, .json, .ifcx)
   const content = readFileSync(filePath, 'utf-8');
   // IFCX under another name (.json) would change format when saved, so it opens without a path.
-  return { project: deserializeProject(content), warnings: [], imported: !canSaveInPlace(filePath, content) };
+  const conflict = ext === '.ifcx' ? ifcxSchemaConflict(content) : null;
+  return { project: deserializeProject(content), warnings: conflict ? [conflict] : [], imported: !canSaveInPlace(filePath, content) };
 }
 
 
@@ -1059,7 +1063,8 @@ server.tool("open_budget", "Open a budget file and load it into memory. Supports
       .map(c => ({ nr: c.nr, code: c.code, description: c.description, total: c.total }));
 
     // Push full budget to Tauri app
-    sendBridgeMutation("open_budget", { schedule: project.schedule, items, fileName: project.schedule.name || project.schedule.projectName || basename(p), filePath: nativePath || null, ifcxSource: project.ifcxSource && { text: project.ifcxSource.text } });
+    const { schedule: _schedule, items: _items, resourceLibrary: _library, ...rest } = project;
+    sendBridgeMutation("open_budget", { schedule: project.schedule, items, fileName: project.schedule.name || project.schedule.projectName || basename(p), filePath: nativePath || null, project: rest });
 
     return ok({
       success: true, filePath: p,
@@ -1349,7 +1354,9 @@ server.tool("save_budget", "Save the complete current budget to a native file (.
     if (!NATIVE_BUDGET_EXTENSIONS.has(extname(out).toLowerCase())) {
       throw new Error('save_budget schrijft uitsluitend .ifcCalc, .ocs, .json of .ifcx. Kies een nieuw native bestandspad.');
     }
-    const { content: json, ifcxSource } = fileToWrite(out, withIfcxSource(JSON.stringify(currentProjectFile(), null, 2), b.project.ifcxSource));
+    const { content: json, ifcxSource } = fileToWrite(out, withIfcxSource(JSON.stringify(currentProjectFile(), null, 2), b.project.ifcxSource),
+      // Another program may have saved the file since it was opened.
+      out === b.filePath && existsSync(out) ? readFileSync(out, 'utf8') : undefined);
     writeFileSync(out, json, 'utf-8');
     if (ifcxSource) b.project.ifcxSource = ifcxSource;
     b.filePath = out;

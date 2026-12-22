@@ -2,10 +2,10 @@ import type { IfcxSource, ProjectFile } from '@/types/costModel';
 import { uiText } from '@/i18n/uiText';
 import { deserializeProject } from '@/services/file/fileService';
 import { TOTALS_KEY } from './calcSchema';
-import { mergeIfcx, sameJson } from './lossless';
-import { calcIfcxToProject, isCalcIfcx, isCalcNode } from './readProject';
-import { SCHEMA_IMPORT } from './schemaOf';
-import { projectToIfcx, type IfcxDocument, type OpenedPaths } from './writeProject';
+import { isWrittenRight, mergeIfcx } from './lossless';
+import { calcIfcxToProject, isCalcIfcx, openedPaths } from './readProject';
+import { isNewerSchema, SCHEMA_IMPORT } from './schemaOf';
+import { projectToIfcx, type IfcxDocument } from './writeProject';
 
 /** `.ifcx` op schijf is IFCX; de andere eigen extensies zijn het `.ifcCalc`-formaat. */
 export const isIfcxPath = (path: string): boolean => /\.ifcx$/i.test(path);
@@ -19,11 +19,12 @@ export interface FileToWrite { content: string; ifcxSource?: IfcxSource }
  * De inhoud voor een bestand met deze naam. `json` is het project zoals `serializeProject` het
  * geeft, eventueel met `ifcxSource`: het IFCX-bestand waar het uit komt. Een `.ifcx` houdt alles
  * wat daarin stond; een `.ifcCalc` neemt dat bestand mee als er gegevens van andere software in staan.
+ * `onDisk` is wat er nu op die plek staat: een ander programma kan het intussen hebben opgeslagen.
  */
-export function fileToWrite(path: string, json: string): FileToWrite {
+export function fileToWrite(path: string, json: string, onDisk?: string): FileToWrite {
   if (isIfcxPath(path)) {
     const { ifcxSource, ...project } = deserializeProject(json);
-    return ifcxSource ? saveInto(ifcxSource, project) : writeAnew(project);
+    return ifcxSource ? saveInto(latest(ifcxSource, onDisk), project) : writeAnew(project);
   }
   if (!json.includes('"ifcxSource"')) return { content: json };
   const { ifcxSource, ...project } = JSON.parse(json) as ProjectFile;
@@ -43,25 +44,16 @@ function writeAnew(project: ProjectFile): FileToWrite {
   return { content, ifcxSource: { text: content, base: untimed(doc) } };
 }
 
-function openedPaths(doc: { data?: unknown }): OpenedPaths {
-  const all = new Set<string>(), calc = new Set<string>();
-  for (const node of Array.isArray(doc.data) ? doc.data : []) {
-    if (typeof node?.path !== 'string') continue;
-    all.add(node.path);
-    if (isCalcNode(node)) calc.add(node.path);
-  }
-  return { all, calc };
-}
-
-const documentOf = (doc: IfcxDocument) => doc.data.find((node) => 'openaec::calc::document' in (node.attributes ?? {}))
+const documentOf = (doc: IfcxDocument) => doc.data.find((node) => 'openaec::calc::document' in (node?.attributes ?? {}))
   ?.attributes['openaec::calc::document'] as { formatVersion?: string; modifiedAt?: string } | undefined;
 
 /** Het bestand zonder de tijd van opslaan: die is geen wijziging van de gebruiker. */
 function untimed(doc: IfcxDocument): string {
-  const file = documentOf(doc);
+  const blank = (value: unknown) => (value && typeof value === 'object' && 'modifiedAt' in value ? { ...value, modifiedAt: '' } : value);
+  const times = ['openaec::calc::document', 'openaec::project::metadata'];
   return JSON.stringify({ ...doc, header: { ...doc.header, timestamp: '' },
-    data: doc.data.map((node) => (file && node.attributes['openaec::calc::document'] === file
-      ? { ...node, attributes: { ...node.attributes, 'openaec::calc::document': { ...file, modifiedAt: '' } } } : node)) });
+    data: doc.data.map((node) => (times.some((key) => key in node.attributes)
+      ? { ...node, attributes: Object.fromEntries(Object.entries(node.attributes).map(([key, value]) => [key, times.includes(key) ? blank(value) : value])) } : node)) });
 }
 
 /** Wat Calc nu zou schrijven voor dit project, om later te zien of er iets veranderd is. */
@@ -70,44 +62,44 @@ export function baseOf(json: string, opened: string): string {
   return untimed(projectToIfcx(project, { opened: openedPaths(JSON.parse(withoutMark(opened))) }));
 }
 
-/** Eén bestand onthouden: na opslaan is al bekend wat Calc van het nieuwe bestand begrijpt. */
-let lastRead: { text: string; known: IfcxDocument } | undefined;
+/** Bewaarde een ander programma het bestand na het openen, dan komt de begroting in dat nieuwere bestand. */
+function latest(source: IfcxSource, onDisk: string | undefined): IfcxSource {
+  if (onDisk === undefined || onDisk === source.text) return source;
+  let now: IfcxDocument;
+  try { now = JSON.parse(withoutMark(onDisk)); } catch { return source; }
+  if (!Array.isArray(now?.data)) return source;
+  // De begroting zelf mag dan niet veranderd zijn: Calc kan niet kiezen tussen twee versies.
+  const estimate = (doc: IfcxDocument) => {
+    const project = calcIfcxToProject(doc);
+    return project && untimed(projectToIfcx(project));
+  };
+  if (estimate(now) !== estimate(JSON.parse(withoutMark(source.text)))) {
+    throw new Error(uiText('files.ifcxChanged', 'Not saved: another program changed the estimate in this file after you opened it. Save your version under another name.'));
+  }
+  return { ...source, text: onDisk };
+}
 
 function saveInto(source: IfcxSource, project: ProjectFile): FileToWrite {
   const opened = JSON.parse(withoutMark(source.text)) as IfcxDocument;
-  const paths = openedPaths(opened);
   const plain = (doc: IfcxDocument) => JSON.parse(JSON.stringify(doc)) as IfcxDocument;
-  const ours = plain(projectToIfcx(project, { opened: paths }));
+  const ours = plain(projectToIfcx(project, { opened: openedPaths(opened) }));
   const base = untimed(ours);
   if (source.base === base) return { content: source.text, ifcxSource: source };
 
   const calc = isCalcIfcx(opened.data);
-  const read = (doc: IfcxDocument, from: OpenedPaths) => {
-    const { ifcxSource: _source, ...known } = calcIfcxToProject(doc)!;
-    return plain(projectToIfcx(known, { opened: from }));
-  };
-  const known = !calc ? JSON.parse(source.base ?? untimed(ours)) as IfcxDocument
-    : lastRead?.text === source.text ? lastRead.known : read(opened, paths);
-  const upgrade = calc && documentOf(opened)?.formatVersion !== documentOf(ours)?.formatVersion;
-  const content = mergeIfcx(source.text, known, ours, { complete: calc ? upgrade ? 'upgrade' : undefined : 'new' });
+  const read = (doc: IfcxDocument) => plain(projectToIfcx(calcIfcxToProject(doc)!, { opened: openedPaths(doc) }));
+  // Wat Calc bij het openen zelf liet vallen of aanvulde, is geen wijziging van de gebruiker.
+  const known = source.base ? JSON.parse(source.base) as IfcxDocument : calc ? read(opened) : ours;
+  const version = documentOf(opened)?.formatVersion;
+  const upgrade = !!version && isNewerSchema(documentOf(ours)!.formatVersion!, version);
+  const content = mergeIfcx(source.text, known, ours, { complete: !calc ? 'new' : upgrade ? 'upgrade' : undefined });
 
-  // Liever een fout dan verlies: het nieuwe bestand moet hetzelfde project geven als de tool toont.
-  const written = JSON.parse(withoutMark(content)) as IfcxDocument;
-  const result = read(written, openedPaths(written));
-  if (!sameProject(result, read(ours, paths))) {
-    // Staat er niets van een ander in, dan kan Calc het bestand gewoon helemaal opnieuw schrijven.
-    if (calc && !hasForeignContent(source.text)) return writeAnew(project);
-    throw new Error(uiText('files.ifcxNotKept', 'Not saved: this .ifcx file holds data of other software that would be lost. Use Save as to keep your estimate as .ifcCalc.'));
+  // Liever een fout dan verlies: het nieuwe bestand moet geven wat de tool toont.
+  const result = read(JSON.parse(withoutMark(content)) as IfcxDocument);
+  if (!isWrittenRight(result, ours) && !(calc && isWrittenRight(result, ours, known, read(opened)))) {
+    throw new Error(uiText('files.ifcxNotKept', 'Not saved: data of other software in this .ifcx file would be lost. Use Save as and choose .ifcCalc.'));
   }
-  lastRead = { text: content, known: result };
   return { content, ifcxSource: { text: content, base } };
-}
-
-/** Hetzelfde project? Op pad vergeleken: de volgorde van knopen en namen van kinderen zijn geen inhoud. */
-function sameProject(a: IfcxDocument, b: IfcxDocument): boolean {
-  const nodes = (doc: IfcxDocument) => Object.fromEntries(doc.data.map((node) => [node.path,
-    { attributes: node.attributes, children: Object.fromEntries(Object.values(node.children ?? {}).map((path) => [path, true])) }]));
-  return sameJson(nodes(a), nodes(b));
 }
 
 /** Staat alles uit `file` met dezelfde waarde in `own`? Wat Calc er zelf bij schrijft mag. */
@@ -185,12 +177,3 @@ export const canAddEstimateTo = (json: string): boolean => !nodesOf(json).some((
   const { attributes, children } = (node ?? {}) as { attributes?: object; children?: object };
   return Object.keys(attributes ?? {}).some((key) => /^ifcx::(ocs|cost)::/.test(key)) || Object.values(children ?? {}).some((child) => !!child && typeof child === 'object');
 });
-
-/**
- * Een bestand met onderdelen van een Calc-project maar zonder het project zelf is beschadigd. Het
- * opent dan niet als (deels) lege begroting: liever een fout dan verlies.
- */
-export function assertComplete(json: string): void {
-  if (!nodesOf(json).some(isCalcNode)) return;
-  throw new Error(uiText('files.ifcxIncomplete', 'This IFCX file is incomplete: it holds parts of an estimate, but not the estimate itself.'));
-}

@@ -32,6 +32,14 @@ export function toIfcGlobalId(value: string | null | undefined): string | null {
   return null;
 }
 
+/** De UUID die in een geldige GlobalId zit (kleine letters, met streepjes); anders `null`. */
+export function uuidOfGlobalId(globalId: string): string | null {
+  if (!/^[0-3][0-9A-Za-z_$]{21}$/.test(globalId)) return null;
+  let n = BigInt(0);
+  for (const char of globalId) n = (n << BigInt(6)) | BigInt(IFC_GUID_CHARS.indexOf(char));
+  return n.toString(16).padStart(32, '0').replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5');
+}
+
 export function encodeStepString(str: string): string {
   return str
     .replace(/\\/g, '\\\\')

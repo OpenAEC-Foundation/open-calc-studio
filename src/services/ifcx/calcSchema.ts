@@ -9,7 +9,7 @@
  *
  * Namen zijn Engels en in gewone taal, zodat andere tools ze kunnen lezen. Wat al in het
  * gedeelde schema staat (`openaec::label`, `openaec::quantity`, `openaec::links`,
- * `openaec::cost::estimateItem`, `bsi::ifc::class`) wordt gebruikt en hier niet opnieuw
+ * `openaec::cost::estimateItem`, `openaec::work::reference`, `bsi::ifc::…`) wordt gebruikt en hier niet opnieuw
  * beschreven.
  *
  * Een naam zegt wat het getal is, ook als het veld in Calc anders heet: `normFactor` is de
@@ -20,7 +20,7 @@ import type {
   FieldChange, Garantie, MeasurementCell, MeasurementColumn, MeasurementColumnKey, MeasurementLine,
   OfferteDocument, OfferteGeadresseerde, OfferteImage, OfferteMaterialLayer, OfferteProperty, OfferteSection,
   OfferteSectionItem, Ondertekenaar, PriceOrigin, PriceRounding, ProjectFile, ProjectInfo, ProjectProperty,
-  ProjectSnapshot, ResourceLibraryItem, ResourceType, RowType, StaartItemBreakdown, StagartRow, SubSheet, SubSheetCell,
+  ProjectSnapshot, ResourceLibraryItem, ResourceType, RowType, StaartItemBreakdown, StagartRow, SubSheet, SubSheetCell, WorkReference,
 } from '@/types/costModel';
 import type { PdfPoint, PdfSource, PdfWorkspace, SavedPdfMeasurement } from '@/types/pdfWorkspace';
 import type { BudgetExchangeSource } from '@/services/exchange/types';
@@ -299,9 +299,17 @@ const changedField: Codec<FieldChange> = {
 };
 const itemHistory = whole<CostItem>()('openaec::calc::history', 'history', list(changedField));
 
+/** Paden uit een ander bestand: die blijven letterlijk staan, anders wijst een planning ergens anders heen. */
+const foreignPath: Codec<string> = { ...text, description: { dataType: 'Reference' } };
+/** Gedeeld attribuut (#232); de definitie staat in `parts/work.ifcx`. */
+export const ITEM_WORK = whole<CostItem>()('openaec::work::reference', 'workReferences', list(object<WorkReference>('workReference', {
+  work: required('work', foreignPath, ''),
+  elements: optional('elements', list(foreignPath)),
+})));
+
 /** Alle attributen van een begrotingsregel die uit `CostItem` komen. */
 export const ITEM_ATTRIBUTES = [
-  itemCore, itemPrice, itemResource, itemMarkup, itemQuantitySource, itemMeasurements, itemPriceSource, itemTextStyle, itemHistory,
+  itemCore, itemPrice, itemResource, itemMarkup, itemQuantitySource, itemMeasurements, itemPriceSource, itemTextStyle, itemHistory, ITEM_WORK,
 ] as const;
 export const ITEM_KEY = itemCore.key;
 
@@ -472,7 +480,7 @@ const projectContract = whole<CostSchedule>()('openaec::calc::contract', 'contra
 /** Velden van `CostSchedule` die bij het project horen en niet bij de begroting. */
 export const PROJECT_ATTRIBUTES = [projectCore, projectContract] as const;
 
-type ScheduleElsewhere = 'name' | 'description' | 'ifcGuid' | 'budgetExchange';
+type ScheduleElsewhere = 'name' | 'description' | 'ifcGuid' | 'budgetExchange' | 'ifcx';
 
 // ── Bestand ──
 
@@ -738,15 +746,15 @@ export const IFC_GUID_KEY = 'openaec::calc::ifcGuid';
 export const NAME_KEY = 'bsi::ifc::prop::Name';
 export const DESCRIPTION_KEY = 'bsi::ifc::prop::Description';
 
-/** De definities zoals ze in `parts/open-calc-studio.ifcx` komen. */
+/** De definities zoals ze in `parts/open-calc-studio.ifcx` komen: alleen de namen die van Calc zijn. */
 export function calcSchemas(): Record<string, { value: ValueDescription }> {
   const attributes: { key: string; description: ValueDescription }[] = [
     ...ITEM_ATTRIBUTES, ...SCHEDULE_ATTRIBUTES, ...PROJECT_ATTRIBUTES, ...DOCUMENT_ATTRIBUTES,
     EXCHANGE_SOURCE, COMPANY, SPREADSHEET, PDF_SOURCE, TAKEOFF_MODEL, QUOTATION, SNAPSHOT,
     { key: TOTALS_KEY, description: totals },
-    ...[IFC_GUID_KEY, NAME_KEY, DESCRIPTION_KEY].map((key) => ({ key, description: { dataType: 'String' } as ValueDescription })),
+    { key: IFC_GUID_KEY, description: { dataType: 'String' } },
   ];
-  const schemas = Object.fromEntries(attributes.map(({ key, description }) => [key, { value: structuredClone(description) }] as const)
+  const schemas = Object.fromEntries(attributes.filter(({ key }) => key.startsWith('openaec::calc::')).map(({ key, description }) => [key, { value: structuredClone(description) }] as const)
     .sort(([a], [b]) => (a < b ? -1 : 1)));
   schemas[PRICE_KEY].value.objectRestrictions!.values.sumOfUnitPrices = { dataType: 'Real', optional: true };
   const lines = schemas[MEASUREMENTS_KEY].value.objectRestrictions!.values.lines;

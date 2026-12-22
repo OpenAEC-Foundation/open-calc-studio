@@ -967,13 +967,15 @@
     "files": {
       "ifcxSchema": "IFCX schema",
       "ifcxSchemaOwn": "This version of Calc",
+      "ifcxSchemaConflict": "This file names two schema versions: {{used}} and {{other}}. Calc uses {{used}}.",
       "ifcxSchemaNewer": "This file uses a newer schema version than this version of Calc. You may not see everything that is in it.",
       "noImporter": "No importer found for .{{extension}} files",
       "openFailed": "Cannot open file: {{error}}",
       "reading": "Reading {{name}}…",
       "ifcxNoEstimate": "There is no estimate in this file yet. What you make is saved in it, and everything already in the file stays.",
       "ifcxNotKept": "Not saved: data of other software in this .ifcx file would be lost. Use Save as and choose .ifcCalc.",
-      "ifcxIncomplete": "This IFCX file is incomplete: it holds parts of an estimate, but not the estimate itself."
+      "ifcxIncomplete": "This IFCX file is incomplete: it holds parts of an estimate, but not the estimate itself.",
+      "ifcxChanged": "Not saved: another program changed the estimate in this file after you opened it. Save your version under another name."
     },
     "summary": {
       "siteCosts": "Site costs",

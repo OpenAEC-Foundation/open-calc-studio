@@ -941,13 +941,15 @@
     "files": {
       "ifcxSchema": "IFCX-skeema",
       "ifcxSchemaOwn": "Tämä Calc-versio",
+      "ifcxSchemaConflict": "Tiedostossa on kaksi skeemaversiota: {{used}} ja {{other}}. Calc käyttää versiota {{used}}.",
       "ifcxSchemaNewer": "Tiedosto käyttää uudempaa skeemaversiota kuin tämä Calc-versio. Kaikki sisältö ei ehkä näy.",
       "noImporter": "Tuontityökalua ei löytynyt .{{extension}}-tiedostoille",
       "openFailed": "Tiedostoa ei voi avata: {{error}}",
       "reading": "Luetaan {{name}}…",
       "ifcxNoEstimate": "Tässä tiedostossa ei ole vielä kustannusarviota. Laatimasi arvio tallennetaan siihen, ja kaikki tiedostossa jo oleva säilyy.",
       "ifcxNotKept": "Ei tallennettu: tämän .ifcx-tiedoston muiden ohjelmien tiedot katoaisivat. Valitse Tallenna nimellä ja .ifcCalc.",
-      "ifcxIncomplete": "Tämä IFCX-tiedosto on puutteellinen: siinä on osia kustannusarviosta, mutta ei itse arviota."
+      "ifcxIncomplete": "Tämä IFCX-tiedosto on puutteellinen: siinä on osia kustannusarviosta, mutta ei itse arviota.",
+      "ifcxChanged": "Ei tallennettu: toinen ohjelma on muuttanut tämän tiedoston kustannusarviota avaamisen jälkeen. Tallenna oma versiosi toisella nimellä."
     },
     "summary": {
       "siteCosts": "Työmaakustannukset",

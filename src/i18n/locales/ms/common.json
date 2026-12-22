@@ -941,13 +941,15 @@
     "files": {
       "ifcxSchema": "Skema IFCX",
       "ifcxSchemaOwn": "Versi Calc ini",
+      "ifcxSchemaConflict": "Fail ini menyatakan dua versi skema: {{used}} dan {{other}}. Calc menggunakan {{used}}.",
       "ifcxSchemaNewer": "Fail ini menggunakan versi skema yang lebih baharu daripada versi Calc ini. Mungkin tidak semua kandungannya kelihatan.",
       "noImporter": "Tiada pengimport ditemui untuk fail .{{extension}}",
       "openFailed": "Tidak dapat membuka fail: {{error}}",
       "reading": "Membaca {{name}}…",
       "ifcxNoEstimate": "Belum ada anggaran dalam fail ini. Apa yang anda buat disimpan di dalamnya, dan semua yang sudah ada dalam fail kekal.",
       "ifcxNotKept": "Tidak disimpan: data perisian lain dalam fail .ifcx ini akan hilang. Gunakan Simpan sebagai dan pilih .ifcCalc.",
-      "ifcxIncomplete": "Fail IFCX ini tidak lengkap: ia mengandungi bahagian anggaran, tetapi bukan anggaran itu sendiri."
+      "ifcxIncomplete": "Fail IFCX ini tidak lengkap: ia mengandungi bahagian anggaran, tetapi bukan anggaran itu sendiri.",
+      "ifcxChanged": "Tidak disimpan: program lain telah mengubah anggaran dalam fail ini selepas anda membukanya. Simpan versi anda dengan nama lain."
     },
     "summary": {
       "siteCosts": "Kos tapak",
