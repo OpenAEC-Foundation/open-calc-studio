@@ -940,7 +940,7 @@ Reports can be in another language than the program, for example when your clien
 
 Choose **A4**, **A3**, **Letter** or **Tabloid** in the report ribbon. Your choice is remembered for the next session. Without a saved choice, a project/computer country of Mexico or the United States starts on Letter; other countries start on A4. Bouw 1, Bouw 2 and Client budget keep their landscape layout on the chosen sheet. Quotation PDFs use the chosen sheet in portrait; A4 stationery is fitted without stretching.
 
-Tax labels follow the project country, for example GST for Australia. The report uses its own project's country even when another document is active. Changing the tax name does not change percentages or prices. A known tax name is not a verified tax-rate preset; Mexico's IVA name alone does not set a rate.
+Tax labels follow the project country, for example GST for Australia. The report uses its own project's country even when another document is active. Changing the tax name does not change percentages or prices.
 
 ## Quantities from a building model (IFC)
 
