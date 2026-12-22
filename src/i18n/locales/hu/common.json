@@ -53,6 +53,7 @@
   "newChapter": "Új fejezet",
   "newBudgetPost": "Új tétel",
   "newMonitorPost": "Új ellenőrző tétel",
+  "newSheetName": "Munkalap {{n}}",
   "newCalculationRule": "Új számítási sor",
   "newTextLine": "Új szövegsor",
   "newBlankLine": "Új üres sor",

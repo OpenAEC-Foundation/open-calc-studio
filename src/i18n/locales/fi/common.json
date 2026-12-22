@@ -53,6 +53,7 @@
   "newChapter": "Uusi luku",
   "newBudgetPost": "Uusi kustannusnimike",
   "newMonitorPost": "Uusi seurantanimike",
+  "newSheetName": "Taulukko {{n}}",
   "newCalculationRule": "Uusi laskentarivi",
   "newTextLine": "Uusi tekstirivi",
   "newBlankLine": "Uusi tyhjä rivi",

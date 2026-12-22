@@ -53,6 +53,7 @@
   "newChapter": "หมวดงานใหม่",
   "newBudgetPost": "รายการงานใหม่",
   "newMonitorPost": "รายการควบคุมใหม่",
+  "newSheetName": "แผ่นงาน {{n}}",
   "newCalculationRule": "บรรทัดคำนวณใหม่",
   "newTextLine": "บรรทัดข้อความใหม่",
   "newBlankLine": "บรรทัดว่างใหม่",

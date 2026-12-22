@@ -53,6 +53,7 @@
   "newChapter": "新建章节",
   "newBudgetPost": "新建清单项",
   "newMonitorPost": "新建监控项",
+  "newSheetName": "工作表{{n}}",
   "newCalculationRule": "新建计算行",
   "newTextLine": "新建文本行",
   "newBlankLine": "新建空行",

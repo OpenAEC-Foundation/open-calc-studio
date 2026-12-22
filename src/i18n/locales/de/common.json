@@ -53,6 +53,7 @@
   "newChapter": "Neuer Titel",
   "newBudgetPost": "Neue Position",
   "newMonitorPost": "Neue Teilleistung",
+  "newSheetName": "Blatt {{n}}",
   "newCalculationRule": "Neue Kalkulationszeile",
   "newTextLine": "Neue Textzeile",
   "newBlankLine": "Neue Leerzeile",

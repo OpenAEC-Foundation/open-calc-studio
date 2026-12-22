@@ -4,6 +4,12 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
 
 ## Nog niet uitgebracht
 
+- **Formules typen in het rekenblad zoals in Excel** (#161, idee van Juan):
+  sleep tijdens het typen van een formule over cellen en het bereik (`A1:C3`)
+  komt in de formule, op de plek van de cursor; de cellen van een bereik
+  worden gemarkeerd. Vergeten sluithaakjes worden bij Enter aangevuld
+  (`=SUM(A1:A3` wordt `=SUM(A1:A3)`). Een nieuw blad heet in de taal van het
+  programma, bijvoorbeeld "Sheet 2" of "Hoja 2".
 - **Andere programma's hebben een sleutel nodig** (#236): een AI-assistent of
   script dat met de open app werkt, moet nu een sleutel laten zien die bij elke
   start nieuw is. De MCP-server zoekt de

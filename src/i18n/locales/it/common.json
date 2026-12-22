@@ -53,6 +53,7 @@
   "newChapter": "Nuovo capitolo",
   "newBudgetPost": "Nuova voce di computo",
   "newMonitorPost": "Nuova voce di controllo",
+  "newSheetName": "Foglio {{n}}",
   "newCalculationRule": "Nuova riga di calcolo",
   "newTextLine": "Nuova riga di testo",
   "newBlankLine": "Nuova riga vuota",

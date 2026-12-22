@@ -53,6 +53,7 @@
   "newChapter": "새 장",
   "newBudgetPost": "새 내역 항목",
   "newMonitorPost": "새 관리 항목",
+  "newSheetName": "시트{{n}}",
   "newCalculationRule": "새 계산 행",
   "newTextLine": "새 텍스트 행",
   "newBlankLine": "새 빈 행",

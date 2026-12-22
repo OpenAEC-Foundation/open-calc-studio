@@ -53,6 +53,7 @@
   "newChapter": "Nowy dział",
   "newBudgetPost": "Nowa pozycja kosztorysowa",
   "newMonitorPost": "Nowa pozycja kontrolna",
+  "newSheetName": "Arkusz {{n}}",
   "newCalculationRule": "Nowy nakład",
   "newTextLine": "Nowy wiersz tekstowy",
   "newBlankLine": "Nowy pusty wiersz",

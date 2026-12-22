@@ -53,6 +53,7 @@
   "newChapter": "新規の章",
   "newBudgetPost": "新規内訳項目",
   "newMonitorPost": "新規管理項目",
+  "newSheetName": "シート{{n}}",
   "newCalculationRule": "新規計算行",
   "newTextLine": "新規テキスト行",
   "newBlankLine": "新規空白行",

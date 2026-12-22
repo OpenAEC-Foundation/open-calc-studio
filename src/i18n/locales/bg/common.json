@@ -53,6 +53,7 @@
   "newChapter": "Нов раздел",
   "newBudgetPost": "Нова позиция от сметката",
   "newMonitorPost": "Нова контролна позиция",
+  "newSheetName": "Лист {{n}}",
   "newCalculationRule": "Нов изчислителен ред",
   "newTextLine": "Нов текстов ред",
   "newBlankLine": "Нов празен ред",

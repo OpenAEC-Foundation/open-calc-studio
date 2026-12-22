@@ -53,6 +53,7 @@
   "newChapter": "Nuevo capítulo",
   "newBudgetPost": "Nueva partida",
   "newMonitorPost": "Nueva partida de control",
+  "newSheetName": "Hoja {{n}}",
   "newCalculationRule": "Nueva línea de cálculo",
   "newTextLine": "Nueva línea de texto",
   "newBlankLine": "Nueva línea en blanco",

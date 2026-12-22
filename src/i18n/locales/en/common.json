@@ -117,6 +117,7 @@
   "newChapter": "New chapter",
   "newBudgetPost": "New estimate item",
   "newMonitorPost": "New monitoring item",
+  "newSheetName": "Sheet {{n}}",
   "newCalculationRule": "New calculation line",
   "newTextLine": "New text line",
   "newBlankLine": "New blank line",

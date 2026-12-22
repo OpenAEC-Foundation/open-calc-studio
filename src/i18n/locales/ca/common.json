@@ -53,6 +53,7 @@
   "newChapter": "Capítol nou",
   "newBudgetPost": "Partida nova",
   "newMonitorPost": "Partida de control nova",
+  "newSheetName": "Full {{n}}",
   "newCalculationRule": "Línia de càlcul nova",
   "newTextLine": "Línia de text nova",
   "newBlankLine": "Línia en blanc nova",

@@ -53,6 +53,7 @@
   "newChapter": "নতুন অধ্যায়",
   "newBudgetPost": "নতুন প্রাক্কলন আইটেম",
   "newMonitorPost": "নতুন পর্যবেক্ষণ আইটেম",
+  "newSheetName": "শিট {{n}}",
   "newCalculationRule": "নতুন গণনা লাইন",
   "newTextLine": "নতুন টেক্সট লাইন",
   "newBlankLine": "নতুন ফাঁকা লাইন",

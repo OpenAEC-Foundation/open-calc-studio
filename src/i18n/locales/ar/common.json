@@ -53,6 +53,7 @@
   "newChapter": "فصل جديد",
   "newBudgetPost": "بند تكلفة جديد",
   "newMonitorPost": "بند متابعة جديد",
+  "newSheetName": "ورقة {{n}}",
   "newCalculationRule": "سطر حسابي جديد",
   "newTextLine": "سطر نصي جديد",
   "newBlankLine": "سطر فارغ جديد",

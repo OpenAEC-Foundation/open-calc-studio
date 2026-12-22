@@ -53,6 +53,7 @@
   "newChapter": "Bab baru",
   "newBudgetPost": "Pos anggaran baru",
   "newMonitorPost": "Pos pengawasan baru",
+  "newSheetName": "Lembar {{n}}",
   "newCalculationRule": "Baris perhitungan baru",
   "newTextLine": "Baris teks baru",
   "newBlankLine": "Baris kosong baru",
