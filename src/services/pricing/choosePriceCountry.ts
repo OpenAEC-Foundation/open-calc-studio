@@ -50,6 +50,11 @@ export function setActiveLibraries(keys: string[]): void {
   changeLibraryChoice({ priceLibraries: [...new Set(keys)] }, uiText('pricing.librariesChange', 'Price libraries of the estimate'), false);
 }
 
+/** Set the country, the libraries or both as one undo step of its own (#236). */
+export function chooseLibraries(priceCountry: string | undefined, keys: string[] | undefined): void {
+  changeLibraryChoice({ priceCountry, priceLibraries: keys && [...new Set(keys)] }, uiText('pricing.librariesChange', 'Price libraries of the estimate'), false);
+}
+
 /** Switch one library on or off for the active estimate; a library switched on goes last. */
 export function toggleLibrary(key: string, on: boolean): void {
   const current = activeLibrariesOf(useAppStore.getState().schedule);

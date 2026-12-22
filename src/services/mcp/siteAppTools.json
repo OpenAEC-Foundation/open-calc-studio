@@ -157,6 +157,38 @@
         "required": ["action"],
         "additionalProperties": false
       }
+    },
+    {
+      "name": "calc_command_list",
+      "description": "What the application can do, as commands with a fixed name such as row.add. Without search: every name and what it does. With search (words in the name, description or parameters): also the parameters. Look here before calc_command_run.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "search": { "type": "string" } },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "calc_command_run",
+      "description": "Run commands from calc_command_list in order. All are checked before the first one runs. When one fails, those before it stay and the error says so. A change of rows is one undo step (edit.undo); project text and spreadsheets are not (sheet.undo). Returns the results in the same order; null means done, with nothing to tell.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "commands": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "command": { "type": "string" },
+                "params": { "type": "object" }
+              },
+              "required": ["command"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["commands"],
+        "additionalProperties": false
+      }
     }
   ]
 }

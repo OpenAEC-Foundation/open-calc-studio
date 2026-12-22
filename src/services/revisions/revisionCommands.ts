@@ -1,7 +1,7 @@
 import { useAppStore } from '@/state/appStore';
 import { aggregateTakeoff, type TakeoffEntry } from '@/services/ifc/ifcTakeoff';
 import { compareIfcRevisions, indexGlobalIds } from './ifcRevisions';
-import { serializeDocument, projectContentKey } from '@/services/file/documentSnapshot';
+import { serializeDocument, proposalContentKey } from '@/services/file/documentSnapshot';
 import { variantItems } from '@/services/grid/variantScope';
 import { effectiveTarieven, recalculateItems } from '@/services/calculation/calculator';
 import { captureQuantityOrigin } from '@/services/quantity/quantityOrigin';
@@ -72,7 +72,7 @@ export function revisionCommand(action: string, p: Record<string, unknown>): unk
     for (const [id, proposal] of proposals) if (Date.now() - proposal.created > 30 * 60_000) proposals.delete(id);
     if (proposals.size >= 16) proposals.delete(proposals.keys().next().value!);
     const proposalId = crypto.randomUUID(), preview = { proposalId, differences: compareIfcRevisions(old, next), rows };
-    proposals.set(proposalId, { documentId: doc.id, base: projectContentKey(serializeDocument(s, doc)), oldModelId: old.id, nextModelId: next.id, created: Date.now(), preview });
+    proposals.set(proposalId, { documentId: doc.id, base: proposalContentKey(serializeDocument(s, doc)), oldModelId: old.id, nextModelId: next.id, created: Date.now(), preview });
     return preview;
   }
   if (typeof p.proposalId !== 'string') throw Error('proposalId is required.');
@@ -80,7 +80,7 @@ export function revisionCommand(action: string, p: Record<string, unknown>): unk
   if (!proposal) throw Error('Unknown revision proposal.');
   if (action === 'discard') { proposals.delete(p.proposalId); return { discarded: true }; }
   if (action !== 'apply') throw Error('Unknown revision action.');
-  if (proposal.documentId !== doc.id || Date.now() - proposal.created > 30 * 60_000 || projectContentKey(serializeDocument(s, doc)) !== proposal.base) throw Error('The estimate changed or the proposal expired. Compare again.');
+  if (proposal.documentId !== doc.id || Date.now() - proposal.created > 30 * 60_000 || proposalContentKey(serializeDocument(s, doc)) !== proposal.base) throw Error('The estimate changed or the proposal expired. Compare again.');
   if (!Array.isArray(p.itemIds) || !p.itemIds.length || p.itemIds.some(id => typeof id !== 'string')) throw Error('Select estimate rows.');
   const selected = new Set(p.itemIds as string[]), rows = new Map(proposal.preview.rows.map(row => [row.itemId, row]));
   for (const id of selected) if (rows.get(id)?.status !== 'changed' || !rows.get(id)?.entry) throw Error('Only compatible reviewed changes may be applied.');

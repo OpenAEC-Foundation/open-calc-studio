@@ -144,7 +144,7 @@ export interface CostItemsSlice {
 }
 
 /** Find the insert index after the given item's subtree, or at end of parent's children */
-function findInsertIndex(items: CostItem[], parentId: string | null, afterItemId?: string): number {
+export function findInsertIndex(items: CostItem[], parentId: string | null, afterItemId?: string): number {
   if (afterItemId) {
     const afterIdx = items.findIndex((i) => i.id === afterItemId);
     if (afterIdx >= 0) {
@@ -176,12 +176,12 @@ function findInsertIndex(items: CostItem[], parentId: string | null, afterItemId
  * Een nieuwe rij hoort bij de variant van zijn ouder (knownbug 163); zonder
  * ouder, of onder een ouder zonder variant, krijgt hij er geen.
  */
-function withParentBranch(item: CostItem, items: CostItem[]): CostItem {
+export function withParentBranch(item: CostItem, items: CostItem[]): CostItem {
   const branchId = item.parentId ? items.find((i) => i.id === item.parentId)?.branchId : undefined;
   return branchId ? { ...item, branchId } : item;
 }
 
-function createDefaultItem(parentId: string | null, sortOrder: number, depth: number, rowType: RowType = 'begrotingspost'): CostItem {
+export function createDefaultItem(parentId: string | null, sortOrder: number, depth: number, rowType: RowType = 'begrotingspost'): CostItem {
   return {
     id: generateId(),
     parentId,
@@ -314,6 +314,45 @@ function applyFieldUpdate(item: any, field: string, value: ItemFieldValue, s: an
       if (!updated.resourceType) updated.resourceType = 'arbeid';
     }
     return updated;
+}
+
+export interface ItemPatch { id: string; field: string; value: ItemFieldValue }
+
+/**
+ * De rijen na deze wijzigingen, in één keer doorgerekend; `null` als geen rij veranderde.
+ * De store en de opdrachten (src/commands) wijzigen rijen zo volgens dezelfde regels.
+ */
+export function patchedItems(
+  s: { items: CostItem[]; schedule?: CostSchedule; [key: string]: unknown }, patches: ItemPatch[],
+): CostItem[] | null {
+  const historyUser = getCachedOsUsername();
+  const historyNow = Date.now();
+  // Per rij de wijzigingen in volgorde, zoals losse updateItem-aanroepen.
+  const byId = new Map<string, ItemPatch[]>();
+  for (const patch of patches) {
+    const list = byId.get(patch.id);
+    if (list) list.push(patch); else byId.set(patch.id, [patch]);
+  }
+  const edited = new Set<string>();
+  const next = s.items.map((item) => {
+    const list = byId.get(item.id);
+    if (!list) return item;
+    let updated = item;
+    for (const { field, value } of list) {
+      if (field === 'verrekenbaar' && updated.rowType !== 'chapter') continue;
+      updated = applyFieldUpdate(updated, field, value, s, historyUser, historyNow);
+    }
+    if (updated !== item) edited.add(item.id);
+    return updated;
+  });
+  if (edited.size === 0) return null;
+  // Eén herberekening voor alle rijen samen (knownbug 224).
+  return withReferenceHistory(s.items, recalculateItems(
+    next,
+    effectiveTarieven(s.schedule),
+    s.schedule?.priceRounding,
+    s.schedule?.measurementDecimals,
+  ), null, historyUser, historyNow, (item) => postHasReferences(item) && !edited.has(item.id));
 }
 
 // De rijenlijst wordt per wijziging tientallen keren gevraagd (lint, paneel,
@@ -623,38 +662,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
 
   updateItems: (patches) => {
     if (patches.length === 0) return;
-    const historyUser = getCachedOsUsername();
-    const historyNow = Date.now();
-    set((s: any) => {
-      // Per rij de wijzigingen in volgorde, zoals losse updateItem-aanroepen.
-      const byId = new Map<string, { field: string; value: ItemFieldValue }[]>();
-      for (const patch of patches) {
-        const list = byId.get(patch.id);
-        if (list) list.push(patch); else byId.set(patch.id, [patch]);
-      }
-      const edited = new Set<string>();
-      const next = s.items.map((item: any) => {
-        const list = byId.get(item.id);
-        if (!list) return item;
-        let updated = item;
-        for (const { field, value } of list) {
-          if (field === 'verrekenbaar' && updated.rowType !== 'chapter') continue;
-          updated = applyFieldUpdate(updated, field, value, s, historyUser, historyNow);
-        }
-        if (updated !== item) edited.add(item.id);
-        return updated;
-      });
-      if (edited.size === 0) return {};
-      return {
-        // Eén herberekening voor alle rijen samen (knownbug 224).
-        items: withReferenceHistory(s.items, recalculateItems(
-          next,
-          effectiveTarieven(s.schedule),
-          s.schedule?.priceRounding,
-          s.schedule?.measurementDecimals,
-        ), null, historyUser, historyNow, (item) => postHasReferences(item) && !edited.has(item.id)),
-      };
-    });
+    set((s: any) => { const items = patchedItems(s, patches); return items ? { items } : {}; });
     markModified();
   },
 
