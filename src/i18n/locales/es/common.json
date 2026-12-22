@@ -573,7 +573,7 @@
     "lessWork": "Obra deductiva",
     "moreWorkHint": "Se añade obra, por ejemplo una ventana más.",
     "lessWorkHint": "Se suprime obra, por ejemplo un tabique.",
-    "variationsRule": "La modificación cuenta en cuanto indique la fecha en que el cliente la aprobó.",
+    "variationsRule": "Marque la modificación en cuanto el cliente la haya aprobado. Solo entonces cuenta.",
     "lessWorkPoint": "Para la obra deductiva, elija en «Obra en el presupuesto» qué se suprime. Así se descuenta una sola vez.",
     "variationWork": "Obra en el presupuesto",
     "variationAtOnce": "ninguna, importe de una sola vez",
@@ -594,7 +594,11 @@
     "moreWorkPoint": "¿La obra adicional también está en el presupuesto? Póngala allí en un capítulo propio y elíjalo en «Obra en el presupuesto». Si no, cuenta dos veces.",
     "deviationsHelp": "¿Ha acordado con el cliente obra adicional o deductiva? Añádala entonces aquí.",
     "milestoneChapterHint": "Elija un capítulo para ver aquí el avance de esa obra.",
-    "linesSum": "Total, la medición de esta certificación"
+    "linesSum": "Total, la medición de esta certificación",
+    "milestones": "Hitos",
+    "reachedIn": "Alcanzado",
+    "agreed": "Aprobadas",
+    "calculation": "Cálculo"
   },
   "reportLogo": {
     "title": "Logotipo del informe",

@@ -573,7 +573,7 @@
     "lessWork": "Eksilen iş",
     "moreWorkHint": "İş eklenir, örneğin fazladan bir pencere.",
     "lessWorkHint": "İş çıkarılır, örneğin bir bölme duvar.",
-    "variationsRule": "İşverenin onay verdiği tarihi girdiğinizde sayılır.",
+    "variationsRule": "İşveren onay verir vermez işaretleyin. Ancak o zaman sayılır.",
     "lessWorkPoint": "Eksilen işte, “Keşifteki iş” altında hangi işin çıkarıldığını seçin. Böylece tam bir kez düşülür.",
     "variationWork": "Keşifteki iş",
     "variationAtOnce": "yok, tutar tek seferde",
@@ -594,7 +594,11 @@
     "moreWorkPoint": "Ek iş keşifte de var mı? Orada ayrı bir bölüme koyun ve o bölümü “Keşifteki iş” altında seçin. Aksi takdirde iki kez sayılır.",
     "deviationsHelp": "İşverenle ek veya eksilen iş konusunda anlaştınız mı? O zaman buraya ekleyin.",
     "milestoneChapterHint": "O işin ne kadar ilerlediğini burada görmek için bir bölüm seçin.",
-    "linesSum": "Toplam, bu hakedişin miktarı"
+    "linesSum": "Toplam, bu hakedişin miktarı",
+    "milestones": "Kilometre taşları",
+    "reachedIn": "Ulaşıldı",
+    "agreed": "Anlaşılan",
+    "calculation": "Hesaplama"
   },
   "reportLogo": {
     "title": "Rapor logosu",

@@ -573,7 +573,7 @@
     "lessWork": "减少工程",
     "moreWorkHint": "增加工程内容，例如多一扇窗。",
     "lessWorkHint": "取消工程内容，例如一道隔墙。",
-    "variationsRule": "填写客户确认日期后即计入。",
+    "variationsRule": "客户确认后请勾选，勾选后才计入。",
     "lessWorkPoint": "对于减少工程，请在“估算中的工程”下选择取消哪项工程，这样金额只会扣减一次。",
     "variationWork": "估算中的工程",
     "variationAtOnce": "无，金额一次计入",
@@ -594,7 +594,11 @@
     "moreWorkPoint": "增加工程是否也在估算中？请在估算中将其放入单独的章节，并在“估算中的工程”下选择该章节，否则会重复计算。",
     "deviationsHelp": "是否已与客户商定增加或减少工程？如有，请在此添加。",
     "milestoneChapterHint": "选择一个章节，即可在此查看该工程的进展。",
-    "linesSum": "合计，即本期工程量"
+    "linesSum": "合计，即本期工程量",
+    "milestones": "里程碑",
+    "reachedIn": "达成",
+    "agreed": "已确认",
+    "calculation": "计算"
   },
   "reportLogo": {
     "title": "报表标识",

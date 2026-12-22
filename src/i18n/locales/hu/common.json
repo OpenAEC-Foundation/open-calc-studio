@@ -573,7 +573,7 @@
     "lessWork": "Elmaradó munka",
     "moreWorkHint": "Új munka jön hozzá, például egy plusz ablak.",
     "lessWorkHint": "Munka marad el, például egy válaszfal.",
-    "variationsRule": "Akkor számít, ha megadja a dátumot, amikor a megrendelő elfogadta.",
+    "variationsRule": "Jelölje be, amint a megrendelő elfogadta. Csak akkor számít.",
     "lessWorkPoint": "Elmaradó munkánál a „Munka a költségvetésben” mezőben válassza ki, melyik munka marad el. Így pontosan egyszer kerül levonásra.",
     "variationWork": "Munka a költségvetésben",
     "variationAtOnce": "nincs, összeg egyben",
@@ -594,7 +594,11 @@
     "moreWorkPoint": "A pótmunka a költségvetésben is szerepel? Tegye ott külön fejezetbe, és válassza ki azt a „Munka a költségvetésben” mezőben. Különben kétszer számít.",
     "deviationsHelp": "Megállapodott a megrendelővel pót- vagy elmaradó munkáról? Akkor adja hozzá itt.",
     "milestoneChapterHint": "Válasszon fejezetet, és itt látja, hol tart az a munka.",
-    "linesSum": "Összeg, e részszámla mennyisége"
+    "linesSum": "Összeg, e részszámla mennyisége",
+    "milestones": "Mérföldkövek",
+    "reachedIn": "Elérve",
+    "agreed": "Elfogadva",
+    "calculation": "Számítás"
   },
   "reportLogo": {
     "title": "Jelentés logója",

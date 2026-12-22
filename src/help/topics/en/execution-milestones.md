@@ -18,13 +18,13 @@ The milestones apply to the whole project. When other terms are still open, the 
 
 ## A milestone is reached
 
-Open the term the milestone was reached in and tick it. The amounts in the panel follow at once. A milestone belongs to one term at most: in the other terms, the line below it says which.
+Open the term the milestone was reached in and tick it. The amount follows at once. A milestone belongs to one term at most: the column **Reached** says which.
 
 ## A milestone that belongs to a chapter
 
-Click the arrow behind the milestone and choose a chapter of the estimate under **Belongs to**. Below the name you then see how far that chapter is after the term you have open. The app never ticks a milestone by itself.
+Click the arrow in front of the milestone and choose a chapter of the estimate under **Belongs to**. Below it you then see how far that chapter is after the term you have open. The app never ticks a milestone by itself.
 
-Leave a milestone that does not go with one chapter, such as "on signing" or "wind and watertight", on **none**. **Remove milestone** is behind the same arrow.
+Leave a milestone that does not go with one chapter, such as "on signing" or "wind and watertight", on **none**. **Remove milestone** is under the same arrow.
 
 ## What the payment certificate does
 

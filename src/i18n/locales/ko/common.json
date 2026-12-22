@@ -573,7 +573,7 @@
     "lessWork": "감액 공사",
     "moreWorkHint": "공사가 추가됩니다. 예: 창문 추가.",
     "lessWorkHint": "공사가 빠집니다. 예: 칸막이벽.",
-    "variationsRule": "발주자가 합의한 날짜를 입력하면 집계됩니다.",
+    "variationsRule": "발주자가 합의하면 체크하세요. 그때부터 집계됩니다.",
     "lessWorkPoint": "감액 공사는 “견적 내 공사”에서 빠지는 공사를 선택하세요. 그러면 금액이 정확히 한 번만 공제됩니다.",
     "variationWork": "견적 내 공사",
     "variationAtOnce": "없음, 금액 일괄 반영",
@@ -594,7 +594,11 @@
     "moreWorkPoint": "추가 공사가 견적에도 있나요? 견적에서 별도의 장으로 나누고 “견적 내 공사”에서 그 장을 선택하세요. 그러지 않으면 두 번 계산됩니다.",
     "deviationsHelp": "발주자와 추가 공사나 감액 공사를 합의했나요? 그렇다면 여기에 추가하세요.",
     "milestoneChapterHint": "장을 선택하면 해당 공사가 얼마나 진행되었는지 여기에 표시됩니다.",
-    "linesSum": "합계, 이번 기성의 수량"
+    "linesSum": "합계, 이번 기성의 수량",
+    "milestones": "마일스톤",
+    "reachedIn": "달성",
+    "agreed": "합의됨",
+    "calculation": "계산"
   },
   "reportLogo": {
     "title": "보고서 로고",

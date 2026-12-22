@@ -573,7 +573,7 @@
     "lessWork": "Kerja kurang",
     "moreWorkHint": "Ada kerja yang ditambah, contohnya satu tingkap tambahan.",
     "lessWorkHint": "Ada kerja yang digugurkan, contohnya dinding sekat.",
-    "variationsRule": "Dikira sebaik sahaja anda mengisi tarikh persetujuan klien.",
+    "variationsRule": "Tandakan sebaik sahaja klien bersetuju. Hanya selepas itu ia dikira.",
     "lessWorkPoint": "Untuk kerja kurang, pilih di “Kerja dalam anggaran” kerja mana yang digugurkan. Amaunnya kemudian ditolak sekali sahaja.",
     "variationWork": "Kerja dalam anggaran",
     "variationAtOnce": "tiada, amaun sekali gus",
@@ -594,7 +594,11 @@
     "moreWorkPoint": "Adakah kerja tambah itu juga ada dalam anggaran? Letakkannya di sana dalam bab tersendiri dan pilih bab itu di “Kerja dalam anggaran”. Jika tidak, ia dikira dua kali.",
     "deviationsHelp": "Adakah anda telah bersetuju dengan klien tentang kerja tambah atau kurang? Jika ya, tambahkannya di sini.",
     "milestoneChapterHint": "Pilih bab untuk melihat di sini sejauh mana kerja itu.",
-    "linesSum": "Jumlah, kuantiti bayaran ini"
+    "linesSum": "Jumlah, kuantiti bayaran ini",
+    "milestones": "Tonggak",
+    "reachedIn": "Dicapai",
+    "agreed": "Dipersetujui",
+    "calculation": "Pengiraan"
   },
   "reportLogo": {
     "title": "Logo laporan",

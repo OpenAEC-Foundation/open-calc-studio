@@ -69,9 +69,9 @@ export function paymentCertificateLines(certificate: PaymentCertificate, ctx: Pi
   return lines;
 }
 
-/** Whether the figures are final: the day the term was locked, or that it is still open. */
-export function paymentCertificateNote(certificate: PaymentCertificate, ctx: ReportContext): string {
-  return certificate.lockedDate ? ctx.t('certificate.lockedOn', { date: dateText(certificate.lockedDate, ctx.intlLocale) }) : ctx.t('certificate.provisional');
+/** Of an open term, that the amounts may still change; null for a locked one: locking means nothing to the client, no note is final. */
+export function paymentCertificateNote(certificate: PaymentCertificate, ctx: ReportContext): string | null {
+  return certificate.lockedDate ? null : ctx.t('certificate.provisional');
 }
 
 /** With a milestone schedule: which milestones this term reached; null when the term follows the measured work. */
@@ -107,7 +107,8 @@ export function paymentCertificateRowsHtml(certificate: PaymentCertificate | nul
     html += `<tr${line.strong ? ' class="certificate-strong"' : ''}><td class="desc">${escapeHtml(line.label)}</td>`
       + `<td class="number">${escapeHtml(line.share)}</td><td class="number">${amount.format(line.amount)}</td></tr>`;
   }
-  html += `<tr class="progress-note"><td colspan="${COLS}" class="desc">${escapeHtml(paymentCertificateNote(certificate, ctx))}</td></tr>`;
+  const note = paymentCertificateNote(certificate, ctx);
+  if (note) html += `<tr class="progress-note"><td colspan="${COLS}" class="desc">${escapeHtml(note)}</td></tr>`;
   const milestones = paymentCertificateMilestones(certificate, ctx);
   if (milestones) html += `<tr class="progress-note"><td colspan="${COLS}" class="desc">${escapeHtml(milestones)}</td></tr>`;
   if (certificate.missing > 0) {

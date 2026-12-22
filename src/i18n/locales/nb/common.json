@@ -573,7 +573,7 @@
     "lessWork": "Fradragsarbeid",
     "moreWorkHint": "Det kommer arbeid i tillegg, for eksempel et ekstra vindu.",
     "lessWorkHint": "Arbeid utgår, for eksempel en innervegg.",
-    "variationsRule": "Endringen teller med så snart du fyller inn datoen da byggherren godtok den.",
+    "variationsRule": "Kryss av så snart byggherren har godtatt endringen. Først da teller den med.",
     "lessWorkPoint": "Ved fradragsarbeid velger du under «Arbeid i kalkylen» hva som utgår. Da trekkes det fra nøyaktig én gang.",
     "variationWork": "Arbeid i kalkylen",
     "variationAtOnce": "ingen, beløpet på én gang",
@@ -594,7 +594,11 @@
     "moreWorkPoint": "Står tilleggsarbeidet også i kalkylen? Legg det der i et eget kapittel, og velg kapittelet under «Arbeid i kalkylen». Ellers teller det dobbelt.",
     "deviationsHelp": "Har du avtalt tilleggs- eller fradragsarbeid med byggherren? Legg det da til her.",
     "milestoneChapterHint": "Velg et kapittel for å se her hvor langt arbeidet er kommet.",
-    "linesSum": "Sum, mengden i dette avdraget"
+    "linesSum": "Sum, mengden i dette avdraget",
+    "milestones": "Milepæler",
+    "reachedIn": "Nådd",
+    "agreed": "Avtalt",
+    "calculation": "Beregning"
   },
   "reportLogo": {
     "title": "Rapportlogo",

@@ -573,7 +573,7 @@
     "lessWork": "Avgående arbete",
     "moreWorkHint": "Arbete tillkommer, till exempel ett extra fönster.",
     "lessWorkHint": "Arbete utgår, till exempel en innervägg.",
-    "variationsRule": "Det räknas så snart du fyller i datumet då beställaren godkände det.",
+    "variationsRule": "Bocka för så snart beställaren har godkänt det. Först då räknas det.",
     "lessWorkPoint": "Vid avgående arbete väljer du under ”Arbete i kalkylen” vad som utgår. Då dras det av exakt en gång.",
     "variationWork": "Arbete i kalkylen",
     "variationAtOnce": "inget, beloppet på en gång",
@@ -594,7 +594,11 @@
     "moreWorkPoint": "Finns tilläggsarbetet också i kalkylen? Lägg det där i ett eget kapitel och välj kapitlet under ”Arbete i kalkylen”. Annars räknas det dubbelt.",
     "deviationsHelp": "Har du kommit överens med beställaren om tilläggsarbete eller avgående arbete? Lägg då till det här.",
     "milestoneChapterHint": "Välj ett kapitel för att här se hur långt det arbetet har kommit.",
-    "linesSum": "Summa, mängden i denna delbetalning"
+    "linesSum": "Summa, mängden i denna delbetalning",
+    "milestones": "Milstolpar",
+    "reachedIn": "Uppnådd",
+    "agreed": "Överenskommet",
+    "calculation": "Beräkning"
   },
   "reportLogo": {
     "title": "Rapportlogotyp",

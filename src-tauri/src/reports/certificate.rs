@@ -196,15 +196,13 @@ pub(crate) fn lines(request: &ReportRequest, certificate: &PaymentCertificate) -
     out
 }
 
-/// Of de cijfers vaststaan: de dag van vastzetten, of dat de termijn nog open staat.
-pub(crate) fn note(request: &ReportRequest, certificate: &PaymentCertificate) -> String {
-    match certificate.locked_date.as_deref().filter(|s| !s.is_empty()) {
-        Some(iso) => {
-            let date = request.number_format.date(iso);
-            request.lbl_fmt("certificate.lockedOn", "Vastgezet op {{date}}.", &[("date", &date)])
-        }
-        None => request.lbl("certificate.provisional", "Voorlopig: deze termijn is nog niet vastgezet.").to_string(),
+/// Bij een open termijn: dat de bedragen nog kunnen wijzigen. `None` als hij vastgezet is: dat
+/// zegt de opdrachtgever niets, zonder melding is de staat definitief.
+pub(crate) fn note(request: &ReportRequest, certificate: &PaymentCertificate) -> Option<String> {
+    if certificate.locked_date.as_deref().is_some_and(|s| !s.is_empty()) {
+        return None;
     }
+    Some(request.lbl("certificate.provisional", "Voorlopig, bedragen kunnen nog wijzigen.").to_string())
 }
 
 /// Posten die uit de begroting zijn gevallen tellen niet mee: dezelfde regel als op de stand van het werk.
@@ -298,8 +296,10 @@ pub(crate) fn push_flowables(
         rows.push(vec![label, share, nf.number(progress::tidy(amount), 2)]);
         overrides.push(if strong { Some(RowOverride { top_rule: true, ..progress::bold() }) } else { None });
     }
-    rows.push(vec![note(request, certificate), String::new(), String::new()]);
-    overrides.push(Some(progress::italic()));
+    if let Some(text) = note(request, certificate) {
+        rows.push(vec![text, String::new(), String::new()]);
+        overrides.push(Some(progress::italic()));
+    }
     if let Some(text) = milestones_note(request, certificate) {
         rows.push(vec![text, String::new(), String::new()]);
         overrides.push(Some(progress::italic()));
@@ -399,7 +399,7 @@ mod tests {
         let strong: Vec<bool> = all.iter().map(|l| l.3).collect();
         assert_eq!(strong, vec![false, false, false, true, false, false, true, false, true]);
         assert_eq!(term_line(&req, cert), "Termijn 2 · t/m 30-11-2026");
-        assert_eq!(note(&req, cert), "Voorlopig: deze termijn is nog niet vastgezet.");
+        assert_eq!(note(&req, cert).as_deref(), Some("Voorlopig, bedragen kunnen nog wijzigen."));
         assert_eq!(missing_note(&req, cert), None);
         assert_eq!(milestones_note(&req, cert), None);
         assert!(cert.signing.is_none());
@@ -489,7 +489,7 @@ mod tests {
         let all = lines(&req, cert);
         assert_eq!(all.len(), 5);
         assert_eq!(all[4].0, "Te betalen excl. BTW");
-        assert_eq!(note(&req, cert), "Vastgezet op 01-12-2026.");
+        assert_eq!(note(&req, cert), None);
     }
 
     #[test]

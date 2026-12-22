@@ -575,7 +575,7 @@
     "lessWork": "Méněpráce",
     "moreWorkHint": "Práce přibývají, například okno navíc.",
     "lessWorkHint": "Práce odpadají, například příčka.",
-    "variationsRule": "Počítá se, jakmile vyplníte datum, kdy to objednatel odsouhlasil.",
+    "variationsRule": "Zaškrtněte, jakmile to objednatel odsouhlasí. Teprve pak se počítá.",
     "lessWorkPoint": "U méněprací vyberte v poli „Práce v rozpočtu“, které práce odpadají. Odečtou se pak právě jednou.",
     "variationWork": "Práce v rozpočtu",
     "variationAtOnce": "žádné, částka najednou",
@@ -596,7 +596,11 @@
     "moreWorkPoint": "Jsou vícepráce i v rozpočtu? Dejte je tam do samostatné kapitoly a tu vyberte v poli „Práce v rozpočtu“. Jinak se započítají dvakrát.",
     "deviationsHelp": "Dohodli jste s objednatelem vícepráce nebo méněpráce? Pak je přidejte sem.",
     "milestoneChapterHint": "Vyberte kapitolu a uvidíte zde, jak daleko tyto práce jsou.",
-    "linesSum": "Součet, množství této fakturace"
+    "linesSum": "Součet, množství této fakturace",
+    "milestones": "Milníky",
+    "reachedIn": "Dosažen",
+    "agreed": "Odsouhlaseno",
+    "calculation": "Výpočet"
   },
   "reportLogo": {
     "title": "Logo v sestavě",

@@ -637,7 +637,7 @@
     "lessWork": "Omitted work",
     "moreWorkHint": "Work is added, for example an extra window.",
     "lessWorkHint": "Work is dropped, for example a partition wall.",
-    "variationsRule": "It counts once you fill in the date the client agreed.",
+    "variationsRule": "Tick it once the client has agreed. Only then does it count.",
     "lessWorkPoint": "For omitted work, choose under Work in estimate which work is dropped. It then comes off exactly once.",
     "variationWork": "Work in estimate",
     "variationAtOnce": "none, amount at once",
@@ -658,7 +658,11 @@
     "moreWorkPoint": "Is the extra work in the estimate too? Put it in a chapter of its own there and choose that under Work in estimate. Otherwise it counts twice.",
     "deviationsHelp": "Did you agree extra or omitted work with the client? Then add it here.",
     "linesSum": "Sum, the quantity of this term",
-    "milestoneChapterHint": "Choose a chapter to see here how far that work is."
+    "milestoneChapterHint": "Choose a chapter to see here how far that work is.",
+    "milestones": "Milestones",
+    "reachedIn": "Reached",
+    "agreed": "Agreed",
+    "calculation": "Calculation"
   },
   "reportLogo": {
     "title": "Report logo",

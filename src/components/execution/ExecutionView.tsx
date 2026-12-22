@@ -15,14 +15,14 @@ import {
   updateTerm, valueBefore, visibleRows,
   type ChapterProgress, type ExecutionAmounts, type ExecutionChapterRow, type ExecutionPostRow, type ExecutionRow, type ExecutionStatement, type PostFilter, type TermsOverview,
 } from '@/services/execution/executionStatement';
-import { contractDeviations, contractLevel, orderAmount, postsInChapters, setVariations, type ContractLevel } from '@/services/execution/variations';
+import { contractDeviations, contractLevel, postsInChapters, setVariations, type ContractLevel } from '@/services/execution/variations';
 import { localIsoDate, parseLocalIsoDate } from '@/utils/localDate';
 import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
 import type { ExecutionData, ExecutionTerm, MeasurementLine, VariationOrder } from '@/types/costModel';
 import { uiText } from '@/i18n/uiText';
 import { historyKey, isSaveKey, moveInColumn, onChoiceKeys, stepHistory } from './entryKeys';
-import { TermPanel, type WaitingOrders } from './TermPanel';
-import { VariationsTable } from './VariationsTable';
+import { TermPanel } from './TermPanel';
+import { VariationsList } from './VariationsList';
 import { TermLinesRow } from './TermLinesRow';
 import './execution.css';
 
@@ -512,8 +512,10 @@ export const ExecutionView: React.FC = () => {
   // The first term has nothing before it, so its table leaves that column out.
   const showPrevious = !!term && execution.terms.indexOf(term) > 0;
 
-  /** One term to fill in, all terms next to each other to read, or the variation orders. */
-  const [mode, setMode] = useState<'entry' | 'terms' | 'variations'>('entry');
+  /** One term to fill in, or all terms next to each other to read. */
+  const [mode, setMode] = useState<'entry' | 'terms'>('entry');
+  /** Goes up when the variation orders are asked for: the panel then brings them into view. */
+  const [showOrders, setShowOrders] = useState(0);
   // Name and period of a term are set once; they sit in a small panel under the tab of the term.
   const [editing, setEditing] = useState(false);
   const viewRef = useRef<HTMLDivElement>(null);
@@ -580,10 +582,10 @@ export const ExecutionView: React.FC = () => {
   const overviewMarks = useMemo(() => (overview ? orderMarks(execution.variations ?? [], overview.level, overview.rows, markNote) : NO_MARKS), [execution.variations, overview, markNote]);
   // The orders stand as they are now: on the estimate of today, every agreed order counted, also when the latest term is locked.
   const now = useMemo(() => {
-    if (mode !== 'variations') return null;
+    if (mode !== 'entry' || !termId || isFrozen(execution, termId)) return null;
     const live = buildExecutionStatement(items, execution, null);
     return { statement: live, level: contractLevel(execution, null, live, todaySum, estimated) };
-  }, [mode, items, execution, todaySum, estimated]);
+  }, [mode, termId, items, execution, todaySum, estimated]);
   /** The level with another list of orders: a chapter that becomes an order leaves the contract work, and the factor moves. */
   const levelFor = useCallback((orders: VariationOrder[]) => (now ? contractLevel({ ...execution, variations: orders }, null, now.statement, todaySum, estimated) : level),
     [now, execution, todaySum, estimated, level]);
@@ -748,7 +750,7 @@ export const ExecutionView: React.FC = () => {
 
   const detailsLabel = t('execution.termDetails');
   // Without a term the overview is what is open: it says what a term is.
-  const overviewOpen = mode === 'terms' || (!term && mode === 'entry');
+  const overviewOpen = mode === 'terms' || !term;
   // The terms are the tabs of the table; the first tab puts them all next to each other.
   const tabs = (
     <div className="exec-tabs">
@@ -776,16 +778,14 @@ export const ExecutionView: React.FC = () => {
             </button>
           );
         })}
-        {/* Variation orders are no term: they come after them, behind the button for a new one. */}
-        <button type="button" role="tab" className="exec-tab exec-tab--after" data-tab="variations" aria-selected={mode === 'variations'} tabIndex={mode === 'variations' ? 0 : -1} onClick={() => { setMode('variations'); setEditing(false); }}>
-          <span className="exec-tab-name">{t('execution.variations')}</span>
-        </button>
       </div>
       <button type="button" className="exec-tab exec-tab-new" onClick={newTerm}>{t('execution.addTerm')}</button>
     </div>
   );
-  const variations = mode === 'variations' && now && (
-    <VariationsTable execution={execution} numbers={numbers} statement={now.statement} level={now.level} levelFor={levelFor} money={moneyKeepZero}
+  // The orders stand as they are now; a term that can no longer change shows the ones it counted.
+  const hasOrders = !frozen || level.counted.length > 0;
+  const orders = mode === 'entry' && term && hasOrders && (
+    <VariationsList execution={execution} at={execution.terms.indexOf(term)} frozen={frozen} counted={level.counted} numbers={numbers} statement={now?.statement ?? statement} level={now?.level ?? level} levelFor={levelFor} money={moneyKeepZero}
       onVariations={(next) => commitExecution(setVariations(storedExecution(), next))} />
   );
 
@@ -793,12 +793,10 @@ export const ExecutionView: React.FC = () => {
     return (
       <div className="exec-view" ref={viewRef} onKeyDown={onChoiceKeys}>
         {tabs}
-        {variations || (
-          <div className="oa-empty exec-empty">
-            <p>{t('execution.intro')}</p>
-            <button className="oa-button oa-button--primary" onClick={newTerm}>{t('execution.addTerm')}</button>
-          </div>
-        )}
+        <div className="oa-empty exec-empty">
+          <p>{t('execution.intro')}</p>
+          <button className="oa-button oa-button--primary" onClick={newTerm}>{t('execution.addTerm')}</button>
+        </div>
       </div>
     );
   }
@@ -811,18 +809,9 @@ export const ExecutionView: React.FC = () => {
   // More done than agreed bills more than the sum after changes; with milestones the certificate counts those instead.
   const milestoneBasis = termMilestones(execution, termId);
   const overContract = level.sumAfter > 0 && level.toDate - level.sumAfter > 0.005 && !milestoneBasis;
-  // The orders that change nothing in this term yet: not agreed, or agreed after it.
-  const waiting = (agreed: boolean): WaitingOrders => {
-    const list = (execution.variations ?? []).filter(order => !!order.approvedOn === agreed && !level.counted.includes(order.id));
-    return {
-      names: list.map(order => order.number.trim() || order.description.trim()).filter(Boolean).join(', '),
-      amount: list.reduce((sum, order) => sum + orderAmount(order, statement.rows, level.factor, execution.variations), 0),
-    };
-  };
   // With milestones the table still decides about extra work with a chapter of its own.
   const paidByTable = (execution.variations ?? []).filter(order => order.chapterId && level.counted.includes(order.id)).map(order => order.number.trim() || order.description.trim()).filter(Boolean).join(', ');
   const deviationCount = frozen ? 0 : contractDeviations(execution, statement).length;
-  const openVariations = () => { setMode('variations'); setEditing(false); };
   /** The report of this term; it follows the term picked here. */
   const openCertificate = () => {
     const state = useAppStore.getState();
@@ -905,13 +894,13 @@ export const ExecutionView: React.FC = () => {
           {deviationCount > 0 && (
             <p>
               {t('execution.deviations', { count: deviationCount })}
-              <button type="button" className="oa-button oa-button--quiet oa-button--compact" onClick={openVariations}>{t('execution.variations')}</button>
+              <button type="button" className="oa-button oa-button--quiet oa-button--compact" onClick={() => setShowOrders(count => count + 1)}>{t('execution.variations')}</button>
             </p>
           )}
         </div>
       )}
 
-      {variations ? variations : !posts ? <p className="oa-empty exec-empty">{t('execution.noPosts')}</p> : mode === 'terms' && overview ? (
+      {!posts ? <p className="oa-empty exec-empty">{t('execution.noPosts')}</p> : mode === 'terms' && overview ? (
         <TermsTable overview={overview} terms={execution.terms} numbers={numbers} collapsed={collapsed} marks={overviewMarks}
           money={money} moneyKeepZero={moneyKeepZero} termTitle={termLabel} collapseAll={collapseButton} onToggle={onToggle} onPick={pick} />
       ) : (
@@ -996,7 +985,7 @@ export const ExecutionView: React.FC = () => {
         </div>
         {certificate && (
           <TermPanel key={term.id} execution={execution} term={term} title={t('execution.term', { number: termNumber })} subtitle={periodAndName(term)} numbers={numbers} certificate={certificate} chapters={chapters} contractSum={level.contractSum} estimated={estimated}
-            pending={waiting(false)} later={waiting(true)} paidByTable={paidByTable} blocked={locked ? (unlockable ? '' : t('execution.unlockLaterFirst')) : frozen ? t('execution.unlockLaterFirst') : ''} money={moneyKeepZero}
+            agreed={level.variations} orders={orders || null} showOrders={showOrders} paidByTable={paidByTable} blocked={locked ? (unlockable ? '' : t('execution.unlockLaterFirst')) : frozen ? t('execution.unlockLaterFirst') : ''} money={moneyKeepZero}
             onMilestones={(milestones) => commitExecution(setMilestones(storedExecution(), milestones))}
             onReach={(milestoneId, reached) => commitExecution(reachMilestone(storedExecution(), milestoneId, reached ? term.id : null))}
             onPayBy={payBy} onOpenCertificate={openCertificate} onLock={lock} onUnlock={unlock} />

@@ -21,6 +21,8 @@ The app proposes the period: up to today, starting the day after the previous te
 
 Each term is a tab above the table. Click the tab of the term you are in to change its name or period again. **Delete term** in the same panel removes the term and its quantities, after a confirmation; `Ctrl+Z` brings it back.
 
+To the right of the table is the **Payment certificate** panel: what the client pays for the term. There you also keep track of milestones and variations; see [Payment certificate for a term](help:execution-certificate).
+
 ## Fill in the work done
 
 Every item has four fields. Fill in the one you know; the others follow.

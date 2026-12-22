@@ -71,12 +71,13 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
   const text = (el: Element | null | undefined) => (el?.textContent ?? '').replace(/\s/g, ' ').trim();
   const termTab = (number: number) => [...node.querySelectorAll<HTMLButtonElement>('[role="tab"]:not([data-tab])')][number];
   const payBy = () => node.querySelector<HTMLSelectElement>('.exec-pay select')!;
-  const more = (row: number) => rows()[row].querySelector<HTMLButtonElement>('.exec-milestone-more');
+  const more = (row: number) => rows()[row].querySelector<HTMLButtonElement>('.exec-item-more');
   const rows = () => [...node.querySelectorAll<HTMLLIElement>('.exec-milestones li')];
   const tick = (row: number) => rows()[row].querySelector<HTMLInputElement>('input[type="checkbox"]')!;
   const inputs = (row: number) => [...rows()[row].querySelectorAll<HTMLInputElement>('input.exec-quantity')];
   const chapterSelect = (row: number) => rows()[row].querySelector<HTMLSelectElement>('select');
-  const left = () => [...node.querySelectorAll('.exec-milestones-sum span')].map(text);
+  const left = () => [...node.querySelectorAll('.exec-milestones .exec-item-sum span')].map(text);
+  const reachedIn = (row: number) => text(rows()[row].querySelector('.exec-item-term'));
   const line = (label: string) => [...node.querySelectorAll('.exec-panel-lines > div')].map(text).find(entry => entry.startsWith(label));
   const choose = (el: HTMLSelectElement, value: string) => act(async () => {
     Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value')!.set!.call(el, value);
@@ -93,6 +94,7 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     node = document.createElement('div'); document.body.append(node); root = createRoot(node);
     // The window of the tests is narrow: there the panel starts folded.
     localStorage.setItem('ocs-term-panel-open', '1');
+    localStorage.setItem('ocs-term-panel-sections', JSON.stringify({ calculation: true }));
     await act(async () => root.render(<ExecutionView />));
   });
   afterEach(async () => { await act(async () => root.unmount()); node.remove(); vi.restoreAllMocks(); });
@@ -129,6 +131,7 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     // Ticked in the term on screen, and what is to pay follows at once.
     await act(async () => tick(0).click());
     expect(execution().terms.map(term => term.milestones?.length)).toEqual([undefined, 1]);
+    expect(text(node.querySelector('[data-section="milestones"] > button'))).toBe('MijlpalenDeze termijn€ 840,00');
     expect(line('Deze termijn')).toBe('Deze termijn€ 840,00');
     await act(async () => tick(0).click());
     expect(execution().terms[1].milestones).toBeUndefined();
@@ -140,7 +143,7 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
 
   it('back to the state of the work keeps the parts; without parts there is nothing to choose', async () => {
     await act(async () => s().setSchedule({ execution: reached }));
-    expect(rows().map(row => row.querySelector<HTMLInputElement>('input.exec-milestone-name')?.value)).toEqual(['Bij opdracht', 'Begane grondvloer gereed', 'Ruwbouw gereed', 'Oplevering']);
+    expect(rows().map(row => row.querySelector<HTMLInputElement>('input.exec-item-name')?.value)).toEqual(['Bij opdracht', 'Begane grondvloer gereed', 'Ruwbouw gereed', 'Oplevering']);
     expect(left()).toEqual(['Totaal', '100%', '€ 8.400,00']);
     expect(node.querySelector('.exec-panel-note')!.textContent).toBe('De tabel toont de stand van het werk.');
     await choose(payBy(), 'work');
@@ -156,11 +159,11 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     await act(async () => s().setSchedule({ execution: reached }));
     // Term 2: the first two were reached in term 1, the third here.
     expect(rows().map((_, row) => [tick(row).checked, tick(row).disabled])).toEqual([[true, true], [true, true], [true, false], [false, false]]);
-    expect(text(rows()[0].querySelector('p'))).toBe('Termijn 1');
+    expect(reachedIn(0)).toBe('Termijn 1');
     await act(async () => termTab(1).click());
     // Term 1: the third one came later.
     expect(rows().map((_, row) => [tick(row).checked, tick(row).disabled])).toEqual([[true, false], [true, false], [false, true], [false, false]]);
-    expect(text(rows()[2].querySelector('p'))).toBe('Termijn 2');
+    expect(reachedIn(2)).toBe('Termijn 2');
 
     const items = s().items;
     await act(async () => s().setSchedule({ execution: lockTerm(reached, 't1', items, paymentTermsOf(contract, items), '2026-11-02') }));
@@ -194,8 +197,8 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     expect(tick(0).checked).toBe(false);
     // In term 1 it says how far the chapter was by then: 40 of 100 m² at 50, so 2000 of 7000.
     await act(async () => termTab(1).click());
-    expect(text(rows()[0].querySelector('p'))).toBe('21 BETONWERK, 28,6% gereed');
     await act(async () => more(0)!.click());
+    expect(text(rows()[0].querySelector('p'))).toBe('28,6% gereed');
     // The link goes with "geen"; a chapter that is no longer in the estimate reads as none.
     await choose(chapterSelect(0)!, '');
     expect(execution().milestones).toEqual([{ id: 'm1', description: 'Ruwbouw gereed', percent: 30 }]);
@@ -223,8 +226,8 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     await act(async () => s().setSchedule({ execution: reachMilestone(reached, 'm3', null), contract: undefined }));
     const notes = () => [...node.querySelectorAll('.exec-panel-note')].map(text);
     expect(notes()).toEqual([
-      'Vink aan wat in deze termijn bereikt is. Dan komt het bedrag erbij.',
       'Er is geen aanneemsom ingevuld: dit is het totaal van de begroting. Invullen kan bij Projectgegevens, kaart Contract.',
+      'Vink aan wat in deze termijn bereikt is. Dan komt het bedrag erbij.',
       'De tabel toont de stand van het werk.',
     ]);
     await act(async () => s().setSchedule({ contract }));

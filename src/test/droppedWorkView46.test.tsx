@@ -86,8 +86,8 @@ describe('dropped work in the terms (issue #46)', () => {
     await show(schedule([{ id: 'v2', number: 'MW-02', description: 'Extra', chapterId: 'h1', amount: 500, approvedOn: '2026-11-10' }],
       { milestones: [{ id: 'm1', description: 'Start', percent: 30 }], settleBy: 'milestones' }));
     await term(2);
-    expect(host.querySelector('.exec-panel-notes')!.textContent).toContain('eigen hoofdstuk (MW-02)');
+    expect(host.querySelector('.exec-milestones')!.textContent).toContain('eigen hoofdstuk (MW-02)');
     await term(1);
-    expect(host.querySelector('.exec-panel-notes')!.textContent).not.toContain('eigen hoofdstuk');
+    expect(host.querySelector('.exec-milestones')!.textContent).not.toContain('eigen hoofdstuk');
   });
 });

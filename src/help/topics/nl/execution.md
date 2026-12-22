@@ -21,6 +21,8 @@ Het programma stelt de periode voor: tot en met vandaag, te beginnen op de dag n
 
 Elke termijn is een tabblad boven de tabel. Klik op het tabblad van de termijn waarin je werkt om de naam of de periode weer te wijzigen. Met **Termijn verwijderen** in hetzelfde paneel haal je de termijn en zijn hoeveelheden weg, na een bevestiging; met `Ctrl+Z` haal je hem terug.
 
+Rechts van de tabel staat het paneel **Termijnstaat**: wat de opdrachtgever voor de termijn betaalt. Daar houd je ook mijlpalen en meer- en minderwerk bij; zie [Termijnstaat: wat de opdrachtgever voor een termijn betaalt](help:execution-certificate).
+
 ## Het uitgevoerde werk invullen
 
 Elke post heeft vier velden. Vul het veld in dat je weet; de andere rekenen mee.

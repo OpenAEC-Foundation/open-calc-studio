@@ -208,17 +208,19 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
   termijnen** zet ze naast elkaar. De begroting zelf verandert niet. Zonder
   ingevulde aanneemsom volgt de weergave het totaal excl. btw van de begroting.
   - **Paneel Termijnstaat**, rechts van de tabel op de plek van Eigenschappen:
-    wat de opdrachtgever voor de termijn betaalt, van de waarde van het werk
-    via vorige termijnen, inhouding en voorschot naar het bedrag incl. btw. Je
-    kunt het inklappen en breder of smaller slepen. Met **Vastzetten** in het
-    paneel houdt de termijn de posten, hoeveelheden, prijzen en aanneemsom van
-    die dag, ook als de begroting later verandert.
+    bovenaan wat de opdrachtgever voor de termijn betaalt, daaronder de
+    mijlpalen, het meer- en minderwerk en de berekening, van de waarde van het
+    werk via vorige termijnen, inhouding en voorschot naar het bedrag incl. btw.
+    Elk deel kun je dichtklappen, het hele paneel ook; je kunt het breder of
+    smaller slepen. Met **Vastzetten** houdt de termijn de posten, hoeveelheden,
+    prijzen en aanneemsom van die dag, ook als de begroting later verandert.
   - **Mijlpalen:** bij **Hoe betaalt de opdrachtgever?** kies je de stand van
     het werk of vaste delen van de aanneemsom. Een mijlpaal vink je aan in de
     termijn waarin hij bereikt is; hoort hij bij een hoofdstuk, dan zie je hoe
     ver dat is.
-  - **Meer- en minderwerk** op een eigen tabblad telt mee vanaf de termijn
-    waarin de opdrachtgever akkoord gaf; dan ligt ook het bedrag vast.
+  - **Meer- en minderwerk** staat in hetzelfde paneel. Je vinkt het aan zodra
+    de opdrachtgever akkoord is; vanaf de termijn waarin die datum valt telt
+    het mee, en het bedrag ligt dan vast.
     Meerwerk met een eigen hoofdstuk wordt naar de voortgang gerekend, een los
     bedrag in één keer. Minderwerk wijst de post of het hoofdstuk aan dat
     vervalt en gaat er precies één keer af, ook als de post later wijzigt of

@@ -10,7 +10,7 @@ Lock a term once its figures have gone to the client, for example with the invoi
 ## Lock a term
 
 1. Open **Execution** and click the tab of the term.
-2. In the **Payment certificate** panel on the right, click **Lock**. If the panel is folded, click the bar with that name first.
+2. At the top of the **Payment certificate** panel on the right, click **Lock**. If the panel is folded, click the bar with that name first.
 
 Earlier terms that are still open are locked too; the app asks first. The tab of a locked term shows a padlock, and a line above the table says since when it is locked.
 

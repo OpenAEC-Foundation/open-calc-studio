@@ -14,7 +14,9 @@ Use the payment certificate when you invoice a term: one page that shows what th
 3. To see another term, choose it in the bar above the report.
 4. Click **PDF Export** or **Print**.
 
-In **Execution** the panel stands where **Properties** is in the other views, and shows the same lines while you fill in the term; what is to pay is always at the bottom. The double arrow in its heading folds it to a bar at the side; click that bar to open it again. Drag its left edge to make it wider or narrower.
+In **Execution** the panel stands where **Properties** is in the other views, and follows while you fill in the term. What is to pay is always at the top. Below it you choose how the client pays, and then come the parts: **Milestones** if the client pays in fixed parts, **Variations**, and **Calculation** with the same lines as the payment certificate. Click a heading to fold that part out or in; the app remembers your choice.
+
+The double arrow at the top right folds the whole panel to a bar at the side; click that bar to open it again. Drag its left edge to make it wider or narrower.
 
 ## What the lines mean
 
@@ -40,4 +42,4 @@ A **Contract number** from the **Contract** card is printed above the certificat
 
 ## Provisional or final
 
-The note under the table says whether the term is locked. While it is open the certificate is provisional and follows every change in the estimate. Lock the term when you send the certificate; see [Lock a term in Execution](help:execution-lock). The next term then takes this one off as it stood, also when prices or the contract sum change later.
+While the term is open the certificate is provisional and follows every change in the estimate. A line under the table says so; once the term is locked that line is gone. Lock the term when you send the certificate; see [Lock a term in Execution](help:execution-lock). The next term then takes this one off as it stood, also when prices or the contract sum change later.

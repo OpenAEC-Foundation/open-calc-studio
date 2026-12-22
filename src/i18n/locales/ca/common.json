@@ -573,7 +573,7 @@
     "lessWork": "Deductiu",
     "moreWorkHint": "S'hi afegeix obra, per exemple una finestra més.",
     "lessWorkHint": "Se suprimeix obra, per exemple un envà.",
-    "variationsRule": "Compta tan bon punt indiqueu la data en què el client ho va aprovar.",
+    "variationsRule": "Marqueu-ho tan bon punt el client ho hagi aprovat. Només llavors compta.",
     "lessWorkPoint": "En un deductiu, trieu a «Obra al pressupost» què se suprimeix. Així es descompta una sola vegada.",
     "variationWork": "Obra al pressupost",
     "variationAtOnce": "cap, import d'un sol cop",
@@ -594,7 +594,11 @@
     "moreWorkPoint": "L'addicional també és al pressupost? Poseu-lo allà en un capítol propi i trieu aquest capítol a «Obra al pressupost». Si no, compta dues vegades.",
     "deviationsHelp": "Heu acordat amb el client un addicional o un deductiu? Afegiu-lo aquí.",
     "milestoneChapterHint": "Trieu un capítol per veure aquí l'avanç d'aquesta obra.",
-    "linesSum": "Total, l'amidament d'aquesta certificació"
+    "linesSum": "Total, l'amidament d'aquesta certificació",
+    "milestones": "Fites",
+    "reachedIn": "Assolida",
+    "agreed": "Aprovats",
+    "calculation": "Càlcul"
   },
   "reportLogo": {
     "title": "Logotip de l'informe",

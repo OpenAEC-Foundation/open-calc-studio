@@ -573,7 +573,7 @@
     "lessWork": "Kazi iliyoondolewa",
     "moreWorkHint": "Kazi inaongezwa, kwa mfano dirisha la ziada.",
     "lessWorkHint": "Kazi inaondolewa, kwa mfano ukuta wa ndani.",
-    "variationsRule": "Inahesabiwa mara tu unapojaza tarehe ambayo mteja alikubali.",
+    "variationsRule": "Weka alama mara tu mteja anapokubali. Hapo ndipo inahesabiwa.",
     "lessWorkPoint": "Kwa kazi iliyoondolewa, chagua chini ya “Kazi katika makadirio” ni kazi ipi inaondolewa. Kisha kiasi chake kinapunguzwa mara moja tu.",
     "variationWork": "Kazi katika makadirio",
     "variationAtOnce": "hakuna, kiasi chote kwa mara moja",
@@ -594,7 +594,11 @@
     "moreWorkPoint": "Je, kazi ya ziada iko pia katika makadirio? Iweke humo katika sura yake yenyewe na uchague sura hiyo chini ya “Kazi katika makadirio”. Vinginevyo itahesabiwa mara mbili.",
     "deviationsHelp": "Je, mmekubaliana na mteja kuhusu kazi ya ziada au iliyoondolewa? Basi iongeze hapa.",
     "milestoneChapterHint": "Chagua sura ili uone hapa kazi hiyo imefikia wapi.",
-    "linesSum": "Jumla, kiasi cha awamu hii"
+    "linesSum": "Jumla, kiasi cha awamu hii",
+    "milestones": "Hatua muhimu",
+    "reachedIn": "Imefikiwa",
+    "agreed": "Zilizokubaliwa",
+    "calculation": "Hesabu"
   },
   "reportLogo": {
     "title": "Nembo ya ripoti",

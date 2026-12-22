@@ -573,7 +573,7 @@
     "lessWork": "Fradrag",
     "moreWorkHint": "Der kommer arbejde til, for eksempel et ekstra vindue.",
     "lessWorkHint": "Der udgår arbejde, for eksempel en indervæg.",
-    "variationsRule": "Det tæller med, så snart du angiver datoen for kundens accept.",
+    "variationsRule": "Sæt hak, så snart kunden har accepteret. Først da tæller det med.",
     "lessWorkPoint": "Ved fradrag vælger du under “Arbejde i overslaget”, hvad der udgår. Så trækkes det fra præcis én gang.",
     "variationWork": "Arbejde i overslaget",
     "variationAtOnce": "intet, beløbet på én gang",
@@ -594,7 +594,11 @@
     "moreWorkPoint": "Står tillægget også i overslaget? Læg det dér i et særskilt kapitel, og vælg kapitlet under “Arbejde i overslaget”. Ellers tæller det dobbelt.",
     "deviationsHelp": "Har du aftalt tillæg eller fradrag med kunden? Så tilføj det her.",
     "milestoneChapterHint": "Vælg et kapitel for at se her, hvor langt arbejdet er.",
-    "linesSum": "Sum, mængden i denne rate"
+    "linesSum": "Sum, mængden i denne rate",
+    "milestones": "Milepæle",
+    "reachedIn": "Nået",
+    "agreed": "Aftalt",
+    "calculation": "Beregning"
   },
   "reportLogo": {
     "title": "Rapportlogo",

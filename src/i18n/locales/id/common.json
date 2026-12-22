@@ -573,7 +573,7 @@
     "lessWork": "Pekerjaan kurang",
     "moreWorkHint": "Ada pekerjaan yang ditambahkan, misalnya satu jendela ekstra.",
     "lessWorkHint": "Ada pekerjaan yang ditiadakan, misalnya dinding partisi.",
-    "variationsRule": "Dihitung begitu Anda mengisi tanggal persetujuan klien.",
+    "variationsRule": "Centang begitu klien menyetujuinya. Baru setelah itu dihitung.",
     "lessWorkPoint": "Untuk pekerjaan kurang, pilih di “Pekerjaan dalam estimasi” pekerjaan mana yang ditiadakan. Nilainya lalu dikurangkan tepat satu kali.",
     "variationWork": "Pekerjaan dalam estimasi",
     "variationAtOnce": "tidak ada, nilai sekaligus",
@@ -594,7 +594,11 @@
     "moreWorkPoint": "Apakah pekerjaan tambah juga ada dalam estimasi? Tempatkan di sana dalam bab tersendiri dan pilih bab itu di “Pekerjaan dalam estimasi”. Jika tidak, nilainya dihitung dua kali.",
     "deviationsHelp": "Apakah Anda menyepakati pekerjaan tambah atau kurang dengan klien? Kalau begitu, tambahkan di sini.",
     "milestoneChapterHint": "Pilih bab untuk melihat di sini sejauh mana pekerjaan itu.",
-    "linesSum": "Jumlah, volume termin ini"
+    "linesSum": "Jumlah, volume termin ini",
+    "milestones": "Tonggak",
+    "reachedIn": "Tercapai",
+    "agreed": "Disetujui",
+    "calculation": "Perhitungan"
   },
   "reportLogo": {
     "title": "Logo laporan",

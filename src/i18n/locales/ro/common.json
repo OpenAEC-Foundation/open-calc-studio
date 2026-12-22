@@ -574,7 +574,7 @@
     "lessWork": "Lucrări în minus",
     "moreWorkHint": "Se adaugă lucrări, de exemplu o fereastră în plus.",
     "lessWorkHint": "Se elimină lucrări, de exemplu un perete interior.",
-    "variationsRule": "Comanda se ia în calcul imediat ce completați data la care clientul și-a dat acordul.",
+    "variationsRule": "Bifați de îndată ce clientul și-a dat acordul. Abia atunci se ia în calcul.",
     "lessWorkPoint": "Pentru lucrările în minus, alegeți la „Lucrări în deviz” ce se elimină. Astfel se scade o singură dată.",
     "variationWork": "Lucrări în deviz",
     "variationAtOnce": "niciuna, toată suma o dată",
@@ -595,7 +595,11 @@
     "moreWorkPoint": "Lucrările în plus sunt și în deviz? Puneți-le acolo într-un capitol separat și alegeți-l la „Lucrări în deviz”. Altfel se socotesc de două ori.",
     "deviationsHelp": "Ați convenit cu clientul lucrări în plus sau în minus? Atunci adăugați-le aici.",
     "milestoneChapterHint": "Alegeți un capitol ca să vedeți aici stadiul acelor lucrări.",
-    "linesSum": "Total, cantitatea acestei situații"
+    "linesSum": "Total, cantitatea acestei situații",
+    "milestones": "Jaloane",
+    "reachedIn": "Atins",
+    "agreed": "Convenite",
+    "calculation": "Calcul"
   },
   "reportLogo": {
     "title": "Logo raport",

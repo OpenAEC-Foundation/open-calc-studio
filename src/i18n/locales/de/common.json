@@ -573,7 +573,7 @@
     "lessWork": "Minderleistung",
     "moreWorkHint": "Es kommt Leistung hinzu, zum Beispiel ein zusätzliches Fenster.",
     "lessWorkHint": "Es entfällt Leistung, zum Beispiel eine Innenwand.",
-    "variationsRule": "Der Nachtrag zählt mit, sobald Sie das Datum eintragen, an dem der Auftraggeber zugestimmt hat.",
+    "variationsRule": "Haken Sie den Nachtrag an, sobald der Auftraggeber zugestimmt hat. Erst dann zählt er mit.",
     "lessWorkPoint": "Wählen Sie bei einer Minderleistung unter „Leistung in der Kalkulation“, was entfällt. Dann wird es genau einmal abgezogen.",
     "variationWork": "Leistung in der Kalkulation",
     "variationAtOnce": "keine, Betrag auf einmal",
@@ -594,7 +594,11 @@
     "moreWorkPoint": "Steht die Mehrleistung auch in der Kalkulation? Legen Sie dort einen eigenen Titel dafür an und wählen Sie ihn unter „Leistung in der Kalkulation“. Sonst zählt sie doppelt.",
     "deviationsHelp": "Haben Sie mit dem Auftraggeber Mehr- oder Minderleistungen vereinbart? Dann fügen Sie sie hier hinzu.",
     "milestoneChapterHint": "Wählen Sie einen Titel, um hier zu sehen, wie weit diese Leistung ist.",
-    "linesSum": "Summe, die Menge dieses Abschlags"
+    "linesSum": "Summe, die Menge dieses Abschlags",
+    "milestones": "Meilensteine",
+    "reachedIn": "Erreicht",
+    "agreed": "Vereinbart",
+    "calculation": "Berechnung"
   },
   "reportLogo": {
     "title": "Berichtslogo",

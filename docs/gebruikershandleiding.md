@@ -671,6 +671,8 @@ Het programma stelt de periode voor: tot en met vandaag, te beginnen op de dag n
 
 Elke termijn is een tabblad boven de tabel. Klik op het tabblad van de termijn waarin je werkt om de naam of de periode weer te wijzigen. Met **Termijn verwijderen** in hetzelfde paneel haal je de termijn en zijn hoeveelheden weg, na een bevestiging; met `Ctrl+Z` haal je hem terug.
 
+Rechts van de tabel staat het paneel **Termijnstaat**: wat de opdrachtgever voor de termijn betaalt. Daar houd je ook mijlpalen en meer- en minderwerk bij; zie [Termijnstaat: wat de opdrachtgever voor een termijn betaalt](#termijnstaat-wat-de-opdrachtgever-voor-een-termijn-betaalt).
+
 ### Het uitgevoerde werk invullen
 
 Elke post heeft vier velden. Vul het veld in dat je weet; de andere rekenen mee.
@@ -764,7 +766,7 @@ Zet een termijn vast zodra de cijfers ervan naar de opdrachtgever zijn, bijvoorb
 ### Een termijn vastzetten
 
 1. Open **Uitvoering** en klik op het tabblad van de termijn.
-2. Klik in het paneel **Termijnstaat** rechts op **Vastzetten**. Is het paneel ingeklapt, klik dan eerst op de balk met die naam.
+2. Klik bovenin het paneel **Termijnstaat** rechts op **Vastzetten**. Is het paneel ingeklapt, klik dan eerst op de balk met die naam.
 
 Eerdere termijnen die nog open staan worden ook vastgezet; het programma vraagt dat eerst. Op het tabblad van een vastgezette termijn staat een slotje, en boven de tabel staat sinds wanneer hij vastgezet is.
 
@@ -791,7 +793,9 @@ Gebruik de termijnstaat als je een termijn factureert: één pagina die laat zie
 3. Een andere termijn kies je in de balk boven het rapport.
 4. Klik op **PDF Export** of **Afdrukken**.
 
-Het paneel staat in **Uitvoering** op de plek van **Eigenschappen** en laat dezelfde regels al zien terwijl je de termijn invult; onderin staat altijd wat er te betalen is. Met de dubbele pijl in de kop klap je het in tot een balk aan de zijkant; klik op die balk om het weer te openen. Sleep de linkerrand om het breder of smaller te maken.
+Het paneel staat in **Uitvoering** op de plek van **Eigenschappen** en rekent mee terwijl je de termijn invult. Bovenaan staat altijd wat er te betalen is. Daaronder kies je hoe de opdrachtgever betaalt en staan de onderdelen: **Mijlpalen** als er in vaste delen betaald wordt, **Meer- en minderwerk**, en **Berekening** met dezelfde regels als de termijnstaat. Klik op een kop om dat deel open of dicht te klappen; het programma onthoudt je keuze.
+
+Met de dubbele pijl rechtsboven klap je het hele paneel in tot een balk aan de zijkant; klik op die balk om het weer te openen. Sleep de linkerrand om het breder of smaller te maken.
 
 ### Wat de regels betekenen
 
@@ -817,7 +821,7 @@ Een **Contractnummer** uit de kaart **Contract** staat boven de termijnstaat, v�
 
 ### Voorlopig of definitief
 
-Onder de tabel staat of de termijn is vastgezet. Zolang hij open staat is de termijnstaat voorlopig en beweegt hij mee met elke wijziging in de begroting. Zet de termijn vast als je de termijnstaat verstuurt; zie [Een termijn vastzetten in Uitvoering](#een-termijn-vastzetten-in-uitvoering). De volgende termijn trekt deze dan af zoals hij was, ook als prijzen of de aanneemsom later veranderen.
+Zolang de termijn open staat is de termijnstaat voorlopig en beweegt hij mee met elke wijziging in de begroting. Dat staat dan onder de tabel; na het vastzetten verdwijnt die regel. Zet de termijn vast als je de termijnstaat verstuurt; zie [Een termijn vastzetten in Uitvoering](#een-termijn-vastzetten-in-uitvoering). De volgende termijn trekt deze dan af zoals hij was, ook als prijzen of de aanneemsom later veranderen.
 
 ## Mijlpalenregeling: afrekenen per mijlpaal
 
@@ -834,13 +838,13 @@ De mijlpalen gelden voor het hele project. Staan er nog andere termijnen open, d
 
 ### Een mijlpaal is bereikt
 
-Open de termijn waarin de mijlpaal bereikt is en vink hem aan. De bedragen in het paneel rekenen meteen mee. Een mijlpaal hoort bij hoogstens één termijn: in de andere termijnen staat eronder in welke.
+Open de termijn waarin de mijlpaal bereikt is en vink hem aan. Het bedrag rekent meteen mee. Een mijlpaal hoort bij hoogstens één termijn: in de kolom **Bereikt** staat welke.
 
 ### Een mijlpaal bij een hoofdstuk
 
-Klik op het pijltje achter de mijlpaal en kies onder **Hoort bij** een hoofdstuk van de begroting. Onder de naam staat dan hoe ver dat hoofdstuk is na de termijn die je open hebt. Het programma vinkt een mijlpaal nooit zelf aan.
+Klik op het pijltje voor de mijlpaal en kies onder **Hoort bij** een hoofdstuk van de begroting. Daaronder staat dan hoe ver dat hoofdstuk is na de termijn die je open hebt. Het programma vinkt een mijlpaal nooit zelf aan.
 
-Een mijlpaal die niet bij één hoofdstuk hoort, zoals "bij opdracht" of "wind- en waterdicht", laat je op **geen** staan. Achter hetzelfde pijltje vind je **Mijlpaal verwijderen**.
+Een mijlpaal die niet bij één hoofdstuk hoort, zoals "bij opdracht" of "wind- en waterdicht", laat je op **geen** staan. Onder hetzelfde pijltje vind je **Mijlpaal verwijderen**.
 
 ### Wat de termijnstaat doet
 
@@ -863,15 +867,18 @@ Tijdens de bouw komt er werk bij of gaat er werk af. In **Uitvoering** leg je da
 
 ### Meer- of minderwerk toevoegen
 
-1. Open **Uitvoering** en klik op het tabblad **Meer- en minderwerk**, rechts van **Nieuwe termijn**.
-2. Klik op **Meerwerk** als er werk bij komt, of op **Minderwerk** als er werk vervalt. Het nummer, zoals MW-01, volgt vanzelf; je kunt het aanpassen.
-3. Typ een omschrijving.
-4. Kies onder **Werk in begroting** om welk werk het gaat, of laat **geen, bedrag in één keer** staan en typ het bedrag.
-5. Zodra de opdrachtgever akkoord geeft, vul je de datum in bij **Akkoord opdrachtgever**. In de kolom **Telt mee** staat vanaf welke termijn het meetelt.
+1. Open **Uitvoering** en klik op een termijn. Is er nog geen, klik dan op **Nieuwe termijn**.
+2. Klik in het paneel **Termijnstaat** rechts op de kop **Meer- en minderwerk** als dat deel dicht is.
+3. Klik op **Meerwerk** als er werk bij komt, of op **Minderwerk** als er werk vervalt. Er komt een regel bij, met de gegevens eronder.
+4. Typ een omschrijving.
+5. Kies onder **Werk in begroting** om welk werk het gaat, of laat **geen, bedrag in één keer** staan en typ het bedrag.
+6. Vink de regel aan zodra de opdrachtgever akkoord is. Pas dan telt het mee.
 
-Kies je werk uit de begroting, dan stelt het programma het bedrag voor. Met de datum van akkoord ligt dat bedrag vast. Is er een andere prijs afgesproken, typ die dan in het bedrag. Maak je de datum weer leeg, dan komt het voorgestelde bedrag weer los; een prijs die je zelf typte blijft staan.
+Met het pijltje voor een regel klap je de gegevens open of dicht. Daar pas je ook het nummer en de soort aan, en zie je bij **Telt mee** of en vanaf wanneer het meetelt. **Meer-/minderwerk verwijderen** staat er ook; is er al akkoord, dan vraagt het programma het eerst.
 
-Meer- of minderwerk met akkoord verwijder je pas na een bevestiging.
+Bij het aanvinken vult het programma vandaag in als datum. Was het akkoord eerder, verander dan de datum bij **Akkoord opdrachtgever**.
+
+Kies je werk uit de begroting, dan stelt het programma het bedrag voor. Met het akkoord ligt dat bedrag vast. Is er een andere prijs afgesproken, typ die dan in het bedrag. Haal je het vinkje weer weg, dan komt het voorgestelde bedrag weer los; een prijs die je zelf typte blijft staan.
 
 #### Meerwerk: zet het in een eigen hoofdstuk
 
@@ -883,7 +890,7 @@ Zolang er geen termijn is vastgezet, weet het programma nog niet wat contractwer
 
 Kies bij minderwerk de post of het hoofdstuk dat vervalt. Na akkoord gaat dat werk er precies één keer af, wat je daarna ook met de post doet: laten staan, verkleinen of verwijderen. Een bedrag bij minderwerk is altijd een aftrek, met of zonder minteken.
 
-Was een deel van het werk al gedaan? Vul dat in de termijn in **vóórdat** je de datum van akkoord invult. Dan gaat er alleen af wat nog niet gedaan was.
+Was een deel van het werk al gedaan? Vul dat in de termijn in **vóórdat** je het akkoord aanvinkt. Dan gaat er alleen af wat nog niet gedaan was.
 
 Blijft er na de aftrek werk over, dan heet het **deels vervallen**. De rest wordt betaald naar de voortgang, en die kun je blijven invullen. Is alles **vervallen**, dan kun je er niets meer op invullen.
 
@@ -891,7 +898,8 @@ Blijft er na de aftrek werk over, dan heet het **deels vervallen**. De rest word
 
 - Achter de naam van een hoofdstuk of post staat bij welk meer- of minderwerk het hoort, bijvoorbeeld **MW-01 · akkoord**. Meerwerk zonder akkoord is grijs: **nog geen akkoord, telt niet mee**.
 - Bij minderwerk staat **vervalt na akkoord**, en daarna **vervallen** of **deels vervallen**.
-- In het paneel **Termijnstaat** rechts staan onder de aanneemsom twee regels extra: **Meer- en minderwerk, akkoord** en **Aanneemsom na wijzigingen**. Wat nog niet meetelt, staat onderaan met de reden.
+- In het paneel staat op elke regel met akkoord vanaf welke termijn hij meetelt. Wat nog geen akkoord heeft, staat opgeteld onder de lijst.
+- Onder **Berekening** in het paneel staan twee regels extra: **Meer- en minderwerk, akkoord** en **Aanneemsom na wijzigingen**.
 
 ### Wat de termijnstaat doet
 
@@ -901,7 +909,7 @@ Blijft er na de aftrek werk over, dan heet het **deels vervallen**. De rest word
 | Minderwerk met werk dat vervalt | Alleen wat overblijft, naar de voortgang; is de post verwijderd, dan in één keer |
 | Bedrag in één keer | Het hele bedrag |
 
-Het telt mee vanaf de termijn waarin de datum van akkoord valt; de laatste dag van de periode hoort daar nog bij. Een termijn zonder periode neemt alles mee wat akkoord is.
+Het telt mee vanaf de termijn waarin de datum van akkoord valt; de laatste dag van de periode hoort daar nog bij. Een termijn zonder periode neemt alles mee wat akkoord is. Valt de datum na de termijn die je open hebt, dan staat er **Akkoord na deze termijn, telt later mee**.
 
 Het voorschot wordt verrekend in de pas met het contractwerk, zonder het werk dat vervalt; meerwerk verandert daar niets aan. Zie [Termijnstaat: wat de opdrachtgever voor een termijn betaalt](#termijnstaat-wat-de-opdrachtgever-voor-een-termijn-betaalt).
 
@@ -909,9 +917,9 @@ Betaalt de opdrachtgever in mijlpalen, dan komt meer- en minderwerk met akkoord 
 
 ### Afwijkingen van het contract
 
-Bij het vastzetten van de eerste termijn bewaart het programma de begroting van dat moment: alle posten met hun hoeveelheid en prijs. Wijkt de begroting daar later van af zonder dat er meer- of minderwerk bij hoort, dan zie je dat boven de termijn en onder de tabel op het tabblad **Meer- en minderwerk**.
+Bij het vastzetten van de eerste termijn bewaart het programma de begroting van dat moment: alle posten met hun hoeveelheid en prijs. Wijkt de begroting daar later van af zonder dat er meer- of minderwerk bij hoort, dan staat er een melding boven de tabel. Met de knop **Meer- en minderwerk** erachter ga je naar dat deel van het paneel.
 
-Klik op de regel onder de tabel om de posten te zien: een nieuwe post, een andere hoeveelheid, een andere prijs, of een post die niet meer in de begroting staat. Daar staat ook op welke dag de contractbegroting bewaard is.
+Klik daar op de regel met het aantal posten om ze te zien: een nieuwe post, een andere hoeveelheid, een andere prijs, of een post die niet meer in de begroting staat. Daar staat ook op welke dag de contractbegroting bewaard is.
 
 Een ingevulde aanneemsom verandert daar niet door: die verdeelt zich over de posten die er nu staan. Is er meer- of minderwerk afgesproken, voeg het dan toe.
 
@@ -919,7 +927,7 @@ Is er geen aanneemsom ingevuld, dan rekent het programma met het totaal van de b
 
 ### Vastgezette termijnen
 
-Een vastgezette termijn houdt het meer- en minderwerk zoals het die dag stond. Wat je later toevoegt of wijzigt, telt pas vanaf de eerste open termijn. Zie [Een termijn vastzetten in Uitvoering](#een-termijn-vastzetten-in-uitvoering).
+Een vastgezette termijn rekent met het meer- en minderwerk zoals het die dag stond, en toont alleen wat erin meetelt. Wat je later toevoegt of wijzigt, telt pas vanaf de eerste open termijn. Zie [Een termijn vastzetten in Uitvoering](#een-termijn-vastzetten-in-uitvoering).
 
 ## Opslaan, openen en herstellen
 

@@ -575,7 +575,7 @@
     "lessWork": "Menejpráce",
     "moreWorkHint": "Práce pribúdajú, napríklad okno navyše.",
     "lessWorkHint": "Práce odpadajú, napríklad priečka.",
-    "variationsRule": "Počíta sa, len čo vyplníte dátum, keď to objednávateľ odsúhlasil.",
+    "variationsRule": "Zaškrtnite, len čo to objednávateľ odsúhlasí. Až potom sa počíta.",
     "lessWorkPoint": "Pri menejprácach vyberte v poli „Práce v rozpočte“, ktoré práce odpadajú. Odpočítajú sa potom práve raz.",
     "variationWork": "Práce v rozpočte",
     "variationAtOnce": "žiadne, suma naraz",
@@ -596,7 +596,11 @@
     "moreWorkPoint": "Sú viacpráce aj v rozpočte? Dajte ich tam do samostatnej kapitoly a tú vyberte v poli „Práce v rozpočte“. Inak sa započítajú dvakrát.",
     "deviationsHelp": "Dohodli ste s objednávateľom viacpráce alebo menejpráce? Potom ich pridajte sem.",
     "milestoneChapterHint": "Vyberte kapitolu a uvidíte tu, ako ďaleko tieto práce sú.",
-    "linesSum": "Súčet, množstvo tejto fakturácie"
+    "linesSum": "Súčet, množstvo tejto fakturácie",
+    "milestones": "Míľniky",
+    "reachedIn": "Dosiahnutý",
+    "agreed": "Odsúhlasené",
+    "calculation": "Výpočet"
   },
   "reportLogo": {
     "title": "Logo v zostave",

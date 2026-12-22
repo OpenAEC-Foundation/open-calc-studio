@@ -32,10 +32,7 @@
   /* The line under the band is drawn inside it, so the chosen tab can cover it. */
   box-shadow: inset 0 -1px var(--oa-border);
 }
-/* The list lays its tabs straight into the band, so the button for a new term can stand between the terms and the tabs after them. */
 .exec-tablist { display: contents; }
-.exec-tab-new { order: 1; }
-.exec-tab--after { order: 2; }
 .exec-tab {
   position: relative;
   display: inline-flex;
@@ -107,8 +104,6 @@
   scroll-padding-block: 48px 48px;
   background: var(--oa-workspace);
 }
-/* The variation orders have one header row and up to four total rows. */
-.exec-table-wrap:has(> .exec-variations) { scroll-padding-block: 24px 96px; }
 /* Separate borders, so the lines travel with the sticky cells. The table fills the pane; the entry columns, codes and units keep their width, the rest shares the room. */
 .oa-table.exec-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--oa-size-label); }
 .oa-table.exec-table th, .oa-table.exec-table td {
@@ -217,116 +212,115 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 [data-oa-theme^="high-contrast"] .exec-quantity { border-color: var(--oa-border); }
 .exec-over { color: var(--oa-warning); font-weight: var(--oa-weight-semibold); }
 
-/* What the client pays for a term: the side panel of this view, in the place and the frame of Properties. */
+/* What the client pays for a term: the side panel of this view, in the place and
+   the frame of Properties. Three grounds keep it apart: the amount to pay on the
+   colour of the app frame, the headings on the band of a chapter row, and what
+   you fill in on white. */
 .exec-panel { font-size: var(--oa-size-label); }
-/* A field that gets focus scrolls clear of the foot. */
-.right-panel-body.exec-panel-body { padding: 12px 12px 0; scroll-padding-bottom: 96px; }
-.exec-panel-term { display: flex; align-items: baseline; gap: 8px; margin: 0 0 14px; }
+.exec-panel p { margin: 0; }
+.exec-panel-note { color: var(--oa-text-secondary); }
+
+/* What it comes to: on top, and always in view; the rest scrolls under it. */
+.exec-answer { flex-shrink: 0; padding: 12px; background: var(--oa-frame); border-bottom: 1px solid var(--oa-border); }
+.exec-panel-term { display: flex; align-items: baseline; gap: 8px; }
 .exec-panel-term > strong { flex-shrink: 0; font-size: var(--oa-size-body); font-weight: var(--oa-weight-semibold); }
 .exec-panel-term > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--oa-text-secondary); }
-.exec-pay { display: grid; gap: 5px; margin-bottom: 16px; }
-.exec-pay > span { color: var(--oa-text-secondary); }
-.exec-pay > select { width: 100%; }
+.exec-panel-pay, .exec-panel-excl { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.exec-panel .exec-panel-pay { margin-top: 12px; font-size: var(--oa-size-body); font-weight: var(--oa-weight-semibold); }
+.exec-panel-pay > strong { font: var(--oa-weight-semibold) 22px / 1.2 var(--oa-font-numbers); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.exec-panel .exec-panel-excl { margin-top: 2px; color: var(--oa-text-secondary); }
+.exec-panel-excl > :last-child { font-family: var(--oa-font-numbers); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.exec-panel-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.exec-panel-actions > .oa-button { flex: 1 1 0; justify-content: center; white-space: nowrap; }
+
+.right-panel-body.exec-panel-body { padding: 0; }
+/* How the client pays decides what stands under it. */
+.exec-pay { display: grid; gap: 8px; padding: 12px; }
+.exec-pay > label { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 12px; }
+.exec-pay > label > span { color: var(--oa-text-secondary); }
+.exec-pay select { flex: 1 1 180px; min-width: 0; font-size: var(--oa-size-label); }
 /* Locked, but still what the figures under it go by. */
-.exec-pay > select.oa-field:disabled { color: var(--oa-text-secondary); opacity: 1; }
+.exec-pay select.oa-field:disabled { color: var(--oa-text-secondary); opacity: 1; }
 
-/* The parts of the contract sum, as a small table in the style of the big one: tick, name, share and amount on a line, and an arrow for the rest. */
-.exec-milestones { margin-bottom: 16px; }
-.exec-milestones ul { margin: 0; padding: 0; list-style: none; }
-.exec-milestones li, .exec-milestones-head, .exec-milestones-sum { display: grid; grid-template-columns: 24px minmax(0, 1fr) 44px 80px 22px; align-items: center; }
-.exec-milestones-head { height: 24px; border-bottom: 1px solid var(--oa-border-strong); color: var(--oa-text-secondary); font-family: var(--oa-font-mono); }
-.exec-milestones-head > span { padding: 0 6px; }
-.exec-milestones-head > span:first-child { grid-column: 1 / 3; padding-inline-start: 0; }
-.exec-milestones-head > span:not(:first-child) { text-align: right; }
-.exec-milestones li { padding: 2px 0; border-bottom: 1px solid var(--oa-border); }
-.exec-milestones li > input[type="checkbox"] { width: 14px; height: 14px; margin: 0; accent-color: var(--oa-accent); }
-.exec-milestones .exec-quantity { height: 24px; border-radius: var(--oa-radius-small, 2px); }
-.exec-quantity.exec-milestone-name, .exec-quantity.exec-line-text { text-align: start; font-family: inherit; font-variant-numeric: normal; }
-.exec-quantity.exec-milestone-name { color: var(--oa-text); text-overflow: ellipsis; }
-.exec-milestones .exec-quantity:focus { outline: none; border-color: var(--oa-focus); background: var(--oa-raised); color: var(--oa-text); }
-.exec-milestones .exec-quantity:disabled { border-color: transparent; color: var(--oa-text-secondary); -webkit-text-fill-color: currentColor; opacity: 1; }
-.exec-milestone-more { display: grid; place-items: center; width: 22px; height: 24px; padding: 0; border: 0; background: none; color: var(--oa-text-secondary); cursor: pointer; }
-.exec-milestone-more:hover { color: var(--oa-text); }
-.exec-milestone-more:focus-visible { outline: 2px solid var(--oa-focus); outline-offset: -2px; }
-.exec-milestone-more > svg { transition: transform 0.12s ease; }
-.exec-milestone-more.is-open > svg { transform: rotate(180deg); }
-/* The term it was reached in, or how far its chapter is: under the name. */
-.exec-milestones li > p { grid-column: 2 / -1; margin: 0; padding: 0 6px 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--oa-text-secondary); }
-/* Folded out, the row and its details are one block: the neutral band of a chapter row, from edge to edge of the panel. */
-.exec-milestones li.is-open { margin-inline: -12px; padding-inline: 12px; background: var(--oa-hover); }
-/* A label under the name, and one column for the choice, how far the work is, and removing it. */
-.exec-milestone-details { grid-column: 2 / -1; display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; column-gap: 8px; padding: 2px 0 6px; padding-inline-start: 6px; color: var(--oa-text-secondary); }
-.exec-milestone-details > select.oa-field { width: 100%; border-color: color-mix(in srgb, var(--oa-border-strong) 45%, transparent); font-size: var(--oa-size-label); }
-[data-oa-theme^="high-contrast"] .exec-milestone-details > select.oa-field { border-color: var(--oa-border-strong); }
-.exec-milestone-details > select.oa-field:hover { border-color: var(--oa-border-strong); }
-.exec-milestone-details > select.oa-field:focus { border-color: var(--oa-focus); }
-/* In line with the text in the list above. */
-.exec-milestone-details > p { grid-column: 2; margin: 0; padding: 4px 9px 2px; }
-.exec-milestone-details > .oa-button.exec-milestone-remove { grid-column: 2; justify-self: start; background: none; font-size: var(--oa-size-label); font-weight: var(--oa-weight-regular); }
+/* A heading with what its part comes to, on the band of a chapter row. */
+.exec-panel .exec-section-head { min-height: 30px; padding: 4px 12px; border-top: 1px solid var(--oa-border); background: var(--oa-hover); color: var(--oa-text); font-size: var(--oa-size-label); font-weight: var(--oa-weight-semibold); text-align: start; }
+.exec-panel .exec-section-head:hover { background: var(--oa-selected); }
+.exec-section-head:focus-visible { outline: 2px solid var(--oa-focus); outline-offset: -2px; }
+.exec-section:last-child > .exec-section-head[aria-expanded="false"] { border-bottom: 1px solid var(--oa-border); }
+:dir(rtl) .exec-section-head > .panel-section-chevron:not(.open) { transform: rotate(90deg); }
+.exec-section-name { flex: 1; min-width: 0; }
+.exec-section-what { color: var(--oa-text-secondary); font-weight: var(--oa-weight-regular); }
+.exec-section-total { min-width: 80px; text-align: right; font-family: var(--oa-font-numbers); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.exec-section-body { padding: 4px 12px 14px; }
+
+/* Milestones and variation orders: one line each, in the same columns, with the amounts of the whole panel under each other. */
+.exec-list ul { margin: 0; padding: 0; list-style: none; }
+.exec-item, .exec-item-head { display: grid; align-items: center; }
+.exec-item--milestone { grid-template-columns: 18px 20px minmax(0, 1fr) 62px 44px 80px; }
+.exec-item--order { grid-template-columns: 18px 20px 48px minmax(0, 1fr) 62px 80px; }
+.exec-item-head { height: 26px; border-bottom: 1px solid var(--oa-border-strong); color: var(--oa-text-secondary); font-family: var(--oa-font-mono); white-space: nowrap; }
+.exec-item-head > span { overflow: hidden; text-overflow: ellipsis; }
+.exec-item-head > span:first-child { grid-column: 1 / 4; }
+.exec-item-head.exec-item--order > span:first-child { grid-column: 1 / 5; }
+.exec-item-head > span:last-child { text-align: right; }
+.exec-item-head.exec-item--milestone > span:nth-child(3) { padding-inline-end: 6px; text-align: right; }
+.exec-list li { padding: 2px 0; border-bottom: 1px solid var(--oa-border); }
+.exec-item > input[type="checkbox"] { width: 14px; height: 14px; margin: 0; accent-color: var(--oa-accent); }
+.exec-list .exec-quantity { height: 24px; border-radius: var(--oa-radius-small, 2px); }
+/* The amounts end on the line of the other amounts; the field itself reaches past it. */
+.exec-item > .exec-quantity:last-child { width: calc(100% + 6px); }
+.exec-quantity.exec-item-name, .exec-quantity.exec-line-text { text-align: start; font-family: inherit; font-variant-numeric: normal; }
+.exec-quantity.exec-item-name { color: var(--oa-text); text-overflow: ellipsis; }
+.exec-list .exec-quantity:focus { outline: none; border-color: var(--oa-focus); background: var(--oa-raised); color: var(--oa-text); }
+.exec-list .exec-quantity:disabled { border-color: transparent; color: var(--oa-text-secondary); -webkit-text-fill-color: currentColor; opacity: 1; }
+.exec-item-number { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-inline-start: 2px; color: var(--oa-text-secondary); font-family: var(--oa-font-numbers); }
+.exec-item-term { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--oa-text-secondary); }
+/* The proposed amount counts as it stands, so it reads as an amount. */
+.exec-item--order > .exec-quantity:last-child::placeholder { color: var(--oa-text-secondary); opacity: 1; }
+/* An order that does not count reads quieter. */
+.exec-list li.is-waiting .exec-quantity:not(:focus) { color: var(--oa-text-secondary); }
+.exec-item-more { display: grid; place-items: center; justify-self: start; width: 14px; height: 24px; margin-inline-start: -2px; padding: 0; border: 0; background: none; color: var(--oa-text-secondary); cursor: pointer; }
+.exec-item-more:hover { color: var(--oa-text); }
+.exec-item-more:focus-visible { outline: 2px solid var(--oa-focus); outline-offset: -2px; }
+.exec-item-more > svg { transform: rotate(-90deg); transition: transform 0.12s ease; }
+:dir(rtl) .exec-item-more > svg { transform: rotate(90deg); }
+.exec-item-more.is-open > svg { transform: none; }
+.exec-panel .exec-item-reason { padding: 0 6px 3px; margin-inline-start: 38px; color: var(--oa-text-secondary); }
+/* Folded out, the line and its details are one block: the band of a chapter row, from edge to edge. */
+.exec-list li.is-open { margin-inline: -12px; padding-inline: 12px; background: var(--oa-hover); }
+/* Labels under the name, and one column for what you choose. */
+.exec-item-details { display: grid; grid-template-columns: fit-content(130px) minmax(0, 1fr); align-items: center; gap: 5px 10px; margin-inline-start: 38px; padding: 4px 0 8px 6px; color: var(--oa-text-secondary); }
+.exec-item-details > .oa-field { width: 100%; min-width: 0; font-size: var(--oa-size-label); }
+.exec-item-details > p { grid-column: 2; padding: 2px 9px; color: var(--oa-text); }
+.exec-item-details > p.exec-item-hint { color: var(--oa-text-secondary); }
+.exec-item-details > .oa-button.exec-item-remove { grid-column: 2; justify-self: start; max-width: 100%; height: auto; min-height: 24px; background: none; font-size: var(--oa-size-label); font-weight: var(--oa-weight-regular); text-align: start; white-space: normal; }
 /* Nothing to choose: it stands under the name. */
-.exec-milestone-details > .oa-button.exec-milestone-remove:only-child { grid-column: 1 / -1; margin-inline-start: -9px; }
-.exec-milestone-details > .oa-button.exec-milestone-remove:hover { text-decoration: underline; }
-.exec-milestones-sum { min-height: 26px; margin: 0; color: var(--oa-text-secondary); font-variant-numeric: tabular-nums; }
-.exec-milestones-sum > span { padding: 0 6px; }
-.exec-milestones-sum > span:first-child { grid-column: 1 / 3; padding-inline-start: 0; }
-.exec-milestones-sum > span:not(:first-child) { justify-self: right; padding: 0 6px 0 0; font-family: var(--oa-font-numbers); white-space: nowrap; }
-.exec-milestones-sum.exec-over { color: var(--oa-warning); }
-.exec-milestones > .exec-add { margin-inline-start: -8px; }
+.exec-item-details > .oa-button.exec-item-remove:only-child { grid-column: 1 / -1; margin-inline-start: -9px; }
+.exec-item-details > .oa-button.exec-item-remove:hover { text-decoration: underline; }
+.exec-panel .exec-item-sum { display: flex; align-items: center; min-height: 28px; font-weight: var(--oa-weight-semibold); }
+.exec-item-sum > span:first-child { flex: 1; }
+.exec-item-sum > span:not(:first-child) { min-width: 80px; text-align: right; font-family: var(--oa-font-numbers); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.exec-milestones .exec-item-sum > span:nth-child(2) { min-width: 44px; padding-inline-end: 6px; }
+.exec-item-sum.exec-item-sum--waiting { color: var(--oa-text-secondary); font-weight: var(--oa-weight-regular); }
+.exec-list-add { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 0; margin-inline-start: -8px; }
 .exec-add::before { content: "+"; }
+.exec-list > .exec-panel-note, .exec-list > .exec-deviations { margin-top: 6px; }
 
-/* The lines of the payment certificate up to what is to pay, which stands in the foot. */
+/* The lines of the payment certificate: each result closes off what stands above it, with some room after it. */
 .exec-panel-lines { margin: 0; }
 .exec-panel-lines > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 4px 0; }
 .exec-panel-lines dt { min-width: 0; }
+.exec-panel-lines dt > span { margin-inline-start: 8px; color: var(--oa-text-secondary); font-family: var(--oa-font-numbers); font-variant-numeric: tabular-nums; }
 .exec-panel-lines dd { margin: 0; white-space: nowrap; font-family: var(--oa-font-numbers); font-variant-numeric: tabular-nums; }
 .exec-panel-lines > .exec-panel-strong { border-top: 1px solid var(--oa-border); font-weight: var(--oa-weight-semibold); }
-.exec-panel-waiting { color: var(--oa-text-secondary); }
-.exec-panel-note { margin: 0; color: var(--oa-text-secondary); }
-.exec-milestones > .exec-panel-note { margin-top: 6px; }
-/* What to know with it, under the foot. */
-.exec-panel-notes { display: grid; gap: 8px; padding-bottom: 12px; }
-/* What it comes to: right under the lines, and always in view; in a low window the rest scrolls behind it. */
-.exec-panel-foot { position: sticky; bottom: 0; z-index: 1; margin: 8px -12px 0; padding: 0 12px 12px; background: var(--theme-surface); }
-/* Closed off as the total row of the table is. */
-.exec-panel-pay { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 0 0 10px; padding-top: 8px; border-top: 2px solid var(--oa-accent); font-size: var(--oa-size-body); font-weight: var(--oa-weight-semibold); }
-.exec-panel-pay > strong { font: var(--oa-weight-semibold) 16px / 1.3 var(--oa-font-numbers); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.exec-panel-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.exec-panel-actions > .oa-button { flex: 1 1 auto; justify-content: center; }
+.exec-panel-lines > .exec-panel-strong:not(:last-child) { margin-bottom: 8px; }
 
-/* The variation orders. */
-.oa-table.exec-table.exec-variations thead th, .oa-table.exec-table.exec-variations thead td { top: 0; }
-.oa-table.exec-table td.exec-input--text { width: auto; min-width: 200px; }
-.oa-table.exec-table td.exec-pick { width: 1px; padding: 0 2px; }
-.oa-table.exec-table td.exec-pick select.oa-field.exec-filter { max-width: 280px; }
-.oa-table.exec-table.exec-variations td.exec-input:not(.exec-input--text) { width: 110px; }
-.oa-table.exec-table tr.exec-add-row > td { padding: 0 2px; }
-.oa-table.exec-table tr.exec-add-row:hover { background: none; }
-.oa-table.exec-table td.exec-line-remove { width: 28px; padding: 0; text-align: center; }
-.oa-table.exec-table td.exec-variation-number { width: 80px; min-width: 0; }
-.exec-variation-date { width: auto; }
-/* The proposed amount counts as it stands, so it reads as an amount. */
-.exec-variations .exec-quantity:not(.exec-line-text)::placeholder { color: var(--oa-text-secondary); opacity: 1; }
-/* Up to four total rows: they stick together, so the cells in them do not. */
-.oa-table.exec-table.exec-variations tfoot { position: sticky; bottom: 0; z-index: 1; }
-.oa-table.exec-table.exec-variations tfoot td { position: static; }
-.oa-table.exec-table.exec-variations tfoot tr:first-child td { border-top: 2px solid var(--oa-accent); }
-.oa-table.exec-table.exec-variations tfoot .exec-total--open td { color: var(--oa-text-secondary); }
-/* An order that does not count: its row reads quieter. */
-.oa-table.exec-table tr.exec-variation-open td.oa-number, .oa-table.exec-table tr.exec-variation-open td.exec-counts,
-.oa-table.exec-table tr.exec-variation-open .exec-quantity:not(:focus), .oa-table.exec-table tr.exec-variation-open select:not(:focus) { color: var(--oa-text-secondary); }
-.exec-foot-note { margin: 0; padding: 6px 8px; font-size: var(--oa-size-label); color: var(--oa-text-secondary); }
-/* No orders yet: the two kinds with what they are for. */
-.exec-start { padding: 16px; }
-.exec-start dl { display: grid; grid-template-columns: max-content 1fr; align-items: center; gap: 8px 14px; margin: 0 0 14px; }
-.exec-start dt > button { width: 100%; justify-content: flex-start; }
-.exec-start dd { margin: 0; }
-.exec-start p { margin: 0; color: var(--oa-text-secondary); }
-.exec-deviations { padding: 0 8px 8px; font-size: var(--oa-size-label); color: var(--oa-text-secondary); }
-/* In line with the start of an empty tab. */
-.exec-start + .exec-deviations { padding-inline: 16px; }
+/* Posts that differ from the contract without an order. */
+.exec-deviations { color: var(--oa-text-secondary); }
 .exec-deviations summary { cursor: pointer; }
-.exec-deviations p { margin: 4px 0 0; }
-.exec-deviations ul { margin: 4px 0 0; padding-inline-start: 18px; }
+.exec-deviations > p { margin-top: 4px; }
+.exec-deviations ul { margin: 4px 0 0; padding-inline-start: 18px; list-style: disc; }
+.exec-list .exec-deviations li { padding: 0; border: 0; }
 
 /* Measurement lines of a post in this term (issue #142): rows under the post, as in the estimate. */
 .exec-description > .exec-lines-toggle:not(.has-lines) { color: var(--oa-text-disabled); }

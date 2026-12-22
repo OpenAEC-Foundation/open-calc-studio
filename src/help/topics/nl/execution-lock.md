@@ -10,7 +10,7 @@ Zet een termijn vast zodra de cijfers ervan naar de opdrachtgever zijn, bijvoorb
 ## Een termijn vastzetten
 
 1. Open **Uitvoering** en klik op het tabblad van de termijn.
-2. Klik in het paneel **Termijnstaat** rechts op **Vastzetten**. Is het paneel ingeklapt, klik dan eerst op de balk met die naam.
+2. Klik bovenin het paneel **Termijnstaat** rechts op **Vastzetten**. Is het paneel ingeklapt, klik dan eerst op de balk met die naam.
 
 Eerdere termijnen die nog open staan worden ook vastgezet; het programma vraagt dat eerst. Op het tabblad van een vastgezette termijn staat een slotje, en boven de tabel staat sinds wanneer hij vastgezet is.
 

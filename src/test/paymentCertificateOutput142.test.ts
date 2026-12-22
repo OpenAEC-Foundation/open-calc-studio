@@ -93,7 +93,8 @@ describe('payment certificate on its way out (issue #142)', () => {
       ['Af: verrekening voorschot', '', 225, false],
       ['Te betalen excl. BTW', '', 2340, true],
     ]);
-    expect(paymentCertificateNote(certificate, ctx)).toBe('Voorlopig: deze termijn is nog niet vastgezet.');
+    expect(paymentCertificateNote(certificate, ctx)).toBe('Voorlopig, bedragen kunnen nog wijzigen.');
+    expect(paymentCertificateNote({ ...certificate, lockedDate: '2026-12-01' }, ctx)).toBeNull();
     // With VAT the rate is named and the amount incl. VAT closes the list.
     const withVat = paymentCertificateLines({ ...certificate, vatPercent: 21, vat: 491.4, payableInclVat: 2831.4 }, ctx);
     expect(withVat.slice(-2).map(line => [line.label, line.amount, line.strong])).toEqual([['BTW 21%', 491.4, false], ['Te betalen incl. BTW', 2831.4, true]]);
@@ -162,15 +163,16 @@ describe('payment certificate on its way out (issue #142)', () => {
     expect(text).toMatch(/Af: inhouding 5% 135,00/);
     expect(text).toMatch(/Af: verrekening voorschot 225,00/);
     expect(text).toMatch(/Te betalen excl\. BTW 2\.340,00/);
-    expect(text).toContain('Voorlopig: deze termijn is nog niet vastgezet.');
+    expect(text).toContain('Voorlopig, bedragen kunnen nog wijzigen.');
     // The markup rows of the estimate are no part of this document.
     expect(html).not.toContain('class="subtotal-row"');
 
-    // Locked: the note names the day, and the figures are those of that day.
+    // Locked: no note any more, and the figures are those of that day.
     s().setSchedule({ execution: lockTerm(twoTerms, 't2', s().items, paymentTermsOf(contract, s().items), '2026-12-01') });
     s().setSchedule({ contract: { ...contract, contractSum: 9000 } });
     const locked = plain(await generatePrintHtml(s().schedule, s().items, 'termijnstaat'));
-    expect(locked).toContain('Vastgezet op 1 december 2026.');
+    expect(locked).not.toContain('Voorlopig');
+    expect(locked).not.toContain('Vastgezet');
     expect(locked).toMatch(/Aanneemsom excl\. BTW 8\.400,00/);
     expect(locked).toMatch(/Te betalen excl\. BTW 2\.340,00/);
   });

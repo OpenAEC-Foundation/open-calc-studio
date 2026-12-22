@@ -575,7 +575,7 @@
     "lessWork": "Roboty zaniechane",
     "moreWorkHint": "Dochodzą roboty, na przykład dodatkowe okno.",
     "lessWorkHint": "Odpadają roboty, na przykład ścianka działowa.",
-    "variationsRule": "Liczy się, gdy wpiszesz datę uzgodnienia z zamawiającym.",
+    "variationsRule": "Zaznacz, gdy zamawiający wyrazi zgodę. Dopiero wtedy się liczy.",
     "lessWorkPoint": "Przy robotach zaniechanych wybierz w polu „Roboty w kosztorysie”, które roboty odpadają. Zostaną wtedy odjęte dokładnie raz.",
     "variationWork": "Roboty w kosztorysie",
     "variationAtOnce": "brak, kwota jednorazowo",
@@ -596,7 +596,11 @@
     "moreWorkPoint": "Czy roboty dodatkowe są też w kosztorysie? Umieść je tam w osobnym dziale i wybierz ten dział w polu „Roboty w kosztorysie”. Inaczej policzą się podwójnie.",
     "deviationsHelp": "Czy uzgodniono z zamawiającym roboty dodatkowe lub zaniechane? Dodaj je wtedy tutaj.",
     "milestoneChapterHint": "Wybierz dział, aby zobaczyć tutaj, jak zaawansowane są te roboty.",
-    "linesSum": "Suma, ilość z tego etapu"
+    "linesSum": "Suma, ilość z tego etapu",
+    "milestones": "Kamienie milowe",
+    "reachedIn": "Osiągnięty",
+    "agreed": "Uzgodnione",
+    "calculation": "Obliczenie"
   },
   "reportLogo": {
     "title": "Logo w raporcie",

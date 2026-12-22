@@ -573,7 +573,7 @@
     "lessWork": "Manjak radova",
     "moreWorkHint": "Radovi se dodaju, na primjer dodatni prozor.",
     "lessWorkHint": "Radovi otpadaju, na primjer pregradni zid.",
-    "variationsRule": "Računa se čim upišete datum kada je naručitelj dao suglasnost.",
+    "variationsRule": "Označite čim naručitelj da suglasnost. Tek se tada računa.",
     "lessWorkPoint": "Kod manjka radova u polju „Radovi u troškovniku” odaberite koji radovi otpadaju. Tada se oduzimaju točno jednom.",
     "variationWork": "Radovi u troškovniku",
     "variationAtOnce": "ništa, iznos odjednom",
@@ -594,7 +594,11 @@
     "moreWorkPoint": "Je li višak radova i u troškovniku? Stavite ga ondje u zasebno poglavlje i odaberite to poglavlje u polju „Radovi u troškovniku”. Inače se računa dvaput.",
     "deviationsHelp": "Jeste li s naručiteljem dogovorili višak ili manjak radova? Onda ga dodajte ovdje.",
     "milestoneChapterHint": "Odaberite poglavlje da ovdje vidite dokle su ti radovi stigli.",
-    "linesSum": "Zbroj, količina ove situacije"
+    "linesSum": "Zbroj, količina ove situacije",
+    "milestones": "Prekretnice",
+    "reachedIn": "Postignuta",
+    "agreed": "Dogovoreno",
+    "calculation": "Izračun"
   },
   "reportLogo": {
     "title": "Logotip izvještaja",

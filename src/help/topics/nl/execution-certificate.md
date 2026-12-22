@@ -14,7 +14,9 @@ Gebruik de termijnstaat als je een termijn factureert: één pagina die laat zie
 3. Een andere termijn kies je in de balk boven het rapport.
 4. Klik op **PDF Export** of **Afdrukken**.
 
-Het paneel staat in **Uitvoering** op de plek van **Eigenschappen** en laat dezelfde regels al zien terwijl je de termijn invult; onderin staat altijd wat er te betalen is. Met de dubbele pijl in de kop klap je het in tot een balk aan de zijkant; klik op die balk om het weer te openen. Sleep de linkerrand om het breder of smaller te maken.
+Het paneel staat in **Uitvoering** op de plek van **Eigenschappen** en rekent mee terwijl je de termijn invult. Bovenaan staat altijd wat er te betalen is. Daaronder kies je hoe de opdrachtgever betaalt en staan de onderdelen: **Mijlpalen** als er in vaste delen betaald wordt, **Meer- en minderwerk**, en **Berekening** met dezelfde regels als de termijnstaat. Klik op een kop om dat deel open of dicht te klappen; het programma onthoudt je keuze.
+
+Met de dubbele pijl rechtsboven klap je het hele paneel in tot een balk aan de zijkant; klik op die balk om het weer te openen. Sleep de linkerrand om het breder of smaller te maken.
 
 ## Wat de regels betekenen
 
@@ -40,4 +42,4 @@ Een **Contractnummer** uit de kaart **Contract** staat boven de termijnstaat, v�
 
 ## Voorlopig of definitief
 
-Onder de tabel staat of de termijn is vastgezet. Zolang hij open staat is de termijnstaat voorlopig en beweegt hij mee met elke wijziging in de begroting. Zet de termijn vast als je de termijnstaat verstuurt; zie [Een termijn vastzetten in Uitvoering](help:execution-lock). De volgende termijn trekt deze dan af zoals hij was, ook als prijzen of de aanneemsom later veranderen.
+Zolang de termijn open staat is de termijnstaat voorlopig en beweegt hij mee met elke wijziging in de begroting. Dat staat dan onder de tabel; na het vastzetten verdwijnt die regel. Zet de termijn vast als je de termijnstaat verstuurt; zie [Een termijn vastzetten in Uitvoering](help:execution-lock). De volgende termijn trekt deze dan af zoals hij was, ook als prijzen of de aanneemsom later veranderen.

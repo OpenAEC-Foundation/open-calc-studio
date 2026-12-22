@@ -1,26 +1,27 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatDecimals, getNumberLocale } from '@/utils/formatting';
-import { parseLocalIsoDate } from '@/utils/localDate';
+import { localIsoDate, parseLocalIsoDate } from '@/utils/localDate';
 import { progressOf, type ExecutionRow, type ExecutionStatement } from '@/services/execution/executionStatement';
 import { agreeOrder, contractDeviations, countsFrom, isLessWork, nextVariationNumber, orderAmount, type ContractDeviation, type ContractLevel } from '@/services/execution/variations';
 import type { ContractBaseline, ExecutionData, VariationOrder } from '@/types/costModel';
 import { historyKey, isSaveKey, stepHistory } from './entryKeys';
 import { Field } from './Field';
+import { MoreButton } from './MoreButton';
 import { parseAmount } from './parseAmount';
 
 /**
  * Meer- en minderwerk (issue #46): the variation orders on top of the
- * contract. Extra work can point at the chapter of the estimate that holds
- * it, less work at the chapter or post that is dropped; both can also be a
- * bare amount. Only an order with the day the client agreed counts, and each
- * row says itself whether it does, and from which term.
+ * contract, in the side panel of the term. One line each, as the milestones:
+ * a tick says the client agreed, and the arrow folds out the rest. Extra work
+ * can point at the chapter of the estimate that holds it, less work at the
+ * chapter or post that is dropped; both can also be a bare amount. Only an
+ * order with the day the client agreed counts; the line says in which term.
  *
  * The amount can be typed at any time. Left empty it follows the work the
  * order points at, until the client agrees: that day it is fixed.
  *
- * Below the table, or below the start when there is no order yet: the posts
- * that differ from the contract without an order.
+ * Below the list: the posts that differ from the contract without an order.
  */
 
 /** The chapters with contract work in them: a post below them was in the contract estimate. */
@@ -65,8 +66,13 @@ const DateCell: React.FC<{ value: string | undefined; label: string; onCommit: (
 /** Shown in a list of deviations, so a long list stays short. */
 const DEVIATIONS_SHOWN = 12;
 
-export const VariationsTable: React.FC<{
+export const VariationsList: React.FC<{
   execution: ExecutionData;
+  /** The term on screen, by its place; an order that counts from a later one says so. */
+  at: number;
+  /** The term can no longer change: only the orders that count in it, to read. */
+  frozen: boolean;
+  counted: readonly string[];
   numbers: readonly number[];
   /** The statement of the estimate of today: the chapters and their amounts as they stand now. */
   statement: ExecutionStatement;
@@ -76,12 +82,13 @@ export const VariationsTable: React.FC<{
   levelFor: (orders: VariationOrder[]) => ContractLevel;
   money: (value: number) => string;
   onVariations: (orders: VariationOrder[]) => void;
-}> = ({ execution, numbers, statement, level, levelFor, money, onVariations }) => {
+}> = ({ execution, at, frozen, counted, numbers, statement, level, levelFor, money, onVariations }) => {
   const { t } = useTranslation();
   const { t: tr } = useTranslation('report');
   const orders = execution.variations ?? [];
   const baseline = execution.baseline;
-  const deviations = contractDeviations(execution, statement);
+  const shown = frozen ? orders.filter(order => counted.includes(order.id)) : orders;
+  const deviations = frozen ? [] : contractDeviations(execution, statement);
   const chapters = useMemo(() => statement.rows.filter(row => row.kind === 'chapter'), [statement.rows]);
 
   const rootRef = useRef<HTMLDivElement>(null);
@@ -92,10 +99,12 @@ export const VariationsTable: React.FC<{
     focusNext.current = null;
     if (next === null || !rootRef.current) return;
     const find = (selector: string) => [...rootRef.current!.querySelectorAll<HTMLElement>(selector)];
-    if (next === 'new') { find('.exec-variation-description').pop()?.focus(); return; }
-    const buttons = find('.exec-line-remove button');
+    if (next === 'new') { find('.exec-item-name').pop()?.focus(); return; }
+    const buttons = find('.exec-item-more');
     (buttons[next] ?? buttons[next - 1] ?? find('.exec-add')[0])?.focus();
   }, [orders.length]);
+  /** The order whose details are folded out; a new one starts that way. */
+  const [openId, setOpenId] = useState<string | null>(null);
   // Without orders the deviations are what there is to see; adding one from the list does not fold it.
   const [deviationsOpen, setDeviationsOpen] = useState(orders.length === 0);
 
@@ -154,20 +163,22 @@ export const VariationsTable: React.FC<{
     onVariations(orders.filter(other => other.id !== order.id));
   };
   const add = (less: boolean) => {
+    const id = crypto.randomUUID();
     focusNext.current = 'new';
-    onVariations([...orders, { id: crypto.randomUUID(), number: nextVariationNumber(orders, t('execution.variationPrefix')), description: '', ...(less ? { less: true as const } : {}) }]);
+    setOpenId(id);
+    onVariations([...orders, { id, number: nextVariationNumber(orders, t('execution.variationPrefix')), description: '', ...(less ? { less: true as const } : {}) }]);
   };
-  const addButton = (less: boolean, quiet: boolean) => (
-    <button type="button" className={`oa-button oa-button--compact exec-add${quiet ? ' oa-button--quiet' : ''}`} onClick={() => add(less)}>{t(less ? 'execution.lessWork' : 'execution.moreWork')}</button>
+  const addButton = (less: boolean) => (
+    <button type="button" className="oa-button oa-button--quiet oa-button--compact exec-add" title={t(less ? 'execution.lessWorkHint' : 'execution.moreWorkHint')} onClick={() => add(less)}>{t(less ? 'execution.lessWork' : 'execution.moreWork')}</button>
   );
 
   /** Whether an order counts, and from when; or why not. */
-  const counts = (order: VariationOrder, row: ExecutionRow | undefined): string => {
+  const countsText = (order: VariationOrder, row: ExecutionRow | undefined): string => {
     if (!order.approvedOn) return t('execution.countsNotAgreed');
     if (order.amount === undefined && !row) return t('execution.countsNoAmount');
-    const at = countsFrom(execution, order);
-    if (at === null) return t(execution.terms.length > 0 ? 'execution.countsNext' : 'execution.countsFirst');
-    const term = t('execution.term', { number: numbers[at] });
+    const from = countsFrom(execution, order);
+    if (from === null) return t(execution.terms.length > 0 ? 'execution.countsNext' : 'execution.countsFirst');
+    const term = t('execution.term', { number: numbers[from] });
     // A chapter without prices has no progress to bill by: its order counts at once, as a bare amount does.
     return order.chapterId && row && (row.budgetAmount !== 0 || !order.amount)
       ? t('execution.countsFrom', { term, percent: `${formatDecimals((progressOf(row) ?? 0) * 100, 0, 1) || '0'}%` })
@@ -226,118 +237,81 @@ export const VariationsTable: React.FC<{
     </details>
   );
 
-  if (orders.length === 0) {
-    return (
-      <div className="exec-table-wrap" ref={rootRef}>
-        <div className="exec-start">
-          <dl>
-            <dt>{addButton(false, false)}</dt><dd>{t('execution.moreWorkHint')}</dd>
-            <dt>{addButton(true, false)}</dt><dd>{t('execution.lessWorkHint')}</dd>
-          </dl>
-          <p>{t('execution.variationsRule')}</p>
-        </div>
-        {deviationList}
-      </div>
-    );
-  }
-
   return (
-    <div className="exec-table-wrap" ref={rootRef}>
-      <table className="oa-table exec-table exec-variations">
-        <thead>
-          <tr>
-            <th scope="col">{t('execution.variationNumber')}</th>
-            <th scope="col">{t('execution.variationKind')}</th>
-            <th scope="col">{tr('columns.description')}</th>
-            <th scope="col">{t('execution.variationWork')}</th>
-            <th scope="col" className="oa-number">{tr('columns.amount')}</th>
-            <th scope="col">{t('execution.variationApprovedOn')}</th>
-            <th scope="col">{t('execution.counts')}</th>
-            <td />
-          </tr>
-        </thead>
-        <tbody>
-          {orders.map((order, index) => {
-            const name = [order.number, order.description.trim()].filter(Boolean).join(' ') || `${t('execution.variations')} ${index + 1}`;
-            const less = isLessWork(order);
-            const own = order.chapterId ?? order.droppedId;
-            const row = statement.rows.find(candidate => candidate.id === own);
-            return (
-              <tr key={order.id} className={order.approvedOn ? undefined : 'exec-variation-open'}>
-                <td className="exec-input exec-input--text exec-variation-number">
-                  <Field className="exec-quantity exec-line-text" value={order.number} label={`${t('execution.variationNumber')}: ${name}`}
-                    onCommit={(text) => { change(order.id, { number: text.trim() }); return true; }} />
-                </td>
-                <td className="exec-pick">
-                  <select className="oa-field oa-field--compact exec-filter" aria-label={`${t('execution.variationKind')}: ${name}`} value={less ? 'less' : 'more'}
-                    onChange={(e) => setKind(order, e.target.value === 'less')}>
-                    <option value="more">{t('execution.moreWork')}</option>
-                    <option value="less">{t('execution.lessWork')}</option>
-                  </select>
-                </td>
-                <td className="exec-input exec-input--text">
-                  <Field className="exec-quantity exec-line-text exec-variation-description" value={order.description} label={`${tr('columns.description')}: ${name}`}
-                    placeholder={tr('columns.description')} onCommit={(text) => { change(order.id, { description: text.trim() }); return true; }} />
-                </td>
-                <td className="exec-pick exec-variation-work">
-                  <select className="oa-field oa-field--compact exec-filter" aria-label={`${t('execution.variationWork')}: ${name}`} value={own ?? ''} onChange={(e) => link(order, e.target.value)}>
-                    <option value="">{t('execution.variationAtOnce')}</option>
-                    {own && !row && <option value={own}>{t('execution.variationGone')}</option>}
-                    {less ? statement.rows.map(candidate => option(candidate, order)) : contract.length > 0 && fresh.length > 0 ? (
-                      <>
-                        <optgroup label={t('execution.variationNewChapters')}>{fresh.map(candidate => option(candidate, order))}</optgroup>
-                        <optgroup label={t('execution.variationContractChapters')}>{contract.map(candidate => option(candidate, order))}</optgroup>
-                      </>
-                    ) : chapters.map(candidate => option(candidate, order))}
-                  </select>
-                </td>
-                <td className="exec-input">
-                  {/* Nothing typed: what the work comes to, as the grey text of the empty field. */}
-                  <Field value={order.amount === undefined ? '' : formatDecimals(order.amount, 2) || '0'} label={`${tr('columns.amount')}: ${name}`}
-                    placeholder={row ? formatDecimals(orderAmount(order, statement.rows, level.factor, orders), 2) || '0' : '0'} onCommit={(text) => setAmount(order, text)} />
-                </td>
-                <td className="exec-pick">
-                  <DateCell value={order.approvedOn} label={`${t('execution.variationApprovedOn')}: ${name}`} onCommit={(date) => agree(order.id, date)} />
-                </td>
-                <td className="exec-counts">{counts(order, row)}</td>
-                <td className="exec-line-remove">
-                  <button type="button" className="oa-button oa-button--quiet oa-button--compact" aria-label={`${t('execution.variationRemove')}: ${name}`}
-                    title={t('execution.variationRemove')} onClick={() => remove(order, name)}>×</button>
-                </td>
-              </tr>
-            );
-          })}
-          <tr className="exec-add-row">
-            <td colSpan={8}>{addButton(false, true)}{addButton(true, true)}</td>
-          </tr>
-        </tbody>
-        <tfoot>
-          <tr className="exec-total exec-total--contract">
-            <td colSpan={4}>{t('contractSumExclVat')}</td>
-            <td className="oa-number">{money(level.contractSum)}</td>
-            <td colSpan={3} />
-          </tr>
-          <tr className="exec-total exec-total--contract">
-            <td colSpan={4}>{t('execution.variationsTotal')}</td>
-            <td className="oa-number">{money(level.variations)}</td>
-            <td colSpan={3} />
-          </tr>
-          <tr className="exec-total">
-            <td colSpan={4}>{t('execution.contractSumAfter')}</td>
-            <td className="oa-number">{money(level.sumAfter)}</td>
-            <td colSpan={3} />
-          </tr>
-          {orders.some(order => !order.approvedOn) && (
-            <tr className="exec-total exec-total--contract exec-total--open">
-              <td colSpan={4}>{t('execution.ordersNotAgreed')}</td>
-              <td className="oa-number">{money(open)}</td>
-              <td colSpan={3} />
-            </tr>
+    <div className="exec-list" ref={rootRef}>
+      {shown.length > 0 && (
+        <>
+          <div className="exec-item-head exec-item--order" aria-hidden="true">
+            <span>{tr('columns.description')}</span><span>{t('execution.counts')}</span><span>{tr('columns.amount')}</span>
+          </div>
+          <ul>
+            {shown.map((order) => {
+              const name = [order.number, order.description.trim()].filter(Boolean).join(' ') || `${t('execution.variations')} ${orders.indexOf(order) + 1}`;
+              const less = isLessWork(order);
+              const own = order.chapterId ?? order.droppedId;
+              const row = statement.rows.find(candidate => candidate.id === own);
+              const expanded = !frozen && openId === order.id;
+              const from = countsFrom(execution, order);
+              const noAmount = !!order.approvedOn && order.amount === undefined && !row;
+              // Ticked and yet not in this term: the line says why.
+              const reason = noAmount ? `${t('execution.counts')}: ${t('execution.countsNoAmount')}` : order.approvedOn && (from === null || from > at) ? t('execution.ordersLater') : '';
+              const agreed = `${t('execution.variationApprovedOn')}: ${name}`;
+              return (
+                <li key={order.id} className={[expanded && 'is-open', !order.approvedOn && 'is-waiting'].filter(Boolean).join(' ') || undefined}>
+                  <div className="exec-item exec-item--order">
+                    {frozen ? <span /> : <MoreButton open={expanded} name={name} onClick={() => setOpenId(expanded ? null : order.id)} />}
+                    <input type="checkbox" aria-label={agreed} title={agreed} checked={!!order.approvedOn} disabled={frozen}
+                      onChange={(e) => agree(order.id, e.target.checked ? localIsoDate() : '')} />
+                    <span className="exec-item-number" title={order.number}>{order.number}</span>
+                    <Field className="exec-quantity exec-item-name" value={order.description} label={`${tr('columns.description')}: ${name}`} disabled={frozen}
+                      placeholder={tr('columns.description')} onCommit={(text) => { change(order.id, { description: text.trim() }); return true; }} />
+                    <span className="exec-item-term">{from !== null && !noAmount ? t('execution.term', { number: numbers[from] }) : ''}</span>
+                    {/* Nothing typed: what the work comes to, as the grey text of the empty field. */}
+                    <Field value={order.amount === undefined ? '' : formatDecimals(order.amount, 2) || '0'} label={`${tr('columns.amount')}: ${name}`} disabled={frozen}
+                      placeholder={row ? formatDecimals(orderAmount(order, statement.rows, level.factor, orders), 2) || '0' : '0'} onCommit={(text) => setAmount(order, text)} />
+                  </div>
+                  {reason && !expanded && <p className="exec-item-reason">{reason}</p>}
+                  {expanded && (
+                    <div className="exec-item-details">
+                      <span aria-hidden="true">{t('execution.variationNumber')}</span>
+                      <Field className="oa-field oa-field--compact exec-variation-number" value={order.number} label={`${t('execution.variationNumber')}: ${name}`}
+                        onCommit={(text) => { change(order.id, { number: text.trim() }); return true; }} />
+                      <span aria-hidden="true">{t('execution.variationKind')}</span>
+                      <select className="oa-field oa-field--compact exec-variation-kind" aria-label={`${t('execution.variationKind')}: ${name}`} value={less ? 'less' : 'more'}
+                        onChange={(e) => setKind(order, e.target.value === 'less')}>
+                        <option value="more">{t('execution.moreWork')}</option>
+                        <option value="less">{t('execution.lessWork')}</option>
+                      </select>
+                      <span aria-hidden="true">{t('execution.variationWork')}</span>
+                      <select className="oa-field oa-field--compact exec-variation-work" aria-label={`${t('execution.variationWork')}: ${name}`} aria-describedby={own ? undefined : `${order.id}-work`} value={own ?? ''} onChange={(e) => link(order, e.target.value)}>
+                        <option value="">{t('execution.variationAtOnce')}</option>
+                        {own && !row && <option value={own}>{t('execution.variationGone')}</option>}
+                        {less ? statement.rows.map(candidate => option(candidate, order)) : contract.length > 0 && fresh.length > 0 ? (
+                          <>
+                            <optgroup label={t('execution.variationNewChapters')}>{fresh.map(candidate => option(candidate, order))}</optgroup>
+                            <optgroup label={t('execution.variationContractChapters')}>{contract.map(candidate => option(candidate, order))}</optgroup>
+                          </>
+                        ) : chapters.map(candidate => option(candidate, order))}
+                      </select>
+                      {!own && <p id={`${order.id}-work`} className="exec-item-hint">{t(less ? 'execution.lessWorkPoint' : 'execution.moreWorkPoint')}</p>}
+                      <span aria-hidden="true">{t('execution.variationApprovedOn')}</span>
+                      <DateCell value={order.approvedOn} label={agreed} onCommit={(date) => agree(order.id, date)} />
+                      <span>{t('execution.counts')}</span>
+                      <p className="exec-counts">{countsText(order, row)}</p>
+                      <button type="button" className="oa-button oa-button--quiet oa-button--compact exec-item-remove" onClick={() => remove(order, name)}>{t('execution.variationRemove')}</button>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+          {!frozen && orders.some(order => !order.approvedOn) && (
+            <p className="exec-item-sum exec-item-sum--waiting"><span>{t('execution.ordersNotAgreed')}</span><span>{money(open)}</span></p>
           )}
-        </tfoot>
-      </table>
-      {orders.some(order => isLessWork(order) && !order.droppedId) && <p className="exec-foot-note">{t('execution.lessWorkPoint')}</p>}
-      {orders.some(order => !isLessWork(order) && !order.chapterId) && <p className="exec-foot-note">{t('execution.moreWorkPoint')}</p>}
+        </>
+      )}
+      {!frozen && <div className="exec-list-add">{addButton(false)}{addButton(true)}</div>}
+      {!frozen && !orders.some(order => order.approvedOn) && <p className="exec-panel-note">{t('execution.variationsRule')}</p>}
       {deviationList}
     </div>
   );

@@ -607,7 +607,7 @@
     "lessWork": "Minderwerk",
     "moreWorkHint": "Er komt werk bij, bijvoorbeeld een extra raam.",
     "lessWorkHint": "Er vervalt werk, bijvoorbeeld een binnenwand.",
-    "variationsRule": "Het telt mee zodra je de datum invult waarop de opdrachtgever akkoord gaf.",
+    "variationsRule": "Vink het aan zodra de opdrachtgever akkoord is. Pas dan telt het mee.",
     "lessWorkPoint": "Kies bij minderwerk onder Werk in begroting welk werk vervalt. Dan gaat het er precies één keer af.",
     "variationWork": "Werk in begroting",
     "variationAtOnce": "geen, bedrag in één keer",
@@ -628,7 +628,11 @@
     "moreWorkPoint": "Staat het meerwerk ook in de begroting? Zet het daar in een eigen hoofdstuk en kies dat onder Werk in begroting. Anders telt het dubbel.",
     "deviationsHelp": "Is er met de opdrachtgever meer- of minderwerk afgesproken? Voeg het hier dan toe.",
     "linesSum": "Som, de hoeveelheid van deze termijn",
-    "milestoneChapterHint": "Kies een hoofdstuk om hier te zien hoe ver dat werk is."
+    "milestoneChapterHint": "Kies een hoofdstuk om hier te zien hoe ver dat werk is.",
+    "milestones": "Mijlpalen",
+    "reachedIn": "Bereikt",
+    "agreed": "Akkoord",
+    "calculation": "Berekening"
   },
   "reportLogo": {
     "title": "Rapport-logo",

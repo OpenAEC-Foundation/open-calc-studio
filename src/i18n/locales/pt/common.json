@@ -573,7 +573,7 @@
     "lessWork": "Trabalhos a menos",
     "moreWorkHint": "Acrescentam-se trabalhos, por exemplo mais uma janela.",
     "lessWorkHint": "Suprimem-se trabalhos, por exemplo uma parede interior.",
-    "variationsRule": "A ordem conta assim que indicar a data em que o cliente deu o seu acordo.",
+    "variationsRule": "Assinale assim que o cliente tenha dado o seu acordo. Só então conta.",
     "lessWorkPoint": "Nos trabalhos a menos, escolha em «Trabalhos no orçamento» o que é suprimido. Assim, é descontado uma única vez.",
     "variationWork": "Trabalhos no orçamento",
     "variationAtOnce": "nenhum, valor de uma só vez",
@@ -594,7 +594,11 @@
     "moreWorkPoint": "Os trabalhos a mais também estão no orçamento? Coloque-os lá num capítulo próprio e escolha-o em «Trabalhos no orçamento». Caso contrário, contam a dobrar.",
     "deviationsHelp": "Acordou trabalhos a mais ou a menos com o cliente? Então acrescente-os aqui.",
     "milestoneChapterHint": "Escolha um capítulo para ver aqui o avanço desses trabalhos.",
-    "linesSum": "Total, a quantidade deste auto"
+    "linesSum": "Total, a quantidade deste auto",
+    "milestones": "Marcos",
+    "reachedIn": "Atingido",
+    "agreed": "Acordados",
+    "calculation": "Cálculo"
   },
   "reportLogo": {
     "title": "Logótipo do relatório",

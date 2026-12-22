@@ -573,7 +573,7 @@
     "lessWork": "Poistuva työ",
     "moreWorkHint": "Työtä tulee lisää, esimerkiksi ylimääräinen ikkuna.",
     "lessWorkHint": "Työtä jää pois, esimerkiksi väliseinä.",
-    "variationsRule": "Lasketaan mukaan, kun täytät päivän, jona tilaaja hyväksyi sen.",
+    "variationsRule": "Merkitse, kun tilaaja on hyväksynyt sen. Vasta silloin se lasketaan mukaan.",
     "lessWorkPoint": "Valitse poistuvalle työlle kohdassa ”Työ kustannusarviossa”, mikä työ jää pois. Silloin se vähennetään täsmälleen kerran.",
     "variationWork": "Työ kustannusarviossa",
     "variationAtOnce": "ei mitään, summa kerralla",
@@ -594,7 +594,11 @@
     "moreWorkPoint": "Onko lisätyö myös kustannusarviossa? Sijoita se siellä omaan lukuunsa ja valitse luku kohdassa ”Työ kustannusarviossa”. Muuten se lasketaan kahteen kertaan.",
     "deviationsHelp": "Oletko sopinut tilaajan kanssa lisätyöstä tai poistuvasta työstä? Lisää se silloin tähän.",
     "milestoneChapterHint": "Valitse luku, niin näet tässä, kuinka pitkällä se työ on.",
-    "linesSum": "Summa, tämän maksuerän määrä"
+    "linesSum": "Summa, tämän maksuerän määrä",
+    "milestones": "Välitavoitteet",
+    "reachedIn": "Saavutettu",
+    "agreed": "Sovittu",
+    "calculation": "Laskelma"
   },
   "reportLogo": {
     "title": "Raportin logo",

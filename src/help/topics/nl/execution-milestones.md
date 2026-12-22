@@ -18,13 +18,13 @@ De mijlpalen gelden voor het hele project. Staan er nog andere termijnen open, d
 
 ## Een mijlpaal is bereikt
 
-Open de termijn waarin de mijlpaal bereikt is en vink hem aan. De bedragen in het paneel rekenen meteen mee. Een mijlpaal hoort bij hoogstens één termijn: in de andere termijnen staat eronder in welke.
+Open de termijn waarin de mijlpaal bereikt is en vink hem aan. Het bedrag rekent meteen mee. Een mijlpaal hoort bij hoogstens één termijn: in de kolom **Bereikt** staat welke.
 
 ## Een mijlpaal bij een hoofdstuk
 
-Klik op het pijltje achter de mijlpaal en kies onder **Hoort bij** een hoofdstuk van de begroting. Onder de naam staat dan hoe ver dat hoofdstuk is na de termijn die je open hebt. Het programma vinkt een mijlpaal nooit zelf aan.
+Klik op het pijltje voor de mijlpaal en kies onder **Hoort bij** een hoofdstuk van de begroting. Daaronder staat dan hoe ver dat hoofdstuk is na de termijn die je open hebt. Het programma vinkt een mijlpaal nooit zelf aan.
 
-Een mijlpaal die niet bij één hoofdstuk hoort, zoals "bij opdracht" of "wind- en waterdicht", laat je op **geen** staan. Achter hetzelfde pijltje vind je **Mijlpaal verwijderen**.
+Een mijlpaal die niet bij één hoofdstuk hoort, zoals "bij opdracht" of "wind- en waterdicht", laat je op **geen** staan. Onder hetzelfde pijltje vind je **Mijlpaal verwijderen**.
 
 ## Wat de termijnstaat doet
 

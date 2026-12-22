@@ -573,7 +573,7 @@
     "lessWork": "Travaux en moins",
     "moreWorkHint": "Des travaux s'ajoutent, par exemple une fenêtre supplémentaire.",
     "lessWorkHint": "Des travaux sont supprimés, par exemple une cloison.",
-    "variationsRule": "L'avenant compte dès que vous indiquez la date à laquelle le client l'a accepté.",
+    "variationsRule": "Cochez l'avenant dès que le client l'a accepté. Ce n'est qu'alors qu'il compte.",
     "lessWorkPoint": "Pour des travaux en moins, choisissez sous « Travaux dans l'estimation » ce qui est supprimé. Le montant est alors déduit une seule fois.",
     "variationWork": "Travaux dans l'estimation",
     "variationAtOnce": "aucun, montant en une fois",
@@ -594,7 +594,11 @@
     "moreWorkPoint": "Les travaux en plus figurent-ils aussi dans l'estimation ? Placez-les-y dans un lot à part et choisissez ce lot sous « Travaux dans l'estimation ». Sinon, ils comptent deux fois.",
     "deviationsHelp": "Avez-vous convenu de travaux en plus ou en moins avec le client ? Ajoutez-les alors ici.",
     "milestoneChapterHint": "Choisissez un lot pour voir ici l'avancement de ces travaux.",
-    "linesSum": "Total, la quantité de cette situation"
+    "linesSum": "Total, la quantité de cette situation",
+    "milestones": "Jalons",
+    "reachedIn": "Atteint",
+    "agreed": "Acceptés",
+    "calculation": "Calcul"
   },
   "reportLogo": {
     "title": "Logo du rapport",
