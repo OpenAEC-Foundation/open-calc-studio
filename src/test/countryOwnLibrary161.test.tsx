@@ -77,6 +77,8 @@ describe('library dialog', () => {
   let root: Root;
   beforeEach(() => {
     (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+    // jsdom has no scrollIntoView; the list scrolls the selected row into view.
+    if (!Element.prototype.scrollIntoView) Element.prototype.scrollIntoView = () => {};
     useAppStore.setState({
       schedule: { ...createDefaultSchedule(), priceCountry: 'ES' }, items: [], undoStack: [], redoStack: [],
       documents: [{ id: 'doc', fileName: 'a.ifcx', filePath: null, isModified: false, items: [], schedule: createDefaultSchedule() } as never], activeDocumentId: 'doc',
