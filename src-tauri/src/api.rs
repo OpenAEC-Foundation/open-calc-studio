@@ -8,9 +8,11 @@
 //!     event used by the WebSocket bridge, so the existing mcpBridge.ts
 //!     handler applies the change to the Zustand store.
 //!
-//! Auth: loopback-only binding + optional `Authorization: Bearer <token>`
-//! header if the `OCS_API_TOKEN` env var is set. No TLS (loopback only).
+//! Auth: loopback-only binding + an `Authorization: Bearer <key>` header with
+//! the key of this start (see `local_key`). Only `health` and `openapi.json`
+//! answer without it. No TLS (loopback only).
 
+use crate::local_key::LocalKey;
 use axum::{
     extract::{Path, State},
     http::{HeaderMap, StatusCode},
@@ -62,23 +64,30 @@ const EXPORT_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(90);
 struct AppState {
     app: AppHandle,
     snapshot: SharedSnapshot,
-    token: Option<String>,
+    key: Arc<LocalKey>,
+    port: u16,
     pending: PendingResults,
 }
 
+pub fn api_port() -> u16 {
+    std::env::var("OCS_API_PORT").ok().and_then(|v| v.parse::<u16>().ok()).unwrap_or(API_PORT)
+}
+
 /// Spawn the REST API server on a background tokio task.
-pub fn start_api_server(app: AppHandle, snapshot: SharedSnapshot, pending: PendingResults) {
-    let token = std::env::var("OCS_API_TOKEN").ok().filter(|s| !s.is_empty());
-    let state = AppState { app, snapshot, token, pending };
+pub fn start_api_server(app: AppHandle, snapshot: SharedSnapshot, pending: PendingResults, key: Arc<LocalKey>) {
+    let port = api_port();
+    let state = AppState { app, snapshot, key: key.clone(), port, pending };
 
     tauri::async_runtime::spawn(async move {
         let app = build_router(state);
 
-        let port = std::env::var("OCS_API_PORT").ok().and_then(|v| v.parse::<u16>().ok()).unwrap_or(API_PORT);
         let addr = format!("127.0.0.1:{}", port);
         match tokio::net::TcpListener::bind(&addr).await {
             Ok(listener) => {
                 info!("[REST API] Listening on http://{}", addr);
+                if let Err(e) = key.publish(port) {
+                    error!("[REST API] Cannot write the key, so no program can connect: {}", e);
+                }
                 if let Err(e) = axum::serve(listener, app).await {
                     error!("[REST API] Server crashed: {}", e);
                 }
@@ -139,17 +148,10 @@ fn build_router(state: AppState) -> Router {
 // ─── Auth ───────────────────────────────────────────────────────────────
 
 fn check_auth(state: &AppState, headers: &HeaderMap) -> Result<(), ApiError> {
-    let Some(expected) = state.token.as_ref() else {
+    if state.key.accepts(headers.get("authorization").and_then(|h| h.to_str().ok())) {
         return Ok(());
-    };
-    let provided = headers
-        .get("authorization")
-        .and_then(|h| h.to_str().ok())
-        .and_then(|s| s.strip_prefix("Bearer "));
-    match provided {
-        Some(t) if t == expected => Ok(()),
-        _ => Err(ApiError::unauthorized()),
     }
+    Err(ApiError::with_detail(StatusCode::UNAUTHORIZED, "missing or invalid Authorization header", state.key.refusal(state.port)))
 }
 
 // ─── Error helper ───────────────────────────────────────────────────────
@@ -169,9 +171,6 @@ impl ApiError {
     }
     fn with_detail(status: StatusCode, msg: impl Into<String>, detail: impl Into<String>) -> Self {
         Self { error: msg.into(), detail: Some(detail.into()), status }
-    }
-    fn unauthorized() -> Self {
-        Self::new(StatusCode::UNAUTHORIZED, "missing or invalid Authorization header")
     }
     fn unavailable() -> Self {
         Self::with_detail(

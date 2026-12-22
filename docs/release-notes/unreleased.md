@@ -4,6 +4,12 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
 
 ## Nog niet uitgebracht
 
+- **Andere programma's hebben een sleutel nodig** (#236): een AI-assistent of
+  script dat met de open app werkt, moet nu een sleutel laten zien die bij elke
+  start nieuw is. Zonder sleutel komt niets er meer in. De MCP-server zoekt de
+  sleutel zelf op; start je AI-programma na de update één keer opnieuw. Een
+  eigen script leest de sleutel uit een bestand, zie
+  [de desktop-API](../api/README.md#rest-api-authentication).
 - **Het hele project als IFCX (.ifcx):** opslaan met de extensie `.ifcx`
   (bestandstype **IFCX (IFC5)** bij **Opslaan als**) schrijft nu echte IFCX
   volgens het gedeelde OpenAEC-schema, met alles erin: regels, meetstaten,

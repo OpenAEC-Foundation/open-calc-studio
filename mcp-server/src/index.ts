@@ -1,6 +1,7 @@
 import { APP_VERSION } from './version.js';
 import { createHttpMcp } from './httpTransport';
 import { registerAppTools } from './appTools';
+import { desktopAuthorization } from './desktopKey';
 import { registerCalcTools } from './calcTools';
 import { registerRecipeTools } from './recipeTools';
 import { importIfcx } from '../../src/services/importers/ifcxImporter';
@@ -71,14 +72,15 @@ const REPO_ROOT = resolve(__dirname, "..", "..");
 // WebSocket Bridge to Tauri App (ws://127.0.0.1:9741)
 // ===========================================================================
 
-const WS_BRIDGE_URL = "ws://127.0.0.1:9741";
+const WS_BRIDGE_PORT = 9741;
+const WS_BRIDGE_URL = `ws://127.0.0.1:${WS_BRIDGE_PORT}`;
 let wsBridge: WebSocket | null = null;
 let wsReconnectTimer: ReturnType<typeof setTimeout> | null = null;
 
 function connectBridge() {
   if (wsBridge && wsBridge.readyState === WebSocket.OPEN) return;
   try {
-    const ws = new WebSocket(WS_BRIDGE_URL);
+    const ws = new WebSocket(WS_BRIDGE_URL, { headers: desktopAuthorization(WS_BRIDGE_PORT) });
     ws.on("open", () => {
       console.error("[MCP Bridge] Connected to Tauri app at", WS_BRIDGE_URL);
       wsBridge = ws;

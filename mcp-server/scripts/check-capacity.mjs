@@ -8,8 +8,10 @@ if (!['http://127.0.0.1:19742', 'http://127.0.0.1:29742'].includes(endpoint)) th
 const root = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const sample = JSON.parse(await readFile(join(root, 'public/data/voorbeeld.ifcCalc'), 'utf8'));
 const template = sample.items.find(item => item.rowType === 'regel'), chapter = sample.items.find(item => item.rowType === 'chapter');
+// The key of the test desktop (src-tauri/src/local_key.rs): start both with the same OCS_API_TOKEN.
+const authorization = process.env.OCS_API_TOKEN ? { authorization: `Bearer ${process.env.OCS_API_TOKEN}` } : {};
 async function command(action, params = {}) {
-  const response = await fetch(endpoint + '/api/v1/command', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action, params }), signal: AbortSignal.timeout(120_000) });
+  const response = await fetch(endpoint + '/api/v1/command', { method: 'POST', headers: { 'content-type': 'application/json', ...authorization }, body: JSON.stringify({ action, params }), signal: AbortSignal.timeout(120_000) });
   assert.ok(response.ok, `Command ${action}: HTTP ${response.status}`);
   const result = await response.json(); assert.ok(result.success, result.error); return result.result;
 }

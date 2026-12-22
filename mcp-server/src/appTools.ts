@@ -2,6 +2,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import { readFileSync,writeFileSync } from 'node:fs';
 import { basename,extname,resolve } from 'node:path';
+import { desktopAuthorization } from './desktopKey';
 import catalogue from '../../src/services/mcp/desktopActions.json';
 import { fileContentFor } from '../../src/services/ifcx/ifcxFile';
 import { workspaceActions } from '../../src/services/mcp/workspaceActionCatalogue';
@@ -10,7 +11,7 @@ const error=(e:unknown)=>({content:[{type:'text' as const,text:e instanceof Erro
 export async function desktopRequest(action:string,params:Record<string,unknown>={}) {
   const base=new URL(process.env.OCS_DESKTOP_API_URL??'http://127.0.0.1:9742');
   if(!['127.0.0.1','localhost','[::1]'].includes(base.hostname)||base.protocol!=='http:')throw Error('Desktop API must be a local HTTP address.');
-  const response=await fetch(new URL('/api/v1/command',base),{method:'POST',headers:{'content-type':'application/json',...(process.env.OCS_API_TOKEN?{authorization:`Bearer ${process.env.OCS_API_TOKEN}`}:{})},body:JSON.stringify({action,params}),signal:AbortSignal.timeout(95000)});
+  const response=await fetch(new URL('/api/v1/command',base),{method:'POST',headers:{'content-type':'application/json',...desktopAuthorization(Number(base.port||80))},body:JSON.stringify({action,params}),signal:AbortSignal.timeout(95000)});
   if(!response.ok)throw Error(`Desktop action failed (${response.status}): ${await response.text()}`);
   const body=await response.json() as {success:boolean;result?:unknown;error?:string};
   if(!body.success)throw Error(body.error??'Desktop rejected the action');return body.result;

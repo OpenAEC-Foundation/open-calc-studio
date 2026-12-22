@@ -3,7 +3,7 @@
   "info": {
     "title": "Open Calc Studio Local API",
     "version": "0.13.0",
-    "description": "Loopback REST API exposed by the Tauri desktop app on port 9742. Companion to the MCP server (port 9741). Authentication: optional Bearer token via the OCS_API_TOKEN env var. Loopback-only — no CORS, no TLS.",
+    "description": "Loopback REST API exposed by the Tauri desktop app on port 9742. Companion to the MCP server (port 9741). Authentication: a Bearer key that is new at every start of the app, in api-9742.key in its settings folder (docs/api/README.md); OCS_API_TOKEN adds a key of your own. Loopback-only — no CORS, no TLS.",
     "contact": {
       "name": "Open Calc Studio"
     }
