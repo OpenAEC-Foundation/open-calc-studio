@@ -6,13 +6,16 @@ export const Field: React.FC<{
   value: string;
   label: string;
   placeholder?: string;
+  /** What the field shows while you are not in it, e.g. the amount with its currency. */
+  display?: string;
   /** False when the text cannot be read: the field then keeps it and shows it as wrong. */
   onCommit: (text: string) => boolean;
   className?: string;
   disabled?: boolean;
-}> = ({ value, label, placeholder, onCommit, className, disabled }) => {
+}> = ({ value, label, placeholder, display, onCommit, className, disabled }) => {
   const [text, setText] = useState(value);
   const [invalid, setInvalid] = useState(false);
+  const [focused, setFocused] = useState(false);
   // After a commit the field shows what is stored, which may be nothing new or not exactly what was typed.
   const [commits, setCommits] = useState(0);
   useEffect(() => { setText(value); setInvalid(false); }, [value, commits]);
@@ -28,9 +31,10 @@ export const Field: React.FC<{
       aria-invalid={invalid || undefined}
       placeholder={placeholder}
       disabled={disabled}
-      value={text}
+      value={display !== undefined && !focused && !invalid && text === value ? display : text}
+      onFocus={() => setFocused(true)}
       onChange={(e) => { setText(e.target.value); setInvalid(false); }}
-      onBlur={commit}
+      onBlur={() => { setFocused(false); commit(); }}
       onKeyDown={(e) => {
         const history = historyKey(e);
         if (e.key === 'Enter' || isSaveKey(e)) commit();

@@ -66,7 +66,7 @@ const projectInfo: Required<ProjectInfo> = {
 };
 
 /** Every field of the execution data filled, with a post that is no longer in the estimate. */
-const milestone: Required<PaymentMilestone> = { id: 'ms-1', description: 'Ruwbouw gereed', percent: 40, chapterId: 'hoofdstuk-1' };
+const milestone: Required<PaymentMilestone> = { id: 'ms-1', description: 'Ruwbouw gereed', percent: 40 };
 const order: Omit<Required<VariationOrder>, 'chapterId'> = { id: 'mw-2', number: 'MW-02', description: 'Wand vervalt', amount: -430.5, approvedOn: '2026-11-12', less: true, droppedId: 'verwijderde-post', worth: 500 };
 const lock: Required<ExecutionLock> = {
   date: '2026-12-01', contractSum: 8400, retentionPercent: 5, advancePayment: 1000, vatShare: 0.21, vatPercent: 21, estimated: false, milestones: [milestone],

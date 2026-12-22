@@ -746,8 +746,6 @@ export interface PaymentMilestone {
   description: string;
   /** Share of the contract sum, in percent (0–100). */
   percent: number;
-  /** The chapter of the estimate the milestone belongs to, if any: its progress is shown next to the milestone. */
-  chapterId?: string;
 }
 
 /**
@@ -862,6 +860,13 @@ export interface ExecutionTerm {
   lines?: Record<string, MeasurementLine[]>;
   /** The milestones reached in this term, by id (see `ExecutionData.milestones`); a milestone is in one term at most. */
   milestones?: string[];
+  /**
+   * How far the extra work of a variation order is up to and including this
+   * term (0–1, cumulative), by order id: for an order that is a bare amount,
+   * with no work in the estimate to measure by. A term without an entry goes
+   * by the latest one before it; an order with none at all is billed whole.
+   */
+  orderShares?: Record<string, number>;
   /**
    * Set while the term is locked (issue #142): what the estimate said at that
    * moment. A locked term keeps its figures when the estimate changes later,

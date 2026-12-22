@@ -82,7 +82,7 @@ export function readMilestones(raw: unknown): PaymentMilestone[] {
     if (typeof e.id !== 'string' || !e.id || seen.has(e.id)) continue;
     seen.add(e.id);
     const percent = typeof e.percent === 'number' && Number.isFinite(e.percent) ? Math.min(100, Math.max(0, e.percent)) : 0;
-    list.push({ id: e.id, description: typeof e.description === 'string' ? e.description : '', percent, ...(typeof e.chapterId === 'string' && e.chapterId ? { chapterId: e.chapterId } : {}) });
+    list.push({ id: e.id, description: typeof e.description === 'string' ? e.description : '', percent });
   }
   return list;
 }
@@ -150,6 +150,13 @@ function readTerm(raw: unknown, seen: Set<string>): ExecutionTerm | null {
   if (Array.isArray(r.milestones)) {
     const ids = [...new Set(r.milestones.filter((id): id is string => typeof id === 'string' && !!id))];
     if (ids.length > 0) term.milestones = ids;
+  }
+  if (r.orderShares && typeof r.orderShares === 'object' && !Array.isArray(r.orderShares)) {
+    const shares: Record<string, number> = {};
+    for (const [orderId, value] of Object.entries(r.orderShares as Record<string, unknown>)) {
+      if (typeof value === 'number' && Number.isFinite(value) && value >= 0) shares[orderId] = value;
+    }
+    if (Object.keys(shares).length > 0) term.orderShares = shares;
   }
   const locked = readLock(r.locked);
   if (locked) term.locked = locked;
@@ -220,6 +227,22 @@ export function removeTerm(data: ExecutionData, termId: string): ExecutionData {
 }
 
 /** Sets what posts got executed in one term, by item id; zero removes an entry. A locked term stays as it is. */
+/** How far the extra work of an order is up to and including a term (see `ExecutionTerm.orderShares`); null takes the entry away. A locked term stays as it is. */
+export function setOrderShare(data: ExecutionData, termId: string, orderId: string, share: number | null): ExecutionData {
+  if (isFrozen(data, termId)) return data;
+  return {
+    ...data,
+    terms: data.terms.map(term => {
+      if (term.id !== termId) return term;
+      const { orderShares: before, ...rest } = term;
+      const shares = { ...before };
+      if (share !== null && Number.isFinite(share) && share >= 0) shares[orderId] = share;
+      else delete shares[orderId];
+      return Object.keys(shares).length > 0 ? { ...rest, orderShares: shares } : rest;
+    }),
+  };
+}
+
 export function setTermQuantities(data: ExecutionData, termId: string, entries: Record<string, number>): ExecutionData {
   if (isFrozen(data, termId)) return data;
   return {
@@ -718,22 +741,6 @@ export function previousShareOf(row: ExecutionRow | ExecutionAmounts): number | 
 export function progressOf(row: ExecutionRow | ExecutionAmounts): number | null {
   if ('kind' in row && row.kind === 'post' && row.budgetQuantity !== 0) return row.toDate / row.budgetQuantity;
   return row.budgetAmount !== 0 ? row.toDateAmount / row.budgetAmount : null;
-}
-
-/** A chapter as a milestone sees it: how far it is after the term on screen. */
-export interface ChapterProgress {
-  id: string;
-  code: string;
-  description: string;
-  /** 1 = complete; null when nothing is budgeted under the chapter. */
-  share: number | null;
-}
-
-/** The chapters of a statement with their progress, for the milestones that belong to one. */
-export function chapterProgress(rows: readonly ExecutionRow[]): ChapterProgress[] {
-  return rows
-    .filter((row): row is ExecutionChapterRow => row.kind === 'chapter')
-    .map(row => ({ id: row.id, code: row.code, description: row.description, share: progressOf(row) }));
 }
 
 /**

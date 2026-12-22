@@ -513,6 +513,25 @@
                         },
                         "optional": true
                       },
+                      "variationOrderShares": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Object",
+                            "objectRestrictions": {
+                              "values": {
+                                "variationOrder": {
+                                  "dataType": "String"
+                                },
+                                "share": {
+                                  "dataType": "Real"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "optional": true
+                      },
                       "locked": {
                         "dataType": "Object",
                         "objectRestrictions": {
@@ -555,10 +574,6 @@
                                       },
                                       "percentage": {
                                         "dataType": "Real"
-                                      },
-                                      "chapter": {
-                                        "dataType": "Reference",
-                                        "optional": true
                                       }
                                     }
                                   }
@@ -735,10 +750,6 @@
                       },
                       "percentage": {
                         "dataType": "Real"
-                      },
-                      "chapter": {
-                        "dataType": "Reference",
-                        "optional": true
                       }
                     }
                   }

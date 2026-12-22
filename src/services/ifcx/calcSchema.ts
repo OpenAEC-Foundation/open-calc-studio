@@ -479,7 +479,6 @@ const milestones = list(object<PaymentMilestone>('milestone', {
   id: required('id', text, ''),
   description: required('description', text, ''),
   percent: required('percentage', real, 0),
-  chapterId: optional('chapter', reference('item')),
 }));
 
 /** Wat een vastgezette termijn van de begroting van die dag bewaart. */
@@ -537,6 +536,7 @@ const projectExecution = whole<CostSchedule>()('openaec::calc::execution', 'exec
     quantities: required('executedQuantities', dictionary('item', 'quantity', real), {}),
     lines: optional('measurements', dictionary('item', 'lines', list(measurementLine))),
     milestones: optional('reachedMilestones', list(text)),
+    orderShares: optional('variationOrderShares', dictionary('variationOrder', 'share', real)),
     locked: optional('locked', termLock),
   })), []),
   milestones: optional('milestones', milestones),

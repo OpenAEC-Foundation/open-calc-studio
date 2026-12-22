@@ -318,7 +318,8 @@ describe('execution view', () => {
   const modified = () => s().documents.find(d => d.id === 'e46')!.isModified;
   const button = (text: string) => [...node.querySelectorAll('button')].find(b => b.textContent === text)!;
   const fields = (column: 'share' | 'toDate' | 'amount' | 'chapterShare') => [...node.querySelectorAll<HTMLInputElement>(`input[data-column="${column}"]`)];
-  const bodyRows = () => [...node.querySelectorAll('tbody tr')];
+  /** The rows of the estimate; the orders and milestones under them have bodies of their own. */
+  const bodyRows = () => [...node.querySelectorAll('tbody:not([class]) tr')];
   const plain = (text: string | null | undefined) => (text ?? '').replace(/\s/g, ' ');
 
   async function type(el: HTMLInputElement, value: string, key: 'Enter' | 'blur' = 'blur') {

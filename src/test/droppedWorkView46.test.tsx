@@ -75,7 +75,7 @@ describe('dropped work in the terms (issue #46)', () => {
   it('Ctrl+Z works right after ticking a milestone and after another way to pay', async () => {
     await show(schedule([], { milestones: [{ id: 'm1', description: 'Start', percent: 30 }], settleBy: 'milestones' }));
     await term(2);
-    const tick = () => host.querySelector<HTMLInputElement>('.exec-milestones input[type="checkbox"]')!;
+    const tick = () => host.querySelector<HTMLInputElement>('tbody.exec-milestone input[type="checkbox"]')!;
     await act(async () => tick().click());
     expect(store().schedule.execution!.terms[1].milestones).toEqual(['m1']);
     await undo(tick());
@@ -86,8 +86,10 @@ describe('dropped work in the terms (issue #46)', () => {
     await show(schedule([{ id: 'v2', number: 'MW-02', description: 'Extra', chapterId: 'h1', amount: 500, approvedOn: '2026-11-10' }],
       { milestones: [{ id: 'm1', description: 'Start', percent: 30 }], settleBy: 'milestones' }));
     await term(2);
-    expect(host.querySelector('.exec-milestones')!.textContent).toContain('eigen hoofdstuk (MW-02)');
+    // Hovering the heading of the milestones says it.
+    const note = () => host.querySelector<HTMLElement>('.exec-milestones-head td.exec-description')!.title;
+    expect(note()).toContain('eigen hoofdstuk (MW-02)');
     await term(1);
-    expect(host.querySelector('.exec-milestones')!.textContent).not.toContain('eigen hoofdstuk');
+    expect(note()).not.toContain('eigen hoofdstuk');
   });
 });

@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { recalculateItems } from '@/services/calculation/calculator';
 import { makeCostItem } from '@/services/importers/core';
-import { buildExecutionStatement, buildTermsOverview, lockTerm, readExecution, setTermQuantities, valueBefore } from '@/services/execution/executionStatement';
+import { buildExecutionStatement, buildTermsOverview, lockTerm, readExecution, setOrderShare, setTermQuantities, valueBefore } from '@/services/execution/executionStatement';
 import { buildPaymentCertificate } from '@/services/execution/paymentCertificate';
 import { buildProgressReport } from '@/services/execution/progressReport';
 import {
@@ -66,6 +66,32 @@ describe('meer- en minderwerk (issue #46)', () => {
     // Not agreed: it counts for nothing.
     const open = setVariations(data, [order({ amount: -430 })]);
     expect(levelOf(open, sampleItems())).toMatchObject({ variations: 0, sumAfter: 8400 });
+  });
+
+  it('extra work as a bare amount is billed by the share filled in on the order; without one it is billed whole', () => {
+    const later = (id: string, number: number, periodEnd: string) => ({ id, number, description: '', periodEnd, quantities: {} });
+    const terms: ExecutionData = { terms: [{ ...oneTerm.terms[0], quantities: { a: 40 } }, later('t2', 2, '2026-11-30'), later('t3', 3, '2026-12-31')] };
+    const data = setVariations(terms, [order({ amount: 1000, approvedOn: '2026-10-15' })]);
+    const billed = (of: ExecutionData, termId: string) => levelOf(of, sampleItems(), termId).orderValues[0].toDate;
+    expect(billed(data, 't1')).toBe(1000);
+    const half = setOrderShare(data, 't1', 'v1', 0.5);
+    expect(levelOf(half, sampleItems())).toMatchObject({ variations: 1000, sumAfter: 9400, toDate: 2900, variationWork: 500 });
+    // A term without a share of its own goes by the one before it.
+    expect(billed(half, 't2')).toBe(500);
+    const done = setOrderShare(half, 't3', 'v1', 1);
+    expect([billed(done, 't1'), billed(done, 't2'), billed(done, 't3')]).toEqual([500, 500, 1000]);
+    // The stand of today is the one of the latest term.
+    expect(contractLevel(done, null, buildExecutionStatement(sampleItems(), done, null), agreed.contractSum).orderValues[0].toDate).toBe(1000);
+    // Taken away it is billed whole again; a file keeps it; a locked term does not change.
+    expect(billed(setOrderShare(half, 't1', 'v1', null), 't1')).toBe(1000);
+    expect(setOrderShare(half, 't1', 'v1', null).terms[0]).not.toHaveProperty('orderShares');
+    expect(readExecution(JSON.parse(JSON.stringify(half))).terms[0].orderShares).toEqual({ v1: 0.5 });
+    const locked = lockTerm(half, 't1', sampleItems(), agreed, '2026-11-01');
+    expect(setOrderShare(locked, 't1', 'v1', 1)).toBe(locked);
+    expect(billed(locked, 't1')).toBe(500);
+    // Less work comes off whole, whatever share stands there.
+    const less = setOrderShare(setVariations(terms, [order({ amount: -430, approvedOn: '2026-10-15' })]), 't1', 'v1', 0.5);
+    expect(billed(less, 't1')).toBe(-430);
   });
 
   it('work added without an order spreads the sum over more work, and is listed', () => {

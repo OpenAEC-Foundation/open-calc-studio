@@ -271,6 +271,26 @@ export function countsFrom(data: ExecutionData, order: VariationOrder): number |
 }
 
 /**
+ * How far a variation order without work in the estimate is, up to and
+ * including the term at `index` (the latest term when it is not one of the
+ * list): the share filled in there, or the latest one before it. Undefined
+ * when none was ever filled in: the order is then billed whole.
+ */
+export function orderShare(data: ExecutionData, index: number, orderId: string): number | undefined {
+  for (let at = index < 0 ? data.terms.length - 1 : index; at >= 0; at--) {
+    const share = data.terms[at].orderShares?.[orderId];
+    if (share !== undefined && Number.isFinite(share)) return share;
+  }
+  return undefined;
+}
+
+/** Whether the progress of an order is filled in on the order itself: extra work with no work in the estimate to measure by. */
+export function sharedOnOrder(order: VariationOrder, rows: readonly ExecutionRow[]): boolean {
+  if (isLessWork(order)) return false;
+  return !order.chapterId || !rows.some(row => row.id === order.chapterId);
+}
+
+/**
  * The term at contract level. `statement` is the one of the term (see
  * `buildExecutionStatement`), `today` the contract sum an open term counts
  * with and `estimated` whether that is the estimate total for want of an
@@ -356,8 +376,10 @@ export function contractLevel(data: ExecutionData, termId: string | null, statem
       if (own || rest !== 0) orderValues.push(value);
       continue;
     }
-    // Extra work goes by its progress. A bare amount is billed whole, in the term the client agreed in; so is an order whose chapter is gone or has no prices to measure by.
+    // Extra work goes by its progress: that of its work in the estimate, or the share filled in on the order itself.
+    // Without either it is billed whole, in the term the client agreed in.
     if (own && (own.budget !== 0 || amount === 0)) value.toDate = own.toDate * (own.budget !== 0 ? amount / own.budget : factor);
+    else if (amount > 0) value.toDate = amount * (orderShare(data, index, order.id) ?? 1);
     toDate += value.toDate;
     variationWork += value.toDate;
     orderValues.push(value);
@@ -475,6 +497,22 @@ export function setVariations(data: ExecutionData, orders: readonly VariationOrd
 export function nextVariationNumber(orders: readonly VariationOrder[], prefix: string): string {
   const highest = orders.reduce((max, order) => Math.max(max, Number(/(\d+)\s*$/.exec(order.number)?.[1] ?? 0)), 0);
   return `${prefix}-${String(highest + 1).padStart(2, '0')}`;
+}
+
+/**
+ * The rows that belong to a variation order already: the row of each order,
+ * what stands under it and the chapters above it. Work belongs to one order.
+ */
+export function rowsOfOrders(rows: readonly ExecutionRow[], orders: readonly VariationOrder[]): Set<string> {
+  const own = new Set(orders.map(order => order.chapterId ?? order.droppedId).filter((id): id is string => !!id));
+  const found = new Set([...own, ...postsInChapters(rows, own)]);
+  const above: ExecutionRow[] = [];
+  for (const row of rows) {
+    while (above.length > 0 && above[above.length - 1].depth >= row.depth) above.pop();
+    if (own.has(row.id)) for (const chapter of above) found.add(chapter.id);
+    if (row.kind === 'chapter') above.push(row);
+  }
+  return found;
 }
 
 /** A post that is not as it was in the contract, and in no variation order. */

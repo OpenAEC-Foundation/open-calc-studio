@@ -10,7 +10,7 @@ import i18next from '@/i18n/config';
 import { getReportContext } from '@/i18n/reportI18n';
 import { makeCostItem } from '@/services/importers/core';
 import { hasContractInfo, readContractInfo } from '@/services/contract/contractInfo';
-import { buildExecutionStatement, chapterProgress, lockTerm, readExecution, reachMilestone, setMilestones, setSettleBy } from '@/services/execution/executionStatement';
+import { lockTerm, readExecution, reachMilestone, setMilestones, setSettleBy } from '@/services/execution/executionStatement';
 import { paymentTermsOf } from '@/services/execution/paymentTerms';
 import { handleApiExport } from '@/services/mcp/apiExports';
 import { generatePrintHtml } from '@/services/print/printService';
@@ -71,25 +71,28 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
   const text = (el: Element | null | undefined) => (el?.textContent ?? '').replace(/\s/g, ' ').trim();
   const termTab = (number: number) => [...node.querySelectorAll<HTMLButtonElement>('[role="tab"]:not([data-tab])')][number];
   /** How the client pays: by milestones once there is one in use; nothing to change it means it is fixed. */
-  const payBy = () => ({ value: node.querySelector('.exec-milestones') ? 'milestones' : 'work', disabled: !node.querySelector('.exec-milestones-start, .exec-milestones-stop') });
-  /** The heading Milestones is always there; a first milestone starts paying in parts, the line under the list goes back. */
+  const payBy = () => ({ value: fold() ? 'milestones' : 'work', disabled: !node.querySelector('.exec-milestones-start, .exec-milestones-stop') });
+  /** The milestones are rows of the table of the term, above its posts: a heading, a body per milestone, and what is left to divide. */
+  const cells = (row: HTMLTableRowElement | null | undefined) => [...(row?.cells ?? [])].map(text);
+  /** The heading row, without the button that stops the milestones. */
+  const band = () => [...(node.querySelector<HTMLTableRowElement>('.exec-milestones-head tr')?.cells ?? [])].map(cell => { const copy = cell.cloneNode(true) as HTMLElement; copy.querySelectorAll('.exec-milestones-stop').forEach(button => button.remove()); return text(copy); });
+  /** The arrow of the heading: only there once milestones are in use. */
+  const fold = () => node.querySelector<HTMLButtonElement>('.exec-milestones-head .grid-collapse-btn');
+  /** The heading Milestones is always there; a first milestone starts paying in parts, the line under the rows goes back. */
   const choosePay = async (by: 'work' | 'milestones') => {
-    const head = node.querySelector<HTMLButtonElement>('[data-section="milestones"] > button')!;
-    if (head.getAttribute('aria-expanded') === 'false') await act(async () => head.click());
+    if (fold()?.getAttribute('aria-expanded') === 'false') await act(async () => fold()!.click());
     await act(async () => node.querySelector<HTMLButtonElement>(by === 'milestones' ? '.exec-milestones-start' : '.exec-milestones-stop')!.click());
   };
-  const more = (row: number) => rows()[row].querySelector<HTMLButtonElement>('.exec-item-more');
-  const rows = () => [...node.querySelectorAll<HTMLLIElement>('.exec-milestones li')];
+  const rows = () => [...node.querySelectorAll<HTMLTableSectionElement>('tbody.exec-milestone')];
+  /** The tick of a milestone; one reached in another term has none, the name of that term stands there. */
   const tick = (row: number) => rows()[row].querySelector<HTMLInputElement>('input[type="checkbox"]')!;
   const inputs = (row: number) => [...rows()[row].querySelectorAll<HTMLInputElement>('input.exec-quantity')];
-  const chapterSelect = (row: number) => rows()[row].querySelector<HTMLSelectElement>('select');
-  const left = () => [...node.querySelectorAll('.exec-milestones .exec-item-sum span')].map(text);
+  /** What is still to divide: the share stands in the columns of the quantity and the unit, the amount under the amounts. */
+  const left = () => { const row = node.querySelector<HTMLTableRowElement>('.exec-milestones-sum')!; const sum = cells(row); return [(row.querySelector('[role="status"]')!.textContent ?? '').trim(), sum[2] + sum[3], sum[5]]; };
   const reachedIn = (row: number) => text(rows()[row].querySelector('.exec-item-term'));
+  /** The tick of each milestone, ticked and locked or not; the term it was reached in where that is another one. */
+  const ticks = () => rows().map((_, row) => (tick(row) ? [tick(row).checked, tick(row).disabled] : reachedIn(row)));
   const line = (label: string) => [...node.querySelectorAll('.exec-panel-lines > div')].map(text).find(entry => entry.startsWith(label));
-  const choose = (el: HTMLSelectElement, value: string) => act(async () => {
-    Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value')!.set!.call(el, value);
-    el.dispatchEvent(new Event('change', { bubbles: true }));
-  });
 
   beforeEach(async () => {
     (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -101,7 +104,7 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     node = document.createElement('div'); document.body.append(node); root = createRoot(node);
     // The window of the tests is narrow: there the panel starts folded.
     localStorage.setItem('ocs-term-panel-open', '1');
-    localStorage.setItem('ocs-term-panel-sections', JSON.stringify({ calculation: true }));
+    localStorage.removeItem('ocs-exec-milestones-open');
     await act(async () => root.render(<ExecutionView />));
   });
   afterEach(async () => { await act(async () => root.unmount()); node.remove(); vi.restoreAllMocks(); });
@@ -110,20 +113,22 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     // Term 2 is open; there is no tab of its own for the milestones.
     expect(node.querySelector('[data-tab="milestones"]')).toBeNull();
     expect(payBy().value).toBe('work');
-    expect(node.querySelector('.exec-milestones')).toBeNull();
-    // No choice to make: the heading is there, folded, and says it is not in use.
-    const head = () => node.querySelector<HTMLButtonElement>('[data-section="milestones"] > button')!;
-    expect([text(head()), head().getAttribute('aria-expanded')]).toEqual(['MijlpalenNiet gebruikt', 'false']);
+    expect(rows()).toEqual([]);
+    // Not in use, the milestones take no row: the button that starts them stands with the ones that add an order.
+    expect(node.querySelector('.exec-milestones-head')).toBeNull();
+    expect(node.querySelector('.exec-orders-add .exec-milestones-start')!.textContent).toBe('Mijlpaal toevoegen');
+    expect([fold(), node.querySelector('.exec-milestones-foot'), node.querySelector('.exec-panel [data-section="milestones"]')]).toEqual([null, null, null]);
     expect(node.querySelector('.exec-pay')).toBeNull();
     await choosePay('milestones');
-    expect(head().getAttribute('aria-expanded')).toBe('true');
+    expect(fold()!.getAttribute('aria-expanded')).toBe('true');
     // The choice brings the first part along, in one step, with the cursor in its name.
     expect(execution()).toMatchObject({ settleBy: 'milestones', milestones: [{ description: '', percent: 0 }] });
     expect(document.activeElement).toBe(inputs(0)[0]);
     await type(inputs(0)[0], 'Bij opdracht');
     await type(inputs(0)[1], '10%', 'Enter');
     // Amounts are taken of the contract sum of 8400.
-    expect(inputs(0)[2].value).toBe('840,00');
+    expect(inputs(0)[2].value.replace(/\s/g, ' ')).toBe('€ 840,00');
+    expect(text(rows()[0].querySelector('.exec-unit'))).toBe('%');
     expect(left()).toEqual(['Nog te verdelen', '90%', '€ 7.560,00']);
     await act(async () => button('Mijlpaal toevoegen').click());
     await type(inputs(1)[0], 'Ruwbouw gereed');
@@ -143,7 +148,10 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     // Ticked in the term on screen, and what is to pay follows at once.
     await act(async () => tick(0).click());
     expect(execution().terms.map(term => term.milestones?.length)).toEqual([undefined, 1]);
-    expect(text(node.querySelector('[data-section="milestones"] > button'))).toBe('MijlpalenDeze termijn€ 840,00');
+    // The heading: all milestones together, what this term reaches, what is reached up to it and what is left. The row says the same.
+    expect(band()).toEqual(['', 'Mijlpalen', '% van de aanneemsom', '€ 8.400,00', '', '', '€ 840,00', '', '', '€ 840,00', '€ 7.560,00']);
+    expect(cells(rows()[0].rows[0]).slice(6)).toEqual(['', 'Bereikt€ 840,00', '100%', '', '€ 840,00', '']);
+    expect(cells(rows()[1].rows[0]).slice(6)).toEqual(['', 'Bereikt', '', '', '', '€ 7.560,00']);
     expect(line('Deze termijn')).toBe('Deze termijn€ 840,00');
     await act(async () => tick(0).click());
     expect(execution().terms[1].milestones).toBeUndefined();
@@ -158,14 +166,18 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     expect(rows().map(row => row.querySelector<HTMLInputElement>('input.exec-item-name')?.value)).toEqual(['Bij opdracht', 'Begane grondvloer gereed', 'Ruwbouw gereed', 'Oplevering']);
     expect(left()).toEqual(['Totaal', '100%', '€ 8.400,00']);
     expect(node.querySelector('.exec-panel-note')).toBeNull();
+    // The rows fold under their heading, and stay that way.
+    await act(async () => fold()!.click());
+    expect([rows().length, node.querySelector('.exec-milestones-foot'), fold()!.getAttribute('aria-expanded'), localStorage.getItem('ocs-exec-milestones-open')]).toEqual([0, null, 'false', '0']);
+    expect(band().slice(0, 4)).toEqual(['', 'Mijlpalen', '', '€ 8.400,00']);
+    await act(async () => fold()!.click());
+    expect(rows()).toHaveLength(4);
     await choosePay('work');
     expect(execution().settleBy).toBeUndefined();
     expect(execution().milestones).toHaveLength(4);
-    expect(node.querySelector('.exec-milestones')).toBeNull();
-    // Not in use, the heading folds. The parts are kept, so the button brings them back and adds none.
-    const folded = node.querySelector<HTMLButtonElement>('[data-section="milestones"] > button')!;
-    expect([text(folded), folded.getAttribute('aria-expanded')]).toEqual(['MijlpalenNiet gebruikt', 'false']);
-    await act(async () => folded.click());
+    expect(rows()).toEqual([]);
+    // Not in use, no row is left. The parts are kept, so the button brings them back and adds none.
+    expect([node.querySelector('.exec-milestones-head'), fold()]).toEqual([null, null]);
     expect(text(node.querySelector('.exec-milestones-start'))).toBe('Mijlpalen gebruiken');
     await choosePay('milestones');
     expect(execution()).toMatchObject({ settleBy: 'milestones' });
@@ -175,51 +187,88 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
   it('a milestone reached in another term is shown there; on a locked term it stays as it is', async () => {
     await act(async () => s().setSchedule({ execution: reached }));
     // Term 2: the first two were reached in term 1, the third here.
-    expect(rows().map((_, row) => [tick(row).checked, tick(row).disabled])).toEqual([[true, true], [true, true], [true, false], [false, false]]);
+    expect(ticks()).toEqual(['Termijn 1', 'Termijn 1', [true, false], [false, false]]);
     expect(reachedIn(0)).toBe('Termijn 1');
+    // Reached before this term: whole in the column of the earlier terms and in what is done, nothing left.
+    expect(cells(rows()[0].rows[0]).slice(6)).toEqual(['100%', 'Termijn 1', '100%', '', '€ 840,00', '']);
+    expect(band()).toEqual(['', 'Mijlpalen', '% van de aanneemsom', '€ 8.400,00', '', '', '€ 2.520,00', '', '', '€ 5.040,00', '€ 3.360,00']);
     await act(async () => termTab(1).click());
-    // Term 1: the third one came later.
-    expect(rows().map((_, row) => [tick(row).checked, tick(row).disabled])).toEqual([[true, false], [true, false], [false, true], [false, false]]);
+    // Term 1: the third one came later, so here it is still to come.
+    expect(ticks()).toEqual([[true, false], [true, false], 'Termijn 2', [false, false]]);
     expect(reachedIn(2)).toBe('Termijn 2');
+    expect(cells(rows()[2].rows[0]).slice(6)).toEqual(['Termijn 2', '', '', '', '€ 2.520,00']);
 
     const items = s().items;
     await act(async () => s().setSchedule({ execution: lockTerm(reached, 't1', items, paymentTermsOf(contract, items), '2026-11-02') }));
     expect(payBy().disabled).toBe(true);
-    expect(more(0)).toBeNull();
+    expect(rows()[0].querySelector('.exec-item-remove')).toBeNull();
     expect(button('Mijlpaal toevoegen')).toBeUndefined();
     await act(async () => termTab(2).click());
     // Its share was billed with the locked term: changing it would bill the difference in the next one.
     expect([inputs(0).every(input => input.disabled), inputs(2).some(input => input.disabled)]).toEqual([true, false]);
-    expect(more(0)).toBeNull();
-    await act(async () => more(3)!.click());
-    await act(async () => button('Mijlpaal verwijderen').click());
+    expect(rows()[0].querySelector('.exec-item-remove')).toBeNull();
+    // The cross at the end of the name takes a milestone away; one that was billed has none.
+    expect(rows()[0].querySelector('.exec-item-remove')).toBeNull();
+    await act(async () => node.querySelectorAll<HTMLElement>('tbody.exec-milestone')[3].querySelector<HTMLButtonElement>('.exec-item-remove')!.click());
     expect(execution().milestones!.map(milestone => milestone.id)).toEqual(['m1', 'm2', 'm3']);
     expect(left()[1]).toBe('40%');
   });
 
-  it('a milestone can belong to a chapter: it shows how far the chapter is, and is never ticked by itself', async () => {
-    // Chapter 21 after term 2: 65 of 100 m² at 50 and 5 of 10 m² at 200, so 4250 of 7000.
-    expect(chapterProgress(buildExecutionStatement(s().items, twoTerms, 't2').rows)).toEqual([{ id: 'h1', code: '21', description: 'BETONWERK', share: 4250 / 7000 }]);
-    await act(async () => s().setSchedule({ execution: setSettleBy(setMilestones(twoTerms, [{ id: 'm1', description: 'Ruwbouw gereed', percent: 30 }]), 'milestones') }));
-    // Its chapter is behind the arrow of the row.
-    expect(chapterSelect(0)).toBeNull();
-    await act(async () => more(0)!.click());
-    expect([...chapterSelect(0)!.options].map(option => option.textContent)).toEqual(['geen', '21 BETONWERK']);
-    expect(rows()[0].querySelector('p')).toBeNull();
-    expect(chapterSelect(0)!.title).toBe('Kies een hoofdstuk om hier te zien hoe ver dat werk is.');
-    await choose(chapterSelect(0)!, 'h1');
-    expect(execution().milestones).toEqual([{ id: 'm1', description: 'Ruwbouw gereed', percent: 30, chapterId: 'h1' }]);
-    expect(text(rows()[0].querySelector('p'))).toBe('60,7% gereed');
-    await act(async () => s().setSchedule({ execution: { ...execution(), terms: [twoTerms.terms[0], { ...twoTerms.terms[1], quantities: { a: 60, b: 10 } }] } }));
-    expect(text(rows()[0].querySelector('p'))).toBe('100% gereed');
-    expect(tick(0).checked).toBe(false);
-    // In term 1 it says how far the chapter was by then: 40 of 100 m² at 50, so 2000 of 7000.
-    await act(async () => termTab(1).click());
-    await act(async () => more(0)!.click());
-    expect(text(rows()[0].querySelector('p'))).toBe('28,6% gereed');
-    // The link goes with "geen"; a chapter that is no longer in the estimate reads as none.
-    await choose(chapterSelect(0)!, '');
+  it('a milestone is ticked by the user, whatever the posts say, and has nothing to fold out', async () => {
+    // All the work done, and still nothing is reached.
+    const done = { terms: [twoTerms.terms[0], { ...twoTerms.terms[1], quantities: { a: 60, b: 10 } }] };
+    // A chapter kept with a milestone by an earlier version is let go.
+    await act(async () => s().setSchedule({ execution: setSettleBy(setMilestones(done, [{ id: 'm1', description: 'Ruwbouw gereed', percent: 30, chapterId: 'h1' } as never]), 'milestones') }));
     expect(execution().milestones).toEqual([{ id: 'm1', description: 'Ruwbouw gereed', percent: 30 }]);
+    expect([tick(0).checked, tick(0).disabled, rows()[0].querySelector('.exec-item-more')]).toEqual([false, false, null]);
+    await act(async () => tick(0).click());
+    expect(text(rows()[0].querySelector('.exec-milestone-reached .oa-number'))).toBe('€ 2.520,00');
+  });
+
+  it('with milestones the contract line of the table bills what the certificate bills, and the posts only show progress', async () => {
+    const foot = () => cells(node.querySelector<HTMLTableRowElement>('tfoot .exec-total--contract'));
+    const post = () => node.querySelector<HTMLTableRowElement>('tr[data-row="a"]')!;
+    const work = foot();
+    expect(post().classList.contains('exec-progress-only')).toBe(false);
+    await act(async () => s().setSchedule({ execution: reached }));
+    // Term 1 reached 30% of 8400 and term 2 another 30%, whatever the posts say.
+    expect(foot()).not.toEqual(work);
+    expect(foot().slice(2)).toEqual(['€ 8.400,00', '30%', '', '€ 2.520,00', '60%', '', '€ 5.040,00', '€ 3.360,00']);
+    expect(line('Deze termijn')).toBe('Deze termijn€ 2.520,00');
+    expect(post().classList.contains('exec-progress-only')).toBe(true);
+    // Still to fill in: it says how far the work is.
+    expect([...post().querySelectorAll('input')].every(input => !input.disabled)).toBe(true);
+    // All terms next to each other bill the same.
+    await act(async () => termTab(0).click());
+    expect(foot().slice(2)).toEqual(['€ 8.400,00', '€ 2.520,00', '€ 2.520,00', '€ 5.040,00', '60%', '€ 3.360,00']);
+  });
+
+  it('extra work with a chapter of its own is paid by its progress next to milestones, so its posts stay in the colour of what is paid', async () => {
+    const data = { ...reached, variations: [{ id: 'v1', number: 'MW-01', description: 'Beton', chapterId: 'h1', amount: 1000, approvedOn: twoTerms.terms[1].periodEnd! }] };
+    await act(async () => s().setSchedule({ execution: data }));
+    expect([...node.querySelectorAll('tr[data-row]')].map(row => row.classList.contains('exec-progress-only'))).toEqual([false, false, false]);
+  });
+
+  it('locking asks first when the milestones are not 100% together, and settles how the client pays', async () => {
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    const lock = () => act(async () => [...node.querySelectorAll<HTMLButtonElement>('.exec-panel-actions button')][1].click());
+    const part = setSettleBy(setMilestones(twoTerms, schedule.slice(0, 3)), 'milestones');
+    await act(async () => s().setSchedule({ execution: part }));
+    await act(async () => termTab(1).click());
+    await lock();
+    expect(confirm.mock.calls).toEqual([['De mijlpalen zijn samen 60% in plaats van 100%. Doorgaan?']]);
+    expect(execution().terms[0].locked).toBeUndefined();
+    expect(node.querySelector('.exec-milestones-stop')).not.toBeNull();
+    // Whole, it does not ask. From then on the way of paying stands: no way back to the work in the term after it.
+    confirm.mockClear();
+    await act(async () => s().setSchedule({ execution: reached }));
+    await lock();
+    expect([confirm.mock.calls.length, !!execution().terms[0].locked]).toEqual([0, true]);
+    await act(async () => termTab(2).click());
+    expect([rows().length, node.querySelector('.exec-milestones-stop')]).toEqual([4, null]);
+    // The other way round: billed by the work, milestones are not offered any more.
+    await act(async () => s().setSchedule({ execution: lockTerm(twoTerms, 't1', s().items, paymentTermsOf(contract, s().items), '2026-11-02') }));
+    expect([node.querySelector('.exec-orders-add') !== null, node.querySelector('.exec-milestones-start')]).toEqual([true, null]);
   });
 
   it('next to milestones agreed extra work is billed too: the panel never says there is nothing to pay', async () => {
@@ -250,6 +299,25 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     await act(async () => tick(2).click());
     expect(notes()).toEqual([]);
     expect(sumLine().title).toBe('');
+  });
+
+  it('the panel reads as one certificate: the amount to pay, the calculation in groups under a plain heading that never folds, and the buttons under it', async () => {
+    const calculation = () => node.querySelector<HTMLElement>('.exec-panel [data-section="calculation"]')!;
+    expect([...node.querySelectorAll('.exec-panel-body > *, .exec-panel-body ~ *')].map(part => part.className)).toEqual(['exec-answer', 'exec-panel-calculation', 'exec-panel-actions']);
+    // The contract, the work up to this term, and what is paid of it: each group ends in its result.
+    const groups = () => [...calculation().querySelectorAll('dl')].map(group => [...group.children].map(entry => entry.querySelector('dt')!.firstChild!.textContent + (entry.className ? ' =' : '')));
+    expect(groups()).toEqual([['Aanneemsom excl. BTW'], ['Waarde van het werk t/m deze termijn', 'Af: vorige termijnen', 'Deze termijn ='], ['Af: inhouding 5%', 'Af: verrekening voorschot', 'Te betalen excl. BTW =']]);
+    expect(text(calculation().querySelector('h3'))).toBe('Berekening');
+    expect(calculation().querySelectorAll('button, [aria-expanded]')).toHaveLength(0);
+    expect(line('Aanneemsom')).toBe('Aanneemsom excl. BTW€ 8.400,00');
+    // A fold left behind by an earlier version is not read: the lines are there.
+    localStorage.setItem('ocs-term-panel-sections', JSON.stringify({ calculation: false }));
+    await act(async () => root.render(<div />));
+    await act(async () => root.render(<ExecutionView />));
+    localStorage.removeItem('ocs-term-panel-sections');
+    expect(calculation().querySelectorAll('.exec-panel-lines > div').length).toBeGreaterThan(3);
+    // No width chosen yet: what the lines of the certificate need, so the table keeps the rest.
+    expect(node.querySelector<HTMLElement>('.exec-panel')!.style.width).toBe('380px');
   });
 
   it('the panel folds to a bar at the side and stays that way in every term', async () => {
