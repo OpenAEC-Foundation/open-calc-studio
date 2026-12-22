@@ -208,8 +208,8 @@ export const FileTabBar: React.FC = () => {
     const existing = useAppStore.getState().documents.find((d) => d.filePath === filePath);
     if (existing) {
       setActiveDocument(existing.id);
-    } else {
-      await openRecentFile(filePath);
+    } else if (!await openRecentFile(filePath)) {
+      return; // Not open here: the detached window stays.
     }
     // Tell the detached window to close itself
     sendCloseDetached(windowLabel);
