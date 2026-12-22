@@ -541,7 +541,7 @@ export function importWpCalcFile(buffer: ArrayBuffer): {
       // Vier decimalen, zoveel als het bestand heeft: 2,125 % blijft heel.
       const pct = kind === 'afronding' ? null : Math.round((s.percentage ?? 0) * 1e6) / 1e4;
       const item = makeStaartItem(`staart_${kind}` as const, s.omschrijving || STAART_LABELS[kind], pct, staartSort++);
-      items.push(own?.flat ? { ...item, staartBasis: 'kostprijs' } : item);
+      items.push(own?.basis ? { ...item, staartBasis: own.basis } : item);
     }
   } else if (staartRows.length > 0) {
     for (const kind of STAART_ORDER) {

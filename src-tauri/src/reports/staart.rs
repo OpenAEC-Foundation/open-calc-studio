@@ -114,8 +114,15 @@ impl Cascade {
         let mut s = Stap::default();
         match si.row_type.as_str() {
             "staart_ak_oa" => {
-                let v = self.running.onderaanneming * pct;
-                s.bedrag = self.running.onderaanneming;
+                // Standaard alleen over de onderaanneming; bij "cumulatief"
+                // tellen de opslagen erboven mee (zie calculator.ts).
+                let base = if si.staart_basis.as_deref() == Some("cumulatief") {
+                    self.kp.onderaanneming + (self.cumulatief - self.start)
+                } else {
+                    self.running.onderaanneming
+                };
+                let v = base * pct;
+                s.bedrag = base;
                 s.onderaanneming = v;
                 s.post = v;
                 self.running.onderaanneming += v;
@@ -183,6 +190,26 @@ mod tests {
         assert!((abk.post - 60.0).abs() < 1e-9);
         assert!((abk.bedrag - 1000.0).abs() < 1e-9);
         assert!((c.cumulatief - 2150.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn ak_oa_telt_opslagen_erboven_alleen_mee_op_keuze() {
+        let its = items(serde_json::json!([
+            { "id": "a", "rowType": "regel", "parentId": null, "total": 1000.0, "resourceType": "arbeid" },
+            { "id": "o", "rowType": "regel", "parentId": null, "total": 1000.0, "resourceType": "onderaannemer" },
+            { "id": "s1", "rowType": "staart_abk", "parentId": null, "staartPercentage": 6.0 },
+            { "id": "s2", "rowType": "staart_ak_oa", "parentId": null, "staartPercentage": 10.0 },
+            { "id": "s3", "rowType": "staart_ak_oa", "parentId": null, "staartPercentage": 10.0, "staartBasis": "cumulatief" },
+        ]));
+        let kp = kostprijs_kolommen(&its);
+        let mut zonder = Cascade::new(kp, kp.totaal());
+        zonder.apply(&its[2]);
+        assert!((zonder.apply(&its[3]).bedrag - 1000.0).abs() < 1e-9);
+        let mut met = Cascade::new(kp, kp.totaal());
+        met.apply(&its[2]);
+        let s = met.apply(&its[4]);
+        assert!((s.bedrag - 1060.0).abs() < 1e-9);
+        assert!((s.post - 106.0).abs() < 1e-9);
     }
 
     #[test]
