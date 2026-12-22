@@ -3,6 +3,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SchedulePanel } from '@/components/panels/SchedulePanel';
 import { useAppStore } from '@/state/appStore';
+import { freshEstimate } from './commandsHelper';
 import type { CostItem } from '@/types/costModel';
 import i18next from '@/i18n/config';
 
@@ -51,6 +52,7 @@ const render = async () => {
 beforeEach(async () => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   await i18next.changeLanguage('en');
+  freshEstimate();
   useAppStore.setState({ items: items(), activeItemId: null, activeRow: -1, activeContentTab: 'grid', undoStack: [], redoStack: [] });
   localStorage.setItem('ocs.structureTree.depth', 'all');
   await render();
