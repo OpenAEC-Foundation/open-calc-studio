@@ -150,6 +150,8 @@ export const createDocumentSlice: StateCreator<DocumentSlice> = (set, get) => ({
 
   updateDocument: (id, partial) =>
     set((state) => ({
-      documents: state.documents.map((d) => (d.id === id ? { ...d, ...partial } : d)),
+      // Bewerkt of opgeslagen: vanaf dan is het een eigen begroting en hoort die in het herstel.
+      documents: state.documents.map((d) => (d.id === id
+        ? { ...d, ...partial, ...(d.untouchedSample && 'isModified' in partial ? { untouchedSample: undefined } : {}) } : d)),
     })),
 });

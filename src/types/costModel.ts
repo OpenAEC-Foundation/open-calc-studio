@@ -526,6 +526,8 @@ export interface DocumentTab {
   context?: Omit<DocumentData, 'items' | 'schedule'>;
   /** @internal `createdAt` of the opened project file, written back on save (knownbug 110). */
   createdAt?: string;
+  /** @internal The bundled sample, never edited or saved; `updateDocument` drops this with the first change. */
+  untouchedSample?: boolean;
   items: CostItem[];
   schedule: CostSchedule;
 }

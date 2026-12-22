@@ -127,7 +127,8 @@ export function OpenCalcStudio({
       if (useAppStore.getState().documents.length > 0) return;
       const text = await loadSampleBudgetText(lang ?? i18next.language);
       if (cancelled || useAppStore.getState().documents.length > 0) return;
-      openProjectInStore(deserializeProject(text), i18next.t('app.sampleBudget'));
+      const id = openProjectInStore(deserializeProject(text), i18next.t('app.sampleBudget'));
+      useAppStore.getState().updateDocument(id, { untouchedSample: true });
     })().catch((e) => { if (!cancelled) reportError(e); });
     return () => {
       cancelled = true;

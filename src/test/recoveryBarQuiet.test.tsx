@@ -6,6 +6,7 @@ import { expect, it, vi } from 'vitest';
 import { RecoveryBar, RecoverySavedStatus } from '@/components/common/RecoveryBar';
 import { listRecovery, recoveryWindowId } from '@/services/file/recovery';
 import { useAppStore } from '@/state/appStore';
+import appSource from '@/App.tsx?raw';
 
 it('een geslaagde herstelopslag staat in de statusbalk en opent geen balk boven het werkblad', async () => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -22,3 +23,11 @@ it('een geslaagde herstelopslag staat in de statusbalk en opent geen balk boven 
     expect(node.querySelector('.recovery-bar')).toBeNull();
   } finally { await act(async () => root.unmount()); node.remove(); }
 }, 15000);
+
+it('de herstelbalk en foutmelding staan onder de titelbalk, want het Bestand-menu en Help beginnen vast op 32px', () => {
+  const shell = appSource.slice(appSource.indexOf('oa-app calc-studio-shell'));
+  const title = shell.indexOf('<TitleBar');
+  expect(title).toBeGreaterThan(0);
+  expect(shell.indexOf('<RecoveryBar')).toBeGreaterThan(title);
+  expect(shell.indexOf('{hostError &&')).toBeGreaterThan(title);
+});

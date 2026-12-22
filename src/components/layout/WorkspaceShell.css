@@ -203,7 +203,8 @@
 
 /* Herstelbalk: elk herstelbestand op een eigen smalle regel; bij meer dan drie schuift de balk zelf,
    zodat het werkblad zijn ruimte houdt. Lange bestandsnamen worden afgekapt (volledig bij aanwijzen). */
-.recovery-bar { flex-direction: column; align-items: stretch; gap: 4px; min-height: 0; max-height: 88px; padding: 4px 10px; overflow-y: auto; flex-shrink: 0; }
+.recovery-bar { flex-direction: column; align-items: stretch; gap: 4px; min-height: 0; max-height: 89px; padding: 4px 10px; overflow-y: auto; flex-shrink: 0; border: 0; border-bottom: 1px solid var(--oa-border); background: var(--oa-panel); box-sizing: border-box; }
+.recovery-bar > [role="alert"] { color: var(--oa-error); }
 .recovery-row { display: flex; align-items: center; gap: 8px; min-width: 0; flex-shrink: 0; }
 .recovery-row-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .recovery-row > button { flex-shrink: 0; }
