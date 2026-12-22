@@ -4,6 +4,9 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
 
 ## Nog niet uitgebracht
 
+- **Notities groter maken** (#161): het notitieveld in het Eigenschappen-paneel
+  kun je nu aan de onderrand groter slepen, handig voor een lange omschrijving
+  van een post. Idee van Juan.
 - **Een begroting wordt alleen nog als `.ifcx` opgeslagen** (#244): Opslaan,
   Opslaan als, de download in de browser, de cloud en de MCP-server schrijven geen
   `.ifcCalc` en `.ocs` meer. Oude bestanden openen nog gewoon. De eerste keer opslaan

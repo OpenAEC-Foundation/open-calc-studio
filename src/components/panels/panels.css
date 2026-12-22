@@ -79,8 +79,14 @@
   font-size: 11px;
   font-family: var(--oa-font-body);
   outline: none;
-  resize: none;
+  /* Notes can be long (a Presto-style item text, #161): drag the bottom edge
+     to make the field taller. It starts at the old height. */
+  display: block;
+  resize: vertical;
   height: 64px;
+  min-height: 64px;
+  max-height: 70vh;
+  line-height: 1.45;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
