@@ -100,6 +100,11 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
   andere taal voorlopig in het Engels (voorheen altijd Nederlands met Engelse
   meldingen). Een variant heet nu naar wat er anders is, bijvoorbeeld
   "Balkhoogte 221 mm", of "Standaardmaten".
+- **Rustiger lint:** wat aan staat, heeft een dunne lijn en een zwaarder woord
+  in plaats van een oranje vlak. Past het lint niet in het venster, dan worden
+  grote knoppen klein en komen ze onder elkaar, in dezelfde volgorde. De
+  hover-tekst noemt nu ook de sneltoets, en een knop met een lijst heeft een
+  pijltje.
 
 ## 2026.51.1: kostenrecepten, bekende fouten en rapporten
 

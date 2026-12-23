@@ -7,6 +7,7 @@ import {
   experimentalTabsHidden,
   requestRibbonTab,
   ribbonCommand,
+  shortcutText,
   type RibbonCommandDef,
 } from '@/components/ribbon/ribbonCommands';
 import { WORKSPACE_VIEWS } from '@/components/layout/WorkspaceNavigation';
@@ -29,14 +30,6 @@ export const SPOTLIGHT_MS = 4000;
 const MAX_WAIT_FRAMES = 30;
 const SPOTLIGHT_ATTR = 'data-help-spotlight';
 
-const isMac = () => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/i.test(navigator.userAgent);
-
-function formatShortcut(keys: readonly string[]): string {
-  const mac = isMac();
-  const names: Record<string, [string, string]> = { mod: ['Ctrl', '⌘'], Enter: ['Enter', '↩'] };
-  return keys.map((key) => names[key]?.[mac ? 1 : 0] ?? key).join(mac ? '' : '+');
-}
-
 function ribbonAvailable(def: RibbonCommandDef): boolean {
   if (EXPERIMENTAL_TABS.includes(def.tab) && experimentalTabsHidden()) return false;
   return def.available?.() ?? true;
@@ -50,12 +43,13 @@ export function listCommands(): HelpCommand[] {
   const commands: HelpCommand[] = [];
   for (const [id, def] of Object.entries(RIBBON_COMMANDS) as [string, RibbonCommandDef][]) {
     if (!ribbonAvailable(def)) continue;
+    const shortcut = shortcutText(id);
     commands.push({
       id,
       label: def.label(),
       location: tabLabel(def.tab) + SEPARATOR + def.group(),
       ...(def.keywords ? { keywords: def.keywords() } : {}),
-      ...(def.shortcut ? { shortcut: formatShortcut(def.shortcut) } : {}),
+      ...(shortcut ? { shortcut } : {}),
     });
   }
   const nav = navLabel();
