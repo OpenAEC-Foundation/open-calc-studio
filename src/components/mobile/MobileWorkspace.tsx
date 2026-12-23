@@ -18,6 +18,7 @@ import { useMoney } from '@/hooks/useMoney';
 import { mobileCellDisplay } from './mobileCellDisplay';
 import { isEmbedded } from '@/lib/hostRoot';
 import { useVariantItems } from '@/hooks/useVariantItems';
+import { confirmThen } from '@/utils/confirmDialog';
 
 type MobileTab = 'wizard' | 'budget' | 'sheets' | 'prompt' | 'review';
 const units: CostUnit[] = ['st', 'm', 'm²', 'm³', 'kg', 'ton', 'uur', 'dgn', 'km', 'keer', 'ls', 'week', 'mnd', 'post', '%', 'pm'];
@@ -72,12 +73,12 @@ function MobileItemEditor({ item, onClose }: { item: CostItem; onClose: () => vo
   }
 
   function remove() {
-    if (window.confirm(t('mobile.deleteConfirm'))) {
+    confirmThen(t('mobile.deleteConfirm'), () => {
       const current = useAppStore.getState();
       current.pushHistory(current.items, t('history.delete'));
       deleteItem(item.id);
       onClose();
-    }
+    });
   }
 
   return (

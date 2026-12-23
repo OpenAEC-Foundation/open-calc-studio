@@ -2,6 +2,7 @@ import type { TFunction } from 'i18next';
 import { runCommand } from '@/commands/buttons';
 import { useAppStore } from '@/state/appStore';
 import { variantItems } from '@/services/grid/variantScope';
+import { confirmThen } from '@/utils/confirmDialog';
 import type { CostItem } from '@/types/costModel';
 import { descendantIds, label, sortSiblings, type DropPos, type DropTarget, type TreeNode, type TreeNumber } from './treeModel';
 import type { TreeRules } from './treeRules';
@@ -123,10 +124,10 @@ export function createTreeActions({ items, byId, fullByParent, foldParents, rule
    *  klik in de boom heeft de boom de focus. Een Delete-toets hier zou dan
    *  ongemerkt een hele post weggooien. Daarna gaat de selectie naar de
    *  volgende zichtbare rij (of de vorige). */
-  const deleteNode = (id: string, number: TreeNumber, nodes: TreeNode[], nodeIndex: Map<string, number>): boolean => {
+  const deleteNode = (id: string, number: TreeNumber, nodes: TreeNode[], nodeIndex: Map<string, number>): void => {
     const store = useAppStore.getState();
     const item = store.items.find((i) => i.id === id);
-    if (!item) return false;
+    if (!item) return;
     // Alleen rijen tellen die je in de actieve variant ziet (zoals het
     // raster): rijen van een andere variant staan nergens in beeld, dus ook
     // niet in de vraag. Let op: `row.remove` haalt ze wél mee weg (net als
@@ -137,20 +138,20 @@ export function createTreeActions({ items, byId, fullByParent, foldParents, rule
     const question = gone.size > 0
       ? t('structureTree.deleteConfirm', { name, count: gone.size })
       : t('structureTree.deleteConfirmOne', { name });
-    if (!window.confirm(question)) return false;
     gone.add(id);
     const index = nodeIndex.get(id) ?? -1;
     let nextId: string | null = null;
     for (let i = index + 1; i < nodes.length && !nextId; i++) if (!gone.has(nodes[i].item.id)) nextId = nodes[i].item.id;
     for (let i = index - 1; i >= 0 && !nextId; i--) if (!gone.has(nodes[i].item.id)) nextId = nodes[i].item.id;
 
-    const before = store.items;
-    void runCommand('row.remove', { ids: [id] }, t('history.delete'));
-    if (useAppStore.getState().items === before) return false;
-    // Niets meer om te selecteren (of de rij is niet te tonen): selectie leeg,
-    // niet blijven wijzen naar een verwijderde rij.
-    if (!nextId || !useAppStore.getState().revealItem(nextId)) useAppStore.setState({ activeItemId: null, activeRow: -1 });
-    return true;
+    confirmThen(question, () => {
+      const before = useAppStore.getState().items;
+      void runCommand('row.remove', { ids: [id] }, t('history.delete'));
+      if (useAppStore.getState().items === before) return;
+      // Niets meer om te selecteren (of de rij is niet te tonen): selectie leeg,
+      // niet blijven wijzen naar een verwijderde rij.
+      if (!nextId || !useAppStore.getState().revealItem(nextId)) useAppStore.setState({ activeItemId: null, activeRow: -1 });
+    });
   };
 
   /** true als er echt iets verplaatst is. */

@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
+import { confirmThen } from '@/utils/confirmDialog';
 import type { Branch } from '@/types/costModel';
 
 /** Tree editor for budget variant branches (git-like) */
@@ -98,7 +99,7 @@ export const BranchTreeEditor: React.FC = () => {
                   title={t('branches.delete')}
                   style={{ fontSize: 11, padding: '2px 6px', border: 'none', background: 'none', cursor: 'pointer', color: 'var(--theme-danger-color)' }}
                   onClick={() => {
-                    if (confirm(t('branches.confirmDelete', { name: branch.name }))) removeBranch(branch.id);
+                    confirmThen(t('branches.confirmDelete', { name: branch.name }), () => removeBranch(branch.id));
                   }}
                 >✕</button>
               )}

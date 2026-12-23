@@ -20,6 +20,7 @@ import { clipboardIcon, cutIcon, copyIcon, undoIcon, redoIcon, addChapterIcon, a
 import { requestHelp, TUTORIALS_TOPIC } from "@/help/helpNavigation";
 import { useAppStore, useAppStoreFields } from "../../state/appStore";
 import { addRowAtCursor, placeAtCursor, runCommand } from "@/commands/buttons";
+import { confirmThen } from "@/utils/confirmDialog";
 import { updateAllExcelLinks } from "../../services/excel/excelLinkService";
 import { effectiveTarieven, recalculateItems } from "@/services/calculation/calculator";
 
@@ -160,8 +161,11 @@ export default function HomeTab() {
     const post = measurementPost;
     if (!post || !canAddMeasurementLine) return;
     // Een gekoppelde hoeveelheid (Excel, PDF, IFC) verliest de koppeling: eerst vragen.
-    if (!post.measurementLines?.length && (post.excelLink || post.quantityLink)
-      && !window.confirm(tGrid('measurement.dropLinkConfirm'))) return;
+    confirmThen(!post.measurementLines?.length && !!(post.excelLink || post.quantityLink)
+      && tGrid('measurement.dropLinkConfirm'), () => addMeasurementLine(post));
+  };
+
+  const addMeasurementLine = (post: CostItem) => {
     const existing = post.measurementLines ?? [];
     const qty = post.quantity ?? 0;
     void runCommand('row.setMeasurementLines', {

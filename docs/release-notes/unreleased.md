@@ -84,6 +84,10 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
   "Directe kosten" als een opslag over de directe kosten rekent in plaats van
   over de regel erboven, zoals de Spaanse gastos generales en het beneficio
   industrial.
+- **Annuleren doet in de desktop-app weer niets:** bij een vraag als "Dit blad
+  verwijderen?" ging het programma na Annuleren toch door. Dat gold voor
+  hoofdstukken en posten verwijderen in de structuurboom, meetregels, bladen,
+  varianten, PDF-metingen, eigen prijsbibliotheken en het land van de begroting.
 - **Kolom Verrekenbaarheid voluit:** in het raster (UI-1) heette de kolom met
   V/A/N/F "Verr." en was hij zo smal dat je alleen "V…" zag. De kop staat nu
   voluit, in elke taal, en de kolom is standaard breed genoeg.

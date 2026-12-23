@@ -7,6 +7,7 @@ import { effectiveTarieven } from '@/services/calculation/calculator';
 import { copyItemsToExcel, getGridCellDisplayValue, tsvCell } from '@/services/clipboard/excelClipboard';
 import { getScopedPostHours } from '@/services/grid/postHours';
 import { isFooterRow } from '@/services/grid/gridRows';
+import { confirmThen } from '@/utils/confirmDialog';
 import i18next from '@/i18n/config';
 
 export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: string; rowType: string }[]) {
@@ -234,8 +235,6 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
             if (targets.length === 0) break;
             // Hoeveelheid wissen bij een post met meetregels haalt die weg (#96): eerst vragen.
             const dropsLines = fieldKey === 'quantity' && targets.some((it) => it.measurementLines?.length);
-            if (dropsLines && !window.confirm(i18next.t('grid:measurement.replaceConfirm'))) break;
-            pushHistory(items, `Clear ${col.key}`);
             // Alle cellen in één keer: één herberekening (knownbug 224).
             const patches: Parameters<typeof updateItems>[0] = [];
             for (const it of targets) {
@@ -254,7 +253,10 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
               if (col.type === 'tarief-select' && it.labourRate != null) patches.push({ id: it.id, field: 'labourRate', value: null });
               patches.push({ id: it.id, field: fieldKey, value: clearedValue });
             }
-            updateItems(patches);
+            confirmThen(dropsLines && i18next.t('grid:measurement.replaceConfirm'), () => {
+              pushHistory(items, `Clear ${col.key}`);
+              updateItems(patches);
+            });
           }
           break;
         }
