@@ -34,7 +34,8 @@ const UNITS = oneOf('st', 'm', 'm²', 'm³', 'kg', 'ton', 'uur', 'dgn', 'km', 'k
 const ROW_KINDS = ['chapter', 'item', 'controlItem', 'resource', 'text', 'blankLine'];
 const RATE_GROUPS = ['A', 'B', 'C'];
 const REPORTS = oneOf('bouw1', 'ibis', 'clientBudget', 'workDescription', 'mainContract', 'subcontract', 'tenderSchedule', 'postCalculation', 'measurementSheet',
-  'mediciones', 'presupuestoMediciones', 'presupuesto', 'resumen', 'cuadroPrecios1', 'cuadroPrecios2', 'justificacionPrecios', 'listadoRecursos');
+  'mediciones', 'presupuestoMediciones', 'presupuesto', 'resumen', 'cuadroPrecios1', 'cuadroPrecios2', 'justificacionPrecios', 'listadoRecursos',
+  'largestItems', 'chapterCosts');
 const PAPER = oneOf('A4', 'A3', 'Letter', 'Tabloid'), ORIENTATION = oneOf('portrait', 'landscape');
 const REVIEWS = oneOf('all', 'price', 'source', 'unit');
 /** One page of a long answer. */

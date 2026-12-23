@@ -117,6 +117,8 @@ function getColumnsForView(view: ReportView, t: ReportContext['t'], showHoeveelh
     case 'cuadroPrecios2':
     case 'justificacionPrecios':
     case 'listadoRecursos':
+    case 'largestItems':
+    case 'chapterCosts':
       // Eigen kolommen per document (buildProjectDocument).
       return [];
     case 'afmetingenstaat':
@@ -153,6 +155,8 @@ function getViewTitle(view: ReportView, t: ReportContext['t']): string {
     case 'cuadroPrecios2':
     case 'justificacionPrecios':
     case 'listadoRecursos':
+    case 'largestItems':
+    case 'chapterCosts':
       return t(`projectDocs.${view}`);
   }
 }
