@@ -3,7 +3,7 @@
  * limits for hostile files, and putting an amount into an estimate row.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { bulgePolyline, DXF_LIMITS, DxfReadError, layerTotals, parseDxfPlan } from '@/services/measurement/dxfPlan';
+import { bulgePolyline, DXF_LIMITS, DxfReadError, type DxfLimits, layerTotals, parseDxfPlan } from '@/services/measurement/dxfPlan';
 import { pointsAmount, toMeters } from '@/services/measurement/dxfGeometry';
 import { applyDxfAmount, dxfTargetRows } from '@/services/measurement/dxfTransfer';
 import { useAppStore } from '@/state/appStore';
@@ -100,16 +100,13 @@ describe('parseDxfPlan', () => {
     expect(() => parseDxfPlan('not a drawing', 'x.dxf')).toThrow(DxfReadError);
   });
 
-  it('refuses a drawing with too many entities', () => {
-    const many: (string | number)[] = ['0', 'SECTION', '2', 'ENTITIES'];
-    for (let i = 0; i <= DXF_LIMITS.maxEntities; i++) many.push('0', 'POINT', '8', 'P', '10', i, '20', 0, '30', 0);
-    many.push('0', 'ENDSEC', '0', 'EOF');
-    try {
-      parseDxfPlan(dxf(...many), 'many.dxf');
-      expect.unreachable();
-    } catch (error) {
-      expect((error as DxfReadError).reason).toBe('entities');
-    }
+  it('refuses a drawing with too many entities or points', () => {
+    const reason = (limits: Partial<DxfLimits>) => {
+      try { parseDxfPlan(sample, 'floor.dxf', { ...DXF_LIMITS, ...limits }); return 'none'; } catch (error) { return (error as DxfReadError).reason; }
+    };
+    expect(reason({ maxEntities: 3 })).toBe('entities');
+    expect(reason({ maxVertices: 10 })).toBe('vertices');
+    expect(reason({})).toBe('none');
   });
 });
 

@@ -19,7 +19,9 @@ import { polylineLength } from './dxfGeometry';
 export { polygonArea, polylineLength, type DxfMeasureKind } from './dxfGeometry';
 
 /** Limits for one drawing. */
-export const DXF_LIMITS = {
+export interface DxfLimits { maxBytes: number; maxEntities: number; maxVertices: number; maxBlockDepth: number; maxVisited: number }
+
+export const DXF_LIMITS: Readonly<DxfLimits> = {
   /** File size in bytes. */
   maxBytes: 20 * 1024 * 1024,
   /** Entities in model space (block contents not included). */
@@ -30,7 +32,7 @@ export const DXF_LIMITS = {
   maxBlockDepth: 8,
   /** Entities visited while drawing, block contents counted for every reference. */
   maxVisited: 1_000_000,
-} as const;
+};
 
 export type DxfLimitReason = 'size' | 'entities' | 'vertices' | 'coordinates' | 'invalid';
 
@@ -151,8 +153,8 @@ interface RawEntity {
 interface RawBlock { entities?: RawEntity[]; position?: { x?: number; y?: number }; xrefPath?: string }
 
 /** Parse DXF text into a plan. Throws DxfReadError for files that are too large or not a drawing. */
-export function parseDxfPlan(text: string, name: string): DxfPlan {
-  if (text.length > DXF_LIMITS.maxBytes) throw new DxfReadError('size');
+export function parseDxfPlan(text: string, name: string, limits: Readonly<DxfLimits> = DXF_LIMITS): DxfPlan {
+  if (text.length > limits.maxBytes) throw new DxfReadError('size');
   // Cheap check first: a DXF has sections and an ENTITIES section.
   if (!/\bSECTION\b/.test(text.slice(0, 65536)) || !/\bENTITIES\b/.test(text)) throw new DxfReadError('invalid');
   let parsed: { entities?: RawEntity[]; blocks?: Record<string, RawBlock>; header?: Record<string, unknown>; tables?: { layer?: { layers?: Record<string, { name?: unknown; visible?: boolean; frozen?: boolean }> } } } | null;
@@ -163,7 +165,7 @@ export function parseDxfPlan(text: string, name: string): DxfPlan {
   }
   if (!parsed || !Array.isArray(parsed.entities)) throw new DxfReadError('invalid');
   const document = parsed;
-  if (document.entities!.length > DXF_LIMITS.maxEntities) throw new DxfReadError('entities');
+  if (document.entities!.length > limits.maxEntities) throw new DxfReadError('entities');
 
   const skipped: Record<string, number> = {};
   const skip = (type: string) => { skipped[type] = (skipped[type] ?? 0) + 1; };
@@ -173,7 +175,7 @@ export function parseDxfPlan(text: string, name: string): DxfPlan {
       vertices += path.length;
       if (!path.every(finite)) throw new DxfReadError('coordinates');
     }
-    if (vertices > DXF_LIMITS.maxVertices) throw new DxfReadError('vertices');
+    if (vertices > limits.maxVertices) throw new DxfReadError('vertices');
   };
   const blocks = document.blocks ?? {};
   /** Set when a block refers to itself or nests too deep; the whole reference is then left out. */
@@ -184,7 +186,7 @@ export function parseDxfPlan(text: string, name: string): DxfPlan {
   /** Paths of one entity, in its own coordinates; null when it has no measurable geometry. */
   function geometry(entity: RawEntity, ancestry: string[]): { paths: PdfPoint[][]; length: number; area?: number; anchor?: PdfPoint } | null {
     const type = String(entity?.type ?? '');
-    if (++visited > DXF_LIMITS.maxVisited) throw new DxfReadError('entities');
+    if (++visited > limits.maxVisited) throw new DxfReadError('entities');
     if (type === 'LINE' || type === 'LWPOLYLINE' || type === 'POLYLINE') {
       const raw = Array.isArray(entity.vertices) ? entity.vertices : [];
       if (raw.length < 2) return null;
@@ -211,7 +213,7 @@ export function parseDxfPlan(text: string, name: string): DxfPlan {
     if (type === 'INSERT') {
       const blockName = String(entity.name ?? '');
       const block = Object.prototype.hasOwnProperty.call(blocks, blockName) ? blocks[blockName] : undefined;
-      if (ancestry.includes(blockName) || ancestry.length >= DXF_LIMITS.maxBlockDepth) { brokenBlock = true; return null; }
+      if (ancestry.includes(blockName) || ancestry.length >= limits.maxBlockDepth) { brokenBlock = true; return null; }
       if (!block || !Array.isArray(block.entities) || block.xrefPath
         || (Number(entity.columnCount) || 1) > 1 || (Number(entity.rowCount) || 1) > 1) return null;
       const position = xy(entity.position);
