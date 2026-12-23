@@ -5,6 +5,9 @@ import { PdfViewer } from '@/components/viewers/PdfViewer';
 import { useAppStore } from '@/state/appStore';
 import i18next from '@/i18n/config';
 
+// The command itself is tested with the other drawing commands; here only that the dialog runs it.
+const runCommand=vi.hoisted(()=>vi.fn(async()=>undefined));
+vi.mock('@/commands/buttons',()=>({runCommand}));
 vi.mock('pdfjs-dist',()=>({GlobalWorkerOptions:{workerSrc:''},getDocument:()=>({promise:Promise.resolve({numPages:3,getPage:async()=>({getViewport:({scale}:{scale:number})=>({width:600*scale,height:800*scale}),render:()=>({promise:Promise.resolve(),cancel:()=>{}})})}),destroy:async()=>{}})}));
 const initial=useAppStore.getState();let root:Root,node:HTMLDivElement;
 const tr=(key:string)=>i18next.t('workspace.'+key,{defaultValue:i18next.t(key)});
@@ -21,6 +24,7 @@ beforeEach(async()=>{(globalThis as {IS_REACT_ACT_ENVIRONMENT?:boolean}).IS_REAC
 afterEach(async()=>{await act(async()=>root.unmount());node.remove();vi.restoreAllMocks();});
 
 // #161: the Area tool's rectangle shape, turning a page, and removing a whole drawing.
+async function key(name:string,target:EventTarget=node.querySelector('.pdf-ws-scroll')!){await act(async()=>target.dispatchEvent(new KeyboardEvent('keydown',{key:name,bubbles:true,cancelable:true})));}
 async function chooseShape(shapeKey:string){await act(async()=>button('pdf.shape.areaShape').click());await act(async()=>[...node.querySelectorAll<HTMLButtonElement>('[role=menuitemradio]')].find(b=>b.textContent===tr(shapeKey))!.click());}
 it('a rectangle from two opposite corners equals clicking its four corners',async()=>{
  await mount();
@@ -64,6 +68,6 @@ it('removing a drawing asks first, tells how many linked rows there are, then re
  expect(workspace().sources).toHaveLength(1);
  const remove=[...dialog!.querySelectorAll<HTMLButtonElement>('button')].find(b=>b.textContent===tr('pdf.shape.removeDrawing'))!;
  await act(async()=>remove.click());
- await vi.waitFor(()=>expect(workspace().sources).toHaveLength(0));
- expect(workspace().activeSourceId).toBeNull();
+ expect(runCommand).toHaveBeenCalledWith('drawing.remove',{id:'pdf'},tr('pdf.shape.removeDrawing'));
+ expect(document.querySelector('.pdf-ws-remove-dialog')).toBeNull();
 });
