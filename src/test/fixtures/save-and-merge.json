@@ -92,6 +92,30 @@
       "clash": ["a/x"]
     },
     {
+      "name": "removed here, a known field on the node itself changed elsewhere",
+      "opened": { "data": [{ "path": "a", "note": "old" }] },
+      "current": { "data": [{ "path": "a", "note": "new" }] },
+      "base": { "data": [{ "path": "a", "note": "old" }] },
+      "ours": { "data": [] },
+      "clash": ["a/note"]
+    },
+    {
+      "name": "a field on the node itself changed here, removed elsewhere",
+      "opened": { "data": [{ "path": "a", "note": "old" }] },
+      "current": { "data": [] },
+      "base": { "data": [{ "path": "a", "note": "old" }] },
+      "ours": { "data": [{ "path": "a", "note": "new" }] },
+      "clash": ["a"]
+    },
+    {
+      "name": "removing a node keeps an edited field the tool never saw",
+      "opened": { "data": [{ "path": "a", "note": "old", "attributes": { "x": 1 } }] },
+      "current": { "data": [{ "path": "a", "note": "new", "attributes": { "x": 1 } }] },
+      "base": { "data": [{ "path": "a", "attributes": { "x": 1 } }] },
+      "ours": { "data": [] },
+      "result": { "data": [{ "path": "a", "note": "new", "attributes": {} }] }
+    },
+    {
       "name": "taken away here, the other wrote something of its own on it",
       "opened": { "data": [{ "path": "b", "attributes": { "x": 1 } }] },
       "current": { "data": [{ "path": "b", "attributes": { "x": 1, "y": 1 } }] },

@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: OpenAEC-Foundation/ifcx
-          ref: 84343f3188068ad10b9d3bb62d7fc77e22dc2638
+          ref: c7c8ce4fc96405b897003f0a31a3a7bf5fd5d09f
       - run: rustup target add wasm32-unknown-unknown
       # Also runs the shared cases of the library on the module.
       - run: node crates/ifcx-save-wasm/build.mjs
