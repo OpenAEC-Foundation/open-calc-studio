@@ -23,7 +23,8 @@
     "v2026.44.2-dev": "Centro de revisión para precios, orígenes y unidades",
     "v2026.44.3-dev": "Entrada más segura, diálogos accesibles y selecciones IFC completas",
     "v2026.44.4-dev": "Comprobación de botones, selección segura e impresión coherente",
-    "v2026.44.5-dev": "Preferencias de SuperCloud y preparación del contenedor"
+    "v2026.44.5-dev": "Preferencias de SuperCloud y preparación del contenedor",
+    "v2026.52.0": "Ejercicios, recetas de costes y archivos IFCX completos"
   },
   "highlights": {
     "v0.13.0": [
@@ -165,6 +166,13 @@
       "Las sesiones alojadas siguen el idioma y el tema sin barra de título duplicada.",
       "Contenedor de escritorio nativo y MCP HTTP privado preparados; la aceptación real del contenedor y la publicación siguen pendientes.",
       "Recogida de firmas del actualizador ampliada; se ha verificado un pequeño prototipo aritmético de DynLex."
+    ],
+    "v2026.52.0": [
+      "Cinco ejercicios en la ayuda: realiza los pasos usted mismo en un presupuesto de práctica aparte. No están en la vista de teléfono.",
+      "UI-2: Precio muestra el salario por hora en una línea con salario por hora, horas por unidad y sin precio propio.",
+      "Receta de costes: calcule un elemento constructivo a partir de sus dimensiones. Los precios incluidos son orientativos.",
+      "Puede guardar el presupuesto completo como .ifcx; .ifcCalc sigue siendo el archivo de trabajo normal.",
+      "Al eliminar una variante, sus filas pasan a la variante superior. El total de esa variante puede subir."
     ]
   },
   "status": {
