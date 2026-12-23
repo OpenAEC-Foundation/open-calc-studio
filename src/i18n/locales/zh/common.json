@@ -869,6 +869,7 @@
       "gaebX84FileType": "GAEB X84 报价",
       "gaebX83FileType": "GAEB X83 工程量清单",
       "bc3MarkupsLeftOut": "加价项未写入 BC3 文件。BC3 只能保存一个基于直接费的管理费百分比和一个利润百分比；此预算还有其他加价项。",
+      "calcFlattened": ".calc 文件只有章节、条目和行。嵌套的章节已成为独立章节，没有章节的条目已放入一个章节，子条目已成为其上级条目的行。金额保持不变。",
       "gaebX84PickX83": "此估算没有关联的 GAEB X83。请选择报价所响应的 X83 工程量清单。",
       "gaebX84": "GAEB 报价（.x84）",
       "gaebX84Help": "在 GAEB X83 工程量清单上填入单价的报价，保留其项目编号和结构。",

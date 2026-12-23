@@ -895,6 +895,7 @@
       "gaebX84FileType": "GAEB X84 bid",
       "gaebX83FileType": "GAEB X83 bill of quantities",
       "bc3MarkupsLeftOut": "The markups are not in the BC3 file. BC3 holds only one overheads percentage and one profit percentage on the direct costs; this estimate has other markups.",
+      "calcFlattened": "A .calc file has only chapters, items and lines. Nested chapters became chapters of their own, items without a chapter were put in one, and sub-items became lines of the item above them. The amounts are the same.",
       "gaebX84PickX83": "This estimate has no GAEB X83 attached. Choose the X83 bill of quantities the bid answers.",
       "gaebX84": "GAEB bid (.x84)",
       "gaebX84Help": "Priced bid on the GAEB X83 bill of quantities, with its item numbers and structure.",

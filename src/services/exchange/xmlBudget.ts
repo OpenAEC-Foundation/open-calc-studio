@@ -115,7 +115,10 @@ export function importXmlBudget(source: string, fileName = 'budget.xml', currenc
   };
 }
 
-const core = (i: CostItem) => JSON.stringify([i.id,i.rowType,i.parentId,i.sortOrder,i.code,i.description,i.unit,i.quantity,i.materialPrice,i.laborPrice,i.normQuantity,i.normFactor,i.normDivisor,i.normUnitPrice,i.notes]);
+/** Item price as the calculator counts it: a price typed in the grid is normUnitPrice, an imported one materialPrice. Null when unpriced. */
+const itemPrice = (i: CostItem): number | null =>
+  i.normUnitPrice == null && i.materialPrice == null ? null : (i.normUnitPrice ?? 0) + (i.materialPrice ?? 0);
+const core = (i: CostItem) => JSON.stringify([i.id,i.rowType,i.parentId,i.sortOrder,i.code,i.description,i.unit,i.quantity,itemPrice(i),i.laborPrice,i.normQuantity,i.normFactor,i.normDivisor,i.notes]);
 const shape = (i: CostItem) => JSON.stringify([i.id,i.rowType,i.parentId,i.sortOrder]);
 
 /** Return to the original XML while preserving fields the app does not understand.
@@ -129,6 +132,7 @@ export function exportXmlBudget(schedule: CostSchedule, items: CostItem[], forma
   if (items.length !== src.snapshot.length || items.some((i, n) => shape(i) !== shape(src.snapshot[n]))) throw new Error('Added, removed, moved or reordered rows cannot be returned to this source template. Export a normalized CSV/XLSX instead.');
   for (const [index, item] of items.entries()) {
     for (const key of ['quantity','materialPrice'] as const) if (item[key] !== null && !Number.isFinite(item[key])) throw new Error(`Non-finite ${key} in ${item.code}`);
+    if (!Number.isFinite(itemPrice(item) ?? 0)) throw new Error(`Non-finite price in ${item.code}`);
     for (const key of ['branchId','resourceType','resourceLibraryId','tariefGroep','labourRate','staartPercentage','btwTarief'] as const) if ((item[key] ?? null) !== (src.snapshot[index][key] ?? null)) throw new Error(`Unsupported change to ${key} in ${item.code}`);
   }
   const changed = items.filter((i,n) => core(i) !== core(src.snapshot[n]));
@@ -142,13 +146,15 @@ export function exportXmlBudget(schedule: CostSchedule, items: CostItem[], forma
   for (const item of changed) {
     const old = oldById.get(item.id)!;
     const sourceId = src.references?.[old.id] ?? old.nr;
-    if (item.laborPrice !== old.laborPrice || item.normUnitPrice !== old.normUnitPrice || item.normQuantity !== old.normQuantity || item.normFactor !== old.normFactor || item.normDivisor !== old.normDivisor) throw new Error('Resource/norm price edits cannot be flattened implicitly. Edit the imported material price or export CSV/XLSX.');
+    const price = itemPrice(item);
+    const priceChanged = price !== itemPrice(old);
+    if (item.laborPrice !== old.laborPrice || item.normQuantity !== old.normQuantity || item.normFactor !== old.normFactor || item.normDivisor !== old.normDivisor) throw new Error('Resource/norm price edits cannot be flattened implicitly. Edit the item price or export CSV/XLSX.');
     if (format === 'xpwe') {
       if (item.notes !== old.notes) throw new Error('XPWE note edits have no supported field mapping.');
       const v = all(root,'VCItem').find(n => n.attrs.ID === sourceId)!;
       const ep = all(root,'EPItem');
       let p = ep.find(n => n.attrs.ID === value(v,'IDEP'))!;
-      const epChanged = item.code !== old.code || item.description !== old.description || item.unit !== old.unit || item.materialPrice !== old.materialPrice;
+      const epChanged = item.code !== old.code || item.description !== old.description || item.unit !== old.unit || priceChanged;
       if (epChanged) {
         // Each VC can share a price entry: clone before editing so other posts stay unchanged.
         p = structuredClone(p);
@@ -160,8 +166,8 @@ export function exportXmlBudget(schedule: CostSchedule, items: CostItem[], forma
         set(p,'Tariffa',item.code);
         if (item.description !== old.description) for (const key of ['DesEstesa','DesRidotta','DesBreve']) set(p,key,item.description);
         if (item.unit !== old.unit) set(p,'UnMisura',item.unit);
-        if (item.materialPrice !== old.materialPrice) {
-          set(p,'Prezzo1',item.materialPrice);
+        if (priceChanged) {
+          set(p,'Prezzo1',price);
           const analysis = childElement(p,'PweEPAnalisi');
           if (analysis && children(analysis).length) { analysis.children = []; warnings.push(`Price analysis flattened for ${item.code}.`); }
         }
@@ -180,7 +186,7 @@ export function exportXmlBudget(schedule: CostSchedule, items: CostItem[], forma
       const p = all(root,'polozka').find(n => value(n,'id_polozka') === sourceId)!;
       set(p,'znacka',item.code); set(p,'nazev',item.description); set(p,'popis',item.notes);
       if (item.unit !== old.unit) set(p,'id_mj',item.unit);
-      if (item.materialPrice !== old.materialPrice) set(p,'joc',item.materialPrice);
+      if (priceChanged) set(p,'joc',price);
       if (item.quantity !== old.quantity) {
         set(p,'mnozstvi',item.quantity); set(p,'mnozstvi_puvodni',item.quantity); set(p,'mnozstvi_dodatky',''); set(p,'vymera','');
         warnings.push(`Measurement expression cleared for ${item.code}; explicit quantity retained.`);
