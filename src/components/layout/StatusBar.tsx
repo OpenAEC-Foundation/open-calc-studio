@@ -6,6 +6,7 @@ import { useMoney } from "@/hooks/useMoney";
 import { estimateTotals } from '@/services/grid/estimateTotals';
 import { getColumnsForView } from "../grid/gridConstants";
 import { summarizeCellSelection, needsResourceTotals } from "../../services/grid/cellValue";
+import { computeHideTotalSet } from "../../services/grid/hideTotal";
 import { getScopedPostHours } from "../../services/grid/postHours";
 import { computeResourceTotals } from "../../services/grid/resourceTotals";
 import { effectiveTarieven } from "../../services/calculation/calculator";
@@ -156,7 +157,11 @@ function SelectionSummary() {
     const schedule = useAppStore.getState().schedule;
     // UI-2: Prijs op een regel met uurloon telt als het uurloon, zoals je het ziet (#173).
     const wpRates = gridView === 'wpcalc' ? effectiveTarieven(schedule) : undefined;
-    const s = summarizeCellSelection(getGridRows(), columns, cellSelectionStart, cellSelectionEnd, rt, getScopedPostHours(items, schedule), wpRates);
+    // Ook in UI-2: een Totaal dat het grid leeg laat, telt niet mee (dezelfde rijen als CostGrid).
+    const hiddenTotals = wpRates && columns.slice(minCol, maxCol + 1).some((c) => c.key === 'total')
+      ? computeHideTotalSet(useAppStore.getState().items)
+      : undefined;
+    const s = summarizeCellSelection(getGridRows(), columns, cellSelectionStart, cellSelectionEnd, rt, getScopedPostHours(items, schedule), wpRates, hiddenTotals);
     return s.count > 0 ? s : null;
   }, [items, gridView, branchesEnabled, cellSelectionStart, cellSelectionEnd, getGridRows]);
 
