@@ -169,7 +169,6 @@
     ],
     "v2026.52.0": [
       "Pět cvičení v nápovědě: kroky děláte sami v samostatném cvičném rozpočtu. V zobrazení pro telefon nejsou.",
-      "UI-2: Cena ukazuje hodinovou mzdu na řádku s hodinovou mzdou, hodinami na jednotku a bez vlastní ceny.",
       "Nákladový recept: spočítejte jeden stavební prvek z jeho rozměrů. Dodané ceny jsou orientační.",
       "Celý rozpočet můžete uložit jako .ifcx; .ifcCalc zůstává běžným pracovním souborem.",
       "Po odstranění varianty přejdou její řádky do nadřazené varianty. Součet této varianty se může zvýšit."

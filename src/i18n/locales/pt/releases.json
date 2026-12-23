@@ -169,7 +169,6 @@
     ],
     "v2026.52.0": [
       "Cinco exercícios na ajuda: faz os passos num orçamento de prática separado. Não estão na vista de telefone.",
-      "UI-2: Preço mostra o salário por hora numa linha com salário por hora, horas por unidade e sem preço próprio.",
       "Receita de custo: calcule um elemento construtivo a partir das suas dimensões. Os preços incluídos são indicativos.",
       "Pode guardar o orçamento completo como .ifcx; .ifcCalc continua a ser o ficheiro de trabalho normal.",
       "Ao remover uma variante, as suas linhas passam para a variante acima. O total dessa variante pode subir."

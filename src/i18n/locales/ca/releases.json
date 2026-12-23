@@ -169,7 +169,6 @@
     ],
     "v2026.52.0": [
       "Cinc exercicis a l’ajuda: feu els passos vosaltres mateixos en un pressupost de pràctica a part. No són a la vista de telèfon.",
-      "UI-2: Preu mostra el sou per hora en una línia amb sou per hora, hores per unitat i sense preu propi.",
       "Recepta de costos: calculeu un element constructiu a partir de les seves dimensions. Els preus inclosos són orientatius.",
       "Podeu desar el pressupost complet com a .ifcx; .ifcCalc continua sent el fitxer de treball normal.",
       "En eliminar una variant, les seves files passen a la variant superior. El total d’aquella variant pot augmentar."

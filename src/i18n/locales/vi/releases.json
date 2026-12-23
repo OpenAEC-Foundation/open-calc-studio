@@ -169,7 +169,6 @@
     ],
     "v2026.52.0": [
       "Năm bài tập trong phần Trợ giúp: bạn tự làm các bước trong một dự toán luyện tập riêng. Không có trong giao diện điện thoại.",
-      "UI-2: Giá hiển thị lương theo giờ ở dòng có lương theo giờ, số giờ trên đơn vị và không có giá riêng.",
       "Công thức chi phí: tính một cấu kiện từ kích thước của nó. Giá đi kèm chỉ để tham khảo.",
       "Bạn có thể lưu toàn bộ dự toán dưới dạng .ifcx; .ifcCalc vẫn là tệp làm việc thông thường.",
       "Khi xóa một phương án, các dòng của nó chuyển sang phương án phía trên. Tổng của phương án đó có thể tăng."

@@ -169,7 +169,6 @@
     ],
     "v2026.52.0": [
       "Cinque esercizi nella guida: esegui tu i passaggi in un computo di prova separato. Non sono disponibili nella vista telefono.",
-      "UI-2: Prezzo mostra la paga oraria su una riga con paga oraria, ore per unità e senza prezzo proprio.",
       "Ricetta di costo: calcola un elemento costruttivo dalle sue dimensioni. I prezzi inclusi sono indicativi.",
       "Puoi salvare il computo completo come .ifcx; .ifcCalc resta il normale file di lavoro.",
       "Se elimini una variante, le sue righe passano alla variante superiore. Il totale di quella variante può aumentare."

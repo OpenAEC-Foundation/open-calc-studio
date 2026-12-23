@@ -169,7 +169,6 @@
     ],
     "v2026.52.0": [
       "Fem övningar i hjälpen: du gör stegen själv i en separat övningskalkyl. De finns inte i telefonvyn.",
-      "UI-2: Pris visar timlönen på en rad med timlön, timmar per enhet och utan eget pris.",
       "Kostnadsrecept: beräkna en byggnadsdel utifrån dess mått. De medföljande priserna är riktvärden.",
       "Du kan spara hela kalkylen som .ifcx; .ifcCalc är fortfarande den vanliga arbetsfilen.",
       "När du tar bort en variant flyttas dess rader till varianten ovanför. Den variantens total kan öka."

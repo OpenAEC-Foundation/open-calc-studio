@@ -172,7 +172,6 @@
     ],
     "v2026.52.0": [
       "Five tutorials in Help: you do the steps yourself in a separate practice estimate. They are not in the phone layout.",
-      "UI-2: Price shows the hourly wage on a line with an hourly wage, hours per unit and no price of its own.",
       "Cost recipe: calculate one building element from its dimensions. The included prices are indicative.",
       "You can save the complete estimate as .ifcx; .ifcCalc stays the normal working file.",
       "Removing a variant moves its rows to the variant above it. The total of that variant can rise."

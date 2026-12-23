@@ -57,7 +57,7 @@ using public sample data. [Screenshot sources](docs/screenshots/2026.45.0/README
 5. Save a native `.ifcCalc` project. In a standalone browser, saving downloads a copy;
    a hosted session saves through its site's storage contract.
 
-Preparing [2026.52.0](docs/release-notes/v2026.52.0.md): five tutorials in Help, the hourly wage as the price in UI-2, cost recipes and complete IFCX files. It has not been released yet; signed release builds are pending.
+Preparing [2026.52.0](docs/release-notes/v2026.52.0.md): five tutorials in Help, cost recipes and complete IFCX files. It has not been released yet; signed release builds are pending.
 
 ## New in 2026.51.0
 

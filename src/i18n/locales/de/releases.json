@@ -169,7 +169,6 @@
     ],
     "v2026.52.0": [
       "Fünf Übungen in der Hilfe: Sie führen die Schritte selbst in einer eigenen Übungskalkulation aus. In der Telefonansicht gibt es sie nicht.",
-      "UI-2: Preis zeigt den Stundenlohn bei einer Zeile mit Stundenlohn, Stunden je Einheit und ohne eigenen Preis.",
       "Kostenrezept: ein Bauteil aus seinen Abmessungen berechnen. Die mitgelieferten Preise sind Richtwerte.",
       "Sie können die gesamte Kalkulation als .ifcx speichern; .ifcCalc bleibt die normale Arbeitsdatei.",
       "Beim Entfernen einer Variante gehen ihre Zeilen in die übergeordnete Variante über. Deren Summe kann steigen."

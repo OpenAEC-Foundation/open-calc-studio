@@ -169,7 +169,6 @@
     ],
     "v2026.52.0": [
       "Fem øvelser i Hjælp: du udfører selv trinnene i et separat øvebudget. De findes ikke i telefonvisningen.",
-      "UI-2: Pris viser timelønnen på en linje med timeløn, timer pr. enhed og uden egen pris.",
       "Omkostningsopskrift: beregn en bygningsdel ud fra dens mål. De medfølgende priser er vejledende.",
       "Du kan gemme hele budgettet som .ifcx; .ifcCalc er stadig den normale arbejdsfil.",
       "Når du fjerner en variant, flyttes dens rækker til varianten ovenover. Den variants total kan stige."

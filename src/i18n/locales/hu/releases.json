@@ -169,7 +169,6 @@
     ],
     "v2026.52.0": [
       "Öt gyakorlat a súgóban: a lépéseket Ön végzi el egy külön gyakorló költségvetésben. A telefonos nézetben nem érhetők el.",
-      "UI-2: a(z) Ár oszlop az órabért mutatja azon a soron, amelynek van órabére és egységenkénti óraszáma, de nincs saját ára.",
       "Költségrecept: számítson ki egy épületelemet a méreteiből. A mellékelt árak tájékoztató jellegűek.",
       "A teljes költségvetés .ifcx fájlként is menthető; a szokásos munkafájl továbbra is az .ifcCalc.",
       "Változat törlésekor a sorai a fölötte lévő változathoz kerülnek. Annak végösszege nőhet."

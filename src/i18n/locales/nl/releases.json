@@ -172,7 +172,6 @@
     ],
     "v2026.52.0": [
       "Vijf oefeningen in Help: je doet de stappen zelf in een aparte oefenbegroting. Ze zitten niet in de telefoonweergave.",
-      "UI-2: Prijs toont het uurloon op een regel met een uurloon, uren per eenheid en geen eigen prijs.",
       "Kostenrecept: reken één bouwdeel uit op basis van zijn maten. De meegeleverde prijzen zijn richtprijzen.",
       "Je kunt de hele begroting als .ifcx opslaan; .ifcCalc blijft het gewone werkbestand.",
       "Verwijder je een variant, dan gaan de rijen naar de variant erboven. Het totaal van die variant kan stijgen."

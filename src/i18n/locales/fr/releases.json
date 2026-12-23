@@ -169,7 +169,6 @@
     ],
     "v2026.52.0": [
       "Cinq exercices dans l’aide : vous suivez les étapes vous-même dans un devis d’exercice séparé. Ils ne sont pas disponibles dans l’affichage téléphone.",
-      "UI-2 : Prix affiche le taux horaire sur une ligne avec un taux horaire, des heures par unité et sans prix propre.",
       "Recette de coût : calculez un élément d’ouvrage à partir de ses dimensions. Les prix fournis sont indicatifs.",
       "Vous pouvez enregistrer le devis complet en .ifcx ; .ifcCalc reste le fichier de travail habituel.",
       "Si vous supprimez une variante, ses lignes passent à la variante supérieure. Le total de celle-ci peut augmenter."

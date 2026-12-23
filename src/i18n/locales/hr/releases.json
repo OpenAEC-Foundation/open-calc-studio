@@ -169,7 +169,6 @@
     ],
     "v2026.52.0": [
       "Pet vježbi u pomoći: korake radite sami u zasebnom troškovniku za vježbu. Nema ih u prikazu za telefon.",
-      "UI-2: Cijena prikazuje satnicu na retku sa satnicom, satima po jedinici i bez vlastite cijene.",
       "Troškovni recept: izračunajte jedan građevni element iz njegovih dimenzija. Uključene cijene su okvirne.",
       "Cijeli troškovnik možete spremiti kao .ifcx; .ifcCalc ostaje uobičajena radna datoteka.",
       "Kad uklonite varijantu, njezini retci prelaze u varijantu iznad. Ukupni iznos te varijante može porasti."

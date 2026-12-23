@@ -169,7 +169,6 @@
     ],
     "v2026.52.0": [
       "Pięć ćwiczeń w pomocy: kroki wykonujesz samodzielnie w osobnym kosztorysie ćwiczebnym. Nie są dostępne w widoku telefonu.",
-      "UI-2: Cena pokazuje stawkę godzinową w wierszu ze stawką godzinową, godzinami na jednostkę i bez własnej ceny.",
       "Receptura kosztowa: oblicz jeden element budynku na podstawie jego wymiarów. Dołączone ceny są orientacyjne.",
       "Cały kosztorys można zapisać jako .ifcx; .ifcCalc pozostaje zwykłym plikiem roboczym.",
       "Po usunięciu wariantu jego wiersze przechodzą do wariantu nadrzędnego. Suma tego wariantu może wzrosnąć."
