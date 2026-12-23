@@ -4,7 +4,6 @@ import { documentChangedSince, serializeDocument } from '@/services/file/documen
 import { deserializeProject } from '@/services/file/fileService';
 import { openImportResult, openProjectInStore, openProjectJson } from '@/services/file/openProject';
 import { readProjectText, saveFileToPath, showError } from '@/services/file/nativeFileService';
-import { OWN_OPEN_EXTENSIONS, isOwnFile, withoutOwnExtension } from '@/services/file/ownFormat';
 import { withIfcxSource } from '@/services/ifcx/ifcxFile';
 import { ifcxSchemaWarnings } from '@/services/ifcx/schemaOf';
 import type { TabularData } from '@/services/importers/genericTabularImporter';
@@ -27,11 +26,41 @@ export function isImportCancelled(err: unknown): boolean {
   return err instanceof Error && err.name === 'ImportCancelledError';
 }
 
-/** Tabnaam uit een pad: zonder map en zonder eigen extensie (knownbug 117). Andere extensies blijven staan. */
+/** Tabnaam uit een pad: zonder map en zonder native extensie. Ook `.ifcCalc`
+ *  en `.ocs`, anders stond na Opslaan als "Begroting.ifcCalc" op het tabblad
+ *  (knownbug 117). Andere extensies blijven staan. */
 export function fileNameFromPath(filePath: string): string {
   const segments = filePath.replace(/\\/g, '/').split('/');
-  return withoutOwnExtension(segments[segments.length - 1]);
+  const fullName = segments[segments.length - 1];
+  return fullName.replace(/\.(ifccalc|ifcx|ocs|json)$/i, '');
 }
+
+/** Extensies waarin OCS zijn native JSON-projectformaat wegschrijft. */
+const NATIVE_SAVE_EXTS = ['ifccalc', 'ifcx', 'ocs', 'json'];
+
+/** Is dit pad een native OCS-bestand waar we in-place naartoe mogen schrijven? */
+export function isNativeSavePath(filePath: string): boolean {
+  const ext = filePath.split('.').pop()?.toLowerCase() ?? '';
+  return NATIVE_SAVE_EXTS.includes(ext);
+}
+
+/**
+ * Voorstel-pad voor Opslaan (als): map + bestandsnaam van het document
+ * behouden, maar de extensie altijd .ifcCalc — het standaard native formaat.
+ * Ook voor documenten die uit een import (.xls/.xtb/…) komen: opslaan
+ * schrijft immers altijd het OCS-formaat, nooit het bronformaat.
+ */
+export function toIfcCalcPath(filePath: string | null | undefined, fileName: string | null | undefined): string {
+  if (filePath) return filePath.replace(KNOWN_FILE_EXTENSION, '') + '.ifcCalc';
+  const base = (fileName || 'begroting').replace(KNOWN_FILE_EXTENSION, '');
+  return `${base || 'begroting'}.ifcCalc`;
+}
+
+/**
+ * Extensies die OCS opent of importeert. Alleen die gaan eraf bij het voorstel
+ * voor de opslagnaam: "Begroting v1.2" blijft "Begroting v1.2" (knownbug 63).
+ */
+const KNOWN_FILE_EXTENSION = /\.(ifccalc|ifcx|ocs|json|calc|mdb|xtb|xlsx?|csv|rsx|dnc|bc3|onl[vb]|x8[1-7]|xml|xpwe|xc4|cuf|ifc)$/i;
 
 /**
  * Sommige bestanden dragen een .calc/.mdb-extensie maar zijn in werkelijkheid
@@ -53,6 +82,9 @@ export function sniffNativeProject(data: ArrayBuffer): ReturnType<typeof deseria
     return null;
   }
 }
+
+/** Extensies waarvan de inhoud een native OCS-project (JSON) is. */
+const NATIVE_OPEN_EXTS = ['ifccalc', 'ifcx', 'ocs', 'json'];
 
 /**
  * Een bestand van schijf openen (desktop: Openen en Recente bestanden, één
@@ -86,12 +118,13 @@ async function readWorkbookUnasked(data: ArrayBuffer, fullName: string): Promise
 
 async function readDesktopFile(filePath: string, fullName: string, text?: string, report?: (warnings: string[]) => void): Promise<string> {
   const ext = filePath.split('.').pop()?.toLowerCase() || '';
-  const baseName = isOwnFile(fullName) ? withoutOwnExtension(fullName) : fullName.replace(/\.[^.]+$/, '');
+  const baseName = fullName.replace(/\.[^.]+$/, '');
   const show = (result: ImportResult) => { if (report) report(result.warnings ?? []); else showImportWarnings(result, fullName); };
-  if (OWN_OPEN_EXTENSIONS.includes(ext)) {
+  if (NATIVE_OPEN_EXTS.includes(ext)) {
     const content = text ?? await readProjectText(filePath);
     if (report) report(ifcxSchemaWarnings(content));
     else if (!await confirmIfcxSchema(content, fullName)) throw openCancelled();
+    // Naam zonder extensie, ook bij .ifcCalc (zoals dubbelklikken en slepen dat al deden).
     return openProjectJson(content, baseName, filePath, show);
   }
   const { readBinaryFileByPath } = await import('@/services/file/nativeFileService');
@@ -112,7 +145,7 @@ async function readDesktopFile(filePath: string, fullName: string, text?: string
 
 /** Extensies die openDesktopFile zelf leest (native of via de algemene import). */
 const DESKTOP_OPEN_EXTS = [
-  ...OWN_OPEN_EXTENSIONS, 'calc', 'mdb', 'xtb', 'xls', 'xlsx', 'csv', 'rsx', 'dnc', 'bc3', 'onlv', 'onlb',
+  ...NATIVE_OPEN_EXTS, 'calc', 'mdb', 'xtb', 'xls', 'xlsx', 'csv', 'rsx', 'dnc', 'bc3', 'onlv', 'onlb',
   'x81', 'x82', 'x83', 'x84', 'x86', 'x87', 'xml', 'xpwe', 'xc4', 'cuf',
   // Een planning uit Open Planner Studio of een kostenplan (#155).
   'ifc',

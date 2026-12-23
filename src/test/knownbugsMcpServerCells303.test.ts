@@ -9,7 +9,7 @@ import { applyTypedCellValues } from '@/state/slices/subSheetSlice';
 
 // Knownbug 303: de losse MCP-server las celwaarden anders dan de app.
 const serverDir = resolve(process.cwd(), 'mcp-server');
-const sample = resolve(process.cwd(), 'public/data/voorbeeld.ifcx');
+const sample = resolve(process.cwd(), 'public/data/voorbeeld.ifcCalc');
 // Zie knownbugsMcpServer176: lokaal zonder mcp-server/node_modules overslaan, in CI niet.
 const skip = !existsSync(join(serverDir, 'node_modules', 'tsx')) && !process.env.CI;
 let client: Client;
@@ -46,7 +46,7 @@ describe('applyTypedCellValues (gedeeld door app en MCP-server)', () => {
 
 describe.skipIf(skip)('standalone MCP server: celwaarden zoals de app (knownbug 303)', () => {
   it('set_cell leest 6,66 en 1.234,56 als getal en rekent een formule uit', async () => {
-    const file = join(tmp, 'cells.ifcx');
+    const file = join(tmp, 'cells.ifcCalc');
     copyFileSync(sample, file);
     await call('open_budget', { filePath: file });
     const { id } = await call('add_sheet', { name: 'Getallen' });

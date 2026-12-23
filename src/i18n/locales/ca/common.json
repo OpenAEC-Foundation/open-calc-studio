@@ -949,8 +949,7 @@
       "openFailed": "No es pot obrir el fitxer: {{error}}",
       "reading": "Llegint {{name}}…",
       "ifcxNoEstimate": "Aquest fitxer encara no conté cap pressupost. El que creeu s’hi desarà i tot el que ja conté es conserva.",
-      "ifcxNotKept": "No desat: aquestes dades es perdrien al fitxer .ifcx: {{fields}}. No s’ha modificat cap fitxer.",
-      "ifcxNameOnly": "Un pressupost es desa com a fitxer .ifcx. Trieu un nom que acabi en .ifcx.",
+      "ifcxNotKept": "No desat: es perdrien dades d’altres programes en aquest fitxer .ifcx. Useu Desa com a i trieu .ifcCalc.",
       "ifcxIncomplete": "Aquest fitxer IFCX és incomplet: conté parts d’un pressupost, però no el pressupost mateix.",
       "ifcxChanged": "No desat: un altre programa ha canviat el pressupost d’aquest fitxer després d’obrir-lo. Deseu la vostra versió amb un altre nom."
     },

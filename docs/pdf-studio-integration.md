@@ -6,7 +6,7 @@
 2. Kies **PDF toevoegen**. De PDF wordt in de begroting opgenomen (maximaal 30 MB per PDF). Meerdere tekeningen zijn mogelijk.
 3. Kies **Schaal kalibreren**, klik twee punten met een bekende afstand, kies **Meting afronden** en vul de werkelijke afstand in meter in.
 4. Kies **Lengte** of **Oppervlakte**, klik de meetpunten en kies **Meting afronden**. Kalibratie geldt per pagina. Opnieuw kalibreren berekent eigen metingen op die pagina opnieuw.
-5. Sla de begroting op met Ctrl+S. De PDF, meetpunten, schaal en waarden staan in het `.ifcx`-bestand van de begroting (`schedule.pdfWorkspace` in het projectmodel). Ze zijn niet afhankelijk van de viewer of van een lokaal PDF-pad.
+5. Sla de begroting op met Ctrl+S. De PDF, meetpunten, schaal en waarden staan in `schedule.pdfWorkspace` in het native `.ifcCalc`/`.ocs`-bestand. Ze zijn niet afhankelijk van de viewer of van een lokaal PDF-pad.
 6. Koppel een hoeveelheid via de bestaande hoeveelhedenkiezer, tab **PDF**. Een losse meting of het totaal van alle lengtes/oppervlaktes in deze begroting kan als bron dienen.
 
 Meetpunten worden bij zoom 1 opgeslagen en op de actuele zoom getekend. Zoomen verandert de geometrie of de berekende hoeveelheid niet. Wisselen tussen begrotingen wisselt ook de beschikbare PDF-metingen. Als een gekoppelde bronmeting ontbreekt, blijft de laatst bekende hoeveelheid behouden en toont de hoeveelheidscel een waarschuwing. Dit geldt ook wanneer alle metingen van een gekoppelde PDF-som verdwijnen; de hoeveelheid wordt dan niet stilzwijgend nul.

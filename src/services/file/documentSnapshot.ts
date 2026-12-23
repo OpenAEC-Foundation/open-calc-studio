@@ -34,8 +34,6 @@ export function serializeDocument(state: AppStore, doc: DocumentTab): string {
   if (!doc.hostProject) return json;
   const project = JSON.parse(json);
   return JSON.stringify({ ...doc.hostProject, ...project,
-    // Alle versies verwijderd: dan komen die van het geopende bestand niet terug.
-    ...(context ? { snapshots: project.snapshots } : {}),
     createdAt: doc.hostProject.createdAt ?? project.createdAt,
     resourceLibrary: mergeResourceLibraries(doc.hostProject.resourceLibrary, project.resourceLibrary),
   });

@@ -453,7 +453,7 @@ pub async fn accounts_fetch(
     parse_api_result(status, text)
 }
 
-/// Upload van een begroting (.ifcx) naar de cloud-opslag.
+/// Upload van een begroting (.ifcCalc-JSON) naar de cloud-opslag.
 #[tauri::command]
 pub async fn accounts_upload_file(file_name: String, content: String) -> Result<serde_json::Value, String> {
     let (status, text) = api_request(
@@ -465,7 +465,7 @@ pub async fn accounts_upload_file(file_name: String, content: String) -> Result<
     parse_api_result(status, text)
 }
 
-/// Download van een cloudbestand; geeft de tekstinhoud terug.
+/// Download van een cloudbestand; geeft de tekstinhoud (.ifcCalc-JSON) terug.
 #[tauri::command]
 pub async fn accounts_download_file(id: String) -> Result<String, String> {
     let (status, text) = api_request("GET", &format!("/me/files/{id}"), ApiBody::None).await?;

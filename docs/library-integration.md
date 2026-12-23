@@ -4,8 +4,8 @@ Het pakket heeft twee ingangen:
 
 - `@openaec/open-calc-studio`: de React-component, `mount()` voor andere
   JavaScript-frameworks en de import/exportfuncties van de interface.
-- `@openaec/open-calc-studio/core`: berekenen, en begrotingsbestanden lezen als
-  projectgegevens. Werkt in Node.js zonder DOM, React of Tauri te laden.
+- `@openaec/open-calc-studio/core`: berekenen en native projectbestanden lezen
+  en schrijven. Werkt in Node.js zonder DOM, React of Tauri te laden.
 
 ## Bouwen en installeren
 
@@ -38,21 +38,12 @@ const calc = mount(document.querySelector('#begroting'), {
   onError(error) { console.error('Openen mislukt', error.message); },
 });
 // calc.update({ project: jsonText });
-// const json = calc.getProjectJson();   // projectgegevens voor je eigen pagina
-// const ifcx = calc.getProjectIfcx();   // tekst voor een .ifcx-bestand
+// const json = calc.getProjectJson();
 // calc.unmount();
 ```
 
 Voor React: `<OpenCalcStudio lang="nl" sample />`. Zie alle props en voorbeelden
 in `packages/embed/README.md`.
-
-## Projectgegevens en bestanden
-
-`getProjectJson()` en `onChange` geven de projectgegevens (`ProjectFile`) om mee te
-werken in je pagina. Dat is geen bestandsformaat. Bied je de gebruiker een bestand aan,
-gebruik dan `getProjectIfcx()` en geef het de extensie `.ifcx`. Die functie geeft een
-fout met de namen van de velden als er iets verloren zou gaan. `project` accepteert de
-tekst van een `.ifcx`, van een ouder `.ifcCalc`- of `.ocs`-bestand, en projectgegevens.
 
 ## Alleen berekenen
 
@@ -97,8 +88,7 @@ const b = mountIsolated(document.querySelector('#b'), {
   src: '/calc-studio/index.html', lang: 'en', sample: true,
 });
 await Promise.all([a.ready, b.ready]);
-const json = await a.getProjectJson();   // projectgegevens
-const ifcx = await a.getProjectIfcx();   // tekst voor een .ifcx-bestand
+const json = await a.getProjectJson();
 // a.unmount();
 ```
 

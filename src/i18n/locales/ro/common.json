@@ -950,8 +950,7 @@
       "openFailed": "Fișierul nu poate fi deschis: {{error}}",
       "reading": "Se citește {{name}}…",
       "ifcxNoEstimate": "Acest fișier nu conține încă un deviz. Ce creați se salvează în el, iar tot ce există deja în fișier rămâne.",
-      "ifcxNotKept": "Nesalvat: aceste date s-ar pierde în fișierul .ifcx: {{fields}}. Niciun fișier nu a fost modificat.",
-      "ifcxNameOnly": "Un deviz se salvează ca fișier .ifcx. Alegeți un nume care se termină în .ifcx.",
+      "ifcxNotKept": "Nesalvat: s-ar pierde date ale altor programe din acest fișier .ifcx. Folosiți Salvare ca și alegeți .ifcCalc.",
       "ifcxIncomplete": "Acest fișier IFCX este incomplet: conține părți dintr-un deviz, dar nu și devizul propriu-zis.",
       "ifcxChanged": "Nesalvat: alt program a modificat devizul din acest fișier după ce l-ați deschis. Salvați versiunea dvs. sub alt nume."
     },

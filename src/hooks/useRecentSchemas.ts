@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { isTauriEnvironment } from '@/services/file/nativeFileService';
 import { HOST_RECENT_PREFIX } from '@/services/file/siteHost';
-import { isIfcxPath } from '@/services/file/ownFormat';
+import { isIfcxPath } from '@/services/ifcx/ifcxFile';
 import { ifcxSchemaOf } from '@/services/ifcx/schemaOf';
 
 /**

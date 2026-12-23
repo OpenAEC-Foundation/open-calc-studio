@@ -9,7 +9,6 @@ import { generateOpenaecIfcx } from '../../src/services/ifc/openaecIfcxGenerator
 import type { IfcxSource, ProjectFile as AppProjectFile } from '../../src/types/costModel';
 import { generateIfcGuid } from '../../src/services/ifc/ifcHelpers';
 import { assertComplete } from '../../src/services/ifcx/readProject';
-import { OWN_OPEN_EXTENSIONS, isIfcxPath } from '../../src/services/file/ownFormat';
 import { baseOf, canAddEstimateTo, canSaveInPlace, fileToWrite, withIfcxSource } from '../../src/services/ifcx/ifcxFile';
 import { serializeIfcx } from '../../src/services/ifcx/writeProject';
 import { ifcxSchemaConflict } from '../../src/services/ifcx/schemaOf';
@@ -177,8 +176,7 @@ interface ProjectFile {
   ifcxSource?: IfcxSource;
 }
 
-/** Estimates of Calc itself. Only `.ifcx` is written; the others are formats up to 2026.51 and are only read (#244). */
-const NATIVE_BUDGET_EXTENSIONS = new Set(OWN_OPEN_EXTENSIONS.map((ext) => `.${ext}`));
+const NATIVE_BUDGET_EXTENSIONS = new Set(['.ifccalc', '.ocs', '.json', '.ifcx']);
 
 // ===========================================================================
 // Helpers
@@ -728,7 +726,7 @@ function findCalcParentId(
 
 /**
  * Load a budget file from any supported format:
- *   .ifcx and older estimate files  → JSON ProjectFile
+ *   .ifcCalc / .ocs / .json / .ifcx → JSON ProjectFile
  *   .xtb                            → IBIS-TRAD SQLite (sql.js)
  *   .calc / .mdb                    → WpCalc / Access (mdb-reader)
  */
@@ -970,9 +968,9 @@ async function loadProjectFile(filePath: string): Promise<{ project: ProjectFile
     };
   }
   if (!NATIVE_BUDGET_EXTENSIONS.has(ext)) throw new Error(`Niet-ondersteund begrotingsformaat: ${ext || '(geen extensie)'}`);
-  // A complete estimate: IFCX or an older format
+  // Native JSON (.ifcCalc, .ocs, .json, .ifcx)
   const content = readFileSync(filePath, 'utf-8');
-  // An older file opens without a path: saving needs a new .ifcx name and leaves the original as it is.
+  // IFCX under another name (.json) would change format when saved, so it opens without a path.
   const conflict = ext === '.ifcx' ? ifcxSchemaConflict(content) : null;
   return { project: deserializeProject(content), warnings: conflict ? [conflict] : [], imported: !canSaveInPlace(filePath, content) };
 }
@@ -1039,8 +1037,7 @@ server.resource('budget://items', 'budget://items', async (uri) => {
 // â”€â”€ Tools â”€â”€
 
 server.tool('get_capabilities', 'List supported exchange formats and known MCP limitations.', {}, async () => ok({
-  native: ['.ifcx'],
-  readOnlyFormerFormats: [...NATIVE_BUDGET_EXTENSIONS].filter((ext) => ext !== '.ifcx'),
+  native: ['.ifcCalc', '.ocs', '.json', '.ifcx'],
   importFiles: ['.xtb', '.calc', '.mdb', '.bc3', '.cuf', '.rsx', '.onlv', '.onlb', '.x81', '.x82', '.x83', '.x86', '.x87'],
   importTools: ['import_excel_csv', 'import_cuf_xml', 'import_tradxml', 'import_rsx', 'import_zsx', 'import_nsx', 'apply_gaeb_x84'],
   exportFiles: ['.bc3', '.onlv', '.cuf', 'TRADXML', '.rsx', '.x84 (export_gaeb_x84)'],
@@ -1352,15 +1349,17 @@ server.tool("add_chapter", "Add a chapter (hoofdstuk) to the budget", {
   } catch (e: unknown) { return err((e as Error).message); }
 });
 
-server.tool("save_budget", "Save the complete current budget as an IFCX file (.ifcx). A budget opened from an older format needs a new .ifcx path; the original stays as it is.", {
+server.tool("save_budget", "Save the complete current budget to a native file (.ifcCalc, .ocs, .json) or as IFCX (.ifcx)", {
   filePath: z.string().optional().describe("Output path (uses current path if omitted)"),
 }, async ({ filePath }) => {
   try {
     const b = req();
     const out = filePath ? resolve(filePath) : b.filePath;
-    if (!out) throw new Error('No file path specified. Choose a new .ifcx path.');
-    if (!isIfcxPath(out)) throw new Error('save_budget only writes .ifcx. Choose a new .ifcx path.');
-    if (out !== b.filePath && existsSync(out)) throw new Error(`"${out}" already exists and is not the open budget. Choose a new .ifcx path.`);
+    if (!out) throw new Error('No file path specified');
+    if (!NATIVE_BUDGET_EXTENSIONS.has(extname(out).toLowerCase())) {
+      throw new Error('save_budget schrijft uitsluitend .ifcCalc, .ocs, .json of .ifcx. Kies een nieuw native bestandspad.');
+    }
+    if (out !== b.filePath && existsSync(out)) throw new Error('Choose a new path. This file already exists and is not the open budget.');
     const { content: json, ifcxSource } = fileToWrite(out, withIfcxSource(JSON.stringify(currentProjectFile(), null, 2), b.project.ifcxSource),
       // Another program may have saved the file since it was opened.
       out === b.filePath && existsSync(out) ? readFileSync(out, 'utf8') : undefined);
@@ -2344,7 +2343,7 @@ server.tool("add_resource", "Add a single resource to the library.", {
   code: z.string().describe("Resource code"),
   description: z.string().describe("Resource description"),
   unit: z.string().describe("Unit (e.g. m, m2, kg, uur, st)"),
-  resourceType: z.enum(RESOURCE_TYPES).describe("Resource type"),
+  resourceType: z.enum(['onderaannemer', 'materieel', 'materiaal', 'arbeid', 'overig']).describe("Resource type"),
   defaultUnitPrice: z.number().nullable().optional().describe("Default unit price (€/unit)"),
   category: z.string().optional().describe("Category label"),
 }, async ({ code, description, unit, resourceType, defaultUnitPrice, category }) => {

@@ -1087,8 +1087,7 @@
       "openFailed": "Datei kann nicht geöffnet werden: {{error}}",
       "reading": "{{name}} wird eingelesen…",
       "ifcxNoEstimate": "In dieser Datei gibt es noch keine Kalkulation. Was Sie erstellen, wird darin gespeichert, und alles Vorhandene bleibt erhalten.",
-      "ifcxNotKept": "Nicht gespeichert: Diese Daten würden in der .ifcx-Datei verloren gehen: {{fields}}. Es wurde keine Datei geändert.",
-      "ifcxNameOnly": "Eine Kalkulation wird als .ifcx-Datei gespeichert. Wählen Sie einen Namen, der auf .ifcx endet.",
+      "ifcxNotKept": "Nicht gespeichert: Daten anderer Software in dieser .ifcx-Datei würden verloren gehen. Verwenden Sie Speichern unter und wählen Sie .ifcCalc.",
       "ifcxIncomplete": "Diese IFCX-Datei ist unvollständig: Sie enthält Teile einer Kalkulation, aber nicht die Kalkulation selbst.",
       "ifcxChanged": "Nicht gespeichert: Ein anderes Programm hat die Kalkulation in dieser Datei geändert, nachdem Sie sie geöffnet haben. Speichern Sie Ihre Version unter einem anderen Namen."
     },

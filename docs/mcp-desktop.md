@@ -27,7 +27,7 @@ De app-opdrachten gebruiken standaard `http://127.0.0.1:9742/api/v1/command`. Me
 1. Vraag `app_list_actions` op. Gebruik `group` om bijvoorbeeld `Offerte`, `SubSheet`, `Version`, `Ui`, `CostItems` of `Accounts` te bekijken. Gebruik `action` voor de volledige invoerspecificatie van één functie.
 2. Lees `app_get_state` om de echte document-, regel- en selectie-ID's te krijgen. Deze status laat accountgeheimen en de ingebedde PDF-bytes weg.
 3. Voer `app_action` uit met `action` en een object met **benoemde parameters**. Bijvoorbeeld: `{"action":"setActiveContentTab","params":{"tab":"viewer3d"}}`.
-4. Controleer de terugmelding en sla het project op met `app_save_budget` naar een nieuw `.ifcx`-bestand of met `file.export` naar een gekozen pad.
+4. Controleer de terugmelding en sla het project op met `app_save_budget` naar een nieuw native bestand of met `file.export` naar een gekozen pad.
 
 Voorbeeld spreadsheet: `addSubSheet` met `name` geeft een `result` met de echte blad-ID terug. Gebruik die ID in `setSubSheetCell` met `sheetId`, `cellRef` en `value`.
 
