@@ -92,72 +92,6 @@ struct Bouw1TotalenRow {
     is_bold: bool,
 }
 
-/// Resource breakdown for a single item or aggregated from children.
-struct ResourceBreakdown {
-    loon: f64,
-    materiaal: f64,
-    materieel: f64,
-    stelpost: f64,
-    ond_aann: f64,
-}
-
-/// Compute resource breakdown for an item based on its resourceType.
-/// For leaf items: map total to the correct column.
-/// For parent items: caller should sum children.
-fn compute_item_breakdown(item: &CostItem) -> ResourceBreakdown {
-    let total = item.total;
-    let rt = item.resource_type.as_deref().unwrap_or("");
-    let mut bd = ResourceBreakdown { loon: 0.0, materiaal: 0.0, materieel: 0.0, stelpost: 0.0, ond_aann: 0.0 };
-
-    match rt {
-        "arbeid" => bd.loon = total,
-        "materiaal" => bd.materiaal = total,
-        "materieel" => bd.materieel = total,
-        "onderaannemer" => bd.ond_aann = total,
-        "overig" => bd.stelpost = total,
-        _ => {
-            // No resource type: use heuristics
-            if item.labor_price.unwrap_or(0.0) > 0.0 {
-                bd.loon = item.labor_price.unwrap_or(0.0);
-                let rest = total - bd.loon;
-                if rest > 0.0 { bd.materiaal = rest; }
-            } else if item.norm_unit_price.unwrap_or(0.0) > 0.0 {
-                bd.materiaal = total;
-            } else {
-                bd.ond_aann = total;
-            }
-        }
-    }
-    bd
-}
-
-/// Compute aggregated breakdown for a parent item by summing all descendants.
-fn compute_parent_breakdown(parent_id: &str, all_items: &[&CostItem]) -> ResourceBreakdown {
-    let mut bd = ResourceBreakdown { loon: 0.0, materiaal: 0.0, materieel: 0.0, stelpost: 0.0, ond_aann: 0.0 };
-    // Collect all descendants (not just direct children)
-    let mut stack: Vec<&str> = vec![parent_id];
-    while let Some(pid) = stack.pop() {
-        for item in all_items.iter() {
-            if item.parent_id.as_deref() == Some(pid) {
-                let children: Vec<&&CostItem> = all_items.iter().filter(|i| i.parent_id.as_deref() == Some(&item.id)).collect();
-                if children.is_empty() {
-                    // Leaf node: compute breakdown
-                    let child_bd = compute_item_breakdown(item);
-                    bd.loon += child_bd.loon;
-                    bd.materiaal += child_bd.materiaal;
-                    bd.materieel += child_bd.materieel;
-                    bd.stelpost += child_bd.stelpost;
-                    bd.ond_aann += child_bd.ond_aann;
-                } else {
-                    // Has children: recurse
-                    stack.push(&item.id);
-                }
-            }
-        }
-    }
-    bd
-}
-
 /// Hst/Par/Nr-kolommen. Zoals de HTML-print (bouw1PrintService.ts): het
 /// hiërarchische `nr` op punten splitsen. Zonder `nr` (CLI, MCP) valt het
 /// terug op de code: met punten op dezelfde manier, anders de oude vaste
@@ -202,8 +136,6 @@ fn build_bouw1_row(request: &ReportRequest, item: &CostItem, is_chapter: bool, a
     let qty_s = item.quantity.map(|q| nf.opt_number(Some(q))).unwrap_or_default();
     let unit = request.unit(item.unit.as_deref().unwrap_or(""));
     let aantal_eh = if qty_s.is_empty() { String::new() } else { format!("{} {}", qty_s, unit) };
-    let labor = item.labor_price.unwrap_or(0.0);
-    let labor_s = if labor != 0.0 { nf.currency(labor) } else { String::new() };
     let price_s = if item.unit_price != 0.0 { nf.currency(item.unit_price) } else { String::new() };
     let total_s = if item.total != 0.0 { nf.currency(item.total) } else { String::new() };
     let norm_s = item.norm_quantity.map(|n| nf.number(n, 3)).unwrap_or_default();
@@ -224,13 +156,9 @@ fn build_bouw1_row(request: &ReportRequest, item: &CostItem, is_chapter: bool, a
         String::new()
     };
 
-    // Compute resource breakdown
-    let has_children = all_items.iter().any(|i| i.parent_id.as_deref() == Some(&item.id));
-    let bd = if has_children {
-        compute_parent_breakdown(&item.id, all_items)
-    } else {
-        compute_item_breakdown(item)
-    };
+    // Kostensoortkolommen; minder dan een halve cent is rekenruis van de splitsing.
+    let bd = super::staart::rij_kolommen(item, all_items);
+    let amount = |v: f64| if v.abs() < 0.005 { String::new() } else { nf.currency(v) };
 
     Bouw1Row {
         hst,
@@ -241,12 +169,12 @@ fn build_bouw1_row(request: &ReportRequest, item: &CostItem, is_chapter: bool, a
         norm: norm_s,
         uren,
         tar: tg,
-        loon: if bd.loon != 0.0 { nf.currency(bd.loon) } else { labor_s },
+        loon: amount(bd.loon),
         prijs: price_s,
-        materiaal: if bd.materiaal != 0.0 { nf.currency(bd.materiaal) } else { String::new() },
-        materieel: if bd.materieel != 0.0 { nf.currency(bd.materieel) } else { String::new() },
-        stelpost: if bd.stelpost != 0.0 { nf.currency(bd.stelpost) } else { String::new() },
-        ond_aann: if bd.ond_aann != 0.0 { nf.currency(bd.ond_aann) } else { String::new() },
+        materiaal: amount(bd.materiaal),
+        materieel: amount(bd.materieel),
+        stelpost: amount(bd.stelpost),
+        ond_aann: amount(bd.onderaanneming),
         kosten_eh,
         subtotaal: total_s,
         // Totaal column: only show for top-level chapters (begrotingshoofdstukken)
@@ -290,15 +218,10 @@ fn build_bouw1_data(request: &ReportRequest) -> Bouw1ReportData {
 
     // Pre-compute which items are "redundant parents": begrotingspost/bewakingspost
     // with children that just repeat the same info. Skip them in the report.
+    // Children that add up to 0 (only a text row) do not carry the amount: keep the item.
     let redundant_parents: std::collections::HashSet<&str> = visible.iter()
         .filter(|item| item.row_type == "begrotingspost" || item.row_type == "bewakingspost")
-        .filter(|item| {
-            let children: Vec<&&CostItem> = visible.iter()
-                .filter(|c| c.parent_id.as_deref() == Some(&item.id))
-                .collect();
-            // Skip if has children (their details are shown instead)
-            !children.is_empty()
-        })
+        .filter(|item| super::staart::kinderen_totaal(item, &visible) != 0.0)
         .map(|item| item.id.as_str())
         .collect();
 
@@ -318,7 +241,7 @@ fn build_bouw1_data(request: &ReportRequest) -> Bouw1ReportData {
             }
             cur_ch = Some(item);
         } else if redundant_parents.contains(item.id.as_str()) {
-            // Skip begrotingspost/bewakingspost that has children - children shown instead
+            // Skip begrotingspost/bewakingspost with priced children - children shown instead
             continue;
         } else {
             ch_rows.push(build_bouw1_row(request, item, item.row_type == "chapter", &breakdown_rows));
@@ -773,6 +696,63 @@ mod tests {
         let vol = build_bouw1_data(&abk_winst_request(false));
         assert!(vol.chapters[0].rows.iter().any(|r| r.omschrijving == "metselen"));
         assert_eq!(totalen_row(&vol, "Totaalprijs incl. btw.:").totaal, "€ 1.346,73");
+    }
+
+    #[test]
+    fn post_met_alleen_een_tekstregel_houdt_zijn_rij() {
+        let req: ReportRequest = serde_json::from_value(serde_json::json!({
+            "schedule": { "name": "Test" },
+            "items": [
+                { "id": "h", "description": "ALGEMEEN", "rowType": "chapter", "depth": 0,
+                  "parentId": null, "total": 550.0 },
+                { "id": "p", "description": "V&G-plan", "rowType": "begrotingspost", "depth": 1,
+                  "parentId": "h", "quantity": 1.0, "materialPrice": 550.0,
+                  "unitPrice": 550.0, "total": 550.0 },
+                { "id": "t", "description": "volgens bestek", "rowType": "tekstregel", "depth": 2,
+                  "parentId": "p" }
+            ],
+            "reportView": "bouw1",
+        }))
+        .unwrap();
+        let data = build_bouw1_data(&req);
+        let rows = &data.chapters[0].rows;
+        let row = rows.iter().find(|r| r.omschrijving == "V&G-plan").expect("rij V&G-plan");
+        assert_eq!(row.subtotaal, "€ 550,00");
+        assert_eq!(row.materiaal, "€ 550,00");
+        assert!(rows.iter().any(|r| r.omschrijving == "volgens bestek"));
+    }
+
+    #[test]
+    fn loon_van_een_materiaalregel_staat_onder_loon() {
+        // 10 × (20 + 0,5 uur × 64) = 200 materiaal + 320 loon.
+        let req: ReportRequest = serde_json::from_value(serde_json::json!({
+            "schedule": { "name": "Test" },
+            "items": [
+                { "id": "h", "description": "METSELWERK", "rowType": "chapter", "depth": 0,
+                  "parentId": null, "total": 520.0 },
+                { "id": "h2", "description": "Gevels", "rowType": "chapter", "depth": 1,
+                  "parentId": "h", "total": 520.0 },
+                { "id": "p", "description": "Muur", "rowType": "begrotingspost", "depth": 2,
+                  "parentId": "h2", "quantity": 10.0, "total": 520.0 },
+                { "id": "r", "description": "Stenen", "rowType": "regel", "depth": 3,
+                  "parentId": "p", "quantity": 10.0, "normUnitPrice": 20.0, "normQuantity": 0.5,
+                  "normFactor": 1.0, "laborPrice": 32.0, "unitPrice": 520.0, "total": 520.0,
+                  "resourceType": "materiaal" }
+            ],
+            "reportView": "bouw1",
+        }))
+        .unwrap();
+        let data = build_bouw1_data(&req);
+        let rows = &data.chapters[0].rows;
+        // De regel zelf, en de optelling op de paragraaf erboven.
+        for name in ["Stenen", "Gevels"] {
+            let row = rows.iter().find(|r| r.omschrijving == name).expect(name);
+            assert_eq!(row.loon, "€ 320,00", "{name}");
+            assert_eq!(row.materiaal, "€ 200,00", "{name}");
+        }
+        assert_eq!(rows.iter().find(|r| r.omschrijving == "Stenen").unwrap().norm, "0,500");
+        // De post zelf vervalt: zijn regels dragen het bedrag.
+        assert!(rows.iter().all(|r| r.omschrijving != "Muur"));
     }
 
     #[test]
