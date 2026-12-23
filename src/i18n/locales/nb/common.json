@@ -1082,6 +1082,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "Ingen kolonne er tilordnet Beskrivelse.",
         "noPriceOrQuantityColumnIsMapped": "Ingen pris- eller mengdekolonne er tilordnet; alt importeres som kapitler.",
+        "measurementsWithoutQuantity": "Målinger uten verdi i mengdekolonnen ble importert uten mengde: {{p0}}. For lengder eller antall importerer du filen på nytt og knytter den kolonnen til Mengde.",
         "noUsableRowsFoundWithThisColumn": "Fant ingen brukbare linjer med denne kolonnetilordningen.",
         "labour": "Arbeidslønn",
         "material": "Materialer",

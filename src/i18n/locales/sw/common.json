@@ -1082,6 +1082,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "Hakuna safu wima iliyolinganishwa na Maelezo.",
         "noPriceOrQuantityColumnIsMapped": "Hakuna safu wima ya bei au kiasi iliyolinganishwa; kila kitu kitaingizwa kama sura.",
+        "measurementsWithoutQuantity": "Vipimo visivyo na thamani kwenye safu ya kiasi viliingizwa bila kiasi: {{p0}}. Kwa urefu au idadi, ingiza faili tena na uunganishe safu hiyo na Kiasi.",
         "noUsableRowsFoundWithThisColumn": "Hakuna safu zinazoweza kutumika zilizopatikana kwa ulinganishaji huu wa safu wima.",
         "labour": "Wafanyakazi",
         "material": "Vifaa",

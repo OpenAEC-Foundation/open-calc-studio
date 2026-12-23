@@ -1086,6 +1086,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "Na Popis nie je priradený žiadny stĺpec.",
         "noPriceOrQuantityColumnIsMapped": "Nie je priradený žiadny stĺpec ceny ani množstva; všetko sa importuje ako kapitoly.",
+        "measurementsWithoutQuantity": "Merania bez hodnoty v stĺpci množstva sa importovali bez množstva: {{p0}}. Pre dĺžky alebo počty importujte súbor znova a prepojte daný stĺpec s Množstvom.",
         "noUsableRowsFoundWithThisColumn": "S týmto priradením stĺpcov sa nenašli žiadne použiteľné riadky.",
         "labour": "Mzdy",
         "material": "Materiál",

@@ -1082,6 +1082,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "Egyetlen oszlop sincs a Megnevezéshez rendelve.",
         "noPriceOrQuantityColumnIsMapped": "Nincs ár- vagy mennyiségoszlop hozzárendelve; minden fejezetként lesz importálva.",
+        "measurementsWithoutQuantity": "A mennyiség oszlopban érték nélküli mérések mennyiség nélkül lettek importálva: {{p0}}. Hosszakhoz vagy darabszámokhoz importálja újra a fájlt, és kapcsolja azt az oszlopot a Mennyiséghez.",
         "noUsableRowsFoundWithThisColumn": "Ezzel az oszlop-hozzárendeléssel nem található használható sor.",
         "labour": "Munkadíj",
         "material": "Anyag",

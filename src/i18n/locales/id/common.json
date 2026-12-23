@@ -1082,6 +1082,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "Tidak ada kolom yang dipetakan ke Uraian.",
         "noPriceOrQuantityColumnIsMapped": "Tidak ada kolom harga atau volume yang dipetakan; semuanya akan diimpor sebagai bab.",
+        "measurementsWithoutQuantity": "Pengukuran tanpa nilai di kolom volume diimpor tanpa volume: {{p0}}. Untuk panjang atau jumlah hitungan, impor berkas lagi dan hubungkan kolom itu ke Volume.",
         "noUsableRowsFoundWithThisColumn": "Tidak ditemukan baris yang dapat digunakan dengan pemetaan kolom ini.",
         "labour": "Upah",
         "material": "Bahan",

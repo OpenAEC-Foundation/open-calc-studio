@@ -1086,6 +1086,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "Na Popis není namapován žádný sloupec.",
         "noPriceOrQuantityColumnIsMapped": "Není namapován žádný sloupec ceny ani množství; vše bude importováno jako kapitoly.",
+        "measurementsWithoutQuantity": "Měření bez hodnoty ve sloupci množství byla importována bez množství: {{p0}}. Pro délky nebo počty importujte soubor znovu a propojte daný sloupec s Množstvím.",
         "noUsableRowsFoundWithThisColumn": "S tímto mapováním sloupců nebyly nalezeny žádné použitelné řádky.",
         "labour": "Mzdy",
         "material": "Materiál",

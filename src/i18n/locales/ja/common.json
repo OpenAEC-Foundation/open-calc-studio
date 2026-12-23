@@ -1082,6 +1082,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "「名称」に割り当てられた列がありません。",
         "noPriceOrQuantityColumnIsMapped": "価格列も数量列も割り当てられていません。すべて章としてインポートされます。",
+        "measurementsWithoutQuantity": "数量列に値のない計測は、数量なしでインポートされました：{{p0}} 件。長さや個数の場合は、ファイルをもう一度インポートし、その列を「数量」に割り当ててください。",
         "noUsableRowsFoundWithThisColumn": "この列の割り当てでは使用可能な行が見つかりません。",
         "labour": "労務費",
         "material": "材料費",

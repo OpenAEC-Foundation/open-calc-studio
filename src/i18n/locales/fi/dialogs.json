@@ -15,6 +15,7 @@
       "ignore": "— ohita —",
       "code": "Koodi",
       "nr": "Nro",
+      "note": "Huomautus",
       "description": "Kuvaus",
       "unit": "Yksikkö",
       "quantity": "Määrä",

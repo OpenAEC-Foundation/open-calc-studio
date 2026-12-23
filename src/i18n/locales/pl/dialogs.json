@@ -17,6 +17,7 @@
       "ignore": "— pomiń —",
       "code": "Kod",
       "nr": "Nr",
+      "note": "Notatka",
       "description": "Opis",
       "unit": "Jednostka",
       "quantity": "Ilość",

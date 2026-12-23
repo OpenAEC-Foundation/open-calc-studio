@@ -1082,6 +1082,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "Geen kolom aan \"Omschrijving\" gekoppeld.",
         "noPriceOrQuantityColumnIsMapped": "Geen prijs- of hoeveelheidskolom gekoppeld — alles wordt als hoofdstuk ingelezen.",
+        "measurementsWithoutQuantity": "Metingen zonder waarde in de hoeveelheidskolom zijn zonder hoeveelheid ingelezen: {{p0}}. Voor lengtes of aantallen: importeer het bestand opnieuw en koppel die kolom aan Hoeveelheid.",
         "noUsableRowsFoundWithThisColumn": "Geen bruikbare rijen gevonden met deze kolomindeling.",
         "labour": "Arbeid",
         "material": "Materiaal",

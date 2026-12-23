@@ -581,6 +581,7 @@
         "equipment": "Maquinaria",
         "noColumnIsMappedToDescription": "Ninguna columna está asignada a Descripción.",
         "noPriceOrQuantityColumnIsMapped": "No hay ninguna columna de precio o medición asignada; todo se importará como capítulos.",
+        "measurementsWithoutQuantity": "Las mediciones sin valor en la columna de cantidad se han importado sin cantidad: {{p0}}. Para longitudes o recuentos, importe el archivo de nuevo y vincule esa columna con Medición.",
         "noUsableRowsFoundWithThisColumn": "No se han encontrado filas utilizables con esta asignación de columnas."
       },
       "onlvExporter": {

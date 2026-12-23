@@ -1082,6 +1082,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "Aucune colonne n'est associée à Désignation.",
         "noPriceOrQuantityColumnIsMapped": "Aucune colonne de prix ou de quantité n'est associée ; tout sera importé comme lots.",
+        "measurementsWithoutQuantity": "Les mesures sans valeur dans la colonne de quantité ont été importées sans quantité : {{p0}}. Pour des longueurs ou des nombres, importez de nouveau le fichier et associez cette colonne à Quantité.",
         "noUsableRowsFoundWithThisColumn": "Aucune ligne exploitable trouvée avec cette correspondance de colonnes.",
         "labour": "Main-d'œuvre",
         "material": "Matériaux",

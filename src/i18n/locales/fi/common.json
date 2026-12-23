@@ -1082,6 +1082,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "Yhtään saraketta ei ole yhdistetty Kuvaukseen.",
         "noPriceOrQuantityColumnIsMapped": "Hinta- tai määräsaraketta ei ole yhdistetty; kaikki tuodaan lukuina.",
+        "measurementsWithoutQuantity": "Mittaukset, joilla ei ole arvoa määräsarakkeessa, tuotiin ilman määrää: {{p0}}. Pituuksia tai kappalemääriä varten tuo tiedosto uudelleen ja yhdistä kyseinen sarake kohtaan Määrä.",
         "noUsableRowsFoundWithThisColumn": "Tällä sarakeyhdistelyllä ei löytynyt käyttökelpoisia rivejä.",
         "labour": "Työ",
         "material": "Materiaali",

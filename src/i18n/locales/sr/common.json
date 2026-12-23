@@ -1083,6 +1083,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "Ниједна колона није мапирана на Опис.",
         "noPriceOrQuantityColumnIsMapped": "Ниједна колона цене или количине није мапирана; све ће бити увезено као поглавља.",
+        "measurementsWithoutQuantity": "Мерења без вредности у колони количине увезена су без количине: {{p0}}. За дужине или бројање поново увезите датотеку и повежите ту колону са Количином.",
         "noUsableRowsFoundWithThisColumn": "Са овим мапирањем колона нису пронађени употребљиви редови.",
         "labour": "Рад",
         "material": "Материјал",

@@ -1083,6 +1083,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "Nijedan stupac nije mapiran na Opis.",
         "noPriceOrQuantityColumnIsMapped": "Nije mapiran nijedan stupac cijene ili količine; sve će se uvesti kao poglavlja.",
+        "measurementsWithoutQuantity": "Mjerenja bez vrijednosti u stupcu količine uvezena su bez količine: {{p0}}. Za duljine ili brojanja ponovno uvezite datoteku i povežite taj stupac s Količinom.",
         "noUsableRowsFoundWithThisColumn": "S ovim mapiranjem stupaca nisu pronađeni upotrebljivi redci.",
         "labour": "Rad",
         "material": "Materijal",

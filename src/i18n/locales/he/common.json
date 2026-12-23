@@ -1086,6 +1086,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "אף עמודה אינה ממופה לתיאור.",
         "noPriceOrQuantityColumnIsMapped": "לא מופתה עמודת מחיר או כמות; הכול ייובא כפרקים.",
+        "measurementsWithoutQuantity": "מדידות ללא ערך בעמודת הכמות יובאו ללא כמות: {{p0}}. עבור אורכים או ספירות, ייבאו את הקובץ שוב וקשרו את אותה עמודה לכמות.",
         "noUsableRowsFoundWithThisColumn": "לא נמצאו שורות שמישות עם מיפוי עמודות זה.",
         "labour": "עבודה",
         "material": "חומרים",

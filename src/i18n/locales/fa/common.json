@@ -1082,6 +1082,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "هیچ ستونی به «شرح» نگاشت نشده است.",
         "noPriceOrQuantityColumnIsMapped": "هیچ ستون قیمت یا مقداری نگاشت نشده است؛ همه چیز به‌صورت فصل وارد می‌شود.",
+        "measurementsWithoutQuantity": "اندازه‌گیری‌هایی که در ستون مقدار عددی ندارند بدون مقدار وارد شدند: {{p0}}. برای طول‌ها یا تعدادها فایل را دوباره وارد کنید و آن ستون را به مقدار پیوند دهید.",
         "noUsableRowsFoundWithThisColumn": "با این نگاشت ستون هیچ سطر قابل استفاده‌ای یافت نشد.",
         "labour": "دستمزد",
         "material": "مصالح",

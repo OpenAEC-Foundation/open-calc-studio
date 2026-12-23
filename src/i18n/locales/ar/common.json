@@ -1090,6 +1090,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "لم يتم ربط أي عمود بالوصف.",
         "noPriceOrQuantityColumnIsMapped": "لم يتم ربط أي عمود سعر أو كمية؛ سيتم استيراد كل شيء كفصول.",
+        "measurementsWithoutQuantity": "تم استيراد القياسات التي لا قيمة لها في عمود الكمية بدون كمية: {{p0}}. للأطوال أو الأعداد، استورد الملف مرة أخرى واربط ذلك العمود بالكمية.",
         "noUsableRowsFoundWithThisColumn": "لم يتم العثور على صفوف قابلة للاستخدام بربط الأعمدة هذا.",
         "labour": "العمالة",
         "material": "المواد",

@@ -1082,6 +1082,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "No hi ha cap columna assignada a Descripció.",
         "noPriceOrQuantityColumnIsMapped": "No hi ha cap columna de preu ni d'amidament assignada; tot s'importarà com a capítols.",
+        "measurementsWithoutQuantity": "Els mesuraments sense valor a la columna de quantitat s'han importat sense quantitat: {{p0}}. Per a longituds o recomptes, torneu a importar el fitxer i enllaceu aquella columna amb Quantitat.",
         "noUsableRowsFoundWithThisColumn": "No s'ha trobat cap línia utilitzable amb aquesta assignació de columnes.",
         "labour": "Mà d'obra",
         "material": "Materials",

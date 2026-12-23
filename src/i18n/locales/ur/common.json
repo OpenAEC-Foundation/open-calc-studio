@@ -1082,6 +1082,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "کوئی کالم ”تفصیل“ سے منسلک نہیں۔",
         "noPriceOrQuantityColumnIsMapped": "کوئی قیمت یا مقدار کا کالم منسلک نہیں؛ سب کچھ ابواب کے طور پر درآمد ہوگا۔",
+        "measurementsWithoutQuantity": "مقدار کے کالم میں بغیر قدر والی پیمائشیں مقدار کے بغیر درآمد ہوئیں: {{p0}}۔ لمبائی یا گنتی کے لیے فائل دوبارہ درآمد کریں اور اس کالم کو مقدار سے جوڑیں۔",
         "noUsableRowsFoundWithThisColumn": "اس کالم کی ترتیب سے کوئی قابلِ استعمال سطر نہیں ملی۔",
         "labour": "مزدوری",
         "material": "سامان",

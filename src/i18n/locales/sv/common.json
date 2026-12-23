@@ -1082,6 +1082,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "Ingen kolumn är kopplad till Beskrivning.",
         "noPriceOrQuantityColumnIsMapped": "Ingen pris- eller mängdkolumn är kopplad; allt importeras som kapitel.",
+        "measurementsWithoutQuantity": "Mätningar utan värde i mängdkolumnen importerades utan mängd: {{p0}}. För längder eller antal importerar du filen igen och kopplar den kolumnen till Mängd.",
         "noUsableRowsFoundWithThisColumn": "Inga användbara rader hittades med den här kolumnkopplingen.",
         "labour": "Arbetskostnad",
         "material": "Material",

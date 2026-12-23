@@ -1082,6 +1082,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "কোনো কলাম বিবরণের সাথে ম্যাপ করা নেই।",
         "noPriceOrQuantityColumnIsMapped": "কোনো দাম বা পরিমাণ কলাম ম্যাপ করা নেই; সবকিছু অধ্যায় হিসেবে আমদানি হবে।",
+        "measurementsWithoutQuantity": "পরিমাণ কলামে মান নেই এমন পরিমাপ পরিমাণ ছাড়াই আমদানি হয়েছে: {{p0}}। দৈর্ঘ্য বা সংখ্যার জন্য ফাইলটি আবার আমদানি করে সেই কলামটি পরিমাণের সাথে যুক্ত করুন।",
         "noUsableRowsFoundWithThisColumn": "এই কলাম ম্যাপিংয়ে কোনো ব্যবহারযোগ্য সারি পাওয়া যায়নি।",
         "labour": "শ্রম",
         "material": "সামগ্রী",
