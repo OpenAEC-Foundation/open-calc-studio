@@ -44,7 +44,8 @@ describe('open haakjes sluiten', () => {
 describe('naam van een nieuw blad', () => {
   it('volgt de taal van de app en neemt een vrij nummer', async () => {
     useAppStore.setState({ subSheets: [] });
-    expect(useAppStore.getState().subSheets.find((s) => s.id === useAppStore.getState().addSubSheet())!.name).toBe('Blad 1');
+    const first = useAppStore.getState().addSubSheet();
+    expect(useAppStore.getState().subSheets.find((s) => s.id === first)!.name).toBe('Blad 1');
     await changeLanguage('es');
     const second = useAppStore.getState().addSubSheet();
     expect(useAppStore.getState().subSheets.find((s) => s.id === second)!.name).toBe('Hoja 2');
