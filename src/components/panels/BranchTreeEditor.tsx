@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { runCommand } from '@/commands/buttons';
 import { useAppStore } from '@/state/appStore';
 import { confirmThen } from '@/utils/confirmDialog';
 import type { Branch } from '@/types/costModel';
@@ -8,9 +9,6 @@ import type { Branch } from '@/types/costModel';
 export const BranchTreeEditor: React.FC = () => {
   const { t } = useTranslation();
   const schedule = useAppStore(s => s.schedule);
-  const addBranch = useAppStore(s => s.addBranch);
-  const removeBranch = useAppStore(s => s.removeBranch);
-  const renameBranch = useAppStore(s => s.renameBranch);
 
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editName, setEditName] = useState('');
@@ -28,8 +26,13 @@ export const BranchTreeEditor: React.FC = () => {
     if (addSessionDone.current) return;
     addSessionDone.current = true;
     const name = newBranchName.trim();
-    if (parentId && name) addBranch(name, parentId);
+    if (parentId && name) void runCommand('variant.add', { name, parentId }, t('branches.addSub'));
     setAddingUnderId(null); setNewBranchName('');
+  };
+
+  const rename = (id: string) => {
+    const name = editName.trim();
+    if (name) void runCommand('variant.rename', { id, name }, t('grid:subsheet.rename'));
   };
 
   const enabled = schedule.branchesEnabled ?? false;
@@ -61,12 +64,12 @@ export const BranchTreeEditor: React.FC = () => {
                 autoFocus
                 onChange={e => setEditName(e.target.value)}
                 onBlur={() => {
-                  if (editName.trim()) renameBranch(branch.id, editName.trim());
+                  rename(branch.id);
                   setEditingId(null);
                 }}
                 onKeyDown={e => {
                   if (e.key === 'Enter') {
-                    if (editName.trim()) renameBranch(branch.id, editName.trim());
+                    rename(branch.id);
                     setEditingId(null);
                   } else if (e.key === 'Escape') {
                     setEditingId(null);
@@ -99,7 +102,7 @@ export const BranchTreeEditor: React.FC = () => {
                   title={t('branches.delete')}
                   style={{ fontSize: 11, padding: '2px 6px', border: 'none', background: 'none', cursor: 'pointer', color: 'var(--theme-danger-color)' }}
                   onClick={() => {
-                    confirmThen(t('branches.confirmDelete', { name: branch.name }), () => removeBranch(branch.id));
+                    confirmThen(t('branches.confirmDelete', { name: branch.name }), () => void runCommand('variant.remove', { id: branch.id }, t('branches.delete')));
                   }}
                 >✕</button>
               )}
@@ -153,7 +156,7 @@ export const BranchTreeEditor: React.FC = () => {
             {roots.length === 0 && (
               <button
                 style={{ fontSize: 11, padding: '4px 8px', border: '1px solid var(--theme-border)', background: 'var(--theme-bg)', borderRadius: 3, cursor: 'pointer', color: 'var(--theme-text)' }}
-                onClick={() => addBranch('main', null, 'main')}
+                onClick={() => void runCommand('variant.setEnabled', { on: true }, t('branches.createMain'))}
               >{t('branches.createMain')}</button>
             )}
           </div>

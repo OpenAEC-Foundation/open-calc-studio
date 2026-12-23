@@ -29,13 +29,18 @@ export default function FindReplaceDialog({ open, onClose }: Props) {
   const [replaceWith, setReplaceWith] = useState('');
   const [cursor, setCursor] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  /** Of de huidige treffer al is getoond: zo niet, dan gaat Volgende daarheen en niet eraan voorbij. */
+  const visited = useRef(false);
+  /** Tot waar deze tekst al vervangen is: wat er net is ingevuld, telt niet opnieuw als treffer. */
+  const replaced = useRef<{ text: string; end: number } | null>(null);
+  const startOver = useCallback(() => { setCursor(0); visited.current = false; replaced.current = null; }, []);
 
   useEffect(() => {
     if (open) {
-      setCursor(0);
+      startOver();
       requestAnimationFrame(() => inputRef.current?.select());
     }
-  }, [open]);
+  }, [open, startOver]);
 
   // Alle treffers: item + veld waarin de zoekterm voorkomt.
   const matches = useMemo(() => {
@@ -77,22 +82,43 @@ export default function FindReplaceDialog({ open, onClose }: Props) {
     });
   }, [items, toggleCollapse, getGridRows, setActiveCell]);
 
-  const findNext = useCallback((dir: 1 | -1 = 1) => {
-    if (matches.length === 0) return;
-    const next = (cursor + dir + matches.length) % matches.length;
+  const goTo = useCallback((index: number) => {
+    const next = (index + matches.length) % matches.length;
+    visited.current = true;
+    replaced.current = null;
     setCursor(next);
     jumpTo(matches[next]);
-  }, [matches, cursor, jumpTo]);
+  }, [matches, jumpTo]);
+
+  const findNext = useCallback((dir: 1 | -1 = 1) => {
+    if (matches.length === 0) return;
+    const at = Math.min(cursor, matches.length - 1);
+    goTo(dir === 1 && !visited.current ? at : at + dir);
+  }, [matches, cursor, goTo]);
 
   const replaceOne = useCallback(() => {
     if (!current || !query.trim()) return;
-    if (current.field === 'nr') { findNext(1); return; } // nr is berekend — overslaan
+    const at = Math.min(cursor, matches.length - 1);
+    if (current.field === 'nr') { goTo(at + 1); return; } // nr is berekend — overslaan
     pushHistory(items, t('undo.replace'));
     const re = new RegExp(query.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
     // Functie als vervanging: "$'" en "$&" in de tekst blijven letterlijk (knownbug 23).
-    updateItem(current.id, current.field, current.text.replace(re, () => replaceWith));
-    // cursor blijft — de lijst herrekent en schuift vanzelf op
-  }, [current, query, replaceWith, items, pushHistory, updateItem, findNext, t]);
+    // Verder zoeken na wat er in deze tekst al vervangen is.
+    const from = replaced.current?.text === current.text ? replaced.current.end : 0;
+    const start = from + Math.max(0, current.text.slice(from).search(re));
+    const text = current.text.slice(0, start) + current.text.slice(start).replace(re, () => replaceWith);
+    updateItem(current.id, current.field, text);
+    const end = start + replaceWith.length;
+    visited.current = false;
+    replaced.current = null;
+    // Nog een treffer verderop in dezelfde tekst: de cursor blijft staan.
+    if (re.test(text.slice(end))) { replaced.current = { text, end }; return; }
+    // Bevat de nieuwe tekst de zoekterm nog, dan door naar de volgende treffer.
+    // Anders blijft de cursor: de lijst herrekent en schuift vanzelf op.
+    const still = re.test(text);
+    const left = still ? matches.length : matches.length - 1;
+    setCursor(left > 0 ? (still ? at + 1 : at) % left : 0);
+  }, [current, query, replaceWith, items, matches, cursor, pushHistory, updateItem, goTo, t]);
 
   const replaceAll = useCallback(() => {
     const q = query.trim();
@@ -116,7 +142,7 @@ export default function FindReplaceDialog({ open, onClose }: Props) {
           placeholder={t('findReplace.searchPlaceholder')}
           aria-label={t('findReplace.searchPlaceholder')}
           value={query}
-          onChange={(e) => { setQuery(e.target.value); setCursor(0); }}
+          onChange={(e) => { setQuery(e.target.value); startOver(); }}
           onKeyDown={(e) => {
             if (e.key === 'Enter') { e.preventDefault(); findNext(e.shiftKey ? -1 : 1); }
           }}

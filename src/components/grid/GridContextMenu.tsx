@@ -120,16 +120,18 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
 
   // Een nieuwe regel komt in het hoofdstuk zelf, anders naast deze rij. Een post
   // op het hoogste niveau krijgt hem erin: een regel hoort daar niet los. Bij een subtotaal komt hij achteraan in het hoofdstuk.
-  const insertsInside = item.rowType === 'chapter' || !item.parentId;
-  const insertParentId = insertsInside ? item.id : item.parentId!;
-  const newRegel = { rows: [{ kind: 'resource' }], parentId: insertParentId };
+  // In een andere rij op het hoogste niveau (tekst, witregel) past niets: daarnaast komt een post. De staart heeft zijn eigen plek.
+  const insertsInside = item.rowType === 'chapter' || (!item.parentId && (item.rowType === 'begrotingspost' || item.rowType === 'bewakingspost'));
+  const insertParentId = insertsInside ? item.id : item.parentId;
+  const canInsert = !!insertParentId || !item.rowType.startsWith('staart_');
+  const newRow = insertParentId ? { rows: [{ kind: 'resource' }], parentId: insertParentId } : { rows: [{ kind: 'item' }] };
 
   const handleInsertAbove = () => {
     // In een hoofdstuk: als eerste kind. Anders direct boven deze rij (knownbug 31).
     const first = insertsInside ? items.find((i) => i.parentId === item.id && !i.rowType.startsWith('staart_')) : isFooter ? undefined : item;
-    run('row.add', { ...newRegel, ...(first ? { beforeId: first.id } : {}) }, t('insertRowAbove'));
+    run('row.add', { ...newRow, ...(first ? { beforeId: first.id } : {}) }, t('insertRowAbove'));
   };
-  const handleInsertBelow = () => run('row.add', { ...newRegel, ...(insertsInside || isFooter ? {} : { afterId: item.id }) }, t('insertRowBelow'));
+  const handleInsertBelow = () => run('row.add', { ...newRow, ...(insertsInside || isFooter ? {} : { afterId: item.id }) }, t('insertRowBelow'));
 
   const handleDelete = () => runOnRows('row.remove', t('delete'));
 
@@ -225,8 +227,8 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
     : undefined;
 
   const menuItems = [
-    { label: t('insertRowAbove'), action: handleInsertAbove },
-    { label: t('insertRowBelow'), action: handleInsertBelow },
+    { label: t('insertRowAbove'), action: handleInsertAbove, disabled: !canInsert },
+    { label: t('insertRowBelow'), action: handleInsertBelow, disabled: !canInsert },
     { label: '-' },
     { label: deleteLabel, action: handleDelete },
     { label: '-' },

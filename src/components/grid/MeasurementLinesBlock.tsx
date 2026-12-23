@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { redoHere, undoHere } from '@/commands/buttons';
 import { useAppStore } from '@/state/appStore';
 import { parseNumericInput } from '@/utils/numericInput';
 import { decimalSeparator, formatDecimals, formatNumberForEdit } from '@/utils/formatting';
@@ -379,9 +380,7 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
       e.preventDefault();
       e.stopPropagation();
       (e.target as HTMLElement).blur?.();
-      const st = useAppStore.getState();
-      const restored = key === 'y' || e.shiftKey ? st.redo() : st.undo();
-      if (restored) st.setItems(restored);
+      if (key === 'y' || e.shiftKey) redoHere(); else undoHere();
       return;
     }
     if (ctrl && APP_SHORTCUTS.has(key)) return;

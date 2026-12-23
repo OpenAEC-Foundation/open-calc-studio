@@ -12,7 +12,7 @@ import { capturePriceOrigin } from '@/services/pricing/priceUpdates';
 import { isStagartRowType, type CostItem, type MeasurementField, type MeasurementLine } from '@/types/costModel';
 import { parseNumericInput } from '@/utils/numericInput';
 import { ROW_KIND, measurementsOutput, rowNote, rowOutput, rowPatches, stored, type NewRowKind, type RowValues } from '../rowFields';
-import { fail, filled, matches, pageOf, store, type Handlers } from './common';
+import { fail, filled, keepSelection, matches, pageOf, store, type Handlers } from './common';
 
 interface NewRow { kind: NewRowKind; values?: RowValues; children?: NewRow[] }
 interface AddedRow { id: string; total?: number; children?: AddedRow[] }
@@ -65,16 +65,6 @@ function withValues(items: CostItem[], given: { id: string; values: RowValues }[
     result = patchedItems({ ...store(), gridView: 'st', items: result }, patches) ?? result;
   }
   return result;
-}
-
-/** Row numbers shift when rows come or go. The selection stays on its own row; a range of numbers would mean other rows. */
-function keepSelection() {
-  const { activeItemId, activeRow, activeCol, getGridRows, setActiveCell } = store();
-  if (!activeItemId) return;
-  const shown = getGridRows();
-  const index = shown.findIndex(item => item.id === activeItemId);
-  if (index < 0) setActiveCell(Math.max(0, Math.min(activeRow, shown.length - 1)), activeCol);
-  else useAppStore.setState({ activeRow: index, selectionStart: null, selectionEnd: null, cellSelectionStart: null, cellSelectionEnd: null });
 }
 
 /** The description a new row gets on the screen. */

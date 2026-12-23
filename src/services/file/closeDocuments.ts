@@ -24,6 +24,12 @@ export async function resolveUnsavedDocuments(ask: (name: string) => Promise<'sa
   }
 }
 
+/** What is not saved now, to see later whether something was edited since. */
+export function unsavedContent(): string {
+  const state = useAppStore.getState();
+  return JSON.stringify(state.documents.filter(doc => doc.isModified).map(doc => [doc.id, projectContentKey(serializeDocument(state, doc))]));
+}
+
 /**
  * Close the window once every dirty tab is saved or deliberately discarded. The window's recovery
  * journal goes first: "Don't save" must not come back as recovery next time (knownbugs 263).

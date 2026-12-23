@@ -17,6 +17,16 @@ export function byId<T extends { id: string }>(entries: readonly T[] | undefined
 
 export const row = (id: string): CostItem => byId(store().items, id, 'row', 'row.list');
 
+/** Row numbers shift when rows come or go. The selection stays on its own row; a range of numbers would mean other rows. */
+export function keepSelection() {
+  const { activeItemId, activeRow, activeCol, getGridRows, setActiveCell } = store();
+  if (!activeItemId) return;
+  const shown = getGridRows();
+  const index = shown.findIndex(item => item.id === activeItemId);
+  if (index < 0) setActiveCell(Math.max(0, Math.min(activeRow, shown.length - 1)), activeCol);
+  else useAppStore.setState({ activeRow: index, selectionStart: null, selectionEnd: null, cellSelectionStart: null, cellSelectionEnd: null });
+}
+
 /** One page of a list. */
 export function pageOf<T>(entries: T[], { limit = 100, offset = 0 }: { limit?: number; offset?: number }) {
   return { total: entries.length, offset, entries: entries.slice(offset, offset + limit) };
