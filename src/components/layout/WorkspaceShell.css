@@ -94,7 +94,7 @@
   .workspace-header .oa-mono-label, .workspace-breadcrumb, .workspace-document-status { display: none; }
   .workspace-total > strong { font-size: 16px; }
 }
-@container (max-width: 260px) { .workspace-heading { display: none; } }
+@container (max-width: 260px) { .workspace-heading { display: none; } .workspace-save { padding-inline: 8px; } }
 .workspace-heading { flex: 1; min-width: 0; }
 .workspace-breadcrumb { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font: 10px / 1.4 var(--oa-font-mono); color: var(--oa-text-secondary); }
 .workspace-breadcrumb > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

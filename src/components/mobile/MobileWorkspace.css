@@ -55,7 +55,7 @@
   font-weight: 600;
 }
 /* Lange woorden (Duits: Wiederherstellen) blijven binnen hun knop. */
-.mobile-file-actions button { min-width: 0; padding-inline: 4px; font-size: 13px; overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
+.mobile-file-actions button { min-width: 0; padding-inline: 2px; font-size: 12px; overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
 .mobile-workspace .mobile-primary { border: 1px solid var(--mobile-accent); color: #fff; background: var(--mobile-accent); font-weight: 700; }
 
 .mobile-main { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
