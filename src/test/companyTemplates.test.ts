@@ -82,8 +82,8 @@ describe('what is in a template', () => {
 
 describe('starting from a template', () => {
   it('gives an unsaved estimate with ids of its own, and leaves the template alone', async () => {
-    const [chapter] = (await run('row.add', { rows: [{ kind: 'chapter', values: { description: 'Roof' }, children: [{ kind: 'item', values: { description: 'Tiles', quantity: 3 } }] }] })).ids ?? [];
-    expect(chapter).toBeTruthy();
+    const { rows: [chapter] } = await run('row.add', { rows: [{ kind: 'chapter', values: { description: 'Roof' }, children: [{ kind: 'item', values: { description: 'Tiles', quantity: 3 } }] }] });
+    expect(chapter.id).toBeTruthy();
     const source = store().items.map(item => item.id);
     const template = await saved(), { file } = template;
     const one = await run('file.new', { templateId: template.id, name: 'House' });
