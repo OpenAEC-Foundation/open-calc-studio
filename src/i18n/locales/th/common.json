@@ -240,7 +240,8 @@
     "unlinkedCount": "ยังไม่เชื่อมโยง ({{n}})",
     "clearFilters": "ล้างตัวกรอง",
     "goToItem": "ไปที่ {{item}} ในประมาณการ",
-    "itemWithoutNumber": "รายการที่ไม่มีหมายเลข"
+    "itemWithoutNumber": "รายการที่ไม่มีหมายเลข",
+    "rowHidden": "รายการนี้ไม่แสดงในมุมมองประมาณการปัจจุบัน"
   },
   "ifcxFolder": {
     "rootFolder": "/ (โฟลเดอร์หลัก)",

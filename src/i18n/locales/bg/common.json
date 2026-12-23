@@ -240,7 +240,8 @@
     "unlinkedCount": "Още несвързани ({{n}})",
     "clearFilters": "Изчисти филтрите",
     "goToItem": "Към {{item}} в сметката",
-    "itemWithoutNumber": "Ред без номер"
+    "itemWithoutNumber": "Ред без номер",
+    "rowHidden": "Този ред не се вижда в текущия изглед на сметката."
   },
   "ifcxFolder": {
     "rootFolder": "/ (главна папка)",

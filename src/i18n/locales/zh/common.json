@@ -240,7 +240,8 @@
     "unlinkedCount": "尚未关联 ({{n}})",
     "clearFilters": "清除筛选",
     "goToItem": "转到估算中的 {{item}}",
-    "itemWithoutNumber": "无编号的行"
+    "itemWithoutNumber": "无编号的行",
+    "rowHidden": "此行在当前估算视图中不可见。"
   },
   "ifcxFolder": {
     "rootFolder": "/（根文件夹）",

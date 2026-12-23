@@ -242,7 +242,8 @@
     "unlinkedCount": "עדיין לא מקושר ({{n}})",
     "clearFilters": "ניקוי מסננים",
     "goToItem": "מעבר אל {{item}} באומדן",
-    "itemWithoutNumber": "שורה ללא מספר"
+    "itemWithoutNumber": "שורה ללא מספר",
+    "rowHidden": "שורה זו אינה גלויה בתצוגה הנוכחית של האומדן."
   },
   "ifcxFolder": {
     "rootFolder": "/ (תיקיית השורש)",

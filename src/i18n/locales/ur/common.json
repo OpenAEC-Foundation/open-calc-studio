@@ -240,7 +240,8 @@
     "unlinkedCount": "ابھی منسلک نہیں ({{n}})",
     "clearFilters": "فلٹر صاف کریں",
     "goToItem": "تخمینے میں {{item}} پر جائیں",
-    "itemWithoutNumber": "بغیر نمبر سطر"
+    "itemWithoutNumber": "بغیر نمبر سطر",
+    "rowHidden": "یہ سطر تخمینے کے موجودہ منظر میں نظر نہیں آتی۔"
   },
   "ifcxFolder": {
     "rootFolder": "/ (بنیادی فولڈر)",

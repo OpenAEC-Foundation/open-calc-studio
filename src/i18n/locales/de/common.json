@@ -240,7 +240,8 @@
     "unlinkedCount": "Noch nicht verknüpft ({{n}})",
     "clearFilters": "Filter zurücksetzen",
     "goToItem": "Zu {{item}} in der Kalkulation",
-    "itemWithoutNumber": "Position ohne Nummer"
+    "itemWithoutNumber": "Position ohne Nummer",
+    "rowHidden": "Diese Position ist in der aktuellen Ansicht der Kalkulation nicht sichtbar."
   },
   "ifcxFolder": {
     "rootFolder": "/ (Stammordner)",

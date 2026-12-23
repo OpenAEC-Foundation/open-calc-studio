@@ -240,7 +240,8 @@
     "unlinkedCount": "अभी तक नहीं जुड़े ({{n}})",
     "clearFilters": "फ़िल्टर हटाएँ",
     "goToItem": "अनुमान में {{item}} पर जाएँ",
-    "itemWithoutNumber": "बिना संख्या की पंक्ति"
+    "itemWithoutNumber": "बिना संख्या की पंक्ति",
+    "rowHidden": "यह पंक्ति अनुमान के वर्तमान दृश्य में दिखाई नहीं देती।"
   },
   "ifcxFolder": {
     "rootFolder": "/ (मूल फ़ोल्डर)",

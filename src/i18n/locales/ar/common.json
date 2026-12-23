@@ -244,7 +244,8 @@
     "unlinkedCount": "غير مرتبط بعد ({{n}})",
     "clearFilters": "مسح عوامل التصفية",
     "goToItem": "الانتقال إلى {{item}} في التقدير",
-    "itemWithoutNumber": "بند بلا رقم"
+    "itemWithoutNumber": "بند بلا رقم",
+    "rowHidden": "هذا البند غير ظاهر في العرض الحالي للتقدير."
   },
   "ifcxFolder": {
     "rootFolder": "/ (المجلد الجذر)",

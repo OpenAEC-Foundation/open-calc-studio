@@ -242,7 +242,8 @@
     "unlinkedCount": "Zatím nepropojené ({{n}})",
     "clearFilters": "Zrušit filtry",
     "goToItem": "Přejít na {{item}} v rozpočtu",
-    "itemWithoutNumber": "Položka bez čísla"
+    "itemWithoutNumber": "Položka bez čísla",
+    "rowHidden": "Tato položka není v aktuálním zobrazení rozpočtu vidět."
   },
   "ifcxFolder": {
     "rootFolder": "/ (kořenová složka)",

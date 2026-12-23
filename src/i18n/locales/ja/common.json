@@ -240,7 +240,8 @@
     "unlinkedCount": "未リンク ({{n}})",
     "clearFilters": "フィルターをクリア",
     "goToItem": "見積の {{item}} へ移動",
-    "itemWithoutNumber": "番号なしの行"
+    "itemWithoutNumber": "番号なしの行",
+    "rowHidden": "この行は現在の見積表示には表示されていません。"
   },
   "ifcxFolder": {
     "rootFolder": "/（ルートフォルダー）",

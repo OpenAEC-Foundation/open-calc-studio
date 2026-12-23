@@ -240,7 +240,8 @@
     "unlinkedCount": "এখনও সংযুক্ত নয় ({{n}})",
     "clearFilters": "ফিল্টার মুছুন",
     "goToItem": "প্রাক্কলনে {{item}}-এ যান",
-    "itemWithoutNumber": "নম্বরহীন সারি"
+    "itemWithoutNumber": "নম্বরহীন সারি",
+    "rowHidden": "এই সারিটি প্রাক্কলনের বর্তমান দৃশ্যে দেখা যাচ্ছে না।"
   },
   "ifcxFolder": {
     "rootFolder": "/ (মূল ফোল্ডার)",

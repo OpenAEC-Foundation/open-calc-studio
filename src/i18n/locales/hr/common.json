@@ -240,7 +240,8 @@
     "unlinkedCount": "Još nepovezane ({{n}})",
     "clearFilters": "Očisti filtre",
     "goToItem": "Idi na {{item}} u troškovniku",
-    "itemWithoutNumber": "Stavka bez broja"
+    "itemWithoutNumber": "Stavka bez broja",
+    "rowHidden": "Ova stavka nije vidljiva u trenutačnom prikazu troškovnika."
   },
   "ifcxFolder": {
     "rootFolder": "/ (korijenska mapa)",

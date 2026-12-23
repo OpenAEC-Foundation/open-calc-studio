@@ -240,7 +240,8 @@
     "unlinkedCount": "Belum dipautkan ({{n}})",
     "clearFilters": "Kosongkan penapis",
     "goToItem": "Pergi ke {{item}} dalam anggaran",
-    "itemWithoutNumber": "Baris tanpa nombor"
+    "itemWithoutNumber": "Baris tanpa nombor",
+    "rowHidden": "Baris ini tidak kelihatan dalam paparan anggaran semasa."
   },
   "ifcxFolder": {
     "rootFolder": "/ (folder akar)",

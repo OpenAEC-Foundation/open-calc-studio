@@ -241,7 +241,8 @@
     "unlinkedCount": "Încă nelegate ({{n}})",
     "clearFilters": "Șterge filtrele",
     "goToItem": "Mergi la {{item}} în deviz",
-    "itemWithoutNumber": "Poziție fără număr"
+    "itemWithoutNumber": "Poziție fără număr",
+    "rowHidden": "Această poziție nu este vizibilă în vizualizarea curentă a devizului."
   },
   "ifcxFolder": {
     "rootFolder": "/ (folder rădăcină)",

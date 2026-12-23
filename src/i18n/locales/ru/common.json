@@ -240,7 +240,8 @@
     "unlinkedCount": "Ещё не связаны ({{n}})",
     "clearFilters": "Сбросить фильтры",
     "goToItem": "Перейти к {{item}} в смете",
-    "itemWithoutNumber": "Позиция без номера"
+    "itemWithoutNumber": "Позиция без номера",
+    "rowHidden": "Эта позиция не видна в текущем представлении сметы."
   },
   "ifcxFolder": {
     "rootFolder": "/ (корневая папка)",

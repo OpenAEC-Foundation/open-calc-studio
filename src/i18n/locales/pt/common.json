@@ -240,7 +240,8 @@
     "unlinkedCount": "Ainda não vinculados ({{n}})",
     "clearFilters": "Limpar filtros",
     "goToItem": "Ir para {{item}} no orçamento",
-    "itemWithoutNumber": "Linha sem número"
+    "itemWithoutNumber": "Linha sem número",
+    "rowHidden": "Esta linha não está visível na vista atual do orçamento."
   },
   "ifcxFolder": {
     "rootFolder": "/ (pasta raiz)",

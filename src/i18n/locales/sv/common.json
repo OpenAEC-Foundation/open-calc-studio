@@ -240,7 +240,8 @@
     "unlinkedCount": "Ännu inte kopplade ({{n}})",
     "clearFilters": "Rensa filter",
     "goToItem": "Gå till {{item}} i kalkylen",
-    "itemWithoutNumber": "Rad utan nummer"
+    "itemWithoutNumber": "Rad utan nummer",
+    "rowHidden": "Raden syns inte i den aktuella vyn av kalkylen."
   },
   "ifcxFolder": {
     "rootFolder": "/ (rotmapp)",

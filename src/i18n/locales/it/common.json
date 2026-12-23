@@ -240,7 +240,8 @@
     "unlinkedCount": "Non ancora collegati ({{n}})",
     "clearFilters": "Cancella filtri",
     "goToItem": "Vai a {{item}} nel preventivo",
-    "itemWithoutNumber": "Voce senza numero"
+    "itemWithoutNumber": "Voce senza numero",
+    "rowHidden": "Questa voce non è visibile nella vista attuale del preventivo."
   },
   "ifcxFolder": {
     "rootFolder": "/ (cartella radice)",

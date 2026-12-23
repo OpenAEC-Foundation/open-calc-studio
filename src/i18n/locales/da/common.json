@@ -240,7 +240,8 @@
     "unlinkedCount": "Endnu ikke tilknyttet ({{n}})",
     "clearFilters": "Ryd filtre",
     "goToItem": "Gå til {{item}} i overslaget",
-    "itemWithoutNumber": "Linje uden nummer"
+    "itemWithoutNumber": "Linje uden nummer",
+    "rowHidden": "Denne linje er ikke synlig i den aktuelle visning af overslaget."
   },
   "ifcxFolder": {
     "rootFolder": "/ (rodmappe)",

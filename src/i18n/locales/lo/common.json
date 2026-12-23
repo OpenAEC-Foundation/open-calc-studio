@@ -240,7 +240,8 @@
     "unlinkedCount": "ຍັງບໍ່ໄດ້ເຊື່ອມໂຍງ ({{n}})",
     "clearFilters": "ລ້າງຕົວກອງ",
     "goToItem": "ໄປທີ່ {{item}} ໃນການປະເມີນ",
-    "itemWithoutNumber": "ລາຍການບໍ່ມີເລກ"
+    "itemWithoutNumber": "ລາຍການບໍ່ມີເລກ",
+    "rowHidden": "ລາຍການນີ້ບໍ່ສະແດງໃນມຸມມອງການປະເມີນປັດຈຸບັນ"
   },
   "ifcxFolder": {
     "rootFolder": "/ (ໂຟນເດີຫຼັກ)",

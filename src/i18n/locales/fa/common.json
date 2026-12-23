@@ -240,7 +240,8 @@
     "unlinkedCount": "هنوز پیوند نشده ({{n}})",
     "clearFilters": "پاک کردن فیلترها",
     "goToItem": "رفتن به {{item}} در برآورد",
-    "itemWithoutNumber": "ردیف بدون شماره"
+    "itemWithoutNumber": "ردیف بدون شماره",
+    "rowHidden": "این ردیف در نمای فعلی برآورد دیده نمی‌شود."
   },
   "ifcxFolder": {
     "rootFolder": "/ (پوشه ریشه)",

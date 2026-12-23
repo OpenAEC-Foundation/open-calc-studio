@@ -240,7 +240,8 @@
     "unlinkedCount": "Belum tertaut ({{n}})",
     "clearFilters": "Hapus filter",
     "goToItem": "Buka {{item}} di estimasi",
-    "itemWithoutNumber": "Baris tanpa nomor"
+    "itemWithoutNumber": "Baris tanpa nomor",
+    "rowHidden": "Baris ini tidak terlihat di tampilan estimasi saat ini."
   },
   "ifcxFolder": {
     "rootFolder": "/ (folder akar)",

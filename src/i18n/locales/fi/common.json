@@ -240,7 +240,8 @@
     "unlinkedCount": "Ei vielä linkitetty ({{n}})",
     "clearFilters": "Tyhjennä suodattimet",
     "goToItem": "Siirry kohtaan {{item}} laskelmassa",
-    "itemWithoutNumber": "Rivi ilman numeroa"
+    "itemWithoutNumber": "Rivi ilman numeroa",
+    "rowHidden": "Rivi ei näy laskelman nykyisessä näkymässä."
   },
   "ifcxFolder": {
     "rootFolder": "/ (juurikansio)",

@@ -240,7 +240,8 @@
     "unlinkedCount": "Ikke koblet ennå ({{n}})",
     "clearFilters": "Fjern filtre",
     "goToItem": "Gå til {{item}} i kalkylen",
-    "itemWithoutNumber": "Linje uten nummer"
+    "itemWithoutNumber": "Linje uten nummer",
+    "rowHidden": "Linjen er ikke synlig i gjeldende visning av kalkylen."
   },
   "ifcxFolder": {
     "rootFolder": "/ (rotmappe)",

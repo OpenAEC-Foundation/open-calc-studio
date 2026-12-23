@@ -274,7 +274,8 @@
     "unlinkedCount": "Nog niet gekoppeld ({{n}})",
     "clearFilters": "Filters wissen",
     "goToItem": "Naar {{item}} in de begroting",
-    "itemWithoutNumber": "Regel zonder nummer"
+    "itemWithoutNumber": "Regel zonder nummer",
+    "rowHidden": "Deze regel is niet zichtbaar in de huidige weergave van de begroting."
   },
   "ifcxFolder": {
     "rootFolder": "/ (hoofdmap)",

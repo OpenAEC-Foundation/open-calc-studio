@@ -240,7 +240,8 @@
     "unlinkedCount": "Bado haijaunganishwa ({{n}})",
     "clearFilters": "Futa vichujio",
     "goToItem": "Nenda kwa {{item}} kwenye makadirio",
-    "itemWithoutNumber": "Mstari bila nambari"
+    "itemWithoutNumber": "Mstari bila nambari",
+    "rowHidden": "Mstari huu hauonekani katika mwonekano wa sasa wa makadirio."
   },
   "ifcxFolder": {
     "rootFolder": "/ (folda kuu)",

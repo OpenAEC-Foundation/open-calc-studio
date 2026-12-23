@@ -240,7 +240,8 @@
     "unlinkedCount": "Још неповезане ({{n}})",
     "clearFilters": "Обриши филтере",
     "goToItem": "Иди на {{item}} у предрачуну",
-    "itemWithoutNumber": "Ставка без броја"
+    "itemWithoutNumber": "Ставка без броја",
+    "rowHidden": "Ова ставка није видљива у тренутном приказу предрачуна."
   },
   "ifcxFolder": {
     "rootFolder": "/ (коренска фасцикла)",

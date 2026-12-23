@@ -240,7 +240,8 @@
     "unlinkedCount": "Chưa liên kết ({{n}})",
     "clearFilters": "Xóa bộ lọc",
     "goToItem": "Đến {{item}} trong dự toán",
-    "itemWithoutNumber": "Dòng không có số"
+    "itemWithoutNumber": "Dòng không có số",
+    "rowHidden": "Dòng này không hiển thị trong chế độ xem dự toán hiện tại."
   },
   "ifcxFolder": {
     "rootFolder": "/ (thư mục gốc)",

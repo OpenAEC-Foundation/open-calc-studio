@@ -240,7 +240,8 @@
     "unlinkedCount": "Még nincs kapcsolva ({{n}})",
     "clearFilters": "Szűrők törlése",
     "goToItem": "Ugrás ide a költségvetésben: {{item}}",
-    "itemWithoutNumber": "Tétel szám nélkül"
+    "itemWithoutNumber": "Tétel szám nélkül",
+    "rowHidden": "Ez a tétel nem látható a költségvetés jelenlegi nézetében."
   },
   "ifcxFolder": {
     "rootFolder": "/ (gyökérmappa)",

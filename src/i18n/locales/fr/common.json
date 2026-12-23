@@ -240,7 +240,8 @@
     "unlinkedCount": "Pas encore liés ({{n}})",
     "clearFilters": "Effacer les filtres",
     "goToItem": "Aller à {{item}} dans le devis",
-    "itemWithoutNumber": "Ligne sans numéro"
+    "itemWithoutNumber": "Ligne sans numéro",
+    "rowHidden": "Cette ligne n’est pas visible dans la vue actuelle du devis."
   },
   "ifcxFolder": {
     "rootFolder": "/ (dossier racine)",

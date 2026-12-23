@@ -14,7 +14,7 @@ import './ThreeDViewer.css';
 import { getNumberLocale } from '@/utils/formatting';
 
 export function ThreeDViewer() {
-  useTranslation(); // opnieuw tekenen bij een taal- of notatiewissel (#65)
+  const { t } = useTranslation(); // opnieuw tekenen bij een taal- of notatiewissel (#65)
   const docId=useAppStore(s=>s.activeDocumentId);
   const targetId=useAppStore(s=>s.activeItemId);
   const items=useAppStore(s=>s.items);
@@ -40,14 +40,9 @@ export function ThreeDViewer() {
   const selection=session?.selected??[];
   const selected=visibleIds?selection.filter(id=>visibleIds.has(id)):selection;
   const isolated=session?.isolated??false;
-  const toggleCollapse=useAppStore(s=>s.toggleCollapse);const setActiveCell=useAppStore(s=>s.setActiveCell);const getGridRows=useAppStore(s=>s.getGridRows);
-  /** Jump to a linked row in the estimate beside the model: open its parents, then activate it. */
-  const openItem=(itemId:string)=>{
-    const all=useAppStore.getState().items;const seen=new Set<string>();
-    let parent=all.find(i=>i.id===all.find(i=>i.id===itemId)?.parentId);
-    while(parent&&!seen.has(parent.id)){seen.add(parent.id);if(parent.isCollapsed)toggleCollapse(parent.id);const parentId=parent.parentId;parent=all.find(i=>i.id===parentId);}
-    requestAnimationFrame(()=>{const row=getGridRows().findIndex(i=>i.id===itemId);if(row>=0)setActiveCell(row,2,itemId);});
-  };
+  const revealItem=useAppStore(s=>s.revealItem);
+  /** Jump to a linked row in the estimate beside the model (opens collapsed parents). */
+  const openItem=(itemId:string)=>{if(!revealItem(itemId))setError(t('ifc.rowHidden'));};
   const elementIndex = useMemo(() => new Map(session?.model.elements.map(element => [element.expressId, element]) ?? []), [session?.model.elements]);
   const first=elementIndex.get(selected[0]);
   const options=first?.quantities.filter(q=>selected.every(id=>elementIndex.get(id)?.quantities.some(v=>v.key===q.key&&v.kind===q.kind)))??[];

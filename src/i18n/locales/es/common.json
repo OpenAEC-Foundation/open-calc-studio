@@ -240,7 +240,8 @@
     "unlinkedCount": "Aún sin vincular ({{n}})",
     "clearFilters": "Quitar filtros",
     "goToItem": "Ir a {{item}} en el presupuesto",
-    "itemWithoutNumber": "Partida sin número"
+    "itemWithoutNumber": "Partida sin número",
+    "rowHidden": "Esta partida no es visible en la vista actual del presupuesto."
   },
   "ifcxFolder": {
     "rootFolder": "/ (carpeta raíz)",

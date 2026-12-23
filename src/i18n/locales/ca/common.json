@@ -240,7 +240,8 @@
     "unlinkedCount": "Encara sense vincular ({{n}})",
     "clearFilters": "Treure filtres",
     "goToItem": "Anar a {{item}} al pressupost",
-    "itemWithoutNumber": "Partida sense número"
+    "itemWithoutNumber": "Partida sense número",
+    "rowHidden": "Aquesta partida no és visible a la vista actual del pressupost."
   },
   "ifcxFolder": {
     "rootFolder": "/ (carpeta arrel)",

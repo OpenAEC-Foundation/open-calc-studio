@@ -304,7 +304,8 @@
     "unlinkedCount": "Not linked yet ({{n}})",
     "clearFilters": "Clear filters",
     "goToItem": "Go to {{item}} in the estimate",
-    "itemWithoutNumber": "Row without number"
+    "itemWithoutNumber": "Row without number",
+    "rowHidden": "This row is not visible in the current estimate view."
   },
   "ifcxFolder": {
     "rootFolder": "/ (root folder)",

@@ -240,7 +240,8 @@
     "unlinkedCount": "아직 연결되지 않음 ({{n}})",
     "clearFilters": "필터 지우기",
     "goToItem": "견적에서 {{item}}(으)로 이동",
-    "itemWithoutNumber": "번호 없는 행"
+    "itemWithoutNumber": "번호 없는 행",
+    "rowHidden": "이 행은 현재 견적 보기에서 보이지 않습니다."
   },
   "ifcxFolder": {
     "rootFolder": "/(루트 폴더)",

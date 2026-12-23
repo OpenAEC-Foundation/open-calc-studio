@@ -242,7 +242,8 @@
     "unlinkedCount": "Jeszcze niepowiązane ({{n}})",
     "clearFilters": "Wyczyść filtry",
     "goToItem": "Przejdź do {{item}} w kosztorysie",
-    "itemWithoutNumber": "Pozycja bez numeru"
+    "itemWithoutNumber": "Pozycja bez numeru",
+    "rowHidden": "Ta pozycja nie jest widoczna w bieżącym widoku kosztorysu."
   },
   "ifcxFolder": {
     "rootFolder": "/ (folder główny)",

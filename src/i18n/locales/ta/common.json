@@ -240,7 +240,8 @@
     "unlinkedCount": "இன்னும் இணைக்கப்படவில்லை ({{n}})",
     "clearFilters": "வடிகட்டிகளை அழி",
     "goToItem": "மதிப்பீட்டில் {{item}} க்கு செல்",
-    "itemWithoutNumber": "எண் இல்லாத வரி"
+    "itemWithoutNumber": "எண் இல்லாத வரி",
+    "rowHidden": "இந்த வரி மதிப்பீட்டின் தற்போதைய காட்சியில் தெரியவில்லை."
   },
   "ifcxFolder": {
     "rootFolder": "/ (மூலக் கோப்புறை)",

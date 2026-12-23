@@ -240,7 +240,8 @@
     "unlinkedCount": "Henüz bağlanmamış ({{n}})",
     "clearFilters": "Filtreleri temizle",
     "goToItem": "Keşifte {{item}} satırına git",
-    "itemWithoutNumber": "Numarasız satır"
+    "itemWithoutNumber": "Numarasız satır",
+    "rowHidden": "Bu satır keşfin mevcut görünümünde görünmüyor."
   },
   "ifcxFolder": {
     "rootFolder": "/ (kök klasör)",
