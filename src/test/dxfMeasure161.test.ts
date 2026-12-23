@@ -3,7 +3,7 @@
  * limits for hostile files, and putting an amount into an estimate row.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { bulgePolyline, DXF_LIMITS, DxfReadError, type DxfLimits, layerTotals, parseDxfPlan } from '@/services/measurement/dxfPlan';
+import { bulgePolyline, countModelEntities, DXF_LIMITS, DxfReadError, type DxfLimits, layerTotals, parseDxfPlan } from '@/services/measurement/dxfPlan';
 import { pointsAmount, toMeters } from '@/services/measurement/dxfGeometry';
 import { applyDxfAmount, dxfTargetRows } from '@/services/measurement/dxfTransfer';
 import { useAppStore } from '@/state/appStore';
@@ -98,6 +98,18 @@ describe('parseDxfPlan', () => {
     expect(() => parseDxfPlan('x'.repeat(DXF_LIMITS.maxBytes + 1), 'big.dxf')).toThrow(DxfReadError);
     try { parseDxfPlan('x'.repeat(DXF_LIMITS.maxBytes + 1), 'big.dxf'); } catch (error) { expect((error as DxfReadError).reason).toBe('size'); }
     expect(() => parseDxfPlan('not a drawing', 'x.dxf')).toThrow(DxfReadError);
+  });
+
+  it('refuses a drawing with more entities than the real limit, before parsing it', () => {
+    const point = '0\nPOINT\n8\nP\n10\n0\n20\n0\n30\n0\n';
+    const text = `0\nSECTION\n2\nENTITIES\n${point.repeat(DXF_LIMITS.maxEntities + 1)}0\nENDSEC\n0\nEOF\n`;
+    expect(countModelEntities(text, Infinity)).toBe(DXF_LIMITS.maxEntities + 1);
+    let reason: string | undefined;
+    try { parseDxfPlan(text, 'many.dxf'); } catch (error) { reason = (error as DxfReadError).reason; }
+    expect(reason).toBe('entities');
+    // Exactly at the limit is fine.
+    const atLimit = `0\nSECTION\n2\nENTITIES\n${point.repeat(DXF_LIMITS.maxEntities)}0\nENDSEC\n0\nEOF\n`;
+    expect(parseDxfPlan(atLimit, 'ok.dxf').shapes).toHaveLength(DXF_LIMITS.maxEntities);
   });
 
   it('refuses a drawing with too many entities or points', () => {

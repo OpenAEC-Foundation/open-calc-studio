@@ -152,11 +152,30 @@ interface RawEntity {
 }
 interface RawBlock { entities?: RawEntity[]; position?: { x?: number; y?: number }; xrefPath?: string }
 
+/**
+ * Entities in the ENTITIES section, read as group code / value line pairs; stops
+ * counting at `stop`. Block contents are not counted (they are limited by maxVisited).
+ */
+export function countModelEntities(text: string, stop: number): number {
+  const lines = text.split(/\r\n|\r|\n/);
+  let inEntities = false, count = 0;
+  for (let i = 0; i + 1 < lines.length; i += 2) {
+    const code = lines[i].trim(), value = lines[i + 1].trim();
+    if (!inEntities) { inEntities = code === '2' && value === 'ENTITIES'; continue; }
+    if (code !== '0') continue;
+    if (value === 'ENDSEC') break;
+    if (++count >= stop) break;
+  }
+  return count;
+}
+
 /** Parse DXF text into a plan. Throws DxfReadError for files that are too large or not a drawing. */
 export function parseDxfPlan(text: string, name: string, limits: Readonly<DxfLimits> = DXF_LIMITS): DxfPlan {
   if (text.length > limits.maxBytes) throw new DxfReadError('size');
   // Cheap check first: a DXF has sections and an ENTITIES section.
   if (!/\bSECTION\b/.test(text.slice(0, 65536)) || !/\bENTITIES\b/.test(text)) throw new DxfReadError('invalid');
+  // Count the entities before the parser builds them, so a file with too many is refused cheaply.
+  if (countModelEntities(text, limits.maxEntities + 1) > limits.maxEntities) throw new DxfReadError('entities');
   let parsed: { entities?: RawEntity[]; blocks?: Record<string, RawBlock>; header?: Record<string, unknown>; tables?: { layer?: { layers?: Record<string, { name?: unknown; visible?: boolean; frozen?: boolean }> } } } | null;
   try {
     parsed = new DxfParser().parseSync(text) as unknown as typeof parsed;
